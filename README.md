@@ -4,7 +4,9 @@ How do we know that local solves recover the global finite element field? On one
 
 **Lean-DDM** develops the mathematics of Schwarz iteration, transmission conditions and subspace correction in Lean 4 and Mathlib. The proofs specify the assumptions behind convergence and stopping tests. The numerical experiments check what happens on a given mesh when those assumptions or the measured quantities change.
 
-[Full-field comparison](#three-reconstructions-against-one-global-solve) · [Refinement and modes](#when-the-sweep-counts-change) · [Stopping theorem](#a-stopping-rule-that-accounts-for-overlap) · [Matched FE–NO test](#a-learned-reaction-on-the-same-poisson-problem) · [Inexact fields](#what-the-interface-test-can-miss) · [Accept or fall back](#accepting-a-learned-field-or-taking-an-fe-step) · [Sharp rate](#the-exact-rate-with-a-common-subspace) · [FETI](#floating-subdomains-and-the-feti-projection) · [BDDC](#bddc-and-feti-dp-at-eigenvalue-one) · [Additional proofs](#replaying-the-additional-proofs) · [Proof atlas](#from-classical-sources-to-lean-declarations) · [Verification](Verification/README.md)
+[Full-field comparison](#three-reconstructions-against-one-global-solve) · [Refinement and modes](#when-the-sweep-counts-change) · [Stopping theorem](#a-stopping-rule-that-accounts-for-overlap) · [Matched FE–NO test](#a-learned-reaction-on-the-same-poisson-problem) · [Inexact fields](#what-the-interface-test-can-miss) · [Accept or fall back](#accepting-a-learned-field-or-taking-an-fe-step) · [Sharp rate](#the-exact-rate-with-a-common-subspace) · [FETI](#floating-subdomains-and-the-feti-projection) · [BDDC](#bddc-and-feti-dp-at-eigenvalue-one) · [Additional proofs](#replaying-the-additional-proofs) · [Disk and square](#schwarz-on-a-disk-and-a-square) · [Interface losses](#which-interface-losses-detect-a-wrong-field) · [Switching test](#when-stable-robin-steps-become-unstable) · [Transmission proofs](#replaying-the-transmission-proofs) · [Proof atlas](#from-classical-sources-to-lean-declarations) · [Verification](Verification/README.md)
+
+**Why check the whole exchange?** [Two exact subdomain solves](#two-stable-choices-that-diverge-in-alternation) can satisfy their transmitted conditions at every step and still diverge. The [disk and square](#schwarz-on-a-disk-and-a-square) give a complementary example where geometry alone yields a uniform contraction. Both results include the derivations and [replayable Lean proofs](#replaying-the-transmission-proofs).
 
 ## One Poisson problem on a common mesh
 
@@ -2135,6 +2137,3053 @@ print("Edge SHA-256", hashlib.sha256(Path("arcs.txt").read_bytes()).hexdigest())
 
 </details>
 
+## Schwarz on a disk and a square
+
+Can two local Dirichlet solvers **construct** a global solution if we have no reference field? For this geometry the answer is yes. One full sweep reduces the maximum difference between two square iterates by at least a factor of two. The same construction gives a stopping test when the local fields only approximately solve Laplace's equation.
+
+[Schwarz's 1870 paper, pp. 277–280](https://doi.org/10.3931/e-rara-119443) illustrates the alternating procedure with a disk and a square. See the [searchable transcription](https://readthemasters.org/works/schwarz-1870-grenzuebergang-alternirendes-verfahren/) and [Gander (2008), §2](https://www.unige.ch/~gander/Preprints/SchwarzHistorical.pdf#page=2). We choose the following dimensions to make the transfer constant explicit. The historical sketch does not prescribe these dimensions.
+
+$$
+D=\{(x,y):(x-2)^2+y^2<1\},\qquad Q=(0,4)^2,\qquad \Omega=D\cup Q.
+$$
+
+For any real continuous datum on $\partial\Omega$ there exists a harmonic function on $\Omega$, continuous on its closure, with that trace. It is unique on the closure. The final Lean statement, `DDM.DiskSquare.classical`, uses Mathlib's `HarmonicContOnCl` on the complex plane, translated so the disk center is $0$. The intermediate theorem `build` gives the convergent iterates.
+
+| Step | Construction and proof | Lean entry points in the [source](#replaying-the-transmission-proofs) |
+|---|---|---|
+| 1 | Extend the exterior data continuously. Choose any continuous initial square field agreeing with the two contact values at $(1,0)$ and $(3,0)$. | `DiskSquare.build`, `Valid` |
+| 2 | Use the square trace on the upper arc and the exterior trace on the lower arc. The Poisson integral on the disk has the prescribed boundary limit. | `Disk.analytic`, `rim`, `regular`, `dirichlet` |
+| 3 | Transfer the disk solution on the diameter to the square's lower edge, retain the remaining exterior data, and solve the square problem. | `DiskSquare.contact`, `possible`, [rectangle solver](DDM/Rectangle.lean) |
+| 4 | Sum the geometric increments, pass to the limit, and show that the limit is a fixed point. | `contraction`, `trajectory`, `exists_fixed`, `uniform` |
+| 5 | Compare the two fixed fields on the closed upper half-disk. They agree on the arc and diameter. A maximum principle gives agreement throughout. Glue and prove uniqueness. | `agreement`, `solve_union`, `solution_unique` |
+| 6 | On each interior ball identify the glued field with a rescaled Poisson solution. The converse uses the local analytic representation of a harmonic function. | `representation`, `regularity`, `of_harmonic`, `classical` |
+
+**Where the factor comes from.** Write $P$ for the unit-disk Poisson extension in centered coordinates and let $g$ be the difference of two inputs. For $|z|<1$,
+
+$$
+(Pg)(z)=\frac{1}{2\pi}\int_0^{2\pi}
+ \frac{1-|z|^2}{|e^{i\theta}-z|^2}\,g(e^{i\theta})\,d\theta .
+$$
+
+The kernel is positive with mass one. For continuity at a rim point $b$, the harmonic function $2-2\operatorname{Re}(z\bar b)$ equals $|z-b|^2$ on the circle. It controls the part of the trace away from $b$ while continuity controls the near part. The [pinned Mathlib Poisson library](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Complex/Harmonic/Poisson.lean) supplies the integral identities.
+
+Here $g$ vanishes on the entire lower arc. At every boundary point at most one of $g(z)$ and $g(\bar z)$ can be nonzero. For real $w$ the two extensions have equal value by reflection. Thus
+
+$$
+2|(Pg)(w)|=|P(g+g\circ\mathrm{conj})(w)|\le\|g\|_\infty,\qquad -1\le w\le1.
+$$
+
+The endpoints follow from the contact values. Square stability preserves that bound. With $U_n$ the square iterate, $D_n$ the disk field computed from $U_n$ and $M$ any initial square error bound, `DiskSquare.rate` gives
+
+$$
+\max\{\|U_n-U_*\|_{\infty,Q},\|D_n-D_*\|_{\infty,D}\}\le 2^{-n}M .
+$$
+
+This is a bound for a full serial sweep in this placement. No optimality claim is needed.
+
+### A stopping test with imperfect local solves
+
+Suppose $U$ is a valid square input, $T$ the approximate disk solve, and $W$ the new approximate square solve. All fields are continuous up to their subdomain boundaries. The local second partial derivatives exist in the interiors in the sense of [`Maximum.Curves`](DDM/Maximum.lean). The following numbers are **uniform upper bounds**.
+
+| Quantity | Disk | Square |
+|---|---|---|
+| Boundary mismatch | $\alpha$ against the exterior and the upper trace of $U$ | $\beta$ against the exterior and the diameter of $T$ |
+| Absolute Laplacian | $\mu$ | $\nu$ |
+| Local contribution | $d_D=\alpha+\mu/4$ | $d_Q=\beta+2\nu$ |
+
+To see the constants, enclose the domain in a disk of squared radius $R^2$ about $c$. For each sign of the local error, subtract the barrier $B+\eta(R^2-|p-c|^2)/4$. Its Laplacian is $-\eta$. The resulting function is subharmonic with nonpositive boundary data. `subcomparison` proves the maximum principle by a strict quadratic perturbation. Use $R^2=1$ for $D$ and $R^2=8$ for $Q$.
+
+With $\delta=d_D+d_Q$, `inexact_step` and `inexact_stop` imply
+
+$$
+\begin{aligned}
+\|W-U_*\|_\infty &\le \tfrac12\|U-U_*\|_\infty+\delta,\\
+\|U-W\|_\infty\le\tau\quad &\Longrightarrow\quad
+\begin{cases}
+\|W-U_*\|_\infty\le \tau+2\delta,\\
+\|T-D_*\|_\infty\le d_D+2(\tau+\delta).
+\end{cases}
+\end{aligned}
+$$
+
+The second line follows by applying the triangle inequality at a point attaining the old square error. For example, $\alpha=\beta=10^{-5}$, $\mu=4\cdot10^{-5}$, $\nu=5\cdot10^{-6}$ and $\tau=10^{-5}$ give square and disk bounds of $9\cdot10^{-5}$ and $1.2\cdot10^{-4}$. These are illustrative inputs.
+
+Across sweeps use $R_{n+1}=R_n/2+\delta_n$. If $\delta_n\le b$ from iteration $N$ onward, then $R_{N+k}\le2^{-k}R_N+2b(1-2^{-k})$. For valid square iterates, vanishing budgets give uniform convergence of both approximate fields (`propagation`, `radius_tail`, `inexact_uniform`). [Li, Tang, Wu and Liao, D3M, §4, Proposition 2 and Theorem 1](https://arxiv.org/pdf/1909.12236v1#page=6) motivate the distinction between exact Schwarz convergence and local approximation. Our proof requires bounds on the fields actually returned. Training a network or observing a small sampled loss does not establish those bounds.
+
+## Which interface losses detect a wrong field?
+
+Start with scalar diffusion in nondimensional units. At a matched interface point let $u,v$ denote traces, $q,p$ the respective **outward** derivatives, $d=u-v$ and $j=q+p$. Perfect transmission requires $d=j=0$. [Mathew (2008), §1.3, (1.18)–(1.19), Remark 1.13 and Theorem 1.14](https://link.springer.com/book/10.1007/978-3-540-77209-5) place this condition in a broader elliptic setting. Our interval proofs use unit diffusion. A heterogeneous problem needs the physical conormal flux.
+
+### A continuous value can hide a flux jump
+
+Take $w''=0$ on $[-1,1]$ with zero endpoint data. The global solution is zero. Consider instead the two fields $u(x)=1+x$ on $[-1,0]$ and $v(x)=1-x$ on $[0,1]$.
+
+| Check at the interface | Computed value |
+|---|---:|
+| Trace jump | 0 |
+| PDE residual on each side | 0 |
+| Difference of PDE residuals | 0 |
+| Outward derivative sum | **2** |
+| Absolute trace error | **1** |
+
+`DDM.InterfaceCheck.tent` proves this example with actual derivatives and [local Poisson equations](DDM/Poisson.lean). The joined field has a corner. This tests the information available to a loss that matches values and local PDE residuals alone.
+
+| Source | What crosses the interface | Relevance to this example |
+|---|---|---|
+| [Jagtap, Kharazmi and Karniadakis, cPINNs (2020), p. 4](https://doi.org/10.1016/j.cma.2020.113028) | Solution averages and fluxes for conservation laws | The analogous diffusion flux check detects the corner. |
+| [Jagtap and Karniadakis, XPINNs, extended abstract, (4) and Remark 3](https://ceur-ws.org/Vol-2964/article_60.pdf#page=4) | Average value and residual continuity, with optional extra conditions | The two baseline checks miss the corner. The authors explicitly discuss adding a flux constraint. |
+| [Shukla, Jagtap and Karniadakis (2021), Algorithm 1](https://doi.org/10.1016/j.jcp.2021.110683) | Parallel cPINN and XPINN exchanges | Which quantity gets communicated determines which test can run. |
+
+These are model checks on an explicit field. We have made no empirical inference about those authors' trained networks.
+
+### Two ways to square a Robin condition
+
+[Basir and Senocak (2023), v1, pp. 5–6](https://arxiv.org/pdf/2307.12435v1#page=5) give lagged mixed conditions in (8)–(9), separate squared contributions in (12) and (15), and the training loop in Algorithm 2. [Hu, Basir and Senocak (2024), v2, (13) and conclusions](https://arxiv.org/html/2409.13644v2) explicitly describe omitting cross products in a richer objective that includes tangential derivatives. We isolate the two-term scalar case.
+
+Write $m_a(d,j)=ad+(1-a)j$ and $L_a(d,j)=a^2d^2+(1-a)^2j^2$. For the **same simultaneous pair** of traces, normals and matched samples the residuals are $r_1=m_a(d,j)$ and $r_2=m_b(-d,j)$. Expanding gives
+
+$$
+r_1^2+r_2^2-L_a(d,j)-L_b(-d,j)=2(a-b)(1-a-b)dj.
+$$
+
+Thus equality for **every** $d,j$ holds exactly when $a=b$ or $a+b=1$ (`LearnedRobin.pair_iff`). A single side can cancel even when $L_a$ is positive. At $a=1/2,d=1,j=-1$, the mixed residual is zero and the split loss is $1/2$. The paired identity cannot be applied across two distinct lagged training pairs without checking the data.
+
+<details>
+<summary>Invertibility, conditioning and loss minimization</summary>
+
+Let $\Delta=a(1-b)+b(1-a)$. Direct elimination yields
+
+$$
+\Delta d=(1-b)r_1-(1-a)r_2,\qquad
+\Delta j=br_1+ar_2.
+$$
+
+For $0<e\le1/2$ and both weights in $[e,1-e]$, $\Delta\ge 2e(1-e)$ and
+
+$$
+\max(|d|,|j|)\le \frac{\max(|r_1|,|r_2|)}{e}.
+$$
+
+For the first row use $\Delta\ge e(2-a-b)$, and for the second use $\Delta\ge e(a+b)$. The constant is attained at $a=b=e,j=0$. Mere positivity allows singular pairs outside the convex range, for example $(a,b)=(2,2/3)$ with $(d,j)=(1,2)$. See `det_margin`, `trace_bound`, `flux_bound`, `sharp_trace` and `positive_singular`.
+
+For a fixed nonzero error pair,
+
+$$
+(d^2+j^2)L_a=d^2j^2+\big(a(d^2+j^2)-j^2\big)^2.
+$$
+
+The unique real minimizer is $a=j^2/(d^2+j^2)$. Taking $a_n=1/(n+2)$, $d=1,j=0$ gives $L_{a_n}\to0$ while the trace jump persists. With an interior margin, $L_a\ge e^2(d^2+j^2)$. This is a pointwise diagnostic. Shared parameters over a dataset couple several samples. See `minimizer`, `collapse` and `split_margin`.
+
+</details>
+
+### A field estimate from delayed messages
+
+Let $u,v,q,p$ now denote **current** interface values and outward derivatives. For the first side the lagged residual uses old neighbor data $v^-,p^-$. The correction to the current pair is exactly
+
+$$
+r_1=m_a(u-v^-,q+p^-)+m_a(v^--v,p-p^-).
+$$
+
+Swap sides for the second residual. If both lagged residuals have magnitude at most $\rho$ and both corrections at most $\sigma$, then $\max(|d|,|j|)\le(\rho+\sigma)/e$ (`lagged_bound`). Each correction uses the same weight as the lagged condition it corrects.
+
+With exact local solves of $w''=f$ on $[-L,0]$ and $[0,R]$, $L,R>0$, matching exterior data and a global classical reference $w$, `InterfaceCheck.recover` gives
+
+$$
+u(0)-w(0)=\frac{L(d+Rj)}{L+R},\qquad
+v(0)-w(0)=\frac{R(Lj-d)}{L+R}.
+$$
+
+For **inexact** solves take $L=R=1$ and assume twice differentiable local extensions on each closed interval with $|u''-f|,|v''-f|\le\eta$ on their respective sides. At each $x$ use the field $z$ from that side, testing both traces at zero. Then
+
+$$
+\boxed{\displaystyle
+ |z(x)-w(x)|\le \frac{|d|+|j|+\eta(1-x^2)}2
+ \le \frac{\rho+\sigma}{e}+\frac{\eta}{2}(1-x^2).}
+$$
+
+**Proof.** For either sign $h=\pm1$, the fields $h(z-w)+\eta x^2/2$ have nonnegative second derivatives. Their supporting lines at zero, tested at the exterior endpoints, bound the sum of the two center values by $\eta+hj$. The center difference is $hd$. Hence each center value is at most $(\eta+|j|+|d|)/2$. The endpoint maximum property gives the same bound throughout. Subtract the quadratic and use both signs. The profile $\eta(1-x^2)/2$ with $f=0$ attains the residual contribution everywhere. See `PoissonCertificate.support`, `signed`, `pointwise`, `certificate` and `saturates`.
+
+**What samples can certify.** On each side, suppose the residual is $K$-Lipschitz, every point lies within $\delta$ of a sample on that side, and the sum of squared sample residuals is at most $M^2$, with $M,K\ge0$. Then `from_samples` gives $\eta=M+K\delta$. For $N$ samples with mean squared residual $J$, use $M=\sqrt{NJ}$. The Lipschitz and coverage hypotheses need independent evidence. A learned FE reaction alone supplies neither the interior defect nor the current true flux.
+
+## When stable Robin steps become unstable
+
+Two distinct questions govern a learned exchange. Do zero interface residuals identify the right solution? Does repeating the update approach that solution? The first can hold while the second fails, even with **exact local solves**.
+
+### The parallel update and its sharp switching test
+
+Take unit diffusion on $[-1/s,0]$ and $[0,1/t]$, with $s,t>0$. Subtract the exact solution and prescribe zero exterior errors. The unique homogeneous local errors with traces $x_n,y_n$ are
+
+$$
+U_n(\xi)=x_n(1+s\xi),\qquad V_n(\xi)=y_n(1-t\xi).
+$$
+
+Their outward derivatives are $sx_n,ty_n$. Both sides use old neighbor data. For weights $a_n,b_n\in(0,1)$, the first equation is $a_n(x_{n+1}-y_n)+(1-a_n)(sx_{n+1}+ty_n)=0$. Solving both equations gives
+
+$$
+g(a;s,t)=\frac{a-(1-a)t}{a+(1-a)s},\qquad
+x_{n+1}=g(a_n;s,t)y_n,\qquad y_{n+1}=g(b_n;t,s)x_n.
+$$
+
+`ParallelRobin.identify`, `update_iff` and `lift_orbit` connect the recurrence to the two boundary value problems. Fixed weights converge for every initial pair exactly when $|g(a;s,t)g(b;t,s)|<1$. A fixed common weight always works, since each factor after regrouping has the form $(a-(1-a)s)/(a+(1-a)s)$ or its analogue for $t$. The two choices $a=t/(1+t)$ and $b=s/(1+s)$ together cancel both reflections. See `criterion`, `frozen` and `transparent`.
+
+**Sharp test for arbitrary schedules.** Fix $0<l\le r<1$. Define
+
+$$
+P=\max_{a\in\{l,r\}} |g(a;s,t)|,\qquad Q=\max_{b\in\{l,r\}} |g(b;t,s)|.
+$$
+
+The following three conditions are equivalent.
+
+1. Every independent schedule $a_n,b_n\in[l,r]$ converges to zero for all initial traces.
+2. Every shared schedule $a_n=b_n\in[l,r]$ converges to zero for all initial traces.
+3. $PQ<1$.
+
+**Proof.** The gain increases with the weight by cross multiplication. Its absolute maximum occurs at an endpoint. Two consecutive exchanges give $x_{n+2}=g(a_{n+1};s,t)g(b_n;t,s)x_n$, so the magnitude of each component after two steps is at most $PQ$ times its previous magnitude. When $PQ<1$ both subsequences converge to zero. Conversely, alternate a shared maximizer of $Q$ on even steps and a shared maximizer of $P$ on odd steps. From $(1,0)$, $|x_{2k}|=(PQ)^k$. Even equality at one prevents convergence to zero. See `ceiling`, `uniform_stride`, `necessary`, `shared_iff` and `independent_iff`.
+
+This calculation is a scalar application of products of switching matrices. See [Gander on optimized Schwarz methods](https://doi.org/10.1137/S0036142903425409) and [the joint spectral radius literature](https://kozyakin.github.io/jsrbib/JSRbib.html) for background. We derive the interval test here without claiming mathematical priority. Coupled spatial modes and changes in the subdomain maps require separate analysis.
+
+### Two stable choices that diverge in alternation
+
+Let $s=1,t=10$, start at $(1,0)$, and exchange simultaneously. With the common weights $0.9,0.1,0.9,0.1,\ldots$, both lagged residuals vanish at every step. Nevertheless,
+
+$$
+x_{2k}=\left(-\frac{356}{95}\right)^k .
+$$
+
+`divergent_fields` proves divergence of the left trace for actual local Poisson solutions. Keeping the two weights fixed on different sides, $a=0.1,b=0.9$, also produces this growth (`unstable`). In the fixed two-sided case $a+b=1$ and $\Delta>0$. The summed loss identity and unique transmission equilibrium coexist with a divergent iteration.
+
+For the symmetric interval $[e,1-e]$ with $0<e\le1/2$, we have $P=10-11e$ and $Q=(1-2e)/(1+9e)$. The exact test proved in `threshold` is
+
+$$
+22e^2-40e+9<0,
+\qquad\text{equivalently}\qquad
+e>\frac{20-\sqrt{202}}{22}\approx0.2630604 .
+$$
+
+| Shared schedule, starting at step zero | Signed $x_2$ | $x_4$ | $x_8$ | Outcome for this orbit |
+|---|---:|---:|---:|---|
+| Fixed 0.1 | 0.782418 | 0.612177 | 0.374761 | Decay |
+| Fixed 0.9 | −0.0421053 | 0.00177285 | 0.00000314301 | Decay |
+| Alternate 0.9, 0.1 | −3.74737 | 14.0428 | 197.199 | Growth |
+| Alternate 0.75, 0.25 | −1.11538 | 1.24408 | 1.54774 | Growth |
+| Alternate 0.7, 0.3 | −0.724324 | 0.524646 | 0.275253 | Decay |
+
+The last three rows attain the respective worst two-step factors $356/95$, $29/26$ and $134/185$ in magnitude. A margin of $0.3$ also protects against arbitrary independent choices for these two impedances. This is a scalar benchmark for a coupling policy. The trained DeepONet experiment above uses a different update.
+
+<details>
+<summary>Reproduce the rational checks and the three-panel figure</summary>
+
+With [the figure dependencies](Figures/requirements.txt) installed, save this block as `robin.py` and run `python robin.py` in an output directory. The first part uses exact fractions to check each Robin equation. Matplotlib writes a vector PDF, a 600 dpi PNG and a preview. Panel (a) compares the left solutions after two parallel steps. The right solution is zero at even steps for this initial state. Panel (b) uses a logarithmic scale for the absolute trace errors. Panel (c) varies the margin, with shading for the stable region. The diamond and triangle match the two alternating schedules. Marker shape and line pattern supplement the common color legend.
+
+```python
+from fractions import Fraction as F
+def g(a,s,t):
+    return (a-(1-a)*t)/(a+(1-a)*s)
+def endpoints(e):
+    A = max(abs(g(a,1,10)) for a in (e,1-e))
+    B = max(abs(g(a,10,1)) for a in (e,1-e))
+    assert A*B == (10-11*e)*(1-2*e)/(1+9*e)
+    return A*B
+def history(first,second):
+    x, y = F(1), F(0)
+    xs = [x]
+    for n in range(8):
+        a = [first, second][n%2]
+        u, v = g(a,1,10)*y, g(a,10,1)*x
+        assert a*(u-y)+(1-a)*(u+10*y) == 0
+        assert a*(v-x)+(1-a)*(10*v+x) == 0
+        x, y = u, v
+        if n%2:
+            xs.append(x)
+    return xs
+for e in map(F, ["1/10","1/4","3/10","1/2"]):
+    q = endpoints(e)
+    z = history(1-e,e)
+    assert all(abs(v) == q**i for i,v in enumerate(z))
+    print(e, q, *[f"{float(a):.6g}" for a in z])
+for a in map(F, ["1/10","9/10"]):
+    z = history(a,a)
+    print("frozen", a, *[f"{float(v):.6g}" for v in z])
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.ticker import FixedLocator, LogFormatterMathtext
+
+plt.rcParams.update({"font.family":"DejaVu Sans", "font.size":10, "pdf.fonttype":42,
+    "axes.spines.right":False, "axes.spines.top":False, "axes.edgecolor":"#46505a",
+    "axes.labelcolor":"#182331", "axes.titlepad":13, "xtick.color":"#36424b",
+    "ytick.color":"#36424b", "axes.labelpad":6, "axes.linewidth":0.8,
+    "lines.solid_capstyle":"round", "legend.handlelength":2.9})
+fig, axes = plt.subplots(1, 3, figsize=(12.2,4.25))
+fig.subplots_adjust(left=.063, right=.978, bottom=.295, top=.857, wspace=.445)
+colors = ["#156399","#715390","#b64518","#007e6d"]
+params = [("1/10","1/10"),("9/10","9/10"),("9/10","1/10"),("7/10","3/10")]
+styles = [("-", "o"),("--", "s"),("-", "D"),("-.", "^")]
+labels = ["Fixed  0.1", "Fixed  0.9", "Alternating  0.9, 0.1", "Alternating  0.7, 0.3"]
+x = np.linspace(-1,0,9)
+for i,((p,r),(ls,m),c) in enumerate(zip(params,styles,colors)):
+    z = np.array([float(a) for a in history(F(p),F(r))])
+    kw = dict(color=c, marker=m, ls=ls, lw=1.85, ms=5, mew=1.25, mfc="white")
+    axes[0].plot(x,z[1]*(x+1),markevery=2,**kw)
+    axes[1].plot(range(0,9,2),abs(z),label=labels[i],**kw)
+axes[0].set(xlim=(-1.03,.04),ylim=(-4.1,1.18),xticks=[-1,-.75,-.5,-.25,0],
+            xlabel=r"Position $\xi$ in the left interval", ylabel=r"Solution $u_2(\xi)$")
+axes[1].set(yscale="log",xticks=range(0,9,2),ylim=(6e-7,7e2),
+            xlabel=r"Parallel step $n$ (even)",ylabel=r"Left trace error $|x_n|$")
+axes[1].yaxis.set_major_locator(FixedLocator(10.**np.arange(-6,3,2)))
+axes[1].yaxis.set_major_formatter(LogFormatterMathtext())
+p = axes[2]
+d = np.linspace(.05,.5,601)
+q = (10-11*d)*(1-2*d)/(1+9*d)
+cut = (20-np.sqrt(202))/22
+p.axvspan(cut,.5,color="#e1f3ee",zorder=-2)
+p.axhline(1,color="#485660",lw=1,ls="--")
+p.axvline(cut,color="#647787",lw=1,ls=":")
+p.plot(d,q,color="#263747",lw=1.95)
+for i,e in enumerate([F(1,10),F(3,10)],2):
+    p.plot(float(e),float(endpoints(e)),marker=styles[i][1],mfc="white",
+           color=colors[i],markersize=6.5,mew=1.8)
+p.plot(cut,1,"o",ms=4,color="#263747")
+p.annotate(r"$e_* \approx 0.2631$",xy=(cut,1),xytext=(.278,2.12),fontsize=10,
+           arrowprops=dict(arrowstyle="-",lw=.85,color="#485660"))
+p.text(.379,4.56,"All schedules\nconverge",color="#006854",ha="center",va="center",fontsize=10)
+p.set(xlim=(.05,.5),ylim=(-.08,6.17),xticks=[.1,.2,.3,.4,.5],
+      xlabel=r"Margin $e$ in $[e, 1-e]$",ylabel=r"Two-step bound $P Q$")
+for i,(ax,title) in enumerate(zip(axes,["After two steps","Convergence or growth","Stability under switching"])):
+    ax.set_title("("+chr(97+i)+")   "+title,loc="left",fontweight="semibold",
+                 color="#182331",fontsize=11.5)
+    ax.set_axisbelow(True)
+    ax.grid(axis="y",lw=.6,color="#d9e0e5")
+    ax.tick_params(length=3.3,labelsize=9.5)
+fig.legend(*axes[1].get_legend_handles_labels(),loc="lower center",ncol=4,
+           frameon=False,bbox_to_anchor=(.5,.021),columnspacing=2.75)
+fig.savefig("robin.pdf",metadata={"CreationDate":None,"ModDate":None})
+fig.savefig("robin.png",dpi=600)
+fig.savefig("preview.png",dpi=120)
+plt.close(fig)
+```
+
+</details>
+
+### What if the Robin solves are imperfect?
+
+For any proposed traces let both lagged equations evaluated with **true** impedances have absolute residual at most $\rho\ge0$. With weights in $[l,r]$, dividing by the two denominators bounds each additive trace error by $\rho/l$. Write $E_n=\max(|x_n|,|y_n|)$, $q=PQ$ and $C=(1+\max(P,Q))\rho/l$. Substitution and the triangle inequality give
+
+$$
+E_{n+2}\le qE_n+C,\qquad
+E_{m+2k}\le q^k E_m+\frac{C}{1-q}(1-q^k)\quad(q<1).
+$$
+
+`physical_error`, `perturbed_stride` and `noisy_rate` prove the estimate for arbitrary trace sequences under the stated checks. The limiting upper bound is $C/(1-q)$. Replacing the true reaction by a prediction in the check requires a separate estimate on the prediction error.
+
+## Replaying the transmission proofs
+
+The disk, interface and switching proofs form a second README supplement, `Research.lean`. It imports the pinned project modules and Mathlib. It is independent of [`Companion.lean`](#replaying-the-additional-proofs). Both supplements have their own audits. The core inventory, website and CI cover the 51 core modules.
+
+**Local verification, 2026-12-15.** Lean 4.36.0 and [Mathlib fc4f59e](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). Compilation with implicit variables disabled and warnings as errors, `leanchecker -v Research`, a full axiom traversal and 277 individual `#print axioms` queries passed. The audit found only `propext`, `Classical.choice` and `Quot.sound`.
+
+| Namespace under `DDM` | Named theorems | Definitions | Result to inspect |
+|---|---:|---:|---|
+| `Disk` | 29 | 6 | `diameter` |
+| `DiskSquare` | 92 | 31 | `classical`, `inexact_stop`, `inexact_uniform` |
+| `LearnedRobin` | 21 | 7 | `pair_iff`, `lagged_bound` |
+| `InterfaceCheck` | 7 | 4 | `tent`, `recover` |
+| `PoissonCertificate` | 11 | 9 | `certificate`, `saturates` |
+| `ParallelRobin` | 43 | 17 | `threshold`, `divergent_fields`, `noisy_rate` |
+| **Research module** | **203** | **74** | **366 declarations including generated helpers** |
+
+**Reading the proof graph.** Each arrow below points from a theorem to a direct reference in its Lean proof term. The diagram shows selected paths. The complete project adjacency below also counts type references and generated declarations. Literature links and analogies between algorithms are separate.
+
+```mermaid
+flowchart LR
+  subgraph Geo["Overlapping domains"]
+    G1["classical"] --> G2["dirichlet"]
+    G2 --> G3["build"]
+    G3 --> G4["uniform"]
+    G4 --> G5["rate"]
+    G5 --> G6["contraction"]
+    G6 --> G7["bottom_bound"]
+    G7 --> G8["Disk.diameter"]
+    G9["inexact_stop"] --> G10["inexact_step"]
+    G10 --> G11["exchange_bound"]
+    G11 --> G8
+  end
+  subgraph Check["Field error"]
+    C1["certificate"] --> C2["pointwise"]
+    C2 --> C3["signed"]
+    C1 --> C4["lagged_bound"]
+    C4 --> C5["trace_bound"]
+    C4 --> C6["flux_bound"]
+  end
+  subgraph Time["Parallel Robin"]
+    T1["threshold"] --> T2["shared_iff"]
+    T2 --> T3["necessary"]
+    T3 --> T4["law"]
+    T2 --> T5["sufficient"]
+    T5 --> T6["ceiling"]
+    T7["divergent_fields"] --> T8["switching"]
+    T8 --> T9["resonance"]
+    T10["noisy_rate"] --> T11["perturbed_stride"]
+    T11 --> T6
+  end
+```
+
+<details>
+<summary>All 1,419 direct project references, including 116 into the core</summary>
+
+Each line groups the direct targets of one source. Of these edges, 1,075 connect two named declarations of `Research`. The remaining edges include generated helpers and references into existing modules. The JSON produced by the script retains the exact type and body references separately, including external library constants.
+
+```text
+DDM.Alternating.delta.eq_1 -> DDM.Alternating.delta
+DDM.Disk.analytic -> DDM.Disk.hol, DDM.Disk.off, DDM.Disk.trace
+DDM.Disk.avg.eq_1 -> DDM.Disk.avg
+DDM.Disk.boundary -> DDM.Disk.avg, DDM.Disk.extend
+DDM.Disk.bounded -> DDM.Disk.extend, DDM.Disk.sandwich, DDM.Disk.trace
+DDM.Disk.compare -> DDM.Disk.extend, DDM.Disk.fixed, DDM.Disk.order, DDM.Disk.trace
+DDM.Disk.diameter -> DDM.Disk.difference, DDM.Disk.extend, DDM.Disk.half, DDM.Disk.trace
+DDM.Disk.difference -> DDM.Disk.boundary, DDM.Disk.extend, DDM.Disk.interior, DDM.Disk.regular, DDM.Disk.trace, DDM.Disk.unique
+DDM.Disk.dirichlet -> DDM.Disk.boundary, DDM.Disk.extend, DDM.Disk.regular, DDM.Disk.trace, DDM.Disk.unique
+DDM.Disk.extend -> DDM.Disk.avg
+DDM.Disk.extend.eq_1 -> DDM.Disk.avg, DDM.Disk.extend
+DDM.Disk.fixed -> DDM.Disk.avg, DDM.Disk.boundary, DDM.Disk.extend, DDM.Disk.inner_value, DDM.Disk.reproduce
+DDM.Disk.half -> DDM.Disk.avg, DDM.Disk.avg.eq_1, DDM.Disk.boundary, DDM.Disk.bounded, DDM.Disk.extend, DDM.Disk.inner_value, DDM.Disk.integrable, DDM.Disk.mirror, DDM.Disk.reflect, DDM.Disk.reflected, DDM.Disk.symmetry, DDM.Disk.trace
+DDM.Disk.inner_value -> DDM.Disk.avg, DDM.Disk.extend
+DDM.Disk.integrable -> DDM.Disk.off, DDM.Disk.trace
+DDM.Disk.interior -> DDM.Disk.analytic, DDM.Disk.extend, DDM.Disk.hol, DDM.Disk.real_part, DDM.Disk.trace
+DDM.Disk.mass -> DDM.Disk.avg, DDM.Disk.avg.eq_1, DDM.Disk.reproduce
+DDM.Disk.modulus -> DDM.Disk.extend, DDM.Disk.peak, DDM.Disk.peak_boundary, DDM.Disk.peak_harmonic, DDM.Disk.sandwich, DDM.Disk.trace
+DDM.Disk.order -> DDM.Disk.avg, DDM.Disk.boundary, DDM.Disk.extend, DDM.Disk.inner_value, DDM.Disk.integrable, DDM.Disk.positive, DDM.Disk.trace
+DDM.Disk.peak -> DDM.Disk.peak._proof_1
+DDM.Disk.peak.eq_1 -> DDM.Disk.peak, DDM.Disk.peak._proof_1
+DDM.Disk.peak_boundary -> DDM.Disk.peak, DDM.Disk.peak._proof_1, DDM.Disk.peak.eq_1
+DDM.Disk.peak_harmonic -> DDM.Disk.peak, DDM.Disk.peak._proof_1
+DDM.Disk.real_part -> DDM.Disk.avg, DDM.Disk.avg.eq_1, DDM.Disk.extend, DDM.Disk.hol, DDM.Disk.inner_value, DDM.Disk.off, DDM.Disk.trace
+DDM.Disk.reflect.eq_1 -> DDM.Disk.reflect
+DDM.Disk.reflected -> DDM.Disk.mirror, DDM.Disk.reflect, DDM.Disk.trace
+DDM.Disk.regular -> DDM.Disk.extend, DDM.Disk.interior, DDM.Disk.rim, DDM.Disk.trace
+DDM.Disk.reproduce -> DDM.Disk.avg
+DDM.Disk.rim -> DDM.Disk.boundary, DDM.Disk.extend, DDM.Disk.modulus, DDM.Disk.peak, DDM.Disk.peak._proof_1, DDM.Disk.peak_boundary, DDM.Disk.trace
+DDM.Disk.sandwich -> DDM.Disk.compare, DDM.Disk.extend, DDM.Disk.fixed, DDM.Disk.order, DDM.Disk.trace
+DDM.Disk.stable -> DDM.Disk.bounded, DDM.Disk.difference, DDM.Disk.extend, DDM.Disk.trace
+DDM.Disk.symmetry -> DDM.Disk.avg, DDM.Disk.reflect
+DDM.Disk.unique -> DDM.Disk.avg, DDM.Disk.avg.eq_1, DDM.Disk.boundary, DDM.Disk.extend, DDM.Disk.inner_value
+DDM.DiskSquare.Above -> DDM.Maximum.Curves
+DDM.DiskSquare.ApproxDisk -> DDM.DiskSquare.LocalDefect, DDM.DiskSquare.arc, DDM.DiskSquare.closedDisk, DDM.DiskSquare.coord, DDM.DiskSquare.openDisk
+DDM.DiskSquare.ApproxSquare -> DDM.DiskSquare.LocalDefect, DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.exchange, DDM.DiskSquare.openSquare, DDM.Maximum.box
+DDM.DiskSquare.Curved -> DDM.Maximum.Curves
+DDM.DiskSquare.Inexact -> DDM.DiskSquare.ApproxDisk, DDM.DiskSquare.ApproxSquare, DDM.DiskSquare.Valid, DDM.DiskSquare.allowance
+DDM.DiskSquare.LocalDefect -> DDM.Maximum.Curves
+DDM.DiskSquare.Solution -> DDM.DiskSquare.Curved, DDM.DiskSquare.region, DDM.DiskSquare.room
+DDM.DiskSquare.Update -> DDM.Dirichlet.Solves, DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.bottom
+DDM.DiskSquare.Valid -> DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.point, DDM.Maximum.box
+DDM.DiskSquare.agreement -> DDM.Disk.boundary, DDM.Disk.extend, DDM.Disk.peak._proof_1, DDM.Disk.trace, DDM.DiskSquare.Update, DDM.DiskSquare.Valid, DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.arc, DDM.DiskSquare.arc_trace, DDM.DiskSquare.arc_upper, DDM.DiskSquare.bottom, DDM.DiskSquare.bottom.eq_1, DDM.DiskSquare.cap, DDM.DiskSquare.cap_compact, DDM.DiskSquare.closedDisk, DDM.DiskSquare.coord, DDM.DiskSquare.coord_floor, DDM.DiskSquare.coord_im, DDM.DiskSquare.diskField, DDM.DiskSquare.diskField.eq_1, DDM.DiskSquare.disk_cont, DDM.DiskSquare.disk_curved, DDM.DiskSquare.inside, DDM.DiskSquare.inside_box, DDM.DiskSquare.inside_cap, DDM.DiskSquare.inside_open, DDM.DiskSquare.next_valid, DDM.DiskSquare.point, DDM.DiskSquare.point_coord, DDM.DiskSquare.uniqueness, DDM.Maximum.Curves, DDM.Maximum.Harmonic, DDM.Maximum.box
+DDM.DiskSquare.allowance -> DDM.Disk.peak._proof_1, DDM.DiskSquare.Valid._proof_1
+DDM.DiskSquare.arc -> DDM.DiskSquare.point
+DDM.DiskSquare.arc.eq_1 -> DDM.DiskSquare.arc, DDM.DiskSquare.point
+DDM.DiskSquare.arc_bound -> DDM.DiskSquare.Valid, DDM.DiskSquare.arc, DDM.DiskSquare.arc_lower, DDM.DiskSquare.arc_upper, DDM.DiskSquare.in_square, DDM.DiskSquare.point, DDM.Maximum.box
+DDM.DiskSquare.arc_lower -> DDM.DiskSquare.arc, DDM.DiskSquare.point
+DDM.DiskSquare.arc_trace -> DDM.Disk.trace, DDM.DiskSquare.Valid, DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.arc, DDM.DiskSquare.in_square, DDM.DiskSquare.point, DDM.DiskSquare.point_cont, DDM.Maximum.box
+DDM.DiskSquare.arc_upper -> DDM.DiskSquare.Valid, DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.arc, DDM.DiskSquare.point, DDM.Maximum.box
+DDM.DiskSquare.attained -> DDM.DiskSquare.Valid, DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.point, DDM.Maximum.box
+DDM.DiskSquare.barrier -> DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.rad
+DDM.DiskSquare.barrier_sub -> DDM.DiskSquare.Above, DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.barrier, DDM.DiskSquare.rad, DDM.Maximum.Curves, DDM.Maximum.perturb
+DDM.DiskSquare.bottom -> DDM.Disk.extend, DDM.Disk.peak._proof_1, DDM.DiskSquare.arc
+DDM.DiskSquare.bottom.eq_1 -> DDM.Disk.extend, DDM.Disk.peak._proof_1, DDM.DiskSquare.arc, DDM.DiskSquare.bottom
+DDM.DiskSquare.bottom_bound -> DDM.Disk.diameter, DDM.Disk.extend, DDM.Disk.peak._proof_1, DDM.Disk.trace, DDM.DiskSquare.Valid, DDM.DiskSquare.arc, DDM.DiskSquare.arc_bound, DDM.DiskSquare.arc_lower, DDM.DiskSquare.arc_trace, DDM.DiskSquare.bottom, DDM.DiskSquare.on_cut, DDM.Maximum.box
+DDM.DiskSquare.bottom_cont -> DDM.Disk.extend, DDM.Disk.regular, DDM.Disk.trace, DDM.DiskSquare.Valid, DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.arc, DDM.DiskSquare.arc_trace, DDM.DiskSquare.bottom, DDM.DiskSquare.contact, DDM.DiskSquare.on_cut, DDM.DiskSquare.point, DDM.Maximum.box
+DDM.DiskSquare.box_closed -> DDM.Maximum.box
+DDM.DiskSquare.build -> DDM.Disk.extend, DDM.Disk.trace, DDM.DiskSquare.Curved, DDM.DiskSquare.Solution, DDM.DiskSquare.Update, DDM.DiskSquare.Valid, DDM.DiskSquare.arc, DDM.DiskSquare.combine, DDM.DiskSquare.exists_fixed, DDM.DiskSquare.induced, DDM.DiskSquare.iterate, DDM.DiskSquare.point, DDM.DiskSquare.region, DDM.DiskSquare.room, DDM.DiskSquare.solve_union, DDM.DiskSquare.uniform, DDM.Maximum.box
+DDM.DiskSquare.cap -> DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.closedDisk, DDM.Maximum.box
+DDM.DiskSquare.cap_compact -> DDM.DiskSquare.cap, DDM.DiskSquare.closedDisk, DDM.DiskSquare.disk_closed, DDM.Maximum.box
+DDM.DiskSquare.classical -> DDM.DiskSquare.Curved, DDM.DiskSquare.Solution, DDM.DiskSquare.coord, DDM.DiskSquare.coord_cont, DDM.DiskSquare.coord_frontier, DDM.DiskSquare.coord_point, DDM.DiskSquare.dirichlet, DDM.DiskSquare.domain, DDM.DiskSquare.domain_closure, DDM.DiskSquare.domain_frontier, DDM.DiskSquare.of_harmonic, DDM.DiskSquare.point, DDM.DiskSquare.region, DDM.DiskSquare.regularity, DDM.DiskSquare.room
+DDM.DiskSquare.closedDisk -> DDM.DiskSquare.coord
+DDM.DiskSquare.closedDisk.eq_1 -> DDM.DiskSquare.closedDisk, DDM.DiskSquare.coord
+DDM.DiskSquare.combine -> DDM.DiskSquare.closedDisk, DDM.DiskSquare.diskField
+DDM.DiskSquare.combine.eq_1 -> DDM.DiskSquare.closedDisk, DDM.DiskSquare.combine, DDM.DiskSquare.diskField
+DDM.DiskSquare.combine_cont -> DDM.Disk.trace, DDM.DiskSquare.Update, DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.bottom, DDM.DiskSquare.box_closed, DDM.DiskSquare.closedDisk, DDM.DiskSquare.combine, DDM.DiskSquare.diskField, DDM.DiskSquare.disk_closed, DDM.DiskSquare.disk_cont, DDM.DiskSquare.next_valid, DDM.DiskSquare.on_disk, DDM.DiskSquare.on_square, DDM.DiskSquare.region, DDM.Maximum.Curves, DDM.Maximum.Harmonic, DDM.Maximum.box
+DDM.DiskSquare.combine_curved -> DDM.Disk.extend, DDM.Disk.trace, DDM.DiskSquare.Curved, DDM.DiskSquare.Update, DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.arc, DDM.DiskSquare.arc_trace, DDM.DiskSquare.bottom, DDM.DiskSquare.closedDisk, DDM.DiskSquare.combine, DDM.DiskSquare.coord, DDM.DiskSquare.coord_cont, DDM.DiskSquare.curved_congr, DDM.DiskSquare.disk_curved, DDM.DiskSquare.next_valid, DDM.DiskSquare.on_disk, DDM.DiskSquare.on_square, DDM.DiskSquare.room, DDM.Maximum.Curves, DDM.Maximum.Harmonic, DDM.Maximum.box
+DDM.DiskSquare.comparison -> DDM.DiskSquare.Above, DDM.DiskSquare.Curved, DDM.DiskSquare.subcomparison, DDM.Maximum.Curves
+DDM.DiskSquare.contact -> DDM.Disk.boundary, DDM.Disk.extend, DDM.Disk.peak._proof_1, DDM.DiskSquare.Valid, DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.arc, DDM.DiskSquare.arc_lower, DDM.DiskSquare.on_rim, DDM.DiskSquare.point, DDM.Maximum.box
+DDM.DiskSquare.contraction -> DDM.Dirichlet.stability, DDM.Disk.trace, DDM.DiskSquare.Update, DDM.DiskSquare.Valid, DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.bottom, DDM.DiskSquare.bottom_bound, DDM.Maximum.Harmonic, DDM.Maximum.box
+DDM.DiskSquare.coord -> DDM.Disk.peak._proof_1, DDM.Interior.pt
+DDM.DiskSquare.coord.eq_1 -> DDM.Disk.peak._proof_1, DDM.DiskSquare.coord, DDM.Interior.pt
+DDM.DiskSquare.coord_cont -> DDM.Disk.peak._proof_1, DDM.DiskSquare.coord, DDM.Interior.pt, DDM.Interior.pt_continuous
+DDM.DiskSquare.coord_floor -> DDM.Disk.peak._proof_1, DDM.DiskSquare.coord, DDM.Interior.pt
+DDM.DiskSquare.coord_frontier -> DDM.DiskSquare.coord, DDM.DiskSquare.domain, DDM.DiskSquare.domain_frontier, DDM.DiskSquare.point, DDM.DiskSquare.point_coord, DDM.DiskSquare.room
+DDM.DiskSquare.coord_im -> DDM.DiskSquare.coord
+DDM.DiskSquare.coord_point -> DDM.Disk.peak._proof_1, DDM.DiskSquare.coord, DDM.DiskSquare.point, DDM.Interior.pt
+DDM.DiskSquare.coord_re -> DDM.Disk.peak._proof_1, DDM.DiskSquare.coord
+DDM.DiskSquare.curved_congr -> DDM.DiskSquare.Curved, DDM.DiskSquare.curves_congr, DDM.Maximum.Curves
+DDM.DiskSquare.curved_sub -> DDM.Alternating.curvature_sub, DDM.DiskSquare.Curved, DDM.Maximum.Curves
+DDM.DiskSquare.curves_congr -> DDM.Maximum.Curves, DDM.Maximum.Curves._proof_1
+DDM.DiskSquare.dirichlet -> DDM.Disk.extend, DDM.DiskSquare.Solution, DDM.DiskSquare.Update, DDM.DiskSquare.Valid, DDM.DiskSquare.arc, DDM.DiskSquare.build, DDM.DiskSquare.combine, DDM.DiskSquare.iterate, DDM.DiskSquare.point, DDM.DiskSquare.region, DDM.DiskSquare.room, DDM.DiskSquare.solution_unique, DDM.Maximum.box
+DDM.DiskSquare.diskField -> DDM.Disk.extend, DDM.DiskSquare.arc, DDM.DiskSquare.coord
+DDM.DiskSquare.diskField.eq_1 -> DDM.Disk.extend, DDM.DiskSquare.arc, DDM.DiskSquare.coord, DDM.DiskSquare.diskField
+DDM.DiskSquare.disk_closed -> DDM.DiskSquare.closedDisk, DDM.DiskSquare.coord, DDM.DiskSquare.coord_cont
+DDM.DiskSquare.disk_cont -> DDM.Disk.extend, DDM.Disk.regular, DDM.Disk.trace, DDM.DiskSquare.Valid, DDM.DiskSquare.arc, DDM.DiskSquare.arc_trace, DDM.DiskSquare.closedDisk, DDM.DiskSquare.coord, DDM.DiskSquare.coord_cont, DDM.DiskSquare.diskField
+DDM.DiskSquare.disk_curved -> DDM.Disk.analytic, DDM.Disk.extend, DDM.Disk.hol, DDM.Disk.real_part, DDM.Disk.trace, DDM.DiskSquare.Curved, DDM.DiskSquare.coord, DDM.DiskSquare.coord_cont, DDM.Interior.chart, DDM.Interior.val
+DDM.DiskSquare.disk_defect -> DDM.Disk.boundary, DDM.Disk.extend, DDM.Disk.trace, DDM.DiskSquare.ApproxDisk, DDM.DiskSquare.LocalDefect, DDM.DiskSquare.Valid, DDM.DiskSquare.arc, DDM.DiskSquare.arc_trace, DDM.DiskSquare.closedDisk, DDM.DiskSquare.closedDisk.eq_1, DDM.DiskSquare.coord, DDM.DiskSquare.coord_cont, DDM.DiskSquare.diskField, DDM.DiskSquare.diskField.eq_1, DDM.DiskSquare.disk_cont, DDM.DiskSquare.disk_curved, DDM.DiskSquare.disk_radius, DDM.DiskSquare.image_disk, DDM.DiskSquare.local_error, DDM.DiskSquare.openDisk, DDM.DiskSquare.point, DDM.DiskSquare.point_cont
+DDM.DiskSquare.disk_global -> DDM.Disk.stable, DDM.Disk.trace, DDM.DiskSquare.ApproxDisk, DDM.DiskSquare.Valid, DDM.DiskSquare.arc, DDM.DiskSquare.arc_bound, DDM.DiskSquare.arc_trace, DDM.DiskSquare.closedDisk, DDM.DiskSquare.coord, DDM.DiskSquare.diskField, DDM.DiskSquare.disk_defect, DDM.Maximum.box
+DDM.DiskSquare.disk_radius -> DDM.DiskSquare.closedDisk, DDM.DiskSquare.coord, DDM.DiskSquare.coord_im, DDM.DiskSquare.coord_re, DDM.DiskSquare.rad
+DDM.DiskSquare.distance_bound -> DDM.DiskSquare.Valid, DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.point, DDM.Maximum.box
+DDM.DiskSquare.domain -> DDM.DiskSquare.point, DDM.DiskSquare.room
+DDM.DiskSquare.domain.eq_1 -> DDM.DiskSquare.domain, DDM.DiskSquare.point, DDM.DiskSquare.room
+DDM.DiskSquare.domain_closure -> DDM.DiskSquare.coord, DDM.DiskSquare.coord_cont, DDM.DiskSquare.coord_point, DDM.DiskSquare.domain, DDM.DiskSquare.point, DDM.DiskSquare.point_cont, DDM.DiskSquare.point_coord, DDM.DiskSquare.region, DDM.DiskSquare.region_compact, DDM.DiskSquare.room, DDM.DiskSquare.room_closure
+DDM.DiskSquare.domain_frontier -> DDM.DiskSquare.domain, DDM.DiskSquare.domain_closure, DDM.DiskSquare.domain_open, DDM.DiskSquare.point, DDM.DiskSquare.region, DDM.DiskSquare.room, DDM.DiskSquare.room_skin
+DDM.DiskSquare.domain_open -> DDM.DiskSquare.domain, DDM.DiskSquare.point, DDM.DiskSquare.point_cont, DDM.DiskSquare.room, DDM.DiskSquare.room_open
+DDM.DiskSquare.exchange -> DDM.Disk.peak._proof_1
+DDM.DiskSquare.exchange.eq_1 -> DDM.Disk.peak._proof_1, DDM.DiskSquare.exchange
+DDM.DiskSquare.exchange_bound -> DDM.Disk.diameter, DDM.Disk.peak._proof_1, DDM.Disk.trace, DDM.DiskSquare.ApproxDisk, DDM.DiskSquare.Valid, DDM.DiskSquare.arc, DDM.DiskSquare.arc_bound, DDM.DiskSquare.arc_lower, DDM.DiskSquare.arc_trace, DDM.DiskSquare.coord, DDM.DiskSquare.coord_floor, DDM.DiskSquare.coord_im, DDM.DiskSquare.diskField, DDM.DiskSquare.disk_defect, DDM.DiskSquare.exchange, DDM.DiskSquare.on_cut, DDM.Maximum.box
+DDM.DiskSquare.exchange_exact -> DDM.Disk.extend, DDM.Disk.peak._proof_1, DDM.DiskSquare.Update, DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.arc, DDM.DiskSquare.bottom, DDM.DiskSquare.coord, DDM.DiskSquare.coord_floor, DDM.DiskSquare.diskField, DDM.DiskSquare.exchange, DDM.DiskSquare.openSquare, DDM.Maximum.Harmonic, DDM.Maximum.box
+DDM.DiskSquare.exists_fixed -> DDM.Dirichlet.Solves, DDM.Disk.trace, DDM.DiskSquare.Update, DDM.DiskSquare.Valid, DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.bottom, DDM.DiskSquare.bottom_bound, DDM.DiskSquare.contraction, DDM.DiskSquare.in_square, DDM.DiskSquare.iterate, DDM.DiskSquare.next_valid, DDM.DiskSquare.point, DDM.DiskSquare.possible, DDM.DiskSquare.run, DDM.DiskSquare.trajectory, DDM.Maximum.box
+DDM.DiskSquare.expand.eq_1 -> DDM.DiskSquare.expand
+DDM.DiskSquare.expand_sphere -> DDM.DiskSquare.expand, DDM.DiskSquare.expand.eq_1
+DDM.DiskSquare.fixed_unique -> DDM.Disk.trace, DDM.DiskSquare.Update, DDM.DiskSquare.contraction, DDM.DiskSquare.distance_bound, DDM.DiskSquare.next_valid, DDM.Maximum.box
+DDM.DiskSquare.image_disk -> DDM.DiskSquare.coord, DDM.DiskSquare.coord_point, DDM.DiskSquare.point, DDM.DiskSquare.point_coord
+DDM.DiskSquare.in_square -> DDM.DiskSquare.point, DDM.Maximum.box
+DDM.DiskSquare.increments -> DDM.Alternating.delta, DDM.Disk.trace, DDM.DiskSquare.Update, DDM.DiskSquare.Valid, DDM.DiskSquare.contraction, DDM.DiskSquare.iterate, DDM.DiskSquare.iterate._proof_1, DDM.DiskSquare.run, DDM.Maximum.box
+DDM.DiskSquare.induced -> DDM.Disk.trace, DDM.DiskSquare.Valid, DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.point, DDM.DiskSquare.point_cont, DDM.Maximum.box
+DDM.DiskSquare.inexact_step -> DDM.Disk.peak._proof_1, DDM.Disk.trace, DDM.DiskSquare.ApproxDisk, DDM.DiskSquare.ApproxSquare, DDM.DiskSquare.LocalDefect, DDM.DiskSquare.Update, DDM.DiskSquare.Valid, DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.allowance, DDM.DiskSquare.bottom, DDM.DiskSquare.diskField, DDM.DiskSquare.exchange, DDM.DiskSquare.exchange_bound, DDM.DiskSquare.exchange_exact, DDM.DiskSquare.local_error, DDM.DiskSquare.next_valid, DDM.DiskSquare.openSquare, DDM.DiskSquare.square_radius, DDM.Maximum.Curves, DDM.Maximum.Harmonic, DDM.Maximum.box
+DDM.DiskSquare.inexact_stop -> DDM.Disk.trace, DDM.DiskSquare.ApproxDisk, DDM.DiskSquare.ApproxSquare, DDM.DiskSquare.Update, DDM.DiskSquare.Valid, DDM.DiskSquare.allowance, DDM.DiskSquare.attained, DDM.DiskSquare.closedDisk, DDM.DiskSquare.diskField, DDM.DiskSquare.disk_global, DDM.DiskSquare.inexact_step, DDM.DiskSquare.next_valid, DDM.Maximum.box
+DDM.DiskSquare.inexact_uniform -> DDM.Disk.trace, DDM.DiskSquare.ApproxDisk, DDM.DiskSquare.ApproxSquare, DDM.DiskSquare.Inexact, DDM.DiskSquare.Update, DDM.DiskSquare.Valid, DDM.DiskSquare.allowance, DDM.DiskSquare.closedDisk, DDM.DiskSquare.diskField, DDM.DiskSquare.distance_bound, DDM.DiskSquare.next_valid, DDM.DiskSquare.propagation, DDM.DiskSquare.radius, DDM.DiskSquare.radius_limit, DDM.Maximum.box
+DDM.DiskSquare.inside -> DDM.DiskSquare.coord
+DDM.DiskSquare.inside_box -> DDM.DiskSquare.coord, DDM.DiskSquare.coord_im, DDM.DiskSquare.coord_re, DDM.DiskSquare.inside
+DDM.DiskSquare.inside_cap -> DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.cap, DDM.DiskSquare.closedDisk, DDM.DiskSquare.coord, DDM.DiskSquare.coord_im, DDM.DiskSquare.in_square, DDM.DiskSquare.inside, DDM.DiskSquare.point, DDM.DiskSquare.point_coord, DDM.Maximum.box
+DDM.DiskSquare.inside_open -> DDM.DiskSquare.coord, DDM.DiskSquare.coord_cont, DDM.DiskSquare.inside
+DDM.DiskSquare.inverse_scale -> DDM.DiskSquare.expand, DDM.DiskSquare.expand.eq_1, DDM.DiskSquare.shrink, DDM.DiskSquare.shrink.eq_1
+DDM.DiskSquare.iterate -> DDM.DiskSquare.iterate._f
+DDM.DiskSquare.iterate._f -> DDM.DiskSquare.Update, DDM.DiskSquare.iterate.match_1
+DDM.DiskSquare.iterate._sunfold -> DDM.DiskSquare.Update, DDM.DiskSquare.iterate, DDM.DiskSquare.iterate._proof_1, DDM.DiskSquare.iterate.match_1
+DDM.DiskSquare.iterate._unsafe_rec -> DDM.DiskSquare.Update, DDM.DiskSquare.iterate._unsafe_rec, DDM.DiskSquare.iterate.match_1
+DDM.DiskSquare.iterate.eq_1 -> DDM.DiskSquare.iterate
+DDM.DiskSquare.iterate.eq_2 -> DDM.DiskSquare.Update, DDM.DiskSquare.iterate, DDM.DiskSquare.iterate._proof_1
+DDM.DiskSquare.lift_chart -> DDM.DiskSquare.Curved, DDM.DiskSquare.coord, DDM.Interior.chart
+DDM.DiskSquare.local_error -> DDM.Alternating.curvature_sub, DDM.DiskSquare.Above, DDM.DiskSquare.Curved, DDM.DiskSquare.LocalDefect, DDM.DiskSquare.one_sided, DDM.DiskSquare.rad, DDM.Maximum.Curves
+DDM.DiskSquare.next_valid -> DDM.Disk.boundary, DDM.Disk.extend, DDM.Disk.peak._proof_1, DDM.DiskSquare.Update, DDM.DiskSquare.Valid, DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.arc, DDM.DiskSquare.arc_lower, DDM.DiskSquare.bottom, DDM.DiskSquare.bottom.eq_1, DDM.DiskSquare.in_square, DDM.DiskSquare.point, DDM.Maximum.Curves, DDM.Maximum.Harmonic, DDM.Maximum.box
+DDM.DiskSquare.of_harmonic -> DDM.DiskSquare.Curved, DDM.DiskSquare.Solution, DDM.DiskSquare.coord, DDM.DiskSquare.coord_cont, DDM.DiskSquare.coord_frontier, DDM.DiskSquare.domain, DDM.DiskSquare.domain.eq_1, DDM.DiskSquare.domain_closure, DDM.DiskSquare.lift_chart, DDM.DiskSquare.point, DDM.DiskSquare.point_coord, DDM.DiskSquare.region, DDM.DiskSquare.room, DDM.DiskSquare.small_ball
+DDM.DiskSquare.on_disk -> DDM.DiskSquare.closedDisk, DDM.DiskSquare.combine, DDM.DiskSquare.diskField
+DDM.DiskSquare.on_square -> DDM.Disk.trace, DDM.DiskSquare.Update, DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.agreement, DDM.DiskSquare.closedDisk, DDM.DiskSquare.combine, DDM.DiskSquare.diskField, DDM.Maximum.box
+DDM.DiskSquare.one_sided -> DDM.DiskSquare.Above, DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.barrier, DDM.DiskSquare.barrier_sub, DDM.DiskSquare.rad, DDM.DiskSquare.subcomparison
+DDM.DiskSquare.openDisk -> DDM.DiskSquare.coord
+DDM.DiskSquare.openSquare -> DDM.DiskSquare.Valid._proof_1
+DDM.DiskSquare.point -> DDM.Disk.peak._proof_1
+DDM.DiskSquare.point.eq_1 -> DDM.Disk.peak._proof_1, DDM.DiskSquare.point
+DDM.DiskSquare.point_cont -> DDM.Disk.peak._proof_1, DDM.DiskSquare.point
+DDM.DiskSquare.point_coord -> DDM.Disk.peak._proof_1, DDM.DiskSquare.coord, DDM.DiskSquare.point
+DDM.DiskSquare.possible -> DDM.Boundary.Data, DDM.Dirichlet.data_of_continuous, DDM.Dirichlet.exists_solution, DDM.Disk.extend, DDM.Disk.peak._proof_1, DDM.Disk.trace, DDM.DiskSquare.Update, DDM.DiskSquare.Valid, DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.arc, DDM.DiskSquare.bottom, DDM.DiskSquare.bottom_cont, DDM.DiskSquare.point, DDM.Maximum.box
+DDM.DiskSquare.propagation -> DDM.Disk.peak._proof_1, DDM.Disk.trace, DDM.DiskSquare.ApproxDisk, DDM.DiskSquare.ApproxSquare, DDM.DiskSquare.Inexact, DDM.DiskSquare.Update, DDM.DiskSquare.Valid, DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.allowance, DDM.DiskSquare.closedDisk, DDM.DiskSquare.diskField, DDM.DiskSquare.disk_global, DDM.DiskSquare.inexact_step, DDM.DiskSquare.next_valid, DDM.DiskSquare.radius, DDM.DiskSquare.radius_nonneg, DDM.Maximum.box
+DDM.DiskSquare.rad.eq_1 -> DDM.DiskSquare.rad
+DDM.DiskSquare.radius -> DDM.DiskSquare.radius._f
+DDM.DiskSquare.radius._f -> DDM.DiskSquare.iterate.match_1
+DDM.DiskSquare.radius._sunfold -> DDM.Disk.peak._proof_1, DDM.DiskSquare.iterate.match_1, DDM.DiskSquare.radius
+DDM.DiskSquare.radius._unsafe_rec -> DDM.DiskSquare.iterate.match_1, DDM.DiskSquare.radius._unsafe_rec
+DDM.DiskSquare.radius.eq_1 -> DDM.DiskSquare.radius
+DDM.DiskSquare.radius.eq_2 -> DDM.Disk.peak._proof_1, DDM.DiskSquare.radius
+DDM.DiskSquare.radius_limit -> DDM.DiskSquare.radius, DDM.DiskSquare.radius_nonneg, DDM.DiskSquare.radius_tail, _private.Research.0.DDM.DiskSquare.radius_limit._proof_1_1, _private.Research.0.DDM.DiskSquare.radius_limit._proof_1_2
+DDM.DiskSquare.radius_nonneg -> DDM.Disk.peak._proof_1, DDM.DiskSquare.radius
+DDM.DiskSquare.radius_tail -> DDM.Disk.peak._proof_1, DDM.DiskSquare.radius, DDM.DiskSquare.radius.eq_2, DDM.Error.tube
+DDM.DiskSquare.rate -> DDM.Disk.extend, DDM.Disk.stable, DDM.Disk.trace, DDM.DiskSquare.Update, DDM.DiskSquare.Valid, DDM.DiskSquare.arc, DDM.DiskSquare.arc_bound, DDM.DiskSquare.arc_trace, DDM.DiskSquare.contraction, DDM.DiskSquare.iterate, DDM.DiskSquare.next_valid, DDM.DiskSquare.run, DDM.Maximum.box
+DDM.DiskSquare.region -> DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.closedDisk, DDM.Maximum.box
+DDM.DiskSquare.region_compact -> DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.closedDisk, DDM.DiskSquare.closedDisk.eq_1, DDM.DiskSquare.coord, DDM.DiskSquare.image_disk, DDM.DiskSquare.point, DDM.DiskSquare.point_cont, DDM.DiskSquare.region, DDM.Maximum.box
+DDM.DiskSquare.regularity -> DDM.DiskSquare.Curved, DDM.DiskSquare.Solution, DDM.DiskSquare.domain, DDM.DiskSquare.domain_closure, DDM.DiskSquare.point, DDM.DiskSquare.point_cont, DDM.DiskSquare.region, DDM.DiskSquare.representation, DDM.DiskSquare.room, DDM.DiskSquare.small_ball
+DDM.DiskSquare.representation -> DDM.Disk.analytic, DDM.Disk.boundary, DDM.Disk.extend, DDM.Disk.hol, DDM.Disk.real_part, DDM.Disk.regular, DDM.Disk.trace, DDM.DiskSquare.Curved, DDM.DiskSquare.Solution, DDM.DiskSquare.coord, DDM.DiskSquare.coord_cont, DDM.DiskSquare.coord_point, DDM.DiskSquare.domain, DDM.DiskSquare.expand, DDM.DiskSquare.expand_sphere, DDM.DiskSquare.image_disk, DDM.DiskSquare.inverse_scale, DDM.DiskSquare.lift_chart, DDM.DiskSquare.point, DDM.DiskSquare.point_cont, DDM.DiskSquare.point_coord, DDM.DiskSquare.region, DDM.DiskSquare.room, DDM.DiskSquare.room_closure, DDM.DiskSquare.shrink, DDM.DiskSquare.shrink_analytic, DDM.DiskSquare.shrink_closed, DDM.DiskSquare.shrink_inside, DDM.DiskSquare.shrink_sphere, DDM.DiskSquare.uniqueness
+DDM.DiskSquare.room -> DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.coord
+DDM.DiskSquare.room.eq_1 -> DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.coord, DDM.DiskSquare.room
+DDM.DiskSquare.room_closure -> DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.closedDisk, DDM.DiskSquare.coord, DDM.DiskSquare.disk_closed, DDM.DiskSquare.image_disk, DDM.DiskSquare.point, DDM.DiskSquare.point_cont, DDM.DiskSquare.region, DDM.DiskSquare.room, DDM.DiskSquare.room.eq_1
+DDM.DiskSquare.room_open -> DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.coord, DDM.DiskSquare.coord_cont, DDM.DiskSquare.room
+DDM.DiskSquare.room_skin -> DDM.DiskSquare.region, DDM.DiskSquare.room, DDM.DiskSquare.room_closure, DDM.DiskSquare.room_open
+DDM.DiskSquare.run -> DDM.Disk.trace, DDM.DiskSquare.Update, DDM.DiskSquare.Valid, DDM.DiskSquare.iterate, DDM.DiskSquare.iterate._proof_1, DDM.DiskSquare.iterate.eq_2, DDM.DiskSquare.next_valid, DDM.DiskSquare.possible
+DDM.DiskSquare.shrink.eq_1 -> DDM.DiskSquare.shrink
+DDM.DiskSquare.shrink_analytic -> DDM.DiskSquare.shrink
+DDM.DiskSquare.shrink_closed -> DDM.DiskSquare.shrink, DDM.DiskSquare.shrink_norm
+DDM.DiskSquare.shrink_inside -> DDM.DiskSquare.shrink, DDM.DiskSquare.shrink_norm
+DDM.DiskSquare.shrink_norm -> DDM.DiskSquare.shrink, DDM.DiskSquare.shrink.eq_1
+DDM.DiskSquare.shrink_sphere -> DDM.DiskSquare.shrink, DDM.DiskSquare.shrink_norm
+DDM.DiskSquare.skin_values -> DDM.Disk.boundary, DDM.Disk.extend, DDM.Disk.peak._proof_1, DDM.Disk.trace, DDM.DiskSquare.Update, DDM.DiskSquare.Valid, DDM.DiskSquare.Valid._proof_1, DDM.DiskSquare.arc, DDM.DiskSquare.arc_lower, DDM.DiskSquare.bottom, DDM.DiskSquare.bottom.eq_1, DDM.DiskSquare.closedDisk, DDM.DiskSquare.combine, DDM.DiskSquare.coord, DDM.DiskSquare.coord_floor, DDM.DiskSquare.coord_im, DDM.DiskSquare.coord_re, DDM.DiskSquare.diskField, DDM.DiskSquare.diskField.eq_1, DDM.DiskSquare.induced, DDM.DiskSquare.on_cut, DDM.DiskSquare.on_disk, DDM.DiskSquare.on_square, DDM.DiskSquare.point, DDM.DiskSquare.point_coord, DDM.DiskSquare.region, DDM.DiskSquare.room, DDM.DiskSquare.room_skin, DDM.Maximum.Harmonic, DDM.Maximum.box
+DDM.DiskSquare.small_ball -> DDM.DiskSquare.domain, DDM.DiskSquare.domain_open
+DDM.DiskSquare.solution_unique -> DDM.DiskSquare.Curved, DDM.DiskSquare.Solution, DDM.DiskSquare.region, DDM.DiskSquare.region_compact, DDM.DiskSquare.room, DDM.DiskSquare.room_closure, DDM.DiskSquare.room_open, DDM.DiskSquare.room_skin, DDM.DiskSquare.uniqueness
+DDM.DiskSquare.solve_union -> DDM.Disk.trace, DDM.DiskSquare.Curved, DDM.DiskSquare.Solution, DDM.DiskSquare.Update, DDM.DiskSquare.Valid, DDM.DiskSquare.combine, DDM.DiskSquare.combine_cont, DDM.DiskSquare.combine_curved, DDM.DiskSquare.induced, DDM.DiskSquare.point, DDM.DiskSquare.region, DDM.DiskSquare.room, DDM.DiskSquare.skin_values
+DDM.DiskSquare.square_radius -> DDM.DiskSquare.rad, DDM.Maximum.box
+DDM.DiskSquare.subcomparison -> DDM.DiskSquare.Above, DDM.Maximum.Curves, DDM.Maximum.at_peak, DDM.Maximum.perturb
+DDM.DiskSquare.trajectory -> DDM.Alternating.series, DDM.Disk.trace, DDM.DiskSquare.Update, DDM.DiskSquare.Valid, DDM.DiskSquare.distance_bound, DDM.DiskSquare.increments, DDM.DiskSquare.iterate, DDM.DiskSquare.run, DDM.Maximum.box
+DDM.DiskSquare.uniform -> DDM.Disk.extend, DDM.Disk.trace, DDM.DiskSquare.Update, DDM.DiskSquare.Valid, DDM.DiskSquare.arc, DDM.DiskSquare.distance_bound, DDM.DiskSquare.iterate, DDM.DiskSquare.next_valid, DDM.DiskSquare.rate, DDM.Maximum.box
+DDM.DiskSquare.uniqueness -> DDM.DiskSquare.Curved, DDM.DiskSquare.comparison, DDM.DiskSquare.curved_sub
+DDM.InterfaceCheck.Pair -> DDM.Poisson.Solves
+DDM.InterfaceCheck.flux.eq_1 -> DDM.InterfaceCheck.flux
+DDM.InterfaceCheck.full_field -> DDM.InterfaceCheck.Pair, DDM.InterfaceCheck.flux, DDM.InterfaceCheck.jump, DDM.InterfaceCheck.recover, DDM.Poisson.Solves, DDM.Poisson.interpolation, DDM.Poisson.restrict
+DDM.InterfaceCheck.jump.eq_1 -> DDM.InterfaceCheck.jump
+DDM.InterfaceCheck.line.eq_1 -> DDM.InterfaceCheck.line
+DDM.InterfaceCheck.linear_deriv -> DDM.InterfaceCheck.line
+DDM.InterfaceCheck.linear_solve -> DDM.InterfaceCheck.line, DDM.InterfaceCheck.linear_deriv, DDM.Poisson.Solves, DDM.Poisson.Solves._proof_1
+DDM.InterfaceCheck.recover -> DDM.InterfaceCheck.Pair, DDM.InterfaceCheck.flux, DDM.InterfaceCheck.jump, DDM.InterfaceCheck.jump.eq_1, DDM.InterfaceCheck.slopes
+DDM.InterfaceCheck.slopes -> DDM.InterfaceCheck.Pair, DDM.InterfaceCheck.flux, DDM.Poisson.Solves, DDM.Poisson.restrict, DDM.Poisson.slope_gap
+DDM.InterfaceCheck.stop -> DDM.InterfaceCheck.Pair, DDM.InterfaceCheck.flux, DDM.InterfaceCheck.full_field, DDM.InterfaceCheck.jump, DDM.LearnedRobin.Margin, DDM.LearnedRobin.drift, DDM.LearnedRobin.lag, DDM.LearnedRobin.lagged_bound
+DDM.InterfaceCheck.tent -> DDM.InterfaceCheck.flux, DDM.InterfaceCheck.jump, DDM.InterfaceCheck.line, DDM.InterfaceCheck.linear_deriv, DDM.InterfaceCheck.linear_solve, DDM.Poisson.Solves
+DDM.LearnedRobin.cancellation -> DDM.LearnedRobin.mix, DDM.LearnedRobin.split
+DDM.LearnedRobin.collapse -> DDM.LearnedRobin.split
+DDM.LearnedRobin.completion -> DDM.LearnedRobin.split
+DDM.LearnedRobin.correct -> DDM.LearnedRobin.drift, DDM.LearnedRobin.lag, DDM.LearnedRobin.mix
+DDM.LearnedRobin.correct_bound -> DDM.LearnedRobin.correct, DDM.LearnedRobin.drift, DDM.LearnedRobin.lag
+DDM.LearnedRobin.cross -> DDM.LearnedRobin.mix, DDM.LearnedRobin.split
+DDM.LearnedRobin.det.eq_1 -> DDM.LearnedRobin.det
+DDM.LearnedRobin.det_margin -> DDM.LearnedRobin.Margin, DDM.LearnedRobin.det
+DDM.LearnedRobin.drift -> DDM.LearnedRobin.mix
+DDM.LearnedRobin.flux_bound -> DDM.LearnedRobin.Margin, DDM.LearnedRobin.det, DDM.LearnedRobin.invertible, DDM.LearnedRobin.mix, DDM.LearnedRobin.recover_flux
+DDM.LearnedRobin.invertible -> DDM.LearnedRobin.Margin, DDM.LearnedRobin.det, DDM.LearnedRobin.det_margin
+DDM.LearnedRobin.lag -> DDM.LearnedRobin.mix
+DDM.LearnedRobin.lag.eq_1 -> DDM.LearnedRobin.lag, DDM.LearnedRobin.mix
+DDM.LearnedRobin.lagged_bound -> DDM.LearnedRobin.Margin, DDM.LearnedRobin.correct_bound, DDM.LearnedRobin.drift, DDM.LearnedRobin.flux_bound, DDM.LearnedRobin.lag, DDM.LearnedRobin.mix, DDM.LearnedRobin.trace_bound
+DDM.LearnedRobin.minimizer -> DDM.LearnedRobin.completion, DDM.LearnedRobin.optimum, DDM.LearnedRobin.optimum.eq_1, DDM.LearnedRobin.split
+DDM.LearnedRobin.mix.eq_1 -> DDM.LearnedRobin.mix
+DDM.LearnedRobin.optimum.eq_1 -> DDM.LearnedRobin.optimum
+DDM.LearnedRobin.pair_gap -> DDM.LearnedRobin.cross, DDM.LearnedRobin.mix, DDM.LearnedRobin.split
+DDM.LearnedRobin.pair_iff -> DDM.LearnedRobin.mix, DDM.LearnedRobin.pair_gap, DDM.LearnedRobin.split
+DDM.LearnedRobin.positive_singular -> DDM.LearnedRobin.det, DDM.LearnedRobin.mix
+DDM.LearnedRobin.recover_flux -> DDM.LearnedRobin.det, DDM.LearnedRobin.mix
+DDM.LearnedRobin.recover_trace -> DDM.LearnedRobin.det, DDM.LearnedRobin.mix
+DDM.LearnedRobin.sharp_trace -> DDM.LearnedRobin.mix
+DDM.LearnedRobin.split.eq_1 -> DDM.LearnedRobin.split
+DDM.LearnedRobin.split_margin -> DDM.LearnedRobin.Margin, DDM.LearnedRobin.split, DDM.LearnedRobin.split.eq_1
+DDM.LearnedRobin.stale_zero -> DDM.LearnedRobin.lag
+DDM.LearnedRobin.trace_bound -> DDM.LearnedRobin.Margin, DDM.LearnedRobin.det, DDM.LearnedRobin.invertible, DDM.LearnedRobin.mix, DDM.LearnedRobin.recover_trace
+DDM.LearnedRobin.zero_iff -> DDM.LearnedRobin.det, DDM.LearnedRobin.mix, DDM.LearnedRobin.recover_flux, DDM.LearnedRobin.recover_trace
+DDM.Maximum.box.eq_1 -> DDM.Maximum.box
+DDM.ParallelRobin.Implements -> DDM.LearnedRobin.lag, DDM.Poisson.Solves
+DDM.ParallelRobin.Independent -> DDM.ParallelRobin.orbit, DDM.ParallelRobin.size
+DDM.ParallelRobin.Physical -> DDM.LearnedRobin.lag
+DDM.ParallelRobin.Shared -> DDM.ParallelRobin.orbit, DDM.ParallelRobin.size
+DDM.ParallelRobin.admissible -> DDM.ParallelRobin.tuned
+DDM.ParallelRobin.ceiling -> DDM.ParallelRobin.Band, DDM.ParallelRobin.contained, DDM.ParallelRobin.gain, DDM.ParallelRobin.ordered, DDM.ParallelRobin.peak
+DDM.ParallelRobin.change -> DDM.ParallelRobin.change._proof_1, DDM.ParallelRobin.change._proof_2
+DDM.ParallelRobin.change.eq_1 -> DDM.ParallelRobin.change, DDM.ParallelRobin.change._proof_1, DDM.ParallelRobin.change._proof_2
+DDM.ParallelRobin.common -> DDM.ParallelRobin.den, DDM.ParallelRobin.gain, DDM.ParallelRobin.num, DDM.ParallelRobin.own_ratio
+DDM.ParallelRobin.contained -> DDM.ParallelRobin.Band
+DDM.ParallelRobin.convergence -> DDM.ParallelRobin.cross, DDM.ParallelRobin.orbit, DDM.ParallelRobin.size, DDM.ParallelRobin.size_nonneg, DDM.ParallelRobin.uniform_stride, _private.Research.0.DDM.ParallelRobin.convergence._proof_1_1, _private.Research.0.DDM.ParallelRobin.convergence._proof_1_2
+DDM.ParallelRobin.criterion -> DDM.ParallelRobin.convergence, DDM.ParallelRobin.cross, DDM.ParallelRobin.gain, DDM.ParallelRobin.law, DDM.ParallelRobin.orbit, DDM.ParallelRobin.size, _private.Research.0.DDM.ParallelRobin.criterion._proof_1_1, _private.Research.0.DDM.ParallelRobin.criterion._simp_1_3
+DDM.ParallelRobin.cross -> DDM.ParallelRobin.gain
+DDM.ParallelRobin.cross.eq_1 -> DDM.ParallelRobin.cross, DDM.ParallelRobin.gain
+DDM.ParallelRobin.den.eq_1 -> DDM.ParallelRobin.den
+DDM.ParallelRobin.den_pos -> DDM.ParallelRobin.den
+DDM.ParallelRobin.divergent_fields -> DDM.ParallelRobin.Implements, DDM.ParallelRobin.change, DDM.ParallelRobin.healthy, DDM.ParallelRobin.leftField, DDM.ParallelRobin.lift_orbit, DDM.ParallelRobin.orbit, DDM.ParallelRobin.rightField, DDM.ParallelRobin.switching
+DDM.ParallelRobin.exact_exchange -> DDM.LearnedRobin.lag, DDM.ParallelRobin.gain, DDM.ParallelRobin.orbit, DDM.ParallelRobin.update_iff
+DDM.ParallelRobin.first_peak -> DDM.ParallelRobin.den, DDM.ParallelRobin.gain, DDM.ParallelRobin.num, DDM.ParallelRobin.peak, DDM.ParallelRobin.peak.eq_1
+DDM.ParallelRobin.frozen -> DDM.ParallelRobin.common, DDM.ParallelRobin.convergence, DDM.ParallelRobin.cross, DDM.ParallelRobin.gain, DDM.ParallelRobin.orbit, DDM.ParallelRobin.size, _private.Research.0.DDM.ParallelRobin.frozen._simp_1_2
+DDM.ParallelRobin.gain -> DDM.ParallelRobin.den, DDM.ParallelRobin.num
+DDM.ParallelRobin.gain.eq_1 -> DDM.ParallelRobin.den, DDM.ParallelRobin.gain, DDM.ParallelRobin.num
+DDM.ParallelRobin.grows -> DDM.ParallelRobin.cross, DDM.ParallelRobin.law, DDM.ParallelRobin.orbit
+DDM.ParallelRobin.healthy -> DDM.ParallelRobin.change, DDM.ParallelRobin.change._proof_1, DDM.ParallelRobin.change._proof_2
+DDM.ParallelRobin.identify -> DDM.ParallelRobin.leftField, DDM.ParallelRobin.left_data, DDM.ParallelRobin.rightField, DDM.ParallelRobin.right_data, DDM.Poisson.Solves, DDM.Poisson.slope_gap, DDM.Poisson.unique
+DDM.ParallelRobin.independent_iff -> DDM.ParallelRobin.Band, DDM.ParallelRobin.Independent, DDM.ParallelRobin.necessary, DDM.ParallelRobin.peak, DDM.ParallelRobin.sufficient
+DDM.ParallelRobin.law -> DDM.ParallelRobin.cross, DDM.ParallelRobin.orbit, DDM.ParallelRobin.stride, _private.Research.0.DDM.ParallelRobin.law._proof_1_3
+DDM.ParallelRobin.leftField -> DDM.InterfaceCheck.line
+DDM.ParallelRobin.leftField.eq_1 -> DDM.InterfaceCheck.line, DDM.ParallelRobin.leftField
+DDM.ParallelRobin.left_data -> DDM.InterfaceCheck.line, DDM.InterfaceCheck.linear_deriv, DDM.InterfaceCheck.linear_solve, DDM.ParallelRobin.leftField, DDM.ParallelRobin.leftField.eq_1, DDM.Poisson.Solves
+DDM.ParallelRobin.lift_orbit -> DDM.LearnedRobin.lag, DDM.ParallelRobin.Implements, DDM.ParallelRobin.exact_exchange, DDM.ParallelRobin.leftField, DDM.ParallelRobin.left_data, DDM.ParallelRobin.orbit, DDM.ParallelRobin.rightField, DDM.ParallelRobin.right_data, DDM.Poisson.Solves
+DDM.ParallelRobin.maximizer -> DDM.ParallelRobin.Band, DDM.ParallelRobin.gain, DDM.ParallelRobin.peak
+DDM.ParallelRobin.necessary -> DDM.ParallelRobin.Band, DDM.ParallelRobin.Shared, DDM.ParallelRobin.cross, DDM.ParallelRobin.gain, DDM.ParallelRobin.law, DDM.ParallelRobin.maximizer, DDM.ParallelRobin.orbit, DDM.ParallelRobin.peak, DDM.ParallelRobin.size, _private.Research.0.DDM.ParallelRobin.necessary._proof_1_2, _private.Research.0.DDM.ParallelRobin.necessary._proof_1_3
+DDM.ParallelRobin.noise -> DDM.ParallelRobin.peak
+DDM.ParallelRobin.noisy_rate -> DDM.Error.tube, DDM.ParallelRobin.Band, DDM.ParallelRobin.Physical, DDM.ParallelRobin.gain, DDM.ParallelRobin.noise, DDM.ParallelRobin.peak, DDM.ParallelRobin.perturbed_stride, _private.Research.0.DDM.ParallelRobin.noisy_rate._proof_1_1
+DDM.ParallelRobin.num.eq_1 -> DDM.ParallelRobin.num
+DDM.ParallelRobin.orbit -> DDM.ParallelRobin.orbit._f
+DDM.ParallelRobin.orbit._f -> DDM.DiskSquare.iterate.match_1, DDM.ParallelRobin.gain
+DDM.ParallelRobin.orbit._sunfold -> DDM.DiskSquare.iterate.match_1, DDM.ParallelRobin.gain, DDM.ParallelRobin.orbit
+DDM.ParallelRobin.orbit._unsafe_rec -> DDM.DiskSquare.iterate.match_1, DDM.ParallelRobin.gain, DDM.ParallelRobin.orbit._unsafe_rec
+DDM.ParallelRobin.orbit.eq_1 -> DDM.ParallelRobin.orbit
+DDM.ParallelRobin.orbit.eq_2 -> DDM.ParallelRobin.gain, DDM.ParallelRobin.orbit
+DDM.ParallelRobin.ordered -> DDM.ParallelRobin.den, DDM.ParallelRobin.den_pos, DDM.ParallelRobin.gain, DDM.ParallelRobin.gain.eq_1, DDM.ParallelRobin.num
+DDM.ParallelRobin.own_ratio -> DDM.ParallelRobin.den, DDM.ParallelRobin.den_pos, DDM.ParallelRobin.num
+DDM.ParallelRobin.peak -> DDM.ParallelRobin.gain
+DDM.ParallelRobin.peak.eq_1 -> DDM.ParallelRobin.gain, DDM.ParallelRobin.peak
+DDM.ParallelRobin.perturbed_stride -> DDM.LearnedRobin.lag, DDM.ParallelRobin.Band, DDM.ParallelRobin.Physical, DDM.ParallelRobin.ceiling, DDM.ParallelRobin.gain, DDM.ParallelRobin.noise, DDM.ParallelRobin.peak, DDM.ParallelRobin.perturbed_leg, DDM.ParallelRobin.physical_error
+DDM.ParallelRobin.physical_error -> DDM.LearnedRobin.lag, DDM.LearnedRobin.mix, DDM.ParallelRobin.Band, DDM.ParallelRobin.contained, DDM.ParallelRobin.den, DDM.ParallelRobin.den_pos, DDM.ParallelRobin.gain, DDM.ParallelRobin.gain.eq_1, DDM.ParallelRobin.num
+DDM.ParallelRobin.resonance -> DDM.ParallelRobin.change, DDM.ParallelRobin.change._proof_1, DDM.ParallelRobin.change._proof_2, DDM.ParallelRobin.cross, DDM.ParallelRobin.den, DDM.ParallelRobin.gain, DDM.ParallelRobin.num, _private.Research.0.DDM.ParallelRobin.resonance._proof_1_1, _private.Research.0.DDM.ParallelRobin.resonance._proof_1_7
+DDM.ParallelRobin.rightField -> DDM.InterfaceCheck.line
+DDM.ParallelRobin.rightField.eq_1 -> DDM.InterfaceCheck.line, DDM.ParallelRobin.rightField
+DDM.ParallelRobin.right_data -> DDM.InterfaceCheck.line, DDM.InterfaceCheck.linear_deriv, DDM.InterfaceCheck.linear_solve, DDM.ParallelRobin.rightField, DDM.ParallelRobin.rightField.eq_1, DDM.Poisson.Solves
+DDM.ParallelRobin.safe_cap -> DDM.ParallelRobin.Independent, DDM.ParallelRobin.Shared, DDM.ParallelRobin.threshold
+DDM.ParallelRobin.scale -> DDM.ParallelRobin.size
+DDM.ParallelRobin.second_peak -> DDM.ParallelRobin.den, DDM.ParallelRobin.gain, DDM.ParallelRobin.num, DDM.ParallelRobin.peak, DDM.ParallelRobin.peak.eq_1
+DDM.ParallelRobin.shared_iff -> DDM.ParallelRobin.Band, DDM.ParallelRobin.Shared, DDM.ParallelRobin.necessary, DDM.ParallelRobin.peak, DDM.ParallelRobin.sufficient
+DDM.ParallelRobin.size.eq_1 -> DDM.ParallelRobin.size
+DDM.ParallelRobin.size_nonneg -> DDM.ParallelRobin.size
+DDM.ParallelRobin.stable_when_frozen -> DDM.ParallelRobin.change, DDM.ParallelRobin.frozen, DDM.ParallelRobin.healthy, DDM.ParallelRobin.orbit, DDM.ParallelRobin.size
+DDM.ParallelRobin.stride -> DDM.ParallelRobin.cross, DDM.ParallelRobin.gain, DDM.ParallelRobin.orbit
+DDM.ParallelRobin.sufficient -> DDM.ParallelRobin.Band, DDM.ParallelRobin.Independent, DDM.ParallelRobin.ceiling, DDM.ParallelRobin.convergence, DDM.ParallelRobin.cross, DDM.ParallelRobin.cross.eq_1, DDM.ParallelRobin.gain, DDM.ParallelRobin.peak
+DDM.ParallelRobin.switching -> DDM.ParallelRobin.change, DDM.ParallelRobin.grows, DDM.ParallelRobin.orbit, DDM.ParallelRobin.resonance
+DDM.ParallelRobin.threshold -> DDM.ParallelRobin.Band, DDM.ParallelRobin.Independent, DDM.ParallelRobin.Shared, DDM.ParallelRobin.first_peak, DDM.ParallelRobin.independent_iff, DDM.ParallelRobin.peak, DDM.ParallelRobin.second_peak, DDM.ParallelRobin.shared_iff
+DDM.ParallelRobin.transparent -> DDM.ParallelRobin.den, DDM.ParallelRobin.gain, DDM.ParallelRobin.gain.eq_1, DDM.ParallelRobin.num, DDM.ParallelRobin.tuned
+DDM.ParallelRobin.uniform_stride -> DDM.ParallelRobin.cross, DDM.ParallelRobin.orbit, DDM.ParallelRobin.scale, DDM.ParallelRobin.size, DDM.ParallelRobin.stride, _private.Research.0.DDM.ParallelRobin.uniform_stride._proof_1_1
+DDM.ParallelRobin.unsafe_cap -> DDM.ParallelRobin.Independent, DDM.ParallelRobin.Shared, DDM.ParallelRobin.threshold
+DDM.ParallelRobin.unstable -> DDM.ParallelRobin.cross, DDM.ParallelRobin.den, DDM.ParallelRobin.gain, DDM.ParallelRobin.grows, DDM.ParallelRobin.num, DDM.ParallelRobin.orbit
+DDM.ParallelRobin.update_iff -> DDM.LearnedRobin.lag, DDM.LearnedRobin.mix, DDM.ParallelRobin.den, DDM.ParallelRobin.den_pos, DDM.ParallelRobin.gain, DDM.ParallelRobin.gain.eq_1, DDM.ParallelRobin.num
+DDM.PoissonCertificate.Candidate -> DDM.Poisson.Solves, DDM.PoissonCertificate.Defect
+DDM.PoissonCertificate.Sampled -> DDM.PoissonCertificate.residual
+DDM.PoissonCertificate.budget -> DDM.Disk.peak._proof_1, DDM.InterfaceCheck.flux, DDM.InterfaceCheck.jump
+DDM.PoissonCertificate.budget.eq_1 -> DDM.Disk.peak._proof_1, DDM.InterfaceCheck.flux, DDM.InterfaceCheck.jump, DDM.PoissonCertificate.budget
+DDM.PoissonCertificate.cap -> DDM.Disk.peak._proof_1
+DDM.PoissonCertificate.cap.eq_1 -> DDM.Disk.peak._proof_1, DDM.PoissonCertificate.cap
+DDM.PoissonCertificate.cap_support -> DDM.Poisson.Solves, DDM.Poisson.Solves._proof_1, DDM.PoissonCertificate.Defect, DDM.PoissonCertificate.Supports, DDM.PoissonCertificate.cap, DDM.PoissonCertificate.slope, DDM.PoissonCertificate.support
+DDM.PoissonCertificate.certificate -> DDM.Disk.peak._proof_1, DDM.InterfaceCheck.flux, DDM.InterfaceCheck.jump, DDM.LearnedRobin.Margin, DDM.LearnedRobin.drift, DDM.LearnedRobin.lag, DDM.LearnedRobin.lagged_bound, DDM.PoissonCertificate.Candidate, DDM.PoissonCertificate.budget, DDM.PoissonCertificate.pointwise
+DDM.PoissonCertificate.endpoints -> DDM.PoissonCertificate.Supports
+DDM.PoissonCertificate.from_samples -> DDM.PoissonCertificate.Defect, DDM.PoissonCertificate.Sampled, DDM.PoissonCertificate.residual
+DDM.PoissonCertificate.increasing -> DDM.PoissonCertificate.secant
+DDM.PoissonCertificate.parabola -> DDM.Disk.peak._proof_1
+DDM.PoissonCertificate.parabola.eq_1 -> DDM.Disk.peak._proof_1, DDM.PoissonCertificate.parabola
+DDM.PoissonCertificate.parabola_deriv -> DDM.PoissonCertificate.parabola
+DDM.PoissonCertificate.pointwise -> DDM.PoissonCertificate.Candidate, DDM.PoissonCertificate.budget, DDM.PoissonCertificate.signed
+DDM.PoissonCertificate.saturates -> DDM.Disk.peak._proof_1, DDM.InterfaceCheck.flux, DDM.InterfaceCheck.jump, DDM.Poisson.Solves, DDM.Poisson.Solves._proof_1, DDM.PoissonCertificate.Candidate, DDM.PoissonCertificate.Defect, DDM.PoissonCertificate.budget, DDM.PoissonCertificate.parabola, DDM.PoissonCertificate.parabola_deriv
+DDM.PoissonCertificate.signed -> DDM.Disk.peak._proof_1, DDM.InterfaceCheck.flux, DDM.InterfaceCheck.jump, DDM.Poisson.Solves, DDM.Poisson.restrict, DDM.PoissonCertificate.Candidate, DDM.PoissonCertificate.Defect, DDM.PoissonCertificate.Supports, DDM.PoissonCertificate.budget, DDM.PoissonCertificate.cap, DDM.PoissonCertificate.cap_support, DDM.PoissonCertificate.endpoints, DDM.PoissonCertificate.slope
+DDM.PoissonCertificate.support -> DDM.PoissonCertificate.Supports, DDM.PoissonCertificate.increasing, DDM.PoissonCertificate.secant
+```
+
+</details>
+
+<details>
+<summary>Complete Lean source · Research.lean</summary>
+
+```lean4
+module
+public import Mathlib.Topology.TietzeExtension
+public import DDM.Robin
+public import DDM.Error
+public import Mathlib.Analysis.Complex.Harmonic.Poisson
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import DDM.Rectangle
+public import DDM.XZ
+
+@[expose] public section
+noncomputable section
+open Metric Set Filter Topology InnerProductSpace Real
+open scoped ComplexConjugate
+
+namespace DDM.Disk
+variable {g h : ℂ → ℝ} {w z b : ℂ}
+
+def trace (g : ℂ → ℝ) : Prop := ContinuousOn g (sphere 0 1)
+
+def avg (g : ℂ → ℝ) (w : ℂ) : ℝ := circleAverage (poissonKernel 0 w • g) 0 1
+
+def extend (g : ℂ → ℝ) (w : ℂ) : ℝ := if ‖w‖ < 1 then avg g w else g w
+
+theorem inner_value (hw : w ∈ ball (0 : ℂ) 1) (g : ℂ → ℝ) :
+    extend g w = avg g w := by
+  have e : ‖w‖ < 1 := by simpa [mem_ball] using hw
+  simp only [extend, e, ite_true]
+
+theorem boundary (hz : z ∈ sphere (0 : ℂ) 1) (g : ℂ → ℝ) : extend g z = g z := by
+  have e : ‖z‖ = 1 := by simpa [mem_sphere] using hz
+  simp [extend, e]
+
+theorem off (hw : w ∈ ball (0 : ℂ) 1) : w ∉ sphere (0 : ℂ) |(1 : ℝ)| := by
+  simpa [mem_sphere] using (show ‖w‖ ≠ 1 from (show ‖w‖ < 1 by simpa [mem_ball] using hw).ne)
+
+theorem positive (hw : w ∈ ball (0 : ℂ) 1) (hz : z ∈ sphere (0 : ℂ) 1) :
+    0 < poissonKernel 0 w z := by
+  have hn : ‖w‖ < 1 := by simpa [mem_ball] using hw
+  have he : ‖z‖ = 1 := by simpa [mem_sphere] using hz
+  have hne : z ≠ w := fun h => hn.ne (h ▸ he)
+  simp only [poissonKernel_def, sub_zero, he]
+  exact div_pos (sub_pos.mpr (pow_lt_pow_left₀ hn (norm_nonneg _) (by decide)))
+    (pow_pos (norm_pos_iff.mpr (sub_ne_zero.mpr hne)) _)
+
+theorem reproduce (hh : HarmonicOnNhd h (closedBall 0 1)) (hw : w ∈ ball (0 : ℂ) 1) :
+    avg h w = h w := hh.circleAverage_poissonKernel_smul hw
+
+theorem mass (hw : w ∈ ball (0 : ℂ) 1) : circleAverage (poissonKernel 0 w) 0 1 = 1 := by
+  have he : poissonKernel 0 w • (fun _ : ℂ => (1 : ℝ)) = poissonKernel 0 w := by
+    ext u
+    simp
+  have hi := reproduce (harmonicOnNhd_const (1 : ℝ)) hw
+  rw [avg, he] at hi
+  exact hi
+
+theorem integrable (hg : trace g) (hw : w ∈ ball (0 : ℂ) 1) :
+    CircleIntegrable (poissonKernel 0 w • g) 0 1 := by
+  apply (ContinuousOn.circleIntegrable zero_le_one hg).continuousOn_smul
+  rw [poissonKernel_eq_re_herglotzRieszKernel]
+  exact Complex.continuous_re.comp_continuousOn (continuousOn_herglotzRieszKernel_sphere (off hw))
+
+theorem order (hg : trace g) (hh : trace h) (hle : ∀ z ∈ sphere (0 : ℂ) 1, g z ≤ h z)
+    (hw : w ∈ closedBall (0 : ℂ) 1) : extend g w ≤ extend h w := by
+  rcases (mem_closedBall.mp hw).lt_or_eq with hwi | hwb
+  · have he : w ∈ ball (0 : ℂ) 1 := hwi
+    rw [inner_value he, inner_value he]
+    apply circleAverage_mono (integrable hg he) (integrable hh he)
+    intro z hz
+    rw [abs_one] at hz
+    exact mul_le_mul_of_nonneg_left (hle z hz) (positive he hz).le
+  · have he : w ∈ sphere (0 : ℂ) 1 := hwb
+    rw [boundary he, boundary he]
+    exact hle _ he
+
+def hol (g : ℂ → ℝ) (w : ℂ) : ℂ :=
+  circleAverage (fun z => herglotzRieszKernel 0 w z • (g z : ℂ)) 0 1
+
+theorem analytic (hg : trace g) : AnalyticOnNhd ℂ (hol g) (ball 0 1) := by
+  have hi : CircleIntegrable (fun z => (g z : ℂ)) 0 1 :=
+    ContinuousOn.circleIntegrable zero_le_one (Complex.continuous_ofReal.comp_continuousOn hg)
+  exact fun _ hw => analyticOnNhd_circleAverage_herglotzRieszKernel_smul hi _ (off hw)
+
+theorem real_part (hg : trace g) (hw : w ∈ ball (0 : ℂ) 1) :
+    extend g w = (hol g w).re := by
+  rw [inner_value hw, avg, poissonKernel_eq_re_herglotzRieszKernel]
+  exact (re_circleAverage_herglotzRieszKernel_smul
+    (ContinuousOn.circleIntegrable zero_le_one hg) (off hw)).symm
+
+theorem interior (hg : trace g) : HarmonicOnNhd (extend g) (ball 0 1) := by
+  intro w hw
+  have e : extend g =ᶠ[𝓝 w] (fun z => (hol g z).re) :=
+    (isOpen_ball.eventually_mem hw).mono fun _ hz => real_part hg hz
+  exact (harmonicAt_congr_nhds e).mpr ((analytic hg w hw).harmonicAt_re)
+
+theorem fixed (hh : HarmonicOnNhd h (closedBall 0 1)) (hw : w ∈ closedBall (0 : ℂ) 1) :
+    extend h w = h w := by
+  rcases (mem_closedBall.mp hw).lt_or_eq with he | he
+  · exact (inner_value (show w ∈ ball (0 : ℂ) 1 from he) h).trans (reproduce hh he)
+  · exact boundary he _
+
+theorem compare (hg : trace g) (hh : HarmonicOnNhd h (closedBall 0 1))
+    (hle : ∀ z ∈ sphere (0 : ℂ) 1, g z ≤ h z) (hw : w ∈ closedBall (0 : ℂ) 1) :
+    extend g w ≤ h w := by
+  have hc : trace h := hh.continuousOn.mono sphere_subset_closedBall
+  exact (order hg hc hle hw).trans_eq (fixed hh hw)
+
+theorem sandwich (hg : trace g) (hh : HarmonicOnNhd h (closedBall 0 1)) (c : ℝ)
+    (hle : ∀ z ∈ sphere (0 : ℂ) 1, |g z - c| ≤ h z) (hw : w ∈ closedBall (0 : ℂ) 1) :
+    |extend g w - c| ≤ h w := by
+  have hu := compare hg ((harmonicOnNhd_const c).add hh)
+    (fun z hz => by change g z ≤ c + h z; linarith only [(abs_le.mp (hle z hz)).2]) hw
+  have hl := (harmonicOnNhd_const c).sub hh
+  have hd : trace ((fun _ : ℂ => c) - h) := hl.continuousOn.mono sphere_subset_closedBall
+  have hb := order hd hg (fun z hz => by
+    change c - h z ≤ g z
+    linarith only [(abs_le.mp (hle z hz)).1]) hw
+  rw [fixed hl hw] at hb
+  change extend g w ≤ c + h w at hu
+  change c - h w ≤ extend g w at hb
+  exact abs_le.mpr ⟨by linarith, by linarith⟩
+
+def peak (b z : ℂ) : ℝ := 2 - 2 * (z * conj b).re
+
+theorem peak_boundary (hb : b ∈ sphere (0 : ℂ) 1) (hz : z ∈ sphere (0 : ℂ) 1) :
+    peak b z = dist z b ^ 2 := by
+  have h1 : ‖b‖ = 1 := by simpa [mem_sphere] using hb
+  have h2 : ‖z‖ = 1 := by simpa [mem_sphere] using hz
+  rw [dist_eq_norm, ← Complex.normSq_eq_norm_sq, Complex.normSq_sub,
+    Complex.normSq_eq_norm_sq, Complex.normSq_eq_norm_sq, h1, h2, peak]
+  ring
+
+theorem peak_harmonic (b : ℂ) : HarmonicOnNhd (peak b) (closedBall 0 1) := by
+  have hp : HarmonicOnNhd (fun z : ℂ => (z * conj b).re) (closedBall 0 1) := by
+    intro z _
+    exact (show AnalyticAt ℂ (fun t : ℂ => t * conj b) z from
+      analyticAt_id.mul analyticAt_const).harmonicAt_re
+  exact (harmonicOnNhd_const (2 : ℝ)).sub (hp.const_smul (c := (2 : ℝ)))
+
+theorem modulus (hg : trace g) (hb : b ∈ sphere (0 : ℂ) 1) {ε : ℝ} (he : 0 < ε) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ w ∈ closedBall (0 : ℂ) 1, |extend g w - g b| ≤ ε + C * peak b w := by
+  obtain ⟨δ, hd, near⟩ := Metric.continuousWithinAt_iff.mp (hg b hb) ε he
+  obtain ⟨M, hm⟩ := (isCompact_sphere (0 : ℂ) 1).exists_bound_of_continuousOn
+    (show ContinuousOn (fun z => g z - g b) (sphere 0 1) from ContinuousOn.sub hg continuousOn_const)
+  have hM : 0 ≤ M := (norm_nonneg _).trans (hm b hb)
+  let C := M / δ ^ 2
+  have hc : 0 ≤ C := div_nonneg hM (sq_nonneg _)
+  refine ⟨C, hc, fun w hw => ?_⟩
+  have hh : HarmonicOnNhd (fun z => ε + C * peak b z) (closedBall 0 1) :=
+    (harmonicOnNhd_const ε).add ((peak_harmonic b).const_smul (c := C))
+  apply sandwich hg hh (g b) _ hw
+  intro z hz
+  rw [peak_boundary hb hz]
+  rcases lt_or_ge (dist z b) δ with hn | hf
+  · have hl := near hz hn
+    rw [Real.dist_eq] at hl
+    exact hl.le.trans (le_add_of_nonneg_right (mul_nonneg hc (sq_nonneg _)))
+  · have h1 := hm z hz
+    rw [Real.norm_eq_abs] at h1
+    have h2 := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hd.le hf 2) hc
+    have h3 : C * δ ^ 2 = M := div_mul_cancel₀ _ (pow_ne_zero _ hd.ne')
+    exact h1.trans ((h3.symm.le.trans h2).trans (le_add_of_nonneg_left he.le))
+
+theorem rim (hg : trace g) (hb : b ∈ sphere (0 : ℂ) 1) :
+    ContinuousWithinAt (extend g) (closedBall 0 1) b := by
+  rw [Metric.continuousWithinAt_iff]
+  intro ε he
+  obtain ⟨C, _, hm⟩ := modulus hg hb (half_pos he)
+  have hc : ContinuousAt (fun z => C * peak b z) b := by unfold peak; fun_prop
+  obtain ⟨δ, hd, h⟩ := Metric.continuousAt_iff.mp hc (ε / 2) (half_pos he)
+  refine ⟨δ, hd, ?_⟩
+  intro w hw hdw
+  have he' := h hdw
+  rw [peak_boundary hb hb, dist_self, zero_pow (by decide : 2 ≠ 0), mul_zero, Real.dist_eq,
+    sub_zero] at he'
+  rw [boundary hb, Real.dist_eq]
+  exact (hm w hw).trans_lt (by linarith only [(le_abs_self _).trans_lt he'])
+
+theorem regular (hg : trace g) : HarmonicContOnCl (extend g) (ball 0 1) := by
+  refine ⟨interior hg, ?_⟩
+  rw [closure_ball _ one_ne_zero]
+  intro w hw
+  rcases (mem_closedBall.mp hw).lt_or_eq with hi | hb
+  · exact ((interior hg w hi).1.continuousAt).continuousWithinAt
+  · exact rim hg hb
+
+theorem unique (hh : HarmonicContOnCl h (ball 0 1)) (he : EqOn h g (sphere 0 1)) :
+    EqOn h (extend g) (closedBall 0 1) := by
+  intro w hw
+  rcases (mem_closedBall.mp hw).lt_or_eq with hi | hb
+  · have hi' : w ∈ ball (0 : ℂ) 1 := hi
+    rw [inner_value hi', avg, ← hh.circleAverage_poissonKernel_smul hi']
+    apply circleAverage_congr_sphere
+    intro z hz
+    rw [abs_one] at hz
+    simp only [Pi.smul_apply', he hz]
+  · rw [boundary hb]
+    exact he hb
+
+theorem dirichlet (hg : trace g) :
+    HarmonicContOnCl (extend g) (ball 0 1) ∧ EqOn (extend g) g (sphere 0 1) ∧
+    ∀ h, HarmonicContOnCl h (ball 0 1) → EqOn h g (sphere 0 1) →
+      EqOn h (extend g) (closedBall 0 1) :=
+  ⟨regular hg, fun _ hz => boundary hz _, fun _ hh he => unique hh he⟩
+
+theorem difference (hg : trace g) (hh : trace h) (hw : w ∈ closedBall (0 : ℂ) 1) :
+    extend (g - h) w = extend g w - extend h w := by
+  have hd : HarmonicContOnCl (extend g - extend h) (ball 0 1) :=
+    ⟨(interior hg).sub (interior hh), (regular hg).2.sub (regular hh).2⟩
+  exact (unique hd (g := g - h) (fun _ hz => by
+    simp only [Pi.sub_apply, boundary hz]) hw).symm
+
+theorem bounded (hg : trace g) {M : ℝ} (hm : ∀ z ∈ sphere (0 : ℂ) 1, |g z| ≤ M)
+    (hw : w ∈ closedBall (0 : ℂ) 1) : |extend g w| ≤ M := by
+  simpa only [sub_zero] using sandwich hg (harmonicOnNhd_const M) 0
+    (fun z hz => by simpa using hm z hz) hw
+
+theorem stable (hg : trace g) (hh : trace h) {M : ℝ}
+    (hm : ∀ z ∈ sphere (0 : ℂ) 1, |g z - h z| ≤ M)
+    (hw : w ∈ closedBall (0 : ℂ) 1) : |extend g w - extend h w| ≤ M := by
+  rw [← difference hg hh hw]
+  exact bounded (ContinuousOn.sub hg hh) hm hw
+
+def reflect (g : ℂ → ℝ) (z : ℂ) : ℝ := g (conj z)
+
+theorem mirror (hz : z ∈ sphere (0 : ℂ) 1) : conj z ∈ sphere (0 : ℂ) 1 := by
+  simpa [mem_sphere, Complex.norm_conj] using hz
+
+theorem reflected (hg : trace g) : trace (reflect g) :=
+  ContinuousOn.comp hg (show ContinuousOn (fun z : ℂ => conj z) (sphere 0 1) by fun_prop)
+    (fun _ hz => mirror hz)
+
+theorem symmetry (hw : w.im = 0) (g : ℂ → ℝ) : avg (reflect g) w = avg g w := by
+  have hcw : conj w = w := by apply Complex.ext <;> simp [hw]
+  unfold avg
+  rw [← circleAverage_zero_one_congr_inv (f := poissonKernel 0 w • g)]
+  apply circleAverage_congr_sphere
+  intro z hz
+  have hnorm : ‖z‖ = 1 := by simpa [mem_sphere] using hz
+  have he : ‖conj z - w‖ = ‖z - w‖ := by
+    calc
+      _ = ‖conj (z - w)‖ := by rw [map_sub, hcw]
+      _ = _ := Complex.norm_conj _
+  simp only [Pi.smul_apply', Complex.inv_eq_conj hnorm, reflect, poissonKernel_def,
+    sub_zero, Complex.norm_conj, he]
+
+theorem half (hg : trace g) {M : ℝ} (hm : ∀ z ∈ sphere (0 : ℂ) 1, |g z| ≤ M)
+    (hb : ∀ z ∈ sphere (0 : ℂ) 1, z.im ≤ 0 → g z = 0)
+    (hw : w ∈ closedBall (0 : ℂ) 1) (hi : w.im = 0) : |extend g w| ≤ M / 2 := by
+  have hu : ∀ z ∈ sphere (0 : ℂ) 1, |(g + reflect g) z| ≤ M := by
+    intro z hz
+    change |g z + g (conj z)| ≤ _
+    rcases le_total z.im 0 with h | h
+    · rw [hb z hz h, zero_add]
+      exact hm _ (mirror hz)
+    · rw [hb _ (mirror hz) (by simpa using h), add_zero]
+      exact hm _ hz
+  rcases (mem_closedBall.mp hw).lt_or_eq with hwi | hwb
+  · have he : w ∈ ball (0 : ℂ) 1 := hwi
+    have ht := bounded (ContinuousOn.add hg (reflected hg)) hu hw
+    rw [inner_value he, avg, smul_add, circleAverage_add (integrable hg he)
+      (integrable (reflected hg) he)] at ht
+    change |avg g w + avg (reflect g) w| ≤ M at ht
+    rw [symmetry hi, ← two_mul, abs_mul, abs_of_pos (by norm_num : (0:ℝ) < 2)] at ht
+    rw [inner_value he]
+    linarith only [ht]
+  · rw [boundary hwb, hb _ hwb hi.le, abs_zero]
+    exact div_nonneg ((abs_nonneg _).trans (hm _ hwb)) (by norm_num)
+
+theorem diameter (hg : trace g) (hh : trace h) {M : ℝ}
+    (hm : ∀ z ∈ sphere (0 : ℂ) 1, |g z - h z| ≤ M)
+    (hb : ∀ z ∈ sphere (0 : ℂ) 1, z.im ≤ 0 → g z = h z)
+    (hw : w ∈ closedBall (0 : ℂ) 1) (hi : w.im = 0) :
+    |extend g w - extend h w| ≤ M / 2 := by
+  rw [← difference hg hh hw]
+  exact half (ContinuousOn.sub hg hh) hm (fun z hz hi => sub_eq_zero.mpr (hb z hz hi)) hw hi
+
+end DDM.Disk
+
+namespace DDM.DiskSquare
+open DDM.Maximum DDM.Dirichlet
+variable {f : ℂ → ℝ} {F U V : ℝ × ℝ → ℝ} {M x : ℝ} {z : ℂ}
+
+def point (z : ℂ) : ℝ × ℝ := (z.re + 2, z.im)
+
+def coord (p : ℝ × ℝ) : ℂ := Interior.pt p - 2
+
+theorem point_cont : Continuous point := by unfold point; fun_prop
+theorem coord_cont : Continuous coord := Interior.pt_continuous.sub continuous_const
+
+theorem point_coord (p : ℝ × ℝ) : point (coord p) = p := by
+  simp [point, coord, Interior.pt]
+
+theorem coord_point (z : ℂ) : coord (point z) = z := by
+  apply Complex.ext <;> simp [point, coord, Interior.pt]
+
+theorem coord_floor (x : ℝ) : coord (x,0) = ((x - 2 : ℝ) : ℂ) := by
+  simp [coord, Interior.pt]
+
+theorem in_square (hz : z ∈ closedBall (0 : ℂ) 1) (hi : 0 ≤ z.im) :
+    point z ∈ box 0 4 4 := by
+  have e : ‖z‖ ≤ 1 := by simpa [mem_closedBall] using hz
+  have ha := abs_le.mp (Complex.abs_re_le_norm z |>.trans e)
+  have hb := abs_le.mp (Complex.abs_im_le_norm z |>.trans e)
+  exact ⟨⟨by change 0 ≤ z.re + 2; linarith, by change z.re + 2 ≤ 4; linarith⟩,
+    hi, by change z.im ≤ 4; linarith⟩
+
+def Valid (f : ℂ → ℝ) (U : ℝ × ℝ → ℝ) : Prop :=
+  ContinuousOn U (box 0 4 4) ∧
+    ∀ z ∈ sphere (0 : ℂ) 1, z.im = 0 → U (point z) = f z
+
+def arc (f : ℂ → ℝ) (U : ℝ × ℝ → ℝ) (z : ℂ) : ℝ :=
+  if z.im ≤ 0 then f z else U (point z)
+
+theorem arc_lower (f : ℂ → ℝ) (U : ℝ × ℝ → ℝ) (hi : z.im ≤ 0) :
+    arc f U z = f z := by simp [arc, hi]
+
+theorem arc_upper (hu : Valid f U) (hz : z ∈ sphere (0 : ℂ) 1) (hi : 0 ≤ z.im) :
+    arc f U z = U (point z) := by
+  unfold arc
+  split
+  · next h => exact (hu.2 z hz (le_antisymm h hi)).symm
+  · rfl
+
+theorem arc_trace (hf : Disk.trace f) (hu : Valid f U) : Disk.trace (arc f U) := by
+  have hm : closure {z : ℂ | ¬ z.im ≤ 0} ⊆ {z : ℂ | 0 ≤ z.im} :=
+    closure_minimal (fun _ h => (lt_of_not_ge h).le)
+      (isClosed_le continuous_const Complex.continuous_im)
+  refine ContinuousOn.if (p := fun z : ℂ => z.im ≤ 0) (f := f)
+    (g := fun z => U (point z)) ?_ (ContinuousOn.mono hf inter_subset_left) ?_
+  · intro z hz
+    have hi : z.im = 0 := frontier_le_subset_eq Complex.continuous_im continuous_const hz.2
+    exact (hu.2 z hz.1 hi).symm
+  · exact hu.1.comp point_cont.continuousOn (fun _ hz =>
+      in_square (sphere_subset_closedBall hz.1) (hm hz.2))
+
+theorem arc_bound (hu : Valid f U) (hv : Valid f V) (hm : 0 ≤ M)
+    (h : ∀ p ∈ box 0 4 4, |U p - V p| ≤ M) (z : ℂ) (hz : z ∈ sphere (0 : ℂ) 1) :
+    |arc f U z - arc f V z| ≤ M := by
+  rcases le_total z.im 0 with hi | hi
+  · rw [arc_lower _ _ hi, arc_lower _ _ hi, sub_self, abs_zero]
+    exact hm
+  · rw [arc_upper hu hz hi, arc_upper hv hz hi]
+    exact h _ (in_square (sphere_subset_closedBall hz) hi)
+
+def bottom (f : ℂ → ℝ) (F U : ℝ × ℝ → ℝ) (x : ℝ) : ℝ :=
+  if |x - 2| ≤ 1 then Disk.extend (arc f U) ((x - 2 : ℝ) : ℂ) else F (x, 0)
+
+theorem on_rim (hx : |x - 2| = 1) : ((x - 2 : ℝ) : ℂ) ∈ sphere (0 : ℂ) 1 := by
+  rwa [mem_sphere, dist_zero_right, Complex.norm_real, Real.norm_eq_abs]
+
+theorem on_cut (hx : |x - 2| ≤ 1) : ((x - 2 : ℝ) : ℂ) ∈ closedBall (0 : ℂ) 1 := by
+  rwa [mem_closedBall, dist_zero_right, Complex.norm_real, Real.norm_eq_abs]
+
+theorem contact (hf : Valid f F) (U : ℝ × ℝ → ℝ) (hx : |x - 2| = 1) :
+    Disk.extend (arc f U) ((x - 2 : ℝ) : ℂ) = F (x,0) := by
+  rw [Disk.boundary (on_rim hx), arc_lower _ _ (by simp), ← hf.2 _ (on_rim hx) (by simp)]
+  simp [point]
+
+theorem bottom_cont (hg : Disk.trace f) (hf : Valid f F) (hu : Valid f U) :
+    ContinuousOn (bottom f F U) (Icc 0 4) := by
+  have hc : Continuous (fun x : ℝ => |x - 2|) := by fun_prop
+  have hr : IsClosed {x : ℝ | |x - 2| ≤ 1} := isClosed_le hc continuous_const
+  refine ContinuousOn.if (p := fun x : ℝ => |x - 2| ≤ 1)
+    (f := fun x => Disk.extend (arc f U) ((x - 2 : ℝ) : ℂ))
+    (g := fun x => F (x,0)) ?_ ?_ ?_
+  · intro x hx
+    exact contact hf U (frontier_le_subset_eq hc continuous_const hx.2)
+  · rw [hr.closure_eq]
+    exact (Disk.regular (arc_trace hg hu)).continuousOn_ball.comp
+      (show ContinuousOn (fun x : ℝ => ((x - 2 : ℝ) : ℂ)) _ by fun_prop)
+      (fun _ hx => on_cut hx.2)
+  · exact hf.1.comp (show ContinuousOn (fun x : ℝ => (x,0)) _ by fun_prop)
+      (fun _ hx => ⟨hx.1, by constructor <;> norm_num⟩)
+
+theorem bottom_bound (hg : Disk.trace f) (hu : Valid f U) (hv : Valid f V) (hm : 0 ≤ M)
+    (h : ∀ p ∈ box 0 4 4, |U p - V p| ≤ M) (F : ℝ × ℝ → ℝ) (x : ℝ) :
+    |bottom f F U x - bottom f F V x| ≤ M / 2 := by
+  unfold bottom
+  split
+  · next hx =>
+    exact Disk.diameter (arc_trace hg hu) (arc_trace hg hv) (arc_bound hu hv hm h)
+      (fun z _ hi => (arc_lower _ _ hi).trans (arc_lower _ _ hi).symm) (on_cut hx) (by simp)
+  · rw [sub_self, abs_zero]
+    exact div_nonneg hm (by norm_num)
+
+def Update (f : ℂ → ℝ) (F U V : ℝ × ℝ → ℝ) : Prop :=
+  Solves 0 4 4 (fun y => F (0,y)) (fun y => F (4,y)) (bottom f F U) (fun x => F (x,4)) V
+
+theorem possible (hg : Disk.trace f) (hf : Valid f F) (hu : Valid f U) :
+    ∃ V, Update f F U V := by
+  obtain ⟨hl, hr, _, ht, _, _, _, _⟩ := data_of_continuous (by norm_num) (by norm_num) hf.1
+  apply exists_solution (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨hl, hr, bottom_cont hg hf hu, ht, by norm_num [bottom], rfl, by norm_num [bottom], rfl⟩
+
+theorem next_valid (hv : Update f F U V) : Valid f V := by
+  refine ⟨hv.1.1, ?_⟩
+  intro z hz hi
+  have hx : z.re + 2 ∈ Icc 0 4 := (in_square (sphere_subset_closedBall hz) hi.ge).1
+  have e : ((z.re + 2 - 2 : ℝ) : ℂ) = z := by apply Complex.ext <;> simp [hi]
+  have he : |z.re + 2 - 2| ≤ 1 := by
+    rw [add_sub_cancel_right]
+    exact (Complex.abs_re_le_norm z).trans (by simpa [mem_sphere] using (mem_sphere.mp hz).le)
+  change V (z.re + 2, z.im) = _
+  rw [hi, (hv.2.2 _ hx).1, bottom, ite_eq_left he, e, Disk.boundary hz, arc_lower _ _ hi.le]
+
+theorem contraction (hg : Disk.trace f) (hu : Valid f U) (hv : Valid f V)
+    {U' V' : ℝ × ℝ → ℝ} (hU : Update f F U U') (hV : Update f F V V')
+    (hm : 0 ≤ M) (h : ∀ p ∈ box 0 4 4, |U p - V p| ≤ M) :
+    ∀ p ∈ box 0 4 4, |U' p - V' p| ≤ M / 2 := by
+  have h2 := div_nonneg hm (show (0:ℝ) ≤ 2 by norm_num)
+  apply stability (by norm_num) hU.1 hV.1
+  · intro y hy
+    rw [(hU.2.1 y hy).1, (hV.2.1 y hy).1, (hU.2.1 y hy).2, (hV.2.1 y hy).2,
+      sub_self, sub_self, abs_zero]
+    exact ⟨h2,h2⟩
+  · intro x hx
+    rw [(hU.2.2 x hx).1, (hV.2.2 x hx).1, (hU.2.2 x hx).2, (hV.2.2 x hx).2, sub_self, abs_zero]
+    exact ⟨bottom_bound hg hu hv hm h F x,h2⟩
+
+def iterate (f : ℂ → ℝ) (F U : ℝ × ℝ → ℝ) : ℕ → ℝ × ℝ → ℝ
+  | 0 => U
+  | n+1 => Classical.epsilon (Update f F (iterate f F U n))
+
+theorem run (hg : Disk.trace f) (hf : Valid f F) (hu : Valid f U) (n : ℕ) :
+    Valid f (iterate f F U n) ∧ Update f F (iterate f F U n) (iterate f F U (n+1)) := by
+  have h : ∀ n : ℕ, Valid f (iterate f F U n) := by
+    intro k
+    induction k with
+    | zero => exact hu
+    | succ k ih =>
+      rw [iterate]
+      exact next_valid (Classical.epsilon_spec (possible hg hf ih))
+  exact ⟨h _, Classical.epsilon_spec (possible hg hf (h n))⟩
+
+theorem distance_bound (hu : Valid f U) (hv : Valid f V) :
+    ∃ M ≥ (0 : ℝ), ∀ p ∈ box 0 4 4, |U p - V p| ≤ M := by
+  have hs : IsCompact (box 0 4 4) := isCompact_Icc.prod isCompact_Icc
+  obtain ⟨K, hk⟩ := hs.exists_bound_of_continuousOn (hu.1.sub hv.1)
+  refine ⟨max 0 K, le_max_left _ _, fun p hp => ?_⟩
+  simpa only [Pi.sub_apply, Real.norm_eq_abs] using (hk p hp).trans (le_max_right 0 K)
+
+theorem increments (hg : Disk.trace f) (hf : Valid f F) (hu : Valid f U) (hm : 0 ≤ M)
+    (h : ∀ p ∈ box 0 4 4, |U p - iterate f F U 1 p| ≤ M) (n : ℕ) :
+    ∀ p ∈ box 0 4 4, |Alternating.delta (iterate f F U) n p| ≤ M * (1 / 2 : ℝ) ^ n := by
+  induction n with
+  | zero => simpa [Alternating.delta, iterate] using h
+  | succ n ih =>
+    obtain ⟨a, b⟩ := run hg hf hu n
+    obtain ⟨c, d⟩ := run hg hf hu (n + 1)
+    have hs := contraction hg a c b d (show 0 ≤ M * (1 / 2 : ℝ) ^ n by positivity) ih
+    rw [pow_succ, ← mul_assoc, ← div_eq_mul_one_div]
+    exact hs
+
+theorem trajectory (hg : Disk.trace f) (hf : Valid f F) (hu : Valid f U) :
+    ∃ W, TendstoUniformlyOn (iterate f F U) W atTop (box 0 4 4) := by
+  obtain ⟨M, hm, h⟩ := distance_bound hu (run hg hf hu 1).1
+  obtain ⟨W, hw, _⟩ := Alternating.series (by norm_num : (0:ℝ) ≤ 1 / 2)
+    (by norm_num) (increments hg hf hu hm h)
+  exact ⟨W, hw⟩
+
+theorem exists_fixed (hg : Disk.trace f) (hf : Valid f F) :
+    ∃ V, Update f F V V := by
+  obtain ⟨W, hw⟩ := trajectory hg hf hf
+  have hW : Valid f W := by
+    refine ⟨hw.continuousOn (Eventually.frequently (Eventually.of_forall
+      fun n => (run hg hf hf n).1.1)), ?_⟩
+    intro z hz hi
+    apply tendsto_nhds_unique (hw.tendsto_at (in_square (sphere_subset_closedBall hz) hi.ge))
+    exact tendsto_const_nhds.congr' (Eventually.of_forall fun n =>
+      ((run hg hf hf n).1.2 z hz hi).symm)
+  obtain ⟨V, hv⟩ := possible hg hf hW
+  have eq : EqOn W V (box 0 4 4) := by
+    intro p hp
+    apply tendsto_nhds_unique ((hw.tendsto_at hp).comp (tendsto_add_atTop_nat 1))
+    rw [Metric.tendsto_nhds]
+    intro ε he
+    filter_upwards [Metric.tendstoUniformlyOn_iff.mp hw ε he] with n hn
+    have hb (x) (hx : x ∈ box 0 4 4) : |iterate f F F n x - W x| ≤ ε := by
+      rw [← Real.dist_eq, dist_comm]
+      exact (hn x hx).le
+    have hu := run hg hf hf n
+    rw [Real.dist_eq]
+    exact (contraction hg hu.1 hW hu.2 hv he.le hb p hp).trans_lt (half_lt_self he)
+  have hb : bottom f F W = bottom f F V := by
+    funext x
+    have bh := bottom_bound hg hW (next_valid hv) le_rfl
+      (fun p hp => by rw [eq hp, sub_self, abs_zero]) F x
+    rw [zero_div, abs_nonpos_iff, sub_eq_zero] at bh
+    exact bh
+  refine ⟨V, ?_⟩
+  unfold Update at hv ⊢
+  rwa [← hb]
+
+theorem rate (hg : Disk.trace f) (hf : Valid f F) (hu : Valid f U) (hv : Update f F V V)
+    (hm : 0 ≤ M) (h : ∀ p ∈ box 0 4 4, |U p - V p| ≤ M) (n : ℕ) :
+    (∀ p ∈ box 0 4 4, |iterate f F U n p - V p| ≤ M * (1 / 2 : ℝ) ^ n) ∧
+    (∀ w ∈ closedBall (0 : ℂ) 1,
+      |Disk.extend (arc f (iterate f F U n)) w - Disk.extend (arc f V) w| ≤
+        M * (1 / 2 : ℝ) ^ n) := by
+  have hs (k : ℕ) : ∀ p ∈ box 0 4 4, |iterate f F U k p - V p| ≤ M * (1 / 2 : ℝ) ^ k := by
+    induction k with
+    | zero => simpa [iterate] using h
+    | succ k ih =>
+      obtain ⟨a, b⟩ := run hg hf hu k
+      rw [pow_succ, ← mul_assoc, ← div_eq_mul_one_div]
+      exact contraction hg a (next_valid hv) b hv (by positivity) ih
+  refine ⟨hs n, ?_⟩
+  have ha := (run hg hf hu n).1
+  intro w hw
+  exact Disk.stable (arc_trace hg ha) (arc_trace hg (next_valid hv))
+    (arc_bound ha (next_valid hv) (by positivity) (hs n)) hw
+
+theorem fixed_unique (hg : Disk.trace f) (hu : Update f F U U) (hv : Update f F V V) :
+    EqOn U V (box 0 4 4) := by
+  obtain ⟨M, hm, h⟩ := distance_bound (next_valid hu) (next_valid hv)
+  have hs (k : ℕ) : ∀ p ∈ box 0 4 4, |U p - V p| ≤ M * (1 / 2 : ℝ) ^ k := by
+    induction k with
+    | zero => simpa using h
+    | succ k ih =>
+      rw [pow_succ, ← mul_assoc, ← div_eq_mul_one_div]
+      exact contraction hg (next_valid hu) (next_valid hv) hu hv (by positivity) ih
+  intro p hp
+  have hl := (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0 : ℝ) ≤ 1 / 2)
+    (by norm_num)).const_mul M
+  rw [mul_zero] at hl
+  exact sub_eq_zero.mp (abs_nonpos_iff.mp (ge_of_tendsto hl (Eventually.of_forall fun k => hs k p hp)))
+
+theorem uniform (hg : Disk.trace f) (hf : Valid f F) (hu : Valid f U) (hv : Update f F V V) :
+    TendstoUniformlyOn (iterate f F U) V atTop (box 0 4 4) ∧
+    TendstoUniformlyOn (fun n => Disk.extend (arc f (iterate f F U n)))
+      (Disk.extend (arc f V)) atTop (closedBall 0 1) := by
+  obtain ⟨M, hm, h⟩ := distance_bound hu (next_valid hv)
+  have hl := (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0 : ℝ) ≤ 1 / 2)
+    (by norm_num)).const_mul M
+  rw [mul_zero] at hl
+  constructor
+  · refine Metric.tendstoUniformlyOn_iff.mpr fun ε he => ?_
+    filter_upwards [hl.eventually (gt_mem_nhds he)] with n hn p hp
+    rw [dist_comm, Real.dist_eq]
+    exact ((rate hg hf hu hv hm h n).1 p hp).trans_lt hn
+  · refine Metric.tendstoUniformlyOn_iff.mpr fun ε he => ?_
+    filter_upwards [hl.eventually (gt_mem_nhds he)] with n hn w hw
+    rw [dist_comm, Real.dist_eq]
+    exact ((rate hg hf hu hv hm h n).2 w hw).trans_lt hn
+
+end DDM.DiskSquare
+
+namespace DDM.DiskSquare
+open DDM.Maximum DDM.Dirichlet
+variable {f : ℂ → ℝ} {F U V : ℝ × ℝ → ℝ}
+
+def closedDisk : Set (ℝ × ℝ) := coord ⁻¹' closedBall (0 : ℂ) 1
+def region : Set (ℝ × ℝ) := closedDisk ∪ box 0 4 4
+def cap : Set (ℝ × ℝ) := closedDisk ∩ box 0 4 4
+def inside : Set (ℝ × ℝ) := {p | coord p ∈ ball (0 : ℂ) 1 ∧ 0 < p.2}
+def Curved (U : ℝ × ℝ → ℝ) (p : ℝ × ℝ) : Prop :=
+  ∃ a : ℝ, Curves (fun t => U (t,p.2)) p.1 a ∧ Curves (fun t => U (p.1,t)) p.2 (-a)
+
+theorem coord_im (p : ℝ × ℝ) : (coord p).im = p.2 := by simp [coord, Interior.pt]
+theorem coord_re (p : ℝ × ℝ) : (coord p).re = p.1 - 2 := by simp [coord, Interior.pt]
+
+theorem box_closed : IsClosed (box 0 4 4) := isClosed_Icc.prod isClosed_Icc
+theorem disk_closed : IsClosed closedDisk := isClosed_closedBall.preimage coord_cont
+theorem cap_compact : IsCompact cap :=
+  (show IsCompact (box 0 4 4) from isCompact_Icc.prod isCompact_Icc).inter_left disk_closed
+
+theorem inside_open : IsOpen inside :=
+  (isOpen_ball.preimage coord_cont).inter (isOpen_lt continuous_const continuous_snd)
+
+theorem inside_cap : inside ⊆ cap := by
+  intro p hp
+  have hd := ball_subset_closedBall (hp.1)
+  have hs := in_square hd (by rw [coord_im]; exact hp.2.le)
+  rw [point_coord] at hs
+  exact ⟨hd,hs⟩
+
+theorem inside_box {p : ℝ × ℝ} (hp : p ∈ inside) :
+    p ∈ Ioo (0:ℝ) 4 ×ˢ Ioo (0:ℝ) 4 := by
+  have hn : ‖coord p‖ < 1 := by simpa [mem_ball] using hp.1
+  have h1 := abs_lt.mp ((Complex.abs_re_le_norm _).trans_lt hn)
+  have h2 := abs_lt.mp ((Complex.abs_im_le_norm _).trans_lt hn)
+  rw [coord_re] at h1
+  rw [coord_im] at h2
+  exact ⟨⟨by linarith, by linarith⟩, hp.2, by linarith⟩
+
+theorem disk_curved {g : ℂ → ℝ} (ht : Disk.trace g) {p : ℝ × ℝ}
+    (hp : coord p ∈ ball (0 : ℂ) 1) : Curved (Disk.extend g ∘ coord) p := by
+  let s := {z : ℂ | z - 2 ∈ ball (0 : ℂ) 1}
+  have hs : IsOpen s := isOpen_ball.preimage (continuous_id.sub continuous_const)
+  have hf : DifferentiableOn ℂ (fun z => Disk.hol g (z - 2)) s := by
+    intro z hz
+    have hd : DifferentiableAt ℂ (fun t : ℂ => t - 2) z := by fun_prop
+    exact (DifferentiableAt.comp z ((Disk.analytic ht) (z - 2) hz).differentiableAt
+      hd).differentiableWithinAt
+  apply Interior.chart (x := p.1) (y := p.2) (u := Disk.extend g ∘ coord) hs hf hp
+  have hmem : ∀ᶠ q in 𝓝 p, coord q ∈ ball (0 : ℂ) 1 :=
+    coord_cont.continuousAt.eventually (isOpen_ball.eventually_mem hp)
+  filter_upwards [hmem] with q hq
+  exact Disk.real_part ht hq
+
+theorem curved_sub {p : ℝ × ℝ} (hu : Curved U p) (hv : Curved V p) :
+    Curved (U - V) p := by
+  obtain ⟨a,hx,hy⟩ := hu
+  obtain ⟨b,kx,ky⟩ := hv
+  refine ⟨a - b, Alternating.curvature_sub hx kx, ?_⟩
+  rw [show -(a-b) = -a - -b by ring]
+  exact Alternating.curvature_sub hy ky
+
+def Above (U : ℝ × ℝ → ℝ) (p : ℝ × ℝ) (η : ℝ) : Prop :=
+  ∃ a b : ℝ, Curves (fun t => U (t,p.2)) p.1 a ∧ Curves (fun t => U (p.1,t)) p.2 b ∧
+    -η ≤ a+b
+
+theorem subcomparison {K O : Set (ℝ × ℝ)} (hk : IsCompact K) (ho : IsOpen O) (hsub : O ⊆ K)
+    (hc : ContinuousOn U K) (hi : ∀ p ∈ O, Above U p 0)
+    (hb : ∀ p ∈ K, p ∉ O → U p ≤ 0) : ∀ p ∈ K, U p ≤ 0 := by
+  intro p hp
+  by_contra! hpos
+  obtain ⟨C, hC⟩ := hk.exists_bound_of_continuousOn
+    (show ContinuousOn (fun q : ℝ × ℝ => q.1) K from continuous_fst.continuousOn)
+  have hd : 0 < C ^ 2 + 1 := by positivity
+  let ε := U p / (C ^ 2 + 1)
+  have he : 0 < ε := div_pos hpos hd
+  let G (q : ℝ × ℝ) := U q + ε * (q.1 * q.1)
+  have hg : ContinuousOn G K :=
+    hc.add (continuous_const.mul (continuous_fst.mul continuous_fst)).continuousOn
+  have hl : ε * C ^ 2 < G p := by
+    have hz : ε * (C ^ 2 + 1) = U p := div_mul_cancel₀ _ hd.ne'
+    unfold G
+    linarith only [hz, he, mul_nonneg he.le (mul_self_nonneg p.1)]
+  obtain ⟨⟨x,y⟩, hm, htop⟩ := hk.exists_isMaxOn ⟨_, hp⟩ hg
+  have hxy : (x,y) ∈ O := by
+    by_contra h
+    have hx : |x| ≤ C := by simpa using hC (x,y) hm
+    have hsq : x*x ≤ C ^ 2 := by
+      rw [← sq]
+      simpa only [sq_abs] using pow_le_pow_left₀ (abs_nonneg _) hx 2
+    have ht : G (x,y) ≤ ε * C ^ 2 :=
+      (add_le_of_nonpos_left (hb _ hm h)).trans (mul_le_mul_of_nonneg_left hsq he.le)
+    exact hl.not_ge ((htop hp).trans ht)
+  have hy : IsLocalMax (fun s => U (x,s)) y := by
+    have h : ∀ᶠ s in 𝓝 y, (x,s) ∈ O :=
+      (show ContinuousAt (fun s : ℝ => (x,s)) y by fun_prop).eventually
+        (ho.eventually_mem hxy)
+    filter_upwards [h] with s hs
+    exact (add_le_add_iff_right (ε * (x*x))).mp (htop (hsub hs))
+  have hx : IsLocalMax (fun s => G (s,y)) x := by
+    have h : ∀ᶠ s in 𝓝 x, (s,y) ∈ O :=
+      (show ContinuousAt (fun s : ℝ => (s,y)) x by fun_prop).eventually
+        (ho.eventually_mem hxy)
+    filter_upwards [h] with s hs
+    exact htop (hsub hs)
+  obtain ⟨a, b, h1, h2, h0⟩ := hi _ hxy
+  have h3 : Curves (fun s => G (s,y)) x (a + 2 * ε) := by
+    simpa only [G, zero_mul, zero_add, sub_zero] using perturb h1 0 0 ε
+  linarith only [at_peak h3 hx, at_peak h2 hy, he, h0]
+
+theorem comparison {K O : Set (ℝ × ℝ)} (hk : IsCompact K) (ho : IsOpen O) (hsub : O ⊆ K)
+    (hc : ContinuousOn U K) (hi : ∀ p ∈ O, Curved U p)
+    (hb : ∀ p ∈ K, p ∉ O → U p ≤ 0) : ∀ p ∈ K, U p ≤ 0 := by
+  refine subcomparison hk ho hsub hc ?_ hb
+  intro p hp
+  obtain ⟨a,hx,hy⟩ := hi p hp
+  exact ⟨a,-a,hx,hy,by linarith⟩
+
+theorem uniqueness {K O : Set (ℝ × ℝ)} (hk : IsCompact K) (ho : IsOpen O) (hsub : O ⊆ K)
+    (hu : ContinuousOn U K) (hv : ContinuousOn V K)
+    (hx : ∀ p ∈ O, Curved U p) (hy : ∀ p ∈ O, Curved V p)
+    (hb : ∀ p ∈ K, p ∉ O → U p = V p) : EqOn U V K := by
+  have h1 := comparison hk ho hsub (hu.sub hv) (fun p hp => curved_sub (hx _ hp) (hy _ hp))
+    (fun p hp hn => sub_nonpos.mpr (hb p hp hn).le)
+  have h2 := comparison hk ho hsub (hv.sub hu) (fun p hp => curved_sub (hy _ hp) (hx _ hp))
+    (fun p hp hn => sub_nonpos.mpr (hb p hp hn).ge)
+  exact fun p hp => le_antisymm (sub_nonpos.mp (h1 p hp)) (sub_nonpos.mp (h2 p hp))
+
+def diskField (f : ℂ → ℝ) (U : ℝ × ℝ → ℝ) := Disk.extend (arc f U) ∘ coord
+
+theorem disk_cont (hg : Disk.trace f) (hu : Valid f U) :
+    ContinuousOn (diskField f U) closedDisk :=
+  (Disk.regular (arc_trace hg hu)).continuousOn_ball.comp coord_cont.continuousOn
+    (fun _ h => h)
+
+theorem agreement (hg : Disk.trace f) (hu : Update f F U U) :
+    EqOn (diskField f U) U cap := by
+  have hv := next_valid hu
+  apply uniqueness cap_compact inside_open inside_cap
+    ((disk_cont hg hv).mono inter_subset_left) (hu.1.1.mono inter_subset_right)
+    (fun _ hp => disk_curved (arc_trace hg hv) hp.1)
+  · intro p hp
+    exact hu.1.2 _ (inside_box hp).1 _ (inside_box hp).2
+  · intro p hp hout
+    have hd : coord p ∈ closedBall (0 : ℂ) 1 := hp.1
+    rcases (mem_closedBall.mp hd).lt_or_eq with hi | he
+    · have h0 : p.2 = 0 :=
+        le_antisymm (le_of_not_gt fun h => hout ⟨hi,h⟩) hp.2.2.1
+      rcases p with ⟨x,y⟩
+      change y = 0 at h0
+      subst y
+      rw [coord_floor] at hd
+      have hx : |x - 2| ≤ 1 := by
+        rwa [mem_closedBall, dist_zero_right, Complex.norm_real, Real.norm_eq_abs] at hd
+      change Disk.extend (arc f U) (coord (x,0)) = U (x,0)
+      rw [coord_floor, (hu.2.2 x hp.2.1).1, bottom, ite_eq_left hx]
+    · have hs : coord p ∈ sphere (0 : ℂ) 1 := he
+      have hi : 0 ≤ (coord p).im := by rw [coord_im]; exact hp.2.2.1
+      rw [diskField, Function.comp_apply, Disk.boundary hs, arc_upper hv hs hi, point_coord]
+
+end DDM.DiskSquare
+
+namespace DDM.DiskSquare
+open DDM.Maximum DDM.Dirichlet
+variable {f : ℂ → ℝ} {F U V : ℝ × ℝ → ℝ}
+
+def room := (coord ⁻¹' ball (0 : ℂ) 1) ∪ (Ioo (0:ℝ) 4 ×ˢ Ioo (0:ℝ) 4)
+
+theorem room_open : IsOpen room :=
+  (isOpen_ball.preimage coord_cont).union (isOpen_Ioo.prod isOpen_Ioo)
+
+theorem image_disk (s : Set ℂ) : point '' s = coord ⁻¹' s := by
+  ext p
+  constructor
+  · rintro ⟨z,hz,rfl⟩
+    exact (show coord (point z) ∈ s by rw [coord_point]; exact hz)
+  · intro h
+    exact ⟨_,h,point_coord p⟩
+
+theorem region_compact : IsCompact region := by
+  have hd : IsCompact closedDisk := by
+    rw [closedDisk, ← image_disk]
+    exact (isCompact_closedBall _ _).image point_cont
+  exact hd.union (isCompact_Icc.prod isCompact_Icc)
+
+theorem room_closure : closure room = region := by
+  have hd : closure (coord ⁻¹' ball (0 : ℂ) 1) = closedDisk := by
+    apply le_antisymm
+    · exact closure_minimal (preimage_mono ball_subset_closedBall) disk_closed
+    · have hh := image_closure_subset_closure_image (s := ball (0 : ℂ) 1) point_cont
+      rw [closure_ball _ one_ne_zero, image_disk, image_disk] at hh
+      exact hh
+  rw [room, closure_union, hd, closure_prod_eq, closure_Ioo (by norm_num : (0:ℝ) ≠ 4)]
+  rfl
+
+theorem room_skin : frontier room = region \ room := by
+  rw [frontier, room_closure, room_open.interior_eq]
+
+theorem curves_congr {u v : ℝ → ℝ} {x a : ℝ} (h : Curves u x a) (he : v =ᶠ[𝓝 x] u) :
+    Curves v x a := by
+  obtain ⟨g,hg,hd⟩ := h
+  refine ⟨g, ?_, hd⟩
+  filter_upwards [hg, he.eventuallyEq_nhds] with t ht he'
+  exact ht.congr_of_eventuallyEq he'
+
+theorem curved_congr {p : ℝ × ℝ} (h : Curved U p) (he : V =ᶠ[𝓝 p] U) :
+    Curved V p := by
+  obtain ⟨a, hx, hy⟩ := h
+  have h1 : Tendsto (fun x => (x,p.2)) (𝓝 p.1) (𝓝 p) :=
+    (show ContinuousAt (fun x : ℝ => (x,p.2)) p.1 by fun_prop)
+  have h2 : Tendsto (fun y => (p.1,y)) (𝓝 p.2) (𝓝 p) :=
+    (show ContinuousAt (fun y : ℝ => (p.1,y)) p.2 by fun_prop)
+  exact ⟨a, curves_congr hx (he.comp_tendsto h1), curves_congr hy (he.comp_tendsto h2)⟩
+
+open scoped Classical in
+def combine (f : ℂ → ℝ) (U : ℝ × ℝ → ℝ) (p : ℝ × ℝ) : ℝ :=
+  if p ∈ closedDisk then diskField f U p else U p
+
+theorem on_disk (f : ℂ → ℝ) (U : ℝ × ℝ → ℝ) :
+    EqOn (combine f U) (diskField f U) closedDisk := by
+  intro p hp
+  simp [combine, hp]
+
+theorem on_square (hg : Disk.trace f) (hu : Update f F U U) :
+    EqOn (combine f U) U (box 0 4 4) := by
+  intro p hp
+  unfold combine
+  split
+  · next hd => exact agreement hg hu ⟨hd, hp⟩
+  · rfl
+
+theorem combine_cont (hg : Disk.trace f) (hu : Update f F U U) :
+    ContinuousOn (combine f U) region :=
+  ((disk_cont hg (next_valid hu)).congr (on_disk f U)).union_of_isClosed
+    (hu.1.1.congr (on_square hg hu)) disk_closed box_closed
+
+theorem combine_curved (hg : Disk.trace f) (hu : Update f F U U) :
+    ∀ p ∈ room, Curved (combine f U) p := by
+  rintro p (hp | hp)
+  · apply curved_congr (disk_curved (arc_trace hg (next_valid hu)) hp)
+    filter_upwards [(isOpen_ball.preimage coord_cont).eventually_mem hp] with t ht
+    exact on_disk f U (show t ∈ closedDisk from ball_subset_closedBall ht)
+  · apply curved_congr (hu.1.2 p.1 hp.1 p.2 hp.2)
+    filter_upwards [(isOpen_Ioo.prod isOpen_Ioo).eventually_mem hp] with t ht
+    exact on_square hg hu (show t ∈ box 0 4 4 from ⟨Ioo_subset_Icc_self ht.1,Ioo_subset_Icc_self ht.2⟩)
+
+theorem induced (hF : Continuous F) : Disk.trace (F ∘ point) ∧ Valid (F ∘ point) F :=
+  ⟨(hF.comp point_cont).continuousOn, hF.continuousOn, fun _ _ _ => rfl⟩
+
+theorem skin_values (hF : Continuous F) (hu : Update (F ∘ point) F U U) :
+    EqOn (combine (F ∘ point) U) F (frontier room) := by
+  rw [room_skin]
+  rintro ⟨x,y⟩ ⟨hreg, hout⟩
+  by_cases hd : (x,y) ∈ closedDisk
+  · have hc : coord (x,y) ∈ closedBall (0 : ℂ) 1 := hd
+    have hz : coord (x,y) ∈ sphere (0 : ℂ) 1 :=
+      (mem_closedBall.mp hc).eq_of_not_lt (fun h => hout (.inl h))
+    have hi : (coord (x,y)).im ≤ 0 := by
+      have h1 := abs_le.mp ((Complex.abs_re_le_norm (coord (x,y))).trans
+        (show ‖coord (x,y)‖ ≤ 1 by simpa [mem_closedBall] using hc))
+      have h2 := abs_le.mp ((Complex.abs_im_le_norm (coord (x,y))).trans
+        (show ‖coord (x,y)‖ ≤ 1 by simpa [mem_closedBall] using hc))
+      rw [coord_re] at h1
+      rw [coord_im] at h2 ⊢
+      by_contra! hy
+      exact hout (.inr ⟨⟨by linarith, by linarith⟩, hy, by linarith⟩)
+    rw [on_disk _ _ hd, diskField, Function.comp_apply, Disk.boundary hz,
+      arc_lower _ _ hi, Function.comp_apply, point_coord]
+  · have hb : (x,y) ∈ box 0 4 4 := hreg.resolve_left hd
+    have hx : x ∈ Icc (0:ℝ) 4 := hb.1
+    have hy : y ∈ Icc (0:ℝ) 4 := hb.2
+    rw [on_square (induced hF).1 hu hb]
+    rcases hx.1.eq_or_lt with ex | lx
+    · subst x
+      exact (hu.2.1 y hy).1
+    rcases hx.2.eq_or_lt with ex | rx
+    · subst x
+      exact (hu.2.1 y hy).2
+    rcases hy.2.eq_or_lt with ey | ry
+    · subst y
+      exact (hu.2.2 x hx).2
+    have ey : 0 = y := hy.1.eq_of_not_lt fun ly => hout (.inr ⟨⟨lx,rx⟩,ly,ry⟩)
+    subst y
+    have hn : ¬ |x - 2| ≤ 1 := by
+      intro hs
+      apply hd
+      change coord (x,0) ∈ closedBall (0 : ℂ) 1
+      rw [coord_floor]
+      exact on_cut hs
+    rw [(hu.2.2 x hx).1, bottom, ite_eq_right hn]
+
+def Solution (d U : ℝ × ℝ → ℝ) : Prop :=
+  ContinuousOn U region ∧ (∀ p ∈ room, Curved U p) ∧ EqOn U d (frontier room)
+
+theorem solution_unique {d : ℝ × ℝ → ℝ} (hu : Solution d U) (hv : Solution d V) :
+    EqOn U V region := by
+  have hs : room ⊆ region := room_closure ▸ (show room ⊆ closure room from subset_closure)
+  apply uniqueness region_compact room_open hs hu.1 hv.1 hu.2.1 hv.2.1
+  intro p hp hn
+  have h : p ∈ frontier room := by rw [room_skin]; exact ⟨hp, hn⟩
+  exact (hu.2.2 h).trans (hv.2.2 h).symm
+
+theorem solve_union (hF : Continuous F) (hu : Update (F ∘ point) F U U) :
+    Solution F (combine (F ∘ point) U) :=
+  ⟨combine_cont (induced hF).1 hu, combine_curved (induced hF).1 hu, skin_values hF hu⟩
+
+theorem build {d : ℝ × ℝ → ℝ} (hd : ContinuousOn d (frontier room)) :
+    ∃ F U, Continuous F ∧ EqOn F d (frontier room) ∧ Update (F ∘ point) F U U ∧
+    Solution d (combine (F ∘ point) U) ∧
+    ∀ V, Valid (F ∘ point) V →
+      TendstoUniformlyOn (iterate (F ∘ point) F V) U atTop (box 0 4 4) ∧
+      TendstoUniformlyOn (fun n => Disk.extend (arc (F ∘ point) (iterate (F ∘ point) F V n)))
+        (Disk.extend (arc (F ∘ point) U)) atTop (closedBall 0 1) := by
+  let g : C(↥(frontier room), ℝ) :=
+    ⟨(frontier room).domRestrict d, continuousOn_iff_continuous_domRestrict.mp hd⟩
+  obtain ⟨G,he⟩ := ContinuousMap.exists_restrict_eq isClosed_frontier g
+  have hG : EqOn G d (frontier room) :=
+    fun p hp => DFunLike.congr_fun he (⟨p,hp⟩ : ↥(frontier room))
+  obtain ⟨ht, hv⟩ := induced G.continuous
+  obtain ⟨U, hu⟩ := exists_fixed ht hv
+  obtain ⟨hc, hi, hb⟩ := solve_union G.continuous hu
+  exact ⟨G,U,G.continuous,hG,hu,⟨hc, hi, hb.trans hG⟩, fun _ hw => uniform ht hv hw hu⟩
+
+theorem dirichlet {d : ℝ × ℝ → ℝ} (hd : ContinuousOn d (frontier room)) :
+    ∃ U, Solution d U ∧ ∀ V, Solution d V → EqOn V U region := by
+  obtain ⟨_, _, _, _, _, hs, _⟩ := build hd
+  exact ⟨_, hs, fun _ hv => solution_unique hv hs⟩
+
+end DDM.DiskSquare
+
+namespace DDM.DiskSquare
+open DDM.Maximum DDM.Dirichlet
+variable {f : ℂ → ℝ} {F U V : ℝ × ℝ → ℝ}
+
+def domain : Set ℂ := point ⁻¹' room
+
+theorem domain_open : IsOpen domain := room_open.preimage point_cont
+
+theorem domain_closure : closure domain = point ⁻¹' region := by
+  have hd : domain = coord '' room := by
+    ext z
+    constructor
+    · intro hz
+      exact ⟨point z, hz, coord_point _⟩
+    · rintro ⟨p,hp,rfl⟩
+      change point (coord p) ∈ room
+      rwa [point_coord]
+  refine le_antisymm (closure_minimal (fun z hz => ?_)
+    (region_compact.isClosed.preimage point_cont)) ?_
+  · change point z ∈ region
+    rw [← room_closure]
+    exact subset_closure hz
+  · intro z hz
+    rw [hd]
+    apply image_closure_subset_closure_image coord_cont
+    rw [room_closure]
+    exact ⟨point z, hz, coord_point _⟩
+
+theorem domain_frontier : frontier domain = point ⁻¹' frontier room := by
+  rw [frontier, domain_closure, domain_open.interior_eq, room_skin]
+  rfl
+
+theorem coord_frontier {p : ℝ × ℝ} (hp : p ∈ frontier room) : coord p ∈ frontier domain := by
+  rw [domain_frontier, mem_preimage, point_coord]
+  exact hp
+
+def shrink (z : ℂ) (r : ℝ) (w : ℂ) : ℂ := (w - z) / (r : ℂ)
+def expand (z : ℂ) (r : ℝ) (w : ℂ) : ℂ := z + (r : ℂ) * w
+
+variable {z w : ℂ} {r : ℝ}
+
+theorem shrink_norm (hr : 0 < r) (z w : ℂ) : ‖shrink z r w‖ = dist w z / r := by
+  rw [shrink, norm_div, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hr, dist_eq_norm]
+
+theorem shrink_inside (hr : 0 < r) (hw : w ∈ ball z r) : shrink z r w ∈ ball (0 : ℂ) 1 := by
+  rw [mem_ball, dist_zero_right, shrink_norm hr, div_lt_one hr]
+  exact hw
+
+theorem shrink_closed (hr : 0 < r) (hw : w ∈ closedBall z r) :
+    shrink z r w ∈ closedBall (0 : ℂ) 1 := by
+  rw [mem_closedBall, dist_zero_right, shrink_norm hr, div_le_one hr]
+  exact hw
+
+theorem shrink_sphere (hr : 0 < r) (hw : w ∈ sphere z r) :
+    shrink z r w ∈ sphere (0 : ℂ) 1 := by
+  rw [mem_sphere, dist_zero_right, shrink_norm hr, mem_sphere.mp hw, div_self hr.ne']
+
+theorem expand_sphere (hr : 0 < r) (z : ℂ) (hw : w ∈ sphere (0 : ℂ) 1) :
+    expand z r w ∈ sphere z r := by
+  have h : ‖w‖ = 1 := by simpa [mem_sphere] using hw
+  rw [mem_sphere, dist_eq_norm, expand, add_sub_cancel_left, norm_mul, h, mul_one,
+    Complex.norm_real, Real.norm_eq_abs, abs_of_pos hr]
+
+theorem inverse_scale (hr : 0 < r) (z w : ℂ) : expand z r (shrink z r w) = w := by
+  have he : (r : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
+  rw [expand, shrink, mul_div_cancel₀ _ he, add_sub_cancel]
+
+theorem shrink_analytic (hr : 0 < r) (z w : ℂ) : AnalyticAt ℂ (shrink z r) w := by
+  have he : (r : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
+  exact (analyticAt_id.sub analyticAt_const).div analyticAt_const he
+
+theorem lift_chart {g : ℂ → ℂ} {s : Set ℂ} (hs : IsOpen s) (hg : AnalyticOnNhd ℂ g s)
+    {p : ℝ × ℝ} (hp : coord p ∈ s) (he : ∀ᶠ q in 𝓝 p, U q = (g (coord q)).re) :
+    Curved U p := by
+  have hO : IsOpen {z : ℂ | z - 2 ∈ s} := hs.preimage (continuous_id.sub continuous_const)
+  have hf : DifferentiableOn ℂ (fun z => g (z - 2)) {z : ℂ | z - 2 ∈ s} := by
+    intro z hz
+    have hd : DifferentiableAt ℂ (fun t : ℂ => t - 2) z := by fun_prop
+    exact (DifferentiableAt.comp z (hg _ hz).differentiableAt hd).differentiableWithinAt
+  exact Interior.chart (x := p.1) (y := p.2) (u := U) hO hf hp he
+
+theorem small_ball (hz : z ∈ domain) :
+    ∃ r : ℝ, 0 < r ∧ closedBall z r ⊆ domain := by
+  obtain ⟨R, hR, hi⟩ := Metric.isOpen_iff.mp domain_open z hz
+  exact ⟨R / 2,half_pos hR, (Metric.closedBall_subset_ball (half_lt_self hR)).trans hi⟩
+
+theorem representation {d : ℝ × ℝ → ℝ} (hu : Solution d U) (hr : 0 < r)
+    (hi : closedBall z r ⊆ domain) :
+    ∃ H : ℂ → ℂ, AnalyticOnNhd ℂ H (ball z r) ∧
+      ∀ w ∈ ball z r, U (point w) = (H w).re := by
+  let K := coord ⁻¹' closedBall z r
+  let O := coord ⁻¹' ball z r
+  have hk : IsCompact K := by
+    rw [show K = _ from (image_disk (closedBall z r)).symm]
+    exact (isCompact_closedBall z r).image point_cont
+  have ho : IsOpen O := isOpen_ball.preimage coord_cont
+  have hs : O ⊆ K := preimage_mono ball_subset_closedBall
+  have hrm : K ⊆ room := by
+    intro p hp
+    have he : point (coord p) ∈ room := hi hp
+    rwa [point_coord] at he
+  have huK : ContinuousOn U K :=
+    hu.1.mono (hrm.trans (room_closure ▸ (show room ⊆ closure room from subset_closure)))
+  let g := fun v => U (point (expand z r v))
+  have ht : Disk.trace g := by
+    have hc : Continuous (expand z r) := by unfold expand; fun_prop
+    refine huK.comp (point_cont.comp hc).continuousOn ?_
+    intro v hv
+    change coord (point (expand z r v)) ∈ closedBall z r
+    rw [coord_point]
+    exact sphere_subset_closedBall (expand_sphere hr z hv)
+  let H := fun w => Disk.hol g (shrink z r w)
+  have ha : AnalyticOnNhd ℂ H (ball z r) := by
+    intro w hw
+    exact (Disk.analytic ht _ (shrink_inside hr hw)).comp (shrink_analytic hr z w)
+  let V := fun p => Disk.extend g (shrink z r (coord p))
+  have hc : Continuous (shrink z r) := by unfold shrink; fun_prop
+  have hv : ContinuousOn V K :=
+    (Disk.regular ht).continuousOn_ball.comp (hc.comp coord_cont).continuousOn
+      fun _ hp => shrink_closed hr hp
+  have cv : ∀ p ∈ O, Curved V p := by
+    intro p hp
+    exact lift_chart isOpen_ball ha hp ((ho.eventually_mem hp).mono
+      fun q hq => Disk.real_part ht (shrink_inside hr hq))
+  have he : EqOn U V K := by
+    apply uniqueness hk ho hs huK hv (fun p hp => hu.2.1 p (hrm (hs hp))) cv
+    intro p hp hn
+    have hb : coord p ∈ sphere z r :=
+      mem_sphere.mpr ((mem_closedBall.mp hp).eq_of_not_lt (fun h => hn (mem_ball.mpr h)))
+    dsimp [V]
+    rw [Disk.boundary (shrink_sphere hr hb)]
+    simp only [g, inverse_scale hr, point_coord]
+  refine ⟨H, ha, fun w hw => ?_⟩
+  have hp : point w ∈ K := by
+    change coord (point w) ∈ closedBall z r
+    rw [coord_point]
+    exact ball_subset_closedBall hw
+  rw [he hp]
+  simp only [V, coord_point]
+  exact Disk.real_part ht (shrink_inside hr hw)
+
+theorem regularity {d : ℝ × ℝ → ℝ} (hu : Solution d U) :
+    HarmonicContOnCl (U ∘ point) domain := by
+  constructor
+  · intro z hz
+    obtain ⟨r, hr, hi⟩ := small_ball hz
+    obtain ⟨H, ha, he⟩ := representation hu hr hi
+    have hz' := mem_ball_self (x := z) hr
+    have e : U ∘ point =ᶠ[𝓝 z] (fun w => (H w).re) :=
+      (isOpen_ball.eventually_mem hz').mono he
+    exact (harmonicAt_congr_nhds e).mpr ((ha z hz').harmonicAt_re)
+  · rw [domain_closure]
+    exact hu.1.comp point_cont.continuousOn (fun _ hp => hp)
+
+theorem of_harmonic {h d : ℂ → ℝ} (hh : HarmonicContOnCl h domain)
+    (he : EqOn h d (frontier domain)) : Solution (d ∘ coord) (h ∘ coord) := by
+  refine ⟨hh.2.comp coord_cont.continuousOn ?_, ?_, fun _ hp => he (coord_frontier hp)⟩
+  · intro p hp
+    rw [domain_closure, mem_preimage, point_coord]
+    exact hp
+  · intro p hp
+    have hz : coord p ∈ domain := by rw [domain, mem_preimage, point_coord]; exact hp
+    obtain ⟨r, hr, hi⟩ := small_ball hz
+    have ha : HarmonicOnNhd h (ball (coord p) r) := hh.1.mono (ball_subset_closedBall.trans hi)
+    obtain ⟨G, hg, hm⟩ := ha.exists_analyticOnNhd_ball_re_eq
+    have hO : IsOpen (coord ⁻¹' ball (coord p) r) := isOpen_ball.preimage coord_cont
+    apply lift_chart isOpen_ball hg (mem_ball_self hr)
+    exact (hO.eventually_mem (show p ∈ coord ⁻¹' ball (coord p) r from
+      mem_ball_self hr)).mono fun _ hq => (hm hq).symm
+
+theorem classical {d : ℂ → ℝ} (hd : ContinuousOn d (frontier domain)) :
+    ∃ u, HarmonicContOnCl u domain ∧ EqOn u d (frontier domain) ∧
+      ∀ v, HarmonicContOnCl v domain → EqOn v d (frontier domain) →
+        EqOn v u (closure domain) := by
+  obtain ⟨U, hu, uniq⟩ := dirichlet
+    (hd.comp coord_cont.continuousOn (fun _ hp => coord_frontier hp))
+  refine ⟨U ∘ point, regularity hu, ?_, ?_⟩
+  · intro z hz
+    rw [domain_frontier] at hz
+    have h : U (point z) = d (coord (point z)) := hu.2.2 hz
+    rwa [coord_point] at h
+  · intro v hv he z hz
+    rw [domain_closure] at hz
+    have h : v (coord (point z)) = U (point z) := uniq _ (of_harmonic hv he) hz
+    rwa [coord_point] at h
+
+end DDM.DiskSquare
+
+namespace DDM.DiskSquare
+open DDM.Maximum DDM.Dirichlet
+variable {f : ℂ → ℝ} {F U V : ℝ × ℝ → ℝ}
+
+variable {η B x y R : ℝ} {K O : Set (ℝ × ℝ)}
+
+def LocalDefect (U : ℝ × ℝ → ℝ) (K O : Set (ℝ × ℝ)) (η : ℝ) : Prop :=
+  ContinuousOn U K ∧ ∀ p ∈ O, ∃ a b : ℝ, Curves (fun t => U (t,p.2)) p.1 a ∧
+    Curves (fun t => U (p.1,t)) p.2 b ∧ |a+b| ≤ η
+
+def rad (x y : ℝ) (p : ℝ × ℝ) := (p.1-x)^2+(p.2-y)^2
+
+def barrier (U : ℝ × ℝ → ℝ) (B η x y R : ℝ) (p : ℝ × ℝ) :=
+  U p - B + η/4 * (rad x y p-R)
+
+theorem barrier_sub {p : ℝ × ℝ} (h : Above U p η) (B x y R : ℝ) :
+    Above (barrier U B η x y R) p 0 := by
+  obtain ⟨a,b,hx,hy,he⟩ := h
+  refine ⟨a+2*(η/4),b+2*(η/4),?_,?_,by linarith⟩
+  · have hu := perturb hx (η*x/2) (B-η/4*(x^2+(p.2-y)^2-R)) (η/4)
+    convert hu using 1
+    funext t
+    unfold barrier rad
+    ring
+  · have hu := perturb hy (η*y/2) (B-η/4*((p.1-x)^2+y^2-R)) (η/4)
+    convert hu using 1
+    funext t
+    unfold barrier rad
+    ring
+
+theorem one_sided (hk : IsCompact K) (ho : IsOpen O) (hsub : O ⊆ K)
+    (hr : ∀ p ∈ K, rad x y p ≤ R) (he : 0 ≤ η)
+    (hc : ContinuousOn U K) (hi : ∀ p ∈ O, Above U p η)
+    (hb : ∀ p ∈ K, p ∉ O → U p ≤ B) :
+    ∀ p ∈ K, U p ≤ B+η/4*R := by
+  have hc' : ContinuousOn (barrier U B η x y R) K := by
+    unfold barrier rad
+    fun_prop
+  have hm : ∀ p ∈ K, p ∉ O → barrier U B η x y R p ≤ 0 := by
+    intro p hp hn
+    exact add_nonpos (sub_nonpos.mpr (hb p hp hn))
+      (mul_nonpos_of_nonneg_of_nonpos (by positivity) (sub_nonpos.mpr (hr p hp)))
+  intro p hp
+  have h := subcomparison hk ho hsub hc' (fun q hq => barrier_sub (hi q hq) B x y R) hm p hp
+  have h0 : 0 ≤ rad x y p := by unfold rad; positivity
+  unfold barrier at h
+  linarith only [h,mul_nonneg he h0]
+
+theorem local_error (hk : IsCompact K) (ho : IsOpen O) (hsub : O ⊆ K)
+    (hr : ∀ p ∈ K, rad x y p ≤ R) (he : 0 ≤ η) (hd : LocalDefect U K O η)
+    (hc : ContinuousOn V K) (hi : ∀ p ∈ O, Curved V p)
+    (hb : ∀ p ∈ K, p ∉ O → |U p-V p| ≤ B) :
+    ∀ p ∈ K, |U p-V p| ≤ B+η/4*R := by
+  have hup : ∀ p ∈ O, Above (U-V) p η ∧ Above (V-U) p η := by
+    intro p hp
+    obtain ⟨a,b,hx,hy,ht⟩ := hd.2 p hp
+    obtain ⟨c,kx,ky⟩ := hi p hp
+    exact ⟨⟨a-c,b- -c,Alternating.curvature_sub hx kx,Alternating.curvature_sub hy ky,
+      by linarith [(abs_le.mp ht).1]⟩,
+      ⟨c-a,-c-b,Alternating.curvature_sub kx hx,Alternating.curvature_sub ky hy,
+      by linarith [(abs_le.mp ht).2]⟩⟩
+  intro p hp
+  have h1 := one_sided hk ho hsub hr he (hd.1.sub hc) (fun q hq => (hup q hq).1)
+    (fun q hq hn => (abs_le.mp (hb q hq hn)).2) p hp
+  have h2 := one_sided hk ho hsub hr he (hc.sub hd.1) (fun q hq => (hup q hq).2)
+    (B := B) (fun q hq hn => by
+      rw [Pi.sub_apply]; linarith [(abs_le.mp (hb q hq hn)).1]) p hp
+  rw [Pi.sub_apply] at h1 h2
+  exact abs_le.mpr ⟨by linarith,h1⟩
+
+def openDisk := coord ⁻¹' ball (0 : ℂ) 1
+def openSquare := Ioo (0:ℝ) 4 ×ˢ Ioo (0:ℝ) 4
+
+theorem disk_radius (p : ℝ × ℝ) (hp : p ∈ closedDisk) : rad 2 0 p ≤ 1 := by
+  have hn : ‖coord p‖ ≤ 1 := by simpa [mem_closedBall] using
+    (show coord p ∈ closedBall (0 : ℂ) 1 from hp)
+  have hs := pow_le_pow_left₀ (norm_nonneg _) hn 2
+  rw [← Complex.normSq_eq_norm_sq, Complex.normSq_apply, coord_re, coord_im] at hs
+  simpa only [rad, sub_zero, sq, one_mul] using hs
+
+theorem square_radius (p : ℝ × ℝ) (hp : p ∈ box 0 4 4) : rad 2 2 p ≤ 8 := by
+  have h : ∀ t ∈ Icc (0:ℝ) 4, (t-2)^2 ≤ 4 := by
+    intro t ht
+    nlinarith [ht.1,ht.2]
+  unfold rad
+  linarith only [h p.1 hp.1,h p.2 hp.2]
+
+variable {D W : ℝ × ℝ → ℝ} {α β μ ν M τ : ℝ}
+
+def exchange (F D : ℝ × ℝ → ℝ) (p : ℝ × ℝ) :=
+  if p.2 = 0 ∧ |p.1-2| ≤ 1 then D p else F p
+
+def ApproxDisk (f : ℂ → ℝ) (U D : ℝ × ℝ → ℝ) (α μ : ℝ) :=
+  LocalDefect D closedDisk openDisk μ ∧
+    ∀ p ∈ closedDisk, p ∉ openDisk → |D p-arc f U (coord p)| ≤ α
+
+def ApproxSquare (F D W : ℝ × ℝ → ℝ) (β ν : ℝ) :=
+  LocalDefect W (box 0 4 4) openSquare ν ∧
+    ∀ p ∈ box 0 4 4, p ∉ openSquare → |W p-exchange F D p| ≤ β
+
+theorem disk_defect (hg : Disk.trace f) (hu : Valid f U) (hm : 0 ≤ μ)
+    (hd : ApproxDisk f U D α μ) :
+    ∀ p ∈ closedDisk, |D p-diskField f U p| ≤ α+μ/4 := by
+  have hk : IsCompact closedDisk := by
+    rw [closedDisk, ← image_disk]
+    exact (isCompact_closedBall _ _).image point_cont
+  rw [← mul_one (μ/4)]
+  apply local_error hk (isOpen_ball.preimage coord_cont) (preimage_mono ball_subset_closedBall)
+    disk_radius hm hd.1 (disk_cont hg hu) (fun _ hp => disk_curved (arc_trace hg hu) hp)
+  intro p hp hn
+  have he : coord p ∈ sphere (0 : ℂ) 1 :=
+    mem_sphere.mpr ((mem_closedBall.mp hp).eq_of_not_lt (fun h => hn (mem_ball.mpr h)))
+  rw [diskField, Function.comp_apply, Disk.boundary he]
+  exact hd.2 p hp hn
+
+theorem exchange_exact (hv : Update f F V V) (p : ℝ × ℝ)
+    (hp : p ∈ box 0 4 4) (hn : p ∉ openSquare) : V p = exchange F (diskField f V) p := by
+  rcases p with ⟨x,y⟩
+  obtain ⟨hx,hy⟩ := hp
+  rcases hy.1.eq_or_lt with rfl|hl
+  · rw [(hv.2.2 x hx).1]
+    simp [bottom, exchange, diskField,coord_floor]
+  have hy0 : y ≠ 0 := hl.ne'
+  simp only [exchange,hy0,false_and,ite_false]
+  rcases hx.1.eq_or_lt with rfl | h1
+  · exact (hv.2.1 y hy).1
+  rcases hx.2.eq_or_lt with rfl | h2
+  · exact (hv.2.1 y hy).2
+  rcases hy.2.eq_or_lt with rfl | h3
+  · exact (hv.2.2 x hx).2
+  exact (hn ⟨⟨h1,h2⟩,hl,h3⟩).elim
+
+theorem exchange_bound (hg : Disk.trace f) (hu : Valid f U) (hv : Valid f V)
+    (hm : 0 ≤ M) (h : ∀ p ∈ box 0 4 4, |U p-V p| ≤ M)
+    (ha : 0 ≤ α) (hμ : 0 ≤ μ) (hd : ApproxDisk f U D α μ)
+    (F : ℝ × ℝ → ℝ) (p : ℝ × ℝ) :
+    |exchange F D p-exchange F (diskField f V) p| ≤ M/2+(α+μ/4) := by
+  unfold exchange
+  split
+  · next hp =>
+    have hx : coord p ∈ closedBall (0 : ℂ) 1 := by
+      have he : p = (p.1,0) := by rw [← hp.1]
+      rw [he, coord_floor]
+      exact on_cut hp.2
+    have hy : (coord p).im = 0 := (coord_im p).trans hp.1
+    have he : |diskField f U p-diskField f V p| ≤ M/2 :=
+      Disk.diameter (arc_trace hg hu) (arc_trace hg hv) (arc_bound hu hv hm h)
+        (fun z _ hi => (arc_lower _ _ hi).trans (arc_lower _ _ hi).symm) hx hy
+    rw [add_comm]
+    exact (abs_sub_le _ _ _).trans (add_le_add (disk_defect hg hu hμ hd p hx) he)
+  · rw [sub_self, abs_zero]; positivity
+
+def allowance (α μ β ν : ℝ) := (α+μ/4)+(β+2*ν)
+
+theorem inexact_step (hg : Disk.trace f) (hu : Valid f U) (hv : Update f F V V)
+    (hm : 0 ≤ M) (h : ∀ p ∈ box 0 4 4, |U p-V p| ≤ M)
+    (ha : 0 ≤ α) (hμ : 0 ≤ μ) (hν : 0 ≤ ν) (hd : ApproxDisk f U D α μ)
+    (hw : ApproxSquare F D W β ν) :
+    ∀ p ∈ box 0 4 4, |W p-V p| ≤ M/2+allowance α μ β ν := by
+  rw [show M/2+allowance α μ β ν = β+(M/2+(α+μ/4))+ν/4*8 by unfold allowance; ring]
+  apply local_error (isCompact_Icc.prod isCompact_Icc) (isOpen_Ioo.prod isOpen_Ioo)
+    (Set.prod_mono Ioo_subset_Icc_self Ioo_subset_Icc_self) square_radius hν hw.1 hv.1.1
+    (fun p hp => hv.1.2 _ hp.1 _ hp.2)
+  intro p hp hn
+  rw [exchange_exact hv p hp hn]
+  exact (abs_sub_le _ _ _).trans (add_le_add (hw.2 p hp hn)
+    (exchange_bound hg hu (next_valid hv) hm h ha hμ hd F p))
+
+theorem disk_global (hg : Disk.trace f) (hu : Valid f U) (hv : Valid f V)
+    (hm : 0 ≤ M) (h : ∀ p ∈ box 0 4 4, |U p-V p| ≤ M)
+    (hμ : 0 ≤ μ) (hd : ApproxDisk f U D α μ) :
+    ∀ p ∈ closedDisk, |D p-diskField f V p| ≤ α+μ/4+M := by
+  intro p hp
+  exact (abs_sub_le _ (diskField f U p) _).trans (add_le_add
+    (disk_defect hg hu hμ hd p hp) (Disk.stable (arc_trace hg hu)
+      (arc_trace hg hv) (arc_bound hu hv hm h) hp))
+
+theorem attained (hu : Valid f U) (hv : Valid f V) :
+    ∃ p ∈ box 0 4 4, ∀ q ∈ box 0 4 4, |U q-V q| ≤ |U p-V p| := by
+  have hk : IsCompact (box 0 4 4) := isCompact_Icc.prod isCompact_Icc
+  exact hk.exists_isMaxOn (show (box 0 4 4).Nonempty from ⟨(0,0),by norm_num [box]⟩)
+    (hu.1.sub hv.1).abs
+
+theorem inexact_stop (hg : Disk.trace f) (hu : Valid f U) (hv : Update f F V V)
+    (ha : 0 ≤ α) (hμ : 0 ≤ μ) (hν : 0 ≤ ν)
+    (hd : ApproxDisk f U D α μ) (hw : ApproxSquare F D W β ν)
+    (ht : ∀ p ∈ box 0 4 4, |U p-W p| ≤ τ) :
+    (∀ p ∈ box 0 4 4, |W p-V p| ≤ τ+2*allowance α μ β ν) ∧
+    (∀ p ∈ closedDisk, |D p-diskField f V p| ≤ α+μ/4+2*(τ+allowance α μ β ν)) := by
+  obtain ⟨q,hq,hmax⟩ := attained hu (next_valid hv)
+  have hs := inexact_step hg hu hv (abs_nonneg _) hmax ha hμ hν hd hw
+  have hi := disk_global hg hu (next_valid hv) (abs_nonneg _) hmax hμ hd
+  have he : |U q-V q| ≤ 2*(τ+allowance α μ β ν) := by
+    linarith only [abs_sub_le (U q) (W q) (V q), ht q hq,hs q hq]
+  constructor
+  · intro p hp
+    linarith only [hs p hp,he]
+  · intro p hp
+    linarith only [hi p hp,he]
+
+def radius (M : ℝ) (δ : ℕ → ℝ) : ℕ → ℝ
+  | 0 => M
+  | n+1 => radius M δ n / 2 + δ n
+
+variable {δ : ℕ → ℝ} {A T : ℕ → ℝ × ℝ → ℝ}
+
+theorem radius_nonneg (hm : 0 ≤ M) (hd : ∀ n, 0 ≤ δ n) (k : ℕ) : 0 ≤ radius M δ k := by
+  induction k with
+  | zero => exact hm
+  | succ n ih => exact add_nonneg (div_nonneg ih (by norm_num)) (hd n)
+
+theorem radius_tail (M : ℝ) (n : ℕ) {b : ℝ} (h : ∀ j ≥ n, δ j ≤ b) (k : ℕ) :
+    radius M δ (n+k) ≤ (1/2:ℝ)^k * radius M δ n + 2*b*(1-(1/2:ℝ)^k) := by
+  have he : ∀ i, radius M δ (n+(i+1)) ≤ 1/2*radius M δ (n+i)+b := by
+    intro i
+    rw [← Nat.add_assoc, radius]
+    linarith only [h (n+i) (Nat.le_add_right ..)]
+  have ht := DDM.Error.tube (q := 1/2) (ε := b) (e := fun i => radius M δ (n+i))
+    (by norm_num) (by norm_num) he k
+  rwa [Nat.add_zero, show b/(1-1/2) = 2*b by ring] at ht
+
+theorem radius_limit (hm : 0 ≤ M) (hd : ∀ n, 0 ≤ δ n) (hl : Tendsto δ atTop (𝓝 0)) :
+    Tendsto (radius M δ) atTop (𝓝 0) := by
+  apply Metric.tendsto_atTop.mpr
+  intro ε he
+  obtain ⟨n,hn⟩ := eventually_atTop.1 (hl.eventually (gt_mem_nhds (show 0 < ε/4 by positivity)))
+  have h0 := (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0:ℝ) ≤ 1/2)
+    (by norm_num)).mul_const (radius M δ n)
+  rw [zero_mul] at h0
+  obtain ⟨k,hk⟩ := eventually_atTop.1 (h0.eventually (gt_mem_nhds (half_pos he)))
+  refine ⟨n+k, fun m hm' => ?_⟩
+  obtain ⟨i,rfl⟩ := Nat.exists_eq_add_of_le (show n ≤ m by omega)
+  rw [Real.dist_eq,sub_zero,abs_of_nonneg (radius_nonneg hm hd _)]
+  have ht := radius_tail (δ := δ) M n (b := ε/4) (fun j hj => (hn j hj).le) i
+  have hp : 0 ≤ ε*(1/2:ℝ)^i := by positivity
+  linarith only [ht,hp,hk i (by omega)]
+
+def Inexact (f : ℂ → ℝ) (F : ℝ × ℝ → ℝ) (A T : ℕ → ℝ × ℝ → ℝ) (δ : ℕ → ℝ) :=
+  (∀ n, Valid f (A n)) ∧ (∀ n, 0 ≤ δ n) ∧
+  ∀ n, ∃ α μ β ν, 0 ≤ α ∧ 0 ≤ μ ∧ 0 ≤ β ∧ 0 ≤ ν ∧ allowance α μ β ν ≤ δ n ∧
+    ApproxDisk f (A n) (T n) α μ ∧ ApproxSquare F (T n) (A (n+1)) β ν
+
+theorem propagation (hg : Disk.trace f) (hv : Update f F V V) (ha : Inexact f F A T δ)
+    (hm : 0 ≤ M) (h : ∀ p ∈ box 0 4 4, |A 0 p-V p| ≤ M) (n : ℕ) :
+    (∀ p ∈ box 0 4 4, |A n p-V p| ≤ radius M δ n) ∧
+    (∀ p ∈ closedDisk, |T n p-diskField f V p| ≤ radius M δ n+δ n) := by
+  have hs : ∀ k, ∀ p ∈ box 0 4 4, |A k p-V p| ≤ radius M δ k := by
+    intro k
+    induction k with
+    | zero => exact h
+    | succ k ih =>
+      obtain ⟨_,_,_,_,hα,hμ,_,hν,hb,hd,hw⟩ := ha.2.2 k
+      intro p hp
+      exact (inexact_step hg (ha.1 k) hv (radius_nonneg hm ha.2.1 k) ih hα hμ hν hd hw p hp).trans
+        (add_le_add le_rfl hb)
+  refine ⟨hs n,?_⟩
+  obtain ⟨α,μ,β,ν,_,hμ,hβ,hν,hb,hd,_⟩ := ha.2.2 n
+  intro p hp
+  have h1 := disk_global hg (ha.1 n) (next_valid hv) (radius_nonneg hm ha.2.1 n) (hs n) hμ hd p hp
+  unfold allowance at hb
+  linarith only [h1,hb,hβ,hν]
+
+theorem inexact_uniform (hg : Disk.trace f) (hv : Update f F V V)
+    (ha : Inexact f F A T δ) (hl : Tendsto δ atTop (𝓝 0)) :
+    TendstoUniformlyOn A V atTop (box 0 4 4) ∧
+    TendstoUniformlyOn T (diskField f V) atTop closedDisk := by
+  obtain ⟨M,hm,h⟩ := distance_bound (ha.1 0) (next_valid hv)
+  have hr := radius_limit hm ha.2.1 hl
+  have hs := hr.add hl
+  rw [zero_add] at hs
+  constructor
+  · refine Metric.tendstoUniformlyOn_iff.mpr fun ε he => ?_
+    filter_upwards [hr.eventually (gt_mem_nhds he)] with n hn p hp
+    rw [dist_comm,Real.dist_eq]
+    exact ((propagation hg hv ha hm h n).1 p hp).trans_lt hn
+  · refine Metric.tendstoUniformlyOn_iff.mpr fun ε he => ?_
+    filter_upwards [hs.eventually (gt_mem_nhds he)] with n hn p hp
+    rw [dist_comm,Real.dist_eq]
+    exact ((propagation hg hv ha hm h n).2 p hp).trans_lt hn
+
+end DDM.DiskSquare
+
+namespace DDM.LearnedRobin
+variable {a b d j e ρ σ s t : ℝ}
+
+def mix (a d j : ℝ) := a*d + (1-a)*j
+def split (a d j : ℝ) := (a*d)^2 + ((1-a)*j)^2
+def det (a b : ℝ) := a*(1-b) + b*(1-a)
+def Margin (e a : ℝ) := e ≤ a ∧ a ≤ 1-e
+
+theorem cross (a d j : ℝ) :
+    mix a d j ^ 2 - split a d j = 2*a*(1-a)*d*j := by
+  unfold mix split
+  ring
+
+theorem cancellation :
+    mix (1/2) 1 (-1) = 0 ∧ split (1/2) 1 (-1) = 1/2 := by
+  norm_num [mix, split]
+
+theorem pair_gap (a b d j : ℝ) :
+    mix a d j ^ 2 + mix b (-d) j ^ 2 - (split a d j + split b (-d) j) =
+      2*(a-b)*(1-a-b)*d*j := by
+  linear_combination cross a d j + cross b (-d) j
+
+theorem pair_iff (a b : ℝ) :
+    (∀ d j, mix a d j ^ 2 + mix b (-d) j ^ 2 = split a d j + split b (-d) j) ↔
+      a = b ∨ a + b = 1 := by
+  constructor
+  · intro h
+    have hz := (pair_gap a b 1 1).symm.trans (sub_eq_zero.mpr (h 1 1))
+    rw [mul_one, mul_one, mul_eq_zero] at hz
+    rcases hz with h1 | h2
+    · exact .inl (sub_eq_zero.mp ((mul_eq_zero.mp h1).resolve_left (by norm_num)))
+    · exact .inr (by linarith)
+  · intro h d j
+    apply sub_eq_zero.mp
+    rw [pair_gap]
+    rcases h with he | he
+    · simp [he]
+    · simp [show 1-a-b = 0 by linarith]
+
+theorem det_margin (ha : Margin e a) (hb : Margin e b) :
+    2*e*(1-e) ≤ det a b := by
+  unfold det
+  nlinarith only [mul_nonneg (sub_nonneg.mpr ha.1) (sub_nonneg.mpr hb.2),
+    mul_nonneg (sub_nonneg.mpr hb.1) (sub_nonneg.mpr ha.2)]
+
+theorem invertible (he : 0 < e) (ha : Margin e a) (hb : Margin e b) : 0 < det a b :=
+  lt_of_lt_of_le (mul_pos (mul_pos (by norm_num) he)
+    (he.trans_le (ha.1.trans ha.2))) (det_margin ha hb)
+
+theorem recover_trace (a b d j : ℝ) :
+    (1-b)*mix a d j - (1-a)*mix b (-d) j = det a b*d := by
+  unfold mix det
+  ring
+
+theorem recover_flux (a b d j : ℝ) :
+    b*mix a d j + a*mix b (-d) j = det a b*j := by
+  unfold mix det
+  ring
+
+theorem zero_iff (h : det a b ≠ 0) :
+    mix a d j = 0 ∧ mix b (-d) j = 0 ↔ d = 0 ∧ j = 0 := by
+  constructor
+  · rintro ⟨h1,h2⟩
+    constructor
+    · apply (mul_eq_zero.mp (show det a b*d = 0 by
+        rw [← recover_trace, h1, h2]; ring)).resolve_left h
+    · apply (mul_eq_zero.mp (show det a b*j = 0 by
+        rw [← recover_flux, h1, h2]; ring)).resolve_left h
+  · rintro ⟨rfl,rfl⟩
+    simp [mix]
+
+theorem positive_singular :
+    det 2 (2/3) = 0 ∧ mix 2 1 2 = 0 ∧ mix (2/3) (-1) 2 = 0 := by
+  norm_num [mix,det]
+
+theorem trace_bound (he : 0 < e) (ha : Margin e a) (hb : Margin e b)
+    (h₁ : |mix a d j| ≤ ρ) (h₂ : |mix b (-d) j| ≤ ρ) : |d| ≤ ρ/e := by
+  have hA : 0 < 1-a := by linarith [ha.2]
+  have hB : 0 < 1-b := by linarith [hb.2]
+  have hE : e*((1-b)+(1-a)) ≤ det a b := by
+    unfold det
+    rw [mul_add]
+    exact add_le_add (mul_le_mul_of_nonneg_right ha.1 hB.le)
+      (mul_le_mul_of_nonneg_right hb.1 hA.le)
+  apply (le_div_iff₀ he).mpr
+  apply le_of_mul_le_mul_left _ (add_pos hB hA)
+  calc
+    _ = e*((1-b)+(1-a))*|d| := by ring
+    _ ≤ det a b*|d| := mul_le_mul_of_nonneg_right hE (abs_nonneg _)
+    _ = |(1-b)*mix a d j - (1-a)*mix b (-d) j| := by
+      rw [recover_trace, abs_mul, abs_of_pos (invertible he ha hb)]
+    _ ≤ _ := by
+      apply (abs_sub _ _).trans
+      rw [abs_mul, abs_mul, abs_of_pos hB, abs_of_pos hA, add_mul]
+      exact add_le_add (mul_le_mul_of_nonneg_left h₁ hB.le) (mul_le_mul_of_nonneg_left h₂ hA.le)
+
+theorem flux_bound (he : 0 < e) (ha : Margin e a) (hb : Margin e b)
+    (h₁ : |mix a d j| ≤ ρ) (h₂ : |mix b (-d) j| ≤ ρ) : |j| ≤ ρ/e := by
+  have hA := he.trans_le ha.1
+  have hB := he.trans_le hb.1
+  have hE : e*(b+a) ≤ det a b := by
+    unfold det
+    nlinarith only [mul_le_mul_of_nonneg_left ha.2 hB.le,
+      mul_le_mul_of_nonneg_left hb.2 hA.le]
+  apply (le_div_iff₀ he).mpr
+  apply le_of_mul_le_mul_left _ (add_pos hB hA)
+  calc
+    _ = e*(b+a)*|j| := by ring
+    _ ≤ det a b*|j| := mul_le_mul_of_nonneg_right hE (abs_nonneg _)
+    _ = |b*mix a d j + a*mix b (-d) j| := by
+      rw [recover_flux, abs_mul, abs_of_pos (invertible he ha hb)]
+    _ ≤ _ := by
+      apply (abs_add_le _ _).trans
+      rw [abs_mul, abs_mul, abs_of_pos hB, abs_of_pos hA, add_mul]
+      exact add_le_add (mul_le_mul_of_nonneg_left h₁ hB.le) (mul_le_mul_of_nonneg_left h₂ hA.le)
+
+theorem sharp_trace (he : 0 < e) (d : ℝ) :
+    |mix e d 0|/e = |d| ∧ |mix e (-d) 0|/e = |d| := by
+  simp [mix, abs_mul, abs_of_pos he, mul_div_cancel_left₀ _ he.ne']
+
+def lag (a u q v p : ℝ) := mix a (u-v) (q+p)
+def drift (a v p oldV oldP : ℝ) := mix a (oldV-v) (p-oldP)
+
+theorem correct (a u q v p oldV oldP : ℝ) :
+    lag a u q v p = lag a u q oldV oldP + drift a v p oldV oldP := by
+  unfold lag drift mix
+  ring
+
+theorem correct_bound {u q v p oldV oldP : ℝ}
+    (hl : |lag a u q oldV oldP| ≤ ρ) (hc : |drift a v p oldV oldP| ≤ σ) :
+    |lag a u q v p| ≤ ρ + σ := by
+  rw [correct a u q v p oldV oldP]
+  exact (abs_add_le _ _).trans (add_le_add hl hc)
+
+theorem lagged_bound {u q v p oldU oldQ oldV oldP : ℝ} (he : 0 < e)
+    (ha : Margin e a) (hb : Margin e b)
+    (l₁ : |lag a u q oldV oldP| ≤ ρ) (l₂ : |lag b v p oldU oldQ| ≤ ρ)
+    (c₁ : |drift a v p oldV oldP| ≤ σ) (c₂ : |drift b u q oldU oldQ| ≤ σ) :
+    max |u-v| |q+p| ≤ (ρ+σ)/e := by
+  have h₁ := correct_bound l₁ c₁
+  have h₂ : |mix b (-(u-v)) (q+p)| ≤ ρ+σ := by
+    rw [neg_sub, add_comm q p]
+    exact correct_bound l₂ c₂
+  exact max_le (trace_bound he ha hb h₁ h₂) (flux_bound he ha hb h₁ h₂)
+
+theorem stale_zero :
+    lag (1/2) 1 1 2 0 = 0 ∧ lag (1/2) 0 0 1 1 = 0 ∧
+      lag (1/2) 1 1 0 0 = 1 := by
+  norm_num [lag,mix]
+
+def optimum (d j : ℝ) := j^2/(d^2+j^2)
+
+theorem completion (a d j : ℝ) :
+    (d^2+j^2)*split a d j = d^2*j^2 + (a*(d^2+j^2)-j^2)^2 := by
+  unfold split
+  ring
+
+theorem minimizer (h : 0 < d^2+j^2) (a : ℝ) :
+    split (optimum d j) d j ≤ split a d j ∧
+    (split (optimum d j) d j = split a d j ↔ a = optimum d j) := by
+  have hd : (d^2+j^2)*split (optimum d j) d j = d^2*j^2 := by
+    rw [completion, optimum, div_mul_cancel₀ _ h.ne', sub_self, zero_pow (by decide : 2 ≠ 0),
+      add_zero]
+  constructor
+  · apply le_of_mul_le_mul_left _ h
+    rw [hd, completion]
+    exact le_add_of_nonneg_right (sq_nonneg _)
+  · constructor
+    · intro he
+      rw [he, completion] at hd
+      apply (eq_div_iff h.ne').mpr
+      exact sub_eq_zero.mp (sq_eq_zero_iff.mp (by linarith only [hd] :
+        (a*(d^2+j^2)-j^2)^2 = 0))
+    · rintro rfl
+      rfl
+
+theorem collapse :
+    Tendsto (fun n : ℕ => split (1/((n:ℝ)+2)) 1 0) atTop (𝓝 0) := by
+  have h : Tendsto (fun n : ℕ => 1/((n:ℝ)+2)) atTop (𝓝 0) :=
+    tendsto_const_nhds.div_atTop (tendsto_atTop_add_const_right _ _ tendsto_natCast_atTop_atTop)
+  simpa [split] using h.pow 2
+
+theorem split_margin (he : 0 < e) (ha : Margin e a) (d j : ℝ) :
+    e^2*(d^2+j^2) ≤ split a d j := by
+  rw [split, mul_pow, mul_pow, mul_add]
+  apply add_le_add
+  · exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ he.le ha.1 2) (sq_nonneg _)
+  · exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ he.le (by linarith [ha.2]) 2)
+      (sq_nonneg _)
+
+end DDM.LearnedRobin
+
+namespace DDM.InterfaceCheck
+open DDM.Poisson DDM.LearnedRobin
+variable {f u v w : ℝ → ℝ} {L R a b e ρ σ : ℝ}
+
+def line (c m x : ℝ) := c + x*m
+
+theorem linear_deriv (c m : ℝ) : deriv (line c m) = fun _ => m := by
+  funext x
+  have h := ((hasDerivAt_id' x).mul_const m).const_add c
+  rw [one_mul] at h
+  exact h.deriv
+
+theorem linear_solve (c m l r : ℝ) : Solves (fun _ => 0) l r (line c m) := by
+  intro x _
+  constructor
+  · unfold line
+    fun_prop
+  · rw [linear_deriv]
+    exact hasDerivAt_const _ _
+
+def jump (u v : ℝ → ℝ) := u 0 - v 0
+def flux (u v : ℝ → ℝ) := deriv u 0 - deriv v 0
+
+theorem tent :
+    ∃ u v w, Solves (fun _ => 0) (-1) 0 u ∧ Solves (fun _ => 0) 0 1 v ∧
+      Solves (fun _ => 0) (-1) 1 w ∧ u (-1) = w (-1) ∧ v 1 = w 1 ∧
+      w (-1) = 0 ∧ w 1 = 0 ∧ jump u v = 0 ∧
+      deriv (deriv u) 0 = deriv (deriv v) 0 ∧ flux u v = 2 ∧ |u 0 - w 0| = 1 := by
+  refine ⟨line 1 1, line 1 (-1), line 0 0, linear_solve _ _ _ _, linear_solve _ _ _ _,
+    linear_solve _ _ _ _, ?_⟩
+  unfold jump flux
+  rw [linear_deriv, linear_deriv]
+  norm_num [line]
+
+def Pair (f u v w : ℝ → ℝ) (L R : ℝ) :=
+  Solves f (-L) 0 u ∧ Solves f 0 R v ∧ Solves f (-L) R w ∧
+  u (-L) = w (-L) ∧ v R = w R
+
+theorem slopes (hl : 0 < L) (hr : 0 < R) (hp : Pair f u v w L R) :
+    flux u v = (u 0-w 0)/L + (v 0-w 0)/R := by
+  have hi := neg_neg_of_pos hl
+  obtain ⟨hu,hv,hw,h1,h2⟩ := hp
+  have hx := slope_gap hi hu (restrict hw le_rfl hr.le) (right_mem_Icc.mpr hi.le)
+  have hy := slope_gap hr hv (restrict hw hi.le le_rfl) (left_mem_Icc.mpr hr.le)
+  rw [h1, sub_self, sub_zero, zero_sub, neg_neg] at hx
+  rw [h2, sub_self, zero_sub, sub_zero, neg_div] at hy
+  unfold flux
+  linarith only [hx,hy]
+
+theorem recover (hl : 0 < L) (hr : 0 < R) (hp : Pair f u v w L R) :
+    u 0-w 0 = L*(jump u v + R*flux u v)/(L+R) ∧
+    v 0-w 0 = R*(L*flux u v - jump u v)/(L+R) := by
+  rw [slopes hl hr hp, jump]
+  have h := add_pos hl hr
+  constructor <;> field_simp <;> ring
+
+theorem full_field (hp : Pair f u v w 1 1)
+    (hj : max |jump u v| |flux u v| ≤ ρ) :
+    (∀ x ∈ Icc (-1:ℝ) 0, |u x-w x| ≤ ρ) ∧
+    (∀ x ∈ Icc (0:ℝ) 1, |v x-w x| ≤ ρ) := by
+  have h := recover zero_lt_one zero_lt_one hp
+  have h0 := abs_le.mp ((max_le_iff.mp hj).1)
+  have h1 := abs_le.mp ((max_le_iff.mp hj).2)
+  have h2 : |u 0-w 0| ≤ ρ := abs_le.mpr (by constructor <;> linarith)
+  have h3 : |v 0-w 0| ≤ ρ := abs_le.mpr (by constructor <;> linarith)
+  obtain ⟨hu,hv,hw,ha,hb⟩ := hp
+  constructor
+  · intro x hx
+    have hi : |x+1| ≤ 1 := abs_le.mpr (by constructor <;> linarith [hx.1,hx.2])
+    rw [interpolation (by norm_num : (-1:ℝ) < 0) hu (restrict hw le_rfl zero_le_one) hx, ha]
+    ring_nf
+    have he : |(x+1)*(u 0-w 0)| ≤ ρ := by
+      rw [abs_mul]
+      exact (mul_le_of_le_one_left (abs_nonneg _) hi).trans h2
+    convert he using 2
+    ring
+  · intro x hx
+    have hi : |1-x| ≤ 1 := abs_le.mpr (by constructor <;> linarith [hx.1,hx.2])
+    rw [interpolation zero_lt_one hv (restrict hw (by norm_num) le_rfl) hx, hb]
+    have he : |(1-x)*(v 0-w 0)| ≤ ρ := by
+      rw [abs_mul]
+      exact (mul_le_of_le_one_left (abs_nonneg _) hi).trans h3
+    convert he using 2
+    ring
+
+theorem stop {oldU oldQ oldV oldP : ℝ} (hp : Pair f u v w 1 1) (he : 0 < e)
+    (ha : Margin e a) (hb : Margin e b)
+    (l₁ : |lag a (u 0) (deriv u 0) oldV oldP| ≤ ρ)
+    (l₂ : |lag b (v 0) (-deriv v 0) oldU oldQ| ≤ ρ)
+    (c₁ : |drift a (v 0) (-deriv v 0) oldV oldP| ≤ σ)
+    (c₂ : |drift b (u 0) (deriv u 0) oldU oldQ| ≤ σ) :
+    (∀ x ∈ Icc (-1:ℝ) 0, |u x-w x| ≤ (ρ+σ)/e) ∧
+    (∀ x ∈ Icc (0:ℝ) 1, |v x-w x| ≤ (ρ+σ)/e) := by
+  apply full_field hp
+  simpa only [flux,jump,sub_eq_add_neg] using lagged_bound he ha hb l₁ l₂ c₁ c₂
+
+end DDM.InterfaceCheck
+
+namespace DDM.PoissonCertificate
+open DDM.Poisson DDM.InterfaceCheck DDM.LearnedRobin
+variable {l r x y η h C : ℝ} {g p f u v w : ℝ → ℝ}
+
+def Supports (g p : ℝ → ℝ) (l r : ℝ) := ∀ x ∈ Icc l r, ∀ y ∈ Icc l r,
+    (y-x)*p x ≤ g y-g x
+
+theorem secant (hg : ∀ x ∈ Icc l r, HasDerivAt g (p x) x)
+    (hx : x ∈ Icc l r) (hy : y ∈ Icc l r) (hlt : x < y) :
+    ∃ c ∈ Ioo x y, g y-g x = (y-x)*p c := by
+  have hd : ∀ t ∈ Icc x y, HasDerivAt g (p t) t :=
+    fun t ht => hg t ⟨hx.1.trans ht.1,ht.2.trans hy.2⟩
+  obtain ⟨z,hz,he⟩ := exists_hasDerivAt_eq_slope g p hlt
+    (fun _ ht => (hd _ ht).continuousAt.continuousWithinAt)
+    (fun _ ht => hd _ ⟨ht.1.le,ht.2.le⟩)
+  exact ⟨z,hz,by rw [he, mul_div_cancel₀ _ (sub_ne_zero.mpr hlt.ne')]⟩
+
+theorem increasing (hp : ∀ t ∈ Icc l r, DifferentiableAt ℝ p t ∧ 0 ≤ deriv p t) :
+    MonotoneOn p (Icc l r) := by
+  intro x hx y hy h
+  rcases h.eq_or_lt with rfl|hlt
+  · exact le_rfl
+  obtain ⟨c,hc,he⟩ := secant (fun t ht => (hp t ht).1.hasDerivAt) hx hy hlt
+  have hi : c ∈ Icc l r := ⟨hx.1.trans hc.1.le,hc.2.le.trans hy.2⟩
+  exact sub_nonneg.mp (he.symm ▸ mul_nonneg (sub_nonneg.mpr hlt.le) (hp c hi).2 :
+    0 ≤ p y - p x)
+
+theorem support (hg : ∀ x ∈ Icc l r, HasDerivAt g (p x) x)
+    (hp : ∀ x ∈ Icc l r, DifferentiableAt ℝ p x ∧ 0 ≤ deriv p x) :
+    Supports g p l r := by
+  intro x hx y hy
+  rcases lt_trichotomy x y with h|rfl|h
+  · obtain ⟨c,hc,he⟩ := secant hg hx hy h
+    have hi : c ∈ Icc l r := ⟨hx.1.trans hc.1.le,hc.2.le.trans hy.2⟩
+    rw [he]
+    exact mul_le_mul_of_nonneg_left (increasing hp hx hi hc.1.le) (sub_nonneg.mpr h.le)
+  · simp
+  · obtain ⟨c,hc,he⟩ := secant hg hy hx h
+    have hi : c ∈ Icc l r := ⟨hy.1.trans hc.1.le,hc.2.le.trans hx.2⟩
+    have hu := mul_le_mul_of_nonneg_left (increasing hp hi hx hc.2.le) (sub_nonneg.mpr h.le)
+    linarith only [hu,he]
+
+theorem endpoints (hg : Supports g p l r) (h1 : g l ≤ C) (h2 : g r ≤ C)
+    (hx : x ∈ Icc l r) : g x ≤ C := by
+  have ha := hx.1.trans hx.2
+  rcases le_total 0 (p x) with h|h
+  · have he := hg x hx r (right_mem_Icc.mpr ha)
+    linarith only [he,h2,mul_nonneg (sub_nonneg.mpr hx.2) h]
+  · have he := hg x hx l (left_mem_Icc.mpr ha)
+    linarith only [he,h1,mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr hx.1) h]
+
+def Defect (f u : ℝ → ℝ) (l r η : ℝ) :=
+  ∀ x ∈ Icc l r, DifferentiableAt ℝ u x ∧ DifferentiableAt ℝ (deriv u) x ∧
+    |deriv (deriv u) x - f x| ≤ η
+
+def cap (h η : ℝ) (u w : ℝ → ℝ) (x : ℝ) := h*(u x-w x)+η*(x*x)/2
+
+def slope (h η : ℝ) (u w : ℝ → ℝ) (x : ℝ) := h*(deriv u x-deriv w x)+η*x
+
+theorem cap_support (hu : Defect f u l r η) (hw : Solves f l r w)
+    (hh : |h| = 1) : Supports (cap h η u w) (slope h η u w) l r := by
+  apply support
+  · intro x hx
+    have ha := (((hu x hx).1.hasDerivAt.sub (hw x hx).1.hasDerivAt).const_mul h).add
+      ((((hasDerivAt_id' x).mul (hasDerivAt_id' x)).const_mul η).div_const 2)
+    convert ha using 1
+    · rfl
+    unfold slope
+    ring
+  · intro x hx
+    have ha := (((hu x hx).2.1.hasDerivAt.sub (hw x hx).2).const_mul h).add
+      ((hasDerivAt_id' x).const_mul η)
+    refine ⟨ha.differentiableAt, ?_⟩
+    have he : deriv (slope h η u w) x =
+        h*(deriv (deriv u) x - f x)+η*1 := ha.deriv
+    have hm : |h*(deriv (deriv u) x-f x)| ≤ η := by
+      rw [abs_mul, hh, one_mul]
+      exact (hu x hx).2.2
+    rw [he]
+    linarith [(abs_le.mp hm).1]
+
+def Candidate (f u v w : ℝ → ℝ) (η : ℝ) :=
+  Defect f u (-1) 0 η ∧ Defect f v 0 1 η ∧ Solves f (-1) 1 w ∧
+  u (-1) = w (-1) ∧ v 1 = w 1
+
+def budget (u v : ℝ → ℝ) (η x : ℝ) := (|jump u v| + |flux u v| + η*(1-x^2))/2
+
+theorem signed (hp : Candidate f u v w η) (hh : |h| = 1) :
+    (∀ x ∈ Icc (-1:ℝ) 0, h*(u x-w x) ≤ budget u v η x) ∧
+    (∀ x ∈ Icc (0:ℝ) 1, h*(v x-w x) ≤ budget u v η x) := by
+  obtain ⟨hu,hv,hw,hl,hr⟩ := hp
+  have hL := cap_support hu (restrict hw le_rfl zero_le_one) hh
+  have hR := cap_support hv (restrict hw (by norm_num) le_rfl) hh
+  have h1 := hL 0 (by norm_num) (-1) (by norm_num)
+  have h2 := hR 0 (by norm_num) 1 (by norm_num)
+  have h3 : |h*jump u v| = |jump u v| := by rw [abs_mul, hh, one_mul]
+  have h4 : h*flux u v ≤ |flux u v| := by
+    exact (le_abs_self _).trans (by rw [abs_mul, hh, one_mul])
+  have h5 := abs_le.mp h3.le
+  let B := (|jump u v|+|flux u v|+η)/2
+  have he : cap h η u w 0 ≤ B ∧ cap h η v w 0 ≤ B := by
+    unfold cap slope at h1 h2
+    unfold B cap
+    unfold jump at h5 ⊢
+    unfold flux at h4 ⊢
+    rw [hl] at h1
+    rw [hr] at h2
+    constructor <;> linarith only [h1,h2,h4,h5]
+  have h6 : η/2 ≤ B := by unfold B; linarith [abs_nonneg (jump u v),abs_nonneg (flux u v)]
+  have h7 : cap h η u w (-1) ≤ B := by simpa [cap,hl] using h6
+  have h8 : cap h η v w 1 ≤ B := by simpa [cap,hr] using h6
+  constructor
+  · intro x hx
+    have ht := endpoints hL h7 he.1 hx
+    unfold cap B at ht
+    unfold budget
+    linarith only [ht]
+  · intro x hx
+    have ht := endpoints hR he.2 h8 hx
+    unfold cap B at ht
+    unfold budget
+    linarith only [ht]
+
+theorem pointwise (hp : Candidate f u v w η) :
+    (∀ x ∈ Icc (-1:ℝ) 0, |u x-w x| ≤ budget u v η x) ∧
+    (∀ x ∈ Icc (0:ℝ) 1, |v x-w x| ≤ budget u v η x) := by
+  have ha := signed hp (show |(1:ℝ)| = 1 by norm_num)
+  have hb := signed hp (show |(-1:ℝ)| = 1 by norm_num)
+  constructor
+  · intro x hx
+    exact abs_le.mpr (by constructor <;> linarith only [ha.1 x hx, hb.1 x hx])
+  · intro x hx
+    exact abs_le.mpr (by constructor <;> linarith only [ha.2 x hx, hb.2 x hx])
+
+theorem certificate {a b e ρ σ oldU oldQ oldV oldP : ℝ} (hp : Candidate f u v w η)
+    (he : 0 < e) (ha : Margin e a) (hb : Margin e b)
+    (l₁ : |lag a (u 0) (deriv u 0) oldV oldP| ≤ ρ)
+    (l₂ : |lag b (v 0) (-deriv v 0) oldU oldQ| ≤ ρ)
+    (c₁ : |drift a (v 0) (-deriv v 0) oldV oldP| ≤ σ)
+    (c₂ : |drift b (u 0) (deriv u 0) oldU oldQ| ≤ σ) :
+    (∀ x ∈ Icc (-1:ℝ) 0, |u x-w x| ≤ (ρ+σ)/e + η*(1-x^2)/2) ∧
+    (∀ x ∈ Icc (0:ℝ) 1, |v x-w x| ≤ (ρ+σ)/e + η*(1-x^2)/2) := by
+  have h : max |jump u v| |flux u v| ≤ (ρ+σ)/e := by
+    simpa only [flux,jump,sub_eq_add_neg] using lagged_bound he ha hb l₁ l₂ c₁ c₂
+  have hm : ∀ x, budget u v η x ≤ (ρ+σ)/e + η*(1-x^2)/2 := by
+    intro x
+    unfold budget
+    linarith only [max_le_iff.mp h]
+  exact ⟨fun x hx => ((pointwise hp).1 x hx).trans (hm x),
+    fun x hx => ((pointwise hp).2 x hx).trans (hm x)⟩
+
+def parabola (η x : ℝ) := η*(1-x*x)/2
+
+theorem parabola_deriv (η x : ℝ) : HasDerivAt (parabola η) (-η*x) x := by
+  have h := ((((hasDerivAt_id' x).mul (hasDerivAt_id' x)).const_sub 1).const_mul η).div_const 2
+  convert h using 1
+  · rfl
+  ring
+
+theorem saturates (hη : 0 ≤ η) :
+    Candidate (fun _ => 0) (parabola η) (parabola η) (fun _ => 0) η ∧
+    jump (parabola η) (parabola η) = 0 ∧ flux (parabola η) (parabola η) = 0 ∧
+    ∀ x ∈ Icc (-1:ℝ) 1, |parabola η x| = budget (parabola η) (parabola η) η x := by
+  have hd : deriv (parabola η) = fun x => -η*x :=
+    funext fun x => (parabola_deriv η x).deriv
+  have hu : ∀ l r, Defect (fun _ => 0) (parabola η) l r η := by
+    intro l r x _
+    refine ⟨(parabola_deriv η x).differentiableAt, ?_⟩
+    rw [hd]
+    have h := (hasDerivAt_id' x).const_mul (-η)
+    refine ⟨h.differentiableAt, ?_⟩
+    rw [h.deriv, mul_one, sub_zero, abs_neg, abs_of_nonneg hη]
+  have hw : Solves (fun _ => 0) (-1) 1 (fun _ => 0) := by
+    intro x _
+    simp only [deriv_const']
+    exact ⟨differentiableAt_const _, hasDerivAt_const _ _⟩
+  refine ⟨⟨hu _ _,hu _ _,hw,by norm_num [parabola],by norm_num [parabola]⟩,
+    sub_self _,sub_self _,?_⟩
+  intro x hx
+  have hm : 0 ≤ 1-x*x := by nlinarith [hx.1,hx.2]
+  rw [abs_of_nonneg (show 0 ≤ parabola η x from div_nonneg (mul_nonneg hη hm) (by norm_num))]
+  simp [budget, jump, flux, parabola, pow_two]
+
+def residual (f u : ℝ → ℝ) (x : ℝ) := deriv (deriv u) x - f x
+
+def Sampled (f u : ℝ → ℝ) (l r : ℝ) (S : Finset ℝ) (M K δ : ℝ) :=
+  (∀ x ∈ Icc l r, DifferentiableAt ℝ u x ∧ DifferentiableAt ℝ (deriv u) x) ∧
+  (∀ x ∈ Icc l r, ∃ y ∈ S, y ∈ Icc l r ∧ |x-y| ≤ δ) ∧
+  (∀ x ∈ Icc l r, ∀ y ∈ Icc l r,
+    |residual f u x - residual f u y| ≤ K*|x-y|) ∧
+  (∑ y ∈ S, (residual f u y)^2) ≤ M^2
+
+theorem from_samples {S : Finset ℝ} {M K δ : ℝ} (hK : 0 ≤ K) (hM : 0 ≤ M)
+    (hs : Sampled f u l r S M K δ) : Defect f u l r (M+K*δ) := by
+  intro x hx
+  obtain ⟨y,hy,hi,he⟩ := hs.2.1 x hx
+  have hsq : (residual f u y)^2 ≤ M^2 :=
+    (Finset.single_le_sum (f := fun t => (residual f u t)^2)
+      (fun t _ => sq_nonneg _) hy).trans hs.2.2.2
+  have hm : |residual f u y| ≤ M := by nlinarith [sq_abs (residual f u y)]
+  have hq := (hs.2.2.1 x hx y hi).trans (mul_le_mul_of_nonneg_left he hK)
+  refine ⟨(hs.1 x hx).1, (hs.1 x hx).2, ?_⟩
+  change |residual f u x| ≤ M+K*δ
+  calc
+    _ = |residual f u y + (residual f u x-residual f u y)| := by rw [add_sub_cancel]
+    _ ≤ _ := (abs_add_le _ _).trans (add_le_add hm hq)
+
+end DDM.PoissonCertificate
+
+namespace DDM.ParallelRobin
+open DDM.LearnedRobin
+variable {a b s t x y : ℝ}
+
+def den (a s : ℝ) := a + (1-a)*s
+def num (a t : ℝ) := a - (1-a)*t
+def gain (a s t : ℝ) := num a t / den a s
+
+theorem den_pos (ha : a ∈ Ioo (0:ℝ) 1) (hs : 0 < s) : 0 < den a s :=
+  add_pos ha.1 (mul_pos (sub_pos.mpr ha.2) hs)
+
+theorem update_iff (ha : a ∈ Ioo (0:ℝ) 1) (hs : 0 < s) :
+    lag a x (s*x) y (t*y) = 0 ↔ x = gain a s t*y := by
+  rw [gain, div_mul_eq_mul_div, eq_div_iff (den_pos ha hs).ne']
+  unfold lag mix num den
+  constructor <;> intro h <;> linarith only [h]
+
+theorem own_ratio (ha : a ∈ Ioo (0:ℝ) 1) (hs : 0 < s) :
+    |num a s / den a s| < 1 := by
+  rw [abs_div, abs_of_pos (den_pos ha hs), div_lt_one (den_pos ha hs), abs_lt]
+  unfold num den
+  constructor <;> linarith [ha.1, mul_pos (sub_pos.mpr ha.2) hs]
+
+theorem common (ha : a ∈ Ioo (0:ℝ) 1) (hs : 0 < s) (ht : 0 < t) :
+    |gain a s t * gain a t s| < 1 := by
+  rw [show gain a s t * gain a t s = num a s / den a s * (num a t / den a t) by
+    unfold gain; rw [div_mul_div_comm, div_mul_div_comm, mul_comm (num a t)], abs_mul]
+  exact (mul_le_of_le_one_right (abs_nonneg _) (own_ratio ha ht).le).trans_lt (own_ratio ha hs)
+
+def tuned (s : ℝ) := s/(1+s)
+
+theorem admissible (hs : 0 < s) : tuned s ∈ Ioo (0:ℝ) 1 :=
+  ⟨div_pos hs (by linarith), (div_lt_one (by linarith : 0 < 1+s)).mpr (by linarith)⟩
+
+theorem transparent (ht : 0 < t) (s : ℝ) : gain (tuned t) s t = 0 := by
+  have hp : 0 < 1+t := by linarith
+  have hz : num (tuned t) t = 0 := by
+    unfold num tuned
+    field_simp
+    ring
+  rw [gain, hz, zero_div]
+
+def orbit (s t : ℝ) (A B : ℕ → ℝ) (x y : ℝ) : ℕ → ℝ × ℝ
+  | 0 => (x,y)
+  | n+1 => (gain (A n) s t * (orbit s t A B x y n).2,
+             gain (B n) t s * (orbit s t A B x y n).1)
+
+def cross (s t : ℝ) (A B : ℕ → ℝ) (n : ℕ) := gain (A (n+1)) s t * gain (B n) t s
+
+variable {A B : ℕ → ℝ} {q : ℝ}
+
+theorem exact_exchange (hs : 0 < s) (ht : 0 < t)
+    (hA : ∀ n, A n ∈ Ioo (0:ℝ) 1) (hB : ∀ n, B n ∈ Ioo (0:ℝ) 1)
+    (x y : ℝ) (n : ℕ) :
+    let u := orbit s t A B x y n
+    let v := orbit s t A B x y (n+1)
+    lag (A n) v.1 (s*v.1) u.2 (t*u.2) = 0 ∧
+    lag (B n) v.2 (t*v.2) u.1 (s*u.1) = 0 := by
+  exact ⟨(update_iff (hA n) hs).mpr rfl, (update_iff (hB n) ht).mpr rfl⟩
+
+theorem stride (s t : ℝ) (A B : ℕ → ℝ) (x y : ℝ) (n : ℕ) :
+    orbit s t A B x y (n+2) =
+      (cross s t A B n * (orbit s t A B x y n).1,
+       cross t s B A n * (orbit s t A B x y n).2) := by
+  simp only [orbit, cross, mul_assoc]
+
+def size (p : ℝ × ℝ) := max |p.1| |p.2|
+
+theorem scale {u v : ℝ} (hu : |u| ≤ q) (hv : |v| ≤ q) (p : ℝ × ℝ) :
+    size (u*p.1, v*p.2) ≤ q * size p := by
+  have hq := (abs_nonneg _).trans hu
+  simp only [size, abs_mul]
+  exact max_le (mul_le_mul hu (le_max_left ..) (abs_nonneg _) hq)
+    (mul_le_mul hv (le_max_right ..) (abs_nonneg _) hq)
+
+theorem uniform_stride (ha : ∀ n, |cross s t A B n| ≤ q)
+    (hb : ∀ n, |cross t s B A n| ≤ q) (x y : ℝ) (m k : ℕ) :
+    size (orbit s t A B x y (m+2*k)) ≤ q^k * size (orbit s t A B x y m) := by
+  have hq := (abs_nonneg _).trans (ha 0)
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [show m+2*(k+1) = m+2*k+2 by omega, stride, pow_succ', mul_assoc]
+    exact (scale (ha _) (hb _) _).trans (mul_le_mul_of_nonneg_left ih hq)
+
+theorem size_nonneg (u : ℝ × ℝ) : 0 ≤ size u :=
+  (abs_nonneg _).trans (le_max_left ..)
+
+theorem convergence (ha : ∀ n, |cross s t A B n| ≤ q)
+    (hb : ∀ n, |cross t s B A n| ≤ q) (hq : q < 1) (x y : ℝ) :
+    Tendsto (fun n => size (orbit s t A B x y n)) atTop (𝓝 0) := by
+  let z := orbit s t A B x y
+  let C := max (size (z 0)) (size (z 1))
+  have hp := (abs_nonneg _).trans (ha 0)
+  have hd : Tendsto (fun n : ℕ => n/2) atTop atTop := by
+    apply Filter.tendsto_atTop.2
+    intro b
+    exact (eventually_ge_atTop (2*b)).mono (by intro n hn; omega)
+  have ht := ((tendsto_pow_atTop_nhds_zero_of_lt_one hp hq).comp hd).mul_const C
+  rw [zero_mul] at ht
+  apply squeeze_zero (fun _ => size_nonneg _) _ ht
+  intro n
+  have he : size (z (n%2)) ≤ C := by
+    rcases (show n%2 = 0 ∨ n%2 = 1 by omega) with h|h
+    · rw [h]; exact le_max_left ..
+    · rw [h]; exact le_max_right ..
+  have h := (uniform_stride ha hb x y (n%2) (n/2)).trans
+    (mul_le_mul_of_nonneg_left he (pow_nonneg hp _))
+  rw [Nat.mod_add_div] at h
+  exact h
+
+theorem frozen (ha : a ∈ Ioo (0:ℝ) 1) (hs : 0 < s) (ht : 0 < t) (x y : ℝ) :
+    Tendsto (fun n => size (orbit s t (fun _ => a) (fun _ => a) x y n)) atTop (𝓝 0) := by
+  apply convergence _ _ (common ha hs ht)
+  · intro n; exact le_rfl
+  · intro n; simp only [cross, mul_comm (gain a t s), le_refl]
+
+theorem law (h : ∀ n, cross s t A B (2*n) = q) (x y : ℝ) (k : ℕ) :
+    (orbit s t A B x y (2*k)).1 = q^k*x := by
+  induction k with
+  | zero => simp [orbit]
+  | succ k ih =>
+    rw [show 2*(k+1) = 2*k+2 by omega, stride]
+    simp only [h, ih, pow_succ', mul_assoc]
+
+theorem criterion (a b s t : ℝ) :
+    (∀ x y : ℝ,
+      Tendsto (fun n => size (orbit s t (fun _ => a) (fun _ => b) x y n)) atTop (𝓝 0))
+        ↔ |gain a s t * gain b t s| < 1 := by
+  constructor
+  · intro hall
+    by_contra! h
+    obtain ⟨N,hN⟩ := eventually_atTop.1 ((hall 1 0).eventually (gt_mem_nhds zero_lt_one))
+    have h1 := hN (2*N) (by omega)
+    have h2 := lt_of_le_of_lt (le_max_left _ _) h1
+    change |(orbit s t (fun _ => a) (fun _ => b) 1 0 (2*N)).1| < 1 at h2
+    rw [law (q := gain a s t * gain b t s) (fun _ => rfl), mul_one, abs_pow] at h2
+    exact (not_lt.mpr (one_le_pow₀ h)) h2
+  · intro h x y
+    apply convergence _ _ h
+    · intro n; exact le_rfl
+    · intro n; simp only [cross, mul_comm (gain b t s), le_refl]
+
+def change (n : ℕ) : ℝ := if n%2 = 0 then 9/10 else 1/10
+
+theorem healthy (n : ℕ) : change n ∈ Ioo (0:ℝ) 1 := by
+  unfold change
+  split <;> norm_num
+
+theorem stable_when_frozen (n : ℕ) (x y : ℝ) :
+    Tendsto (fun k => size (orbit 1 10 (fun _ => change n) (fun _ => change n) x y k))
+      atTop (𝓝 0) :=
+  frozen (healthy n) one_pos (by norm_num) x y
+
+theorem resonance (n : ℕ) : cross 1 10 change change (2*n) = -356/95 := by
+  have h : (2*n+1)%2 ≠ 0 := by omega
+  norm_num [cross, gain, num, den, change, h, show 2*n%2 = 0 by omega]
+
+theorem grows (h : ∀ n, cross s t A B (2*n) = -356/95) :
+    Tendsto (fun k => |(orbit s t A B 1 0 (2*k)).1|) atTop atTop := by
+  simp only [law h, mul_one, abs_pow]
+  exact tendsto_pow_atTop_atTop_of_one_lt (by norm_num)
+
+theorem unstable :
+    Tendsto (fun k => |(orbit 1 10 (fun _ => 1/10) (fun _ => 9/10) 1 0 (2*k)).1|)
+      atTop atTop :=
+  grows (fun _ => by norm_num [cross, gain, num, den])
+
+theorem switching :
+    Tendsto (fun k => |(orbit 1 10 change change 1 0 (2*k)).1|) atTop atTop :=
+  grows resonance
+
+end DDM.ParallelRobin
+
+namespace DDM.ParallelRobin
+variable {l r s t a b e : ℝ}
+
+def Band (l r : ℝ) : Prop := 0 < l ∧ l ≤ r ∧ r < 1
+
+def peak (s t l r : ℝ) := max |gain l s t| |gain r s t|
+
+theorem contained (h : Band l r) (ha : a ∈ Icc l r) :
+    a ∈ Ioo (0:ℝ) 1 := ⟨h.1.trans_le ha.1,ha.2.trans_lt h.2.2⟩
+
+theorem ordered (hs : 0 < s) (ht : 0 < t) (ha : a ∈ Ioo (0:ℝ) 1)
+    (hb : b ∈ Ioo (0:ℝ) 1) (hle : a ≤ b) : gain a s t ≤ gain b s t := by
+  rw [gain,gain,div_le_div_iff₀ (den_pos ha hs) (den_pos hb hs)]
+  unfold num den
+  linarith only [mul_nonneg (sub_nonneg.mpr hle) (add_pos hs ht).le]
+
+theorem ceiling (hs : 0 < s) (ht : 0 < t) (h : Band l r) (ha : a ∈ Icc l r) :
+    |gain a s t| ≤ peak s t l r := by
+  have hx := ordered hs ht (contained h (left_mem_Icc.mpr h.2.1)) (contained h ha) ha.1
+  have hy := ordered hs ht (contained h ha) (contained h (right_mem_Icc.mpr h.2.1)) ha.2
+  apply abs_le.mpr
+  exact ⟨(neg_le_neg (le_max_left _ _)).trans ((neg_abs_le _).trans hx),
+    hy.trans ((le_abs_self _).trans (le_max_right _ _))⟩
+
+theorem maximizer (h : Band l r) (s t : ℝ) :
+    ∃ a ∈ Icc l r, |gain a s t| = peak s t l r := by
+  rcases le_total |gain l s t| |gain r s t| with hv | hv
+  · exact ⟨r,right_mem_Icc.mpr h.2.1,(max_eq_right hv).symm⟩
+  · exact ⟨l,left_mem_Icc.mpr h.2.1,(max_eq_left hv).symm⟩
+
+def Independent (s t l r : ℝ) : Prop :=
+  ∀ A B : ℕ → ℝ, (∀ n, A n ∈ Icc l r) → (∀ n, B n ∈ Icc l r) →
+    ∀ x y, Tendsto (fun n => size (orbit s t A B x y n)) atTop (𝓝 0)
+
+def Shared (s t l r : ℝ) : Prop :=
+  ∀ A : ℕ → ℝ, (∀ n, A n ∈ Icc l r) →
+    ∀ x y, Tendsto (fun n => size (orbit s t A A x y n)) atTop (𝓝 0)
+
+theorem sufficient (hs : 0 < s) (ht : 0 < t) (h : Band l r)
+    (hp : peak s t l r * peak t s l r < 1) :
+    Independent s t l r := by
+  intro A B ha hb x y
+  apply convergence _ _ hp
+  · intro n
+    rw [cross, abs_mul]
+    exact mul_le_mul (ceiling hs ht h (ha _)) (ceiling ht hs h (hb _)) (abs_nonneg _)
+      ((abs_nonneg _).trans (le_max_left ..))
+  · intro n
+    rw [cross, mul_comm, abs_mul]
+    exact mul_le_mul (ceiling hs ht h (ha _)) (ceiling ht hs h (hb _)) (abs_nonneg _)
+      ((abs_nonneg _).trans (le_max_left ..))
+
+theorem necessary (h : Band l r) (hj : Shared s t l r) :
+    peak s t l r * peak t s l r < 1 := by
+  obtain ⟨a,ha,ea⟩ := maximizer h s t
+  obtain ⟨b,hb,eb⟩ := maximizer h t s
+  let A := fun n : ℕ => if n%2 = 0 then b else a
+  have hA : ∀ n, A n ∈ Icc l r := by intro n; unfold A; split <;> assumption
+  have hc : ∀ k, cross s t A A (2*k) = gain a s t * gain b t s := by
+    intro k
+    simp [cross,A,show 2*k%2 = 0 by omega]
+  obtain ⟨N,hN⟩ := eventually_atTop.1 ((hj A hA 1 0).eventually (gt_mem_nhds zero_lt_one))
+  have h2 := lt_of_le_of_lt (le_max_left _ _) (hN (2*N) (by omega))
+  change |(orbit s t A A 1 0 (2*N)).1| < 1 at h2
+  rw [law hc, mul_one, abs_pow, abs_mul, ea, eb] at h2
+  exact lt_of_not_ge (fun hn => (not_lt.mpr (one_le_pow₀ hn)) h2)
+
+theorem shared_iff (hs : 0 < s) (ht : 0 < t) (h : Band l r) :
+    Shared s t l r ↔ peak s t l r * peak t s l r < 1 :=
+  ⟨necessary h,fun hp A ha => sufficient hs ht h hp A A ha ha⟩
+
+theorem independent_iff (hs : 0 < s) (ht : 0 < t) (h : Band l r) :
+    Independent s t l r ↔ peak s t l r * peak t s l r < 1 :=
+  ⟨fun hi => necessary h (fun A ha => hi A A ha ha),sufficient hs ht h⟩
+
+theorem first_peak (he : 0 < e) (hh : e ≤ 1/2) : peak 1 10 e (1-e) = 10-11*e := by
+  have hx : ∀ p, gain p 1 10 = 11*p-10 := by
+    intro p
+    unfold gain num den
+    rw [show p + (1-p)*1 = 1 by ring, div_one]
+    ring
+  rw [peak,hx,hx,abs_of_nonpos (by linarith : 11*e-10 ≤ 0),
+    max_eq_left (abs_le.mpr (by constructor <;> linarith))]
+  ring
+
+theorem second_peak (he : 0 < e) (hh : e ≤ 1/2) :
+    peak 10 1 e (1-e) = (1-2*e)/(1+9*e) := by
+  have h1 : 0 < 1+9*e := by linarith
+  have h2 : 0 < 10-9*e := by linarith
+  have hx : gain e 10 1 = -(1-2*e)/(10-9*e) := by
+    unfold gain num den
+    congr 1 <;> ring
+  have hy : gain (1-e) 10 1 = (1-2*e)/(1+9*e) := by
+    unfold gain num den
+    congr 1 <;> ring
+  have hn : 0 ≤ 1-2*e := by linarith
+  rw [peak,hx,hy,abs_div,abs_neg,abs_of_nonneg hn,abs_of_pos h2,
+    abs_of_nonneg (div_nonneg hn h1.le)]
+  exact max_eq_right (div_le_div_of_nonneg_left hn h1 (by linarith))
+
+theorem threshold (he : 0 < e) (hh : e ≤ 1/2) :
+    (Shared 1 10 e (1-e) ↔ 22*e^2-40*e+9 < 0) ∧
+    (Independent 1 10 e (1-e) ↔ 22*e^2-40*e+9 < 0) := by
+  have h : Band e (1-e) := ⟨he,by linarith,by linarith⟩
+  have ht : (0:ℝ) < 10 := by norm_num
+  rw [shared_iff one_pos ht h, independent_iff one_pos ht h,
+    first_peak he hh, second_peak he hh, ← mul_div_assoc, div_lt_one (by linarith : 0 < 1+9*e)]
+  constructor <;> constructor <;> intro hu <;> linarith only [hu]
+
+theorem safe_cap : Independent 1 10 (3/10) (1-3/10) :=
+  (threshold (by norm_num : (0:ℝ) < 3/10) (by norm_num)).2.mpr (by norm_num)
+
+theorem unsafe_cap : ¬ Shared 1 10 (1/4) (1-1/4) := by
+  rw [(threshold (by norm_num : (0:ℝ) < 1/4) (by norm_num)).1]
+  norm_num
+
+end DDM.ParallelRobin
+
+namespace DDM.ParallelRobin
+open DDM.Poisson DDM.InterfaceCheck DDM.LearnedRobin
+variable {s t l r a b ρ x y : ℝ} {A B X Y : ℕ → ℝ}
+
+def leftField (s x : ℝ) := line x (s*x)
+def rightField (t y : ℝ) := line y (-(t*y))
+
+theorem left_data (hs : 0 < s) (x : ℝ) :
+    Solves (fun _ => 0) (-(1/s)) 0 (leftField s x) ∧ leftField s x (-(1/s)) = 0 ∧
+    leftField s x 0 = x ∧ deriv (leftField s x) 0 = s*x := by
+  refine ⟨linear_solve _ _ _ _,?_,by simp [leftField,line],by rw [leftField, linear_deriv]⟩
+  unfold leftField line
+  field_simp
+  ring
+
+theorem right_data (ht : 0 < t) (y : ℝ) :
+    Solves (fun _ => 0) 0 (1/t) (rightField t y) ∧ rightField t y (1/t) = 0 ∧
+    rightField t y 0 = y ∧ -deriv (rightField t y) 0 = t*y := by
+  refine ⟨linear_solve _ _ _ _,?_,by simp [rightField,line],
+    by rw [rightField, linear_deriv,neg_neg]⟩
+  unfold rightField line
+  field_simp
+  ring
+
+theorem identify (hs : 0 < s) (ht : 0 < t) {u v : ℝ → ℝ}
+    (hu : Solves (fun _ => 0) (-(1/s)) 0 u) (hv : Solves (fun _ => 0) 0 (1/t) v)
+    (hl : u (-(1/s)) = 0) (hr : v (1/t) = 0) :
+    EqOn u (leftField s (u 0)) (Icc (-(1/s)) 0) ∧
+    EqOn v (rightField t (v 0)) (Icc 0 (1/t)) ∧
+    deriv u 0 = s*u 0 ∧ -deriv v 0 = t*v 0 := by
+  obtain ⟨hl1,hl2,hl3,hl4⟩ := left_data hs (u 0)
+  obtain ⟨hr1,hr2,hr3,hr4⟩ := right_data ht (v 0)
+  have ha : -(1/s) < 0 := by exact neg_neg_of_pos (by positivity)
+  have hb : 0 < 1/t := by positivity
+  have hx := slope_gap ha hu hl1 (right_mem_Icc.mpr ha.le)
+  have hy := slope_gap hb hv hr1 (left_mem_Icc.mpr hb.le)
+  rw [hl,hl2,hl3,hl4,sub_self,sub_self,sub_self,zero_div] at hx
+  rw [hr,hr2,hr3,sub_self,sub_self,sub_self,zero_div] at hy
+  exact ⟨Poisson.unique ha hu hl1 (hl.trans hl2.symm) hl3.symm,
+    Poisson.unique hb hv hr1 hr3.symm (hr.trans hr2.symm),sub_eq_zero.mp hx,
+    (congrArg Neg.neg (sub_eq_zero.mp hy)).trans hr4⟩
+
+def Implements (s t : ℝ) (A B : ℕ → ℝ) (U V : ℕ → ℝ → ℝ) : Prop :=
+  ∀ n, Solves (fun _ => 0) (-(1/s)) 0 (U n) ∧ Solves (fun _ => 0) 0 (1/t) (V n) ∧
+  U n (-(1/s)) = 0 ∧ V n (1/t) = 0 ∧
+  lag (A n) (U (n+1) 0) (deriv (U (n+1)) 0) (V n 0) (-deriv (V n) 0) = 0 ∧
+  lag (B n) (V (n+1) 0) (-deriv (V (n+1)) 0) (U n 0) (deriv (U n) 0) = 0
+
+theorem lift_orbit (hs : 0 < s) (ht : 0 < t) (hA : ∀ n, A n ∈ Ioo (0:ℝ) 1)
+    (hB : ∀ n, B n ∈ Ioo (0:ℝ) 1) (x y : ℝ) :
+    Implements s t A B (fun n => leftField s (orbit s t A B x y n).1)
+      (fun n => rightField t (orbit s t A B x y n).2) := by
+  intro n
+  obtain ⟨h1,h2,h3,h4⟩ := left_data hs (orbit s t A B x y n).1
+  obtain ⟨k1,k2,k3,k4⟩ := right_data ht (orbit s t A B x y n).2
+  refine ⟨h1,k1,h2,k2,?_⟩
+  dsimp only
+  rw [h3,h4,k3,k4,(left_data hs _).2.2.1,(left_data hs _).2.2.2,
+    (right_data ht _).2.2.1,(right_data ht _).2.2.2]
+  exact exact_exchange hs ht hA hB x y n
+
+theorem divergent_fields :
+    ∃ U V, Implements 1 10 change change U V ∧
+      Tendsto (fun k => |U (2*k) 0|) atTop atTop := by
+  refine ⟨_,_,lift_orbit one_pos (by norm_num : (0:ℝ) < 10) healthy healthy 1 0,?_⟩
+  simpa only [leftField,line,zero_mul,add_zero] using switching
+
+theorem physical_error (hs : 0 < s) (h : Band l r) (ha : a ∈ Icc l r)
+    (hρ : |lag a x (s*x) y (t*y)| ≤ ρ) :
+    |x - gain a s t * y| ≤ ρ/l := by
+  have hden := den_pos (contained h ha) hs
+  have hd : l ≤ den a s := ha.1.trans
+    (le_add_of_nonneg_right (mul_pos (sub_pos.mpr (contained h ha).2) hs).le)
+  have he : den a s*(x-gain a s t*y) = lag a x (s*x) y (t*y) := by
+    rw [gain,mul_sub,← mul_assoc, mul_div_cancel₀ _ hden.ne']
+    unfold lag mix num den
+    ring
+  apply (le_div_iff₀ h.1).mpr
+  rw [← he,abs_mul,abs_of_pos hden] at hρ
+  rw [mul_comm]
+  exact (mul_le_mul_of_nonneg_right hd (abs_nonneg _)).trans hρ
+
+theorem perturbed_leg {u v w c P Q E : ℝ}
+    (ha : |a| ≤ P) (hb : |b| ≤ Q)
+    (h1 : |u-a*v| ≤ c) (h2 : |v-b*w| ≤ c) (h3 : |w| ≤ E) :
+    |u| ≤ P*Q*E + (1+P)*c := by
+  have step {i j k C M : ℝ} (hg : |i-j*k| ≤ c) (hj : |j| ≤ C) (hk : |k| ≤ M) :
+      |i| ≤ c+C*M := by
+    have ht := abs_add_le (i-j*k) (j*k)
+    rw [sub_add_cancel,abs_mul] at ht
+    exact ht.trans (add_le_add hg (mul_le_mul hj hk (abs_nonneg _) ((abs_nonneg _).trans hj)))
+  have ht := step h1 ha (step h2 hb h3)
+  linarith only [ht]
+
+def Physical (s t ρ : ℝ) (A B X Y : ℕ → ℝ) : Prop :=
+  ∀ n, |lag (A n) (X (n+1)) (s*X (n+1)) (Y n) (t*Y n)| ≤ ρ ∧
+    |lag (B n) (Y (n+1)) (t*Y (n+1)) (X n) (s*X n)| ≤ ρ
+
+def noise (s t l r ρ : ℝ) := (1+max (peak s t l r) (peak t s l r))*(ρ/l)
+
+theorem perturbed_stride (hs : 0 < s) (ht : 0 < t) (h : Band l r) (hρ : 0 ≤ ρ)
+    (ha : ∀ n, A n ∈ Icc l r) (hb : ∀ n, B n ∈ Icc l r)
+    (hr : Physical s t ρ A B X Y) (n : ℕ) :
+    max |X (n+2)| |Y (n+2)| ≤
+      peak s t l r * peak t s l r * max |X n| |Y n| + noise s t l r ρ := by
+  have hc := div_nonneg hρ h.1.le
+  have h1 := fun i => physical_error hs h (ha i) (hr i).1
+  have h2 := fun i => physical_error ht h (hb i) (hr i).2
+  apply max_le
+  · have hu := perturbed_leg (ceiling hs ht h (ha (n+1))) (ceiling ht hs h (hb n))
+      (h1 (n+1)) (h2 n) (le_max_left _ |Y n|)
+    exact hu.trans (add_le_add le_rfl
+      (mul_le_mul_of_nonneg_right (add_le_add le_rfl (le_max_left ..)) hc))
+  · have hv := perturbed_leg (ceiling ht hs h (hb (n+1))) (ceiling hs ht h (ha n))
+      (h2 (n+1)) (h1 n) (le_max_right |X n| _)
+    rw [mul_comm (peak t s l r)] at hv
+    exact hv.trans (add_le_add le_rfl
+      (mul_le_mul_of_nonneg_right (add_le_add le_rfl (le_max_right ..)) hc))
+
+theorem noisy_rate (hs : 0 < s) (ht : 0 < t) (h : Band l r) (hρ : 0 ≤ ρ)
+    (ha : ∀ n, A n ∈ Icc l r) (hb : ∀ n, B n ∈ Icc l r)
+    (hr : Physical s t ρ A B X Y) (hq : peak s t l r * peak t s l r < 1) (m k : ℕ) :
+    let q := peak s t l r * peak t s l r
+    max |X (m+2*k)| |Y (m+2*k)| ≤ q^k * max |X m| |Y m| +
+      noise s t l r ρ/(1-q)*(1-q^k) := by
+  have hp : ∀ u v, 0 ≤ peak u v l r := fun _ _ => (abs_nonneg _).trans (le_max_left ..)
+  apply DDM.Error.tube (e := fun i => max |X (m+2*i)| |Y (m+2*i)|)
+    (mul_nonneg (hp _ _) (hp _ _)) hq _ k
+  intro i
+  rw [show m+2*(i+1) = m+2*i+2 by omega]
+  exact perturbed_stride hs ht h hρ ha hb hr _
+
+end DDM.ParallelRobin
+```
+
+</details>
+
+<details>
+<summary>Rebuild, replay, audit and compare both SHA-256 digests</summary>
+
+After [building the core](#replaying-the-proofs-and-rebuilding-the-figures), save the Python block below as `replay_research.py` at the repository root. Run with the pinned toolchain and the unmodified README. The extra Mathlib targets supply the Poisson integral, harmonic constructions and Tietze extension.
+
+```sh
+lake build Mathlib.Analysis.Complex.Harmonic.Poisson Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions Mathlib.Topology.TietzeExtension
+lake env python replay_research.py
+```
+
+The script writes into a fresh temporary directory. It extracts the single `lean4` fence, verifies the UTF-8 source digest, compiles and replays the module, adapts the [core auditor](Scripts/Audit.lean) to the new module, and writes `research.json` and `links.txt`. The edge digest covers sorted, ungrouped `source -> target` lines with LF endings. Rebuilds that disagree with either recorded digest fail the assertions.
+
+```python
+from pathlib import Path
+import hashlib, json, os, re, subprocess
+import tempfile
+root = Path.cwd()
+md = (root / "README.md").read_text(encoding="utf-8")
+parts = re.findall(r"^```lean4\n(.*?)^```$", md, re.M | re.S)
+assert len(parts) == 1, "Expected the research source exactly once"
+src = parts[0].encode()
+want_source = 'cc088a22854718a010e63d6462135c5f3fb63a8f574bedd3012e27706d6de9ce'
+assert hashlib.sha256(src).hexdigest() == want_source
+assert not re.search(rb"\b(sorry|admit|axiom|unsafe|native_decide)\b", src)
+out = Path(tempfile.mkdtemp(prefix="ddm-check-"))
+print("Artifacts", out)
+paths = [str(Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p]
+os.environ["LEAN_PATH"] = os.pathsep.join([str(out)] + paths)
+os.chdir(out)
+Path("Research.lean").write_bytes(src)
+subprocess.run(["lean", "-DautoImplicit=false", "-DwarningAsError=true",
+                "-o", "Research.olean", "Research.lean"], check=True)
+subprocess.run(["leanchecker", "-v", "Research"], check=True)
+print("Lean source SHA-256", hashlib.sha256(src).hexdigest())
+audit = (root / "Scripts/Audit.lean").read_text(encoding="utf-8").split("#print axioms")[0]
+audit = audit.replace("import DDM\n", "import Research\n")
+audit = audit.replace("mod == `DDM || mod.getRoot == `DDM", "mod == `Research")
+audit = audit.replace("Verification/kernel.json", "research.json")
+audit = audit.replace("in DDM modules", "in the research")
+ns, names = "", []
+for line in src.decode().splitlines():
+    if line.startswith("namespace "):
+        ns = line.split()[1]
+    m = re.match(r"(theorem|def) ([\w.]+)", line)
+    if m:
+        names.append(ns + "." + m[2])
+audit += "".join("#print axioms " + name + "\n" for name in names)
+Path("InspectResearch.lean").write_bytes(audit.encode())
+subprocess.run(["lean", "InspectResearch.lean"], check=True)
+nodes = json.loads(Path("research.json").read_bytes())
+records = {n["id"]: n for n in nodes}
+assert set(names) <= records.keys()
+print(sum(records[n]["kind"] == "theorem" for n in names), "named theorems")
+arcs = sorted((n["id"], ref) for n in nodes
+              for ref in set(n["typeRefs"] + n["bodyRefs"])
+              if ref in records or ref.startswith(("DDM.", "FEMNO.")))
+Path("links.txt").write_bytes("".join(f"{s} -> {t}\n" for s, t in arcs).encode())
+print(len(names), "named declarations,", len(nodes), "total,", len(arcs), "direct edges")
+digest = hashlib.sha256(Path("links.txt").read_bytes()).hexdigest()
+print("Edge SHA-256", digest)
+assert (len(names), len(nodes), len(arcs)) == (277, 366, 1419)
+assert digest == "97a4b3f3bcb19010f5b5ba2a9bae419d554990ebe7c8e7358b4952ebd1d1a55c"
+```
+
+</details>
+
 ## From classical sources to Lean declarations
 
 <p align="center">
@@ -2157,7 +5206,7 @@ Download [the offline explorer](Website/index.html) and open the file in a brows
 
 ## Replaying the proofs and rebuilding the figures
 
-The [additional proofs](#replaying-the-additional-proofs) have their own replay script. The project pins Lean 4.36.0 and [Mathlib fc4f59e](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). With elan and Python installed, run the kernel checks from the repository root.
+The [first supplement](#replaying-the-additional-proofs) and [transmission proofs](#replaying-the-transmission-proofs) each have a separate replay script. The project pins Lean 4.36.0 and [Mathlib fc4f59e](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). With elan and Python installed, run the kernel checks from the repository root.
 
 ```sh
 python Scripts/verify.py --cache
@@ -2175,6 +5224,6 @@ python Figures/render.py
 
 ## Geometries and algorithms still open in Lean-DDM
 
-The continuous geometric proofs cover intervals and rectangles. The supplement settles the sharp two-space rate with a common intersection and treats the algebra of floating interfaces and complementary projections. The next geometric tasks are Schwarz's original disk-and-square construction, general trace spaces and mesh-independent decompositions. For FETI and BDDC, the open work includes bounding the projection constants on concrete meshes and tracking coarse constraints through a projected Krylov iteration. For learned fields, the full residual test requires FE access. A cheaper certified decision using only partial measurements is still open here. See the [core roadmap](ROADMAP.md). The repository makes no claim of mathematical priority.
+The continuous geometric proofs cover intervals, rectangles and a centered disk intersecting a square. For the last geometry the proof uses reflection in a diameter. Moving that cut calls for a different harmonic measure bound. Further work includes trace spaces on general domains, mesh-independent decompositions and switching tests for coupled matrix-valued interface maps. For FETI and BDDC, the open work includes bounding the projection constants on concrete meshes and tracking coarse constraints through a projected Krylov iteration. For learned fields, the full residual test requires FE access. A cheaper certified decision using only partial measurements is still open here. See the [core roadmap](ROADMAP.md). The repository makes no claim of mathematical priority.
 
 The [MIT LAMM project](https://github.com/lamm-mit/multiscale-fracture-lean) inspired the module tree and the separation of mathematical statements from numerical checks. See the [visualization notice](ThirdParty/LAMM/NOTICE). [Lean-PF](https://github.com/dazhizhao/Lean-PF) inspired the pairing of each result with its formula and figure. The scientific figures use Lean-DDM's own models and computations.
