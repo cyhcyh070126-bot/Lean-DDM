@@ -105,3 +105,13 @@ run_cmd do
 #print axioms DDM.VonNeumann.schwarz_zero_iff
 #print axioms DDM.VonNeumann.minimizing_limit
 #print axioms DDM.VonNeumann.schwarz_dense_iff
+#print axioms DDM.Interior.limit
+#print axioms DDM.Edge.approximate
+#print axioms DDM.Boundary.prepare
+#print axioms DDM.Dirichlet.well_posed
+#print axioms DDM.Dirichlet.uniform_limit
+#print axioms DDM.Rectangle.end_to_end
+#print axioms DDM.Rectangle.harmonic_glue
+#print axioms DDM.Stopping.accept
+#print axioms DDM.Thin.false_stop
+#print axioms DDM.Budget.uniform_iff
