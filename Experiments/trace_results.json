@@ -1,0 +1,542 @@
+{
+  "seed": 617,
+  "mesh": 8,
+  "train_samples": 1536,
+  "held_out_samples": 512,
+  "test_relative_frobenius_error": 0.01656445816,
+  "Lambda": 2.587488111,
+  "omega": 0.3623205054,
+  "eta": 0.25,
+  "true_reaction_norm": 3.805714754,
+  "operator_error_at_root": 0.02450334213,
+  "jacobian_error_at_root": 0.02544614266,
+  "iteration_spectral_radius_at_root": 0.2080708896,
+  "traces": {
+    "FE-FE": [
+      {
+        "k": 0,
+        "displacement": 1.0,
+        "energy": 1.0,
+        "residual": 1.0,
+        "increment": null,
+        "action": "reference"
+      },
+      {
+        "k": 1,
+        "displacement": 0.1305618743,
+        "energy": 0.01576866654,
+        "residual": 0.1186076157,
+        "increment": 0.8787052397,
+        "action": "reference"
+      },
+      {
+        "k": 2,
+        "displacement": 0.02233450771,
+        "energy": 0.0004678140005,
+        "residual": 0.01976671997,
+        "increment": 0.1094456792,
+        "action": "reference"
+      },
+      {
+        "k": 3,
+        "displacement": 0.004409728983,
+        "energy": 1.919808585e-05,
+        "residual": 0.004023554356,
+        "increment": 0.01800983914,
+        "action": "reference"
+      },
+      {
+        "k": 4,
+        "displacement": 0.0009141228031,
+        "energy": 8.6246152e-07,
+        "residual": 0.0008653528192,
+        "increment": 0.00350032906,
+        "action": "reference"
+      },
+      {
+        "k": 5,
+        "displacement": 0.0001926549106,
+        "energy": 3.967558076e-08,
+        "residual": 0.0001884275479,
+        "increment": 0.0007217687806,
+        "action": "reference"
+      },
+      {
+        "k": 6,
+        "displacement": 4.089993691e-05,
+        "energy": 1.841341615e-09,
+        "residual": 4.116838447e-05,
+        "increment": 0.0001517831197,
+        "action": "reference"
+      },
+      {
+        "k": 7,
+        "displacement": 8.720421163e-06,
+        "energy": 8.588876592e-11,
+        "residual": 9.006226504e-06,
+        "increment": 3.218331879e-05,
+        "action": "reference"
+      },
+      {
+        "k": 8,
+        "displacement": 1.865083708e-06,
+        "energy": 4.02082837e-12,
+        "residual": 1.971387881e-06,
+        "increment": 6.855954072e-06,
+        "action": "reference"
+      },
+      {
+        "k": 9,
+        "displacement": 3.998806625e-07,
+        "energy": 1.887628545e-13,
+        "residual": 4.316124776e-07,
+        "increment": 1.465309382e-06,
+        "action": "reference"
+      },
+      {
+        "k": 10,
+        "displacement": 8.591267223e-08,
+        "energy": 8.881394645e-15,
+        "residual": 9.44955024e-08,
+        "increment": 3.139866404e-07,
+        "action": "reference"
+      },
+      {
+        "k": 11,
+        "displacement": 1.849049333e-08,
+        "energy": 4.186081761e-16,
+        "residual": 2.068524068e-08,
+        "increment": 6.742545866e-08,
+        "action": "reference"
+      },
+      {
+        "k": 12,
+        "displacement": 3.985655463e-09,
+        "energy": 1.975767635e-17,
+        "residual": 4.526918217e-09,
+        "increment": 1.450541365e-08,
+        "action": "reference"
+      },
+      {
+        "k": 13,
+        "displacement": 8.60247638e-10,
+        "energy": 9.335511675e-19,
+        "residual": 9.904078445e-10,
+        "increment": 3.125508603e-09,
+        "action": "reference"
+      },
+      {
+        "k": 14,
+        "displacement": 1.858852606e-10,
+        "energy": 4.414824083e-20,
+        "residual": 2.166123269e-10,
+        "increment": 6.74379959e-10,
+        "action": "reference"
+      },
+      {
+        "k": 15,
+        "displacement": 4.020680506e-11,
+        "energy": 2.089206414e-21,
+        "residual": 4.735932825e-11,
+        "increment": 1.456815128e-10,
+        "action": "finish"
+      }
+    ],
+    "FE-NO": [
+      {
+        "k": 0,
+        "displacement": 1.0,
+        "energy": 1.0,
+        "residual": 1.0,
+        "increment": null,
+        "action": "learned"
+      },
+      {
+        "k": 1,
+        "displacement": 0.1307183358,
+        "energy": 0.01581255519,
+        "residual": 0.1185880987,
+        "increment": 0.8786775123,
+        "action": "learned"
+      },
+      {
+        "k": 2,
+        "displacement": 0.0320829881,
+        "energy": 0.0009643217834,
+        "residual": 0.02896671835,
+        "increment": 0.09871243326,
+        "action": "learned"
+      },
+      {
+        "k": 3,
+        "displacement": 0.01711419788,
+        "energy": 0.0002881649711,
+        "residual": 0.01636287958,
+        "increment": 0.01599776582,
+        "action": "learned"
+      },
+      {
+        "k": 4,
+        "displacement": 0.014861823,
+        "energy": 0.0002246962619,
+        "residual": 0.01470931702,
+        "increment": 0.00302282276,
+        "action": "learned"
+      },
+      {
+        "k": 5,
+        "displacement": 0.01448619763,
+        "energy": 0.0002153565459,
+        "residual": 0.01446142678,
+        "increment": 0.0005993908573,
+        "action": "learned"
+      },
+      {
+        "k": 6,
+        "displacement": 0.01441622944,
+        "energy": 0.000213667889,
+        "residual": 0.0144171927,
+        "increment": 0.0001207883791,
+        "action": "learned"
+      },
+      {
+        "k": 7,
+        "displacement": 0.01440253369,
+        "energy": 0.0002133388164,
+        "residual": 0.01440863192,
+        "increment": 2.451879278e-05,
+        "action": "learned"
+      },
+      {
+        "k": 8,
+        "displacement": 0.01439979688,
+        "energy": 0.000213272907,
+        "residual": 0.01440692167,
+        "increment": 4.998921345e-06,
+        "action": "learned"
+      },
+      {
+        "k": 9,
+        "displacement": 0.01439924457,
+        "energy": 0.000213259553,
+        "residual": 0.01440657547,
+        "increment": 1.022413506e-06,
+        "action": "learned"
+      },
+      {
+        "k": 10,
+        "displacement": 0.01439913249,
+        "energy": 0.0002132568315,
+        "residual": 0.01440650494,
+        "increment": 2.096335887e-07,
+        "action": "learned"
+      },
+      {
+        "k": 11,
+        "displacement": 0.01439910966,
+        "energy": 0.0002132562749,
+        "residual": 0.01440649051,
+        "increment": 4.307132214e-08,
+        "action": "learned"
+      },
+      {
+        "k": 12,
+        "displacement": 0.01439910499,
+        "energy": 0.0002132561608,
+        "residual": 0.01440648756,
+        "increment": 8.864741653e-09,
+        "action": "learned"
+      },
+      {
+        "k": 13,
+        "displacement": 0.01439910404,
+        "energy": 0.0002132561373,
+        "residual": 0.01440648695,
+        "increment": 1.827177407e-09,
+        "action": "learned"
+      },
+      {
+        "k": 14,
+        "displacement": 0.01439910384,
+        "energy": 0.0002132561325,
+        "residual": 0.01440648682,
+        "increment": 3.770837587e-10,
+        "action": "learned"
+      },
+      {
+        "k": 15,
+        "displacement": 0.0143991038,
+        "energy": 0.0002132561315,
+        "residual": 0.0144064868,
+        "increment": 7.790385724e-11,
+        "action": "learned"
+      },
+      {
+        "k": 16,
+        "displacement": 0.01439910379,
+        "energy": 0.0002132561313,
+        "residual": 0.01440648679,
+        "increment": 1.610922772e-11,
+        "action": "learned"
+      },
+      {
+        "k": 17,
+        "displacement": 0.01439910379,
+        "energy": 0.0002132561313,
+        "residual": 0.01440648679,
+        "increment": 3.333668085e-12,
+        "action": "learned"
+      },
+      {
+        "k": 18,
+        "displacement": 0.01439910379,
+        "energy": 0.0002132561312,
+        "residual": 0.01440648679,
+        "increment": 6.905098701e-13,
+        "action": "learned"
+      },
+      {
+        "k": 19,
+        "displacement": 0.01439910379,
+        "energy": 0.0002132561312,
+        "residual": 0.01440648679,
+        "increment": 1.429501338e-13,
+        "action": "learned"
+      },
+      {
+        "k": 20,
+        "displacement": 0.01439910379,
+        "energy": 0.0002132561312,
+        "residual": 0.01440648679,
+        "increment": 2.972362058e-14,
+        "action": "learned"
+      },
+      {
+        "k": 21,
+        "displacement": 0.01439910379,
+        "energy": 0.0002132561312,
+        "residual": 0.01440648679,
+        "increment": 6.190624248e-15,
+        "action": "learned"
+      },
+      {
+        "k": 22,
+        "displacement": 0.01439910379,
+        "energy": 0.0002132561312,
+        "residual": 0.01440648679,
+        "increment": 1.220295828e-15,
+        "action": "learned"
+      },
+      {
+        "k": 23,
+        "displacement": 0.01439910379,
+        "energy": 0.0002132561312,
+        "residual": 0.01440648679,
+        "increment": 2.251043074e-16,
+        "action": "learned"
+      },
+      {
+        "k": 24,
+        "displacement": 0.01439910379,
+        "energy": 0.0002132561312,
+        "residual": 0.01440648679,
+        "increment": 2.029062807e-16,
+        "action": "learned"
+      },
+      {
+        "k": 25,
+        "displacement": 0.01439910379,
+        "energy": 0.0002132561312,
+        "residual": 0.01440648679,
+        "increment": 8.155178314e-17,
+        "action": "learned"
+      },
+      {
+        "k": 26,
+        "displacement": 0.01439910379,
+        "energy": 0.0002132561312,
+        "residual": 0.01440648679,
+        "increment": 2.615475701e-16,
+        "action": "learned"
+      },
+      {
+        "k": 27,
+        "displacement": 0.01439910379,
+        "energy": 0.0002132561312,
+        "residual": 0.01440648679,
+        "increment": 9.074244732e-17,
+        "action": "learned"
+      },
+      {
+        "k": 28,
+        "displacement": 0.01439910379,
+        "energy": 0.0002132561312,
+        "residual": 0.01440648679,
+        "increment": 1.561597757e-16,
+        "action": "learned"
+      },
+      {
+        "k": 29,
+        "displacement": 0.01439910379,
+        "energy": 0.0002132561312,
+        "residual": 0.01440648679,
+        "increment": 8.347091119e-17,
+        "action": "learned"
+      },
+      {
+        "k": 30,
+        "displacement": 0.01439910379,
+        "energy": 0.0002132561312,
+        "residual": 0.01440648679,
+        "increment": 8.898029031e-17,
+        "action": "learned"
+      },
+      {
+        "k": 31,
+        "displacement": 0.01439910379,
+        "energy": 0.0002132561312,
+        "residual": 0.01440648679,
+        "increment": 1.139503707e-16,
+        "action": "learned"
+      },
+      {
+        "k": 32,
+        "displacement": 0.01439910379,
+        "energy": 0.0002132561312,
+        "residual": 0.01440648679,
+        "increment": 2.075359169e-16,
+        "action": "finish"
+      }
+    ],
+    "guarded": [
+      {
+        "k": 0,
+        "displacement": 1.0,
+        "energy": 1.0,
+        "residual": 1.0,
+        "increment": null,
+        "action": "learned"
+      },
+      {
+        "k": 1,
+        "displacement": 0.1307183358,
+        "energy": 0.01581255519,
+        "residual": 0.1185880987,
+        "increment": 0.8786775123,
+        "action": "learned"
+      },
+      {
+        "k": 2,
+        "displacement": 0.0320829881,
+        "energy": 0.0009643217834,
+        "residual": 0.02896671835,
+        "increment": 0.09871243326,
+        "action": "fallback"
+      },
+      {
+        "k": 3,
+        "displacement": 0.005640273951,
+        "energy": 3.046552357e-05,
+        "residual": 0.00503861798,
+        "increment": 0.02673370037,
+        "action": "fallback"
+      },
+      {
+        "k": 4,
+        "displacement": 0.001128188881,
+        "energy": 1.274866602e-06,
+        "residual": 0.001037153817,
+        "increment": 0.004530341945,
+        "action": "fallback"
+      },
+      {
+        "k": 5,
+        "displacement": 0.0002350159101,
+        "energy": 5.74597207e-08,
+        "residual": 0.0002232335372,
+        "increment": 0.0008941392645,
+        "action": "fallback"
+      },
+      {
+        "k": 6,
+        "displacement": 4.962710999e-05,
+        "energy": 2.642545099e-09,
+        "residual": 4.856746054e-05,
+        "increment": 0.0001854518094,
+        "action": "fallback"
+      },
+      {
+        "k": 7,
+        "displacement": 1.054457295e-05,
+        "energy": 1.225358347e-10,
+        "residual": 1.060274279e-05,
+        "increment": 3.9088929e-05,
+        "action": "fallback"
+      },
+      {
+        "k": 8,
+        "displacement": 2.249064591e-06,
+        "energy": 5.710969621e-12,
+        "residual": 2.318216269e-06,
+        "increment": 8.296434003e-06,
+        "action": "fallback"
+      },
+      {
+        "k": 9,
+        "displacement": 4.810787778e-07,
+        "energy": 2.671728328e-13,
+        "residual": 5.072564638e-07,
+        "increment": 1.768141419e-06,
+        "action": "fallback"
+      },
+      {
+        "k": 10,
+        "displacement": 1.031442974e-07,
+        "energy": 1.253586342e-14,
+        "residual": 1.110342961e-07,
+        "increment": 3.779618033e-07,
+        "action": "fallback"
+      },
+      {
+        "k": 11,
+        "displacement": 2.215837836e-08,
+        "energy": 5.895609164e-16,
+        "residual": 2.430666583e-08,
+        "increment": 8.099076175e-08,
+        "action": "fallback"
+      },
+      {
+        "k": 12,
+        "displacement": 4.768466197e-09,
+        "energy": 2.777824041e-17,
+        "residual": 5.320532125e-09,
+        "increment": 1.739076996e-08,
+        "action": "fallback"
+      },
+      {
+        "k": 13,
+        "displacement": 1.027712668e-09,
+        "energy": 1.310733085e-18,
+        "residual": 1.164384786e-09,
+        "increment": 3.740904955e-09,
+        "action": "fallback"
+      },
+      {
+        "k": 14,
+        "displacement": 2.217862677e-10,
+        "energy": 6.191886545e-20,
+        "residual": 2.547530239e-10,
+        "increment": 8.05953023e-10,
+        "action": "fallback"
+      },
+      {
+        "k": 15,
+        "displacement": 4.791772748e-11,
+        "energy": 2.927688328e-21,
+        "residual": 5.571939798e-11,
+        "increment": 1.738732017e-10,
+        "action": "finish"
+      }
+    ]
+  }
+}

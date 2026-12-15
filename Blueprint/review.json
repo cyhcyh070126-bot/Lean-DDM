@@ -188,5 +188,25 @@
     "formula": "‖[(I−Pᵢₖ)⋯(I−Pᵢ₁)]ⁿ x‖² → 0",
     "assumptions": "非空有限列表长度 k，包含 m 个不同子空间，正交投影存在，稳定分解常数 C≥1。",
     "argument": "任一初始投影的平方不超过 k 倍整轮能量降幅。对 m 个指标求和，得到因子 1−1/(Cmk)。"
+  },
+  "DDM.Sensitivity.local_limit": {
+    "formula": "‖(T−ge)ⁿx‖ → 0",
+    "assumptions": "初始误差位于半径 R 的闭球，偏差 e(0)=0，球内可微且导数范数 ≤ L，‖Tv‖+gL‖v‖ ≤ r‖v‖，g≥0，0≤r<1。",
+    "argument": "在凸球内用平均值不等式。归纳保持迭代在球内，同时得到几何界，最后夹逼。"
+  },
+  "DDM.Sensitivity.dn_limit_jac": {
+    "formula": "|b′| ≤ L  且  b(z)=0  ⇒  xₙ → z",
+    "assumptions": "N,ω>0，L≥0，L<D+N，ω(D+N+L)<2N。真解 z 平衡，标量偏差处处可微。",
+    "argument": "把全局导数界转成 Lipschitz 界，应用已有 D–N 收缩结论。"
+  },
+  "DDM.Sensitivity.slope": {
+    "formula": "G′(¼) = −2",
+    "assumptions": "ε>0，bε(x)=ε sin(8(x−¼)/ε)，D=3，N=f=1，ω=¼。",
+    "argument": "化简 G(x)=¼−bε(x)/4，用链式法则计算 ¼ 点导数。"
+  },
+  "DDM.Sensitivity.no_local_contraction": {
+    "formula": "|bε| ≤ ε，G(¼)=¼，G′(¼)=−2",
+    "assumptions": "任意 ε>0。对真解 ¼ 的任一邻域及任一 0≤r<1，考察给定正弦偏差的更新映射。",
+    "argument": "若邻域内满足 r-Lipschitz，则导数绝对值至多为 r，与 2 矛盾。幅值与固定点由 amplitude、fixed 分别核验。"
   }
 }

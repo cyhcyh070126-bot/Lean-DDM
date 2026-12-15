@@ -57,19 +57,19 @@ function concept(){
  const pos={Schur:[110,70],Interface:[347,70],MatrixEnergy:[660,70],Assembly:[976,70],
   Guard:[660,222],Pair:[976,222],Bar:[347,259],Projection:[110,361],Stable:[110,511],
   Many:[110,662],Coupling:[660,388],Error:[347,673],Robust:[347,480],Modes:[660,673],
-  Vector:[660,530],Acceleration:[976,388],Multisecant:[976,541]};
+  Vector:[603,543],Sensitivity:[800,535],Acceleration:[1002,388],Multisecant:[1002,552]};
  let draw='<defs><marker id="ca" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#93a6ae" d="M0 0L7 3.5L0 7Z"/></marker></defs>';
  for(const {source,target,evidence} of concepts){
   const [x,y]=pos[source],[u,v]=pos[target],angle=Math.atan2(v-y,u-x);
   let a=Math.cos(angle),b=Math.sin(angle),d=Math.min(89/Math.abs(a),36/Math.abs(b));
-  if(source==='Multisecant'&&target==='Guard')draw+='<path d="M887 541 C785 541 852 222 752 222" fill="none" stroke="#93a6ae" stroke-width="2" marker-end="url(#ca)"/>';
+  if(source==='Multisecant'&&target==='Guard')draw+='<path d="M913 552 C894 536 932 222 752 222" fill="none" stroke="#93a6ae" stroke-width="2" marker-end="url(#ca)"/>';
   else draw+='<path d="M'+x+' '+y+'L'+(u-a*(d+2))+' '+(v-b*(d+2))+'" fill="none" stroke="#93a6ae" stroke-width="2" marker-end="url(#ca)"><title>'+esc(evidence)+'</title></path>';
  }
  for(let [m,[x,y]] of Object.entries(pos))draw+='<g role="button" tabindex="0" aria-label="'+names[m]+'" class="topic" data-m="'+m+'" transform="translate('+x+' '+y+')">'+
   '<rect x="-89" y="-36" width="178" height="72" rx="8" stroke="'+palette[m]+'" stroke-width="1.6" fill="white"/>'+
   '<text y="-3" text-anchor="middle" font-size="18" fill="'+palette[m]+'" font-weight="600">'+names[m]+'</text>'+
   '<text y="20" text-anchor="middle" font-size="14" fill="#547080">'+m+'</text></g>';
- diagram(draw,1090,748,'箭头表示建议阅读顺序，可与证明层交叉核对。');
+ diagram(draw,1120,748,'箭头表示建议阅读顺序，可与证明层交叉核对。');
  const set=m=>modulePanel(m,concepts.filter(e=>e.target===m||e.source===m).map(e=>names[e.source]+' → '+names[e.target]+' · '+e.evidence).join('<br>'));
  set('Interface');canvas.querySelectorAll('[data-m]').forEach(el=>el.onclick=()=>{if(!moved)set(el.dataset.m);});
 }

@@ -43,6 +43,9 @@ exit 0
 lake env leanchecker -v DDM.Schur
 replaying DDM.Schur
 exit 0
+lake env leanchecker -v DDM.Sensitivity
+replaying DDM.Sensitivity
+exit 0
 lake env leanchecker -v DDM.Stable
 replaying DDM.Stable
 exit 0

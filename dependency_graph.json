@@ -1703,6 +1703,141 @@
       "status": "kernel_checked"
     },
     {
+      "id": "DDM.Sensitivity.amplitude",
+      "module": "Sensitivity",
+      "line": 80,
+      "kind": "theorem",
+      "title": "全局幅值任意小",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Sensitivity.dn_limit_jac",
+      "module": "Sensitivity",
+      "line": 64,
+      "kind": "theorem",
+      "title": "标量导数界推出 D–N 收敛",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Sensitivity.fixed",
+      "module": "Sensitivity",
+      "line": 89,
+      "kind": "theorem",
+      "title": "真解仍为不动点",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Sensitivity.formula",
+      "module": "Sensitivity",
+      "line": 84,
+      "kind": "theorem",
+      "title": "受扰动更新的闭式",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Sensitivity.invariant",
+      "module": "Sensitivity",
+      "line": 27,
+      "kind": "theorem",
+      "title": "闭球不变与几何界",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Sensitivity.learned",
+      "module": "Sensitivity",
+      "line": 78,
+      "kind": "definition",
+      "title": "带正弦偏差的 D–N 映射",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Sensitivity.learned._proof_1",
+      "module": "Sensitivity",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Sensitivity.local_limit",
+      "module": "Sensitivity",
+      "line": 50,
+      "kind": "theorem",
+      "title": "Jacobian 条件下的局部极限",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Sensitivity.local_lip",
+      "module": "Sensitivity",
+      "line": 20,
+      "kind": "theorem",
+      "title": "闭球上的平均值不等式",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Sensitivity.no_local_contraction",
+      "module": "Sensitivity",
+      "line": 103,
+      "kind": "theorem",
+      "title": "任意邻域都不严格收缩",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Sensitivity.ripple",
+      "module": "Sensitivity",
+      "line": 76,
+      "kind": "definition",
+      "title": "小幅高频偏差",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Sensitivity.ripple._proof_1",
+      "module": "Sensitivity",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Sensitivity.ripple._proof_2",
+      "module": "Sensitivity",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_2",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Sensitivity.ripple.eq_1",
+      "module": "Sensitivity",
+      "line": null,
+      "kind": "theorem",
+      "title": "eq_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Sensitivity.slope",
+      "module": "Sensitivity",
+      "line": 93,
+      "kind": "theorem",
+      "title": "真解处导数等于负二",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
       "id": "DDM.Vector.Lip",
       "module": "Vector",
       "line": 15,
@@ -8066,6 +8201,342 @@
       "evidence": "Verification/kernel.json#bodyRefs"
     },
     {
+      "source": "DDM.Sensitivity.ripple",
+      "target": "DDM.Sensitivity.amplitude",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.ripple",
+      "target": "DDM.Sensitivity.amplitude",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.ripple._proof_1",
+      "target": "DDM.Sensitivity.amplitude",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.ripple._proof_2",
+      "target": "DDM.Sensitivity.amplitude",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.ripple.eq_1",
+      "target": "DDM.Sensitivity.amplitude",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Coupling.dn",
+      "target": "DDM.Sensitivity.dn_limit_jac",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "FEMNO.force",
+      "target": "DDM.Sensitivity.dn_limit_jac",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Coupling.dn_limit",
+      "target": "DDM.Sensitivity.dn_limit_jac",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "FEMNO.force",
+      "target": "DDM.Sensitivity.dn_limit_jac",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.learned",
+      "target": "DDM.Sensitivity.fixed",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.formula",
+      "target": "DDM.Sensitivity.fixed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.learned",
+      "target": "DDM.Sensitivity.fixed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.ripple",
+      "target": "DDM.Sensitivity.fixed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.ripple._proof_1",
+      "target": "DDM.Sensitivity.fixed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.ripple._proof_2",
+      "target": "DDM.Sensitivity.fixed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.learned",
+      "target": "DDM.Sensitivity.formula",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.ripple",
+      "target": "DDM.Sensitivity.formula",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Coupling.dn",
+      "target": "DDM.Sensitivity.formula",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.learned",
+      "target": "DDM.Sensitivity.formula",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.learned._proof_1",
+      "target": "DDM.Sensitivity.formula",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.ripple",
+      "target": "DDM.Sensitivity.formula",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.ripple._proof_2",
+      "target": "DDM.Sensitivity.formula",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "FEMNO.raw",
+      "target": "DDM.Sensitivity.formula",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "FEMNO.step",
+      "target": "DDM.Sensitivity.formula",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Vector.perturbed",
+      "target": "DDM.Sensitivity.invariant",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.local_lip",
+      "target": "DDM.Sensitivity.invariant",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Vector.perturbed",
+      "target": "DDM.Sensitivity.invariant",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Vector.perturbed.eq_1",
+      "target": "DDM.Sensitivity.invariant",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Coupling.dn",
+      "target": "DDM.Sensitivity.learned",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.learned._proof_1",
+      "target": "DDM.Sensitivity.learned",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.ripple",
+      "target": "DDM.Sensitivity.learned",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.ripple._proof_2",
+      "target": "DDM.Sensitivity.learned",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Vector.perturbed",
+      "target": "DDM.Sensitivity.local_limit",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.invariant",
+      "target": "DDM.Sensitivity.local_limit",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Vector.perturbed",
+      "target": "DDM.Sensitivity.local_limit",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.learned",
+      "target": "DDM.Sensitivity.no_local_contraction",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.learned",
+      "target": "DDM.Sensitivity.no_local_contraction",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.slope",
+      "target": "DDM.Sensitivity.no_local_contraction",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.ripple._proof_1",
+      "target": "DDM.Sensitivity.ripple",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.ripple._proof_2",
+      "target": "DDM.Sensitivity.ripple",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.ripple",
+      "target": "DDM.Sensitivity.ripple.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.ripple._proof_1",
+      "target": "DDM.Sensitivity.ripple.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.ripple._proof_2",
+      "target": "DDM.Sensitivity.ripple.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.ripple",
+      "target": "DDM.Sensitivity.ripple.eq_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.learned",
+      "target": "DDM.Sensitivity.slope",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.formula",
+      "target": "DDM.Sensitivity.slope",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.learned",
+      "target": "DDM.Sensitivity.slope",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Sensitivity.ripple",
+      "target": "DDM.Sensitivity.slope",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
       "source": "DDM.Vector.Lip",
       "target": "DDM.Vector.anchored",
       "kind": "formal_type",
@@ -11690,8 +12161,12 @@
     "_private.DDM.Schur.0.DDM.Schur.condensed_row._abel_1_4",
     "DDM.Schur.energy",
     "DDM.Schur.interior_pos",
-    "DDM.Vector.Lip",
+    "DDM.Sensitivity.ripple._proof_1",
+    "DDM.Sensitivity.ripple._proof_2",
+    "DDM.Sensitivity.learned._proof_1",
+    "DDM.Sensitivity.local_lip",
     "DDM.Vector.perturbed",
+    "DDM.Vector.Lip",
     "DDM.Vector.radial",
     "FEMNO.Interface.diff",
     "FEMNO.Interface.choose",
@@ -11810,6 +12285,7 @@
     "DDM.Projection.cea",
     "DDM.Schur.energy.eq_1",
     "DDM.Schur.interior_unit",
+    "DDM.Sensitivity.ripple",
     "DDM.Vector.perturbed.eq_1",
     "DDM.Vector.radial.eq_1",
     "DDM.Vector.radial_lip",
@@ -11878,6 +12354,8 @@
     "DDM.Projection.additive.eq_1",
     "DDM.Schur.energy_split",
     "DDM.Schur.inner_row",
+    "DDM.Sensitivity.ripple.eq_1",
+    "DDM.Sensitivity.invariant",
     "DDM.Vector.extremizer",
     "FEMNO.Interface.guarded_run",
     "FEMNO.Interface.dot",
@@ -11900,6 +12378,7 @@
     "DDM.MatrixEnergy.safe",
     "DDM.MatrixEnergy.correction",
     "DDM.Coupling.dn_form",
+    "DDM.Sensitivity.learned",
     "FEMNO.stopped",
     "FEMNO.run",
     "FEMNO.force_mix",
@@ -11922,6 +12401,8 @@
     "DDM.Schur.harmonic_value",
     "DDM.Interface.recovered_reaction",
     "DDM.Schur.condensation",
+    "DDM.Sensitivity.amplitude",
+    "DDM.Sensitivity.local_limit",
     "DDM.Vector.sharp",
     "FEMNO.Interface.dot._sunfold",
     "FEMNO.Interface.dot.eq_1",
@@ -11946,6 +12427,7 @@
     "DDM.MatrixEnergy.safe.eq_1",
     "DDM.MatrixEnergy.safe_accepts",
     "DDM.Coupling.dn_worst",
+    "DDM.Sensitivity.formula",
     "FEMNO.run._sunfold",
     "FEMNO.run.eq_1",
     "FEMNO.run.eq_2",
@@ -11982,9 +12464,12 @@
     "FEMNO.decay_limit",
     "DDM.MatrixEnergy.loop",
     "DDM.MatrixEnergy.adverse_step",
+    "DDM.Sensitivity.fixed",
+    "DDM.Sensitivity.slope",
     "FEMNO.geometric",
     "FEMNO.one_step",
     "FEMNO.strict_decay",
+    "DDM.Sensitivity.dn_limit_jac",
     "DDM.Projection.converge",
     "DDM.Many.split_drop",
     "DDM.MatrixEnergy.energy_step",
@@ -12001,6 +12486,7 @@
     "DDM.MatrixEnergy.loop.congr_simp",
     "DDM.MatrixEnergy.loop.eq_1",
     "DDM.MatrixEnergy.loop.eq_2",
+    "DDM.Sensitivity.no_local_contraction",
     "DDM.Projection.sweep_converge",
     "DDM.Many.drop_nonneg",
     "DDM.MatrixEnergy.accepted_step",
@@ -12017,5 +12503,5 @@
     "DDM.Many.sequential_limit",
     "DDM.Assembly.assembled_limit"
   ],
-  "commit": "61bd743cc68862c16c69b46d4590da96934e5283"
+  "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8"
 }

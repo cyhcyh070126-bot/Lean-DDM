@@ -106,5 +106,17 @@
     "target": "Assembly",
     "kind": "conceptual",
     "evidence": "从双侧矩阵推广到公共界面求和"
+  },
+  {
+    "source": "Vector",
+    "target": "Sensitivity",
+    "kind": "conceptual",
+    "evidence": "从函数斜率上界到局部导数证书"
+  },
+  {
+    "source": "Coupling",
+    "target": "Sensitivity",
+    "kind": "conceptual",
+    "evidence": "用小幅高频偏差检验稳定性"
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "commit": "61bd743cc68862c16c69b46d4590da96934e5283",
+  "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
   "lean": "leanprover/lean4:v4.36.0",
   "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "sources": {
@@ -18,8 +18,9 @@
     "DDM.Projection": "749896a83631b10b76f29694f5a90afd53efe7b01fbfd934859107051a12b86c",
     "DDM.Robust": "8ec1e520fdd0b6f88ab21a96d47850fe297cac15d9fea253684cff4112ffaa7e",
     "DDM.Schur": "4c5dc4d3a53e112f60363b5df4d2fdc5a5a41ea907a6bd5e34e2bf653740a216",
+    "DDM.Sensitivity": "e210becd21d2930b4c4c5c394861ec7fe2487f65dcdac80c7e4a819cd76f3d8b",
     "DDM.Stable": "60cb12b021b5a495dfd52c59d52daf360175ba27ae3157abbd363ef934bf21ff",
     "DDM.Vector": "6fe45e76f539f1a85f7511ead9a32dcf87f7e38845ac3a285253f59798c715af",
-    "DDM": "570195100916ab7cc5f40e72b330813d274fe923cadedfe9adf1d018bdd49dd3"
+    "DDM": "c144d127ca3839a514af57b20d2000855a8d57ac9f7d9ef8220b66cc48df747b"
   }
 }

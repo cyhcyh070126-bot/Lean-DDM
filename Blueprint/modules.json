@@ -419,5 +419,29 @@
       "reactions": "子域反力逐项装配",
       "assembled_limit": "装配后平衡与闭环极限"
     }
+  },
+  "Sensitivity": {
+    "title": "Jacobian 与小误差反例",
+    "desc": "闭球内的一致导数界可以给出局部收敛证明。仅靠输出幅值小和单点精确，无法排除局部放大。",
+    "formula": "bε(x) = ε sin[8(x−¼)/ε]，G′(¼) = −2",
+    "refs": [
+      "mean",
+      "no",
+      "ov"
+    ],
+    "focus": "no_local_contraction",
+    "names": {
+      "local_lip": "闭球上的平均值不等式",
+      "invariant": "闭球不变与几何界",
+      "local_limit": "Jacobian 条件下的局部极限",
+      "dn_limit_jac": "标量导数界推出 D–N 收敛",
+      "ripple": "小幅高频偏差",
+      "learned": "带正弦偏差的 D–N 映射",
+      "amplitude": "全局幅值任意小",
+      "formula": "受扰动更新的闭式",
+      "fixed": "真解仍为不动点",
+      "slope": "真解处导数等于负二",
+      "no_local_contraction": "任意邻域都不严格收缩"
+    }
   }
 }

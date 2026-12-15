@@ -11,7 +11,8 @@ from vertical import render
 # Coordinates are authored. Edges and leaves are computed.
 rows = {
     "DDM": ("Lean library", 555, 165),
-    "DDM.Coupling": ("FEM + operator", 624, 284),
+    "DDM.Coupling": ("FEM + operator", 624, 370),
+    "DDM.Sensitivity": ("Jacobian stability", 682, 228),
     "DDM.Assembly": ("Trace assembly", 301, 245),
     "DDM.MatrixEnergy": ("Energy safeguard", 423, 337),
     "DDM.Many": ("Finite subspaces", 755, 410),

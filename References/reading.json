@@ -3,9 +3,9 @@
     "id": "schwarz",
     "year": 1870,
     "title": "H. A. Schwarz · Ueber einen Grenzübergang durch alternirendes Verfahren",
-    "url": "https://books.google.com/books/about/Ueber_einen_Grenz%C3%BCbergang_durch_alterni.html?id=tMcxYAAACAAJ",
+    "url": "https://www.e-rara.ch/zut/content/zoom/29398855?query=Schwarz",
     "level": "书目",
-    "location": "单行本记录，交替法的起源年份另见历史综述"
+    "location": "1870 年印本，Zürich 卷 15，272–286 页，未逐页校读"
   },
   {
     "id": "history",
@@ -28,8 +28,8 @@
     "year": 2005,
     "title": "Toselli & Widlund · Domain Decomposition Methods — Algorithms and Theory",
     "url": "https://doi.org/10.1007/b137868",
-    "level": "专著索引",
-    "location": "抽象 Schwarz、重叠方法与子结构法，未逐定理对照"
+    "level": "专著节选",
+    "location": "第 2 章 p.40，Assumption 2.2 的稳定分解条件。本文以 C 表示平方和界，未逐条移植谱界"
   },
   {
     "id": "sub",
@@ -43,9 +43,9 @@
     "id": "xu",
     "year": 1992,
     "title": "J. Xu · Iterative Methods by Space Decomposition and Subspace Correction",
-    "url": "https://doi.org/10.1137/1034116",
-    "level": "书目",
-    "location": "并行与逐次子空间校正，未按原定理编号移植"
+    "url": "https://numerik.mi.fu-berlin.de/wiki/SS_2020/NumericsIII_Dokumente/Xu92.pdf#page=12",
+    "level": "原文节选",
+    "location": "§4.1，Theorems 4.1 与 4.4 的位置与研究对象。本文取精确投影特例，自行给出保守界"
   },
   {
     "id": "xz",
@@ -174,5 +174,13 @@
     "url": "https://doi.org/10.1007/s44207-024-00003-y",
     "level": "书目",
     "location": "学习型方法与域分解的交叉方向"
+  },
+  {
+    "id": "mean",
+    "year": null,
+    "title": "Mathlib · Convex mean value inequality",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Calculus/MeanValue.lean",
+    "level": "源码核对",
+    "location": "Convex.norm_image_sub_le_of_norm_fderiv_le，实标量与向量情形"
   }
 ]
