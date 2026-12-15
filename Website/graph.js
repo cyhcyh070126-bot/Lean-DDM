@@ -1,0 +1,165 @@
+'use strict';
+const $ = id => document.getElementById(id);
+const DATA = JSON.parse($('payload').textContent);
+const {nodes,modules,edges,concepts,refs,books,cites,commit}=DATA;
+const byId=Object.fromEntries(nodes.map(n=>[n.id,n]));
+const canvas=$('scene'), panel=$('panel'), controls=$('toolbar'), caption=$('caption');
+const home='https://github.com/cyhcyh070126-bot/Lean-DDM/blob/'+commit+'/';
+const esc = text => String(text??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tag = (name,a,body='') => '<'+name+' '+a+'>'+body+'</'+name+'>';
+const link = (href,txt) => '<a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+esc(txt)+' ↗</a>';
+const btn = (txt,id) => '<button type="button" class="btn" id="'+id+'">'+esc(txt)+'</button>';
+const option = (id,txt) => '<option value="'+esc(id)+'">'+esc(txt)+'</option>';
+const join = list => list.join('');
+const toArray = input => Array.from(new Set(input));
+const ofModule = m => nodes.filter(n=>!n.generated&&n.module===m).sort((a,b)=>a.line-b.line);
+let mode='proof', selected=modules.Coupling.focus, tech=false, branch='', scope='all', kind='all';
+let zoom=1,dx=0,dy=0,drag=null,moved=false;
+let connected, prior, post, proofEdges;
+function start(title,tagline,counts){
+ $('title').textContent=title; $('tag').textContent=tagline;
+ $('counts').innerHTML=join(counts.map(([num,key])=>'<span><b>'+num+'</b>'+key+'</span>'));
+ controls.innerHTML='';caption.innerHTML='';canvas.innerHTML='';canvas.className='';
+ canvas.scrollTop=0;$('tip').hidden=true;drag=null;
+}
+function detail(id){
+ const n=byId[id],m=modules[n.module],d=n.review;
+ const rn=arr=>join(arr.map(a=>related(a)));
+ const rel=(label,arr,open=false)=>'<details '+(open?'open':'')+'><summary>'+label+' · '+arr.length+'</summary>'+rn(arr)+'</details>';
+ const up=edges.filter(e=>e[1]===id).map(e=>e[0]),down=edges.filter(e=>e[0]===id).map(e=>e[1]);
+ const code= n.code?'<details><summary>Lean 源码 · L'+n.line+'</summary><pre>'+esc(n.code)+'</pre>'+
+   link(home+'DDM/'+n.module+'.lean#L'+n.line,'打开固定版本')+'</details>':'';
+ panel.innerHTML='<div class="row"><span class="pill">✓ 内核检查通过</span><span class="tag">'+
+  esc(n.generated?'辅助声明':n.kind==='theorem'?'定理':'定义')+' · '+n.module+'</span></div>'+
+  '<h2>'+esc(n.title)+'</h2><div class="ident">'+esc(id)+'</div>'+
+  (n.generated?'<p>辅助声明没有单独定位的用户源码，保留内核类型和直接依赖。</p>':
+   (d?'':'<h3>本模块的主题公式</h3>')+'<div class="formula">'+esc(d?.formula??m.formula)+'</div>'+
+   (d?'<h3>适用条件</h3><p>'+esc(d.assumptions)+'</p><h3>证明思路</h3>':'<h3>模块说明</h3>')+'<p>'+esc(d?.argument??m.desc)+'</p>')+
+  '<details><summary>完整 Lean 类型与假设</summary><pre>'+esc(n.type)+'</pre></details>'+code+
+  rel('直接前提',up,true)+rel('直接使用它的声明',down)+
+  '<details><summary>公理与外部常量</summary><p class="muted">公理 · '+esc(n.axioms.join('、')||'无')+'</p><pre>'+esc(n.external.join('\n')||'无外部引用')+'</pre></details>'+
+  '<details><summary>模块背景文献 · '+m.refs.length+'</summary><small>相关研究背景，尚未逐条对应原文定理编号。</small>'+join(m.refs.map(key=>sourceCard(refs[key])))+'</details>'+
+  '<details><summary>本模块全部具名条目</summary>'+rn(ofModule(n.module).map(v=>v.id))+'</details>'+
+  '<hr><div class="muted">Lean 4.36.0 · '+esc(commit.slice(0,7))+' · '+link(home+'Scripts/Audit.lean','审计脚本')+'</div>';
+ panel.scrollTop=0;
+}
+function related(id){
+ const n=byId[id];
+ return '<button class="related '+(id===selected?'active':'')+'" data-id="'+esc(id)+'">'+esc(n.title)+
+  '<small>'+esc(id)+'</small></button>';
+}
+function sourceCard(r){
+ return '<div class="related">'+link(r.url,r.title)+'<small>'+esc([r.year,r.level,r.location].filter(Boolean).join(' · '))+'</small></div>';
+}
+function select(id,goto=false){
+ if(!byId[id])return;
+ selected=id;
+ if(byId[id].generated)tech=true;
+ if(branch&&branch!==byId[id].module)branch='';
+ if(goto || mode!=='proof'){mode='proof';draw();}else{paint();detail(id);}
+ if(innerWidth<=880)panel.scrollIntoView({block:'start'});
+}
+function tip(el,line1,line2){
+ el.addEventListener('pointermove',ev=>{
+  if(drag)return;
+  let div=$('tip');div.innerHTML=esc(line1)+'<small>'+esc(line2)+'</small>';div.hidden=false;
+  div.style.left=Math.max(8,Math.min(innerWidth-div.offsetWidth-10,ev.clientX+12))+'px';
+  div.style.top=Math.min(innerHeight-div.offsetHeight-10,ev.clientY+12)+'px';
+ });
+ el.addEventListener('pointerleave',()=>$('tip').hidden=true);
+}
+function save(content,mime,file){
+ const url=URL.createObjectURL(new Blob([content],{type:mime}));
+ const a=document.createElement('a');a.href=url;a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);
+}
+function transform(){
+ const target=$('world');if(target)target.setAttribute('transform','translate('+dx+' '+dy+') scale('+zoom+')');
+}
+function reset(){dx=dy=0;zoom=1;transform();}
+function scaleBy(k,x,y){
+ const box=canvas.querySelector('svg').viewBox.baseVal;
+ x=x??box.width/2;y=y??box.height/2;
+ const z=Math.min(6,Math.max(.6,zoom*k));
+ dx=x-(x-dx)*z/zoom;dy=y-(y-dy)*z/zoom;zoom=z;transform();
+}
+function diagram(contents,w,h,legend){
+ canvas.className='diagram';
+ canvas.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" role="group" aria-label="可缩放关系图" viewBox="0 0 '+w+' '+h+'"><g id="world">'+contents+'</g></svg>';
+ const svg=canvas.firstChild;
+ caption.innerHTML='<div class="terms">'+legend+'</div><div class="actions">'+btn('−','minus')+btn('+','plus')+btn('复位','reset')+btn('导出 SVG','export')+'</div>';
+ $('minus').onclick=()=>scaleBy(.8);$('plus').onclick=()=>scaleBy(1.25);$('reset').onclick=reset;
+ $('export').onclick=()=>save(new XMLSerializer().serializeToString(svg),'image/svg+xml','Lean-DDM-'+mode+'.svg');
+ const point=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+ svg.onwheel=e=>{e.preventDefault();const p=point(e);scaleBy(e.deltaY>0?.89:1.12,p.x,p.y);};
+ svg.onpointerdown=e=>{if(e.button!==0)return;const p=point(e);moved=false;drag={x:p.x,y:p.y,dx,dy};};
+ svg.onpointermove=e=>{
+   if(!drag)return;const p=point(e);
+   if(Math.abs(p.x-drag.x)+Math.abs(p.y-drag.y)>4)moved=true;
+   if(moved){$('tip').hidden=true;svg.setPointerCapture(e.pointerId);dx=drag.dx+p.x-drag.x;dy=drag.dy+p.y-drag.y;transform();}
+ };
+ svg.onlostpointercapture=svg.onpointercancel=svg.onpointerup=()=>{drag=null;};
+ svg.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();moved=false;e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));}};
+ transform();
+}
+const coord={
+ Schur:[161,145],Interface:[408,100],Guard:[667,99],Pair:[879,145],
+ Projection:[113,355],Stable:[148,546],Bar:[390,334],Coupling:[643,298],
+ Multisecant:[893,341],Acceleration:[814,524],Modes:[620,609],
+ Error:[306,594],Robust:[480,515],Vector:[667,452]};
+const palette={Schur:'#2e6ba0',Interface:'#2e6ba0',Guard:'#c54e32',Pair:'#c54e32',
+ Projection:'#804b92',Stable:'#804b92',Bar:'#117c72',Coupling:'#117c72',Multisecant:'#ac671b',
+ Acceleration:'#ac671b',Modes:'#5147a2',Error:'#5147a2',Robust:'#5147a2',Vector:'#5147a2'};
+const names={Schur:'静态凝聚',Interface:'反力平衡',Guard:'残差验收',Pair:'两自由度',
+ Projection:'正交投影',Stable:'稳定分解',Bar:'一维 Schwarz',Coupling:'FEM–NO',Multisecant:'多列 IQN',Acceleration:'Aitken',Modes:'谱与 Robin',Error:'误差递推',Robust:'斜率扰动',Vector:'向量扰动'};
+function trace(edges,id,j){
+ const adj={};for(const e of edges)(adj[e[j]]??=[]).push(e[1-j]);
+ const todo=[id],seen=new Set();
+ while(todo.length){const a=todo.pop();if(seen.has(a))continue;seen.add(a);todo.push(...(adj[a]||[]));}
+ return seen;
+}
+function paint(){
+ proofEdges=edges.filter(e=>kind==='all'||e[2].includes(kind));
+ prior=trace(proofEdges,selected,1);post=trace(proofEdges,selected,0);connected=new Set([...prior,...post]);
+ const show=n=>(tech||!n.generated)&&(!branch||branch===n.module)&&(scope==='all'||connected.has(n.id));
+ const visible=nodes.filter(show),loc={},labels=[];
+ let content='<defs>'+['#177e71','#c65127','#91a9b1'].map((c,i)=>'<marker id="arrow'+i+'" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L6 3L0 6Z" fill="'+c+'"/></marker>').join('')+'</defs>';
+ for(let [m,[X,Y]] of Object.entries(coord)){
+  const list=visible.filter(n=>n.module===m).sort((a,b)=>a.rank-b.rank);
+  if(!list.length)continue;
+  let r=branch?232:Math.min(86,25+8.1*Math.sqrt(list.length));
+  if(branch){X=510;Y=340;}
+  for(let [i,n] of list.entries()){
+    const angle=i*2.39996+.84;const s=r*Math.sqrt((i+.16)/list.length);
+    loc[n.id]=[X+s*Math.cos(angle)*(branch?1.47:1.18),Y+s*Math.sin(angle)*.92];
+  }
+  labels.push([m,X,Y+r*.94+20]);
+ }
+ const shown=proofEdges.filter(([s,t])=>loc[s]&&loc[t]);
+ const group=(a,b)=>prior.has(a)&&prior.has(b)?0:post.has(a)&&post.has(b)?1:2;
+ for(let [a,b,k] of [...shown].sort((e,f)=>group(f[0],f[1])-group(e[0],e[1]))){
+   const [x,y]=loc[a],[u,v]=loc[b],col=group(a,b);
+   const single=a===selected||b===selected,h=col<2;
+   const l=Math.hypot(u-x,v-y)||1, bend=Math.min(l*.21,56);
+   const cx=(x+u)/2-(v-y)*bend/l,cy=(y+v)/2+(u-x)*bend/l;
+   const dist=Math.hypot(cx-u,cy-v),end=Math.min(.85,(b===selected?10:6)/dist);
+   const d='M'+x+' '+y+' Q'+cx+' '+cy+' '+(u+end*(cx-u))+' '+(v+end*(cy-v));
+   content+='<path d="'+d+'" stroke="'+['#177e71','#c65127','#91a9b1'][col]+'" stroke-width="'+(single?2.5:h?1.55:1.1)+'" '+(k==='t'?'stroke-dasharray="4 3"':'')+' fill="none" opacity="'+(single?.95:h?.63:.29)+'" '+(h||branch?'marker-end="url(#arrow'+col+')"':'')+'/>';
+ }
+ for(let n of visible){
+   const [x,y]=loc[n.id],hot=n.id===selected,inPath=connected.has(n.id);
+   const fill=hot?'#112c3e':inPath?(prior.has(n.id)?'#11796a':'#c65127'):palette[n.module];
+   let r=hot?8:n.generated?2.9:n.kind==='definition'?4.4:5.6;if(branch)r*=1.4;
+   content+='<g class="dot" tabindex="0" role="button" aria-label="'+esc(n.title)+'" data-n="'+esc(n.id)+'" transform="translate('+x+' '+y+')">'+
+    (hot?'<circle r="14" stroke="#123140" stroke-width="1.4" fill="white"/>':'')+
+    '<circle r="'+(r+2.5)+'" fill="transparent"/><circle class="core" r="'+r+'" fill="'+(n.kind==='definition'&&!hot?'white':fill)+'" stroke="'+fill+'" stroke-width="2" opacity="'+(inPath?1:.77)+'"/></g>';
+ }
+ for(let [m,x,y] of labels){
+    content+='<text class="heading" data-m="'+m+'" text-anchor="middle" x="'+x+'" y="'+y+'" font-size="16" font-weight="600" stroke="white" stroke-width="5" paint-order="stroke" fill="'+palette[m]+'">'+names[m]+'</text>';
+ }
+ diagram(content,1020,705,'<span style="color:#167869">● 上游</span><span style="color:#bd4f2b">● 下游</span> ○ 定义 · 虚线仅类型 · '+visible.length+' 节点 / '+shown.length+' 对');
+ canvas.querySelectorAll('[data-n]').forEach(el=>{
+   const n=byId[el.dataset.n];tip(el,n.title,n.id);
+   el.onclick=()=>{if(!moved){$('tip').hidden=true;select(n.id);}};
+ });
+ canvas.querySelectorAll('[data-m]').forEach(el=>el.onclick=()=>{if(!moved){branch=branch?'':el.dataset.m;selected=modules[el.dataset.m].focus;proof();}});
+}

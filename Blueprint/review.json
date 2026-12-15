@@ -1,0 +1,152 @@
+{
+  "DDM.Schur.condensation": {
+    "formula": "Ku = f   ⇔   uᵢ = A⁻¹(fᵢ−Bv),  Sv = fᵦ−BᵀA⁻¹fᵢ",
+    "assumptions": "有限实矩阵 K 正定，对称耦合块互为转置。",
+    "argument": "先对第一行左乘 A⁻¹，再代入第二行。反向把恢复出的内部向量代回两行。"
+  },
+  "DDM.Schur.minimum": {
+    "formula": "minᵤ (u,v)ᵀK(u,v) = vᵀSv",
+    "assumptions": "固定界面 v，内部无载荷，K 正定。",
+    "argument": "分离出非负的内部偏离能量，取调和延拓令其为零。"
+  },
+  "DDM.Schur.positive": {
+    "formula": "K ≻ 0  ⇒  S ≻ 0",
+    "assumptions": "任意有限实分块系统，整体正定。",
+    "argument": "先验证对称，再将非零界面向量调和延拓，利用整体二次型严格为正。"
+  },
+  "DDM.Interface.fixed_iff": {
+    "formula": "x⁺ = x  ⇔  r₁(x)+r₂(x) = −δ",
+    "assumptions": "N 正定且松弛权 ω 非零。",
+    "argument": "消去非零松弛系数，利用 N⁻¹ 单射。偏差为零时才还原真实平衡。"
+  },
+  "DDM.Interface.schur_fixed": {
+    "formula": "x⁺ = x  ⇔  K(uᵢ,x) = (f,g−r₂(x))",
+    "assumptions": "K 正定，ω ≠ 0，第一侧由舒尔补恢复，第二侧按外向反力约定。",
+    "argument": "用舒尔补正定性验证松弛算子可逆部分，再以静态凝聚等价式恢复原系统。"
+  },
+  "FEMNO.convergence_iff": {
+    "formula": "eₖ² → 0  ⇔  0 < ω < 2N/(D+N)",
+    "assumptions": "D,N 正，初始误差非零，真解满足平衡，标量有序域满足明示的阿基米德条件。",
+    "argument": "递推因子平方小于一时用 ε–N 估计。否则非零初始误差平方是所有步的下界。"
+  },
+  "FEMNO.overlap_decay": {
+    "formula": "0 < b/a · (ℓ−a)/(ℓ−b) < 1",
+    "assumptions": "一维两个仿射延拓，0 < b < a < ℓ。",
+    "argument": "左右两个传递因子都在开区间 (0,1)，相乘即得一次完整顺序扫的因子。"
+  },
+  "FEMNO.bias_example": {
+    "formula": "x⁺ = 1/5，  z = 1/4，  F(x⁺) = −1/5",
+    "assumptions": "D=3，N=1，f=1，ω=1/4，反力常偏差 1/5。",
+    "argument": "代入松弛更新，所有初值一步落到同一错误位置。"
+  },
+  "FEMNO.slope_example": {
+    "formula": "e⁺ = −2e",
+    "assumptions": "同一根杆，偏差为 8(x−1/4)。",
+    "argument": "真解处偏差为零，代入后一步误差反向且绝对值翻倍。"
+  },
+  "DDM.Projection.weak_solution": {
+    "formula": "∃! u,  ∀v,  a(u,v) = ⟨f,v⟩",
+    "assumptions": "实 Hilbert 空间，连续强制双线性型，右端以向量表示。",
+    "argument": "复用 Mathlib 的 Lax–Milgram 等价，用逆映射构造解，再用单射性证唯一。"
+  },
+  "DDM.Projection.cea": {
+    "formula": "‖u−uₕ‖ ≤ (M/α)‖u−vₕ‖",
+    "assumptions": "给定连续解和子空间中的 Galerkin 解，α>0，连续性上界 M，任意 vₕ 属于试探空间。",
+    "argument": "正交性消去测试方向 vₕ−uₕ，再以强制性和有界性夹住误差，单列零误差情形。"
+  },
+  "DDM.Projection.lower_of_stable": {
+    "formula": "‖Px‖² + ‖Qx‖² ≥ ‖x‖²/C",
+    "assumptions": "C>0，x 可稳定分解为两个子空间分量，存在正交投影。",
+    "argument": "将两个局部配方界相加，用稳定分解消去分量范数。"
+  },
+  "DDM.Projection.additive_converge": {
+    "formula": "‖[I−(P+Q)/2]ⁿ x‖² → 0",
+    "assumptions": "两子空间稳定分解，C ≥ 1，正交投影存在。",
+    "argument": "平行四边形公式给出因子 1−1/(2C)，再用几何级数夹逼。"
+  },
+  "DDM.Projection.sweep_converge": {
+    "formula": "‖[(I−Q)(I−P)]ⁿ x‖² → 0",
+    "assumptions": "两子空间稳定分解，C ≥ 1，正交投影存在。",
+    "argument": "合并投影下界和逐次校正能量恒等式，用充分因子 1−1/(3C) 夹逼。"
+  },
+  "DDM.Error.tube": {
+    "formula": "eₙ ≤ qⁿe₀ + ε(1−qⁿ)/(1−q)",
+    "assumptions": "0 ≤ q < 1，每步 eₖ₊₁ ≤ q eₖ + ε。",
+    "argument": "对步数归纳并合并几何和。若扰动随步数变化，这个界本身无法推出单一极限。"
+  },
+  "DDM.Robust.sharp": {
+    "formula": "最小统一因子 = |q| + |g|L",
+    "assumptions": "实标量，L ≥ 0，对所有满足 L 斜率界的误差函数同时要求。",
+    "argument": "三角不等式证明充分性。在 0 与 1 上代入两条相反斜率的直线证明必要性。"
+  },
+  "DDM.Coupling.dn_worst": {
+    "formula": "L < D+N  且  ω(D+N+L) < 2N",
+    "assumptions": "N>0，ω>0，L≥0。要求某个 r<1 同时约束所有 Lipschitz 常数不超过 L 的反力误差。",
+    "argument": "写成 qx+c−gb(x)，其中 g=ω/N。解 |1−g(D+N)|+gL<1 得两个严格不等式。"
+  },
+  "DDM.Coupling.dn_limit": {
+    "formula": "|xₙ − z| → 0",
+    "assumptions": "满足 D–N 统一收缩条件，z 满足真实平衡，误差函数 b(z)=0。",
+    "argument": "先证明 z 仍是不动点，再由几何衰减得极限。"
+  },
+  "DDM.Coupling.overlap_worst": {
+    "formula": "L < 1/β − α",
+    "assumptions": "第一侧传递 αx+b(x)，第二侧精确传递 β，α ≥ 0，β > 0，L ≥ 0。",
+    "argument": "最坏因子 β(α+L) 必须严格小于一。这里扰动的对象是位移。"
+  },
+  "DDM.Coupling.symmetric_threshold": {
+    "formula": "L < 4δ/(1−δ²)",
+    "assumptions": "单位区间对称重叠宽度 0<δ<1，L≥0，仅第一次传值受扰动。",
+    "argument": "把 α=β=(1−δ)/(1+δ) 代入一般判据并整理。"
+  },
+  "FEMNO.Interface.guarded_error": {
+    "formula": "α²‖xₙ−z‖² ≤ ρⁿ‖F(x₀)‖²",
+    "assumptions": "真实反力强单调，α>0，F(z)=0。候选或后备步须使真实残差平方按 ρ≥0 缩减。",
+    "argument": "逐步选择候选或后备，归纳得到残差界，再由配方转为误差。几何收敛另需 ρ<1。"
+  },
+  "FEMNO.Pair.certified": {
+    "formula": "9‖xₙ−z‖² ≤ (1/16)ⁿ ‖F(x₀)‖²",
+    "assumptions": "指定双自由度有理矩阵与后备步，对任意候选序列，须执行验收规则。",
+    "argument": "矩阵强单调常数为 3。后备步令两分量残差互换并缩小至四分之一，套用一般界。"
+  },
+  "DDM.Acceleration.aitken_eq_iqn": {
+    "formula": "Aitken Δ²(x) = IQN(x,G(x))",
+    "assumptions": "标量，连续两个迭代点，残差差非零。",
+    "argument": "先把单列 IQN 化为残差割线，再化简分母和分子。"
+  },
+  "DDM.Acceleration.bias_survives": {
+    "formula": "r真(xᴵᑫᴺ) = −b",
+    "assumptions": "仿射斜率 a≠1，两个不同的历史点，输出有常偏差 b。",
+    "argument": "加速到有偏仿射函数的根，代回原残差。"
+  },
+  "DDM.Multisecant.balance_iff": {
+    "formula": "r(y⁺) = 0  ⇔  δ + d = 0",
+    "assumptions": "真实残差仿射，最小二乘问题存在零剩余系数，所选系数全局最优。",
+    "argument": "由最优性推得剩余量为零，再用残差恒等式。只要求两个误差相抵。"
+  },
+  "DDM.Multisecant.certificate": {
+    "formula": "‖r(y⁺)‖ ≤ (1+M)‖ℓ‖ + ‖δ‖ + ‖d‖",
+    "assumptions": "真实残差为 Ay−b，‖Av‖≤M‖v‖，历史输出差为输入差与观测残差差之和。",
+    "argument": "对任意系数展开并合并线性项，再逐项用三角不等式。"
+  },
+  "DDM.Modes.optimum": {
+    "formula": "g★ = 2/(a+b)， R★ = (b−a+2L)/(a+b)",
+    "assumptions": "0≤L<a≤b，输入为独立实模态区间。",
+    "argument": "两条单调相反的直线在最优参数处相等。左右各用一条直线给出下界。"
+  },
+  "DDM.Modes.robin_optimum": {
+    "formula": "p★ = √(ab)",
+    "assumptions": "0<a≤b，p>0，比较单个反射系数的端点包络。",
+    "argument": "平方根处两端点正负平衡，两侧分别用参数单调性证最小。"
+  },
+  "DDM.Vector.sharp": {
+    "formula": "∀v，‖Tv‖ + gL‖v‖ ≤ r‖v‖",
+    "assumptions": "实赋范空间，T 线性，L,g 非负。要求对所有 L-Lipschitz 向量误差映射一致成立。",
+    "argument": "上界用三角不等式。对每个 v 选沿 Tv 反向的径向误差达到上界，Tv=0 另取线性误差。"
+  },
+  "DDM.Vector.anchored": {
+    "formula": "‖(T−ge)ⁿx‖ → 0",
+    "assumptions": "向量统一界成立，0≤r<1，e(0)=0，L,g 非负。",
+    "argument": "零点保持不动，逐步应用 Lipschitz 界，夹逼到零。"
+  }
+}

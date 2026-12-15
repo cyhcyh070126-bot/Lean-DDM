@@ -1,0 +1,86 @@
+[
+  {
+    "source": "Schur",
+    "target": "Interface",
+    "kind": "conceptual",
+    "evidence": "由静态凝聚定义子域反力"
+  },
+  {
+    "source": "Interface",
+    "target": "Bar",
+    "kind": "conceptual",
+    "evidence": "取单自由度辨别固定点和稳定区间"
+  },
+  {
+    "source": "Bar",
+    "target": "Coupling",
+    "kind": "conceptual",
+    "evidence": "区分位移和反力两类扰动"
+  },
+  {
+    "source": "Bar",
+    "target": "Projection",
+    "kind": "conceptual",
+    "evidence": "从一维传递转向能量空间视角"
+  },
+  {
+    "source": "Projection",
+    "target": "Stable",
+    "kind": "conceptual",
+    "evidence": "投影能量加上稳定分解"
+  },
+  {
+    "source": "Error",
+    "target": "Robust",
+    "kind": "conceptual",
+    "evidence": "把逐步扰动拆成斜率与常值"
+  },
+  {
+    "source": "Robust",
+    "target": "Coupling",
+    "kind": "conceptual",
+    "evidence": "将最坏斜率界应用于两种交换"
+  },
+  {
+    "source": "Robust",
+    "target": "Modes",
+    "kind": "conceptual",
+    "evidence": "将固定刚度推广为正实区间"
+  },
+  {
+    "source": "Robust",
+    "target": "Vector",
+    "kind": "conceptual",
+    "evidence": "用范数和方向扰动处理耦合分量"
+  },
+  {
+    "source": "Interface",
+    "target": "Guard",
+    "kind": "conceptual",
+    "evidence": "从反力不平衡转为误差验收"
+  },
+  {
+    "source": "Guard",
+    "target": "Pair",
+    "kind": "conceptual",
+    "evidence": "对有理双自由度系统实例化"
+  },
+  {
+    "source": "Coupling",
+    "target": "Acceleration",
+    "kind": "conceptual",
+    "evidence": "检查有偏迭代的加速极限"
+  },
+  {
+    "source": "Acceleration",
+    "target": "Multisecant",
+    "kind": "conceptual",
+    "evidence": "由单列割线转向多列最小二乘"
+  },
+  {
+    "source": "Multisecant",
+    "target": "Guard",
+    "kind": "conceptual",
+    "evidence": "区分加速剩余量与物理验收量"
+  }
+]

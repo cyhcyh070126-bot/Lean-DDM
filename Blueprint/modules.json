@@ -1,0 +1,337 @@
+{
+  "Schur": {
+    "title": "Schur 补与静态凝聚",
+    "desc": "固定界面位移，先消去内部自由度。正定性保证恢复唯一，界面的能量取到最小值。",
+    "formula": "S = D − BᵀA⁻¹B",
+    "refs": [
+      "mathschur",
+      "tw",
+      "sub"
+    ],
+    "focus": "condensation",
+    "names": {
+      "S": "舒尔补",
+      "recover": "内部位移恢复",
+      "rhs": "凝聚载荷",
+      "energy": "无载荷二次能量",
+      "interior_pos": "内部主块正定",
+      "interior_unit": "内部块可逆",
+      "energy_split": "二次型配方",
+      "harmonic_value": "调和延拓能量",
+      "minimum": "界面能量为最小值",
+      "unique_minimum": "唯一的最小化延拓",
+      "positive": "舒尔补正定",
+      "inner_row": "第一行等价于恢复公式",
+      "condensed_row": "第二行消元",
+      "condensation": "原系统与凝聚方程等价"
+    }
+  },
+  "Interface": {
+    "title": "界面反力与相容性",
+    "desc": "检验固定点对应的反力平衡。代理偏差会改变固定点满足的方程。",
+    "formula": "x⁺ = x − ωN⁻¹(r₁ + r₂ + δ)",
+    "refs": [
+      "sub",
+      "tw",
+      "no"
+    ],
+    "focus": "schur_fixed",
+    "names": {
+      "reaction": "外法向反力约定",
+      "recovered_reaction": "消元后恢复界面反力",
+      "balance_iff": "平衡与装配等价",
+      "wellposed": "界面方程唯一可解",
+      "step": "松弛界面步",
+      "fixed_iff": "带偏差固定点",
+      "physical_fixed": "无偏固定点",
+      "schur_fixed": "从原系统到界面固定点"
+    }
+  },
+  "Bar": {
+    "title": "一维 Schwarz 与 D–N",
+    "desc": "先给 D 侧位移，再由 N 侧反算位移。重叠分支顺序传递两次位移。",
+    "formula": "q = 1 − ω(D + N)/N",
+    "refs": [
+      "history",
+      "tw",
+      "no"
+    ],
+    "focus": "convergence_iff",
+    "names": {
+      "force": "真反力残差",
+      "raw": "未松弛位移",
+      "step": "松弛更新",
+      "factor": "无偏误差因子",
+      "clear": "非零分母消去",
+      "cancel": "右因子消去",
+      "equilibrium": "平衡位移",
+      "factor_eq": "因子去分母",
+      "increment": "位移增量恒等式",
+      "force_mix": "线性反力松弛等价式",
+      "hybrid_error": "误差分离",
+      "exact_error": "精确误差递推",
+      "run": "无偏迭代",
+      "geometric": "几何误差",
+      "one_step": "最优一步松弛",
+      "relaxation_iff": "严格收缩的松弛区间",
+      "square_iff": "平方与双侧界",
+      "strict_decay": "单步严格衰减",
+      "leftTrace": "左子域传值",
+      "rightTrace": "右子域传值",
+      "sweep": "重叠顺序交换",
+      "overlapFactor": "重叠传递因子",
+      "overlap_decay": "正重叠严格衰减",
+      "bar_gate": "反力与位移容差等价",
+      "stopped": "停滞点的真实残差",
+      "bias_example": "反例 · 收敛到错误位置",
+      "slope_example": "反例 · 真解处零偏差仍放大",
+      "copies": "自然数次加法",
+      "Arch": "阿基米德条件",
+      "Vanishes": "序列趋零",
+      "decay_limit": "几何衰减推出极限",
+      "convergence_iff": "非零初差时收敛的充要条件"
+    }
+  },
+  "Projection": {
+    "title": "弱形式与正交投影",
+    "desc": "以给定的内积计量能量，逐次扣除两个子空间上的正交投影。",
+    "formula": "‖x‖² = ‖Px‖² + ‖(I−P)x‖²",
+    "refs": [
+      "mathlax",
+      "mathproj",
+      "cea",
+      "xu",
+      "xz"
+    ],
+    "focus": "cea",
+    "names": {
+      "weak_solution": "强制双线性型的弱解唯一",
+      "galerkin": "Galerkin 正交性",
+      "cea": "Céa 准最优界",
+      "correct": "单空间校正",
+      "sweep": "乘法校正",
+      "energy": "投影能量恒等式",
+      "sweep_energy": "两次校正的能量账目",
+      "captured": "同步与逐次捕获比较",
+      "contract": "乘法单步收缩界",
+      "geometric": "乘法几何估计",
+      "converge": "给定投影下界时收敛"
+    }
+  },
+  "Stable": {
+    "title": "稳定分解与 Schwarz",
+    "desc": "每个向量有受控的双空间分解，可推出半步加法校正和逐次校正的收敛。",
+    "formula": "‖u‖² + ‖v‖² ≤ C‖u+v‖²",
+    "refs": [
+      "mathproj",
+      "xu",
+      "xz",
+      "tw"
+    ],
+    "focus": "sweep_converge",
+    "names": {
+      "Stable": "稳定分解",
+      "local_bound": "局部正交估计",
+      "lower_of_stable": "稳定分解给出投影下界",
+      "additive": "半步加法校正",
+      "additive_contract": "加法单步能量界",
+      "additive_converge": "加法 Schwarz 收敛",
+      "sweep_converge": "乘法 Schwarz 收敛"
+    }
+  },
+  "Error": {
+    "title": "非精确迭代",
+    "desc": "每步扰动都可能不同。即使始终有界，迭代也可能振荡。",
+    "formula": "eₙ ≤ qⁿe₀ + ε(1−qⁿ)/(1−q)",
+    "refs": [
+      "mathlimit"
+    ],
+    "focus": "tube",
+    "names": {
+      "tube": "有限步几何误差带",
+      "exact_limit": "无扰动极限",
+      "fixed_bias": "固定偏差上界",
+      "alternating": "有界而无极限的交替序列"
+    }
+  },
+  "Robust": {
+    "title": "最坏扰动与斜率",
+    "desc": "两个相反斜率的线性映射给出必要性，三角不等式给出充分性。",
+    "formula": "R = |q| + |g|L",
+    "refs": [
+      "mathlimit",
+      "no",
+      "ov"
+    ],
+    "focus": "sharp",
+    "names": {
+      "Slope": "全局斜率约束",
+      "mix": "受扰动仿射映射",
+      "radius": "最坏因子",
+      "upper": "统一上界",
+      "linear_slope": "直线斜率",
+      "sharp": "尖锐的统一因子",
+      "orbit_bound": "真解处偏差传播",
+      "anchored": "零偏差时收敛",
+      "dn_region": "D–N 可行域",
+      "dn_optimum": "总刚度下最优增益",
+      "overlap_region": "位移交换的可行域"
+    }
+  },
+  "Coupling": {
+    "title": "FEM 与神经算子",
+    "desc": "分别考察非重叠反力误差和重叠位移误差。这里的 L 是对所有输入对成立的斜率界。",
+    "formula": "L < D+N  ∧  ω(D+N+L) < 2N",
+    "refs": [
+      "no",
+      "ov"
+    ],
+    "focus": "dn_worst",
+    "names": {
+      "dn": "受扰动 D–N",
+      "dn_form": "等价仿射形式",
+      "dn_worst": "D–N 统一收缩充要条件",
+      "dn_limit": "锚定真解后的 D–N 收敛",
+      "overlap": "首次位移传递有误差",
+      "overlap_exact": "精确重叠交换",
+      "overlap_worst": "重叠统一收缩充要条件",
+      "symmetric_threshold": "对称重叠宽度与阈值"
+    }
+  },
+  "Guard": {
+    "title": "真实残差与回退",
+    "desc": "用参考离散模型的残差验收。要求后备步能达到指定缩减比例。",
+    "formula": "α²‖x−z‖² ≤ ‖F(x)‖²",
+    "refs": [
+      "no"
+    ],
+    "focus": "guarded_error",
+    "names": {
+      "dot": "有限分量点积",
+      "diff": "向量差",
+      "norm2": "平方和",
+      "young": "配方不等式",
+      "residual_bound": "方向强制下界的推论",
+      "Strong": "强单调性",
+      "true_bound": "真实残差误差界",
+      "accept": "给定容差的验收",
+      "choose": "通过或回退",
+      "guard_step": "单步缩减",
+      "guarded_run": "连续多步缩减",
+      "merit": "残差平方",
+      "guarded_error": "回退序列的误差保证"
+    }
+  },
+  "Pair": {
+    "title": "两自由度反例",
+    "desc": "固定偏差令代理停止更新。真残差会拒绝该点，后备步使残差平方缩小到原来的 1/16。",
+    "formula": "F(x) = [4,−1; −1,4] x − (⅕, ⁷⁄₁₀)",
+    "refs": [
+      "no"
+    ],
+    "focus": "certified",
+    "names": {
+      "V": "有理双分量空间",
+      "ids": "分量编号",
+      "vec": "向量构造",
+      "F": "耦合反力残差",
+      "z": "平衡解",
+      "backup": "参考步",
+      "proposal": "有偏候选步",
+      "biased": "有偏固定点",
+      "root": "真解残差为零",
+      "coercive": "强单调常数为 3",
+      "backup_ratio": "后备步精确缩减率",
+      "rejected_fixed_point": "错误固定点被拒绝",
+      "certified": "任意候选序列的误差证书"
+    }
+  },
+  "Acceleration": {
+    "title": "Aitken 与单列 IQN",
+    "desc": "标量、非零割线分母及未滤波的单列历史下，IQN–ILS 可化成割线法。",
+    "formula": "r(x) = G(x) − x",
+    "refs": [
+      "iqn",
+      "aitken"
+    ],
+    "focus": "aitken_eq_iqn",
+    "names": {
+      "residual": "固定点残差",
+      "coeff": "最小二乘系数",
+      "iqn": "单列 IQN 更新",
+      "secant": "残差割线",
+      "aitken": "Aitken Δ²",
+      "scalar_ls": "标量最小二乘配方",
+      "unique_ls": "零剩余系数唯一",
+      "iqn_eq_secant": "IQN 等价于割线",
+      "aitken_eq_iqn": "连续两点的 Aitken 等价",
+      "affine": "标量仿射映射",
+      "affine_exact": "仿射问题一步到根",
+      "inverse_error": "分母扰动敏感性",
+      "bias_survives": "加速后偏差依然存在",
+      "inverse_update": "一维逆割线校正"
+    }
+  },
+  "Multisecant": {
+    "title": "多列 IQN–ILS",
+    "desc": "真实残差由最小二乘剩余量、当前误差及历史列不一致共同决定，无须假定历史列满秩。",
+    "formula": "r(y⁺) = ℓ + Aℓ − δ − d",
+    "refs": [
+      "iqn",
+      "no"
+    ],
+    "focus": "balance_iff",
+    "names": {
+      "residual": "仿射真实残差",
+      "mismatch": "历史列不一致",
+      "gap": "最小二乘剩余向量",
+      "step": "多列更新",
+      "accounting": "更新后的残差恒等式",
+      "certificate": "多列残差上界",
+      "reachable": "可达时最优剩余为零",
+      "balance_iff": "达到零剩余后平衡的充要条件",
+      "exact": "准确历史与观测的精确性"
+    }
+  },
+  "Modes": {
+    "title": "谱区间与 Robin",
+    "desc": "基于给定的正实谱区间。独立误差模态用共同增益，Robin 分支单独讨论一个反射系数。",
+    "formula": "g★ = 2/(a+b)     p★ = √(ab)",
+    "refs": [
+      "opt",
+      "tw"
+    ],
+    "focus": "optimum",
+    "names": {
+      "worst": "区间最坏因子",
+      "modal_iff": "全模态统一界",
+      "admissible": "鲁棒收缩区间",
+      "optimum": "最优公共增益",
+      "reflect": "Robin 反射系数",
+      "robin": "端点包络",
+      "antitone": "关于模态递减",
+      "monotone": "关于参数递增",
+      "robin_iff": "端点包络精确性",
+      "robin_optimum": "最优 Robin 参数"
+    }
+  },
+  "Vector": {
+    "title": "跨模态耦合误差",
+    "desc": "不要求可对角化。对每个测试方向构造径向扰动，得到全体允许误差的精确判据。",
+    "formula": "‖Tv‖ + gL‖v‖ ≤ r‖v‖",
+    "refs": [
+      "mathlimit",
+      "no"
+    ],
+    "focus": "sharp",
+    "names": {
+      "Lip": "向量 Lipschitz 约束",
+      "perturbed": "受扰动线性迭代",
+      "radial": "径向映射",
+      "radial_lip": "径向映射的 Lipschitz 界",
+      "extremizer": "达到最坏界的误差",
+      "sharp": "向量统一收缩界的充要条件",
+      "anchored": "向量真解误差趋零"
+    }
+  }
+}

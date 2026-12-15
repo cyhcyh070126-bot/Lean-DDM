@@ -1,0 +1,162 @@
+[
+  {
+    "id": "schwarz",
+    "year": 1870,
+    "title": "H. A. Schwarz · Ueber einen Grenzübergang durch alternirendes Verfahren",
+    "url": "https://books.google.com/books/about/Ueber_einen_Grenz%C3%BCbergang_durch_alterni.html?id=tMcxYAAACAAJ",
+    "level": "书目",
+    "location": "单行本记录，交替法的起源年份另见历史综述"
+  },
+  {
+    "id": "history",
+    "year": 2008,
+    "title": "M. J. Gander · Schwarz Methods over the Course of Time",
+    "url": "https://unige.ch/~gander/Preprints/SchwarzHistorical.pdf",
+    "level": "原文节选",
+    "location": "ETNA 31, 228–255，导言及一维误差传播"
+  },
+  {
+    "id": "cea",
+    "year": 1964,
+    "title": "J. Céa · Approximation variationnelle des problèmes aux limites",
+    "url": "https://archive.numdam.org/articles/10.5802/aif.181/",
+    "level": "书目",
+    "location": "Annales de l’Institut Fourier 14(2)，现代 Céa 界的历史背景"
+  },
+  {
+    "id": "tw",
+    "year": 2005,
+    "title": "Toselli & Widlund · Domain Decomposition Methods — Algorithms and Theory",
+    "url": "https://doi.org/10.1007/b137868",
+    "level": "专著索引",
+    "location": "抽象 Schwarz、重叠方法与子结构法，未逐定理对照"
+  },
+  {
+    "id": "sub",
+    "year": 1986,
+    "title": "Bjørstad & Widlund · Elliptic problems on substructures",
+    "url": "https://doi.org/10.1137/0723075",
+    "level": "书目",
+    "location": "子结构、界面迭代"
+  },
+  {
+    "id": "xu",
+    "year": 1992,
+    "title": "J. Xu · Iterative Methods by Space Decomposition and Subspace Correction",
+    "url": "https://doi.org/10.1137/1034116",
+    "level": "书目",
+    "location": "并行与逐次子空间校正，未按原定理编号移植"
+  },
+  {
+    "id": "xz",
+    "year": 2002,
+    "title": "Xu & Zikatanov · Alternating projections and subspace corrections",
+    "url": "https://doi.org/10.1090/S0894-0347-02-00398-3",
+    "level": "书目",
+    "location": "交替投影，完整 XZ 恒等式待证"
+  },
+  {
+    "id": "opt",
+    "year": 2006,
+    "title": "M. J. Gander · Optimized Schwarz Methods",
+    "url": "https://doi.org/10.1137/S0036142903425409",
+    "level": "书目",
+    "location": "Robin 传输及最优化问题的背景"
+  },
+  {
+    "id": "aitken",
+    "year": 2008,
+    "title": "Küttler & Wall · Fixed-point fluid–structure interaction solvers with dynamic relaxation",
+    "url": "https://doi.org/10.1007/s00466-008-0255-5",
+    "level": "书目",
+    "location": "动态松弛，与一维 Δ² 公式区分"
+  },
+  {
+    "id": "iqn",
+    "year": 2010,
+    "title": "Degroote et al. · Performance of partitioned procedures in fluid-structure interaction",
+    "url": "https://backoffice.biblio.ugent.be/download/940207/940246#page=8",
+    "level": "原文节选",
+    "location": "§4 IQN-ILS，残差差与输出差的列约定"
+  },
+  {
+    "id": "ov",
+    "year": 2025,
+    "title": "Wang et al. · Accelerating Multiscale Modeling with Hybrid Solvers",
+    "url": "https://arxiv.org/html/2504.11383v1",
+    "level": "原文节选",
+    "location": "Algorithm 1，重叠区域位移交换"
+  },
+  {
+    "id": "no",
+    "year": 2026,
+    "title": "A Non-Overlapping Schwarz Hybrid Finite Element–Neural Operator Framework for Solid Mechanics on Irregular Domains",
+    "url": "https://arxiv.org/html/2606.08796#S2.SS3",
+    "level": "原文节选",
+    "location": "§2.3，Algorithm 1，式 (26) 与 (27)，预印本年份"
+  },
+  {
+    "id": "mathschur",
+    "year": null,
+    "title": "Mathlib · SchurComplement",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/LinearAlgebra/Matrix/SchurComplement.lean",
+    "level": "源码核对",
+    "location": "Matrix.schur_complement_eq₁₁"
+  },
+  {
+    "id": "mathproj",
+    "year": null,
+    "title": "Mathlib · Orthogonal projection",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean",
+    "level": "源码核对",
+    "location": "Submodule.starProjection 与范数分解"
+  },
+  {
+    "id": "mathlax",
+    "year": null,
+    "title": "Mathlib · Lax–Milgram",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/InnerProductSpace/LaxMilgram.lean",
+    "level": "源码核对",
+    "location": "IsCoercive.continuousLinearEquivOfBilin"
+  },
+  {
+    "id": "mathlimit",
+    "year": null,
+    "title": "Mathlib · Specific limits",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/SpecificLimits/Basic.lean",
+    "level": "源码核对",
+    "location": "几何序列的极限与夹逼"
+  },
+  {
+    "id": "feti",
+    "year": 1991,
+    "title": "Farhat & Roux · Finite element tearing and interconnecting",
+    "url": "https://doi.org/10.1002/nme.1620320604",
+    "level": "书目",
+    "location": "FETI，待形式化"
+  },
+  {
+    "id": "bddc",
+    "year": 2003,
+    "title": "C. R. Dohrmann · A preconditioner based on constrained energy minimization",
+    "url": "https://doi.org/10.1137/S1064827502412887",
+    "level": "书目",
+    "location": "BDDC，待形式化"
+  },
+  {
+    "id": "raspen",
+    "year": 2016,
+    "title": "RASPEN · Nonlinear Schwarz preconditioning",
+    "url": "https://arxiv.org/abs/1605.04419",
+    "level": "摘要",
+    "location": "非线性预条件，待形式化"
+  },
+  {
+    "id": "sraspen",
+    "year": 2021,
+    "title": "SRASPEN · Substructured nonlinear preconditioning",
+    "url": "https://arxiv.org/abs/2103.16999",
+    "level": "摘要",
+    "location": "界面非线性预条件，待形式化"
+  }
+]
