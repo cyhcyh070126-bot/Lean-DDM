@@ -1,0 +1,29 @@
+# Checking a failed decomposition in a published argument
+
+[Slow convergence](Slow.md) · [Bauschke, Deutsch and Hundal, §4](https://arxiv.org/pdf/0710.2387#page=12)
+
+The [author-hosted PostScript](https://people.orie.cornell.edu/aslewis/publications/97-method.ps) has 38 pages. We checked the Step 3 display on p. 32 directly. The [publication record](https://bauschke.ca/conference-proceedings) gives 1997, while the PostScript header gives 1996. The authors of the later correction report two issues in a proof of Theorem 5.7.16 by Bauschke, Borwein and Lewis (1997). They establish the rate dichotomy by another route. We examine the second issue, especially equations (4.7) and (4.13) of the correction. The distinction matters. A false intermediate equality invalidates that argument without settling the theorem itself.
+
+## Subspaces
+
+Let $(u_j)$ be the standard basis of real square-summable sequences, with index zero unused. For $n\ge1$ put
+
+```math
+p_n=nu_{2n}+u_{2n-1},\qquad q_n=nu_{2n}+u_{2n+1}.
+```
+
+Write $A,B$ for the closed spans of the respective families, and $E,F$ for the closed spans of the even-indexed families $p_{2n},q_{2n}$. The generators differ from the normalized ones by nonzero factors. In Lean the arguments to the four generating functions start at zero. The first left generator is $p_1$.
+
+A vector in $A\cap B$ has zeroth and first coordinates zero. At each $n$ its coordinate $2n$ equals both $n$ times coordinate $2n-1$ and $n$ times coordinate $2n+1$. This propagates the zero to all coordinates. Each linear relation holds on the indicated closed span because a vanishing inner product with every generator extends by continuity.
+
+The sum $A+B$ is not closed. Indeed $p_n-q_n$ has norm at most two. If the sum were closed, the bounded lifting theorem would supply a uniformly bounded left component in such a splitting. Trivial intersection forces this component to equal $p_n$, whose norm is at least $n$ by testing against $u_{2n}$. This checks the relevant nonclosed regime.
+
+## Decisive witness
+
+Take $x=p_3=3u_6+u_5$. It belongs to $A$ and is orthogonal to every $p_{2n}$. Yet $\langle q_2,x\rangle=1$ and $q_2\in F$. If $x=e+v$ with $e\in E$ and $v\in A\cap E^\perp\cap F^\perp$, then $e=x-v$ belongs to $E\cap E^\perp$ and must vanish. This would force $x\in F^\perp$. Hence the equality
+
+```math
+A=E+(A\cap E^\perp\cap F^\perp)
+```
+
+fails. This is the obstruction reported in the correction. We do not require its auxiliary description of the whole orthogonal complement. The independent slow-orbit proof uses the operator norm and a sequence of perturbations.
