@@ -1,0 +1,42 @@
+lake env leanchecker -v DDM.Acceleration
+replaying DDM.Acceleration
+exit 0
+lake env leanchecker -v DDM.Bar
+replaying DDM.Bar
+exit 0
+lake env leanchecker -v DDM.Coupling
+replaying DDM.Coupling
+exit 0
+lake env leanchecker -v DDM.Error
+replaying DDM.Error
+exit 0
+lake env leanchecker -v DDM.Guard
+replaying DDM.Guard
+exit 0
+lake env leanchecker -v DDM.Interface
+replaying DDM.Interface
+exit 0
+lake env leanchecker -v DDM.Modes
+replaying DDM.Modes
+exit 0
+lake env leanchecker -v DDM.Multisecant
+replaying DDM.Multisecant
+exit 0
+lake env leanchecker -v DDM.Pair
+replaying DDM.Pair
+exit 0
+lake env leanchecker -v DDM.Projection
+replaying DDM.Projection
+exit 0
+lake env leanchecker -v DDM.Robust
+replaying DDM.Robust
+exit 0
+lake env leanchecker -v DDM.Schur
+replaying DDM.Schur
+exit 0
+lake env leanchecker -v DDM.Stable
+replaying DDM.Stable
+exit 0
+lake env leanchecker -v DDM.Vector
+replaying DDM.Vector
+exit 0

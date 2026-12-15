@@ -1,0 +1,27 @@
+ℹ [3905/4273] Replayed DDM.Interface
+info: DDM/Interface.lean:69:2: Try this:
+  [apply] abel_nf
+✔ [5062/5064] Built DDM (6.0s)
+Build completed successfully (5064 jobs).
+Audited 301 declarations in DDM modules.
+'FEMNO.convergence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FEMNO.Interface.guarded_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FEMNO.Pair.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Schur.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Schur.condensation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Interface.schur_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Projection.cea' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Projection.converge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Robust.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Coupling.symmetric_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Coupling.dn_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Acceleration.bias_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Projection.additive_converge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Projection.sweep_converge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Multisecant.balance_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Multisecant.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Modes.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Modes.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Modes.robin_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Vector.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Vector.anchored' depends on axioms: [propext, Classical.choice, Quot.sound]

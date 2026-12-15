@@ -61,3 +61,12 @@ run_cmd do
 #print axioms DDM.Coupling.symmetric_threshold
 #print axioms DDM.Coupling.dn_limit
 #print axioms DDM.Acceleration.bias_survives
+#print axioms DDM.Projection.additive_converge
+#print axioms DDM.Projection.sweep_converge
+#print axioms DDM.Multisecant.balance_iff
+#print axioms DDM.Multisecant.certificate
+#print axioms DDM.Modes.admissible
+#print axioms DDM.Modes.optimum
+#print axioms DDM.Modes.robin_optimum
+#print axioms DDM.Vector.sharp
+#print axioms DDM.Vector.anchored

@@ -1,0 +1,40 @@
+"""Render the MIT layout using DDM imports and named kernel declarations."""
+import sys
+from pathlib import Path
+import json
+from collections import defaultdict
+
+sys.path.insert(0, str(Path("ThirdParty/LAMM").resolve()))
+from source import extract
+from vertical import render
+
+# Coordinates are authored. Edges and leaves are computed.
+rows = {
+    "DDM": ("Lean library", 555, 165),
+    "DDM.Coupling": ("FEM + operator", 624, 284),
+    "DDM.Interface": ("Dirichlet-Neumann", 396, 389),
+    "DDM.Pair": ("Two-component test", 790, 486),
+    "DDM.Stable": ("Stable splitting", 315, 595),
+    "DDM.Modes": ("Robin & modal bounds", 685, 646),
+    "DDM.Multisecant": ("Multisecant IQN", 504, 740),
+    "DDM.Acceleration": ("Aitken & secant", 812, 830),
+    "DDM.Schur": ("Schur complement", 261, 922),
+    "DDM.Vector": ("Vector perturbations", 704, 995),
+    "DDM.Projection": ("Galerkin & projection", 405, 1065),
+    "DDM.Guard": ("Residual safeguard", 910, 1120),
+    "DDM.Robust": ("Sharp slope bound", 622, 1185),
+    "DDM.Bar": ("Two subdomains", 346, 1292),
+    "DDM.Error": ("Inexact iterations", 550, 1415),
+}
+D, _, _ = extract(Path.cwd())
+K = json.loads(Path("Verification/kernel.json").read_text(encoding="utf-8"))
+decl = defaultdict(list)
+for entry in K:
+    if entry["line"]:
+        decl[entry["module"]].append(entry["id"])
+assert set(decl) | {"DDM"} == set(rows)
+report = render(D, decl, "DDM", "DDM.Error", "dendrite-strong", "prism",
+                Path("Website/atlas.svg"), custom={k:v[0] for k,v in rows.items()},
+                positions={k:v[1:] for k,v in rows.items()})
+assert report["label_count"] == len(rows)
+print(report["canvas"], report["label_count"], report["assertions"])

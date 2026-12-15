@@ -1,0 +1,9 @@
+Visualization components adapted from Markus J. Buehler, LAMM, MIT.
+https://github.com/lamm-mit/multiscale-fracture-lean/tree/6f32aaf17294dfb8ec21b880b705d37b4b0c9917/viz
+Apache License, Version 2.0. See LICENSE in this directory.
+The upstream root has no separate NOTICE. This attribution is for the visualization tools.
+source.py provides parsing and closure utilities. vertical.py and label_safe.py
+are adapted for the Lean-DDM title, Windows font selection, UTF-8 and small graph layout.
+See also https://github.com/dazhizhao/Lean-PF/tree/main/visualization
+for the distinction between a module tree and a declaration dependency graph.
+No example scientific data or proof results are bundled from either repository.
