@@ -4,7 +4,7 @@ How do we know that local solves recover the global finite element field? On one
 
 **Lean-DDM** develops the mathematics of Schwarz iteration, transmission conditions and subspace correction in Lean 4 and Mathlib. The proofs specify the assumptions behind convergence and stopping tests. The numerical experiments check what happens on a given mesh when those assumptions or the measured quantities change.
 
-[Full-field comparison](#three-reconstructions-against-one-global-solve) · [Refinement and modes](#when-the-sweep-counts-change) · [Stopping theorem](#a-stopping-rule-that-accounts-for-overlap) · [Matched FE–NO test](#a-learned-reaction-on-the-same-poisson-problem) · [Inexact fields](#what-the-interface-test-can-miss) · [Accept or fall back](#accepting-a-learned-field-or-taking-an-fe-step) · [Sharp rate](#the-exact-rate-with-a-common-subspace) · [FETI](#floating-subdomains-and-the-feti-projection) · [BDDC](#bddc-and-feti-dp-at-eigenvalue-one) · [Additional proofs](#replaying-the-additional-proofs) · [Disk and square](#schwarz-on-a-disk-and-a-square) · [Interface losses](#which-interface-losses-detect-a-wrong-field) · [Switching test](#when-stable-robin-steps-become-unstable) · [Transmission proofs](#replaying-the-transmission-proofs) · [Proof atlas](#from-classical-sources-to-lean-declarations) · [Verification](Verification/README.md)
+[Full-field comparison](#three-reconstructions-against-one-global-solve) · [Refinement and modes](#when-the-sweep-counts-change) · [Stopping theorem](#a-stopping-rule-that-accounts-for-overlap) · [Matched FE–NO test](#a-learned-reaction-on-the-same-poisson-problem) · [Inexact fields](#what-the-interface-test-can-miss) · [Accept or fall back](#accepting-a-learned-field-or-taking-an-fe-step) · [Sharp rate](#the-exact-rate-with-a-common-subspace) · [FETI](#floating-subdomains-and-the-feti-projection) · [BDDC](#bddc-and-feti-dp-at-eigenvalue-one) · [Additional proofs](#replaying-the-additional-proofs) · [Disk and square](#schwarz-on-a-disk-and-a-square) · [Interface losses](#which-interface-losses-detect-a-wrong-field) · [Switching test](#when-stable-robin-steps-become-unstable) · [Transmission proofs](#replaying-the-transmission-proofs) · [Coarse correction](#what-one-coarse-function-changes) · [Inexact XZ](#when-approximate-local-solves-still-contract) · [Mesh and XZ proofs](#replaying-the-mesh-and-inexact-proofs) · [Proof atlas](#from-classical-sources-to-lean-declarations) · [Verification](Verification/README.md)
 
 **Why check the whole exchange?** [Two exact subdomain solves](#two-stable-choices-that-diverge-in-alternation) can satisfy their transmitted conditions at every step and still diverge. The [disk and square](#schwarz-on-a-disk-and-a-square) give a complementary example where geometry alone yields a uniform contraction. Both results include the derivations and [replayable Lean proofs](#replaying-the-transmission-proofs).
 
@@ -2370,7 +2370,7 @@ The last three rows attain the respective worst two-step factors $356/95$, $29/2
 <details>
 <summary>Reproduce the rational checks and the three-panel figure</summary>
 
-With [the figure dependencies](Figures/requirements.txt) installed, save this block as `robin.py` and run `python robin.py` in an output directory. The first part uses exact fractions to check each Robin equation. Matplotlib writes a vector PDF, a 600 dpi PNG and a preview. Panel (a) compares the left solutions after two parallel steps. The right solution is zero at even steps for this initial state. Panel (b) uses a logarithmic scale for the absolute trace errors. Panel (c) varies the margin, with shading for the stable region. The diamond and triangle match the two alternating schedules. Marker shape and line pattern supplement the common color legend.
+With [the figure dependencies](Figures/requirements.txt) installed, save this block as `robin.py` and run `python robin.py` in an output directory. The first part uses exact fractions to check each Robin equation. Matplotlib writes a vector PDF, a 600 dpi PNG and a preview. Each panel pairs a 16 pt bold lowercase label with a separate 16 pt regular title. Use Times New Roman for the reference rendering. The script falls back to STIXGeneral if needed. Panel (a) compares the left solutions after two parallel steps. The right solution is zero at even steps for this initial state. Panel (b) uses a logarithmic scale for the absolute trace errors. Panel (c) varies the margin, with shading for the stable region. The diamond and triangle match the two alternating schedules. Marker shape and line pattern supplement the common color legend.
 
 ```python
 from fractions import Fraction as F
@@ -2408,13 +2408,17 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.ticker import FixedLocator, LogFormatterMathtext
 
-plt.rcParams.update({"font.family":"DejaVu Sans", "font.size":10, "pdf.fonttype":42,
+font = ("Times New Roman" if "Times New Roman" in matplotlib.font_manager.get_font_names()
+        else "STIXGeneral")
+plt.rcParams.update({"font.family":font, "mathtext.fontset":"stix", "font.size":14,
+    "axes.titlesize":16, "axes.labelsize":15, "xtick.labelsize":13, "ytick.labelsize":13,
+    "legend.fontsize":13, "text.color":"#182531", "pdf.fonttype":42,
     "axes.spines.right":False, "axes.spines.top":False, "axes.edgecolor":"#46505a",
     "axes.labelcolor":"#182331", "axes.titlepad":13, "xtick.color":"#36424b",
     "ytick.color":"#36424b", "axes.labelpad":6, "axes.linewidth":0.8,
     "lines.solid_capstyle":"round", "legend.handlelength":2.9})
-fig, axes = plt.subplots(1, 3, figsize=(12.2,4.25))
-fig.subplots_adjust(left=.063, right=.978, bottom=.295, top=.857, wspace=.445)
+fig, axes = plt.subplots(1, 3, figsize=(15.35,4.75))
+fig.subplots_adjust(left=.063, right=.975, bottom=.305, top=.85, wspace=.414)
 colors = ["#156399","#715390","#b64518","#007e6d"]
 params = [("1/10","1/10"),("9/10","9/10"),("9/10","1/10"),("7/10","3/10")]
 styles = [("-", "o"),("--", "s"),("-", "D"),("-.", "^")]
@@ -2443,22 +2447,30 @@ for i,e in enumerate([F(1,10),F(3,10)],2):
     p.plot(float(e),float(endpoints(e)),marker=styles[i][1],mfc="white",
            color=colors[i],markersize=6.5,mew=1.8)
 p.plot(cut,1,"o",ms=4,color="#263747")
-p.annotate(r"$e_* \approx 0.2631$",xy=(cut,1),xytext=(.278,2.12),fontsize=10,
+p.annotate(r"$e_* \approx 0.2631$",xy=(cut,1),xytext=(.278,2.16),fontsize=13,
            arrowprops=dict(arrowstyle="-",lw=.85,color="#485660"))
-p.text(.379,4.56,"All schedules\nconverge",color="#006854",ha="center",va="center",fontsize=10)
+p.text(.379,4.56,"All schedules\nconverge",color="#006854",ha="center",va="center",fontsize=13)
 p.set(xlim=(.05,.5),ylim=(-.08,6.17),xticks=[.1,.2,.3,.4,.5],
       xlabel=r"Margin $e$ in $[e, 1-e]$",ylabel=r"Two-step bound $P Q$")
 for i,(ax,title) in enumerate(zip(axes,["After two steps","Convergence or growth","Stability under switching"])):
-    ax.set_title("("+chr(97+i)+")   "+title,loc="left",fontweight="semibold",
-                 color="#182331",fontsize=11.5)
+    ax.annotate(f"({chr(97+i)})", (0,1), (-8,13), xycoords="axes fraction",
+                textcoords="offset points", ha="left", va="baseline", fontsize=16, weight="bold")
+    ax.annotate(title, (.55,1), (0,13), xycoords="axes fraction",
+                textcoords="offset points", ha="center", va="baseline", fontsize=16, weight="normal")
     ax.set_axisbelow(True)
     ax.grid(axis="y",lw=.6,color="#d9e0e5")
-    ax.tick_params(length=3.3,labelsize=9.5)
+    ax.tick_params(length=3.3,labelsize=13)
 fig.legend(*axes[1].get_legend_handles_labels(),loc="lower center",ncol=4,
            frameon=False,bbox_to_anchor=(.5,.021),columnspacing=2.75)
+fig.canvas.draw()
+for ax in axes:
+    tag, title = [o for o in ax.texts if isinstance(o, matplotlib.text.Annotation)
+                  and o.xy[1] == 1 and o.xy[0] in (0,.55)]
+    assert tag.get_window_extent().x1 + 8 < title.get_window_extent().x0
+    assert tag.get_size() == title.get_size() == 16
 fig.savefig("robin.pdf",metadata={"CreationDate":None,"ModDate":None})
 fig.savefig("robin.png",dpi=600)
-fig.savefig("preview.png",dpi=120)
+fig.savefig("preview.png",dpi=92)
 plt.close(fig)
 ```
 
@@ -5181,6 +5193,1768 @@ assert digest == "97a4b3f3bcb19010f5b5ba2a9bae419d554990ebe7c8e7358b4952ebd1d1a5
 
 </details>
 
+## What one coarse function changes
+
+On a uniform interval mesh, a single trapezoidal basis function removes the mode responsible for slow additive Schwarz convergence. With two cells of overlap and 32 cells on either side, the best fixed relaxation cuts the worst error by only **5.7%** per step. Adding the trapezoid cuts it by **66.7%**. Both percentages refer to the energy norm.
+
+### From element differences to a local solve
+
+Clamp both endpoints of a chain of $2p+k$ linear elements of length $h>0$. Take $p,k\ge 1$ and partition the elements into consecutive sets $A,O,B$ of sizes $p,k,p$. The two patches are $A\cup O$ and $O\cup B$. Their common length is $H=(p+k)h$ per patch and their full overlap width is $\delta=kh$.
+
+For a nodal error $u$ set $x_i=u_{i+1}-u_i$. Telescoping gives $\sum_i x_i=0$ and $u_j=\sum_{i<j}x_i$. Write $E_F(x)=\sum_{i\in F}x_i^2$, with $E$ denoting all elements. The stiffness form is $\langle x,y\rangle/h$, so $E(x)/h$ is the squared energy norm. We use unscaled inner products throughout. In Lean, `Chain.H` counts elements and `physical_ratio` restores the physical lengths.
+
+Local functions on a patch $F$ correspond to increments supported on $F$ with sum zero. Subtracting the patch mean gives
+
+$$
+(P_F x)_i = \begin{cases}
+x_i - |F|^{-1}\sum_{j\in F}x_j & i\in F,\\
+0 & i\notin F.
+\end{cases}
+$$
+
+The residual is constant on $F$, hence orthogonal to each local test function. This proves the variational equation and the Pythagorean best approximation identity (`local_lift`, `variational`, `minimum`).
+
+### Finding the slow mode
+
+Set $S=P_{A\cup O}+P_{O\cup B}$, $L=\sum_A x_i$ and $R=\sum_B x_i$. Subtracting the two mean energies gives the first identity. The second adds the energy projection onto $w=\mathbf 1_A-\mathbf 1_B$.
+
+$$
+\begin{aligned}
+\langle x,Sx\rangle &= E(x)+E_O(x)-\frac{L^2+R^2}{p+k},\\
+S_2x &= Sx+\frac{L-R}{2p}\,w,\\
+\langle x,S_2x\rangle &= \langle x,Sx\rangle+\frac{(L-R)^2}{2p}.
+\end{aligned}
+$$
+
+Cauchy–Schwarz gives $L^2+R^2\le p(E_A+E_B)$. For the second lower bound use $(L+R)^2\le kE_O$. Indeed the excess over $E$ is $E_O-(L+R)^2/[2(p+k)]+k(L-R)^2/[2p(p+k)]$. The projection onto $w$ has energy at most $E_A+E_B$. Putting these together gives
+
+$$
+\frac{\delta}{H}E(x)\le \langle x,Sx\rangle\le 2E(x),
+\qquad E(x)\le \langle x,S_2x\rangle\le 2E(x).
+$$
+
+The primitive of $w$ rises on the left, stays flat in the overlap and descends on the right. It satisfies $Sw=(\delta/H)w$. Two opposite increments in $A$ give eigenvalue 1 for $S_2$ when $p\ge 2$. Two opposite increments in $O$ give eigenvalue 2 for both methods when $k\ge 2$.
+
+There is also a constructive stable splitting. Remove the projection $x_0$ onto $w$ first. The remaining two exterior sums coincide. Assign each exterior to its patch and half of each remaining overlap increment to each patch. Both patch sums vanish and $x=x_0+x_L+x_R$ with $E(x_0)+E(x_L)+E(x_R)\le E(x)$ (`stable`).
+
+### Comparing simultaneous and sequential corrections
+
+For $T=S,S_2$ use the corresponding lower endpoint $a=\delta/H,1$. Polarization turns the quadratic bounds into an energy estimate. Testing both endpoints proves optimality whenever the modes above exist.
+
+$$
+x^{n+1}=(I-\omega T)x^n,\qquad
+\omega_*=\frac{2}{2+a},\qquad
+E(x^n)\le \left(\frac{2-a}{2+a}\right)^{2n}E(x^0).
+$$
+
+The bound holds at $\omega_*$ for all positive $p,k$. The minimizer is unique for $S$ if $k\ge2$, and for $S_2$ if also $p\ge 2$. At $\omega_*=2/3$ the two-level bound gives $|u^n_j|^2\le j\,9^{-n}E(x^0)$ (`nodal_two`).
+
+For a sequential sweep $M=(I-P_{O\cup B})(I-P_{A\cup O})$, write $r=p/(p+k)$. After one sweep the increments equal $-R/(p+k)$ on $A$ and $rR/(p+k)$ elsewhere on the chain. The right sum becomes $r^2 R$. Applying Cauchy–Schwarz to each part of the initial chain gives a sharp first-step norm bound $r$. Each further sweep contributes $r^2$.
+
+$$
+\boxed{\|M^n\|_E = r^{2n-1}\quad (n\ge 1)},\qquad r=1-\delta/H .
+$$
+
+The same initial increments attain equality for every $n$ (`worst_orbit`). Take 1 on $B$ and $-r$ on its complement. The first-step norm and the asymptotic rate differ.
+
+### Independent stiffness matrix check
+
+The table holds $p=32$ fixed. It reports induced energy norms, with optimal fixed weights for the additive methods. The calculation builds local Dirichlet matrices in nodal coordinates, independently of the mean formula.
+
+| Overlap cells $k$ | One level | Two levels | One sequential sweep | Six sequential sweeps |
+|---:|---:|---:|---:|---:|
+| 2 | 0.942857 | 0.333333 | 0.941176 | 0.513312 |
+| 4 | 0.894737 | 0.333333 | 0.888889 | 0.273730 |
+| 8 | 0.818182 | 0.333333 | 0.800000 | 0.085899 |
+| 16 | 0.714286 | 0.333333 | 0.666667 | 0.011561 |
+
+<details>
+<summary>Check nine meshes with NumPy and SciPy</summary>
+
+The common stiffness scale cancels. For the Cholesky factor `R` with `K = R.T @ R`, the largest singular value of `R @ M @ inv(R)` gives the induced energy norm. All 90 scalar comparisons use an absolute tolerance of 2e−11.
+
+```python
+import numpy as np
+from scipy.linalg import eigvalsh, cholesky, solve, svdvals
+
+def check(p, k):
+    n = 2*p + k
+    D = np.diff(np.eye(n+1)[:, 1:-1], axis=0)
+    K = D.T @ D
+    R = cholesky(K)
+    I = np.eye(n-1)
+
+    def projection(Z):
+        return Z @ solve(Z.T @ K @ Z, Z.T @ K, assume_a="pos")
+
+    L = projection(I[:, :p+k-1])
+    B = projection(I[:, p:])
+    w = np.cumsum(np.r_[np.ones(p), np.zeros(k), -np.ones(p)])[:-1,None]
+    S = L+B
+    U = S+projection(w)
+    T = (I-B) @ (I-L)
+    r = p/(p+k)
+    low = k/(p+k)
+    def norm(M):
+        return svdvals(R @ M @ solve(R, I))[0]
+
+    one = eigvalsh(K @ S, K)[[0,-1]]
+    two = eigvalsh(K @ U, K)[[0,-1]]
+    rates = [norm(np.linalg.matrix_power(T, j)) for j in (1, 2, 3, 6)]
+    actual = [*one, *two, norm(I-2/(2+low)*S), norm(I-2/3*U), *rates]
+    theory = [low, 2, 1, 2, (2-low)/(2+low), 1/3, r, r**3, r**5, r**11]
+    np.testing.assert_allclose(actual, theory, atol=2e-11, rtol=0)
+    print(p, k, *(f"{x:.7f}" for x in actual))
+
+for k in (2, 4, 8, 16):
+    check(32, k)
+for p in (2, 4, 8, 16, 64):
+    check(p, 2)
+```
+
+</details>
+
+For context see [Dryja and Widlund (1994) on small overlap](https://doi.org/10.1137/0915040) and [Dolean, Jolivet and Nataf, Chapter 5](https://doi.org/10.1137/1.9781611974065.ch5). The exact constants here are derived for this symmetric two-patch chain. They do not establish a many-subdomain or higher-dimensional bound.
+
+## When approximate local solves still contract
+
+The size of an inexact local correction matters even if every subspace is visited. We follow the variational approach of [Xu and Zikatanov (2002), Lemma 4.1 and Theorem 4.2](https://doi.org/10.1090/S0894-0347-02-00398-3). See also [Zhang, §4.3.2, Theorem 4.17 and Corollary 4.21](https://lsec.cc.ac.cn/~zhangcs/pub/course2023/mgnote.pdf#page=128). The Lean statement below specifies the local hypotheses explicitly and uses an ordered list, so repeated visits are allowed.
+
+### Local dissipation
+
+Let $V$ be a nonzero real Hilbert space and $W_i$ closed subspaces with orthogonal projections $P_i$. In a finite sweep visit $1,\ldots,m$ in order. Write $J_i$ for the bounded linear **error update**, $K_i=J_i^*$ and $T=J_m\cdots J_1$. Require, for all $x$, that $J_ix-x\in W_i$ and
+
+$$
+\|J_i x-(I-P_i)x\|^2\le\theta_i\|P_i x\|^2,\qquad 0\le\theta_i<1.
+$$
+
+Set $D_i=I-K_iJ_i$. Orthogonality gives
+
+$$
+\langle D_i x,x\rangle
+=\|P_i x\|^2-\|J_i x-(I-P_i)x\|^2
+\ge (1-\theta_i)\|P_i x\|^2.
+$$
+
+The restriction of $D_i$ to $W_i$ is invertible (`inverse_local`). Its kernel on $V$ is $W_i^\perp$. In particular $J_i=I-\omega_i P_i$ works for $0<\omega_i<2$, and $D_i$ acts on $W_i$ by the factor $\omega_i(2-\omega_i)$ (`damped`, `local_weight`).
+
+### The cost of a decomposition
+
+For $u=\sum_i v_i$ with $v_i\in W_i$ let $w_i=\sum_{j>i}v_j$. Choose the unique $z_i\in W_i$ satisfying
+
+$$
+D_i z_i=v_i+(I-K_i)w_i,\qquad d=\sum_i\langle D_i z_i,z_i\rangle.
+$$
+
+The right side is local because $J_i$ fixes $W_i^\perp$. The recursion `Cost` stores $v_i+w_i=D_i z_i+K_iw_i$ and the remaining cost. A finite cost exists exactly on the algebraic sum of the visited spaces.
+
+Completing a square at each visit yields $2\langle x,u\rangle\le\|x\|^2-\|Tx\|^2+d$. For $u=(I-T^*T)x$, the projected intermediate errors attain equality (`bound`, `realize`). When every $u$ has a decomposition, apply uniform boundedness to the functionals $u\mapsto\langle x,u\rangle$ indexed by $\|x\|^2-\|Tx\|^2\le 1$. This gives a positive lower bound for the sweep loss on unit vectors (`coercive`). Solving the resulting coercive equation yields an attained minimum cost for each $u$.
+
+$$
+\boxed{\|T\|^2<1\quad\Longleftrightarrow\quad W_1+\cdots+W_m=V}
+$$
+
+Under this coverage condition let $C$ be the supremum over unit $u$ of the minimum cost. For $c\ge1$, the existence of decompositions costing at most $c\|u\|^2$ for all $u$ is equivalent to $\|T\|^2\le 1-1/c$. Taking the least such constant gives
+
+$$
+C=\sup_{\|u\|=1}\min_{\sum_i v_i=u,\ v_i\in W_i}d,\qquad
+\boxed{\|T\|^2=1-\frac1C}.
+$$
+
+This is a strict **operator norm** criterion. Density of the sum alone does not give the required algebraic coverage. The argument assumes linear local error maps with adjoints and a relative error bound. It does not certify a nonlinear surrogate from test-set accuracy.
+
+### Recovering exact Schwarz
+
+When $J_i=I-P_i$, the sweep is exactly [the sequential correction](DDM/Many.lean). Now $z_i=v_i+P_iw_i$ and orthogonality gives $\|z_i\|^2=\|v_i+w_i\|^2-\|w_i\|^2+\|P_i w_i\|^2$. Summing cancels the intermediate tail energies.
+
+$$
+d=\|u\|^2+\sum_i\|P_i w_i\|^2,\qquad C=1+c_0.
+$$
+
+`exact_cost` proves both directions at the level of individual decompositions. `exact_budget` identifies the admissible constants with the shifted constants of [the exact XZ proof](DDM/XZ.lean).
+
+## Replaying the mesh and inexact proofs
+
+The independent supplement `ClassicalDD.lean` imports `DDM.Many`, `DDM.Robin` and `DDM.XZ`. With Lean 4.36.0 and [Mathlib fc4f59e](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842), compilation with warnings as errors, `leanchecker` and the declaration audit passed. The 204 individual axiom reports use only `propext`, `Classical.choice` and `Quot.sound`.
+
+| Namespace under `DDM` | Theorems | Definitions | Main checks |
+|---|---:|---:|---|
+| `Chain` | 116 | 34 | `optimal_one`, `optimal_two`, `worst_orbit`, `nodal_two`, `stable` |
+| `InexactXZ` | 43 | 11 | `strict_iff`, `identity`, `exact_product`, `exact_budget` |
+
+Each arrow below follows a direct reference in the proof body. The replay exports **284 declarations** including helpers and **1,295 directed links** from their types or bodies to this supplement and project modules. The JSON retains external library references separately. These counts are independent of the core inventory and its CI.
+
+```mermaid
+flowchart LR
+  subgraph Mesh["Uniform mesh"]
+    optimal_two --> two_bounds --> two_bound --> two_quadratic
+    optimal_two --> sharp_top --> overlap_eigen
+    sweep_rate --> exact_tail --> exact_powers --> sweep_trace
+    worst_orbit --> exact_tail
+  end
+  subgraph Hilbert["Inexact corrections"]
+    identity --> sharp --> coercive --> represent --> inverse_local
+    identity --> strict_iff --> coercive
+    sharp --> minimum --> realize
+    exact_budget --> exact_cost --> charge
+  end
+```
+
+After [building the core](#replaying-the-proofs-and-rebuilding-the-figures), save the Python block as `replay_grid.py` in the repository root. Run `lake env python replay_grid.py`. It extracts the Lean block, checks its digest, compiles it in a temporary directory, replays the module and checks the proof graph. The directory printed at startup contains `classicaldd.json`, `edges5.txt` and the per-declaration audit source.
+
+<details>
+<summary>Replay and export the proof dependencies · Python</summary>
+
+```python
+from pathlib import Path
+import hashlib, json, os, re, subprocess
+import tempfile
+root = Path.cwd()
+md = (root / "README.md").read_text(encoding="utf-8")
+parts = re.findall(r"^```lean4 ClassicalDD\n(.*?)^```$", md, re.M | re.S)
+assert len(parts) == 1, "Expected the classicaldd source exactly once"
+src = parts[0].encode()
+want_source = '5dc2e2fdec8b43b86f04fece24e1dad123e451878fc186abe28a91f343f24cce'
+assert hashlib.sha256(src).hexdigest() == want_source
+assert not re.search(rb"\b(sorry|admit|axiom|unsafe|native_decide)\b", src)
+out = Path(tempfile.mkdtemp(prefix="ddm-check-"))
+print("Artifacts", out)
+paths = [str(Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p]
+os.environ["LEAN_PATH"] = os.pathsep.join([str(out)] + paths)
+os.chdir(out)
+Path("ClassicalDD.lean").write_bytes(src)
+subprocess.run(["lean", "-DautoImplicit=false", "-DwarningAsError=true",
+                "-o", "ClassicalDD.olean", "ClassicalDD.lean"], check=True)
+subprocess.run(["leanchecker", "-v", "ClassicalDD"], check=True)
+print("Lean source SHA-256", hashlib.sha256(src).hexdigest())
+audit = (root / "Scripts/Audit.lean").read_text(encoding="utf-8").split("#print axioms")[0]
+audit = audit.replace("import DDM\n", "import ClassicalDD\n")
+audit = audit.replace("mod == `DDM || mod.getRoot == `DDM", "mod == `ClassicalDD")
+audit = audit.replace("Verification/kernel.json", "classicaldd.json")
+audit = audit.replace("in DDM modules", "in the classicaldd")
+ns, names = "", []
+for line in src.decode().splitlines():
+    if line.startswith("namespace "):
+        ns = line.split()[1]
+    m = re.match(r"(theorem|def) ([\w.]+)", line)
+    if m:
+        names.append(ns + "." + m[2])
+audit += "".join("#print axioms " + name + "\n" for name in names)
+Path("InspectClassicalDD.lean").write_bytes(audit.encode())
+subprocess.run(["lean", "InspectClassicalDD.lean"], check=True)
+nodes = json.loads(Path("classicaldd.json").read_bytes())
+records = {n["id"]: n for n in nodes}
+assert set(names) <= records.keys()
+print(sum(records[n]["kind"] == "theorem" for n in names), "named theorems")
+arcs = sorted((n["id"], ref) for n in nodes
+              for ref in set(n["typeRefs"] + n["bodyRefs"])
+              if ref in records or ref.startswith(("DDM.", "FEMNO.")))
+Path("edges5.txt").write_bytes("".join(f"{s} -> {t}\n" for s, t in arcs).encode())
+print(len(names), "named declarations,", len(nodes), "total,", len(arcs), "direct edges")
+digest = hashlib.sha256(Path("edges5.txt").read_bytes()).hexdigest()
+print("Edge SHA-256", digest)
+assert (len(names), len(nodes), len(arcs)) == (204, 284, 1295)
+assert digest == "95f93d9d71516c904c1ac2aa35bde8693161bd09477a47d6b1b0c3bfa756fdef"
+```
+
+</details>
+
+<details>
+<summary>ClassicalDD.lean · 159 named theorems</summary>
+
+```lean4 ClassicalDD
+module
+public import DDM.Many
+public import DDM.Robin
+public import DDM.XZ
+
+@[expose] public section
+noncomputable section
+open Filter Topology
+namespace DDM.Chain
+variable {A O B F G : Finset ℕ} {x y : ℕ → ℝ} {p k : ℕ} {a b c : ℝ}
+
+def mass (F : Finset ℕ) (x : ℕ → ℝ) := ∑ i ∈ F, x i
+def dot (F : Finset ℕ) (x y : ℕ → ℝ) := ∑ i ∈ F, x i * y i
+def en (F : Finset ℕ) (x : ℕ → ℝ) := dot F x x
+def inc (u : ℕ → ℝ) (i : ℕ) := u (i+1) - u i
+def lift (x : ℕ → ℝ) (n : ℕ) := mass (Finset.range n) x
+
+theorem telescope (u : ℕ → ℝ) (n : ℕ) : lift (inc u) n = u n - u 0 :=
+  Finset.sum_range_sub u n
+
+theorem grounded (x : ℕ → ℝ) : lift x 0 = 0 := by simp [lift,mass]
+
+theorem invert (x : ℕ → ℝ) : inc (lift x) = x := by
+  funext i
+  simp [inc,lift,mass,Finset.sum_range_succ]
+
+theorem clamped {N : ℕ} (hx : mass (Finset.range N) x = 0) :
+    lift x 0 = 0 ∧ lift x N = 0 ∧ inc (lift x) = x := ⟨grounded x, hx, invert x⟩
+
+theorem stiffness (F : Finset ℕ) (u v : ℕ → ℝ) (h : ℝ) :
+    (∑ i ∈ F, h * ((inc u i)/h) * ((inc v i)/h)) = dot F (inc u) (inc v)/h := by
+  unfold dot
+  rw [Finset.sum_div]
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  by_cases hz : h = 0
+  · simp [hz]
+  field_simp
+
+theorem mass_add (F : Finset ℕ) (x y : ℕ → ℝ) :
+    mass F (x+y) = mass F x + mass F y := by simp [mass,Finset.sum_add_distrib]
+
+theorem mass_sub (F : Finset ℕ) (x y : ℕ → ℝ) :
+    mass F (x-y) = mass F x - mass F y := by simp [mass,Finset.sum_sub_distrib]
+
+theorem mass_smul (F : Finset ℕ) (a : ℝ) (x : ℕ → ℝ) :
+    mass F (a • x) = a * mass F x := by simp [mass,Finset.mul_sum]
+
+theorem mass_union (hd : Disjoint F G) (x : ℕ → ℝ) :
+    mass (F ∪ G) x = mass F x + mass G x := Finset.sum_union hd
+
+theorem dot_union (hd : Disjoint F G) (x y : ℕ → ℝ) :
+    dot (F ∪ G) x y = dot F x y + dot G x y := Finset.sum_union hd
+
+theorem sym (F : Finset ℕ) (x y : ℕ → ℝ) : dot F x y = dot F y x := by
+  unfold dot
+  exact Finset.sum_congr rfl fun i _ => mul_comm _ _
+
+theorem add_right (F : Finset ℕ) (x y z : ℕ → ℝ) :
+    dot F x (y+z) = dot F x y + dot F x z := by simp [dot,mul_add,Finset.sum_add_distrib]
+
+theorem sub_right (F : Finset ℕ) (x y z : ℕ → ℝ) :
+    dot F x (y-z) = dot F x y - dot F x z := by simp [dot,mul_sub,Finset.sum_sub_distrib]
+
+theorem scale (F : Finset ℕ) (x y : ℕ → ℝ) (a : ℝ) :
+    dot F x (a • y) = a * dot F x y := by
+  unfold dot
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  simp [mul_left_comm]
+
+theorem positive (F : Finset ℕ) (x : ℕ → ℝ) : 0 ≤ en F x :=
+  Finset.sum_nonneg fun _ _ => mul_self_nonneg _
+
+theorem vanish (hx : en F x = 0) : ∀ i ∈ F, x i = 0 := by
+  intro i hi
+  have he : x i*x i ≤ en F x := Finset.single_le_sum
+    (f := fun j => x j*x j) (fun _ _ => mul_self_nonneg _) hi
+  nlinarith only [he,hx]
+
+theorem cauchy (F : Finset ℕ) (x : ℕ → ℝ) : mass F x ^ 2 ≤ F.card * en F x := by
+  have h := Finset.sum_mul_sq_le_sq_mul_sq F (fun _ => (1:ℝ)) x
+  simpa [mass,en,dot,sq] using h
+
+def localSpace (F : Finset ℕ) (x : ℕ → ℝ) :=
+  (∀ i ∉ F, x i = 0) ∧ mass F x = 0
+
+def avg (F : Finset ℕ) (x : ℕ → ℝ) := mass F x / (F.card:ℝ)
+
+def proj (F : Finset ℕ) (x : ℕ → ℝ) (i : ℕ) :=
+  if i ∈ F then x i - avg F x else 0
+
+theorem inside (F : Finset ℕ) (x : ℕ → ℝ) : localSpace F (proj F x) := by
+  refine ⟨fun i hi => by simp [proj,hi],?_⟩
+  unfold mass
+  have h := Finset.sum_congr (s₁ := F) (s₂ := F) (f := proj F x)
+    (g := fun i => x i - avg F x) rfl (fun i hi => by simp [proj,hi])
+  rw [h, Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul]
+  by_cases he : F = ∅
+  · simp [he]
+  have hm : (F.card:ℝ) ≠ 0 := by exact_mod_cast Finset.card_ne_zero.mpr (Finset.nonempty_iff_ne_empty.mpr he)
+  rw [avg,mul_div_cancel₀ _ hm]
+  exact sub_self _
+
+theorem enlarge (h : F ⊆ G) (hy : localSpace F y) (x : ℕ → ℝ) :
+    dot G x y = dot F x y := by
+  symm
+  exact Finset.sum_subset h fun i _ hi => by rw [hy.1 _ hi, mul_zero]
+
+theorem conservative (h : F ⊆ G) (hy : localSpace F y) : mass G y = 0 := by
+  rw [← hy.2]
+  exact (Finset.sum_subset h fun i _ hi => hy.1 i hi).symm
+
+theorem formula (h : F ⊆ G) (x y : ℕ → ℝ) :
+    dot G x (proj F y) = dot F x y - mass F x * avg F y := by
+  rw [enlarge h (inside F y), dot,dot,mass, Finset.sum_mul, ← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl (fun i hi => ?_)
+  simp [proj,hi,mul_sub]
+
+theorem variational (h : F ⊆ G) (hy : localSpace F y) (x : ℕ → ℝ) :
+    dot G y (x-proj F x) = 0 := by
+  rw [sub_right,formula h,hy.2,zero_mul,sub_zero,sym G,enlarge h hy,sym F,sub_self]
+
+theorem minimum (h : F ⊆ G) (hy : localSpace F y) (x : ℕ → ℝ) :
+    en G (x-y) = en G (x-proj F x) + en G (proj F x-y) := by
+  have hv := variational h hy x
+  have hw := variational h (inside F x) x
+  simp only [en,sub_right,sym G (_ - _) _,sub_right] at *
+  linarith only [hv,hw,sym G x y,sym G x (proj F x),sym G y (proj F x)]
+
+end DDM.Chain
+
+namespace DDM.Chain
+variable {A O B F G : Finset ℕ} {x y : ℕ → ℝ} {p k : ℕ} {a b c : ℝ}
+
+def Grid (A O B : Finset ℕ) : Prop :=
+  Disjoint A O ∧ Disjoint A B ∧ Disjoint O B ∧
+    A.card = B.card ∧ A.Nonempty ∧ O.Nonempty
+
+def allE (A O B : Finset ℕ) := A ∪ O ∪ B
+def width (F : Finset ℕ) : ℝ := F.card
+def H (A O : Finset ℕ) := width A + width O
+def low (A O : Finset ℕ) := width O / H A O
+def ratio (A O : Finset ℕ) := width A / H A O
+
+theorem width_pos (h : F.Nonempty) : 0 < width F := by
+  unfold width
+  exact_mod_cast Finset.card_pos.mpr h
+
+theorem counts (h : Grid A O B) : 0 < width A ∧ 0 < width O ∧ width B = width A :=
+  ⟨width_pos h.2.2.2.2.1,width_pos h.2.2.2.2.2,by simp [width,h.2.2.2.1]⟩
+
+theorem Hpos (h : Grid A O B) : 0 < H A O := add_pos (counts h).1 (counts h).2.1
+
+theorem fractions (h : Grid A O B) :
+    0 < low A O ∧ 0 < ratio A O ∧ low A O + ratio A O = 1 := by
+  refine ⟨div_pos (counts h).2.1 (Hpos h),div_pos (counts h).1 (Hpos h),?_⟩
+  rw [low,ratio,←add_div,add_comm,← H,div_self (Hpos h).ne']
+
+theorem cardinal (h : Grid A O B) :
+    ((A ∪ O).card : ℝ) = H A O ∧ ((O ∪ B).card : ℝ) = H A O := by
+  simp only [Finset.card_union_of_disjoint h.1, Finset.card_union_of_disjoint h.2.2.1,
+    Nat.cast_add,H,width,h.2.2.2.1,add_comm,and_self]
+
+theorem in_left (A O B : Finset ℕ) : A ∪ O ⊆ allE A O B := Finset.subset_union_left
+
+theorem in_right (A O B : Finset ℕ) : O ∪ B ⊆ allE A O B := by
+  rw [allE,Finset.union_assoc]
+  exact Finset.subset_union_right
+
+theorem outer (h : Grid A O B) : Disjoint (A ∪ O) B :=
+  Finset.disjoint_union_left.mpr ⟨h.2.1,h.2.2.1⟩
+
+theorem decompose (h : Grid A O B) (x : ℕ → ℝ) :
+    mass (allE A O B) x = mass A x + mass O x + mass B x := by
+  rw [allE,mass_union (outer h),mass_union h.1]
+
+theorem partition (h : Grid A O B) (x : ℕ → ℝ) :
+    en (allE A O B) x = en A x + en O x + en B x := by
+  unfold en
+  rw [allE,dot_union (outer h),dot_union h.1]
+
+def sumOp (A O B : Finset ℕ) (x : ℕ → ℝ) := proj (A ∪ O) x + proj (O ∪ B) x
+
+theorem sum_balanced (A O B : Finset ℕ) (x : ℕ → ℝ) :
+    mass (allE A O B) (sumOp A O B x) = 0 := by
+  rw [sumOp,mass_add,conservative (in_left A O B) (inside _ _),
+    conservative (in_right A O B) (inside _ _),zero_add]
+
+theorem self_adjoint (h : F ⊆ G) (x y : ℕ → ℝ) :
+    dot G x (proj F y) = dot G y (proj F x) := by
+  rw [formula h,formula h,sym F,avg,avg]
+  ring
+
+theorem sum_sym (A O B : Finset ℕ) (x y : ℕ → ℝ) :
+    dot (allE A O B) x (sumOp A O B y) = dot (allE A O B) y (sumOp A O B x) := by
+  rw [sumOp,sumOp,add_right,add_right,self_adjoint (in_left A O B),self_adjoint (in_right A O B)]
+
+theorem sums (h : Grid A O B) (hx : mass (allE A O B) x = 0) :
+    mass (A ∪ O) x = -mass B x ∧ mass (O ∪ B) x = -mass A x := by
+  rw [decompose h] at hx
+  rw [mass_union h.1, mass_union h.2.2.1]
+  constructor <;> linarith
+
+theorem quadratic (h : Grid A O B) (hx : mass (allE A O B) x = 0) :
+    dot (allE A O B) x (sumOp A O B x) =
+    en (allE A O B) x + en O x - (mass A x ^ 2 + mass B x ^ 2)/H A O := by
+  rw [sumOp, add_right, formula (in_left A O B), formula (in_right A O B),
+    avg,avg,(cardinal h).1,(cardinal h).2,(sums h hx).1,(sums h hx).2,
+    dot_union h.1,dot_union h.2.2.1,partition h]
+  unfold en
+  ring
+
+theorem one_bound (h : Grid A O B) (hx : mass (allE A O B) x = 0) :
+    low A O * en (allE A O B) x ≤ dot (allE A O B) x (sumOp A O B x) ∧
+    dot (allE A O B) x (sumOp A O B x) ≤ 2 * en (allE A O B) x := by
+  have h1 : mass A x ^ 2 + mass B x ^ 2 ≤ width A * (en A x+en B x) := by
+    rw [mul_add]
+    have he : mass B x ^ 2 ≤ width B * en B x := cauchy B x
+    rw [(counts h).2.2] at he
+    exact add_le_add (cauchy A x) he
+  rw [quadratic h hx, partition h]
+  have hH := Hpos h
+  constructor
+  · rw [low,div_mul_eq_mul_div,le_sub_iff_add_le,← add_div,div_le_iff₀ hH]
+    unfold H at *
+    linarith only [h1,mul_nonneg hH.le (positive O x),mul_nonneg (counts h).1.le (positive O x)]
+  · have ht : 0 ≤ (mass A x ^ 2 + mass B x ^ 2)/H A O := by positivity
+    linarith [positive A x,positive B x]
+
+end DDM.Chain
+
+namespace DDM.Chain
+variable {A O B F G : Finset ℕ} {x y : ℕ → ℝ} {p k : ℕ} {a b c : ℝ}
+
+def mark (F : Finset ℕ) (i : ℕ) : ℝ := if i ∈ F then 1 else 0
+def slow (A B : Finset ℕ) := mark A - mark B
+
+theorem mark_on (F : Finset ℕ) : mass F (mark F) = width F := by
+  have h := Finset.sum_congr (s₁:=F) (s₂:=F) (f:=mark F) (g:=fun _ => (1:ℝ)) rfl
+    (fun i hi => by simp [mark,hi])
+  simpa [mass,width] using h
+
+theorem mark_off (h : Disjoint F G) : mass F (mark G) = 0 := by
+  apply Finset.sum_eq_zero
+  intro i hi
+  exact ite_eq_right (Finset.disjoint_left.mp h hi)
+
+theorem sample (h : F ⊆ G) (x : ℕ → ℝ) : dot G x (mark F) = mass F x := by
+  calc
+    _ = ∑ i ∈ F, x i * mark F i := by
+      symm
+      exact Finset.sum_subset h fun i _ hi => by simp [mark,hi]
+    _ = _ := Finset.sum_congr rfl fun i hi => by simp [mark,hi]
+
+theorem moment (A O B : Finset ℕ) (x : ℕ → ℝ) :
+    dot (allE A O B) x (slow A B) = mass A x-mass B x := by
+  have h1 : A ⊆ allE A O B := Finset.subset_union_left.trans (in_left A O B)
+  have h2 : B ⊆ allE A O B := Finset.subset_union_right
+  rw [slow,sub_right,sample h1,sample h2]
+
+theorem slow_mass (h : Grid A O B) :
+    mass A (slow A B) = width A ∧ mass O (slow A B) = 0 ∧ mass B (slow A B) = -width A := by
+  rw [slow,mass_sub,mass_sub,mass_sub,mark_on,mark_off h.2.1,mark_off h.1.symm,
+    mark_off h.2.2.1,mark_off h.2.1.symm,mark_on,(counts h).2.2]
+  simp
+
+theorem slow_live (h : Grid A O B) :
+    mass (allE A O B) (slow A B) = 0 ∧ en (allE A O B) (slow A B) = 2*width A := by
+  obtain ⟨ha,ho,hb⟩ := slow_mass h
+  rw [decompose h,en,moment,ha,ho,hb]
+  constructor <;> ring
+
+theorem slow_eigen (h : Grid A O B) :
+    sumOp A O B (slow A B) = low A O • slow A B := by
+  have hx := (slow_live h).1
+  have ha : avg (A ∪ O) (slow A B) = ratio A O := by
+    rw [avg,(cardinal h).1,(sums h hx).1,(slow_mass h).2.2,neg_neg,ratio]
+  have hb : avg (O ∪ B) (slow A B) = -ratio A O := by
+    rw [avg,(cardinal h).2,(sums h hx).2,(slow_mass h).1,neg_div,ratio]
+  have he := (fractions h).2.2
+  funext i
+  simp only [sumOp,Pi.add_apply,proj,ha,hb,Pi.smul_apply,smul_eq_mul]
+  by_cases ia : i ∈ A
+  · have io := Finset.disjoint_left.mp h.1 ia
+    have ib := Finset.disjoint_left.mp h.2.1 ia
+    simp [slow,mark,ia,io,ib]
+    linarith
+  by_cases io : i ∈ O
+  · have ib := Finset.disjoint_left.mp h.2.2.1 io
+    simp [slow,mark,ia,io,ib]
+  by_cases ib : i ∈ B
+  · simp [slow,mark,ia,io,ib]
+    linarith
+  · simp [slow,mark,ia,io,ib]
+
+def level (A B : Finset ℕ) (x : ℕ → ℝ) :=
+  ((mass A x - mass B x)/(2*width A)) • slow A B
+
+def twoOp (A O B : Finset ℕ) (x : ℕ → ℝ) := sumOp A O B x + level A B x
+
+theorem coarse_variational (h : Grid A O B) (x : ℕ → ℝ) (c : ℝ) :
+    dot (allE A O B) (c • slow A B) (x - level A B x) = 0 := by
+  have hp : 2*width A ≠ 0 := (mul_pos (by norm_num) (counts h).1).ne'
+  have he : dot (allE A O B) (slow A B) (slow A B) = 2*width A := (slow_live h).2
+  rw [sym,scale, sym _ (_ - _) _,sub_right,level,scale,he,div_mul_cancel₀ _ hp,
+    sym _ (slow _ _) x, moment,sub_self,mul_zero]
+
+theorem two_balanced (h : Grid A O B) (x : ℕ → ℝ) :
+    mass (allE A O B) (twoOp A O B x) = 0 := by
+  rw [twoOp,mass_add,sum_balanced,level,mass_smul,(slow_live h).1,mul_zero,zero_add]
+
+theorem two_sym (A O B : Finset ℕ) (x y : ℕ → ℝ) :
+    dot (allE A O B) x (twoOp A O B y) = dot (allE A O B) y (twoOp A O B x) := by
+  rw [twoOp,twoOp,add_right,add_right,sum_sym,level,level,scale,scale,moment,moment]
+  ring
+
+theorem two_quadratic (h : Grid A O B) (hx : mass (allE A O B) x = 0) :
+    dot (allE A O B) x (twoOp A O B x) =
+      en (allE A O B) x + en O x - (mass A x ^ 2 + mass B x ^ 2)/H A O +
+      (mass A x - mass B x)^2/(2*width A) := by
+  rw [twoOp,add_right,quadratic h hx,level,scale,moment]
+  ring
+
+theorem two_bound (h : Grid A O B) (hx : mass (allE A O B) x = 0) :
+    en (allE A O B) x ≤ dot (allE A O B) x (twoOp A O B x) ∧
+    dot (allE A O B) x (twoOp A O B x) ≤ 2*en (allE A O B) x := by
+  have hp := (counts h).1
+  have hk := (counts h).2.1
+  have hH := Hpos h
+  have hc : (mass A x + mass B x)^2 ≤ width O * en O x := by
+    rw [decompose h] at hx
+    rw [show mass A x + mass B x = -mass O x by linarith, neg_sq]
+    exact cauchy O x
+  have hd : (mass A x - mass B x)^2 ≤ 2*width A*(en A x + en B x) := by
+    have he : mass B x ^ 2 ≤ width B * en B x := cauchy B x
+    rw [(counts h).2.2] at he
+    have hf : mass A x ^ 2 ≤ width A * en A x := cauchy A x
+    linarith only [sq_nonneg (mass A x + mass B x),he,hf]
+  rw [two_quadratic h hx]
+  constructor
+  · have he : (mass A x ^ 2 + mass B x ^ 2)/H A O ≤
+        en O x + (mass A x-mass B x)^2/(2*width A) := by
+      have hs := div_le_div_of_nonneg_left (sq_nonneg (mass A x - mass B x))
+        (by positivity : 0 < 2*width A) (by unfold H; linarith : 2*width A ≤ 2*H A O)
+      apply le_trans _ (add_le_add le_rfl hs)
+      field_simp
+      unfold H
+      linarith only [hc,mul_nonneg hp.le (positive O x),mul_nonneg hk.le (positive O x)]
+    linarith only [he]
+  · have hh := (div_le_iff₀ (by positivity : 0 < 2*width A)).mpr
+      (show (mass A x - mass B x)^2 ≤ (en A x + en B x)*(2*width A) by rwa [mul_comm _ (2*_)])
+    have he : 0 ≤ (mass A x ^ 2 + mass B x ^ 2)/H A O := by positivity
+    linarith only [hh,he,partition h x]
+
+end DDM.Chain
+
+namespace DDM.Chain
+variable {A O B F G : Finset ℕ} {x y : ℕ → ℝ} {p k : ℕ} {a b c : ℝ}
+
+def left (p : ℕ) := Finset.Ico 0 p
+def shared (p k : ℕ) := Finset.Ico p (p+k)
+def right (p k : ℕ) := Finset.Ico (p+k) (p+k+p)
+
+theorem mesh (hp : 0 < p) (hk : 0 < k) :
+    Grid (left p) (shared p k) (right p k) := by
+  unfold left shared right
+  refine ⟨?_,?_,?_,?_,?_,?_⟩
+  · simp only [Finset.disjoint_left, Finset.mem_Ico]; omega
+  · simp only [Finset.disjoint_left, Finset.mem_Ico]; omega
+  · simp only [Finset.disjoint_left, Finset.mem_Ico]; omega
+  · rw [Nat.card_Ico, Nat.card_Ico]; omega
+  · exact ⟨0,Finset.mem_Ico.mpr ⟨le_rfl,hp⟩⟩
+  · exact ⟨p,Finset.mem_Ico.mpr ⟨le_rfl,by omega⟩⟩
+
+theorem mesh_edges (p k : ℕ) :
+    allE (left p) (shared p k) (right p k) = Finset.range (p+k+p) := by
+  unfold allE left shared right
+  rw [Finset.Ico_union_Ico_eq_Ico (by omega) (by omega),
+    Finset.Ico_union_Ico_eq_Ico (by omega) (by omega)]
+  ext i
+  simp
+
+theorem mesh_size (p k : ℕ) :
+    width (left p) = p ∧ width (shared p k) = k := by
+  simp [width,left,shared,Nat.card_Ico]
+
+theorem physical_ratio (p k : ℕ) {h : ℝ} (hh : 0 < h) :
+    low (left p) (shared p k) = ((k:ℝ)*h)/(((p:ℝ)+k)*h) := by
+  rw [low,H,(mesh_size p k).1,(mesh_size p k).2, mul_div_mul_right _ _ hh.ne']
+
+theorem local_lift {i l r : ℕ} (hx : localSpace (Finset.Ico l r) x)
+    (hi : i ≤ l ∨ r ≤ i) : lift x i = 0 := by
+  rcases hi with hi|hi
+  · unfold lift mass
+    apply Finset.sum_eq_zero
+    intro j hj
+    exact hx.1 j (by simp only [Finset.mem_range] at hj; simp only [Finset.mem_Ico]; omega)
+  · apply conservative _ hx
+    intro j hj
+    exact Finset.mem_range.mpr ((Finset.mem_Ico.mp hj).2.trans_le hi)
+
+theorem subspace (h : F ⊆ G) (hx : localSpace F x) : localSpace G x :=
+  ⟨fun i hi => hx.1 i fun h0 => hi (h h0),conservative h hx⟩
+
+theorem away (h : Disjoint F G) (hx : localSpace F x) : mass G x = 0 :=
+  Finset.sum_eq_zero fun i hi => hx.1 i (Finset.disjoint_right.mp h hi)
+
+theorem fixed (hx : localSpace F x) : proj F x = x := by
+  funext i
+  by_cases hi : i ∈ F
+  · simp [proj,hi,avg,hx.2]
+  · simp [proj,hi,hx.1 i hi]
+
+theorem invisible (h : Disjoint F G) (hx : localSpace F x) : proj G x = 0 := by
+  funext i
+  by_cases hi : i ∈ G
+  · simp [proj,hi,avg,away h hx,hx.1 i (Finset.disjoint_right.mp h hi)]
+  · simp [proj,hi]
+
+theorem bubble (h : 1 < F.card) : ∃ x, localSpace F x ∧ 0 < en F x := by
+  obtain ⟨i,hi,j,hj,hij⟩ := Finset.one_lt_card.mp h
+  let x := fun t : ℕ => (if t = i then (1:ℝ) else 0) - (if t = j then 1 else 0)
+  refine ⟨x,⟨?_,?_⟩,?_⟩
+  · intro t ht
+    have h1 : t ≠ i := by rintro rfl; exact ht hi
+    have h2 : t ≠ j := by rintro rfl; exact ht hj
+    simp [x,h1,h2]
+  · simp [mass,x,Finset.sum_sub_distrib,hi,hj]
+  · refine lt_of_le_of_ne (positive F x) ?_
+    intro he
+    have hz := vanish he.symm i hi
+    simp [x,hij] at hz
+
+theorem overlap_eigen (h : Grid A O B) (hx : localSpace O x) :
+    sumOp A O B x = (2:ℝ) • x ∧ twoOp A O B x = (2:ℝ) • x := by
+  have hs : sumOp A O B x = (2:ℝ) • x := by
+    rw [sumOp, fixed (subspace Finset.subset_union_right hx),
+      fixed (subspace Finset.subset_union_left hx),two_smul ℝ]
+  refine ⟨hs,?_⟩
+  rw [twoOp,hs,level,away h.1.symm hx,away h.2.2.1 hx]
+  simp
+
+theorem exterior_eigen (h : Grid A O B) (hx : localSpace A x) :
+    twoOp A O B x = x := by
+  have hd := Finset.disjoint_union_right.mpr ⟨h.1,h.2.1⟩
+  rw [twoOp,sumOp,fixed (subspace Finset.subset_union_left hx),
+    invisible hd hx,level,hx.2,away h.2.1 hx]
+  simp
+
+def Mode (F : Finset ℕ) (T : (ℕ → ℝ) → ℕ → ℝ) (a : ℝ) : Prop :=
+  ∃ x, mass F x = 0 ∧ 0 < en F x ∧ T x = a • x
+
+theorem sharp_low (h : Grid A O B) :
+    Mode (allE A O B) (sumOp A O B) (low A O) := by
+  refine ⟨slow A B,(slow_live h).1,?_,slow_eigen h⟩
+  rw [(slow_live h).2]
+  exact mul_pos (by norm_num) (counts h).1
+
+theorem sharp_two (h : Grid A O B) (ha : 1 < A.card) :
+    Mode (allE A O B) (twoOp A O B) 1 := by
+  obtain ⟨x,hx,hp⟩ := bubble ha
+  have hh : A ⊆ allE A O B := Finset.subset_union_left.trans (in_left A O B)
+  refine ⟨x,conservative hh hx,?_,by rw [exterior_eigen h hx,one_smul]⟩
+  unfold en
+  rwa [enlarge hh hx]
+
+theorem sharp_top (h : Grid A O B) (ho : 1 < O.card) :
+    Mode (allE A O B) (sumOp A O B) 2 ∧ Mode (allE A O B) (twoOp A O B) 2 := by
+  obtain ⟨x,hx,hp⟩ := bubble ho
+  have hh : O ⊆ allE A O B := Finset.subset_union_right.trans (in_left A O B)
+  have he : 0 < en (allE A O B) x := by unfold en; rwa [enlarge hh hx]
+  exact ⟨⟨x,conservative hh hx,he,(overlap_eigen h hx).1⟩,
+    ⟨x,conservative hh hx,he,(overlap_eigen h hx).2⟩⟩
+
+end DDM.Chain
+
+namespace DDM.Chain
+variable {A O B F G : Finset ℕ} {x y : ℕ → ℝ} {p k : ℕ} {a b c : ℝ}
+
+variable {T : (ℕ → ℝ) → ℕ → ℝ} {q ω : ℝ}
+
+def Symmetric (F : Finset ℕ) (T : (ℕ → ℝ) → ℕ → ℝ) :=
+  ∀ x y, dot F x (T y) = dot F y (T x)
+
+def Bounds (F : Finset ℕ) (T : (ℕ → ℝ) → ℕ → ℝ) (a : ℝ) :=
+  Symmetric F T ∧ ∀ x, mass F x = 0 → mass F (T x) = 0 ∧
+    a * en F x ≤ dot F x (T x) ∧ dot F x (T x) ≤ 2 * en F x
+
+theorem one_bounds (h : Grid A O B) :
+    Bounds (allE A O B) (sumOp A O B) (low A O) :=
+  ⟨sum_sym A O B,fun x hx => ⟨sum_balanced A O B x,one_bound h hx⟩⟩
+
+theorem two_bounds (h : Grid A O B) :
+    Bounds (allE A O B) (twoOp A O B) 1 := by
+  refine ⟨two_sym A O B,fun x hx => ⟨two_balanced h x,?_⟩⟩
+  rw [one_mul]
+  exact two_bound h hx
+
+theorem add_left (F : Finset ℕ) (x y z : ℕ → ℝ) :
+    dot F (x+y) z = dot F x z + dot F y z := by
+  rw [sym,add_right,sym F z x,sym F z y]
+
+theorem sub_left (F : Finset ℕ) (x y z : ℕ → ℝ) :
+    dot F (x-y) z = dot F x z - dot F y z := by
+  rw [sym,sub_right,sym F z x,sym F z y]
+
+theorem scale_left (F : Finset ℕ) (x y : ℕ → ℝ) (c : ℝ) :
+    dot F (c • x) y = c * dot F x y := by rw [sym,scale,sym]
+
+theorem homogeneous (F : Finset ℕ) (x : ℕ → ℝ) (c : ℝ) :
+    en F (c • x) = c^2 * en F x := by rw [en,en,scale_left,scale,sq,mul_assoc]
+
+theorem polar (ht : Symmetric F T) (x y : ℕ → ℝ) :
+    dot F (x+y) (T (x+y)) - dot F (x-y) (T (x-y)) = 4*dot F y (T x) := by
+  rw [add_left,sub_left,ht x (x+y),ht y (x+y),ht x (x-y),ht y (x-y),
+    add_left,add_left,sub_left,sub_left,ht x y]
+  ring
+
+theorem parallelogram (F : Finset ℕ) (x y : ℕ → ℝ) :
+    en F (x+y) + en F (x-y) = 2*(en F x+en F y) := by
+  unfold en
+  simp only [add_left,sub_left,add_right,sub_right]
+  ring
+
+theorem transfer (ht : Symmetric F T)
+    (hb : ∀ z, mass F z = 0 → |dot F z (T z)| ≤ q*en F z)
+    (hq : 0 < q) (hx : mass F x = 0) (hy : mass F (T x) = 0) :
+    en F (T x) ≤ q^2 * en F x := by
+  have hp := (abs_le.mp (hb (T x + q • x) (by rw [mass_add,mass_smul,hx,hy];ring))).2
+  have hm := (abs_le.mp (hb (T x - q • x) (by rw [mass_sub,mass_smul,hx,hy];ring))).1
+  have hc := polar ht (T x) (q • x)
+  rw [ht (q • x) (T x)] at hc
+  have he : dot F (T x) (T (q • x)) = q * en F (T x) := by
+    rw [ht,scale_left,ht x (T x),en]
+  rw [he] at hc
+  have hn := parallelogram F (T x) (q • x)
+  rw [homogeneous] at hn
+  apply le_of_mul_le_mul_left _ hq
+  linarith only [hp,hm,hc,congrArg (fun v => q*v) hn]
+
+def step (T : (ℕ → ℝ) → ℕ → ℝ) (ω : ℝ) (x : ℕ → ℝ) := x - ω • T x
+def optimum (a : ℝ) := 2/(2+a)
+def factor (a : ℝ) := (2-a)/(2+a)
+
+theorem step_sym (ht : Symmetric F T) (ω : ℝ) : Symmetric F (step T ω) := by
+  intro x y
+  rw [step,step,sub_right,sub_right,scale,scale,ht x y,sym F x y]
+
+theorem step_live (ht : Bounds F T a) (ω : ℝ) (hx : mass F x = 0) :
+    mass F (step T ω x) = 0 := by
+  rw [step,mass_sub,mass_smul,hx,(ht.2 x hx).1]
+  ring
+
+theorem factor_range (ha : 0 < a) (hu : a < 2) : 0 < factor a ∧ factor a < 1 := by
+  unfold factor
+  exact ⟨div_pos (by linarith) (by linarith), (div_lt_one (by linarith : 0 < 2+a)).mpr
+    (by linarith)⟩
+
+theorem rayleigh (ht : Bounds F T a) (ha : 0 < a) (hx : mass F x = 0) :
+    |dot F x (step T (optimum a) x)| ≤ factor a * en F x := by
+  obtain ⟨_,hl,hu⟩ := ht.2 x hx
+  rw [step,sub_right,scale,← en,optimum,factor,abs_le]
+  have hd : 0 < 2+a := by linarith
+  constructor <;> field_simp <;> linarith only [hl,hu]
+
+theorem energy_rate (ht : Bounds F T a) (ha : 0 < a) (hu : a < 2)
+    (hx : mass F x = 0) :
+    en F (step T (optimum a) x) ≤ factor a ^ 2 * en F x :=
+  transfer (step_sym ht.1 _) (fun _ hz => rayleigh ht ha hz)
+    (factor_range ha hu).1 hx (step_live ht _ hx)
+
+theorem iterate_rate (ht : Bounds F T a) (ha : 0 < a) (hu : a < 2)
+    (hx : mass F x = 0) (n : ℕ) :
+    mass F ((step T (optimum a))^[n] x) = 0 ∧
+    en F ((step T (optimum a))^[n] x) ≤ (factor a ^ 2)^n * en F x := by
+  induction n with
+  | zero => simpa using hx
+  | succ n ih =>
+    rw [Function.iterate_succ_apply',pow_succ',mul_assoc]
+    exact ⟨step_live ht _ ih.1, (energy_rate ht ha hu ih.1).trans
+      (mul_le_mul_of_nonneg_left ih.2 (sq_nonneg _))⟩
+
+theorem converge (ht : Bounds F T a) (ha : 0 < a) (hu : a < 2)
+    (hx : mass F x = 0) :
+    Tendsto (fun n => en F ((step T (optimum a))^[n] x)) atTop (𝓝 0) := by
+  obtain ⟨hp,hq⟩ := factor_range ha hu
+  have hm := (tendsto_pow_atTop_nhds_zero_of_lt_one (sq_nonneg (factor a))
+    (by nlinarith : factor a^2 < 1)).mul_const (en F x)
+  rw [zero_mul] at hm
+  exact squeeze_zero (fun _ => positive _ _) (fun n => (iterate_rate ht ha hu hx n).2) hm
+
+end DDM.Chain
+
+namespace DDM.Chain
+variable {A O B F G : Finset ℕ} {x y : ℕ → ℝ} {p k : ℕ} {a b c : ℝ}
+
+variable {T : (ℕ → ℝ) → ℕ → ℝ} {q ω : ℝ}
+
+def Guarantee (F : Finset ℕ) (T : (ℕ → ℝ) → ℕ → ℝ) (ω q : ℝ) :=
+  ∀ x, mass F x = 0 → en F (step T ω x) ≤ q^2 * en F x
+
+theorem endpoint (ht : Mode F T a) (hg : Guarantee F T ω q) (hq : 0 ≤ q) :
+    |1-ω*a| ≤ q := by
+  obtain ⟨x,hx,hp,he⟩ := ht
+  have hm := hg x hx
+  have hs : step T ω x = (1-ω*a) • x := by
+    rw [step,he,sub_smul,one_smul,mul_smul]
+  rw [hs,homogeneous] at hm
+  have h := le_of_mul_le_mul_right hm hp
+  nlinarith [sq_abs (1-ω*a)]
+
+theorem optimality (ha : 0 < a) (hl : Mode F T a) (hu : Mode F T 2)
+    (hg : Guarantee F T ω q) (hq : 0 ≤ q) :
+    factor a ≤ q ∧ (q = factor a → ω = optimum a) := by
+  have h1 := (abs_le.mp (endpoint hl hg hq)).2
+  have h2 := (abs_le.mp (endpoint hu hg hq)).1
+  have hd : 0 < 2+a := by linarith
+  constructor
+  · rw [factor,div_le_iff₀ hd]
+    linarith only [h1,mul_le_mul_of_nonneg_left h2 ha.le]
+  · intro he
+    have hc : q*(2+a) = 2-a := (eq_div_iff hd.ne').mp he
+    have hω : ω*a = 1-q := by linarith only [h1,mul_le_mul_of_nonneg_left h2 ha.le,hc]
+    rw [optimum,eq_div_iff hd.ne']
+    apply (mul_left_cancel₀ ha.ne')
+    linarith only [hc,congrArg (fun t => (2+a)*t) hω]
+
+def Sharp (F : Finset ℕ) (T : (ℕ → ℝ) → ℕ → ℝ) (a : ℝ) :=
+  Guarantee F T (optimum a) (factor a) ∧
+  ∀ ω q : ℝ, 0 ≤ q → Guarantee F T ω q →
+    factor a ≤ q ∧ (q = factor a → ω = optimum a)
+
+theorem sharp (ht : Bounds F T a) (ha : 0 < a) (hu : a < 2)
+    (hl : Mode F T a) (hh : Mode F T 2) : Sharp F T a :=
+  ⟨fun _ hx => energy_rate ht ha hu hx, fun _ _ hq hg => optimality ha hl hh hg hq⟩
+
+theorem optimal_one (h : Grid A O B) (ho : 1 < O.card) :
+    Sharp (allE A O B) (sumOp A O B) (low A O) := by
+  obtain ⟨h1,h2,h3⟩ := fractions h
+  exact sharp (one_bounds h) h1 (by linarith) (sharp_low h) (sharp_top h ho).1
+
+theorem optimal_two (h : Grid A O B) (ha : 1 < A.card) (ho : 1 < O.card) :
+    Sharp (allE A O B) (twoOp A O B) 1 :=
+  sharp (two_bounds h) one_pos (by norm_num) (sharp_two h ha) (sharp_top h ho).2
+
+theorem factor_two : optimum 1 = 2/3 ∧ factor 1 = 1/3 := by norm_num [factor,optimum]
+
+theorem corrected (h : Grid A O B) (hx : mass (allE A O B) x = 0) (n : ℕ) :
+    en (allE A O B) ((step (twoOp A O B) (2/3))^[n] x) ≤
+      (1/9:ℝ)^n * en (allE A O B) x := by
+  have ht := (iterate_rate (two_bounds h) one_pos (by norm_num) hx n).2
+  rw [factor_two.1,factor_two.2,show ((1:ℝ)/3)^2 = 1/9 by norm_num] at ht
+  exact ht
+
+theorem gap_one {p k : ℕ} (hp : 0 < p) (hk : 0 < k) :
+    factor (low (left p) (shared p k)) = (2*(p:ℝ)+k)/(2*(p:ℝ)+3*k) := by
+  have hp' : 0 < (p:ℝ) := by exact_mod_cast hp
+  have hk' : 0 < (k:ℝ) := by exact_mod_cast hk
+  rw [factor,low,H,(mesh_size p k).1,(mesh_size p k).2]
+  field_simp
+  ring
+
+end DDM.Chain
+
+namespace DDM.Chain
+variable {A O B F G : Finset ℕ} {x y : ℕ → ℝ} {p k : ℕ} {a b c : ℝ}
+
+def solve (F : Finset ℕ) (x : ℕ → ℝ) := x - proj F x
+def sweep (A O B : Finset ℕ) (x : ℕ → ℝ) := solve (O ∪ B) (solve (A ∪ O) x)
+
+theorem solve_const {i : ℕ} (hi : i ∈ F) (x : ℕ → ℝ) : solve F x i = avg F x := by
+  simp [solve,proj,hi]
+
+theorem solve_out {i : ℕ} (hi : i ∉ F) (x : ℕ → ℝ) : solve F x i = x i := by
+  simp [solve,proj,hi]
+
+theorem solve_mass (h : F ⊆ G) (x : ℕ → ℝ) : mass G (solve F x) = mass G x := by
+  rw [solve,mass_sub,conservative h (inside _ _),sub_zero]
+
+theorem sweep_mass (A O B : Finset ℕ) (x : ℕ → ℝ) :
+    mass (allE A O B) (sweep A O B x) = mass (allE A O B) x := by
+  rw [sweep,solve_mass (in_right A O B),solve_mass (in_left A O B)]
+
+theorem constant_sum (hx : ∀ i ∈ F, x i = a) : mass F x = width F * a := by
+  rw [mass,Finset.sum_congr rfl hx,Finset.sum_const,nsmul_eq_mul,width]
+
+theorem constant_energy (hx : ∀ i ∈ F, x i = a) : en F x = width F * a^2 := by
+  rw [en,dot]
+  have hs : ∀ i ∈ F, x i*x i = a^2 := fun i hi => by rw [hx i hi,sq]
+  rw [Finset.sum_congr rfl hs,Finset.sum_const,nsmul_eq_mul,width]
+
+theorem first_trace (h : Grid A O B) (hx : mass (allE A O B) x = 0) :
+    avg (A ∪ O) x = -(mass B x/H A O) := by
+  rw [avg,(cardinal h).1,(sums h hx).1,neg_div]
+
+theorem second_trace (h : Grid A O B) (hx : mass (allE A O B) x = 0) :
+    avg (O ∪ B) (solve (A ∪ O) x) = ratio A O * (mass B x/H A O) := by
+  have hs : mass (allE A O B) (solve (A ∪ O) x) = 0 := (solve_mass (in_left A O B) x).trans hx
+  have hc : ∀ i ∈ A, solve (A ∪ O) x i = -(mass B x/H A O) :=
+    fun _ hi => (solve_const (Finset.mem_union_left O hi) x).trans (first_trace h hx)
+  rw [avg,(sums h hs).2,(cardinal h).2,constant_sum hc,ratio]
+  ring
+
+theorem sweep_values (h : Grid A O B) (hx : mass (allE A O B) x = 0) :
+    (∀ i ∈ A, sweep A O B x i = -(mass B x/H A O)) ∧
+    (∀ i ∈ O ∪ B, sweep A O B x i = ratio A O * (mass B x/H A O)) := by
+  constructor
+  · intro i hi
+    have he := Finset.disjoint_left.mp (Finset.disjoint_union_right.mpr ⟨h.1,h.2.1⟩) hi
+    rw [sweep,solve_out he,solve_const (Finset.mem_union_left O hi),first_trace h hx]
+  · intro i hi
+    rw [sweep, solve_const hi, second_trace h hx]
+
+theorem sweep_trace (h : Grid A O B) (hx : mass (allE A O B) x = 0) :
+    mass B (sweep A O B x) = ratio A O ^ 2 * mass B x := by
+  rw [constant_sum (fun i hi => (sweep_values h hx).2 i (Finset.mem_union_right O hi)),
+    (counts h).2.2,ratio]
+  ring
+
+theorem sweep_energy (h : Grid A O B) (hx : mass (allE A O B) x = 0) :
+    en (allE A O B) (sweep A O B x) =
+      (mass B x / H A O)^2 * (width A + H A O * ratio A O ^ 2) := by
+  have he : Disjoint A (O ∪ B) := Finset.disjoint_union_right.mpr ⟨h.1,h.2.1⟩
+  have hu : en (allE A O B) (sweep A O B x) =
+      en A (sweep A O B x) + en (O ∪ B) (sweep A O B x) := by
+    unfold en
+    rw [allE,Finset.union_assoc,dot_union he]
+  rw [hu,constant_energy (sweep_values h hx).1,constant_energy (sweep_values h hx).2,
+    show width (O ∪ B) = H A O from (cardinal h).2]
+  ring
+
+theorem sweep_bound (h : Grid A O B) (hx : mass (allE A O B) x = 0) :
+    en (allE A O B) (sweep A O B x) ≤ ratio A O ^ 2 * en (allE A O B) x := by
+  have h1 := cauchy (A ∪ O) x
+  rw [(cardinal h).1,(sums h hx).1,neg_sq] at h1
+  have h2 : mass B x ^ 2 ≤ width B * en B x := cauchy B x
+  rw [(counts h).2.2] at h2
+  have ht : en (allE A O B) x = en (A ∪ O) x + en B x := dot_union (outer h) x x
+  have hh := Hpos h
+  have hp := (counts h).1
+  rw [sweep_energy h hx,ht,ratio]
+  field_simp
+  linarith only [mul_le_mul_of_nonneg_left h1 hp.le,mul_le_mul_of_nonneg_left h2 hh.le]
+
+theorem exact_powers (h : Grid A O B) (hx : mass (allE A O B) x = 0) (n : ℕ) :
+    mass (allE A O B) ((sweep A O B)^[n] x) = 0 ∧
+    mass B ((sweep A O B)^[n] x) = (ratio A O ^ 2)^n * mass B x := by
+  induction n with
+  | zero => simp [hx]
+  | succ n ih =>
+    rw [Function.iterate_succ_apply',sweep_mass,ih.1,sweep_trace h ih.1,ih.2,pow_succ' (ratio A O ^ 2) n,mul_assoc]
+    exact ⟨rfl,rfl⟩
+
+theorem exact_tail (h : Grid A O B) (hx : mass (allE A O B) x = 0) (n : ℕ) :
+    en (allE A O B) ((sweep A O B)^[n+1] x) =
+    ((ratio A O ^ 2)^n)^2 * en (allE A O B) (sweep A O B x) := by
+  obtain ⟨hz,he⟩ := exact_powers h hx n
+  rw [Function.iterate_succ_apply',sweep_energy h hz,sweep_energy h hx,he]
+  ring
+
+theorem sweep_rate (h : Grid A O B) (hx : mass (allE A O B) x = 0) (n : ℕ) :
+    en (allE A O B) ((sweep A O B)^[n+1] x) ≤
+    (ratio A O ^ (2*n+1))^2 * en (allE A O B) x := by
+  rw [exact_tail h hx,pow_succ (ratio A O) (2*n),pow_mul,mul_pow,mul_assoc]
+  exact mul_le_mul_of_nonneg_left (sweep_bound h hx) (sq_nonneg _)
+
+end DDM.Chain
+
+namespace DDM.Chain
+variable {A O B F G : Finset ℕ} {x y : ℕ → ℝ} {p k : ℕ} {a b c : ℝ}
+
+def worst (A O B : Finset ℕ) := mark B - ratio A O • mark (A ∪ O)
+
+theorem worst_data (h : Grid A O B) :
+    mass (allE A O B) (worst A O B) = 0 ∧ mass B (worst A O B) = width A ∧
+    en (allE A O B) (worst A O B) = width A + H A O * ratio A O ^ 2 := by
+  have hl : ∀ i ∈ A ∪ O, worst A O B i = -ratio A O := by
+    intro i hi
+    have he := Finset.disjoint_left.mp (outer h) hi
+    simp [worst,mark,hi,he]
+  have hr : ∀ i ∈ B, worst A O B i = 1 := by
+    intro i hi
+    have he := Finset.disjoint_right.mp (outer h) hi
+    simp [worst,mark,hi,he]
+  have he : en (allE A O B) (worst A O B) =
+      en (A ∪ O) (worst A O B) + en B (worst A O B) := dot_union (outer h) _ _
+  have hp := Hpos h
+  rw [he,allE,mass_union (outer h),constant_sum hl,constant_sum hr,constant_energy hl,
+    constant_energy hr,show width (A ∪ O) = H A O from (cardinal h).1,(counts h).2.2]
+  simp only [ratio,mul_neg,mul_div_cancel₀ _ hp.ne',mul_one,add_neg_cancel,neg_sq,one_pow,add_comm,and_self]
+
+theorem worst_orbit (h : Grid A O B) :
+    ∃ x, mass (allE A O B) x = 0 ∧ 0 < en (allE A O B) x ∧
+      ∀ n : ℕ, en (allE A O B) ((sweep A O B)^[n+1] x) =
+        (ratio A O ^ (2*n+1))^2 * en (allE A O B) x := by
+  obtain ⟨hx,hb,he⟩ := worst_data h
+  refine ⟨worst A O B,hx,?_,?_⟩
+  · rw [he]
+    exact add_pos_of_pos_of_nonneg (counts h).1 (mul_nonneg (Hpos h).le (sq_nonneg _))
+  · intro n
+    rw [exact_tail h hx,sweep_energy h hx,hb,he,pow_succ (ratio A O) (2*n),
+      pow_mul,mul_pow,mul_assoc]
+    rfl
+
+theorem sweep_limit (h : Grid A O B) (hx : mass (allE A O B) x = 0) :
+    Tendsto (fun n => en (allE A O B) ((sweep A O B)^[n] x)) atTop (𝓝 0) := by
+  obtain ⟨h1,h2,h3⟩ := fractions h
+  have ht := tendsto_pow_atTop_nhds_zero_of_lt_one (sq_nonneg (ratio A O))
+    (by nlinarith : ratio A O ^ 2 < 1)
+  have hm := (ht.pow 2).mul_const (en (allE A O B) (sweep A O B x))
+  simp only [zero_pow (by decide : 2 ≠ 0),zero_mul] at hm
+  apply (tendsto_add_atTop_iff_nat 1).mp
+  exact hm.congr' (Eventually.of_forall fun n => (exact_tail h hx n).symm)
+
+theorem nodal_error {N i : ℕ} (hi : i ≤ N) (x : ℕ → ℝ) :
+    (lift x i)^2 ≤ (i:ℝ) * en (Finset.range N) x := by
+  have ht : en (Finset.range i) x ≤ en (Finset.range N) x :=
+    Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono hi) (fun _ _ _ => mul_self_nonneg _)
+  have hc := cauchy (Finset.range i) x
+  rw [Finset.card_range] at hc
+  exact hc.trans (mul_le_mul_of_nonneg_left ht (Nat.cast_nonneg _))
+
+theorem nodal_two (hp : 0 < p) (hk : 0 < k)
+    (hx : mass (Finset.range (p+k+p)) x = 0) (n : ℕ) {i : ℕ} (hi : i ≤ p+k+p) :
+    let T := twoOp (left p) (shared p k) (right p k)
+    (lift ((step T (2/3))^[n] x) i)^2 ≤ i * ((1/9:ℝ)^n * en (Finset.range (p+k+p)) x) := by
+  have hb := corrected (mesh hp hk) (x := x) (by rwa [mesh_edges]) n
+  rw [mesh_edges] at hb
+  exact (nodal_error hi _).trans (mul_le_mul_of_nonneg_left hb (Nat.cast_nonneg _))
+
+end DDM.Chain
+
+namespace DDM.Chain
+variable {A O B F G : Finset ℕ} {x y : ℕ → ℝ} {p k : ℕ} {a b c : ℝ}
+
+def half (A O : Finset ℕ) (x : ℕ → ℝ) (i : ℕ) :=
+  if i ∈ A then x i else if i ∈ O then x i/2 else 0
+
+theorem half_mass (h : Disjoint A O) (x : ℕ → ℝ) :
+    mass (A ∪ O) (half A O x) = mass A x + mass O x/2 := by
+  rw [mass_union h]
+  have hl : mass A (half A O x) = mass A x := Finset.sum_congr rfl
+    (fun i hi => by simp [half,hi])
+  rw [hl]
+  apply congrArg (fun t => mass A x + t)
+  unfold mass
+  rw [Finset.sum_div]
+  exact Finset.sum_congr rfl (fun i hi => by simp [half,hi,Finset.disjoint_right.mp h hi])
+
+theorem half_local (h : Disjoint A O) (hx : mass A x + mass O x/2 = 0) :
+    localSpace (A ∪ O) (half A O x) := by
+  refine ⟨?_,(half_mass h x).trans hx⟩
+  intro i hi
+  simp only [Finset.mem_union,not_or] at hi
+  simp [half,hi]
+
+theorem outside_slow (_h : Grid A O B) {i : ℕ} (hi : i ∉ allE A O B) :
+    slow A B i = 0 := by
+  have ha : i ∉ A := fun h1 => hi ((in_left A O B) (Finset.mem_union_left O h1))
+  have hb : i ∉ B := fun h1 => hi (Finset.mem_union_right _ h1)
+  simp [slow,mark,ha,hb]
+
+theorem remainder (h : Grid A O B) (hx : localSpace (allE A O B) x) :
+    localSpace (allE A O B) (x-level A B x) ∧
+      mass A (x-level A B x) = mass B (x-level A B x) ∧
+      en (allE A O B) (level A B x) + en (allE A O B) (x-level A B x) =
+        en (allE A O B) x := by
+  have he : dot (allE A O B) (level A B x) (x-level A B x) = 0 :=
+    coarse_variational h x _
+  refine ⟨⟨?_,?_⟩,?_,?_⟩
+  · intro i hi
+    simp [level,hx.1 i hi,outside_slow h hi]
+  · rw [mass_sub,hx.2,level,mass_smul,(slow_live h).1,mul_zero,sub_self]
+  · rw [← sub_eq_zero, ← moment A O B]
+    have hc := coarse_variational h x 1
+    rw [sym]
+    rwa [one_smul] at hc
+  · rw [sub_right] at he
+    simp only [en,sub_left,sub_right]
+    rw [sym _ x (level _ _ _)]
+    linarith only [he]
+
+theorem divide (h : Grid A O B) (hx : localSpace (allE A O B) x)
+    (hb : mass A x = mass B x) :
+    localSpace (A ∪ O) (half A O x) ∧ localSpace (O ∪ B) (half B O x) ∧
+    half A O x + half B O x = x ∧
+    en (allE A O B) (half A O x) + en (allE A O B) (half B O x) ≤ en (allE A O B) x := by
+  have hm := hx.2
+  rw [decompose h] at hm
+  refine ⟨half_local h.1 (by linarith),?_,?_,?_⟩
+  · rw [Finset.union_comm O B]
+    exact half_local h.2.2.1.symm (by linarith)
+  · funext i
+    by_cases ia : i ∈ A
+    · simp [half,ia,Finset.disjoint_left.mp h.1 ia,Finset.disjoint_left.mp h.2.1 ia]
+    by_cases ib : i ∈ B
+    · simp [half,ia,ib,Finset.disjoint_right.mp h.2.2.1 ib]
+    by_cases io : i ∈ O
+    · simp [half,ia,ib,io]
+    · simp [half,ia,ib,io,hx.1 i (by simp [allE,ia,ib,io])]
+  · unfold en dot
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_le_sum
+    intro i hi
+    by_cases ia : i ∈ A
+    · simp [half,ia,Finset.disjoint_left.mp h.1 ia,Finset.disjoint_left.mp h.2.1 ia]
+    by_cases ib : i ∈ B
+    · simp [half,ia,ib,Finset.disjoint_right.mp h.2.2.1 ib]
+    have io : i ∈ O := by simpa [allE,ia,ib] using hi
+    simp only [half,ite_eq_right ia,ite_eq_right ib,ite_eq_left io]
+    nlinarith [sq_nonneg (x i)]
+
+theorem stable (h : Grid A O B) (hx : localSpace (allE A O B) x) :
+    ∃ c : ℝ, ∃ u v : ℕ → ℝ, localSpace (A ∪ O) u ∧ localSpace (O ∪ B) v ∧
+      c • slow A B + (u+v) = x ∧
+      en (allE A O B) (c • slow A B) + en (allE A O B) u + en (allE A O B) v ≤
+        en (allE A O B) x := by
+  obtain ⟨hl,he,hc⟩ := remainder h hx
+  obtain ⟨hu,hv,hd,ht⟩ := divide h hl he
+  refine ⟨(mass A x-mass B x)/(2*width A),_,_,hu,hv,?_,?_⟩
+  · rw [hd]
+    exact add_sub_cancel _ _
+  · rw [add_assoc]
+    exact (add_le_add le_rfl ht).trans_eq hc
+
+end DDM.Chain
+
+namespace DDM.InexactXZ
+open DDM.Projection
+variable {V I : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+variable {P : Submodule ℝ V} [P.HasOrthogonalProjection] {Q R : V →L[ℝ] V}
+
+def Local (P : Submodule ℝ V) [P.HasOrthogonalProjection] (Q R : V →L[ℝ] V) : Prop :=
+  (∀ x y, inner ℝ (Q x) y = inner ℝ x (R y)) ∧ (∀ x, Q x-x ∈ P) ∧
+    ∃ θ : ℝ, 0 ≤ θ ∧ θ < 1 ∧ ∀ x, ‖Q x-correct P x‖^2 ≤ θ*‖P.starProjection x‖^2
+
+def change (Q : V →L[ℝ] V) (x : V) := ‖x‖^2-‖Q x‖^2
+def defect (Q R : V →L[ℝ] V) := ContinuousLinearMap.id ℝ V - R.comp Q
+
+theorem pairing (h : Local P Q R) (x y : V) :
+    inner ℝ x (defect Q R y) = inner ℝ x y - inner ℝ (Q x) (Q y) := by
+  change inner ℝ x (y - R (Q y)) = _
+  rw [inner_sub_right, h.1]
+
+theorem defect_apply (h : Local P Q R) (x : V) :
+    inner ℝ (defect Q R x) x = change Q x := by
+  rw [real_inner_comm,pairing h,real_inner_self_eq_norm_sq,real_inner_self_eq_norm_sq,change]
+
+theorem loss_formula (h : Local P Q R) (x : V) :
+    change Q x = ‖P.starProjection x‖^2 - ‖Q x-correct P x‖^2 := by
+  have hu : Q x-correct P x ∈ P := by
+    rw [correct,← sub_add]
+    exact P.add_mem (h.2.1 x) (P.starProjection_apply_mem _)
+  have ho : inner ℝ (correct P x) (Q x-correct P x) = 0 :=
+    P.starProjection_inner_eq_zero x _ hu
+  rw [inner_sub_right,real_inner_self_eq_norm_sq,real_inner_comm] at ho
+  rw [change,norm_sub_sq_real]
+  linarith only [ho,energy P x]
+
+theorem dissipation (h : Local P Q R) :
+    ∃ γ : ℝ, 0 < γ ∧ γ ≤ 1 ∧ ∀ x, γ * ‖P.starProjection x‖^2 ≤ change Q x := by
+  obtain ⟨θ,h0,h1,ht⟩ := h.2.2
+  refine ⟨1-θ,by linarith,by linarith,fun x => ?_⟩
+  rw [loss_formula h]
+  linarith only [ht x]
+
+theorem change_nonneg (h : Local P Q R) (x : V) : 0 ≤ change Q x := by
+  obtain ⟨γ,hg,_,hb⟩ := dissipation h
+  exact (mul_nonneg hg.le (sq_nonneg _)).trans (hb x)
+
+theorem complement_fixed (h : Local P Q R) (x : V) :
+    Q (correct P x) = correct P x := by
+  have he : P.starProjection (correct P x) = 0 := by
+    rw [correct,map_sub,Submodule.starProjection_eq_self_iff.mpr
+      (P.starProjection_apply_mem x),sub_self]
+  obtain ⟨θ,_,_,ht⟩ := h.2.2
+  have hv := ht (correct P x)
+  rw [he, norm_zero, zero_pow (by decide : 2 ≠ 0),mul_zero,
+    show correct P (correct P x) = correct P x by unfold correct at he ⊢; rw [he,sub_zero]] at hv
+  exact sub_eq_zero.mp (norm_eq_zero.mp (sq_eq_zero_iff.mp (le_antisymm hv (sq_nonneg _))))
+
+theorem reverse_local (h : Local P Q R) (y : V) : R y-y ∈ P := by
+  let z := R y-y
+  have hm : inner ℝ (correct P z) z = 0 := by
+    change inner ℝ (correct P z) (R y-y) = 0
+    rw [inner_sub_right,← h.1,complement_fixed h,sub_self]
+  have ho : inner ℝ (correct P z) (P.starProjection z) = 0 :=
+    P.starProjection_inner_eq_zero z _ (P.starProjection_apply_mem _)
+  have ht : ‖correct P z‖^2 = 0 := by
+    rw [← real_inner_self_eq_norm_sq]
+    nth_rw 2 [correct]
+    rw [inner_sub_right,hm,ho,sub_self]
+  have he : z = P.starProjection z := sub_eq_zero.mp (norm_eq_zero.mp (sq_eq_zero_iff.mp ht))
+  change z ∈ P
+  rw [he]
+  exact P.starProjection_apply_mem z
+
+theorem range_local (h : Local P Q R) (x : V) : defect Q R x ∈ P := by
+  change x-R (Q x) ∈ P
+  rw [← sub_add_sub_cancel x (Q x) (R (Q x))]
+  exact P.add_mem (by simpa only [neg_sub] using P.neg_mem (h.2.1 x))
+    (by simpa only [neg_sub] using P.neg_mem (reverse_local h (Q x)))
+
+theorem local_kernel (h : Local P Q R) {x : V} (hx : x ∈ P) (he : defect Q R x = 0) :
+    x = 0 := by
+  obtain ⟨γ,hg,_,hb⟩ := dissipation h
+  have hm := hb x
+  rw [Submodule.starProjection_eq_self_iff.mpr hx,←defect_apply h,he,inner_zero_left] at hm
+  exact norm_eq_zero.mp (sq_eq_zero_iff.mp (le_antisymm
+    (le_of_mul_le_mul_left (by rwa [mul_zero]) hg) (sq_nonneg _)))
+
+def relax (P : Submodule ℝ V) [P.HasOrthogonalProjection] (ω : ℝ) :=
+  ContinuousLinearMap.id ℝ V - ω • P.starProjection
+
+theorem damped (P : Submodule ℝ V) [P.HasOrthogonalProjection] {ω : ℝ}
+    (h1 : 0 < ω) (h2 : ω < 2) : Local P (relax P ω) (relax P ω) := by
+  refine ⟨?_,?_,(1-ω)^2,sq_nonneg _,by nlinarith,?_⟩
+  · intro x y
+    have hx := P.starProjection_inner_eq_zero x _ (P.starProjection_apply_mem y)
+    have hy := P.starProjection_inner_eq_zero y _ (P.starProjection_apply_mem x)
+    rw [inner_sub_left,sub_eq_zero] at hx
+    rw [inner_sub_left,real_inner_comm _ y,real_inner_comm _ (P.starProjection y),sub_eq_zero] at hy
+    change inner ℝ (x - ω • P.starProjection x) y = inner ℝ x (y - ω • P.starProjection y)
+    rw [inner_sub_left,inner_sub_right,real_inner_smul_left,real_inner_smul_right,hx,hy]
+  · intro x
+    change x - ω • P.starProjection x - x ∈ P
+    rw [sub_right_comm,sub_self,zero_sub]
+    exact P.neg_mem (P.smul_mem _ (P.starProjection_apply_mem _))
+  · intro x
+    have he : relax P ω x - correct P x = (1-ω) • P.starProjection x := by
+      change x - ω • P.starProjection x - (x - P.starProjection x) = _
+      rw [sub_smul,one_smul]
+      abel
+    rw [he,norm_smul,Real.norm_eq_abs,mul_pow,sq_abs]
+
+theorem onto [CompleteSpace V] (L : V →L[ℝ] V) {γ : ℝ} (hg : 0 < γ)
+    (hb : ∀ x, γ * ‖x‖^2 ≤ inner ℝ (L x) x) (u : V) : ∃ x, L x = u := by
+  let B := (innerSL ℝ).comp L
+  have hc : IsCoercive B := by
+    refine ⟨γ,hg,fun x => ?_⟩
+    change γ * ‖x‖ * ‖x‖ ≤ inner ℝ (L x) x
+    rw [mul_assoc,←sq]
+    exact hb x
+  obtain ⟨x,hx,_⟩ := weak_solution hc u
+  refine ⟨x,?_⟩
+  have he := hx (L x-u)
+  change inner ℝ (L x) (L x-u) = _ at he
+  have hz : ‖L x-u‖^2 = 0 := by
+    rw [←real_inner_self_eq_norm_sq,inner_sub_left,he,sub_self]
+  exact sub_eq_zero.mp (norm_eq_zero.mp (sq_eq_zero_iff.mp hz))
+
+theorem inverse_local [CompleteSpace V] (h : Local P Q R) {u : V} (hu : u ∈ P) :
+    ∃! z, z ∈ P ∧ defect Q R z = u := by
+  let L := defect Q R + (ContinuousLinearMap.id ℝ V - P.starProjection)
+  obtain ⟨γ,hg,h1,hb⟩ := dissipation h
+  have hc : ∀ x, γ * ‖x‖^2 ≤ inner ℝ (L x) x := by
+    intro x
+    have ho : inner ℝ (correct P x) (P.starProjection x) = 0 :=
+      P.starProjection_inner_eq_zero x _ (P.starProjection_apply_mem x)
+    have he : inner ℝ (correct P x) x = ‖correct P x‖^2 := by
+      rw [←real_inner_self_eq_norm_sq]
+      conv => rhs; arg 3; rw [correct]
+      rw [inner_sub_right,ho,sub_zero]
+    change γ*‖x‖^2 ≤ inner ℝ (defect Q R x + correct P x) x
+    rw [inner_add_left,defect_apply h,he]
+    linarith only [hb x,congrArg (fun t => γ*t) (energy P x),
+      mul_le_mul_of_nonneg_right h1 (sq_nonneg ‖correct P x‖)]
+  obtain ⟨z,hz⟩ := onto L hg hc u
+  change defect Q R z + (z - P.starProjection z) = u at hz
+  have hm : z ∈ P := by
+    have he : z = (u - defect Q R z) + P.starProjection z := by rw [←hz]; abel
+    rw [he]
+    exact P.add_mem (P.sub_mem hu (range_local h z)) (P.starProjection_apply_mem _)
+  rw [Submodule.starProjection_eq_self_iff.mpr hm,sub_self,add_zero] at hz
+  refine ⟨z,⟨hm,hz⟩,fun y hy => ?_⟩
+  exact sub_eq_zero.mp (local_kernel h (P.sub_mem hy.1 hm) (by rw [map_sub,hy.2,hz,sub_self]))
+
+end DDM.InexactXZ
+
+namespace DDM.InexactXZ
+open DDM.Projection
+variable {V I : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+variable {P : Submodule ℝ V} [P.HasOrthogonalProjection] {Q R : V →L[ℝ] V}
+
+theorem cross (h : Local P Q R) (x z : V) :
+    change Q (x-z) = change Q x - 2*inner ℝ x (defect Q R z) + change Q z := by
+  rw [pairing h,change,change,change,map_sub,norm_sub_sq_real,norm_sub_sq_real]
+  ring
+
+theorem payment (h : Local P Q R) (x : V) :
+    defect Q R (P.starProjection x) = defect Q R x ∧
+    change Q (P.starProjection x) = change Q x := by
+  have hn : ∀ y, inner ℝ (x - P.starProjection x) (defect Q R y) = 0 :=
+    fun y => P.starProjection_inner_eq_zero x _ (range_local h y)
+  have hs : ∀ y z, inner ℝ y (defect Q R z) = inner ℝ z (defect Q R y) := by
+    intro y z
+    rw [pairing h,pairing h,real_inner_comm y z,real_inner_comm (Q y) (Q z)]
+  have he : defect Q R (x-P.starProjection x) = 0 := by
+    let v := defect Q R (x-P.starProjection x)
+    have ht : inner ℝ v v = 0 := (hs v (x-P.starProjection x)).trans (hn v)
+    rw [real_inner_self_eq_norm_sq] at ht
+    exact norm_eq_zero.mp (sq_eq_zero_iff.mp ht)
+  rw [map_sub,sub_eq_zero] at he
+  refine ⟨he.symm,?_⟩
+  have ht := hn x
+  rw [inner_sub_left,sub_eq_zero] at ht
+  rw [← defect_apply h,← defect_apply h,←he,real_inner_comm,←ht,real_inner_comm]
+
+variable (W : I → Submodule ℝ V) [∀ i, (W i).HasOrthogonalProjection]
+variable (J K : I → V →L[ℝ] V)
+
+def Sweep : List I → V →L[ℝ] V
+  | [] => ContinuousLinearMap.id ℝ V
+  | i::l => (Sweep l).comp (J i)
+
+def Loss : List I → V →L[ℝ] V
+  | [] => 0
+  | i::l => defect (J i) (K i) + (K i).comp ((Loss l).comp (J i))
+
+def Cost : List I → V → ℝ → Prop
+  | [], u, d => u = 0 ∧ d = 0
+  | i::l, u, d => ∃ w z e, z ∈ W i ∧ u = defect (J i) (K i) z + K i w ∧
+      Cost l w e ∧ d = change (J i) z + e
+
+def Valid : Prop := ∀ i, Local (W i) (J i) (K i)
+
+theorem telescope (i : I) (l : List I) (x : V) :
+    change (Sweep J (i::l)) x = change (J i) x + change (Sweep J l) (J i x) := by
+  simp only [change,Sweep,ContinuousLinearMap.comp_apply]
+  ring
+
+theorem positive (h : Valid W J K) (l : List I) (x : V) : 0 ≤ change (Sweep J l) x := by
+  induction l generalizing x with
+  | nil => simp [Sweep,change]
+  | cons i l ih => rw [telescope]; exact add_nonneg (change_nonneg (h i) x) (ih _)
+
+theorem quadratic (h : Valid W J K) (l : List I) (x : V) :
+    inner ℝ (Loss J K l x) x = change (Sweep J l) x := by
+  induction l generalizing x with
+  | nil => simp [Loss,Sweep,change]
+  | cons i l ih =>
+    rw [Loss,telescope]
+    change inner ℝ (defect (J i) (K i) x + K i (Loss J K l (J i x))) x = _
+    rw [inner_add_left,defect_apply (h i),real_inner_comm _ (K i _),
+      ←(h i).1,real_inner_comm _ (J i x),ih]
+
+theorem bound (h : Valid W J K) (l : List I) (x : V) {u : V} {d : ℝ}
+    (hs : Cost W J K l u d) :
+    2*inner ℝ x u ≤ change (Sweep J l) x + d := by
+  induction l generalizing x u d with
+  | nil =>
+    rw [Cost] at hs
+    simp [hs.1,hs.2,Sweep,change]
+  | cons i l ih =>
+    rw [Cost] at hs
+    obtain ⟨w,z,e,_,rfl,ht,rfl⟩ := hs
+    have hz := change_nonneg (h i) (x-z)
+    rw [cross (h i)] at hz
+    rw [inner_add_right,←(h i).1,telescope]
+    linarith only [hz,ih (J i x) ht]
+
+theorem realize (h : Valid W J K) (l : List I) (x : V) :
+    Cost W J K l (Loss J K l x) (change (Sweep J l) x) := by
+  induction l generalizing x with
+  | nil => simp [Cost,Sweep,Loss,change]
+  | cons i l ih =>
+    rw [Cost]
+    refine ⟨_,(W i).starProjection x,_,(W i).starProjection_apply_mem _,?_,ih (J i x),?_⟩
+    · rw [Loss,(payment (h i) x).1]
+      rfl
+    · rw [telescope,(payment (h i) x).2]
+
+theorem represent [CompleteSpace V] (h : Valid W J K) (l : List I) (u : V) :
+    (∃ d, Cost W J K l u d) ↔ u ∈ XZ.total W l := by
+  induction l generalizing u with
+  | nil => simp [Cost,XZ.total]
+  | cons i l ih =>
+    rw [XZ.total,Submodule.mem_sup]
+    constructor
+    · rintro ⟨d,hd⟩
+      rw [Cost] at hd
+      obtain ⟨w,z,e,_,rfl,ht,_⟩ := hd
+      exact ⟨defect (J i) (K i) z + (K i w-w),
+        (W i).add_mem (range_local (h i) z) (reverse_local (h i) w),
+        w,(ih w).mp ⟨e,ht⟩,by abel⟩
+    · rintro ⟨v,hv,w,hw,rfl⟩
+      obtain ⟨e,ht⟩ := (ih w).mpr hw
+      obtain ⟨z,⟨hz,he⟩,_⟩ :=
+        inverse_local (h i) ((W i).sub_mem hv (reverse_local (h i) w))
+      exact ⟨_,w,z,e,hz,by rw [he]; abel,ht,rfl⟩
+
+end DDM.InexactXZ
+
+namespace DDM.InexactXZ
+open DDM.Projection
+variable {V I : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+variable {P : Submodule ℝ V} [P.HasOrthogonalProjection] {Q R : V →L[ℝ] V}
+variable (W : I → Submodule ℝ V) [∀ i, (W i).HasOrthogonalProjection]
+variable (J K : I → V →L[ℝ] V)
+
+def Budget (l : List I) (c : ℝ) : Prop :=
+  1 ≤ c ∧ ∀ u, ∃ d, Cost W J K l u d ∧ d ≤ c * ‖u‖^2
+
+omit [∀ i, (W i).HasOrthogonalProjection] in
+theorem rescale (l : List I) {u : V} {d : ℝ} (hs : Cost W J K l u d) (a : ℝ) :
+    Cost W J K l (a • u) (a^2*d) := by
+  induction l generalizing u d with
+  | nil =>
+    rw [Cost] at hs
+    simp [Cost,hs.1,hs.2]
+  | cons i l ih =>
+    rw [Cost] at hs ⊢
+    obtain ⟨w,z,e,hz,rfl,ht,rfl⟩ := hs
+    refine ⟨a • w, a • z, a^2 * e,(W i).smul_mem a hz,?_,ih ht,?_⟩
+    · rw [smul_add,map_smul,map_smul]
+    · rw [change,change,map_smul,norm_smul,norm_smul,Real.norm_eq_abs,mul_pow,mul_pow,sq_abs]
+      ring
+
+theorem scale (L : V →L[ℝ] V) (x : V) (a : ℝ) :
+    change L (a • x) = a^2 * change L x := by
+  rw [change,change,map_smul,norm_smul,norm_smul,Real.norm_eq_abs,mul_pow,mul_pow,sq_abs,mul_sub]
+
+theorem dominates (h : Valid W J K) (l : List I) {u : V} {d : ℝ}
+    (hs : Cost W J K l u d) : ‖u‖^2 ≤ d := by
+  have he := bound W J K h l u hs
+  rw [real_inner_self_eq_norm_sq,change] at he
+  linarith only [he,sq_nonneg ‖Sweep J l u‖]
+
+theorem necessary (h : Valid W J K) (l : List I) {c : ℝ} (hc : Budget W J K l c)
+    (x : V) : ‖x‖^2 ≤ c*change (Sweep J l) x := by
+  obtain ⟨d,hs,hd⟩ := hc.2 x
+  have he := bound W J K h l (c • x) hs
+  rw [real_inner_smul_left,real_inner_self_eq_norm_sq,scale] at he
+  apply (mul_le_mul_iff_right₀ (show 0 < c by linarith [hc.1])).mp
+  linarith only [he,hd]
+
+variable [CompleteSpace V]
+
+theorem solve (h : Valid W J K) (l : List I) {c : ℝ} (hc : 0 < c)
+    (hb : ∀ x, ‖x‖^2 ≤ c*change (Sweep J l) x) (u : V) :
+    ∃ x, Loss J K l x = u := by
+  apply onto _ (inv_pos.mpr hc) _ u
+  intro x
+  rw [quadratic W J K h,inv_mul_le_iff₀ hc]
+  exact hb x
+
+theorem threshold (h : Valid W J K) (l : List I) {c : ℝ} (hc : 1 ≤ c) :
+    Budget W J K l c ↔ ∀ x, ‖x‖^2 ≤ c*change (Sweep J l) x := by
+  refine ⟨necessary W J K h l,fun hb => ⟨hc,fun u => ?_⟩⟩
+  have hp : 0 < c := by linarith
+  obtain ⟨x,rfl⟩ := solve W J K h l hp hb u
+  refine ⟨_,realize W J K h l x,?_⟩
+  have hs := sq_nonneg ‖x-c • Loss J K l x‖
+  rw [norm_sub_sq_real,real_inner_smul_right,real_inner_comm,quadratic W J K h,
+    norm_smul,Real.norm_eq_abs,abs_of_pos hp,mul_pow] at hs
+  apply (mul_le_mul_iff_right₀ hp).mp
+  linarith only [hs,hb x]
+
+theorem norm_iff (h : Valid W J K) (l : List I) {c : ℝ} (hc : 1 ≤ c) :
+    Budget W J K l c ↔ ‖Sweep J l‖^2 ≤ 1-1/c := by
+  have hp : 0 < c := by linarith
+  have hr : 0 ≤ 1-1/c := sub_nonneg.mpr ((div_le_iff₀ hp).mpr (by linarith))
+  rw [threshold W J K h l hc,XZ.op_sq _ hr]
+  apply forall_congr'
+  intro x
+  rw [change,sub_mul,one_mul,le_sub_comm,one_div,inv_mul_le_iff₀ hp]
+
+theorem coercive (h : Valid W J K) (l : List I) (cover : XZ.total W l = ⊤) :
+    ∃ c : ℝ, Budget W J K l c := by
+  have hs : ∀ u, ∃ d, Cost W J K l u d :=
+    fun u => (represent W J K h l u).mpr (by rw [cover];trivial)
+  let F := fun z : {x : V // change (Sweep J l) x ≤ 1} => innerSL ℝ z.val
+  have he : ∀ u : V, ∃ C, ∀ i, ‖F i u‖ ≤ C := by
+    intro u
+    obtain ⟨d,hd⟩ := hs u
+    refine ⟨(1+d)/2,fun ⟨x,hx⟩ => ?_⟩
+    change ‖inner ℝ x u‖ ≤ _
+    rw [Real.norm_eq_abs,abs_le]
+    have ha := bound W J K h l ((-1 : ℝ) • x) hd
+    rw [real_inner_smul_left,scale] at ha
+    constructor <;> linarith only [ha,hx,bound W J K h l x hd]
+  obtain ⟨M,hm⟩ := banach_steinhaus (g := F) he
+  have hc : 1 ≤ 1+M^2 := le_add_of_nonneg_right (sq_nonneg _)
+  refine ⟨_,(threshold W J K h l hc).mpr (fun x => ?_)⟩
+  rcases (positive W J K h l x).eq_or_lt with h0|h0
+  · obtain ⟨d,hd⟩ := hs x
+    rw [←h0,mul_zero]
+    by_contra! hp
+    have ht := bound W J K h l (((d+1)/‖x‖^2) • x) hd
+    rw [real_inner_smul_left,real_inner_self_eq_norm_sq,scale,←h0,mul_zero,
+      div_mul_cancel₀ _ hp.ne'] at ht
+    linarith only [ht,dominates W J K h l hd,hp]
+  · let r := Real.sqrt (change (Sweep J l) x)
+    have hr : 0 < r := Real.sqrt_pos.mpr h0
+    have ht : r^2 = change (Sweep J l) x := Real.sq_sqrt h0.le
+    have hd : change (Sweep J l) (r⁻¹ • x) ≤ 1 := by
+      rw [scale,inv_pow,ht,inv_mul_cancel₀ h0.ne']
+    have hb := hm ⟨_,hd⟩
+    change ‖innerSL ℝ (r⁻¹ • x)‖ ≤ M at hb
+    rw [innerSL_apply_norm,norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr hr),
+      inv_mul_le_iff₀ hr] at hb
+    have hm' := pow_le_pow_left₀ (norm_nonneg _) hb 2
+    rw [mul_pow,ht] at hm'
+    linarith only [hm',h0]
+
+end DDM.InexactXZ
+
+namespace DDM.InexactXZ
+open DDM.Projection
+variable {V I : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+variable {P : Submodule ℝ V} [P.HasOrthogonalProjection] {Q R : V →L[ℝ] V}
+variable (W : I → Submodule ℝ V) [∀ i, (W i).HasOrthogonalProjection]
+variable (J K : I → V →L[ℝ] V)
+
+def costs (l : List I) : Set ℝ :=
+  {d | ∃ u : V, ‖u‖ = 1 ∧ d = sInf {r | Cost W J K l u r}}
+
+variable [CompleteSpace V]
+
+theorem minimum (h : Valid W J K) (l : List I) {c : ℝ} (hc : Budget W J K l c) (u : V) :
+    IsLeast {d | Cost W J K l u d} (sInf {d | Cost W J K l u d}) := by
+  obtain ⟨x,rfl⟩ := solve W J K h l (show 0 < c by linarith [hc.1]) (necessary W J K h l hc) u
+  have he : IsLeast {d | Cost W J K l (Loss J K l x) d} (change (Sweep J l) x) := by
+    refine ⟨realize W J K h l x,fun d hd => ?_⟩
+    have ht := bound W J K h l x (show Cost W J K l (Loss J K l x) d from hd)
+    rw [real_inner_comm,quadratic W J K h] at ht
+    linarith only [ht]
+  rw [he.csInf_eq]
+  exact he
+
+theorem strict_iff (h : Valid W J K) (l : List I) :
+    ‖Sweep J l‖^2 < 1 ↔ XZ.total W l = ⊤ := by
+  constructor
+  · intro hs
+    let c := 1/(1-‖Sweep J l‖^2)
+    have hp : 0 < 1-‖Sweep J l‖^2 := sub_pos.mpr hs
+    have hc : 1 ≤ c := (le_div_iff₀ hp).mpr (by linarith [sq_nonneg ‖Sweep J l‖])
+    have he : Budget W J K l c := (norm_iff W J K h l hc).mpr (by
+      unfold c
+      rw [one_div,one_div,inv_inv,sub_sub_cancel])
+    apply eq_top_iff.mpr
+    intro u _
+    obtain ⟨d,hd,_⟩ := he.2 u
+    exact (represent W J K h l u).mp ⟨d,hd⟩
+  · intro hs
+    obtain ⟨c,hc⟩ := coercive W J K h l hs
+    exact ((norm_iff W J K h l hc.1).mp hc).trans_lt
+      (sub_lt_self _ (one_div_pos.mpr (by linarith [hc.1])))
+
+theorem sharp [Nontrivial V] (h : Valid W J K) (l : List I) (ht : XZ.total W l = ⊤) :
+    IsLeast {c | Budget W J K l c} (sSup (costs W J K l)) := by
+  obtain ⟨C,hC⟩ := coercive W J K h l ht
+  have ub (c : ℝ) (hc : Budget W J K l c) : c ∈ upperBounds (costs W J K l) := by
+    rintro r ⟨u,hu,rfl⟩
+    obtain ⟨d,hd,hb⟩ := hc.2 u
+    rw [hu,one_pow,mul_one] at hb
+    exact ((minimum W J K h l hC u).2 hd).trans hb
+  have hb : BddAbove (costs W J K l) := ⟨C,ub C hC⟩
+  have unit (v : V) (hv : ‖v‖ = 1) : sInf {d | Cost W J K l v d} ∈ costs W J K l :=
+    ⟨v,hv,rfl⟩
+  obtain ⟨x,hx⟩ := exists_ne (0 : V)
+  have he := unit ((‖x‖⁻¹:ℝ) • x) (norm_smul_inv_norm hx)
+  have hl := dominates W J K h l (minimum W J K h l hC ((‖x‖⁻¹:ℝ) • x)).1
+  rw [show ‖(‖x‖⁻¹:ℝ) • x‖ = 1 from norm_smul_inv_norm hx,one_pow] at hl
+  refine ⟨⟨hl.trans (le_csSup hb he), fun u => ?_⟩,fun c hc => csSup_le ⟨_,he⟩ (ub c hc)⟩
+  by_cases hz : u = 0
+  · subst u
+    obtain ⟨d,hd,hb'⟩ := hC.2 0
+    exact ⟨d,hd,by simpa using hb'⟩
+  · let v := (‖u‖⁻¹:ℝ) • u
+    have le := le_csSup hb (unit v (norm_smul_inv_norm hz))
+    have split := rescale W J K l (minimum W J K h l hC v).1 ‖u‖
+    rw [show ‖u‖ • v = u by unfold v; rw [smul_inv_smul₀ (norm_ne_zero_iff.mpr hz)]] at split
+    refine ⟨_,split,?_⟩
+    rw [mul_comm]
+    exact mul_le_mul_of_nonneg_right le (sq_nonneg _)
+
+theorem identity [Nontrivial V] (h : Valid W J K) (l : List I) (ht : XZ.total W l = ⊤) :
+    ‖Sweep J l‖^2 = 1-1/sSup (costs W J K l) := by
+  let r := ‖Sweep J l‖^2
+  have hp : 0 < 1-r := sub_pos.mpr ((strict_iff W J K h l).mpr ht)
+  have nr : 0 ≤ r := sq_nonneg _
+  have h0 : 1 ≤ 1/(1-r) := (le_div_iff₀ hp).mpr (by linarith)
+  have eq : 1-1/(1/(1-r)) = r := by rw [one_div,one_div,inv_inv,sub_sub_cancel]
+  have hl := sharp W J K h l ht
+  have hs : Budget W J K l (sSup (costs W J K l)) := hl.1
+  have he := hl.2 (show Budget W J K l (1/(1-r)) from
+    (norm_iff W J K h l h0).mpr (le_of_eq eq.symm))
+  refine le_antisymm ((norm_iff W J K h l hs.1).mp hs) ?_
+  calc
+    _ ≤ 1-1/(1/(1-r)) := sub_le_sub_left
+      (one_div_le_one_div_of_le (by linarith [hs.1]) he) _
+    _ = _ := eq
+
+end DDM.InexactXZ
+
+namespace DDM.InexactXZ
+open DDM.Projection
+variable {V I : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+variable {P : Submodule ℝ V} [P.HasOrthogonalProjection] {Q R : V →L[ℝ] V}
+
+theorem relax_apply (P : Submodule ℝ V) [P.HasOrthogonalProjection] (ω : ℝ) (x : V) :
+    relax P ω x = x - ω • P.starProjection x := rfl
+
+theorem on_local {z : V} (hz : z ∈ P) (ω : ℝ) : relax P ω z = (1-ω) • z := by
+  rw [relax_apply,Submodule.starProjection_eq_self_iff.mpr hz,sub_smul,one_smul]
+
+theorem local_weight {z : V} (hz : z ∈ P) (ω : ℝ) :
+    defect (relax P ω) (relax P ω) z = (ω*(2-ω)) • z ∧
+    change (relax P ω) z = ω*(2-ω)*‖z‖^2 := by
+  constructor
+  · change z-relax P ω (relax P ω z) = _
+    rw [on_local hz,map_smul,on_local hz,smul_smul]
+    rw [show ω*(2-ω) = 1-(1-ω)*(1-ω) by ring,sub_smul,one_smul]
+  · rw [change,on_local hz,norm_smul,Real.norm_eq_abs,mul_pow,sq_abs]
+    ring
+
+theorem exact_step (P : Submodule ℝ V) [P.HasOrthogonalProjection] (x : V) :
+    relax P 1 x = correct P x := by rw [relax_apply,one_smul,correct]
+
+theorem join_local {u w : V} (hu : u-w ∈ P) :
+    u-correct P w ∈ P := by
+  rw [correct,←sub_add]
+  exact P.add_mem hu (P.starProjection_apply_mem _)
+
+theorem charge {w z : V} (hz : z ∈ P) :
+    ‖z+correct P w‖^2 + ‖P.starProjection w‖^2 = ‖z‖^2 + ‖w‖^2 := by
+  have he : inner ℝ (correct P w) z = 0 := P.starProjection_inner_eq_zero w z hz
+  rw [add_comm z,norm_add_sq_real,he]
+  linarith only [energy P w]
+
+variable (W : I → Submodule ℝ V) [∀ i, (W i).HasOrthogonalProjection]
+
+def exactMap (i : I) : V →L[ℝ] V := relax (W i) 1
+
+theorem exact_valid : Valid W (exactMap W) (exactMap W) :=
+  fun _ => damped _ one_pos (by norm_num)
+
+theorem exact_product (l : List I) (x : V) :
+    Sweep (exactMap W) l x = DDM.Many.sequential W l x := by
+  induction l generalizing x with
+  | nil => rfl
+  | cons i l ih =>
+    rw [Sweep,ContinuousLinearMap.comp_apply,ih,DDM.Many.sequential,exactMap,exact_step]
+
+theorem exact_head (i : I) {z : V} (hz : z ∈ W i) :
+    defect (exactMap W i) (exactMap W i) z = z ∧ change (exactMap W i) z = ‖z‖^2 := by
+  simpa [exactMap,show (2:ℝ)-1 = 1 by norm_num] using local_weight hz 1
+
+theorem exact_cost (l : List I) (u : V) (d : ℝ) :
+    Cost W (exactMap W) (exactMap W) l u d ↔ XZ.Split W l u (d-‖u‖^2) := by
+  induction l generalizing u d with
+  | nil =>
+    simp only [Cost,XZ.Split]
+    constructor <;> rintro ⟨rfl,h⟩ <;> simp_all
+  | cons i l ih =>
+    rw [Cost,XZ.Split]
+    constructor
+    · rintro ⟨w,z,e,hz,rfl,ht,rfl⟩
+      rw [(exact_head W i hz).1,(exact_head W i hz).2,exactMap,exact_step]
+      refine ⟨w,e-‖w‖^2,?_,(ih w e).mp ht,?_⟩
+      · rw [correct,add_sub_assoc,sub_right_comm,sub_self,zero_sub]
+        exact (W i).add_mem hz ((W i).neg_mem ((W i).starProjection_apply_mem _))
+      · linarith only [charge (w:=w) hz]
+    · rintro ⟨w,e,hv,ht,he⟩
+      have hz := join_local hv
+      refine ⟨w,u-correct (W i) w,e+‖w‖^2,hz,?_,(ih w _).mpr ?_,?_⟩
+      · rw [(exact_head W i hz).1,exactMap,exact_step,sub_add_cancel]
+      · rwa [add_sub_cancel_right]
+      · have hb := charge (w:=w) hz
+        rw [sub_add_cancel] at hb
+        rw [(exact_head W i hz).2]
+        linarith only [hb,he]
+
+theorem exact_budget (l : List I) (c : ℝ) :
+    Budget W (exactMap W) (exactMap W) l (1+c) ↔ XZ.Admissible W l c := by
+  constructor
+  · rintro ⟨hc,hs⟩
+    refine ⟨by linarith,fun u => ?_⟩
+    obtain ⟨d,hd,hb⟩ := hs u
+    exact ⟨_,(exact_cost W l u d).mp hd,by linarith only [hb]⟩
+  · rintro ⟨hc,hs⟩
+    refine ⟨by linarith,fun u => ?_⟩
+    obtain ⟨d,hd,hb⟩ := hs u
+    exact ⟨d+‖u‖^2,(exact_cost W l u _).mpr (by rwa [add_sub_cancel_right]),
+      by linarith only [hb]⟩
+
+end DDM.InexactXZ
+```
+
+</details>
+
 ## From classical sources to Lean declarations
 
 <p align="center">
@@ -5203,7 +6977,7 @@ Download [the offline explorer](Website/index.html) and open the file in a brows
 
 ## Replaying the proofs and rebuilding the figures
 
-The [first supplement](#replaying-the-additional-proofs) and [transmission proofs](#replaying-the-transmission-proofs) each have a separate replay script. The project pins Lean 4.36.0 and [Mathlib fc4f59e](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). With elan and Python installed, run the kernel checks from the repository root.
+The [first supplement](#replaying-the-additional-proofs), [transmission proofs](#replaying-the-transmission-proofs) and [mesh and inexact proofs](#replaying-the-mesh-and-inexact-proofs) each have a separate replay script. The project pins Lean 4.36.0 and [Mathlib fc4f59e](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). With elan and Python installed, run the kernel checks from the repository root.
 
 ```sh
 python Scripts/verify.py --cache
@@ -5221,6 +6995,6 @@ python Figures/render.py
 
 ## Geometries and algorithms still open in Lean-DDM
 
-The continuous geometric proofs cover intervals, rectangles and a centered disk intersecting a square. For the last geometry the proof uses reflection in a diameter. Moving that cut calls for a different harmonic measure bound. Further work includes trace spaces on general domains, mesh-independent decompositions and switching tests for coupled matrix-valued interface maps. For FETI and BDDC, the open work includes bounding the projection constants on concrete meshes and tracking coarse constraints through a projected Krylov iteration. For learned fields, the full residual test requires FE access. A cheaper certified decision using only partial measurements is still open here. See the [core roadmap](ROADMAP.md). The repository makes no claim of mathematical priority.
+The continuous geometric proofs cover intervals, rectangles and a centered disk intersecting a square. For the last geometry the proof uses reflection in a diameter. Moving that cut calls for a different harmonic measure bound. Further work includes trace spaces on general domains, scalable coarse decompositions on multidimensional meshes with many subdomains and switching tests for coupled matrix-valued interface maps. For FETI and BDDC, the open work includes bounding the projection constants on concrete meshes and tracking coarse constraints through a projected Krylov iteration. For learned fields, the full residual test requires FE access. A cheaper certified decision using only partial measurements is still open here. See the [core roadmap](ROADMAP.md). The repository makes no claim of mathematical priority.
 
 The [MIT LAMM project](https://github.com/lamm-mit/multiscale-fracture-lean) inspired the module tree and the separation of mathematical statements from numerical checks. See the [visualization notice](ThirdParty/LAMM/NOTICE). [Lean-PF](https://github.com/dazhizhao/Lean-PF) inspired the pairing of each result with its formula and figure. The scientific figures use Lean-DDM's own models and computations.
