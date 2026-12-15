@@ -119,3 +119,15 @@ run_cmd do
 #print axioms DDM.Layers.uniform_iff
 #print axioms DDM.Layers.optimal
 #print axioms DDM.Layers.half_fails
+#print axioms DDM.ClosedSum.closed_iff
+#print axioms DDM.ClosedSum.orthogonal_iff
+#print axioms DDM.ClosedSum.convergence
+#print axioms DDM.Cyclic.halperin
+#print axioms DDM.Cyclic.dense_iff
+#print axioms DDM.LocalLimit.local_uniform
+#print axioms DDM.LocalLimit.rectangle
+#print axioms DDM.Samples.accept
+#print axioms DDM.Samples.blind_grid
+#print axioms DDM.Contrast.unique
+#print axioms DDM.Contrast.physical_iff
+#print axioms DDM.Contrast.uniform_range

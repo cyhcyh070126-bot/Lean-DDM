@@ -20,3 +20,8 @@ public import DDM.Conventions
 public import DDM.VonNeumann
 public import DDM.Budget
 public import DDM.Layers
+public import DDM.ClosedSum
+public import DDM.Cyclic
+public import DDM.LocalLimit
+public import DDM.Samples
+public import DDM.Contrast
