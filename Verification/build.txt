@@ -1,9 +1,10 @@
-ℹ [3905/4253] Replayed DDM.Interface
+ℹ [3905/4091] Replayed DDM.Interface
 info: DDM/Interface.lean:69:2: Try this:
   [apply] abel_nf
-✔ [5716/5718] Built DDM (6.3s)
-Build completed successfully (5718 jobs).
-Audited 608 declarations in DDM modules.
+✔ [5716/5720] Built DDM.VonNeumann (6.0s)
+✔ [5718/5720] Built DDM (6.6s)
+Build completed successfully (5720 jobs).
+Audited 633 declarations in DDM modules.
 'FEMNO.convergence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FEMNO.Interface.guarded_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FEMNO.Pair.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -56,3 +57,7 @@ Audited 608 declarations in DDM modules.
 'DDM.Alternating.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DDM.Conventions.half_range' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DDM.Conventions.wider' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.VonNeumann.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.VonNeumann.schwarz_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.VonNeumann.minimizing_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.VonNeumann.schwarz_dense_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

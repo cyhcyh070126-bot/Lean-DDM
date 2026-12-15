@@ -101,3 +101,7 @@ run_cmd do
 #print axioms DDM.Alternating.glue
 #print axioms DDM.Conventions.half_range
 #print axioms DDM.Conventions.wider
+#print axioms DDM.VonNeumann.convergence
+#print axioms DDM.VonNeumann.schwarz_zero_iff
+#print axioms DDM.VonNeumann.minimizing_limit
+#print axioms DDM.VonNeumann.schwarz_dense_iff

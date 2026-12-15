@@ -17,3 +17,4 @@ public import DDM.Refresh
 public import DDM.Alternating
 public import DDM.Robin
 public import DDM.Conventions
+public import DDM.VonNeumann

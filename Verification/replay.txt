@@ -85,3 +85,6 @@ exit 0
 lake env leanchecker -v DDM.Vector
 replaying DDM.Vector
 exit 0
+lake env leanchecker -v DDM.VonNeumann
+replaying DDM.VonNeumann
+exit 0
