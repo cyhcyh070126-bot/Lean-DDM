@@ -1,0 +1,14 @@
+.lake/
+__pycache__/
+*.py[cod]
+*.olean*
+*.ilean
+*.ir
+*.log
+.DS_Store
+.env
+.env.*
+.venv/
+node_modules/
+Website/cache/
+.tmp/
