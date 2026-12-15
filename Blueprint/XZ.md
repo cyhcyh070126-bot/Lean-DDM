@@ -37,3 +37,7 @@ Define $c_0$ as the least nonnegative constant allowing such a split for every $
 ```
 
 The proof does not require a vector attaining the operator norm. It does require exact orthogonal corrections. General local solvers in the 2002 paper require additional analysis.
+
+## Pointwise decay versus a uniform rate
+
+Compare the same ordered sweep with Halperin's strong limit. Its complementary fixed space is the orthogonal complement of the algebraic sum, so strong convergence to zero for every input requires exactly density. Strict operator-norm contraction requires equality of the sum with the whole space. In the dense proper case, each input converges but the norm of a single sweep is one. This is a conditional distinction. A concrete infinite-dimensional pair requires its own construction.

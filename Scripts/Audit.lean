@@ -136,3 +136,9 @@ run_cmd do
 #print axioms DDM.XZ.minimum
 #print axioms DDM.XZ.sharp
 #print axioms DDM.XZ.identity
+#print axioms DDM.SharpDN.extrema
+#print axioms DDM.SharpDN.optimal
+#print axioms DDM.SharpDN.convergence_iff
+#print axioms DDM.SharpDN.dirichlet_neumann
+#print axioms DDM.XZ.strong_iff
+#print axioms DDM.XZ.dense_proper

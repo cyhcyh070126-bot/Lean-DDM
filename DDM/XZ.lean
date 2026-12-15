@@ -348,4 +348,36 @@ theorem identity [Nontrivial V] (l : List I) (ht : total P l = ⊤) :
       (one_div_le_one_div_of_le (by linarith [hs.1]) (add_le_add le_rfl e)) _
     _ = _ := eq
 
+omit [CompleteSpace V] [∀ i, (P i).HasOrthogonalProjection] in
+theorem total_orthogonal (l : List I) (y : V) :
+    y ∈ (total P l)ᗮ ↔ ∀ i ∈ l, y ∈ (P i)ᗮ := by
+  induction l with
+  | nil => simp [total,Submodule.bot_orthogonal_eq_top]
+  | cons i l ih =>
+    rw [total,← Submodule.inf_orthogonal,Submodule.mem_inf,ih]
+    simp only [List.forall_mem_cons]
+
+open Filter Topology
+
+theorem strong_iff (l : List I) :
+    (∀ x : V, Tendsto (fun n : ℕ => (sequential P l)^[n] x) atTop (𝓝 0)) ↔
+      (total P l).topologicalClosure = ⊤ := by
+  have e : (total P l)ᗮ = (⨆ i : {i // i ∈ l}, P i.val)ᗮ := by
+    rw [← Submodule.iInf_orthogonal]
+    ext y
+    rw [total_orthogonal,Submodule.mem_iInf]
+    exact ⟨fun h i => h i i.property, fun h i hi => h ⟨i,hi⟩⟩
+  rw [Cyclic.dense_iff,← Submodule.orthogonal_orthogonal_eq_closure,
+    ← Submodule.orthogonal_orthogonal_eq_closure,e]
+
+theorem dense_proper (l : List I) (hd : (total P l).topologicalClosure = ⊤)
+    (hp : total P l ≠ ⊤) :
+    (∀ x : V, Tendsto (fun n : ℕ => (sequential P l)^[n] x) atTop (𝓝 0)) ∧
+    ‖product P l‖ = 1 := by
+  refine ⟨(strong_iff P l).mpr hd,le_antisymm ?_ ?_⟩
+  · apply (product P l).opNorm_le_bound zero_le_one
+    simpa only [one_mul] using nonexpansive P l
+  · have h := le_of_not_gt (mt (strict_iff P l).mp hp)
+    exact (sq_le_sq₀ zero_le_one (norm_nonneg _)).mp (by simpa only [one_pow] using h)
+
 end DDM.XZ
