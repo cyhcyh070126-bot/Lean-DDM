@@ -1,9 +1,9 @@
-ℹ [3905/4273] Replayed DDM.Interface
+ℹ [3905/4357] Replayed DDM.Interface
 info: DDM/Interface.lean:69:2: Try this:
   [apply] abel_nf
-✔ [5062/5064] Built DDM (6.0s)
-Build completed successfully (5064 jobs).
-Audited 301 declarations in DDM modules.
+✔ [5072/5074] Built DDM (5.8s)
+Build completed successfully (5074 jobs).
+Audited 384 declarations in DDM modules.
 'FEMNO.convergence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FEMNO.Interface.guarded_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FEMNO.Pair.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -25,3 +25,11 @@ Audited 301 declarations in DDM modules.
 'DDM.Modes.robin_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DDM.Vector.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DDM.Vector.anchored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.MatrixEnergy.energy_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.MatrixEnergy.closed_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.MatrixEnergy.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.MatrixEnergy.rescaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.MatrixEnergy.matched_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Assembly.assembled_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Many.parallel_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Many.sequential_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

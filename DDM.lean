@@ -9,3 +9,6 @@ public import DDM.Stable
 public import DDM.Multisecant
 public import DDM.Modes
 public import DDM.Vector
+public import DDM.MatrixEnergy
+public import DDM.Assembly
+public import DDM.Many

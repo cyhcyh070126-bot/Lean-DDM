@@ -70,3 +70,11 @@ run_cmd do
 #print axioms DDM.Modes.robin_optimum
 #print axioms DDM.Vector.sharp
 #print axioms DDM.Vector.anchored
+#print axioms DDM.MatrixEnergy.energy_step
+#print axioms DDM.MatrixEnergy.closed_loop
+#print axioms DDM.MatrixEnergy.obstruction
+#print axioms DDM.MatrixEnergy.rescaling
+#print axioms DDM.MatrixEnergy.matched_step
+#print axioms DDM.Assembly.assembled_limit
+#print axioms DDM.Many.parallel_limit
+#print axioms DDM.Many.sequential_limit
