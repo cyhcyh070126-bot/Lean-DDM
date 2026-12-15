@@ -132,3 +132,13 @@ Rechecked all 23 source-file fingerprints using the local editions. Verified the
 ### Remaining problems
 
 The next targets include a nonzero common projection space, the sharp two-space angle rate, disk boundary control for the historical geometry, mesh-uniform additive and two-level estimates, floating interface nullspaces, constrained methods and inexact local corrections. See the [ordered priorities](ROADMAP.md). Further solver experiments are deferred while filling classical gaps. The fixed-grid refit remains a regression check.
+
+## 2026-12-15 · Overlapping finite elements and five research figures
+
+Reorganized the [overview](README.md) around the mathematical claims. The [plotting notes](Figures/README.md) connect the existing Lean declarations to data, scripts and assumptions. [MIT LAMM](https://github.com/lamm-mit/multiscale-fracture-lean) informed the distinction between proofs and numerical checks. [Lean-PF](https://github.com/dazhizhao/Lean-PF/blob/main/experiments/release_atlas/plots.py) informed the layout of figures, labels and scales. Lean-DDM supplies its own numerical fields and curves.
+
+Added the overlapping P1 experiment on a rectangle with prescribed harmonic data. The discrete two-mode recurrence matched the returned trace for 279 pairs of subdomain solves within absolute tolerance $3\times10^{-12}$. For widths $1/16,1/8,1/4,1/2$ the first completed sweep counts to nodal error at most $10^{-8}$ were 48, 25, 13 and 7 on each mesh. The first-mode factor differences fell by approximately four with each refinement. These are measurements for a fixed domain and trace. The derivation for the nodal stencil is written in the figure notes. It remains outside the Lean proof graph.
+
+Rechecked `python Experiments/check.py --check`, `python Experiments/trace_operator.py --check`, `python Figures/render.py --check`, `python Figures/render.py --test`, `python Scripts/site.py --check` and `python Scripts/check_classical.py`. Reviewed all twenty panels at README width. The PNG and SVG exports use the same data. A portable CI step checks numerical agreement, panel headers, shared keys and rendering. Byte comparisons depend on the reference font and rendering environment.
+
+No Lean statements, axioms or dependency edges changed. The next numerical-analysis task is to derive the discrete stencil recurrence and a nodal estimate formally, keeping interpolation error separate. The broader [research priorities](ROADMAP.md) remain open.

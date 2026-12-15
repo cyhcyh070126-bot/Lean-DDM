@@ -9,6 +9,7 @@ on:
       - '**.json'
       - 'Scripts/**'
       - 'Experiments/**'
+      - 'Figures/**'
       - 'Website/**'
       - 'ThirdParty/**'
       - '.github/workflows/check.yml'
@@ -31,6 +32,10 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/trace"
           "$RUNNER_TEMP/trace/bin/python" -m pip install --only-binary=:all: -r Experiments/requirements.txt
           "$RUNNER_TEMP/trace/bin/python" Experiments/trace_operator.py --check
+      - name: Check overlapping finite elements and render all five figures
+        run: |
+          "$RUNNER_TEMP/trace/bin/python" -m pip install --only-binary=:all: -r Figures/requirements.txt
+          "$RUNNER_TEMP/trace/bin/python" Figures/render.py --test
   kernel:
     runs-on: ubuntu-latest
     timeout-minutes: 30
