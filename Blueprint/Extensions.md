@@ -1,30 +1,28 @@
-# 从两个投影到多列界面校正
+# Projection, acceleration and operator perturbations
 
-## 稳定分解与加法 Schwarz
+## Two-space splitting
 
-假设任意 $x$ 可写为 $u+v$，其中 $u\in P,v\in Q$，满足 $\|u\|^2+\|v\|^2\le C\|x\|^2$，$C\ge1$。用正交性把 $\langle x,u\rangle$ 改写为 $\langle Px,u\rangle$。对 $\|CPx-u\|^2$ 和 $\|CQx-v\|^2$ 展开，合并给出 $\|x\|^2\le C(\|Px\|^2+\|Qx\|^2)$。乘法 Schwarz 代入已有界。加法步 $x^+=x-\frac12(Px+Qx)$ 是两个单独校正的中点。用平行四边形公式和单次正交能量恒等式得 $\|x^+\|^2\le(1-1/(2C))\|x\|^2$。目标是充分界，尚不求任意子空间数目的最优常数。网格无关性另需构造具体分解。
+Suppose $x=u+v$, with $u,v$ in the ranges of orthogonal projections $P,Q$ and $\|u\|^2+\|v\|^2\le C\|x\|^2$, $C\ge1$. Orthogonality gives $\langle x,u\rangle=\langle Px,u\rangle$. Expanding the squares of $CPx-u$ and $CQx-v$ gives $\|x\|^2\le C(\|Px\|^2+\|Qx\|^2)$. The averaged step $x^+=x-\frac12(Px+Qx)$ is the midpoint of the corrected vectors. The parallelogram identity yields $\|x^+\|^2\le(1-1/(2C))\|x\|^2$. See [Stable.lean](../DDM/Stable.lean) and [the finite family argument](Many.md).
 
-## 多列 IQN–ILS 的可核验残差
+## Multiple IQN–ILS history columns
 
-取真实仿射残差 $r(y)=Ay-b$，历史输入组合 $Uc$，观测到的当前残差 $\hat r=r(y)+\delta$，观测残差列组合 $Vc$。约定输出历史差为 $W=U+V$。以 $\ell=\hat r+Vc$ 记最小二乘剩余量，$d=Vc-A(Uc)$ 记历史误差。代入 $y^+=y+\hat r+Wc$ 得
+Let $r(y)=Ay-b$, $\hat r=r(y)+\delta$, and let $U,V$ hold input and observed residual differences. Output differences form $W=U+V$. Set $\ell=\hat r+Vc$ and $d=Vc-A(Uc)$. Substitution into $y^+=y+\hat r+Wc$ gives
 
 $$r(y^+)=\ell+A\ell-\delta-d,\qquad
 \|r(y^+)\|\le(1+M)\|\ell\|+\|\delta\|+\|d\|,\quad\|Av\|\le M\|v\|.$$
 
-无须假定历史列满秩。若存在剩余量为零的系数，任意最小二乘解均达到零剩余量。此时只有 $\delta+d=0$ 才能推出真实平衡。对固定偏移，历史差可能完全准确，当前偏移仍然存在。任意线性组合空间允许多列和截断后的历史，不涉及 QR 实现的浮点误差。该模型用固定点残差 $G-I$，不能直接与反力残差等同。
-## 区间内任意模态的鲁棒松弛与 Robin 传输
+No column independence is required. When zero remainder is attainable every least-squares minimizer attains it. In that case exact balance holds iff $\delta+d=0$. See [Multisecant.lean](../DDM/Multisecant.lean).
 
-在已解耦的实标量模态上，考虑正谱区间 $[a,b]$。令每个模态的误差映射为 $x\mapsto(1-g\lambda)x-g e(x)$，$e$ 的 Lipschitz 界为 $L\ge0$，且 $g>0$。由已证的尖锐扰动界，固定 $\lambda$ 的最坏因子为 $|1-g\lambda|+gL$。在区间端点取到最大值
+## Independent modes and Robin reflection
 
-$$\max\{1-g(a-L),g(b+L)-1\}.$$
+For $0<a\le b$, gain $g>0$ and normalized slope bound $L\ge0$, the worst endpoint envelope is $\max\{1-g(a-L),g(b+L)-1\}$. A strict common contraction exists for the given gain iff $L<a$ and $g(b+L)<2$. When $L<a$, balancing the branches yields $g_*=2/(a+b)$ and factor $(b-a+2L)/(a+b)$.
 
-当 $L<a$，两支交点 $g_*=2/(a+b)$ 给出最坏因子 $(b-a+2L)/(a+b)$。存在共同的严格收缩因子当且仅当 $L<a$ 且 $g(b+L)<2$。这里 $L$ 是归一化后的模态误差斜率界，尚未推出一般非正规矩阵或跨模态网络的等价结论。
+The single reflection $R(p,t)=(p-t)/(p+t)$ decreases in $t$ and increases in $p>0$. Its maximum magnitude over $[a,b]$ is $\max\{R(p,a),-R(p,b)\}$. Matching the branches gives $p=\sqrt{ab}$. [Modes.lean](../DDM/Modes.lean) treats the scalar symbol without an overlap exponential or a PDE Fourier reduction.
 
-另取一个 Robin 反射系数 $R(p,t)=(p-t)/(p+t)$，$p>0$。它关于 $t$ 单调递减，关于 $p$ 单调递增。故 $\max_{t\in[a,b]} |R(p,t)|=\max\{R(p,a),-R(p,b)\}$。两支相等给出 $p^2=ab$，以正平方根为极小点。该标量模型没有重叠指数项，没有证明 PDE 的频域化。
-## 允许跨模态耦合的算子扰动
+## Coupled perturbations
 
-令 $T$ 是任意实赋范空间上的线性自映射。研究 $F_e(x)=Tx-g e(x)$，$g,L\ge0$，$e$ 遍历所有全局 $L$-Lipschitz 映射。希望证明统一因子为 $r$ 的充要条件
+For a linear self-map $T$ of a real normed space let $F_e(x)=Tx-ge(x)$, $g,L\ge0$. A common Lipschitz bound $r$ over all globally $L$-Lipschitz errors is equivalent to
 
-$$\forall v,\quad\|Tv\|+gL\|v\|\le r\|v\|.$$
+$$\forall v,\qquad\|Tv\|+gL\|v\|\le r\|v\|.$$
 
-一边用三角不等式。另一边对每个固定的 $v$ 选取最不利扰动。若 $Tv\ne0$，取 $u=Tv/\|Tv\|$ 与 $e(y)=-L\|y\|u$，用反三角不等式检查它属于允许集合。若 $Tv=0$，取 $e(y)=Ly$。量词次序至关重要，最不利映射可以随测试方向改变。对 $T=I-gK$ 得到向量界面的检验式。参考解处偏移必须单独控制。
+The triangle inequality proves sufficiency. For each fixed $v$ with $Tv\ne0$, choose $u=Tv/\|Tv\|$ and $e(y)=-L\|y\|u$. The reverse triangle inequality checks admissibility. If $Tv=0$, use $e(y)=Ly$. The adverse map may depend on the direction. Set $T=I-gK$ for an interface test. Consistency at the desired fixed point remains separate. See [Vector.lean](../DDM/Vector.lean).

@@ -1,31 +1,31 @@
-# 复用上次准确反力，减少每步的参考调用
+# Certifying a cached reaction increment
 
-## 可检查的条件
+[Formal proof](../DDM/Refresh.lean) · [Experiment](../Experiments/README.md)
 
-给定界面刚度 $N\succ0,D\succeq0$ 和载荷 $b,c$。准确位移侧反力为 $r_D(x)=Dx-c$。在参考点 $a$ 保存准确反力 $r_D(a)$。用任意候选反力增量 $h$ 近似 $D(x-a)$。实际算例取 $h=\widehat r_D(x)-\widehat r_D(a)$。令 $P$ 为一固定的线性近似，事先知道
+Let $N\succ0$, $D\succeq0$ and $r_D(x)=Dx-c$. Store the exact reaction $r_D(a)$ at a reference point $a$. A proposal $h$ approximates $D(x-a)$. In the experiment $h=\widehat r_D(x)-\widehat r_D(a)$. Assume a fixed linear approximation $P$ with the offline guarantee
 
-$$Q_N(N^{-1}(P-D)y)\le\beta^2 Q_N(y),\quad \forall y.$$
+$$Q_N(N^{-1}(P-D)y)\le\beta^2 Q_N(y)\quad\text{for all }y.$$
 
-在大规模计算中需另证能廉价获取 $P,\beta$。定义
+Define
 
 $$
 v=N^{-1}(Nx-b+r_D(a)+h),\quad
 s=N^{-1}[h-P(x-a)],\quad
-B=2\left[Q_N(s)+\beta^2Q_N(x-a)\right].
+B=2[Q_N(s)+\beta^2Q_N(x-a)].
 $$
 
-若 $B\le\eta^2 Q_N(v)$，采用 $x^+=x-\omega v$ 并保留 $a$。否则调用准确反力，令 $a^+=x$，以准确修正更新。判定只依赖已存反力、候选增量、线性近似及其界。真实反力仍可用于验算和停止准则。
+When $B\le\eta^2 Q_N(v)$, update $x^+=x-\omega v$ and retain the cache. Otherwise evaluate the exact reaction, set $a^+=x$ and use the exact step. The acceptance decision needs only the cache, proposal, linear approximation and offline bound. Separate diagnostics may still require a true reaction.
 
-## 证明
+## Proof of safety
 
-实际偏差为 $\delta=h-D(x-a)$。写 $t=N^{-1}\delta=s+N^{-1}(P-D)(x-a)$。由 $Q_N(s-u)\ge0$，$Q_N(s+u)\le 2[Q_N(s)+Q_N(u)]$，所以 $Q_N(t)\le B$。候选通过时满足矩阵闭环的相对检验，未通过时准确步也满足。只要缓存的准确反力与参考点一致，用数学归纳验证每一步，套用矩阵收敛结论。这一保证对任意候选增量均成立，并不要求代理正确。算法节省调用的程度依赖代理和证书质量。
+Write $\delta=h-D(x-a)$ and $t=N^{-1}\delta=s+N^{-1}(P-D)(x-a)$. Expanding $Q_N(s-u)\ge0$ gives $Q_N(s+u)\le2[Q_N(s)+Q_N(u)]$. Consequently $Q_N(t)\le B$. Both branches satisfy the [matrix guard](MatrixEnergy.md). Induction preserves cache validity and gives convergence under the same step condition. Proposal accuracy affects how often the fallback runs.
 
-数值实验用初始位移零、$P=J_{\widehat r_D}(0)$，以浮点奇异值估计加小额裕量给出 $\beta$。这里没有形式化验证该奇异值估计，更没有证明网络计算或浮点实现与实数算子完全一致。
+## Sufficient offline tests
 
-## 可交给线性代数检查的充分证书
+With $E=P-D$, consider
 
-记 $E=P-D$。若 $N$ 正定且
+$$M=\begin{pmatrix}N&E\\ E^\top&\beta^2N\end{pmatrix}.$$
 
-$$M=\begin{pmatrix}N&E\\ E^\top&\beta^2N\end{pmatrix}\succeq0,$$
+If $M\succeq0$, evaluate its quadratic form at $(-N^{-1}Ey,y)$ to get the offline bound. An exact Gram factorization $M=G^\top G$ also suffices. Symmetry of $P$ is unnecessary.
 
-则在向量 $(-N^{-1}Ey,y)$ 上考察 $M$ 的二次型，立刻得到上述离线条件。若提供精确 Gram 分解 $M=G^\top G$，半正定性由平方范数推出。这个充分条件不要求 $P$ 对称。数值脚本另用有理消元验算存储的浮点矩阵对应的精确有理数，未在 Lean 内核中验证这些具体数值或其舍入。
+The small experiment takes $P=J_{\widehat r_D}(0)$ and adds a margin to a singular value estimate. Python checks the stored binary64 matrices by rational elimination. The formal results concern the real inequalities. They do not establish rounding guarantees or a cheap way to obtain $P,\beta$ at scale.

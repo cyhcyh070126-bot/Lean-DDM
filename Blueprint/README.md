@@ -1,32 +1,21 @@
-# 证明蓝图 · 第一批目标
+# Mathematical blueprints
 
-以下为待验证的数学设计，状态由构建和审计记录决定。仓库用 DDM 表示域分解，NODD 表示非重叠，NO 表示神经算子。
+These notes explain how the statements fit together. For exact assumptions consult the Lean types linked from the [theorem index](../References/ClassicIndex.md). The [verification map](../Verification/formalization.json) records the classical groups. In this repository DDM means domain decomposition, D–N means Dirichlet–Neumann, and NO denotes a neural operator.
 
-## 分块系统与凝聚
+## Classical problems
 
-设 $K=\left(\begin{smallmatrix}A&B\\B^T&D\end{smallmatrix}\right)$ 为有限实对称正定矩阵。将内部向量嵌入为 $(u,0)$ 得 $A\succ0$，从而可逆。第一行消元给出 $u=A^{-1}(f-Bv)$。代回第二行得到 $Sv=g-B^TA^{-1}f$，其中 $S=D-B^TA^{-1}B$。反代两行得到充分性。对无载荷二次型配方，余项为 $(u+A^{-1}Bv)^TA(u+A^{-1}Bv)$。故最低值为 $v^TSv$，取到该值的内部位移唯一。代入 $v\ne0$ 得 $S$ 正定。复用 Mathlib 的分块与正定矩阵引理。
+1. [Interval solvers, transmission and orthogonal projections](Classic.md). Compare a sequential sweep with two parallel exchanges. Follow the projected error when the subspaces need only span a dense sum.
+2. [Rectangular Dirichlet data](Rectangle.md). Construct harmonic subproblems, estimate both fields, test a stopping rule and derive an iteration criterion as overlap vanishes.
+3. [Two adjoining materials](Layers.md). Use flux balance to determine the trace and derive the exact relaxation interval for two independent source terms.
+4. [Statement audit](ResearchAudit.md). Inspect quantifiers, source correspondence and dependencies for individual results.
 
-## 交替投影与重叠
+## Algebra and approximate solves
 
-实 Hilbert 空间里，对闭子空间的正交投影 $P$，由正交性分解范数平方。顺序校正 $y=x-Px$ 和 $z=y-Qy$，把两次能量差相加。若两步捕获的能量至少为 $c\|x\|^2$，$0<c\le1$，则 $\|z\|^2\le (1-c)\|x\|^2$。需另证具体子域的稳定常数。
+1. [Condensation and transmission](Derivation.md) derives the Schur system from the block equations and explains why a stationary update can violate balance.
+2. [Projections, modes and multisecants](Extensions.md) and [finite subspaces](Many.md) distinguish geometric convergence estimates from qualitative limits.
+3. [Matrix energy](MatrixEnergy.md), [cached reactions](Refresh.md) and [derivative bounds](Sensitivity.md) state the assumptions needed for different safeguards.
+4. [Reproducible experiments](../Experiments/README.md) test exact rational examples and a trained fixed-grid operator separately.
 
-单位系数一维齐次误差方程在 $(0,a)$ 和 $(b,L)$ 上作仿射延拓，$0<b<a<L$。依次传递的系数为 $b/a$ 和 $(L-a)/(L-b)$。乘积严格介于零与一之间。一轮指两次顺序子域求解。
+## Files used by the explorer
 
-## 非重叠与混合算子
-
-固定刚度 $D,N>0$，位移侧反力 $Dx$，受力侧给出 $(f-Dx-b)/N$。这里 $b$ 是本步的反力偏差。松弛后误差满足 $e^+=q e-\omega b/N$，$q=1-\omega(D+N)/N$。令 $b=0$ 验证严格收缩区间 $0<\omega<2N/(D+N)$ 和一步解 $\omega=N/(D+N)$。另查常偏差与偏差斜率的影响。
-
-设 $|b(x)-b(y)|\le L_b|x-y|$。最坏增益候选为 $|q|+|\omega|L_b/N$，用两个相反斜率的线性扰动测试是否达到。重叠时用第一次传递的位移偏差代替反力偏差，并显式保留第二个延拓系数。两种偏差的量纲不同。只有真解处偏差为零或经额外校正，压缩才可直接给出原问题的收敛。
-
-## 验收与加速
-
-令 $r=F(x), F(z)=0, e=x-z$。若 $\langle e,r\rangle\ge\alpha\|e\|^2$，$\alpha>0$，展开 $\|r-\alpha e\|^2\ge0$ 得 $\alpha^2\|e\|^2\le\|r\|^2$。用真实残差平方作为接受量，若候选未达给定缩减率则切换到具有该保证的后备步。归纳可得几何界。用二自由度有理算例验证非零偏差导致的错误固定点。
-
-界面加速从一维仿射残差开始。用两个历史点构造割线，检查非零分母与符号，再比较单列最小二乘、Aitken 和直接求根。即便精确求得近似残差的根，仍需检验物理残差。多列秩亏和滤波需单独处理。
-
-## 当前实现与阅读方式
-
-- [总推导](Derivation.zh-CN.md) 串联已形式化的特例，原始蓝图保留作设计记录。已证范围以 Lean 源码为准。
-- [稳定分解、IQN 及谱区间](Extensions.md) 与 [多子空间、多子域](Many.md) 补足两条主线。
-- [能量验收](MatrixEnergy.md)、[闭球灵敏度](Sensitivity.md) 和 [反力缓存](Refresh.md) 分开处理不同的误差假设。
-- [逐条来源对照](sources.json) 区分项目推导、背景原文、简化模型与直接复用的 Mathlib 常量。网站通过原始内核类型显示所有绑定参数。
+[Modules](modules.json) supply titles and entry points. [Review notes](review.json) attach individual formulae and proof ideas. [Sources](sources.json) record correspondence with a publication or library lemma. [Classical groups](classic.json) organize statements by question. [Concepts](concepts.json) encode suggested reading order. Only the [kernel export](../Verification/kernel.json) determines formal dependencies.

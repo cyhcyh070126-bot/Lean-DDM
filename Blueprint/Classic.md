@@ -1,106 +1,95 @@
-# 经典 Schwarz 交替法 · 从边值问题到一致收敛
+# Classical Schwarz methods from boundary data to convergence
 
-[项目](../README.md) · [文献](../LiteratureSurvey.md)
+[Home](../README.md) · [Primary sources](../References/Classical.md) · [Statement index](../References/ClassicIndex.md)
 
-考虑实直线上的连续函数 $f$，求 $u''=f$ 在 $[0,L]$ 上满足 $u(0)=g_0,\ u(L)=g_L$ 的经典解。采用可延拓到端点的导数。函数在区间外的值不参与解的唯一性。该模型可取 $f=0$，也允许非齐次边界。无需有限元或学习模型。
+Consider $u''=f$ on $[0,L]$ with $u(0)=g_0$ and $u(L)=g_L$. Assume a continuous source on the real line. Use classical derivatives of extensions at the endpoints and uniqueness restricted to the interval. This includes homogeneous equations and nonzero exterior data.
 
-## A　局部 Dirichlet 问题
+## A. Local Dirichlet problems
 
-取 $p(x)=\int_0^x(\int_0^s f(t)\,dt)\,ds$。对任意 $l<r$ 和边值 $y,z$，定义
+Let $p(x)=\int_0^x\int_0^s f(t)\,dt\,ds$. For $l<r$ and data $y,z$, set
 
-$$
-U_{l,r}(y,z)(x)=p(x)+y-p(l)+(x-l)\frac{z-p(r)-y+p(l)}{r-l}.
-$$
+$$U_{l,r}(y,z)(x)=p(x)+y-p(l)+(x-l)\frac{z-p(r)-y+p(l)}{r-l}.$$
 
-微积分基本定理给出 $p''=f$。直接代入两端检查边值。两组解相减后，导数之差的导数为零。先对导数差应用中值定理，再对解之差应用中值定理，得到解差为两端误差的线性插值。若两端均相等，即得区间上的唯一性。
+The fundamental theorem of calculus gives $p''=f$. Substitution verifies both endpoints. Two solutions of the same equation have a derivative gap with zero derivative. Apply the mean value theorem first to the derivative gap and then to the field gap. The field difference interpolates the two endpoint errors linearly. Equal endpoint data imply uniqueness on the interval. [Poisson](../DDM/Poisson.lean).
 
-## B　重叠交替求解
+## B. Alternating solves with overlap
 
-取 $0<b<a<L$。输入为右域在 $a$ 的旧值 $t_n$，先解左域，再把左域在 $b$ 的新值传给右域。令 $u=U_{0,L}(g_0,g_L)$。
+Let $0<b<a<L$, $u=U_{0,L}(g_0,g_L)$ and let $t_n$ be the incoming trace at $a$. Solve sequentially,
 
-$$
-v_n=U_{0,a}(g_0,t_n),\quad w_n=U_{b,L}(v_n(b),g_L),\quad t_{n+1}=w_n(a).
-$$
+$$v_n=U_{0,a}(g_0,t_n),\qquad w_n=U_{b,L}(v_n(b),g_L),\qquad t_{n+1}=w_n(a).$$
 
-令 $e_n=t_n-u(a)$。由 A 的解差公式，在各自区间内
+With $e_n=t_n-u(a)$, interpolation gives
 
-$$
-v_n(x)-u(x)=\frac{x}{a}e_n,\qquad
-w_n(x)-u(x)=\frac{L-x}{L-b}\frac ba e_n.
-$$
+$$v_n(x)-u(x)=\frac{x}{a}e_n,\qquad w_n(x)-u(x)=\frac{L-x}{L-b}\frac ba e_n.$$
 
-在 $x=a$ 取值得 $e_{n+1}=q e_n$，其中 $q=b(L-a)/(a(L-b))$。这是一整轮两次顺序求解的因子。归纳得到 $e_n=q^n e_0$。两子域的最大绝对误差分别在 $a$ 和 $b$ 取到。由 $0<q<1$ 得到两个闭区间上的一致收敛。零重叠时 $q=1$，错误初值会保留。
+Evaluate at $a$ to get $e_{n+1}=qe_n$ with $q=b(L-a)/(a(L-b))$. Hence $e_n=q^ne_0$. The two maximum errors occur at $a$ and $b$. Since $0<q<1$ both fields converge uniformly. With $a=b$, the factor is one and an incorrect initial trace persists. [Schwarz](../DDM/Schwarz.lean).
 
-## C　非重叠的对照
+## C. Dirichlet–Neumann without overlap
 
-在 $c\in(0,L)$ 切开。左域取 Dirichlet 值 $t$，右域在 $c$ 接收左域导数，在 $L$ 取 $g_L$。坐标方向一致时导数相同，两侧外法向导数互为相反数。导数误差为 $(t-u(c))/c$，右域解误差为 $(x-L)(t-u(c))/c$。因此右域在 $c$ 的值与旧值按权重 $\omega$ 混合后，误差因子为 $1-\omega L/c$。从任意初值收敛当且仅当 $0<\omega<2c/L$。权重 $c/L$ 一步校正，取上端点则非零误差正负交替。
+Cut at $0<c<L$. Prescribe the left value $t$ and pass the derivative at $c$ to the right interval with exterior value $g_L$. Coordinate derivatives agree while outward derivatives have opposite signs. The derivative error is $(t-u(c))/c$. The right field error is $(x-L)(t-u(c))/c$. Weight the new trace by $\omega$. The error factor is $1-\omega L/c$. All inputs converge iff $0<\omega<2c/L$. The choice $c/L$ corrects the trace in one update. At the upper endpoint a nonzero error alternates sign. See [Transmission](../DDM/Transmission.lean) and [unequal coefficients](Layers.md).
 
-## D　并行传值的对照
+## D. Parallel exchange
 
-左右两域同时使用对方上轮的边界值。两个误差分量每一轮交换并分别乘以 $(L-a)/(L-b)$ 和 $b/a$。两轮后两个分量都乘以 $q$。比较收敛时必须标明顺序轮与并行轮。
+Both sides use their neighbors’ previous data. The error components swap and scale by $(L-a)/(L-b)$ and $b/a$. After two parallel rounds both have factor $q$. This accounts for the factor of two when comparing parallel and sequential iterations. [Parallel](../DDM/Parallel.lean).
 
-## E　Neumann–Neumann 的两次校正
+## E. Neumann–Neumann corrections
 
-两侧先用相同的界面值 $t$ 解 Dirichlet 问题。记 $e=t-u(c)$，由 A 的斜率公式，左、右导数误差分别为 $e/c$ 和 $-e/(L-c)$。因此界面外向导数总和为
+Prescribe the same trace $t$ on both sides. Write $e=t-u(c)$. The coordinate derivative errors are $e/c$ and $-e/(L-c)$, so the outward derivative sum is
 
-$$
-J=\frac{L}{c(L-c)}e.
-$$
+$$J=\frac{L}{c(L-c)}e.$$
 
-对应的齐次方程校正函数为 $xJ$ 和 $(L-x)J$，端点值为零，界面外法向导数都为 $J$。在公共点相加得到 $LJ$。以 $t-\theta LJ$ 更新，误差倍率为 $1-\theta L^2/[c(L-c)]$。取 $\theta_*=c(L-c)/L^2$ 一次纠正界面，严格收敛的精确区间为 $(0,2\theta_*)$。两侧各有一个 Dirichlet 端点，此处没有浮动子域。
+The homogeneous corrections $xJ$ and $(L-x)J$ vanish at their exterior endpoints and both have outward derivative $J$ at the interface. Their trace sum is $LJ$. The update $t-\theta LJ$ has factor $1-\theta L^2/[c(L-c)]$. The exact weight is $\theta_*=c(L-c)/L^2$. The strict interval is $(0,2\theta_*)$. Each side has an exterior Dirichlet anchor.
 
-## F　对偶通量迭代
+## F. Dual flux iteration
 
-采用共同坐标导数 $d$ 作为界面未知量，设 $e=d-u'(c)$。两个 Neumann 解的误差分别为 $xe$ 和 $(x-L)e$，故位移跳量 $J=Le$。用 $J$ 作为两个齐次 Dirichlet 校正问题的界面值，两侧外法向导数相加得到 $J(1/c+1/(L-c))$。更新导数后，误差乘以 $1-\theta L^2/[c(L-c)]$。这从连续一维模型推出了与 E 相同的倍率，但两个算法迭代的未知量不同。参见 Gander 第 15–16 页式 (13)–(17)，此处仅取其连续对偶模型。
+Use the common coordinate derivative $d$ as the unknown and set $e=d-u'(c)$. The mixed solution errors are $xe$ and $(x-L)e$, hence the displacement jump is $J=Le$. Give this jump to two homogeneous Dirichlet correction problems. Their outward derivative sum is $J(1/c+1/(L-c))$. Updating the derivative yields the multiplier from E for a different state variable. [Dual](../DDM/Dual.lean) follows the continuous interval model in [Gander, pp. 15–16, (13)–(17)](https://www.unige.ch/~gander/Preprints/7Things.pdf#page=15).
 
-## G　无重叠 Robin 传递
+## G. Robin transmission
 
-令 $p>0$。在左域传入 $u'(c)+pu(c)$，在右域传入 $-u'(c)+pu(c)$。设输入与真解对应数据相差 $e$，左误差为 $xe/(1+pc)$，右误差为 $(L-x)e/(1+p(L-c))$。解出后翻转法向，向另一个子域发出 Robin 数据。长度为 $d$ 的子域将误差乘以
+Take $p>0$. Prescribe $u'(c)+pu(c)$ on the left and $-u'(c)+pu(c)$ on the right. For a local incoming error $e$, the respective fields have errors $xe/(1+pc)$ and $(L-x)e/(1+p(L-c))$. Reverse the normal to send the output. A subinterval of length $d$ has reflection factor
 
 $$R(p,d)=\frac{pd-1}{pd+1}.$$
 
-对 $d>0$ 有 $|R|<1$。一轮顺序传递的因子是 $R(p,c)R(p,L-c)$。任一因子为零即可消除下轮输入误差。证明时在齐次误差方程上分别检查微分方程与两个边界条件，再由 A 中的仿射性质得唯一性。代码也构造了含源项的局部解，求解时只需要当前子域的边界数据。
+For $d>0$ its magnitude is less than one. A sequential round has factor $R(p,c)R(p,L-c)$. Either factor vanishing removes the next trace error. [Robin](../DDM/Robin.lean) constructs the inhomogeneous local solves, checks the boundary operators and derives uniqueness using the affine gap.
 
-## H　二维矩形上的最大值原理与交替法
+## H. Rectangular comparison
 
-令 $\Omega=[l,r]\times[0,H]$，$0\le l<r$。设 $u$ 在闭矩形连续，内点处沿两条坐标直线存在普通二阶导数且 $u_{xx}+u_{yy}=0$。若边界上 $u(x,y)\le mx+k$，则整个矩形都有此界。证明用紧致性取 $u-mx-k+\varepsilon x^2$ 的最大值。若在内部取到，则沿两轴的一维极大值二阶必要条件给出 $u_{xx}+2\varepsilon\le0,\ u_{yy}\le0$，矛盾。再令正数 $\varepsilon$ 趋零或对任一违反点直接选足够小的 $\varepsilon$。一维必要条件也要由导数定义和中值定理推出。
+On $[0,a]\times[0,H]$ and $[b,L]\times[0,H]$, compare both signs of a harmonic error with $Mx/a$ and $Mb(L-x)/(a(L-b))$ in turn. Starting with trace error at most $M$, the next trace is bounded by $Mq$. Induction bounds both fields by $Mq^n$. In two dimensions $q$ is an upper bound. [The rectangular proof](Rectangle.md) also constructs the local solutions.
 
-在两个等高重叠矩形 $[0,a]\times[0,H]$、$[b,L]\times[0,H]$ 中，假定已有连续调和的误差场，外边界误差为零，内边界按交替法传递。给定左域初次输入的绝对值界 $M$。分别比较正负误差与 $Mx/a$、$Mb(L-x)/(a(L-b))$，在下一传值线得到 $Mq$。归纳后得到全域一致误差上界 $Mq^n$。二维中这里只主张上界，未把它说成最优谱半径。子域解的存在性在[矩形问题](Rectangle.md)中单独证明。
+## I. Starting without a global reference solution
 
-## I　不用预知真解的证明
+Schwarz’s 1870 construction compares successive local solutions. Let $U_n,V_n$ have fixed exterior data with $V_n(b,y)=U_n(b,y)$ and $U_{n+1}(a,y)=V_n(a,y)$. Consecutive differences satisfy H with zero exterior data. Compactness bounds the first increment by $M$. Summing a geometric tail gives a uniform remainder $Mq^n/(1-q)$. On the overlap the field mismatch vanishes at the left edge, equals a successive increment at the right edge and vanishes on the horizontal sides. Comparison forces agreement of the two limits.
 
-Schwarz 1870 年原作第 277 页用圆与正方形说明重叠，在第 279–280 页估计同一子域上相邻两次解的差。沿用其思路，改在两个等高矩形上研究一列局部解 $U_n,V_n$。允许随空间变化但不随轮次变化的外部数据。若迭代满足 $V_n(b,y)=U_n(b,y)$ 和 $U_{n+1}(a,y)=V_n(a,y)$，相邻增量就满足 H 中的零外边界传递。紧致性给出有限的初始界。对增量求和得两列的一致收敛及余项界 $Mq^n/(1-q)$。在重叠矩形上比较 $U_n-V_n$，其左侧为零，右侧由 $U_n-U_{n+1}$ 控制，其余外边取同一数据。由最大值原理及取极限得两个极限在整个重叠区域相等。这里没有预设全域解或几何收缩。
+[H2](../DDM/Alternating.lean) takes an orbit as input. [C1 and C2](../DDM/Rectangle.lean) construct it from boundary data and prove harmonicity of the limits. Here $M$ bounds an increment. In C2 it bounds the initial error relative to the exact solution. See [the stopping estimate](../DDM/Stopping.lean).
 
-H2 的输入包含局部解列。[C1 与 C2](../DDM/Rectangle.lean) 从外边值和初迹出发构造这些局部解，并识别其调和极限。H2 的 $M$ 控制第一对相邻输入的差，C2 的 $M$ 控制初始输入相对真解的误差，两者不可互换。由前一种量得到可观测的[停机条件](../DDM/Stopping.lean)。当重叠趋零时，参见[正弦反例和全数据判据](Rectangle.md)。
+## J. Parallel Robin data
 
-同样，从 D–N 的常系数模型出发，改用两段各自独立的连续源与分片常系数，得到[加权通量和松弛区间](Layers.md)。
+Lions III, p. 206, (3)–(4) uses old data on both sides. Gander (2008), §4.1, (4.1) displays a sequential exchange. With simultaneous exchange the same product of signed reflections acts on each component after two steps.
 
-## J　Robin 的并行版本
+## K. Different parameters for the same update
 
-Lions 第三篇第 206 页式 (3)–(4) 的右端取旧轮次。Gander 2008 §4.1 式 (4.1) 的展示采用顺序更新。分别形式化两种取值方式。并行时两个相邻的 Robin 数据各经过两次交换才乘上同一个反射因子乘积。
+Bourgat, Glowinski, Le Tallec and Vidrascu (1989), p. 5, halve the sum of outward fluxes before applying $\rho$. Gander, p. 13, (9) takes the full jump. By linearity $\theta=\rho/2$, so the half-jump weights double. For D–N, Gander weights the old value by $\theta$. Our new-value weight is $\omega=1-\theta$. At $L=1$ the old optimum $1-c$ corresponds to $c$. [Conventions](../DDM/Conventions.lean).
 
-## K　同一算法为什么有不同的参数
+## L. Width dependence
 
-Bourgat、Glowinski、Le Tallec、Vidrascu（1989）第 5 页先将两侧外向通量之和除以二，再用步长 $\rho$。Gander 第 13 页式 (9) 使用整个跳量。由于校正是线性的，前者的一步等于后者取 $\theta=\rho/2$ 的一步。因此全初值收敛区间和精确步长相应放大一倍。对于 D–N，Gander 以 $\theta$ 乘旧值，本库以 $\omega$ 乘新值，故 $\omega=1-\theta$。当 $L=1$ 时其最优旧值权重 $1-c$ 对应于本库新值权重 $c$。
+For $0<b\le a<L$, $1-q=L(a-b)/(a(L-b))$. On the unit interval set $a=(1+d)/2$, $b=(1-d)/2$ using the **full** width $d$. Then $q=((1-d)/(1+d))^2$. For $0\le d_1<d_2<1$, cross multiplication with positive denominators followed by squaring proves strict decrease.
 
-## L　重叠宽度的定量后果
+## M. Alternating projections without a rate
 
-对 $0<b\le a<L$，由 $q=b(L-a)/(a(L-b))$ 可得 $1-q=L(a-b)/(a(L-b))$。对单位区间对称重叠，写 $a=(1+d)/2$ 与 $b=(1-d)/2$，得到 $q=((1-d)/(1+d))^2$。当 $0\le d_1<d_2<1$ 时，正分母交叉相乘，再比较平方，证明收敛因子严格下降。
+Following [Bauschke, Matoušková and Reich (2004), p. 721, Theorem 3.1, (8)–(11)](https://www.math.toronto.edu/almut/MAT1000/P1P2-2004.pdf#page=7), take closed subspaces $A,B$ of a real Hilbert space and $T=P_BP_A$. For $x,y\in B$, orthogonality gives $\langle Tx,y\rangle=\langle x,Ty\rangle$ and $\langle Tx,x\rangle=\|P_Ax\|^2\ge\|Tx\|^2$. Move one factor across the inner product and use induction in steps of two with nonexpansiveness to obtain $\langle T^jx,x\rangle\ge\|T^jx\|^2$.
 
-## M　没有稳定分解常数时的交替投影
+For $x_n=T^nx_0$ and $m\ge n\ge1$,
 
-参考 [Bauschke、Matoušková 与 Reich 2004 年原文](https://www.math.toronto.edu/almut/MAT1000/P1P2-2004.pdf#page=7) 第 721 页 Theorem 3.1，式 (8)–(11)。取实 Hilbert 空间的两个闭线性子空间 $A,B$，记 $T=P_B P_A$。对 $x,y\in B$，正交性给出 $\langle Tx,y\rangle=\langle x,Ty\rangle$，又 $\langle Tx,x\rangle=\|P_A x\|^2\ge\|Tx\|^2$。对 $j$ 做步长为二的归纳，内积的一端移动一步到另一端，得 $\langle T^j x,x\rangle\ge\|T^j x\|^2$。这一步用到每次投影不增范数。
+$$\|x_m-x_n\|^2\le\|x_n\|^2-\|x_m\|^2.$$
 
-令 $x_n=T^n x_0$。经过首轮后，若 $m\ge n\ge1$，则 $\|x_m-x_n\|^2\le\|x_n\|^2-\|x_m\|^2$。能量递减有下界，因此迭代为 Cauchy 列。极限由连续性是不动点，投影的能量等式迫使不动点属于交集。每步与交集中任一向量的内积不变，给出极限的正交投影刻画。半轮极限由 $P_A$ 连续性得到。
+Energy decreases to a finite limit, so the orbit is Cauchy. Its limit is fixed by continuity. Equality of projection energies puts it in the intersection. Pairings with vectors in the intersection are preserved, identifying the orthogonal projection. Continuity of $P_A$ gives the intermediate limit.
 
-取 $A=U^\perp,B=W^\perp$，上式正是两子空间乘法 Schwarz 误差传播。即使没有统一稳定分解常数，误差也趋于不可消除的公共正交分量。若该交集为零，则任意初值误差趋零。此结论不给出几何速率。
+For $A=U^\perp,B=W^\perp$, this is multiplicative Schwarz error propagation. The limit is the common orthogonal component. No uniform geometric rate follows from this argument.
 
-## N　从子空间最小化到 Schwarz 迭代
+## N. From minimization to correction
 
-[Babuška 1958](https://dml.cz/bitstream/handle/10338.dmlcz/100308/CzechMathJ_08-1958-3_2.pdf#page=4) 印本第 330–332 页定理 1、2 与各自推论。第 330 页脚注说明极限逐向量成立。定理 2 每步从子空间 $U$ 中选 $v$ 使 $\|x+v\|$ 最小。正交分解给出
+[Babuška (1958), pp. 330–332, Theorems 1–2 and corollaries](https://dml.cz/bitstream/handle/10338.dmlcz/100308/CzechMathJ_08-1958-3_2.pdf#page=4) describes a per-vector limit and successive minimizations. For $v\in U$,
 
-$$
-\|x+v\|^2=\|x-P_U x\|^2+\|P_U x+v\|^2.
-$$
+$$\|x+v\|^2=\|x-P_U x\|^2+\|P_U x+v\|^2.$$
 
-唯一得到最小值的更新向量是 $x-P_Ux$。因此任意符合轮流最小化规则的两列半步都趋于初值在 $U^\perp\cap W^\perp$ 上的投影。最后用正交补法则和闭包定理得到全初值收敛到零的充要条件 $\overline{U+W}=H$。稠密性足够，不能把它直接当成带界的稳定分解。
+The unique minimizing update is $x-P_Ux$. Both sequences of alternating minimizers converge to the projection onto $U^\perp\cap W^\perp$. The double-complement rule gives convergence to zero from all initial data iff $\overline{U+W}=H$. Density alone supplies no stable splitting constant. [VonNeumann](../DDM/VonNeumann.lean).

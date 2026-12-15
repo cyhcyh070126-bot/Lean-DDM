@@ -1,34 +1,34 @@
-# 两种材料的无重叠 Dirichlet–Neumann 法
+# Dirichlet–Neumann coupling between two materials
 
-给定 $0<c<L$、$k,j>0$。左段的系数为 $k$，右段的系数为 $j$。两段分别解 $u''=p$ 和 $v''=s$，其中 $p,s$ 有连续实轴延拓。若物理源为 $F_L,F_R$，约定 $-(ku')'=F_L$、$-(jv')'=F_R$，则 $p=-F_L/k$，$s=-F_R/j$。两外端值固定为 $g,h$。内部约束为
+Let $0<c<L$ and let the two coefficients $k,j$ be positive. Solve $u''=p$ and $v''=s$ on the left and right intervals, with normalized sources admitting continuous extensions to the real line. In physical units, $-(ku')'=F_L$ and $-(jv')'=F_R$ give $p=-F_L/k$ and $s=-F_R/j$. Prescribe $u(0)=g$, $v(L)=h$ and
 
-$$u(c)=v(c),\qquad k u'(c)=j v'(c).$$
+$$u(c)=v(c),\qquad ku'(c)=jv'(c).$$
 
-两边均用坐标向右的导数。右域在左端的外法向朝左，因此通量守恒在此写作等号。
+Both derivatives point right. The outward normal on the left endpoint of the right interval points left. This accounts for the equality in the flux condition.
 
-## 从解算子求误差
+## Deriving the response
 
-左域给定 $u_t(c)=t$，右域取 $v_t'(c)=(k/j)u_t'(c)$。令 $A(t)=v_t(c)$。相同载荷作差使二阶导数消失，左端差为零，右端差为零。因此
+Impose $u_t(c)=t$ and $v_t'(c)=(k/j)u_t'(c)$. Set $A(t)=v_t(c)$. Two solves with identical loads have an affine difference vanishing at the exterior endpoint. Consequently
 
 $$u_t(x)-u_z(x)=\frac{x}{c}(t-z),\qquad v_t(x)-v_z(x)=(x-L)\frac{k}{j}\frac{t-z}{c}.$$
 
-特别地 $A(t)-A(z)=-\mu(t-z)$，其中 $\mu=k(L-c)/(jc)>0$。通量守恒由构造自动满足，相容条件剩 $A(z)=z$。不假设全域问题有解，直接求得 $z=A(0)/(1+\mu)$。反过来，任意满足原方程及传递条件的解对必有同一个界面值，再由两个局部问题的唯一性确定两个场。
+In particular $A(t)-A(z)=-\mu(t-z)$ with $\mu=k(L-c)/(jc)>0$. The construction enforces flux balance automatically. Trace continuity requires $A(z)=z$, so $z=A(0)/(1+\mu)$. This constructs a solution. Conversely any solution pair has this trace and local uniqueness identifies both fields. See [Layers.solution](../DDM/Layers.lean#L65).
 
-## 从误差推迭代
+## Convergence of both fields
 
-新值权重为 $\omega$，令 $T(t)=(1-\omega)t+\omega A(t)$。传值误差满足
+Weight the new trace by $\omega$ and write $T(t)=(1-\omega)t+\omega A(t)$. Then
 
 $$T(t)-z=\bigl[1-\omega(1+\mu)\bigr]\,(t-z).$$
 
-任意初值下两个局部场在各自闭区间上一致收敛到真解，当且仅当 $0<\omega<2/(1+\mu)$。充分性用上面两个场误差公式。必要性只要在左段右端观察原输入。取 $\omega=1/(1+\mu)$ 一次更新得到真迹，再解子域得到真场。若 $c=1,L=2,k=3,j=1$，权重 $1/2$ 对应倍率 $-1$，除真值外会振荡。
+For every initial trace, both fields converge uniformly on their closed intervals iff $0<\omega<2/(1+\mu)$. For sufficiency use both field differences above. For necessity evaluate the left field at $c$. The choice $\omega=1/(1+\mu)$ gives the true trace in one update. A subsequent solve recovers both fields.
 
-## 带非零源的手算检查
+## A nonzero source and an exact check
 
-取 $c=1,L=2,k=3,j=1$，令 $g=h=0,p=2,s=0$。左段与右段的解分别是
+Set $c=1,L=2,k=3,j=1$, $g=h=0,p=2,s=0$. Then
 
 $$u_t(x)=x^2+(t-1)x,\qquad v_t(x)=3(1+t)(x-2).$$
 
-左侧 $u_t'(1)=1+t$，右侧 $v_t'(1)=3(1+t)$。两侧导数不同而通量相等。传回 $A(t)=-3(1+t)$，故真迹为 $z=-3/4$。从 $t=0$ 开始，新值权重 $1/2$ 产生 $0,-3/2,0,\ldots$。改用 $1/4$，从任意 $t$ 都会得到 $-3/4$。这也检查了通量正负号和权重乘在哪一项上。
+At $x=1$, the derivatives are $1+t$ and $3(1+t)$, so the fluxes agree. The return map is $A(t)=-3(1+t)$ and $z=-3/4$. Starting at zero with half weight gives $0,-3/2,0,\ldots$. Quarter weight gives $-3/4$ for every starting value.
 
 ```python
 from fractions import Fraction as F
@@ -43,6 +43,4 @@ assert (t, update(t, F(1,2))) == (F(-3,2), 0)
 assert all(update(t, F(1,4)) == z for t in (0, 1, F(7,3), z))
 ```
 
-以上有理数复算作为算例。[解对存在唯一](../DDM/Layers.lean#L65)、[一步界面更新](../DDM/Layers.lean#L105)、[全初值收敛区间](../DDM/Layers.lean#L123)和[半权重反例](../DDM/Layers.lean#L163)的数学陈述由 Lean 检查。
-
-常系数的解法和新值权重约定沿用[经典推导](Classic.md)，变系数限于分片常数，实际证明从连续子问题开始。
+The calculation illustrates [one-step recovery](../DDM/Layers.lean#L105), [the sharp interval](../DDM/Layers.lean#L123) and [failure of half relaxation](../DDM/Layers.lean#L163). The [classical derivation](Classic.md) fixes the sign and weight conventions. Material coefficients here are piecewise constant.

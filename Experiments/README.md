@@ -1,56 +1,55 @@
-# 三类相互独立的检查
+# Numerical experiments and their verification boundary
 
-## 1 · 有理数回归
+## Rational regression tests
 
-在仓库根目录运行 `python Experiments/check.py --check`。只需 Python 标准库。参见 [逐项结果](results.json)。
+Run `python Experiments/check.py --check` from the repository root. The [stored results](results.json) require only the Python standard library.
 
-- 两段长度均为 1 的杆分别用 7 和 5 个线性单元装配。精确高斯消元恢复界面刚度 3 和 1。固定端位移为零。
-- 在 16,800 个 D–N、1,539 个重叠、4,608 个谱区间参数组合上逐一比较代数判据与极端斜率。另用冗余列的三列 IQN 例子检查多个最小二乘系数都无法自动消除固定偏差。
-- 对 $N=\left(\begin{smallmatrix}3&1\\1&2\end{smallmatrix}\right)$ 和 $D=\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)$，$ND\ne DN$。取 $\Lambda=4$。在 1,875 组测试中，973 次接受，902 次回退。另取 $D=2N,\eta=1/4,\omega=1/2$ 验证临界值处的二周期。
+- Two unit rods use seven and five linear elements with zero displacement at the outer endpoints. Exact Gaussian elimination recovers interface stiffnesses 3 and 1.
+- Compare algebraic tests with extreme slopes in 16,800 D–N, 1,539 overlapping and 4,608 spectral cases. A three-column IQN example with redundant history tests how fixed bias survives nonunique least-squares coefficients.
+- Set $N=\left(\begin{smallmatrix}3&1\\1&2\end{smallmatrix}\right)$ and $D=\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)$. These matrices do not commute. With $\Lambda=4$, 973 of 1,875 proposals pass and 902 trigger fallback. A separate case with $D=2N$, $\eta=1/4$ and $\omega=1/2$ exhibits a two-cycle at the endpoint.
 
-## 2 · 训练界面神经算子
+## Learning a reaction on a fixed mesh
 
-[脚本](trace_operator.py) 从零生成网格、训练数据和网络，输出 [逐步记录](trace_results.json)。Python 3.12 或 3.13，NumPy 2.3.5。独立环境下执行
+[The script](trace_operator.py) generates the mesh, training data and network. Use Python 3.12 or 3.13 with NumPy 2.3.5. To reproduce [the iteration histories](trace_results.json), run
 
 ```sh
 python -m pip install -r Experiments/requirements.txt
 python Experiments/trace_operator.py --check
 ```
 
-去掉 `--check` 可以重建结果。随机种子 617。重训检查整数、分支和状态完全相同，浮点数相对容差 $2\times10^{-4}$、绝对容差 $10^{-11}$。后者用于跨库舍入比较，并非迭代的停止阈值。
+Omit `--check` to regenerate the records. Seed 617 determines the sampling. Retraining compares discrete branch decisions and counts exactly. Relative and absolute floating-point tolerances are $2\times10^{-4}$ and $10^{-11}$. These are comparison tolerances across libraries.
 
-### 问题与训练
+### Problem and training
 
-在 $[0,2]\times[0,1]$ 上离散标量扩散，外边界齐次 Dirichlet。沿 $x=1$ 分成两块，每块 $8\times8$ 个正方形再剖成 128 个 P1 三角形。左侧单元以重心处 $1.1+0.6xy$ 为扩散系数，右侧为 1。每块有 49 个内部自由度，共用 7 个自由界面节点。消元得 $D,N$。检查单块调和延拓的平衡与能量，并用 105 个自由度的全局系统核对参考解。
+Discretize scalar diffusion on $[0,2]\times[0,1]$ with homogeneous Dirichlet exterior values and a cut at $x=1$. Each half contains $8\times8$ squares split into 128 linear triangles. Evaluate $1.1+0.6xy$ at the left element centroids and use unit diffusivity on the right. Each half has 49 interior unknowns. Seven free nodes are shared. Condense to $D,N$, check harmonic extension balance and energy, and compare with the full 105-variable system.
 
-给定界面向量 $x$，训练目标是左侧凝聚节点反力 $Dx$。载荷取 $f=(N+D)z$，$z$ 是脚本中给定的七个离散正弦模式的组合。网络训练集和测试集来自独立的标准高斯系数抽样，样本数分别为 1536 和 512。这里用固定网格上的 [DeepONet 分支与主干结构](https://arxiv.org/abs/1910.03193) 实例化
+Learn the left nodal reaction $Dx$. The load is $f=(N+D)z$, where the script fixes a combination of seven discrete sine modes for $z$. Independent standard Gaussian coefficients generate 1,536 training and 512 test inputs. A fixed-grid [DeepONet architecture](https://arxiv.org/abs/1910.03193) gives
 
-$$\widehat r(x)=\tanh(FU+d)B^\top\tanh(W^\top x+b),\qquad
-F_{ij}=\sqrt{2/8}\sin(\pi i j/8).$$
+$$\widehat r(x)=\tanh(FU+d)B^\top\tanh(W^\top x+b),\qquad F_{ij}=\sqrt{2/8}\sin(\pi i j/8).$$
 
-分支有 32 个隐藏单元，主干有 12 个通道。用手写反向传播和 Adam 更新 3000 次，每批 128。用中心差分核对训练目标的方向导数与解处反力 Jacobian。结果仅涉及此网格、样本分布、单一载荷和种子。没有训练跨网格映射，也没有使用 Cylinder 或 Transolver 数据。
+Use a 32-unit branch, 12 trunk channels, manual backpropagation and 3,000 Adam steps of batch size 128. Central differences check the directional derivative of the objective and the reaction Jacobian at the solution. The experiment uses one grid, distribution, load and seed. It does not use Cylinder or Transolver data.
 
-### 四种闭环
+### Four feedback loops
 
-以 $N=CC^\top$ 白化，$\Lambda$ 取 $C^{-1}(N+D)C^{-\top}$ 的数值最大特征值加 $10^{-8}$，$\eta=1/4$，$\omega=(1-\eta^2)/\Lambda$。缓存版取 $P=J_{\widehat r}(0)$，$\beta$ 取 $\|C^{-1}(P-D)C^{-\top}\|_2$ 的数值估计加 $10^{-8}$。两个裕量由经验选取，随后把对称化后的 D、N 及 P、β、Λ 的实际 binary64 值逐一转成精确有理数。脚本对 D、N、ΛN−(N+D) 和 [N, P−D ｜ (P−D)ᵀ, β²N] 做有理数消元，要求全部 35 个主元严格为正。这个 Python 检查仅覆盖给定数值矩阵的代数界。浮点组装、在线计算的舍入误差与连续问题的离散误差均未认证。
+Factor $N=CC^\top$. Take the largest numerical eigenvalue of $C^{-1}(N+D)C^{-\top}$ plus $10^{-8}$ for $\Lambda$, set $\eta=1/4$ and $\omega=(1-\eta^2)/\Lambda$. The cache uses $P=J_{\widehat r}(0)$ and an estimate of $\|C^{-1}(P-D)C^{-\top}\|_2$ plus $10^{-8}$ for $\beta$.
 
-在第 $k$ 步记录相对残差 $\|(N+D)x_k-f\|_2/\|f\|_2$，归一化增量 $\|x_k-x_{k-1}\|_2/\|z\|_2$ 及相对位移误差 $\|x_k-z\|_2/\|z\|_2$。能量列是 $Q_{N+D}(x_k-z)/Q_{N+D}(z)$。残差低于 $10^{-10}$ 或步数到 32 时终止。
+After selecting these empirical margins, convert the stored binary64 values of symmetrized $D,N$ and of $P,\beta,\Lambda$ to exact rationals. Rational elimination checks 35 positive pivots across $D$, $N$, $\Lambda N-(N+D)$ and the [block certificate](../Blueprint/Refresh.md). This checks bounds for the stored matrices. Assembly, online rounding and discretization errors remain outside that check.
 
-| 方法 | 步数 | 末步相对残差 | 相对位移误差 | 采用的修正 |
+We record the true relative residual $\|(N+D)x_k-f\|_2/\|f\|_2$, normalized increment $\|x_k-x_{k-1}\|_2/\|z\|_2$, relative trace error $\|x_k-z\|_2/\|z\|_2$ and squared energy ratio $Q_{N+D}(x_k-z)/Q_{N+D}(z)$. Stop below residual $10^{-10}$ or after 32 steps.
+
+| Method | Steps | Final residual | Trace error | Updates |
 |---|---:|---:|---:|---|
-| FE–FE | 15 | 4.74e−11 | 4.02e−11 | 15 次准确 |
-| 直接 FE–NO | 32 | 1.44e−2 | 1.44e−2 | 32 次预测，触及步数上限 |
-| 逐步验收 | 15 | 5.57e−11 | 4.79e−11 | 2 次预测，13 次回退 |
-| 缓存增量验收 | 16 | 2.74e−11 | 2.38e−11 | 8 次预测增量，8 次刷新 |
+| FE–FE | 15 | 4.74e−11 | 4.02e−11 | 15 exact |
+| Direct FE–NO | 32 | 1.44e−2 | 1.44e−2 | 32 predictions, iteration limit |
+| Guarded | 15 | 5.57e−11 | 4.79e−11 | 2 predictions, 13 fallbacks |
+| Cached increments | 16 | 2.74e−11 | 2.38e−11 | 8 predicted increments, 8 refreshes |
 
-![半对数图中的相对残差历史](traces.svg)
+![True relative residual versus iteration on a logarithmic scale](traces.svg)
 
-横轴为迭代次数，纵轴为真实相对残差的对数刻度。蓝色为参考解法，橙色为直接耦合，绿色为逐步验收，紫色为缓存增量。空心点代表从该点开始的一步需要回退或刷新。三条达到容差的曲线有部分重合。
+Blue denotes FE–FE, orange the direct surrogate, green the guard and purple the cache. Hollow markers indicate a fallback or refresh on the step starting there. Three convergent histories partially coincide.
 
-留出集相对 Frobenius 误差 1.656%，真解处反力相对误差 2.450%，对应 Jacobian 的相对谱范数误差 2.545%。直接更新在参考真解处的 Jacobian 谱半径约 0.208，但真解没有保持为代理的不动点。单点谱半径不能给出全域收缩证书。
+The held-out relative Frobenius error is 1.656%. At the reference solution the relative reaction error is 2.450% and the relative spectral-norm Jacobian error is 2.545%. The direct update has a Jacobian spectral radius around 0.208 there, yet the reference solution is no longer a fixed point. One spectral radius cannot certify global contraction.
 
-**成本边界**　所有轨迹每步均做参考残差诊断，缓存版还用真值交叉核对误差上界。上述计数仅指更新分支。缓存判定函数自身无需当前准确反力。实验使用已组装的稠密小矩阵，未证明加速比，也未将训练、矩阵估计、浮点计算或停止规则形式化。
+## What the checks establish
 
-## 3 · 形式化与数值之间的边界
-
-[MatrixEnergy](../DDM/MatrixEnergy.lean) 和 [Refresh](../DDM/Refresh.lean) 证明实数模型中的条件结论。[Sensitivity](../DDM/Sensitivity.lean) 中任意小幅值反例独立于这个训练算例。网络实验没有提供全称导数上界或与实数程序的逐位等价性。
+Every trajectory uses a true residual at every step for diagnostics and termination. The cache run also checks its bound against exact data. The update counts alone establish no speedup. The acceptance decision itself can avoid the current exact reaction. [MatrixEnergy](../DDM/MatrixEnergy.lean) and [Refresh](../DDM/Refresh.lean) establish conditional real-arithmetic results. [Sensitivity](../DDM/Sensitivity.lean) gives an independent counterexample. The trained network has no verified uniform derivative bound or bit-level equivalence proof.

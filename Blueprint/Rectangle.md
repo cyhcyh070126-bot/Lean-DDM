@@ -1,54 +1,42 @@
-# 用连续边界数据启动二维交替 Schwarz
+# Alternating Schwarz from continuous rectangular data
 
-## 模型与命题
+## Statement
 
-取 $0<b<a<L$、高度 $H>0$，在闭矩形 $[0,L]\times[0,H]$ 的左、右、下、上四条边分别给出连续实值数据 $p,q,f,g$，仅要求四角相容。下文用 $q$ 表示收缩因子时，另称右边值为 $q_{\rm R}$。左右子域分别为 $[0,a]\times[0,H]$ 与 $[b,L]\times[0,H]$。允许在第一条传值边上任意连续初猜，只要求两个端点与外边界相容。构造完整的精确交替迭代，证明其收敛到唯一的矩形 Dirichlet 解。[主定理](../DDM/Rectangle.lean#L96)没有将局部解存在、存在交替轨道或已知全域解作为前提。
+Let $0<b<a<L$ and $H>0$. Give continuous traces on the left, right, bottom and top of $[0,L]\times[0,H]$ agreeing at the four corners. Use any continuous initial trace $t$ on $x=a$ matching the top and bottom values there. [Rectangle.end_to_end](../DDM/Rectangle.lean#L96) constructs an exact sequential orbit on $[0,a]\times[0,H]$ and $[b,L]\times[0,H]$. It establishes a unique global Dirichlet solution on the closed box and uniform convergence of every admissible orbit. Local solvability, an orbit and a global reference solution are all conclusions.
 
-## 证明路线
+## Constructing the solutions
 
-1. 用 $z=x+iy$ 把每个整函数的实部限制到矩形。沿两坐标求二阶导，因 $i^2=-1$ 得到相反的数。对整函数列，若实部一致 Cauchy，在每个内点平移后减去中心值。用 Borel–Carathéodory 不等式把大圆盘的实部误差变成半径减半圆盘的复值误差。内盘上全纯函数的一致极限全纯，故实部极限在内点调和。无需把二阶求导与一致极限直接交换。
-2. 在一条长度为 $h>0$ 的边上令 $t=\pi s/h$。对端点为零的连续函数 $f$，取 $D(t)=\max\{\sin(t),\varepsilon/2-|f|\}$，它处处为正。用 $\sin(t)f/D(t)$ 逼近，只有 $D(t)>\sin(t)$ 时可能有误差，此时 $|f|<\varepsilon/2$。由余弦在 $[0,\pi]$ 分点与 Stone–Weierstrass 定理，连续因子可由余弦的多项式逼近。积化和差把结果变成有限正弦和。
-3. 法向坐标 $d$ 从零边起算，目标边为 $d=w\ne0$。单个模式的延拓为 $\sinh(kd)\sin(ks)/\sinh(kw)$，其中 $k=n\pi/h$。它是一个整函数的实部。交换坐标或平移给出四个方向，允许带符号的 $w$。零频只产生零函数。先减去四角双线性插值，再逐边逼近并加回插值。
-4. 最大值原理将边界 Cauchy 界传到整个闭矩形。由第 1 步极限满足内部方程，取极限得边界值，作差后再次用最大值原理证明唯一性。仅要求闭矩形上的唯一性。
-5. 使用这个可解性结论逐次构造两子域的局部解。对于给定任意两列满足传值的局部解，将全域 Dirichlet 解限制到各子域后相减。应用条带误差界，得到一致收敛。该论证还可识别旧命题 H2 的极限，无需假定它能逐项求导。
+1. [Interior](../DDM/Interior.lean). With $z=x+iy$, the coordinate curvatures of the real part of an entire function cancel because $i^2=-1$. If the real parts are uniformly Cauchy, translate at an interior point and subtract the central values. Borel–Carathéodory bounds the complex difference on a half-radius disk using its real part on the larger disk. The locally uniform limit is holomorphic. This avoids interchanging second derivatives with a uniform limit.
+2. [Edge](../DDM/Edge.lean). Write $\theta=\pi s/h$ on an edge of length $h>0$. For continuous $f$ vanishing at both endpoints set $D=\max\{\sin\theta,\varepsilon/2-|f|\}>0$. Replacing $f$ by $\sin\theta\,f/D$ costs at most $\varepsilon/2$ because the modification occurs only where $|f|<\varepsilon/2$. Cosine separates points on $[0,\pi]$. Apply Stone–Weierstrass to the algebra of liftable multipliers, which contains cosine by the sine addition formula. Approximate the continuous factor $f/D$ within the remaining tolerance.
+3. [Boundary](../DDM/Boundary.lean). A nonzero mode with $k=n\pi/h$ extends as $\sinh(kd)\sin(ks)/\sinh(kw)$, where $d$ is normal distance and $w\ne0$ the signed distance to the target edge. The zero mode vanishes. Rotation and translation handle all four sides. Subtract a bilinear corner interpolant before lifting the four zero-endpoint traces, then add it back.
+4. [Dirichlet](../DDM/Dirichlet.lean#L85). Transfer the boundary Cauchy estimate to the box by comparison. Step 1 proves harmonicity in the interior. The limit has the required traces. Apply the same comparison to two solutions for uniqueness on the box.
+5. [Rectangle](../DDM/Rectangle.lean). Use the local existence theorem recursively, with classical choice of representatives. Restrict the global solution to both boxes and subtract it. The resulting orbit has homogeneous exterior errors. This is an existence proof for functions in real arithmetic.
+6. [Uniform limits](../DDM/Dirichlet.lean#L102). For an arbitrary uniformly convergent harmonic sequence on the closed rectangle, solve a new problem with the limiting boundary values. Stability identifies that solution with the given limit. This also proves [harmonicity of the glued limits](../DDM/Rectangle.lean#L124).
 
-其中收缩上界为 $q=b(L-a)/(a(L-b))$。设 $t$ 为初迹，$u$ 为唯一全域解，$M=\max_{0\le y\le H}|t(y)-u(a,y)|$。对第 $n$ 对局部解有
+## Field error and stopping
 
-$$
-\max\{\|U_n-u\|_{\infty,[0,a]\times[0,H]},\|V_n-u\|_{\infty,[b,L]\times[0,H]}\}\le M q^n.
-$$
+Let $u$ be the unique solution and $M=\max_{0\le y\le H}|t(y)-u(a,y)|$. Compare the left error of either sign with $Mx/a$. At $x=b$ this gives $Mb/a$. The corresponding right barrier is $Mb(L-x)/(a(L-b))$. At $x=a$ the next input error is at most $Mq$, where $q=b(L-a)/(a(L-b))$. Induction yields
 
-左边两项分别由最大值原理和线性屏障控制。先用 $Mx/a$ 界定左域误差绝对值，限制到 $x=b$ 得到 $Mb/a$。再用 $Mb(L-x)/(a(L-b))$ 控制右域，回到 $x=a$ 得到 $Mq$。应用归纳得到上式。它只声称几何上界。
+$$\max\{\|U_n-u\|_{\infty,\mathrm{left}},\|V_n-u\|_{\infty,\mathrm{right}}\}\le M q^n.$$
 
-## 参考
+Let $e_n$ be the maximum incoming trace error and $D_n$ the largest change from input $n$ to $n+1$. At a maximizer of the current error, the triangle inequality gives $e_n\le D_n+q e_n$. Restart the field estimate at $n$ to obtain
 
-[逐条证据](../References/ClassicIndex.md) · [调和极限](../DDM/Dirichlet.lean#L102) · [停机条件](../DDM/Stopping.lean#L49) · [反例](../DDM/Thin.lean#L89) · [充要条件](../DDM/Budget.lean#L88)
+$$E_{n+k}\le q^kD_n/(1-q),\qquad k\ge0,$$
 
-[Chasnov，§8.7.1 矩形分离变量](https://www.math.lamar.edu/faculty/maesumi/Syllabi/differential-equationsJeffreyRChasnov.pdf#page=124) 与 [Schwarz，1870，pp.277–280](https://www.e-rara.ch/download/pdf/29398852.pdf#page=8)。矩形边界逼近与复解析证明是本库的实现路线。原文的圆与方形是另一种几何。
+where $E$ is the larger field error. Thus $D_n\le(1-q)\tau$ certifies the current pair. [Stopping.accept](../DDM/Stopping.lean#L49) requires the whole line. Sampling alone needs a separate interpolation bound.
 
-## 未知真解时的判停命题
+## A counterexample and a work criterion
 
-令 $E_n$ 为左域输入误差在整条传值线上的最大绝对值，$D_n$ 为同一条线上第 $n$ 与第 $n+1$ 次输入的最大绝对差。紧致性保证极值存在。在本矩形模型中 $E_{n+1}\le q E_n$。在第 $n$ 次最大点用三角不等式得到 $E_n\le D_n+qE_n$，故
+On $[0,2]\times[0,\pi]$ take zero exterior data, $0<d<1$, $a=1+d$, $b=1-d$ and initial trace $\sin y$. Let $S(x)=e^x-e^{-x}$ and $r=S(b)/S(a)$. The [exact orbit](../DDM/Thin.lean#L45) is
 
-$$
-E_n\le D_n/(1-q),\qquad E_{n+1}\le qD_n/(1-q).
-$$
+$$U_n(x,y)=r^{2n}\frac{S(x)}{S(a)}\sin y,\qquad V_n(x,y)=r^{2n+1}\frac{S(2-x)}{S(a)}\sin y.$$
 
-该界同时控制两个子域上的场误差。它要求整条传值线上的界，仅对有限个节点采样仍需插值误差分析。
+Each fixed geometry converges to zero. At fixed $n$, $r\to1$ as $d\to0^+$. Both successive amplitudes approach one while the maximum update vanishes. [Thin.false_stop](../DDM/Thin.lean#L89) makes this precise for every positive tolerance.
 
-## 检验不随重叠改变的停止阈值
+Let $d_j\to0^+$ with $d_j<1$, and take sweep indices $m_j$ with the first pair indexed by zero. Require uniform field convergence over all compatible data with initial trace error at most one. Then [Budget.uniform_iff](../DDM/Budget.lean#L88) gives the exact condition $m_jd_j\to+\infty$.
 
-在 $[0,2]\times[0,\pi]$ 上取齐次外部数据，令 $0<d<1$，$a=1+d,b=1-d$。初值取 $\sin y$。写 $S(x)=e^x-e^{-x}$，$r=S(b)/S(a)$。验证下列显式轨道逐次满足局部微分方程、四边条件与传值
+For sufficiency use $q=((1-d)/(1+d))^2\le1-d\le e^{-d}$. For necessity test the sine orbit. Put $R(d)=[S(1-d)/S(1+d)]^2$. Since $R(0)=1$ and $-\log R$ is differentiable at zero, $-\log R(d)\le Cd$ for small positive $d$ and a constant $C>0$. If $R(d_j)^{m_j}\to0$, its negative logarithm diverges and is bounded above by $Cm_jd_j$. This necessity concerns the whole class. An initial trace equal to the true trace already has zero error.
 
-$$
-U_n(x,y)=r^{2n}\frac{S(x)}{S(a)}\sin y,
-\qquad V_n(x,y)=r^{2n+1}\frac{S(2-x)}{S(a)}\sin y.
-$$
+## Sources
 
-真解恒为零，每个固定几何的迭代都收敛。由于 $r\to1$，固定轮数下的两轮差却随 $d\to0^+$ 变成任意小，而误差在传值线中点仍接近一。目的是检验同一绝对阈值在几何改变时能否保持可靠性。此例是经典分离变量的推论，暂不作优先权判断。
-
-## 随几何变化的全数据判据
-
-对上面的矩形族，令 $d_j\in(0,1)$ 趋于零，$m_j$ 是第 $j$ 个几何上允许的整轮下标。从第零轮的界面输入误差不超过 1 的所有相容数据和精确解列出发，要求两块上第 $m_j$ 次局部解的误差一致趋零，且阈值下标独立于具体数据。证明这个要求等价于 $m_jd_j\to+\infty$。
-
-充分性用 $q=((1-d)/(1+d))^2\le1-d\le e^{-d}$。必要性用前节的精确正弦轨道。设 $R(d)=[S(1-d)/S(1+d)]^2$，$R(0)=1$。由 $-\log R$ 在零点可微，存在正常数 $C$，使充分小的 $d>0$ 满足 $-\log R(d)\le Cd$。若 $R(d_j)^{m_j}\to0$，则 $-\log(R(d_j)^{m_j})\to+\infty$，由此推出 $m_jd_j\to+\infty$。该结论针对指定矩形族、绝对最大误差、顺序传值和精确子问题。不能对某个固定初值主张必要性，例如初值本来就等于真解。
+[Chasnov §8.7.1](https://www.math.lamar.edu/faculty/maesumi/Syllabi/differential-equationsJeffreyRChasnov.pdf#page=124) covers separation of variables. [Schwarz (1870), pp. 277–280](https://www.e-rara.ch/download/pdf/29398852.pdf#page=8) uses a disk and a square. The rectangular approximation and complex-analytic construction here provide a different route. See [source correspondence](../References/ClassicIndex.md).

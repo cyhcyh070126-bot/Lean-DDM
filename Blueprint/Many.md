@@ -1,11 +1,17 @@
-# 有限多个子空间及公共界面装配
+# Finite families and common trace coordinates
 
-## 重叠校正
+## Overlapping corrections
 
-取任意非空有限指标集 $I$，$m=|I|$。存在正交投影 $P_i$，每个 $x$ 都有 $x=\sum_i u_i$、$u_i\in V_i$ 且 $\sum_i\|u_i\|^2\le C\|x\|^2$，约定 $C\ge1$。局部配方估计相加得 $B(x)=\sum_i\|P_ix\|^2\ge\|x\|^2/C$。由 $\sum_i\|s-mf_i\|^2\ge0$ 和 $s=\sum_i f_i$，有 $\|s\|^2\le m\sum_i\|f_i\|^2$。对 $f_i=P_ix$，每个 $\langle x,f_i\rangle=\|f_i\|^2$，故 $x^+=x-\frac1m\sum_iP_ix$ 的平方范数缩减因子至多 $1-1/(Cm)$。
+Let $I$ be a nonempty finite index set with $m$ elements. Assume orthogonal projections $P_i$ and a decomposition $x=\sum_i u_i$ with $u_i\in V_i$ and $\sum_i\|u_i\|^2\le C\|x\|^2$, $C\ge1$. Summing the local square estimates gives $B(x)=\sum_i\|P_ix\|^2\ge\|x\|^2/C$.
 
-顺序扫用列表 $L$ 指明顺序，可重复。令 $k$ 为其长度，$I$ 是列表中出现的不同编号。总能量降幅 $\Delta$ 是各次投影平方和。任意 $i\in I$ 都有 $\|P_i x\|^2\le k\Delta$。用列表归纳，第一项用投影能量恒等式。其余项由投影非扩张得 $\|P_i x\|\le p+q$，其中 $p$ 为首项投影长度，$q$ 是对余量的投影长度。若 $q^2\le nR$ 且 $n>0$，由 $(np-q)^2\ge0$ 有 $(p+q)^2\le(n+1)(p^2+R)$。代入 $n=k-1$ 和尾部能量降幅 $R$ 得所需界。把所有 $i$ 加起来，得到 $\|x^+\|^2\le(1-1/(Cmk))\|x\|^2$。这是保守的有限空间界，不能推出网格无关性或完整 XZ 恒等式。
+For $s=\sum_i f_i$, expand $\sum_i\|s-mf_i\|^2\ge0$ to obtain $\|s\|^2\le m\sum_i\|f_i\|^2$. Set $f_i=P_ix$ and use $\langle x,f_i\rangle=\|f_i\|^2$. The averaged additive step $x^+=x-\frac1m\sum_iP_ix$ has squared norm factor at most $1-1/(Cm)$.
 
-## 非重叠装配
+For a sequential sweep use an ordered list of length $k$ covering the $m$ indices. Repetitions are allowed. The total drop $\Delta$ is the sum of the squared corrections at the steps where they occur. For every index, $\|P_i x\|^2\le k\Delta$. Prove this by induction on the list. Use the projection energy identity at its head. In the tail, nonexpansiveness gives a bound $p+q$ with $p$ the first projection length and $q$ the projection length on the remainder. If $q^2\le nR$ and $n>0$, expand $(np-q)^2\ge0$ to obtain $(p+q)^2\le(n+1)(p^2+R)$. Take $n=k-1$ and the tail drop $R$. Summing over all indices gives
 
-令一个基准子域的凝聚刚度 $N$ 正定，其余各子域在同一全局界面坐标下贡献半正定矩阵 $D_i$ 和载荷 $c_i$。令 $D=\sum_iD_i,c=\sum_i c_i$。证明 $D\succeq0$，并逐项求和验证 $\sum_i(D_ix-c_i)=Dx-c$。用双侧适定性和矩阵闭环定理得到总平衡的唯一性和验收迭代的收敛。接口编号转换及浮动子域的零空间约束须另行提供，当前不假设多子域都各自可逆。
+$$\|x^+\|^2\le(1-1/(Cmk))\|x\|^2.$$
+
+[Many.lean](../DDM/Many.lean) proves these sufficient bounds. Mesh independence and the full Xu–Zikatanov identity require additional arguments.
+
+## Nonoverlapping assembly
+
+One reference subdomain has a positive definite condensed stiffness $N$. Other contributions $D_i$ are positive semidefinite in common coordinates, with loads $c_i$. Then $D=\sum_iD_i\succeq0$, $c=\sum_i c_i$ and $\sum_i(D_ix-c_i)=Dx-c$. Apply well-posedness and the [matrix criterion](MatrixEnergy.md) to this assembled pair. [Assembly.lean](../DDM/Assembly.lean) assumes the coordinate maps have already been supplied. Floating subdomains may need extra nullspace constraints.
