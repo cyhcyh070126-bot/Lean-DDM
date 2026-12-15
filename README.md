@@ -4,7 +4,7 @@ How do we know that local solves recover the global finite element field? On one
 
 **Lean-DDM** develops the mathematics of Schwarz iteration, transmission conditions and subspace correction in Lean 4 and Mathlib. The proofs specify the assumptions behind convergence and stopping tests. The numerical experiments check what happens on a given mesh when those assumptions or the measured quantities change.
 
-[Full-field comparison](#three-reconstructions-against-one-global-solve) · [Refinement and modes](#when-the-sweep-counts-change) · [Stopping theorem](#a-stopping-rule-that-accounts-for-overlap) · [Matched FE–NO test](#a-learned-reaction-on-the-same-poisson-problem) · [Inexact fields](#what-the-interface-test-can-miss) · [Sharp rate](#the-exact-rate-with-a-common-subspace) · [FETI](#floating-subdomains-and-the-feti-projection) · [BDDC](#bddc-and-feti-dp-at-eigenvalue-one) · [Additional proofs](#replaying-the-additional-proofs) · [Proof atlas](#from-classical-sources-to-lean-declarations) · [Verification](Verification/README.md)
+[Full-field comparison](#three-reconstructions-against-one-global-solve) · [Refinement and modes](#when-the-sweep-counts-change) · [Stopping theorem](#a-stopping-rule-that-accounts-for-overlap) · [Matched FE–NO test](#a-learned-reaction-on-the-same-poisson-problem) · [Inexact fields](#what-the-interface-test-can-miss) · [Accept or fall back](#accepting-a-learned-field-or-taking-an-fe-step) · [Sharp rate](#the-exact-rate-with-a-common-subspace) · [FETI](#floating-subdomains-and-the-feti-projection) · [BDDC](#bddc-and-feti-dp-at-eigenvalue-one) · [Additional proofs](#replaying-the-additional-proofs) · [Proof atlas](#from-classical-sources-to-lean-declarations) · [Verification](Verification/README.md)
 
 ## One Poisson problem on a common mesh
 
@@ -564,6 +564,91 @@ To see why, take the negative part $z=(-y)_+$ when $Ay\ge0$. The off-diagonal si
 
 For an exact lift and a fresh FE residual, choose the two error budgets $e=d=0$. This recovers the [nodal test above](#how-to-check-the-field-without-the-reference-solution). A test-set average cannot certify $d$ on a new input. If only the raw row is measured, correct it by $B^\top A^{-1}p$ first. A stress-to-force assembly is one possible $W$. No trained stress model, floating-point enclosure, or elasticity maximum principle is assumed verified.
 
+## Accepting a learned field or taking an FE step
+
+Can we make a decision without a bound on the network error? On the fixed mesh, evaluate **both** blocks of the true residual $R(x)=Kx-f$ for a conforming trial field. This requires access to the full FE operator. A sparse matrix application suffices. No subdomain inverse or reference solution enters the decision.
+
+Choose weights $w_i>0$, a damping $a>0$ and $0\le q<1$. Check once that $\sum_j|(I-aK)_{ij}|w_j\le q w_i$ for every row. Define $s(x)=\max_i |R_i(x)|/w_i$. With $0\le\theta<1$ take
+
+```math
+x_{n+1}=\begin{cases}
+y_n & s(y_n)\le\theta s(x_n),\\
+x_n-aR(x_n) & \text{otherwise}.
+\end{cases}
+```
+
+The proposal $y_n$ may come from a network, a domain decomposition sweep or an accelerated update. The fallback is **one damped FE residual step**. Its residual is $(I-aK)R(x_n)$. The weighted row test therefore gives
+
+```math
+s(x_n)\le\max(q,\theta)^n s(x_0),\qquad
+\max_i \frac{|x_i-z_i|}{w_i}\le\frac{a}{1-q}s(x),\qquad Kz=f.
+```
+
+The second inequality follows by splitting $x-z=(I-aK)(x-z)+aR(x)$ and absorbing the first term. Together these prove convergence to $z$ for any proposal sequence. The theorem concerns the guarded iteration. The bare proposal may diverge. Compare [Heaton et al. (2023), Safe-L2O, Algorithm 2](https://ojs.aaai.org/index.php/AAAI/article/download/25950/25722#page=3) for the residual check and fallback idea. Here the row condition supplies an explicit factor.
+
+### A missed interior error on the common mesh
+
+For the original unscaled five-point stiffness, use $w_{ij}=j(32-j)$ on the free nodes and $a=1/4$. The diagonal is four, so the fallback averages the free neighbors with zero boundary error. The vertical second difference gives $Kw\ge2\mathbf1$. Omitting neighbors at the left and right boundaries only increases this lower bound. Since $w\le256$, the largest weighted row factor is $511/512$. This is a conservative guarantee.
+
+A simpler absolute stopping criterion on this mesh is
+
+```math
+\boxed{\|x-z\|_\infty\le128\,\|Kx-f\|_\infty.}
+```
+
+For $b=\|Kx-f\|_\infty$, compare both signs of $x-z$ with $bw/2$ using the earlier matrix comparison lemma. This argument uses positive definiteness, nonpositive off-diagonals and the two barrier inequalities. The constant depends on the stiffness scaling and mesh. No analogous constant for an arbitrary elasticity discretization follows.
+
+**Exact-arithmetic check.** For a separate zero-load test on the same 1,953 free nodes, start with one unit error at $(10,16)$. Both the displacement and the raw residual vanish on the cut $i=32$. The true full residual has maximum four. At $\theta=3/4$, the following two trials start from that same field.
+
+| Trial | Decision | New weighted residual divided by the initial one |
+|---|---|---:|
+| Double the error | Take the FE step | $64/255$ |
+| Halve the error | Accept the proposal | $1/2$ |
+
+<details>
+<summary>Reproduce all row checks and both decisions with Python fractions</summary>
+
+```python
+from fractions import Fraction
+nodes = [(i, j) for i in range(1, 64) for j in range(1, 32)]
+w = {(i, j): j*(32-j) for i, j in nodes}
+rows = {}
+for i, j in nodes:
+    nbr = [(i-1,j), (i+1,j), (i,j-1), (i,j+1)]
+    s = sum(w.get(k, 0) for k in nbr)
+    rows[i,j] = 4*w[i,j] - s, Fraction(s, 4*w[i,j])
+assert len(rows) == 1953 and min(w.values()) == 31 and max(w.values()) == 256
+assert min(v[0] for v in rows.values()) == 2
+assert max(v[1] for v in rows.values()) == Fraction(511, 512)
+print(len(rows), min(w.values()), max(w.values()), min(v[0] for v in rows.values()),
+      max(v[1] for v in rows.values()))
+
+def K(x):
+    return {(i,j): 4*x[i,j] - sum(x.get(k, 0) for k in
+            [(i-1,j), (i+1,j), (i,j-1), (i,j+1)]) for i,j in nodes}
+
+def size(x):
+    return max(Fraction(abs(x[k]), w[k]) for k in nodes)
+
+# Zero load. Neither the interface displacement nor the raw interface row detects this error.
+x = {k: int(k == (10,16)) for k in nodes}
+r = K(x)
+assert all(x[32,j] == r[32,j] == 0 for j in range(1,32))
+assert max(map(abs, r.values())) == 4
+assert size(r) == Fraction(1,64)
+for factor in [2, Fraction(1,2)]:
+    y = {k: factor * x[k] for k in nodes}
+    accept = size(K(y)) <= Fraction(3,4) * size(r)
+    actual = y if accept else {k: x[k] - Fraction(r[k],4) for k in nodes}
+    ratio = size(K(actual)) / size(r)
+    assert accept == (factor < 1) and ratio <= Fraction(511,512)
+    print(factor, accept, ratio)
+```
+
+</details>
+
+The finite row enumeration and the two synthetic proposals are Python checks. Lean proves the conditional matrix theorems, including the absolute bound and convergence. These trials do not measure trained-model speed or generalization.
+
 ## The exact rate with a common subspace
 
 Let $A,B$ be closed subspaces of a real Hilbert space, $C=A\cap B$, and $P,Q,R$ their orthogonal projections, respectively. Define $c$ as the least nonnegative constant satisfying
@@ -639,22 +724,23 @@ d+m_P(1)=p+m_D(1),\qquad
 
 ## Replaying the additional proofs
 
-These four derivations are a **literate Lean supplement**. The code below is the complete source of `Companion.lean`. It imports the pinned core and has a separate audit. The module inventory, website graph and the existing CI numbers describe the core only. Each namespace gives the proof steps for one argument.
+These five derivations are a **literate Lean supplement**. The code below is the complete source of `Companion.lean`. It imports the pinned core and has a separate audit. The module inventory, website graph and the existing CI numbers describe the core only. Each namespace gives the proof steps for one argument.
 
 | Question | Entry points in the Lean block |
 |---|---|
 | Can an exact trace conceal an interior error? | `FieldError.full_energy`, `exact_lift`, `invisible` |
 | When can we certify every nodal value? | `Nodal.comparison`, `maximum`, `certificate` |
+| Can an arbitrary proposal be accepted safely? | `FullGuard.barrier`, `uniform_stop`, `geometric`, `convergence` |
 | What is the sharp rate after removing the intersection? | `Sharp.friedrichs`, `schwarz`, `schwarz_uniform_iff` |
 | How does a singular local operator enter FETI? | `Floating.pairing_positive`, `solvable`, `projected`, `dual_independent`, `unique_saddle` |
 | Which spectral claims need dimension information? | `Complement.polynomial_identity`, `away`, `unit_iff`, `three_coordinates`, `identical_bounds` |
 
-**Local verification, 2026-12-15.** Lean 4.36.0, pinned Mathlib, implicit variables disabled, warnings treated as errors. The module compiled and `leanchecker -v Companion` exited successfully. The auditor traversed 106 declarations including generated helpers, with 73 named theorems and 12 definitions. It found no axiom outside `propext`, `Classical.choice` and `Quot.sound`. The source digest covers UTF-8 with LF endings and one final newline.
+**Local verification, 2026-12-15.** Lean 4.36.0, pinned Mathlib, implicit variables disabled, warnings treated as errors. The module compiled and `leanchecker -v Companion` exited successfully. The auditor traversed 123 declarations including generated helpers, with 83 named theorems and 16 definitions. It found no axiom outside `propext`, `Classical.choice` and `Quot.sound`. The source digest covers UTF-8 with LF endings and one final newline.
 
 | Artifact | SHA-256 |
 |---|---|
-| `Companion.lean` | `a62564585532598a9b3b7c1342c8c8688518fdd4c148de4d74bb27de643a2a48` |
-| `arcs.txt` | `e5e1560a0f0cbe3da5160c84dbf10e1dca72da884e2f5cec65fb5cff9829f957` |
+| `Companion.lean` | `f2e142220813ea68c2d85443fcfcca8454faedcae43baedc365509e71a8caef6` |
+| `arcs.txt` | `78a93d51a9982d0796c74c1db3e95f111573d3e26b6b8967330bb659b8bfbbbe` |
 
 **Selected direct dependencies.** An arrow points from a result to a declaration it uses. The example computes both multiplicities independently, so there is no arrow from the example to the general dimension criterion.
 
@@ -663,6 +749,10 @@ flowchart TB
   A["certificate"] --> B["lifted"]
   B --> C["maximum"]
   A --> D["assembly"]
+  T["convergence"] --> U["step"]
+  U --> V["contracts"]
+  W["uniform_stop"] --> Y["upper"]
+  Y --> Z["comparison"]
   E["schwarz_uniform_iff"] --> F["uniform_iff"]
   F --> G["friedrichs"]
   G --> H["rate"]
@@ -674,7 +764,7 @@ flowchart TB
 ```
 
 <details>
-<summary>Direct dependency list from the compiled module (256 edges)</summary>
+<summary>Direct dependency list from the compiled module (298 edges)</summary>
 
 The source is on the left. Each row combines references in the declaration type and proof body. Generated helper names are retained. The list includes links into the core. The audit JSON also records references to Lean and Mathlib.
 
@@ -723,6 +813,19 @@ DDM.Floating.solve -> DDM.Floating.InverseOnRange, DDM.Floating.Sym, DDM.Floatin
 DDM.Floating.unique_saddle -> DDM.Floating.Balanced, DDM.Floating.PSD, DDM.Floating.Sym, DDM.Floating.Transpose, DDM.Floating.ambiguity, DDM.Floating.solvable
 DDM.Floating.variations -> DDM.Floating.Transpose
 DDM.Floating.zero_energy -> DDM.Floating.PSD, DDM.Floating.Sym
+DDM.FullGuard.barrier -> DDM.FullGuard.Weighted
+DDM.FullGuard.component -> DDM.FullGuard.scale, DDM.FullGuard.scale.eq_1
+DDM.FullGuard.contracts -> DDM.FullGuard.Weighted, DDM.FullGuard.component, DDM.FullGuard.scale
+DDM.FullGuard.convergence -> DDM.Error.exact_limit, DDM.FullGuard.Weighted, DDM.FullGuard.component, DDM.FullGuard.pick, DDM.FullGuard.posterior, DDM.FullGuard.residual, DDM.FullGuard.scale, DDM.FullGuard.step
+DDM.FullGuard.geometric -> DDM.FullGuard.Weighted, DDM.FullGuard.pick, DDM.FullGuard.residual, DDM.FullGuard.scale, DDM.FullGuard.step
+DDM.FullGuard.pick -> DDM.FullGuard.residual, DDM.FullGuard.scale
+DDM.FullGuard.posterior -> DDM.FullGuard.Weighted, DDM.FullGuard.contracts, DDM.FullGuard.residual, DDM.FullGuard.scale
+DDM.FullGuard.residual.eq_1 -> DDM.FullGuard.residual
+DDM.FullGuard.scale.eq_1 -> DDM.FullGuard.scale
+DDM.FullGuard.step -> DDM.FullGuard.Weighted, DDM.FullGuard.contracts, DDM.FullGuard.pick, DDM.FullGuard.residual, DDM.FullGuard.scale, _private.Companion.0.DDM.FullGuard.step._abel_1_2
+DDM.FullGuard.stop -> DDM.FullGuard.Weighted, DDM.FullGuard.component, DDM.FullGuard.posterior, DDM.FullGuard.residual, DDM.FullGuard.scale
+DDM.FullGuard.uniform_stop -> DDM.FullGuard.residual, DDM.FullGuard.residual.eq_1, DDM.FullGuard.upper
+DDM.FullGuard.upper -> DDM.Nodal.comparison
 DDM.Nodal.assembly -> DDM.Nodal.Rows, DDM.Nodal.row_bound
 DDM.Nodal.certificate -> DDM.Nodal.Rows, DDM.Nodal.assembly, DDM.Nodal.interface_budget, DDM.Nodal.lifted, DDM.Schur.S, DDM.Schur.rhs
 DDM.Nodal.interface_budget -> DDM.FieldError.trace_error, DDM.FieldError.undo, DDM.Nodal.Rows, DDM.Nodal.row_bound, DDM.Schur.S, DDM.Schur.positive, DDM.Schur.rhs
@@ -1807,6 +1910,166 @@ theorem identical_bounds [Nonempty I] [Nonempty J] (ha : A.PosDef)
     fun hc => transfer ha (projection_data hb hl h').1 h' (at_least_one ha hb hc) hc⟩
 
 end DDM.Complement
+
+namespace DDM.FullGuard
+open Matrix Filter Topology
+variable {I : Type*} [Fintype I] {K T : Matrix I I ℝ} {w x z f : I → ℝ}
+    {q a θ : ℝ}
+
+def scale (w x : I → ℝ) := fun i => x i / w i
+
+def Weighted (T : Matrix I I ℝ) (w : I → ℝ) (q : ℝ) : Prop :=
+  ∀ i, ∑ j, |T i j| * w j ≤ q * w i
+
+theorem component (hw : ∀ i, 0 < w i) (x : I → ℝ) (i : I) :
+    |x i| ≤ ‖scale w x‖ * w i := by
+  have h := norm_le_pi_norm (scale w x) i
+  rw [Real.norm_eq_abs, scale, abs_div, abs_of_pos (hw i)] at h
+  exact (div_le_iff₀ (hw i)).mp h
+
+theorem contracts (hw : ∀ i, 0 < w i) (hq : 0 ≤ q)
+    (ht : Weighted T w q) (x : I → ℝ) :
+    ‖scale w (T *ᵥ x)‖ ≤ q * ‖scale w x‖ := by
+  apply (pi_norm_le_iff_of_nonneg (mul_nonneg hq (norm_nonneg _))).mpr
+  intro i
+  rw [Real.norm_eq_abs]
+  change |(T *ᵥ x) i / w i| ≤ _
+  rw [abs_div, abs_of_pos (hw i), div_le_iff₀ (hw i)]
+  calc
+    |∑ j, T i j * x j| ≤ ∑ j, |T i j * x j| := Finset.abs_sum_le_sum_abs _ _
+    _ ≤ (∑ j, |T i j| * w j) * ‖scale w x‖ := by
+      rw [Finset.sum_mul]
+      apply Finset.sum_le_sum
+      intro j _
+      rw [abs_mul, mul_assoc, mul_comm (w j)]
+      exact mul_le_mul_of_nonneg_left (component hw x j) (abs_nonneg _)
+    _ ≤ _ := by
+      rw [mul_right_comm q]
+      exact mul_le_mul_of_nonneg_right (ht i) (norm_nonneg _)
+
+def residual (K : Matrix I I ℝ) (f x : I → ℝ) := K *ᵥ x - f
+
+def pick (K : Matrix I I ℝ) (w f : I → ℝ) (a θ : ℝ) (x y : I → ℝ) :=
+  if ‖scale w (residual K f y)‖ ≤ θ * ‖scale w (residual K f x)‖ then y
+  else x - a • residual K f x
+
+variable [DecidableEq I]
+
+theorem barrier (ha : 0 < a) (hoff : ∀ i j, i ≠ j → K i j ≤ 0)
+    (hd : ∀ i, a * K i i ≤ 1) (hs : ∀ i, (1 - q) * w i ≤ a * (K *ᵥ w) i) :
+    Weighted (1 - a • K) w q := by
+  have hn (i j : I) : 0 ≤ (1 - a • K : Matrix I I ℝ) i j := by
+    rw [Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul]
+    by_cases he : i = j
+    · subst j
+      rw [Matrix.one_apply_eq]
+      exact sub_nonneg.mpr (hd i)
+    · rw [Matrix.one_apply_ne he]
+      exact sub_nonneg.mpr (mul_nonpos_of_nonneg_of_nonpos ha.le (hoff i j he))
+  intro i
+  simp only [abs_of_nonneg (hn i _)]
+  change ((1 - a • K) *ᵥ w) i ≤ _
+  rw [sub_mulVec, one_mulVec, smul_mulVec, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  linarith only [hs i]
+
+theorem step (hw : ∀ i, 0 < w i) (hq : 0 ≤ q)
+    (ht : Weighted (1 - a • K) w q) (f x y : I → ℝ) (θ : ℝ) :
+    ‖scale w (residual K f (pick K w f a θ x y))‖ ≤ max q θ * ‖scale w (residual K f x)‖ := by
+  unfold pick
+  split
+  · next h => exact h.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (norm_nonneg _))
+  · have he : residual K f (x - a • residual K f x) =
+        (1 - a • K) *ᵥ residual K f x := by
+      rw [sub_mulVec, one_mulVec, smul_mulVec]
+      simp only [residual, mulVec_sub, mulVec_smul]
+      abel
+    rw [he]
+    exact (contracts hw hq ht _).trans
+      (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg _))
+
+theorem posterior (hw : ∀ i, 0 < w i) (ha : 0 < a) (hq : 0 ≤ q) (h1 : q < 1)
+    (ht : Weighted (1 - a • K) w q) (hz : K *ᵥ z = f) (x : I → ℝ) :
+    ‖scale w (x - z)‖ ≤ a / (1 - q) * ‖scale w (residual K f x)‖ := by
+  have he : scale w (x - z) =
+      scale w ((1 - a • K) *ᵥ (x - z)) + a • scale w (residual K f x) := by
+    rw [sub_mulVec, one_mulVec, smul_mulVec, mulVec_sub, hz]
+    funext i
+    simp only [scale, residual, Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul,
+      sub_div, mul_div_assoc]
+    ring
+  have h := (congrArg norm he).le.trans (norm_add_le _ _)
+  rw [norm_smul, Real.norm_eq_abs, abs_of_pos ha] at h
+  rw [div_mul_eq_mul_div, le_div_iff₀ (sub_pos.mpr h1)]
+  linarith only [h, contracts hw hq ht (x - z)]
+
+theorem stop (hw : ∀ i, 0 < w i) (ha : 0 < a) (hq : 0 ≤ q) (h1 : q < 1)
+    (ht : Weighted (1 - a • K) w q) (hz : K *ᵥ z = f)
+    {W tol : ℝ} (hW : ∀ i, w i ≤ W)
+    (check : a / (1 - q) * ‖scale w (residual K f x)‖ * W ≤ tol) (i : I) :
+    |x i - z i| ≤ tol := by
+  apply (component hw (x - z) i).trans
+  exact (mul_le_mul (posterior hw ha hq h1 ht hz x) (hW i) (hw i).le
+    (mul_nonneg (div_nonneg ha.le (sub_pos.mpr h1).le) (norm_nonneg _))).trans check
+
+theorem geometric (hw : ∀ i, 0 < w i) (hq : 0 ≤ q)
+    (ht : Weighted (1 - a • K) w q) (f : I → ℝ) (X Y : ℕ → I → ℝ)
+    (update : ∀ n, X (n + 1) = pick K w f a θ (X n) (Y n)) (n : ℕ) :
+    ‖scale w (residual K f (X n))‖ ≤ (max q θ) ^ n * ‖scale w (residual K f (X 0))‖ := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [update, pow_succ', mul_assoc]
+    exact (step hw hq ht _ _ _ θ).trans
+      (mul_le_mul_of_nonneg_left ih (hq.trans (le_max_left _ _)))
+
+theorem convergence (hw : ∀ i, 0 < w i) (ha : 0 < a) (hq : 0 ≤ q)
+    (h1 : q < 1) (hθ : θ < 1) (ht : Weighted (1 - a • K) w q)
+    (hz : K *ᵥ z = f) (X Y : ℕ → I → ℝ)
+    (update : ∀ n, X (n + 1) = pick K w f a θ (X n) (Y n)) :
+    Tendsto X atTop (𝓝 z) := by
+  have h : Tendsto (fun n => ‖scale w (residual K f (X n))‖) atTop (𝓝 0) := by
+    apply DDM.Error.exact_limit (hq.trans (le_max_left q θ)) (max_lt h1 hθ)
+      (fun n => norm_nonneg _)
+    intro n
+    rw [update]
+    exact step hw hq ht _ _ _ θ
+  apply tendsto_pi_nhds.mpr
+  intro i
+  rw [tendsto_iff_norm_sub_tendsto_zero]
+  have hc := (h.const_mul (a / (1 - q))).mul_const (w i)
+  rw [mul_zero, zero_mul] at hc
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hc
+    (fun n => norm_nonneg _) ?_
+  intro n
+  change ‖X n i - z i‖ ≤ _
+  rw [Real.norm_eq_abs]
+  exact (component hw (X n - z) i).trans
+    (mul_le_mul_of_nonneg_right (posterior hw ha hq h1 ht hz _) (hw i).le)
+
+omit [DecidableEq I] in
+theorem upper (hk : K.PosDef) (hoff : ∀ i j, i ≠ j → K i j ≤ 0)
+    {b : ℝ} (hb : 0 ≤ b) (hw : ∀ i, 2 ≤ (K *ᵥ w) i)
+    (hx : ∀ i, (K *ᵥ x) i ≤ b) (i : I) : x i ≤ b / 2 * w i := by
+  have hp : ∀ j, 0 ≤ (K *ᵥ ((b / 2) • w - x)) j := by
+    intro j
+    rw [mulVec_sub, mulVec_smul, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+    linarith only [hx j, mul_le_mul_of_nonneg_left (hw j) hb]
+  exact sub_nonneg.mp (DDM.Nodal.comparison hk hoff hp i)
+
+omit [DecidableEq I] in
+theorem uniform_stop (hk : K.PosDef) (hoff : ∀ i j, i ≠ j → K i j ≤ 0)
+    (hw : ∀ i, 2 ≤ (K *ᵥ w) i) (hW : ∀ i, w i ≤ 256) (hz : K *ᵥ z = f)
+    {b : ℝ} (hb : 0 ≤ b) (hr : ∀ i, |residual K f x i| ≤ b) (i : I) :
+    |x i - z i| ≤ 128 * b := by
+  have he : K *ᵥ (x - z) = residual K f x := by rw [mulVec_sub, hz, residual]
+  have h1 := upper hk hoff hb hw (x := x - z)
+    (fun j => by rw [he]; exact (abs_le.mp (hr j)).2) i
+  have h2 := upper hk hoff hb hw (x := -(x - z))
+    (fun j => by rw [mulVec_neg, he, Pi.neg_apply]; exact neg_le.mp (abs_le.mp (hr j)).1) i
+  have ht : b / 2 * w i ≤ 128 * b := by linarith only [mul_le_mul_of_nonneg_left (hW i) hb]
+  exact abs_le.mpr ⟨neg_le.mp (h2.trans ht), h1.trans ht⟩
+
+end DDM.FullGuard
 ```
 
 </details>
@@ -1912,6 +2175,6 @@ python Figures/render.py
 
 ## Geometries and algorithms still open in Lean-DDM
 
-The continuous geometric proofs cover intervals and rectangles. The supplement settles the sharp two-space rate with a common intersection and treats the algebra of floating interfaces and complementary projections. The next geometric tasks are Schwarz's original disk-and-square construction, general trace spaces and mesh-independent decompositions. For FETI and BDDC, the open work includes bounding the projection constants on concrete meshes and tracking coarse constraints through a projected Krylov iteration. For learned reactions, a computable, instance-specific error bound still needs an independent check. See the [core roadmap](ROADMAP.md). The repository makes no claim of mathematical priority.
+The continuous geometric proofs cover intervals and rectangles. The supplement settles the sharp two-space rate with a common intersection and treats the algebra of floating interfaces and complementary projections. The next geometric tasks are Schwarz's original disk-and-square construction, general trace spaces and mesh-independent decompositions. For FETI and BDDC, the open work includes bounding the projection constants on concrete meshes and tracking coarse constraints through a projected Krylov iteration. For learned fields, the full residual test requires FE access. A cheaper certified decision using only partial measurements is still open here. See the [core roadmap](ROADMAP.md). The repository makes no claim of mathematical priority.
 
 The [MIT LAMM project](https://github.com/lamm-mit/multiscale-fracture-lean) inspired the module tree and the separation of mathematical statements from numerical checks. See the [visualization notice](ThirdParty/LAMM/NOTICE). [Lean-PF](https://github.com/dazhizhao/Lean-PF) inspired the pairing of each result with its formula and figure. The scientific figures use Lean-DDM's own models and computations.
