@@ -11,7 +11,7 @@ function proof(){
  $('levelProof').value=level;
  $('levelProof').onchange=e=>{level=e.target.value;if(level==='review'&&!byId[selected].review){branch='';$('branch').value='';selected=modules.Refresh.focus;detail(selected);}paint();};
  $('tech').checked=tech;$('branch').value=branch;$('kind').value=kind;$('scope').checked=scope!=='all';
- $('branch').onchange=e=>{branch=e.target.value;selected=branch?modules[branch].focus:modules.Schwarz.focus;reset();paint();detail(selected);};
+ $('branch').onchange=e=>{branch=e.target.value;selected=branch?modules[branch].focus:modules.Rectangle.focus;reset();paint();detail(selected);};
  $('kind').onchange=e=>{kind=e.target.value;paint();};
  $('tech').onchange=e=>{tech=e.target.checked;if(!tech&&byId[selected].generated){selected=modules[byId[selected].module].focus;detail(selected);}paint();};
  $('scope').onchange=e=>{scope=e.target.checked?'path':'all';paint();};
@@ -61,7 +61,7 @@ function concept(){
   Guard:[660,222],Pair:[976,222],Bar:[347,259],Projection:[110,361],Stable:[110,511],
   Many:[110,662],Coupling:[660,388],Error:[347,673],Robust:[347,480],Modes:[660,673],
   Vector:[603,543],Sensitivity:[800,535],Acceleration:[1002,388],Multisecant:[1002,552]};
- const pos={Poisson:[119,170],Schwarz:[402,170],Parallel:[687,170],Robin:[992,170],Maximum:[119,56],
+ const pos={Interior:[1226,56],Edge:[1226,188],Boundary:[1226,320],Dirichlet:[1226,452],Rectangle:[1226,584],Stopping:[1226,716],Thin:[1226,848],Budget:[1226,980],Poisson:[119,170],Schwarz:[402,170],Parallel:[687,170],Robin:[992,170],Maximum:[119,56],
    Transmission:[402,284],Dual:[992,284],Conventions:[119,284],Strips:[402,56],Alternating:[687,56],
    ...Object.fromEntries(Object.entries(priorPos).map(([k,[x,y]])=>[k,[x,y+334]]))};
  let draw='<defs><marker id="ca" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#93a6ae" d="M0 0L7 3.5L0 7Z"/></marker></defs>';
@@ -75,7 +75,7 @@ function concept(){
   '<rect x="-89" y="-36" width="178" height="72" rx="8" stroke="'+palette[m]+'" stroke-width="1.6" fill="white"/>'+
   '<text y="-3" text-anchor="middle" font-size="18" fill="'+palette[m]+'" font-weight="600">'+names[m]+'</text>'+
   '<text y="20" text-anchor="middle" font-size="14" fill="#547080">'+m+'</text></g>';
- diagram(draw,1120,1082,'箭头表示建议阅读顺序，可与证明层交叉核对。');
+ diagram(draw,1350,1082,'箭头表示建议阅读顺序，可与证明层交叉核对。');
  const set=m=>modulePanel(m,concepts.filter(e=>e.target===m||e.source===m).map(e=>names[e.source]+' → '+names[e.target]+' · '+e.evidence).join('<br>'));
  set('Poisson');canvas.querySelectorAll('[data-m]').forEach(el=>el.onclick=()=>{if(!moved)set(el.dataset.m);});
 }

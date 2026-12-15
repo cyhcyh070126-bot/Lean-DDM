@@ -386,5 +386,61 @@
     "level": "二手引文",
     "location": "Babuška p.329 及文献 [6]，回溯投影证明的历史。",
     "url": "https://doi.org/10.1002/zamm.19560360711"
+  },
+  {
+    "id": "calculus",
+    "year": null,
+    "title": "Mathlib v4.36.0 · RealDeriv",
+    "level": "源码核对",
+    "location": "HasDerivAt.real_of_complex",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Complex/RealDeriv.lean"
+  },
+  {
+    "id": "borel",
+    "year": null,
+    "title": "Mathlib v4.36.0 · BorelCaratheodory",
+    "level": "源码核对",
+    "location": "Complex.borelCaratheodory_zero",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Complex/BorelCaratheodory.lean"
+  },
+  {
+    "id": "local",
+    "year": null,
+    "title": "Mathlib v4.36.0 · LocallyUniformLimit",
+    "level": "源码核对",
+    "location": "TendstoLocallyUniformlyOn.differentiableOn",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Complex/LocallyUniformLimit.lean"
+  },
+  {
+    "id": "stone",
+    "year": null,
+    "title": "Mathlib v4.36.0 · StoneWeierstrass",
+    "level": "源码核对",
+    "location": "ContinuousMap.exists_mem_subalgebra_near_continuousMap_of_separatesPoints",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Topology/ContinuousMap/StoneWeierstrass.lean"
+  },
+  {
+    "id": "chas",
+    "year": 2016,
+    "title": "Jeffrey R. Chasnov · Introduction to Differential Equations",
+    "level": "原文节选",
+    "location": "§8.7.1，矩形 Laplace 方程分离变量。连续边值下的存在论另证。",
+    "url": "https://www.math.lamar.edu/faculty/maesumi/Syllabi/differential-equationsJeffreyRChasnov.pdf#page=124"
+  },
+  {
+    "id": "sine",
+    "year": null,
+    "title": "M. J. Gander, L. Halpern, F. Hubert, S. Krell · Optimized Overlapping DDFV Schwarz Algorithms",
+    "level": "原文节选",
+    "location": "§4，连续矩形上的模式分析。本文档中的反例与一致性判据独立推导。",
+    "url": "https://www.unige.ch/~gander/Preprints/fvca2020_recouvrement.pdf#page=5"
+  },
+  {
+    "id": "post",
+    "year": 2018,
+    "title": "A Posteriori Stopping Criteria for Optimized Schwarz Domain Decomposition Algorithms in Mixed Formulations",
+    "level": "摘要",
+    "location": "混合方法、优化传值和后验停机的背景。此文不作为本库定理的直接出处。",
+    "url": "https://doi.org/10.1515/cmam-2018-0010"
   }
 ]

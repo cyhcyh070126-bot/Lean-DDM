@@ -1101,21 +1101,21 @@
     "source": "geometric",
     "locator": "cauchySeq_of_le_geometric",
     "relation": "direct_library_use",
-    "scope": "直接使用 Mathlib 的 cauchySeq_of_le_geometric。",
+    "scope": "H2 给出连续极限及重叠区相等，D6 与 C2 另证其调和性。C1 构造局部解。",
     "group": "H2"
   },
   "DDM.Alternating.overlap_bound": {
     "source": "schwarz",
     "locator": "印本 p.280，几何级数与重叠区一致性",
     "relation": "rectangular_variant",
-    "scope": "证明极限连续且在整个重叠区相等。尚未从一致极限另证调和性。",
+    "scope": "H2 给出连续极限及重叠区相等，D6 与 C2 另证其调和性。C1 构造局部解。",
     "group": "H2"
   },
   "DDM.Alternating.glue": {
     "source": "schwarz",
     "locator": "印本 p.280，几何级数与重叠区一致性",
     "relation": "rectangular_variant",
-    "scope": "证明极限连续且在整个重叠区相等。尚未从一致极限另证调和性。",
+    "scope": "H2 给出连续极限及重叠区相等，D6 与 C2 另证其调和性。C1 构造局部解。",
     "group": "H2"
   },
   "DDM.VonNeumann.step": {
@@ -1266,5 +1266,516 @@
     "scope": "印本第 331 页定理 2，实 Hilbert 空间版本。每个更新在仿射子空间内取最小值，用两列表示奇偶半步。",
     "group": "V5",
     "exact_source_theorem": "2"
+  },
+  "DDM.Interior.pt": {
+    "source": "calculus",
+    "locator": "RealDeriv · HasDerivAt.real_of_complex",
+    "relation": "library_route",
+    "scope": "用实部的坐标二阶导数满足相反数关系来核对本库的调和定义。",
+    "group": "I1"
+  },
+  "DDM.Interior.val": {
+    "source": "calculus",
+    "locator": "RealDeriv · HasDerivAt.real_of_complex",
+    "relation": "library_route",
+    "scope": "用实部的坐标二阶导数满足相反数关系来核对本库的调和定义。",
+    "group": "I1"
+  },
+  "DDM.Interior.pt_continuous": {
+    "source": "calculus",
+    "locator": "RealDeriv · HasDerivAt.real_of_complex",
+    "relation": "library_route",
+    "scope": "用实部的坐标二阶导数满足相反数关系来核对本库的调和定义。",
+    "group": "I1"
+  },
+  "DDM.Interior.along": {
+    "source": "calculus",
+    "locator": "HasDerivAt.real_of_complex",
+    "relation": "direct_library_use",
+    "scope": "用实部的坐标二阶导数满足相反数关系来核对本库的调和定义。",
+    "group": "I1"
+  },
+  "DDM.Interior.chart": {
+    "source": "calculus",
+    "locator": "RealDeriv · HasDerivAt.real_of_complex",
+    "relation": "library_route",
+    "scope": "用实部的坐标二阶导数满足相反数关系来核对本库的调和定义。",
+    "group": "I1"
+  },
+  "DDM.Interior.entire": {
+    "source": "calculus",
+    "locator": "RealDeriv · HasDerivAt.real_of_complex",
+    "relation": "library_route",
+    "scope": "用实部的坐标二阶导数满足相反数关系来核对本库的调和定义。",
+    "group": "I1"
+  },
+  "DDM.Interior.complete_on": {
+    "source": "borel",
+    "locator": "Complex.borelCaratheodory_zero 与 LocallyUniformLimit",
+    "relation": "library_route",
+    "scope": "先在半径减半的圆盘上恢复全纯表示。完备性引理本身适用于任意非空完备度量值域。",
+    "group": "I2"
+  },
+  "DDM.Interior.offset": {
+    "source": "borel",
+    "locator": "Complex.borelCaratheodory_zero 与 LocallyUniformLimit",
+    "relation": "library_route",
+    "scope": "先在半径减半的圆盘上恢复全纯表示。完备性引理本身适用于任意非空完备度量值域。",
+    "group": "I2"
+  },
+  "DDM.Interior.inner_control": {
+    "source": "borel",
+    "locator": "Complex.borelCaratheodory_zero",
+    "relation": "direct_library_use",
+    "scope": "先在半径减半的圆盘上恢复全纯表示。完备性引理本身适用于任意非空完备度量值域。",
+    "group": "I2"
+  },
+  "DDM.Interior.recover": {
+    "source": "local",
+    "locator": "TendstoLocallyUniformlyOn.differentiableOn",
+    "relation": "direct_library_use",
+    "scope": "先在半径减半的圆盘上恢复全纯表示。完备性引理本身适用于任意非空完备度量值域。",
+    "group": "I2"
+  },
+  "DDM.Interior.limit": {
+    "source": "borel",
+    "locator": "Complex.borelCaratheodory_zero 与 LocallyUniformLimit",
+    "relation": "library_route",
+    "scope": "先在半径减半的圆盘上恢复全纯表示。完备性引理本身适用于任意非空完备度量值域。",
+    "group": "I2"
+  },
+  "DDM.Edge.Lift": {
+    "source": "chas",
+    "locator": "§8.7.1，矩形 Dirichlet 问题",
+    "relation": "construction",
+    "scope": "用指数函数构造整函数实部。允许 w<0，零频单独返回零。",
+    "group": "E1"
+  },
+  "DDM.Edge.zero": {
+    "source": "chas",
+    "locator": "§8.7.1，矩形 Dirichlet 问题",
+    "relation": "construction",
+    "scope": "用指数函数构造整函数实部。允许 w<0，零频单独返回零。",
+    "group": "E1"
+  },
+  "DDM.Edge.add": {
+    "source": "chas",
+    "locator": "§8.7.1，矩形 Dirichlet 问题",
+    "relation": "construction",
+    "scope": "用指数函数构造整函数实部。允许 w<0，零频单独返回零。",
+    "group": "E1"
+  },
+  "DDM.Edge.scale": {
+    "source": "chas",
+    "locator": "§8.7.1，矩形 Dirichlet 问题",
+    "relation": "construction",
+    "scope": "用指数函数构造整函数实部。允许 w<0，零频单独返回零。",
+    "group": "E1"
+  },
+  "DDM.Edge.angle": {
+    "source": "chas",
+    "locator": "§8.7.1，矩形 Dirichlet 问题",
+    "relation": "construction",
+    "scope": "用指数函数构造整函数实部。允许 w<0，零频单独返回零。",
+    "group": "E1"
+  },
+  "DDM.Edge.mode": {
+    "source": "chas",
+    "locator": "§8.7.1，矩形 Dirichlet 问题",
+    "relation": "construction",
+    "scope": "用指数函数构造整函数实部。允许 w<0，零频单独返回零。",
+    "group": "E1"
+  },
+  "DDM.Edge.Family": {
+    "source": "stone",
+    "locator": "ContinuousMap.exists_mem_subalgebra_near_continuousMap_of_separatesPoints",
+    "relation": "library_route",
+    "scope": "只使用有限和与一致逼近，不假定任意连续函数的 Fourier 级数一致收敛。",
+    "group": "E2"
+  },
+  "DDM.Edge.multipliers": {
+    "source": "stone",
+    "locator": "ContinuousMap.exists_mem_subalgebra_near_continuousMap_of_separatesPoints",
+    "relation": "library_route",
+    "scope": "只使用有限和与一致逼近，不假定任意连续函数的 Fourier 级数一致收敛。",
+    "group": "E2"
+  },
+  "DDM.Edge.cosine": {
+    "source": "stone",
+    "locator": "ContinuousMap.exists_mem_subalgebra_near_continuousMap_of_separatesPoints",
+    "relation": "library_route",
+    "scope": "只使用有限和与一致逼近，不假定任意连续函数的 Fourier 级数一致收敛。",
+    "group": "E2"
+  },
+  "DDM.Edge.cos_mem": {
+    "source": "stone",
+    "locator": "ContinuousMap.exists_mem_subalgebra_near_continuousMap_of_separatesPoints",
+    "relation": "library_route",
+    "scope": "只使用有限和与一致逼近，不假定任意连续函数的 Fourier 级数一致收敛。",
+    "group": "E2"
+  },
+  "DDM.Edge.phase_mem": {
+    "source": "stone",
+    "locator": "ContinuousMap.exists_mem_subalgebra_near_continuousMap_of_separatesPoints",
+    "relation": "library_route",
+    "scope": "只使用有限和与一致逼近，不假定任意连续函数的 Fourier 级数一致收敛。",
+    "group": "E2"
+  },
+  "DDM.Edge.separates": {
+    "source": "stone",
+    "locator": "ContinuousMap.exists_mem_subalgebra_near_continuousMap_of_separatesPoints",
+    "relation": "library_route",
+    "scope": "只使用有限和与一致逼近，不假定任意连续函数的 Fourier 级数一致收敛。",
+    "group": "E2"
+  },
+  "DDM.Edge.weighted": {
+    "source": "stone",
+    "locator": "ContinuousMap.exists_mem_subalgebra_near_continuousMap_of_separatesPoints",
+    "relation": "direct_library_use",
+    "scope": "只使用有限和与一致逼近，不假定任意连续函数的 Fourier 级数一致收敛。",
+    "group": "E2"
+  },
+  "DDM.Edge.approximate": {
+    "source": "stone",
+    "locator": "ContinuousMap.exists_mem_subalgebra_near_continuousMap_of_separatesPoints",
+    "relation": "library_route",
+    "scope": "只使用有限和与一致逼近，不假定任意连续函数的 Fourier 级数一致收敛。",
+    "group": "E2"
+  },
+  "DDM.Boundary.Data": {
+    "source": "chas",
+    "locator": "§8.7.1 的矩形模型，四角处理为本库推导",
+    "relation": "construction",
+    "scope": "构造能在闭矩形上定义的整函数实部，边界上达到任意给定正精度。",
+    "group": "B2"
+  },
+  "DDM.Boundary.Near": {
+    "source": "chas",
+    "locator": "§8.7.1 的矩形模型，四角处理为本库推导",
+    "relation": "construction",
+    "scope": "构造能在闭矩形上定义的整函数实部，边界上达到任意给定正精度。",
+    "group": "B2"
+  },
+  "DDM.Boundary.vertical": {
+    "source": "chas",
+    "locator": "§8.7.1 的矩形模型，四角处理为本库推导",
+    "relation": "construction",
+    "scope": "构造能在闭矩形上定义的整函数实部，边界上达到任意给定正精度。",
+    "group": "B2"
+  },
+  "DDM.Boundary.horizontal": {
+    "source": "chas",
+    "locator": "§8.7.1 的矩形模型，四角处理为本库推导",
+    "relation": "construction",
+    "scope": "构造能在闭矩形上定义的整函数实部，边界上达到任意给定正精度。",
+    "group": "B2"
+  },
+  "DDM.Boundary.corners_zero": {
+    "source": "chas",
+    "locator": "§8.7.1 的矩形模型，四角处理为本库推导",
+    "relation": "construction",
+    "scope": "构造能在闭矩形上定义的整函数实部，边界上达到任意给定正精度。",
+    "group": "B2"
+  },
+  "DDM.Boundary.bilinear": {
+    "source": "chas",
+    "locator": "§8.7.1 的矩形模型，四角处理为本库推导",
+    "relation": "construction",
+    "scope": "构造能在闭矩形上定义的整函数实部，边界上达到任意给定正精度。",
+    "group": "B2"
+  },
+  "DDM.Boundary.prepare": {
+    "source": "chas",
+    "locator": "§8.7.1 的矩形模型，四角处理为本库推导",
+    "relation": "construction",
+    "scope": "构造能在闭矩形上定义的整函数实部，边界上达到任意给定正精度。",
+    "group": "B2"
+  },
+  "DDM.Dirichlet.Solves": {
+    "source": "chas",
+    "locator": "§8.7.1，四条一般连续边值的证明由本项目给出",
+    "relation": "construction",
+    "scope": "唯一性在闭矩形上比较，不强求域外延拓相同。",
+    "group": "D5"
+  },
+  "DDM.Dirichlet.stability": {
+    "source": "chas",
+    "locator": "§8.7.1，四条一般连续边值的证明由本项目给出",
+    "relation": "construction",
+    "scope": "唯一性在闭矩形上比较，不强求域外延拓相同。",
+    "group": "D5"
+  },
+  "DDM.Dirichlet.unique": {
+    "source": "chas",
+    "locator": "§8.7.1，四条一般连续边值的证明由本项目给出",
+    "relation": "construction",
+    "scope": "唯一性在闭矩形上比较，不强求域外延拓相同。",
+    "group": "D5"
+  },
+  "DDM.Dirichlet.exists_solution": {
+    "source": "chas",
+    "locator": "§8.7.1，四条一般连续边值的证明由本项目给出",
+    "relation": "construction",
+    "scope": "唯一性在闭矩形上比较，不强求域外延拓相同。",
+    "group": "D5"
+  },
+  "DDM.Dirichlet.well_posed": {
+    "source": "chas",
+    "locator": "§8.7.1，四条一般连续边值的证明由本项目给出",
+    "relation": "construction",
+    "scope": "唯一性在闭矩形上比较，不强求域外延拓相同。",
+    "group": "D5"
+  },
+  "DDM.Dirichlet.trace": {
+    "source": "schwarz",
+    "locator": "印本 p.280 的极限步骤，矩形版本",
+    "relation": "rectangular_variant",
+    "scope": "无需给出复值代表，也无需预设极限可微。",
+    "group": "D6"
+  },
+  "DDM.Dirichlet.data_of_continuous": {
+    "source": "schwarz",
+    "locator": "印本 p.280 的极限步骤，矩形版本",
+    "relation": "rectangular_variant",
+    "scope": "无需给出复值代表，也无需预设极限可微。",
+    "group": "D6"
+  },
+  "DDM.Dirichlet.uniform_limit": {
+    "source": "schwarz",
+    "locator": "印本 p.280 的极限步骤，矩形版本",
+    "relation": "rectangular_variant",
+    "scope": "无需给出复值代表，也无需预设极限可微。",
+    "group": "D6"
+  },
+  "DDM.Rectangle.Valid": {
+    "source": "schwarz",
+    "locator": "印本 pp.277–280，交替解法结构",
+    "relation": "rectangular_variant",
+    "scope": "先证明可解性，再用选择函数逐轮生成。",
+    "group": "C1"
+  },
+  "DDM.Rectangle.Run": {
+    "source": "schwarz",
+    "locator": "印本 pp.277–280，交替解法结构",
+    "relation": "rectangular_variant",
+    "scope": "先证明可解性，再用选择函数逐轮生成。",
+    "group": "C1"
+  },
+  "DDM.Rectangle.valid_trace": {
+    "source": "schwarz",
+    "locator": "印本 pp.277–280，交替解法结构",
+    "relation": "rectangular_variant",
+    "scope": "先证明可解性，再用选择函数逐轮生成。",
+    "group": "C1"
+  },
+  "DDM.Rectangle.generate": {
+    "source": "schwarz",
+    "locator": "印本 pp.277–280，交替解法结构",
+    "relation": "rectangular_variant",
+    "scope": "先证明可解性，再用选择函数逐轮生成。",
+    "group": "C1"
+  },
+  "DDM.Rectangle.left_data": {
+    "source": "schwarz",
+    "locator": "印本 pp.277–280，交替解法结构",
+    "relation": "rectangular_variant",
+    "scope": "先证明可解性，再用选择函数逐轮生成。",
+    "group": "C1"
+  },
+  "DDM.Rectangle.exchange": {
+    "source": "schwarz",
+    "locator": "印本 pp.277–280，交替解法结构",
+    "relation": "rectangular_variant",
+    "scope": "先证明可解性，再用选择函数逐轮生成。",
+    "group": "C1"
+  },
+  "DDM.Rectangle.to_uniform": {
+    "source": "schwarz",
+    "locator": "印本 p.280，解的拼合与极限",
+    "relation": "rectangular_variant",
+    "scope": "矩形 Laplace 方程，精确、串行、两块。未使用已知真解作为主定理前提。",
+    "group": "C2"
+  },
+  "DDM.Rectangle.end_to_end": {
+    "source": "schwarz",
+    "locator": "印本 p.280，解的拼合与极限",
+    "relation": "rectangular_variant",
+    "scope": "矩形 Laplace 方程，精确、串行、两块。未使用已知真解作为主定理前提。",
+    "group": "C2"
+  },
+  "DDM.Rectangle.harmonic_glue": {
+    "source": "schwarz",
+    "locator": "印本 p.280，解的拼合与极限",
+    "relation": "rectangular_variant",
+    "scope": "矩形 Laplace 方程，精确、串行、两块。未使用已知真解作为主定理前提。",
+    "group": "C2"
+  },
+  "DDM.Stopping.shift": {
+    "source": "post",
+    "locator": "摘要，仅作停止判据背景",
+    "relation": "independent_derivation",
+    "scope": "对比混合离散与 Robin 传值的后验估计。这里的结论从几何收缩独立推出。",
+    "group": "T1"
+  },
+  "DDM.Stopping.interface": {
+    "source": "post",
+    "locator": "摘要，仅作停止判据背景",
+    "relation": "independent_derivation",
+    "scope": "对比混合离散与 Robin 传值的后验估计。这里的结论从几何收缩独立推出。",
+    "group": "T1"
+  },
+  "DDM.Stopping.certificate": {
+    "source": "post",
+    "locator": "摘要，仅作停止判据背景",
+    "relation": "independent_derivation",
+    "scope": "对比混合离散与 Robin 传值的后验估计。这里的结论从几何收缩独立推出。",
+    "group": "T1"
+  },
+  "DDM.Stopping.accept": {
+    "source": "post",
+    "locator": "摘要，仅作停止判据背景",
+    "relation": "independent_derivation",
+    "scope": "对比混合离散与 Robin 传值的后验估计。这里的结论从几何收缩独立推出。",
+    "group": "T1"
+  },
+  "DDM.Thin.S": {
+    "source": "sine",
+    "locator": "§4，连续情形的模态分析",
+    "relation": "explicit_specialization",
+    "scope": "这里的 r 是半轮系数。每个整轮传值两次。",
+    "group": "T2"
+  },
+  "DDM.Thin.ratio": {
+    "source": "sine",
+    "locator": "§4，连续情形的模态分析",
+    "relation": "explicit_specialization",
+    "scope": "这里的 r 是半轮系数。每个整轮传值两次。",
+    "group": "T2"
+  },
+  "DDM.Thin.wave": {
+    "source": "sine",
+    "locator": "§4，连续情形的模态分析",
+    "relation": "explicit_specialization",
+    "scope": "这里的 r 是半轮系数。每个整轮传值两次。",
+    "group": "T2"
+  },
+  "DDM.Thin.left": {
+    "source": "sine",
+    "locator": "§4，连续情形的模态分析",
+    "relation": "explicit_specialization",
+    "scope": "这里的 r 是半轮系数。每个整轮传值两次。",
+    "group": "T2"
+  },
+  "DDM.Thin.right": {
+    "source": "sine",
+    "locator": "§4，连续情形的模态分析",
+    "relation": "explicit_specialization",
+    "scope": "这里的 r 是半轮系数。每个整轮传值两次。",
+    "group": "T2"
+  },
+  "DDM.Thin.positive": {
+    "source": "sine",
+    "locator": "§4，连续情形的模态分析",
+    "relation": "explicit_specialization",
+    "scope": "这里的 r 是半轮系数。每个整轮传值两次。",
+    "group": "T2"
+  },
+  "DDM.Thin.flip": {
+    "source": "sine",
+    "locator": "§4，连续情形的模态分析",
+    "relation": "explicit_specialization",
+    "scope": "这里的 r 是半轮系数。每个整轮传值两次。",
+    "group": "T2"
+  },
+  "DDM.Thin.harmonic": {
+    "source": "sine",
+    "locator": "§4，连续情形的模态分析",
+    "relation": "explicit_specialization",
+    "scope": "这里的 r 是半轮系数。每个整轮传值两次。",
+    "group": "T2"
+  },
+  "DDM.Thin.zero_solution": {
+    "source": "sine",
+    "locator": "§4，连续情形的模态分析",
+    "relation": "explicit_specialization",
+    "scope": "这里的 r 是半轮系数。每个整轮传值两次。",
+    "group": "T2"
+  },
+  "DDM.Thin.trace_left": {
+    "source": "sine",
+    "locator": "§4，连续情形的模态分析",
+    "relation": "explicit_specialization",
+    "scope": "这里的 r 是半轮系数。每个整轮传值两次。",
+    "group": "T2"
+  },
+  "DDM.Thin.orbit": {
+    "source": "sine",
+    "locator": "§4，连续情形的模态分析",
+    "relation": "explicit_specialization",
+    "scope": "这里的 r 是半轮系数。每个整轮传值两次。",
+    "group": "T2"
+  },
+  "DDM.Thin.converges": {
+    "source": "sine",
+    "locator": "§4 的分离变量思路，停机反例为另推",
+    "relation": "independent_derivation",
+    "scope": "同一正重叠下长期收敛，与改变几何时的停机误判并存。",
+    "group": "T3"
+  },
+  "DDM.Thin.fixed_round": {
+    "source": "sine",
+    "locator": "§4 的分离变量思路，停机反例为另推",
+    "relation": "independent_derivation",
+    "scope": "同一正重叠下长期收敛，与改变几何时的停机误判并存。",
+    "group": "T3"
+  },
+  "DDM.Thin.false_stop": {
+    "source": "sine",
+    "locator": "§4 的分离变量思路，停机反例为另推",
+    "relation": "independent_derivation",
+    "scope": "同一正重叠下长期收敛，与改变几何时的停机误判并存。",
+    "group": "T3"
+  },
+  "DDM.Budget.Accurate": {
+    "source": "sine",
+    "locator": "§4 仅供核对分离变量背景，全数据等价命题为本库推导",
+    "relation": "independent_derivation",
+    "scope": "对全体相容数据统一要求。无最优常数或首创性主张。",
+    "group": "T4"
+  },
+  "DDM.Budget.upper": {
+    "source": "sine",
+    "locator": "§4 仅供核对分离变量背景，全数据等价命题为本库推导",
+    "relation": "independent_derivation",
+    "scope": "对全体相容数据统一要求。无最优常数或首创性主张。",
+    "group": "T4"
+  },
+  "DDM.Budget.sufficient": {
+    "source": "sine",
+    "locator": "§4 仅供核对分离变量背景，全数据等价命题为本库推导",
+    "relation": "independent_derivation",
+    "scope": "对全体相容数据统一要求。无最优常数或首创性主张。",
+    "group": "T4"
+  },
+  "DDM.Budget.necessary": {
+    "source": "sine",
+    "locator": "§4 仅供核对分离变量背景，全数据等价命题为本库推导",
+    "relation": "independent_derivation",
+    "scope": "对全体相容数据统一要求。无最优常数或首创性主张。",
+    "group": "T4"
+  },
+  "DDM.Budget.log_control": {
+    "source": "sine",
+    "locator": "§4 仅供核对分离变量背景，全数据等价命题为本库推导",
+    "relation": "independent_derivation",
+    "scope": "对全体相容数据统一要求。无最优常数或首创性主张。",
+    "group": "T4"
+  },
+  "DDM.Budget.uniform_iff": {
+    "source": "sine",
+    "locator": "§4 仅供核对分离变量背景，全数据等价命题为本库推导",
+    "relation": "independent_derivation",
+    "scope": "对全体相容数据统一要求。无最优常数或首创性主张。",
+    "group": "T4"
   }
 }

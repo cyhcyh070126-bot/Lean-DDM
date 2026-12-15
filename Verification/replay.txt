@@ -10,14 +10,26 @@ exit 0
 lake env leanchecker -v DDM.Bar
 replaying DDM.Bar
 exit 0
+lake env leanchecker -v DDM.Boundary
+replaying DDM.Boundary
+exit 0
+lake env leanchecker -v DDM.Budget
+replaying DDM.Budget
+exit 0
 lake env leanchecker -v DDM.Conventions
 replaying DDM.Conventions
 exit 0
 lake env leanchecker -v DDM.Coupling
 replaying DDM.Coupling
 exit 0
+lake env leanchecker -v DDM.Dirichlet
+replaying DDM.Dirichlet
+exit 0
 lake env leanchecker -v DDM.Dual
 replaying DDM.Dual
+exit 0
+lake env leanchecker -v DDM.Edge
+replaying DDM.Edge
 exit 0
 lake env leanchecker -v DDM.Error
 replaying DDM.Error
@@ -27,6 +39,9 @@ replaying DDM.Guard
 exit 0
 lake env leanchecker -v DDM.Interface
 replaying DDM.Interface
+exit 0
+lake env leanchecker -v DDM.Interior
+replaying DDM.Interior
 exit 0
 lake env leanchecker -v DDM.Many
 replaying DDM.Many
@@ -55,6 +70,9 @@ exit 0
 lake env leanchecker -v DDM.Projection
 replaying DDM.Projection
 exit 0
+lake env leanchecker -v DDM.Rectangle
+replaying DDM.Rectangle
+exit 0
 lake env leanchecker -v DDM.Refresh
 replaying DDM.Refresh
 exit 0
@@ -76,8 +94,14 @@ exit 0
 lake env leanchecker -v DDM.Stable
 replaying DDM.Stable
 exit 0
+lake env leanchecker -v DDM.Stopping
+replaying DDM.Stopping
+exit 0
 lake env leanchecker -v DDM.Strips
 replaying DDM.Strips
+exit 0
+lake env leanchecker -v DDM.Thin
+replaying DDM.Thin
 exit 0
 lake env leanchecker -v DDM.Transmission
 replaying DDM.Transmission

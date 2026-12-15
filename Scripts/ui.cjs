@@ -43,11 +43,20 @@ async function test(){
   await p.locator('#level').selectOption('DOI 元数据');
   assert.match(await read(),/Space Decomposition/);
   await p.locator('#year').selectOption('1992');await shot('bib');
-  await tab('classic');await p.locator('#needle').fill('schwarz_dense_iff');
+  await tab('classic');
+  for(const key of ['uniform_iff','end_to_end','false_stop','schwarz_dense_iff']){
+    await p.locator('#needle').fill(key);assert.ok((await read()).includes(key));
+  }
   assert.match(await read(),/schwarz_dense_iff/);await p.locator('#needle').fill('');
   await p.locator('#original').selectOption('schwarz');
   await p.locator('[data-result="H2"]').click();assert.match(await read(),/glue/);await shot('classic');
   await p.locator('[data-id="DDM.Alternating.glue"]').click();assert.match(await read(),/DDM.Alternating.glue/);
+  await tab('stop');await shot('stop');assert.match(await read(),/会误停/);
+  await p.locator('#wideStop').click();assert.match(await read(),/还未达到目标/);
+  await p.locator('#passStop').click();assert.match(await read(),/可以停机/);
+  await p.locator('#earlyStop').click();assert.match(await read(),/会误停/);
+  await p.locator('[data-id="DDM.Budget.uniform_iff"]').click();
+  assert.match(await read(),/DDM.Budget.uniform_iff/);
   await tab('demo');assert.match(await read(),/收敛到有偏固定点/);
   await shot('demo');await p.locator('#unstable').click();assert.match(await read(),/误差可能放大/);
   await p.locator('#edge').click();assert.match(await read(),/临界值/);
@@ -62,7 +71,7 @@ async function test(){
   }
   await p.locator('#scalar').click();
   await p.setViewportSize({width:390,height:844});
-  for(const m of ['proof','tree','concept','classic','refs','demo']){
+  for(const m of ['proof','tree','concept','classic','refs','stop','demo']){
     await tab(m);if(m==='proof'){await p.locator('#branch').selectOption('');await shot('mobile');}
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),m+' mobile overflow');
   }
@@ -71,7 +80,7 @@ async function test(){
   await tab('proof');await p.locator('#levelProof').selectOption('review');
   assert.equal(await count(),Object.keys(require('../Blueprint/review.json')).length);
   assert.deepEqual(errors,[]);assert.deepEqual(network,[]);
-  console.log('7 views, 2 viewports, offline search, SVG export, proof filters, citations, four experiments passed');
+  console.log('8 views, 2 viewports, offline search, SVG export, proof filters, citations, four experiments passed');
  } finally {await browser.close();}
 }
 test().catch(err=>{console.error(err);process.exitCode=1;});

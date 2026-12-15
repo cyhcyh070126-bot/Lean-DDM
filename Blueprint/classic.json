@@ -489,7 +489,7 @@
     "relation": "rectangular_variant",
     "title": "无需全局参考解的一致收敛",
     "conditions": "0<b<a<L，H>0，存在满足局部调和条件、相容边界和交替传值的解列。",
-    "scope": "证明极限连续且在整个重叠区相等。尚未从一致极限另证调和性。",
+    "scope": "H2 给出连续极限及重叠区相等，D6 与 C2 另证其调和性。C1 构造局部解。",
     "items": [
       "DDM.Alternating.series",
       "DDM.Alternating.overlap_bound",
@@ -575,6 +575,235 @@
       "DDM.VonNeumann.splitting",
       "DDM.VonNeumann.best_iff",
       "DDM.VonNeumann.minimizing_limit"
+    ]
+  },
+  {
+    "id": "I1",
+    "module": "Interior",
+    "source": "calculus",
+    "locator": "RealDeriv · HasDerivAt.real_of_complex",
+    "relation": "library_route",
+    "title": "复平面坐标与两轴导数",
+    "conditions": "复函数在开邻域内全纯。曲线沿实参数，平面点写成 x+iy。",
+    "scope": "用实部的坐标二阶导数满足相反数关系来核对本库的调和定义。",
+    "items": [
+      "DDM.Interior.pt",
+      "DDM.Interior.val",
+      "DDM.Interior.pt_continuous",
+      "DDM.Interior.along",
+      "DDM.Interior.chart",
+      "DDM.Interior.entire"
+    ]
+  },
+  {
+    "id": "I2",
+    "module": "Interior",
+    "source": "borel",
+    "locator": "Complex.borelCaratheodory_zero 与 LocallyUniformLimit",
+    "relation": "library_route",
+    "title": "不交换极限与二阶导数",
+    "conditions": "整函数列的实部在给定集合上一致收敛。在集合内点取小圆盘。",
+    "scope": "先在半径减半的圆盘上恢复全纯表示。完备性引理本身适用于任意非空完备度量值域。",
+    "items": [
+      "DDM.Interior.complete_on",
+      "DDM.Interior.offset",
+      "DDM.Interior.inner_control",
+      "DDM.Interior.recover",
+      "DDM.Interior.limit"
+    ]
+  },
+  {
+    "id": "E1",
+    "module": "Edge",
+    "source": "chas",
+    "locator": "§8.7.1，矩形 Dirichlet 问题",
+    "relation": "construction",
+    "title": "单边正弦模式的显式延拓",
+    "conditions": "边长 h>0，带方向的法向距离 w≠0。",
+    "scope": "用指数函数构造整函数实部。允许 w<0，零频单独返回零。",
+    "items": [
+      "DDM.Edge.Lift",
+      "DDM.Edge.zero",
+      "DDM.Edge.add",
+      "DDM.Edge.scale",
+      "DDM.Edge.angle",
+      "DDM.Edge.mode"
+    ]
+  },
+  {
+    "id": "E2",
+    "module": "Edge",
+    "source": "stone",
+    "locator": "ContinuousMap.exists_mem_subalgebra_near_continuousMap_of_separatesPoints",
+    "relation": "library_route",
+    "title": "任意连续且端点为零的边值逼近",
+    "conditions": "边长 h>0，w≠0。最终边值函数连续且在两个端点为零。",
+    "scope": "只使用有限和与一致逼近，不假定任意连续函数的 Fourier 级数一致收敛。",
+    "items": [
+      "DDM.Edge.Family",
+      "DDM.Edge.multipliers",
+      "DDM.Edge.cosine",
+      "DDM.Edge.cos_mem",
+      "DDM.Edge.phase_mem",
+      "DDM.Edge.separates",
+      "DDM.Edge.weighted",
+      "DDM.Edge.approximate"
+    ]
+  },
+  {
+    "id": "B2",
+    "module": "Boundary",
+    "source": "chas",
+    "locator": "§8.7.1 的矩形模型，四角处理为本库推导",
+    "relation": "construction",
+    "title": "四边数据合成",
+    "conditions": "l<r、高度 H>0，四条边上的数据各自连续且角点取值相容。",
+    "scope": "构造能在闭矩形上定义的整函数实部，边界上达到任意给定正精度。",
+    "items": [
+      "DDM.Boundary.Data",
+      "DDM.Boundary.Near",
+      "DDM.Boundary.vertical",
+      "DDM.Boundary.horizontal",
+      "DDM.Boundary.corners_zero",
+      "DDM.Boundary.bilinear",
+      "DDM.Boundary.prepare"
+    ]
+  },
+  {
+    "id": "D5",
+    "module": "Dirichlet",
+    "source": "chas",
+    "locator": "§8.7.1，四条一般连续边值的证明由本项目给出",
+    "relation": "construction",
+    "title": "从边界数据直接得到存在与唯一",
+    "conditions": "0≤l<r，H>0。存在性要求四边连续且角点相容。",
+    "scope": "唯一性在闭矩形上比较，不强求域外延拓相同。",
+    "items": [
+      "DDM.Dirichlet.Solves",
+      "DDM.Dirichlet.stability",
+      "DDM.Dirichlet.unique",
+      "DDM.Dirichlet.exists_solution",
+      "DDM.Dirichlet.well_posed"
+    ]
+  },
+  {
+    "id": "D6",
+    "module": "Dirichlet",
+    "source": "schwarz",
+    "locator": "印本 p.280 的极限步骤，矩形版本",
+    "relation": "rectangular_variant",
+    "title": "一般调和解列的极限",
+    "conditions": "0≤l<r，H>0，调和函数列在闭矩形上一致收敛。",
+    "scope": "无需给出复值代表，也无需预设极限可微。",
+    "items": [
+      "DDM.Dirichlet.trace",
+      "DDM.Dirichlet.data_of_continuous",
+      "DDM.Dirichlet.uniform_limit"
+    ]
+  },
+  {
+    "id": "C1",
+    "module": "Rectangle",
+    "source": "schwarz",
+    "locator": "印本 pp.277–280，交替解法结构",
+    "relation": "rectangular_variant",
+    "title": "由外边值递归生成交替解列",
+    "conditions": "0<b<a<L，H>0。初始右迹 t 与连续外边值相容，四角取值一致。",
+    "scope": "先证明可解性，再用选择函数逐轮生成。",
+    "items": [
+      "DDM.Rectangle.Valid",
+      "DDM.Rectangle.Run",
+      "DDM.Rectangle.valid_trace",
+      "DDM.Rectangle.generate",
+      "DDM.Rectangle.left_data",
+      "DDM.Rectangle.exchange"
+    ]
+  },
+  {
+    "id": "C2",
+    "module": "Rectangle",
+    "source": "schwarz",
+    "locator": "印本 p.280，解的拼合与极限",
+    "relation": "rectangular_variant",
+    "title": "从四条连续边值到唯一真解和两域收敛",
+    "conditions": "0<b<a<L，H>0。主定理输入四角相容的连续边值及相容初迹。拼合命题单独以 Alternates 为输入。",
+    "scope": "矩形 Laplace 方程，精确、串行、两块。未使用已知真解作为主定理前提。",
+    "items": [
+      "DDM.Rectangle.to_uniform",
+      "DDM.Rectangle.end_to_end",
+      "DDM.Rectangle.harmonic_glue"
+    ]
+  },
+  {
+    "id": "T1",
+    "module": "Stopping",
+    "source": "post",
+    "locator": "摘要，仅作停止判据背景",
+    "relation": "independent_derivation",
+    "title": "从整条界面的变化量证明停机可靠性",
+    "conditions": "精确顺序交替的矩形问题，0<b<a<L，H>0。D 覆盖整条界面的相邻输入差。",
+    "scope": "对比混合离散与 Robin 传值的后验估计。这里的结论从几何收缩独立推出。",
+    "items": [
+      "DDM.Stopping.shift",
+      "DDM.Stopping.interface",
+      "DDM.Stopping.certificate",
+      "DDM.Stopping.accept"
+    ]
+  },
+  {
+    "id": "T2",
+    "module": "Thin",
+    "source": "sine",
+    "locator": "§4，连续情形的模态分析",
+    "relation": "explicit_specialization",
+    "title": "验证完整正弦轨道",
+    "conditions": "[0,2]×[0,π]，0<d<1，a=1+d，b=1−d，外边为零，初迹 sin y。",
+    "scope": "这里的 r 是半轮系数。每个整轮传值两次。",
+    "items": [
+      "DDM.Thin.S",
+      "DDM.Thin.ratio",
+      "DDM.Thin.wave",
+      "DDM.Thin.left",
+      "DDM.Thin.right",
+      "DDM.Thin.positive",
+      "DDM.Thin.flip",
+      "DDM.Thin.harmonic",
+      "DDM.Thin.zero_solution",
+      "DDM.Thin.trace_left",
+      "DDM.Thin.orbit"
+    ]
+  },
+  {
+    "id": "T3",
+    "module": "Thin",
+    "source": "sine",
+    "locator": "§4 的分离变量思路，停机反例为另推",
+    "relation": "independent_derivation",
+    "title": "迭代会收敛却可能过早停止",
+    "conditions": "固定任意轮 n，任意 ε>0。允许几何半宽 d∈(0,1) 随 n 和 ε 改变。",
+    "scope": "同一正重叠下长期收敛，与改变几何时的停机误判并存。",
+    "items": [
+      "DDM.Thin.converges",
+      "DDM.Thin.fixed_round",
+      "DDM.Thin.false_stop"
+    ]
+  },
+  {
+    "id": "T4",
+    "module": "Budget",
+    "source": "sine",
+    "locator": "§4 仅供核对分离变量背景，全数据等价命题为本库推导",
+    "relation": "independent_derivation",
+    "title": "重叠逐渐变薄时的充要条件",
+    "conditions": "[0,2]×[0,π]，dⱼ∈(0,1) 趋于 0，mⱼ 为整轮下标。初始输入误差最大值≤1，精确求解。",
+    "scope": "对全体相容数据统一要求。无最优常数或首创性主张。",
+    "items": [
+      "DDM.Budget.Accurate",
+      "DDM.Budget.upper",
+      "DDM.Budget.sufficient",
+      "DDM.Budget.necessary",
+      "DDM.Budget.log_control",
+      "DDM.Budget.uniform_iff"
     ]
   }
 ]

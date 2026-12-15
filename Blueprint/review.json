@@ -1073,5 +1073,370 @@
     "formula": "xₙ,yₙ → P_(A⊥∩B⊥)x₀",
     "assumptions": "实内积空间，局部校正子空间有正交投影。两列极限要求空间完备并逐轮精确最小化。",
     "argument": "分别把两步最小化转成投影，归纳识别迭代轨道，再用两投影极限。"
+  },
+  "DDM.Interior.pt": {
+    "formula": "(x,y) ↦ x+iy",
+    "argument": "用实部和虚部编码笛卡尔坐标。",
+    "assumptions": "复函数在开邻域内全纯。曲线沿实参数，平面点写成 x+iy。"
+  },
+  "DDM.Interior.val": {
+    "formula": "u(x,y)=Re F(x+iy)",
+    "argument": "取实部得到实值场。",
+    "assumptions": "复函数在开邻域内全纯。曲线沿实参数，平面点写成 x+iy。"
+  },
+  "DDM.Interior.pt_continuous": {
+    "formula": "pt 连续",
+    "argument": "实嵌入、加法和常数乘法保持连续。",
+    "assumptions": "复函数在开邻域内全纯。曲线沿实参数，平面点写成 x+iy。"
+  },
+  "DDM.Interior.along": {
+    "formula": "u″(t)=Re(F″(b+tc)c²)",
+    "argument": "两次对复仿射参数求导再取实部，使用邻域相等转移导数。",
+    "assumptions": "复函数在开邻域内全纯。曲线沿实参数，平面点写成 x+iy。"
+  },
+  "DDM.Interior.chart": {
+    "formula": "uₓₓ+uᵧᵧ=0",
+    "argument": "沿 1 和 i 求曲率，两项因 i²=−1 抵消。",
+    "assumptions": "复函数在开邻域内全纯。曲线沿实参数，平面点写成 x+iy。"
+  },
+  "DDM.Interior.entire": {
+    "formula": "F 整 ⇒ Re F 调和",
+    "argument": "在全平面应用局部计算，再对闭矩形限制连续性。",
+    "assumptions": "复函数在开邻域内全纯。曲线沿实参数，平面点写成 x+iy。"
+  },
+  "DDM.Interior.complete_on": {
+    "formula": "一致 Cauchy ⇒ 一致收敛",
+    "argument": "逐点用完备性，再用一致 Cauchy 条件升级为一致收敛。",
+    "assumptions": "整函数列的实部在给定集合上一致收敛。在集合内点取小圆盘。"
+  },
+  "DDM.Interior.offset": {
+    "formula": "F(z+w)−F(z)",
+    "argument": "去掉中心常数，固定虚部的任意加法常数。",
+    "assumptions": "整函数列的实部在给定集合上一致收敛。在集合内点取小圆盘。"
+  },
+  "DDM.Interior.inner_control": {
+    "formula": "大盘实部差 < ε/4 ⇒ 半径减半后归零复值差 < ε",
+    "argument": "两次实部误差相减后至多 ε/2，套用 Borel–Carathéodory。",
+    "assumptions": "整函数列的实部在给定集合上一致收敛。在集合内点取小圆盘。"
+  },
+  "DDM.Interior.recover": {
+    "formula": "u=Re G 于内点的某个邻域",
+    "argument": "归零后的一致 Cauchy 列在小盘全纯收敛，平移并补回实常数。",
+    "assumptions": "整函数列的实部在给定集合上一致收敛。在集合内点取小圆盘。"
+  },
+  "DDM.Interior.limit": {
+    "formula": "Re Fₙ ⇉ u ⇒ u 调和",
+    "argument": "边界连续性由一致收敛得到，在每个内点用局部全纯表示。",
+    "assumptions": "整函数列的实部在给定集合上一致收敛。在集合内点取小圆盘。"
+  },
+  "DDM.Edge.Lift": {
+    "formula": "x=w 取 f，另外三边取 0",
+    "argument": "要求存在整函数，在指定边有给定实部，在另三边实部为零。",
+    "assumptions": "边长 h>0，带方向的法向距离 w≠0。"
+  },
+  "DDM.Edge.zero": {
+    "formula": "Lift(0)",
+    "argument": "取零整函数。",
+    "assumptions": "边长 h>0，带方向的法向距离 w≠0。"
+  },
+  "DDM.Edge.add": {
+    "formula": "Lift(f),Lift(g) ⇒ Lift(f+g)",
+    "argument": "把两个整函数相加并核对边值。",
+    "assumptions": "边长 h>0，带方向的法向距离 w≠0。"
+  },
+  "DDM.Edge.scale": {
+    "formula": "Lift(f) ⇒ Lift(cf)",
+    "argument": "实数因子可与取实部交换。",
+    "assumptions": "边长 h>0，带方向的法向距离 w≠0。"
+  },
+  "DDM.Edge.angle": {
+    "formula": "θ=πt/h",
+    "argument": "把一条边重标度到 [0,π]。",
+    "assumptions": "边长 h>0，带方向的法向距离 w≠0。"
+  },
+  "DDM.Edge.mode": {
+    "formula": "sinh(kx) sin(ky) / sinh(kw)，k=nπ/h",
+    "argument": "非零频率以实指数之差归一化，利用 sin(nπ)=0。",
+    "assumptions": "边长 h>0，带方向的法向距离 w≠0。"
+  },
+  "DDM.Edge.Family": {
+    "formula": "∀n, Lift(sin(nθ) f)",
+    "argument": "把频率和待检验的权函数分开。",
+    "assumptions": "边长 h>0，w≠0。最终边值函数连续且在两个端点为零。"
+  },
+  "DDM.Edge.multipliers": {
+    "formula": "f↦af 保持 Family",
+    "argument": "用可加性、缩放和复合验证实子代数公理。",
+    "assumptions": "边长 h>0，w≠0。最终边值函数连续且在两个端点为零。"
+  },
+  "DDM.Edge.cosine": {
+    "formula": "C(t)=cos θ",
+    "argument": "角度函数连续，故余弦是边上的连续函数。",
+    "assumptions": "边长 h>0，w≠0。最终边值函数连续且在两个端点为零。"
+  },
+  "DDM.Edge.cos_mem": {
+    "formula": "sin(nθ)cos θ=(sin((n+1)θ)+sin((n−1)θ))/2",
+    "argument": "从相邻两个频率的延拓相加缩放得到。",
+    "assumptions": "边长 h>0，w≠0。最终边值函数连续且在两个端点为零。"
+  },
+  "DDM.Edge.phase_mem": {
+    "formula": "0≤θ≤π",
+    "argument": "正斜率保持边端点给出的区间。",
+    "assumptions": "边长 h>0，w≠0。最终边值函数连续且在两个端点为零。"
+  },
+  "DDM.Edge.separates": {
+    "formula": "x≠y ⇒ cos θ(x)≠cos θ(y)",
+    "argument": "余弦在 [0,π] 严格递减，角度映射单射。",
+    "assumptions": "边长 h>0，w≠0。最终边值函数连续且在两个端点为零。"
+  },
+  "DDM.Edge.weighted": {
+    "formula": "sin θ · g 可任意一致逼近",
+    "argument": "用 Stone–Weierstrass 逼近 g，乘上绝对值不超过一的正弦。",
+    "assumptions": "边长 h>0，w≠0。最终边值函数连续且在两个端点为零。"
+  },
+  "DDM.Edge.approximate": {
+    "formula": "∀ε>0, ∃ 可延拓 g, |g−f|<ε",
+    "argument": "取分母 max(sin θ, ε/2−|f|)，端点和内部均严格正。分母改变处 |f| 小，再分配一半误差给乘子逼近。",
+    "assumptions": "边长 h>0，w≠0。最终边值函数连续且在两个端点为零。"
+  },
+  "DDM.Boundary.Data": {
+    "formula": "p(0)=f(l),p(H)=g(l),q(0)=f(r),q(H)=g(r)",
+    "argument": "p、q 为左右，f、g 为上下中的下边与上边。分别要求边上连续。",
+    "assumptions": "l<r、高度 H>0，四条边上的数据各自连续且角点取值相容。"
+  },
+  "DDM.Boundary.Near": {
+    "formula": "F 整，四边实部误差均小于 ε",
+    "argument": "直接检验四条边，无需内点真值。",
+    "assumptions": "l<r、高度 H>0，四条边上的数据各自连续且角点取值相容。"
+  },
+  "DDM.Boundary.vertical": {
+    "formula": "G(z)=F(z−l)",
+    "argument": "平移后用带方向的边距处理左右两边。",
+    "assumptions": "l<r、高度 H>0，四条边上的数据各自连续且角点取值相容。"
+  },
+  "DDM.Boundary.horizontal": {
+    "formula": "G(z)=F(b+i(z−l))",
+    "argument": "把 x−l 变成虚部，b−y 变成实部。",
+    "assumptions": "l<r、高度 H>0，四条边上的数据各自连续且角点取值相容。"
+  },
+  "DDM.Boundary.corners_zero": {
+    "formula": "R=P+Q+A+B",
+    "argument": "每条边上恰好只可能有一个非零贡献。",
+    "assumptions": "l<r、高度 H>0，四条边上的数据各自连续且角点取值相容。"
+  },
+  "DDM.Boundary.bilinear": {
+    "formula": "a+B(x−l)+Cy+2D(x−l)y",
+    "argument": "以常数项、一次项和复二次项的实部匹配四个角。",
+    "assumptions": "l<r、高度 H>0，四条边上的数据各自连续且角点取值相容。"
+  },
+  "DDM.Boundary.prepare": {
+    "formula": "∀ε>0,∃F, Near ε F",
+    "argument": "减去双线性项，使四个角取零，逐边逼近后加回。",
+    "assumptions": "l<r、高度 H>0，四条边上的数据各自连续且角点取值相容。"
+  },
+  "DDM.Dirichlet.Solves": {
+    "formula": "Δu=0，u 在四边分别取 p,q,f,g",
+    "argument": "用闭矩形连续性与内点沿坐标的相反二阶导数定义调和性。",
+    "assumptions": "0≤l<r，H>0。存在性要求四边连续且角点相容。"
+  },
+  "DDM.Dirichlet.stability": {
+    "formula": "‖u−v‖∞ ≤ 边界误差界 M",
+    "argument": "对差应用矩形比较原理，以常数为上下屏障。",
+    "assumptions": "0≤l<r，H>0。存在性要求四边连续且角点相容。"
+  },
+  "DDM.Dirichlet.unique": {
+    "formula": "相同四边数据 ⇒ u=v 于闭矩形",
+    "argument": "令稳定性估计中的 M 为零。",
+    "assumptions": "0≤l<r，H>0。存在性要求四边连续且角点相容。"
+  },
+  "DDM.Dirichlet.exists_solution": {
+    "formula": "Data ⇒ ∃u, Solves(u)",
+    "argument": "边界逼近精度取 1/(n+1)，经最大值原理得到全域一致 Cauchy 列，再恢复内点调和性。",
+    "assumptions": "0≤l<r，H>0。存在性要求四边连续且角点相容。"
+  },
+  "DDM.Dirichlet.well_posed": {
+    "formula": "∃u, Solves(u) 且任一解在矩形上等于 u",
+    "argument": "组合存在性和零差比较。",
+    "assumptions": "0≤l<r，H>0。存在性要求四边连续且角点相容。"
+  },
+  "DDM.Dirichlet.trace": {
+    "formula": "y↦u(x,y) 连续",
+    "argument": "将闭矩形上的连续函数沿线段限制。",
+    "assumptions": "0≤l<r，H>0，调和函数列在闭矩形上一致收敛。"
+  },
+  "DDM.Dirichlet.data_of_continuous": {
+    "formula": "连续 u ⇒ 其四条边值满足 Data",
+    "argument": "坐标嵌入连续，角点取的是同一点。",
+    "assumptions": "0≤l<r，H>0，调和函数列在闭矩形上一致收敛。"
+  },
+  "DDM.Dirichlet.uniform_limit": {
+    "formula": "uₙ 调和且 uₙ ⇉ u ⇒ u 调和",
+    "argument": "对 u 的边值解新问题，比较每一项与新解，极限唯一性给出相等，转移内点导数。",
+    "assumptions": "0≤l<r，H>0，调和函数列在闭矩形上一致收敛。"
+  },
+  "DDM.Rectangle.Valid": {
+    "formula": "t∈C[0,H]，t(0)=f(a)，t(H)=g(a)",
+    "argument": "把连续性和角点条件同时编码。",
+    "assumptions": "0<b<a<L，H>0。初始右迹 t 与连续外边值相容，四角取值一致。"
+  },
+  "DDM.Rectangle.Run": {
+    "formula": "U₀(a)=t，Vₙ(b)=Uₙ(b)，Uₙ₊₁(a)=Vₙ(a)",
+    "argument": "要求逐轮满足两边局部 Dirichlet 问题。",
+    "assumptions": "0<b<a<L，H>0。初始右迹 t 与连续外边值相容，四角取值一致。"
+  },
+  "DDM.Rectangle.valid_trace": {
+    "formula": "y↦u(x,y) 合法",
+    "argument": "从闭矩形上的连续性及上下边界取值推出。",
+    "assumptions": "0<b<a<L，H>0。初始右迹 t 与连续外边值相容，四角取值一致。"
+  },
+  "DDM.Rectangle.generate": {
+    "formula": "∃ U V，Run U V",
+    "argument": "用 Dirichlet 存在性选取左右解，每轮抽取新的合法迹再递归。",
+    "assumptions": "0<b<a<L，H>0。初始右迹 t 与连续外边值相容，四角取值一致。"
+  },
+  "DDM.Rectangle.left_data": {
+    "formula": "Uₙ 在左、上、下边取指定值",
+    "argument": "分初次和后继提取局部解条件。",
+    "assumptions": "0<b<a<L，H>0。初始右迹 t 与连续外边值相容，四角取值一致。"
+  },
+  "DDM.Rectangle.exchange": {
+    "formula": "(Uₙ−u,Vₙ−u) 满足齐次交换",
+    "argument": "将全域解限制到两个子域，验证作差后每条边的误差。",
+    "assumptions": "0<b<a<L，H>0。初始右迹 t 与连续外边值相容，四角取值一致。"
+  },
+  "DDM.Rectangle.to_uniform": {
+    "formula": "|eₙ|≤M qⁿ，0≤q<1 ⇒ eₙ ⇉ 0",
+    "argument": "用几何幂极限统一选取轮数。",
+    "assumptions": "0<b<a<L，H>0。主定理输入四角相容的连续边值及相容初迹。拼合命题单独以 Alternates 为输入。"
+  },
+  "DDM.Rectangle.end_to_end": {
+    "formula": "∃ 解列，∃！全域解，两块误差 ≤ M qⁿ",
+    "argument": "构造迭代与全域解，用极值定理得到初始误差 M，再对齐次交换用条带估计。唯一性限定在闭矩形。",
+    "assumptions": "0<b<a<L，H>0。主定理输入四角相容的连续边值及相容初迹。拼合命题单独以 Alternates 为输入。"
+  },
+  "DDM.Rectangle.harmonic_glue": {
+    "formula": "Uₙ ⇉ u，Vₙ ⇉ v，Δu=Δv=0，重叠处 u=v",
+    "argument": "H2 得到连续极限，D6 分别证明调和性。",
+    "assumptions": "0<b<a<L，H>0。主定理输入四角相容的连续边值及相容初迹。拼合命题单独以 Alternates 为输入。"
+  },
+  "DDM.Stopping.shift": {
+    "formula": "(Uₙ₊ₖ,Vₙ₊ₖ) 仍满足交换",
+    "argument": "代入 n+k 检查各个递推条件。",
+    "assumptions": "精确顺序交替的矩形问题，0<b<a<L，H>0。D 覆盖整条界面的相邻输入差。"
+  },
+  "DDM.Stopping.interface": {
+    "formula": "Eₙ≤D/(1−q)",
+    "argument": "在界面最大点应用三角不等式和下一轮收缩，再除以正量 1−q。",
+    "assumptions": "精确顺序交替的矩形问题，0<b<a<L，H>0。D 覆盖整条界面的相邻输入差。"
+  },
+  "DDM.Stopping.certificate": {
+    "formula": "两域误差 ≤ qᵏ D/(1−q)",
+    "argument": "将界面估计作为平移后初始条件传递至两个子域。",
+    "assumptions": "精确顺序交替的矩形问题，0<b<a<L，H>0。D 覆盖整条界面的相邻输入差。"
+  },
+  "DDM.Stopping.accept": {
+    "formula": "D≤tol(1−q) ⇒ 两域误差≤tol",
+    "argument": "取 k=0，约去正因子。",
+    "assumptions": "精确顺序交替的矩形问题，0<b<a<L，H>0。D 覆盖整条界面的相邻输入差。"
+  },
+  "DDM.Thin.S": {
+    "formula": "S(x)=exp(x)−exp(−x)",
+    "argument": "沿用显式指数形式。",
+    "assumptions": "[0,2]×[0,π]，0<d<1，a=1+d，b=1−d，外边为零，初迹 sin y。"
+  },
+  "DDM.Thin.ratio": {
+    "formula": "r=S(b)/S(a)",
+    "argument": "比较同一模态在两条传值线的幅值。",
+    "assumptions": "[0,2]×[0,π]，0<d<1，a=1+d，b=1−d，外边为零，初迹 sin y。"
+  },
+  "DDM.Thin.wave": {
+    "formula": "c S(x−b) sin y",
+    "argument": "分离法向与切向变量。",
+    "assumptions": "[0,2]×[0,π]，0<d<1，a=1+d，b=1−d，外边为零，初迹 sin y。"
+  },
+  "DDM.Thin.left": {
+    "formula": "r²ⁿ S(x) sin y / S(a)",
+    "argument": "在 x=0 取零并归一化右端迹。",
+    "assumptions": "[0,2]×[0,π]，0<d<1，a=1+d，b=1−d，外边为零，初迹 sin y。"
+  },
+  "DDM.Thin.right": {
+    "formula": "r²ⁿ⁺¹ S(2−x) sin y / S(a)",
+    "argument": "对称反射左解，再乘一次传值系数。",
+    "assumptions": "[0,2]×[0,π]，0<d<1，a=1+d，b=1−d，外边为零，初迹 sin y。"
+  },
+  "DDM.Thin.positive": {
+    "formula": "x>0 ⇒ S(x)>0",
+    "argument": "指数严格单调。",
+    "assumptions": "[0,2]×[0,π]，0<d<1，a=1+d，b=1−d，外边为零，初迹 sin y。"
+  },
+  "DDM.Thin.flip": {
+    "formula": "S(−x)=−S(x)",
+    "argument": "展开指数相减。",
+    "assumptions": "[0,2]×[0,π]，0<d<1，a=1+d，b=1−d，外边为零，初迹 sin y。"
+  },
+  "DDM.Thin.harmonic": {
+    "formula": "Δ wave=0",
+    "argument": "验证连续性和两方向二阶导数相消。",
+    "assumptions": "[0,2]×[0,π]，0<d<1，a=1+d，b=1−d，外边为零，初迹 sin y。"
+  },
+  "DDM.Thin.zero_solution": {
+    "formula": "u≡0",
+    "argument": "检查常函数调和性及四条边。",
+    "assumptions": "[0,2]×[0,π]，0<d<1，a=1+d，b=1−d，外边为零，初迹 sin y。"
+  },
+  "DDM.Thin.trace_left": {
+    "formula": "Uₙ(a,y)=r²ⁿ sin y",
+    "argument": "由 S(a)>0 消去分母。",
+    "assumptions": "[0,2]×[0,π]，0<d<1，a=1+d，b=1−d，外边为零，初迹 sin y。"
+  },
+  "DDM.Thin.orbit": {
+    "formula": "Run(sin,U,V)",
+    "argument": "依次代入四边和两方向传值条件，利用奇性反射。",
+    "assumptions": "[0,2]×[0,π]，0<d<1，a=1+d，b=1−d，外边为零，初迹 sin y。"
+  },
+  "DDM.Thin.converges": {
+    "formula": "Uₙ,Vₙ ⇉ 0",
+    "argument": "验证正弦初值相容并调用矩形收敛定理。",
+    "assumptions": "固定任意轮 n，任意 ε>0。允许几何半宽 d∈(0,1) 随 n 和 ε 改变。"
+  },
+  "DDM.Thin.fixed_round": {
+    "formula": "d→0 时 (r²)ⁿ→1",
+    "argument": "分母在零点不消失，应用连续性。",
+    "assumptions": "固定任意轮 n，任意 ε>0。允许几何半宽 d∈(0,1) 随 n 和 ε 改变。"
+  },
+  "DDM.Thin.false_stop": {
+    "formula": "∃ d，Dₙ<ε，Eₙ,Eₙ₊₁>1−ε",
+    "argument": "选取同时满足两次幅值要求的正 d，利用 |sin y|≤1 控制整条界面，在中点取到幅值。",
+    "assumptions": "固定任意轮 n，任意 ε>0。允许几何半宽 d∈(0,1) 随 n 和 ε 改变。"
+  },
+  "DDM.Budget.Accurate": {
+    "formula": "∀ 合法输入及解列，两个场的误差均 < ε",
+    "argument": "把误差上界与初值归一化量词写入定义。",
+    "assumptions": "[0,2]×[0,π]，dⱼ∈(0,1) 趋于 0，mⱼ 为整轮下标。初始输入误差最大值≤1，精确求解。"
+  },
+  "DDM.Budget.upper": {
+    "formula": "qⁿ≤exp(−nd)",
+    "argument": "由 q=((1−d)/(1+d))²≤1−d 以及指数函数下界得出。",
+    "assumptions": "[0,2]×[0,π]，dⱼ∈(0,1) 趋于 0，mⱼ 为整轮下标。初始输入误差最大值≤1，精确求解。"
+  },
+  "DDM.Budget.sufficient": {
+    "formula": "exp(−md)<ε ⇒ Accurate",
+    "argument": "对任意合法解列应用两块场误差界。",
+    "assumptions": "[0,2]×[0,π]，dⱼ∈(0,1) 趋于 0，mⱼ 为整轮下标。初始输入误差最大值≤1，精确求解。"
+  },
+  "DDM.Budget.necessary": {
+    "formula": "Accurate ⇒ (r²)ᵐ<ε",
+    "argument": "对正弦实例应用全称命题，在界面中点读取幅值。",
+    "assumptions": "[0,2]×[0,π]，dⱼ∈(0,1) 趋于 0，mⱼ 为整轮下标。初始输入误差最大值≤1，精确求解。"
+  },
+  "DDM.Budget.log_control": {
+    "formula": "0<d≪1 ⇒ −log(r²)≤Cd",
+    "argument": "利用零点可微性控制差商，零点处函数值为零。",
+    "assumptions": "[0,2]×[0,π]，dⱼ∈(0,1) 趋于 0，mⱼ 为整轮下标。初始输入误差最大值≤1，精确求解。"
+  },
+  "DDM.Budget.uniform_iff": {
+    "formula": "(∀ε>0，最终 Accurate) ⇔ mⱼ dⱼ→+∞",
+    "argument": "充分性由指数上界，必要性由正弦下界取负对数后与 C mⱼdⱼ 比较。",
+    "assumptions": "[0,2]×[0,π]，dⱼ∈(0,1) 趋于 0，mⱼ 为整轮下标。初始输入误差最大值≤1，精确求解。"
   }
 }

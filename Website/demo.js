@@ -73,9 +73,49 @@ function demo(){
  preset(.25,0,.2);
  caption.innerHTML='<span style="color:#b54721">● 迭代位移</span><span style="color:#167869">┄ 真解 0.25</span><span>每次调节后自动重算 8 步</span>';
 }
+// Exact sine trajectory on a shrinking-overlap rectangle. Numbers shown are illustrative floats.
+function stopStudy(){
+ start('界面变化小，能停了吗？','07 / Alternating Schwarz',[[2,'子域'],['π','矩形高度']]);
+ controls.innerHTML=btn('薄重叠 · 误判','earlyStop')+btn('加宽重叠','wideStop')+btn('达到精度','passStop');
+ canvas.innerHTML='<div class="controls"><label>重叠半宽 d<b id="dValue"></b><input id="logD" type="range" min="-6" max="-0.3" step=".01" value="-5"></label>'+
+  '<label>整轮下标 n<b id="nValue"></b><input id="rounds" type="range" min="0" max="30" step="1" value="5"></label></div>'+
+  '<div class="chart" id="stopChart"></div><div id="stopStats"></div>';
+ caption.textContent='齐次外边值 · 初始迹 sin y · 顺序传值 · 实数定理的浮点演示';
+ const fmt=v=>v<.0001?v.toExponential(4):Number(v.toPrecision(6)).toString();
+ const stat=(s,v)=>'<div class="stat">'+s+'<b>'+fmt(v)+'</b></div>';
+ const update=()=>{
+  const d=10**Number($('logD').value),n=Number($('rounds').value),tol=1e-4;
+  const R=(Math.sinh(1-d)/Math.sinh(1+d))**2,q=((1-d)/(1+d))**2;
+  const E=R**n,D=E*(1-R),bound=D/(1-q),ok=bound<=tol;
+  $('dValue').textContent=fmt(d);$('nValue').textContent=n;
+  const x=j=>88+21.8*j, y=t=>42-38*Math.max(-6,Math.log10(t));
+  const label=(u,v,s,c='#476273',a='start')=>'<text x="'+u+'" y="'+v+'" font-size="17" fill="'+c+'" text-anchor="'+a+'">'+s+'</text>';
+  const line=(a,b,c,e,k,dash='')=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+e+'" stroke="'+k+'" stroke-dasharray="'+dash+'"/>';
+  const series=(amp,color)=>'<polyline points="'+Array.from({length:31},(_,j)=>x(j)+','+y(amp*R**j)).join(' ')+'" stroke="'+color+'" stroke-width="3.5" fill="none"/>'+
+    '<circle cx="'+x(n)+'" cy="'+y(amp*E)+'" r="6" stroke="white" stroke-width="1.5" fill="'+color+'"/>';
+  let chart=label(88,20,'● 当前真实误差','#ae441e')+label(310,20,'● 相邻两轮变化','#12695f')+label(742,20,'虚线为容差','gray','end');
+  for(let i=0;i<=6;i++)chart+=line(x(0),42+38*i,x(30),42+38*i,i===4?'#69767e':'#e1e9e9',i===4?'6 4':'')+label(76,48+38*i,i===6?'≤ 1e−6':i?'1e−'+i:'1','#476273','end');
+  for(let j=0;j<=30;j+=5)chart+=label(x(j),300,j,'#476273','middle');
+  chart+=line(x(n),37,x(n),270,'#677889','3 4')+series(1,'#ae441e')+series(1-R,'#12695f')+label(415,329,'整轮下标 n','#476273','middle');
+  $('stopChart').innerHTML='<svg role="img" aria-label="第零至三十轮的真实误差和相邻变化量对数图" viewBox="0 0 800 340">'+chart+'</svg>';
+  $('stopStats').innerHTML=stat('整条界面最大变化 Dₙ',D)+stat('当前最大误差 Eₙ',E)+stat('可证明上界 Dₙ / (1 − q)',bound);
+  const title=ok?'可以停机':D<=tol&&E>tol?'只看变化量会误停':E<=tol?'误差已达标，上界仍偏大':'还未达到目标';
+  panel.innerHTML='<span class="pill">目标误差 ≤ 0.0001</span><h2 class="'+(ok?'on':'warn')+'">'+title+'</h2>'+
+   '<p>当前的几何因子 q ≈ '+fmt(q)+'。要保证两块上的误差都达标，整条传值线的变化量不超过 <b>'+fmt((1-q)*tol)+'</b> 就足够了。超过这个界时，单靠这个判据无法下结论。</p>'+
+   '<div class="formula">q = ((1−d)/(1+d))²\nr = sinh(1−d)/sinh(1+d)\nEₙ = (r²)ⁿ\nDₙ = Eₙ (1−r²)</div>'+
+   '<p>宽 2 的矩形在 x = 1 ± d 处分成两块，重叠宽度为 2d。真解为零，正弦初迹在 y = π/2 取到最大误差。换成一般初值时仍可使用上界，精确误差公式仅适用此例。</p>'+
+   '<p>当 d 趋于零，若希望对初始界面误差不超过 1 的全部数据统一收敛，必须且只需 n d 趋于正无穷。</p>'+
+   '<h3>查看完整命题与证明</h3>'+['Rectangle.end_to_end','Stopping.accept','Thin.false_stop','Budget.uniform_iff'].map(s=>related('DDM.'+s)).join('');
+ };
+ $('logD').oninput=$('rounds').oninput=update;
+ for(const [id,z,n] of [['earlyStop',-5,5],['wideStop',-.7,5],['passStop',-.7,12]])
+  $(id).onclick=()=>{$('logD').value=z;$('rounds').value=n;update();};
+ update();panel.scrollTop=0;
+}
+
 function draw(){
  document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('active',(b.dataset.mode===mode||(mode==='trace'&&b.dataset.mode==='demo')));b.setAttribute('aria-pressed',String((b.dataset.mode===mode||(mode==='trace'&&b.dataset.mode==='demo'))));});
- reset();({proof,tree,concept,classic,refs:bibliography,demo,trace:traceStudy})[mode]();
+ reset();({proof,tree,concept,classic,refs:bibliography,demo,stop:stopStudy,trace:traceStudy})[mode]();
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest('[data-mode],[data-id],[data-paper]');

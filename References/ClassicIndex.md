@@ -4,7 +4,7 @@
 
 由 Scripts/site.py 从声明和证据清单生成。链接中的行号对应本版本源码。文献中的编号写在定位栏，本地分组用字母和数字标注。
 
-## 命题与证明 · 34 组
+## 命题与证明 · 47 组
 
 ### P1　连续源与解的定义
 
@@ -234,7 +234,7 @@ f 连续，0<c<L，相同阻抗 p>0。局部反射只需两解同源且相应外
 
 [H. A. Schwarz · Ueber einen Grenzübergang durch alternirendes Verfahren](<https://www.e-rara.ch/download/pdf/29398852.pdf>) · 印本 p.280，几何级数与重叠区一致性
 
-0<b<a<L，H>0，存在满足局部调和条件、相容边界和交替传值的解列。证明极限连续且在整个重叠区相等。尚未从一致极限另证调和性。
+0<b<a<L，H>0，存在满足局部调和条件、相容边界和交替传值的解列。H2 给出连续极限及重叠区相等，D6 与 C2 另证其调和性。C1 构造局部解。
 
 [几何增量给出一致余项](../DDM/Alternating.lean#L75)（定理） · [同轮两域差的上界](../DDM/Alternating.lean#L99)（定理） · [两列一致极限在重叠区相等](../DDM/Alternating.lean#L117)（定理）
 
@@ -277,6 +277,110 @@ f 连续，0<c<L，相同阻抗 p>0。局部反射只需两解同源且相应外
 实内积空间，局部校正子空间有正交投影。两列极限要求空间完备并逐轮精确最小化。明确写出每一步的可行性和任意竞争向量，推出两列半步的共同极限。
 
 [所有可行校正中的最小范数](../DDM/VonNeumann.lean#L177)（定义） · [校正能量精确分解](../DDM/VonNeumann.lean#L181)（定理） · [唯一最优更新](../DDM/VonNeumann.lean#L189)（定理） · [任意交替最小化轨道的极限](../DDM/VonNeumann.lean#L211)（定理）
+
+### I1　复平面坐标与两轴导数
+
+[Mathlib v4.36.0 · RealDeriv](<https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Complex/RealDeriv.lean>) · RealDeriv · HasDerivAt.real_of_complex
+
+复函数在开邻域内全纯。曲线沿实参数，平面点写成 x+iy。用实部的坐标二阶导数满足相反数关系来核对本库的调和定义。
+
+[坐标嵌入](../DDM/Interior.lean#L15)（定义） · [复函数的实部](../DDM/Interior.lean#L17)（定义） · [嵌入连续](../DDM/Interior.lean#L19)（定理） · [沿复直线的曲率](../DDM/Interior.lean#L28)（定理） · [实部的调和方程](../DDM/Interior.lean#L47)（定理） · [整函数给出矩形调和函数](../DDM/Interior.lean#L62)（定理）
+
+### I2　不交换极限与二阶导数
+
+[Mathlib v4.36.0 · BorelCaratheodory](<https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Complex/BorelCaratheodory.lean>) · Complex.borelCaratheodory_zero 与 LocallyUniformLimit
+
+整函数列的实部在给定集合上一致收敛。在集合内点取小圆盘。先在半径减半的圆盘上恢复全纯表示。完备性引理本身适用于任意非空完备度量值域。
+
+[一致 Cauchy 列的极限](../DDM/Interior.lean#L21)（定理） · [中心归零](../DDM/Interior.lean#L68)（定义） · [小圆盘内的复值误差](../DDM/Interior.lean#L70)（定理） · [在内点恢复全纯函数](../DDM/Interior.lean#L91)（定理） · [整函数实部的一致极限调和](../DDM/Interior.lean#L135)（定理）
+
+### E1　单边正弦模式的显式延拓
+
+[Jeffrey R. Chasnov · Introduction to Differential Equations](<https://www.math.lamar.edu/faculty/maesumi/Syllabi/differential-equationsJeffreyRChasnov.pdf#page=124>) · §8.7.1，矩形 Dirichlet 问题
+
+边长 h>0，带方向的法向距离 w≠0。用指数函数构造整函数实部。允许 w<0，零频单独返回零。
+
+[单边精确延拓](../DDM/Edge.lean#L15)（定义） · [零数据](../DDM/Edge.lean#L23)（定理） · [单边解相加](../DDM/Edge.lean#L26)（定理） · [实数缩放](../DDM/Edge.lean#L37)（定理） · [切向角度](../DDM/Edge.lean#L46)（定义） · [任意整数频率](../DDM/Edge.lean#L48)（定理）
+
+### E2　任意连续且端点为零的边值逼近
+
+[Mathlib v4.36.0 · StoneWeierstrass](<https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Topology/ContinuousMap/StoneWeierstrass.lean>) · ContinuousMap.exists_mem_subalgebra_near_continuousMap_of_separatesPoints
+
+边长 h>0，w≠0。最终边值函数连续且在两个端点为零。只使用有限和与一致逼近，不假定任意连续函数的 Fourier 级数一致收敛。
+
+[能延拓全部加权正弦模式](../DDM/Edge.lean#L73)（定义） · [保持延拓能力的乘子代数](../DDM/Edge.lean#L76)（定义） · [余弦乘子](../DDM/Edge.lean#L90)（定义） · [余弦保持模式族](../DDM/Edge.lean#L93)（定理） · [角度所在区间](../DDM/Edge.lean#L105)（定理） · [乘子代数分点](../DDM/Edge.lean#L110)（定理） · [逼近带正弦权的函数](../DDM/Edge.lean#L117)（定理） · [逼近一般单边数据](../DDM/Edge.lean#L132)（定理）
+
+### B2　四边数据合成
+
+[Jeffrey R. Chasnov · Introduction to Differential Equations](<https://www.math.lamar.edu/faculty/maesumi/Syllabi/differential-equationsJeffreyRChasnov.pdf#page=124>) · §8.7.1 的矩形模型，四角处理为本库推导
+
+l<r、高度 H>0，四条边上的数据各自连续且角点取值相容。构造能在闭矩形上定义的整函数实部，边界上达到任意给定正精度。
+
+[四条连续边值](../DDM/Boundary.lean#L11)（定义） · [四边逼近证据](../DDM/Boundary.lean#L16)（定义） · [竖边构造](../DDM/Boundary.lean#L23)（定理） · [水平边构造](../DDM/Boundary.lean#L40)（定理） · [角点为零时合成四边](../DDM/Boundary.lean#L68)（定理） · [四角的双线性插值](../DDM/Boundary.lean#L84)（定理） · [一般相容边值的逼近](../DDM/Boundary.lean#L100)（定理）
+
+### D5　从边界数据直接得到存在与唯一
+
+[Jeffrey R. Chasnov · Introduction to Differential Equations](<https://www.math.lamar.edu/faculty/maesumi/Syllabi/differential-equationsJeffreyRChasnov.pdf#page=124>) · §8.7.1，四条一般连续边值的证明由本项目给出
+
+0≤l<r，H>0。存在性要求四边连续且角点相容。唯一性在闭矩形上比较，不强求域外延拓相同。
+
+[矩形边值问题](../DDM/Dirichlet.lean#L12)（定义） · [边界误差控制全域](../DDM/Dirichlet.lean#L19)（定理） · [闭矩形上的唯一性](../DDM/Dirichlet.lean#L34)（定理） · [连续 Dirichlet 问题存在性](../DDM/Dirichlet.lean#L47)（定理） · [存在且唯一](../DDM/Dirichlet.lean#L85)（定理）
+
+### D6　一般调和解列的极限
+
+[H. A. Schwarz · Ueber einen Grenzübergang durch alternirendes Verfahren](<https://www.e-rara.ch/download/pdf/29398852.pdf>) · 印本 p.280 的极限步骤，矩形版本
+
+0≤l<r，H>0，调和函数列在闭矩形上一致收敛。无需给出复值代表，也无需预设极限可微。
+
+[获取竖直截面](../DDM/Dirichlet.lean#L91)（定理） · [由闭矩形函数抽取边值](../DDM/Dirichlet.lean#L95)（定理） · [矩形上的一致极限调和](../DDM/Dirichlet.lean#L102)（定理）
+
+### C1　由外边值递归生成交替解列
+
+[H. A. Schwarz · Ueber einen Grenzübergang durch alternirendes Verfahren](<https://www.e-rara.ch/download/pdf/29398852.pdf>) · 印本 pp.277–280，交替解法结构
+
+0<b<a<L，H>0。初始右迹 t 与连续外边值相容，四角取值一致。先证明可解性，再用选择函数逐轮生成。
+
+[起始迹的相容条件](../DDM/Rectangle.lean#L12)（定义） · [两块上的精确迭代](../DDM/Rectangle.lean#L15)（定义） · [截线仍是相容初值](../DDM/Rectangle.lean#L23)（定理） · [从输入构造无限解列](../DDM/Rectangle.lean#L27)（定理） · [恢复左域外边值](../DDM/Rectangle.lean#L51)（定理） · [消去非零外边值](../DDM/Rectangle.lean#L62)（定理）
+
+### C2　从四条连续边值到唯一真解和两域收敛
+
+[H. A. Schwarz · Ueber einen Grenzübergang durch alternirendes Verfahren](<https://www.e-rara.ch/download/pdf/29398852.pdf>) · 印本 p.280，解的拼合与极限
+
+0<b<a<L，H>0。主定理输入四角相容的连续边值及相容初迹。拼合命题单独以 Alternates 为输入。矩形 Laplace 方程，精确、串行、两块。未使用已知真解作为主定理前提。
+
+[几何上界转成一致收敛](../DDM/Rectangle.lean#L87)（定理） · [二维矩形交替 Schwarz 完整定理](../DDM/Rectangle.lean#L96)（定理） · [拼合极限具有内部调和性](../DDM/Rectangle.lean#L124)（定理）
+
+### T1　从整条界面的变化量证明停机可靠性
+
+[A Posteriori Stopping Criteria for Optimized Schwarz Domain Decomposition Algorithms in Mixed Formulations](<https://doi.org/10.1515/cmam-2018-0010>) · 摘要，仅作停止判据背景
+
+精确顺序交替的矩形问题，0<b<a<L，H>0。D 覆盖整条界面的相邻输入差。对比混合离散与 Robin 传值的后验估计。这里的结论从几何收缩独立推出。
+
+[从任意轮重新编号](../DDM/Stopping.lean#L14)（定理） · [用可观测量控制当前误差](../DDM/Stopping.lean#L18)（定理） · [同时控制当前和未来两域误差](../DDM/Stopping.lean#L34)（定理） · [满足阈值即可停机](../DDM/Stopping.lean#L49)（定理）
+
+### T2　验证完整正弦轨道
+
+[M. J. Gander, L. Halpern, F. Hubert, S. Krell · Optimized Overlapping DDFV Schwarz Algorithms](<https://www.unige.ch/~gander/Preprints/fvca2020_recouvrement.pdf#page=5>) · §4，连续情形的模态分析
+
+[0,2]×[0,π]，0<d<1，a=1+d，b=1−d，外边为零，初迹 sin y。这里的 r 是半轮系数。每个整轮传值两次。
+
+[双曲正弦的两倍](../DDM/Thin.lean#L13)（定义） · [单次传值系数](../DDM/Thin.lean#L14)（定义） · [平移正弦模式](../DDM/Thin.lean#L15)（定义） · [第 n 轮左域解](../DDM/Thin.lean#L16)（定义） · [第 n 轮右域解](../DDM/Thin.lean#L17)（定义） · [正半轴上分母非零](../DDM/Thin.lean#L19)（定理） · [反射时变号](../DDM/Thin.lean#L22)（定理） · [模式解满足拉普拉斯方程](../DDM/Thin.lean#L24)（定理） · [齐次真解](../DDM/Thin.lean#L33)（定理） · [左域输入精确表达式](../DDM/Thin.lean#L40)（定理） · [显式两列确实逐次求解](../DDM/Thin.lean#L45)（定理）
+
+### T3　迭代会收敛却可能过早停止
+
+[M. J. Gander, L. Halpern, F. Hubert, S. Krell · Optimized Overlapping DDFV Schwarz Algorithms](<https://www.unige.ch/~gander/Preprints/fvca2020_recouvrement.pdf#page=5>) · §4 的分离变量思路，停机反例为另推
+
+固定任意轮 n，任意 ε>0。允许几何半宽 d∈(0,1) 随 n 和 ε 改变。同一正重叠下长期收敛，与改变几何时的停机误判并存。
+
+[每个固定几何都收敛](../DDM/Thin.lean#L65)（定理） · [固定轮数后振幅趋于一](../DDM/Thin.lean#L75)（定理） · [整条界面变化很小，误差仍接近一](../DDM/Thin.lean#L89)（定理）
+
+### T4　重叠逐渐变薄时的充要条件
+
+[M. J. Gander, L. Halpern, F. Hubert, S. Krell · Optimized Overlapping DDFV Schwarz Algorithms](<https://www.unige.ch/~gander/Preprints/fvca2020_recouvrement.pdf#page=5>) · §4 仅供核对分离变量背景，全数据等价命题为本库推导
+
+[0,2]×[0,π]，dⱼ∈(0,1) 趋于 0，mⱼ 为整轮下标。初始输入误差最大值≤1，精确求解。对全体相容数据统一要求。无最优常数或首创性主张。
+
+[定义全体数据上的精度](../DDM/Budget.lean#L15)（定义） · [几何因子的指数界](../DDM/Budget.lean#L23)（定理） · [精度的充分检验](../DDM/Budget.lean#L39)（定理） · [用真解列检验必要条件](../DDM/Budget.lean#L51)（定理） · [衰减指数至多为半宽的常数倍](../DDM/Budget.lean#L63)（定理） · [全数据一致收敛的充要条件](../DDM/Budget.lean#L88)（定理）
 
 ## 带文件指纹的原文 · 14 份
 

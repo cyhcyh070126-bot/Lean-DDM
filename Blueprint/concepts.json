@@ -196,5 +196,53 @@
     "target": "Stable",
     "evidence": "从稠密性给出的强收敛到稳定分解给出的速率",
     "kind": "conceptual"
+  },
+  {
+    "source": "Alternating",
+    "target": "Interior",
+    "evidence": "在调和极限证明前准备复解析工具",
+    "kind": "conceptual"
+  },
+  {
+    "source": "Interior",
+    "target": "Edge",
+    "evidence": "整函数实部给出正弦模式的解",
+    "kind": "conceptual"
+  },
+  {
+    "source": "Edge",
+    "target": "Boundary",
+    "evidence": "将一条边的解旋转平移到四条边",
+    "kind": "conceptual"
+  },
+  {
+    "source": "Boundary",
+    "target": "Dirichlet",
+    "evidence": "通过逼近得到连续边值解",
+    "kind": "conceptual"
+  },
+  {
+    "source": "Dirichlet",
+    "target": "Rectangle",
+    "evidence": "逐次求解并与全域真解比较",
+    "kind": "conceptual"
+  },
+  {
+    "source": "Rectangle",
+    "target": "Stopping",
+    "evidence": "由几何误差界得到可信停机条件",
+    "kind": "conceptual"
+  },
+  {
+    "source": "Stopping",
+    "target": "Thin",
+    "evidence": "用精确模式检验省掉因子的风险",
+    "kind": "conceptual"
+  },
+  {
+    "source": "Thin",
+    "target": "Budget",
+    "evidence": "反例也给出耗费轮数的必要条件",
+    "kind": "conceptual"
   }
 ]

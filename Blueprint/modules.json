@@ -791,5 +791,175 @@
       "best_iff": "唯一最优更新",
       "minimizing_limit": "任意交替最小化轨道的极限"
     }
+  },
+  "Interior": {
+    "title": "从全纯函数到调和极限",
+    "desc": "用实部的坐标二阶导数满足相反数关系来核对本库的调和定义。先在半径减半的圆盘上恢复全纯表示。完备性引理本身适用于任意非空完备度量值域。",
+    "formula": "Δ Re F=0",
+    "refs": [
+      "calculus",
+      "borel",
+      "local"
+    ],
+    "focus": "limit",
+    "names": {
+      "pt": "坐标嵌入",
+      "val": "复函数的实部",
+      "pt_continuous": "嵌入连续",
+      "along": "沿复直线的曲率",
+      "chart": "实部的调和方程",
+      "entire": "整函数给出矩形调和函数",
+      "complete_on": "一致 Cauchy 列的极限",
+      "offset": "中心归零",
+      "inner_control": "小圆盘内的复值误差",
+      "recover": "在内点恢复全纯函数",
+      "limit": "整函数实部的一致极限调和"
+    }
+  },
+  "Edge": {
+    "title": "单条边的连续数据逼近",
+    "desc": "用指数函数构造整函数实部。允许 w<0，零频单独返回零。只使用有限和与一致逼近，不假定任意连续函数的 Fourier 级数一致收敛。",
+    "formula": "sin t · P(cos t)",
+    "refs": [
+      "chas",
+      "stone"
+    ],
+    "focus": "approximate",
+    "names": {
+      "Lift": "单边精确延拓",
+      "zero": "零数据",
+      "add": "单边解相加",
+      "scale": "实数缩放",
+      "angle": "切向角度",
+      "mode": "任意整数频率",
+      "Family": "能延拓全部加权正弦模式",
+      "multipliers": "保持延拓能力的乘子代数",
+      "cosine": "余弦乘子",
+      "cos_mem": "余弦保持模式族",
+      "phase_mem": "角度所在区间",
+      "separates": "乘子代数分点",
+      "weighted": "逼近带正弦权的函数",
+      "approximate": "逼近一般单边数据"
+    }
+  },
+  "Boundary": {
+    "title": "四条边与角点相容性",
+    "desc": "构造能在闭矩形上定义的整函数实部，边界上达到任意给定正精度。",
+    "formula": "p(0)=f(l)，p(H)=g(l)，q(0)=f(r)，q(H)=g(r)",
+    "refs": [
+      "chas"
+    ],
+    "focus": "prepare",
+    "names": {
+      "Data": "四条连续边值",
+      "Near": "四边逼近证据",
+      "vertical": "竖边构造",
+      "horizontal": "水平边构造",
+      "corners_zero": "角点为零时合成四边",
+      "bilinear": "四角的双线性插值",
+      "prepare": "一般相容边值的逼近"
+    }
+  },
+  "Dirichlet": {
+    "title": "矩形 Dirichlet 问题适定性",
+    "desc": "唯一性在闭矩形上比较，不强求域外延拓相同。无需给出复值代表，也无需预设极限可微。",
+    "formula": "‖u−v‖∞ ≤ ‖g−h‖∂∞",
+    "refs": [
+      "chas",
+      "schwarz"
+    ],
+    "focus": "well_posed",
+    "names": {
+      "Solves": "矩形边值问题",
+      "stability": "边界误差控制全域",
+      "unique": "闭矩形上的唯一性",
+      "exists_solution": "连续 Dirichlet 问题存在性",
+      "well_posed": "存在且唯一",
+      "trace": "获取竖直截面",
+      "data_of_continuous": "由闭矩形函数抽取边值",
+      "uniform_limit": "矩形上的一致极限调和"
+    }
+  },
+  "Rectangle": {
+    "title": "二维交替 Schwarz 的完整证明",
+    "desc": "先证明可解性，再用选择函数逐轮生成。矩形 Laplace 方程，精确、串行、两块。未使用已知真解作为主定理前提。",
+    "formula": "q = b/a · (L−a)/(L−b)，误差 ≤ M qⁿ",
+    "refs": [
+      "schwarz",
+      "g7",
+      "chas"
+    ],
+    "focus": "end_to_end",
+    "names": {
+      "Valid": "起始迹的相容条件",
+      "Run": "两块上的精确迭代",
+      "valid_trace": "截线仍是相容初值",
+      "generate": "从输入构造无限解列",
+      "left_data": "恢复左域外边值",
+      "exchange": "消去非零外边值",
+      "to_uniform": "几何上界转成一致收敛",
+      "end_to_end": "二维矩形交替 Schwarz 完整定理",
+      "harmonic_glue": "拼合极限具有内部调和性"
+    }
+  },
+  "Stopping": {
+    "title": "可证明的停机条件",
+    "desc": "对比混合离散与 Robin 传值的后验估计。这里的结论从几何收缩独立推出。",
+    "formula": "误差 ≤ Dₙ/(1−q)",
+    "refs": [
+      "post",
+      "g7"
+    ],
+    "focus": "accept",
+    "names": {
+      "shift": "从任意轮重新编号",
+      "interface": "用可观测量控制当前误差",
+      "certificate": "同时控制当前和未来两域误差",
+      "accept": "满足阈值即可停机"
+    }
+  },
+  "Thin": {
+    "title": "小增量不保证小误差",
+    "desc": "这里的 r 是半轮系数。每个整轮传值两次。同一正重叠下长期收敛，与改变几何时的停机误判并存。",
+    "formula": "r = sinh(1−d)/sinh(1+d)",
+    "refs": [
+      "sine",
+      "post"
+    ],
+    "focus": "false_stop",
+    "names": {
+      "S": "双曲正弦的两倍",
+      "ratio": "单次传值系数",
+      "wave": "平移正弦模式",
+      "left": "第 n 轮左域解",
+      "right": "第 n 轮右域解",
+      "positive": "正半轴上分母非零",
+      "flip": "反射时变号",
+      "harmonic": "模式解满足拉普拉斯方程",
+      "zero_solution": "齐次真解",
+      "trace_left": "左域输入精确表达式",
+      "orbit": "显式两列确实逐次求解",
+      "converges": "每个固定几何都收敛",
+      "fixed_round": "固定轮数后振幅趋于一",
+      "false_stop": "整条界面变化很小，误差仍接近一"
+    }
+  },
+  "Budget": {
+    "title": "重叠趋零时需要多少轮",
+    "desc": "对全体相容数据统一要求。无最优常数或首创性主张。",
+    "formula": "一致收敛 ⇔ mⱼ dⱼ → ∞",
+    "refs": [
+      "sine",
+      "g7"
+    ],
+    "focus": "uniform_iff",
+    "names": {
+      "Accurate": "定义全体数据上的精度",
+      "upper": "几何因子的指数界",
+      "sufficient": "精度的充分检验",
+      "necessary": "用真解列检验必要条件",
+      "log_control": "衰减指数至多为半宽的常数倍",
+      "uniform_iff": "全数据一致收敛的充要条件"
+    }
   }
 }
