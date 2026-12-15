@@ -84,3 +84,5 @@ run_cmd do
 #print axioms DDM.Refresh.dominates
 #print axioms DDM.Refresh.transition
 #print axioms DDM.Refresh.cached_limit
+#print axioms DDM.Refresh.block_certified
+#print axioms DDM.Refresh.gram_certified

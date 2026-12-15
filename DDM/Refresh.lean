@@ -125,4 +125,36 @@ theorem cached_limit (hn : N.PosDef) (hd : D.PosSemidef) (hΛ : 1 ≤ Λ)
     rw [next]
     exact (step k).2.2
 
+
+/-- A positive semidefinite block matrix certifies the offline inequality.
+The linear surrogate P need not be symmetric. -/
+theorem block_certified (hn : N.PosDef)
+    (h : (fromBlocks N (P-D) (P-D)ᴴ (β^2 • N)).PosSemidef) :
+    Certified N D P β := by
+  intro y
+  let u := N⁻¹ *ᵥ ((P-D) *ᵥ y)
+  have hu : N *ᵥ u = (P-D) *ᵥ y := by
+    unfold u
+    rw [mulVec_mulVec, mul_nonsing_inv _ (N.isUnit_iff_isUnit_det.mp hn.isUnit), one_mulVec]
+  have ht : (P-D)ᴴ = (P-D)ᵀ := by simp
+  have hh := nonneg h (Sum.elim (-u) y)
+  rw [Q,fromBlocks_mulVec,sumElim_dotProduct_sumElim] at hh
+  change 0 ≤ (-u) ⬝ᵥ (N *ᵥ (-u) + (P-D) *ᵥ y) +
+      y ⬝ᵥ ((P-D)ᴴ *ᵥ (-u) + (β^2 • N) *ᵥ y) at hh
+  rw [mulVec_neg,hu,
+      neg_add_cancel,dotProduct_zero,zero_add,mulVec_neg,smul_mulVec,
+      dotProduct_add,dotProduct_neg,ht,dotProduct_transpose_mulVec,
+      dotProduct_smul,smul_eq_mul] at hh
+  change Q N u ≤ β^2 * Q N y
+  rw [Q,Q,hu]
+  linarith only [hh]
+
+theorem gram_certified {K : Type*} [Fintype K] (hn : N.PosDef)
+    (G : Matrix K (J ⊕ J) ℝ)
+    (fact : fromBlocks N (P-D) (P-D)ᴴ (β^2 • N) = Gᴴ * G) :
+    Certified N D P β := by
+  apply block_certified hn
+  rw [fact]
+  exact posSemidef_conjTranspose_mul_self G
+
 end DDM.Refresh
