@@ -2,7 +2,9 @@
 
 [首页](README.md) · [阅读索引](References/reading.json) · [引文数据](References/history.json) · [机器验证清单](TheoremInventory.json)
 
-本轮以历史原典、算法论文、教材和可核对的形式化仓库为入口，沿参考文献扩展一跳。追踪的核心问题是界面传递量如何定义，何时收敛，哪些误差可以由求解器自行检验。以下是一份有明确覆盖边界的研究记录。原文编号仅用于定位。除非另有逐条对应说明，仓库证明的是表中列出的具体数学模型。
+**先读 [经典域分解原文导读](References/Classical.md)**，再按 [34 组命题及来源](References/ClassicIndex.md) 进入 Lean 声明。新一轮以重叠、非重叠、边界传递和交替投影为主。下表保留前期跨方向的调研。
+
+前期以历史原典、算法论文、教材和可核对的形式化仓库为入口，沿参考文献扩展一跳。追踪的核心问题是界面传递量如何定义，何时收敛，哪些误差可以由求解器自行检验。以下是一份有明确覆盖边界的研究记录。原文编号仅用于定位。除非另有逐条对应说明，仓库证明的是表中列出的具体数学模型。
 
 ## 从 Schwarz 的构造到界面求解器
 
@@ -47,8 +49,9 @@
 
 ## 证据管理和下一轮检索
 
-[Crossref 快照](References/crossref.json) 从 13 个种子 DOI 得到 442 条参考文献记录。267 条含 DOI，共 266 对不同的被引与施引关系。其余 175 条缺 DOI。238 条有题名元数据，另有 4 个未匹配 DOI。短阅读索引与元数据存在交集，不能相加当作独立论文数。引用方向按被引文献指向施引文献。年份使用登记字段，不据此推断优先权。
+[Crossref 快照](References/crossref.json) 从 40 个种子 DOI 得到 1,041 条参考文献记录。646 条含 DOI，共 644 对不同的被引与施引关系。其余 395 条缺 DOI。512 条有题名元数据，另有 5 个未匹配 DOI。原文定位与版本指纹见[原文索引](References/ClassicIndex.md)。短阅读索引与元数据存在交集，不能相加当作独立论文数。引用方向按被引文献指向施引文献。年份使用登记字段，不据此推断优先权。
 
 - 复核命题时先读原作数学条件，再写本地陈述并注明删去或增加的条件。数据库书目只能作为线索。
-- 继续检索相对非精确 Richardson、inexact gradient、defect correction、surrogate management、adaptive model switching、preconditioned trace error 和 non-intrusive global–local coupling。优先对照增量缓存的偏差证书及步长端点。
+- 当前优先从 Babuška 1958 定理 2 的推论走向 Ciaramella–Gander 2018 第三篇定理 2.6，分别检查稠密、闭和和稳定分解。保留 [原件证据](References/reading.json) 和本地定理间的差异。
+- 早期扩展计划保留相对非精确 Richardson、inexact gradient、defect correction、surrogate management、adaptive model switching、preconditioned trace error 和 non-intrusive global–local coupling。优先对照增量缓存的偏差证书及步长端点。
 - 本轮没有建立数学首创性。对证明技术的组合、已有推论的首次 Lean 实现以及新的数学定理分别记录。任何一个都不能单凭仓库没有搜到相同标识符来认定。

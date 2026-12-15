@@ -61,3 +61,14 @@
 - 使用 `python Scripts/snapshot.py`、`python Scripts/atlas.py`、`python Scripts/site.py` 更新快照和图谱。`node Scripts/ui.cjs --export` 通过 6 个视图、2 种窗口宽度及导出测试。图谱和实验提交 7814598。[上一轮 Linux 检查](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49490311329)已通过。
 - 本轮 [Linux CI 7814598](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49491475986) 中的训练、编译、审计、重放及图谱一致性检查均通过。Windows 下再次执行 `python Scripts/verify.py --lean-bin ../work/toolchain/lean-4.36.0-windows/bin --train` 也通过，19 次单独回放均返回 0，内核公理闭包仅含 propext、Classical.choice、Quot.sound。见[复验步骤](Verification/README.md)。最终文档提交不更改数学源码或测试内容。
 - 下一步先把有理数 LDLᵀ 验算接入 Lean。随后在多个载荷和网格上区分真实诊断开销与缓存刷新开销，给出参考求解调用数、应力和时间对照。并行理论目标是离散解存在性、具体重叠网格的稳定分解、浮动子域上的兼容条件与 XZ 恒等式。详见[路线](ROADMAP.md)与[反例清单](DISCOVERY.md)。
+
+## 第八轮 · 经典 Schwarz、原典与投影 · 2026-12-15
+
+- 按新优先级暂停扩展神经算子和有限元。数学提交 [0c2b582](https://github.com/cyhcyh070126-bot/Lean-DDM/commit/0c2b582) 建立十个经典模块。连续源的 1D 局部求解、唯一性、顺序和并行传值、零重叠反例、D–N、N–N、对偶与 Robin，及两个等高矩形上的最大值控制和极限拼合。初次图谱提交 a515e05，[Linux 检查](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49501880949) 通过。
+- 在 Babuška 1958 的扫描本第 330–332 页定位定理 1、定理 2 及推论，补充 [bbbb575](https://github.com/cyhcyh070126-bot/Lean-DDM/commit/bbbb575) 的 VonNeumann 模块。在实 Hilbert 空间中，逐向量极限为交集投影。精确交替最小化的误差对所有初值趋零等价于校正空间之和稠密。没有使用定量稳定分解假设。证明采用 Bauschke 等 2004 的距离估计思路，改为按整轮归纳。
+- 经典专题合计新增 126 个定理、42 个定义，全部有逐条说明和来源。全库 30 个模块，281 个具名定理、123 个定义、229 个辅助声明，1,625 对直接依赖，6 条递归自引用另存。共 215 条逐项说明，183 条有单独来源对照。旧条目的逐项回填仍未结束。
+- 文献采用 [版本指纹与原文页码](References/reading.json)、[导读](References/Classical.md)、[生成索引](References/ClassicIndex.md) 和 [形式化映射](Verification/formalization.json)。从 40 个检索起点得到 512 条题名记录，1,041 个引文字段，其中 646 个带 DOI，5 个别名或标识未匹配。人工核对 14 份原文的指定页及文件 SHA-256，不上传论文 PDF。按公开资料研究 Lean-PF 与 MIT LAMM 的组织方式。未重跑外部项目，不作首创性判断。
+- 先写 Blueprint/Classic.md 的数学步骤，复用固定的 Mathlib 版本。运行 `lake exe cache get Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus Mathlib.Analysis.Calculus.Deriv.MeanValue Mathlib.Analysis.SpecificLimits.Normed Mathlib.Tactic.FieldSimp`，然后用 `lake env lean DDM/<模块>.lean` 逐个检查。`lake build` 成功，5,720 个任务。`lake env lean Scripts/Audit.lean` 审计 633 项，公理仅用 propext、Classical.choice、Quot.sound 的子集。`python Scripts/replay.py` 中 30 个模块各自的 leanchecker 退出码均为 0。
+- 更新使用 `python Scripts/references.py ../work --refresh`、`python Scripts/snapshot.py`、`python Scripts/atlas.py`、`python Scripts/site.py`。单独核查 14 个本地 PDF 文件的哈希、索引的 Lean 行号和 Markdown 跳转。源资料只保存引用和哈希，缓存目录不属于仓库。图谱和清单提交 978363f。原生离线页面的 `node Scripts/ui.cjs` 通过七视图、两种窗口宽度、检索、经典来源与声明跳转、SVG 导出及无外部请求测试。
+- 开发期间一次校验因新模块已写入而旧索引只有 29 项模块记录被拒绝。完成新模块导入、核验和重建后，Windows 重跑 `python Scripts/verify.py --lean-bin ../work/toolchain/lean-4.36.0-windows/bin --train` 返回 0，含旧实验的回归测试。最终 [Linux CI 978363f](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49504604797) 训练、构建、审计、逐项回放和图谱核验均通过。后续说明文档独立提交。
+- 当前难点是从稠密和到有界分解所需的闭性、由调和函数一致极限推出调和性，以及具体边界问题与抽象投影之间的同构。二维只证明给定调和解列时的收敛和重叠区一致，未声称复现原始圆与方形存在定理。下一批按 [经典路线](ROADMAP.md) 和 [定理任务池](THEOREMS.md) 推进。

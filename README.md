@@ -2,19 +2,50 @@
 
 **域分解方法的 Lean 4 证明库 · Domain decomposition methods in Lean 4**
 
-当神经算子替代一个有限元子域时，迭代量不再变化能说明界面已经平衡吗？从一根杆开始，沿着静态凝聚、Schwarz 校正和界面残差，追到可验证的代理验收与回退策略。
+从 Schwarz 的交替边值问题出发，研究重叠和非重叠子域交换什么、误差怎样传播、什么时候能收敛到正确解。这里把原始论文的位置、推导、可运行的 Lean 证明和真实依赖分别记录。
 
-[中文推导](Blueprint/Derivation.zh-CN.md) · [交互图谱](Website/index.html) · [文献溯源](LiteratureSurvey.md) · [复现与审计](Verification/README.md) · [实验](Experiments/README.md) · [研究进度](PROGRESS.md)
+[经典原文导读](References/Classical.md) · [数学推导](Blueprint/Classic.md) · [34 组命题索引](References/ClassicIndex.md) · [交互图谱](Website/index.html) · [文献溯源](LiteratureSurvey.md) · [复现与审计](Verification/README.md) · [实验](Experiments/README.md) · [研究进度](PROGRESS.md)
 
 > 私有研究仓库。下载 [Website/index.html](Website/index.html) 后直接用浏览器打开。所有图、公式、声明、索引和实验轨迹都已内嵌。GitHub 文件预览不会执行页面脚本。没有部署 Pages。
 
-## 一个可以直接检查的反例
+## 从三个问题读经典 Schwarz 方法
+
+**一轮能消掉多少误差？** 先取单位区间，左域到 $a=3/4$，右域从 $b=1/4$ 开始。左、右依次传递 Dirichlet 值，每次传值都把界面误差缩为原来的三分之一，一整轮剩九分之一。对一般 $0<b<a<L$，共同连续源项的两个解相减给出线性函数，因此
+
+$$
+e_{n+1}=\frac{b(L-a)}{a(L-b)}e_n.
+$$
+
+**没有重叠时怎么改？** 如果 $a=b$，上式因子为 1。在 $c$ 处切开，改成左边接收值、右边接收导数，对右边解出的新值加权 $\omega$。误差变为 $(1-\omega L/c)e_n$，所有初值收敛的精确区间是 $0<\omega<2c/L$。
+
+**不知道几何收缩常数，还能证明收敛吗？** 设 $U,W$ 是实 Hilbert 空间 $H$ 的两个闭子空间。每次在一个子空间中找校正量，使剩余误差的能量范数最小。轮流校正后，误差趋于初值在 $U^\perp\cap W^\perp$ 上的正交投影。因此
+
+$$
+\left[\forall e_0,\ \big((I-P_W)(I-P_U)\big)^n e_0\to0\right]
+\quad\Longleftrightarrow\quad \overline{U+W}=H .
+$$
+
+| 证明路径 | Lean 文件 | 需要留意的条件 |
+|---|---|---|
+| P → S → A | [局部解的存在与唯一](DDM/Poisson.lean) → [顺序传值](DDM/Schwarz.lean) → [并行传值](DDM/Parallel.lean) | 一维常系数。相同因子对应顺序一轮、并行两轮 |
+| D → N → F → W | [D–N 与 N–N](DDM/Transmission.lean) · [对偶算法](DDM/Dual.lean) · [权重约定](DDM/Conventions.lean) | 一维，两个外端均有 Dirichlet 约束。区分半跳量和全跳量 |
+| R | [Robin 子问题与收敛](DDM/Robin.lean) | 一维相同正阻抗。两侧外向法线相反 |
+| M → B → H | [矩形最大值原理](DDM/Maximum.lean) → [屏障](DDM/Strips.lean) → [一致收敛与重叠区拼合](DDM/Alternating.lean) | 假定有相容的调和子问题解列。没有假定全局参考解。极限调和性仍待证明 |
+| V → 定量估计 | [交替投影与最小化](DDM/VonNeumann.lean) → [稳定分解](DDM/Stable.lean) | 前者给出逐初值极限。后者在更强的假设下给出速率 |
+
+在图谱里点 **经典原典**，再搜 H2、D4 或 V4。每组都可以跳到完整假设、源码、公理和直接依赖。原文页码和本库证明范围并列，模型特例单独说明。当前经典专题有 11 个模块，126 条定理和 42 项定义。[核验映射](Verification/formalization.json)覆盖全部 168 项。
+
+## 前期应用研究
+
+[早期推导](Blueprint/Derivation.zh-CN.md)还包括静态凝聚、子域代理误差与验收条件。以下保留既有结果，经典专题可以独立阅读。
+
+### 一个可以直接检查的反例
 
 把两段杆的界面刚度取为 $D=3,N=1$，界面载荷取 1。真解为 $1/4$，选择 $\omega=1/4$ 本可一步解出。如果神经算子返回的反力多了 $1/5$，相同的更新却会从任意初值一步到达 $1/5$。从此位移增量为零，真实反力残差保持 $-1/5$。[有理数证明](DDM/Bar.lean)
 
 第二个反例更能说明导数的重要性。设 $b_\varepsilon(x)=\varepsilon\sin(8(x-1/4)/\varepsilon)$，则幅值可以任意小，在真解处还完全准确。更新映射在真解处的导数却等于 $-2$，任何邻域内都不能严格收缩。[局部导数与反例](DDM/Sensitivity.lean)
 
-## 主要结果
+### 先前的证明路线
 
 | 问题 | 本库结论 | 证明 |
 |---|---|---|
@@ -69,8 +100,8 @@ $$0<\omega<\frac{2(1-\eta)}{\Lambda},$$
 ## 证据与复现
 
 - Lean 4.36.0，Mathlib [fc4f59e](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。[工具链](lean-toolchain)和[完整依赖锁](lake-manifest.json)随仓库提交。
-- 19 个数学模块，**155 条具名定理、81 个具名定义**。另外 194 条为技术辅助或无单独定位的内核声明。完整图共 430 项。按类型和证明体分开计数为 1,377 条有类别的引用，按端点合并为 968 对直接依赖，6 个递归自引用另存。
-- [定理清单](TheoremInventory.json)有 236 项。47 项含逐条公式、条件和证明思路。15 项有[逐条文献或库声明对照](Blueprint/sources.json)。其余保留 Lean 原始类型、源码和模块背景。没有确认原文逐条对应的编号保持空值。
+- 30 个数学模块，**281 条具名定理、123 个具名定义**。另外 229 条为技术辅助或无单独定位的内核声明。完整图共 633 项。705 条类型引用和 1,542 条正文引用共 2,247 条，按端点合并为 1,625 对直接依赖，6 个递归自引用另存。
+- [定理清单](TheoremInventory.json)有 404 项。215 项含逐条公式、条件和证明思路。183 项有[逐条文献或库声明对照](Blueprint/sources.json)。其余保留 Lean 原始类型、源码和模块背景。没有确认原文逐条对应的编号保持空值。
 - [审计](Scripts/Audit.lean)遍历内核环境并检查公理闭包，[逐模块重放](Verification/replay.txt)单独运行 leanchecker。[编译日志](Verification/build.txt)及[源码指纹](Verification/snapshot.json)可复核。本项目只接受 propext、Classical.choice、Quot.sound 的子集。
 - [Linux CI](https://github.com/cyhcyh070126-bot/Lean-DDM/actions)同时检查证明、图谱与训练结果。[仓库级复验命令](Verification/README.md)包括首次获取缓存、完整构建和离线浏览器检查。
 
@@ -90,4 +121,4 @@ python Scripts/verify.py --cache
 
 ## 未完成的研究
 
-尚未完成具体 Sobolev 迹空间、网格无关常数、完整 Xu–Zikatanov 恒等式、浮动子域、FETI、BDDC、非线性时序耦合或一般 IQN 收敛理论。没有将任何结果标为首次发现。详见 [阶段规划](ROADMAP.md)、[候选定理](THEOREMS.md)与[发现记录](DISCOVERY.md)。
+尚未完成 Schwarz 原图中圆和正方形上的存在性论证、一般二维子域的调和解构造、具体 Sobolev 迹空间、网格无关常数、完整 Xu–Zikatanov 恒等式、浮动子域、FETI、BDDC、非线性时序耦合或一般 IQN 收敛理论。没有将任何结果标为首次发现。详见 [阶段规划](ROADMAP.md)、[候选定理](THEOREMS.md)与[发现记录](DISCOVERY.md)。
