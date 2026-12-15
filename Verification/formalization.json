@@ -1,7 +1,7 @@
 {
   "project": "Lean-DDM",
   "scope": "classical track",
-  "commit": "b3fff220ae16af125b821fca8208b61bbf17a6b2",
+  "commit": "2cf2e9e5034bfd2cf31efe4616f89cbf1664a6c1",
   "sources": "../References/reading.json",
   "mapping": [
     {
@@ -1330,6 +1330,468 @@
       "definitions": [
         "DDM.Layers.step"
       ]
+    },
+    {
+      "id": "CS1",
+      "module": "ClosedSum",
+      "source": "chain",
+      "locator": "Theorem 2.6(a)–(c), p. 220, including (2.28).",
+      "relation": "independent_derivation",
+      "title": "Closed sums and bounded splitting",
+      "conditions": "Closed linear subspaces A and B in a real Hilbert space. The sum is algebraic. The reduced bound uses a positive constant.",
+      "scope": "Both equivalences are proved. The proof uses a reduced addition map and a dual inner-product estimate.",
+      "items": [
+        "DDM.ClosedSum.BoundedSplit",
+        "DDM.ClosedSum.lift",
+        "DDM.ClosedSum.reduced",
+        "DDM.ClosedSum.closed_iff",
+        "DDM.ClosedSum.dual_closed",
+        "DDM.ClosedSum.orthogonal_iff"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.ClosedSum.lift",
+        "DDM.ClosedSum.reduced",
+        "DDM.ClosedSum.closed_iff",
+        "DDM.ClosedSum.dual_closed",
+        "DDM.ClosedSum.orthogonal_iff"
+      ],
+      "definitions": [
+        "DDM.ClosedSum.BoundedSplit"
+      ]
+    },
+    {
+      "id": "CS2",
+      "module": "ClosedSum",
+      "source": "chain",
+      "locator": "Theorem 2.6 and (2.28), p. 220, combined with the earlier two-space bounds.",
+      "relation": "independent_derivation",
+      "title": "Full sums yield convergence",
+      "conditions": "Closed A and B span the whole real Hilbert space algebraically. Corrections are orthogonal.",
+      "scope": "A sufficient constant for the existing energy bounds. No optimality claim.",
+      "items": [
+        "DDM.ClosedSum.stable_of_top",
+        "DDM.ClosedSum.convergence"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.ClosedSum.stable_of_top",
+        "DDM.ClosedSum.convergence"
+      ],
+      "definitions": []
+    },
+    {
+      "id": "CY1",
+      "module": "Cyclic",
+      "source": "halp62",
+      "locator": "Theorem 1 on p. 96 and product estimates on pp. 97–98.",
+      "relation": "independent_derivation",
+      "title": "Energy and asymptotic regularity",
+      "conditions": "A fixed finite list of subspaces admitting orthogonal projections in a real inner product space. No stable decomposition.",
+      "scope": "This proof uses the sum of squared step lengths and works in the application order of the list.",
+      "items": [
+        "DDM.Cyclic.product",
+        "DDM.Cyclic.product_apply",
+        "DDM.Cyclic.nonexpansive",
+        "DDM.Cyclic.displacement",
+        "DDM.Cyclic.regular"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Cyclic.product_apply",
+        "DDM.Cyclic.nonexpansive",
+        "DDM.Cyclic.displacement",
+        "DDM.Cyclic.regular"
+      ],
+      "definitions": [
+        "DDM.Cyclic.product"
+      ]
+    },
+    {
+      "id": "CY2",
+      "module": "Cyclic",
+      "source": "halp62",
+      "locator": "Theorem 1, pp. 96–99. The original product lists factors in multiplication order.",
+      "relation": "independent_derivation",
+      "title": "Strong convergence and the Schwarz density criterion",
+      "conditions": "A fixed finite list of orthogonal corrections. Completeness is used for the final projection limit in a real Hilbert space.",
+      "scope": "The projection theorem is the real Hilbert version. The correction-space criterion is a consequence. No rate or varying order is asserted.",
+      "items": [
+        "DDM.Cyclic.gaps",
+        "DDM.Cyclic.complement",
+        "DDM.Cyclic.fixed",
+        "DDM.Cyclic.iterate_sub",
+        "DDM.Cyclic.vanish",
+        "DDM.Cyclic.schwarz",
+        "DDM.Cyclic.dense_iff",
+        "DDM.Cyclic.project",
+        "DDM.Cyclic.as_corrections",
+        "DDM.Cyclic.halperin"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Cyclic.complement",
+        "DDM.Cyclic.fixed",
+        "DDM.Cyclic.iterate_sub",
+        "DDM.Cyclic.vanish",
+        "DDM.Cyclic.schwarz",
+        "DDM.Cyclic.dense_iff",
+        "DDM.Cyclic.as_corrections",
+        "DDM.Cyclic.halperin"
+      ],
+      "definitions": [
+        "DDM.Cyclic.gaps",
+        "DDM.Cyclic.project"
+      ]
+    },
+    {
+      "id": "LL1",
+      "module": "LocalLimit",
+      "source": "abr",
+      "locator": "Theorem 1.23, first conclusion, PDF p. 24. Compare Menon, Theorem 1.25.",
+      "relation": "independent_derivation",
+      "title": "Interior convergence without boundary control",
+      "conditions": "Real functions on an open subset of the plane, continuous with opposite pure second derivatives. Uniform convergence on each contained closed ball of positive radius.",
+      "scope": "The formalization uses the max metric. It treats harmonicity of the limit. Convergence of all higher derivatives and arbitrary dimension are outside this result.",
+      "items": [
+        "DDM.LocalLimit.Laplace",
+        "DDM.LocalLimit.shift",
+        "DDM.LocalLimit.translate",
+        "DDM.LocalLimit.translate_iff",
+        "DDM.LocalLimit.local_uniform",
+        "DDM.LocalLimit.rectangle"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.LocalLimit.shift",
+        "DDM.LocalLimit.translate_iff",
+        "DDM.LocalLimit.local_uniform",
+        "DDM.LocalLimit.rectangle"
+      ],
+      "definitions": [
+        "DDM.LocalLimit.Laplace",
+        "DDM.LocalLimit.translate"
+      ]
+    },
+    {
+      "id": "SM1",
+      "module": "Samples",
+      "source": "post",
+      "locator": "Context only. Apply our rectangular whole-edge estimate to a Lipschitz change.",
+      "relation": "independent_derivation",
+      "title": "Finite-sample stopping test",
+      "conditions": "A finite covering of the interval, slope bound K ≥ 0, exact local solves and compatible traces in the rectangle model.",
+      "scope": "K must be justified independently. The sample values alone do not supply it.",
+      "items": [
+        "DDM.Samples.cover",
+        "DDM.Samples.accept"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Samples.cover",
+        "DDM.Samples.accept"
+      ],
+      "definitions": []
+    },
+    {
+      "id": "SM2",
+      "module": "Samples",
+      "source": "sine",
+      "locator": "Context from §4 on rectangular Fourier modes. The grid counterexample is derived here.",
+      "relation": "independent_derivation",
+      "title": "An exact orbit invisible at the grid points",
+      "conditions": "Unit-amplitude input sin(my) with a positive integer m, domain [0,2] × [0,π], exact sequential solves, cuts 1±d with 0<d<1.",
+      "scope": "Grid spacing is π/m. The data depend on the grid. For each fixed iteration count and tolerance the overlap may be chosen sufficiently small.",
+      "items": [
+        "DDM.Samples.wave",
+        "DDM.Samples.ratio",
+        "DDM.Samples.left",
+        "DDM.Samples.right",
+        "DDM.Samples.harmonic",
+        "DDM.Samples.trace_left",
+        "DDM.Samples.orbit",
+        "DDM.Samples.invisible",
+        "DDM.Samples.midpoint",
+        "DDM.Samples.blind_grid"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Samples.harmonic",
+        "DDM.Samples.trace_left",
+        "DDM.Samples.orbit",
+        "DDM.Samples.invisible",
+        "DDM.Samples.midpoint",
+        "DDM.Samples.blind_grid"
+      ],
+      "definitions": [
+        "DDM.Samples.wave",
+        "DDM.Samples.ratio",
+        "DDM.Samples.left",
+        "DDM.Samples.right"
+      ]
+    },
+    {
+      "id": "MU1",
+      "module": "Contrast",
+      "source": "mg23",
+      "locator": "Remark 2.10, PDF p. 47, with endpoints 1+a and 1+b.",
+      "relation": "independent_derivation",
+      "title": "Unique minimax D–N relaxation",
+      "conditions": "0<a≤b, ratio μ in [a,b], real weight on the newly returned trace.",
+      "scope": "Proof of minimax optimality over every real weight. The lower bound uses the existing modal result.",
+      "items": [
+        "DDM.Contrast.weight",
+        "DDM.Contrast.rate",
+        "DDM.Contrast.Controls",
+        "DDM.Contrast.balanced",
+        "DDM.Contrast.optimal",
+        "DDM.Contrast.minimal",
+        "DDM.Contrast.unique"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Contrast.balanced",
+        "DDM.Contrast.optimal",
+        "DDM.Contrast.minimal",
+        "DDM.Contrast.unique"
+      ],
+      "definitions": [
+        "DDM.Contrast.weight",
+        "DDM.Contrast.rate",
+        "DDM.Contrast.Controls"
+      ]
+    },
+    {
+      "id": "MU2",
+      "module": "Contrast",
+      "source": "g7",
+      "locator": "Section 2.2, (7), combined with the two-material derivation in Layers.",
+      "relation": "independent_derivation",
+      "title": "Actual extremizers for transmission",
+      "conditions": "Two unit intervals with coefficients μ>0 and one. Continuous normalized sources, arbitrary fixed exterior values.",
+      "scope": "The limit is uniform in position for each fixed material pair. The quantifiers here do not assert joint convergence over unbounded initial values.",
+      "items": [
+        "DDM.Contrast.realize",
+        "DDM.Contrast.physical_iff",
+        "DDM.Contrast.uniform_range"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Contrast.realize",
+        "DDM.Contrast.physical_iff",
+        "DDM.Contrast.uniform_range"
+      ],
+      "definitions": []
+    },
+    {
+      "id": "RD1",
+      "module": "SharpDN",
+      "source": "quarteroni",
+      "locator": "Chapter 18, p. 546, after system (18.53). We supply the finite-dimensional variational argument.",
+      "relation": "independent_derivation",
+      "title": "Extrema for two Schur blocks",
+      "conditions": "A finite nonempty real interface with receiving block N positive definite, D positive semidefinite and A=N+D.",
+      "scope": "The lower and upper values are attained. The proof obtains an extremal direction without a supplied eigensystem.",
+      "items": [
+        "DDM.SharpDN.Ends",
+        "DDM.SharpDN.scale",
+        "DDM.SharpDN.positive",
+        "DDM.SharpDN.continuous_Q",
+        "DDM.SharpDN.extrema",
+        "DDM.SharpDN.upper_mode"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.SharpDN.scale",
+        "DDM.SharpDN.positive",
+        "DDM.SharpDN.continuous_Q",
+        "DDM.SharpDN.extrema",
+        "DDM.SharpDN.upper_mode"
+      ],
+      "definitions": [
+        "DDM.SharpDN.Ends"
+      ]
+    },
+    {
+      "id": "RD2",
+      "module": "SharpDN",
+      "source": "mg23",
+      "locator": "Remark 2.10, PDF p. 47. The argument here uses polarization in the receiving energy.",
+      "relation": "independent_derivation",
+      "title": "From scalar inequalities to the exact matrix step",
+      "conditions": "Real symmetric positive definite N and A. Exact correction. A nonnegative target factor is used in the energy bound.",
+      "scope": "Noncommuting matrices are allowed. Only the reduction to the two signed endpoints assumes a nonnegative weight.",
+      "items": [
+        "DDM.SharpDN.FormBound",
+        "DDM.SharpDN.polarize",
+        "DDM.SharpDN.step_bound",
+        "DDM.SharpDN.endpoints"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.SharpDN.polarize",
+        "DDM.SharpDN.step_bound",
+        "DDM.SharpDN.endpoints"
+      ],
+      "definitions": [
+        "DDM.SharpDN.FormBound"
+      ]
+    },
+    {
+      "id": "RD3",
+      "module": "SharpDN",
+      "source": "quarteroni",
+      "locator": "Chapter 18, p. 546. Compare Zhang, Remark 2.10, for the optimal Richardson parameter.",
+      "relation": "independent_derivation",
+      "title": "Exact range and optimal weight for interface displacements",
+      "conditions": "Finite nonempty trace, N positive definite and D positive semidefinite, symmetric real matrices, exact solves, new-value relaxation and arbitrary fixed loads.",
+      "scope": "The final theorem constructs the unique trace and endpoint bounds, with no eigenmode or spectral bound supplied as input.",
+      "items": [
+        "DDM.SharpDN.update",
+        "DDM.SharpDN.Uniform",
+        "DDM.SharpDN.link",
+        "DDM.SharpDN.uniform_iff",
+        "DDM.SharpDN.optimal",
+        "DDM.SharpDN.mode_run",
+        "DDM.SharpDN.convergence_iff",
+        "DDM.SharpDN.energy_topology",
+        "DDM.SharpDN.dirichlet_neumann"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.SharpDN.link",
+        "DDM.SharpDN.uniform_iff",
+        "DDM.SharpDN.optimal",
+        "DDM.SharpDN.mode_run",
+        "DDM.SharpDN.convergence_iff",
+        "DDM.SharpDN.energy_topology",
+        "DDM.SharpDN.dirichlet_neumann"
+      ],
+      "definitions": [
+        "DDM.SharpDN.update",
+        "DDM.SharpDN.Uniform"
+      ]
+    },
+    {
+      "id": "XZ1",
+      "module": "XZ",
+      "source": "mg23",
+      "locator": "§4.3.2, Corollary 4.21, (4.21)–(4.22), p. 127.",
+      "relation": "independent_derivation",
+      "title": "Recursive cost and exact equality witness",
+      "conditions": "Finite ordered list of orthogonal corrections in a real inner product space. A split includes one component per visit.",
+      "scope": "The proof uses the tail after the current visit. The empty list accepts only zero with cost zero.",
+      "items": [
+        "DDM.XZ.Split",
+        "DDM.XZ.loss",
+        "DDM.XZ.nonneg",
+        "DDM.XZ.bridge",
+        "DDM.XZ.inequality",
+        "DDM.XZ.loss_energy",
+        "DDM.XZ.attain",
+        "DDM.XZ.scale"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.XZ.nonneg",
+        "DDM.XZ.bridge",
+        "DDM.XZ.inequality",
+        "DDM.XZ.loss_energy",
+        "DDM.XZ.attain",
+        "DDM.XZ.scale"
+      ],
+      "definitions": [
+        "DDM.XZ.Split",
+        "DDM.XZ.loss"
+      ]
+    },
+    {
+      "id": "XZ2",
+      "module": "XZ",
+      "source": "mg23",
+      "locator": "§4.3.2, (4.15), (4.21), with exact orthogonal corrections.",
+      "relation": "independent_derivation",
+      "title": "Equivalence at every threshold",
+      "conditions": "Finite orthogonal corrections in a real Hilbert space. Positive coercivity constants and nonnegative candidate cost bounds.",
+      "scope": "Coercivity is derived from feasibility with uniform boundedness. The surjectivity argument uses the repository’s weak solution theorem.",
+      "items": [
+        "DDM.XZ.Admissible",
+        "DDM.XZ.necessary",
+        "DDM.XZ.solve",
+        "DDM.XZ.threshold",
+        "DDM.XZ.coercive",
+        "DDM.XZ.total",
+        "DDM.XZ.feasible",
+        "DDM.XZ.rescale",
+        "DDM.XZ.exists_bound",
+        "DDM.XZ.minimum"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.XZ.necessary",
+        "DDM.XZ.solve",
+        "DDM.XZ.threshold",
+        "DDM.XZ.coercive",
+        "DDM.XZ.feasible",
+        "DDM.XZ.rescale",
+        "DDM.XZ.exists_bound",
+        "DDM.XZ.minimum"
+      ],
+      "definitions": [
+        "DDM.XZ.Admissible",
+        "DDM.XZ.total"
+      ]
+    },
+    {
+      "id": "XZ3",
+      "module": "XZ",
+      "source": "mg23",
+      "locator": "Corollary 4.21, p. 127, (4.21) combined with (4.15).",
+      "relation": "independent_derivation",
+      "title": "The exact operator norm identity",
+      "conditions": "Finite ordered exact corrections in a real Hilbert space. The supremum over unit vectors requires a nontrivial space and the identity requires full algebraic span.",
+      "scope": "The quantitative threshold and the strict contraction criterion also apply without assuming a nonempty unit sphere. No inexact XZ formula is claimed.",
+      "items": [
+        "DDM.XZ.op_sq",
+        "DDM.XZ.norm_iff",
+        "DDM.XZ.strict_iff",
+        "DDM.XZ.costs",
+        "DDM.XZ.sharp",
+        "DDM.XZ.identity"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.XZ.op_sq",
+        "DDM.XZ.norm_iff",
+        "DDM.XZ.strict_iff",
+        "DDM.XZ.sharp",
+        "DDM.XZ.identity"
+      ],
+      "definitions": [
+        "DDM.XZ.costs"
+      ]
+    },
+    {
+      "id": "XZ4",
+      "module": "XZ",
+      "source": "bgm",
+      "locator": "Theorem 4.1, pp. 14–15, closed-sum dichotomy. Compare Halperin, Theorem 1.",
+      "relation": "independent_derivation",
+      "title": "Qualitative convergence without a uniform rate",
+      "conditions": "A fixed finite list of subspaces with orthogonal projections in a real Hilbert space. The last conclusion assumes dense proper algebraic sum.",
+      "scope": "A conditional implication for dense proper sums. No claim of a constructed infinite-dimensional instance or of a particular slow rate.",
+      "items": [
+        "DDM.XZ.total_orthogonal",
+        "DDM.XZ.strong_iff",
+        "DDM.XZ.dense_proper"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.XZ.total_orthogonal",
+        "DDM.XZ.strong_iff",
+        "DDM.XZ.dense_proper"
+      ],
+      "definitions": []
     }
   ]
 }

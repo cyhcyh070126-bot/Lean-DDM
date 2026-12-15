@@ -1518,5 +1518,490 @@
     "formula": "c = 1, L = 2, k = 3, j = 1, ω = 1/2 fails for some inputs",
     "argument": "Substitute equal lengths and contrast three into the strict convergence interval.",
     "assumptions": "0 < c < L, k,j > 0, continuous normalized sources, fixed exterior values and a common derivative orientation."
+  },
+  "DDM.ClosedSum.BoundedSplit": {
+    "formula": "max(‖a‖,‖b‖) ≤ C‖x‖ for x=a+b",
+    "argument": "Quantify over the algebraic sum and allow any admissible pair.",
+    "assumptions": "Closed linear subspaces A and B in a real Hilbert space. The sum is algebraic. The reduced bound uses a positive constant."
+  },
+  "DDM.ClosedSum.lift": {
+    "formula": "A+B closed ⇒ ∃ C>0, BoundedSplit C",
+    "argument": "Apply the open mapping estimate to addition on the product with the maximum norm.",
+    "assumptions": "Closed linear subspaces A and B in a real Hilbert space. The sum is algebraic. The reduced bound uses a positive constant."
+  },
+  "DDM.ClosedSum.reduced": {
+    "formula": "‖u‖ ≤ C‖u+v‖ on (A∩(A∩B)⊥) × B ⇒ A+B closed",
+    "argument": "Subtract the intersection projection from the first component and add it to the second. Addition then has a bounded inverse on its range.",
+    "assumptions": "Closed linear subspaces A and B in a real Hilbert space. The sum is algebraic. The reduced bound uses a positive constant."
+  },
+  "DDM.ClosedSum.closed_iff": {
+    "formula": "A+B closed ⇔ ∃ C>0, BoundedSplit C",
+    "argument": "A reduced component is shortest among all first components. Apply the reduced estimate to the bounded lift.",
+    "assumptions": "Closed linear subspaces A and B in a real Hilbert space. The sum is algebraic. The reduced bound uses a positive constant."
+  },
+  "DDM.ClosedSum.dual_closed": {
+    "formula": "A+B closed ⇒ A⊥+B⊥ closed",
+    "argument": "For a reduced y in A⊥ split y=a+b. Pair y+z with b for z in B⊥ and cancel the norm of y.",
+    "assumptions": "Closed linear subspaces A and B in a real Hilbert space. The sum is algebraic. The reduced bound uses a positive constant."
+  },
+  "DDM.ClosedSum.orthogonal_iff": {
+    "formula": "A+B closed ⇔ A⊥+B⊥ closed",
+    "argument": "Apply the forward implication twice and take double complements.",
+    "assumptions": "Closed linear subspaces A and B in a real Hilbert space. The sum is algebraic. The reduced bound uses a positive constant."
+  },
+  "DDM.ClosedSum.stable_of_top": {
+    "formula": "K=1+2C², ‖a‖²+‖b‖² ≤ K‖x‖²",
+    "argument": "Square the maximum-norm bound. Add one to make K at least one.",
+    "assumptions": "Closed A and B span the whole real Hilbert space algebraically. Corrections are orthogonal."
+  },
+  "DDM.ClosedSum.convergence": {
+    "formula": "‖Taddⁿ x‖² → 0 and ‖Tmultⁿ x‖² → 0",
+    "argument": "Supply the derived stable decomposition to the additive and sequential convergence theorems.",
+    "assumptions": "Closed A and B span the whole real Hilbert space algebraically. Corrections are orthogonal."
+  },
+  "DDM.Cyclic.product": {
+    "formula": "T=Qₘ⋯Q₁, Qᵢ=I−Pᵢ",
+    "argument": "Compose complementary projections in application order, starting with the identity for an empty list.",
+    "assumptions": "A fixed finite list of subspaces admitting orthogonal projections in a real inner product space. No stable decomposition."
+  },
+  "DDM.Cyclic.product_apply": {
+    "formula": "T x = sequential(P,l,x)",
+    "argument": "Induct over the same list used by the earlier finite-space iteration.",
+    "assumptions": "A fixed finite list of subspaces admitting orthogonal projections in a real inner product space. No stable decomposition."
+  },
+  "DDM.Cyclic.nonexpansive": {
+    "formula": "‖Tx‖ ≤ ‖x‖",
+    "argument": "Use nonnegativity of the energy drop and compare squared norms.",
+    "assumptions": "A fixed finite list of subspaces admitting orthogonal projections in a real inner product space. No stable decomposition."
+  },
+  "DDM.Cyclic.displacement": {
+    "formula": "‖x−Tx‖² ≤ m(‖x‖²−‖Tx‖²)",
+    "argument": "Separate the first correction, then use the two-term weighted square inequality and telescope the energy drops.",
+    "assumptions": "A fixed finite list of subspaces admitting orthogonal projections in a real inner product space. No stable decomposition."
+  },
+  "DDM.Cyclic.regular": {
+    "formula": "Tⁿx−Tⁿ⁺¹x → 0",
+    "argument": "The squared norms decrease to a limit. Bound the squared displacement by the resulting vanishing difference.",
+    "assumptions": "A fixed finite list of subspaces admitting orthogonal projections in a real inner product space. No stable decomposition."
+  },
+  "DDM.Cyclic.gaps": {
+    "formula": "R=ran(I−T)",
+    "argument": "Keep the algebraic range separate from its closure.",
+    "assumptions": "A fixed finite list of orthogonal corrections. Completeness is used for the final projection limit in a real Hilbert space."
+  },
+  "DDM.Cyclic.complement": {
+    "formula": "y ∈ R⊥ ⇔ ∀ i visited, y ∈ Vᵢ⊥",
+    "argument": "Pair y with its displacement. A zero energy drop forces each correction to vanish. Conversely each correction preserves the pairing.",
+    "assumptions": "A fixed finite list of orthogonal corrections. Completeness is used for the final projection limit in a real Hilbert space."
+  },
+  "DDM.Cyclic.fixed": {
+    "formula": "y ∈ R⊥ ⇒ Ty=y",
+    "argument": "Every complementary projection fixes y.",
+    "assumptions": "A fixed finite list of orthogonal corrections. Completeness is used for the final projection limit in a real Hilbert space."
+  },
+  "DDM.Cyclic.iterate_sub": {
+    "formula": "Tⁿ(x−y)=Tⁿx−Tⁿy",
+    "argument": "Iterate the linear subtraction identity.",
+    "assumptions": "A fixed finite list of orthogonal corrections. Completeness is used for the final projection limit in a real Hilbert space."
+  },
+  "DDM.Cyclic.vanish": {
+    "formula": "x ∈ closure(R) ⇒ Tⁿx → 0",
+    "argument": "Approximate by a displacement, use regularity on that vector and propagate the approximation by nonexpansiveness.",
+    "assumptions": "A fixed finite list of orthogonal corrections. Completeness is used for the final projection limit in a real Hilbert space."
+  },
+  "DDM.Cyclic.schwarz": {
+    "formula": "Tⁿx → P(R⊥)x",
+    "argument": "Split off the fixed component. The remainder belongs to the closure of the range.",
+    "assumptions": "A fixed finite list of orthogonal corrections. Completeness is used for the final projection limit in a real Hilbert space."
+  },
+  "DDM.Cyclic.dense_iff": {
+    "formula": "(∀ x, Tⁿx → 0) ⇔ closure(∑ Vᵢ)=V",
+    "argument": "Identify R⊥ as the orthogonal complement of the algebraic sum. A nonzero fixed vector precludes universal decay.",
+    "assumptions": "A fixed finite list of orthogonal corrections. Completeness is used for the final projection limit in a real Hilbert space."
+  },
+  "DDM.Cyclic.project": {
+    "formula": "x ↦ Pₘ⋯P₁ x",
+    "argument": "Apply the first projection, then process the rest of the list.",
+    "assumptions": "A fixed finite list of orthogonal corrections. Completeness is used for the final projection limit in a real Hilbert space."
+  },
+  "DDM.Cyclic.as_corrections": {
+    "formula": "Pᵢ = I−P(Vᵢ⊥)",
+    "argument": "Use the formula for orthogonal projection onto a complement at each visit.",
+    "assumptions": "A fixed finite list of orthogonal corrections. Completeness is used for the final projection limit in a real Hilbert space."
+  },
+  "DDM.Cyclic.halperin": {
+    "formula": "(Pₘ⋯P₁)ⁿx → P(⋂ Vᵢ)x",
+    "argument": "Use the complementary correction spaces. Characterize their common fixed subspace once for every starting vector.",
+    "assumptions": "A fixed finite list of orthogonal corrections. Completeness is used for the final projection limit in a real Hilbert space."
+  },
+  "DDM.LocalLimit.Laplace": {
+    "formula": "uₓₓ(z)=a, uᵧᵧ(z)=−a",
+    "argument": "Use the two curve witnesses from the rectangle maximum principle at one point.",
+    "assumptions": "Real functions on an open subset of the plane, continuous with opposite pure second derivatives. Uniform convergence on each contained closed ball of positive radius."
+  },
+  "DDM.LocalLimit.shift": {
+    "formula": "f″(c+x)=a ⇒ (f(c+·))″(x)=a",
+    "argument": "Translate the first derivative locally and the second derivative at the point.",
+    "assumptions": "Real functions on an open subset of the plane, continuous with opposite pure second derivatives. Uniform convergence on each contained closed ball of positive radius."
+  },
+  "DDM.LocalLimit.translate": {
+    "formula": "T(x,y)=(c+x,d+y)",
+    "argument": "Locate a reference box inside an arbitrary open set.",
+    "assumptions": "Real functions on an open subset of the plane, continuous with opposite pure second derivatives. Uniform convergence on each contained closed ball of positive radius."
+  },
+  "DDM.LocalLimit.translate_iff": {
+    "formula": "Δ(u∘T)(z)=0 ⇔ Δu(Tz)=0",
+    "argument": "Apply the shift lemma on each line and invert the translations.",
+    "assumptions": "Real functions on an open subset of the plane, continuous with opposite pure second derivatives. Uniform convergence on each contained closed ball of positive radius."
+  },
+  "DDM.LocalLimit.local_uniform": {
+    "formula": "Uₙ → u on each interior closed ball ⇒ u continuous, Δu=0",
+    "argument": "Center a square inside the open set. Pull the sequence back to a closed reference box, apply uniform_limit and undo the translation.",
+    "assumptions": "Real functions on an open subset of the plane, continuous with opposite pure second derivatives. Uniform convergence on each contained closed ball of positive radius."
+  },
+  "DDM.LocalLimit.rectangle": {
+    "formula": "Δu=0 on (l,r) × (0,H)",
+    "argument": "Restrict the given solutions to the open rectangle and apply the local theorem.",
+    "assumptions": "Real functions on an open subset of the plane, continuous with opposite pure second derivatives. Uniform convergence on each contained closed ball of positive radius."
+  },
+  "DDM.Samples.cover": {
+    "formula": "sup |w| ≤ M+Kh",
+    "argument": "Choose a covering point within h and add the Lipschitz error.",
+    "assumptions": "A finite covering of the interval, slope bound K ≥ 0, exact local solves and compatible traces in the rectangle model."
+  },
+  "DDM.Samples.accept": {
+    "formula": "M+Kr ≤ (1−q)τ ⇒ both errors ≤ τ",
+    "argument": "Apply the covering estimate to the difference of successive incoming traces and use the whole-edge stopping theorem.",
+    "assumptions": "A finite covering of the interval, slope bound K ≥ 0, exact local solves and compatible traces in the rectangle model."
+  },
+  "DDM.Samples.wave": {
+    "formula": "c S(m(x−b)) sin(my), S(t)=2 sinh(t)",
+    "argument": "Separate horizontal decay from the vertical sine.",
+    "assumptions": "Unit-amplitude input sin(my) with a positive integer m, domain [0,2] × [0,π], exact sequential solves, cuts 1±d with 0<d<1."
+  },
+  "DDM.Samples.ratio": {
+    "formula": "rₘ=S(m(1−d))/S(m(1+d))",
+    "argument": "Evaluate the mode at the opposite cut.",
+    "assumptions": "Unit-amplitude input sin(my) with a positive integer m, domain [0,2] × [0,π], exact sequential solves, cuts 1±d with 0<d<1."
+  },
+  "DDM.Samples.left": {
+    "formula": "rₘ²ⁿ S(mx) sin(my)/S(m(1+d))",
+    "argument": "Scale the mode to have the required incoming amplitude.",
+    "assumptions": "Unit-amplitude input sin(my) with a positive integer m, domain [0,2] × [0,π], exact sequential solves, cuts 1±d with 0<d<1."
+  },
+  "DDM.Samples.right": {
+    "formula": "rₘ²ⁿ⁺¹ S(m(2−x)) sin(my)/S(m(1+d))",
+    "argument": "Reflect at the right edge and transfer once more.",
+    "assumptions": "Unit-amplitude input sin(my) with a positive integer m, domain [0,2] × [0,π], exact sequential solves, cuts 1±d with 0<d<1."
+  },
+  "DDM.Samples.harmonic": {
+    "formula": "Δ wave = 0",
+    "argument": "Represent the field as the real part of an entire function made of two exponentials.",
+    "assumptions": "Unit-amplitude input sin(my) with a positive integer m, domain [0,2] × [0,π], exact sequential solves, cuts 1±d with 0<d<1."
+  },
+  "DDM.Samples.trace_left": {
+    "formula": "Uₙ(1+d,y)=rₘ²ⁿ sin(my)",
+    "argument": "Cancel the nonzero hyperbolic denominator.",
+    "assumptions": "Unit-amplitude input sin(my) with a positive integer m, domain [0,2] × [0,π], exact sequential solves, cuts 1±d with 0<d<1."
+  },
+  "DDM.Samples.orbit": {
+    "formula": "Run(U,V) with initial trace sin(my)",
+    "argument": "Verify the four exterior conditions, initial data and both transmissions at every step.",
+    "assumptions": "Unit-amplitude input sin(my) with a positive integer m, domain [0,2] × [0,π], exact sequential solves, cuts 1±d with 0<d<1."
+  },
+  "DDM.Samples.invisible": {
+    "formula": "Uₙ(1+d,jπ/m)=0",
+    "argument": "Cancel m and use the sine of a natural multiple of π.",
+    "assumptions": "Unit-amplitude input sin(my) with a positive integer m, domain [0,2] × [0,π], exact sequential solves, cuts 1±d with 0<d<1."
+  },
+  "DDM.Samples.midpoint": {
+    "formula": "Uₙ(1+d,π/(2m))=rₘ²ⁿ",
+    "argument": "The sine reaches one halfway across the first grid cell.",
+    "assumptions": "Unit-amplitude input sin(my) with a positive integer m, domain [0,2] × [0,π], exact sequential solves, cuts 1±d with 0<d<1."
+  },
+  "DDM.Samples.blind_grid": {
+    "formula": "∀ m>0,n,ε>0, ∃ d, all samples vanish and two errors exceed 1−ε",
+    "argument": "At fixed frequency the transfer tends to one as d tends to zero. Choose one positive d for both rounds. The exact global solution is zero.",
+    "assumptions": "Unit-amplitude input sin(my) with a positive integer m, domain [0,2] × [0,π], exact sequential solves, cuts 1±d with 0<d<1."
+  },
+  "DDM.Contrast.weight": {
+    "formula": "ω*=2/(2+a+b)",
+    "argument": "Use one weight for the endpoint coefficients 1+a and 1+b.",
+    "assumptions": "0<a≤b, ratio μ in [a,b], real weight on the newly returned trace."
+  },
+  "DDM.Contrast.rate": {
+    "formula": "r*=(b−a)/(2+a+b)",
+    "argument": "Take the difference of the shifted endpoints divided by their sum.",
+    "assumptions": "0<a≤b, ratio μ in [a,b], real weight on the newly returned trace."
+  },
+  "DDM.Contrast.Controls": {
+    "formula": "∀ μ∈[a,b], |1−ω(1+μ)| ≤ R",
+    "argument": "Use one absolute factor bound over the entire interval.",
+    "assumptions": "0<a≤b, ratio μ in [a,b], real weight on the newly returned trace."
+  },
+  "DDM.Contrast.balanced": {
+    "formula": "e(a)=r*, e(b)=−r*, 0≤r*<1",
+    "argument": "Clear the positive denominator. Positivity and ordering ensure the rate is below one.",
+    "assumptions": "0<a≤b, ratio μ in [a,b], real weight on the newly returned trace."
+  },
+  "DDM.Contrast.optimal": {
+    "formula": "Controls(a,b,ω*,r*)",
+    "argument": "The signed coefficient is monotone in the contrast, so the endpoints suffice.",
+    "assumptions": "0<a≤b, ratio μ in [a,b], real weight on the newly returned trace."
+  },
+  "DDM.Contrast.minimal": {
+    "formula": "Controls(a,b,ω,R) ⇒ r*≤R",
+    "argument": "Use the two endpoints to control the zero-perturbation modal maximum.",
+    "assumptions": "0<a≤b, ratio μ in [a,b], real weight on the newly returned trace."
+  },
+  "DDM.Contrast.unique": {
+    "formula": "Controls(a,b,ω,r*) ⇔ ω=ω*",
+    "argument": "The two endpoint inequalities force opposite bounds on the same weight.",
+    "assumptions": "0<a≤b, ratio μ in [a,b], real weight on the newly returned trace."
+  },
+  "DDM.Contrast.realize": {
+    "formula": "t=z+1 gives t⁺−z=1−ω(1+μ)",
+    "argument": "Construct the balanced solution pair and apply the exact trace recurrence one unit from equilibrium.",
+    "assumptions": "Two unit intervals with coefficients μ>0 and one. Continuous normalized sources, arbitrary fixed exterior values."
+  },
+  "DDM.Contrast.physical_iff": {
+    "formula": "Controls ⇔ |t⁺−z|≤R|t−z| for all t and μ",
+    "argument": "Factor the error. Reverse the implication with the unit displacement witness.",
+    "assumptions": "Two unit intervals with coefficients μ>0 and one. Continuous normalized sources, arbitrary fixed exterior values."
+  },
+  "DDM.Contrast.uniform_range": {
+    "formula": "∀ μ∈[a,b], both fields converge ⇔ 0<ω<2/(1+b)",
+    "argument": "The largest stiffness ratio is necessary. Monotonicity of the admissible upper endpoint proves sufficiency.",
+    "assumptions": "Two unit intervals with coefficients μ>0 and one. Continuous normalized sources, arbitrary fixed exterior values."
+  },
+  "DDM.SharpDN.Ends": {
+    "formula": "0<a≤b, aQ_N≤Q_A≤bQ_N with both endpoints attained",
+    "argument": "Use inequalities of quadratic forms and two nonzero witnesses.",
+    "assumptions": "A finite nonempty real interface with receiving block N positive definite, D positive semidefinite and A=N+D."
+  },
+  "DDM.SharpDN.scale": {
+    "formula": "Q_A(tx)=t²Q_A(x)",
+    "argument": "Pull the scalar through matrix action and both slots of the dot product.",
+    "assumptions": "A finite nonempty real interface with receiving block N positive definite, D positive semidefinite and A=N+D."
+  },
+  "DDM.SharpDN.positive": {
+    "formula": "x≠0 ⇒ Q_N(x)>0",
+    "argument": "Apply the positive definite matrix bound over the reals.",
+    "assumptions": "A finite nonempty real interface with receiving block N positive definite, D positive semidefinite and A=N+D."
+  },
+  "DDM.SharpDN.continuous_Q": {
+    "formula": "x ↦ Q_A(x) is continuous",
+    "argument": "Expand the finite sums and products.",
+    "assumptions": "A finite nonempty real interface with receiving block N positive definite, D positive semidefinite and A=N+D."
+  },
+  "DDM.SharpDN.extrema": {
+    "formula": "∃ 1≤a≤b bounding Q_(N+D)/Q_N sharply",
+    "argument": "Minimize and maximize the quotient on the unit sphere, then rescale all nonzero inputs.",
+    "assumptions": "A finite nonempty real interface with receiving block N positive definite, D positive semidefinite and A=N+D."
+  },
+  "DDM.SharpDN.upper_mode": {
+    "formula": "Av=bNv for some v≠0",
+    "argument": "The semidefinite matrix bN−A has zero quadratic form on a maximizer and therefore annihilates it.",
+    "assumptions": "A finite nonempty real interface with receiving block N positive definite, D positive semidefinite and A=N+D."
+  },
+  "DDM.SharpDN.FormBound": {
+    "formula": "|Q_N(x)−ωQ_A(x)|≤rQ_N(x) for every x",
+    "argument": "State the test without choosing a basis of eigenvectors.",
+    "assumptions": "Real symmetric positive definite N and A. Exact correction. A nonnegative target factor is used in the energy bound."
+  },
+  "DDM.SharpDN.polarize": {
+    "formula": "4tQ_N(y)≤2r(Q_N(y)+t²Q_N(x))",
+    "argument": "For Ny=Nx−ωAx combine opposite quadratic inequalities evaluated at y±tx.",
+    "assumptions": "Real symmetric positive definite N and A. Exact correction. A nonnegative target factor is used in the energy bound."
+  },
+  "DDM.SharpDN.step_bound": {
+    "formula": "Q_N(y)≤r²Q_N(x)",
+    "argument": "Use the test with t=r for a positive bound and t=1 for a zero bound.",
+    "assumptions": "Real symmetric positive definite N and A. Exact correction. A nonnegative target factor is used in the energy bound."
+  },
+  "DDM.SharpDN.endpoints": {
+    "formula": "FormBound ⇔ max(1−ωa,ωb−1)≤r",
+    "argument": "Evaluate at both endpoint witnesses for necessity. Bound the two sides of the absolute value for sufficiency.",
+    "assumptions": "Real symmetric positive definite N and A. Exact correction. A nonnegative target factor is used in the energy bound."
+  },
+  "DDM.SharpDN.update": {
+    "formula": "x⁺=x−ωN⁻¹((N+D)x−f−g)",
+    "argument": "Use the assembled reaction iteration with zero perturbation.",
+    "assumptions": "Finite nonempty trace, N positive definite and D positive semidefinite, symmetric real matrices, exact solves, new-value relaxation and arbitrary fixed loads."
+  },
+  "DDM.SharpDN.Uniform": {
+    "formula": "Q_N(x⁺−z)≤r²Q_N(x−z)",
+    "argument": "Quantify over all current traces for fixed data and a fixed reference z.",
+    "assumptions": "Finite nonempty trace, N positive definite and D positive semidefinite, symmetric real matrices, exact solves, new-value relaxation and arbitrary fixed loads."
+  },
+  "DDM.SharpDN.link": {
+    "formula": "N(x⁺−z)=N(x−z)−ω(N+D)(x−z)",
+    "argument": "Use balance of z in the existing correction identity and remove the zero perturbation.",
+    "assumptions": "Finite nonempty trace, N positive definite and D positive semidefinite, symmetric real matrices, exact solves, new-value relaxation and arbitrary fixed loads."
+  },
+  "DDM.SharpDN.uniform_iff": {
+    "formula": "Uniform ⇔ FormBound for r≥0",
+    "argument": "Apply the local energy Cauchy bound at x+z and reverse the argument by polarization.",
+    "assumptions": "Finite nonempty trace, N positive definite and D positive semidefinite, symmetric real matrices, exact solves, new-value relaxation and arbitrary fixed loads."
+  },
+  "DDM.SharpDN.optimal": {
+    "formula": "ω*=2/(a+b), r*=(b−a)/(a+b)",
+    "argument": "Combine the endpoint test with modal minimax. Negative weights have a bound at least one by the lower witness.",
+    "assumptions": "Finite nonempty trace, N positive definite and D positive semidefinite, symmetric real matrices, exact solves, new-value relaxation and arbitrary fixed loads."
+  },
+  "DDM.SharpDN.mode_run": {
+    "formula": "eₙ=(1−ωb)ⁿv",
+    "argument": "Induct on the update equation. Use injectivity of N to identify the error vector.",
+    "assumptions": "Finite nonempty trace, N positive definite and D positive semidefinite, symmetric real matrices, exact solves, new-value relaxation and arbitrary fixed loads."
+  },
+  "DDM.SharpDN.convergence_iff": {
+    "formula": "∀ x, Q_N(eₙ) → 0 ⇔ 0<ω<2/b",
+    "argument": "Use geometric decay inside the interval. Outside it the upper mode never drops below its initial positive energy.",
+    "assumptions": "Finite nonempty trace, N positive definite and D positive semidefinite, symmetric real matrices, exact solves, new-value relaxation and arbitrary fixed loads."
+  },
+  "DDM.SharpDN.energy_topology": {
+    "formula": "Q_N(xₙ−z) → 0 ⇔ xₙ → z",
+    "argument": "Compactness of the unit sphere supplies a positive lower bound. Use continuity in the other direction.",
+    "assumptions": "Finite nonempty trace, N positive definite and D positive semidefinite, symmetric real matrices, exact solves, new-value relaxation and arbitrary fixed loads."
+  },
+  "DDM.SharpDN.dirichlet_neumann": {
+    "formula": "∃! z, sharp interval (0,2/b), optimal factor (b−a)/(b+a)",
+    "argument": "Solve balance, construct the endpoint witnesses, transfer convergence from energy to displacements and attach the sharp weight.",
+    "assumptions": "Finite nonempty trace, N positive definite and D positive semidefinite, symmetric real matrices, exact solves, new-value relaxation and arbitrary fixed loads."
+  },
+  "DDM.XZ.Split": {
+    "formula": "u−w∈Vᵢ, d=‖Pᵢw‖²+e",
+    "argument": "Store the remainder w and recurse on its decomposition of cost e. This encodes the sum over all later components.",
+    "assumptions": "Finite ordered list of orthogonal corrections in a real inner product space. A split includes one component per visit."
+  },
+  "DDM.XZ.loss": {
+    "formula": "M=P+Q M_tail Q, Q=I−P",
+    "argument": "Set the empty loss operator to zero and recurse on the list.",
+    "assumptions": "Finite ordered list of orthogonal corrections in a real inner product space. A split includes one component per visit."
+  },
+  "DDM.XZ.nonneg": {
+    "formula": "d≥0",
+    "argument": "Every summand is a squared norm.",
+    "assumptions": "Finite ordered list of orthogonal corrections in a real inner product space. A split includes one component per visit."
+  },
+  "DDM.XZ.bridge": {
+    "formula": "gap=‖Px−Pu‖²",
+    "argument": "For u−w in the current space, Qu=Qw. Expand the squared difference and use orthogonality twice.",
+    "assumptions": "Finite ordered list of orthogonal corrections in a real inner product space. A split includes one component per visit."
+  },
+  "DDM.XZ.inequality": {
+    "formula": "2⟨x,u⟩≤D(x)+‖u‖²+d",
+    "argument": "Use the local difference and discard a nonnegative square. Induct on the projected residual and the remaining split.",
+    "assumptions": "Finite ordered list of orthogonal corrections in a real inner product space. A split includes one component per visit."
+  },
+  "DDM.XZ.loss_energy": {
+    "formula": "⟨Mx,x⟩=D(x)=‖x‖²−‖Tx‖²",
+    "argument": "Move the complementary projection across the pairing and telescope the first energy drop with the remaining loss.",
+    "assumptions": "Finite ordered list of orthogonal corrections in a real inner product space. A split includes one component per visit."
+  },
+  "DDM.XZ.attain": {
+    "formula": "Split(Mx,D(x)−‖Mx‖²)",
+    "argument": "Take the tail remainder M_tail Qx. The first component belongs to the current space and the local square vanishes.",
+    "assumptions": "Finite ordered list of orthogonal corrections in a real inner product space. A split includes one component per visit."
+  },
+  "DDM.XZ.scale": {
+    "formula": "D(ax)=a²D(x)",
+    "argument": "Use the linear sweep operator and homogeneity of the norm.",
+    "assumptions": "Finite ordered list of orthogonal corrections in a real inner product space. A split includes one component per visit."
+  },
+  "DDM.XZ.Admissible": {
+    "formula": "c≥0 and every u has a split with d≤c‖u‖²",
+    "argument": "The threshold uses actual splits, so no limiting choice is implicit.",
+    "assumptions": "Finite orthogonal corrections in a real Hilbert space. Positive coercivity constants and nonnegative candidate cost bounds."
+  },
+  "DDM.XZ.necessary": {
+    "formula": "‖x‖²≤(1+c)D(x)",
+    "argument": "Apply the primal inequality to (1+c)x and a bounded splitting of x, then divide by the positive multiplier.",
+    "assumptions": "Finite orthogonal corrections in a real Hilbert space. Positive coercivity constants and nonnegative candidate cost bounds."
+  },
+  "DDM.XZ.solve": {
+    "formula": "‖x‖²≤KD(x) ⇒ ∀ u, ∃ x, Mx=u",
+    "argument": "The form ⟨Mx,y⟩ is coercive with constant 1/K. Apply Lax–Milgram and test the difference.",
+    "assumptions": "Finite orthogonal corrections in a real Hilbert space. Positive coercivity constants and nonnegative candidate cost bounds."
+  },
+  "DDM.XZ.threshold": {
+    "formula": "c admissible ⇔ ∀ x, ‖x‖²≤(1+c)D(x)",
+    "argument": "Solve Mx=u and use the equality split. The nonnegative square of x−(1+c)Mx bounds the cost.",
+    "assumptions": "Finite orthogonal corrections in a real Hilbert space. Positive coercivity constants and nonnegative candidate cost bounds."
+  },
+  "DDM.XZ.coercive": {
+    "formula": "(∀ u, ∃ split) ⇒ ∃ K>0, ‖x‖²≤KD(x)",
+    "argument": "Use both signs of the primal inequality to bound inner-product functionals on D≤1. Apply Banach–Steinhaus and rescale, handling D=0 separately.",
+    "assumptions": "Finite orthogonal corrections in a real Hilbert space. Positive coercivity constants and nonnegative candidate cost bounds."
+  },
+  "DDM.XZ.total": {
+    "formula": "V₁+⋯+Vₘ",
+    "argument": "Recurse by algebraic subspace sums, without closing the result.",
+    "assumptions": "Finite orthogonal corrections in a real Hilbert space. Positive coercivity constants and nonnegative candidate cost bounds."
+  },
+  "DDM.XZ.feasible": {
+    "formula": "∃ d, Split(u,d) ⇔ u∈∑ Vᵢ",
+    "argument": "Read a split as the first component plus the remainder and reverse the construction.",
+    "assumptions": "Finite orthogonal corrections in a real Hilbert space. Positive coercivity constants and nonnegative candidate cost bounds."
+  },
+  "DDM.XZ.rescale": {
+    "formula": "Split(u,d) ⇒ Split(au,a²d)",
+    "argument": "Scale each remainder and use linearity of the projections.",
+    "assumptions": "Finite orthogonal corrections in a real Hilbert space. Positive coercivity constants and nonnegative candidate cost bounds."
+  },
+  "DDM.XZ.exists_bound": {
+    "formula": "∑ Vᵢ=V ⇒ ∃ admissible c",
+    "argument": "Every vector splits. Apply uniform control and the threshold equivalence.",
+    "assumptions": "Finite orthogonal corrections in a real Hilbert space. Positive coercivity constants and nonnegative candidate cost bounds."
+  },
+  "DDM.XZ.minimum": {
+    "formula": "min d = inf d for fixed u",
+    "argument": "Solve the loss equation. The equality split reaches the lower bound for every competing split.",
+    "assumptions": "Finite orthogonal corrections in a real Hilbert space. Positive coercivity constants and nonnegative candidate cost bounds."
+  },
+  "DDM.XZ.op_sq": {
+    "formula": "‖T‖²≤q ⇔ ∀ x, ‖Tx‖²≤q‖x‖²",
+    "argument": "Take square roots of the nonnegative bound and apply the operator norm characterization.",
+    "assumptions": "Finite ordered exact corrections in a real Hilbert space. The supremum over unit vectors requires a nontrivial space and the identity requires full algebraic span."
+  },
+  "DDM.XZ.norm_iff": {
+    "formula": "c admissible ⇔ ‖T‖²≤1−1/(1+c)",
+    "argument": "Rewrite the energy threshold using the ordered product and its squared operator norm.",
+    "assumptions": "Finite ordered exact corrections in a real Hilbert space. The supremum over unit vectors requires a nontrivial space and the identity requires full algebraic span."
+  },
+  "DDM.XZ.strict_iff": {
+    "formula": "‖T‖²<1 ⇔ ∑ Vᵢ=V",
+    "argument": "A strict bound supplies an explicit finite cost constant. Full spanning gives a uniform threshold by coercivity.",
+    "assumptions": "Finite ordered exact corrections in a real Hilbert space. The supremum over unit vectors requires a nontrivial space and the identity requires full algebraic span."
+  },
+  "DDM.XZ.costs": {
+    "formula": "{inf d(u) : ‖u‖=1}",
+    "argument": "Take an infimum over admissible split costs separately for each unit vector.",
+    "assumptions": "Finite ordered exact corrections in a real Hilbert space. The supremum over unit vectors requires a nontrivial space and the identity requires full algebraic span."
+  },
+  "DDM.XZ.sharp": {
+    "formula": "c₀=sup_{‖u‖=1} inf d(u)",
+    "argument": "Bound the costs by an existing threshold. Normalize a nonzero vector, select its minimizing split and rescale. Treat zero separately.",
+    "assumptions": "Finite ordered exact corrections in a real Hilbert space. The supremum over unit vectors requires a nontrivial space and the identity requires full algebraic span."
+  },
+  "DDM.XZ.identity": {
+    "formula": "‖T‖²=1−1/(1+c₀)",
+    "argument": "Use the least admissible constant in the norm criterion. For the opposite inequality use the threshold obtained by inverting the actual squared norm.",
+    "assumptions": "Finite ordered exact corrections in a real Hilbert space. The supremum over unit vectors requires a nontrivial space and the identity requires full algebraic span."
+  },
+  "DDM.XZ.total_orthogonal": {
+    "formula": "y∈(∑ Vᵢ)⊥ ⇔ y∈Vᵢ⊥ at every visit",
+    "argument": "Induct using the complement of a two-space sum.",
+    "assumptions": "A fixed finite list of subspaces with orthogonal projections in a real Hilbert space. The last conclusion assumes dense proper algebraic sum."
+  },
+  "DDM.XZ.strong_iff": {
+    "formula": "∀ x, Tⁿx→0 ⇔ closure(∑ Vᵢ)=V",
+    "argument": "Identify the recursively defined sum and the indexed span via their orthogonal complements, then apply the cyclic theorem.",
+    "assumptions": "A fixed finite list of subspaces with orthogonal projections in a real Hilbert space. The last conclusion assumes dense proper algebraic sum."
+  },
+  "DDM.XZ.dense_proper": {
+    "formula": "closure(∑ Vᵢ)=V and ∑ Vᵢ≠V ⇒ Tⁿx→0 and ‖T‖=1",
+    "argument": "Apply strong convergence. Strict contraction would imply full spanning. Nonexpansiveness gives the reverse inequality.",
+    "assumptions": "A fixed finite list of subspaces with orthogonal projections in a real Hilbert space. The last conclusion assumes dense proper algebraic sum."
   }
 }

@@ -1,10 +1,11 @@
-ℹ [3905/3963] Replayed DDM.Interface
+ℹ [3939/3963] Replayed DDM.Interface
 info: DDM/Interface.lean:69:2: Try this:
   [apply] abel_nf
-✔ [6002/6006] Built DDM.Layers (6.9s)
-✔ [6004/6006] Built DDM (6.3s)
-Build completed successfully (6006 jobs).
-Audited 759 declarations in DDM modules.
+✔ [5990/6024] Built DDM.SharpDN (6.6s)
+✔ [6006/6024] Built DDM.XZ (6.0s)
+✔ [6022/6024] Built DDM (6.3s)
+Build completed successfully (6024 jobs).
+Audited 908 declarations in DDM modules.
 'FEMNO.convergence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FEMNO.Interface.guarded_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FEMNO.Pair.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -75,3 +76,26 @@ Audited 759 declarations in DDM modules.
 'DDM.Layers.uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DDM.Layers.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DDM.Layers.half_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.ClosedSum.closed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.ClosedSum.orthogonal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.ClosedSum.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Cyclic.halperin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Cyclic.dense_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LocalLimit.local_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LocalLimit.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Samples.accept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Samples.blind_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Contrast.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Contrast.physical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Contrast.uniform_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.XZ.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.XZ.strict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.XZ.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.XZ.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.XZ.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SharpDN.extrema' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SharpDN.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SharpDN.convergence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SharpDN.dirichlet_neumann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.XZ.strong_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.XZ.dense_proper' depends on axioms: [propext, Classical.choice, Quot.sound]

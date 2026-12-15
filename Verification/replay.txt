@@ -16,11 +16,20 @@ exit 0
 lake env leanchecker -v DDM.Budget
 replaying DDM.Budget
 exit 0
+lake env leanchecker -v DDM.ClosedSum
+replaying DDM.ClosedSum
+exit 0
+lake env leanchecker -v DDM.Contrast
+replaying DDM.Contrast
+exit 0
 lake env leanchecker -v DDM.Conventions
 replaying DDM.Conventions
 exit 0
 lake env leanchecker -v DDM.Coupling
 replaying DDM.Coupling
+exit 0
+lake env leanchecker -v DDM.Cyclic
+replaying DDM.Cyclic
 exit 0
 lake env leanchecker -v DDM.Dirichlet
 replaying DDM.Dirichlet
@@ -45,6 +54,9 @@ replaying DDM.Interior
 exit 0
 lake env leanchecker -v DDM.Layers
 replaying DDM.Layers
+exit 0
+lake env leanchecker -v DDM.LocalLimit
+replaying DDM.LocalLimit
 exit 0
 lake env leanchecker -v DDM.Many
 replaying DDM.Many
@@ -85,6 +97,9 @@ exit 0
 lake env leanchecker -v DDM.Robust
 replaying DDM.Robust
 exit 0
+lake env leanchecker -v DDM.Samples
+replaying DDM.Samples
+exit 0
 lake env leanchecker -v DDM.Schur
 replaying DDM.Schur
 exit 0
@@ -93,6 +108,9 @@ replaying DDM.Schwarz
 exit 0
 lake env leanchecker -v DDM.Sensitivity
 replaying DDM.Sensitivity
+exit 0
+lake env leanchecker -v DDM.SharpDN
+replaying DDM.SharpDN
 exit 0
 lake env leanchecker -v DDM.Stable
 replaying DDM.Stable
@@ -114,4 +132,7 @@ replaying DDM.Vector
 exit 0
 lake env leanchecker -v DDM.VonNeumann
 replaying DDM.VonNeumann
+exit 0
+lake env leanchecker -v DDM.XZ
+replaying DDM.XZ
 exit 0

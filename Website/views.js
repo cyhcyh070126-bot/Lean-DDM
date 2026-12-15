@@ -61,7 +61,7 @@ function concept(){
   Guard:[660,222],Pair:[976,222],Bar:[347,259],Projection:[110,361],Stable:[110,511],
   Many:[110,662],Coupling:[660,388],Error:[347,673],Robust:[347,480],Modes:[660,673],
   Vector:[603,543],Sensitivity:[800,535],Acceleration:[1002,388],Multisecant:[1002,552]};
- const pos={Layers:[687,284],Interior:[1226,56],Edge:[1226,188],Boundary:[1226,320],Dirichlet:[1226,452],Rectangle:[1226,584],Stopping:[1226,716],Thin:[1226,848],Budget:[1226,980],Poisson:[119,170],Schwarz:[402,170],Parallel:[687,170],Robin:[992,170],Maximum:[119,56],
+ const pos={SharpDN:[345,1170],Contrast:[684,1170],ClosedSum:[342,841],Cyclic:[110,1160],XZ:[342,1280],Samples:[1226,1180],LocalLimit:[1465,452],Layers:[687,284],Interior:[1226,56],Edge:[1226,188],Boundary:[1226,320],Dirichlet:[1226,452],Rectangle:[1226,584],Stopping:[1226,716],Thin:[1226,848],Budget:[1226,980],Poisson:[119,170],Schwarz:[402,170],Parallel:[687,170],Robin:[992,170],Maximum:[119,56],
    Transmission:[402,284],Dual:[992,284],Conventions:[119,284],Strips:[402,56],Alternating:[687,56],
    ...Object.fromEntries(Object.entries(priorPos).map(([k,[x,y]])=>[k,[x,y+334]]))};
  let draw='<defs><marker id="ca" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#93a6ae" d="M0 0L7 3.5L0 7Z"/></marker></defs>';
@@ -75,7 +75,7 @@ function concept(){
   '<rect x="-89" y="-36" width="178" height="72" rx="8" stroke="'+palette[m]+'" stroke-width="1.6" fill="white"/>'+
   '<text y="-3" text-anchor="middle" font-size="16" fill="'+palette[m]+'" font-weight="600">'+names[m]+'</text>'+
   '<text y="20" text-anchor="middle" font-size="14" fill="#547080">'+m+'</text></g>';
- diagram(draw,1350,1082,'Arrows suggest a reading order. Use Proofs to see actual references.');
+ diagram(draw,1580,1350,'Arrows suggest a reading order. Use Proofs to see actual references.');
  const set=m=>modulePanel(m,concepts.filter(e=>e.target===m||e.source===m).map(e=>names[e.source]+' → '+names[e.target]+' · '+e.evidence).join('<br>'));
  set('Poisson');canvas.querySelectorAll('[data-m]').forEach(el=>el.onclick=()=>{if(!moved)set(el.dataset.m);});
 }
@@ -96,6 +96,8 @@ function classic(){
  function list(){
   const q=$('needle').value.trim().toLowerCase(),source=$('original').value;
   const out=groups.filter(g=>(!source||source===g.source)&&[g.title,g.id,g.locator,g.conditions,g.scope,refs[g.source].title,...g.items].join(' ').toLowerCase().includes(q));
+  const exact=g=>g.items.some(id=>[id,id.split('.').at(-1)].some(name=>name.toLowerCase()===q));
+  if(q)out.sort((a,b)=>Number(exact(b))-Number(exact(a)));
   canvas.innerHTML='<div class="papers">'+(join(out.map(g=>'<button data-result="'+esc(g.id)+'"><span>'+esc(g.id)+'</span><b>'+esc(g.title)+'<small>'+esc(refs[g.source].year||'Mathlib')+' · '+esc(g.locator)+'</small></b><span class="tag">'+esc(names[g.module])+'</span></button>'))||'<p>No matching results.</p>')+'</div>';
   caption.textContent='Showing '+out.length+' groups in mathematical order. IDs are local. Select a group for its source and scope.';
   canvas.scrollTop=0;

@@ -250,5 +250,71 @@
     "target": "Layers",
     "evidence": "Replace derivative continuity by weighted flux continuity.",
     "kind": "conceptual"
+  },
+  {
+    "source": "VonNeumann",
+    "target": "ClosedSum",
+    "evidence": "Compare density with the closed-sum condition.",
+    "kind": "conceptual"
+  },
+  {
+    "source": "ClosedSum",
+    "target": "Stable",
+    "evidence": "A full algebraic sum provides a bounded decomposition.",
+    "kind": "conceptual"
+  },
+  {
+    "source": "Many",
+    "target": "Cyclic",
+    "evidence": "Remove the quantitative assumption for pointwise convergence.",
+    "kind": "conceptual"
+  },
+  {
+    "source": "VonNeumann",
+    "target": "Cyclic",
+    "evidence": "Extend a two-space projection limit to fixed finite cycles.",
+    "kind": "conceptual"
+  },
+  {
+    "source": "Cyclic",
+    "target": "XZ",
+    "evidence": "Separate strong decay from a strict operator norm contraction.",
+    "kind": "conceptual"
+  },
+  {
+    "source": "Dirichlet",
+    "target": "LocalLimit",
+    "evidence": "Translate a smaller closed square around an interior point.",
+    "kind": "conceptual"
+  },
+  {
+    "source": "Stopping",
+    "target": "Samples",
+    "evidence": "Pay for variation between measured trace values.",
+    "kind": "conceptual"
+  },
+  {
+    "source": "Thin",
+    "target": "Samples",
+    "evidence": "Raise the frequency until all sampled values vanish.",
+    "kind": "conceptual"
+  },
+  {
+    "source": "Layers",
+    "target": "Contrast",
+    "evidence": "Robust relaxation over an interval of material ratios.",
+    "kind": "conceptual"
+  },
+  {
+    "source": "Contrast",
+    "target": "SharpDN",
+    "evidence": "Compare interval minimax with the actual matrix Rayleigh endpoints.",
+    "kind": "conceptual"
+  },
+  {
+    "source": "Interface",
+    "target": "SharpDN",
+    "evidence": "Pass from physical balance to extremal modes of the exact iteration.",
+    "kind": "conceptual"
   }
 ]

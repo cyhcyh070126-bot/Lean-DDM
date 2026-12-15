@@ -55,10 +55,10 @@
   {
     "id": "xz",
     "year": 2002,
-    "title": "Xu & Zikatanov · Alternating projections and subspace corrections",
+    "title": "J. Xu & L. Zikatanov · The method of alternating projections and the method of subspace corrections in Hilbert space",
     "url": "https://doi.org/10.1090/S0894-0347-02-00398-3",
-    "level": "Bibliographic entry",
-    "location": "Alternating projections. The full XZ identity remains open in this library."
+    "level": "Selected passages",
+    "location": "Introduction, (1.1), and statement context of Theorem 4.2. We use Zhang (2023), Corollary 4.21 for the exact-solve tail convention. General inexact solvers are outside this proof."
   },
   {
     "id": "opt",
@@ -244,7 +244,7 @@
     "year": 2018,
     "title": "G. Ciaramella & M. J. Gander · Analysis of the Parallel Schwarz Method for Growing Chains of Fixed-Sized Subdomains, Part III",
     "level": "Primary text",
-    "location": "p. 220, Theorem 2.6. Closed sums and bounded decompositions. The chain constants remain to be formalized.",
+    "location": "p. 220, Theorem 2.6(a)–(c) and (2.28). The three conditions are proved in the real Hilbert setting. Chain-specific constants remain separate.",
     "doi": "10.1553/etna_vol49s210"
   },
   {
@@ -450,5 +450,108 @@
     "level": "Abstract",
     "location": "arXiv 2111.11085, heterogeneous diffusion. The global–local method differs from the two adjoining intervals here.",
     "url": "https://arxiv.org/abs/2111.11085"
+  },
+  {
+    "id": "halp62",
+    "title": "Israel Halperin · The Product of Projection Operators",
+    "year": 1962,
+    "url": "https://acta.bibl.u-szeged.hu/13958/1/math_023_fasc_001_002_096-099.pdf",
+    "level": "Selected pages",
+    "location": "pp. 96–99. Theorem 1 and the stronger setting of Theorem 2. The real Hilbert projection case is formalized. The printed product applies the rightmost factor first.",
+    "pages": 4,
+    "sha256": "46393ecbf1e26417b476cc37187053f5195de9c1ae00c9aea3be7af71388cb59"
+  },
+  {
+    "id": "menon",
+    "title": "Govind Menon · Lectures on Partial Differential Equations",
+    "year": 2005,
+    "url": "https://www.dam.brown.edu/people/menon/publications/notes/pde.pdf#page=21",
+    "level": "Selected pages",
+    "location": "Theorem 1.25, PDF p. 21. Read with the preceding standing harmonicity hypothesis. Mean value argument for locally uniform limits.",
+    "pages": 67,
+    "sha256": "ed2cf8e1b93b342b7cf980a8caa35d243c05e87cef550810730874a472d587de"
+  },
+  {
+    "id": "abr",
+    "title": "S. Axler, P. Bourdon & W. Ramey · Harmonic Function Theory, second edition",
+    "year": 2020,
+    "url": "https://www.axler.net/HFT.pdf#page=24",
+    "level": "Selected pages",
+    "location": "Theorem 1.23, PDF p. 24. Date of the electronic revision. Our result covers harmonicity in the plane, excluding the additional conclusion about all derivatives.",
+    "pages": 260,
+    "sha256": "4e64124f7e36993ee784e575a024505f99d484ccf959d2d3864eae9232af8bf1"
+  },
+  {
+    "id": "mg23",
+    "title": "Chen-Song Zhang · Multilevel Iterative Methods, v0.9",
+    "year": 2023,
+    "url": "https://lsec.cc.ac.cn/~zhangcs/pub/course2023/mgnote.pdf#page=130",
+    "level": "Selected pages",
+    "location": "Remark 2.10, PDF p. 47, and §4.3.2, PDF pp. 128–130. Corollary 4.21 gives the exact-solve XZ costs (4.21)–(4.22).",
+    "pages": 274,
+    "sha256": "6f10d92478859b9233f05d7028771ba83e8bdc6db0995c2fb4e0f0be66504879"
+  },
+  {
+    "id": "bgm",
+    "title": "C. Badea, S. Grivaux & V. Müller · The rate of convergence in the method of alternating projections",
+    "year": 2010,
+    "url": "https://arxiv.org/abs/1006.2047",
+    "level": "Selected pages",
+    "location": "Preprint pp. 2–3 and Theorem 4.1, pp. 14–15. Compare the closed-sum dichotomy. Arbitrarily slow rates are outside our dense proper case.",
+    "pages": 23,
+    "sha256": "64e6aa72ee9360bfad090dd7063b20db5505bcceea4c1e5080eea9f2468acda7"
+  },
+  {
+    "id": "ritt",
+    "title": "C. Badea & D. Seifert · Ritt operators and convergence in the method of alternating projections",
+    "year": 2016,
+    "url": "https://arxiv.org/abs/1510.04560",
+    "level": "Selected pages",
+    "location": "Version 2, pp. 2 and 10–11. Theorem 3.3 uses an inclination parameter. We do not assign this rate to our proof.",
+    "pages": 17,
+    "sha256": "61ed9d5169c86d7f5f6434457ab806324a1b7fef47a948f19d3c56d0bbb85a21"
+  },
+  {
+    "id": "ginat",
+    "title": "Omer Ginat · The Method of Alternating Projections",
+    "year": 2018,
+    "url": "https://arxiv.org/abs/1809.05858",
+    "level": "Selected pages",
+    "location": "PDF pp. 24–27. Theorems 4.2 and 4.4 distinguish cyclic and quasiperiodic projection sequences. Our list is fixed.",
+    "pages": 66,
+    "sha256": "004f8b45b5a9cbf2bd28a419d43ba4ff67448c60513f476ecb1fd887b9bace0f"
+  },
+  {
+    "id": "quarteroni",
+    "title": "Alfio Quarteroni · Numerical Models for Differential Problems, Chapter 18",
+    "year": 2014,
+    "url": "https://doi.org/10.1007/978-88-470-5522-3_18",
+    "level": "Selected pages",
+    "location": "p. 546, local Schur preconditioning of (18.53), Remark 18.2. Our proof develops the sharp range and optimal weight in the receiving energy.",
+    "doi": "10.1007/978-88-470-5522-3_18"
+  },
+  {
+    "id": "mathshift",
+    "title": "Mathlib · Translation of derivatives",
+    "year": null,
+    "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Calculus/Deriv/Shift.lean",
+    "level": "Source code",
+    "location": "HasDerivAt.comp_const_add, applied twice along each coordinate."
+  },
+  {
+    "id": "ubp",
+    "title": "Mathlib · Uniform boundedness",
+    "year": null,
+    "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Normed/Operator/BanachSteinhaus.lean",
+    "level": "Source code",
+    "location": "banach_steinhaus. Applied to the family of functionals indexed by vectors with energy loss at most one."
+  },
+  {
+    "id": "openmap",
+    "title": "Mathlib · Open mapping theorem",
+    "year": null,
+    "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Normed/Operator/Banach.lean",
+    "level": "Source code",
+    "location": "ContinuousLinearMap.exists_preimage_norm_le. Used on the addition map onto a closed sum."
   }
 ]

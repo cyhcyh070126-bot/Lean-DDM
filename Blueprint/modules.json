@@ -989,5 +989,202 @@
       "uniform_iff": "Uniform convergence on both intervals",
       "half_fails": "Failure of half relaxation"
     }
+  },
+  "ClosedSum": {
+    "title": "Closed sums and bounded decompositions",
+    "desc": "A closed algebraic sum permits a uniformly bounded lift. Removing the common component makes that lift unique. The same argument transfers to the orthogonal complements.",
+    "formula": "A+B closed ⇔ bounded splitting ⇔ A⊥+B⊥ closed",
+    "refs": [
+      "chain",
+      "mathproj",
+      "openmap"
+    ],
+    "focus": "closed_iff",
+    "names": {
+      "BoundedSplit": "Uniformly bounded decompositions",
+      "lift": "Bounded lifts from a closed sum",
+      "reduced": "Completeness of the reduced range",
+      "closed_iff": "Closedness criterion",
+      "dual_closed": "Closedness for orthogonal complements",
+      "orthogonal_iff": "Dual closed-sum equivalence",
+      "stable_of_top": "Stable decomposition from full span",
+      "convergence": "Convergence from algebraic spanning"
+    }
+  },
+  "Cyclic": {
+    "title": "Finite cyclic products",
+    "desc": "Every fixed cycle of finitely many orthogonal projections converges strongly to the projection onto the common subspace. A finite list can contain repetitions.",
+    "formula": "Tⁿx → P∩ x",
+    "refs": [
+      "halp62",
+      "bab",
+      "prodhist",
+      "mathproj",
+      "ginat"
+    ],
+    "focus": "halperin",
+    "names": {
+      "product": "Linear sweep operator",
+      "product_apply": "Connection to sequential Schwarz",
+      "nonexpansive": "Norm bound for a full cycle",
+      "displacement": "Motion controlled by the energy drop",
+      "regular": "Successive iterates approach one another",
+      "gaps": "Range of the displacement",
+      "complement": "All common fixed points",
+      "fixed": "Fixed vectors of a cycle",
+      "iterate_sub": "Linearity of powers",
+      "vanish": "Decay on the closed displacement range",
+      "schwarz": "Strong limit of sequential corrections",
+      "dense_iff": "When every error vanishes",
+      "project": "Cyclic projections in application order",
+      "as_corrections": "Projection as complementary correction",
+      "halperin": "Halperin’s projection theorem"
+    }
+  },
+  "LocalLimit": {
+    "title": "Harmonic limits on open sets",
+    "desc": "Closed balls in the plane with the product norm are squares. Translating one square at a time localizes the closed rectangle theorem.",
+    "formula": "Uₙ → u locally uniformly ⇒ Δu=0",
+    "refs": [
+      "abr",
+      "menon",
+      "mathshift",
+      "local"
+    ],
+    "focus": "local_uniform",
+    "names": {
+      "Laplace": "Pointwise Laplace equation",
+      "shift": "Translation of a second derivative",
+      "translate": "Translation of the plane",
+      "translate_iff": "Translation invariance of the equation",
+      "local_uniform": "Locally uniform harmonic limits",
+      "rectangle": "Interior limit on a rectangle"
+    }
+  },
+  "Samples": {
+    "title": "From sampled updates to field error",
+    "desc": "A finite mesh certifies the whole edge with a known modulus of continuity. A sine trace can vanish at every grid point in every sweep.",
+    "formula": "M+Kh ≤ (1−q)τ",
+    "refs": [
+      "post",
+      "sine",
+      "g7"
+    ],
+    "focus": "blind_grid",
+    "names": {
+      "cover": "Control between sample points",
+      "accept": "Certified stopping from samples",
+      "wave": "Harmonic wave of frequency m",
+      "ratio": "One transfer at frequency m",
+      "left": "Left field in round n",
+      "right": "Right field in round n",
+      "harmonic": "Harmonicity of each mode",
+      "trace_left": "Amplitude at the incoming cut",
+      "orbit": "The fields solve the alternating problem",
+      "invisible": "Exact zeros at grid points",
+      "midpoint": "Value between two zero samples",
+      "blind_grid": "Undetectable updates and large field errors"
+    }
+  },
+  "Contrast": {
+    "title": "Best weight under uncertain contrast",
+    "desc": "Take one relaxation weight for a whole interval of stiffness ratios. Each endpoint error occurs in an actual transmission problem with continuous sources.",
+    "formula": "ω*=2/(2+a+b), r*=(b−a)/(2+a+b)",
+    "refs": [
+      "mg23",
+      "g7",
+      "layers"
+    ],
+    "focus": "unique",
+    "names": {
+      "weight": "Robust weight",
+      "rate": "Best worst-case rate",
+      "Controls": "Uniform scalar error criterion",
+      "balanced": "Opposite endpoint values",
+      "optimal": "The candidate meets its bound",
+      "minimal": "No smaller bound works",
+      "unique": "Uniqueness of the weight",
+      "realize": "Physical realization of a ratio",
+      "physical_iff": "Equivalence with actual one-step errors",
+      "uniform_range": "Common range for both fields"
+    }
+  },
+  "SharpDN": {
+    "title": "Sharp Dirichlet–Neumann convergence",
+    "desc": "The extreme ratios of total to receiving energy determine the sharp relaxation range. Compactness produces the endpoints and a semidefinite null vector realizes the upper one.",
+    "formula": "ω*=2/(a+b), r*=(b−a)/(a+b)",
+    "refs": [
+      "quarteroni",
+      "mg23",
+      "sub",
+      "tw"
+    ],
+    "focus": "dirichlet_neumann",
+    "names": {
+      "Ends": "Rayleigh endpoints",
+      "scale": "Scaling a quadratic form",
+      "positive": "Positive local energy",
+      "continuous_Q": "Energy continuity",
+      "extrema": "Attained extreme stiffness ratios",
+      "upper_mode": "Extremal generalized eigenvector",
+      "FormBound": "Quadratic form test",
+      "polarize": "Mixed energy estimate",
+      "step_bound": "One-step norm estimate",
+      "endpoints": "Sharp endpoint test for nonnegative weights",
+      "update": "Exact interface map",
+      "Uniform": "A common factor for every initial trace",
+      "link": "Homogeneous error equation",
+      "uniform_iff": "Equivalence of quadratic and step tests",
+      "optimal": "A minimax matrix relaxation",
+      "mode_run": "Iteration of a true endpoint mode",
+      "convergence_iff": "Sharp convergence interval in energy",
+      "energy_topology": "Equivalence of energy and displacement convergence",
+      "dirichlet_neumann": "From the two blocks to convergence"
+    }
+  },
+  "XZ": {
+    "title": "Exact Xu–Zikatanov identity",
+    "desc": "The best full-sweep contraction factor is determined by the least attainable tail cost. Density suffices for strong convergence. Global strict contraction needs exact algebraic spanning.",
+    "formula": "‖T‖²=1−1/(1+c₀)",
+    "refs": [
+      "mg23",
+      "xz",
+      "xu",
+      "mathlax",
+      "ubp",
+      "halp62",
+      "bgm",
+      "ritt"
+    ],
+    "focus": "identity",
+    "names": {
+      "Split": "Tail cost of a decomposition",
+      "loss": "The loss operator",
+      "nonneg": "Sign of the cost",
+      "bridge": "Exact local difference of costs",
+      "inequality": "A bound valid for any split",
+      "loss_energy": "Energy represented by a linear operator",
+      "attain": "A split attaining equality at Mx",
+      "scale": "Quadratic homogeneity of the loss",
+      "Admissible": "Uniform cost threshold",
+      "necessary": "A split bound controls the energy drop",
+      "solve": "Surjectivity of the loss operator",
+      "threshold": "Two-way energy inequality",
+      "coercive": "Pointwise splittings imply uniform control",
+      "total": "Algebraic sum in visit order",
+      "feasible": "Exactly the vectors that split",
+      "rescale": "Scaling a decomposition",
+      "exists_bound": "Uniform cost from full span",
+      "minimum": "Attainment for each right-hand side",
+      "op_sq": "From vectors to the squared operator norm",
+      "norm_iff": "Norm bound at every cost threshold",
+      "strict_iff": "Strict contraction needs full algebraic span",
+      "costs": "Set of minimal unit-vector costs",
+      "sharp": "Least global threshold",
+      "identity": "Xu–Zikatanov identity for exact solves",
+      "total_orthogonal": "Orthogonal complement of the algebraic sum",
+      "strong_iff": "Strong decay needs only density",
+      "dense_proper": "Pointwise decay with operator norm one"
+    }
   }
 }

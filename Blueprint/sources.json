@@ -1889,5 +1889,689 @@
     "relation": "independent_derivation",
     "scope": "Weight the new value by ω. Recovering the trace and reconstructing the fields are distinct operations.",
     "group": "L2"
+  },
+  "DDM.ClosedSum.BoundedSplit": {
+    "source": "chain",
+    "locator": "Theorem 2.6(a)–(c), p. 220, including (2.28).",
+    "relation": "independent_derivation",
+    "scope": "Both equivalences are proved. The proof uses a reduced addition map and a dual inner-product estimate.",
+    "group": "CS1"
+  },
+  "DDM.ClosedSum.lift": {
+    "source": "chain",
+    "locator": "Theorem 2.6(a)–(c), p. 220, including (2.28).",
+    "relation": "independent_derivation",
+    "scope": "Both equivalences are proved. The proof uses a reduced addition map and a dual inner-product estimate.",
+    "group": "CS1"
+  },
+  "DDM.ClosedSum.reduced": {
+    "source": "chain",
+    "locator": "Theorem 2.6(a)–(c), p. 220, including (2.28).",
+    "relation": "independent_derivation",
+    "scope": "Both equivalences are proved. The proof uses a reduced addition map and a dual inner-product estimate.",
+    "group": "CS1"
+  },
+  "DDM.ClosedSum.closed_iff": {
+    "source": "chain",
+    "locator": "Theorem 2.6(a)–(c), p. 220, including (2.28).",
+    "relation": "independent_derivation",
+    "scope": "Both equivalences are proved. The proof uses a reduced addition map and a dual inner-product estimate.",
+    "group": "CS1",
+    "exact_source_theorem": "Theorem 2.6 (a) ↔ (b)"
+  },
+  "DDM.ClosedSum.dual_closed": {
+    "source": "chain",
+    "locator": "Theorem 2.6(a)–(c), p. 220, including (2.28).",
+    "relation": "independent_derivation",
+    "scope": "Both equivalences are proved. The proof uses a reduced addition map and a dual inner-product estimate.",
+    "group": "CS1"
+  },
+  "DDM.ClosedSum.orthogonal_iff": {
+    "source": "chain",
+    "locator": "Theorem 2.6(a)–(c), p. 220, including (2.28).",
+    "relation": "independent_derivation",
+    "scope": "Both equivalences are proved. The proof uses a reduced addition map and a dual inner-product estimate.",
+    "group": "CS1",
+    "exact_source_theorem": "Theorem 2.6 (a) ↔ (c)"
+  },
+  "DDM.ClosedSum.stable_of_top": {
+    "source": "chain",
+    "locator": "Theorem 2.6 and (2.28), p. 220, combined with the earlier two-space bounds.",
+    "relation": "independent_derivation",
+    "scope": "A sufficient constant for the existing energy bounds. No optimality claim.",
+    "group": "CS2"
+  },
+  "DDM.ClosedSum.convergence": {
+    "source": "chain",
+    "locator": "Theorem 2.6 and (2.28), p. 220, combined with the earlier two-space bounds.",
+    "relation": "independent_derivation",
+    "scope": "A sufficient constant for the existing energy bounds. No optimality claim.",
+    "group": "CS2"
+  },
+  "DDM.Cyclic.product": {
+    "source": "halp62",
+    "locator": "Theorem 1 on p. 96 and product estimates on pp. 97–98.",
+    "relation": "independent_derivation",
+    "scope": "This proof uses the sum of squared step lengths and works in the application order of the list.",
+    "group": "CY1"
+  },
+  "DDM.Cyclic.product_apply": {
+    "source": "halp62",
+    "locator": "Theorem 1 on p. 96 and product estimates on pp. 97–98.",
+    "relation": "independent_derivation",
+    "scope": "This proof uses the sum of squared step lengths and works in the application order of the list.",
+    "group": "CY1"
+  },
+  "DDM.Cyclic.nonexpansive": {
+    "source": "halp62",
+    "locator": "Theorem 1 on p. 96 and product estimates on pp. 97–98.",
+    "relation": "independent_derivation",
+    "scope": "This proof uses the sum of squared step lengths and works in the application order of the list.",
+    "group": "CY1"
+  },
+  "DDM.Cyclic.displacement": {
+    "source": "halp62",
+    "locator": "Theorem 1 on p. 96 and product estimates on pp. 97–98.",
+    "relation": "independent_derivation",
+    "scope": "This proof uses the sum of squared step lengths and works in the application order of the list.",
+    "group": "CY1"
+  },
+  "DDM.Cyclic.regular": {
+    "source": "halp62",
+    "locator": "Theorem 1 on p. 96 and product estimates on pp. 97–98.",
+    "relation": "independent_derivation",
+    "scope": "This proof uses the sum of squared step lengths and works in the application order of the list.",
+    "group": "CY1"
+  },
+  "DDM.Cyclic.gaps": {
+    "source": "halp62",
+    "locator": "Theorem 1, pp. 96–99. The original product lists factors in multiplication order.",
+    "relation": "independent_derivation",
+    "scope": "The projection theorem is the real Hilbert version. The correction-space criterion is a consequence. No rate or varying order is asserted.",
+    "group": "CY2"
+  },
+  "DDM.Cyclic.complement": {
+    "source": "halp62",
+    "locator": "Theorem 1, pp. 96–99. The original product lists factors in multiplication order.",
+    "relation": "independent_derivation",
+    "scope": "The projection theorem is the real Hilbert version. The correction-space criterion is a consequence. No rate or varying order is asserted.",
+    "group": "CY2"
+  },
+  "DDM.Cyclic.fixed": {
+    "source": "halp62",
+    "locator": "Theorem 1, pp. 96–99. The original product lists factors in multiplication order.",
+    "relation": "independent_derivation",
+    "scope": "The projection theorem is the real Hilbert version. The correction-space criterion is a consequence. No rate or varying order is asserted.",
+    "group": "CY2"
+  },
+  "DDM.Cyclic.iterate_sub": {
+    "source": "halp62",
+    "locator": "Theorem 1, pp. 96–99. The original product lists factors in multiplication order.",
+    "relation": "independent_derivation",
+    "scope": "The projection theorem is the real Hilbert version. The correction-space criterion is a consequence. No rate or varying order is asserted.",
+    "group": "CY2"
+  },
+  "DDM.Cyclic.vanish": {
+    "source": "halp62",
+    "locator": "Theorem 1, pp. 96–99. The original product lists factors in multiplication order.",
+    "relation": "independent_derivation",
+    "scope": "The projection theorem is the real Hilbert version. The correction-space criterion is a consequence. No rate or varying order is asserted.",
+    "group": "CY2"
+  },
+  "DDM.Cyclic.schwarz": {
+    "source": "halp62",
+    "locator": "Theorem 1, pp. 96–99. The original product lists factors in multiplication order.",
+    "relation": "independent_derivation",
+    "scope": "The projection theorem is the real Hilbert version. The correction-space criterion is a consequence. No rate or varying order is asserted.",
+    "group": "CY2"
+  },
+  "DDM.Cyclic.dense_iff": {
+    "source": "halp62",
+    "locator": "Theorem 1, pp. 96–99. The original product lists factors in multiplication order.",
+    "relation": "independent_derivation",
+    "scope": "The projection theorem is the real Hilbert version. The correction-space criterion is a consequence. No rate or varying order is asserted.",
+    "group": "CY2"
+  },
+  "DDM.Cyclic.project": {
+    "source": "halp62",
+    "locator": "Theorem 1, pp. 96–99. The original product lists factors in multiplication order.",
+    "relation": "independent_derivation",
+    "scope": "The projection theorem is the real Hilbert version. The correction-space criterion is a consequence. No rate or varying order is asserted.",
+    "group": "CY2"
+  },
+  "DDM.Cyclic.as_corrections": {
+    "source": "halp62",
+    "locator": "Theorem 1, pp. 96–99. The original product lists factors in multiplication order.",
+    "relation": "independent_derivation",
+    "scope": "The projection theorem is the real Hilbert version. The correction-space criterion is a consequence. No rate or varying order is asserted.",
+    "group": "CY2"
+  },
+  "DDM.Cyclic.halperin": {
+    "source": "halp62",
+    "locator": "Theorem 1, pp. 96–99. The original product lists factors in multiplication order.",
+    "relation": "independent_derivation",
+    "scope": "The projection theorem is the real Hilbert version. The correction-space criterion is a consequence. No rate or varying order is asserted.",
+    "group": "CY2",
+    "exact_source_theorem": "Theorem 1"
+  },
+  "DDM.LocalLimit.Laplace": {
+    "source": "abr",
+    "locator": "Theorem 1.23, first conclusion, PDF p. 24. Compare Menon, Theorem 1.25.",
+    "relation": "independent_derivation",
+    "scope": "The formalization uses the max metric. It treats harmonicity of the limit. Convergence of all higher derivatives and arbitrary dimension are outside this result.",
+    "group": "LL1"
+  },
+  "DDM.LocalLimit.shift": {
+    "source": "abr",
+    "locator": "Theorem 1.23, first conclusion, PDF p. 24. Compare Menon, Theorem 1.25.",
+    "relation": "independent_derivation",
+    "scope": "The formalization uses the max metric. It treats harmonicity of the limit. Convergence of all higher derivatives and arbitrary dimension are outside this result.",
+    "group": "LL1"
+  },
+  "DDM.LocalLimit.translate": {
+    "source": "abr",
+    "locator": "Theorem 1.23, first conclusion, PDF p. 24. Compare Menon, Theorem 1.25.",
+    "relation": "independent_derivation",
+    "scope": "The formalization uses the max metric. It treats harmonicity of the limit. Convergence of all higher derivatives and arbitrary dimension are outside this result.",
+    "group": "LL1"
+  },
+  "DDM.LocalLimit.translate_iff": {
+    "source": "abr",
+    "locator": "Theorem 1.23, first conclusion, PDF p. 24. Compare Menon, Theorem 1.25.",
+    "relation": "independent_derivation",
+    "scope": "The formalization uses the max metric. It treats harmonicity of the limit. Convergence of all higher derivatives and arbitrary dimension are outside this result.",
+    "group": "LL1"
+  },
+  "DDM.LocalLimit.local_uniform": {
+    "source": "abr",
+    "locator": "Theorem 1.23, first conclusion, PDF p. 24. Compare Menon, Theorem 1.25.",
+    "relation": "independent_derivation",
+    "scope": "The formalization uses the max metric. It treats harmonicity of the limit. Convergence of all higher derivatives and arbitrary dimension are outside this result.",
+    "group": "LL1",
+    "exact_source_theorem": "Theorem 1.23, harmonicity conclusion in dimension two"
+  },
+  "DDM.LocalLimit.rectangle": {
+    "source": "abr",
+    "locator": "Theorem 1.23, first conclusion, PDF p. 24. Compare Menon, Theorem 1.25.",
+    "relation": "independent_derivation",
+    "scope": "The formalization uses the max metric. It treats harmonicity of the limit. Convergence of all higher derivatives and arbitrary dimension are outside this result.",
+    "group": "LL1"
+  },
+  "DDM.Samples.cover": {
+    "source": "post",
+    "locator": "Context only. Apply our rectangular whole-edge estimate to a Lipschitz change.",
+    "relation": "independent_derivation",
+    "scope": "K must be justified independently. The sample values alone do not supply it.",
+    "group": "SM1"
+  },
+  "DDM.Samples.accept": {
+    "source": "post",
+    "locator": "Context only. Apply our rectangular whole-edge estimate to a Lipschitz change.",
+    "relation": "independent_derivation",
+    "scope": "K must be justified independently. The sample values alone do not supply it.",
+    "group": "SM1"
+  },
+  "DDM.Samples.wave": {
+    "source": "sine",
+    "locator": "Context from §4 on rectangular Fourier modes. The grid counterexample is derived here.",
+    "relation": "independent_derivation",
+    "scope": "Grid spacing is π/m. The data depend on the grid. For each fixed iteration count and tolerance the overlap may be chosen sufficiently small.",
+    "group": "SM2"
+  },
+  "DDM.Samples.ratio": {
+    "source": "sine",
+    "locator": "Context from §4 on rectangular Fourier modes. The grid counterexample is derived here.",
+    "relation": "independent_derivation",
+    "scope": "Grid spacing is π/m. The data depend on the grid. For each fixed iteration count and tolerance the overlap may be chosen sufficiently small.",
+    "group": "SM2"
+  },
+  "DDM.Samples.left": {
+    "source": "sine",
+    "locator": "Context from §4 on rectangular Fourier modes. The grid counterexample is derived here.",
+    "relation": "independent_derivation",
+    "scope": "Grid spacing is π/m. The data depend on the grid. For each fixed iteration count and tolerance the overlap may be chosen sufficiently small.",
+    "group": "SM2"
+  },
+  "DDM.Samples.right": {
+    "source": "sine",
+    "locator": "Context from §4 on rectangular Fourier modes. The grid counterexample is derived here.",
+    "relation": "independent_derivation",
+    "scope": "Grid spacing is π/m. The data depend on the grid. For each fixed iteration count and tolerance the overlap may be chosen sufficiently small.",
+    "group": "SM2"
+  },
+  "DDM.Samples.harmonic": {
+    "source": "sine",
+    "locator": "Context from §4 on rectangular Fourier modes. The grid counterexample is derived here.",
+    "relation": "independent_derivation",
+    "scope": "Grid spacing is π/m. The data depend on the grid. For each fixed iteration count and tolerance the overlap may be chosen sufficiently small.",
+    "group": "SM2"
+  },
+  "DDM.Samples.trace_left": {
+    "source": "sine",
+    "locator": "Context from §4 on rectangular Fourier modes. The grid counterexample is derived here.",
+    "relation": "independent_derivation",
+    "scope": "Grid spacing is π/m. The data depend on the grid. For each fixed iteration count and tolerance the overlap may be chosen sufficiently small.",
+    "group": "SM2"
+  },
+  "DDM.Samples.orbit": {
+    "source": "sine",
+    "locator": "Context from §4 on rectangular Fourier modes. The grid counterexample is derived here.",
+    "relation": "independent_derivation",
+    "scope": "Grid spacing is π/m. The data depend on the grid. For each fixed iteration count and tolerance the overlap may be chosen sufficiently small.",
+    "group": "SM2"
+  },
+  "DDM.Samples.invisible": {
+    "source": "sine",
+    "locator": "Context from §4 on rectangular Fourier modes. The grid counterexample is derived here.",
+    "relation": "independent_derivation",
+    "scope": "Grid spacing is π/m. The data depend on the grid. For each fixed iteration count and tolerance the overlap may be chosen sufficiently small.",
+    "group": "SM2"
+  },
+  "DDM.Samples.midpoint": {
+    "source": "sine",
+    "locator": "Context from §4 on rectangular Fourier modes. The grid counterexample is derived here.",
+    "relation": "independent_derivation",
+    "scope": "Grid spacing is π/m. The data depend on the grid. For each fixed iteration count and tolerance the overlap may be chosen sufficiently small.",
+    "group": "SM2"
+  },
+  "DDM.Samples.blind_grid": {
+    "source": "sine",
+    "locator": "Context from §4 on rectangular Fourier modes. The grid counterexample is derived here.",
+    "relation": "independent_derivation",
+    "scope": "Grid spacing is π/m. The data depend on the grid. For each fixed iteration count and tolerance the overlap may be chosen sufficiently small.",
+    "group": "SM2"
+  },
+  "DDM.Contrast.weight": {
+    "source": "mg23",
+    "locator": "Remark 2.10, PDF p. 47, with endpoints 1+a and 1+b.",
+    "relation": "independent_derivation",
+    "scope": "Proof of minimax optimality over every real weight. The lower bound uses the existing modal result.",
+    "group": "MU1"
+  },
+  "DDM.Contrast.rate": {
+    "source": "mg23",
+    "locator": "Remark 2.10, PDF p. 47, with endpoints 1+a and 1+b.",
+    "relation": "independent_derivation",
+    "scope": "Proof of minimax optimality over every real weight. The lower bound uses the existing modal result.",
+    "group": "MU1"
+  },
+  "DDM.Contrast.Controls": {
+    "source": "mg23",
+    "locator": "Remark 2.10, PDF p. 47, with endpoints 1+a and 1+b.",
+    "relation": "independent_derivation",
+    "scope": "Proof of minimax optimality over every real weight. The lower bound uses the existing modal result.",
+    "group": "MU1"
+  },
+  "DDM.Contrast.balanced": {
+    "source": "mg23",
+    "locator": "Remark 2.10, PDF p. 47, with endpoints 1+a and 1+b.",
+    "relation": "independent_derivation",
+    "scope": "Proof of minimax optimality over every real weight. The lower bound uses the existing modal result.",
+    "group": "MU1"
+  },
+  "DDM.Contrast.optimal": {
+    "source": "mg23",
+    "locator": "Remark 2.10, PDF p. 47, with endpoints 1+a and 1+b.",
+    "relation": "independent_derivation",
+    "scope": "Proof of minimax optimality over every real weight. The lower bound uses the existing modal result.",
+    "group": "MU1"
+  },
+  "DDM.Contrast.minimal": {
+    "source": "mg23",
+    "locator": "Remark 2.10, PDF p. 47, with endpoints 1+a and 1+b.",
+    "relation": "independent_derivation",
+    "scope": "Proof of minimax optimality over every real weight. The lower bound uses the existing modal result.",
+    "group": "MU1"
+  },
+  "DDM.Contrast.unique": {
+    "source": "mg23",
+    "locator": "Remark 2.10, PDF p. 47, with endpoints 1+a and 1+b.",
+    "relation": "independent_derivation",
+    "scope": "Proof of minimax optimality over every real weight. The lower bound uses the existing modal result.",
+    "group": "MU1"
+  },
+  "DDM.Contrast.realize": {
+    "source": "g7",
+    "locator": "Section 2.2, (7), combined with the two-material derivation in Layers.",
+    "relation": "independent_derivation",
+    "scope": "The limit is uniform in position for each fixed material pair. The quantifiers here do not assert joint convergence over unbounded initial values.",
+    "group": "MU2"
+  },
+  "DDM.Contrast.physical_iff": {
+    "source": "g7",
+    "locator": "Section 2.2, (7), combined with the two-material derivation in Layers.",
+    "relation": "independent_derivation",
+    "scope": "The limit is uniform in position for each fixed material pair. The quantifiers here do not assert joint convergence over unbounded initial values.",
+    "group": "MU2"
+  },
+  "DDM.Contrast.uniform_range": {
+    "source": "g7",
+    "locator": "Section 2.2, (7), combined with the two-material derivation in Layers.",
+    "relation": "independent_derivation",
+    "scope": "The limit is uniform in position for each fixed material pair. The quantifiers here do not assert joint convergence over unbounded initial values.",
+    "group": "MU2"
+  },
+  "DDM.SharpDN.Ends": {
+    "source": "quarteroni",
+    "locator": "Chapter 18, p. 546, after system (18.53). We supply the finite-dimensional variational argument.",
+    "relation": "independent_derivation",
+    "scope": "The lower and upper values are attained. The proof obtains an extremal direction without a supplied eigensystem.",
+    "group": "RD1"
+  },
+  "DDM.SharpDN.scale": {
+    "source": "quarteroni",
+    "locator": "Chapter 18, p. 546, after system (18.53). We supply the finite-dimensional variational argument.",
+    "relation": "independent_derivation",
+    "scope": "The lower and upper values are attained. The proof obtains an extremal direction without a supplied eigensystem.",
+    "group": "RD1"
+  },
+  "DDM.SharpDN.positive": {
+    "source": "quarteroni",
+    "locator": "Chapter 18, p. 546, after system (18.53). We supply the finite-dimensional variational argument.",
+    "relation": "independent_derivation",
+    "scope": "The lower and upper values are attained. The proof obtains an extremal direction without a supplied eigensystem.",
+    "group": "RD1"
+  },
+  "DDM.SharpDN.continuous_Q": {
+    "source": "quarteroni",
+    "locator": "Chapter 18, p. 546, after system (18.53). We supply the finite-dimensional variational argument.",
+    "relation": "independent_derivation",
+    "scope": "The lower and upper values are attained. The proof obtains an extremal direction without a supplied eigensystem.",
+    "group": "RD1"
+  },
+  "DDM.SharpDN.extrema": {
+    "source": "quarteroni",
+    "locator": "Chapter 18, p. 546, after system (18.53). We supply the finite-dimensional variational argument.",
+    "relation": "independent_derivation",
+    "scope": "The lower and upper values are attained. The proof obtains an extremal direction without a supplied eigensystem.",
+    "group": "RD1"
+  },
+  "DDM.SharpDN.upper_mode": {
+    "source": "quarteroni",
+    "locator": "Chapter 18, p. 546, after system (18.53). We supply the finite-dimensional variational argument.",
+    "relation": "independent_derivation",
+    "scope": "The lower and upper values are attained. The proof obtains an extremal direction without a supplied eigensystem.",
+    "group": "RD1"
+  },
+  "DDM.SharpDN.FormBound": {
+    "source": "mg23",
+    "locator": "Remark 2.10, PDF p. 47. The argument here uses polarization in the receiving energy.",
+    "relation": "independent_derivation",
+    "scope": "Noncommuting matrices are allowed. Only the reduction to the two signed endpoints assumes a nonnegative weight.",
+    "group": "RD2"
+  },
+  "DDM.SharpDN.polarize": {
+    "source": "mg23",
+    "locator": "Remark 2.10, PDF p. 47. The argument here uses polarization in the receiving energy.",
+    "relation": "independent_derivation",
+    "scope": "Noncommuting matrices are allowed. Only the reduction to the two signed endpoints assumes a nonnegative weight.",
+    "group": "RD2"
+  },
+  "DDM.SharpDN.step_bound": {
+    "source": "mg23",
+    "locator": "Remark 2.10, PDF p. 47. The argument here uses polarization in the receiving energy.",
+    "relation": "independent_derivation",
+    "scope": "Noncommuting matrices are allowed. Only the reduction to the two signed endpoints assumes a nonnegative weight.",
+    "group": "RD2"
+  },
+  "DDM.SharpDN.endpoints": {
+    "source": "mg23",
+    "locator": "Remark 2.10, PDF p. 47. The argument here uses polarization in the receiving energy.",
+    "relation": "independent_derivation",
+    "scope": "Noncommuting matrices are allowed. Only the reduction to the two signed endpoints assumes a nonnegative weight.",
+    "group": "RD2"
+  },
+  "DDM.SharpDN.update": {
+    "source": "quarteroni",
+    "locator": "Chapter 18, p. 546. Compare Zhang, Remark 2.10, for the optimal Richardson parameter.",
+    "relation": "independent_derivation",
+    "scope": "The final theorem constructs the unique trace and endpoint bounds, with no eigenmode or spectral bound supplied as input.",
+    "group": "RD3"
+  },
+  "DDM.SharpDN.Uniform": {
+    "source": "quarteroni",
+    "locator": "Chapter 18, p. 546. Compare Zhang, Remark 2.10, for the optimal Richardson parameter.",
+    "relation": "independent_derivation",
+    "scope": "The final theorem constructs the unique trace and endpoint bounds, with no eigenmode or spectral bound supplied as input.",
+    "group": "RD3"
+  },
+  "DDM.SharpDN.link": {
+    "source": "quarteroni",
+    "locator": "Chapter 18, p. 546. Compare Zhang, Remark 2.10, for the optimal Richardson parameter.",
+    "relation": "independent_derivation",
+    "scope": "The final theorem constructs the unique trace and endpoint bounds, with no eigenmode or spectral bound supplied as input.",
+    "group": "RD3"
+  },
+  "DDM.SharpDN.uniform_iff": {
+    "source": "quarteroni",
+    "locator": "Chapter 18, p. 546. Compare Zhang, Remark 2.10, for the optimal Richardson parameter.",
+    "relation": "independent_derivation",
+    "scope": "The final theorem constructs the unique trace and endpoint bounds, with no eigenmode or spectral bound supplied as input.",
+    "group": "RD3"
+  },
+  "DDM.SharpDN.optimal": {
+    "source": "quarteroni",
+    "locator": "Chapter 18, p. 546. Compare Zhang, Remark 2.10, for the optimal Richardson parameter.",
+    "relation": "independent_derivation",
+    "scope": "The final theorem constructs the unique trace and endpoint bounds, with no eigenmode or spectral bound supplied as input.",
+    "group": "RD3"
+  },
+  "DDM.SharpDN.mode_run": {
+    "source": "quarteroni",
+    "locator": "Chapter 18, p. 546. Compare Zhang, Remark 2.10, for the optimal Richardson parameter.",
+    "relation": "independent_derivation",
+    "scope": "The final theorem constructs the unique trace and endpoint bounds, with no eigenmode or spectral bound supplied as input.",
+    "group": "RD3"
+  },
+  "DDM.SharpDN.convergence_iff": {
+    "source": "quarteroni",
+    "locator": "Chapter 18, p. 546. Compare Zhang, Remark 2.10, for the optimal Richardson parameter.",
+    "relation": "independent_derivation",
+    "scope": "The final theorem constructs the unique trace and endpoint bounds, with no eigenmode or spectral bound supplied as input.",
+    "group": "RD3"
+  },
+  "DDM.SharpDN.energy_topology": {
+    "source": "quarteroni",
+    "locator": "Chapter 18, p. 546. Compare Zhang, Remark 2.10, for the optimal Richardson parameter.",
+    "relation": "independent_derivation",
+    "scope": "The final theorem constructs the unique trace and endpoint bounds, with no eigenmode or spectral bound supplied as input.",
+    "group": "RD3"
+  },
+  "DDM.SharpDN.dirichlet_neumann": {
+    "source": "quarteroni",
+    "locator": "Chapter 18, p. 546. Compare Zhang, Remark 2.10, for the optimal Richardson parameter.",
+    "relation": "independent_derivation",
+    "scope": "The final theorem constructs the unique trace and endpoint bounds, with no eigenmode or spectral bound supplied as input.",
+    "group": "RD3"
+  },
+  "DDM.XZ.Split": {
+    "source": "mg23",
+    "locator": "§4.3.2, Corollary 4.21, (4.21)–(4.22), p. 127.",
+    "relation": "independent_derivation",
+    "scope": "The proof uses the tail after the current visit. The empty list accepts only zero with cost zero.",
+    "group": "XZ1"
+  },
+  "DDM.XZ.loss": {
+    "source": "mg23",
+    "locator": "§4.3.2, Corollary 4.21, (4.21)–(4.22), p. 127.",
+    "relation": "independent_derivation",
+    "scope": "The proof uses the tail after the current visit. The empty list accepts only zero with cost zero.",
+    "group": "XZ1"
+  },
+  "DDM.XZ.nonneg": {
+    "source": "mg23",
+    "locator": "§4.3.2, Corollary 4.21, (4.21)–(4.22), p. 127.",
+    "relation": "independent_derivation",
+    "scope": "The proof uses the tail after the current visit. The empty list accepts only zero with cost zero.",
+    "group": "XZ1"
+  },
+  "DDM.XZ.bridge": {
+    "source": "mg23",
+    "locator": "§4.3.2, Corollary 4.21, (4.21)–(4.22), p. 127.",
+    "relation": "independent_derivation",
+    "scope": "The proof uses the tail after the current visit. The empty list accepts only zero with cost zero.",
+    "group": "XZ1"
+  },
+  "DDM.XZ.inequality": {
+    "source": "mg23",
+    "locator": "§4.3.2, Corollary 4.21, (4.21)–(4.22), p. 127.",
+    "relation": "independent_derivation",
+    "scope": "The proof uses the tail after the current visit. The empty list accepts only zero with cost zero.",
+    "group": "XZ1"
+  },
+  "DDM.XZ.loss_energy": {
+    "source": "mg23",
+    "locator": "§4.3.2, Corollary 4.21, (4.21)–(4.22), p. 127.",
+    "relation": "independent_derivation",
+    "scope": "The proof uses the tail after the current visit. The empty list accepts only zero with cost zero.",
+    "group": "XZ1"
+  },
+  "DDM.XZ.attain": {
+    "source": "mg23",
+    "locator": "§4.3.2, Corollary 4.21, (4.21)–(4.22), p. 127.",
+    "relation": "independent_derivation",
+    "scope": "The proof uses the tail after the current visit. The empty list accepts only zero with cost zero.",
+    "group": "XZ1"
+  },
+  "DDM.XZ.scale": {
+    "source": "mg23",
+    "locator": "§4.3.2, Corollary 4.21, (4.21)–(4.22), p. 127.",
+    "relation": "independent_derivation",
+    "scope": "The proof uses the tail after the current visit. The empty list accepts only zero with cost zero.",
+    "group": "XZ1"
+  },
+  "DDM.XZ.Admissible": {
+    "source": "mg23",
+    "locator": "§4.3.2, (4.15), (4.21), with exact orthogonal corrections.",
+    "relation": "independent_derivation",
+    "scope": "Coercivity is derived from feasibility with uniform boundedness. The surjectivity argument uses the repository’s weak solution theorem.",
+    "group": "XZ2"
+  },
+  "DDM.XZ.necessary": {
+    "source": "mg23",
+    "locator": "§4.3.2, (4.15), (4.21), with exact orthogonal corrections.",
+    "relation": "independent_derivation",
+    "scope": "Coercivity is derived from feasibility with uniform boundedness. The surjectivity argument uses the repository’s weak solution theorem.",
+    "group": "XZ2"
+  },
+  "DDM.XZ.solve": {
+    "source": "mg23",
+    "locator": "§4.3.2, (4.15), (4.21), with exact orthogonal corrections.",
+    "relation": "independent_derivation",
+    "scope": "Coercivity is derived from feasibility with uniform boundedness. The surjectivity argument uses the repository’s weak solution theorem.",
+    "group": "XZ2"
+  },
+  "DDM.XZ.threshold": {
+    "source": "mg23",
+    "locator": "§4.3.2, (4.15), (4.21), with exact orthogonal corrections.",
+    "relation": "independent_derivation",
+    "scope": "Coercivity is derived from feasibility with uniform boundedness. The surjectivity argument uses the repository’s weak solution theorem.",
+    "group": "XZ2"
+  },
+  "DDM.XZ.coercive": {
+    "source": "mg23",
+    "locator": "§4.3.2, (4.15), (4.21), with exact orthogonal corrections.",
+    "relation": "independent_derivation",
+    "scope": "Coercivity is derived from feasibility with uniform boundedness. The surjectivity argument uses the repository’s weak solution theorem.",
+    "group": "XZ2"
+  },
+  "DDM.XZ.total": {
+    "source": "mg23",
+    "locator": "§4.3.2, (4.15), (4.21), with exact orthogonal corrections.",
+    "relation": "independent_derivation",
+    "scope": "Coercivity is derived from feasibility with uniform boundedness. The surjectivity argument uses the repository’s weak solution theorem.",
+    "group": "XZ2"
+  },
+  "DDM.XZ.feasible": {
+    "source": "mg23",
+    "locator": "§4.3.2, (4.15), (4.21), with exact orthogonal corrections.",
+    "relation": "independent_derivation",
+    "scope": "Coercivity is derived from feasibility with uniform boundedness. The surjectivity argument uses the repository’s weak solution theorem.",
+    "group": "XZ2"
+  },
+  "DDM.XZ.rescale": {
+    "source": "mg23",
+    "locator": "§4.3.2, (4.15), (4.21), with exact orthogonal corrections.",
+    "relation": "independent_derivation",
+    "scope": "Coercivity is derived from feasibility with uniform boundedness. The surjectivity argument uses the repository’s weak solution theorem.",
+    "group": "XZ2"
+  },
+  "DDM.XZ.exists_bound": {
+    "source": "mg23",
+    "locator": "§4.3.2, (4.15), (4.21), with exact orthogonal corrections.",
+    "relation": "independent_derivation",
+    "scope": "Coercivity is derived from feasibility with uniform boundedness. The surjectivity argument uses the repository’s weak solution theorem.",
+    "group": "XZ2"
+  },
+  "DDM.XZ.minimum": {
+    "source": "mg23",
+    "locator": "§4.3.2, (4.15), (4.21), with exact orthogonal corrections.",
+    "relation": "independent_derivation",
+    "scope": "Coercivity is derived from feasibility with uniform boundedness. The surjectivity argument uses the repository’s weak solution theorem.",
+    "group": "XZ2"
+  },
+  "DDM.XZ.op_sq": {
+    "source": "mg23",
+    "locator": "Corollary 4.21, p. 127, (4.21) combined with (4.15).",
+    "relation": "independent_derivation",
+    "scope": "The quantitative threshold and the strict contraction criterion also apply without assuming a nonempty unit sphere. No inexact XZ formula is claimed.",
+    "group": "XZ3"
+  },
+  "DDM.XZ.norm_iff": {
+    "source": "mg23",
+    "locator": "Corollary 4.21, p. 127, (4.21) combined with (4.15).",
+    "relation": "independent_derivation",
+    "scope": "The quantitative threshold and the strict contraction criterion also apply without assuming a nonempty unit sphere. No inexact XZ formula is claimed.",
+    "group": "XZ3"
+  },
+  "DDM.XZ.strict_iff": {
+    "source": "mg23",
+    "locator": "Corollary 4.21, p. 127, (4.21) combined with (4.15).",
+    "relation": "independent_derivation",
+    "scope": "The quantitative threshold and the strict contraction criterion also apply without assuming a nonempty unit sphere. No inexact XZ formula is claimed.",
+    "group": "XZ3"
+  },
+  "DDM.XZ.costs": {
+    "source": "mg23",
+    "locator": "Corollary 4.21, p. 127, (4.21) combined with (4.15).",
+    "relation": "independent_derivation",
+    "scope": "The quantitative threshold and the strict contraction criterion also apply without assuming a nonempty unit sphere. No inexact XZ formula is claimed.",
+    "group": "XZ3"
+  },
+  "DDM.XZ.sharp": {
+    "source": "mg23",
+    "locator": "Corollary 4.21, p. 127, (4.21) combined with (4.15).",
+    "relation": "independent_derivation",
+    "scope": "The quantitative threshold and the strict contraction criterion also apply without assuming a nonempty unit sphere. No inexact XZ formula is claimed.",
+    "group": "XZ3"
+  },
+  "DDM.XZ.identity": {
+    "source": "mg23",
+    "locator": "Corollary 4.21, p. 127, (4.21) combined with (4.15).",
+    "relation": "independent_derivation",
+    "scope": "The quantitative threshold and the strict contraction criterion also apply without assuming a nonempty unit sphere. No inexact XZ formula is claimed.",
+    "group": "XZ3",
+    "exact_source_theorem": "Corollary 4.21, exact subspace solvers"
+  },
+  "DDM.XZ.total_orthogonal": {
+    "source": "bgm",
+    "locator": "Theorem 4.1, pp. 14–15, closed-sum dichotomy. Compare Halperin, Theorem 1.",
+    "relation": "independent_derivation",
+    "scope": "A conditional implication for dense proper sums. No claim of a constructed infinite-dimensional instance or of a particular slow rate.",
+    "group": "XZ4"
+  },
+  "DDM.XZ.strong_iff": {
+    "source": "bgm",
+    "locator": "Theorem 4.1, pp. 14–15, closed-sum dichotomy. Compare Halperin, Theorem 1.",
+    "relation": "independent_derivation",
+    "scope": "A conditional implication for dense proper sums. No claim of a constructed infinite-dimensional instance or of a particular slow rate.",
+    "group": "XZ4"
+  },
+  "DDM.XZ.dense_proper": {
+    "source": "bgm",
+    "locator": "Theorem 4.1, pp. 14–15, closed-sum dichotomy. Compare Halperin, Theorem 1.",
+    "relation": "independent_derivation",
+    "scope": "A conditional implication for dense proper sums. No claim of a constructed infinite-dimensional instance or of a particular slow rate.",
+    "group": "XZ4"
   }
 }

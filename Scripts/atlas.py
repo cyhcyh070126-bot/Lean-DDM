@@ -10,6 +10,13 @@ from vertical import render
 
 # Coordinates are authored. Edges and leaves are computed.
 rows = {
+    "DDM.SharpDN": ("Matrix relaxation", 424, 446),
+    "DDM.Contrast": ("Uncertain contrast", 858, 1223),
+    "DDM.XZ": ("XZ identity", 591, 880),
+    "DDM.Cyclic": ("Cyclic projections", 368, 836),
+    "DDM.ClosedSum": ("Closed sums", 302, 1000),
+    "DDM.LocalLimit": ("Local limits", 215, 455),
+    "DDM.Samples": ("Grid aliasing", 926, 863),
     "DDM": ("Lean library", 555, 165),
     "DDM.Coupling": ("FEM + operator", 624, 370),
     "DDM.Sensitivity": ("Jacobian stability", 682, 228),
