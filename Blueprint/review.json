@@ -208,5 +208,20 @@
     "formula": "|bε| ≤ ε，G(¼)=¼，G′(¼)=−2",
     "assumptions": "任意 ε>0。对真解 ¼ 的任一邻域及任一 0≤r<1，考察给定正弦偏差的更新映射。",
     "argument": "若邻域内满足 r-Lipschitz，则导数绝对值至多为 r，与 2 矛盾。幅值与固定点由 amplitude、fixed 分别核验。"
+  },
+  "DDM.Refresh.dominates": {
+    "formula": "Qₙ(N⁻¹δ) ≤ 2[Qₙ(s)+β²Qₙ(x−a)]",
+    "assumptions": "给定正定 N，P 对 D 的线性近似满足离线二次型界。s 是候选增量与 P(x−a) 的差经 N⁻¹ 作用后的结果。",
+    "argument": "将真实偏差拆成在线可测差值与线性近似误差。对两项使用平方和上界。"
+  },
+  "DDM.Refresh.transition": {
+    "formula": "缓存有效  ⇒  下轮缓存有效且更新通过验收",
+    "assumptions": "准确缓存等于参考位移对应的真实反力，离线界成立，N 正定。",
+    "argument": "通过时复用缓存并证明真实偏差受控。拒绝时令实际偏差为零，保存准确反力。"
+  },
+  "DDM.Refresh.cached_limit": {
+    "formula": "ωΛ < 2(1−η)  ⇒  Qₐ(xₙ−z) → 0",
+    "assumptions": "矩阵闭环条件和线性近似误差界同时成立，缓存从初始准确反力启动。候选可以依赖步数和状态。",
+    "argument": "归纳证明缓存一致性，用实际偏差构造每步均符合相对验收的迭代。复用矩阵收敛定理。"
   }
 }

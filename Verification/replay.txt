@@ -37,6 +37,9 @@ exit 0
 lake env leanchecker -v DDM.Projection
 replaying DDM.Projection
 exit 0
+lake env leanchecker -v DDM.Refresh
+replaying DDM.Refresh
+exit 0
 lake env leanchecker -v DDM.Robust
 replaying DDM.Robust
 exit 0

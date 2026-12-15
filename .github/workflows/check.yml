@@ -19,6 +19,18 @@ permissions:
   contents: read
 
 jobs:
+  experiment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Refit the fixed-grid neural trace map
+        run: |
+          python3 -m venv "$RUNNER_TEMP/trace"
+          "$RUNNER_TEMP/trace/bin/python" -m pip install --only-binary=:all: -r Experiments/requirements.txt
+          "$RUNNER_TEMP/trace/bin/python" Experiments/trace_operator.py --check
   kernel:
     runs-on: ubuntu-latest
     timeout-minutes: 30

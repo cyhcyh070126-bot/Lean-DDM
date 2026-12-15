@@ -47,13 +47,26 @@ async function test(){
   await shot('demo');await p.locator('#unstable').click();assert.match(await read(),/误差可能放大/);
   await p.locator('#edge').click();assert.match(await read(),/临界值/);
   await p.locator('#exact').click();assert.match(await read(),/收敛到真解/);
+  await p.locator('#study').click();
+  assert.match(await read(),/缓存增量/);
+  await p.locator('#measure').selectOption('increment');assert.match(await read(),/归一化增量/);
+  await p.locator('#measure').selectOption('residual');await shot('experiment');
+  if(process.argv.includes('--export')){
+    const chart=p.waitForEvent('download');await p.locator('#saveChart').click();
+    await (await chart).saveAs(path.resolve('Experiments/traces.svg'));
+  }
+  await p.locator('#scalar').click();
   await p.setViewportSize({width:390,height:844});
   for(const m of ['proof','tree','concept','refs','demo']){
     await tab(m);if(m==='proof'){await p.locator('#branch').selectOption('');await shot('mobile');}
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),m+' mobile overflow');
   }
+  await p.locator('#study').click();
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
+  await tab('proof');await p.locator('#levelProof').selectOption('review');
+  assert.equal(await count(),Object.keys(require('../Blueprint/review.json')).length);
   assert.deepEqual(errors,[]);assert.deepEqual(network,[]);
-  console.log('5 views, 2 viewports, offline search, SVG export, proof filters, citations, four experiments passed');
+  console.log('6 views, 2 viewports, offline search, SVG export, proof filters, citations, four experiments passed');
  } finally {await browser.close();}
 }
 test().catch(err=>{console.error(err);process.exitCode=1;});

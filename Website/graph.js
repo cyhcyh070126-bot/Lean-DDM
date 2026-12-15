@@ -13,7 +13,7 @@ const option = (id,txt) => '<option value="'+esc(id)+'">'+esc(txt)+'</option>';
 const join = list => list.join('');
 const toArray = input => Array.from(new Set(input));
 const ofModule = m => nodes.filter(n=>!n.generated&&n.module===m).sort((a,b)=>a.line-b.line);
-let mode='proof', selected=modules.Coupling.focus, tech=false, branch='', scope='all', kind='all';
+let mode='proof', selected=modules.Coupling.focus, tech=false, branch='', scope='all', level='all', kind='all';
 let zoom=1,dx=0,dy=0,drag=null,moved=false;
 let connected, prior, post, proofEdges;
 function start(title,tagline,counts){
@@ -55,6 +55,7 @@ function select(id,goto=false){
  if(goto&&mode!=='proof'){kind='all';scope='all';branch='';}
  if(!byId[id])return;
  selected=id;
+ if(level==='review'&&!byId[id].review){level='all';if($('levelProof'))$('levelProof').value=level;}
  if(byId[id].generated)tech=true;
  if(branch&&branch!==byId[id].module)branch='';
  if(goto || mode!=='proof'){mode='proof';draw();}else{paint();detail(id);}
@@ -103,14 +104,14 @@ function diagram(contents,w,h,legend){
  transform();
 }
 const coord={
- Schur:[102,115],Interface:[289,107],MatrixEnergy:[497,108],Assembly:[714,70],
+ Schur:[102,115],Interface:[289,107],MatrixEnergy:[497,108],Assembly:[690,68],Refresh:[594,234],
  Guard:[774,222],Pair:[924,118],Projection:[92,310],Stable:[135,495],Many:[99,663],
- Bar:[348,323],Coupling:[577,299],Sensitivity:[788,395],Multisecant:[935,406],Acceleration:[842,565],
+ Bar:[348,323],Coupling:[534,376],Sensitivity:[788,395],Multisecant:[935,406],Acceleration:[842,565],
  Modes:[630,669],Error:[300,652],Robust:[459,512],Vector:[656,471]};
-const palette={Sensitivity:'#117c72',MatrixEnergy:'#2e6ba0',Assembly:'#2e6ba0',Many:'#804b92',Schur:'#2e6ba0',Interface:'#2e6ba0',Guard:'#c54e32',Pair:'#c54e32',
+const palette={Refresh:'#2e6ba0',Sensitivity:'#117c72',MatrixEnergy:'#2e6ba0',Assembly:'#2e6ba0',Many:'#804b92',Schur:'#2e6ba0',Interface:'#2e6ba0',Guard:'#c54e32',Pair:'#c54e32',
  Projection:'#804b92',Stable:'#804b92',Bar:'#117c72',Coupling:'#117c72',Multisecant:'#ac671b',
  Acceleration:'#ac671b',Modes:'#5147a2',Error:'#5147a2',Robust:'#5147a2',Vector:'#5147a2'};
-const names={Sensitivity:'导数敏感性',MatrixEnergy:'矩阵验收',Assembly:'多域装配',Many:'有限多空间',Schur:'静态凝聚',Interface:'反力平衡',Guard:'残差验收',Pair:'两自由度',
+const names={Refresh:'缓存增量',Sensitivity:'导数敏感性',MatrixEnergy:'矩阵验收',Assembly:'多域装配',Many:'有限多空间',Schur:'静态凝聚',Interface:'反力平衡',Guard:'残差验收',Pair:'两自由度',
  Projection:'正交投影',Stable:'稳定分解',Bar:'一维 Schwarz',Coupling:'FEM–NO',Multisecant:'多列 IQN',Acceleration:'Aitken',Modes:'谱与 Robin',Error:'误差递推',Robust:'斜率扰动',Vector:'向量扰动'};
 function trace(edges,id,j){
  const adj={};for(const e of edges)(adj[e[j]]??=[]).push(e[1-j]);
@@ -121,7 +122,7 @@ function trace(edges,id,j){
 function paint(){
  proofEdges=edges.filter(e=>kind==='all'||e[2].includes(kind));
  prior=trace(proofEdges,selected,1);post=trace(proofEdges,selected,0);connected=new Set([...prior,...post]);
- const show=n=>(tech||!n.generated)&&(!branch||branch===n.module)&&(scope==='all'||connected.has(n.id));
+ const show=n=>(level==='all'||n.review)&&(tech||!n.generated)&&(!branch||branch===n.module)&&(scope==='all'||connected.has(n.id));
  const visible=nodes.filter(show),loc={},labels=[];
  let content='<defs>'+['#177e71','#c65127','#91a9b1'].map((c,i)=>'<marker id="arrow'+i+'" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L6 3L0 6Z" fill="'+c+'"/></marker>').join('')+'</defs>';
  for(let [m,[X,Y]] of Object.entries(coord)){

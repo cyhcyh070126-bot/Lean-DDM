@@ -185,6 +185,14 @@
       "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Calculus/MeanValue.lean",
       "level": "源码核对",
       "location": "Convex.norm_image_sub_le_of_norm_fderiv_le，实标量与向量情形"
+    },
+    "deep": {
+      "id": "deep",
+      "year": 2019,
+      "title": "Lu et al. · DeepONet: Learning nonlinear operators",
+      "url": "https://arxiv.org/abs/1910.03193",
+      "level": "摘要",
+      "location": "分支与主干的研究背景，按预印本年份标注。这里使用固定网格小型算例。"
     }
   },
   "records": [
@@ -207,7 +215,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "affine",
@@ -245,7 +253,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "residual",
@@ -286,7 +294,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "secant",
@@ -325,7 +333,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "coeff",
@@ -365,7 +373,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "inverse_error",
@@ -400,7 +408,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "inverse_update",
@@ -435,7 +443,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "reaction",
@@ -467,7 +475,19 @@
         "DDM.MatrixEnergy.closed_loop",
         "DDM.MatrixEnergy.correction",
         "DDM.MatrixEnergy.proposal",
-        "DDM.MatrixEnergy.proposal.eq_1"
+        "DDM.MatrixEnergy.proposal.eq_1",
+        "DDM.Refresh.advance",
+        "DDM.Refresh.advance.eq_1",
+        "DDM.Refresh.cached_limit",
+        "DDM.Refresh.candidate",
+        "DDM.Refresh.candidate.eq_1",
+        "DDM.Refresh.proposal_eq",
+        "DDM.Refresh.run._f",
+        "DDM.Refresh.run._sunfold",
+        "DDM.Refresh.run._unsafe_rec",
+        "DDM.Refresh.run.eq_1",
+        "DDM.Refresh.transition",
+        "DDM.Refresh.valid"
       ]
     },
     {
@@ -489,7 +509,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Q",
@@ -524,7 +544,15 @@
         "DDM.MatrixEnergy.reference_bound",
         "DDM.MatrixEnergy.relative",
         "DDM.MatrixEnergy.rescaling",
-        "DDM.MatrixEnergy.scale"
+        "DDM.MatrixEnergy.scale",
+        "DDM.Refresh.Certified",
+        "DDM.Refresh.bound",
+        "DDM.Refresh.bound.eq_1",
+        "DDM.Refresh.cached_limit",
+        "DDM.Refresh.dominates",
+        "DDM.Refresh.passes",
+        "DDM.Refresh.transition",
+        "DDM.Refresh.two_terms"
       ]
     },
     {
@@ -546,7 +574,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "mix",
@@ -590,7 +618,7 @@
       "formula": null,
       "source_code": "def raw (D N f x b : R) := (f-D*x-b)/N",
       "axioms": [],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "raw",
@@ -633,7 +661,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Slope",
@@ -681,7 +709,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "radius",
@@ -727,7 +755,7 @@
       "formula": null,
       "source_code": "def force (D N f x : R) := (D+N)*x-f",
       "axioms": [],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "force",
@@ -780,7 +808,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "overlap",
@@ -820,7 +848,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "alternating",
@@ -854,7 +882,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "tube",
@@ -891,7 +919,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "fixed_bias",
@@ -925,7 +953,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "S",
@@ -973,7 +1001,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "recover",
@@ -1016,7 +1044,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "rhs",
@@ -1058,7 +1086,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Splitting",
@@ -1100,7 +1128,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "capture",
@@ -1143,7 +1171,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "combine",
@@ -1181,7 +1209,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "correct",
@@ -1237,7 +1265,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "local_bound",
@@ -1277,7 +1305,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "parallel",
@@ -1317,7 +1345,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "adversary",
@@ -1356,7 +1384,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "proportional",
@@ -1395,7 +1423,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "cross",
@@ -1436,7 +1464,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "worst",
@@ -1476,7 +1504,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "reflect",
@@ -1518,7 +1546,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "mismatch",
@@ -1559,7 +1587,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "residual",
@@ -1601,7 +1629,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Stable",
@@ -1643,7 +1671,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "galerkin",
@@ -1683,7 +1711,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "weak_solution",
@@ -1701,6 +1729,104 @@
       "summary_scope": "declaration",
       "upstream": [],
       "downstream": []
+    },
+    {
+      "id": "DDM.Refresh.State",
+      "module": "Refresh",
+      "line": 45,
+      "kind": "definition",
+      "title": "界面位移与参考缓存",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/Refresh.lean",
+      "lean_declaration": "DDM.Refresh.State",
+      "statement": "Type u_2 → Type u_2",
+      "assumptions": "Type u_2 → Type u_2",
+      "formula": null,
+      "source_code": "abbrev State (J : Type*) := (J → ℝ) × (J → ℝ) × (J → ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "State",
+      "related_sources": [
+        "ingrad",
+        "no",
+        "deep"
+      ],
+      "source_status": "background_only",
+      "source_theorem_number": null,
+      "year": null,
+      "proof_summary": "保留最近一次准确的界面反力。新候选仅预测从该点到当前位移的反力增量。未通过上界检验时刷新缓存。",
+      "summary_scope": "module",
+      "upstream": [],
+      "downstream": [
+        "DDM.Refresh.advance",
+        "DDM.Refresh.advance.eq_1",
+        "DDM.Refresh.cached_limit",
+        "DDM.Refresh.candidate",
+        "DDM.Refresh.candidate.eq_1",
+        "DDM.Refresh.passes",
+        "DDM.Refresh.proposal_eq",
+        "DDM.Refresh.run",
+        "DDM.Refresh.run._f",
+        "DDM.Refresh.run._sunfold",
+        "DDM.Refresh.run._unsafe_rec",
+        "DDM.Refresh.run.eq_1",
+        "DDM.Refresh.run.eq_2",
+        "DDM.Refresh.shadow",
+        "DDM.Refresh.shadow.eq_1",
+        "DDM.Refresh.transition",
+        "DDM.Refresh.valid",
+        "_private.DDM.Refresh.0.DDM.Refresh.proposal_eq._abel_1_3"
+      ]
+    },
+    {
+      "id": "DDM.Refresh.defect",
+      "module": "Refresh",
+      "line": 33,
+      "kind": "definition",
+      "title": "反力增量的真实误差",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/Refresh.lean",
+      "lean_declaration": "DDM.Refresh.defect",
+      "statement": "{J : Type u_1} → [Fintype J] → Matrix J J ℝ → (J → ℝ) → (J → ℝ) → (J → ℝ) → J → ℝ",
+      "assumptions": "{J : Type u_1} → [Fintype J] → Matrix J J ℝ → (J → ℝ) → (J → ℝ) → (J → ℝ) → J → ℝ",
+      "formula": null,
+      "source_code": "def defect (D : Matrix J J ℝ) (x a h : J → ℝ) := h - D *ᵥ (x-a)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "defect",
+      "related_sources": [
+        "ingrad",
+        "no",
+        "deep"
+      ],
+      "source_status": "background_only",
+      "source_theorem_number": null,
+      "year": null,
+      "proof_summary": "保留最近一次准确的界面反力。新候选仅预测从该点到当前位移的反力增量。未通过上界检验时刷新缓存。",
+      "summary_scope": "module",
+      "upstream": [],
+      "downstream": [
+        "DDM.Refresh.defect.eq_1",
+        "DDM.Refresh.dominates",
+        "DDM.Refresh.proposal_eq",
+        "DDM.Refresh.shadow",
+        "DDM.Refresh.shadow.eq_1",
+        "DDM.Refresh.transition"
+      ]
     },
     {
       "id": "DDM.Schur.energy",
@@ -1721,7 +1847,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "energy",
@@ -1764,7 +1890,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "interior_pos",
@@ -1807,7 +1933,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "local_lip",
@@ -1845,7 +1971,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "perturbed",
@@ -1887,7 +2013,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Lip",
@@ -1927,7 +2053,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "radial",
@@ -1962,7 +2088,7 @@
       "formula": null,
       "source_code": "def diff (u v : I → R) (i : I) := u i - v i",
       "axioms": [],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "diff",
@@ -2002,7 +2128,7 @@
       "formula": null,
       "source_code": "def choose (M : X → R) (ρ : R) (old proposal backup : X) : X :=\n  if M proposal ≤ ρ*M old then proposal else backup",
       "axioms": [],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "choose",
@@ -2040,7 +2166,7 @@
       "formula": null,
       "source_code": "abbrev V := Bool → Rat",
       "axioms": [],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "V",
@@ -2084,7 +2210,7 @@
       "formula": null,
       "source_code": "def ids : List Bool := [false,true]",
       "axioms": [],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "ids",
@@ -2124,7 +2250,7 @@
       "formula": null,
       "source_code": "def Vanishes (a : Nat → R) : Prop :=\n  ∀ ε : R, 0 < ε → ∃ n : Nat, ∀ m : Nat, n ≤ m → a m < ε",
       "axioms": [],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Vanishes",
@@ -2159,7 +2285,7 @@
       "formula": null,
       "source_code": "theorem cancel {c x y : R} (hc : c ≠ 0) (he : x*c = y*c) : x = y := by\n  have h := congrArg (fun z => z*c⁻¹) he\n  change x*c*c⁻¹ = y*c*c⁻¹ at h\n  rw [Semiring.mul_assoc, Semiring.mul_assoc y, Field.mul_inv_cancel hc,\n      Semiring.mul_one, Semiring.mul_one] at h\n  exact h",
       "axioms": [],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "cancel",
@@ -2196,7 +2322,7 @@
       "formula": null,
       "source_code": "theorem clear {y : R} (hy : y ≠ 0) (x : R) : x / y * y = x := by\n  rw [Field.div_eq_mul_inv, Semiring.mul_assoc, Field.inv_mul_cancel hy, Semiring.mul_one]",
       "axioms": [],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "clear",
@@ -2237,7 +2363,7 @@
       "formula": null,
       "source_code": "def factor (D N ω : R) := 1 - ω*(D+N)/N",
       "axioms": [],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "factor",
@@ -2287,7 +2413,7 @@
       "formula": null,
       "source_code": "def leftTrace (a b e : R) := b/a * e",
       "axioms": [],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "leftTrace",
@@ -2324,7 +2450,7 @@
       "formula": null,
       "source_code": "def overlapFactor (L a b : R) := b/a * ((L-a)/(L-b))",
       "axioms": [],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "overlapFactor",
@@ -2358,7 +2484,7 @@
       "formula": null,
       "source_code": "def rightTrace (L a b e : R) := (L-a)/(L-b) * e",
       "axioms": [],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "rightTrace",
@@ -2399,7 +2525,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "aitken",
@@ -2438,7 +2564,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "iqn",
@@ -2481,7 +2607,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "scalar_ls",
@@ -2520,7 +2646,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "step",
@@ -2550,7 +2676,11 @@
         "DDM.MatrixEnergy.loop._sunfold",
         "DDM.MatrixEnergy.loop._unsafe_rec",
         "DDM.MatrixEnergy.loop.eq_2",
-        "DDM.MatrixEnergy.obstruction"
+        "DDM.MatrixEnergy.obstruction",
+        "DDM.Refresh.advance",
+        "DDM.Refresh.advance.eq_1",
+        "DDM.Refresh.cached_limit",
+        "DDM.Refresh.transition"
       ]
     },
     {
@@ -2572,7 +2702,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "proposal",
@@ -2596,7 +2726,9 @@
         "DDM.MatrixEnergy.correction",
         "DDM.MatrixEnergy.fallback",
         "DDM.MatrixEnergy.proposal.congr_simp",
-        "DDM.MatrixEnergy.proposal.eq_1"
+        "DDM.MatrixEnergy.proposal.eq_1",
+        "DDM.Refresh.proposal_eq",
+        "DDM.Refresh.transition"
       ]
     },
     {
@@ -2618,7 +2750,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "nonneg",
@@ -2639,7 +2771,50 @@
         "DDM.MatrixEnergy.converge",
         "DDM.MatrixEnergy.fallback",
         "DDM.MatrixEnergy.reference_bound",
-        "DDM.MatrixEnergy.relative"
+        "DDM.MatrixEnergy.relative",
+        "DDM.Refresh.two_terms"
+      ]
+    },
+    {
+      "id": "DDM.Refresh.Certified",
+      "module": "Refresh",
+      "line": 27,
+      "kind": "definition",
+      "title": "离线线性参考误差条件",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/Refresh.lean",
+      "lean_declaration": "DDM.Refresh.Certified",
+      "statement": "{J : Type u_1} → [Fintype J] → [DecidableEq J] → Matrix J J ℝ → Matrix J J ℝ → Matrix J J ℝ → ℝ → Prop",
+      "assumptions": "{J : Type u_1} → [Fintype J] → [DecidableEq J] → Matrix J J ℝ → Matrix J J ℝ → Matrix J J ℝ → ℝ → Prop",
+      "formula": null,
+      "source_code": "def Certified (N D P : Matrix J J ℝ) (β : ℝ) : Prop :=\n  ∀ y, Q N (N⁻¹ *ᵥ ((P-D) *ᵥ y)) ≤ β^2 * Q N y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "Certified",
+      "related_sources": [
+        "ingrad",
+        "no",
+        "deep"
+      ],
+      "source_status": "background_only",
+      "source_theorem_number": null,
+      "year": null,
+      "proof_summary": "保留最近一次准确的界面反力。新候选仅预测从该点到当前位移的反力增量。未通过上界检验时刷新缓存。",
+      "summary_scope": "module",
+      "upstream": [
+        "DDM.MatrixEnergy.Q"
+      ],
+      "downstream": [
+        "DDM.Refresh.cached_limit",
+        "DDM.Refresh.dominates",
+        "DDM.Refresh.transition"
       ]
     },
     {
@@ -2661,7 +2836,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "reactions",
@@ -2698,7 +2873,7 @@
       "formula": null,
       "source_code": "def step (D N f ω x b : R) := (1-ω)*x + ω*raw D N f x b",
       "axioms": [],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "step",
@@ -2758,7 +2933,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "linear_slope",
@@ -2798,7 +2973,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "upper",
@@ -2841,7 +3016,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "exact_limit",
@@ -2880,7 +3055,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "energy",
@@ -2924,7 +3099,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "sweep",
@@ -2971,7 +3146,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "lower",
@@ -3014,7 +3189,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "sum_bound",
@@ -3055,7 +3230,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "expand",
@@ -3078,7 +3253,8 @@
         "DDM.MatrixEnergy.energy_step",
         "DDM.MatrixEnergy.matched_step",
         "DDM.MatrixEnergy.relative",
-        "DDM.MatrixEnergy.rescaling"
+        "DDM.MatrixEnergy.rescaling",
+        "DDM.Refresh.two_terms"
       ]
     },
     {
@@ -3100,7 +3276,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "rate",
@@ -3144,7 +3320,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "antitone",
@@ -3183,7 +3359,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "monotone",
@@ -3222,7 +3398,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "robin",
@@ -3263,7 +3439,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "gap",
@@ -3306,7 +3482,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "step",
@@ -3348,7 +3524,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "lower_of_stable",
@@ -3391,7 +3567,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "additive",
@@ -3436,7 +3612,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "cea",
@@ -3458,6 +3634,139 @@
       "downstream": []
     },
     {
+      "id": "DDM.Refresh.candidate",
+      "module": "Refresh",
+      "line": 50,
+      "kind": "definition",
+      "title": "缓存提议的修正",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/Refresh.lean",
+      "lean_declaration": "DDM.Refresh.candidate",
+      "statement": "{J : Type u_1} → [Fintype J] → [DecidableEq J] → Matrix J J ℝ → (J → ℝ) → DDM.Refresh.State J → (J → ℝ) → J → ℝ",
+      "assumptions": "{J : Type u_1} → [Fintype J] → [DecidableEq J] → Matrix J J ℝ → (J → ℝ) → DDM.Refresh.State J → (J → ℝ) → J → ℝ",
+      "formula": null,
+      "source_code": "def candidate (N : Matrix J J ℝ) (b : J → ℝ) (p : State J) (h : J → ℝ) :=\n  N⁻¹ *ᵥ (reaction N b p.1 + p.2.2 + h)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "candidate",
+      "related_sources": [
+        "ingrad",
+        "no",
+        "deep"
+      ],
+      "source_status": "background_only",
+      "source_theorem_number": null,
+      "year": null,
+      "proof_summary": "保留最近一次准确的界面反力。新候选仅预测从该点到当前位移的反力增量。未通过上界检验时刷新缓存。",
+      "summary_scope": "module",
+      "upstream": [
+        "DDM.Interface.reaction",
+        "DDM.Refresh.State"
+      ],
+      "downstream": [
+        "DDM.Refresh.advance",
+        "DDM.Refresh.advance.eq_1",
+        "DDM.Refresh.candidate.eq_1",
+        "DDM.Refresh.passes",
+        "DDM.Refresh.proposal_eq",
+        "DDM.Refresh.transition"
+      ]
+    },
+    {
+      "id": "DDM.Refresh.valid",
+      "module": "Refresh",
+      "line": 47,
+      "kind": "definition",
+      "title": "准确缓存一致性",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/Refresh.lean",
+      "lean_declaration": "DDM.Refresh.valid",
+      "statement": "{J : Type u_1} → [Fintype J] → Matrix J J ℝ → (J → ℝ) → DDM.Refresh.State J → Prop",
+      "assumptions": "{J : Type u_1} → [Fintype J] → Matrix J J ℝ → (J → ℝ) → DDM.Refresh.State J → Prop",
+      "formula": null,
+      "source_code": "def valid (D : Matrix J J ℝ) (c : J → ℝ) (p : State J) :=\n  p.2.2 = reaction D c p.2.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "valid",
+      "related_sources": [
+        "ingrad",
+        "no",
+        "deep"
+      ],
+      "source_status": "background_only",
+      "source_theorem_number": null,
+      "year": null,
+      "proof_summary": "保留最近一次准确的界面反力。新候选仅预测从该点到当前位移的反力增量。未通过上界检验时刷新缓存。",
+      "summary_scope": "module",
+      "upstream": [
+        "DDM.Interface.reaction",
+        "DDM.Refresh.State"
+      ],
+      "downstream": [
+        "DDM.Refresh.cached_limit",
+        "DDM.Refresh.proposal_eq",
+        "DDM.Refresh.transition"
+      ]
+    },
+    {
+      "id": "DDM.Refresh.bound",
+      "module": "Refresh",
+      "line": 30,
+      "kind": "definition",
+      "title": "可在线求值的上界",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/Refresh.lean",
+      "lean_declaration": "DDM.Refresh.bound",
+      "statement": "{J : Type u_1} → [Fintype J] → [DecidableEq J] → Matrix J J ℝ → Matrix J J ℝ → ℝ → (J → ℝ) → (J → ℝ) → (J → ℝ) → ℝ",
+      "assumptions": "{J : Type u_1} → [Fintype J] → [DecidableEq J] → Matrix J J ℝ → Matrix J J ℝ → ℝ → (J → ℝ) → (J → ℝ) → (J → ℝ) → ℝ",
+      "formula": null,
+      "source_code": "def bound (N P : Matrix J J ℝ) (β : ℝ) (x a h : J → ℝ) :=\n  2 * (Q N (N⁻¹ *ᵥ (h - P *ᵥ (x-a))) + β^2 * Q N (x-a))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "bound",
+      "related_sources": [
+        "ingrad",
+        "no",
+        "deep"
+      ],
+      "source_status": "background_only",
+      "source_theorem_number": null,
+      "year": null,
+      "proof_summary": "保留最近一次准确的界面反力。新候选仅预测从该点到当前位移的反力增量。未通过上界检验时刷新缓存。",
+      "summary_scope": "module",
+      "upstream": [
+        "DDM.MatrixEnergy.Q",
+        "DDM.Refresh.bound._proof_1"
+      ],
+      "downstream": [
+        "DDM.Refresh.bound.eq_1",
+        "DDM.Refresh.dominates",
+        "DDM.Refresh.passes",
+        "DDM.Refresh.transition"
+      ]
+    },
+    {
       "id": "DDM.Schur.interior_unit",
       "module": "Schur",
       "line": 35,
@@ -3476,7 +3785,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "interior_unit",
@@ -3517,7 +3826,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "ripple",
@@ -3563,7 +3872,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "radial_lip",
@@ -3599,7 +3908,7 @@
       "formula": null,
       "source_code": "theorem guard_step (M : X → R) (ρ : R) (x y b : X)\n    (safe : M b ≤ ρ*M x) : M (choose M ρ x y b) ≤ ρ*M x := by\n  unfold choose\n  split <;> assumption",
       "axioms": [],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "guard_step",
@@ -3633,7 +3942,7 @@
       "formula": null,
       "source_code": "def vec (x y : Rat) : V := fun i => if i then y else x",
       "axioms": [],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "vec",
@@ -3678,7 +3987,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "bar_gate",
@@ -3719,7 +4028,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "equilibrium",
@@ -3759,7 +4068,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "factor_eq",
@@ -3799,7 +4108,7 @@
       "formula": null,
       "source_code": "def sweep (L a b e : R) := rightTrace L a b (leftTrace a b e)",
       "axioms": [],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "sweep",
@@ -3842,7 +4151,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "square_iff",
@@ -3891,7 +4200,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "iqn_eq_secant",
@@ -3934,7 +4243,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "unique_ls",
@@ -3973,7 +4282,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "balance_iff",
@@ -3995,7 +4304,8 @@
       "downstream": [
         "DDM.Interface.physical_fixed",
         "DDM.Interface.wellposed",
-        "DDM.MatrixEnergy.closed_loop"
+        "DDM.MatrixEnergy.closed_loop",
+        "DDM.Refresh.cached_limit"
       ]
     },
     {
@@ -4017,7 +4327,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "accepts",
@@ -4044,7 +4354,9 @@
         "DDM.MatrixEnergy.fallback",
         "DDM.MatrixEnergy.safe",
         "DDM.MatrixEnergy.safe.eq_1",
-        "DDM.MatrixEnergy.safe_accepts"
+        "DDM.MatrixEnergy.safe_accepts",
+        "DDM.Refresh.cached_limit",
+        "DDM.Refresh.transition"
       ]
     },
     {
@@ -4066,7 +4378,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "scale",
@@ -4108,7 +4420,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dn",
@@ -4152,7 +4464,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "increment",
@@ -4198,7 +4510,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "slope_example",
@@ -4238,7 +4550,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dn_optimum",
@@ -4277,7 +4589,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dn_region",
@@ -4319,7 +4631,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "overlap_region",
@@ -4360,7 +4672,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "orbit_bound",
@@ -4404,7 +4716,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "sharp",
@@ -4450,7 +4762,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "bias_example",
@@ -4492,7 +4804,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "iteration",
@@ -4533,7 +4845,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "condensed_row",
@@ -4579,7 +4891,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dot_sum",
@@ -4620,7 +4932,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "captured",
@@ -4663,7 +4975,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "sweep_energy",
@@ -4707,7 +5019,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "sequential",
@@ -4754,7 +5066,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "diff",
@@ -4776,7 +5088,8 @@
         "DDM.MatrixEnergy.compare",
         "DDM.MatrixEnergy.matched_step",
         "DDM.MatrixEnergy.reference_bound",
-        "DDM.MatrixEnergy.rescaling"
+        "DDM.MatrixEnergy.rescaling",
+        "DDM.Refresh.two_terms"
       ]
     },
     {
@@ -4798,7 +5111,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "relative",
@@ -4841,7 +5154,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "rate_range",
@@ -4882,7 +5195,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "optimum",
@@ -4920,7 +5233,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "robin_iff",
@@ -4961,7 +5274,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "reachable",
@@ -5000,7 +5313,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "accounting",
@@ -5026,6 +5339,53 @@
       ]
     },
     {
+      "id": "DDM.Refresh.passes",
+      "module": "Refresh",
+      "line": 53,
+      "kind": "definition",
+      "title": "增量验收条件",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/Refresh.lean",
+      "lean_declaration": "DDM.Refresh.passes",
+      "statement": "{J : Type u_1} →\n  [Fintype J] → [DecidableEq J] → Matrix J J ℝ → Matrix J J ℝ → (J → ℝ) → ℝ → ℝ → DDM.Refresh.State J → (J → ℝ) → Prop",
+      "assumptions": "{J : Type u_1} →\n  [Fintype J] → [DecidableEq J] → Matrix J J ℝ → Matrix J J ℝ → (J → ℝ) → ℝ → ℝ → DDM.Refresh.State J → (J → ℝ) → Prop",
+      "formula": null,
+      "source_code": "def passes (N P : Matrix J J ℝ) (b : J → ℝ) (β η : ℝ) (p : State J) (h : J → ℝ) :=\n  bound N P β p.1 p.2.1 h ≤ η^2 * Q N (candidate N b p h)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "passes",
+      "related_sources": [
+        "ingrad",
+        "no",
+        "deep"
+      ],
+      "source_status": "background_only",
+      "source_theorem_number": null,
+      "year": null,
+      "proof_summary": "保留最近一次准确的界面反力。新候选仅预测从该点到当前位移的反力增量。未通过上界检验时刷新缓存。",
+      "summary_scope": "module",
+      "upstream": [
+        "DDM.MatrixEnergy.Q",
+        "DDM.Refresh.State",
+        "DDM.Refresh.bound",
+        "DDM.Refresh.candidate"
+      ],
+      "downstream": [
+        "DDM.Refresh.advance",
+        "DDM.Refresh.advance.eq_1",
+        "DDM.Refresh.shadow",
+        "DDM.Refresh.shadow.eq_1",
+        "DDM.Refresh.transition"
+      ]
+    },
+    {
       "id": "DDM.Schur.energy_split",
       "module": "Schur",
       "line": 38,
@@ -5044,7 +5404,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "energy_split",
@@ -5089,7 +5449,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "inner_row",
@@ -5133,7 +5493,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "invariant",
@@ -5175,7 +5535,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "extremizer",
@@ -5219,7 +5579,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "guarded_run",
@@ -5256,7 +5616,7 @@
       "formula": null,
       "source_code": "def dot (ids : List I) (u v : I → R) : R :=\n  match ids with\n  | [] => 0\n  | i::tail => u i * v i + dot tail u v",
       "axioms": [],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dot",
@@ -5306,7 +5666,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "F",
@@ -5358,7 +5718,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "biased",
@@ -5402,7 +5762,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "z",
@@ -5442,7 +5802,7 @@
       "formula": null,
       "source_code": "def copies (t : R) : Nat → R\n  | 0 => 0\n  | n+1 => copies t n + t",
       "axioms": [],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "copies",
@@ -5488,7 +5848,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "relaxation_iff",
@@ -5533,7 +5893,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "overlap_exact",
@@ -5571,7 +5931,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "overlap_decay",
@@ -5617,7 +5977,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "affine_exact",
@@ -5660,7 +6020,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "aitken_eq_iqn",
@@ -5702,7 +6062,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "wellposed",
@@ -5721,7 +6081,8 @@
         "DDM.Interface.reaction"
       ],
       "downstream": [
-        "DDM.MatrixEnergy.closed_loop"
+        "DDM.MatrixEnergy.closed_loop",
+        "DDM.Refresh.cached_limit"
       ]
     },
     {
@@ -5743,7 +6104,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "fixed_iff",
@@ -5785,7 +6146,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "fallback",
@@ -5806,7 +6167,8 @@
         "DDM.MatrixEnergy.proposal"
       ],
       "downstream": [
-        "DDM.MatrixEnergy.safe_accepts"
+        "DDM.MatrixEnergy.safe_accepts",
+        "DDM.Refresh.transition"
       ]
     },
     {
@@ -5828,7 +6190,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "safe",
@@ -5876,7 +6238,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "correction",
@@ -5919,7 +6281,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dn_form",
@@ -5962,7 +6324,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "learned",
@@ -6008,7 +6370,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "stopped",
@@ -6046,7 +6408,7 @@
       "formula": null,
       "source_code": "def run (D N f ω x : R) : Nat → R\n  | 0 => x\n  | n+1 => step D N f ω (run D N f ω x n) 0",
       "axioms": [],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "run",
@@ -6094,7 +6456,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "force_mix",
@@ -6137,7 +6499,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "hybrid_error",
@@ -6184,7 +6546,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "anchored",
@@ -6227,7 +6589,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "overlap_worst",
@@ -6272,7 +6634,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "modal_iff",
@@ -6318,7 +6680,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "parallel_bound",
@@ -6364,7 +6726,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "contract",
@@ -6409,7 +6771,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dropEnergy",
@@ -6454,7 +6816,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "reference_bound",
@@ -6498,7 +6860,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "rescaling",
@@ -6521,6 +6883,49 @@
       "downstream": []
     },
     {
+      "id": "DDM.Refresh.two_terms",
+      "module": "Refresh",
+      "line": 17,
+      "kind": "theorem",
+      "title": "两项能量和上界",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/Refresh.lean",
+      "lean_declaration": "DDM.Refresh.two_terms",
+      "statement": "∀ {J : Type u_1} [inst : Fintype J] {N : Matrix J J ℝ},\n  N.PosDef → ∀ (s u : J → ℝ), DDM.MatrixEnergy.Q N (s + u) ≤ 2 * (DDM.MatrixEnergy.Q N s + DDM.MatrixEnergy.Q N u)",
+      "assumptions": "∀ {J : Type u_1} [inst : Fintype J] {N : Matrix J J ℝ},\n  N.PosDef → ∀ (s u : J → ℝ), DDM.MatrixEnergy.Q N (s + u) ≤ 2 * (DDM.MatrixEnergy.Q N s + DDM.MatrixEnergy.Q N u)",
+      "formula": null,
+      "source_code": "theorem two_terms (hn : N.PosDef) (s u : J → ℝ) :\n    Q N (s+u) ≤ 2*(Q N s + Q N u) := by\n  have h := nonneg hn.posSemidef (s-u)\n  rw [MatrixEnergy.diff hn] at h\n  have he := expand hn s u (-1)\n  rw [neg_one_smul, sub_neg_eq_add] at he\n  linarith only [h,he]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "two_terms",
+      "related_sources": [
+        "ingrad",
+        "no",
+        "deep"
+      ],
+      "source_status": "background_only",
+      "source_theorem_number": null,
+      "year": null,
+      "proof_summary": "保留最近一次准确的界面反力。新候选仅预测从该点到当前位移的反力增量。未通过上界检验时刷新缓存。",
+      "summary_scope": "module",
+      "upstream": [
+        "DDM.MatrixEnergy.Q",
+        "DDM.MatrixEnergy.diff",
+        "DDM.MatrixEnergy.expand",
+        "DDM.MatrixEnergy.nonneg"
+      ],
+      "downstream": [
+        "DDM.Refresh.dominates"
+      ]
+    },
+    {
       "id": "DDM.Modes.robin_optimum",
       "module": "Modes",
       "line": 83,
@@ -6539,7 +6944,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "robin_optimum",
@@ -6579,7 +6984,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "balance_iff",
@@ -6623,7 +7028,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "certificate",
@@ -6664,7 +7069,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "additive_contract",
@@ -6693,6 +7098,149 @@
       ]
     },
     {
+      "id": "DDM.Refresh.proposal_eq",
+      "module": "Refresh",
+      "line": 56,
+      "kind": "theorem",
+      "title": "提议与真实偏差模型一致",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/Refresh.lean",
+      "lean_declaration": "DDM.Refresh.proposal_eq",
+      "statement": "∀ {J : Type u_1} [inst : Fintype J] {N D : Matrix J J ℝ} [inst_1 : DecidableEq J] (b c : J → ℝ)\n  (p : DDM.Refresh.State J) (h : J → ℝ),\n  DDM.Refresh.valid D c p →\n    DDM.MatrixEnergy.proposal N D b c p.1 (DDM.Refresh.defect D p.1 p.2.1 h) = DDM.Refresh.candidate N b p h",
+      "assumptions": "∀ {J : Type u_1} [inst : Fintype J] {N D : Matrix J J ℝ} [inst_1 : DecidableEq J] (b c : J → ℝ)\n  (p : DDM.Refresh.State J) (h : J → ℝ),\n  DDM.Refresh.valid D c p →\n    DDM.MatrixEnergy.proposal N D b c p.1 (DDM.Refresh.defect D p.1 p.2.1 h) = DDM.Refresh.candidate N b p h",
+      "formula": null,
+      "source_code": "theorem proposal_eq (b c : J → ℝ) (p : State J) (h : J → ℝ) (ok : valid D c p) :\n    proposal N D b c p.1 (defect D p.1 p.2.1 h) = candidate N b p h := by\n  unfold valid at ok\n  rw [proposal, candidate, ok, defect, mulVec_sub]\n  congr 1\n  unfold reaction\n  abel",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "proposal_eq",
+      "related_sources": [
+        "ingrad",
+        "no",
+        "deep"
+      ],
+      "source_status": "background_only",
+      "source_theorem_number": null,
+      "year": null,
+      "proof_summary": "保留最近一次准确的界面反力。新候选仅预测从该点到当前位移的反力增量。未通过上界检验时刷新缓存。",
+      "summary_scope": "module",
+      "upstream": [
+        "DDM.Interface.reaction",
+        "DDM.MatrixEnergy.proposal",
+        "DDM.MatrixEnergy.proposal.eq_1",
+        "DDM.Refresh.State",
+        "DDM.Refresh.candidate",
+        "DDM.Refresh.candidate.eq_1",
+        "DDM.Refresh.defect",
+        "DDM.Refresh.defect.eq_1",
+        "DDM.Refresh.valid",
+        "_private.DDM.Refresh.0.DDM.Refresh.proposal_eq._abel_1_3"
+      ],
+      "downstream": [
+        "DDM.Refresh.transition"
+      ]
+    },
+    {
+      "id": "DDM.Refresh.advance",
+      "module": "Refresh",
+      "line": 66,
+      "kind": "definition",
+      "title": "更新或刷新",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/Refresh.lean",
+      "lean_declaration": "DDM.Refresh.advance",
+      "statement": "{J : Type u_1} →\n  [Fintype J] →\n    [DecidableEq J] →\n      Matrix J J ℝ →\n        Matrix J J ℝ →\n          Matrix J J ℝ → (J → ℝ) → (J → ℝ) → ℝ → ℝ → ℝ → DDM.Refresh.State J → (J → ℝ) → DDM.Refresh.State J",
+      "assumptions": "{J : Type u_1} →\n  [Fintype J] →\n    [DecidableEq J] →\n      Matrix J J ℝ →\n        Matrix J J ℝ →\n          Matrix J J ℝ → (J → ℝ) → (J → ℝ) → ℝ → ℝ → ℝ → DDM.Refresh.State J → (J → ℝ) → DDM.Refresh.State J",
+      "formula": null,
+      "source_code": "def advance (N D P : Matrix J J ℝ) (b c : J → ℝ) (β η ω : ℝ) (p : State J) (h : J → ℝ) :\n    State J :=\n  if passes N P b β η p h then\n    (p.1 - ω • candidate N b p h,p.2)\n  else\n    (Interface.step N D b c p.1 0 ω,p.1,reaction D c p.1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "advance",
+      "related_sources": [
+        "ingrad",
+        "no",
+        "deep"
+      ],
+      "source_status": "background_only",
+      "source_theorem_number": null,
+      "year": null,
+      "proof_summary": "保留最近一次准确的界面反力。新候选仅预测从该点到当前位移的反力增量。未通过上界检验时刷新缓存。",
+      "summary_scope": "module",
+      "upstream": [
+        "DDM.Interface.reaction",
+        "DDM.Interface.step",
+        "DDM.Refresh.State",
+        "DDM.Refresh.candidate",
+        "DDM.Refresh.passes"
+      ],
+      "downstream": [
+        "DDM.Refresh.advance.eq_1",
+        "DDM.Refresh.cached_limit",
+        "DDM.Refresh.run._f",
+        "DDM.Refresh.run._sunfold",
+        "DDM.Refresh.run._unsafe_rec",
+        "DDM.Refresh.run.eq_2",
+        "DDM.Refresh.transition"
+      ]
+    },
+    {
+      "id": "DDM.Refresh.shadow",
+      "module": "Refresh",
+      "line": 73,
+      "kind": "definition",
+      "title": "证明中使用的实际偏差",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/Refresh.lean",
+      "lean_declaration": "DDM.Refresh.shadow",
+      "statement": "{J : Type u_1} →\n  [Fintype J] →\n    [DecidableEq J] →\n      Matrix J J ℝ → Matrix J J ℝ → Matrix J J ℝ → (J → ℝ) → ℝ → ℝ → DDM.Refresh.State J → (J → ℝ) → J → ℝ",
+      "assumptions": "{J : Type u_1} →\n  [Fintype J] →\n    [DecidableEq J] →\n      Matrix J J ℝ → Matrix J J ℝ → Matrix J J ℝ → (J → ℝ) → ℝ → ℝ → DDM.Refresh.State J → (J → ℝ) → J → ℝ",
+      "formula": null,
+      "source_code": "def shadow (N D P : Matrix J J ℝ) (b : J → ℝ) (β η : ℝ) (p : State J) (h : J → ℝ) :=\n  if passes N P b β η p h then defect D p.1 p.2.1 h else 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "shadow",
+      "related_sources": [
+        "ingrad",
+        "no",
+        "deep"
+      ],
+      "source_status": "background_only",
+      "source_theorem_number": null,
+      "year": null,
+      "proof_summary": "保留最近一次准确的界面反力。新候选仅预测从该点到当前位移的反力增量。未通过上界检验时刷新缓存。",
+      "summary_scope": "module",
+      "upstream": [
+        "DDM.Refresh.State",
+        "DDM.Refresh.defect",
+        "DDM.Refresh.passes"
+      ],
+      "downstream": [
+        "DDM.Refresh.cached_limit",
+        "DDM.Refresh.shadow.eq_1",
+        "DDM.Refresh.transition"
+      ]
+    },
+    {
       "id": "DDM.Schur.harmonic_value",
       "module": "Schur",
       "line": 46,
@@ -6711,7 +7259,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "harmonic_value",
@@ -6755,7 +7303,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "recovered_reaction",
@@ -6802,7 +7350,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "condensation",
@@ -6846,7 +7394,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "amplitude",
@@ -6887,7 +7435,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "local_limit",
@@ -6926,7 +7474,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "sharp",
@@ -6964,7 +7512,7 @@
       "formula": null,
       "source_code": "def norm2 (ids : List I) (u : I → R) := dot ids u u",
       "axioms": [],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "norm2",
@@ -7015,7 +7563,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "backup",
@@ -7058,7 +7606,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "proposal",
@@ -7097,7 +7645,7 @@
       "formula": null,
       "source_code": "def Arch (R : Type) [Field R] [LT R] : Prop :=\n  ∀ d B : R, 0 < d → ∃ n : Nat, B < copies d n",
       "axioms": [],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Arch",
@@ -7138,7 +7686,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "bias_survives",
@@ -7178,7 +7726,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "physical_fixed",
@@ -7221,7 +7769,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "safe_accepts",
@@ -7264,7 +7812,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dn_worst",
@@ -7308,7 +7856,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "formula",
@@ -7355,7 +7903,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "exact_error",
@@ -7402,7 +7950,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dn_limit",
@@ -7448,7 +7996,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "symmetric_threshold",
@@ -7487,7 +8035,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "admissible",
@@ -7529,7 +8077,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "parallel_limit",
@@ -7570,7 +8118,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "geometric",
@@ -7613,7 +8161,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "compare",
@@ -7657,7 +8205,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "matched_step",
@@ -7681,6 +8229,54 @@
       "downstream": []
     },
     {
+      "id": "DDM.Refresh.dominates",
+      "module": "Refresh",
+      "line": 35,
+      "kind": "theorem",
+      "title": "在线上界控制真实误差",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/Refresh.lean",
+      "lean_declaration": "DDM.Refresh.dominates",
+      "statement": "∀ {J : Type u_1} [inst : Fintype J] {N D P : Matrix J J ℝ} {β : ℝ} [inst_1 : DecidableEq J],\n  N.PosDef →\n    DDM.Refresh.Certified N D P β →\n      ∀ (x a h : J → ℝ), DDM.MatrixEnergy.Q N (N⁻¹.mulVec (DDM.Refresh.defect D x a h)) ≤ DDM.Refresh.bound N P β x a h",
+      "assumptions": "给定正定 N，P 对 D 的线性近似满足离线二次型界。s 是候选增量与 P(x−a) 的差经 N⁻¹ 作用后的结果。",
+      "formula": "Qₙ(N⁻¹δ) ≤ 2[Qₙ(s)+β²Qₙ(x−a)]",
+      "source_code": "theorem dominates (hn : N.PosDef) (cert : Certified N D P β) (x a h : J → ℝ) :\n    Q N (N⁻¹ *ᵥ defect D x a h) ≤ bound N P β x a h := by\n  have eq : defect D x a h = (h - P *ᵥ (x-a)) + (P-D) *ᵥ (x-a) := by\n    rw [defect,sub_mulVec]\n    abel\n  rw [eq,mulVec_add,bound]\n  exact (two_terms hn _ _).trans (mul_le_mul_of_nonneg_left\n    (add_le_add le_rfl (cert _)) (by norm_num))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "dominates",
+      "related_sources": [
+        "ingrad",
+        "no",
+        "deep"
+      ],
+      "source_status": "background_only",
+      "source_theorem_number": null,
+      "year": null,
+      "proof_summary": "将真实偏差拆成在线可测差值与线性近似误差。对两项使用平方和上界。",
+      "summary_scope": "declaration",
+      "upstream": [
+        "DDM.MatrixEnergy.Q",
+        "DDM.Refresh.Certified",
+        "DDM.Refresh.bound",
+        "DDM.Refresh.bound._proof_1",
+        "DDM.Refresh.bound.eq_1",
+        "DDM.Refresh.defect",
+        "DDM.Refresh.defect.eq_1",
+        "DDM.Refresh.two_terms",
+        "_private.DDM.Refresh.0.DDM.Refresh.dominates._abel_1_2"
+      ],
+      "downstream": [
+        "DDM.Refresh.transition"
+      ]
+    },
+    {
       "id": "DDM.Multisecant.exact",
       "module": "Multisecant",
       "line": 54,
@@ -7699,7 +8295,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "exact",
@@ -7740,7 +8336,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "additive_converge",
@@ -7781,7 +8377,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "minimum",
@@ -7823,7 +8419,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "positive",
@@ -7866,7 +8462,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "unique_minimum",
@@ -7908,7 +8504,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "anchored",
@@ -7943,7 +8539,7 @@
       "formula": null,
       "source_code": "def Strong (ids : List I) (F : (I → R) → I → R) (α : R) :=\n  ∀ x z, α*norm2 ids (diff x z) ≤ dot ids (diff x z) (diff (F x) (F z))",
       "axioms": [],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Strong",
@@ -7982,7 +8578,7 @@
       "formula": null,
       "source_code": "def merit (ids : List I) (F : (I → R) → I → R) (x : I → R) := norm2 ids (F x)",
       "axioms": [],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "merit",
@@ -8027,7 +8623,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "young",
@@ -8068,7 +8664,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "root",
@@ -8109,7 +8705,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "decay_limit",
@@ -8161,7 +8757,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "loop",
@@ -8207,7 +8803,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "adverse_step",
@@ -8259,7 +8855,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "fixed",
@@ -8301,7 +8897,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "slope",
@@ -8343,7 +8939,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "geometric",
@@ -8388,7 +8984,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "one_step",
@@ -8434,7 +9030,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "strict_decay",
@@ -8479,7 +9075,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dn_limit_jac",
@@ -8519,7 +9115,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "converge",
@@ -8562,7 +9158,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "split_drop",
@@ -8608,7 +9204,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "energy_step",
@@ -8636,6 +9232,109 @@
       ]
     },
     {
+      "id": "DDM.Refresh.run",
+      "module": "Refresh",
+      "line": 94,
+      "kind": "definition",
+      "title": "带缓存的迭代",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/Refresh.lean",
+      "lean_declaration": "DDM.Refresh.run",
+      "statement": "{J : Type u_1} →\n  [Fintype J] →\n    [DecidableEq J] →\n      Matrix J J ℝ →\n        Matrix J J ℝ →\n          Matrix J J ℝ →\n            (J → ℝ) → (J → ℝ) → ℝ → ℝ → ℝ → (ℕ → DDM.Refresh.State J → J → ℝ) → (J → ℝ) → ℕ → DDM.Refresh.State J",
+      "assumptions": "{J : Type u_1} →\n  [Fintype J] →\n    [DecidableEq J] →\n      Matrix J J ℝ →\n        Matrix J J ℝ →\n          Matrix J J ℝ →\n            (J → ℝ) → (J → ℝ) → ℝ → ℝ → ℝ → (ℕ → DDM.Refresh.State J → J → ℝ) → (J → ℝ) → ℕ → DDM.Refresh.State J",
+      "formula": null,
+      "source_code": "def run (N D P : Matrix J J ℝ) (b c : J → ℝ) (β η ω : ℝ)\n    (predict : ℕ → State J → J → ℝ) (x : J → ℝ) : ℕ → State J\n  | 0 => (x,x,reaction D c x)\n  | k+1 =>\n    let p := run N D P b c β η ω predict x k\n    advance N D P b c β η ω p (predict k p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "run",
+      "related_sources": [
+        "ingrad",
+        "no",
+        "deep"
+      ],
+      "source_status": "background_only",
+      "source_theorem_number": null,
+      "year": null,
+      "proof_summary": "保留最近一次准确的界面反力。新候选仅预测从该点到当前位移的反力增量。未通过上界检验时刷新缓存。",
+      "summary_scope": "module",
+      "upstream": [
+        "DDM.Refresh.State",
+        "DDM.Refresh.run._f"
+      ],
+      "downstream": [
+        "DDM.Refresh.cached_limit",
+        "DDM.Refresh.run._sunfold",
+        "DDM.Refresh.run.eq_1",
+        "DDM.Refresh.run.eq_2"
+      ]
+    },
+    {
+      "id": "DDM.Refresh.transition",
+      "module": "Refresh",
+      "line": 76,
+      "kind": "theorem",
+      "title": "缓存不变式与安全更新",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/Refresh.lean",
+      "lean_declaration": "DDM.Refresh.transition",
+      "statement": "∀ {J : Type u_1} [inst : Fintype J] {N D P : Matrix J J ℝ} {β : ℝ} [inst_1 : DecidableEq J],\n  N.PosDef →\n    DDM.Refresh.Certified N D P β →\n      ∀ (b c : J → ℝ) (η ω : ℝ) (p : DDM.Refresh.State J) (h : J → ℝ),\n        DDM.Refresh.valid D c p →\n          DDM.Refresh.valid D c (DDM.Refresh.advance N D P b c β η ω p h) ∧\n            DDM.MatrixEnergy.accepts N D b c p.1 (DDM.Refresh.shadow N D P b β η p h) η ∧\n              (DDM.Refresh.advance N D P b c β η ω p h).1 =\n                DDM.Interface.step N D b c p.1 (DDM.Refresh.shadow N D P b β η p h) ω",
+      "assumptions": "准确缓存等于参考位移对应的真实反力，离线界成立，N 正定。",
+      "formula": "缓存有效  ⇒  下轮缓存有效且更新通过验收",
+      "source_code": "theorem transition (hn : N.PosDef) (cert : Certified N D P β)\n    (b c : J → ℝ) (η ω : ℝ) (p : State J) (h : J → ℝ) (ok : valid D c p) :\n    valid D c (advance N D P b c β η ω p h) ∧\n    accepts N D b c p.1 (shadow N D P b β η p h) η ∧\n    (advance N D P b c β η ω p h).1 = Interface.step N D b c p.1 (shadow N D P b β η p h) ω := by\n  rw [advance,shadow]\n  by_cases test : passes N P b β η p h\n  · rw [ite_eq_left test,ite_eq_left test]\n    have eq := proposal_eq (N:=N) b c p h ok\n    refine ⟨ok, ?_, ?_⟩\n    · rw [accepts,eq]\n      exact (dominates hn cert p.1 p.2.1 h).trans test\n    · change p.1 - ω • candidate N b p h =\n        p.1 - ω • proposal N D b c p.1 (defect D p.1 p.2.1 h)\n      rw [eq]\n  · rw [ite_eq_right test,ite_eq_right test]\n    exact ⟨rfl, fallback hn _ _ _ _ _,rfl⟩",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "transition",
+      "related_sources": [
+        "ingrad",
+        "no",
+        "deep"
+      ],
+      "source_status": "background_only",
+      "source_theorem_number": null,
+      "year": null,
+      "proof_summary": "通过时复用缓存并证明真实偏差受控。拒绝时令实际偏差为零，保存准确反力。",
+      "summary_scope": "declaration",
+      "upstream": [
+        "DDM.Interface.reaction",
+        "DDM.Interface.step",
+        "DDM.MatrixEnergy.Q",
+        "DDM.MatrixEnergy.accepts",
+        "DDM.MatrixEnergy.accepts.eq_1",
+        "DDM.MatrixEnergy.fallback",
+        "DDM.MatrixEnergy.proposal",
+        "DDM.Refresh.Certified",
+        "DDM.Refresh.State",
+        "DDM.Refresh.advance",
+        "DDM.Refresh.advance.eq_1",
+        "DDM.Refresh.bound",
+        "DDM.Refresh.candidate",
+        "DDM.Refresh.defect",
+        "DDM.Refresh.dominates",
+        "DDM.Refresh.passes",
+        "DDM.Refresh.proposal_eq",
+        "DDM.Refresh.shadow",
+        "DDM.Refresh.shadow.eq_1",
+        "DDM.Refresh.valid"
+      ],
+      "downstream": [
+        "DDM.Refresh.cached_limit"
+      ]
+    },
+    {
       "id": "DDM.Interface.schur_fixed",
       "module": "Interface",
       "line": 60,
@@ -8654,7 +9353,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "schur_fixed",
@@ -8701,7 +9400,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "coercive",
@@ -8747,7 +9446,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "backup_ratio",
@@ -8793,7 +9492,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "residual_bound",
@@ -8834,7 +9533,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "convergence_iff",
@@ -8888,7 +9587,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "no_local_contraction",
@@ -8927,7 +9626,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "sweep_converge",
@@ -8969,7 +9668,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "drop_nonneg",
@@ -9011,7 +9710,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "accepted_step",
@@ -9058,7 +9757,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "rejected_fixed_point",
@@ -9109,7 +9808,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "true_bound",
@@ -9153,7 +9852,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "obstruction",
@@ -9201,7 +9900,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "one_projection",
@@ -9245,7 +9944,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "converge",
@@ -9270,7 +9969,8 @@
         "DDM.MatrixEnergy.rate_range"
       ],
       "downstream": [
-        "DDM.MatrixEnergy.closed_loop"
+        "DDM.MatrixEnergy.closed_loop",
+        "DDM.Refresh.cached_limit"
       ]
     },
     {
@@ -9292,7 +9992,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "accept",
@@ -9331,7 +10031,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "guarded_error",
@@ -9375,7 +10075,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "sequential_bound",
@@ -9420,7 +10120,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "closed_loop",
@@ -9451,6 +10151,59 @@
       ]
     },
     {
+      "id": "DDM.Refresh.cached_limit",
+      "module": "Refresh",
+      "line": 101,
+      "kind": "theorem",
+      "title": "缓存增量验收的能量收敛",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/Refresh.lean",
+      "lean_declaration": "DDM.Refresh.cached_limit",
+      "statement": "∀ {J : Type u_1} [inst : Fintype J] {N D P : Matrix J J ℝ} {β η ω Λ : ℝ} [inst_1 : DecidableEq J],\n  N.PosDef →\n    D.PosSemidef →\n      1 ≤ Λ →\n        (∀ (u : J → ℝ), DDM.MatrixEnergy.Q (N + D) u ≤ Λ * DDM.MatrixEnergy.Q N u) →\n          DDM.Refresh.Certified N D P β →\n            0 ≤ η →\n              0 < ω →\n                ω * Λ < 2 * (1 - η) →\n                  ∀ (b c : J → ℝ) (predict : ℕ → DDM.Refresh.State J → J → ℝ) (x : J → ℝ),\n                    ∃! z,\n                      DDM.Interface.reaction N b z + DDM.Interface.reaction D c z = 0 ∧\n                        Filter.Tendsto\n                          (fun k => DDM.MatrixEnergy.Q (N + D) ((DDM.Refresh.run N D P b c β η ω predict x k).1 - z))\n                          Filter.atTop (nhds 0)",
+      "assumptions": "矩阵闭环条件和线性近似误差界同时成立，缓存从初始准确反力启动。候选可以依赖步数和状态。",
+      "formula": "ωΛ < 2(1−η)  ⇒  Qₐ(xₙ−z) → 0",
+      "source_code": "theorem cached_limit (hn : N.PosDef) (hd : D.PosSemidef) (hΛ : 1 ≤ Λ)\n    (upper : ∀ u, Q (N+D) u ≤ Λ * Q N u) (cert : Certified N D P β)\n    (hη : 0 ≤ η) (hw : 0 < ω) (hs : ω*Λ < 2*(1-η))\n    (b c : J → ℝ) (predict : ℕ → State J → J → ℝ) (x : J → ℝ) :\n    ∃! z, reaction N b z + reaction D c z = 0 ∧\n      Tendsto (fun k => Q (N+D) ((run N D P b c β η ω predict x k).1 - z)) atTop (𝓝 0) := by\n  let p := run N D P b c β η ω predict x\n  have next (k : ℕ) : p (k+1) = advance N D P b c β η ω (p k) (predict k (p k)) := by\n    unfold p\n    rw [run]\n  have inv (k : ℕ) : valid D c (p k) := by\n    induction k with\n    | zero => unfold p; rw [run]; rfl\n    | succ k ih =>\n      rw [next]\n      exact (transition hn cert b c η ω (p k) _ ih).1\n  have step (k : ℕ) := transition hn cert b c η ω (p k) (predict k (p k)) (inv k)\n  obtain ⟨z,hz,uniq⟩ := Interface.wellposed hn hd b c\n  refine ⟨z, ⟨hz,?_⟩, fun y hy => uniq y hy.1⟩\n  apply MatrixEnergy.converge hn hd hΛ upper hη hw hs b c z\n    ((balance_iff _ _ _ _ _).mp hz) (fun k => (p k).1)\n    (fun k => shadow N D P b β η (p k) (predict k (p k)))\n  · exact fun k => (step k).2.1\n  · intro k\n    rw [next]\n    exact (step k).2.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "cached_limit",
+      "related_sources": [
+        "ingrad",
+        "no",
+        "deep"
+      ],
+      "source_status": "background_only",
+      "source_theorem_number": null,
+      "year": null,
+      "proof_summary": "归纳证明缓存一致性，用实际偏差构造每步均符合相对验收的迭代。复用矩阵收敛定理。",
+      "summary_scope": "declaration",
+      "upstream": [
+        "DDM.Interface.balance_iff",
+        "DDM.Interface.reaction",
+        "DDM.Interface.step",
+        "DDM.Interface.wellposed",
+        "DDM.MatrixEnergy.Q",
+        "DDM.MatrixEnergy.accepts",
+        "DDM.MatrixEnergy.converge",
+        "DDM.Refresh.Certified",
+        "DDM.Refresh.State",
+        "DDM.Refresh.advance",
+        "DDM.Refresh.run",
+        "DDM.Refresh.run.eq_1",
+        "DDM.Refresh.run.eq_2",
+        "DDM.Refresh.shadow",
+        "DDM.Refresh.transition",
+        "DDM.Refresh.valid"
+      ],
+      "downstream": []
+    },
+    {
       "id": "FEMNO.Pair.certified",
       "module": "Pair",
       "line": 48,
@@ -9469,7 +10222,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "certified",
@@ -9520,7 +10273,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "sequential_limit",
@@ -9561,7 +10314,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8",
+      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "assembled_limit",

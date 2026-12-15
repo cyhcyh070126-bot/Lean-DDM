@@ -443,5 +443,33 @@
       "slope": "真解处导数等于负二",
       "no_local_contraction": "任意邻域都不严格收缩"
     }
+  },
+  "Refresh": {
+    "title": "缓存反力与增量验收",
+    "desc": "保留最近一次准确的界面反力。新候选仅预测从该点到当前位移的反力增量。未通过上界检验时刷新缓存。",
+    "formula": "2[Qₙ(s)+β²Qₙ(x−a)] ≤ η²Qₙ(v)",
+    "refs": [
+      "ingrad",
+      "no",
+      "deep"
+    ],
+    "focus": "cached_limit",
+    "names": {
+      "two_terms": "两项能量和上界",
+      "Certified": "离线线性参考误差条件",
+      "bound": "可在线求值的上界",
+      "defect": "反力增量的真实误差",
+      "dominates": "在线上界控制真实误差",
+      "State": "界面位移与参考缓存",
+      "valid": "准确缓存一致性",
+      "candidate": "缓存提议的修正",
+      "passes": "增量验收条件",
+      "proposal_eq": "提议与真实偏差模型一致",
+      "advance": "更新或刷新",
+      "shadow": "证明中使用的实际偏差",
+      "transition": "缓存不变式与安全更新",
+      "run": "带缓存的迭代",
+      "cached_limit": "缓存增量验收的能量收敛"
+    }
   }
 }

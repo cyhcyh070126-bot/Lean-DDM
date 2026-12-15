@@ -118,5 +118,11 @@
     "target": "Sensitivity",
     "kind": "conceptual",
     "evidence": "用小幅高频偏差检验稳定性"
+  },
+  {
+    "source": "MatrixEnergy",
+    "target": "Refresh",
+    "kind": "conceptual",
+    "evidence": "用缓存上界替代当前真实偏差检查"
   }
 ]

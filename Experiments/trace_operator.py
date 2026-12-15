@@ -137,9 +137,24 @@ def simulate(D,N,F,P):
         return float(x@A@x)
     def en(x):
         return float(x@N@x)
+
+    # Cache the exact reaction at an anchor and certify differences.
+    # Offline constant for P-D in the N -> dual N norm. A dense P is
+    # useful here as a reference study, not an acceleration claim.
+    P0=jacobian(np.zeros(n))
+    beta=float(norm(solve(C,solve(C,P0-D).T),2))+1e-8
+    def decision(x,a,Da):
+        # Online rule: neither D@x nor the exact root is an input.
+        jump=surrogate(x)-surrogate(a)
+        cand=solve(N,N@x-f+Da+jump)
+        defect=solve(N,jump-P0@(x-a))
+        majorant=2*(en(defect)+beta**2*en(x-a))
+        return majorant<=ETA**2*en(cand),cand,majorant
     traces={}
-    for mode in ("FE-FE","FE-NO","guarded"):
+    for mode in ("FE-FE","FE-NO","guarded","cached"):
         x=np.zeros(n)
+        anchor=x.copy()
+        Da=np.zeros(n)  # D times the zero initial anchor
         history=[]
         for k in range(STEPS+1):
             res=A@x-f
@@ -151,22 +166,38 @@ def simulate(D,N,F,P):
                 row["action"]="finish"
                 break
             history_x=x
-            delta=surrogate(x)-D@x if mode!="FE-FE" else np.zeros(n)
-            t=solve(N,delta)
-            v=solve(N,res+delta)
-            ok=en(t)<=ETA**2*en(v)
-            row["action"]="reference" if mode=="FE-FE" else "learned"
-            if mode=="guarded" and not ok:
+            if mode=="FE-FE":
+                row["action"]="reference"
                 v=solve(N,res)
-                row["action"]="fallback"
+            elif mode in ("guarded","FE-NO"):
+                raw=surrogate(x)
+                v=solve(N,N@x-f+raw)
+                row["action"]="learned"
+                if mode=="guarded" and en(solve(N,raw-D@x))>ETA**2*en(v):
+                    v=solve(N,res)
+                    row["action"]="fallback"
+            elif mode=="cached":
+                passed,cand,majorant=decision(x,anchor,Da)
+                # Oracle is used separately here for validation and reporting.
+                actual=solve(N,Da+surrogate(x)-surrogate(anchor)-D@x)
+                assert en(actual)<=majorant+1e-18
+                if passed:
+                    row["action"]="accepted_difference"
+                    v=cand
+                else:
+                    anchor=x.copy()
+                    Da=D@anchor
+                    v=solve(N,res)
+                    row["action"]="refresh"
             x=x-omega*v
             if mode!="FE-NO":
                 assert energy(x-z)<=(1-omega)*energy(history_x-z)+1e-13*energy(z)
         traces[mode]=history
     rho=max(abs(np.linalg.eigvals(np.eye(n)-omega*solve(N,N+jacobian(z)))))
+    assert traces["cached"][-1]["residual"]<=TOL
     assert traces["guarded"][-1]["residual"]<=TOL
     assert traces["FE-FE"][-1]["residual"]<=TOL
-    return dict(Lambda=L,omega=omega,eta=ETA,true_reaction_norm=norm(f),
+    return dict(Lambda=L,omega=omega,eta=ETA,beta=beta,true_reaction_norm=norm(f),
                 operator_error_at_root=norm(surrogate(z)-D@z)/norm(D@z),
                 jacobian_error_at_root=norm(jacobian(z)-D,2)/norm(D,2),
                 iteration_spectral_radius_at_root=rho,traces=traces)
@@ -209,7 +240,7 @@ def main():
         dest.write_text(json.dumps(results,indent=2)+"\n",encoding="utf-8",newline="\n")
     print("Test force error",error)
     for mode,rows in results["traces"].items():
-        print(mode,"steps",len(rows)-1,"fallback",sum(r["action"]=="fallback" for r in rows),rows[-1])
+        print(mode,"steps",len(rows)-1,"fallback",sum(r["action"] in ("fallback","refresh") for r in rows),rows[-1])
 
 if __name__=="__main__":
     main()

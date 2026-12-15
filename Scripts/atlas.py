@@ -14,6 +14,7 @@ rows = {
     "DDM.Coupling": ("FEM + operator", 624, 370),
     "DDM.Sensitivity": ("Jacobian stability", 682, 228),
     "DDM.Assembly": ("Trace assembly", 301, 245),
+    "DDM.Refresh": ("Cached increments", 456, 214),
     "DDM.MatrixEnergy": ("Energy safeguard", 423, 337),
     "DDM.Many": ("Finite subspaces", 755, 410),
     "DDM.Interface": ("Dirichlet-Neumann", 346, 470),

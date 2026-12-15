@@ -1415,6 +1415,249 @@
       "status": "kernel_checked"
     },
     {
+      "id": "DDM.Refresh.Certified",
+      "module": "Refresh",
+      "line": 27,
+      "kind": "definition",
+      "title": "离线线性参考误差条件",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Refresh.State",
+      "module": "Refresh",
+      "line": 45,
+      "kind": "definition",
+      "title": "界面位移与参考缓存",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Refresh.advance",
+      "module": "Refresh",
+      "line": 66,
+      "kind": "definition",
+      "title": "更新或刷新",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Refresh.advance.eq_1",
+      "module": "Refresh",
+      "line": null,
+      "kind": "theorem",
+      "title": "eq_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Refresh.bound",
+      "module": "Refresh",
+      "line": 30,
+      "kind": "definition",
+      "title": "可在线求值的上界",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Refresh.bound._proof_1",
+      "module": "Refresh",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Refresh.bound.eq_1",
+      "module": "Refresh",
+      "line": null,
+      "kind": "theorem",
+      "title": "eq_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Refresh.cached_limit",
+      "module": "Refresh",
+      "line": 101,
+      "kind": "theorem",
+      "title": "缓存增量验收的能量收敛",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Refresh.candidate",
+      "module": "Refresh",
+      "line": 50,
+      "kind": "definition",
+      "title": "缓存提议的修正",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Refresh.candidate.eq_1",
+      "module": "Refresh",
+      "line": null,
+      "kind": "theorem",
+      "title": "eq_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Refresh.defect",
+      "module": "Refresh",
+      "line": 33,
+      "kind": "definition",
+      "title": "反力增量的真实误差",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Refresh.defect.eq_1",
+      "module": "Refresh",
+      "line": null,
+      "kind": "theorem",
+      "title": "eq_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Refresh.dominates",
+      "module": "Refresh",
+      "line": 35,
+      "kind": "theorem",
+      "title": "在线上界控制真实误差",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Refresh.passes",
+      "module": "Refresh",
+      "line": 53,
+      "kind": "definition",
+      "title": "增量验收条件",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Refresh.proposal_eq",
+      "module": "Refresh",
+      "line": 56,
+      "kind": "theorem",
+      "title": "提议与真实偏差模型一致",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Refresh.run",
+      "module": "Refresh",
+      "line": 94,
+      "kind": "definition",
+      "title": "带缓存的迭代",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Refresh.run._f",
+      "module": "Refresh",
+      "line": null,
+      "kind": "definition",
+      "title": "_f",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Refresh.run._sunfold",
+      "module": "Refresh",
+      "line": null,
+      "kind": "definition",
+      "title": "_sunfold",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Refresh.run._unsafe_rec",
+      "module": "Refresh",
+      "line": null,
+      "kind": "definition",
+      "title": "_unsafe_rec",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Refresh.run.eq_1",
+      "module": "Refresh",
+      "line": null,
+      "kind": "theorem",
+      "title": "eq_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Refresh.run.eq_2",
+      "module": "Refresh",
+      "line": null,
+      "kind": "theorem",
+      "title": "eq_2",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Refresh.run.match_1",
+      "module": "Refresh",
+      "line": null,
+      "kind": "definition",
+      "title": "match_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Refresh.shadow",
+      "module": "Refresh",
+      "line": 73,
+      "kind": "definition",
+      "title": "证明中使用的实际偏差",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Refresh.shadow.eq_1",
+      "module": "Refresh",
+      "line": null,
+      "kind": "theorem",
+      "title": "eq_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Refresh.transition",
+      "module": "Refresh",
+      "line": 76,
+      "kind": "theorem",
+      "title": "缓存不变式与安全更新",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Refresh.two_terms",
+      "module": "Refresh",
+      "line": 17,
+      "kind": "theorem",
+      "title": "两项能量和上界",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Refresh.valid",
+      "module": "Refresh",
+      "line": 47,
+      "kind": "definition",
+      "title": "准确缓存一致性",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
       "id": "DDM.Robust.Slope",
       "module": "Robust",
       "line": 13,
@@ -3580,6 +3823,24 @@
       "line": null,
       "kind": "theorem",
       "title": "_proof_1_2",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Refresh.0.DDM.Refresh.dominates._abel_1_2",
+      "module": "Refresh",
+      "line": null,
+      "kind": "theorem",
+      "title": "_abel_1_2",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Refresh.0.DDM.Refresh.proposal_eq._abel_1_3",
+      "module": "Refresh",
+      "line": null,
+      "kind": "theorem",
+      "title": "_abel_1_3",
       "generated": true,
       "status": "kernel_checked"
     },
@@ -7447,6 +7708,1119 @@
     {
       "source": "DDM.Projection.sweep",
       "target": "DDM.Projection.sweep_energy",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.Q",
+      "target": "DDM.Refresh.Certified",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.advance",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Interface.reaction",
+      "target": "DDM.Refresh.advance",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Interface.step",
+      "target": "DDM.Refresh.advance",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.advance",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.candidate",
+      "target": "DDM.Refresh.advance",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.passes",
+      "target": "DDM.Refresh.advance",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Interface.reaction",
+      "target": "DDM.Refresh.advance.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Interface.step",
+      "target": "DDM.Refresh.advance.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.advance.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.advance",
+      "target": "DDM.Refresh.advance.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.candidate",
+      "target": "DDM.Refresh.advance.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.passes",
+      "target": "DDM.Refresh.advance.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.advance.eq_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.advance",
+      "target": "DDM.Refresh.advance.eq_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.Q",
+      "target": "DDM.Refresh.bound",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.bound._proof_1",
+      "target": "DDM.Refresh.bound",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.Q",
+      "target": "DDM.Refresh.bound.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.bound",
+      "target": "DDM.Refresh.bound.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.bound._proof_1",
+      "target": "DDM.Refresh.bound.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.bound",
+      "target": "DDM.Refresh.bound.eq_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Interface.reaction",
+      "target": "DDM.Refresh.cached_limit",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.Q",
+      "target": "DDM.Refresh.cached_limit",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.Certified",
+      "target": "DDM.Refresh.cached_limit",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.cached_limit",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.run",
+      "target": "DDM.Refresh.cached_limit",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Interface.balance_iff",
+      "target": "DDM.Refresh.cached_limit",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Interface.reaction",
+      "target": "DDM.Refresh.cached_limit",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Interface.step",
+      "target": "DDM.Refresh.cached_limit",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Interface.wellposed",
+      "target": "DDM.Refresh.cached_limit",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.Q",
+      "target": "DDM.Refresh.cached_limit",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.accepts",
+      "target": "DDM.Refresh.cached_limit",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.converge",
+      "target": "DDM.Refresh.cached_limit",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.Certified",
+      "target": "DDM.Refresh.cached_limit",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.cached_limit",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.advance",
+      "target": "DDM.Refresh.cached_limit",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.run",
+      "target": "DDM.Refresh.cached_limit",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.run.eq_1",
+      "target": "DDM.Refresh.cached_limit",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.run.eq_2",
+      "target": "DDM.Refresh.cached_limit",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.shadow",
+      "target": "DDM.Refresh.cached_limit",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.transition",
+      "target": "DDM.Refresh.cached_limit",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.valid",
+      "target": "DDM.Refresh.cached_limit",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.candidate",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Interface.reaction",
+      "target": "DDM.Refresh.candidate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.candidate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Interface.reaction",
+      "target": "DDM.Refresh.candidate.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.candidate.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.candidate",
+      "target": "DDM.Refresh.candidate.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.candidate.eq_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.candidate",
+      "target": "DDM.Refresh.candidate.eq_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.defect",
+      "target": "DDM.Refresh.defect.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.defect",
+      "target": "DDM.Refresh.defect.eq_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.Q",
+      "target": "DDM.Refresh.dominates",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.Certified",
+      "target": "DDM.Refresh.dominates",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.bound",
+      "target": "DDM.Refresh.dominates",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.defect",
+      "target": "DDM.Refresh.dominates",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.Q",
+      "target": "DDM.Refresh.dominates",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.Certified",
+      "target": "DDM.Refresh.dominates",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.bound",
+      "target": "DDM.Refresh.dominates",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.bound._proof_1",
+      "target": "DDM.Refresh.dominates",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.bound.eq_1",
+      "target": "DDM.Refresh.dominates",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.defect",
+      "target": "DDM.Refresh.dominates",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.defect.eq_1",
+      "target": "DDM.Refresh.dominates",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.two_terms",
+      "target": "DDM.Refresh.dominates",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Refresh.0.DDM.Refresh.dominates._abel_1_2",
+      "target": "DDM.Refresh.dominates",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.passes",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.Q",
+      "target": "DDM.Refresh.passes",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.passes",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.bound",
+      "target": "DDM.Refresh.passes",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.candidate",
+      "target": "DDM.Refresh.passes",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.proposal",
+      "target": "DDM.Refresh.proposal_eq",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.proposal_eq",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.candidate",
+      "target": "DDM.Refresh.proposal_eq",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.defect",
+      "target": "DDM.Refresh.proposal_eq",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.valid",
+      "target": "DDM.Refresh.proposal_eq",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Interface.reaction",
+      "target": "DDM.Refresh.proposal_eq",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.proposal",
+      "target": "DDM.Refresh.proposal_eq",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.proposal.eq_1",
+      "target": "DDM.Refresh.proposal_eq",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.proposal_eq",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.candidate",
+      "target": "DDM.Refresh.proposal_eq",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.candidate.eq_1",
+      "target": "DDM.Refresh.proposal_eq",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.defect",
+      "target": "DDM.Refresh.proposal_eq",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.defect.eq_1",
+      "target": "DDM.Refresh.proposal_eq",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.valid",
+      "target": "DDM.Refresh.proposal_eq",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Refresh.0.DDM.Refresh.proposal_eq._abel_1_3",
+      "target": "DDM.Refresh.proposal_eq",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.run",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.run",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.run._f",
+      "target": "DDM.Refresh.run",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.run._f",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Interface.reaction",
+      "target": "DDM.Refresh.run._f",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.run._f",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.advance",
+      "target": "DDM.Refresh.run._f",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.run.match_1",
+      "target": "DDM.Refresh.run._f",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.run._sunfold",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Interface.reaction",
+      "target": "DDM.Refresh.run._sunfold",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.run._sunfold",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.advance",
+      "target": "DDM.Refresh.run._sunfold",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.run",
+      "target": "DDM.Refresh.run._sunfold",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.run.match_1",
+      "target": "DDM.Refresh.run._sunfold",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.run._unsafe_rec",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Interface.reaction",
+      "target": "DDM.Refresh.run._unsafe_rec",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.run._unsafe_rec",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.advance",
+      "target": "DDM.Refresh.run._unsafe_rec",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.run.match_1",
+      "target": "DDM.Refresh.run._unsafe_rec",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Interface.reaction",
+      "target": "DDM.Refresh.run.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.run.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.run",
+      "target": "DDM.Refresh.run.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.run.eq_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.run",
+      "target": "DDM.Refresh.run.eq_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.run.eq_2",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.advance",
+      "target": "DDM.Refresh.run.eq_2",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.run",
+      "target": "DDM.Refresh.run.eq_2",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.run.eq_2",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.run",
+      "target": "DDM.Refresh.run.eq_2",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.shadow",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.shadow",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.defect",
+      "target": "DDM.Refresh.shadow",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.passes",
+      "target": "DDM.Refresh.shadow",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.shadow.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.defect",
+      "target": "DDM.Refresh.shadow.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.passes",
+      "target": "DDM.Refresh.shadow.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.shadow",
+      "target": "DDM.Refresh.shadow.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.shadow.eq_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.shadow",
+      "target": "DDM.Refresh.shadow.eq_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Interface.step",
+      "target": "DDM.Refresh.transition",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.accepts",
+      "target": "DDM.Refresh.transition",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.Certified",
+      "target": "DDM.Refresh.transition",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.transition",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.advance",
+      "target": "DDM.Refresh.transition",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.shadow",
+      "target": "DDM.Refresh.transition",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.valid",
+      "target": "DDM.Refresh.transition",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Interface.reaction",
+      "target": "DDM.Refresh.transition",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Interface.step",
+      "target": "DDM.Refresh.transition",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.Q",
+      "target": "DDM.Refresh.transition",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.accepts",
+      "target": "DDM.Refresh.transition",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.accepts.eq_1",
+      "target": "DDM.Refresh.transition",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.fallback",
+      "target": "DDM.Refresh.transition",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.proposal",
+      "target": "DDM.Refresh.transition",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.Certified",
+      "target": "DDM.Refresh.transition",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.transition",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.advance",
+      "target": "DDM.Refresh.transition",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.advance.eq_1",
+      "target": "DDM.Refresh.transition",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.bound",
+      "target": "DDM.Refresh.transition",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.candidate",
+      "target": "DDM.Refresh.transition",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.defect",
+      "target": "DDM.Refresh.transition",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.dominates",
+      "target": "DDM.Refresh.transition",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.passes",
+      "target": "DDM.Refresh.transition",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.proposal_eq",
+      "target": "DDM.Refresh.transition",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.shadow",
+      "target": "DDM.Refresh.transition",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.shadow.eq_1",
+      "target": "DDM.Refresh.transition",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.valid",
+      "target": "DDM.Refresh.transition",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.Q",
+      "target": "DDM.Refresh.two_terms",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.Q",
+      "target": "DDM.Refresh.two_terms",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.diff",
+      "target": "DDM.Refresh.two_terms",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.expand",
+      "target": "DDM.Refresh.two_terms",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.nonneg",
+      "target": "DDM.Refresh.two_terms",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.valid",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Interface.reaction",
+      "target": "DDM.Refresh.valid",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "DDM.Refresh.valid",
       "kind": "formal_proof",
       "direct": true,
       "evidence": "Verification/kernel.json#bodyRefs"
@@ -12063,6 +13437,20 @@
       "kind": "formal_proof",
       "direct": true,
       "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "_private.DDM.Refresh.0.DDM.Refresh.proposal_eq._abel_1_3",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.State",
+      "target": "_private.DDM.Refresh.0.DDM.Refresh.proposal_eq._abel_1_3",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
     }
   ],
   "recursion": [
@@ -12076,6 +13464,13 @@
     {
       "source": "DDM.MatrixEnergy.loop._unsafe_rec",
       "target": "DDM.MatrixEnergy.loop._unsafe_rec",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.run._unsafe_rec",
+      "target": "DDM.Refresh.run._unsafe_rec",
       "kind": "formal_proof",
       "direct": true,
       "evidence": "Verification/kernel.json#bodyRefs"
@@ -12158,6 +13553,11 @@
     "DDM.Projection.additive._proof_1",
     "DDM.Projection.galerkin",
     "DDM.Projection.weak_solution",
+    "DDM.Refresh.State",
+    "DDM.Refresh.bound._proof_1",
+    "DDM.Refresh.defect",
+    "_private.DDM.Refresh.0.DDM.Refresh.dominates._abel_1_2",
+    "DDM.Refresh.run.match_1",
     "_private.DDM.Schur.0.DDM.Schur.condensed_row._abel_1_4",
     "DDM.Schur.energy",
     "DDM.Schur.interior_pos",
@@ -12245,6 +13645,7 @@
     "DDM.MatrixEnergy.proposal",
     "DDM.MatrixEnergy.Q.eq_1",
     "DDM.MatrixEnergy.nonneg",
+    "DDM.Refresh.Certified",
     "DDM.Assembly.reactions",
     "DDM.Robust.mix.eq_1",
     "FEMNO.step",
@@ -12283,6 +13684,11 @@
     "DDM.Projection.lower_of_stable",
     "DDM.Projection.additive",
     "DDM.Projection.cea",
+    "DDM.Refresh.candidate",
+    "DDM.Refresh.valid",
+    "_private.DDM.Refresh.0.DDM.Refresh.proposal_eq._abel_1_3",
+    "DDM.Refresh.bound",
+    "DDM.Refresh.defect.eq_1",
     "DDM.Schur.energy.eq_1",
     "DDM.Schur.interior_unit",
     "DDM.Sensitivity.ripple",
@@ -12352,6 +13758,9 @@
     "DDM.Multisecant.accounting",
     "DDM.Projection.additive.congr_simp",
     "DDM.Projection.additive.eq_1",
+    "DDM.Refresh.candidate.eq_1",
+    "DDM.Refresh.bound.eq_1",
+    "DDM.Refresh.passes",
     "DDM.Schur.energy_split",
     "DDM.Schur.inner_row",
     "DDM.Sensitivity.ripple.eq_1",
@@ -12394,10 +13803,14 @@
     "DDM.Many.sequential.eq_2",
     "DDM.MatrixEnergy.reference_bound",
     "DDM.MatrixEnergy.rescaling",
+    "DDM.Refresh.two_terms",
     "DDM.Modes.robin_optimum",
     "DDM.Multisecant.balance_iff",
     "DDM.Multisecant.certificate",
     "DDM.Projection.additive_contract",
+    "DDM.Refresh.proposal_eq",
+    "DDM.Refresh.advance",
+    "DDM.Refresh.shadow",
     "DDM.Schur.harmonic_value",
     "DDM.Interface.recovered_reaction",
     "DDM.Schur.condensation",
@@ -12445,8 +13858,13 @@
     "DDM.Many.dropEnergy.eq_1",
     "DDM.MatrixEnergy.compare",
     "DDM.MatrixEnergy.matched_step",
+    "DDM.Refresh.dominates",
     "DDM.Multisecant.exact",
     "DDM.Projection.additive_converge",
+    "DDM.Refresh.advance.eq_1",
+    "DDM.Refresh.run._f",
+    "DDM.Refresh.run._unsafe_rec",
+    "DDM.Refresh.shadow.eq_1",
     "DDM.Schur.minimum",
     "DDM.Schur.positive",
     "DDM.Schur.unique_minimum",
@@ -12473,6 +13891,8 @@
     "DDM.Projection.converge",
     "DDM.Many.split_drop",
     "DDM.MatrixEnergy.energy_step",
+    "DDM.Refresh.run",
+    "DDM.Refresh.transition",
     "DDM.Interface.schur_fixed",
     "FEMNO.Pair.coercive",
     "FEMNO.Interface.merit.eq_1",
@@ -12490,6 +13910,9 @@
     "DDM.Projection.sweep_converge",
     "DDM.Many.drop_nonneg",
     "DDM.MatrixEnergy.accepted_step",
+    "DDM.Refresh.run._sunfold",
+    "DDM.Refresh.run.eq_1",
+    "DDM.Refresh.run.eq_2",
     "FEMNO.Pair.rejected_fixed_point",
     "FEMNO.Interface.true_bound",
     "DDM.MatrixEnergy.obstruction",
@@ -12499,9 +13922,10 @@
     "FEMNO.Interface.guarded_error",
     "DDM.Many.sequential_bound",
     "DDM.MatrixEnergy.closed_loop",
+    "DDM.Refresh.cached_limit",
     "FEMNO.Pair.certified",
     "DDM.Many.sequential_limit",
     "DDM.Assembly.assembled_limit"
   ],
-  "commit": "f85b9e5909c13d6a9d997840f723280dc46caaf8"
+  "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5"
 }
