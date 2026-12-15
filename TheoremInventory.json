@@ -293,11 +293,13 @@
     "origins": {
       "id": "origins",
       "year": 2014,
-      "title": "Martin J. Gander, Gerhard Wanner · The Origins of the Alternating Schwarz Method",
-      "level": "书目核验",
-      "url": "https://doi.org/10.1007/978-3-319-05789-7_46",
+      "title": "M. J. Gander, G. Wanner · The Origins of the Alternating Schwarz Method",
+      "level": "原文定位",
+      "url": "https://www.unige.ch/~gander/Preprints/gander_mini_11.pdf",
       "doi": "10.1007/978-3-319-05789-7_46",
-      "location": "历史脉络，pp. 487–495。"
+      "location": "作者稿 p.7 图 5、p.8 文献 18–19。出版版 pp.487–495。",
+      "pages": 8,
+      "sha256": "a359147eecb9e763cb90fc8cba80a0bde9efa50870084481c9b855fe1edc60fb"
     },
     "zan": {
       "id": "zan",
@@ -331,6 +333,62 @@
       "location": "cauchySeq_of_le_geometric 与 dist_le_of_le_geometric_of_tendsto",
       "level": "源码核对",
       "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/SpecificLimits/Basic.lean"
+    },
+    "bab": {
+      "id": "bab",
+      "year": 1958,
+      "title": "I. Babuška · On Schwarz’ algorithms in partial differential equations of mathematical physics",
+      "url": "https://dml.cz/bitstream/handle/10338.dmlcz/100308/CzechMathJ_08-1958-3_2.pdf",
+      "pages": 17,
+      "level": "原文定位",
+      "location": "pp.328–332、343。§1 定理 1、推论、定理 2 及推论。整轮极限、交替最小化与稠密条件。",
+      "sha256": "187bf4fe39a567a7b2508d61997ab4e60342c5a378803ec5c1eb255e63849ab1",
+      "doi": "10.21136/cmj.1958.100308"
+    },
+    "bmr": {
+      "id": "bmr",
+      "year": 2004,
+      "title": "H. H. Bauschke, E. Matoušková, S. Reich · Projection and proximal point methods: convergence results and counterexamples",
+      "url": "https://www.math.toronto.edu/almut/MAT1000/P1P2-2004.pdf",
+      "pages": 24,
+      "level": "原文定位",
+      "location": "p.721，Theorem 3.1，式 (8)–(11)。局部采用整轮版本的几何距离估计。",
+      "sha256": "f4bba3df8eb06ee2c4c01a11c3a74851d0c563b6a29d8bd57495b49b52c695c7",
+      "doi": "10.1016/j.na.2003.10.010"
+    },
+    "prodhist": {
+      "id": "prodhist",
+      "year": 2006,
+      "title": "A. Netyanun, D. C. Solmon · Iterated Products of Projections in Hilbert Space",
+      "url": "https://www.math.utoronto.ca/almut/MAT1000/P1P2-2006.pdf",
+      "pages": 6,
+      "level": "原文定位",
+      "location": "p.644，开头历史及 Theorem 1，末页书目 [13]。有限多空间一般定理尚未复现。",
+      "sha256": "81a7de5fadda6847b76847e97b34de6b94e902e819aa27aa98a2ca65739d07b6"
+    },
+    "sob1936": {
+      "id": "sob1936",
+      "year": 1936,
+      "title": "S. L. Sobolev · L’algorithme de Schwarz dans la théorie de l’élasticité",
+      "level": "二手引文",
+      "location": "经 Babuška 1958 [2] 与 Gander–Wanner [19] 追出。俄法著录页码不同，待核印本。",
+      "url": "https://dml.cz/manakin/handle/10338.dmlcz/100308"
+    },
+    "mik1951": {
+      "id": "mik1951",
+      "year": 1951,
+      "title": "S. G. Mikhlin · Об алгорифме Шварца",
+      "level": "二手引文",
+      "location": "经 Babuška 1958 [4] 回溯。Doklady 77, 569–571。链接为引用来源。",
+      "url": "https://dml.cz/manakin/handle/10338.dmlcz/100308"
+    },
+    "morgen": {
+      "id": "morgen",
+      "year": 1956,
+      "title": "D. Morgenstern · Begründung des alternierenden Verfahrens durch Orthogonalprojektion",
+      "level": "二手引文",
+      "location": "Babuška p.329 及文献 [6]，回溯投影证明的历史。",
+      "url": "https://doi.org/10.1002/zamm.19560360711"
     }
   },
   "records": [
@@ -353,7 +411,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "affine",
@@ -394,7 +452,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "residual",
@@ -438,7 +496,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "secant",
@@ -480,7 +538,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "coeff",
@@ -523,7 +581,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "inverse_error",
@@ -561,7 +619,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "inverse_update",
@@ -599,7 +657,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "horizontal",
@@ -649,7 +707,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "delta",
@@ -700,7 +758,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "box",
@@ -754,7 +812,7 @@
       "formula": null,
       "source_code": "def overlapFactor (L a b : R) := b/a * ((L-a)/(L-b))",
       "axioms": [],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "overlapFactor",
@@ -810,7 +868,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "reaction",
@@ -879,7 +937,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Q",
@@ -948,7 +1006,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "correctLeft",
@@ -1005,7 +1063,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "correctRight",
@@ -1062,7 +1120,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "mix",
@@ -1109,7 +1167,7 @@
       "formula": null,
       "source_code": "def raw (D N f x b : R) := (f-D*x-b)/N",
       "axioms": [],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "raw",
@@ -1155,7 +1213,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Slope",
@@ -1206,7 +1264,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "radius",
@@ -1255,7 +1313,7 @@
       "formula": null,
       "source_code": "def force (D N f x : R) := (D+N)*x-f",
       "axioms": [],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "force",
@@ -1311,7 +1369,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "overlap",
@@ -1354,7 +1412,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "integral",
@@ -1409,7 +1467,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "alternating",
@@ -1446,7 +1504,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "tube",
@@ -1486,7 +1544,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "fixed_bias",
@@ -1523,7 +1581,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "S",
@@ -1574,7 +1632,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "recover",
@@ -1620,7 +1678,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "rhs",
@@ -1665,7 +1723,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Splitting",
@@ -1715,7 +1773,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "capture",
@@ -1761,7 +1819,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "combine",
@@ -1802,7 +1860,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "correct",
@@ -1839,7 +1897,11 @@
         "DDM.Projection.correct.eq_1",
         "DDM.Projection.energy",
         "DDM.Projection.sweep",
-        "DDM.Projection.sweep_energy"
+        "DDM.Projection.sweep.eq_1",
+        "DDM.Projection.sweep_energy",
+        "DDM.VonNeumann.best_iff",
+        "DDM.VonNeumann.minimizing_limit",
+        "DDM.VonNeumann.splitting"
       ]
     },
     {
@@ -1861,7 +1923,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "local_bound",
@@ -1904,7 +1966,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "parallel",
@@ -1947,7 +2009,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "adversary",
@@ -1989,7 +2051,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "proportional",
@@ -2031,7 +2093,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "cross",
@@ -2075,7 +2137,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "worst",
@@ -2118,7 +2180,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "reflect",
@@ -2163,7 +2225,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "mismatch",
@@ -2207,7 +2269,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "residual",
@@ -2252,7 +2314,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "constant_slope",
@@ -2300,7 +2362,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Stable",
@@ -2345,7 +2407,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "galerkin",
@@ -2388,7 +2450,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "weak_solution",
@@ -2434,7 +2496,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "State",
@@ -2492,7 +2554,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "defect",
@@ -2538,7 +2600,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "plus",
@@ -2597,7 +2659,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "denom",
@@ -2651,7 +2713,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "minus",
@@ -2708,7 +2770,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "reflect",
@@ -2763,7 +2825,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "powers",
@@ -2812,7 +2874,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "energy",
@@ -2858,7 +2920,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "interior_pos",
@@ -2904,7 +2966,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "weight_bound",
@@ -2952,7 +3014,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "local_lip",
@@ -2998,7 +3060,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "perturbed",
@@ -3043,7 +3105,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Lip",
@@ -3086,7 +3148,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "radial",
@@ -3110,6 +3172,222 @@
       ]
     },
     {
+      "id": "DDM.VonNeumann.Best",
+      "module": "VonNeumann",
+      "line": 177,
+      "kind": "definition",
+      "title": "所有可行校正中的最小范数",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/VonNeumann.lean",
+      "lean_declaration": "DDM.VonNeumann.Best",
+      "statement": "{V : Type u_1} → [inst : NormedAddCommGroup V] → [inst_1 : InnerProductSpace ℝ V] → Submodule ℝ V → V → V → Prop",
+      "assumptions": "实内积空间，局部校正子空间有正交投影。两列极限要求空间完备并逐轮精确最小化。",
+      "formula": "y−x∈A，∀v∈A, ‖y‖≤‖x+v‖",
+      "source_code": "def Best (A : Submodule ℝ V) (x y : V) : Prop :=\n  y - x ∈ A ∧ ∀ v ∈ A, ‖y‖ ≤ ‖x + v‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "Best",
+      "related_sources": [
+        "bab",
+        "bmr",
+        "prodhist",
+        "li1",
+        "morgen",
+        "mathproj"
+      ],
+      "source_status": "minimization_version",
+      "crosswalk": {
+        "source": "bab",
+        "locator": "§1，印本 pp.331–332，定理 2",
+        "relation": "minimization_version",
+        "scope": "明确写出每一步的可行性和任意竞争向量，推出两列半步的共同极限。",
+        "group": "V5"
+      },
+      "source_theorem_number": null,
+      "source_locator": "§1，印本 pp.331–332，定理 2",
+      "group": "V5",
+      "year": 1958,
+      "proof_summary": "定义可行集与目标。没有预先指定选择投影算法。",
+      "summary_scope": "declaration",
+      "upstream": [],
+      "downstream": [
+        "DDM.VonNeumann.best_iff",
+        "DDM.VonNeumann.minimizing_limit"
+      ]
+    },
+    {
+      "id": "DDM.VonNeumann.inner_keep",
+      "module": "VonNeumann",
+      "line": 23,
+      "kind": "theorem",
+      "title": "沿子空间的内积守恒",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/VonNeumann.lean",
+      "lean_declaration": "DDM.VonNeumann.inner_keep",
+      "statement": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (A : Submodule ℝ V)\n  [inst_2 : A.HasOrthogonalProjection] (x y : V), y ∈ A → inner ℝ (A.starProjection x) y = inner ℝ x y",
+      "assumptions": "实内积空间，A 和 B 都有正交投影。",
+      "formula": "y∈A ⇒ ⟨P_A x,y⟩ = ⟨x,y⟩",
+      "source_code": "theorem inner_keep (x y : V) (hy : y ∈ A) :\n    inner ℝ (A.starProjection x) y = inner ℝ x y := by\n  have h := A.starProjection_inner_eq_zero x y hy\n  rw [inner_sub_left, sub_eq_zero] at h\n  exact h.symm",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "inner_keep",
+      "related_sources": [
+        "bab",
+        "bmr",
+        "prodhist",
+        "li1",
+        "morgen",
+        "mathproj"
+      ],
+      "source_status": "projection_lemma",
+      "crosswalk": {
+        "source": "bmr",
+        "locator": "p.721，§3 式 (8)–(10)",
+        "relation": "projection_lemma",
+        "scope": "用 T=P_B P_A 表示一整轮。对称性只在 B 上主张。",
+        "group": "V1"
+      },
+      "source_theorem_number": null,
+      "source_locator": "p.721，§3 式 (8)–(10)",
+      "group": "V1",
+      "year": 2004,
+      "proof_summary": "将正交投影的残差与 y 的内积展开。",
+      "summary_scope": "declaration",
+      "upstream": [],
+      "downstream": [
+        "DDM.VonNeumann.adjacent",
+        "DDM.VonNeumann.invariant",
+        "DDM.VonNeumann.symmetric"
+      ]
+    },
+    {
+      "id": "DDM.VonNeumann.step",
+      "module": "VonNeumann",
+      "line": 18,
+      "kind": "definition",
+      "title": "先投影到 A 再到 B",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/VonNeumann.lean",
+      "lean_declaration": "DDM.VonNeumann.step",
+      "statement": "{V : Type u_1} →\n  [inst : NormedAddCommGroup V] →\n    [inst_1 : InnerProductSpace ℝ V] →\n      (A B : Submodule ℝ V) → [A.HasOrthogonalProjection] → [B.HasOrthogonalProjection] → V → V",
+      "assumptions": "实内积空间，A 和 B 都有正交投影。",
+      "formula": "Tx = P_B(P_A x)",
+      "source_code": "def step (x : V) : V := B.starProjection (A.starProjection x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "step",
+      "related_sources": [
+        "bab",
+        "bmr",
+        "prodhist",
+        "li1",
+        "morgen",
+        "mathproj"
+      ],
+      "source_status": "projection_lemma",
+      "crosswalk": {
+        "source": "bmr",
+        "locator": "p.721，§3 式 (8)–(10)",
+        "relation": "projection_lemma",
+        "scope": "用 T=P_B P_A 表示一整轮。对称性只在 B 上主张。",
+        "group": "V1"
+      },
+      "source_theorem_number": null,
+      "source_locator": "p.721，§3 式 (8)–(10)",
+      "group": "V1",
+      "year": 2004,
+      "proof_summary": "按式 (8) 合并两个半步。",
+      "summary_scope": "declaration",
+      "upstream": [],
+      "downstream": [
+        "DDM.VonNeumann.adjacent",
+        "DDM.VonNeumann.cauchy",
+        "DDM.VonNeumann.convergence",
+        "DDM.VonNeumann.distance_sq",
+        "DDM.VonNeumann.energy_le",
+        "DDM.VonNeumann.fixed_mem",
+        "DDM.VonNeumann.inner_bound",
+        "DDM.VonNeumann.invariant",
+        "DDM.VonNeumann.member",
+        "DDM.VonNeumann.minimizing_limit",
+        "DDM.VonNeumann.schwarz_limit",
+        "DDM.VonNeumann.step.congr_simp",
+        "DDM.VonNeumann.step.eq_1",
+        "DDM.VonNeumann.symmetric"
+      ]
+    },
+    {
+      "id": "DDM.VonNeumann.closed",
+      "module": "VonNeumann",
+      "line": 112,
+      "kind": "theorem",
+      "title": "可正交投影的子空间闭",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/VonNeumann.lean",
+      "lean_declaration": "DDM.VonNeumann.closed",
+      "statement": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (A : Submodule ℝ V)\n  [A.HasOrthogonalProjection], IsClosed ↑A",
+      "assumptions": "实内积空间，A、B 可正交投影。交集投影和收敛结论另要求完备。",
+      "formula": "A = {x | P_A x = x}",
+      "source_code": "theorem closed : IsClosed (A : Set V) := by\n  have he : (A : Set V) = {x : V | A.starProjection x = x} :=\n    Set.ext fun _ => Submodule.starProjection_eq_self_iff.symm\n  rw [he]\n  exact isClosed_eq A.starProjection.continuous continuous_id",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "closed",
+      "related_sources": [
+        "bab",
+        "bmr",
+        "prodhist",
+        "li1",
+        "morgen",
+        "mathproj"
+      ],
+      "source_status": "real_hilbert_version",
+      "crosswalk": {
+        "source": "bab",
+        "locator": "§1，印本 pp.330–331，定理 1 及 p.330 脚注 1",
+        "relation": "real_hilbert_version",
+        "scope": "逐向量范数收敛，并证明两个半步趋于同一极限。证明参照 2004 年的几何路线。",
+        "group": "V3"
+      },
+      "source_theorem_number": null,
+      "source_locator": "§1，印本 pp.330–331，定理 1 及 p.330 脚注 1",
+      "group": "V3",
+      "year": 1958,
+      "proof_summary": "写成恒等映射与连续投影的等值集。",
+      "summary_scope": "declaration",
+      "upstream": [],
+      "downstream": [
+        "DDM.VonNeumann.projectable"
+      ]
+    },
+    {
       "id": "FEMNO.Interface.diff",
       "module": "Guard",
       "line": 18,
@@ -3124,7 +3402,7 @@
       "formula": null,
       "source_code": "def diff (u v : I → R) (i : I) := u i - v i",
       "axioms": [],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "diff",
@@ -3167,7 +3445,7 @@
       "formula": null,
       "source_code": "def choose (M : X → R) (ρ : R) (old proposal backup : X) : X :=\n  if M proposal ≤ ρ*M old then proposal else backup",
       "axioms": [],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "choose",
@@ -3208,7 +3486,7 @@
       "formula": null,
       "source_code": "abbrev V := Bool → Rat",
       "axioms": [],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "V",
@@ -3255,7 +3533,7 @@
       "formula": null,
       "source_code": "def ids : List Bool := [false,true]",
       "axioms": [],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "ids",
@@ -3298,7 +3576,7 @@
       "formula": null,
       "source_code": "def Vanishes (a : Nat → R) : Prop :=\n  ∀ ε : R, 0 < ε → ∃ n : Nat, ∀ m : Nat, n ≤ m → a m < ε",
       "axioms": [],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Vanishes",
@@ -3336,7 +3614,7 @@
       "formula": null,
       "source_code": "theorem cancel {c x y : R} (hc : c ≠ 0) (he : x*c = y*c) : x = y := by\n  have h := congrArg (fun z => z*c⁻¹) he\n  change x*c*c⁻¹ = y*c*c⁻¹ at h\n  rw [Semiring.mul_assoc, Semiring.mul_assoc y, Field.mul_inv_cancel hc,\n      Semiring.mul_one, Semiring.mul_one] at h\n  exact h",
       "axioms": [],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "cancel",
@@ -3376,7 +3654,7 @@
       "formula": null,
       "source_code": "theorem clear {y : R} (hy : y ≠ 0) (x : R) : x / y * y = x := by\n  rw [Field.div_eq_mul_inv, Semiring.mul_assoc, Field.inv_mul_cancel hy, Semiring.mul_one]",
       "axioms": [],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "clear",
@@ -3420,7 +3698,7 @@
       "formula": null,
       "source_code": "def factor (D N ω : R) := 1 - ω*(D+N)/N",
       "axioms": [],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "factor",
@@ -3473,7 +3751,7 @@
       "formula": null,
       "source_code": "def leftTrace (a b e : R) := b/a * e",
       "axioms": [],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "leftTrace",
@@ -3513,7 +3791,7 @@
       "formula": null,
       "source_code": "def rightTrace (L a b e : R) := (L-a)/(L-b) * e",
       "axioms": [],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "rightTrace",
@@ -3557,7 +3835,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "aitken",
@@ -3599,7 +3877,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "iqn",
@@ -3645,7 +3923,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "scalar_ls",
@@ -3687,7 +3965,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Curves",
@@ -3748,7 +4026,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "series",
@@ -3797,7 +4075,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "gap",
@@ -3844,7 +4122,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "step",
@@ -3903,7 +4181,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "proposal",
@@ -3954,7 +4232,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "nonneg",
@@ -4002,7 +4280,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Certified",
@@ -4049,7 +4327,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "reactions",
@@ -4093,7 +4371,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "symmetric",
@@ -4145,7 +4423,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "adjust",
@@ -4195,7 +4473,7 @@
       "formula": null,
       "source_code": "def step (D N f ω x b : R) := (1-ω)*x + ω*raw D N f x b",
       "axioms": [],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "step",
@@ -4258,7 +4536,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "linear_slope",
@@ -4301,7 +4579,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "upper",
@@ -4347,7 +4625,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "base",
@@ -4409,7 +4687,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "primitive",
@@ -4459,7 +4737,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "exact_limit",
@@ -4501,7 +4779,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "energy",
@@ -4553,7 +4831,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "sweep",
@@ -4580,8 +4858,64 @@
         "DDM.Projection.converge",
         "DDM.Projection.geometric",
         "DDM.Projection.sweep.congr_simp",
+        "DDM.Projection.sweep.eq_1",
         "DDM.Projection.sweep_converge",
-        "DDM.Projection.sweep_energy"
+        "DDM.Projection.sweep_energy",
+        "DDM.VonNeumann.schwarz_dense_iff",
+        "DDM.VonNeumann.schwarz_limit",
+        "DDM.VonNeumann.schwarz_zero_iff"
+      ]
+    },
+    {
+      "id": "DDM.VonNeumann.splitting",
+      "module": "VonNeumann",
+      "line": 181,
+      "kind": "theorem",
+      "title": "校正能量精确分解",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/VonNeumann.lean",
+      "lean_declaration": "DDM.VonNeumann.splitting",
+      "statement": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (A : Submodule ℝ V)\n  [inst_2 : A.HasOrthogonalProjection] (x v : V),\n  v ∈ A → ‖x + v‖ ^ 2 = ‖DDM.Projection.correct A x‖ ^ 2 + ‖A.starProjection x + v‖ ^ 2",
+      "assumptions": "实内积空间，局部校正子空间有正交投影。两列极限要求空间完备并逐轮精确最小化。",
+      "formula": "v∈A ⇒ ‖x+v‖²=‖x−P_A x‖²+‖P_A x+v‖²",
+      "source_code": "theorem splitting (x v : V) (hv : v ∈ A) :\n    ‖x + v‖ ^ 2 = ‖Projection.correct A x‖ ^ 2 + ‖A.starProjection x + v‖ ^ 2 := by\n  have h := A.starProjection_inner_eq_zero x _ (A.add_mem (A.starProjection_apply_mem x) hv)\n  have he := norm_add_sq_real (x - A.starProjection x) (A.starProjection x + v)\n  rw [h, mul_zero, add_zero, ← add_assoc, sub_add_cancel] at he\n  exact he",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "splitting",
+      "related_sources": [
+        "bab",
+        "bmr",
+        "prodhist",
+        "li1",
+        "morgen",
+        "mathproj"
+      ],
+      "source_status": "minimization_version",
+      "crosswalk": {
+        "source": "bab",
+        "locator": "§1，印本 pp.331–332，定理 2",
+        "relation": "minimization_version",
+        "scope": "明确写出每一步的可行性和任意竞争向量，推出两列半步的共同极限。",
+        "group": "V5"
+      },
+      "source_theorem_number": null,
+      "source_locator": "§1，印本 pp.331–332，定理 2",
+      "group": "V5",
+      "year": 1958,
+      "proof_summary": "第二个加数对应的向量在 A 中，故交叉项消失。",
+      "summary_scope": "declaration",
+      "upstream": [
+        "DDM.Projection.correct"
+      ],
+      "downstream": [
+        "DDM.VonNeumann.best_iff"
       ]
     },
     {
@@ -4603,7 +4937,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "lower",
@@ -4649,7 +4983,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "sum_bound",
@@ -4693,7 +5027,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "expand",
@@ -4742,7 +5076,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "rate",
@@ -4789,7 +5123,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "antitone",
@@ -4831,7 +5165,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "monotone",
@@ -4873,7 +5207,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "robin",
@@ -4917,7 +5251,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "gap",
@@ -4963,7 +5297,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "step",
@@ -5008,7 +5342,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "subsequences",
@@ -5058,7 +5392,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Solves",
@@ -5135,7 +5469,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "lower_of_stable",
@@ -5181,7 +5515,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "additive",
@@ -5229,7 +5563,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "cea",
@@ -5277,7 +5611,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "candidate",
@@ -5326,7 +5660,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "valid",
@@ -5372,7 +5706,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "bound",
@@ -5419,7 +5753,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "converges_iff",
@@ -5470,7 +5804,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "interior_unit",
@@ -5514,7 +5848,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "ripple",
@@ -5563,7 +5897,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "radial_lip",
@@ -5588,6 +5922,274 @@
       ]
     },
     {
+      "id": "DDM.VonNeumann.adjacent",
+      "module": "VonNeumann",
+      "line": 40,
+      "kind": "theorem",
+      "title": "相邻迭代的内积界",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/VonNeumann.lean",
+      "lean_declaration": "DDM.VonNeumann.adjacent",
+      "statement": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (A B : Submodule ℝ V)\n  [inst_2 : A.HasOrthogonalProjection] [inst_3 : B.HasOrthogonalProjection],\n  ∀ x ∈ B, ‖DDM.VonNeumann.step A B x‖ ^ 2 ≤ inner ℝ (DDM.VonNeumann.step A B x) x",
+      "assumptions": "实内积空间，A 和 B 都有正交投影。",
+      "formula": "x∈B ⇒ ‖Tx‖² ≤ ⟨Tx,x⟩",
+      "source_code": "theorem adjacent (x : V) (hx : x ∈ B) : ‖step A B x‖ ^ 2 ≤ inner ℝ (step A B x) x := by\n  unfold step\n  rw [inner_keep B _ _ hx, real_inner_comm x,\n      ← inner_keep A x _ (A.starProjection_apply_mem x), real_inner_self_eq_norm_sq]\n  exact pow_le_pow_left₀ (norm_nonneg _) (B.norm_starProjection_apply_le _) 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "adjacent",
+      "related_sources": [
+        "bab",
+        "bmr",
+        "prodhist",
+        "li1",
+        "morgen",
+        "mathproj"
+      ],
+      "source_status": "projection_lemma",
+      "crosswalk": {
+        "source": "bmr",
+        "locator": "p.721，§3 式 (8)–(10)",
+        "relation": "projection_lemma",
+        "scope": "用 T=P_B P_A 表示一整轮。对称性只在 B 上主张。",
+        "group": "V1"
+      },
+      "source_theorem_number": null,
+      "source_locator": "p.721，§3 式 (8)–(10)",
+      "group": "V1",
+      "year": 2004,
+      "proof_summary": "右端等于 ‖P_A x‖²，下一次投影不增加它。",
+      "summary_scope": "declaration",
+      "upstream": [
+        "DDM.VonNeumann.inner_keep",
+        "DDM.VonNeumann.step"
+      ],
+      "downstream": [
+        "DDM.VonNeumann.inner_bound"
+      ]
+    },
+    {
+      "id": "DDM.VonNeumann.energy_le",
+      "module": "VonNeumann",
+      "line": 36,
+      "kind": "theorem",
+      "title": "整轮能量不增",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/VonNeumann.lean",
+      "lean_declaration": "DDM.VonNeumann.energy_le",
+      "statement": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (A B : Submodule ℝ V)\n  [inst_2 : A.HasOrthogonalProjection] [inst_3 : B.HasOrthogonalProjection] (x : V),\n  ‖DDM.VonNeumann.step A B x‖ ^ 2 ≤ ‖x‖ ^ 2",
+      "assumptions": "实内积空间，A 和 B 都有正交投影。",
+      "formula": "‖Tx‖² ≤ ‖x‖²",
+      "source_code": "theorem energy_le (x : V) : ‖step A B x‖ ^ 2 ≤ ‖x‖ ^ 2 :=\n  pow_le_pow_left₀ (norm_nonneg _) ((B.norm_starProjection_apply_le _).trans\n    (A.norm_starProjection_apply_le x)) 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "energy_le",
+      "related_sources": [
+        "bab",
+        "bmr",
+        "prodhist",
+        "li1",
+        "morgen",
+        "mathproj"
+      ],
+      "source_status": "projection_lemma",
+      "crosswalk": {
+        "source": "bmr",
+        "locator": "p.721，§3 式 (8)–(10)",
+        "relation": "projection_lemma",
+        "scope": "用 T=P_B P_A 表示一整轮。对称性只在 B 上主张。",
+        "group": "V1"
+      },
+      "source_theorem_number": null,
+      "source_locator": "p.721，§3 式 (8)–(10)",
+      "group": "V1",
+      "year": 2004,
+      "proof_summary": "连续使用两次正交投影的范数界。",
+      "summary_scope": "declaration",
+      "upstream": [
+        "DDM.VonNeumann.step"
+      ],
+      "downstream": [
+        "DDM.VonNeumann.cauchy",
+        "DDM.VonNeumann.inner_bound"
+      ]
+    },
+    {
+      "id": "DDM.VonNeumann.member",
+      "module": "VonNeumann",
+      "line": 20,
+      "kind": "theorem",
+      "title": "一轮后的归属",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/VonNeumann.lean",
+      "lean_declaration": "DDM.VonNeumann.member",
+      "statement": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (A B : Submodule ℝ V)\n  [inst_2 : A.HasOrthogonalProjection] [inst_3 : B.HasOrthogonalProjection] (x : V), DDM.VonNeumann.step A B x ∈ B",
+      "assumptions": "实内积空间，A 和 B 都有正交投影。",
+      "formula": "Tx ∈ B",
+      "source_code": "theorem member (x : V) : step A B x ∈ B :=\n  B.starProjection_apply_mem _",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "member",
+      "related_sources": [
+        "bab",
+        "bmr",
+        "prodhist",
+        "li1",
+        "morgen",
+        "mathproj"
+      ],
+      "source_status": "projection_lemma",
+      "crosswalk": {
+        "source": "bmr",
+        "locator": "p.721，§3 式 (8)–(10)",
+        "relation": "projection_lemma",
+        "scope": "用 T=P_B P_A 表示一整轮。对称性只在 B 上主张。",
+        "group": "V1"
+      },
+      "source_theorem_number": null,
+      "source_locator": "p.721，§3 式 (8)–(10)",
+      "group": "V1",
+      "year": 2004,
+      "proof_summary": "最外层投影的值必在其子空间中。",
+      "summary_scope": "declaration",
+      "upstream": [
+        "DDM.VonNeumann.step"
+      ],
+      "downstream": [
+        "DDM.VonNeumann.distance_sq",
+        "DDM.VonNeumann.fixed_mem",
+        "DDM.VonNeumann.inner_bound"
+      ]
+    },
+    {
+      "id": "DDM.VonNeumann.symmetric",
+      "module": "VonNeumann",
+      "line": 29,
+      "kind": "theorem",
+      "title": "在第二个子空间上的对称性",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/VonNeumann.lean",
+      "lean_declaration": "DDM.VonNeumann.symmetric",
+      "statement": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (A B : Submodule ℝ V)\n  [inst_2 : A.HasOrthogonalProjection] [inst_3 : B.HasOrthogonalProjection] (x y : V),\n  x ∈ B → y ∈ B → inner ℝ (DDM.VonNeumann.step A B x) y = inner ℝ (DDM.VonNeumann.step A B y) x",
+      "assumptions": "实内积空间，A 和 B 都有正交投影。",
+      "formula": "x,y∈B ⇒ ⟨Tx,y⟩ = ⟨Ty,x⟩",
+      "source_code": "theorem symmetric (x y : V) (hx : x ∈ B) (hy : y ∈ B) :\n    inner ℝ (step A B x) y = inner ℝ (step A B y) x := by\n  unfold step\n  rw [inner_keep B _ _ hy, inner_keep B _ _ hx, real_inner_comm y,\n      ← inner_keep A y _ (A.starProjection_apply_mem x), real_inner_comm,\n      inner_keep A x _ (A.starProjection_apply_mem y), real_inner_comm]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "symmetric",
+      "related_sources": [
+        "bab",
+        "bmr",
+        "prodhist",
+        "li1",
+        "morgen",
+        "mathproj"
+      ],
+      "source_status": "projection_lemma",
+      "crosswalk": {
+        "source": "bmr",
+        "locator": "p.721，§3 式 (8)–(10)",
+        "relation": "projection_lemma",
+        "scope": "用 T=P_B P_A 表示一整轮。对称性只在 B 上主张。",
+        "group": "V1"
+      },
+      "source_theorem_number": null,
+      "source_locator": "p.721，§3 式 (8)–(10)",
+      "group": "V1",
+      "year": 2004,
+      "proof_summary": "两边依次改写成两个 A 投影的内积。",
+      "summary_scope": "declaration",
+      "upstream": [
+        "DDM.VonNeumann.inner_keep",
+        "DDM.VonNeumann.step"
+      ],
+      "downstream": [
+        "DDM.VonNeumann.inner_bound"
+      ]
+    },
+    {
+      "id": "DDM.VonNeumann.projectable",
+      "module": "VonNeumann",
+      "line": 120,
+      "kind": "theorem",
+      "title": "交集上的正交投影存在",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/VonNeumann.lean",
+      "lean_declaration": "DDM.VonNeumann.projectable",
+      "statement": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (A B : Submodule ℝ V)\n  [A.HasOrthogonalProjection] [B.HasOrthogonalProjection] [CompleteSpace V], (A ⊓ B).HasOrthogonalProjection",
+      "assumptions": "实内积空间，A、B 可正交投影。交集投影和收敛结论另要求完备。",
+      "formula": "P_(A∩B) 存在",
+      "source_code": "theorem projectable : (A ⊓ B).HasOrthogonalProjection := by\n  have hc : IsClosed ((A ⊓ B : Submodule ℝ V) : Set V) := (closed A).inter (closed B)\n  let : CompleteSpace ↥(A ⊓ B : Submodule ℝ V) := hc.completeSpace_coe\n  infer_instance",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "projectable",
+      "related_sources": [
+        "bab",
+        "bmr",
+        "prodhist",
+        "li1",
+        "morgen",
+        "mathproj"
+      ],
+      "source_status": "real_hilbert_version",
+      "crosswalk": {
+        "source": "bab",
+        "locator": "§1，印本 pp.330–331，定理 1 及 p.330 脚注 1",
+        "relation": "real_hilbert_version",
+        "scope": "逐向量范数收敛，并证明两个半步趋于同一极限。证明参照 2004 年的几何路线。",
+        "group": "V3"
+      },
+      "source_theorem_number": null,
+      "source_locator": "§1，印本 pp.330–331，定理 1 及 p.330 脚注 1",
+      "group": "V3",
+      "year": 1958,
+      "proof_summary": "闭集的交仍闭，在完备空间中得到子空间完备性并使用 Mathlib 投影存在定理。",
+      "summary_scope": "declaration",
+      "upstream": [
+        "DDM.VonNeumann.closed"
+      ],
+      "downstream": [
+        "DDM.VonNeumann.convergence",
+        "DDM.VonNeumann.minimizing_limit",
+        "DDM.VonNeumann.schwarz_limit",
+        "DDM.VonNeumann.schwarz_zero_iff"
+      ]
+    },
+    {
       "id": "FEMNO.Interface.guard_step",
       "module": "Guard",
       "line": 73,
@@ -5602,7 +6204,7 @@
       "formula": null,
       "source_code": "theorem guard_step (M : X → R) (ρ : R) (x y b : X)\n    (safe : M b ≤ ρ*M x) : M (choose M ρ x y b) ≤ ρ*M x := by\n  unfold choose\n  split <;> assumption",
       "axioms": [],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "guard_step",
@@ -5639,7 +6241,7 @@
       "formula": null,
       "source_code": "def vec (x y : Rat) : V := fun i => if i then y else x",
       "axioms": [],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "vec",
@@ -5687,7 +6289,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "bar_gate",
@@ -5731,7 +6333,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "equilibrium",
@@ -5774,7 +6376,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "factor_eq",
@@ -5817,7 +6419,7 @@
       "formula": null,
       "source_code": "def sweep (L a b e : R) := rightTrace L a b (leftTrace a b e)",
       "axioms": [],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "sweep",
@@ -5864,7 +6466,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "square_iff",
@@ -5916,7 +6518,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "iqn_eq_secant",
@@ -5967,7 +6569,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "unique_ls",
@@ -6009,7 +6611,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "curvature_sub",
@@ -6059,7 +6661,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Harmonic",
@@ -6123,7 +6725,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "at_peak",
@@ -6175,7 +6777,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "negative",
@@ -6227,7 +6829,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "perturb",
@@ -6279,7 +6881,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "balance_iff",
@@ -6327,7 +6929,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "accepts",
@@ -6381,7 +6983,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "scale",
@@ -6426,7 +7028,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "block_certified",
@@ -6472,7 +7074,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dn",
@@ -6519,7 +7121,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "increment",
@@ -6568,7 +7170,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "slope_example",
@@ -6611,7 +7213,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dn_optimum",
@@ -6653,7 +7255,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dn_region",
@@ -6698,7 +7300,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "overlap_region",
@@ -6742,7 +7344,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "orbit_bound",
@@ -6789,7 +7391,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "sharp",
@@ -6838,7 +7440,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "bias_example",
@@ -6883,7 +7485,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "fromFlux",
@@ -6938,7 +7540,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "slopeD",
@@ -6992,7 +7594,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "mixed",
@@ -7050,7 +7652,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "base_deriv",
@@ -7101,7 +7703,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "iteration",
@@ -7145,7 +7747,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "condensed_row",
@@ -7194,7 +7796,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dot_sum",
@@ -7238,7 +7840,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "captured",
@@ -7284,7 +7886,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "sweep_energy",
@@ -7313,6 +7915,60 @@
       ]
     },
     {
+      "id": "DDM.VonNeumann.best_iff",
+      "module": "VonNeumann",
+      "line": 189,
+      "kind": "theorem",
+      "title": "唯一最优更新",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/VonNeumann.lean",
+      "lean_declaration": "DDM.VonNeumann.best_iff",
+      "statement": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (A : Submodule ℝ V)\n  [inst_2 : A.HasOrthogonalProjection] (x y : V), DDM.VonNeumann.Best A x y ↔ y = DDM.Projection.correct A x",
+      "assumptions": "实内积空间，局部校正子空间有正交投影。两列极限要求空间完备并逐轮精确最小化。",
+      "formula": "Best(A,x,y) ↔ y=x−P_A x",
+      "source_code": "theorem best_iff (x y : V) : Best A x y ↔ y = Projection.correct A x := by\n  constructor\n  · rintro ⟨hv, h⟩\n    have hu := h _ (A.neg_mem (A.starProjection_apply_mem x))\n    rw [← sub_eq_add_neg] at hu\n    have he := splitting A x _ hv\n    rw [add_sub_cancel] at he\n    have hsq : ‖y‖^2 ≤ ‖Projection.correct A x‖^2 :=\n      pow_le_pow_left₀ (norm_nonneg _) hu 2\n    have h0 : ‖A.starProjection x + (y - x)‖ ^ 2 = 0 := by\n      linarith only [he, hsq, sq_nonneg ‖A.starProjection x + (y - x)‖]\n    have hz := norm_eq_zero.mp (sq_eq_zero_iff.mp h0)\n    unfold Projection.correct\n    rw [← add_sub_assoc, sub_eq_zero] at hz\n    exact eq_sub_of_add_eq (by rw [add_comm]; exact hz)\n  · rintro rfl\n    refine ⟨?_, fun v hv => (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp ?_⟩\n    · simpa only [Projection.correct, sub_right_comm, sub_self, zero_sub] using\n        A.neg_mem (A.starProjection_apply_mem x)\n    · rw [splitting A x v hv]\n      exact le_add_of_nonneg_right (sq_nonneg _)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "best_iff",
+      "related_sources": [
+        "bab",
+        "bmr",
+        "prodhist",
+        "li1",
+        "morgen",
+        "mathproj"
+      ],
+      "source_status": "minimization_version",
+      "crosswalk": {
+        "source": "bab",
+        "locator": "§1，印本 pp.331–332，定理 2",
+        "relation": "minimization_version",
+        "scope": "明确写出每一步的可行性和任意竞争向量，推出两列半步的共同极限。",
+        "group": "V5"
+      },
+      "source_theorem_number": null,
+      "source_locator": "§1，印本 pp.331–332，定理 2",
+      "group": "V5",
+      "year": 1958,
+      "proof_summary": "与可行校正 −P_A x 比较，能量的非负余项只能为零。反向直接用能量公式。",
+      "summary_scope": "declaration",
+      "upstream": [
+        "DDM.Projection.correct",
+        "DDM.VonNeumann.Best",
+        "DDM.VonNeumann.splitting"
+      ],
+      "downstream": [
+        "DDM.VonNeumann.minimizing_limit"
+      ]
+    },
+    {
       "id": "DDM.Many.sequential",
       "module": "Many",
       "line": 72,
@@ -7331,7 +7987,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "sequential",
@@ -7381,7 +8037,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "diff",
@@ -7429,7 +8085,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "relative",
@@ -7475,7 +8131,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "rate_range",
@@ -7519,7 +8175,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "optimum",
@@ -7560,7 +8216,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "robin_iff",
@@ -7604,7 +8260,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "reachable",
@@ -7646,7 +8302,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "accounting",
@@ -7698,7 +8354,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "two_step_limit",
@@ -7751,7 +8407,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "gradient_gap",
@@ -7804,7 +8460,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "restrict",
@@ -7861,7 +8517,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "correction_data",
@@ -7914,7 +8570,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "passes",
@@ -7964,7 +8620,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "strict",
@@ -8016,7 +8672,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "transparent",
@@ -8065,7 +8721,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "energy_split",
@@ -8118,7 +8774,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "inner_row",
@@ -8165,7 +8821,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "invariant",
@@ -8210,7 +8866,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "extremizer",
@@ -8239,6 +8895,169 @@
       ]
     },
     {
+      "id": "DDM.VonNeumann.fixed_mem",
+      "module": "VonNeumann",
+      "line": 93,
+      "kind": "theorem",
+      "title": "不动点属于交集",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/VonNeumann.lean",
+      "lean_declaration": "DDM.VonNeumann.fixed_mem",
+      "statement": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (A B : Submodule ℝ V)\n  [inst_2 : A.HasOrthogonalProjection] [inst_3 : B.HasOrthogonalProjection] (z : V),\n  DDM.VonNeumann.step A B z = z → z ∈ A ⊓ B",
+      "assumptions": "实内积空间，A、B 可正交投影。交集投影和收敛结论另要求完备。",
+      "formula": "Tz=z ⇒ z∈A∩B",
+      "source_code": "theorem fixed_mem (z : V) (h : step A B z = z) : z ∈ A ⊓ B := by\n  have he := A.norm_sq_eq_add_norm_sq_starProjection z\n  rw [Submodule.starProjection_orthogonal_val] at he\n  have hq : ‖z‖ ^ 2 ≤ ‖A.starProjection z‖ ^ 2 := by\n    calc\n      _ = ‖step A B z‖ ^ 2 := by rw [h]\n      _ ≤ _ := pow_le_pow_left₀ (norm_nonneg _) (B.norm_starProjection_apply_le _) 2\n  have hz : ‖z - A.starProjection z‖ ^ 2 = 0 := by\n    linarith only [sq_nonneg ‖z - A.starProjection z‖, he, hq]\n  have hm := sub_eq_zero.mp (norm_eq_zero.mp (sq_eq_zero_iff.mp hz))\n  exact ⟨Submodule.starProjection_eq_self_iff.mp hm.symm, h ▸ member A B z⟩",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "fixed_mem",
+      "related_sources": [
+        "bab",
+        "bmr",
+        "prodhist",
+        "li1",
+        "morgen",
+        "mathproj"
+      ],
+      "source_status": "real_hilbert_version",
+      "crosswalk": {
+        "source": "bab",
+        "locator": "§1，印本 pp.330–331，定理 1 及 p.330 脚注 1",
+        "relation": "real_hilbert_version",
+        "scope": "逐向量范数收敛，并证明两个半步趋于同一极限。证明参照 2004 年的几何路线。",
+        "group": "V3"
+      },
+      "source_theorem_number": null,
+      "source_locator": "§1，印本 pp.330–331，定理 1 及 p.330 脚注 1",
+      "group": "V3",
+      "year": 1958,
+      "proof_summary": "等范数迫使第一个投影的正交残差为零，第二个投影保证属于 B。",
+      "summary_scope": "declaration",
+      "upstream": [
+        "DDM.VonNeumann.member",
+        "DDM.VonNeumann.step"
+      ],
+      "downstream": [
+        "DDM.VonNeumann.convergence"
+      ]
+    },
+    {
+      "id": "DDM.VonNeumann.invariant",
+      "module": "VonNeumann",
+      "line": 105,
+      "kind": "theorem",
+      "title": "公共方向的分量不变",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/VonNeumann.lean",
+      "lean_declaration": "DDM.VonNeumann.invariant",
+      "statement": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (A B : Submodule ℝ V)\n  [inst_2 : A.HasOrthogonalProjection] [inst_3 : B.HasOrthogonalProjection] (x y : V),\n  y ∈ A ⊓ B → ∀ (n : ℕ), inner ℝ ((DDM.VonNeumann.step A B)^[n] x) y = inner ℝ x y",
+      "assumptions": "实内积空间，A、B 可正交投影。交集投影和收敛结论另要求完备。",
+      "formula": "y∈A∩B ⇒ ⟨Tⁿx,y⟩ = ⟨x,y⟩",
+      "source_code": "theorem invariant (x y : V) (hy : y ∈ A ⊓ B) (n : ℕ) :\n    inner ℝ ((step A B)^[n] x) y = inner ℝ x y := by\n  induction n with\n  | zero => rfl\n  | succ n ih =>\n    rw [Function.iterate_succ_apply', step, inner_keep B _ _ hy.2, inner_keep A _ _ hy.1, ih]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "invariant",
+      "related_sources": [
+        "bab",
+        "bmr",
+        "prodhist",
+        "li1",
+        "morgen",
+        "mathproj"
+      ],
+      "source_status": "real_hilbert_version",
+      "crosswalk": {
+        "source": "bab",
+        "locator": "§1，印本 pp.330–331，定理 1 及 p.330 脚注 1",
+        "relation": "real_hilbert_version",
+        "scope": "逐向量范数收敛，并证明两个半步趋于同一极限。证明参照 2004 年的几何路线。",
+        "group": "V3"
+      },
+      "source_theorem_number": null,
+      "source_locator": "§1，印本 pp.330–331，定理 1 及 p.330 脚注 1",
+      "group": "V3",
+      "year": 1958,
+      "proof_summary": "两次应用投影内积不变性，再对轮数归纳。",
+      "summary_scope": "declaration",
+      "upstream": [
+        "DDM.VonNeumann.inner_keep",
+        "DDM.VonNeumann.step",
+        "DDM.VonNeumann.step.eq_1"
+      ],
+      "downstream": [
+        "DDM.VonNeumann.convergence"
+      ]
+    },
+    {
+      "id": "DDM.VonNeumann.inner_bound",
+      "module": "VonNeumann",
+      "line": 46,
+      "kind": "theorem",
+      "title": "任意间隔的内积界",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/VonNeumann.lean",
+      "lean_declaration": "DDM.VonNeumann.inner_bound",
+      "statement": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (A B : Submodule ℝ V)\n  [inst_2 : A.HasOrthogonalProjection] [inst_3 : B.HasOrthogonalProjection] (j : ℕ),\n  ∀ x ∈ B, ‖(DDM.VonNeumann.step A B)^[j] x‖ ^ 2 ≤ inner ℝ ((DDM.VonNeumann.step A B)^[j] x) x",
+      "assumptions": "实内积空间，A、B 可正交投影。距离估计从第一整轮后开始。",
+      "formula": "x∈B ⇒ ‖Tʲx‖² ≤ ⟨Tʲx,x⟩",
+      "source_code": "theorem inner_bound (j : ℕ) (x : V) (hx : x ∈ B) :\n    ‖(step A B)^[j] x‖ ^ 2 ≤ inner ℝ ((step A B)^[j] x) x := by\n  induction j using Nat.twoStepInduction generalizing x with\n  | zero => simp\n  | one => exact adjacent A B x hx\n  | more j ih _ =>\n    have h := ih (step A B x) (member A B x)\n    rw [← Function.iterate_succ_apply] at h\n    have hb : (step A B)^[j+1] x ∈ B := by\n      rw [Function.iterate_succ_apply']\n      exact member A B _\n    rw [Function.iterate_succ_apply' _ (j+1), symmetric A B _ _ hb hx, real_inner_comm]\n    exact (energy_le A B _).trans h",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "inner_bound",
+      "related_sources": [
+        "bab",
+        "bmr",
+        "prodhist",
+        "li1",
+        "morgen",
+        "mathproj"
+      ],
+      "source_status": "projection_lemma",
+      "crosswalk": {
+        "source": "bmr",
+        "locator": "p.721，Theorem 3.1 证明式 (11)",
+        "relation": "projection_lemma",
+        "scope": "取原式的偶下标；利用 T 在 B 上的对称性按间距做二步归纳。",
+        "group": "V2"
+      },
+      "source_theorem_number": null,
+      "source_locator": "p.721，Theorem 3.1 证明式 (11)",
+      "group": "V2",
+      "year": 2004,
+      "proof_summary": "以间隔零和一为起点，把内积一端的一个 T 移到另一端，归纳间隔减少二。",
+      "summary_scope": "declaration",
+      "upstream": [
+        "DDM.VonNeumann.adjacent",
+        "DDM.VonNeumann.energy_le",
+        "DDM.VonNeumann.member",
+        "DDM.VonNeumann.step",
+        "DDM.VonNeumann.symmetric"
+      ],
+      "downstream": [
+        "DDM.VonNeumann.distance_sq"
+      ]
+    },
+    {
       "id": "FEMNO.Interface.guarded_run",
       "module": "Guard",
       "line": 80,
@@ -8257,7 +9076,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "guarded_run",
@@ -8297,7 +9116,7 @@
       "formula": null,
       "source_code": "def dot (ids : List I) (u v : I → R) : R :=\n  match ids with\n  | [] => 0\n  | i::tail => u i * v i + dot tail u v",
       "axioms": [],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dot",
@@ -8350,7 +9169,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "F",
@@ -8405,7 +9224,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "biased",
@@ -8452,7 +9271,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "z",
@@ -8495,7 +9314,7 @@
       "formula": null,
       "source_code": "def copies (t : R) : Nat → R\n  | 0 => 0\n  | n+1 => copies t n + t",
       "axioms": [],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "copies",
@@ -8544,7 +9363,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "relaxation_iff",
@@ -8592,7 +9411,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "overlap_exact",
@@ -8633,7 +9452,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "overlap_decay",
@@ -8684,7 +9503,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "affine_exact",
@@ -8730,7 +9549,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "aitken_eq_iqn",
@@ -8775,7 +9594,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Alternates",
@@ -8828,7 +9647,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "difference",
@@ -8881,7 +9700,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "narrower",
@@ -8932,7 +9751,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Faces",
@@ -8989,7 +9808,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "opposite",
@@ -9043,7 +9862,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "compare_line",
@@ -9098,7 +9917,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "wellposed",
@@ -9143,7 +9962,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "fixed_iff",
@@ -9188,7 +10007,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "fallback",
@@ -9235,7 +10054,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "safe",
@@ -9286,7 +10105,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "correction",
@@ -9332,7 +10151,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "gram_certified",
@@ -9374,7 +10193,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "symmetric_rate",
@@ -9427,7 +10246,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dn_form",
@@ -9473,7 +10292,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "learned",
@@ -9522,7 +10341,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "stopped",
@@ -9568,7 +10387,7 @@
       "formula": null,
       "source_code": "def run (D N f ω x : R) : Nat → R\n  | 0 => x\n  | n+1 => step D N f ω (run D N f ω x n) 0",
       "axioms": [],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "run",
@@ -9619,7 +10438,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "force_mix",
@@ -9665,7 +10484,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "hybrid_error",
@@ -9715,7 +10534,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "anchored",
@@ -9761,7 +10580,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "overlap_worst",
@@ -9814,7 +10633,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "modal_iff",
@@ -9863,7 +10682,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "solve",
@@ -9969,7 +10788,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "update",
@@ -10023,7 +10842,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "shifted_deriv",
@@ -10076,7 +10895,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "parallel_bound",
@@ -10125,7 +10944,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "contract",
@@ -10173,7 +10992,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dropEnergy",
@@ -10221,7 +11040,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "reference_bound",
@@ -10268,7 +11087,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "rescaling",
@@ -10317,7 +11136,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "two_terms",
@@ -10363,7 +11182,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "robin_optimum",
@@ -10406,7 +11225,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "balance_iff",
@@ -10453,7 +11272,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "certificate",
@@ -10497,7 +11316,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "signed_limit",
@@ -10546,7 +11365,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "affine_gap",
@@ -10601,7 +11420,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "adjustment",
@@ -10655,7 +11474,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dirichlet_corrections",
@@ -10705,7 +11524,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "additive_contract",
@@ -10755,7 +11574,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "proposal_eq",
@@ -10807,7 +11626,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "advance",
@@ -10860,7 +11679,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "shadow",
@@ -10907,7 +11726,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "harmonic_value",
@@ -10954,7 +11773,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "recovered_reaction",
@@ -11004,7 +11823,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "condensation",
@@ -11051,7 +11870,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "amplitude",
@@ -11095,7 +11914,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "local_limit",
@@ -11137,7 +11956,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "sharp",
@@ -11164,6 +11983,61 @@
       ]
     },
     {
+      "id": "DDM.VonNeumann.distance_sq",
+      "module": "VonNeumann",
+      "line": 60,
+      "kind": "theorem",
+      "title": "距离平方受能量下降控制",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/VonNeumann.lean",
+      "lean_declaration": "DDM.VonNeumann.distance_sq",
+      "statement": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (A B : Submodule ℝ V)\n  [inst_2 : A.HasOrthogonalProjection] [inst_3 : B.HasOrthogonalProjection] (x : V) {m n : ℕ},\n  1 ≤ n →\n    n ≤ m →\n      dist ((DDM.VonNeumann.step A B)^[m] x) ((DDM.VonNeumann.step A B)^[n] x) ^ 2 ≤\n        ‖(DDM.VonNeumann.step A B)^[n] x‖ ^ 2 - ‖(DDM.VonNeumann.step A B)^[m] x‖ ^ 2",
+      "assumptions": "实内积空间，A、B 可正交投影。距离估计从第一整轮后开始。",
+      "formula": "m≥n≥1 ⇒ ‖xₘ−xₙ‖² ≤ ‖xₙ‖²−‖xₘ‖²",
+      "source_code": "theorem distance_sq (x : V) {m n : ℕ} (hn : 1 ≤ n) (hm : n ≤ m) :\n    dist ((step A B)^[m] x) ((step A B)^[n] x) ^ 2 ≤\n    ‖(step A B)^[n] x‖ ^ 2 - ‖(step A B)^[m] x‖ ^ 2 := by\n  have hb : (step A B)^[n] x ∈ B := by\n    cases n with\n    | zero => exact False.elim (by omega)\n    | succ k => rw [Function.iterate_succ_apply']; exact member A B _\n  have h := inner_bound A B (m-n) _ hb\n  rw [← Function.iterate_add_apply, Nat.sub_add_cancel hm] at h\n  rw [dist_eq_norm, norm_sub_sq_real]\n  linarith only [h]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "distance_sq",
+      "related_sources": [
+        "bab",
+        "bmr",
+        "prodhist",
+        "li1",
+        "morgen",
+        "mathproj"
+      ],
+      "source_status": "projection_lemma",
+      "crosswalk": {
+        "source": "bmr",
+        "locator": "p.721，Theorem 3.1 证明式 (11)",
+        "relation": "projection_lemma",
+        "scope": "取原式的偶下标；利用 T 在 B 上的对称性按间距做二步归纳。",
+        "group": "V2"
+      },
+      "source_theorem_number": null,
+      "source_locator": "p.721，Theorem 3.1 证明式 (11)",
+      "group": "V2",
+      "year": 2004,
+      "proof_summary": "从第 n 项再迭代 m−n 轮，用前条估计展开距离平方。",
+      "summary_scope": "declaration",
+      "upstream": [
+        "DDM.VonNeumann.inner_bound",
+        "DDM.VonNeumann.member",
+        "DDM.VonNeumann.step",
+        "_private.DDM.VonNeumann.0.DDM.VonNeumann.distance_sq._proof_1_1"
+      ],
+      "downstream": [
+        "DDM.VonNeumann.cauchy"
+      ]
+    },
+    {
       "id": "FEMNO.Interface.norm2",
       "module": "Guard",
       "line": 19,
@@ -11178,7 +12052,7 @@
       "formula": null,
       "source_code": "def norm2 (ids : List I) (u : I → R) := dot ids u u",
       "axioms": [],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "norm2",
@@ -11232,7 +12106,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "backup",
@@ -11278,7 +12152,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "proposal",
@@ -11320,7 +12194,7 @@
       "formula": null,
       "source_code": "def Arch (R : Type) [Field R] [LT R] : Prop :=\n  ∀ d B : R, 0 < d → ∃ n : Nat, B < copies d n",
       "axioms": [],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Arch",
@@ -11364,7 +12238,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "ratio",
@@ -11420,7 +12294,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "bias_survives",
@@ -11463,7 +12337,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Exchange",
@@ -11517,7 +12391,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "compare_abs",
@@ -11572,7 +12446,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "physical_fixed",
@@ -11618,7 +12492,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "safe_accepts",
@@ -11664,7 +12538,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "wider",
@@ -11712,7 +12586,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dn_worst",
@@ -11764,7 +12638,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "formula",
@@ -11814,7 +12688,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "exact_error",
@@ -11864,7 +12738,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dn_limit",
@@ -11913,7 +12787,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "symmetric_threshold",
@@ -11955,7 +12829,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "admissible",
@@ -12000,7 +12874,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "err",
@@ -12052,7 +12926,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "update",
@@ -12107,7 +12981,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "at_left",
@@ -12170,7 +13044,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "left",
@@ -12224,7 +13098,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "right",
@@ -12279,7 +13153,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "advance",
@@ -12333,7 +13207,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "jump",
@@ -12388,7 +13262,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "response",
@@ -12446,7 +13320,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "shifted",
@@ -12502,7 +13376,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "parallel_limit",
@@ -12551,7 +13425,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "geometric",
@@ -12597,7 +13471,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "compare",
@@ -12644,7 +13518,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "matched_step",
@@ -12689,7 +13563,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dominates",
@@ -12740,7 +13614,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "exact",
@@ -12784,7 +13658,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "fixed_left_gap",
@@ -12838,7 +13712,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "slope_gap",
@@ -12893,7 +13767,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "mixed_error",
@@ -12947,7 +13821,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "additive_converge",
@@ -12991,7 +13865,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "minimum",
@@ -13036,7 +13910,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "positive",
@@ -13082,7 +13956,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "unique_minimum",
@@ -13127,7 +14001,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "anchored",
@@ -13151,6 +14025,60 @@
       "downstream": []
     },
     {
+      "id": "DDM.VonNeumann.cauchy",
+      "module": "VonNeumann",
+      "line": 72,
+      "kind": "theorem",
+      "title": "不借助收缩常数证明 Cauchy 性",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/VonNeumann.lean",
+      "lean_declaration": "DDM.VonNeumann.cauchy",
+      "statement": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (A B : Submodule ℝ V)\n  [inst_2 : A.HasOrthogonalProjection] [inst_3 : B.HasOrthogonalProjection] (x : V),\n  CauchySeq fun n => (DDM.VonNeumann.step A B)^[n] x",
+      "assumptions": "实内积空间，A、B 可正交投影。距离估计从第一整轮后开始。",
+      "formula": "(Tⁿx) 是 Cauchy 列",
+      "source_code": "theorem cauchy (x : V) : CauchySeq (fun n : ℕ => (step A B)^[n] x) := by\n  let E (n : ℕ) := ‖(step A B)^[n] x‖ ^ 2\n  have ha : Antitone E := antitone_nat_of_succ_le fun n => by\n    unfold E\n    rw [Function.iterate_succ_apply']\n    exact energy_le A B _\n  have hb : BddBelow (Set.range E) := ⟨0, by\n    rintro _ ⟨n, rfl⟩\n    exact sq_nonneg _⟩\n  refine Metric.cauchySeq_iff'.mpr ?_\n  intro ε he\n  have ht := tendsto_atTop_ciInf ha hb\n  have hl := ht.eventually (gt_mem_nhds (show (⨅ i, E i) < (⨅ i, E i) + ε ^ 2 from\n    lt_add_of_pos_right _ (pow_pos he 2)))\n  obtain ⟨n, hn, h⟩ := ((eventually_ge_atTop 1).and hl).exists\n  refine ⟨n, fun m hm => (sq_lt_sq₀ dist_nonneg he.le).mp ?_⟩\n  apply lt_of_le_of_lt (distance_sq A B x hn hm)\n  change E n - E m < ε ^ 2\n  change E n < _ at h\n  linarith only [h, ciInf_le hb m]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "cauchy",
+      "related_sources": [
+        "bab",
+        "bmr",
+        "prodhist",
+        "li1",
+        "morgen",
+        "mathproj"
+      ],
+      "source_status": "projection_lemma",
+      "crosswalk": {
+        "source": "bmr",
+        "locator": "p.721，Theorem 3.1 证明式 (11)",
+        "relation": "projection_lemma",
+        "scope": "取原式的偶下标；利用 T 在 B 上的对称性按间距做二步归纳。",
+        "group": "V2"
+      },
+      "source_theorem_number": null,
+      "source_locator": "p.721，Theorem 3.1 证明式 (11)",
+      "group": "V2",
+      "year": 2004,
+      "proof_summary": "能量单调有下界，取与下确界相差小于 ε² 的一项，控制所有后续距离。",
+      "summary_scope": "declaration",
+      "upstream": [
+        "DDM.VonNeumann.distance_sq",
+        "DDM.VonNeumann.energy_le",
+        "DDM.VonNeumann.step"
+      ],
+      "downstream": [
+        "DDM.VonNeumann.convergence"
+      ]
+    },
+    {
       "id": "FEMNO.Interface.Strong",
       "module": "Guard",
       "line": 42,
@@ -13165,7 +14093,7 @@
       "formula": null,
       "source_code": "def Strong (ids : List I) (F : (I → R) → I → R) (α : R) :=\n  ∀ x z, α*norm2 ids (diff x z) ≤ dot ids (diff x z) (diff (F x) (F z))",
       "axioms": [],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Strong",
@@ -13207,7 +14135,7 @@
       "formula": null,
       "source_code": "def merit (ids : List I) (F : (I → R) → I → R) (x : I → R) := norm2 ids (F x)",
       "axioms": [],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "merit",
@@ -13255,7 +14183,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "young",
@@ -13299,7 +14227,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "root",
@@ -13343,7 +14271,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "decay_limit",
@@ -13398,7 +14326,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "increments",
@@ -13454,7 +14382,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "overlap_bound",
@@ -13510,7 +14438,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "from_left",
@@ -13562,7 +14490,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "from_right",
@@ -13615,7 +14543,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "loop",
@@ -13664,7 +14592,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "adverse_step",
@@ -13719,7 +14647,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "fixed",
@@ -13764,7 +14692,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "slope",
@@ -13809,7 +14737,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "geometric",
@@ -13857,7 +14785,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "one_step",
@@ -13906,7 +14834,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "strict_decay",
@@ -13954,7 +14882,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dn_limit_jac",
@@ -14002,7 +14930,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "at_right",
@@ -14068,7 +14996,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "send",
@@ -14122,7 +15050,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "traceAt",
@@ -14176,7 +15104,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "halfJump",
@@ -14230,7 +15158,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "nn",
@@ -14288,7 +15216,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "oldWeight",
@@ -14339,7 +15267,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dn",
@@ -14396,7 +15324,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "data_left",
@@ -14450,7 +15378,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "equation",
@@ -14514,7 +15442,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "mixed_data",
@@ -14569,7 +15497,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "converge",
@@ -14615,7 +15543,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "split_drop",
@@ -14664,7 +15592,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "energy_step",
@@ -14713,7 +15641,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "incident_left",
@@ -14766,7 +15694,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "interpolation",
@@ -14819,7 +15747,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "incident_right",
@@ -14872,7 +15800,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "mixed_unique",
@@ -14922,7 +15850,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "run",
@@ -14969,7 +15897,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "transition",
@@ -15031,7 +15959,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "schur_fixed",
@@ -15063,6 +15991,64 @@
       "downstream": []
     },
     {
+      "id": "DDM.VonNeumann.convergence",
+      "module": "VonNeumann",
+      "line": 127,
+      "kind": "theorem",
+      "title": "两次半步都趋于交集投影",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/VonNeumann.lean",
+      "lean_declaration": "DDM.VonNeumann.convergence",
+      "statement": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (A B : Submodule ℝ V)\n  [inst_2 : A.HasOrthogonalProjection] [inst_3 : B.HasOrthogonalProjection] [inst_4 : CompleteSpace V] (x : V),\n  Filter.Tendsto (fun n => (DDM.VonNeumann.step A B)^[n] x) Filter.atTop (nhds ((A ⊓ B).starProjection x)) ∧\n    Filter.Tendsto (fun n => A.starProjection ((DDM.VonNeumann.step A B)^[n] x)) Filter.atTop\n      (nhds ((A ⊓ B).starProjection x))",
+      "assumptions": "实内积空间，A、B 可正交投影。交集投影和收敛结论另要求完备。",
+      "formula": "Tⁿx → P_(A∩B)x，P_A Tⁿx → P_(A∩B)x",
+      "source_code": "theorem convergence (x : V) :\n    Tendsto (fun n : ℕ => (step A B)^[n] x) atTop (𝓝 ((A ⊓ B).starProjection x)) ∧\n    Tendsto (fun n : ℕ => A.starProjection ((step A B)^[n] x)) atTop\n      (𝓝 ((A ⊓ B).starProjection x)) := by\n  obtain ⟨z,hz⟩ := cauchySeq_tendsto_of_complete (cauchy A B x)\n  have hp := (A.starProjection.continuous.tendsto z).comp hz\n  have hstep := (B.starProjection.continuous.tendsto _).comp hp\n  have hshift := (tendsto_add_atTop_iff_nat 1).mpr hz\n  simp only [Function.iterate_succ_apply'] at hshift\n  have hf : step A B z = z := tendsto_nhds_unique hstep hshift\n  have hm := fixed_mem A B z hf\n  have he : (A ⊓ B).starProjection x = z := by\n    refine Submodule.eq_starProjection_of_mem_of_inner_eq_zero hm ?_\n    intro y hy\n    have ht := hz.inner (𝕜 := ℝ) (tendsto_const_nhds (x := y))\n    simp only [invariant A B x y hy] at ht\n    rw [inner_sub_left, sub_eq_zero]\n    exact tendsto_nhds_unique tendsto_const_nhds ht\n  rw [he]\n  rw [Submodule.starProjection_eq_self_iff.mpr hm.1] at hp\n  exact ⟨hz,hp⟩",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "convergence",
+      "related_sources": [
+        "bab",
+        "bmr",
+        "prodhist",
+        "li1",
+        "morgen",
+        "mathproj"
+      ],
+      "source_status": "real_hilbert_version",
+      "crosswalk": {
+        "source": "bab",
+        "locator": "§1，印本 pp.330–331，定理 1 及 p.330 脚注 1",
+        "relation": "real_hilbert_version",
+        "scope": "印本第 330 页定理 1，实 Hilbert 空间版本。结论第一项对应原文整轮极限，第二项另给出半步极限。",
+        "group": "V3",
+        "exact_source_theorem": "1"
+      },
+      "source_theorem_number": "1",
+      "source_locator": "§1，印本 pp.330–331，定理 1 及 p.330 脚注 1",
+      "group": "V3",
+      "year": 1958,
+      "proof_summary": "完备性给出极限。连续性说明它是不动点。传递内积不变量，得到正交投影刻画。",
+      "summary_scope": "declaration",
+      "upstream": [
+        "DDM.VonNeumann.cauchy",
+        "DDM.VonNeumann.fixed_mem",
+        "DDM.VonNeumann.invariant",
+        "DDM.VonNeumann.projectable",
+        "DDM.VonNeumann.step"
+      ],
+      "downstream": [
+        "DDM.VonNeumann.minimizing_limit",
+        "DDM.VonNeumann.schwarz_limit"
+      ]
+    },
+    {
       "id": "FEMNO.Pair.coercive",
       "module": "Pair",
       "line": 23,
@@ -15081,7 +16067,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "coercive",
@@ -15130,7 +16116,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "backup_ratio",
@@ -15179,7 +16165,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "residual_bound",
@@ -15223,7 +16209,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "convergence_iff",
@@ -15280,7 +16266,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "initial",
@@ -15335,7 +16321,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "half_cycle",
@@ -15389,7 +16375,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "no_local_contraction",
@@ -15431,7 +16417,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "swap",
@@ -15485,7 +16471,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "cycle",
@@ -15538,7 +16524,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "simultaneous",
@@ -15590,7 +16576,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "no_overlap",
@@ -15643,7 +16629,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "first",
@@ -15694,7 +16680,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "conversion",
@@ -15749,7 +16735,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "left_flux",
@@ -15804,7 +16790,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "right_flux",
@@ -15858,7 +16844,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "trace_gap",
@@ -15919,7 +16905,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "sweep_converge",
@@ -15964,7 +16950,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "drop_nonneg",
@@ -16009,7 +16995,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "accepted_step",
@@ -16059,7 +17045,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "left_data",
@@ -16118,7 +17104,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "reflected_left",
@@ -16175,7 +17161,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "unique_left",
@@ -16226,7 +17212,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "unique",
@@ -16277,7 +17263,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "left_error",
@@ -16333,7 +17319,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "right_error",
@@ -16389,7 +17375,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "reflected_right",
@@ -16446,7 +17432,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "right_data",
@@ -16505,7 +17491,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "unique_right",
@@ -16538,6 +17524,118 @@
       "downstream": []
     },
     {
+      "id": "DDM.VonNeumann.minimizing_limit",
+      "module": "VonNeumann",
+      "line": 211,
+      "kind": "theorem",
+      "title": "任意交替最小化轨道的极限",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/VonNeumann.lean",
+      "lean_declaration": "DDM.VonNeumann.minimizing_limit",
+      "statement": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (A B : Submodule ℝ V)\n  [inst_2 : A.HasOrthogonalProjection] [inst_3 : B.HasOrthogonalProjection] [inst_4 : CompleteSpace V] (x y : ℕ → V),\n  (∀ (n : ℕ), DDM.VonNeumann.Best A (x n) (y n)) →\n    (∀ (n : ℕ), DDM.VonNeumann.Best B (y n) (x (n + 1))) →\n      Filter.Tendsto x Filter.atTop (nhds ((Aᗮ ⊓ Bᗮ).starProjection (x 0))) ∧\n        Filter.Tendsto y Filter.atTop (nhds ((Aᗮ ⊓ Bᗮ).starProjection (x 0)))",
+      "assumptions": "实内积空间，局部校正子空间有正交投影。两列极限要求空间完备并逐轮精确最小化。",
+      "formula": "xₙ,yₙ → P_(A⊥∩B⊥)x₀",
+      "source_code": "theorem minimizing_limit (x y : ℕ → V) (ha : ∀ n, Best A (x n) (y n))\n    (hb : ∀ n, Best B (y n) (x (n+1))) :\n    Tendsto x atTop (𝓝 ((Aᗮ ⊓ Bᗮ).starProjection (x 0))) ∧\n    Tendsto y atTop (𝓝 ((Aᗮ ⊓ Bᗮ).starProjection (x 0))) := by\n  have he (n : ℕ) : x n = (step Aᗮ Bᗮ)^[n] (x 0) := by\n    induction n with\n    | zero => rfl\n    | succ n ih =>\n      rw [(best_iff B _ _).mp (hb n), (best_iff A _ _).mp (ha n), ih,\n        Function.iterate_succ_apply', step]\n      simp only [Projection.correct, Submodule.starProjection_orthogonal_val]\n  have hy (n : ℕ) : y n = Aᗮ.starProjection ((step Aᗮ Bᗮ)^[n] (x 0)) := by\n    rw [(best_iff A _ _).mp (ha n), he n, Submodule.starProjection_orthogonal_val]\n    rfl\n  have h := convergence Aᗮ Bᗮ (x 0)\n  exact ⟨h.1.congr' (Eventually.of_forall fun n => (he n).symm),\n         h.2.congr' (Eventually.of_forall fun n => (hy n).symm)⟩",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "minimizing_limit",
+      "related_sources": [
+        "bab",
+        "bmr",
+        "prodhist",
+        "li1",
+        "morgen",
+        "mathproj"
+      ],
+      "source_status": "minimization_version",
+      "crosswalk": {
+        "source": "bab",
+        "locator": "§1，印本 pp.331–332，定理 2",
+        "relation": "minimization_version",
+        "scope": "印本第 331 页定理 2，实 Hilbert 空间版本。每个更新在仿射子空间内取最小值，用两列表示奇偶半步。",
+        "group": "V5",
+        "exact_source_theorem": "2"
+      },
+      "source_theorem_number": "2",
+      "source_locator": "§1，印本 pp.331–332，定理 2",
+      "group": "V5",
+      "year": 1958,
+      "proof_summary": "分别把两步最小化转成投影，归纳识别迭代轨道，再用两投影极限。",
+      "summary_scope": "declaration",
+      "upstream": [
+        "DDM.Projection.correct",
+        "DDM.VonNeumann.Best",
+        "DDM.VonNeumann.best_iff",
+        "DDM.VonNeumann.convergence",
+        "DDM.VonNeumann.projectable",
+        "DDM.VonNeumann.step",
+        "DDM.VonNeumann.step.eq_1"
+      ],
+      "downstream": []
+    },
+    {
+      "id": "DDM.VonNeumann.schwarz_limit",
+      "module": "VonNeumann",
+      "line": 149,
+      "kind": "theorem",
+      "title": "乘法 Schwarz 的误差极限",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/VonNeumann.lean",
+      "lean_declaration": "DDM.VonNeumann.schwarz_limit",
+      "statement": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (A B : Submodule ℝ V)\n  [inst_2 : A.HasOrthogonalProjection] [inst_3 : B.HasOrthogonalProjection] [inst_4 : CompleteSpace V] (x : V),\n  Filter.Tendsto (fun n => (DDM.Projection.sweep A B)^[n] x) Filter.atTop (nhds ((Aᗮ ⊓ Bᗮ).starProjection x))",
+      "assumptions": "实 Hilbert 空间，A、B 可正交投影。误差每轮先校正 A，再校正 B。",
+      "formula": "Sⁿx → P_(A⊥∩B⊥)x",
+      "source_code": "theorem schwarz_limit (x : V) :\n    Tendsto (fun n : ℕ => (Projection.sweep A B)^[n] x) atTop\n      (𝓝 ((Aᗮ ⊓ Bᗮ).starProjection x)) := by\n  have h : Projection.sweep A B = step Aᗮ Bᗮ := by\n    funext y\n    simp only [Projection.sweep, Projection.correct, step, Submodule.starProjection_orthogonal_val]\n  rw [h]\n  exact (convergence Aᗮ Bᗮ x).1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "schwarz_limit",
+      "related_sources": [
+        "bab",
+        "bmr",
+        "prodhist",
+        "li1",
+        "morgen",
+        "mathproj"
+      ],
+      "source_status": "orthogonal_complement",
+      "crosswalk": {
+        "source": "bab",
+        "locator": "§1，印本 p.331，定理 1 推论；pp.331–332，定理 2 与推论",
+        "relation": "orthogonal_complement",
+        "scope": "以 A、B 的正交补为投影空间，将全初值趋零改写为 A+B 稠密。",
+        "group": "V4"
+      },
+      "source_theorem_number": null,
+      "source_locator": "§1，印本 p.331，定理 1 推论；pp.331–332，定理 2 与推论",
+      "group": "V4",
+      "year": 1958,
+      "proof_summary": "将每个校正 I−P 替换为正交补投影，再用两投影定理。",
+      "summary_scope": "declaration",
+      "upstream": [
+        "DDM.Projection.sweep",
+        "DDM.VonNeumann.convergence",
+        "DDM.VonNeumann.projectable",
+        "DDM.VonNeumann.step"
+      ],
+      "downstream": [
+        "DDM.VonNeumann.schwarz_zero_iff"
+      ]
+    },
+    {
       "id": "FEMNO.Pair.rejected_fixed_point",
       "module": "Pair",
       "line": 35,
@@ -16556,7 +17654,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "rejected_fixed_point",
@@ -16610,7 +17708,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "true_bound",
@@ -16657,7 +17755,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "trace_decay",
@@ -16712,7 +17810,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "obstruction",
@@ -16763,7 +17861,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "cycle",
@@ -16812,7 +17910,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "stagnation",
@@ -16863,7 +17961,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "second",
@@ -16913,7 +18011,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "complement",
@@ -16966,7 +18064,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "response_error",
@@ -17026,7 +18124,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "jump_error",
@@ -17079,7 +18177,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dual_error",
@@ -17136,7 +18234,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "match_iff",
@@ -17186,7 +18284,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "one_projection",
@@ -17233,7 +18331,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "converge",
@@ -17284,7 +18382,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dirichlet",
@@ -17336,7 +18434,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "left_bound",
@@ -17387,7 +18485,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "exchange",
@@ -17440,7 +18538,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "right_bound",
@@ -17491,7 +18589,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "transfer",
@@ -17546,7 +18644,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "parallel_error",
@@ -17592,6 +18690,60 @@
       ]
     },
     {
+      "id": "DDM.VonNeumann.schwarz_zero_iff",
+      "module": "VonNeumann",
+      "line": 158,
+      "kind": "theorem",
+      "title": "全初值趋零的公共正交条件",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/VonNeumann.lean",
+      "lean_declaration": "DDM.VonNeumann.schwarz_zero_iff",
+      "statement": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (A B : Submodule ℝ V)\n  [inst_2 : A.HasOrthogonalProjection] [inst_3 : B.HasOrthogonalProjection] [CompleteSpace V],\n  (∀ (x : V), Filter.Tendsto (fun n => (DDM.Projection.sweep A B)^[n] x) Filter.atTop (nhds 0)) ↔ Aᗮ ⊓ Bᗮ = ⊥",
+      "assumptions": "实 Hilbert 空间，A、B 可正交投影。误差每轮先校正 A，再校正 B。",
+      "formula": "(∀x, Sⁿx → 0) ↔ A⊥∩B⊥ = {0}",
+      "source_code": "theorem schwarz_zero_iff :\n    (∀ x : V, Tendsto (fun n : ℕ => (Projection.sweep A B)^[n] x) atTop (𝓝 0)) ↔\n      Aᗮ ⊓ Bᗮ = ⊥ := by\n  constructor\n  · intro h\n    apply eq_bot_iff.mpr\n    intro z hz\n    have he := tendsto_nhds_unique (schwarz_limit A B z) (h z)\n    rw [Submodule.starProjection_eq_self_iff.mpr hz] at he\n    exact he\n  · intro h x\n    have hm := (Aᗮ ⊓ Bᗮ).starProjection_apply_mem x\n    have he : (Aᗮ ⊓ Bᗮ).starProjection x = 0 :=\n      (show (Aᗮ ⊓ Bᗮ).starProjection x ∈ (⊥ : Submodule ℝ V) from\n        (le_of_eq h) hm)\n    rw [← he]\n    exact schwarz_limit A B x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "schwarz_zero_iff",
+      "related_sources": [
+        "bab",
+        "bmr",
+        "prodhist",
+        "li1",
+        "morgen",
+        "mathproj"
+      ],
+      "source_status": "orthogonal_complement",
+      "crosswalk": {
+        "source": "bab",
+        "locator": "§1，印本 p.331，定理 1 推论；pp.331–332，定理 2 与推论",
+        "relation": "orthogonal_complement",
+        "scope": "以 A、B 的正交补为投影空间，将全初值趋零改写为 A+B 稠密。",
+        "group": "V4"
+      },
+      "source_theorem_number": null,
+      "source_locator": "§1，印本 p.331，定理 1 推论；pp.331–332，定理 2 与推论",
+      "group": "V4",
+      "year": 1958,
+      "proof_summary": "必要性在交集内取初值，用极限唯一性。充分性用极限属于零子空间。",
+      "summary_scope": "declaration",
+      "upstream": [
+        "DDM.Projection.sweep",
+        "DDM.VonNeumann.projectable",
+        "DDM.VonNeumann.schwarz_limit"
+      ],
+      "downstream": [
+        "DDM.VonNeumann.schwarz_dense_iff"
+      ]
+    },
+    {
       "id": "FEMNO.Interface.accept",
       "module": "Guard",
       "line": 57,
@@ -17610,7 +18762,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "accept",
@@ -17652,7 +18804,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "guarded_error",
@@ -17699,7 +18851,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "both",
@@ -17757,7 +18909,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "round_error",
@@ -17824,7 +18976,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dn_error",
@@ -17879,7 +19031,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "nn_error",
@@ -17938,7 +19090,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dual_range",
@@ -17988,7 +19140,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "sequential_bound",
@@ -18036,7 +19188,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "closed_loop",
@@ -18088,7 +19240,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "cached_limit",
@@ -18144,7 +19296,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "two_rounds",
@@ -18197,7 +19349,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "geometric",
@@ -18250,7 +19402,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "parallel_limit",
@@ -18286,6 +19438,57 @@
       "downstream": []
     },
     {
+      "id": "DDM.VonNeumann.schwarz_dense_iff",
+      "module": "VonNeumann",
+      "line": 229,
+      "kind": "theorem",
+      "title": "稠密和的充要条件",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/VonNeumann.lean",
+      "lean_declaration": "DDM.VonNeumann.schwarz_dense_iff",
+      "statement": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (A B : Submodule ℝ V)\n  [inst_2 : A.HasOrthogonalProjection] [inst_3 : B.HasOrthogonalProjection] [CompleteSpace V],\n  (∀ (x : V), Filter.Tendsto (fun n => (DDM.Projection.sweep A B)^[n] x) Filter.atTop (nhds 0)) ↔\n    (A ⊔ B).topologicalClosure = ⊤",
+      "assumptions": "实 Hilbert 空间，A、B 可正交投影。误差每轮先校正 A，再校正 B。",
+      "formula": "(∀x, Sⁿx → 0) ↔ closure(A+B) = H",
+      "source_code": "theorem schwarz_dense_iff :\n    (∀ x : V, Tendsto (fun n : ℕ => (Projection.sweep A B)^[n] x) atTop (𝓝 0)) ↔\n      (A ⊔ B).topologicalClosure = ⊤ := by\n  rw [schwarz_zero_iff, Submodule.inf_orthogonal]\n  constructor\n  · intro h\n    rw [← Submodule.orthogonal_orthogonal_eq_closure, h, Submodule.bot_orthogonal_eq_top]\n  · intro h\n    rw [← Submodule.orthogonal_closure, h, Submodule.top_orthogonal_eq_bot]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "schwarz_dense_iff",
+      "related_sources": [
+        "bab",
+        "bmr",
+        "prodhist",
+        "li1",
+        "morgen",
+        "mathproj"
+      ],
+      "source_status": "orthogonal_complement",
+      "crosswalk": {
+        "source": "bab",
+        "locator": "§1，印本 p.331，定理 1 推论；pp.331–332，定理 2 与推论",
+        "relation": "orthogonal_complement",
+        "scope": "以 A、B 的正交补为投影空间，将全初值趋零改写为 A+B 稠密。",
+        "group": "V4"
+      },
+      "source_theorem_number": null,
+      "source_locator": "§1，印本 p.331，定理 1 推论；pp.331–332，定理 2 与推论",
+      "group": "V4",
+      "year": 1958,
+      "proof_summary": "公共正交补等于和的正交补，由双正交补等于闭包双向换算。",
+      "summary_scope": "declaration",
+      "upstream": [
+        "DDM.Projection.sweep",
+        "DDM.VonNeumann.schwarz_zero_iff"
+      ],
+      "downstream": []
+    },
+    {
       "id": "FEMNO.Pair.certified",
       "module": "Pair",
       "line": 48,
@@ -18304,7 +19507,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "certified",
@@ -18358,7 +19561,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "glue",
@@ -18418,7 +19621,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "uniform_zero",
@@ -18470,7 +19673,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "limit",
@@ -18523,7 +19726,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dn_endpoint",
@@ -18573,7 +19776,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dn_optimal",
@@ -18625,7 +19828,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dn_range",
@@ -18677,7 +19880,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "primal_dual",
@@ -18728,7 +19931,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "nn_optimal",
@@ -18779,7 +19982,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "nn_range",
@@ -18831,7 +20034,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "sequential_limit",
@@ -18880,7 +20083,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "assembled_limit",
@@ -18925,7 +20128,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "limit_pair",
@@ -18979,7 +20182,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "trace_limit",
@@ -19033,7 +20236,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "old_optimal",
@@ -19084,7 +20287,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dn_recover",
@@ -19140,7 +20343,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "raw_threshold",
@@ -19189,7 +20392,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "half_optimal",
@@ -19240,7 +20443,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "half_range",
@@ -19291,7 +20494,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "overlap_iff",
@@ -19341,7 +20544,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+      "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "uniform",

@@ -968,5 +968,110 @@
     "formula": "Uₙ→u，Vₙ→v，u=v 于 [b,a]×[0,H]",
     "assumptions": "0<b<a<L，H>0，存在满足局部调和条件、相容边界和交替传值的解列。",
     "argument": "由增量和几何级数取两个连续极限，再将同轮两域差的上界送到零。"
+  },
+  "DDM.VonNeumann.step": {
+    "formula": "Tx = P_B(P_A x)",
+    "assumptions": "实内积空间，A 和 B 都有正交投影。",
+    "argument": "按式 (8) 合并两个半步。"
+  },
+  "DDM.VonNeumann.member": {
+    "formula": "Tx ∈ B",
+    "assumptions": "实内积空间，A 和 B 都有正交投影。",
+    "argument": "最外层投影的值必在其子空间中。"
+  },
+  "DDM.VonNeumann.inner_keep": {
+    "formula": "y∈A ⇒ ⟨P_A x,y⟩ = ⟨x,y⟩",
+    "assumptions": "实内积空间，A 和 B 都有正交投影。",
+    "argument": "将正交投影的残差与 y 的内积展开。"
+  },
+  "DDM.VonNeumann.symmetric": {
+    "formula": "x,y∈B ⇒ ⟨Tx,y⟩ = ⟨Ty,x⟩",
+    "assumptions": "实内积空间，A 和 B 都有正交投影。",
+    "argument": "两边依次改写成两个 A 投影的内积。"
+  },
+  "DDM.VonNeumann.energy_le": {
+    "formula": "‖Tx‖² ≤ ‖x‖²",
+    "assumptions": "实内积空间，A 和 B 都有正交投影。",
+    "argument": "连续使用两次正交投影的范数界。"
+  },
+  "DDM.VonNeumann.adjacent": {
+    "formula": "x∈B ⇒ ‖Tx‖² ≤ ⟨Tx,x⟩",
+    "assumptions": "实内积空间，A 和 B 都有正交投影。",
+    "argument": "右端等于 ‖P_A x‖²，下一次投影不增加它。"
+  },
+  "DDM.VonNeumann.inner_bound": {
+    "formula": "x∈B ⇒ ‖Tʲx‖² ≤ ⟨Tʲx,x⟩",
+    "assumptions": "实内积空间，A、B 可正交投影。距离估计从第一整轮后开始。",
+    "argument": "以间隔零和一为起点，把内积一端的一个 T 移到另一端，归纳间隔减少二。"
+  },
+  "DDM.VonNeumann.distance_sq": {
+    "formula": "m≥n≥1 ⇒ ‖xₘ−xₙ‖² ≤ ‖xₙ‖²−‖xₘ‖²",
+    "assumptions": "实内积空间，A、B 可正交投影。距离估计从第一整轮后开始。",
+    "argument": "从第 n 项再迭代 m−n 轮，用前条估计展开距离平方。"
+  },
+  "DDM.VonNeumann.cauchy": {
+    "formula": "(Tⁿx) 是 Cauchy 列",
+    "assumptions": "实内积空间，A、B 可正交投影。距离估计从第一整轮后开始。",
+    "argument": "能量单调有下界，取与下确界相差小于 ε² 的一项，控制所有后续距离。"
+  },
+  "DDM.VonNeumann.fixed_mem": {
+    "formula": "Tz=z ⇒ z∈A∩B",
+    "assumptions": "实内积空间，A、B 可正交投影。交集投影和收敛结论另要求完备。",
+    "argument": "等范数迫使第一个投影的正交残差为零，第二个投影保证属于 B。"
+  },
+  "DDM.VonNeumann.invariant": {
+    "formula": "y∈A∩B ⇒ ⟨Tⁿx,y⟩ = ⟨x,y⟩",
+    "assumptions": "实内积空间，A、B 可正交投影。交集投影和收敛结论另要求完备。",
+    "argument": "两次应用投影内积不变性，再对轮数归纳。"
+  },
+  "DDM.VonNeumann.closed": {
+    "formula": "A = {x | P_A x = x}",
+    "assumptions": "实内积空间，A、B 可正交投影。交集投影和收敛结论另要求完备。",
+    "argument": "写成恒等映射与连续投影的等值集。"
+  },
+  "DDM.VonNeumann.projectable": {
+    "formula": "P_(A∩B) 存在",
+    "assumptions": "实内积空间，A、B 可正交投影。交集投影和收敛结论另要求完备。",
+    "argument": "闭集的交仍闭，在完备空间中得到子空间完备性并使用 Mathlib 投影存在定理。"
+  },
+  "DDM.VonNeumann.convergence": {
+    "formula": "Tⁿx → P_(A∩B)x，P_A Tⁿx → P_(A∩B)x",
+    "assumptions": "实内积空间，A、B 可正交投影。交集投影和收敛结论另要求完备。",
+    "argument": "完备性给出极限。连续性说明它是不动点。传递内积不变量，得到正交投影刻画。"
+  },
+  "DDM.VonNeumann.schwarz_limit": {
+    "formula": "Sⁿx → P_(A⊥∩B⊥)x",
+    "assumptions": "实 Hilbert 空间，A、B 可正交投影。误差每轮先校正 A，再校正 B。",
+    "argument": "将每个校正 I−P 替换为正交补投影，再用两投影定理。"
+  },
+  "DDM.VonNeumann.schwarz_zero_iff": {
+    "formula": "(∀x, Sⁿx → 0) ↔ A⊥∩B⊥ = {0}",
+    "assumptions": "实 Hilbert 空间，A、B 可正交投影。误差每轮先校正 A，再校正 B。",
+    "argument": "必要性在交集内取初值，用极限唯一性。充分性用极限属于零子空间。"
+  },
+  "DDM.VonNeumann.schwarz_dense_iff": {
+    "formula": "(∀x, Sⁿx → 0) ↔ closure(A+B) = H",
+    "assumptions": "实 Hilbert 空间，A、B 可正交投影。误差每轮先校正 A，再校正 B。",
+    "argument": "公共正交补等于和的正交补，由双正交补等于闭包双向换算。"
+  },
+  "DDM.VonNeumann.Best": {
+    "formula": "y−x∈A，∀v∈A, ‖y‖≤‖x+v‖",
+    "assumptions": "实内积空间，局部校正子空间有正交投影。两列极限要求空间完备并逐轮精确最小化。",
+    "argument": "定义可行集与目标。没有预先指定选择投影算法。"
+  },
+  "DDM.VonNeumann.splitting": {
+    "formula": "v∈A ⇒ ‖x+v‖²=‖x−P_A x‖²+‖P_A x+v‖²",
+    "assumptions": "实内积空间，局部校正子空间有正交投影。两列极限要求空间完备并逐轮精确最小化。",
+    "argument": "第二个加数对应的向量在 A 中，故交叉项消失。"
+  },
+  "DDM.VonNeumann.best_iff": {
+    "formula": "Best(A,x,y) ↔ y=x−P_A x",
+    "assumptions": "实内积空间，局部校正子空间有正交投影。两列极限要求空间完备并逐轮精确最小化。",
+    "argument": "与可行校正 −P_A x 比较，能量的非负余项只能为零。反向直接用能量公式。"
+  },
+  "DDM.VonNeumann.minimizing_limit": {
+    "formula": "xₙ,yₙ → P_(A⊥∩B⊥)x₀",
+    "assumptions": "实内积空间，局部校正子空间有正交投影。两列极限要求空间完备并逐轮精确最小化。",
+    "argument": "分别把两步最小化转成投影，归纳识别迭代轨道，再用两投影极限。"
   }
 }

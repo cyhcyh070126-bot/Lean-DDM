@@ -2135,6 +2135,15 @@
       "status": "kernel_checked"
     },
     {
+      "id": "DDM.Projection.sweep.eq_1",
+      "module": "VonNeumann",
+      "line": null,
+      "kind": "theorem",
+      "title": "eq_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
       "id": "DDM.Projection.sweep_converge",
       "module": "Stable",
       "line": 64,
@@ -3679,6 +3688,213 @@
       "line": 54,
       "kind": "theorem",
       "title": "向量统一收缩界的充要条件",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.VonNeumann.Best",
+      "module": "VonNeumann",
+      "line": 177,
+      "kind": "definition",
+      "title": "所有可行校正中的最小范数",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.VonNeumann.adjacent",
+      "module": "VonNeumann",
+      "line": 40,
+      "kind": "theorem",
+      "title": "相邻迭代的内积界",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.VonNeumann.best_iff",
+      "module": "VonNeumann",
+      "line": 189,
+      "kind": "theorem",
+      "title": "唯一最优更新",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.VonNeumann.cauchy",
+      "module": "VonNeumann",
+      "line": 72,
+      "kind": "theorem",
+      "title": "不借助收缩常数证明 Cauchy 性",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.VonNeumann.closed",
+      "module": "VonNeumann",
+      "line": 112,
+      "kind": "theorem",
+      "title": "可正交投影的子空间闭",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.VonNeumann.convergence",
+      "module": "VonNeumann",
+      "line": 127,
+      "kind": "theorem",
+      "title": "两次半步都趋于交集投影",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.VonNeumann.distance_sq",
+      "module": "VonNeumann",
+      "line": 60,
+      "kind": "theorem",
+      "title": "距离平方受能量下降控制",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.VonNeumann.energy_le",
+      "module": "VonNeumann",
+      "line": 36,
+      "kind": "theorem",
+      "title": "整轮能量不增",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.VonNeumann.fixed_mem",
+      "module": "VonNeumann",
+      "line": 93,
+      "kind": "theorem",
+      "title": "不动点属于交集",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.VonNeumann.inner_bound",
+      "module": "VonNeumann",
+      "line": 46,
+      "kind": "theorem",
+      "title": "任意间隔的内积界",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.VonNeumann.inner_keep",
+      "module": "VonNeumann",
+      "line": 23,
+      "kind": "theorem",
+      "title": "沿子空间的内积守恒",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.VonNeumann.invariant",
+      "module": "VonNeumann",
+      "line": 105,
+      "kind": "theorem",
+      "title": "公共方向的分量不变",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.VonNeumann.member",
+      "module": "VonNeumann",
+      "line": 20,
+      "kind": "theorem",
+      "title": "一轮后的归属",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.VonNeumann.minimizing_limit",
+      "module": "VonNeumann",
+      "line": 211,
+      "kind": "theorem",
+      "title": "任意交替最小化轨道的极限",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.VonNeumann.projectable",
+      "module": "VonNeumann",
+      "line": 120,
+      "kind": "theorem",
+      "title": "交集上的正交投影存在",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.VonNeumann.schwarz_dense_iff",
+      "module": "VonNeumann",
+      "line": 229,
+      "kind": "theorem",
+      "title": "稠密和的充要条件",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.VonNeumann.schwarz_limit",
+      "module": "VonNeumann",
+      "line": 149,
+      "kind": "theorem",
+      "title": "乘法 Schwarz 的误差极限",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.VonNeumann.schwarz_zero_iff",
+      "module": "VonNeumann",
+      "line": 158,
+      "kind": "theorem",
+      "title": "全初值趋零的公共正交条件",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.VonNeumann.splitting",
+      "module": "VonNeumann",
+      "line": 181,
+      "kind": "theorem",
+      "title": "校正能量精确分解",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.VonNeumann.step",
+      "module": "VonNeumann",
+      "line": 18,
+      "kind": "definition",
+      "title": "先投影到 A 再到 B",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.VonNeumann.step.congr_simp",
+      "module": "VonNeumann",
+      "line": null,
+      "kind": "theorem",
+      "title": "congr_simp",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.VonNeumann.step.eq_1",
+      "module": "VonNeumann",
+      "line": null,
+      "kind": "theorem",
+      "title": "eq_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.VonNeumann.symmetric",
+      "module": "VonNeumann",
+      "line": 29,
+      "kind": "theorem",
+      "title": "在第二个子空间上的对称性",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5470,6 +5686,15 @@
       "line": null,
       "kind": "theorem",
       "title": "_simp_1_8",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.VonNeumann.0.DDM.VonNeumann.distance_sq._proof_1_1",
+      "module": "VonNeumann",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_1",
       "generated": true,
       "status": "kernel_checked"
     }
@@ -11748,6 +11973,27 @@
       "evidence": "Verification/kernel.json#bodyRefs"
     },
     {
+      "source": "DDM.Projection.correct",
+      "target": "DDM.Projection.sweep.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Projection.sweep",
+      "target": "DDM.Projection.sweep.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Projection.sweep",
+      "target": "DDM.Projection.sweep.eq_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
       "source": "DDM.Projection.Stable",
       "target": "DDM.Projection.sweep_converge",
       "kind": "formal_type",
@@ -17320,6 +17566,496 @@
       "evidence": "Verification/kernel.json#bodyRefs"
     },
     {
+      "source": "DDM.VonNeumann.step",
+      "target": "DDM.VonNeumann.adjacent",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.inner_keep",
+      "target": "DDM.VonNeumann.adjacent",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.step",
+      "target": "DDM.VonNeumann.adjacent",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Projection.correct",
+      "target": "DDM.VonNeumann.best_iff",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.Best",
+      "target": "DDM.VonNeumann.best_iff",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Projection.correct",
+      "target": "DDM.VonNeumann.best_iff",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.Best",
+      "target": "DDM.VonNeumann.best_iff",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.splitting",
+      "target": "DDM.VonNeumann.best_iff",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.step",
+      "target": "DDM.VonNeumann.cauchy",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.distance_sq",
+      "target": "DDM.VonNeumann.cauchy",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.energy_le",
+      "target": "DDM.VonNeumann.cauchy",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.step",
+      "target": "DDM.VonNeumann.cauchy",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.projectable",
+      "target": "DDM.VonNeumann.convergence",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.step",
+      "target": "DDM.VonNeumann.convergence",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.cauchy",
+      "target": "DDM.VonNeumann.convergence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.fixed_mem",
+      "target": "DDM.VonNeumann.convergence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.invariant",
+      "target": "DDM.VonNeumann.convergence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.projectable",
+      "target": "DDM.VonNeumann.convergence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.step",
+      "target": "DDM.VonNeumann.convergence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.step",
+      "target": "DDM.VonNeumann.distance_sq",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.inner_bound",
+      "target": "DDM.VonNeumann.distance_sq",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.member",
+      "target": "DDM.VonNeumann.distance_sq",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.step",
+      "target": "DDM.VonNeumann.distance_sq",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.VonNeumann.0.DDM.VonNeumann.distance_sq._proof_1_1",
+      "target": "DDM.VonNeumann.distance_sq",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.step",
+      "target": "DDM.VonNeumann.energy_le",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.step",
+      "target": "DDM.VonNeumann.fixed_mem",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.member",
+      "target": "DDM.VonNeumann.fixed_mem",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.step",
+      "target": "DDM.VonNeumann.fixed_mem",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.step",
+      "target": "DDM.VonNeumann.inner_bound",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.adjacent",
+      "target": "DDM.VonNeumann.inner_bound",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.energy_le",
+      "target": "DDM.VonNeumann.inner_bound",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.member",
+      "target": "DDM.VonNeumann.inner_bound",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.step",
+      "target": "DDM.VonNeumann.inner_bound",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.symmetric",
+      "target": "DDM.VonNeumann.inner_bound",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.step",
+      "target": "DDM.VonNeumann.invariant",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.inner_keep",
+      "target": "DDM.VonNeumann.invariant",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.step",
+      "target": "DDM.VonNeumann.invariant",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.step.eq_1",
+      "target": "DDM.VonNeumann.invariant",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.step",
+      "target": "DDM.VonNeumann.member",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.Best",
+      "target": "DDM.VonNeumann.minimizing_limit",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.projectable",
+      "target": "DDM.VonNeumann.minimizing_limit",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Projection.correct",
+      "target": "DDM.VonNeumann.minimizing_limit",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.Best",
+      "target": "DDM.VonNeumann.minimizing_limit",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.best_iff",
+      "target": "DDM.VonNeumann.minimizing_limit",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.convergence",
+      "target": "DDM.VonNeumann.minimizing_limit",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.projectable",
+      "target": "DDM.VonNeumann.minimizing_limit",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.step",
+      "target": "DDM.VonNeumann.minimizing_limit",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.step.eq_1",
+      "target": "DDM.VonNeumann.minimizing_limit",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.closed",
+      "target": "DDM.VonNeumann.projectable",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Projection.sweep",
+      "target": "DDM.VonNeumann.schwarz_dense_iff",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Projection.sweep",
+      "target": "DDM.VonNeumann.schwarz_dense_iff",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.schwarz_zero_iff",
+      "target": "DDM.VonNeumann.schwarz_dense_iff",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Projection.sweep",
+      "target": "DDM.VonNeumann.schwarz_limit",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.projectable",
+      "target": "DDM.VonNeumann.schwarz_limit",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Projection.sweep",
+      "target": "DDM.VonNeumann.schwarz_limit",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.convergence",
+      "target": "DDM.VonNeumann.schwarz_limit",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.projectable",
+      "target": "DDM.VonNeumann.schwarz_limit",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.step",
+      "target": "DDM.VonNeumann.schwarz_limit",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Projection.sweep",
+      "target": "DDM.VonNeumann.schwarz_zero_iff",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Projection.sweep",
+      "target": "DDM.VonNeumann.schwarz_zero_iff",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.projectable",
+      "target": "DDM.VonNeumann.schwarz_zero_iff",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.schwarz_limit",
+      "target": "DDM.VonNeumann.schwarz_zero_iff",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Projection.correct",
+      "target": "DDM.VonNeumann.splitting",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.step",
+      "target": "DDM.VonNeumann.step.congr_simp",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.step",
+      "target": "DDM.VonNeumann.step.congr_simp",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.step",
+      "target": "DDM.VonNeumann.step.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.step",
+      "target": "DDM.VonNeumann.step.eq_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.step",
+      "target": "DDM.VonNeumann.symmetric",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.inner_keep",
+      "target": "DDM.VonNeumann.symmetric",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.VonNeumann.step",
+      "target": "DDM.VonNeumann.symmetric",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
       "source": "FEMNO.copies",
       "target": "FEMNO.Arch",
       "kind": "formal_proof",
@@ -20829,6 +21565,11 @@
     "DDM.Vector.perturbed",
     "DDM.Vector.Lip",
     "DDM.Vector.radial",
+    "DDM.VonNeumann.Best",
+    "DDM.VonNeumann.inner_keep",
+    "DDM.VonNeumann.step",
+    "DDM.VonNeumann.closed",
+    "_private.DDM.VonNeumann.0.DDM.VonNeumann.distance_sq._proof_1_1",
     "FEMNO.Interface.diff",
     "FEMNO.Interface.choose",
     "FEMNO.Interface.dot.match_1",
@@ -20944,6 +21685,7 @@
     "DDM.Projection.correct.eq_1",
     "DDM.Projection.energy",
     "DDM.Projection.sweep",
+    "DDM.VonNeumann.splitting",
     "DDM.Many.lower",
     "DDM.Many.parallel.eq_1",
     "DDM.Many.sequential._f",
@@ -20976,6 +21718,13 @@
     "DDM.Vector.perturbed.eq_1",
     "DDM.Vector.radial.eq_1",
     "DDM.Vector.radial_lip",
+    "DDM.VonNeumann.adjacent",
+    "DDM.VonNeumann.energy_le",
+    "DDM.VonNeumann.member",
+    "DDM.VonNeumann.step.congr_simp",
+    "DDM.VonNeumann.step.eq_1",
+    "DDM.VonNeumann.symmetric",
+    "DDM.VonNeumann.projectable",
     "FEMNO.Interface.diff.eq_1",
     "FEMNO.Interface.choose.congr_simp",
     "FEMNO.Interface.guard_step",
@@ -21038,7 +21787,9 @@
     "DDM.Many.dot_sum",
     "DDM.Projection.captured",
     "DDM.Projection.sweep.congr_simp",
+    "DDM.Projection.sweep.eq_1",
     "DDM.Projection.sweep_energy",
+    "DDM.VonNeumann.best_iff",
     "DDM.Many.sequential",
     "DDM.MatrixEnergy.diff",
     "DDM.MatrixEnergy.relative",
@@ -21065,6 +21816,9 @@
     "DDM.Sensitivity.ripple.eq_1",
     "DDM.Sensitivity.invariant",
     "DDM.Vector.extremizer",
+    "DDM.VonNeumann.fixed_mem",
+    "DDM.VonNeumann.invariant",
+    "DDM.VonNeumann.inner_bound",
     "FEMNO.Interface.guarded_run",
     "FEMNO.Interface.dot",
     "FEMNO.Pair.F",
@@ -21132,6 +21886,7 @@
     "DDM.Sensitivity.amplitude",
     "DDM.Sensitivity.local_limit",
     "DDM.Vector.sharp",
+    "DDM.VonNeumann.distance_sq",
     "FEMNO.Interface.dot._sunfold",
     "FEMNO.Interface.dot.eq_1",
     "FEMNO.Interface.dot.eq_2",
@@ -21202,6 +21957,7 @@
     "DDM.Schur.positive",
     "DDM.Schur.unique_minimum",
     "DDM.Vector.anchored",
+    "DDM.VonNeumann.cauchy",
     "FEMNO.Interface.Strong",
     "FEMNO.Interface.merit",
     "FEMNO.Interface.norm2.eq_1",
@@ -21249,6 +22005,7 @@
     "DDM.Refresh.run",
     "DDM.Refresh.transition",
     "DDM.Interface.schur_fixed",
+    "DDM.VonNeumann.convergence",
     "FEMNO.Pair.coercive",
     "FEMNO.Interface.merit.eq_1",
     "FEMNO.Pair.backup_ratio",
@@ -21292,6 +22049,8 @@
     "DDM.Refresh.run._sunfold",
     "DDM.Refresh.run.eq_1",
     "DDM.Refresh.run.eq_2",
+    "DDM.VonNeumann.minimizing_limit",
+    "DDM.VonNeumann.schwarz_limit",
     "FEMNO.Pair.rejected_fixed_point",
     "FEMNO.Interface.true_bound",
     "DDM.Strips.trace_decay",
@@ -21313,6 +22072,7 @@
     "DDM.Schwarz.right_bound",
     "DDM.Schwarz.transfer",
     "DDM.Robin.parallel_error",
+    "DDM.VonNeumann.schwarz_zero_iff",
     "FEMNO.Interface.accept",
     "FEMNO.Interface.guarded_error",
     "DDM.Strips.both",
@@ -21326,6 +22086,7 @@
     "DDM.Parallel.two_rounds",
     "DDM.Schwarz.geometric",
     "DDM.Robin.parallel_limit",
+    "DDM.VonNeumann.schwarz_dense_iff",
     "FEMNO.Pair.certified",
     "DDM.Alternating.glue",
     "DDM.Strips.uniform_zero",
@@ -21348,5 +22109,5 @@
     "DDM.Schwarz.overlap_iff",
     "DDM.Schwarz.uniform"
   ],
-  "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe"
+  "commit": "bbbb5758231aa03d6e21df077adaddec2468d1c5"
 }

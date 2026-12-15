@@ -1117,5 +1117,154 @@
     "relation": "rectangular_variant",
     "scope": "证明极限连续且在整个重叠区相等。尚未从一致极限另证调和性。",
     "group": "H2"
+  },
+  "DDM.VonNeumann.step": {
+    "source": "bmr",
+    "locator": "p.721，§3 式 (8)–(10)",
+    "relation": "projection_lemma",
+    "scope": "用 T=P_B P_A 表示一整轮。对称性只在 B 上主张。",
+    "group": "V1"
+  },
+  "DDM.VonNeumann.member": {
+    "source": "bmr",
+    "locator": "p.721，§3 式 (8)–(10)",
+    "relation": "projection_lemma",
+    "scope": "用 T=P_B P_A 表示一整轮。对称性只在 B 上主张。",
+    "group": "V1"
+  },
+  "DDM.VonNeumann.inner_keep": {
+    "source": "bmr",
+    "locator": "p.721，§3 式 (8)–(10)",
+    "relation": "projection_lemma",
+    "scope": "用 T=P_B P_A 表示一整轮。对称性只在 B 上主张。",
+    "group": "V1"
+  },
+  "DDM.VonNeumann.symmetric": {
+    "source": "bmr",
+    "locator": "p.721，§3 式 (8)–(10)",
+    "relation": "projection_lemma",
+    "scope": "用 T=P_B P_A 表示一整轮。对称性只在 B 上主张。",
+    "group": "V1"
+  },
+  "DDM.VonNeumann.energy_le": {
+    "source": "bmr",
+    "locator": "p.721，§3 式 (8)–(10)",
+    "relation": "projection_lemma",
+    "scope": "用 T=P_B P_A 表示一整轮。对称性只在 B 上主张。",
+    "group": "V1"
+  },
+  "DDM.VonNeumann.adjacent": {
+    "source": "bmr",
+    "locator": "p.721，§3 式 (8)–(10)",
+    "relation": "projection_lemma",
+    "scope": "用 T=P_B P_A 表示一整轮。对称性只在 B 上主张。",
+    "group": "V1"
+  },
+  "DDM.VonNeumann.inner_bound": {
+    "source": "bmr",
+    "locator": "p.721，Theorem 3.1 证明式 (11)",
+    "relation": "projection_lemma",
+    "scope": "取原式的偶下标；利用 T 在 B 上的对称性按间距做二步归纳。",
+    "group": "V2"
+  },
+  "DDM.VonNeumann.distance_sq": {
+    "source": "bmr",
+    "locator": "p.721，Theorem 3.1 证明式 (11)",
+    "relation": "projection_lemma",
+    "scope": "取原式的偶下标；利用 T 在 B 上的对称性按间距做二步归纳。",
+    "group": "V2"
+  },
+  "DDM.VonNeumann.cauchy": {
+    "source": "bmr",
+    "locator": "p.721，Theorem 3.1 证明式 (11)",
+    "relation": "projection_lemma",
+    "scope": "取原式的偶下标；利用 T 在 B 上的对称性按间距做二步归纳。",
+    "group": "V2"
+  },
+  "DDM.VonNeumann.fixed_mem": {
+    "source": "bab",
+    "locator": "§1，印本 pp.330–331，定理 1 及 p.330 脚注 1",
+    "relation": "real_hilbert_version",
+    "scope": "逐向量范数收敛，并证明两个半步趋于同一极限。证明参照 2004 年的几何路线。",
+    "group": "V3"
+  },
+  "DDM.VonNeumann.invariant": {
+    "source": "bab",
+    "locator": "§1，印本 pp.330–331，定理 1 及 p.330 脚注 1",
+    "relation": "real_hilbert_version",
+    "scope": "逐向量范数收敛，并证明两个半步趋于同一极限。证明参照 2004 年的几何路线。",
+    "group": "V3"
+  },
+  "DDM.VonNeumann.closed": {
+    "source": "bab",
+    "locator": "§1，印本 pp.330–331，定理 1 及 p.330 脚注 1",
+    "relation": "real_hilbert_version",
+    "scope": "逐向量范数收敛，并证明两个半步趋于同一极限。证明参照 2004 年的几何路线。",
+    "group": "V3"
+  },
+  "DDM.VonNeumann.projectable": {
+    "source": "bab",
+    "locator": "§1，印本 pp.330–331，定理 1 及 p.330 脚注 1",
+    "relation": "real_hilbert_version",
+    "scope": "逐向量范数收敛，并证明两个半步趋于同一极限。证明参照 2004 年的几何路线。",
+    "group": "V3"
+  },
+  "DDM.VonNeumann.convergence": {
+    "source": "bab",
+    "locator": "§1，印本 pp.330–331，定理 1 及 p.330 脚注 1",
+    "relation": "real_hilbert_version",
+    "scope": "印本第 330 页定理 1，实 Hilbert 空间版本。结论第一项对应原文整轮极限，第二项另给出半步极限。",
+    "group": "V3",
+    "exact_source_theorem": "1"
+  },
+  "DDM.VonNeumann.schwarz_limit": {
+    "source": "bab",
+    "locator": "§1，印本 p.331，定理 1 推论；pp.331–332，定理 2 与推论",
+    "relation": "orthogonal_complement",
+    "scope": "以 A、B 的正交补为投影空间，将全初值趋零改写为 A+B 稠密。",
+    "group": "V4"
+  },
+  "DDM.VonNeumann.schwarz_zero_iff": {
+    "source": "bab",
+    "locator": "§1，印本 p.331，定理 1 推论；pp.331–332，定理 2 与推论",
+    "relation": "orthogonal_complement",
+    "scope": "以 A、B 的正交补为投影空间，将全初值趋零改写为 A+B 稠密。",
+    "group": "V4"
+  },
+  "DDM.VonNeumann.schwarz_dense_iff": {
+    "source": "bab",
+    "locator": "§1，印本 p.331，定理 1 推论；pp.331–332，定理 2 与推论",
+    "relation": "orthogonal_complement",
+    "scope": "以 A、B 的正交补为投影空间，将全初值趋零改写为 A+B 稠密。",
+    "group": "V4"
+  },
+  "DDM.VonNeumann.Best": {
+    "source": "bab",
+    "locator": "§1，印本 pp.331–332，定理 2",
+    "relation": "minimization_version",
+    "scope": "明确写出每一步的可行性和任意竞争向量，推出两列半步的共同极限。",
+    "group": "V5"
+  },
+  "DDM.VonNeumann.splitting": {
+    "source": "bab",
+    "locator": "§1，印本 pp.331–332，定理 2",
+    "relation": "minimization_version",
+    "scope": "明确写出每一步的可行性和任意竞争向量，推出两列半步的共同极限。",
+    "group": "V5"
+  },
+  "DDM.VonNeumann.best_iff": {
+    "source": "bab",
+    "locator": "§1，印本 pp.331–332，定理 2",
+    "relation": "minimization_version",
+    "scope": "明确写出每一步的可行性和任意竞争向量，推出两列半步的共同极限。",
+    "group": "V5"
+  },
+  "DDM.VonNeumann.minimizing_limit": {
+    "source": "bab",
+    "locator": "§1，印本 pp.331–332，定理 2",
+    "relation": "minimization_version",
+    "scope": "印本第 331 页定理 2，实 Hilbert 空间版本。每个更新在仿射子空间内取最小值，用两列表示奇偶半步。",
+    "group": "V5",
+    "exact_source_theorem": "2"
   }
 }

@@ -25,6 +25,7 @@ rows = {
     "DDM.Acceleration": ("Aitken & secant", 812, 830),
     "DDM.Schur": ("Schur complement", 261, 922),
     "DDM.Vector": ("Vector perturbations", 704, 995),
+    "DDM.VonNeumann": ("Alternating projections", 210, 1194),
     "DDM.Projection": ("Galerkin & projection", 405, 1065),
     "DDM.Guard": ("Residual safeguard", 910, 1120),
     "DDM.Robust": ("Sharp slope bound", 622, 1185),

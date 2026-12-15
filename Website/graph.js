@@ -110,11 +110,11 @@ const previous={
  Guard:[774,222],Pair:[924,118],Projection:[92,310],Stable:[135,495],Many:[99,663],
  Bar:[348,323],Coupling:[534,376],Sensitivity:[788,395],Multisecant:[935,406],Acceleration:[842,565],
  Modes:[630,669],Error:[300,652],Robust:[459,512],Vector:[656,471]};
-const coord={Poisson:[105,92],Schwarz:[322,91],Parallel:[533,95],Transmission:[754,93],Dual:[970,93],Robin:[1162,93],Maximum:[107,263],Strips:[330,260],Alternating:[555,256],Conventions:[799,257],...Object.fromEntries(Object.entries(previous).map(([k,[x,y]])=>[k,[x+118,y+335]]))};
-const palette={Poisson:'#24588a',Schwarz:'#126d60',Parallel:'#126d60',Transmission:'#984224',Dual:'#984224',Robin:'#99601d',Maximum:'#6859a1',Strips:'#6859a1',Alternating:'#6859a1',Conventions:'#984224',Refresh:'#2e6ba0',Sensitivity:'#117c72',MatrixEnergy:'#2e6ba0',Assembly:'#2e6ba0',Many:'#804b92',Schur:'#2e6ba0',Interface:'#2e6ba0',Guard:'#c54e32',Pair:'#c54e32',
+const coord={VonNeumann:[1053,262],Poisson:[105,92],Schwarz:[322,91],Parallel:[533,95],Transmission:[754,93],Dual:[970,93],Robin:[1162,93],Maximum:[107,263],Strips:[330,260],Alternating:[555,256],Conventions:[799,257],...Object.fromEntries(Object.entries(previous).map(([k,[x,y]])=>[k,[x+118,y+335]]))};
+const palette={VonNeumann:'#6c448c',Poisson:'#24588a',Schwarz:'#126d60',Parallel:'#126d60',Transmission:'#984224',Dual:'#984224',Robin:'#99601d',Maximum:'#6859a1',Strips:'#6859a1',Alternating:'#6859a1',Conventions:'#984224',Refresh:'#2e6ba0',Sensitivity:'#117c72',MatrixEnergy:'#2e6ba0',Assembly:'#2e6ba0',Many:'#804b92',Schur:'#2e6ba0',Interface:'#2e6ba0',Guard:'#c54e32',Pair:'#c54e32',
  Projection:'#804b92',Stable:'#804b92',Bar:'#117c72',Coupling:'#117c72',Multisecant:'#ac671b',
  Acceleration:'#ac671b',Modes:'#5147a2',Error:'#5147a2',Robust:'#5147a2',Vector:'#5147a2'};
-const names={Poisson:'泊松方程',Schwarz:'交替 Schwarz',Parallel:'并行 Schwarz',Transmission:'无重叠 D–N / N–N',Dual:'对偶迭代',Robin:'Robin 传递',Maximum:'最大值原理',Strips:'二维条带',Alternating:'极限拼合',Conventions:'权重换算',Refresh:'缓存增量',Sensitivity:'导数敏感性',MatrixEnergy:'矩阵验收',Assembly:'多域装配',Many:'有限多空间',Schur:'静态凝聚',Interface:'反力平衡',Guard:'残差验收',Pair:'两自由度',
+const names={VonNeumann:'交替投影极限',Poisson:'泊松方程',Schwarz:'交替 Schwarz',Parallel:'并行 Schwarz',Transmission:'无重叠 D–N / N–N',Dual:'对偶迭代',Robin:'Robin 传递',Maximum:'最大值原理',Strips:'二维条带',Alternating:'极限拼合',Conventions:'权重换算',Refresh:'缓存增量',Sensitivity:'导数敏感性',MatrixEnergy:'矩阵验收',Assembly:'多域装配',Many:'有限多空间',Schur:'静态凝聚',Interface:'反力平衡',Guard:'残差验收',Pair:'两自由度',
  Projection:'正交投影',Stable:'稳定分解',Bar:'一维 Schwarz',Coupling:'FEM–NO',Multisecant:'多列 IQN',Acceleration:'Aitken',Modes:'谱与 Robin',Error:'误差递推',Robust:'斜率扰动',Vector:'向量扰动'};
 function trace(edges,id,j){
  const adj={};for(const e of edges)(adj[e[j]]??=[]).push(e[1-j]);

@@ -495,5 +495,86 @@
       "DDM.Alternating.overlap_bound",
       "DDM.Alternating.glue"
     ]
+  },
+  {
+    "id": "V1",
+    "module": "VonNeumann",
+    "source": "bmr",
+    "locator": "p.721，§3 式 (8)–(10)",
+    "relation": "projection_lemma",
+    "title": "正交投影与一轮能量",
+    "conditions": "实内积空间，A 和 B 都有正交投影。",
+    "scope": "用 T=P_B P_A 表示一整轮。对称性只在 B 上主张。",
+    "items": [
+      "DDM.VonNeumann.step",
+      "DDM.VonNeumann.member",
+      "DDM.VonNeumann.inner_keep",
+      "DDM.VonNeumann.symmetric",
+      "DDM.VonNeumann.energy_le",
+      "DDM.VonNeumann.adjacent"
+    ]
+  },
+  {
+    "id": "V2",
+    "module": "VonNeumann",
+    "source": "bmr",
+    "locator": "p.721，Theorem 3.1 证明式 (11)",
+    "relation": "projection_lemma",
+    "title": "两轮间距与 Cauchy 收敛",
+    "conditions": "实内积空间，A、B 可正交投影。距离估计从第一整轮后开始。",
+    "scope": "取原式的偶下标；利用 T 在 B 上的对称性按间距做二步归纳。",
+    "items": [
+      "DDM.VonNeumann.inner_bound",
+      "DDM.VonNeumann.distance_sq",
+      "DDM.VonNeumann.cauchy"
+    ]
+  },
+  {
+    "id": "V3",
+    "module": "VonNeumann",
+    "source": "bab",
+    "locator": "§1，印本 pp.330–331，定理 1 及 p.330 脚注 1",
+    "relation": "real_hilbert_version",
+    "title": "von Neumann 两投影极限",
+    "conditions": "实内积空间，A、B 可正交投影。交集投影和收敛结论另要求完备。",
+    "scope": "逐向量范数收敛，并证明两个半步趋于同一极限。证明参照 2004 年的几何路线。",
+    "items": [
+      "DDM.VonNeumann.fixed_mem",
+      "DDM.VonNeumann.invariant",
+      "DDM.VonNeumann.closed",
+      "DDM.VonNeumann.projectable",
+      "DDM.VonNeumann.convergence"
+    ]
+  },
+  {
+    "id": "V4",
+    "module": "VonNeumann",
+    "source": "bab",
+    "locator": "§1，印本 p.331，定理 1 推论；pp.331–332，定理 2 与推论",
+    "relation": "orthogonal_complement",
+    "title": "Schwarz 误差的不可消除分量",
+    "conditions": "实 Hilbert 空间，A、B 可正交投影。误差每轮先校正 A，再校正 B。",
+    "scope": "以 A、B 的正交补为投影空间，将全初值趋零改写为 A+B 稠密。",
+    "items": [
+      "DDM.VonNeumann.schwarz_limit",
+      "DDM.VonNeumann.schwarz_zero_iff",
+      "DDM.VonNeumann.schwarz_dense_iff"
+    ]
+  },
+  {
+    "id": "V5",
+    "module": "VonNeumann",
+    "source": "bab",
+    "locator": "§1，印本 pp.331–332，定理 2",
+    "relation": "minimization_version",
+    "title": "交替最小化等价于交替校正",
+    "conditions": "实内积空间，局部校正子空间有正交投影。两列极限要求空间完备并逐轮精确最小化。",
+    "scope": "明确写出每一步的可行性和任意竞争向量，推出两列半步的共同极限。",
+    "items": [
+      "DDM.VonNeumann.Best",
+      "DDM.VonNeumann.splitting",
+      "DDM.VonNeumann.best_iff",
+      "DDM.VonNeumann.minimizing_limit"
+    ]
   }
 ]

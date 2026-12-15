@@ -43,7 +43,9 @@ async function test(){
   await p.locator('#level').selectOption('DOI 元数据');
   assert.match(await read(),/Space Decomposition/);
   await p.locator('#year').selectOption('1992');await shot('bib');
-  await tab('classic');await p.locator('#original').selectOption('schwarz');
+  await tab('classic');await p.locator('#needle').fill('schwarz_dense_iff');
+  assert.match(await read(),/schwarz_dense_iff/);await p.locator('#needle').fill('');
+  await p.locator('#original').selectOption('schwarz');
   await p.locator('[data-result="H2"]').click();assert.match(await read(),/glue/);await shot('classic');
   await p.locator('[data-id="DDM.Alternating.glue"]').click();assert.match(await read(),/DDM.Alternating.glue/);
   await tab('demo');assert.match(await read(),/收敛到有偏固定点/);

@@ -128,51 +128,73 @@
   {
     "source": "Poisson",
     "target": "Schwarz",
-    "evidence": "局部同源解差为直线"
+    "evidence": "局部同源解差为直线",
+    "kind": "conceptual"
   },
   {
     "source": "Schwarz",
     "target": "Parallel",
-    "evidence": "比较新旧两种传值时序"
+    "evidence": "比较新旧两种传值时序",
+    "kind": "conceptual"
   },
   {
     "source": "Poisson",
     "target": "Transmission",
-    "evidence": "无重叠时用导数传递"
+    "evidence": "无重叠时用导数传递",
+    "kind": "conceptual"
   },
   {
     "source": "Transmission",
     "target": "Dual",
-    "evidence": "交换值与导数的角色"
+    "evidence": "交换值与导数的角色",
+    "kind": "conceptual"
   },
   {
     "source": "Dual",
     "target": "Robin",
-    "evidence": "混合边界数据与法向翻转"
+    "evidence": "混合边界数据与法向翻转",
+    "kind": "conceptual"
   },
   {
     "source": "Parallel",
     "target": "Robin",
-    "evidence": "两步误差极限"
+    "evidence": "两步误差极限",
+    "kind": "conceptual"
   },
   {
     "source": "Transmission",
     "target": "Conventions",
-    "evidence": "校正的权重约定"
+    "evidence": "校正的权重约定",
+    "kind": "conceptual"
   },
   {
     "source": "Maximum",
     "target": "Strips",
-    "evidence": "仿射上下屏障"
+    "evidence": "仿射上下屏障",
+    "kind": "conceptual"
   },
   {
     "source": "Schwarz",
     "target": "Strips",
-    "evidence": "一维精确因子给出二维上界"
+    "evidence": "一维精确因子给出二维上界",
+    "kind": "conceptual"
   },
   {
     "source": "Strips",
     "target": "Alternating",
-    "evidence": "相邻增量一致收敛"
+    "evidence": "相邻增量一致收敛",
+    "kind": "conceptual"
+  },
+  {
+    "source": "Projection",
+    "target": "VonNeumann",
+    "evidence": "投影的能量分解与误差校正",
+    "kind": "conceptual"
+  },
+  {
+    "source": "VonNeumann",
+    "target": "Stable",
+    "evidence": "从稠密性给出的强收敛到稳定分解给出的速率",
+    "kind": "conceptual"
   }
 ]

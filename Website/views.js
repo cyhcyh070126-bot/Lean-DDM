@@ -57,7 +57,7 @@ function tree(){
 function concept(){
  start('从子域求解到误差控制','03 / Mathematical routes',[[concepts.length,'概念联系'],[Object.keys(modules).length,'模块']]);
  controls.innerHTML='<small>箭头由人工整理。点选模块可跳转到 Lean 证明。</small>';
- const priorPos={Schur:[110,70],Interface:[347,70],MatrixEnergy:[588,70],Assembly:[976,70],Refresh:[812,148],
+ const priorPos={VonNeumann:[338,369],Schur:[110,70],Interface:[347,70],MatrixEnergy:[588,70],Assembly:[976,70],Refresh:[812,148],
   Guard:[660,222],Pair:[976,222],Bar:[347,259],Projection:[110,361],Stable:[110,511],
   Many:[110,662],Coupling:[660,388],Error:[347,673],Robust:[347,480],Modes:[660,673],
   Vector:[603,543],Sensitivity:[800,535],Acceleration:[1002,388],Multisecant:[1002,552]};
@@ -114,7 +114,7 @@ function paperInfo(id){
    const a=papers.find(p=>p.id===k);return '<button class="related" data-paper="'+esc(k)+'">'+esc(a?.title||k)+'<small>'+esc(a?.year??'元数据待核')+'</small></button>'; })):''; 
  const doi=r.doi??(r.url.startsWith('https://doi.org/')?r.url.slice(16).toLowerCase():'');
  panel.innerHTML='<div class="row"><span class="pill">'+esc(r.level)+'</span><span class="tag">'+esc(r.year??'Mathlib')+'</span></div><h2>'+esc(r.title)+'</h2><p>'+
-  esc((r.authors??[]).join(' · '))+'</p><p>'+esc(r.location)+'</p>'+link(r.url,r.doi||'核对来源')+
+  esc((r.authors??[]).join(' · '))+'</p><p>'+esc(r.location)+'</p>'+link(r.url,r.doi||'核对来源')+(r.sha256?'<details><summary>原件指纹 · '+esc(r.pages)+' 页</summary><pre>SHA-256 '+esc(r.sha256)+'</pre></details>':'')+
   '<hr><p class="muted">阅读索引与 DOI 数据可能指向同一篇论文。这里只显示当前快照中的一跳引文，年份采用数据库返回的出版年。</p>'+
   chains(cites.filter(e=>e[1]===doi).map(e=>e[0]),'本文引用')+chains(cites.filter(e=>e[0]===doi).map(e=>e[1]),'引用本文')+
   join(Object.keys(modules).filter(m=>modules[m].refs.includes(id)).map(m=>related(modules[m].focus)));
@@ -132,7 +132,7 @@ function bibliography(){
    out.sort((a,b)=>Number(!!a.doi)-Number(!!b.doi)||(a.year||3000)-(b.year||3000));
    canvas.innerHTML='<div class="papers">'+(join(out.map(r=>'<button data-paper="'+esc(r.id)+'"><span>'+esc(r.year||'—')+'</span><b>'+esc(r.title)+'<small>'+esc(r.location)+'</small></b><span class="tag">'+esc(r.level)+'</span></button>'))||'<p>当前筛选无匹配记录。</p>')+'</div>';
    canvas.scrollTop=0;
-   caption.textContent='显示 '+out.length+' 条。DOI 元数据仅用于追溯，四条待匹配 DOI 保留在引文里。';
+   caption.textContent='显示 '+out.length+' 条。DOI 元数据仅用于追溯，待匹配 DOI 保留在引文里。';
    if(out.length)paperInfo(out[0].id);else panel.innerHTML='';
  }
  $('query').oninput=$('year').onchange=$('level').onchange=filter;filter();

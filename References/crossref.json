@@ -31,7 +31,17 @@
     "10.1553/etna_vol49s210",
     "10.1017/s0962492922000034",
     "10.1007/s11075-022-01445-1",
-    "10.1007/978-3-031-50769-4_13"
+    "10.1007/978-3-031-50769-4_13",
+    "10.1002/zamm.19560360711",
+    "10.21136/cmj.1958.100308",
+    "10.1002/zamm.19570370704",
+    "10.1016/j.na.2003.10.010",
+    "10.1016/0167-8191(85)90003-1",
+    "10.1137/s106482759732678x",
+    "10.1137/s0036142994275743",
+    "10.1007/bf02551235",
+    "10.1051/m2an/1998320101071",
+    "10.1007/bf02564273"
   ],
   "entries": [
     {
@@ -336,6 +346,40 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1002/zamm.19560360711",
+      "title": "Begründung des alternierenden Verfahrens durch Orthogonalprojektion",
+      "venue": "ZAMM - Journal of Applied Mathematics and Mechanics / Zeitschrift für Angewandte Mathematik und Mechanik",
+      "authors": [
+        "Dietrich Morgenstern"
+      ],
+      "year": 1956,
+      "pages": "255-256",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1002/zamm.19570370704",
+      "title": "Über Schwarzsche Algorithmen in partiellen Differentialgleichungen der mathematischen Physik",
+      "venue": "ZAMM - Journal of Applied Mathematics and Mechanics / Zeitschrift für Angewandte Mathematik und Mechanik",
+      "authors": [
+        "Ivo Babuška"
+      ],
+      "year": 1957,
+      "pages": "243-245",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1006/jath.1994.1136",
+      "title": "Dykstra′s Alternating Projection Algorithm for Two Sets",
+      "venue": "Journal of Approximation Theory",
+      "authors": [
+        "H.H. Bauschke",
+        "J.M. Borwein"
+      ],
+      "year": 1994,
+      "pages": "418-443",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1006/jcph.1994.1034",
       "title": "Simulating Free Surface Flows with SPH",
       "venue": "Journal of Computational Physics",
@@ -379,6 +423,17 @@
       "year": 1994,
       "pages": "",
       "kind": "book"
+    },
+    {
+      "doi": "10.1007/978-1-4612-0849-5_10",
+      "title": "Domain Decomposition",
+      "venue": "Texts in Applied Mathematics",
+      "authors": [
+        "Eric F. Van de Velde"
+      ],
+      "year": 1994,
+      "pages": "241-263",
+      "kind": "book-chapter"
     },
     {
       "doi": "10.1007/978-1-4612-4288-8",
@@ -925,6 +980,17 @@
       "kind": "book"
     },
     {
+      "doi": "10.1007/978-3-642-97146-4",
+      "title": "Linear Integral Equations",
+      "venue": "Applied Mathematical Sciences",
+      "authors": [
+        "Rainer Kress"
+      ],
+      "year": 1989,
+      "pages": "",
+      "kind": "book"
+    },
+    {
       "doi": "10.1007/978-3-662-02427-0",
       "title": "Multi-Grid Methods and Applications",
       "venue": "Springer Series in Computational Mathematics",
@@ -969,6 +1035,18 @@
       "kind": "book"
     },
     {
+      "doi": "10.1007/bf01027691",
+      "title": "On the convergence of von Neumann's alternating projection algorithm for two sets",
+      "venue": "Set-Valued Analysis",
+      "authors": [
+        "H. H. Bauschke",
+        "J. M. Borwein"
+      ],
+      "year": 1993,
+      "pages": "185-212",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1007/bf01066482",
       "title": "Domain decomposition preconditioners for the spectral collocation method",
       "venue": "Journal of Scientific Computing",
@@ -978,6 +1056,18 @@
       ],
       "year": 1988,
       "pages": "45-76",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/bf01385495",
+      "title": "The hierarchical basis multigrid method for convection-diffusion equations",
+      "venue": "Numerische Mathematik",
+      "authors": [
+        "Randolph E. Bank",
+        "Mohamed Benbourenane"
+      ],
+      "year": 1992,
+      "pages": "7-37",
       "kind": "journal-article"
     },
     {
@@ -1190,6 +1280,17 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1007/bf02564273",
+      "title": "On the factorization of matrices",
+      "venue": "Commentarii Mathematici Helvetici",
+      "authors": [
+        "Norbert Wiener"
+      ],
+      "year": 1955,
+      "pages": "97-111",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1007/bf02576357",
       "title": "Spectral and pseudo-spectral methods for parabolic problems with non periodic boundary conditions",
       "venue": "Calcolo",
@@ -1210,6 +1311,41 @@
       ],
       "year": 1987,
       "pages": "201-240",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/bf02683333",
+      "title": "Hilbertian convex feasibility problem: Convergence of projection methods",
+      "venue": "Applied Mathematics & Optimization",
+      "authors": [
+        "P. L. Combettes"
+      ],
+      "year": 1997,
+      "pages": "311-330",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/bf02757276",
+      "title": "An example concerning fixed points",
+      "venue": "Israel Journal of Mathematics",
+      "authors": [
+        "A. Genel",
+        "J. Lindenstrauss"
+      ],
+      "year": 1975,
+      "pages": "81-86",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/bf02761171",
+      "title": "Produits infinis de resolvantes",
+      "venue": "Israel Journal of Mathematics",
+      "authors": [
+        "H. Brezis",
+        "P. L. Lions"
+      ],
+      "year": 1978,
+      "pages": "329-345",
       "kind": "journal-article"
     },
     {
@@ -1683,6 +1819,18 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1016/0021-9991(89)90187-3",
+      "title": "A class of implicit upwind schemes for Euler simulations with unstructured meshes",
+      "venue": "Journal of Computational Physics",
+      "authors": [
+        "L. Fezoui",
+        "B. Stoufflet"
+      ],
+      "year": 1989,
+      "pages": "174-206",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1016/0021-9991(89)90213-1",
       "title": "A three-dimensional computational method for blood flow in the heart I. Immersed elastic fibers in a viscous incompressible fluid",
       "venue": "Journal of Computational Physics",
@@ -1692,6 +1840,62 @@
       ],
       "year": 1989,
       "pages": "372-405",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0022-1236(80)90097-x",
+      "title": "Product formulas, nonlinear semigroups, and accretive operators",
+      "venue": "Journal of Functional Analysis",
+      "authors": [
+        "Simeon Reich"
+      ],
+      "year": 1980,
+      "pages": "147-168",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0022-247x(81)90013-5",
+      "title": "On the asymptotic behavior of nonlinear semigroups and the range of accretive operators",
+      "venue": "Journal of Mathematical Analysis and Applications",
+      "authors": [
+        "Simeon Reich"
+      ],
+      "year": 1981,
+      "pages": "113-126",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0022-247x(82)90157-3",
+      "title": "On the asymptotic behavior of nonlinear semigroups and the range of accretive operators II",
+      "venue": "Journal of Mathematical Analysis and Applications",
+      "authors": [
+        "Simeon Reich"
+      ],
+      "year": 1982,
+      "pages": "134-146",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0022-247x(85)90187-8",
+      "title": "Averaged mappings in the Hilbert ball",
+      "venue": "Journal of Mathematical Analysis and Applications",
+      "authors": [
+        "Simeon Reich"
+      ],
+      "year": 1985,
+      "pages": "199-206",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0022-247x(91)90385-d",
+      "title": "On the unrestricted iteration of projections in Hilbert space",
+      "venue": "Journal of Mathematical Analysis and Applications",
+      "authors": [
+        "John M Dye",
+        "Simeon Reich"
+      ],
+      "year": 1991,
+      "pages": "101-119",
       "kind": "journal-article"
     },
     {
@@ -1763,6 +1967,17 @@
       ],
       "year": 1962,
       "pages": "1092-1096",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0041-5553(63)90463-4",
+      "title": "On a relaxation method of solving systems of linear inequalities",
+      "venue": "USSR Computational Mathematics and Mathematical Physics",
+      "authors": [
+        "Yu.I. Merzlyakov"
+      ],
+      "year": 1963,
+      "pages": "504-510",
       "kind": "journal-article"
     },
     {
@@ -1863,6 +2078,17 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1016/0167-8191(86)90005-0",
+      "title": "Parallelizing conjugate gradient for the CRAY X-MP",
+      "venue": "Parallel Computing",
+      "authors": [
+        "Mark K Seager"
+      ],
+      "year": 1986,
+      "pages": "35-47",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1016/0168-9274(86)90019-x",
       "title": "Improvements in spectral collocation discretization through a multiple domain technique",
       "venue": "Applied Numerical Mathematics",
@@ -1888,6 +2114,18 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1016/0898-1221(95)00144-n",
+      "title": "Finite element solution of the Helmholtz equation with high wave number Part I: The h-version of the FEM",
+      "venue": "Computers & Mathematics with Applications",
+      "authors": [
+        "F. Ihlenburg",
+        "I. Babuška"
+      ],
+      "year": 1995,
+      "pages": "9-37",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1016/0899-8248(90)90014-2",
       "title": "Fast secant methods for the iterative solution of large nonsymmetric linear systems",
       "venue": "IMPACT of Computing in Science and Engineering",
@@ -1898,6 +2136,19 @@
       ],
       "year": 1990,
       "pages": "244-276",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0956-0521(94)00024-g",
+      "title": "TOP/DOMDEC—A software tool for mesh partitioning and parallel processing",
+      "venue": "Computing Systems in Engineering",
+      "authors": [
+        "Charbel Farhat",
+        "Stephane Lanteri",
+        "Horst D. Simon"
+      ],
+      "year": 1995,
+      "pages": "13-26",
       "kind": "journal-article"
     },
     {
@@ -2974,6 +3225,19 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1016/j.na.2003.10.010",
+      "title": "Projection and proximal point methods: convergence results and counterexamples",
+      "venue": "Nonlinear Analysis: Theory, Methods & Applications",
+      "authors": [
+        "Heinz H. Bauschke",
+        "Eva Matoušková",
+        "Simeon Reich"
+      ],
+      "year": 2004,
+      "pages": "715-738",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1016/s0045-7825(00)00204-8",
       "title": "A parallel 3D computational method for fluid–structure interactions in parachute systems",
       "venue": "Computer Methods in Applied Mechanics and Engineering",
@@ -3137,6 +3401,19 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1016/s0167-8191(84)90181-9",
+      "title": "A simulator for MIMD performance prediction: application to the S-1 MkIIa multiprocessor",
+      "venue": "Parallel Computing",
+      "authors": [
+        "T. Axelrod",
+        "P. Dubois",
+        "P. Eltgroth"
+      ],
+      "year": 1984,
+      "pages": "237-274",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1016/s0168-9274(98)00019-1",
       "title": "Absorbing boundary conditions for domain decomposition",
       "venue": "Applied Numerical Mathematics",
@@ -3183,6 +3460,18 @@
       "year": 2001,
       "pages": "589-592",
       "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/s0924-6509(09)70252-1",
+      "title": "Duality for the Sum of Convex Functions in General Banach Spaces",
+      "venue": "North-Holland Mathematical Library",
+      "authors": [
+        "Hedy Attouch",
+        "Haïm Brezis"
+      ],
+      "year": 1986,
+      "pages": "125-133",
+      "kind": "book-chapter"
     },
     {
       "doi": "10.1016/s1631-073x(03)00009-8",
@@ -3563,6 +3852,18 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1063/1.4823072",
+      "title": "Computation Unravels Mysteries of Molecular Biophysics",
+      "venue": "Computers in Physics",
+      "authors": [
+        "James M. Briggs",
+        "J. Andrew McCammon"
+      ],
+      "year": 1992,
+      "pages": "238-243",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1063/1.4901304",
       "title": "Quantum, classical, and hybrid QM/MM calculations in solution: General implementation of the ddCOSMO linear scaling strategy",
       "venue": "The Journal of Chemical Physics",
@@ -3594,6 +3895,29 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1080/03081088308817526",
+      "title": "A limit theorem for projections",
+      "venue": "Linear and Multilinear Algebra",
+      "authors": [
+        "Simeon Reich"
+      ],
+      "year": 1983,
+      "pages": "281-290",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1080/10556780310001610484",
+      "title": "Convergence of String-Averaging Projection Schemes for Inconsistent Convex Feasibility Problems",
+      "venue": "Optimization Methods and Software",
+      "authors": [
+        "Yair Censor",
+        "Eli Tom"
+      ],
+      "year": 2003,
+      "pages": "543-554",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1080/10556789208805512",
       "title": "An inverse column-updating method for solving large–scale nonlinear systems of equations",
       "venue": "Optimization Methods and Software",
@@ -3616,6 +3940,18 @@
       "year": 1995,
       "pages": "127-144",
       "kind": "journal-article"
+    },
+    {
+      "doi": "10.1090/coll/048",
+      "title": "Geometric Nonlinear Functional Analysis",
+      "venue": "Colloquium Publications",
+      "authors": [
+        "Yoav Benyamini",
+        "Joram Lindenstrauss"
+      ],
+      "year": 1999,
+      "pages": "",
+      "kind": "monograph"
     },
     {
       "doi": "10.1090/conm/204/02620",
@@ -3654,6 +3990,19 @@
       ],
       "year": 1998,
       "pages": "400-407",
+      "kind": "other"
+    },
+    {
+      "doi": "10.1090/conm/218/03046",
+      "title": "A minimum overlap restricted additive Schwarz preconditioner and applications in 3D flow simulations",
+      "venue": "Contemporary Mathematics",
+      "authors": [
+        "Xiao-Chuan Cai",
+        "Charbel Farhat",
+        "Marcus Sarkis"
+      ],
+      "year": 1998,
+      "pages": "479-485",
       "kind": "other"
     },
     {
@@ -3726,6 +4075,20 @@
       ],
       "year": 1952,
       "pages": "355-360",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1090/s0002-9947-03-03136-2",
+      "title": "Accelerating the convergence of the method of alternating projections",
+      "venue": "Transactions of the American Mathematical Society",
+      "authors": [
+        "Heinz Bauschke",
+        "Frank Deutsch",
+        "Hein Hundal",
+        "Sung-Ho Park"
+      ],
+      "year": 2003,
+      "pages": "3433-3461",
       "kind": "journal-article"
     },
     {
@@ -4163,6 +4526,28 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1137/0314056",
+      "title": "Monotone Operators and the Proximal Point Algorithm",
+      "venue": "SIAM Journal on Control and Optimization",
+      "authors": [
+        "R. Tyrrell Rockafellar"
+      ],
+      "year": 1976,
+      "pages": "877-898",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/0329022",
+      "title": "On the Convergence of the Proximal Point Algorithm for Convex Minimization",
+      "venue": "SIAM Journal on Control and Optimization",
+      "authors": [
+        "Osman Güler"
+      ],
+      "year": 1991,
+      "pages": "403-419",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1137/05063790x",
       "title": "On a Parallel Robin‐Type Nonoverlapping Domain Decomposition Method",
       "venue": "SIAM Journal on Numerical Analysis",
@@ -4384,6 +4769,19 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1137/0727091",
+      "title": "A Taxonomy for Conjugate Gradient Methods",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "Steven F. Ashby",
+        "Thomas A. Manteuffel",
+        "Paul E. Saylor"
+      ],
+      "year": 1990,
+      "pages": "1542-1568",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1137/0727092",
       "title": "Algebraic Multilevel Preconditioning Methods, II",
       "venue": "SIAM Journal on Numerical Analysis",
@@ -4515,6 +4913,17 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1137/0910004",
+      "title": "CGS, A Fast Lanczos-Type Solver for Nonsymmetric Linear systems",
+      "venue": "SIAM Journal on Scientific and Statistical Computing",
+      "authors": [
+        "Peter Sonneveld"
+      ],
+      "year": 1989,
+      "pages": "36-52",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1137/0910063",
       "title": "To Overlap or Not to Overlap: A Note on a Domain Decomposition Method for Elliptic Problems",
       "venue": "SIAM Journal on Scientific and Statistical Computing",
@@ -4559,6 +4968,40 @@
       ],
       "year": 1992,
       "pages": "573-595",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/0913035",
+      "title": "Bi-CGSTAB: A Fast and Smoothly Converging Variant of Bi-CG for the Solution of Nonsymmetric Linear Systems",
+      "venue": "SIAM Journal on Scientific and Statistical Computing",
+      "authors": [
+        "H. A. van der Vorst"
+      ],
+      "year": 1992,
+      "pages": "631-644",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/0915040",
+      "title": "Domain Decomposition Algorithms with Small Overlap",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "Maksymilian Dryja",
+        "Olof B. Widlund"
+      ],
+      "year": 1994,
+      "pages": "604-620",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/0916016",
+      "title": "The Use of Pointwise Interpolation in Domain Decomposition Methods with Nonnested Meshes",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "Xiao-Chuan Cai"
+      ],
+      "year": 1995,
+      "pages": "250-256",
       "kind": "journal-article"
     },
     {
@@ -5475,6 +5918,28 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1215/s0012-7094-40-00725-6",
+      "title": "The method of orthogonal projection in potential theory",
+      "venue": "Duke Mathematical Journal",
+      "authors": [
+        "Hermann Weyl"
+      ],
+      "year": 1940,
+      "pages": "411-444",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1215/s0012-7094-62-02933-2",
+      "title": "Monotone (nonlinear) operators in Hilbert space",
+      "venue": "Duke Mathematical Journal",
+      "authors": [
+        "George J. Minty"
+      ],
+      "year": 1962,
+      "pages": "",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1287/moor.1.2.165",
       "title": "A New Approach to Lagrange Multipliers",
       "venue": "Mathematics of Operations Research",
@@ -5483,6 +5948,18 @@
       ],
       "year": 1976,
       "pages": "165-174",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1287/moor.26.2.248.10558",
+      "title": "A Weak-to-Strong Convergence Principle for Fejér-Monotone Methods in Hilbert Spaces",
+      "venue": "Mathematics of Operations Research",
+      "authors": [
+        "Heinz H. Bauschke",
+        "Patrick L. Combettes"
+      ],
+      "year": 2001,
+      "pages": "248-264",
       "kind": "journal-article"
     },
     {
@@ -5527,6 +6004,17 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1515/crll.1939.180.121",
+      "title": "Über das alternierende Verfahren von Schwarz.",
+      "venue": "crll",
+      "authors": [
+        "Rolf Nevanlinna"
+      ],
+      "year": 1939,
+      "pages": "121-128",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1553/etna_vol48s156",
       "title": "Multiscale coarse spaces for overlapping Schwarz methods based on the ACMS space in 2D",
       "venue": "ETNA - Electronic Transactions on Numerical Analysis",
@@ -5550,6 +6038,17 @@
       ],
       "year": 2018,
       "pages": "210-243",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.21136/cmj.1958.100308",
+      "title": "On Schwarz' algorithms in partial differential equations of mathematical physics",
+      "venue": "Czechoslovak Mathematical Journal",
+      "authors": [
+        "Ivo Babuška"
+      ],
+      "year": 1958,
+      "pages": "328-343",
       "kind": "journal-article"
     },
     {
@@ -5587,6 +6086,17 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.2140/pjm.1970.33.209",
+      "title": "On the maximal monotonicity of subdifferential mappings",
+      "venue": "Pacific Journal of Mathematics",
+      "authors": [
+        "Ralph Rockafellar"
+      ],
+      "year": 1970,
+      "pages": "209-216",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.2307/1968944",
       "title": "The Lattice Theory of Ova",
       "venue": "The Annals of Mathematics",
@@ -5596,6 +6106,17 @@
       ],
       "year": 1939,
       "pages": "600",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.2307/1969463",
+      "title": "On Rings of Operators. Reduction Theory",
+      "venue": "The Annals of Mathematics",
+      "authors": [
+        "John Von Neumann"
+      ],
+      "year": 1949,
+      "pages": "401",
       "kind": "journal-article"
     },
     {
@@ -5620,6 +6141,17 @@
       ],
       "year": 1991,
       "pages": "463",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.24033/bsmf.1625",
+      "title": "Proximité et dualité dans un espace hilbertien",
+      "venue": "Bulletin de la Soci&#233;t&#233; math&#233;matique de France",
+      "authors": [
+        "J.J. Moreau"
+      ],
+      "year": 1965,
+      "pages": "273-299",
       "kind": "journal-article"
     },
     {
@@ -5707,6 +6239,28 @@
       "year": 2000,
       "pages": "",
       "kind": "proceedings-article"
+    },
+    {
+      "doi": "10.4064/fm-22-1-77-108",
+      "title": "Über die zusammenziehende und Lipschitzsche Transformationen",
+      "venue": "Fundamenta Mathematicae",
+      "authors": [
+        "M. Kirszbraun"
+      ],
+      "year": 1934,
+      "pages": "77-108",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.4153/cmb-1986-076-7",
+      "title": "A General Formula on the Conjugate of the Difference of Functions",
+      "venue": "Canadian Mathematical Bulletin",
+      "authors": [
+        "J.-B. Hiriart-Urruty"
+      ],
+      "year": 1986,
+      "pages": "482-485",
+      "kind": "journal-article"
     },
     {
       "doi": "10.4171/zaa/380",
@@ -5935,6 +6489,46 @@
       "position": 18,
       "cited": null,
       "key": "e_1_2_1_19_2"
+    },
+    {
+      "citing": "10.1002/zamm.19560360711",
+      "position": 1,
+      "cited": null,
+      "key": "e_1_2_1_2_2",
+      "author": "Schwarz H. A.",
+      "article-title": "Über einen Grenzübergang durch alternierendes Verfahren",
+      "journal-title": "Vierteljahrsschr. Zürich"
+    },
+    {
+      "citing": "10.1002/zamm.19560360711",
+      "position": 2,
+      "cited": null,
+      "key": "e_1_2_1_2_3",
+      "journal-title": "Ges. Abh."
+    },
+    {
+      "citing": "10.1002/zamm.19560360711",
+      "position": 3,
+      "cited": "10.1515/crll.1939.180.121",
+      "key": "e_1_2_1_3_2"
+    },
+    {
+      "citing": "10.1002/zamm.19560360711",
+      "position": 4,
+      "cited": null,
+      "key": "e_1_2_1_4_2"
+    },
+    {
+      "citing": "10.1002/zamm.19560360711",
+      "position": 5,
+      "cited": "10.1215/s0012-7094-40-00725-6",
+      "key": "e_1_2_1_5_2"
+    },
+    {
+      "citing": "10.1002/zamm.19560360711",
+      "position": 6,
+      "cited": "10.1007/bf02564273",
+      "key": "e_1_2_1_6_2"
     },
     {
       "citing": "10.1007/978-3-032-17810-7_5",
@@ -7329,6 +7923,125 @@
       "key": "1445_CR41"
     },
     {
+      "citing": "10.1016/0167-8191(85)90003-1",
+      "position": 1,
+      "cited": "10.1016/s0167-8191(84)90181-9",
+      "key": "10.1016/0167-8191(85)90003-1_BIB1"
+    },
+    {
+      "citing": "10.1016/0167-8191(85)90003-1",
+      "position": 2,
+      "cited": "10.1090/s0025-5718-1977-0431719-x",
+      "key": "10.1016/0167-8191(85)90003-1_BIB2"
+    },
+    {
+      "citing": "10.1016/0167-8191(85)90003-1",
+      "position": 3,
+      "cited": null,
+      "key": "10.1016/0167-8191(85)90003-1_BIB3",
+      "author": "Concus",
+      "year": "1976",
+      "article-title": "A generalized conjugate gradient method for the numerical solution of elliptic partial differential equations"
+    },
+    {
+      "citing": "10.1016/0167-8191(85)90003-1",
+      "position": 4,
+      "cited": null,
+      "key": "10.1016/0167-8191(85)90003-1_BIB4",
+      "author": "Courant",
+      "year": "1962"
+    },
+    {
+      "citing": "10.1016/0167-8191(85)90003-1",
+      "position": 5,
+      "cited": null,
+      "key": "10.1016/0167-8191(85)90003-1_BIB5",
+      "author": "Golub",
+      "year": "1984",
+      "article-title": "The use of pre-conditioning over irregular regions"
+    },
+    {
+      "citing": "10.1016/0167-8191(85)90003-1",
+      "position": 6,
+      "cited": null,
+      "key": "10.1016/0167-8191(85)90003-1_BIB6",
+      "author": "Kartorovich",
+      "year": "1958"
+    },
+    {
+      "citing": "10.1016/0167-8191(85)90003-1",
+      "position": 7,
+      "cited": null,
+      "key": "10.1016/0167-8191(85)90003-1_BIB7",
+      "author": "Kang",
+      "year": "1981",
+      "article-title": "The Schwarz algorithm",
+      "journal-title": "Wuhan University Journal"
+    },
+    {
+      "citing": "10.1016/0167-8191(85)90003-1",
+      "position": 8,
+      "cited": "10.1007/bf01397683",
+      "key": "10.1016/0167-8191(85)90003-1_BIB8"
+    },
+    {
+      "citing": "10.1016/0167-8191(85)90003-1",
+      "position": 9,
+      "cited": null,
+      "key": "10.1016/0167-8191(85)90003-1_BIB9",
+      "author": "Rodrigue",
+      "year": "1982",
+      "article-title": "An implicit solution of the two-dimensional diffusion equation and vectorization experiments"
+    },
+    {
+      "citing": "10.1016/0167-8191(85)90003-1",
+      "position": 10,
+      "cited": null,
+      "key": "10.1016/0167-8191(85)90003-1_BIB10",
+      "author": "Rodrigue",
+      "year": "1984",
+      "article-title": "A generalization of the numerical Schwarz algorith"
+    },
+    {
+      "citing": "10.1016/0167-8191(85)90003-1",
+      "position": 11,
+      "cited": null,
+      "key": "10.1016/0167-8191(85)90003-1_BIB11",
+      "author": "Rodrigue",
+      "year": "1984",
+      "article-title": "Jacobi splitting and the method of overlapping domains for solving elliptic P.D.E.'s"
+    },
+    {
+      "citing": "10.1016/0167-8191(85)90003-1",
+      "position": 12,
+      "cited": null,
+      "key": "10.1016/0167-8191(85)90003-1_BIB12",
+      "author": "Schwarz",
+      "year": "1890"
+    },
+    {
+      "citing": "10.1016/0167-8191(85)90003-1",
+      "position": 13,
+      "cited": "10.1016/0167-8191(86)90005-0",
+      "key": "10.1016/0167-8191(85)90003-1_BIB13"
+    },
+    {
+      "citing": "10.1016/0167-8191(85)90003-1",
+      "position": 14,
+      "cited": null,
+      "key": "10.1016/0167-8191(85)90003-1_BIB14",
+      "author": "Varga",
+      "year": "1962"
+    },
+    {
+      "citing": "10.1016/0167-8191(85)90003-1",
+      "position": 15,
+      "cited": null,
+      "key": "10.1016/0167-8191(85)90003-1_BIB15",
+      "author": "Young",
+      "year": "1972"
+    },
+    {
       "citing": "10.1016/j.cma.2019.112810",
       "position": 1,
       "cited": null,
@@ -8309,6 +9022,402 @@
       "key": "10.1016/j.compstruc.2009.12.006_bib54"
     },
     {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 1,
+      "cited": "10.1016/s0924-6509(09)70252-1",
+      "key": "10.1016/j.na.2003.10.010_BIB1"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 2,
+      "cited": null,
+      "key": "10.1016/j.na.2003.10.010_BIB2"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 3,
+      "cited": null,
+      "key": "10.1016/j.na.2003.10.010_BIB3",
+      "author": "Baillon",
+      "year": "1978",
+      "article-title": "On the asymptotic behavior of nonexpansive mappings and semigroups in Banach spaces",
+      "journal-title": "Houston J. Math."
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 4,
+      "cited": null,
+      "key": "10.1016/j.na.2003.10.010_BIB4"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 5,
+      "cited": null,
+      "key": "10.1016/j.na.2003.10.010_BIB5",
+      "author": "Bauschke",
+      "year": "2001",
+      "article-title": "Projection algorithms: results and open problems"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 6,
+      "cited": "10.1007/bf01027691",
+      "key": "10.1016/j.na.2003.10.010_BIB6"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 7,
+      "cited": "10.1006/jath.1994.1136",
+      "key": "10.1016/j.na.2003.10.010_BIB7"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 8,
+      "cited": "10.1137/s0036144593251710",
+      "key": "10.1016/j.na.2003.10.010_BIB8"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 9,
+      "cited": null,
+      "key": "10.1016/j.na.2003.10.010_BIB9",
+      "author": "Bauschke",
+      "year": "1997",
+      "article-title": "The method of cyclic projections for closed convex sets in Hilbert space"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 10,
+      "cited": null,
+      "key": "10.1016/j.na.2003.10.010_BIB10"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 11,
+      "cited": "10.1287/moor.26.2.248.10558",
+      "key": "10.1016/j.na.2003.10.010_BIB11"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 12,
+      "cited": null,
+      "key": "10.1016/j.na.2003.10.010_BIB12",
+      "author": "Bauschke",
+      "year": "2000",
+      "article-title": "Fejér monotonicity and weak convergence of an accelerated method of projections"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 13,
+      "cited": "10.1090/s0002-9947-03-03136-2",
+      "key": "10.1016/j.na.2003.10.010_BIB13"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 14,
+      "cited": "10.1090/coll/048",
+      "key": "10.1016/j.na.2003.10.010_BIB14"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 15,
+      "cited": null,
+      "key": "10.1016/j.na.2003.10.010_BIB15",
+      "author": "Bregman",
+      "year": "1965",
+      "article-title": "The method of successive projection for finding a common point of convex sets",
+      "journal-title": "Sov. Math. Dokl."
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 16,
+      "cited": null,
+      "key": "10.1016/j.na.2003.10.010_BIB16",
+      "author": "Brézis",
+      "year": "1973"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 17,
+      "cited": "10.1007/bf02761171",
+      "key": "10.1016/j.na.2003.10.010_BIB17"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 18,
+      "cited": null,
+      "key": "10.1016/j.na.2003.10.010_BIB18",
+      "author": "Bruck",
+      "year": "1977",
+      "article-title": "Nonexpansive projections and resolvents of accretive operators in Banach spaces",
+      "journal-title": "Houston J. Math."
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 19,
+      "cited": null,
+      "key": "10.1016/j.na.2003.10.010_BIB19"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 20,
+      "cited": null,
+      "key": "10.1016/j.na.2003.10.010_BIB20",
+      "author": "Censor",
+      "year": "2001",
+      "article-title": "On sequential and parallel projection algorithms for feasibility and optimization"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 21,
+      "cited": null,
+      "key": "10.1016/j.na.2003.10.010_BIB21",
+      "author": "Censor",
+      "year": "2001",
+      "article-title": "Averaging strings of sequential iterations for convex feasibility problems"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 22,
+      "cited": "10.1080/10556780310001610484",
+      "key": "10.1016/j.na.2003.10.010_BIB22"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 23,
+      "cited": null,
+      "key": "10.1016/j.na.2003.10.010_BIB23",
+      "author": "Censor",
+      "year": "1997"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 24,
+      "cited": null,
+      "key": "10.1016/j.na.2003.10.010_BIB24"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 25,
+      "cited": "10.1007/bf02683333",
+      "key": "10.1016/j.na.2003.10.010_BIB25"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 26,
+      "cited": null,
+      "key": "10.1016/j.na.2003.10.010_BIB26",
+      "author": "Crombez",
+      "year": "2002",
+      "article-title": "Finding common fixed points of strict paracontractions by averaging strings of sequential iterations",
+      "journal-title": "J. Nonlinear and Convex Anal."
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 27,
+      "cited": null,
+      "key": "10.1016/j.na.2003.10.010_BIB27",
+      "author": "Deutsch",
+      "year": "2001"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 28,
+      "cited": "10.1016/0022-247x(91)90385-d",
+      "key": "10.1016/j.na.2003.10.010_BIB28"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 29,
+      "cited": "10.1007/bf02757276",
+      "key": "10.1016/j.na.2003.10.010_BIB29"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 30,
+      "cited": null,
+      "key": "10.1016/j.na.2003.10.010_BIB30",
+      "author": "Goebel",
+      "year": "1990"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 31,
+      "cited": null,
+      "key": "10.1016/j.na.2003.10.010_BIB31",
+      "author": "Goebel",
+      "year": "1984"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 32,
+      "cited": "10.1137/0329022",
+      "key": "10.1016/j.na.2003.10.010_BIB32"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 33,
+      "cited": "10.4153/cmb-1986-076-7",
+      "key": "10.1016/j.na.2003.10.010_BIB33"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 34,
+      "cited": null,
+      "key": "10.1016/j.na.2003.10.010_BIB34"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 35,
+      "cited": "10.4064/fm-22-1-77-108",
+      "key": "10.1016/j.na.2003.10.010_BIB35"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 36,
+      "cited": null,
+      "key": "10.1016/j.na.2003.10.010_BIB36",
+      "author": "Kuczumow",
+      "year": "2001",
+      "article-title": "Fixed points of holomorphic mappings: a metric approach"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 37,
+      "cited": null,
+      "key": "10.1016/j.na.2003.10.010_BIB37",
+      "author": "Kuzcumow",
+      "year": "1988",
+      "article-title": "Extensions of nonexpansive mappings in the Hilbert ball with the hyperbolic metric II",
+      "journal-title": "Commentat. Math. Univ. Carolin."
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 38,
+      "cited": null,
+      "key": "10.1016/j.na.2003.10.010_BIB38",
+      "author": "Martinet",
+      "year": "1970",
+      "article-title": "Régularisation d'inéquations variationnelles par approximations successives",
+      "journal-title": "Rev. Fr. d'Informatique Recherche Opér."
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 39,
+      "cited": "10.1016/0041-5553(63)90463-4",
+      "key": "10.1016/j.na.2003.10.010_BIB39"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 40,
+      "cited": "10.1215/s0012-7094-62-02933-2",
+      "key": "10.1016/j.na.2003.10.010_BIB40"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 41,
+      "cited": "10.24033/bsmf.1625",
+      "key": "10.1016/j.na.2003.10.010_BIB41"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 42,
+      "cited": "10.1016/0022-1236(80)90097-x",
+      "key": "10.1016/j.na.2003.10.010_BIB42"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 43,
+      "cited": "10.1016/0022-247x(81)90013-5",
+      "key": "10.1016/j.na.2003.10.010_BIB43"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 44,
+      "cited": "10.1016/0022-247x(82)90157-3",
+      "key": "10.1016/j.na.2003.10.010_BIB44"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 45,
+      "cited": "10.1080/03081088308817526",
+      "key": "10.1016/j.na.2003.10.010_BIB45"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 46,
+      "cited": "10.1016/0022-247x(85)90187-8",
+      "key": "10.1016/j.na.2003.10.010_BIB46"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 47,
+      "cited": null,
+      "key": "10.1016/j.na.2003.10.010_BIB47",
+      "author": "Reich",
+      "year": "1993",
+      "article-title": "The alternating algorithm of von Neumann in the Hilbert ball",
+      "journal-title": "Dynamic Systems Appl."
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 48,
+      "cited": "10.2140/pjm.1970.33.209",
+      "key": "10.1016/j.na.2003.10.010_BIB48"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 49,
+      "cited": "10.1137/0314056",
+      "key": "10.1016/j.na.2003.10.010_BIB49"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 50,
+      "cited": "10.2307/1969463",
+      "key": "10.1016/j.na.2003.10.010_BIB50"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 51,
+      "cited": null,
+      "key": "10.1016/j.na.2003.10.010_BIB51",
+      "author": "von Neumann",
+      "year": "1950"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 52,
+      "cited": "10.1007/bf02564273",
+      "key": "10.1016/j.na.2003.10.010_BIB52"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 53,
+      "cited": null,
+      "key": "10.1016/j.na.2003.10.010_BIB53",
+      "author": "Yamada",
+      "year": "2001",
+      "article-title": "The hybrid steepest descent method for the variational inequality problem over the intersection of fixed points sets of nonexpansive mappings"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 54,
+      "cited": null,
+      "key": "10.1016/j.na.2003.10.010_BIB54",
+      "author": "Zălinescu",
+      "year": "2002"
+    },
+    {
+      "citing": "10.1016/j.na.2003.10.010",
+      "position": 55,
+      "cited": null,
+      "key": "10.1016/j.na.2003.10.010_BIB55",
+      "author": "Zarantonello",
+      "year": "1971",
+      "article-title": "Projections on convex sets in Hilbert space and spectral theory"
+    },
+    {
       "citing": "10.1017/s0962492922000034",
       "position": 1,
       "cited": null,
@@ -9277,6 +10386,66 @@
       "position": 150,
       "cited": "10.1137/100804036",
       "key": "S0962492922000034_r59"
+    },
+    {
+      "citing": "10.1051/m2an/1998320101071",
+      "position": 1,
+      "cited": null,
+      "key": "R1"
+    },
+    {
+      "citing": "10.1051/m2an/1998320101071",
+      "position": 2,
+      "cited": null,
+      "key": "R2"
+    },
+    {
+      "citing": "10.1051/m2an/1998320101071",
+      "position": 3,
+      "cited": null,
+      "key": "R3"
+    },
+    {
+      "citing": "10.1051/m2an/1998320101071",
+      "position": 4,
+      "cited": null,
+      "key": "R4"
+    },
+    {
+      "citing": "10.1051/m2an/1998320101071",
+      "position": 5,
+      "cited": null,
+      "key": "R5"
+    },
+    {
+      "citing": "10.1051/m2an/1998320101071",
+      "position": 6,
+      "cited": null,
+      "key": "R6"
+    },
+    {
+      "citing": "10.1051/m2an/1998320101071",
+      "position": 7,
+      "cited": null,
+      "key": "R7"
+    },
+    {
+      "citing": "10.1051/m2an/1998320101071",
+      "position": 8,
+      "cited": null,
+      "key": "R8"
+    },
+    {
+      "citing": "10.1051/m2an/1998320101071",
+      "position": 9,
+      "cited": null,
+      "key": "R9"
+    },
+    {
+      "citing": "10.1051/m2an/1998320101071",
+      "position": 10,
+      "cited": null,
+      "key": "R10"
     },
     {
       "citing": "10.1090/s0894-0347-02-00398-3",
@@ -11730,6 +12899,177 @@
       "key": "R41"
     },
     {
+      "citing": "10.1137/s0036142994275743",
+      "position": 1,
+      "cited": null,
+      "key": "R1"
+    },
+    {
+      "citing": "10.1137/s0036142994275743",
+      "position": 2,
+      "cited": "10.1137/0727091",
+      "key": "R2"
+    },
+    {
+      "citing": "10.1137/s0036142994275743",
+      "position": 3,
+      "cited": "10.1007/bf01385495",
+      "key": "R3"
+    },
+    {
+      "citing": "10.1137/s0036142994275743",
+      "position": 4,
+      "cited": "10.1090/s0025-5718-1991-1079008-4",
+      "key": "R4"
+    },
+    {
+      "citing": "10.1137/s0036142994275743",
+      "position": 5,
+      "cited": "10.1090/s0025-5718-1991-1090464-8",
+      "key": "R5"
+    },
+    {
+      "citing": "10.1137/s0036142994275743",
+      "position": 6,
+      "cited": "10.1090/s0025-5718-1977-0431719-x",
+      "key": "R6"
+    },
+    {
+      "citing": "10.1137/s0036142994275743",
+      "position": 7,
+      "cited": "10.1063/1.4823072",
+      "key": "R7"
+    },
+    {
+      "citing": "10.1137/s0036142994275743",
+      "position": 8,
+      "cited": "10.1016/b978-0-12-141050-6.50023-4",
+      "key": "R8"
+    },
+    {
+      "citing": "10.1137/s0036142994275743",
+      "position": 9,
+      "cited": null,
+      "key": "R9"
+    },
+    {
+      "citing": "10.1137/s0036142994275743",
+      "position": 10,
+      "cited": "10.1016/0041-5553(62)90031-9",
+      "key": "R10"
+    },
+    {
+      "citing": "10.1137/s0036142994275743",
+      "position": 11,
+      "cited": "10.1007/978-3-662-02427-0",
+      "key": "R11"
+    },
+    {
+      "citing": "10.1137/s0036142994275743",
+      "position": 12,
+      "cited": "10.1007/978-1-4612-4288-8",
+      "key": "R12"
+    },
+    {
+      "citing": "10.1137/s0036142994275743",
+      "position": 13,
+      "cited": "10.6028/jres.049.044",
+      "key": "R13"
+    },
+    {
+      "citing": "10.1137/s0036142994275743",
+      "position": 14,
+      "cited": null,
+      "key": "R14"
+    },
+    {
+      "citing": "10.1137/s0036142994275743",
+      "position": 15,
+      "cited": null,
+      "key": "R15"
+    },
+    {
+      "citing": "10.1137/s0036142994275743",
+      "position": 16,
+      "cited": null,
+      "key": "R16"
+    },
+    {
+      "citing": "10.1137/s0036142994275743",
+      "position": 17,
+      "cited": "10.1007/978-3-642-97146-4",
+      "key": "R17"
+    },
+    {
+      "citing": "10.1137/s0036142994275743",
+      "position": 18,
+      "cited": null,
+      "key": "R18",
+      "author": "Kreyszig Erwin",
+      "year": "1989",
+      "volume-title": "Introductory functional analysis with applications"
+    },
+    {
+      "citing": "10.1137/s0036142994275743",
+      "position": 19,
+      "cited": "10.1090/s0025-5718-1983-0701623-0",
+      "key": "R19"
+    },
+    {
+      "citing": "10.1137/s0036142994275743",
+      "position": 20,
+      "cited": null,
+      "key": "R20"
+    },
+    {
+      "citing": "10.1137/s0036142994275743",
+      "position": 21,
+      "cited": "10.1137/0907058",
+      "key": "R21"
+    },
+    {
+      "citing": "10.1137/s0036142994275743",
+      "position": 22,
+      "cited": null,
+      "key": "R22"
+    },
+    {
+      "citing": "10.1137/s0036142994275743",
+      "position": 23,
+      "cited": "10.1137/0910004",
+      "key": "R23"
+    },
+    {
+      "citing": "10.1137/s0036142994275743",
+      "position": 24,
+      "cited": "10.1007/978-1-4612-0849-5_10",
+      "key": "R24"
+    },
+    {
+      "citing": "10.1137/s0036142994275743",
+      "position": 25,
+      "cited": "10.1137/0913035",
+      "key": "R25"
+    },
+    {
+      "citing": "10.1137/s0036142994275743",
+      "position": 26,
+      "cited": "10.1007/bf01388699",
+      "key": "R26"
+    },
+    {
+      "citing": "10.1137/s0036142994275743",
+      "position": 27,
+      "cited": "10.1137/1034116",
+      "key": "R27"
+    },
+    {
+      "citing": "10.1137/s0036142994275743",
+      "position": 28,
+      "cited": "10.1007/bf01385617",
+      "key": "R28"
+    },
+    {
       "citing": "10.1137/s1064827502412887",
       "position": 1,
       "cited": null,
@@ -11833,9 +13173,106 @@
       "position": 16,
       "cited": null,
       "key": "R14"
+    },
+    {
+      "citing": "10.1137/s106482759732678x",
+      "position": 1,
+      "cited": null,
+      "key": "R1"
+    },
+    {
+      "citing": "10.1137/s106482759732678x",
+      "position": 2,
+      "cited": "10.1137/0916016",
+      "key": "R2"
+    },
+    {
+      "citing": "10.1137/s106482759732678x",
+      "position": 3,
+      "cited": "10.1090/conm/218/03034",
+      "key": "R3"
+    },
+    {
+      "citing": "10.1137/s106482759732678x",
+      "position": 4,
+      "cited": null,
+      "key": "R4"
+    },
+    {
+      "citing": "10.1137/s106482759732678x",
+      "position": 5,
+      "cited": "10.1090/conm/218/03046",
+      "key": "R5"
+    },
+    {
+      "citing": "10.1137/s106482759732678x",
+      "position": 6,
+      "cited": "10.1002/(sici)1099-1506(199605/06)3:3<221::aid-nla80>3.3.co;2-z",
+      "key": "R6"
+    },
+    {
+      "citing": "10.1137/s106482759732678x",
+      "position": 7,
+      "cited": "10.1017/s0962492900002427",
+      "key": "R7"
+    },
+    {
+      "citing": "10.1137/s106482759732678x",
+      "position": 8,
+      "cited": "10.1137/0915040",
+      "key": "R8"
+    },
+    {
+      "citing": "10.1137/s106482759732678x",
+      "position": 9,
+      "cited": "10.1016/0956-0521(94)00024-g",
+      "key": "R9"
+    },
+    {
+      "citing": "10.1137/s106482759732678x",
+      "position": 10,
+      "cited": "10.1016/0021-9991(89)90187-3",
+      "key": "R10"
+    },
+    {
+      "citing": "10.1137/s106482759732678x",
+      "position": 11,
+      "cited": null,
+      "key": "R11"
+    },
+    {
+      "citing": "10.1137/s106482759732678x",
+      "position": 12,
+      "cited": "10.1016/0898-1221(95)00144-n",
+      "key": "R12"
+    },
+    {
+      "citing": "10.1137/s106482759732678x",
+      "position": 13,
+      "cited": null,
+      "key": "R13"
+    },
+    {
+      "citing": "10.1137/s106482759732678x",
+      "position": 14,
+      "cited": null,
+      "key": "R14"
+    },
+    {
+      "citing": "10.1137/s106482759732678x",
+      "position": 15,
+      "cited": "10.1137/0907058",
+      "key": "R15"
+    },
+    {
+      "citing": "10.1137/s106482759732678x",
+      "position": 16,
+      "cited": null,
+      "key": "R16"
     }
   ],
   "unresolved": [
+    "10.1002/(sici)1099-1506(199605/06)3:3<221::aid-nla80>3.3.co;2-z",
     "10.2307/2008314",
     "10.2307/2008789",
     "10.2307/2938660",

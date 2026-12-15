@@ -290,11 +290,13 @@
   {
     "id": "origins",
     "year": 2014,
-    "title": "Martin J. Gander, Gerhard Wanner · The Origins of the Alternating Schwarz Method",
-    "level": "书目核验",
-    "url": "https://doi.org/10.1007/978-3-319-05789-7_46",
+    "title": "M. J. Gander, G. Wanner · The Origins of the Alternating Schwarz Method",
+    "level": "原文定位",
+    "url": "https://www.unige.ch/~gander/Preprints/gander_mini_11.pdf",
     "doi": "10.1007/978-3-319-05789-7_46",
-    "location": "历史脉络，pp. 487–495。"
+    "location": "作者稿 p.7 图 5、p.8 文献 18–19。出版版 pp.487–495。",
+    "pages": 8,
+    "sha256": "a359147eecb9e763cb90fc8cba80a0bde9efa50870084481c9b855fe1edc60fb"
   },
   {
     "id": "zan",
@@ -328,5 +330,61 @@
     "location": "cauchySeq_of_le_geometric 与 dist_le_of_le_geometric_of_tendsto",
     "level": "源码核对",
     "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/SpecificLimits/Basic.lean"
+  },
+  {
+    "id": "bab",
+    "year": 1958,
+    "title": "I. Babuška · On Schwarz’ algorithms in partial differential equations of mathematical physics",
+    "url": "https://dml.cz/bitstream/handle/10338.dmlcz/100308/CzechMathJ_08-1958-3_2.pdf",
+    "pages": 17,
+    "level": "原文定位",
+    "location": "pp.328–332、343。§1 定理 1、推论、定理 2 及推论。整轮极限、交替最小化与稠密条件。",
+    "sha256": "187bf4fe39a567a7b2508d61997ab4e60342c5a378803ec5c1eb255e63849ab1",
+    "doi": "10.21136/cmj.1958.100308"
+  },
+  {
+    "id": "bmr",
+    "year": 2004,
+    "title": "H. H. Bauschke, E. Matoušková, S. Reich · Projection and proximal point methods: convergence results and counterexamples",
+    "url": "https://www.math.toronto.edu/almut/MAT1000/P1P2-2004.pdf",
+    "pages": 24,
+    "level": "原文定位",
+    "location": "p.721，Theorem 3.1，式 (8)–(11)。局部采用整轮版本的几何距离估计。",
+    "sha256": "f4bba3df8eb06ee2c4c01a11c3a74851d0c563b6a29d8bd57495b49b52c695c7",
+    "doi": "10.1016/j.na.2003.10.010"
+  },
+  {
+    "id": "prodhist",
+    "year": 2006,
+    "title": "A. Netyanun, D. C. Solmon · Iterated Products of Projections in Hilbert Space",
+    "url": "https://www.math.utoronto.ca/almut/MAT1000/P1P2-2006.pdf",
+    "pages": 6,
+    "level": "原文定位",
+    "location": "p.644，开头历史及 Theorem 1，末页书目 [13]。有限多空间一般定理尚未复现。",
+    "sha256": "81a7de5fadda6847b76847e97b34de6b94e902e819aa27aa98a2ca65739d07b6"
+  },
+  {
+    "id": "sob1936",
+    "year": 1936,
+    "title": "S. L. Sobolev · L’algorithme de Schwarz dans la théorie de l’élasticité",
+    "level": "二手引文",
+    "location": "经 Babuška 1958 [2] 与 Gander–Wanner [19] 追出。俄法著录页码不同，待核印本。",
+    "url": "https://dml.cz/manakin/handle/10338.dmlcz/100308"
+  },
+  {
+    "id": "mik1951",
+    "year": 1951,
+    "title": "S. G. Mikhlin · Об алгорифме Шварца",
+    "level": "二手引文",
+    "location": "经 Babuška 1958 [4] 回溯。Doklady 77, 569–571。链接为引用来源。",
+    "url": "https://dml.cz/manakin/handle/10338.dmlcz/100308"
+  },
+  {
+    "id": "morgen",
+    "year": 1956,
+    "title": "D. Morgenstern · Begründung des alternierenden Verfahrens durch Orthogonalprojektion",
+    "level": "二手引文",
+    "location": "Babuška p.329 及文献 [6]，回溯投影证明的历史。",
+    "url": "https://doi.org/10.1002/zamm.19560360711"
   }
 ]

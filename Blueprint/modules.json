@@ -754,5 +754,42 @@
       "symmetric_rate": "对称情形倍率",
       "wider": "加大重叠严格改善倍率"
     }
+  },
+  "VonNeumann": {
+    "title": "交替投影与乘法 Schwarz 的强收敛",
+    "desc": "先由整轮距离估计得到逐向量强收敛，再刻画不动点与交替最小化。无需预先给定速率。",
+    "formula": "(P_B P_A)ⁿ x → P_(A∩B) x",
+    "refs": [
+      "bab",
+      "bmr",
+      "prodhist",
+      "li1",
+      "morgen",
+      "mathproj"
+    ],
+    "focus": "schwarz_dense_iff",
+    "names": {
+      "step": "先投影到 A 再到 B",
+      "member": "一轮后的归属",
+      "inner_keep": "沿子空间的内积守恒",
+      "symmetric": "在第二个子空间上的对称性",
+      "energy_le": "整轮能量不增",
+      "adjacent": "相邻迭代的内积界",
+      "inner_bound": "任意间隔的内积界",
+      "distance_sq": "距离平方受能量下降控制",
+      "cauchy": "不借助收缩常数证明 Cauchy 性",
+      "fixed_mem": "不动点属于交集",
+      "invariant": "公共方向的分量不变",
+      "closed": "可正交投影的子空间闭",
+      "projectable": "交集上的正交投影存在",
+      "convergence": "两次半步都趋于交集投影",
+      "schwarz_limit": "乘法 Schwarz 的误差极限",
+      "schwarz_zero_iff": "全初值趋零的公共正交条件",
+      "schwarz_dense_iff": "稠密和的充要条件",
+      "Best": "所有可行校正中的最小范数",
+      "splitting": "校正能量精确分解",
+      "best_iff": "唯一最优更新",
+      "minimizing_limit": "任意交替最小化轨道的极限"
+    }
   }
 }
