@@ -7,7 +7,7 @@ async function test(){
  const browser=await chromium.launch({headless:true,executablePath:process.env.DDM_CHROME||undefined});
  const errors=[],network=[];
  try {
-  const p=await browser.newPage({viewport:{width:1450,height:940},locale:'zh-CN',offline:true});
+  const p=await browser.newPage({viewport:{width:1450,height:940},locale:'en-US',offline:true});
   p.setDefaultTimeout(4500);
   p.on('pageerror',err=>{errors.push(err.message);console.error(err.message);});
   p.on('request',r=>{if(/^https?:/.test(r.url()))network.push(r.url());});
@@ -19,6 +19,7 @@ async function test(){
   const totals=await p.locator('#payload').evaluate(el=>{
    const rows=JSON.parse(el.textContent).nodes;return [rows.length,rows.filter(n=>!n.generated).length];
   });
+  assert.equal(await p.locator('html').getAttribute('lang'),'en');
   assert.equal(await count(),totals[1]);
   await shot('proof');
   await p.locator('[data-n="FEMNO.bias_example"]').click();
@@ -36,11 +37,11 @@ async function test(){
   assert.match((await download).suggestedFilename(),/svg$/);
   await tab('tree');await shot('tree');
   await p.getByText('Stable splitting',{exact:true}).click();
-  assert.match(await read(),/稳定分解/);
+  assert.match(await read(),/Stable splitting/);
   await tab('concept');await shot('concept');
-  await p.locator('.topic[data-m="Vector"]').click();assert.match(await read(),/跨模态/);
+  await p.locator('.topic[data-m="Vector"]').click();assert.match(await read(),/coupled error directions/);
   await tab('refs');await p.locator('#query').fill('10.1137/1034116');
-  await p.locator('#level').selectOption('DOI 元数据');
+  await p.locator('#level').selectOption('DOI metadata');
   assert.match(await read(),/Space Decomposition/);
   await p.locator('#year').selectOption('1992');await shot('bib');
   await tab('classic');
@@ -51,19 +52,19 @@ async function test(){
   await p.locator('#original').selectOption('schwarz');
   await p.locator('[data-result="H2"]').click();assert.match(await read(),/glue/);await shot('classic');
   await p.locator('[data-id="DDM.Alternating.glue"]').click();assert.match(await read(),/DDM.Alternating.glue/);
-  await tab('stop');await shot('stop');assert.match(await read(),/会误停/);
-  await p.locator('#wideStop').click();assert.match(await read(),/还未达到目标/);
-  await p.locator('#passStop').click();assert.match(await read(),/可以停机/);
-  await p.locator('#earlyStop').click();assert.match(await read(),/会误停/);
+  await tab('stop');await shot('stop');assert.match(await read(),/would stop too early/);
+  await p.locator('#wideStop').click();assert.match(await read(),/Tolerance not reached/);
+  await p.locator('#passStop').click();assert.match(await read(),/Safe to stop/);
+  await p.locator('#earlyStop').click();assert.match(await read(),/would stop too early/);
   await p.locator('[data-id="DDM.Budget.uniform_iff"]').click();
   assert.match(await read(),/DDM.Budget.uniform_iff/);
-  await tab('demo');assert.match(await read(),/收敛到有偏固定点/);
-  await shot('demo');await p.locator('#unstable').click();assert.match(await read(),/误差可能放大/);
-  await p.locator('#edge').click();assert.match(await read(),/临界值/);
-  await p.locator('#exact').click();assert.match(await read(),/收敛到真解/);
+  await tab('demo');assert.match(await read(),/Converges to a biased fixed point/);
+  await shot('demo');await p.locator('#unstable').click();assert.match(await read(),/Error can grow/);
+  await p.locator('#edge').click();assert.match(await read(),/Critical threshold/);
+  await p.locator('#exact').click();assert.match(await read(),/Converges to the true solution/);
   await p.locator('#study').click();
-  assert.match(await read(),/缓存增量/);
-  await p.locator('#measure').selectOption('increment');assert.match(await read(),/归一化增量/);
+  assert.match(await read(),/Cached increments/);
+  await p.locator('#measure').selectOption('increment');assert.match(await read(),/Normalized increment/);
   await p.locator('#measure').selectOption('residual');await shot('experiment');
   if(process.argv.includes('--export')){
     const chart=p.waitForEvent('download');await p.locator('#saveChart').click();
@@ -73,6 +74,8 @@ async function test(){
   await p.setViewportSize({width:390,height:844});
   for(const m of ['proof','tree','concept','classic','refs','stop','demo']){
     await tab(m);if(m==='proof'){await p.locator('#branch').selectOption('');await shot('mobile');}
+    assert.ok(await p.locator('nav').evaluate(el=>el.scrollWidth<=el.clientWidth+1),m+' navigation overflow');
+    assert.doesNotMatch(await p.locator('body').innerText(),/\p{Script=Han}/u);
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),m+' mobile overflow');
   }
   await p.locator('#study').click();

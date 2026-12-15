@@ -3,1267 +3,1267 @@
     "source": "mathschur",
     "locator": "Matrix.schur_complement_eq₁₁",
     "relation": "direct_library_use",
-    "scope": "已有的分块配方，以实数对称正定系统实例化。"
+    "scope": "Complete the square for real symmetric positive definite blocks."
   },
   "DDM.Projection.weak_solution": {
     "source": "mathlax",
     "locator": "IsCoercive.continuousLinearEquivOfBilin",
     "relation": "direct_library_use",
-    "scope": "复用强制双线性型给出的连续线性等价，构造右端以向量表示的唯一解。"
+    "scope": "Use the equivalence from coercivity with a vector representing the load."
   },
   "DDM.Projection.energy": {
     "source": "mathproj",
     "locator": "Submodule.norm_sq_eq_add_norm_sq_starProjection",
     "relation": "direct_library_use",
-    "scope": "实内积情形，余量采用 correct 的记号。"
+    "scope": "Apply the orthogonal norm identity in a real inner product space."
   },
   "DDM.Projection.cea": {
     "source": "cea",
     "locator": "Annales de l’Institut Fourier 14 (2)",
     "relation": "modern_form",
-    "scope": "现代抽象准最优性推导，未逐条翻译 1964 年原文。"
+    "scope": "Modern abstract quasi-optimality argument inspired by the 1964 paper."
   },
   "DDM.Many.Splitting": {
     "source": "tw",
     "locator": "Ch. 2 · Assumption 2.2, p. 40",
     "relation": "specialization",
-    "scope": "有限子空间和同一能量内积的精确校正版本。"
+    "scope": "Exact corrections in a common energy inner product for finitely many subspaces."
   },
   "DDM.Many.parallel_limit": {
     "source": "xu",
-    "locator": "§4.1 · Theorem 4.1 与 Corollary 4.2",
+    "locator": "§4.1 · Theorem 4.1 and Corollary 4.2",
     "relation": "related_model",
-    "scope": "从空间个数导出平均加法步的充分界，没有复现原文的条件数常数。"
+    "scope": "The averaged additive step uses a counting bound instead of the original condition number estimate."
   },
   "DDM.Many.sequential_limit": {
     "source": "xu",
     "locator": "§4.1 · Theorem 4.4",
     "relation": "related_model",
-    "scope": "精确投影和一般有限列表，采用不同的计数界。"
+    "scope": "Exact projections in a finite list, with a separate counting estimate."
   },
   "DDM.Coupling.overlap_worst": {
     "source": "ov",
     "locator": "Algorithm 1 · steps 7–14",
     "relation": "reduced_model",
-    "scope": "一维仿射延拓，扰动第一道传值，省略时间推进和额外松弛。"
+    "scope": "One-dimensional affine transfer perturbed at the first interface, without time stepping or additional relaxation."
   },
   "DDM.Coupling.dn_worst": {
     "source": "no",
-    "locator": "§2.3 · Algorithm 1 与式 (26)",
+    "locator": "§2.3 · Algorithm 1 and equation (26)",
     "relation": "reduced_model",
-    "scope": "离散标量反力偏差和固定松弛。未覆盖应力恢复、动态子域和牵引离散化。"
+    "scope": "Scalar reaction bias with fixed relaxation. Stress recovery, traction discretization and changing subdomains lie outside this model."
   },
   "FEMNO.stopped": {
     "source": "no",
-    "locator": "§2.3 · 式 (27)",
+    "locator": "§2.3 · equation (27)",
     "relation": "motivating_question",
-    "scope": "检查一维松弛更新恰好停止时的残差。论文采用全场增量容差。"
+    "scope": "Exact stagnation of a scalar relaxed update. The paper tests an increment of the full field."
   },
   "DDM.Acceleration.iqn_eq_secant": {
     "source": "iqn",
     "locator": "§4 · (11a,b)",
     "relation": "specialization",
-    "scope": "一列非退化的残差差与输出差。"
+    "scope": "One nondegenerate residual and output difference."
   },
   "DDM.Multisecant.accounting": {
     "source": "iqn",
     "locator": "§4 · (11a,b)",
     "relation": "derived_with_perturbations",
-    "scope": "沿用历史列定义，另外引入当前偏差和历史不一致。"
+    "scope": "Use the same history columns and isolate current bias and history mismatch."
   },
   "DDM.MatrixEnergy.rescaling": {
     "source": "ingrad",
     "locator": "Introduction · Different models of inexactness",
     "relation": "convention_comparison",
-    "scope": "与相对真梯度定义对照，证明一条本项目内的缩放恒等式。"
+    "scope": "Derive a scaling identity for a relative true-gradient error."
   },
   "DDM.Sensitivity.local_lip": {
     "source": "mean",
     "locator": "Convex.norm_image_sub_le_of_norm_fderiv_le",
     "relation": "direct_library_use",
-    "scope": "以零中心闭球实例化凸集上的平均值不等式。"
+    "scope": "Apply the convex mean value inequality on a closed ball centered at zero."
   },
   "DDM.Sensitivity.dn_limit_jac": {
     "source": "mean",
     "locator": "Convex.norm_image_sub_le_of_norm_deriv_le",
     "relation": "direct_library_use",
-    "scope": "获得全局实标量的斜率控制后调用本库 D–N 收敛定理。"
+    "scope": "Apply the scalar D–N convergence bound after obtaining global derivative control."
   },
   "DDM.Poisson.Solves": {
     "source": "g7",
-    "locator": "§2.1 p.8 式 (1)",
+    "locator": "§2.1, p. 8, (1)",
     "relation": "construction",
-    "scope": "由文献的单位区间推广到一般区间，区间外只要求存在经典延拓。",
+    "scope": "We prescribe the second derivative and track both endpoint values.",
     "group": "P1"
   },
   "DDM.Poisson.integral": {
     "source": "g7",
-    "locator": "§2.1 p.8 式 (1)",
+    "locator": "§2.1, p. 8, (1)",
     "relation": "construction",
-    "scope": "由文献的单位区间推广到一般区间，区间外只要求存在经典延拓。",
+    "scope": "We prescribe the second derivative and track both endpoint values.",
     "group": "P1"
   },
   "DDM.Poisson.base": {
     "source": "g7",
-    "locator": "§2.1 p.8 式 (1)",
+    "locator": "§2.1, p. 8, (1)",
     "relation": "construction",
-    "scope": "由文献的单位区间推广到一般区间，区间外只要求存在经典延拓。",
+    "scope": "We prescribe the second derivative and track both endpoint values.",
     "group": "P1"
   },
   "DDM.Poisson.slopeD": {
     "source": "g7",
-    "locator": "§2.1 p.8 式 (1)",
+    "locator": "§2.1, p. 8, (1)",
     "relation": "construction",
-    "scope": "由文献的单位区间推广到一般区间，区间外只要求存在经典延拓。",
+    "scope": "We prescribe the second derivative and track both endpoint values.",
     "group": "P1"
   },
   "DDM.Poisson.solve": {
     "source": "g7",
-    "locator": "§2.1 p.8 式 (1)",
+    "locator": "§2.1, p. 8, (1)",
     "relation": "construction",
-    "scope": "由文献的单位区间推广到一般区间，区间外只要求存在经典延拓。",
+    "scope": "We prescribe the second derivative and track both endpoint values.",
     "group": "P1"
   },
   "DDM.Poisson.primitive": {
     "source": "ftc",
     "locator": "intervalIntegral.integral_hasDerivAt_right",
     "relation": "direct_library_use",
-    "scope": "直接使用 Mathlib 的 intervalIntegral.integral_hasDerivAt_right。",
+    "scope": "The fundamental theorem of calculus supplies a particular solution.",
     "group": "P2"
   },
   "DDM.Poisson.base_deriv": {
     "source": "ftc",
     "locator": "intervalIntegral.integral_hasDerivAt_right",
     "relation": "library_argument",
-    "scope": "微积分基本定理是构造的起点，仅第一步直接调用该库定理。",
+    "scope": "The fundamental theorem of calculus supplies a particular solution.",
     "group": "P2"
   },
   "DDM.Poisson.shifted_deriv": {
     "source": "ftc",
     "locator": "intervalIntegral.integral_hasDerivAt_right",
     "relation": "library_argument",
-    "scope": "微积分基本定理是构造的起点，仅第一步直接调用该库定理。",
+    "scope": "The fundamental theorem of calculus supplies a particular solution.",
     "group": "P2"
   },
   "DDM.Poisson.shifted": {
     "source": "ftc",
     "locator": "intervalIntegral.integral_hasDerivAt_right",
     "relation": "library_argument",
-    "scope": "微积分基本定理是构造的起点，仅第一步直接调用该库定理。",
+    "scope": "The fundamental theorem of calculus supplies a particular solution.",
     "group": "P2"
   },
   "DDM.Poisson.equation": {
     "source": "ftc",
     "locator": "intervalIntegral.integral_hasDerivAt_right",
     "relation": "library_argument",
-    "scope": "微积分基本定理是构造的起点，仅第一步直接调用该库定理。",
+    "scope": "The fundamental theorem of calculus supplies a particular solution.",
     "group": "P2"
   },
   "DDM.Poisson.at_left": {
     "source": "g7",
-    "locator": "§2.1 p.8 式 (1)–(2)",
+    "locator": "§2.1, p. 8, (1)–(2)",
     "relation": "derivation",
-    "scope": "对具体构造直接检查。",
+    "scope": "These identities allow a global reference solution to be restricted to a subinterval.",
     "group": "P3"
   },
   "DDM.Poisson.at_right": {
     "source": "g7",
-    "locator": "§2.1 p.8 式 (1)–(2)",
+    "locator": "§2.1, p. 8, (1)–(2)",
     "relation": "derivation",
-    "scope": "对具体构造直接检查。",
+    "scope": "These identities allow a global reference solution to be restricted to a subinterval.",
     "group": "P3"
   },
   "DDM.Poisson.restrict": {
     "source": "g7",
-    "locator": "§2.1 p.8 式 (1)–(2)",
+    "locator": "§2.1, p. 8, (1)–(2)",
     "relation": "derivation",
-    "scope": "对具体构造直接检查。",
+    "scope": "These identities allow a global reference solution to be restricted to a subinterval.",
     "group": "P3"
   },
   "DDM.Poisson.constant_slope": {
     "source": "mvt",
     "locator": "exists_hasDerivAt_eq_slope",
     "relation": "direct_library_use",
-    "scope": "直接使用 Mathlib 的 exists_hasDerivAt_eq_slope。",
+    "scope": "The mean value theorem yields interpolation, uniqueness and well-posedness.",
     "group": "P4"
   },
   "DDM.Poisson.gradient_gap": {
     "source": "mvt",
     "locator": "exists_hasDerivAt_eq_slope",
     "relation": "library_argument",
-    "scope": "用一维中值定理补上误差为直线的理由。",
+    "scope": "The mean value theorem yields interpolation, uniqueness and well-posedness.",
     "group": "P4"
   },
   "DDM.Poisson.affine_gap": {
     "source": "mvt",
     "locator": "exists_hasDerivAt_eq_slope",
     "relation": "library_argument",
-    "scope": "用一维中值定理补上误差为直线的理由。",
+    "scope": "The mean value theorem yields interpolation, uniqueness and well-posedness.",
     "group": "P4"
   },
   "DDM.Poisson.slope_gap": {
     "source": "mvt",
     "locator": "exists_hasDerivAt_eq_slope",
     "relation": "library_argument",
-    "scope": "用一维中值定理补上误差为直线的理由。",
+    "scope": "The mean value theorem yields interpolation, uniqueness and well-posedness.",
     "group": "P4"
   },
   "DDM.Poisson.interpolation": {
     "source": "mvt",
     "locator": "exists_hasDerivAt_eq_slope",
     "relation": "library_argument",
-    "scope": "用一维中值定理补上误差为直线的理由。",
+    "scope": "The mean value theorem yields interpolation, uniqueness and well-posedness.",
     "group": "P4"
   },
   "DDM.Poisson.unique": {
     "source": "g7",
-    "locator": "§2.1 p.8 式 (1)–(2)",
+    "locator": "exists_hasDerivAt_eq_slope",
     "relation": "construction",
-    "scope": "补证作者稿所用边值问题的区间存在唯一性，中值定理用于误差和唯一性。",
+    "scope": "The mean value theorem yields interpolation, uniqueness and well-posedness.",
     "group": "P4"
   },
   "DDM.Poisson.dirichlet": {
     "source": "g7",
-    "locator": "§2.1 p.8 式 (1)–(2)",
+    "locator": "exists_hasDerivAt_eq_slope",
     "relation": "construction",
-    "scope": "补证作者稿所用边值问题的区间存在唯一性，中值定理用于误差和唯一性。",
+    "scope": "The mean value theorem yields interpolation, uniqueness and well-posedness.",
     "group": "P4"
   },
   "DDM.Schwarz.advance": {
     "source": "g7",
-    "locator": "§2.1 p.8 式 (2)",
+    "locator": "§2.1, p. 8, (2)",
     "relation": "model",
-    "scope": "原文 α=b/L，β=a/L。按左后右更新。",
+    "scope": "The right solve uses the newly computed left trace.",
     "group": "S1"
   },
   "DDM.Schwarz.traceAt": {
     "source": "g7",
-    "locator": "§2.1 p.8 式 (2)",
+    "locator": "§2.1, p. 8, (2)",
     "relation": "model",
-    "scope": "原文 α=b/L，β=a/L。按左后右更新。",
+    "scope": "The right solve uses the newly computed left trace.",
     "group": "S1"
   },
   "DDM.Schwarz.first": {
     "source": "g7",
-    "locator": "§2.1 p.8 式 (2)",
+    "locator": "§2.1, p. 8, (2)",
     "relation": "model",
-    "scope": "原文 α=b/L，β=a/L。按左后右更新。",
+    "scope": "The right solve uses the newly computed left trace.",
     "group": "S1"
   },
   "DDM.Schwarz.second": {
     "source": "g7",
-    "locator": "§2.1 p.8 式 (2)",
+    "locator": "§2.1, p. 8, (2)",
     "relation": "model",
-    "scope": "原文 α=b/L，β=a/L。按左后右更新。",
+    "scope": "The right solve uses the newly computed left trace.",
     "group": "S1"
   },
   "DDM.Schwarz.left_error": {
     "source": "g7",
-    "locator": "§2.1 pp.9–10 式 (3)–(4)",
+    "locator": "§2.1, pp. 9–10, (3)–(4)",
     "relation": "scaled_model",
-    "scope": "与作者稿的误差符号相反，乘子不变。",
+    "scope": "Two affine errors give the exact multiplier in one dimension.",
     "group": "S2"
   },
   "DDM.Schwarz.right_error": {
     "source": "g7",
-    "locator": "§2.1 pp.9–10 式 (3)–(4)",
+    "locator": "§2.1, pp. 9–10, (3)–(4)",
     "relation": "scaled_model",
-    "scope": "与作者稿的误差符号相反，乘子不变。",
+    "scope": "Two affine errors give the exact multiplier in one dimension.",
     "group": "S2"
   },
   "DDM.Schwarz.transfer": {
     "source": "g7",
-    "locator": "§2.1 pp.9–10 式 (3)–(4)",
+    "locator": "§2.1, pp. 9–10, (3)–(4)",
     "relation": "scaled_model",
-    "scope": "与作者稿的误差符号相反，乘子不变。",
+    "scope": "Two affine errors give the exact multiplier in one dimension.",
     "group": "S2"
   },
   "DDM.Schwarz.geometric": {
     "source": "g7",
-    "locator": "§2.1 pp.9–10 式 (3)–(4)",
+    "locator": "§2.1, pp. 9–10, (3)–(4)",
     "relation": "scaled_model",
-    "scope": "与作者稿的误差符号相反，乘子不变。",
+    "scope": "Two affine errors give the exact multiplier in one dimension.",
     "group": "S2"
   },
   "DDM.Schwarz.no_overlap": {
     "source": "g7",
-    "locator": "§2.1 p.10 式 (4) 及其后讨论",
+    "locator": "§2.1, p. 10, discussion after (4)",
     "relation": "boundary_case",
-    "scope": "将零重叠作为边界情形。结论限于直接的值传递。",
+    "scope": "The zero-overlap case explains why identical Dirichlet exchange can stagnate.",
     "group": "S3"
   },
   "DDM.Schwarz.stagnation": {
     "source": "g7",
-    "locator": "§2.1 p.10 式 (4) 及其后讨论",
+    "locator": "§2.1, p. 10, discussion after (4)",
     "relation": "boundary_case",
-    "scope": "将零重叠作为边界情形。结论限于直接的值传递。",
+    "scope": "The zero-overlap case explains why identical Dirichlet exchange can stagnate.",
     "group": "S3"
   },
   "DDM.Schwarz.ratio": {
     "source": "g7",
-    "locator": "§2.1 p.10 式 (4) 及其后讨论",
+    "locator": "§2.1, p. 10, discussion after (4)",
     "relation": "boundary_case",
-    "scope": "将零重叠作为边界情形。结论限于直接的值传递。",
+    "scope": "The zero-overlap case explains why identical Dirichlet exchange can stagnate.",
     "group": "S3"
   },
   "DDM.Schwarz.trace_limit": {
     "source": "g7",
-    "locator": "§2.1 p.10 式 (4) 及其后讨论",
+    "locator": "§2.1, p. 10, discussion after (4)",
     "relation": "boundary_case",
-    "scope": "将零重叠作为边界情形。结论限于直接的值传递。",
+    "scope": "The zero-overlap case explains why identical Dirichlet exchange can stagnate.",
     "group": "S3"
   },
   "DDM.Schwarz.overlap_iff": {
     "source": "g7",
-    "locator": "§2.1 p.10 式 (4) 及其后讨论",
+    "locator": "§2.1, p. 10, discussion after (4)",
     "relation": "boundary_case",
-    "scope": "将零重叠作为边界情形。结论限于直接的值传递。",
+    "scope": "The zero-overlap case explains why identical Dirichlet exchange can stagnate.",
     "group": "S3"
   },
   "DDM.Schwarz.weight_bound": {
     "source": "g7",
-    "locator": "§2.1 pp.9–10 式 (3) 后的两个误差场",
+    "locator": "§2.1, pp. 9–10, error fields after (3)",
     "relation": "consequence",
-    "scope": "补上全区间的 ε 控制。",
+    "scope": "Bounds at the interface control both entire fields.",
     "group": "S4"
   },
   "DDM.Schwarz.left_bound": {
     "source": "g7",
-    "locator": "§2.1 pp.9–10 式 (3) 后的两个误差场",
+    "locator": "§2.1, pp. 9–10, error fields after (3)",
     "relation": "consequence",
-    "scope": "补上全区间的 ε 控制。",
+    "scope": "Bounds at the interface control both entire fields.",
     "group": "S4"
   },
   "DDM.Schwarz.right_bound": {
     "source": "g7",
-    "locator": "§2.1 pp.9–10 式 (3) 后的两个误差场",
+    "locator": "§2.1, pp. 9–10, error fields after (3)",
     "relation": "consequence",
-    "scope": "补上全区间的 ε 控制。",
+    "scope": "Bounds at the interface control both entire fields.",
     "group": "S4"
   },
   "DDM.Schwarz.uniform": {
     "source": "g7",
-    "locator": "§2.1 pp.9–10 式 (3) 后的两个误差场",
+    "locator": "§2.1, pp. 9–10, error fields after (3)",
     "relation": "consequence",
-    "scope": "补上全区间的 ε 控制。",
+    "scope": "Bounds at the interface control both entire fields.",
     "group": "S4"
   },
   "DDM.Parallel.update": {
     "source": "g7",
-    "locator": "§2.1 p.10 式 (5)",
+    "locator": "§2.1, p. 10, (5)",
     "relation": "scaled_model",
-    "scope": "与顺序算法的区别在于时间下标。",
+    "scope": "One sequential factor appears after two parallel rounds.",
     "group": "A1"
   },
   "DDM.Parallel.err": {
     "source": "g7",
-    "locator": "§2.1 p.10 式 (5)",
+    "locator": "§2.1, p. 10, (5)",
     "relation": "scaled_model",
-    "scope": "与顺序算法的区别在于时间下标。",
+    "scope": "One sequential factor appears after two parallel rounds.",
     "group": "A1"
   },
   "DDM.Parallel.exchange": {
     "source": "g7",
-    "locator": "§2.1 p.10 式 (5)",
+    "locator": "§2.1, p. 10, (5)",
     "relation": "scaled_model",
-    "scope": "与顺序算法的区别在于时间下标。",
+    "scope": "One sequential factor appears after two parallel rounds.",
     "group": "A1"
   },
   "DDM.Parallel.two_rounds": {
     "source": "g7",
-    "locator": "§2.1 p.10 式 (5)",
+    "locator": "§2.1, p. 10, (5)",
     "relation": "scaled_model",
-    "scope": "与顺序算法的区别在于时间下标。",
+    "scope": "One sequential factor appears after two parallel rounds.",
     "group": "A1"
   },
   "DDM.Parallel.swap": {
     "source": "g7",
-    "locator": "§2.1 p.10 式 (5)",
+    "locator": "§2.1, p. 10, (5)",
     "relation": "scaled_model",
-    "scope": "与顺序算法的区别在于时间下标。",
+    "scope": "One sequential factor appears after two parallel rounds.",
     "group": "A1"
   },
   "DDM.Parallel.cycle": {
     "source": "g7",
-    "locator": "§2.1 p.10 式 (5)",
+    "locator": "§2.1, p. 10, (5)",
     "relation": "scaled_model",
-    "scope": "与顺序算法的区别在于时间下标。",
+    "scope": "One sequential factor appears after two parallel rounds.",
     "group": "A1"
   },
   "DDM.Parallel.subsequences": {
     "source": "g7",
-    "locator": "§2.1 式 (5) 后对两条子列的说明",
+    "locator": "§2.1, discussion after (5)",
     "relation": "consequence",
-    "scope": "将奇偶子列重组成完整极限。",
+    "scope": "Both parity subsequences must converge.",
     "group": "A2"
   },
   "DDM.Parallel.two_step_limit": {
     "source": "g7",
-    "locator": "§2.1 式 (5) 后对两条子列的说明",
+    "locator": "§2.1, discussion after (5)",
     "relation": "consequence",
-    "scope": "将奇偶子列重组成完整极限。",
+    "scope": "Both parity subsequences must converge.",
     "group": "A2"
   },
   "DDM.Parallel.limit_pair": {
     "source": "g7",
-    "locator": "§2.1 式 (5) 后对两条子列的说明",
+    "locator": "§2.1, discussion after (5)",
     "relation": "consequence",
-    "scope": "将奇偶子列重组成完整极限。",
+    "scope": "Both parity subsequences must converge.",
     "group": "A2"
   },
   "DDM.Transmission.mixed": {
     "source": "g7",
-    "locator": "§2.2 pp.11–12 式 (6)–(7)",
+    "locator": "§2.2, pp. 11–12, (6)–(7)",
     "relation": "construction",
-    "scope": "原文以右域外法向写出条件，本库化为同坐标导数。",
+    "scope": "One Neumann condition and one exterior Dirichlet condition fix the affine ambiguity.",
     "group": "D1"
   },
   "DDM.Transmission.mixed_data": {
     "source": "g7",
-    "locator": "§2.2 pp.11–12 式 (6)–(7)",
+    "locator": "§2.2, pp. 11–12, (6)–(7)",
     "relation": "construction",
-    "scope": "原文以右域外法向写出条件，本库化为同坐标导数。",
+    "scope": "One Neumann condition and one exterior Dirichlet condition fix the affine ambiguity.",
     "group": "D1"
   },
   "DDM.Transmission.mixed_error": {
     "source": "g7",
-    "locator": "§2.2 pp.11–12 式 (6)–(7)",
+    "locator": "§2.2, pp. 11–12, (6)–(7)",
     "relation": "construction",
-    "scope": "原文以右域外法向写出条件，本库化为同坐标导数。",
+    "scope": "One Neumann condition and one exterior Dirichlet condition fix the affine ambiguity.",
     "group": "D1"
   },
   "DDM.Transmission.mixed_unique": {
     "source": "g7",
-    "locator": "§2.2 pp.11–12 式 (6)–(7)",
+    "locator": "§2.2, pp. 11–12, (6)–(7)",
     "relation": "construction",
-    "scope": "原文以右域外法向写出条件，本库化为同坐标导数。",
+    "scope": "One Neumann condition and one exterior Dirichlet condition fix the affine ambiguity.",
     "group": "D1"
   },
   "DDM.Transmission.left_flux": {
     "source": "g7",
-    "locator": "§§2.2–2.3 式 (6)–(11)",
+    "locator": "§§2.2–2.3, (6)–(11)",
     "relation": "scaled_model",
-    "scope": "左外法向为正，右外法向为负。新值权重写为 ω。",
+    "scope": "Coordinate derivatives use one orientation. Outward normal derivatives have opposite orientations.",
     "group": "D2"
   },
   "DDM.Transmission.right_flux": {
     "source": "g7",
-    "locator": "§§2.2–2.3 式 (6)–(11)",
+    "locator": "§§2.2–2.3, (6)–(11)",
     "relation": "scaled_model",
-    "scope": "左外法向为正，右外法向为负。新值权重写为 ω。",
+    "scope": "Coordinate derivatives use one orientation. Outward normal derivatives have opposite orientations.",
     "group": "D2"
   },
   "DDM.Transmission.response": {
     "source": "g7",
-    "locator": "§§2.2–2.3 式 (6)–(11)",
+    "locator": "§§2.2–2.3, (6)–(11)",
     "relation": "scaled_model",
-    "scope": "左外法向为正，右外法向为负。新值权重写为 ω。",
+    "scope": "Coordinate derivatives use one orientation. Outward normal derivatives have opposite orientations.",
     "group": "D2"
   },
   "DDM.Transmission.response_error": {
     "source": "g7",
-    "locator": "§§2.2–2.3 式 (6)–(11)",
+    "locator": "§§2.2–2.3, (6)–(11)",
     "relation": "scaled_model",
-    "scope": "左外法向为正，右外法向为负。新值权重写为 ω。",
+    "scope": "Coordinate derivatives use one orientation. Outward normal derivatives have opposite orientations.",
     "group": "D2"
   },
   "DDM.Transmission.dn": {
     "source": "g7",
-    "locator": "§§2.2–2.3 式 (6)–(11)",
+    "locator": "§§2.2–2.3, (6)–(11)",
     "relation": "scaled_model",
-    "scope": "左外法向为正，右外法向为负。新值权重写为 ω。",
+    "scope": "Coordinate derivatives use one orientation. Outward normal derivatives have opposite orientations.",
     "group": "D2"
   },
   "DDM.Transmission.dn_error": {
     "source": "g7",
-    "locator": "§§2.2–2.3 式 (6)–(11)",
+    "locator": "§§2.2–2.3, (6)–(11)",
     "relation": "scaled_model",
-    "scope": "左外法向为正，右外法向为负。新值权重写为 ω。",
+    "scope": "Coordinate derivatives use one orientation. Outward normal derivatives have opposite orientations.",
     "group": "D2"
   },
   "DDM.Transmission.powers": {
     "source": "mathlimit",
     "locator": "tendsto_pow_atTop_nhds_zero_iff",
     "relation": "library_argument",
-    "scope": "本库对通用仿射迭代引入全初值量词。",
+    "scope": "A geometric power test gives both directions of the weight criterion.",
     "group": "D3"
   },
   "DDM.Transmission.converges_iff": {
     "source": "mathlimit",
     "locator": "tendsto_pow_atTop_nhds_zero_iff",
     "relation": "direct_library_use",
-    "scope": "直接使用 Mathlib 的 tendsto_pow_atTop_nhds_zero_iff。",
+    "scope": "A geometric power test gives both directions of the weight criterion.",
     "group": "D3"
   },
   "DDM.Transmission.dn_range": {
     "source": "g7",
-    "locator": "§2.2 pp.12–13 式 (7) 后的松弛与最优参数",
+    "locator": "§2.2, pp. 12–13, relaxation after (7)",
     "relation": "consequence",
-    "scope": "将作者稿的单位长度、旧值权重换算到一般区间。重算两域与界面校正分开计。",
+    "scope": "We rescale the unit interval, switch weight conventions and distinguish an exact trace from a reconstructed field.",
     "group": "D4"
   },
   "DDM.Transmission.dn_optimal": {
     "source": "g7",
-    "locator": "§2.2 pp.12–13 式 (7) 后的松弛与最优参数",
+    "locator": "§2.2, pp. 12–13, relaxation after (7)",
     "relation": "consequence",
-    "scope": "将作者稿的单位长度、旧值权重换算到一般区间。重算两域与界面校正分开计。",
+    "scope": "We rescale the unit interval, switch weight conventions and distinguish an exact trace from a reconstructed field.",
     "group": "D4"
   },
   "DDM.Transmission.dn_recover": {
     "source": "g7",
-    "locator": "§2.2 pp.12–13 式 (7) 后的松弛与最优参数",
+    "locator": "§2.2, pp. 12–13, relaxation after (7)",
     "relation": "consequence",
-    "scope": "将作者稿的单位长度、旧值权重换算到一般区间。重算两域与界面校正分开计。",
+    "scope": "We rescale the unit interval, switch weight conventions and distinguish an exact trace from a reconstructed field.",
     "group": "D4"
   },
   "DDM.Transmission.dn_endpoint": {
     "source": "g7",
-    "locator": "§2.2 pp.12–13 式 (7) 后的松弛与最优参数",
+    "locator": "§2.2, pp. 12–13, relaxation after (7)",
     "relation": "consequence",
-    "scope": "将作者稿的单位长度、旧值权重换算到一般区间。重算两域与界面校正分开计。",
+    "scope": "We rescale the unit interval, switch weight conventions and distinguish an exact trace from a reconstructed field.",
     "group": "D4"
   },
   "DDM.Transmission.jump": {
     "source": "g7",
-    "locator": "§2.3 pp.13–14 式 (8)–(11)",
+    "locator": "§2.3, pp. 13–14, (8)–(11)",
     "relation": "scaled_model",
-    "scope": "使用完整通量跳量，另有半跳量的文献约定。",
+    "scope": "The correction problems have zero exterior data.",
     "group": "N1"
   },
   "DDM.Transmission.jump_error": {
     "source": "g7",
-    "locator": "§2.3 pp.13–14 式 (8)–(11)",
+    "locator": "§2.3, pp. 13–14, (8)–(11)",
     "relation": "scaled_model",
-    "scope": "使用完整通量跳量，另有半跳量的文献约定。",
+    "scope": "The correction problems have zero exterior data.",
     "group": "N1"
   },
   "DDM.Transmission.correctLeft": {
     "source": "g7",
-    "locator": "§2.3 pp.13–14 式 (8)–(11)",
+    "locator": "§2.3, pp. 13–14, (8)–(11)",
     "relation": "scaled_model",
-    "scope": "使用完整通量跳量，另有半跳量的文献约定。",
+    "scope": "The correction problems have zero exterior data.",
     "group": "N1"
   },
   "DDM.Transmission.correctRight": {
     "source": "g7",
-    "locator": "§2.3 pp.13–14 式 (8)–(11)",
+    "locator": "§2.3, pp. 13–14, (8)–(11)",
     "relation": "scaled_model",
-    "scope": "使用完整通量跳量，另有半跳量的文献约定。",
+    "scope": "The correction problems have zero exterior data.",
     "group": "N1"
   },
   "DDM.Transmission.correction_data": {
     "source": "g7",
-    "locator": "§2.3 pp.13–14 式 (8)–(11)",
+    "locator": "§2.3, pp. 13–14, (8)–(11)",
     "relation": "scaled_model",
-    "scope": "使用完整通量跳量，另有半跳量的文献约定。",
+    "scope": "The correction problems have zero exterior data.",
     "group": "N1"
   },
   "DDM.Transmission.nn": {
     "source": "g7",
-    "locator": "§2.3 pp.13–14 式 (8)–(11)",
+    "locator": "§2.3, pp. 13–14, (8)–(11)",
     "relation": "scaled_model",
-    "scope": "使用完整通量跳量，另有半跳量的文献约定。",
+    "scope": "The correction problems have zero exterior data.",
     "group": "N1"
   },
   "DDM.Transmission.nn_error": {
     "source": "g7",
-    "locator": "§2.3 p.14 式 (12)",
+    "locator": "§2.3, p. 14, (12)",
     "relation": "scaled_model",
-    "scope": "原文的 α=c/L。全参数收敛区间由本库另行推导。",
+    "scope": "The full-jump normalization determines the weight interval.",
     "group": "N2"
   },
   "DDM.Transmission.nn_range": {
     "source": "g7",
-    "locator": "§2.3 p.14 式 (12)",
+    "locator": "§2.3, p. 14, (12)",
     "relation": "scaled_model",
-    "scope": "原文的 α=c/L。全参数收敛区间由本库另行推导。",
+    "scope": "The full-jump normalization determines the weight interval.",
     "group": "N2"
   },
   "DDM.Transmission.nn_optimal": {
     "source": "g7",
-    "locator": "§2.3 p.14 式 (12)",
+    "locator": "§2.3, p. 14, (12)",
     "relation": "scaled_model",
-    "scope": "原文的 α=c/L。全参数收敛区间由本库另行推导。",
+    "scope": "The full-jump normalization determines the weight interval.",
     "group": "N2"
   },
   "DDM.Dual.fromFlux": {
     "source": "g7",
-    "locator": "§2.4 p.15 式 (13)–(16)",
+    "locator": "§2.4, p. 15, (13)–(16)",
     "relation": "scaled_model",
-    "scope": "仅连续双区间的对偶模型，不涉及离散 FETI 的乘子空间。",
+    "scope": "The trace mismatch drives the dual iteration.",
     "group": "F1"
   },
   "DDM.Dual.data_left": {
     "source": "g7",
-    "locator": "§2.4 p.15 式 (13)–(16)",
+    "locator": "§2.4, p. 15, (13)–(16)",
     "relation": "scaled_model",
-    "scope": "仅连续双区间的对偶模型，不涉及离散 FETI 的乘子空间。",
+    "scope": "The trace mismatch drives the dual iteration.",
     "group": "F1"
   },
   "DDM.Dual.fixed_left_gap": {
     "source": "g7",
-    "locator": "§2.4 p.15 式 (13)–(16)",
+    "locator": "§2.4, p. 15, (13)–(16)",
     "relation": "scaled_model",
-    "scope": "仅连续双区间的对偶模型，不涉及离散 FETI 的乘子空间。",
+    "scope": "The trace mismatch drives the dual iteration.",
     "group": "F1"
   },
   "DDM.Dual.trace_gap": {
     "source": "g7",
-    "locator": "§2.4 p.15 式 (13)–(16)",
+    "locator": "§2.4, p. 15, (13)–(16)",
     "relation": "scaled_model",
-    "scope": "仅连续双区间的对偶模型，不涉及离散 FETI 的乘子空间。",
+    "scope": "The trace mismatch drives the dual iteration.",
     "group": "F1"
   },
   "DDM.Dual.match_iff": {
     "source": "g7",
-    "locator": "§2.4 p.15 式 (13)–(16)",
+    "locator": "§2.4, p. 15, (13)–(16)",
     "relation": "scaled_model",
-    "scope": "仅连续双区间的对偶模型，不涉及离散 FETI 的乘子空间。",
+    "scope": "The trace mismatch drives the dual iteration.",
     "group": "F1"
   },
   "DDM.Dual.adjust": {
     "source": "g7",
-    "locator": "§2.4 p.15 式 (13)–(16)",
+    "locator": "§2.4, p. 15, (13)–(16)",
     "relation": "scaled_model",
-    "scope": "仅连续双区间的对偶模型，不涉及离散 FETI 的乘子空间。",
+    "scope": "The trace mismatch drives the dual iteration.",
     "group": "F1"
   },
   "DDM.Dual.dirichlet_corrections": {
     "source": "g7",
-    "locator": "§2.4 p.15 式 (13)–(16)",
+    "locator": "§2.4, p. 15, (13)–(16)",
     "relation": "scaled_model",
-    "scope": "仅连续双区间的对偶模型，不涉及离散 FETI 的乘子空间。",
+    "scope": "The trace mismatch drives the dual iteration.",
     "group": "F1"
   },
   "DDM.Dual.adjustment": {
     "source": "g7",
-    "locator": "§2.4 p.15 式 (13)–(16)",
+    "locator": "§2.4, p. 15, (13)–(16)",
     "relation": "scaled_model",
-    "scope": "仅连续双区间的对偶模型，不涉及离散 FETI 的乘子空间。",
+    "scope": "The trace mismatch drives the dual iteration.",
     "group": "F1"
   },
   "DDM.Dual.update": {
     "source": "g7",
-    "locator": "§2.4 p.15 式 (13)–(16)",
+    "locator": "§2.4, p. 15, (13)–(16)",
     "relation": "scaled_model",
-    "scope": "仅连续双区间的对偶模型，不涉及离散 FETI 的乘子空间。",
+    "scope": "The trace mismatch drives the dual iteration.",
     "group": "F1"
   },
   "DDM.Dual.dual_error": {
     "source": "g7",
-    "locator": "§2.4 p.16 式 (17) 与 §2.3 式 (12)",
+    "locator": "§2.4, p. 16, (17) and §2.3, (12)",
     "relation": "consequence",
-    "scope": "同一数值初误差下比较归一化倍率，不把位移与通量等同。",
+    "scope": "The multipliers coincide even though the state variables differ.",
     "group": "F2"
   },
   "DDM.Dual.dual_range": {
     "source": "g7",
-    "locator": "§2.4 p.16 式 (17) 与 §2.3 式 (12)",
+    "locator": "§2.4, p. 16, (17) and §2.3, (12)",
     "relation": "consequence",
-    "scope": "同一数值初误差下比较归一化倍率，不把位移与通量等同。",
+    "scope": "The multipliers coincide even though the state variables differ.",
     "group": "F2"
   },
   "DDM.Dual.primal_dual": {
     "source": "g7",
-    "locator": "§2.4 p.16 式 (17) 与 §2.3 式 (12)",
+    "locator": "§2.4, p. 16, (17) and §2.3, (12)",
     "relation": "consequence",
-    "scope": "同一数值初误差下比较归一化倍率，不把位移与通量等同。",
+    "scope": "The multipliers coincide even though the state variables differ.",
     "group": "F2"
   },
   "DDM.Conventions.halfJump": {
     "source": "bourg",
     "locator": "p.5 computation of the gradient / updating",
     "relation": "normalization",
-    "scope": "原始论文取一半外向通量和，比较 Gander §2.3 式 (9) 的完整跳量。",
+    "scope": "Halving the jump doubles the admissible weight scale.",
     "group": "W1"
   },
   "DDM.Conventions.conversion": {
     "source": "bourg",
     "locator": "p.5 computation of the gradient / updating",
     "relation": "normalization",
-    "scope": "原始论文取一半外向通量和，比较 Gander §2.3 式 (9) 的完整跳量。",
+    "scope": "Halving the jump doubles the admissible weight scale.",
     "group": "W1"
   },
   "DDM.Conventions.half_range": {
     "source": "bourg",
     "locator": "p.5 computation of the gradient / updating",
     "relation": "normalization",
-    "scope": "原始论文取一半外向通量和，比较 Gander §2.3 式 (9) 的完整跳量。",
+    "scope": "Halving the jump doubles the admissible weight scale.",
     "group": "W1"
   },
   "DDM.Conventions.half_optimal": {
     "source": "bourg",
     "locator": "p.5 computation of the gradient / updating",
     "relation": "normalization",
-    "scope": "原始论文取一半外向通量和，比较 Gander §2.3 式 (9) 的完整跳量。",
+    "scope": "Halving the jump doubles the admissible weight scale.",
     "group": "W1"
   },
   "DDM.Conventions.oldWeight": {
     "source": "g7",
-    "locator": "§2.2 pp.12–13 原始步与旧值权重",
+    "locator": "§2.2, pp. 12–13, raw update and old-value weight",
     "relation": "normalization",
-    "scope": "旧值的系数 θ 对应新值的 1−θ。",
+    "scope": "Convert weights before comparing parameter ranges.",
     "group": "W2"
   },
   "DDM.Conventions.complement": {
     "source": "g7",
-    "locator": "§2.2 pp.12–13 原始步与旧值权重",
+    "locator": "§2.2, pp. 12–13, raw update and old-value weight",
     "relation": "normalization",
-    "scope": "旧值的系数 θ 对应新值的 1−θ。",
+    "scope": "Convert weights before comparing parameter ranges.",
     "group": "W2"
   },
   "DDM.Conventions.old_optimal": {
     "source": "g7",
-    "locator": "§2.2 pp.12–13 原始步与旧值权重",
+    "locator": "§2.2, pp. 12–13, raw update and old-value weight",
     "relation": "normalization",
-    "scope": "旧值的系数 θ 对应新值的 1−θ。",
+    "scope": "Convert weights before comparing parameter ranges.",
     "group": "W2"
   },
   "DDM.Conventions.raw_threshold": {
     "source": "g7",
-    "locator": "§2.2 pp.12–13 原始步与旧值权重",
+    "locator": "§2.2, pp. 12–13, raw update and old-value weight",
     "relation": "normalization",
-    "scope": "旧值的系数 θ 对应新值的 1−θ。",
+    "scope": "Convert weights before comparing parameter ranges.",
     "group": "W2"
   },
   "DDM.Conventions.gap": {
     "source": "g7",
-    "locator": "§2.1 p.10 式 (4) 后的重叠宽度讨论",
+    "locator": "§2.1, p. 10, discussion following (4)",
     "relation": "consequence",
-    "scope": "由收敛因子直接推导严格单调性，未主张一般几何最优。",
+    "scope": "The exact one-dimensional multiplier decreases as the overlap grows.",
     "group": "W3"
   },
   "DDM.Conventions.symmetric": {
     "source": "g7",
-    "locator": "§2.1 p.10 式 (4) 后的重叠宽度讨论",
+    "locator": "§2.1, p. 10, discussion following (4)",
     "relation": "consequence",
-    "scope": "由收敛因子直接推导严格单调性，未主张一般几何最优。",
+    "scope": "The exact one-dimensional multiplier decreases as the overlap grows.",
     "group": "W3"
   },
   "DDM.Conventions.symmetric_rate": {
     "source": "g7",
-    "locator": "§2.1 p.10 式 (4) 后的重叠宽度讨论",
+    "locator": "§2.1, p. 10, discussion following (4)",
     "relation": "consequence",
-    "scope": "由收敛因子直接推导严格单调性，未主张一般几何最优。",
+    "scope": "The exact one-dimensional multiplier decreases as the overlap grows.",
     "group": "W3"
   },
   "DDM.Conventions.wider": {
     "source": "g7",
-    "locator": "§2.1 p.10 式 (4) 后的重叠宽度讨论",
+    "locator": "§2.1, p. 10, discussion following (4)",
     "relation": "consequence",
-    "scope": "由收敛因子直接推导严格单调性，未主张一般几何最优。",
+    "scope": "The exact one-dimensional multiplier decreases as the overlap grows.",
     "group": "W3"
   },
   "DDM.Robin.plus": {
     "source": "li3",
-    "locator": "II pp.205–206 式 (1)–(6)",
+    "locator": "Part II, pp. 205–206, (1)–(6)",
     "relation": "specialization",
-    "scope": "把多域边界算子限制到一维共同正参数，plus 和 minus 采用相反法向。",
+    "scope": "Each local problem has an exterior Dirichlet value and one Robin condition.",
     "group": "R1"
   },
   "DDM.Robin.minus": {
     "source": "li3",
-    "locator": "II pp.205–206 式 (1)–(6)",
+    "locator": "Part II, pp. 205–206, (1)–(6)",
     "relation": "specialization",
-    "scope": "把多域边界算子限制到一维共同正参数，plus 和 minus 采用相反法向。",
+    "scope": "Each local problem has an exterior Dirichlet value and one Robin condition.",
     "group": "R1"
   },
   "DDM.Robin.reflect": {
     "source": "li3",
-    "locator": "II pp.205–206 式 (1)–(6)",
+    "locator": "Part II, pp. 205–206, (1)–(6)",
     "relation": "specialization",
-    "scope": "把多域边界算子限制到一维共同正参数，plus 和 minus 采用相反法向。",
+    "scope": "Each local problem has an exterior Dirichlet value and one Robin condition.",
     "group": "R1"
   },
   "DDM.Robin.left": {
     "source": "li3",
-    "locator": "II pp.205–206 式 (1)–(6)",
+    "locator": "Part II, pp. 205–206, (1)–(6)",
     "relation": "specialization",
-    "scope": "把多域边界算子限制到一维共同正参数，plus 和 minus 采用相反法向。",
+    "scope": "Each local problem has an exterior Dirichlet value and one Robin condition.",
     "group": "R1"
   },
   "DDM.Robin.right": {
     "source": "li3",
-    "locator": "II pp.205–206 式 (1)–(6)",
+    "locator": "Part II, pp. 205–206, (1)–(6)",
     "relation": "specialization",
-    "scope": "把多域边界算子限制到一维共同正参数，plus 和 minus 采用相反法向。",
+    "scope": "Each local problem has an exterior Dirichlet value and one Robin condition.",
     "group": "R1"
   },
   "DDM.Robin.send": {
     "source": "li3",
-    "locator": "II pp.205–206 式 (1)–(6)",
+    "locator": "Part II, pp. 205–206, (1)–(6)",
     "relation": "specialization",
-    "scope": "把多域边界算子限制到一维共同正参数，plus 和 minus 采用相反法向。",
+    "scope": "Each local problem has an exterior Dirichlet value and one Robin condition.",
     "group": "R1"
   },
   "DDM.Robin.denom": {
     "source": "li3",
-    "locator": "II pp.205–206 式 (1)–(6)",
+    "locator": "Part II, pp. 205–206, (1)–(6)",
     "relation": "specialization",
-    "scope": "把多域边界算子限制到一维共同正参数，plus 和 minus 采用相反法向。",
+    "scope": "Each local problem has an exterior Dirichlet value and one Robin condition.",
     "group": "R1"
   },
   "DDM.Robin.incident_left": {
     "source": "li3",
-    "locator": "II pp.205–206 式 (1)–(6)",
+    "locator": "Part II, pp. 205–206, (1)–(6)",
     "relation": "specialization",
-    "scope": "把多域边界算子限制到一维共同正参数，plus 和 minus 采用相反法向。",
+    "scope": "Each local problem has an exterior Dirichlet value and one Robin condition.",
     "group": "R1"
   },
   "DDM.Robin.incident_right": {
     "source": "li3",
-    "locator": "II pp.205–206 式 (1)–(6)",
+    "locator": "Part II, pp. 205–206, (1)–(6)",
     "relation": "specialization",
-    "scope": "把多域边界算子限制到一维共同正参数，plus 和 minus 采用相反法向。",
+    "scope": "Each local problem has an exterior Dirichlet value and one Robin condition.",
     "group": "R1"
   },
   "DDM.Robin.left_data": {
     "source": "li3",
-    "locator": "II pp.205–206 式 (1)–(6)",
+    "locator": "Part II, pp. 205–206, (1)–(6)",
     "relation": "specialization",
-    "scope": "把多域边界算子限制到一维共同正参数，plus 和 minus 采用相反法向。",
+    "scope": "Each local problem has an exterior Dirichlet value and one Robin condition.",
     "group": "R1"
   },
   "DDM.Robin.right_data": {
     "source": "li3",
-    "locator": "II pp.205–206 式 (1)–(6)",
+    "locator": "Part II, pp. 205–206, (1)–(6)",
     "relation": "specialization",
-    "scope": "把多域边界算子限制到一维共同正参数，plus 和 minus 采用相反法向。",
+    "scope": "Each local problem has an exterior Dirichlet value and one Robin condition.",
     "group": "R1"
   },
   "DDM.Robin.unique_left": {
     "source": "li3",
-    "locator": "II pp.205–206 式 (1)–(6)",
+    "locator": "Part II, pp. 205–206, (1)–(6)",
     "relation": "specialization",
-    "scope": "把多域边界算子限制到一维共同正参数，plus 和 minus 采用相反法向。",
+    "scope": "Each local problem has an exterior Dirichlet value and one Robin condition.",
     "group": "R1"
   },
   "DDM.Robin.unique_right": {
     "source": "li3",
-    "locator": "II pp.205–206 式 (1)–(6)",
+    "locator": "Part II, pp. 205–206, (1)–(6)",
     "relation": "specialization",
-    "scope": "把多域边界算子限制到一维共同正参数，plus 和 minus 采用相反法向。",
+    "scope": "Each local problem has an exterior Dirichlet value and one Robin condition.",
     "group": "R1"
   },
   "DDM.Robin.cycle": {
     "source": "history",
-    "locator": "§4.1 式 (4.1)",
+    "locator": "§4.1, (4.1)",
     "relation": "reduced_model",
-    "scope": "顺序更新使用同轮左域数据。本库推导一维精确反射率。",
+    "scope": "The product of two signed reflections determines convergence.",
     "group": "R2"
   },
   "DDM.Robin.reflected_left": {
     "source": "history",
-    "locator": "§4.1 式 (4.1)",
+    "locator": "§4.1, (4.1)",
     "relation": "reduced_model",
-    "scope": "顺序更新使用同轮左域数据。本库推导一维精确反射率。",
+    "scope": "The product of two signed reflections determines convergence.",
     "group": "R2"
   },
   "DDM.Robin.reflected_right": {
     "source": "history",
-    "locator": "§4.1 式 (4.1)",
+    "locator": "§4.1, (4.1)",
     "relation": "reduced_model",
-    "scope": "顺序更新使用同轮左域数据。本库推导一维精确反射率。",
+    "scope": "The product of two signed reflections determines convergence.",
     "group": "R2"
   },
   "DDM.Robin.round_error": {
     "source": "history",
-    "locator": "§4.1 式 (4.1)",
+    "locator": "§4.1, (4.1)",
     "relation": "reduced_model",
-    "scope": "顺序更新使用同轮左域数据。本库推导一维精确反射率。",
+    "scope": "The product of two signed reflections determines convergence.",
     "group": "R2"
   },
   "DDM.Robin.strict": {
     "source": "history",
-    "locator": "§4.1 式 (4.1)",
+    "locator": "§4.1, (4.1)",
     "relation": "reduced_model",
-    "scope": "顺序更新使用同轮左域数据。本库推导一维精确反射率。",
+    "scope": "The product of two signed reflections determines convergence.",
     "group": "R2"
   },
   "DDM.Robin.limit": {
     "source": "history",
-    "locator": "§4.1 式 (4.1)",
+    "locator": "§4.1, (4.1)",
     "relation": "reduced_model",
-    "scope": "顺序更新使用同轮左域数据。本库推导一维精确反射率。",
+    "scope": "The product of two signed reflections determines convergence.",
     "group": "R2"
   },
   "DDM.Robin.transparent": {
     "source": "history",
-    "locator": "§4.1 式 (4.1)",
+    "locator": "§4.1, (4.1)",
     "relation": "reduced_model",
-    "scope": "顺序更新使用同轮左域数据。本库推导一维精确反射率。",
+    "scope": "The product of two signed reflections determines convergence.",
     "group": "R2"
   },
   "DDM.Robin.simultaneous": {
     "source": "li3",
-    "locator": "II p.206 式 (3)–(4)，III p.208 Theorem 1",
+    "locator": "Part II, p. 206, (3)–(4) and Part III, p. 208, Theorem 1",
     "relation": "specialization",
-    "scope": "逐条对照旧轮传值方式。这里证明一维界面数据收敛，未证明原文一般区域的弱收敛。",
+    "scope": "This interval calculation uses old data on both sides. General weak convergence is a separate problem.",
     "group": "R3"
   },
   "DDM.Robin.parallel_error": {
     "source": "li3",
-    "locator": "II p.206 式 (3)–(4)，III p.208 Theorem 1",
+    "locator": "Part II, p. 206, (3)–(4) and Part III, p. 208, Theorem 1",
     "relation": "specialization",
-    "scope": "逐条对照旧轮传值方式。这里证明一维界面数据收敛，未证明原文一般区域的弱收敛。",
+    "scope": "This interval calculation uses old data on both sides. General weak convergence is a separate problem.",
     "group": "R3"
   },
   "DDM.Robin.signed_limit": {
     "source": "li3",
-    "locator": "II p.206 式 (3)–(4)，III p.208 Theorem 1",
+    "locator": "Part II, p. 206, (3)–(4) and Part III, p. 208, Theorem 1",
     "relation": "specialization",
-    "scope": "逐条对照旧轮传值方式。这里证明一维界面数据收敛，未证明原文一般区域的弱收敛。",
+    "scope": "This interval calculation uses old data on both sides. General weak convergence is a separate problem.",
     "group": "R3"
   },
   "DDM.Robin.parallel_limit": {
     "source": "li3",
-    "locator": "II p.206 式 (3)–(4)，III p.208 Theorem 1",
+    "locator": "Part II, p. 206, (3)–(4) and Part III, p. 208, Theorem 1",
     "relation": "specialization",
-    "scope": "逐条对照旧轮传值方式。这里证明一维界面数据收敛，未证明原文一般区域的弱收敛。",
+    "scope": "This interval calculation uses old data on both sides. General weak convergence is a separate problem.",
     "group": "R3"
   },
   "DDM.Maximum.Curves": {
     "source": "schwarz",
-    "locator": "印本 pp.275–276，辅助估计",
+    "locator": "Printed pp. 275–276, auxiliary estimates",
     "relation": "proof_tool",
-    "scope": "用二阶导数给出自足的现代证明，不声称是 Schwarz 的逐句证明。",
+    "scope": "A curvature test rules out an interior maximum after a strict perturbation.",
     "group": "M1"
   },
   "DDM.Maximum.box": {
     "source": "schwarz",
-    "locator": "印本 pp.275–276，辅助估计",
+    "locator": "Printed pp. 275–276, auxiliary estimates",
     "relation": "proof_tool",
-    "scope": "用二阶导数给出自足的现代证明，不声称是 Schwarz 的逐句证明。",
+    "scope": "A curvature test rules out an interior maximum after a strict perturbation.",
     "group": "M1"
   },
   "DDM.Maximum.Harmonic": {
     "source": "schwarz",
-    "locator": "印本 pp.275–276，辅助估计",
+    "locator": "Printed pp. 275–276, auxiliary estimates",
     "relation": "proof_tool",
-    "scope": "用二阶导数给出自足的现代证明，不声称是 Schwarz 的逐句证明。",
+    "scope": "A curvature test rules out an interior maximum after a strict perturbation.",
     "group": "M1"
   },
   "DDM.Maximum.at_peak": {
     "source": "schwarz",
-    "locator": "印本 pp.275–276，辅助估计",
+    "locator": "Printed pp. 275–276, auxiliary estimates",
     "relation": "proof_tool",
-    "scope": "用二阶导数给出自足的现代证明，不声称是 Schwarz 的逐句证明。",
+    "scope": "A curvature test rules out an interior maximum after a strict perturbation.",
     "group": "M1"
   },
   "DDM.Maximum.negative": {
     "source": "schwarz",
-    "locator": "印本 pp.275–276，辅助估计",
+    "locator": "Printed pp. 275–276, auxiliary estimates",
     "relation": "proof_tool",
-    "scope": "用二阶导数给出自足的现代证明，不声称是 Schwarz 的逐句证明。",
+    "scope": "A curvature test rules out an interior maximum after a strict perturbation.",
     "group": "M1"
   },
   "DDM.Maximum.opposite": {
     "source": "schwarz",
-    "locator": "印本 pp.275–276，辅助估计",
+    "locator": "Printed pp. 275–276, auxiliary estimates",
     "relation": "proof_tool",
-    "scope": "用二阶导数给出自足的现代证明，不声称是 Schwarz 的逐句证明。",
+    "scope": "A curvature test rules out an interior maximum after a strict perturbation.",
     "group": "M1"
   },
   "DDM.Maximum.perturb": {
     "source": "schwarz",
-    "locator": "印本 pp.275–276，辅助估计",
+    "locator": "Printed pp. 275–276, auxiliary estimates",
     "relation": "proof_tool",
-    "scope": "用二阶导数给出自足的现代证明，不声称是 Schwarz 的逐句证明。",
+    "scope": "A curvature test rules out an interior maximum after a strict perturbation.",
     "group": "M1"
   },
   "DDM.Maximum.compare_line": {
     "source": "schwarz",
-    "locator": "印本 p.275 的调和函数边界控制",
+    "locator": "Printed p. 275, boundary control of harmonic functions",
     "relation": "derived_comparison",
-    "scope": "本库在矩形上证明线性屏障，不涵盖原文任意分段解析边界。",
+    "scope": "Use a linear barrier for both signs.",
     "group": "M2"
   },
   "DDM.Maximum.compare_abs": {
     "source": "schwarz",
-    "locator": "印本 p.275 的调和函数边界控制",
+    "locator": "Printed p. 275, boundary control of harmonic functions",
     "relation": "derived_comparison",
-    "scope": "本库在矩形上证明线性屏障，不涵盖原文任意分段解析边界。",
+    "scope": "Use a linear barrier for both signs.",
     "group": "M2"
   },
   "DDM.Strips.Faces": {
     "source": "li2",
-    "locator": "§2 p.51 Proposition 2 式 (12)–(13)",
+    "locator": "§2, p. 51, Proposition 2, (12)–(13)",
     "relation": "rectangular_variant",
-    "scope": "用矩形线性屏障给出显式上界。原文的区域正则性和几何假设不同。",
+    "scope": "Comparison yields a geometric upper bound for two rectangular subdomains.",
     "group": "B1"
   },
   "DDM.Strips.Exchange": {
     "source": "li2",
-    "locator": "§2 p.51 Proposition 2 式 (12)–(13)",
+    "locator": "§2, p. 51, Proposition 2, (12)–(13)",
     "relation": "rectangular_variant",
-    "scope": "用矩形线性屏障给出显式上界。原文的区域正则性和几何假设不同。",
+    "scope": "Comparison yields a geometric upper bound for two rectangular subdomains.",
     "group": "B1"
   },
   "DDM.Strips.from_right": {
     "source": "li2",
-    "locator": "§2 p.51 Proposition 2 式 (12)–(13)",
+    "locator": "§2, p. 51, Proposition 2, (12)–(13)",
     "relation": "rectangular_variant",
-    "scope": "用矩形线性屏障给出显式上界。原文的区域正则性和几何假设不同。",
+    "scope": "Comparison yields a geometric upper bound for two rectangular subdomains.",
     "group": "B1"
   },
   "DDM.Strips.from_left": {
     "source": "li2",
-    "locator": "§2 p.51 Proposition 2 式 (12)–(13)",
+    "locator": "§2, p. 51, Proposition 2, (12)–(13)",
     "relation": "rectangular_variant",
-    "scope": "用矩形线性屏障给出显式上界。原文的区域正则性和几何假设不同。",
+    "scope": "Comparison yields a geometric upper bound for two rectangular subdomains.",
     "group": "B1"
   },
   "DDM.Strips.half_cycle": {
     "source": "li2",
-    "locator": "§2 p.51 Proposition 2 式 (12)–(13)",
+    "locator": "§2, p. 51, Proposition 2, (12)–(13)",
     "relation": "rectangular_variant",
-    "scope": "用矩形线性屏障给出显式上界。原文的区域正则性和几何假设不同。",
+    "scope": "Comparison yields a geometric upper bound for two rectangular subdomains.",
     "group": "B1"
   },
   "DDM.Strips.trace_decay": {
     "source": "li2",
-    "locator": "§2 p.51 Proposition 2 式 (12)–(13)",
+    "locator": "§2, p. 51, Proposition 2, (12)–(13)",
     "relation": "rectangular_variant",
-    "scope": "用矩形线性屏障给出显式上界。原文的区域正则性和几何假设不同。",
+    "scope": "Comparison yields a geometric upper bound for two rectangular subdomains.",
     "group": "B1"
   },
   "DDM.Strips.both": {
     "source": "li2",
-    "locator": "§2 p.51 Proposition 2 式 (12)–(13)",
+    "locator": "§2, p. 51, Proposition 2, (12)–(13)",
     "relation": "rectangular_variant",
-    "scope": "用矩形线性屏障给出显式上界。原文的区域正则性和几何假设不同。",
+    "scope": "Comparison yields a geometric upper bound for two rectangular subdomains.",
     "group": "B1"
   },
   "DDM.Strips.uniform_zero": {
     "source": "li2",
-    "locator": "§2 p.51 Proposition 2 式 (12)–(13)",
+    "locator": "§2, p. 51, Proposition 2, (12)–(13)",
     "relation": "rectangular_variant",
-    "scope": "用矩形线性屏障给出显式上界。原文的区域正则性和几何假设不同。",
+    "scope": "Comparison yields a geometric upper bound for two rectangular subdomains.",
     "group": "B1"
   },
   "DDM.Alternating.delta": {
     "source": "schwarz",
-    "locator": "印本 pp.277–279，交替构造与同域作差",
+    "locator": "Printed pp. 277–279, alternating construction",
     "relation": "rectangular_variant",
-    "scope": "沿用原作的同域增量法。原作图示为圆与正方形，当前域为等高矩形。",
+    "scope": "Subtracting two iterates removes nonzero exterior data.",
     "group": "H1"
   },
   "DDM.Alternating.horizontal": {
     "source": "schwarz",
-    "locator": "印本 pp.277–279，交替构造与同域作差",
+    "locator": "Printed pp. 277–279, alternating construction",
     "relation": "rectangular_variant",
-    "scope": "沿用原作的同域增量法。原作图示为圆与正方形，当前域为等高矩形。",
+    "scope": "Subtracting two iterates removes nonzero exterior data.",
     "group": "H1"
   },
   "DDM.Alternating.Alternates": {
     "source": "schwarz",
-    "locator": "印本 pp.277–279，交替构造与同域作差",
+    "locator": "Printed pp. 277–279, alternating construction",
     "relation": "rectangular_variant",
-    "scope": "沿用原作的同域增量法。原作图示为圆与正方形，当前域为等高矩形。",
+    "scope": "Subtracting two iterates removes nonzero exterior data.",
     "group": "H1"
   },
   "DDM.Alternating.curvature_sub": {
     "source": "schwarz",
-    "locator": "印本 pp.277–279，交替构造与同域作差",
+    "locator": "Printed pp. 277–279, alternating construction",
     "relation": "rectangular_variant",
-    "scope": "沿用原作的同域增量法。原作图示为圆与正方形，当前域为等高矩形。",
+    "scope": "Subtracting two iterates removes nonzero exterior data.",
     "group": "H1"
   },
   "DDM.Alternating.narrower": {
     "source": "schwarz",
-    "locator": "印本 pp.277–279，交替构造与同域作差",
+    "locator": "Printed pp. 277–279, alternating construction",
     "relation": "rectangular_variant",
-    "scope": "沿用原作的同域增量法。原作图示为圆与正方形，当前域为等高矩形。",
+    "scope": "Subtracting two iterates removes nonzero exterior data.",
     "group": "H1"
   },
   "DDM.Alternating.difference": {
     "source": "schwarz",
-    "locator": "印本 pp.277–279，交替构造与同域作差",
+    "locator": "Printed pp. 277–279, alternating construction",
     "relation": "rectangular_variant",
-    "scope": "沿用原作的同域增量法。原作图示为圆与正方形，当前域为等高矩形。",
+    "scope": "Subtracting two iterates removes nonzero exterior data.",
     "group": "H1"
   },
   "DDM.Alternating.increments": {
     "source": "schwarz",
-    "locator": "印本 pp.277–279，交替构造与同域作差",
+    "locator": "Printed pp. 277–279, alternating construction",
     "relation": "rectangular_variant",
-    "scope": "沿用原作的同域增量法。原作图示为圆与正方形，当前域为等高矩形。",
+    "scope": "Subtracting two iterates removes nonzero exterior data.",
     "group": "H1"
   },
   "DDM.Alternating.initial": {
     "source": "schwarz",
-    "locator": "印本 pp.277–279，交替构造与同域作差",
+    "locator": "Printed pp. 277–279, alternating construction",
     "relation": "rectangular_variant",
-    "scope": "沿用原作的同域增量法。原作图示为圆与正方形，当前域为等高矩形。",
+    "scope": "Subtracting two iterates removes nonzero exterior data.",
     "group": "H1"
   },
   "DDM.Alternating.series": {
     "source": "geometric",
     "locator": "cauchySeq_of_le_geometric",
     "relation": "direct_library_use",
-    "scope": "H2 给出连续极限及重叠区相等，D6 与 C2 另证其调和性。C1 构造局部解。",
+    "scope": "The continuous limits agree on the overlap. D6 and C2 prove harmonicity. C1 constructs the orbit.",
     "group": "H2"
   },
   "DDM.Alternating.overlap_bound": {
     "source": "schwarz",
-    "locator": "印本 p.280，几何级数与重叠区一致性",
+    "locator": "Printed p. 280, geometric series and agreement on the overlap",
     "relation": "rectangular_variant",
-    "scope": "H2 给出连续极限及重叠区相等，D6 与 C2 另证其调和性。C1 构造局部解。",
+    "scope": "The continuous limits agree on the overlap. D6 and C2 prove harmonicity. C1 constructs the orbit.",
     "group": "H2"
   },
   "DDM.Alternating.glue": {
     "source": "schwarz",
-    "locator": "印本 p.280，几何级数与重叠区一致性",
+    "locator": "Printed p. 280, geometric series and agreement on the overlap",
     "relation": "rectangular_variant",
-    "scope": "H2 给出连续极限及重叠区相等，D6 与 C2 另证其调和性。C1 构造局部解。",
+    "scope": "The continuous limits agree on the overlap. D6 and C2 prove harmonicity. C1 constructs the orbit.",
     "group": "H2"
   },
   "DDM.VonNeumann.step": {
     "source": "bmr",
-    "locator": "p.721，§3 式 (8)–(10)",
+    "locator": "p. 721, §3, (8)–(10)",
     "relation": "projection_lemma",
-    "scope": "用 T=P_B P_A 表示一整轮。对称性只在 B 上主张。",
+    "scope": "An energy comparison for a pair of projections.",
     "group": "V1"
   },
   "DDM.VonNeumann.member": {
     "source": "bmr",
-    "locator": "p.721，§3 式 (8)–(10)",
+    "locator": "p. 721, §3, (8)–(10)",
     "relation": "projection_lemma",
-    "scope": "用 T=P_B P_A 表示一整轮。对称性只在 B 上主张。",
+    "scope": "An energy comparison for a pair of projections.",
     "group": "V1"
   },
   "DDM.VonNeumann.inner_keep": {
     "source": "bmr",
-    "locator": "p.721，§3 式 (8)–(10)",
+    "locator": "p. 721, §3, (8)–(10)",
     "relation": "projection_lemma",
-    "scope": "用 T=P_B P_A 表示一整轮。对称性只在 B 上主张。",
+    "scope": "An energy comparison for a pair of projections.",
     "group": "V1"
   },
   "DDM.VonNeumann.symmetric": {
     "source": "bmr",
-    "locator": "p.721，§3 式 (8)–(10)",
+    "locator": "p. 721, §3, (8)–(10)",
     "relation": "projection_lemma",
-    "scope": "用 T=P_B P_A 表示一整轮。对称性只在 B 上主张。",
+    "scope": "An energy comparison for a pair of projections.",
     "group": "V1"
   },
   "DDM.VonNeumann.energy_le": {
     "source": "bmr",
-    "locator": "p.721，§3 式 (8)–(10)",
+    "locator": "p. 721, §3, (8)–(10)",
     "relation": "projection_lemma",
-    "scope": "用 T=P_B P_A 表示一整轮。对称性只在 B 上主张。",
+    "scope": "An energy comparison for a pair of projections.",
     "group": "V1"
   },
   "DDM.VonNeumann.adjacent": {
     "source": "bmr",
-    "locator": "p.721，§3 式 (8)–(10)",
+    "locator": "p. 721, §3, (8)–(10)",
     "relation": "projection_lemma",
-    "scope": "用 T=P_B P_A 表示一整轮。对称性只在 B 上主张。",
+    "scope": "An energy comparison for a pair of projections.",
     "group": "V1"
   },
   "DDM.VonNeumann.inner_bound": {
     "source": "bmr",
-    "locator": "p.721，Theorem 3.1 证明式 (11)",
+    "locator": "p. 721, proof of Theorem 3.1, (11)",
     "relation": "projection_lemma",
-    "scope": "取原式的偶下标；利用 T 在 B 上的对称性按间距做二步归纳。",
+    "scope": "A telescoping energy bound controls arbitrary pairs of later iterates.",
     "group": "V2"
   },
   "DDM.VonNeumann.distance_sq": {
     "source": "bmr",
-    "locator": "p.721，Theorem 3.1 证明式 (11)",
+    "locator": "p. 721, proof of Theorem 3.1, (11)",
     "relation": "projection_lemma",
-    "scope": "取原式的偶下标；利用 T 在 B 上的对称性按间距做二步归纳。",
+    "scope": "A telescoping energy bound controls arbitrary pairs of later iterates.",
     "group": "V2"
   },
   "DDM.VonNeumann.cauchy": {
     "source": "bmr",
-    "locator": "p.721，Theorem 3.1 证明式 (11)",
+    "locator": "p. 721, proof of Theorem 3.1, (11)",
     "relation": "projection_lemma",
-    "scope": "取原式的偶下标；利用 T 在 B 上的对称性按间距做二步归纳。",
+    "scope": "A telescoping energy bound controls arbitrary pairs of later iterates.",
     "group": "V2"
   },
   "DDM.VonNeumann.fixed_mem": {
     "source": "bab",
-    "locator": "§1，印本 pp.330–331，定理 1 及 p.330 脚注 1",
+    "locator": "§1, printed pp. 330–331, Theorem 1 and footnote 1",
     "relation": "real_hilbert_version",
-    "scope": "逐向量范数收敛，并证明两个半步趋于同一极限。证明参照 2004 年的几何路线。",
+    "scope": "Strong convergence holds for each starting vector.",
     "group": "V3"
   },
   "DDM.VonNeumann.invariant": {
     "source": "bab",
-    "locator": "§1，印本 pp.330–331，定理 1 及 p.330 脚注 1",
+    "locator": "§1, printed pp. 330–331, Theorem 1 and footnote 1",
     "relation": "real_hilbert_version",
-    "scope": "逐向量范数收敛，并证明两个半步趋于同一极限。证明参照 2004 年的几何路线。",
+    "scope": "Strong convergence holds for each starting vector.",
     "group": "V3"
   },
   "DDM.VonNeumann.closed": {
     "source": "bab",
-    "locator": "§1，印本 pp.330–331，定理 1 及 p.330 脚注 1",
+    "locator": "§1, printed pp. 330–331, Theorem 1 and footnote 1",
     "relation": "real_hilbert_version",
-    "scope": "逐向量范数收敛，并证明两个半步趋于同一极限。证明参照 2004 年的几何路线。",
+    "scope": "Strong convergence holds for each starting vector.",
     "group": "V3"
   },
   "DDM.VonNeumann.projectable": {
     "source": "bab",
-    "locator": "§1，印本 pp.330–331，定理 1 及 p.330 脚注 1",
+    "locator": "§1, printed pp. 330–331, Theorem 1 and footnote 1",
     "relation": "real_hilbert_version",
-    "scope": "逐向量范数收敛，并证明两个半步趋于同一极限。证明参照 2004 年的几何路线。",
+    "scope": "Strong convergence holds for each starting vector.",
     "group": "V3"
   },
   "DDM.VonNeumann.convergence": {
     "source": "bab",
-    "locator": "§1，印本 pp.330–331，定理 1 及 p.330 脚注 1",
+    "locator": "§1, printed pp. 330–331, Theorem 1 and footnote 1",
     "relation": "real_hilbert_version",
-    "scope": "印本第 330 页定理 1，实 Hilbert 空间版本。结论第一项对应原文整轮极限，第二项另给出半步极限。",
+    "scope": "Strong convergence holds for each starting vector.",
     "group": "V3",
     "exact_source_theorem": "1"
   },
   "DDM.VonNeumann.schwarz_limit": {
     "source": "bab",
-    "locator": "§1，印本 p.331，定理 1 推论；pp.331–332，定理 2 与推论",
+    "locator": "§1, pp. 331–332, corollaries to Theorems 1 and 2",
     "relation": "orthogonal_complement",
-    "scope": "以 A、B 的正交补为投影空间，将全初值趋零改写为 A+B 稠密。",
+    "scope": "Density of the sum characterizes convergence to zero for all initial errors.",
     "group": "V4"
   },
   "DDM.VonNeumann.schwarz_zero_iff": {
     "source": "bab",
-    "locator": "§1，印本 p.331，定理 1 推论；pp.331–332，定理 2 与推论",
+    "locator": "§1, pp. 331–332, corollaries to Theorems 1 and 2",
     "relation": "orthogonal_complement",
-    "scope": "以 A、B 的正交补为投影空间，将全初值趋零改写为 A+B 稠密。",
+    "scope": "Density of the sum characterizes convergence to zero for all initial errors.",
     "group": "V4"
   },
   "DDM.VonNeumann.schwarz_dense_iff": {
     "source": "bab",
-    "locator": "§1，印本 p.331，定理 1 推论；pp.331–332，定理 2 与推论",
+    "locator": "§1, pp. 331–332, corollaries to Theorems 1 and 2",
     "relation": "orthogonal_complement",
-    "scope": "以 A、B 的正交补为投影空间，将全初值趋零改写为 A+B 稠密。",
+    "scope": "Density of the sum characterizes convergence to zero for all initial errors.",
     "group": "V4"
   },
   "DDM.VonNeumann.Best": {
     "source": "bab",
-    "locator": "§1，印本 pp.331–332，定理 2",
+    "locator": "§1, printed pp. 331–332, Theorem 2",
     "relation": "minimization_version",
-    "scope": "明确写出每一步的可行性和任意竞争向量，推出两列半步的共同极限。",
+    "scope": "The variational problem and the projected update have the same minimizer.",
     "group": "V5"
   },
   "DDM.VonNeumann.splitting": {
     "source": "bab",
-    "locator": "§1，印本 pp.331–332，定理 2",
+    "locator": "§1, printed pp. 331–332, Theorem 2",
     "relation": "minimization_version",
-    "scope": "明确写出每一步的可行性和任意竞争向量，推出两列半步的共同极限。",
+    "scope": "The variational problem and the projected update have the same minimizer.",
     "group": "V5"
   },
   "DDM.VonNeumann.best_iff": {
     "source": "bab",
-    "locator": "§1，印本 pp.331–332，定理 2",
+    "locator": "§1, printed pp. 331–332, Theorem 2",
     "relation": "minimization_version",
-    "scope": "明确写出每一步的可行性和任意竞争向量，推出两列半步的共同极限。",
+    "scope": "The variational problem and the projected update have the same minimizer.",
     "group": "V5"
   },
   "DDM.VonNeumann.minimizing_limit": {
     "source": "bab",
-    "locator": "§1，印本 pp.331–332，定理 2",
+    "locator": "§1, printed pp. 331–332, Theorem 2",
     "relation": "minimization_version",
-    "scope": "印本第 331 页定理 2，实 Hilbert 空间版本。每个更新在仿射子空间内取最小值，用两列表示奇偶半步。",
+    "scope": "The variational problem and the projected update have the same minimizer.",
     "group": "V5",
     "exact_source_theorem": "2"
   },
@@ -1271,623 +1271,623 @@
     "source": "calculus",
     "locator": "RealDeriv · HasDerivAt.real_of_complex",
     "relation": "library_route",
-    "scope": "用实部的坐标二阶导数满足相反数关系来核对本库的调和定义。",
+    "scope": "The two coordinate curvatures of the real part cancel.",
     "group": "I1"
   },
   "DDM.Interior.val": {
     "source": "calculus",
     "locator": "RealDeriv · HasDerivAt.real_of_complex",
     "relation": "library_route",
-    "scope": "用实部的坐标二阶导数满足相反数关系来核对本库的调和定义。",
+    "scope": "The two coordinate curvatures of the real part cancel.",
     "group": "I1"
   },
   "DDM.Interior.pt_continuous": {
     "source": "calculus",
     "locator": "RealDeriv · HasDerivAt.real_of_complex",
     "relation": "library_route",
-    "scope": "用实部的坐标二阶导数满足相反数关系来核对本库的调和定义。",
+    "scope": "The two coordinate curvatures of the real part cancel.",
     "group": "I1"
   },
   "DDM.Interior.along": {
     "source": "calculus",
     "locator": "HasDerivAt.real_of_complex",
     "relation": "direct_library_use",
-    "scope": "用实部的坐标二阶导数满足相反数关系来核对本库的调和定义。",
+    "scope": "The two coordinate curvatures of the real part cancel.",
     "group": "I1"
   },
   "DDM.Interior.chart": {
     "source": "calculus",
     "locator": "RealDeriv · HasDerivAt.real_of_complex",
     "relation": "library_route",
-    "scope": "用实部的坐标二阶导数满足相反数关系来核对本库的调和定义。",
+    "scope": "The two coordinate curvatures of the real part cancel.",
     "group": "I1"
   },
   "DDM.Interior.entire": {
     "source": "calculus",
     "locator": "RealDeriv · HasDerivAt.real_of_complex",
     "relation": "library_route",
-    "scope": "用实部的坐标二阶导数满足相反数关系来核对本库的调和定义。",
+    "scope": "The two coordinate curvatures of the real part cancel.",
     "group": "I1"
   },
   "DDM.Interior.complete_on": {
     "source": "borel",
-    "locator": "Complex.borelCaratheodory_zero 与 LocallyUniformLimit",
+    "locator": "Complex.borelCaratheodory_zero and LocallyUniformLimit",
     "relation": "library_route",
-    "scope": "先在半径减半的圆盘上恢复全纯表示。完备性引理本身适用于任意非空完备度量值域。",
+    "scope": "Normalize at the center before bounding imaginary parts. No derivative is exchanged with a uniform limit.",
     "group": "I2"
   },
   "DDM.Interior.offset": {
     "source": "borel",
-    "locator": "Complex.borelCaratheodory_zero 与 LocallyUniformLimit",
+    "locator": "Complex.borelCaratheodory_zero and LocallyUniformLimit",
     "relation": "library_route",
-    "scope": "先在半径减半的圆盘上恢复全纯表示。完备性引理本身适用于任意非空完备度量值域。",
+    "scope": "Normalize at the center before bounding imaginary parts. No derivative is exchanged with a uniform limit.",
     "group": "I2"
   },
   "DDM.Interior.inner_control": {
     "source": "borel",
     "locator": "Complex.borelCaratheodory_zero",
     "relation": "direct_library_use",
-    "scope": "先在半径减半的圆盘上恢复全纯表示。完备性引理本身适用于任意非空完备度量值域。",
+    "scope": "Normalize at the center before bounding imaginary parts. No derivative is exchanged with a uniform limit.",
     "group": "I2"
   },
   "DDM.Interior.recover": {
     "source": "local",
     "locator": "TendstoLocallyUniformlyOn.differentiableOn",
     "relation": "direct_library_use",
-    "scope": "先在半径减半的圆盘上恢复全纯表示。完备性引理本身适用于任意非空完备度量值域。",
+    "scope": "Normalize at the center before bounding imaginary parts. No derivative is exchanged with a uniform limit.",
     "group": "I2"
   },
   "DDM.Interior.limit": {
     "source": "borel",
-    "locator": "Complex.borelCaratheodory_zero 与 LocallyUniformLimit",
+    "locator": "Complex.borelCaratheodory_zero and LocallyUniformLimit",
     "relation": "library_route",
-    "scope": "先在半径减半的圆盘上恢复全纯表示。完备性引理本身适用于任意非空完备度量值域。",
+    "scope": "Normalize at the center before bounding imaginary parts. No derivative is exchanged with a uniform limit.",
     "group": "I2"
   },
   "DDM.Edge.Lift": {
     "source": "chas",
-    "locator": "§8.7.1，矩形 Dirichlet 问题",
+    "locator": "§8.7.1, rectangular Dirichlet problem",
     "relation": "construction",
-    "scope": "用指数函数构造整函数实部。允许 w<0，零频单独返回零。",
+    "scope": "A real part of an entire function lifts one mode.",
     "group": "E1"
   },
   "DDM.Edge.zero": {
     "source": "chas",
-    "locator": "§8.7.1，矩形 Dirichlet 问题",
+    "locator": "§8.7.1, rectangular Dirichlet problem",
     "relation": "construction",
-    "scope": "用指数函数构造整函数实部。允许 w<0，零频单独返回零。",
+    "scope": "A real part of an entire function lifts one mode.",
     "group": "E1"
   },
   "DDM.Edge.add": {
     "source": "chas",
-    "locator": "§8.7.1，矩形 Dirichlet 问题",
+    "locator": "§8.7.1, rectangular Dirichlet problem",
     "relation": "construction",
-    "scope": "用指数函数构造整函数实部。允许 w<0，零频单独返回零。",
+    "scope": "A real part of an entire function lifts one mode.",
     "group": "E1"
   },
   "DDM.Edge.scale": {
     "source": "chas",
-    "locator": "§8.7.1，矩形 Dirichlet 问题",
+    "locator": "§8.7.1, rectangular Dirichlet problem",
     "relation": "construction",
-    "scope": "用指数函数构造整函数实部。允许 w<0，零频单独返回零。",
+    "scope": "A real part of an entire function lifts one mode.",
     "group": "E1"
   },
   "DDM.Edge.angle": {
     "source": "chas",
-    "locator": "§8.7.1，矩形 Dirichlet 问题",
+    "locator": "§8.7.1, rectangular Dirichlet problem",
     "relation": "construction",
-    "scope": "用指数函数构造整函数实部。允许 w<0，零频单独返回零。",
+    "scope": "A real part of an entire function lifts one mode.",
     "group": "E1"
   },
   "DDM.Edge.mode": {
     "source": "chas",
-    "locator": "§8.7.1，矩形 Dirichlet 问题",
+    "locator": "§8.7.1, rectangular Dirichlet problem",
     "relation": "construction",
-    "scope": "用指数函数构造整函数实部。允许 w<0，零频单独返回零。",
+    "scope": "A real part of an entire function lifts one mode.",
     "group": "E1"
   },
   "DDM.Edge.Family": {
     "source": "stone",
     "locator": "ContinuousMap.exists_mem_subalgebra_near_continuousMap_of_separatesPoints",
     "relation": "library_route",
-    "scope": "只使用有限和与一致逼近，不假定任意连续函数的 Fourier 级数一致收敛。",
+    "scope": "Apply Stone–Weierstrass to multipliers of the sine modes.",
     "group": "E2"
   },
   "DDM.Edge.multipliers": {
     "source": "stone",
     "locator": "ContinuousMap.exists_mem_subalgebra_near_continuousMap_of_separatesPoints",
     "relation": "library_route",
-    "scope": "只使用有限和与一致逼近，不假定任意连续函数的 Fourier 级数一致收敛。",
+    "scope": "Apply Stone–Weierstrass to multipliers of the sine modes.",
     "group": "E2"
   },
   "DDM.Edge.cosine": {
     "source": "stone",
     "locator": "ContinuousMap.exists_mem_subalgebra_near_continuousMap_of_separatesPoints",
     "relation": "library_route",
-    "scope": "只使用有限和与一致逼近，不假定任意连续函数的 Fourier 级数一致收敛。",
+    "scope": "Apply Stone–Weierstrass to multipliers of the sine modes.",
     "group": "E2"
   },
   "DDM.Edge.cos_mem": {
     "source": "stone",
     "locator": "ContinuousMap.exists_mem_subalgebra_near_continuousMap_of_separatesPoints",
     "relation": "library_route",
-    "scope": "只使用有限和与一致逼近，不假定任意连续函数的 Fourier 级数一致收敛。",
+    "scope": "Apply Stone–Weierstrass to multipliers of the sine modes.",
     "group": "E2"
   },
   "DDM.Edge.phase_mem": {
     "source": "stone",
     "locator": "ContinuousMap.exists_mem_subalgebra_near_continuousMap_of_separatesPoints",
     "relation": "library_route",
-    "scope": "只使用有限和与一致逼近，不假定任意连续函数的 Fourier 级数一致收敛。",
+    "scope": "Apply Stone–Weierstrass to multipliers of the sine modes.",
     "group": "E2"
   },
   "DDM.Edge.separates": {
     "source": "stone",
     "locator": "ContinuousMap.exists_mem_subalgebra_near_continuousMap_of_separatesPoints",
     "relation": "library_route",
-    "scope": "只使用有限和与一致逼近，不假定任意连续函数的 Fourier 级数一致收敛。",
+    "scope": "Apply Stone–Weierstrass to multipliers of the sine modes.",
     "group": "E2"
   },
   "DDM.Edge.weighted": {
     "source": "stone",
     "locator": "ContinuousMap.exists_mem_subalgebra_near_continuousMap_of_separatesPoints",
     "relation": "direct_library_use",
-    "scope": "只使用有限和与一致逼近，不假定任意连续函数的 Fourier 级数一致收敛。",
+    "scope": "Apply Stone–Weierstrass to multipliers of the sine modes.",
     "group": "E2"
   },
   "DDM.Edge.approximate": {
     "source": "stone",
     "locator": "ContinuousMap.exists_mem_subalgebra_near_continuousMap_of_separatesPoints",
     "relation": "library_route",
-    "scope": "只使用有限和与一致逼近，不假定任意连续函数的 Fourier 级数一致收敛。",
+    "scope": "Apply Stone–Weierstrass to multipliers of the sine modes.",
     "group": "E2"
   },
   "DDM.Boundary.Data": {
     "source": "chas",
-    "locator": "§8.7.1 的矩形模型，四角处理为本库推导",
+    "locator": "§8.7.1, rectangular model with a separate corner construction",
     "relation": "construction",
-    "scope": "构造能在闭矩形上定义的整函数实部，边界上达到任意给定正精度。",
+    "scope": "Subtract bilinear corner data, approximate each edge and restore the corner values.",
     "group": "B2"
   },
   "DDM.Boundary.Near": {
     "source": "chas",
-    "locator": "§8.7.1 的矩形模型，四角处理为本库推导",
+    "locator": "§8.7.1, rectangular model with a separate corner construction",
     "relation": "construction",
-    "scope": "构造能在闭矩形上定义的整函数实部，边界上达到任意给定正精度。",
+    "scope": "Subtract bilinear corner data, approximate each edge and restore the corner values.",
     "group": "B2"
   },
   "DDM.Boundary.vertical": {
     "source": "chas",
-    "locator": "§8.7.1 的矩形模型，四角处理为本库推导",
+    "locator": "§8.7.1, rectangular model with a separate corner construction",
     "relation": "construction",
-    "scope": "构造能在闭矩形上定义的整函数实部，边界上达到任意给定正精度。",
+    "scope": "Subtract bilinear corner data, approximate each edge and restore the corner values.",
     "group": "B2"
   },
   "DDM.Boundary.horizontal": {
     "source": "chas",
-    "locator": "§8.7.1 的矩形模型，四角处理为本库推导",
+    "locator": "§8.7.1, rectangular model with a separate corner construction",
     "relation": "construction",
-    "scope": "构造能在闭矩形上定义的整函数实部，边界上达到任意给定正精度。",
+    "scope": "Subtract bilinear corner data, approximate each edge and restore the corner values.",
     "group": "B2"
   },
   "DDM.Boundary.corners_zero": {
     "source": "chas",
-    "locator": "§8.7.1 的矩形模型，四角处理为本库推导",
+    "locator": "§8.7.1, rectangular model with a separate corner construction",
     "relation": "construction",
-    "scope": "构造能在闭矩形上定义的整函数实部，边界上达到任意给定正精度。",
+    "scope": "Subtract bilinear corner data, approximate each edge and restore the corner values.",
     "group": "B2"
   },
   "DDM.Boundary.bilinear": {
     "source": "chas",
-    "locator": "§8.7.1 的矩形模型，四角处理为本库推导",
+    "locator": "§8.7.1, rectangular model with a separate corner construction",
     "relation": "construction",
-    "scope": "构造能在闭矩形上定义的整函数实部，边界上达到任意给定正精度。",
+    "scope": "Subtract bilinear corner data, approximate each edge and restore the corner values.",
     "group": "B2"
   },
   "DDM.Boundary.prepare": {
     "source": "chas",
-    "locator": "§8.7.1 的矩形模型，四角处理为本库推导",
+    "locator": "§8.7.1, rectangular model with a separate corner construction",
     "relation": "construction",
-    "scope": "构造能在闭矩形上定义的整函数实部，边界上达到任意给定正精度。",
+    "scope": "Subtract bilinear corner data, approximate each edge and restore the corner values.",
     "group": "B2"
   },
   "DDM.Dirichlet.Solves": {
     "source": "chas",
-    "locator": "§8.7.1，四条一般连续边值的证明由本项目给出",
+    "locator": "§8.7.1, with an independent proof for general continuous traces",
     "relation": "construction",
-    "scope": "唯一性在闭矩形上比较，不强求域外延拓相同。",
+    "scope": "Boundary stability yields a unique solution on the closed box.",
     "group": "D5"
   },
   "DDM.Dirichlet.stability": {
     "source": "chas",
-    "locator": "§8.7.1，四条一般连续边值的证明由本项目给出",
+    "locator": "§8.7.1, with an independent proof for general continuous traces",
     "relation": "construction",
-    "scope": "唯一性在闭矩形上比较，不强求域外延拓相同。",
+    "scope": "Boundary stability yields a unique solution on the closed box.",
     "group": "D5"
   },
   "DDM.Dirichlet.unique": {
     "source": "chas",
-    "locator": "§8.7.1，四条一般连续边值的证明由本项目给出",
+    "locator": "§8.7.1, with an independent proof for general continuous traces",
     "relation": "construction",
-    "scope": "唯一性在闭矩形上比较，不强求域外延拓相同。",
+    "scope": "Boundary stability yields a unique solution on the closed box.",
     "group": "D5"
   },
   "DDM.Dirichlet.exists_solution": {
     "source": "chas",
-    "locator": "§8.7.1，四条一般连续边值的证明由本项目给出",
+    "locator": "§8.7.1, with an independent proof for general continuous traces",
     "relation": "construction",
-    "scope": "唯一性在闭矩形上比较，不强求域外延拓相同。",
+    "scope": "Boundary stability yields a unique solution on the closed box.",
     "group": "D5"
   },
   "DDM.Dirichlet.well_posed": {
     "source": "chas",
-    "locator": "§8.7.1，四条一般连续边值的证明由本项目给出",
+    "locator": "§8.7.1, with an independent proof for general continuous traces",
     "relation": "construction",
-    "scope": "唯一性在闭矩形上比较，不强求域外延拓相同。",
+    "scope": "Boundary stability yields a unique solution on the closed box.",
     "group": "D5"
   },
   "DDM.Dirichlet.trace": {
     "source": "schwarz",
-    "locator": "印本 p.280 的极限步骤，矩形版本",
+    "locator": "Printed p. 280, limit step on a rectangle",
     "relation": "rectangular_variant",
-    "scope": "无需给出复值代表，也无需预设极限可微。",
+    "scope": "Solve for the limiting trace and use uniqueness of the uniform limit.",
     "group": "D6"
   },
   "DDM.Dirichlet.data_of_continuous": {
     "source": "schwarz",
-    "locator": "印本 p.280 的极限步骤，矩形版本",
+    "locator": "Printed p. 280, limit step on a rectangle",
     "relation": "rectangular_variant",
-    "scope": "无需给出复值代表，也无需预设极限可微。",
+    "scope": "Solve for the limiting trace and use uniqueness of the uniform limit.",
     "group": "D6"
   },
   "DDM.Dirichlet.uniform_limit": {
     "source": "schwarz",
-    "locator": "印本 p.280 的极限步骤，矩形版本",
+    "locator": "Printed p. 280, limit step on a rectangle",
     "relation": "rectangular_variant",
-    "scope": "无需给出复值代表，也无需预设极限可微。",
+    "scope": "Solve for the limiting trace and use uniqueness of the uniform limit.",
     "group": "D6"
   },
   "DDM.Rectangle.Valid": {
     "source": "schwarz",
-    "locator": "印本 pp.277–280，交替解法结构",
+    "locator": "Printed pp. 277–280, alternating construction",
     "relation": "rectangular_variant",
-    "scope": "先证明可解性，再用选择函数逐轮生成。",
+    "scope": "Local well-posedness and recursion supply the entire sequence.",
     "group": "C1"
   },
   "DDM.Rectangle.Run": {
     "source": "schwarz",
-    "locator": "印本 pp.277–280，交替解法结构",
+    "locator": "Printed pp. 277–280, alternating construction",
     "relation": "rectangular_variant",
-    "scope": "先证明可解性，再用选择函数逐轮生成。",
+    "scope": "Local well-posedness and recursion supply the entire sequence.",
     "group": "C1"
   },
   "DDM.Rectangle.valid_trace": {
     "source": "schwarz",
-    "locator": "印本 pp.277–280，交替解法结构",
+    "locator": "Printed pp. 277–280, alternating construction",
     "relation": "rectangular_variant",
-    "scope": "先证明可解性，再用选择函数逐轮生成。",
+    "scope": "Local well-posedness and recursion supply the entire sequence.",
     "group": "C1"
   },
   "DDM.Rectangle.generate": {
     "source": "schwarz",
-    "locator": "印本 pp.277–280，交替解法结构",
+    "locator": "Printed pp. 277–280, alternating construction",
     "relation": "rectangular_variant",
-    "scope": "先证明可解性，再用选择函数逐轮生成。",
+    "scope": "Local well-posedness and recursion supply the entire sequence.",
     "group": "C1"
   },
   "DDM.Rectangle.left_data": {
     "source": "schwarz",
-    "locator": "印本 pp.277–280，交替解法结构",
+    "locator": "Printed pp. 277–280, alternating construction",
     "relation": "rectangular_variant",
-    "scope": "先证明可解性，再用选择函数逐轮生成。",
+    "scope": "Local well-posedness and recursion supply the entire sequence.",
     "group": "C1"
   },
   "DDM.Rectangle.exchange": {
     "source": "schwarz",
-    "locator": "印本 pp.277–280，交替解法结构",
+    "locator": "Printed pp. 277–280, alternating construction",
     "relation": "rectangular_variant",
-    "scope": "先证明可解性，再用选择函数逐轮生成。",
+    "scope": "Local well-posedness and recursion supply the entire sequence.",
     "group": "C1"
   },
   "DDM.Rectangle.to_uniform": {
     "source": "schwarz",
-    "locator": "印本 p.280，解的拼合与极限",
+    "locator": "Printed p. 280, identification of the limits",
     "relation": "rectangular_variant",
-    "scope": "矩形 Laplace 方程，精确、串行、两块。未使用已知真解作为主定理前提。",
+    "scope": "The main theorem constructs both the exact global solution and the sequential orbit for Laplace’s equation.",
     "group": "C2"
   },
   "DDM.Rectangle.end_to_end": {
     "source": "schwarz",
-    "locator": "印本 p.280，解的拼合与极限",
+    "locator": "Printed p. 280, identification of the limits",
     "relation": "rectangular_variant",
-    "scope": "矩形 Laplace 方程，精确、串行、两块。未使用已知真解作为主定理前提。",
+    "scope": "The main theorem constructs both the exact global solution and the sequential orbit for Laplace’s equation.",
     "group": "C2"
   },
   "DDM.Rectangle.harmonic_glue": {
     "source": "schwarz",
-    "locator": "印本 p.280，解的拼合与极限",
+    "locator": "Printed p. 280, identification of the limits",
     "relation": "rectangular_variant",
-    "scope": "矩形 Laplace 方程，精确、串行、两块。未使用已知真解作为主定理前提。",
+    "scope": "The main theorem constructs both the exact global solution and the sequential orbit for Laplace’s equation.",
     "group": "C2"
   },
   "DDM.Stopping.shift": {
     "source": "post",
-    "locator": "摘要，仅作停止判据背景",
+    "locator": "Abstract, background on stopping criteria",
     "relation": "independent_derivation",
-    "scope": "对比混合离散与 Robin 传值的后验估计。这里的结论从几何收缩独立推出。",
+    "scope": "This bound follows from geometric contraction. The cited work concerns a different mixed Robin formulation.",
     "group": "T1"
   },
   "DDM.Stopping.interface": {
     "source": "post",
-    "locator": "摘要，仅作停止判据背景",
+    "locator": "Abstract, background on stopping criteria",
     "relation": "independent_derivation",
-    "scope": "对比混合离散与 Robin 传值的后验估计。这里的结论从几何收缩独立推出。",
+    "scope": "This bound follows from geometric contraction. The cited work concerns a different mixed Robin formulation.",
     "group": "T1"
   },
   "DDM.Stopping.certificate": {
     "source": "post",
-    "locator": "摘要，仅作停止判据背景",
+    "locator": "Abstract, background on stopping criteria",
     "relation": "independent_derivation",
-    "scope": "对比混合离散与 Robin 传值的后验估计。这里的结论从几何收缩独立推出。",
+    "scope": "This bound follows from geometric contraction. The cited work concerns a different mixed Robin formulation.",
     "group": "T1"
   },
   "DDM.Stopping.accept": {
     "source": "post",
-    "locator": "摘要，仅作停止判据背景",
+    "locator": "Abstract, background on stopping criteria",
     "relation": "independent_derivation",
-    "scope": "对比混合离散与 Robin 传值的后验估计。这里的结论从几何收缩独立推出。",
+    "scope": "This bound follows from geometric contraction. The cited work concerns a different mixed Robin formulation.",
     "group": "T1"
   },
   "DDM.Thin.S": {
     "source": "sine",
-    "locator": "§4，连续情形的模态分析",
+    "locator": "§4, continuous modal analysis",
     "relation": "explicit_specialization",
-    "scope": "这里的 r 是半轮系数。每个整轮传值两次。",
+    "scope": "The coefficient r applies once per transfer, twice per sweep.",
     "group": "T2"
   },
   "DDM.Thin.ratio": {
     "source": "sine",
-    "locator": "§4，连续情形的模态分析",
+    "locator": "§4, continuous modal analysis",
     "relation": "explicit_specialization",
-    "scope": "这里的 r 是半轮系数。每个整轮传值两次。",
+    "scope": "The coefficient r applies once per transfer, twice per sweep.",
     "group": "T2"
   },
   "DDM.Thin.wave": {
     "source": "sine",
-    "locator": "§4，连续情形的模态分析",
+    "locator": "§4, continuous modal analysis",
     "relation": "explicit_specialization",
-    "scope": "这里的 r 是半轮系数。每个整轮传值两次。",
+    "scope": "The coefficient r applies once per transfer, twice per sweep.",
     "group": "T2"
   },
   "DDM.Thin.left": {
     "source": "sine",
-    "locator": "§4，连续情形的模态分析",
+    "locator": "§4, continuous modal analysis",
     "relation": "explicit_specialization",
-    "scope": "这里的 r 是半轮系数。每个整轮传值两次。",
+    "scope": "The coefficient r applies once per transfer, twice per sweep.",
     "group": "T2"
   },
   "DDM.Thin.right": {
     "source": "sine",
-    "locator": "§4，连续情形的模态分析",
+    "locator": "§4, continuous modal analysis",
     "relation": "explicit_specialization",
-    "scope": "这里的 r 是半轮系数。每个整轮传值两次。",
+    "scope": "The coefficient r applies once per transfer, twice per sweep.",
     "group": "T2"
   },
   "DDM.Thin.positive": {
     "source": "sine",
-    "locator": "§4，连续情形的模态分析",
+    "locator": "§4, continuous modal analysis",
     "relation": "explicit_specialization",
-    "scope": "这里的 r 是半轮系数。每个整轮传值两次。",
+    "scope": "The coefficient r applies once per transfer, twice per sweep.",
     "group": "T2"
   },
   "DDM.Thin.flip": {
     "source": "sine",
-    "locator": "§4，连续情形的模态分析",
+    "locator": "§4, continuous modal analysis",
     "relation": "explicit_specialization",
-    "scope": "这里的 r 是半轮系数。每个整轮传值两次。",
+    "scope": "The coefficient r applies once per transfer, twice per sweep.",
     "group": "T2"
   },
   "DDM.Thin.harmonic": {
     "source": "sine",
-    "locator": "§4，连续情形的模态分析",
+    "locator": "§4, continuous modal analysis",
     "relation": "explicit_specialization",
-    "scope": "这里的 r 是半轮系数。每个整轮传值两次。",
+    "scope": "The coefficient r applies once per transfer, twice per sweep.",
     "group": "T2"
   },
   "DDM.Thin.zero_solution": {
     "source": "sine",
-    "locator": "§4，连续情形的模态分析",
+    "locator": "§4, continuous modal analysis",
     "relation": "explicit_specialization",
-    "scope": "这里的 r 是半轮系数。每个整轮传值两次。",
+    "scope": "The coefficient r applies once per transfer, twice per sweep.",
     "group": "T2"
   },
   "DDM.Thin.trace_left": {
     "source": "sine",
-    "locator": "§4，连续情形的模态分析",
+    "locator": "§4, continuous modal analysis",
     "relation": "explicit_specialization",
-    "scope": "这里的 r 是半轮系数。每个整轮传值两次。",
+    "scope": "The coefficient r applies once per transfer, twice per sweep.",
     "group": "T2"
   },
   "DDM.Thin.orbit": {
     "source": "sine",
-    "locator": "§4，连续情形的模态分析",
+    "locator": "§4, continuous modal analysis",
     "relation": "explicit_specialization",
-    "scope": "这里的 r 是半轮系数。每个整轮传值两次。",
+    "scope": "The coefficient r applies once per transfer, twice per sweep.",
     "group": "T2"
   },
   "DDM.Thin.converges": {
     "source": "sine",
-    "locator": "§4 的分离变量思路，停机反例为另推",
+    "locator": "§4, separation of variables. The stopping example is derived separately.",
     "relation": "independent_derivation",
-    "scope": "同一正重叠下长期收敛，与改变几何时的停机误判并存。",
+    "scope": "Convergence on a fixed geometry coexists with arbitrarily misleading updates as the geometry changes.",
     "group": "T3"
   },
   "DDM.Thin.fixed_round": {
     "source": "sine",
-    "locator": "§4 的分离变量思路，停机反例为另推",
+    "locator": "§4, separation of variables. The stopping example is derived separately.",
     "relation": "independent_derivation",
-    "scope": "同一正重叠下长期收敛，与改变几何时的停机误判并存。",
+    "scope": "Convergence on a fixed geometry coexists with arbitrarily misleading updates as the geometry changes.",
     "group": "T3"
   },
   "DDM.Thin.false_stop": {
     "source": "sine",
-    "locator": "§4 的分离变量思路，停机反例为另推",
+    "locator": "§4, separation of variables. The stopping example is derived separately.",
     "relation": "independent_derivation",
-    "scope": "同一正重叠下长期收敛，与改变几何时的停机误判并存。",
+    "scope": "Convergence on a fixed geometry coexists with arbitrarily misleading updates as the geometry changes.",
     "group": "T3"
   },
   "DDM.Budget.Accurate": {
     "source": "sine",
-    "locator": "§4 仅供核对分离变量背景，全数据等价命题为本库推导",
+    "locator": "§4 for modal background. The equivalence is derived here.",
     "relation": "independent_derivation",
-    "scope": "对全体相容数据统一要求。无最优常数或首创性主张。",
+    "scope": "Uniformity ranges over all admissible data. No optimal constant or priority claim is made.",
     "group": "T4"
   },
   "DDM.Budget.upper": {
     "source": "sine",
-    "locator": "§4 仅供核对分离变量背景，全数据等价命题为本库推导",
+    "locator": "§4 for modal background. The equivalence is derived here.",
     "relation": "independent_derivation",
-    "scope": "对全体相容数据统一要求。无最优常数或首创性主张。",
+    "scope": "Uniformity ranges over all admissible data. No optimal constant or priority claim is made.",
     "group": "T4"
   },
   "DDM.Budget.sufficient": {
     "source": "sine",
-    "locator": "§4 仅供核对分离变量背景，全数据等价命题为本库推导",
+    "locator": "§4 for modal background. The equivalence is derived here.",
     "relation": "independent_derivation",
-    "scope": "对全体相容数据统一要求。无最优常数或首创性主张。",
+    "scope": "Uniformity ranges over all admissible data. No optimal constant or priority claim is made.",
     "group": "T4"
   },
   "DDM.Budget.necessary": {
     "source": "sine",
-    "locator": "§4 仅供核对分离变量背景，全数据等价命题为本库推导",
+    "locator": "§4 for modal background. The equivalence is derived here.",
     "relation": "independent_derivation",
-    "scope": "对全体相容数据统一要求。无最优常数或首创性主张。",
+    "scope": "Uniformity ranges over all admissible data. No optimal constant or priority claim is made.",
     "group": "T4"
   },
   "DDM.Budget.log_control": {
     "source": "sine",
-    "locator": "§4 仅供核对分离变量背景，全数据等价命题为本库推导",
+    "locator": "§4 for modal background. The equivalence is derived here.",
     "relation": "independent_derivation",
-    "scope": "对全体相容数据统一要求。无最优常数或首创性主张。",
+    "scope": "Uniformity ranges over all admissible data. No optimal constant or priority claim is made.",
     "group": "T4"
   },
   "DDM.Budget.uniform_iff": {
     "source": "sine",
-    "locator": "§4 仅供核对分离变量背景，全数据等价命题为本库推导",
+    "locator": "§4 for modal background. The equivalence is derived here.",
     "relation": "independent_derivation",
-    "scope": "对全体相容数据统一要求。无最优常数或首创性主张。",
+    "scope": "Uniformity ranges over all admissible data. No optimal constant or priority claim is made.",
     "group": "T4"
   },
   "DDM.Layers.Pair": {
     "source": "g7",
-    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "locator": "§2.2, pp. 12–13, (7) and discussion. We allow unequal coefficients.",
     "relation": "independent_derivation",
-    "scope": "直接求解两个常系数子问题，先证明固定点给出满足相容与守恒条件的唯一解对。",
+    "scope": "The unique fixed trace gives a pair satisfying continuity and flux balance.",
     "group": "L1"
   },
   "DDM.Layers.left": {
     "source": "g7",
-    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "locator": "§2.2, pp. 12–13, (7) and discussion. We allow unequal coefficients.",
     "relation": "independent_derivation",
-    "scope": "直接求解两个常系数子问题，先证明固定点给出满足相容与守恒条件的唯一解对。",
+    "scope": "The unique fixed trace gives a pair satisfying continuity and flux balance.",
     "group": "L1"
   },
   "DDM.Layers.right": {
     "source": "g7",
-    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "locator": "§2.2, pp. 12–13, (7) and discussion. We allow unequal coefficients.",
     "relation": "independent_derivation",
-    "scope": "直接求解两个常系数子问题，先证明固定点给出满足相容与守恒条件的唯一解对。",
+    "scope": "The unique fixed trace gives a pair satisfying continuity and flux balance.",
     "group": "L1"
   },
   "DDM.Layers.ratio": {
     "source": "g7",
-    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "locator": "§2.2, pp. 12–13, (7) and discussion. We allow unequal coefficients.",
     "relation": "independent_derivation",
-    "scope": "直接求解两个常系数子问题，先证明固定点给出满足相容与守恒条件的唯一解对。",
+    "scope": "The unique fixed trace gives a pair satisfying continuity and flux balance.",
     "group": "L1"
   },
   "DDM.Layers.positive": {
     "source": "g7",
-    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "locator": "§2.2, pp. 12–13, (7) and discussion. We allow unequal coefficients.",
     "relation": "independent_derivation",
-    "scope": "直接求解两个常系数子问题，先证明固定点给出满足相容与守恒条件的唯一解对。",
+    "scope": "The unique fixed trace gives a pair satisfying continuity and flux balance.",
     "group": "L1"
   },
   "DDM.Layers.fields": {
     "source": "g7",
-    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "locator": "§2.2, pp. 12–13, (7) and discussion. We allow unequal coefficients.",
     "relation": "independent_derivation",
-    "scope": "直接求解两个常系数子问题，先证明固定点给出满足相容与守恒条件的唯一解对。",
+    "scope": "The unique fixed trace gives a pair satisfying continuity and flux balance.",
     "group": "L1"
   },
   "DDM.Layers.trace_gap": {
     "source": "g7",
-    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "locator": "§2.2, pp. 12–13, (7) and discussion. We allow unequal coefficients.",
     "relation": "independent_derivation",
-    "scope": "直接求解两个常系数子问题，先证明固定点给出满足相容与守恒条件的唯一解对。",
+    "scope": "The unique fixed trace gives a pair satisfying continuity and flux balance.",
     "group": "L1"
   },
   "DDM.Layers.exact": {
     "source": "g7",
-    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "locator": "§2.2, pp. 12–13, (7) and discussion. We allow unequal coefficients.",
     "relation": "independent_derivation",
-    "scope": "直接求解两个常系数子问题，先证明固定点给出满足相容与守恒条件的唯一解对。",
+    "scope": "The unique fixed trace gives a pair satisfying continuity and flux balance.",
     "group": "L1"
   },
   "DDM.Layers.fixed_iff": {
     "source": "g7",
-    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "locator": "§2.2, pp. 12–13, (7) and discussion. We allow unequal coefficients.",
     "relation": "independent_derivation",
-    "scope": "直接求解两个常系数子问题，先证明固定点给出满足相容与守恒条件的唯一解对。",
+    "scope": "The unique fixed trace gives a pair satisfying continuity and flux balance.",
     "group": "L1"
   },
   "DDM.Layers.solution": {
     "source": "g7",
-    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "locator": "§2.2, pp. 12–13, (7) and discussion. We allow unequal coefficients.",
     "relation": "independent_derivation",
-    "scope": "直接求解两个常系数子问题，先证明固定点给出满足相容与守恒条件的唯一解对。",
+    "scope": "The unique fixed trace gives a pair satisfying continuity and flux balance.",
     "group": "L1"
   },
   "DDM.Layers.step": {
     "source": "g7",
-    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "locator": "§2.2, pp. 12–13, (7) and discussion. We allow unequal coefficients.",
     "relation": "independent_derivation",
-    "scope": "新值权重为 ω。界面更新一次与回代求两段场分别计算。",
+    "scope": "Weight the new value by ω. Recovering the trace and reconstructing the fields are distinct operations.",
     "group": "L2"
   },
   "DDM.Layers.one_round": {
     "source": "g7",
-    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "locator": "§2.2, pp. 12–13, (7) and discussion. We allow unequal coefficients.",
     "relation": "independent_derivation",
-    "scope": "新值权重为 ω。界面更新一次与回代求两段场分别计算。",
+    "scope": "Weight the new value by ω. Recovering the trace and reconstructing the fields are distinct operations.",
     "group": "L2"
   },
   "DDM.Layers.optimal": {
     "source": "g7",
-    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "locator": "§2.2, pp. 12–13, (7) and discussion. We allow unequal coefficients.",
     "relation": "independent_derivation",
-    "scope": "新值权重为 ω。界面更新一次与回代求两段场分别计算。",
+    "scope": "Weight the new value by ω. Recovering the trace and reconstructing the fields are distinct operations.",
     "group": "L2"
   },
   "DDM.Layers.trace_iff": {
     "source": "g7",
-    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "locator": "§2.2, pp. 12–13, (7) and discussion. We allow unequal coefficients.",
     "relation": "independent_derivation",
-    "scope": "新值权重为 ω。界面更新一次与回代求两段场分别计算。",
+    "scope": "Weight the new value by ω. Recovering the trace and reconstructing the fields are distinct operations.",
     "group": "L2"
   },
   "DDM.Layers.uniform_iff": {
     "source": "g7",
-    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "locator": "§2.2, pp. 12–13, (7) and discussion. We allow unequal coefficients.",
     "relation": "independent_derivation",
-    "scope": "新值权重为 ω。界面更新一次与回代求两段场分别计算。",
+    "scope": "Weight the new value by ω. Recovering the trace and reconstructing the fields are distinct operations.",
     "group": "L2"
   },
   "DDM.Layers.half_fails": {
     "source": "g7",
-    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "locator": "§2.2, pp. 12–13, (7) and discussion. We allow unequal coefficients.",
     "relation": "independent_derivation",
-    "scope": "新值权重为 ω。界面更新一次与回代求两段场分别计算。",
+    "scope": "Weight the new value by ω. Recovering the trace and reconstructing the fields are distinct operations.",
     "group": "L2"
   }
 }

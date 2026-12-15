@@ -27,22 +27,22 @@ function detail(id){
  const rn=arr=>join(arr.map(a=>related(a)));
  const rel=(label,arr,open=false)=>'<details '+(open?'open':'')+'><summary>'+label+' · '+arr.length+'</summary>'+rn(arr)+'</details>';
  const up=edges.filter(e=>e[1]===id).map(e=>e[0]),down=edges.filter(e=>e[0]===id).map(e=>e[1]);
- const code= n.code?'<details><summary>Lean 源码 · L'+n.line+'</summary><pre>'+esc(n.code)+'</pre>'+
-   link(home+'DDM/'+n.module+'.lean#L'+n.line,'打开固定版本')+'</details>':'';
- panel.innerHTML='<div class="row"><span class="pill">✓ 内核检查通过</span><span class="tag">'+
-  esc(n.generated?'辅助声明':n.kind==='theorem'?'定理':'定义')+' · '+n.module+'</span></div>'+
+ const code= n.code?'<details><summary>Lean source · L'+n.line+'</summary><pre>'+esc(n.code)+'</pre>'+
+   link(home+'DDM/'+n.module+'.lean#L'+n.line,'Open pinned revision')+'</details>':'';
+ panel.innerHTML='<div class="row"><span class="pill">✓ Kernel checked</span><span class="tag">'+
+  esc(n.generated?'Auxiliary declaration':n.kind==='theorem'?'Theorem':'Definition')+' · '+n.module+'</span></div>'+
   '<h2>'+esc(n.title)+'</h2><div class="ident">'+esc(id)+'</div>'+
-  (n.generated?'<p>辅助声明没有单独定位的用户源码，保留内核类型和直接依赖。</p>':
-   (d?'':'<h3>本模块的主题公式</h3>')+'<div class="formula">'+esc(d?.formula??m.formula)+'</div>'+
-   (d?'<h3>适用条件</h3><p>'+esc(d.assumptions)+'</p><h3>证明思路</h3>':'<h3>模块说明</h3>')+'<p>'+esc(d?.argument??m.desc)+'</p>')+
-  '<details><summary>完整 Lean 类型与假设</summary><pre>'+esc(n.type)+'</pre></details>'+code+
-  (n.crosswalk?'<details><summary>逐条来源对照 '+esc(n.crosswalk.group??'')+'</summary>'+sourceCard(refs[n.crosswalk.source])+
+  (n.generated?'<p>Generated helper. Its kernel type and direct dependencies are available below.</p>':
+   (d?'':'<h3>Module formula</h3>')+'<div class="formula">'+esc(d?.formula??m.formula)+'</div>'+
+   (d?'<h3>Assumptions</h3><p>'+esc(d.assumptions)+'</p><h3>Proof idea</h3>':'<h3>Module overview</h3>')+'<p>'+esc(d?.argument??m.desc)+'</p>')+
+  '<details><summary>Full Lean type and assumptions</summary><pre>'+esc(n.type)+'</pre></details>'+code+
+  (n.crosswalk?'<details><summary>Source correspondence '+esc(n.crosswalk.group??'')+'</summary>'+sourceCard(refs[n.crosswalk.source])+
     '<h3>'+esc(n.crosswalk.locator)+'</h3><p>'+esc(n.crosswalk.scope)+'</p></details>':'')+
-  rel('直接前提',up,true)+rel('直接使用它的声明',down)+
-  '<details><summary>公理与外部常量</summary><p class="muted">公理 · '+esc(n.axioms.join('、')||'无')+'</p><pre>'+esc(n.external.join('\n')||'无外部引用')+'</pre></details>'+
-  '<details><summary>模块背景文献 · '+m.refs.length+'</summary><small>以下是模块级背景。原文与本声明的差异另见已录入的逐条来源对照。</small>'+join(m.refs.map(key=>sourceCard(refs[key])))+'</details>'+
-  '<details><summary>本模块全部具名条目</summary>'+rn(ofModule(n.module).map(v=>v.id))+'</details>'+
-  '<hr><div class="muted">Lean 4.36.0 · '+esc(commit.slice(0,7))+' · '+link(home+'Scripts/Audit.lean','审计脚本')+'</div>';
+  rel('Direct prerequisites',up,true)+rel('Used directly by',down)+
+  '<details><summary>Axioms and external constants</summary><p class="muted">Axioms · '+esc(n.axioms.join(', ')||'None')+'</p><pre>'+esc(n.external.join('\n')||'No external references')+'</pre></details>'+
+  '<details><summary>Module references · '+m.refs.length+'</summary><small>These sources cover the module. See the correspondence above for statement-specific qualifications.</small>'+join(m.refs.map(key=>sourceCard(refs[key])))+'</details>'+
+  '<details><summary>Named declarations in this module</summary>'+rn(ofModule(n.module).map(v=>v.id))+'</details>'+
+  '<hr><div class="muted">Lean 4.36.0 · '+esc(commit.slice(0,7))+' · '+link(home+'Scripts/Audit.lean','Audit script')+'</div>';
  panel.scrollTop=0;
 }
 function related(id){
@@ -51,7 +51,7 @@ function related(id){
   '<small>'+esc(id)+'</small></button>';
 }
 function sourceCard(r){
- return '<div class="related">'+link(r.url,r.title)+'<small>'+esc([r.year,r.level,r.location].filter(Boolean).join(' · '))+'</small>'+(r.sha256?'<details><summary>原件指纹 · PDF '+esc(r.pages)+' 页</summary><pre>SHA-256 '+esc(r.sha256)+'</pre></details>':'')+'</div>';
+ return '<div class="related">'+link(r.url,r.title)+'<small>'+esc([r.year,r.level,r.location].filter(Boolean).join(' · '))+'</small>'+(r.sha256?'<details><summary>Source fingerprint · PDF '+esc(r.pages)+' pages</summary><pre>SHA-256 '+esc(r.sha256)+'</pre></details>':'')+'</div>';
 }
 function select(id,goto=false){
  if(goto&&mode!=='proof'){kind='all';scope='all';branch='';}
@@ -88,9 +88,9 @@ function scaleBy(k,x,y){
 }
 function diagram(contents,w,h,legend){
  canvas.className='diagram';
- canvas.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" role="group" aria-label="可缩放关系图" viewBox="0 0 '+w+' '+h+'"><g id="world">'+contents+'</g></svg>';
+ canvas.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Zoomable graph" viewBox="0 0 '+w+' '+h+'"><g id="world">'+contents+'</g></svg>';
  const svg=canvas.firstChild;
- caption.innerHTML='<div class="terms">'+legend+'</div><div class="actions">'+btn('−','minus')+btn('+','plus')+btn('复位','reset')+btn('导出 SVG','export')+'</div>';
+ caption.innerHTML='<div class="terms">'+legend+'</div><div class="actions">'+btn('−','minus')+btn('+','plus')+btn('Reset','reset')+btn('Export SVG','export')+'</div>';
  $('minus').onclick=()=>scaleBy(.8);$('plus').onclick=()=>scaleBy(1.25);$('reset').onclick=reset;
  $('export').onclick=()=>save(new XMLSerializer().serializeToString(svg),'image/svg+xml','Lean-DDM-'+mode+'.svg');
  const point=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
@@ -114,8 +114,8 @@ const coord={Layers:[1100,590],Interior:[1330,98],Edge:[1530,195],Boundary:[1320
 const palette={Layers:'#984224',Interior:'#694b8a',Edge:'#694b8a',Boundary:'#694b8a',Dirichlet:'#694b8a',Rectangle:'#0a6d61',Stopping:'#0a6d61',Thin:'#b54520',Budget:'#0a6d61',VonNeumann:'#6c448c',Poisson:'#24588a',Schwarz:'#126d60',Parallel:'#126d60',Transmission:'#984224',Dual:'#984224',Robin:'#99601d',Maximum:'#6859a1',Strips:'#6859a1',Alternating:'#6859a1',Conventions:'#984224',Refresh:'#2e6ba0',Sensitivity:'#117c72',MatrixEnergy:'#2e6ba0',Assembly:'#2e6ba0',Many:'#804b92',Schur:'#2e6ba0',Interface:'#2e6ba0',Guard:'#c54e32',Pair:'#c54e32',
  Projection:'#804b92',Stable:'#804b92',Bar:'#117c72',Coupling:'#117c72',Multisecant:'#ac671b',
  Acceleration:'#ac671b',Modes:'#5147a2',Error:'#5147a2',Robust:'#5147a2',Vector:'#5147a2'};
-const names={Layers:'两种材料',Interior:'调和极限',Edge:'单边延拓',Boundary:'四边合成',Dirichlet:'边值适定性',Rectangle:'二维交替法',Stopping:'停机判据',Thin:'误判反例',Budget:'轮数充要条件',VonNeumann:'交替投影极限',Poisson:'泊松方程',Schwarz:'交替 Schwarz',Parallel:'并行 Schwarz',Transmission:'无重叠 D–N / N–N',Dual:'对偶迭代',Robin:'Robin 传递',Maximum:'最大值原理',Strips:'二维条带',Alternating:'极限拼合',Conventions:'权重换算',Refresh:'缓存增量',Sensitivity:'导数敏感性',MatrixEnergy:'矩阵验收',Assembly:'多域装配',Many:'有限多空间',Schur:'静态凝聚',Interface:'反力平衡',Guard:'残差验收',Pair:'两自由度',
- Projection:'正交投影',Stable:'稳定分解',Bar:'一维 Schwarz',Coupling:'FEM–NO',Multisecant:'多列 IQN',Acceleration:'Aitken',Modes:'谱与 Robin',Error:'误差递推',Robust:'斜率扰动',Vector:'向量扰动'};
+const names={Layers:'Two materials',Interior:'Harmonic limits',Edge:'Edge lifts',Boundary:'Four sides',Dirichlet:'Dirichlet data',Rectangle:'Rectangles',Stopping:'Stopping',Thin:'False stop',Budget:'Work criterion',VonNeumann:'Two projections',Poisson:'Poisson',Schwarz:'Alternating',Parallel:'Parallel',Transmission:'D–N / N–N',Dual:'Dual flux',Robin:'Robin traces',Maximum:'Max principle',Strips:'Strips',Alternating:'Gluing',Conventions:'Weights',Refresh:'Cache',Sensitivity:'Sensitivity',MatrixEnergy:'Energy test',Assembly:'Assembly',Many:'Subspaces',Schur:'Condensation',Interface:'Reactions',Guard:'Residual test',Pair:'Two unknowns',
+ Projection:'Projection',Stable:'Stable splitting',Bar:'Scalar Schwarz',Coupling:'FEM–NO',Multisecant:'IQN–ILS',Acceleration:'Aitken',Modes:'Robin modes',Error:'Recurrences',Robust:'Slopes',Vector:'Vectors'};
 function trace(edges,id,j){
  const adj={};for(const e of edges)(adj[e[j]]??=[]).push(e[1-j]);
  const todo=[id],seen=new Set();
@@ -161,7 +161,7 @@ function paint(){
  for(let [m,x,y] of labels){
     content+='<text class="heading" data-m="'+m+'" text-anchor="middle" x="'+x+'" y="'+y+'" font-size="17" font-weight="600" stroke="white" stroke-width="5" paint-order="stroke" fill="'+palette[m]+'">'+names[m]+'</text>';
  }
- diagram(content,branch?1020:1650,branch?770:1105,'<span style="color:#167869">● 上游</span><span style="color:#bd4f2b">● 下游</span> ○ 定义 · 虚线仅类型 · '+visible.length+' 节点 / '+shown.length+' 对');
+ diagram(content,branch?1020:1650,branch?770:1105,'<span style="color:#167869">● Upstream</span><span style="color:#bd4f2b">● Downstream</span> ○ Definition · Dashed for type only · '+visible.length+' nodes / '+shown.length+' pairs');
  canvas.querySelectorAll('[data-n]').forEach(el=>{
    const n=byId[el.dataset.n];tip(el,n.title,n.id);
    el.onclick=()=>{if(!moved){$('tip').hidden=true;select(n.id);}};

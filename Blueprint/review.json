@@ -1,1522 +1,1522 @@
 {
   "DDM.Schur.condensation": {
     "formula": "Ku = f   ⇔   uᵢ = A⁻¹(fᵢ−Bv),  Sv = fᵦ−BᵀA⁻¹fᵢ",
-    "assumptions": "有限实矩阵 K 正定，对称耦合块互为转置。",
-    "argument": "先对第一行左乘 A⁻¹，再代入第二行。反向把恢复出的内部向量代回两行。"
+    "assumptions": "Real SPD block matrix with transposed coupling blocks.",
+    "argument": "Solve the first row using A⁻¹ and substitute in the second. Substitute the recovered vector in both rows for the converse."
   },
   "DDM.Schur.minimum": {
     "formula": "minᵤ (u,v)ᵀK(u,v) = vᵀSv",
-    "assumptions": "固定界面 v，内部无载荷，K 正定。",
-    "argument": "分离出非负的内部偏离能量，取调和延拓令其为零。"
+    "assumptions": "SPD matrix, fixed interface v and zero internal load.",
+    "argument": "Complete the square. The harmonic extension makes the remaining nonnegative term vanish."
   },
   "DDM.Schur.positive": {
     "formula": "K ≻ 0  ⇒  S ≻ 0",
-    "assumptions": "任意有限实分块系统，整体正定。",
-    "argument": "先验证对称，再将非零界面向量调和延拓，利用整体二次型严格为正。"
+    "assumptions": "Finite real SPD block system.",
+    "argument": "Evaluate its energy on the harmonic lift of a nonzero trace."
   },
   "DDM.Interface.fixed_iff": {
     "formula": "x⁺ = x  ⇔  r₁(x)+r₂(x) = −δ",
-    "assumptions": "N 正定且松弛权 ω 非零。",
-    "argument": "消去非零松弛系数，利用 N⁻¹ 单射。偏差为零时才还原真实平衡。"
+    "assumptions": "N is positive definite and ω ≠ 0.",
+    "argument": "Cancel the relaxation and the invertible Neumann solve to recover balance with the defect."
   },
   "DDM.Interface.schur_fixed": {
     "formula": "x⁺ = x  ⇔  K(uᵢ,x) = (f,g−r₂(x))",
-    "assumptions": "K 正定，ω ≠ 0，第一侧由舒尔补恢复，第二侧按外向反力约定。",
-    "argument": "用舒尔补正定性验证松弛算子可逆部分，再以静态凝聚等价式恢复原系统。"
+    "assumptions": "SPD system, ω ≠ 0, recovered first reaction and an outward second reaction.",
+    "argument": "Combine fixed-point balance with the two recovered rows."
   },
   "FEMNO.convergence_iff": {
     "formula": "eₖ² → 0  ⇔  0 < ω < 2N/(D+N)",
-    "assumptions": "D,N 正，初始误差非零，真解满足平衡，标量有序域满足明示的阿基米德条件。",
-    "argument": "递推因子平方小于一时用 ε–N 估计。否则非零初始误差平方是所有步的下界。"
+    "assumptions": "D,N > 0, a nonzero initial error, a balanced solution and the stated Archimedean property.",
+    "argument": "Expand the error geometrically. Strict decay suffices and a factor of magnitude at least one prevents decay."
   },
   "FEMNO.overlap_decay": {
     "formula": "0 < b/a · (ℓ−a)/(ℓ−b) < 1",
-    "assumptions": "一维两个仿射延拓，0 < b < a < ℓ。",
-    "argument": "左右两个传递因子都在开区间 (0,1)，相乘即得一次完整顺序扫的因子。"
+    "assumptions": "Two affine interval extensions with 0 < b < a < ℓ.",
+    "argument": "Both transfer fractions lie strictly between zero and one."
   },
   "FEMNO.bias_example": {
-    "formula": "x⁺ = 1/5，  z = 1/4，  F(x⁺) = −1/5",
-    "assumptions": "D=3，N=1，f=1，ω=1/4，反力常偏差 1/5。",
-    "argument": "代入松弛更新，所有初值一步落到同一错误位置。"
+    "formula": "x⁺ = 1/5,   z = 1/4,   F(x⁺) = −1/5",
+    "assumptions": "D = 3, N = f = 1, ω = 1/4 and constant bias 1/5.",
+    "argument": "Evaluate the update and the true residual separately."
   },
   "FEMNO.slope_example": {
     "formula": "e⁺ = −2e",
-    "assumptions": "同一根杆，偏差为 8(x−1/4)。",
-    "argument": "真解处偏差为零，代入后一步误差反向且绝对值翻倍。"
+    "assumptions": "D = 3, N = f = 1, ω = 1/4 and bias 8(x−1/4).",
+    "argument": "Substitute the linear bias into the error identity."
   },
   "DDM.Projection.weak_solution": {
     "formula": "∃! u,  ∀v,  a(u,v) = ⟨f,v⟩",
-    "assumptions": "实 Hilbert 空间，连续强制双线性型，右端以向量表示。",
-    "argument": "复用 Mathlib 的 Lax–Milgram 等价，用逆映射构造解，再用单射性证唯一。"
+    "assumptions": "A real Hilbert space, continuous coercive bilinear form and a load represented by a vector.",
+    "argument": "Apply the inverse equivalence supplied by coercivity and use injectivity."
   },
   "DDM.Projection.cea": {
     "formula": "‖u−uₕ‖ ≤ (M/α)‖u−vₕ‖",
-    "assumptions": "给定连续解和子空间中的 Galerkin 解，α>0，连续性上界 M，任意 vₕ 属于试探空间。",
-    "argument": "正交性消去测试方向 vₕ−uₕ，再以强制性和有界性夹住误差，单列零误差情形。"
+    "assumptions": "Exact and Galerkin solutions, coercivity α > 0, continuity bound M and an arbitrary trial vector.",
+    "argument": "Subtract the variational equations and use orthogonality before estimating the error."
   },
   "DDM.Projection.lower_of_stable": {
     "formula": "‖Px‖² + ‖Qx‖² ≥ ‖x‖²/C",
-    "assumptions": "C>0，x 可稳定分解为两个子空间分量，存在正交投影。",
-    "argument": "将两个局部配方界相加，用稳定分解消去分量范数。"
+    "assumptions": "Stable two-space decomposition with C > 0 and orthogonal projections.",
+    "argument": "Pair the error with its components and apply Cauchy–Schwarz to the projected terms."
   },
   "DDM.Projection.additive_converge": {
     "formula": "‖[I−(P+Q)/2]ⁿ x‖² → 0",
-    "assumptions": "两子空间稳定分解，C ≥ 1，正交投影存在。",
-    "argument": "平行四边形公式给出因子 1−1/(2C)，再用几何级数夹逼。"
+    "assumptions": "Two projectable subspaces with a stable splitting and C ≥ 1.",
+    "argument": "Bound the energy of the averaged correction using the captured component and iterate."
   },
   "DDM.Projection.sweep_converge": {
     "formula": "‖[(I−Q)(I−P)]ⁿ x‖² → 0",
-    "assumptions": "两子空间稳定分解，C ≥ 1，正交投影存在。",
-    "argument": "合并投影下界和逐次校正能量恒等式，用充分因子 1−1/(3C) 夹逼。"
+    "assumptions": "Two projectable subspaces with a stable splitting and C ≥ 1.",
+    "argument": "Control the second projection before correction by the two energy drops and apply geometric decay."
   },
   "DDM.Error.tube": {
     "formula": "eₙ ≤ qⁿe₀ + ε(1−qⁿ)/(1−q)",
-    "assumptions": "0 ≤ q < 1，每步 eₖ₊₁ ≤ q eₖ + ε。",
-    "argument": "对步数归纳并合并几何和。若扰动随步数变化，这个界本身无法推出单一极限。"
+    "assumptions": "0 ≤ q < 1 and eₖ₊₁ ≤ q eₖ + ε at each step.",
+    "argument": "Induct on the step count and sum the geometric forcing terms."
   },
   "DDM.Robust.sharp": {
-    "formula": "最小统一因子 = |q| + |g|L",
-    "assumptions": "实标量，L ≥ 0，对所有满足 L 斜率界的误差函数同时要求。",
-    "argument": "三角不等式证明充分性。在 0 与 1 上代入两条相反斜率的直线证明必要性。"
+    "formula": "best uniform factor = |q| + |g|L",
+    "assumptions": "Real scalar perturbations with common slope bound L ≥ 0.",
+    "argument": "The triangle inequality gives an upper bound. Linear errors of opposite slopes attain the worst sign."
   },
   "DDM.Coupling.dn_worst": {
-    "formula": "L < D+N  且  ω(D+N+L) < 2N",
-    "assumptions": "N>0，ω>0，L≥0。要求某个 r<1 同时约束所有 Lipschitz 常数不超过 L 的反力误差。",
-    "argument": "写成 qx+c−gb(x)，其中 g=ω/N。解 |1−g(D+N)|+gL<1 得两个严格不等式。"
+    "formula": "L < D+N and ω(D+N+L) < 2N",
+    "assumptions": "N,ω > 0 and L ≥ 0. One contraction factor must work for all reaction errors of Lipschitz constant at most L.",
+    "argument": "Insert the D–N slope and gain into the sharp scalar test and solve both inequalities."
   },
   "DDM.Coupling.dn_limit": {
     "formula": "|xₙ − z| → 0",
-    "assumptions": "满足 D–N 统一收缩条件，z 满足真实平衡，误差函数 b(z)=0。",
-    "argument": "先证明 z 仍是不动点，再由几何衰减得极限。"
+    "assumptions": "The uniform D–N contraction conditions hold, z is balanced and b(z) = 0.",
+    "argument": "The perturbation preserves the true fixed point. Iterate the contraction there."
   },
   "DDM.Coupling.overlap_worst": {
     "formula": "L < 1/β − α",
-    "assumptions": "第一侧传递 αx+b(x)，第二侧精确传递 β，α ≥ 0，β > 0，L ≥ 0。",
-    "argument": "最坏因子 β(α+L) 必须严格小于一。这里扰动的对象是位移。"
+    "assumptions": "The first transfer is αx + b(x), the second has exact slope β, with α ≥ 0, β > 0 and L ≥ 0.",
+    "argument": "Multiply the first slope bound by β and test sharpness with a linear perturbation."
   },
   "DDM.Coupling.symmetric_threshold": {
     "formula": "L < 4δ/(1−δ²)",
-    "assumptions": "单位区间对称重叠宽度 0<δ<1，L≥0，仅第一次传值受扰动。",
-    "argument": "把 α=β=(1−δ)/(1+δ) 代入一般判据并整理。"
+    "assumptions": "Unit interval, symmetric overlap 0 < δ < 1 and only the first transfer perturbed, L ≥ 0.",
+    "argument": "Insert the symmetric lengths and simplify the threshold."
   },
   "FEMNO.Interface.guarded_error": {
     "formula": "α²‖xₙ−z‖² ≤ ρⁿ‖F(x₀)‖²",
-    "assumptions": "真实反力强单调，α>0，F(z)=0。候选或后备步须使真实残差平方按 ρ≥0 缩减。",
-    "argument": "逐步选择候选或后备，归纳得到残差界，再由配方转为误差。几何收敛另需 ρ<1。"
+    "assumptions": "Strong monotonicity α > 0, F(z) = 0 and a verified squared-residual factor ρ ≥ 0 on the selected step.",
+    "argument": "Iterate the merit bound and use monotonicity to turn the residual into a distance bound."
   },
   "FEMNO.Pair.certified": {
     "formula": "9‖xₙ−z‖² ≤ (1/16)ⁿ ‖F(x₀)‖²",
-    "assumptions": "指定双自由度有理矩阵与后备步，对任意候选序列，须执行验收规则。",
-    "argument": "矩阵强单调常数为 3。后备步令两分量残差互换并缩小至四分之一，套用一般界。"
+    "assumptions": "The specified two-coordinate system and fallback with the guard applied at every step.",
+    "argument": "Combine the exact coercivity bound with the fallback ratio for arbitrary proposals."
   },
   "DDM.Acceleration.aitken_eq_iqn": {
     "formula": "Aitken Δ²(x) = IQN(x,G(x))",
-    "assumptions": "标量，连续两个迭代点，残差差非零。",
-    "argument": "先把单列 IQN 化为残差割线，再化简分母和分子。"
+    "assumptions": "Two successive scalar iterates and a nonzero residual difference.",
+    "argument": "Expand the secant quotient of the two residuals and cancel the denominator."
   },
   "DDM.Acceleration.bias_survives": {
-    "formula": "r真(xᴵᑫᴺ) = −b",
-    "assumptions": "仿射斜率 a≠1，两个不同的历史点，输出有常偏差 b。",
-    "argument": "加速到有偏仿射函数的根，代回原残差。"
+    "formula": "r_true(xᴵᑫᴺ) = −b",
+    "assumptions": "Affine slope a ≠ 1, distinct history points and constant output bias b.",
+    "argument": "The secant solves the observed equation. Evaluating the true equation leaves the negative bias."
   },
   "DDM.Multisecant.balance_iff": {
     "formula": "r(y⁺) = 0  ⇔  δ + d = 0",
-    "assumptions": "真实残差仿射，最小二乘问题存在零剩余系数，所选系数全局最优。",
-    "argument": "由最优性推得剩余量为零，再用残差恒等式。只要求两个误差相抵。"
+    "assumptions": "Affine true residual, attainable zero least-squares remainder and an optimal coefficient vector.",
+    "argument": "Optimality forces a zero remainder. The residual identity leaves the sum of both defects."
   },
   "DDM.Multisecant.certificate": {
     "formula": "‖r(y⁺)‖ ≤ (1+M)‖ℓ‖ + ‖δ‖ + ‖d‖",
-    "assumptions": "真实残差为 Ay−b，‖Av‖≤M‖v‖，历史输出差为输入差与观测残差差之和。",
-    "argument": "对任意系数展开并合并线性项，再逐项用三角不等式。"
+    "assumptions": "Residual Ay−b with ‖Av‖ ≤ M‖v‖ and consistent observed difference columns.",
+    "argument": "Apply the triangle inequality and operator bound to the history identity."
   },
   "DDM.Modes.optimum": {
-    "formula": "g★ = 2/(a+b)， R★ = (b−a+2L)/(a+b)",
-    "assumptions": "0≤L<a≤b，输入为独立实模态区间。",
-    "argument": "两条单调相反的直线在最优参数处相等。左右各用一条直线给出下界。"
+    "formula": "g★ = 2/(a+b),  R★ = (b−a+2L)/(a+b)",
+    "assumptions": "Independent real modes with 0 ≤ L < a ≤ b.",
+    "argument": "Balance the endpoint factors and use each endpoint to prove optimality."
   },
   "DDM.Modes.robin_optimum": {
     "formula": "p★ = √(ab)",
-    "assumptions": "0<a≤b，p>0，比较单个反射系数的端点包络。",
-    "argument": "平方根处两端点正负平衡，两侧分别用参数单调性证最小。"
+    "assumptions": "0 < a ≤ b, p > 0 and the envelope of a single reflection.",
+    "argument": "Compare increasing and decreasing endpoint terms at their geometric mean."
   },
   "DDM.Vector.sharp": {
-    "formula": "∀v，‖Tv‖ + gL‖v‖ ≤ r‖v‖",
-    "assumptions": "实赋范空间，T 线性，L,g 非负。要求对所有 L-Lipschitz 向量误差映射一致成立。",
-    "argument": "上界用三角不等式。对每个 v 选沿 Tv 反向的径向误差达到上界，Tv=0 另取线性误差。"
+    "formula": "∀v, ‖Tv‖ + gL‖v‖ ≤ r‖v‖",
+    "assumptions": "Real normed space, linear T and nonnegative L,g with a common estimate for all L-Lipschitz errors.",
+    "argument": "The triangle inequality gives sufficiency. A radial perturbation aligned with the image gives necessity."
   },
   "DDM.Vector.anchored": {
     "formula": "‖(T−ge)ⁿx‖ → 0",
-    "assumptions": "向量统一界成立，0≤r<1，e(0)=0，L,g 非负。",
-    "argument": "零点保持不动，逐步应用 Lipschitz 界，夹逼到零。"
+    "assumptions": "Uniform vector bound with 0 ≤ r < 1, e(0) = 0 and nonnegative L,g.",
+    "argument": "Subtract the fixed point at zero and iterate the one-step estimate."
   },
   "DDM.MatrixEnergy.closed_loop": {
     "formula": "ωΛ < 2(1−η)  ⇒  Qₐ(xₙ−z) → 0",
-    "assumptions": "N 正定，D 半正定，A=N+D ≤ ΛN，Λ≥1，0≤η<1，ω>0。用 N 能量检验相对提议的误差，超限退回准确修正。",
-    "argument": "任意候选经筛选都满足验收式。展开能量得到统一因子 q<1，结合平衡唯一性和几何极限。"
+    "assumptions": "N positive definite, D semidefinite, N+D ≤ ΛN, Λ ≥ 1, 0 ≤ η < 1 and ω > 0. Reject inaccurate corrections in the N energy.",
+    "argument": "The accepted and exact fallback steps satisfy the same energy bound. Iterate it for the selected history."
   },
   "DDM.MatrixEnergy.obstruction": {
-    "formula": "ωΛ ≥ 2(1−η)  ⇒  存在不收敛的合格闭环",
-    "assumptions": "Λ≥1，η<1，任意 N 正定，初值非零，D=(Λ−1)N，零载荷。实际应用取 η≥0。",
-    "argument": "取 δ=ηΛNx/(1−η)。每步验收取等，更新因子 1−ωΛ/(1−η) 的绝对值不小于一。"
+    "formula": "ωΛ ≥ 2(1−η) ⇒ an accepted orbit can fail to converge",
+    "assumptions": "Λ ≥ 1, η < 1, positive definite N, D = (Λ−1)N, zero load and a nonzero initial state. Applications use η ≥ 0.",
+    "argument": "Choose a proportional trial correction at the edge of acceptance. Its multiplier has magnitude at least one."
   },
   "DDM.MatrixEnergy.rate_range": {
     "formula": "0 ≤ 1−ω[2(1−η)−ωΛ]/(1+η)² < 1",
-    "assumptions": "Λ≥1，η≥0，ω>0，ωΛ<2(1−η)。",
-    "argument": "正因子保证严格小于一，展开 (1−η−ω)²≥0 验证非负。"
+    "assumptions": "Λ ≥ 1, η ≥ 0, ω > 0 and ωΛ < 2(1−η).",
+    "argument": "Use the positive margin for the strict upper bound and a square for the lower bound."
   },
   "DDM.MatrixEnergy.rescaling": {
     "formula": "Q(t)≤η²Q(v) ⇔ Q(t−η²v)≤η²Q(v−t)",
-    "assumptions": "N 正定，0≤η<1，Q=Qₙ。",
-    "argument": "展开两组能量，右侧不等式的差是左侧差的 1−η² 倍。"
+    "assumptions": "N positive definite, 0 ≤ η < 1 and Q the N energy.",
+    "argument": "Expand both quadratic forms and cancel the common positive scale."
   },
   "DDM.MatrixEnergy.matched_step": {
     "formula": "ωΛ = 1−η²  ⇒  Qₐ(e⁺) ≤ (1−ω) Qₐ(e)",
-    "assumptions": "N 正定，D 半正定，A=N+D ≤ ΛN，N(v−t)=Ae，通过相对验收，ω>0。",
-    "argument": "展开能量，利用验收消去误差项，并用准确修正的能量控制原始误差。"
+    "assumptions": "N positive definite, D semidefinite, A = N+D ≤ ΛN, N(v−t) = Ae, relative acceptance and ω > 0.",
+    "argument": "Use the rescaled test at the matched weight to simplify the energy drop."
   },
   "DDM.Assembly.assembled_limit": {
-    "formula": "r₀(z) + ∑ᵢ rᵢ(z) = 0， Qₐ(xₙ−z) → 0",
-    "assumptions": "所有贡献已装配到同一坐标，N 正定，Dᵢ 半正定，A=N+∑Dᵢ ≤ ΛN。满足矩阵验收的步长条件。",
-    "argument": "反力求和与矩阵装配交换。半正定矩阵求和后仍半正定，适用双侧闭环定理。"
+    "formula": "r₀(z) + ∑ᵢ rᵢ(z) = 0,  Qₐ(xₙ−z) → 0",
+    "assumptions": "Common coordinates, positive definite N, semidefinite Dᵢ, N+∑Dᵢ ≤ ΛN and admissible matrix step parameters.",
+    "argument": "Sum the reaction contributions and apply the single-interface energy result."
   },
   "DDM.Many.parallel_limit": {
     "formula": "‖(I−∑Pᵢ/m)ⁿ x‖² → 0",
-    "assumptions": "m 个子空间，m>0，稳定分解常数 C≥1，正交投影存在。",
-    "argument": "总投影能量至少为 ‖x‖²/C。由平方和界给出充分因子 1−1/(Cm)。"
+    "assumptions": "m > 0 projectable subspaces with a stable splitting constant C ≥ 1.",
+    "argument": "Bound the squared sum by m times the sum of squared projection norms, then iterate."
   },
   "DDM.Many.sequential_limit": {
     "formula": "‖[(I−Pᵢₖ)⋯(I−Pᵢ₁)]ⁿ x‖² → 0",
-    "assumptions": "非空有限列表长度 k，包含 m 个不同子空间，正交投影存在，稳定分解常数 C≥1。",
-    "argument": "任一初始投影的平方不超过 k 倍整轮能量降幅。对 m 个指标求和，得到因子 1−1/(Cmk)。"
+    "assumptions": "A nonempty list of length k covering m subspaces, orthogonal projections and stable splitting C ≥ 1.",
+    "argument": "Charge each original projection to the cumulative energy loss of a sweep and iterate the resulting bound."
   },
   "DDM.Sensitivity.local_limit": {
     "formula": "‖(T−ge)ⁿx‖ → 0",
-    "assumptions": "初始误差位于半径 R 的闭球，偏差 e(0)=0，球内可微且导数范数 ≤ L，‖Tv‖+gL‖v‖ ≤ r‖v‖，g≥0，0≤r<1。",
-    "argument": "在凸球内用平均值不等式。归纳保持迭代在球内，同时得到几何界，最后夹逼。"
+    "assumptions": "Start in the closed ball of radius R. Assume e(0)=0, derivative norm at most L there, ‖Tv‖+gL‖v‖ ≤ r‖v‖, g ≥ 0 and 0 ≤ r < 1.",
+    "argument": "Derive a Lipschitz bound on the convex ball, prove invariance and iterate within it."
   },
   "DDM.Sensitivity.dn_limit_jac": {
-    "formula": "|b′| ≤ L  且  b(z)=0  ⇒  xₙ → z",
-    "assumptions": "N,ω>0，L≥0，L<D+N，ω(D+N+L)<2N。真解 z 平衡，标量偏差处处可微。",
-    "argument": "把全局导数界转成 Lipschitz 界，应用已有 D–N 收缩结论。"
+    "formula": "|b′| ≤ L and b(z)=0 ⇒ xₙ → z",
+    "assumptions": "N,ω > 0, 0 ≤ L < D+N, ω(D+N+L) < 2N, balanced z and everywhere differentiable scalar bias.",
+    "argument": "Use the derivative estimate for the bias, then the anchored D–N result."
   },
   "DDM.Sensitivity.slope": {
     "formula": "G′(¼) = −2",
-    "assumptions": "ε>0，bε(x)=ε sin(8(x−¼)/ε)，D=3，N=f=1，ω=¼。",
-    "argument": "化简 G(x)=¼−bε(x)/4，用链式法则计算 ¼ 点导数。"
+    "assumptions": "ε > 0, bε(x) = ε sin(8(x−¼)/ε), D = 3, N = f = 1 and ω = ¼.",
+    "argument": "Differentiate the scaled sine at the true trace and substitute in the relaxed update."
   },
   "DDM.Sensitivity.no_local_contraction": {
-    "formula": "|bε| ≤ ε，G(¼)=¼，G′(¼)=−2",
-    "assumptions": "任意 ε>0。对真解 ¼ 的任一邻域及任一 0≤r<1，考察给定正弦偏差的更新映射。",
-    "argument": "若邻域内满足 r-Lipschitz，则导数绝对值至多为 r，与 2 矛盾。幅值与固定点由 amplitude、fixed 分别核验。"
+    "formula": "|bε| ≤ ε, G(¼)=¼, G′(¼)=−2",
+    "assumptions": "Every ε > 0, any neighborhood of ¼ and any proposed 0 ≤ r < 1 for the sine example.",
+    "argument": "A local contraction would bound the derivative magnitude by r. Its actual magnitude is two."
   },
   "DDM.Refresh.dominates": {
     "formula": "Qₙ(N⁻¹δ) ≤ 2[Qₙ(s)+β²Qₙ(x−a)]",
-    "assumptions": "给定正定 N，P 对 D 的线性近似满足离线二次型界。s 是候选增量与 P(x−a) 的差经 N⁻¹ 作用后的结果。",
-    "argument": "将真实偏差拆成在线可测差值与线性近似误差。对两项使用平方和上界。"
+    "assumptions": "N positive definite. P approximates D with a certified quadratic bound. The discrepancy s is measured after the N solve.",
+    "argument": "Split the true defect into an observable discrepancy and an offline approximation error, then bound the square of their sum."
   },
   "DDM.Refresh.transition": {
-    "formula": "缓存有效  ⇒  下轮缓存有效且更新通过验收",
-    "assumptions": "准确缓存等于参考位移对应的真实反力，离线界成立，N 正定。",
-    "argument": "通过时复用缓存并证明真实偏差受控。拒绝时令实际偏差为零，保存准确反力。"
+    "formula": "valid cache ⇒ valid next cache and an admissible step",
+    "assumptions": "An exact cached reaction at its reference state, an offline bound and positive definite N.",
+    "argument": "On acceptance retain the valid cache. Otherwise refresh exactly and verify the fallback."
   },
   "DDM.Refresh.cached_limit": {
     "formula": "ωΛ < 2(1−η)  ⇒  Qₐ(xₙ−z) → 0",
-    "assumptions": "矩阵闭环条件和线性近似误差界同时成立，缓存从初始准确反力启动。候选可以依赖步数和状态。",
-    "argument": "归纳证明缓存一致性，用实际偏差构造每步均符合相对验收的迭代。复用矩阵收敛定理。"
+    "assumptions": "Matrix acceptance hypotheses, a certified linear approximation and an exact initial cache. Proposals may depend on the state and step.",
+    "argument": "Induct on cache validity and apply the common decay estimate along the resulting history."
   },
   "DDM.Refresh.block_certified": {
-    "formula": "[ N , E ｜ Eᵀ , β²N ] ⪰ 0  ⇒  离线误差界成立",
-    "assumptions": "N 正定，E=P−D，分块矩阵半正定，P 无须对称。",
-    "argument": "对任意 y，将 (−N⁻¹Ey,y) 代入分块二次型，化简即可。"
+    "formula": "[ N , E | Eᵀ , β²N ] ⪰ 0 ⇒ certified offline bound",
+    "assumptions": "N positive definite, E = P−D and a semidefinite block matrix. P can be nonsymmetric.",
+    "argument": "Test the block quadratic form at (−N⁻¹Ey,y) to obtain the offline bound."
   },
   "DDM.Refresh.gram_certified": {
-    "formula": "M = GᵀG  ⇒  M ⪰ 0  ⇒  线性误差界",
-    "assumptions": "N 正定，M 是由 N、P−D 和 β²N 组成的对称分块矩阵，具有给定的精确 Gram 分解。",
-    "argument": "Gram 矩阵必半正定，再由分块证书得到离线条件。"
+    "formula": "M = GᵀG ⇒ M ⪰ 0 ⇒ certified linear approximation",
+    "assumptions": "N positive definite and an exact Gram factorization of the specified block matrix.",
+    "argument": "A Gram matrix is positive semidefinite. Apply the block certificate."
   },
   "DDM.Poisson.Solves": {
     "formula": "u″=f",
-    "assumptions": "f 在实直线上连续，l<r。端点取普通导数。",
-    "argument": "要求每点一阶可微，且一阶导有指定导数。"
+    "assumptions": "Continuous source on ℝ and l < r. Derivatives at the endpoints use ordinary extensions.",
+    "argument": "Specify differentiability and the prescribed second derivative at each point."
   },
   "DDM.Poisson.integral": {
     "formula": "I f(x)=∫₀ˣ f(t)dt",
-    "assumptions": "f 在实直线上连续，l<r。端点取普通导数。",
-    "argument": "对负上限同样使用有向区间积分。"
+    "assumptions": "Continuous source on ℝ and l < r. Derivatives at the endpoints use ordinary extensions.",
+    "argument": "Integrate the source from zero to x."
   },
   "DDM.Poisson.base": {
     "formula": "p=I(I f)",
-    "assumptions": "f 在实直线上连续，l<r。端点取普通导数。",
-    "argument": "两次积分后再添加仿射函数。"
+    "assumptions": "Continuous source on ℝ and l < r. Derivatives at the endpoints use ordinary extensions.",
+    "argument": "Integrate the first primitive once more."
   },
   "DDM.Poisson.slopeD": {
     "formula": "m=[z−p(r)−y+p(l)]/(r−l)",
-    "assumptions": "f 在实直线上连续，l<r。端点取普通导数。",
-    "argument": "由端点差求斜率。"
+    "assumptions": "Continuous source on ℝ and l < r. Derivatives at the endpoints use ordinary extensions.",
+    "argument": "Divide the missing endpoint difference by the interval length."
   },
   "DDM.Poisson.solve": {
     "formula": "u=p+y−p(l)+(x−l)m",
-    "assumptions": "f 在实直线上连续，l<r。端点取普通导数。",
-    "argument": "常数项匹配左端，斜率匹配右端。"
+    "assumptions": "Continuous source on ℝ and l < r. Derivatives at the endpoints use ordinary extensions.",
+    "argument": "Add the affine correction to the particular solution."
   },
   "DDM.Poisson.primitive": {
     "formula": "D(I f)=f",
-    "assumptions": "f 连续，仿射修正的斜率和截距任意。",
-    "argument": "连续性给出区间可积、局部可测及端点连续。"
+    "assumptions": "The source is continuous. The affine correction is arbitrary.",
+    "argument": "Use the fundamental theorem of calculus at the upper endpoint."
   },
   "DDM.Poisson.base_deriv": {
     "formula": "p′=I f",
-    "assumptions": "f 连续，仿射修正的斜率和截距任意。",
-    "argument": "第一层原函数可微故连续，再用一次基本定理。"
+    "assumptions": "The source is continuous. The affine correction is arbitrary.",
+    "argument": "Apply the same result to the continuous primitive."
   },
   "DDM.Poisson.shifted_deriv": {
     "formula": "D[p+c+(x−s)m]=I f+m",
-    "assumptions": "f 连续，仿射修正的斜率和截距任意。",
-    "argument": "把仿射项的常斜率和原函数相加。"
+    "assumptions": "The source is continuous. The affine correction is arbitrary.",
+    "argument": "Add the slope of the affine part."
   },
   "DDM.Poisson.shifted": {
     "formula": "D²[p+c+(x−s)m]=f",
-    "assumptions": "f 连续，仿射修正的斜率和截距任意。",
-    "argument": "再求导时常斜率消失。"
+    "assumptions": "The source is continuous. The affine correction is arbitrary.",
+    "argument": "Differentiate again to remove the correction."
   },
   "DDM.Poisson.equation": {
     "formula": "D²U=f",
-    "assumptions": "f 连续，仿射修正的斜率和截距任意。",
-    "argument": "对修正公式取由两端数据决定的常数。"
+    "assumptions": "The source is continuous. The affine correction is arbitrary.",
+    "argument": "Specialize the shift lemma to the prescribed endpoint values."
   },
   "DDM.Poisson.at_left": {
     "formula": "U(l)=y",
-    "assumptions": "端值任意。右端恢复要求 l<r，限制要求子区间被包含。",
-    "argument": "在左端仿射项为零。"
+    "assumptions": "Arbitrary endpoint values. The right identity needs l < r. The smaller interval lies inside the original one.",
+    "argument": "Evaluate at the origin of the affine correction."
   },
   "DDM.Poisson.at_right": {
     "formula": "U(r)=z",
-    "assumptions": "端值任意。右端恢复要求 l<r，限制要求子区间被包含。",
-    "argument": "由正区间长度消去斜率分母。"
+    "assumptions": "Arbitrary endpoint values. The right identity needs l < r. The smaller interval lies inside the original one.",
+    "argument": "Cancel the nonzero length in the slope formula."
   },
   "DDM.Poisson.restrict": {
-    "formula": "[a,b]⊆[l,r] ⇒ 方程在子区间成立",
-    "assumptions": "端值任意。右端恢复要求 l<r，限制要求子区间被包含。",
-    "argument": "逐点使用区间包含。"
+    "formula": "[a,b] ⊆ [l,r] ⇒ equation holds on [a,b]",
+    "assumptions": "Arbitrary endpoint values. The right identity needs l < r. The smaller interval lies inside the original one.",
+    "argument": "Use the inclusion of closed intervals pointwise."
   },
   "DDM.Poisson.constant_slope": {
     "formula": "u(r)−u(l)=(r−l)m",
-    "assumptions": "两个经典解的源项相同，x 在闭区间。涉及除法时 l<r。",
-    "argument": "各点导数均为 m。分开处理退化区间和正长度区间。"
+    "assumptions": "Both classical solutions have the same source. The evaluation point is in the closed interval. For quotients assume l < r.",
+    "argument": "Apply the mean value theorem, treating coincident endpoints separately."
   },
   "DDM.Poisson.gradient_gap": {
     "formula": "(u′−v′)(x)=(u′−v′)(l)",
-    "assumptions": "两个经典解的源项相同，x 在闭区间。涉及除法时 l<r。",
-    "argument": "对一阶导之差使用零斜率结论。"
+    "assumptions": "Both classical solutions have the same source. The evaluation point is in the closed interval. For quotients assume l < r.",
+    "argument": "Subtract the equations to get a derivative difference of zero slope."
   },
   "DDM.Poisson.affine_gap": {
     "formula": "e(x)−e(l)=(x−l)e′(l)",
-    "assumptions": "两个经典解的源项相同，x 在闭区间。涉及除法时 l<r。",
-    "argument": "对 e=u−v 再用一次常斜率公式。"
+    "assumptions": "Both classical solutions have the same source. The evaluation point is in the closed interval. For quotients assume l < r.",
+    "argument": "Integrate the constant difference of first derivatives."
   },
   "DDM.Poisson.slope_gap": {
     "formula": "e′(x)=[e(r)−e(l)]/(r−l)",
-    "assumptions": "两个经典解的源项相同，x 在闭区间。涉及除法时 l<r。",
-    "argument": "把仿射表达在右端取值并除以区间长度。"
+    "assumptions": "Both classical solutions have the same source. The evaluation point is in the closed interval. For quotients assume l < r.",
+    "argument": "Evaluate the affine identity at the right endpoint and divide by the length."
   },
   "DDM.Poisson.interpolation": {
     "formula": "e(x)=[(r−x)e(l)+(x−l)e(r)]/(r−l)",
-    "assumptions": "两个经典解的源项相同，x 在闭区间。涉及除法时 l<r。",
-    "argument": "把导数差代回仿射表达。"
+    "assumptions": "Both classical solutions have the same source. The evaluation point is in the closed interval. For quotients assume l < r.",
+    "argument": "Substitute the slope gap into the affine difference."
   },
   "DDM.Poisson.unique": {
     "formula": "e(l)=e(r)=0 ⇒ e=0",
-    "assumptions": "两个经典解的源项相同，x 在闭区间。涉及除法时 l<r。",
-    "argument": "线性插值两项分别消失。相等仅指区间内。"
+    "assumptions": "Both classical solutions have the same source. The evaluation point is in the closed interval. For quotients assume l < r.",
+    "argument": "Both interpolation terms vanish for matching endpoint data."
   },
   "DDM.Poisson.dirichlet": {
-    "formula": "给定 y,z，存在唯一的区间解",
-    "assumptions": "f 连续，l<r，两端值任意。区间外不主张唯一性。",
-    "argument": "对连续 f，用二次积分构造解，再由解差公式证明唯一。"
+    "formula": "Given y,z there is a unique solution on [l,r]",
+    "assumptions": "A continuous source, l < r and two prescribed endpoint values.",
+    "argument": "Combine the explicit solution, its endpoint identities and uniqueness."
   },
   "DDM.Schwarz.advance": {
     "formula": "T(t)=U[b,L](U[0,a](g,t)(b),h)(a)",
-    "assumptions": "0<b≤a<L，外边界值 g,h，初始右域在 a 的值 t。",
-    "argument": "先做两个有源边值求解，再读取 a 处值。"
+    "assumptions": "0 < b ≤ a < L with outer values g and h. The initial trace at a is t.",
+    "argument": "Pass the fresh left trace to the right solve and read the return value."
   },
   "DDM.Schwarz.traceAt": {
     "formula": "tₙ=Tⁿ(t)",
-    "assumptions": "0<b≤a<L，外边界值 g,h，初始右域在 a 的值 t。",
-    "argument": "n=0 使用初始猜测。"
+    "assumptions": "0 < b ≤ a < L with outer values g and h. The initial trace at a is t.",
+    "argument": "Iterate the sweep starting at t."
   },
   "DDM.Schwarz.first": {
     "formula": "vₙ=U[0,a](g,tₙ)",
-    "assumptions": "0<b≤a<L，外边界值 g,h，初始右域在 a 的值 t。",
-    "argument": "接受旧的右域输入。"
+    "assumptions": "0 < b ≤ a < L with outer values g and h. The initial trace at a is t.",
+    "argument": "Use the incoming trace as the right Dirichlet datum."
   },
   "DDM.Schwarz.second": {
     "formula": "wₙ=U[b,L](vₙ(b),h)",
-    "assumptions": "0<b≤a<L，外边界值 g,h，初始右域在 a 的值 t。",
-    "argument": "使用同一轮左域的新值。"
+    "assumptions": "0 < b ≤ a < L with outer values g and h. The initial trace at a is t.",
+    "argument": "Read the current left field at b."
   },
   "DDM.Schwarz.left_error": {
     "formula": "v(x)−u(x)=(x/a)e",
-    "assumptions": "f 连续，0<b≤a<L，e=t−u(a)，s 为右域输入。",
-    "argument": "左端相同，对同源解差做线性插值。"
+    "assumptions": "Continuous source, 0 < b ≤ a < L. Write e = t − u(a) and s for the right input.",
+    "argument": "Interpolate between zero error at the exterior endpoint and the incoming error."
   },
   "DDM.Schwarz.right_error": {
     "formula": "w(x)−u(x)=(L−x)(s−u(b))/(L−b)",
-    "assumptions": "f 连续，0<b≤a<L，e=t−u(a)，s 为右域输入。",
-    "argument": "右端相同，保留左端误差。"
+    "assumptions": "Continuous source, 0 < b ≤ a < L. Write e = t − u(a) and s for the right input.",
+    "argument": "Reverse the endpoint roles for the right interval."
   },
   "DDM.Schwarz.transfer": {
-    "formula": "e⁺=q e，q=b(L−a)/(a(L−b))",
-    "assumptions": "f 连续，0<b≤a<L，e=t−u(a)，s 为右域输入。",
-    "argument": "把左域在 b 的误差代入右域在 a 的误差。"
+    "formula": "e⁺=q e, q=b(L−a)/(a(L−b))",
+    "assumptions": "Continuous source, 0 < b ≤ a < L. Write e = t − u(a) and s for the right input.",
+    "argument": "Compose both trace fractions at b and a."
   },
   "DDM.Schwarz.geometric": {
     "formula": "eₙ=qⁿ e₀",
-    "assumptions": "f 连续，0<b≤a<L，e=t−u(a)，s 为右域输入。",
-    "argument": "对迭代次数归纳，每轮应用传递式。"
+    "assumptions": "Continuous source, 0 < b ≤ a < L. Write e = t − u(a) and s for the right input.",
+    "argument": "Iterate the exact one-sweep identity by induction."
   },
   "DDM.Schwarz.no_overlap": {
     "formula": "b=a ⇒ T(t)=t",
-    "assumptions": "0<b≤a<L。严格收敛取 b<a。全初值结论要求连续源。",
-    "argument": "两次读取都落在刚施加给定值的端点。"
+    "assumptions": "0 < b ≤ a < L. Assume a continuous source for the all-input criterion.",
+    "argument": "At a = b both solves return their prescribed trace."
   },
   "DDM.Schwarz.stagnation": {
     "formula": "b=a ⇒ Tⁿ(t)=t",
-    "assumptions": "0<b≤a<L。严格收敛取 b<a。全初值结论要求连续源。",
-    "argument": "恒等映射的每个输入都是不动点。"
+    "assumptions": "0 < b ≤ a < L. Assume a continuous source for the all-input criterion.",
+    "argument": "Iterate the identity map."
   },
   "DDM.Schwarz.ratio": {
     "formula": "b<a ⇒ 0<q<1",
-    "assumptions": "0<b≤a<L。严格收敛取 b<a。全初值结论要求连续源。",
-    "argument": "复用两段长度比小于一的代数证明。"
+    "assumptions": "0 < b ≤ a < L. Assume a continuous source for the all-input criterion.",
+    "argument": "Each positive length ratio is strictly below one for b < a."
   },
   "DDM.Schwarz.trace_limit": {
     "formula": "b<a ⇒ tₙ→u(a)",
-    "assumptions": "0<b≤a<L。严格收敛取 b<a。全初值结论要求连续源。",
-    "argument": "几何误差为零极限，加回真值。"
+    "assumptions": "0 < b ≤ a < L. Assume a continuous source for the all-input criterion.",
+    "argument": "Apply the geometric power limit to the initial error."
   },
   "DDM.Schwarz.overlap_iff": {
-    "formula": "(∀t，tₙ→u(a)) ⇔ b<a",
-    "assumptions": "0<b≤a<L。严格收敛取 b<a。全初值结论要求连续源。",
-    "argument": "零重叠取 t=u(a)+1，与极限唯一性矛盾。"
+    "formula": "(∀t, tₙ→u(a)) ⇔ b<a",
+    "assumptions": "0 < b ≤ a < L. Assume a continuous source for the all-input criterion.",
+    "argument": "Combine strict contraction with a nonexact starting trace in the zero-overlap case."
   },
   "DDM.Schwarz.weight_bound": {
-    "formula": "0≤s≤d，d>0 ⇒ |s e/d|≤|e|",
-    "assumptions": "求解区间长度为正，x 位于相应闭区间。双域极限取 f 连续和 0<b<a<L。",
-    "argument": "端点权重在零和一之间。"
+    "formula": "0≤s≤d, d>0 ⇒ |s e/d|≤|e|",
+    "assumptions": "Positive interval lengths, points in the relevant closed interval. For convergence take a continuous source and 0 < b < a < L.",
+    "argument": "Compare each distance with the whole interval length."
   },
   "DDM.Schwarz.left_bound": {
     "formula": "sup |v−u| ≤ |t−u(a)|",
-    "assumptions": "求解区间长度为正，x 位于相应闭区间。双域极限取 f 连续和 0<b<a<L。",
-    "argument": "逐点界来自左域误差式，端点 a 达到等号。"
+    "assumptions": "Positive interval lengths, points in the relevant closed interval. For convergence take a continuous source and 0 < b < a < L.",
+    "argument": "Multiply the trace error by a weight in the unit interval."
   },
   "DDM.Schwarz.right_bound": {
     "formula": "sup |w−u| ≤ |s−u(b)|",
-    "assumptions": "求解区间长度为正，x 位于相应闭区间。双域极限取 f 连续和 0<b<a<L。",
-    "argument": "对反向距离用同一权重界。"
+    "assumptions": "Positive interval lengths, points in the relevant closed interval. For convergence take a continuous source and 0 < b < a < L.",
+    "argument": "Apply the complementary weight on the right interval."
   },
   "DDM.Schwarz.uniform": {
-    "formula": "vₙ→u，wₙ→u，均为一致收敛",
-    "assumptions": "求解区间长度为正，x 位于相应闭区间。双域极限取 f 连续和 0<b<a<L。",
-    "argument": "对给定 ε 选定界面收敛的轮数，再同时控制两域全部点。"
+    "formula": "vₙ ⇉ u and wₙ ⇉ u",
+    "assumptions": "Positive interval lengths, points in the relevant closed interval. For convergence take a continuous source and 0 < b < a < L.",
+    "argument": "Use one trace tolerance for all points of each interval."
   },
   "DDM.Parallel.update": {
     "formula": "(t,s)↦(w(a),v(b))",
-    "assumptions": "两侧读取同一旧轮，初值任意。0<b≤a<L，误差公式要求连续 f。",
-    "argument": "两边都不读取本轮对方的输出。"
+    "assumptions": "Both solves read the previous pair of traces. Allow arbitrary inputs and 0 < b ≤ a < L. Error identities use a continuous source.",
+    "argument": "Read both inputs before updating either output."
   },
   "DDM.Parallel.err": {
     "formula": "E=(t−u(a),s−u(b))",
-    "assumptions": "两侧读取同一旧轮，初值任意。0<b≤a<L，误差公式要求连续 f。",
-    "argument": "以全域解在两个位置的值为基准。"
+    "assumptions": "Both solves read the previous pair of traces. Allow arbitrary inputs and 0 < b ≤ a < L. Error identities use a continuous source.",
+    "argument": "Subtract the global solution at the two artificial boundaries."
   },
   "DDM.Parallel.exchange": {
     "formula": "E⁺=(R E₂,B E₁)",
-    "assumptions": "两侧读取同一旧轮，初值任意。0<b≤a<L，误差公式要求连续 f。",
-    "argument": "R=(L−a)/(L−b)，B=b/a。分别使用左、右解差式。"
+    "assumptions": "Both solves read the previous pair of traces. Allow arbitrary inputs and 0 < b ≤ a < L. Error identities use a continuous source.",
+    "argument": "Apply the left and right affine identities with the opposite old inputs."
   },
   "DDM.Parallel.two_rounds": {
     "formula": "Eₙ₊₂=q Eₙ",
-    "assumptions": "两侧读取同一旧轮，初值任意。0<b≤a<L，误差公式要求连续 f。",
-    "argument": "交换两次，两个分量都乘以 RB。"
+    "assumptions": "Both solves read the previous pair of traces. Allow arbitrary inputs and 0 < b ≤ a < L. Error identities use a continuous source.",
+    "argument": "Exchange twice to multiply each error by the same product."
   },
   "DDM.Parallel.swap": {
     "formula": "a=b ⇒ (t,s)↦(s,t)",
-    "assumptions": "两侧读取同一旧轮，初值任意。0<b≤a<L，误差公式要求连续 f。",
-    "argument": "读取规定端值。"
+    "assumptions": "Both solves read the previous pair of traces. Allow arbitrary inputs and 0 < b ≤ a < L. Error identities use a continuous source.",
+    "argument": "Use the prescribed endpoint values at the shared point."
   },
   "DDM.Parallel.cycle": {
     "formula": "a=b ⇒ T²=I",
-    "assumptions": "两侧读取同一旧轮，初值任意。0<b≤a<L，误差公式要求连续 f。",
-    "argument": "交换两次回到原值。两个输入相等时保持不变。"
+    "assumptions": "Both solves read the previous pair of traces. Allow arbitrary inputs and 0 < b ≤ a < L. Error identities use a continuous source.",
+    "argument": "Two swaps restore the original pair."
   },
   "DDM.Parallel.subsequences": {
     "formula": "e₂ₘ₊ᵣ=qᵐeᵣ",
-    "assumptions": "递推 eₖ₊₂=q eₖ，取极限时 0≤q<1。具体算法取 0<b<a<L 与连续源。",
-    "argument": "按 m 归纳，r 可为任意起始编号。"
+    "assumptions": "The recurrence is eₙ₊₂ = q eₙ with 0 ≤ q < 1. For the application take a continuous source and 0 < b < a < L.",
+    "argument": "Induct on paired rounds from the two initial states."
   },
   "DDM.Parallel.two_step_limit": {
     "formula": "eₙ→0",
-    "assumptions": "递推 eₖ₊₂=q eₖ，取极限时 0≤q<1。具体算法取 0<b<a<L 与连续源。",
-    "argument": "由最大初误差乘以 q 的 n 整除 2 次幂夹逼。"
+    "assumptions": "The recurrence is eₙ₊₂ = q eₙ with 0 ≤ q < 1. For the application take a continuous source and 0 < b < a < L.",
+    "argument": "Control each parity subsequence by a geometric power."
   },
   "DDM.Parallel.limit_pair": {
     "formula": "(tₙ,sₙ)→(u(a),u(b))",
-    "assumptions": "递推 eₖ₊₂=q eₖ，取极限时 0≤q<1。具体算法取 0<b<a<L 与连续源。",
-    "argument": "两个坐标分别用二步递推极限，再取乘积拓扑的极限。"
+    "assumptions": "The recurrence is eₙ₊₂ = q eₙ with 0 ≤ q < 1. For the application take a continuous source and 0 < b < a < L.",
+    "argument": "Apply the two-step limit to both error coordinates."
   },
   "DDM.Transmission.mixed": {
     "formula": "w=p+h−p(L)+(x−L)(d−p′(c))",
-    "assumptions": "f 连续，给出左端导数 d 和右端值 h。唯一性比较两个同源解。",
-    "argument": "先校正右端值，再校正斜率。"
+    "assumptions": "Continuous source, left derivative d and right value h. Uniqueness compares solutions of the same equation.",
+    "argument": "Correct a particular solution to meet the left derivative and right value."
   },
   "DDM.Transmission.mixed_data": {
-    "formula": "w″=f，w′(c)=d，w(L)=h",
-    "assumptions": "f 连续，给出左端导数 d 和右端值 h。唯一性比较两个同源解。",
-    "argument": "直接求导并代入端点。"
+    "formula": "w″=f, w′(c)=d, w(L)=h",
+    "assumptions": "Continuous source, left derivative d and right value h. Uniqueness compares solutions of the same equation.",
+    "argument": "Differentiate at c and evaluate at L."
   },
   "DDM.Transmission.mixed_error": {
     "formula": "e(x)=(x−L)e′(c)",
-    "assumptions": "f 连续，给出左端导数 d 和右端值 h。唯一性比较两个同源解。",
-    "argument": "同源解在 L 取值相等，用仿射误差式消去截距。"
+    "assumptions": "Continuous source, left derivative d and right value h. Uniqueness compares solutions of the same equation.",
+    "argument": "Anchor the affine difference at the common right endpoint."
   },
   "DDM.Transmission.mixed_unique": {
     "formula": "e′(c)=e(L)=0 ⇒ e=0",
-    "assumptions": "f 连续，给出左端导数 d 和右端值 h。唯一性比较两个同源解。",
-    "argument": "代入混合解差公式，结论限于区间。"
+    "assumptions": "Continuous source, left derivative d and right value h. Uniqueness compares solutions of the same equation.",
+    "argument": "Equal derivatives force the affine difference to vanish."
   },
   "DDM.Transmission.left_flux": {
     "formula": "v′(c)−u′(c)=e/c",
-    "assumptions": "f 连续，0<c<L，z=u(c)，e=t−z。",
-    "argument": "同源解差在 0 为零，求端点斜率。"
+    "assumptions": "Continuous source, 0 < c < L, z = u(c), e = t − z.",
+    "argument": "Take the slope of the left solution gap at c."
   },
   "DDM.Transmission.right_flux": {
     "formula": "w′(c)−u′(c)=−e/(L−c)",
-    "assumptions": "f 连续，0<c<L，z=u(c)，e=t−z。",
-    "argument": "同源解差在 L 为零，采用相同坐标方向。"
+    "assumptions": "Continuous source, 0 < c < L, z = u(c), e = t − z.",
+    "argument": "Use the right endpoint to obtain the opposite sign."
   },
   "DDM.Transmission.response": {
     "formula": "w′(c)=v′(c)",
-    "assumptions": "f 连续，0<c<L，z=u(c)，e=t−z。",
-    "argument": "把左域解的界面导数代入右域混合解。"
+    "assumptions": "Continuous source, 0 < c < L, z = u(c), e = t − z.",
+    "argument": "Feed the derivative of the left Dirichlet solve to the mixed right solve."
   },
   "DDM.Transmission.response_error": {
     "formula": "w(x)−u(x)=(x−L)e/c",
-    "assumptions": "f 连续，0<c<L，z=u(c)，e=t−z。",
-    "argument": "由传递的导数误差恢复全场。"
+    "assumptions": "Continuous source, 0 < c < L, z = u(c), e = t − z.",
+    "argument": "Substitute the transferred derivative into the mixed difference."
   },
   "DDM.Transmission.dn": {
     "formula": "t⁺=(1−ω)t+ωw(c)",
-    "assumptions": "f 连续，0<c<L，z=u(c)，e=t−z。",
-    "argument": "先解 Dirichlet 再解 Neumann，最后混合新旧输入。"
+    "assumptions": "Continuous source, 0 < c < L, z = u(c), e = t − z.",
+    "argument": "Blend the old input with the new right trace."
   },
   "DDM.Transmission.dn_error": {
     "formula": "e⁺=(1−ω/(c/L))e",
-    "assumptions": "f 连续，0<c<L，z=u(c)，e=t−z。",
-    "argument": "在 x=c 代入右域误差并展开权重。"
+    "assumptions": "Continuous source, 0 < c < L, z = u(c), e = t − z.",
+    "argument": "Evaluate the response at c and collect the input error."
   },
   "DDM.Transmission.powers": {
     "formula": "Tⁿ(t)−z=qⁿ(t−z)",
-    "assumptions": "T(t)−z=q(t−z)，判据中 q=1−w/s 且 s>0。",
-    "argument": "只用一步恒等式归纳。"
+    "assumptions": "T(t) − z = q(t − z), where q = 1 − w/s and s > 0.",
+    "argument": "Induct on the number of applications."
   },
   "DDM.Transmission.converges_iff": {
-    "formula": "(∀t，Tⁿ(t)→z) ⇔ 0<w<2s",
-    "assumptions": "T(t)−z=q(t−z)，判据中 q=1−w/s 且 s>0。",
-    "argument": "取 t=z+1 得必要性，充分性由几何幂趋零给出。"
+    "formula": "(∀t, Tⁿ(t)→z) ⇔ 0<w<2s",
+    "assumptions": "T(t) − z = q(t − z), where q = 1 − w/s and s > 0.",
+    "argument": "Use a unit initial error for necessity and geometric powers for sufficiency."
   },
   "DDM.Transmission.dn_range": {
     "formula": "0<ω<2c/L",
-    "assumptions": "f 连续，0<c<L。乘在新值上的权重为 ω。",
-    "argument": "将 s=c/L 代入全初值判据。"
+    "assumptions": "Continuous source, 0 < c < L. The weight ω multiplies the new value.",
+    "argument": "Apply the scalar criterion with scale c/L."
   },
   "DDM.Transmission.dn_optimal": {
     "formula": "ω=c/L ⇒ t⁺=u(c)",
-    "assumptions": "f 连续，0<c<L。乘在新值上的权重为 ω。",
-    "argument": "严格正参数使误差倍率为零。"
+    "assumptions": "Continuous source, 0 < c < L. The weight ω multiplies the new value.",
+    "argument": "Cancel the multiplier at the characteristic weight."
   },
   "DDM.Transmission.dn_recover": {
-    "formula": "v=u 且 w=u，各自在所属区间",
-    "assumptions": "f 连续，0<c<L。乘在新值上的权重为 ω。",
-    "argument": "左域用唯一性，右域用零导数误差。需要用正确的新输入重算。"
+    "formula": "v = u and w = u on their respective intervals",
+    "assumptions": "Continuous source, 0 < c < L. The weight ω multiplies the new value.",
+    "argument": "Apply local uniqueness with the correct interface datum."
   },
   "DDM.Transmission.dn_endpoint": {
     "formula": "ω=2c/L ⇒ eₙ=(−1)ⁿe₀",
-    "assumptions": "f 连续，0<c<L。乘在新值上的权重为 ω。",
-    "argument": "将端点代入幂公式，非零误差交替变号。"
+    "assumptions": "Continuous source, 0 < c < L. The weight ω multiplies the new value.",
+    "argument": "Test the limiting magnitude of the multiplier at the edge of the admissible interval."
   },
   "DDM.Transmission.jump": {
     "formula": "J=v′(c)−w′(c)",
-    "assumptions": "公共界面值 t，0<c<L，J 为两侧外向导数之和。",
-    "argument": "把两个同向导数相减。"
+    "assumptions": "Common interface value t, 0 < c < L. J is the sum of outward derivatives.",
+    "argument": "Subtract the right coordinate derivative from the left one."
   },
   "DDM.Transmission.jump_error": {
     "formula": "J=L(t−u(c))/[c(L−c)]",
-    "assumptions": "公共界面值 t，0<c<L，J 为两侧外向导数之和。",
-    "argument": "连续 f 下由两侧的导数误差相减。"
+    "assumptions": "Common interface value t, 0 < c < L. J is the sum of outward derivatives.",
+    "argument": "Combine the two signed derivative errors."
   },
   "DDM.Transmission.correctLeft": {
     "formula": "ψ₁=xJ",
-    "assumptions": "公共界面值 t，0<c<L，J 为两侧外向导数之和。",
-    "argument": "左端取零，斜率为 J。"
+    "assumptions": "Common interface value t, 0 < c < L. J is the sum of outward derivatives.",
+    "argument": "Use a linear profile anchored at the left exterior endpoint."
   },
   "DDM.Transmission.correctRight": {
     "formula": "ψ₂=(L−x)J",
-    "assumptions": "公共界面值 t，0<c<L，J 为两侧外向导数之和。",
-    "argument": "右端取零，斜率为 −J。"
+    "assumptions": "Common interface value t, 0 < c < L. J is the sum of outward derivatives.",
+    "argument": "Reverse the normal and anchor at the opposite endpoint."
   },
   "DDM.Transmission.correction_data": {
-    "formula": "ψᵢ″=0，∂ₙψᵢ(c)=J",
-    "assumptions": "公共界面值 t，0<c<L，J 为两侧外向导数之和。",
-    "argument": "直接微分，并核对两个外端值和法向方向。"
+    "formula": "ψᵢ″=0, ∂ₙψᵢ(c)=J",
+    "assumptions": "Common interface value t, 0 < c < L. J is the sum of outward derivatives.",
+    "argument": "Check both slopes, zero loads and exterior values."
   },
   "DDM.Transmission.nn": {
     "formula": "t⁺=t−θ(ψ₁(c)+ψ₂(c))",
-    "assumptions": "公共界面值 t，0<c<L，J 为两侧外向导数之和。",
-    "argument": "由当前通量不平衡驱动两次校正。"
+    "assumptions": "Common interface value t, 0 < c < L. J is the sum of outward derivatives.",
+    "argument": "Subtract the weighted sum of the two corrections."
   },
   "DDM.Transmission.nn_error": {
     "formula": "e⁺=(1−θ/s)e",
-    "assumptions": "f 连续，0<c<L，s=c(L−c)/L²，使用完整跳量。",
-    "argument": "两侧校正值相加等于 LJ，代入导数跳量。"
+    "assumptions": "Continuous source, 0 < c < L, s = c(L−c)/L². Use the full jump.",
+    "argument": "Evaluate both correction traces and insert the jump formula."
   },
   "DDM.Transmission.nn_range": {
     "formula": "0<θ<2s",
-    "assumptions": "f 连续，0<c<L，s=c(L−c)/L²，使用完整跳量。",
-    "argument": "对正的 s 使用全初值充要条件。"
+    "assumptions": "Continuous source, 0 < c < L, s = c(L−c)/L². Use the full jump.",
+    "argument": "Apply the scalar criterion with scale c(L−c)/L²."
   },
   "DDM.Transmission.nn_optimal": {
     "formula": "θ=s ⇒ t⁺=u(c)",
-    "assumptions": "f 连续，0<c<L，s=c(L−c)/L²，使用完整跳量。",
-    "argument": "消去误差倍率。"
+    "assumptions": "Continuous source, 0 < c < L, s = c(L−c)/L². Use the full jump.",
+    "argument": "Set the new weight to the scale that cancels the error."
   },
   "DDM.Dual.fromFlux": {
     "formula": "v=p+g−p(0)+x(d−p′(c))",
-    "assumptions": "f 连续，0<c<L，已知公共坐标导数 d。",
-    "argument": "用仿射修正匹配端值和导数。"
+    "assumptions": "Continuous source, 0 < c < L, common coordinate derivative d.",
+    "argument": "Match the given endpoint and interface derivative by an affine shift."
   },
   "DDM.Dual.data_left": {
-    "formula": "v″=f，v(0)=g，v′(c)=d",
-    "assumptions": "f 连续，0<c<L，已知公共坐标导数 d。",
-    "argument": "对上一式逐项检查。"
+    "formula": "v″=f, v(0)=g, v′(c)=d",
+    "assumptions": "Continuous source, 0 < c < L, common coordinate derivative d.",
+    "argument": "Check the equation and both conditions directly."
   },
   "DDM.Dual.fixed_left_gap": {
     "formula": "e(x)=x e′(c)",
-    "assumptions": "f 连续，0<c<L，已知公共坐标导数 d。",
-    "argument": "同源解在左端相等，导数差恒定。"
+    "assumptions": "Continuous source, 0 < c < L, common coordinate derivative d.",
+    "argument": "The derivative difference is constant and the left endpoint is fixed."
   },
   "DDM.Dual.trace_gap": {
     "formula": "J=L(d−u′(c))",
-    "assumptions": "f 连续，0<c<L，已知公共坐标导数 d。",
-    "argument": "左、右混合问题误差在界面相减。"
+    "assumptions": "Continuous source, 0 < c < L, common coordinate derivative d.",
+    "argument": "Subtract both mixed errors at the common interface."
   },
   "DDM.Dual.match_iff": {
     "formula": "J=0 ⇔ d=u′(c)",
-    "assumptions": "f 连续，0<c<L，已知公共坐标导数 d。",
-    "argument": "由 L>0 排除零系数。"
+    "assumptions": "Continuous source, 0 < c < L, common coordinate derivative d.",
+    "argument": "Use positive total length to cancel the factor multiplying the flux error."
   },
   "DDM.Dual.adjust": {
     "formula": "K=ψ₁′(c)−ψ₂′(c)",
-    "assumptions": "f 连续，0<c<L，已知公共坐标导数 d。",
-    "argument": "选取校正斜率使两个界面位移均为 J。"
+    "assumptions": "Continuous source, 0 < c < L, common coordinate derivative d.",
+    "argument": "Select affine slopes giving the same interface jump on both sides."
   },
   "DDM.Dual.dirichlet_corrections": {
-    "formula": "ψᵢ″=0，ψᵢ(c)=J，外端为 0",
-    "assumptions": "f 连续，0<c<L，已知公共坐标导数 d。",
-    "argument": "复用已验的线性函数，分别除以两段长度。"
+    "formula": "ψᵢ″ = 0, ψᵢ(c) = J, zero exterior values",
+    "assumptions": "Continuous source, 0 < c < L, common coordinate derivative d.",
+    "argument": "Check the normalized linear profiles on their respective intervals."
   },
   "DDM.Dual.adjustment": {
     "formula": "K=J/c+J/(L−c)",
-    "assumptions": "f 连续，0<c<L，已知公共坐标导数 d。",
-    "argument": "对两条直线求外法向导数并求和。"
+    "assumptions": "Continuous source, 0 < c < L, common coordinate derivative d.",
+    "argument": "Add the two outward derivatives of the corrections."
   },
   "DDM.Dual.update": {
     "formula": "d⁺=d−θK",
-    "assumptions": "f 连续，0<c<L，已知公共坐标导数 d。",
-    "argument": "使用两个混合求解得到的位移跳量。"
+    "assumptions": "Continuous source, 0 < c < L, common coordinate derivative d.",
+    "argument": "Use the displacement jump returned by the two mixed solves."
   },
   "DDM.Dual.dual_error": {
     "formula": "e⁺=(1−θ/s)e",
-    "assumptions": "f 连续，0<c<L，s=c(L−c)/L²。",
-    "argument": "将 J=Le 代入导数校正。"
+    "assumptions": "Continuous source, 0 < c < L, s = c(L−c)/L².",
+    "argument": "Insert the jump and its derivative adjustment into the flux update."
   },
   "DDM.Dual.dual_range": {
     "formula": "0<θ<2s",
-    "assumptions": "f 连续，0<c<L，s=c(L−c)/L²。",
-    "argument": "使用同一仿射判据。"
+    "assumptions": "Continuous source, 0 < c < L, s = c(L−c)/L².",
+    "argument": "Apply the scalar convergence criterion to the flux variable."
   },
   "DDM.Dual.primal_dual": {
-    "formula": "e⁺双= e⁺原",
-    "assumptions": "f 连续，0<c<L，s=c(L−c)/L²。",
-    "argument": "从各自真值偏移同一标量，代入两个已证公式。"
+    "formula": "e⁺_dual = e⁺_primal (same initial error)",
+    "assumptions": "Continuous source, 0 < c < L, s = c(L−c)/L².",
+    "argument": "Compare the normalized primal and dual updates with equal starting errors."
   },
   "DDM.Conventions.halfJump": {
-    "formula": "用 J/2 求两侧校正",
-    "assumptions": "两侧采用相同坐标和单位系数。收敛和最优值取连续 f、0<c<L。",
-    "argument": "本库仅在一维模型上比较。"
+    "formula": "Correction load = J/2 on both sides",
+    "assumptions": "Unit coefficients and a common coordinate. The convergence results use continuous f and 0 < c < L.",
+    "argument": "Apply half the interface jump in both corrections."
   },
   "DDM.Conventions.conversion": {
-    "formula": "T半(ρ)=T全(ρ/2)",
-    "assumptions": "两侧采用相同坐标和单位系数。收敛和最优值取连续 f、0<c<L。",
-    "argument": "展开两侧校正，使用关于通量的线性性。"
+    "formula": "T_half(ρ) = T_full(ρ/2)",
+    "assumptions": "Unit coefficients and a common coordinate. The convergence results use continuous f and 0 < c < L.",
+    "argument": "Move the factor of one half into the weight."
   },
   "DDM.Conventions.half_range": {
     "formula": "0<ρ<4c(L−c)/L²",
-    "assumptions": "两侧采用相同坐标和单位系数。收敛和最优值取连续 f、0<c<L。",
-    "argument": "先将两个映射相等的结论提升到迭代，再换算区间。"
+    "assumptions": "Unit coefficients and a common coordinate. The convergence results use continuous f and 0 < c < L.",
+    "argument": "Rescale both endpoints of the full-jump criterion."
   },
   "DDM.Conventions.half_optimal": {
     "formula": "ρ=2c(L−c)/L²",
-    "assumptions": "两侧采用相同坐标和单位系数。收敛和最优值取连续 f、0<c<L。",
-    "argument": "代入完整跳量的一步条件。"
+    "assumptions": "Unit coefficients and a common coordinate. The convergence results use continuous f and 0 < c < L.",
+    "argument": "Double the exact weight for the full jump."
   },
   "DDM.Conventions.oldWeight": {
     "formula": "t⁺=θt+(1−θ)w(c)",
-    "assumptions": "f 连续，0<c<L。补权重的恒等式不需要连续性。",
-    "argument": "按作者稿保留旧值权重。"
+    "assumptions": "Continuous source and 0 < c < L for convergence. The weight identity is algebraic.",
+    "argument": "Rewrite the relaxation with the old value weighted first."
   },
   "DDM.Conventions.complement": {
-    "formula": "T旧(θ)=T新(1−θ)",
-    "assumptions": "f 连续，0<c<L。补权重的恒等式不需要连续性。",
-    "argument": "展开一步公式。"
+    "formula": "T_old(θ) = T_new(1−θ)",
+    "assumptions": "Continuous source and 0 < c < L for convergence. The weight identity is algebraic.",
+    "argument": "Expand both convex combinations and collect coefficients."
   },
   "DDM.Conventions.old_optimal": {
     "formula": "θ=1−c/L",
-    "assumptions": "f 连续，0<c<L。补权重的恒等式不需要连续性。",
-    "argument": "换算到新值权重再调用一步校正。"
+    "assumptions": "Continuous source and 0 < c < L for convergence. The weight identity is algebraic.",
+    "argument": "Subtract the exact new weight from one."
   },
   "DDM.Conventions.raw_threshold": {
-    "formula": "ω=1 时全初值收敛 ⇔ c>L/2",
-    "assumptions": "f 连续，0<c<L。补权重的恒等式不需要连续性。",
-    "argument": "在 D–N 参数区间中代入 1。"
+    "formula": "At ω = 1, convergence for all inputs ⇔ c > L/2",
+    "assumptions": "Continuous source and 0 < c < L for convergence. The weight identity is algebraic.",
+    "argument": "Set the new weight to one and solve the strict interval condition."
   },
   "DDM.Conventions.gap": {
     "formula": "1−q=L(a−b)/[a(L−b)]",
-    "assumptions": "0<b≤a<L。对称情形以单位长度定义 d，比较时 0≤i<j<1。",
-    "argument": "正分母通分。"
+    "assumptions": "0 < b ≤ a < L. For symmetric unit-length examples compare 0 ≤ i < j < 1.",
+    "argument": "Clear the positive denominators of the two fractions."
   },
   "DDM.Conventions.symmetric": {
-    "formula": "a=(1+d)/2，b=(1−d)/2",
-    "assumptions": "0<b≤a<L。对称情形以单位长度定义 d，比较时 0≤i<j<1。",
-    "argument": "用全重叠宽度 d 参数化。"
+    "formula": "a=(1+d)/2, b=(1−d)/2",
+    "assumptions": "0 < b ≤ a < L. For symmetric unit-length examples compare 0 ≤ i < j < 1.",
+    "argument": "Parametrize both cuts by the full overlap width."
   },
   "DDM.Conventions.symmetric_rate": {
     "formula": "q(d)=[(1−d)/(1+d)]²",
-    "assumptions": "0<b≤a<L。对称情形以单位长度定义 d，比较时 0≤i<j<1。",
-    "argument": "两个传值长度比相同。"
+    "assumptions": "0 < b ≤ a < L. For symmetric unit-length examples compare 0 ≤ i < j < 1.",
+    "argument": "The two transfer fractions agree by symmetry."
   },
   "DDM.Conventions.wider": {
     "formula": "q(j)<q(i)",
-    "assumptions": "0<b≤a<L。对称情形以单位长度定义 d，比较时 0≤i<j<1。",
-    "argument": "交叉相乘后用正区间上平方严格递增。"
+    "assumptions": "0 < b ≤ a < L. For symmetric unit-length examples compare 0 ≤ i < j < 1.",
+    "argument": "Cross multiply and use strict growth of squaring on positive numbers."
   },
   "DDM.Robin.plus": {
     "formula": "B₊u=u′+pu",
-    "assumptions": "单位扩散，0<c<L，p>0。构造解时 f 连续。",
-    "argument": "在界面 c 取值。"
+    "assumptions": "Unit diffusion, 0 < c < L, p > 0 and continuous f for existence.",
+    "argument": "Evaluate the oriented derivative and value at c."
   },
   "DDM.Robin.minus": {
     "formula": "B₋u=−u′+pu",
-    "assumptions": "单位扩散，0<c<L，p>0。构造解时 f 连续。",
-    "argument": "在界面 c 取值。"
+    "assumptions": "Unit diffusion, 0 < c < L, p > 0 and continuous f for existence.",
+    "argument": "Reverse the derivative orientation at c."
   },
   "DDM.Robin.reflect": {
     "formula": "R=(pd−1)/(1+pd)",
-    "assumptions": "单位扩散，0<c<L，p>0。构造解时 f 连续。",
-    "argument": "同一阻抗，发出时翻转法向。"
+    "assumptions": "Unit diffusion, 0 < c < L, p > 0 and continuous f for existence.",
+    "argument": "Reverse the normal while keeping the same impedance."
   },
   "DDM.Robin.left": {
     "formula": "t=c(r−B₊v₀)/(1+pc)",
-    "assumptions": "单位扩散，0<c<L，p>0。构造解时 f 连续。",
-    "argument": "先求界面值为零的局部解 v₀，再按数据修正界面值。"
+    "assumptions": "Unit diffusion, 0 < c < L, p > 0 and continuous f for existence.",
+    "argument": "Correct the zero-trace left solution to fit the incoming datum."
   },
   "DDM.Robin.right": {
     "formula": "t=(L−c)(s−B₋w₀)/(1+p(L−c))",
-    "assumptions": "单位扩散，0<c<L，p>0。构造解时 f 连续。",
-    "argument": "使用右域的零界面值解校正。"
+    "assumptions": "Unit diffusion, 0 < c < L, p > 0 and continuous f for existence.",
+    "argument": "Correct the zero-trace right solution at the shared endpoint."
   },
   "DDM.Robin.send": {
     "formula": "s=B₋v",
-    "assumptions": "单位扩散，0<c<L，p>0。构造解时 f 连续。",
-    "argument": "把左域解代入右域的边界算子。"
+    "assumptions": "Unit diffusion, 0 < c < L, p > 0 and continuous f for existence.",
+    "argument": "Apply the receiving boundary operator to the left field."
   },
   "DDM.Robin.denom": {
     "formula": "1+pd>0",
-    "assumptions": "单位扩散，0<c<L，p>0。构造解时 f 连续。",
-    "argument": "p,d 均为正。"
+    "assumptions": "Unit diffusion, 0 < c < L, p > 0 and continuous f for existence.",
+    "argument": "Use positive impedance and length."
   },
   "DDM.Robin.incident_left": {
     "formula": "ΔB₊=(1+pc)Δu′",
-    "assumptions": "单位扩散，0<c<L，p>0。构造解时 f 连续。",
-    "argument": "外端值相同，由仿射解差得到 Δu=cΔu′。"
+    "assumptions": "Unit diffusion, 0 < c < L, p > 0 and continuous f for existence.",
+    "argument": "The anchored affine gap gives the interface difference as c times the derivative gap."
   },
   "DDM.Robin.incident_right": {
     "formula": "ΔB₋=−(1+p(L−c))Δu′",
-    "assumptions": "单位扩散，0<c<L，p>0。构造解时 f 连续。",
-    "argument": "利用固定右端的混合解差。"
+    "assumptions": "Unit diffusion, 0 < c < L, p > 0 and continuous f for existence.",
+    "argument": "Anchor the affine error at the fixed right endpoint."
   },
   "DDM.Robin.left_data": {
-    "formula": "v″=f，v(0)=g，B₊v=r",
-    "assumptions": "单位扩散，0<c<L，p>0。构造解时 f 连续。",
-    "argument": "比较零界面值解，将斜率差代入输入。"
+    "formula": "v″=f, v(0)=g, B₊v=r",
+    "assumptions": "Unit diffusion, 0 < c < L, p > 0 and continuous f for existence.",
+    "argument": "Insert the correction slope in the incoming trace."
   },
   "DDM.Robin.right_data": {
-    "formula": "w″=f，w(L)=h，B₋w=s",
-    "assumptions": "单位扩散，0<c<L，p>0。构造解时 f 连续。",
-    "argument": "由输入差公式代入构造的值。"
+    "formula": "w″=f, w(L)=h, B₋w=s",
+    "assumptions": "Unit diffusion, 0 < c < L, p > 0 and continuous f for existence.",
+    "argument": "Check the corrected trace in the right input identity."
   },
   "DDM.Robin.unique_left": {
-    "formula": "相同 B₊ 和外端值 ⇒ 解相同",
-    "assumptions": "单位扩散，0<c<L，p>0。构造解时 f 连续。",
-    "argument": "正分母给出零斜率差，再恢复场。"
+    "formula": "Equal B₊ and exterior values ⇒ equal solutions",
+    "assumptions": "Unit diffusion, 0 < c < L, p > 0 and continuous f for existence.",
+    "argument": "Cancel the positive denominator and recover the field from its slope."
   },
   "DDM.Robin.unique_right": {
-    "formula": "相同 B₋ 和外端值 ⇒ 解相同",
-    "assumptions": "单位扩散，0<c<L，p>0。构造解时 f 连续。",
-    "argument": "导数差为零后用混合边值唯一性。"
+    "formula": "Equal B₋ and exterior values ⇒ equal solutions",
+    "assumptions": "Unit diffusion, 0 < c < L, p > 0 and continuous f for existence.",
+    "argument": "Use mixed uniqueness after showing the slope difference vanishes."
   },
   "DDM.Robin.cycle": {
     "formula": "r⁺=B₊w(B₋v(r))",
-    "assumptions": "f 连续，0<c<L，相同阻抗 p>0。局部反射只需两解同源且相应外端相同。",
-    "argument": "右域立刻读取左域消息。"
+    "assumptions": "Continuous source, 0 < c < L and common p > 0. Each local comparison uses the same source and exterior value.",
+    "argument": "Compose the outgoing and returning data maps."
   },
   "DDM.Robin.reflected_left": {
     "formula": "ΔB₋=R(p,c) ΔB₊",
-    "assumptions": "f 连续，0<c<L，相同阻抗 p>0。局部反射只需两解同源且相应外端相同。",
-    "argument": "用左侧输入差约去正分母，保留反向导数。"
+    "assumptions": "Continuous source, 0 < c < L and common p > 0. Each local comparison uses the same source and exterior value.",
+    "argument": "Compare the incoming and outgoing forms of an anchored affine error."
   },
   "DDM.Robin.reflected_right": {
     "formula": "ΔB₊=R(p,L−c) ΔB₋",
-    "assumptions": "f 连续，0<c<L，相同阻抗 p>0。局部反射只需两解同源且相应外端相同。",
-    "argument": "用右侧输入差和仿射误差消元。"
+    "assumptions": "Continuous source, 0 < c < L and common p > 0. Each local comparison uses the same source and exterior value.",
+    "argument": "Apply the same comparison with reversed orientation."
   },
   "DDM.Robin.round_error": {
     "formula": "e⁺=R(p,L−c) R(p,c) e",
-    "assumptions": "f 连续，0<c<L，相同阻抗 p>0。局部反射只需两解同源且相应外端相同。",
-    "argument": "真解限制到两子域，先后应用反射等式。"
+    "assumptions": "Continuous source, 0 < c < L and common p > 0. Each local comparison uses the same source and exterior value.",
+    "argument": "Multiply both signed reflection factors."
   },
   "DDM.Robin.strict": {
     "formula": "p,d>0 ⇒ |R(p,d)|<1",
-    "assumptions": "f 连续，0<c<L，相同阻抗 p>0。局部反射只需两解同源且相应外端相同。",
-    "argument": "正分母大于分子绝对值。"
+    "assumptions": "Continuous source, 0 < c < L and common p > 0. Each local comparison uses the same source and exterior value.",
+    "argument": "Compare the absolute difference of positive terms with their sum."
   },
   "DDM.Robin.limit": {
     "formula": "rₙ→B₊u",
-    "assumptions": "f 连续，0<c<L，相同阻抗 p>0。局部反射只需两解同源且相应外端相同。",
-    "argument": "反射乘积绝对值小于一，由幂公式取极限。"
+    "assumptions": "Continuous source, 0 < c < L and common p > 0. Each local comparison uses the same source and exterior value.",
+    "argument": "Use the geometric powers of the signed product."
   },
   "DDM.Robin.transparent": {
-    "formula": "R₁R₂=0 ⇔ p=1/c 或 p=1/(L−c)",
-    "assumptions": "f 连续，0<c<L，相同阻抗 p>0。局部反射只需两解同源且相应外端相同。",
-    "argument": "一个分子必须为零，分母正。"
+    "formula": "R₁R₂ = 0 ⇔ p = 1/c or p = 1/(L−c)",
+    "assumptions": "Continuous source, 0 < c < L and common p > 0. Each local comparison uses the same source and exterior value.",
+    "argument": "Characterize zero product by one vanishing numerator."
   },
   "DDM.Robin.simultaneous": {
     "formula": "(r,s)⁺=(B₊w(s),B₋v(r))",
-    "assumptions": "相同正参数，0<c<L，连续源项。",
-    "argument": "两侧都只读取旧输入。"
+    "assumptions": "Equal positive impedance, 0 < c < L and a continuous source.",
+    "argument": "Compute the new pair using only old interface data."
   },
   "DDM.Robin.parallel_error": {
-    "formula": "E⁺=(R右 E₂,R左 E₁)",
-    "assumptions": "相同正参数，0<c<L，连续源项。",
-    "argument": "两解分别与全域真解限制比较。"
+    "formula": "E⁺ = (R_right E₂, R_left E₁)",
+    "assumptions": "Equal positive impedance, 0 < c < L and a continuous source.",
+    "argument": "Apply the signed reflections with the two inputs exchanged."
   },
   "DDM.Robin.signed_limit": {
-    "formula": "eₙ₊₂=q eₙ，|q|<1 ⇒ eₙ→0",
-    "assumptions": "相同正参数，0<c<L，连续源项。",
-    "argument": "先对绝对值用非负二步收敛定理。"
+    "formula": "eₙ₊₂=q eₙ, |q|<1 ⇒ eₙ→0",
+    "assumptions": "Equal positive impedance, 0 < c < L and a continuous source.",
+    "argument": "Use absolute values to control powers of the product."
   },
   "DDM.Robin.parallel_limit": {
     "formula": "(rₙ,sₙ)→(B₊u,B₋u)",
-    "assumptions": "相同正参数，0<c<L，连续源项。",
-    "argument": "各坐标经过两次反射，乘积可以为负，最后组合两坐标极限。"
+    "assumptions": "Equal positive impedance, 0 < c < L and a continuous source.",
+    "argument": "Apply the parity argument to both returned traces."
   },
   "DDM.Maximum.Curves": {
-    "formula": "v′=g 在邻域内，g′(x)=a",
-    "assumptions": "沿每条坐标线在考察点邻域可微，导函数在考察点可微。",
-    "argument": "见证导函数并规定其变化率。"
+    "formula": "v′ = g near x, g′(x) = a",
+    "assumptions": "Along each axis the function is differentiable nearby and its derivative is differentiable at the point.",
+    "argument": "Witness a local derivative function and its derivative at the point."
   },
   "DDM.Maximum.box": {
     "formula": "[l,r]×[0,H]",
-    "assumptions": "沿每条坐标线在考察点邻域可微，导函数在考察点可微。",
-    "argument": "包括四条边及角点。"
+    "assumptions": "Along each axis the function is differentiable nearby and its derivative is differentiable at the point.",
+    "argument": "Include all four sides and corners."
   },
   "DDM.Maximum.Harmonic": {
-    "formula": "u 连续且内点 uₓₓ+uᵧᵧ=0",
-    "assumptions": "沿每条坐标线在考察点邻域可微，导函数在考察点可微。",
-    "argument": "只用沿坐标线的二阶导数，不假设混合偏导。"
+    "formula": "u continuous, uₓₓ + uᵧᵧ = 0 inside",
+    "assumptions": "Along each axis the function is differentiable nearby and its derivative is differentiable at the point.",
+    "argument": "Require continuity and opposite pure second derivatives in the interior."
   },
   "DDM.Maximum.at_peak": {
-    "formula": "v 在 x 极大 ⇒ v″(x)≤0",
-    "assumptions": "沿每条坐标线在考察点邻域可微，导函数在考察点可微。",
-    "argument": "费马定理得一阶导为零。若二阶导正，则右侧一阶导正，中值定理给出矛盾。"
+    "formula": "Local maximum at x ⇒ v″(x) ≤ 0",
+    "assumptions": "Along each axis the function is differentiable nearby and its derivative is differentiable at the point.",
+    "argument": "Fermat gives zero slope. A positive second derivative would force nearby increase by the mean value theorem."
   },
   "DDM.Maximum.negative": {
     "formula": "D²(−v)=−D²v",
-    "assumptions": "沿每条坐标线在考察点邻域可微，导函数在考察点可微。",
-    "argument": "对导函数见证取负。"
+    "assumptions": "Along each axis the function is differentiable nearby and its derivative is differentiable at the point.",
+    "argument": "Negate the derivative witness."
   },
   "DDM.Maximum.opposite": {
     "formula": "Δu=0 ⇒ Δ(−u)=0",
-    "assumptions": "沿每条坐标线在考察点邻域可微，导函数在考察点可微。",
-    "argument": "两个坐标方向同时变号。"
+    "assumptions": "Along each axis the function is differentiable nearby and its derivative is differentiable at the point.",
+    "argument": "Change the signs of both coordinate curvatures."
   },
   "DDM.Maximum.perturb": {
     "formula": "D²(v−mx−k+εx²)=a+2ε",
-    "assumptions": "沿每条坐标线在考察点邻域可微，导函数在考察点可微。",
-    "argument": "沿一条直线两次求导。"
+    "assumptions": "Along each axis the function is differentiable nearby and its derivative is differentiable at the point.",
+    "argument": "Differentiate the perturbed one-variable profile twice."
   },
   "DDM.Maximum.compare_line": {
-    "formula": "边界 u≤mx+k ⇒ 全矩形 u≤mx+k",
-    "assumptions": "0≤l，闭矩形上连续，内点两坐标二阶导数和为零，比较函数仅依赖 x。",
-    "argument": "若内点超界，选 ε>0 使扰动后的极大点在内部。两个坐标的二阶必要条件与严格正的拉普拉斯量矛盾。"
+    "formula": "u ≤ mx+k on boundary ⇒ u ≤ mx+k throughout",
+    "assumptions": "0 ≤ l. Continuity on the closed box and vanishing sum of pure second derivatives inside. The barrier depends on x alone.",
+    "argument": "Use a strict perturbation to exclude an interior maximum, then remove it."
   },
   "DDM.Maximum.compare_abs": {
-    "formula": "边界 |u|≤mx+k ⇒ 全矩形 |u|≤mx+k",
-    "assumptions": "0≤l，闭矩形上连续，内点两坐标二阶导数和为零，比较函数仅依赖 x。",
-    "argument": "分别对 u 和 −u 使用同一屏障。"
+    "formula": "|u| ≤ mx+k on boundary ⇒ |u| ≤ mx+k throughout",
+    "assumptions": "0 ≤ l. Continuity on the closed box and vanishing sum of pure second derivatives inside. The barrier depends on x alone.",
+    "argument": "Apply the upper comparison to both signs of the field."
   },
   "DDM.Strips.Faces": {
     "formula": "u(x,0)=u(x,H)=0",
-    "assumptions": "0<b<a<L，外边界为零，误差场在闭矩形连续、内部调和。M≥0。",
-    "argument": "同时要求矩形上的调和条件。"
+    "assumptions": "0 < b < a < L, zero exterior errors, continuous fields on each closed box, harmonic inside and M ≥ 0.",
+    "argument": "Record the exterior data for the four sides."
   },
   "DDM.Strips.Exchange": {
-    "formula": "Vₙ(b)=Uₙ(b)，Uₙ₊₁(a)=Vₙ(a)",
-    "assumptions": "0<b<a<L，外边界为零，误差场在闭矩形连续、内部调和。M≥0。",
-    "argument": "局部场相互给出界面值，另两条外边界为零。"
+    "formula": "Vₙ(b)=Uₙ(b), Uₙ₊₁(a)=Vₙ(a)",
+    "assumptions": "0 < b < a < L, zero exterior errors, continuous fields on each closed box, harmonic inside and M ≥ 0.",
+    "argument": "Specify harmonic errors with fixed zero exterior data and alternating trace transfer."
   },
   "DDM.Strips.from_right": {
     "formula": "|U(x,y)|≤Mx/a",
-    "assumptions": "0<b<a<L，外边界为零，误差场在闭矩形连续、内部调和。M≥0。",
-    "argument": "在四条边检查仿射上界，再用双边比较。"
+    "assumptions": "0 < b < a < L, zero exterior errors, continuous fields on each closed box, harmonic inside and M ≥ 0.",
+    "argument": "Compare both signs with a line that grows from zero at the left endpoint."
   },
   "DDM.Strips.from_left": {
     "formula": "|V(x,y)|≤M(L−x)/(L−b)",
-    "assumptions": "0<b<a<L，外边界为零，误差场在闭矩形连续、内部调和。M≥0。",
-    "argument": "用递减的仿射函数控制四边及内部。"
+    "assumptions": "0 < b < a < L, zero exterior errors, continuous fields on each closed box, harmonic inside and M ≥ 0.",
+    "argument": "Use a line vanishing at the right endpoint."
   },
   "DDM.Strips.half_cycle": {
     "formula": "|Vₙ(x,y)|≤M(b/a)(L−x)/(L−b)",
-    "assumptions": "0<b<a<L，外边界为零，误差场在闭矩形连续、内部调和。M≥0。",
-    "argument": "在 b 处读取左域上界，再套用右域比较。"
+    "assumptions": "0 < b < a < L, zero exterior errors, continuous fields on each closed box, harmonic inside and M ≥ 0.",
+    "argument": "Restrict the first barrier to the other artificial boundary."
   },
   "DDM.Strips.trace_decay": {
     "formula": "|Uₙ(a,y)|≤Mqⁿ",
-    "assumptions": "0<b<a<L，外边界为零，误差场在闭矩形连续、内部调和。M≥0。",
-    "argument": "在 a 处取值并对轮数归纳。"
+    "assumptions": "0 < b < a < L, zero exterior errors, continuous fields on each closed box, harmonic inside and M ≥ 0.",
+    "argument": "Combine both transfers and induct on sweeps."
   },
   "DDM.Strips.both": {
-    "formula": "两域逐点绝对值均 ≤ Mqⁿ",
-    "assumptions": "0<b<a<L，外边界为零，误差场在闭矩形连续、内部调和。M≥0。",
-    "argument": "两条仿射权重在各自区间内不超过一。"
+    "formula": "|Uₙ|, |Vₙ| ≤ M qⁿ",
+    "assumptions": "0 < b < a < L, zero exterior errors, continuous fields on each closed box, harmonic inside and M ≥ 0.",
+    "argument": "Use each barrier throughout its closed rectangle."
   },
   "DDM.Strips.uniform_zero": {
-    "formula": "Uₙ→0，Vₙ→0，一致收敛",
-    "assumptions": "0<b<a<L，外边界为零，误差场在闭矩形连续、内部调和。M≥0。",
-    "argument": "同一个几何数列界控制横纵坐标。"
+    "formula": "Uₙ ⇉ 0, Vₙ ⇉ 0",
+    "assumptions": "0 < b < a < L, zero exterior errors, continuous fields on each closed box, harmonic inside and M ≥ 0.",
+    "argument": "Choose a common iteration count using the geometric bound."
   },
   "DDM.Alternating.delta": {
     "formula": "δUₙ=Uₙ−Uₙ₊₁",
-    "assumptions": "两个重叠矩形，已有连续调和的局部解列，外边值逐轮不变，重叠部分的上下边值相容。",
-    "argument": "符号与原文相反，后续估计取绝对值。"
+    "assumptions": "Two overlapping rectangles with continuous local harmonic solutions, fixed external data and matching horizontal values on the overlap.",
+    "argument": "Subtract two consecutive solutions on the same side."
   },
   "DDM.Alternating.horizontal": {
-    "formula": "相邻轮次上下边数据相同",
-    "assumptions": "两个重叠矩形，已有连续调和的局部解列，外边值逐轮不变，重叠部分的上下边值相容。",
-    "argument": "外边值可以随空间位置变化。"
+    "formula": "Fixed data on the top and bottom",
+    "assumptions": "Two overlapping rectangles with continuous local harmonic solutions, fixed external data and matching horizontal values on the overlap.",
+    "argument": "Record equality of top and bottom values between rounds."
   },
   "DDM.Alternating.Alternates": {
-    "formula": "先左后右，左右边值固定",
-    "assumptions": "两个重叠矩形，已有连续调和的局部解列，外边值逐轮不变，重叠部分的上下边值相容。",
-    "argument": "只要求局部问题和边界相容，不假设全域真解或收敛。"
+    "formula": "Left then right with fixed exterior data",
+    "assumptions": "Two overlapping rectangles with continuous local harmonic solutions, fixed external data and matching horizontal values on the overlap.",
+    "argument": "Specify fixed exterior data and the order of both transfers."
   },
   "DDM.Alternating.curvature_sub": {
     "formula": "D²(u−v)=D²u−D²v",
-    "assumptions": "两个重叠矩形，已有连续调和的局部解列，外边值逐轮不变，重叠部分的上下边值相容。",
-    "argument": "两组邻域取交集，分别做差。"
+    "assumptions": "Two overlapping rectangles with continuous local harmonic solutions, fixed external data and matching horizontal values on the overlap.",
+    "argument": "Subtract the local derivative witnesses."
   },
   "DDM.Alternating.narrower": {
-    "formula": "调和性限制到子矩形",
-    "assumptions": "两个重叠矩形，已有连续调和的局部解列，外边值逐轮不变，重叠部分的上下边值相容。",
-    "argument": "沿用连续性和内部两条坐标线导数。"
+    "formula": "Δu = 0 on a box ⇒ Δu = 0 on a subbox",
+    "assumptions": "Two overlapping rectangles with continuous local harmonic solutions, fixed external data and matching horizontal values on the overlap.",
+    "argument": "Restrict continuity and the two coordinate identities."
   },
   "DDM.Alternating.difference": {
     "formula": "Δ(u−v)=0",
-    "assumptions": "两个重叠矩形，已有连续调和的局部解列，外边值逐轮不变，重叠部分的上下边值相容。",
-    "argument": "相减的二阶导数和仍为零。"
+    "assumptions": "Two overlapping rectangles with continuous local harmonic solutions, fixed external data and matching horizontal values on the overlap.",
+    "argument": "Subtract opposing curvatures in both directions."
   },
   "DDM.Alternating.increments": {
     "formula": "Alternates(U,V) ⇒ Exchange(δU,δV)",
-    "assumptions": "两个重叠矩形，已有连续调和的局部解列，外边值逐轮不变，重叠部分的上下边值相容。",
-    "argument": "固定外边值做差为零，传递条件按轮次相减。"
+    "assumptions": "Two overlapping rectangles with continuous local harmonic solutions, fixed external data and matching horizontal values on the overlap.",
+    "argument": "Cancel fixed exterior data and subtract both transmission identities."
   },
   "DDM.Alternating.initial": {
-    "formula": "存在 M≥0 控制 |δU₀(a,y)|",
-    "assumptions": "两个重叠矩形，已有连续调和的局部解列，外边值逐轮不变，重叠部分的上下边值相容。",
-    "argument": "在紧致左矩形上取绝对值最大值。"
+    "formula": "∃ M ≥ 0, |δU₀(a,y)| ≤ M",
+    "assumptions": "Two overlapping rectangles with continuous local harmonic solutions, fixed external data and matching horizontal values on the overlap.",
+    "argument": "Take a maximum on the compact incoming edge."
   },
   "DDM.Alternating.series": {
     "formula": "|Uₙ−u|≤Mqⁿ/(1−q)",
-    "assumptions": "0<b<a<L，H>0，存在满足局部调和条件、相容边界和交替传值的解列。",
-    "argument": "只需在任意集合上有逐轮几何增量界且 0≤q<1。先用实数完备性取逐点极限，再用几何尾和控制同一个轮数。"
+    "assumptions": "0 < b < a < L, H > 0. Assume local harmonic sequences with compatible boundary data and alternating exchange.",
+    "argument": "Bound each pointwise series by the same geometric tail and pass to the uniform limit."
   },
   "DDM.Alternating.overlap_bound": {
-    "formula": "|Uₙ−Vₙ|≤M 在重叠区",
-    "assumptions": "0<b<a<L，H>0，存在满足局部调和条件、相容边界和交替传值的解列。",
-    "argument": "若 a 处增量至多 M，另三边差为零，对差场用常数屏障。"
+    "formula": "|Uₙ−Vₙ| ≤ M on the overlap",
+    "assumptions": "0 < b < a < L, H > 0. Assume local harmonic sequences with compatible boundary data and alternating exchange.",
+    "argument": "Control the boundary discrepancy by one successive update and apply comparison."
   },
   "DDM.Alternating.glue": {
-    "formula": "Uₙ→u，Vₙ→v，u=v 于 [b,a]×[0,H]",
-    "assumptions": "0<b<a<L，H>0，存在满足局部调和条件、相容边界和交替传值的解列。",
-    "argument": "由增量和几何级数取两个连续极限，再将同轮两域差的上界送到零。"
+    "formula": "Uₙ ⇉ u, Vₙ ⇉ v, u = v on [b,a] × [0,H]",
+    "assumptions": "0 < b < a < L, H > 0. Assume local harmonic sequences with compatible boundary data and alternating exchange.",
+    "argument": "Pass the mismatch bound to the limit on the entire overlap."
   },
   "DDM.VonNeumann.step": {
     "formula": "Tx = P_B(P_A x)",
-    "assumptions": "实内积空间，A 和 B 都有正交投影。",
-    "argument": "按式 (8) 合并两个半步。"
+    "assumptions": "Real inner product space with orthogonal projections onto A and B.",
+    "argument": "Compose the two half projections in the stated order."
   },
   "DDM.VonNeumann.member": {
     "formula": "Tx ∈ B",
-    "assumptions": "实内积空间，A 和 B 都有正交投影。",
-    "argument": "最外层投影的值必在其子空间中。"
+    "assumptions": "Real inner product space with orthogonal projections onto A and B.",
+    "argument": "The outer projection lands in its own subspace."
   },
   "DDM.VonNeumann.inner_keep": {
     "formula": "y∈A ⇒ ⟨P_A x,y⟩ = ⟨x,y⟩",
-    "assumptions": "实内积空间，A 和 B 都有正交投影。",
-    "argument": "将正交投影的残差与 y 的内积展开。"
+    "assumptions": "Real inner product space with orthogonal projections onto A and B.",
+    "argument": "Pair the orthogonal remainder with a vector in the subspace."
   },
   "DDM.VonNeumann.symmetric": {
     "formula": "x,y∈B ⇒ ⟨Tx,y⟩ = ⟨Ty,x⟩",
-    "assumptions": "实内积空间，A 和 B 都有正交投影。",
-    "argument": "两边依次改写成两个 A 投影的内积。"
+    "assumptions": "Real inner product space with orthogonal projections onto A and B.",
+    "argument": "Rewrite each side as an inner product of projected vectors."
   },
   "DDM.VonNeumann.energy_le": {
     "formula": "‖Tx‖² ≤ ‖x‖²",
-    "assumptions": "实内积空间，A 和 B 都有正交投影。",
-    "argument": "连续使用两次正交投影的范数界。"
+    "assumptions": "Real inner product space with orthogonal projections onto A and B.",
+    "argument": "Use the norm bound for each projection."
   },
   "DDM.VonNeumann.adjacent": {
     "formula": "x∈B ⇒ ‖Tx‖² ≤ ⟨Tx,x⟩",
-    "assumptions": "实内积空间，A 和 B 都有正交投影。",
-    "argument": "右端等于 ‖P_A x‖²，下一次投影不增加它。"
+    "assumptions": "Real inner product space with orthogonal projections onto A and B.",
+    "argument": "Express the pairing as a squared projection norm and bound the next projection."
   },
   "DDM.VonNeumann.inner_bound": {
     "formula": "x∈B ⇒ ‖Tʲx‖² ≤ ⟨Tʲx,x⟩",
-    "assumptions": "实内积空间，A、B 可正交投影。距离估计从第一整轮后开始。",
-    "argument": "以间隔零和一为起点，把内积一端的一个 T 移到另一端，归纳间隔减少二。"
+    "assumptions": "Real inner product space with projections onto A and B. The distance estimate starts after the first sweep.",
+    "argument": "Move projections between the two arguments and use monotonicity."
   },
   "DDM.VonNeumann.distance_sq": {
     "formula": "m≥n≥1 ⇒ ‖xₘ−xₙ‖² ≤ ‖xₙ‖²−‖xₘ‖²",
-    "assumptions": "实内积空间，A、B 可正交投影。距离估计从第一整轮后开始。",
-    "argument": "从第 n 项再迭代 m−n 轮，用前条估计展开距离平方。"
+    "assumptions": "Real inner product space with projections onto A and B. The distance estimate starts after the first sweep.",
+    "argument": "Expand the squared norm of a difference and use the pairing estimate."
   },
   "DDM.VonNeumann.cauchy": {
-    "formula": "(Tⁿx) 是 Cauchy 列",
-    "assumptions": "实内积空间，A、B 可正交投影。距离估计从第一整轮后开始。",
-    "argument": "能量单调有下界，取与下确界相差小于 ε² 的一项，控制所有后续距离。"
+    "formula": "(Tⁿx) is Cauchy",
+    "assumptions": "Real inner product space with projections onto A and B. The distance estimate starts after the first sweep.",
+    "argument": "Convergence of the decreasing energy controls arbitrary later pairs."
   },
   "DDM.VonNeumann.fixed_mem": {
     "formula": "Tz=z ⇒ z∈A∩B",
-    "assumptions": "实内积空间，A、B 可正交投影。交集投影和收敛结论另要求完备。",
-    "argument": "等范数迫使第一个投影的正交残差为零，第二个投影保证属于 B。"
+    "assumptions": "Real inner product space with projections onto A and B. Intersection projection and convergence use completeness.",
+    "argument": "Use equality of projection energies to eliminate both remainders."
   },
   "DDM.VonNeumann.invariant": {
     "formula": "y∈A∩B ⇒ ⟨Tⁿx,y⟩ = ⟨x,y⟩",
-    "assumptions": "实内积空间，A、B 可正交投影。交集投影和收敛结论另要求完备。",
-    "argument": "两次应用投影内积不变性，再对轮数归纳。"
+    "assumptions": "Real inner product space with projections onto A and B. Intersection projection and convergence use completeness.",
+    "argument": "Pair each update with a vector in both subspaces."
   },
   "DDM.VonNeumann.closed": {
     "formula": "A = {x | P_A x = x}",
-    "assumptions": "实内积空间，A、B 可正交投影。交集投影和收敛结论另要求完备。",
-    "argument": "写成恒等映射与连续投影的等值集。"
+    "assumptions": "Real inner product space with projections onto A and B. Intersection projection and convergence use completeness.",
+    "argument": "Intersect the two closed projection ranges."
   },
   "DDM.VonNeumann.projectable": {
-    "formula": "P_(A∩B) 存在",
-    "assumptions": "实内积空间，A、B 可正交投影。交集投影和收敛结论另要求完备。",
-    "argument": "闭集的交仍闭，在完备空间中得到子空间完备性并使用 Mathlib 投影存在定理。"
+    "formula": "P_(A∩B) exists",
+    "assumptions": "Real inner product space with projections onto A and B. Intersection projection and convergence use completeness.",
+    "argument": "Use completeness of the closed intersection."
   },
   "DDM.VonNeumann.convergence": {
-    "formula": "Tⁿx → P_(A∩B)x，P_A Tⁿx → P_(A∩B)x",
-    "assumptions": "实内积空间，A、B 可正交投影。交集投影和收敛结论另要求完备。",
-    "argument": "完备性给出极限。连续性说明它是不动点。传递内积不变量，得到正交投影刻画。"
+    "formula": "Tⁿx → P_(A∩B)x, P_A Tⁿx → P_(A∩B)x",
+    "assumptions": "Real inner product space with projections onto A and B. Intersection projection and convergence use completeness.",
+    "argument": "Take the Cauchy limit, establish invariance and identify its orthogonal projection."
   },
   "DDM.VonNeumann.schwarz_limit": {
     "formula": "Sⁿx → P_(A⊥∩B⊥)x",
-    "assumptions": "实 Hilbert 空间，A、B 可正交投影。误差每轮先校正 A，再校正 B。",
-    "argument": "将每个校正 I−P 替换为正交补投影，再用两投影定理。"
+    "assumptions": "Real Hilbert space. Correct first in A and then in B using orthogonal projections.",
+    "argument": "Interpret each correction as projection onto an orthogonal complement."
   },
   "DDM.VonNeumann.schwarz_zero_iff": {
     "formula": "(∀x, Sⁿx → 0) ↔ A⊥∩B⊥ = {0}",
-    "assumptions": "实 Hilbert 空间，A、B 可正交投影。误差每轮先校正 A，再校正 B。",
-    "argument": "必要性在交集内取初值，用极限唯一性。充分性用极限属于零子空间。"
+    "assumptions": "Real Hilbert space. Correct first in A and then in B using orthogonal projections.",
+    "argument": "Test all starting errors against the limiting projection."
   },
   "DDM.VonNeumann.schwarz_dense_iff": {
     "formula": "(∀x, Sⁿx → 0) ↔ closure(A+B) = H",
-    "assumptions": "实 Hilbert 空间，A、B 可正交投影。误差每轮先校正 A，再校正 B。",
-    "argument": "公共正交补等于和的正交补，由双正交补等于闭包双向换算。"
+    "assumptions": "Real Hilbert space. Correct first in A and then in B using orthogonal projections.",
+    "argument": "Identify the common orthogonal complement with the orthogonal complement of the sum."
   },
   "DDM.VonNeumann.Best": {
-    "formula": "y−x∈A，∀v∈A, ‖y‖≤‖x+v‖",
-    "assumptions": "实内积空间，局部校正子空间有正交投影。两列极限要求空间完备并逐轮精确最小化。",
-    "argument": "定义可行集与目标。没有预先指定选择投影算法。"
+    "formula": "y−x∈A, ∀v∈A, ‖y‖≤‖x+v‖",
+    "assumptions": "Real inner product space with projectable correction spaces. For the limit assume completeness and exact minimization at every step.",
+    "argument": "Quantify over all competing corrections from the subspace."
   },
   "DDM.VonNeumann.splitting": {
     "formula": "v∈A ⇒ ‖x+v‖²=‖x−P_A x‖²+‖P_A x+v‖²",
-    "assumptions": "实内积空间，局部校正子空间有正交投影。两列极限要求空间完备并逐轮精确最小化。",
-    "argument": "第二个加数对应的向量在 A 中，故交叉项消失。"
+    "assumptions": "Real inner product space with projectable correction spaces. For the limit assume completeness and exact minimization at every step.",
+    "argument": "Separate the orthogonal remainder from the admissible correction error."
   },
   "DDM.VonNeumann.best_iff": {
     "formula": "Best(A,x,y) ↔ y=x−P_A x",
-    "assumptions": "实内积空间，局部校正子空间有正交投影。两列极限要求空间完备并逐轮精确最小化。",
-    "argument": "与可行校正 −P_A x 比较，能量的非负余项只能为零。反向直接用能量公式。"
+    "assumptions": "Real inner product space with projectable correction spaces. For the limit assume completeness and exact minimization at every step.",
+    "argument": "Use the exact square identity and a zero-gap competitor."
   },
   "DDM.VonNeumann.minimizing_limit": {
     "formula": "xₙ,yₙ → P_(A⊥∩B⊥)x₀",
-    "assumptions": "实内积空间，局部校正子空间有正交投影。两列极限要求空间完备并逐轮精确最小化。",
-    "argument": "分别把两步最小化转成投影，归纳识别迭代轨道，再用两投影极限。"
+    "assumptions": "Real inner product space with projectable correction spaces. For the limit assume completeness and exact minimization at every step.",
+    "argument": "Replace both minimizing steps with projections and pass to the limit."
   },
   "DDM.Interior.pt": {
     "formula": "(x,y) ↦ x+iy",
-    "argument": "用实部和虚部编码笛卡尔坐标。",
-    "assumptions": "复函数在开邻域内全纯。曲线沿实参数，平面点写成 x+iy。"
+    "argument": "Embed the real coordinate pair as x + iy.",
+    "assumptions": "A holomorphic function on a neighborhood, real parameters and the coordinate z = x + iy."
   },
   "DDM.Interior.val": {
     "formula": "u(x,y)=Re F(x+iy)",
-    "argument": "取实部得到实值场。",
-    "assumptions": "复函数在开邻域内全纯。曲线沿实参数，平面点写成 x+iy。"
+    "argument": "Evaluate the real part in complex coordinates.",
+    "assumptions": "A holomorphic function on a neighborhood, real parameters and the coordinate z = x + iy."
   },
   "DDM.Interior.pt_continuous": {
-    "formula": "pt 连续",
-    "argument": "实嵌入、加法和常数乘法保持连续。",
-    "assumptions": "复函数在开邻域内全纯。曲线沿实参数，平面点写成 x+iy。"
+    "formula": "pt is continuous",
+    "argument": "Combine the real embedding with addition and multiplication by i.",
+    "assumptions": "A holomorphic function on a neighborhood, real parameters and the coordinate z = x + iy."
   },
   "DDM.Interior.along": {
     "formula": "u″(t)=Re(F″(b+tc)c²)",
-    "argument": "两次对复仿射参数求导再取实部，使用邻域相等转移导数。",
-    "assumptions": "复函数在开邻域内全纯。曲线沿实参数，平面点写成 x+iy。"
+    "argument": "Differentiate the complex affine parametrization twice and take real parts.",
+    "assumptions": "A holomorphic function on a neighborhood, real parameters and the coordinate z = x + iy."
   },
   "DDM.Interior.chart": {
     "formula": "uₓₓ+uᵧᵧ=0",
-    "argument": "沿 1 和 i 求曲率，两项因 i²=−1 抵消。",
-    "assumptions": "复函数在开邻域内全纯。曲线沿实参数，平面点写成 x+iy。"
+    "argument": "Compare the directions 1 and i using i² = −1.",
+    "assumptions": "A holomorphic function on a neighborhood, real parameters and the coordinate z = x + iy."
   },
   "DDM.Interior.entire": {
-    "formula": "F 整 ⇒ Re F 调和",
-    "argument": "在全平面应用局部计算，再对闭矩形限制连续性。",
-    "assumptions": "复函数在开邻域内全纯。曲线沿实参数，平面点写成 x+iy。"
+    "formula": "F entire ⇒ Re F harmonic",
+    "argument": "Restrict the chart to a closed rectangle.",
+    "assumptions": "A holomorphic function on a neighborhood, real parameters and the coordinate z = x + iy."
   },
   "DDM.Interior.complete_on": {
-    "formula": "一致 Cauchy ⇒ 一致收敛",
-    "argument": "逐点用完备性，再用一致 Cauchy 条件升级为一致收敛。",
-    "assumptions": "整函数列的实部在给定集合上一致收敛。在集合内点取小圆盘。"
+    "formula": "Uniformly Cauchy ⇒ uniformly convergent",
+    "argument": "Take pointwise limits by completeness and upgrade using uniform Cauchy control.",
+    "assumptions": "Real parts of entire functions converge uniformly on a set. Use a small disk around an interior point."
   },
   "DDM.Interior.offset": {
     "formula": "F(z+w)−F(z)",
-    "argument": "去掉中心常数，固定虚部的任意加法常数。",
-    "assumptions": "整函数列的实部在给定集合上一致收敛。在集合内点取小圆盘。"
+    "argument": "Subtract the central value to fix the imaginary constant.",
+    "assumptions": "Real parts of entire functions converge uniformly on a set. Use a small disk around an interior point."
   },
   "DDM.Interior.inner_control": {
-    "formula": "大盘实部差 < ε/4 ⇒ 半径减半后归零复值差 < ε",
-    "argument": "两次实部误差相减后至多 ε/2，套用 Borel–Carathéodory。",
-    "assumptions": "整函数列的实部在给定集合上一致收敛。在集合内点取小圆盘。"
+    "formula": "Real gap < ε/4 on disk ⇒ normalized gap < ε on half disk",
+    "argument": "Bound the centered real gap and apply Borel–Carathéodory on the half disk.",
+    "assumptions": "Real parts of entire functions converge uniformly on a set. Use a small disk around an interior point."
   },
   "DDM.Interior.recover": {
-    "formula": "u=Re G 于内点的某个邻域",
-    "argument": "归零后的一致 Cauchy 列在小盘全纯收敛，平移并补回实常数。",
-    "assumptions": "整函数列的实部在给定集合上一致收敛。在集合内点取小圆盘。"
+    "formula": "u = Re G near the interior point",
+    "argument": "Take the limit on a smaller disk and restore the center and real constant.",
+    "assumptions": "Real parts of entire functions converge uniformly on a set. Use a small disk around an interior point."
   },
   "DDM.Interior.limit": {
-    "formula": "Re Fₙ ⇉ u ⇒ u 调和",
-    "argument": "边界连续性由一致收敛得到，在每个内点用局部全纯表示。",
-    "assumptions": "整函数列的实部在给定集合上一致收敛。在集合内点取小圆盘。"
+    "formula": "Re Fₙ ⇉ u ⇒ u harmonic",
+    "argument": "Use continuity of the uniform limit and local holomorphic representatives inside.",
+    "assumptions": "Real parts of entire functions converge uniformly on a set. Use a small disk around an interior point."
   },
   "DDM.Edge.Lift": {
-    "formula": "x=w 取 f，另外三边取 0",
-    "argument": "要求存在整函数，在指定边有给定实部，在另三边实部为零。",
-    "assumptions": "边长 h>0，带方向的法向距离 w≠0。"
+    "formula": "f on x = w, 0 on three other sides",
+    "argument": "Require an entire representative with the prescribed real part on one side and zero on the other three.",
+    "assumptions": "Edge length h > 0 and signed normal distance w ≠ 0."
   },
   "DDM.Edge.zero": {
     "formula": "Lift(0)",
-    "argument": "取零整函数。",
-    "assumptions": "边长 h>0，带方向的法向距离 w≠0。"
+    "argument": "Take the zero entire function.",
+    "assumptions": "Edge length h > 0 and signed normal distance w ≠ 0."
   },
   "DDM.Edge.add": {
     "formula": "Lift(f),Lift(g) ⇒ Lift(f+g)",
-    "argument": "把两个整函数相加并核对边值。",
-    "assumptions": "边长 h>0，带方向的法向距离 w≠0。"
+    "argument": "Add representatives and check their traces.",
+    "assumptions": "Edge length h > 0 and signed normal distance w ≠ 0."
   },
   "DDM.Edge.scale": {
     "formula": "Lift(f) ⇒ Lift(cf)",
-    "argument": "实数因子可与取实部交换。",
-    "assumptions": "边长 h>0，带方向的法向距离 w≠0。"
+    "argument": "Real multiplication commutes with taking real parts.",
+    "assumptions": "Edge length h > 0 and signed normal distance w ≠ 0."
   },
   "DDM.Edge.angle": {
     "formula": "θ=πt/h",
-    "argument": "把一条边重标度到 [0,π]。",
-    "assumptions": "边长 h>0，带方向的法向距离 w≠0。"
+    "argument": "Scale the edge to [0,π].",
+    "assumptions": "Edge length h > 0 and signed normal distance w ≠ 0."
   },
   "DDM.Edge.mode": {
-    "formula": "sinh(kx) sin(ky) / sinh(kw)，k=nπ/h",
-    "argument": "非零频率以实指数之差归一化，利用 sin(nπ)=0。",
-    "assumptions": "边长 h>0，带方向的法向距离 w≠0。"
+    "formula": "sinh(kx) sin(ky) / sinh(kw), k=nπ/h",
+    "argument": "Normalize a difference of exponentials and use the vanishing sine at integer multiples of π.",
+    "assumptions": "Edge length h > 0 and signed normal distance w ≠ 0."
   },
   "DDM.Edge.Family": {
     "formula": "∀n, Lift(sin(nθ) f)",
-    "argument": "把频率和待检验的权函数分开。",
-    "assumptions": "边长 h>0，w≠0。最终边值函数连续且在两个端点为零。"
+    "argument": "Separate the mode from its multiplier.",
+    "assumptions": "h > 0, w ≠ 0. The target trace is continuous and vanishes at both ends."
   },
   "DDM.Edge.multipliers": {
-    "formula": "f↦af 保持 Family",
-    "argument": "用可加性、缩放和复合验证实子代数公理。",
-    "assumptions": "边长 h>0，w≠0。最终边值函数连续且在两个端点为零。"
+    "formula": "f ↦ af preserves Family",
+    "argument": "Check closure under addition, scaling and composition of multipliers.",
+    "assumptions": "h > 0, w ≠ 0. The target trace is continuous and vanishes at both ends."
   },
   "DDM.Edge.cosine": {
     "formula": "C(t)=cos θ",
-    "argument": "角度函数连续，故余弦是边上的连续函数。",
-    "assumptions": "边长 h>0，w≠0。最终边值函数连续且在两个端点为零。"
+    "argument": "Compose the continuous angle with cosine.",
+    "assumptions": "h > 0, w ≠ 0. The target trace is continuous and vanishes at both ends."
   },
   "DDM.Edge.cos_mem": {
     "formula": "sin(nθ)cos θ=(sin((n+1)θ)+sin((n−1)θ))/2",
-    "argument": "从相邻两个频率的延拓相加缩放得到。",
-    "assumptions": "边长 h>0，w≠0。最终边值函数连续且在两个端点为零。"
+    "argument": "Combine neighboring sine modes by a trigonometric identity.",
+    "assumptions": "h > 0, w ≠ 0. The target trace is continuous and vanishes at both ends."
   },
   "DDM.Edge.phase_mem": {
     "formula": "0≤θ≤π",
-    "argument": "正斜率保持边端点给出的区间。",
-    "assumptions": "边长 h>0，w≠0。最终边值函数连续且在两个端点为零。"
+    "argument": "Use the positive scale and the endpoint bounds.",
+    "assumptions": "h > 0, w ≠ 0. The target trace is continuous and vanishes at both ends."
   },
   "DDM.Edge.separates": {
     "formula": "x≠y ⇒ cos θ(x)≠cos θ(y)",
-    "argument": "余弦在 [0,π] 严格递减，角度映射单射。",
-    "assumptions": "边长 h>0，w≠0。最终边值函数连续且在两个端点为零。"
+    "argument": "Cosine decreases strictly on [0,π] and the angle is injective.",
+    "assumptions": "h > 0, w ≠ 0. The target trace is continuous and vanishes at both ends."
   },
   "DDM.Edge.weighted": {
-    "formula": "sin θ · g 可任意一致逼近",
-    "argument": "用 Stone–Weierstrass 逼近 g，乘上绝对值不超过一的正弦。",
-    "assumptions": "边长 h>0，w≠0。最终边值函数连续且在两个端点为零。"
+    "formula": "sin θ · g admits uniform approximation",
+    "argument": "Apply Stone–Weierstrass to the multiplier and use the unit bound on sine.",
+    "assumptions": "h > 0, w ≠ 0. The target trace is continuous and vanishes at both ends."
   },
   "DDM.Edge.approximate": {
-    "formula": "∀ε>0, ∃ 可延拓 g, |g−f|<ε",
-    "argument": "取分母 max(sin θ, ε/2−|f|)，端点和内部均严格正。分母改变处 |f| 小，再分配一半误差给乘子逼近。",
-    "assumptions": "边长 h>0，w≠0。最终边值函数连续且在两个端点为零。"
+    "formula": "∀ ε > 0, ∃ liftable g with |g−f| < ε",
+    "argument": "Use a positive denominator equal to the larger of sine and half the tolerance minus the data magnitude. Allocate half the tolerance to the multiplier.",
+    "assumptions": "h > 0, w ≠ 0. The target trace is continuous and vanishes at both ends."
   },
   "DDM.Boundary.Data": {
     "formula": "p(0)=f(l),p(H)=g(l),q(0)=f(r),q(H)=g(r)",
-    "argument": "p、q 为左右，f、g 为上下中的下边与上边。分别要求边上连续。",
-    "assumptions": "l<r、高度 H>0，四条边上的数据各自连续且角点取值相容。"
+    "argument": "Prescribe continuous left, right, bottom and top traces agreeing at all corners.",
+    "assumptions": "l < r, H > 0. The four boundary functions are continuous and agree at the corners."
   },
   "DDM.Boundary.Near": {
-    "formula": "F 整，四边实部误差均小于 ε",
-    "argument": "直接检验四条边，无需内点真值。",
-    "assumptions": "l<r、高度 H>0，四条边上的数据各自连续且角点取值相容。"
+    "formula": "F entire, boundary error of Re F < ε on four edges",
+    "argument": "Check the real part directly on each of the four sides.",
+    "assumptions": "l < r, H > 0. The four boundary functions are continuous and agree at the corners."
   },
   "DDM.Boundary.vertical": {
     "formula": "G(z)=F(z−l)",
-    "argument": "平移后用带方向的边距处理左右两边。",
-    "assumptions": "l<r、高度 H>0，四条边上的数据各自连续且角点取值相容。"
+    "argument": "Translate the normal coordinate and allow signed edge distances.",
+    "assumptions": "l < r, H > 0. The four boundary functions are continuous and agree at the corners."
   },
   "DDM.Boundary.horizontal": {
     "formula": "G(z)=F(b+i(z−l))",
-    "argument": "把 x−l 变成虚部，b−y 变成实部。",
-    "assumptions": "l<r、高度 H>0，四条边上的数据各自连续且角点取值相容。"
+    "argument": "Rotate the coordinates and translate the target edge.",
+    "assumptions": "l < r, H > 0. The four boundary functions are continuous and agree at the corners."
   },
   "DDM.Boundary.corners_zero": {
     "formula": "R=P+Q+A+B",
-    "argument": "每条边上恰好只可能有一个非零贡献。",
-    "assumptions": "l<r、高度 H>0，四条边上的数据各自连续且角点取值相容。"
+    "argument": "On each edge at most one lift contributes a nonzero value.",
+    "assumptions": "l < r, H > 0. The four boundary functions are continuous and agree at the corners."
   },
   "DDM.Boundary.bilinear": {
     "formula": "a+B(x−l)+Cy+2D(x−l)y",
-    "argument": "以常数项、一次项和复二次项的实部匹配四个角。",
-    "assumptions": "l<r、高度 H>0，四条边上的数据各自连续且角点取值相容。"
+    "argument": "Fit the corners using constant, linear and mixed quadratic terms.",
+    "assumptions": "l < r, H > 0. The four boundary functions are continuous and agree at the corners."
   },
   "DDM.Boundary.prepare": {
     "formula": "∀ε>0,∃F, Near ε F",
-    "argument": "减去双线性项，使四个角取零，逐边逼近后加回。",
-    "assumptions": "l<r、高度 H>0，四条边上的数据各自连续且角点取值相容。"
+    "argument": "Remove the corner interpolant, approximate the four residual traces and add it back.",
+    "assumptions": "l < r, H > 0. The four boundary functions are continuous and agree at the corners."
   },
   "DDM.Dirichlet.Solves": {
-    "formula": "Δu=0，u 在四边分别取 p,q,f,g",
-    "argument": "用闭矩形连续性与内点沿坐标的相反二阶导数定义调和性。",
-    "assumptions": "0≤l<r，H>0。存在性要求四边连续且角点相容。"
+    "formula": "Δu = 0, edge traces p,q,f,g",
+    "argument": "Require a harmonic field with the prescribed traces on all sides.",
+    "assumptions": "0 ≤ l < r, H > 0. Existence uses continuous compatible boundary data."
   },
   "DDM.Dirichlet.stability": {
-    "formula": "‖u−v‖∞ ≤ 边界误差界 M",
-    "argument": "对差应用矩形比较原理，以常数为上下屏障。",
-    "assumptions": "0≤l<r，H>0。存在性要求四边连续且角点相容。"
+    "formula": "‖u−v‖∞ ≤ boundary bound M",
+    "argument": "Compare the difference with constant barriers of both signs.",
+    "assumptions": "0 ≤ l < r, H > 0. Existence uses continuous compatible boundary data."
   },
   "DDM.Dirichlet.unique": {
-    "formula": "相同四边数据 ⇒ u=v 于闭矩形",
-    "argument": "令稳定性估计中的 M 为零。",
-    "assumptions": "0≤l<r，H>0。存在性要求四边连续且角点相容。"
+    "formula": "Identical side data ⇒ u = v on the box",
+    "argument": "Apply stability with zero boundary difference.",
+    "assumptions": "0 ≤ l < r, H > 0. Existence uses continuous compatible boundary data."
   },
   "DDM.Dirichlet.exists_solution": {
     "formula": "Data ⇒ ∃u, Solves(u)",
-    "argument": "边界逼近精度取 1/(n+1)，经最大值原理得到全域一致 Cauchy 列，再恢复内点调和性。",
-    "assumptions": "0≤l<r，H>0。存在性要求四边连续且角点相容。"
+    "argument": "Use edge accuracy 1/(n+1), transfer the Cauchy bound into the box and recover harmonicity.",
+    "assumptions": "0 ≤ l < r, H > 0. Existence uses continuous compatible boundary data."
   },
   "DDM.Dirichlet.well_posed": {
-    "formula": "∃u, Solves(u) 且任一解在矩形上等于 u",
-    "argument": "组合存在性和零差比较。",
-    "assumptions": "0≤l<r，H>0。存在性要求四边连续且角点相容。"
+    "formula": "∃ u solving the problem uniquely on the box",
+    "argument": "Combine existence with uniqueness on the closed box.",
+    "assumptions": "0 ≤ l < r, H > 0. Existence uses continuous compatible boundary data."
   },
   "DDM.Dirichlet.trace": {
-    "formula": "y↦u(x,y) 连续",
-    "argument": "将闭矩形上的连续函数沿线段限制。",
-    "assumptions": "0≤l<r，H>0，调和函数列在闭矩形上一致收敛。"
+    "formula": "y ↦ u(x,y) is continuous",
+    "argument": "Restrict the field to a vertical segment.",
+    "assumptions": "0 ≤ l < r, H > 0. Harmonic functions converge uniformly on the closed box."
   },
   "DDM.Dirichlet.data_of_continuous": {
-    "formula": "连续 u ⇒ 其四条边值满足 Data",
-    "argument": "坐标嵌入连续，角点取的是同一点。",
-    "assumptions": "0≤l<r，H>0，调和函数列在闭矩形上一致收敛。"
+    "formula": "u continuous ⇒ its four traces satisfy Data",
+    "argument": "Use continuity of the coordinate maps and equality at common corners.",
+    "assumptions": "0 ≤ l < r, H > 0. Harmonic functions converge uniformly on the closed box."
   },
   "DDM.Dirichlet.uniform_limit": {
-    "formula": "uₙ 调和且 uₙ ⇉ u ⇒ u 调和",
-    "argument": "对 u 的边值解新问题，比较每一项与新解，极限唯一性给出相等，转移内点导数。",
-    "assumptions": "0≤l<r，H>0，调和函数列在闭矩形上一致收敛。"
+    "formula": "uₙ harmonic and uₙ ⇉ u ⇒ u harmonic",
+    "argument": "Solve for the limiting boundary values. Stability identifies that solution with the uniform limit, so the local derivatives transfer.",
+    "assumptions": "0 ≤ l < r, H > 0. Harmonic functions converge uniformly on the closed box."
   },
   "DDM.Rectangle.Valid": {
-    "formula": "t∈C[0,H]，t(0)=f(a)，t(H)=g(a)",
-    "argument": "把连续性和角点条件同时编码。",
-    "assumptions": "0<b<a<L，H>0。初始右迹 t 与连续外边值相容，四角取值一致。"
+    "formula": "t∈C[0,H], t(0)=f(a), t(H)=g(a)",
+    "argument": "Record continuity and agreement at the two endpoints.",
+    "assumptions": "0 < b < a < L, H > 0. Continuous exterior data agree at corners and the initial trace matches both endpoints."
   },
   "DDM.Rectangle.Run": {
-    "formula": "U₀(a)=t，Vₙ(b)=Uₙ(b)，Uₙ₊₁(a)=Vₙ(a)",
-    "argument": "要求逐轮满足两边局部 Dirichlet 问题。",
-    "assumptions": "0<b<a<L，H>0。初始右迹 t 与连续外边值相容，四角取值一致。"
+    "formula": "U₀(a)=t, Vₙ(b)=Uₙ(b), Uₙ₊₁(a)=Vₙ(a)",
+    "argument": "Require the initial left solve and the right and next left solves at each index.",
+    "assumptions": "0 < b < a < L, H > 0. Continuous exterior data agree at corners and the initial trace matches both endpoints."
   },
   "DDM.Rectangle.valid_trace": {
-    "formula": "y↦u(x,y) 合法",
-    "argument": "从闭矩形上的连续性及上下边界取值推出。",
-    "assumptions": "0<b<a<L，H>0。初始右迹 t 与连续外边值相容，四角取值一致。"
+    "formula": "y ↦ u(x,y) is admissible",
+    "argument": "Use continuity on the box and the horizontal boundary identities.",
+    "assumptions": "0 < b < a < L, H > 0. Continuous exterior data agree at corners and the initial trace matches both endpoints."
   },
   "DDM.Rectangle.generate": {
-    "formula": "∃ U V，Run U V",
-    "argument": "用 Dirichlet 存在性选取左右解，每轮抽取新的合法迹再递归。",
-    "assumptions": "0<b<a<L，H>0。初始右迹 t 与连续外边值相容，四角取值一致。"
+    "formula": "∃ U V, Run U V",
+    "argument": "Select the two local solves recursively, carrying a new compatible trace between them.",
+    "assumptions": "0 < b < a < L, H > 0. Continuous exterior data agree at corners and the initial trace matches both endpoints."
   },
   "DDM.Rectangle.left_data": {
-    "formula": "Uₙ 在左、上、下边取指定值",
-    "argument": "分初次和后继提取局部解条件。",
-    "assumptions": "0<b<a<L，H>0。初始右迹 t 与连续外边值相容，四角取值一致。"
+    "formula": "Uₙ matches the left, top and bottom data",
+    "argument": "Read off the boundary conditions at the initial and successor steps.",
+    "assumptions": "0 < b < a < L, H > 0. Continuous exterior data agree at corners and the initial trace matches both endpoints."
   },
   "DDM.Rectangle.exchange": {
-    "formula": "(Uₙ−u,Vₙ−u) 满足齐次交换",
-    "argument": "将全域解限制到两个子域，验证作差后每条边的误差。",
-    "assumptions": "0<b<a<L，H>0。初始右迹 t 与连续外边值相容，四角取值一致。"
+    "formula": "(Uₙ−u,Vₙ−u) obey homogeneous exchange",
+    "argument": "Restrict the global solution, subtract and check the data on all sides.",
+    "assumptions": "0 < b < a < L, H > 0. Continuous exterior data agree at corners and the initial trace matches both endpoints."
   },
   "DDM.Rectangle.to_uniform": {
-    "formula": "|eₙ|≤M qⁿ，0≤q<1 ⇒ eₙ ⇉ 0",
-    "argument": "用几何幂极限统一选取轮数。",
-    "assumptions": "0<b<a<L，H>0。主定理输入四角相容的连续边值及相容初迹。拼合命题单独以 Alternates 为输入。"
+    "formula": "|eₙ|≤M qⁿ, 0≤q<1 ⇒ eₙ ⇉ 0",
+    "argument": "Use a common index from the geometric power limit.",
+    "assumptions": "0 < b < a < L and H > 0. The main result takes compatible continuous data and an initial trace. The gluing lemma takes an alternating orbit."
   },
   "DDM.Rectangle.end_to_end": {
-    "formula": "∃ 解列，∃！全域解，两块误差 ≤ M qⁿ",
-    "argument": "构造迭代与全域解，用极值定理得到初始误差 M，再对齐次交换用条带估计。唯一性限定在闭矩形。",
-    "assumptions": "0<b<a<L，H>0。主定理输入四角相容的连续边值及相容初迹。拼合命题单独以 Alternates 为输入。"
+    "formula": "An orbit exists, u is unique on the box, errors ≤ M qⁿ",
+    "argument": "Construct the orbit and global solution, maximize the initial trace error and apply the strip estimate.",
+    "assumptions": "0 < b < a < L and H > 0. The main result takes compatible continuous data and an initial trace. The gluing lemma takes an alternating orbit."
   },
   "DDM.Rectangle.harmonic_glue": {
-    "formula": "Uₙ ⇉ u，Vₙ ⇉ v，Δu=Δv=0，重叠处 u=v",
-    "argument": "H2 得到连续极限，D6 分别证明调和性。",
-    "assumptions": "0<b<a<L，H>0。主定理输入四角相容的连续边值及相容初迹。拼合命题单独以 Alternates 为输入。"
+    "formula": "Uₙ ⇉ u, Vₙ ⇉ v, Δu = Δv = 0, u = v on overlap",
+    "argument": "Apply the uniform-limit theorem on each side after identifying the continuous limits.",
+    "assumptions": "0 < b < a < L and H > 0. The main result takes compatible continuous data and an initial trace. The gluing lemma takes an alternating orbit."
   },
   "DDM.Stopping.shift": {
-    "formula": "(Uₙ₊ₖ,Vₙ₊ₖ) 仍满足交换",
-    "argument": "代入 n+k 检查各个递推条件。",
-    "assumptions": "精确顺序交替的矩形问题，0<b<a<L，H>0。D 覆盖整条界面的相邻输入差。"
+    "formula": "(Uₙ₊ₖ,Vₙ₊ₖ) obey the same exchange",
+    "argument": "Substitute n+k in the exchange conditions.",
+    "assumptions": "Exact sequential solves, 0 < b < a < L and H > 0. Bound the change in input over the entire interface."
   },
   "DDM.Stopping.interface": {
     "formula": "Eₙ≤D/(1−q)",
-    "argument": "在界面最大点应用三角不等式和下一轮收缩，再除以正量 1−q。",
-    "assumptions": "精确顺序交替的矩形问题，0<b<a<L，H>0。D 覆盖整条界面的相邻输入差。"
+    "argument": "At a maximizer combine the triangle inequality with one-sweep decay and divide by 1−q.",
+    "assumptions": "Exact sequential solves, 0 < b < a < L and H > 0. Bound the change in input over the entire interface."
   },
   "DDM.Stopping.certificate": {
-    "formula": "两域误差 ≤ qᵏ D/(1−q)",
-    "argument": "将界面估计作为平移后初始条件传递至两个子域。",
-    "assumptions": "精确顺序交替的矩形问题，0<b<a<L，H>0。D 覆盖整条界面的相邻输入差。"
+    "formula": "Both field errors ≤ qᵏ D/(1−q)",
+    "argument": "Propagate the observed trace estimate through the shifted orbit.",
+    "assumptions": "Exact sequential solves, 0 < b < a < L and H > 0. Bound the change in input over the entire interface."
   },
   "DDM.Stopping.accept": {
-    "formula": "D≤tol(1−q) ⇒ 两域误差≤tol",
-    "argument": "取 k=0，约去正因子。",
-    "assumptions": "精确顺序交替的矩形问题，0<b<a<L，H>0。D 覆盖整条界面的相邻输入差。"
+    "formula": "D ≤ tol(1−q) ⇒ both errors ≤ tol",
+    "argument": "Take k = 0 and cancel the positive factor 1−q.",
+    "assumptions": "Exact sequential solves, 0 < b < a < L and H > 0. Bound the change in input over the entire interface."
   },
   "DDM.Thin.S": {
     "formula": "S(x)=exp(x)−exp(−x)",
-    "argument": "沿用显式指数形式。",
-    "assumptions": "[0,2]×[0,π]，0<d<1，a=1+d，b=1−d，外边为零，初迹 sin y。"
+    "argument": "Use a difference of exponentials.",
+    "assumptions": "Box [0,2] × [0,π], 0 < d < 1, a = 1+d, b = 1−d. Exterior values vanish and the initial trace is sin y."
   },
   "DDM.Thin.ratio": {
     "formula": "r=S(b)/S(a)",
-    "argument": "比较同一模态在两条传值线的幅值。",
-    "assumptions": "[0,2]×[0,π]，0<d<1，a=1+d，b=1−d，外边为零，初迹 sin y。"
+    "argument": "Compare the mode at the two artificial boundaries.",
+    "assumptions": "Box [0,2] × [0,π], 0 < d < 1, a = 1+d, b = 1−d. Exterior values vanish and the initial trace is sin y."
   },
   "DDM.Thin.wave": {
     "formula": "c S(x−b) sin y",
-    "argument": "分离法向与切向变量。",
-    "assumptions": "[0,2]×[0,π]，0<d<1，a=1+d，b=1−d，外边为零，初迹 sin y。"
+    "argument": "Separate the normal and tangential coordinates.",
+    "assumptions": "Box [0,2] × [0,π], 0 < d < 1, a = 1+d, b = 1−d. Exterior values vanish and the initial trace is sin y."
   },
   "DDM.Thin.left": {
     "formula": "r²ⁿ S(x) sin y / S(a)",
-    "argument": "在 x=0 取零并归一化右端迹。",
-    "assumptions": "[0,2]×[0,π]，0<d<1，a=1+d，b=1−d，外边为零，初迹 sin y。"
+    "argument": "Normalize the trace at the right edge of the left subdomain.",
+    "assumptions": "Box [0,2] × [0,π], 0 < d < 1, a = 1+d, b = 1−d. Exterior values vanish and the initial trace is sin y."
   },
   "DDM.Thin.right": {
     "formula": "r²ⁿ⁺¹ S(2−x) sin y / S(a)",
-    "argument": "对称反射左解，再乘一次传值系数。",
-    "assumptions": "[0,2]×[0,π]，0<d<1，a=1+d，b=1−d，外边为零，初迹 sin y。"
+    "argument": "Reflect the profile and multiply by one transfer factor.",
+    "assumptions": "Box [0,2] × [0,π], 0 < d < 1, a = 1+d, b = 1−d. Exterior values vanish and the initial trace is sin y."
   },
   "DDM.Thin.positive": {
     "formula": "x>0 ⇒ S(x)>0",
-    "argument": "指数严格单调。",
-    "assumptions": "[0,2]×[0,π]，0<d<1，a=1+d，b=1−d，外边为零，初迹 sin y。"
+    "argument": "Use strict monotonicity of the exponential.",
+    "assumptions": "Box [0,2] × [0,π], 0 < d < 1, a = 1+d, b = 1−d. Exterior values vanish and the initial trace is sin y."
   },
   "DDM.Thin.flip": {
     "formula": "S(−x)=−S(x)",
-    "argument": "展开指数相减。",
-    "assumptions": "[0,2]×[0,π]，0<d<1，a=1+d，b=1−d，外边为零，初迹 sin y。"
+    "argument": "Reverse the order of the two exponentials.",
+    "assumptions": "Box [0,2] × [0,π], 0 < d < 1, a = 1+d, b = 1−d. Exterior values vanish and the initial trace is sin y."
   },
   "DDM.Thin.harmonic": {
     "formula": "Δ wave=0",
-    "argument": "验证连续性和两方向二阶导数相消。",
-    "assumptions": "[0,2]×[0,π]，0<d<1，a=1+d，b=1−d，外边为零，初迹 sin y。"
+    "argument": "The pure second derivatives cancel.",
+    "assumptions": "Box [0,2] × [0,π], 0 < d < 1, a = 1+d, b = 1−d. Exterior values vanish and the initial trace is sin y."
   },
   "DDM.Thin.zero_solution": {
     "formula": "u≡0",
-    "argument": "检查常函数调和性及四条边。",
-    "assumptions": "[0,2]×[0,π]，0<d<1，a=1+d，b=1−d，外边为零，初迹 sin y。"
+    "argument": "Check the constant field and all four zero traces.",
+    "assumptions": "Box [0,2] × [0,π], 0 < d < 1, a = 1+d, b = 1−d. Exterior values vanish and the initial trace is sin y."
   },
   "DDM.Thin.trace_left": {
     "formula": "Uₙ(a,y)=r²ⁿ sin y",
-    "argument": "由 S(a)>0 消去分母。",
-    "assumptions": "[0,2]×[0,π]，0<d<1，a=1+d，b=1−d，外边为零，初迹 sin y。"
+    "argument": "Cancel the positive normalization factor at x = a.",
+    "assumptions": "Box [0,2] × [0,π], 0 < d < 1, a = 1+d, b = 1−d. Exterior values vanish and the initial trace is sin y."
   },
   "DDM.Thin.orbit": {
     "formula": "Run(sin,U,V)",
-    "argument": "依次代入四边和两方向传值条件，利用奇性反射。",
-    "assumptions": "[0,2]×[0,π]，0<d<1，a=1+d，b=1−d，外边为零，初迹 sin y。"
+    "argument": "Verify the differential equations, all exterior data and the two oriented trace transfers.",
+    "assumptions": "Box [0,2] × [0,π], 0 < d < 1, a = 1+d, b = 1−d. Exterior values vanish and the initial trace is sin y."
   },
   "DDM.Thin.converges": {
     "formula": "Uₙ,Vₙ ⇉ 0",
-    "argument": "验证正弦初值相容并调用矩形收敛定理。",
-    "assumptions": "固定任意轮 n，任意 ε>0。允许几何半宽 d∈(0,1) 随 n 和 ε 改变。"
+    "argument": "Subtract the zero solution and use uniform strip decay with the unit sine bound.",
+    "assumptions": "For each fixed n and ε > 0 choose d in (0,1) depending on n and ε."
   },
   "DDM.Thin.fixed_round": {
-    "formula": "d→0 时 (r²)ⁿ→1",
-    "argument": "分母在零点不消失，应用连续性。",
-    "assumptions": "固定任意轮 n，任意 ε>0。允许几何半宽 d∈(0,1) 随 n 和 ε 改变。"
+    "formula": "(r²)ⁿ → 1 as d → 0⁺",
+    "argument": "The denominator stays positive at zero, so the finite power tends to one.",
+    "assumptions": "For each fixed n and ε > 0 choose d in (0,1) depending on n and ε."
   },
   "DDM.Thin.false_stop": {
-    "formula": "∃ d，Dₙ<ε，Eₙ,Eₙ₊₁>1−ε",
-    "argument": "选取同时满足两次幅值要求的正 d，利用 |sin y|≤1 控制整条界面，在中点取到幅值。",
-    "assumptions": "固定任意轮 n，任意 ε>0。允许几何半宽 d∈(0,1) 随 n 和 ε 改变。"
+    "formula": "∃ d, Dₙ<ε, Eₙ,Eₙ₊₁>1−ε",
+    "argument": "Choose a positive overlap making both amplitudes nearly one. Use the sine bound on the edge and its exact value at the midpoint.",
+    "assumptions": "For each fixed n and ε > 0 choose d in (0,1) depending on n and ε."
   },
   "DDM.Budget.Accurate": {
-    "formula": "∀ 合法输入及解列，两个场的误差均 < ε",
-    "argument": "把误差上界与初值归一化量词写入定义。",
-    "assumptions": "[0,2]×[0,π]，dⱼ∈(0,1) 趋于 0，mⱼ 为整轮下标。初始输入误差最大值≤1，精确求解。"
+    "formula": "Both errors < ε for all admissible data and orbits",
+    "argument": "Quantify over compatible data, exact orbits and the normalized initial error.",
+    "assumptions": "On [0,2] × [0,π], let 0 < dⱼ < 1 tend to zero. Index exact sweeps by mⱼ. Initial trace error is at most one."
   },
   "DDM.Budget.upper": {
     "formula": "qⁿ≤exp(−nd)",
-    "argument": "由 q=((1−d)/(1+d))²≤1−d 以及指数函数下界得出。",
-    "assumptions": "[0,2]×[0,π]，dⱼ∈(0,1) 趋于 0，mⱼ 为整轮下标。初始输入误差最大值≤1，精确求解。"
+    "argument": "Bound the geometric multiplier by 1−d and then by exp(−d).",
+    "assumptions": "On [0,2] × [0,π], let 0 < dⱼ < 1 tend to zero. Index exact sweeps by mⱼ. Initial trace error is at most one."
   },
   "DDM.Budget.sufficient": {
     "formula": "exp(−md)<ε ⇒ Accurate",
-    "argument": "对任意合法解列应用两块场误差界。",
-    "assumptions": "[0,2]×[0,π]，dⱼ∈(0,1) 趋于 0，mⱼ 为整轮下标。初始输入误差最大值≤1，精确求解。"
+    "argument": "Apply the field bounds and exponential envelope to every admissible orbit.",
+    "assumptions": "On [0,2] × [0,π], let 0 < dⱼ < 1 tend to zero. Index exact sweeps by mⱼ. Initial trace error is at most one."
   },
   "DDM.Budget.necessary": {
     "formula": "Accurate ⇒ (r²)ᵐ<ε",
-    "argument": "对正弦实例应用全称命题，在界面中点读取幅值。",
-    "assumptions": "[0,2]×[0,π]，dⱼ∈(0,1) 趋于 0，mⱼ 为整轮下标。初始输入误差最大值≤1，精确求解。"
+    "argument": "Test the universal statement on the explicit trajectory at the interface midpoint.",
+    "assumptions": "On [0,2] × [0,π], let 0 < dⱼ < 1 tend to zero. Index exact sweeps by mⱼ. Initial trace error is at most one."
   },
   "DDM.Budget.log_control": {
     "formula": "0<d≪1 ⇒ −log(r²)≤Cd",
-    "argument": "利用零点可微性控制差商，零点处函数值为零。",
-    "assumptions": "[0,2]×[0,π]，dⱼ∈(0,1) 趋于 0，mⱼ 为整轮下标。初始输入误差最大值≤1，精确求解。"
+    "argument": "Use differentiability at zero and the vanishing function value to bound the difference quotient.",
+    "assumptions": "On [0,2] × [0,π], let 0 < dⱼ < 1 tend to zero. Index exact sweeps by mⱼ. Initial trace error is at most one."
   },
   "DDM.Budget.uniform_iff": {
-    "formula": "(∀ε>0，最终 Accurate) ⇔ mⱼ dⱼ→+∞",
-    "argument": "充分性由指数上界，必要性由正弦下界取负对数后与 C mⱼdⱼ 比较。",
-    "assumptions": "[0,2]×[0,π]，dⱼ∈(0,1) 趋于 0，mⱼ 为整轮下标。初始输入误差最大值≤1，精确求解。"
+    "formula": "(∀ ε > 0, eventually Accurate) ⇔ mⱼ dⱼ → +∞",
+    "argument": "Use the exponential upper bound for sufficiency. For necessity take negative logarithms of the sine amplitude and compare with C mⱼ dⱼ.",
+    "assumptions": "On [0,2] × [0,π], let 0 < dⱼ < 1 tend to zero. Index exact sweeps by mⱼ. Initial trace error is at most one."
   },
   "DDM.Layers.Pair": {
-    "formula": "u(c)=v(c)，ku′(c)=jv′(c)",
-    "argument": "将左右微分方程、外端条件和两个界面条件同时写入。",
-    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+    "formula": "u(c)=v(c), ku′(c)=jv′(c)",
+    "argument": "Combine both equations, exterior values, trace continuity and flux balance.",
+    "assumptions": "0 < c < L, k,j > 0. Normalized sources p,s admit continuous real extensions. Both derivatives point right. Fix both exterior values."
   },
   "DDM.Layers.left": {
-    "formula": "uₜ(0)=g，uₜ(c)=t",
-    "argument": "给定界面值，使用泊松方程的二次积分构造。",
-    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+    "formula": "uₜ(0)=g, uₜ(c)=t",
+    "argument": "Use the integrated Poisson solution with the given trace.",
+    "assumptions": "0 < c < L, k,j > 0. Normalized sources p,s admit continuous real extensions. Both derivatives point right. Fix both exterior values."
   },
   "DDM.Layers.right": {
-    "formula": "vₜ′(c)=(k/j)uₜ′(c)，vₜ(L)=h",
-    "argument": "由左解导数给出右解通量。",
-    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+    "formula": "vₜ′(c)=(k/j)uₜ′(c), vₜ(L)=h",
+    "argument": "Scale the derivative from the left solve by the material ratio.",
+    "assumptions": "0 < c < L, k,j > 0. Normalized sources p,s admit continuous real extensions. Both derivatives point right. Fix both exterior values."
   },
   "DDM.Layers.ratio": {
     "formula": "μ=k(L−c)/(jc)",
-    "argument": "分别以系数除以段长，再取比值。",
-    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+    "argument": "Divide each coefficient by its interval length and take their ratio.",
+    "assumptions": "0 < c < L, k,j > 0. Normalized sources p,s admit continuous real extensions. Both derivatives point right. Fix both exterior values."
   },
   "DDM.Layers.positive": {
     "formula": "μ>0",
-    "argument": "系数和两段长度均为正。",
-    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+    "argument": "All coefficients and lengths are strictly positive.",
+    "assumptions": "0 < c < L, k,j > 0. Normalized sources p,s admit continuous real extensions. Both derivatives point right. Fix both exterior values."
   },
   "DDM.Layers.fields": {
-    "formula": "δu=(x/c)δt，δv=(x−L)(k/j)δt/c",
-    "argument": "分别用线性插值差和混合解差计算任意两次子域解之差。",
-    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+    "formula": "δu=(x/c)δt, δv=(x−L)(k/j)δt/c",
+    "argument": "Apply the Dirichlet interpolation and mixed gap identities to two arbitrary inputs.",
+    "assumptions": "0 < c < L, k,j > 0. Normalized sources p,s admit continuous real extensions. Both derivatives point right. Fix both exterior values."
   },
   "DDM.Layers.trace_gap": {
     "formula": "vₜ(c)−v_z(c)=−μ(t−z)",
-    "argument": "取右段端点 x=c 并化简。",
-    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+    "argument": "Evaluate the right field difference at c and simplify.",
+    "assumptions": "0 < c < L, k,j > 0. Normalized sources p,s admit continuous real extensions. Both derivatives point right. Fix both exterior values."
   },
   "DDM.Layers.exact": {
     "formula": "z=v₀(c)/(1+μ)",
-    "argument": "取零迹作基准，给出候选真迹。",
-    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+    "argument": "Use the response at zero as the affine offset.",
+    "assumptions": "0 < c < L, k,j > 0. Normalized sources p,s admit continuous real extensions. Both derivatives point right. Fix both exterior values."
   },
   "DDM.Layers.fixed_iff": {
     "formula": "vₜ(c)=t ⇔ t=z",
-    "argument": "由仿射解差关系与 1+μ>0 双向求解。",
-    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+    "argument": "Solve the affine fixed-point equation using positivity of 1+μ.",
+    "assumptions": "0 < c < L, k,j > 0. Normalized sources p,s admit continuous real extensions. Both derivatives point right. Fix both exterior values."
   },
   "DDM.Layers.solution": {
-    "formula": "Pair(u_z,v_z)，任意解对在两段上与之相等",
-    "argument": "构造时检查外边界、相容及守恒。任意解的左导数唯一，右段由混合条件决定，再用固定点唯一性。",
-    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+    "formula": "Pair(u_z,v_z), unique on the two intervals",
+    "argument": "Check the explicit fields. For any solution pair the left derivative determines the right solve, then the fixed trace determines both fields.",
+    "assumptions": "0 < c < L, k,j > 0. Normalized sources p,s admit continuous real extensions. Both derivatives point right. Fix both exterior values."
   },
   "DDM.Layers.step": {
     "formula": "T(t)=(1−ω)t+ωvₜ(c)",
-    "argument": "保留传值方向并松弛新输出。",
-    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+    "argument": "Blend the incoming trace with the right response.",
+    "assumptions": "0 < c < L, k,j > 0, continuous normalized sources, fixed exterior values and a common derivative orientation."
   },
   "DDM.Layers.one_round": {
     "formula": "T(t)−z=(1−ω(1+μ))(t−z)",
-    "argument": "在真迹处使用固定点性质，减去真解并化简。",
-    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+    "argument": "Subtract the fixed-point identity and collect the trace difference.",
+    "assumptions": "0 < c < L, k,j > 0, continuous normalized sources, fixed exterior values and a common derivative orientation."
   },
   "DDM.Layers.optimal": {
     "formula": "ω=1/(1+μ) ⇒ T(t)=z",
-    "argument": "利用分母为正消去误差因子。",
-    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+    "argument": "Cancel the error factor using the positive denominator.",
+    "assumptions": "0 < c < L, k,j > 0, continuous normalized sources, fixed exterior values and a common derivative orientation."
   },
   "DDM.Layers.trace_iff": {
-    "formula": "∀ t，Tⁿ(t)→z ⇔ 0<ω<2/(1+μ)",
-    "argument": "把单轮公式代入几何幂收敛的双向判据。",
-    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+    "formula": "∀ t, Tⁿ(t)→z ⇔ 0<ω<2/(1+μ)",
+    "argument": "Apply the scalar power criterion with scale 1/(1+μ).",
+    "assumptions": "0 < c < L, k,j > 0, continuous normalized sources, fixed exterior values and a common derivative orientation."
   },
   "DDM.Layers.uniform_iff": {
-    "formula": "两场对每个初迹分别一致收敛 ⇔ 0<ω<2/(1+μ)",
-    "argument": "左场误差不超过输入误差，右场不超过其 μ 倍。反向在左段右端取值恢复迹收敛。",
-    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+    "formula": "Both fields converge for every trace ⇔ 0 < ω < 2/(1+μ)",
+    "argument": "Bound the two errors by the input error and μ times that error. Recover necessity by evaluating the left field at the interface.",
+    "assumptions": "0 < c < L, k,j > 0, continuous normalized sources, fixed exterior values and a common derivative orientation."
   },
   "DDM.Layers.half_fails": {
-    "formula": "c=1，L=2，k=3，j=1，ω=1/2 无法保证全初值收敛",
-    "argument": "代入精确区间，权重恰为不含的右端点。",
-    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+    "formula": "c = 1, L = 2, k = 3, j = 1, ω = 1/2 fails for some inputs",
+    "argument": "Substitute equal lengths and contrast three into the strict convergence interval.",
+    "assumptions": "0 < c < L, k,j > 0, continuous normalized sources, fixed exterior values and a common derivative orientation."
   }
 }

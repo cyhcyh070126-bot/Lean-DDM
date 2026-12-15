@@ -6,7 +6,7 @@
       "module": "Acceleration",
       "line": 57,
       "kind": "definition",
-      "title": "标量仿射映射",
+      "title": "Affine map",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -15,7 +15,7 @@
       "module": "Acceleration",
       "line": 59,
       "kind": "theorem",
-      "title": "仿射问题一步到根",
+      "title": "One-step affine root",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -42,7 +42,7 @@
       "module": "Acceleration",
       "line": 45,
       "kind": "theorem",
-      "title": "连续两点的 Aitken 等价",
+      "title": "Aitken on successive inputs",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -51,7 +51,7 @@
       "module": "Acceleration",
       "line": 79,
       "kind": "theorem",
-      "title": "加速后偏差依然存在",
+      "title": "Bias persists after acceleration",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -60,7 +60,7 @@
       "module": "Acceleration",
       "line": 16,
       "kind": "definition",
-      "title": "最小二乘系数",
+      "title": "Least-squares coefficient",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -69,7 +69,7 @@
       "module": "Acceleration",
       "line": 73,
       "kind": "theorem",
-      "title": "分母扰动敏感性",
+      "title": "Sensitivity to the denominator",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -78,7 +78,7 @@
       "module": "Acceleration",
       "line": 89,
       "kind": "theorem",
-      "title": "一维逆割线校正",
+      "title": "Inverse secant correction",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -87,7 +87,7 @@
       "module": "Acceleration",
       "line": 18,
       "kind": "definition",
-      "title": "单列 IQN 更新",
+      "title": "One-column IQN update",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -96,7 +96,7 @@
       "module": "Acceleration",
       "line": 37,
       "kind": "theorem",
-      "title": "IQN 等价于割线",
+      "title": "IQN equals secant",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -105,7 +105,7 @@
       "module": "Acceleration",
       "line": 14,
       "kind": "definition",
-      "title": "固定点残差",
+      "title": "Fixed-point residual",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -114,7 +114,7 @@
       "module": "Acceleration",
       "line": 26,
       "kind": "theorem",
-      "title": "标量最小二乘配方",
+      "title": "Scalar least squares",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -123,7 +123,7 @@
       "module": "Acceleration",
       "line": 21,
       "kind": "definition",
-      "title": "残差割线",
+      "title": "Residual secant",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -132,7 +132,7 @@
       "module": "Acceleration",
       "line": 32,
       "kind": "theorem",
-      "title": "零剩余系数唯一",
+      "title": "Unique zero remainder",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -141,7 +141,7 @@
       "module": "Alternating",
       "line": 18,
       "kind": "definition",
-      "title": "连续交替解列",
+      "title": "Alternating fields",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -150,7 +150,7 @@
       "module": "Alternating",
       "line": 27,
       "kind": "theorem",
-      "title": "曲率之差",
+      "title": "Curvature of a difference",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -159,7 +159,7 @@
       "module": "Alternating",
       "line": 13,
       "kind": "definition",
-      "title": "同一子域相邻解之差",
+      "title": "Successive difference",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -168,7 +168,7 @@
       "module": "Alternating",
       "line": 41,
       "kind": "theorem",
-      "title": "调和函数做差",
+      "title": "Difference of harmonic functions",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -177,7 +177,7 @@
       "module": "Alternating",
       "line": 117,
       "kind": "theorem",
-      "title": "两列一致极限在重叠区相等",
+      "title": "Agreement of limits",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -186,7 +186,7 @@
       "module": "Alternating",
       "line": 15,
       "kind": "definition",
-      "title": "水平边固定",
+      "title": "Fixed horizontal data",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -195,7 +195,7 @@
       "module": "Alternating",
       "line": 49,
       "kind": "theorem",
-      "title": "增量满足齐次交换",
+      "title": "Homogeneous increments",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -204,7 +204,7 @@
       "module": "Alternating",
       "line": 65,
       "kind": "theorem",
-      "title": "初始界自动存在",
+      "title": "Initial bound",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -213,7 +213,7 @@
       "module": "Alternating",
       "line": 35,
       "kind": "theorem",
-      "title": "缩小矩形",
+      "title": "Restriction to a subbox",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -222,7 +222,7 @@
       "module": "Alternating",
       "line": 99,
       "kind": "theorem",
-      "title": "同轮两域差的上界",
+      "title": "Mismatch on the overlap",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -231,7 +231,7 @@
       "module": "Alternating",
       "line": 75,
       "kind": "theorem",
-      "title": "几何增量给出一致余项",
+      "title": "Geometric tail",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -240,7 +240,7 @@
       "module": "Assembly",
       "line": 28,
       "kind": "theorem",
-      "title": "装配后平衡与闭环极限",
+      "title": "Assembled balance and limit",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -249,7 +249,7 @@
       "module": "Assembly",
       "line": 15,
       "kind": "theorem",
-      "title": "子域反力逐项装配",
+      "title": "Componentwise assembly",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -258,7 +258,7 @@
       "module": "Boundary",
       "line": 11,
       "kind": "definition",
-      "title": "四条连续边值",
+      "title": "Compatible data",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -267,7 +267,7 @@
       "module": "Boundary",
       "line": 16,
       "kind": "definition",
-      "title": "四边逼近证据",
+      "title": "Boundary approximation",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -276,7 +276,7 @@
       "module": "Boundary",
       "line": 84,
       "kind": "theorem",
-      "title": "四角的双线性插值",
+      "title": "Bilinear corner interpolant",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -285,7 +285,7 @@
       "module": "Boundary",
       "line": 68,
       "kind": "theorem",
-      "title": "角点为零时合成四边",
+      "title": "Zero-corner sum",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -294,7 +294,7 @@
       "module": "Boundary",
       "line": 40,
       "kind": "theorem",
-      "title": "水平边构造",
+      "title": "Horizontal lift",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -303,7 +303,7 @@
       "module": "Boundary",
       "line": 100,
       "kind": "theorem",
-      "title": "一般相容边值的逼近",
+      "title": "Prepare an entire approximant",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -312,7 +312,7 @@
       "module": "Boundary",
       "line": 23,
       "kind": "theorem",
-      "title": "竖边构造",
+      "title": "Vertical lift",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -321,7 +321,7 @@
       "module": "Budget",
       "line": 15,
       "kind": "definition",
-      "title": "定义全体数据上的精度",
+      "title": "Accuracy over all inputs",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -339,7 +339,7 @@
       "module": "Budget",
       "line": 63,
       "kind": "theorem",
-      "title": "衰减指数至多为半宽的常数倍",
+      "title": "Logarithmic rate bound",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -348,7 +348,7 @@
       "module": "Budget",
       "line": 51,
       "kind": "theorem",
-      "title": "用真解列检验必要条件",
+      "title": "Necessary accuracy",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -357,7 +357,7 @@
       "module": "Budget",
       "line": 39,
       "kind": "theorem",
-      "title": "精度的充分检验",
+      "title": "Sufficient accuracy",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -366,7 +366,7 @@
       "module": "Budget",
       "line": 88,
       "kind": "theorem",
-      "title": "全数据一致收敛的充要条件",
+      "title": "Sharp iteration criterion",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -375,7 +375,7 @@
       "module": "Budget",
       "line": 23,
       "kind": "theorem",
-      "title": "几何因子的指数界",
+      "title": "Exponential envelope",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -384,7 +384,7 @@
       "module": "Conventions",
       "line": 37,
       "kind": "theorem",
-      "title": "补权重恒等式",
+      "title": "Complementary weights",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -393,7 +393,7 @@
       "module": "Conventions",
       "line": 18,
       "kind": "theorem",
-      "title": "两套迭代映射相同",
+      "title": "Conversion to full jump",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -402,7 +402,7 @@
       "module": "Conventions",
       "line": 52,
       "kind": "theorem",
-      "title": "距停滞的差值",
+      "title": "Gap from unit factor",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -411,7 +411,7 @@
       "module": "Conventions",
       "line": 13,
       "kind": "definition",
-      "title": "半跳量步",
+      "title": "Half-jump load",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -429,7 +429,7 @@
       "module": "Conventions",
       "line": 30,
       "kind": "theorem",
-      "title": "半跳量的一步权重",
+      "title": "Optimal half-jump weight",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -438,7 +438,7 @@
       "module": "Conventions",
       "line": 24,
       "kind": "theorem",
-      "title": "半跳量精确收敛区间",
+      "title": "Half-jump interval",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -447,7 +447,7 @@
       "module": "Conventions",
       "line": 34,
       "kind": "definition",
-      "title": "旧值权重形式",
+      "title": "Weight on the old trace",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -465,7 +465,7 @@
       "module": "Conventions",
       "line": 42,
       "kind": "theorem",
-      "title": "最优旧值权重",
+      "title": "Optimal old weight",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -474,7 +474,7 @@
       "module": "Conventions",
       "line": 46,
       "kind": "theorem",
-      "title": "不松弛的充要条件",
+      "title": "Unrelaxed threshold",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -483,7 +483,7 @@
       "module": "Conventions",
       "line": 60,
       "kind": "definition",
-      "title": "对称切分",
+      "title": "Symmetric geometry",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -501,7 +501,7 @@
       "module": "Conventions",
       "line": 62,
       "kind": "theorem",
-      "title": "对称情形倍率",
+      "title": "Symmetric multiplier",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -510,7 +510,7 @@
       "module": "Conventions",
       "line": 69,
       "kind": "theorem",
-      "title": "加大重叠严格改善倍率",
+      "title": "Effect of widening",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -519,7 +519,7 @@
       "module": "Coupling",
       "line": 12,
       "kind": "definition",
-      "title": "受扰动 D–N",
+      "title": "Perturbed D–N step",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -528,7 +528,7 @@
       "module": "Coupling",
       "line": 14,
       "kind": "theorem",
-      "title": "等价仿射形式",
+      "title": "Equivalent affine form",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -537,7 +537,7 @@
       "module": "Coupling",
       "line": 29,
       "kind": "theorem",
-      "title": "锚定真解后的 D–N 收敛",
+      "title": "Anchored D–N limit",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -546,7 +546,7 @@
       "module": "Coupling",
       "line": 21,
       "kind": "theorem",
-      "title": "D–N 统一收缩充要条件",
+      "title": "Sharp D–N contraction test",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -555,7 +555,7 @@
       "module": "Coupling",
       "line": 43,
       "kind": "definition",
-      "title": "首次位移传递有误差",
+      "title": "Inexact first transfer",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -573,7 +573,7 @@
       "module": "Coupling",
       "line": 45,
       "kind": "theorem",
-      "title": "精确重叠交换",
+      "title": "Exact overlapping sweep",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -582,7 +582,7 @@
       "module": "Coupling",
       "line": 49,
       "kind": "theorem",
-      "title": "重叠统一收缩充要条件",
+      "title": "Sharp overlap test",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -591,7 +591,7 @@
       "module": "Coupling",
       "line": 62,
       "kind": "theorem",
-      "title": "对称重叠宽度与阈值",
+      "title": "Symmetric overlap threshold",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -600,7 +600,7 @@
       "module": "Dirichlet",
       "line": 12,
       "kind": "definition",
-      "title": "矩形边值问题",
+      "title": "Dirichlet solution",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -609,7 +609,7 @@
       "module": "Dirichlet",
       "line": 95,
       "kind": "theorem",
-      "title": "由闭矩形函数抽取边值",
+      "title": "Traces of a continuous field",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -618,7 +618,7 @@
       "module": "Dirichlet",
       "line": 47,
       "kind": "theorem",
-      "title": "连续 Dirichlet 问题存在性",
+      "title": "Existence from approximation",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -627,7 +627,7 @@
       "module": "Dirichlet",
       "line": 19,
       "kind": "theorem",
-      "title": "边界误差控制全域",
+      "title": "Stability in the maximum norm",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -636,7 +636,7 @@
       "module": "Dirichlet",
       "line": 91,
       "kind": "theorem",
-      "title": "获取竖直截面",
+      "title": "Continuous trace",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -645,7 +645,7 @@
       "module": "Dirichlet",
       "line": 102,
       "kind": "theorem",
-      "title": "矩形上的一致极限调和",
+      "title": "Uniform limit of harmonic functions",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -654,7 +654,7 @@
       "module": "Dirichlet",
       "line": 34,
       "kind": "theorem",
-      "title": "闭矩形上的唯一性",
+      "title": "Uniqueness on the box",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -663,7 +663,7 @@
       "module": "Dirichlet",
       "line": 85,
       "kind": "theorem",
-      "title": "存在且唯一",
+      "title": "Well-posedness",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -672,7 +672,7 @@
       "module": "Dual",
       "line": 50,
       "kind": "definition",
-      "title": "以位移跳量驱动导数校正",
+      "title": "Dual correction",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -690,7 +690,7 @@
       "module": "Dual",
       "line": 61,
       "kind": "theorem",
-      "title": "校正后的导数和",
+      "title": "Derivative adjustment",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -699,7 +699,7 @@
       "module": "Dual",
       "line": 16,
       "kind": "theorem",
-      "title": "左域混合边值条件",
+      "title": "Left mixed data",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -708,7 +708,7 @@
       "module": "Dual",
       "line": 53,
       "kind": "theorem",
-      "title": "检查两个校正问题",
+      "title": "Dirichlet correction data",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -717,7 +717,7 @@
       "module": "Dual",
       "line": 68,
       "kind": "theorem",
-      "title": "对偶误差倍率",
+      "title": "Dual multiplier",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -726,7 +726,7 @@
       "module": "Dual",
       "line": 76,
       "kind": "theorem",
-      "title": "对偶问题的收敛区间",
+      "title": "Dual weight range",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -735,7 +735,7 @@
       "module": "Dual",
       "line": 26,
       "kind": "theorem",
-      "title": "固定左端时的误差",
+      "title": "Left mixed gap",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -744,7 +744,7 @@
       "module": "Dual",
       "line": 13,
       "kind": "definition",
-      "title": "左域由导数恢复场",
+      "title": "Left flux solve",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -753,7 +753,7 @@
       "module": "Dual",
       "line": 45,
       "kind": "theorem",
-      "title": "位移相容与准确通量等价",
+      "title": "Interface matching",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -762,7 +762,7 @@
       "module": "Dual",
       "line": 82,
       "kind": "theorem",
-      "title": "与 N–N 的单步误差比较",
+      "title": "Equal error factors",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -771,7 +771,7 @@
       "module": "Dual",
       "line": 32,
       "kind": "theorem",
-      "title": "位移跳量",
+      "title": "Displacement jump",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -780,7 +780,7 @@
       "module": "Dual",
       "line": 65,
       "kind": "definition",
-      "title": "对偶界面步",
+      "title": "Dual update",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -798,7 +798,7 @@
       "module": "Edge",
       "line": 73,
       "kind": "definition",
-      "title": "能延拓全部加权正弦模式",
+      "title": "Family of liftable products",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -807,7 +807,7 @@
       "module": "Edge",
       "line": 15,
       "kind": "definition",
-      "title": "单边精确延拓",
+      "title": "Single-edge lift",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -816,7 +816,7 @@
       "module": "Edge",
       "line": 26,
       "kind": "theorem",
-      "title": "单边解相加",
+      "title": "Adding lifts",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -825,7 +825,7 @@
       "module": "Edge",
       "line": 46,
       "kind": "definition",
-      "title": "切向角度",
+      "title": "Edge angle",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -834,7 +834,7 @@
       "module": "Edge",
       "line": 132,
       "kind": "theorem",
-      "title": "逼近一般单边数据",
+      "title": "Approximation of zero-endpoint data",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -843,7 +843,7 @@
       "module": "Edge",
       "line": 93,
       "kind": "theorem",
-      "title": "余弦保持模式族",
+      "title": "Cosine multiplier",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -852,7 +852,7 @@
       "module": "Edge",
       "line": 90,
       "kind": "definition",
-      "title": "余弦乘子",
+      "title": "Cosine coordinate",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -879,7 +879,7 @@
       "module": "Edge",
       "line": 48,
       "kind": "theorem",
-      "title": "任意整数频率",
+      "title": "Lifting a sine mode",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -888,7 +888,7 @@
       "module": "Edge",
       "line": 76,
       "kind": "definition",
-      "title": "保持延拓能力的乘子代数",
+      "title": "Multiplier algebra",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -951,7 +951,7 @@
       "module": "Edge",
       "line": 105,
       "kind": "theorem",
-      "title": "角度所在区间",
+      "title": "Range of the angle",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -960,7 +960,7 @@
       "module": "Edge",
       "line": 37,
       "kind": "theorem",
-      "title": "实数缩放",
+      "title": "Scaling a lift",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -969,7 +969,7 @@
       "module": "Edge",
       "line": 110,
       "kind": "theorem",
-      "title": "乘子代数分点",
+      "title": "Separation of points",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -978,7 +978,7 @@
       "module": "Edge",
       "line": 117,
       "kind": "theorem",
-      "title": "逼近带正弦权的函数",
+      "title": "Weighted approximation",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -987,7 +987,7 @@
       "module": "Edge",
       "line": 23,
       "kind": "theorem",
-      "title": "零数据",
+      "title": "Zero lift",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -996,7 +996,7 @@
       "module": "Error",
       "line": 44,
       "kind": "theorem",
-      "title": "有界而无极限的交替序列",
+      "title": "Bounded oscillation",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1005,7 +1005,7 @@
       "module": "Error",
       "line": 30,
       "kind": "theorem",
-      "title": "无扰动极限",
+      "title": "Unperturbed limit",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1014,7 +1014,7 @@
       "module": "Error",
       "line": 38,
       "kind": "theorem",
-      "title": "固定偏差上界",
+      "title": "Fixed bias bound",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1023,7 +1023,7 @@
       "module": "Error",
       "line": 19,
       "kind": "theorem",
-      "title": "有限步几何误差带",
+      "title": "Finite-step error bound",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1032,7 +1032,7 @@
       "module": "Interface",
       "line": 26,
       "kind": "theorem",
-      "title": "平衡与装配等价",
+      "title": "Balance and assembly",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1041,7 +1041,7 @@
       "module": "Interface",
       "line": 46,
       "kind": "theorem",
-      "title": "带偏差固定点",
+      "title": "Biased fixed point",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1050,7 +1050,7 @@
       "module": "Interface",
       "line": 55,
       "kind": "theorem",
-      "title": "无偏固定点",
+      "title": "Unbiased fixed point",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1059,7 +1059,7 @@
       "module": "Interface",
       "line": 13,
       "kind": "definition",
-      "title": "外法向反力约定",
+      "title": "Outward reaction",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1077,7 +1077,7 @@
       "module": "Interface",
       "line": 16,
       "kind": "theorem",
-      "title": "消元后恢复界面反力",
+      "title": "Reaction after recovery",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1086,7 +1086,7 @@
       "module": "Interface",
       "line": 60,
       "kind": "theorem",
-      "title": "从原系统到界面固定点",
+      "title": "From block equations to a fixed point",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1095,7 +1095,7 @@
       "module": "Interface",
       "line": 43,
       "kind": "definition",
-      "title": "松弛界面步",
+      "title": "Relaxed interface update",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1113,7 +1113,7 @@
       "module": "Interface",
       "line": 32,
       "kind": "theorem",
-      "title": "界面方程唯一可解",
+      "title": "Unique interface solution",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1122,7 +1122,7 @@
       "module": "Interior",
       "line": 28,
       "kind": "theorem",
-      "title": "沿复直线的曲率",
+      "title": "Second derivative on a line",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1131,7 +1131,7 @@
       "module": "Interior",
       "line": 47,
       "kind": "theorem",
-      "title": "实部的调和方程",
+      "title": "Harmonic chart",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1140,7 +1140,7 @@
       "module": "Interior",
       "line": 21,
       "kind": "theorem",
-      "title": "一致 Cauchy 列的极限",
+      "title": "Uniform Cauchy completeness",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1149,7 +1149,7 @@
       "module": "Interior",
       "line": 62,
       "kind": "theorem",
-      "title": "整函数给出矩形调和函数",
+      "title": "Real part of an entire function",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1158,7 +1158,7 @@
       "module": "Interior",
       "line": 70,
       "kind": "theorem",
-      "title": "小圆盘内的复值误差",
+      "title": "Interior complex estimate",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1167,7 +1167,7 @@
       "module": "Interior",
       "line": 135,
       "kind": "theorem",
-      "title": "整函数实部的一致极限调和",
+      "title": "Harmonic limit",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1176,7 +1176,7 @@
       "module": "Interior",
       "line": 68,
       "kind": "definition",
-      "title": "中心归零",
+      "title": "Centered representative",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1194,7 +1194,7 @@
       "module": "Interior",
       "line": 15,
       "kind": "definition",
-      "title": "坐标嵌入",
+      "title": "Complex coordinates",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1212,7 +1212,7 @@
       "module": "Interior",
       "line": 19,
       "kind": "theorem",
-      "title": "嵌入连续",
+      "title": "Continuity of the chart",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1221,7 +1221,7 @@
       "module": "Interior",
       "line": 91,
       "kind": "theorem",
-      "title": "在内点恢复全纯函数",
+      "title": "Recover a holomorphic representative",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1230,7 +1230,7 @@
       "module": "Interior",
       "line": 17,
       "kind": "definition",
-      "title": "复函数的实部",
+      "title": "Real part on the plane",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1248,7 +1248,7 @@
       "module": "Layers",
       "line": 13,
       "kind": "definition",
-      "title": "原始传输问题",
+      "title": "Physical transmission problem",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1257,7 +1257,7 @@
       "module": "Layers",
       "line": 21,
       "kind": "definition",
-      "title": "平衡界面值",
+      "title": "Balanced trace",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1275,7 +1275,7 @@
       "module": "Layers",
       "line": 32,
       "kind": "theorem",
-      "title": "解差的精确表达式",
+      "title": "Exact field differences",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1284,7 +1284,7 @@
       "module": "Layers",
       "line": 57,
       "kind": "theorem",
-      "title": "相容条件精确决定界面值",
+      "title": "Compatibility determines the trace",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1293,7 +1293,7 @@
       "module": "Layers",
       "line": 163,
       "kind": "theorem",
-      "title": "等长异质材料的反例",
+      "title": "Failure of half relaxation",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1302,7 +1302,7 @@
       "module": "Layers",
       "line": 17,
       "kind": "definition",
-      "title": "左段 Dirichlet 解",
+      "title": "Left Dirichlet solution",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1320,7 +1320,7 @@
       "module": "Layers",
       "line": 95,
       "kind": "theorem",
-      "title": "整轮误差",
+      "title": "One-round error",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1329,7 +1329,7 @@
       "module": "Layers",
       "line": 105,
       "kind": "theorem",
-      "title": "一步得到正确界面值",
+      "title": "Exact one-step weight",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1338,7 +1338,7 @@
       "module": "Layers",
       "line": 28,
       "kind": "theorem",
-      "title": "比值为正",
+      "title": "Positive stiffness ratio",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1347,7 +1347,7 @@
       "module": "Layers",
       "line": 20,
       "kind": "definition",
-      "title": "两段的刚度比",
+      "title": "Stiffness ratio",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1365,7 +1365,7 @@
       "module": "Layers",
       "line": 18,
       "kind": "definition",
-      "title": "右段混合边值解",
+      "title": "Right mixed solution",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1383,7 +1383,7 @@
       "module": "Layers",
       "line": 65,
       "kind": "theorem",
-      "title": "两个子域上的存在性与唯一性",
+      "title": "Existence and uniqueness of the solution pair",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1392,7 +1392,7 @@
       "module": "Layers",
       "line": 23,
       "kind": "definition",
-      "title": "更新界面值",
+      "title": "Weighted interface step",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1410,7 +1410,7 @@
       "module": "Layers",
       "line": 49,
       "kind": "theorem",
-      "title": "传值斜率来自原方程",
+      "title": "Returned trace slope",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1419,7 +1419,7 @@
       "module": "Layers",
       "line": 112,
       "kind": "theorem",
-      "title": "全初值迹收敛的充要条件",
+      "title": "Sharp trace interval",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1428,7 +1428,7 @@
       "module": "Layers",
       "line": 123,
       "kind": "theorem",
-      "title": "两段场对任意初值均一致收敛的充要条件",
+      "title": "Uniform convergence on both intervals",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1437,7 +1437,7 @@
       "module": "Many",
       "line": 16,
       "kind": "definition",
-      "title": "有限稳定分解",
+      "title": "Finite stable splitting",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1446,7 +1446,7 @@
       "module": "Many",
       "line": 20,
       "kind": "definition",
-      "title": "总投影能量",
+      "title": "Captured energy",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1473,7 +1473,7 @@
       "module": "Many",
       "line": 90,
       "kind": "theorem",
-      "title": "加权平方估计",
+      "title": "Weighted square bound",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1482,7 +1482,7 @@
       "module": "Many",
       "line": 52,
       "kind": "theorem",
-      "title": "投影和与内积",
+      "title": "Pairing with the sum",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1491,7 +1491,7 @@
       "module": "Many",
       "line": 76,
       "kind": "definition",
-      "title": "总能量降幅",
+      "title": "Total energy drop",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1518,7 +1518,7 @@
       "module": "Many",
       "line": 83,
       "kind": "theorem",
-      "title": "总能量不增加",
+      "title": "Nonnegative drop",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1527,7 +1527,7 @@
       "module": "Many",
       "line": 122,
       "kind": "theorem",
-      "title": "一般几何界的极限",
+      "title": "Geometric limit",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1536,7 +1536,7 @@
       "module": "Many",
       "line": 24,
       "kind": "theorem",
-      "title": "总投影的稳定下界",
+      "title": "Lower capture bound",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1545,7 +1545,7 @@
       "module": "Many",
       "line": 97,
       "kind": "theorem",
-      "title": "单个投影受整轮降幅控制",
+      "title": "One projection versus total drop",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1554,7 +1554,7 @@
       "module": "Many",
       "line": 49,
       "kind": "definition",
-      "title": "平均加法校正",
+      "title": "Averaged correction",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1572,7 +1572,7 @@
       "module": "Many",
       "line": 61,
       "kind": "theorem",
-      "title": "平均加法能量界",
+      "title": "Additive energy bound",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1581,7 +1581,7 @@
       "module": "Many",
       "line": 133,
       "kind": "theorem",
-      "title": "任意有限空间的加法收敛",
+      "title": "Finite additive convergence",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1590,7 +1590,7 @@
       "module": "Many",
       "line": 72,
       "kind": "definition",
-      "title": "有序乘法校正",
+      "title": "Ordered sweep",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1653,7 +1653,7 @@
       "module": "Many",
       "line": 140,
       "kind": "theorem",
-      "title": "任意顺序的乘法能量界",
+      "title": "Ordered energy estimate",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1662,7 +1662,7 @@
       "module": "Many",
       "line": 160,
       "kind": "theorem",
-      "title": "含重复编号的乘法收敛",
+      "title": "Convergence with repeated indices",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1671,7 +1671,7 @@
       "module": "Many",
       "line": 78,
       "kind": "theorem",
-      "title": "首项与尾部的能量分解",
+      "title": "Head and tail decomposition",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1680,7 +1680,7 @@
       "module": "Many",
       "line": 34,
       "kind": "theorem",
-      "title": "有限和范数界",
+      "title": "Finite sum bound",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1689,7 +1689,7 @@
       "module": "MatrixEnergy",
       "line": 18,
       "kind": "definition",
-      "title": "矩阵能量",
+      "title": "Matrix energy",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1707,7 +1707,7 @@
       "module": "MatrixEnergy",
       "line": 156,
       "kind": "theorem",
-      "title": "通过验收时的能量界",
+      "title": "Energy after acceptance",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1716,7 +1716,7 @@
       "module": "MatrixEnergy",
       "line": 141,
       "kind": "definition",
-      "title": "相对偏差验收",
+      "title": "Acceptance test",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1743,7 +1743,7 @@
       "module": "MatrixEnergy",
       "line": 217,
       "kind": "definition",
-      "title": "线性最坏偏差",
+      "title": "Adversarial linear bias",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1752,7 +1752,7 @@
       "module": "MatrixEnergy",
       "line": 231,
       "kind": "theorem",
-      "title": "边界族的一步表达式",
+      "title": "Adversarial step",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1761,7 +1761,7 @@
       "module": "MatrixEnergy",
       "line": 199,
       "kind": "theorem",
-      "title": "任意候选闭环收敛",
+      "title": "Convergence for arbitrary proposals",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1770,7 +1770,7 @@
       "module": "MatrixEnergy",
       "line": 64,
       "kind": "theorem",
-      "title": "提议修正控制解误差",
+      "title": "Proposed correction bound",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1779,7 +1779,7 @@
       "module": "MatrixEnergy",
       "line": 166,
       "kind": "theorem",
-      "title": "每步通过时的收敛",
+      "title": "Convergence of admissible steps",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1788,7 +1788,7 @@
       "module": "MatrixEnergy",
       "line": 149,
       "kind": "theorem",
-      "title": "界面修正恒等式",
+      "title": "Correction identity",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1797,7 +1797,7 @@
       "module": "MatrixEnergy",
       "line": 23,
       "kind": "theorem",
-      "title": "对称交叉项",
+      "title": "Symmetric cross term",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1806,7 +1806,7 @@
       "module": "MatrixEnergy",
       "line": 34,
       "kind": "theorem",
-      "title": "差向量的能量",
+      "title": "Energy of a difference",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1815,7 +1815,7 @@
       "module": "MatrixEnergy",
       "line": 83,
       "kind": "theorem",
-      "title": "单步能量下降",
+      "title": "One-step energy decrease",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1824,7 +1824,7 @@
       "module": "MatrixEnergy",
       "line": 28,
       "kind": "theorem",
-      "title": "带系数的能量展开",
+      "title": "Energy expansion",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1833,7 +1833,7 @@
       "module": "MatrixEnergy",
       "line": 144,
       "kind": "theorem",
-      "title": "准确回退必通过",
+      "title": "Exact fallback is admissible",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1842,7 +1842,7 @@
       "module": "MatrixEnergy",
       "line": 192,
       "kind": "definition",
-      "title": "闭环迭代",
+      "title": "Closed-loop iteration",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1914,7 +1914,7 @@
       "module": "MatrixEnergy",
       "line": 120,
       "kind": "theorem",
-      "title": "匹配步长的改进界",
+      "title": "Improved matched-step bound",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1923,7 +1923,7 @@
       "module": "MatrixEnergy",
       "line": 20,
       "kind": "theorem",
-      "title": "半正定给出非负性",
+      "title": "Nonnegative quadratic form",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1932,7 +1932,7 @@
       "module": "MatrixEnergy",
       "line": 259,
       "kind": "theorem",
-      "title": "严格步长上界不可放宽",
+      "title": "Sharp upper step threshold",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1941,7 +1941,7 @@
       "module": "MatrixEnergy",
       "line": 227,
       "kind": "theorem",
-      "title": "成比例刚度",
+      "title": "Proportional stiffnesses",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1950,7 +1950,7 @@
       "module": "MatrixEnergy",
       "line": 138,
       "kind": "definition",
-      "title": "提议修正",
+      "title": "Proposed correction",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -1977,7 +1977,7 @@
       "module": "MatrixEnergy",
       "line": 71,
       "kind": "definition",
-      "title": "能量缩减因子",
+      "title": "Energy factor",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2004,7 +2004,7 @@
       "module": "MatrixEnergy",
       "line": 73,
       "kind": "theorem",
-      "title": "缩减因子区间",
+      "title": "Admissible factor range",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2013,7 +2013,7 @@
       "module": "MatrixEnergy",
       "line": 53,
       "kind": "theorem",
-      "title": "参考修正控制解误差",
+      "title": "Reference correction bound",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2022,7 +2022,7 @@
       "module": "MatrixEnergy",
       "line": 38,
       "kind": "theorem",
-      "title": "相对误差的交叉项界",
+      "title": "Relative cross-term estimate",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2031,7 +2031,7 @@
       "module": "MatrixEnergy",
       "line": 107,
       "kind": "theorem",
-      "title": "相对误差度量换算",
+      "title": "Equivalent relative tests",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2040,7 +2040,7 @@
       "module": "MatrixEnergy",
       "line": 182,
       "kind": "definition",
-      "title": "偏差筛选",
+      "title": "Filter a proposal",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2058,7 +2058,7 @@
       "module": "MatrixEnergy",
       "line": 185,
       "kind": "theorem",
-      "title": "筛选结果必合格",
+      "title": "Filtered step passes",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2067,7 +2067,7 @@
       "module": "MatrixEnergy",
       "line": 221,
       "kind": "theorem",
-      "title": "二次齐次性",
+      "title": "Quadratic scaling",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2076,7 +2076,7 @@
       "module": "Maximum",
       "line": 13,
       "kind": "definition",
-      "title": "沿坐标的二阶导数",
+      "title": "Coordinate curvature",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2094,7 +2094,7 @@
       "module": "Maximum",
       "line": 18,
       "kind": "definition",
-      "title": "矩形调和条件",
+      "title": "Harmonic field",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2103,7 +2103,7 @@
       "module": "Maximum",
       "line": 25,
       "kind": "theorem",
-      "title": "一维局部极大的二阶条件",
+      "title": "Curvature at a peak",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2112,7 +2112,7 @@
       "module": "Maximum",
       "line": 16,
       "kind": "definition",
-      "title": "闭矩形",
+      "title": "Closed box",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2121,7 +2121,7 @@
       "module": "Maximum",
       "line": 120,
       "kind": "theorem",
-      "title": "双边比较",
+      "title": "Absolute comparison",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2130,7 +2130,7 @@
       "module": "Maximum",
       "line": 77,
       "kind": "theorem",
-      "title": "仿射屏障比较",
+      "title": "Comparison with a line",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2139,7 +2139,7 @@
       "module": "Maximum",
       "line": 51,
       "kind": "theorem",
-      "title": "取负时曲率变号",
+      "title": "Negating a curvature",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2148,7 +2148,7 @@
       "module": "Maximum",
       "line": 57,
       "kind": "theorem",
-      "title": "相反数仍调和",
+      "title": "Opposite harmonic field",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2157,7 +2157,7 @@
       "module": "Maximum",
       "line": 63,
       "kind": "theorem",
-      "title": "二次扰动的曲率",
+      "title": "Strict perturbation",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2166,7 +2166,7 @@
       "module": "Modes",
       "line": 29,
       "kind": "theorem",
-      "title": "鲁棒收缩区间",
+      "title": "Robust contraction range",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2175,7 +2175,7 @@
       "module": "Modes",
       "line": 61,
       "kind": "theorem",
-      "title": "关于模态递减",
+      "title": "Decrease with mode",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2184,7 +2184,7 @@
       "module": "Modes",
       "line": 17,
       "kind": "theorem",
-      "title": "全模态统一界",
+      "title": "Uniform modal bound",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2193,7 +2193,7 @@
       "module": "Modes",
       "line": 67,
       "kind": "theorem",
-      "title": "关于参数递增",
+      "title": "Increase with parameter",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2202,7 +2202,7 @@
       "module": "Modes",
       "line": 42,
       "kind": "theorem",
-      "title": "最优公共增益",
+      "title": "Best common gain",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2211,7 +2211,7 @@
       "module": "Modes",
       "line": 57,
       "kind": "definition",
-      "title": "Robin 反射系数",
+      "title": "Robin reflection",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2220,7 +2220,7 @@
       "module": "Modes",
       "line": 59,
       "kind": "definition",
-      "title": "端点包络",
+      "title": "Endpoint envelope",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2238,7 +2238,7 @@
       "module": "Modes",
       "line": 73,
       "kind": "theorem",
-      "title": "端点包络精确性",
+      "title": "Sharp endpoint bound",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2247,7 +2247,7 @@
       "module": "Modes",
       "line": 83,
       "kind": "theorem",
-      "title": "最优 Robin 参数",
+      "title": "Optimal Robin parameter",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2256,7 +2256,7 @@
       "module": "Modes",
       "line": 13,
       "kind": "definition",
-      "title": "区间最坏因子",
+      "title": "Worst endpoint factor",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2274,7 +2274,7 @@
       "module": "Multisecant",
       "line": 25,
       "kind": "theorem",
-      "title": "更新后的残差恒等式",
+      "title": "Residual identity",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2283,7 +2283,7 @@
       "module": "Multisecant",
       "line": 48,
       "kind": "theorem",
-      "title": "达到零剩余后平衡的充要条件",
+      "title": "Criterion for balance",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2292,7 +2292,7 @@
       "module": "Multisecant",
       "line": 32,
       "kind": "theorem",
-      "title": "多列残差上界",
+      "title": "Residual certificate",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2301,7 +2301,7 @@
       "module": "Multisecant",
       "line": 54,
       "kind": "theorem",
-      "title": "准确历史与观测的精确性",
+      "title": "Exact observations and history",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2310,7 +2310,7 @@
       "module": "Multisecant",
       "line": 21,
       "kind": "definition",
-      "title": "最小二乘剩余向量",
+      "title": "Least-squares remainder",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2319,7 +2319,7 @@
       "module": "Multisecant",
       "line": 19,
       "kind": "definition",
-      "title": "历史列不一致",
+      "title": "History mismatch",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2337,7 +2337,7 @@
       "module": "Multisecant",
       "line": 40,
       "kind": "theorem",
-      "title": "可达时最优剩余为零",
+      "title": "Attainable zero remainder",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2346,7 +2346,7 @@
       "module": "Multisecant",
       "line": 17,
       "kind": "definition",
-      "title": "仿射真实残差",
+      "title": "True affine residual",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2355,7 +2355,7 @@
       "module": "Multisecant",
       "line": 23,
       "kind": "definition",
-      "title": "多列更新",
+      "title": "Multicolumn update",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2364,7 +2364,7 @@
       "module": "Parallel",
       "line": 39,
       "kind": "theorem",
-      "title": "零重叠二周期",
+      "title": "Period-two orbit",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2373,7 +2373,7 @@
       "module": "Parallel",
       "line": 14,
       "kind": "definition",
-      "title": "两处界面误差",
+      "title": "Pair of errors",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2382,7 +2382,7 @@
       "module": "Parallel",
       "line": 19,
       "kind": "theorem",
-      "title": "并行误差交换",
+      "title": "Off-diagonal transfer",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2391,7 +2391,7 @@
       "module": "Parallel",
       "line": 73,
       "kind": "theorem",
-      "title": "并行双界面极限",
+      "title": "Parallel convergence",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2400,7 +2400,7 @@
       "module": "Parallel",
       "line": 43,
       "kind": "theorem",
-      "title": "奇偶子列精确式",
+      "title": "Even and odd traces",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2409,7 +2409,7 @@
       "module": "Parallel",
       "line": 35,
       "kind": "theorem",
-      "title": "零重叠交换",
+      "title": "Swap without overlap",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2418,7 +2418,7 @@
       "module": "Parallel",
       "line": 26,
       "kind": "theorem",
-      "title": "两轮乘积恒等式",
+      "title": "Two-step factor",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2427,7 +2427,7 @@
       "module": "Parallel",
       "line": 50,
       "kind": "theorem",
-      "title": "二步递推极限",
+      "title": "Two-step recurrence",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2436,7 +2436,7 @@
       "module": "Parallel",
       "line": 11,
       "kind": "definition",
-      "title": "并行求解一轮",
+      "title": "Parallel step",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2454,7 +2454,7 @@
       "module": "Poisson",
       "line": 16,
       "kind": "definition",
-      "title": "经典方程的局部条件",
+      "title": "Classical solution",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2472,7 +2472,7 @@
       "module": "Poisson",
       "line": 85,
       "kind": "theorem",
-      "title": "解之差为仿射函数",
+      "title": "Affine solution gap",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2481,7 +2481,7 @@
       "module": "Poisson",
       "line": 55,
       "kind": "theorem",
-      "title": "左端值恢复",
+      "title": "Left endpoint",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2490,7 +2490,7 @@
       "module": "Poisson",
       "line": 59,
       "kind": "theorem",
-      "title": "右端值恢复",
+      "title": "Right endpoint",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2499,7 +2499,7 @@
       "module": "Poisson",
       "line": 21,
       "kind": "definition",
-      "title": "构造特解",
+      "title": "Particular solution",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2508,7 +2508,7 @@
       "module": "Poisson",
       "line": 34,
       "kind": "theorem",
-      "title": "二次原函数的导数",
+      "title": "Derivative of the particular solution",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2517,7 +2517,7 @@
       "module": "Poisson",
       "line": 66,
       "kind": "theorem",
-      "title": "常斜率推出端点差",
+      "title": "Constant derivative",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2526,7 +2526,7 @@
       "module": "Poisson",
       "line": 115,
       "kind": "theorem",
-      "title": "经典 Dirichlet 问题适定",
+      "title": "Interval well-posedness",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2535,7 +2535,7 @@
       "module": "Poisson",
       "line": 52,
       "kind": "theorem",
-      "title": "构造出的函数满足方程",
+      "title": "Local equation",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2544,7 +2544,7 @@
       "module": "Poisson",
       "line": 75,
       "kind": "theorem",
-      "title": "同源解的导数差不变",
+      "title": "Constant derivative gap",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2553,7 +2553,7 @@
       "module": "Poisson",
       "line": 19,
       "kind": "definition",
-      "title": "从零起算的原函数",
+      "title": "First primitive",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2562,7 +2562,7 @@
       "module": "Poisson",
       "line": 99,
       "kind": "theorem",
-      "title": "解差的线性插值",
+      "title": "Linear interpolation",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2571,7 +2571,7 @@
       "module": "Poisson",
       "line": 30,
       "kind": "theorem",
-      "title": "积分的导数",
+      "title": "Derivative of a primitive",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2580,7 +2580,7 @@
       "module": "Poisson",
       "line": 63,
       "kind": "theorem",
-      "title": "方程限制到子区间",
+      "title": "Restriction",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2589,7 +2589,7 @@
       "module": "Poisson",
       "line": 44,
       "kind": "theorem",
-      "title": "仿射修正保持方程",
+      "title": "Affine invariance",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2598,7 +2598,7 @@
       "module": "Poisson",
       "line": 38,
       "kind": "theorem",
-      "title": "仿射修正的一阶导数",
+      "title": "Derivative after an affine shift",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2607,7 +2607,7 @@
       "module": "Poisson",
       "line": 23,
       "kind": "definition",
-      "title": "边界斜率校正",
+      "title": "Slope correction",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2625,7 +2625,7 @@
       "module": "Poisson",
       "line": 93,
       "kind": "theorem",
-      "title": "由端值误差得到导数差",
+      "title": "Slope from endpoints",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2634,7 +2634,7 @@
       "module": "Poisson",
       "line": 25,
       "kind": "definition",
-      "title": "双端值求解算子",
+      "title": "Dirichlet solution",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2652,7 +2652,7 @@
       "module": "Poisson",
       "line": 109,
       "kind": "theorem",
-      "title": "相同端值时唯一",
+      "title": "Uniqueness",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2661,7 +2661,7 @@
       "module": "Stable",
       "line": 16,
       "kind": "definition",
-      "title": "稳定分解",
+      "title": "Stable splitting",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2670,7 +2670,7 @@
       "module": "Stable",
       "line": 37,
       "kind": "definition",
-      "title": "半步加法校正",
+      "title": "Averaged correction",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2706,7 +2706,7 @@
       "module": "Stable",
       "line": 39,
       "kind": "theorem",
-      "title": "加法单步能量界",
+      "title": "Additive energy bound",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2715,7 +2715,7 @@
       "module": "Stable",
       "line": 46,
       "kind": "theorem",
-      "title": "加法 Schwarz 收敛",
+      "title": "Additive convergence",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2724,7 +2724,7 @@
       "module": "Projection",
       "line": 75,
       "kind": "theorem",
-      "title": "同步与逐次捕获比较",
+      "title": "Parallel and sequential capture",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2733,7 +2733,7 @@
       "module": "Projection",
       "line": 36,
       "kind": "theorem",
-      "title": "Céa 准最优界",
+      "title": "Céa estimate",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2742,7 +2742,7 @@
       "module": "Projection",
       "line": 88,
       "kind": "theorem",
-      "title": "乘法单步收缩界",
+      "title": "One-sweep contraction",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2751,7 +2751,7 @@
       "module": "Projection",
       "line": 102,
       "kind": "theorem",
-      "title": "给定投影下界时收敛",
+      "title": "Convergence given a capture bound",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2760,7 +2760,7 @@
       "module": "Projection",
       "line": 59,
       "kind": "definition",
-      "title": "单空间校正",
+      "title": "Local correction",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2787,7 +2787,7 @@
       "module": "Projection",
       "line": 64,
       "kind": "theorem",
-      "title": "投影能量恒等式",
+      "title": "Projection energy identity",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2796,7 +2796,7 @@
       "module": "Projection",
       "line": 30,
       "kind": "theorem",
-      "title": "Galerkin 正交性",
+      "title": "Galerkin orthogonality",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2805,7 +2805,7 @@
       "module": "Projection",
       "line": 93,
       "kind": "theorem",
-      "title": "乘法几何估计",
+      "title": "Geometric sweep estimate",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2814,7 +2814,7 @@
       "module": "Stable",
       "line": 19,
       "kind": "theorem",
-      "title": "局部正交估计",
+      "title": "Local orthogonal bound",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2823,7 +2823,7 @@
       "module": "Stable",
       "line": 28,
       "kind": "theorem",
-      "title": "稳定分解给出投影下界",
+      "title": "Lower bound from stability",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2832,7 +2832,7 @@
       "module": "Projection",
       "line": 62,
       "kind": "definition",
-      "title": "乘法校正",
+      "title": "Multiplicative sweep",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2859,7 +2859,7 @@
       "module": "Stable",
       "line": 64,
       "kind": "theorem",
-      "title": "乘法 Schwarz 收敛",
+      "title": "Multiplicative convergence",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2868,7 +2868,7 @@
       "module": "Projection",
       "line": 69,
       "kind": "theorem",
-      "title": "两次校正的能量账目",
+      "title": "Energy after two corrections",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2877,7 +2877,7 @@
       "module": "Projection",
       "line": 20,
       "kind": "theorem",
-      "title": "强制双线性型的弱解唯一",
+      "title": "Unique weak solution",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2886,7 +2886,7 @@
       "module": "Rectangle",
       "line": 15,
       "kind": "definition",
-      "title": "两块上的精确迭代",
+      "title": "Exact sequential orbit",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2895,7 +2895,7 @@
       "module": "Rectangle",
       "line": 12,
       "kind": "definition",
-      "title": "起始迹的相容条件",
+      "title": "Admissible incoming trace",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2904,7 +2904,7 @@
       "module": "Rectangle",
       "line": 96,
       "kind": "theorem",
-      "title": "二维矩形交替 Schwarz 完整定理",
+      "title": "Rectangle convergence from boundary data",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2913,7 +2913,7 @@
       "module": "Rectangle",
       "line": 62,
       "kind": "theorem",
-      "title": "消去非零外边值",
+      "title": "Homogeneous error exchange",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2922,7 +2922,7 @@
       "module": "Rectangle",
       "line": 27,
       "kind": "theorem",
-      "title": "从输入构造无限解列",
+      "title": "Orbit construction",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2931,7 +2931,7 @@
       "module": "Rectangle",
       "line": 124,
       "kind": "theorem",
-      "title": "拼合极限具有内部调和性",
+      "title": "Harmonic limits on the overlap",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2940,7 +2940,7 @@
       "module": "Rectangle",
       "line": 51,
       "kind": "theorem",
-      "title": "恢复左域外边值",
+      "title": "Left exterior data",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2949,7 +2949,7 @@
       "module": "Rectangle",
       "line": 87,
       "kind": "theorem",
-      "title": "几何上界转成一致收敛",
+      "title": "Geometric bound implies uniform convergence",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2958,7 +2958,7 @@
       "module": "Rectangle",
       "line": 23,
       "kind": "theorem",
-      "title": "截线仍是相容初值",
+      "title": "Trace admissibility",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2967,7 +2967,7 @@
       "module": "Refresh",
       "line": 27,
       "kind": "definition",
-      "title": "离线线性参考误差条件",
+      "title": "Offline certificate",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2976,7 +2976,7 @@
       "module": "Refresh",
       "line": 45,
       "kind": "definition",
-      "title": "界面位移与参考缓存",
+      "title": "Displacement and cache",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -2985,7 +2985,7 @@
       "module": "Refresh",
       "line": 66,
       "kind": "definition",
-      "title": "更新或刷新",
+      "title": "Update or refresh",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3003,7 +3003,7 @@
       "module": "Refresh",
       "line": 131,
       "kind": "theorem",
-      "title": "半正定分块证书推出离线误差界",
+      "title": "Block certificate",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3012,7 +3012,7 @@
       "module": "Refresh",
       "line": 30,
       "kind": "definition",
-      "title": "可在线求值的上界",
+      "title": "Observable upper bound",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3039,7 +3039,7 @@
       "module": "Refresh",
       "line": 101,
       "kind": "theorem",
-      "title": "缓存增量验收的能量收敛",
+      "title": "Energy convergence with a cache",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3048,7 +3048,7 @@
       "module": "Refresh",
       "line": 50,
       "kind": "definition",
-      "title": "缓存提议的修正",
+      "title": "Candidate correction",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3066,7 +3066,7 @@
       "module": "Refresh",
       "line": 33,
       "kind": "definition",
-      "title": "反力增量的真实误差",
+      "title": "Increment defect",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3084,7 +3084,7 @@
       "module": "Refresh",
       "line": 35,
       "kind": "theorem",
-      "title": "在线上界控制真实误差",
+      "title": "Bound on the true error",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3093,7 +3093,7 @@
       "module": "Refresh",
       "line": 152,
       "kind": "theorem",
-      "title": "Gram 分解给出线性近似证书",
+      "title": "Gram certificate",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3102,7 +3102,7 @@
       "module": "Refresh",
       "line": 53,
       "kind": "definition",
-      "title": "增量验收条件",
+      "title": "Increment test",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3111,7 +3111,7 @@
       "module": "Refresh",
       "line": 56,
       "kind": "theorem",
-      "title": "提议与真实偏差模型一致",
+      "title": "Proposal identity",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3120,7 +3120,7 @@
       "module": "Refresh",
       "line": 94,
       "kind": "definition",
-      "title": "带缓存的迭代",
+      "title": "Cached iteration",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3183,7 +3183,7 @@
       "module": "Refresh",
       "line": 73,
       "kind": "definition",
-      "title": "证明中使用的实际偏差",
+      "title": "True defect for analysis",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3201,7 +3201,7 @@
       "module": "Refresh",
       "line": 76,
       "kind": "theorem",
-      "title": "缓存不变式与安全更新",
+      "title": "Validity and acceptance",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3210,7 +3210,7 @@
       "module": "Refresh",
       "line": 17,
       "kind": "theorem",
-      "title": "两项能量和上界",
+      "title": "Two-term energy bound",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3219,7 +3219,7 @@
       "module": "Refresh",
       "line": 47,
       "kind": "definition",
-      "title": "准确缓存一致性",
+      "title": "Cache validity",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3228,7 +3228,7 @@
       "module": "Robin",
       "line": 26,
       "kind": "definition",
-      "title": "顺序 Robin 一轮",
+      "title": "Sequential Robin cycle",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3246,7 +3246,7 @@
       "module": "Robin",
       "line": 28,
       "kind": "theorem",
-      "title": "Robin 分母正性",
+      "title": "Positive denominator",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3255,7 +3255,7 @@
       "module": "Robin",
       "line": 31,
       "kind": "theorem",
-      "title": "左域输入差",
+      "title": "Left incoming difference",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3264,7 +3264,7 @@
       "module": "Robin",
       "line": 38,
       "kind": "theorem",
-      "title": "右域输入差",
+      "title": "Right incoming difference",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3273,7 +3273,7 @@
       "module": "Robin",
       "line": 19,
       "kind": "definition",
-      "title": "左域 Robin 求解",
+      "title": "Left Robin solve",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3282,7 +3282,7 @@
       "module": "Robin",
       "line": 45,
       "kind": "theorem",
-      "title": "左解满足输入",
+      "title": "Left Robin data",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3291,7 +3291,7 @@
       "module": "Robin",
       "line": 121,
       "kind": "theorem",
-      "title": "顺序 Robin 数据收敛",
+      "title": "Robin limit",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3300,7 +3300,7 @@
       "module": "Robin",
       "line": 16,
       "kind": "definition",
-      "title": "右域外法向数据",
+      "title": "Negative Robin trace",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3309,7 +3309,7 @@
       "module": "Robin",
       "line": 146,
       "kind": "theorem",
-      "title": "并行一轮反射",
+      "title": "Signed parallel errors",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3318,7 +3318,7 @@
       "module": "Robin",
       "line": 171,
       "kind": "theorem",
-      "title": "两种 Robin 数据共同收敛",
+      "title": "Parallel Robin limit",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3327,7 +3327,7 @@
       "module": "Robin",
       "line": 15,
       "kind": "definition",
-      "title": "左域外法向数据",
+      "title": "Positive Robin trace",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3336,7 +3336,7 @@
       "module": "Robin",
       "line": 17,
       "kind": "definition",
-      "title": "长度 d 的反射系数",
+      "title": "Reflection coefficient",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3354,7 +3354,7 @@
       "module": "Robin",
       "line": 88,
       "kind": "theorem",
-      "title": "左侧反射",
+      "title": "Left reflected error",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3363,7 +3363,7 @@
       "module": "Robin",
       "line": 96,
       "kind": "theorem",
-      "title": "右侧反射",
+      "title": "Right reflected error",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3372,7 +3372,7 @@
       "module": "Robin",
       "line": 22,
       "kind": "definition",
-      "title": "右域 Robin 求解",
+      "title": "Right Robin solve",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3381,7 +3381,7 @@
       "module": "Robin",
       "line": 58,
       "kind": "theorem",
-      "title": "右解满足输入",
+      "title": "Right Robin data",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3390,7 +3390,7 @@
       "module": "Robin",
       "line": 105,
       "kind": "theorem",
-      "title": "一轮精确乘积",
+      "title": "Round-trip multiplier",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3399,7 +3399,7 @@
       "module": "Robin",
       "line": 25,
       "kind": "definition",
-      "title": "发出左域消息",
+      "title": "Outgoing datum",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3417,7 +3417,7 @@
       "module": "Robin",
       "line": 161,
       "kind": "theorem",
-      "title": "有符号二步递推",
+      "title": "Signed two-step limit",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3426,7 +3426,7 @@
       "module": "Robin",
       "line": 143,
       "kind": "definition",
-      "title": "并行 Robin 更新",
+      "title": "Simultaneous Robin exchange",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3435,7 +3435,7 @@
       "module": "Robin",
       "line": 116,
       "kind": "theorem",
-      "title": "单侧严格收缩",
+      "title": "Strict reflection",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3444,7 +3444,7 @@
       "module": "Robin",
       "line": 137,
       "kind": "theorem",
-      "title": "零乘子的充要条件",
+      "title": "Transparent impedance",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3453,7 +3453,7 @@
       "module": "Robin",
       "line": 73,
       "kind": "theorem",
-      "title": "左 Robin 解唯一",
+      "title": "Left Robin uniqueness",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3462,7 +3462,7 @@
       "module": "Robin",
       "line": 81,
       "kind": "theorem",
-      "title": "右 Robin 解唯一",
+      "title": "Right Robin uniqueness",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3471,7 +3471,7 @@
       "module": "Robust",
       "line": 13,
       "kind": "definition",
-      "title": "全局斜率约束",
+      "title": "Slope constraint",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3480,7 +3480,7 @@
       "module": "Robust",
       "line": 71,
       "kind": "theorem",
-      "title": "零偏差时收敛",
+      "title": "Anchored convergence",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3489,7 +3489,7 @@
       "module": "Robust",
       "line": 93,
       "kind": "theorem",
-      "title": "总刚度下最优增益",
+      "title": "Optimal scalar gain",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3498,7 +3498,7 @@
       "module": "Robust",
       "line": 82,
       "kind": "theorem",
-      "title": "D–N 可行域",
+      "title": "D–N parameter range",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3507,7 +3507,7 @@
       "module": "Robust",
       "line": 30,
       "kind": "theorem",
-      "title": "直线斜率",
+      "title": "Linear test slope",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3516,7 +3516,7 @@
       "module": "Robust",
       "line": 15,
       "kind": "definition",
-      "title": "受扰动仿射映射",
+      "title": "Perturbed affine map",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3534,7 +3534,7 @@
       "module": "Robust",
       "line": 54,
       "kind": "theorem",
-      "title": "真解处偏差传播",
+      "title": "Propagation of bias",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3543,7 +3543,7 @@
       "module": "Robust",
       "line": 107,
       "kind": "theorem",
-      "title": "位移交换的可行域",
+      "title": "Trace exchange range",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3552,7 +3552,7 @@
       "module": "Robust",
       "line": 17,
       "kind": "definition",
-      "title": "最坏因子",
+      "title": "Worst factor",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3570,7 +3570,7 @@
       "module": "Robust",
       "line": 36,
       "kind": "theorem",
-      "title": "尖锐的统一因子",
+      "title": "Sharp uniform factor",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3579,7 +3579,7 @@
       "module": "Robust",
       "line": 21,
       "kind": "theorem",
-      "title": "统一上界",
+      "title": "Uniform bound",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3588,7 +3588,7 @@
       "module": "Schur",
       "line": 18,
       "kind": "definition",
-      "title": "舒尔补",
+      "title": "Schur complement",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3615,7 +3615,7 @@
       "module": "Schur",
       "line": 101,
       "kind": "theorem",
-      "title": "原系统与凝聚方程等价",
+      "title": "Equivalence of full and condensed systems",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3624,7 +3624,7 @@
       "module": "Schur",
       "line": 93,
       "kind": "theorem",
-      "title": "第二行消元",
+      "title": "Eliminating the second row",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3633,7 +3633,7 @@
       "module": "Schur",
       "line": 27,
       "kind": "definition",
-      "title": "无载荷二次能量",
+      "title": "Unloaded energy",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3651,7 +3651,7 @@
       "module": "Schur",
       "line": 38,
       "kind": "theorem",
-      "title": "二次型配方",
+      "title": "Completing the square",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3660,7 +3660,7 @@
       "module": "Schur",
       "line": 46,
       "kind": "theorem",
-      "title": "调和延拓能量",
+      "title": "Harmonic extension energy",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3669,7 +3669,7 @@
       "module": "Schur",
       "line": 85,
       "kind": "theorem",
-      "title": "第一行等价于恢复公式",
+      "title": "Interior row and recovery",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3678,7 +3678,7 @@
       "module": "Schur",
       "line": 31,
       "kind": "theorem",
-      "title": "内部主块正定",
+      "title": "Positive interior block",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3687,7 +3687,7 @@
       "module": "Schur",
       "line": 35,
       "kind": "theorem",
-      "title": "内部块可逆",
+      "title": "Invertible interior block",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3696,7 +3696,7 @@
       "module": "Schur",
       "line": 52,
       "kind": "theorem",
-      "title": "界面能量为最小值",
+      "title": "Minimum energy at fixed trace",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3705,7 +3705,7 @@
       "module": "Schur",
       "line": 73,
       "kind": "theorem",
-      "title": "舒尔补正定",
+      "title": "Positive Schur complement",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3714,7 +3714,7 @@
       "module": "Schur",
       "line": 21,
       "kind": "definition",
-      "title": "内部位移恢复",
+      "title": "Interior recovery",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3732,7 +3732,7 @@
       "module": "Schur",
       "line": 24,
       "kind": "definition",
-      "title": "凝聚载荷",
+      "title": "Condensed load",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3750,7 +3750,7 @@
       "module": "Schur",
       "line": 61,
       "kind": "theorem",
-      "title": "唯一的最小化延拓",
+      "title": "Unique minimizing extension",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3759,7 +3759,7 @@
       "module": "Schwarz",
       "line": 14,
       "kind": "definition",
-      "title": "一轮界面值更新",
+      "title": "One sequential sweep",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3777,7 +3777,7 @@
       "module": "Schwarz",
       "line": 20,
       "kind": "definition",
-      "title": "第 n 轮左域解",
+      "title": "Left field",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3786,7 +3786,7 @@
       "module": "Schwarz",
       "line": 51,
       "kind": "theorem",
-      "title": "第 n 轮界面误差",
+      "title": "Geometric trace error",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3795,7 +3795,7 @@
       "module": "Schwarz",
       "line": 104,
       "kind": "theorem",
-      "title": "左域控制",
+      "title": "Bound on the left",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3804,7 +3804,7 @@
       "module": "Schwarz",
       "line": 28,
       "kind": "theorem",
-      "title": "左域逐点误差",
+      "title": "Left field error",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3813,7 +3813,7 @@
       "module": "Schwarz",
       "line": 60,
       "kind": "theorem",
-      "title": "零重叠的单步停滞",
+      "title": "Zero overlap",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3822,7 +3822,7 @@
       "module": "Schwarz",
       "line": 84,
       "kind": "theorem",
-      "title": "正重叠与全初值收敛等价",
+      "title": "Overlap criterion",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3831,7 +3831,7 @@
       "module": "Schwarz",
       "line": 68,
       "kind": "theorem",
-      "title": "重叠率的严格界",
+      "title": "Strict contraction factor",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3840,7 +3840,7 @@
       "module": "Schwarz",
       "line": 110,
       "kind": "theorem",
-      "title": "右域控制",
+      "title": "Bound on the right",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3849,7 +3849,7 @@
       "module": "Schwarz",
       "line": 35,
       "kind": "theorem",
-      "title": "右域逐点误差",
+      "title": "Right field error",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3858,7 +3858,7 @@
       "module": "Schwarz",
       "line": 23,
       "kind": "definition",
-      "title": "第 n 轮右域解",
+      "title": "Right field",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3867,7 +3867,7 @@
       "module": "Schwarz",
       "line": 64,
       "kind": "theorem",
-      "title": "任意轮数保持输入",
+      "title": "Stagnation",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3876,7 +3876,7 @@
       "module": "Schwarz",
       "line": 17,
       "kind": "definition",
-      "title": "迭代输入",
+      "title": "Incoming trace",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3885,7 +3885,7 @@
       "module": "Schwarz",
       "line": 72,
       "kind": "theorem",
-      "title": "界面点收敛",
+      "title": "Limit of the trace",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3894,7 +3894,7 @@
       "module": "Schwarz",
       "line": 43,
       "kind": "theorem",
-      "title": "一整轮的精确乘子",
+      "title": "One-sweep error",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3903,7 +3903,7 @@
       "module": "Schwarz",
       "line": 116,
       "kind": "theorem",
-      "title": "两段解一致收敛",
+      "title": "Uniform field convergence",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3912,7 +3912,7 @@
       "module": "Schwarz",
       "line": 99,
       "kind": "theorem",
-      "title": "线性权重不放大",
+      "title": "Interpolation weights",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3921,7 +3921,7 @@
       "module": "Sensitivity",
       "line": 80,
       "kind": "theorem",
-      "title": "全局幅值任意小",
+      "title": "Uniform amplitude bound",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3930,7 +3930,7 @@
       "module": "Sensitivity",
       "line": 64,
       "kind": "theorem",
-      "title": "标量导数界推出 D–N 收敛",
+      "title": "D–N limit from a derivative bound",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3939,7 +3939,7 @@
       "module": "Sensitivity",
       "line": 89,
       "kind": "theorem",
-      "title": "真解仍为不动点",
+      "title": "Preserved fixed point",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3948,7 +3948,7 @@
       "module": "Sensitivity",
       "line": 84,
       "kind": "theorem",
-      "title": "受扰动更新的闭式",
+      "title": "Explicit update",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3957,7 +3957,7 @@
       "module": "Sensitivity",
       "line": 27,
       "kind": "theorem",
-      "title": "闭球不变与几何界",
+      "title": "Invariant ball",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3966,7 +3966,7 @@
       "module": "Sensitivity",
       "line": 78,
       "kind": "definition",
-      "title": "带正弦偏差的 D–N 映射",
+      "title": "Learned D–N map",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3984,7 +3984,7 @@
       "module": "Sensitivity",
       "line": 50,
       "kind": "theorem",
-      "title": "Jacobian 条件下的局部极限",
+      "title": "Local convergence from derivatives",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -3993,7 +3993,7 @@
       "module": "Sensitivity",
       "line": 20,
       "kind": "theorem",
-      "title": "闭球上的平均值不等式",
+      "title": "Mean value bound on a ball",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4002,7 +4002,7 @@
       "module": "Sensitivity",
       "line": 103,
       "kind": "theorem",
-      "title": "任意邻域都不严格收缩",
+      "title": "Failure of local contraction",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4011,7 +4011,7 @@
       "module": "Sensitivity",
       "line": 76,
       "kind": "definition",
-      "title": "小幅高频偏差",
+      "title": "Oscillatory bias",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4047,7 +4047,7 @@
       "module": "Sensitivity",
       "line": 93,
       "kind": "theorem",
-      "title": "真解处导数等于负二",
+      "title": "Derivative of minus two",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4056,7 +4056,7 @@
       "module": "Stopping",
       "line": 49,
       "kind": "theorem",
-      "title": "满足阈值即可停机",
+      "title": "Certified stopping",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4065,7 +4065,7 @@
       "module": "Stopping",
       "line": 34,
       "kind": "theorem",
-      "title": "同时控制当前和未来两域误差",
+      "title": "Current and future field bounds",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4074,7 +4074,7 @@
       "module": "Stopping",
       "line": 18,
       "kind": "theorem",
-      "title": "用可观测量控制当前误差",
+      "title": "Bounding the current trace error",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4083,7 +4083,7 @@
       "module": "Stopping",
       "line": 14,
       "kind": "theorem",
-      "title": "从任意轮重新编号",
+      "title": "Restarting at a later sweep",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4092,7 +4092,7 @@
       "module": "Strips",
       "line": 15,
       "kind": "definition",
-      "title": "交替传递条件",
+      "title": "Homogeneous exchange",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4101,7 +4101,7 @@
       "module": "Strips",
       "line": 12,
       "kind": "definition",
-      "title": "水平边齐次",
+      "title": "Boundary constraints",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4110,7 +4110,7 @@
       "module": "Strips",
       "line": 83,
       "kind": "theorem",
-      "title": "两域误差同时受控",
+      "title": "Two field bounds",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4119,7 +4119,7 @@
       "module": "Strips",
       "line": 39,
       "kind": "theorem",
-      "title": "从左端输入的屏障",
+      "title": "Transfer from the left edge",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4128,7 +4128,7 @@
       "module": "Strips",
       "line": 22,
       "kind": "theorem",
-      "title": "从右端输入的屏障",
+      "title": "Transfer from the right edge",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4137,7 +4137,7 @@
       "module": "Strips",
       "line": 56,
       "kind": "theorem",
-      "title": "两次局部求解的传递",
+      "title": "Half-cycle estimate",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4146,7 +4146,7 @@
       "module": "Strips",
       "line": 69,
       "kind": "theorem",
-      "title": "界面几何衰减",
+      "title": "Trace decay",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4155,7 +4155,7 @@
       "module": "Strips",
       "line": 102,
       "kind": "theorem",
-      "title": "二维条带上一致趋零",
+      "title": "Uniform decay",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4164,7 +4164,7 @@
       "module": "Thin",
       "line": 13,
       "kind": "definition",
-      "title": "双曲正弦的两倍",
+      "title": "Twice the hyperbolic sine",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4182,7 +4182,7 @@
       "module": "Thin",
       "line": 65,
       "kind": "theorem",
-      "title": "每个固定几何都收敛",
+      "title": "Fixed-geometry convergence",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4191,7 +4191,7 @@
       "module": "Thin",
       "line": 89,
       "kind": "theorem",
-      "title": "整条界面变化很小，误差仍接近一",
+      "title": "A misleading update",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4200,7 +4200,7 @@
       "module": "Thin",
       "line": 75,
       "kind": "theorem",
-      "title": "固定轮数后振幅趋于一",
+      "title": "Fixed-index limit",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4209,7 +4209,7 @@
       "module": "Thin",
       "line": 22,
       "kind": "theorem",
-      "title": "反射时变号",
+      "title": "Odd symmetry",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4218,7 +4218,7 @@
       "module": "Thin",
       "line": 24,
       "kind": "theorem",
-      "title": "模式解满足拉普拉斯方程",
+      "title": "Harmonicity of the mode",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4227,7 +4227,7 @@
       "module": "Thin",
       "line": 16,
       "kind": "definition",
-      "title": "第 n 轮左域解",
+      "title": "Left field at step n",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4245,7 +4245,7 @@
       "module": "Thin",
       "line": 45,
       "kind": "theorem",
-      "title": "显式两列确实逐次求解",
+      "title": "Exact alternating trajectory",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4254,7 +4254,7 @@
       "module": "Thin",
       "line": 19,
       "kind": "theorem",
-      "title": "正半轴上分母非零",
+      "title": "Positive denominator",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4263,7 +4263,7 @@
       "module": "Thin",
       "line": 14,
       "kind": "definition",
-      "title": "单次传值系数",
+      "title": "Single-transfer amplitude",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4272,7 +4272,7 @@
       "module": "Thin",
       "line": 17,
       "kind": "definition",
-      "title": "第 n 轮右域解",
+      "title": "Right field at step n",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4299,7 +4299,7 @@
       "module": "Thin",
       "line": 40,
       "kind": "theorem",
-      "title": "左域输入精确表达式",
+      "title": "Incoming sine amplitude",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4308,7 +4308,7 @@
       "module": "Thin",
       "line": 15,
       "kind": "definition",
-      "title": "平移正弦模式",
+      "title": "Shifted sine mode",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4326,7 +4326,7 @@
       "module": "Thin",
       "line": 33,
       "kind": "theorem",
-      "title": "齐次真解",
+      "title": "Zero reference solution",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4335,7 +4335,7 @@
       "module": "Transmission",
       "line": 82,
       "kind": "theorem",
-      "title": "任意初值收敛的充要条件",
+      "title": "Sharp scalar interval",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4344,7 +4344,7 @@
       "module": "Transmission",
       "line": 152,
       "kind": "definition",
-      "title": "左域校正函数",
+      "title": "Left Neumann correction",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4362,7 +4362,7 @@
       "module": "Transmission",
       "line": 153,
       "kind": "definition",
-      "title": "右域校正函数",
+      "title": "Right Neumann correction",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4380,7 +4380,7 @@
       "module": "Transmission",
       "line": 155,
       "kind": "theorem",
-      "title": "校正子问题的解",
+      "title": "Correction data",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4389,7 +4389,7 @@
       "module": "Transmission",
       "line": 65,
       "kind": "definition",
-      "title": "松弛 D–N 步",
+      "title": "Relaxed D–N update",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4407,7 +4407,7 @@
       "module": "Transmission",
       "line": 134,
       "kind": "theorem",
-      "title": "上端点的周期反例",
+      "title": "Endpoint obstruction",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4416,7 +4416,7 @@
       "module": "Transmission",
       "line": 68,
       "kind": "theorem",
-      "title": "D–N 精确因子",
+      "title": "D–N multiplier",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4425,7 +4425,7 @@
       "module": "Transmission",
       "line": 115,
       "kind": "theorem",
-      "title": "一次校正得到准确界面值",
+      "title": "Exact D–N weight",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4434,7 +4434,7 @@
       "module": "Transmission",
       "line": 110,
       "kind": "theorem",
-      "title": "D–N 精确收敛区间",
+      "title": "D–N convergence interval",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4443,7 +4443,7 @@
       "module": "Transmission",
       "line": 121,
       "kind": "theorem",
-      "title": "校正后重算两域",
+      "title": "Recover both fields",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4452,7 +4452,7 @@
       "module": "Transmission",
       "line": 141,
       "kind": "definition",
-      "title": "组装外向导数和",
+      "title": "Outward derivative jump",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4470,7 +4470,7 @@
       "module": "Transmission",
       "line": 144,
       "kind": "theorem",
-      "title": "由位移误差得到导数跳量",
+      "title": "Jump from trace error",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4479,7 +4479,7 @@
       "module": "Transmission",
       "line": 40,
       "kind": "theorem",
-      "title": "左域导数误差",
+      "title": "Left derivative error",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4488,7 +4488,7 @@
       "module": "Transmission",
       "line": 15,
       "kind": "definition",
-      "title": "Neumann–Dirichlet 混合解",
+      "title": "Mixed solution",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4497,7 +4497,7 @@
       "module": "Transmission",
       "line": 18,
       "kind": "theorem",
-      "title": "方程与两条边界数据",
+      "title": "Mixed boundary data",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4506,7 +4506,7 @@
       "module": "Transmission",
       "line": 28,
       "kind": "theorem",
-      "title": "混合解的误差场",
+      "title": "Mixed solution gap",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4515,7 +4515,7 @@
       "module": "Transmission",
       "line": 35,
       "kind": "theorem",
-      "title": "混合解唯一",
+      "title": "Mixed uniqueness",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4524,7 +4524,7 @@
       "module": "Transmission",
       "line": 178,
       "kind": "definition",
-      "title": "N–N 更新",
+      "title": "Neumann–Neumann step",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4542,7 +4542,7 @@
       "module": "Transmission",
       "line": 181,
       "kind": "theorem",
-      "title": "N–N 误差传播",
+      "title": "N–N multiplier",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4551,7 +4551,7 @@
       "module": "Transmission",
       "line": 195,
       "kind": "theorem",
-      "title": "N–N 一步界面权重",
+      "title": "Exact N–N weight",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4560,7 +4560,7 @@
       "module": "Transmission",
       "line": 189,
       "kind": "theorem",
-      "title": "N–N 精确收敛区间",
+      "title": "N–N convergence interval",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4569,7 +4569,7 @@
       "module": "Transmission",
       "line": 76,
       "kind": "theorem",
-      "title": "仿射误差的迭代",
+      "title": "Powers of a scalar update",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4578,7 +4578,7 @@
       "module": "Transmission",
       "line": 54,
       "kind": "definition",
-      "title": "右域接受导数",
+      "title": "Neumann response",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4596,7 +4596,7 @@
       "module": "Transmission",
       "line": 57,
       "kind": "theorem",
-      "title": "右域场误差",
+      "title": "Right response error",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4605,7 +4605,7 @@
       "module": "Transmission",
       "line": 47,
       "kind": "theorem",
-      "title": "右域导数误差",
+      "title": "Right derivative error",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4614,7 +4614,7 @@
       "module": "Vector",
       "line": 15,
       "kind": "definition",
-      "title": "向量 Lipschitz 约束",
+      "title": "Lipschitz condition",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4623,7 +4623,7 @@
       "module": "Vector",
       "line": 70,
       "kind": "theorem",
-      "title": "向量真解误差趋零",
+      "title": "Convergence to the anchor",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4632,7 +4632,7 @@
       "module": "Vector",
       "line": 31,
       "kind": "theorem",
-      "title": "达到最坏界的误差",
+      "title": "Extremal error map",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4641,7 +4641,7 @@
       "module": "Vector",
       "line": 17,
       "kind": "definition",
-      "title": "受扰动线性迭代",
+      "title": "Perturbed linear iteration",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4659,7 +4659,7 @@
       "module": "Vector",
       "line": 19,
       "kind": "definition",
-      "title": "径向映射",
+      "title": "Radial map",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4677,7 +4677,7 @@
       "module": "Vector",
       "line": 23,
       "kind": "theorem",
-      "title": "径向映射的 Lipschitz 界",
+      "title": "Radial Lipschitz bound",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4686,7 +4686,7 @@
       "module": "Vector",
       "line": 54,
       "kind": "theorem",
-      "title": "向量统一收缩界的充要条件",
+      "title": "Sharp vector test",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4695,7 +4695,7 @@
       "module": "VonNeumann",
       "line": 177,
       "kind": "definition",
-      "title": "所有可行校正中的最小范数",
+      "title": "Best local correction",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4704,7 +4704,7 @@
       "module": "VonNeumann",
       "line": 40,
       "kind": "theorem",
-      "title": "相邻迭代的内积界",
+      "title": "Adjacent inner product",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4713,7 +4713,7 @@
       "module": "VonNeumann",
       "line": 189,
       "kind": "theorem",
-      "title": "唯一最优更新",
+      "title": "Best correction iff projection",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4722,7 +4722,7 @@
       "module": "VonNeumann",
       "line": 72,
       "kind": "theorem",
-      "title": "不借助收缩常数证明 Cauchy 性",
+      "title": "Cauchy convergence",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4731,7 +4731,7 @@
       "module": "VonNeumann",
       "line": 112,
       "kind": "theorem",
-      "title": "可正交投影的子空间闭",
+      "title": "Closed intersection",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4740,7 +4740,7 @@
       "module": "VonNeumann",
       "line": 127,
       "kind": "theorem",
-      "title": "两次半步都趋于交集投影",
+      "title": "Strong convergence",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4749,7 +4749,7 @@
       "module": "VonNeumann",
       "line": 60,
       "kind": "theorem",
-      "title": "距离平方受能量下降控制",
+      "title": "Squared distance",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4758,7 +4758,7 @@
       "module": "VonNeumann",
       "line": 36,
       "kind": "theorem",
-      "title": "整轮能量不增",
+      "title": "Energy monotonicity",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4767,7 +4767,7 @@
       "module": "VonNeumann",
       "line": 93,
       "kind": "theorem",
-      "title": "不动点属于交集",
+      "title": "Fixed points belong to the intersection",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4776,7 +4776,7 @@
       "module": "VonNeumann",
       "line": 46,
       "kind": "theorem",
-      "title": "任意间隔的内积界",
+      "title": "Pairing across iterates",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4785,7 +4785,7 @@
       "module": "VonNeumann",
       "line": 23,
       "kind": "theorem",
-      "title": "沿子空间的内积守恒",
+      "title": "Preserved pairing",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4794,7 +4794,7 @@
       "module": "VonNeumann",
       "line": 105,
       "kind": "theorem",
-      "title": "公共方向的分量不变",
+      "title": "Invariant inner product",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4803,7 +4803,7 @@
       "module": "VonNeumann",
       "line": 20,
       "kind": "theorem",
-      "title": "一轮后的归属",
+      "title": "Range of a sweep",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4812,7 +4812,7 @@
       "module": "VonNeumann",
       "line": 211,
       "kind": "theorem",
-      "title": "任意交替最小化轨道的极限",
+      "title": "Alternating minimizers",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4821,7 +4821,7 @@
       "module": "VonNeumann",
       "line": 120,
       "kind": "theorem",
-      "title": "交集上的正交投影存在",
+      "title": "Projection onto the intersection",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4830,7 +4830,7 @@
       "module": "VonNeumann",
       "line": 229,
       "kind": "theorem",
-      "title": "稠密和的充要条件",
+      "title": "Density criterion",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4839,7 +4839,7 @@
       "module": "VonNeumann",
       "line": 149,
       "kind": "theorem",
-      "title": "乘法 Schwarz 的误差极限",
+      "title": "Schwarz error limit",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4848,7 +4848,7 @@
       "module": "VonNeumann",
       "line": 158,
       "kind": "theorem",
-      "title": "全初值趋零的公共正交条件",
+      "title": "Vanishing residual criterion",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4857,7 +4857,7 @@
       "module": "VonNeumann",
       "line": 181,
       "kind": "theorem",
-      "title": "校正能量精确分解",
+      "title": "Pythagorean split",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4866,7 +4866,7 @@
       "module": "VonNeumann",
       "line": 18,
       "kind": "definition",
-      "title": "先投影到 A 再到 B",
+      "title": "Alternating projection step",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4893,7 +4893,7 @@
       "module": "VonNeumann",
       "line": 29,
       "kind": "theorem",
-      "title": "在第二个子空间上的对称性",
+      "title": "Symmetry on the range",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4902,7 +4902,7 @@
       "module": "Bar",
       "line": 218,
       "kind": "definition",
-      "title": "阿基米德条件",
+      "title": "Archimedean hypothesis",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4911,7 +4911,7 @@
       "module": "Guard",
       "line": 42,
       "kind": "definition",
-      "title": "强单调性",
+      "title": "Strong monotonicity",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4920,7 +4920,7 @@
       "module": "Guard",
       "line": 57,
       "kind": "theorem",
-      "title": "给定容差的验收",
+      "title": "Tolerance test",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4929,7 +4929,7 @@
       "module": "Guard",
       "line": 69,
       "kind": "definition",
-      "title": "通过或回退",
+      "title": "Accept or fall back",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4947,7 +4947,7 @@
       "module": "Guard",
       "line": 18,
       "kind": "definition",
-      "title": "向量差",
+      "title": "Vector difference",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -4965,7 +4965,7 @@
       "module": "Guard",
       "line": 13,
       "kind": "definition",
-      "title": "有限分量点积",
+      "title": "Finite dot product",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5028,7 +5028,7 @@
       "module": "Guard",
       "line": 73,
       "kind": "theorem",
-      "title": "单步缩减",
+      "title": "Single-step decrease",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5037,7 +5037,7 @@
       "module": "Guard",
       "line": 94,
       "kind": "theorem",
-      "title": "回退序列的误差保证",
+      "title": "Error under safeguarding",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5046,7 +5046,7 @@
       "module": "Guard",
       "line": 80,
       "kind": "theorem",
-      "title": "连续多步缩减",
+      "title": "Repeated decrease",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5055,7 +5055,7 @@
       "module": "Guard",
       "line": 92,
       "kind": "definition",
-      "title": "残差平方",
+      "title": "Squared residual",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5073,7 +5073,7 @@
       "module": "Guard",
       "line": 19,
       "kind": "definition",
-      "title": "平方和",
+      "title": "Squared norm",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5091,7 +5091,7 @@
       "module": "Guard",
       "line": 33,
       "kind": "theorem",
-      "title": "方向强制下界的推论",
+      "title": "Directional residual bound",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5100,7 +5100,7 @@
       "module": "Guard",
       "line": 45,
       "kind": "theorem",
-      "title": "真实残差误差界",
+      "title": "Distance from the true residual",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5109,7 +5109,7 @@
       "module": "Guard",
       "line": 22,
       "kind": "theorem",
-      "title": "配方不等式",
+      "title": "Young inequality",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5118,7 +5118,7 @@
       "module": "Pair",
       "line": 12,
       "kind": "definition",
-      "title": "耦合反力残差",
+      "title": "Coupled residual",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5136,7 +5136,7 @@
       "module": "Pair",
       "line": 9,
       "kind": "definition",
-      "title": "有理双分量空间",
+      "title": "Rational coordinate space",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5145,7 +5145,7 @@
       "module": "Pair",
       "line": 15,
       "kind": "definition",
-      "title": "参考步",
+      "title": "Reference step",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5163,7 +5163,7 @@
       "module": "Pair",
       "line": 30,
       "kind": "theorem",
-      "title": "后备步精确缩减率",
+      "title": "Exact fallback rate",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5172,7 +5172,7 @@
       "module": "Pair",
       "line": 18,
       "kind": "definition",
-      "title": "有偏固定点",
+      "title": "Biased fixed point",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5181,7 +5181,7 @@
       "module": "Pair",
       "line": 48,
       "kind": "theorem",
-      "title": "任意候选序列的误差证书",
+      "title": "Certificate for any proposal sequence",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5190,7 +5190,7 @@
       "module": "Pair",
       "line": 23,
       "kind": "theorem",
-      "title": "强单调常数为 3",
+      "title": "Monotonicity constant three",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5199,7 +5199,7 @@
       "module": "Pair",
       "line": 10,
       "kind": "definition",
-      "title": "分量编号",
+      "title": "Component indices",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5217,7 +5217,7 @@
       "module": "Pair",
       "line": 16,
       "kind": "definition",
-      "title": "有偏候选步",
+      "title": "Biased proposal",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5226,7 +5226,7 @@
       "module": "Pair",
       "line": 35,
       "kind": "theorem",
-      "title": "错误固定点被拒绝",
+      "title": "Rejected fixed point",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5235,7 +5235,7 @@
       "module": "Pair",
       "line": 20,
       "kind": "theorem",
-      "title": "真解残差为零",
+      "title": "Zero residual at the solution",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5244,7 +5244,7 @@
       "module": "Pair",
       "line": 11,
       "kind": "definition",
-      "title": "向量构造",
+      "title": "Vector constructor",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5262,7 +5262,7 @@
       "module": "Pair",
       "line": 14,
       "kind": "definition",
-      "title": "平衡解",
+      "title": "Equilibrium",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5271,7 +5271,7 @@
       "module": "Bar",
       "line": 221,
       "kind": "definition",
-      "title": "序列趋零",
+      "title": "Vanishing sequence",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5280,7 +5280,7 @@
       "module": "Bar",
       "line": 173,
       "kind": "theorem",
-      "title": "反力与位移容差等价",
+      "title": "Force and displacement tests",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5289,7 +5289,7 @@
       "module": "Bar",
       "line": 193,
       "kind": "theorem",
-      "title": "反例 · 收敛到错误位置",
+      "title": "Convergence to a biased point",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5298,7 +5298,7 @@
       "module": "Bar",
       "line": 26,
       "kind": "theorem",
-      "title": "右因子消去",
+      "title": "Right cancellation",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5307,7 +5307,7 @@
       "module": "Bar",
       "line": 23,
       "kind": "theorem",
-      "title": "非零分母消去",
+      "title": "Clearing a denominator",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5316,7 +5316,7 @@
       "module": "Bar",
       "line": 258,
       "kind": "theorem",
-      "title": "非零初差时收敛的充要条件",
+      "title": "Convergence for a nonzero initial error",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5325,7 +5325,7 @@
       "module": "Bar",
       "line": 214,
       "kind": "definition",
-      "title": "自然数次加法",
+      "title": "Repeated addition",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5379,7 +5379,7 @@
       "module": "Bar",
       "line": 224,
       "kind": "theorem",
-      "title": "几何衰减推出极限",
+      "title": "Limit under geometric decay",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5388,7 +5388,7 @@
       "module": "Bar",
       "line": 35,
       "kind": "theorem",
-      "title": "平衡位移",
+      "title": "Balanced displacement",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5397,7 +5397,7 @@
       "module": "Bar",
       "line": 72,
       "kind": "theorem",
-      "title": "精确误差递推",
+      "title": "Exact recurrence",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5406,7 +5406,7 @@
       "module": "Bar",
       "line": 21,
       "kind": "definition",
-      "title": "无偏误差因子",
+      "title": "Exact error factor",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5415,7 +5415,7 @@
       "module": "Bar",
       "line": 40,
       "kind": "theorem",
-      "title": "因子去分母",
+      "title": "Factor identity",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5424,7 +5424,7 @@
       "module": "Bar",
       "line": 18,
       "kind": "definition",
-      "title": "真反力残差",
+      "title": "True reaction residual",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5433,7 +5433,7 @@
       "module": "Bar",
       "line": 54,
       "kind": "theorem",
-      "title": "线性反力松弛等价式",
+      "title": "Equivalent force mixing",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5442,7 +5442,7 @@
       "module": "Bar",
       "line": 81,
       "kind": "theorem",
-      "title": "几何误差",
+      "title": "Geometric error law",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5451,7 +5451,7 @@
       "module": "Bar",
       "line": 62,
       "kind": "theorem",
-      "title": "误差分离",
+      "title": "Error decomposition",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5460,7 +5460,7 @@
       "module": "Bar",
       "line": 46,
       "kind": "theorem",
-      "title": "位移增量恒等式",
+      "title": "Displacement increment",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5469,7 +5469,7 @@
       "module": "Bar",
       "line": 146,
       "kind": "definition",
-      "title": "左子域传值",
+      "title": "Left trace",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5487,7 +5487,7 @@
       "module": "Bar",
       "line": 87,
       "kind": "theorem",
-      "title": "最优一步松弛",
+      "title": "One-step relaxation",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5496,7 +5496,7 @@
       "module": "Bar",
       "line": 149,
       "kind": "definition",
-      "title": "重叠传递因子",
+      "title": "Overlap factor",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5514,7 +5514,7 @@
       "module": "Bar",
       "line": 151,
       "kind": "theorem",
-      "title": "正重叠严格衰减",
+      "title": "Decay with positive overlap",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5523,7 +5523,7 @@
       "module": "Bar",
       "line": 19,
       "kind": "definition",
-      "title": "未松弛位移",
+      "title": "Raw displacement",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5532,7 +5532,7 @@
       "module": "Bar",
       "line": 99,
       "kind": "theorem",
-      "title": "严格收缩的松弛区间",
+      "title": "Sharp relaxation range",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5541,7 +5541,7 @@
       "module": "Bar",
       "line": 147,
       "kind": "definition",
-      "title": "右子域传值",
+      "title": "Right trace",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5559,7 +5559,7 @@
       "module": "Bar",
       "line": 77,
       "kind": "definition",
-      "title": "无偏迭代",
+      "title": "Unbiased orbit",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5622,7 +5622,7 @@
       "module": "Bar",
       "line": 202,
       "kind": "theorem",
-      "title": "反例 · 真解处零偏差仍放大",
+      "title": "Exact at the root but unstable",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5631,7 +5631,7 @@
       "module": "Bar",
       "line": 112,
       "kind": "theorem",
-      "title": "平方与双侧界",
+      "title": "Squared and two-sided bounds",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5640,7 +5640,7 @@
       "module": "Bar",
       "line": 20,
       "kind": "definition",
-      "title": "松弛更新",
+      "title": "Relaxed update",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5649,7 +5649,7 @@
       "module": "Bar",
       "line": 184,
       "kind": "theorem",
-      "title": "停滞点的真实残差",
+      "title": "Residual at stagnation",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5658,7 +5658,7 @@
       "module": "Bar",
       "line": 134,
       "kind": "theorem",
-      "title": "单步严格衰减",
+      "title": "Strict one-step decay",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -5667,7 +5667,7 @@
       "module": "Bar",
       "line": 148,
       "kind": "definition",
-      "title": "重叠顺序交换",
+      "title": "Sequential exchange",
       "generated": false,
       "status": "kernel_checked"
     },

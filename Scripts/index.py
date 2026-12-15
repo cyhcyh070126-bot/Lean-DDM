@@ -132,7 +132,7 @@ def index():
             formula=reviews[a]["formula"] if a in reviews else None,
             source_code=chunk(r),axioms=r["axioms"],commit=evidence["commit"],
             verification_log="Verification/build.txt",replay="Verification/replay.txt",
-            title_en=a.split(".")[-1],related_sources=sources,
+            title_en=labels[a]["title"],related_sources=sources,
             source_status=alignment.get(a,{}).get("relation","background_only"),
             crosswalk=alignment.get(a),source_theorem_number=alignment.get(a,{}).get("exact_source_theorem"),
             source_locator=alignment.get(a,{}).get("locator"),group=alignment.get(a,{}).get("group"),

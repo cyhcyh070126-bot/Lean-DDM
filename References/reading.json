@@ -6,8 +6,8 @@
     "sha256": "b7c4db7f08b0bb2e2f11b80163bb0dbf9360ab1cf331a87b905725f5829e7bb6",
     "year": 1870,
     "title": "H. A. Schwarz · Ueber einen Grenzübergang durch alternirendes Verfahren",
-    "level": "原文定位",
-    "location": "印本 pp. 275–280，辅助界、圆与正方形、奇偶增量及重叠区拼合。ETH 10.3931/e-rara-119443。",
+    "level": "Primary text",
+    "location": "Printed pp. 275–280. Auxiliary estimate, disk and square, odd and even differences, agreement on the overlap. ETH 10.3931/e-rara-119443.",
     "doi": "10.3931/e-rara-119443"
   },
   {
@@ -17,95 +17,95 @@
     "sha256": "d75fb2f7d8785a7e0b634b632ddc6150075de583212de248956a481ba71ae2a9",
     "year": 2008,
     "title": "M. J. Gander · Schwarz Methods over the Course of Time",
-    "level": "原文定位",
-    "location": "作者稿 §2.1 式 (2.2)，§2.2 及 §4.1 式 (4.1)。后者采用顺序 Robin 传递。ETNA 31, 228–255。"
+    "level": "Primary text",
+    "location": "Author manuscript, §§2.1–2.2, (2.2) and §4.1, (4.1). The latter uses sequential Robin transmission. ETNA 31, 228–255."
   },
   {
     "id": "cea",
     "year": 1964,
     "title": "J. Céa · Approximation variationnelle des problèmes aux limites",
     "url": "https://archive.numdam.org/articles/10.5802/aif.181/",
-    "level": "书目",
-    "location": "Annales de l’Institut Fourier 14(2)，现代 Céa 界的历史背景"
+    "level": "Bibliographic entry",
+    "location": "Annales de l’Institut Fourier 14(2). Historical context for the modern Céa bound."
   },
   {
     "id": "tw",
     "year": 2005,
     "title": "Toselli & Widlund · Domain Decomposition Methods — Algorithms and Theory",
     "url": "https://doi.org/10.1007/b137868",
-    "level": "专著节选",
-    "location": "第 2 章 p.40，Assumption 2.2 的稳定分解条件。本文以 C 表示平方和界，未逐条移植谱界"
+    "level": "Book excerpt",
+    "location": "Chapter 2, p. 40, Assumption 2.2. C bounds a sum of squares here. We do not reproduce all spectral estimates."
   },
   {
     "id": "sub",
     "year": 1986,
     "title": "Bjørstad & Widlund · Elliptic problems on substructures",
     "url": "https://doi.org/10.1137/0723075",
-    "level": "书目",
-    "location": "子结构、界面迭代"
+    "level": "Bibliographic entry",
+    "location": "Substructuring and interface iterations."
   },
   {
     "id": "xu",
     "year": 1992,
     "title": "J. Xu · Iterative Methods by Space Decomposition and Subspace Correction",
     "url": "https://numerik.mi.fu-berlin.de/wiki/SS_2020/NumericsIII_Dokumente/Xu92.pdf#page=12",
-    "level": "原文节选",
-    "location": "§4.1，Theorems 4.1 与 4.4 的位置与研究对象。本文取精确投影特例，自行给出保守界"
+    "level": "Selected pages",
+    "location": "§4.1, Theorems 4.1 and 4.4. Our exact projection specialization uses conservative estimates."
   },
   {
     "id": "xz",
     "year": 2002,
     "title": "Xu & Zikatanov · Alternating projections and subspace corrections",
     "url": "https://doi.org/10.1090/S0894-0347-02-00398-3",
-    "level": "书目",
-    "location": "交替投影，完整 XZ 恒等式待证"
+    "level": "Bibliographic entry",
+    "location": "Alternating projections. The full XZ identity remains open in this library."
   },
   {
     "id": "opt",
     "year": 2006,
     "title": "M. J. Gander · Optimized Schwarz Methods",
     "url": "https://doi.org/10.1137/S0036142903425409",
-    "level": "书目",
-    "location": "Robin 传输及最优化问题的背景"
+    "level": "Bibliographic entry",
+    "location": "Background on Robin transmission and parameter optimization."
   },
   {
     "id": "aitken",
     "year": 2008,
     "title": "Küttler & Wall · Fixed-point fluid–structure interaction solvers with dynamic relaxation",
     "url": "https://doi.org/10.1007/s00466-008-0255-5",
-    "level": "书目",
-    "location": "动态松弛，与一维 Δ² 公式区分"
+    "level": "Bibliographic entry",
+    "location": "Dynamic relaxation, distinct from the scalar Δ² formula."
   },
   {
     "id": "iqn",
     "year": 2010,
     "title": "Degroote et al. · Performance of partitioned procedures in fluid-structure interaction",
     "url": "https://backoffice.biblio.ugent.be/download/940207/940246#page=8",
-    "level": "原文节选",
-    "location": "§4 IQN-ILS，残差差与输出差的列约定"
+    "level": "Selected pages",
+    "location": "§4, IQN-ILS residual and output difference columns."
   },
   {
     "id": "ov",
     "year": 2025,
     "title": "Wang et al. · Accelerating Multiscale Modeling with Hybrid Solvers",
     "url": "https://arxiv.org/html/2504.11383v1",
-    "level": "原文节选",
-    "location": "Algorithm 1，重叠区域位移交换"
+    "level": "Selected pages",
+    "location": "Algorithm 1, displacement exchange in the overlap."
   },
   {
     "id": "no",
     "year": 2026,
     "title": "A Non-Overlapping Schwarz Hybrid Finite Element–Neural Operator Framework for Solid Mechanics on Irregular Domains",
     "url": "https://arxiv.org/html/2606.08796#S2.SS3",
-    "level": "原文节选",
-    "location": "§2.3，Algorithm 1，式 (26) 与 (27)，预印本年份"
+    "level": "Selected pages",
+    "location": "§2.3, Algorithm 1, (26) and (27). Year of preprint."
   },
   {
     "id": "mathschur",
     "year": null,
     "title": "Mathlib · SchurComplement",
     "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/LinearAlgebra/Matrix/SchurComplement.lean",
-    "level": "源码核对",
+    "level": "Source code",
     "location": "Matrix.schur_complement_eq₁₁"
   },
   {
@@ -113,15 +113,15 @@
     "year": null,
     "title": "Mathlib · Orthogonal projection",
     "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean",
-    "level": "源码核对",
-    "location": "Submodule.starProjection 与范数分解"
+    "level": "Source code",
+    "location": "Submodule.starProjection and the orthogonal norm identity."
   },
   {
     "id": "mathlax",
     "year": null,
     "title": "Mathlib · Lax–Milgram",
     "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/InnerProductSpace/LaxMilgram.lean",
-    "level": "源码核对",
+    "level": "Source code",
     "location": "IsCoercive.continuousLinearEquivOfBilin"
   },
   {
@@ -129,72 +129,72 @@
     "year": null,
     "title": "Mathlib · Specific limits",
     "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/SpecificLimits/Basic.lean",
-    "level": "源码核对",
-    "location": "几何序列的极限与夹逼"
+    "level": "Source code",
+    "location": "Geometric limits and squeezing."
   },
   {
     "id": "feti",
     "year": 1991,
     "title": "Farhat & Roux · Finite element tearing and interconnecting",
     "url": "https://doi.org/10.1002/nme.1620320604",
-    "level": "书目",
-    "location": "FETI，待形式化"
+    "level": "Bibliographic entry",
+    "location": "FETI, planned."
   },
   {
     "id": "bddc",
     "year": 2003,
     "title": "C. R. Dohrmann · A preconditioner based on constrained energy minimization",
     "url": "https://doi.org/10.1137/S1064827502412887",
-    "level": "书目",
-    "location": "BDDC，待形式化"
+    "level": "Bibliographic entry",
+    "location": "BDDC, planned."
   },
   {
     "id": "raspen",
     "year": 2016,
     "title": "RASPEN · Nonlinear Schwarz preconditioning",
     "url": "https://arxiv.org/abs/1605.04419",
-    "level": "摘要",
-    "location": "非线性预条件，待形式化"
+    "level": "Abstract",
+    "location": "Nonlinear preconditioning, planned."
   },
   {
     "id": "sraspen",
     "year": 2021,
     "title": "SRASPEN · Substructured nonlinear preconditioning",
     "url": "https://arxiv.org/abs/2103.16999",
-    "level": "摘要",
-    "location": "界面非线性预条件，待形式化"
+    "level": "Abstract",
+    "location": "Nonlinear interface preconditioning, planned."
   },
   {
     "id": "ingrad",
     "year": 2025,
     "title": "Worst-case convergence analysis of relatively inexact gradient descent on smooth convex functions",
     "url": "https://arxiv.org/html/2506.17145v1",
-    "level": "原文节选",
-    "location": "引言中的相对真实梯度约定，作为误差定义的比较对象"
+    "level": "Selected pages",
+    "location": "Introduction. Compare the relative error measured against the true gradient."
   },
   {
     "id": "survey",
     "year": 2024,
     "title": "Machine learning and domain decomposition methods — a survey",
     "url": "https://doi.org/10.1007/s44207-024-00003-y",
-    "level": "书目",
-    "location": "学习型方法与域分解的交叉方向"
+    "level": "Bibliographic entry",
+    "location": "Connections between learning and domain decomposition."
   },
   {
     "id": "mean",
     "year": null,
     "title": "Mathlib · Convex mean value inequality",
     "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Calculus/MeanValue.lean",
-    "level": "源码核对",
-    "location": "Convex.norm_image_sub_le_of_norm_fderiv_le，实标量与向量情形"
+    "level": "Source code",
+    "location": "Convex.norm_image_sub_le_of_norm_fderiv_le, scalar and vector cases."
   },
   {
     "id": "deep",
     "year": 2019,
     "title": "Lu et al. · DeepONet: Learning nonlinear operators",
     "url": "https://arxiv.org/abs/1910.03193",
-    "level": "摘要",
-    "location": "分支与主干的研究背景，按预印本年份标注。这里使用固定网格小型算例。"
+    "level": "Abstract",
+    "location": "Branch and trunk architecture, dated by the preprint. Our case study uses one fixed mesh."
   },
   {
     "id": "li1",
@@ -203,8 +203,8 @@
     "sha256": "39e1c4332bfe7a9da309dc7e980e6eaddce947649a08db3df8289a37f0152fe6",
     "year": 1988,
     "title": "P.-L. Lions · On the Schwarz Alternating Method I",
-    "level": "原文定位",
-    "location": "pp. 4–5，式 (3)–(11)，从轮流边值问题到正交补上的投影。"
+    "level": "Primary text",
+    "location": "pp. 4–5, (3)–(11). From alternating boundary problems to projections onto orthogonal complements."
   },
   {
     "id": "li2",
@@ -213,8 +213,8 @@
     "sha256": "74aa94151378c609eac5ce12efe9e09bd65e74ea38b6c9c98d222822c607bc78",
     "year": 1989,
     "title": "P.-L. Lions · On the Schwarz Alternating Method II: Stochastic Interpretation and Order Properties",
-    "level": "原文定位",
-    "location": "pp. 49、51–52，第 2 节 Proposition 2，式 (12)–(13)。本库直接在矩形上推导显式界。"
+    "level": "Primary text",
+    "location": "pp. 49, 51–52, §2, Proposition 2, (12)–(13). We derive explicit rectangular estimates."
   },
   {
     "id": "bourg",
@@ -223,8 +223,8 @@
     "sha256": "9b9cd38563183b6955bb650c6b35205352bf5bbf56586f73ad8f8e90ef97cf35",
     "year": 1989,
     "title": "J.-F. Bourgat, R. Glowinski, P. Le Tallec, M. Vidrascu · Variational Formulation and Algorithm for Trace Operator in Domain Decomposition Calculations",
-    "level": "原文定位",
-    "location": "pp. 3、5，取两侧外向通量和的一半作为校正载荷，更新权重为 ρ。"
+    "level": "Primary text",
+    "location": "pp. 3 and 5. Half of the sum of outward fluxes is the correction load, with update weight ρ."
   },
   {
     "id": "li3",
@@ -233,8 +233,8 @@
     "sha256": "572a24ee7501f45b05dfeb1dbca6f6cd2b66a4474d3039e8dbd3fd753c72df5f",
     "year": 1990,
     "title": "P.-L. Lions · On the Schwarz Alternating Method III: A Variant for Nonoverlapping Subdomains",
-    "level": "原文定位",
-    "location": "pp. 205–208，II (1)–(10)，III Theorem 1。式 (4) 取邻域旧值。一般弱收敛不在已证范围。"
+    "level": "Primary text",
+    "location": "pp. 205–208, II (1)–(10) and III Theorem 1. Equation (4) reads old neighboring data. General weak convergence lies outside this proof."
   },
   {
     "id": "chain",
@@ -243,8 +243,8 @@
     "sha256": "8a1f189c8b1667f25495504b3dd786a6440e6e84891800fb7e5a445f07b9ccfb",
     "year": 2018,
     "title": "G. Ciaramella & M. J. Gander · Analysis of the Parallel Schwarz Method for Growing Chains of Fixed-Sized Subdomains, Part III",
-    "level": "原文定位",
-    "location": "p. 220，Theorem 2.6，闭和与有界分解等价。全文的多域链常数尚未移植。",
+    "level": "Primary text",
+    "location": "p. 220, Theorem 2.6. Closed sums and bounded decompositions. The chain constants remain to be formalized.",
     "doi": "10.1553/etna_vol49s210"
   },
   {
@@ -254,8 +254,8 @@
     "sha256": "2b9406db3dc5bc66329b3eb944a2c0d7d2672a7cae08c8038b2b178c7d419beb",
     "year": 2025,
     "title": "A. Reusken · Analysis of a Schwarz-Fourier domain decomposition method",
-    "level": "预印本定位",
-    "location": "arXiv 2511.01616，Theorem 5.3，式 (5.7)–(5.9)。投影后的最大值控制只适用于指定内部区域。"
+    "level": "Preprint passage",
+    "location": "arXiv 2511.01616, Theorem 5.3, (5.7)–(5.9). The bound after projection applies only on the specified interior region."
   },
   {
     "id": "inexact26",
@@ -264,8 +264,8 @@
     "sha256": "60ef8c27f7c16baa2e7ff4901a41c98af5ce1bad335ba585c0f998c56c15d47e",
     "year": 2026,
     "title": "N. Ghosh · Analysis of an inexact Schwarz domain decomposition method in 3D",
-    "level": "预印本定位",
-    "location": "arXiv 2610.13793，Theorem 5.3，式 (5.13)–(5.15)。三维球谐截断的适用半径另有限制。"
+    "level": "Preprint passage",
+    "location": "arXiv 2610.13793, Theorem 5.3, (5.13)–(5.15). The three-dimensional spherical harmonic truncation has a radius restriction."
   },
   {
     "id": "g7",
@@ -274,27 +274,27 @@
     "sha256": "3e0ffe6d8c1756d022078617326c5647c5c36098deda06839fcdd38ceb2035f1",
     "year": 2026,
     "title": "M. J. Gander · Seven Things I Would Have Liked to Have Known When Starting to Work on Domain Decomposition",
-    "level": "原文定位",
-    "location": "以作者稿为准，§§2.1–2.4，pp. 8–16，式 (1)–(17)。出版年按章节 DOI，印刷版页码 99–144。",
+    "level": "Primary text",
+    "location": "Author manuscript, §§2.1–2.4, pp. 8–16, (1)–(17). The chapter DOI supplies the year. Printed pages 99–144.",
     "doi": "10.1007/978-3-032-17810-7_5"
   },
   {
     "id": "fqz",
     "year": 1988,
     "title": "Daniele Funaro, Alfio Quarteroni, Paola Zanolli · An Iterative Procedure with Interface Relaxation for Domain Decomposition Methods",
-    "level": "书目核验",
+    "level": "Bibliography checked",
     "url": "https://doi.org/10.1137/0725069",
     "doi": "10.1137/0725069",
-    "location": "界面松弛论文，SIAM J. Numer. Anal. 25，1213–1236。按出版社卷号，非 Gander 参考条目中的 35。"
+    "location": "Interface relaxation, SIAM J. Numer. Anal. 25, 1213–1236. Publisher volume 25 corrects the 35 in the survey bibliography."
   },
   {
     "id": "origins",
     "year": 2014,
     "title": "M. J. Gander, G. Wanner · The Origins of the Alternating Schwarz Method",
-    "level": "原文定位",
+    "level": "Primary text",
     "url": "https://www.unige.ch/~gander/Preprints/gander_mini_11.pdf",
     "doi": "10.1007/978-3-319-05789-7_46",
-    "location": "作者稿 p.7 图 5、p.8 文献 18–19。出版版 pp.487–495。",
+    "location": "Author manuscript p. 7, Fig. 5 and p. 8, references 18–19. Published pp. 487–495.",
     "pages": 8,
     "sha256": "a359147eecb9e763cb90fc8cba80a0bde9efa50870084481c9b855fe1edc60fb"
   },
@@ -302,17 +302,17 @@
     "id": "zan",
     "year": 1987,
     "title": "P. Zanolli · Domain decomposition algorithms for spectral methods",
-    "level": "书目核验",
+    "level": "Bibliography checked",
     "url": "https://doi.org/10.1007/bf02679107",
     "doi": "10.1007/bf02679107",
-    "location": "Calcolo 24，201–240。登记年和综述 [76] 的年份存在差异。"
+    "location": "Calcolo 24, 201–240. The registered year differs from entry [76] in the survey."
   },
   {
     "id": "mvt",
     "year": null,
     "title": "Mathlib · exists_hasDerivAt_eq_slope",
     "location": "exists_hasDerivAt_eq_slope",
-    "level": "源码核对",
+    "level": "Source code",
     "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Calculus/Deriv/MeanValue.lean"
   },
   {
@@ -320,15 +320,15 @@
     "year": null,
     "title": "Mathlib · intervalIntegral.integral_hasDerivAt_right",
     "location": "intervalIntegral.integral_hasDerivAt_right",
-    "level": "源码核对",
+    "level": "Source code",
     "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean"
   },
   {
     "id": "geometric",
     "year": null,
-    "title": "Mathlib · cauchySeq_of_le_geometric 与 dist_le_of_le_geometric_of_tendsto",
-    "location": "cauchySeq_of_le_geometric 与 dist_le_of_le_geometric_of_tendsto",
-    "level": "源码核对",
+    "title": "Mathlib · cauchySeq_of_le_geometric and dist_le_of_le_geometric_of_tendsto",
+    "location": "cauchySeq_of_le_geometric and dist_le_of_le_geometric_of_tendsto",
+    "level": "Source code",
     "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/SpecificLimits/Basic.lean"
   },
   {
@@ -337,8 +337,8 @@
     "title": "I. Babuška · On Schwarz’ algorithms in partial differential equations of mathematical physics",
     "url": "https://dml.cz/bitstream/handle/10338.dmlcz/100308/CzechMathJ_08-1958-3_2.pdf",
     "pages": 17,
-    "level": "原文定位",
-    "location": "pp.328–332、343。§1 定理 1、推论、定理 2 及推论。整轮极限、交替最小化与稠密条件。",
+    "level": "Primary text",
+    "location": "pp. 328–332, 343. §1, Theorems 1 and 2 and their corollaries on full sweeps, minimization and density.",
     "sha256": "187bf4fe39a567a7b2508d61997ab4e60342c5a378803ec5c1eb255e63849ab1",
     "doi": "10.21136/cmj.1958.100308"
   },
@@ -348,8 +348,8 @@
     "title": "H. H. Bauschke, E. Matoušková, S. Reich · Projection and proximal point methods: convergence results and counterexamples",
     "url": "https://www.math.toronto.edu/almut/MAT1000/P1P2-2004.pdf",
     "pages": 24,
-    "level": "原文定位",
-    "location": "p.721，Theorem 3.1，式 (8)–(11)。局部采用整轮版本的几何距离估计。",
+    "level": "Primary text",
+    "location": "p. 721, Theorem 3.1, (8)–(11). We use a distance estimate after a full sweep.",
     "sha256": "f4bba3df8eb06ee2c4c01a11c3a74851d0c563b6a29d8bd57495b49b52c695c7",
     "doi": "10.1016/j.na.2003.10.010"
   },
@@ -359,39 +359,39 @@
     "title": "A. Netyanun, D. C. Solmon · Iterated Products of Projections in Hilbert Space",
     "url": "https://www.math.utoronto.ca/almut/MAT1000/P1P2-2006.pdf",
     "pages": 6,
-    "level": "原文定位",
-    "location": "p.644，开头历史及 Theorem 1，末页书目 [13]。有限多空间一般定理尚未复现。",
+    "level": "Primary text",
+    "location": "p. 644, historical introduction and Theorem 1, final reference [13]. The general finite-family result remains to be reproduced.",
     "sha256": "81a7de5fadda6847b76847e97b34de6b94e902e819aa27aa98a2ca65739d07b6"
   },
   {
     "id": "sob1936",
     "year": 1936,
     "title": "S. L. Sobolev · L’algorithme de Schwarz dans la théorie de l’élasticité",
-    "level": "二手引文",
-    "location": "经 Babuška 1958 [2] 与 Gander–Wanner [19] 追出。俄法著录页码不同，待核印本。",
+    "level": "Secondary citation",
+    "location": "Traced through Babuška (1958) [2] and Gander–Wanner [19]. French and Russian pagination needs checking.",
     "url": "https://dml.cz/manakin/handle/10338.dmlcz/100308"
   },
   {
     "id": "mik1951",
     "year": 1951,
     "title": "S. G. Mikhlin · Об алгорифме Шварца",
-    "level": "二手引文",
-    "location": "经 Babuška 1958 [4] 回溯。Doklady 77, 569–571。链接为引用来源。",
+    "level": "Secondary citation",
+    "location": "Via Babuška (1958) [4]. Doklady 77, 569–571. The link points to the citing work.",
     "url": "https://dml.cz/manakin/handle/10338.dmlcz/100308"
   },
   {
     "id": "morgen",
     "year": 1956,
     "title": "D. Morgenstern · Begründung des alternierenden Verfahrens durch Orthogonalprojektion",
-    "level": "二手引文",
-    "location": "Babuška p.329 及文献 [6]，回溯投影证明的历史。",
+    "level": "Secondary citation",
+    "location": "Babuška p. 329 and [6], history of the projection proof.",
     "url": "https://doi.org/10.1002/zamm.19560360711"
   },
   {
     "id": "calculus",
     "year": null,
     "title": "Mathlib v4.36.0 · RealDeriv",
-    "level": "源码核对",
+    "level": "Source code",
     "location": "HasDerivAt.real_of_complex",
     "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Complex/RealDeriv.lean"
   },
@@ -399,7 +399,7 @@
     "id": "borel",
     "year": null,
     "title": "Mathlib v4.36.0 · BorelCaratheodory",
-    "level": "源码核对",
+    "level": "Source code",
     "location": "Complex.borelCaratheodory_zero",
     "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Complex/BorelCaratheodory.lean"
   },
@@ -407,7 +407,7 @@
     "id": "local",
     "year": null,
     "title": "Mathlib v4.36.0 · LocallyUniformLimit",
-    "level": "源码核对",
+    "level": "Source code",
     "location": "TendstoLocallyUniformlyOn.differentiableOn",
     "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Complex/LocallyUniformLimit.lean"
   },
@@ -415,7 +415,7 @@
     "id": "stone",
     "year": null,
     "title": "Mathlib v4.36.0 · StoneWeierstrass",
-    "level": "源码核对",
+    "level": "Source code",
     "location": "ContinuousMap.exists_mem_subalgebra_near_continuousMap_of_separatesPoints",
     "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Topology/ContinuousMap/StoneWeierstrass.lean"
   },
@@ -423,32 +423,32 @@
     "id": "chas",
     "year": 2016,
     "title": "Jeffrey R. Chasnov · Introduction to Differential Equations",
-    "level": "原文节选",
-    "location": "§8.7.1，矩形 Laplace 方程分离变量。连续边值下的存在论另证。",
+    "level": "Selected pages",
+    "location": "§8.7.1, separation of variables on rectangles. Existence for continuous traces is proved separately.",
     "url": "https://www.math.lamar.edu/faculty/maesumi/Syllabi/differential-equationsJeffreyRChasnov.pdf#page=124"
   },
   {
     "id": "sine",
     "year": null,
     "title": "M. J. Gander, L. Halpern, F. Hubert, S. Krell · Optimized Overlapping DDFV Schwarz Algorithms",
-    "level": "原文节选",
-    "location": "§4，连续矩形上的模式分析。本文档中的反例与一致性判据独立推导。",
+    "level": "Selected pages",
+    "location": "§4, continuous rectangular modes. We derive the counterexample and uniform criterion independently.",
     "url": "https://www.unige.ch/~gander/Preprints/fvca2020_recouvrement.pdf#page=5"
   },
   {
     "id": "post",
     "year": 2018,
     "title": "A Posteriori Stopping Criteria for Optimized Schwarz Domain Decomposition Algorithms in Mixed Formulations",
-    "level": "摘要",
-    "location": "混合方法、优化传值和后验停机的背景。此文不作为本库定理的直接出处。",
+    "level": "Abstract",
+    "location": "Mixed formulations, optimized transmission and a posteriori stopping. Background only.",
     "url": "https://doi.org/10.1515/cmam-2018-0010"
   },
   {
     "id": "layers",
     "year": 2021,
     "title": "A theoretical and numerical analysis of a Dirichlet-Neumann domain decomposition method for diffusion problems in heterogeneous media",
-    "level": "摘要",
-    "location": "arXiv:2111.11085，异质扩散的背景。本文分析的总体与局部方法不同于本库的两段相邻区间。",
+    "level": "Abstract",
+    "location": "arXiv 2111.11085, heterogeneous diffusion. The global–local method differs from the two adjoining intervals here.",
     "url": "https://arxiv.org/abs/2111.11085"
   }
 ]

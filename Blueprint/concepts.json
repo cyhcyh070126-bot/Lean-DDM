@@ -3,252 +3,252 @@
     "source": "Schur",
     "target": "Interface",
     "kind": "conceptual",
-    "evidence": "由静态凝聚定义子域反力"
+    "evidence": "Condense the interior before defining the interface reaction."
   },
   {
     "source": "Interface",
     "target": "Bar",
     "kind": "conceptual",
-    "evidence": "取单自由度辨别固定点和稳定区间"
+    "evidence": "Specialize the interface operator to two scalar stiffnesses."
   },
   {
     "source": "Bar",
     "target": "Coupling",
     "kind": "conceptual",
-    "evidence": "区分位移和反力两类扰动"
+    "evidence": "Add a discrepancy to the reaction returned by one solve."
   },
   {
     "source": "Bar",
     "target": "Projection",
     "kind": "conceptual",
-    "evidence": "从一维传递转向能量空间视角"
+    "evidence": "Interpret an exact correction as a projection."
   },
   {
     "source": "Projection",
     "target": "Stable",
     "kind": "conceptual",
-    "evidence": "投影能量加上稳定分解"
+    "evidence": "Derive a rate from a stable decomposition."
   },
   {
     "source": "Error",
     "target": "Robust",
     "kind": "conceptual",
-    "evidence": "把逐步扰动拆成斜率与常值"
+    "evidence": "Replace an absolute forcing bound by slope control."
   },
   {
     "source": "Robust",
     "target": "Coupling",
     "kind": "conceptual",
-    "evidence": "将最坏斜率界应用于两种交换"
+    "evidence": "Apply the worst-case factor to coupled updates."
   },
   {
     "source": "Robust",
     "target": "Modes",
     "kind": "conceptual",
-    "evidence": "将固定刚度推广为正实区间"
+    "evidence": "Compare modal contraction factors."
   },
   {
     "source": "Robust",
     "target": "Vector",
     "kind": "conceptual",
-    "evidence": "用范数和方向扰动处理耦合分量"
+    "evidence": "Allow perturbations that mix modes."
   },
   {
     "source": "Interface",
     "target": "Guard",
     "kind": "conceptual",
-    "evidence": "从反力不平衡转为误差验收"
+    "evidence": "Use the true residual to check a candidate."
   },
   {
     "source": "Guard",
     "target": "Pair",
     "kind": "conceptual",
-    "evidence": "对有理双自由度系统实例化"
+    "evidence": "Exhibit a two-component rejection example."
   },
   {
     "source": "Coupling",
     "target": "Acceleration",
     "kind": "conceptual",
-    "evidence": "检查有偏迭代的加速极限"
+    "evidence": "Accelerate a scalar fixed-point map."
   },
   {
     "source": "Acceleration",
     "target": "Multisecant",
     "kind": "conceptual",
-    "evidence": "由单列割线转向多列最小二乘"
+    "evidence": "Pass from a single secant to history columns."
   },
   {
     "source": "Multisecant",
     "target": "Guard",
     "kind": "conceptual",
-    "evidence": "区分加速剩余量与物理验收量"
+    "evidence": "Test extrapolations against physical balance."
   },
   {
     "source": "Stable",
     "target": "Many",
     "kind": "conceptual",
-    "evidence": "从两个空间到任意有限分解"
+    "evidence": "Extend the splitting to a finite family."
   },
   {
     "source": "Interface",
     "target": "MatrixEnergy",
     "kind": "conceptual",
-    "evidence": "用真实反力定义相对误差验收"
+    "evidence": "Measure interface corrections in the Schur energy."
   },
   {
     "source": "Guard",
     "target": "MatrixEnergy",
     "kind": "conceptual",
-    "evidence": "比较残差下降与相对误差准则"
+    "evidence": "Formulate the acceptance test in a matrix norm."
   },
   {
     "source": "MatrixEnergy",
     "target": "Assembly",
     "kind": "conceptual",
-    "evidence": "从双侧矩阵推广到公共界面求和"
+    "evidence": "Assemble several local reactions on one trace space."
   },
   {
     "source": "Vector",
     "target": "Sensitivity",
     "kind": "conceptual",
-    "evidence": "从函数斜率上界到局部导数证书"
+    "evidence": "Use derivatives to bound local Lipschitz constants."
   },
   {
     "source": "Coupling",
     "target": "Sensitivity",
     "kind": "conceptual",
-    "evidence": "用小幅高频偏差检验稳定性"
+    "evidence": "Test whether pointwise accuracy implies contraction."
   },
   {
     "source": "MatrixEnergy",
     "target": "Refresh",
     "kind": "conceptual",
-    "evidence": "用缓存上界替代当前真实偏差检查"
+    "evidence": "Certify a cached reaction increment."
   },
   {
     "source": "Poisson",
     "target": "Schwarz",
-    "evidence": "局部同源解差为直线",
+    "evidence": "Solve the local equation before exchanging traces.",
     "kind": "conceptual"
   },
   {
     "source": "Schwarz",
     "target": "Parallel",
-    "evidence": "比较新旧两种传值时序",
+    "evidence": "Compare old and updated interface data.",
     "kind": "conceptual"
   },
   {
     "source": "Poisson",
     "target": "Transmission",
-    "evidence": "无重叠时用导数传递",
+    "evidence": "Replace an overlapping trace by a flux.",
     "kind": "conceptual"
   },
   {
     "source": "Transmission",
     "target": "Dual",
-    "evidence": "交换值与导数的角色",
+    "evidence": "Exchange the roles of trace and flux.",
     "kind": "conceptual"
   },
   {
     "source": "Dual",
     "target": "Robin",
-    "evidence": "混合边界数据与法向翻转",
+    "evidence": "Combine trace and flux in a Robin condition.",
     "kind": "conceptual"
   },
   {
     "source": "Parallel",
     "target": "Robin",
-    "evidence": "两步误差极限",
+    "evidence": "Track which iterate supplies each Robin datum.",
     "kind": "conceptual"
   },
   {
     "source": "Transmission",
     "target": "Conventions",
-    "evidence": "校正的权重约定",
+    "evidence": "Translate weight and sign conventions.",
     "kind": "conceptual"
   },
   {
     "source": "Maximum",
     "target": "Strips",
-    "evidence": "仿射上下屏障",
+    "evidence": "Compare errors with linear barriers.",
     "kind": "conceptual"
   },
   {
     "source": "Schwarz",
     "target": "Strips",
-    "evidence": "一维精确因子给出二维上界",
+    "evidence": "Lift the interval estimate to rectangular strips.",
     "kind": "conceptual"
   },
   {
     "source": "Strips",
     "target": "Alternating",
-    "evidence": "相邻增量一致收敛",
+    "evidence": "Use the homogeneous estimate on successive differences.",
     "kind": "conceptual"
   },
   {
     "source": "Projection",
     "target": "VonNeumann",
-    "evidence": "投影的能量分解与误差校正",
+    "evidence": "Study the limit of two projected corrections.",
     "kind": "conceptual"
   },
   {
     "source": "VonNeumann",
     "target": "Stable",
-    "evidence": "从稠密性给出的强收敛到稳定分解给出的速率",
+    "evidence": "Add a quantitative splitting for rates.",
     "kind": "conceptual"
   },
   {
     "source": "Alternating",
     "target": "Interior",
-    "evidence": "在调和极限证明前准备复解析工具",
+    "evidence": "Establish interior regularity of limiting fields.",
     "kind": "conceptual"
   },
   {
     "source": "Interior",
     "target": "Edge",
-    "evidence": "整函数实部给出正弦模式的解",
+    "evidence": "Lift individual sine modes using entire functions.",
     "kind": "conceptual"
   },
   {
     "source": "Edge",
     "target": "Boundary",
-    "evidence": "将一条边的解旋转平移到四条边",
+    "evidence": "Move a single edge construction to four edges.",
     "kind": "conceptual"
   },
   {
     "source": "Boundary",
     "target": "Dirichlet",
-    "evidence": "通过逼近得到连续边值解",
+    "evidence": "Obtain existence by uniform approximation.",
     "kind": "conceptual"
   },
   {
     "source": "Dirichlet",
     "target": "Rectangle",
-    "evidence": "逐次求解并与全域真解比较",
+    "evidence": "Generate the orbit and compare it with a global solution.",
     "kind": "conceptual"
   },
   {
     "source": "Rectangle",
     "target": "Stopping",
-    "evidence": "由几何误差界得到可信停机条件",
+    "evidence": "Convert the contraction bound into a stopping test.",
     "kind": "conceptual"
   },
   {
     "source": "Stopping",
     "target": "Thin",
-    "evidence": "用精确模式检验省掉因子的风险",
+    "evidence": "Test a tolerance that ignores overlap.",
     "kind": "conceptual"
   },
   {
     "source": "Thin",
     "target": "Budget",
-    "evidence": "反例也给出耗费轮数的必要条件",
+    "evidence": "Use the exact trajectory as a lower bound.",
     "kind": "conceptual"
   },
   {
     "source": "Transmission",
     "target": "Layers",
-    "evidence": "从相同系数的导数交换到分片常数的通量守恒",
+    "evidence": "Replace derivative continuity by weighted flux continuity.",
     "kind": "conceptual"
   }
 ]
