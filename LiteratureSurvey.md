@@ -2,27 +2,31 @@
 
 [Home](README.md) · [Reading records](References/reading.json) · [Citation data](References/history.json) · [Verified declarations](TheoremInventory.json)
 
-Start with the [classical reading guide](References/Classical.md) and the [49 statement groups](References/ClassicIndex.md). The guide follows the construction of [rectangular solutions, stopping bounds and layered transmission](References/Classical.md). A [comparison with Lean-PF](Blueprint/ResearchAudit.md) examines how the quantifiers in an asymptotic statement affect its interpretation.
+Start with the [classical reading guide](References/Classical.md) and the [74 statement groups](References/ClassicIndex.md). The guide follows the construction of [rectangular solutions, stopping bounds and layered transmission](References/Classical.md). A [comparison with Lean-PF](Blueprint/ResearchAudit.md) examines how the quantifiers in an asymptotic statement affect its interpretation.
 
 ## From boundary problems to interface solvers
 
 | Date | Source and evidence | Role in Lean-DDM |
 |---|---|---|
 | 1869 / 1870 | [Gander’s historical account](https://etna.ricam.oeaw.ac.at/vol.31.2008/pp228-255.dir/pp228-255.pdf), [the printed Schwarz article](https://www.e-rara.ch/zut/content/zoom/29398855?query=Schwarz) and [catalogue record](https://books.google.com/books/about/Ueber_einen_Grenz%C3%BCbergang_durch_alterni.html?id=tMcxYAAACAAJ) | Preserve the historical date and the printed edition separately. The original disk and square motivate a different rectangular proof. |
+| 1958 / 1962 | [Babuška, §1](https://doi.org/10.21136/CMJ.1958.100308) and [Halperin, Theorem 1](https://acta.bibl.u-szeged.hu/13958/1/math_023_fasc_001_002_096-099.pdf) | The two-space proof uses a distance inequality. The [finite cycle](DDM/Cyclic.lean) uses the closure of a range. |
 | 1964 | [Céa, Annales de l’Institut Fourier 14(2)](https://archive.numdam.org/articles/10.5802/aif.181/), bibliography and article entry | We give a modern coercive quasi-optimality argument. |
 | 1986 | [Bjørstad and Widlund, SIAM J. Numer. Anal. 23, 1097–1120](https://doi.org/10.1137/0723075), bibliographic lead | Substructuring motivates the discrete Schur interface. |
 | 1991 | [Farhat and Roux on FETI](https://doi.org/10.1002/nme.1620320604), bibliography | Dual constraints, local nullspaces and coarse problems remain open here. Our matrix analysis uses a positive definite anchor. |
 | 1992 | [Xu, SIAM Review 34, 581–613](https://doi.org/10.1137/1034116), [§4.1](https://numerik.mi.fu-berlin.de/wiki/SS_2020/NumericsIII_Dokumente/Xu92.pdf#page=12), Theorems 4.1 and 4.4 | Exact projection variants with explicit sufficient bounds for parallel and ordered corrections. |
-| 2002 | [Xu and Zikatanov, JAMS 15, 573–597](https://doi.org/10.1090/S0894-0347-02-00398-3), bibliography and abstract | Relating exact product norms to optimal decompositions remains a target. |
+| 1997 | [Bauschke, Borwein and Lewis, Theorem 5.7.16, pp. 31–32](https://people.orie.cornell.edu/aslewis/publications/97-method.ps) | Checked the Step 2 hypotheses and Step 3 decomposition together in [Threshold](DDM/Threshold.lean). Example 5.7.18 is an earlier two-plane construction. |
+| 2002 | [Xu and Zikatanov, JAMS 15, 573–597](https://doi.org/10.1090/S0894-0347-02-00398-3), bibliography and abstract, with [Zhang, Corollary 4.21](https://lsec.cc.ac.cn/~zhangcs/pub/course2023/mgnote.pdf#page=130) for the precise formula | [Verified for exact orthogonal corrections](Blueprint/XZ.md). The optimal splitting is constructed in a real Hilbert space. |
 | 2003 | [Dohrmann on constrained energy minimization](https://doi.org/10.1137/S1064827502412887), bibliography | The Schur energy minimum is a precursor to BDDC. Constraints and scaling still require analysis. |
 | 2005 | [Toselli and Widlund](https://doi.org/10.1007/b137868), [Chapter 2, p. 40](https://ndl.ethernet.edu.et/bitstream/123456789/22450/1/Andrea%20Toselli.pdf#page=54), Assumption 2.2 | Our constant C bounds the sum of squared norms in a common energy space. Inexact solves, strengthened Cauchy–Schwarz and uniform mesh constants are separate assumptions. |
 | 2006 | [Gander on optimized Schwarz](https://doi.org/10.1137/S0036142903425409), bibliographic lead | A scalar reflection over a mode interval supplies a tractable minimax test. |
+| 2007 | [Bauschke, Deutsch and Hundal, Theorem 1.4 and §4](https://arxiv.org/abs/0710.2387) | The publication distinguishes a correct rate conclusion from errors in an earlier proof. [Obstruction](DDM/Obstruction.lean) formalizes the second obstruction. |
 | 2008 | [Gander, ETNA 31, 228–255](https://etna.ricam.oeaw.ac.at/volumes/2001-2010/vol31/abstract.php?pages=228-255), [§3 and Fig. 3.1](https://etna.ricam.oeaw.ac.at/vol.31.2008/pp228-255.dir/pp228-255.pdf#page=8) | Compare boundary data, overlap, update schedules and the sequential Robin convention. |
 
 ## Acceleration and learned responses
 
 | Date | Reading | What carries over |
 |---|---|---|
+| 2007 | [Bauschke, Deutsch and Hundal, Theorem 1.4 and §4](https://arxiv.org/abs/0710.2387) | The publication distinguishes a correct rate conclusion from errors in an earlier proof. [Obstruction](DDM/Obstruction.lean) formalizes the second obstruction. |
 | 2008 | [Küttler and Wall](https://doi.org/10.1007/s00466-008-0255-5) | Dynamic relaxation motivates the scalar example. Aitken’s scalar identity does not settle vector relaxation. |
 | 2009–2010 | [Haelterman et al. on QN–LS](https://doi.org/10.1137/070710469), [IQN–ILS and GMRES](https://doi.org/10.1137/090750354), [Degroote et al., §4, (11a,b)](https://backoffice.biblio.ugent.be/download/940207/940246#page=10) | Track input, output and residual difference columns separately. One-column equivalence and the multicolumn balance identity use explicit assumptions. |
 | 2016 / 2021 | [RASPEN](https://arxiv.org/abs/1605.04419) and [SRASPEN](https://arxiv.org/abs/2103.16999), preprint abstracts | Distinguish a local nonlinear solve, outer interface root finding and nonlinear preconditioning. |
@@ -45,6 +49,6 @@ For outward reactions, discrete balance reads $r_N(x)+r_D(x)=0$. Stress requires
 
 ## Evidence and next searches
 
-The [Crossref snapshot](References/crossref.json) contains 1,041 fields from 40 seeds, 646 DOI-bearing records, 644 distinct pairs and 395 fields without a DOI. It contains 512 titled entries and five unresolved DOI mismatches. Follow the [primary index](References/ClassicIndex.md) for editions, locators and fingerprints. These sets overlap. The graph runs from cited work to citing work.
+The [Crossref snapshot](References/crossref.json) contains 1,041 fields from 40 seeds, 646 DOI-bearing records, 644 distinct pairs and 395 fields without a DOI. The [five legacy identifiers](References/Identifiers.md) account for four duplicate works and one additional record. The raw set contains 512 titles. The normalized graph has 513 DOI records. The [worklist](References/Unlinked.md) groups fields without a DOI by citing paper. Follow the [primary index](References/ClassicIndex.md) for editions, locators and fingerprints. These sets overlap. The graph runs from cited work to citing work.
 
-Before transferring a theorem, check its original conditions against the local statement. Next trace the implications between density, closed sums and stable splittings from Babuška’s 1958 corollaries to Ciaramella–Gander III, Theorem 2.6. Preserve [the evidence](References/reading.json) for any mismatch. Other search terms include relative inexact Richardson, defect correction, adaptive model switching, surrogate management, preconditioned trace error and non-intrusive global–local coupling. Proof acceptance, a first implementation and mathematical novelty require separate evidence.
+Before transferring a theorem, check its original conditions against the local statement. The [historical guide](References/Classical.md) now connects density, closed sums and stable splittings to Ciaramella–Gander III, Theorem 2.6. Trace its references [15] and [20] and compare inexact local corrections against the exact tail cost. Preserve [the evidence](References/reading.json) for any mismatch. Other search terms include relative inexact Richardson, defect correction, adaptive model switching, surrogate management, preconditioned trace error and non-intrusive global–local coupling. Proof acceptance, a first implementation and mathematical novelty require separate evidence.

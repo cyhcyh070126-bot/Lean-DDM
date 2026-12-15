@@ -40,4 +40,4 @@ The proof does not require a vector attaining the operator norm. It does require
 
 ## Pointwise decay versus a uniform rate
 
-Compare the same ordered sweep with Halperin's strong limit. Its complementary fixed space is the orthogonal complement of the algebraic sum, so strong convergence to zero for every input requires exactly density. Strict operator-norm contraction requires equality of the sum with the whole space. In the dense proper case, each input converges but the norm of a single sweep is one. This is a conditional distinction. A concrete infinite-dimensional pair requires its own construction.
+Compare the same ordered sweep with Halperin's strong limit. Its complementary fixed space is the orthogonal complement of the algebraic sum, so strong convergence to zero for every input requires exactly density. Strict operator-norm contraction requires equality of the sum with the whole space. In the dense proper case, each input converges but the norm of a single sweep is one. The [slow-orbit argument](Slow.md) realizes the distinction in a concrete infinite-dimensional pair and gives an all-step lower bound.

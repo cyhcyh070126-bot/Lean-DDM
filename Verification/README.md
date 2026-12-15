@@ -34,6 +34,7 @@ lake build
 lake env lean Scripts/Audit.lean
 python Scripts/replay.py
 python Scripts/site.py --check
+python Scripts/check_classical.py
 python Experiments/check.py --check
 python Experiments/trace_operator.py --check
 ```
@@ -59,14 +60,21 @@ python Scripts/snapshot.py
 python Scripts/atlas.py
 python Scripts/site.py
 python Scripts/site.py --check
+python Scripts/check_classical.py
 ```
 
-5. Run `node Scripts/ui.cjs` with Node.js, Playwright and Chromium. Set `DDM_CHROME` to select an executable. The test uses a temporary browser context and checks eight views at two sizes, including three stopping-test states. Add `--export` to refresh the experiment chart.
+5. Run `node Scripts/ui.cjs` with Node.js, Playwright and Chromium. Set `DDM_CHROME` to select an executable. The test uses a temporary browser context and checks eight views at two sizes, including three stopping-test states. It also checks concept boxes and arrow endpoints, samples routes for occlusion, and exercises each of the five legacy DOI queries. Add `--export` to refresh the experiment chart.
 6. Keep the bibliography offline during ordinary checks. For an intentional refresh use `python Scripts/references.py <cache-directory> --refresh` with a separate cache. Recheck DOI correspondence after changes. Fingerprints identify editions. CI does not download or interpret the papers.
 7. Update the [progress log](../PROGRESS.md) with commands, evidence, limitations and the Linux run.
 
+The [classical regression test](../Scripts/check_classical.py) compares all typed edges with the audit export, checks statements and source records for each grouped entry, and tests reachability through proof bodies. For example, the exact identity must use the weak solution theorem, and the matrix convergence result must use the interface solution and an attained mode.
+
 ## Interpreting results
 
+The [eight-proof walkthrough](ProofPaths.md) includes a reproducible body-only count for each example.
+
 Check `DDM.Rectangle.end_to_end`, `DDM.Stopping.accept`, `DDM.Thin.false_stop`, `DDM.Budget.uniform_iff`, `DDM.Layers.solution` and `DDM.Layers.uniform_iff` against the [raw export](kernel.json). [The statement audit](../Blueprint/ResearchAudit.md) distinguishes the two uniform convergence questions.
+
+For the extended results inspect `DDM.Cyclic.halperin`, `DDM.XZ.identity`, `DDM.Samples.blind_grid`, `DDM.SharpDN.dirichlet_neumann` and `DDM.MetricExample.transient`. Also inspect `DDM.Planes.example_slow` for a fixed pair, `DDM.Obstruction.step_three` for the published counterexample and `DDM.Threshold.step_two_insufficient` for the quantified test of Step 2. The [source guide](../References/Classical.md) records which version of each theorem is covered.
 
 A kernel check establishes the formal statement under its assumptions. The mathematical model, correspondence to a paper, mesh generation, floating-point rounding, trained operator behavior and research priority need separate evidence.

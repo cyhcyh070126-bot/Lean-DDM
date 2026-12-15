@@ -31,4 +31,6 @@ W=\{x:\langle e_n-nf_n,x\rangle=0\ \forall n\}.
 
 Each $e_n$ belongs to $U$ and $ne_n+f_n$ belongs to $W$. Thus their sum contains every basis vector and is dense. If the sum were all of the space, [bounded decomposition](../DDM/ClosedSum.lean) would allow $f_n=u+v$ with $u\in U$, $v\in W$ and $\|v\|\le C$ independently of $n$. Taking the $f_n$ coordinate forces $\langle f_n,v\rangle=1$. The defining equation of $W$ then gives $\langle e_n,v\rangle=n$. This contradicts Cauchy–Schwarz when $n>C$.
 
+[Bauschke, Borwein and Lewis (1997), Example 5.7.18, p. 32](https://people.orie.cornell.edu/aslewis/publications/97-method.ps) also use tilted coordinate planes. Normalizing the direction in our second space gives coefficients $n/\sqrt{n^2+1}$ and $1/\sqrt{n^2+1}$ in its coordinate plane. Our sweep projects onto the complements of the correction spaces.
+
 The pair is fixed before the sequence $a_n$ is supplied. Combining the construction with the first result gives arbitrarily slow strong convergence on one and the same pair. The infinite index set matters. In finite dimension, dense sums are closed and hence equal the whole space.

@@ -28,9 +28,15 @@ The decreasing energies have a limit. Consecutive iterates approach one another,
 
 ## Local harmonic limits and sampled stopping
 
-To handle a point strictly inside the domain, choose a closed square inside the open rectangle. Translate it to the reference box and apply the already proved uniform limit theorem there. Translate the separate second derivatives back. This requires no convergence at the outer boundary.
+To handle a point strictly inside an arbitrary planar open set, choose a closed ball in the product maximum metric. This ball is a closed square. Translate it to the reference box and apply the already proved uniform limit theorem there. Translate the separate second derivatives back. This requires no convergence at the outer boundary.
 
-For a finite sample set covering the trace within radius $h$ and a known Lipschitz constant $K$ of the change, bound the full change by its sampled maximum plus $Kh$. Combine with the exact stopping inequality. Check whether omitting the slope term is safe by constructing a continuous change invisible to the sample set.
+For a finite sample set covering the trace within radius $h$ and a known Lipschitz constant $K$ of the change, bound the full change by its sampled maximum plus $Kh$. Combine with the exact stopping inequality. To test omission of the slope term, fix any positive integer $m$ and the grid $j\pi/m$ on $[0,\pi]$. Use the initial trace $\sin(my)$ and the same rectangles as in the [first-mode example](Rectangle.md). Put
+
+```math
+r_m(d)=\frac{\sinh(m(1-d))}{\sinh(m(1+d))}.
+```
+
+The trace of the exact left solution at step $n$ is $r_m(d)^{2n}\sin(my)$. Every grid point reads zero for all steps. At $y=\pi/(2m)$ the trace is $r_m(d)^{2n}$. Since $r_m(d)\to1$ as $d\downarrow0$, the trace exceeds $1-\varepsilon$ at both $n$ and $n+1$ for sufficiently small positive $d$ chosen after $m,n,\varepsilon$. The true solution is zero. [Lean proof](../DDM/Samples.lean). This concerns any prescribed regular grid with data tailored to it.
 
 ## Material uncertainty
 

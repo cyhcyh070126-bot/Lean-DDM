@@ -68,8 +68,11 @@ Use the [historical guide](References/Classical.md) and the [classical proof out
 
 | Order | Starting point | Next acceptance criterion |
 |---|---|---|
-| 1 | Strong convergence of alternating projections and the density criterion | Prove that closedness of the sum is equivalent to bounded decomposition for two closed subspaces. Transfer closedness to the sum of their orthogonal complements. Check Ciaramella–Gander III, Theorem 2.6, without assuming a stable splitting. |
-| 2 | [Rectangles](Blueprint/Rectangle.md), harmonic limits, a stopping rule, a counterexample and the exact iteration budget | Replace closed-rectangle uniform convergence by locally uniform interior convergence. Derive an interpolation bound for stopping tests based on finitely many samples. |
-| 3 | One-dimensional D–N, N–N, Robin, dual iteration and [piecewise-constant coefficients](Blueprint/Layers.md) | Find the best uniform weight under material uncertainty, then formulate the Steklov–Poincaré energy pairing with explicit positivity or nullspace conditions. |
-| 4 | Two projections and bounded decompositions for finite families | Prove strong convergence of cyclic projection products without relying on the symmetry specific to two spaces. |
-| 5 | Recent maximum estimates for projection kernels | State disk kernel positivity and normalization precisely. Separate the entire disk from interior regions that depend on the truncation order. Check published results first. |
+| 1 | [Closed sums and cyclic projection limits](Blueprint/ClassicalExtensions.md) and [the exact norm identity](Blueprint/XZ.md) | The [concrete slow pair](Blueprint/Slow.md) and [Step 3 correction](Blueprint/Obstruction.md) now cover the dense proper case. Next pass to the orthogonal complement of a nonzero intersection and prove the sharp two-space angle factor for powers. Check the stronger inner-product version of slow convergence separately. |
+| 2 | [Rectangular harmonic limits and sampled stopping](Blueprint/ClassicalExtensions.md) | Construct the disk Poisson extension with positivity, normalization and boundary control. Reconstruct the disk-and-square example using the original geometry. |
+| 3 | [Stable decompositions](Blueprint/Many.md) and exact orthogonal corrections | Give a mesh-scale estimate with explicit overlap dependence. Prove an additive spectral bound and track coarse-space constants through a two-level example. |
+| 4 | [Matrix transmission](Blueprint/SharpDN.md) and optimal material weights | Formulate Steklov–Poincaré pairing and compatibility on a quotient in the presence of floating subdomains. Apply this to constrained N–N, FETI and BDDC. |
+| 5 | [Exact tail costs](Blueprint/XZ.md) | Compare the original inexact XZ identity with the exact version. Derive each local positivity assumption before changing the loss functional. |
+| 6 | Recent estimates for truncated projection kernels | State disk kernel positivity and normalization precisely. Separate the entire disk from interior regions that depend on truncation order. Check published results first. |
+
+Keep new FE–FE and FE–neural solver experiments deferred while filling the classical proof and source gaps. The existing fixed-grid experiment stays in the regression suite.

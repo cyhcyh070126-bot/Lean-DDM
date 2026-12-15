@@ -10,7 +10,7 @@ For a sequential sweep use an ordered list of length $k$ covering the $m$ indice
 
 $$\|x^+\|^2\le(1-1/(Cmk))\|x\|^2.$$
 
-[Many.lean](../DDM/Many.lean) proves these sufficient bounds. Mesh independence and the full Xu–Zikatanov identity require additional arguments.
+[Many.lean](../DDM/Many.lean) proves these sufficient bounds. The [exact-correction Xu–Zikatanov formula](XZ.md) gives a sharp characterization. Uniformity across meshes requires a further bound on the splitting cost.
 
 ## Nonoverlapping assembly
 

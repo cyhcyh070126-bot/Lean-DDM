@@ -40,3 +40,7 @@ For sufficiency use $q=((1-d)/(1+d))^2\le1-d\le e^{-d}$. For necessity test the 
 ## Sources
 
 [Chasnov §8.7.1](https://www.math.lamar.edu/faculty/maesumi/Syllabi/differential-equationsJeffreyRChasnov.pdf#page=124) covers separation of variables. [Schwarz (1870), pp. 277–280](https://www.e-rara.ch/download/pdf/29398852.pdf#page=8) uses a disk and a square. The rectangular approximation and complex-analytic construction here provide a different route. See [source correspondence](../References/ClassicIndex.md).
+
+## Limits and observations
+
+[LocalLimit](../DDM/LocalLimit.lean) localizes harmonicity to every interior point. This does not pass boundary values to the limit. [Samples](../DDM/Samples.lean) gives a sufficient correction for finitely many measurements and an exact family invisible on every prescribed regular grid. See the [derivation](ClassicalExtensions.md) for the quantifiers.

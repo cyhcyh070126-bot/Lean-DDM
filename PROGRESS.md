@@ -92,3 +92,43 @@ lake exe cache get Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalcul
 The mathematical sources remain at `b3fff22`. Revision `db4cac9` updated the explorer, declaration titles, source notes and generated indexes in English. [Linux verification](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49517283443) passed both jobs. Revision `9500529` updated the introduction, derivations, experiment guide and literature notes. The [verification run for those guides](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49519255151) passed both jobs on the same mathematical sources, including all 39 module replays. The remaining changes cover the project instructions, roadmap, research log, graph conventions, bibliography, theorem register, conjectures and verification guide.
 
 Compared the English edition with `2fe2795`. All 493 named declarations retained their identifiers, Lean statements and source, axiom closures, source associations and formal neighbors. The graph retained all classified edges, recursive references, topological order and source revision. The offline tests exercised all eight views at desktop and phone widths. Checked 540 local Markdown links across 24 documents, reran the two embedded Python examples and checked all 117 tracked files for language consistency. The earlier Git history is preserved. The [working language](AGENTS.md) now applies to future documentation, graph labels and commit messages.
+
+## 11. Classical convergence, quantitative rates and a proof correction · 2026-12-15
+
+**Starting point.** Preserved all 39 mathematical files at `1faccc8`. Comparing the old kernel export against the expanded one found identical records for every one of the earlier 759 declarations, including the types, bodies' constant references and axiom closures. All 2,824 prior typed edges remain present.
+
+### Mathematics
+
+| Revision | Checked work | Key distinction |
+|---|---|---|
+| `f1a83b6` | [Closed sums, cyclic products, harmonic limits, sampled estimates and material uncertainty](Blueprint/ClassicalExtensions.md) | A covering grid and independent regularity bound suffice for a stopping test. A grid alone misses a tailored harmonic mode. |
+| `fa00f2b` | [Exact Xu–Zikatanov identity](Blueprint/XZ.md) | Derive coercivity by uniform boundedness, solve the loss equation by Lax–Milgram and construct a minimizing split. |
+| `2cf2e9e` | [Sharp matrix transmission](Blueprint/SharpDN.md) and strong versus uniform convergence | Compactness yields extremal energy ratios. A genuine upper mode proves necessity. For a finite sequence of exact corrections, density and full span characterize different properties. |
+| `c9833c0` | [Two-coordinate counterexample](DDM/MetricExample.lean) | The optimal energy step can increase the Euclidean error even though every initial trace converges. |
+| `ad4fd21` | [One orbit above a prescribed null sequence](Blueprint/Slow.md) and a concrete pair in a sequence space | Signed perturbations and a geometric tail bound deliver one vector for all times. The example uses one pair for all target sequences. |
+| `8b2e89a` | [A failed decomposition](DDM/Obstruction.lean) | Check the coordinate recurrence, trivial intersection, nonclosed sum and the scaled witness from the 2007 correction. |
+| `010bcca` | [Step 2 hypotheses](DDM/Threshold.lean) | Choose increasingly sparse unit pairs after receiving the entire threshold sequence. The disputed equality can fail even under all three off-diagonal orthogonality tests. |
+
+The [comparison of the 1997 proof with its correction](Blueprint/Obstruction.md) is a test of a specific argument. We attribute the original counterexample to its published authors. The slow convergence proof is independent of the failed step. The full affine trichotomy, essential spectrum and all inexact XZ variants remain outside this result.
+
+### Research trail and implementation choices
+
+- The [classical guide](References/Classical.md) follows the projection route through Halperin, the 1997 proof, its correction and the later product dichotomy. The sampling and nonoverlap results are scoped to their own models. No novelty claim is made.
+- The [reading records](References/reading.json) now number 66, including 16 Mathlib sources. Preserved fingerprints for 22 PDFs and one PostScript edition. We inspected the source-hosted 1997 argument on pp. 31–32 and the separate correction, printed pp. 10–12. Full bibliographic coverage is open.
+- The [identifier audit](References/Identifiers.md) and `62968c0` resolve five aliases to 513 distinct DOI records without overwriting the original reference strings. The [395 fields without a DOI](References/Unlinked.md) remain a position-based reading queue. There are 646 DOI-bearing citation records with 644 distinct pairs.
+- The [classical mapping](Verification/formalization.json) now covers 32 modules, 74 groups, 302 theorem entries and 105 definitions. The full library gained 12 modules, 112 named theorems and 38 definitions. Its 51 modules now contain 457 named theorem entries, including the projection-instance proof, and 186 named definitions. The kernel export contains 1,051 declarations, including 408 helpers. Helpers are excluded from the 643 named declarations.
+- The proof graph has 2,793 body references and 1,218 type references across 2,945 distinct pairs. Twelve recursive references are separate. The [extraction checks](Scripts/check_classical.py) verify the full classified edge set, 43 body-only paths, exact statements of the grouped entries and the citation multiset. See the [proof walkthrough](Verification/ProofPaths.md) for examples.
+
+### Verification
+
+On Windows, ran `lake env lean` during development, `lake build` and `lake env lean Scripts/Audit.lean` for the integrated snapshots. The final build completed 6,042 jobs including library dependencies. The final audit covered all 1,051 declarations. Every axiom closure is a subset of `propext`, `Classical.choice` and `Quot.sound`. The [replay log](Verification/replay.txt) combines the first 44 independent replays with individual `lake env leanchecker -v` runs for the seven further modules, each against its final built code. All 51 exited successfully. The [snapshot](Verification/snapshot.json) pins the Lean source revision separately from later index and documentation changes.
+
+Regenerated with `python Scripts/snapshot.py`, `python Scripts/atlas.py` and `python Scripts/site.py`. The atlas has 643 named leaves and 90 imports. Ran `python Scripts/site.py --check`, `python Scripts/check_classical.py` and `python Experiments/check.py --check`. The rational checks covered 16,800 transmission, 1,539 overlap and 4,608 modal cases. In-memory negative tests rejected an altered strict inequality, a missing proof edge and a lost original DOI.
+
+The offline test `node Scripts/ui.cjs` passed all eight views at two viewport sizes. After visual review we separated two overlapping concept labels and rerouted long arrows in `0b61337`. The test also checks module bounds, line occlusion, arrow endpoints, source lookups and DOI searches. The [Linux run for the complete formalization](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49533245482) and [the layout revision](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49533671000) passed both jobs.
+
+Rechecked all 23 source-file fingerprints using the local editions. Verified the code snippets for layered transmission, sampling diagnostics, reference classification and the eight proof dependency counts. The walkthrough's links resolve to the named declarations. The downloaded editions stay outside the repository.
+
+### Remaining problems
+
+The next targets include a nonzero common projection space, the sharp two-space angle rate, disk boundary control for the historical geometry, mesh-uniform additive and two-level estimates, floating interface nullspaces, constrained methods and inexact local corrections. See the [ordered priorities](ROADMAP.md). Further solver experiments are deferred while filling classical gaps. The fixed-grid refit remains a regression check.

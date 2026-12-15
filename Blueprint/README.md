@@ -8,6 +8,11 @@ These notes explain how the statements fit together. For exact assumptions consu
 2. [Rectangular Dirichlet data](Rectangle.md). Construct harmonic subproblems, estimate both fields, test a stopping rule and derive an iteration criterion as overlap vanishes.
 3. [Two adjoining materials](Layers.md). Use flux balance to determine the trace and derive the exact relaxation interval for two independent source terms.
 4. [Statement audit](ResearchAudit.md). Inspect quantifiers, source correspondence and dependencies for individual results.
+5. [Extensions of the classical arguments](ClassicalExtensions.md). Inspect bounded splittings, cyclic convergence, harmonic limits, finite observations and material bounds.
+6. [Exact Xu–Zikatanov formula](XZ.md). Derive the optimal splitting cost and compare density with full span.
+7. [Matrix relaxation](SharpDN.md). Follow an extremal mode to the sharp convergence interval and test the choice of norm.
+8. [Slow convergence](Slow.md). Construct one starting vector above any prescribed null sequence and a concrete pair in a sequence space.
+9. [A failed decomposition](Obstruction.md). Test a published counterexample and the effect of all preceding inner-product thresholds.
 
 ## Algebra and approximate solves
 

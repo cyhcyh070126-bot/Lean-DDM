@@ -2,6 +2,8 @@
 
 See the [survey](LiteratureSurvey.md), [primary-source guide](References/Classical.md) and [declaration correspondences](Blueprint/sources.json) for reviewed passages and open questions.
 
+The [identifier audit](References/Identifiers.md) reconciles old reference strings and the [worklist](References/Unlinked.md) tracks positions requiring source comparison.
+
 - H. A. Schwarz, the original alternating method and its later interpretations.
 - Jinchao Xu, [Iterative Methods by Space Decomposition and Subspace Correction](https://doi.org/10.1137/1034116), 1992.
 - Jinchao Xu and Ludmil Zikatanov, [alternating projections and subspace corrections](https://doi.org/10.1090/S0894-0347-02-00398-3), 2002.

@@ -40,7 +40,7 @@ Suppose $S_o$ is positive definite and $S_i$ is positive semidefinite, both symm
 u^+=u+\omega S_o^{-1}\bigl(b-(S_o+S_i)u\bigr).
 ```
 
-The spectral target is convergence in the $S_o$ energy norm for $0<\omega<2/\lambda_{\max}$, with optimal constant weight $2/(\lambda_{\min}+\lambda_{\max})$. Use the extremal eigenvalues of $I+S_o^{-1}S_i$ through a similar symmetric matrix. Check the hypotheses and formal status of each step individually.
+[SharpDN](DDM/SharpDN.lean) proves convergence from every starting trace exactly for $0<\omega<2/b$ and the optimal constant weight $2/(a+b)$ in the receiving norm. The proof uses the extreme ratios of the total and receiving quadratic forms. A generalized eigenvector at $b$ gives necessity.
 
 ## From an inexact solve to a learned response
 
@@ -62,14 +62,23 @@ Verify invariance and completeness separately. Derivative estimates require prec
 
 ## Classical results and next statements
 
-The [source and code index](References/ClassicIndex.md) lists 49 verified groups. Two complete derivations are particularly useful.
+The [source and code index](References/ClassicIndex.md) lists 74 verified groups. Two complete derivations are particularly useful.
 
 - **OV-Rectangle**. [Boundary data and alternating solves](Blueprint/Rectangle.md) construct the iteration and prove uniform convergence for continuous, corner-compatible boundary data and a compatible initial trace. An exact mode exhibits premature stopping and supplies the necessary direction as the overlap shrinks. An estimate for arbitrary admissible data proves sufficiency.
 - **NO-Flux**. [Two-material transmission](Blueprint/Layers.md) derives $1-\omega(1+k_L(L-c)/(k_R c))$ from continuous subproblems and weighted flux. The proof includes uniqueness of the solution pair, the exact relaxation interval, convergence of both fields and a counterexample to half relaxation.
 
-The following targets are outside the verified count.
+### Extensions of the classical proofs
 
-- **FA-ClosedSum**. For closed subspaces $U,W$ of a real Hilbert space, prove that $U+W$ is closed exactly when some $C>0$ allows each $x\in U+W$ to be written as $u+w$ with $\max(\|u\|,\|w\|)\le C\|x\|$. For this known result, try the open mapping theorem on the addition map, then a minimum-norm lift or a series argument for the converse.
-- **OV-Limit**. Prove interior harmonicity of the limit of continuous real functions on a closed rectangle, harmonic in its interior, assuming uniform convergence on every closed ball compactly contained in the interior. [D6](DDM/Dirichlet.lean#L102) assumes uniform convergence on the whole closed rectangle. Localize the proof to a neighborhood of each interior point.
-- **NO-Contrast**. For an unknown stiffness ratio $\mu\in[\mu_-,\mu_+]$, minimize the worst contraction factor using a single relaxation weight. Construct solutions realizing the bound at the extreme materials.
-- **FA-Cyclic**. For finitely many closed subspaces, prove that powers of a fixed cyclic product of orthogonal projections converge strongly to the projection onto the intersection. Avoid assuming a positive angle or a uniform geometric rate. See the [historical sources on projections](References/Classical.md).
+| Target | Checked statement | Groups |
+|---|---|---|
+| FA-ClosedSum | [Closedness of a sum](DDM/ClosedSum.lean) is equivalent to bounded splittings and to closedness of the sum of orthogonal complements for two closed real Hilbert subspaces. | CS1–2 |
+| FA-Cyclic | [Finite cyclic products](DDM/Cyclic.lean) converge strongly to the projection onto the intersection. No positive angle is required. | CY1–2 |
+| OV-Limit | [Local uniform convergence](DDM/LocalLimit.lean) on closed balls inside a planar open set preserves harmonicity. | LL1 |
+| OV-Observation | [Sampled changes](DDM/Samples.lean) certify error with a slope and cover bound. An exact regular grid can miss an entire mode. | SM1–2 |
+| NO-Contrast | A [minimax interface weight](DDM/Contrast.lean) handles unknown ratios in a compact positive interval. The endpoint cases are realizable. | MU1–2 |
+| AS-Exact | The [exact Xu–Zikatanov formula](DDM/XZ.lean) connects operator norm and optimum splitting cost. Density gives strong convergence. Full span gives strict contraction. | XZ1–4 |
+| FA-Slow | [Slow](DDM/Slow.lean) constructs a single arbitrarily slow orbit for dense proper sum. [Planes](DDM/Planes.lean) realizes the hypotheses in a fixed sequence space. | SL1–2, PL1–2 |
+| FA-Step3 | [Obstruction](DDM/Obstruction.lean) verifies the failure of an intermediate decomposition. [Threshold](DDM/Threshold.lean) tests the preceding orthogonality and correlation bounds. | OB1–2, TH1–2 |
+| NO-Matrix | [Noncommuting interface blocks](DDM/SharpDN.lean) admit a sharp relaxation interval. A [rational example](DDM/MetricExample.lean) separates the two metrics. | RD1–4 |
+
+See the [next acceptance criteria](ROADMAP.md) for open work. The groups identify proved statements in the project, including independent derivations. They do not assert that entire papers have been formalized.
