@@ -8,6 +8,12 @@
   "omega": 0.3623205054,
   "eta": 0.25,
   "beta": 0.0547653674,
+  "positive_rational_pivots": {
+    "block": 14,
+    "upper": 7,
+    "N": 7,
+    "D": 7
+  },
   "true_reaction_norm": 3.805714754,
   "operator_error_at_root": 0.02450334213,
   "jacobian_error_at_root": 0.02544614266,
@@ -88,7 +94,7 @@
       },
       {
         "k": 9,
-        "displacement": 3.998806625e-07,
+        "displacement": 3.998806626e-07,
         "energy": 1.887628545e-13,
         "residual": 4.316124776e-07,
         "increment": 1.465309382e-06,
@@ -96,7 +102,7 @@
       },
       {
         "k": 10,
-        "displacement": 8.591267223e-08,
+        "displacement": 8.591267224e-08,
         "energy": 8.881394645e-15,
         "residual": 9.44955024e-08,
         "increment": 3.139866404e-07,
@@ -104,42 +110,42 @@
       },
       {
         "k": 11,
-        "displacement": 1.849049333e-08,
-        "energy": 4.186081761e-16,
-        "residual": 2.068524068e-08,
-        "increment": 6.742545866e-08,
+        "displacement": 1.849049344e-08,
+        "energy": 4.186081795e-16,
+        "residual": 2.068524069e-08,
+        "increment": 6.742545856e-08,
         "action": "reference"
       },
       {
         "k": 12,
-        "displacement": 3.985655463e-09,
-        "energy": 1.975767635e-17,
-        "residual": 4.526918217e-09,
-        "increment": 1.450541365e-08,
+        "displacement": 3.985655548e-09,
+        "energy": 1.975767713e-17,
+        "residual": 4.526918334e-09,
+        "increment": 1.450541367e-08,
         "action": "reference"
       },
       {
         "k": 13,
-        "displacement": 8.60247638e-10,
-        "energy": 9.335511675e-19,
-        "residual": 9.904078445e-10,
-        "increment": 3.125508603e-09,
+        "displacement": 8.602476886e-10,
+        "energy": 9.335511516e-19,
+        "residual": 9.904077833e-10,
+        "increment": 3.125508636e-09,
         "action": "reference"
       },
       {
         "k": 14,
-        "displacement": 1.858852606e-10,
-        "energy": 4.414824083e-20,
-        "residual": 2.166123269e-10,
-        "increment": 6.74379959e-10,
+        "displacement": 1.858852426e-10,
+        "energy": 4.414824212e-20,
+        "residual": 2.16612328e-10,
+        "increment": 6.743800282e-10,
         "action": "reference"
       },
       {
         "k": 15,
-        "displacement": 4.020680506e-11,
-        "energy": 2.089206414e-21,
-        "residual": 4.735932825e-11,
-        "increment": 1.456815128e-10,
+        "displacement": 4.020681443e-11,
+        "energy": 2.089206198e-21,
+        "residual": 4.735932974e-11,
+        "increment": 1.456814852e-10,
         "action": "finish"
       }
     ],
@@ -213,7 +219,7 @@
         "displacement": 0.01439979688,
         "energy": 0.000213272907,
         "residual": 0.01440692167,
-        "increment": 4.998921346e-06,
+        "increment": 4.998921345e-06,
         "action": "learned"
       },
       {
@@ -229,7 +235,7 @@
         "displacement": 0.01439913249,
         "energy": 0.0002132568315,
         "residual": 0.01440650494,
-        "increment": 2.096335886e-07,
+        "increment": 2.096335887e-07,
         "action": "learned"
       },
       {
@@ -237,7 +243,7 @@
         "displacement": 0.01439910966,
         "energy": 0.0002132562749,
         "residual": 0.01440649051,
-        "increment": 4.307132231e-08,
+        "increment": 4.307132217e-08,
         "action": "learned"
       },
       {
@@ -245,7 +251,7 @@
         "displacement": 0.01439910499,
         "energy": 0.0002132561608,
         "residual": 0.01440648756,
-        "increment": 8.864741677e-09,
+        "increment": 8.864741666e-09,
         "action": "learned"
       },
       {
@@ -253,7 +259,7 @@
         "displacement": 0.01439910404,
         "energy": 0.0002132561373,
         "residual": 0.01440648695,
-        "increment": 1.827177282e-09,
+        "increment": 1.827177385e-09,
         "action": "learned"
       },
       {
@@ -261,7 +267,7 @@
         "displacement": 0.01439910384,
         "energy": 0.0002132561325,
         "residual": 0.01440648682,
-        "increment": 3.770838493e-10,
+        "increment": 3.770839472e-10,
         "action": "learned"
       },
       {
@@ -269,7 +275,7 @@
         "displacement": 0.0143991038,
         "energy": 0.0002132561315,
         "residual": 0.0144064868,
-        "increment": 7.79038119e-11,
+        "increment": 7.790369496e-11,
         "action": "learned"
       },
       {
@@ -277,7 +283,7 @@
         "displacement": 0.01439910379,
         "energy": 0.0002132561313,
         "residual": 0.01440648679,
-        "increment": 1.610924259e-11,
+        "increment": 1.610932306e-11,
         "action": "learned"
       },
       {
@@ -285,7 +291,7 @@
         "displacement": 0.01439910379,
         "energy": 0.0002132561313,
         "residual": 0.01440648679,
-        "increment": 3.333685471e-12,
+        "increment": 3.333687515e-12,
         "action": "learned"
       },
       {
@@ -293,7 +299,7 @@
         "displacement": 0.01439910379,
         "energy": 0.0002132561312,
         "residual": 0.01440648679,
-        "increment": 6.90371582e-13,
+        "increment": 6.903940855e-13,
         "action": "learned"
       },
       {
@@ -301,7 +307,7 @@
         "displacement": 0.01439910379,
         "energy": 0.0002132561312,
         "residual": 0.01440648679,
-        "increment": 1.429808058e-13,
+        "increment": 1.430839158e-13,
         "action": "learned"
       },
       {
@@ -309,7 +315,7 @@
         "displacement": 0.01439910379,
         "energy": 0.0002132561312,
         "residual": 0.01440648679,
-        "increment": 2.970711702e-14,
+        "increment": 2.956386448e-14,
         "action": "learned"
       },
       {
@@ -317,7 +323,7 @@
         "displacement": 0.01439910379,
         "energy": 0.0002132561312,
         "residual": 0.01440648679,
-        "increment": 6.254118187e-15,
+        "increment": 6.184994313e-15,
         "action": "learned"
       },
       {
@@ -325,7 +331,7 @@
         "displacement": 0.01439910379,
         "energy": 0.0002132561312,
         "residual": 0.01440648679,
-        "increment": 1.219646838e-15,
+        "increment": 1.308827178e-15,
         "action": "learned"
       },
       {
@@ -333,7 +339,7 @@
         "displacement": 0.01439910379,
         "energy": 0.0002132561312,
         "residual": 0.01440648679,
-        "increment": 2.313487548e-16,
+        "increment": 3.41387585e-16,
         "action": "learned"
       },
       {
@@ -341,7 +347,7 @@
         "displacement": 0.01439910379,
         "energy": 0.0002132561312,
         "residual": 0.01440648679,
-        "increment": 8.718252337e-17,
+        "increment": 1.933146723e-16,
         "action": "learned"
       },
       {
@@ -349,7 +355,7 @@
         "displacement": 0.01439910379,
         "energy": 0.0002132561312,
         "residual": 0.01440648679,
-        "increment": 8.898029031e-17,
+        "increment": 4.359126168e-17,
         "action": "learned"
       },
       {
@@ -357,7 +363,7 @@
         "displacement": 0.01439910379,
         "energy": 0.0002132561312,
         "residual": 0.01440648679,
-        "increment": 3.559211612e-17,
+        "increment": 1.097022695e-16,
         "action": "learned"
       },
       {
@@ -365,7 +371,7 @@
         "displacement": 0.01439910379,
         "energy": 0.0002132561312,
         "residual": 0.01440648679,
-        "increment": 7.118423225e-17,
+        "increment": 1.520495867e-16,
         "action": "learned"
       },
       {
@@ -373,7 +379,7 @@
         "displacement": 0.01439910379,
         "energy": 0.0002132561312,
         "residual": 0.01440648679,
-        "increment": 1.022305704e-16,
+        "increment": 1.520495867e-16,
         "action": "learned"
       },
       {
@@ -381,7 +387,7 @@
         "displacement": 0.01439910379,
         "energy": 0.0002132561312,
         "residual": 0.01440648679,
-        "increment": 7.337502711e-17,
+        "increment": 1.520495867e-16,
         "action": "learned"
       },
       {
@@ -389,7 +395,7 @@
         "displacement": 0.01439910379,
         "energy": 0.0002132561312,
         "residual": 0.01440648679,
-        "increment": 9.41678879e-17,
+        "increment": 1.520495867e-16,
         "action": "learned"
       },
       {
@@ -397,7 +403,7 @@
         "displacement": 0.01439910379,
         "energy": 0.0002132561312,
         "residual": 0.01440648679,
-        "increment": 8.155178314e-17,
+        "increment": 1.520495867e-16,
         "action": "learned"
       },
       {
@@ -405,7 +411,7 @@
         "displacement": 0.01439910379,
         "energy": 0.0002132561312,
         "residual": 0.01440648679,
-        "increment": 5.627607685e-17,
+        "increment": 1.520495867e-16,
         "action": "finish"
       }
     ],
@@ -500,42 +506,42 @@
       },
       {
         "k": 11,
-        "displacement": 2.215837835e-08,
-        "energy": 5.895609166e-16,
+        "displacement": 2.215837834e-08,
+        "energy": 5.895609167e-16,
         "residual": 2.430666583e-08,
-        "increment": 8.099076182e-08,
+        "increment": 8.099076184e-08,
         "action": "fallback"
       },
       {
         "k": 12,
-        "displacement": 4.768466201e-09,
-        "energy": 2.777824039e-17,
-        "residual": 5.320532124e-09,
-        "increment": 1.739076995e-08,
+        "displacement": 4.768466197e-09,
+        "energy": 2.777824041e-17,
+        "residual": 5.320532123e-09,
+        "increment": 1.739076994e-08,
         "action": "fallback"
       },
       {
         "k": 13,
-        "displacement": 1.027712676e-09,
-        "energy": 1.310733082e-18,
-        "residual": 1.164384729e-09,
-        "increment": 3.740904951e-09,
+        "displacement": 1.027712659e-09,
+        "energy": 1.310733091e-18,
+        "residual": 1.164384789e-09,
+        "increment": 3.740904963e-09,
         "action": "fallback"
       },
       {
         "k": 14,
-        "displacement": 2.217863418e-10,
-        "energy": 6.191890938e-20,
-        "residual": 2.547530861e-10,
-        "increment": 8.059529569e-10,
+        "displacement": 2.2178636e-10,
+        "energy": 6.191890811e-20,
+        "residual": 2.547530837e-10,
+        "increment": 8.059529218e-10,
         "action": "fallback"
       },
       {
         "k": 15,
-        "displacement": 4.791785177e-11,
-        "energy": 2.927696893e-21,
-        "residual": 5.57194529e-11,
-        "increment": 1.738731503e-10,
+        "displacement": 4.791784321e-11,
+        "energy": 2.927697024e-21,
+        "residual": 5.571951295e-11,
+        "increment": 1.738731776e-10,
         "action": "finish"
       }
     ],
@@ -608,7 +614,7 @@
         "k": 8,
         "displacement": 2.859317093e-06,
         "energy": 9.098299056e-12,
-        "residual": 2.890826054e-06,
+        "residual": 2.890826055e-06,
         "increment": 1.055269448e-05,
         "action": "accepted_difference"
       },
@@ -616,7 +622,7 @@
         "k": 9,
         "displacement": 7.104363808e-07,
         "energy": 5.754936042e-13,
-        "residual": 7.334897089e-07,
+        "residual": 7.33489709e-07,
         "increment": 2.149585937e-06,
         "action": "refresh"
       },
@@ -630,50 +636,50 @@
       },
       {
         "k": 11,
-        "displacement": 3.795346183e-08,
-        "energy": 1.704093054e-15,
-        "residual": 4.065684707e-08,
-        "increment": 1.143196506e-07,
+        "displacement": 3.795346168e-08,
+        "energy": 1.704093048e-15,
+        "residual": 4.065684709e-08,
+        "increment": 1.143196507e-07,
         "action": "refresh"
       },
       {
         "k": 12,
-        "displacement": 8.164142075e-09,
-        "energy": 7.974783646e-17,
-        "residual": 8.874138708e-09,
-        "increment": 2.979519821e-08,
+        "displacement": 8.164141972e-09,
+        "energy": 7.974783482e-17,
+        "residual": 8.874138656e-09,
+        "increment": 2.979519817e-08,
         "action": "accepted_difference"
       },
       {
         "k": 13,
-        "displacement": 2.040122534e-09,
-        "energy": 5.087878771e-18,
-        "residual": 2.257790717e-09,
-        "increment": 6.125794567e-09,
+        "displacement": 2.040122435e-09,
+        "energy": 5.087878288e-18,
+        "residual": 2.257790644e-09,
+        "increment": 6.125794557e-09,
         "action": "refresh"
       },
       {
         "k": 14,
-        "displacement": 4.401987428e-10,
-        "energy": 2.389747435e-19,
-        "residual": 4.929999577e-10,
-        "increment": 1.60023542e-09,
+        "displacement": 4.401986645e-10,
+        "energy": 2.389746557e-19,
+        "residual": 4.929998409e-10,
+        "increment": 1.600235396e-09,
         "action": "accepted_difference"
       },
       {
         "k": 15,
-        "displacement": 1.102050445e-10,
-        "energy": 1.528421364e-20,
-        "residual": 1.254909727e-10,
-        "increment": 3.300887325e-10,
+        "displacement": 1.102048751e-10,
+        "energy": 1.528419934e-20,
+        "residual": 1.25490931e-10,
+        "increment": 3.300888439e-10,
         "action": "refresh"
       },
       {
         "k": 16,
-        "displacement": 2.383823723e-11,
-        "energy": 7.197763576e-22,
-        "residual": 2.74004897e-11,
-        "increment": 8.638333007e-11,
+        "displacement": 2.383831516e-11,
+        "energy": 7.197807708e-22,
+        "residual": 2.740059937e-11,
+        "increment": 8.638309141e-11,
         "action": "finish"
       }
     ]

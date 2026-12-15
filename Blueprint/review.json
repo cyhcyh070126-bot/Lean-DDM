@@ -223,5 +223,15 @@
     "formula": "ωΛ < 2(1−η)  ⇒  Qₐ(xₙ−z) → 0",
     "assumptions": "矩阵闭环条件和线性近似误差界同时成立，缓存从初始准确反力启动。候选可以依赖步数和状态。",
     "argument": "归纳证明缓存一致性，用实际偏差构造每步均符合相对验收的迭代。复用矩阵收敛定理。"
+  },
+  "DDM.Refresh.block_certified": {
+    "formula": "[ N , E ｜ Eᵀ , β²N ] ⪰ 0  ⇒  离线误差界成立",
+    "assumptions": "N 正定，E=P−D，分块矩阵半正定，P 无须对称。",
+    "argument": "对任意 y，将 (−N⁻¹Ey,y) 代入分块二次型，化简即可。"
+  },
+  "DDM.Refresh.gram_certified": {
+    "formula": "M = GᵀG  ⇒  M ⪰ 0  ⇒  线性误差界",
+    "assumptions": "N 正定，M 是由 N、P−D 和 β²N 组成的对称分块矩阵，具有给定的精确 Gram 分解。",
+    "argument": "Gram 矩阵必半正定，再由分块证书得到离线条件。"
   }
 }

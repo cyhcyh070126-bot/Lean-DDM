@@ -49,6 +49,7 @@ def subdomain(left, m=M):
     S=K[r:,r:]+K[r:,:r]@recover
     np.testing.assert_allclose(K[:r]@extension,0,atol=1e-12)
     np.testing.assert_allclose(extension.T@K@extension,S,atol=1e-12)
+    S=(S+S.T)/2  # exact symmetry of the stored entries
     np.linalg.cholesky(S)
     return K,S,extension
 
@@ -104,6 +105,31 @@ def train(D,F,rng):
     exact=test@D.T
     return P, norm(forward(P,test,F)-exact)/norm(exact)
 
+def rational_bounds(N,D,P,beta,Lambda):
+    """Treat represented binary64 inputs as rationals, then eliminate without rounding."""
+    from fractions import Fraction
+    q=lambda x: Fraction.from_float(float(x))
+    def lift(A):
+        return [[q(v) for v in row] for row in A]
+    def check(A):
+        n=len(A)
+        assert all(A[i][j]==A[j][i] for i in range(n) for j in range(n))
+        for k in range(n):
+            pivot=A[k][k]
+            assert pivot>0, "Failed exact positive pivot"
+            for i in range(k+1,n):
+                ratio=A[i][k]/pivot
+                for j in range(k+1,n):
+                    A[i][j]-=ratio*A[k][j]
+        return n
+    n=len(N)
+    base,truth,approx=map(lift,(N,D,P))
+    E=[[approx[i][j]-truth[i][j] for j in range(n)] for i in range(n)]
+    block=[base[i]+E[i] for i in range(n)]+[
+        [E[j][i] for j in range(n)]+[q(beta)**2*v for v in base[i]] for i in range(n)]
+    upper=[[(q(Lambda)-1)*base[i][j]-truth[i][j] for j in range(n)] for i in range(n)]
+    return dict(block=check(block),upper=check(upper),N=check(base),D=check(truth))
+
 def simulate(D,N,F,P):
     n=M-1
     A=N+D
@@ -143,6 +169,7 @@ def simulate(D,N,F,P):
     # useful here as a reference study, not an acceleration claim.
     P0=jacobian(np.zeros(n))
     beta=float(norm(solve(C,solve(C,P0-D).T),2))+1e-8
+    pivots=rational_bounds(N,D,P0,beta,L)
     def decision(x,a,Da):
         # Online rule: neither D@x nor the exact root is an input.
         jump=surrogate(x)-surrogate(a)
@@ -197,7 +224,7 @@ def simulate(D,N,F,P):
     assert traces["cached"][-1]["residual"]<=TOL
     assert traces["guarded"][-1]["residual"]<=TOL
     assert traces["FE-FE"][-1]["residual"]<=TOL
-    return dict(Lambda=L,omega=omega,eta=ETA,beta=beta,true_reaction_norm=norm(f),
+    return dict(Lambda=L,omega=omega,eta=ETA,beta=beta,positive_rational_pivots=pivots,true_reaction_norm=norm(f),
                 operator_error_at_root=norm(surrogate(z)-D@z)/norm(D@z),
                 jacobian_error_at_root=norm(jacobian(z)-D,2)/norm(D,2),
                 iteration_spectral_radius_at_root=rho,traces=traces)

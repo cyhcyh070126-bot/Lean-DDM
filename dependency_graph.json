@@ -1451,6 +1451,15 @@
       "status": "kernel_checked"
     },
     {
+      "id": "DDM.Refresh.block_certified",
+      "module": "Refresh",
+      "line": 131,
+      "kind": "theorem",
+      "title": "半正定分块证书推出离线误差界",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
       "id": "DDM.Refresh.bound",
       "module": "Refresh",
       "line": 30,
@@ -1528,6 +1537,15 @@
       "line": 35,
       "kind": "theorem",
       "title": "在线上界控制真实误差",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Refresh.gram_certified",
+      "module": "Refresh",
+      "line": 152,
+      "kind": "theorem",
+      "title": "Gram 分解给出线性近似证书",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -7818,6 +7836,34 @@
       "evidence": "Verification/kernel.json#bodyRefs"
     },
     {
+      "source": "DDM.Refresh.Certified",
+      "target": "DDM.Refresh.block_certified",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.Q",
+      "target": "DDM.Refresh.block_certified",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.Q.eq_1",
+      "target": "DDM.Refresh.block_certified",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.nonneg",
+      "target": "DDM.Refresh.block_certified",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
       "source": "DDM.MatrixEnergy.Q",
       "target": "DDM.Refresh.bound",
       "kind": "formal_proof",
@@ -8163,6 +8209,20 @@
     {
       "source": "_private.DDM.Refresh.0.DDM.Refresh.dominates._abel_1_2",
       "target": "DDM.Refresh.dominates",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Refresh.Certified",
+      "target": "DDM.Refresh.gram_certified",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Refresh.block_certified",
+      "target": "DDM.Refresh.gram_certified",
       "kind": "formal_proof",
       "direct": true,
       "evidence": "Verification/kernel.json#bodyRefs"
@@ -13726,6 +13786,7 @@
     "DDM.MatrixEnergy.proposal.congr_simp",
     "DDM.MatrixEnergy.proposal.eq_1",
     "DDM.MatrixEnergy.scale",
+    "DDM.Refresh.block_certified",
     "DDM.Coupling.dn",
     "FEMNO.increment",
     "FEMNO.run._f",
@@ -13786,6 +13847,7 @@
     "DDM.MatrixEnergy.fallback",
     "DDM.MatrixEnergy.safe",
     "DDM.MatrixEnergy.correction",
+    "DDM.Refresh.gram_certified",
     "DDM.Coupling.dn_form",
     "DDM.Sensitivity.learned",
     "FEMNO.stopped",
@@ -13927,5 +13989,5 @@
     "DDM.Many.sequential_limit",
     "DDM.Assembly.assembled_limit"
   ],
-  "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5"
+  "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058"
 }

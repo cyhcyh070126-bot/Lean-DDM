@@ -469,7 +469,9 @@
       "shadow": "证明中使用的实际偏差",
       "transition": "缓存不变式与安全更新",
       "run": "带缓存的迭代",
-      "cached_limit": "缓存增量验收的能量收敛"
+      "cached_limit": "缓存增量验收的能量收敛",
+      "block_certified": "半正定分块证书推出离线误差界",
+      "gram_certified": "Gram 分解给出线性近似证书"
     }
   }
 }

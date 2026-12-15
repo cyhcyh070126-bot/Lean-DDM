@@ -215,7 +215,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "affine",
@@ -254,7 +254,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "residual",
@@ -296,7 +296,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "secant",
@@ -336,7 +336,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "coeff",
@@ -377,7 +377,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "inverse_error",
@@ -413,7 +413,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "inverse_update",
@@ -449,7 +449,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "reaction",
@@ -516,7 +516,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Q",
@@ -554,6 +554,7 @@
         "DDM.MatrixEnergy.rescaling",
         "DDM.MatrixEnergy.scale",
         "DDM.Refresh.Certified",
+        "DDM.Refresh.block_certified",
         "DDM.Refresh.bound",
         "DDM.Refresh.bound.eq_1",
         "DDM.Refresh.cached_limit",
@@ -582,7 +583,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "mix",
@@ -627,7 +628,7 @@
       "formula": null,
       "source_code": "def raw (D N f x b : R) := (f-D*x-b)/N",
       "axioms": [],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "raw",
@@ -671,7 +672,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Slope",
@@ -720,7 +721,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "radius",
@@ -767,7 +768,7 @@
       "formula": null,
       "source_code": "def force (D N f x : R) := (D+N)*x-f",
       "axioms": [],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "force",
@@ -821,7 +822,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "overlap",
@@ -862,7 +863,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "alternating",
@@ -897,7 +898,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "tube",
@@ -935,7 +936,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "fixed_bias",
@@ -970,7 +971,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "S",
@@ -1019,7 +1020,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "recover",
@@ -1063,7 +1064,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "rhs",
@@ -1106,7 +1107,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Splitting",
@@ -1154,7 +1155,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "capture",
@@ -1198,7 +1199,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "combine",
@@ -1237,7 +1238,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "correct",
@@ -1294,7 +1295,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "local_bound",
@@ -1335,7 +1336,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "parallel",
@@ -1376,7 +1377,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "adversary",
@@ -1416,7 +1417,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "proportional",
@@ -1456,7 +1457,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "cross",
@@ -1498,7 +1499,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "worst",
@@ -1539,7 +1540,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "reflect",
@@ -1582,7 +1583,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "mismatch",
@@ -1624,7 +1625,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "residual",
@@ -1667,7 +1668,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Stable",
@@ -1710,7 +1711,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "galerkin",
@@ -1751,7 +1752,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "weak_solution",
@@ -1795,7 +1796,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "State",
@@ -1851,7 +1852,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "defect",
@@ -1895,7 +1896,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "energy",
@@ -1939,7 +1940,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "interior_pos",
@@ -1983,7 +1984,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "local_lip",
@@ -2027,7 +2028,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "perturbed",
@@ -2070,7 +2071,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Lip",
@@ -2111,7 +2112,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "radial",
@@ -2147,7 +2148,7 @@
       "formula": null,
       "source_code": "def diff (u v : I → R) (i : I) := u i - v i",
       "axioms": [],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "diff",
@@ -2188,7 +2189,7 @@
       "formula": null,
       "source_code": "def choose (M : X → R) (ρ : R) (old proposal backup : X) : X :=\n  if M proposal ≤ ρ*M old then proposal else backup",
       "axioms": [],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "choose",
@@ -2227,7 +2228,7 @@
       "formula": null,
       "source_code": "abbrev V := Bool → Rat",
       "axioms": [],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "V",
@@ -2272,7 +2273,7 @@
       "formula": null,
       "source_code": "def ids : List Bool := [false,true]",
       "axioms": [],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "ids",
@@ -2313,7 +2314,7 @@
       "formula": null,
       "source_code": "def Vanishes (a : Nat → R) : Prop :=\n  ∀ ε : R, 0 < ε → ∃ n : Nat, ∀ m : Nat, n ≤ m → a m < ε",
       "axioms": [],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Vanishes",
@@ -2349,7 +2350,7 @@
       "formula": null,
       "source_code": "theorem cancel {c x y : R} (hc : c ≠ 0) (he : x*c = y*c) : x = y := by\n  have h := congrArg (fun z => z*c⁻¹) he\n  change x*c*c⁻¹ = y*c*c⁻¹ at h\n  rw [Semiring.mul_assoc, Semiring.mul_assoc y, Field.mul_inv_cancel hc,\n      Semiring.mul_one, Semiring.mul_one] at h\n  exact h",
       "axioms": [],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "cancel",
@@ -2387,7 +2388,7 @@
       "formula": null,
       "source_code": "theorem clear {y : R} (hy : y ≠ 0) (x : R) : x / y * y = x := by\n  rw [Field.div_eq_mul_inv, Semiring.mul_assoc, Field.inv_mul_cancel hy, Semiring.mul_one]",
       "axioms": [],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "clear",
@@ -2429,7 +2430,7 @@
       "formula": null,
       "source_code": "def factor (D N ω : R) := 1 - ω*(D+N)/N",
       "axioms": [],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "factor",
@@ -2480,7 +2481,7 @@
       "formula": null,
       "source_code": "def leftTrace (a b e : R) := b/a * e",
       "axioms": [],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "leftTrace",
@@ -2518,7 +2519,7 @@
       "formula": null,
       "source_code": "def overlapFactor (L a b : R) := b/a * ((L-a)/(L-b))",
       "axioms": [],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "overlapFactor",
@@ -2553,7 +2554,7 @@
       "formula": null,
       "source_code": "def rightTrace (L a b e : R) := (L-a)/(L-b) * e",
       "axioms": [],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "rightTrace",
@@ -2595,7 +2596,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "aitken",
@@ -2635,7 +2636,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "iqn",
@@ -2679,7 +2680,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "scalar_ls",
@@ -2719,7 +2720,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "step",
@@ -2776,7 +2777,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "proposal",
@@ -2825,7 +2826,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "nonneg",
@@ -2848,6 +2849,7 @@
         "DDM.MatrixEnergy.fallback",
         "DDM.MatrixEnergy.reference_bound",
         "DDM.MatrixEnergy.relative",
+        "DDM.Refresh.block_certified",
         "DDM.Refresh.two_terms"
       ]
     },
@@ -2870,7 +2872,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Certified",
@@ -2889,8 +2891,10 @@
         "DDM.MatrixEnergy.Q"
       ],
       "downstream": [
+        "DDM.Refresh.block_certified",
         "DDM.Refresh.cached_limit",
         "DDM.Refresh.dominates",
+        "DDM.Refresh.gram_certified",
         "DDM.Refresh.transition"
       ]
     },
@@ -2913,7 +2917,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "reactions",
@@ -2951,7 +2955,7 @@
       "formula": null,
       "source_code": "def step (D N f ω x b : R) := (1-ω)*x + ω*raw D N f x b",
       "axioms": [],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "step",
@@ -3012,7 +3016,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "linear_slope",
@@ -3053,7 +3057,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "upper",
@@ -3097,7 +3101,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "exact_limit",
@@ -3137,7 +3141,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "energy",
@@ -3187,7 +3191,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "sweep",
@@ -3235,7 +3239,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "lower",
@@ -3279,7 +3283,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "sum_bound",
@@ -3321,7 +3325,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "expand",
@@ -3368,7 +3372,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "rate",
@@ -3413,7 +3417,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "antitone",
@@ -3453,7 +3457,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "monotone",
@@ -3493,7 +3497,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "robin",
@@ -3535,7 +3539,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "gap",
@@ -3579,7 +3583,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "step",
@@ -3622,7 +3626,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "lower_of_stable",
@@ -3666,7 +3670,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "additive",
@@ -3712,7 +3716,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "cea",
@@ -3758,7 +3762,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "candidate",
@@ -3805,7 +3809,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "valid",
@@ -3849,7 +3853,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "bound",
@@ -3894,7 +3898,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "interior_unit",
@@ -3936,7 +3940,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "ripple",
@@ -3983,7 +3987,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "radial_lip",
@@ -4020,7 +4024,7 @@
       "formula": null,
       "source_code": "theorem guard_step (M : X → R) (ρ : R) (x y b : X)\n    (safe : M b ≤ ρ*M x) : M (choose M ρ x y b) ≤ ρ*M x := by\n  unfold choose\n  split <;> assumption",
       "axioms": [],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "guard_step",
@@ -4055,7 +4059,7 @@
       "formula": null,
       "source_code": "def vec (x y : Rat) : V := fun i => if i then y else x",
       "axioms": [],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "vec",
@@ -4101,7 +4105,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "bar_gate",
@@ -4143,7 +4147,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "equilibrium",
@@ -4184,7 +4188,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "factor_eq",
@@ -4225,7 +4229,7 @@
       "formula": null,
       "source_code": "def sweep (L a b e : R) := rightTrace L a b (leftTrace a b e)",
       "axioms": [],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "sweep",
@@ -4269,7 +4273,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "square_iff",
@@ -4319,7 +4323,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "iqn_eq_secant",
@@ -4368,7 +4372,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "unique_ls",
@@ -4408,7 +4412,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "balance_iff",
@@ -4454,7 +4458,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "accepts",
@@ -4506,7 +4510,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "scale",
@@ -4531,6 +4535,50 @@
       ]
     },
     {
+      "id": "DDM.Refresh.block_certified",
+      "module": "Refresh",
+      "line": 131,
+      "kind": "theorem",
+      "title": "半正定分块证书推出离线误差界",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/Refresh.lean",
+      "lean_declaration": "DDM.Refresh.block_certified",
+      "statement": "∀ {J : Type u_1} [inst : Fintype J] {N D P : Matrix J J ℝ} {β : ℝ} [inst_1 : DecidableEq J],\n  N.PosDef → (Matrix.fromBlocks N (P - D) (P - D).conjTranspose (β ^ 2 • N)).PosSemidef → DDM.Refresh.Certified N D P β",
+      "assumptions": "N 正定，E=P−D，分块矩阵半正定，P 无须对称。",
+      "formula": "[ N , E ｜ Eᵀ , β²N ] ⪰ 0  ⇒  离线误差界成立",
+      "source_code": "theorem block_certified (hn : N.PosDef)\n    (h : (fromBlocks N (P-D) (P-D)ᴴ (β^2 • N)).PosSemidef) :\n    Certified N D P β := by\n  intro y\n  let u := N⁻¹ *ᵥ ((P-D) *ᵥ y)\n  have hu : N *ᵥ u = (P-D) *ᵥ y := by\n    unfold u\n    rw [mulVec_mulVec, mul_nonsing_inv _ (N.isUnit_iff_isUnit_det.mp hn.isUnit), one_mulVec]\n  have ht : (P-D)ᴴ = (P-D)ᵀ := by simp\n  have hh := nonneg h (Sum.elim (-u) y)\n  rw [Q,fromBlocks_mulVec,sumElim_dotProduct_sumElim] at hh\n  change 0 ≤ (-u) ⬝ᵥ (N *ᵥ (-u) + (P-D) *ᵥ y) +\n      y ⬝ᵥ ((P-D)ᴴ *ᵥ (-u) + (β^2 • N) *ᵥ y) at hh\n  rw [mulVec_neg,hu,\n      neg_add_cancel,dotProduct_zero,zero_add,mulVec_neg,smul_mulVec,\n      dotProduct_add,dotProduct_neg,ht,dotProduct_transpose_mulVec,\n      dotProduct_smul,smul_eq_mul] at hh\n  change Q N u ≤ β^2 * Q N y\n  rw [Q,Q,hu]\n  linarith only [hh]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "block_certified",
+      "related_sources": [
+        "ingrad",
+        "no",
+        "deep"
+      ],
+      "source_status": "background_only",
+      "crosswalk": null,
+      "source_theorem_number": null,
+      "year": null,
+      "proof_summary": "对任意 y，将 (−N⁻¹Ey,y) 代入分块二次型，化简即可。",
+      "summary_scope": "declaration",
+      "upstream": [
+        "DDM.MatrixEnergy.Q",
+        "DDM.MatrixEnergy.Q.eq_1",
+        "DDM.MatrixEnergy.nonneg",
+        "DDM.Refresh.Certified"
+      ],
+      "downstream": [
+        "DDM.Refresh.gram_certified"
+      ]
+    },
+    {
       "id": "DDM.Coupling.dn",
       "module": "Coupling",
       "line": 12,
@@ -4549,7 +4597,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dn",
@@ -4594,7 +4642,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "increment",
@@ -4641,7 +4689,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "slope_example",
@@ -4682,7 +4730,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dn_optimum",
@@ -4722,7 +4770,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dn_region",
@@ -4765,7 +4813,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "overlap_region",
@@ -4807,7 +4855,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "orbit_bound",
@@ -4852,7 +4900,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "sharp",
@@ -4899,7 +4947,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "bias_example",
@@ -4942,7 +4990,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "iteration",
@@ -4984,7 +5032,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "condensed_row",
@@ -5031,7 +5079,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dot_sum",
@@ -5073,7 +5121,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "captured",
@@ -5117,7 +5165,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "sweep_energy",
@@ -5162,7 +5210,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "sequential",
@@ -5210,7 +5258,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "diff",
@@ -5256,7 +5304,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "relative",
@@ -5300,7 +5348,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "rate_range",
@@ -5342,7 +5390,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "optimum",
@@ -5381,7 +5429,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "robin_iff",
@@ -5423,7 +5471,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "reachable",
@@ -5463,7 +5511,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "accounting",
@@ -5513,7 +5561,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "passes",
@@ -5561,7 +5609,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "energy_split",
@@ -5612,7 +5660,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "inner_row",
@@ -5657,7 +5705,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "invariant",
@@ -5700,7 +5748,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "extremizer",
@@ -5745,7 +5793,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "guarded_run",
@@ -5783,7 +5831,7 @@
       "formula": null,
       "source_code": "def dot (ids : List I) (u v : I → R) : R :=\n  match ids with\n  | [] => 0\n  | i::tail => u i * v i + dot tail u v",
       "axioms": [],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dot",
@@ -5834,7 +5882,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "F",
@@ -5887,7 +5935,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "biased",
@@ -5932,7 +5980,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "z",
@@ -5973,7 +6021,7 @@
       "formula": null,
       "source_code": "def copies (t : R) : Nat → R\n  | 0 => 0\n  | n+1 => copies t n + t",
       "axioms": [],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "copies",
@@ -6020,7 +6068,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "relaxation_iff",
@@ -6066,7 +6114,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "overlap_exact",
@@ -6105,7 +6153,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "overlap_decay",
@@ -6152,7 +6200,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "affine_exact",
@@ -6196,7 +6244,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "aitken_eq_iqn",
@@ -6239,7 +6287,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "wellposed",
@@ -6282,7 +6330,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "fixed_iff",
@@ -6325,7 +6373,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "fallback",
@@ -6370,7 +6418,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "safe",
@@ -6419,7 +6467,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "correction",
@@ -6445,6 +6493,46 @@
       ]
     },
     {
+      "id": "DDM.Refresh.gram_certified",
+      "module": "Refresh",
+      "line": 152,
+      "kind": "theorem",
+      "title": "Gram 分解给出线性近似证书",
+      "generated": false,
+      "status": "kernel_checked",
+      "lean_file": "DDM/Refresh.lean",
+      "lean_declaration": "DDM.Refresh.gram_certified",
+      "statement": "∀ {J : Type u_1} [inst : Fintype J] {N D P : Matrix J J ℝ} {β : ℝ} [inst_1 : DecidableEq J] {K : Type u_2}\n  [inst_2 : Fintype K],\n  N.PosDef →\n    ∀ (G : Matrix K (J ⊕ J) ℝ),\n      Matrix.fromBlocks N (P - D) (P - D).conjTranspose (β ^ 2 • N) = G.conjTranspose * G →\n        DDM.Refresh.Certified N D P β",
+      "assumptions": "N 正定，M 是由 N、P−D 和 β²N 组成的对称分块矩阵，具有给定的精确 Gram 分解。",
+      "formula": "M = GᵀG  ⇒  M ⪰ 0  ⇒  线性误差界",
+      "source_code": "theorem gram_certified {K : Type*} [Fintype K] (hn : N.PosDef)\n    (G : Matrix K (J ⊕ J) ℝ)\n    (fact : fromBlocks N (P-D) (P-D)ᴴ (β^2 • N) = Gᴴ * G) :\n    Certified N D P β := by\n  apply block_certified hn\n  rw [fact]\n  exact posSemidef_conjTranspose_mul_self G",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
+      "verification_log": "Verification/build.txt",
+      "replay": "Verification/replay.txt",
+      "title_en": "gram_certified",
+      "related_sources": [
+        "ingrad",
+        "no",
+        "deep"
+      ],
+      "source_status": "background_only",
+      "crosswalk": null,
+      "source_theorem_number": null,
+      "year": null,
+      "proof_summary": "Gram 矩阵必半正定，再由分块证书得到离线条件。",
+      "summary_scope": "declaration",
+      "upstream": [
+        "DDM.Refresh.Certified",
+        "DDM.Refresh.block_certified"
+      ],
+      "downstream": []
+    },
+    {
       "id": "DDM.Coupling.dn_form",
       "module": "Coupling",
       "line": 14,
@@ -6463,7 +6551,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dn_form",
@@ -6507,7 +6595,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "learned",
@@ -6554,7 +6642,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "stopped",
@@ -6598,7 +6686,7 @@
       "formula": null,
       "source_code": "def run (D N f ω x : R) : Nat → R\n  | 0 => x\n  | n+1 => step D N f ω (run D N f ω x n) 0",
       "axioms": [],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "run",
@@ -6647,7 +6735,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "force_mix",
@@ -6691,7 +6779,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "hybrid_error",
@@ -6739,7 +6827,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "anchored",
@@ -6783,7 +6871,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "overlap_worst",
@@ -6834,7 +6922,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "modal_iff",
@@ -6881,7 +6969,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "parallel_bound",
@@ -6928,7 +7016,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "contract",
@@ -6974,7 +7062,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dropEnergy",
@@ -7020,7 +7108,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "reference_bound",
@@ -7065,7 +7153,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "rescaling",
@@ -7112,7 +7200,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "two_terms",
@@ -7156,7 +7244,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "robin_optimum",
@@ -7197,7 +7285,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "balance_iff",
@@ -7242,7 +7330,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "certificate",
@@ -7284,7 +7372,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "additive_contract",
@@ -7332,7 +7420,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "proposal_eq",
@@ -7382,7 +7470,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "advance",
@@ -7433,7 +7521,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "shadow",
@@ -7478,7 +7566,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "harmonic_value",
@@ -7523,7 +7611,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "recovered_reaction",
@@ -7571,7 +7659,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "condensation",
@@ -7616,7 +7704,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "amplitude",
@@ -7658,7 +7746,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "local_limit",
@@ -7698,7 +7786,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "sharp",
@@ -7737,7 +7825,7 @@
       "formula": null,
       "source_code": "def norm2 (ids : List I) (u : I → R) := dot ids u u",
       "axioms": [],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "norm2",
@@ -7789,7 +7877,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "backup",
@@ -7833,7 +7921,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "proposal",
@@ -7873,7 +7961,7 @@
       "formula": null,
       "source_code": "def Arch (R : Type) [Field R] [LT R] : Prop :=\n  ∀ d B : R, 0 < d → ∃ n : Nat, B < copies d n",
       "axioms": [],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Arch",
@@ -7915,7 +8003,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "bias_survives",
@@ -7956,7 +8044,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "physical_fixed",
@@ -8000,7 +8088,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "safe_accepts",
@@ -8044,7 +8132,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dn_worst",
@@ -8094,7 +8182,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "formula",
@@ -8142,7 +8230,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "exact_error",
@@ -8190,7 +8278,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dn_limit",
@@ -8237,7 +8325,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "symmetric_threshold",
@@ -8277,7 +8365,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "admissible",
@@ -8320,7 +8408,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "parallel_limit",
@@ -8367,7 +8455,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "geometric",
@@ -8411,7 +8499,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "compare",
@@ -8456,7 +8544,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "matched_step",
@@ -8499,7 +8587,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dominates",
@@ -8548,7 +8636,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "exact",
@@ -8590,7 +8678,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "additive_converge",
@@ -8632,7 +8720,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "minimum",
@@ -8675,7 +8763,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "positive",
@@ -8719,7 +8807,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "unique_minimum",
@@ -8762,7 +8850,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "anchored",
@@ -8798,7 +8886,7 @@
       "formula": null,
       "source_code": "def Strong (ids : List I) (F : (I → R) → I → R) (α : R) :=\n  ∀ x z, α*norm2 ids (diff x z) ≤ dot ids (diff x z) (diff (F x) (F z))",
       "axioms": [],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "Strong",
@@ -8838,7 +8926,7 @@
       "formula": null,
       "source_code": "def merit (ids : List I) (F : (I → R) → I → R) (x : I → R) := norm2 ids (F x)",
       "axioms": [],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "merit",
@@ -8884,7 +8972,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "young",
@@ -8926,7 +9014,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "root",
@@ -8968,7 +9056,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "decay_limit",
@@ -9021,7 +9109,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "loop",
@@ -9068,7 +9156,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "adverse_step",
@@ -9121,7 +9209,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "fixed",
@@ -9164,7 +9252,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "slope",
@@ -9207,7 +9295,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "geometric",
@@ -9253,7 +9341,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "one_step",
@@ -9300,7 +9388,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "strict_decay",
@@ -9346,7 +9434,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "dn_limit_jac",
@@ -9392,7 +9480,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "converge",
@@ -9436,7 +9524,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "split_drop",
@@ -9483,7 +9571,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "energy_step",
@@ -9530,7 +9618,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "run",
@@ -9575,7 +9663,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "transition",
@@ -9635,7 +9723,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "schur_fixed",
@@ -9683,7 +9771,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "coercive",
@@ -9730,7 +9818,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "backup_ratio",
@@ -9777,7 +9865,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "residual_bound",
@@ -9819,7 +9907,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "convergence_iff",
@@ -9874,7 +9962,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "no_local_contraction",
@@ -9914,7 +10002,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "sweep_converge",
@@ -9957,7 +10045,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "drop_nonneg",
@@ -10000,7 +10088,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "accepted_step",
@@ -10048,7 +10136,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "rejected_fixed_point",
@@ -10100,7 +10188,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "true_bound",
@@ -10145,7 +10233,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "obstruction",
@@ -10194,7 +10282,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "one_projection",
@@ -10239,7 +10327,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "converge",
@@ -10288,7 +10376,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "accept",
@@ -10328,7 +10416,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "guarded_error",
@@ -10373,7 +10461,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "sequential_bound",
@@ -10419,7 +10507,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "closed_loop",
@@ -10469,7 +10557,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "cached_limit",
@@ -10523,7 +10611,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "certified",
@@ -10575,7 +10663,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "sequential_limit",
@@ -10622,7 +10710,7 @@
         "Quot.sound",
         "propext"
       ],
-      "commit": "ac05d85e0a74aec3b650a6a5ecbfc0e555a9c6b5",
+      "commit": "52168d0279a60c7a770e63b9d3dad9c5f4523058",
       "verification_log": "Verification/build.txt",
       "replay": "Verification/replay.txt",
       "title_en": "assembled_limit",
