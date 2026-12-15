@@ -1,0 +1,5908 @@
+{
+  "provider": "Crossref REST /works/{doi}",
+  "coverage": "metadata only",
+  "seeds": [
+    "10.1137/1034116",
+    "10.1137/0723075",
+    "10.1090/s0894-0347-02-00398-3",
+    "10.1002/nme.1620320604",
+    "10.1137/s0036142903425409",
+    "10.1016/j.cma.2026.119365",
+    "10.1007/s00466-008-0255-5",
+    "10.1016/j.compstruc.2009.12.006",
+    "10.1016/j.cma.2019.112810",
+    "10.1137/070710469",
+    "10.1007/b137868",
+    "10.1137/s1064827502412887",
+    "10.1137/090750354"
+  ],
+  "entries": [
+    {
+      "doi": "10.1002/(sici)1097-0207(19990620)45:5<569::aid-nme595>3.0.co;2-a",
+      "title": "Energy-conserving and decaying Algorithms in non-linear structural dynamics",
+      "venue": "International Journal for Numerical Methods in Engineering",
+      "authors": [
+        "D. Kuhl",
+        "M. A. Crisfield"
+      ],
+      "year": 1999,
+      "pages": "569-599",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1002/1099-1506(200010/12)7:7/8<687::aid-nla219>3.0.co;2-s",
+      "title": "A scalable dual-primal domain decomposition method",
+      "venue": "Numerical Linear Algebra with Applications",
+      "authors": [
+        "Charbel Farhat",
+        "Michael Lesoinne",
+        "Kendall Pierson"
+      ],
+      "year": 2000,
+      "pages": "687-714",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1002/9780470050118.ecse159",
+      "title": "Finite Element Method",
+      "venue": "Wiley Encyclopedia of Computer Science and Engineering",
+      "authors": [
+        "Klaus‐Jürgen Bathe"
+      ],
+      "year": 2008,
+      "pages": "1-12",
+      "kind": "other"
+    },
+    {
+      "doi": "10.1002/cnm.1640090307",
+      "title": "Balancing domain decomposition",
+      "venue": "Communications in Numerical Methods in Engineering",
+      "authors": [
+        "Jan Mandel"
+      ],
+      "year": 1993,
+      "pages": "233-241",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1002/fld.1093",
+      "title": "On the geometric conservation law in transient flow calculations on deforming domains",
+      "venue": "International Journal for Numerical Methods in Fluids",
+      "authors": [
+        "Ch. Förster",
+        "W. A. Wall",
+        "E. Ramm"
+      ],
+      "year": 2006,
+      "pages": "1369-1379",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1002/fld.1430",
+      "title": "Modelling of fluid–structure interactions with the space–time finite elements: Solution techniques",
+      "venue": "International Journal for Numerical Methods in Fluids",
+      "authors": [
+        "Tayfun E. Tezduyar",
+        "Sunil Sathe"
+      ],
+      "year": 2007,
+      "pages": "855-900",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1002/fld.1443",
+      "title": "Modelling of fluid–structure interactions with the space–time finite elements: Arterial fluid mechanics",
+      "venue": "International Journal for Numerical Methods in Fluids",
+      "authors": [
+        "Tayfun E. Tezduyar",
+        "Sunil Sathe",
+        "Timothy Cragin",
+        "Bryan Nanna",
+        "Brian S. Conklin",
+        "Jason Pausewang",
+        "Matthew Schwaab"
+      ],
+      "year": 2007,
+      "pages": "901-922",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1002/fld.1474",
+      "title": "A framework for stabilized partitioned analysis of thin membrane–wind interaction",
+      "venue": "International Journal for Numerical Methods in Fluids",
+      "authors": [
+        "Roland Wüchner",
+        "Alexander Kupzok",
+        "Kai‐Uwe Bletzinger"
+      ],
+      "year": 2007,
+      "pages": "945-963",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1002/fld.1923",
+      "title": "Stabilized finite element formulation for incompressible flow on distorted meshes",
+      "venue": "International Journal for Numerical Methods in Fluids",
+      "authors": [
+        "Ch. Förster",
+        "W. A. Wall",
+        "E. Ramm"
+      ],
+      "year": 2008,
+      "pages": "1103-1126",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1002/fld.850",
+      "title": "An interface Newton–Krylov solver for fluid–structure interaction",
+      "venue": "International Journal for Numerical Methods in Fluids",
+      "authors": [
+        "C. Michler",
+        "E. H. van Brummelen",
+        "R. de Borst"
+      ],
+      "year": 2004,
+      "pages": "1189-1195",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1002/nme.1620010306",
+      "title": "A version of the Aitken accelerator for computer iteration",
+      "venue": "International Journal for Numerical Methods in Engineering",
+      "authors": [
+        "Bruce M. Irons",
+        "Robert C. Tuck"
+      ],
+      "year": 1969,
+      "pages": "275-277",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1002/nme.1620240912",
+      "title": "A new finite element concurrent computer program architecture",
+      "venue": "International Journal for Numerical Methods in Engineering",
+      "authors": [
+        "Charbel Farhat",
+        "Edward Wilson"
+      ],
+      "year": 1987,
+      "pages": "1771-1792",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1002/nme.1620320604",
+      "title": "A method of finite element tearing and interconnecting and its parallel solution algorithm",
+      "venue": "International Journal for Numerical Methods in Engineering",
+      "authors": [
+        "Charbel Farhat",
+        "Francois‐Xavier Roux"
+      ],
+      "year": 1991,
+      "pages": "1205-1227",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1002/nme.1998",
+      "title": "On some fluid–structure iterative algorithms using pressure segregation methods. Application to aeroelasticity",
+      "venue": "International Journal for Numerical Methods in Engineering",
+      "authors": [
+        "Santiago Badia",
+        "Ramon Codina"
+      ],
+      "year": 2007,
+      "pages": "46-71",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1002/nme.2579",
+      "title": "Gmsh: A 3‐D finite element mesh generator with built‐in pre‐ and post‐processing facilities",
+      "venue": "International Journal for Numerical Methods in Engineering",
+      "authors": [
+        "Christophe Geuzaine",
+        "Jean‐François Remacle"
+      ],
+      "year": 2009,
+      "pages": "1309-1331",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1002/nme.70039",
+      "title": "A Fundamentally New Coupled Approach to Contact Mechanics via the Dirichlet‐Neumann Schwarz Alternating Method",
+      "venue": "International Journal for Numerical Methods in Engineering",
+      "authors": [
+        "Alejandro Mota",
+        "Daria Koliesnikova",
+        "Irina Tezaur",
+        "Jonathan Hoy"
+      ],
+      "year": 2025,
+      "pages": "",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1002/nme.76",
+      "title": "FETI‐DP: a dual–primal unified FETI method—part I: A faster alternative to the two‐level FETI method",
+      "venue": "International Journal for Numerical Methods in Engineering",
+      "authors": [
+        "Charbel Farhat",
+        "Michel Lesoinne",
+        "Patrick LeTallec",
+        "Kendall Pierson",
+        "Daniel Rixen"
+      ],
+      "year": 2001,
+      "pages": "1523-1544",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1002/nme.959",
+      "title": "Finite element developments for general fluid flows with structural interactions",
+      "venue": "International Journal for Numerical Methods in Engineering",
+      "authors": [
+        "Klaus‐Jürgen Bathe",
+        "Hou Zhang"
+      ],
+      "year": 2004,
+      "pages": "213-232",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1002/nme.967",
+      "title": "Shell structures—a sensitive interrelation between physics and numerics",
+      "venue": "International Journal for Numerical Methods in Engineering",
+      "authors": [
+        "E. Ramm",
+        "W. A. Wall"
+      ],
+      "year": 2004,
+      "pages": "381-427",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1006/jcph.1994.1034",
+      "title": "Simulating Free Surface Flows with SPH",
+      "venue": "Journal of Computational Physics",
+      "authors": [
+        "J.J. Monaghan"
+      ],
+      "year": 1994,
+      "pages": "399-406",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/3-540-34596-5_1",
+      "title": "Implicit Coupling of Partitioned Fluid-Structure Interaction Solvers using Reduced-Order Models",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "Jan Vierendeels"
+      ],
+      "year": null,
+      "pages": "1-18",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-1-4612-4288-8",
+      "title": "Iterative Solution of Large Sparse Systems of Equations",
+      "venue": "Applied Mathematical Sciences",
+      "authors": [
+        "Wolfgang Hackbusch"
+      ],
+      "year": 1994,
+      "pages": "",
+      "kind": "book"
+    },
+    {
+      "doi": "10.1007/978-1-4757-5592-3",
+      "title": "Introduction to Numerical Analysis",
+      "venue": "",
+      "authors": [
+        "J. Stoer",
+        "R. Bulirsch"
+      ],
+      "year": 1980,
+      "pages": "",
+      "kind": "book"
+    },
+    {
+      "doi": "10.1007/978-3-642-50665-9",
+      "title": "Gesammelte Mathematische Abhandlungen",
+      "venue": "",
+      "authors": [
+        "H. A. Schwarz"
+      ],
+      "year": 1890,
+      "pages": "",
+      "kind": "book"
+    },
+    {
+      "doi": "10.1007/978-3-662-02427-0",
+      "title": "Multi-Grid Methods and Applications",
+      "venue": "Springer Series in Computational Mathematics",
+      "authors": [
+        "Wolfgang Hackbusch"
+      ],
+      "year": 1985,
+      "pages": "",
+      "kind": "book"
+    },
+    {
+      "doi": "10.1007/b137868",
+      "title": "Domain Decomposition Methods — Algorithms and Theory",
+      "venue": "Springer Series in Computational Mathematics",
+      "authors": [
+        "Andrea Toselli",
+        "Olof B. Widlund"
+      ],
+      "year": 2005,
+      "pages": "",
+      "kind": "book"
+    },
+    {
+      "doi": "10.1007/b98874",
+      "title": "Numerical Optimization",
+      "venue": "Springer Series in Operations Research and Financial Engineering",
+      "authors": [],
+      "year": 1999,
+      "pages": "",
+      "kind": "book"
+    },
+    {
+      "doi": "10.1007/bf01385617",
+      "title": "Two preconditioners based on the multi-level splitting of finite element spaces",
+      "venue": "Numerische Mathematik",
+      "authors": [
+        "Harry Yserentant"
+      ],
+      "year": 1990,
+      "pages": "163-184",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/bf01385707",
+      "title": "On additive Schwarz preconditioners for sparse grid discretizations",
+      "venue": "Numerische Mathematik",
+      "authors": [
+        "M. Griebel",
+        "P. Oswald"
+      ],
+      "year": 1993,
+      "pages": "449-463",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/bf01388699",
+      "title": "A basic norm equivalence for the theory of multilevel methods",
+      "venue": "Numerische Mathematik",
+      "authors": [
+        "Folkmar Bornemann",
+        "Harry Yserentant"
+      ],
+      "year": 1993,
+      "pages": "455-476",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/bf01389538",
+      "title": "On the multi-level splitting of finite element spaces",
+      "venue": "Numerische Mathematik",
+      "authors": [
+        "Harry Yserentant"
+      ],
+      "year": 1986,
+      "pages": "379-412",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/bf01396415",
+      "title": "Mixed finite elements in ?3",
+      "venue": "Numerische Mathematik",
+      "authors": [
+        "J. C. Nedelec"
+      ],
+      "year": 1980,
+      "pages": "315-341",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/bf01399311",
+      "title": "A capacitance matrix method for Dirichlet problem on polygon region",
+      "venue": "Numerische Mathematik",
+      "authors": [
+        "M. Dryja"
+      ],
+      "year": 1982,
+      "pages": "51-64",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/bf01409783",
+      "title": "Algebraic multilevel preconditioning methods. I",
+      "venue": "Numerische Mathematik",
+      "authors": [
+        "O. Axclsson",
+        "P. S. Vassilevski"
+      ],
+      "year": 1989,
+      "pages": "157-177",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/bf01410102",
+      "title": "A finite element ? Capacitance method for elliptic problems on regions partitioned into subregions",
+      "venue": "Numerische Mathematik",
+      "authors": [
+        "M. Dryja"
+      ],
+      "year": 1984,
+      "pages": "153-168",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/bf01462238",
+      "title": "The hierarchical basis multigrid method",
+      "venue": "Numerische Mathematik",
+      "authors": [
+        "Randolph E. Bank",
+        "Todd F. Dupont",
+        "Harry Yserentant"
+      ],
+      "year": 1988,
+      "pages": "427-458",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/bf02162087",
+      "title": "A second order finite difference analog of the first biharmonic boundary value problem",
+      "venue": "Numerische Mathematik",
+      "authors": [
+        "J. H. Bramble"
+      ],
+      "year": 1966,
+      "pages": "236-249",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/bf02242278",
+      "title": "A Quasi-Newton method with modification of one column per iteration",
+      "venue": "Computing",
+      "authors": [
+        "J. M. Martínez"
+      ],
+      "year": 1984,
+      "pages": "353-362",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/bf02551235",
+      "title": "Error bounds for the method of alternating projections",
+      "venue": "Mathematics of Control, Signals, and Systems",
+      "authors": [
+        "Selahattin Kayalar",
+        "Howard L. Weinert"
+      ],
+      "year": 1988,
+      "pages": "43-59",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/s002110050115",
+      "title": "On the abstract theory of additive and multiplicative Schwarz algorithms",
+      "venue": "Numerische Mathematik",
+      "authors": [
+        "M. Griebel",
+        "P. Oswald"
+      ],
+      "year": 1995,
+      "pages": "163-180",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/s00466-006-0066-5",
+      "title": "A Solution for the Incompressibility Dilemma in Partitioned Fluid–Structure Interaction with Pure Dirichlet Fluid Domains",
+      "venue": "Computational Mechanics",
+      "authors": [
+        "Ulrich Küttler",
+        "Christiane Förster",
+        "Wolfgang A. Wall"
+      ],
+      "year": 2006,
+      "pages": "417-429",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/s00466-006-0084-3",
+      "title": "Isogeometric Fluid–structure Interaction Analysis with Applications to Arterial Blood Flow",
+      "venue": "Computational Mechanics",
+      "authors": [
+        "Y. Bazilevs",
+        "V. M. Calo",
+        "Y. Zhang",
+        "T. J. R. Hughes"
+      ],
+      "year": 2006,
+      "pages": "310-322",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/s00466-008-0255-5",
+      "title": "Fixed-point fluid–structure interaction solvers with dynamic relaxation",
+      "venue": "Computational Mechanics",
+      "authors": [
+        "Ulrich Küttler",
+        "Wolfgang A. Wall"
+      ],
+      "year": 2008,
+      "pages": "61-72",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/s11831-015-9143-2",
+      "title": "Deforming Fluid Domains Within the Finite Element Method: Five Mesh-Based Tracking Methods in Comparison",
+      "venue": "Archives of Computational Methods in Engineering",
+      "authors": [
+        "S. Elgeti",
+        "H. Sauerland"
+      ],
+      "year": 2015,
+      "pages": "323-361",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/s44379-026-00058-y",
+      "title": "Causality-respecting adaptive refinement for PINNs: enabling precise interface evolution in phase field modeling",
+      "venue": "Machine Learning for Computational Science and Engineering",
+      "authors": [
+        "Wei Wang",
+        "Tang Paai Wong",
+        "Haihui Ruan",
+        "Somdatta Goswami"
+      ],
+      "year": 2026,
+      "pages": "",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0021-9991(89)90213-1",
+      "title": "A three-dimensional computational method for blood flow in the heart I. Immersed elastic fibers in a viscous incompressible fluid",
+      "venue": "Journal of Computational Physics",
+      "authors": [
+        "Charles S Peskin",
+        "David M McQueen"
+      ],
+      "year": 1989,
+      "pages": "372-405",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0024-3795(74)90066-4",
+      "title": "Manifestations of the Schur complement",
+      "venue": "Linear Algebra and its Applications",
+      "authors": [
+        "Richard W. Cottle"
+      ],
+      "year": 1974,
+      "pages": "189-211",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0024-3795(89)90719-2",
+      "title": "Accelerating with rank-one updates",
+      "venue": "Linear Algebra and its Applications",
+      "authors": [
+        "Timo Eirola",
+        "Olavi Nevanlinna"
+      ],
+      "year": 1989,
+      "pages": "511-520",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0024-3795(92)90444-f",
+      "title": "A comparison of some GMRES-like methods",
+      "venue": "Linear Algebra and its Applications",
+      "authors": [
+        "C. Vuik",
+        "H.A. van der Vorst"
+      ],
+      "year": 1992,
+      "pages": "131-162",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0041-5553(62)90031-9",
+      "title": "A relaxation method for solving elliptic difference equations",
+      "venue": "USSR Computational Mathematics and Mathematical Physics",
+      "authors": [
+        "R.P. Fedorenko"
+      ],
+      "year": 1962,
+      "pages": "1092-1096",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0045-7825(86)90094-0",
+      "title": "Unconditionally stable concurrent procedures for transient finite element analysis",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "Michael Ortiz",
+        "Bahram Nour-Omid"
+      ],
+      "year": 1986,
+      "pages": "151-174",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0045-7825(92)90060-w",
+      "title": "A new strategy for finite element computations involving moving boundaries and interfaces—The deforming-spatial-domain/space-time procedure: II. Computation of free-surface flows, two-liquid flows, and flows with drifting cylinders",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "T.E. Tezduyar",
+        "M. Behr",
+        "S. Mittal",
+        "J. Liou"
+      ],
+      "year": 1992,
+      "pages": "353-371",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0045-7825(95)92707-9",
+      "title": "Partitioned procedures for the transient solution of coupled aroelastic problems Part I: Model problem, theory and two-dimensional application",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "Serge Piperno",
+        "Charbel Farhat",
+        "Bernard Larrouturou"
+      ],
+      "year": 1995,
+      "pages": "79-112",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0045-7949(80)90136-4",
+      "title": "A structural database for offshore platforms",
+      "venue": "Computers & Structures",
+      "authors": [
+        "Brigt Hatlestad",
+        "Kjell Mellingen"
+      ],
+      "year": 1980,
+      "pages": "625-632",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0045-7949(88)90004-1",
+      "title": "A simple and efficient automatic fem domain decomposer",
+      "venue": "Computers & Structures",
+      "authors": [
+        "Charbel Farhat"
+      ],
+      "year": 1988,
+      "pages": "579-602",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0045-7949(89)90046-1",
+      "title": "On the mapping of massively parallel processors onto finite element graphs",
+      "venue": "Computers & Structures",
+      "authors": [
+        "Charbel Farhat"
+      ],
+      "year": 1989,
+      "pages": "347-353",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0893-9659(88)90097-3",
+      "title": "Numerical experiments on a domain decomposition algorithm for nonlinear elliptic boundary value problems",
+      "venue": "Applied Mathematics Letters",
+      "authors": [
+        "Thomas Hagstrom",
+        "R.P. Tewarson",
+        "Aron Jazcilevich"
+      ],
+      "year": 1988,
+      "pages": "299-302",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0899-8248(90)90014-2",
+      "title": "Fast secant methods for the iterative solution of large nonsymmetric linear systems",
+      "venue": "IMPACT of Computing in Science and Engineering",
+      "authors": [
+        "Peter Deuflhard",
+        "Roland Freund",
+        "Artur Walter"
+      ],
+      "year": 1990,
+      "pages": "244-276",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/b978-0-12-100560-3.50023-8",
+      "title": "SOLVING ELLIPTIC PROBLEMS ON REGIONS PARTITIONED INTO SUBSTRUCTURES",
+      "venue": "Elliptic Problem Solvers",
+      "authors": [
+        "Petter E. Bjørstad",
+        "Olof B. Widlund"
+      ],
+      "year": 1984,
+      "pages": "245-255",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1016/b978-0-12-100560-3.50032-9",
+      "title": "SOLVING ELLIPTIC PROBLEMS BY DOMAIN DECOMPOSITION METHODS WTIH APPLICATIONS",
+      "venue": "Elliptic Problem Solvers",
+      "authors": [
+        "Q.V. Dihn",
+        "R. Glowinski",
+        "J. Périaux"
+      ],
+      "year": 1984,
+      "pages": "395-426",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1016/b978-0-12-141050-6.50009-x",
+      "title": "A Recursive Analysis of Dissection Strategies††This work was supported in part by the Office of Naval Research under contract N00014-75-C-0243.",
+      "venue": "Sparse Matrix Computations",
+      "authors": [
+        "DONALD J. ROSE",
+        "GREGORY F. WHITTEN"
+      ],
+      "year": 1976,
+      "pages": "59-83",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1016/b978-0-12-141050-6.50023-4",
+      "title": "A GENERALIZED CONJUGATE GRADIENT METHOD FOR THE NUMERICAL SOLUTION OF ELLIPTIC PARTIAL DIFFERENTIAL EQUATIONS",
+      "venue": "Sparse Matrix Computations",
+      "authors": [
+        "Paul Concus",
+        "Gene H. Golub",
+        "Dianne P. O'Leary"
+      ],
+      "year": 1976,
+      "pages": "309-332",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1016/b978-0-12-407475-0.50022-x",
+      "title": "Some Domain Decomposition Algorithms for Elliptic Problems",
+      "venue": "Iterative Methods for Large Linear Systems",
+      "authors": [
+        "MAKSYMILIAN DRYJA",
+        "OLOF B. WIDLUND"
+      ],
+      "year": 1990,
+      "pages": "273-291",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1016/j.cma.2003.09.006",
+      "title": "An efficient solver for the fully coupled solution of large-displacement fluid–structure interaction problems",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "Matthias Heil"
+      ],
+      "year": 2004,
+      "pages": "1-23",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2003.09.027",
+      "title": "Design and analysis of robust ALE time-integrators for the solution of unsteady flow problems on moving grids",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "Charbel Farhat",
+        "Philippe Geuzaine"
+      ],
+      "year": 2004,
+      "pages": "4073-4095",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2004.01.024",
+      "title": "A monolithic approach to fluid–structure interaction using space–time finite elements",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "Björn Hübner",
+        "Elmar Walhorn",
+        "Dieter Dinkler"
+      ],
+      "year": 2004,
+      "pages": "2087-2104",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2004.09.014",
+      "title": "Space–time finite element techniques for computation of fluid–structure interactions",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "Tayfun E. Tezduyar",
+        "Sunil Sathe",
+        "Ryan Keedy",
+        "Keith Stein"
+      ],
+      "year": 2006,
+      "pages": "2002-2027",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2004.10.008",
+      "title": "Isogeometric analysis: CAD, finite elements, NURBS, exact geometry and mesh refinement",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "T.J.R. Hughes",
+        "J.A. Cottrell",
+        "Y. Bazilevs"
+      ],
+      "year": 2005,
+      "pages": "4135-4195",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2004.11.031",
+      "title": "Provably second-order time-accurate loosely-coupled solution algorithms for transient nonlinear computational aeroelasticity",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "Charbel Farhat",
+        "Kristoffer G. van der Zee",
+        "Philippe Geuzaine"
+      ],
+      "year": 2006,
+      "pages": "1973-2001",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2004.11.032",
+      "title": "Algorithms for strong coupling procedures",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "Hermann G. Matthies",
+        "Rainer Niekamp",
+        "Jan Steindorf"
+      ],
+      "year": 2006,
+      "pages": "2028-2049",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2004.12.005",
+      "title": "Added-mass effect in the design of partitioned algorithms for fluid–structure problems",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "P. Causin",
+        "J.F. Gerbeau",
+        "F. Nobile"
+      ],
+      "year": 2005,
+      "pages": "4506-4527",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2005.01.018",
+      "title": "Error-amplification analysis of subiteration-preconditioned GMRES for fluid–structure interaction",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "C. Michler",
+        "E.H. van Brummelen",
+        "R. de Borst"
+      ],
+      "year": 2006,
+      "pages": "2124-2148",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2005.08.023",
+      "title": "Solution techniques for the fully discretized equations in computation of fluid–structure interactions with the space–time formulations",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "Tayfun E. Tezduyar",
+        "Sunil Sathe",
+        "Keith Stein"
+      ],
+      "year": 2006,
+      "pages": "5743-5753",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2005.09.029",
+      "title": "Fluid–structure algorithms based on Steklov–Poincaré operators",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "Simone Deparis",
+        "Marco Discacciati",
+        "Gilles Fourestey",
+        "Alfio Quarteroni"
+      ],
+      "year": 2006,
+      "pages": "5797-5812",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2005.10.019",
+      "title": "A computational framework for fluid–structure interaction: Finite element formulation and applications",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "W. Dettmer",
+        "D. Perić"
+      ],
+      "year": 2006,
+      "pages": "5754-5779",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2006.03.014",
+      "title": "Two level algorithms for partitioned fluid–structure interaction computations",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "A.H. van Zuijlen",
+        "S. Bosscher",
+        "H. Bijl"
+      ],
+      "year": 2007,
+      "pages": "1458-1470",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2006.03.017",
+      "title": "Review of coupling methods for non-matching meshes",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "A. de Boer",
+        "A.H. van Zuijlen",
+        "H. Bijl"
+      ],
+      "year": 2007,
+      "pages": "1515-1525",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2006.09.002",
+      "title": "Artificial added mass instabilities in sequential staggered coupling of nonlinear structures and incompressible viscous flows",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "Christiane Förster",
+        "Wolfgang A. Wall",
+        "Ekkehard Ramm"
+      ],
+      "year": 2007,
+      "pages": "1278-1293",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2010.02.019",
+      "title": "Partitioned simulation of the interaction between an elastic structure and free surface flow",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "Joris Degroote",
+        "Antonio Souto-Iglesias",
+        "Wim Van Paepegem",
+        "Sebastiaan Annerel",
+        "Peter Bruggeman",
+        "Jan Vierendeels"
+      ],
+      "year": 2010,
+      "pages": "2085-2098",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2011.03.015",
+      "title": "Multi-solver algorithms for the partitioned simulation of fluid–structure interaction",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "Joris Degroote",
+        "Jan Vierendeels"
+      ],
+      "year": 2011,
+      "pages": "2195-2210",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2012.09.010",
+      "title": "Isogeometric Reissner–Mindlin shell analysis with exactly calculated director vectors",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "W. Dornisch",
+        "S. Klinkel",
+        "B. Simeon"
+      ],
+      "year": 2013,
+      "pages": "491-504",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2014.03.017",
+      "title": "Treatment of Reissner–Mindlin shells with kinks without the need for drilling rotation stabilization in an isogeometric framework",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "W. Dornisch",
+        "S. Klinkel"
+      ],
+      "year": 2014,
+      "pages": "35-66",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2014.06.033",
+      "title": "Quasi-Newton methods for implicit black-box FSI coupling",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "A.E.J. Bogaers",
+        "S. Kok",
+        "B.D. Reddy",
+        "T. Franz"
+      ],
+      "year": 2014,
+      "pages": "113-132",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2017.02.006",
+      "title": "The Schwarz alternating method in solid mechanics",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "Alejandro Mota",
+        "Irina Tezaur",
+        "Coleman Alleman"
+      ],
+      "year": 2017,
+      "pages": "19-51",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2018.01.003",
+      "title": "Fluid–structure interaction with NURBS-based coupling",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "Norbert Hosters",
+        "Jan Helmig",
+        "Atanas Stavrev",
+        "Marek Behr",
+        "Stefanie Elgeti"
+      ],
+      "year": 2018,
+      "pages": "520-539",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2019.112810",
+      "title": "A multi-vector interface quasi-Newton method with linear complexity for partitioned fluid–structure interaction",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "Thomas Spenke",
+        "Norbert Hosters",
+        "Marek Behr"
+      ],
+      "year": 2020,
+      "pages": "112810",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2022.115783",
+      "title": "Wavelet Neural Operator for solving parametric partial differential equations in computational mechanics problems",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "Tapas Tripura",
+        "Souvik Chakraborty"
+      ],
+      "year": 2023,
+      "pages": "115783",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2024.117586",
+      "title": "Separable physics-informed DeepONet: Breaking the curse of dimensionality in physics-informed machine learning",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "Luis Mandl",
+        "Somdatta Goswami",
+        "Lena Lambers",
+        "Tim Ricken"
+      ],
+      "year": 2025,
+      "pages": "117586",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2025.118319",
+      "title": "Time-marching neural operator–FE coupling: AI-accelerated physics modeling",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "Wei Wang",
+        "Maryam Hakimzadeh",
+        "Haihui Ruan",
+        "Somdatta Goswami"
+      ],
+      "year": 2025,
+      "pages": "118319",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2025.118645",
+      "title": "I-FENN with DeepONets: Accelerating simulations in coupled multiphysics problems",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "Fouad M. Amin",
+        "Diab W. Abueidda",
+        "Panos Pantidis",
+        "Mostafa E. Mobasher"
+      ],
+      "year": 2026,
+      "pages": "118645",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2026.118917",
+      "title": "Physics-informed time-integrated DeepONet: Temporal tangent space operator learning for high-accuracy inference",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "Luis Mandl",
+        "Dibyajyoti Nayak",
+        "Tim Ricken",
+        "Somdatta Goswami"
+      ],
+      "year": 2026,
+      "pages": "118917",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2026.119365",
+      "title": "A non-overlapping Schwarz hybrid finite element–neural operator framework for solid mechanics on irregular domains",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "Wei Wang",
+        "Abhinav Gupta",
+        "Haihui Ruan",
+        "Somdatta Goswami"
+      ],
+      "year": 2027,
+      "pages": "119365",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cmpb.2026.109398",
+      "title": "Multimodal neural operators for real-time biomechanical modelling of traumatic brain injury",
+      "venue": "Computer Methods and Programs in Biomedicine",
+      "authors": [
+        "Anusha Agarwal",
+        "Dibakar Roy Sarkar",
+        "Somdatta Goswami"
+      ],
+      "year": 2026,
+      "pages": "109398",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.compfluid.2005.02.010",
+      "title": "Finite elements in fluids: Special methods and enhanced solution techniques",
+      "venue": "Computers & Fluids",
+      "authors": [
+        "Tayfun E. Tezduyar"
+      ],
+      "year": 2007,
+      "pages": "207-223",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.compfluid.2005.02.011",
+      "title": "Finite elements in fluids: Stabilized formulations and moving boundaries and interfaces",
+      "venue": "Computers & Fluids",
+      "authors": [
+        "Tayfun E. Tezduyar"
+      ],
+      "year": 2007,
+      "pages": "191-206",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.compstruc.2004.03.083",
+      "title": "Fluid–structure interaction in blood flows on geometries based on medical imaging",
+      "venue": "Computers & Structures",
+      "authors": [
+        "Jean-Frédéric Gerbeau",
+        "Marina Vidrascu",
+        "Pascal Frey"
+      ],
+      "year": 2005,
+      "pages": "155-165",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.compstruc.2004.04.021",
+      "title": "A Newton method using exact jacobians for solving fluid–structure coupling",
+      "venue": "Computers & Structures",
+      "authors": [
+        "Miguel Ángel Fernández",
+        "Marwan Moubachir"
+      ],
+      "year": 2005,
+      "pages": "127-142",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.compstruc.2006.11.006",
+      "title": "Implicit coupling of partitioned fluid–structure interaction problems with reduced order models",
+      "venue": "Computers & Structures",
+      "authors": [
+        "Jan Vierendeels",
+        "Lieve Lanoye",
+        "Joris Degroote",
+        "Pascal Verdonck"
+      ],
+      "year": 2007,
+      "pages": "970-976",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.compstruc.2007.01.005",
+      "title": "Application of Navier–Stokes simulations for aeroelastic stability assessment in transonic regime",
+      "venue": "Computers & Structures",
+      "authors": [
+        "Luca Cavagna",
+        "Giuseppe Quaranta",
+        "Paolo Mantegazza"
+      ],
+      "year": 2007,
+      "pages": "818-832",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.compstruc.2007.01.010",
+      "title": "Comparison of various fluid–structure interaction methods for deformable bodies",
+      "venue": "Computers & Structures",
+      "authors": [
+        "R. van Loon",
+        "P.D. Anderson",
+        "F.N. van de Vosse",
+        "S.J. Sherwin"
+      ],
+      "year": 2007,
+      "pages": "833-843",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.compstruc.2007.01.013",
+      "title": "Mesh deformation based on radial basis function interpolation",
+      "venue": "Computers & Structures",
+      "authors": [
+        "A. de Boer",
+        "M.S. van der Schoot",
+        "H. Bijl"
+      ],
+      "year": 2007,
+      "pages": "784-795",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.compstruc.2007.01.019",
+      "title": "Fluid–shell structure interaction analysis by coupled particle and finite element method",
+      "venue": "Computers & Structures",
+      "authors": [
+        "Chen Jian Ken Lee",
+        "Hirohisa Noguchi",
+        "Seiichi Koshizuka"
+      ],
+      "year": 2007,
+      "pages": "688-697",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.compstruc.2008.05.005",
+      "title": "Stability of a coupling technique for partitioned solvers in FSI applications",
+      "venue": "Computers & Structures",
+      "authors": [
+        "Joris Degroote",
+        "Peter Bruggeman",
+        "Robby Haelterman",
+        "Jan Vierendeels"
+      ],
+      "year": 2008,
+      "pages": "2224-2234",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.compstruc.2008.09.009",
+      "title": "Modeling accidental-type fluid–structure interaction problems with the SPH method",
+      "venue": "Computers & Structures",
+      "authors": [
+        "S. Potapov",
+        "B. Maurel",
+        "A. Combescure",
+        "J. Fabis"
+      ],
+      "year": 2009,
+      "pages": "721-734",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.compstruc.2008.11.013",
+      "title": "Performance of a new partitioned procedure versus a monolithic procedure in fluid–structure interaction",
+      "venue": "Computers & Structures",
+      "authors": [
+        "Joris Degroote",
+        "Klaus-Jürgen Bathe",
+        "Jan Vierendeels"
+      ],
+      "year": 2009,
+      "pages": "793-801",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.compstruc.2009.09.003",
+      "title": "Stability analysis of Gauss–Seidel iterations in a partitioned simulation of fluid–structure interaction",
+      "venue": "Computers & Structures",
+      "authors": [
+        "Joris Degroote",
+        "Sebastiaan Annerel",
+        "Jan Vierendeels"
+      ],
+      "year": 2010,
+      "pages": "263-271",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.compstruc.2009.12.006",
+      "title": "Performance of partitioned procedures in fluid–structure interaction",
+      "venue": "Computers & Structures",
+      "authors": [
+        "Joris Degroote",
+        "Robby Haelterman",
+        "Sebastiaan Annerel",
+        "Peter Bruggeman",
+        "Jan Vierendeels"
+      ],
+      "year": 2010,
+      "pages": "446-457",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.compstruc.2016.04.001",
+      "title": "Improving the performance of the partitioned QN-ILS procedure for fluid–structure interaction problems: Filtering",
+      "venue": "Computers & Structures",
+      "authors": [
+        "R. Haelterman",
+        "A.E.J. Bogaers",
+        "K. Scheufele",
+        "B. Uekermann",
+        "M. Mehl"
+      ],
+      "year": 2016,
+      "pages": "9-17",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.jcp.2003.08.010",
+      "title": "Jacobian-free Newton–Krylov methods: a survey of approaches and applications",
+      "venue": "Journal of Computational Physics",
+      "authors": [
+        "D.A. Knoll",
+        "D.E. Keyes"
+      ],
+      "year": 2004,
+      "pages": "357-397",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.jcp.2006.01.032",
+      "title": "A fluid–structure interaction method with solid-rigid contact for heart valve dynamics",
+      "venue": "Journal of Computational Physics",
+      "authors": [
+        "R. van Loon",
+        "P.D. Anderson",
+        "F.N. van de Vosse"
+      ],
+      "year": 2006,
+      "pages": "806-823",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.jcp.2007.03.024",
+      "title": "Higher-order time integration through smooth mesh deformation for 3D fluid–structure interaction simulations",
+      "venue": "Journal of Computational Physics",
+      "authors": [
+        "A.H. van Zuijlen",
+        "A. de Boer",
+        "H. Bijl"
+      ],
+      "year": 2007,
+      "pages": "414-430",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.jmaa.2005.05.077",
+      "title": "Convergence of quasi-Newton method with new inexact line search",
+      "venue": "Journal of Mathematical Analysis and Applications",
+      "authors": [
+        "Zhen-Jun Shi"
+      ],
+      "year": 2006,
+      "pages": "120-131",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/s0045-7825(00)00204-8",
+      "title": "A parallel 3D computational method for fluid–structure interactions in parachute systems",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "Vinay Kalro",
+        "Tayfun E. Tezduyar"
+      ],
+      "year": 2000,
+      "pages": "321-332",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/s0045-7825(00)00378-9",
+      "title": "Partitioned formulation of internal fluid–structure interaction problems by localized Lagrange multipliers",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "K.C. Park",
+        "Carlos A. Felippa",
+        "Roger Ohayon"
+      ],
+      "year": 2001,
+      "pages": "2989-3007",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/s0045-7825(00)00381-9",
+      "title": "Fluid structure interaction with large structural displacements",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "P. Le Tallec",
+        "J. Mouro"
+      ],
+      "year": 2001,
+      "pages": "3039-3067",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/s0045-7825(00)00386-8",
+      "title": "Partitioned procedures for the transient solution of coupled aeroelastic problems – Part II: energy transfer analysis and three-dimensional applications",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "Serge Piperno",
+        "Charbel Farhat"
+      ],
+      "year": 2001,
+      "pages": "3147-3170",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/s0045-7825(01)00302-4",
+      "title": "On the coupling of 3D and 1D Navier–Stokes equations for flow problems in compliant vessels",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "L. Formaggia",
+        "J.F. Gerbeau",
+        "F. Nobile",
+        "A. Quarteroni"
+      ],
+      "year": 2001,
+      "pages": "561-582",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/s0045-7825(02)00444-9",
+      "title": "Free-surface flow simulations in the presence of inclined walls",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "Marek Behr",
+        "Feby Abraham"
+      ],
+      "year": 2002,
+      "pages": "5467-5483",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/s0045-7825(03)00312-8",
+      "title": "Interface relaxation algorithms for BEM–BEM coupling and FEM–BEM coupling",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "Wael M. Elleithy",
+        "Masataka Tanaka"
+      ],
+      "year": 2003,
+      "pages": "2977-2992",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/s0045-7825(97)00146-1",
+      "title": "The two-level FETI method for static and dynamic plate problems Part I: An optimal iterative solver for biharmonic systems",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "Charbel Farhat",
+        "Jan Mandel"
+      ],
+      "year": 1998,
+      "pages": "129-151",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/s0045-7825(97)00216-8",
+      "title": "Load and motion transfer algorithms for fluid/structure interaction problems with non-matching discrete interfaces: Momentum and energy conservation, optimal discretization and application to aeroelasticity",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "C. Farhat",
+        "M. Lesoinne",
+        "P. Le Tallec"
+      ],
+      "year": 1998,
+      "pages": "95-114",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/s0045-7949(02)00409-1",
+      "title": "Partitioned strong coupling algorithms for fluid–structure interaction",
+      "venue": "Computers & Structures",
+      "authors": [
+        "Hermann G. Matthies",
+        "Jan Steindorf"
+      ],
+      "year": 2003,
+      "pages": "805-812",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/s0096-3003(97)10157-6",
+      "title": "A new implementation of EN method",
+      "venue": "Applied Mathematics and Computation",
+      "authors": [
+        "Weiguo Gao",
+        "Jungong Xue",
+        "Yanyun Qu"
+      ],
+      "year": 1999,
+      "pages": "199-208",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/s0167-739x(00)00072-8",
+      "title": "The optimized order 2 method",
+      "venue": "Future Generation Computer Systems",
+      "authors": [
+        "C. Japhet",
+        "F. Nataf",
+        "F. Rogier"
+      ],
+      "year": 2001,
+      "pages": "17-30",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/s0168-9274(98)00019-1",
+      "title": "Absorbing boundary conditions for domain decomposition",
+      "venue": "Applied Numerical Mathematics",
+      "authors": [
+        "Bjorn Engquist",
+        "Hong-Kai Zhao"
+      ],
+      "year": 1998,
+      "pages": "341-365",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/s0377-0427(00)00419-2",
+      "title": "ABS algorithms for linear equations and optimization",
+      "venue": "Journal of Computational and Applied Mathematics",
+      "authors": [
+        "Emilio Spedicato",
+        "Zunquan Xia",
+        "Liwei Zhang"
+      ],
+      "year": 2000,
+      "pages": "155-170",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/s0377-0427(00)00434-9",
+      "title": "Practical quasi-Newton methods for solving nonlinear systems",
+      "venue": "Journal of Computational and Applied Mathematics",
+      "authors": [
+        "José Mario Martı́nez"
+      ],
+      "year": 2000,
+      "pages": "97-121",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/s0764-4442(01)02084-5",
+      "title": "Méthodes de décomposition de domaines pour l'équation des ondes en dimension 1",
+      "venue": "Comptes Rendus de l'Académie des Sciences - Series I - Mathematics",
+      "authors": [
+        "Martin J. Gander",
+        "Laurence Halpern"
+      ],
+      "year": 2001,
+      "pages": "589-592",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/s1631-073x(03)00009-8",
+      "title": "Méthodes de relaxation d'ondes (SWR) pour l'équation de la chaleur en dimension 1",
+      "venue": "Comptes Rendus. Mathématique",
+      "authors": [
+        "Martin J. Gander",
+        "Laurence Halpern"
+      ],
+      "year": 2003,
+      "pages": "519-524",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/s1631-073x(03)00151-1",
+      "title": "An exact Block–Newton algorithm for solving fluid–structure interaction problems",
+      "venue": "Comptes Rendus. Mathématique",
+      "authors": [
+        "Miguel Ángel Fernández",
+        "Marwan Moubachir"
+      ],
+      "year": 2003,
+      "pages": "681-686",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1017/cbo9780511615115",
+      "title": "Iterative Krylov Methods for Large Linear Systems",
+      "venue": "",
+      "authors": [
+        "Henk A. van der Vorst"
+      ],
+      "year": 2003,
+      "pages": "",
+      "kind": "monograph"
+    },
+    {
+      "doi": "10.1017/s0962492900002385",
+      "title": "Old and new convergence proofs for multigrid methods",
+      "venue": "Acta Numerica",
+      "authors": [
+        "Harry Yserentant"
+      ],
+      "year": 1993,
+      "pages": "285-326",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1017/s0962492900002427",
+      "title": "Domain decomposition algorithms",
+      "venue": "Acta Numerica",
+      "authors": [
+        "Tony F. Chan",
+        "Tarek P. Mathew"
+      ],
+      "year": 1994,
+      "pages": "61-143",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1023/a:1011521413158",
+      "title": "A parallel, implicit, cell‐centered method for two‐phase flow with a preconditioned Newton–Krylov solver",
+      "venue": "Computational Geosciences",
+      "authors": [
+        "Clint N. Dawson",
+        "Héctor Klíe",
+        "Mary F. Wheeler",
+        "Carol S. Woodward"
+      ],
+      "year": 1997,
+      "pages": "215-249",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1038/s42254-024-00712-5",
+      "title": "Neural operators for accelerating scientific simulations and design",
+      "venue": "Nature Reviews Physics",
+      "authors": [
+        "Kamyar Azizzadenesheli",
+        "Nikola Kovachki",
+        "Zongyi Li",
+        "Miguel Liu-Schiaffini",
+        "Jean Kossaifi",
+        "Anima Anandkumar"
+      ],
+      "year": 2024,
+      "pages": "320-328",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1038/s42256-021-00302-5",
+      "title": "Learning nonlinear operators via DeepONet based on the universal approximation theorem of operators",
+      "venue": "Nature Machine Intelligence",
+      "authors": [
+        "Lu Lu",
+        "Pengzhan Jin",
+        "Guofei Pang",
+        "Zhongqiang Zhang",
+        "George Em Karniadakis"
+      ],
+      "year": 2021,
+      "pages": "218-229",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1038/s42256-023-00761-y",
+      "title": "Physics-enhanced deep surrogates for partial differential equations",
+      "venue": "Nature Machine Intelligence",
+      "authors": [
+        "Raphaël Pestourie",
+        "Youssef Mroueh",
+        "Chris Rackauckas",
+        "Payel Das",
+        "Steven G. Johnson"
+      ],
+      "year": 2023,
+      "pages": "1458-1465",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1038/s42256-024-00844-4",
+      "title": "Laplace neural operator for solving differential equations",
+      "venue": "Nature Machine Intelligence",
+      "authors": [
+        "Qianying Cao",
+        "Somdatta Goswami",
+        "George Em Karniadakis"
+      ],
+      "year": 2024,
+      "pages": "631-640",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1038/s43588-024-00643-2",
+      "title": "Promising directions of machine learning for partial differential equations",
+      "venue": "Nature Computational Science",
+      "authors": [
+        "Steven L. Brunton",
+        "J. Nathan Kutz"
+      ],
+      "year": 2024,
+      "pages": "483-494",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1038/s43588-026-00974-2",
+      "title": "NOEM: efficient and scalable finite element method enabled by reusable neural operators",
+      "venue": "Nature Computational Science",
+      "authors": [
+        "Weihang Ouyang",
+        "Yeonjong Shin",
+        "Si-Wei Liu",
+        "Lu Lu"
+      ],
+      "year": 2026,
+      "pages": "417-429",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1051/m2an:2003049",
+      "title": "A Quasi-Newton Algorithm Based on a Reduced Model for Fluid-Structure Interaction Problems in Blood Flows",
+      "venue": "ESAIM: Mathematical Modelling and Numerical Analysis",
+      "authors": [
+        "Jean-Frédéric Gerbeau",
+        "Marina Vidrascu"
+      ],
+      "year": 2003,
+      "pages": "631-647",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1061/jmcea3.0000098",
+      "title": "A Method of Computation for Structural Dynamics",
+      "venue": "Journal of the Engineering Mechanics Division",
+      "authors": [
+        "Nathan M. Newmark"
+      ],
+      "year": 1959,
+      "pages": "67-94",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1063/1.1721447",
+      "title": "A Set of Principles to Interconnect the Solutions of Physical Systems",
+      "venue": "Journal of Applied Physics",
+      "authors": [
+        "Gabriel Kron"
+      ],
+      "year": 1953,
+      "pages": "965-980",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1080/00207169208804106",
+      "title": "The non-overlapping domain decomposition multiplicative schwarz method",
+      "venue": "International Journal of Computer Mathematics",
+      "authors": [
+        "Gundolf Haase",
+        "Ulrich Langer"
+      ],
+      "year": 1992,
+      "pages": "223-242",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1080/10556789208805512",
+      "title": "An inverse column-updating method for solving large–scale nonlinear systems of equations",
+      "venue": "Optimization Methods and Software",
+      "authors": [
+        "José Mario Martinez",
+        "Mário C. Zambaldi"
+      ],
+      "year": 1992,
+      "pages": "129-140",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1080/10556789508805629",
+      "title": "Convergence properties of the inverse column-updating method",
+      "venue": "Optimization Methods and Software",
+      "authors": [
+        "Vera L.R. Lopes",
+        "José Mario Martínez"
+      ],
+      "year": 1995,
+      "pages": "127-144",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1090/conm/204/02620",
+      "title": "The method of cyclic projections for closed convex sets in Hilbert space",
+      "venue": "Contemporary Mathematics",
+      "authors": [
+        "Heinz H. Bauschke",
+        "Jonathan M. Borwein",
+        "Adrian S. Lewis"
+      ],
+      "year": 1997,
+      "pages": "1-38",
+      "kind": "other"
+    },
+    {
+      "doi": "10.1090/conm/218/03034",
+      "title": "Overlapping Schwarz algorithms for solving Helmholtz’s equation",
+      "venue": "Contemporary Mathematics",
+      "authors": [
+        "Xiao-Chuan Cai",
+        "Mario A. Casarin",
+        "Frank W. Elliott",
+        "Olof B. Widlund"
+      ],
+      "year": 1998,
+      "pages": "391-399",
+      "kind": "other"
+    },
+    {
+      "doi": "10.1090/conm/218/03035",
+      "title": "Symmetrized method with optimized second-order conditions for the Helmholtz equation",
+      "venue": "Contemporary Mathematics",
+      "authors": [
+        "Philippe Chevalier",
+        "Frédéric Nataf"
+      ],
+      "year": 1998,
+      "pages": "400-407",
+      "kind": "other"
+    },
+    {
+      "doi": "10.1090/psapm/006/0084178",
+      "title": "The conjugate-gradient method for solving linear systems",
+      "venue": "Proceedings of Symposia in Applied Mathematics",
+      "authors": [
+        "Magnus R. Hestenes"
+      ],
+      "year": 1956,
+      "pages": "83-102",
+      "kind": "other"
+    },
+    {
+      "doi": "10.1090/s0025-5718-04-01646-1",
+      "title": "The inexact, inexact perturbed, and quasi-Newton methods are equivalent models",
+      "venue": "Mathematics of Computation",
+      "authors": [
+        "Emil Cǎtinaş"
+      ],
+      "year": 2004,
+      "pages": "291-301",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1090/s0025-5718-1965-0198670-6",
+      "title": "A class of methods for solving nonlinear simultaneous equations",
+      "venue": "Mathematics of Computation",
+      "authors": [
+        "C. G. Broyden"
+      ],
+      "year": 1965,
+      "pages": "577-593",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1090/s0025-5718-1967-0224273-2",
+      "title": "Quasi-Newton methods and their application to function minimisation",
+      "venue": "Mathematics of Computation",
+      "authors": [
+        "C. G. Broyden"
+      ],
+      "year": 1967,
+      "pages": "368-381",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1090/s0025-5718-1974-0343581-1",
+      "title": "A characterization of superlinear convergence and its application to quasi-Newton methods",
+      "venue": "Mathematics of Computation",
+      "authors": [
+        "J. E. Dennis",
+        "Jorge J. Moré"
+      ],
+      "year": 1974,
+      "pages": "549-560",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1090/s0025-5718-1976-0421102-4",
+      "title": "On the numerical solution of Helmholtz’s equation by the capacitance matrix method",
+      "venue": "Mathematics of Computation",
+      "authors": [
+        "Wlodzimierz Proskurowski",
+        "Olof Widlund"
+      ],
+      "year": 1976,
+      "pages": "433-468",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1090/s0025-5718-1977-0431719-x",
+      "title": "Multi-level adaptive solutions to boundary-value problems",
+      "venue": "Mathematics of Computation",
+      "authors": [
+        "Achi Brandt"
+      ],
+      "year": 1977,
+      "pages": "333-390",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1090/s0025-5718-1983-0701623-0",
+      "title": "Unigrid for multigrid simulation",
+      "venue": "Mathematics of Computation",
+      "authors": [
+        "S. F. McCormick",
+        "J. W. Ruge"
+      ],
+      "year": 1983,
+      "pages": "43-62",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1090/s0025-5718-1986-0842125-3",
+      "title": "The construction of preconditioners for elliptic problems by substructuring. I",
+      "venue": "Mathematics of Computation",
+      "authors": [
+        "J. H. Bramble",
+        "J. E. Pasciak",
+        "A. H. Schatz"
+      ],
+      "year": 1986,
+      "pages": "103-134",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1090/s0025-5718-1987-0906174-x",
+      "title": "New convergence estimates for multigrid algorithms",
+      "venue": "Mathematics of Computation",
+      "authors": [
+        "James H. Bramble",
+        "Joseph E. Pasciak"
+      ],
+      "year": 1987,
+      "pages": "311-329",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1090/s0025-5718-1990-1023042-6",
+      "title": "Parallel multilevel preconditioners",
+      "venue": "Mathematics of Computation",
+      "authors": [
+        "James H. Bramble",
+        "Joseph E. Pasciak",
+        "Jinchao Xu"
+      ],
+      "year": 1990,
+      "pages": "1-22",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1090/s0025-5718-1991-1052086-4",
+      "title": "The analysis of multigrid algorithms with nonnested spaces or noninherited quadratic forms",
+      "venue": "Mathematics of Computation",
+      "authors": [
+        "James H. Bramble",
+        "Joseph E. Pasciak",
+        "Jinchao Xu"
+      ],
+      "year": 1991,
+      "pages": "1-34",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1090/s0025-5718-1991-1079008-4",
+      "title": "Convergence estimates for multigrid algorithms without regularity assumptions",
+      "venue": "Mathematics of Computation",
+      "authors": [
+        "James H. Bramble",
+        "Joseph E. Pasciak",
+        "Jun Ping Wang",
+        "Jinchao Xu"
+      ],
+      "year": 1991,
+      "pages": "23-23",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1090/s0025-5718-1991-1090464-8",
+      "title": "Convergence estimates for product iterative methods with applications to domain decomposition",
+      "venue": "Mathematics of Computation",
+      "authors": [
+        "James H. Bramble",
+        "Joseph E. Pasciak",
+        "Jun Ping Wang",
+        "Jinchao Xu"
+      ],
+      "year": 1991,
+      "pages": "1-1",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1090/s0025-5718-1992-1134741-1",
+      "title": "A preconditioned GMRES method for nonsymmetric or indefinite problems",
+      "venue": "Mathematics of Computation",
+      "authors": [
+        "Jinchao Xu",
+        "Xiao-Chuan Cai"
+      ],
+      "year": 1992,
+      "pages": "311-319",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1090/s0025-5718-1993-1146834-4",
+      "title": "Iterative schemes for nonsymmetric and indefinite elliptic boundary value problems",
+      "venue": "Mathematics of Computation",
+      "authors": [
+        "James H. Bramble",
+        "Zbigniew Leyk",
+        "Joseph E. Pasciak"
+      ],
+      "year": 1993,
+      "pages": "1-22",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1090/s0025-5718-1993-1176705-9",
+      "title": "New estimates for multilevel algorithms including the 𝑉-cycle",
+      "venue": "Mathematics of Computation",
+      "authors": [
+        "James H. Bramble",
+        "Joseph E. Pasciak"
+      ],
+      "year": 1993,
+      "pages": "447-471",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1090/s0894-0347-02-00398-3",
+      "title": "The method of alternating projections and the method of subspace corrections in Hilbert space",
+      "venue": "Journal of the American Mathematical Society",
+      "authors": [
+        "Jinchao Xu",
+        "Ludmil Zikatanov"
+      ],
+      "year": 2002,
+      "pages": "573-597",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1093/oso/9780198501787.001.0001",
+      "title": "Domain Decomposition Methods for Partial Differential Equations",
+      "venue": "",
+      "authors": [
+        "Alfio Quarteroni",
+        "Alberto Valli"
+      ],
+      "year": 1999,
+      "pages": "",
+      "kind": "book"
+    },
+    {
+      "doi": "10.1109/tc.1981.1675756",
+      "title": "On the Mapping Problem",
+      "venue": "IEEE Transactions on Computers",
+      "authors": [
+        "Bokhari"
+      ],
+      "year": 1981,
+      "pages": "207-214",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1109/tcsvt.2013.2244797",
+      "title": "Evaluation and FPGA Implementation of Sparse Linear Solvers for Video Processing Applications",
+      "venue": "IEEE Transactions on Circuits and Systems for Video Technology",
+      "authors": [
+        "Pierre Greisen",
+        "Marian Runo",
+        "Patrice Guillet",
+        "Simon Heinzle",
+        "Aljoscha Smolic",
+        "Hubert Kaeslin",
+        "Markus Gross"
+      ],
+      "year": 2013,
+      "pages": "1402-1407",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1115/1.2746378",
+      "title": "Comparison of the Hemodynamic and Thrombogenic Performance of Two Bileaflet Mechanical Heart Valves Using a CFD/FSI Model",
+      "venue": "Journal of Biomechanical Engineering",
+      "authors": [
+        "Kris Dumont",
+        "Jan Vierendeels",
+        "Rado Kaminsky",
+        "Guido van Nooten",
+        "Pascal Verdonck",
+        "Danny Bluestein"
+      ],
+      "year": 2007,
+      "pages": "558-565",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1115/1.2900803",
+      "title": "A Time Integration Algorithm for Structural Dynamics With Improved Numerical Dissipation: The Generalized-α Method",
+      "venue": "Journal of Applied Mechanics",
+      "authors": [
+        "J. Chung",
+        "G. M. Hulbert"
+      ],
+      "year": 1993,
+      "pages": "371-375",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1115/1.3059565",
+      "title": "Added Mass Effects of Compressible and Incompressible Flows in Fluid-Structure Interaction",
+      "venue": "Journal of Applied Mechanics",
+      "authors": [
+        "E.\nH. van Brummelen"
+      ],
+      "year": 2009,
+      "pages": "",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/0611029",
+      "title": "Multilevel Filtering Elliptic Preconditioners",
+      "venue": "SIAM Journal on Matrix Analysis and Applications",
+      "authors": [
+        "C.-C. Jay Kuo",
+        "Tony F. Chan",
+        "Charles Tong"
+      ],
+      "year": 1990,
+      "pages": "403-429",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/070710469",
+      "title": "The Quasi-Newton Least Squares Method: A New and Fast Secant Method Analyzed for Linear Systems",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "Rob Haelterman",
+        "Joris Degroote",
+        "Dirk Van Heule",
+        "Jan Vierendeels"
+      ],
+      "year": 2009,
+      "pages": "2347-2368",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/0714055",
+      "title": "Marching Algorithms for Elliptic Boundary Value Problems. I: The Constant Coefficient Case",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "Randolph E. Bank",
+        "Donald J. Rose"
+      ],
+      "year": 1977,
+      "pages": "792-829",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/0716027",
+      "title": "Generalized Nested Dissection",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "Richard J. Lipton",
+        "Donald J. Rose",
+        "Robert Endre Tarjan"
+      ],
+      "year": 1979,
+      "pages": "346-358",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/0716047",
+      "title": "Some Convergence Properties of Broyden’s Method",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "David M. Gay"
+      ],
+      "year": 1979,
+      "pages": "623-630",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/0720004",
+      "title": "Fast Numerical Solution of the Biharmonic Dirichlet Problem on Rectangles",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "Petter Bjørstad"
+      ],
+      "year": 1983,
+      "pages": "59-71",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/0720023",
+      "title": "Variational Iterative Methods for Nonsymmetric Systems of Linear Equations",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "Stanley C. Eisenstat",
+        "Howard C. Elman",
+        "Martin H. Schultz"
+      ],
+      "year": 1983,
+      "pages": "345-357",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/0720045",
+      "title": "A Finite Element-Capacitance Matrix Method for the Elliptic Problem",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "M. Dryja"
+      ],
+      "year": 1983,
+      "pages": "671-680",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/0720066",
+      "title": "A New Convergence Proof for the Multigrid Method Including the V -Cycle",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "D. Braess",
+        "W. Hackbusch"
+      ],
+      "year": 1983,
+      "pages": "967-975",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/0721045",
+      "title": "Multigrid Methods: Convergence Theory in a Variational Framework",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "Jean-François Maitre",
+        "François Musy"
+      ],
+      "year": 1984,
+      "pages": "657-671",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/0723075",
+      "title": "Iterative Methods for the Solution of Elliptic Problems on Regions Partitioned into Substructures",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "Petter E. Bjørstad",
+        "Olof B. Widlund"
+      ],
+      "year": 1986,
+      "pages": "1097-1120",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/0727092",
+      "title": "Algebraic Multilevel Preconditioning Methods, II",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "O. Axelsson",
+        "P. S. Vassilevski"
+      ],
+      "year": 1990,
+      "pages": "1569-1590",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/0729020",
+      "title": "A New Class of Iterative Methods for Nonselfadjoint or Indefinite Problems",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "Jinchao Xu"
+      ],
+      "year": 1992,
+      "pages": "303-319",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/0729060",
+      "title": "Convergence Analysis without Regularity Assumptions for Multigrid Algorithms Based on SOR Smoothing",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "Junping Wang"
+      ],
+      "year": 1992,
+      "pages": "987-1001",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/0901029",
+      "title": "A Finite Element-Capacitance Matrix Method for the Neumann Problem for Laplace’s Equation",
+      "venue": "SIAM Journal on Scientific and Statistical Computing",
+      "authors": [
+        "Włodzimierz Proskurowski",
+        "Olof Widlund"
+      ],
+      "year": 1980,
+      "pages": "410-425",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/0905045",
+      "title": "The Multifrontal Solution of Unsymmetric Sets of Linear Equations",
+      "venue": "SIAM Journal on Scientific and Statistical Computing",
+      "authors": [
+        "I. S. Duff",
+        "J. K. Reid"
+      ],
+      "year": 1984,
+      "pages": "633-641",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/0907058",
+      "title": "GMRES: A Generalized Minimal Residual Algorithm for Solving Nonsymmetric Linear Systems",
+      "venue": "SIAM Journal on Scientific and Statistical Computing",
+      "authors": [
+        "Youcef Saad",
+        "Martin H. Schultz"
+      ],
+      "year": 1986,
+      "pages": "856-869",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/090750354",
+      "title": "On the Similarities Between the Quasi-Newton Inverse Least Squares Method and GMRes",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "Rob Haelterman",
+        "Joris Degroote",
+        "Dirk Van Heule",
+        "Jan Vierendeels"
+      ],
+      "year": 2010,
+      "pages": "4660-4679",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/0911026",
+      "title": "Hybrid Krylov Methods for Nonlinear Systems of Equations",
+      "venue": "SIAM Journal on Scientific and Statistical Computing",
+      "authors": [
+        "Peter N. Brown",
+        "Youcef Saad"
+      ],
+      "year": 1990,
+      "pages": "450-481",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/0913013",
+      "title": "Domain Decomposition Algorithms for Indefinite Elliptic Problems",
+      "venue": "SIAM Journal on Scientific and Statistical Computing",
+      "authors": [
+        "Xiao-Chuan Cai",
+        "Olof B. Widlund"
+      ],
+      "year": 1992,
+      "pages": "243-258",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/0913032",
+      "title": "Generalized Schwarz Splittings",
+      "venue": "SIAM Journal on Scientific and Statistical Computing",
+      "authors": [
+        "Wei Pai Tang"
+      ],
+      "year": 1992,
+      "pages": "573-595",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/0917057",
+      "title": "An Overdetermined Schwarz Alternating Method",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "Huosheng Sun",
+        "Wei-Pai Tang"
+      ],
+      "year": 1996,
+      "pages": "884-905",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/1.9780898718003",
+      "title": "Iterative Methods for Sparse Linear Systems",
+      "venue": "",
+      "authors": [
+        "Yousef Saad"
+      ],
+      "year": 2003,
+      "pages": "",
+      "kind": "monograph"
+    },
+    {
+      "doi": "10.1137/1.9780898719468",
+      "title": "Iterative Solution of Nonlinear Equations in Several Variables",
+      "venue": "",
+      "authors": [
+        "J. M. Ortega",
+        "W. C. Rheinboldt"
+      ],
+      "year": 2000,
+      "pages": "",
+      "kind": "monograph"
+    },
+    {
+      "doi": "10.1137/1.9781611970944",
+      "title": "Iterative Methods for Linear and Nonlinear Equations",
+      "venue": "",
+      "authors": [
+        "C. T. Kelley"
+      ],
+      "year": 1995,
+      "pages": "",
+      "kind": "monograph"
+    },
+    {
+      "doi": "10.1137/1.9781611971026",
+      "title": "Multilevel Adaptive Methods for Partial Differential Equations",
+      "venue": "",
+      "authors": [
+        "Stephen F. McCormick"
+      ],
+      "year": 1989,
+      "pages": "",
+      "kind": "monograph"
+    },
+    {
+      "doi": "10.1137/1.9781611971057",
+      "title": "Multigrid Methods",
+      "venue": "",
+      "authors": [],
+      "year": 1987,
+      "pages": "",
+      "kind": "edited-book"
+    },
+    {
+      "doi": "10.1137/1019005",
+      "title": "Quasi-Newton Methods, Motivation and Theory",
+      "venue": "SIAM Review",
+      "authors": [
+        "J. E. Dennis, Jr.",
+        "Jorge J. Moré"
+      ],
+      "year": 1977,
+      "pages": "46-89",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/1021091",
+      "title": "Least Change Secant Updates for Quasi-Newton Methods",
+      "venue": "SIAM Review",
+      "authors": [
+        "J. E. Dennis, Jr.",
+        "R. B. Schnabel"
+      ],
+      "year": 1979,
+      "pages": "443-459",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/1031003",
+      "title": "Some History of the Conjugate Gradient and Lanczos Algorithms: 1948–1976",
+      "venue": "SIAM Review",
+      "authors": [
+        "Gene H. Golub",
+        "Dianne P. O’Leary"
+      ],
+      "year": 1989,
+      "pages": "50-102",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/1034116",
+      "title": "Iterative Methods by Space Decomposition and Subspace Correction",
+      "venue": "SIAM Review",
+      "authors": [
+        "Jinchao Xu"
+      ],
+      "year": 1992,
+      "pages": "581-613",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/16m1082020",
+      "title": "Robust Multisecant Quasi-Newton Variants for Parallel Fluid-Structure Simulations---and Other Multiphysics Applications",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "Klaudius Scheufele",
+        "Miriam Mehl"
+      ],
+      "year": 2017,
+      "pages": "S404-S433",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/s003614290139559x",
+      "title": "Optimal Schwarz Waveform Relaxation for the One Dimensional Wave Equation",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "Martin J. Gander",
+        "Laurence Halpern",
+        "Frédéric Nataf"
+      ],
+      "year": 2003,
+      "pages": "1643-1681",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/s0036142903425409",
+      "title": "Optimized Schwarz Methods",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "Martin J. Gander"
+      ],
+      "year": 2006,
+      "pages": "699-731",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/s0036142995291019",
+      "title": "A Neumann--Neumann Domain Decomposition Algorithm for Solving Plate and Shell Problems",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "Patrick Le Tallec",
+        "Jan Mandel",
+        "Marina Vidrascu"
+      ],
+      "year": 1998,
+      "pages": "836-867",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/s0036144593251710",
+      "title": "On Projection Algorithms for Solving Convex Feasibility Problems",
+      "venue": "SIAM Review",
+      "authors": [
+        "Heinz H. Bauschke",
+        "Jonathan M. Borwein"
+      ],
+      "year": 1996,
+      "pages": "367-426",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/s0036144596306800",
+      "title": "Some Nonoverlapping Domain Decomposition Methods",
+      "venue": "SIAM Review",
+      "authors": [
+        "Jinchao Xu",
+        "Jun Zou"
+      ],
+      "year": 1998,
+      "pages": "857-914",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/s1064827501387012",
+      "title": "Optimized Schwarz Methods without Overlap for the Helmholtz Equation",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "Martin J. Gander",
+        "Frédéric Magoulès",
+        "Frédéric Nataf"
+      ],
+      "year": 2002,
+      "pages": "38-60",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/s1064827502412887",
+      "title": "A Preconditioner for Substructuring Based on Constrained Energy Minimization",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "Clark R. Dohrmann"
+      ],
+      "year": 2003,
+      "pages": "246-258",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/s1064827595286797",
+      "title": "Timely Communicaton: An Analysis for a Nonoverlapping Domain Decomposition Iterative Procedure",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "Qingping Deng"
+      ],
+      "year": 1997,
+      "pages": "1517-1525",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/s1064827596305337",
+      "title": "Space-Time Continuous Analysis of Waveform Relaxation for the Heat Equation",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "Martin J. Gander",
+        "Andrew M. Stuart"
+      ],
+      "year": 1998,
+      "pages": "2014-2031",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/s1064827599352495",
+      "title": "A Domain Decomposition Method with Lagrange Multipliers and Inexact Solvers for Linear Elasticity",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "Axel Klawonn",
+        "Olof B. Widlund"
+      ],
+      "year": 2000,
+      "pages": "1199-1219",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1142/s0218202507002170",
+      "title": "A SEMI-IMPLICIT APPROACH FOR FLUID-STRUCTURE INTERACTION BASED ON AN ALGEBRAIC FRACTIONAL STEP METHOD",
+      "venue": "Mathematical Models and Methods in Applied Sciences",
+      "authors": [
+        "A. QUAINI",
+        "A. QUARTERONI"
+      ],
+      "year": 2007,
+      "pages": "957-983",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1142/s021820259500005x",
+      "title": "FACTORIZATION OF THE CONVECTION-DIFFUSION OPERATOR AND THE SCHWARZ ALGORITHM",
+      "venue": "Mathematical Models and Methods in Applied Sciences",
+      "authors": [
+        "F. NATAF",
+        "F. ROGIER"
+      ],
+      "year": 1995,
+      "pages": "67-93",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1142/s0218202596000183",
+      "title": "ABSORBING BOUNDARY CONDITIONS IN BLOCK GAUSS–SEIDEL METHODS FOR CONVECTION PROBLEMS",
+      "venue": "Mathematical Models and Methods in Applied Sciences",
+      "authors": [
+        "FREDERIC NATAF"
+      ],
+      "year": 1996,
+      "pages": "481-502",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1142/s0219876204000204",
+      "title": "THE PARTICLE FINITE ELEMENT METHOD — AN OVERVIEW",
+      "venue": "International Journal of Computational Methods",
+      "authors": [
+        "E. OÑATE",
+        "S. R. IDELSOHN",
+        "F. DEL PIN",
+        "R. AUBRY"
+      ],
+      "year": 2004,
+      "pages": "267-307",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1145/318789.318895",
+      "title": "Acceleration of the outer conjugate gradient by reorthogonalization for a domain decomposition method for structural analysis problems",
+      "venue": "Proceedings of the 3rd international conference on Supercomputing - ICS '89",
+      "authors": [
+        "François-Xavier Roux"
+      ],
+      "year": 1989,
+      "pages": "471-476",
+      "kind": "proceedings-article"
+    },
+    {
+      "doi": "10.1145/355887.355890",
+      "title": "Automatic Differentiation of Computer Programs",
+      "venue": "ACM Transactions on Mathematical Software",
+      "authors": [
+        "Gershon Kedem"
+      ],
+      "year": 1980,
+      "pages": "150-165",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1145/355945.355954",
+      "title": "Algorithm 572: Solution of the Helmholtz Equation for the Dirichlet Problem on General Bounded Three-Dimensional Regions [D3]",
+      "venue": "ACM Transactions on Mathematical Software",
+      "authors": [
+        "Dianne P. O'Leary",
+        "Olof Widlund"
+      ],
+      "year": 1981,
+      "pages": "239-246",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1145/55364.55391",
+      "title": "Tests on parallel machines of a domain decomposition method for a composite three-dimensional structural analysis problem",
+      "venue": "Proceedings of the 2nd international conference on Supercomputing - ICS '88",
+      "authors": [
+        "F.-X. Roux"
+      ],
+      "year": 1988,
+      "pages": "273-283",
+      "kind": "proceedings-article"
+    },
+    {
+      "doi": "10.1214/aoms/1177729893",
+      "title": "Adjustment of an Inverse Matrix Corresponding to a Change in One Element of a Given Matrix",
+      "venue": "The Annals of Mathematical Statistics",
+      "authors": [
+        "Jack Sherman",
+        "Winifred J. Morrison"
+      ],
+      "year": 1950,
+      "pages": "124-127",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.12989/imm.2008.1.1.033",
+      "title": "Partitioned analysis of nonlinear soil-structure interaction using iterative coupling",
+      "venue": "Interaction and multiscale mechanics",
+      "authors": [
+        "H. Zolghadr Jahromi",
+        "B.A. Izzuddin",
+        "L. Zdravkovic"
+      ],
+      "year": 2008,
+      "pages": "33-51",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1371/journal.pcbi.1013550",
+      "title": "Importance of localized dilatation and distensibility in identifying determinants of thoracic aortic aneurysm with neural operators",
+      "venue": "PLOS Computational Biology",
+      "authors": [
+        "David S. Li",
+        "Somdatta Goswami",
+        "Qianying Cao",
+        "Vivek Oommen",
+        "Roland Assi",
+        "Jay D. Humphrey",
+        "George E. Karniadakis"
+      ],
+      "year": 2025,
+      "pages": "e1013550",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.2140/pjm.1966.16.1",
+      "title": "Minimization of functions having Lipschitz continuous first partial derivatives",
+      "venue": "Pacific Journal of Mathematics",
+      "authors": [
+        "Larry Armijo"
+      ],
+      "year": 1966,
+      "pages": "1-3",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.2307/1968944",
+      "title": "The Lattice Theory of Ova",
+      "venue": "The Annals of Mathematics",
+      "authors": [
+        "Morgan Ward",
+        "R. P. Dilworth"
+      ],
+      "year": 1939,
+      "pages": "600",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.2307/2006065",
+      "title": "Capacitance Matrix Methods for the Helmholtz Equation on General Three-Dimensional Regions",
+      "venue": "Mathematics of Computation",
+      "authors": [
+        "Dianne P. O'Leary",
+        "Olof Widlund"
+      ],
+      "year": 1979,
+      "pages": "849",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.2307/2008391",
+      "title": "Some Estimates for a Weighted L 2 Projection",
+      "venue": "Mathematics of Computation",
+      "authors": [
+        "James H. Bramble",
+        "Jinchao Xu"
+      ],
+      "year": 1991,
+      "pages": "463",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.2514/1.3660",
+      "title": "Analysis and Stabilization of Fluid-Structure Interaction Algorithm for Rigid-Body Motion",
+      "venue": "AIAA Journal",
+      "authors": [
+        "Jan Vierendeels",
+        "Kris Dumont",
+        "Erik Dick",
+        "Pascal Verdonck"
+      ],
+      "year": 2005,
+      "pages": "2549-2557",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.2514/2.7555",
+      "title": "Higher-Order Subiteration-Free Staggered Algorithm for Nonlinear Transient Aeroelastic Problems",
+      "venue": "AIAA Journal",
+      "authors": [
+        "M. Lesoinne",
+        "C. Farhat"
+      ],
+      "year": 1998,
+      "pages": "1754-1757",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.2514/3.1483",
+      "title": "MATRIX STRUCTURAL ANALYSIS OF SUBSTRUCTURES",
+      "venue": "AIAA Journal",
+      "authors": [
+        "J. S. PRZEMIENIECKI"
+      ],
+      "year": 1963,
+      "pages": "138-147",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.2514/3.25229",
+      "title": "Unsteady Euler airfoil solutions using unstructured dynamic meshes",
+      "venue": "AIAA Journal",
+      "authors": [
+        "John T. Batina"
+      ],
+      "year": 1990,
+      "pages": "1381-1388",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.2514/6.2000-2328",
+      "title": "Status of multidimensional upwind residual distribution schemes and applications in aeronautics",
+      "venue": "Fluids 2000 Conference and Exhibit",
+      "authors": [
+        "H. Deconinck",
+        "K. Sermeus",
+        "R. Abgrall"
+      ],
+      "year": 2000,
+      "pages": "",
+      "kind": "proceedings-article"
+    },
+    {
+      "doi": "10.4171/zaa/380",
+      "title": "On Function Spaces Related to Finite Element Approximation Theory",
+      "venue": "Zeitschrift für Analysis und ihre Anwendungen",
+      "authors": [
+        "Peter Oswald"
+      ],
+      "year": 1990,
+      "pages": "43-64",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.5194/gmd-16-7375-2023",
+      "title": "Perspectives of physics-based machine learning strategies for geoscientific applications governed by partial differential equations",
+      "venue": "Geoscientific Model Development",
+      "authors": [
+        "Denise Degen",
+        "Daniel Caviedes Voullième",
+        "Susanne Buiter",
+        "Harrie-Jan Hendricks Franssen",
+        "Harry Vereecken",
+        "Ana González-Nicolás",
+        "Florian Wellmann"
+      ],
+      "year": 2023,
+      "pages": "7375-7409",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.6028/jres.049.044",
+      "title": "Methods of conjugate gradients for solving linear systems",
+      "venue": "Journal of Research of the National Bureau of Standards",
+      "authors": [
+        "M.R. Hestenes",
+        "E. Stiefel"
+      ],
+      "year": 1952,
+      "pages": "409",
+      "kind": "journal-article"
+    }
+  ],
+  "citations": [
+    {
+      "citing": "10.1002/nme.1620320604",
+      "position": 1,
+      "cited": "10.1002/nme.1620240912",
+      "key": "e_1_2_1_2_2"
+    },
+    {
+      "citing": "10.1002/nme.1620320604",
+      "position": 2,
+      "cited": null,
+      "key": "e_1_2_1_3_2",
+      "author": "Nour‐Omid B.",
+      "year": "1987",
+      "volume-title": "Parallel Computations and Their Impact on Mechanics"
+    },
+    {
+      "citing": "10.1002/nme.1620320604",
+      "position": 3,
+      "cited": "10.1016/0045-7825(86)90094-0",
+      "key": "e_1_2_1_4_2"
+    },
+    {
+      "citing": "10.1002/nme.1620320604",
+      "position": 4,
+      "cited": null,
+      "key": "e_1_2_1_5_2"
+    },
+    {
+      "citing": "10.1002/nme.1620320604",
+      "position": 5,
+      "cited": "10.1145/55364.55391",
+      "key": "e_1_2_1_6_2"
+    },
+    {
+      "citing": "10.1002/nme.1620320604",
+      "position": 6,
+      "cited": null,
+      "key": "e_1_2_1_7_2",
+      "author": "Roux F. X.",
+      "year": "1989",
+      "volume-title": "Proc. Second Int. Conf. on Domain Decomposition Methods"
+    },
+    {
+      "citing": "10.1002/nme.1620320604",
+      "position": 7,
+      "cited": "10.1063/1.1721447",
+      "key": "e_1_2_1_8_2"
+    },
+    {
+      "citing": "10.1002/nme.1620320604",
+      "position": 8,
+      "cited": null,
+      "key": "e_1_2_1_9_2",
+      "author": "Pian T. H. H.",
+      "year": "1972",
+      "volume-title": "The Mathematical Foundation of the Finite Element Method with Applications to Partial Differential Equations, Part II"
+    },
+    {
+      "citing": "10.1002/nme.1620320604",
+      "position": 9,
+      "cited": null,
+      "key": "e_1_2_1_10_2",
+      "author": "Dihn Q. V.",
+      "year": "1984",
+      "volume-title": "Elliptic Problem Solvers II"
+    },
+    {
+      "citing": "10.1002/nme.1620320604",
+      "position": 10,
+      "cited": null,
+      "key": "e_1_2_1_11_2"
+    },
+    {
+      "citing": "10.1002/nme.1620320604",
+      "position": 11,
+      "cited": null,
+      "key": "e_1_2_1_12_2",
+      "author": "Fletcher R.",
+      "year": "1981",
+      "volume-title": "Constrained Optimization"
+    },
+    {
+      "citing": "10.1002/nme.1620320604",
+      "position": 12,
+      "cited": null,
+      "key": "e_1_2_1_13_2",
+      "author": "Gill P. E.",
+      "year": "1974",
+      "volume-title": "Numerical Methods for Constrained Optimization"
+    },
+    {
+      "citing": "10.1002/nme.1620320604",
+      "position": 13,
+      "cited": "10.1145/318789.318895",
+      "key": "e_1_2_1_14_2"
+    },
+    {
+      "citing": "10.1002/nme.1620320604",
+      "position": 14,
+      "cited": "10.1109/tc.1981.1675756",
+      "key": "e_1_2_1_15_2"
+    },
+    {
+      "citing": "10.1002/nme.1620320604",
+      "position": 15,
+      "cited": "10.1016/0045-7949(89)90046-1",
+      "key": "e_1_2_1_16_2"
+    },
+    {
+      "citing": "10.1002/nme.1620320604",
+      "position": 16,
+      "cited": null,
+      "key": "e_1_2_1_17_2",
+      "author": "Farhat C.",
+      "volume-title": "Computational Structural Mechanics and Multidisciplinary Optimization"
+    },
+    {
+      "citing": "10.1002/nme.1620320604",
+      "position": 17,
+      "cited": "10.1016/0045-7949(88)90004-1",
+      "key": "e_1_2_1_18_2"
+    },
+    {
+      "citing": "10.1002/nme.1620320604",
+      "position": 18,
+      "cited": null,
+      "key": "e_1_2_1_19_2"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 1,
+      "cited": "10.1002/nme.1998",
+      "key": "255_CR1"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 2,
+      "cited": "10.1007/s00466-006-0084-3",
+      "key": "255_CR2"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 3,
+      "cited": "10.1016/j.cma.2004.12.005",
+      "key": "255_CR3"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 4,
+      "cited": null,
+      "key": "255_CR4",
+      "author": "J Chung",
+      "year": "1993",
+      "journal-title": "J Appl Math"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 5,
+      "cited": null,
+      "key": "255_CR5"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 6,
+      "cited": "10.1016/j.cma.2005.09.029",
+      "key": "255_CR6"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 7,
+      "cited": "10.1016/j.cma.2005.10.019",
+      "key": "255_CR7"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 8,
+      "cited": null,
+      "key": "255_CR8",
+      "author": "C Farhat",
+      "year": "2004",
+      "volume-title": "Encyclopedia of Computational mechanics, vol 3, chap. 13"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 9,
+      "cited": "10.1016/j.cma.2003.09.027",
+      "key": "255_CR9"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 10,
+      "cited": "10.1016/j.compstruc.2004.04.021",
+      "key": "255_CR10"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 11,
+      "cited": null,
+      "key": "255_CR11"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 12,
+      "cited": "10.1002/fld.1093",
+      "key": "255_CR12"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 13,
+      "cited": "10.1016/j.cma.2006.09.002",
+      "key": "255_CR13"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 14,
+      "cited": "10.1002/fld.1923",
+      "key": "255_CR14"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 15,
+      "cited": "10.1051/m2an:2003049",
+      "key": "255_CR15"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 16,
+      "cited": "10.1016/j.compstruc.2004.03.083",
+      "key": "255_CR16"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 17,
+      "cited": null,
+      "key": "255_CR17",
+      "author": "GH Golub",
+      "year": "1996",
+      "volume-title": "Matrix computations"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 18,
+      "cited": "10.1016/j.cma.2003.09.006",
+      "key": "255_CR18"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 19,
+      "cited": "10.1016/j.cma.2004.01.024",
+      "key": "255_CR19"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 20,
+      "cited": "10.1002/nme.1620010306",
+      "key": "255_CR20"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 21,
+      "cited": "10.1016/s0045-7825(00)00204-8",
+      "key": "255_CR21"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 22,
+      "cited": "10.1137/1.9781611970944",
+      "key": "255_CR22"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 23,
+      "cited": "10.1016/j.jcp.2003.08.010",
+      "key": "255_CR23"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 24,
+      "cited": "10.1007/s00466-006-0066-5",
+      "key": "255_CR24"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 25,
+      "cited": "10.1016/s0045-7949(02)00409-1",
+      "key": "255_CR25"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 26,
+      "cited": "10.1002/fld.850",
+      "key": "255_CR26"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 27,
+      "cited": null,
+      "key": "255_CR27"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 28,
+      "cited": "10.1016/s0045-7825(00)00378-9",
+      "key": "255_CR28"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 29,
+      "cited": "10.1142/s0218202507002170",
+      "key": "255_CR29"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 30,
+      "cited": "10.1016/s0045-7825(00)00381-9",
+      "key": "255_CR30"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 31,
+      "cited": "10.1016/j.compfluid.2005.02.010",
+      "key": "255_CR31"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 32,
+      "cited": "10.1016/j.compfluid.2005.02.011",
+      "key": "255_CR32"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 33,
+      "cited": "10.1002/fld.1430",
+      "key": "255_CR33"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 34,
+      "cited": "10.1002/fld.1443",
+      "key": "255_CR34"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 35,
+      "cited": "10.1016/j.cma.2004.09.014",
+      "key": "255_CR35"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 36,
+      "cited": "10.1016/j.cma.2005.08.023",
+      "key": "255_CR36"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 37,
+      "cited": null,
+      "key": "255_CR37",
+      "author": "J Vierendeels",
+      "year": "2005",
+      "journal-title": "AIAA Fluid Dyn Conf Exhib"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 38,
+      "cited": null,
+      "key": "255_CR38"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 39,
+      "cited": null,
+      "key": "255_CR39",
+      "author": "WA Wall",
+      "year": "2006",
+      "volume-title": "Fluid–structure interaction: modelling, simulation, optimisation, LNCSE"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 40,
+      "cited": null,
+      "key": "255_CR40"
+    },
+    {
+      "citing": "10.1007/s00466-008-0255-5",
+      "position": 41,
+      "cited": "10.1002/fld.1474",
+      "key": "255_CR41"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 1,
+      "cited": null,
+      "key": "10.1016/j.cma.2019.112810_b1",
+      "author": "Förster",
+      "year": "2007"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 2,
+      "cited": "10.1016/j.cma.2006.09.002",
+      "key": "10.1016/j.cma.2019.112810_b2"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 3,
+      "cited": "10.1007/s00466-008-0255-5",
+      "key": "10.1016/j.cma.2019.112810_b3"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 4,
+      "cited": "10.1002/nme.1620010306",
+      "key": "10.1016/j.cma.2019.112810_b4"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 5,
+      "cited": null,
+      "key": "10.1016/j.cma.2019.112810_b5",
+      "author": "Gatzhammer",
+      "year": "2014"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 6,
+      "cited": "10.1016/j.compstruc.2009.12.006",
+      "key": "10.1016/j.cma.2019.112810_b6"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 7,
+      "cited": "10.1016/j.cma.2010.02.019",
+      "key": "10.1016/j.cma.2019.112810_b7"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 8,
+      "cited": "10.1051/m2an:2003049",
+      "key": "10.1016/j.cma.2019.112810_b8"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 9,
+      "cited": null,
+      "key": "10.1016/j.cma.2019.112810_b9",
+      "author": "Van Brummelen",
+      "year": "2005"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 10,
+      "cited": "10.1016/j.compstruc.2008.11.013",
+      "key": "10.1016/j.cma.2019.112810_b10"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 11,
+      "cited": "10.1137/16m1082020",
+      "key": "10.1016/j.cma.2019.112810_b11"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 12,
+      "cited": null,
+      "key": "10.1016/j.cma.2019.112810_b12"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 13,
+      "cited": "10.1016/j.cma.2011.03.015",
+      "key": "10.1016/j.cma.2019.112810_b13"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 14,
+      "cited": "10.1016/j.compstruc.2016.04.001",
+      "key": "10.1016/j.cma.2019.112810_b14"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 15,
+      "cited": "10.1016/j.cma.2014.06.033",
+      "key": "10.1016/j.cma.2019.112810_b15"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 16,
+      "cited": null,
+      "key": "10.1016/j.cma.2019.112810_b16",
+      "author": "Yibin",
+      "year": "2001"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 17,
+      "cited": null,
+      "key": "10.1016/j.cma.2019.112810_b17",
+      "author": "Bathe",
+      "year": "1996"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 18,
+      "cited": null,
+      "key": "10.1016/j.cma.2019.112810_b18",
+      "author": "Hosters",
+      "year": "2018"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 19,
+      "cited": null,
+      "key": "10.1016/j.cma.2019.112810_b19",
+      "author": "Braun",
+      "year": "2007"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 20,
+      "cited": "10.1007/s00466-006-0066-5",
+      "key": "10.1016/j.cma.2019.112810_b20"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 21,
+      "cited": null,
+      "key": "10.1016/j.cma.2019.112810_b21",
+      "author": "Pauli",
+      "year": "2016"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 22,
+      "cited": null,
+      "key": "10.1016/j.cma.2019.112810_b22",
+      "author": "Donea",
+      "year": "2003"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 23,
+      "cited": "10.1016/0045-7825(92)90060-w",
+      "key": "10.1016/j.cma.2019.112810_b23"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 24,
+      "cited": "10.1016/0045-7825(92)90060-w",
+      "key": "10.1016/j.cma.2019.112810_b24"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 25,
+      "cited": "10.1007/s11831-015-9143-2",
+      "key": "10.1016/j.cma.2019.112810_b25"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 26,
+      "cited": "10.1016/s0045-7825(02)00444-9",
+      "key": "10.1016/j.cma.2019.112810_b26"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 27,
+      "cited": null,
+      "key": "10.1016/j.cma.2019.112810_b27",
+      "author": "Cottrell",
+      "year": "2009"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 28,
+      "cited": "10.1115/1.2900803",
+      "key": "10.1016/j.cma.2019.112810_b28"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 29,
+      "cited": "10.1002/(sici)1097-0207(19990620)45:5<569::aid-nme595>3.0.co;2-a",
+      "key": "10.1016/j.cma.2019.112810_b29"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 30,
+      "cited": "10.1016/j.cma.2004.10.008",
+      "key": "10.1016/j.cma.2019.112810_b30"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 31,
+      "cited": null,
+      "key": "10.1016/j.cma.2019.112810_b31",
+      "author": "Piegl",
+      "year": "2012"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 32,
+      "cited": "10.1002/nme.967",
+      "key": "10.1016/j.cma.2019.112810_b32"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 33,
+      "cited": null,
+      "key": "10.1016/j.cma.2019.112810_b33",
+      "author": "Dornisch",
+      "year": "2015"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 34,
+      "cited": "10.1016/j.cma.2012.09.010",
+      "key": "10.1016/j.cma.2019.112810_b34"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 35,
+      "cited": "10.1016/j.cma.2014.03.017",
+      "key": "10.1016/j.cma.2019.112810_b35"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 36,
+      "cited": "10.1016/j.cma.2018.01.003",
+      "key": "10.1016/j.cma.2019.112810_b36"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 37,
+      "cited": "10.1016/j.cma.2004.12.005",
+      "key": "10.1016/j.cma.2019.112810_b37"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 38,
+      "cited": "10.1115/1.3059565",
+      "key": "10.1016/j.cma.2019.112810_b38"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 39,
+      "cited": null,
+      "key": "10.1016/j.cma.2019.112810_b39",
+      "author": "Uekermann",
+      "year": "2016"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 40,
+      "cited": null,
+      "key": "10.1016/j.cma.2019.112810_b40",
+      "author": "Bogaers",
+      "year": "2012",
+      "article-title": "Strongly coupled partitioned FSI using proper orthogonal decomposition"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 41,
+      "cited": null,
+      "key": "10.1016/j.cma.2019.112810_b41",
+      "author": "Golub",
+      "year": "2012"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 42,
+      "cited": null,
+      "key": "10.1016/j.cma.2019.112810_b42",
+      "author": "Scheufele",
+      "year": "2018"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 43,
+      "cited": null,
+      "key": "10.1016/j.cma.2019.112810_b43",
+      "author": "Farmaga",
+      "year": "2011",
+      "article-title": "Evaluation of computational complexity of finite element analysis"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 44,
+      "cited": null,
+      "key": "10.1016/j.cma.2019.112810_b44",
+      "author": "Graham",
+      "year": "2006",
+      "article-title": "A nodal Jacobian inverse solver for reduced complexity EIT reconstructions",
+      "journal-title": "Int. J. Inf. Syst. Sci."
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 45,
+      "cited": null,
+      "key": "10.1016/j.cma.2019.112810_b45",
+      "author": "Zhou",
+      "year": "2013",
+      "article-title": "A linear complexity direct finite element solver for large-scale 3-d electromagnetic analysis"
+    },
+    {
+      "citing": "10.1016/j.cma.2019.112810",
+      "position": 46,
+      "cited": "10.1109/tcsvt.2013.2244797",
+      "key": "10.1016/j.cma.2019.112810_b46"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 1,
+      "cited": null,
+      "key": "10.1016/j.cma.2026.119365_b1",
+      "author": "Rabczuk",
+      "year": "2026"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 2,
+      "cited": "10.1038/s42256-021-00302-5",
+      "key": "10.1016/j.cma.2026.119365_b2"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 3,
+      "cited": null,
+      "key": "10.1016/j.cma.2026.119365_b3",
+      "author": "Li",
+      "year": "2021"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 4,
+      "cited": "10.1016/j.cma.2022.115783",
+      "key": "10.1016/j.cma.2026.119365_b4"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 5,
+      "cited": null,
+      "key": "10.1016/j.cma.2026.119365_b5"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 6,
+      "cited": "10.1038/s42256-024-00844-4",
+      "key": "10.1016/j.cma.2026.119365_b6"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 7,
+      "cited": "10.1038/s42256-023-00761-y",
+      "key": "10.1016/j.cma.2026.119365_b7"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 8,
+      "cited": "10.5194/gmd-16-7375-2023",
+      "key": "10.1016/j.cma.2026.119365_b8"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 9,
+      "cited": "10.1038/s43588-024-00643-2",
+      "key": "10.1016/j.cma.2026.119365_b9"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 10,
+      "cited": null,
+      "key": "10.1016/j.cma.2026.119365_b10",
+      "author": "Koh",
+      "year": "2025",
+      "article-title": "Recent progress in scientific machine learning for numerical solutions of partial differential equations",
+      "journal-title": "JMST Adv."
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 11,
+      "cited": "10.1016/j.cmpb.2026.109398",
+      "key": "10.1016/j.cma.2026.119365_b11"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 12,
+      "cited": null,
+      "key": "10.1016/j.cma.2026.119365_b12",
+      "author": "Goswami",
+      "year": "2023",
+      "article-title": "Physics-informed deep neural operator networks"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 13,
+      "cited": "10.1371/journal.pcbi.1013550",
+      "key": "10.1016/j.cma.2026.119365_b13"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 14,
+      "cited": "10.1038/s42254-024-00712-5",
+      "key": "10.1016/j.cma.2026.119365_b14"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 15,
+      "cited": null,
+      "key": "10.1016/j.cma.2026.119365_b15",
+      "author": "Kota",
+      "year": "2026"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 16,
+      "cited": null,
+      "key": "10.1016/j.cma.2026.119365_b16",
+      "author": "Garg",
+      "year": "2026"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 17,
+      "cited": "10.1016/j.cma.2024.117586",
+      "key": "10.1016/j.cma.2026.119365_b17"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 18,
+      "cited": null,
+      "key": "10.1016/j.cma.2026.119365_b18",
+      "author": "Sarkar",
+      "year": "2026",
+      "article-title": "Learning hidden physics and system parameters with deep operator networks",
+      "journal-title": "Comput. Methods Appl. Mech. Engrg."
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 19,
+      "cited": "10.1016/j.cma.2025.118645",
+      "key": "10.1016/j.cma.2026.119365_b19"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 20,
+      "cited": null,
+      "key": "10.1016/j.cma.2026.119365_b20",
+      "author": "Pantidis",
+      "year": "2025"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 21,
+      "cited": null,
+      "key": "10.1016/j.cma.2026.119365_b21",
+      "author": "Actor",
+      "year": "2023"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 22,
+      "cited": "10.1002/nme.70039",
+      "key": "10.1016/j.cma.2026.119365_b22"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 23,
+      "cited": null,
+      "key": "10.1016/j.cma.2026.119365_b23",
+      "author": "Chung",
+      "year": "2026"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 24,
+      "cited": "10.1038/s43588-026-00974-2",
+      "key": "10.1016/j.cma.2026.119365_b24"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 25,
+      "cited": null,
+      "key": "10.1016/j.cma.2026.119365_b25",
+      "author": "Puthli",
+      "year": "2026"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 26,
+      "cited": null,
+      "key": "10.1016/j.cma.2026.119365_b26",
+      "author": "Roy",
+      "year": "2025"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 27,
+      "cited": "10.1016/j.cma.2026.118917",
+      "key": "10.1016/j.cma.2026.119365_b27"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 28,
+      "cited": "10.1016/j.cma.2025.118319",
+      "key": "10.1016/j.cma.2026.119365_b28"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 29,
+      "cited": null,
+      "key": "10.1016/j.cma.2026.119365_b29",
+      "author": "Lions",
+      "year": "1988",
+      "article-title": "On the Schwarz alternating method. I"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 30,
+      "cited": "10.1080/00207169208804106",
+      "key": "10.1016/j.cma.2026.119365_b30"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 31,
+      "cited": null,
+      "key": "10.1016/j.cma.2026.119365_b31"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 32,
+      "cited": null,
+      "key": "10.1016/j.cma.2026.119365_b32",
+      "author": "Park",
+      "year": "2024"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 33,
+      "cited": "10.1061/jmcea3.0000098",
+      "key": "10.1016/j.cma.2026.119365_b33"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 34,
+      "cited": null,
+      "key": "10.1016/j.cma.2026.119365_b34",
+      "author": "Bradbury",
+      "year": "2018"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 35,
+      "cited": null,
+      "key": "10.1016/j.cma.2026.119365_b35",
+      "author": "Baratta",
+      "year": "2023"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 36,
+      "cited": "10.1002/nme.2579",
+      "key": "10.1016/j.cma.2026.119365_b36"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 37,
+      "cited": null,
+      "key": "10.1016/j.cma.2026.119365_b37",
+      "author": "Balay",
+      "year": "2024"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 38,
+      "cited": "10.1016/j.cma.2017.02.006",
+      "key": "10.1016/j.cma.2026.119365_b38"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 39,
+      "cited": null,
+      "key": "10.1016/j.cma.2026.119365_b39",
+      "author": "Destrade",
+      "year": "2025",
+      "article-title": "Deformations"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 40,
+      "cited": null,
+      "key": "10.1016/j.cma.2026.119365_b40",
+      "author": "Kingma",
+      "year": "2014"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 41,
+      "cited": null,
+      "key": "10.1016/j.cma.2026.119365_b41",
+      "author": "Lanthaler",
+      "year": "2022",
+      "article-title": "Error estimates for deeponets: A deep learning framework in infinite dimensions",
+      "journal-title": "Trans. Math. Appl."
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 42,
+      "cited": null,
+      "key": "10.1016/j.cma.2026.119365_b42",
+      "author": "Kovachki",
+      "year": "2021",
+      "article-title": "On universal approximation and error bounds for Fourier neural operators",
+      "journal-title": "J. Mach. Learn. Res."
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 43,
+      "cited": "10.1007/s44379-026-00058-y",
+      "key": "10.1016/j.cma.2026.119365_b43"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 44,
+      "cited": null,
+      "key": "10.1016/j.cma.2026.119365_b44",
+      "author": "Michałowska",
+      "year": "2024",
+      "article-title": "Neural operator learning for long-time integration in dynamical systems with recurrent neural networks"
+    },
+    {
+      "citing": "10.1016/j.cma.2026.119365",
+      "position": 45,
+      "cited": "10.6028/jres.049.044",
+      "key": "10.1016/j.cma.2026.119365_b45"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 1,
+      "cited": "10.1016/j.cma.2004.11.031",
+      "key": "10.1016/j.compstruc.2009.12.006_bib1"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 2,
+      "cited": "10.1016/j.compstruc.2007.01.005",
+      "key": "10.1016/j.compstruc.2009.12.006_bib2"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 3,
+      "cited": null,
+      "key": "10.1016/j.compstruc.2009.12.006_bib3"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 4,
+      "cited": "10.1016/j.compstruc.2007.01.019",
+      "key": "10.1016/j.compstruc.2009.12.006_bib4"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 5,
+      "cited": "10.1016/j.compstruc.2008.09.009",
+      "key": "10.1016/j.compstruc.2009.12.006_bib5"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 6,
+      "cited": null,
+      "key": "10.1016/j.compstruc.2009.12.006_bib6"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 7,
+      "cited": "10.1016/j.cma.2004.12.005",
+      "key": "10.1016/j.compstruc.2009.12.006_bib7"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 8,
+      "cited": "10.1016/j.compstruc.2006.11.006",
+      "key": "10.1016/j.compstruc.2009.12.006_bib8"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 9,
+      "cited": null,
+      "key": "10.1016/j.compstruc.2009.12.006_bib9"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 10,
+      "cited": "10.1016/j.jcp.2006.01.032",
+      "key": "10.1016/j.compstruc.2009.12.006_bib10"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 11,
+      "cited": "10.1115/1.2746378",
+      "key": "10.1016/j.compstruc.2009.12.006_bib11"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 12,
+      "cited": "10.1016/j.cma.2003.09.006",
+      "key": "10.1016/j.compstruc.2009.12.006_bib12"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 13,
+      "cited": "10.1002/nme.959",
+      "key": "10.1016/j.compstruc.2009.12.006_bib13"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 14,
+      "cited": "10.12989/imm.2008.1.1.033",
+      "key": "10.1016/j.compstruc.2009.12.006_bib14"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 15,
+      "cited": "10.1016/s0045-7825(03)00312-8",
+      "key": "10.1016/j.compstruc.2009.12.006_bib15"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 16,
+      "cited": "10.1142/s0219876204000204",
+      "key": "10.1016/j.compstruc.2009.12.006_bib16"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 17,
+      "cited": "10.1006/jcph.1994.1034",
+      "key": "10.1016/j.compstruc.2009.12.006_bib17"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 18,
+      "cited": "10.1016/0021-9991(89)90213-1",
+      "key": "10.1016/j.compstruc.2009.12.006_bib18"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 19,
+      "cited": "10.1016/j.compstruc.2007.01.010",
+      "key": "10.1016/j.compstruc.2009.12.006_bib19"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 20,
+      "cited": null,
+      "key": "10.1016/j.compstruc.2009.12.006_bib20",
+      "author": "Hron",
+      "year": "2006",
+      "article-title": "A monolithic FEM/Multigrid Solver for ALE formulation of fluid–structure interaction with application in biomechanics"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 21,
+      "cited": "10.1016/s0045-7949(02)00409-1",
+      "key": "10.1016/j.compstruc.2009.12.006_bib21"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 22,
+      "cited": "10.1016/j.cma.2004.11.032",
+      "key": "10.1016/j.compstruc.2009.12.006_bib22"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 23,
+      "cited": "10.1016/s1631-073x(03)00151-1",
+      "key": "10.1016/j.compstruc.2009.12.006_bib23"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 24,
+      "cited": "10.1016/j.compstruc.2004.04.021",
+      "key": "10.1016/j.compstruc.2009.12.006_bib24"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 25,
+      "cited": "10.1016/j.cma.2005.01.018",
+      "key": "10.1016/j.compstruc.2009.12.006_bib25"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 26,
+      "cited": "10.1051/m2an:2003049",
+      "key": "10.1016/j.compstruc.2009.12.006_bib26"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 27,
+      "cited": "10.1016/j.compstruc.2004.03.083",
+      "key": "10.1016/j.compstruc.2009.12.006_bib27"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 28,
+      "cited": null,
+      "key": "10.1016/j.compstruc.2009.12.006_bib28"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 29,
+      "cited": "10.1002/fld.850",
+      "key": "10.1016/j.compstruc.2009.12.006_bib29"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 30,
+      "cited": "10.1007/s00466-008-0255-5",
+      "key": "10.1016/j.compstruc.2009.12.006_bib30"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 31,
+      "cited": "10.2514/2.7555",
+      "key": "10.1016/j.compstruc.2009.12.006_bib31"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 32,
+      "cited": "10.1016/0045-7825(95)92707-9",
+      "key": "10.1016/j.compstruc.2009.12.006_bib32"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 33,
+      "cited": "10.1016/s0045-7825(00)00386-8",
+      "key": "10.1016/j.compstruc.2009.12.006_bib33"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 34,
+      "cited": "10.1016/j.cma.2006.03.014",
+      "key": "10.1016/j.compstruc.2009.12.006_bib34"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 35,
+      "cited": "10.1016/j.jcp.2007.03.024",
+      "key": "10.1016/j.compstruc.2009.12.006_bib35"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 36,
+      "cited": null,
+      "key": "10.1016/j.compstruc.2009.12.006_bib36",
+      "author": "Vierendeels",
+      "year": "2006",
+      "article-title": "Implicit coupling of partitioned fluid–structure interaction solvers using reduced-order models"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 37,
+      "cited": "10.1016/j.compstruc.2008.05.005",
+      "key": "10.1016/j.compstruc.2009.12.006_bib37"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 38,
+      "cited": "10.1016/j.compstruc.2009.09.003",
+      "key": "10.1016/j.compstruc.2009.12.006_bib38"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 39,
+      "cited": "10.1016/j.compstruc.2008.11.013",
+      "key": "10.1016/j.compstruc.2009.12.006_bib39"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 40,
+      "cited": "10.1137/070710469",
+      "key": "10.1016/j.compstruc.2009.12.006_bib40"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 41,
+      "cited": null,
+      "key": "10.1016/j.compstruc.2009.12.006_bib41",
+      "author": "Turek",
+      "year": "2006",
+      "article-title": "Proposal for numerical benchmarking of fluid–structure interaction between an elastic object and laminar incompressible flow"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 42,
+      "cited": "10.1002/9780470050118.ecse159",
+      "key": "10.1016/j.compstruc.2009.12.006_bib42"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 43,
+      "cited": "10.1016/s0045-7825(97)00216-8",
+      "key": "10.1016/j.compstruc.2009.12.006_bib43"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 44,
+      "cited": "10.1016/j.cma.2006.03.017",
+      "key": "10.1016/j.compstruc.2009.12.006_bib44"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 45,
+      "cited": "10.1016/j.compstruc.2007.01.013",
+      "key": "10.1016/j.compstruc.2009.12.006_bib45"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 46,
+      "cited": "10.2514/1.3660",
+      "key": "10.1016/j.compstruc.2009.12.006_bib46"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 47,
+      "cited": null,
+      "key": "10.1016/j.compstruc.2009.12.006_bib47",
+      "author": "Golub",
+      "year": "1996"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 48,
+      "cited": "10.1137/0720023",
+      "key": "10.1016/j.compstruc.2009.12.006_bib48"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 49,
+      "cited": "10.1137/0907058",
+      "key": "10.1016/j.compstruc.2009.12.006_bib49"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 50,
+      "cited": "10.1007/b98874",
+      "key": "10.1016/j.compstruc.2009.12.006_bib50"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 51,
+      "cited": "10.1137/0911026",
+      "key": "10.1016/j.compstruc.2009.12.006_bib51"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 52,
+      "cited": null,
+      "key": "10.1016/j.compstruc.2009.12.006_bib52"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 53,
+      "cited": "10.2514/3.25229",
+      "key": "10.1016/j.compstruc.2009.12.006_bib53"
+    },
+    {
+      "citing": "10.1016/j.compstruc.2009.12.006",
+      "position": 54,
+      "cited": "10.1016/s0045-7825(01)00302-4",
+      "key": "10.1016/j.compstruc.2009.12.006_bib54"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 1,
+      "cited": null,
+      "key": "1",
+      "author": "Hebroni, P.",
+      "year": "1939",
+      "article-title": "Sur les inverses des éléments dérivables dans un anneau abstrait",
+      "journal-title": "C. R. Acad. Sci. Paris"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 2,
+      "cited": null,
+      "key": "2",
+      "author": "Babuška, Ivo",
+      "year": "1972",
+      "article-title": "Survey lectures on the mathematical foundations of the finite element method"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 3,
+      "cited": "10.1090/conm/204/02620",
+      "key": "3"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 4,
+      "cited": null,
+      "key": "4"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 5,
+      "cited": "10.1137/s0036144593251710",
+      "key": "5"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 6,
+      "cited": "10.1137/0720066",
+      "key": "6"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 7,
+      "cited": "10.2307/2008314",
+      "key": "7"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 8,
+      "cited": null,
+      "key": "8",
+      "author": "Bramble, James H.",
+      "year": "1993",
+      "volume-title": "Multigrid methods"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 9,
+      "cited": "10.2307/2938661",
+      "key": "9"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 10,
+      "cited": "10.2307/2938660",
+      "key": "10"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 11,
+      "cited": "10.2307/2008789",
+      "key": "11"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 12,
+      "cited": "10.2307/2008391",
+      "key": "12"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 13,
+      "cited": null,
+      "key": "13",
+      "author": "Bramble, James H.",
+      "year": "2000",
+      "article-title": "The analysis of multigrid methods"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 14,
+      "cited": null,
+      "key": "14",
+      "author": "Brezzi, F.",
+      "year": "1974",
+      "article-title": "On the existence, uniqueness and approximation of saddle-point problems arising from Lagrangian multipliers",
+      "journal-title": "Rev. Fran\\c{c}aise Automat. Informat. Recherche Op\\'{e}rationnelle S\\'{e}r. Rouge"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 15,
+      "cited": null,
+      "key": "15",
+      "author": "Deutsch, Frank",
+      "year": "1983",
+      "article-title": "Applications of von Neumann’s alternating projections algorithm"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 16,
+      "cited": null,
+      "key": "16",
+      "author": "Deutsch, Frank",
+      "year": "1983",
+      "article-title": "von Neumann’s alternating method: the rate of convergence"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 17,
+      "cited": null,
+      "key": "17",
+      "author": "Deutsch, Frank",
+      "year": "1985",
+      "article-title": "Rate of convergence of the method of alternating projections"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 18,
+      "cited": null,
+      "key": "18",
+      "author": "Deutsch, Frank",
+      "year": "1992",
+      "article-title": "The method of alternating orthogonal projections"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 19,
+      "cited": null,
+      "key": "19",
+      "author": "Dryja, Maksymilian",
+      "year": "1990",
+      "article-title": "Towards a unified theory of domain decomposition algorithms for elliptic problems"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 20,
+      "cited": null,
+      "key": "20",
+      "author": "Dryja, Maksymilian",
+      "year": "1991",
+      "article-title": "Multilevel additive methods for elliptic finite element problems"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 21,
+      "cited": null,
+      "key": "21",
+      "author": "Gilbert, J.",
+      "year": "1987",
+      "article-title": "Multigrid methods and the alternating algorithm"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 22,
+      "cited": "10.1007/bf01385707",
+      "key": "22"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 23,
+      "cited": "10.1007/s002110050115",
+      "key": "23"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 24,
+      "cited": "10.1007/978-3-662-02427-0",
+      "key": "24"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 25,
+      "cited": "10.1007/978-1-4612-4288-8",
+      "key": "25"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 26,
+      "cited": null,
+      "key": "26",
+      "author": "Halperin, Israel",
+      "year": "1962",
+      "article-title": "The product of projection operators",
+      "journal-title": "Acta Sci. Math. (Szeged)"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 27,
+      "cited": "10.1007/bf02551235",
+      "key": "27"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 28,
+      "cited": null,
+      "key": "28"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 29,
+      "cited": null,
+      "key": "29",
+      "author": "Smith, Barry F.",
+      "year": "1996",
+      "volume-title": "Domain decomposition"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 30,
+      "cited": null,
+      "key": "30",
+      "author": "Trottenberg, U.",
+      "year": "2001",
+      "volume-title": "Multigrid"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 31,
+      "cited": "10.2307/1968944",
+      "key": "31"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 32,
+      "cited": "10.1137/0729060",
+      "key": "32"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 33,
+      "cited": null,
+      "key": "33",
+      "author": "Widlund, Olof B.",
+      "year": "1992",
+      "article-title": "Some Schwarz methods for symmetric and nonsymmetric elliptic problems"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 34,
+      "cited": null,
+      "key": "34"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 35,
+      "cited": "10.1137/1034116",
+      "key": "35"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 36,
+      "cited": null,
+      "key": "36",
+      "author": "Xu, Jinchao",
+      "year": "1997",
+      "article-title": "An introduction to multilevel methods"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 37,
+      "cited": null,
+      "key": "37"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 38,
+      "cited": "10.1137/s0036144596306800",
+      "key": "38"
+    },
+    {
+      "citing": "10.1090/s0894-0347-02-00398-3",
+      "position": 39,
+      "cited": "10.1017/s0962492900002385",
+      "key": "39"
+    },
+    {
+      "citing": "10.1137/070710469",
+      "position": 1,
+      "cited": "10.1090/s0025-5718-1965-0198670-6",
+      "key": "R1"
+    },
+    {
+      "citing": "10.1137/070710469",
+      "position": 2,
+      "cited": "10.1090/s0025-5718-1967-0224273-2",
+      "key": "R2"
+    },
+    {
+      "citing": "10.1137/070710469",
+      "position": 3,
+      "cited": "10.1023/a:1011521413158",
+      "key": "R3"
+    },
+    {
+      "citing": "10.1137/070710469",
+      "position": 4,
+      "cited": "10.1090/s0025-5718-1974-0343581-1",
+      "key": "R4"
+    },
+    {
+      "citing": "10.1137/070710469",
+      "position": 5,
+      "cited": "10.1137/1019005",
+      "key": "R5"
+    },
+    {
+      "citing": "10.1137/070710469",
+      "position": 6,
+      "cited": "10.1137/1021091",
+      "key": "R6"
+    },
+    {
+      "citing": "10.1137/070710469",
+      "position": 7,
+      "cited": null,
+      "key": "R7"
+    },
+    {
+      "citing": "10.1137/070710469",
+      "position": 8,
+      "cited": "10.1016/0899-8248(90)90014-2",
+      "key": "R8"
+    },
+    {
+      "citing": "10.1137/070710469",
+      "position": 9,
+      "cited": null,
+      "key": "R9"
+    },
+    {
+      "citing": "10.1137/070710469",
+      "position": 10,
+      "cited": null,
+      "key": "R10"
+    },
+    {
+      "citing": "10.1137/070710469",
+      "position": 11,
+      "cited": "10.1016/0024-3795(89)90719-2",
+      "key": "R11"
+    },
+    {
+      "citing": "10.1137/070710469",
+      "position": 12,
+      "cited": "10.1016/s0096-3003(97)10157-6",
+      "key": "R12"
+    },
+    {
+      "citing": "10.1137/070710469",
+      "position": 13,
+      "cited": "10.1137/0716047",
+      "key": "R13"
+    },
+    {
+      "citing": "10.1137/070710469",
+      "position": 14,
+      "cited": "10.1145/355887.355890",
+      "key": "R14"
+    },
+    {
+      "citing": "10.1137/070710469",
+      "position": 15,
+      "cited": "10.1137/1.9781611970944",
+      "key": "R15"
+    },
+    {
+      "citing": "10.1137/070710469",
+      "position": 16,
+      "cited": "10.1080/10556789508805629",
+      "key": "R16"
+    },
+    {
+      "citing": "10.1137/070710469",
+      "position": 17,
+      "cited": "10.1007/bf02242278",
+      "key": "R17"
+    },
+    {
+      "citing": "10.1137/070710469",
+      "position": 18,
+      "cited": "10.1080/10556789208805512",
+      "key": "R18"
+    },
+    {
+      "citing": "10.1137/070710469",
+      "position": 19,
+      "cited": null,
+      "key": "R19",
+      "author": "Martinez J.M.",
+      "year": "1993",
+      "journal-title": "Comput. Appl. Math."
+    },
+    {
+      "citing": "10.1137/070710469",
+      "position": 20,
+      "cited": "10.1016/s0377-0427(00)00434-9",
+      "key": "R20"
+    },
+    {
+      "citing": "10.1137/070710469",
+      "position": 21,
+      "cited": null,
+      "key": "R21"
+    },
+    {
+      "citing": "10.1137/070710469",
+      "position": 22,
+      "cited": "10.1137/1.9780898719468",
+      "key": "R22"
+    },
+    {
+      "citing": "10.1137/070710469",
+      "position": 23,
+      "cited": "10.1137/1.9780898718003",
+      "key": "R23"
+    },
+    {
+      "citing": "10.1137/070710469",
+      "position": 24,
+      "cited": "10.1214/aoms/1177729893",
+      "key": "R24"
+    },
+    {
+      "citing": "10.1137/070710469",
+      "position": 25,
+      "cited": "10.1016/s0377-0427(00)00419-2",
+      "key": "R25"
+    },
+    {
+      "citing": "10.1137/070710469",
+      "position": 26,
+      "cited": null,
+      "key": "R26"
+    },
+    {
+      "citing": "10.1137/070710469",
+      "position": 27,
+      "cited": null,
+      "key": "R27"
+    },
+    {
+      "citing": "10.1137/070710469",
+      "position": 28,
+      "cited": "10.1017/cbo9780511615115",
+      "key": "R28"
+    },
+    {
+      "citing": "10.1137/070710469",
+      "position": 29,
+      "cited": "10.1016/j.compstruc.2006.11.006",
+      "key": "R29"
+    },
+    {
+      "citing": "10.1137/070710469",
+      "position": 30,
+      "cited": "10.1007/3-540-34596-5_1",
+      "key": "R30"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 1,
+      "cited": null,
+      "key": "R1"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 2,
+      "cited": null,
+      "key": "R2"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 3,
+      "cited": "10.1137/0720004",
+      "key": "R3"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 4,
+      "cited": "10.1016/b978-0-12-100560-3.50023-8",
+      "key": "R4"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 5,
+      "cited": null,
+      "key": "R5"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 6,
+      "cited": "10.1007/bf01396415",
+      "key": "R6"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 7,
+      "cited": "10.1016/b978-0-12-141050-6.50023-4",
+      "key": "R7"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 8,
+      "cited": "10.1016/0024-3795(74)90066-4",
+      "key": "R8"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 9,
+      "cited": "10.1016/b978-0-12-100560-3.50032-9",
+      "key": "R9"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 10,
+      "cited": "10.1137/0720045",
+      "key": "R10"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 11,
+      "cited": "10.1007/bf01399311",
+      "key": "R11"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 12,
+      "cited": "10.1007/bf01410102",
+      "key": "R12"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 13,
+      "cited": "10.1137/0905045",
+      "key": "R13"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 14,
+      "cited": null,
+      "key": "R14",
+      "author": "George J. Alan",
+      "year": "1981",
+      "volume-title": "Computer solution of large sparse positive definite systems"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 15,
+      "cited": null,
+      "key": "R15"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 16,
+      "cited": null,
+      "key": "R16",
+      "author": "Golub Gene H.",
+      "year": "1984",
+      "volume-title": "Computing methods in applied sciences and engineering, VI (Versailles, 1983)"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 17,
+      "cited": null,
+      "key": "R17",
+      "author": "Grisvard P.",
+      "year": "1985",
+      "volume-title": "Elliptic problems in nonsmooth domains"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 18,
+      "cited": "10.1016/0045-7949(80)90136-4",
+      "key": "R18"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 19,
+      "cited": "10.1090/psapm/006/0084178",
+      "key": "R19"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 20,
+      "cited": null,
+      "key": "R20",
+      "author": "Lions J. L.",
+      "year": "1972",
+      "volume-title": "Non-homogeneous boundary value problems and applications. Vol. I"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 21,
+      "cited": "10.1137/0716027",
+      "key": "R21"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 22,
+      "cited": null,
+      "key": "R22",
+      "author": "Luenberger D. G.",
+      "year": "1973",
+      "volume-title": "Introduction to Linear and Nonlinear Programming"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 23,
+      "cited": null,
+      "key": "R23",
+      "author": "Nečas J.",
+      "year": "1964",
+      "journal-title": "Rev. Roumaine Math. Pures Appl."
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 24,
+      "cited": "10.2307/2006065",
+      "key": "R24"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 25,
+      "cited": "10.1145/355945.355954",
+      "key": "R25"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 26,
+      "cited": "10.1090/s0025-5718-1976-0421102-4",
+      "key": "R26"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 27,
+      "cited": "10.1137/0901029",
+      "key": "R27"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 28,
+      "cited": "10.2514/3.1483",
+      "key": "R28"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 29,
+      "cited": null,
+      "key": "R29",
+      "author": "Przemieniecki J. S.",
+      "year": "1968",
+      "volume-title": "Theory of Matrix Structural Analysis"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 30,
+      "cited": "10.1016/b978-0-12-141050-6.50009-x",
+      "key": "R30"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 31,
+      "cited": null,
+      "key": "R31",
+      "author": "Stein Elias M.",
+      "year": "1970",
+      "volume-title": "Singular integrals and differentiability properties of functions"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 32,
+      "cited": "10.1007/978-1-4757-5592-3",
+      "key": "R32"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 33,
+      "cited": null,
+      "key": "R33",
+      "author": "Strang Gilbert",
+      "year": "1973",
+      "volume-title": "An analysis of the finite element method"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 34,
+      "cited": null,
+      "key": "R34",
+      "author": "Widlund Olof B.",
+      "year": "1984",
+      "volume-title": "Computing methods in applied sciences and engineering, VI (Versailles, 1983)"
+    },
+    {
+      "citing": "10.1137/0723075",
+      "position": 35,
+      "cited": null,
+      "key": "R35"
+    },
+    {
+      "citing": "10.1137/090750354",
+      "position": 1,
+      "cited": "10.2140/pjm.1966.16.1",
+      "key": "R1"
+    },
+    {
+      "citing": "10.1137/090750354",
+      "position": 2,
+      "cited": null,
+      "key": "R2"
+    },
+    {
+      "citing": "10.1137/090750354",
+      "position": 3,
+      "cited": "10.1090/s0025-5718-1967-0224273-2",
+      "key": "R3"
+    },
+    {
+      "citing": "10.1137/090750354",
+      "position": 4,
+      "cited": "10.1090/s0025-5718-04-01646-1",
+      "key": "R4"
+    },
+    {
+      "citing": "10.1137/090750354",
+      "position": 5,
+      "cited": "10.2514/6.2000-2328",
+      "key": "R5"
+    },
+    {
+      "citing": "10.1137/090750354",
+      "position": 6,
+      "cited": "10.1016/j.compstruc.2008.11.013",
+      "key": "R6"
+    },
+    {
+      "citing": "10.1137/090750354",
+      "position": 7,
+      "cited": null,
+      "key": "R7"
+    },
+    {
+      "citing": "10.1137/090750354",
+      "position": 8,
+      "cited": "10.1016/0899-8248(90)90014-2",
+      "key": "R8"
+    },
+    {
+      "citing": "10.1137/090750354",
+      "position": 9,
+      "cited": "10.1137/070710469",
+      "key": "R9"
+    },
+    {
+      "citing": "10.1137/090750354",
+      "position": 10,
+      "cited": null,
+      "key": "R10"
+    },
+    {
+      "citing": "10.1137/090750354",
+      "position": 11,
+      "cited": null,
+      "key": "R11"
+    },
+    {
+      "citing": "10.1137/090750354",
+      "position": 12,
+      "cited": null,
+      "key": "R12"
+    },
+    {
+      "citing": "10.1137/090750354",
+      "position": 13,
+      "cited": "10.1137/1.9780898718003",
+      "key": "R13"
+    },
+    {
+      "citing": "10.1137/090750354",
+      "position": 14,
+      "cited": "10.1137/0907058",
+      "key": "R14"
+    },
+    {
+      "citing": "10.1137/090750354",
+      "position": 15,
+      "cited": "10.1016/j.jmaa.2005.05.077",
+      "key": "R15"
+    },
+    {
+      "citing": "10.1137/090750354",
+      "position": 16,
+      "cited": "10.1017/cbo9780511615115",
+      "key": "R16"
+    },
+    {
+      "citing": "10.1137/090750354",
+      "position": 17,
+      "cited": "10.1016/j.compstruc.2006.11.006",
+      "key": "R17"
+    },
+    {
+      "citing": "10.1137/090750354",
+      "position": 18,
+      "cited": "10.1007/3-540-34596-5_1",
+      "key": "R18"
+    },
+    {
+      "citing": "10.1137/090750354",
+      "position": 19,
+      "cited": "10.1016/0024-3795(92)90444-f",
+      "key": "R19"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 1,
+      "cited": "10.1007/bf01409783",
+      "key": "R1"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 2,
+      "cited": "10.1137/0727092",
+      "key": "R2"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 3,
+      "cited": null,
+      "key": "R3",
+      "author": "Bakhvalov N.",
+      "year": "1966",
+      "journal-title": "Zh. Vychisl. Mat. i Mat. Fiz."
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 4,
+      "cited": null,
+      "key": "R4"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 5,
+      "cited": "10.1007/bf01462238",
+      "key": "R5"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 6,
+      "cited": "10.1137/0714055",
+      "key": "R6"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 7,
+      "cited": "10.1007/bf01388699",
+      "key": "R7"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 8,
+      "cited": "10.1007/bf02162087",
+      "key": "R8"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 9,
+      "cited": "10.1090/s0025-5718-1993-1146834-4",
+      "key": "R9"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 10,
+      "cited": "10.1090/s0025-5718-1987-0906174-x",
+      "key": "R10"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 11,
+      "cited": "10.1090/s0025-5718-1993-1176705-9",
+      "key": "R11"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 12,
+      "cited": "10.1090/s0025-5718-1986-0842125-3",
+      "key": "R12"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 13,
+      "cited": "10.1090/s0025-5718-1991-1079008-4",
+      "key": "R13"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 14,
+      "cited": "10.1090/s0025-5718-1991-1090464-8",
+      "key": "R14"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 15,
+      "cited": "10.1090/s0025-5718-1990-1023042-6",
+      "key": "R15"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 16,
+      "cited": "10.1090/s0025-5718-1991-1052086-4",
+      "key": "R16"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 17,
+      "cited": null,
+      "key": "R17",
+      "author": "Bramble J.",
+      "year": "1991",
+      "journal-title": "Math. Comp."
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 18,
+      "cited": null,
+      "key": "R18"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 19,
+      "cited": "10.1090/s0025-5718-1977-0431719-x",
+      "key": "R19"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 20,
+      "cited": "10.1137/0913013",
+      "key": "R20"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 21,
+      "cited": "10.1007/bf01396415",
+      "key": "R21"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 22,
+      "cited": null,
+      "key": "R22"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 23,
+      "cited": "10.1016/b978-0-12-407475-0.50022-x",
+      "key": "R23"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 24,
+      "cited": null,
+      "key": "R24",
+      "author": "Dryja M.",
+      "year": "1990",
+      "volume-title": "Third International Symposium on Domain Decomposition Methods for Partial Differential Equations (Houston, TX, 1989)"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 25,
+      "cited": null,
+      "key": "R25"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 26,
+      "cited": "10.1016/0041-5553(62)90031-9",
+      "key": "R26"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 27,
+      "cited": null,
+      "key": "R27",
+      "author": "Golub G.",
+      "year": "1983",
+      "volume-title": "Matrix computations"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 28,
+      "cited": "10.1137/1031003",
+      "key": "R28"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 29,
+      "cited": "10.1007/978-3-662-02427-0",
+      "key": "R29"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 30,
+      "cited": null,
+      "key": "R30",
+      "author": "Hageman L.",
+      "year": "1981",
+      "volume-title": "Applied iterative methods"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 31,
+      "cited": "10.6028/jres.049.044",
+      "key": "R31"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 32,
+      "cited": "10.1137/0611029",
+      "key": "R32"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 33,
+      "cited": null,
+      "key": "R33"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 34,
+      "cited": "10.1137/0721045",
+      "key": "R34"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 35,
+      "cited": null,
+      "key": "R35"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 36,
+      "cited": null,
+      "key": "R36",
+      "author": "Matsokin A. M.",
+      "year": "1985",
+      "journal-title": "Soviet Math."
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 37,
+      "cited": "10.1137/1.9781611971057",
+      "key": "R37"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 38,
+      "cited": "10.1137/1.9781611971026",
+      "key": "R38"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 39,
+      "cited": "10.1090/s0025-5718-1983-0701623-0",
+      "key": "R39"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 40,
+      "cited": null,
+      "key": "R40"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 41,
+      "cited": null,
+      "key": "R41"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 42,
+      "cited": "10.4171/zaa/380",
+      "key": "R42"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 43,
+      "cited": null,
+      "key": "R43"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 44,
+      "cited": "10.1007/978-3-642-50665-9",
+      "key": "R44"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 45,
+      "cited": null,
+      "key": "R45"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 46,
+      "cited": null,
+      "key": "R46",
+      "author": "Tong C.",
+      "year": "1990",
+      "volume-title": "Multilevel filtering elliptic preconditioners: extensions to more general elliptic problems"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 47,
+      "cited": null,
+      "key": "R47",
+      "author": "Varga R.",
+      "year": "1962",
+      "volume-title": "Matrix iterative analysis"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 48,
+      "cited": null,
+      "key": "R48"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 49,
+      "cited": null,
+      "key": "R49"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 50,
+      "cited": null,
+      "key": "R50",
+      "author": "Xu Jinchao",
+      "year": "1991",
+      "journal-title": "Math. Comp."
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 51,
+      "cited": null,
+      "key": "R51"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 52,
+      "cited": "10.1137/0729020",
+      "key": "R52"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 53,
+      "cited": null,
+      "key": "R53"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 54,
+      "cited": "10.1090/s0025-5718-1992-1134741-1",
+      "key": "R54"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 55,
+      "cited": null,
+      "key": "R55"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 56,
+      "cited": "10.1007/bf01389538",
+      "key": "R56"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 57,
+      "cited": "10.1007/bf01385617",
+      "key": "R57"
+    },
+    {
+      "citing": "10.1137/1034116",
+      "position": 58,
+      "cited": null,
+      "key": "R58"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 1,
+      "cited": "10.1137/0723075",
+      "key": "R1"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 2,
+      "cited": null,
+      "key": "R2"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 3,
+      "cited": "10.1090/conm/218/03034",
+      "key": "R3"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 4,
+      "cited": "10.1017/s0962492900002427",
+      "key": "R4"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 5,
+      "cited": null,
+      "key": "R5",
+      "author": "Charton Philippe",
+      "year": "1991",
+      "journal-title": "C. R. Acad. Sci. Paris Sér. I Math."
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 6,
+      "cited": "10.1090/conm/218/03035",
+      "key": "R6"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 7,
+      "cited": "10.1137/s1064827595286797",
+      "key": "R7"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 8,
+      "cited": null,
+      "key": "R8",
+      "author": "Després Bruno",
+      "year": "1990",
+      "journal-title": "C. R. Acad. Sci. Paris Sér. I Math."
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 9,
+      "cited": null,
+      "key": "R9"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 10,
+      "cited": "10.1016/s0168-9274(98)00019-1",
+      "key": "R10"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 11,
+      "cited": "10.1002/nme.76",
+      "key": "R11"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 12,
+      "cited": null,
+      "key": "R12"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 13,
+      "cited": "10.1002/nme.1620320604",
+      "key": "R13"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 14,
+      "cited": null,
+      "key": "R14"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 15,
+      "cited": null,
+      "key": "R15"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 16,
+      "cited": "10.1016/s0764-4442(01)02084-5",
+      "key": "R16"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 17,
+      "cited": "10.1016/s1631-073x(03)00009-8",
+      "key": "R17"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 18,
+      "cited": null,
+      "key": "R18"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 19,
+      "cited": null,
+      "key": "R19"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 20,
+      "cited": "10.1137/s003614290139559x",
+      "key": "R20"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 21,
+      "cited": null,
+      "key": "R21"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 22,
+      "cited": "10.1137/s1064827501387012",
+      "key": "R22"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 23,
+      "cited": "10.1137/s1064827596305337",
+      "key": "R23"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 24,
+      "cited": "10.1016/0893-9659(88)90097-3",
+      "key": "R24"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 25,
+      "cited": null,
+      "key": "R25"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 26,
+      "cited": null,
+      "key": "R26"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 27,
+      "cited": null,
+      "key": "R27"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 28,
+      "cited": "10.1016/s0167-739x(00)00072-8",
+      "key": "R28"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 29,
+      "cited": null,
+      "key": "R29"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 30,
+      "cited": null,
+      "key": "R30"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 31,
+      "cited": null,
+      "key": "R31"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 32,
+      "cited": "10.1142/s0218202596000183",
+      "key": "R32"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 33,
+      "cited": "10.1142/s021820259500005x",
+      "key": "R33"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 34,
+      "cited": null,
+      "key": "R34"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 35,
+      "cited": "10.1093/oso/9780198501787.001.0001",
+      "key": "R35"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 36,
+      "cited": null,
+      "key": "R36",
+      "author": "Schwarz H. A.",
+      "year": "1870",
+      "journal-title": "Vierteljahrsschrift der Naturforschenden Gesellschaft in Zürich"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 37,
+      "cited": null,
+      "key": "R37"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 38,
+      "cited": "10.1137/0917057",
+      "key": "R38"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 39,
+      "cited": "10.1137/0913032",
+      "key": "R39"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 40,
+      "cited": "10.1137/1034116",
+      "key": "R40"
+    },
+    {
+      "citing": "10.1137/s0036142903425409",
+      "position": 41,
+      "cited": "10.1137/s0036144596306800",
+      "key": "R41"
+    },
+    {
+      "citing": "10.1137/s1064827502412887",
+      "position": 1,
+      "cited": null,
+      "key": "R1",
+      "author": "Przemieniecki J.",
+      "year": "1985",
+      "volume-title": "Theory of matrix structural analysis"
+    },
+    {
+      "citing": "10.1137/s1064827502412887",
+      "position": 2,
+      "cited": "10.1002/cnm.1640090307",
+      "key": "R2"
+    },
+    {
+      "citing": "10.1137/s1064827502412887",
+      "position": 3,
+      "cited": null,
+      "key": "R3"
+    },
+    {
+      "citing": "10.1137/s1064827502412887",
+      "position": 4,
+      "cited": "10.1002/nme.1620320604",
+      "key": "R4"
+    },
+    {
+      "citing": "10.1137/s1064827502412887",
+      "position": 5,
+      "cited": "10.1016/s0045-7825(97)00146-1",
+      "key": "R5"
+    },
+    {
+      "citing": "10.1137/s1064827502412887",
+      "position": 6,
+      "cited": "10.1002/1099-1506(200010/12)7:7/8<687::aid-nla219>3.0.co;2-s",
+      "key": "R6"
+    },
+    {
+      "citing": "10.1137/s1064827502412887",
+      "position": 7,
+      "cited": "10.1137/s0036142995291019",
+      "key": "R7"
+    },
+    {
+      "citing": "10.1137/s1064827502412887",
+      "position": 8,
+      "cited": null,
+      "key": "R8",
+      "author": "Smith Barry",
+      "year": "1996",
+      "volume-title": "Domain decomposition"
+    },
+    {
+      "citing": "10.1137/s1064827502412887",
+      "position": 9,
+      "cited": null,
+      "key": "R9"
+    },
+    {
+      "citing": "10.1137/s1064827502412887",
+      "position": 10,
+      "cited": null,
+      "key": "R10"
+    },
+    {
+      "citing": "10.1137/s1064827502412887",
+      "position": 11,
+      "cited": null,
+      "key": "R10"
+    },
+    {
+      "citing": "10.1137/s1064827502412887",
+      "position": 12,
+      "cited": null,
+      "key": "R11"
+    },
+    {
+      "citing": "10.1137/s1064827502412887",
+      "position": 13,
+      "cited": "10.1137/s1064827599352495",
+      "key": "R12"
+    },
+    {
+      "citing": "10.1137/s1064827502412887",
+      "position": 14,
+      "cited": null,
+      "key": "R13",
+      "author": "Golub Gene",
+      "year": "1989",
+      "volume-title": "Matrix computations"
+    },
+    {
+      "citing": "10.1137/s1064827502412887",
+      "position": 15,
+      "cited": null,
+      "key": "R14"
+    },
+    {
+      "citing": "10.1137/s1064827502412887",
+      "position": 16,
+      "cited": null,
+      "key": "R14"
+    }
+  ],
+  "unresolved": [
+    "10.2307/2008314",
+    "10.2307/2008789",
+    "10.2307/2938660",
+    "10.2307/2938661"
+  ]
+}

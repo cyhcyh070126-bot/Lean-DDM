@@ -1,0 +1,63 @@
+import Lean
+import DDM
+
+/- Traverse the imported environment, not source tokens. Keep generated helpers
+in the export. A reader can collapse them but never invent a direct edge. -/
+open Lean Elab Command
+
+private def kindLabel : ConstantInfo → String
+  | .thmInfo _ => "theorem"
+  | .defnInfo _ => "definition"
+  | .inductInfo _ => "inductive"
+  | .ctorInfo _ => "constructor"
+  | .recInfo _ => "recursor"
+  | .opaqueInfo _ => "opaque"
+  | .axiomInfo _ => "axiom"
+  | .quotInfo _ => "quotient"
+
+private def ordered (xs : Array Name) := (xs.map Name.toString).qsort (· < ·)
+
+run_cmd do
+  let env ← getEnv
+  let mut records : Array (String × Json) := #[]
+  for (name, ci) in env.constants do
+    let some idx := env.getModuleIdxFor? name | continue
+    let mod := env.header.moduleNames[idx.toNat]!
+    unless mod == `DDM || mod.getRoot == `DDM do continue
+    let axs ← Lean.collectAxioms name
+    for ax in axs do
+      unless #[`propext,`Classical.choice,`Quot.sound].contains ax do
+        throwError "Unexpected axiom in {name}: {ax}"
+    let args := ci.type.getUsedConstants
+    let body := match ci with
+      | .thmInfo t => t.value.getUsedConstants
+      | .defnInfo d => d.value.getUsedConstants
+      | .opaqueInfo o => o.value.getUsedConstants
+      | _ => #[]
+    let statement ← liftTermElabM do
+      return (← Meta.ppExpr ci.type).pretty
+    let pos ← findDeclarationRanges? name
+    let line := pos.map (·.selectionRange.pos.line)
+    let entry := Json.mkObj [
+      ("id",toJson name.toString), ("module",toJson mod.toString),
+      ("kind",toJson (kindLabel ci)), ("type",toJson statement),
+      ("line",toJson line), ("axioms",toJson (ordered axs)),
+      ("typeRefs",toJson (ordered args)), ("bodyRefs",toJson (ordered body))]
+    records := records.push (name.toString,entry)
+  if records.isEmpty then throwError "No DDM declarations found"
+  let sorted := records.qsort (fun a b => a.1 < b.1)
+  IO.FS.writeFile "Verification/kernel.json" ((Json.arr (sorted.map Prod.snd)).compress ++ "\n")
+  IO.println s!"Audited {records.size} declarations in DDM modules."
+
+#print axioms FEMNO.convergence_iff
+#print axioms FEMNO.Interface.guarded_error
+#print axioms FEMNO.Pair.certified
+#print axioms DDM.Schur.minimum
+#print axioms DDM.Schur.condensation
+#print axioms DDM.Interface.schur_fixed
+#print axioms DDM.Projection.cea
+#print axioms DDM.Projection.converge
+#print axioms DDM.Robust.sharp
+#print axioms DDM.Coupling.symmetric_threshold
+#print axioms DDM.Coupling.dn_limit
+#print axioms DDM.Acceleration.bias_survives

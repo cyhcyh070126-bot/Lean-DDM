@@ -1,0 +1,75 @@
+"""Build a minimal Crossref one-hop metadata index. No PDFs or abstracts archived.
+Usage: python Scripts/references.py PATH_TO_LOCAL_CACHE [--refresh]
+The bundled JSON is a frozen snapshot. Network refresh is optional.
+"""
+from pathlib import Path
+from urllib import request, parse
+import argparse, hashlib, json, time, re, html
+ROOT = Path(__file__).resolve().parents[1]
+seeds = """10.1137/1034116 10.1137/0723075 10.1090/s0894-0347-02-00398-3
+10.1002/nme.1620320604 10.1137/s0036142903425409 10.1016/j.cma.2026.119365
+10.1007/s00466-008-0255-5 10.1016/j.compstruc.2009.12.006 10.1016/j.cma.2019.112810
+10.1137/070710469 10.1007/b137868 10.1137/s1064827502412887 10.1137/090750354""".split()
+
+def clean(t):
+    return ' '.join(html.unescape(re.sub(r'<[^>]+>', '', t)).split())
+
+def summary(r):
+    first = lambda k: clean((r.get(k) or [''])[0])
+    return dict(doi=r['DOI'].lower(), title=first('title'), venue=first('container-title'),
+                authors=[(a.get('given','')+' '+a.get('family',a.get('name',''))).strip()
+                         for a in r.get('author') or []],
+                year=((r.get('issued') or {}).get('date-parts') or [[None]])[0][0],
+                pages=r.get('page') or '', kind=r['type'])
+
+def build(folder,refresh):
+    folder.mkdir(exist_ok=True, parents=True)
+    raw = {}
+    for f in sorted(f for n in ('biblio','titles','metadata') for f in (folder/n).glob('*.json')):
+        data = json.loads(f.read_text(encoding='utf8'))
+        raw[data['DOI'].lower()] = data
+    def load(doi):
+        if doi not in raw and refresh:
+            time.sleep(1.1)
+            uri = 'https://api.crossref.org/works/'+parse.quote(doi,safe='/')
+            try:
+                with request.urlopen(request.Request(uri,headers={'User-Agent':'Lean-DDM/0.1'}),timeout=20) as resp:
+                    data = json.load(resp)['message']
+                if data['DOI'].lower() != doi:
+                    print('Check DOI alias',doi)
+                    return
+                raw[doi] = data
+                p = folder/'metadata'
+                p.mkdir(exist_ok=True)
+                (p/(hashlib.sha256(doi.encode()).hexdigest()+'.json')).write_text(json.dumps(data))
+            except (OSError,ValueError) as exc:
+                print(doi,exc)
+                if getattr(exc,'code',None)==429: time.sleep(65)
+        return raw.get(doi)
+    references = []
+    for doi in sorted(seeds):
+        doc = load(doi)
+        if not doc: raise SystemExit('Missing seed '+doi)
+        for j,ref in enumerate(doc.get('reference',[]),1):
+            target = (ref.get('DOI') or '').lower()
+            record = dict(citing=doi,position=j,cited=target or None,key=ref.get('key',''))
+            if not target:
+                for k in ('author','year','article-title','volume-title','journal-title'):
+                    if ref.get(k): record[k]=clean(ref[k])
+            references.append(record)
+    targets = sorted({r['cited'] for r in references if r['cited']} | set(seeds))
+    entries = [summary(doc) for doi in targets if (doc:=load(doi))]
+    missing = sorted(set(targets) - {e['doi'] for e in entries})
+    result = dict(provider='Crossref REST /works/{doi}',coverage='metadata only',seeds=seeds,
+                  entries=entries,citations=references,unresolved=missing)
+    dest = ROOT/'References'/'crossref.json'
+    dest.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n',encoding='utf8',newline='\n')
+    print(len(entries),'metadata records,', len(references),'references,',
+          sum(bool(r['cited']) for r in references),'DOI links,',len(missing),'unresolved DOIs')
+
+if __name__ == '__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('folder',type=Path)
+    parser.add_argument('--refresh',action='store_true')
+    a=parser.parse_args()
+    build(a.folder,a.refresh)

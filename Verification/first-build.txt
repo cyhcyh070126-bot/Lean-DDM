@@ -1,0 +1,18 @@
+ℹ [4401/4453] Replayed DDM.Interface
+info: DDM/Interface.lean:69:2: Try this:
+  [apply] abel_nf
+✔ [5054/5056] Built DDM (11s)
+Build completed successfully (5056 jobs).
+Audited 252 declarations in DDM modules.
+'FEMNO.convergence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FEMNO.Interface.guarded_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FEMNO.Pair.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Schur.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Schur.condensation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Interface.schur_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Projection.cea' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Projection.converge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Robust.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Coupling.symmetric_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Coupling.dn_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Acceleration.bias_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
