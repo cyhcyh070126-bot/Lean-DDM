@@ -30,6 +30,16 @@ rows = {
     "DDM.Robust": ("Sharp slope bound", 622, 1185),
     "DDM.Bar": ("Two subdomains", 346, 1292),
     "DDM.Error": ("Inexact iterations", 550, 1415),
+    "DDM.Alternating": ("Schwarz 1870", 73, 170),
+    "DDM.Strips": ("Overlapping strips", 142, 388),
+    "DDM.Maximum": ("Maximum principle", 69, 698),
+    "DDM.Robin": ("Robin transmission", 1071, 318),
+    "DDM.Parallel": ("Parallel Schwarz", 934, 693),
+    "DDM.Schwarz": ("Alternating Schwarz", 148, 1076),
+    "DDM.Poisson": ("Classical Poisson", 116, 1370),
+    "DDM.Conventions": ("Relaxation weights", 225, 771),
+    "DDM.Dual": ("Dual flux iteration", 1088, 977),
+    "DDM.Transmission": ("Neumann correction", 888, 1345),
 }
 D, _, _ = extract(Path.cwd())
 K = json.loads(Path("Verification/kernel.json").read_text(encoding="utf-8"))

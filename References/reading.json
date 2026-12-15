@@ -1,19 +1,24 @@
 [
   {
     "id": "schwarz",
+    "url": "https://www.e-rara.ch/download/pdf/29398852.pdf",
+    "pages": 17,
+    "sha256": "b7c4db7f08b0bb2e2f11b80163bb0dbf9360ab1cf331a87b905725f5829e7bb6",
     "year": 1870,
     "title": "H. A. Schwarz · Ueber einen Grenzübergang durch alternirendes Verfahren",
-    "url": "https://www.e-rara.ch/zut/content/zoom/29398855?query=Schwarz",
-    "level": "书目",
-    "location": "1870 年印本，Zürich 卷 15，272–286 页，未逐页校读"
+    "level": "原文定位",
+    "location": "印本 pp. 275–280，辅助界、圆与正方形、奇偶增量及重叠区拼合。ETH 10.3931/e-rara-119443。",
+    "doi": "10.3931/e-rara-119443"
   },
   {
     "id": "history",
+    "url": "https://www.unige.ch/~gander/Preprints/SchwarzHistorical.pdf",
+    "pages": 28,
+    "sha256": "d75fb2f7d8785a7e0b634b632ddc6150075de583212de248956a481ba71ae2a9",
     "year": 2008,
     "title": "M. J. Gander · Schwarz Methods over the Course of Time",
-    "url": "https://unige.ch/~gander/Preprints/SchwarzHistorical.pdf",
-    "level": "原文节选",
-    "location": "ETNA 31, 228–255，导言及一维误差传播"
+    "level": "原文定位",
+    "location": "作者稿 §2.1 式 (2.2)，§2.2 及 §4.1 式 (4.1)。后者采用顺序 Robin 传递。ETNA 31, 228–255。"
   },
   {
     "id": "cea",
@@ -190,5 +195,138 @@
     "url": "https://arxiv.org/abs/1910.03193",
     "level": "摘要",
     "location": "分支与主干的研究背景，按预印本年份标注。这里使用固定网格小型算例。"
+  },
+  {
+    "id": "li1",
+    "url": "https://www.ddm.org/DD01/On_the_Schwarz_Alternating_Method._I.pdf",
+    "pages": 42,
+    "sha256": "39e1c4332bfe7a9da309dc7e980e6eaddce947649a08db3df8289a37f0152fe6",
+    "year": 1988,
+    "title": "P.-L. Lions · On the Schwarz Alternating Method I",
+    "level": "原文定位",
+    "location": "pp. 4–5，式 (3)–(11)，从轮流边值问题到正交补上的投影。"
+  },
+  {
+    "id": "li2",
+    "url": "https://www.ddm.org/DD02/On_the_Schwarz_Alternating_Method_2_Stochastic_Interpretation_and_Order_properties.pdf",
+    "pages": 24,
+    "sha256": "74aa94151378c609eac5ce12efe9e09bd65e74ea38b6c9c98d222822c607bc78",
+    "year": 1989,
+    "title": "P.-L. Lions · On the Schwarz Alternating Method II: Stochastic Interpretation and Order Properties",
+    "level": "原文定位",
+    "location": "pp. 49、51–52，第 2 节 Proposition 2，式 (12)–(13)。本库直接在矩形上推导显式界。"
+  },
+  {
+    "id": "bourg",
+    "url": "https://www.ddm.org/DD02/Variational_Formulation_and_Algrithm_for_Trace_Operator_in_Domain_Decomposition_Calcula.pdf",
+    "pages": 14,
+    "sha256": "9b9cd38563183b6955bb650c6b35205352bf5bbf56586f73ad8f8e90ef97cf35",
+    "year": 1989,
+    "title": "J.-F. Bourgat, R. Glowinski, P. Le Tallec, M. Vidrascu · Variational Formulation and Algorithm for Trace Operator in Domain Decomposition Calculations",
+    "level": "原文定位",
+    "location": "pp. 3、5，取两侧外向通量和的一半作为校正载荷，更新权重为 ρ。"
+  },
+  {
+    "id": "li3",
+    "url": "https://www.ddm.org/DD03/On_the_Schwarz_Alternating_Method_III_A_Variant_for_Nonoverlapping_Subdomains_(Lions).pdf",
+    "pages": 22,
+    "sha256": "572a24ee7501f45b05dfeb1dbca6f6cd2b66a4474d3039e8dbd3fd753c72df5f",
+    "year": 1990,
+    "title": "P.-L. Lions · On the Schwarz Alternating Method III: A Variant for Nonoverlapping Subdomains",
+    "level": "原文定位",
+    "location": "pp. 205–208，II (1)–(10)，III Theorem 1。式 (4) 取邻域旧值。一般弱收敛不在已证范围。"
+  },
+  {
+    "id": "chain",
+    "url": "https://etna.ricam.oeaw.ac.at/vol.49.2018/pp210-243.dir/pp210-243.pdf",
+    "pages": 34,
+    "sha256": "8a1f189c8b1667f25495504b3dd786a6440e6e84891800fb7e5a445f07b9ccfb",
+    "year": 2018,
+    "title": "G. Ciaramella & M. J. Gander · Analysis of the Parallel Schwarz Method for Growing Chains of Fixed-Sized Subdomains, Part III",
+    "level": "原文定位",
+    "location": "p. 220，Theorem 2.6，闭和与有界分解等价。全文的多域链常数尚未移植。",
+    "doi": "10.1553/etna_vol49s210"
+  },
+  {
+    "id": "fourier",
+    "url": "https://arxiv.org/pdf/2511.01616",
+    "pages": 25,
+    "sha256": "2b9406db3dc5bc66329b3eb944a2c0d7d2672a7cae08c8038b2b178c7d419beb",
+    "year": 2025,
+    "title": "A. Reusken · Analysis of a Schwarz-Fourier domain decomposition method",
+    "level": "预印本定位",
+    "location": "arXiv 2511.01616，Theorem 5.3，式 (5.7)–(5.9)。投影后的最大值控制只适用于指定内部区域。"
+  },
+  {
+    "id": "inexact26",
+    "url": "https://arxiv.org/pdf/2610.13793",
+    "pages": 15,
+    "sha256": "60ef8c27f7c16baa2e7ff4901a41c98af5ce1bad335ba585c0f998c56c15d47e",
+    "year": 2026,
+    "title": "N. Ghosh · Analysis of an inexact Schwarz domain decomposition method in 3D",
+    "level": "预印本定位",
+    "location": "arXiv 2610.13793，Theorem 5.3，式 (5.13)–(5.15)。三维球谐截断的适用半径另有限制。"
+  },
+  {
+    "id": "g7",
+    "url": "https://www.unige.ch/~gander/Preprints/7Things.pdf",
+    "pages": 46,
+    "sha256": "3e0ffe6d8c1756d022078617326c5647c5c36098deda06839fcdd38ceb2035f1",
+    "year": 2026,
+    "title": "M. J. Gander · Seven Things I Would Have Liked to Have Known When Starting to Work on Domain Decomposition",
+    "level": "原文定位",
+    "location": "以作者稿为准，§§2.1–2.4，pp. 8–16，式 (1)–(17)。出版年按章节 DOI，印刷版页码 99–144。",
+    "doi": "10.1007/978-3-032-17810-7_5"
+  },
+  {
+    "id": "fqz",
+    "year": 1988,
+    "title": "Daniele Funaro, Alfio Quarteroni, Paola Zanolli · An Iterative Procedure with Interface Relaxation for Domain Decomposition Methods",
+    "level": "书目核验",
+    "url": "https://doi.org/10.1137/0725069",
+    "doi": "10.1137/0725069",
+    "location": "界面松弛论文，SIAM J. Numer. Anal. 25，1213–1236。按出版社卷号，非 Gander 参考条目中的 35。"
+  },
+  {
+    "id": "origins",
+    "year": 2014,
+    "title": "Martin J. Gander, Gerhard Wanner · The Origins of the Alternating Schwarz Method",
+    "level": "书目核验",
+    "url": "https://doi.org/10.1007/978-3-319-05789-7_46",
+    "doi": "10.1007/978-3-319-05789-7_46",
+    "location": "历史脉络，pp. 487–495。"
+  },
+  {
+    "id": "zan",
+    "year": 1987,
+    "title": "P. Zanolli · Domain decomposition algorithms for spectral methods",
+    "level": "书目核验",
+    "url": "https://doi.org/10.1007/bf02679107",
+    "doi": "10.1007/bf02679107",
+    "location": "Calcolo 24，201–240。登记年和综述 [76] 的年份存在差异。"
+  },
+  {
+    "id": "mvt",
+    "year": null,
+    "title": "Mathlib · exists_hasDerivAt_eq_slope",
+    "location": "exists_hasDerivAt_eq_slope",
+    "level": "源码核对",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Calculus/Deriv/MeanValue.lean"
+  },
+  {
+    "id": "ftc",
+    "year": null,
+    "title": "Mathlib · intervalIntegral.integral_hasDerivAt_right",
+    "location": "intervalIntegral.integral_hasDerivAt_right",
+    "level": "源码核对",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean"
+  },
+  {
+    "id": "geometric",
+    "year": null,
+    "title": "Mathlib · cauchySeq_of_le_geometric 与 dist_le_of_le_geometric_of_tendsto",
+    "location": "cauchySeq_of_le_geometric 与 dist_le_of_le_geometric_of_tendsto",
+    "level": "源码核对",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/SpecificLimits/Basic.lean"
   }
 ]

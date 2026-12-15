@@ -233,5 +233,740 @@
     "formula": "M = GᵀG  ⇒  M ⪰ 0  ⇒  线性误差界",
     "assumptions": "N 正定，M 是由 N、P−D 和 β²N 组成的对称分块矩阵，具有给定的精确 Gram 分解。",
     "argument": "Gram 矩阵必半正定，再由分块证书得到离线条件。"
+  },
+  "DDM.Poisson.Solves": {
+    "formula": "u″=f",
+    "assumptions": "f 在实直线上连续，l<r。端点取普通导数。",
+    "argument": "要求每点一阶可微，且一阶导有指定导数。"
+  },
+  "DDM.Poisson.integral": {
+    "formula": "I f(x)=∫₀ˣ f(t)dt",
+    "assumptions": "f 在实直线上连续，l<r。端点取普通导数。",
+    "argument": "对负上限同样使用有向区间积分。"
+  },
+  "DDM.Poisson.base": {
+    "formula": "p=I(I f)",
+    "assumptions": "f 在实直线上连续，l<r。端点取普通导数。",
+    "argument": "两次积分后再添加仿射函数。"
+  },
+  "DDM.Poisson.slopeD": {
+    "formula": "m=[z−p(r)−y+p(l)]/(r−l)",
+    "assumptions": "f 在实直线上连续，l<r。端点取普通导数。",
+    "argument": "由端点差求斜率。"
+  },
+  "DDM.Poisson.solve": {
+    "formula": "u=p+y−p(l)+(x−l)m",
+    "assumptions": "f 在实直线上连续，l<r。端点取普通导数。",
+    "argument": "常数项匹配左端，斜率匹配右端。"
+  },
+  "DDM.Poisson.primitive": {
+    "formula": "D(I f)=f",
+    "assumptions": "f 连续，仿射修正的斜率和截距任意。",
+    "argument": "连续性给出区间可积、局部可测及端点连续。"
+  },
+  "DDM.Poisson.base_deriv": {
+    "formula": "p′=I f",
+    "assumptions": "f 连续，仿射修正的斜率和截距任意。",
+    "argument": "第一层原函数可微故连续，再用一次基本定理。"
+  },
+  "DDM.Poisson.shifted_deriv": {
+    "formula": "D[p+c+(x−s)m]=I f+m",
+    "assumptions": "f 连续，仿射修正的斜率和截距任意。",
+    "argument": "把仿射项的常斜率和原函数相加。"
+  },
+  "DDM.Poisson.shifted": {
+    "formula": "D²[p+c+(x−s)m]=f",
+    "assumptions": "f 连续，仿射修正的斜率和截距任意。",
+    "argument": "再求导时常斜率消失。"
+  },
+  "DDM.Poisson.equation": {
+    "formula": "D²U=f",
+    "assumptions": "f 连续，仿射修正的斜率和截距任意。",
+    "argument": "对修正公式取由两端数据决定的常数。"
+  },
+  "DDM.Poisson.at_left": {
+    "formula": "U(l)=y",
+    "assumptions": "端值任意。右端恢复要求 l<r，限制要求子区间被包含。",
+    "argument": "在左端仿射项为零。"
+  },
+  "DDM.Poisson.at_right": {
+    "formula": "U(r)=z",
+    "assumptions": "端值任意。右端恢复要求 l<r，限制要求子区间被包含。",
+    "argument": "由正区间长度消去斜率分母。"
+  },
+  "DDM.Poisson.restrict": {
+    "formula": "[a,b]⊆[l,r] ⇒ 方程在子区间成立",
+    "assumptions": "端值任意。右端恢复要求 l<r，限制要求子区间被包含。",
+    "argument": "逐点使用区间包含。"
+  },
+  "DDM.Poisson.constant_slope": {
+    "formula": "u(r)−u(l)=(r−l)m",
+    "assumptions": "两个经典解的源项相同，x 在闭区间。涉及除法时 l<r。",
+    "argument": "各点导数均为 m。分开处理退化区间和正长度区间。"
+  },
+  "DDM.Poisson.gradient_gap": {
+    "formula": "(u′−v′)(x)=(u′−v′)(l)",
+    "assumptions": "两个经典解的源项相同，x 在闭区间。涉及除法时 l<r。",
+    "argument": "对一阶导之差使用零斜率结论。"
+  },
+  "DDM.Poisson.affine_gap": {
+    "formula": "e(x)−e(l)=(x−l)e′(l)",
+    "assumptions": "两个经典解的源项相同，x 在闭区间。涉及除法时 l<r。",
+    "argument": "对 e=u−v 再用一次常斜率公式。"
+  },
+  "DDM.Poisson.slope_gap": {
+    "formula": "e′(x)=[e(r)−e(l)]/(r−l)",
+    "assumptions": "两个经典解的源项相同，x 在闭区间。涉及除法时 l<r。",
+    "argument": "把仿射表达在右端取值并除以区间长度。"
+  },
+  "DDM.Poisson.interpolation": {
+    "formula": "e(x)=[(r−x)e(l)+(x−l)e(r)]/(r−l)",
+    "assumptions": "两个经典解的源项相同，x 在闭区间。涉及除法时 l<r。",
+    "argument": "把导数差代回仿射表达。"
+  },
+  "DDM.Poisson.unique": {
+    "formula": "e(l)=e(r)=0 ⇒ e=0",
+    "assumptions": "两个经典解的源项相同，x 在闭区间。涉及除法时 l<r。",
+    "argument": "线性插值两项分别消失。相等仅指区间内。"
+  },
+  "DDM.Poisson.dirichlet": {
+    "formula": "给定 y,z，存在唯一的区间解",
+    "assumptions": "f 连续，l<r，两端值任意。区间外不主张唯一性。",
+    "argument": "对连续 f，用二次积分构造解，再由解差公式证明唯一。"
+  },
+  "DDM.Schwarz.advance": {
+    "formula": "T(t)=U[b,L](U[0,a](g,t)(b),h)(a)",
+    "assumptions": "0<b≤a<L，外边界值 g,h，初始右域在 a 的值 t。",
+    "argument": "先做两个有源边值求解，再读取 a 处值。"
+  },
+  "DDM.Schwarz.traceAt": {
+    "formula": "tₙ=Tⁿ(t)",
+    "assumptions": "0<b≤a<L，外边界值 g,h，初始右域在 a 的值 t。",
+    "argument": "n=0 使用初始猜测。"
+  },
+  "DDM.Schwarz.first": {
+    "formula": "vₙ=U[0,a](g,tₙ)",
+    "assumptions": "0<b≤a<L，外边界值 g,h，初始右域在 a 的值 t。",
+    "argument": "接受旧的右域输入。"
+  },
+  "DDM.Schwarz.second": {
+    "formula": "wₙ=U[b,L](vₙ(b),h)",
+    "assumptions": "0<b≤a<L，外边界值 g,h，初始右域在 a 的值 t。",
+    "argument": "使用同一轮左域的新值。"
+  },
+  "DDM.Schwarz.left_error": {
+    "formula": "v(x)−u(x)=(x/a)e",
+    "assumptions": "f 连续，0<b≤a<L，e=t−u(a)，s 为右域输入。",
+    "argument": "左端相同，对同源解差做线性插值。"
+  },
+  "DDM.Schwarz.right_error": {
+    "formula": "w(x)−u(x)=(L−x)(s−u(b))/(L−b)",
+    "assumptions": "f 连续，0<b≤a<L，e=t−u(a)，s 为右域输入。",
+    "argument": "右端相同，保留左端误差。"
+  },
+  "DDM.Schwarz.transfer": {
+    "formula": "e⁺=q e，q=b(L−a)/(a(L−b))",
+    "assumptions": "f 连续，0<b≤a<L，e=t−u(a)，s 为右域输入。",
+    "argument": "把左域在 b 的误差代入右域在 a 的误差。"
+  },
+  "DDM.Schwarz.geometric": {
+    "formula": "eₙ=qⁿ e₀",
+    "assumptions": "f 连续，0<b≤a<L，e=t−u(a)，s 为右域输入。",
+    "argument": "对迭代次数归纳，每轮应用传递式。"
+  },
+  "DDM.Schwarz.no_overlap": {
+    "formula": "b=a ⇒ T(t)=t",
+    "assumptions": "0<b≤a<L。严格收敛取 b<a。全初值结论要求连续源。",
+    "argument": "两次读取都落在刚施加给定值的端点。"
+  },
+  "DDM.Schwarz.stagnation": {
+    "formula": "b=a ⇒ Tⁿ(t)=t",
+    "assumptions": "0<b≤a<L。严格收敛取 b<a。全初值结论要求连续源。",
+    "argument": "恒等映射的每个输入都是不动点。"
+  },
+  "DDM.Schwarz.ratio": {
+    "formula": "b<a ⇒ 0<q<1",
+    "assumptions": "0<b≤a<L。严格收敛取 b<a。全初值结论要求连续源。",
+    "argument": "复用两段长度比小于一的代数证明。"
+  },
+  "DDM.Schwarz.trace_limit": {
+    "formula": "b<a ⇒ tₙ→u(a)",
+    "assumptions": "0<b≤a<L。严格收敛取 b<a。全初值结论要求连续源。",
+    "argument": "几何误差为零极限，加回真值。"
+  },
+  "DDM.Schwarz.overlap_iff": {
+    "formula": "(∀t，tₙ→u(a)) ⇔ b<a",
+    "assumptions": "0<b≤a<L。严格收敛取 b<a。全初值结论要求连续源。",
+    "argument": "零重叠取 t=u(a)+1，与极限唯一性矛盾。"
+  },
+  "DDM.Schwarz.weight_bound": {
+    "formula": "0≤s≤d，d>0 ⇒ |s e/d|≤|e|",
+    "assumptions": "求解区间长度为正，x 位于相应闭区间。双域极限取 f 连续和 0<b<a<L。",
+    "argument": "端点权重在零和一之间。"
+  },
+  "DDM.Schwarz.left_bound": {
+    "formula": "sup |v−u| ≤ |t−u(a)|",
+    "assumptions": "求解区间长度为正，x 位于相应闭区间。双域极限取 f 连续和 0<b<a<L。",
+    "argument": "逐点界来自左域误差式，端点 a 达到等号。"
+  },
+  "DDM.Schwarz.right_bound": {
+    "formula": "sup |w−u| ≤ |s−u(b)|",
+    "assumptions": "求解区间长度为正，x 位于相应闭区间。双域极限取 f 连续和 0<b<a<L。",
+    "argument": "对反向距离用同一权重界。"
+  },
+  "DDM.Schwarz.uniform": {
+    "formula": "vₙ→u，wₙ→u，均为一致收敛",
+    "assumptions": "求解区间长度为正，x 位于相应闭区间。双域极限取 f 连续和 0<b<a<L。",
+    "argument": "对给定 ε 选定界面收敛的轮数，再同时控制两域全部点。"
+  },
+  "DDM.Parallel.update": {
+    "formula": "(t,s)↦(w(a),v(b))",
+    "assumptions": "两侧读取同一旧轮，初值任意。0<b≤a<L，误差公式要求连续 f。",
+    "argument": "两边都不读取本轮对方的输出。"
+  },
+  "DDM.Parallel.err": {
+    "formula": "E=(t−u(a),s−u(b))",
+    "assumptions": "两侧读取同一旧轮，初值任意。0<b≤a<L，误差公式要求连续 f。",
+    "argument": "以全域解在两个位置的值为基准。"
+  },
+  "DDM.Parallel.exchange": {
+    "formula": "E⁺=(R E₂,B E₁)",
+    "assumptions": "两侧读取同一旧轮，初值任意。0<b≤a<L，误差公式要求连续 f。",
+    "argument": "R=(L−a)/(L−b)，B=b/a。分别使用左、右解差式。"
+  },
+  "DDM.Parallel.two_rounds": {
+    "formula": "Eₙ₊₂=q Eₙ",
+    "assumptions": "两侧读取同一旧轮，初值任意。0<b≤a<L，误差公式要求连续 f。",
+    "argument": "交换两次，两个分量都乘以 RB。"
+  },
+  "DDM.Parallel.swap": {
+    "formula": "a=b ⇒ (t,s)↦(s,t)",
+    "assumptions": "两侧读取同一旧轮，初值任意。0<b≤a<L，误差公式要求连续 f。",
+    "argument": "读取规定端值。"
+  },
+  "DDM.Parallel.cycle": {
+    "formula": "a=b ⇒ T²=I",
+    "assumptions": "两侧读取同一旧轮，初值任意。0<b≤a<L，误差公式要求连续 f。",
+    "argument": "交换两次回到原值。两个输入相等时保持不变。"
+  },
+  "DDM.Parallel.subsequences": {
+    "formula": "e₂ₘ₊ᵣ=qᵐeᵣ",
+    "assumptions": "递推 eₖ₊₂=q eₖ，取极限时 0≤q<1。具体算法取 0<b<a<L 与连续源。",
+    "argument": "按 m 归纳，r 可为任意起始编号。"
+  },
+  "DDM.Parallel.two_step_limit": {
+    "formula": "eₙ→0",
+    "assumptions": "递推 eₖ₊₂=q eₖ，取极限时 0≤q<1。具体算法取 0<b<a<L 与连续源。",
+    "argument": "由最大初误差乘以 q 的 n 整除 2 次幂夹逼。"
+  },
+  "DDM.Parallel.limit_pair": {
+    "formula": "(tₙ,sₙ)→(u(a),u(b))",
+    "assumptions": "递推 eₖ₊₂=q eₖ，取极限时 0≤q<1。具体算法取 0<b<a<L 与连续源。",
+    "argument": "两个坐标分别用二步递推极限，再取乘积拓扑的极限。"
+  },
+  "DDM.Transmission.mixed": {
+    "formula": "w=p+h−p(L)+(x−L)(d−p′(c))",
+    "assumptions": "f 连续，给出左端导数 d 和右端值 h。唯一性比较两个同源解。",
+    "argument": "先校正右端值，再校正斜率。"
+  },
+  "DDM.Transmission.mixed_data": {
+    "formula": "w″=f，w′(c)=d，w(L)=h",
+    "assumptions": "f 连续，给出左端导数 d 和右端值 h。唯一性比较两个同源解。",
+    "argument": "直接求导并代入端点。"
+  },
+  "DDM.Transmission.mixed_error": {
+    "formula": "e(x)=(x−L)e′(c)",
+    "assumptions": "f 连续，给出左端导数 d 和右端值 h。唯一性比较两个同源解。",
+    "argument": "同源解在 L 取值相等，用仿射误差式消去截距。"
+  },
+  "DDM.Transmission.mixed_unique": {
+    "formula": "e′(c)=e(L)=0 ⇒ e=0",
+    "assumptions": "f 连续，给出左端导数 d 和右端值 h。唯一性比较两个同源解。",
+    "argument": "代入混合解差公式，结论限于区间。"
+  },
+  "DDM.Transmission.left_flux": {
+    "formula": "v′(c)−u′(c)=e/c",
+    "assumptions": "f 连续，0<c<L，z=u(c)，e=t−z。",
+    "argument": "同源解差在 0 为零，求端点斜率。"
+  },
+  "DDM.Transmission.right_flux": {
+    "formula": "w′(c)−u′(c)=−e/(L−c)",
+    "assumptions": "f 连续，0<c<L，z=u(c)，e=t−z。",
+    "argument": "同源解差在 L 为零，采用相同坐标方向。"
+  },
+  "DDM.Transmission.response": {
+    "formula": "w′(c)=v′(c)",
+    "assumptions": "f 连续，0<c<L，z=u(c)，e=t−z。",
+    "argument": "把左域解的界面导数代入右域混合解。"
+  },
+  "DDM.Transmission.response_error": {
+    "formula": "w(x)−u(x)=(x−L)e/c",
+    "assumptions": "f 连续，0<c<L，z=u(c)，e=t−z。",
+    "argument": "由传递的导数误差恢复全场。"
+  },
+  "DDM.Transmission.dn": {
+    "formula": "t⁺=(1−ω)t+ωw(c)",
+    "assumptions": "f 连续，0<c<L，z=u(c)，e=t−z。",
+    "argument": "先解 Dirichlet 再解 Neumann，最后混合新旧输入。"
+  },
+  "DDM.Transmission.dn_error": {
+    "formula": "e⁺=(1−ω/(c/L))e",
+    "assumptions": "f 连续，0<c<L，z=u(c)，e=t−z。",
+    "argument": "在 x=c 代入右域误差并展开权重。"
+  },
+  "DDM.Transmission.powers": {
+    "formula": "Tⁿ(t)−z=qⁿ(t−z)",
+    "assumptions": "T(t)−z=q(t−z)，判据中 q=1−w/s 且 s>0。",
+    "argument": "只用一步恒等式归纳。"
+  },
+  "DDM.Transmission.converges_iff": {
+    "formula": "(∀t，Tⁿ(t)→z) ⇔ 0<w<2s",
+    "assumptions": "T(t)−z=q(t−z)，判据中 q=1−w/s 且 s>0。",
+    "argument": "取 t=z+1 得必要性，充分性由几何幂趋零给出。"
+  },
+  "DDM.Transmission.dn_range": {
+    "formula": "0<ω<2c/L",
+    "assumptions": "f 连续，0<c<L。乘在新值上的权重为 ω。",
+    "argument": "将 s=c/L 代入全初值判据。"
+  },
+  "DDM.Transmission.dn_optimal": {
+    "formula": "ω=c/L ⇒ t⁺=u(c)",
+    "assumptions": "f 连续，0<c<L。乘在新值上的权重为 ω。",
+    "argument": "严格正参数使误差倍率为零。"
+  },
+  "DDM.Transmission.dn_recover": {
+    "formula": "v=u 且 w=u，各自在所属区间",
+    "assumptions": "f 连续，0<c<L。乘在新值上的权重为 ω。",
+    "argument": "左域用唯一性，右域用零导数误差。需要用正确的新输入重算。"
+  },
+  "DDM.Transmission.dn_endpoint": {
+    "formula": "ω=2c/L ⇒ eₙ=(−1)ⁿe₀",
+    "assumptions": "f 连续，0<c<L。乘在新值上的权重为 ω。",
+    "argument": "将端点代入幂公式，非零误差交替变号。"
+  },
+  "DDM.Transmission.jump": {
+    "formula": "J=v′(c)−w′(c)",
+    "assumptions": "公共界面值 t，0<c<L，J 为两侧外向导数之和。",
+    "argument": "把两个同向导数相减。"
+  },
+  "DDM.Transmission.jump_error": {
+    "formula": "J=L(t−u(c))/[c(L−c)]",
+    "assumptions": "公共界面值 t，0<c<L，J 为两侧外向导数之和。",
+    "argument": "连续 f 下由两侧的导数误差相减。"
+  },
+  "DDM.Transmission.correctLeft": {
+    "formula": "ψ₁=xJ",
+    "assumptions": "公共界面值 t，0<c<L，J 为两侧外向导数之和。",
+    "argument": "左端取零，斜率为 J。"
+  },
+  "DDM.Transmission.correctRight": {
+    "formula": "ψ₂=(L−x)J",
+    "assumptions": "公共界面值 t，0<c<L，J 为两侧外向导数之和。",
+    "argument": "右端取零，斜率为 −J。"
+  },
+  "DDM.Transmission.correction_data": {
+    "formula": "ψᵢ″=0，∂ₙψᵢ(c)=J",
+    "assumptions": "公共界面值 t，0<c<L，J 为两侧外向导数之和。",
+    "argument": "直接微分，并核对两个外端值和法向方向。"
+  },
+  "DDM.Transmission.nn": {
+    "formula": "t⁺=t−θ(ψ₁(c)+ψ₂(c))",
+    "assumptions": "公共界面值 t，0<c<L，J 为两侧外向导数之和。",
+    "argument": "由当前通量不平衡驱动两次校正。"
+  },
+  "DDM.Transmission.nn_error": {
+    "formula": "e⁺=(1−θ/s)e",
+    "assumptions": "f 连续，0<c<L，s=c(L−c)/L²，使用完整跳量。",
+    "argument": "两侧校正值相加等于 LJ，代入导数跳量。"
+  },
+  "DDM.Transmission.nn_range": {
+    "formula": "0<θ<2s",
+    "assumptions": "f 连续，0<c<L，s=c(L−c)/L²，使用完整跳量。",
+    "argument": "对正的 s 使用全初值充要条件。"
+  },
+  "DDM.Transmission.nn_optimal": {
+    "formula": "θ=s ⇒ t⁺=u(c)",
+    "assumptions": "f 连续，0<c<L，s=c(L−c)/L²，使用完整跳量。",
+    "argument": "消去误差倍率。"
+  },
+  "DDM.Dual.fromFlux": {
+    "formula": "v=p+g−p(0)+x(d−p′(c))",
+    "assumptions": "f 连续，0<c<L，已知公共坐标导数 d。",
+    "argument": "用仿射修正匹配端值和导数。"
+  },
+  "DDM.Dual.data_left": {
+    "formula": "v″=f，v(0)=g，v′(c)=d",
+    "assumptions": "f 连续，0<c<L，已知公共坐标导数 d。",
+    "argument": "对上一式逐项检查。"
+  },
+  "DDM.Dual.fixed_left_gap": {
+    "formula": "e(x)=x e′(c)",
+    "assumptions": "f 连续，0<c<L，已知公共坐标导数 d。",
+    "argument": "同源解在左端相等，导数差恒定。"
+  },
+  "DDM.Dual.trace_gap": {
+    "formula": "J=L(d−u′(c))",
+    "assumptions": "f 连续，0<c<L，已知公共坐标导数 d。",
+    "argument": "左、右混合问题误差在界面相减。"
+  },
+  "DDM.Dual.match_iff": {
+    "formula": "J=0 ⇔ d=u′(c)",
+    "assumptions": "f 连续，0<c<L，已知公共坐标导数 d。",
+    "argument": "由 L>0 排除零系数。"
+  },
+  "DDM.Dual.adjust": {
+    "formula": "K=ψ₁′(c)−ψ₂′(c)",
+    "assumptions": "f 连续，0<c<L，已知公共坐标导数 d。",
+    "argument": "选取校正斜率使两个界面位移均为 J。"
+  },
+  "DDM.Dual.dirichlet_corrections": {
+    "formula": "ψᵢ″=0，ψᵢ(c)=J，外端为 0",
+    "assumptions": "f 连续，0<c<L，已知公共坐标导数 d。",
+    "argument": "复用已验的线性函数，分别除以两段长度。"
+  },
+  "DDM.Dual.adjustment": {
+    "formula": "K=J/c+J/(L−c)",
+    "assumptions": "f 连续，0<c<L，已知公共坐标导数 d。",
+    "argument": "对两条直线求外法向导数并求和。"
+  },
+  "DDM.Dual.update": {
+    "formula": "d⁺=d−θK",
+    "assumptions": "f 连续，0<c<L，已知公共坐标导数 d。",
+    "argument": "使用两个混合求解得到的位移跳量。"
+  },
+  "DDM.Dual.dual_error": {
+    "formula": "e⁺=(1−θ/s)e",
+    "assumptions": "f 连续，0<c<L，s=c(L−c)/L²。",
+    "argument": "将 J=Le 代入导数校正。"
+  },
+  "DDM.Dual.dual_range": {
+    "formula": "0<θ<2s",
+    "assumptions": "f 连续，0<c<L，s=c(L−c)/L²。",
+    "argument": "使用同一仿射判据。"
+  },
+  "DDM.Dual.primal_dual": {
+    "formula": "e⁺双= e⁺原",
+    "assumptions": "f 连续，0<c<L，s=c(L−c)/L²。",
+    "argument": "从各自真值偏移同一标量，代入两个已证公式。"
+  },
+  "DDM.Conventions.halfJump": {
+    "formula": "用 J/2 求两侧校正",
+    "assumptions": "两侧采用相同坐标和单位系数。收敛和最优值取连续 f、0<c<L。",
+    "argument": "本库仅在一维模型上比较。"
+  },
+  "DDM.Conventions.conversion": {
+    "formula": "T半(ρ)=T全(ρ/2)",
+    "assumptions": "两侧采用相同坐标和单位系数。收敛和最优值取连续 f、0<c<L。",
+    "argument": "展开两侧校正，使用关于通量的线性性。"
+  },
+  "DDM.Conventions.half_range": {
+    "formula": "0<ρ<4c(L−c)/L²",
+    "assumptions": "两侧采用相同坐标和单位系数。收敛和最优值取连续 f、0<c<L。",
+    "argument": "先将两个映射相等的结论提升到迭代，再换算区间。"
+  },
+  "DDM.Conventions.half_optimal": {
+    "formula": "ρ=2c(L−c)/L²",
+    "assumptions": "两侧采用相同坐标和单位系数。收敛和最优值取连续 f、0<c<L。",
+    "argument": "代入完整跳量的一步条件。"
+  },
+  "DDM.Conventions.oldWeight": {
+    "formula": "t⁺=θt+(1−θ)w(c)",
+    "assumptions": "f 连续，0<c<L。补权重的恒等式不需要连续性。",
+    "argument": "按作者稿保留旧值权重。"
+  },
+  "DDM.Conventions.complement": {
+    "formula": "T旧(θ)=T新(1−θ)",
+    "assumptions": "f 连续，0<c<L。补权重的恒等式不需要连续性。",
+    "argument": "展开一步公式。"
+  },
+  "DDM.Conventions.old_optimal": {
+    "formula": "θ=1−c/L",
+    "assumptions": "f 连续，0<c<L。补权重的恒等式不需要连续性。",
+    "argument": "换算到新值权重再调用一步校正。"
+  },
+  "DDM.Conventions.raw_threshold": {
+    "formula": "ω=1 时全初值收敛 ⇔ c>L/2",
+    "assumptions": "f 连续，0<c<L。补权重的恒等式不需要连续性。",
+    "argument": "在 D–N 参数区间中代入 1。"
+  },
+  "DDM.Conventions.gap": {
+    "formula": "1−q=L(a−b)/[a(L−b)]",
+    "assumptions": "0<b≤a<L。对称情形以单位长度定义 d，比较时 0≤i<j<1。",
+    "argument": "正分母通分。"
+  },
+  "DDM.Conventions.symmetric": {
+    "formula": "a=(1+d)/2，b=(1−d)/2",
+    "assumptions": "0<b≤a<L。对称情形以单位长度定义 d，比较时 0≤i<j<1。",
+    "argument": "用全重叠宽度 d 参数化。"
+  },
+  "DDM.Conventions.symmetric_rate": {
+    "formula": "q(d)=[(1−d)/(1+d)]²",
+    "assumptions": "0<b≤a<L。对称情形以单位长度定义 d，比较时 0≤i<j<1。",
+    "argument": "两个传值长度比相同。"
+  },
+  "DDM.Conventions.wider": {
+    "formula": "q(j)<q(i)",
+    "assumptions": "0<b≤a<L。对称情形以单位长度定义 d，比较时 0≤i<j<1。",
+    "argument": "交叉相乘后用正区间上平方严格递增。"
+  },
+  "DDM.Robin.plus": {
+    "formula": "B₊u=u′+pu",
+    "assumptions": "单位扩散，0<c<L，p>0。构造解时 f 连续。",
+    "argument": "在界面 c 取值。"
+  },
+  "DDM.Robin.minus": {
+    "formula": "B₋u=−u′+pu",
+    "assumptions": "单位扩散，0<c<L，p>0。构造解时 f 连续。",
+    "argument": "在界面 c 取值。"
+  },
+  "DDM.Robin.reflect": {
+    "formula": "R=(pd−1)/(1+pd)",
+    "assumptions": "单位扩散，0<c<L，p>0。构造解时 f 连续。",
+    "argument": "同一阻抗，发出时翻转法向。"
+  },
+  "DDM.Robin.left": {
+    "formula": "t=c(r−B₊v₀)/(1+pc)",
+    "assumptions": "单位扩散，0<c<L，p>0。构造解时 f 连续。",
+    "argument": "先求界面值为零的局部解 v₀，再按数据修正界面值。"
+  },
+  "DDM.Robin.right": {
+    "formula": "t=(L−c)(s−B₋w₀)/(1+p(L−c))",
+    "assumptions": "单位扩散，0<c<L，p>0。构造解时 f 连续。",
+    "argument": "使用右域的零界面值解校正。"
+  },
+  "DDM.Robin.send": {
+    "formula": "s=B₋v",
+    "assumptions": "单位扩散，0<c<L，p>0。构造解时 f 连续。",
+    "argument": "把左域解代入右域的边界算子。"
+  },
+  "DDM.Robin.denom": {
+    "formula": "1+pd>0",
+    "assumptions": "单位扩散，0<c<L，p>0。构造解时 f 连续。",
+    "argument": "p,d 均为正。"
+  },
+  "DDM.Robin.incident_left": {
+    "formula": "ΔB₊=(1+pc)Δu′",
+    "assumptions": "单位扩散，0<c<L，p>0。构造解时 f 连续。",
+    "argument": "外端值相同，由仿射解差得到 Δu=cΔu′。"
+  },
+  "DDM.Robin.incident_right": {
+    "formula": "ΔB₋=−(1+p(L−c))Δu′",
+    "assumptions": "单位扩散，0<c<L，p>0。构造解时 f 连续。",
+    "argument": "利用固定右端的混合解差。"
+  },
+  "DDM.Robin.left_data": {
+    "formula": "v″=f，v(0)=g，B₊v=r",
+    "assumptions": "单位扩散，0<c<L，p>0。构造解时 f 连续。",
+    "argument": "比较零界面值解，将斜率差代入输入。"
+  },
+  "DDM.Robin.right_data": {
+    "formula": "w″=f，w(L)=h，B₋w=s",
+    "assumptions": "单位扩散，0<c<L，p>0。构造解时 f 连续。",
+    "argument": "由输入差公式代入构造的值。"
+  },
+  "DDM.Robin.unique_left": {
+    "formula": "相同 B₊ 和外端值 ⇒ 解相同",
+    "assumptions": "单位扩散，0<c<L，p>0。构造解时 f 连续。",
+    "argument": "正分母给出零斜率差，再恢复场。"
+  },
+  "DDM.Robin.unique_right": {
+    "formula": "相同 B₋ 和外端值 ⇒ 解相同",
+    "assumptions": "单位扩散，0<c<L，p>0。构造解时 f 连续。",
+    "argument": "导数差为零后用混合边值唯一性。"
+  },
+  "DDM.Robin.cycle": {
+    "formula": "r⁺=B₊w(B₋v(r))",
+    "assumptions": "f 连续，0<c<L，相同阻抗 p>0。局部反射只需两解同源且相应外端相同。",
+    "argument": "右域立刻读取左域消息。"
+  },
+  "DDM.Robin.reflected_left": {
+    "formula": "ΔB₋=R(p,c) ΔB₊",
+    "assumptions": "f 连续，0<c<L，相同阻抗 p>0。局部反射只需两解同源且相应外端相同。",
+    "argument": "用左侧输入差约去正分母，保留反向导数。"
+  },
+  "DDM.Robin.reflected_right": {
+    "formula": "ΔB₊=R(p,L−c) ΔB₋",
+    "assumptions": "f 连续，0<c<L，相同阻抗 p>0。局部反射只需两解同源且相应外端相同。",
+    "argument": "用右侧输入差和仿射误差消元。"
+  },
+  "DDM.Robin.round_error": {
+    "formula": "e⁺=R(p,L−c) R(p,c) e",
+    "assumptions": "f 连续，0<c<L，相同阻抗 p>0。局部反射只需两解同源且相应外端相同。",
+    "argument": "真解限制到两子域，先后应用反射等式。"
+  },
+  "DDM.Robin.strict": {
+    "formula": "p,d>0 ⇒ |R(p,d)|<1",
+    "assumptions": "f 连续，0<c<L，相同阻抗 p>0。局部反射只需两解同源且相应外端相同。",
+    "argument": "正分母大于分子绝对值。"
+  },
+  "DDM.Robin.limit": {
+    "formula": "rₙ→B₊u",
+    "assumptions": "f 连续，0<c<L，相同阻抗 p>0。局部反射只需两解同源且相应外端相同。",
+    "argument": "反射乘积绝对值小于一，由幂公式取极限。"
+  },
+  "DDM.Robin.transparent": {
+    "formula": "R₁R₂=0 ⇔ p=1/c 或 p=1/(L−c)",
+    "assumptions": "f 连续，0<c<L，相同阻抗 p>0。局部反射只需两解同源且相应外端相同。",
+    "argument": "一个分子必须为零，分母正。"
+  },
+  "DDM.Robin.simultaneous": {
+    "formula": "(r,s)⁺=(B₊w(s),B₋v(r))",
+    "assumptions": "相同正参数，0<c<L，连续源项。",
+    "argument": "两侧都只读取旧输入。"
+  },
+  "DDM.Robin.parallel_error": {
+    "formula": "E⁺=(R右 E₂,R左 E₁)",
+    "assumptions": "相同正参数，0<c<L，连续源项。",
+    "argument": "两解分别与全域真解限制比较。"
+  },
+  "DDM.Robin.signed_limit": {
+    "formula": "eₙ₊₂=q eₙ，|q|<1 ⇒ eₙ→0",
+    "assumptions": "相同正参数，0<c<L，连续源项。",
+    "argument": "先对绝对值用非负二步收敛定理。"
+  },
+  "DDM.Robin.parallel_limit": {
+    "formula": "(rₙ,sₙ)→(B₊u,B₋u)",
+    "assumptions": "相同正参数，0<c<L，连续源项。",
+    "argument": "各坐标经过两次反射，乘积可以为负，最后组合两坐标极限。"
+  },
+  "DDM.Maximum.Curves": {
+    "formula": "v′=g 在邻域内，g′(x)=a",
+    "assumptions": "沿每条坐标线在考察点邻域可微，导函数在考察点可微。",
+    "argument": "见证导函数并规定其变化率。"
+  },
+  "DDM.Maximum.box": {
+    "formula": "[l,r]×[0,H]",
+    "assumptions": "沿每条坐标线在考察点邻域可微，导函数在考察点可微。",
+    "argument": "包括四条边及角点。"
+  },
+  "DDM.Maximum.Harmonic": {
+    "formula": "u 连续且内点 uₓₓ+uᵧᵧ=0",
+    "assumptions": "沿每条坐标线在考察点邻域可微，导函数在考察点可微。",
+    "argument": "只用沿坐标线的二阶导数，不假设混合偏导。"
+  },
+  "DDM.Maximum.at_peak": {
+    "formula": "v 在 x 极大 ⇒ v″(x)≤0",
+    "assumptions": "沿每条坐标线在考察点邻域可微，导函数在考察点可微。",
+    "argument": "费马定理得一阶导为零。若二阶导正，则右侧一阶导正，中值定理给出矛盾。"
+  },
+  "DDM.Maximum.negative": {
+    "formula": "D²(−v)=−D²v",
+    "assumptions": "沿每条坐标线在考察点邻域可微，导函数在考察点可微。",
+    "argument": "对导函数见证取负。"
+  },
+  "DDM.Maximum.opposite": {
+    "formula": "Δu=0 ⇒ Δ(−u)=0",
+    "assumptions": "沿每条坐标线在考察点邻域可微，导函数在考察点可微。",
+    "argument": "两个坐标方向同时变号。"
+  },
+  "DDM.Maximum.perturb": {
+    "formula": "D²(v−mx−k+εx²)=a+2ε",
+    "assumptions": "沿每条坐标线在考察点邻域可微，导函数在考察点可微。",
+    "argument": "沿一条直线两次求导。"
+  },
+  "DDM.Maximum.compare_line": {
+    "formula": "边界 u≤mx+k ⇒ 全矩形 u≤mx+k",
+    "assumptions": "0≤l，闭矩形上连续，内点两坐标二阶导数和为零，比较函数仅依赖 x。",
+    "argument": "若内点超界，选 ε>0 使扰动后的极大点在内部。两个坐标的二阶必要条件与严格正的拉普拉斯量矛盾。"
+  },
+  "DDM.Maximum.compare_abs": {
+    "formula": "边界 |u|≤mx+k ⇒ 全矩形 |u|≤mx+k",
+    "assumptions": "0≤l，闭矩形上连续，内点两坐标二阶导数和为零，比较函数仅依赖 x。",
+    "argument": "分别对 u 和 −u 使用同一屏障。"
+  },
+  "DDM.Strips.Faces": {
+    "formula": "u(x,0)=u(x,H)=0",
+    "assumptions": "0<b<a<L，外边界为零，误差场在闭矩形连续、内部调和。M≥0。",
+    "argument": "同时要求矩形上的调和条件。"
+  },
+  "DDM.Strips.Exchange": {
+    "formula": "Vₙ(b)=Uₙ(b)，Uₙ₊₁(a)=Vₙ(a)",
+    "assumptions": "0<b<a<L，外边界为零，误差场在闭矩形连续、内部调和。M≥0。",
+    "argument": "局部场相互给出界面值，另两条外边界为零。"
+  },
+  "DDM.Strips.from_right": {
+    "formula": "|U(x,y)|≤Mx/a",
+    "assumptions": "0<b<a<L，外边界为零，误差场在闭矩形连续、内部调和。M≥0。",
+    "argument": "在四条边检查仿射上界，再用双边比较。"
+  },
+  "DDM.Strips.from_left": {
+    "formula": "|V(x,y)|≤M(L−x)/(L−b)",
+    "assumptions": "0<b<a<L，外边界为零，误差场在闭矩形连续、内部调和。M≥0。",
+    "argument": "用递减的仿射函数控制四边及内部。"
+  },
+  "DDM.Strips.half_cycle": {
+    "formula": "|Vₙ(x,y)|≤M(b/a)(L−x)/(L−b)",
+    "assumptions": "0<b<a<L，外边界为零，误差场在闭矩形连续、内部调和。M≥0。",
+    "argument": "在 b 处读取左域上界，再套用右域比较。"
+  },
+  "DDM.Strips.trace_decay": {
+    "formula": "|Uₙ(a,y)|≤Mqⁿ",
+    "assumptions": "0<b<a<L，外边界为零，误差场在闭矩形连续、内部调和。M≥0。",
+    "argument": "在 a 处取值并对轮数归纳。"
+  },
+  "DDM.Strips.both": {
+    "formula": "两域逐点绝对值均 ≤ Mqⁿ",
+    "assumptions": "0<b<a<L，外边界为零，误差场在闭矩形连续、内部调和。M≥0。",
+    "argument": "两条仿射权重在各自区间内不超过一。"
+  },
+  "DDM.Strips.uniform_zero": {
+    "formula": "Uₙ→0，Vₙ→0，一致收敛",
+    "assumptions": "0<b<a<L，外边界为零，误差场在闭矩形连续、内部调和。M≥0。",
+    "argument": "同一个几何数列界控制横纵坐标。"
+  },
+  "DDM.Alternating.delta": {
+    "formula": "δUₙ=Uₙ−Uₙ₊₁",
+    "assumptions": "两个重叠矩形，已有连续调和的局部解列，外边值逐轮不变，重叠部分的上下边值相容。",
+    "argument": "符号与原文相反，后续估计取绝对值。"
+  },
+  "DDM.Alternating.horizontal": {
+    "formula": "相邻轮次上下边数据相同",
+    "assumptions": "两个重叠矩形，已有连续调和的局部解列，外边值逐轮不变，重叠部分的上下边值相容。",
+    "argument": "外边值可以随空间位置变化。"
+  },
+  "DDM.Alternating.Alternates": {
+    "formula": "先左后右，左右边值固定",
+    "assumptions": "两个重叠矩形，已有连续调和的局部解列，外边值逐轮不变，重叠部分的上下边值相容。",
+    "argument": "只要求局部问题和边界相容，不假设全域真解或收敛。"
+  },
+  "DDM.Alternating.curvature_sub": {
+    "formula": "D²(u−v)=D²u−D²v",
+    "assumptions": "两个重叠矩形，已有连续调和的局部解列，外边值逐轮不变，重叠部分的上下边值相容。",
+    "argument": "两组邻域取交集，分别做差。"
+  },
+  "DDM.Alternating.narrower": {
+    "formula": "调和性限制到子矩形",
+    "assumptions": "两个重叠矩形，已有连续调和的局部解列，外边值逐轮不变，重叠部分的上下边值相容。",
+    "argument": "沿用连续性和内部两条坐标线导数。"
+  },
+  "DDM.Alternating.difference": {
+    "formula": "Δ(u−v)=0",
+    "assumptions": "两个重叠矩形，已有连续调和的局部解列，外边值逐轮不变，重叠部分的上下边值相容。",
+    "argument": "相减的二阶导数和仍为零。"
+  },
+  "DDM.Alternating.increments": {
+    "formula": "Alternates(U,V) ⇒ Exchange(δU,δV)",
+    "assumptions": "两个重叠矩形，已有连续调和的局部解列，外边值逐轮不变，重叠部分的上下边值相容。",
+    "argument": "固定外边值做差为零，传递条件按轮次相减。"
+  },
+  "DDM.Alternating.initial": {
+    "formula": "存在 M≥0 控制 |δU₀(a,y)|",
+    "assumptions": "两个重叠矩形，已有连续调和的局部解列，外边值逐轮不变，重叠部分的上下边值相容。",
+    "argument": "在紧致左矩形上取绝对值最大值。"
+  },
+  "DDM.Alternating.series": {
+    "formula": "|Uₙ−u|≤Mqⁿ/(1−q)",
+    "assumptions": "0<b<a<L，H>0，存在满足局部调和条件、相容边界和交替传值的解列。",
+    "argument": "只需在任意集合上有逐轮几何增量界且 0≤q<1。先用实数完备性取逐点极限，再用几何尾和控制同一个轮数。"
+  },
+  "DDM.Alternating.overlap_bound": {
+    "formula": "|Uₙ−Vₙ|≤M 在重叠区",
+    "assumptions": "0<b<a<L，H>0，存在满足局部调和条件、相容边界和交替传值的解列。",
+    "argument": "若 a 处增量至多 M，另三边差为零，对差场用常数屏障。"
+  },
+  "DDM.Alternating.glue": {
+    "formula": "Uₙ→u，Vₙ→v，u=v 于 [b,a]×[0,H]",
+    "assumptions": "0<b<a<L，H>0，存在满足局部调和条件、相容边界和交替传值的解列。",
+    "argument": "由增量和几何级数取两个连续极限，再将同轮两域差的上界送到零。"
   }
 }

@@ -1,0 +1,782 @@
+{
+  "project": "Lean-DDM",
+  "scope": "classical track",
+  "commit": "0c2b582202d861f2dd94b3dccdcc6f17275016fe",
+  "sources": "../References/reading.json",
+  "mapping": [
+    {
+      "id": "P1",
+      "module": "Poisson",
+      "source": "g7",
+      "locator": "§2.1 p.8 式 (1)",
+      "relation": "construction",
+      "title": "连续源与解的定义",
+      "conditions": "f 在实直线上连续，l<r。端点取普通导数。",
+      "scope": "由文献的单位区间推广到一般区间，区间外只要求存在经典延拓。",
+      "items": [
+        "DDM.Poisson.Solves",
+        "DDM.Poisson.integral",
+        "DDM.Poisson.base",
+        "DDM.Poisson.slopeD",
+        "DDM.Poisson.solve"
+      ],
+      "status": "kernel_checked",
+      "theorems": [],
+      "definitions": [
+        "DDM.Poisson.Solves",
+        "DDM.Poisson.integral",
+        "DDM.Poisson.base",
+        "DDM.Poisson.slopeD",
+        "DDM.Poisson.solve"
+      ]
+    },
+    {
+      "id": "P2",
+      "module": "Poisson",
+      "source": "ftc",
+      "locator": "intervalIntegral.integral_hasDerivAt_right",
+      "relation": "library_argument",
+      "title": "从原函数到局部解",
+      "conditions": "f 连续，仿射修正的斜率和截距任意。",
+      "scope": "微积分基本定理是构造的起点，仅第一步直接调用该库定理。",
+      "items": [
+        "DDM.Poisson.primitive",
+        "DDM.Poisson.base_deriv",
+        "DDM.Poisson.shifted_deriv",
+        "DDM.Poisson.shifted",
+        "DDM.Poisson.equation"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Poisson.primitive",
+        "DDM.Poisson.base_deriv",
+        "DDM.Poisson.shifted_deriv",
+        "DDM.Poisson.shifted",
+        "DDM.Poisson.equation"
+      ],
+      "definitions": []
+    },
+    {
+      "id": "P3",
+      "module": "Poisson",
+      "source": "g7",
+      "locator": "§2.1 p.8 式 (1)–(2)",
+      "relation": "derivation",
+      "title": "边界条件和限制",
+      "conditions": "端值任意。右端恢复要求 l<r，限制要求子区间被包含。",
+      "scope": "对具体构造直接检查。",
+      "items": [
+        "DDM.Poisson.at_left",
+        "DDM.Poisson.at_right",
+        "DDM.Poisson.restrict"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Poisson.at_left",
+        "DDM.Poisson.at_right",
+        "DDM.Poisson.restrict"
+      ],
+      "definitions": []
+    },
+    {
+      "id": "P4",
+      "module": "Poisson",
+      "source": "mvt",
+      "locator": "exists_hasDerivAt_eq_slope",
+      "relation": "library_argument",
+      "title": "同源解差的刚性",
+      "conditions": "两个经典解的源项相同，x 在闭区间。涉及除法时 l<r。",
+      "scope": "用一维中值定理补上误差为直线的理由。",
+      "items": [
+        "DDM.Poisson.constant_slope",
+        "DDM.Poisson.gradient_gap",
+        "DDM.Poisson.affine_gap",
+        "DDM.Poisson.slope_gap",
+        "DDM.Poisson.interpolation",
+        "DDM.Poisson.unique",
+        "DDM.Poisson.dirichlet"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Poisson.constant_slope",
+        "DDM.Poisson.gradient_gap",
+        "DDM.Poisson.affine_gap",
+        "DDM.Poisson.slope_gap",
+        "DDM.Poisson.interpolation",
+        "DDM.Poisson.unique",
+        "DDM.Poisson.dirichlet"
+      ],
+      "definitions": []
+    },
+    {
+      "id": "S1",
+      "module": "Schwarz",
+      "source": "g7",
+      "locator": "§2.1 p.8 式 (2)",
+      "relation": "model",
+      "title": "顺序子域求解",
+      "conditions": "0<b≤a<L，外边界值 g,h，初始右域在 a 的值 t。",
+      "scope": "原文 α=b/L，β=a/L。按左后右更新。",
+      "items": [
+        "DDM.Schwarz.advance",
+        "DDM.Schwarz.traceAt",
+        "DDM.Schwarz.first",
+        "DDM.Schwarz.second"
+      ],
+      "status": "kernel_checked",
+      "theorems": [],
+      "definitions": [
+        "DDM.Schwarz.advance",
+        "DDM.Schwarz.traceAt",
+        "DDM.Schwarz.first",
+        "DDM.Schwarz.second"
+      ]
+    },
+    {
+      "id": "S2",
+      "module": "Schwarz",
+      "source": "g7",
+      "locator": "§2.1 pp.9–10 式 (3)–(4)",
+      "relation": "scaled_model",
+      "title": "顺序误差公式",
+      "conditions": "f 连续，0<b≤a<L，e=t−u(a)，s 为右域输入。",
+      "scope": "与作者稿的误差符号相反，乘子不变。",
+      "items": [
+        "DDM.Schwarz.left_error",
+        "DDM.Schwarz.right_error",
+        "DDM.Schwarz.transfer",
+        "DDM.Schwarz.geometric"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Schwarz.left_error",
+        "DDM.Schwarz.right_error",
+        "DDM.Schwarz.transfer",
+        "DDM.Schwarz.geometric"
+      ],
+      "definitions": []
+    },
+    {
+      "id": "S3",
+      "module": "Schwarz",
+      "source": "g7",
+      "locator": "§2.1 p.10 式 (4) 及其后讨论",
+      "relation": "boundary_case",
+      "title": "重叠的必要性与充分性",
+      "conditions": "0<b≤a<L。严格收敛取 b<a。全初值结论要求连续源。",
+      "scope": "将零重叠作为边界情形。结论限于直接的值传递。",
+      "items": [
+        "DDM.Schwarz.no_overlap",
+        "DDM.Schwarz.stagnation",
+        "DDM.Schwarz.ratio",
+        "DDM.Schwarz.trace_limit",
+        "DDM.Schwarz.overlap_iff"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Schwarz.no_overlap",
+        "DDM.Schwarz.stagnation",
+        "DDM.Schwarz.ratio",
+        "DDM.Schwarz.trace_limit",
+        "DDM.Schwarz.overlap_iff"
+      ],
+      "definitions": []
+    },
+    {
+      "id": "S4",
+      "module": "Schwarz",
+      "source": "g7",
+      "locator": "§2.1 pp.9–10 式 (3) 后的两个误差场",
+      "relation": "consequence",
+      "title": "从点值收敛到一致收敛",
+      "conditions": "求解区间长度为正，x 位于相应闭区间。双域极限取 f 连续和 0<b<a<L。",
+      "scope": "补上全区间的 ε 控制。",
+      "items": [
+        "DDM.Schwarz.weight_bound",
+        "DDM.Schwarz.left_bound",
+        "DDM.Schwarz.right_bound",
+        "DDM.Schwarz.uniform"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Schwarz.weight_bound",
+        "DDM.Schwarz.left_bound",
+        "DDM.Schwarz.right_bound",
+        "DDM.Schwarz.uniform"
+      ],
+      "definitions": []
+    },
+    {
+      "id": "A1",
+      "module": "Parallel",
+      "source": "g7",
+      "locator": "§2.1 p.10 式 (5)",
+      "relation": "scaled_model",
+      "title": "并行传递",
+      "conditions": "两侧读取同一旧轮，初值任意。0<b≤a<L，误差公式要求连续 f。",
+      "scope": "与顺序算法的区别在于时间下标。",
+      "items": [
+        "DDM.Parallel.update",
+        "DDM.Parallel.err",
+        "DDM.Parallel.exchange",
+        "DDM.Parallel.two_rounds",
+        "DDM.Parallel.swap",
+        "DDM.Parallel.cycle"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Parallel.exchange",
+        "DDM.Parallel.two_rounds",
+        "DDM.Parallel.swap",
+        "DDM.Parallel.cycle"
+      ],
+      "definitions": [
+        "DDM.Parallel.update",
+        "DDM.Parallel.err"
+      ]
+    },
+    {
+      "id": "A2",
+      "module": "Parallel",
+      "source": "g7",
+      "locator": "§2.1 式 (5) 后对两条子列的说明",
+      "relation": "consequence",
+      "title": "并行全序列的极限",
+      "conditions": "递推 eₖ₊₂=q eₖ，取极限时 0≤q<1。具体算法取 0<b<a<L 与连续源。",
+      "scope": "将奇偶子列重组成完整极限。",
+      "items": [
+        "DDM.Parallel.subsequences",
+        "DDM.Parallel.two_step_limit",
+        "DDM.Parallel.limit_pair"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Parallel.subsequences",
+        "DDM.Parallel.two_step_limit",
+        "DDM.Parallel.limit_pair"
+      ],
+      "definitions": []
+    },
+    {
+      "id": "D1",
+      "module": "Transmission",
+      "source": "g7",
+      "locator": "§2.2 pp.11–12 式 (6)–(7)",
+      "relation": "construction",
+      "title": "右域混合问题适定性",
+      "conditions": "f 连续，给出左端导数 d 和右端值 h。唯一性比较两个同源解。",
+      "scope": "原文以右域外法向写出条件，本库化为同坐标导数。",
+      "items": [
+        "DDM.Transmission.mixed",
+        "DDM.Transmission.mixed_data",
+        "DDM.Transmission.mixed_error",
+        "DDM.Transmission.mixed_unique"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Transmission.mixed_data",
+        "DDM.Transmission.mixed_error",
+        "DDM.Transmission.mixed_unique"
+      ],
+      "definitions": [
+        "DDM.Transmission.mixed"
+      ]
+    },
+    {
+      "id": "D2",
+      "module": "Transmission",
+      "source": "g7",
+      "locator": "§§2.2–2.3 式 (6)–(11)",
+      "relation": "scaled_model",
+      "title": "导数传递及法向约定",
+      "conditions": "f 连续，0<c<L，z=u(c)，e=t−z。",
+      "scope": "左外法向为正，右外法向为负。新值权重写为 ω。",
+      "items": [
+        "DDM.Transmission.left_flux",
+        "DDM.Transmission.right_flux",
+        "DDM.Transmission.response",
+        "DDM.Transmission.response_error",
+        "DDM.Transmission.dn",
+        "DDM.Transmission.dn_error"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Transmission.left_flux",
+        "DDM.Transmission.right_flux",
+        "DDM.Transmission.response_error",
+        "DDM.Transmission.dn_error"
+      ],
+      "definitions": [
+        "DDM.Transmission.response",
+        "DDM.Transmission.dn"
+      ]
+    },
+    {
+      "id": "D3",
+      "module": "Transmission",
+      "source": "mathlimit",
+      "locator": "tendsto_pow_atTop_nhds_zero_iff",
+      "relation": "library_argument",
+      "title": "全初值收敛判据",
+      "conditions": "T(t)−z=q(t−z)，判据中 q=1−w/s 且 s>0。",
+      "scope": "本库对通用仿射迭代引入全初值量词。",
+      "items": [
+        "DDM.Transmission.powers",
+        "DDM.Transmission.converges_iff"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Transmission.powers",
+        "DDM.Transmission.converges_iff"
+      ],
+      "definitions": []
+    },
+    {
+      "id": "D4",
+      "module": "Transmission",
+      "source": "g7",
+      "locator": "§2.2 pp.12–13 式 (7) 后的松弛与最优参数",
+      "relation": "consequence",
+      "title": "D–N 收敛、恢复和反例",
+      "conditions": "f 连续，0<c<L。乘在新值上的权重为 ω。",
+      "scope": "将作者稿的单位长度、旧值权重换算到一般区间。重算两域与界面校正分开计。",
+      "items": [
+        "DDM.Transmission.dn_range",
+        "DDM.Transmission.dn_optimal",
+        "DDM.Transmission.dn_recover",
+        "DDM.Transmission.dn_endpoint"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Transmission.dn_range",
+        "DDM.Transmission.dn_optimal",
+        "DDM.Transmission.dn_recover",
+        "DDM.Transmission.dn_endpoint"
+      ],
+      "definitions": []
+    },
+    {
+      "id": "N1",
+      "module": "Transmission",
+      "source": "g7",
+      "locator": "§2.3 pp.13–14 式 (8)–(11)",
+      "relation": "scaled_model",
+      "title": "两端 Dirichlet 解与 Neumann 校正",
+      "conditions": "公共界面值 t，0<c<L，J 为两侧外向导数之和。",
+      "scope": "使用完整通量跳量，另有半跳量的文献约定。",
+      "items": [
+        "DDM.Transmission.jump",
+        "DDM.Transmission.jump_error",
+        "DDM.Transmission.correctLeft",
+        "DDM.Transmission.correctRight",
+        "DDM.Transmission.correction_data",
+        "DDM.Transmission.nn"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Transmission.jump_error",
+        "DDM.Transmission.correction_data"
+      ],
+      "definitions": [
+        "DDM.Transmission.jump",
+        "DDM.Transmission.correctLeft",
+        "DDM.Transmission.correctRight",
+        "DDM.Transmission.nn"
+      ]
+    },
+    {
+      "id": "N2",
+      "module": "Transmission",
+      "source": "g7",
+      "locator": "§2.3 p.14 式 (12)",
+      "relation": "scaled_model",
+      "title": "N–N 倍率与最优权重",
+      "conditions": "f 连续，0<c<L，s=c(L−c)/L²，使用完整跳量。",
+      "scope": "原文的 α=c/L。全参数收敛区间由本库另行推导。",
+      "items": [
+        "DDM.Transmission.nn_error",
+        "DDM.Transmission.nn_range",
+        "DDM.Transmission.nn_optimal"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Transmission.nn_error",
+        "DDM.Transmission.nn_range",
+        "DDM.Transmission.nn_optimal"
+      ],
+      "definitions": []
+    },
+    {
+      "id": "F1",
+      "module": "Dual",
+      "source": "g7",
+      "locator": "§2.4 p.15 式 (13)–(16)",
+      "relation": "scaled_model",
+      "title": "互换界面位移与导数的角色",
+      "conditions": "f 连续，0<c<L，已知公共坐标导数 d。",
+      "scope": "仅连续双区间的对偶模型，不涉及离散 FETI 的乘子空间。",
+      "items": [
+        "DDM.Dual.fromFlux",
+        "DDM.Dual.data_left",
+        "DDM.Dual.fixed_left_gap",
+        "DDM.Dual.trace_gap",
+        "DDM.Dual.match_iff",
+        "DDM.Dual.adjust",
+        "DDM.Dual.dirichlet_corrections",
+        "DDM.Dual.adjustment",
+        "DDM.Dual.update"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Dual.data_left",
+        "DDM.Dual.fixed_left_gap",
+        "DDM.Dual.trace_gap",
+        "DDM.Dual.match_iff",
+        "DDM.Dual.dirichlet_corrections",
+        "DDM.Dual.adjustment"
+      ],
+      "definitions": [
+        "DDM.Dual.fromFlux",
+        "DDM.Dual.adjust",
+        "DDM.Dual.update"
+      ]
+    },
+    {
+      "id": "F2",
+      "module": "Dual",
+      "source": "g7",
+      "locator": "§2.4 p.16 式 (17) 与 §2.3 式 (12)",
+      "relation": "consequence",
+      "title": "原始与对偶误差倍率相等",
+      "conditions": "f 连续，0<c<L，s=c(L−c)/L²。",
+      "scope": "同一数值初误差下比较归一化倍率，不把位移与通量等同。",
+      "items": [
+        "DDM.Dual.dual_error",
+        "DDM.Dual.dual_range",
+        "DDM.Dual.primal_dual"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Dual.dual_error",
+        "DDM.Dual.dual_range",
+        "DDM.Dual.primal_dual"
+      ],
+      "definitions": []
+    },
+    {
+      "id": "W1",
+      "module": "Conventions",
+      "source": "bourg",
+      "locator": "p.5 computation of the gradient / updating",
+      "relation": "normalization",
+      "title": "校正载荷归一化",
+      "conditions": "两侧采用相同坐标和单位系数。收敛和最优值取连续 f、0<c<L。",
+      "scope": "原始论文取一半外向通量和，比较 Gander §2.3 式 (9) 的完整跳量。",
+      "items": [
+        "DDM.Conventions.halfJump",
+        "DDM.Conventions.conversion",
+        "DDM.Conventions.half_range",
+        "DDM.Conventions.half_optimal"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Conventions.conversion",
+        "DDM.Conventions.half_range",
+        "DDM.Conventions.half_optimal"
+      ],
+      "definitions": [
+        "DDM.Conventions.halfJump"
+      ]
+    },
+    {
+      "id": "W2",
+      "module": "Conventions",
+      "source": "g7",
+      "locator": "§2.2 pp.12–13 原始步与旧值权重",
+      "relation": "normalization",
+      "title": "新旧值权重换算",
+      "conditions": "f 连续，0<c<L。补权重的恒等式不需要连续性。",
+      "scope": "旧值的系数 θ 对应新值的 1−θ。",
+      "items": [
+        "DDM.Conventions.oldWeight",
+        "DDM.Conventions.complement",
+        "DDM.Conventions.old_optimal",
+        "DDM.Conventions.raw_threshold"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Conventions.complement",
+        "DDM.Conventions.old_optimal",
+        "DDM.Conventions.raw_threshold"
+      ],
+      "definitions": [
+        "DDM.Conventions.oldWeight"
+      ]
+    },
+    {
+      "id": "W3",
+      "module": "Conventions",
+      "source": "g7",
+      "locator": "§2.1 p.10 式 (4) 后的重叠宽度讨论",
+      "relation": "consequence",
+      "title": "对称重叠宽度效应",
+      "conditions": "0<b≤a<L。对称情形以单位长度定义 d，比较时 0≤i<j<1。",
+      "scope": "由收敛因子直接推导严格单调性，未主张一般几何最优。",
+      "items": [
+        "DDM.Conventions.gap",
+        "DDM.Conventions.symmetric",
+        "DDM.Conventions.symmetric_rate",
+        "DDM.Conventions.wider"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Conventions.gap",
+        "DDM.Conventions.symmetric_rate",
+        "DDM.Conventions.wider"
+      ],
+      "definitions": [
+        "DDM.Conventions.symmetric"
+      ]
+    },
+    {
+      "id": "R1",
+      "module": "Robin",
+      "source": "li3",
+      "locator": "II pp.205–206 式 (1)–(6)",
+      "relation": "specialization",
+      "title": "无重叠 Robin 子问题",
+      "conditions": "单位扩散，0<c<L，p>0。构造解时 f 连续。",
+      "scope": "把多域边界算子限制到一维共同正参数，plus 和 minus 采用相反法向。",
+      "items": [
+        "DDM.Robin.plus",
+        "DDM.Robin.minus",
+        "DDM.Robin.reflect",
+        "DDM.Robin.left",
+        "DDM.Robin.right",
+        "DDM.Robin.send",
+        "DDM.Robin.denom",
+        "DDM.Robin.incident_left",
+        "DDM.Robin.incident_right",
+        "DDM.Robin.left_data",
+        "DDM.Robin.right_data",
+        "DDM.Robin.unique_left",
+        "DDM.Robin.unique_right"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Robin.denom",
+        "DDM.Robin.incident_left",
+        "DDM.Robin.incident_right",
+        "DDM.Robin.left_data",
+        "DDM.Robin.right_data",
+        "DDM.Robin.unique_left",
+        "DDM.Robin.unique_right"
+      ],
+      "definitions": [
+        "DDM.Robin.plus",
+        "DDM.Robin.minus",
+        "DDM.Robin.reflect",
+        "DDM.Robin.left",
+        "DDM.Robin.right",
+        "DDM.Robin.send"
+      ]
+    },
+    {
+      "id": "R2",
+      "module": "Robin",
+      "source": "history",
+      "locator": "§4.1 式 (4.1)",
+      "relation": "reduced_model",
+      "title": "顺序 Robin–Schwarz",
+      "conditions": "f 连续，0<c<L，相同阻抗 p>0。局部反射只需两解同源且相应外端相同。",
+      "scope": "顺序更新使用同轮左域数据。本库推导一维精确反射率。",
+      "items": [
+        "DDM.Robin.cycle",
+        "DDM.Robin.reflected_left",
+        "DDM.Robin.reflected_right",
+        "DDM.Robin.round_error",
+        "DDM.Robin.strict",
+        "DDM.Robin.limit",
+        "DDM.Robin.transparent"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Robin.reflected_left",
+        "DDM.Robin.reflected_right",
+        "DDM.Robin.round_error",
+        "DDM.Robin.strict",
+        "DDM.Robin.limit",
+        "DDM.Robin.transparent"
+      ],
+      "definitions": [
+        "DDM.Robin.cycle"
+      ]
+    },
+    {
+      "id": "R3",
+      "module": "Robin",
+      "source": "li3",
+      "locator": "II p.206 式 (3)–(4)，III p.208 Theorem 1",
+      "relation": "specialization",
+      "title": "并行 Robin–Schwarz",
+      "conditions": "相同正参数，0<c<L，连续源项。",
+      "scope": "逐条对照旧轮传值方式。这里证明一维界面数据收敛，未证明原文一般区域的弱收敛。",
+      "items": [
+        "DDM.Robin.simultaneous",
+        "DDM.Robin.parallel_error",
+        "DDM.Robin.signed_limit",
+        "DDM.Robin.parallel_limit"
+      ],
+      "comparison": "Theorem 1",
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Robin.parallel_error",
+        "DDM.Robin.signed_limit",
+        "DDM.Robin.parallel_limit"
+      ],
+      "definitions": [
+        "DDM.Robin.simultaneous"
+      ]
+    },
+    {
+      "id": "M1",
+      "module": "Maximum",
+      "source": "schwarz",
+      "locator": "印本 pp.275–276，辅助估计",
+      "relation": "proof_tool",
+      "title": "矩形比较原理的微积分准备",
+      "conditions": "沿每条坐标线在考察点邻域可微，导函数在考察点可微。",
+      "scope": "用二阶导数给出自足的现代证明，不声称是 Schwarz 的逐句证明。",
+      "items": [
+        "DDM.Maximum.Curves",
+        "DDM.Maximum.box",
+        "DDM.Maximum.Harmonic",
+        "DDM.Maximum.at_peak",
+        "DDM.Maximum.negative",
+        "DDM.Maximum.opposite",
+        "DDM.Maximum.perturb"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Maximum.at_peak",
+        "DDM.Maximum.negative",
+        "DDM.Maximum.opposite",
+        "DDM.Maximum.perturb"
+      ],
+      "definitions": [
+        "DDM.Maximum.Curves",
+        "DDM.Maximum.box",
+        "DDM.Maximum.Harmonic"
+      ]
+    },
+    {
+      "id": "M2",
+      "module": "Maximum",
+      "source": "schwarz",
+      "locator": "印本 p.275 的调和函数边界控制",
+      "relation": "derived_comparison",
+      "title": "矩形最大值原理",
+      "conditions": "0≤l，闭矩形上连续，内点两坐标二阶导数和为零，比较函数仅依赖 x。",
+      "scope": "本库在矩形上证明线性屏障，不涵盖原文任意分段解析边界。",
+      "items": [
+        "DDM.Maximum.compare_line",
+        "DDM.Maximum.compare_abs"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Maximum.compare_line",
+        "DDM.Maximum.compare_abs"
+      ],
+      "definitions": []
+    },
+    {
+      "id": "B1",
+      "module": "Strips",
+      "source": "li2",
+      "locator": "§2 p.51 Proposition 2 式 (12)–(13)",
+      "relation": "rectangular_variant",
+      "title": "矩形上两次比较",
+      "conditions": "0<b<a<L，外边界为零，误差场在闭矩形连续、内部调和。M≥0。",
+      "scope": "用矩形线性屏障给出显式上界。原文的区域正则性和几何假设不同。",
+      "items": [
+        "DDM.Strips.Faces",
+        "DDM.Strips.Exchange",
+        "DDM.Strips.from_right",
+        "DDM.Strips.from_left",
+        "DDM.Strips.half_cycle",
+        "DDM.Strips.trace_decay",
+        "DDM.Strips.both",
+        "DDM.Strips.uniform_zero"
+      ],
+      "comparison": "Proposition 2",
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Strips.from_right",
+        "DDM.Strips.from_left",
+        "DDM.Strips.half_cycle",
+        "DDM.Strips.trace_decay",
+        "DDM.Strips.both",
+        "DDM.Strips.uniform_zero"
+      ],
+      "definitions": [
+        "DDM.Strips.Faces",
+        "DDM.Strips.Exchange"
+      ]
+    },
+    {
+      "id": "H1",
+      "module": "Alternating",
+      "source": "schwarz",
+      "locator": "印本 pp.277–279，交替构造与同域作差",
+      "relation": "rectangular_variant",
+      "title": "相邻增量转化为零外边界问题",
+      "conditions": "两个重叠矩形，已有连续调和的局部解列，外边值逐轮不变，重叠部分的上下边值相容。",
+      "scope": "沿用原作的同域增量法。原作图示为圆与正方形，当前域为等高矩形。",
+      "items": [
+        "DDM.Alternating.delta",
+        "DDM.Alternating.horizontal",
+        "DDM.Alternating.Alternates",
+        "DDM.Alternating.curvature_sub",
+        "DDM.Alternating.narrower",
+        "DDM.Alternating.difference",
+        "DDM.Alternating.increments",
+        "DDM.Alternating.initial"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Alternating.curvature_sub",
+        "DDM.Alternating.narrower",
+        "DDM.Alternating.difference",
+        "DDM.Alternating.increments",
+        "DDM.Alternating.initial"
+      ],
+      "definitions": [
+        "DDM.Alternating.delta",
+        "DDM.Alternating.horizontal",
+        "DDM.Alternating.Alternates"
+      ]
+    },
+    {
+      "id": "H2",
+      "module": "Alternating",
+      "source": "schwarz",
+      "locator": "印本 p.280，几何级数与重叠区一致性",
+      "relation": "rectangular_variant",
+      "title": "无需全局参考解的一致收敛",
+      "conditions": "0<b<a<L，H>0，存在满足局部调和条件、相容边界和交替传值的解列。",
+      "scope": "证明极限连续且在整个重叠区相等。尚未从一致极限另证调和性。",
+      "items": [
+        "DDM.Alternating.series",
+        "DDM.Alternating.overlap_bound",
+        "DDM.Alternating.glue"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Alternating.series",
+        "DDM.Alternating.overlap_bound",
+        "DDM.Alternating.glue"
+      ],
+      "definitions": []
+    }
+  ]
+}

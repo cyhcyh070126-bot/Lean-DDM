@@ -36,7 +36,7 @@ pairs={}
 for edge in graph["edges"]:
     key=edge["source"],edge["target"]
     pairs[key]=pairs.get(key,"")+("t" if edge["kind"]=="formal_type" else "b")
-dataset = dict(experiment=data("Experiments/trace_results.json"),nodes=nodes,modules=modules,refs=refs,concepts=concepts,books=bib["entries"],
+dataset = dict(classics=data("Verification/formalization.json")["mapping"],experiment=data("Experiments/trace_results.json"),nodes=nodes,modules=modules,refs=refs,concepts=concepts,books=bib["entries"],
                cites=[[e["source"],e["target"]] for e in history],atlas=atlas,labels=labels,
                edges=[[a,b,k] for (a,b),k in pairs.items()],commit=graph["commit"])
 payload=json.dumps(dataset,ensure_ascii=False,separators=(",",":")).replace("<",r"\u003c")

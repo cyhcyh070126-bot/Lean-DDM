@@ -13,7 +13,7 @@ const option = (id,txt) => '<option value="'+esc(id)+'">'+esc(txt)+'</option>';
 const join = list => list.join('');
 const toArray = input => Array.from(new Set(input));
 const ofModule = m => nodes.filter(n=>!n.generated&&n.module===m).sort((a,b)=>a.line-b.line);
-let mode='proof', selected=modules.Coupling.focus, tech=false, branch='', scope='all', level='all', kind='all';
+let mode='proof', selected=modules.Schwarz.focus, tech=false, branch='', scope='all', level='all', kind='all';
 let zoom=1,dx=0,dy=0,drag=null,moved=false;
 let connected, prior, post, proofEdges;
 function start(title,tagline,counts){
@@ -36,7 +36,7 @@ function detail(id){
    (d?'':'<h3>本模块的主题公式</h3>')+'<div class="formula">'+esc(d?.formula??m.formula)+'</div>'+
    (d?'<h3>适用条件</h3><p>'+esc(d.assumptions)+'</p><h3>证明思路</h3>':'<h3>模块说明</h3>')+'<p>'+esc(d?.argument??m.desc)+'</p>')+
   '<details><summary>完整 Lean 类型与假设</summary><pre>'+esc(n.type)+'</pre></details>'+code+
-  (n.crosswalk?'<details><summary>逐条来源对照</summary>'+sourceCard(refs[n.crosswalk.source])+
+  (n.crosswalk?'<details><summary>逐条来源对照 '+esc(n.crosswalk.group??'')+'</summary>'+sourceCard(refs[n.crosswalk.source])+
     '<h3>'+esc(n.crosswalk.locator)+'</h3><p>'+esc(n.crosswalk.scope)+'</p></details>':'')+
   rel('直接前提',up,true)+rel('直接使用它的声明',down)+
   '<details><summary>公理与外部常量</summary><p class="muted">公理 · '+esc(n.axioms.join('、')||'无')+'</p><pre>'+esc(n.external.join('\n')||'无外部引用')+'</pre></details>'+
@@ -51,7 +51,7 @@ function related(id){
   '<small>'+esc(id)+'</small></button>';
 }
 function sourceCard(r){
- return '<div class="related">'+link(r.url,r.title)+'<small>'+esc([r.year,r.level,r.location].filter(Boolean).join(' · '))+'</small></div>';
+ return '<div class="related">'+link(r.url,r.title)+'<small>'+esc([r.year,r.level,r.location].filter(Boolean).join(' · '))+'</small>'+(r.sha256?'<details><summary>原件指纹 · PDF '+esc(r.pages)+' 页</summary><pre>SHA-256 '+esc(r.sha256)+'</pre></details>':'')+'</div>';
 }
 function select(id,goto=false){
  if(goto&&mode!=='proof'){kind='all';scope='all';branch='';}
@@ -105,15 +105,16 @@ function diagram(contents,w,h,legend){
  svg.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();moved=false;e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));}};
  transform();
 }
-const coord={
+const previous={
  Schur:[102,115],Interface:[289,107],MatrixEnergy:[497,108],Assembly:[690,68],Refresh:[594,234],
  Guard:[774,222],Pair:[924,118],Projection:[92,310],Stable:[135,495],Many:[99,663],
  Bar:[348,323],Coupling:[534,376],Sensitivity:[788,395],Multisecant:[935,406],Acceleration:[842,565],
  Modes:[630,669],Error:[300,652],Robust:[459,512],Vector:[656,471]};
-const palette={Refresh:'#2e6ba0',Sensitivity:'#117c72',MatrixEnergy:'#2e6ba0',Assembly:'#2e6ba0',Many:'#804b92',Schur:'#2e6ba0',Interface:'#2e6ba0',Guard:'#c54e32',Pair:'#c54e32',
+const coord={Poisson:[105,92],Schwarz:[322,91],Parallel:[533,95],Transmission:[754,93],Dual:[970,93],Robin:[1162,93],Maximum:[107,263],Strips:[330,260],Alternating:[555,256],Conventions:[799,257],...Object.fromEntries(Object.entries(previous).map(([k,[x,y]])=>[k,[x+118,y+335]]))};
+const palette={Poisson:'#24588a',Schwarz:'#126d60',Parallel:'#126d60',Transmission:'#984224',Dual:'#984224',Robin:'#99601d',Maximum:'#6859a1',Strips:'#6859a1',Alternating:'#6859a1',Conventions:'#984224',Refresh:'#2e6ba0',Sensitivity:'#117c72',MatrixEnergy:'#2e6ba0',Assembly:'#2e6ba0',Many:'#804b92',Schur:'#2e6ba0',Interface:'#2e6ba0',Guard:'#c54e32',Pair:'#c54e32',
  Projection:'#804b92',Stable:'#804b92',Bar:'#117c72',Coupling:'#117c72',Multisecant:'#ac671b',
  Acceleration:'#ac671b',Modes:'#5147a2',Error:'#5147a2',Robust:'#5147a2',Vector:'#5147a2'};
-const names={Refresh:'缓存增量',Sensitivity:'导数敏感性',MatrixEnergy:'矩阵验收',Assembly:'多域装配',Many:'有限多空间',Schur:'静态凝聚',Interface:'反力平衡',Guard:'残差验收',Pair:'两自由度',
+const names={Poisson:'泊松方程',Schwarz:'交替 Schwarz',Parallel:'并行 Schwarz',Transmission:'无重叠 D–N / N–N',Dual:'对偶迭代',Robin:'Robin 传递',Maximum:'最大值原理',Strips:'二维条带',Alternating:'极限拼合',Conventions:'权重换算',Refresh:'缓存增量',Sensitivity:'导数敏感性',MatrixEnergy:'矩阵验收',Assembly:'多域装配',Many:'有限多空间',Schur:'静态凝聚',Interface:'反力平衡',Guard:'残差验收',Pair:'两自由度',
  Projection:'正交投影',Stable:'稳定分解',Bar:'一维 Schwarz',Coupling:'FEM–NO',Multisecant:'多列 IQN',Acceleration:'Aitken',Modes:'谱与 Robin',Error:'误差递推',Robust:'斜率扰动',Vector:'向量扰动'};
 function trace(edges,id,j){
  const adj={};for(const e of edges)(adj[e[j]]??=[]).push(e[1-j]);
@@ -160,7 +161,7 @@ function paint(){
  for(let [m,x,y] of labels){
     content+='<text class="heading" data-m="'+m+'" text-anchor="middle" x="'+x+'" y="'+y+'" font-size="17" font-weight="600" stroke="white" stroke-width="5" paint-order="stroke" fill="'+palette[m]+'">'+names[m]+'</text>';
  }
- diagram(content,1020,770,'<span style="color:#167869">● 上游</span><span style="color:#bd4f2b">● 下游</span> ○ 定义 · 虚线仅类型 · '+visible.length+' 节点 / '+shown.length+' 对');
+ diagram(content,branch?1020:1260,branch?770:1105,'<span style="color:#167869">● 上游</span><span style="color:#bd4f2b">● 下游</span> ○ 定义 · 虚线仅类型 · '+visible.length+' 节点 / '+shown.length+' 对');
  canvas.querySelectorAll('[data-n]').forEach(el=>{
    const n=byId[el.dataset.n];tip(el,n.title,n.id);
    el.onclick=()=>{if(!moved){$('tip').hidden=true;select(n.id);}};

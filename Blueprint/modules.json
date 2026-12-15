@@ -473,5 +473,286 @@
       "block_certified": "半正定分块证书推出离线误差界",
       "gram_certified": "Gram 分解给出线性近似证书"
     }
+  },
+  "Poisson": {
+    "title": "一维经典边值问题",
+    "desc": "由连续源项构造二次原函数，利用两次中值定理证明区间解唯一。",
+    "formula": "u″ = f,  u(l)=y,  u(r)=z",
+    "refs": [
+      "g7",
+      "ftc",
+      "mvt"
+    ],
+    "focus": "dirichlet",
+    "names": {
+      "Solves": "经典方程的局部条件",
+      "integral": "从零起算的原函数",
+      "base": "构造特解",
+      "slopeD": "边界斜率校正",
+      "solve": "双端值求解算子",
+      "primitive": "积分的导数",
+      "base_deriv": "二次原函数的导数",
+      "shifted_deriv": "仿射修正的一阶导数",
+      "shifted": "仿射修正保持方程",
+      "equation": "构造出的函数满足方程",
+      "at_left": "左端值恢复",
+      "at_right": "右端值恢复",
+      "restrict": "方程限制到子区间",
+      "constant_slope": "常斜率推出端点差",
+      "gradient_gap": "同源解的导数差不变",
+      "affine_gap": "解之差为仿射函数",
+      "slope_gap": "由端值误差得到导数差",
+      "interpolation": "解差的线性插值",
+      "unique": "相同端值时唯一",
+      "dirichlet": "经典 Dirichlet 问题适定"
+    }
+  },
+  "Schwarz": {
+    "title": "交替 Schwarz 的收敛",
+    "desc": "从完整局部解推出一轮传递率。正重叠下两段解一致收敛，零重叠时输入不变。",
+    "formula": "q = b(L−a) / [a(L−b)]",
+    "refs": [
+      "g7",
+      "schwarz",
+      "li2"
+    ],
+    "focus": "uniform",
+    "names": {
+      "advance": "一轮界面值更新",
+      "traceAt": "迭代输入",
+      "first": "第 n 轮左域解",
+      "second": "第 n 轮右域解",
+      "left_error": "左域逐点误差",
+      "right_error": "右域逐点误差",
+      "transfer": "一整轮的精确乘子",
+      "geometric": "第 n 轮界面误差",
+      "no_overlap": "零重叠的单步停滞",
+      "stagnation": "任意轮数保持输入",
+      "ratio": "重叠率的严格界",
+      "trace_limit": "界面点收敛",
+      "overlap_iff": "正重叠与全初值收敛等价",
+      "weight_bound": "线性权重不放大",
+      "left_bound": "左域控制",
+      "right_bound": "右域控制",
+      "uniform": "两段解一致收敛"
+    }
+  },
+  "Parallel": {
+    "title": "并行 Schwarz 的收敛",
+    "desc": "两个输入均来自旧一轮，偶序列与奇序列分别以同一因子收缩。",
+    "formula": "Eₙ₊₂ = q Eₙ",
+    "refs": [
+      "g7",
+      "li1",
+      "history",
+      "chain"
+    ],
+    "focus": "limit_pair",
+    "names": {
+      "update": "并行求解一轮",
+      "err": "两处界面误差",
+      "exchange": "并行误差交换",
+      "two_rounds": "两轮乘积恒等式",
+      "swap": "零重叠交换",
+      "cycle": "零重叠二周期",
+      "subsequences": "奇偶子列精确式",
+      "two_step_limit": "二步递推极限",
+      "limit_pair": "并行双界面极限"
+    }
+  },
+  "Transmission": {
+    "title": "无重叠的边界传递",
+    "desc": "在同一坐标下传递导数，或以两侧外法向导数的和驱动校正。",
+    "formula": "qᴅɴ = 1−ωL/c,  qɴɴ = 1−θL²/[c(L−c)]",
+    "refs": [
+      "g7",
+      "fqz",
+      "bourg"
+    ],
+    "focus": "dn_range",
+    "names": {
+      "mixed": "Neumann–Dirichlet 混合解",
+      "mixed_data": "方程与两条边界数据",
+      "mixed_error": "混合解的误差场",
+      "mixed_unique": "混合解唯一",
+      "left_flux": "左域导数误差",
+      "right_flux": "右域导数误差",
+      "response": "右域接受导数",
+      "response_error": "右域场误差",
+      "dn": "松弛 D–N 步",
+      "dn_error": "D–N 精确因子",
+      "powers": "仿射误差的迭代",
+      "converges_iff": "任意初值收敛的充要条件",
+      "dn_range": "D–N 精确收敛区间",
+      "dn_optimal": "一次校正得到准确界面值",
+      "dn_recover": "校正后重算两域",
+      "dn_endpoint": "上端点的周期反例",
+      "jump": "组装外向导数和",
+      "jump_error": "由位移误差得到导数跳量",
+      "correctLeft": "左域校正函数",
+      "correctRight": "右域校正函数",
+      "correction_data": "校正子问题的解",
+      "nn": "N–N 更新",
+      "nn_error": "N–N 误差传播",
+      "nn_range": "N–N 精确收敛区间",
+      "nn_optimal": "N–N 一步界面权重"
+    }
+  },
+  "Dual": {
+    "title": "以通量为未知量的连续对偶法",
+    "desc": "以位移跳量做齐次 Dirichlet 校正。两段连续模型的倍率与 Neumann–Neumann 相同。",
+    "formula": "d⁺−u′(c) = qɴɴ (d−u′(c))",
+    "refs": [
+      "g7",
+      "feti",
+      "bourg"
+    ],
+    "focus": "primal_dual",
+    "names": {
+      "fromFlux": "左域由导数恢复场",
+      "data_left": "左域混合边值条件",
+      "fixed_left_gap": "固定左端时的误差",
+      "trace_gap": "位移跳量",
+      "match_iff": "位移相容与准确通量等价",
+      "adjust": "以位移跳量驱动导数校正",
+      "dirichlet_corrections": "检查两个校正问题",
+      "adjustment": "校正后的导数和",
+      "update": "对偶界面步",
+      "dual_error": "对偶误差倍率",
+      "dual_range": "对偶问题的收敛区间",
+      "primal_dual": "与 N–N 的单步误差比较"
+    }
+  },
+  "Robin": {
+    "title": "无重叠 Robin–Schwarz",
+    "desc": "局部传入与传出翻转法向，顺序传递一轮和并行两轮具有相同的误差乘积。",
+    "formula": "R(p,d) = (pd−1)/(pd+1)",
+    "refs": [
+      "li3",
+      "history",
+      "opt"
+    ],
+    "focus": "parallel_limit",
+    "names": {
+      "plus": "左域外法向数据",
+      "minus": "右域外法向数据",
+      "reflect": "长度 d 的反射系数",
+      "left": "左域 Robin 求解",
+      "right": "右域 Robin 求解",
+      "send": "发出左域消息",
+      "denom": "Robin 分母正性",
+      "incident_left": "左域输入差",
+      "incident_right": "右域输入差",
+      "left_data": "左解满足输入",
+      "right_data": "右解满足输入",
+      "unique_left": "左 Robin 解唯一",
+      "unique_right": "右 Robin 解唯一",
+      "cycle": "顺序 Robin 一轮",
+      "reflected_left": "左侧反射",
+      "reflected_right": "右侧反射",
+      "round_error": "一轮精确乘积",
+      "strict": "单侧严格收缩",
+      "limit": "顺序 Robin 数据收敛",
+      "transparent": "零乘子的充要条件",
+      "simultaneous": "并行 Robin 更新",
+      "parallel_error": "并行一轮反射",
+      "signed_limit": "有符号二步递推",
+      "parallel_limit": "两种 Robin 数据共同收敛"
+    }
+  },
+  "Maximum": {
+    "title": "矩形上的最大值原理",
+    "desc": "内部曲率分别求取。给函数加正的小二次项，排除内点最大值，推出线性屏障比较。",
+    "formula": "|u| ≤ mx+k  在边界成立 ⇒ 全域成立",
+    "refs": [
+      "schwarz",
+      "li2",
+      "mvt",
+      "fourier",
+      "inexact26"
+    ],
+    "focus": "compare_abs",
+    "names": {
+      "Curves": "沿坐标的二阶导数",
+      "box": "闭矩形",
+      "Harmonic": "矩形调和条件",
+      "at_peak": "一维局部极大的二阶条件",
+      "negative": "取负时曲率变号",
+      "opposite": "相反数仍调和",
+      "perturb": "二次扰动的曲率",
+      "compare_line": "仿射屏障比较",
+      "compare_abs": "双边比较"
+    }
+  },
+  "Strips": {
+    "title": "二维重叠条带",
+    "desc": "对两条传值线应用线性屏障，证明整轮误差衰减和一致收敛。",
+    "formula": "max |eₙ| ≤ M qⁿ",
+    "refs": [
+      "schwarz",
+      "li2",
+      "history",
+      "chain"
+    ],
+    "focus": "uniform_zero",
+    "names": {
+      "Faces": "水平边齐次",
+      "Exchange": "交替传递条件",
+      "from_right": "从右端输入的屏障",
+      "from_left": "从左端输入的屏障",
+      "half_cycle": "两次局部求解的传递",
+      "trace_decay": "界面几何衰减",
+      "both": "两域误差同时受控",
+      "uniform_zero": "二维条带上一致趋零"
+    }
+  },
+  "Alternating": {
+    "title": "相邻解之差与极限拼合",
+    "desc": "估计相邻增量，证明两列连续极限在重叠矩形上一致。未预设全域真解。",
+    "formula": "尾项 ≤ M qⁿ/(1−q)",
+    "refs": [
+      "schwarz",
+      "li2",
+      "geometric"
+    ],
+    "focus": "glue",
+    "names": {
+      "delta": "同一子域相邻解之差",
+      "horizontal": "水平边固定",
+      "Alternates": "连续交替解列",
+      "curvature_sub": "曲率之差",
+      "narrower": "缩小矩形",
+      "difference": "调和函数做差",
+      "increments": "增量满足齐次交换",
+      "initial": "初始界自动存在",
+      "series": "几何增量给出一致余项",
+      "overlap_bound": "同轮两域差的上界",
+      "glue": "两列一致极限在重叠区相等"
+    }
+  },
+  "Conventions": {
+    "title": "松弛参数和重叠宽度",
+    "desc": "核对历史算法对通量和旧值的权重约定，并证明对称重叠越宽，误差因子越小。",
+    "formula": "θ = ρ/2,  ω = 1−θ旧",
+    "refs": [
+      "bourg",
+      "g7",
+      "fqz"
+    ],
+    "focus": "wider",
+    "names": {
+      "halfJump": "半跳量步",
+      "conversion": "两套迭代映射相同",
+      "half_range": "半跳量精确收敛区间",
+      "half_optimal": "半跳量的一步权重",
+      "oldWeight": "旧值权重形式",
+      "complement": "补权重恒等式",
+      "old_optimal": "最优旧值权重",
+      "raw_threshold": "不松弛的充要条件",
+      "gap": "距停滞的差值",
+      "symmetric": "对称切分",
+      "symmetric_rate": "对称情形倍率",
+      "wider": "加大重叠严格改善倍率"
+    }
   }
 }

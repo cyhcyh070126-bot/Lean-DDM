@@ -75,7 +75,7 @@ function demo(){
 }
 function draw(){
  document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('active',(b.dataset.mode===mode||(mode==='trace'&&b.dataset.mode==='demo')));b.setAttribute('aria-pressed',String((b.dataset.mode===mode||(mode==='trace'&&b.dataset.mode==='demo'))));});
- reset();({proof,tree,concept,refs:bibliography,demo,trace:traceStudy})[mode]();
+ reset();({proof,tree,concept,classic,refs:bibliography,demo,trace:traceStudy})[mode]();
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest('[data-mode],[data-id],[data-paper]');

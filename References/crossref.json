@@ -14,7 +14,24 @@
     "10.1137/070710469",
     "10.1007/b137868",
     "10.1137/s1064827502412887",
-    "10.1137/090750354"
+    "10.1137/090750354",
+    "10.1007/978-3-032-17810-7_5",
+    "10.1007/978-3-319-05789-7_46",
+    "10.1137/0725069",
+    "10.1007/bf02679107",
+    "10.1007/bf01397683",
+    "10.1137/0725003",
+    "10.1137/0913032",
+    "10.1007/s002110050115",
+    "10.1137/s1064827595286797",
+    "10.1137/s0036142902401281",
+    "10.1137/0910063",
+    "10.1137/16m1065215",
+    "10.1137/17m1115885",
+    "10.1553/etna_vol49s210",
+    "10.1017/s0962492922000034",
+    "10.1007/s11075-022-01445-1",
+    "10.1007/978-3-031-50769-4_13"
   ],
   "entries": [
     {
@@ -27,6 +44,18 @@
       ],
       "year": 1999,
       "pages": "569-599",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1002/1099-1506(200010/12)7:7/8<505::aid-nla210>3.0.co;2-z",
+      "title": "AILU: a preconditioner based on the analytic factorization of the elliptic operator",
+      "venue": "Numerical Linear Algebra with Applications",
+      "authors": [
+        "Martin J. Gander",
+        "Fr�d�ric Nataf"
+      ],
+      "year": 2000,
+      "pages": "505-526",
       "kind": "journal-article"
     },
     {
@@ -65,6 +94,18 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1002/cpa.20358",
+      "title": "Sweeping preconditioner for the Helmholtz equation: Hierarchical matrix representation",
+      "venue": "Communications on Pure and Applied Mathematics",
+      "authors": [
+        "Björn Engquist",
+        "Lexing Ying"
+      ],
+      "year": 2011,
+      "pages": "697-735",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1002/fld.1093",
       "title": "On the geometric conservation law in transient flow calculations on deforming domains",
       "venue": "International Journal for Numerical Methods in Fluids",
@@ -87,6 +128,19 @@
       ],
       "year": 2007,
       "pages": "855-900",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1002/fld.1433",
+      "title": "An optimized Schwarz method with two‐sided Robin transmission conditions for the Helmholtz equation",
+      "venue": "International Journal for Numerical Methods in Fluids",
+      "authors": [
+        "M. J. Gander",
+        "L. Halpern",
+        "F. Magoulès"
+      ],
+      "year": 2007,
+      "pages": "163-175",
       "kind": "journal-article"
     },
     {
@@ -206,6 +260,18 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1002/nme.5164",
+      "title": "A two‐level domain decomposition method with accurate interface conditions for the Helmholtz problem",
+      "venue": "International Journal for Numerical Methods in Engineering",
+      "authors": [
+        "Ali Vaziri Astaneh",
+        "Murthy N. Guddati"
+      ],
+      "year": 2015,
+      "pages": "74-90",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1002/nme.70039",
       "title": "A Fundamentally New Coupled Approach to Contact Mechanics via the Dirichlet‐Neumann Schwarz Alternating Method",
       "venue": "International Journal for Numerical Methods in Engineering",
@@ -259,6 +325,17 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1002/num.1690020304",
+      "title": "A multidomain spectral approximation of elliptic equations",
+      "venue": "Numerical Methods for Partial Differential Equations",
+      "authors": [
+        "Daniele Funaro"
+      ],
+      "year": 1986,
+      "pages": "187-205",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1006/jcph.1994.1034",
       "title": "Simulating Free Surface Flows with SPH",
       "venue": "Journal of Computational Physics",
@@ -281,6 +358,29 @@
       "kind": "book-chapter"
     },
     {
+      "doi": "10.1007/978-0-387-70914-7",
+      "title": "Functional Analysis, Sobolev Spaces and Partial Differential Equations",
+      "venue": "",
+      "authors": [
+        "Haim Brezis"
+      ],
+      "year": 2011,
+      "pages": "",
+      "kind": "book"
+    },
+    {
+      "doi": "10.1007/978-1-4471-3467-1",
+      "title": "Optimization and Dynamical Systems",
+      "venue": "Communications and Control Engineering",
+      "authors": [
+        "Uwe Helmke",
+        "John B. Moore"
+      ],
+      "year": 1994,
+      "pages": "",
+      "kind": "book"
+    },
+    {
       "doi": "10.1007/978-1-4612-4288-8",
       "title": "Iterative Solution of Large Sparse Systems of Equations",
       "venue": "Applied Mathematical Sciences",
@@ -288,6 +388,17 @@
         "Wolfgang Hackbusch"
       ],
       "year": 1994,
+      "pages": "",
+      "kind": "book"
+    },
+    {
+      "doi": "10.1007/978-1-4614-5838-8",
+      "title": "Optimization",
+      "venue": "Springer Texts in Statistics",
+      "authors": [
+        "Kenneth Lange"
+      ],
+      "year": 2013,
       "pages": "",
       "kind": "book"
     },
@@ -304,6 +415,467 @@
       "kind": "book"
     },
     {
+      "doi": "10.1007/978-3-030-56750-7_35",
+      "title": "A Discrete Domain Decomposition Method for Acoustics with Uniform Exponential Rate of Convergence Using Non-local Impedance Operators",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "Xavier Claeys",
+        "Francis Collino",
+        "Patrick Joly",
+        "Emile Parolin"
+      ],
+      "year": 2020,
+      "pages": "310-317",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-030-56750-7_5",
+      "title": "Analysis of Double Sweep Optimized Schwarz Methods: the Positive Definite Case",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "Martin J. Gander",
+        "Hui Zhang"
+      ],
+      "year": 2020,
+      "pages": "53-64",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-030-56750-7_56",
+      "title": "New Coarse Corrections for Optimized Restricted Additive Schwarz Using PETSc",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "Martin J. Gander",
+        "Serge Van Criekingen"
+      ],
+      "year": 2020,
+      "pages": "483-490",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-030-56750-7_8",
+      "title": "A Local Coarse Space Correction Leading to a Well-Posed Continuous Neumann-Neumann Method in the Presence of Cross Points",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "Faycal Chaouqui",
+        "Martin J. Gander",
+        "Kévin Santugini-Repiquet"
+      ],
+      "year": 2020,
+      "pages": "83-91",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-030-95025-5_11",
+      "title": "Inexact Subdomain Solves Using Deflated GMRES for Helmholtz Problems",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "N. Bootland",
+        "V. Dwarka",
+        "P. Jolivet",
+        "V. Dolean",
+        "C. Vuik"
+      ],
+      "year": 2022,
+      "pages": "127-135",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-030-95025-5_26",
+      "title": "A Simple Finite Difference Discretization for Ventcell Transmission Conditions at Cross Points",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "Martin J. Gander",
+        "Laurence Halpern"
+      ],
+      "year": 2022,
+      "pages": "257-264",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-030-95025-5_30",
+      "title": "A Variational Interpretation of Restricted Additive Schwarz With Impedance Transmission Condition for the Helmholtz Problem",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "Shihua Gong",
+        "Martin J. Gander",
+        "Ivan G. Graham",
+        "Euan A. Spence"
+      ],
+      "year": 2022,
+      "pages": "291-298",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-030-95025-5_4",
+      "title": "Fundamental Coarse Space Components for Schwarz Methods with Crosspoints",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "François Cuvelier",
+        "Martin J. Gander",
+        "Laurence Halpern"
+      ],
+      "year": 2022,
+      "pages": "41-52",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-031-50769-4_13",
+      "title": "Cross-Points in the Neumann-Neumann Method",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "Bastien Chaudet-Dumas",
+        "Martin J. Gander"
+      ],
+      "year": 2024,
+      "pages": "117-124",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-031-50769-4_22",
+      "title": "Piece-wise Constant, Linear and Oscillatory: a Historical Introduction to Spectral Coarse Spaces with Focus on Schwarz Methods",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "Martin J. Gander",
+        "Laurence Halpern"
+      ],
+      "year": 2024,
+      "pages": "189-198",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-031-50769-4_25",
+      "title": "An Introduction to Heterogeneous Domain Decomposition Methods for Multi-Physics Problems",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "Martin J. Gander",
+        "Veronique Martin"
+      ],
+      "year": 2024,
+      "pages": "215-222",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-032-17810-7_5",
+      "title": "Seven Things I Would Have Liked to Have Known When Starting to Work on Domain Decomposition",
+      "venue": "Springer Proceedings in Mathematics & Statistics",
+      "authors": [
+        "Martin J. Gander"
+      ],
+      "year": 2026,
+      "pages": "99-144",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-319-02099-0",
+      "title": "Introduction to Partial Differential Equations",
+      "venue": "Undergraduate Texts in Mathematics",
+      "authors": [
+        "Peter J. Olver"
+      ],
+      "year": 2014,
+      "pages": "",
+      "kind": "book"
+    },
+    {
+      "doi": "10.1007/978-3-319-05789-7_24",
+      "title": "A New Coarse Grid Correction for RAS/AS",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "Martin J. Gander",
+        "Laurence Halpern",
+        "Kévin Santugini Repiquet"
+      ],
+      "year": 2014,
+      "pages": "275-283",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-319-05789-7_27",
+      "title": "Block Jacobi for Discontinuous Galerkin Discretizations: No Ordinary Schwarz Methods",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "Martin J. Gander",
+        "Soheil Hajian"
+      ],
+      "year": 2014,
+      "pages": "305-313",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-319-05789-7_29",
+      "title": "On the Influence of Curvature on Transmission Conditions",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "Hélène Barucq",
+        "Martin J. Gander",
+        "Yingxiang Xu"
+      ],
+      "year": 2014,
+      "pages": "323-331",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-319-05789-7_46",
+      "title": "The Origins of the Alternating Schwarz Method",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "Martin J. Gander",
+        "Gerhard Wanner"
+      ],
+      "year": 2014,
+      "pages": "487-495",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-319-05789-7_55",
+      "title": "Block Jacobi Relaxation for Plane Wave Discontinuous Galerkin Methods",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "T. Betcke",
+        "M. J. Gander",
+        "J. Phillips"
+      ],
+      "year": 2014,
+      "pages": "577-585",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-319-18827-0_20",
+      "title": "On the Relation Between Optimized Schwarz Methods and Source Transfer",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "Zhiming Chen",
+        "Martin J. Gander",
+        "Hui Zhang"
+      ],
+      "year": 2016,
+      "pages": "217-225",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-319-18827-0_24",
+      "title": "An Optimized Schwarz Algorithm for a Discontinuous Galerkin Method",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "Soheil Hajian"
+      ],
+      "year": 2016,
+      "pages": "259-266",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-319-18827-0_65",
+      "title": "Optimized Schwarz Method with Two-Sided Transmission Conditions in an Unsymmetric Domain Decomposition",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "Martin J. Gander",
+        "Yingxiang Xu"
+      ],
+      "year": 2016,
+      "pages": "631-639",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-319-52389-7_11",
+      "title": "On Nilpotent Subdomain Iterations",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "Faycal Chaouqui",
+        "Martin J. Gander",
+        "Kévin Santugini-Repiquet"
+      ],
+      "year": 2017,
+      "pages": "125-133",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-319-52389-7_32",
+      "title": "SHEM: An Optimal Coarse Space for RAS and Its Multiscale Approximation",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "Martin J. Gander",
+        "Atle Loneland"
+      ],
+      "year": 2017,
+      "pages": "313-321",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-319-93873-8_10",
+      "title": "Does SHEM for Additive Schwarz Work Better than Predicted by Its Condition Number Estimate?",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "Petter E. Bjørstad",
+        "Martin J. Gander",
+        "Atle Loneland",
+        "Talal Rahman"
+      ],
+      "year": 2018,
+      "pages": "129-137",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-319-93873-8_11",
+      "title": "Two-Level Preconditioners for the Helmholtz Equation",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "Marcella Bonazzoli",
+        "Victorita Dolean",
+        "Ivan G. Graham",
+        "Euan A. Spence",
+        "Pierre-Henri Tournier"
+      ],
+      "year": 2018,
+      "pages": "139-147",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-319-93873-8_13",
+      "title": "A Coarse Space to Remove the Logarithmic Dependency in Neumann–Neumann Methods",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "Faycal Chaouqui",
+        "Martin J. Gander",
+        "Kévin Santugini-Repiquet"
+      ],
+      "year": 2018,
+      "pages": "159-167",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-319-93873-8_35",
+      "title": "An Adaptive GDSW Coarse Space for Two-Level Overlapping Schwarz Methods in Two Dimensions",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "Alexander Heinlein",
+        "Axel Klawonn",
+        "Jascha Knepper",
+        "Oliver Rheinbach"
+      ],
+      "year": 2018,
+      "pages": "373-382",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-322-85997-6_11",
+      "title": "An Extension Theorem for Finite Element Spaces with Three Applications",
+      "venue": "Numerical Techniques in Continuum Mechanics",
+      "authors": [
+        "Olof B. Widlund"
+      ],
+      "year": 1987,
+      "pages": "110-122",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-540-34469-8_21",
+      "title": "Additive Schwarz Method for Scattering Problems Using the PML Method at Interfaces",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "Achim Schädle",
+        "Lin Zschiedrich"
+      ],
+      "year": null,
+      "pages": "205-212",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-540-46375-7_5",
+      "title": "A Brief Introduction to Krylov Space Methods for Solving Linear Systems",
+      "venue": "Frontiers of Computational Science",
+      "authors": [
+        "Martin H. Gutknecht"
+      ],
+      "year": 2007,
+      "pages": "53-62",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-642-11304-8_11",
+      "title": "Can the Discretization Modify the Performance of Schwarz Methods?",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "Victorita Dolean",
+        "Martin J. Gander"
+      ],
+      "year": 2010,
+      "pages": "117-124",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-642-11304-8_51",
+      "title": "Is Additive Schwarz with Harmonic Extension Just Lions’ Method in Disguise?",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "Felix Kwok"
+      ],
+      "year": 2010,
+      "pages": "439-446",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-642-11304-8_9",
+      "title": "Optimal Interface Conditions for an Arbitrary Decomposition into Subdomains",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "Martin J. Gander",
+        "Felix Kwok"
+      ],
+      "year": 2010,
+      "pages": "101-108",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-642-22061-6_10",
+      "title": "Why it is Difficult to Solve Helmholtz Problems with Classical Iterative Methods",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "O. G. Ernst",
+        "M. J. Gander"
+      ],
+      "year": 2011,
+      "pages": "325-363",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-642-35275-1_22",
+      "title": "Improving the Convergence of Schwarz Methods for Helmholtz Equation",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "Murthy N Guddati",
+        "Senganal Thirunavukkarasu"
+      ],
+      "year": 2013,
+      "pages": "199-206",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-642-35275-1_56",
+      "title": "On the Applicability of Lions’ Energy Estimates in the Analysis of Discrete Optimized Schwarz Methods with Cross Points",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "Martin J. Gander",
+        "Felix Kwok"
+      ],
+      "year": 2013,
+      "pages": "475-483",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-642-35275-1_57",
+      "title": "Non Shape Regular Domain Decompositions: An Analysis Using a Stable Decomposition in $$H^{1}_{0}$$",
+      "venue": "Lecture Notes in Computational Science and Engineering",
+      "authors": [
+        "Martin J. Gander",
+        "Laurence Halpern",
+        "Kévin Santugini Repiquet"
+      ],
+      "year": 2013,
+      "pages": "485-492",
+      "kind": "book-chapter"
+    },
+    {
       "doi": "10.1007/978-3-642-50665-9",
       "title": "Gesammelte Mathematische Abhandlungen",
       "venue": "",
@@ -311,6 +883,44 @@
         "H. A. Schwarz"
       ],
       "year": 1890,
+      "pages": "",
+      "kind": "book"
+    },
+    {
+      "doi": "10.1007/978-3-642-55856-6_51",
+      "title": "Dealing with Cross-Points in a Non-Overlapping Domain Decomposition Solution of the Helmholtz Equation",
+      "venue": "Mathematical and Numerical Aspects of Wave Propagation WAVES 2003",
+      "authors": [
+        "Y. Boubendir",
+        "A. Bendali"
+      ],
+      "year": 2003,
+      "pages": "319-324",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1007/978-3-642-65161-8",
+      "title": "Non-Homogeneous Boundary Value Problems and Applications",
+      "venue": "",
+      "authors": [
+        "J. L. Lions",
+        "E. Magenes"
+      ],
+      "year": 1972,
+      "pages": "",
+      "kind": "book"
+    },
+    {
+      "doi": "10.1007/978-3-642-84108-8",
+      "title": "Spectral Methods in Fluid Dynamics",
+      "venue": "",
+      "authors": [
+        "Claudio Canuto",
+        "M. Yousuff Hussaini",
+        "Alfio Quarteroni",
+        "Thomas A. Zang"
+      ],
+      "year": 1988,
       "pages": "",
       "kind": "book"
     },
@@ -324,6 +934,18 @@
       "year": 1985,
       "pages": "",
       "kind": "book"
+    },
+    {
+      "doi": "10.1007/978-94-011-4647-0_11",
+      "title": "Domain Decomposition Methods for Compressible Flows",
+      "venue": "Error Control and Adaptivity in Scientific Computing",
+      "authors": [
+        "Alfio Quarteroni",
+        "Alberto Valli"
+      ],
+      "year": 1999,
+      "pages": "221-245",
+      "kind": "book-chapter"
     },
     {
       "doi": "10.1007/b137868",
@@ -347,6 +969,18 @@
       "kind": "book"
     },
     {
+      "doi": "10.1007/bf01066482",
+      "title": "Domain decomposition preconditioners for the spectral collocation method",
+      "venue": "Journal of Scientific Computing",
+      "authors": [
+        "Alfio Quarteroni",
+        "Giovanni Sacchi-Landriani"
+      ],
+      "year": 1988,
+      "pages": "45-76",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1007/bf01385617",
       "title": "Two preconditioners based on the multi-level splitting of finite element spaces",
       "venue": "Numerische Mathematik",
@@ -367,6 +1001,20 @@
       ],
       "year": 1993,
       "pages": "449-463",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/bf01385742",
+      "title": "A parallel iterative procedure applicable to the approximate solution of second order partial differential equations by mixed finite element methods",
+      "venue": "Numerische Mathematik",
+      "authors": [
+        "J. Douglas",
+        "P. J. Paes Leme",
+        "J. E. Roberts",
+        "Junping Wang"
+      ],
+      "year": 1993,
+      "pages": "95-108",
       "kind": "journal-article"
     },
     {
@@ -404,6 +1052,40 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1007/bf01397683",
+      "title": "Numerical analogs to the Schwarz alternating procedure",
+      "venue": "Numerische Mathematik",
+      "authors": [
+        "Keith Miller"
+      ],
+      "year": 1965,
+      "pages": "91-103",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/bf01398883",
+      "title": "Domain decomposition methods for pseudo spectral approximations",
+      "venue": "Numerische Mathematik",
+      "authors": [
+        "Daniele Funaro"
+      ],
+      "year": 1987,
+      "pages": "329-344",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/bf01398917",
+      "title": "A relaxation procedure for domain decomposition methods using finite elements",
+      "venue": "Numerische Mathematik",
+      "authors": [
+        "L. D. Marini",
+        "A. Quarteroni"
+      ],
+      "year": 1989,
+      "pages": "575-598",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1007/bf01399311",
       "title": "A capacitance matrix method for Dirichlet problem on polygon region",
       "venue": "Numerische Mathematik",
@@ -412,6 +1094,18 @@
       ],
       "year": 1982,
       "pages": "51-64",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/bf01400311",
+      "title": "Legendre and Chebyshev spectral approximations of Burgers' equation",
+      "venue": "Numerische Mathematik",
+      "authors": [
+        "Yvon Maday",
+        "Alfio Quarteroni"
+      ],
+      "year": 1981,
+      "pages": "321-332",
       "kind": "journal-article"
     },
     {
@@ -435,6 +1129,17 @@
       ],
       "year": 1984,
       "pages": "153-168",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/bf01442544",
+      "title": "Refinements of necessary optimality conditions in nondifferentiable programming I",
+      "venue": "Applied Mathematics & Optimization",
+      "authors": [
+        "J. -B. Hiriart-Urruty"
+      ],
+      "year": 1979,
+      "pages": "63-82",
       "kind": "journal-article"
     },
     {
@@ -485,6 +1190,121 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1007/bf02576357",
+      "title": "Spectral and pseudo-spectral methods for parabolic problems with non periodic boundary conditions",
+      "venue": "Calcolo",
+      "authors": [
+        "C. Canuto",
+        "A. Quarteroni"
+      ],
+      "year": 1981,
+      "pages": "197-217",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/bf02679107",
+      "title": "Domain decomposition algorithms for spectral methods",
+      "venue": "Calcolo",
+      "authors": [
+        "P. Zanolli"
+      ],
+      "year": 1987,
+      "pages": "201-240",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/bf03322582",
+      "title": "On the influence of geometry on optimized Schwarz methods",
+      "venue": "SeMA Journal",
+      "authors": [
+        "M. J. Gander"
+      ],
+      "year": 2011,
+      "pages": "71-78",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/s00211-009-0261-3",
+      "title": "On the geometric convergence of optimized Schwarz methods with applications to elliptic problems",
+      "venue": "Numerische Mathematik",
+      "authors": [
+        "Sébastien Loisel",
+        "Daniel B. Szyld"
+      ],
+      "year": 2009,
+      "pages": "697-728",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/s00211-013-0576-y",
+      "title": "Abstract robust coarse spaces for systems of PDEs via generalized eigenproblems in the overlaps",
+      "venue": "Numerische Mathematik",
+      "authors": [
+        "N. Spillane",
+        "V. Dolean",
+        "P. Hauret",
+        "F. Nataf",
+        "C. Pechstein",
+        "R. Scheichl"
+      ],
+      "year": 2013,
+      "pages": "741-770",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/s00211-015-0700-2",
+      "title": "Applying GMRES to the Helmholtz equation with shifted Laplacian preconditioning: what is the largest shift for which wavenumber-independent convergence is guaranteed?",
+      "venue": "Numerische Mathematik",
+      "authors": [
+        "M. J. Gander",
+        "I. G. Graham",
+        "E. A. Spence"
+      ],
+      "year": 2015,
+      "pages": "567-614",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/s00211-021-01251-2",
+      "title": "Corners and stable optimized domain decomposition methods for the Helmholtz problem",
+      "venue": "Numerische Mathematik",
+      "authors": [
+        "B. Després",
+        "A. Nicolopoulos",
+        "B. Thierry"
+      ],
+      "year": 2021,
+      "pages": "779-818",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/s00211-022-01288-x",
+      "title": "Robust treatment of cross-points in optimized Schwarz methods",
+      "venue": "Numerische Mathematik",
+      "authors": [
+        "Xavier Claeys",
+        "Emile Parolin"
+      ],
+      "year": 2022,
+      "pages": "405-442",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/s00211-022-01318-8",
+      "title": "Convergence of parallel overlapping domain decomposition methods for the Helmholtz equation",
+      "venue": "Numerische Mathematik",
+      "authors": [
+        "Shihua Gong",
+        "Martin J. Gander",
+        "Ivan G. Graham",
+        "David Lafontaine",
+        "Euan A. Spence"
+      ],
+      "year": 2022,
+      "pages": "259-306",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1007/s002110050115",
       "title": "On the abstract theory of additive and multiplicative Schwarz algorithms",
       "venue": "Numerische Mathematik",
@@ -494,6 +1314,31 @@
       ],
       "year": 1995,
       "pages": "163-180",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/s002110050189",
+      "title": "Overlapping Schwarz methods on unstructured meshes using non-matching coarse grids",
+      "venue": "Numerische Mathematik",
+      "authors": [
+        "Tony F. Chan",
+        "Barry F. Smith",
+        "Jun Zou"
+      ],
+      "year": 1996,
+      "pages": "149-167",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/s002110050243",
+      "title": "Convergence rate of some domain decomposition methods for overlapping and nonoverlapping subdomains",
+      "venue": "Numerische Mathematik",
+      "authors": [
+        "F. Nataf",
+        "F. Nier"
+      ],
+      "year": 1997,
+      "pages": "357-377",
       "kind": "journal-article"
     },
     {
@@ -536,6 +1381,183 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1007/s10013-018-0316-9",
+      "title": "On the Scalability of Classical One-Level Domain-Decomposition Methods",
+      "venue": "Vietnam Journal of Mathematics",
+      "authors": [
+        "F. Chaouqui",
+        "G. Ciaramella",
+        "M. J. Gander",
+        "T. Vanzan"
+      ],
+      "year": 2018,
+      "pages": "1053-1088",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/s10444-016-9475-y",
+      "title": "An improved sweeping domain decomposition preconditioner for the Helmholtz equation",
+      "venue": "Advances in Computational Mathematics",
+      "authors": [
+        "Christiaan C. Stolk"
+      ],
+      "year": 2016,
+      "pages": "45-76",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/s10543-020-00823-2",
+      "title": "Dirichlet–Neumann waveform relaxation methods for parabolic and hyperbolic problems in multiple subdomains",
+      "venue": "BIT Numerical Mathematics",
+      "authors": [
+        "Martin J. Gander",
+        "Felix Kwok",
+        "Bankim C. Mandal"
+      ],
+      "year": 2020,
+      "pages": "173-207",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/s10915-008-9234-4",
+      "title": "Improved Interface Conditions for 2D Domain Decomposition with Corners: Numerical Applications",
+      "venue": "Journal of Scientific Computing",
+      "authors": [
+        "Chokri Chniti",
+        "Frédéric Nataf",
+        "Francis Nier"
+      ],
+      "year": 2008,
+      "pages": "207-228",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/s10915-020-01133-z",
+      "title": "Sweeping Preconditioners for the Iterative Solution of Quasiperiodic Helmholtz Transmission Problems in Layered Media",
+      "venue": "Journal of Scientific Computing",
+      "authors": [
+        "David P. Nicholls",
+        "Carlos Pérez-Arancibia",
+        "Catalin Turc"
+      ],
+      "year": 2020,
+      "pages": "",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/s10915-020-01249-2",
+      "title": "A Pure Source Transfer Domain Decomposition Method for Helmholtz Equations in Unbounded Domain",
+      "venue": "Journal of Scientific Computing",
+      "authors": [
+        "Yu Du",
+        "Haijun Wu"
+      ],
+      "year": 2020,
+      "pages": "",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/s10915-020-01394-8",
+      "title": "Optimized Schwarz Methods with Elliptical Domain Decompositions",
+      "venue": "Journal of Scientific Computing",
+      "authors": [
+        "Xin Chen",
+        "Martin J. Gander",
+        "Yingxiang Xu"
+      ],
+      "year": 2021,
+      "pages": "",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/s10915-021-01631-8",
+      "title": "Analysis of the SORAS Domain Decomposition Preconditioner for Non-self-adjoint or Indefinite Problems",
+      "venue": "Journal of Scientific Computing",
+      "authors": [
+        "Marcella Bonazzoli",
+        "Xavier Claeys",
+        "Frédéric Nataf",
+        "Pierre-Henri Tournier"
+      ],
+      "year": 2021,
+      "pages": "",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/s10915-021-01640-7",
+      "title": "Convergence Analysis of the Continuous and Discrete Non-overlapping Double Sweep Domain Decomposition Method Based on PMLs for the Helmholtz Equation",
+      "venue": "Journal of Scientific Computing",
+      "authors": [
+        "Seungil Kim",
+        "Hui Zhang"
+      ],
+      "year": 2021,
+      "pages": "",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/s11075-014-9884-2",
+      "title": "Optimized Schwarz methods for a diffusion problem with discontinuous coefficient",
+      "venue": "Numerical Algorithms",
+      "authors": [
+        "Martin J. Gander",
+        "Olivier Dubois"
+      ],
+      "year": 2014,
+      "pages": "109-144",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/s11075-020-00949-y",
+      "title": "Analysis of two new parareal algorithms based on the Dirichlet-Neumann/Neumann-Neumann waveform relaxation method for the heat equation",
+      "venue": "Numerical Algorithms",
+      "authors": [
+        "Bo Song",
+        "Yao-Lin Jiang",
+        "Xiaolong Wang"
+      ],
+      "year": 2020,
+      "pages": "1685-1703",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/s11075-022-01445-1",
+      "title": "Cross-points in the Dirichlet-Neumann method I: well-posedness and convergence issues",
+      "venue": "Numerical Algorithms",
+      "authors": [
+        "Bastien Chaudet-Dumas",
+        "Martin J. Gander"
+      ],
+      "year": 2022,
+      "pages": "301-334",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/s11425-008-0103-2",
+      "title": "On the convergence rate of a parallel nonoverlapping domain decomposition method",
+      "venue": "Science in China Series A: Mathematics",
+      "authors": [
+        "Qin LiZhen",
+        "Shi ZhongCi",
+        "Xu XueJun"
+      ],
+      "year": 2008,
+      "pages": "1461-1478",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/s11464-012-0191-8",
+      "title": "A sweeping preconditioner for Yee’s finite difference approximation of time-harmonic Maxwell’s equations",
+      "venue": "Frontiers of Mathematics in China",
+      "authors": [
+        "Paul Tsuji",
+        "Lexing Ying"
+      ],
+      "year": 2012,
+      "pages": "347-363",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1007/s11831-015-9143-2",
       "title": "Deforming Fluid Domains Within the Finite Element Method: Five Mesh-Based Tracking Methods in Comparison",
       "venue": "Archives of Computational Methods in Engineering",
@@ -545,6 +1567,19 @@
       ],
       "year": 2015,
       "pages": "323-361",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1007/s42985-020-00019-x",
+      "title": "Sweeping preconditioners for stratified media in the presence of reflections",
+      "venue": "SN Partial Differential Equations and Applications",
+      "authors": [
+        "Janosch Preuß",
+        "Thorsten Hohage",
+        "Christoph Lehrenfeld"
+      ],
+      "year": 2020,
+      "pages": "",
       "kind": "journal-article"
     },
     {
@@ -559,6 +1594,92 @@
       ],
       "year": 2026,
       "pages": "",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0009-2614(95)00541-b",
+      "title": "A new method for incorporating solvent effect into the classical, ab initio molecular orbital and density functional theory frameworks for arbitrary shape cavity",
+      "venue": "Chemical Physics Letters",
+      "authors": [
+        "Thanh N. Truong",
+        "Eugene V. Stefanovich"
+      ],
+      "year": 1995,
+      "pages": "253-260",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0021-9991(80)90005-4",
+      "title": "Spectral methods for problems in complex geometries",
+      "venue": "Journal of Computational Physics",
+      "authors": [
+        "Steven A Orszag"
+      ],
+      "year": 1980,
+      "pages": "70-92",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0021-9991(81)90105-4",
+      "title": "Chebyshev expansion methods for the solution of elliptic partial differential equations",
+      "venue": "Journal of Computational Physics",
+      "authors": [
+        "A Mc Kerrell",
+        "C Phillips",
+        "L.M Delves"
+      ],
+      "year": 1981,
+      "pages": "444-452",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0021-9991(82)90063-8",
+      "title": "Spectral multigrid methods for elliptic equations",
+      "venue": "Journal of Computational Physics",
+      "authors": [
+        "Thomas A Zang",
+        "Yau Shu Wong",
+        "M.Y Hussaini"
+      ],
+      "year": 1982,
+      "pages": "485-501",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0021-9991(84)90018-4",
+      "title": "Chebyshev 3-D spectral and 2-D pseudospectral solvers for the Helmholtz equation",
+      "venue": "Journal of Computational Physics",
+      "authors": [
+        "P Haldenwang",
+        "G Labrosse",
+        "S Abboudi",
+        "M Deville"
+      ],
+      "year": 1984,
+      "pages": "115-128",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0021-9991(84)90128-1",
+      "title": "A spectral element method for fluid dynamics: Laminar flow in a channel expansion",
+      "venue": "Journal of Computational Physics",
+      "authors": [
+        "Anthony T Patera"
+      ],
+      "year": 1984,
+      "pages": "468-488",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0021-9991(85)90010-5",
+      "title": "Preconditioned minimal residual methods for chebyshev spectral calculations",
+      "venue": "Journal of Computational Physics",
+      "authors": [
+        "Claudio Canuto",
+        "Alfio Quarteroni"
+      ],
+      "year": 1985,
+      "pages": "315-337",
       "kind": "journal-article"
     },
     {
@@ -585,6 +1706,20 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1016/0024-3795(87)90168-6",
+      "title": "Normal matrices",
+      "venue": "Linear Algebra and its Applications",
+      "authors": [
+        "Robert Grone",
+        "Charles R. Johnson",
+        "Eduardo M. Sa",
+        "Henry Wolkowicz"
+      ],
+      "year": 1987,
+      "pages": "213-225",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1016/0024-3795(89)90719-2",
       "title": "Accelerating with rank-one updates",
       "venue": "Linear Algebra and its Applications",
@@ -594,6 +1729,17 @@
       ],
       "year": 1989,
       "pages": "511-520",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0024-3795(92)90407-2",
+      "title": "Characterization of the subdifferential of some matrix norms",
+      "venue": "Linear Algebra and its Applications",
+      "authors": [
+        "G.A. Watson"
+      ],
+      "year": 1992,
+      "pages": "33-45",
       "kind": "journal-article"
     },
     {
@@ -617,6 +1763,19 @@
       ],
       "year": 1962,
       "pages": "1092-1096",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0045-7825(83)90045-2",
+      "title": "Domain decomposition methods for nonlinear problems in fluid dynamics",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "R. Glowinski",
+        "Q.V. Dinh",
+        "J. Periaux"
+      ],
+      "year": 1983,
+      "pages": "27-109",
       "kind": "journal-article"
     },
     {
@@ -690,6 +1849,29 @@
       ],
       "year": 1989,
       "pages": "347-353",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0167-8191(85)90003-1",
+      "title": "Inner/outer iterative methods and numerical Schwarz algorithms",
+      "venue": "Parallel Computing",
+      "authors": [
+        "Garry Rodrigue"
+      ],
+      "year": 1985,
+      "pages": "205-218",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/0168-9274(86)90019-x",
+      "title": "Improvements in spectral collocation discretization through a multiple domain technique",
+      "venue": "Applied Numerical Mathematics",
+      "authors": [
+        "Michèle G. Macaraeg",
+        "Craig L. Streett"
+      ],
+      "year": 1986,
+      "pages": "95-108",
       "kind": "journal-article"
     },
     {
@@ -779,6 +1961,110 @@
       "year": 1990,
       "pages": "273-291",
       "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1016/j.apnum.2007.01.015",
+      "title": "Optimized Schwarz methods with an overset grid for the shallow-water equations: preliminary results",
+      "venue": "Applied Numerical Mathematics",
+      "authors": [
+        "Abdessamad Qaddouri",
+        "Lahcen Laayouni",
+        "Sébastien Loisel",
+        "Jean Côté",
+        "Martin J. Gander"
+      ],
+      "year": 2008,
+      "pages": "459-471",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.apnum.2013.12.001",
+      "title": "A Dirichlet–Neumann reduced basis method for homogeneous domain decomposition problems",
+      "venue": "Applied Numerical Mathematics",
+      "authors": [
+        "I. Maier",
+        "B. Haasdonk"
+      ],
+      "year": 2014,
+      "pages": "31-48",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cam.2014.03.031",
+      "title": "A coarse space for heterogeneous Helmholtz problems based on the Dirichlet-to-Neumann operator",
+      "venue": "Journal of Computational and Applied Mathematics",
+      "authors": [
+        "Lea Conen",
+        "Victorita Dolean",
+        "Rolf Krause",
+        "Frédéric Nataf"
+      ],
+      "year": 2014,
+      "pages": "83-99",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cam.2019.03.016",
+      "title": "On controllability methods for the Helmholtz equation",
+      "venue": "Journal of Computational and Applied Mathematics",
+      "authors": [
+        "Marcus J. Grote",
+        "Jet Hoe Tang"
+      ],
+      "year": 2019,
+      "pages": "306-326",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.camwa.2016.07.024",
+      "title": "Optimized double sweep Schwarz method by complete radiation boundary conditions",
+      "venue": "Computers & Mathematics with Applications",
+      "authors": [
+        "Seungil Kim",
+        "Hui Zhang"
+      ],
+      "year": 2016,
+      "pages": "1573-1589",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.camwa.2019.08.019",
+      "title": "A parallel shared-memory implementation of a high-order accurate solution technique for variable coefficient Helmholtz problems",
+      "venue": "Computers & Mathematics with Applications",
+      "authors": [
+        "Natalie N. Beams",
+        "Adrianna Gillman",
+        "Russell J. Hewett"
+      ],
+      "year": 2020,
+      "pages": "996-1011",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.camwa.2021.01.017",
+      "title": "An adaptive multigrid solver for DPG methods with applications in linear acoustics and electromagnetics",
+      "venue": "Computers & Mathematics with Applications",
+      "authors": [
+        "Socratis Petrides",
+        "Leszek Demkowicz"
+      ],
+      "year": 2021,
+      "pages": "12-26",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.camwa.2021.07.011",
+      "title": "A comparison of coarse spaces for Helmholtz problems in the high frequency regime",
+      "venue": "Computers & Mathematics with Applications",
+      "authors": [
+        "Niall Bootland",
+        "Victorita Dolean",
+        "Pierre Jolivet",
+        "Pierre-Henri Tournier"
+      ],
+      "year": 2021,
+      "pages": "239-253",
+      "kind": "journal-article"
     },
     {
       "doi": "10.1016/j.cma.2003.09.006",
@@ -1082,6 +2368,62 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1016/j.cma.2020.112846",
+      "title": "Parallel controllability methods for the Helmholtz equation",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "Marcus J. Grote",
+        "Frédéric Nataf",
+        "Jet Hoe Tang",
+        "Pierre-Henri Tournier"
+      ],
+      "year": 2020,
+      "pages": "112846",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2020.113162",
+      "title": "A non-overlapping domain decomposition method with high-order transmission conditions and cross-point treatment for Helmholtz problems",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "A. Modave",
+        "A. Royer",
+        "X. Antoine",
+        "C. Geuzaine"
+      ],
+      "year": 2020,
+      "pages": "113162",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2021.113694",
+      "title": "Towards accuracy and scalability: Combining Isogeometric Analysis with deflation to obtain scalable convergence for the Helmholtz equation",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "V. Dwarka",
+        "R. Tielen",
+        "M. Möller",
+        "C. Vuik"
+      ],
+      "year": 2021,
+      "pages": "113694",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.cma.2022.115006",
+      "title": "A non-overlapping domain decomposition method with perfectly matched layer transmission conditions for the Helmholtz equation",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "Anthony Royer",
+        "Christophe Geuzaine",
+        "Eric Béchet",
+        "Axel Modave"
+      ],
+      "year": 2022,
+      "pages": "115006",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1016/j.cma.2022.115783",
       "title": "Wavelet Neural Operator for solving parametric partial differential equations in computational mechanics problems",
       "venue": "Computer Methods in Applied Mechanics and Engineering",
@@ -1375,6 +2717,33 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1016/j.crhy.2014.04.005",
+      "title": "Quasi-local transmission conditions for non-overlapping domain decomposition methods for the Helmholtz equation",
+      "venue": "Comptes Rendus. Physique",
+      "authors": [
+        "Matthieu Lecouvez",
+        "Bruno Stupfel",
+        "Patrick Joly",
+        "Francis Collino"
+      ],
+      "year": 2014,
+      "pages": "403-414",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.crma.2006.03.024",
+      "title": "Improved interface conditions for a non-overlapping domain decomposition of a non-convex polygonal domain",
+      "venue": "Comptes Rendus. Mathématique",
+      "authors": [
+        "Chokri Chniti",
+        "Frédéric Nataf",
+        "Francis Nier"
+      ],
+      "year": 2006,
+      "pages": "883-886",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1016/j.jcp.2003.08.010",
       "title": "Jacobian-free Newton–Krylov methods: a survey of approaches and applications",
       "venue": "Journal of Computational Physics",
@@ -1413,6 +2782,174 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1016/j.jcp.2007.04.017",
+      "title": "Domain decomposition method for Maxwell’s equations: Scattering off periodic structures",
+      "venue": "Journal of Computational Physics",
+      "authors": [
+        "Achim Schädle",
+        "Lin Zschiedrich",
+        "Sven Burger",
+        "Roland Klose",
+        "Frank Schmidt"
+      ],
+      "year": 2007,
+      "pages": "477-493",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.jcp.2011.08.007",
+      "title": "A quasi-optimal non-overlapping domain decomposition algorithm for the Helmholtz equation",
+      "venue": "Journal of Computational Physics",
+      "authors": [
+        "Y. Boubendir",
+        "X. Antoine",
+        "C. Geuzaine"
+      ],
+      "year": 2012,
+      "pages": "262-280",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.jcp.2012.01.025",
+      "title": "A sweeping preconditioner for time-harmonic Maxwell’s equations with finite elements",
+      "venue": "Journal of Computational Physics",
+      "authors": [
+        "Paul Tsuji",
+        "Bjorn Engquist",
+        "Lexing Ying"
+      ],
+      "year": 2012,
+      "pages": "3770-3783",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.jcp.2013.01.039",
+      "title": "A rapidly converging domain decomposition method for the Helmholtz equation",
+      "venue": "Journal of Computational Physics",
+      "authors": [
+        "Christiaan C. Stolk"
+      ],
+      "year": 2013,
+      "pages": "240-252",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.jcp.2014.02.015",
+      "title": "Double sweep preconditioner for optimized Schwarz methods applied to the Helmholtz problem",
+      "venue": "Journal of Computational Physics",
+      "authors": [
+        "A. Vion",
+        "C. Geuzaine"
+      ],
+      "year": 2014,
+      "pages": "171-190",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.jcp.2015.11.040",
+      "title": "The method of polarized traces for the 2D Helmholtz equation",
+      "venue": "Journal of Computational Physics",
+      "authors": [
+        "Leonardo Zepeda-Núñez",
+        "Laurent Demanet"
+      ],
+      "year": 2016,
+      "pages": "347-388",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.jcp.2016.02.048",
+      "title": "Babich's expansion and the fast Huygens sweeping method for the Helmholtz wave equation at high frequencies",
+      "venue": "Journal of Computational Physics",
+      "authors": [
+        "Wangtao Lu",
+        "Jianliang Qian",
+        "Robert Burridge"
+      ],
+      "year": 2016,
+      "pages": "478-510",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.jcp.2018.03.011",
+      "title": "A hybrid approach to solve the high-frequency Helmholtz equation with source singularity in smooth heterogeneous media",
+      "venue": "Journal of Computational Physics",
+      "authors": [
+        "Jun Fang",
+        "Jianliang Qian",
+        "Leonardo Zepeda-Núñez",
+        "Hongkai Zhao"
+      ],
+      "year": 2018,
+      "pages": "261-279",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.jcp.2020.109706",
+      "title": "L-Sweeps: A scalable, parallel preconditioner for the high-frequency Helmholtz equation",
+      "venue": "Journal of Computational Physics",
+      "authors": [
+        "Matthias Taus",
+        "Leonardo Zepeda-Núñez",
+        "Russell J. Hewett",
+        "Laurent Demanet"
+      ],
+      "year": 2020,
+      "pages": "109706",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.jcp.2021.110357",
+      "title": "Numerical solutions for point-source high frequency Helmholtz equation through efficient time propagators for Schrödinger equation",
+      "venue": "Journal of Computational Physics",
+      "authors": [
+        "Matthew Jacobs",
+        "Songting Luo"
+      ],
+      "year": 2021,
+      "pages": "110357",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.jcp.2021.110887",
+      "title": "Multidirectional sweeping preconditioners with non-overlapping checkerboard domain decomposition for Helmholtz problems",
+      "venue": "Journal of Computational Physics",
+      "authors": [
+        "Ruiyang Dai",
+        "Axel Modave",
+        "Jean-François Remacle",
+        "Christophe Geuzaine"
+      ],
+      "year": 2022,
+      "pages": "110887",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.jcp.2021.110914",
+      "title": "Full waveform inversion through double-sweeping solver",
+      "venue": "Journal of Computational Physics",
+      "authors": [
+        "Mehran Eslaminia",
+        "Abdelrahman M. Elmeliegy",
+        "Murthy N. Guddati"
+      ],
+      "year": 2022,
+      "pages": "110914",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.jcp.2022.110980",
+      "title": "Trace transfer-based diagonal sweeping domain decomposition method for the Helmholtz equation: Algorithms and convergence analysis",
+      "venue": "Journal of Computational Physics",
+      "authors": [
+        "Wei Leng",
+        "Lili Ju"
+      ],
+      "year": 2022,
+      "pages": "110980",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1016/j.jmaa.2005.05.077",
       "title": "Convergence of quasi-Newton method with new inexact line search",
       "venue": "Journal of Mathematical Analysis and Applications",
@@ -1421,6 +2958,19 @@
       ],
       "year": 2006,
       "pages": "120-131",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.laa.2024.04.003",
+      "title": "Towards understanding CG and GMRES through examples",
+      "venue": "Linear Algebra and its Applications",
+      "authors": [
+        "Erin Carson",
+        "Jörg Liesen",
+        "Zdeněk Strakoš"
+      ],
+      "year": 2024,
+      "pages": "241-291",
       "kind": "journal-article"
     },
     {
@@ -1533,6 +3083,19 @@
       ],
       "year": 1998,
       "pages": "95-114",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1016/s0045-7825(99)00228-5",
+      "title": "Domain decomposition method for harmonic wave propagation: a general presentation",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "authors": [
+        "Francis Collino",
+        "Souad Ghanemi",
+        "Patrick Joly"
+      ],
+      "year": 2000,
+      "pages": "171-211",
       "kind": "journal-article"
     },
     {
@@ -1680,6 +3243,58 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1017/s0962492922000034",
+      "title": "Schwarz methods by domain truncation",
+      "venue": "Acta Numerica",
+      "authors": [
+        "Martin J. Gander",
+        "Hui Zhang"
+      ],
+      "year": 2022,
+      "pages": "1-134",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1017/s0962492924000072",
+      "title": "Time parallelization for hyperbolic and parabolic problems",
+      "venue": "Acta Numerica",
+      "authors": [
+        "Martin J. Gander",
+        "Shu-Lin Wu",
+        "Tao Zhou"
+      ],
+      "year": 2025,
+      "pages": "385-489",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1021/ct400280b",
+      "title": "Fast Domain Decomposition Algorithm for Continuum Solvation Models: Energy and First Derivatives",
+      "venue": "Journal of Chemical Theory and Computation",
+      "authors": [
+        "Filippo Lipparini",
+        "Benjamin Stamm",
+        "Eric Cancès",
+        "Yvon Maday",
+        "Benedetta Mennucci"
+      ],
+      "year": 2013,
+      "pages": "3637-3648",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1021/jp9716997",
+      "title": "Quantum Calculation of Molecular Energies and Energy Gradients in Solution by a Conductor Solvent Model",
+      "venue": "The Journal of Physical Chemistry A",
+      "authors": [
+        "Vincenzo Barone",
+        "Maurizio Cossi"
+      ],
+      "year": 1998,
+      "pages": "1995-2001",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1023/a:1011521413158",
       "title": "A parallel, implicit, cell‐centered method for two‐phase flow with a preconditioned Newton–Krylov solver",
       "venue": "Computational Geosciences",
@@ -1691,6 +3306,18 @@
       ],
       "year": 1997,
       "pages": "215-249",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1023/b:bitn.0000014563.33622.1d",
+      "title": "Why Restricted Additive Schwarz Converges Faster than Additive Schwarz",
+      "venue": "BIT Numerical Mathematics",
+      "authors": [
+        "Evridiki Efstathiou",
+        "Martin J. Gander"
+      ],
+      "year": 2003,
+      "pages": "945-959",
       "kind": "journal-article"
     },
     {
@@ -1779,6 +3406,93 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1039/p29930000799",
+      "title": "COSMO: a new approach to dielectric screening in solvents with explicit expressions for the screening energy and its gradient",
+      "venue": "J. Chem. Soc., Perkin Trans. 2",
+      "authors": [
+        "A. Klamt",
+        "G. Schüürmann"
+      ],
+      "year": 1993,
+      "pages": "799-805",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1051/m2an/1998320101071",
+      "title": "A Schwarz auditive method with high order interface conditions and nonoverlapping subdomains",
+      "venue": "ESAIM: Mathematical Modelling and Numerical Analysis",
+      "authors": [
+        "Frédéric Nataf"
+      ],
+      "year": 1998,
+      "pages": "107-116",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1051/m2an/2014043",
+      "title": "Continuous analysis of the additive Schwarz method: A stable decomposition in H 1 with explicit constants",
+      "venue": "ESAIM: Mathematical Modelling and Numerical Analysis",
+      "authors": [
+        "Martin J. Gander",
+        "Laurence Halpern",
+        "Kévin Santugini"
+      ],
+      "year": 2015,
+      "pages": "713-740",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1051/m2an/2018041",
+      "title": "Asymptotic analysis of optimized Schwarz methods for maxwell’s equations with discontinuous coefficients",
+      "venue": "ESAIM: Mathematical Modelling and Numerical Analysis",
+      "authors": [
+        "Victorita Dolean",
+        "Martin J. Gander",
+        "Erwin Veneros"
+      ],
+      "year": 2018,
+      "pages": "2457-2477",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1051/m2an/2019050",
+      "title": "Exponentially convergent non overlapping domain decomposition methods for the Helmholtz equation",
+      "venue": "ESAIM: Mathematical Modelling and Numerical Analysis",
+      "authors": [
+        "Francis Collino",
+        "Patrick Joly",
+        "Matthieu Lecouvez"
+      ],
+      "year": 2020,
+      "pages": "775-810",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1051/m2an/2020083",
+      "title": "Non-local variant of the optimised Schwarz method for arbitrary non-overlapping subdomain partitions",
+      "venue": "ESAIM: Mathematical Modelling and Numerical Analysis",
+      "authors": [
+        "Xavier Claeys"
+      ],
+      "year": 2021,
+      "pages": "429-448",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1051/m2an:1999161",
+      "title": "Nonconforming Galerkin methods based on quadrilateral elements for second order elliptic problems",
+      "venue": "ESAIM: Mathematical Modelling and Numerical Analysis",
+      "authors": [
+        "Jim Douglas Jr.",
+        "Juan E. Santos",
+        "Dongwoo Sheen",
+        "Xiu Ye"
+      ],
+      "year": 1999,
+      "pages": "747-770",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1051/m2an:2003049",
       "title": "A Quasi-Newton Algorithm Based on a Reduced Model for Fluid-Structure Interaction Problems in Blood Flows",
       "venue": "ESAIM: Mathematical Modelling and Numerical Analysis",
@@ -1788,6 +3502,18 @@
       ],
       "year": 2003,
       "pages": "631-647",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1051/proc/201861093",
+      "title": "Improved sweeping preconditioners for domain decomposition algorithms applied to time-harmonic Helmholtz and Maxwell problems",
+      "venue": "ESAIM: Proceedings and Surveys",
+      "authors": [
+        "Alexandre Vion",
+        "Christophe Geuzaine"
+      ],
+      "year": 2018,
+      "pages": "93-111",
       "kind": "journal-article"
     },
     {
@@ -1810,6 +3536,49 @@
       ],
       "year": 1953,
       "pages": "965-980",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1063/1.3056800",
+      "title": "Approximate Methods of Higher Analysis",
+      "venue": "Physics Today",
+      "authors": [
+        "George Weiss"
+      ],
+      "year": 1960,
+      "pages": "74-76",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1063/1.4816767",
+      "title": "Domain decomposition for implicit solvation models",
+      "venue": "The Journal of Chemical Physics",
+      "authors": [
+        "Eric Cancès",
+        "Yvon Maday",
+        "Benjamin Stamm"
+      ],
+      "year": 2013,
+      "pages": "",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1063/1.4901304",
+      "title": "Quantum, classical, and hybrid QM/MM calculations in solution: General implementation of the ddCOSMO linear scaling strategy",
+      "venue": "The Journal of Chemical Physics",
+      "authors": [
+        "Filippo Lipparini",
+        "Giovanni Scalmani",
+        "Louis Lagardère",
+        "Benjamin Stamm",
+        "Eric Cancès",
+        "Yvon Maday",
+        "Jean-Philip Piquemal",
+        "Michael J. Frisch",
+        "Benedetta Mennucci"
+      ],
+      "year": 2014,
+      "pages": "",
       "kind": "journal-article"
     },
     {
@@ -1888,6 +3657,55 @@
       "kind": "other"
     },
     {
+      "doi": "10.1090/crmp/021/10",
+      "title": "Two-level overlapping Schwarz methods for plate elements on unstructured meshes using non-matching coarse grids",
+      "venue": "CRM Proceedings and Lecture Notes",
+      "authors": [
+        "Qingping Deng",
+        "Xiaobing Feng"
+      ],
+      "year": 1999,
+      "pages": "159-170",
+      "kind": "book-chapter"
+    },
+    {
+      "doi": "10.1090/mcom/3127",
+      "title": "Optimized Schwarz methods with nonoverlapping circular domain decomposition",
+      "venue": "Mathematics of Computation",
+      "authors": [
+        "Martin Gander",
+        "Yingxiang Xu"
+      ],
+      "year": 2016,
+      "pages": "637-660",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1090/mcom/3293",
+      "title": "Analysis of Schwarz methods for a hybridizable discontinuous Galerkin discretization: The many-subdomain case",
+      "venue": "Mathematics of Computation",
+      "authors": [
+        "Martin Gander",
+        "Soheil Hajian"
+      ],
+      "year": 2017,
+      "pages": "1635-1657",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1090/mcom/3772",
+      "title": "Convergence of restricted additive Schwarz with impedance transmission conditions for discretised Helmholtz problems",
+      "venue": "Mathematics of Computation",
+      "authors": [
+        "Shihua Gong",
+        "Ivan Graham",
+        "Euan Spence"
+      ],
+      "year": 2022,
+      "pages": "175-215",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1090/psapm/006/0084178",
       "title": "The conjugate-gradient method for solving linear systems",
       "venue": "Proceedings of Symposia in Applied Mathematics",
@@ -1899,6 +3717,30 @@
       "kind": "other"
     },
     {
+      "doi": "10.1090/qam/44225",
+      "title": "On the numerical solution of the Dirichlet problem for Laplace’s difference equation",
+      "venue": "Quarterly of Applied Mathematics",
+      "authors": [
+        "J. B. Diaz",
+        "R. C. Roberts"
+      ],
+      "year": 1952,
+      "pages": "355-360",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1090/s0002-9947-1956-0084194-4",
+      "title": "On the numerical solution of heat conduction problems in two and three space variables",
+      "venue": "Transactions of the American Mathematical Society",
+      "authors": [
+        "Jim Douglas",
+        "H. H. Rachford"
+      ],
+      "year": 1956,
+      "pages": "421-439",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1090/s0025-5718-04-01646-1",
       "title": "The inexact, inexact perturbed, and quasi-Newton methods are equivalent models",
       "venue": "Mathematics of Computation",
@@ -1907,6 +3749,31 @@
       ],
       "year": 2004,
       "pages": "291-301",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1090/s0025-5718-08-02145-5",
+      "title": "A homographic best approximation problem with application to optimized Schwarz waveform relaxation",
+      "venue": "Mathematics of Computation",
+      "authors": [
+        "D. Bennequin",
+        "M. J. Gander",
+        "L. Halpern"
+      ],
+      "year": 2009,
+      "pages": "185-185",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1090/s0025-5718-1965-0178586-1",
+      "title": "An algorithm for the machine calculation of complex Fourier series",
+      "venue": "Mathematics of Computation",
+      "authors": [
+        "James W. Cooley",
+        "John W. Tukey"
+      ],
+      "year": 1965,
+      "pages": "297-301",
       "kind": "journal-article"
     },
     {
@@ -1967,6 +3834,18 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1090/s0025-5718-1982-0637287-3",
+      "title": "Approximation results for orthogonal polynomials in Sobolev spaces",
+      "venue": "Mathematics of Computation",
+      "authors": [
+        "C. Canuto",
+        "A. Quarteroni"
+      ],
+      "year": 1982,
+      "pages": "67-86",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1090/s0025-5718-1983-0701623-0",
       "title": "Unigrid for multigrid simulation",
       "venue": "Mathematics of Computation",
@@ -1976,6 +3855,19 @@
       ],
       "year": 1983,
       "pages": "43-62",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1090/s0025-5718-1986-0829613-0",
+      "title": "An iterative method for elliptic problems on regions partitioned into substructures",
+      "venue": "Mathematics of Computation",
+      "authors": [
+        "J. H. Bramble",
+        "J. E. Pasciak",
+        "A. H. Schatz"
+      ],
+      "year": 1986,
+      "pages": "361-369",
       "kind": "journal-article"
     },
     {
@@ -1992,6 +3884,19 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1090/s0025-5718-1987-0890250-4",
+      "title": "The construction of preconditioners for elliptic problems by substructuring. II",
+      "venue": "Mathematics of Computation",
+      "authors": [
+        "J. H. Bramble",
+        "J. E. Pasciak",
+        "A. H. Schatz"
+      ],
+      "year": 1987,
+      "pages": "1-16",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1090/s0025-5718-1987-0906174-x",
       "title": "New convergence estimates for multigrid algorithms",
       "venue": "Mathematics of Computation",
@@ -2001,6 +3906,43 @@
       ],
       "year": 1987,
       "pages": "311-329",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1090/s0025-5718-1988-0930226-2",
+      "title": "Spectral methods and a maximum principle",
+      "venue": "Mathematics of Computation",
+      "authors": [
+        "Claudio Canuto"
+      ],
+      "year": 1988,
+      "pages": "615-629",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1090/s0025-5718-1988-0935071-x",
+      "title": "The construction of preconditioners for elliptic problems by substructuring. III",
+      "venue": "Mathematics of Computation",
+      "authors": [
+        "James H. Bramble",
+        "Joseph E. Pasciak",
+        "Alfred H. Schatz"
+      ],
+      "year": 1988,
+      "pages": "415-430",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1090/s0025-5718-1989-0970699-3",
+      "title": "The construction of preconditioners for elliptic problems by substructuring. IV",
+      "venue": "Mathematics of Computation",
+      "authors": [
+        "James H. Bramble",
+        "Joseph E. Pasciak",
+        "Alfred H. Schatz"
+      ],
+      "year": 1989,
+      "pages": "1-24",
       "kind": "journal-article"
     },
     {
@@ -2107,6 +4049,30 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1093/imanum/draa080",
+      "title": "Domain decomposition preconditioners for high-order discretizations of the heterogeneous Helmholtz equation",
+      "venue": "IMA Journal of Numerical Analysis",
+      "authors": [
+        "Shihua Gong",
+        "Ivan G Graham",
+        "Euan A Spence"
+      ],
+      "year": 2020,
+      "pages": "2139-2185",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1093/imanum/drm011",
+      "title": "A Lions non-overlapping domain decomposition method for domains with an arbitrary interface",
+      "venue": "IMA Journal of Numerical Analysis",
+      "authors": [
+        "S. H. Lui"
+      ],
+      "year": 2008,
+      "pages": "332-349",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1093/oso/9780198501787.001.0001",
       "title": "Domain Decomposition Methods for Partial Differential Equations",
       "venue": "",
@@ -2186,6 +4152,42 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1137/0149099",
+      "title": "Convergence of a Multiple Reflection Method for Calculating Stokes Flow in a Suspension",
+      "venue": "SIAM Journal on Applied Mathematics",
+      "authors": [
+        "Jonathan H. C. Luke"
+      ],
+      "year": 1989,
+      "pages": "1635-1651",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/05063790x",
+      "title": "On a Parallel Robin‐Type Nonoverlapping Domain Decomposition Method",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "Lizhen Qin",
+        "Xuejun Xu"
+      ],
+      "year": 2006,
+      "pages": "2539-2558",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/060652610",
+      "title": "Optimized Multiplicative, Additive, and Restricted Additive Schwarz Preconditioning",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "A. St-Cyr",
+        "M. J. Gander",
+        "S. J. Thomas"
+      ],
+      "year": 2007,
+      "pages": "2402-2425",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1137/0611029",
       "title": "Multilevel Filtering Elliptic Preconditioners",
       "venue": "SIAM Journal on Matrix Analysis and Applications",
@@ -2246,6 +4248,19 @@
       ],
       "year": 1979,
       "pages": "623-630",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/0718033",
+      "title": "The p -Version of the Finite Element Method",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "I. Babuska",
+        "B. A. Szabo",
+        "I. N. Katz"
+      ],
+      "year": 1981,
+      "pages": "515-545",
       "kind": "journal-article"
     },
     {
@@ -2320,6 +4335,55 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1137/0724027",
+      "title": "Deflation of Conjugate Gradients with Applications to Boundary Value Problems",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "R. A. Nicolaides"
+      ],
+      "year": 1987,
+      "pages": "355-365",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/0725003",
+      "title": "The Schwarz Algorithm for Spectral Methods",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "C. Canuto",
+        "D. Funaro"
+      ],
+      "year": 1988,
+      "pages": "24-40",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/0725069",
+      "title": "An Iterative Procedure with Interface Relaxation for Domain Decomposition Methods",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "Daniele Funaro",
+        "Alfio Quarteroni",
+        "Paola Zanolli"
+      ],
+      "year": 1988,
+      "pages": "1213-1236",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/0727021",
+      "title": "Second-Order Absorbing Boundary Conditions for the Wave Equation: A Solution for the Corner Problem",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "Alain Bamberger",
+        "Patrick Joly",
+        "Jean E. Roberts"
+      ],
+      "year": 1990,
+      "pages": "323-352",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1137/0727092",
       "title": "Algebraic Multilevel Preconditioning Methods, II",
       "venue": "SIAM Journal on Numerical Analysis",
@@ -2351,6 +4415,42 @@
       ],
       "year": 1992,
       "pages": "987-1001",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/0730021",
+      "title": "Domain Decomposition for Fourth-Order Problems",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "Wilhelm Heinrichs"
+      ],
+      "year": 1993,
+      "pages": "435-453",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/080713653",
+      "title": "Spectral Analysis of Dirichlet–Neumann Operators and Optimized Schwarz Methods with Robin Transmission Conditions",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "Xuejun Xu",
+        "Lizhen Qin"
+      ],
+      "year": 2010,
+      "pages": "4540-4568",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/080728536",
+      "title": "Optimized Schwarz Methods for Maxwell's Equations",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "V. Dolean",
+        "M.J. Gander",
+        "L. Gerardo-Giorda"
+      ],
+      "year": 2009,
+      "pages": "2193-2213",
       "kind": "journal-article"
     },
     {
@@ -2404,6 +4504,29 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1137/090781632",
+      "title": "Optimized Additive Schwarz with Harmonic Extension as a Discretization of the Continuous Parallel Schwarz Method",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "Felix Kwok"
+      ],
+      "year": 2011,
+      "pages": "1289-1316",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/0910063",
+      "title": "To Overlap or Not to Overlap: A Note on a Domain Decomposition Method for Elliptic Problems",
+      "venue": "SIAM Journal on Scientific and Statistical Computing",
+      "authors": [
+        "Petter E. Bjørstad",
+        "Olof B. Widlund"
+      ],
+      "year": 1989,
+      "pages": "1053-1061",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1137/0911026",
       "title": "Hybrid Krylov Methods for Nonlinear Systems of Equations",
       "venue": "SIAM Journal on Scientific and Statistical Computing",
@@ -2451,6 +4574,17 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1137/1.9780898717907",
+      "title": "Matrix Analysis for Scientists and Engineers",
+      "venue": "",
+      "authors": [
+        "Alan J. Laub"
+      ],
+      "year": 2004,
+      "pages": "",
+      "kind": "book"
+    },
+    {
       "doi": "10.1137/1.9780898718003",
       "title": "Iterative Methods for Sparse Linear Systems",
       "venue": "",
@@ -2470,6 +4604,18 @@
         "W. C. Rheinboldt"
       ],
       "year": 2000,
+      "pages": "",
+      "kind": "monograph"
+    },
+    {
+      "doi": "10.1137/1.9781611970425",
+      "title": "Numerical Analysis of Spectral Methods",
+      "venue": "",
+      "authors": [
+        "David Gottlieb",
+        "Steven A. Orszag"
+      ],
+      "year": 1977,
       "pages": "",
       "kind": "monograph"
     },
@@ -2503,6 +4649,125 @@
       "year": 1987,
       "pages": "",
       "kind": "edited-book"
+    },
+    {
+      "doi": "10.1137/1.9781611971309",
+      "title": "Optimization and Nonsmooth Analysis",
+      "venue": "",
+      "authors": [
+        "Frank H. Clarke"
+      ],
+      "year": 1990,
+      "pages": "",
+      "kind": "monograph"
+    },
+    {
+      "doi": "10.1137/1.9781611972030",
+      "title": "Elliptic Problems in Nonsmooth Domains",
+      "venue": "",
+      "authors": [
+        "Pierre Grisvard"
+      ],
+      "year": 2011,
+      "pages": "",
+      "kind": "monograph"
+    },
+    {
+      "doi": "10.1137/1.9781611972597",
+      "title": "Linear and Nonlinear Functional Analysis with Applications",
+      "venue": "",
+      "authors": [
+        "Philippe G. Ciarlet"
+      ],
+      "year": 2013,
+      "pages": "",
+      "kind": "book"
+    },
+    {
+      "doi": "10.1137/1.9781611974065",
+      "title": "An Introduction to Domain Decomposition Methods",
+      "venue": "",
+      "authors": [
+        "Victorita Dolean",
+        "Pierre Jolivet",
+        "Frédéric Nataf"
+      ],
+      "year": 2015,
+      "pages": "",
+      "kind": "monograph"
+    },
+    {
+      "doi": "10.1137/1.9781611976908",
+      "title": "Iterative Methods and Preconditioners for Systems of Linear Equations",
+      "venue": "",
+      "authors": [
+        "Gabriele Ciaramella",
+        "Martin J. Gander"
+      ],
+      "year": 2022,
+      "pages": "",
+      "kind": "book"
+    },
+    {
+      "doi": "10.1137/1.9781611978025",
+      "title": "Time Parallel Time Integration",
+      "venue": "",
+      "authors": [
+        "Martin J. Gander",
+        "Thibaut Lunet"
+      ],
+      "year": 2024,
+      "pages": "",
+      "kind": "book"
+    },
+    {
+      "doi": "10.1137/100796376",
+      "title": "A Coarse Space Construction Based on Local Dirichlet-to-Neumann Maps",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "Frédéric Nataf",
+        "Hua Xiang",
+        "Victorita Dolean",
+        "Nicole Spillane"
+      ],
+      "year": 2011,
+      "pages": "1623-1642",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/100803316",
+      "title": "Condition Number Estimates for the Nonoverlapping Optimized Schwarz Method and the 2-Lagrange Multiplier Method for General Domains and Cross Points",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "Sébastien Loisel"
+      ],
+      "year": 2013,
+      "pages": "3062-3083",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/100804036",
+      "title": "From Euler, Ritz, and Galerkin to Modern Computing",
+      "venue": "SIAM Review",
+      "authors": [
+        "Martin J. Gander",
+        "Gerhard Wanner"
+      ],
+      "year": 2012,
+      "pages": "627-666",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/100804644",
+      "title": "Sweeping Preconditioner for the Helmholtz Equation: Moving Perfectly Matched Layers",
+      "venue": "Multiscale Modeling & Simulation",
+      "authors": [
+        "Björn Engquist",
+        "Lexing Ying"
+      ],
+      "year": 2011,
+      "pages": "686-710",
+      "kind": "journal-article"
     },
     {
       "doi": "10.1137/1019005",
@@ -2552,6 +4817,179 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1137/110837218",
+      "title": "Best Robin Parameters for Optimized Schwarz Methods at Cross Points",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "Martin J. Gander",
+        "Felix Kwok"
+      ],
+      "year": 2012,
+      "pages": "A1849-A1879",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/110842995",
+      "title": "Optimized Schwarz Methods for the Time-Harmonic Maxwell Equations with Damping",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "M. El Bouajaji",
+        "V. Dolean",
+        "M. J. Gander",
+        "S. Lanteri"
+      ],
+      "year": 2012,
+      "pages": "A2048-A2071",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/120871985",
+      "title": "A Parallel Sweeping Preconditioner for Heterogeneous 3D Helmholtz Equations",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "Jack Poulson",
+        "Björn Engquist",
+        "Siwei Li",
+        "Lexing Ying"
+      ],
+      "year": 2013,
+      "pages": "C194-C212",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/130917144",
+      "title": "A Source Transfer Domain Decomposition Method for Helmholtz Equations in Unbounded Domain",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "Zhiming Chen",
+        "Xueshuang Xiang"
+      ],
+      "year": 2013,
+      "pages": "2331-2356",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/130933915",
+      "title": "A Robin-type Domain Decomposition Method with Red-Black Partition",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "Yongxiang Liu",
+        "Xuejun Xu"
+      ],
+      "year": 2014,
+      "pages": "2381-2399",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/130946125",
+      "title": "Optimized Schwarz Methods for Circular Domain Decompositions with Overlap",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "Martin J. Gander",
+        "Yingxiang Xu"
+      ],
+      "year": 2014,
+      "pages": "1981-2004",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/140961857",
+      "title": "Analysis of Schwarz Methods for a Hybridizable Discontinuous Galerkin Discretization",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "Martin J. Gander",
+        "Soheil Hajian"
+      ],
+      "year": 2015,
+      "pages": "573-597",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/140980491",
+      "title": "Optimized Schwarz Method with Complete Radiation Transmission Conditions for the Helmholtz Equation in Waveguides",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "Seungil Kim",
+        "Hui Zhang"
+      ],
+      "year": 2015,
+      "pages": "1537-1558",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/15m1010154",
+      "title": "Recursive Sweeping Preconditioner for the Three-Dimensional Helmholtz Equation",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "Fei Liu",
+        "Lexing Ying"
+      ],
+      "year": 2016,
+      "pages": "A814-A832",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/15m1021659",
+      "title": "Optimized Schwarz Methods with Overlap for the Helmholtz Equation",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "Martin J. Gander",
+        "Hui Zhang"
+      ],
+      "year": 2016,
+      "pages": "A3195-A3219",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/15m104582x",
+      "title": "Nested Domain Decomposition with Polarized Traces for the 2D Helmholtz Equation",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "Leonardo Zepeda-Nún͂ez",
+        "Laurent Demanet"
+      ],
+      "year": 2018,
+      "pages": "B942-B981",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/15m1053943",
+      "title": "Optimized Schwarz Methods for Model Problems with Continuously Variable Coefficients",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "Martin J. Gander",
+        "Yingxiang Xu"
+      ],
+      "year": 2016,
+      "pages": "A2964-A2986",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/16m1060066",
+      "title": "An Additive Schwarz Method Type Theory for Lions's Algorithm and a Symmetrized Optimized Restricted Additive Schwarz Method",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "R. Haferssas",
+        "P. Jolivet",
+        "F. Nataf"
+      ],
+      "year": 2017,
+      "pages": "A1345-A1365",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/16m1065215",
+      "title": "Analysis of the Parallel Schwarz Method for Growing Chains of Fixed-Sized Subdomains: Part I",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "G. Ciaramella",
+        "M. J. Gander"
+      ],
+      "year": 2017,
+      "pages": "1330-1356",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1137/16m1082020",
       "title": "Robust Multisecant Quasi-Newton Variants for Parallel Fluid-Structure Simulations---and Other Multiphysics Applications",
       "venue": "SIAM Journal on Scientific Computing",
@@ -2561,6 +4999,193 @@
       ],
       "year": 2017,
       "pages": "S404-S433",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/16m109781x",
+      "title": "A Class of Iterative Solvers for the Helmholtz Equation: Factorizations, Sweeping Preconditioners, Source Transfer, Single Layer Potentials, Polarized Traces, and Optimized Schwarz Methods",
+      "venue": "SIAM Review",
+      "authors": [
+        "Martin J. Gander",
+        "Hui Zhang"
+      ],
+      "year": 2019,
+      "pages": "3-76",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/17m1115885",
+      "title": "Analysis of the Parallel Schwarz Method for Growing Chains of Fixed-sized Subdomains: Part II",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "G. Ciaramella",
+        "M. J. Gander"
+      ],
+      "year": 2018,
+      "pages": "1498-1524",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/18m1192093",
+      "title": "Scalable Convergence Using Two-Level Deflation Preconditioning for the Helmholtz Equation",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "Vandana Dwarka",
+        "Cornelis Vuik"
+      ],
+      "year": 2020,
+      "pages": "A901-A928",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/18m1196170",
+      "title": "An Additive Overlapping Domain Decomposition Method for the Helmholtz Equation",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "Wei Leng",
+        "Lili Ju"
+      ],
+      "year": 2019,
+      "pages": "A1252-A1277",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/18m122114x",
+      "title": "Heterogeneous Optimized Schwarz Methods for Second Order Elliptic PDEs",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "Martin J. Gander",
+        "Tommaso Vanzan"
+      ],
+      "year": 2019,
+      "pages": "A2329-A2354",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/18m1230906",
+      "title": "A Parallel Domain Decomposition Method for the Helmholtz Equation in Layered Media",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "Erkki Heikkola",
+        "Kazufumi Ito",
+        "Jari Toivanen"
+      ],
+      "year": 2019,
+      "pages": "C505-C521",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/19m125858x",
+      "title": "Natural Domain Decomposition Algorithms for the Solution of Time-Harmonic Elastic Waves",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "R. Brunet",
+        "V. Dolean",
+        "M. J. Gander"
+      ],
+      "year": 2020,
+      "pages": "A3313-A3339",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/19m1272512",
+      "title": "Domain Decomposition with Local Impedance Conditions for the Helmholtz Equation with Absorption",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "Ivan G. Graham",
+        "Euan A. Spence",
+        "Jun Zou"
+      ],
+      "year": 2020,
+      "pages": "2515-2543",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/19m1294071",
+      "title": "A Truly Exact Perfect Absorbing Layer for Time-Harmonic Acoustic Wave Scattering Problems",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "Zhiguo Yang",
+        "Li-Lian Wang",
+        "Yang Gao"
+      ],
+      "year": 2021,
+      "pages": "A1027-A1061",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/19m1299062",
+      "title": "WaveHoltz: Iterative Solution of the Helmholtz Equation via the Wave Equation",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "Daniel Appelö",
+        "Fortino Garcia",
+        "Olof Runborg"
+      ],
+      "year": 2020,
+      "pages": "A1950-A1983",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/20m1342161",
+      "title": "Optimal Complex Relaxation Parameters in Multigrid for Complex-Shifted Linear Systems",
+      "venue": "SIAM Journal on Matrix Analysis and Applications",
+      "authors": [
+        "L. Robert Hocking",
+        "Chen Greif"
+      ],
+      "year": 2021,
+      "pages": "475-502",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/20m1349667",
+      "title": "Sparse Approximate Multifrontal Factorization with Butterfly Compression for High-Frequency Wave Equations",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "Yang Liu",
+        "Pieter Ghysels",
+        "Lisa Claus",
+        "Xiaoye Sherry Li"
+      ],
+      "year": 2021,
+      "pages": "S367-S391",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/20m1359997",
+      "title": "A Time-Domain Preconditioner for the Helmholtz Equation",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "Christiaan C. Stolk"
+      ],
+      "year": 2021,
+      "pages": "A3469-A3502",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/20m1365958",
+      "title": "A Hierarchical Preconditioner for Wave Problems in Quasilinear Complexity",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "Boris Bonev",
+        "Jan S. Hesthaven"
+      ],
+      "year": 2022,
+      "pages": "A198-A229",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/20m1381757",
+      "title": "Learned Infinite Elements",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "Thorsten Hohage",
+        "Christoph Lehrenfeld",
+        "Janosch Preuß"
+      ],
+      "year": 2021,
+      "pages": "A3552-A3579",
       "kind": "journal-article"
     },
     {
@@ -2577,6 +5202,17 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1137/s0036142902401281",
+      "title": "An Optimal Parallel Nonoverlapping Domain Decomposition Iterative Procedure",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "Qingping Deng"
+      ],
+      "year": 2003,
+      "pages": "964-982",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1137/s0036142903425409",
       "title": "Optimized Schwarz Methods",
       "venue": "SIAM Journal on Numerical Analysis",
@@ -2585,6 +5221,18 @@
       ],
       "year": 2006,
       "pages": "699-731",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1137/s0036142994275743",
+      "title": "Schwarz Methods: To Symmetrize or Not to Symmetrize",
+      "venue": "SIAM Journal on Numerical Analysis",
+      "authors": [
+        "Michael Holst",
+        "Stefan Vandewalle"
+      ],
+      "year": 1997,
+      "pages": "699-722",
       "kind": "journal-article"
     },
     {
@@ -2672,6 +5320,18 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.1137/s106482759732678x",
+      "title": "A Restricted Additive Schwarz Preconditioner for General Sparse Linear Systems",
+      "venue": "SIAM Journal on Scientific Computing",
+      "authors": [
+        "Xiao-Chuan Cai",
+        "Marcus Sarkis"
+      ],
+      "year": 1999,
+      "pages": "792-797",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.1137/s1064827599352495",
       "title": "A Domain Decomposition Method with Lagrange Multipliers and Inexact Solvers for Linear Elasticity",
       "venue": "SIAM Journal on Scientific Computing",
@@ -2716,6 +5376,18 @@
       ],
       "year": 1996,
       "pages": "481-502",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1142/s0218396x05002803",
+      "title": "AN INCOMPLETE LU PRECONDITIONER FOR PROBLEMS IN ACOUSTICS",
+      "venue": "Journal of Computational Acoustics",
+      "authors": [
+        "MARTIN J. GANDER",
+        "FRÉDÉRIC NATAF"
+      ],
+      "year": 2005,
+      "pages": "455-476",
       "kind": "journal-article"
     },
     {
@@ -2778,6 +5450,19 @@
       "kind": "proceedings-article"
     },
     {
+      "doi": "10.1190/segam2014-1275.1",
+      "title": "Preconditioning the 2D Helmholtz equation with polarized traces",
+      "venue": "International Meeting for Applied Geoscience & Energy",
+      "authors": [
+        "Leonardo Zepeda-Núñez*",
+        "Russell J. Hewett",
+        "Laurent Demanet"
+      ],
+      "year": 2014,
+      "pages": "3465-3470",
+      "kind": "proceedings-article"
+    },
+    {
       "doi": "10.1214/aoms/1177729893",
       "title": "Adjustment of an Inverse Matrix Corresponding to a Change in One Element of a Given Matrix",
       "venue": "The Annals of Mathematical Statistics",
@@ -2787,6 +5472,17 @@
       ],
       "year": 1950,
       "pages": "124-127",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1287/moor.1.2.165",
+      "title": "A New Approach to Lagrange Multipliers",
+      "venue": "Mathematics of Operations Research",
+      "authors": [
+        "Frank H. Clarke"
+      ],
+      "year": 1976,
+      "pages": "165-174",
       "kind": "journal-article"
     },
     {
@@ -2818,6 +5514,66 @@
       "year": 2025,
       "pages": "e1013550",
       "kind": "journal-article"
+    },
+    {
+      "doi": "10.1515/crll.1905.129.63",
+      "title": "Über das Dirichletsche Prinzip.*)",
+      "venue": "Journal für die reine und angewandte Mathematik (Crelles Journal)",
+      "authors": [
+        "David Hilbert"
+      ],
+      "year": 1905,
+      "pages": "63-67",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1553/etna_vol48s156",
+      "title": "Multiscale coarse spaces for overlapping Schwarz methods based on the ACMS space in 2D",
+      "venue": "ETNA - Electronic Transactions on Numerical Analysis",
+      "authors": [
+        "Alexander Heinlein",
+        "Axel Klawonn",
+        "Jascha Knepper",
+        "Oliver Rheinbach"
+      ],
+      "year": 2018,
+      "pages": "156-182",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.1553/etna_vol49s210",
+      "title": "Analysis of the parallel Schwarz method for growing chains of fixed-sized subdomains: Part III",
+      "venue": "ETNA - Electronic Transactions on Numerical Analysis",
+      "authors": [
+        "Gabriele Ciaramella",
+        "Martin J. Gander"
+      ],
+      "year": 2018,
+      "pages": "210-243",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.21236/ad0705364",
+      "title": "GRAPH THEORY",
+      "venue": "",
+      "authors": [
+        "Frank Harary"
+      ],
+      "year": 1969,
+      "pages": "",
+      "kind": "report"
+    },
+    {
+      "doi": "10.21236/ada199806",
+      "title": "Analysis of Domain Decomposition Preconditioners on L-Shaped and C- Shaped Regions",
+      "venue": "",
+      "authors": [
+        "Tony F. Chan",
+        "Diana C. Resasco"
+      ],
+      "year": 1988,
+      "pages": "",
+      "kind": "report"
     },
     {
       "doi": "10.2140/pjm.1966.16.1",
@@ -2864,6 +5620,20 @@
       ],
       "year": 1991,
       "pages": "463",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.2478/v10006-007-0032-1",
+      "title": "Analysis of Patch Substructuring Methods",
+      "venue": "International Journal of Applied Mathematics and Computer Science",
+      "authors": [
+        "Martin Gander",
+        "Laurence Halpern",
+        "Frédéric Magoulès",
+        "François-Xavier Roux"
+      ],
+      "year": 2007,
+      "pages": "395-402",
       "kind": "journal-article"
     },
     {
@@ -2915,6 +5685,17 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.2514/6.1983-1949",
+      "title": "A spectral method for the solution of transonic potential flow aboutan arbitrary two-dimensional airfoil",
+      "venue": "6th Computational Fluid Dynamics Conference Danvers",
+      "authors": [
+        "C. STREETT"
+      ],
+      "year": 1983,
+      "pages": "",
+      "kind": "proceedings-article"
+    },
+    {
       "doi": "10.2514/6.2000-2328",
       "title": "Status of multidimensional upwind residual distribution schemes and applications in aeronautics",
       "venue": "Fluids 2000 Conference and Exhibit",
@@ -2939,6 +5720,41 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.4208/cicp.oa-2018-0063",
+      "title": "Double Source Transfer Domain Decomposition Method For Helmholtz Problems",
+      "venue": "Communications in Computational Physics",
+      "authors": [
+        "Xueshuang Xiang"
+      ],
+      "year": 2019,
+      "pages": "434-468",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.4208/cicp.oa-2020-0169",
+      "title": "A Diagonal Sweeping Domain Decomposition Method with Source Transfer for the Helmholtz Equation",
+      "venue": "Communications in Computational Physics",
+      "authors": [
+        "Wei Leng",
+        "Lili Ju"
+      ],
+      "year": 2020,
+      "pages": "357-398",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.4208/nmtma.2013.1217nm",
+      "title": "A Source Transfer Domain Decomposition Method for Helmholtz Equations in Unbounded Domain Part II: Extensions",
+      "venue": "Numerical Mathematics: Theory, Methods and Applications",
+      "authors": [
+        "Zhiming Chen",
+        "Xueshuang Xiang"
+      ],
+      "year": 2013,
+      "pages": "538-555",
+      "kind": "journal-article"
+    },
+    {
       "doi": "10.5194/gmd-16-7375-2023",
       "title": "Perspectives of physics-based machine learning strategies for geoscientific applications governed by partial differential equations",
       "venue": "Geoscientific Model Development",
@@ -2956,6 +5772,17 @@
       "kind": "journal-article"
     },
     {
+      "doi": "10.5479/sil.52126.39088015628399",
+      "title": "Philosophiae naturalis principia mathematica",
+      "venue": "",
+      "authors": [
+        "Isaac Newton"
+      ],
+      "year": 1687,
+      "pages": "",
+      "kind": "monograph"
+    },
+    {
       "doi": "10.6028/jres.049.044",
       "title": "Methods of conjugate gradients for solving linear systems",
       "venue": "Journal of Research of the National Bureau of Standards",
@@ -2965,6 +5792,18 @@
       ],
       "year": 1952,
       "pages": "409",
+      "kind": "journal-article"
+    },
+    {
+      "doi": "10.6028/jres.051.038",
+      "title": "On the accuracy of the numerical solution of the Dirichlet problem by finite differences",
+      "venue": "Journal of Research of the National Bureau of Standards",
+      "authors": [
+        "J.L. Walsh",
+        "D. Young"
+      ],
+      "year": 1953,
+      "pages": "343",
       "kind": "journal-article"
     }
   ],
@@ -3096,6 +5935,873 @@
       "position": 18,
       "cited": null,
       "key": "e_1_2_1_19_2"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 1,
+      "cited": null,
+      "key": "5_CR1",
+      "author": "Y Achdou",
+      "year": "2003",
+      "journal-title": "Numer. Lin. Alg. Appl."
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 2,
+      "cited": "10.1007/978-3-319-93873-8_10",
+      "key": "5_CR2"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 3,
+      "cited": "10.1016/b978-0-12-100560-3.50023-8",
+      "key": "5_CR3"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 4,
+      "cited": "10.1137/0723075",
+      "key": "5_CR4"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 5,
+      "cited": "10.1137/110842995",
+      "key": "5_CR5"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 6,
+      "cited": null,
+      "key": "5_CR6",
+      "author": "Bourgat, J.-F., Glowinski, R., Le Tallec, P., Vidrascu, M.: Variational formulation and algorithm for trace operator in domain decomposition calculations. In: Chan, T., Glowinski, R., Périaux, J., Widlund, O. (eds.). Domain Decomposition Methods. Second International Symposium on Domain Decomposition Methods, pp. 3–16. SIAM, Philadelphia",
+      "year": "1989",
+      "journal-title": "California, January"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 7,
+      "cited": "10.1090/s0025-5718-1986-0829613-0",
+      "key": "5_CR7"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 8,
+      "cited": "10.1137/19m125858x",
+      "key": "5_CR8"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 9,
+      "cited": "10.1137/s106482759732678x",
+      "key": "5_CR9"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 10,
+      "cited": "10.1063/1.4816767",
+      "key": "5_CR10"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 11,
+      "cited": "10.1016/j.laa.2024.04.003",
+      "key": "5_CR11"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 12,
+      "cited": "10.1007/s10013-018-0316-9",
+      "key": "5_CR12"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 13,
+      "cited": "10.1007/978-3-319-52389-7_11",
+      "key": "5_CR13"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 14,
+      "cited": "10.1007/978-3-030-56750-7_8",
+      "key": "5_CR14"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 15,
+      "cited": "10.1007/978-3-031-50769-4_13",
+      "key": "5_CR15"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 16,
+      "cited": "10.1007/s11075-022-01445-1",
+      "key": "5_CR16"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 17,
+      "cited": "10.1137/130917144",
+      "key": "5_CR17"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 18,
+      "cited": "10.4208/nmtma.2013.1217nm",
+      "key": "5_CR18"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 19,
+      "cited": "10.1137/16m1065215",
+      "key": "5_CR19"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 20,
+      "cited": "10.1137/17m1115885",
+      "key": "5_CR20"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 21,
+      "cited": "10.1553/etna_vol49s210",
+      "key": "5_CR21"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 22,
+      "cited": "10.1137/1.9781611976908",
+      "key": "5_CR22"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 23,
+      "cited": "10.1007/978-3-030-95025-5_4",
+      "key": "5_CR23"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 24,
+      "cited": null,
+      "key": "5_CR24"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 25,
+      "cited": "10.1137/080728536",
+      "key": "5_CR25"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 26,
+      "cited": "10.1051/m2an/2018041",
+      "key": "5_CR26"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 27,
+      "cited": "10.1137/1.9781611974065",
+      "key": "5_CR27"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 28,
+      "cited": null,
+      "key": "5_CR28"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 29,
+      "cited": "10.1002/cpa.20358",
+      "key": "5_CR29"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 30,
+      "cited": "10.1137/100804644",
+      "key": "5_CR30"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 31,
+      "cited": "10.1002/nme.1620320604",
+      "key": "5_CR31"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 32,
+      "cited": "10.1137/0725069",
+      "key": "5_CR32"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 33,
+      "cited": "10.1137/s0036142903425409",
+      "key": "5_CR33"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 34,
+      "cited": null,
+      "key": "5_CR34",
+      "author": "MJ Gander",
+      "year": "2008",
+      "journal-title": "ETNA"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 35,
+      "cited": "10.1007/s11075-014-9884-2",
+      "key": "5_CR35"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 36,
+      "cited": "10.1007/978-3-031-50769-4_22",
+      "key": "5_CR36"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 37,
+      "cited": "10.1007/978-3-030-95025-5_26",
+      "key": "5_CR37"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 38,
+      "cited": "10.1137/s003614290139559x",
+      "key": "5_CR38"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 39,
+      "cited": null,
+      "key": "5_CR39"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 40,
+      "cited": "10.1007/978-3-319-05789-7_24",
+      "key": "5_CR40"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 41,
+      "cited": "10.1137/110837218",
+      "key": "5_CR41"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 42,
+      "cited": "10.1007/978-3-642-35275-1_56",
+      "key": "5_CR42"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 43,
+      "cited": "10.1007/978-3-319-52389-7_32",
+      "key": "5_CR43"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 44,
+      "cited": null,
+      "key": "5_CR44"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 45,
+      "cited": "10.1137/1.9781611978025",
+      "key": "5_CR45"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 46,
+      "cited": "10.1007/978-3-031-50769-4_25",
+      "key": "5_CR46"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 47,
+      "cited": "10.1002/1099-1506(200010/12)7:7/8<505::aid-nla210>3.0.co;2-z",
+      "key": "5_CR47"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 48,
+      "cited": "10.1142/s0218396x05002803",
+      "key": "5_CR48"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 49,
+      "cited": null,
+      "key": "5_CR49",
+      "author": "MJ Gander",
+      "year": "2016",
+      "journal-title": "ETNA"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 50,
+      "cited": "10.1007/978-3-030-56750-7_56",
+      "key": "5_CR50"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 51,
+      "cited": "10.1137/18m122114x",
+      "key": "5_CR51"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 52,
+      "cited": "10.1137/100804036",
+      "key": "5_CR52"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 53,
+      "cited": "10.1007/978-3-319-05789-7_46",
+      "key": "5_CR53"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 54,
+      "cited": "10.1017/s0962492924000072",
+      "key": "5_CR54"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 55,
+      "cited": "10.1137/16m109781x",
+      "key": "5_CR55"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 56,
+      "cited": "10.1017/s0962492922000034",
+      "key": "5_CR56"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 57,
+      "cited": "10.1007/978-3-540-46375-7_5",
+      "key": "5_CR57"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 58,
+      "cited": "10.1007/978-3-662-02427-0",
+      "key": "5_CR58"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 59,
+      "cited": "10.1007/978-3-319-93873-8_35",
+      "key": "5_CR59"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 60,
+      "cited": "10.1553/etna_vol48s156",
+      "key": "5_CR60"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 61,
+      "cited": "10.1007/978-3-642-11304-8_51",
+      "key": "5_CR61"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 62,
+      "cited": "10.1137/090781632",
+      "key": "5_CR62"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 63,
+      "cited": null,
+      "key": "5_CR63",
+      "author": "P-L Lions",
+      "year": "1988",
+      "volume-title": "First International Symposium on Domain Decomposition Methods for Partial Differential Equations"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 64,
+      "cited": null,
+      "key": "5_CR64",
+      "author": "P-L Lions",
+      "year": "1990",
+      "volume-title": "Third International Symposium on Domain Decomposition Methods for Partial Differential Equations"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 65,
+      "cited": null,
+      "key": "5_CR65"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 66,
+      "cited": null,
+      "key": "5_CR66",
+      "author": "F Nataf",
+      "year": "1995",
+      "volume-title": "Navier-Stokes Equations and Related Nonlinear Analysis"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 67,
+      "cited": "10.1137/100796376",
+      "key": "5_CR67"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 68,
+      "cited": "10.1137/0724027",
+      "key": "5_CR68"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 69,
+      "cited": "10.1093/oso/9780198501787.001.0001",
+      "key": "5_CR69"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 70,
+      "cited": null,
+      "key": "5_CR70",
+      "author": "HA Schwarz",
+      "year": "1870",
+      "journal-title": "Vierteljahrsschrift der Naturforschenden Gesellschaft in Zürich"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 71,
+      "cited": null,
+      "key": "5_CR71",
+      "author": "BF Smith",
+      "year": "1996",
+      "volume-title": "Domain Decomposition: Parallel Multilevel Methods for Elliptic Partial Differential Equations"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 72,
+      "cited": "10.1007/s00211-013-0576-y",
+      "key": "5_CR72"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 73,
+      "cited": "10.1016/j.jcp.2013.01.039",
+      "key": "5_CR73"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 74,
+      "cited": "10.1007/b137868",
+      "key": "5_CR74"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 75,
+      "cited": "10.1137/1034116",
+      "key": "5_CR75"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 76,
+      "cited": "10.1007/bf02679107",
+      "key": "5_CR76"
+    },
+    {
+      "citing": "10.1007/978-3-032-17810-7_5",
+      "position": 77,
+      "cited": "10.1190/segam2014-1275.1",
+      "key": "5_CR77"
+    },
+    {
+      "citing": "10.1007/978-3-319-05789-7_46",
+      "position": 1,
+      "cited": null,
+      "key": "46_CR1"
+    },
+    {
+      "citing": "10.1007/978-3-319-05789-7_46",
+      "position": 2,
+      "cited": null,
+      "key": "46_CR2"
+    },
+    {
+      "citing": "10.1007/978-3-319-05789-7_46",
+      "position": 3,
+      "cited": null,
+      "key": "46_CR3"
+    },
+    {
+      "citing": "10.1007/978-3-319-05789-7_46",
+      "position": 4,
+      "cited": null,
+      "key": "46_CR4",
+      "author": "M.J. Gander",
+      "year": "2008",
+      "journal-title": "ETNA"
+    },
+    {
+      "citing": "10.1007/978-3-319-05789-7_46",
+      "position": 5,
+      "cited": null,
+      "key": "46_CR5",
+      "author": "M.J. Gander",
+      "year": "2012",
+      "journal-title": "Galerkin to modern computing. SIAM Rev."
+    },
+    {
+      "citing": "10.1007/978-3-319-05789-7_46",
+      "position": 6,
+      "cited": "10.1515/crll.1905.129.63",
+      "key": "46_CR6"
+    },
+    {
+      "citing": "10.1007/978-3-319-05789-7_46",
+      "position": 7,
+      "cited": null,
+      "key": "46_CR7",
+      "author": "D. Hilbert",
+      "year": "1904",
+      "journal-title": "Über das Dirichletsche Prinzip. Math. Ann."
+    },
+    {
+      "citing": "10.1007/978-3-319-05789-7_46",
+      "position": 8,
+      "cited": null,
+      "key": "46_CR8"
+    },
+    {
+      "citing": "10.1007/978-3-319-05789-7_46",
+      "position": 9,
+      "cited": null,
+      "key": "46_CR9"
+    },
+    {
+      "citing": "10.1007/978-3-319-05789-7_46",
+      "position": 10,
+      "cited": null,
+      "key": "46_CR10",
+      "author": "P.-L. Lions",
+      "year": "1988",
+      "volume-title": "First International Symposium on Domain Decomposition Methods for Partial Differential Equations"
+    },
+    {
+      "citing": "10.1007/978-3-319-05789-7_46",
+      "position": 11,
+      "cited": null,
+      "key": "46_CR11",
+      "author": "P.-L. Lions",
+      "year": "1989",
+      "volume-title": "Domain Decomposition Methods"
+    },
+    {
+      "citing": "10.1007/978-3-319-05789-7_46",
+      "position": 12,
+      "cited": null,
+      "key": "46_CR12",
+      "author": "P.-L. Lions",
+      "year": "1990",
+      "volume-title": "Third International Symposium on Domain Decomposition Methods for Partial Differential Equations, Houston, TX, 20–22 March 1989"
+    },
+    {
+      "citing": "10.1007/978-3-319-05789-7_46",
+      "position": 13,
+      "cited": null,
+      "key": "46_CR13",
+      "author": "S.G. Mikhlin",
+      "year": "1951",
+      "journal-title": "Dokl. Akad. Nauk SSSR"
+    },
+    {
+      "citing": "10.1007/978-3-319-05789-7_46",
+      "position": 14,
+      "cited": "10.1007/bf01397683",
+      "key": "46_CR14"
+    },
+    {
+      "citing": "10.1007/978-3-319-05789-7_46",
+      "position": 15,
+      "cited": "10.5479/sil.52126.39088015628399",
+      "key": "46_CR15"
+    },
+    {
+      "citing": "10.1007/978-3-319-05789-7_46",
+      "position": 16,
+      "cited": null,
+      "key": "46_CR16",
+      "author": "R. Remmert",
+      "year": "1991",
+      "volume-title": "Funktionentheorie"
+    },
+    {
+      "citing": "10.1007/978-3-319-05789-7_46",
+      "position": 17,
+      "cited": null,
+      "key": "46_CR17"
+    },
+    {
+      "citing": "10.1007/978-3-319-05789-7_46",
+      "position": 18,
+      "cited": null,
+      "key": "46_CR18",
+      "author": "H.A. Schwarz",
+      "year": "1870",
+      "journal-title": "Vierteljahrsschrift der Naturforschenden Gesellschaft in Zürich"
+    },
+    {
+      "citing": "10.1007/978-3-319-05789-7_46",
+      "position": 19,
+      "cited": null,
+      "key": "46_CR19"
+    },
+    {
+      "citing": "10.1007/978-3-319-05789-7_46",
+      "position": 20,
+      "cited": null,
+      "key": "46_CR20",
+      "author": "G. Wanner",
+      "year": "2010",
+      "journal-title": "Newton and numerical analysis. Acta Numer."
+    },
+    {
+      "citing": "10.1007/bf01397683",
+      "position": 1,
+      "cited": "10.1090/qam/44225",
+      "key": "CR1"
+    },
+    {
+      "citing": "10.1007/bf01397683",
+      "position": 2,
+      "cited": null,
+      "key": "CR2",
+      "author": "E. G. D'jakonov",
+      "year": "1962",
+      "journal-title": "Dokl. Akad. Nauk SSSR"
+    },
+    {
+      "citing": "10.1007/bf01397683",
+      "position": 3,
+      "cited": "10.1090/s0002-9947-1956-0084194-4",
+      "key": "CR3"
+    },
+    {
+      "citing": "10.1007/bf01397683",
+      "position": 4,
+      "cited": null,
+      "key": "CR4",
+      "author": "G. E. Forsythe",
+      "year": "1960",
+      "volume-title": "Finite Difference Methods for Partial Differential Equations"
+    },
+    {
+      "citing": "10.1007/bf01397683",
+      "position": 5,
+      "cited": null,
+      "key": "CR5",
+      "author": "L. V. Kantorovich",
+      "year": "1958",
+      "volume-title": "Approximate Methods of Higher Analysis"
+    },
+    {
+      "citing": "10.1007/bf01397683",
+      "position": 6,
+      "cited": null,
+      "key": "CR6"
+    },
+    {
+      "citing": "10.1007/bf01397683",
+      "position": 7,
+      "cited": "10.1007/978-3-642-50665-9",
+      "key": "CR7"
+    },
+    {
+      "citing": "10.1007/bf01397683",
+      "position": 8,
+      "cited": "10.6028/jres.051.038",
+      "key": "CR8"
+    },
+    {
+      "citing": "10.1007/bf02679107",
+      "position": 1,
+      "cited": "10.1137/0718033",
+      "key": "BF02679107_CR1"
+    },
+    {
+      "citing": "10.1007/bf02679107",
+      "position": 2,
+      "cited": null,
+      "key": "BF02679107_CR2"
+    },
+    {
+      "citing": "10.1007/bf02679107",
+      "position": 3,
+      "cited": null,
+      "key": "BF02679107_CR3"
+    },
+    {
+      "citing": "10.1007/bf02679107",
+      "position": 4,
+      "cited": "10.1016/0021-9991(85)90010-5",
+      "key": "BF02679107_CR4"
+    },
+    {
+      "citing": "10.1007/bf02679107",
+      "position": 5,
+      "cited": "10.1090/s0025-5718-1965-0178586-1",
+      "key": "BF02679107_CR5"
+    },
+    {
+      "citing": "10.1007/bf02679107",
+      "position": 6,
+      "cited": null,
+      "key": "BF02679107_CR6",
+      "author": "Hilbert Courant",
+      "year": "1962",
+      "volume-title": "Methods of Mathematical Physics"
+    },
+    {
+      "citing": "10.1007/bf02679107",
+      "position": 7,
+      "cited": null,
+      "key": "BF02679107_CR7",
+      "author": "Davis-Rabinovitz",
+      "year": "1975",
+      "volume-title": "Methods of Numerical Integration"
+    },
+    {
+      "citing": "10.1007/bf02679107",
+      "position": 8,
+      "cited": null,
+      "key": "BF02679107_CR8"
+    },
+    {
+      "citing": "10.1007/bf02679107",
+      "position": 9,
+      "cited": null,
+      "key": "BF02679107_CR9"
+    },
+    {
+      "citing": "10.1007/bf02679107",
+      "position": 10,
+      "cited": "10.1137/1.9781611970425",
+      "key": "BF02679107_CR10"
+    },
+    {
+      "citing": "10.1007/bf02679107",
+      "position": 11,
+      "cited": "10.1016/0021-9991(84)90018-4",
+      "key": "BF02679107_CR11"
+    },
+    {
+      "citing": "10.1007/bf02679107",
+      "position": 12,
+      "cited": null,
+      "key": "BF02679107_CR12",
+      "author": "L. V. Kantarovich",
+      "year": "1958",
+      "volume-title": "Approximate Methods of Higher Analysis"
+    },
+    {
+      "citing": "10.1007/bf02679107",
+      "position": 13,
+      "cited": null,
+      "key": "BF02679107_CR13",
+      "author": "Y. A. Kuznetsov",
+      "year": "1972",
+      "volume-title": "Solution of the Helmholtz Equation by the Method of Fictitious Domains, Computational method of linera algebra"
+    },
+    {
+      "citing": "10.1007/bf02679107",
+      "position": 14,
+      "cited": null,
+      "key": "BF02679107_CR14"
+    },
+    {
+      "citing": "10.1007/bf02679107",
+      "position": 15,
+      "cited": "10.1016/0168-9274(86)90019-x",
+      "key": "BF02679107_CR15"
+    },
+    {
+      "citing": "10.1007/bf02679107",
+      "position": 16,
+      "cited": null,
+      "key": "BF02679107_CR16"
+    },
+    {
+      "citing": "10.1007/bf02679107",
+      "position": 17,
+      "cited": "10.1007/bf01397683",
+      "key": "BF02679107_CR17"
+    },
+    {
+      "citing": "10.1007/bf02679107",
+      "position": 18,
+      "cited": "10.1016/0021-9991(80)90005-4",
+      "key": "BF02679107_CR18"
+    },
+    {
+      "citing": "10.1007/bf02679107",
+      "position": 19,
+      "cited": "10.1016/0021-9991(84)90128-1",
+      "key": "BF02679107_CR19"
+    },
+    {
+      "citing": "10.1007/bf02679107",
+      "position": 20,
+      "cited": null,
+      "key": "BF02679107_CR20",
+      "author": "H. A. Schwarz",
+      "year": "1980",
+      "volume-title": "Gesammelte Mathematische Abhandhungen"
+    },
+    {
+      "citing": "10.1007/bf02679107",
+      "position": 21,
+      "cited": "10.2514/6.1983-1949",
+      "key": "BF02679107_CR21"
+    },
+    {
+      "citing": "10.1007/bf02679107",
+      "position": 22,
+      "cited": null,
+      "key": "BF02679107_CR22"
+    },
+    {
+      "citing": "10.1007/bf02679107",
+      "position": 23,
+      "cited": null,
+      "key": "BF02679107_CR23",
+      "author": "Y. S. Wong",
+      "year": "1969",
+      "volume-title": "Numerical Methods in Thermal Problem"
+    },
+    {
+      "citing": "10.1007/bf02679107",
+      "position": 24,
+      "cited": null,
+      "key": "BF02679107_CR24",
+      "author": "Y. S. Wong",
+      "year": "1980",
+      "journal-title": "Linear Algebra Appl."
+    },
+    {
+      "citing": "10.1007/bf02679107",
+      "position": 25,
+      "cited": "10.1016/0021-9991(82)90063-8",
+      "key": "BF02679107_CR25"
     },
     {
       "citing": "10.1007/s00466-008-0255-5",
@@ -3357,6 +7063,270 @@
       "position": 41,
       "cited": "10.1002/fld.1474",
       "key": "255_CR41"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 1,
+      "cited": null,
+      "key": "1445_CR1",
+      "author": "HA Schwarz",
+      "year": "1870",
+      "journal-title": "Vierteljahrsschrift der Naturforschenden Gesellschaft in Zürich"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 2,
+      "cited": "10.1137/0723075",
+      "key": "1445_CR2"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 3,
+      "cited": null,
+      "key": "1445_CR3"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 4,
+      "cited": "10.1002/nme.1620320604",
+      "key": "1445_CR4"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 5,
+      "cited": "10.1007/b137868",
+      "key": "1445_CR5"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 6,
+      "cited": null,
+      "key": "1445_CR6",
+      "author": "W Hackbusch",
+      "year": "1976",
+      "volume-title": "Ein iteratives Verfahren zur schnellen Auflösung elliptischer randwertprobleme, rep. 76-12 Technical Report 76–12"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 7,
+      "cited": "10.1090/s0025-5718-1977-0431719-x",
+      "key": "1445_CR7"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 8,
+      "cited": "10.1007/978-94-011-4647-0_11",
+      "key": "1445_CR8"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 9,
+      "cited": null,
+      "key": "1445_CR9"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 10,
+      "cited": "10.1023/b:bitn.0000014563.33622.1d",
+      "key": "1445_CR10"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 11,
+      "cited": null,
+      "key": "1445_CR11",
+      "author": "MJ Gander",
+      "year": "2008",
+      "journal-title": "Electron. Trans. Numer. Anal"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 12,
+      "cited": null,
+      "key": "1445_CR12",
+      "author": "B Després",
+      "year": "1991",
+      "volume-title": "Méthodes de décomposition de domaine pour les problèmes de propagation d’ondes en régimes harmoniques"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 13,
+      "cited": null,
+      "key": "1445_CR13"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 14,
+      "cited": "10.1007/978-3-642-55856-6_51",
+      "key": "1445_CR14"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 15,
+      "cited": "10.1137/110837218",
+      "key": "1445_CR15"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 16,
+      "cited": "10.1137/100803316",
+      "key": "1445_CR16"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 17,
+      "cited": "10.1007/978-3-642-35275-1_56",
+      "key": "1445_CR17"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 18,
+      "cited": null,
+      "key": "1445_CR18",
+      "author": "MJ Gander",
+      "year": "2016",
+      "journal-title": "ETNA"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 19,
+      "cited": "10.1137/0727021",
+      "key": "1445_CR19"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 20,
+      "cited": "10.1051/m2an/1998320101071",
+      "key": "1445_CR20"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 21,
+      "cited": "10.1016/j.cma.2020.113162",
+      "key": "1445_CR21"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 22,
+      "cited": "10.1007/s00211-021-01251-2",
+      "key": "1445_CR22"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 23,
+      "cited": "10.1007/978-3-030-95025-5_26",
+      "key": "1445_CR23"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 24,
+      "cited": "10.1007/978-3-030-56750-7_8",
+      "key": "1445_CR24"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 25,
+      "cited": null,
+      "key": "1445_CR25"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 26,
+      "cited": "10.1007/978-3-642-11304-8_9",
+      "key": "1445_CR26"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 27,
+      "cited": null,
+      "key": "1445_CR27"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 28,
+      "cited": null,
+      "key": "1445_CR28"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 29,
+      "cited": "10.1016/j.apnum.2013.12.001",
+      "key": "1445_CR29"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 30,
+      "cited": "10.1007/s11075-020-00949-y",
+      "key": "1445_CR30"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 31,
+      "cited": "10.1007/s10013-018-0316-9",
+      "key": "1445_CR31"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 32,
+      "cited": "10.1007/s10543-020-00823-2",
+      "key": "1445_CR32"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 33,
+      "cited": null,
+      "key": "1445_CR33"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 34,
+      "cited": null,
+      "key": "1445_CR34"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 35,
+      "cited": null,
+      "key": "1445_CR35",
+      "author": "É Parolin",
+      "year": "2020",
+      "volume-title": "Non-overlapping Domain Decomposition Methods with Non-local Transmissionoperators for Harmonic Wave Propagation Problems"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 36,
+      "cited": null,
+      "key": "1445_CR36"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 37,
+      "cited": "10.1137/1.9781611972030",
+      "key": "1445_CR37"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 38,
+      "cited": null,
+      "key": "1445_CR38"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 39,
+      "cited": null,
+      "key": "1445_CR39"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 40,
+      "cited": "10.1007/978-0-387-70914-7",
+      "key": "1445_CR40"
+    },
+    {
+      "citing": "10.1007/s11075-022-01445-1",
+      "position": 41,
+      "cited": "10.1007/978-3-319-93873-8_13",
+      "key": "1445_CR41"
     },
     {
       "citing": "10.1016/j.cma.2019.112810",
@@ -4339,6 +8309,976 @@
       "key": "10.1016/j.compstruc.2009.12.006_bib54"
     },
     {
+      "citing": "10.1017/s0962492922000034",
+      "position": 1,
+      "cited": null,
+      "key": "S0962492922000034_r109"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 2,
+      "cited": "10.1137/080713653",
+      "key": "S0962492922000034_r146"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 3,
+      "cited": "10.1007/s00211-022-01288-x",
+      "key": "S0962492922000034_r26"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 4,
+      "cited": null,
+      "key": "S0962492922000034_r4",
+      "author": "Bendali",
+      "year": "2006",
+      "article-title": "Non-overlapping domain decomposition method for a nodal finite element method, Numer",
+      "journal-title": "Math."
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 5,
+      "cited": "10.1007/978-3-319-05789-7_46",
+      "key": "S0962492922000034_r60"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 6,
+      "cited": "10.1016/j.cma.2022.115006",
+      "key": "S0962492922000034_r128"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 7,
+      "cited": "10.1137/100803316",
+      "key": "S0962492922000034_r107"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 8,
+      "cited": "10.1137/s0036142903425409",
+      "key": "S0962492922000034_r50"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 9,
+      "cited": "10.1002/1099-1506(200010/12)7:7/8<505::aid-nla210>3.0.co;2-z",
+      "key": "S0962492922000034_r56"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 10,
+      "cited": "10.1016/j.jcp.2022.110980",
+      "key": "S0962492922000034_r100"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 11,
+      "cited": "10.1090/s0025-5718-1991-1090464-8",
+      "key": "S0962492922000034_r13"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 12,
+      "cited": "10.1007/978-3-642-35275-1_22",
+      "key": "S0962492922000034_r81"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 13,
+      "cited": null,
+      "key": "S0962492922000034_r69",
+      "author": "Gander",
+      "year": "1999",
+      "volume-title": "11th International Conference on Domain Decomposition Methods"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 14,
+      "cited": "10.1007/978-3-030-95025-5_11",
+      "key": "S0962492922000034_r11"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 15,
+      "cited": "10.1007/s00211-015-0700-2",
+      "key": "S0962492922000034_r67"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 16,
+      "cited": null,
+      "key": "S0962492922000034_r58",
+      "author": "Gander",
+      "year": "2016",
+      "article-title": "Cross-points in domain decomposition methods with a finite element discretization, Electron",
+      "journal-title": "Trans. Numer. Anal."
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 17,
+      "cited": "10.1007/978-3-319-52389-7_11",
+      "key": "S0962492922000034_r15"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 18,
+      "cited": "10.1137/130933915",
+      "key": "S0962492922000034_r105"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 19,
+      "cited": null,
+      "key": "S0962492922000034_r90",
+      "author": "Japhet",
+      "year": "1998",
+      "volume-title": "9th International Conference on Domain Decomposition Methods"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 20,
+      "cited": "10.1007/s00211-009-0261-3",
+      "key": "S0962492922000034_r108"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 21,
+      "cited": "10.1007/s10915-021-01631-8",
+      "key": "S0962492922000034_r6"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 22,
+      "cited": "10.1137/140980491",
+      "key": "S0962492922000034_r91"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 23,
+      "cited": "10.1137/16m109781x",
+      "key": "S0962492922000034_r65"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 24,
+      "cited": null,
+      "key": "S0962492922000034_r127"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 25,
+      "cited": "10.1007/978-1-4612-4288-8",
+      "key": "S0962492922000034_r82"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 26,
+      "cited": "10.1137/18m1230906",
+      "key": "S0962492922000034_r85"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 27,
+      "cited": "10.1137/140961857",
+      "key": "S0962492922000034_r52"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 28,
+      "cited": null,
+      "key": "S0962492922000034_r144"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 29,
+      "cited": null,
+      "key": "S0962492922000034_r44",
+      "author": "Engquist",
+      "year": "2011a",
+      "article-title": "Sweeping preconditioner for the Helmholtz equation: Hierarchical matrix representation, Commun",
+      "journal-title": "Pure Appl. Anal."
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 30,
+      "cited": "10.1137/18m1196170",
+      "key": "S0962492922000034_r98"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 31,
+      "cited": "10.1016/j.jcp.2020.109706",
+      "key": "S0962492922000034_r137"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 32,
+      "cited": "10.1093/imanum/draa080",
+      "key": "S0962492922000034_r76"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 33,
+      "cited": null,
+      "key": "S0962492922000034_r38",
+      "author": "Dolean",
+      "year": "2022",
+      "volume-title": "Domain Decomposition Methods in Science and Engineering XXVI"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 34,
+      "cited": "10.1007/s11425-008-0103-2",
+      "key": "S0962492922000034_r125"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 35,
+      "cited": "10.1002/nme.5164",
+      "key": "S0962492922000034_r2"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 36,
+      "cited": null,
+      "key": "S0962492922000034_r96"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 37,
+      "cited": "10.1016/j.jcp.2007.04.017",
+      "key": "S0962492922000034_r130"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 38,
+      "cited": "10.1016/s0045-7825(99)00228-5",
+      "key": "S0962492922000034_r28"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 39,
+      "cited": "10.1137/s106482759732678x",
+      "key": "S0962492922000034_r14"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 40,
+      "cited": "10.1090/mcom/3293",
+      "key": "S0962492922000034_r53"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 41,
+      "cited": "10.1137/15m104582x",
+      "key": "S0962492922000034_r149"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 42,
+      "cited": null,
+      "key": "S0962492922000034_r35",
+      "author": "Després",
+      "year": "1991",
+      "volume-title": "Méthodes de décomposition de domaine pour les problèmes de propagation d’ondes en régime harmonique"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 43,
+      "cited": "10.1137/20m1349667",
+      "key": "S0962492922000034_r106"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 44,
+      "cited": null,
+      "key": "S0962492922000034_r24"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 45,
+      "cited": "10.4208/cicp.oa-2020-0169",
+      "key": "S0962492922000034_r99"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 46,
+      "cited": "10.1016/j.jcp.2021.110357",
+      "key": "S0962492922000034_r89"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 47,
+      "cited": "10.1016/j.camwa.2021.01.017",
+      "key": "S0962492922000034_r120"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 48,
+      "cited": "10.1016/j.jcp.2016.02.048",
+      "key": "S0962492922000034_r110"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 49,
+      "cited": null,
+      "key": "S0962492922000034_r45",
+      "author": "Engquist",
+      "year": "2011b",
+      "article-title": "Sweeping preconditioner for the Helmholtz equation: Moving perfectly matched layers, Multiscale Model",
+      "journal-title": "Simul."
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 50,
+      "cited": "10.1016/j.cma.2020.112846",
+      "key": "S0962492922000034_r80"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 51,
+      "cited": "10.1007/s002110050243",
+      "key": "S0962492922000034_r115"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 52,
+      "cited": null,
+      "key": "S0962492922000034_r116"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 53,
+      "cited": "10.1137/20m1359997",
+      "key": "S0962492922000034_r135"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 54,
+      "cited": "10.1007/s10915-020-01394-8",
+      "key": "S0962492922000034_r16"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 55,
+      "cited": null,
+      "key": "S0962492922000034_r97"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 56,
+      "cited": null,
+      "key": "S0962492922000034_r101",
+      "author": "Lions",
+      "year": "1988",
+      "volume-title": "First International Symposium on Domain Decomposition Methods for Partial Differential Equations"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 57,
+      "cited": null,
+      "key": "S0962492922000034_r77",
+      "author": "Graham",
+      "year": "2017",
+      "volume-title": "Modern Solvers for Helmholtz Problems"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 58,
+      "cited": "10.1007/978-3-030-56750-7_5",
+      "key": "S0962492922000034_r66"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 59,
+      "cited": null,
+      "key": "S0962492922000034_r37"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 60,
+      "cited": "10.1090/mcom/3127",
+      "key": "S0962492922000034_r63"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 61,
+      "cited": "10.1016/j.crma.2006.03.024",
+      "key": "S0962492922000034_r21"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 62,
+      "cited": null,
+      "key": "S0962492922000034_r122"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 63,
+      "cited": "10.1137/0913032",
+      "key": "S0962492922000034_r136"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 64,
+      "cited": null,
+      "key": "S0962492922000034_r94"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 65,
+      "cited": "10.1137/130946125",
+      "key": "S0962492922000034_r61"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 66,
+      "cited": null,
+      "key": "S0962492922000034_r51",
+      "author": "Gander",
+      "year": "2008",
+      "article-title": "Schwarz methods over the course of time, Electron",
+      "journal-title": "Trans. Numer. Anal."
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 67,
+      "cited": "10.1051/proc/201861093",
+      "key": "S0962492922000034_r143"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 68,
+      "cited": "10.1137/120871985",
+      "key": "S0962492922000034_r121"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 69,
+      "cited": null,
+      "key": "S0962492922000034_r118",
+      "author": "Nier",
+      "year": "1998",
+      "article-title": "Remarques sur les algorithmes de décomposition de domaines",
+      "journal-title": "Séminaire Équations aux Dérivées Partielles (Polytechnique)"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 70,
+      "cited": null,
+      "key": "S0962492922000034_r126"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 71,
+      "cited": "10.1016/j.camwa.2019.08.019",
+      "key": "S0962492922000034_r3"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 72,
+      "cited": null,
+      "key": "S0962492922000034_r39"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 73,
+      "cited": "10.4208/nmtma.2013.1217nm",
+      "key": "S0962492922000034_r18"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 74,
+      "cited": "10.1016/j.jcp.2011.08.007",
+      "key": "S0962492922000034_r12"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 75,
+      "cited": "10.2478/v10006-007-0032-1",
+      "key": "S0962492922000034_r71"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 76,
+      "cited": "10.1190/segam2014-1275.1",
+      "key": "S0962492922000034_r150"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 77,
+      "cited": "10.1016/j.jcp.2021.110914",
+      "key": "S0962492922000034_r48"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 78,
+      "cited": null,
+      "key": "S0962492922000034_r34",
+      "author": "Després",
+      "year": "1990",
+      "article-title": "Décomposition de domaine et problème de Helmholtz",
+      "journal-title": "C. R. Math. Acad. Sci. Paris"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 79,
+      "cited": null,
+      "key": "S0962492922000034_r31"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 80,
+      "cited": "10.1007/s10915-021-01640-7",
+      "key": "S0962492922000034_r93"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 81,
+      "cited": null,
+      "key": "S0962492922000034_r10",
+      "author": "Bootland",
+      "year": "2022",
+      "article-title": "Analysis of parallel Schwarz algorithms for time-harmonic problems using block Toeplitz matrices, Electron",
+      "journal-title": "Trans. Numer. Anal."
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 82,
+      "cited": "10.1137/130917144",
+      "key": "S0962492922000034_r17"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 83,
+      "cited": "10.1137/15m1053943",
+      "key": "S0962492922000034_r62"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 84,
+      "cited": "10.1007/bf01397683",
+      "key": "S0962492922000034_r112"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 85,
+      "cited": "10.1016/j.jcp.2015.11.040",
+      "key": "S0962492922000034_r148"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 86,
+      "cited": "10.1137/15m1010154",
+      "key": "S0962492922000034_r104"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 87,
+      "cited": "10.1016/j.crhy.2014.04.005",
+      "key": "S0962492922000034_r95"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 88,
+      "cited": "10.1016/j.camwa.2016.07.024",
+      "key": "S0962492922000034_r92"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 89,
+      "cited": "10.1007/s11464-012-0191-8",
+      "key": "S0962492922000034_r140"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 90,
+      "cited": "10.1007/978-3-030-56750-7_35",
+      "key": "S0962492922000034_r27"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 91,
+      "cited": null,
+      "key": "S0962492922000034_r114"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 92,
+      "cited": "10.1137/20m1365958",
+      "key": "S0962492922000034_r8"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 93,
+      "cited": "10.1007/s00211-022-01318-8",
+      "key": "S0962492922000034_r74"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 94,
+      "cited": null,
+      "key": "S0962492922000034_r119"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 95,
+      "cited": "10.1007/s10915-020-01133-z",
+      "key": "S0962492922000034_r117"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 96,
+      "cited": "10.1007/978-3-319-18827-0_20",
+      "key": "S0962492922000034_r19"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 97,
+      "cited": "10.1016/j.jcp.2013.01.039",
+      "key": "S0962492922000034_r133"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 98,
+      "cited": "10.1016/j.camwa.2021.07.011",
+      "key": "S0962492922000034_r9"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 99,
+      "cited": null,
+      "key": "S0962492922000034_r23",
+      "author": "Ciaramella",
+      "year": "2018",
+      "article-title": "Analysis of the parallel Schwarz method for growing chains of fixed-sized subdomains: Part III, Electron",
+      "journal-title": "Trans. Numer. Anal."
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 100,
+      "cited": "10.1137/060652610",
+      "key": "S0962492922000034_r132"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 101,
+      "cited": "10.1090/mcom/3772",
+      "key": "S0962492922000034_r75"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 102,
+      "cited": "10.1016/j.jcp.2014.02.015",
+      "key": "S0962492922000034_r142"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 103,
+      "cited": "10.1007/978-3-540-34469-8_21",
+      "key": "S0962492922000034_r129"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 104,
+      "cited": "10.1016/j.cam.2019.03.016",
+      "key": "S0962492922000034_r79"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 105,
+      "cited": "10.1051/m2an/2020083",
+      "key": "S0962492922000034_r25"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 106,
+      "cited": "10.1023/b:bitn.0000014563.33622.1d",
+      "key": "S0962492922000034_r43"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 107,
+      "cited": "10.1137/19m1294071",
+      "key": "S0962492922000034_r147"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 108,
+      "cited": "10.1137/s0036142994275743",
+      "key": "S0962492922000034_r88"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 109,
+      "cited": null,
+      "key": "S0962492922000034_r138",
+      "author": "Toselli",
+      "year": "1999",
+      "volume-title": "11th International Conference on Domain Decomposition Methods"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 110,
+      "cited": "10.1137/s1064827595286797",
+      "key": "S0962492922000034_r33"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 111,
+      "cited": "10.1090/s0025-5718-08-02145-5",
+      "key": "S0962492922000034_r5"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 112,
+      "cited": "10.1007/978-3-319-93873-8_11",
+      "key": "S0962492922000034_r7"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 113,
+      "cited": "10.1137/05063790x",
+      "key": "S0962492922000034_r124"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 114,
+      "cited": "10.1007/978-3-642-22061-6_10",
+      "key": "S0962492922000034_r47"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 115,
+      "cited": "10.1007/s00211-021-01251-2",
+      "key": "S0962492922000034_r36"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 116,
+      "cited": "10.1137/110837218",
+      "key": "S0962492922000034_r55"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 117,
+      "cited": "10.1007/s10915-020-01249-2",
+      "key": "S0962492922000034_r40"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 118,
+      "cited": "10.1016/0893-9659(88)90097-3",
+      "key": "S0962492922000034_r84"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 119,
+      "cited": "10.1137/16m1060066",
+      "key": "S0962492922000034_r83"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 120,
+      "cited": "10.4208/cicp.oa-2018-0063",
+      "key": "S0962492922000034_r145"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 121,
+      "cited": "10.1051/m2an/2019050",
+      "key": "S0962492922000034_r29"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 122,
+      "cited": null,
+      "key": "S0962492922000034_r102",
+      "author": "Lions",
+      "year": "1989",
+      "volume-title": "Second International Symposium on Domain Decomposition Methods for Partial Differential Equations"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 123,
+      "cited": "10.1007/978-3-642-11304-8_9",
+      "key": "S0962492922000034_r54"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 124,
+      "cited": "10.1016/j.jcp.2018.03.011",
+      "key": "S0962492922000034_r49"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 125,
+      "cited": "10.1016/j.cma.2021.113694",
+      "key": "S0962492922000034_r42"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 126,
+      "cited": "10.1137/19m1272512",
+      "key": "S0962492922000034_r78"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 127,
+      "cited": "10.1007/b137868",
+      "key": "S0962492922000034_r139"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 128,
+      "cited": "10.1093/imanum/drm011",
+      "key": "S0962492922000034_r111"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 129,
+      "cited": "10.1016/j.jcp.2012.01.025",
+      "key": "S0962492922000034_r141"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 130,
+      "cited": "10.1016/j.cma.2020.113162",
+      "key": "S0962492922000034_r113"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 131,
+      "cited": "10.1016/s0168-9274(98)00019-1",
+      "key": "S0962492922000034_r46"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 132,
+      "cited": "10.1007/s42985-020-00019-x",
+      "key": "S0962492922000034_r123"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 133,
+      "cited": "10.1142/s0218396x05002803",
+      "key": "S0962492922000034_r57"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 134,
+      "cited": "10.1137/15m1021659",
+      "key": "S0962492922000034_r64"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 135,
+      "cited": null,
+      "key": "S0962492922000034_r70",
+      "author": "Gander",
+      "year": "2001",
+      "volume-title": "12th International Conference on Domain Decomposition Methods"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 136,
+      "cited": "10.1007/s10444-016-9475-y",
+      "key": "S0962492922000034_r134"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 137,
+      "cited": "10.1090/conm/218/03035",
+      "key": "S0962492922000034_r20"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 138,
+      "cited": "10.1007/s10915-008-9234-4",
+      "key": "S0962492922000034_r22"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 139,
+      "cited": "10.1137/18m1192093",
+      "key": "S0962492922000034_r41"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 140,
+      "cited": "10.1137/s1064827501387012",
+      "key": "S0962492922000034_r72"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 141,
+      "cited": "10.1007/978-3-030-95025-5_30",
+      "key": "S0962492922000034_r73"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 142,
+      "cited": null,
+      "key": "S0962492922000034_r103",
+      "author": "Lions",
+      "year": "1990",
+      "volume-title": "Third International Symposium on Domain Decomposition Methods for Partial Differential Equations"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 143,
+      "cited": "10.1137/19m1299062",
+      "key": "S0962492922000034_r1"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 144,
+      "cited": "10.1016/j.jcp.2021.110887",
+      "key": "S0962492922000034_r32"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 145,
+      "cited": "10.1137/20m1342161",
+      "key": "S0962492922000034_r86"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 146,
+      "cited": "10.1016/j.cam.2014.03.031",
+      "key": "S0962492922000034_r30"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 147,
+      "cited": "10.1137/20m1381757",
+      "key": "S0962492922000034_r87"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 148,
+      "cited": null,
+      "key": "S0962492922000034_r131",
+      "author": "Schwarz",
+      "year": "1870",
+      "article-title": "Über einen Grenzübergang durch alternierendes Verfahren",
+      "journal-title": "Vierteljahrsschrift der Naturforschenden Gesellschaft in Zürich"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 149,
+      "cited": "10.1002/fld.1433",
+      "key": "S0962492922000034_r68"
+    },
+    {
+      "citing": "10.1017/s0962492922000034",
+      "position": 150,
+      "cited": "10.1137/100804036",
+      "key": "S0962492922000034_r59"
+    },
+    {
       "citing": "10.1090/s0894-0347-02-00398-3",
       "position": 1,
       "cited": null,
@@ -5050,6 +9990,276 @@
       "key": "R35"
     },
     {
+      "citing": "10.1137/0725003",
+      "position": 1,
+      "cited": "10.1090/s0025-5718-1986-0829613-0",
+      "key": "R1"
+    },
+    {
+      "citing": "10.1137/0725003",
+      "position": 2,
+      "cited": "10.1016/b978-0-12-100560-3.50023-8",
+      "key": "R2"
+    },
+    {
+      "citing": "10.1137/0725003",
+      "position": 3,
+      "cited": null,
+      "key": "R3",
+      "author": "Courant R.",
+      "year": "1962",
+      "volume-title": "Methods of Mathematical Physics, Vol. 2"
+    },
+    {
+      "citing": "10.1137/0725003",
+      "position": 4,
+      "cited": "10.1090/s0025-5718-1982-0637287-3",
+      "key": "R4"
+    },
+    {
+      "citing": "10.1137/0725003",
+      "position": 5,
+      "cited": "10.1007/bf02576357",
+      "key": "R5"
+    },
+    {
+      "citing": "10.1137/0725003",
+      "position": 6,
+      "cited": null,
+      "key": "R6",
+      "author": "Davis Philip J.",
+      "year": "1975",
+      "volume-title": "Methods of numerical integration"
+    },
+    {
+      "citing": "10.1137/0725003",
+      "position": 7,
+      "cited": null,
+      "key": "R7"
+    },
+    {
+      "citing": "10.1137/0725003",
+      "position": 8,
+      "cited": "10.1002/num.1690020304",
+      "key": "R8"
+    },
+    {
+      "citing": "10.1137/0725003",
+      "position": 9,
+      "cited": "10.1016/0045-7825(83)90045-2",
+      "key": "R9"
+    },
+    {
+      "citing": "10.1137/0725003",
+      "position": 10,
+      "cited": "10.1137/1.9781611970425",
+      "key": "R10"
+    },
+    {
+      "citing": "10.1137/0725003",
+      "position": 11,
+      "cited": null,
+      "key": "R11",
+      "author": "Jackson D.",
+      "year": "1930",
+      "volume-title": "The Theory of Approximation"
+    },
+    {
+      "citing": "10.1137/0725003",
+      "position": 12,
+      "cited": null,
+      "key": "R12",
+      "author": "Kang Li Shan",
+      "year": "1981",
+      "journal-title": "Wuhan Daxue Xuebao"
+    },
+    {
+      "citing": "10.1137/0725003",
+      "position": 13,
+      "cited": null,
+      "key": "R13",
+      "author": "Kantorovich L. V.",
+      "year": "1958",
+      "volume-title": "Approximate methods of higher analysis"
+    },
+    {
+      "citing": "10.1137/0725003",
+      "position": 14,
+      "cited": null,
+      "key": "R14",
+      "author": "Kuznetsov J. A.",
+      "year": "1972",
+      "journal-title": "Akad. Nauk SSSR Novosibirsk"
+    },
+    {
+      "citing": "10.1137/0725003",
+      "position": 15,
+      "cited": "10.1007/978-3-642-65161-8",
+      "key": "R15"
+    },
+    {
+      "citing": "10.1137/0725003",
+      "position": 16,
+      "cited": null,
+      "key": "R16"
+    },
+    {
+      "citing": "10.1137/0725003",
+      "position": 17,
+      "cited": "10.1016/0168-9274(86)90019-x",
+      "key": "R17"
+    },
+    {
+      "citing": "10.1137/0725003",
+      "position": 18,
+      "cited": "10.1007/bf01400311",
+      "key": "R18"
+    },
+    {
+      "citing": "10.1137/0725003",
+      "position": 19,
+      "cited": "10.1016/0021-9991(81)90105-4",
+      "key": "R19"
+    },
+    {
+      "citing": "10.1137/0725003",
+      "position": 20,
+      "cited": null,
+      "key": "R20"
+    },
+    {
+      "citing": "10.1137/0725003",
+      "position": 21,
+      "cited": "10.1007/bf01397683",
+      "key": "R21"
+    },
+    {
+      "citing": "10.1137/0725003",
+      "position": 22,
+      "cited": null,
+      "key": "R22",
+      "author": "Morchoisne Y.",
+      "year": "1984",
+      "volume-title": "Spectral methods for partial differential equations (Hampton, Va., 1982)"
+    },
+    {
+      "citing": "10.1137/0725003",
+      "position": 23,
+      "cited": null,
+      "key": "R23"
+    },
+    {
+      "citing": "10.1137/0725003",
+      "position": 24,
+      "cited": "10.1016/0021-9991(80)90005-4",
+      "key": "R24"
+    },
+    {
+      "citing": "10.1137/0725003",
+      "position": 25,
+      "cited": "10.1016/0021-9991(84)90128-1",
+      "key": "R25"
+    },
+    {
+      "citing": "10.1137/0725003",
+      "position": 26,
+      "cited": "10.1016/0167-8191(85)90003-1",
+      "key": "R26"
+    },
+    {
+      "citing": "10.1137/0725003",
+      "position": 27,
+      "cited": null,
+      "key": "R27",
+      "author": "Rodrigue Garry",
+      "year": "1984",
+      "volume-title": "Computing methods in applied sciences and engineering, VI (Versailles, 1983)"
+    },
+    {
+      "citing": "10.1137/0725003",
+      "position": 28,
+      "cited": "10.1007/978-3-642-50665-9",
+      "key": "R28"
+    },
+    {
+      "citing": "10.1137/0725003",
+      "position": 29,
+      "cited": "10.1007/bf02679107",
+      "key": "R29"
+    },
+    {
+      "citing": "10.1137/0725069",
+      "position": 1,
+      "cited": "10.1090/s0025-5718-1988-0930226-2",
+      "key": "R1"
+    },
+    {
+      "citing": "10.1137/0725069",
+      "position": 2,
+      "cited": "10.1137/0725003",
+      "key": "R2"
+    },
+    {
+      "citing": "10.1137/0725069",
+      "position": 3,
+      "cited": "10.1007/978-3-642-84108-8",
+      "key": "R3"
+    },
+    {
+      "citing": "10.1137/0725069",
+      "position": 4,
+      "cited": "10.1090/s0025-5718-1982-0637287-3",
+      "key": "R4"
+    },
+    {
+      "citing": "10.1137/0725069",
+      "position": 5,
+      "cited": null,
+      "key": "R5",
+      "author": "Davis P.",
+      "year": "1984",
+      "volume-title": "Methods of numerical integration"
+    },
+    {
+      "citing": "10.1137/0725069",
+      "position": 6,
+      "cited": "10.1002/num.1690020304",
+      "key": "R6"
+    },
+    {
+      "citing": "10.1137/0725069",
+      "position": 7,
+      "cited": "10.1007/bf01398883",
+      "key": "R7"
+    },
+    {
+      "citing": "10.1137/0725069",
+      "position": 8,
+      "cited": null,
+      "key": "R8",
+      "author": "Lions J. L.",
+      "year": "1972",
+      "volume-title": "Nonhomogeneous Boundary-Value Problems and Applications, Vol. I"
+    },
+    {
+      "citing": "10.1137/0725069",
+      "position": 9,
+      "cited": "10.1016/0021-9991(80)90005-4",
+      "key": "R9"
+    },
+    {
+      "citing": "10.1137/0725069",
+      "position": 10,
+      "cited": "10.1007/bf01066482",
+      "key": "R10"
+    },
+    {
+      "citing": "10.1137/0725069",
+      "position": 11,
+      "cited": null,
+      "key": "R11"
+    },
+    {
       "citing": "10.1137/090750354",
       "position": 1,
       "cited": "10.2140/pjm.1966.16.1",
@@ -5162,6 +10372,183 @@
       "position": 19,
       "cited": "10.1016/0024-3795(92)90444-f",
       "key": "R19"
+    },
+    {
+      "citing": "10.1137/0910063",
+      "position": 1,
+      "cited": null,
+      "key": "R1",
+      "author": "Bjørstad Petter E.",
+      "year": "1989",
+      "volume-title": "Domain decomposition methods (Los Angeles, CA, 1988)"
+    },
+    {
+      "citing": "10.1137/0910063",
+      "position": 2,
+      "cited": null,
+      "key": "R2"
+    },
+    {
+      "citing": "10.1137/0910063",
+      "position": 3,
+      "cited": "10.1137/0723075",
+      "key": "R3"
+    },
+    {
+      "citing": "10.1137/0910063",
+      "position": 4,
+      "cited": "10.1090/s0025-5718-1986-0842125-3",
+      "key": "R4"
+    },
+    {
+      "citing": "10.1137/0910063",
+      "position": 5,
+      "cited": "10.1090/s0025-5718-1987-0890250-4",
+      "key": "R5"
+    },
+    {
+      "citing": "10.1137/0910063",
+      "position": 6,
+      "cited": "10.1090/s0025-5718-1988-0935071-x",
+      "key": "R6"
+    },
+    {
+      "citing": "10.1137/0910063",
+      "position": 7,
+      "cited": "10.1090/s0025-5718-1989-0970699-3",
+      "key": "R7"
+    },
+    {
+      "citing": "10.1137/0910063",
+      "position": 8,
+      "cited": "10.1090/s0025-5718-1986-0829613-0",
+      "key": "R8"
+    },
+    {
+      "citing": "10.1137/0910063",
+      "position": 9,
+      "cited": null,
+      "key": "R9",
+      "author": "Chan T.",
+      "year": "1989",
+      "volume-title": "Domain decomposition methods"
+    },
+    {
+      "citing": "10.1137/0910063",
+      "position": 10,
+      "cited": null,
+      "key": "R10"
+    },
+    {
+      "citing": "10.1137/0910063",
+      "position": 11,
+      "cited": "10.21236/ada199806",
+      "key": "R11"
+    },
+    {
+      "citing": "10.1137/0910063",
+      "position": 12,
+      "cited": "10.21236/ada199806",
+      "key": "R12"
+    },
+    {
+      "citing": "10.1137/0910063",
+      "position": 13,
+      "cited": "10.1007/bf01396415",
+      "key": "R13"
+    },
+    {
+      "citing": "10.1137/0910063",
+      "position": 14,
+      "cited": null,
+      "key": "R14",
+      "author": "Dryja Maksymilian",
+      "year": "1989",
+      "volume-title": "Domain decomposition methods (Los Angeles, CA, 1988)"
+    },
+    {
+      "citing": "10.1137/0910063",
+      "position": 15,
+      "cited": null,
+      "key": "R15"
+    },
+    {
+      "citing": "10.1137/0910063",
+      "position": 16,
+      "cited": null,
+      "key": "R16",
+      "author": "Dryja M.",
+      "year": "1986",
+      "volume-title": "Optimal Algorithms"
+    },
+    {
+      "citing": "10.1137/0910063",
+      "position": 17,
+      "cited": null,
+      "key": "R17"
+    },
+    {
+      "citing": "10.1137/0910063",
+      "position": 18,
+      "cited": null,
+      "key": "R18",
+      "author": "Glowinski R.",
+      "year": "1988",
+      "volume-title": "First International Symposium on Domain Decomposition Methods for Partial Differential Equations"
+    },
+    {
+      "citing": "10.1137/0910063",
+      "position": 19,
+      "cited": null,
+      "key": "R19",
+      "author": "Lions P. L.",
+      "year": "1988",
+      "volume-title": "First International Symposium on Domain Decomposition Methods for Partial Differential Equations (Paris, 1987)"
+    },
+    {
+      "citing": "10.1137/0910063",
+      "position": 20,
+      "cited": null,
+      "key": "R20",
+      "author": "Lions P. L.",
+      "year": "1989",
+      "volume-title": "Domain Decomposition Methods"
+    },
+    {
+      "citing": "10.1137/0910063",
+      "position": 21,
+      "cited": "10.1007/978-3-642-50665-9",
+      "key": "R21"
+    },
+    {
+      "citing": "10.1137/0910063",
+      "position": 22,
+      "cited": null,
+      "key": "R22",
+      "author": "Sobolev S. L.",
+      "year": "1936",
+      "journal-title": "Dokl. Akad. Nauk, USSR"
+    },
+    {
+      "citing": "10.1137/0910063",
+      "position": 23,
+      "cited": "10.1007/978-3-322-85997-6_11",
+      "key": "R23"
+    },
+    {
+      "citing": "10.1137/0910063",
+      "position": 24,
+      "cited": null,
+      "key": "R24",
+      "author": "Widlund Olof B.",
+      "year": "1984",
+      "volume-title": "Computing methods in applied sciences and engineering, VI (Versailles, 1983)"
+    },
+    {
+      "citing": "10.1137/0910063",
+      "position": 25,
+      "cited": null,
+      "key": "R25"
     },
     {
       "citing": "10.1137/1034116",
@@ -5537,6 +10924,555 @@
       "position": 58,
       "cited": null,
       "key": "R58"
+    },
+    {
+      "citing": "10.1137/16m1065215",
+      "position": 1,
+      "cited": "10.1021/jp9716997",
+      "key": "atypb1"
+    },
+    {
+      "citing": "10.1137/16m1065215",
+      "position": 2,
+      "cited": "10.1063/1.4816767",
+      "key": "atypb2"
+    },
+    {
+      "citing": "10.1137/16m1065215",
+      "position": 3,
+      "cited": "10.1287/moor.1.2.165",
+      "key": "atypb3"
+    },
+    {
+      "citing": "10.1137/16m1065215",
+      "position": 4,
+      "cited": "10.1137/1.9781611971309",
+      "key": "atypb4"
+    },
+    {
+      "citing": "10.1137/16m1065215",
+      "position": 5,
+      "cited": null,
+      "key": "atypb5",
+      "author": "Deo N.",
+      "year": "1974",
+      "volume-title": "Graph Theory with Applications to Engineering and Computer Science"
+    },
+    {
+      "citing": "10.1137/16m1065215",
+      "position": 6,
+      "cited": "10.1137/080728536",
+      "key": "atypb6"
+    },
+    {
+      "citing": "10.1137/16m1065215",
+      "position": 7,
+      "cited": "10.1137/s0036142903425409",
+      "key": "atypb7"
+    },
+    {
+      "citing": "10.1137/16m1065215",
+      "position": 8,
+      "cited": null,
+      "key": "atypb8",
+      "author": "Gander M. J.",
+      "year": "2008",
+      "journal-title": "Electron. Trans. Numer. Anal."
+    },
+    {
+      "citing": "10.1137/16m1065215",
+      "position": 9,
+      "cited": "10.1137/s003614290139559x",
+      "key": "atypb9"
+    },
+    {
+      "citing": "10.1137/16m1065215",
+      "position": 10,
+      "cited": "10.1137/s1064827596305337",
+      "key": "atypb10"
+    },
+    {
+      "citing": "10.1137/16m1065215",
+      "position": 11,
+      "cited": null,
+      "key": "atypb11",
+      "author": "Gantmacher F.",
+      "year": "1959",
+      "volume-title": "The Theory of Matrices"
+    },
+    {
+      "citing": "10.1137/16m1065215",
+      "position": 12,
+      "cited": "10.1016/0024-3795(87)90168-6",
+      "key": "atypb12"
+    },
+    {
+      "citing": "10.1137/16m1065215",
+      "position": 13,
+      "cited": "10.21236/ad0705364",
+      "key": "atypb13"
+    },
+    {
+      "citing": "10.1137/16m1065215",
+      "position": 14,
+      "cited": "10.1007/978-1-4471-3467-1",
+      "key": "atypb14"
+    },
+    {
+      "citing": "10.1137/16m1065215",
+      "position": 15,
+      "cited": "10.1007/bf01442544",
+      "key": "atypb15"
+    },
+    {
+      "citing": "10.1137/16m1065215",
+      "position": 16,
+      "cited": "10.1039/p29930000799",
+      "key": "atypb16"
+    },
+    {
+      "citing": "10.1137/16m1065215",
+      "position": 17,
+      "cited": "10.1007/978-1-4614-5838-8",
+      "key": "atypb17"
+    },
+    {
+      "citing": "10.1137/16m1065215",
+      "position": 18,
+      "cited": "10.1137/1.9780898717907",
+      "key": "atypb18"
+    },
+    {
+      "citing": "10.1137/16m1065215",
+      "position": 19,
+      "cited": null,
+      "key": "atypb19",
+      "author": "Lions P.-L.",
+      "year": "1987",
+      "volume-title": "Proceedings of the First International Symposium on Domain Decomposition Methods for Partial Differential Equations"
+    },
+    {
+      "citing": "10.1137/16m1065215",
+      "position": 20,
+      "cited": "10.1063/1.4901304",
+      "key": "atypb20"
+    },
+    {
+      "citing": "10.1137/16m1065215",
+      "position": 21,
+      "cited": "10.1021/ct400280b",
+      "key": "atypb21"
+    },
+    {
+      "citing": "10.1137/16m1065215",
+      "position": 22,
+      "cited": "10.1137/0149099",
+      "key": "atypb22"
+    },
+    {
+      "citing": "10.1137/16m1065215",
+      "position": 23,
+      "cited": null,
+      "key": "atypb23",
+      "author": "Petersen K. B.",
+      "year": "2012",
+      "volume-title": "The Matrix Cookbook"
+    },
+    {
+      "citing": "10.1137/16m1065215",
+      "position": 24,
+      "cited": "10.1016/j.apnum.2007.01.015",
+      "key": "atypb24"
+    },
+    {
+      "citing": "10.1137/16m1065215",
+      "position": 25,
+      "cited": "10.1007/b137868",
+      "key": "atypb25"
+    },
+    {
+      "citing": "10.1137/16m1065215",
+      "position": 26,
+      "cited": "10.1016/0009-2614(95)00541-b",
+      "key": "atypb26"
+    },
+    {
+      "citing": "10.1137/16m1065215",
+      "position": 27,
+      "cited": "10.1016/0024-3795(92)90407-2",
+      "key": "atypb27"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 1,
+      "cited": null,
+      "key": "atypb1",
+      "author": "Armitage D.",
+      "year": "2000",
+      "volume-title": "Classical Potential Theory"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 2,
+      "cited": "10.1021/jp9716997",
+      "key": "atypb2"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 3,
+      "cited": "10.1007/978-3-319-05789-7_29",
+      "key": "atypb3"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 4,
+      "cited": "10.1007/978-3-319-05789-7_55",
+      "key": "atypb4"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 5,
+      "cited": "10.1063/1.4816767",
+      "key": "atypb5"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 6,
+      "cited": "10.1137/16m1065215",
+      "key": "atypb6"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 7,
+      "cited": "10.1137/1.9781611972597",
+      "key": "atypb7"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 8,
+      "cited": "10.1007/978-3-642-11304-8_11",
+      "key": "atypb8"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 9,
+      "cited": null,
+      "key": "atypb9",
+      "author": "Evans L. C.",
+      "year": "2002",
+      "volume-title": "Grad. Stud. Math."
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 10,
+      "cited": "10.1137/s0036142903425409",
+      "key": "atypb10"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 11,
+      "cited": "10.1007/bf03322582",
+      "key": "atypb11"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 12,
+      "cited": "10.1007/978-3-319-05789-7_27",
+      "key": "atypb12"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 13,
+      "cited": "10.1137/140961857",
+      "key": "atypb13"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 14,
+      "cited": null,
+      "key": "atypb14",
+      "author": "Gander M. J.",
+      "year": "2016",
+      "volume-title": "Analysis of Schwarz Methods for a Hybridizable Discontinuous Galerkin Discretization: The Many Subdomain Case, preprint, arXiv:1603.04073"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 15,
+      "cited": "10.1007/978-3-642-35275-1_57",
+      "key": "atypb15"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 16,
+      "cited": "10.1051/m2an/2014043",
+      "key": "atypb16"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 17,
+      "cited": "10.1137/130946125",
+      "key": "atypb17"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 18,
+      "cited": "10.1007/978-3-319-18827-0_65",
+      "key": "atypb18"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 19,
+      "cited": "10.1090/mcom/3127",
+      "key": "atypb19"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 20,
+      "cited": null,
+      "key": "atypb20",
+      "author": "Gilbarg D.",
+      "year": "1983",
+      "volume-title": "Grundlehren Math. Wiss."
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 21,
+      "cited": "10.1007/978-3-319-18827-0_24",
+      "key": "atypb21"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 22,
+      "cited": null,
+      "key": "atypb22",
+      "author": "Henrici P.",
+      "year": "1988",
+      "volume-title": "Applied and Computational Complex Analysis, Volume 1: Power Series Integration Conformal Mapping Location of Zero"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 23,
+      "cited": "10.1063/1.3056800",
+      "key": "atypb23"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 24,
+      "cited": "10.1039/p29930000799",
+      "key": "atypb24"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 25,
+      "cited": null,
+      "key": "atypb25",
+      "author": "Lions P.-L.",
+      "year": "1988",
+      "volume-title": "Proceedings of the First International Symposium on Domain Decomposition Methods for Partial Differential Equations"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 26,
+      "cited": null,
+      "key": "atypb26",
+      "author": "Lions P.-L.",
+      "year": "1989",
+      "volume-title": "Proceedings of the Second International Conference on Domain Decomposition Methods"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 27,
+      "cited": "10.1063/1.4901304",
+      "key": "atypb27"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 28,
+      "cited": "10.1021/ct400280b",
+      "key": "atypb28"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 29,
+      "cited": "10.1007/978-3-319-02099-0",
+      "key": "atypb29"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 30,
+      "cited": null,
+      "key": "atypb30",
+      "author": "Olver P. J.",
+      "year": "2016",
+      "volume-title": "Lecture notes"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 31,
+      "cited": null,
+      "key": "atypb31",
+      "author": "Peloso M. M.",
+      "year": "2012",
+      "volume-title": "Appunti per il corso di Argomenti Avanzati di Analisi Complessa"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 32,
+      "cited": "10.1007/b137868",
+      "key": "atypb32"
+    },
+    {
+      "citing": "10.1137/17m1115885",
+      "position": 33,
+      "cited": "10.1016/0009-2614(95)00541-b",
+      "key": "atypb33"
+    },
+    {
+      "citing": "10.1137/s0036142902401281",
+      "position": 1,
+      "cited": null,
+      "key": "R1"
+    },
+    {
+      "citing": "10.1137/s0036142902401281",
+      "position": 2,
+      "cited": "10.1137/0723075",
+      "key": "R2"
+    },
+    {
+      "citing": "10.1137/s0036142902401281",
+      "position": 3,
+      "cited": "10.1090/s0025-5718-1986-0829613-0",
+      "key": "R3"
+    },
+    {
+      "citing": "10.1137/s0036142902401281",
+      "position": 4,
+      "cited": "10.1007/s002110050189",
+      "key": "R4"
+    },
+    {
+      "citing": "10.1137/s0036142902401281",
+      "position": 5,
+      "cited": "10.1007/bf01396415",
+      "key": "R5"
+    },
+    {
+      "citing": "10.1137/s0036142902401281",
+      "position": 6,
+      "cited": null,
+      "key": "R6",
+      "author": "Crouzeix M.",
+      "year": "1973",
+      "journal-title": "Rev. Française Automat. Informat. Recherche Opérationnelle Sér. Rouge"
+    },
+    {
+      "citing": "10.1137/s0036142902401281",
+      "position": 7,
+      "cited": "10.1137/s1064827595286797",
+      "key": "R7"
+    },
+    {
+      "citing": "10.1137/s0036142902401281",
+      "position": 8,
+      "cited": null,
+      "key": "R8"
+    },
+    {
+      "citing": "10.1137/s0036142902401281",
+      "position": 9,
+      "cited": "10.1090/crmp/021/10",
+      "key": "R9"
+    },
+    {
+      "citing": "10.1137/s0036142902401281",
+      "position": 10,
+      "cited": null,
+      "key": "R10"
+    },
+    {
+      "citing": "10.1137/s0036142902401281",
+      "position": 11,
+      "cited": "10.1007/bf01385742",
+      "key": "R11"
+    },
+    {
+      "citing": "10.1137/s0036142902401281",
+      "position": 12,
+      "cited": "10.1051/m2an:1999161",
+      "key": "R12"
+    },
+    {
+      "citing": "10.1137/s0036142902401281",
+      "position": 13,
+      "cited": "10.1137/0725069",
+      "key": "R13"
+    },
+    {
+      "citing": "10.1137/s0036142902401281",
+      "position": 14,
+      "cited": null,
+      "key": "R14"
+    },
+    {
+      "citing": "10.1137/s0036142902401281",
+      "position": 15,
+      "cited": null,
+      "key": "R15",
+      "author": "Grisvard P.",
+      "year": "1992",
+      "volume-title": "Singularities in boundary value problems"
+    },
+    {
+      "citing": "10.1137/s0036142902401281",
+      "position": 16,
+      "cited": null,
+      "key": "R16",
+      "author": "Han Hou",
+      "year": "1984",
+      "journal-title": "J. Comput. Math."
+    },
+    {
+      "citing": "10.1137/s0036142902401281",
+      "position": 17,
+      "cited": "10.1137/0730021",
+      "key": "R17"
+    },
+    {
+      "citing": "10.1137/s0036142902401281",
+      "position": 18,
+      "cited": null,
+      "key": "R18"
+    },
+    {
+      "citing": "10.1137/s0036142902401281",
+      "position": 19,
+      "cited": null,
+      "key": "R19"
+    },
+    {
+      "citing": "10.1137/s0036142902401281",
+      "position": 20,
+      "cited": "10.1007/bf01398917",
+      "key": "R20"
+    },
+    {
+      "citing": "10.1137/s0036142902401281",
+      "position": 21,
+      "cited": null,
+      "key": "R21"
+    },
+    {
+      "citing": "10.1137/s0036142902401281",
+      "position": 22,
+      "cited": "10.1137/0913032",
+      "key": "R22"
+    },
+    {
+      "citing": "10.1137/s0036142902401281",
+      "position": 23,
+      "cited": "10.1137/s0036144596306800",
+      "key": "R23"
     },
     {
       "citing": "10.1137/s0036142903425409",

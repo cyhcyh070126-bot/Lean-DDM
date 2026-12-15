@@ -88,5 +88,1034 @@
     "locator": "Convex.norm_image_sub_le_of_norm_deriv_le",
     "relation": "direct_library_use",
     "scope": "获得全局实标量的斜率控制后调用本库 D–N 收敛定理。"
+  },
+  "DDM.Poisson.Solves": {
+    "source": "g7",
+    "locator": "§2.1 p.8 式 (1)",
+    "relation": "construction",
+    "scope": "由文献的单位区间推广到一般区间，区间外只要求存在经典延拓。",
+    "group": "P1"
+  },
+  "DDM.Poisson.integral": {
+    "source": "g7",
+    "locator": "§2.1 p.8 式 (1)",
+    "relation": "construction",
+    "scope": "由文献的单位区间推广到一般区间，区间外只要求存在经典延拓。",
+    "group": "P1"
+  },
+  "DDM.Poisson.base": {
+    "source": "g7",
+    "locator": "§2.1 p.8 式 (1)",
+    "relation": "construction",
+    "scope": "由文献的单位区间推广到一般区间，区间外只要求存在经典延拓。",
+    "group": "P1"
+  },
+  "DDM.Poisson.slopeD": {
+    "source": "g7",
+    "locator": "§2.1 p.8 式 (1)",
+    "relation": "construction",
+    "scope": "由文献的单位区间推广到一般区间，区间外只要求存在经典延拓。",
+    "group": "P1"
+  },
+  "DDM.Poisson.solve": {
+    "source": "g7",
+    "locator": "§2.1 p.8 式 (1)",
+    "relation": "construction",
+    "scope": "由文献的单位区间推广到一般区间，区间外只要求存在经典延拓。",
+    "group": "P1"
+  },
+  "DDM.Poisson.primitive": {
+    "source": "ftc",
+    "locator": "intervalIntegral.integral_hasDerivAt_right",
+    "relation": "direct_library_use",
+    "scope": "直接使用 Mathlib 的 intervalIntegral.integral_hasDerivAt_right。",
+    "group": "P2"
+  },
+  "DDM.Poisson.base_deriv": {
+    "source": "ftc",
+    "locator": "intervalIntegral.integral_hasDerivAt_right",
+    "relation": "library_argument",
+    "scope": "微积分基本定理是构造的起点，仅第一步直接调用该库定理。",
+    "group": "P2"
+  },
+  "DDM.Poisson.shifted_deriv": {
+    "source": "ftc",
+    "locator": "intervalIntegral.integral_hasDerivAt_right",
+    "relation": "library_argument",
+    "scope": "微积分基本定理是构造的起点，仅第一步直接调用该库定理。",
+    "group": "P2"
+  },
+  "DDM.Poisson.shifted": {
+    "source": "ftc",
+    "locator": "intervalIntegral.integral_hasDerivAt_right",
+    "relation": "library_argument",
+    "scope": "微积分基本定理是构造的起点，仅第一步直接调用该库定理。",
+    "group": "P2"
+  },
+  "DDM.Poisson.equation": {
+    "source": "ftc",
+    "locator": "intervalIntegral.integral_hasDerivAt_right",
+    "relation": "library_argument",
+    "scope": "微积分基本定理是构造的起点，仅第一步直接调用该库定理。",
+    "group": "P2"
+  },
+  "DDM.Poisson.at_left": {
+    "source": "g7",
+    "locator": "§2.1 p.8 式 (1)–(2)",
+    "relation": "derivation",
+    "scope": "对具体构造直接检查。",
+    "group": "P3"
+  },
+  "DDM.Poisson.at_right": {
+    "source": "g7",
+    "locator": "§2.1 p.8 式 (1)–(2)",
+    "relation": "derivation",
+    "scope": "对具体构造直接检查。",
+    "group": "P3"
+  },
+  "DDM.Poisson.restrict": {
+    "source": "g7",
+    "locator": "§2.1 p.8 式 (1)–(2)",
+    "relation": "derivation",
+    "scope": "对具体构造直接检查。",
+    "group": "P3"
+  },
+  "DDM.Poisson.constant_slope": {
+    "source": "mvt",
+    "locator": "exists_hasDerivAt_eq_slope",
+    "relation": "direct_library_use",
+    "scope": "直接使用 Mathlib 的 exists_hasDerivAt_eq_slope。",
+    "group": "P4"
+  },
+  "DDM.Poisson.gradient_gap": {
+    "source": "mvt",
+    "locator": "exists_hasDerivAt_eq_slope",
+    "relation": "library_argument",
+    "scope": "用一维中值定理补上误差为直线的理由。",
+    "group": "P4"
+  },
+  "DDM.Poisson.affine_gap": {
+    "source": "mvt",
+    "locator": "exists_hasDerivAt_eq_slope",
+    "relation": "library_argument",
+    "scope": "用一维中值定理补上误差为直线的理由。",
+    "group": "P4"
+  },
+  "DDM.Poisson.slope_gap": {
+    "source": "mvt",
+    "locator": "exists_hasDerivAt_eq_slope",
+    "relation": "library_argument",
+    "scope": "用一维中值定理补上误差为直线的理由。",
+    "group": "P4"
+  },
+  "DDM.Poisson.interpolation": {
+    "source": "mvt",
+    "locator": "exists_hasDerivAt_eq_slope",
+    "relation": "library_argument",
+    "scope": "用一维中值定理补上误差为直线的理由。",
+    "group": "P4"
+  },
+  "DDM.Poisson.unique": {
+    "source": "g7",
+    "locator": "§2.1 p.8 式 (1)–(2)",
+    "relation": "construction",
+    "scope": "补证作者稿所用边值问题的区间存在唯一性，中值定理用于误差和唯一性。",
+    "group": "P4"
+  },
+  "DDM.Poisson.dirichlet": {
+    "source": "g7",
+    "locator": "§2.1 p.8 式 (1)–(2)",
+    "relation": "construction",
+    "scope": "补证作者稿所用边值问题的区间存在唯一性，中值定理用于误差和唯一性。",
+    "group": "P4"
+  },
+  "DDM.Schwarz.advance": {
+    "source": "g7",
+    "locator": "§2.1 p.8 式 (2)",
+    "relation": "model",
+    "scope": "原文 α=b/L，β=a/L。按左后右更新。",
+    "group": "S1"
+  },
+  "DDM.Schwarz.traceAt": {
+    "source": "g7",
+    "locator": "§2.1 p.8 式 (2)",
+    "relation": "model",
+    "scope": "原文 α=b/L，β=a/L。按左后右更新。",
+    "group": "S1"
+  },
+  "DDM.Schwarz.first": {
+    "source": "g7",
+    "locator": "§2.1 p.8 式 (2)",
+    "relation": "model",
+    "scope": "原文 α=b/L，β=a/L。按左后右更新。",
+    "group": "S1"
+  },
+  "DDM.Schwarz.second": {
+    "source": "g7",
+    "locator": "§2.1 p.8 式 (2)",
+    "relation": "model",
+    "scope": "原文 α=b/L，β=a/L。按左后右更新。",
+    "group": "S1"
+  },
+  "DDM.Schwarz.left_error": {
+    "source": "g7",
+    "locator": "§2.1 pp.9–10 式 (3)–(4)",
+    "relation": "scaled_model",
+    "scope": "与作者稿的误差符号相反，乘子不变。",
+    "group": "S2"
+  },
+  "DDM.Schwarz.right_error": {
+    "source": "g7",
+    "locator": "§2.1 pp.9–10 式 (3)–(4)",
+    "relation": "scaled_model",
+    "scope": "与作者稿的误差符号相反，乘子不变。",
+    "group": "S2"
+  },
+  "DDM.Schwarz.transfer": {
+    "source": "g7",
+    "locator": "§2.1 pp.9–10 式 (3)–(4)",
+    "relation": "scaled_model",
+    "scope": "与作者稿的误差符号相反，乘子不变。",
+    "group": "S2"
+  },
+  "DDM.Schwarz.geometric": {
+    "source": "g7",
+    "locator": "§2.1 pp.9–10 式 (3)–(4)",
+    "relation": "scaled_model",
+    "scope": "与作者稿的误差符号相反，乘子不变。",
+    "group": "S2"
+  },
+  "DDM.Schwarz.no_overlap": {
+    "source": "g7",
+    "locator": "§2.1 p.10 式 (4) 及其后讨论",
+    "relation": "boundary_case",
+    "scope": "将零重叠作为边界情形。结论限于直接的值传递。",
+    "group": "S3"
+  },
+  "DDM.Schwarz.stagnation": {
+    "source": "g7",
+    "locator": "§2.1 p.10 式 (4) 及其后讨论",
+    "relation": "boundary_case",
+    "scope": "将零重叠作为边界情形。结论限于直接的值传递。",
+    "group": "S3"
+  },
+  "DDM.Schwarz.ratio": {
+    "source": "g7",
+    "locator": "§2.1 p.10 式 (4) 及其后讨论",
+    "relation": "boundary_case",
+    "scope": "将零重叠作为边界情形。结论限于直接的值传递。",
+    "group": "S3"
+  },
+  "DDM.Schwarz.trace_limit": {
+    "source": "g7",
+    "locator": "§2.1 p.10 式 (4) 及其后讨论",
+    "relation": "boundary_case",
+    "scope": "将零重叠作为边界情形。结论限于直接的值传递。",
+    "group": "S3"
+  },
+  "DDM.Schwarz.overlap_iff": {
+    "source": "g7",
+    "locator": "§2.1 p.10 式 (4) 及其后讨论",
+    "relation": "boundary_case",
+    "scope": "将零重叠作为边界情形。结论限于直接的值传递。",
+    "group": "S3"
+  },
+  "DDM.Schwarz.weight_bound": {
+    "source": "g7",
+    "locator": "§2.1 pp.9–10 式 (3) 后的两个误差场",
+    "relation": "consequence",
+    "scope": "补上全区间的 ε 控制。",
+    "group": "S4"
+  },
+  "DDM.Schwarz.left_bound": {
+    "source": "g7",
+    "locator": "§2.1 pp.9–10 式 (3) 后的两个误差场",
+    "relation": "consequence",
+    "scope": "补上全区间的 ε 控制。",
+    "group": "S4"
+  },
+  "DDM.Schwarz.right_bound": {
+    "source": "g7",
+    "locator": "§2.1 pp.9–10 式 (3) 后的两个误差场",
+    "relation": "consequence",
+    "scope": "补上全区间的 ε 控制。",
+    "group": "S4"
+  },
+  "DDM.Schwarz.uniform": {
+    "source": "g7",
+    "locator": "§2.1 pp.9–10 式 (3) 后的两个误差场",
+    "relation": "consequence",
+    "scope": "补上全区间的 ε 控制。",
+    "group": "S4"
+  },
+  "DDM.Parallel.update": {
+    "source": "g7",
+    "locator": "§2.1 p.10 式 (5)",
+    "relation": "scaled_model",
+    "scope": "与顺序算法的区别在于时间下标。",
+    "group": "A1"
+  },
+  "DDM.Parallel.err": {
+    "source": "g7",
+    "locator": "§2.1 p.10 式 (5)",
+    "relation": "scaled_model",
+    "scope": "与顺序算法的区别在于时间下标。",
+    "group": "A1"
+  },
+  "DDM.Parallel.exchange": {
+    "source": "g7",
+    "locator": "§2.1 p.10 式 (5)",
+    "relation": "scaled_model",
+    "scope": "与顺序算法的区别在于时间下标。",
+    "group": "A1"
+  },
+  "DDM.Parallel.two_rounds": {
+    "source": "g7",
+    "locator": "§2.1 p.10 式 (5)",
+    "relation": "scaled_model",
+    "scope": "与顺序算法的区别在于时间下标。",
+    "group": "A1"
+  },
+  "DDM.Parallel.swap": {
+    "source": "g7",
+    "locator": "§2.1 p.10 式 (5)",
+    "relation": "scaled_model",
+    "scope": "与顺序算法的区别在于时间下标。",
+    "group": "A1"
+  },
+  "DDM.Parallel.cycle": {
+    "source": "g7",
+    "locator": "§2.1 p.10 式 (5)",
+    "relation": "scaled_model",
+    "scope": "与顺序算法的区别在于时间下标。",
+    "group": "A1"
+  },
+  "DDM.Parallel.subsequences": {
+    "source": "g7",
+    "locator": "§2.1 式 (5) 后对两条子列的说明",
+    "relation": "consequence",
+    "scope": "将奇偶子列重组成完整极限。",
+    "group": "A2"
+  },
+  "DDM.Parallel.two_step_limit": {
+    "source": "g7",
+    "locator": "§2.1 式 (5) 后对两条子列的说明",
+    "relation": "consequence",
+    "scope": "将奇偶子列重组成完整极限。",
+    "group": "A2"
+  },
+  "DDM.Parallel.limit_pair": {
+    "source": "g7",
+    "locator": "§2.1 式 (5) 后对两条子列的说明",
+    "relation": "consequence",
+    "scope": "将奇偶子列重组成完整极限。",
+    "group": "A2"
+  },
+  "DDM.Transmission.mixed": {
+    "source": "g7",
+    "locator": "§2.2 pp.11–12 式 (6)–(7)",
+    "relation": "construction",
+    "scope": "原文以右域外法向写出条件，本库化为同坐标导数。",
+    "group": "D1"
+  },
+  "DDM.Transmission.mixed_data": {
+    "source": "g7",
+    "locator": "§2.2 pp.11–12 式 (6)–(7)",
+    "relation": "construction",
+    "scope": "原文以右域外法向写出条件，本库化为同坐标导数。",
+    "group": "D1"
+  },
+  "DDM.Transmission.mixed_error": {
+    "source": "g7",
+    "locator": "§2.2 pp.11–12 式 (6)–(7)",
+    "relation": "construction",
+    "scope": "原文以右域外法向写出条件，本库化为同坐标导数。",
+    "group": "D1"
+  },
+  "DDM.Transmission.mixed_unique": {
+    "source": "g7",
+    "locator": "§2.2 pp.11–12 式 (6)–(7)",
+    "relation": "construction",
+    "scope": "原文以右域外法向写出条件，本库化为同坐标导数。",
+    "group": "D1"
+  },
+  "DDM.Transmission.left_flux": {
+    "source": "g7",
+    "locator": "§§2.2–2.3 式 (6)–(11)",
+    "relation": "scaled_model",
+    "scope": "左外法向为正，右外法向为负。新值权重写为 ω。",
+    "group": "D2"
+  },
+  "DDM.Transmission.right_flux": {
+    "source": "g7",
+    "locator": "§§2.2–2.3 式 (6)–(11)",
+    "relation": "scaled_model",
+    "scope": "左外法向为正，右外法向为负。新值权重写为 ω。",
+    "group": "D2"
+  },
+  "DDM.Transmission.response": {
+    "source": "g7",
+    "locator": "§§2.2–2.3 式 (6)–(11)",
+    "relation": "scaled_model",
+    "scope": "左外法向为正，右外法向为负。新值权重写为 ω。",
+    "group": "D2"
+  },
+  "DDM.Transmission.response_error": {
+    "source": "g7",
+    "locator": "§§2.2–2.3 式 (6)–(11)",
+    "relation": "scaled_model",
+    "scope": "左外法向为正，右外法向为负。新值权重写为 ω。",
+    "group": "D2"
+  },
+  "DDM.Transmission.dn": {
+    "source": "g7",
+    "locator": "§§2.2–2.3 式 (6)–(11)",
+    "relation": "scaled_model",
+    "scope": "左外法向为正，右外法向为负。新值权重写为 ω。",
+    "group": "D2"
+  },
+  "DDM.Transmission.dn_error": {
+    "source": "g7",
+    "locator": "§§2.2–2.3 式 (6)–(11)",
+    "relation": "scaled_model",
+    "scope": "左外法向为正，右外法向为负。新值权重写为 ω。",
+    "group": "D2"
+  },
+  "DDM.Transmission.powers": {
+    "source": "mathlimit",
+    "locator": "tendsto_pow_atTop_nhds_zero_iff",
+    "relation": "library_argument",
+    "scope": "本库对通用仿射迭代引入全初值量词。",
+    "group": "D3"
+  },
+  "DDM.Transmission.converges_iff": {
+    "source": "mathlimit",
+    "locator": "tendsto_pow_atTop_nhds_zero_iff",
+    "relation": "direct_library_use",
+    "scope": "直接使用 Mathlib 的 tendsto_pow_atTop_nhds_zero_iff。",
+    "group": "D3"
+  },
+  "DDM.Transmission.dn_range": {
+    "source": "g7",
+    "locator": "§2.2 pp.12–13 式 (7) 后的松弛与最优参数",
+    "relation": "consequence",
+    "scope": "将作者稿的单位长度、旧值权重换算到一般区间。重算两域与界面校正分开计。",
+    "group": "D4"
+  },
+  "DDM.Transmission.dn_optimal": {
+    "source": "g7",
+    "locator": "§2.2 pp.12–13 式 (7) 后的松弛与最优参数",
+    "relation": "consequence",
+    "scope": "将作者稿的单位长度、旧值权重换算到一般区间。重算两域与界面校正分开计。",
+    "group": "D4"
+  },
+  "DDM.Transmission.dn_recover": {
+    "source": "g7",
+    "locator": "§2.2 pp.12–13 式 (7) 后的松弛与最优参数",
+    "relation": "consequence",
+    "scope": "将作者稿的单位长度、旧值权重换算到一般区间。重算两域与界面校正分开计。",
+    "group": "D4"
+  },
+  "DDM.Transmission.dn_endpoint": {
+    "source": "g7",
+    "locator": "§2.2 pp.12–13 式 (7) 后的松弛与最优参数",
+    "relation": "consequence",
+    "scope": "将作者稿的单位长度、旧值权重换算到一般区间。重算两域与界面校正分开计。",
+    "group": "D4"
+  },
+  "DDM.Transmission.jump": {
+    "source": "g7",
+    "locator": "§2.3 pp.13–14 式 (8)–(11)",
+    "relation": "scaled_model",
+    "scope": "使用完整通量跳量，另有半跳量的文献约定。",
+    "group": "N1"
+  },
+  "DDM.Transmission.jump_error": {
+    "source": "g7",
+    "locator": "§2.3 pp.13–14 式 (8)–(11)",
+    "relation": "scaled_model",
+    "scope": "使用完整通量跳量，另有半跳量的文献约定。",
+    "group": "N1"
+  },
+  "DDM.Transmission.correctLeft": {
+    "source": "g7",
+    "locator": "§2.3 pp.13–14 式 (8)–(11)",
+    "relation": "scaled_model",
+    "scope": "使用完整通量跳量，另有半跳量的文献约定。",
+    "group": "N1"
+  },
+  "DDM.Transmission.correctRight": {
+    "source": "g7",
+    "locator": "§2.3 pp.13–14 式 (8)–(11)",
+    "relation": "scaled_model",
+    "scope": "使用完整通量跳量，另有半跳量的文献约定。",
+    "group": "N1"
+  },
+  "DDM.Transmission.correction_data": {
+    "source": "g7",
+    "locator": "§2.3 pp.13–14 式 (8)–(11)",
+    "relation": "scaled_model",
+    "scope": "使用完整通量跳量，另有半跳量的文献约定。",
+    "group": "N1"
+  },
+  "DDM.Transmission.nn": {
+    "source": "g7",
+    "locator": "§2.3 pp.13–14 式 (8)–(11)",
+    "relation": "scaled_model",
+    "scope": "使用完整通量跳量，另有半跳量的文献约定。",
+    "group": "N1"
+  },
+  "DDM.Transmission.nn_error": {
+    "source": "g7",
+    "locator": "§2.3 p.14 式 (12)",
+    "relation": "scaled_model",
+    "scope": "原文的 α=c/L。全参数收敛区间由本库另行推导。",
+    "group": "N2"
+  },
+  "DDM.Transmission.nn_range": {
+    "source": "g7",
+    "locator": "§2.3 p.14 式 (12)",
+    "relation": "scaled_model",
+    "scope": "原文的 α=c/L。全参数收敛区间由本库另行推导。",
+    "group": "N2"
+  },
+  "DDM.Transmission.nn_optimal": {
+    "source": "g7",
+    "locator": "§2.3 p.14 式 (12)",
+    "relation": "scaled_model",
+    "scope": "原文的 α=c/L。全参数收敛区间由本库另行推导。",
+    "group": "N2"
+  },
+  "DDM.Dual.fromFlux": {
+    "source": "g7",
+    "locator": "§2.4 p.15 式 (13)–(16)",
+    "relation": "scaled_model",
+    "scope": "仅连续双区间的对偶模型，不涉及离散 FETI 的乘子空间。",
+    "group": "F1"
+  },
+  "DDM.Dual.data_left": {
+    "source": "g7",
+    "locator": "§2.4 p.15 式 (13)–(16)",
+    "relation": "scaled_model",
+    "scope": "仅连续双区间的对偶模型，不涉及离散 FETI 的乘子空间。",
+    "group": "F1"
+  },
+  "DDM.Dual.fixed_left_gap": {
+    "source": "g7",
+    "locator": "§2.4 p.15 式 (13)–(16)",
+    "relation": "scaled_model",
+    "scope": "仅连续双区间的对偶模型，不涉及离散 FETI 的乘子空间。",
+    "group": "F1"
+  },
+  "DDM.Dual.trace_gap": {
+    "source": "g7",
+    "locator": "§2.4 p.15 式 (13)–(16)",
+    "relation": "scaled_model",
+    "scope": "仅连续双区间的对偶模型，不涉及离散 FETI 的乘子空间。",
+    "group": "F1"
+  },
+  "DDM.Dual.match_iff": {
+    "source": "g7",
+    "locator": "§2.4 p.15 式 (13)–(16)",
+    "relation": "scaled_model",
+    "scope": "仅连续双区间的对偶模型，不涉及离散 FETI 的乘子空间。",
+    "group": "F1"
+  },
+  "DDM.Dual.adjust": {
+    "source": "g7",
+    "locator": "§2.4 p.15 式 (13)–(16)",
+    "relation": "scaled_model",
+    "scope": "仅连续双区间的对偶模型，不涉及离散 FETI 的乘子空间。",
+    "group": "F1"
+  },
+  "DDM.Dual.dirichlet_corrections": {
+    "source": "g7",
+    "locator": "§2.4 p.15 式 (13)–(16)",
+    "relation": "scaled_model",
+    "scope": "仅连续双区间的对偶模型，不涉及离散 FETI 的乘子空间。",
+    "group": "F1"
+  },
+  "DDM.Dual.adjustment": {
+    "source": "g7",
+    "locator": "§2.4 p.15 式 (13)–(16)",
+    "relation": "scaled_model",
+    "scope": "仅连续双区间的对偶模型，不涉及离散 FETI 的乘子空间。",
+    "group": "F1"
+  },
+  "DDM.Dual.update": {
+    "source": "g7",
+    "locator": "§2.4 p.15 式 (13)–(16)",
+    "relation": "scaled_model",
+    "scope": "仅连续双区间的对偶模型，不涉及离散 FETI 的乘子空间。",
+    "group": "F1"
+  },
+  "DDM.Dual.dual_error": {
+    "source": "g7",
+    "locator": "§2.4 p.16 式 (17) 与 §2.3 式 (12)",
+    "relation": "consequence",
+    "scope": "同一数值初误差下比较归一化倍率，不把位移与通量等同。",
+    "group": "F2"
+  },
+  "DDM.Dual.dual_range": {
+    "source": "g7",
+    "locator": "§2.4 p.16 式 (17) 与 §2.3 式 (12)",
+    "relation": "consequence",
+    "scope": "同一数值初误差下比较归一化倍率，不把位移与通量等同。",
+    "group": "F2"
+  },
+  "DDM.Dual.primal_dual": {
+    "source": "g7",
+    "locator": "§2.4 p.16 式 (17) 与 §2.3 式 (12)",
+    "relation": "consequence",
+    "scope": "同一数值初误差下比较归一化倍率，不把位移与通量等同。",
+    "group": "F2"
+  },
+  "DDM.Conventions.halfJump": {
+    "source": "bourg",
+    "locator": "p.5 computation of the gradient / updating",
+    "relation": "normalization",
+    "scope": "原始论文取一半外向通量和，比较 Gander §2.3 式 (9) 的完整跳量。",
+    "group": "W1"
+  },
+  "DDM.Conventions.conversion": {
+    "source": "bourg",
+    "locator": "p.5 computation of the gradient / updating",
+    "relation": "normalization",
+    "scope": "原始论文取一半外向通量和，比较 Gander §2.3 式 (9) 的完整跳量。",
+    "group": "W1"
+  },
+  "DDM.Conventions.half_range": {
+    "source": "bourg",
+    "locator": "p.5 computation of the gradient / updating",
+    "relation": "normalization",
+    "scope": "原始论文取一半外向通量和，比较 Gander §2.3 式 (9) 的完整跳量。",
+    "group": "W1"
+  },
+  "DDM.Conventions.half_optimal": {
+    "source": "bourg",
+    "locator": "p.5 computation of the gradient / updating",
+    "relation": "normalization",
+    "scope": "原始论文取一半外向通量和，比较 Gander §2.3 式 (9) 的完整跳量。",
+    "group": "W1"
+  },
+  "DDM.Conventions.oldWeight": {
+    "source": "g7",
+    "locator": "§2.2 pp.12–13 原始步与旧值权重",
+    "relation": "normalization",
+    "scope": "旧值的系数 θ 对应新值的 1−θ。",
+    "group": "W2"
+  },
+  "DDM.Conventions.complement": {
+    "source": "g7",
+    "locator": "§2.2 pp.12–13 原始步与旧值权重",
+    "relation": "normalization",
+    "scope": "旧值的系数 θ 对应新值的 1−θ。",
+    "group": "W2"
+  },
+  "DDM.Conventions.old_optimal": {
+    "source": "g7",
+    "locator": "§2.2 pp.12–13 原始步与旧值权重",
+    "relation": "normalization",
+    "scope": "旧值的系数 θ 对应新值的 1−θ。",
+    "group": "W2"
+  },
+  "DDM.Conventions.raw_threshold": {
+    "source": "g7",
+    "locator": "§2.2 pp.12–13 原始步与旧值权重",
+    "relation": "normalization",
+    "scope": "旧值的系数 θ 对应新值的 1−θ。",
+    "group": "W2"
+  },
+  "DDM.Conventions.gap": {
+    "source": "g7",
+    "locator": "§2.1 p.10 式 (4) 后的重叠宽度讨论",
+    "relation": "consequence",
+    "scope": "由收敛因子直接推导严格单调性，未主张一般几何最优。",
+    "group": "W3"
+  },
+  "DDM.Conventions.symmetric": {
+    "source": "g7",
+    "locator": "§2.1 p.10 式 (4) 后的重叠宽度讨论",
+    "relation": "consequence",
+    "scope": "由收敛因子直接推导严格单调性，未主张一般几何最优。",
+    "group": "W3"
+  },
+  "DDM.Conventions.symmetric_rate": {
+    "source": "g7",
+    "locator": "§2.1 p.10 式 (4) 后的重叠宽度讨论",
+    "relation": "consequence",
+    "scope": "由收敛因子直接推导严格单调性，未主张一般几何最优。",
+    "group": "W3"
+  },
+  "DDM.Conventions.wider": {
+    "source": "g7",
+    "locator": "§2.1 p.10 式 (4) 后的重叠宽度讨论",
+    "relation": "consequence",
+    "scope": "由收敛因子直接推导严格单调性，未主张一般几何最优。",
+    "group": "W3"
+  },
+  "DDM.Robin.plus": {
+    "source": "li3",
+    "locator": "II pp.205–206 式 (1)–(6)",
+    "relation": "specialization",
+    "scope": "把多域边界算子限制到一维共同正参数，plus 和 minus 采用相反法向。",
+    "group": "R1"
+  },
+  "DDM.Robin.minus": {
+    "source": "li3",
+    "locator": "II pp.205–206 式 (1)–(6)",
+    "relation": "specialization",
+    "scope": "把多域边界算子限制到一维共同正参数，plus 和 minus 采用相反法向。",
+    "group": "R1"
+  },
+  "DDM.Robin.reflect": {
+    "source": "li3",
+    "locator": "II pp.205–206 式 (1)–(6)",
+    "relation": "specialization",
+    "scope": "把多域边界算子限制到一维共同正参数，plus 和 minus 采用相反法向。",
+    "group": "R1"
+  },
+  "DDM.Robin.left": {
+    "source": "li3",
+    "locator": "II pp.205–206 式 (1)–(6)",
+    "relation": "specialization",
+    "scope": "把多域边界算子限制到一维共同正参数，plus 和 minus 采用相反法向。",
+    "group": "R1"
+  },
+  "DDM.Robin.right": {
+    "source": "li3",
+    "locator": "II pp.205–206 式 (1)–(6)",
+    "relation": "specialization",
+    "scope": "把多域边界算子限制到一维共同正参数，plus 和 minus 采用相反法向。",
+    "group": "R1"
+  },
+  "DDM.Robin.send": {
+    "source": "li3",
+    "locator": "II pp.205–206 式 (1)–(6)",
+    "relation": "specialization",
+    "scope": "把多域边界算子限制到一维共同正参数，plus 和 minus 采用相反法向。",
+    "group": "R1"
+  },
+  "DDM.Robin.denom": {
+    "source": "li3",
+    "locator": "II pp.205–206 式 (1)–(6)",
+    "relation": "specialization",
+    "scope": "把多域边界算子限制到一维共同正参数，plus 和 minus 采用相反法向。",
+    "group": "R1"
+  },
+  "DDM.Robin.incident_left": {
+    "source": "li3",
+    "locator": "II pp.205–206 式 (1)–(6)",
+    "relation": "specialization",
+    "scope": "把多域边界算子限制到一维共同正参数，plus 和 minus 采用相反法向。",
+    "group": "R1"
+  },
+  "DDM.Robin.incident_right": {
+    "source": "li3",
+    "locator": "II pp.205–206 式 (1)–(6)",
+    "relation": "specialization",
+    "scope": "把多域边界算子限制到一维共同正参数，plus 和 minus 采用相反法向。",
+    "group": "R1"
+  },
+  "DDM.Robin.left_data": {
+    "source": "li3",
+    "locator": "II pp.205–206 式 (1)–(6)",
+    "relation": "specialization",
+    "scope": "把多域边界算子限制到一维共同正参数，plus 和 minus 采用相反法向。",
+    "group": "R1"
+  },
+  "DDM.Robin.right_data": {
+    "source": "li3",
+    "locator": "II pp.205–206 式 (1)–(6)",
+    "relation": "specialization",
+    "scope": "把多域边界算子限制到一维共同正参数，plus 和 minus 采用相反法向。",
+    "group": "R1"
+  },
+  "DDM.Robin.unique_left": {
+    "source": "li3",
+    "locator": "II pp.205–206 式 (1)–(6)",
+    "relation": "specialization",
+    "scope": "把多域边界算子限制到一维共同正参数，plus 和 minus 采用相反法向。",
+    "group": "R1"
+  },
+  "DDM.Robin.unique_right": {
+    "source": "li3",
+    "locator": "II pp.205–206 式 (1)–(6)",
+    "relation": "specialization",
+    "scope": "把多域边界算子限制到一维共同正参数，plus 和 minus 采用相反法向。",
+    "group": "R1"
+  },
+  "DDM.Robin.cycle": {
+    "source": "history",
+    "locator": "§4.1 式 (4.1)",
+    "relation": "reduced_model",
+    "scope": "顺序更新使用同轮左域数据。本库推导一维精确反射率。",
+    "group": "R2"
+  },
+  "DDM.Robin.reflected_left": {
+    "source": "history",
+    "locator": "§4.1 式 (4.1)",
+    "relation": "reduced_model",
+    "scope": "顺序更新使用同轮左域数据。本库推导一维精确反射率。",
+    "group": "R2"
+  },
+  "DDM.Robin.reflected_right": {
+    "source": "history",
+    "locator": "§4.1 式 (4.1)",
+    "relation": "reduced_model",
+    "scope": "顺序更新使用同轮左域数据。本库推导一维精确反射率。",
+    "group": "R2"
+  },
+  "DDM.Robin.round_error": {
+    "source": "history",
+    "locator": "§4.1 式 (4.1)",
+    "relation": "reduced_model",
+    "scope": "顺序更新使用同轮左域数据。本库推导一维精确反射率。",
+    "group": "R2"
+  },
+  "DDM.Robin.strict": {
+    "source": "history",
+    "locator": "§4.1 式 (4.1)",
+    "relation": "reduced_model",
+    "scope": "顺序更新使用同轮左域数据。本库推导一维精确反射率。",
+    "group": "R2"
+  },
+  "DDM.Robin.limit": {
+    "source": "history",
+    "locator": "§4.1 式 (4.1)",
+    "relation": "reduced_model",
+    "scope": "顺序更新使用同轮左域数据。本库推导一维精确反射率。",
+    "group": "R2"
+  },
+  "DDM.Robin.transparent": {
+    "source": "history",
+    "locator": "§4.1 式 (4.1)",
+    "relation": "reduced_model",
+    "scope": "顺序更新使用同轮左域数据。本库推导一维精确反射率。",
+    "group": "R2"
+  },
+  "DDM.Robin.simultaneous": {
+    "source": "li3",
+    "locator": "II p.206 式 (3)–(4)，III p.208 Theorem 1",
+    "relation": "specialization",
+    "scope": "逐条对照旧轮传值方式。这里证明一维界面数据收敛，未证明原文一般区域的弱收敛。",
+    "group": "R3"
+  },
+  "DDM.Robin.parallel_error": {
+    "source": "li3",
+    "locator": "II p.206 式 (3)–(4)，III p.208 Theorem 1",
+    "relation": "specialization",
+    "scope": "逐条对照旧轮传值方式。这里证明一维界面数据收敛，未证明原文一般区域的弱收敛。",
+    "group": "R3"
+  },
+  "DDM.Robin.signed_limit": {
+    "source": "li3",
+    "locator": "II p.206 式 (3)–(4)，III p.208 Theorem 1",
+    "relation": "specialization",
+    "scope": "逐条对照旧轮传值方式。这里证明一维界面数据收敛，未证明原文一般区域的弱收敛。",
+    "group": "R3"
+  },
+  "DDM.Robin.parallel_limit": {
+    "source": "li3",
+    "locator": "II p.206 式 (3)–(4)，III p.208 Theorem 1",
+    "relation": "specialization",
+    "scope": "逐条对照旧轮传值方式。这里证明一维界面数据收敛，未证明原文一般区域的弱收敛。",
+    "group": "R3"
+  },
+  "DDM.Maximum.Curves": {
+    "source": "schwarz",
+    "locator": "印本 pp.275–276，辅助估计",
+    "relation": "proof_tool",
+    "scope": "用二阶导数给出自足的现代证明，不声称是 Schwarz 的逐句证明。",
+    "group": "M1"
+  },
+  "DDM.Maximum.box": {
+    "source": "schwarz",
+    "locator": "印本 pp.275–276，辅助估计",
+    "relation": "proof_tool",
+    "scope": "用二阶导数给出自足的现代证明，不声称是 Schwarz 的逐句证明。",
+    "group": "M1"
+  },
+  "DDM.Maximum.Harmonic": {
+    "source": "schwarz",
+    "locator": "印本 pp.275–276，辅助估计",
+    "relation": "proof_tool",
+    "scope": "用二阶导数给出自足的现代证明，不声称是 Schwarz 的逐句证明。",
+    "group": "M1"
+  },
+  "DDM.Maximum.at_peak": {
+    "source": "schwarz",
+    "locator": "印本 pp.275–276，辅助估计",
+    "relation": "proof_tool",
+    "scope": "用二阶导数给出自足的现代证明，不声称是 Schwarz 的逐句证明。",
+    "group": "M1"
+  },
+  "DDM.Maximum.negative": {
+    "source": "schwarz",
+    "locator": "印本 pp.275–276，辅助估计",
+    "relation": "proof_tool",
+    "scope": "用二阶导数给出自足的现代证明，不声称是 Schwarz 的逐句证明。",
+    "group": "M1"
+  },
+  "DDM.Maximum.opposite": {
+    "source": "schwarz",
+    "locator": "印本 pp.275–276，辅助估计",
+    "relation": "proof_tool",
+    "scope": "用二阶导数给出自足的现代证明，不声称是 Schwarz 的逐句证明。",
+    "group": "M1"
+  },
+  "DDM.Maximum.perturb": {
+    "source": "schwarz",
+    "locator": "印本 pp.275–276，辅助估计",
+    "relation": "proof_tool",
+    "scope": "用二阶导数给出自足的现代证明，不声称是 Schwarz 的逐句证明。",
+    "group": "M1"
+  },
+  "DDM.Maximum.compare_line": {
+    "source": "schwarz",
+    "locator": "印本 p.275 的调和函数边界控制",
+    "relation": "derived_comparison",
+    "scope": "本库在矩形上证明线性屏障，不涵盖原文任意分段解析边界。",
+    "group": "M2"
+  },
+  "DDM.Maximum.compare_abs": {
+    "source": "schwarz",
+    "locator": "印本 p.275 的调和函数边界控制",
+    "relation": "derived_comparison",
+    "scope": "本库在矩形上证明线性屏障，不涵盖原文任意分段解析边界。",
+    "group": "M2"
+  },
+  "DDM.Strips.Faces": {
+    "source": "li2",
+    "locator": "§2 p.51 Proposition 2 式 (12)–(13)",
+    "relation": "rectangular_variant",
+    "scope": "用矩形线性屏障给出显式上界。原文的区域正则性和几何假设不同。",
+    "group": "B1"
+  },
+  "DDM.Strips.Exchange": {
+    "source": "li2",
+    "locator": "§2 p.51 Proposition 2 式 (12)–(13)",
+    "relation": "rectangular_variant",
+    "scope": "用矩形线性屏障给出显式上界。原文的区域正则性和几何假设不同。",
+    "group": "B1"
+  },
+  "DDM.Strips.from_right": {
+    "source": "li2",
+    "locator": "§2 p.51 Proposition 2 式 (12)–(13)",
+    "relation": "rectangular_variant",
+    "scope": "用矩形线性屏障给出显式上界。原文的区域正则性和几何假设不同。",
+    "group": "B1"
+  },
+  "DDM.Strips.from_left": {
+    "source": "li2",
+    "locator": "§2 p.51 Proposition 2 式 (12)–(13)",
+    "relation": "rectangular_variant",
+    "scope": "用矩形线性屏障给出显式上界。原文的区域正则性和几何假设不同。",
+    "group": "B1"
+  },
+  "DDM.Strips.half_cycle": {
+    "source": "li2",
+    "locator": "§2 p.51 Proposition 2 式 (12)–(13)",
+    "relation": "rectangular_variant",
+    "scope": "用矩形线性屏障给出显式上界。原文的区域正则性和几何假设不同。",
+    "group": "B1"
+  },
+  "DDM.Strips.trace_decay": {
+    "source": "li2",
+    "locator": "§2 p.51 Proposition 2 式 (12)–(13)",
+    "relation": "rectangular_variant",
+    "scope": "用矩形线性屏障给出显式上界。原文的区域正则性和几何假设不同。",
+    "group": "B1"
+  },
+  "DDM.Strips.both": {
+    "source": "li2",
+    "locator": "§2 p.51 Proposition 2 式 (12)–(13)",
+    "relation": "rectangular_variant",
+    "scope": "用矩形线性屏障给出显式上界。原文的区域正则性和几何假设不同。",
+    "group": "B1"
+  },
+  "DDM.Strips.uniform_zero": {
+    "source": "li2",
+    "locator": "§2 p.51 Proposition 2 式 (12)–(13)",
+    "relation": "rectangular_variant",
+    "scope": "用矩形线性屏障给出显式上界。原文的区域正则性和几何假设不同。",
+    "group": "B1"
+  },
+  "DDM.Alternating.delta": {
+    "source": "schwarz",
+    "locator": "印本 pp.277–279，交替构造与同域作差",
+    "relation": "rectangular_variant",
+    "scope": "沿用原作的同域增量法。原作图示为圆与正方形，当前域为等高矩形。",
+    "group": "H1"
+  },
+  "DDM.Alternating.horizontal": {
+    "source": "schwarz",
+    "locator": "印本 pp.277–279，交替构造与同域作差",
+    "relation": "rectangular_variant",
+    "scope": "沿用原作的同域增量法。原作图示为圆与正方形，当前域为等高矩形。",
+    "group": "H1"
+  },
+  "DDM.Alternating.Alternates": {
+    "source": "schwarz",
+    "locator": "印本 pp.277–279，交替构造与同域作差",
+    "relation": "rectangular_variant",
+    "scope": "沿用原作的同域增量法。原作图示为圆与正方形，当前域为等高矩形。",
+    "group": "H1"
+  },
+  "DDM.Alternating.curvature_sub": {
+    "source": "schwarz",
+    "locator": "印本 pp.277–279，交替构造与同域作差",
+    "relation": "rectangular_variant",
+    "scope": "沿用原作的同域增量法。原作图示为圆与正方形，当前域为等高矩形。",
+    "group": "H1"
+  },
+  "DDM.Alternating.narrower": {
+    "source": "schwarz",
+    "locator": "印本 pp.277–279，交替构造与同域作差",
+    "relation": "rectangular_variant",
+    "scope": "沿用原作的同域增量法。原作图示为圆与正方形，当前域为等高矩形。",
+    "group": "H1"
+  },
+  "DDM.Alternating.difference": {
+    "source": "schwarz",
+    "locator": "印本 pp.277–279，交替构造与同域作差",
+    "relation": "rectangular_variant",
+    "scope": "沿用原作的同域增量法。原作图示为圆与正方形，当前域为等高矩形。",
+    "group": "H1"
+  },
+  "DDM.Alternating.increments": {
+    "source": "schwarz",
+    "locator": "印本 pp.277–279，交替构造与同域作差",
+    "relation": "rectangular_variant",
+    "scope": "沿用原作的同域增量法。原作图示为圆与正方形，当前域为等高矩形。",
+    "group": "H1"
+  },
+  "DDM.Alternating.initial": {
+    "source": "schwarz",
+    "locator": "印本 pp.277–279，交替构造与同域作差",
+    "relation": "rectangular_variant",
+    "scope": "沿用原作的同域增量法。原作图示为圆与正方形，当前域为等高矩形。",
+    "group": "H1"
+  },
+  "DDM.Alternating.series": {
+    "source": "geometric",
+    "locator": "cauchySeq_of_le_geometric",
+    "relation": "direct_library_use",
+    "scope": "直接使用 Mathlib 的 cauchySeq_of_le_geometric。",
+    "group": "H2"
+  },
+  "DDM.Alternating.overlap_bound": {
+    "source": "schwarz",
+    "locator": "印本 p.280，几何级数与重叠区一致性",
+    "relation": "rectangular_variant",
+    "scope": "证明极限连续且在整个重叠区相等。尚未从一致极限另证调和性。",
+    "group": "H2"
+  },
+  "DDM.Alternating.glue": {
+    "source": "schwarz",
+    "locator": "印本 p.280，几何级数与重叠区一致性",
+    "relation": "rectangular_variant",
+    "scope": "证明极限连续且在整个重叠区相等。尚未从一致极限另证调和性。",
+    "group": "H2"
   }
 }

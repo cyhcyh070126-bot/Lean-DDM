@@ -124,5 +124,55 @@
     "target": "Refresh",
     "kind": "conceptual",
     "evidence": "用缓存上界替代当前真实偏差检查"
+  },
+  {
+    "source": "Poisson",
+    "target": "Schwarz",
+    "evidence": "局部同源解差为直线"
+  },
+  {
+    "source": "Schwarz",
+    "target": "Parallel",
+    "evidence": "比较新旧两种传值时序"
+  },
+  {
+    "source": "Poisson",
+    "target": "Transmission",
+    "evidence": "无重叠时用导数传递"
+  },
+  {
+    "source": "Transmission",
+    "target": "Dual",
+    "evidence": "交换值与导数的角色"
+  },
+  {
+    "source": "Dual",
+    "target": "Robin",
+    "evidence": "混合边界数据与法向翻转"
+  },
+  {
+    "source": "Parallel",
+    "target": "Robin",
+    "evidence": "两步误差极限"
+  },
+  {
+    "source": "Transmission",
+    "target": "Conventions",
+    "evidence": "校正的权重约定"
+  },
+  {
+    "source": "Maximum",
+    "target": "Strips",
+    "evidence": "仿射上下屏障"
+  },
+  {
+    "source": "Schwarz",
+    "target": "Strips",
+    "evidence": "一维精确因子给出二维上界"
+  },
+  {
+    "source": "Strips",
+    "target": "Alternating",
+    "evidence": "相邻增量一致收敛"
   }
 ]

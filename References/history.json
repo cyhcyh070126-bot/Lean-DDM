@@ -58,6 +58,573 @@
       "position": 17
     },
     {
+      "source": "10.1007/978-3-319-93873-8_10",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 2
+    },
+    {
+      "source": "10.1016/b978-0-12-100560-3.50023-8",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 3
+    },
+    {
+      "source": "10.1137/0723075",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 4
+    },
+    {
+      "source": "10.1137/110842995",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 5
+    },
+    {
+      "source": "10.1090/s0025-5718-1986-0829613-0",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 7
+    },
+    {
+      "source": "10.1137/19m125858x",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 8
+    },
+    {
+      "source": "10.1137/s106482759732678x",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 9
+    },
+    {
+      "source": "10.1063/1.4816767",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 10
+    },
+    {
+      "source": "10.1016/j.laa.2024.04.003",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 11
+    },
+    {
+      "source": "10.1007/s10013-018-0316-9",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 12
+    },
+    {
+      "source": "10.1007/978-3-319-52389-7_11",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 13
+    },
+    {
+      "source": "10.1007/978-3-030-56750-7_8",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 14
+    },
+    {
+      "source": "10.1007/978-3-031-50769-4_13",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 15
+    },
+    {
+      "source": "10.1007/s11075-022-01445-1",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 16
+    },
+    {
+      "source": "10.1137/130917144",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 17
+    },
+    {
+      "source": "10.4208/nmtma.2013.1217nm",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 18
+    },
+    {
+      "source": "10.1137/16m1065215",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 19
+    },
+    {
+      "source": "10.1137/17m1115885",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 20
+    },
+    {
+      "source": "10.1553/etna_vol49s210",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 21
+    },
+    {
+      "source": "10.1137/1.9781611976908",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 22
+    },
+    {
+      "source": "10.1007/978-3-030-95025-5_4",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 23
+    },
+    {
+      "source": "10.1137/080728536",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 25
+    },
+    {
+      "source": "10.1051/m2an/2018041",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 26
+    },
+    {
+      "source": "10.1137/1.9781611974065",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 27
+    },
+    {
+      "source": "10.1002/cpa.20358",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 29
+    },
+    {
+      "source": "10.1137/100804644",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 30
+    },
+    {
+      "source": "10.1002/nme.1620320604",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 31
+    },
+    {
+      "source": "10.1137/0725069",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 32
+    },
+    {
+      "source": "10.1137/s0036142903425409",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 33
+    },
+    {
+      "source": "10.1007/s11075-014-9884-2",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 35
+    },
+    {
+      "source": "10.1007/978-3-031-50769-4_22",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 36
+    },
+    {
+      "source": "10.1007/978-3-030-95025-5_26",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 37
+    },
+    {
+      "source": "10.1137/s003614290139559x",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 38
+    },
+    {
+      "source": "10.1007/978-3-319-05789-7_24",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 40
+    },
+    {
+      "source": "10.1137/110837218",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 41
+    },
+    {
+      "source": "10.1007/978-3-642-35275-1_56",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 42
+    },
+    {
+      "source": "10.1007/978-3-319-52389-7_32",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 43
+    },
+    {
+      "source": "10.1137/1.9781611978025",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 45
+    },
+    {
+      "source": "10.1007/978-3-031-50769-4_25",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 46
+    },
+    {
+      "source": "10.1002/1099-1506(200010/12)7:7/8<505::aid-nla210>3.0.co;2-z",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 47
+    },
+    {
+      "source": "10.1142/s0218396x05002803",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 48
+    },
+    {
+      "source": "10.1007/978-3-030-56750-7_56",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 50
+    },
+    {
+      "source": "10.1137/18m122114x",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 51
+    },
+    {
+      "source": "10.1137/100804036",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 52
+    },
+    {
+      "source": "10.1007/978-3-319-05789-7_46",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 53
+    },
+    {
+      "source": "10.1017/s0962492924000072",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 54
+    },
+    {
+      "source": "10.1137/16m109781x",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 55
+    },
+    {
+      "source": "10.1017/s0962492922000034",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 56
+    },
+    {
+      "source": "10.1007/978-3-540-46375-7_5",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 57
+    },
+    {
+      "source": "10.1007/978-3-662-02427-0",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 58
+    },
+    {
+      "source": "10.1007/978-3-319-93873-8_35",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 59
+    },
+    {
+      "source": "10.1553/etna_vol48s156",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 60
+    },
+    {
+      "source": "10.1007/978-3-642-11304-8_51",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 61
+    },
+    {
+      "source": "10.1137/090781632",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 62
+    },
+    {
+      "source": "10.1137/100796376",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 67
+    },
+    {
+      "source": "10.1137/0724027",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 68
+    },
+    {
+      "source": "10.1093/oso/9780198501787.001.0001",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 69
+    },
+    {
+      "source": "10.1007/s00211-013-0576-y",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 72
+    },
+    {
+      "source": "10.1016/j.jcp.2013.01.039",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 73
+    },
+    {
+      "source": "10.1007/b137868",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 74
+    },
+    {
+      "source": "10.1137/1034116",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 75
+    },
+    {
+      "source": "10.1007/bf02679107",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 76
+    },
+    {
+      "source": "10.1190/segam2014-1275.1",
+      "target": "10.1007/978-3-032-17810-7_5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 77
+    },
+    {
+      "source": "10.1515/crll.1905.129.63",
+      "target": "10.1007/978-3-319-05789-7_46",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 6
+    },
+    {
+      "source": "10.1007/bf01397683",
+      "target": "10.1007/978-3-319-05789-7_46",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 14
+    },
+    {
+      "source": "10.5479/sil.52126.39088015628399",
+      "target": "10.1007/978-3-319-05789-7_46",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 15
+    },
+    {
+      "source": "10.1090/qam/44225",
+      "target": "10.1007/bf01397683",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 1
+    },
+    {
+      "source": "10.1090/s0002-9947-1956-0084194-4",
+      "target": "10.1007/bf01397683",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 3
+    },
+    {
+      "source": "10.1007/978-3-642-50665-9",
+      "target": "10.1007/bf01397683",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 7
+    },
+    {
+      "source": "10.6028/jres.051.038",
+      "target": "10.1007/bf01397683",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 8
+    },
+    {
+      "source": "10.1137/0718033",
+      "target": "10.1007/bf02679107",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 1
+    },
+    {
+      "source": "10.1016/0021-9991(85)90010-5",
+      "target": "10.1007/bf02679107",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 4
+    },
+    {
+      "source": "10.1090/s0025-5718-1965-0178586-1",
+      "target": "10.1007/bf02679107",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 5
+    },
+    {
+      "source": "10.1137/1.9781611970425",
+      "target": "10.1007/bf02679107",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 10
+    },
+    {
+      "source": "10.1016/0021-9991(84)90018-4",
+      "target": "10.1007/bf02679107",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 11
+    },
+    {
+      "source": "10.1016/0168-9274(86)90019-x",
+      "target": "10.1007/bf02679107",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 15
+    },
+    {
+      "source": "10.1007/bf01397683",
+      "target": "10.1007/bf02679107",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 17
+    },
+    {
+      "source": "10.1016/0021-9991(80)90005-4",
+      "target": "10.1007/bf02679107",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 18
+    },
+    {
+      "source": "10.1016/0021-9991(84)90128-1",
+      "target": "10.1007/bf02679107",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 19
+    },
+    {
+      "source": "10.2514/6.1983-1949",
+      "target": "10.1007/bf02679107",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 21
+    },
+    {
+      "source": "10.1016/0021-9991(82)90063-8",
+      "target": "10.1007/bf02679107",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 25
+    },
+    {
       "source": "10.1002/nme.1998",
       "target": "10.1007/s00466-008-0255-5",
       "kind": "historical",
@@ -270,6 +837,174 @@
     {
       "source": "10.1002/fld.1474",
       "target": "10.1007/s00466-008-0255-5",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 41
+    },
+    {
+      "source": "10.1137/0723075",
+      "target": "10.1007/s11075-022-01445-1",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 2
+    },
+    {
+      "source": "10.1002/nme.1620320604",
+      "target": "10.1007/s11075-022-01445-1",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 4
+    },
+    {
+      "source": "10.1007/b137868",
+      "target": "10.1007/s11075-022-01445-1",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 5
+    },
+    {
+      "source": "10.1090/s0025-5718-1977-0431719-x",
+      "target": "10.1007/s11075-022-01445-1",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 7
+    },
+    {
+      "source": "10.1007/978-94-011-4647-0_11",
+      "target": "10.1007/s11075-022-01445-1",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 8
+    },
+    {
+      "source": "10.1023/b:bitn.0000014563.33622.1d",
+      "target": "10.1007/s11075-022-01445-1",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 10
+    },
+    {
+      "source": "10.1007/978-3-642-55856-6_51",
+      "target": "10.1007/s11075-022-01445-1",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 14
+    },
+    {
+      "source": "10.1137/110837218",
+      "target": "10.1007/s11075-022-01445-1",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 15
+    },
+    {
+      "source": "10.1137/100803316",
+      "target": "10.1007/s11075-022-01445-1",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 16
+    },
+    {
+      "source": "10.1007/978-3-642-35275-1_56",
+      "target": "10.1007/s11075-022-01445-1",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 17
+    },
+    {
+      "source": "10.1137/0727021",
+      "target": "10.1007/s11075-022-01445-1",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 19
+    },
+    {
+      "source": "10.1051/m2an/1998320101071",
+      "target": "10.1007/s11075-022-01445-1",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 20
+    },
+    {
+      "source": "10.1016/j.cma.2020.113162",
+      "target": "10.1007/s11075-022-01445-1",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 21
+    },
+    {
+      "source": "10.1007/s00211-021-01251-2",
+      "target": "10.1007/s11075-022-01445-1",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 22
+    },
+    {
+      "source": "10.1007/978-3-030-95025-5_26",
+      "target": "10.1007/s11075-022-01445-1",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 23
+    },
+    {
+      "source": "10.1007/978-3-030-56750-7_8",
+      "target": "10.1007/s11075-022-01445-1",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 24
+    },
+    {
+      "source": "10.1007/978-3-642-11304-8_9",
+      "target": "10.1007/s11075-022-01445-1",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 26
+    },
+    {
+      "source": "10.1016/j.apnum.2013.12.001",
+      "target": "10.1007/s11075-022-01445-1",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 29
+    },
+    {
+      "source": "10.1007/s11075-020-00949-y",
+      "target": "10.1007/s11075-022-01445-1",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 30
+    },
+    {
+      "source": "10.1007/s10013-018-0316-9",
+      "target": "10.1007/s11075-022-01445-1",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 31
+    },
+    {
+      "source": "10.1007/s10543-020-00823-2",
+      "target": "10.1007/s11075-022-01445-1",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 32
+    },
+    {
+      "source": "10.1137/1.9781611972030",
+      "target": "10.1007/s11075-022-01445-1",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 37
+    },
+    {
+      "source": "10.1007/978-0-387-70914-7",
+      "target": "10.1007/s11075-022-01445-1",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 40
+    },
+    {
+      "source": "10.1007/978-3-319-93873-8_13",
+      "target": "10.1007/s11075-022-01445-1",
       "kind": "historical",
       "evidence": "Crossref",
       "position": 41
@@ -919,6 +1654,811 @@
       "position": 54
     },
     {
+      "source": "10.1137/080713653",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 2
+    },
+    {
+      "source": "10.1007/s00211-022-01288-x",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 3
+    },
+    {
+      "source": "10.1007/978-3-319-05789-7_46",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 5
+    },
+    {
+      "source": "10.1016/j.cma.2022.115006",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 6
+    },
+    {
+      "source": "10.1137/100803316",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 7
+    },
+    {
+      "source": "10.1137/s0036142903425409",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 8
+    },
+    {
+      "source": "10.1002/1099-1506(200010/12)7:7/8<505::aid-nla210>3.0.co;2-z",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 9
+    },
+    {
+      "source": "10.1016/j.jcp.2022.110980",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 10
+    },
+    {
+      "source": "10.1090/s0025-5718-1991-1090464-8",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 11
+    },
+    {
+      "source": "10.1007/978-3-642-35275-1_22",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 12
+    },
+    {
+      "source": "10.1007/978-3-030-95025-5_11",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 14
+    },
+    {
+      "source": "10.1007/s00211-015-0700-2",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 15
+    },
+    {
+      "source": "10.1007/978-3-319-52389-7_11",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 17
+    },
+    {
+      "source": "10.1137/130933915",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 18
+    },
+    {
+      "source": "10.1007/s00211-009-0261-3",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 20
+    },
+    {
+      "source": "10.1007/s10915-021-01631-8",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 21
+    },
+    {
+      "source": "10.1137/140980491",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 22
+    },
+    {
+      "source": "10.1137/16m109781x",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 23
+    },
+    {
+      "source": "10.1007/978-1-4612-4288-8",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 25
+    },
+    {
+      "source": "10.1137/18m1230906",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 26
+    },
+    {
+      "source": "10.1137/140961857",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 27
+    },
+    {
+      "source": "10.1137/18m1196170",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 30
+    },
+    {
+      "source": "10.1016/j.jcp.2020.109706",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 31
+    },
+    {
+      "source": "10.1093/imanum/draa080",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 32
+    },
+    {
+      "source": "10.1007/s11425-008-0103-2",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 34
+    },
+    {
+      "source": "10.1002/nme.5164",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 35
+    },
+    {
+      "source": "10.1016/j.jcp.2007.04.017",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 37
+    },
+    {
+      "source": "10.1016/s0045-7825(99)00228-5",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 38
+    },
+    {
+      "source": "10.1137/s106482759732678x",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 39
+    },
+    {
+      "source": "10.1090/mcom/3293",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 40
+    },
+    {
+      "source": "10.1137/15m104582x",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 41
+    },
+    {
+      "source": "10.1137/20m1349667",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 43
+    },
+    {
+      "source": "10.4208/cicp.oa-2020-0169",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 45
+    },
+    {
+      "source": "10.1016/j.jcp.2021.110357",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 46
+    },
+    {
+      "source": "10.1016/j.camwa.2021.01.017",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 47
+    },
+    {
+      "source": "10.1016/j.jcp.2016.02.048",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 48
+    },
+    {
+      "source": "10.1016/j.cma.2020.112846",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 50
+    },
+    {
+      "source": "10.1007/s002110050243",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 51
+    },
+    {
+      "source": "10.1137/20m1359997",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 53
+    },
+    {
+      "source": "10.1007/s10915-020-01394-8",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 54
+    },
+    {
+      "source": "10.1007/978-3-030-56750-7_5",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 58
+    },
+    {
+      "source": "10.1090/mcom/3127",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 60
+    },
+    {
+      "source": "10.1016/j.crma.2006.03.024",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 61
+    },
+    {
+      "source": "10.1137/0913032",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 63
+    },
+    {
+      "source": "10.1137/130946125",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 65
+    },
+    {
+      "source": "10.1051/proc/201861093",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 67
+    },
+    {
+      "source": "10.1137/120871985",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 68
+    },
+    {
+      "source": "10.1016/j.camwa.2019.08.019",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 71
+    },
+    {
+      "source": "10.4208/nmtma.2013.1217nm",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 73
+    },
+    {
+      "source": "10.1016/j.jcp.2011.08.007",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 74
+    },
+    {
+      "source": "10.2478/v10006-007-0032-1",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 75
+    },
+    {
+      "source": "10.1190/segam2014-1275.1",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 76
+    },
+    {
+      "source": "10.1016/j.jcp.2021.110914",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 77
+    },
+    {
+      "source": "10.1007/s10915-021-01640-7",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 80
+    },
+    {
+      "source": "10.1137/130917144",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 82
+    },
+    {
+      "source": "10.1137/15m1053943",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 83
+    },
+    {
+      "source": "10.1007/bf01397683",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 84
+    },
+    {
+      "source": "10.1016/j.jcp.2015.11.040",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 85
+    },
+    {
+      "source": "10.1137/15m1010154",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 86
+    },
+    {
+      "source": "10.1016/j.crhy.2014.04.005",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 87
+    },
+    {
+      "source": "10.1016/j.camwa.2016.07.024",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 88
+    },
+    {
+      "source": "10.1007/s11464-012-0191-8",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 89
+    },
+    {
+      "source": "10.1007/978-3-030-56750-7_35",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 90
+    },
+    {
+      "source": "10.1137/20m1365958",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 92
+    },
+    {
+      "source": "10.1007/s00211-022-01318-8",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 93
+    },
+    {
+      "source": "10.1007/s10915-020-01133-z",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 95
+    },
+    {
+      "source": "10.1007/978-3-319-18827-0_20",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 96
+    },
+    {
+      "source": "10.1016/j.jcp.2013.01.039",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 97
+    },
+    {
+      "source": "10.1016/j.camwa.2021.07.011",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 98
+    },
+    {
+      "source": "10.1137/060652610",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 100
+    },
+    {
+      "source": "10.1090/mcom/3772",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 101
+    },
+    {
+      "source": "10.1016/j.jcp.2014.02.015",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 102
+    },
+    {
+      "source": "10.1007/978-3-540-34469-8_21",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 103
+    },
+    {
+      "source": "10.1016/j.cam.2019.03.016",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 104
+    },
+    {
+      "source": "10.1051/m2an/2020083",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 105
+    },
+    {
+      "source": "10.1023/b:bitn.0000014563.33622.1d",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 106
+    },
+    {
+      "source": "10.1137/19m1294071",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 107
+    },
+    {
+      "source": "10.1137/s0036142994275743",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 108
+    },
+    {
+      "source": "10.1137/s1064827595286797",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 110
+    },
+    {
+      "source": "10.1090/s0025-5718-08-02145-5",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 111
+    },
+    {
+      "source": "10.1007/978-3-319-93873-8_11",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 112
+    },
+    {
+      "source": "10.1137/05063790x",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 113
+    },
+    {
+      "source": "10.1007/978-3-642-22061-6_10",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 114
+    },
+    {
+      "source": "10.1007/s00211-021-01251-2",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 115
+    },
+    {
+      "source": "10.1137/110837218",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 116
+    },
+    {
+      "source": "10.1007/s10915-020-01249-2",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 117
+    },
+    {
+      "source": "10.1016/0893-9659(88)90097-3",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 118
+    },
+    {
+      "source": "10.1137/16m1060066",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 119
+    },
+    {
+      "source": "10.4208/cicp.oa-2018-0063",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 120
+    },
+    {
+      "source": "10.1051/m2an/2019050",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 121
+    },
+    {
+      "source": "10.1007/978-3-642-11304-8_9",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 123
+    },
+    {
+      "source": "10.1016/j.jcp.2018.03.011",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 124
+    },
+    {
+      "source": "10.1016/j.cma.2021.113694",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 125
+    },
+    {
+      "source": "10.1137/19m1272512",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 126
+    },
+    {
+      "source": "10.1007/b137868",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 127
+    },
+    {
+      "source": "10.1093/imanum/drm011",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 128
+    },
+    {
+      "source": "10.1016/j.jcp.2012.01.025",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 129
+    },
+    {
+      "source": "10.1016/j.cma.2020.113162",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 130
+    },
+    {
+      "source": "10.1016/s0168-9274(98)00019-1",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 131
+    },
+    {
+      "source": "10.1007/s42985-020-00019-x",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 132
+    },
+    {
+      "source": "10.1142/s0218396x05002803",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 133
+    },
+    {
+      "source": "10.1137/15m1021659",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 134
+    },
+    {
+      "source": "10.1007/s10444-016-9475-y",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 136
+    },
+    {
+      "source": "10.1090/conm/218/03035",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 137
+    },
+    {
+      "source": "10.1007/s10915-008-9234-4",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 138
+    },
+    {
+      "source": "10.1137/18m1192093",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 139
+    },
+    {
+      "source": "10.1137/s1064827501387012",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 140
+    },
+    {
+      "source": "10.1007/978-3-030-95025-5_30",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 141
+    },
+    {
+      "source": "10.1137/19m1299062",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 143
+    },
+    {
+      "source": "10.1016/j.jcp.2021.110887",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 144
+    },
+    {
+      "source": "10.1137/20m1342161",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 145
+    },
+    {
+      "source": "10.1016/j.cam.2014.03.031",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 146
+    },
+    {
+      "source": "10.1137/20m1381757",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 147
+    },
+    {
+      "source": "10.1002/fld.1433",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 149
+    },
+    {
+      "source": "10.1137/100804036",
+      "target": "10.1017/s0962492922000034",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 150
+    },
+    {
       "source": "10.1090/conm/204/02620",
       "target": "10.1090/s0894-0347-02-00398-3",
       "kind": "historical",
@@ -1346,6 +2886,181 @@
       "position": 32
     },
     {
+      "source": "10.1090/s0025-5718-1986-0829613-0",
+      "target": "10.1137/0725003",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 1
+    },
+    {
+      "source": "10.1016/b978-0-12-100560-3.50023-8",
+      "target": "10.1137/0725003",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 2
+    },
+    {
+      "source": "10.1090/s0025-5718-1982-0637287-3",
+      "target": "10.1137/0725003",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 4
+    },
+    {
+      "source": "10.1007/bf02576357",
+      "target": "10.1137/0725003",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 5
+    },
+    {
+      "source": "10.1002/num.1690020304",
+      "target": "10.1137/0725003",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 8
+    },
+    {
+      "source": "10.1016/0045-7825(83)90045-2",
+      "target": "10.1137/0725003",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 9
+    },
+    {
+      "source": "10.1137/1.9781611970425",
+      "target": "10.1137/0725003",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 10
+    },
+    {
+      "source": "10.1007/978-3-642-65161-8",
+      "target": "10.1137/0725003",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 15
+    },
+    {
+      "source": "10.1016/0168-9274(86)90019-x",
+      "target": "10.1137/0725003",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 17
+    },
+    {
+      "source": "10.1007/bf01400311",
+      "target": "10.1137/0725003",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 18
+    },
+    {
+      "source": "10.1016/0021-9991(81)90105-4",
+      "target": "10.1137/0725003",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 19
+    },
+    {
+      "source": "10.1007/bf01397683",
+      "target": "10.1137/0725003",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 21
+    },
+    {
+      "source": "10.1016/0021-9991(80)90005-4",
+      "target": "10.1137/0725003",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 24
+    },
+    {
+      "source": "10.1016/0021-9991(84)90128-1",
+      "target": "10.1137/0725003",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 25
+    },
+    {
+      "source": "10.1016/0167-8191(85)90003-1",
+      "target": "10.1137/0725003",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 26
+    },
+    {
+      "source": "10.1007/978-3-642-50665-9",
+      "target": "10.1137/0725003",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 28
+    },
+    {
+      "source": "10.1007/bf02679107",
+      "target": "10.1137/0725003",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 29
+    },
+    {
+      "source": "10.1090/s0025-5718-1988-0930226-2",
+      "target": "10.1137/0725069",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 1
+    },
+    {
+      "source": "10.1137/0725003",
+      "target": "10.1137/0725069",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 2
+    },
+    {
+      "source": "10.1007/978-3-642-84108-8",
+      "target": "10.1137/0725069",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 3
+    },
+    {
+      "source": "10.1090/s0025-5718-1982-0637287-3",
+      "target": "10.1137/0725069",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 4
+    },
+    {
+      "source": "10.1002/num.1690020304",
+      "target": "10.1137/0725069",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 6
+    },
+    {
+      "source": "10.1007/bf01398883",
+      "target": "10.1137/0725069",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 7
+    },
+    {
+      "source": "10.1016/0021-9991(80)90005-4",
+      "target": "10.1137/0725069",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 9
+    },
+    {
+      "source": "10.1007/bf01066482",
+      "target": "10.1137/0725069",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 10
+    },
+    {
       "source": "10.2140/pjm.1966.16.1",
       "target": "10.1137/090750354",
       "kind": "historical",
@@ -1442,6 +3157,83 @@
       "kind": "historical",
       "evidence": "Crossref",
       "position": 19
+    },
+    {
+      "source": "10.1137/0723075",
+      "target": "10.1137/0910063",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 3
+    },
+    {
+      "source": "10.1090/s0025-5718-1986-0842125-3",
+      "target": "10.1137/0910063",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 4
+    },
+    {
+      "source": "10.1090/s0025-5718-1987-0890250-4",
+      "target": "10.1137/0910063",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 5
+    },
+    {
+      "source": "10.1090/s0025-5718-1988-0935071-x",
+      "target": "10.1137/0910063",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 6
+    },
+    {
+      "source": "10.1090/s0025-5718-1989-0970699-3",
+      "target": "10.1137/0910063",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 7
+    },
+    {
+      "source": "10.1090/s0025-5718-1986-0829613-0",
+      "target": "10.1137/0910063",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 8
+    },
+    {
+      "source": "10.21236/ada199806",
+      "target": "10.1137/0910063",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 11
+    },
+    {
+      "source": "10.21236/ada199806",
+      "target": "10.1137/0910063",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 12
+    },
+    {
+      "source": "10.1007/bf01396415",
+      "target": "10.1137/0910063",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 13
+    },
+    {
+      "source": "10.1007/978-3-642-50665-9",
+      "target": "10.1137/0910063",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 21
+    },
+    {
+      "source": "10.1007/978-3-322-85997-6_11",
+      "target": "10.1137/0910063",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 23
     },
     {
       "source": "10.1007/bf01409783",
@@ -1675,6 +3467,419 @@
       "position": 57
     },
     {
+      "source": "10.1021/jp9716997",
+      "target": "10.1137/16m1065215",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 1
+    },
+    {
+      "source": "10.1063/1.4816767",
+      "target": "10.1137/16m1065215",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 2
+    },
+    {
+      "source": "10.1287/moor.1.2.165",
+      "target": "10.1137/16m1065215",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 3
+    },
+    {
+      "source": "10.1137/1.9781611971309",
+      "target": "10.1137/16m1065215",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 4
+    },
+    {
+      "source": "10.1137/080728536",
+      "target": "10.1137/16m1065215",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 6
+    },
+    {
+      "source": "10.1137/s0036142903425409",
+      "target": "10.1137/16m1065215",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 7
+    },
+    {
+      "source": "10.1137/s003614290139559x",
+      "target": "10.1137/16m1065215",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 9
+    },
+    {
+      "source": "10.1137/s1064827596305337",
+      "target": "10.1137/16m1065215",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 10
+    },
+    {
+      "source": "10.1016/0024-3795(87)90168-6",
+      "target": "10.1137/16m1065215",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 12
+    },
+    {
+      "source": "10.21236/ad0705364",
+      "target": "10.1137/16m1065215",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 13
+    },
+    {
+      "source": "10.1007/978-1-4471-3467-1",
+      "target": "10.1137/16m1065215",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 14
+    },
+    {
+      "source": "10.1007/bf01442544",
+      "target": "10.1137/16m1065215",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 15
+    },
+    {
+      "source": "10.1039/p29930000799",
+      "target": "10.1137/16m1065215",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 16
+    },
+    {
+      "source": "10.1007/978-1-4614-5838-8",
+      "target": "10.1137/16m1065215",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 17
+    },
+    {
+      "source": "10.1137/1.9780898717907",
+      "target": "10.1137/16m1065215",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 18
+    },
+    {
+      "source": "10.1063/1.4901304",
+      "target": "10.1137/16m1065215",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 20
+    },
+    {
+      "source": "10.1021/ct400280b",
+      "target": "10.1137/16m1065215",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 21
+    },
+    {
+      "source": "10.1137/0149099",
+      "target": "10.1137/16m1065215",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 22
+    },
+    {
+      "source": "10.1016/j.apnum.2007.01.015",
+      "target": "10.1137/16m1065215",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 24
+    },
+    {
+      "source": "10.1007/b137868",
+      "target": "10.1137/16m1065215",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 25
+    },
+    {
+      "source": "10.1016/0009-2614(95)00541-b",
+      "target": "10.1137/16m1065215",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 26
+    },
+    {
+      "source": "10.1016/0024-3795(92)90407-2",
+      "target": "10.1137/16m1065215",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 27
+    },
+    {
+      "source": "10.1021/jp9716997",
+      "target": "10.1137/17m1115885",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 2
+    },
+    {
+      "source": "10.1007/978-3-319-05789-7_29",
+      "target": "10.1137/17m1115885",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 3
+    },
+    {
+      "source": "10.1007/978-3-319-05789-7_55",
+      "target": "10.1137/17m1115885",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 4
+    },
+    {
+      "source": "10.1063/1.4816767",
+      "target": "10.1137/17m1115885",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 5
+    },
+    {
+      "source": "10.1137/16m1065215",
+      "target": "10.1137/17m1115885",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 6
+    },
+    {
+      "source": "10.1137/1.9781611972597",
+      "target": "10.1137/17m1115885",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 7
+    },
+    {
+      "source": "10.1007/978-3-642-11304-8_11",
+      "target": "10.1137/17m1115885",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 8
+    },
+    {
+      "source": "10.1137/s0036142903425409",
+      "target": "10.1137/17m1115885",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 10
+    },
+    {
+      "source": "10.1007/bf03322582",
+      "target": "10.1137/17m1115885",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 11
+    },
+    {
+      "source": "10.1007/978-3-319-05789-7_27",
+      "target": "10.1137/17m1115885",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 12
+    },
+    {
+      "source": "10.1137/140961857",
+      "target": "10.1137/17m1115885",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 13
+    },
+    {
+      "source": "10.1007/978-3-642-35275-1_57",
+      "target": "10.1137/17m1115885",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 15
+    },
+    {
+      "source": "10.1051/m2an/2014043",
+      "target": "10.1137/17m1115885",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 16
+    },
+    {
+      "source": "10.1137/130946125",
+      "target": "10.1137/17m1115885",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 17
+    },
+    {
+      "source": "10.1007/978-3-319-18827-0_65",
+      "target": "10.1137/17m1115885",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 18
+    },
+    {
+      "source": "10.1090/mcom/3127",
+      "target": "10.1137/17m1115885",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 19
+    },
+    {
+      "source": "10.1007/978-3-319-18827-0_24",
+      "target": "10.1137/17m1115885",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 21
+    },
+    {
+      "source": "10.1063/1.3056800",
+      "target": "10.1137/17m1115885",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 23
+    },
+    {
+      "source": "10.1039/p29930000799",
+      "target": "10.1137/17m1115885",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 24
+    },
+    {
+      "source": "10.1063/1.4901304",
+      "target": "10.1137/17m1115885",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 27
+    },
+    {
+      "source": "10.1021/ct400280b",
+      "target": "10.1137/17m1115885",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 28
+    },
+    {
+      "source": "10.1007/978-3-319-02099-0",
+      "target": "10.1137/17m1115885",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 29
+    },
+    {
+      "source": "10.1007/b137868",
+      "target": "10.1137/17m1115885",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 32
+    },
+    {
+      "source": "10.1016/0009-2614(95)00541-b",
+      "target": "10.1137/17m1115885",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 33
+    },
+    {
+      "source": "10.1137/0723075",
+      "target": "10.1137/s0036142902401281",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 2
+    },
+    {
+      "source": "10.1090/s0025-5718-1986-0829613-0",
+      "target": "10.1137/s0036142902401281",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 3
+    },
+    {
+      "source": "10.1007/s002110050189",
+      "target": "10.1137/s0036142902401281",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 4
+    },
+    {
+      "source": "10.1007/bf01396415",
+      "target": "10.1137/s0036142902401281",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 5
+    },
+    {
+      "source": "10.1137/s1064827595286797",
+      "target": "10.1137/s0036142902401281",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 7
+    },
+    {
+      "source": "10.1090/crmp/021/10",
+      "target": "10.1137/s0036142902401281",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 9
+    },
+    {
+      "source": "10.1007/bf01385742",
+      "target": "10.1137/s0036142902401281",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 11
+    },
+    {
+      "source": "10.1051/m2an:1999161",
+      "target": "10.1137/s0036142902401281",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 12
+    },
+    {
+      "source": "10.1137/0725069",
+      "target": "10.1137/s0036142902401281",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 13
+    },
+    {
+      "source": "10.1137/0730021",
+      "target": "10.1137/s0036142902401281",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 17
+    },
+    {
+      "source": "10.1007/bf01398917",
+      "target": "10.1137/s0036142902401281",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 20
+    },
+    {
+      "source": "10.1137/0913032",
+      "target": "10.1137/s0036142902401281",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 22
+    },
+    {
+      "source": "10.1137/s0036144596306800",
+      "target": "10.1137/s0036142902401281",
+      "kind": "historical",
+      "evidence": "Crossref",
+      "position": 23
+    },
+    {
       "source": "10.1137/0723075",
       "target": "10.1137/s0036142903425409",
       "kind": "historical",
@@ -1873,11 +4078,14 @@
   ],
   "nodes": [
     "10.1002/(sici)1097-0207(19990620)45:5<569::aid-nme595>3.0.co;2-a",
+    "10.1002/1099-1506(200010/12)7:7/8<505::aid-nla210>3.0.co;2-z",
     "10.1002/1099-1506(200010/12)7:7/8<687::aid-nla219>3.0.co;2-s",
     "10.1002/9780470050118.ecse159",
     "10.1002/cnm.1640090307",
+    "10.1002/cpa.20358",
     "10.1002/fld.1093",
     "10.1002/fld.1430",
+    "10.1002/fld.1433",
     "10.1002/fld.1443",
     "10.1002/fld.1474",
     "10.1002/fld.1923",
@@ -1887,47 +4095,138 @@
     "10.1002/nme.1620320604",
     "10.1002/nme.1998",
     "10.1002/nme.2579",
+    "10.1002/nme.5164",
     "10.1002/nme.70039",
     "10.1002/nme.76",
     "10.1002/nme.959",
     "10.1002/nme.967",
+    "10.1002/num.1690020304",
     "10.1006/jcph.1994.1034",
     "10.1007/3-540-34596-5_1",
+    "10.1007/978-0-387-70914-7",
+    "10.1007/978-1-4471-3467-1",
     "10.1007/978-1-4612-4288-8",
+    "10.1007/978-1-4614-5838-8",
     "10.1007/978-1-4757-5592-3",
+    "10.1007/978-3-030-56750-7_35",
+    "10.1007/978-3-030-56750-7_5",
+    "10.1007/978-3-030-56750-7_56",
+    "10.1007/978-3-030-56750-7_8",
+    "10.1007/978-3-030-95025-5_11",
+    "10.1007/978-3-030-95025-5_26",
+    "10.1007/978-3-030-95025-5_30",
+    "10.1007/978-3-030-95025-5_4",
+    "10.1007/978-3-031-50769-4_13",
+    "10.1007/978-3-031-50769-4_22",
+    "10.1007/978-3-031-50769-4_25",
+    "10.1007/978-3-032-17810-7_5",
+    "10.1007/978-3-319-02099-0",
+    "10.1007/978-3-319-05789-7_24",
+    "10.1007/978-3-319-05789-7_27",
+    "10.1007/978-3-319-05789-7_29",
+    "10.1007/978-3-319-05789-7_46",
+    "10.1007/978-3-319-05789-7_55",
+    "10.1007/978-3-319-18827-0_20",
+    "10.1007/978-3-319-18827-0_24",
+    "10.1007/978-3-319-18827-0_65",
+    "10.1007/978-3-319-52389-7_11",
+    "10.1007/978-3-319-52389-7_32",
+    "10.1007/978-3-319-93873-8_10",
+    "10.1007/978-3-319-93873-8_11",
+    "10.1007/978-3-319-93873-8_13",
+    "10.1007/978-3-319-93873-8_35",
+    "10.1007/978-3-322-85997-6_11",
+    "10.1007/978-3-540-34469-8_21",
+    "10.1007/978-3-540-46375-7_5",
+    "10.1007/978-3-642-11304-8_11",
+    "10.1007/978-3-642-11304-8_51",
+    "10.1007/978-3-642-11304-8_9",
+    "10.1007/978-3-642-22061-6_10",
+    "10.1007/978-3-642-35275-1_22",
+    "10.1007/978-3-642-35275-1_56",
+    "10.1007/978-3-642-35275-1_57",
     "10.1007/978-3-642-50665-9",
+    "10.1007/978-3-642-55856-6_51",
+    "10.1007/978-3-642-65161-8",
+    "10.1007/978-3-642-84108-8",
     "10.1007/978-3-662-02427-0",
+    "10.1007/978-94-011-4647-0_11",
     "10.1007/b137868",
     "10.1007/b98874",
+    "10.1007/bf01066482",
     "10.1007/bf01385617",
     "10.1007/bf01385707",
+    "10.1007/bf01385742",
     "10.1007/bf01388699",
     "10.1007/bf01389538",
     "10.1007/bf01396415",
+    "10.1007/bf01397683",
+    "10.1007/bf01398883",
+    "10.1007/bf01398917",
     "10.1007/bf01399311",
+    "10.1007/bf01400311",
     "10.1007/bf01409783",
     "10.1007/bf01410102",
+    "10.1007/bf01442544",
     "10.1007/bf01462238",
     "10.1007/bf02162087",
     "10.1007/bf02242278",
     "10.1007/bf02551235",
+    "10.1007/bf02576357",
+    "10.1007/bf02679107",
+    "10.1007/bf03322582",
+    "10.1007/s00211-009-0261-3",
+    "10.1007/s00211-013-0576-y",
+    "10.1007/s00211-015-0700-2",
+    "10.1007/s00211-021-01251-2",
+    "10.1007/s00211-022-01288-x",
+    "10.1007/s00211-022-01318-8",
     "10.1007/s002110050115",
+    "10.1007/s002110050189",
+    "10.1007/s002110050243",
     "10.1007/s00466-006-0066-5",
     "10.1007/s00466-006-0084-3",
     "10.1007/s00466-008-0255-5",
+    "10.1007/s10013-018-0316-9",
+    "10.1007/s10444-016-9475-y",
+    "10.1007/s10543-020-00823-2",
+    "10.1007/s10915-008-9234-4",
+    "10.1007/s10915-020-01133-z",
+    "10.1007/s10915-020-01249-2",
+    "10.1007/s10915-020-01394-8",
+    "10.1007/s10915-021-01631-8",
+    "10.1007/s10915-021-01640-7",
+    "10.1007/s11075-014-9884-2",
+    "10.1007/s11075-020-00949-y",
+    "10.1007/s11075-022-01445-1",
+    "10.1007/s11425-008-0103-2",
+    "10.1007/s11464-012-0191-8",
     "10.1007/s11831-015-9143-2",
+    "10.1007/s42985-020-00019-x",
     "10.1007/s44379-026-00058-y",
+    "10.1016/0009-2614(95)00541-b",
+    "10.1016/0021-9991(80)90005-4",
+    "10.1016/0021-9991(81)90105-4",
+    "10.1016/0021-9991(82)90063-8",
+    "10.1016/0021-9991(84)90018-4",
+    "10.1016/0021-9991(84)90128-1",
+    "10.1016/0021-9991(85)90010-5",
     "10.1016/0021-9991(89)90213-1",
     "10.1016/0024-3795(74)90066-4",
+    "10.1016/0024-3795(87)90168-6",
     "10.1016/0024-3795(89)90719-2",
+    "10.1016/0024-3795(92)90407-2",
     "10.1016/0024-3795(92)90444-f",
     "10.1016/0041-5553(62)90031-9",
+    "10.1016/0045-7825(83)90045-2",
     "10.1016/0045-7825(86)90094-0",
     "10.1016/0045-7825(92)90060-w",
     "10.1016/0045-7825(95)92707-9",
     "10.1016/0045-7949(80)90136-4",
     "10.1016/0045-7949(88)90004-1",
     "10.1016/0045-7949(89)90046-1",
+    "10.1016/0167-8191(85)90003-1",
+    "10.1016/0168-9274(86)90019-x",
     "10.1016/0893-9659(88)90097-3",
     "10.1016/0899-8248(90)90014-2",
     "10.1016/b978-0-12-100560-3.50023-8",
@@ -1935,6 +4234,14 @@
     "10.1016/b978-0-12-141050-6.50009-x",
     "10.1016/b978-0-12-141050-6.50023-4",
     "10.1016/b978-0-12-407475-0.50022-x",
+    "10.1016/j.apnum.2007.01.015",
+    "10.1016/j.apnum.2013.12.001",
+    "10.1016/j.cam.2014.03.031",
+    "10.1016/j.cam.2019.03.016",
+    "10.1016/j.camwa.2016.07.024",
+    "10.1016/j.camwa.2019.08.019",
+    "10.1016/j.camwa.2021.01.017",
+    "10.1016/j.camwa.2021.07.011",
     "10.1016/j.cma.2003.09.006",
     "10.1016/j.cma.2003.09.027",
     "10.1016/j.cma.2004.01.024",
@@ -1958,6 +4265,10 @@
     "10.1016/j.cma.2017.02.006",
     "10.1016/j.cma.2018.01.003",
     "10.1016/j.cma.2019.112810",
+    "10.1016/j.cma.2020.112846",
+    "10.1016/j.cma.2020.113162",
+    "10.1016/j.cma.2021.113694",
+    "10.1016/j.cma.2022.115006",
     "10.1016/j.cma.2022.115783",
     "10.1016/j.cma.2024.117586",
     "10.1016/j.cma.2025.118319",
@@ -1980,10 +4291,26 @@
     "10.1016/j.compstruc.2009.09.003",
     "10.1016/j.compstruc.2009.12.006",
     "10.1016/j.compstruc.2016.04.001",
+    "10.1016/j.crhy.2014.04.005",
+    "10.1016/j.crma.2006.03.024",
     "10.1016/j.jcp.2003.08.010",
     "10.1016/j.jcp.2006.01.032",
     "10.1016/j.jcp.2007.03.024",
+    "10.1016/j.jcp.2007.04.017",
+    "10.1016/j.jcp.2011.08.007",
+    "10.1016/j.jcp.2012.01.025",
+    "10.1016/j.jcp.2013.01.039",
+    "10.1016/j.jcp.2014.02.015",
+    "10.1016/j.jcp.2015.11.040",
+    "10.1016/j.jcp.2016.02.048",
+    "10.1016/j.jcp.2018.03.011",
+    "10.1016/j.jcp.2020.109706",
+    "10.1016/j.jcp.2021.110357",
+    "10.1016/j.jcp.2021.110887",
+    "10.1016/j.jcp.2021.110914",
+    "10.1016/j.jcp.2022.110980",
     "10.1016/j.jmaa.2005.05.077",
+    "10.1016/j.laa.2024.04.003",
     "10.1016/s0045-7825(00)00204-8",
     "10.1016/s0045-7825(00)00378-9",
     "10.1016/s0045-7825(00)00381-9",
@@ -1993,6 +4320,7 @@
     "10.1016/s0045-7825(03)00312-8",
     "10.1016/s0045-7825(97)00146-1",
     "10.1016/s0045-7825(97)00216-8",
+    "10.1016/s0045-7825(99)00228-5",
     "10.1016/s0045-7949(02)00409-1",
     "10.1016/s0096-3003(97)10157-6",
     "10.1016/s0167-739x(00)00072-8",
@@ -2005,32 +4333,62 @@
     "10.1017/cbo9780511615115",
     "10.1017/s0962492900002385",
     "10.1017/s0962492900002427",
+    "10.1017/s0962492922000034",
+    "10.1017/s0962492924000072",
+    "10.1021/ct400280b",
+    "10.1021/jp9716997",
     "10.1023/a:1011521413158",
+    "10.1023/b:bitn.0000014563.33622.1d",
     "10.1038/s42254-024-00712-5",
     "10.1038/s42256-021-00302-5",
     "10.1038/s42256-023-00761-y",
     "10.1038/s42256-024-00844-4",
     "10.1038/s43588-024-00643-2",
     "10.1038/s43588-026-00974-2",
+    "10.1039/p29930000799",
+    "10.1051/m2an/1998320101071",
+    "10.1051/m2an/2014043",
+    "10.1051/m2an/2018041",
+    "10.1051/m2an/2019050",
+    "10.1051/m2an/2020083",
+    "10.1051/m2an:1999161",
     "10.1051/m2an:2003049",
+    "10.1051/proc/201861093",
     "10.1061/jmcea3.0000098",
     "10.1063/1.1721447",
+    "10.1063/1.3056800",
+    "10.1063/1.4816767",
+    "10.1063/1.4901304",
     "10.1080/00207169208804106",
     "10.1080/10556789208805512",
     "10.1080/10556789508805629",
     "10.1090/conm/204/02620",
     "10.1090/conm/218/03034",
     "10.1090/conm/218/03035",
+    "10.1090/crmp/021/10",
+    "10.1090/mcom/3127",
+    "10.1090/mcom/3293",
+    "10.1090/mcom/3772",
     "10.1090/psapm/006/0084178",
+    "10.1090/qam/44225",
+    "10.1090/s0002-9947-1956-0084194-4",
     "10.1090/s0025-5718-04-01646-1",
+    "10.1090/s0025-5718-08-02145-5",
+    "10.1090/s0025-5718-1965-0178586-1",
     "10.1090/s0025-5718-1965-0198670-6",
     "10.1090/s0025-5718-1967-0224273-2",
     "10.1090/s0025-5718-1974-0343581-1",
     "10.1090/s0025-5718-1976-0421102-4",
     "10.1090/s0025-5718-1977-0431719-x",
+    "10.1090/s0025-5718-1982-0637287-3",
     "10.1090/s0025-5718-1983-0701623-0",
+    "10.1090/s0025-5718-1986-0829613-0",
     "10.1090/s0025-5718-1986-0842125-3",
+    "10.1090/s0025-5718-1987-0890250-4",
     "10.1090/s0025-5718-1987-0906174-x",
+    "10.1090/s0025-5718-1988-0930226-2",
+    "10.1090/s0025-5718-1988-0935071-x",
+    "10.1090/s0025-5718-1989-0970699-3",
     "10.1090/s0025-5718-1990-1023042-6",
     "10.1090/s0025-5718-1991-1052086-4",
     "10.1090/s0025-5718-1991-1079008-4",
@@ -2039,46 +4397,104 @@
     "10.1090/s0025-5718-1993-1146834-4",
     "10.1090/s0025-5718-1993-1176705-9",
     "10.1090/s0894-0347-02-00398-3",
+    "10.1093/imanum/draa080",
+    "10.1093/imanum/drm011",
     "10.1093/oso/9780198501787.001.0001",
     "10.1109/tc.1981.1675756",
     "10.1109/tcsvt.2013.2244797",
     "10.1115/1.2746378",
     "10.1115/1.2900803",
     "10.1115/1.3059565",
+    "10.1137/0149099",
+    "10.1137/05063790x",
+    "10.1137/060652610",
     "10.1137/0611029",
     "10.1137/070710469",
     "10.1137/0714055",
     "10.1137/0716027",
     "10.1137/0716047",
+    "10.1137/0718033",
     "10.1137/0720004",
     "10.1137/0720023",
     "10.1137/0720045",
     "10.1137/0720066",
     "10.1137/0721045",
     "10.1137/0723075",
+    "10.1137/0724027",
+    "10.1137/0725003",
+    "10.1137/0725069",
+    "10.1137/0727021",
     "10.1137/0727092",
     "10.1137/0729020",
     "10.1137/0729060",
+    "10.1137/0730021",
+    "10.1137/080713653",
+    "10.1137/080728536",
     "10.1137/0901029",
     "10.1137/0905045",
     "10.1137/0907058",
     "10.1137/090750354",
+    "10.1137/090781632",
+    "10.1137/0910063",
     "10.1137/0911026",
     "10.1137/0913013",
     "10.1137/0913032",
     "10.1137/0917057",
+    "10.1137/1.9780898717907",
     "10.1137/1.9780898718003",
     "10.1137/1.9780898719468",
+    "10.1137/1.9781611970425",
     "10.1137/1.9781611970944",
     "10.1137/1.9781611971026",
     "10.1137/1.9781611971057",
+    "10.1137/1.9781611971309",
+    "10.1137/1.9781611972030",
+    "10.1137/1.9781611972597",
+    "10.1137/1.9781611974065",
+    "10.1137/1.9781611976908",
+    "10.1137/1.9781611978025",
+    "10.1137/100796376",
+    "10.1137/100803316",
+    "10.1137/100804036",
+    "10.1137/100804644",
     "10.1137/1019005",
     "10.1137/1021091",
     "10.1137/1031003",
     "10.1137/1034116",
+    "10.1137/110837218",
+    "10.1137/110842995",
+    "10.1137/120871985",
+    "10.1137/130917144",
+    "10.1137/130933915",
+    "10.1137/130946125",
+    "10.1137/140961857",
+    "10.1137/140980491",
+    "10.1137/15m1010154",
+    "10.1137/15m1021659",
+    "10.1137/15m104582x",
+    "10.1137/15m1053943",
+    "10.1137/16m1060066",
+    "10.1137/16m1065215",
     "10.1137/16m1082020",
+    "10.1137/16m109781x",
+    "10.1137/17m1115885",
+    "10.1137/18m1192093",
+    "10.1137/18m1196170",
+    "10.1137/18m122114x",
+    "10.1137/18m1230906",
+    "10.1137/19m125858x",
+    "10.1137/19m1272512",
+    "10.1137/19m1294071",
+    "10.1137/19m1299062",
+    "10.1137/20m1342161",
+    "10.1137/20m1349667",
+    "10.1137/20m1359997",
+    "10.1137/20m1365958",
+    "10.1137/20m1381757",
     "10.1137/s003614290139559x",
+    "10.1137/s0036142902401281",
     "10.1137/s0036142903425409",
+    "10.1137/s0036142994275743",
     "10.1137/s0036142995291019",
     "10.1137/s0036144593251710",
     "10.1137/s0036144596306800",
@@ -2086,18 +4502,27 @@
     "10.1137/s1064827502412887",
     "10.1137/s1064827595286797",
     "10.1137/s1064827596305337",
+    "10.1137/s106482759732678x",
     "10.1137/s1064827599352495",
     "10.1142/s0218202507002170",
     "10.1142/s021820259500005x",
     "10.1142/s0218202596000183",
+    "10.1142/s0218396x05002803",
     "10.1142/s0219876204000204",
     "10.1145/318789.318895",
     "10.1145/355887.355890",
     "10.1145/355945.355954",
     "10.1145/55364.55391",
+    "10.1190/segam2014-1275.1",
     "10.1214/aoms/1177729893",
+    "10.1287/moor.1.2.165",
     "10.12989/imm.2008.1.1.033",
     "10.1371/journal.pcbi.1013550",
+    "10.1515/crll.1905.129.63",
+    "10.1553/etna_vol48s156",
+    "10.1553/etna_vol49s210",
+    "10.21236/ad0705364",
+    "10.21236/ada199806",
     "10.2140/pjm.1966.16.1",
     "10.2307/1968944",
     "10.2307/2006065",
@@ -2106,14 +4531,21 @@
     "10.2307/2008789",
     "10.2307/2938660",
     "10.2307/2938661",
+    "10.2478/v10006-007-0032-1",
     "10.2514/1.3660",
     "10.2514/2.7555",
     "10.2514/3.1483",
     "10.2514/3.25229",
+    "10.2514/6.1983-1949",
     "10.2514/6.2000-2328",
     "10.4171/zaa/380",
+    "10.4208/cicp.oa-2018-0063",
+    "10.4208/cicp.oa-2020-0169",
+    "10.4208/nmtma.2013.1217nm",
     "10.5194/gmd-16-7375-2023",
-    "10.6028/jres.049.044"
+    "10.5479/sil.52126.39088015628399",
+    "10.6028/jres.049.044",
+    "10.6028/jres.051.038"
   ],
   "unresolved": [
     "10.2307/2008314",

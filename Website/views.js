@@ -11,7 +11,7 @@ function proof(){
  $('levelProof').value=level;
  $('levelProof').onchange=e=>{level=e.target.value;if(level==='review'&&!byId[selected].review){branch='';$('branch').value='';selected=modules.Refresh.focus;detail(selected);}paint();};
  $('tech').checked=tech;$('branch').value=branch;$('kind').value=kind;$('scope').checked=scope!=='all';
- $('branch').onchange=e=>{branch=e.target.value;selected=branch?modules[branch].focus:modules.Coupling.focus;reset();paint();detail(selected);};
+ $('branch').onchange=e=>{branch=e.target.value;selected=branch?modules[branch].focus:modules.Schwarz.focus;reset();paint();detail(selected);};
  $('kind').onchange=e=>{kind=e.target.value;paint();};
  $('tech').onchange=e=>{tech=e.target.checked;if(!tech&&byId[selected].generated){selected=modules[byId[selected].module].focus;detail(selected);}paint();};
  $('scope').onchange=e=>{scope=e.target.checked?'path':'all';paint();};
@@ -57,24 +57,52 @@ function tree(){
 function concept(){
  start('从子域求解到误差控制','03 / Mathematical routes',[[concepts.length,'概念联系'],[Object.keys(modules).length,'模块']]);
  controls.innerHTML='<small>箭头由人工整理。点选模块可跳转到 Lean 证明。</small>';
- const pos={Schur:[110,70],Interface:[347,70],MatrixEnergy:[588,70],Assembly:[976,70],Refresh:[812,148],
+ const priorPos={Schur:[110,70],Interface:[347,70],MatrixEnergy:[588,70],Assembly:[976,70],Refresh:[812,148],
   Guard:[660,222],Pair:[976,222],Bar:[347,259],Projection:[110,361],Stable:[110,511],
   Many:[110,662],Coupling:[660,388],Error:[347,673],Robust:[347,480],Modes:[660,673],
   Vector:[603,543],Sensitivity:[800,535],Acceleration:[1002,388],Multisecant:[1002,552]};
+ const pos={Poisson:[119,170],Schwarz:[402,170],Parallel:[687,170],Robin:[992,170],Maximum:[119,56],
+   Transmission:[402,284],Dual:[992,284],Conventions:[119,284],Strips:[402,56],Alternating:[687,56],
+   ...Object.fromEntries(Object.entries(priorPos).map(([k,[x,y]])=>[k,[x,y+334]]))};
  let draw='<defs><marker id="ca" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#93a6ae" d="M0 0L7 3.5L0 7Z"/></marker></defs>';
  for(const {source,target,evidence} of concepts){
   const [x,y]=pos[source],[u,v]=pos[target],angle=Math.atan2(v-y,u-x);
   let a=Math.cos(angle),b=Math.sin(angle),d=Math.min(89/Math.abs(a),36/Math.abs(b));
-  if(source==='Multisecant'&&target==='Guard')draw+='<path d="M913 552 C894 536 932 222 752 222" fill="none" stroke="#93a6ae" stroke-width="2" marker-end="url(#ca)"/>';
+  if(source==='Multisecant'&&target==='Guard')draw+='<path transform="translate(0,334)" d="M913 552 C894 536 932 222 752 222" fill="none" stroke="#93a6ae" stroke-width="2" marker-end="url(#ca)"/>';
   else draw+='<path d="M'+x+' '+y+'L'+(u-a*(d+2))+' '+(v-b*(d+2))+'" fill="none" stroke="#93a6ae" stroke-width="2" marker-end="url(#ca)"><title>'+esc(evidence)+'</title></path>';
  }
  for(let [m,[x,y]] of Object.entries(pos))draw+='<g role="button" tabindex="0" aria-label="'+names[m]+'" class="topic" data-m="'+m+'" transform="translate('+x+' '+y+')">'+
   '<rect x="-89" y="-36" width="178" height="72" rx="8" stroke="'+palette[m]+'" stroke-width="1.6" fill="white"/>'+
   '<text y="-3" text-anchor="middle" font-size="18" fill="'+palette[m]+'" font-weight="600">'+names[m]+'</text>'+
   '<text y="20" text-anchor="middle" font-size="14" fill="#547080">'+m+'</text></g>';
- diagram(draw,1120,748,'箭头表示建议阅读顺序，可与证明层交叉核对。');
+ diagram(draw,1120,1082,'箭头表示建议阅读顺序，可与证明层交叉核对。');
  const set=m=>modulePanel(m,concepts.filter(e=>e.target===m||e.source===m).map(e=>names[e.source]+' → '+names[e.target]+' · '+e.evidence).join('<br>'));
- set('Interface');canvas.querySelectorAll('[data-m]').forEach(el=>el.onclick=()=>{if(!moved)set(el.dataset.m);});
+ set('Poisson');canvas.querySelectorAll('[data-m]').forEach(el=>el.onclick=()=>{if(!moved)set(el.dataset.m);});
+}
+function classic(){
+ const groups=DATA.classics, keys=toArray(groups.map(g=>g.source));
+ start('经典域分解 · 原文与证明','04 / Classical sources',[
+   [groups.length,'命题组'],[groups.flatMap(g=>g.theorems).length,'定理'],[groups.flatMap(g=>g.definitions).length,'定义']]);
+ controls.innerHTML='<div class="find"><input type="search" id="needle" placeholder="搜 Schwarz、通量、H2 或 Lean 名称" aria-label="搜索经典命题"></div>'+
+   '<select id="original" aria-label="选择来源">'+option('','所有来源')+join(keys.map(k=>option(k,(refs[k].year||'Mathlib')+' · '+refs[k].title.split(' · ').at(-1).slice(0,28))))+'</select>';
+ function openGroup(g){
+  canvas.querySelectorAll('[data-result]').forEach(b=>b.classList.toggle('active',b.dataset.result===g.id));
+  panel.innerHTML='<div class="row"><span class="pill">✓ Lean 已复核</span><span class="tag">'+esc(g.module)+' / '+esc(g.id)+'</span></div>'+
+   '<h2>'+esc(g.title)+'</h2><p>'+esc(g.conditions)+'</p><h3>原文位置</h3>'+sourceCard(refs[g.source])+
+   '<p>'+esc(g.locator)+'</p><h3>本项目证明的范围</h3><p>'+esc(g.scope)+'</p>'+
+   '<hr><h3>进入 Lean 声明 · '+g.items.length+'</h3>'+join(g.items.map(id=>related(id)));
+  panel.scrollTop=0;
+ }
+ function list(){
+  const q=$('needle').value.trim().toLowerCase(),source=$('original').value;
+  const out=groups.filter(g=>(!source||source===g.source)&&[g.title,g.id,g.locator,g.conditions,g.scope,refs[g.source].title,...g.items].join(' ').toLowerCase().includes(q));
+  canvas.innerHTML='<div class="papers">'+(join(out.map(g=>'<button data-result="'+esc(g.id)+'"><span>'+esc(g.id)+'</span><b>'+esc(g.title)+'<small>'+esc(refs[g.source].year||'Mathlib')+' · '+esc(g.locator)+'</small></b><span class="tag">'+esc(names[g.module])+'</span></button>'))||'<p>无匹配命题。</p>')+'</div>';
+  caption.textContent='显示 '+out.length+' 组，按数学推导排列。编号为本项目索引，原文定位与适用范围见详情。';
+  canvas.scrollTop=0;
+  if(out.length)openGroup(out[0]);else panel.innerHTML='';
+  canvas.querySelectorAll('[data-result]').forEach((b,i)=>b.onclick=()=>{openGroup(out[i]);if(innerWidth<=880)panel.scrollIntoView({block:'start'});});
+ }
+ $('needle').oninput=$('original').onchange=list;list();
 }
 const registry=Object.values(refs);
 const bookList=books.map(b=>({...b,id:b.doi,level:'DOI 元数据',url:'https://doi.org/'+encodeURI(b.doi).replaceAll('#','%23'),location:b.venue}));
@@ -93,7 +121,7 @@ function paperInfo(id){
  panel.scrollTop=0;
 }
 function bibliography(){
- start('文献与引用','04 / Reading & citation index',[[registry.length,'阅读索引'],[books.length,'DOI 条目'],[cites.length,'引文记录']]);
+ start('文献与引用','05 / Reading & citation index',[[registry.length,'阅读索引'],[books.length,'DOI 条目'],[cites.length,'引文记录']]);
  controls.innerHTML='<div class="find"><input type="search" id="query" placeholder="标题、作者、DOI 或关键字" aria-label="搜索文献"></div>'+
  '<select id="level" aria-label="阅读深度">'+option('','所有证据')+join(toArray(papers.map(r=>r.level)).map(k=>option(k,k)))+'</select>'+
  '<select id="year" aria-label="出版年">'+option('','所有年份')+join(toArray(papers.map(r=>r.year).filter(Boolean)).sort().map(y=>option(y,y)))+'</select>';

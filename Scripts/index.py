@@ -95,6 +95,29 @@ def index():
         assert claim["source"] in refs
         if claim["relation"]=="direct_library_use":
             assert claim["locator"] in next(r["bodyRefs"] for r in raw if r["id"]==key)
+    # One research result can involve several definitions, local lemmas and final theorems.
+    groups=data("Blueprint/classic.json")
+    seen=set()
+    mapping=[]
+    group_ids={g["id"] for g in groups}
+    assert len(groups)==len(group_ids)
+    named_kinds={r["id"]:r["kind"] for r in raw if r["line"]}
+    for gr in groups:
+        ids=gr["items"]
+        assert gr["source"] in refs and gr["scope"] and gr["locator"] and ids
+        assert len(set(ids))==len(ids) and not seen.intersection(ids)
+        assert all(item in named and item in reviews and item.startswith("DDM."+gr["module"]+".")
+                   and alignment[item]["group"]==gr["id"] for item in ids)
+        seen.update(ids)
+        mapping.append(dict(**gr,status="kernel_checked",
+                    theorems=[i for i in ids if named_kinds[i]=="theorem"],
+                    definitions=[i for i in ids if named_kinds[i]=="definition"]))
+    assert seen=={r["id"] for r in raw if r["line"] and r["module"][4:] in {g["module"] for g in groups}}
+    assert all(not x.get("group") or k in seen for k,x in alignment.items())
+    assert all(not ref.get("sha256") or (re.fullmatch("[a-f0-9]{64}",ref["sha256"])
+               and ref["pages"]>0) for ref in refs.values())
+    emit("Verification/formalization.json",dict(project="Lean-DDM",scope="classical track",
+        commit=evidence["commit"],sources="../References/reading.json",mapping=mapping))
     records=[]
     by_id={r["id"]:r for r in raw}
     labels={r["id"]:r for r in compact}
@@ -111,7 +134,9 @@ def index():
             verification_log="Verification/build.txt",replay="Verification/replay.txt",
             title_en=a.split(".")[-1],related_sources=sources,
             source_status=alignment.get(a,{}).get("relation","background_only"),
-            crosswalk=alignment.get(a),source_theorem_number=None,year=None,
+            crosswalk=alignment.get(a),source_theorem_number=alignment.get(a,{}).get("exact_source_theorem"),
+            source_locator=alignment.get(a,{}).get("locator"),group=alignment.get(a,{}).get("group"),
+            year=refs[alignment[a]["source"]]["year"] if a in alignment else None,
             proof_summary=reviews[a]["argument"] if a in reviews else modules[module]["desc"],
             summary_scope="declaration" if a in reviews else "module",
             upstream=sorted(incoming[a]),downstream=sorted(outgoing[a])))
@@ -128,7 +153,7 @@ def index():
     graph=dict(direction="prerequisite_to_dependent",nodes=compact,edges=edges,
                recursion=loops,topological_order=order,commit=evidence["commit"])
     emit("dependency_graph.json",graph)
-    emit("TheoremInventory.json",dict(version=1,scope="named declarations",sources=refs,records=records))
+    emit("TheoremInventory.json",dict(version=2,scope="named declarations",sources=refs,records=records))
     emit("References/history.json",dict(direction="cited_to_citing",edges=history,
         nodes=sorted(dois | set(bib["unresolved"])),unresolved=bib["unresolved"]))
     xml=ET.Element("graphml",xmlns="http://graphml.graphdrawing.org/xmlns")
