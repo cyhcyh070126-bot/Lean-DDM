@@ -12,8 +12,11 @@ from vertical import render
 rows = {
     "DDM": ("Lean library", 555, 165),
     "DDM.Coupling": ("FEM + operator", 624, 284),
-    "DDM.Interface": ("Dirichlet-Neumann", 396, 389),
-    "DDM.Pair": ("Two-component test", 790, 486),
+    "DDM.Assembly": ("Trace assembly", 301, 245),
+    "DDM.MatrixEnergy": ("Energy safeguard", 423, 337),
+    "DDM.Many": ("Finite subspaces", 755, 410),
+    "DDM.Interface": ("Dirichlet-Neumann", 346, 470),
+    "DDM.Pair": ("Two-component test", 830, 535),
     "DDM.Stable": ("Stable splitting", 315, 595),
     "DDM.Modes": ("Robin & modal bounds", 685, 646),
     "DDM.Multisecant": ("Multisecant IQN", 504, 740),

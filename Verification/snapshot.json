@@ -1,14 +1,17 @@
 {
-  "commit": "bf790bac500e8bf6582d5c3a2eab12154940a39c",
+  "commit": "61bd743cc68862c16c69b46d4590da96934e5283",
   "lean": "leanprover/lean4:v4.36.0",
   "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "sources": {
     "DDM.Acceleration": "836afa38f4c6cc713477796d87fae68e107742048df1a181449f43751bad33a7",
+    "DDM.Assembly": "784ce352df552a193a06543ab30e492ec0dad438d31de81c22bf15f5826c4840",
     "DDM.Bar": "3e25a5a5504e31320f1af423230ac4cc94efdd53ae8f979bb7cbc0789ee1aaf1",
     "DDM.Coupling": "3bd16d097ce4115f03ca55eafc8acf342f9a07cf5bd656aac870ea9019f61835",
     "DDM.Error": "d4eb44b5aaf7f91cdedb762428705e0637b74df8c0c9d9813ee52e92eeca8878",
     "DDM.Guard": "622ba3dcea00954c862383c0c886e24bfead3867a0cb32966c2b190ffab09e0c",
     "DDM.Interface": "b9bf15396ab2ee3a39a6a24bc659d4506897339ad3222b0cc8ac19770925a4a0",
+    "DDM.Many": "db0da3642e78d64beba12dd3196c47bcfbe3db3570aefd32ce6222537476fadc",
+    "DDM.MatrixEnergy": "feff655ad936dfed5675662a06b1d185df1642972a94029a69ae65ef3697eeba",
     "DDM.Modes": "4604e21abd4309463155d224d81e4b74922b78e6db11969d4d7972f6bb440164",
     "DDM.Multisecant": "63651e0a039108a27f07a7b0323c23f5b7ee567fc98b15ff5080284e1a103b2f",
     "DDM.Pair": "953a089c742d9d2830903d8a92b98849cd6d029aa69a8c212bb28d5f2efb4286",
@@ -17,6 +20,6 @@
     "DDM.Schur": "4c5dc4d3a53e112f60363b5df4d2fdc5a5a41ea907a6bd5e34e2bf653740a216",
     "DDM.Stable": "60cb12b021b5a495dfd52c59d52daf360175ba27ae3157abbd363ef934bf21ff",
     "DDM.Vector": "6fe45e76f539f1a85f7511ead9a32dcf87f7e38845ac3a285253f59798c715af",
-    "DDM": "630e847fa62e471bd94f2ec293d49f5da7298ed42b5a7168fb516957de09d198"
+    "DDM": "570195100916ab7cc5f40e72b330813d274fe923cadedfe9adf1d018bdd49dd3"
   }
 }

@@ -1,6 +1,9 @@
 lake env leanchecker -v DDM.Acceleration
 replaying DDM.Acceleration
 exit 0
+lake env leanchecker -v DDM.Assembly
+replaying DDM.Assembly
+exit 0
 lake env leanchecker -v DDM.Bar
 replaying DDM.Bar
 exit 0
@@ -15,6 +18,12 @@ replaying DDM.Guard
 exit 0
 lake env leanchecker -v DDM.Interface
 replaying DDM.Interface
+exit 0
+lake env leanchecker -v DDM.Many
+replaying DDM.Many
+exit 0
+lake env leanchecker -v DDM.MatrixEnergy
+replaying DDM.MatrixEnergy
 exit 0
 lake env leanchecker -v DDM.Modes
 replaying DDM.Modes

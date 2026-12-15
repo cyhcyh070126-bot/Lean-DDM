@@ -44,6 +44,53 @@ def apply(A,x):
 def sq(x):
     return sum(v*v for v in x)
 
+def matrix_checks():
+    """Non-commuting 2x2 matrices. Here 4N-A is positive definite."""
+    N=((3,1),(1,2))
+    D=((2,-1),(-1,2))
+    A=((5,0),(0,4))
+    def energy(M,x):
+        return sum(a*b for a,b in zip(x,apply(M,x)))
+    def normN(x):
+        return energy(N,x)
+    def inverse(x):
+        return ((2*x[0]-x[1])/5,(3*x[1]-x[0])/5)
+    assert apply(N,apply(D,(1,0)))!=apply(D,apply(N,(1,0)))
+    assert 4*2-3*3 < 0  # 3N-A has entries (4,3,2) and would fail this test.
+    # Hence take Lambda=4. The leading minor of 4N-A is 7, determinant 12.
+    L=Q(4)
+    assert 7*4-4**2>0
+    accept=reject=0
+    grid=list(product(map(Q,range(-2,3)),repeat=2))
+    for eta in (Q(0),Q(1,4),Q(3,4)):
+        omega=(1-eta**2)/L
+        q=1-omega*(2*(1-eta)-omega*L)/(1+eta)**2
+        for e,delta in product(grid,repeat=2):
+            w=inverse(apply(A,e))
+            t=inverse(delta)
+            v=plus(w,t)
+            ok=normN(t)<=eta**2*normN(v)
+            assert ok==(normN(diff(scale(1-eta**2,v),w))<=eta**2*normN(w))
+            accept+=int(ok)
+            reject+=int(not ok)
+            after=diff(e,scale(omega,v if ok else w))
+            assert energy(A,after)<=(1-omega)*energy(A,e)<=q*energy(A,e)
+    # Adversarial proportional family. Equality in the relative test
+    # gives a period-two cycle precisely at the excluded endpoint.
+    L,eta=Q(3),Q(1,4)
+    omega=2*(1-eta)/L
+    x=(Q(1),Q(-2))
+    history=[x]
+    for _ in range(4):
+        delta=scale(eta*L/(1-eta),apply(N,x))
+        v=inverse(plus(scale(L,apply(N,x)),delta))
+        assert normN(inverse(delta))==eta**2*normN(v)
+        x=diff(x,scale(omega,v))
+        assert x==scale(-1,history[-1])
+        history.append(x)
+    return dict(noncommuting=dict(accepted=accept,fallback=reject),
+                endpoint=dict(Lambda=L,eta=eta,omega=omega,cycle=history))
+
 def study():
     D,N = rod(3,7),rod(1,5)
     f,z = Q(1), Q(1,4)
@@ -117,7 +164,7 @@ def study():
         after=plus(plus(y,current),plus(apply(U,coeff),apply(R,coeff)))
         assert diff(apply(A,after),rhs)==scale(-1,delta)
     return dict(scope="exact rational synthetic examples, no trained model",
-                stiffness=[D,N],bar=cases,threshold_tests=dict(dn=dn,overlap=overlap,modes=modes),
+                matrix=matrix_checks(),stiffness=[D,N],bar=cases,threshold_tests=dict(dn=dn,overlap=overlap,modes=modes),
                 guard=trace,iqn=dict(rank=2,columns=3,coefficient_tests=3,
                                      zero_gap=True,true_residual=scale(-1,delta)))
 

@@ -1,5 +1,38 @@
 {
   "scope": "exact rational synthetic examples, no trained model",
+  "matrix": {
+    "noncommuting": {
+      "accepted": 973,
+      "fallback": 902
+    },
+    "endpoint": {
+      "Lambda": "3",
+      "eta": "1/4",
+      "omega": "1/2",
+      "cycle": [
+        [
+          "1",
+          "-2"
+        ],
+        [
+          "-1",
+          "2"
+        ],
+        [
+          "1",
+          "-2"
+        ],
+        [
+          "-1",
+          "2"
+        ],
+        [
+          "1",
+          "-2"
+        ]
+      ]
+    }
+  },
   "stiffness": [
     "3",
     "1"

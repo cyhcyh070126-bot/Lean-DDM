@@ -52,6 +52,7 @@ function sourceCard(r){
  return '<div class="related">'+link(r.url,r.title)+'<small>'+esc([r.year,r.level,r.location].filter(Boolean).join(' · '))+'</small></div>';
 }
 function select(id,goto=false){
+ if(goto&&mode!=='proof'){kind='all';scope='all';branch='';}
  if(!byId[id])return;
  selected=id;
  if(byId[id].generated)tech=true;
@@ -102,14 +103,14 @@ function diagram(contents,w,h,legend){
  transform();
 }
 const coord={
- Schur:[161,145],Interface:[408,100],Guard:[667,99],Pair:[879,145],
- Projection:[113,355],Stable:[148,546],Bar:[390,334],Coupling:[643,298],
- Multisecant:[893,341],Acceleration:[814,524],Modes:[620,609],
- Error:[306,594],Robust:[480,515],Vector:[667,452]};
-const palette={Schur:'#2e6ba0',Interface:'#2e6ba0',Guard:'#c54e32',Pair:'#c54e32',
+ Schur:[102,115],Interface:[289,107],MatrixEnergy:[497,108],Assembly:[714,70],
+ Guard:[774,222],Pair:[924,118],Projection:[92,310],Stable:[135,495],Many:[99,663],
+ Bar:[348,323],Coupling:[577,299],Multisecant:[912,356],Acceleration:[842,565],
+ Modes:[630,669],Error:[300,652],Robust:[459,512],Vector:[656,471]};
+const palette={MatrixEnergy:'#2e6ba0',Assembly:'#2e6ba0',Many:'#804b92',Schur:'#2e6ba0',Interface:'#2e6ba0',Guard:'#c54e32',Pair:'#c54e32',
  Projection:'#804b92',Stable:'#804b92',Bar:'#117c72',Coupling:'#117c72',Multisecant:'#ac671b',
  Acceleration:'#ac671b',Modes:'#5147a2',Error:'#5147a2',Robust:'#5147a2',Vector:'#5147a2'};
-const names={Schur:'静态凝聚',Interface:'反力平衡',Guard:'残差验收',Pair:'两自由度',
+const names={MatrixEnergy:'矩阵验收',Assembly:'多域装配',Many:'有限多空间',Schur:'静态凝聚',Interface:'反力平衡',Guard:'残差验收',Pair:'两自由度',
  Projection:'正交投影',Stable:'稳定分解',Bar:'一维 Schwarz',Coupling:'FEM–NO',Multisecant:'多列 IQN',Acceleration:'Aitken',Modes:'谱与 Robin',Error:'误差递推',Robust:'斜率扰动',Vector:'向量扰动'};
 function trace(edges,id,j){
  const adj={};for(const e of edges)(adj[e[j]]??=[]).push(e[1-j]);
@@ -127,7 +128,7 @@ function paint(){
   const list=visible.filter(n=>n.module===m).sort((a,b)=>a.rank-b.rank);
   if(!list.length)continue;
   let r=branch?232:Math.min(86,25+8.1*Math.sqrt(list.length));
-  if(branch){X=510;Y=340;}
+  if(branch){X=510;Y=373;}
   for(let [i,n] of list.entries()){
     const angle=i*2.39996+.84;const s=r*Math.sqrt((i+.16)/list.length);
     loc[n.id]=[X+s*Math.cos(angle)*(branch?1.47:1.18),Y+s*Math.sin(angle)*.92];
@@ -154,9 +155,9 @@ function paint(){
     '<circle r="'+(r+2.5)+'" fill="transparent"/><circle class="core" r="'+r+'" fill="'+(n.kind==='definition'&&!hot?'white':fill)+'" stroke="'+fill+'" stroke-width="2" opacity="'+(inPath?1:.77)+'"/></g>';
  }
  for(let [m,x,y] of labels){
-    content+='<text class="heading" data-m="'+m+'" text-anchor="middle" x="'+x+'" y="'+y+'" font-size="16" font-weight="600" stroke="white" stroke-width="5" paint-order="stroke" fill="'+palette[m]+'">'+names[m]+'</text>';
+    content+='<text class="heading" data-m="'+m+'" text-anchor="middle" x="'+x+'" y="'+y+'" font-size="17" font-weight="600" stroke="white" stroke-width="5" paint-order="stroke" fill="'+palette[m]+'">'+names[m]+'</text>';
  }
- diagram(content,1020,705,'<span style="color:#167869">● 上游</span><span style="color:#bd4f2b">● 下游</span> ○ 定义 · 虚线仅类型 · '+visible.length+' 节点 / '+shown.length+' 对');
+ diagram(content,1020,770,'<span style="color:#167869">● 上游</span><span style="color:#bd4f2b">● 下游</span> ○ 定义 · 虚线仅类型 · '+visible.length+' 节点 / '+shown.length+' 对');
  canvas.querySelectorAll('[data-n]').forEach(el=>{
    const n=byId[el.dataset.n];tip(el,n.title,n.id);
    el.onclick=()=>{if(!moved){$('tip').hidden=true;select(n.id);}};

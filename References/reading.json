@@ -158,5 +158,21 @@
     "url": "https://arxiv.org/abs/2103.16999",
     "level": "摘要",
     "location": "界面非线性预条件，待形式化"
+  },
+  {
+    "id": "ingrad",
+    "year": 2025,
+    "title": "Worst-case convergence analysis of relatively inexact gradient descent on smooth convex functions",
+    "url": "https://arxiv.org/html/2506.17145v1",
+    "level": "原文节选",
+    "location": "引言中的相对真实梯度约定，作为误差定义的比较对象"
+  },
+  {
+    "id": "survey",
+    "year": 2024,
+    "title": "Machine learning and domain decomposition methods — a survey",
+    "url": "https://doi.org/10.1007/s44207-024-00003-y",
+    "level": "书目",
+    "location": "学习型方法与域分解的交叉方向"
   }
 ]

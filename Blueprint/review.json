@@ -148,5 +148,45 @@
     "formula": "‖(T−ge)ⁿx‖ → 0",
     "assumptions": "向量统一界成立，0≤r<1，e(0)=0，L,g 非负。",
     "argument": "零点保持不动，逐步应用 Lipschitz 界，夹逼到零。"
+  },
+  "DDM.MatrixEnergy.closed_loop": {
+    "formula": "ωΛ < 2(1−η)  ⇒  Qₐ(xₙ−z) → 0",
+    "assumptions": "N 正定，D 半正定，A=N+D ≤ ΛN，Λ≥1，0≤η<1，ω>0。用 N 能量检验相对提议的误差，超限退回准确修正。",
+    "argument": "任意候选经筛选都满足验收式。展开能量得到统一因子 q<1，结合平衡唯一性和几何极限。"
+  },
+  "DDM.MatrixEnergy.obstruction": {
+    "formula": "ωΛ ≥ 2(1−η)  ⇒  存在不收敛的合格闭环",
+    "assumptions": "Λ≥1，η<1，任意 N 正定，初值非零，D=(Λ−1)N，零载荷。实际应用取 η≥0。",
+    "argument": "取 δ=ηΛNx/(1−η)。每步验收取等，更新因子 1−ωΛ/(1−η) 的绝对值不小于一。"
+  },
+  "DDM.MatrixEnergy.rate_range": {
+    "formula": "0 ≤ 1−ω[2(1−η)−ωΛ]/(1+η)² < 1",
+    "assumptions": "Λ≥1，η≥0，ω>0，ωΛ<2(1−η)。",
+    "argument": "正因子保证严格小于一，展开 (1−η−ω)²≥0 验证非负。"
+  },
+  "DDM.MatrixEnergy.rescaling": {
+    "formula": "Q(t)≤η²Q(v) ⇔ Q(t−η²v)≤η²Q(v−t)",
+    "assumptions": "N 正定，0≤η<1，Q=Qₙ。",
+    "argument": "展开两组能量，右侧不等式的差是左侧差的 1−η² 倍。"
+  },
+  "DDM.MatrixEnergy.matched_step": {
+    "formula": "ωΛ = 1−η²  ⇒  Qₐ(e⁺) ≤ (1−ω) Qₐ(e)",
+    "assumptions": "N 正定，D 半正定，A=N+D ≤ ΛN，N(v−t)=Ae，通过相对验收，ω>0。",
+    "argument": "展开能量，利用验收消去误差项，并用准确修正的能量控制原始误差。"
+  },
+  "DDM.Assembly.assembled_limit": {
+    "formula": "r₀(z) + ∑ᵢ rᵢ(z) = 0， Qₐ(xₙ−z) → 0",
+    "assumptions": "所有贡献已装配到同一坐标，N 正定，Dᵢ 半正定，A=N+∑Dᵢ ≤ ΛN。满足矩阵验收的步长条件。",
+    "argument": "反力求和与矩阵装配交换。半正定矩阵求和后仍半正定，适用双侧闭环定理。"
+  },
+  "DDM.Many.parallel_limit": {
+    "formula": "‖(I−∑Pᵢ/m)ⁿ x‖² → 0",
+    "assumptions": "m 个子空间，m>0，稳定分解常数 C≥1，正交投影存在。",
+    "argument": "总投影能量至少为 ‖x‖²/C。由平方和界给出充分因子 1−1/(Cm)。"
+  },
+  "DDM.Many.sequential_limit": {
+    "formula": "‖[(I−Pᵢₖ)⋯(I−Pᵢ₁)]ⁿ x‖² → 0",
+    "assumptions": "非空有限列表长度 k，包含 m 个不同子空间，正交投影存在，稳定分解常数 C≥1。",
+    "argument": "任一初始投影的平方不超过 k 倍整轮能量降幅。对 m 个指标求和，得到因子 1−1/(Cmk)。"
   }
 }

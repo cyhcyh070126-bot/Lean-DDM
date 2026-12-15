@@ -82,5 +82,29 @@
     "target": "Guard",
     "kind": "conceptual",
     "evidence": "区分加速剩余量与物理验收量"
+  },
+  {
+    "source": "Stable",
+    "target": "Many",
+    "kind": "conceptual",
+    "evidence": "从两个空间到任意有限分解"
+  },
+  {
+    "source": "Interface",
+    "target": "MatrixEnergy",
+    "kind": "conceptual",
+    "evidence": "用真实反力定义相对误差验收"
+  },
+  {
+    "source": "Guard",
+    "target": "MatrixEnergy",
+    "kind": "conceptual",
+    "evidence": "比较残差下降与相对误差准则"
+  },
+  {
+    "source": "MatrixEnergy",
+    "target": "Assembly",
+    "kind": "conceptual",
+    "evidence": "从双侧矩阵推广到公共界面求和"
   }
 ]

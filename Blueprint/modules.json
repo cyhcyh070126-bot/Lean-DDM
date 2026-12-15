@@ -333,5 +333,91 @@
       "sharp": "向量统一收缩界的充要条件",
       "anchored": "向量真解误差趋零"
     }
+  },
+  "MatrixEnergy": {
+    "title": "矩阵验收闭环",
+    "desc": "按本轮提议修正的能量验收代理误差。通过则采用，超限则退回准确求解。",
+    "formula": "ωΛ < 2(1−η)",
+    "refs": [
+      "ingrad",
+      "no",
+      "sub"
+    ],
+    "focus": "closed_loop",
+    "names": {
+      "Q": "矩阵能量",
+      "nonneg": "半正定给出非负性",
+      "cross": "对称交叉项",
+      "expand": "带系数的能量展开",
+      "diff": "差向量的能量",
+      "relative": "相对误差的交叉项界",
+      "reference_bound": "参考修正控制解误差",
+      "compare": "提议修正控制解误差",
+      "rate": "能量缩减因子",
+      "rate_range": "缩减因子区间",
+      "energy_step": "单步能量下降",
+      "rescaling": "相对误差度量换算",
+      "matched_step": "匹配步长的改进界",
+      "proposal": "提议修正",
+      "accepts": "相对偏差验收",
+      "fallback": "准确回退必通过",
+      "correction": "界面修正恒等式",
+      "accepted_step": "通过验收时的能量界",
+      "converge": "每步通过时的收敛",
+      "safe": "偏差筛选",
+      "safe_accepts": "筛选结果必合格",
+      "loop": "闭环迭代",
+      "closed_loop": "任意候选闭环收敛",
+      "adversary": "线性最坏偏差",
+      "scale": "二次齐次性",
+      "proportional": "成比例刚度",
+      "adverse_step": "边界族的一步表达式",
+      "obstruction": "严格步长上界不可放宽"
+    }
+  },
+  "Many": {
+    "title": "任意有限子空间",
+    "desc": "稳定分解给出同步和顺序两种校正的几何充分界，列表中允许重复编号。",
+    "formula": "q加 = 1−1/(Cm)，q乘 = 1−1/(Cmk)",
+    "refs": [
+      "xu",
+      "xz",
+      "mathproj"
+    ],
+    "focus": "sequential_limit",
+    "names": {
+      "Splitting": "有限稳定分解",
+      "capture": "总投影能量",
+      "lower": "总投影的稳定下界",
+      "sum_bound": "有限和范数界",
+      "parallel": "平均加法校正",
+      "dot_sum": "投影和与内积",
+      "parallel_bound": "平均加法能量界",
+      "sequential": "有序乘法校正",
+      "dropEnergy": "总能量降幅",
+      "split_drop": "首项与尾部的能量分解",
+      "drop_nonneg": "总能量不增加",
+      "combine": "加权平方估计",
+      "one_projection": "单个投影受整轮降幅控制",
+      "iteration": "一般几何界的极限",
+      "parallel_limit": "任意有限空间的加法收敛",
+      "sequential_bound": "任意顺序的乘法能量界",
+      "sequential_limit": "含重复编号的乘法收敛"
+    }
+  },
+  "Assembly": {
+    "title": "多子域公共界面",
+    "desc": "一个基准子域全界面正定，其余贡献可以半正定。所有贡献已经写在同一界面坐标中。",
+    "formula": "N + ∑ᵢ Dᵢ ≻ 0",
+    "refs": [
+      "tw",
+      "sub",
+      "no"
+    ],
+    "focus": "assembled_limit",
+    "names": {
+      "reactions": "子域反力逐项装配",
+      "assembled_limit": "装配后平衡与闭环极限"
+    }
   }
 }
