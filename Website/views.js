@@ -57,25 +57,48 @@ function tree(){
 function concept(){
  start('From local solves to error control','03 / Mathematical routes',[[concepts.length,'Links'],[Object.keys(modules).length,'Modules']]);
  controls.innerHTML='<small>Select a module to inspect its Lean proofs.</small>';
- const priorPos={VonNeumann:[338,369],Schur:[110,70],Interface:[347,70],MatrixEnergy:[588,70],Assembly:[976,70],Refresh:[812,148],
-  Guard:[660,222],Pair:[976,222],Bar:[347,259],Projection:[110,361],Stable:[110,511],
-  Many:[110,662],Coupling:[660,388],Error:[347,673],Robust:[347,480],Modes:[660,673],
-  Vector:[603,543],Sensitivity:[800,535],Acceleration:[1002,388],Multisecant:[1002,552]};
- const pos={Threshold:[1055,1410],Obstruction:[785,1410],Planes:[120,1410],Slow:[342,1410],MetricExample:[565,1280],SharpDN:[345,1170],Contrast:[684,1170],ClosedSum:[342,841],Cyclic:[110,1160],XZ:[342,1280],Samples:[1226,1180],LocalLimit:[1465,452],Layers:[687,284],Interior:[1226,56],Edge:[1226,188],Boundary:[1226,320],Dirichlet:[1226,452],Rectangle:[1226,584],Stopping:[1226,716],Thin:[1226,848],Budget:[1226,980],Poisson:[119,170],Schwarz:[402,170],Parallel:[687,170],Robin:[992,170],Maximum:[119,56],
-   Transmission:[402,284],Dual:[992,284],Conventions:[119,284],Strips:[402,56],Alternating:[687,56],
-   ...Object.fromEntries(Object.entries(priorPos).map(([k,[x,y]])=>[k,[x,y+334]]))};
+ const pos={
+  Maximum:[110,56],Strips:[400,56],Alternating:[690,56],Interior:[1226,56],
+  Poisson:[110,170],Schwarz:[400,170],Parallel:[690,170],Robin:[998,170],Edge:[1226,188],
+  Conventions:[110,284],Transmission:[400,284],Layers:[690,284],Dual:[998,284],Boundary:[1226,320],
+  Schur:[110,418],Interface:[332,418],Contrast:[554,418],MatrixEnergy:[776,418],Assembly:[998,418],
+  Dirichlet:[1226,452],LocalLimit:[1465,452],
+  Bar:[110,548],SharpDN:[332,548],MetricExample:[554,548],Guard:[776,548],Refresh:[998,548],
+  Rectangle:[1226,584],Pair:[998,666],Stopping:[1226,716],
+  Projection:[110,702],VonNeumann:[332,702],Coupling:[554,702],Acceleration:[776,702],
+  Stable:[110,852],ClosedSum:[332,852],Robust:[554,852],Sensitivity:[776,832],
+  Multisecant:[998,832],Thin:[1226,848],Budget:[1226,980],
+  Many:[110,1002],Cyclic:[110,1140],XZ:[332,1140],Error:[554,1002],
+  Vector:[776,1002],Modes:[998,1002],Samples:[1226,1120],
+  Planes:[110,1300],Slow:[332,1300],Obstruction:[554,1300],Threshold:[776,1300]
+ };
+ // Route long edges around intervening boxes. Only the concept file supplies links.
+ const routes={
+  'Transmission-Dual':'M400 284 V343 H998 V322',
+  'Interface-MatrixEnergy':'M332 418 V362 H776 V380',
+  'Interface-Guard':'M332 418 L452 484 H662 L692 510',
+  'Bar-Coupling':'M110 548 V624 H554 V664',
+  'Multisecant-Guard':'M998 832 H887 V548 H867',
+  'Robust-Modes':'M554 852 L663 916 H998 V964',
+  'VonNeumann-Cyclic':'M332 702 L221 767 V1080 L181 1102',
+  'ClosedSum-Planes':'M332 852 H234 V1236 H110 V1262',
+  'ClosedSum-Obstruction':'M332 852 H444 V1236 L490 1262',
+  'Stopping-Samples':'M1226 716 H1360 V1120 H1317',
+  'Thin-Samples':'M1226 848 H1108 V1120 H1135',
+  'Layers-Contrast':'M690 284 L570 380'
+ };
  let draw='<defs><marker id="ca" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#93a6ae" d="M0 0L7 3.5L0 7Z"/></marker></defs>';
  for(const {source,target,evidence} of concepts){
   const [x,y]=pos[source],[u,v]=pos[target],angle=Math.atan2(v-y,u-x);
   let a=Math.cos(angle),b=Math.sin(angle),d=Math.min(89/Math.abs(a),36/Math.abs(b));
-  if(source==='Multisecant'&&target==='Guard')draw+='<path transform="translate(0,334)" d="M913 552 C894 536 932 222 752 222" fill="none" stroke="#93a6ae" stroke-width="2" marker-end="url(#ca)"/>';
-  else draw+='<path d="M'+x+' '+y+'L'+(u-a*(d+2))+' '+(v-b*(d+2))+'" fill="none" stroke="#93a6ae" stroke-width="2" marker-end="url(#ca)"><title>'+esc(evidence)+'</title></path>';
+  const route=routes[source+'-'+target]||('M'+x+' '+y+'L'+(u-a*(d+2))+' '+(v-b*(d+2)));
+  draw+='<path data-from="'+source+'" data-to="'+target+'" d="'+route+'" fill="none" stroke="#93a6ae" stroke-width="2" marker-end="url(#ca)"><title>'+esc(evidence)+'</title></path>';
  }
  for(let [m,[x,y]] of Object.entries(pos))draw+='<g role="button" tabindex="0" aria-label="'+names[m]+'" class="topic" data-m="'+m+'" transform="translate('+x+' '+y+')">'+
   '<rect x="-89" y="-36" width="178" height="72" rx="8" stroke="'+palette[m]+'" stroke-width="1.6" fill="white"/>'+
   '<text y="-3" text-anchor="middle" font-size="16" fill="'+palette[m]+'" font-weight="600">'+names[m]+'</text>'+
   '<text y="20" text-anchor="middle" font-size="14" fill="#547080">'+m+'</text></g>';
- diagram(draw,1580,1490,'Arrows suggest a reading order. Use Proofs to see actual references.');
+ diagram(draw,1580,1370,'Arrows suggest a reading order. Use Proofs to see actual references.');
  const set=m=>modulePanel(m,concepts.filter(e=>e.target===m||e.source===m).map(e=>names[e.source]+' → '+names[e.target]+' · '+e.evidence).join('<br>'));
  set('Poisson');canvas.querySelectorAll('[data-m]').forEach(el=>el.onclick=()=>{if(!moved)set(el.dataset.m);});
 }

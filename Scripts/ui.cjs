@@ -39,6 +39,38 @@ async function test(){
   await p.getByText('Stable splitting',{exact:true}).click();
   assert.match(await read(),/Stable splitting/);
   await tab('concept');await shot('concept');
+  const obscured=await p.evaluate(()=>{
+   const issues=[];
+   const boxes=Array.from(document.querySelectorAll('.topic'),el=>{
+    const {x,y,width,height}=el.getBBox();
+    const {e,f}=el.getCTM(), m=el.transform.baseVal.consolidate().matrix;
+    if(!Number.isFinite(e+f))issues.push('Invalid position '+el.dataset.m);
+    return {id:el.dataset.m,x:x+m.e,y:y+m.f,w:width,h:height};
+   });
+   for(const a of boxes)for(const b of boxes)if(a.id<b.id &&
+       a.x<b.x+b.w && b.x<a.x+a.w && a.y<b.y+b.h && b.y<a.y+a.h)
+    issues.push(a.id+' overlaps '+b.id);
+   const edges=document.querySelectorAll('path[data-from]');
+   for(const edge of edges){
+    const {from,to}=edge.dataset,len=edge.getTotalLength();
+    const end=edge.getPointAtLength(len), target=boxes.find(b=>b.id===to);
+    const gap=Math.max(target.x-end.x,end.x-target.x-target.w,target.y-end.y,end.y-target.y-target.h);
+    if(gap<0||gap>4)issues.push(from+' → '+to+' endpoint gap '+gap);
+    for(const b of boxes)if(b.id!==from && b.id!==to){
+     for(let k=0;k<=len;k+=3){
+      const pt=edge.getPointAtLength(k);
+      if(pt.x>b.x && pt.x<b.x+b.w && pt.y>b.y && pt.y<b.y+b.h){
+       issues.push(from+' → '+to+' behind '+b.id);break;
+      }
+     }
+    }
+   }
+   const src=JSON.parse(document.querySelector('#payload').textContent);
+   if(edges.length!==src.concepts.length||boxes.length!==Object.keys(src.modules).length)
+    issues.push('Missing concepts');
+   return issues;
+  });
+  assert.deepEqual(obscured,[]);
   await p.locator('.topic[data-m="Vector"]').click();assert.match(await read(),/coupled error directions/);
   await tab('refs');await p.locator('#query').fill('10.1137/1034116');
   await p.locator('#level').selectOption('DOI metadata');
