@@ -131,3 +131,8 @@ run_cmd do
 #print axioms DDM.Contrast.unique
 #print axioms DDM.Contrast.physical_iff
 #print axioms DDM.Contrast.uniform_range
+#print axioms DDM.XZ.threshold
+#print axioms DDM.XZ.strict_iff
+#print axioms DDM.XZ.minimum
+#print axioms DDM.XZ.sharp
+#print axioms DDM.XZ.identity
