@@ -76,6 +76,13 @@ async function test(){
   await p.locator('#level').selectOption('DOI metadata');
   assert.match(await read(),/Space Decomposition/);
   await p.locator('#year').selectOption('1992');await shot('bib');
+  await p.locator('#year').selectOption('');
+  for(const {requested,returned} of require('../References/aliases.json').matches){
+   await p.locator('#query').fill(requested);
+   const citation=await read();
+   assert.ok(citation.includes(returned.title)&&citation.includes(requested)&&citation.includes(returned.doi),requested);
+   assert.ok(citation.includes('Cited by'),requested);
+  }
   await tab('classic');
   for(const key of ['step_two_insufficient','step_three','example_slow','arbitrarily_slow','transient','blind_grid','dirichlet_neumann','local_uniform','dense_proper','op_sq','halperin','physical_iff','orthogonal_iff','uniform_iff','half_fails','end_to_end','false_stop','schwarz_dense_iff']){
     await p.locator('#needle').fill(key);assert.ok((await read()).includes(key),key);

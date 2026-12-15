@@ -719,7 +719,7 @@ The last two columns count Crossref reference fields and those with a DOI. A zer
 | 2026 | [Seven Things I Would Have Liked to Have Known When Starting to Work on Domain Decomposition](<https://doi.org/10.1007/978-3-032-17810-7_5>) | 77 | 63 |
 | 2027 | [A non-overlapping Schwarz hybrid finite element–neural operator framework for solid mechanics on irregular domains](<https://doi.org/10.1016/j.cma.2026.119365>) | 45 | 21 |
 
-## Title screening · 166 / 512 entries
+## Title screening · 167 / 513 entries
 
 The lists overlap. The following case-insensitive filter screens titles and does not establish that an item has been read.
 
@@ -764,6 +764,7 @@ The lists overlap. The following case-insensitive filter screens titles and does
 | 1995 | M. Griebel, P. Oswald | [On the abstract theory of additive and multiplicative Schwarz algorithms](<https://doi.org/10.1007/s002110050115>) |
 | 1995 | Xiao-Chuan Cai | [The Use of Pointwise Interpolation in Domain Decomposition Methods with Nonnested Meshes](<https://doi.org/10.1137/0916016>) |
 | 1996 | Huosheng Sun, Wei-Pai Tang | [An Overdetermined Schwarz Alternating Method](<https://doi.org/10.1137/0917057>) |
+| 1996 | Xiao-Chuan Cai, Yousef Saad | [Overlapping Domain Decomposition Algorithms for General Sparse Matrices](<https://doi.org/10.1002/%28sici%291099-1506%28199605/06%293:3%3C221::aid-nla80%3E3.0.co;2-7>) |
 | 1996 | Tony F. Chan, Barry F. Smith, Jun Zou | [Overlapping Schwarz methods on unstructured meshes using non-matching coarse grids](<https://doi.org/10.1007/s002110050189>) |
 | 1997 | F. Nataf, F. Nier | [Convergence rate of some domain decomposition methods for overlapping and nonoverlapping subdomains](<https://doi.org/10.1007/s002110050243>) |
 | 1997 | Michael Holst, Stefan Vandewalle | [Schwarz Methods: To Symmetrize or Not to Symmetrize](<https://doi.org/10.1137/s0036142994275743>) |

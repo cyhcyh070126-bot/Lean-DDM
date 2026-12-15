@@ -144,12 +144,36 @@ def index():
     concepts=data("Blueprint/concepts.json")
     assert all(e["source"] in modules and e["target"] in modules for e in concepts)
     bib=data("References/crossref.json")
-    dois={x["doi"] for x in bib["entries"]}
+    # Retain the publisher's original DOI on the edge. The displayed paper
+    # uses the DOI returned when querying Crossref for the original identifier.
+    lookup=data("References/aliases.json")["matches"]
+    by_doi={x["doi"]:x for x in bib["entries"]}
+    aliases={}
+    for record in lookup:
+        original=record["requested"]
+        if original not in bib["unresolved"]:
+            continue
+        work=record["returned"]
+        resolved=work["doi"]
+        assert original not in aliases and resolved not in bib["unresolved"]
+        assert original not in by_doi and work["title"] and record["comparison"]
+        entry=by_doi.setdefault(resolved,dict(work))
+        assert (entry["title"],entry["year"]) == (work["title"],work["year"])
+        entry.setdefault("aliases",[]).append(original)
+        aliases[original]=resolved
+    bib["entries"]=sorted(by_doi.values(),key=lambda paper:paper["doi"])
+    bib["unresolved"]=sorted(set(bib["unresolved"])-set(aliases))
+    dois=set(by_doi)
     for cite in bib["citations"]:
         if cite["cited"]:
-            assert cite["citing"] in dois and cite["cited"] in dois | set(bib["unresolved"])
-            history.append(dict(source=cite["cited"],target=cite["citing"],kind="historical",
-                                evidence="Crossref",position=cite["position"]))
+            original=cite["cited"]
+            cited=aliases.get(original,original)
+            assert cite["citing"] in dois and cited in dois | set(bib["unresolved"])
+            edge=dict(source=cited,target=cite["citing"],kind="historical",
+                      evidence="Crossref",position=cite["position"])
+            if cited != original:
+                edge.update(original_doi=original,lookup="References/aliases.json")
+            history.append(edge)
     graph=dict(direction="prerequisite_to_dependent",nodes=compact,edges=edges,
                recursion=loops,topological_order=order,commit=evidence["commit"])
     emit("dependency_graph.json",graph)

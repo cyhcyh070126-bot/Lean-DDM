@@ -139,7 +139,8 @@ function paperInfo(id){
    const a=papers.find(p=>p.id===k);return '<button class="related" data-paper="'+esc(k)+'">'+esc(a?.title||k)+'<small>'+esc(a?.year??'metadata pending')+'</small></button>'; })):'';
  const doi=r.doi??(r.url.startsWith('https://doi.org/')?r.url.slice(16).toLowerCase():'');
  panel.innerHTML='<div class="row"><span class="pill">'+esc(r.level)+'</span><span class="tag">'+esc(r.year??(r.level==='Source code'?'Mathlib':'Undated'))+'</span></div><h2>'+esc(r.title)+'</h2><p>'+
-  esc((r.authors??[]).join(' · '))+'</p><p>'+esc(r.location)+'</p>'+link(r.url,r.doi||'Reading record')+(r.sha256?'<details><summary>Source fingerprint · '+esc(r.pages)+' pages</summary><pre>SHA-256 '+esc(r.sha256)+'</pre></details>':'')+
+  esc((r.authors??[]).join(' · '))+'</p><p>'+esc(r.location)+'</p>'+link(r.url,r.doi||'Reading record')+
+  (r.aliases?'<h3>DOI in the original citation</h3>'+r.aliases.map(code=>'<p>'+esc(code)+'</p>').join(''):'')+(r.sha256?'<details><summary>Source fingerprint · '+esc(r.pages)+' pages</summary><pre>SHA-256 '+esc(r.sha256)+'</pre></details>':'')+
   '<hr><p class="muted">Reading records and DOI metadata may describe the same paper. Links show one citation hop in this snapshot. Dates follow the database.</p>'+
   chains(cites.filter(e=>e[1]===doi).map(e=>e[0]),'References')+chains(cites.filter(e=>e[0]===doi).map(e=>e[1]),'Cited by')+
   join(Object.keys(modules).filter(m=>modules[m].refs.includes(id)).map(m=>related(modules[m].focus)));
@@ -153,11 +154,11 @@ function bibliography(){
  function filter(){
    let q=$('query').value.toLowerCase(),year=$('year').value,level=$('level').value;
    let out=papers.filter(r=>(!level||r.level===level)&&(!year||String(r.year)===year)&&
-    [r.title,r.id,r.location,...(r.authors||[])].join(' ').toLowerCase().includes(q));
+    [r.title,r.id,r.location,...(r.authors||[]),...(r.aliases||[])].join(' ').toLowerCase().includes(q));
    out.sort((a,b)=>Number(!!a.doi)-Number(!!b.doi)||(a.year||3000)-(b.year||3000));
    canvas.innerHTML='<div class="papers">'+(join(out.map(r=>'<button data-paper="'+esc(r.id)+'"><span>'+esc(r.year||'—')+'</span><b>'+esc(r.title)+'<small>'+esc(r.location)+'</small></b><span class="tag">'+esc(r.level)+'</span></button>'))||'<p>No matching records.</p>')+'</div>';
    canvas.scrollTop=0;
-   caption.textContent='Showing '+out.length+' records. DOI metadata supports tracing. Unresolved DOI links remain in the citation graph.';
+   caption.textContent='Showing '+out.length+' records. Search by the original or current DOI. Metadata alone does not establish a theorem.';
    if(out.length)paperInfo(out[0].id);else panel.innerHTML='';
  }
  $('query').oninput=$('year').onchange=$('level').onchange=filter;filter();

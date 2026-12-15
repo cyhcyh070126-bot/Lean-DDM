@@ -1,0 +1,96 @@
+{
+  "provider": "Crossref REST works lookup",
+  "checked": "2026-12-15",
+  "matches": [
+    {
+      "requested": "10.1002/(sici)1099-1506(199605/06)3:3<221::aid-nla80>3.3.co;2-z",
+      "url": "https://api.crossref.org/works/10.1002/%28sici%291099-1506%28199605/06%293%3A3%3C221%3A%3Aaid-nla80%3E3.3.co%3B2-z",
+      "returned": {
+        "doi": "10.1002/(sici)1099-1506(199605/06)3:3<221::aid-nla80>3.0.co;2-7",
+        "title": "Overlapping Domain Decomposition Algorithms for General Sparse Matrices",
+        "venue": "Numerical Linear Algebra with Applications",
+        "authors": [
+          "Xiao-Chuan Cai",
+          "Yousef Saad"
+        ],
+        "year": 1996,
+        "pages": "221-237",
+        "kind": "journal-article"
+      },
+      "comparison": "The Wiley article record agrees on title, authors, year and page range."
+    },
+    {
+      "requested": "10.2307/2008314",
+      "url": "https://api.crossref.org/works/10.2307/2008314",
+      "returned": {
+        "doi": "10.1090/s0025-5718-1987-0906174-x",
+        "title": "New convergence estimates for multigrid algorithms",
+        "venue": "Mathematics of Computation",
+        "authors": [
+          "James H. Bramble",
+          "Joseph E. Pasciak"
+        ],
+        "year": 1987,
+        "pages": "311-329",
+        "kind": "journal-article"
+      },
+      "comparison": "The citing record agrees on title, year and first page."
+    },
+    {
+      "requested": "10.2307/2008789",
+      "url": "https://api.crossref.org/works/10.2307/2008789",
+      "returned": {
+        "doi": "10.1090/s0025-5718-1990-1023042-6",
+        "title": "Parallel multilevel preconditioners",
+        "venue": "Mathematics of Computation",
+        "authors": [
+          "James H. Bramble",
+          "Joseph E. Pasciak",
+          "Jinchao Xu"
+        ],
+        "year": 1990,
+        "pages": "1-22",
+        "kind": "journal-article"
+      },
+      "comparison": "The citing record agrees on title, year and first page."
+    },
+    {
+      "requested": "10.2307/2938660",
+      "url": "https://api.crossref.org/works/10.2307/2938660",
+      "returned": {
+        "doi": "10.1090/s0025-5718-1991-1090464-8",
+        "title": "Convergence estimates for product iterative methods with applications to domain decomposition",
+        "venue": "Mathematics of Computation",
+        "authors": [
+          "James H. Bramble",
+          "Joseph E. Pasciak",
+          "Jun Ping Wang",
+          "Jinchao Xu"
+        ],
+        "year": 1991,
+        "pages": "1-1",
+        "kind": "journal-article"
+      },
+      "comparison": "The citing record agrees on title, year and first page."
+    },
+    {
+      "requested": "10.2307/2938661",
+      "url": "https://api.crossref.org/works/10.2307/2938661",
+      "returned": {
+        "doi": "10.1090/s0025-5718-1991-1079008-4",
+        "title": "Convergence estimates for multigrid algorithms without regularity assumptions",
+        "venue": "Mathematics of Computation",
+        "authors": [
+          "James H. Bramble",
+          "Joseph E. Pasciak",
+          "Jun Ping Wang",
+          "Jinchao Xu"
+        ],
+        "year": 1991,
+        "pages": "23-23",
+        "kind": "journal-article"
+      },
+      "comparison": "The citing record agrees on title, year and first page."
+    }
+  ]
+}

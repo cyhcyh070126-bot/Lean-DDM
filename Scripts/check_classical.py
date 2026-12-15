@@ -19,7 +19,31 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def check_history():
+    raw = read("References/crossref.json")
+    graph = read("References/history.json")
+    matches = read("References/aliases.json")["matches"]
+    aliases = {m["requested"]: m["returned"]["doi"] for m in matches}
+    expected = Counter((c["cited"], c["citing"], c["position"])
+                       for c in raw["citations"] if c["cited"])
+    actual = Counter((e.get("original_doi", e["source"]), e["target"], e["position"])
+                     for e in graph["edges"])
+    require(actual == expected, "Citation or position lost during DOI resolution")
+    nodes = set(graph["nodes"])
+    active = set(raw["unresolved"]).intersection(aliases)
+    require(set(graph["unresolved"]) == set(raw["unresolved"]) - active, "Unresolved DOI set")
+    for e in graph["edges"]:
+        require({e["source"], e["target"]} <= nodes, "Unknown citation node")
+        if "original_doi" in e:
+            require(e["original_doi"] in active and aliases[e["original_doi"]] == e["source"],
+                    "Missing DOI match")
+    require({e["original_doi"] for e in graph["edges"] if "original_doi" in e} == active,
+            "Inactive DOI match in the snapshot")
+    print(len(nodes), "citation nodes,", len(active), "verified identifier mappings")
+
+
 def verify():
+    check_history()
     raw = {r["id"]: r for r in read("Verification/kernel.json")}
     graph = read("dependency_graph.json")
     groups = read("Verification/formalization.json")
