@@ -442,5 +442,13 @@
     "level": "摘要",
     "location": "混合方法、优化传值和后验停机的背景。此文不作为本库定理的直接出处。",
     "url": "https://doi.org/10.1515/cmam-2018-0010"
+  },
+  {
+    "id": "layers",
+    "year": 2021,
+    "title": "A theoretical and numerical analysis of a Dirichlet-Neumann domain decomposition method for diffusion problems in heterogeneous media",
+    "level": "摘要",
+    "location": "arXiv:2111.11085，异质扩散的背景。本文分析的总体与局部方法不同于本库的两段相邻区间。",
+    "url": "https://arxiv.org/abs/2111.11085"
   }
 ]

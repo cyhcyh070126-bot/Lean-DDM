@@ -1777,5 +1777,117 @@
     "relation": "independent_derivation",
     "scope": "对全体相容数据统一要求。无最优常数或首创性主张。",
     "group": "T4"
+  },
+  "DDM.Layers.Pair": {
+    "source": "g7",
+    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "relation": "independent_derivation",
+    "scope": "直接求解两个常系数子问题，先证明固定点给出满足相容与守恒条件的唯一解对。",
+    "group": "L1"
+  },
+  "DDM.Layers.left": {
+    "source": "g7",
+    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "relation": "independent_derivation",
+    "scope": "直接求解两个常系数子问题，先证明固定点给出满足相容与守恒条件的唯一解对。",
+    "group": "L1"
+  },
+  "DDM.Layers.right": {
+    "source": "g7",
+    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "relation": "independent_derivation",
+    "scope": "直接求解两个常系数子问题，先证明固定点给出满足相容与守恒条件的唯一解对。",
+    "group": "L1"
+  },
+  "DDM.Layers.ratio": {
+    "source": "g7",
+    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "relation": "independent_derivation",
+    "scope": "直接求解两个常系数子问题，先证明固定点给出满足相容与守恒条件的唯一解对。",
+    "group": "L1"
+  },
+  "DDM.Layers.positive": {
+    "source": "g7",
+    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "relation": "independent_derivation",
+    "scope": "直接求解两个常系数子问题，先证明固定点给出满足相容与守恒条件的唯一解对。",
+    "group": "L1"
+  },
+  "DDM.Layers.fields": {
+    "source": "g7",
+    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "relation": "independent_derivation",
+    "scope": "直接求解两个常系数子问题，先证明固定点给出满足相容与守恒条件的唯一解对。",
+    "group": "L1"
+  },
+  "DDM.Layers.trace_gap": {
+    "source": "g7",
+    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "relation": "independent_derivation",
+    "scope": "直接求解两个常系数子问题，先证明固定点给出满足相容与守恒条件的唯一解对。",
+    "group": "L1"
+  },
+  "DDM.Layers.exact": {
+    "source": "g7",
+    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "relation": "independent_derivation",
+    "scope": "直接求解两个常系数子问题，先证明固定点给出满足相容与守恒条件的唯一解对。",
+    "group": "L1"
+  },
+  "DDM.Layers.fixed_iff": {
+    "source": "g7",
+    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "relation": "independent_derivation",
+    "scope": "直接求解两个常系数子问题，先证明固定点给出满足相容与守恒条件的唯一解对。",
+    "group": "L1"
+  },
+  "DDM.Layers.solution": {
+    "source": "g7",
+    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "relation": "independent_derivation",
+    "scope": "直接求解两个常系数子问题，先证明固定点给出满足相容与守恒条件的唯一解对。",
+    "group": "L1"
+  },
+  "DDM.Layers.step": {
+    "source": "g7",
+    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "relation": "independent_derivation",
+    "scope": "新值权重为 ω。界面更新一次与回代求两段场分别计算。",
+    "group": "L2"
+  },
+  "DDM.Layers.one_round": {
+    "source": "g7",
+    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "relation": "independent_derivation",
+    "scope": "新值权重为 ω。界面更新一次与回代求两段场分别计算。",
+    "group": "L2"
+  },
+  "DDM.Layers.optimal": {
+    "source": "g7",
+    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "relation": "independent_derivation",
+    "scope": "新值权重为 ω。界面更新一次与回代求两段场分别计算。",
+    "group": "L2"
+  },
+  "DDM.Layers.trace_iff": {
+    "source": "g7",
+    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "relation": "independent_derivation",
+    "scope": "新值权重为 ω。界面更新一次与回代求两段场分别计算。",
+    "group": "L2"
+  },
+  "DDM.Layers.uniform_iff": {
+    "source": "g7",
+    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "relation": "independent_derivation",
+    "scope": "新值权重为 ω。界面更新一次与回代求两段场分别计算。",
+    "group": "L2"
+  },
+  "DDM.Layers.half_fails": {
+    "source": "g7",
+    "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+    "relation": "independent_derivation",
+    "scope": "新值权重为 ω。界面更新一次与回代求两段场分别计算。",
+    "group": "L2"
   }
 }

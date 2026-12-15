@@ -1,7 +1,7 @@
 {
   "project": "Lean-DDM",
   "scope": "classical track",
-  "commit": "1c51d8213b24a606b3d7cf7a42640d396537c2b9",
+  "commit": "b3fff220ae16af125b821fca8208b61bbf17a6b2",
   "sources": "../References/reading.json",
   "mapping": [
     {
@@ -1263,6 +1263,72 @@
       ],
       "definitions": [
         "DDM.Budget.Accurate"
+      ]
+    },
+    {
+      "id": "L1",
+      "module": "Layers",
+      "source": "g7",
+      "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+      "relation": "independent_derivation",
+      "title": "异质传输问题的存在与唯一",
+      "conditions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。",
+      "scope": "直接求解两个常系数子问题，先证明固定点给出满足相容与守恒条件的唯一解对。",
+      "items": [
+        "DDM.Layers.Pair",
+        "DDM.Layers.left",
+        "DDM.Layers.right",
+        "DDM.Layers.ratio",
+        "DDM.Layers.positive",
+        "DDM.Layers.fields",
+        "DDM.Layers.trace_gap",
+        "DDM.Layers.exact",
+        "DDM.Layers.fixed_iff",
+        "DDM.Layers.solution"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Layers.positive",
+        "DDM.Layers.fields",
+        "DDM.Layers.trace_gap",
+        "DDM.Layers.fixed_iff",
+        "DDM.Layers.solution"
+      ],
+      "definitions": [
+        "DDM.Layers.Pair",
+        "DDM.Layers.left",
+        "DDM.Layers.right",
+        "DDM.Layers.ratio",
+        "DDM.Layers.exact"
+      ]
+    },
+    {
+      "id": "L2",
+      "module": "Layers",
+      "source": "g7",
+      "locator": "§2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。",
+      "relation": "independent_derivation",
+      "title": "两段场一致收敛的精确松弛区间",
+      "conditions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。",
+      "scope": "新值权重为 ω。界面更新一次与回代求两段场分别计算。",
+      "items": [
+        "DDM.Layers.step",
+        "DDM.Layers.one_round",
+        "DDM.Layers.optimal",
+        "DDM.Layers.trace_iff",
+        "DDM.Layers.uniform_iff",
+        "DDM.Layers.half_fails"
+      ],
+      "status": "kernel_checked",
+      "theorems": [
+        "DDM.Layers.one_round",
+        "DDM.Layers.optimal",
+        "DDM.Layers.trace_iff",
+        "DDM.Layers.uniform_iff",
+        "DDM.Layers.half_fails"
+      ],
+      "definitions": [
+        "DDM.Layers.step"
       ]
     }
   ]

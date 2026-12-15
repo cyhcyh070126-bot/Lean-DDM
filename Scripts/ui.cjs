@@ -44,7 +44,7 @@ async function test(){
   assert.match(await read(),/Space Decomposition/);
   await p.locator('#year').selectOption('1992');await shot('bib');
   await tab('classic');
-  for(const key of ['uniform_iff','end_to_end','false_stop','schwarz_dense_iff']){
+  for(const key of ['uniform_iff','half_fails','end_to_end','false_stop','schwarz_dense_iff']){
     await p.locator('#needle').fill(key);assert.ok((await read()).includes(key));
   }
   assert.match(await read(),/schwarz_dense_iff/);await p.locator('#needle').fill('');

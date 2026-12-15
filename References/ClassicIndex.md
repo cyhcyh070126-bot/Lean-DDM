@@ -4,7 +4,7 @@
 
 由 Scripts/site.py 从声明和证据清单生成。链接中的行号对应本版本源码。文献中的编号写在定位栏，本地分组用字母和数字标注。
 
-## 命题与证明 · 47 组
+## 命题与证明 · 49 组
 
 ### P1　连续源与解的定义
 
@@ -381,6 +381,22 @@ l<r、高度 H>0，四条边上的数据各自连续且角点取值相容。构�
 [0,2]×[0,π]，dⱼ∈(0,1) 趋于 0，mⱼ 为整轮下标。初始输入误差最大值≤1，精确求解。对全体相容数据统一要求。无最优常数或首创性主张。
 
 [定义全体数据上的精度](../DDM/Budget.lean#L15)（定义） · [几何因子的指数界](../DDM/Budget.lean#L23)（定理） · [精度的充分检验](../DDM/Budget.lean#L39)（定理） · [用真解列检验必要条件](../DDM/Budget.lean#L51)（定理） · [衰减指数至多为半宽的常数倍](../DDM/Budget.lean#L63)（定理） · [全数据一致收敛的充要条件](../DDM/Budget.lean#L88)（定理）
+
+### L1　异质传输问题的存在与唯一
+
+[M. J. Gander · Seven Things I Would Have Liked to Have Known When Starting to Work on Domain Decomposition](<https://www.unige.ch/~gander/Preprints/7Things.pdf>) · §2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。
+
+0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。直接求解两个常系数子问题，先证明固定点给出满足相容与守恒条件的唯一解对。
+
+[原始传输问题](../DDM/Layers.lean#L13)（定义） · [左段 Dirichlet 解](../DDM/Layers.lean#L17)（定义） · [右段混合边值解](../DDM/Layers.lean#L18)（定义） · [两段的刚度比](../DDM/Layers.lean#L20)（定义） · [比值为正](../DDM/Layers.lean#L28)（定理） · [解差的精确表达式](../DDM/Layers.lean#L32)（定理） · [传值斜率来自原方程](../DDM/Layers.lean#L49)（定理） · [平衡界面值](../DDM/Layers.lean#L21)（定义） · [相容条件精确决定界面值](../DDM/Layers.lean#L57)（定理） · [两个子域上的存在性与唯一性](../DDM/Layers.lean#L65)（定理）
+
+### L2　两段场一致收敛的精确松弛区间
+
+[M. J. Gander · Seven Things I Would Have Liked to Have Known When Starting to Work on Domain Decomposition](<https://www.unige.ch/~gander/Preprints/7Things.pdf>) · §2.2，pp.12–13，式 (7) 及后文。两段材料系数不同的模型在本库另推。
+
+0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。新值权重为 ω。界面更新一次与回代求两段场分别计算。
+
+[更新界面值](../DDM/Layers.lean#L23)（定义） · [整轮误差](../DDM/Layers.lean#L95)（定理） · [一步得到正确界面值](../DDM/Layers.lean#L105)（定理） · [全初值迹收敛的充要条件](../DDM/Layers.lean#L112)（定理） · [两段场对任意初值均一致收敛的充要条件](../DDM/Layers.lean#L123)（定理） · [等长异质材料的反例](../DDM/Layers.lean#L163)（定理）
 
 ## 带文件指纹的原文 · 14 份
 

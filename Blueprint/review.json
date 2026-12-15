@@ -1438,5 +1438,85 @@
     "formula": "(∀ε>0，最终 Accurate) ⇔ mⱼ dⱼ→+∞",
     "argument": "充分性由指数上界，必要性由正弦下界取负对数后与 C mⱼdⱼ 比较。",
     "assumptions": "[0,2]×[0,π]，dⱼ∈(0,1) 趋于 0，mⱼ 为整轮下标。初始输入误差最大值≤1，精确求解。"
+  },
+  "DDM.Layers.Pair": {
+    "formula": "u(c)=v(c)，ku′(c)=jv′(c)",
+    "argument": "将左右微分方程、外端条件和两个界面条件同时写入。",
+    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+  },
+  "DDM.Layers.left": {
+    "formula": "uₜ(0)=g，uₜ(c)=t",
+    "argument": "给定界面值，使用泊松方程的二次积分构造。",
+    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+  },
+  "DDM.Layers.right": {
+    "formula": "vₜ′(c)=(k/j)uₜ′(c)，vₜ(L)=h",
+    "argument": "由左解导数给出右解通量。",
+    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+  },
+  "DDM.Layers.ratio": {
+    "formula": "μ=k(L−c)/(jc)",
+    "argument": "分别以系数除以段长，再取比值。",
+    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+  },
+  "DDM.Layers.positive": {
+    "formula": "μ>0",
+    "argument": "系数和两段长度均为正。",
+    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+  },
+  "DDM.Layers.fields": {
+    "formula": "δu=(x/c)δt，δv=(x−L)(k/j)δt/c",
+    "argument": "分别用线性插值差和混合解差计算任意两次子域解之差。",
+    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+  },
+  "DDM.Layers.trace_gap": {
+    "formula": "vₜ(c)−v_z(c)=−μ(t−z)",
+    "argument": "取右段端点 x=c 并化简。",
+    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+  },
+  "DDM.Layers.exact": {
+    "formula": "z=v₀(c)/(1+μ)",
+    "argument": "取零迹作基准，给出候选真迹。",
+    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+  },
+  "DDM.Layers.fixed_iff": {
+    "formula": "vₜ(c)=t ⇔ t=z",
+    "argument": "由仿射解差关系与 1+μ>0 双向求解。",
+    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+  },
+  "DDM.Layers.solution": {
+    "formula": "Pair(u_z,v_z)，任意解对在两段上与之相等",
+    "argument": "构造时检查外边界、相容及守恒。任意解的左导数唯一，右段由混合条件决定，再用固定点唯一性。",
+    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+  },
+  "DDM.Layers.step": {
+    "formula": "T(t)=(1−ω)t+ωvₜ(c)",
+    "argument": "保留传值方向并松弛新输出。",
+    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+  },
+  "DDM.Layers.one_round": {
+    "formula": "T(t)−z=(1−ω(1+μ))(t−z)",
+    "argument": "在真迹处使用固定点性质，减去真解并化简。",
+    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+  },
+  "DDM.Layers.optimal": {
+    "formula": "ω=1/(1+μ) ⇒ T(t)=z",
+    "argument": "利用分母为正消去误差因子。",
+    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+  },
+  "DDM.Layers.trace_iff": {
+    "formula": "∀ t，Tⁿ(t)→z ⇔ 0<ω<2/(1+μ)",
+    "argument": "把单轮公式代入几何幂收敛的双向判据。",
+    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+  },
+  "DDM.Layers.uniform_iff": {
+    "formula": "两场对每个初迹分别一致收敛 ⇔ 0<ω<2/(1+μ)",
+    "argument": "左场误差不超过输入误差，右场不超过其 μ 倍。反向在左段右端取值恢复迹收敛。",
+    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
+  },
+  "DDM.Layers.half_fails": {
+    "formula": "c=1，L=2，k=3，j=1，ω=1/2 无法保证全初值收敛",
+    "argument": "代入精确区间，权重恰为不含的右端点。",
+    "assumptions": "0<c<L，左右系数 k,j>0，归一化源项 p,s 分别有实轴连续延拓。两外端值固定，右侧的导数按坐标正向取。"
   }
 }

@@ -244,5 +244,11 @@
     "target": "Budget",
     "evidence": "反例也给出耗费轮数的必要条件",
     "kind": "conceptual"
+  },
+  {
+    "source": "Transmission",
+    "target": "Layers",
+    "evidence": "从相同系数的导数交换到分片常数的通量守恒",
+    "kind": "conceptual"
   }
 ]

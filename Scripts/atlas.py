@@ -33,6 +33,7 @@ rows = {
     "DDM.Stopping": ("Stopping test", 561, 630),
     "DDM.Thin": ("Thin overlap", 727, 795),
     "DDM.Budget": ("Uniform criterion", 1002, 490),
+    "DDM.Layers": ("Two materials", 1080, 1241),
     "DDM.VonNeumann": ("Alternating projections", 210, 1194),
     "DDM.Projection": ("Galerkin & projection", 405, 1065),
     "DDM.Guard": ("Residual safeguard", 910, 1120),

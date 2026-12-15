@@ -43,6 +43,9 @@ exit 0
 lake env leanchecker -v DDM.Interior
 replaying DDM.Interior
 exit 0
+lake env leanchecker -v DDM.Layers
+replaying DDM.Layers
+exit 0
 lake env leanchecker -v DDM.Many
 replaying DDM.Many
 exit 0
