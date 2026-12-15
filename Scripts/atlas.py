@@ -10,6 +10,7 @@ from vertical import render
 
 # Coordinates are authored. Edges and leaves are computed.
 rows = {
+    "DDM.MetricExample": ("Norm comparison", 516, 321),
     "DDM.SharpDN": ("Matrix relaxation", 424, 446),
     "DDM.Contrast": ("Uncertain contrast", 858, 1223),
     "DDM.XZ": ("XZ identity", 591, 880),

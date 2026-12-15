@@ -1,11 +1,10 @@
-ℹ [3939/3963] Replayed DDM.Interface
+ℹ [3933/3961] Replayed DDM.Interface
 info: DDM/Interface.lean:69:2: Try this:
   [apply] abel_nf
-✔ [5990/6024] Built DDM.SharpDN (6.6s)
-✔ [6006/6024] Built DDM.XZ (6.0s)
-✔ [6022/6024] Built DDM (6.3s)
-Build completed successfully (6024 jobs).
-Audited 908 declarations in DDM modules.
+✔ [6022/6026] Built DDM.MetricExample (6.4s)
+✔ [6024/6026] Built DDM (11s)
+Build completed successfully (6026 jobs).
+Audited 921 declarations in DDM modules.
 'FEMNO.convergence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FEMNO.Interface.guarded_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FEMNO.Pair.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -99,3 +98,5 @@ Audited 908 declarations in DDM modules.
 'DDM.SharpDN.dirichlet_neumann' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DDM.XZ.strong_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DDM.XZ.dense_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.MetricExample.optimal_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.MetricExample.transient' depends on axioms: [propext, Classical.choice, Quot.sound]

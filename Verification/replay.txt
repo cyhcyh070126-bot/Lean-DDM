@@ -67,6 +67,9 @@ exit 0
 lake env leanchecker -v DDM.Maximum
 replaying DDM.Maximum
 exit 0
+lake env leanchecker -v DDM.MetricExample
+replaying DDM.MetricExample
+exit 0
 lake env leanchecker -v DDM.Modes
 replaying DDM.Modes
 exit 0

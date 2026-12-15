@@ -2003,5 +2003,40 @@
     "formula": "closure(∑ Vᵢ)=V and ∑ Vᵢ≠V ⇒ Tⁿx→0 and ‖T‖=1",
     "argument": "Apply strong convergence. Strict contraction would imply full spanning. Nonexpansiveness gives the reverse inequality.",
     "assumptions": "A fixed finite list of subspaces with orthogonal projections in a real Hilbert space. The last conclusion assumes dense proper algebraic sum."
+  },
+  "DDM.MetricExample.N": {
+    "formula": "N=[[2,1],[1,1]]",
+    "argument": "Use a nondiagonal positive definite receiving matrix.",
+    "assumptions": "Zero loads, two real coordinates, receiving matrix N=[[2,1],[1,1]], sending matrix D with all entries 4."
+  },
+  "DDM.MetricExample.D": {
+    "formula": "D=[[4,4],[4,4]]",
+    "argument": "Use a rank-one positive semidefinite sending matrix.",
+    "assumptions": "Zero loads, two real coordinates, receiving matrix N=[[2,1],[1,1]], sending matrix D with all entries 4."
+  },
+  "DDM.MetricExample.energies": {
+    "formula": "Q_N=x₀²+(x₀+x₁)², Q_D=4(x₀+x₁)²",
+    "argument": "Expand both matrix products and collect terms.",
+    "assumptions": "Zero loads, two real coordinates, receiving matrix N=[[2,1],[1,1]], sending matrix D with all entries 4."
+  },
+  "DDM.MetricExample.data": {
+    "formula": "N≻0, D≽0, ND≠DN",
+    "argument": "Show definiteness using sums of squares and compare the off-diagonal entries of both products.",
+    "assumptions": "Zero loads, two real coordinates, receiving matrix N=[[2,1],[1,1]], sending matrix D with all entries 4."
+  },
+  "DDM.MetricExample.interval": {
+    "formula": "1≤Q_(N+D)/Q_N≤5",
+    "argument": "Use the energy formulas. The vectors (1,−1) and (0,1) attain the endpoints.",
+    "assumptions": "Zero loads, two real coordinates, receiving matrix N=[[2,1],[1,1]], sending matrix D with all entries 4."
+  },
+  "DDM.MetricExample.optimal_step": {
+    "formula": "ω*=1/3, r*=2/3, xₙ→0",
+    "argument": "Specialize the matrix minimax theorem and convert convergence in energy to convergence of the trace.",
+    "assumptions": "Zero loads, two real coordinates, receiving matrix N=[[2,1],[1,1]], sending matrix D with all entries 4."
+  },
+  "DDM.MetricExample.transient": {
+    "formula": "x=(1,0) ↦ y=(2/3,−4/3), Q_N(y)<Q_N(x), y·y>x·x",
+    "argument": "Identify the update by multiplying through by N. Evaluate the two quadratic forms exactly.",
+    "assumptions": "Zero loads, two real coordinates, receiving matrix N=[[2,1],[1,1]], sending matrix D with all entries 4."
   }
 }

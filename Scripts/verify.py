@@ -41,6 +41,7 @@ run("lake","build")
 run("lake","env","lean","Scripts/Audit.lean")
 python("Scripts/replay.py")
 python("Scripts/site.py","--check")
+python("Scripts/check_classical.py")
 python("Experiments/check.py","--check")
 if args.train:
     python("Experiments/trace_operator.py","--check")

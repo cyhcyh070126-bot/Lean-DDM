@@ -1,5 +1,5 @@
 {
-  "commit": "2cf2e9e5034bfd2cf31efe4616f89cbf1664a6c1",
+  "commit": "c9833c0cd2c63279127154f548de90514300e1fc",
   "lean": "leanprover/lean4:v4.36.0",
   "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "sources": {
@@ -26,6 +26,7 @@
     "DDM.Many": "db0da3642e78d64beba12dd3196c47bcfbe3db3570aefd32ce6222537476fadc",
     "DDM.MatrixEnergy": "feff655ad936dfed5675662a06b1d185df1642972a94029a69ae65ef3697eeba",
     "DDM.Maximum": "df4c6f5a491c7fca5762540cfa10cdce7f3306732110a4343e7694d1c7bf89bf",
+    "DDM.MetricExample": "94f35aec75a7d505532d1b64ad4a0b9e655bfe7431f973530c70e675b981a622",
     "DDM.Modes": "4604e21abd4309463155d224d81e4b74922b78e6db11969d4d7972f6bb440164",
     "DDM.Multisecant": "63651e0a039108a27f07a7b0323c23f5b7ee567fc98b15ff5080284e1a103b2f",
     "DDM.Pair": "953a089c742d9d2830903d8a92b98849cd6d029aa69a8c212bb28d5f2efb4286",
@@ -49,6 +50,6 @@
     "DDM.Vector": "6fe45e76f539f1a85f7511ead9a32dcf87f7e38845ac3a285253f59798c715af",
     "DDM.VonNeumann": "14ab3c03916eaac94945debf051e97dd421bc634e3fc20db7126f65b7b6bf97e",
     "DDM.XZ": "43ccb1c0e77ec93e7914608ce50aa9069292f8a1e46ac2ea90e838f955384fe8",
-    "DDM": "1993fc0fc90c81ea57fcf3618ae921f62bddefa1a3c24278005b38a83c2360d8"
+    "DDM": "ad53a5a79c8feeca2adb97ad55c77e9ca2fab3178b2f14ac672dd6e02b4e2d6c"
   }
 }

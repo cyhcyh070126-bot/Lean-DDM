@@ -2573,5 +2573,54 @@
     "relation": "independent_derivation",
     "scope": "A conditional implication for dense proper sums. No claim of a constructed infinite-dimensional instance or of a particular slow rate.",
     "group": "XZ4"
+  },
+  "DDM.MetricExample.N": {
+    "source": "quarteroni",
+    "locator": "Chapter 18, p. 546, context only. The numerical matrices are our illustration.",
+    "relation": "independent_derivation",
+    "scope": "A concrete counterexample to Euclidean monotonicity. No published theorem is refuted.",
+    "group": "RD4"
+  },
+  "DDM.MetricExample.D": {
+    "source": "quarteroni",
+    "locator": "Chapter 18, p. 546, context only. The numerical matrices are our illustration.",
+    "relation": "independent_derivation",
+    "scope": "A concrete counterexample to Euclidean monotonicity. No published theorem is refuted.",
+    "group": "RD4"
+  },
+  "DDM.MetricExample.energies": {
+    "source": "quarteroni",
+    "locator": "Chapter 18, p. 546, context only. The numerical matrices are our illustration.",
+    "relation": "independent_derivation",
+    "scope": "A concrete counterexample to Euclidean monotonicity. No published theorem is refuted.",
+    "group": "RD4"
+  },
+  "DDM.MetricExample.data": {
+    "source": "quarteroni",
+    "locator": "Chapter 18, p. 546, context only. The numerical matrices are our illustration.",
+    "relation": "independent_derivation",
+    "scope": "A concrete counterexample to Euclidean monotonicity. No published theorem is refuted.",
+    "group": "RD4"
+  },
+  "DDM.MetricExample.interval": {
+    "source": "quarteroni",
+    "locator": "Chapter 18, p. 546, context only. The numerical matrices are our illustration.",
+    "relation": "independent_derivation",
+    "scope": "A concrete counterexample to Euclidean monotonicity. No published theorem is refuted.",
+    "group": "RD4"
+  },
+  "DDM.MetricExample.optimal_step": {
+    "source": "quarteroni",
+    "locator": "Chapter 18, p. 546, context only. The numerical matrices are our illustration.",
+    "relation": "independent_derivation",
+    "scope": "A concrete counterexample to Euclidean monotonicity. No published theorem is refuted.",
+    "group": "RD4"
+  },
+  "DDM.MetricExample.transient": {
+    "source": "quarteroni",
+    "locator": "Chapter 18, p. 546, context only. The numerical matrices are our illustration.",
+    "relation": "independent_derivation",
+    "scope": "A concrete counterexample to Euclidean monotonicity. No published theorem is refuted.",
+    "group": "RD4"
   }
 }

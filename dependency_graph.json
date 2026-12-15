@@ -2666,6 +2666,105 @@
       "status": "kernel_checked"
     },
     {
+      "id": "DDM.MetricExample.D",
+      "module": "MetricExample",
+      "line": 14,
+      "kind": "definition",
+      "title": "Sending matrix",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.MetricExample.D._proof_1",
+      "module": "MetricExample",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.MetricExample.D.eq_1",
+      "module": "MetricExample",
+      "line": null,
+      "kind": "theorem",
+      "title": "eq_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.MetricExample.N",
+      "module": "MetricExample",
+      "line": 13,
+      "kind": "definition",
+      "title": "Receiving matrix",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.MetricExample.N._proof_1",
+      "module": "MetricExample",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.MetricExample.N.eq_1",
+      "module": "MetricExample",
+      "line": null,
+      "kind": "theorem",
+      "title": "eq_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.MetricExample.data",
+      "module": "MetricExample",
+      "line": 21,
+      "kind": "theorem",
+      "title": "Admissible noncommuting matrices",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.MetricExample.energies",
+      "module": "MetricExample",
+      "line": 16,
+      "kind": "theorem",
+      "title": "Two energies as sums of squares",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.MetricExample.interval",
+      "module": "MetricExample",
+      "line": 51,
+      "kind": "theorem",
+      "title": "The extreme ratios are attained",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.MetricExample.optimal_step",
+      "module": "MetricExample",
+      "line": 68,
+      "kind": "theorem",
+      "title": "An optimal convergent iteration",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.MetricExample.transient",
+      "module": "MetricExample",
+      "line": 79,
+      "kind": "theorem",
+      "title": "Growth of the first Euclidean error",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
       "id": "DDM.Modes.admissible",
       "module": "Modes",
       "line": 29,
@@ -4724,6 +4823,15 @@
       "kind": "definition",
       "title": "A common factor for every initial trace",
       "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.SharpDN.Uniform.congr_simp",
+      "module": "MetricExample",
+      "line": null,
+      "kind": "theorem",
+      "title": "congr_simp",
+      "generated": true,
       "status": "kernel_checked"
     },
     {
@@ -7729,6 +7837,15 @@
       "line": null,
       "kind": "theorem",
       "title": "_simp_1_7",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.MetricExample.0.DDM.MetricExample.data._simp_1_2",
+      "module": "MetricExample",
+      "line": null,
+      "kind": "theorem",
+      "title": "_simp_1_2",
       "generated": true,
       "status": "kernel_checked"
     },
@@ -16989,6 +17106,426 @@
       "evidence": "Verification/kernel.json#bodyRefs"
     },
     {
+      "source": "DDM.MetricExample.D._proof_1",
+      "target": "DDM.MetricExample.D",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MetricExample.D",
+      "target": "DDM.MetricExample.D.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.MetricExample.D._proof_1",
+      "target": "DDM.MetricExample.D.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.MetricExample.D",
+      "target": "DDM.MetricExample.D.eq_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MetricExample.N._proof_1",
+      "target": "DDM.MetricExample.N",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MetricExample.N",
+      "target": "DDM.MetricExample.N.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.MetricExample.N._proof_1",
+      "target": "DDM.MetricExample.N.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.MetricExample.N",
+      "target": "DDM.MetricExample.N.eq_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MetricExample.D",
+      "target": "DDM.MetricExample.data",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.MetricExample.N",
+      "target": "DDM.MetricExample.data",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.Q",
+      "target": "DDM.MetricExample.data",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MetricExample.D",
+      "target": "DDM.MetricExample.data",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MetricExample.D._proof_1",
+      "target": "DDM.MetricExample.data",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MetricExample.N",
+      "target": "DDM.MetricExample.data",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MetricExample.N._proof_1",
+      "target": "DDM.MetricExample.data",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MetricExample.energies",
+      "target": "DDM.MetricExample.data",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.Q",
+      "target": "DDM.MetricExample.energies",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.MetricExample.D",
+      "target": "DDM.MetricExample.energies",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.MetricExample.N",
+      "target": "DDM.MetricExample.energies",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.Q",
+      "target": "DDM.MetricExample.energies",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MetricExample.D",
+      "target": "DDM.MetricExample.energies",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MetricExample.D._proof_1",
+      "target": "DDM.MetricExample.energies",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MetricExample.N",
+      "target": "DDM.MetricExample.energies",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MetricExample.N._proof_1",
+      "target": "DDM.MetricExample.energies",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MetricExample.D",
+      "target": "DDM.MetricExample.interval",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.MetricExample.N",
+      "target": "DDM.MetricExample.interval",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.SharpDN.Ends",
+      "target": "DDM.MetricExample.interval",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.Q",
+      "target": "DDM.MetricExample.interval",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.Q.eq_1",
+      "target": "DDM.MetricExample.interval",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MetricExample.D",
+      "target": "DDM.MetricExample.interval",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MetricExample.N",
+      "target": "DDM.MetricExample.interval",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MetricExample.energies",
+      "target": "DDM.MetricExample.interval",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MetricExample.D",
+      "target": "DDM.MetricExample.optimal_step",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.MetricExample.N",
+      "target": "DDM.MetricExample.optimal_step",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.SharpDN.Uniform",
+      "target": "DDM.MetricExample.optimal_step",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.SharpDN.update",
+      "target": "DDM.MetricExample.optimal_step",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.Q",
+      "target": "DDM.MetricExample.optimal_step",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MetricExample.D",
+      "target": "DDM.MetricExample.optimal_step",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MetricExample.N",
+      "target": "DDM.MetricExample.optimal_step",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MetricExample.data",
+      "target": "DDM.MetricExample.optimal_step",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MetricExample.interval",
+      "target": "DDM.MetricExample.optimal_step",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.SharpDN.Uniform",
+      "target": "DDM.MetricExample.optimal_step",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.SharpDN.Uniform.congr_simp",
+      "target": "DDM.MetricExample.optimal_step",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.SharpDN.convergence_iff",
+      "target": "DDM.MetricExample.optimal_step",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.SharpDN.energy_topology",
+      "target": "DDM.MetricExample.optimal_step",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.SharpDN.optimal",
+      "target": "DDM.MetricExample.optimal_step",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.SharpDN.update",
+      "target": "DDM.MetricExample.optimal_step",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.Q",
+      "target": "DDM.MetricExample.transient",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.MetricExample.D",
+      "target": "DDM.MetricExample.transient",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.MetricExample.N",
+      "target": "DDM.MetricExample.transient",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.SharpDN.update",
+      "target": "DDM.MetricExample.transient",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.MatrixEnergy.Q",
+      "target": "DDM.MetricExample.transient",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MetricExample.D",
+      "target": "DDM.MetricExample.transient",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MetricExample.D._proof_1",
+      "target": "DDM.MetricExample.transient",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MetricExample.N",
+      "target": "DDM.MetricExample.transient",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MetricExample.N._proof_1",
+      "target": "DDM.MetricExample.transient",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MetricExample.data",
+      "target": "DDM.MetricExample.transient",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.MetricExample.energies",
+      "target": "DDM.MetricExample.transient",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.SharpDN.link",
+      "target": "DDM.MetricExample.transient",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.SharpDN.update",
+      "target": "DDM.MetricExample.transient",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
       "source": "DDM.Robust.Slope",
       "target": "DDM.Modes.admissible",
       "kind": "formal_type",
@@ -23907,6 +24444,20 @@
     {
       "source": "DDM.SharpDN.update",
       "target": "DDM.SharpDN.Uniform",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.SharpDN.Uniform",
+      "target": "DDM.SharpDN.Uniform.congr_simp",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.SharpDN.Uniform",
+      "target": "DDM.SharpDN.Uniform.congr_simp",
       "kind": "formal_proof",
       "direct": true,
       "evidence": "Verification/kernel.json#bodyRefs"
@@ -32500,6 +33051,8 @@
     "DDM.MatrixEnergy.cross",
     "DDM.MatrixEnergy.rate._proof_1",
     "DDM.MatrixEnergy.loop.match_1",
+    "DDM.MetricExample.D._proof_1",
+    "DDM.MetricExample.N._proof_1",
     "_private.DDM.Modes.0.DDM.Modes.admissible.match_1_1",
     "DDM.Modes.reflect",
     "_private.DDM.Modes.0.DDM.Modes.modal_iff._simp_1_2",
@@ -32628,6 +33181,7 @@
     "_private.DDM.MatrixEnergy.0.DDM.MatrixEnergy.adverse_step._simp_1_5",
     "_private.DDM.MatrixEnergy.0.DDM.MatrixEnergy.adverse_step._simp_1_6",
     "_private.DDM.MatrixEnergy.0.DDM.MatrixEnergy.adverse_step._simp_1_7",
+    "_private.DDM.MetricExample.0.DDM.MetricExample.data._simp_1_2",
     "_private.DDM.Samples.0.DDM.Samples.orbit._simp_1_10",
     "_private.DDM.Samples.0.DDM.Samples.orbit._simp_1_4",
     "_private.DDM.Samples.0.DDM.Samples.orbit._simp_1_5",
@@ -32728,6 +33282,8 @@
     "DDM.Many.sum_bound",
     "DDM.MatrixEnergy.expand",
     "DDM.MatrixEnergy.rate",
+    "DDM.MetricExample.D",
+    "DDM.MetricExample.N",
     "DDM.Modes.antitone",
     "DDM.Modes.monotone",
     "DDM.Modes.robin",
@@ -32862,6 +33418,9 @@
     "DDM.SharpDN.polarize",
     "DDM.MatrixEnergy.rate.eq_1",
     "DDM.MatrixEnergy.rate_range",
+    "DDM.MetricExample.D.eq_1",
+    "DDM.MetricExample.N.eq_1",
+    "DDM.MetricExample.energies",
     "DDM.Modes.robin.eq_1",
     "DDM.Modes.robin_iff",
     "DDM.Multisecant.reachable",
@@ -32971,6 +33530,8 @@
     "DDM.MatrixEnergy.rescaling",
     "DDM.Refresh.two_terms",
     "DDM.SharpDN.step_bound",
+    "DDM.MetricExample.data",
+    "DDM.MetricExample.interval",
     "DDM.Modes.robin_optimum",
     "DDM.Multisecant.balance_iff",
     "DDM.Multisecant.certificate",
@@ -33021,6 +33582,7 @@
     "DDM.Strips.Exchange",
     "DDM.Maximum.compare_abs",
     "DDM.Interface.physical_fixed",
+    "DDM.SharpDN.Uniform.congr_simp",
     "DDM.MatrixEnergy.loop._f",
     "DDM.MatrixEnergy.loop._unsafe_rec",
     "DDM.MatrixEnergy.safe.eq_1",
@@ -33115,6 +33677,7 @@
     "DDM.Strips.from_right",
     "DDM.MatrixEnergy.loop",
     "DDM.MatrixEnergy.adverse_step",
+    "DDM.MetricExample.transient",
     "DDM.SharpDN.mode_run",
     "DDM.SharpDN.uniform_iff",
     "DDM.Edge.multipliers._proof_5",
@@ -33221,6 +33784,7 @@
     "DDM.Samples.blind_grid",
     "DDM.Strips.trace_decay",
     "DDM.MatrixEnergy.obstruction",
+    "DDM.MetricExample.optimal_step",
     "DDM.SharpDN.dirichlet_neumann",
     "DDM.Edge.cos_mem",
     "DDM.ClosedSum.convergence",
@@ -33336,5 +33900,5 @@
     "DDM.Rectangle.end_to_end",
     "DDM.LocalLimit.rectangle"
   ],
-  "commit": "2cf2e9e5034bfd2cf31efe4616f89cbf1664a6c1"
+  "commit": "c9833c0cd2c63279127154f548de90514300e1fc"
 }

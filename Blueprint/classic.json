@@ -1134,5 +1134,24 @@
       "DDM.XZ.strong_iff",
       "DDM.XZ.dense_proper"
     ]
+  },
+  {
+    "id": "RD4",
+    "module": "MetricExample",
+    "source": "quarteroni",
+    "locator": "Chapter 18, p. 546, context only. The numerical matrices are our illustration.",
+    "relation": "independent_derivation",
+    "title": "An increasing Euclidean error",
+    "conditions": "Zero loads, two real coordinates, receiving matrix N=[[2,1],[1,1]], sending matrix D with all entries 4.",
+    "scope": "A concrete counterexample to Euclidean monotonicity. No published theorem is refuted.",
+    "items": [
+      "DDM.MetricExample.N",
+      "DDM.MetricExample.D",
+      "DDM.MetricExample.energies",
+      "DDM.MetricExample.data",
+      "DDM.MetricExample.interval",
+      "DDM.MetricExample.optimal_step",
+      "DDM.MetricExample.transient"
+    ]
   }
 ]

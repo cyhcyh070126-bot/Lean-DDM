@@ -316,5 +316,11 @@
     "target": "SharpDN",
     "evidence": "Pass from physical balance to extremal modes of the exact iteration.",
     "kind": "conceptual"
+  },
+  {
+    "source": "SharpDN",
+    "target": "MetricExample",
+    "evidence": "Compare Euclidean and local energy errors for one optimal step.",
+    "kind": "conceptual"
   }
 ]

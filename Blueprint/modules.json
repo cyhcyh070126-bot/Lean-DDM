@@ -1186,5 +1186,24 @@
       "strong_iff": "Strong decay needs only density",
       "dense_proper": "Pointwise decay with operator norm one"
     }
+  },
+  "MetricExample": {
+    "title": "Which error contracts?",
+    "desc": "A two-coordinate system has optimal energy contraction and a first Euclidean error larger than its starting value.",
+    "formula": "‖x₁‖₂²=20/9, Q_N(x₁)=8/9",
+    "refs": [
+      "quarteroni",
+      "mg23"
+    ],
+    "focus": "transient",
+    "names": {
+      "N": "Receiving matrix",
+      "D": "Sending matrix",
+      "energies": "Two energies as sums of squares",
+      "data": "Admissible noncommuting matrices",
+      "interval": "The extreme ratios are attained",
+      "optimal_step": "An optimal convergent iteration",
+      "transient": "Growth of the first Euclidean error"
+    }
   }
 }

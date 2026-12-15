@@ -62,5 +62,6 @@ jobs:
         run: |
           python3 Scripts/snapshot.py
           python3 Scripts/site.py --check
+          python3 Scripts/check_classical.py
           python3 Experiments/check.py --check
           git diff --exit-code --stat -- lake-manifest.json Verification/kernel.json Verification/snapshot.json
