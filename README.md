@@ -4,7 +4,7 @@ How do we know that local solves recover the global finite element field? On one
 
 **Lean-DDM** develops the mathematics of Schwarz iteration, transmission conditions and subspace correction in Lean 4 and Mathlib. The proofs specify the assumptions behind convergence and stopping tests. The numerical experiments check what happens on a given mesh when those assumptions or the measured quantities change.
 
-[Full-field comparison](#three-reconstructions-against-one-global-solve) · [Refinement and modes](#when-the-sweep-counts-change) · [Stopping theorem](#a-stopping-rule-that-accounts-for-overlap) · [Matched FE–NO test](#a-learned-reaction-on-the-same-poisson-problem) · [Inexact fields](#what-the-interface-test-can-miss) · [Accept or fall back](#accepting-a-learned-field-or-taking-an-fe-step) · [Sharp rate](#the-exact-rate-with-a-common-subspace) · [FETI](#floating-subdomains-and-the-feti-projection) · [BDDC](#bddc-and-feti-dp-at-eigenvalue-one) · [Additional proofs](#replaying-the-additional-proofs) · [Disk and square](#schwarz-on-a-disk-and-a-square) · [Interface losses](#which-interface-losses-detect-a-wrong-field) · [Switching test](#when-stable-robin-steps-become-unstable) · [Transmission proofs](#replaying-the-transmission-proofs) · [Coarse correction](#what-one-coarse-function-changes) · [Inexact XZ](#when-approximate-local-solves-still-contract) · [Mesh and XZ proofs](#replaying-the-mesh-and-inexact-proofs) · [Proof atlas](#from-classical-sources-to-lean-declarations) · [Verification](Verification/README.md)
+[Full-field comparison](#three-reconstructions-against-one-global-solve) · [Refinement and modes](#when-the-sweep-counts-change) · [Stopping theorem](#a-stopping-rule-that-accounts-for-overlap) · [Matched FE–NO test](#a-learned-reaction-on-the-same-poisson-problem) · [Inexact fields](#what-the-interface-test-can-miss) · [Accept or fall back](#accepting-a-learned-field-or-taking-an-fe-step) · [Sharp rate](#the-exact-rate-with-a-common-subspace) · [FETI](#floating-subdomains-and-the-feti-projection) · [BDDC](#bddc-and-feti-dp-at-eigenvalue-one) · [Additional proofs](#replaying-the-additional-proofs) · [Disk and square](#schwarz-on-a-disk-and-a-square) · [Interface losses](#which-interface-losses-detect-a-wrong-field) · [Switching test](#when-stable-robin-steps-become-unstable) · [Transmission proofs](#replaying-the-transmission-proofs) · [Coarse correction](#what-one-coarse-function-changes) · [Inexact XZ](#when-approximate-local-solves-still-contract) · [Mesh and XZ proofs](#replaying-the-mesh-and-inexact-proofs) · [Interface weights](#how-interface-weights-affect-three-solvers) · [Two-square test](#a-two-dimensional-interface-check) · [Weight proofs](#replaying-the-interface-weight-proofs) · [Proof atlas](#from-classical-sources-to-lean-declarations) · [Verification](Verification/README.md)
 
 **Why check the whole exchange?** [Two exact subdomain solves](#two-stable-choices-that-diverge-in-alternation) can satisfy their transmitted conditions at every step and still diverge. The [disk and square](#schwarz-on-a-disk-and-a-square) give a complementary example where geometry alone yields a uniform contraction. Both results include the derivations and [replayable Lean proofs](#replaying-the-transmission-proofs).
 
@@ -5199,18 +5199,18 @@ On a uniform interval mesh, a single trapezoidal basis function removes the mode
 
 ### From element differences to a local solve
 
-Clamp both endpoints of a chain of $2p+k$ linear elements of length $h>0$. Take $p,k\ge 1$ and partition the elements into consecutive sets $A,O,B$ of sizes $p,k,p$. The two patches are $A\cup O$ and $O\cup B$. Their common length is $H=(p+k)h$ per patch and their full overlap width is $\delta=kh$.
+Clamp both endpoints of a chain of $2p+k$ linear elements of length $h>0$. Take $p,k\ge 1$ and partition the elements into consecutive sets $A,O,B$ of sizes $p,k,p$. The two patches are $A\cup O$ and $O\cup B$. Each patch has length $H=(p+k)h$ and their full overlap width is $\delta=kh$.
 
 For a nodal error $u$ set $x_i=u_{i+1}-u_i$. Telescoping gives $\sum_i x_i=0$ and $u_j=\sum_{i<j}x_i$. Write $E_F(x)=\sum_{i\in F}x_i^2$, with $E$ denoting all elements. The stiffness form is $\langle x,y\rangle/h$, so $E(x)/h$ is the squared energy norm. We use unscaled inner products throughout. In Lean, `Chain.H` counts elements and `physical_ratio` restores the physical lengths.
 
 Local functions on a patch $F$ correspond to increments supported on $F$ with sum zero. Subtracting the patch mean gives
 
-$$
+```math
 (P_F x)_i = \begin{cases}
 x_i - |F|^{-1}\sum_{j\in F}x_j & i\in F,\\
 0 & i\notin F.
 \end{cases}
-$$
+```
 
 The residual is constant on $F$, hence orthogonal to each local test function. This proves the variational equation and the Pythagorean best approximation identity (`local_lift`, `variational`, `minimum`).
 
@@ -5218,20 +5218,20 @@ The residual is constant on $F$, hence orthogonal to each local test function. T
 
 Set $S=P_{A\cup O}+P_{O\cup B}$, $L=\sum_A x_i$ and $R=\sum_B x_i$. Subtracting the two mean energies gives the first identity. The second adds the energy projection onto $w=\mathbf 1_A-\mathbf 1_B$.
 
-$$
+```math
 \begin{aligned}
 \langle x,Sx\rangle &= E(x)+E_O(x)-\frac{L^2+R^2}{p+k},\\
 S_2x &= Sx+\frac{L-R}{2p}\,w,\\
 \langle x,S_2x\rangle &= \langle x,Sx\rangle+\frac{(L-R)^2}{2p}.
 \end{aligned}
-$$
+```
 
 Cauchy–Schwarz gives $L^2+R^2\le p(E_A+E_B)$. For the second lower bound use $(L+R)^2\le kE_O$. Indeed the excess over $E$ is $E_O-(L+R)^2/[2(p+k)]+k(L-R)^2/[2p(p+k)]$. The projection onto $w$ has energy at most $E_A+E_B$. Putting these together gives
 
-$$
+```math
 \frac{\delta}{H}E(x)\le \langle x,Sx\rangle\le 2E(x),
 \qquad E(x)\le \langle x,S_2x\rangle\le 2E(x).
-$$
+```
 
 The primitive of $w$ rises on the left, stays flat in the overlap and descends on the right. It satisfies $Sw=(\delta/H)w$. Two opposite increments in $A$ give eigenvalue 1 for $S_2$ when $p\ge 2$. Two opposite increments in $O$ give eigenvalue 2 for both methods when $k\ge 2$.
 
@@ -5239,21 +5239,21 @@ There is also a constructive stable splitting. Remove the projection $x_0$ onto 
 
 ### Comparing simultaneous and sequential corrections
 
-For $T=S,S_2$ use the corresponding lower endpoint $a=\delta/H,1$. Polarization turns the quadratic bounds into an energy estimate. Testing both endpoints proves optimality whenever the modes above exist.
+For $T=S$ set $a=\delta/H$. For $T=S_2$ set $a=1$. Polarization turns the quadratic bounds into an energy estimate. Testing both endpoints proves optimality whenever the modes above exist.
 
-$$
+```math
 x^{n+1}=(I-\omega T)x^n,\qquad
 \omega_*=\frac{2}{2+a},\qquad
 E(x^n)\le \left(\frac{2-a}{2+a}\right)^{2n}E(x^0).
-$$
+```
 
 The bound holds at $\omega_*$ for all positive $p,k$. The minimizer is unique for $S$ if $k\ge2$, and for $S_2$ if also $p\ge 2$. At $\omega_*=2/3$ the two-level bound gives $|u^n_j|^2\le j\,9^{-n}E(x^0)$ (`nodal_two`).
 
 For a sequential sweep $M=(I-P_{O\cup B})(I-P_{A\cup O})$, write $r=p/(p+k)$. After one sweep the increments equal $-R/(p+k)$ on $A$ and $rR/(p+k)$ elsewhere on the chain. The right sum becomes $r^2 R$. Applying Cauchy–Schwarz to each part of the initial chain gives a sharp first-step norm bound $r$. Each further sweep contributes $r^2$.
 
-$$
-\boxed{\|M^n\|_E = r^{2n-1}\quad (n\ge 1)},\qquad r=1-\delta/H .
-$$
+```math
+\boxed{\Vert M^n\Vert_E = r^{2n-1}\quad (n\ge 1)},\qquad r=1-\delta/H .
+```
 
 The same initial increments attain equality for every $n$ (`worst_orbit`). Take 1 on $B$ and $-r$ on its complement. The first-step norm and the asymptotic rate differ.
 
@@ -5324,17 +5324,17 @@ The size of an inexact local correction matters even if every subspace is visite
 
 Let $V$ be a nonzero real Hilbert space and $W_i$ closed subspaces with orthogonal projections $P_i$. In a finite sweep visit $1,\ldots,m$ in order. Write $J_i$ for the bounded linear **error update**, $K_i=J_i^*$ and $T=J_m\cdots J_1$. Require, for all $x$, that $J_ix-x\in W_i$ and
 
-$$
-\|J_i x-(I-P_i)x\|^2\le\theta_i\|P_i x\|^2,\qquad 0\le\theta_i<1.
-$$
+```math
+\Vert J_i x-(I-P_i)x\Vert^2\le\theta_i\Vert P_i x\Vert^2,\qquad 0\le\theta_i<1.
+```
 
 Set $D_i=I-K_iJ_i$. Orthogonality gives
 
-$$
+```math
 \langle D_i x,x\rangle
-=\|P_i x\|^2-\|J_i x-(I-P_i)x\|^2
-\ge (1-\theta_i)\|P_i x\|^2.
-$$
+=\Vert P_i x\Vert^2-\Vert J_i x-(I-P_i)x\Vert^2
+\ge (1-\theta_i)\Vert P_i x\Vert^2.
+```
 
 The restriction of $D_i$ to $W_i$ is invertible (`inverse_local`). Its kernel on $V$ is $W_i^\perp$. In particular $J_i=I-\omega_i P_i$ works for $0<\omega_i<2$, and $D_i$ acts on $W_i$ by the factor $\omega_i(2-\omega_i)$ (`damped`, `local_weight`).
 
@@ -5342,34 +5342,34 @@ The restriction of $D_i$ to $W_i$ is invertible (`inverse_local`). Its kernel on
 
 For $u=\sum_i v_i$ with $v_i\in W_i$ let $w_i=\sum_{j>i}v_j$. Choose the unique $z_i\in W_i$ satisfying
 
-$$
+```math
 D_i z_i=v_i+(I-K_i)w_i,\qquad d=\sum_i\langle D_i z_i,z_i\rangle.
-$$
+```
 
 The right side is local because $J_i$ fixes $W_i^\perp$. The recursion `Cost` stores $v_i+w_i=D_i z_i+K_iw_i$ and the remaining cost. A finite cost exists exactly on the algebraic sum of the visited spaces.
 
-Completing a square at each visit yields $2\langle x,u\rangle\le\|x\|^2-\|Tx\|^2+d$. For $u=(I-T^*T)x$, the projected intermediate errors attain equality (`bound`, `realize`). When every $u$ has a decomposition, apply uniform boundedness to the functionals $u\mapsto\langle x,u\rangle$ indexed by $\|x\|^2-\|Tx\|^2\le 1$. This gives a positive lower bound for the sweep loss on unit vectors (`coercive`). Solving the resulting coercive equation yields an attained minimum cost for each $u$.
+Completing a square at each visit yields $2\langle x,u\rangle\le\Vert x\Vert^2-\Vert Tx\Vert^2+d$. For $u=(I-T^*T)x$, the projected intermediate errors attain equality (`bound`, `realize`). When every $u$ has a decomposition, apply uniform boundedness to the functionals $u\mapsto\langle x,u\rangle$ indexed by $\Vert x\Vert^2-\Vert Tx\Vert^2\le 1$. This gives a positive lower bound for the sweep loss on unit vectors (`coercive`). Solving the resulting coercive equation yields an attained minimum cost for each $u$.
 
-$$
-\boxed{\|T\|^2<1\quad\Longleftrightarrow\quad W_1+\cdots+W_m=V}
-$$
+```math
+\boxed{\Vert T\Vert^2<1\quad\Longleftrightarrow\quad W_1+\cdots+W_m=V}
+```
 
-Under this coverage condition let $C$ be the supremum over unit $u$ of the minimum cost. For $c\ge1$, the existence of decompositions costing at most $c\|u\|^2$ for all $u$ is equivalent to $\|T\|^2\le 1-1/c$. Taking the least such constant gives
+Under this coverage condition let $C$ be the supremum over unit $u$ of the minimum cost. For $c\ge1$, the existence of decompositions costing at most $c\Vert u\Vert^2$ for all $u$ is equivalent to $\Vert T\Vert^2\le 1-1/c$. Taking the least such constant gives
 
-$$
-C=\sup_{\|u\|=1}\min_{\sum_i v_i=u,\ v_i\in W_i}d,\qquad
-\boxed{\|T\|^2=1-\frac1C}.
-$$
+```math
+C=\sup_{\Vert u\Vert=1}\min_{\sum_i v_i=u,\ v_i\in W_i}d,\qquad
+\boxed{\Vert T\Vert^2=1-\frac1C}.
+```
 
 This is a strict **operator norm** criterion. Density of the sum alone does not give the required algebraic coverage. The argument assumes linear local error maps with adjoints and a relative error bound. It does not certify a nonlinear surrogate from test-set accuracy.
 
 ### Recovering exact Schwarz
 
-When $J_i=I-P_i$, the sweep is exactly [the sequential correction](DDM/Many.lean). Now $z_i=v_i+P_iw_i$ and orthogonality gives $\|z_i\|^2=\|v_i+w_i\|^2-\|w_i\|^2+\|P_i w_i\|^2$. Summing cancels the intermediate tail energies.
+When $J_i=I-P_i$, the sweep is exactly [the sequential correction](DDM/Many.lean). Now $z_i=v_i+P_iw_i$ and orthogonality gives $\Vert z_i\Vert^2=\Vert v_i+w_i\Vert^2-\Vert w_i\Vert^2+\Vert P_i w_i\Vert^2$. Summing cancels the intermediate tail energies.
 
-$$
-d=\|u\|^2+\sum_i\|P_i w_i\|^2,\qquad C=1+c_0.
-$$
+```math
+d=\Vert u\Vert^2+\sum_i\Vert P_i w_i\Vert^2,\qquad C=1+c_0.
+```
 
 `exact_cost` proves both directions at the level of individual decompositions. `exact_budget` identifies the admissible constants with the shifted constants of [the exact XZ proof](DDM/XZ.lean).
 
@@ -6955,6 +6955,903 @@ end DDM.InexactXZ
 
 </details>
 
+## How interface weights affect three solvers
+
+Consider a left bar with stiffness $D=4$ and a right bar with stiffness $N=1$. Use one interface unknown. Giving each side half the weight produces a preconditioned BDDC eigenvalue of $25/16$. Using a half step in the Dirichlet–Neumann iteration multiplies the error by $-3/2$. The iteration diverges. The different outcomes follow from an exact identity between the two operators.
+
+### From element stiffness to interface stiffness
+
+On one bar put $k_i=E_i A_i/h_i>0$ and prescribe a displacement difference $s$ between its ends. The minimizing element increments $y_i$ carry equal force. Write $K$ for the condensed stiffness. For every increment field $x$ with $\sum_i x_i=s$,
+
+```math
+K=\left(\sum_i k_i^{-1}\right)^{-1},\qquad
+y_i=\frac{Ks}{k_i},\qquad
+\sum_i k_i x_i^2=Ks^2+\sum_i k_i(x_i-y_i)^2.
+```
+
+Expanding the last sum cancels the cross term because $\sum_i(x_i-y_i)=0$. This gives the exact minimum and uniqueness on the elements. The proof uses the [nodal reconstruction](#from-element-differences-to-a-local-solve) to attain the minimum with the prescribed endpoints (`force`, `split`, `unique`, `nodal_min`).
+
+Let $k_i'$ be reference stiffnesses satisfying $a k_i'\le k_i\le b k_i'$ with $0<a\le b$. Minimization at fixed trace gives $a K'\le K\le b K'$. This comparison also holds for general SPD block matrices. First sum the weighted nonnegative element forms (`assembly`). For the lower bound evaluate the reference energy at the true minimizing interior field. For the upper bound evaluate the true energy at the reference minimizer. The resulting Schur complements inherit the same inequalities (`schur_transfer`, [Schur.minimum](DDM/Schur.lean)).
+
+### An explicit bound for the averaging projection
+
+Use the [primal and dual matrices](#bddc-and-feti-dp-at-eigenvalue-one) defined above. On the space of unassembled coordinates let $A,H$ be symmetric positive definite with $aH\preceq A\preceq bH$. Write $A[x]=x^\top A x$. Given a full-column-rank injection $P$, average in the reference energy,
+
+```math
+L_H=(P^\top H P)^{-1}P^\top H,\qquad E=P L_H.
+```
+
+Then $L_H P=I$ and $u=Ex$ satisfies $u^\top H(x-u)=0$. For $y=(a+b)x-2au$ and $z=(a+b)x-2bu$, expansion gives
+
+```math
+b(A-aH)[y]+a(bH-A)[z]
+=(b-a)\big((a+b)^2 A[x]-4ab A[u]\big).
+```
+
+The left side is nonnegative. If $a=b$, use $A=aH$ and orthogonality directly. The same argument applies to $x-u$, so both $E$ and $I-E$ satisfy the bound
+
+```math
+\max\{A[Ex],A[(I-E)x]\}\le C A[x],
+\qquad C=\frac{(a+b)^2}{4ab}.
+```
+
+For independent jump rows $B$ start with $L_0P=I$, $BR=I$, $BP=0$ and $PL_0+RB=I$. Set $Q=(I-E)R$. Direct multiplication gives $BQ=I$ and $QB=I-E$. Lean applies the two projection bounds to show that every real eigenpair of each preconditioned matrix has eigenvalue in $[1,C]$ (`primal_bound`, `dual_bound`). Computing the full reference inverse can be expensive. This construction leaves the efficient approximation of that inverse open.
+
+For the classical framework see [Pechstein and Dohrmann (2017), §2.3, Theorem 2.9](https://etna.ricam.oeaw.ac.at/vol.46.2017/pp273-336.dir/pp273-336.pdf). The relation between angles in two inner products is treated by [Lin and Sinnamon, Theorems 2.4 and 2.6](https://www.math.uwo.ca/faculty/sinnamon/pdf/wielandt.pdf). The expansion above gives a direct proof using the real SPD hypotheses stated here.
+
+### An attained bound and a divergent iteration
+
+Take $A=\operatorname{diag}(D,N)$ with $D,N>0$, $P=(1,1)^\top$, $B=(1,-1)$, $L=(t,1-t)$ and $Q=(1-t,-t)^\top$. The two preconditioned matrices reduce to the same scalar. For D–N let the left side receive displacement and let the right side receive force. The complementary weight $\omega=1-t$ gives the signed error multiplier $m$.
+
+```math
+\begin{aligned}
+m &= 1-(1-t)(D+N)/N,\\
+\lambda_P=\lambda_D
+ &= 1+\frac{((D+N)t-D)^2}{DN}
+  = 1+\frac ND m^2.
+\end{aligned}
+```
+
+* With $D=a,N=b,H=I$, arithmetic averaging gives $\lambda=C$. This attains the **eigenvalue** bound (`attained`). Each one-dimensional matrix has condition number 1.
+* The unique minimizing weight is $t=D/(D+N)$. Both eigenvalues equal 1 and an exact D–N step reaches equilibrium for every initial displacement (`best`, `balanced`).
+* With reference stiffnesses $d,n>0$ use $t=d/(d+n)$. Elementwise bounds give $\lambda\le C$ (`from_elements`). The factor $N/D$ in `link` explains how the corresponding D–N iteration can still diverge.
+
+### A safe weight from bounds alone
+
+Suppose $ad\le D\le bd$ and $an\le N\le bn$. The smallest and largest values of $1+D/N$ occur at opposite corners. For any nonnegative fixed $\omega$, the worst absolute multiplier is $\max(1-\omega l,\omega h-1)$. Equalizing those terms gives
+
+```math
+l=1+\frac{ad}{bn},\qquad h=1+\frac{bd}{an},\qquad
+\boxed{\omega_*=\frac2{l+h},\quad q_*=\frac{h-l}{h+l}<1}.
+```
+
+For $d=n=a=1$ and $b=4$ we get $\omega_*=8/25$ and $q_*=3/5$. This solves the minimax problem over the entire scalar box (`corner_test`, `minimax`, `contrast`). Tighter information on a particular pair can improve the rate.
+
+For matrix Schur complements assume a **common** SPD reference $H$ with $adH\preceq D\preceq bdH$ and $anH\preceq N\preceq bnH$. Apply the scalar result to $D[v]/H[v]$ and $N[v]/H[v]$ for each nonzero $v$. The [polarization proof](DDM/SharpDN.lean) converts this quadratic bound into a norm estimate. For the affine D–N iteration with the exact equilibrium subtracted,
+
+```math
+e_{j+1}=e_j-\omega_* N^{-1}(N+D)e_j,\qquad
+N[e_j]\le q_*^{2j} N[e_0].
+```
+
+`matrix_step` and `many_steps` require no commutation of $D$ and $N$. They give a uniform rate, without asserting equality for a given mesh.
+
+### A two-dimensional interface check
+
+Join two unit squares along a vertical edge. Set zero Dirichlet data on the outer boundary. Use an $n$ by $n$ square grid on each half with a diagonal in every cell. On the left set the diffusion coefficient to 4 below midheight and 1 above. Reverse these values on the right. The reference diffusion is 1 throughout. Each square contributes half its coefficient to each side in the P1 energy. The diagonal contributes zero.
+
+Condense both interiors and use the reference average. In the table $\lambda_{\max}$ and $\kappa$ refer to the primal preconditioned spectrum. The last two columns give the induced D–N norm in the receiving energy. Values are rounded.
+
+| Free interface nodes | $\lambda_{\max}$ | $\kappa$ | $\omega=1/2$ | $\omega=8/25$ |
+|---:|---:|---:|---:|---:|
+| 3 | 1.542204 | 1.542204 | 1.456637 | 0.598227 |
+| 7 | 1.562499 | 1.562499 | 1.499998 | 0.600000 |
+| 11 | 1.562500 | 1.562500 | 1.500000 | 0.600000 |
+| 15 | 1.562500 | 1.562500 | 1.500000 | 0.600000 |
+| 23 | 1.562500 | 1.562500 | 1.500000 | 0.600000 |
+
+The primal and dual spectra agree to absolute tolerance 2e−10. Averaging with the exact energy gives unit eigenvalues in this full-interface test. The mesh assembly and floating-point results are numerical checks. The Lean proofs quantify over matrices satisfying the stated hypotheses.
+
+<details>
+<summary>Assemble the two meshes and check both spectra · Python with NumPy and SciPy</summary>
+
+```python
+import numpy as np
+from scipy.linalg import block_diag, cholesky, eigvalsh, solve
+
+def schur(n, side):
+    # Local horizontal coordinate increases toward the shared edge on both sides.
+    K = np.zeros(((n+1)**2,)*2)
+    for j in range(n):
+        for i in range(n):
+            c = 4. if (side == 1 and j < n//2) or (side == 2 and j >= n//2) else 1.
+            z = i + j*(n+1)
+            a, b, c0, d = z, z+1, z+n+1, z+n+2
+            for u, v in ((a,b), (a,c0), (b,d), (c0,d)):
+                K[u,u] += c/2
+                K[v,v] += c/2
+                K[u,v] -= c/2
+                K[v,u] -= c/2
+    F = np.arange((n+1)**2).reshape(n+1,n+1)[1:-1,1:]
+    C, T = F[:,:-1].ravel(), F[:,-1]
+    B = K[np.ix_(C,T)]
+    return K[np.ix_(T,T)] - B.T @ solve(K[np.ix_(C,C)], B, assume_a="pos")
+
+def spectrum(U, V):
+    R = cholesky(U)
+    return eigvalsh(R @ V @ R.T)
+
+for n in (4, 8, 12, 16, 24):
+    D, N, H = (schur(n,i) for i in (1,2,0))
+    I = np.eye(n-1)
+    A = block_diag(D,N)
+    G = block_diag(H,H)
+    P, B = np.vstack((I,I)), np.hstack((I,-I))
+    R = np.vstack((I,0*I))
+    pair = eigvalsh(A,G)
+    assert pair.min() > 1-1e-10 and pair.max() < 4+1e-10
+    for W in (A,G):
+        L = solve(P.T@W@P,P.T@W,assume_a="pos")
+        Q = R-P@L@R
+        primal = spectrum(L@solve(A,L.T,assume_a="pos"),P.T@A@P)
+        dual = spectrum(Q.T@A@Q,B@solve(A,B.T,assume_a="pos"))
+        np.testing.assert_allclose(primal,dual,rtol=0,atol=2e-10)
+        assert primal.min() > 1-1e-10 and primal.max() < 25/16+1e-10
+        if W is A:
+            np.testing.assert_allclose(primal,1.,rtol=0,atol=2e-10)
+    vals = 1 + eigvalsh(D,N)
+    norms = [np.max(np.abs(1-w*vals)) for w in (1/2,8/25)]
+    assert norms[1] < 3/5+1e-10
+    print(n-1, *(f"{x:.7f}" for x in
+          (primal.min(),primal.max(),primal.max()/primal.min(),*norms)))
+```
+
+</details>
+
+## Replaying the interface weight proofs
+
+The module `Averaging.lean` imports both `Companion` and `ClassicalDD` alongside the [scalar D–N](DDM/Bar.lean), [modal](DDM/Modes.lean) and [matrix](DDM/SharpDN.lean) proofs. Under the pinned versions, Lean compiled **56 named theorems and 22 definitions** with warnings as errors. Kernel replay and axiom checks passed. The exported graph contains 105 declarations including helpers and 361 directed references to project declarations from the new types or bodies. The only axioms found were `propext`, `Classical.choice` and `Quot.sound`.
+
+The following arrows point to constants directly referenced in the Lean proof bodies. For instance, the nodal minimum uses reconstruction from the overlapping mesh proof. The matrix convergence estimate uses the same corner test as the two-bar example.
+
+```mermaid
+flowchart LR
+  subgraph Energy["Reference averaging"]
+    primal_bound --> estimates --> estimate --> algebra
+    dual_bound --> estimates
+    dual_bound --> complement --> left_inverse --> gram
+    from_elements --> value_bound --> estimates
+    from_elements --> transfer --> transfer_lower
+  end
+  subgraph Rate["Relaxation"]
+    many_steps --> matrix_step --> minimax --> corner_test
+    contrast --> corner_test
+    matrix_step --> SharpDN.uniform_iff
+    minimax --> Modes.optimum
+  end
+  subgraph Mesh["Elimination"]
+    nodal_min --> Chain.telescope
+    nodal_min --> Chain.invert
+    schur_transfer --> Schur.minimum
+    balanced --> FEMNO.one_step
+  end
+```
+
+[Build the core](#replaying-the-proofs-and-rebuilding-the-figures) first. Save the following Python block as `replay_weights.py` next to the README. The script checks the source hashes of all three modules, compiles them in order and runs `leanchecker` on each. It audits the new declarations and exports `averaging.json` and `edges6.txt` to the printed temporary directory.
+
+```sh
+lake build Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff Mathlib.Algebra.Polynomial.Roots Mathlib.Tactic.FinCases
+lake env python replay_weights.py
+```
+
+<details>
+<summary>Replay the three modules and audit Averaging · Python</summary>
+
+```python
+from pathlib import Path
+import hashlib, json, os, re, subprocess, tempfile
+root = Path.cwd()
+md = (root / "README.md").read_text(encoding="utf-8")
+out = Path(tempfile.mkdtemp(prefix="ddm-interface-"))
+print("Artifacts", out)
+paths = [str(Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p]
+os.environ["LEAN_PATH"] = os.pathsep.join([str(out)] + paths)
+os.chdir(out)
+modules = [
+    ("Companion", "lean", "f2e142220813ea68c2d85443fcfcca8454faedcae43baedc365509e71a8caef6"),
+    ("ClassicalDD", "lean4 ClassicalDD", "5dc2e2fdec8b43b86f04fece24e1dad123e451878fc186abe28a91f343f24cce"),
+    ("Averaging", "lean4 Averaging", "b9d1959422a547e5abf2d9c970f7c0e67fde6ab2fbc32bbebdbda2dc8c23adab"),
+]
+for module, tag, digest in modules:
+    parts = re.findall(r"^```" + re.escape(tag) + r"\n(.*?)^```$", md, re.M | re.S)
+    assert len(parts) == 1
+    src = parts[0].encode()
+    assert hashlib.sha256(src).hexdigest() == digest
+    assert not re.search(rb"\b(sorry|admit|axiom|unsafe|native_decide)\b", src)
+    Path(module + ".lean").write_bytes(src)
+    subprocess.run(["lean", "-DautoImplicit=false", "-DwarningAsError=true",
+                    "-o", module+".olean", module+".lean"], check=True)
+    subprocess.run(["leanchecker", "-v", module], check=True)
+    print(module, digest)
+audit = (root / "Scripts/Audit.lean").read_text(encoding="utf-8").split("#print axioms")[0]
+audit = audit.replace("import DDM\n", "import Averaging\n")
+audit = audit.replace("mod == `DDM || mod.getRoot == `DDM", "mod == `Averaging")
+audit = audit.replace("Verification/kernel.json", "averaging.json")
+audit = audit.replace("in DDM modules", "in the averaging")
+ns, names = "", []
+for line in src.decode().splitlines():
+    if line.startswith("namespace "):
+        ns = line.split()[1]
+    m = re.match(r"(theorem|def) ([\w.]+)", line)
+    if m:
+        names.append(ns + "." + m[2])
+audit += "".join("#print axioms " + name + "\n" for name in names)
+Path("InspectAveraging.lean").write_bytes(audit.encode())
+subprocess.run(["lean", "InspectAveraging.lean"], check=True)
+nodes = json.loads(Path("averaging.json").read_bytes())
+records = {n["id"]: n for n in nodes}
+assert set(names) <= records.keys()
+print(sum(records[n]["kind"] == "theorem" for n in names), "named theorems")
+arcs = sorted((n["id"], ref) for n in nodes
+              for ref in set(n["typeRefs"] + n["bodyRefs"])
+              if ref in records or ref.startswith(("DDM.", "FEMNO.")))
+Path("edges6.txt").write_bytes("".join(f"{s} -> {t}\n" for s, t in arcs).encode())
+print(len(names), "named declarations,", len(nodes), "total,", len(arcs), "direct edges")
+digest = hashlib.sha256(Path("edges6.txt").read_bytes()).hexdigest()
+print("Edge SHA-256", digest)
+assert (len(names), len(nodes), len(arcs)) == (78, 105, 361)
+assert digest == "27e2c5619a2ee8d90ee0373b1e47d443039d6a3e12fbd330c70233b08f124899"
+```
+
+</details>
+
+<details>
+<summary>Averaging.lean · 56 named theorems</summary>
+
+```lean4 Averaging
+module
+public import Companion
+public import ClassicalDD
+public import DDM.Bar
+public import DDM.Modes
+public import DDM.SharpDN
+@[expose] public section
+noncomputable section
+open Matrix
+namespace DDM.Averaging
+open DDM.MatrixEnergy DDM.Complement
+variable {I J V : Type*} [Fintype I] [Fintype J] [Fintype V]
+variable {A H E : Matrix V V ℝ} {a b : ℝ} {x u : V → ℝ}
+
+def constant (a b : ℝ) := (a+b)^2 / (4*a*b)
+
+def Comparison (A H : Matrix V V ℝ) (a b : ℝ) : Prop :=
+  A.PosDef ∧ H.PosDef ∧ 0 < a ∧ a ≤ b ∧
+    ∀ x, a * Q H x ≤ Q A x ∧ Q A x ≤ b * Q H x
+
+def Normal (H E : Matrix V V ℝ) : Prop :=
+  ∀ x, (E *ᵥ x) ⬝ᵥ (H *ᵥ x) = Q H (E *ᵥ x)
+
+theorem expansion (ha : A.PosDef) (x u : V → ℝ) (s t : ℝ) :
+    Q A (s • x - t • u) =
+    s^2 * Q A x - 2*s*t*(u ⬝ᵥ (A *ᵥ x)) + t^2 * Q A u := by
+  rw [expand ha]
+  simp only [mulVec_smul,Q,smul_dotProduct,dotProduct_smul,smul_eq_mul]
+  ring
+
+theorem algebra (ha : A.PosDef) (hh : H.PosDef)
+    (hu : u ⬝ᵥ (H *ᵥ x) = Q H u) (a b : ℝ) :
+    let y := (a+b) • x - (2*a) • u
+    let z := (a+b) • x - (2*b) • u
+    b*(Q A y-a*Q H y) + a*(b*Q H z-Q A z) =
+      (b-a)*((a+b)^2 * Q A x-4*a*b * Q A u) := by
+  dsimp only
+  rw [expansion ha,expansion hh,expansion hh,expansion ha,hu]
+  ring
+
+theorem estimate (h : Comparison A H a b) (hu : u ⬝ᵥ (H *ᵥ x) = Q H u) :
+    Q A u ≤ constant a b * Q A x := by
+  obtain ⟨ha,hh,h0,h1,he⟩ := h
+  have hb : 0 < b := h0.trans_le h1
+  rcases h1.eq_or_lt with rfl | h1
+  · have hn := nonneg hh.posSemidef (x-u)
+    rw [diff hh,hu] at hn
+    have hc : constant a a = 1 := by unfold constant; field_simp; ring
+    rw [hc,one_mul]
+    exact (he u).2.trans ((mul_le_mul_of_nonneg_left (by linarith only [hn]) h0.le).trans
+      (he x).1)
+  · rw [constant,div_mul_eq_mul_div,le_div_iff₀ (by positivity)]
+    have hn : 0 ≤ (b-a)*((a+b)^2 * Q A x-4*a*b * Q A u) := by
+      rw [← algebra ha hh hu]
+      exact add_nonneg (mul_nonneg hb.le (sub_nonneg.mpr (he _).1))
+        (mul_nonneg h0.le (sub_nonneg.mpr (he _).2))
+    rw [mul_comm (Q A u)]
+    exact sub_nonneg.mp (nonneg_of_mul_nonneg_right hn (sub_pos.mpr h1))
+
+theorem estimates (h : Comparison A H a b) (he : Normal H E) :
+    Controls A E (constant a b) := fun y => estimate h (he y)
+
+theorem other [DecidableEq V] (hh : H.PosDef) (he : Normal H E) :
+    Normal H (1-E) := by
+  intro y
+  rw [sub_mulVec,one_mulVec,diff hh,sub_dotProduct,he y]
+  unfold Q
+  ring
+
+end DDM.Averaging
+
+namespace DDM.Averaging
+open DDM.MatrixEnergy DDM.Complement
+variable {I J V : Type*} [Fintype I] [Fintype J] [Fintype V]
+variable {A H E : Matrix V V ℝ} {a b : ℝ} {x u : V → ℝ}
+
+variable {P : Matrix V I ℝ} {L : Matrix I V ℝ} {B : Matrix J V ℝ}
+variable {R : Matrix V J ℝ} [DecidableEq I] [DecidableEq J] [DecidableEq V]
+
+omit [DecidableEq I] [DecidableEq V] in
+theorem gram (hh : H.PosDef) (hp : Function.Injective P.mulVec) :
+    (Pᵀ * H * P).PosDef := by
+  simpa using hh.conjTranspose_mul_mul_same hp
+
+def average (H : Matrix V V ℝ) (P : Matrix V I ℝ) : Matrix I V ℝ :=
+  (Pᵀ * H * P)⁻¹ * (Pᵀ * H)
+
+omit [DecidableEq V] in
+theorem left_inverse (hh : H.PosDef) (hp : Function.Injective P.mulVec) :
+    average H P * P = 1 := by
+  have hu := (Pᵀ * H * P).isUnit_iff_isUnit_det.mp (gram hh hp).isUnit
+  rw [average,Matrix.mul_assoc,Matrix.nonsing_inv_mul _ hu]
+
+omit [DecidableEq V] in
+theorem equations (hh : H.PosDef) (hp : Function.Injective P.mulVec) :
+    Pᵀ * H * (P * average H P) = Pᵀ * H := by
+  have hu := (Pᵀ * H * P).isUnit_iff_isUnit_det.mp (gram hh hp).isUnit
+  rw [← Matrix.mul_assoc,average,← Matrix.mul_assoc,Matrix.mul_nonsing_inv _ hu,Matrix.one_mul]
+
+omit [DecidableEq I] [DecidableEq V] in
+theorem normal_of_eq (h : Pᵀ * H * (P * L) = Pᵀ * H) : Normal H (P * L) := by
+  intro x
+  have aux (y : V → ℝ) : ((P * L) *ᵥ x) ⬝ᵥ (H *ᵥ y) =
+      (L *ᵥ x) ⬝ᵥ ((Pᵀ * H) *ᵥ y) := by
+    rw [← mulVec_mulVec,← mulVec_mulVec,dotProduct_transpose_mulVec,dotProduct_comm]
+  rw [Q,aux,aux,mulVec_mulVec _ (Pᵀ * H),h]
+
+omit [DecidableEq V] in
+theorem average_normal (hh : H.PosDef) (hp : Function.Injective P.mulVec) :
+    Normal H (P * average H P) := normal_of_eq (equations hh hp)
+
+omit [DecidableEq V] in
+theorem inject (hl : L * P = 1) : Function.Injective P.mulVec := by
+  intro x y he
+  simpa only [mulVec_mulVec,hl,one_mulVec] using congrArg L.mulVec he
+
+def liftJump (H : Matrix V V ℝ) (P : Matrix V I ℝ) (R : Matrix V J ℝ) :=
+  (1-P * average H P)*R
+
+omit [Fintype J] in
+theorem lift_right (hb : B * R = 1) (hz : B * P = 0) :
+    B * liftJump H P R = 1 := by
+  rw [liftJump,← Matrix.mul_assoc,Matrix.mul_sub,Matrix.mul_one,← Matrix.mul_assoc,
+    hz, Matrix.zero_mul,sub_zero,hb]
+
+omit [DecidableEq J] in
+theorem complement (hh : H.PosDef) (hl : L * P = 1) (hs : P * L + R * B = 1) :
+    liftJump H P R * B = 1 - P * average H P := by
+  have he : R * B = 1 - P * L := eq_sub_of_add_eq' hs
+  have h0 : (1 - P * average H P)*P = 0 := by
+    rw [Matrix.sub_mul,Matrix.one_mul,Matrix.mul_assoc,left_inverse hh (inject hl),
+      Matrix.mul_one,sub_self]
+  rw [liftJump,Matrix.mul_assoc,he,Matrix.mul_sub,Matrix.mul_one,← Matrix.mul_assoc _ P L,
+    h0,Matrix.zero_mul,sub_zero]
+
+theorem primal_bound (h : Comparison A H a b) (hp : Function.Injective P.mulVec)
+    {r : ℝ} {v : I → ℝ} (hv : v ≠ 0)
+    (he : primal A P (average H P) *ᵥ v = r • v) :
+    1 ≤ r ∧ r ≤ constant a b :=
+  primal_interval h.1 (left_inverse h.2.1 hp) (estimates h (average_normal h.2.1 hp)) hv he
+
+theorem dual_bound (h : Comparison A H a b) (hl : L * P = 1) (hb : B * R = 1)
+    (hz : B * P = 0) (hs : P * L + R * B = 1) {r : ℝ} {v : J → ℝ} (hv : v ≠ 0)
+    (he : dual A (liftJump H P R) B *ᵥ v = r • v) :
+    1 ≤ r ∧ r ≤ constant a b := by
+  refine dual_interval h.1 (lift_right hb hz) ?_ hv he
+  rw [complement h.2.1 hl hs]
+  exact estimates h (other h.2.1 (average_normal h.2.1 (inject hl)))
+
+end DDM.Averaging
+
+namespace DDM.Averaging
+open DDM.MatrixEnergy DDM.Complement
+variable {I J V : Type*} [Fintype I] [Fintype J] [Fintype V]
+variable {A H E : Matrix V V ℝ} {a b : ℝ} {x u : V → ℝ}
+
+def pair (a b : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![a,0;0,b]
+def copy : Matrix (Fin 2) (Fin 1) ℝ := !![1;1]
+def jump : Matrix (Fin 1) (Fin 2) ℝ := !![1,-1]
+def blend (t : ℝ) : Matrix (Fin 1) (Fin 2) ℝ := !![t,1-t]
+def distribute (t : ℝ) : Matrix (Fin 2) (Fin 1) ℝ := !![1-t;-t]
+def value (a b t : ℝ) := 1+((a+b)*t-a)^2/(a*b)
+
+theorem relations (t : ℝ) :
+    blend t * copy = 1 ∧ jump * distribute t = 1 ∧
+    copy * blend t + distribute t * jump = 1 ∧ jump * copy = 0 := by
+  refine ⟨?_,?_,?_,?_⟩ <;> ext i j <;> fin_cases i <;> fin_cases j <;>
+    norm_num [blend,copy,jump,distribute,Matrix.mul_apply,Fin.sum_univ_two,Matrix.one_apply]
+
+theorem pair_pos (ha : 0 < a) (hb : 0 < b) : (pair a b).PosDef := by
+  have he : pair a b = diagonal ![a,b] := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [pair]
+  rw [he]
+  apply PosDef.diagonal
+  intro i
+  fin_cases i <;> simpa
+
+theorem pair_inverse (ha : 0 < a) (hb : 0 < b) :
+    (pair a b)⁻¹ = pair a⁻¹ b⁻¹ := by
+  apply Matrix.inv_eq_right_inv
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    norm_num [pair,Matrix.mul_apply,Fin.sum_univ_two,Matrix.one_apply,ha.ne',hb.ne']
+
+theorem primal_value (ha : 0 < a) (hb : 0 < b) (t : ℝ) :
+    primal (pair a b) copy (blend t) = !![value a b t] := by
+  rw [primal,pair_inverse ha hb,show (blend t)ᵀ = !![t;1-t] from by ext i j; fin_cases i <;> fin_cases j <;> rfl]
+  ext i j
+  fin_cases i
+  fin_cases j
+  norm_num [blend,copy,pair,value,Matrix.mul_apply,Fin.sum_univ_two]
+  field_simp
+  ring
+
+theorem dual_value (ha : 0 < a) (hb : 0 < b) (t : ℝ) :
+    dual (pair a b) (distribute t) jump = !![value a b t] := by
+  rw [dual,pair_inverse ha hb,show jumpᵀ = !![(1:ℝ);-1] from by ext i j; fin_cases i <;> fin_cases j <;> rfl]
+  ext i j
+  fin_cases i
+  fin_cases j
+  norm_num [distribute,jump,pair,value,Matrix.mul_apply,Fin.sum_univ_two]
+  field_simp
+  ring
+
+theorem equal_value (ha : 0 < a) (hb : 0 < b) :
+    value a b (1/2) = constant a b := by
+  unfold value constant
+  field_simp
+  ring
+
+theorem best (ha : 0 < a) (hb : 0 < b) (t : ℝ) :
+    1 ≤ value a b t ∧ (value a b t = 1 ↔ t = a/(a+b)) := by
+  have hs : 0 < a+b := by positivity
+  have hp : 0 < a*b := by positivity
+  unfold value
+  constructor
+  · exact le_add_of_nonneg_right (by positivity)
+  · rw [add_eq_left,div_eq_zero_iff,or_iff_left hp.ne',sq_eq_zero_iff,sub_eq_zero,
+      eq_div_iff hs.ne',mul_comm]
+
+
+theorem pair_energy (a b : ℝ) (y : Fin 2 → ℝ) :
+    Q (pair a b) y = a*(y 0)^2+b*(y 1)^2 := by
+  simp [Q,pair,dotProduct,mulVec,Fin.sum_univ_two]
+  ring
+
+theorem pair_comparison (ha : 0 < a) (ho : a ≤ b) :
+    Comparison (pair a b) 1 a b := by
+  refine ⟨pair_pos ha (ha.trans_le ho), PosDef.one, ha, ho, fun y => ?_⟩
+  have hi : Q (1 : Matrix (Fin 2) (Fin 2) ℝ) y = (y 0)^2+(y 1)^2 := by
+    simp [Q,dotProduct,Fin.sum_univ_two,pow_two]
+  rw [hi,pair_energy]
+  constructor
+  · linarith only [mul_le_mul_of_nonneg_right ho (sq_nonneg (y 1))]
+  · linarith only [mul_le_mul_of_nonneg_right ho (sq_nonneg (y 0))]
+
+theorem equal_equations :
+    copyᵀ * (1 : Matrix (Fin 2) (Fin 2) ℝ) * (copy * blend (1/2)) = copyᵀ * (1 : Matrix (Fin 2) (Fin 2) ℝ) := by
+  ext i j
+  fin_cases i
+  fin_cases j <;>
+    norm_num [copy,blend,Matrix.mul_apply,Fin.sum_univ_two,Matrix.one_apply]
+
+theorem equal_average : average 1 copy = blend (1/2) := by
+  have he := equal_equations
+  rw [← Matrix.mul_assoc] at he
+  have hi := inject (relations (1/2)).1
+  have hu := (copyᵀ * (1 : Matrix (Fin 2) (Fin 2) ℝ) * copy).isUnit_iff_isUnit_det.mp (gram PosDef.one hi).isUnit
+  rw [average]
+  refine (congrArg (fun M => (copyᵀ * (1 : Matrix (Fin 2) (Fin 2) ℝ) * copy)⁻¹ * M) he.symm).trans
+    ?_
+  change (_ * (copyᵀ * (1 : Matrix (Fin 2) (Fin 2) ℝ) * copy * blend (1/2))) = _
+  rw [← Matrix.mul_assoc, Matrix.nonsing_inv_mul _ hu, Matrix.one_mul]
+
+theorem attained (ha : 0 < a) (ho : a ≤ b) :
+    Comparison (pair a b) 1 a b ∧
+    primal (pair a b) copy (average 1 copy) = !![constant a b] ∧
+    dual (pair a b) (liftJump 1 copy (distribute (1/2))) jump = !![constant a b] := by
+  have hb := ha.trans_le ho
+  have he : liftJump 1 copy (distribute (1/2)) = distribute (1/2) := by
+    rw [liftJump,equal_average,Matrix.sub_mul,Matrix.one_mul,Matrix.mul_assoc]
+    have hz : blend (1/2) * distribute (1/2) = 0 := by
+      ext i j
+      fin_cases i
+      fin_cases j
+      norm_num [blend,distribute,Matrix.mul_apply,Fin.sum_univ_two]
+    rw [hz,Matrix.mul_zero,sub_zero]
+  rw [equal_average,he,primal_value ha hb,dual_value ha hb,equal_value ha hb]
+  exact ⟨pair_comparison ha ho,rfl,rfl⟩
+
+end DDM.Averaging
+
+namespace DDM.Averaging
+open DDM.MatrixEnergy DDM.Complement
+variable {I J V : Type*} [Fintype I] [Fintype J] [Fintype V]
+variable {A H E : Matrix V V ℝ} {a b : ℝ} {x u : V → ℝ}
+
+def compliance (F : Finset ℕ) (k : ℕ → ℝ) : ℝ := ∑ i ∈ F, (k i)⁻¹
+def stiffness (F : Finset ℕ) (k : ℕ → ℝ) : ℝ := (compliance F k)⁻¹
+def energy (F : Finset ℕ) (k x : ℕ → ℝ) : ℝ := ∑ i ∈ F, k i * (x i)^2
+def harmonic (F : Finset ℕ) (k : ℕ → ℝ) (s : ℝ) (i : ℕ) :=
+  (s * stiffness F k) * (k i)⁻¹
+
+variable {F : Finset ℕ} {k : ℕ → ℝ}
+def Material (F : Finset ℕ) (k : ℕ → ℝ) := F.Nonempty ∧ ∀ i ∈ F, 0 < k i
+
+theorem compliance_pos (hk : Material F k) : 0 < compliance F k :=
+  Finset.sum_pos (fun i hi => inv_pos.mpr (hk.2 i hi)) hk.1
+
+theorem stiffness_pos (hk : Material F k) : 0 < stiffness F k :=
+  inv_pos.mpr (compliance_pos hk)
+
+theorem drop (hk : Material F k) (s : ℝ) :
+    DDM.Chain.mass F (harmonic F k s) = s := by
+  unfold DDM.Chain.mass harmonic
+  rw [← Finset.mul_sum,← show compliance F k = ∑ i ∈ F, (k i)⁻¹ from rfl,
+      stiffness,mul_assoc,inv_mul_cancel₀ (compliance_pos hk).ne',mul_one]
+
+theorem force (hk : Material F k) (s : ℝ) {i : ℕ} (hi : i ∈ F) :
+    k i * harmonic F k s i = stiffness F k * s := by
+  unfold harmonic
+  rw [mul_left_comm,mul_inv_cancel₀ (hk.2 i hi).ne',mul_one,mul_comm]
+
+theorem work (hk : Material F k) (s : ℝ) (y : ℕ → ℝ) :
+    (∑ i ∈ F, k i * harmonic F k s i * y i) = stiffness F k * s * DDM.Chain.mass F y := by
+  rw [DDM.Chain.mass,Finset.mul_sum]
+  exact Finset.sum_congr rfl (fun i hi => by rw [force hk s hi])
+
+theorem condensed (hk : Material F k) (s : ℝ) :
+    energy F k (harmonic F k s) = stiffness F k * s^2 := by
+  simpa only [energy,pow_two,← mul_assoc,drop hk s] using work hk s (harmonic F k s)
+
+theorem split (hk : Material F k) {s : ℝ} {y : ℕ → ℝ} (hy : DDM.Chain.mass F y = s) :
+    energy F k y = stiffness F k * s^2 + energy F k (y-harmonic F k s) := by
+  have h1 := work hk s y
+  rw [hy] at h1
+  have h2 := condensed hk s
+  have h3 : energy F k (y-harmonic F k s) =
+      energy F k y - 2 * (∑ i ∈ F, k i * harmonic F k s i * y i)
+        + energy F k (harmonic F k s) := by
+    rw [energy,energy,energy,Finset.mul_sum,←Finset.sum_sub_distrib,←Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [Pi.sub_apply]
+    ring
+  rw [h3,h1,h2]
+  ring
+
+end DDM.Averaging
+
+namespace DDM.Averaging
+open DDM.MatrixEnergy DDM.Complement
+variable {I J V : Type*} [Fintype I] [Fintype J] [Fintype V]
+variable {A H E : Matrix V V ℝ} {a b : ℝ} {x u : V → ℝ}
+
+variable {F : Finset ℕ} {k : ℕ → ℝ}
+
+theorem energy_nonneg (hk : Material F k) (y : ℕ → ℝ) : 0 ≤ energy F k y :=
+  Finset.sum_nonneg (fun i hi => mul_nonneg (hk.2 i hi).le (sq_nonneg _))
+
+theorem minimize (hk : Material F k) {s : ℝ} {y : ℕ → ℝ} (hy : DDM.Chain.mass F y = s) :
+    stiffness F k * s^2 ≤ energy F k y := by
+  rw [split hk hy]
+  exact le_add_of_nonneg_right (energy_nonneg hk _)
+
+theorem unique (hk : Material F k) {s : ℝ} {y : ℕ → ℝ} (hy : DDM.Chain.mass F y = s)
+    (he : energy F k y = stiffness F k * s^2) :
+    ∀ i ∈ F, y i = harmonic F k s i := by
+  have h0 := split hk hy
+  rw [he,eq_comm,add_eq_left] at h0
+  have hj := (Finset.sum_eq_zero_iff_of_nonneg (s := F)
+    (f := fun i => k i * ((y-harmonic F k s) i)^2)
+    (fun i hi => mul_nonneg (hk.2 i hi).le (sq_nonneg _))).mp h0
+  intro i hi
+  exact sub_eq_zero.mp (sq_eq_zero_iff.mp
+    ((mul_eq_zero.mp (hj i hi)).resolve_left (hk.2 i hi).ne'))
+
+theorem nodal_min {n : ℕ} (hk : Material (Finset.range n) k) (s : ℝ) :
+    IsLeast {d | ∃ u : ℕ → ℝ, u 0 = 0 ∧ u n = s ∧
+      energy (Finset.range n) k (DDM.Chain.inc u) = d}
+      (stiffness (Finset.range n) k * s^2) := by
+  constructor
+  · refine ⟨DDM.Chain.lift (harmonic (Finset.range n) k s),DDM.Chain.grounded _,drop hk s,?_⟩
+    rw [DDM.Chain.invert,condensed hk]
+  · rintro d ⟨u,h0,hn,rfl⟩
+    apply minimize hk
+    change DDM.Chain.lift (DDM.Chain.inc u) n = _
+    rw [DDM.Chain.telescope,h0,hn,sub_zero]
+
+theorem transfer_lower {k' : ℕ → ℝ} (hk : Material F k) (hl : Material F k')
+    (ha : 0 ≤ a) (hc : ∀ i ∈ F, a*k' i ≤ k i) :
+    a * stiffness F k' ≤ stiffness F k := by
+  let y := harmonic F k 1
+  have he := minimize hl (drop hk 1)
+  simp only [one_pow,mul_one] at he
+  refine (mul_le_mul_of_nonneg_left he ha).trans ?_
+  have hm : a * energy F k' y ≤ energy F k y := by
+    rw [energy,energy,Finset.mul_sum]
+    apply Finset.sum_le_sum
+    intro i hi
+    rw [←mul_assoc]
+    exact mul_le_mul_of_nonneg_right (hc i hi) (sq_nonneg _)
+  simpa only [y,condensed hk,one_pow,mul_one] using hm
+
+theorem transfer {k' : ℕ → ℝ} (hk : Material F k) (hl : Material F k')
+    (ha : 0 < a) (hb : 0 < b) (hc : ∀ i ∈ F, a*k' i ≤ k i ∧ k i ≤ b*k' i) :
+    a * stiffness F k' ≤ stiffness F k ∧ stiffness F k ≤ b * stiffness F k' := by
+  refine ⟨transfer_lower hk hl ha.le (fun i hi => (hc i hi).1), ?_⟩
+  rw [← inv_mul_le_iff₀ hb]
+  exact transfer_lower hl hk (inv_pos.mpr hb).le
+    (fun i hi => (inv_mul_le_iff₀ hb).mpr (hc i hi).2)
+
+end DDM.Averaging
+
+namespace DDM.Averaging
+open DDM.MatrixEnergy DDM.Complement
+variable {I J V : Type*} [Fintype I] [Fintype J] [Fintype V]
+variable {A H E : Matrix V V ℝ} {a b : ℝ} {x u : V → ℝ}
+
+variable {D N d n : ℝ}
+
+theorem model (hd : 0 < d) (hn : 0 < n) :
+    Normal (pair d n) (copy * blend (d/(d+n))) := by
+  apply normal_of_eq
+  have hp : 0 < d+n := by positivity
+  rw [show copyᵀ = !![(1:ℝ),1] from by ext i j; fin_cases i; fin_cases j <;> rfl]
+  ext i j
+  fin_cases i
+  fin_cases j <;> norm_num [copy,blend,pair,Matrix.mul_apply,Fin.sum_univ_two] <;>
+    field_simp
+  ring
+
+theorem both (ha : 0 < a) (ho : a ≤ b) (hd : 0 < d) (hn : 0 < n)
+    (hl : a*d ≤ D ∧ D ≤ b*d) (hr : a*n ≤ N ∧ N ≤ b*n) :
+    Comparison (pair D N) (pair d n) a b := by
+  refine ⟨pair_pos ((mul_pos ha hd).trans_le hl.1) ((mul_pos ha hn).trans_le hr.1),
+    pair_pos hd hn,ha,ho,fun y => ?_⟩
+  rw [pair_energy,pair_energy,mul_add,mul_add,← mul_assoc,← mul_assoc,← mul_assoc,← mul_assoc]
+  exact ⟨add_le_add (mul_le_mul_of_nonneg_right hl.1 (sq_nonneg _))
+    (mul_le_mul_of_nonneg_right hr.1 (sq_nonneg _)),
+    add_le_add (mul_le_mul_of_nonneg_right hl.2 (sq_nonneg _))
+    (mul_le_mul_of_nonneg_right hr.2 (sq_nonneg _))⟩
+
+theorem value_bound (ha : 0 < a) (ho : a ≤ b) (hd : 0 < d) (hn : 0 < n)
+    (hl : a*d ≤ D ∧ D ≤ b*d) (hr : a*n ≤ N ∧ N ≤ b*n) :
+    1 ≤ value D N (d/(d+n)) ∧ value D N (d/(d+n)) ≤ constant a b := by
+  have hc := both ha ho hd hn hl hr
+  have hz : (fun _ : Fin 1 => (1:ℝ)) ≠ 0 := by
+    intro h
+    exact one_ne_zero (congrFun h 0)
+  refine primal_interval hc.1 (relations (d/(d+n))).1 (estimates hc (model hd hn)) hz ?_
+  rw [primal_value ((mul_pos ha hd).trans_le hl.1) ((mul_pos ha hn).trans_le hr.1)]
+  ext i
+  fin_cases i
+  simp [mulVec,dotProduct]
+
+
+variable {F G : Finset ℕ} {k m l q : ℕ → ℝ}
+
+theorem from_elements (ha : 0 < a) (ho : a ≤ b)
+    (hk : Material F k) (hm : Material G m) (hl : Material F l) (hq : Material G q)
+    (hc : ∀ i ∈ F, a*l i ≤ k i ∧ k i ≤ b*l i)
+    (he : ∀ i ∈ G, a*q i ≤ m i ∧ m i ≤ b*q i) :
+    let t := stiffness F l / (stiffness F l + stiffness G q)
+    let A := pair (stiffness F k) (stiffness G m)
+    ∃ r : ℝ, 1 ≤ r ∧ r ≤ constant a b ∧ primal A copy (blend t) = !![r] ∧
+      dual A (distribute t) jump = !![r] := by
+  have h := value_bound ha ho (stiffness_pos hl) (stiffness_pos hq)
+    (transfer hk hl ha (ha.trans_le ho) hc) (transfer hm hq ha (ha.trans_le ho) he)
+  exact ⟨_,h.1,h.2,primal_value (stiffness_pos hk) (stiffness_pos hm) _,
+    dual_value (stiffness_pos hk) (stiffness_pos hm) _⟩
+
+theorem balanced (hk : Material F k) (hm : Material G m) (f x : ℝ) :
+    let D := stiffness F k
+    let N := stiffness G m
+    let t := D/(D+N)
+    value D N t = 1 ∧
+    FEMNO.step D N f (1-t) x 0 = f/(D+N) := by
+  have hd := stiffness_pos hk
+  have hn := stiffness_pos hm
+  have hs := (add_pos hd hn).ne'
+  dsimp only
+  refine ⟨(best hd hn _).2.mpr rfl,?_⟩
+  rw [show 1 - stiffness F k / (stiffness F k + stiffness G m) =
+    stiffness G m / (stiffness F k + stiffness G m) by field_simp;ring]
+  exact FEMNO.one_step hn.ne' hs (FEMNO.equilibrium hs f) x
+
+end DDM.Averaging
+
+namespace DDM.Averaging
+open DDM.MatrixEnergy DDM.Complement
+variable {I J V : Type*} [Fintype I] [Fintype J] [Fintype V]
+variable {A H E : Matrix V V ℝ} {a b : ℝ} {x u : V → ℝ}
+
+variable {D N d n t g r : ℝ}
+
+theorem link (hd : 0 < D) (hn : 0 < N) (t : ℝ) :
+    value D N t = 1 + (N/D)*(FEMNO.factor D N (1-t))^2 := by
+  unfold value FEMNO.factor
+  field_simp
+  ring
+
+def lo (a b d n : ℝ) := 1+(a*d)/(b*n)
+def hi (a b d n : ℝ) := 1+(b*d)/(a*n)
+def Data (a b d n : ℝ) := 0 < a ∧ a ≤ b ∧ 0 < d ∧ 0 < n
+def Safe (a b d n g r : ℝ) :=
+  ∀ D N : ℝ, a*d ≤ D → D ≤ b*d → a*n ≤ N → N ≤ b*n → |FEMNO.factor D N g| ≤ r
+
+theorem endpoints (h : Data a b d n)
+    (hd : a*d ≤ D) (hd' : D ≤ b*d) (hn : a*n ≤ N) (hn' : N ≤ b*n) :
+    lo a b d n ≤ 1+D/N ∧ 1+D/N ≤ hi a b d n := by
+  obtain ⟨ha,_,hp,hq⟩ := h
+  have he := (mul_pos ha hq).trans_le hn
+  exact ⟨add_le_add le_rfl (div_le_div₀ ((mul_pos ha hp).le.trans hd) hd he hn'),
+    add_le_add le_rfl (div_le_div₀ (((mul_pos ha hp).le.trans hd).trans hd') hd' (mul_pos ha hq) hn)⟩
+
+theorem ordered (h : Data a b d n) :
+    0 < lo a b d n ∧ lo a b d n ≤ hi a b d n := by
+  obtain ⟨ha,ho,hd,hn⟩ := h
+  have hb := ha.trans_le ho
+  refine ⟨by unfold lo; positivity,?_⟩
+  exact (endpoints ⟨ha,ho,hd,hn⟩ le_rfl (mul_le_mul_of_nonneg_right ho hd.le)
+    le_rfl (mul_le_mul_of_nonneg_right ho hn.le)).1.trans
+    (endpoints ⟨ha,ho,hd,hn⟩ le_rfl (mul_le_mul_of_nonneg_right ho hd.le)
+    le_rfl (mul_le_mul_of_nonneg_right ho hn.le)).2
+
+theorem factor_write (hn : 0 < N) (D g : ℝ) :
+    FEMNO.factor D N g = 1-g*(1+D/N) := by unfold FEMNO.factor; field_simp; ring
+
+theorem corner_test (h : Data a b d n) (hg : 0 ≤ g) :
+    Safe a b d n g r ↔ DDM.Modes.worst (lo a b d n) (hi a b d n) 0 g ≤ r := by
+  rw [DDM.Modes.worst,sub_zero,add_zero,max_le_iff]
+  obtain ⟨ha,ho,hd,hn⟩ := h
+  have hl := mul_le_mul_of_nonneg_right ho hd.le
+  have hr := mul_le_mul_of_nonneg_right ho hn.le
+  constructor
+  · intro hs
+    have hu := hs _ _ le_rfl hl hr le_rfl
+    have hv := hs _ _ hl le_rfl le_rfl hr
+    rw [factor_write (mul_pos (ha.trans_le ho) hn),abs_le] at hu
+    rw [factor_write (mul_pos ha hn),abs_le] at hv
+    exact ⟨hu.2,by unfold hi; linarith only [hv.1]⟩
+  · rintro ⟨h1,h2⟩ D N hD hD' hN hN'
+    have he := endpoints ⟨ha,ho,hd,hn⟩ hD hD' hN hN'
+    rw [factor_write ((mul_pos ha hn).trans_le hN),abs_le]
+    constructor
+    · linarith only [h2,mul_le_mul_of_nonneg_left he.2 hg]
+    · linarith only [h1,mul_le_mul_of_nonneg_left he.1 hg]
+
+
+def robust (a b d n : ℝ) := 2 / (lo a b d n + hi a b d n)
+def radius (a b d n : ℝ) := (hi a b d n-lo a b d n) / (lo a b d n+hi a b d n)
+
+theorem minimax (h : Data a b d n) :
+    0 < robust a b d n ∧ radius a b d n < 1 ∧
+    Safe a b d n (robust a b d n) (radius a b d n) ∧
+    ∀ g r : ℝ, 0 ≤ g → Safe a b d n g r → radius a b d n ≤ r := by
+  obtain ⟨hp,ho⟩ := ordered h
+  have hs : 0 < lo a b d n + hi a b d n := by linarith
+  have hg : 0 < robust a b d n := div_pos (by norm_num) hs
+  refine ⟨hg, (div_lt_iff₀ hs).mpr (by linarith), (corner_test h hg.le).mpr ?_, ?_⟩
+  · have he := (DDM.Modes.optimum ho le_rfl hp 0).1
+    rw [mul_zero,add_zero] at he
+    exact he.le
+  · intro w q hw he
+    have hl := (DDM.Modes.optimum ho le_rfl hp w).2
+    rw [mul_zero,add_zero] at hl
+    exact hl.trans ((corner_test h hw).mp he)
+
+theorem contrast :
+    value 4 1 (1/2) = 25/16 ∧ FEMNO.factor (4:ℝ) 1 (1/2) = -3/2 ∧
+    robust 1 4 1 1 = 8/25 ∧ radius 1 4 1 1 = 3/5 ∧ Safe 1 4 1 1 (8/25) (3/5) := by
+  refine ⟨?_,?_,?_,?_,(corner_test (by norm_num [Data]) (by norm_num)).mpr ?_⟩ <;>
+    norm_num [value,FEMNO.factor,robust,radius,lo,hi,DDM.Modes.worst]
+
+end DDM.Averaging
+
+namespace DDM.Averaging
+open DDM.MatrixEnergy DDM.Complement
+variable {I J V : Type*} [Fintype I] [Fintype J] [Fintype V]
+variable {A H E : Matrix V V ℝ} {a b : ℝ} {x u : V → ℝ}
+
+variable {U U' : Matrix I I ℝ} {C C' : Matrix I V ℝ} {Z Z' : Matrix V V ℝ}
+
+theorem schur_transfer [DecidableEq I]
+    (h : Comparison (fromBlocks U C Cᴴ Z) (fromBlocks U' C' C'ᴴ Z') a b) :
+    Comparison (Schur.S U C Z) (Schur.S U' C' Z') a b := by
+  obtain ⟨hk,hl,ha,ho,hb⟩ := h
+  refine ⟨Schur.positive hk,Schur.positive hl,ha,ho,fun v => ?_⟩
+  have step (u : I → ℝ) :
+      a * Schur.energy (fromBlocks U' C' C'ᴴ Z') (Sum.elim u v) ≤
+          Schur.energy (fromBlocks U C Cᴴ Z) (Sum.elim u v) ∧
+      Schur.energy (fromBlocks U C Cᴴ Z) (Sum.elim u v) ≤
+          b * Schur.energy (fromBlocks U' C' C'ᴴ Z') (Sum.elim u v) := by
+    simpa only [Schur.energy,star_trivial,Q] using hb (Sum.elim u v)
+  have h1 := Schur.minimum hk v
+  have h2 := Schur.minimum hl v
+  obtain ⟨u,he⟩ := h1.1
+  obtain ⟨w,hf⟩ := h2.1
+  have hr := (mul_le_mul_of_nonneg_left (h2.2 (Set.mem_range_self u)) ha.le).trans (step u).1
+  have hs := (h1.2 (Set.mem_range_self w)).trans (step w).2
+  dsimp only at he hf
+  rw [he] at hr
+  rw [hf] at hs
+  simpa only [Schur.energy,star_trivial,Q] using And.intro hr hs
+
+variable {D₀ N₀ : Matrix V V ℝ} {f₀ g₀ z₀ : V → ℝ}
+
+theorem matrix_step [DecidableEq V] {d n : ℝ} (h : Data a b d n)
+    (hd : Comparison D₀ H (a*d) (b*d)) (hn : Comparison N₀ H (a*n) (b*n))
+    (hz : (N₀ + D₀) *ᵥ z₀ = f₀ + g₀) :
+    DDM.SharpDN.Uniform N₀ D₀ f₀ g₀ z₀ (robust a b d n) (radius a b d n) := by
+  have he := ordered h
+  have hr : 0 ≤ radius a b d n := div_nonneg (sub_nonneg.mpr he.2)
+    (add_pos he.1 (he.1.trans_le he.2)).le
+  rw [DDM.SharpDN.uniform_iff hn.1 hd.1.posSemidef hz hr]
+  intro v
+  by_cases hv : v = 0
+  · simp [hv,Q]
+  have hh := DDM.SharpDN.positive hd.2.1 hv
+  have hn0 := DDM.SharpDN.positive hn.1 hv
+  have control (B : Matrix V V ℝ) (c : ℝ) (hs : Comparison B H (a*c) (b*c)) :
+      a*c ≤ Q B v / Q H v ∧ Q B v / Q H v ≤ b*c :=
+    ⟨(le_div_iff₀ hh).mpr (hs.2.2.2.2 v).1,(div_le_iff₀ hh).mpr (hs.2.2.2.2 v).2⟩
+  have hl := control D₀ d hd
+  have hj := control N₀ n hn
+  have hs := (minimax h).2.2.1 _ _ hl.1 hl.2 hj.1 hj.2
+  rw [factor_write (div_pos hn0 hh),div_div_div_cancel_right₀ hh.ne'] at hs
+  have eq : Q (N₀+D₀) v = Q N₀ v + Q D₀ v := by rw [Q,Q,Q,add_mulVec,dotProduct_add]
+  rw [eq,show Q N₀ v - robust a b d n * (Q N₀ v + Q D₀ v) =
+    (1-robust a b d n*(1+Q D₀ v/Q N₀ v))*Q N₀ v by field_simp,
+    abs_mul,abs_of_pos hn0]
+  exact mul_le_mul_of_nonneg_right hs hn0.le
+
+
+theorem many_steps [DecidableEq V] {d n : ℝ} (h : Data a b d n)
+    (hd : Comparison D₀ H (a*d) (b*d)) (hn : Comparison N₀ H (a*n) (b*n))
+    (hz : (N₀ + D₀) *ᵥ z₀ = f₀ + g₀) (x : V → ℝ) (j : ℕ) :
+    Q N₀ ((DDM.SharpDN.update N₀ D₀ f₀ g₀ (robust a b d n))^[j] x-z₀) ≤
+      (radius a b d n ^ 2)^j * Q N₀ (x-z₀) := by
+  induction j with
+  | zero => simp
+  | succ j ih =>
+    rw [Function.iterate_succ_apply',pow_succ',mul_assoc]
+    exact (matrix_step h hd hn hz _).trans (mul_le_mul_of_nonneg_left ih (sq_nonneg _))
+
+theorem assembly (ha : 0 < a) (ho : a ≤ b) (hk : A.PosDef) (hl : H.PosDef)
+    (e : I → (V → ℝ) → ℝ) (k m : I → ℝ)
+    (he : ∀ i x, 0 ≤ e i x) (hm : ∀ i, a*m i ≤ k i ∧ k i ≤ b*m i)
+    (ht : ∀ x, Q A x = ∑ i, k i * e i x) (hs : ∀ x, Q H x = ∑ i, m i * e i x) :
+    Comparison A H a b := by
+  refine ⟨hk,hl,ha,ho,fun y => ?_⟩
+  rw [ht,hs,Finset.mul_sum,Finset.mul_sum]
+  constructor <;> apply Finset.sum_le_sum <;> intro i _ <;> rw [←mul_assoc]
+  · exact mul_le_mul_of_nonneg_right (hm i).1 (he i y)
+  · exact mul_le_mul_of_nonneg_right (hm i).2 (he i y)
+
+end DDM.Averaging
+```
+
+</details>
+
 ## From classical sources to Lean declarations
 
 <p align="center">
@@ -6977,7 +7874,7 @@ Download [the offline explorer](Website/index.html) and open the file in a brows
 
 ## Replaying the proofs and rebuilding the figures
 
-The [first supplement](#replaying-the-additional-proofs), [transmission proofs](#replaying-the-transmission-proofs) and [mesh and inexact proofs](#replaying-the-mesh-and-inexact-proofs) each have a separate replay script. The project pins Lean 4.36.0 and [Mathlib fc4f59e](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). With elan and Python installed, run the kernel checks from the repository root.
+The [first supplement](#replaying-the-additional-proofs), [transmission proofs](#replaying-the-transmission-proofs), [mesh and inexact proofs](#replaying-the-mesh-and-inexact-proofs) and [interface weight proofs](#replaying-the-interface-weight-proofs) each have a separate replay script. The project pins Lean 4.36.0 and [Mathlib fc4f59e](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). With elan and Python installed, run the kernel checks from the repository root.
 
 ```sh
 python Scripts/verify.py --cache
@@ -6995,6 +7892,6 @@ python Figures/render.py
 
 ## Geometries and algorithms still open in Lean-DDM
 
-The continuous geometric proofs cover intervals, rectangles and a centered disk intersecting a square. For the last geometry the proof uses reflection in a diameter. Moving that cut calls for a different harmonic measure bound. Further work includes trace spaces on general domains, scalable coarse decompositions on multidimensional meshes with many subdomains and switching tests for coupled matrix-valued interface maps. For FETI and BDDC, the open work includes bounding the projection constants on concrete meshes and tracking coarse constraints through a projected Krylov iteration. For learned fields, the full residual test requires FE access. A cheaper certified decision using only partial measurements is still open here. See the [core roadmap](ROADMAP.md). The repository makes no claim of mathematical priority.
+The continuous geometric proofs cover intervals, rectangles and a centered disk intersecting a square. For the last geometry the proof uses reflection in a diameter. Moving that cut calls for a different harmonic measure bound. Further work includes trace spaces on general domains, scalable coarse decompositions on multidimensional meshes with many subdomains and switching tests for coupled matrix-valued interface maps. For FETI and BDDC, the reference-energy estimate covers full-rank SPD systems. We still need mesh bounds for local face and edge averaging, singular subdomain energies with primal constraints and a projected Krylov iteration. For learned fields, the full residual test requires FE access. A cheaper certified decision using only partial measurements is still open here. See the [core roadmap](ROADMAP.md). The repository makes no claim of mathematical priority.
 
 The [MIT LAMM project](https://github.com/lamm-mit/multiscale-fracture-lean) inspired the module tree and the separation of mathematical statements from numerical checks. See the [visualization notice](ThirdParty/LAMM/NOTICE). [Lean-PF](https://github.com/dazhizhao/Lean-PF) inspired the pairing of each result with its formula and figure. The scientific figures use Lean-DDM's own models and computations.
