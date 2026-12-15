@@ -2038,5 +2038,185 @@
     "formula": "x=(1,0) ↦ y=(2/3,−4/3), Q_N(y)<Q_N(x), y·y>x·x",
     "argument": "Identify the update by multiplying through by N. Evaluate the two quadratic forms exactly.",
     "assumptions": "Zero loads, two real coordinates, receiving matrix N=[[2,1],[1,1]], sending matrix D with all entries 4."
+  },
+  "DDM.Slow.perturb": {
+    "formula": "dist(y,v)≤r, ‖Av‖>3r/4",
+    "argument": "Rescale a near-norming vector to length r. At least one sign works by the triangle inequality.",
+    "assumptions": "Norm-one continuous linear maps on a real Banach space with nonincreasing image norms for each input. The target sequence tends to zero."
+  },
+  "DDM.Slow.horizons": {
+    "formula": "∀ n, ∃ k, n≤Nₖ and aₙ<C 4⁻ᵏ/4",
+    "argument": "Bound the entire sequence and then each tail. Take the first horizon at least n.",
+    "assumptions": "Norm-one continuous linear maps on a real Banach space with nonincreasing image norms for each input. The target sequence tends to zero."
+  },
+  "DDM.Slow.simultaneous": {
+    "formula": "∃ x, ∀ n, ‖Aₙx‖>aₙ",
+    "argument": "Choose signed adjustments at the selected horizons. The distance to the limit is at most one third of the latest adjustment radius. Monotonicity fills the intervening steps.",
+    "assumptions": "Norm-one continuous linear maps on a real Banach space with nonincreasing image norms for each input. The target sequence tends to zero."
+  },
+  "DDM.Slow.repeatList": {
+    "formula": "W₀=[], Wₙ₊₁=L ++ Wₙ",
+    "argument": "Define the schedule by recursion on the number of sweep repetitions.",
+    "assumptions": "A finite ordered list of exact projections onto closed correction spaces of a real Hilbert space. For the final theorem the sum is dense and proper."
+  },
+  "DDM.Slow.concat": {
+    "formula": "S(L ++ K)x=S(K)(S(L)x)",
+    "argument": "Induct on the first list, applying the first correction before the recursive call.",
+    "assumptions": "A finite ordered list of exact projections onto closed correction spaces of a real Hilbert space. For the final theorem the sum is dense and proper."
+  },
+  "DDM.Slow.iterate": {
+    "formula": "T(Wₙ)x=T(L)ⁿx",
+    "argument": "Use the concatenation identity and the equivalence between the operator and the sequential routine.",
+    "assumptions": "A finite ordered list of exact projections onto closed correction spaces of a real Hilbert space. For the final theorem the sum is dense and proper."
+  },
+  "DDM.Slow.span_append": {
+    "formula": "V(L ++ K)=V(L)+V(K)",
+    "argument": "Use associativity of the algebraic subspace sum.",
+    "assumptions": "A finite ordered list of exact projections onto closed correction spaces of a real Hilbert space. For the final theorem the sum is dense and proper."
+  },
+  "DDM.Slow.contained": {
+    "formula": "V(Wₙ)⊆V(L)",
+    "argument": "Each extra copy adds only spaces already present.",
+    "assumptions": "A finite ordered list of exact projections onto closed correction spaces of a real Hilbert space. For the final theorem the sum is dense and proper."
+  },
+  "DDM.Slow.norm_one": {
+    "formula": "‖T(Wₙ)‖=1",
+    "argument": "Nonexpansiveness gives the upper bound. Strict contraction would force a full sum for the repeated list.",
+    "assumptions": "A finite ordered list of exact projections onto closed correction spaces of a real Hilbert space. For the final theorem the sum is dense and proper."
+  },
+  "DDM.Slow.arbitrarily_slow": {
+    "formula": "Tⁿx→0 and ‖Tⁿx‖>aₙ for all n",
+    "argument": "Combine the simultaneous lower bound for the repeated schedules with strong convergence by density.",
+    "assumptions": "A finite ordered list of exact projections onto closed correction spaces of a real Hilbert space. For the final theorem the sum is dense and proper."
+  },
+  "DDM.Planes.H": {
+    "formula": "H=ℓ²(ℕ×Bool,ℝ)",
+    "argument": "Use the complete real Hilbert space of square-summable sequences.",
+    "assumptions": "Real square-summable sequences indexed by pairs of a natural number and a Boolean, with the coordinate Hilbert basis."
+  },
+  "DDM.Planes.b": {
+    "formula": "b(n,false)=eₙ, b(n,true)=fₙ",
+    "argument": "Use the identity linear isometry in the definition of a Hilbert basis.",
+    "assumptions": "Real square-summable sequences indexed by pairs of a natural number and a Boolean, with the coordinate Hilbert basis."
+  },
+  "DDM.Planes.normal": {
+    "formula": "fₙ and eₙ−n fₙ",
+    "argument": "Choose a distinct normal in each coordinate plane and for each correction.",
+    "assumptions": "Real square-summable sequences indexed by pairs of a natural number and a Boolean, with the coordinate Hilbert basis."
+  },
+  "DDM.Planes.space": {
+    "formula": "U=span(fₙ)⊥, W=span(eₙ−n fₙ)⊥",
+    "argument": "Represent the coordinate equations as orthogonal complements.",
+    "assumptions": "Real square-summable sequences indexed by pairs of a natural number and a Boolean, with the coordinate Hilbert basis."
+  },
+  "DDM.Planes.projectable": {
+    "formula": "U and W admit orthogonal projections",
+    "argument": "Use completeness of orthogonal complements in a Hilbert space.",
+    "assumptions": "Real square-summable sequences indexed by pairs of a natural number and a Boolean, with the coordinate Hilbert basis."
+  },
+  "DDM.Planes.member": {
+    "formula": "x∈Vᵢ iff ∀ n, ⟨normalᵢₙ,x⟩=0",
+    "argument": "Pass between tests on each generator and the full span via a singleton orthogonal complement.",
+    "assumptions": "Real square-summable sequences indexed by pairs of a natural number and a Boolean, with the coordinate Hilbert basis."
+  },
+  "DDM.Planes.horizontal": {
+    "formula": "eₙ∈U",
+    "argument": "Orthonormality cancels the other coordinate in each plane.",
+    "assumptions": "Real square-summable sequences indexed by pairs of a natural number and a Boolean, with the coordinate Hilbert basis."
+  },
+  "DDM.Planes.tilted": {
+    "formula": "n eₙ+fₙ∈W",
+    "argument": "At the matching index the contributions cancel. At all other indices both vanish.",
+    "assumptions": "Real square-summable sequences indexed by pairs of a natural number and a Boolean, with the coordinate Hilbert basis."
+  },
+  "DDM.Planes.dense": {
+    "formula": "closure(U+W)=H",
+    "argument": "Realize fₙ as a tilted vector minus its horizontal component. Apply density of the basis span.",
+    "assumptions": "Real square-summable sequences indexed by pairs of a natural number and a Boolean, with the coordinate Hilbert basis."
+  },
+  "DDM.Planes.forced": {
+    "formula": "fₙ=u+v implies n≤‖v‖",
+    "argument": "Use the fₙ coordinate of the sum and the coordinate constraint on v. Test against eₙ.",
+    "assumptions": "The two explicit spaces are fixed independently of the real null sequence."
+  },
+  "DDM.Planes.proper": {
+    "formula": "U+W≠H",
+    "argument": "The open mapping theorem would give bounded lifts of all unit vectors. The forced component violates that bound.",
+    "assumptions": "The two explicit spaces are fixed independently of the real null sequence."
+  },
+  "DDM.Planes.example_slow": {
+    "formula": "∀ aₙ→0, ∃ x, Tⁿx→0 and ∀ n, ‖Tⁿx‖>aₙ",
+    "argument": "Apply the slow-orbit theorem with the concrete density and proper-sum proofs.",
+    "assumptions": "The two explicit spaces are fixed independently of the real null sequence."
+  },
+  "DDM.Obstruction.H": {
+    "formula": "H=ℓ²(ℕ,ℝ)",
+    "argument": "Work over the reals. The coordinate indexed by zero is unused by the generators.",
+    "assumptions": "Real square-summable sequences. For n≥1 the displayed generators are scaled by n. Lean functions take n−1 as index."
+  },
+  "DDM.Obstruction.u": {
+    "formula": "⟨uᵢ,uⱼ⟩=δᵢⱼ",
+    "argument": "Use the identity isometry to define the coordinate basis.",
+    "assumptions": "Real square-summable sequences. For n≥1 the displayed generators are scaled by n. Lean functions take n−1 as index."
+  },
+  "DDM.Obstruction.p": {
+    "formula": "pₙ=n u₂ₙ+u₂ₙ₋₁",
+    "argument": "Rescale the left generating sequence to avoid fractions.",
+    "assumptions": "Real square-summable sequences. For n≥1 the displayed generators are scaled by n. Lean functions take n−1 as index."
+  },
+  "DDM.Obstruction.q": {
+    "formula": "qₙ=n u₂ₙ+u₂ₙ₊₁",
+    "argument": "Rescale the right generating sequence by the same positive factors.",
+    "assumptions": "Real square-summable sequences. For n≥1 the displayed generators are scaled by n. Lean functions take n−1 as index."
+  },
+  "DDM.Obstruction.even": {
+    "formula": "g₂,g₄,…",
+    "argument": "The index 2j+1 in the zero-based representation selects mathematical index 2j+2.",
+    "assumptions": "Real square-summable sequences. For n≥1 the displayed generators are scaled by n. Lean functions take n−1 as index."
+  },
+  "DDM.Obstruction.hull": {
+    "formula": "hull(g)=span(g)⊥⊥",
+    "argument": "Use double orthogonal complementation in a Hilbert space.",
+    "assumptions": "Real square-summable sequences. For n≥1 the displayed generators are scaled by n. Lean functions take n−1 as index."
+  },
+  "DDM.Obstruction.generator": {
+    "formula": "gₙ∈hull(g)",
+    "argument": "Use the inclusion of the algebraic span into its double orthogonal complement.",
+    "assumptions": "Real square-summable sequences. For n≥1 the displayed generators are scaled by n. Lean functions take n−1 as index."
+  },
+  "DDM.Obstruction.test": {
+    "formula": "∀ n, ⟨gₙ,y⟩=0 implies y∈hull(g)⊥",
+    "argument": "The span lies in the orthogonal complement of y. Apply double orthogonality.",
+    "assumptions": "Real square-summable sequences. For n≥1 the displayed generators are scaled by n. Lean functions take n−1 as index."
+  },
+  "DDM.Obstruction.recurrence": {
+    "formula": "x₂ₙ=n x₂ₙ₋₁=n x₂ₙ₊₁",
+    "argument": "Test membership against normals with two nonzero coordinates using orthonormality.",
+    "assumptions": "Real square-summable sequences. For n≥1 the displayed generators are scaled by n. Lean functions take n−1 as index."
+  },
+  "DDM.Obstruction.disjoint": {
+    "formula": "A∩B={0}",
+    "argument": "The right generators miss coordinates zero and one. Propagate vanishing through the recurrence and use injectivity of the coordinate isometry.",
+    "assumptions": "Real square-summable sequences. For n≥1 the displayed generators are scaled by n. Lean functions take n−1 as index."
+  },
+  "DDM.Obstruction.nonclosed": {
+    "formula": "A+B is not closed",
+    "argument": "Uniqueness forces the left component of pₙ−qₙ to be pₙ. Its norm grows while the norm of the difference is at most two.",
+    "assumptions": "Real square-summable sequences. For n≥1 the displayed generators are scaled by n. Lean functions take n−1 as index."
+  },
+  "DDM.Obstruction.witness": {
+    "formula": "p₃∈A∩E⊥, ⟨q₂,p₃⟩=1",
+    "argument": "The left even generators avoid coordinates five and six. The second right generator shares coordinate five with p₃.",
+    "assumptions": "The closed spans A, B and the closed spans E, F of their even generators in the correction."
+  },
+  "DDM.Obstruction.failed_split": {
+    "formula": "A≠E+(A∩E⊥∩F⊥)",
+    "argument": "In a proposed splitting the E component belongs to E and E⊥. Its vanishing would make p₃ orthogonal to q₂.",
+    "assumptions": "The closed spans A, B and the closed spans E, F of their even generators in the correction."
+  },
+  "DDM.Obstruction.step_three": {
+    "formula": "A∩B={0}, A+B not closed, A≠(A∩B)+E+(A∩E⊥∩F⊥)",
+    "argument": "Combine the intersection and nonclosedness results and reduce the original left-hand equality to the contradicted one.",
+    "assumptions": "The closed spans A, B and the closed spans E, F of their even generators in the correction."
   }
 }

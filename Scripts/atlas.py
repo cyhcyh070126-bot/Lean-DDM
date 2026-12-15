@@ -10,6 +10,9 @@ from vertical import render
 
 # Coordinates are authored. Edges and leaves are computed.
 rows = {
+    "DDM.Obstruction": ("Failed split", 195, 940),
+    "DDM.Planes": ("Slow pair", 440, 605),
+    "DDM.Slow": ("Slow orbits", 486, 874),
     "DDM.MetricExample": ("Norm comparison", 516, 321),
     "DDM.SharpDN": ("Matrix relaxation", 424, 446),
     "DDM.Contrast": ("Uncertain contrast", 858, 1223),

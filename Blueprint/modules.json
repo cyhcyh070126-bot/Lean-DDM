@@ -1205,5 +1205,81 @@
       "optimal_step": "An optimal convergent iteration",
       "transient": "Growth of the first Euclidean error"
     }
+  },
+  "Slow": {
+    "title": "Arbitrarily slow convergence",
+    "desc": "For any prescribed null sequence, construct one starting vector whose entire orbit stays above that sequence while tending to zero.",
+    "formula": "∀ aₙ → 0, ∃ x, ∀ n, ‖Tⁿx‖ > aₙ",
+    "refs": [
+      "bgm",
+      "bdh07",
+      "halp62"
+    ],
+    "focus": "arbitrarily_slow",
+    "names": {
+      "perturb": "A signed local adjustment",
+      "horizons": "Time intervals cover every observation",
+      "simultaneous": "One vector meets all lower bounds",
+      "repeatList": "Concatenate repeated sweeps",
+      "concat": "Ordered concatenation",
+      "iterate": "A list realizes the operator power",
+      "span_append": "Span of a concatenation",
+      "contained": "Repetition cannot enlarge a sum",
+      "norm_one": "No finite power contracts uniformly",
+      "arbitrarily_slow": "All-step slow orbit with a zero limit"
+    }
+  },
+  "Planes": {
+    "title": "A concrete slow pair",
+    "desc": "Two closed spaces in a real sequence space have dense proper sum. Arbitrarily slow orbits exist for this fixed pair.",
+    "formula": "U: fₙ=0, W: eₙ=n fₙ in coordinates",
+    "refs": [
+      "bbl97",
+      "bdh07",
+      "bgm",
+      "l2"
+    ],
+    "focus": "example_slow",
+    "names": {
+      "H": "Square-summable real pairs",
+      "b": "Coordinate Hilbert basis",
+      "normal": "Normals to the two spaces",
+      "space": "The closed correction spaces",
+      "projectable": "Orthogonal projections exist",
+      "member": "Membership via individual normals",
+      "horizontal": "Horizontal directions belong to U",
+      "tilted": "Tilted directions belong to W",
+      "dense": "Density of the sum",
+      "forced": "Every split requires a large component",
+      "proper": "The algebraic sum is proper",
+      "example_slow": "Arbitrarily slow convergence for this pair"
+    }
+  },
+  "Obstruction": {
+    "title": "A failed decomposition in Step 3",
+    "desc": "The intermediate direct-sum display in a 1997 proof fails on the sequence spaces of its published correction. The convergence theorem survives.",
+    "formula": "A ≠ E + (A ∩ E⊥ ∩ F⊥)",
+    "refs": [
+      "bdh07",
+      "bbl97",
+      "l2"
+    ],
+    "focus": "step_three",
+    "names": {
+      "H": "Real sequence space",
+      "u": "Coordinate vectors",
+      "p": "Left generators",
+      "q": "Right generators",
+      "even": "Even-indexed subsequences",
+      "hull": "Closed linear span",
+      "generator": "A generator is in its closed span",
+      "test": "A normal test on generators suffices",
+      "recurrence": "Coordinate recurrence on the intersection",
+      "disjoint": "The intersection vanishes",
+      "nonclosed": "No bounded splitting exists",
+      "witness": "An explicit witness to the missing component",
+      "failed_split": "Failure of equation (4.13)",
+      "step_three": "A failed Step 3 in the nonclosed case"
+    }
   }
 }

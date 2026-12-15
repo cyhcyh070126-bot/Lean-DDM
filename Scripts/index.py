@@ -31,7 +31,7 @@ def chunk(entry):
     short = entry["id"].split(".")[-1]
     lines = read(lean_path(entry["module"])).splitlines()
     i = entry["line"] - 1
-    if not re.match(r"^(?:theorem|lemma|abbrev|def) " + re.escape(short) + r"(?: |$)", lines[i]):
+    if not re.match(r"^(?:theorem|lemma|abbrev|def|instance) " + re.escape(short) + r"(?: |$)", lines[i]):
         raise ValueError("Outdated source location for " + entry["id"])
     j = i + 1
     while j < len(lines) and (not lines[j] or lines[j][0].isspace() or lines[j].startswith("|")):
@@ -56,7 +56,7 @@ def index():
         fingerprint = hashlib.sha256(src.encode()).hexdigest()
         assert fingerprint == evidence["sources"][m], "Refresh the audited snapshot for " + m
         if m != "DDM":
-            names = re.findall(r"^(?:lemma|theorem|abbrev|def) (\w+)",src,re.M)
+            names = re.findall(r"^(?:lemma|theorem|abbrev|def|instance) (\w+)",src,re.M)
             assert len(set(names)) == len(names)
             assert set(names) == set(modules[m[4:]]["names"]), m
             assert set(names) == {r["id"].split(".")[-1] for r in raw if r["module"] == m and r["line"]}

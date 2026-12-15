@@ -62,6 +62,10 @@ def verify():
         "SharpDN.dirichlet_neumann": ["Interface.wellposed", "SharpDN.extrema",
                                       "SharpDN.upper_mode", "SharpDN.optimal"],
         "MetricExample.optimal_step": ["SharpDN.optimal", "SharpDN.convergence_iff"],
+        "Slow.arbitrarily_slow": ["XZ.strong_iff", "XZ.strict_iff", "Slow.perturb", "Slow.horizons"],
+        "Planes.example_slow": ["ClosedSum.lift", "Planes.dense", "Planes.forced", "Slow.simultaneous"],
+        "Obstruction.step_three": ["Obstruction.witness", "Obstruction.nonclosed",
+                                   "Obstruction.recurrence", "ClosedSum.lift"],
         "MetricExample.transient": ["SharpDN.link", "MetricExample.data"],
     }
     for result, names in paths.items():

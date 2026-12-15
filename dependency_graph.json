@@ -2126,6 +2126,15 @@
       "status": "kernel_checked"
     },
     {
+      "id": "DDM.Many.sequential.congr_simp",
+      "module": "Slow",
+      "line": null,
+      "kind": "theorem",
+      "title": "congr_simp",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
       "id": "DDM.Many.sequential.eq_1",
       "module": "Many",
       "line": null,
@@ -2963,6 +2972,177 @@
       "status": "kernel_checked"
     },
     {
+      "id": "DDM.Obstruction.H",
+      "module": "Obstruction",
+      "line": 13,
+      "kind": "definition",
+      "title": "Real sequence space",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Obstruction.H._proof_1",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Obstruction.disjoint",
+      "module": "Obstruction",
+      "line": 57,
+      "kind": "theorem",
+      "title": "The intersection vanishes",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Obstruction.even",
+      "module": "Obstruction",
+      "line": 17,
+      "kind": "definition",
+      "title": "Even-indexed subsequences",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Obstruction.even.eq_1",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "eq_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Obstruction.failed_split",
+      "module": "Obstruction",
+      "line": 128,
+      "kind": "theorem",
+      "title": "Failure of equation (4.13)",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Obstruction.generator",
+      "module": "Obstruction",
+      "line": 20,
+      "kind": "theorem",
+      "title": "A generator is in its closed span",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Obstruction.hull",
+      "module": "Obstruction",
+      "line": 18,
+      "kind": "definition",
+      "title": "Closed linear span",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Obstruction.nonclosed",
+      "module": "Obstruction",
+      "line": 86,
+      "kind": "theorem",
+      "title": "No bounded splitting exists",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Obstruction.p",
+      "module": "Obstruction",
+      "line": 15,
+      "kind": "definition",
+      "title": "Left generators",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Obstruction.p._proof_1",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Obstruction.p.eq_1",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "eq_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Obstruction.q",
+      "module": "Obstruction",
+      "line": 16,
+      "kind": "definition",
+      "title": "Right generators",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Obstruction.q.eq_1",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "eq_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Obstruction.recurrence",
+      "module": "Obstruction",
+      "line": 33,
+      "kind": "theorem",
+      "title": "Coordinate recurrence on the intersection",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Obstruction.step_three",
+      "module": "Obstruction",
+      "line": 144,
+      "kind": "theorem",
+      "title": "A failed Step 3 in the nonclosed case",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Obstruction.test",
+      "module": "Obstruction",
+      "line": 23,
+      "kind": "theorem",
+      "title": "A normal test on generators suffices",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Obstruction.u",
+      "module": "Obstruction",
+      "line": 14,
+      "kind": "definition",
+      "title": "Coordinate vectors",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Obstruction.witness",
+      "module": "Obstruction",
+      "line": 118,
+      "kind": "theorem",
+      "title": "An explicit witness to the missing component",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
       "id": "DDM.Parallel.cycle",
       "module": "Parallel",
       "line": 39,
@@ -3050,6 +3230,141 @@
       "kind": "theorem",
       "title": "eq_1",
       "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Planes.H",
+      "module": "Planes",
+      "line": 14,
+      "kind": "definition",
+      "title": "Square-summable real pairs",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Planes.H._proof_1",
+      "module": "Planes",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Planes.b",
+      "module": "Planes",
+      "line": 15,
+      "kind": "definition",
+      "title": "Coordinate Hilbert basis",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Planes.dense",
+      "module": "Planes",
+      "line": 56,
+      "kind": "theorem",
+      "title": "Density of the sum",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Planes.example_slow",
+      "module": "Planes",
+      "line": 85,
+      "kind": "theorem",
+      "title": "Arbitrarily slow convergence for this pair",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Planes.forced",
+      "module": "Planes",
+      "line": 67,
+      "kind": "theorem",
+      "title": "Every split requires a large component",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Planes.horizontal",
+      "module": "Planes",
+      "line": 41,
+      "kind": "theorem",
+      "title": "Horizontal directions belong to U",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Planes.member",
+      "module": "Planes",
+      "line": 27,
+      "kind": "theorem",
+      "title": "Membership via individual normals",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Planes.normal",
+      "module": "Planes",
+      "line": 17,
+      "kind": "definition",
+      "title": "Normals to the two spaces",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Planes.normal._proof_1",
+      "module": "Planes",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Planes.normal.eq_1",
+      "module": "Planes",
+      "line": null,
+      "kind": "theorem",
+      "title": "eq_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Planes.projectable",
+      "module": "Planes",
+      "line": 23,
+      "kind": "theorem",
+      "title": "Orthogonal projections exist",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Planes.proper",
+      "module": "Planes",
+      "line": 77,
+      "kind": "theorem",
+      "title": "The algebraic sum is proper",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Planes.space",
+      "module": "Planes",
+      "line": 20,
+      "kind": "definition",
+      "title": "The closed correction spaces",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Planes.tilted",
+      "module": "Planes",
+      "line": 46,
+      "kind": "theorem",
+      "title": "Tilted directions belong to W",
+      "generated": false,
       "status": "kernel_checked"
     },
     {
@@ -4984,6 +5299,150 @@
       "line": 70,
       "kind": "theorem",
       "title": "Extremal generalized eigenvector",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Slow.arbitrarily_slow",
+      "module": "Slow",
+      "line": 135,
+      "kind": "theorem",
+      "title": "All-step slow orbit with a zero limit",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Slow.concat",
+      "module": "Slow",
+      "line": 93,
+      "kind": "theorem",
+      "title": "Ordered concatenation",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Slow.contained",
+      "module": "Slow",
+      "line": 114,
+      "kind": "theorem",
+      "title": "Repetition cannot enlarge a sum",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Slow.horizons",
+      "module": "Slow",
+      "line": 38,
+      "kind": "theorem",
+      "title": "Time intervals cover every observation",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Slow.iterate",
+      "module": "Slow",
+      "line": 99,
+      "kind": "theorem",
+      "title": "A list realizes the operator power",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Slow.norm_one",
+      "module": "Slow",
+      "line": 123,
+      "kind": "theorem",
+      "title": "No finite power contracts uniformly",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Slow.perturb",
+      "module": "Slow",
+      "line": 12,
+      "kind": "theorem",
+      "title": "A signed local adjustment",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Slow.repeatList",
+      "module": "Slow",
+      "line": 89,
+      "kind": "definition",
+      "title": "Concatenate repeated sweeps",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Slow.repeatList._f",
+      "module": "Slow",
+      "line": null,
+      "kind": "definition",
+      "title": "_f",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Slow.repeatList._sunfold",
+      "module": "Slow",
+      "line": null,
+      "kind": "definition",
+      "title": "_sunfold",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Slow.repeatList._unsafe_rec",
+      "module": "Slow",
+      "line": null,
+      "kind": "definition",
+      "title": "_unsafe_rec",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Slow.repeatList.eq_1",
+      "module": "Slow",
+      "line": null,
+      "kind": "theorem",
+      "title": "eq_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Slow.repeatList.eq_2",
+      "module": "Slow",
+      "line": null,
+      "kind": "theorem",
+      "title": "eq_2",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Slow.repeatList.match_1",
+      "module": "Slow",
+      "line": null,
+      "kind": "definition",
+      "title": "match_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Slow.simultaneous",
+      "module": "Slow",
+      "line": 61,
+      "kind": "theorem",
+      "title": "One vector meets all lower bounds",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Slow.span_append",
+      "module": "Slow",
+      "line": 108,
+      "kind": "theorem",
+      "title": "Span of a concatenation",
       "generated": false,
       "status": "kernel_checked"
     },
@@ -7913,6 +8372,303 @@
       "status": "kernel_checked"
     },
     {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.disjoint._proof_1_2",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_2",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.disjoint._proof_1_3",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_3",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.disjoint._proof_1_4",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_4",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.disjoint._proof_1_5",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_5",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.nonclosed._abel_1_1",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_abel_1_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.nonclosed._abel_1_2",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_abel_1_2",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.nonclosed._proof_1_5",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_5",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_10",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_10",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_11",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_11",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_12",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_12",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_14",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_14",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_15",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_15",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_16",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_16",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_17",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_17",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_18",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_18",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_19",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_19",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_2",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_2",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_20",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_20",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_21",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_21",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_22",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_22",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_23",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_23",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_24",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_24",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_3",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_3",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_4",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_4",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_5",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_5",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_6",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_6",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_7",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_7",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_8",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_8",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_9",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_9",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.witness._proof_1_3",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_3",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.witness._proof_1_4",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_4",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.witness._proof_1_5",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_5",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Obstruction.0.DDM.Obstruction.witness._proof_1_6",
+      "module": "Obstruction",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_6",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
       "id": "_private.DDM.Pair.0.FEMNO.Pair.backup_ratio._proof_1_7",
       "module": "Pair",
       "line": null,
@@ -8048,6 +8804,15 @@
       "status": "kernel_checked"
     },
     {
+      "id": "_private.DDM.Planes.0.DDM.Planes.dense._abel_1_1",
+      "module": "Planes",
+      "line": null,
+      "kind": "theorem",
+      "title": "_abel_1_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
       "id": "_private.DDM.Refresh.0.DDM.Refresh.dominates._abel_1_2",
       "module": "Refresh",
       "line": null,
@@ -8134,6 +8899,15 @@
       "line": null,
       "kind": "theorem",
       "title": "_abel_1_4",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Slow.0.DDM.Slow.perturb._abel_1_1",
+      "module": "Slow",
+      "line": null,
+      "kind": "theorem",
+      "title": "_abel_1_1",
       "generated": true,
       "status": "kernel_checked"
     },
@@ -15497,6 +16271,20 @@
     },
     {
       "source": "DDM.Many.sequential",
+      "target": "DDM.Many.sequential.congr_simp",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Many.sequential",
+      "target": "DDM.Many.sequential.congr_simp",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Many.sequential",
       "target": "DDM.Many.sequential.eq_1",
       "kind": "formal_type",
       "direct": true,
@@ -18128,6 +18916,1217 @@
       "evidence": "Verification/kernel.json#bodyRefs"
     },
     {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Obstruction.H",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.disjoint",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Obstruction.disjoint",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.hull",
+      "target": "DDM.Obstruction.disjoint",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p",
+      "target": "DDM.Obstruction.disjoint",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.q",
+      "target": "DDM.Obstruction.disjoint",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.disjoint",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Obstruction.disjoint",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.hull",
+      "target": "DDM.Obstruction.disjoint",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p",
+      "target": "DDM.Obstruction.disjoint",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p._proof_1",
+      "target": "DDM.Obstruction.disjoint",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.q",
+      "target": "DDM.Obstruction.disjoint",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.recurrence",
+      "target": "DDM.Obstruction.disjoint",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.test",
+      "target": "DDM.Obstruction.disjoint",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.u",
+      "target": "DDM.Obstruction.disjoint",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.disjoint._proof_1_2",
+      "target": "DDM.Obstruction.disjoint",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.disjoint._proof_1_3",
+      "target": "DDM.Obstruction.disjoint",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.disjoint._proof_1_4",
+      "target": "DDM.Obstruction.disjoint",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.disjoint._proof_1_5",
+      "target": "DDM.Obstruction.disjoint",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.even",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.even",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.even.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.even",
+      "target": "DDM.Obstruction.even.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.even.eq_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.even",
+      "target": "DDM.Obstruction.even.eq_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.failed_split",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Obstruction.failed_split",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.even",
+      "target": "DDM.Obstruction.failed_split",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.hull",
+      "target": "DDM.Obstruction.failed_split",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p",
+      "target": "DDM.Obstruction.failed_split",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.q",
+      "target": "DDM.Obstruction.failed_split",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.failed_split",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Obstruction.failed_split",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.even",
+      "target": "DDM.Obstruction.failed_split",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.generator",
+      "target": "DDM.Obstruction.failed_split",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.hull",
+      "target": "DDM.Obstruction.failed_split",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p",
+      "target": "DDM.Obstruction.failed_split",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.q",
+      "target": "DDM.Obstruction.failed_split",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.witness",
+      "target": "DDM.Obstruction.failed_split",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.generator",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Obstruction.generator",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.hull",
+      "target": "DDM.Obstruction.generator",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.generator",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Obstruction.generator",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.hull",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Obstruction.hull",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.hull",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Obstruction.hull",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.nonclosed",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Obstruction.nonclosed",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.hull",
+      "target": "DDM.Obstruction.nonclosed",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p",
+      "target": "DDM.Obstruction.nonclosed",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.q",
+      "target": "DDM.Obstruction.nonclosed",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.ClosedSum.BoundedSplit",
+      "target": "DDM.Obstruction.nonclosed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.ClosedSum.lift",
+      "target": "DDM.Obstruction.nonclosed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.nonclosed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Obstruction.nonclosed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.disjoint",
+      "target": "DDM.Obstruction.nonclosed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.generator",
+      "target": "DDM.Obstruction.nonclosed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.hull",
+      "target": "DDM.Obstruction.nonclosed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p",
+      "target": "DDM.Obstruction.nonclosed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p._proof_1",
+      "target": "DDM.Obstruction.nonclosed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p.eq_1",
+      "target": "DDM.Obstruction.nonclosed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.q",
+      "target": "DDM.Obstruction.nonclosed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.q.eq_1",
+      "target": "DDM.Obstruction.nonclosed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.u",
+      "target": "DDM.Obstruction.nonclosed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.nonclosed._abel_1_1",
+      "target": "DDM.Obstruction.nonclosed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.nonclosed._abel_1_2",
+      "target": "DDM.Obstruction.nonclosed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.nonclosed._proof_1_5",
+      "target": "DDM.Obstruction.nonclosed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.p",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.p",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Obstruction.p",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p._proof_1",
+      "target": "DDM.Obstruction.p",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.u",
+      "target": "DDM.Obstruction.p",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.p.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Obstruction.p.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p",
+      "target": "DDM.Obstruction.p.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p._proof_1",
+      "target": "DDM.Obstruction.p.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.u",
+      "target": "DDM.Obstruction.p.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.p.eq_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p",
+      "target": "DDM.Obstruction.p.eq_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.q",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.q",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Obstruction.q",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p._proof_1",
+      "target": "DDM.Obstruction.q",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.u",
+      "target": "DDM.Obstruction.q",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.q.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Obstruction.q.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p._proof_1",
+      "target": "DDM.Obstruction.q.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.q",
+      "target": "DDM.Obstruction.q.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.u",
+      "target": "DDM.Obstruction.q.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.q.eq_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.q",
+      "target": "DDM.Obstruction.q.eq_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.hull",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.q",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.u",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.hull",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p._proof_1",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.q",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.test",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.u",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_10",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_11",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_12",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_14",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_15",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_16",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_17",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_18",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_19",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_2",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_20",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_21",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_22",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_23",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_24",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_3",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_4",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_5",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_6",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_7",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_8",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_9",
+      "target": "DDM.Obstruction.recurrence",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.step_three",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Obstruction.step_three",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.even",
+      "target": "DDM.Obstruction.step_three",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.hull",
+      "target": "DDM.Obstruction.step_three",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p",
+      "target": "DDM.Obstruction.step_three",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.q",
+      "target": "DDM.Obstruction.step_three",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.step_three",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Obstruction.step_three",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.disjoint",
+      "target": "DDM.Obstruction.step_three",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.even",
+      "target": "DDM.Obstruction.step_three",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.failed_split",
+      "target": "DDM.Obstruction.step_three",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.hull",
+      "target": "DDM.Obstruction.step_three",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.nonclosed",
+      "target": "DDM.Obstruction.step_three",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p",
+      "target": "DDM.Obstruction.step_three",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.q",
+      "target": "DDM.Obstruction.step_three",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.test",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Obstruction.test",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.hull",
+      "target": "DDM.Obstruction.test",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.test",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Obstruction.test",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.u",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Obstruction.u",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.u",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Obstruction.u",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.witness",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Obstruction.witness",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.even",
+      "target": "DDM.Obstruction.witness",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.hull",
+      "target": "DDM.Obstruction.witness",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p",
+      "target": "DDM.Obstruction.witness",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.q",
+      "target": "DDM.Obstruction.witness",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Obstruction.witness",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Obstruction.witness",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.even",
+      "target": "DDM.Obstruction.witness",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.generator",
+      "target": "DDM.Obstruction.witness",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.hull",
+      "target": "DDM.Obstruction.witness",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p",
+      "target": "DDM.Obstruction.witness",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p._proof_1",
+      "target": "DDM.Obstruction.witness",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.q",
+      "target": "DDM.Obstruction.witness",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.test",
+      "target": "DDM.Obstruction.witness",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.u",
+      "target": "DDM.Obstruction.witness",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.witness._proof_1_3",
+      "target": "DDM.Obstruction.witness",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.witness._proof_1_4",
+      "target": "DDM.Obstruction.witness",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.witness._proof_1_5",
+      "target": "DDM.Obstruction.witness",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Obstruction.0.DDM.Obstruction.witness._proof_1_6",
+      "target": "DDM.Obstruction.witness",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
       "source": "DDM.Parallel.update",
       "target": "DDM.Parallel.cycle",
       "kind": "formal_type",
@@ -18403,6 +20402,727 @@
     {
       "source": "DDM.Parallel.update",
       "target": "DDM.Parallel.update.eq_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.H._proof_1",
+      "target": "DDM.Planes.H",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.H",
+      "target": "DDM.Planes.b",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.H._proof_1",
+      "target": "DDM.Planes.b",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.H",
+      "target": "DDM.Planes.b",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.H._proof_1",
+      "target": "DDM.Planes.b",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.H",
+      "target": "DDM.Planes.dense",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.H._proof_1",
+      "target": "DDM.Planes.dense",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.space",
+      "target": "DDM.Planes.dense",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.H",
+      "target": "DDM.Planes.dense",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.H._proof_1",
+      "target": "DDM.Planes.dense",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.b",
+      "target": "DDM.Planes.dense",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.horizontal",
+      "target": "DDM.Planes.dense",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.space",
+      "target": "DDM.Planes.dense",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.tilted",
+      "target": "DDM.Planes.dense",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Planes.0.DDM.Planes.dense._abel_1_1",
+      "target": "DDM.Planes.dense",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Many.sequential",
+      "target": "DDM.Planes.example_slow",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.H",
+      "target": "DDM.Planes.example_slow",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.H._proof_1",
+      "target": "DDM.Planes.example_slow",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.projectable",
+      "target": "DDM.Planes.example_slow",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.space",
+      "target": "DDM.Planes.example_slow",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.H",
+      "target": "DDM.Planes.example_slow",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.H._proof_1",
+      "target": "DDM.Planes.example_slow",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.dense",
+      "target": "DDM.Planes.example_slow",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.projectable",
+      "target": "DDM.Planes.example_slow",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.proper",
+      "target": "DDM.Planes.example_slow",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.space",
+      "target": "DDM.Planes.example_slow",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Slow.arbitrarily_slow",
+      "target": "DDM.Planes.example_slow",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.XZ.total",
+      "target": "DDM.Planes.example_slow",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.H",
+      "target": "DDM.Planes.forced",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.H._proof_1",
+      "target": "DDM.Planes.forced",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.b",
+      "target": "DDM.Planes.forced",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.space",
+      "target": "DDM.Planes.forced",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.H",
+      "target": "DDM.Planes.forced",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.H._proof_1",
+      "target": "DDM.Planes.forced",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.b",
+      "target": "DDM.Planes.forced",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.member",
+      "target": "DDM.Planes.forced",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.normal",
+      "target": "DDM.Planes.forced",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.space",
+      "target": "DDM.Planes.forced",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.H",
+      "target": "DDM.Planes.horizontal",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.H._proof_1",
+      "target": "DDM.Planes.horizontal",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.b",
+      "target": "DDM.Planes.horizontal",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.space",
+      "target": "DDM.Planes.horizontal",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.H",
+      "target": "DDM.Planes.horizontal",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.H._proof_1",
+      "target": "DDM.Planes.horizontal",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.b",
+      "target": "DDM.Planes.horizontal",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.member",
+      "target": "DDM.Planes.horizontal",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.normal",
+      "target": "DDM.Planes.horizontal",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.normal._proof_1",
+      "target": "DDM.Planes.horizontal",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.space",
+      "target": "DDM.Planes.horizontal",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.H",
+      "target": "DDM.Planes.member",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.H._proof_1",
+      "target": "DDM.Planes.member",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.normal",
+      "target": "DDM.Planes.member",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.space",
+      "target": "DDM.Planes.member",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.H",
+      "target": "DDM.Planes.member",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.H._proof_1",
+      "target": "DDM.Planes.member",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.normal",
+      "target": "DDM.Planes.member",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.space",
+      "target": "DDM.Planes.member",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.H",
+      "target": "DDM.Planes.normal",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.H",
+      "target": "DDM.Planes.normal",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.H._proof_1",
+      "target": "DDM.Planes.normal",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.b",
+      "target": "DDM.Planes.normal",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.normal._proof_1",
+      "target": "DDM.Planes.normal",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.H",
+      "target": "DDM.Planes.normal.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.H._proof_1",
+      "target": "DDM.Planes.normal.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.b",
+      "target": "DDM.Planes.normal.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.normal",
+      "target": "DDM.Planes.normal.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.normal._proof_1",
+      "target": "DDM.Planes.normal.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.H",
+      "target": "DDM.Planes.normal.eq_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.normal",
+      "target": "DDM.Planes.normal.eq_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.H",
+      "target": "DDM.Planes.projectable",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.H._proof_1",
+      "target": "DDM.Planes.projectable",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.space",
+      "target": "DDM.Planes.projectable",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.H",
+      "target": "DDM.Planes.projectable",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.H._proof_1",
+      "target": "DDM.Planes.projectable",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.normal",
+      "target": "DDM.Planes.projectable",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.space",
+      "target": "DDM.Planes.projectable",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.H",
+      "target": "DDM.Planes.proper",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.H._proof_1",
+      "target": "DDM.Planes.proper",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.space",
+      "target": "DDM.Planes.proper",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.ClosedSum.BoundedSplit",
+      "target": "DDM.Planes.proper",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.ClosedSum.lift",
+      "target": "DDM.Planes.proper",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.H",
+      "target": "DDM.Planes.proper",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.H._proof_1",
+      "target": "DDM.Planes.proper",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.b",
+      "target": "DDM.Planes.proper",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.forced",
+      "target": "DDM.Planes.proper",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.projectable",
+      "target": "DDM.Planes.proper",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.space",
+      "target": "DDM.Planes.proper",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.H",
+      "target": "DDM.Planes.space",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.H._proof_1",
+      "target": "DDM.Planes.space",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.H",
+      "target": "DDM.Planes.space",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.H._proof_1",
+      "target": "DDM.Planes.space",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.normal",
+      "target": "DDM.Planes.space",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.H",
+      "target": "DDM.Planes.tilted",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.H._proof_1",
+      "target": "DDM.Planes.tilted",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.b",
+      "target": "DDM.Planes.tilted",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.space",
+      "target": "DDM.Planes.tilted",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.H",
+      "target": "DDM.Planes.tilted",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.H._proof_1",
+      "target": "DDM.Planes.tilted",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.b",
+      "target": "DDM.Planes.tilted",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.member",
+      "target": "DDM.Planes.tilted",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.normal",
+      "target": "DDM.Planes.tilted",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.normal._proof_1",
+      "target": "DDM.Planes.tilted",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.space",
+      "target": "DDM.Planes.tilted",
       "kind": "formal_proof",
       "direct": true,
       "evidence": "Verification/kernel.json#bodyRefs"
@@ -25172,6 +27892,384 @@
     {
       "source": "DDM.SharpDN.Ends",
       "target": "DDM.SharpDN.upper_mode",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Many.sequential",
+      "target": "DDM.Slow.arbitrarily_slow",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.XZ.total",
+      "target": "DDM.Slow.arbitrarily_slow",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Cyclic.nonexpansive",
+      "target": "DDM.Slow.arbitrarily_slow",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Cyclic.product",
+      "target": "DDM.Slow.arbitrarily_slow",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Cyclic.product_apply",
+      "target": "DDM.Slow.arbitrarily_slow",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Many.sequential",
+      "target": "DDM.Slow.arbitrarily_slow",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Slow.iterate",
+      "target": "DDM.Slow.arbitrarily_slow",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Slow.norm_one",
+      "target": "DDM.Slow.arbitrarily_slow",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Slow.repeatList",
+      "target": "DDM.Slow.arbitrarily_slow",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Slow.simultaneous",
+      "target": "DDM.Slow.arbitrarily_slow",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.XZ.strong_iff",
+      "target": "DDM.Slow.arbitrarily_slow",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.XZ.total",
+      "target": "DDM.Slow.arbitrarily_slow",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Many.sequential",
+      "target": "DDM.Slow.concat",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Many.sequential",
+      "target": "DDM.Slow.concat",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Projection.correct",
+      "target": "DDM.Slow.concat",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Slow.repeatList",
+      "target": "DDM.Slow.contained",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.XZ.total",
+      "target": "DDM.Slow.contained",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Slow.repeatList",
+      "target": "DDM.Slow.contained",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Slow.repeatList.eq_2",
+      "target": "DDM.Slow.contained",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Slow.span_append",
+      "target": "DDM.Slow.contained",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.XZ.total",
+      "target": "DDM.Slow.contained",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Cyclic.product",
+      "target": "DDM.Slow.iterate",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Many.sequential",
+      "target": "DDM.Slow.iterate",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Slow.repeatList",
+      "target": "DDM.Slow.iterate",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Cyclic.product",
+      "target": "DDM.Slow.iterate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Cyclic.product_apply",
+      "target": "DDM.Slow.iterate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Many.sequential",
+      "target": "DDM.Slow.iterate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Slow.concat",
+      "target": "DDM.Slow.iterate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Slow.repeatList",
+      "target": "DDM.Slow.iterate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Slow.repeatList.eq_2",
+      "target": "DDM.Slow.iterate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Cyclic.product",
+      "target": "DDM.Slow.norm_one",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Slow.repeatList",
+      "target": "DDM.Slow.norm_one",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.XZ.total",
+      "target": "DDM.Slow.norm_one",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Cyclic.nonexpansive",
+      "target": "DDM.Slow.norm_one",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Cyclic.product",
+      "target": "DDM.Slow.norm_one",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Slow.contained",
+      "target": "DDM.Slow.norm_one",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Slow.repeatList",
+      "target": "DDM.Slow.norm_one",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.XZ.strict_iff",
+      "target": "DDM.Slow.norm_one",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.XZ.total",
+      "target": "DDM.Slow.norm_one",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Slow.0.DDM.Slow.perturb._abel_1_1",
+      "target": "DDM.Slow.perturb",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Slow.repeatList._f",
+      "target": "DDM.Slow.repeatList",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Slow.repeatList.match_1",
+      "target": "DDM.Slow.repeatList._f",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Slow.repeatList",
+      "target": "DDM.Slow.repeatList._sunfold",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Slow.repeatList.match_1",
+      "target": "DDM.Slow.repeatList._sunfold",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Slow.repeatList.match_1",
+      "target": "DDM.Slow.repeatList._unsafe_rec",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Slow.repeatList",
+      "target": "DDM.Slow.repeatList.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Slow.repeatList",
+      "target": "DDM.Slow.repeatList.eq_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Slow.repeatList",
+      "target": "DDM.Slow.repeatList.eq_2",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Slow.repeatList",
+      "target": "DDM.Slow.repeatList.eq_2",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Slow.horizons",
+      "target": "DDM.Slow.simultaneous",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Slow.perturb",
+      "target": "DDM.Slow.simultaneous",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.XZ.total",
+      "target": "DDM.Slow.span_append",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.XZ.total",
+      "target": "DDM.Slow.span_append",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.XZ.total.eq_2",
+      "target": "DDM.Slow.span_append",
       "kind": "formal_proof",
       "direct": true,
       "evidence": "Verification/kernel.json#bodyRefs"
@@ -32478,6 +35576,76 @@
       "evidence": "Verification/kernel.json#bodyRefs"
     },
     {
+      "source": "DDM.Obstruction.H",
+      "target": "_private.DDM.Obstruction.0.DDM.Obstruction.nonclosed._abel_1_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p",
+      "target": "_private.DDM.Obstruction.0.DDM.Obstruction.nonclosed._abel_1_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "_private.DDM.Obstruction.0.DDM.Obstruction.nonclosed._abel_1_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p",
+      "target": "_private.DDM.Obstruction.0.DDM.Obstruction.nonclosed._abel_1_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "_private.DDM.Obstruction.0.DDM.Obstruction.nonclosed._abel_1_2",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p",
+      "target": "_private.DDM.Obstruction.0.DDM.Obstruction.nonclosed._abel_1_2",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.q",
+      "target": "_private.DDM.Obstruction.0.DDM.Obstruction.nonclosed._abel_1_2",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "_private.DDM.Obstruction.0.DDM.Obstruction.nonclosed._abel_1_2",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p",
+      "target": "_private.DDM.Obstruction.0.DDM.Obstruction.nonclosed._abel_1_2",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.q",
+      "target": "_private.DDM.Obstruction.0.DDM.Obstruction.nonclosed._abel_1_2",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
       "source": "FEMNO.Pair.V",
       "target": "_private.DDM.Pair.0.FEMNO.Pair.backup_ratio._proof_1_7",
       "kind": "formal_type",
@@ -32865,6 +36033,48 @@
     {
       "source": "FEMNO.Pair.z",
       "target": "_private.DDM.Pair.0.FEMNO.Pair.root._proof_1_2",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.H",
+      "target": "_private.DDM.Planes.0.DDM.Planes.dense._abel_1_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.H._proof_1",
+      "target": "_private.DDM.Planes.0.DDM.Planes.dense._abel_1_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.b",
+      "target": "_private.DDM.Planes.0.DDM.Planes.dense._abel_1_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Planes.H",
+      "target": "_private.DDM.Planes.0.DDM.Planes.dense._abel_1_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.H._proof_1",
+      "target": "_private.DDM.Planes.0.DDM.Planes.dense._abel_1_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Planes.b",
+      "target": "_private.DDM.Planes.0.DDM.Planes.dense._abel_1_1",
       "kind": "formal_proof",
       "direct": true,
       "evidence": "Verification/kernel.json#bodyRefs"
@@ -32930,6 +36140,13 @@
     {
       "source": "DDM.Refresh.run._unsafe_rec",
       "target": "DDM.Refresh.run._unsafe_rec",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Slow.repeatList._unsafe_rec",
+      "target": "DDM.Slow.repeatList._unsafe_rec",
       "kind": "formal_proof",
       "direct": true,
       "evidence": "Verification/kernel.json#bodyRefs"
@@ -33063,9 +36280,44 @@
     "DDM.Multisecant.mismatch",
     "DDM.Multisecant.residual",
     "_private.DDM.Multisecant.0.DDM.Multisecant.accounting._abel_1_1",
+    "DDM.Obstruction.H._proof_1",
+    "DDM.Obstruction.p._proof_1",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.disjoint._proof_1_2",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.disjoint._proof_1_3",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.disjoint._proof_1_4",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.disjoint._proof_1_5",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.nonclosed._proof_1_5",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_10",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_11",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_12",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_14",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_15",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_16",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_17",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_18",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_19",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_2",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_20",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_21",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_22",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_23",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_24",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_3",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_4",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_5",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_6",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_7",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_8",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.recurrence._proof_1_9",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.witness._proof_1_3",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.witness._proof_1_4",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.witness._proof_1_5",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.witness._proof_1_6",
     "_private.DDM.Parallel.0.DDM.Parallel.subsequences._proof_1_1",
     "_private.DDM.Parallel.0.DDM.Parallel.two_step_limit._proof_1_1",
     "_private.DDM.Parallel.0.DDM.Parallel.two_step_limit._proof_1_2",
+    "DDM.Planes.H._proof_1",
+    "DDM.Planes.normal._proof_1",
     "DDM.Poisson.Solves._proof_1",
     "DDM.Poisson.constant_slope",
     "DDM.Projection.additive._proof_1",
@@ -33093,6 +36345,9 @@
     "DDM.Sensitivity.learned._proof_1",
     "DDM.Sensitivity.local_lip",
     "DDM.Vector.perturbed",
+    "DDM.Slow.horizons",
+    "_private.DDM.Slow.0.DDM.Slow.perturb._abel_1_1",
+    "DDM.Slow.repeatList.match_1",
     "DDM.Thin.right._proof_1",
     "DDM.Vector.Lip",
     "DDM.Vector.radial",
@@ -33290,7 +36545,9 @@
     "DDM.Multisecant.mismatch.eq_1",
     "DDM.Multisecant.gap",
     "DDM.Multisecant.step",
+    "DDM.Obstruction.H",
     "DDM.Parallel.subsequences",
+    "DDM.Planes.H",
     "DDM.Poisson.Solves",
     "DDM.Projection.additive",
     "DDM.Projection.cea",
@@ -33305,6 +36562,9 @@
     "DDM.Schur.interior_unit",
     "DDM.Sensitivity.ripple",
     "DDM.Vector.perturbed.eq_1",
+    "DDM.Slow.perturb",
+    "DDM.Slow.repeatList._f",
+    "DDM.Slow.repeatList._unsafe_rec",
     "DDM.Vector.radial.eq_1",
     "DDM.Vector.radial_lip",
     "DDM.VonNeumann.adjacent",
@@ -33425,7 +36685,11 @@
     "DDM.Modes.robin_iff",
     "DDM.Multisecant.reachable",
     "DDM.Multisecant.accounting",
+    "DDM.Obstruction.even",
+    "DDM.Obstruction.hull",
+    "DDM.Obstruction.u",
     "DDM.Parallel.two_step_limit",
+    "DDM.Planes.b",
     "DDM.Layers.Pair",
     "DDM.Poisson.gradient_gap",
     "DDM.Poisson.restrict",
@@ -33441,6 +36705,8 @@
     "DDM.Schur.inner_row",
     "DDM.Sensitivity.ripple.eq_1",
     "DDM.Sensitivity.invariant",
+    "DDM.Slow.simultaneous",
+    "DDM.Slow.repeatList",
     "DDM.Vector.extremizer",
     "DDM.VonNeumann.fixed_mem",
     "DDM.VonNeumann.invariant",
@@ -33524,8 +36790,10 @@
     "DDM.Cyclic.product_apply",
     "DDM.Many.dropEnergy",
     "DDM.Many.sequential._sunfold",
+    "DDM.Many.sequential.congr_simp",
     "DDM.Many.sequential.eq_1",
     "DDM.Many.sequential.eq_2",
+    "DDM.Slow.concat",
     "DDM.MatrixEnergy.reference_bound",
     "DDM.MatrixEnergy.rescaling",
     "DDM.Refresh.two_terms",
@@ -33535,7 +36803,14 @@
     "DDM.Modes.robin_optimum",
     "DDM.Multisecant.balance_iff",
     "DDM.Multisecant.certificate",
+    "DDM.Obstruction.even.eq_1",
+    "DDM.Obstruction.generator",
+    "DDM.Obstruction.test",
+    "DDM.Obstruction.p",
+    "DDM.Obstruction.q",
     "DDM.Robin.signed_limit",
+    "DDM.Planes.normal",
+    "_private.DDM.Planes.0.DDM.Planes.dense._abel_1_1",
     "DDM.Poisson.affine_gap",
     "DDM.Dual.adjustment",
     "DDM.Dual.dirichlet_corrections",
@@ -33548,6 +36823,9 @@
     "DDM.Schur.condensation",
     "DDM.Sensitivity.amplitude",
     "DDM.Sensitivity.local_limit",
+    "DDM.Slow.repeatList._sunfold",
+    "DDM.Slow.repeatList.eq_1",
+    "DDM.Slow.repeatList.eq_2",
     "DDM.Vector.sharp",
     "DDM.VonNeumann.distance_sq",
     "DDM.XZ.Admissible",
@@ -33634,6 +36912,14 @@
     "DDM.MatrixEnergy.matched_step",
     "DDM.Refresh.dominates",
     "DDM.Multisecant.exact",
+    "DDM.Obstruction.p.eq_1",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.nonclosed._abel_1_1",
+    "DDM.Obstruction.q.eq_1",
+    "DDM.Obstruction.recurrence",
+    "DDM.Obstruction.witness",
+    "_private.DDM.Obstruction.0.DDM.Obstruction.nonclosed._abel_1_2",
+    "DDM.Planes.normal.eq_1",
+    "DDM.Planes.space",
     "DDM.Dual.fixed_left_gap",
     "DDM.Poisson.slope_gap",
     "DDM.Transmission.mixed_error",
@@ -33645,11 +36931,13 @@
     "DDM.Schur.minimum",
     "DDM.Schur.positive",
     "DDM.Schur.unique_minimum",
+    "DDM.Slow.iterate",
     "DDM.Vector.anchored",
     "DDM.VonNeumann.cauchy",
     "DDM.XZ.nonneg",
     "DDM.XZ.rescale",
     "DDM.XZ.costs.congr_simp",
+    "DDM.Slow.span_append",
     "DDM.XZ.feasible",
     "DDM.XZ.total_orthogonal",
     "FEMNO.Interface.Strong",
@@ -33711,6 +36999,10 @@
     "DDM.Many.split_drop",
     "DDM.XZ.scale",
     "DDM.MatrixEnergy.energy_step",
+    "DDM.Obstruction.disjoint",
+    "DDM.Obstruction.failed_split",
+    "DDM.Planes.member",
+    "DDM.Planes.projectable",
     "DDM.Robin.incident_left",
     "DDM.Poisson.interpolation",
     "DDM.Robin.incident_right",
@@ -33719,6 +37011,7 @@
     "DDM.Refresh.transition",
     "DDM.Interface.schur_fixed",
     "DDM.VonNeumann.convergence",
+    "DDM.Slow.contained",
     "FEMNO.Pair.coercive",
     "FEMNO.Interface.merit.eq_1",
     "FEMNO.Pair.backup_ratio",
@@ -33764,6 +37057,10 @@
     "DDM.XZ.inequality",
     "DDM.XZ.loss_energy",
     "DDM.MatrixEnergy.accepted_step",
+    "DDM.Obstruction.nonclosed",
+    "DDM.Planes.forced",
+    "DDM.Planes.horizontal",
+    "DDM.Planes.tilted",
     "DDM.Robin.left_data",
     "DDM.Robin.reflected_left",
     "DDM.Robin.unique_left",
@@ -33807,6 +37104,9 @@
     "DDM.XZ.attain",
     "DDM.XZ.solve",
     "DDM.MatrixEnergy.converge",
+    "DDM.Obstruction.step_three",
+    "DDM.Planes.proper",
+    "DDM.Planes.dense",
     "DDM.Poisson.dirichlet",
     "DDM.Schwarz.left_bound",
     "DDM.Parallel.exchange",
@@ -33882,6 +37182,7 @@
     "DDM.Contrast.realize",
     "DDM.Cyclic.dense_iff",
     "DDM.Cyclic.halperin",
+    "DDM.Slow.norm_one",
     "DDM.XZ.identity",
     "DDM.Boundary.corners_zero",
     "DDM.Layers.half_fails",
@@ -33890,8 +37191,10 @@
     "DDM.XZ.strong_iff",
     "DDM.Boundary.prepare",
     "DDM.Contrast.uniform_range",
+    "DDM.Slow.arbitrarily_slow",
     "DDM.XZ.dense_proper",
     "DDM.Dirichlet.exists_solution",
+    "DDM.Planes.example_slow",
     "DDM.Dirichlet.uniform_limit",
     "DDM.Dirichlet.well_posed",
     "DDM.Rectangle.generate",
@@ -33900,5 +37203,5 @@
     "DDM.Rectangle.end_to_end",
     "DDM.LocalLimit.rectangle"
   ],
-  "commit": "c9833c0cd2c63279127154f548de90514300e1fc"
+  "commit": "8b2e89a31dc9ce1aa40f8f3b7ddee3f624714a1d"
 }

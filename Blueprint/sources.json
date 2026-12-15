@@ -2622,5 +2622,257 @@
     "relation": "independent_derivation",
     "scope": "A concrete counterexample to Euclidean monotonicity. No published theorem is refuted.",
     "group": "RD4"
+  },
+  "DDM.Slow.perturb": {
+    "source": "bgm",
+    "locator": "Theorem 4.1, pp. 14–15, conditions (2) and (6). Local norm construction.",
+    "relation": "independent_derivation",
+    "scope": "This is an independent perturbation proof of a norm lower bound. No prescribed upper bound on the starting vector is claimed.",
+    "group": "SL1"
+  },
+  "DDM.Slow.horizons": {
+    "source": "bgm",
+    "locator": "Theorem 4.1, pp. 14–15, conditions (2) and (6). Local norm construction.",
+    "relation": "independent_derivation",
+    "scope": "This is an independent perturbation proof of a norm lower bound. No prescribed upper bound on the starting vector is claimed.",
+    "group": "SL1"
+  },
+  "DDM.Slow.simultaneous": {
+    "source": "bgm",
+    "locator": "Theorem 4.1, pp. 14–15, conditions (2) and (6). Local norm construction.",
+    "relation": "independent_derivation",
+    "scope": "This is an independent perturbation proof of a norm lower bound. No prescribed upper bound on the starting vector is claimed.",
+    "group": "SL1"
+  },
+  "DDM.Slow.repeatList": {
+    "source": "bgm",
+    "locator": "Theorem 4.1, conditions (2), (6), (11), pp. 14–15.",
+    "relation": "independent_derivation",
+    "scope": "This is the norm version for a repeated cycle with trivial common fixed space. Other equivalences and quantitative refinements are separate.",
+    "group": "SL2"
+  },
+  "DDM.Slow.concat": {
+    "source": "bgm",
+    "locator": "Theorem 4.1, conditions (2), (6), (11), pp. 14–15.",
+    "relation": "independent_derivation",
+    "scope": "This is the norm version for a repeated cycle with trivial common fixed space. Other equivalences and quantitative refinements are separate.",
+    "group": "SL2"
+  },
+  "DDM.Slow.iterate": {
+    "source": "bgm",
+    "locator": "Theorem 4.1, conditions (2), (6), (11), pp. 14–15.",
+    "relation": "independent_derivation",
+    "scope": "This is the norm version for a repeated cycle with trivial common fixed space. Other equivalences and quantitative refinements are separate.",
+    "group": "SL2"
+  },
+  "DDM.Slow.span_append": {
+    "source": "bgm",
+    "locator": "Theorem 4.1, conditions (2), (6), (11), pp. 14–15.",
+    "relation": "independent_derivation",
+    "scope": "This is the norm version for a repeated cycle with trivial common fixed space. Other equivalences and quantitative refinements are separate.",
+    "group": "SL2"
+  },
+  "DDM.Slow.contained": {
+    "source": "bgm",
+    "locator": "Theorem 4.1, conditions (2), (6), (11), pp. 14–15.",
+    "relation": "independent_derivation",
+    "scope": "This is the norm version for a repeated cycle with trivial common fixed space. Other equivalences and quantitative refinements are separate.",
+    "group": "SL2"
+  },
+  "DDM.Slow.norm_one": {
+    "source": "bgm",
+    "locator": "Theorem 4.1, conditions (2), (6), (11), pp. 14–15.",
+    "relation": "independent_derivation",
+    "scope": "This is the norm version for a repeated cycle with trivial common fixed space. Other equivalences and quantitative refinements are separate.",
+    "group": "SL2"
+  },
+  "DDM.Slow.arbitrarily_slow": {
+    "source": "bgm",
+    "locator": "Theorem 4.1, conditions (2), (6), (11), pp. 14–15.",
+    "relation": "independent_derivation",
+    "scope": "This is the norm version for a repeated cycle with trivial common fixed space. Other equivalences and quantitative refinements are separate.",
+    "group": "SL2"
+  },
+  "DDM.Planes.H": {
+    "source": "bbl97",
+    "locator": "Example 5.7.18, p. 32. Coordinate variant with a fixed choice of tilts.",
+    "relation": "independent_derivation",
+    "scope": "We specify the spaces by orthogonality against normals. The example uses a related two-plane construction. The argument for slow convergence is independent of Step 3.",
+    "group": "PL1"
+  },
+  "DDM.Planes.b": {
+    "source": "bbl97",
+    "locator": "Example 5.7.18, p. 32. Coordinate variant with a fixed choice of tilts.",
+    "relation": "independent_derivation",
+    "scope": "We specify the spaces by orthogonality against normals. The example uses a related two-plane construction. The argument for slow convergence is independent of Step 3.",
+    "group": "PL1"
+  },
+  "DDM.Planes.normal": {
+    "source": "bbl97",
+    "locator": "Example 5.7.18, p. 32. Coordinate variant with a fixed choice of tilts.",
+    "relation": "independent_derivation",
+    "scope": "We specify the spaces by orthogonality against normals. The example uses a related two-plane construction. The argument for slow convergence is independent of Step 3.",
+    "group": "PL1"
+  },
+  "DDM.Planes.space": {
+    "source": "bbl97",
+    "locator": "Example 5.7.18, p. 32. Coordinate variant with a fixed choice of tilts.",
+    "relation": "independent_derivation",
+    "scope": "We specify the spaces by orthogonality against normals. The example uses a related two-plane construction. The argument for slow convergence is independent of Step 3.",
+    "group": "PL1"
+  },
+  "DDM.Planes.projectable": {
+    "source": "bbl97",
+    "locator": "Example 5.7.18, p. 32. Coordinate variant with a fixed choice of tilts.",
+    "relation": "independent_derivation",
+    "scope": "We specify the spaces by orthogonality against normals. The example uses a related two-plane construction. The argument for slow convergence is independent of Step 3.",
+    "group": "PL1"
+  },
+  "DDM.Planes.member": {
+    "source": "bbl97",
+    "locator": "Example 5.7.18, p. 32. Coordinate variant with a fixed choice of tilts.",
+    "relation": "independent_derivation",
+    "scope": "We specify the spaces by orthogonality against normals. The example uses a related two-plane construction. The argument for slow convergence is independent of Step 3.",
+    "group": "PL1"
+  },
+  "DDM.Planes.horizontal": {
+    "source": "bbl97",
+    "locator": "Example 5.7.18, p. 32. Coordinate variant with a fixed choice of tilts.",
+    "relation": "independent_derivation",
+    "scope": "We specify the spaces by orthogonality against normals. The example uses a related two-plane construction. The argument for slow convergence is independent of Step 3.",
+    "group": "PL1"
+  },
+  "DDM.Planes.tilted": {
+    "source": "bbl97",
+    "locator": "Example 5.7.18, p. 32. Coordinate variant with a fixed choice of tilts.",
+    "relation": "independent_derivation",
+    "scope": "We specify the spaces by orthogonality against normals. The example uses a related two-plane construction. The argument for slow convergence is independent of Step 3.",
+    "group": "PL1"
+  },
+  "DDM.Planes.dense": {
+    "source": "bbl97",
+    "locator": "Example 5.7.18, p. 32. Coordinate variant with a fixed choice of tilts.",
+    "relation": "independent_derivation",
+    "scope": "We specify the spaces by orthogonality against normals. The example uses a related two-plane construction. The argument for slow convergence is independent of Step 3.",
+    "group": "PL1"
+  },
+  "DDM.Planes.forced": {
+    "source": "bdh07",
+    "locator": "Theorem 1.4(2), printed p. 2. The local spaces are correction spaces.",
+    "relation": "independent_derivation",
+    "scope": "The construction realizes the dense proper case in a concrete infinite-dimensional space.",
+    "group": "PL2"
+  },
+  "DDM.Planes.proper": {
+    "source": "bdh07",
+    "locator": "Theorem 1.4(2), printed p. 2. The local spaces are correction spaces.",
+    "relation": "independent_derivation",
+    "scope": "The construction realizes the dense proper case in a concrete infinite-dimensional space.",
+    "group": "PL2"
+  },
+  "DDM.Planes.example_slow": {
+    "source": "bdh07",
+    "locator": "Theorem 1.4(2), printed p. 2. The local spaces are correction spaces.",
+    "relation": "independent_derivation",
+    "scope": "The construction realizes the dense proper case in a concrete infinite-dimensional space.",
+    "group": "PL2"
+  },
+  "DDM.Obstruction.H": {
+    "source": "bdh07",
+    "locator": "Section 4, (4.7)–(4.10), printed p. 11, PDF p. 13.",
+    "relation": "independent_derivation",
+    "scope": "Orthogonal complements encode closed spans. We verify the coordinate recurrence, trivial intersection and nonclosed sum.",
+    "group": "OB1"
+  },
+  "DDM.Obstruction.u": {
+    "source": "bdh07",
+    "locator": "Section 4, (4.7)–(4.10), printed p. 11, PDF p. 13.",
+    "relation": "independent_derivation",
+    "scope": "Orthogonal complements encode closed spans. We verify the coordinate recurrence, trivial intersection and nonclosed sum.",
+    "group": "OB1"
+  },
+  "DDM.Obstruction.p": {
+    "source": "bdh07",
+    "locator": "Section 4, (4.7)–(4.10), printed p. 11, PDF p. 13.",
+    "relation": "independent_derivation",
+    "scope": "Orthogonal complements encode closed spans. We verify the coordinate recurrence, trivial intersection and nonclosed sum.",
+    "group": "OB1"
+  },
+  "DDM.Obstruction.q": {
+    "source": "bdh07",
+    "locator": "Section 4, (4.7)–(4.10), printed p. 11, PDF p. 13.",
+    "relation": "independent_derivation",
+    "scope": "Orthogonal complements encode closed spans. We verify the coordinate recurrence, trivial intersection and nonclosed sum.",
+    "group": "OB1"
+  },
+  "DDM.Obstruction.even": {
+    "source": "bdh07",
+    "locator": "Section 4, (4.7)–(4.10), printed p. 11, PDF p. 13.",
+    "relation": "independent_derivation",
+    "scope": "Orthogonal complements encode closed spans. We verify the coordinate recurrence, trivial intersection and nonclosed sum.",
+    "group": "OB1"
+  },
+  "DDM.Obstruction.hull": {
+    "source": "bdh07",
+    "locator": "Section 4, (4.7)–(4.10), printed p. 11, PDF p. 13.",
+    "relation": "independent_derivation",
+    "scope": "Orthogonal complements encode closed spans. We verify the coordinate recurrence, trivial intersection and nonclosed sum.",
+    "group": "OB1"
+  },
+  "DDM.Obstruction.generator": {
+    "source": "bdh07",
+    "locator": "Section 4, (4.7)–(4.10), printed p. 11, PDF p. 13.",
+    "relation": "independent_derivation",
+    "scope": "Orthogonal complements encode closed spans. We verify the coordinate recurrence, trivial intersection and nonclosed sum.",
+    "group": "OB1"
+  },
+  "DDM.Obstruction.test": {
+    "source": "bdh07",
+    "locator": "Section 4, (4.7)–(4.10), printed p. 11, PDF p. 13.",
+    "relation": "independent_derivation",
+    "scope": "Orthogonal complements encode closed spans. We verify the coordinate recurrence, trivial intersection and nonclosed sum.",
+    "group": "OB1"
+  },
+  "DDM.Obstruction.recurrence": {
+    "source": "bdh07",
+    "locator": "Section 4, (4.7)–(4.10), printed p. 11, PDF p. 13.",
+    "relation": "independent_derivation",
+    "scope": "Orthogonal complements encode closed spans. We verify the coordinate recurrence, trivial intersection and nonclosed sum.",
+    "group": "OB1"
+  },
+  "DDM.Obstruction.disjoint": {
+    "source": "bdh07",
+    "locator": "Section 4, (4.7)–(4.10), printed p. 11, PDF p. 13.",
+    "relation": "independent_derivation",
+    "scope": "Orthogonal complements encode closed spans. We verify the coordinate recurrence, trivial intersection and nonclosed sum.",
+    "group": "OB1"
+  },
+  "DDM.Obstruction.nonclosed": {
+    "source": "bdh07",
+    "locator": "Section 4, (4.7)–(4.10), printed p. 11, PDF p. 13.",
+    "relation": "independent_derivation",
+    "scope": "Orthogonal complements encode closed spans. We verify the coordinate recurrence, trivial intersection and nonclosed sum.",
+    "group": "OB1"
+  },
+  "DDM.Obstruction.witness": {
+    "source": "bdh07",
+    "locator": "Section 4, (4.7) and (4.13), printed pp. 11–12. Compare Bauschke, Borwein and Lewis (1997), p. 32, Step 3.",
+    "relation": "independent_derivation",
+    "scope": "This formalizes a published counterexample to one decomposition in the proof. It does not refute the rate dichotomy.",
+    "group": "OB2"
+  },
+  "DDM.Obstruction.failed_split": {
+    "source": "bdh07",
+    "locator": "Section 4, (4.7) and (4.13), printed pp. 11–12. Compare Bauschke, Borwein and Lewis (1997), p. 32, Step 3.",
+    "relation": "independent_derivation",
+    "scope": "This formalizes a published counterexample to one decomposition in the proof. It does not refute the rate dichotomy.",
+    "group": "OB2"
+  },
+  "DDM.Obstruction.step_three": {
+    "source": "bdh07",
+    "locator": "Section 4, (4.7) and (4.13), printed pp. 11–12. Compare Bauschke, Borwein and Lewis (1997), p. 32, Step 3.",
+    "relation": "independent_derivation",
+    "scope": "This formalizes a published counterexample to one decomposition in the proof. It does not refute the rate dichotomy.",
+    "group": "OB2"
   }
 }

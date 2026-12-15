@@ -76,11 +76,17 @@ exit 0
 lake env leanchecker -v DDM.Multisecant
 replaying DDM.Multisecant
 exit 0
+lake env leanchecker -v DDM.Obstruction
+replaying DDM.Obstruction
+exit 0
 lake env leanchecker -v DDM.Pair
 replaying DDM.Pair
 exit 0
 lake env leanchecker -v DDM.Parallel
 replaying DDM.Parallel
+exit 0
+lake env leanchecker -v DDM.Planes
+replaying DDM.Planes
 exit 0
 lake env leanchecker -v DDM.Poisson
 replaying DDM.Poisson
@@ -114,6 +120,9 @@ replaying DDM.Sensitivity
 exit 0
 lake env leanchecker -v DDM.SharpDN
 replaying DDM.SharpDN
+exit 0
+lake env leanchecker -v DDM.Slow
+replaying DDM.Slow
 exit 0
 lake env leanchecker -v DDM.Stable
 replaying DDM.Stable

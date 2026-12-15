@@ -43,7 +43,7 @@ def bibliography(groups, refs, bib, records):
             items.append(f"[{esc(d['title'])}](../{d['lean_file']}#L{d['line']}) ({kind})")
         lines.extend([" · ".join(items), ""])
     lines.extend([f"## Fingerprinted sources · {len(original)} files", "",
-                  "Counts use the downloaded PDF files. Printed and author page numbers can differ. Fingerprints identify editions without redistributing the texts.", ""])
+                  "Page counts use the downloaded PDF and PostScript editions. Printed and author page numbers can differ. Fingerprints identify editions without redistributing the texts.", ""])
     for ref in sorted(original, key=by_year):
         lines.extend([f"- {ref['year']} · [{esc(ref['title'])}](<{ref['url']}>) · {ref['pages']} pages",
                       f"  - {ref['location']}", "  - SHA-256 " + chr(96) + ref["sha256"] + chr(96)])

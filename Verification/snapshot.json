@@ -1,5 +1,5 @@
 {
-  "commit": "c9833c0cd2c63279127154f548de90514300e1fc",
+  "commit": "8b2e89a31dc9ce1aa40f8f3b7ddee3f624714a1d",
   "lean": "leanprover/lean4:v4.36.0",
   "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "sources": {
@@ -29,8 +29,10 @@
     "DDM.MetricExample": "94f35aec75a7d505532d1b64ad4a0b9e655bfe7431f973530c70e675b981a622",
     "DDM.Modes": "4604e21abd4309463155d224d81e4b74922b78e6db11969d4d7972f6bb440164",
     "DDM.Multisecant": "63651e0a039108a27f07a7b0323c23f5b7ee567fc98b15ff5080284e1a103b2f",
+    "DDM.Obstruction": "e66a2ae8385f3f2cfa26650d58a34eab21b46c89c2911c5723d324e12ed69c2c",
     "DDM.Pair": "953a089c742d9d2830903d8a92b98849cd6d029aa69a8c212bb28d5f2efb4286",
     "DDM.Parallel": "0406e7ba643a0f19fb7599145bb35ced2c4e41b32d13d065f00c2898a346e7cf",
+    "DDM.Planes": "149f0fe9bd77202a748b8914dd114c8cd06f9620e5a105ab232d56c678145071",
     "DDM.Poisson": "3019c480b09613c97fba371ed48e6a4a6ac2ef229605632a8ef453af353e9952",
     "DDM.Projection": "749896a83631b10b76f29694f5a90afd53efe7b01fbfd934859107051a12b86c",
     "DDM.Rectangle": "81d443830bf4bef298ac0f1a29af14f98fd3bd7840adc3977f2f6949b5423aa3",
@@ -42,6 +44,7 @@
     "DDM.Schwarz": "da05808093ce09cc2989ea7e88c29a2e046edda82b999f4af896026437c5fff7",
     "DDM.Sensitivity": "e210becd21d2930b4c4c5c394861ec7fe2487f65dcdac80c7e4a819cd76f3d8b",
     "DDM.SharpDN": "5100ab3445c8bab16e68f57ac4a59dc108db40b8ab86121421593caa9ee8ba9a",
+    "DDM.Slow": "6652bcb9447f158a56019f3a5217157be1df411b5fa1d2b70ce550b5ea2dc753",
     "DDM.Stable": "60cb12b021b5a495dfd52c59d52daf360175ba27ae3157abbd363ef934bf21ff",
     "DDM.Stopping": "58e74118a16e72977ecced25f591e5a94a6b7ee7bd004d4545d8fde2a9bfe4da",
     "DDM.Strips": "844ec02dc6bd2ef8aa179f2fbbfb89f7749cee7e9d2a1ccc31b4e78b8174b907",
@@ -50,6 +53,6 @@
     "DDM.Vector": "6fe45e76f539f1a85f7511ead9a32dcf87f7e38845ac3a285253f59798c715af",
     "DDM.VonNeumann": "14ab3c03916eaac94945debf051e97dd421bc634e3fc20db7126f65b7b6bf97e",
     "DDM.XZ": "43ccb1c0e77ec93e7914608ce50aa9069292f8a1e46ac2ea90e838f955384fe8",
-    "DDM": "ad53a5a79c8feeca2adb97ad55c77e9ca2fab3178b2f14ac672dd6e02b4e2d6c"
+    "DDM": "f012ae773003c69e1fc86b2075c24d989af7e2916e28f15a010bfdf44dc07fd9"
   }
 }

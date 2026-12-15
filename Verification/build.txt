@@ -1,10 +1,10 @@
-ℹ [3933/3961] Replayed DDM.Interface
+ℹ [3915/3945] Replayed DDM.Interface
 info: DDM/Interface.lean:69:2: Try this:
   [apply] abel_nf
-✔ [6022/6026] Built DDM.MetricExample (6.4s)
-✔ [6024/6026] Built DDM (11s)
-Build completed successfully (6026 jobs).
-Audited 921 declarations in DDM modules.
+✔ [6036/6040] Built DDM.Obstruction (7.2s)
+✔ [6038/6040] Built DDM (8.1s)
+Build completed successfully (6040 jobs).
+Audited 1007 declarations in DDM modules.
 'FEMNO.convergence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FEMNO.Interface.guarded_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FEMNO.Pair.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -100,3 +100,10 @@ Audited 921 declarations in DDM modules.
 'DDM.XZ.dense_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DDM.MetricExample.optimal_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DDM.MetricExample.transient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Slow.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Slow.arbitrarily_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Planes.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Planes.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Planes.example_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Obstruction.failed_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Obstruction.step_three' depends on axioms: [propext, Classical.choice, Quot.sound]

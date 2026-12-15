@@ -1153,5 +1153,113 @@
       "DDM.MetricExample.optimal_step",
       "DDM.MetricExample.transient"
     ]
+  },
+  {
+    "id": "SL1",
+    "module": "Slow",
+    "source": "bgm",
+    "locator": "Theorem 4.1, pp. 14–15, conditions (2) and (6). Local norm construction.",
+    "relation": "independent_derivation",
+    "title": "One vector for every horizon",
+    "conditions": "Norm-one continuous linear maps on a real Banach space with nonincreasing image norms for each input. The target sequence tends to zero.",
+    "scope": "This is an independent perturbation proof of a norm lower bound. No prescribed upper bound on the starting vector is claimed.",
+    "items": [
+      "DDM.Slow.perturb",
+      "DDM.Slow.horizons",
+      "DDM.Slow.simultaneous"
+    ]
+  },
+  {
+    "id": "SL2",
+    "module": "Slow",
+    "source": "bgm",
+    "locator": "Theorem 4.1, conditions (2), (6), (11), pp. 14–15.",
+    "relation": "independent_derivation",
+    "title": "Arbitrarily slow Schwarz convergence",
+    "conditions": "A finite ordered list of exact projections onto closed correction spaces of a real Hilbert space. For the final theorem the sum is dense and proper.",
+    "scope": "This is the norm version for a repeated cycle with trivial common fixed space. Other equivalences and quantitative refinements are separate.",
+    "items": [
+      "DDM.Slow.repeatList",
+      "DDM.Slow.concat",
+      "DDM.Slow.iterate",
+      "DDM.Slow.span_append",
+      "DDM.Slow.contained",
+      "DDM.Slow.norm_one",
+      "DDM.Slow.arbitrarily_slow"
+    ]
+  },
+  {
+    "id": "PL1",
+    "module": "Planes",
+    "source": "bbl97",
+    "locator": "Example 5.7.18, p. 32. Coordinate variant with a fixed choice of tilts.",
+    "relation": "independent_derivation",
+    "title": "Two explicit closed correction spaces",
+    "conditions": "Real square-summable sequences indexed by pairs of a natural number and a Boolean, with the coordinate Hilbert basis.",
+    "scope": "We specify the spaces by orthogonality against normals. The example uses a related two-plane construction. The argument for slow convergence is independent of Step 3.",
+    "items": [
+      "DDM.Planes.H",
+      "DDM.Planes.b",
+      "DDM.Planes.normal",
+      "DDM.Planes.space",
+      "DDM.Planes.projectable",
+      "DDM.Planes.member",
+      "DDM.Planes.horizontal",
+      "DDM.Planes.tilted",
+      "DDM.Planes.dense"
+    ]
+  },
+  {
+    "id": "PL2",
+    "module": "Planes",
+    "source": "bdh07",
+    "locator": "Theorem 1.4(2), printed p. 2. The local spaces are correction spaces.",
+    "relation": "independent_derivation",
+    "title": "A fixed pair, all target sequences",
+    "conditions": "The two explicit spaces are fixed independently of the real null sequence.",
+    "scope": "The construction realizes the dense proper case in a concrete infinite-dimensional space.",
+    "items": [
+      "DDM.Planes.forced",
+      "DDM.Planes.proper",
+      "DDM.Planes.example_slow"
+    ]
+  },
+  {
+    "id": "OB1",
+    "module": "Obstruction",
+    "source": "bdh07",
+    "locator": "Section 4, (4.7)–(4.10), printed p. 11, PDF p. 13.",
+    "relation": "independent_derivation",
+    "title": "The spaces in the correction",
+    "conditions": "Real square-summable sequences. For n≥1 the displayed generators are scaled by n. Lean functions take n−1 as index.",
+    "scope": "Orthogonal complements encode closed spans. We verify the coordinate recurrence, trivial intersection and nonclosed sum.",
+    "items": [
+      "DDM.Obstruction.H",
+      "DDM.Obstruction.u",
+      "DDM.Obstruction.p",
+      "DDM.Obstruction.q",
+      "DDM.Obstruction.even",
+      "DDM.Obstruction.hull",
+      "DDM.Obstruction.generator",
+      "DDM.Obstruction.test",
+      "DDM.Obstruction.recurrence",
+      "DDM.Obstruction.disjoint",
+      "DDM.Obstruction.nonclosed"
+    ]
+  },
+  {
+    "id": "OB2",
+    "module": "Obstruction",
+    "source": "bdh07",
+    "locator": "Section 4, (4.7) and (4.13), printed pp. 11–12. Compare Bauschke, Borwein and Lewis (1997), p. 32, Step 3.",
+    "relation": "independent_derivation",
+    "title": "Refutation of the intermediate equality",
+    "conditions": "The closed spans A, B and the closed spans E, F of their even generators in the correction.",
+    "scope": "This formalizes a published counterexample to one decomposition in the proof. It does not refute the rate dichotomy.",
+    "items": [
+      "DDM.Obstruction.witness",
+      "DDM.Obstruction.failed_split",
+      "DDM.Obstruction.step_three"
+    ]
   }
 ]

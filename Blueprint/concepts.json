@@ -322,5 +322,35 @@
     "target": "MetricExample",
     "evidence": "Compare Euclidean and local energy errors for one optimal step.",
     "kind": "conceptual"
+  },
+  {
+    "source": "XZ",
+    "target": "Slow",
+    "evidence": "Use the strict contraction criterion at every finite horizon.",
+    "kind": "conceptual"
+  },
+  {
+    "source": "Slow",
+    "target": "Planes",
+    "evidence": "Realize the general lower bound on a fixed pair of sequence spaces.",
+    "kind": "conceptual"
+  },
+  {
+    "source": "ClosedSum",
+    "target": "Planes",
+    "evidence": "Rule out bounded decompositions with a unit coordinate test.",
+    "kind": "conceptual"
+  },
+  {
+    "source": "ClosedSum",
+    "target": "Obstruction",
+    "evidence": "Check the nonclosed regime of the corrected projection argument.",
+    "kind": "conceptual"
+  },
+  {
+    "source": "Slow",
+    "target": "Obstruction",
+    "evidence": "Compare an independent proof with an invalid decomposition in an earlier argument.",
+    "kind": "conceptual"
   }
 ]

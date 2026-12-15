@@ -497,7 +497,7 @@
     "year": 2010,
     "url": "https://arxiv.org/abs/1006.2047",
     "level": "Selected pages",
-    "location": "Preprint pp. 2–3 and Theorem 4.1, pp. 14–15. Compare the closed-sum dichotomy. Arbitrarily slow rates are outside our dense proper case.",
+    "location": "Preprint pp. 2–3 and Theorem 4.1, pp. 14–15, conditions (2), (6) and (11). Compare the all-step norm lower bound for a fixed cycle with dense proper sum. No inner product or essential norm conclusion is used.",
     "pages": 23,
     "sha256": "64e6aa72ee9360bfad090dd7063b20db5505bcceea4c1e5080eea9f2468acda7"
   },
@@ -553,5 +553,34 @@
     "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Normed/Operator/Banach.lean",
     "level": "Source code",
     "location": "ContinuousLinearMap.exists_preimage_norm_le. Used on the addition map onto a closed sum."
+  },
+  {
+    "id": "bbl97",
+    "title": "H. H. Bauschke, J. M. Borwein & A. S. Lewis · The method of cyclic projections for closed convex sets in Hilbert space",
+    "year": 1997,
+    "url": "https://people.orie.cornell.edu/aslewis/publications/97-method.ps",
+    "level": "Selected pages",
+    "location": "Author-hosted PostScript dated 1996, published in Contemporary Mathematics 204 (1997). Theorem 5.7.16, Step 3 display on p. 32 and Example 5.7.18. See the later correction by Bauschke, Deutsch and Hundal.",
+    "pages": 38,
+    "sha256": "dbc60587a13da15b3d1ad5f57ad702bf0dbd75db50a51ce4078ce6e0faf83b48",
+    "format": "PostScript"
+  },
+  {
+    "id": "bdh07",
+    "title": "H. H. Bauschke, F. Deutsch & H. Hundal · Characterizing arbitrarily slow convergence in the method of alternating projections",
+    "year": 2007,
+    "url": "https://arxiv.org/abs/0710.2387",
+    "level": "Selected pages",
+    "location": "Preprint, Theorem 1.4, printed p. 2. Section 4, printed pp. 10–12 (PDF pp. 12–14), especially (4.7) and (4.13). The failure concerns an intermediate decomposition. The theorem is retained.",
+    "pages": 15,
+    "sha256": "3c2899f2c9f47ce93361ff54627eb93606100408d10405696de9af5c946300a1"
+  },
+  {
+    "id": "l2",
+    "title": "Mathlib · Hilbert bases and square-summable sequences",
+    "year": null,
+    "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/InnerProductSpace/l2Space.lean",
+    "level": "Source code",
+    "location": "HilbertBasis.ofRepr, orthonormal, repr_apply_apply and dense_span realize the coordinate systems in Planes and Obstruction."
   }
 ]
