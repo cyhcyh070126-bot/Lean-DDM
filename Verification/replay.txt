@@ -1,14 +1,23 @@
 lake env leanchecker -v DDM.Acceleration
 replaying DDM.Acceleration
 exit 0
+lake env leanchecker -v DDM.Alternating
+replaying DDM.Alternating
+exit 0
 lake env leanchecker -v DDM.Assembly
 replaying DDM.Assembly
 exit 0
 lake env leanchecker -v DDM.Bar
 replaying DDM.Bar
 exit 0
+lake env leanchecker -v DDM.Conventions
+replaying DDM.Conventions
+exit 0
 lake env leanchecker -v DDM.Coupling
 replaying DDM.Coupling
+exit 0
+lake env leanchecker -v DDM.Dual
+replaying DDM.Dual
 exit 0
 lake env leanchecker -v DDM.Error
 replaying DDM.Error
@@ -25,6 +34,9 @@ exit 0
 lake env leanchecker -v DDM.MatrixEnergy
 replaying DDM.MatrixEnergy
 exit 0
+lake env leanchecker -v DDM.Maximum
+replaying DDM.Maximum
+exit 0
 lake env leanchecker -v DDM.Modes
 replaying DDM.Modes
 exit 0
@@ -34,11 +46,20 @@ exit 0
 lake env leanchecker -v DDM.Pair
 replaying DDM.Pair
 exit 0
+lake env leanchecker -v DDM.Parallel
+replaying DDM.Parallel
+exit 0
+lake env leanchecker -v DDM.Poisson
+replaying DDM.Poisson
+exit 0
 lake env leanchecker -v DDM.Projection
 replaying DDM.Projection
 exit 0
 lake env leanchecker -v DDM.Refresh
 replaying DDM.Refresh
+exit 0
+lake env leanchecker -v DDM.Robin
+replaying DDM.Robin
 exit 0
 lake env leanchecker -v DDM.Robust
 replaying DDM.Robust
@@ -46,11 +67,20 @@ exit 0
 lake env leanchecker -v DDM.Schur
 replaying DDM.Schur
 exit 0
+lake env leanchecker -v DDM.Schwarz
+replaying DDM.Schwarz
+exit 0
 lake env leanchecker -v DDM.Sensitivity
 replaying DDM.Sensitivity
 exit 0
 lake env leanchecker -v DDM.Stable
 replaying DDM.Stable
+exit 0
+lake env leanchecker -v DDM.Strips
+replaying DDM.Strips
+exit 0
+lake env leanchecker -v DDM.Transmission
+replaying DDM.Transmission
 exit 0
 lake env leanchecker -v DDM.Vector
 replaying DDM.Vector

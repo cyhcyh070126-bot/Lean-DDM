@@ -1,9 +1,9 @@
-ℹ [3905/4451] Replayed DDM.Interface
+ℹ [3905/4253] Replayed DDM.Interface
 info: DDM/Interface.lean:69:2: Try this:
   [apply] abel_nf
-✔ [5260/5262] Built DDM (6.1s)
-Build completed successfully (5262 jobs).
-Audited 430 declarations in DDM modules.
+✔ [5716/5718] Built DDM (6.3s)
+Build completed successfully (5718 jobs).
+Audited 608 declarations in DDM modules.
 'FEMNO.convergence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FEMNO.Interface.guarded_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FEMNO.Pair.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -41,3 +41,18 @@ Audited 430 declarations in DDM modules.
 'DDM.Refresh.cached_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DDM.Refresh.block_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DDM.Refresh.gram_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Poisson.dirichlet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Schwarz.overlap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Schwarz.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Parallel.limit_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Transmission.dn_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Transmission.dn_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Transmission.nn_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Dual.primal_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Robin.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Robin.parallel_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Maximum.compare_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Strips.uniform_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Alternating.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Conventions.half_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Conventions.wider' depends on axioms: [propext, Classical.choice, Quot.sound]

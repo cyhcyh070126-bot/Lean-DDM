@@ -14,3 +14,6 @@ public import DDM.Assembly
 public import DDM.Many
 public import DDM.Sensitivity
 public import DDM.Refresh
+public import DDM.Alternating
+public import DDM.Robin
+public import DDM.Conventions
