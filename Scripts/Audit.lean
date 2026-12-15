@@ -81,3 +81,6 @@ run_cmd do
 #print axioms DDM.Sensitivity.local_limit
 #print axioms DDM.Sensitivity.dn_limit_jac
 #print axioms DDM.Sensitivity.no_local_contraction
+#print axioms DDM.Refresh.dominates
+#print axioms DDM.Refresh.transition
+#print axioms DDM.Refresh.cached_limit

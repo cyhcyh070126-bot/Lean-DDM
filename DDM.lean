@@ -13,3 +13,4 @@ public import DDM.MatrixEnergy
 public import DDM.Assembly
 public import DDM.Many
 public import DDM.Sensitivity
+public import DDM.Refresh
