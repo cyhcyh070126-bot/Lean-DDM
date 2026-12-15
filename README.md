@@ -4,7 +4,7 @@ How do we know that local solves recover the global finite element field? On one
 
 **Lean-DDM** develops the mathematics of Schwarz iteration, transmission conditions and subspace correction in Lean 4 and Mathlib. The proofs specify the assumptions behind convergence and stopping tests. The numerical experiments check what happens on a given mesh when those assumptions or the measured quantities change.
 
-[Full-field comparison](#three-reconstructions-against-one-global-solve) · [Refinement and modes](#when-the-sweep-counts-change) · [Stopping theorem](#a-stopping-rule-that-accounts-for-overlap) · [Matched FE–NO test](#a-learned-reaction-on-the-same-poisson-problem) · [Inexact fields](#what-the-interface-test-can-miss) · [Accept or fall back](#accepting-a-learned-field-or-taking-an-fe-step) · [Sharp rate](#the-exact-rate-with-a-common-subspace) · [FETI](#floating-subdomains-and-the-feti-projection) · [BDDC](#bddc-and-feti-dp-at-eigenvalue-one) · [Additional proofs](#replaying-the-additional-proofs) · [Disk and square](#schwarz-on-a-disk-and-a-square) · [Interface losses](#which-interface-losses-detect-a-wrong-field) · [Switching test](#when-stable-robin-steps-become-unstable) · [Transmission proofs](#replaying-the-transmission-proofs) · [Coarse correction](#what-one-coarse-function-changes) · [Inexact XZ](#when-approximate-local-solves-still-contract) · [Mesh and XZ proofs](#replaying-the-mesh-and-inexact-proofs) · [Interface weights](#how-interface-weights-affect-three-solvers) · [Two-square test](#a-two-dimensional-interface-check) · [Weight proofs](#replaying-the-interface-weight-proofs) · [Proof atlas](#from-classical-sources-to-lean-declarations) · [Verification](Verification/README.md)
+[Full-field comparison](#three-reconstructions-against-one-global-solve) · [Refinement and modes](#when-the-sweep-counts-change) · [Stopping theorem](#a-stopping-rule-that-accounts-for-overlap) · [Matched FE–NO test](#a-learned-reaction-on-the-same-poisson-problem) · [Inexact fields](#what-the-interface-test-can-miss) · [Accept or fall back](#accepting-a-learned-field-or-taking-an-fe-step) · [Sharp rate](#the-exact-rate-with-a-common-subspace) · [FETI](#floating-subdomains-and-the-feti-projection) · [BDDC](#bddc-and-feti-dp-at-eigenvalue-one) · [Additional proofs](#replaying-the-additional-proofs) · [Disk and square](#schwarz-on-a-disk-and-a-square) · [Interface losses](#which-interface-losses-detect-a-wrong-field) · [Switching test](#when-stable-robin-steps-become-unstable) · [Transmission proofs](#replaying-the-transmission-proofs) · [Coarse correction](#what-one-coarse-function-changes) · [Many subdomains](#why-more-subdomains-need-a-coarse-solve) · [Five mesh sizes](#global-fem-and-two-reconstructions) · [Inexact XZ](#when-approximate-local-solves-still-contract) · [Mesh and XZ proofs](#replaying-the-mesh-and-inexact-proofs) · [Interface weights](#how-interface-weights-affect-three-solvers) · [Two-square test](#a-two-dimensional-interface-check) · [Weight proofs](#replaying-the-interface-weight-proofs) · [Proof atlas](#from-classical-sources-to-lean-declarations) · [Verification](Verification/README.md)
 
 **Why check the whole exchange?** [Two exact subdomain solves](#two-stable-choices-that-diverge-in-alternation) can satisfy their transmitted conditions at every step and still diverge. The [disk and square](#schwarz-on-a-disk-and-a-square) give a complementary example where geometry alone yields a uniform contraction. Both results include the derivations and [replayable Lean proofs](#replaying-the-transmission-proofs).
 
@@ -5316,6 +5316,701 @@ for p in (2, 4, 8, 16, 64):
 
 For context see [Dryja and Widlund (1994) on small overlap](https://doi.org/10.1137/0915040) and [Dolean, Jolivet and Nataf, Chapter 5](https://doi.org/10.1137/1.9781611974065.ch5). The exact constants here are derived for this symmetric two-patch chain. They do not establish a many-subdomain or higher-dimensional bound.
 
+## Why more subdomains need a coarse solve
+
+Keep four elements in each core interval and increase the number of subdomains. A local method can make almost no progress on a tent-shaped error after a fixed number of sweeps. For the same initial error, adding a global coarse solve removes this dependence from the convergence bound. The number of coarse unknowns grows with the number of cores.
+
+### A lower bound for local corrections
+
+Split a uniform one-dimensional chain into $B=2M$ consecutive cores of $L\ge1$ elements each. Each patch contains its own core and one neighboring core on each available side. Start from the displacement whose increments are $+1$ on the first half and $-1$ on the second. It vanishes at both ends. Scaling this tent leaves its relative energy unchanged.
+
+At each step take the **sum** of the exact local Dirichlet corrections and multiply it by a scalar $w_j$. The scalar can change at each sweep. If all increments on a patch agree, subtracting their mean makes its correction zero. Every patch touching a given core extends at most two cores away. Induction therefore leaves all increments outside the central $4j$ cores unchanged after $j$ sweeps (`propagation`). Counting the untouched elements gives
+
+```math
+\boxed{\frac{E_j}{E_0}\ge 1-\frac{4j}{B}\qquad(4j\le B)} .
+```
+
+Here $E_j$ is the **squared** energy norm up to a common scale. For every fixed $L\ge1$, every sweep count $j$ and every $r<1$, there is a sufficiently long chain on which $E_j>rE_0$ for every choice of these scalars (`no_uniform`). The result concerns this one-level additive iteration. It does not cover every possible local algorithm.
+
+### A uniform two-level estimate
+
+Return to the [mean-subtraction formula](#from-element-differences-to-a-local-solve). Let disjoint cores $F_i$ partition the elements. Enlarge each core to a patch $U_i$ with at most $m$ patches covering any element, where $m>0$. Define
+
+```math
+C=I-\sum_i P_{F_i},\qquad T=C+\sum_i P_{U_i}.
+```
+
+The coarse correction replaces the increments in each core by their mean. On intervals its primitive interpolates the original nodal values at the coarse nodes (`interpolate`). It is orthogonal to every core correction. The resulting identity is $E(Cx)+\sum_i E(P_{F_i}x)=E(x)$. With no enlargement, $T=I$.
+
+Enlargement increases the projected energy because the local space grows. Summing the element energies on the enlarged patches counts each element at most $m$ times. This yields
+
+```math
+E(x)\le\langle x,Tx\rangle\le(1+m)E(x),\qquad
+E\left(\left(I-\frac2{m+2}T\right)^j x\right)
+\le\left(\frac{m}{m+2}\right)^{2j}E(x).
+```
+
+Lean proves the bound by polarization and induction. For the three-core patches above, `three` counts at most three occurrences of each element, including near the endpoints. Thus $\omega=2/5$ guarantees $E_j/E_0\le(9/25)^j$ for every nonzero initial error, independently of the number and size of the cores. This is a sufficient bound for this geometry. It makes no claim about elapsed time or optimality.
+
+For background on the scalability question see [Dolean, Jolivet and Nataf (2015), Chapter 4, §4.1](https://epubs.siam.org/doi/10.1137/1.9781611974065). The finite propagation count and constants above refer to the explicitly specified patches and iteration.
+
+### Global FEM and two reconstructions
+
+On the unit interval, solve the linear finite element problem with unit diffusion, zero endpoints and a point load of 4 at the midpoint. The full solution is $u_h(x)=1-|2x-1|$. Start both methods from zero and use $\omega=2/5$. The code solves each tridiagonal local problem and assembles the coarse correction by linear interpolation. It does not use the mean-subtraction formula to generate the iterates.
+
+| Subdomains | One-level lower bound | One level after 5 sweeps | Two levels after 5 sweeps | Two-level upper bound |
+|---:|---:|---:|---:|---:|
+| 32 | 0.375000 | 0.800602 | 0.004540 | 0.006047 |
+| 64 | 0.687500 | 0.900301 | 0.005293 | 0.006047 |
+| 128 | 0.843750 | 0.950151 | 0.005670 | 0.006047 |
+| 256 | 0.921875 | 0.975075 | 0.005858 | 0.006047 |
+| 512 | 0.960938 | 0.987538 | 0.005952 | 0.006047 |
+
+All entries are ratios of error energies to initial energy. The center columns are numerical results. The two bounding columns follow from the Lean theorems. With 128 subdomains the first five local sweeps barely change the field far from the load.
+
+<details>
+<summary>Reproduce the five checks and the three-panel figure · Python</summary>
+
+Save as `patches.py` in an output directory with NumPy, SciPy and Matplotlib installed. Run `python patches.py`. Panel (a) compares the global solution with both reconstructed fields, (b) tracks energy through ten sweeps and (c) compares the one-level result with the propagation bound. Outputs include a vector PDF, a 600 dpi PNG and a preview. The common factor in the stiffness matrix cancels from all relative energies.
+
+```python
+import numpy as np
+from scipy.linalg import solve_banded
+
+def solve_dirichlet(r):
+    bands = np.repeat(np.array([[-1.],[2.],[-1.]]), len(r), axis=1)
+    return solve_banded((1,1), bands, r)
+
+def experiment(blocks, L=4, steps=10):
+    assert blocks >= 2 and blocks % 2 == 0 and L > 0
+    N = blocks*L
+    x = np.linspace(0., 1., N+1)
+    f = np.zeros(N-1)
+    f[N//2-1] = 4/N
+    u = np.r_[0, solve_dirichlet(f), 0]
+    np.testing.assert_allclose(u, 1-np.abs(2*x-1), atol=1e-11, rtol=0)
+    fields = np.zeros((2, steps+1, N+1))
+    for level in range(2):
+        for j in range(steps):
+            y = fields[level,j]
+            residual = f-(2*y[1:-1]-y[:-2]-y[2:])
+            du = np.zeros_like(y)
+            for i in range(blocks):
+                a, b = max(0,i-1)*L, min(blocks,i+2)*L
+                du[a+1:b] += solve_dirichlet(residual[a:b-1])
+            if level:
+                knots = x[::L]
+                R = np.maximum(0, 1-blocks*np.abs(x[1:-1,None]-knots[None,1:-1]))
+                correction = solve_dirichlet(L*(R.T @ residual))
+                du[1:-1] += R @ correction
+            fields[level,j+1] = y + 0.4*du
+    ratios = (np.diff(fields-u,axis=2)**2).sum(axis=2)/(np.diff(u)**2).sum()
+    j = np.arange(steps+1)
+    assert np.all(ratios[0] >= 1-4*j/blocks-1e-10)
+    assert np.all(ratios[1] <= (9/25)**j+1e-10)
+    return x, u, fields, ratios
+
+sizes = 2**np.arange(5,10)
+slow = []
+for B in sizes:
+    r = experiment(int(B), steps=5)[3][:,5]
+    slow.append(r[0])
+    print(B, *(f"{v:.10f}" for v in r))
+x, u, fields, energy = experiment(128)
+
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.ticker import ScalarFormatter
+
+font = ("Times New Roman" if "Times New Roman" in matplotlib.font_manager.get_font_names()
+        else "STIXGeneral")
+plt.rcParams.update({"font.family":font, "mathtext.fontset":"stix", "font.size":14,
+    "axes.titlesize":16, "axes.labelsize":15, "xtick.labelsize":13, "ytick.labelsize":13,
+    "legend.fontsize":13, "text.color":"#182531", "pdf.fonttype":42,
+    "axes.spines.right":False, "axes.spines.top":False, "axes.edgecolor":"#46505a",
+    "axes.labelcolor":"#182331", "axes.titlepad":13, "xtick.color":"#36424b",
+    "ytick.color":"#36424b", "axes.labelpad":6, "axes.linewidth":0.8,
+    "lines.solid_capstyle":"round", "legend.handlelength":2.9})
+fig, axes = plt.subplots(1, 3, figsize=(15.35,4.75))
+fig.subplots_adjust(left=.063, right=.975, bottom=.305, top=.85, wspace=.414)
+a,b,c = axes
+fast, plain, grey = "#096699", "#b64a19", "#49505c"
+one = dict(color=plain,ls="-",marker="o",ms=5,mew=1.2,lw=1.8,mfc="white")
+two = dict(color=fast,ls="-",marker="s",ms=5,mew=1.2,lw=1.8,mfc="white")
+target, = a.plot(x,u,lw=3.3,color=grey,label="Global FEM")
+a.plot(x,fields[0,5],markevery=16,**one)
+a.plot(x,fields[1,5],markevery=16,**two)
+a.set(xlim=(-.016,1.016),ylim=(-.04,1.08),xticks=np.arange(0,1.1,.25),
+      xlabel=r"Position $x$",ylabel=r"Displacement $u_h$")
+j = np.arange(11)
+line1, = b.semilogy(j,energy[0],label="One level",**one)
+line2, = b.semilogy(j,energy[1],label="Two levels",**two)
+b.set(xlim=(-.3,10.3),ylim=(1e-5,2.5),yticks=10.**np.arange(-5,1,1),
+      xticks=np.arange(0,11,2),xlabel=r"Sweep $j$",ylabel=r"Relative energy $E_j/E_0$")
+c.set_xscale("log",base=2)
+c.plot(sizes,slow,**one)
+lower, = c.plot(sizes,1-20/sizes,"--",color=plain,lw=1.55,label="One-level lower bound")
+c.set(xticks=sizes, xlim=(28,590),ylim=(.31,1.05),xlabel=r"Number of subdomains $B$",
+      ylabel=r"Relative energy $E_5/E_0$")
+c.xaxis.set_major_formatter(ScalarFormatter())
+for i,(ax,title) in enumerate(zip(axes,["Solution after five sweeps","Error on 128 subdomains","One level after five sweeps"])):
+    ax.annotate(f"({chr(97+i)})", (0,1), (-8,13), xycoords="axes fraction",
+                textcoords="offset points", ha="left", va="baseline", fontsize=16, weight="bold")
+    ax.annotate(title, (.55,1), (0,13), xycoords="axes fraction",
+                textcoords="offset points", ha="center", va="baseline", fontsize=16, weight="normal")
+    ax.set_axisbelow(True)
+    ax.grid(axis="y",lw=.6,color="#d9e0e5")
+    ax.tick_params(length=3.3,labelsize=13)
+fig.legend(handles=[target,line1,line2,lower],loc="lower center",ncol=4,
+           frameon=False,bbox_to_anchor=(.5,.021),columnspacing=2.75)
+fig.canvas.draw()
+for ax in axes:
+    tag, title = [o for o in ax.texts if isinstance(o, matplotlib.text.Annotation)
+                  and o.xy[1] == 1 and o.xy[0] in (0,.55)]
+    assert tag.get_window_extent().x1 + 8 < title.get_window_extent().x0
+    assert tag.get_size() == title.get_size() == 16
+fig.savefig("patches.pdf",metadata={"CreationDate":None,"ModDate":None})
+fig.savefig("patches.png",dpi=600)
+fig.savefig("preview.png",dpi=92)
+plt.close(fig)
+```
+
+</details>
+
+### Checking the many-subdomain proof
+
+`Patches.lean` imports the [mesh proof](#replaying-the-mesh-and-inexact-proofs). Its **38 theorems and 12 definitions** passed compilation, kernel replay and the axiom audit with the pinned toolchain. The replay reports 79 declarations including helpers and 372 direct project references from declaration types and bodies. Only `propext`, `Classical.choice` and `Quot.sound` occur in the axiom reports.
+
+The arrows show selected direct proof references.
+
+```mermaid
+flowchart LR
+  subgraph Local["One level"]
+    no_uniform --> obstruction --> untouched --> propagation --> no_change
+  end
+  subgraph Coarse["Two levels"]
+    uniform --> strip --> three
+    uniform --> iterations --> rate --> relaxed --> interval
+    interval --> monotone
+    interval --> cap --> counting
+    rate --> Chain.transfer
+    interpolate --> Chain.local_lift
+  end
+```
+
+After [building the core](#replaying-the-proofs-and-rebuilding-the-figures), save the following Python block as `replay_patches.py` in the repository root and run `lake env python replay_patches.py`. It replays both modules and exports `patches.json` and `edges7.txt` for the new module.
+
+<details>
+<summary>Rebuild and audit Patches · Python</summary>
+
+```python
+from pathlib import Path
+import hashlib, json, os, re, subprocess, tempfile
+root = Path.cwd()
+md = (root / "README.md").read_text(encoding="utf-8")
+out = Path(tempfile.mkdtemp(prefix="ddm-many-"))
+print("Artifacts", out)
+paths = [str(Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p]
+os.environ["LEAN_PATH"] = os.pathsep.join([str(out)] + paths)
+os.chdir(out)
+modules = [
+    ("ClassicalDD", "lean4 ClassicalDD", "5dc2e2fdec8b43b86f04fece24e1dad123e451878fc186abe28a91f343f24cce"),
+    ("Patches", "lean4 Patches", "97a3e05dd2a374f18a884ecaac001833f062b1baa980621b8cb8bc5aced31f5d"),
+]
+for module, tag, digest in modules:
+    parts = re.findall(r"^```" + re.escape(tag) + r"\n(.*?)^```$", md, re.M | re.S)
+    assert len(parts) == 1
+    src = parts[0].encode()
+    assert hashlib.sha256(src).hexdigest() == digest
+    assert not re.search(rb"\b(sorry|admit|axiom|unsafe|native_decide)\b", src)
+    Path(module + ".lean").write_bytes(src)
+    subprocess.run(["lean", "-DautoImplicit=false", "-DwarningAsError=true",
+                    "-o", module+".olean", module+".lean"], check=True)
+    subprocess.run(["leanchecker", "-v", module], check=True)
+    print(module, digest)
+audit = (root / "Scripts/Audit.lean").read_text(encoding="utf-8").split("#print axioms")[0]
+audit = audit.replace("import DDM\n", "import Patches\n")
+audit = audit.replace("mod == `DDM || mod.getRoot == `DDM", "mod == `Patches")
+audit = audit.replace("Verification/kernel.json", "patches.json")
+audit = audit.replace("in DDM modules", "in the patches")
+ns, names = "", []
+for line in src.decode().splitlines():
+    if line.startswith("namespace "):
+        ns = line.split()[1]
+    m = re.match(r"(theorem|def) ([\w.]+)", line)
+    if m:
+        names.append(ns + "." + m[2])
+audit += "".join("#print axioms " + name + "\n" for name in names)
+Path("InspectPatches.lean").write_bytes(audit.encode())
+subprocess.run(["lean", "InspectPatches.lean"], check=True)
+nodes = json.loads(Path("patches.json").read_bytes())
+records = {n["id"]: n for n in nodes}
+assert set(names) <= records.keys()
+print(sum(records[n]["kind"] == "theorem" for n in names), "named theorems")
+arcs = sorted((n["id"], ref) for n in nodes
+              for ref in set(n["typeRefs"] + n["bodyRefs"])
+              if ref in records or ref.startswith(("DDM.", "FEMNO.")))
+Path("edges7.txt").write_bytes("".join(f"{s} -> {t}\n" for s, t in arcs).encode())
+print(len(names), "named declarations,", len(nodes), "total,", len(arcs), "direct edges")
+digest = hashlib.sha256(Path("edges7.txt").read_bytes()).hexdigest()
+print("Edge SHA-256", digest)
+assert (len(names), len(nodes), len(arcs)) == (50, 79, 372)
+assert digest == "68b71c6cca2a3df16d910abea76a7146d5a97e5afc1c887db360e2177592fde5"
+```
+
+</details>
+
+<details>
+<summary>Patches.lean · 38 named theorems</summary>
+
+```lean4 Patches
+module
+public import ClassicalDD
+@[expose] public section
+noncomputable section
+open Filter Topology
+namespace DDM.Patches
+open DDM.Chain
+variable {I : Type*} [Fintype I] {F U : I → Finset ℕ} {G A B : Finset ℕ}
+variable {m : ℝ} {x : ℕ → ℝ}
+
+def total (F : I → Finset ℕ) (x : ℕ → ℝ) := ∑ i, proj (F i) x
+def coarse (F : I → Finset ℕ) (x : ℕ → ℝ) := x - total F x
+def two (F U : I → Finset ℕ) (x : ℕ → ℝ) := coarse F x + total U x
+def count (F : I → Finset ℕ) (j : ℕ) := ∑ i, if j ∈ F i then (1:ℝ) else 0
+
+def Partition (G : Finset ℕ) (F : I → Finset ℕ) :=
+  (∀ i, F i ⊆ G) ∧ ∀ j ∈ G, ∃! i, j ∈ F i
+def Cover (G : Finset ℕ) (F U : I → Finset ℕ) (m : ℝ) :=
+  Partition G F ∧ (∀ i, F i ⊆ U i) ∧ (∀ i, U i ⊆ G) ∧
+    0 < m ∧ ∀ j ∈ G, count U j ≤ m
+
+theorem local_energy (h : A ⊆ G) (x : ℕ → ℝ) :
+    dot G x (proj A x) = en G (proj A x) := by
+  have ho := variational h (inside A x) x
+  rw [sub_right,sym G (proj A x) x] at ho
+  exact sub_eq_zero.mp ho
+
+theorem local_le (h : A ⊆ G) (x : ℕ → ℝ) :
+    dot G x (proj A x) ≤ en A x := by
+  rw [formula h,avg,en]
+  apply sub_le_self
+  rw [←mul_div_assoc]
+  exact div_nonneg (mul_self_nonneg _) (by positivity)
+
+theorem monotone (ha : A ⊆ B) (hb : B ⊆ G) (x : ℕ → ℝ) :
+    dot G x (proj A x) ≤ dot G x (proj B x) := by
+  have h := variational hb (subspace ha (inside A x)) x
+  rw [sub_right,sym G (proj A x) x] at h
+  have hn := positive G (proj B x-proj A x)
+  rw [en,sub_left,sub_right,sub_right,sym G (proj B x) (proj A x)] at hn
+  rw [local_energy (ha.trans hb) x] at h ⊢
+  rw [local_energy hb]
+  unfold en at *
+  linarith only [hn,h]
+
+theorem sum_dot (G : Finset ℕ) (F : I → Finset ℕ) (x y : ℕ → ℝ) :
+    dot G x (total F y) = ∑ i, dot G x (proj (F i) y) := by
+  simp only [dot,total,Finset.sum_apply,Finset.mul_sum]
+  rw [Finset.sum_comm]
+
+theorem sum_mass (h : ∀ i, F i ⊆ G) (x : ℕ → ℝ) :
+    mass G (total F x) = 0 := by
+  unfold mass total
+  simp only [Finset.sum_apply]
+  rw [Finset.sum_comm]
+  exact Finset.sum_eq_zero (fun i _ => conservative (h i) (inside _ x))
+
+theorem sum_symm (h : ∀ i, F i ⊆ G) : Symmetric G (total F) := by
+  intro x y
+  rw [sum_dot,sum_dot]
+  exact Finset.sum_congr rfl (fun i _ => self_adjoint (h i) x y)
+
+end DDM.Patches
+
+namespace DDM.Patches
+open DDM.Chain
+variable {I : Type*} [Fintype I] {F U : I → Finset ℕ} {G A B : Finset ℕ}
+variable {m : ℝ} {x : ℕ → ℝ}
+
+theorem local_total (h : Partition G F) {i : I} {j : ℕ} (hj : j ∈ F i) (x : ℕ → ℝ) :
+    total F x j = proj (F i) x j := by
+  classical
+  obtain ⟨_,_,hu⟩ := h.2 j (h.1 i hj)
+  rw [total,Finset.sum_apply,Finset.sum_eq_single i]
+  · intro k _ hk
+    exact (inside (F k) x).1 j (fun he => hk ((hu _ he).trans (hu i hj).symm))
+  · simp
+
+theorem mean (h : Partition G F) {i : I} {j : ℕ} (hj : j ∈ F i) (x : ℕ → ℝ) :
+    coarse F x j = avg (F i) x := by
+  rw [coarse,Pi.sub_apply,local_total h hj x]
+  simp [proj,hj]
+
+theorem nodal (h : Partition G F) (i : I) (x : ℕ → ℝ) :
+    mass (F i) (coarse F x) = mass (F i) x := by
+  have he : mass (F i) (total F x) = mass (F i) (proj (F i) x) :=
+    Finset.sum_congr rfl (fun _ hj => local_total h hj x)
+  rw [coarse,mass_sub,he,(inside (F i) x).2,sub_zero]
+
+theorem orthogonal (h : Partition G F) (i : I) {y : ℕ → ℝ} (hy : localSpace (F i) y)
+    (x : ℕ → ℝ) : dot G y (coarse F x) = 0 := by
+  rw [sym G,enlarge (h.1 i) hy,dot]
+  calc
+    _ = ∑ j ∈ F i, avg (F i) x * y j :=
+      Finset.sum_congr rfl (fun _ hj => by rw [mean h hj])
+    _ = 0 := by rw [←Finset.mul_sum,←show mass (F i) y = ∑ j ∈ F i, y j from rfl,hy.2,mul_zero]
+
+theorem projecting (h : Partition G F) (x : ℕ → ℝ) :
+    coarse F (coarse F x) = coarse F x := by
+  have hz (i : I) : proj (F i) (coarse F x) = 0 := by
+    funext j
+    by_cases hj : j ∈ F i
+    · simp [proj,hj,mean h hj,avg,nodal h i]
+    · simp [proj,hj]
+  rw [coarse,total,Finset.sum_eq_zero (fun i _ => hz i),sub_zero]
+
+theorem stable (h : Partition G F) (x : ℕ → ℝ) :
+    en G (coarse F x) + ∑ i, en G (proj (F i) x) = en G x := by
+  have hz : dot G (coarse F x) (total F x) = 0 := by
+    rw [sum_dot]
+    exact Finset.sum_eq_zero (fun i _ => (sym _ _ _).trans (orthogonal h i (inside _ x) x))
+  have hl : dot G x (total F x) = ∑ i, en G (proj (F i) x) := by
+    rw [sum_dot]
+    exact Finset.sum_congr rfl (fun i _ => local_energy (h.1 i) x)
+  have ht : dot G (coarse F x) (coarse F x) = dot G x (coarse F x) := by
+    rw [sym G x,coarse,sub_right]
+    rw [coarse] at hz
+    exact sub_eq_self.mpr hz
+  rw [en,ht,←hl,coarse,sub_right,sub_add_cancel,en]
+
+end DDM.Patches
+
+namespace DDM.Patches
+open DDM.Chain
+variable {I : Type*} [Fintype I] {F U : I → Finset ℕ} {G A B : Finset ℕ}
+variable {m : ℝ} {x : ℕ → ℝ}
+
+theorem counting (h : ∀ i, U i ⊆ G) (x : ℕ → ℝ) :
+    ∑ i, en (U i) x = ∑ j ∈ G, count U j * (x j * x j) := by
+  simp only [count,Finset.sum_mul]
+  rw [Finset.sum_comm (s := G)]
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  symm
+  calc
+    _ = ∑ j ∈ U i, (if j ∈ U i then (1:ℝ) else 0) * (x j * x j) := by
+      symm
+      exact Finset.sum_subset (h i) (fun j _ hj => by simp [hj])
+    _ = _ := Finset.sum_congr rfl (fun j hj => by simp [hj])
+
+theorem cap (h : Cover G F U m) (x : ℕ → ℝ) :
+    dot G x (total U x) ≤ m * en G x := by
+  rw [sum_dot]
+  refine (Finset.sum_le_sum (s := Finset.univ)
+    (fun i _ => local_le (h.2.2.1 i) x)).trans ?_
+  rw [counting h.2.2.1,en,dot,Finset.mul_sum]
+  exact Finset.sum_le_sum (fun j hj => mul_le_mul_of_nonneg_right
+    (h.2.2.2.2 j hj) (mul_self_nonneg _))
+
+theorem interval (h : Cover G F U m) (x : ℕ → ℝ) :
+    en G x ≤ dot G x (two F U x) ∧ dot G x (two F U x) ≤ (1+m)*en G x := by
+  have hn : 0 ≤ dot G x (total F x) := by
+    rw [sum_dot]
+    exact Finset.sum_nonneg (fun i _ => (local_energy (h.1.1 i) x).symm ▸ positive G _)
+  have he : dot G x (total F x) ≤ dot G x (total U x) := by
+    rw [sum_dot,sum_dot]
+    exact Finset.sum_le_sum (fun i _ => monotone (h.2.1 i) (h.2.2.1 i) x)
+  rw [two,add_right,coarse,sub_right,←show en G x = dot G x x from rfl]
+  constructor <;> linarith only [he,hn,cap h x]
+
+theorem symmetric (h : Cover G F U m) : Symmetric G (two F U) := by
+  intro x y
+  rw [two,two,add_right,add_right,coarse,coarse,sub_right,sub_right,sym G x y,
+    sum_symm h.1.1 x y,sum_symm h.2.2.1 x y]
+
+theorem conserve (h : Cover G F U m) (x : ℕ → ℝ) :
+    mass G (two F U x) = mass G x := by
+  rw [two,mass_add,coarse,mass_sub,sum_mass h.1.1,sum_mass h.2.2.1,sub_zero,add_zero]
+
+theorem direct (F : I → Finset ℕ) (x : ℕ → ℝ) : two F F x = x := by
+  rw [two,coarse,sub_add_cancel]
+
+end DDM.Patches
+
+namespace DDM.Patches
+open DDM.Chain
+variable {I : Type*} [Fintype I] {F U : I → Finset ℕ} {G A B : Finset ℕ}
+variable {m : ℝ} {x : ℕ → ℝ}
+
+def weight (m : ℝ) := 2/(m+2)
+def shrink (m : ℝ) := m/(m+2)
+
+theorem constants (hm : 0 < m) : 0 < shrink m ∧ shrink m < 1 ∧ 0 < weight m := by
+  have he : 0 < m+2 := by linarith
+  exact ⟨div_pos hm he,(div_lt_one he).mpr (by linarith), div_pos (by norm_num) he⟩
+
+theorem relaxed (h : Cover G F U m) (x : ℕ → ℝ) :
+    |dot G x (step (two F U) (weight m) x)| ≤ shrink m * en G x := by
+  have hm := h.2.2.2.1
+  have hw := (constants hm).2.2
+  have hl := mul_le_mul_of_nonneg_left (interval h x).1 hw.le
+  have hr := mul_le_mul_of_nonneg_left (interval h x).2 hw.le
+  have h1 : weight m + shrink m = 1 := by
+    unfold weight shrink
+    field_simp
+    ring
+  have h2 : weight m * (1+m) = 1 + shrink m := by
+    unfold weight shrink
+    field_simp
+    ring
+  rw [step,sub_right,Chain.scale,←show en G x = dot G x x from rfl,abs_le]
+  constructor
+  · linarith only [hr,congrArg (fun y => y * en G x) h2]
+  · linarith only [hl,congrArg (fun y => y * en G x) h1]
+
+theorem preserves (h : Cover G F U m) (hx : mass G x = 0) (w : ℝ) :
+    mass G (step (two F U) w x) = 0 := by
+  rw [step,mass_sub,mass_smul,conserve h,hx,mul_zero,sub_zero]
+
+theorem rate (h : Cover G F U m) (hx : mass G x = 0) :
+    en G (step (two F U) (weight m) x) ≤ shrink m ^ 2 * en G x :=
+  Chain.transfer (step_sym (symmetric h) _) (fun y _ => relaxed h y)
+    (constants h.2.2.2.1).1 hx (preserves h hx _)
+
+theorem iterations (h : Cover G F U m) (hx : mass G x = 0) (n : ℕ) :
+    let y := (step (two F U) (weight m))^[n] x
+    mass G y = 0 ∧ en G y ≤ (shrink m ^ 2)^n * en G x := by
+  induction n with
+  | zero => simp [hx]
+  | succ n ih =>
+    dsimp only
+    rw [Function.iterate_succ_apply',pow_succ',mul_assoc]
+    exact ⟨preserves h ih.1 _,(rate h ih.1).trans (mul_le_mul_of_nonneg_left ih.2
+      (sq_nonneg _))⟩
+
+theorem limit (h : Cover G F U m) (hx : mass G x = 0) :
+    Tendsto (fun n => en G ((step (two F U) (weight m))^[n] x)) atTop (𝓝 0) := by
+  obtain ⟨hp,hq,_⟩ := constants h.2.2.2.1
+  have hm := (tendsto_pow_atTop_nhds_zero_of_lt_one (sq_nonneg (shrink m))
+    (by nlinarith : shrink m^2 < 1)).mul_const (en G x)
+  rw [zero_mul] at hm
+  exact squeeze_zero (fun _ => positive _ _) (fun n => (iterations h hx n).2) hm
+
+end DDM.Patches
+
+namespace DDM.Patches
+open DDM.Chain
+variable {I : Type*} [Fintype I] {F U : I → Finset ℕ} {G A B : Finset ℕ}
+variable {m : ℝ} {x : ℕ → ℝ}
+
+variable {M L : ℕ}
+
+def cell (L : ℕ) (i : Fin M) :=
+  (Finset.range (M*L)).filter fun j => j/L = i.val
+
+def band (L : ℕ) (i : Fin M) :=
+  (Finset.range (M*L)).filter fun j => i.val ≤ j/L+1 ∧ j/L ≤ i.val+1
+
+theorem cells (M : ℕ) (hl : 0 < L) :
+    Partition (Finset.range (M*L)) (cell (M:=M) L) := by
+  refine ⟨fun i => Finset.filter_subset _ _,fun j hj => ?_⟩
+  have hlt := (Nat.div_lt_iff_lt_mul hl).mpr (Finset.mem_range.mp hj)
+  refine ⟨⟨j/L,hlt⟩, Finset.mem_filter.mpr ⟨hj,rfl⟩, fun i hi => ?_⟩
+  exact Fin.ext (Finset.mem_filter.mp hi).2.symm
+
+theorem contiguous (hl : 0 < L) (i : Fin M) :
+    cell L i = Finset.Ico (i.val*L) ((i.val+1)*L) := by
+  ext j
+  rw [cell, Finset.mem_filter, Finset.mem_range, Finset.mem_Ico]
+  constructor
+  · rintro ⟨_,hh⟩
+    exact ⟨(Nat.le_div_iff_mul_le hl).mp hh.ge,
+      (Nat.div_lt_iff_lt_mul hl).mp (by omega)⟩
+  · rintro ⟨h1,h2⟩
+    have lo := (Nat.le_div_iff_mul_le hl).mpr h1
+    have hi := (Nat.div_lt_iff_lt_mul hl).mpr h2
+    exact ⟨lt_of_lt_of_le h2 (Nat.mul_le_mul_right L i.isLt), by omega⟩
+
+theorem subband (L : ℕ) (i : Fin M) : cell L i ⊆ band L i := by
+  intro j hj
+  obtain ⟨ha,hb⟩ := Finset.mem_filter.mp hj
+  exact Finset.mem_filter.mpr ⟨ha,by omega⟩
+
+theorem three (L M j : ℕ) : count (band (M:=M) L) j ≤ 3 := by
+  let s := Finset.univ.filter (fun i : Fin M => j ∈ band L i)
+  have hc : s.card ≤ (Finset.range 3).card := by
+    apply Finset.card_le_card_of_injOn (fun i : Fin M => i.val + 1 - j/L)
+    · intro i hi
+      have hb := (Finset.mem_filter.mp (Finset.mem_filter.mp hi).2).2
+      apply Finset.mem_range.mpr
+      change i.val + 1 - j / L < 3
+      omega
+    · intro i hi k hk he
+      have hb := (Finset.mem_filter.mp (Finset.mem_filter.mp hi).2).2
+      have hd := (Finset.mem_filter.mp (Finset.mem_filter.mp hk).2).2
+      exact Fin.ext (by dsimp only at he; omega)
+  have hsum : count (band (M:=M) L) j = (s.card:ℝ) := by
+    rw [count,← Finset.sum_filter]
+    simp [s]
+  rw [hsum]
+  rw [Finset.card_range] at hc
+  exact_mod_cast hc
+
+theorem strip (M : ℕ) (hl : 0 < L) :
+    Cover (Finset.range (M*L)) (cell (M:=M) L) (band L) 3 :=
+  ⟨cells M hl,subband L,fun i => Finset.filter_subset _ _,by norm_num,fun j _ => three L M j⟩
+
+
+theorem interpolate (hl : 0 < L) (r : ℕ) (x : ℕ → ℝ) :
+    lift (coarse (cell (M:=M) L) x) (r*L) = lift x (r*L) := by
+  have hz (i : Fin M) : lift (proj (cell L i) x) (r*L) = 0 := by
+    rw [contiguous hl]
+    apply local_lift (inside _ _)
+    rcases le_or_gt r i.val with hr | hr
+    · exact Or.inl (Nat.mul_le_mul_right L hr)
+    · exact Or.inr (Nat.mul_le_mul_right L hr)
+  rw [lift,coarse,mass_sub]
+  have he : mass (Finset.range (r*L)) (total (cell (M:=M) L) x) = 0 := by
+    simp only [mass,total,Finset.sum_apply]
+    rw [Finset.sum_comm]
+    exact Finset.sum_eq_zero (fun i _ => hz i)
+  rw [he,sub_zero,lift]
+
+theorem uniform (hl : 0 < L) (hx : mass (Finset.range (M*L)) x = 0) (n : ℕ) :
+    let T := two (cell (M:=M) L) (band L)
+    let y := (step T (2/5))^[n] x
+    mass (Finset.range (M*L)) y = 0 ∧
+    en (Finset.range (M*L)) y ≤ ((9/25:ℝ)^n)*en (Finset.range (M*L)) x := by
+  simpa only [show weight 3 = 2/5 by norm_num [weight],
+    show (shrink 3)^2 = 9/25 by norm_num [shrink]] using iterations (strip M hl) hx n
+
+theorem nodal_rate (hl : 0 < L) (hx : mass (Finset.range (M*L)) x = 0) (n : ℕ)
+    {j : ℕ} (hj : j ≤ M*L) :
+    let T := two (cell (M:=M) L) (band L)
+    (lift ((step T (2/5))^[n] x) j)^2 ≤ j * ((9/25:ℝ)^n*en (Finset.range (M*L)) x) :=
+  (nodal_error hj _).trans (mul_le_mul_of_nonneg_left (uniform hl hx n).2 (Nat.cast_nonneg _))
+
+end DDM.Patches
+
+namespace DDM.Patches
+open DDM.Chain
+variable {I : Type*} [Fintype I] {F U : I → Finset ℕ} {G A B : Finset ℕ}
+variable {m : ℝ} {x : ℕ → ℝ}
+
+variable {M L : ℕ}
+
+def tent (M L : ℕ) (j : ℕ) : ℝ := if j < M*L then 1 else -1
+
+def plain (M L : ℕ) (w : ℕ → ℝ) : ℕ → ℕ → ℝ
+  | 0 => tent M L
+  | n+1 => step (total (band (M:=M+M) L)) (w n) (plain M L w n)
+
+theorem tent_data (M L : ℕ) :
+    mass (Finset.range ((M+M)*L)) (tent M L) = 0 ∧
+    en (Finset.range ((M+M)*L)) (tent M L) = ↑((M+M)*L) := by
+  have he : ∀ j, tent M L j * tent M L j = 1 := by
+    intro j
+    unfold tent
+    split <;> norm_num
+  constructor
+  · rw [mass, Nat.add_mul,Finset.sum_range_add]
+    have h1 : ∑ j ∈ Finset.range (M*L), tent M L j = ∑ _j ∈ Finset.range (M*L), (1:ℝ) :=
+      Finset.sum_congr rfl (fun j hj => by simp [tent,Finset.mem_range.mp hj])
+    rw [h1]
+    simp [tent]
+  · simp [en,dot,he]
+
+theorem no_change {j : ℕ} (hj : j ∈ A) (hc : ∀ k ∈ A, x k = x j) :
+    proj A x j = 0 := by
+  have ha : 0 < (A.card:ℝ) := by exact_mod_cast Finset.card_pos.mpr ⟨j,hj⟩
+  have hs : mass A x = A.card * x j := by
+    rw [mass,Finset.sum_congr rfl hc]
+    simp
+  simp [proj,hj,avg,hs,mul_div_cancel_left₀ _ ha.ne']
+
+theorem propagation (M : ℕ) (hl : 0 < L) (w : ℕ → ℝ) (n : ℕ) (j : ℕ)
+    (hj : j/L+2*n < M ∨ M+2*n ≤ j/L) :
+    plain M L w n j = tent M L j := by
+  induction n generalizing j with
+  | zero => rfl
+  | succ n ih =>
+    have stop (i : Fin (M+M)) : proj (band L i) (plain M L w n) j = 0 := by
+      by_cases h : j ∈ band L i
+      · apply no_change h
+        intro k hk
+        have h1 := (Finset.mem_filter.mp h).2
+        have h2 := (Finset.mem_filter.mp hk).2
+        rw [ih k (by omega),ih j (by omega),tent,tent]
+        simp only [← Nat.div_lt_iff_lt_mul hl]
+        split <;> split <;> first | rfl | omega
+      · exact (inside _ _).1 j h
+    rw [plain,step,Pi.sub_apply,Pi.smul_apply,total,Finset.sum_apply,
+      Finset.sum_eq_zero (fun i _ => stop i),smul_zero,sub_zero]
+    exact ih _ (by omega)
+
+
+theorem untouched (M : ℕ) (hl : 0 < L) (w : ℕ → ℝ) (n : ℕ)
+    (s : Finset ℕ) (hs : ∀ j ∈ s, j/L+2*n < M ∨ M+2*n ≤ j/L) :
+    en s (plain M L w n) = (s.card:ℝ) := by
+  have ht : ∀ j ∈ s, plain M L w n j * plain M L w n j = 1 := by
+    intro j hj
+    rw [propagation M hl w n j (hs j hj),tent]
+    split <;> norm_num
+  rw [en,dot,Finset.sum_congr rfl ht]
+  simp
+
+theorem obstruction (hl : 0 < L) (w : ℕ → ℝ) (n : ℕ) (ht : 2*n ≤ M) :
+    (↑((M-2*n)*L):ℝ) + ↑((M-2*n)*L) ≤
+      en (Finset.range ((M+M)*L)) (plain M L w n) := by
+  let A := Finset.range ((M-2*n)*L)
+  let B := Finset.Ico ((M+2*n)*L) ((M+M)*L)
+  have ha : (M-2*n)*L ≤ (M+2*n)*L := Nat.mul_le_mul_right L (by omega)
+  have hb : (M+2*n)*L ≤ (M+M)*L := Nat.mul_le_mul_right L (by omega)
+  have hd : Disjoint A B := by
+    apply Finset.disjoint_left.mpr
+    intro j hj hk
+    exact (Finset.mem_range.mp hj).not_ge (ha.trans (Finset.mem_Ico.mp hk).1)
+  have hs : A ∪ B ⊆ Finset.range ((M+M)*L) := by
+    intro j hj
+    rcases Finset.mem_union.mp hj with hj | hj
+    · exact Finset.mem_range.mpr ((Finset.mem_range.mp hj).trans_le (ha.trans hb))
+    · exact Finset.mem_range.mpr (Finset.mem_Ico.mp hj).2
+  have he := untouched M hl w n A (fun j hj => Or.inl (by
+    have := (Nat.div_lt_iff_lt_mul hl).mpr (Finset.mem_range.mp hj)
+    omega))
+  have hf := untouched M hl w n B (fun j hj =>
+    Or.inr ((Nat.le_div_iff_mul_le hl).mpr (Finset.mem_Ico.mp hj).1))
+  have hc : B.card = (M-2*n)*L := by
+    rw [show B = Finset.Ico _ _ from rfl,Nat.card_Ico,←Nat.sub_mul]
+    congr 1
+    omega
+  rw [hc] at hf
+  rw [show A.card = (M-2*n)*L from Finset.card_range _] at he
+  rw [←congrArg₂ (· + ·) he hf,en,en,←dot_union hd]
+  exact Finset.sum_le_sum_of_subset_of_nonneg hs (fun _ _ _ => mul_self_nonneg _)
+
+
+theorem no_uniform (hl : 0 < L) (n : ℕ) {r : ℝ} (hr : r < 1) :
+    ∃ M : ℕ, 2*n < M ∧ ∀ w : ℕ → ℝ,
+      r * en (Finset.range ((M+M)*L)) (tent M L) <
+      en (Finset.range ((M+M)*L)) (plain M L w n) := by
+  have hp : 0 < 1-r := by linarith
+  obtain ⟨M,hm⟩ := exists_nat_gt (max (↑(2*n):ℝ) ((↑(2*n):ℝ)/(1-r)))
+  have ht : 2*n < M := by exact_mod_cast (max_lt_iff.mp hm).1
+  have hz := (div_lt_iff₀ hp).mp (max_lt_iff.mp hm).2
+  refine ⟨M,ht,fun w => ?_⟩
+  refine lt_of_lt_of_le ?_ (obstruction hl w n ht.le)
+  rw [(tent_data M L).2,Nat.cast_mul,Nat.cast_add,Nat.cast_mul,Nat.cast_sub ht.le]
+  linarith only [mul_lt_mul_of_pos_right hz (show (0:ℝ) < L by exact_mod_cast hl)]
+
+end DDM.Patches
+```
+
+</details>
+
 ## When approximate local solves still contract
 
 The size of an inexact local correction matters even if every subspace is visited. We follow the variational approach of [Xu and Zikatanov (2002), Lemma 4.1 and Theorem 4.2](https://doi.org/10.1090/S0894-0347-02-00398-3). See also [Zhang, §4.3.2, Theorem 4.17 and Corollary 4.21](https://lsec.cc.ac.cn/~zhangcs/pub/course2023/mgnote.pdf#page=128). The Lean statement below specifies the local hypotheses explicitly and uses an ordered list, so repeated visits are allowed.
@@ -7874,7 +8569,7 @@ Download [the offline explorer](Website/index.html) and open the file in a brows
 
 ## Replaying the proofs and rebuilding the figures
 
-The [first supplement](#replaying-the-additional-proofs), [transmission proofs](#replaying-the-transmission-proofs), [mesh and inexact proofs](#replaying-the-mesh-and-inexact-proofs) and [interface weight proofs](#replaying-the-interface-weight-proofs) each have a separate replay script. The project pins Lean 4.36.0 and [Mathlib fc4f59e](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). With elan and Python installed, run the kernel checks from the repository root.
+The [first supplement](#replaying-the-additional-proofs), [transmission proofs](#replaying-the-transmission-proofs), [mesh and inexact proofs](#replaying-the-mesh-and-inexact-proofs), [many-subdomain proof](#checking-the-many-subdomain-proof) and [interface weight proofs](#replaying-the-interface-weight-proofs) each have a separate replay script. The project pins Lean 4.36.0 and [Mathlib fc4f59e](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). With elan and Python installed, run the kernel checks from the repository root.
 
 ```sh
 python Scripts/verify.py --cache
