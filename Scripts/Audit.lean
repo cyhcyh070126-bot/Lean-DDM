@@ -115,3 +115,7 @@ run_cmd do
 #print axioms DDM.Stopping.accept
 #print axioms DDM.Thin.false_stop
 #print axioms DDM.Budget.uniform_iff
+#print axioms DDM.Layers.solution
+#print axioms DDM.Layers.uniform_iff
+#print axioms DDM.Layers.optimal
+#print axioms DDM.Layers.half_fails

@@ -1,17 +1,10 @@
-ℹ [3931/3957] Replayed DDM.Interface
+ℹ [3905/3963] Replayed DDM.Interface
 info: DDM/Interface.lean:69:2: Try this:
   [apply] abel_nf
-✔ [5986/6004] Built DDM.Interior (7.1s)
-✔ [5988/6004] Built DDM.Edge (7.0s)
-✔ [5990/6004] Built DDM.Boundary (6.7s)
-✔ [5992/6004] Built DDM.Dirichlet (6.4s)
-✔ [5994/6004] Built DDM.Rectangle (6.1s)
-✔ [5996/6004] Built DDM.Stopping (6.4s)
-✔ [5998/6004] Built DDM.Thin (6.9s)
-✔ [6000/6004] Built DDM.Budget (6.6s)
-✔ [6002/6004] Built DDM (6.1s)
-Build completed successfully (6004 jobs).
-Audited 731 declarations in DDM modules.
+✔ [6002/6006] Built DDM.Layers (6.9s)
+✔ [6004/6006] Built DDM (6.3s)
+Build completed successfully (6006 jobs).
+Audited 759 declarations in DDM modules.
 'FEMNO.convergence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FEMNO.Interface.guarded_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FEMNO.Pair.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -78,3 +71,7 @@ Audited 731 declarations in DDM modules.
 'DDM.Stopping.accept' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DDM.Thin.false_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DDM.Budget.uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Layers.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Layers.uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Layers.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Layers.half_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
