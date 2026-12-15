@@ -1,51 +1,75 @@
-# 完整研究路线
-以下是长期任务池而非逐日等待指令的计划。各模块可按依赖并行推进。
+# Research roadmap
 
-## A. 调查与基础设施
-调查 Mathlib、Meta ATLAS、Lean Blueprint、ProofGraph、Tau Ceti、形式化线性代数/PDE/FEM/DDM；逐项核实仓库、版本、许可证、定理覆盖和完成度。建立 Lean 4 + Mathlib 工程、CI、文献数据库、定理索引、依赖提取器及网站。区分未找到与不存在。
-## B. 数学基础
-线性空间、线性映射、矩阵代数、分块矩阵、逆、秩、核、正定与半正定、主子矩阵、谱定理、谱半径、诱导范数、条件数、扰动；Banach/Hilbert 空间、投影、双线性型、有界性、强制性、Riesz、Banach 不动点、Lax–Milgram；Sobolev 空间、弱导数、迹、Poincaré、Korn、椭圆 PDE、Dirichlet/Neumann/Robin 条件、线弹性及界面平衡。已有成果直接引用，缺失部分逐级补齐。
-## C. FEM 与 Schur 补
-Galerkin 正交性、Céa 引理、离散适定性、刚度矩阵组装、内部/界面自由度、分块 LU、Schur 补对称性与正定性、能量最小化、静态凝聚、内部解恢复、离散调和延拓、DtN 与 Schur 补等价、多子域界面组装。连续与离散理论分别建模。
-## D. 重叠域分解
-追溯经典 Schwarz alternating method、最大值原理、调和延拓、重叠宽度与收敛；抽象子空间分解、稳定分解、能量投影、加强 Cauchy–Schwarz、精确与非精确子空间校正；Xu 统一理论、乘法 Schwarz 误差传播与收缩、Xu–Zikatanov 恒等式；加法 Schwarz 谱界、条件数、松弛与 PCG；RAS、两层/多层 Schwarz、粗空间与可扩展性。区分迭代算法与预条件器，明确 H/h/δ 估计的适用条件。
-## E. 非重叠域分解
-界面迹空间、连续性与平衡、Steklov–Poincaré、DtN/NtD、原始/对偶 Schur 系统、D–N、N–N、Robin–Robin、FETI/FETI-DP、BDD/BDDC、约束与乘子、鞍点、粗空间、谱界与条件数。处理浮动子域、刚体模态、纯 Neumann 相容性及零空间，不默认局部算子正定。
-## F. Optimized Schwarz
-重叠与非重叠 Robin 传输、Fourier 模态分析、收敛因子、参数优化、离散与连续差异、多子域推广。根据 PDE、边界与几何明确假设。
-## G. Inexact DDM
-近似逆、近似局部求解、扰动界面算子、非精确子空间校正、残差估计、固定/变化误差、误差邻域、近似不动点存在唯一性、精确与近似解距离、Lipschitz 与 Jacobian 扰动、自适应求解精度。
-## H. Scientific ML
-抽象 Neural Operator（DeepONet/FNO/Transolver），算子逼近、稳定性、可微性、边界一致性、能量与 traction 一致性；FEM–NO 非重叠及重叠耦合、多子域、松弛、跨网格、敏感性、Jacobian 正则化、可微耦合；由收敛条件反向设计训练损失。区分数学假设、可计算证书与实验观察。
-## I. 知识图谱与发现
-自动提取真实 Lean 依赖、构建历史/概念/证明三层网络；交互网站支持节点详情、源码、数学公式、文献、路径、筛选、搜索、导出。利用已验证知识提出新猜想、搜索证明及反例、文献查重、验证后加入图谱。
-## 验收
-首个 MVP：可构建工程、Schur 到界面方程完整证明链、至少一个 DDM 结果、真实依赖图、交互网站、CI。长期验收：所有分支均有来源与状态，关键证明链闭合，新增结果具备数学审计和可复现证据。无固定完成期限。
+The project follows mathematical dependencies. Independent questions can proceed in parallel. The classical track has priority. The [verified inventory](TheoremInventory.json) records which individual results are available.
 
-## 2026-12-15　首轮交付的阶段边界
+## Long-term scope
 
-内核结果以 [清单](TheoremInventory.json) 为准。下表的“已有”只指列出的特例。
+### A. Prior work and infrastructure
 
-| 分支 | 已有 | 下一条可检验任务 |
+Survey Mathlib, Meta ATLAS, Lean Blueprint, ProofGraph, Tau Ceti and projects in formal linear algebra, PDEs, finite elements and domain decomposition. Verify versions, licenses, theorem coverage and completion status against source repositories. Record unsuccessful searches without inferring that a result is absent. Maintain the Lean 4 project, CI, bibliography, inventory, dependency extractor and explorer.
+
+### B. Foundations
+
+Reuse existing results on vector spaces, linear maps, matrix blocks, inverses, rank, kernels, positive definiteness, semidefiniteness, principal submatrices, the spectral theorem, spectral radius, induced norms, conditioning and perturbations. Fill gaps as needed.
+
+Develop Banach and Hilbert space arguments around projections, bounded and coercive bilinear forms, Riesz representation, the contraction mapping theorem and Lax–Milgram. For elliptic PDEs and elasticity, track Sobolev spaces, weak derivatives, traces, Poincaré and Korn inequalities, Dirichlet, Neumann and Robin data, and interface balance.
+
+### C. Finite elements and Schur complements
+
+Separate continuous and discrete models. Derive Galerkin orthogonality, Céa estimates and discrete well-posedness. Follow stiffness assembly and the interior/interface split through block LU, symmetry and positivity of the Schur complement, minimum energy, static condensation and interior recovery. Relate discrete harmonic extension and the Dirichlet-to-Neumann map to the Schur complement, then assemble several interface contributions.
+
+### D. Overlapping methods
+
+Trace alternating Schwarz from maximum principles and harmonic extension to estimates in the overlap width. Develop stable decompositions, energy projections, strengthened Cauchy–Schwarz estimates and exact and inexact subspace corrections. Study Xu's framework, multiplicative error propagation and the Xu–Zikatanov identity. For additive Schwarz, derive spectral and condition number estimates, relaxation and preconditioned conjugate gradient bounds. Cover restricted additive Schwarz, coarse spaces and scalable two-level and multilevel methods. Distinguish iteration estimates from preconditioner bounds and spell out the geometry behind each $H,h,\delta$ estimate.
+
+### E. Nonoverlapping methods
+
+Start with trace spaces, continuity, flux balance, Steklov–Poincaré and the DtN and NtD maps. Connect primal and dual Schur systems to D–N, N–N, Robin–Robin, FETI, FETI-DP, BDD and BDDC. Track constraints, multipliers, saddle points, coarse spaces, spectra and condition numbers. Treat floating subdomains, rigid motions, pure Neumann compatibility and nullspaces explicitly before assuming local invertibility.
+
+### F. Optimized Schwarz
+
+Derive Fourier factors for Robin transmission with and without overlap. Optimize parameters for specified equations, boundary data and geometries. Compare continuous and discrete symbols, then extend to several subdomains.
+
+### G. Inexact algorithms
+
+Analyze approximate inverses, local solves, perturbed interface operators and subspace corrections. Derive residual bounds, error neighborhoods under fixed and varying errors, existence and uniqueness of approximate fixed points, solution bias, Lipschitz and Jacobian perturbation estimates and adaptive accuracy requirements.
+
+### H. Scientific machine learning
+
+Model learned responses from DeepONet, FNO and Transolver through approximation, stability, derivatives and consistency of boundary values, energy and traction. Study overlapping and nonoverlapping coupling with finite elements, multiple subdomains, relaxation, changes of mesh, sensitivities, Jacobian regularization and differentiable coupling. Derive training objectives from sufficient convergence conditions. Track mathematical hypotheses, computable certificates and experimental observations separately.
+
+### I. Dependency graphs and discovery
+
+Extract actual Lean references and maintain separate historical, conceptual and proof graphs. Provide node details, source, formulas, references, paths, filtering, search and export. Use checked results to formulate conjectures, seek counterexamples and construct proofs. Search for prior work and audit verified results before adding them to the graph.
+
+## Acceptance criteria
+
+The first milestone requires a reproducible build, a complete derivation from Schur elimination to an interface equation, a domain decomposition result, an extracted graph, an interactive site and CI. Long-term acceptance requires sources and status for every branch, complete proofs of the main claims and reproducible mathematical audits. There is no fixed completion date.
+
+## Initial milestones and follow-up work · 2026-12-15
+
+Each entry describes a specific case. Later classical results appear below.
+
+| Track | Available at the initial milestone | Next test |
 |---|---|---|
-| 基础与有限元 | 有界强制双线性型的弱解唯一，Galerkin 正交，Céa 界，P1 实验 | 对闭子空间上的限制双线性型证明离散解存在唯一，再从局部单元矩阵推出约束后的正定性 |
-| 舒尔补 | 正定消元、调和延拓、最小能量、反力和平衡 | 引入限制与延拓矩阵，证明局部块装配保半正定，再研究无共同正定锚点的兼容条件 |
-| 重叠 | 一维双侧仿射传递，双空间与有限空间校正 | 以一维网格构造稳定分解，明确常数对重叠宽度的依赖。单独建立 XZ 恒等式任务 |
-| 非重叠 | 固定松弛、矩阵能量估计、阈值反例、多侧同坐标装配 | 研究浮动子域及零空间约束，随后进入 N–N、FETI、BDD 与 BDDC |
-| 优化传输 | 标量区间反射极小极大问题 | 对具体椭圆算子推导 Fourier 符号并区分单次反射与一轮双侧传递 |
-| 非精确与学习 | 误差带、局部导数、跨模态扰动、真实残差、缓存验收及分块半正定证书 | 将算例中的有理数矩阵分解送入 Lean，分析浮点误差，再减少真实诊断调用 |
-| 加速器 | 标量 Aitken 和单列 IQN，多列仿射残差分解 | 对列删减、列误差、QR 浮点误差和最小奇异值假设分别建模 |
-| 文献和图谱 | 文献、概念、内核引用、模块导入已分层，离线交互页面可复验 | 继续原文对照，补齐声明级文献定位，检查真实有向依赖与说明的一致性 |
-| 可复现实验 | 固定网格二维标量 P1，独立重训，四种闭环 | 增加多个载荷、随机种子与网格，统计真实子域调用和墙钟时间。再接入有授权的实际工程 |
+| Foundations and FEM | Uniqueness for bounded coercive weak problems, Galerkin orthogonality, Céa estimate and a P1 experiment | Prove well-posedness of the restricted form on closed spaces, then derive constrained positivity from element matrices. |
+| Schur complement | Positive definite elimination, harmonic extension, minimum energy, reaction and balance | Introduce restriction and extension matrices, prove that assembly preserves semidefiniteness and characterize compatibility without a common definite block. |
+| Overlap | One-dimensional affine transmission and corrections on two or finitely many spaces | Construct a stable decomposition on a one-dimensional mesh with explicit overlap dependence. Treat the XZ identity separately. |
+| Nonoverlap | Fixed weights, matrix energy estimates, a threshold counterexample and assembly in shared coordinates | Resolve floating modes and nullspace constraints before general N–N, FETI, BDD and BDDC. |
+| Optimized transmission | Minimax reflection on a scalar interval | Derive a Fourier symbol from an elliptic equation and distinguish a single reflection from a two-sided sweep. |
+| Inexact and learned maps | Error bounds, local derivatives, cross-mode perturbations, true residuals, cached acceptance and a block positivity certificate | Verify the rational factorization in Lean, account for rounding and reduce exact diagnostic solves. |
+| Acceleration | Scalar Aitken, one-column IQN and a multicolumn affine residual decomposition | Model discarded columns, column errors, QR roundoff and minimum singular values individually. |
+| Sources and graphs | Separate bibliography, concepts, kernel references and module imports, with a testable offline site | Compare more primary sources, locate results at declaration level and audit edge directions. |
+| Experiments | Fixed-grid two-dimensional scalar P1 problem, independent refit and four coupled runs | Vary loads, seeds and meshes. Measure true solve counts and wall time, then test on an authorized engineering case. |
 
-## 经典专题优先序 · 2026-12-15
+## Classical priorities · 2026-12-15
 
-本轮优先研究经典重叠与非重叠 Schwarz。原有的应用与离散路线保留。最近交付的边界见 [原文导读](References/Classical.md) 和 [数学证明](Blueprint/Classic.md)。
+Use the [historical guide](References/Classical.md) and the [classical proof outlines](Blueprint/Classic.md) to check scope. The applications and discrete branches remain on the roadmap.
 
-| 顺序 | 目前的起点 | 下一步的验收条件 |
+| Order | Starting point | Next acceptance criterion |
 |---|---|---|
-| 1 | 双空间投影的逐向量强极限及稠密判据 | 取两个闭子空间证明和闭等价于存在有界分解，再推正交补之和的闭性。核对 Ciaramella–Gander III 定理 2.6，不能先假设稳定分解 |
-| 2 | [矩形问题](Blueprint/Rectangle.md)的解构造、极限调和性、停机判据、误判反例及轮数充要条件 | 从闭矩形统一收敛推广到内点局部一致收敛。为有限个采样点上可验证的停机条件另证插值误差界 |
-| 3 | 一维 D–N、N–N、Robin 和对偶迭代，以及[分片常系数 D–N](Blueprint/Layers.md) | 研究变动材料比下的统一最优松弛，再接 Steklov–Poincaré 的能量配对。保留刚度正定性或写出零空间约束 |
-| 4 | 两空间投影与有限多空间的有界分解 | 证明有限多个正交投影的循环乘积逐向量强收敛。多空间不可照搬两空间的对称性论证 |
-| 5 | 最新的投影核最大值估计 | 先建立圆盘的核非负性与归一化的精确陈述，区分全域和随截断阶数而变的内部区域。文献结果先于新猜想 |
+| 1 | Strong convergence of alternating projections and the density criterion | Prove that closedness of the sum is equivalent to bounded decomposition for two closed subspaces. Transfer closedness to the sum of their orthogonal complements. Check Ciaramella–Gander III, Theorem 2.6, without assuming a stable splitting. |
+| 2 | [Rectangles](Blueprint/Rectangle.md), harmonic limits, a stopping rule, a counterexample and the exact iteration budget | Replace closed-rectangle uniform convergence by locally uniform interior convergence. Derive an interpolation bound for stopping tests based on finitely many samples. |
+| 3 | One-dimensional D–N, N–N, Robin, dual iteration and [piecewise-constant coefficients](Blueprint/Layers.md) | Find the best uniform weight under material uncertainty, then formulate the Steklov–Poincaré energy pairing with explicit positivity or nullspace conditions. |
+| 4 | Two projections and bounded decompositions for finite families | Prove strong convergence of cyclic projection products without relying on the symmetry specific to two spaces. |
+| 5 | Recent maximum estimates for projection kernels | State disk kernel positivity and normalization precisely. Separate the entire disk from interior regions that depend on the truncation order. Check published results first. |

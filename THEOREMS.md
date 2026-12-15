@@ -1,41 +1,75 @@
-# 定理任务池
+# Theorem register
 
-这里保存最初的候选范围。已通过 Lean 核验的声明见 [定理清单](TheoremInventory.json)，历史进展见 [研究日志](PROGRESS.md)。同一族中可以同时包含已证与待证目标。
+This register preserves the original scope of the project. A family can contain both verified results and open tasks. Use the [declaration inventory](TheoremInventory.json) to check a particular result and the [research log](PROGRESS.md) for its history. Give each individual claim a statement, hypotheses, sources and dependencies before attempting its proof.
 
-每个分号分隔的目标须拆成独立声明，补充精确假设、文献和依赖。
-
-| ID 前缀 | 定理族 |
+| Prefix | Family and targets |
 |---|---|
-| LA | 矩阵乘法与分块运算；主子矩阵正定；正定推出可逆；谱定理；诱导范数次乘性；谱半径小于一推出矩阵幂趋零；SPD 预条件谱等价 |
-| SC | 分块消元；块 LU；Schur 补定义；对称性；正定性；正定性充要条件；块逆；能量最小化；降维等价；内部恢复；扰动界；多子域组装 |
-| FA | 完备性；正交投影存在唯一；投影非扩张；Riesz；Banach 不动点；Lax–Milgram；能量范数等价 |
-| PDE | Poincaré；Korn；迹与延拓；弱解适定性；能量最小化；界面连续与平衡推出全局弱解（明确空间及几何条件） |
-| FE | Galerkin 正交性；Céa；离散适定性；刚度矩阵 SPD；静态凝聚；离散调和延拓；DtN 能量恒等式 |
-| AS | 稳定分解；能量投影；子空间校正误差传播；乘法 Schwarz 收缩；Xu–Zikatanov 恒等式；加法 Schwarz 谱上下界；条件数；PCG 收敛 |
-| OV | 经典 Schwarz 交替收敛；重叠依赖估计；RAS；粗空间校正；两层与多层估计 |
-| NODD | 界面方程等价；DtN/NtD 性质；浮动子域零空间；D–N 误差矩阵；松弛范围与最优值；N–N；Robin–Robin；FETI 对偶系统；BDDC 谱界 |
-| OS | Robin 传输；模态收敛因子；参数优化；多子域推广 |
-| IE | 扰动逆；非精确迭代误差递推；渐近误差界；可和误差与消失误差；近似映射收缩；不动点偏差；非精确局部校正 |
-| ML | traction 误差界；界面 Jacobian 扰动；混合收敛；多子域误差传播；松弛优化；跨网格一致性；能量一致性；训练损失与可证条件 |
+| LA | Matrix products and blocks, positive definite principal submatrices, invertibility, spectral theorem, submultiplicative induced norms, decay of matrix powers for spectral radius below one, spectral equivalence for SPD preconditioners |
+| SC | Block elimination and LU, Schur complement, symmetry, positive definiteness and its converse under block hypotheses, block inverse, energy minimization, equivalence of reduced systems, interior recovery, perturbation bounds and assembly |
+| FA | Completeness, existence and uniqueness of orthogonal projections, nonexpansiveness, Riesz representation, contraction mapping, Lax–Milgram and equivalent energy norms |
+| PDE | Poincaré and Korn inequalities, traces and extension, well-posedness of weak problems, energy minimization and gluing weak solutions under interface continuity and balance with explicit space and geometry assumptions |
+| FE | Galerkin orthogonality, Céa's lemma, discrete well-posedness, SPD stiffness, static condensation, discrete harmonic extension and the DtN energy identity |
+| AS | Stable decompositions, energy projections, subspace correction error propagation, multiplicative contraction, Xu–Zikatanov identity, additive spectral bounds, condition numbers and PCG convergence |
+| OV | Classical alternating Schwarz convergence, overlap estimates, restricted additive Schwarz, coarse corrections and two-level and multilevel estimates |
+| NODD | Interface equivalence, DtN and NtD properties, floating nullspaces, D–N error matrix, admissible and optimal weights, N–N, Robin–Robin, dual FETI system and BDDC spectral bounds |
+| OS | Robin transmission, modal factors, parameter optimization and multiple subdomains |
+| IE | Perturbed inverses, inexact recurrences, asymptotic bounds, summable and vanishing errors, contraction of approximate maps, fixed point bias and inexact local corrections |
+| ML | Traction bounds, interface Jacobian perturbations, hybrid convergence, multisubdomain error propagation, relaxation, consistency across grids, energy consistency and training losses with verifiable conditions |
 
-## 第一条证明链的数学目标
-设 K 为实对称正定分块矩阵，内部块 A、耦合块 B、界面块 D。证明 A 可逆，S=D−BᵀA⁻¹B 对称正定；证明 K(u,v)=(f,g) 等价于 Sv=g−BᵀA⁻¹f 与 u=A⁻¹(f−Bv)。证明 vᵀSv=min_u (u,v)ᵀK(u,v)。进一步组装界面算子并推导 D–N 迭代。
-设外域 S_o SPD，内域 S_i PSD（允许刚体模态），界面系统 (S_o+S_i)u=b。迭代 u⁺=u+ω S_o⁻¹(b−(S_o+S_i)u)。在 S_o 能量范数中，利用相似对称矩阵的谱证明 0<ω<2/λ_max(I+S_o⁻¹S_i) 时收敛。研究最优 ω=2/(λ_min+λ_max)。这些是候选形式化陈述，需逐项核实。
+## From a block system to an interface iteration
 
-## 非精确与 NO 桥梁
-在完备空间上，精确自映射 T 为 q-压缩，q<1，且有不动点 x*。若近似迭代 x_{k+1}=T(x_k)+e_k（在线性空间中）且 ||e_k||≤ε，则 ||x_k−x*||≤q^k||x_0−x*||+ε(1−q^k)/(1−q)。该界不保证近似序列本身收敛。若近似自映射亦为压缩，则存在唯一近似不动点，偏差可由 ε/(1−q) 控制。
-对 D–N 中学习型内域算子 N，令 E=N−S_i，若 E 的 Lipschitz 常数为 L_E，统一使用相容范数，则 q+ω||S_o⁻¹||L_E<1 是混合映射压缩的充分条件；需另证自映射与完备性。导数界推广须明确凸域、可微性及范数。上述是经典扰动思想的研究起点，不宣称原创或已验证。
+The first target starts with a real symmetric positive definite matrix
 
-## 当前经典命题索引与待证条目
+```math
+K=\begin{pmatrix}A&B\\ B^\top&D\end{pmatrix}.
+```
 
-已经逐项验证的 49 组经典命题见 [来源和代码](References/ClassicIndex.md)。其中包括以下两条完整推导。
+Prove that $A$ is invertible and that $S=D-B^\top A^{-1}B$ is symmetric positive definite. Derive the equivalence
 
-- **OV-Rectangle**　[矩形边值与交替求解](Blueprint/Rectangle.md) 已证。四角相容的连续边值、连续相容初迹足以生成迭代序列并得到一致收敛。精确模式给出误判反例和重叠趋零时的必要条件，结合任意数据的充分界，得出全数据充要条件。
-- **NO-Flux**　[两种材料的传输问题](Blueprint/Layers.md) 已证。从连续子问题和加权通量导出 $1-\omega(1+k_L(L-c)/(k_R c))$，包括解对唯一性、精确权重区间、两个场的收敛性和半权重反例。
+```math
+K\binom{u}{v}=\binom{f}{g}
+\iff
+Sv=g-B^\top A^{-1}f,\qquad u=A^{-1}(f-Bv).
+```
 
-以下问题仍待证明，未计入内核完成数。
+Show that $v^\top Sv$ is the minimum of the quadratic form of $K$ over the interior variable $u$ at fixed $v$. Assemble the interface operators and derive the D–N iteration.
 
-- **FA-ClosedSum**　实 Hilbert 空间中两个闭线性子空间 $U,W$ 的和闭，是否等价于存在 $C>0$，对每个 $x$ 属于二者之和都能写成 $x=u+w$ 且 $\max(\|u\|,\|w\|)\le C\|x\|$？已知文献定理，拟先用连续加法映射与开映射定理证明正向，再以最小范数原像或级数提升证明逆向。
-- **OV-Limit**　对闭矩形上连续且内部调和的实函数列，若在每个紧含内部的闭球上一致收敛，证明极限内部调和。[D6](DDM/Dirichlet.lean#L102) 已证闭矩形上一致收敛时的版本。这里只要求内部局部一致收敛，还需将结论限制并转移到任意内点邻域。
-- **NO-Contrast**　给定未知的刚度比 $\mu\in[\mu_-,\mu_+]$，寻找同一松弛权重使所有材料组合的最坏收缩因子最小，并对端点材料构造达到界的真实解。
-- **FA-Cyclic**　设有限多个闭子空间，定义固定顺序的正交投影乘积，证明其幂逐向量收敛到交集投影。不预设正夹角或统一几何速率。来源见 [历史路线第二节](References/Classical.md)。
+Suppose $S_o$ is positive definite and $S_i$ is positive semidefinite, both symmetric. This permits rigid modes in the inner domain. For $(S_o+S_i)u=b$, study
+
+```math
+u^+=u+\omega S_o^{-1}\bigl(b-(S_o+S_i)u\bigr).
+```
+
+The spectral target is convergence in the $S_o$ energy norm for $0<\omega<2/\lambda_{\max}$, with optimal constant weight $2/(\lambda_{\min}+\lambda_{\max})$. Use the extremal eigenvalues of $I+S_o^{-1}S_i$ through a similar symmetric matrix. Check the hypotheses and formal status of each step individually.
+
+## From an inexact solve to a learned response
+
+Let $T$ be a contraction with factor $0\le q<1$ on a complete invariant set in a normed space, with fixed point $x^*$. If $x_{k+1}=T(x_k)+e_k$ remains in that set and $\|e_k\|\le\varepsilon$, the target estimate is
+
+```math
+\|x_k-x^*\|\le q^k\|x_0-x^*\|+\varepsilon\frac{1-q^k}{1-q}.
+```
+
+The approximate sequence may fail to converge. A fixed approximate self-map that is itself contractive has a unique fixed point. A uniform discrepancy at most $\varepsilon$ gives a bias bound of $\varepsilon/(1-q)$.
+
+For a learned inner operator $N$ in D–N, set $E=N-S_i$. With $\omega>0$, compatible norms and Lipschitz bound $L_E$, a sufficient contraction estimate for the hybrid map is
+
+```math
+q+\omega\|S_o^{-1}\|L_E<1.
+```
+
+Verify invariance and completeness separately. Derivative estimates require precise domain, convexity, differentiability and norm assumptions. These perturbation arguments are research targets. Their inclusion here makes no claim about priority or formal completion.
+
+## Classical results and next statements
+
+The [source and code index](References/ClassicIndex.md) lists 49 verified groups. Two complete derivations are particularly useful.
+
+- **OV-Rectangle**. [Boundary data and alternating solves](Blueprint/Rectangle.md) construct the iteration and prove uniform convergence for continuous, corner-compatible boundary data and a compatible initial trace. An exact mode exhibits premature stopping and supplies the necessary direction as the overlap shrinks. An estimate for arbitrary admissible data proves sufficiency.
+- **NO-Flux**. [Two-material transmission](Blueprint/Layers.md) derives $1-\omega(1+k_L(L-c)/(k_R c))$ from continuous subproblems and weighted flux. The proof includes uniqueness of the solution pair, the exact relaxation interval, convergence of both fields and a counterexample to half relaxation.
+
+The following targets are outside the verified count.
+
+- **FA-ClosedSum**. For closed subspaces $U,W$ of a real Hilbert space, prove that $U+W$ is closed exactly when some $C>0$ allows each $x\in U+W$ to be written as $u+w$ with $\max(\|u\|,\|w\|)\le C\|x\|$. For this known result, try the open mapping theorem on the addition map, then a minimum-norm lift or a series argument for the converse.
+- **OV-Limit**. Prove interior harmonicity of the limit of continuous real functions on a closed rectangle, harmonic in its interior, assuming uniform convergence on every closed ball compactly contained in the interior. [D6](DDM/Dirichlet.lean#L102) assumes uniform convergence on the whole closed rectangle. Localize the proof to a neighborhood of each interior point.
+- **NO-Contrast**. For an unknown stiffness ratio $\mu\in[\mu_-,\mu_+]$, minimize the worst contraction factor using a single relaxation weight. Construct solutions realizing the bound at the extreme materials.
+- **FA-Cyclic**. For finitely many closed subspaces, prove that powers of a fixed cyclic product of orthogonal projections converge strongly to the projection onto the intersection. Avoid assuming a positive angle or a uniform geometric rate. See the [historical sources on projections](References/Classical.md).

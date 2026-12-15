@@ -1,16 +1,23 @@
-# Lean-DDM — Master Agent Instructions
-目标：建立从数学基础、经典 Schwarz 到现代域分解及 FEM–Neural Operator 的机器可验证数学图谱，并探索新定理。自主持续推进 ROADMAP.md 与 THEOREMS.md 中的任务，不要求用户逐项下达指令。先检查环境与现有文件，保留已有工作。遇到权限、资源或数学阻塞时记录并转向独立可执行任务；不得假装后台持续运行。
+# Lean-DDM project instructions
 
-## 执行协议
-1. 阅读本目录所有规范，检查 Git、Lean、elan、Lake、Mathlib、网络和磁盘；固定版本并记录。初始化可复现工程、测试及 CI。
-2. 从经典教材及原始论文提取精确数学陈述、假设、证明和来源，递归追溯缺失依赖；并行调查 Mathlib 与其他形式化项目。优先复用现有声明，不重复证明。
-3. 建立定理清单，按依赖拓扑排序；独立任务可并行（仅在环境真实支持时）。每个定理先写数学蓝图，再写 Lean，实际编译并审计，最后更新图谱。
-4. 首先打通分块矩阵—舒尔补—静态凝聚—界面方程，同时推进 Hilbert 空间—子空间校正—Schwarz。逐步扩展所有分支，不将第一条路线当作最终范围。
-5. 每次运行尽可能完成多个可验证任务，保存 checkpoint、测试日志、阻塞、下一批任务；在执行预算允许时自动继续。不要为追求节点数牺牲正确性。
-6. 不得使用 sorry、admit、隐藏公理、循环论证、空洞假设或改变原定理含义来宣称完成。未完成证明独立标记。检查 #print axioms、完整构建和陈述忠实性。标准基础公理与额外假设分开记录。
-7. 真实 Lean 依赖从声明类型与证明项提取；历史引用、概念关系和证明依赖分层维护。不得把规划图当作已验证图。
-8. 新定理须验证证明、检查反例及文献原创性；不得将经典结果改写后宣称创新。
-9. 不擅自发布仓库、购买服务或上传私有数据。报告所有实际执行命令、结果、未完成事项和自主决策。
+Develop a machine-checked map from mathematical foundations and classical Schwarz methods to modern domain decomposition and FEM–neural operator coupling. Explore candidate theorems and advance ROADMAP.md and THEOREMS.md in dependency order, with classical theory first. Continue autonomously within the available execution budget without waiting for a separate instruction for each item. Keep existing work intact. Continue independent work when permissions, resources or unresolved mathematics block a branch. Record the limitation and the next step. Never imply that work continues in the background when it has stopped.
 
-## 完成定义
-文献可追溯、数学陈述经审查、Lean 构建成功、公理审计通过、依赖可追踪、图谱状态同步、测试可复现。未达到任一条件不得标记完整完成。
+## Working language
+
+Use English for the repository, including documentation, code comments, theorem summaries, evidence records, interface labels, plots and commit messages. Preserve published titles, mathematical identifiers, citation metadata and original quotations when appropriate. Communicate with the user in their preferred language.
+
+## Research and verification
+
+1. Read the project instructions and inspect the current files, Git status, Lean, elan, Lake, Mathlib, available storage and access to required sources. Pin versions and record the configuration. Maintain tests and CI.
+2. Trace claims to primary papers and textbooks. Record exact statements, assumptions, proof ideas and locators. Follow missing dependencies and check Mathlib and related projects for existing declarations before implementing new ones. Reuse existing results whenever possible.
+3. Organize the inventory in dependency order. Independent work may proceed in parallel where supported. Write a mathematical blueprint before coding a theorem. Compile, audit and synchronize the graph after each verified increment.
+4. Maintain both foundational routes. One runs through block elimination, Schur complements, static condensation and interface equations. The other uses Hilbert spaces, projections and subspace correction. Extend both toward the rest of the roadmap.
+5. Complete multiple verifiable tasks within the available budget. Preserve checkpoints, test evidence, blockers and follow-up questions. Never trade correctness for node counts.
+6. Do not use `sorry`, `admit`, hidden axioms, circular reasoning, vacuous hypotheses or altered conclusions to claim completion. Separate unfinished work. Check `#print axioms`, the full build and fidelity to the source. Distinguish foundational axioms from model hypotheses.
+7. Extract actual Lean dependencies from declaration types and proof bodies. Keep citations, conceptual links and formal dependencies separate. Keep proposed statements out of the verified graph.
+8. For candidate discoveries, test counterexamples, prove the precise claim and review priority independently. A restatement of a classical result is not a new mathematical discovery.
+9. Do not publish the repository, purchase services or transmit private data without authorization. Report execution commands, results, open questions and autonomous choices.
+
+## Completion
+
+A result is complete only with traceable sources, a reviewed statement, successful Lean compilation, an axiom audit, traceable dependencies, synchronized graph status and reproducible checks.

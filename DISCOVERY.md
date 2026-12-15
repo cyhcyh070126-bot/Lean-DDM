@@ -1,30 +1,37 @@
-# AI 数学发现协议
-从已验证定理库检索可组合结论；明确研究缺口，生成候选猜想及最弱可行假设；先做反例搜索（小矩阵、浮动子域、非正规矩阵、误差小但导数大、非自映射等），再分解证明义务并调用 Lean。失败须区分命题错误、缺失引理与搜索失败。成功后审查是否空洞、是否忠实于物理模型、是否可用于实际算法；检索原始文献评估原创性。记录 conjecture→proof→audit→novelty review 全链路。
-重点问题：界面 traction 误差与全局解偏差；Jacobian 误差与收敛率；多子域局部误差的耦合传播；松弛参数鲁棒优化；重叠宽度与学习误差；非线性及路径依赖扩展；跨网格界面算子一致性；基于可证稳定条件的训练损失。先处理线弹性离散模型，再扩展连续及非线性问题。
-实验应比较 FEM–FEM 与 FEM–NO，记录界面残差、能量误差、位移/应力误差、迭代数及敏感性；数值实验不能替代形式化证明。训练数据上的误差不能自动当作全域一致误差证书。
+# Testing conjectures in domain decomposition
 
-## 发现记录　2026-12-15
+Start with a question that the current formal results leave open. Find reusable lemmas, state the weakest plausible hypotheses and look for counterexamples before attempting a proof. Useful tests include small matrices, floating subdomains, nonnormal operators, small perturbations with large derivatives and maps that leave the proposed invariant set.
 
-| 候选说法 | 搜索或检验 | 当前判断 |
+Split the proof into obligations. If Lean cannot close one, distinguish a false statement, a missing lemma and a failed proof search. After verification, check that the hypotheses are satisfiable, that the model describes the proposed algorithm and that the conclusion answers the original question. Review primary sources separately for prior work. Keep a record from conjecture through proof, audit and literature review.
+
+## Questions for learned interface maps
+
+Begin with discrete linear elasticity. Study how traction errors bias the global solution, how Jacobian errors affect convergence rates and how local errors propagate across subdomains. Other questions include robust relaxation, overlap versus approximation error, consistency between meshes and training objectives derived from stability conditions. Nonlinear and history-dependent laws require separate analysis.
+
+Compare FEM–FEM and FEM–neural operator runs. Record interface residuals, energy errors, displacement and stress errors, iteration counts and sensitivities. Numerical evidence cannot establish a formal guarantee. In particular, a training error provides no uniform bound on the full input domain by itself.
+
+## Results of testing candidate claims · 2026-12-15
+
+| Candidate claim | Test | Finding |
 |---|---|---|
-| 返回力误差很小，真解处又准确，就应能保证局部收缩 | 先构造线性误差斜率 8，再以小幅高频正弦取代。Sensitivity.no_local_contraction 通过 | 已证伪普通的充分性说法。局部导数控制可给出另一条充分条件 |
-| 有统一误差界就必有单一极限 | Error.alternating 给出有界的二周期 | 已证伪。改为有限步误差带 |
-| 零最小二乘剩余能保证物理平衡 | 以有偏仿射残差及三列秩二例子测试。Multisecant.balance_iff 分离当前和历史偏差 | 已证需进一步控制两个偏差的和。真实反力还涉及残差换算 |
-| 矩阵提议满足相对误差界即可放宽松弛上端点 | 选 D 与 N 成比例，偏差取验收等号，MatrixEnergy.obstruction 证明不能收敛 | 现有上端点对整个类不可放宽。现有能量收敛率界的最优性仍待查 |
-| 缓存准确反力可避开每一步判定中的准确当前反力 | 线性近似误差条件下，Refresh.cached_limit 通过。二维单一工况给出 8 次刷新 | 条件性收敛已证。算法是否有计算收益及与已有误差控制、非侵入耦合方法的学术关系待查 |
+| A small reaction error that vanishes at the solution ensures local contraction. | Start with a linear error of slope eight, then use a small high-frequency sine. See `Sensitivity.no_local_contraction`. | False. Local derivative control gives a separate sufficient condition. |
+| Uniformly bounded errors guarantee a single limit. | `Error.alternating` constructs a bounded two-cycle. | False. A finite-step error bound still holds. |
+| A zero least-squares residual certifies physical balance. | Test a biased affine residual and a rank-two example with three columns. `Multisecant.balance_iff` separates the current bias from the history bias. | Their sum must be controlled. Physical forces also require the correct residual conversion. |
+| A relative error test on the proposed matrix step permits a larger upper relaxation endpoint. | Take proportional $D,N$ and saturate the acceptance inequality. See `MatrixEnergy.obstruction`. | The endpoint cannot be enlarged for the whole class. Sharpness of the energy rate remains open here. |
+| A cached exact reaction can avoid checking the current exact reaction at every step. | `Refresh.cached_limit` treats a linear approximation under an error bound. One two-dimensional load case required eight refreshes. | Conditional convergence is proved. Computational savings and the relation to existing error control and nonintrusive coupling methods require further study. |
 
-### 经典交替求解中的反例
+## Classical counterexamples
 
-| 待检验的想法 | 决定性检验 | 结论 |
+| Candidate claim | Decisive test | Finding |
 |---|---|---|
-| 两次精确求解的界面变化小，就能判定误差小 | [正弦模式](DDM/Thin.lean#L89)使两轮变化任意小且误差接近 1 | 缺少几何信息时会误停。[带几何因子的判据](DDM/Stopping.lean#L49)足以保证当前误差 |
-| 重叠趋零时，轮数只要趋于无穷就够了 | [全数据充要条件](DDM/Budget.lean#L88)取 $d_j=1/(j+2)$、$m_j=j+2$ | 对所有归一化数据统一收敛，还要求 $m_jd_j\to+\infty$ |
-| 等长两段的 D–N 总能选一半权重 | [两段材料](DDM/Layers.lean#L163)的系数比为 3，误差倍率为 $-1$ | 从两边子问题及通量条件推得正确区间，端点不包含在内 |
+| A small interface change between successive exact sweeps implies a small solution error. | The [sine mode](DDM/Thin.lean#L89) has an arbitrarily small update and an error close to one. | Ignoring geometry can cause premature termination. A [geometry-dependent test](DDM/Stopping.lean#L49) bounds the current error. |
+| Diverging iteration counts suffice as the overlap vanishes. | Set $d_j=1/(j+2)$ and $m_j=j+2$ in the [uniform criterion](DDM/Budget.lean#L88). | Uniform convergence over normalized data requires $m_jd_j\to+\infty$. |
+| Equal lengths always allow half relaxation in D–N. | In the [two-material problem](DDM/Layers.lean#L163), a coefficient ratio of three gives an error factor of $-1$. | The transmission equations give an open interval of admissible weights. |
 
-上述模型结论通过形式化。其学术优先权未确认。[文献和模型范围](Blueprint/ResearchAudit.md)另列。
+Lean verifies the model results. The [research audit](Blueprint/ResearchAudit.md) records their scope and available literature. Mathematical priority remains unconfirmed.
 
-### 如何检查线性近似界
+## Checking the linear approximation bound
 
-[分块矩阵与 Gram 分解](DDM/Refresh.lean)已给出两个充分条件。令 E = P − D。在 N 正定时，把 (−N⁻¹Ey, y) 代入分块二次型，可直接得到每个增量 y 的所需上界。P 可非对称。实数层面的推导见[缓存方案](Blueprint/Refresh.md)。
+The [block matrix and Gram factorizations](DDM/Refresh.lean) give two sufficient conditions. Set $E=P-D$. For positive definite $N$, evaluate the block quadratic form at $(-N^{-1}Ey,y)$ to recover the required bound for every increment $y$. The surrogate $P$ may be nonsymmetric. See [the real-arithmetic derivation](Blueprint/Refresh.md).
 
-在[二维算例](Experiments/README.md)中，Python 对已存储精度下的矩阵进行精确有理数检查。优先推进的下一步是把具体的有理 LDLᵀ 分解送入 Lean，证明分解式和对角项非负。还要检验零模态与非严格半正定的边界，并单独处理从有限元组装到所存数值的误差。
+In the [two-dimensional example](Experiments/README.md), Python checks the stored matrix entries in exact rational arithmetic. The next step is to import a concrete rational $LDL^\top$ factorization into Lean, prove the identity and verify that the diagonal entries are nonnegative. Test zero modes and singular positive semidefinite cases. Account separately for the discrepancy between finite element assembly and the stored values.
