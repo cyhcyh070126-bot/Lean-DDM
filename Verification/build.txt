@@ -1,9 +1,9 @@
-ℹ [3905/4357] Replayed DDM.Interface
+ℹ [3905/4369] Replayed DDM.Interface
 info: DDM/Interface.lean:69:2: Try this:
   [apply] abel_nf
-✔ [5072/5074] Built DDM (5.8s)
-Build completed successfully (5074 jobs).
-Audited 384 declarations in DDM modules.
+✔ [5258/5260] Built DDM (5.8s)
+Build completed successfully (5260 jobs).
+Audited 399 declarations in DDM modules.
 'FEMNO.convergence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FEMNO.Interface.guarded_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FEMNO.Pair.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -33,3 +33,6 @@ Audited 384 declarations in DDM modules.
 'DDM.Assembly.assembled_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DDM.Many.parallel_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DDM.Many.sequential_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Sensitivity.local_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Sensitivity.dn_limit_jac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Sensitivity.no_local_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]

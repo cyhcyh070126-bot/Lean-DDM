@@ -78,3 +78,6 @@ run_cmd do
 #print axioms DDM.Assembly.assembled_limit
 #print axioms DDM.Many.parallel_limit
 #print axioms DDM.Many.sequential_limit
+#print axioms DDM.Sensitivity.local_limit
+#print axioms DDM.Sensitivity.dn_limit_jac
+#print axioms DDM.Sensitivity.no_local_contraction

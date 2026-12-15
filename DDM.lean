@@ -12,3 +12,4 @@ public import DDM.Vector
 public import DDM.MatrixEnergy
 public import DDM.Assembly
 public import DDM.Many
+public import DDM.Sensitivity
