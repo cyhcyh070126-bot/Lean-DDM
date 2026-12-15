@@ -1,0 +1,54 @@
+name: Lean-DDM verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.lean'
+      - 'lean-toolchain'
+      - 'lake*'
+      - '**.json'
+      - 'Scripts/**'
+      - 'Experiments/**'
+      - 'Website/**'
+      - 'ThirdParty/**'
+      - '.github/workflows/check.yml'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LEAN_NUM_THREADS: '3'
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          use-mathlib-cache: 'false'
+      - name: Install the pinned closure and compile
+        run: |
+          lean --version
+          python3 Scripts/cache.py
+          lake build
+      - name: Audit the kernel and independently replay each module
+        run: |
+          lake env lean Scripts/Audit.lean
+          python3 Scripts/replay.py
+      - name: Cross-check declaration inventory and offline site
+        run: |
+          python3 Scripts/snapshot.py
+          python3 Scripts/site.py --check
+          python3 Experiments/check.py --check
+          git diff --exit-code --stat -- lake-manifest.json Verification/kernel.json Verification/snapshot.json
