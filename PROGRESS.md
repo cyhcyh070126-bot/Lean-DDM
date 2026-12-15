@@ -72,3 +72,13 @@
 - 更新使用 `python Scripts/references.py ../work --refresh`、`python Scripts/snapshot.py`、`python Scripts/atlas.py`、`python Scripts/site.py`。单独核查 14 个本地 PDF 文件的哈希、索引的 Lean 行号和 Markdown 跳转。源资料只保存引用和哈希，缓存目录不属于仓库。图谱和清单提交 978363f。原生离线页面的 `node Scripts/ui.cjs` 通过七视图、两种窗口宽度、检索、经典来源与声明跳转、SVG 导出及无外部请求测试。
 - 开发期间一次校验因新模块已写入而旧索引只有 29 项模块记录被拒绝。完成新模块导入、核验和重建后，Windows 重跑 `python Scripts/verify.py --lean-bin ../work/toolchain/lean-4.36.0-windows/bin --train` 返回 0，含旧实验的回归测试。最终 [Linux CI 978363f](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49504604797) 训练、构建、审计、逐项回放和图谱核验均通过。后续说明文档独立提交。
 - 当前难点是从稠密和到有界分解所需的闭性、由调和函数一致极限推出调和性，以及具体边界问题与抽象投影之间的同构。二维只证明给定调和解列时的收敛和重叠区一致，未声称复现原始圆与方形存在定理。下一批按 [经典路线](ROADMAP.md) 和 [定理任务池](THEOREMS.md) 推进。
+
+## 2026-12-15 · 从原始边值到收敛、停机和材料反差
+
+- **问题与选择**　按经典方法优先，选择连续二维 Laplace 矩形和两段异质一维方程。核对 Lean-PF 的 joint_slope_iff 及公开记录，见[研究问题核查](Blueprint/ResearchAudit.md)。没有编译外部工程。旧 H2 的假设包含局部解列，单用 H2 不足以从边值生成解。
+- **重叠**　提交 1c51d82 增加整函数实部极限、单边延拓、角点插值、最大值比较、闭矩形解构造与交替迭代。新主定理 end_to_end 只要求几何、连续相容外边值与初始迹。另证停机准则、误停反例和变化几何下一致收敛的充要条件。[推导](Blueprint/Rectangle.md)和[第一次 Linux 验证 f86943a](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49512228047)。
+- **无重叠**　提交 b3fff22 从独立的归一化连续源和加权通量相等出发。证明传输解对存在唯一，证明全初值下两侧场各自一致收敛的精确区间、最优一步更新及等长两段选择半权重的反例。[推导和有理数算例](Blueprint/Layers.md)。
+- **证据与依赖**　[文献来源](References/Classical.md)新增矩形分离变量、后验判停、异质扩散和复分析等入口。经典专题共 20 个模块，49 组，190 条定理和 67 项定义。全部有公式、条件、证明摘要和来源对照。全库 39 个数学模块、345 条具名定理、148 项具名定义，另有 266 条辅助声明。实际图有 2,070 对不同端点，类型与正文共 2,824 条引用，自引用 6 条另存。检查依赖可达性，保持模型存在性与误差判据分开，不补造证明边。
+- **Windows 验证**　开发时用 lake env lean 分文件测试，再执行 `lake build`、`lake env lean Scripts/Audit.lean`、`python Scripts/replay.py`。39 个模块全部重放成功，整批重跑与入库日志逐行相同。每条声明仅使用 propext、Classical.choice、Quot.sound 中的子集，无占位证明或附加公理。执行 `python Scripts/snapshot.py`、`python Scripts/atlas.py`、`python Scripts/site.py` 与 `python Scripts/site.py --check`。实际 493 个叶节点、61 条模块导入，304 条个别说明。执行 `node Scripts/ui.cjs` 通过 8 视图、2 种视口及无联网测试，覆盖新停机演示。执行 `python Experiments/check.py --check` 通过 D–N、重叠与模态有理数检验，并单独复算两篇说明中的 Python 片段。
+- **Linux 验证**　[最终代码与索引 ae27be9](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49513452712)的 kernel 和 experiment 均通过，含固定版本编译、审计、逐模块重放、索引与训练检查。本次文档更新没有改动 Lean 源码或生成器。
+- **局限与下一步**　收敛在指定几何、输入和精确局部解条件下成立。整条边的增量界如何从实际离散采样可靠获得仍需证明。后续从插值误差、系数不确定时的最坏权重和内点局部一致极限继续。圆与正方形原图、一般多域及全路线各分支仍独立登记，未声称覆盖整个领域或发现首个此类结论。

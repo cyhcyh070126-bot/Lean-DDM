@@ -1,6 +1,6 @@
 # 从 Schwarz 的交替构造到子空间校正
 
-[首页](../README.md) · [34 组命题与原文](ClassicIndex.md) · [数学推导 A–N](../Blueprint/Classic.md) · [离线图谱](../Website/index.html) · [文献数据](reading.json)
+[首页](../README.md) · [49 组命题与原文](ClassicIndex.md) · [数学推导 A–N](../Blueprint/Classic.md) · [离线图谱](../Website/index.html) · [文献数据](reading.json)
 
 **把一个区域拆成两块，轮流解局部问题，为什么能得到同一个答案？** 历史上有两条思路。第一条追踪边界误差在空间中如何衰减。第二条追踪每次局部校正消除了哪些误差。它们都能证明收敛，能给出的信息却不同。
 
@@ -32,7 +32,19 @@ $$
 
 在一维，局部问题由两次积分和端点插值构造，解差一定是直线，因此 $q$ 是精确的界面误差倍率。在二维矩形，它是这一对屏障给出的上界。已有初始增量界 $M$ 时，第 $n$ 项到极限的余项不超过 $Mq^n/(1-q)$。证明从局部解列出发，无需假设已有全域解。
 
-**界限**　二维部分尚未构造任意相容边界数据的调和子问题解，尚未证明一致极限仍调和，也未处理原图中的圆弧。因而不能把 H2 称为整个原始存在性定理的复现。
+**现在可以只给边值启动。** [C2](../DDM/Rectangle.lean#L96) 对两块等高矩形完成了从四条相容连续边值和初迹到解列、唯一全域解和两场收敛的证明。[D6](../DDM/Dirichlet.lean#L102) 另证闭矩形上一致极限的调和性，进而补出 H2 的内部方程。原图的圆与正方形几何仍在此结论之外。
+
+### 怎么从原文走到可以检验的命题
+
+| 阅读位置 | 借用的数学想法 | 本库另行证明 |
+|---|---|---|
+| [Chasnov §8.7.1](https://www.math.lamar.edu/faculty/maesumi/Syllabi/differential-equationsJeffreyRChasnov.pdf#page=124) | 矩形边界上的正弦模式和法向双曲正弦 | [E1–E2](../DDM/Edge.lean) 用分点代数与正权重逼近端点为零的连续函数。[B2](../DDM/Boundary.lean) 再补四角 |
+| [Mathlib 的 Borel–Carathéodory 不等式](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Complex/BorelCaratheodory.lean) | 小圆盘上的全纯函数估计 | [I2](../DDM/Interior.lean) 将实部的一致 Cauchy 性提升到局部归一化后的复函数，再取极限 |
+| [Gander 等 §4](https://www.unige.ch/~gander/Preprints/fvca2020_recouvrement.pdf#page=5) | 矩形子域的逐模态分析 | [T2–T4](../Blueprint/Rectangle.md) 只用一个正弦模式做必要性，结合任意相容数据的上界，得到参数序列的充要条件 |
+| [Ali Hassan 等，2018，摘要](https://doi.org/10.1515/cmam-2018-0010) | 后验控制和停止准则是已有的研究问题 | [T1](../DDM/Stopping.lean) 对精确连续 Dirichlet 传值给出整条界面判据，无混合元离散或 Robin 假设 |
+| [Gander §2.2](https://www.unige.ch/~gander/Preprints/7Things.pdf#page=12) 及[异质扩散问题摘要](https://arxiv.org/abs/2111.11085) | 非重叠松弛与系数反差的影响 | [L1–L2](../Blueprint/Layers.md) 直接从两段独立源项和加权通量连续推出解的存在性、唯一性和场收敛的精确参数区间。后一个文献采用不同的全局与局部方法 |
+
+这里的编号均为本库编号。对照的文献用于辨认问题、模型或证明技术。没有将这里的反例、判据逐字归于上述作者。
 
 ## 二　从最大值原理走到投影
 
@@ -106,5 +118,5 @@ $$
 1. 以经典专著、论文、历史回顾和前期项目书目选定 40 个 DOI。每个起点读取一次登记参考文献，多条起点之间可串联回溯。当前 [Crossref 快照](crossref.json) 有 1,041 个引文字段，646 个带 DOI，合并端点后 644 对。395 个没有 DOI，另有 5 个标识符与返回 DOI 不一致，保留未匹配状态。
 2. 实际路径示例为 [Gander 2026](https://doi.org/10.1007/978-3-032-17810-7_5) → [链式并行 II](https://doi.org/10.1137/17m1115885) → [链式并行 I](https://doi.org/10.1137/16m1065215) → [Optimized Schwarz](https://doi.org/10.1137/S0036142903425409) → [Bjørstad–Widlund](https://doi.org/10.1137/0723075)。四条记录在各自返回数组中排第 20、6、7、1，序号仅定位数据库字段。这里按读者往前追的顺序列出，图中箭头按被引文献指向施引文献。
 3. [书目初筛](ClassicIndex.md) 有 512 条题名记录，166 条符合宽松的标题关键词。早期非英语文献、无 DOI 的报告和未进入数据库的引文还需人工补查。重复出版、译本与元数据冲突不自动合并。Gander 作者稿第 32 条的卷号 35 与 [SIAM 记录](https://doi.org/10.1137/0725069) 的 25 不同。第 76 条的年份 1988 与 [Calcolo 登记年份](https://doi.org/10.1007/BF02679107) 1987 不同。索引按标识符对应的出版记录，差异在此保留。
-4. [人工阅读索引](reading.json) 记录 44 项，包含 8 个 Mathlib 源码入口。14 份 PDF 有原文定位及文件指纹，包括 2 份预印本。只对列明的页、节或定理作阅读声明。以上数字有交集，不能相加成论文总数。
-5. [34 组命题](../Verification/formalization.json) 覆盖本轮 126 条定理和 42 项定义。每条有适用范围、公式、证明思路和[来源对照](../Blueprint/sources.json)。编号 V1 等为本地索引。直接核对原文命题时另附编号，模型变体只列定位与差异。Lean 证明通过和数学原创性分别评估。
+4. [人工阅读索引](reading.json) 记录 52 项，包含 12 个 Mathlib 源码入口。14 份 PDF 有原文定位及文件指纹，包括 2 份预印本。只对列明的页、节或定理作阅读声明。以上数字有交集，不能相加成论文总数。
+5. [49 组命题](../Verification/formalization.json) 覆盖经典专题 190 条定理和 67 项定义。每条有适用范围、公式、证明思路和[来源对照](../Blueprint/sources.json)。编号 V1 等为本地索引。直接核对原文命题时另附编号，模型变体只列定位与差异。Lean 证明通过和数学原创性分别评估。

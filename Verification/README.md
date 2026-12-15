@@ -60,9 +60,13 @@ python Scripts/site.py
 python Scripts/site.py --check
 ```
 
-5. 建议运行离线界面检查。需要 Node.js、Playwright 和 Chromium，或以 DDM_CHROME 指定测试所用 Chrome 可执行文件。`node Scripts/ui.cjs` 检查两种视口和七个视图。加 `--export` 可更新实验残差图。测试使用临时浏览器上下文。脚本不会读取用户已有浏览器配置。
+5. 建议运行离线界面检查。需要 Node.js、Playwright 和 Chromium，或以 DDM_CHROME 指定测试所用 Chrome 可执行文件。`node Scripts/ui.cjs` 检查两种视口和八个视图，包括停机误判、改变重叠宽度与达到目标三个算例状态。加 `--export` 可更新实验残差图。测试使用临时浏览器上下文。脚本不会读取用户已有浏览器配置。
 6. 文献快照默认离线。要主动更新时，可在仓库外指定独立缓存目录运行 `python Scripts/references.py <缓存目录> --refresh`。它只向 Crossref 检索 DOI 书目，数据库变化会影响记录数。更新后需要重新核对 DOI 关联。`python Scripts/site.py` 同时生成 [命题映射](formalization.json) 和 [文献与 Lean 索引](../References/ClassicIndex.md)。`--check` 会检查逐项覆盖与指定源码常量。文献的 PDF 指纹仅标识阅读版本，CI 不联网下载文献，也不替代人工校勘。
 7. 更新 PROGRESS.md，提交可复现产物，并记录 Linux 任务链接。任何关键假设变动都须重查文献和模型对应关系。
+
+## 核对经典问题
+
+在 [构建日志](build.txt) 中检索 `DDM.Rectangle.end_to_end`、`DDM.Stopping.accept`、`DDM.Thin.false_stop`、`DDM.Budget.uniform_iff`、`DDM.Layers.solution` 和 `DDM.Layers.uniform_iff`。各名称后的公理列表与 [逐声明导出](kernel.json) 对照。按[研究问题核查](../Blueprint/ResearchAudit.md)可复算停机示例并对照原始数学假设。两个名为 uniform_iff 的定理在不同命名空间里，前者研究几何极限，后者研究固定几何的精确权重范围。
 
 ## 如何解释通过
 

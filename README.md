@@ -4,9 +4,27 @@
 
 从 Schwarz 的交替边值问题出发，研究重叠和非重叠子域交换什么、误差怎样传播、什么时候能收敛到正确解。这里把原始论文的位置、推导、可运行的 Lean 证明和真实依赖分别记录。
 
-[经典原文导读](References/Classical.md) · [数学推导](Blueprint/Classic.md) · [34 组命题索引](References/ClassicIndex.md) · [交互图谱](Website/index.html) · [文献溯源](LiteratureSurvey.md) · [复现与审计](Verification/README.md) · [实验](Experiments/README.md) · [研究进度](PROGRESS.md)
+[经典原文导读](References/Classical.md) · [数学推导](Blueprint/Classic.md) · [49 组命题索引](References/ClassicIndex.md) · [交互图谱](Website/index.html) · [文献溯源](LiteratureSurvey.md) · [复现与审计](Verification/README.md) · [实验](Experiments/README.md) · [研究进度](PROGRESS.md)
 
 > 私有研究仓库。下载 [Website/index.html](Website/index.html) 后直接用浏览器打开。所有图、公式、声明、索引和实验轨迹都已内嵌。GitHub 文件预览不会执行页面脚本。没有部署 Pages。
+
+## 迭代快不动了，算准了吗？
+
+在 $[0,2]\times[0,\pi]$ 上解 $\Delta u=0$，外边值全为零。左右矩形在 $x=1\pm d$ 处传值，重叠宽度 $2d$。初值取 $\sin y$，以第 0 轮标记初始输入。取 $d=10^{-5}$，第 5 轮到第 6 轮的整条传值线最大变化约为 **0.0000525**，但第 5 轮的真实最大误差约为 **0.999737**。仅检查变化小于 $10^{-4}$ 会误停。
+
+打开[离线图谱](Website/index.html)的 **停机判据**，可以改变重叠宽度和轮数，或从下表进入证明。
+
+| 问题 | Lean 证明 | 结论 |
+|---|---|---|
+| 从连续边值出发，迭代真能启动吗？ | [Rectangle.end_to_end](DDM/Rectangle.lean#L96) | 先证明矩形问题可解，构造交替序列，并证明两块上一致趋于唯一真解 |
+| 不知道真解，如何保证当前误差小？ | [Stopping.accept](DDM/Stopping.lean#L49) | 若整条传值线的相邻输入差不超过 $(1-q)\tau$，两域场误差都不超过 $\tau$ |
+| 省去 $1-q$ 会怎样？ | [Thin.false_stop](DDM/Thin.lean#L89) | 对每个固定轮数和任意正阈值，存在会误导增量判断的精确调和解列 |
+| 重叠趋零时，要增加多少轮？ | [Budget.uniform_iff](DDM/Budget.lean#L88) | 对初始界面误差至多 1 的所有数据统一收敛，当且仅当 $m_jd_j\to+\infty$ |
+| 两段不同材料只在端点相接时，怎样松弛？ | [Layers.solution](DDM/Layers.lean#L65) 与 [Layers.uniform_iff](DDM/Layers.lean#L123) | 从一维两段方程和通量守恒推出两场收敛的精确权重区间 |
+
+前两条对任意 $0<b<a<L$、$H>0$ 的等高重叠矩形成立，取 $q=b(L-a)/(a(L-b))$。第三、四条针对上面的对称矩形族。第五条另用一维 D–N 法。均假定子问题精确求解。演示中的小数由公式浮点计算。
+
+[逐步推导与量词](Blueprint/Rectangle.md) · [两种材料的无重叠法](Blueprint/Layers.md) · [如何判断一个形式化证明回答了研究问题](Blueprint/ResearchAudit.md)
 
 ## 从三个问题读经典 Schwarz 方法
 
@@ -30,10 +48,13 @@ $$
 | P → S → A | [局部解的存在与唯一](DDM/Poisson.lean) → [顺序传值](DDM/Schwarz.lean) → [并行传值](DDM/Parallel.lean) | 一维常系数。相同因子对应顺序一轮、并行两轮 |
 | D → N → F → W | [D–N 与 N–N](DDM/Transmission.lean) · [对偶算法](DDM/Dual.lean) · [权重约定](DDM/Conventions.lean) | 一维，两个外端均有 Dirichlet 约束。区分半跳量和全跳量 |
 | R | [Robin 子问题与收敛](DDM/Robin.lean) | 一维相同正阻抗。两侧外向法线相反 |
-| M → B → H | [矩形最大值原理](DDM/Maximum.lean) → [屏障](DDM/Strips.lean) → [一致收敛与重叠区拼合](DDM/Alternating.lean) | 假定有相容的调和子问题解列。没有假定全局参考解。极限调和性仍待证明 |
+| M → B → H | [矩形最大值原理](DDM/Maximum.lean) → [屏障](DDM/Strips.lean) → [一致收敛与重叠区拼合](DDM/Alternating.lean) | H2 以相容局部解列为输入。下面两条路线补全解的构造与极限性质 |
+| I → E → B2 → D5、D6 | [复解析极限](DDM/Interior.lean) → [边值逼近](DDM/Edge.lean) → [四边合成](DDM/Boundary.lean) → [矩形 Dirichlet 解](DDM/Dirichlet.lean) | 四角相容，四条边上分别连续 |
+| C → T | [闭矩形上的交替法](DDM/Rectangle.lean) → [停机](DDM/Stopping.lean) → [反例](DDM/Thin.lean) → [充要条件](DDM/Budget.lean) | 整条传值线的最大值，不可直接改成有限采样 |
+| D → L | [分片常系数的两段传输问题](DDM/Layers.lean) | 新值权重，按相同坐标方向计算导数 |
 | V → 定量估计 | [交替投影与最小化](DDM/VonNeumann.lean) → [稳定分解](DDM/Stable.lean) | 前者给出逐初值极限。后者在更强的假设下给出速率 |
 
-在图谱里点 **经典原典**，再搜 H2、D4 或 V4。每组都可以跳到完整假设、源码、公理和直接依赖。原文页码和本库证明范围并列，模型特例单独说明。当前经典专题有 11 个模块，126 条定理和 42 项定义。[核验映射](Verification/formalization.json)覆盖全部 168 项。
+在图谱里点 **经典原典**，再搜 C2、T4、L2、H2、D4 或 V4。每组都可以跳到完整假设、源码、公理和直接依赖。原文页码和本库证明范围并列，模型特例单独说明。当前经典专题有 20 个模块，190 条定理和 67 项定义。[核验映射](Verification/formalization.json)覆盖全部 257 项。
 
 ## 前期应用研究
 
@@ -100,8 +121,8 @@ $$0<\omega<\frac{2(1-\eta)}{\Lambda},$$
 ## 证据与复现
 
 - Lean 4.36.0，Mathlib [fc4f59e](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。[工具链](lean-toolchain)和[完整依赖锁](lake-manifest.json)随仓库提交。
-- 30 个数学模块，**281 条具名定理、123 个具名定义**。另外 229 条为技术辅助或无单独定位的内核声明。完整图共 633 项。705 条类型引用和 1,542 条正文引用共 2,247 条，按端点合并为 1,625 对直接依赖，6 个递归自引用另存。
-- [定理清单](TheoremInventory.json)有 404 项。215 项含逐条公式、条件和证明思路。183 项有[逐条文献或库声明对照](Blueprint/sources.json)。其余保留 Lean 原始类型、源码和模块背景。没有确认原文逐条对应的编号保持空值。
+- 39 个数学模块，**345 条具名定理、148 个具名定义**。另外 266 条为技术辅助或无单独定位的内核声明。完整图共 759 项。870 条类型引用和 1,954 条正文引用共 2,824 条，按端点合并为 2,070 对直接依赖，6 个递归自引用另存。
+- [定理清单](TheoremInventory.json)有 493 项。304 项含逐条公式、条件和证明思路。272 项有[逐条文献或库声明对照](Blueprint/sources.json)。其余保留 Lean 原始类型、源码和模块背景。没有确认原文逐条对应的编号保持空值。
 - [审计](Scripts/Audit.lean)遍历内核环境并检查公理闭包，[逐模块重放](Verification/replay.txt)单独运行 leanchecker。[编译日志](Verification/build.txt)及[源码指纹](Verification/snapshot.json)可复核。本项目只接受 propext、Classical.choice、Quot.sound 的子集。
 - [Linux CI](https://github.com/cyhcyh070126-bot/Lean-DDM/actions)同时检查证明、图谱与训练结果。[仓库级复验命令](Verification/README.md)包括首次获取缓存、完整构建和离线浏览器检查。
 

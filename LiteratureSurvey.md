@@ -2,7 +2,7 @@
 
 [首页](README.md) · [阅读索引](References/reading.json) · [引文数据](References/history.json) · [机器验证清单](TheoremInventory.json)
 
-**先读 [经典域分解原文导读](References/Classical.md)**，再按 [34 组命题及来源](References/ClassicIndex.md) 进入 Lean 声明。新一轮以重叠、非重叠、边界传递和交替投影为主。下表保留前期跨方向的调研。
+**先读 [经典域分解原文导读](References/Classical.md)**，再按 [49 组命题及来源](References/ClassicIndex.md) 进入 Lean 声明。本次集中核对[矩形解的构造、后验停机和两种材料的传输](References/Classical.md)，区分原文结果、模型特化和本项目的独立推导。另有[对照 Lean-PF 的源码审查](Blueprint/ResearchAudit.md)，比较一个联合极限命题的物理含义及其量词。下表保留前期跨方向的调研。
 
 前期以历史原典、算法论文、教材和可核对的形式化仓库为入口，沿参考文献扩展一跳。追踪的核心问题是界面传递量如何定义，何时收敛，哪些误差可以由求解器自行检验。以下是一份有明确覆盖边界的研究记录。原文编号仅用于定位。除非另有逐条对应说明，仓库证明的是表中列出的具体数学模型。
 
