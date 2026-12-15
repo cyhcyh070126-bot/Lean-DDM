@@ -2370,7 +2370,7 @@ The last three rows attain the respective worst two-step factors $356/95$, $29/2
 <details>
 <summary>Reproduce the rational checks and the three-panel figure</summary>
 
-With [the figure dependencies](Figures/requirements.txt) installed, save this block as `robin.py` and run `python robin.py` in an output directory. The first part uses exact fractions to check each Robin equation. Matplotlib writes a vector PDF, a 600 dpi PNG and a preview. Each panel pairs a 16 pt bold lowercase label with a separate 16 pt regular title. Use Times New Roman for the reference rendering. The script falls back to STIXGeneral if needed. Panel (a) compares the left solutions after two parallel steps. The right solution is zero at even steps for this initial state. Panel (b) uses a logarithmic scale for the absolute trace errors. Panel (c) varies the margin, with shading for the stable region. The diamond and triangle match the two alternating schedules. Marker shape and line pattern supplement the common color legend.
+With [the figure dependencies](Figures/requirements.txt) installed, save this block as `robin.py` and run `python robin.py` in an output directory. The first part uses exact fractions to check each Robin equation. Matplotlib writes a vector PDF, a 600 dpi PNG and a preview. Each panel starts with a lowercase label and a short title on one line, aligned with the left axis. Both use regular 9 pt Times New Roman on a 7.2-inch canvas, with STIXGeneral as a fallback. Panel (a) compares the left solutions after two parallel steps. The right solution is zero at even steps for this initial state. Panel (b) uses a logarithmic scale for the absolute trace errors. Panel (c) varies the margin, with shading for the stable region. The diamond and triangle match the two alternating schedules. Marker shape and line pattern supplement the common color legend.
 
 ```python
 from fractions import Fraction as F
@@ -2410,29 +2410,29 @@ from matplotlib.ticker import FixedLocator, LogFormatterMathtext
 
 font = ("Times New Roman" if "Times New Roman" in matplotlib.font_manager.get_font_names()
         else "STIXGeneral")
-plt.rcParams.update({"font.family":font, "mathtext.fontset":"stix", "font.size":14,
-    "axes.titlesize":16, "axes.labelsize":15, "xtick.labelsize":13, "ytick.labelsize":13,
-    "legend.fontsize":13, "text.color":"#182531", "pdf.fonttype":42,
-    "axes.spines.right":False, "axes.spines.top":False, "axes.edgecolor":"#46505a",
-    "axes.labelcolor":"#182331", "axes.titlepad":13, "xtick.color":"#36424b",
-    "ytick.color":"#36424b", "axes.labelpad":6, "axes.linewidth":0.8,
-    "lines.solid_capstyle":"round", "legend.handlelength":2.9})
-fig, axes = plt.subplots(1, 3, figsize=(15.35,4.75))
-fig.subplots_adjust(left=.063, right=.975, bottom=.305, top=.85, wspace=.414)
+plt.rcParams.update({"font.family":font, "mathtext.fontset":"stix", "font.size":8,
+    "axes.titlesize":9, "axes.titleweight":"normal", "axes.labelsize":8.5,
+    "xtick.labelsize":7.5, "ytick.labelsize":7.5, "legend.fontsize":8,
+    "pdf.fonttype":42, "axes.spines.right":False, "axes.spines.top":False,
+    "axes.labelpad":3.5, "axes.linewidth":.65, "lines.solid_capstyle":"round",
+    "xtick.major.pad":2.3, "ytick.major.pad":2.3, "legend.handlelength":2.3,
+    "legend.handletextpad":.55, "legend.columnspacing":1.8})
+fig, axes = plt.subplots(1, 3, figsize=(7.2,2.72),dpi=160)
+fig.subplots_adjust(left=.079,right=.971,bottom=.319,top=.863,wspace=.57)
 colors = ["#156399","#715390","#b64518","#007e6d"]
 params = [("1/10","1/10"),("9/10","9/10"),("9/10","1/10"),("7/10","3/10")]
 styles = [("-", "o"),("--", "s"),("-", "D"),("-.", "^")]
-labels = ["Fixed  0.1", "Fixed  0.9", "Alternating  0.9, 0.1", "Alternating  0.7, 0.3"]
+labels = ["Fixed 0.1", "Fixed 0.9", "Alternating 0.9, 0.1", "Alternating 0.7, 0.3"]
 x = np.linspace(-1,0,9)
 for i,((p,r),(ls,m),c) in enumerate(zip(params,styles,colors)):
     z = np.array([float(a) for a in history(F(p),F(r))])
-    kw = dict(color=c, marker=m, ls=ls, lw=1.85, ms=5, mew=1.25, mfc="white")
+    kw = dict(color=c, marker=m, ls=ls, lw=1.05, ms=3.1, mew=.76, mfc="white")
     axes[0].plot(x,z[1]*(x+1),markevery=2,**kw)
     axes[1].plot(range(0,9,2),abs(z),label=labels[i],**kw)
 axes[0].set(xlim=(-1.03,.04),ylim=(-4.1,1.18),xticks=[-1,-.75,-.5,-.25,0],
-            xlabel=r"Position $\xi$ in the left interval", ylabel=r"Solution $u_2(\xi)$")
+            xlabel=r"Position $\xi$", ylabel=r"Solution $u_2(\xi)$")
 axes[1].set(yscale="log",xticks=range(0,9,2),ylim=(6e-7,7e2),
-            xlabel=r"Parallel step $n$ (even)",ylabel=r"Left trace error $|x_n|$")
+            xlabel=r"Parallel step $n$",ylabel=r"Left trace error $|x_n|$")
 axes[1].yaxis.set_major_locator(FixedLocator(10.**np.arange(-6,3,2)))
 axes[1].yaxis.set_major_formatter(LogFormatterMathtext())
 p = axes[2]
@@ -2440,37 +2440,35 @@ d = np.linspace(.05,.5,601)
 q = (10-11*d)*(1-2*d)/(1+9*d)
 cut = (20-np.sqrt(202))/22
 p.axvspan(cut,.5,color="#e1f3ee",zorder=-2)
-p.axhline(1,color="#485660",lw=1,ls="--")
-p.axvline(cut,color="#647787",lw=1,ls=":")
-p.plot(d,q,color="#263747",lw=1.95)
+p.axhline(1,color="#485660",lw=.7,ls="--")
+p.axvline(cut,color="#647787",lw=.7,ls=":")
+p.plot(d,q,color="#263747",lw=1.1)
 for i,e in enumerate([F(1,10),F(3,10)],2):
     p.plot(float(e),float(endpoints(e)),marker=styles[i][1],mfc="white",
-           color=colors[i],markersize=6.5,mew=1.8)
-p.plot(cut,1,"o",ms=4,color="#263747")
-p.annotate(r"$e_* \approx 0.2631$",xy=(cut,1),xytext=(.278,2.16),fontsize=13,
-           arrowprops=dict(arrowstyle="-",lw=.85,color="#485660"))
-p.text(.379,4.56,"All schedules\nconverge",color="#006854",ha="center",va="center",fontsize=13)
+           color=colors[i],markersize=4,mew=1.1)
+p.plot(cut,1,"o",ms=2.8,color="#263747")
+p.annotate(r"$e_* \approx 0.2631$",xy=(cut,1),xytext=(.278,2.16),fontsize=7.5,
+           arrowprops=dict(arrowstyle="-",lw=.6,color="#485660"))
+p.text(.379,4.56,"All schedules\nconverge",color="#006854",ha="center",va="center",fontsize=7.5)
 p.set(xlim=(.05,.5),ylim=(-.08,6.17),xticks=[.1,.2,.3,.4,.5],
-      xlabel=r"Margin $e$ in $[e, 1-e]$",ylabel=r"Two-step bound $P Q$")
-for i,(ax,title) in enumerate(zip(axes,["After two steps","Convergence or growth","Stability under switching"])):
-    ax.annotate(f"({chr(97+i)})", (0,1), (-8,13), xycoords="axes fraction",
-                textcoords="offset points", ha="left", va="baseline", fontsize=16, weight="bold")
-    ax.annotate(title, (.55,1), (0,13), xycoords="axes fraction",
-                textcoords="offset points", ha="center", va="baseline", fontsize=16, weight="normal")
-    ax.set_axisbelow(True)
-    ax.grid(axis="y",lw=.6,color="#d9e0e5")
-    ax.tick_params(length=3.3,labelsize=13)
-fig.legend(*axes[1].get_legend_handles_labels(),loc="lower center",ncol=4,
-           frameon=False,bbox_to_anchor=(.5,.021),columnspacing=2.75)
+      xlabel=r"Margin $e$",ylabel=r"Two-step bound $P Q$")
+titles = ["Field at step 2", "Trace error", "Stability threshold"]
+headers = []
+for tag, ax, title in zip("abc", axes, titles):
+    ax.tick_params(length=2.6,width=.65)
+    ax.tick_params(which="minor",length=1.4,width=.45)
+    label = ax.set_title(f"({tag})  {title}", loc="left", pad=6, y=1)
+    headers.append(label)
+fig.legend(*axes[1].get_legend_handles_labels(), loc="lower center",
+           ncol=4, frameon=False, bbox_to_anchor=(.5,.025), borderaxespad=0)
 fig.canvas.draw()
-for ax in axes:
-    tag, title = [o for o in ax.texts if isinstance(o, matplotlib.text.Annotation)
-                  and o.xy[1] == 1 and o.xy[0] in (0,.55)]
-    assert tag.get_window_extent().x1 + 8 < title.get_window_extent().x0
-    assert tag.get_size() == title.get_size() == 16
+for ax,label in zip(axes,headers):
+    box = label.get_window_extent()
+    assert abs(box.x0-ax.bbox.x0) < 1 and box.x1 < ax.bbox.x1
+    assert label.get_size() == 9 and label.get_weight() == "normal"
 fig.savefig("robin.pdf",metadata={"CreationDate":None,"ModDate":None})
 fig.savefig("robin.png",dpi=600)
-fig.savefig("preview.png",dpi=92)
+fig.savefig("robin-preview.png",dpi=190)
 plt.close(fig)
 ```
 
@@ -5371,7 +5369,7 @@ All entries are ratios of error energies to initial energy. The center columns a
 <details>
 <summary>Reproduce the five checks and the three-panel figure · Python</summary>
 
-Save as `patches.py` in an output directory with NumPy, SciPy and Matplotlib installed. Run `python patches.py`. Panel (a) compares the global solution with both reconstructed fields, (b) tracks energy through ten sweeps and (c) compares the one-level result with the propagation bound. Outputs include a vector PDF, a 600 dpi PNG and a preview. The common factor in the stiffness matrix cancels from all relative energies.
+Save as `patches.py` in an output directory with NumPy, SciPy and Matplotlib installed. Run `python patches.py`. Panels (a) and (b) use 128 subdomains. Panel (a) compares both reconstructions with the global solution after five sweeps. Panel (b) tracks the relative error energy over ten sweeps. Panel (c) compares the one-level result with the propagation bound for five subdomain counts. Outputs include a vector PDF, a 600 dpi PNG and a preview. The common factor in the stiffness matrix cancels from all relative energies.
 
 ```python
 import numpy as np
@@ -5427,22 +5425,22 @@ from matplotlib.ticker import ScalarFormatter
 
 font = ("Times New Roman" if "Times New Roman" in matplotlib.font_manager.get_font_names()
         else "STIXGeneral")
-plt.rcParams.update({"font.family":font, "mathtext.fontset":"stix", "font.size":14,
-    "axes.titlesize":16, "axes.labelsize":15, "xtick.labelsize":13, "ytick.labelsize":13,
-    "legend.fontsize":13, "text.color":"#182531", "pdf.fonttype":42,
-    "axes.spines.right":False, "axes.spines.top":False, "axes.edgecolor":"#46505a",
-    "axes.labelcolor":"#182331", "axes.titlepad":13, "xtick.color":"#36424b",
-    "ytick.color":"#36424b", "axes.labelpad":6, "axes.linewidth":0.8,
-    "lines.solid_capstyle":"round", "legend.handlelength":2.9})
-fig, axes = plt.subplots(1, 3, figsize=(15.35,4.75))
-fig.subplots_adjust(left=.063, right=.975, bottom=.305, top=.85, wspace=.414)
+plt.rcParams.update({"font.family":font, "mathtext.fontset":"stix", "font.size":8,
+    "axes.titlesize":9, "axes.titleweight":"normal", "axes.labelsize":8.5,
+    "xtick.labelsize":7.5, "ytick.labelsize":7.5, "legend.fontsize":8,
+    "pdf.fonttype":42, "axes.spines.right":False, "axes.spines.top":False,
+    "axes.labelpad":3.5, "axes.linewidth":.65, "lines.solid_capstyle":"round",
+    "xtick.major.pad":2.3, "ytick.major.pad":2.3, "legend.handlelength":2.3,
+    "legend.handletextpad":.55, "legend.columnspacing":1.8})
+fig, axes = plt.subplots(1, 3, figsize=(7.2,2.72),dpi=160)
+fig.subplots_adjust(left=.079,right=.971,bottom=.319,top=.863,wspace=.57)
 a,b,c = axes
 fast, plain, grey = "#096699", "#b64a19", "#49505c"
-one = dict(color=plain,ls="-",marker="o",ms=5,mew=1.2,lw=1.8,mfc="white")
-two = dict(color=fast,ls="-",marker="s",ms=5,mew=1.2,lw=1.8,mfc="white")
-target, = a.plot(x,u,lw=3.3,color=grey,label="Global FEM")
-a.plot(x,fields[0,5],markevery=16,**one)
-a.plot(x,fields[1,5],markevery=16,**two)
+one = dict(color=plain,ls="-",marker="o",ms=3.1,mew=.8,lw=1.1,mfc="white")
+two = dict(color=fast,ls="-",marker="s",ms=3.1,mew=.8,lw=1.1,mfc="white")
+target, = a.plot(x,u,lw=1.85,color=grey,label="Global FEM")
+a.plot(x,fields[0,5],markevery=32,**one)
+a.plot(x,fields[1,5],markevery=32,**two)
 a.set(xlim=(-.016,1.016),ylim=(-.04,1.08),xticks=np.arange(0,1.1,.25),
       xlabel=r"Position $x$",ylabel=r"Displacement $u_h$")
 j = np.arange(11)
@@ -5452,29 +5450,27 @@ b.set(xlim=(-.3,10.3),ylim=(1e-5,2.5),yticks=10.**np.arange(-5,1,1),
       xticks=np.arange(0,11,2),xlabel=r"Sweep $j$",ylabel=r"Relative energy $E_j/E_0$")
 c.set_xscale("log",base=2)
 c.plot(sizes,slow,**one)
-lower, = c.plot(sizes,1-20/sizes,"--",color=plain,lw=1.55,label="One-level lower bound")
+lower, = c.plot(sizes,1-20/sizes,"--",color=plain,lw=.95,label="One-level lower bound")
 c.set(xticks=sizes, xlim=(28,590),ylim=(.31,1.05),xlabel=r"Number of subdomains $B$",
       ylabel=r"Relative energy $E_5/E_0$")
 c.xaxis.set_major_formatter(ScalarFormatter())
-for i,(ax,title) in enumerate(zip(axes,["Solution after five sweeps","Error on 128 subdomains","One level after five sweeps"])):
-    ax.annotate(f"({chr(97+i)})", (0,1), (-8,13), xycoords="axes fraction",
-                textcoords="offset points", ha="left", va="baseline", fontsize=16, weight="bold")
-    ax.annotate(title, (.55,1), (0,13), xycoords="axes fraction",
-                textcoords="offset points", ha="center", va="baseline", fontsize=16, weight="normal")
-    ax.set_axisbelow(True)
-    ax.grid(axis="y",lw=.6,color="#d9e0e5")
-    ax.tick_params(length=3.3,labelsize=13)
-fig.legend(handles=[target,line1,line2,lower],loc="lower center",ncol=4,
-           frameon=False,bbox_to_anchor=(.5,.021),columnspacing=2.75)
+titles = ["Field at sweep 5", "Error decay", "One level at sweep 5"]
+headers = []
+for tag, ax, title in zip("abc", axes, titles):
+    ax.tick_params(length=2.6,width=.65)
+    ax.tick_params(which="minor",length=1.4,width=.45)
+    label = ax.set_title(f"({tag})  {title}", loc="left", pad=6, y=1)
+    headers.append(label)
+fig.legend(handles=[target,line1,line2,lower], loc="lower center",
+           ncol=4, frameon=False, bbox_to_anchor=(.5,.025), borderaxespad=0)
 fig.canvas.draw()
-for ax in axes:
-    tag, title = [o for o in ax.texts if isinstance(o, matplotlib.text.Annotation)
-                  and o.xy[1] == 1 and o.xy[0] in (0,.55)]
-    assert tag.get_window_extent().x1 + 8 < title.get_window_extent().x0
-    assert tag.get_size() == title.get_size() == 16
+for ax,label in zip(axes,headers):
+    box = label.get_window_extent()
+    assert abs(box.x0-ax.bbox.x0) < 1 and box.x1 < ax.bbox.x1
+    assert label.get_size() == 9 and label.get_weight() == "normal"
 fig.savefig("patches.pdf",metadata={"CreationDate":None,"ModDate":None})
 fig.savefig("patches.png",dpi=600)
-fig.savefig("preview.png",dpi=92)
+fig.savefig("patches-preview.png",dpi=190)
 plt.close(fig)
 ```
 
