@@ -1,0 +1,92 @@
+{
+  "DDM.Schur.energy_split": {
+    "source": "mathschur",
+    "locator": "Matrix.schur_complement_eq₁₁",
+    "relation": "direct_library_use",
+    "scope": "已有的分块配方，以实数对称正定系统实例化。"
+  },
+  "DDM.Projection.weak_solution": {
+    "source": "mathlax",
+    "locator": "IsCoercive.continuousLinearEquivOfBilin",
+    "relation": "direct_library_use",
+    "scope": "复用强制双线性型给出的连续线性等价，构造右端以向量表示的唯一解。"
+  },
+  "DDM.Projection.energy": {
+    "source": "mathproj",
+    "locator": "Submodule.norm_sq_eq_add_norm_sq_starProjection",
+    "relation": "direct_library_use",
+    "scope": "实内积情形，余量采用 correct 的记号。"
+  },
+  "DDM.Projection.cea": {
+    "source": "cea",
+    "locator": "Annales de l’Institut Fourier 14 (2)",
+    "relation": "modern_form",
+    "scope": "现代抽象准最优性推导，未逐条翻译 1964 年原文。"
+  },
+  "DDM.Many.Splitting": {
+    "source": "tw",
+    "locator": "Ch. 2 · Assumption 2.2, p. 40",
+    "relation": "specialization",
+    "scope": "有限子空间和同一能量内积的精确校正版本。"
+  },
+  "DDM.Many.parallel_limit": {
+    "source": "xu",
+    "locator": "§4.1 · Theorem 4.1 与 Corollary 4.2",
+    "relation": "related_model",
+    "scope": "从空间个数导出平均加法步的充分界，没有复现原文的条件数常数。"
+  },
+  "DDM.Many.sequential_limit": {
+    "source": "xu",
+    "locator": "§4.1 · Theorem 4.4",
+    "relation": "related_model",
+    "scope": "精确投影和一般有限列表，采用不同的计数界。"
+  },
+  "DDM.Coupling.overlap_worst": {
+    "source": "ov",
+    "locator": "Algorithm 1 · steps 7–14",
+    "relation": "reduced_model",
+    "scope": "一维仿射延拓，扰动第一道传值，省略时间推进和额外松弛。"
+  },
+  "DDM.Coupling.dn_worst": {
+    "source": "no",
+    "locator": "§2.3 · Algorithm 1 与式 (26)",
+    "relation": "reduced_model",
+    "scope": "离散标量反力偏差和固定松弛。未覆盖应力恢复、动态子域和牵引离散化。"
+  },
+  "FEMNO.stopped": {
+    "source": "no",
+    "locator": "§2.3 · 式 (27)",
+    "relation": "motivating_question",
+    "scope": "检查一维松弛更新恰好停止时的残差。论文采用全场增量容差。"
+  },
+  "DDM.Acceleration.iqn_eq_secant": {
+    "source": "iqn",
+    "locator": "§4 · (11a,b)",
+    "relation": "specialization",
+    "scope": "一列非退化的残差差与输出差。"
+  },
+  "DDM.Multisecant.accounting": {
+    "source": "iqn",
+    "locator": "§4 · (11a,b)",
+    "relation": "derived_with_perturbations",
+    "scope": "沿用历史列定义，另外引入当前偏差和历史不一致。"
+  },
+  "DDM.MatrixEnergy.rescaling": {
+    "source": "ingrad",
+    "locator": "Introduction · Different models of inexactness",
+    "relation": "convention_comparison",
+    "scope": "与相对真梯度定义对照，证明一条本项目内的缩放恒等式。"
+  },
+  "DDM.Sensitivity.local_lip": {
+    "source": "mean",
+    "locator": "Convex.norm_image_sub_le_of_norm_fderiv_le",
+    "relation": "direct_library_use",
+    "scope": "以零中心闭球实例化凸集上的平均值不等式。"
+  },
+  "DDM.Sensitivity.dn_limit_jac": {
+    "source": "mean",
+    "locator": "Convex.norm_image_sub_le_of_norm_deriv_le",
+    "relation": "direct_library_use",
+    "scope": "获得全局实标量的斜率控制后调用本库 D–N 收敛定理。"
+  }
+}

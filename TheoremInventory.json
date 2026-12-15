@@ -224,6 +224,7 @@
         "aitken"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "标量、非零割线分母及未滤波的单列历史下，IQN–ILS 可化成割线法。",
@@ -262,6 +263,7 @@
         "aitken"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "标量、非零割线分母及未滤波的单列历史下，IQN–ILS 可化成割线法。",
@@ -303,6 +305,7 @@
         "aitken"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "标量、非零割线分母及未滤波的单列历史下，IQN–ILS 可化成割线法。",
@@ -342,6 +345,7 @@
         "aitken"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "标量、非零割线分母及未滤波的单列历史下，IQN–ILS 可化成割线法。",
@@ -382,6 +386,7 @@
         "aitken"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "标量、非零割线分母及未滤波的单列历史下，IQN–ILS 可化成割线法。",
@@ -417,6 +422,7 @@
         "aitken"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "标量、非零割线分母及未滤波的单列历史下，IQN–ILS 可化成割线法。",
@@ -453,6 +459,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "检验固定点对应的反力平衡。代理偏差会改变固定点满足的方程。",
@@ -519,6 +526,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "按本轮提议修正的能量验收代理误差。通过则采用，超限则退回准确求解。",
@@ -584,6 +592,7 @@
         "ov"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "两个相反斜率的线性映射给出必要性，三角不等式给出充分性。",
@@ -628,6 +637,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先给 D 侧位移，再由 N 侧反算位移。重叠分支顺序传递两次位移。",
@@ -671,6 +681,7 @@
         "ov"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "两个相反斜率的线性映射给出必要性，三角不等式给出充分性。",
@@ -719,6 +730,7 @@
         "ov"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "两个相反斜率的线性映射给出必要性，三角不等式给出充分性。",
@@ -765,6 +777,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先给 D 侧位移，再由 N 侧反算位移。重叠分支顺序传递两次位移。",
@@ -817,6 +830,7 @@
         "ov"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "分别考察非重叠反力误差和重叠位移误差。这里的 L 是对所有输入对成立的斜率界。",
@@ -856,6 +870,7 @@
         "mathlimit"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "每步扰动都可能不同。即使始终有界，迭代也可能振荡。",
@@ -890,6 +905,7 @@
         "mathlimit"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "对步数归纳并合并几何和。若扰动随步数变化，这个界本身无法推出单一极限。",
@@ -927,6 +943,7 @@
         "mathlimit"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "每步扰动都可能不同。即使始终有界，迭代也可能振荡。",
@@ -963,6 +980,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "固定界面位移，先消去内部自由度。正定性保证恢复唯一，界面的能量取到最小值。",
@@ -1011,6 +1029,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "固定界面位移，先消去内部自由度。正定性保证恢复唯一，界面的能量取到最小值。",
@@ -1054,6 +1073,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "固定界面位移，先消去内部自由度。正定性保证恢复唯一，界面的能量取到最小值。",
@@ -1095,7 +1115,13 @@
         "xz",
         "mathproj"
       ],
-      "source_status": "background_only",
+      "source_status": "specialization",
+      "crosswalk": {
+        "source": "tw",
+        "locator": "Ch. 2 · Assumption 2.2, p. 40",
+        "relation": "specialization",
+        "scope": "有限子空间和同一能量内积的精确校正版本。"
+      },
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "稳定分解给出同步和顺序两种校正的几何充分界，列表中允许重复编号。",
@@ -1138,6 +1164,7 @@
         "mathproj"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "稳定分解给出同步和顺序两种校正的几何充分界，列表中允许重复编号。",
@@ -1181,6 +1208,7 @@
         "mathproj"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "稳定分解给出同步和顺序两种校正的几何充分界，列表中允许重复编号。",
@@ -1221,6 +1249,7 @@
         "xz"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "以给定的内积计量能量，逐次扣除两个子空间上的正交投影。",
@@ -1276,6 +1305,7 @@
         "tw"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "每个向量有受控的双空间分解，可推出半步加法校正和逐次校正的收敛。",
@@ -1315,6 +1345,7 @@
         "mathproj"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "稳定分解给出同步和顺序两种校正的几何充分界，列表中允许重复编号。",
@@ -1355,6 +1386,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "按本轮提议修正的能量验收代理误差。通过则采用，超限则退回准确求解。",
@@ -1394,6 +1426,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "按本轮提议修正的能量验收代理误差。通过则采用，超限则退回准确求解。",
@@ -1433,6 +1466,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "按本轮提议修正的能量验收代理误差。通过则采用，超限则退回准确求解。",
@@ -1473,6 +1507,7 @@
         "tw"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "基于给定的正实谱区间。独立误差模态用共同增益，Robin 分支单独讨论一个反射系数。",
@@ -1513,6 +1548,7 @@
         "tw"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "基于给定的正实谱区间。独立误差模态用共同增益，Robin 分支单独讨论一个反射系数。",
@@ -1555,6 +1591,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "真实残差由最小二乘剩余量、当前误差及历史列不一致共同决定，无须假定历史列满秩。",
@@ -1596,6 +1633,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "真实残差由最小二乘剩余量、当前误差及历史列不一致共同决定，无须假定历史列满秩。",
@@ -1640,6 +1678,7 @@
         "tw"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "每个向量有受控的双空间分解，可推出半步加法校正和逐次校正的收敛。",
@@ -1683,6 +1722,7 @@
         "xz"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "以给定的内积计量能量，逐次扣除两个子空间上的正交投影。",
@@ -1722,7 +1762,13 @@
         "xu",
         "xz"
       ],
-      "source_status": "background_only",
+      "source_status": "direct_library_use",
+      "crosswalk": {
+        "source": "mathlax",
+        "locator": "IsCoercive.continuousLinearEquivOfBilin",
+        "relation": "direct_library_use",
+        "scope": "复用强制双线性型给出的连续线性等价，构造右端以向量表示的唯一解。"
+      },
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "复用 Mathlib 的 Lax–Milgram 等价，用逆映射构造解，再用单射性证唯一。",
@@ -1759,6 +1805,7 @@
         "deep"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "保留最近一次准确的界面反力。新候选仅预测从该点到当前位移的反力增量。未通过上界检验时刷新缓存。",
@@ -1814,6 +1861,7 @@
         "deep"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "保留最近一次准确的界面反力。新候选仅预测从该点到当前位移的反力增量。未通过上界检验时刷新缓存。",
@@ -1857,6 +1905,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "固定界面位移，先消去内部自由度。正定性保证恢复唯一，界面的能量取到最小值。",
@@ -1900,6 +1949,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "固定界面位移，先消去内部自由度。正定性保证恢复唯一，界面的能量取到最小值。",
@@ -1942,7 +1992,13 @@
         "no",
         "ov"
       ],
-      "source_status": "background_only",
+      "source_status": "direct_library_use",
+      "crosswalk": {
+        "source": "mean",
+        "locator": "Convex.norm_image_sub_le_of_norm_fderiv_le",
+        "relation": "direct_library_use",
+        "scope": "以零中心闭球实例化凸集上的平均值不等式。"
+      },
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "闭球内的一致导数界可以给出局部收敛证明。仅靠输出幅值小和单点精确，无法排除局部放大。",
@@ -1980,6 +2036,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "不要求可对角化。对每个测试方向构造径向扰动，得到全体允许误差的精确判据。",
@@ -2022,6 +2079,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "不要求可对角化。对每个测试方向构造径向扰动，得到全体允许误差的精确判据。",
@@ -2062,6 +2120,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "不要求可对角化。对每个测试方向构造径向扰动，得到全体允许误差的精确判据。",
@@ -2096,6 +2155,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "用参考离散模型的残差验收。要求后备步能达到指定缩减比例。",
@@ -2136,6 +2196,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "用参考离散模型的残差验收。要求后备步能达到指定缩减比例。",
@@ -2174,6 +2235,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "固定偏差令代理停止更新。真残差会拒绝该点，后备步使残差平方缩小到原来的 1/16。",
@@ -2218,6 +2280,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "固定偏差令代理停止更新。真残差会拒绝该点，后备步使残差平方缩小到原来的 1/16。",
@@ -2260,6 +2323,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先给 D 侧位移，再由 N 侧反算位移。重叠分支顺序传递两次位移。",
@@ -2295,6 +2359,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先给 D 侧位移，再由 N 侧反算位移。重叠分支顺序传递两次位移。",
@@ -2332,6 +2397,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先给 D 侧位移，再由 N 侧反算位移。重叠分支顺序传递两次位移。",
@@ -2373,6 +2439,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先给 D 侧位移，再由 N 侧反算位移。重叠分支顺序传递两次位移。",
@@ -2423,6 +2490,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先给 D 侧位移，再由 N 侧反算位移。重叠分支顺序传递两次位移。",
@@ -2460,6 +2528,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先给 D 侧位移，再由 N 侧反算位移。重叠分支顺序传递两次位移。",
@@ -2494,6 +2563,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先给 D 侧位移，再由 N 侧反算位移。重叠分支顺序传递两次位移。",
@@ -2534,6 +2604,7 @@
         "aitken"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "标量、非零割线分母及未滤波的单列历史下，IQN–ILS 可化成割线法。",
@@ -2573,6 +2644,7 @@
         "aitken"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "标量、非零割线分母及未滤波的单列历史下，IQN–ILS 可化成割线法。",
@@ -2616,6 +2688,7 @@
         "aitken"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "标量、非零割线分母及未滤波的单列历史下，IQN–ILS 可化成割线法。",
@@ -2656,6 +2729,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "检验固定点对应的反力平衡。代理偏差会改变固定点满足的方程。",
@@ -2712,6 +2786,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "按本轮提议修正的能量验收代理误差。通过则采用，超限则退回准确求解。",
@@ -2760,6 +2835,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "按本轮提议修正的能量验收代理误差。通过则采用，超限则退回准确求解。",
@@ -2804,6 +2880,7 @@
         "deep"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "保留最近一次准确的界面反力。新候选仅预测从该点到当前位移的反力增量。未通过上界检验时刷新缓存。",
@@ -2846,6 +2923,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "一个基准子域全界面正定，其余贡献可以半正定。所有贡献已经写在同一界面坐标中。",
@@ -2883,6 +2961,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先给 D 侧位移，再由 N 侧反算位移。重叠分支顺序传递两次位移。",
@@ -2943,6 +3022,7 @@
         "ov"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "两个相反斜率的线性映射给出必要性，三角不等式给出充分性。",
@@ -2983,6 +3063,7 @@
         "ov"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "两个相反斜率的线性映射给出必要性，三角不等式给出充分性。",
@@ -3024,6 +3105,7 @@
         "mathlimit"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "每步扰动都可能不同。即使始终有界，迭代也可能振荡。",
@@ -3066,7 +3148,13 @@
         "xu",
         "xz"
       ],
-      "source_status": "background_only",
+      "source_status": "direct_library_use",
+      "crosswalk": {
+        "source": "mathproj",
+        "locator": "Submodule.norm_sq_eq_add_norm_sq_starProjection",
+        "relation": "direct_library_use",
+        "scope": "实内积情形，余量采用 correct 的记号。"
+      },
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "以给定的内积计量能量，逐次扣除两个子空间上的正交投影。",
@@ -3111,6 +3199,7 @@
         "xz"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "以给定的内积计量能量，逐次扣除两个子空间上的正交投影。",
@@ -3156,6 +3245,7 @@
         "mathproj"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "稳定分解给出同步和顺序两种校正的几何充分界，列表中允许重复编号。",
@@ -3199,6 +3289,7 @@
         "mathproj"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "稳定分解给出同步和顺序两种校正的几何充分界，列表中允许重复编号。",
@@ -3240,6 +3331,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "按本轮提议修正的能量验收代理误差。通过则采用，超限则退回准确求解。",
@@ -3286,6 +3378,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "按本轮提议修正的能量验收代理误差。通过则采用，超限则退回准确求解。",
@@ -3329,6 +3422,7 @@
         "tw"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "基于给定的正实谱区间。独立误差模态用共同增益，Robin 分支单独讨论一个反射系数。",
@@ -3368,6 +3462,7 @@
         "tw"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "基于给定的正实谱区间。独立误差模态用共同增益，Robin 分支单独讨论一个反射系数。",
@@ -3407,6 +3502,7 @@
         "tw"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "基于给定的正实谱区间。独立误差模态用共同增益，Robin 分支单独讨论一个反射系数。",
@@ -3448,6 +3544,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "真实残差由最小二乘剩余量、当前误差及历史列不一致共同决定，无须假定历史列满秩。",
@@ -3491,6 +3588,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "真实残差由最小二乘剩余量、当前误差及历史列不一致共同决定，无须假定历史列满秩。",
@@ -3535,6 +3633,7 @@
         "tw"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "将两个局部配方界相加，用稳定分解消去分量范数。",
@@ -3578,6 +3677,7 @@
         "tw"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "每个向量有受控的双空间分解，可推出半步加法校正和逐次校正的收敛。",
@@ -3623,7 +3723,13 @@
         "xu",
         "xz"
       ],
-      "source_status": "background_only",
+      "source_status": "modern_form",
+      "crosswalk": {
+        "source": "cea",
+        "locator": "Annales de l’Institut Fourier 14 (2)",
+        "relation": "modern_form",
+        "scope": "现代抽象准最优性推导，未逐条翻译 1964 年原文。"
+      },
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "正交性消去测试方向 vₕ−uₕ，再以强制性和有界性夹住误差，单列零误差情形。",
@@ -3662,6 +3768,7 @@
         "deep"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "保留最近一次准确的界面反力。新候选仅预测从该点到当前位移的反力增量。未通过上界检验时刷新缓存。",
@@ -3708,6 +3815,7 @@
         "deep"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "保留最近一次准确的界面反力。新候选仅预测从该点到当前位移的反力增量。未通过上界检验时刷新缓存。",
@@ -3751,6 +3859,7 @@
         "deep"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "保留最近一次准确的界面反力。新候选仅预测从该点到当前位移的反力增量。未通过上界检验时刷新缓存。",
@@ -3795,6 +3904,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "固定界面位移，先消去内部自由度。正定性保证恢复唯一，界面的能量取到最小值。",
@@ -3836,6 +3946,7 @@
         "ov"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "闭球内的一致导数界可以给出局部收敛证明。仅靠输出幅值小和单点精确，无法排除局部放大。",
@@ -3881,6 +3992,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "不要求可对角化。对每个测试方向构造径向扰动，得到全体允许误差的精确判据。",
@@ -3916,6 +4028,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "用参考离散模型的残差验收。要求后备步能达到指定缩减比例。",
@@ -3950,6 +4063,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "固定偏差令代理停止更新。真残差会拒绝该点，后备步使残差平方缩小到原来的 1/16。",
@@ -3997,6 +4111,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先给 D 侧位移，再由 N 侧反算位移。重叠分支顺序传递两次位移。",
@@ -4038,6 +4153,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先给 D 侧位移，再由 N 侧反算位移。重叠分支顺序传递两次位移。",
@@ -4078,6 +4194,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先给 D 侧位移，再由 N 侧反算位移。重叠分支顺序传递两次位移。",
@@ -4118,6 +4235,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先给 D 侧位移，再由 N 侧反算位移。重叠分支顺序传递两次位移。",
@@ -4161,6 +4279,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先给 D 侧位移，再由 N 侧反算位移。重叠分支顺序传递两次位移。",
@@ -4208,7 +4327,13 @@
         "iqn",
         "aitken"
       ],
-      "source_status": "background_only",
+      "source_status": "specialization",
+      "crosswalk": {
+        "source": "iqn",
+        "locator": "§4 · (11a,b)",
+        "relation": "specialization",
+        "scope": "一列非退化的残差差与输出差。"
+      },
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "标量、非零割线分母及未滤波的单列历史下，IQN–ILS 可化成割线法。",
@@ -4252,6 +4377,7 @@
         "aitken"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "标量、非零割线分母及未滤波的单列历史下，IQN–ILS 可化成割线法。",
@@ -4292,6 +4418,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "检验固定点对应的反力平衡。代理偏差会改变固定点满足的方程。",
@@ -4337,6 +4464,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "按本轮提议修正的能量验收代理误差。通过则采用，超限则退回准确求解。",
@@ -4388,6 +4516,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "按本轮提议修正的能量验收代理误差。通过则采用，超限则退回准确求解。",
@@ -4429,6 +4558,7 @@
         "ov"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "分别考察非重叠反力误差和重叠位移误差。这里的 L 是对所有输入对成立的斜率界。",
@@ -4474,6 +4604,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先给 D 侧位移，再由 N 侧反算位移。重叠分支顺序传递两次位移。",
@@ -4520,6 +4651,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "真解处偏差为零，代入后一步误差反向且绝对值翻倍。",
@@ -4560,6 +4692,7 @@
         "ov"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "两个相反斜率的线性映射给出必要性，三角不等式给出充分性。",
@@ -4599,6 +4732,7 @@
         "ov"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "两个相反斜率的线性映射给出必要性，三角不等式给出充分性。",
@@ -4641,6 +4775,7 @@
         "ov"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "两个相反斜率的线性映射给出必要性，三角不等式给出充分性。",
@@ -4682,6 +4817,7 @@
         "ov"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "两个相反斜率的线性映射给出必要性，三角不等式给出充分性。",
@@ -4726,6 +4862,7 @@
         "ov"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "三角不等式证明充分性。在 0 与 1 上代入两条相反斜率的直线证明必要性。",
@@ -4772,6 +4909,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "代入松弛更新，所有初值一步落到同一错误位置。",
@@ -4814,6 +4952,7 @@
         "mathproj"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "稳定分解给出同步和顺序两种校正的几何充分界，列表中允许重复编号。",
@@ -4855,6 +4994,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "固定界面位移，先消去内部自由度。正定性保证恢复唯一，界面的能量取到最小值。",
@@ -4901,6 +5041,7 @@
         "mathproj"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "稳定分解给出同步和顺序两种校正的几何充分界，列表中允许重复编号。",
@@ -4944,6 +5085,7 @@
         "xz"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "以给定的内积计量能量，逐次扣除两个子空间上的正交投影。",
@@ -4987,6 +5129,7 @@
         "xz"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "以给定的内积计量能量，逐次扣除两个子空间上的正交投影。",
@@ -5029,6 +5172,7 @@
         "mathproj"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "稳定分解给出同步和顺序两种校正的几何充分界，列表中允许重复编号。",
@@ -5076,6 +5220,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "按本轮提议修正的能量验收代理误差。通过则采用，超限则退回准确求解。",
@@ -5121,6 +5266,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "按本轮提议修正的能量验收代理误差。通过则采用，超限则退回准确求解。",
@@ -5164,6 +5310,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "正因子保证严格小于一，展开 (1−η−ω)²≥0 验证非负。",
@@ -5204,6 +5351,7 @@
         "tw"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "两条单调相反的直线在最优参数处相等。左右各用一条直线给出下界。",
@@ -5242,6 +5390,7 @@
         "tw"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "基于给定的正实谱区间。独立误差模态用共同增益，Robin 分支单独讨论一个反射系数。",
@@ -5283,6 +5432,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "真实残差由最小二乘剩余量、当前误差及历史列不一致共同决定，无须假定历史列满秩。",
@@ -5321,7 +5471,13 @@
         "iqn",
         "no"
       ],
-      "source_status": "background_only",
+      "source_status": "derived_with_perturbations",
+      "crosswalk": {
+        "source": "iqn",
+        "locator": "§4 · (11a,b)",
+        "relation": "derived_with_perturbations",
+        "scope": "沿用历史列定义，另外引入当前偏差和历史不一致。"
+      },
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "真实残差由最小二乘剩余量、当前误差及历史列不一致共同决定，无须假定历史列满秩。",
@@ -5367,6 +5523,7 @@
         "deep"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "保留最近一次准确的界面反力。新候选仅预测从该点到当前位移的反力增量。未通过上界检验时刷新缓存。",
@@ -5413,7 +5570,13 @@
         "tw",
         "sub"
       ],
-      "source_status": "background_only",
+      "source_status": "direct_library_use",
+      "crosswalk": {
+        "source": "mathschur",
+        "locator": "Matrix.schur_complement_eq₁₁",
+        "relation": "direct_library_use",
+        "scope": "已有的分块配方，以实数对称正定系统实例化。"
+      },
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "固定界面位移，先消去内部自由度。正定性保证恢复唯一，界面的能量取到最小值。",
@@ -5459,6 +5622,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "固定界面位移，先消去内部自由度。正定性保证恢复唯一，界面的能量取到最小值。",
@@ -5503,6 +5667,7 @@
         "ov"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "闭球内的一致导数界可以给出局部收敛证明。仅靠输出幅值小和单点精确，无法排除局部放大。",
@@ -5544,6 +5709,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "不要求可对角化。对每个测试方向构造径向扰动，得到全体允许误差的精确判据。",
@@ -5587,6 +5753,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "用参考离散模型的残差验收。要求后备步能达到指定缩减比例。",
@@ -5624,6 +5791,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "用参考离散模型的残差验收。要求后备步能达到指定缩减比例。",
@@ -5674,6 +5842,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "固定偏差令代理停止更新。真残差会拒绝该点，后备步使残差平方缩小到原来的 1/16。",
@@ -5726,6 +5895,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "固定偏差令代理停止更新。真残差会拒绝该点，后备步使残差平方缩小到原来的 1/16。",
@@ -5770,6 +5940,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "固定偏差令代理停止更新。真残差会拒绝该点，后备步使残差平方缩小到原来的 1/16。",
@@ -5812,6 +5983,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先给 D 侧位移，再由 N 侧反算位移。重叠分支顺序传递两次位移。",
@@ -5858,6 +6030,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先给 D 侧位移，再由 N 侧反算位移。重叠分支顺序传递两次位移。",
@@ -5902,6 +6075,7 @@
         "ov"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "分别考察非重叠反力误差和重叠位移误差。这里的 L 是对所有输入对成立的斜率界。",
@@ -5941,6 +6115,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "左右两个传递因子都在开区间 (0,1)，相乘即得一次完整顺序扫的因子。",
@@ -5986,6 +6161,7 @@
         "aitken"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "标量、非零割线分母及未滤波的单列历史下，IQN–ILS 可化成割线法。",
@@ -6029,6 +6205,7 @@
         "aitken"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先把单列 IQN 化为残差割线，再化简分母和分子。",
@@ -6072,6 +6249,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "检验固定点对应的反力平衡。代理偏差会改变固定点满足的方程。",
@@ -6114,6 +6292,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "消去非零松弛系数，利用 N⁻¹ 单射。偏差为零时才还原真实平衡。",
@@ -6156,6 +6335,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "按本轮提议修正的能量验收代理误差。通过则采用，超限则退回准确求解。",
@@ -6200,6 +6380,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "按本轮提议修正的能量验收代理误差。通过则采用，超限则退回准确求解。",
@@ -6248,6 +6429,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "按本轮提议修正的能量验收代理误差。通过则采用，超限则退回准确求解。",
@@ -6290,6 +6472,7 @@
         "ov"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "分别考察非重叠反力误差和重叠位移误差。这里的 L 是对所有输入对成立的斜率界。",
@@ -6334,6 +6517,7 @@
         "ov"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "闭球内的一致导数界可以给出局部收敛证明。仅靠输出幅值小和单点精确，无法排除局部放大。",
@@ -6379,7 +6563,13 @@
         "tw",
         "no"
       ],
-      "source_status": "background_only",
+      "source_status": "motivating_question",
+      "crosswalk": {
+        "source": "no",
+        "locator": "§2.3 · 式 (27)",
+        "relation": "motivating_question",
+        "scope": "检查一维松弛更新恰好停止时的残差。论文采用全场增量容差。"
+      },
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先给 D 侧位移，再由 N 侧反算位移。重叠分支顺序传递两次位移。",
@@ -6418,6 +6608,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先给 D 侧位移，再由 N 侧反算位移。重叠分支顺序传递两次位移。",
@@ -6466,6 +6657,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先给 D 侧位移，再由 N 侧反算位移。重叠分支顺序传递两次位移。",
@@ -6509,6 +6701,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先给 D 侧位移，再由 N 侧反算位移。重叠分支顺序传递两次位移。",
@@ -6556,6 +6749,7 @@
         "ov"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "两个相反斜率的线性映射给出必要性，三角不等式给出充分性。",
@@ -6597,7 +6791,13 @@
         "no",
         "ov"
       ],
-      "source_status": "background_only",
+      "source_status": "reduced_model",
+      "crosswalk": {
+        "source": "ov",
+        "locator": "Algorithm 1 · steps 7–14",
+        "relation": "reduced_model",
+        "scope": "一维仿射延拓，扰动第一道传值，省略时间推进和额外松弛。"
+      },
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "最坏因子 β(α+L) 必须严格小于一。这里扰动的对象是位移。",
@@ -6643,6 +6843,7 @@
         "tw"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "基于给定的正实谱区间。独立误差模态用共同增益，Robin 分支单独讨论一个反射系数。",
@@ -6690,6 +6891,7 @@
         "mathproj"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "稳定分解给出同步和顺序两种校正的几何充分界，列表中允许重复编号。",
@@ -6738,6 +6940,7 @@
         "xz"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "以给定的内积计量能量，逐次扣除两个子空间上的正交投影。",
@@ -6781,6 +6984,7 @@
         "mathproj"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "稳定分解给出同步和顺序两种校正的几何充分界，列表中允许重复编号。",
@@ -6826,6 +7030,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "按本轮提议修正的能量验收代理误差。通过则采用，超限则退回准确求解。",
@@ -6869,7 +7074,13 @@
         "no",
         "sub"
       ],
-      "source_status": "background_only",
+      "source_status": "convention_comparison",
+      "crosswalk": {
+        "source": "ingrad",
+        "locator": "Introduction · Different models of inexactness",
+        "relation": "convention_comparison",
+        "scope": "与相对真梯度定义对照，证明一条本项目内的缩放恒等式。"
+      },
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "展开两组能量，右侧不等式的差是左侧差的 1−η² 倍。",
@@ -6911,6 +7122,7 @@
         "deep"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "保留最近一次准确的界面反力。新候选仅预测从该点到当前位移的反力增量。未通过上界检验时刷新缓存。",
@@ -6953,6 +7165,7 @@
         "tw"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "平方根处两端点正负平衡，两侧分别用参数单调性证最小。",
@@ -6993,6 +7206,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "由最优性推得剩余量为零，再用残差恒等式。只要求两个误差相抵。",
@@ -7037,6 +7251,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "对任意系数展开并合并线性项，再逐项用三角不等式。",
@@ -7080,6 +7295,7 @@
         "tw"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "每个向量有受控的双空间分解，可推出半步加法校正和逐次校正的收敛。",
@@ -7126,6 +7342,7 @@
         "deep"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "保留最近一次准确的界面反力。新候选仅预测从该点到当前位移的反力增量。未通过上界检验时刷新缓存。",
@@ -7175,6 +7392,7 @@
         "deep"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "保留最近一次准确的界面反力。新候选仅预测从该点到当前位移的反力增量。未通过上界检验时刷新缓存。",
@@ -7225,6 +7443,7 @@
         "deep"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "保留最近一次准确的界面反力。新候选仅预测从该点到当前位移的反力增量。未通过上界检验时刷新缓存。",
@@ -7269,6 +7488,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "固定界面位移，先消去内部自由度。正定性保证恢复唯一，界面的能量取到最小值。",
@@ -7313,6 +7533,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "检验固定点对应的反力平衡。代理偏差会改变固定点满足的方程。",
@@ -7360,6 +7581,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先对第一行左乘 A⁻¹，再代入第二行。反向把恢复出的内部向量代回两行。",
@@ -7404,6 +7626,7 @@
         "ov"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "闭球内的一致导数界可以给出局部收敛证明。仅靠输出幅值小和单点精确，无法排除局部放大。",
@@ -7445,6 +7668,7 @@
         "ov"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "在凸球内用平均值不等式。归纳保持迭代在球内，同时得到几何界，最后夹逼。",
@@ -7483,6 +7707,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "上界用三角不等式。对每个 v 选沿 Tv 反向的径向误差达到上界，Tv=0 另取线性误差。",
@@ -7520,6 +7745,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "用参考离散模型的残差验收。要求后备步能达到指定缩减比例。",
@@ -7571,6 +7797,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "固定偏差令代理停止更新。真残差会拒绝该点，后备步使残差平方缩小到原来的 1/16。",
@@ -7614,6 +7841,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "固定偏差令代理停止更新。真残差会拒绝该点，后备步使残差平方缩小到原来的 1/16。",
@@ -7655,6 +7883,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先给 D 侧位移，再由 N 侧反算位移。重叠分支顺序传递两次位移。",
@@ -7695,6 +7924,7 @@
         "aitken"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "加速到有偏仿射函数的根，代回原残差。",
@@ -7736,6 +7966,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "检验固定点对应的反力平衡。代理偏差会改变固定点满足的方程。",
@@ -7779,6 +8010,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "按本轮提议修正的能量验收代理误差。通过则采用，超限则退回准确求解。",
@@ -7820,7 +8052,13 @@
         "no",
         "ov"
       ],
-      "source_status": "background_only",
+      "source_status": "reduced_model",
+      "crosswalk": {
+        "source": "no",
+        "locator": "§2.3 · Algorithm 1 与式 (26)",
+        "relation": "reduced_model",
+        "scope": "离散标量反力偏差和固定松弛。未覆盖应力恢复、动态子域和牵引离散化。"
+      },
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "写成 qx+c−gb(x)，其中 g=ω/N。解 |1−g(D+N)|+gL<1 得两个严格不等式。",
@@ -7866,6 +8104,7 @@
         "ov"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "闭球内的一致导数界可以给出局部收敛证明。仅靠输出幅值小和单点精确，无法排除局部放大。",
@@ -7913,6 +8152,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先给 D 侧位移，再由 N 侧反算位移。重叠分支顺序传递两次位移。",
@@ -7959,6 +8199,7 @@
         "ov"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先证明 z 仍是不动点，再由几何衰减得极限。",
@@ -8005,6 +8246,7 @@
         "ov"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "把 α=β=(1−δ)/(1+δ) 代入一般判据并整理。",
@@ -8044,6 +8286,7 @@
         "tw"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "基于给定的正实谱区间。独立误差模态用共同增益，Robin 分支单独讨论一个反射系数。",
@@ -8086,7 +8329,13 @@
         "xz",
         "mathproj"
       ],
-      "source_status": "background_only",
+      "source_status": "related_model",
+      "crosswalk": {
+        "source": "xu",
+        "locator": "§4.1 · Theorem 4.1 与 Corollary 4.2",
+        "relation": "related_model",
+        "scope": "从空间个数导出平均加法步的充分界，没有复现原文的条件数常数。"
+      },
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "总投影能量至少为 ‖x‖²/C。由平方和界给出充分因子 1−1/(Cm)。",
@@ -8130,6 +8379,7 @@
         "xz"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "以给定的内积计量能量，逐次扣除两个子空间上的正交投影。",
@@ -8171,6 +8421,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "按本轮提议修正的能量验收代理误差。通过则采用，超限则退回准确求解。",
@@ -8215,6 +8466,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "展开能量，利用验收消去误差项，并用准确修正的能量控制原始误差。",
@@ -8257,6 +8509,7 @@
         "deep"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "将真实偏差拆成在线可测差值与线性近似误差。对两项使用平方和上界。",
@@ -8304,6 +8557,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "真实残差由最小二乘剩余量、当前误差及历史列不一致共同决定，无须假定历史列满秩。",
@@ -8347,6 +8601,7 @@
         "tw"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "平行四边形公式给出因子 1−1/(2C)，再用几何级数夹逼。",
@@ -8387,6 +8642,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "分离出非负的内部偏离能量，取调和延拓令其为零。",
@@ -8429,6 +8685,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先验证对称，再将非零界面向量调和延拓，利用整体二次型严格为正。",
@@ -8472,6 +8729,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "固定界面位移，先消去内部自由度。正定性保证恢复唯一，界面的能量取到最小值。",
@@ -8513,6 +8771,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "零点保持不动，逐步应用 Lipschitz 界，夹逼到零。",
@@ -8547,6 +8806,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "用参考离散模型的残差验收。要求后备步能达到指定缩减比例。",
@@ -8586,6 +8846,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "用参考离散模型的残差验收。要求后备步能达到指定缩减比例。",
@@ -8631,6 +8892,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "用参考离散模型的残差验收。要求后备步能达到指定缩减比例。",
@@ -8672,6 +8934,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "固定偏差令代理停止更新。真残差会拒绝该点，后备步使残差平方缩小到原来的 1/16。",
@@ -8715,6 +8978,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先给 D 侧位移，再由 N 侧反算位移。重叠分支顺序传递两次位移。",
@@ -8767,6 +9031,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "按本轮提议修正的能量验收代理误差。通过则采用，超限则退回准确求解。",
@@ -8813,6 +9078,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "按本轮提议修正的能量验收代理误差。通过则采用，超限则退回准确求解。",
@@ -8865,6 +9131,7 @@
         "ov"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "闭球内的一致导数界可以给出局部收敛证明。仅靠输出幅值小和单点精确，无法排除局部放大。",
@@ -8907,6 +9174,7 @@
         "ov"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "化简 G(x)=¼−bε(x)/4，用链式法则计算 ¼ 点导数。",
@@ -8949,6 +9217,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先给 D 侧位移，再由 N 侧反算位移。重叠分支顺序传递两次位移。",
@@ -8994,6 +9263,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先给 D 侧位移，再由 N 侧反算位移。重叠分支顺序传递两次位移。",
@@ -9040,6 +9310,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "先给 D 侧位移，再由 N 侧反算位移。重叠分支顺序传递两次位移。",
@@ -9084,7 +9355,13 @@
         "no",
         "ov"
       ],
-      "source_status": "background_only",
+      "source_status": "direct_library_use",
+      "crosswalk": {
+        "source": "mean",
+        "locator": "Convex.norm_image_sub_le_of_norm_deriv_le",
+        "relation": "direct_library_use",
+        "scope": "获得全局实标量的斜率控制后调用本库 D–N 收敛定理。"
+      },
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "把全局导数界转成 Lipschitz 界，应用已有 D–N 收缩结论。",
@@ -9127,6 +9404,7 @@
         "xz"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "以给定的内积计量能量，逐次扣除两个子空间上的正交投影。",
@@ -9168,6 +9446,7 @@
         "mathproj"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "稳定分解给出同步和顺序两种校正的几何充分界，列表中允许重复编号。",
@@ -9214,6 +9493,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "按本轮提议修正的能量验收代理误差。通过则采用，超限则退回准确求解。",
@@ -9260,6 +9540,7 @@
         "deep"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "保留最近一次准确的界面反力。新候选仅预测从该点到当前位移的反力增量。未通过上界检验时刷新缓存。",
@@ -9304,6 +9585,7 @@
         "deep"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "通过时复用缓存并证明真实偏差受控。拒绝时令实际偏差为零，保存准确反力。",
@@ -9363,6 +9645,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "用舒尔补正定性验证松弛算子可逆部分，再以静态凝聚等价式恢复原系统。",
@@ -9408,6 +9691,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "固定偏差令代理停止更新。真残差会拒绝该点，后备步使残差平方缩小到原来的 1/16。",
@@ -9454,6 +9738,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "固定偏差令代理停止更新。真残差会拒绝该点，后备步使残差平方缩小到原来的 1/16。",
@@ -9500,6 +9785,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "用参考离散模型的残差验收。要求后备步能达到指定缩减比例。",
@@ -9543,6 +9829,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "递推因子平方小于一时用 ε–N 估计。否则非零初始误差平方是所有步的下界。",
@@ -9597,6 +9884,7 @@
         "ov"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "若邻域内满足 r-Lipschitz，则导数绝对值至多为 r，与 2 矛盾。幅值与固定点由 amplitude、fixed 分别核验。",
@@ -9637,6 +9925,7 @@
         "tw"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "合并投影下界和逐次校正能量恒等式，用充分因子 1−1/(3C) 夹逼。",
@@ -9678,6 +9967,7 @@
         "mathproj"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "稳定分解给出同步和顺序两种校正的几何充分界，列表中允许重复编号。",
@@ -9720,6 +10010,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "按本轮提议修正的能量验收代理误差。通过则采用，超限则退回准确求解。",
@@ -9765,6 +10056,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "固定偏差令代理停止更新。真残差会拒绝该点，后备步使残差平方缩小到原来的 1/16。",
@@ -9816,6 +10108,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "用参考离散模型的残差验收。要求后备步能达到指定缩减比例。",
@@ -9862,6 +10155,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "取 δ=ηΛNx/(1−η)。每步验收取等，更新因子 1−ωΛ/(1−η) 的绝对值不小于一。",
@@ -9910,6 +10204,7 @@
         "mathproj"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "稳定分解给出同步和顺序两种校正的几何充分界，列表中允许重复编号。",
@@ -9954,6 +10249,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "按本轮提议修正的能量验收代理误差。通过则采用，超限则退回准确求解。",
@@ -10000,6 +10296,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "用参考离散模型的残差验收。要求后备步能达到指定缩减比例。",
@@ -10039,6 +10336,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "逐步选择候选或后备，归纳得到残差界，再由配方转为误差。几何收敛另需 ρ<1。",
@@ -10085,6 +10383,7 @@
         "mathproj"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "稳定分解给出同步和顺序两种校正的几何充分界，列表中允许重复编号。",
@@ -10130,6 +10429,7 @@
         "sub"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "任意候选经筛选都满足验收式。展开能量得到统一因子 q<1，结合平衡唯一性和几何极限。",
@@ -10179,6 +10479,7 @@
         "deep"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "归纳证明缓存一致性，用实际偏差构造每步均符合相对验收的迭代。复用矩阵收敛定理。",
@@ -10230,6 +10531,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "矩阵强单调常数为 3。后备步令两分量残差互换并缩小至四分之一，套用一般界。",
@@ -10282,7 +10584,13 @@
         "xz",
         "mathproj"
       ],
-      "source_status": "background_only",
+      "source_status": "related_model",
+      "crosswalk": {
+        "source": "xu",
+        "locator": "§4.1 · Theorem 4.4",
+        "relation": "related_model",
+        "scope": "精确投影和一般有限列表，采用不同的计数界。"
+      },
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "任一初始投影的平方不超过 k 倍整轮能量降幅。对 m 个指标求和，得到因子 1−1/(Cmk)。",
@@ -10324,6 +10632,7 @@
         "no"
       ],
       "source_status": "background_only",
+      "crosswalk": null,
       "source_theorem_number": null,
       "year": null,
       "proof_summary": "反力求和与矩阵装配交换。半正定矩阵求和后仍半正定，适用双侧闭环定理。",

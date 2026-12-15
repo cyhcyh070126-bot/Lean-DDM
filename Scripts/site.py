@@ -30,7 +30,8 @@ for n in nodes:
     k=entry[a]
     n.update(rank=graph["topological_order"].index(a),axioms=k["axioms"],type=k["type"],
              external=sorted((set(k["typeRefs"])|set(k["bodyRefs"]))-set(entry)),
-             code=named.get(a,{}).get("source_code"),review=review.get(a))
+             code=named.get(a,{}).get("source_code"),crosswalk=named.get(a,{}).get("crosswalk"),
+             review=review.get(a))
 pairs={}
 for edge in graph["edges"]:
     key=edge["source"],edge["target"]

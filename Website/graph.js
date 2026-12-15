@@ -36,9 +36,11 @@ function detail(id){
    (d?'':'<h3>本模块的主题公式</h3>')+'<div class="formula">'+esc(d?.formula??m.formula)+'</div>'+
    (d?'<h3>适用条件</h3><p>'+esc(d.assumptions)+'</p><h3>证明思路</h3>':'<h3>模块说明</h3>')+'<p>'+esc(d?.argument??m.desc)+'</p>')+
   '<details><summary>完整 Lean 类型与假设</summary><pre>'+esc(n.type)+'</pre></details>'+code+
+  (n.crosswalk?'<details><summary>逐条来源对照</summary>'+sourceCard(refs[n.crosswalk.source])+
+    '<h3>'+esc(n.crosswalk.locator)+'</h3><p>'+esc(n.crosswalk.scope)+'</p></details>':'')+
   rel('直接前提',up,true)+rel('直接使用它的声明',down)+
   '<details><summary>公理与外部常量</summary><p class="muted">公理 · '+esc(n.axioms.join('、')||'无')+'</p><pre>'+esc(n.external.join('\n')||'无外部引用')+'</pre></details>'+
-  '<details><summary>模块背景文献 · '+m.refs.length+'</summary><small>相关研究背景，尚未逐条对应原文定理编号。</small>'+join(m.refs.map(key=>sourceCard(refs[key])))+'</details>'+
+  '<details><summary>模块背景文献 · '+m.refs.length+'</summary><small>以下是模块级背景。原文与本声明的差异另见已录入的逐条来源对照。</small>'+join(m.refs.map(key=>sourceCard(refs[key])))+'</details>'+
   '<details><summary>本模块全部具名条目</summary>'+rn(ofModule(n.module).map(v=>v.id))+'</details>'+
   '<hr><div class="muted">Lean 4.36.0 · '+esc(commit.slice(0,7))+' · '+link(home+'Scripts/Audit.lean','审计脚本')+'</div>';
  panel.scrollTop=0;

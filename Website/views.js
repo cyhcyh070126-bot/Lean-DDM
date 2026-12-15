@@ -56,8 +56,8 @@ function tree(){
 }
 function concept(){
  start('从子域求解到误差控制','03 / Mathematical routes',[[concepts.length,'概念联系'],[Object.keys(modules).length,'模块']]);
- controls.innerHTML='<small>阅读顺序由研究者整理。点选模块后，可从右侧跳到真实证明。</small>';
- const pos={Schur:[110,70],Interface:[347,70],MatrixEnergy:[588,70],Assembly:[976,70],Refresh:[406,152],
+ controls.innerHTML='<small>箭头由人工整理。点选模块可跳转到 Lean 证明。</small>';
+ const pos={Schur:[110,70],Interface:[347,70],MatrixEnergy:[588,70],Assembly:[976,70],Refresh:[812,148],
   Guard:[660,222],Pair:[976,222],Bar:[347,259],Projection:[110,361],Stable:[110,511],
   Many:[110,662],Coupling:[660,388],Error:[347,673],Robust:[347,480],Modes:[660,673],
   Vector:[603,543],Sensitivity:[800,535],Acceleration:[1002,388],Multisecant:[1002,552]};

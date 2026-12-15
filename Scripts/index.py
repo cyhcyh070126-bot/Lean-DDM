@@ -89,6 +89,12 @@ def index():
     order=list(TopologicalSorter({k:sorted(v) for k,v in preds.items()}).static_order())
     reviews=data("Blueprint/review.json")
     assert set(reviews) <= named
+    alignment=data("Blueprint/sources.json")
+    assert set(alignment) <= named
+    for key,claim in alignment.items():
+        assert claim["source"] in refs
+        if claim["relation"]=="direct_library_use":
+            assert claim["locator"] in next(r["bodyRefs"] for r in raw if r["id"]==key)
     records=[]
     by_id={r["id"]:r for r in raw}
     labels={r["id"]:r for r in compact}
@@ -104,7 +110,8 @@ def index():
             source_code=chunk(r),axioms=r["axioms"],commit=evidence["commit"],
             verification_log="Verification/build.txt",replay="Verification/replay.txt",
             title_en=a.split(".")[-1],related_sources=sources,
-            source_status="background_only",source_theorem_number=None,year=None,
+            source_status=alignment.get(a,{}).get("relation","background_only"),
+            crosswalk=alignment.get(a),source_theorem_number=None,year=None,
             proof_summary=reviews[a]["argument"] if a in reviews else modules[module]["desc"],
             summary_scope="declaration" if a in reviews else "module",
             upstream=sorted(incoming[a]),downstream=sorted(outgoing[a])))
