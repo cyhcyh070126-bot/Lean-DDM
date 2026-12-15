@@ -2248,8 +2248,7 @@ $$
 
 Thus equality for **every** $d,j$ holds exactly when $a=b$ or $a+b=1$ (`LearnedRobin.pair_iff`). A single side can cancel even when $L_a$ is positive. At $a=1/2,d=1,j=-1$, the mixed residual is zero and the split loss is $1/2$. The paired identity cannot be applied across two distinct lagged training pairs without checking the data.
 
-<details>
-<summary>Invertibility, conditioning and loss minimization</summary>
+### Invertibility, conditioning and loss minimization
 
 Let $\Delta=a(1-b)+b(1-a)$. Direct elimination yields
 
@@ -2273,8 +2272,6 @@ $$
 $$
 
 The unique real minimizer is $a=j^2/(d^2+j^2)$. Taking $a_n=1/(n+2)$, $d=1,j=0$ gives $L_{a_n}\to0$ while the trace jump persists. With an interior margin, $L_a\ge e^2(d^2+j^2)$. This is a pointwise diagnostic. Shared parameters over a dataset couple several samples. See `minimizer`, `collapse` and `split_margin`.
-
-</details>
 
 ### A field estimate from delayed messages
 
