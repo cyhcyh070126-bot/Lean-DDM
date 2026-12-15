@@ -52,3 +52,12 @@
 - 数学提交 ac05d85。19 个数学模块，153 个具名定理加 81 个定义。428 项内核声明，1,371 条分类引用，合并为 962 对互异声明，6 条递归自引用另存。45 个逐命题说明，余下条目带精确源码与模块级说明。
 - 编译、公理审计和 19 次独立重放均通过。合成二维实验在同一载荷下，缓存版 16 步，刷新 8 次。单独核对训练和最终 Jacobian 的方向差分。所有轨迹仍做真实残差诊断，未测加速比。见 Experiments/README.md。
 - 离线页面增加四种数值轨迹，支持切换指标与 SVG 导出。node Scripts/ui.cjs --export 通过六个视图和两个窗口宽度的浏览器检查。待交叉验证完整 Linux 结果。
+
+## 第七轮检查 · 2026-12-15
+
+- 针对第六轮提出的离线条件，在数学提交 52168d0 增加 [block_certified 与 gram_certified](DDM/Refresh.lean)。N 正定时，对包含 N、误差块 P−D 和 β²N 的半正定矩阵，可以用特定向量的二次型直接推出所需误差界。Gram 分解给出另一项充分条件。模型来源沿用[第六轮文献线索](LiteratureSurvey.md)，本次推导未作首创性判断。
+- 19 个模块共 155 个具名定理、81 个具名定义。含辅助项共 430 条声明。内核提取出 1,377 条按类型与正文分类的引用，合并得 968 对直接依赖，6 条自引用单列。47 项已配逐条说明，15 项有原文或库声明对照，逐项文献回填尚未完成。
+- 为区分实数命题、存储数值和计算实现，采用 Python 精确有理数消元复查 4 个矩阵的正定性。7 + 7 + 7 + 14 个主元均为正。实验重新训练通过，结果见[四种闭环](Experiments/trace_results.json)。该检验不包含组装舍入、真实材料模型或网络计算误差的形式化认证。
+- 使用 `python Scripts/snapshot.py`、`python Scripts/atlas.py`、`python Scripts/site.py` 更新快照和图谱。`node Scripts/ui.cjs --export` 通过 6 个视图、2 种窗口宽度及导出测试。图谱和实验提交 7814598。[上一轮 Linux 检查](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49490311329)已通过。
+- 本轮 [Linux CI 7814598](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49491475986) 中的训练、编译、审计、重放及图谱一致性检查均通过。Windows 下再次执行 `python Scripts/verify.py --lean-bin ../work/toolchain/lean-4.36.0-windows/bin --train` 也通过，19 次单独回放均返回 0，内核公理闭包仅含 propext、Classical.choice、Quot.sound。见[复验步骤](Verification/README.md)。最终文档提交不更改数学源码或测试内容。
+- 下一步先把有理数 LDLᵀ 验算接入 Lean。随后在多个载荷和网格上区分真实诊断开销与缓存刷新开销，给出参考求解调用数、应力和时间对照。并行理论目标是离散解存在性、具体重叠网格的稳定分解、浮动子域上的兼容条件与 XZ 恒等式。详见[路线](ROADMAP.md)与[反例清单](DISCOVERY.md)。

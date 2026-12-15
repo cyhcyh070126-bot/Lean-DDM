@@ -1,4 +1,7 @@
-# 文献调查起点（待逐项核实原文及覆盖范围）
+# 文献调查起点
+
+这里保留初始线索。已查阅的论文、逐条对照和待核实事项见[文献调查](LiteratureSurvey.md)与[来源记录](Blueprint/sources.json)。
+
 - Hermann Amandus Schwarz：经典交替方法原始文献，追溯历史版本及现代证明。
 - Jinchao Xu, Iterative Methods by Space Decomposition and Subspace Correction (1992).
 - Xu 与 Zikatanov：子空间校正及交替投影恒等式相关论文。
