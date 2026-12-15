@@ -142,3 +142,5 @@ run_cmd do
 #print axioms DDM.SharpDN.dirichlet_neumann
 #print axioms DDM.XZ.strong_iff
 #print axioms DDM.XZ.dense_proper
+#print axioms DDM.MetricExample.optimal_step
+#print axioms DDM.MetricExample.transient
