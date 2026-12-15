@@ -31,3 +31,4 @@ public import DDM.MetricExample
 public import DDM.Slow
 public import DDM.Planes
 public import DDM.Obstruction
+public import DDM.Threshold

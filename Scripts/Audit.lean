@@ -151,3 +151,4 @@ run_cmd do
 #print axioms DDM.Planes.example_slow
 #print axioms DDM.Obstruction.failed_split
 #print axioms DDM.Obstruction.step_three
+#print axioms DDM.Threshold.step_two_insufficient

@@ -27,3 +27,11 @@ A=E+(A\cap E^\perp\cap F^\perp)
 ```
 
 fails. This is the obstruction reported in the correction. We do not require its auxiliary description of the whole orthogonal complement. The independent slow-orbit proof uses the operator norm and a sequence of perturbations.
+
+## Checking Step 2 as well
+
+On p. 31 the 1997 argument requires pairs of vectors with a prescribed lower bound $\alpha_j<1$ on each inner product. The bounds can vary arbitrarily and approach one. To avoid fixing a single schedule of bounds we use a subsequence of the even generators. This check is separate from verifying equation (4.13) for the original even spans.
+
+At index $k\ge0$ let $s=2k+2$ and divide $p_s,q_s$ by $\sqrt{s^2+1}$. Both resulting vectors are unit vectors and their inner product is $s^2/(s^2+1)$. Distinct pairs have disjoint supports. For each $j$ choose $k_j$ strictly increasing with $k_j>1/(1-\alpha_j)$. This gives more than the requested inner product. The new $E,F$ are the closed spans of the selected normalized sequences.
+
+Take $s=2k_0+2$ and $x=p_{s+1}$. It is orthogonal to every selected left generator and has positive inner product $1/\sqrt{s^2+1}$ with the first selected right generator. The same obstruction holds for these new spans. Thus the Step 2 inequalities, unit norms and orthogonality across pairs still do not justify the Step 3 decomposition. This conclusion concerns an implication between proof steps. The rate theorem is a separate statement.
