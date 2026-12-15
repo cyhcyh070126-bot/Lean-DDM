@@ -64,6 +64,8 @@ def verify():
         "MetricExample.optimal_step": ["SharpDN.optimal", "SharpDN.convergence_iff"],
         "Slow.arbitrarily_slow": ["XZ.strong_iff", "XZ.strict_iff", "Slow.perturb", "Slow.horizons"],
         "Planes.example_slow": ["ClosedSum.lift", "Planes.dense", "Planes.forced", "Slow.simultaneous"],
+        "Threshold.step_two_insufficient": ["Threshold.choose_indices", "Threshold.separate",
+                                            "Threshold.missed", "Obstruction.nonclosed"],
         "Obstruction.step_three": ["Obstruction.witness", "Obstruction.nonclosed",
                                    "Obstruction.recurrence", "ClosedSum.lift"],
         "MetricExample.transient": ["SharpDN.link", "MetricExample.data"],

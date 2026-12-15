@@ -2218,5 +2218,55 @@
     "formula": "A∩B={0}, A+B not closed, A≠(A∩B)+E+(A∩E⊥∩F⊥)",
     "argument": "Combine the intersection and nonclosedness results and reduce the original left-hand equality to the contradicted one.",
     "assumptions": "The closed spans A, B and the closed spans E, F of their even generators in the correction."
+  },
+  "DDM.Threshold.size": {
+    "formula": "s=2k+2",
+    "argument": "Translate between zero-based Lean lists of generators and positive mathematical labels.",
+    "assumptions": "Real sequence space and the two closed spans from Obstruction. Bounds may vary with the index and have no common gap below one."
+  },
+  "DDM.Threshold.factor": {
+    "formula": "c=1/√(s²+1)",
+    "argument": "Use the same positive scale for both vectors in a pair.",
+    "assumptions": "Real sequence space and the two closed spans from Obstruction. Bounds may vary with the index and have no common gap below one."
+  },
+  "DDM.Threshold.pair": {
+    "formula": "c pₛ or c qₛ",
+    "argument": "Scale an even generator by its normalization factor.",
+    "assumptions": "Real sequence space and the two closed spans from Obstruction. Bounds may vary with the index and have no common gap below one."
+  },
+  "DDM.Threshold.normalize": {
+    "formula": "c²(s²+1)=1",
+    "argument": "Square the positive root and cancel the nonzero denominator.",
+    "assumptions": "Real sequence space and the two closed spans from Obstruction. Bounds may vary with the index and have no common gap below one."
+  },
+  "DDM.Threshold.grams": {
+    "formula": "⟨pₛ,pₛ⟩=⟨qₛ,qₛ⟩=s²+1, ⟨pₛ,qₛ⟩=s²",
+    "argument": "Expand both inner products using the coordinate basis.",
+    "assumptions": "Real sequence space and the two closed spans from Obstruction. Bounds may vary with the index and have no common gap below one."
+  },
+  "DDM.Threshold.unit_and_angle": {
+    "formula": "‖e‖=‖f‖=1, ⟨e,f⟩=s²/(s²+1)",
+    "argument": "Apply the normalization identity to each diagonal and the mixed term.",
+    "assumptions": "Real sequence space and the two closed spans from Obstruction. Bounds may vary with the index and have no common gap below one."
+  },
+  "DDM.Threshold.separate": {
+    "formula": "i≠j implies ⟨eᵢ,eⱼ⟩=⟨eᵢ,fⱼ⟩=⟨fᵢ,fⱼ⟩=0",
+    "argument": "Distinct even pairs have disjoint supports.",
+    "assumptions": "Real sequence space and the two closed spans from Obstruction. Bounds may vary with the index and have no common gap below one."
+  },
+  "DDM.Threshold.choose_indices": {
+    "formula": "∀ αⱼ<1, ∃ K strictly increasing, ⟨e_Kⱼ,f_Kⱼ⟩>αⱼ",
+    "argument": "Choose integers above each reciprocal gap and recursively dominate them by a strictly increasing sequence.",
+    "assumptions": "Real sequence space and the two closed spans from Obstruction. Bounds may vary with the index and have no common gap below one."
+  },
+  "DDM.Threshold.missed": {
+    "formula": "A≠E+(A∩E⊥∩F⊥) for any selection K",
+    "argument": "The left generator immediately after the first selected index is perpendicular to all selected left vectors. Its inner product with the first selected right vector equals the positive normalization factor.",
+    "assumptions": "For each real sequence with all terms below one, use unit vectors in the explicit left and right spaces. The spans are closed linear spans."
+  },
+  "DDM.Threshold.step_two_insufficient": {
+    "formula": "∀ αⱼ<1, ∃ unit pairs satisfying all lower bounds and off-diagonal tests with a failed decomposition",
+    "argument": "Combine strict index selection with the witness, the zero intersection and the nonclosed sum. The vectors are chosen after the entire threshold sequence.",
+    "assumptions": "For each real sequence with all terms below one, use unit vectors in the explicit left and right spaces. The spans are closed linear spans."
   }
 }

@@ -136,6 +136,9 @@ exit 0
 lake env leanchecker -v DDM.Thin
 replaying DDM.Thin
 exit 0
+lake env leanchecker -v DDM.Threshold
+replaying DDM.Threshold
+exit 0
 lake env leanchecker -v DDM.Transmission
 replaying DDM.Transmission
 exit 0

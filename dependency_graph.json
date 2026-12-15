@@ -5726,6 +5726,123 @@
       "status": "kernel_checked"
     },
     {
+      "id": "DDM.Threshold.choose_indices",
+      "module": "Threshold",
+      "line": 54,
+      "kind": "theorem",
+      "title": "Meet every lower threshold",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Threshold.factor",
+      "module": "Threshold",
+      "line": 13,
+      "kind": "definition",
+      "title": "Common normalization factor",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Threshold.grams",
+      "module": "Threshold",
+      "line": 21,
+      "kind": "theorem",
+      "title": "Unscaled Gram entries",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Threshold.missed",
+      "module": "Threshold",
+      "line": 76,
+      "kind": "theorem",
+      "title": "The next odd generator is missed",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Threshold.normalize",
+      "module": "Threshold",
+      "line": 16,
+      "kind": "theorem",
+      "title": "Normalization identity",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Threshold.pair",
+      "module": "Threshold",
+      "line": 14,
+      "kind": "definition",
+      "title": "Normalized selected family",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Threshold.pair._proof_1",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Threshold.pair.eq_1",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "eq_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Threshold.separate",
+      "module": "Threshold",
+      "line": 46,
+      "kind": "theorem",
+      "title": "Off-diagonal orthogonality",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Threshold.size",
+      "module": "Threshold",
+      "line": 12,
+      "kind": "definition",
+      "title": "Even generator index",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Threshold.size.eq_1",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "eq_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Threshold.step_two_insufficient",
+      "module": "Threshold",
+      "line": 103,
+      "kind": "theorem",
+      "title": "All Step 2 tests can hold when Step 3 fails",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "DDM.Threshold.unit_and_angle",
+      "module": "Threshold",
+      "line": 30,
+      "kind": "theorem",
+      "title": "Unit vectors with controlled correlation",
+      "generated": false,
+      "status": "kernel_checked"
+    },
+    {
       "id": "DDM.Transmission.converges_iff",
       "module": "Transmission",
       "line": 82,
@@ -8971,6 +9088,285 @@
       "line": null,
       "kind": "theorem",
       "title": "_simp_1_9",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.choose_indices._proof_1_1",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_1",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.grams._proof_1_2",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_2",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.grams._proof_1_3",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_3",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.grams._proof_1_4",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_4",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.grams._proof_1_5",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_5",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.grams._proof_1_6",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_6",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.missed._proof_1_2",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_2",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.missed._proof_1_3",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_3",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.missed._proof_1_4",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_4",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.missed._proof_1_5",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_5",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.missed._proof_1_6",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_6",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.missed._proof_1_7",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_7",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.missed._proof_1_8",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_8",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.missed._proof_1_9",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_9",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_10",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_10",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_11",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_11",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_12",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_12",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_13",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_13",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_14",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_14",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_15",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_15",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_16",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_16",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_17",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_17",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_18",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_18",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_2",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_2",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_3",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_3",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_4",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_4",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_5",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_5",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_6",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_6",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_7",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_7",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_8",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_8",
+      "generated": true,
+      "status": "kernel_checked"
+    },
+    {
+      "id": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_9",
+      "module": "Threshold",
+      "line": null,
+      "kind": "theorem",
+      "title": "_proof_1_9",
       "generated": true,
       "status": "kernel_checked"
     },
@@ -29465,6 +29861,1042 @@
       "evidence": "Verification/kernel.json#bodyRefs"
     },
     {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Threshold.choose_indices",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p",
+      "target": "DDM.Threshold.choose_indices",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.q",
+      "target": "DDM.Threshold.choose_indices",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Threshold.pair",
+      "target": "DDM.Threshold.choose_indices",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Threshold.choose_indices",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Threshold.choose_indices",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p",
+      "target": "DDM.Threshold.choose_indices",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.q",
+      "target": "DDM.Threshold.choose_indices",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.pair",
+      "target": "DDM.Threshold.choose_indices",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.size",
+      "target": "DDM.Threshold.choose_indices",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.unit_and_angle",
+      "target": "DDM.Threshold.choose_indices",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.choose_indices._proof_1_1",
+      "target": "DDM.Threshold.choose_indices",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.size",
+      "target": "DDM.Threshold.factor",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Threshold.grams",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.even",
+      "target": "DDM.Threshold.grams",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p",
+      "target": "DDM.Threshold.grams",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.q",
+      "target": "DDM.Threshold.grams",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Threshold.size",
+      "target": "DDM.Threshold.grams",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Threshold.grams",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Threshold.grams",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.even",
+      "target": "DDM.Threshold.grams",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p",
+      "target": "DDM.Threshold.grams",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p._proof_1",
+      "target": "DDM.Threshold.grams",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.q",
+      "target": "DDM.Threshold.grams",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.u",
+      "target": "DDM.Threshold.grams",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.size",
+      "target": "DDM.Threshold.grams",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.grams._proof_1_2",
+      "target": "DDM.Threshold.grams",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.grams._proof_1_3",
+      "target": "DDM.Threshold.grams",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.grams._proof_1_4",
+      "target": "DDM.Threshold.grams",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.grams._proof_1_5",
+      "target": "DDM.Threshold.grams",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.grams._proof_1_6",
+      "target": "DDM.Threshold.grams",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Threshold.missed",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Threshold.missed",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.hull",
+      "target": "DDM.Threshold.missed",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p",
+      "target": "DDM.Threshold.missed",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.q",
+      "target": "DDM.Threshold.missed",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Threshold.pair",
+      "target": "DDM.Threshold.missed",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Threshold.missed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Threshold.missed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.generator",
+      "target": "DDM.Threshold.missed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.hull",
+      "target": "DDM.Threshold.missed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p",
+      "target": "DDM.Threshold.missed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p._proof_1",
+      "target": "DDM.Threshold.missed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p.eq_1",
+      "target": "DDM.Threshold.missed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.q",
+      "target": "DDM.Threshold.missed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.test",
+      "target": "DDM.Threshold.missed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.u",
+      "target": "DDM.Threshold.missed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.factor",
+      "target": "DDM.Threshold.missed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.pair",
+      "target": "DDM.Threshold.missed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.pair._proof_1",
+      "target": "DDM.Threshold.missed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.size",
+      "target": "DDM.Threshold.missed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.missed._proof_1_2",
+      "target": "DDM.Threshold.missed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.missed._proof_1_3",
+      "target": "DDM.Threshold.missed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.missed._proof_1_4",
+      "target": "DDM.Threshold.missed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.missed._proof_1_5",
+      "target": "DDM.Threshold.missed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.missed._proof_1_6",
+      "target": "DDM.Threshold.missed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.missed._proof_1_7",
+      "target": "DDM.Threshold.missed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.missed._proof_1_8",
+      "target": "DDM.Threshold.missed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.missed._proof_1_9",
+      "target": "DDM.Threshold.missed",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.factor",
+      "target": "DDM.Threshold.normalize",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Threshold.size",
+      "target": "DDM.Threshold.normalize",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Threshold.factor",
+      "target": "DDM.Threshold.normalize",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.size",
+      "target": "DDM.Threshold.normalize",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Threshold.pair",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Threshold.pair",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Threshold.pair",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.even",
+      "target": "DDM.Threshold.pair",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.factor",
+      "target": "DDM.Threshold.pair",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.pair._proof_1",
+      "target": "DDM.Threshold.pair",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Threshold.pair.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Threshold.pair.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.even",
+      "target": "DDM.Threshold.pair.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Threshold.factor",
+      "target": "DDM.Threshold.pair.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Threshold.pair",
+      "target": "DDM.Threshold.pair.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Threshold.pair._proof_1",
+      "target": "DDM.Threshold.pair.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Threshold.pair.eq_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.pair",
+      "target": "DDM.Threshold.pair.eq_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Threshold.separate",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p",
+      "target": "DDM.Threshold.separate",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.q",
+      "target": "DDM.Threshold.separate",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Threshold.pair",
+      "target": "DDM.Threshold.separate",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Threshold.separate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Threshold.separate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p",
+      "target": "DDM.Threshold.separate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p._proof_1",
+      "target": "DDM.Threshold.separate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.q",
+      "target": "DDM.Threshold.separate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.u",
+      "target": "DDM.Threshold.separate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.factor",
+      "target": "DDM.Threshold.separate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.pair",
+      "target": "DDM.Threshold.separate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.pair._proof_1",
+      "target": "DDM.Threshold.separate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_10",
+      "target": "DDM.Threshold.separate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_11",
+      "target": "DDM.Threshold.separate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_12",
+      "target": "DDM.Threshold.separate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_13",
+      "target": "DDM.Threshold.separate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_14",
+      "target": "DDM.Threshold.separate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_15",
+      "target": "DDM.Threshold.separate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_16",
+      "target": "DDM.Threshold.separate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_17",
+      "target": "DDM.Threshold.separate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_18",
+      "target": "DDM.Threshold.separate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_2",
+      "target": "DDM.Threshold.separate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_3",
+      "target": "DDM.Threshold.separate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_4",
+      "target": "DDM.Threshold.separate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_5",
+      "target": "DDM.Threshold.separate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_6",
+      "target": "DDM.Threshold.separate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_7",
+      "target": "DDM.Threshold.separate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_8",
+      "target": "DDM.Threshold.separate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_9",
+      "target": "DDM.Threshold.separate",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.size",
+      "target": "DDM.Threshold.size.eq_1",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Threshold.size",
+      "target": "DDM.Threshold.size.eq_1",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Threshold.step_two_insufficient",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Threshold.step_two_insufficient",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.hull",
+      "target": "DDM.Threshold.step_two_insufficient",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p",
+      "target": "DDM.Threshold.step_two_insufficient",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.q",
+      "target": "DDM.Threshold.step_two_insufficient",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Threshold.step_two_insufficient",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Threshold.step_two_insufficient",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.disjoint",
+      "target": "DDM.Threshold.step_two_insufficient",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.even",
+      "target": "DDM.Threshold.step_two_insufficient",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.generator",
+      "target": "DDM.Threshold.step_two_insufficient",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.hull",
+      "target": "DDM.Threshold.step_two_insufficient",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.nonclosed",
+      "target": "DDM.Threshold.step_two_insufficient",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p",
+      "target": "DDM.Threshold.step_two_insufficient",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.q",
+      "target": "DDM.Threshold.step_two_insufficient",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.choose_indices",
+      "target": "DDM.Threshold.step_two_insufficient",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.factor",
+      "target": "DDM.Threshold.step_two_insufficient",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.missed",
+      "target": "DDM.Threshold.step_two_insufficient",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.pair",
+      "target": "DDM.Threshold.step_two_insufficient",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.separate",
+      "target": "DDM.Threshold.step_two_insufficient",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.size",
+      "target": "DDM.Threshold.step_two_insufficient",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.unit_and_angle",
+      "target": "DDM.Threshold.step_two_insufficient",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Threshold.unit_and_angle",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Threshold.unit_and_angle",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p",
+      "target": "DDM.Threshold.unit_and_angle",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.q",
+      "target": "DDM.Threshold.unit_and_angle",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Threshold.pair",
+      "target": "DDM.Threshold.unit_and_angle",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Threshold.size",
+      "target": "DDM.Threshold.unit_and_angle",
+      "kind": "formal_type",
+      "direct": true,
+      "evidence": "Verification/kernel.json#typeRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H",
+      "target": "DDM.Threshold.unit_and_angle",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.H._proof_1",
+      "target": "DDM.Threshold.unit_and_angle",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.even",
+      "target": "DDM.Threshold.unit_and_angle",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.p",
+      "target": "DDM.Threshold.unit_and_angle",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Obstruction.q",
+      "target": "DDM.Threshold.unit_and_angle",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.factor",
+      "target": "DDM.Threshold.unit_and_angle",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.grams",
+      "target": "DDM.Threshold.unit_and_angle",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.normalize",
+      "target": "DDM.Threshold.unit_and_angle",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.pair",
+      "target": "DDM.Threshold.unit_and_angle",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.pair._proof_1",
+      "target": "DDM.Threshold.unit_and_angle",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.pair.eq_1",
+      "target": "DDM.Threshold.unit_and_angle",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
+      "source": "DDM.Threshold.size",
+      "target": "DDM.Threshold.unit_and_angle",
+      "kind": "formal_proof",
+      "direct": true,
+      "evidence": "Verification/kernel.json#bodyRefs"
+    },
+    {
       "source": "DDM.Transmission.powers",
       "target": "DDM.Transmission.converges_iff",
       "kind": "formal_proof",
@@ -36349,6 +37781,39 @@
     "_private.DDM.Slow.0.DDM.Slow.perturb._abel_1_1",
     "DDM.Slow.repeatList.match_1",
     "DDM.Thin.right._proof_1",
+    "DDM.Threshold.size",
+    "_private.DDM.Threshold.0.DDM.Threshold.choose_indices._proof_1_1",
+    "_private.DDM.Threshold.0.DDM.Threshold.grams._proof_1_2",
+    "_private.DDM.Threshold.0.DDM.Threshold.grams._proof_1_3",
+    "_private.DDM.Threshold.0.DDM.Threshold.grams._proof_1_4",
+    "_private.DDM.Threshold.0.DDM.Threshold.grams._proof_1_5",
+    "_private.DDM.Threshold.0.DDM.Threshold.grams._proof_1_6",
+    "DDM.Threshold.pair._proof_1",
+    "_private.DDM.Threshold.0.DDM.Threshold.missed._proof_1_2",
+    "_private.DDM.Threshold.0.DDM.Threshold.missed._proof_1_3",
+    "_private.DDM.Threshold.0.DDM.Threshold.missed._proof_1_4",
+    "_private.DDM.Threshold.0.DDM.Threshold.missed._proof_1_5",
+    "_private.DDM.Threshold.0.DDM.Threshold.missed._proof_1_6",
+    "_private.DDM.Threshold.0.DDM.Threshold.missed._proof_1_7",
+    "_private.DDM.Threshold.0.DDM.Threshold.missed._proof_1_8",
+    "_private.DDM.Threshold.0.DDM.Threshold.missed._proof_1_9",
+    "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_10",
+    "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_11",
+    "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_12",
+    "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_13",
+    "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_14",
+    "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_15",
+    "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_16",
+    "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_17",
+    "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_18",
+    "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_2",
+    "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_3",
+    "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_4",
+    "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_5",
+    "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_6",
+    "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_7",
+    "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_8",
+    "_private.DDM.Threshold.0.DDM.Threshold.separate._proof_1_9",
     "DDM.Vector.Lip",
     "DDM.Vector.radial",
     "DDM.VonNeumann.Best",
@@ -36565,6 +38030,8 @@
     "DDM.Slow.perturb",
     "DDM.Slow.repeatList._f",
     "DDM.Slow.repeatList._unsafe_rec",
+    "DDM.Threshold.factor",
+    "DDM.Threshold.size.eq_1",
     "DDM.Vector.radial.eq_1",
     "DDM.Vector.radial_lip",
     "DDM.VonNeumann.adjacent",
@@ -36707,6 +38174,7 @@
     "DDM.Sensitivity.invariant",
     "DDM.Slow.simultaneous",
     "DDM.Slow.repeatList",
+    "DDM.Threshold.normalize",
     "DDM.Vector.extremizer",
     "DDM.VonNeumann.fixed_mem",
     "DDM.VonNeumann.invariant",
@@ -36804,6 +38272,7 @@
     "DDM.Multisecant.balance_iff",
     "DDM.Multisecant.certificate",
     "DDM.Obstruction.even.eq_1",
+    "DDM.Threshold.pair",
     "DDM.Obstruction.generator",
     "DDM.Obstruction.test",
     "DDM.Obstruction.p",
@@ -36912,11 +38381,14 @@
     "DDM.MatrixEnergy.matched_step",
     "DDM.Refresh.dominates",
     "DDM.Multisecant.exact",
+    "DDM.Threshold.pair.eq_1",
     "DDM.Obstruction.p.eq_1",
     "_private.DDM.Obstruction.0.DDM.Obstruction.nonclosed._abel_1_1",
     "DDM.Obstruction.q.eq_1",
     "DDM.Obstruction.recurrence",
     "DDM.Obstruction.witness",
+    "DDM.Threshold.grams",
+    "DDM.Threshold.separate",
     "_private.DDM.Obstruction.0.DDM.Obstruction.nonclosed._abel_1_2",
     "DDM.Planes.normal.eq_1",
     "DDM.Planes.space",
@@ -36999,8 +38471,10 @@
     "DDM.Many.split_drop",
     "DDM.XZ.scale",
     "DDM.MatrixEnergy.energy_step",
+    "DDM.Threshold.missed",
     "DDM.Obstruction.disjoint",
     "DDM.Obstruction.failed_split",
+    "DDM.Threshold.unit_and_angle",
     "DDM.Planes.member",
     "DDM.Planes.projectable",
     "DDM.Robin.incident_left",
@@ -37058,6 +38532,7 @@
     "DDM.XZ.loss_energy",
     "DDM.MatrixEnergy.accepted_step",
     "DDM.Obstruction.nonclosed",
+    "DDM.Threshold.choose_indices",
     "DDM.Planes.forced",
     "DDM.Planes.horizontal",
     "DDM.Planes.tilted",
@@ -37105,6 +38580,7 @@
     "DDM.XZ.solve",
     "DDM.MatrixEnergy.converge",
     "DDM.Obstruction.step_three",
+    "DDM.Threshold.step_two_insufficient",
     "DDM.Planes.proper",
     "DDM.Planes.dense",
     "DDM.Poisson.dirichlet",
@@ -37203,5 +38679,5 @@
     "DDM.Rectangle.end_to_end",
     "DDM.LocalLimit.rectangle"
   ],
-  "commit": "8b2e89a31dc9ce1aa40f8f3b7ddee3f624714a1d"
+  "commit": "010bcca1b74e1dcb2d54e64a4f1cbbd77e313d0d"
 }

@@ -1,10 +1,10 @@
-ℹ [3915/3945] Replayed DDM.Interface
+ℹ [3919/3947] Replayed DDM.Interface
 info: DDM/Interface.lean:69:2: Try this:
   [apply] abel_nf
-✔ [6036/6040] Built DDM.Obstruction (7.2s)
-✔ [6038/6040] Built DDM (8.1s)
-Build completed successfully (6040 jobs).
-Audited 1007 declarations in DDM modules.
+✔ [6038/6042] Built DDM.Threshold (6.7s)
+✔ [6040/6042] Built DDM (6.5s)
+Build completed successfully (6042 jobs).
+Audited 1051 declarations in DDM modules.
 'FEMNO.convergence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FEMNO.Interface.guarded_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FEMNO.Pair.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -107,3 +107,4 @@ Audited 1007 declarations in DDM modules.
 'DDM.Planes.example_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DDM.Obstruction.failed_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DDM.Obstruction.step_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Threshold.step_two_insufficient' depends on axioms: [propext, Classical.choice, Quot.sound]

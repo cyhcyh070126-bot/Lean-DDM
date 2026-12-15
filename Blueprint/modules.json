@@ -1281,5 +1281,28 @@
       "failed_split": "Failure of equation (4.13)",
       "step_three": "A failed Step 3 in the nonclosed case"
     }
+  },
+  "Threshold": {
+    "title": "Testing the hypotheses of Step 2",
+    "desc": "Even after meeting every prescribed lower correlation and all three off-diagonal orthogonality conditions, the proposed decomposition can fail.",
+    "formula": "∀ αⱼ<1, ∃ e,f with ⟨eⱼ,fⱼ⟩>αⱼ and a missing direction",
+    "refs": [
+      "bbl97",
+      "bdh07",
+      "l2"
+    ],
+    "focus": "step_two_insufficient",
+    "names": {
+      "size": "Even generator index",
+      "factor": "Common normalization factor",
+      "pair": "Normalized selected family",
+      "normalize": "Normalization identity",
+      "grams": "Unscaled Gram entries",
+      "unit_and_angle": "Unit vectors with controlled correlation",
+      "separate": "Off-diagonal orthogonality",
+      "choose_indices": "Meet every lower threshold",
+      "missed": "The next odd generator is missed",
+      "step_two_insufficient": "All Step 2 tests can hold when Step 3 fails"
+    }
   }
 }

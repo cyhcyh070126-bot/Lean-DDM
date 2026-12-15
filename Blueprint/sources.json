@@ -2874,5 +2874,75 @@
     "relation": "independent_derivation",
     "scope": "This formalizes a published counterexample to one decomposition in the proof. It does not refute the rate dichotomy.",
     "group": "OB2"
+  },
+  "DDM.Threshold.size": {
+    "source": "bbl97",
+    "locator": "Theorem 5.7.16, p. 31, Step 2 claim. Compare the generators of the correction (4.9).",
+    "relation": "independent_derivation",
+    "scope": "This checks the inequalities with a selected subsequence of the even generators.",
+    "group": "TH1"
+  },
+  "DDM.Threshold.factor": {
+    "source": "bbl97",
+    "locator": "Theorem 5.7.16, p. 31, Step 2 claim. Compare the generators of the correction (4.9).",
+    "relation": "independent_derivation",
+    "scope": "This checks the inequalities with a selected subsequence of the even generators.",
+    "group": "TH1"
+  },
+  "DDM.Threshold.pair": {
+    "source": "bbl97",
+    "locator": "Theorem 5.7.16, p. 31, Step 2 claim. Compare the generators of the correction (4.9).",
+    "relation": "independent_derivation",
+    "scope": "This checks the inequalities with a selected subsequence of the even generators.",
+    "group": "TH1"
+  },
+  "DDM.Threshold.normalize": {
+    "source": "bbl97",
+    "locator": "Theorem 5.7.16, p. 31, Step 2 claim. Compare the generators of the correction (4.9).",
+    "relation": "independent_derivation",
+    "scope": "This checks the inequalities with a selected subsequence of the even generators.",
+    "group": "TH1"
+  },
+  "DDM.Threshold.grams": {
+    "source": "bbl97",
+    "locator": "Theorem 5.7.16, p. 31, Step 2 claim. Compare the generators of the correction (4.9).",
+    "relation": "independent_derivation",
+    "scope": "This checks the inequalities with a selected subsequence of the even generators.",
+    "group": "TH1"
+  },
+  "DDM.Threshold.unit_and_angle": {
+    "source": "bbl97",
+    "locator": "Theorem 5.7.16, p. 31, Step 2 claim. Compare the generators of the correction (4.9).",
+    "relation": "independent_derivation",
+    "scope": "This checks the inequalities with a selected subsequence of the even generators.",
+    "group": "TH1"
+  },
+  "DDM.Threshold.separate": {
+    "source": "bbl97",
+    "locator": "Theorem 5.7.16, p. 31, Step 2 claim. Compare the generators of the correction (4.9).",
+    "relation": "independent_derivation",
+    "scope": "This checks the inequalities with a selected subsequence of the even generators.",
+    "group": "TH1"
+  },
+  "DDM.Threshold.choose_indices": {
+    "source": "bbl97",
+    "locator": "Theorem 5.7.16, p. 31, Step 2 claim. Compare the generators of the correction (4.9).",
+    "relation": "independent_derivation",
+    "scope": "This checks the inequalities with a selected subsequence of the even generators.",
+    "group": "TH1"
+  },
+  "DDM.Threshold.missed": {
+    "source": "bdh07",
+    "locator": "Section 4, (4.13), tested with the Step 2 bounds of Bauschke, Borwein and Lewis, p. 31.",
+    "relation": "independent_derivation",
+    "scope": "An independent quantifier check on the published counterexample. No priority claim or refutation of the convergence theorem.",
+    "group": "TH2"
+  },
+  "DDM.Threshold.step_two_insufficient": {
+    "source": "bdh07",
+    "locator": "Section 4, (4.13), tested with the Step 2 bounds of Bauschke, Borwein and Lewis, p. 31.",
+    "relation": "independent_derivation",
+    "scope": "An independent quantifier check on the published counterexample. No priority claim or refutation of the convergence theorem.",
+    "group": "TH2"
   }
 }

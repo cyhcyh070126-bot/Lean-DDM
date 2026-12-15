@@ -1261,5 +1261,39 @@
       "DDM.Obstruction.failed_split",
       "DDM.Obstruction.step_three"
     ]
+  },
+  {
+    "id": "TH1",
+    "module": "Threshold",
+    "source": "bbl97",
+    "locator": "Theorem 5.7.16, p. 31, Step 2 claim. Compare the generators of the correction (4.9).",
+    "relation": "independent_derivation",
+    "title": "Prescribed inner products and orthogonality",
+    "conditions": "Real sequence space and the two closed spans from Obstruction. Bounds may vary with the index and have no common gap below one.",
+    "scope": "This checks the inequalities with a selected subsequence of the even generators.",
+    "items": [
+      "DDM.Threshold.size",
+      "DDM.Threshold.factor",
+      "DDM.Threshold.pair",
+      "DDM.Threshold.normalize",
+      "DDM.Threshold.grams",
+      "DDM.Threshold.unit_and_angle",
+      "DDM.Threshold.separate",
+      "DDM.Threshold.choose_indices"
+    ]
+  },
+  {
+    "id": "TH2",
+    "module": "Threshold",
+    "source": "bdh07",
+    "locator": "Section 4, (4.13), tested with the Step 2 bounds of Bauschke, Borwein and Lewis, p. 31.",
+    "relation": "independent_derivation",
+    "title": "The missing direction persists under subselection",
+    "conditions": "For each real sequence with all terms below one, use unit vectors in the explicit left and right spaces. The spans are closed linear spans.",
+    "scope": "An independent quantifier check on the published counterexample. No priority claim or refutation of the convergence theorem.",
+    "items": [
+      "DDM.Threshold.missed",
+      "DDM.Threshold.step_two_insufficient"
+    ]
   }
 ]

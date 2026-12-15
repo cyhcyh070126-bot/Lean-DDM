@@ -352,5 +352,11 @@
     "target": "Obstruction",
     "evidence": "Compare an independent proof with an invalid decomposition in an earlier argument.",
     "kind": "conceptual"
+  },
+  {
+    "source": "Obstruction",
+    "target": "Threshold",
+    "evidence": "Check the same obstruction with arbitrary prescribed correlations.",
+    "kind": "conceptual"
   }
 ]
