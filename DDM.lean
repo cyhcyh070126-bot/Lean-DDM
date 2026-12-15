@@ -28,3 +28,5 @@ public import DDM.Contrast
 public import DDM.XZ
 public import DDM.SharpDN
 public import DDM.MetricExample
+public import DDM.Slow
+public import DDM.Planes

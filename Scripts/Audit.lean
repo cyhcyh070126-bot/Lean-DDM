@@ -144,3 +144,8 @@ run_cmd do
 #print axioms DDM.XZ.dense_proper
 #print axioms DDM.MetricExample.optimal_step
 #print axioms DDM.MetricExample.transient
+#print axioms DDM.Slow.simultaneous
+#print axioms DDM.Slow.arbitrarily_slow
+#print axioms DDM.Planes.dense
+#print axioms DDM.Planes.proper
+#print axioms DDM.Planes.example_slow
