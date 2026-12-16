@@ -1,6 +1,6 @@
 # Paths through Lean proof terms
 
-[Mathematical guide](README.md) · [Variable sweeps](VariableSweep.md) · [Dependency table](dependencies.csv)
+[Mathematical guide](README.md) · [Variable sweeps](VariableSweep.md) · [Krylov transfer](Transfer.md) · [Dependency table](dependencies.csv)
 
 Read left to right, from prerequisite to result. Each arrow records a constant used in the next declaration's body. Breadth-first search selects one shortest path per query. Links go to the source line or, for generated constants without a source range, to the start of their module. The `GridPatches` links open the original `Patches` block in the root README.
 
@@ -51,6 +51,25 @@ Read left to right, from prerequisite to result. Each arrow records a constant u
 - [`KrylovTrace.Family.symmetry`](../../Supplements/Atlas/KrylovTrace.md#L367) → [`KrylovTrace.Family.solved_objectives`](../../Supplements/Atlas/KrylovTrace.md#L436)
 - [`KrylovTrace.Family.row_value`](../../Supplements/Atlas/KrylovTrace.md#L388) → [`KrylovTrace.Family.reduction`](../../Supplements/Atlas/KrylovTrace.md#L406) → [`KrylovTrace.Family.solved_objectives`](../../Supplements/Atlas/KrylovTrace.md#L436)
 - [`KrylovTrace.Family.right_hand_side`](../../Supplements/Atlas/KrylovTrace.md#L376) → [`KrylovTrace.Family.row_value`](../../Supplements/Atlas/KrylovTrace.md#L388) → [`KrylovTrace.Family.reduction`](../../Supplements/Atlas/KrylovTrace.md#L406) → [`KrylovTrace.Family.optimal_steps`](../../Supplements/Atlas/KrylovTrace.md#L426) → [`KrylovTrace.Family.step_limit`](../../Supplements/Atlas/KrylovTrace.md#L453)
+
+## When the full and reduced objectives differ
+
+- [`KrylovTrace.powers`](../../Supplements/Atlas/KrylovTrace.md#L78) → [`KrylovTrace.restriction`](../../Supplements/Atlas/KrylovTrace.md#L84) → [`RestrictedBasis.image`](../../Supplements/Atlas/RestrictedBasis.lean#L23) → [`RestrictedBasis.restricted_column`](../../Supplements/Atlas/RestrictedBasis.lean#L43)
+- [`RestrictedBasis.load_solved`](../../Supplements/Atlas/RestrictedBasis.lean#L14) → [`RestrictedBasis.no_breakdown`](../../Supplements/Atlas/RestrictedBasis.lean#L32) → [`RestrictedBasis.restricted_column`](../../Supplements/Atlas/RestrictedBasis.lean#L43)
+- [`KrylovTrace.restriction`](../../Supplements/Atlas/KrylovTrace.md#L84) → [`RestrictedBasis.parametric_iff`](../../Supplements/Atlas/RestrictedBasis.lean#L55)
+- [`KrylovTrace.powers`](../../Supplements/Atlas/KrylovTrace.md#L78) → [`KrylovTrace.restriction`](../../Supplements/Atlas/KrylovTrace.md#L84) → [`TraceMetric.transfer`](../../Supplements/Atlas/TraceMetric.lean#L99)
+- [`TraceMetric.gap_iff`](../../Supplements/Atlas/TraceMetric.lean#L26) → [`TraceMetric.omitted`](../../Supplements/Atlas/TraceMetric.lean#L67) → [`TraceMetric.transfer`](../../Supplements/Atlas/TraceMetric.lean#L99)
+- [`TraceMetric.orthogonal_iff`](../../Supplements/Atlas/TraceMetric.lean#L42) → [`_private.TraceMetric.0.DDM.TraceMetric.all_errors._simp_1_1`](../../Supplements/Atlas/TraceMetric.lean#L1) → [`TraceMetric.all_errors`](../../Supplements/Atlas/TraceMetric.lean#L47)
+- [`TraceRank.third`](../../Supplements/Atlas/TraceRank.lean#L29) → [`TraceRank.two_traces`](../../Supplements/Atlas/TraceRank.lean#L48) → [`TraceRank.four_nodes`](../../Supplements/Atlas/TraceRank.lean#L64) → [`TraceRank.sharp`](../../Supplements/Atlas/TraceRank.lean#L134)
+- [`TraceRank.needs_three`](../../Supplements/Atlas/TraceRank.lean#L99) → [`TraceRank.sharp`](../../Supplements/Atlas/TraceRank.lean#L134)
+- [`KrylovTrace.Family.affine`](../../Supplements/Atlas/KrylovTrace.md#L324) → [`KrylovTrace.Family.unique_patch`](../../Supplements/Atlas/KrylovTrace.md#L340) → [`OverlapMap.side`](../../Supplements/Atlas/OverlapMap.lean#L47) → [`OverlapMap.assemble`](../../Supplements/Atlas/OverlapMap.lean#L62)
+- [`TraceRank.two_traces`](../../Supplements/Atlas/TraceRank.lean#L48) → [`OverlapMap.reach`](../../Supplements/Atlas/OverlapMap.lean#L76) → [`OverlapMap.lifting`](../../Supplements/Atlas/OverlapMap.lean#L96)
+- [`KrylovTrace.Family.squares`](../../Supplements/Atlas/KrylovTrace.md#L220) → [`OverlapFit.H_bounds`](../../Supplements/Atlas/OverlapFit.lean#L66) → [`OverlapFit.positive`](../../Supplements/Atlas/OverlapFit.lean#L89) → [`OverlapFit.minimizers`](../../Supplements/Atlas/OverlapFit.lean#L115)
+- [`OverlapFit.rows`](../../Supplements/Atlas/OverlapFit.lean#L38) → [`OverlapFit.bulk_split`](../../Supplements/Atlas/OverlapFit.lean#L53) → [`OverlapFit.bulk_poly`](../../Supplements/Atlas/OverlapFit.lean#L61) → [`OverlapBounds.improvement`](../../Supplements/Atlas/OverlapBounds.lean#L63) → [`OverlapBounds.any_schedule`](../../Supplements/Atlas/OverlapBounds.lean#L77)
+- [`OverlapMap.geometry`](../../Supplements/Atlas/OverlapMap.lean#L34) → [`OverlapBounds.uniform`](../../Supplements/Atlas/OverlapBounds.lean#L49) → [`OverlapBounds.any_schedule`](../../Supplements/Atlas/OverlapBounds.lean#L77)
+- [`OverlapFit.spectrum`](../../Supplements/Atlas/OverlapFit.lean#L78) → [`OverlapBounds.improvement`](../../Supplements/Atlas/OverlapBounds.lean#L63) → [`OverlapBounds.any_schedule`](../../Supplements/Atlas/OverlapBounds.lean#L77)
+- [`OverlapFit.H_bounds`](../../Supplements/Atlas/OverlapFit.lean#L66) → [`OverlapFit.positive`](../../Supplements/Atlas/OverlapFit.lean#L89) → [`OverlapBounds.attained`](../../Supplements/Atlas/OverlapBounds.lean#L27)
+- [`OverlapFit.spectrum`](../../Supplements/Atlas/OverlapFit.lean#L78) → [`OverlapBounds.endpoints`](../../Supplements/Atlas/OverlapBounds.lean#L14)
 
 ## Nonmatching traces and learned corrections
 

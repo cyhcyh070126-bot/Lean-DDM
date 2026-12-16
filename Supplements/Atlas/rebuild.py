@@ -23,7 +23,7 @@ modules={
  'GridPatches':('lean4 Patches','97a3e05dd2a374f18a884ecaac001833f062b1baa980621b8cb8bc5aced31f5d'),
  'Companion':('lean','f2e142220813ea68c2d85443fcfcca8454faedcae43baedc365509e71a8caef6'),
  'Averaging':('lean4 Averaging','b9d1959422a547e5abf2d9c970f7c0e67fde6ab2fbc32bbebdbda2dc8c23adab'),
- 'KrylovTrace':('lean4 KrylovTrace','c7605956a10634f402744abb08899d0f77806e0542e8cddab6601f2ab49f18b2'),
+ 'KrylovTrace':('lean4 KrylovTrace','4a079f212b1b52ba07b70a68883b34b7e8878d398b6a8d64a4699111fc061860'),
  'Research':('lean4','cc088a22854718a010e63d6462135c5f3fb63a8f574bedd3012e27706d6de9ce')}
 def sha(s):return hashlib.sha256(s.encode()).hexdigest()
 manifest=[]
@@ -45,17 +45,26 @@ for name,(tag,digest) in modules.items():
     print('Compiling',name,count,sha(src),flush=True)
     run('lean','-DautoImplicit=false','-DwarningAsError=true','-o',name+'.olean',name+'.lean')
     run('leanchecker','-v',name)
-name='VariableSweep'
-src=(here/(name+'.lean')).read_text(encoding='utf8')
-assert sha(src)=='17a02573f7a9744a3d6c5d85c4bee665b2b5e0bbd7fd143213774bbcc3c32025'
-assert not re.search(r'\b(sorry|admit|axiom|unsafe|native_decide)\b',src)
-(out/(name+'.lean')).write_bytes(src.encode())
-count=len(re.findall(r'^theorem ',src,re.M))
-manifest.append([name,'',sha(src),count])
-print('Compiling',name,count,sha(src),flush=True)
-run('lean','-DautoImplicit=false','-DwarningAsError=true','-o',name+'.olean',name+'.lean')
-run('leanchecker','-v',name)
-modules[name]=None
+direct={
+    'VariableSweep':'17a02573f7a9744a3d6c5d85c4bee665b2b5e0bbd7fd143213774bbcc3c32025',
+    'RestrictedBasis':'27c60507bfd67ad54d55a73b5ac90a948f362b071754ea7692869a106683c48e',
+    'TraceMetric':'167212e75d771df5aefa096c00f39191520d6d46dbf9177e4660d5a9f636b15d',
+    'TraceRank':'b78265be686b749dfb18df461583bb9f2a4696fac9d8f81981ad00c9c83aa4f8',
+    'OverlapMap':'4a2b77499f519e31744b8bcfa72b4008d2020958f50b0dfe07affadbe463143d',
+    'OverlapFit':'9505a3e98c43ed0c52ff18d2ddee89ac7db21d4e41bd73b73b893c9a95b9a302',
+    'OverlapBounds':'196fcbceefc5086ac8a9b39e14d07efd5f5f80b1ee557f9997813a2109706533',
+}
+for name,digest in direct.items():
+    src=(here/(name+'.lean')).read_text(encoding='utf8')
+    assert sha(src)==digest,name
+    assert not re.search(r'\b(sorry|admit|axiom|unsafe|native_decide)\b',src)
+    (out/(name+'.lean')).write_bytes(src.encode())
+    count=len(re.findall(r'^theorem ',src,re.M))
+    manifest.append([name,'',sha(src),count])
+    print('Compiling',name,count,sha(src),flush=True)
+    run('lean','-DautoImplicit=false','-DwarningAsError=true','-o',name+'.olean',name+'.lean')
+    run('leanchecker','-v',name)
+    modules[name]=None
 existing={n['id']:n for n in prev['nodes']}
 oldmods=sorted({n['module'] for n in existing.values() if not n['module'].startswith('DDM.')})
 assert not set(modules).intersection(oldmods)
@@ -72,7 +81,11 @@ job+=''.join('#print axioms '+name+'\n' for name in [
   'DDM.VariableSweep.no_common_cost','DDM.VariableSweep.same_size',
   'DDM.KrylovTrace.agreement','DDM.KrylovTrace.matched','DDM.KrylovTrace.different',
   'DDM.KrylovTrace.Family.vanishes','DDM.KrylovTrace.Family.four_nodes',
-  'DDM.KrylovTrace.Family.solved_objectives','DDM.KrylovTrace.Family.step_limit'])
+  'DDM.KrylovTrace.Family.solved_objectives','DDM.KrylovTrace.Family.step_limit',
+  'DDM.RestrictedBasis.restricted_column','DDM.RestrictedBasis.parametric_iff',
+  'DDM.TraceMetric.transfer','DDM.TraceMetric.all_errors','DDM.TraceRank.sharp',
+  'DDM.OverlapMap.assemble','DDM.OverlapMap.reach','DDM.OverlapFit.minimizers',
+  'DDM.OverlapBounds.attained','DDM.OverlapBounds.any_schedule'])
 (out/'InspectAtlas.lean').write_bytes(job.encode())
 run('lean','InspectAtlas.lean')
 rows=json.loads((out/'whole.json').read_bytes())
@@ -126,12 +139,11 @@ for path in [root/'README.md',root/'Supplements/Atlas/KrylovTrace.md',*sorted((r
 assert set(sources)==set(r['module'] for r in rows),set(sources)^set(r['module'] for r in rows)
 table('locations.csv',['module','source','offset','source_sha256'],
       [[m,*sources[m]] for m in sorted(sources)])
-print('Replayed modules',len(modules),'explicit theorems',sum(v[-1] for v in manifest))
+print('Replayed modules',len(modules),'public theorem statements',sum(v[-1] for v in manifest))
 print('Full environment',len(set(r['module'] for r in rows)),'modules',len(rows),'declarations',
       sum(s!=t for s,t in pairs),'non-self pairs',sum(s==t for s,t in pairs),'self pairs')
 print('Entries by kind',dict(Counter(r['kind'] for r in rows)))
-print('Reintegrated theorems',sum(v[-1] for v in manifest if v[0] not in ('KrylovTrace','VariableSweep')),
-      'new theorems',sum(v[-1] for v in manifest if v[0] in ('KrylovTrace','VariableSweep')))
+print('Transfer extension public theorem statements',sum(v[-1] for v in manifest if v[0] in direct and v[0]!='VariableSweep'))
 print('Theorem records with source positions',sum(r['kind']=='theorem' and r['line'] is not None for r in rows))
 print('Distinct non-self pairs in types and bodies',*(sum(s!=t and v[i] for (s,t),v in pairs.items()) for i in range(2)))
 print('All prior references and axiom sets agree.')

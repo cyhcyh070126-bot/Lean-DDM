@@ -57,11 +57,11 @@ The missing contribution $a^2/2$ varies along the search line. Both minimizers a
 
 ## Lean source
 
-`rebuild.py` extracts this block as `KrylovTrace.lean`. The import supplies the surrounding analysis library. The [paths](Paths.md) show the constants that the proofs actually use.
+`rebuild.py` extracts this block as `KrylovTrace.lean`. The source imports the pinned DDM core. The dedicated CI step checks this block and the [extensions](Transfer.md) without requiring the other supplementary modules. The [paths](Paths.md) show the constants that the proofs actually use.
 
 ```lean4 KrylovTrace
 module
-public import SearchSpace
+public import DDM
 
 @[expose] public section
 noncomputable section

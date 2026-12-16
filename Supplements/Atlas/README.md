@@ -1,6 +1,6 @@
 # From Schwarz's boundary exchange to learned subdomain solvers
 
-[Project](../../README.md) · [Proof paths](Paths.md) · [Variable sweeps](VariableSweep.md) · [Krylov example](KrylovTrace.md) · [Verification](verification.txt)
+[Project](../../README.md) · [Proof paths](Paths.md) · [Residual transfer and changing overlap](Transfer.md) · [Variable sweeps](VariableSweep.md) · [Krylov example](KrylovTrace.md) · [Verification](verification.txt)
 
 **If each patch solves its own equations, what still has to be proved about the whole domain?** Three questions recur. Do the local fields agree across cuts? Does repeated exchange approach the right solution? Does the quantity used to stop the algorithm control the error of interest?
 
@@ -87,6 +87,7 @@ For a different exchange law, compare [`Transmission.nn_range`](../../DDM/Transm
 ## 5. Schwarz inside an outer solver
 
 - **Krylov minimization.** [GMRES](../SolverBridge/Sources.md#gm58) takes a residual minimum over an affine space. In the [four-node restricted Schwarz example](KrylovTrace.md), restriction carries the full Krylov space onto the reduced one at every order. The first full and reduced minimizers still choose $12/13$ and $4/3$. The second step length solves the interface exactly. A zero extension leaves squared full preconditioned residual $8/9$. With two shared nodes, the full-to-reduced step ratio [tends to zero for the symmetric patch family](KrylovTrace.md#does-the-discrepancy-disappear-on-larger-grids).
+- **Does restricting the full minimizer preserve optimality?** [A necessary and sufficient test](Transfer.md#2-an-exact-test-for-agreement) uses the omitted rows. With two transfer nodes, [the worst first-step ratio tends to zero](Transfer.md#uniformity-under-mesh-refinement) for every sequence of admissible overlaps and nonzero trace-supported loads, even though [three full steps suffice](Transfer.md#4-why-the-first-step-does-not-determine-termination).
 - **Variable search histories.** [`SearchSpace.minimum_exists`](../../Supplements/SolverBridge/SearchSpace.lean#L32) treats an arbitrary residual subspace. [`LineFit.sharp`](../../Supplements/SolverBridge/LineFit.lean#L33) identifies the relative direction threshold $2\sqrt{ab}/(a+b)$ in the stated metric. [`WindowDN.converges`](../../Supplements/SolverBridge/WindowDN.lean#L41) applies to the guarded construction that retains an admissible direction. It does not certify every acceleration using history.
 - **Nonlinear problems.** Compare [RASPEN](../Recovery/Sources.md#ra), [SRASPEN](../Recovery/Sources.md#sr) and [nonlinear D–N preconditioning](../SolverBridge/Sources.md#dn58). Applying Newton to $G(u)-u$ uses a different residual from applying Schwarz inside a linear Newton solve. [`NonlinearPorts.solve_interior`](../../Supplements/Interfaces/README.md#L1178) addresses local solvability. [`HybridNewton.dn_inner`](../../Supplements/SolverBridge/HybridNewton.lean#L41) concerns the effect of constant relaxation on a tangent solve and relative forcing. These statements do not prove global convergence for arbitrary constitutive laws.
 
@@ -112,15 +113,15 @@ The source registers include overlapping coverage with earlier reading notes. Pu
 
 ## How to audit a claim
 
-The joint environment contains **143 source modules, 2,004 theorem records with a source position and 4,314 kernel declarations**. The latter include 3,292 theorem constants, generated lemmas among them. There are 17,377 distinct non-self prerequisite–user pairs. Of these, 16,113 occur in a body and 7,597 in a type, with 6,333 in both. The export also preserves 29 self-references. Removing only self-references yields an acyclic graph.
+The joint environment contains **149 source modules, 2,051 theorem records with a source position and 4,461 kernel declarations**. The latter include 3,406 theorem constants, generated lemmas among them. There are 18,019 distinct non-self prerequisite–user pairs. Of these, 16,693 occur in a body and 7,936 in a type, with 6,610 in both. The export also preserves 29 self-references. Removing only self-references yields an acyclic graph.
 
 - [Declarations](declarations.csv) record the name, source module, kind, line when available and transitive axiom set.
 - [Dependencies](dependencies.csv) mark body and type uses independently. Only project declarations are graph vertices. The axiom audit traverses external dependencies as well.
 - [Source locations](locations.csv) map modules to Lean or Markdown sources. Add the offset to the module line. SHA-256 uses UTF-8 with LF line endings.
-- [Replayed sources](modules.csv) and the [verification log](verification.txt) distinguish six previously separate modules with 590 explicit theorem statements from two additions with 42 statements.
+- [Replayed sources](modules.csv) and the [verification log](verification.txt) distinguish six previously separate modules with 590 explicit theorem statements from the 42 statements of the original two extensions and 46 further public theorem statements. The private scalar lemma in the new extension also has a source position.
 - The [core inventory](../../TheoremInventory.json) and earlier chapter graphs retain their original revision boundaries. The tables in this directory cover the combined environment.
 
-Use Python 3.11 or later at the repository root. The first command verifies the source hashes, source positions and all 44 selected paths. The second prints a body path with file positions, and the third lists immediate uses and users.
+Use Python 3.11 or later at the repository root. The first command verifies the source hashes, source positions and all 60 selected paths. The second prints a body path with file positions, and the third lists immediate uses and users.
 
 ```sh
 python Supplements/Atlas/paths.py
@@ -141,6 +142,15 @@ lake env python Supplements/Atlas/rebuild.py "BRIDGE_DIR" "RECOVERY_DIR" "LOCALI
 python Supplements/Atlas/paths.py
 ```
 
-The [rebuild script](rebuild.py) compiles eight modules in a fresh directory, runs `leanchecker -v` on each and imports all chapters together. It uses the repository's [Lean audit](../../Scripts/Audit.lean) to check the transitive axiom sets, recover constant references and emit `whole.json` with pretty-printed statements. It compares the four CSV files byte for byte after newline normalization. The local run reused the checked core and 84 earlier supplementary objects. The eight further modules passed strict compilation and individual replay. The final joint check reused seven of these after checking source identity and rebuilt the expanded Krylov module. It verified all 3,078 preceding declarations against the earlier graph on module, kind, type references, body references and axioms. A separate comparison of the five root blocks recovered all 957 previous records after the namespace change and whitespace normalization.
+The [rebuild script](rebuild.py) compiles fourteen modules in a fresh directory, runs `leanchecker -v` on each and imports all chapters together. It uses the repository's [Lean audit](../../Scripts/Audit.lean) to check the transitive axiom sets, recover constant references and emit `whole.json` with pretty-printed statements. It compares the four CSV files byte for byte after newline normalization. The joint audit used the checked core and preceding chapter objects. It imported seven modules replayed in isolation for the residual-transfer check and seven earlier replayed modules. All 4,314 earlier records agree on names, types, modules, kinds, positions, references and axiom sets. The extraction of the earlier grid module uses the namespace adjustment above.
 
-The [GitHub run](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49862158687) covers the core and existing numerical checks at revision `39c512b`. Supplement checks are recorded separately here. The next research questions concern mesh-uniform costs for concrete patch families, a posteriori bounds on transported solver errors, and conditions under which a reduced residual minimizer yields an accurate reconstructed field.
+For a short replay of the [transfer chapter](Transfer.md), the only Lean prerequisite is the pinned core. The GitHub workflow runs these checks on the core job.
+
+~~~sh
+lake build
+lake env python Supplements/Atlas/check_transfer.py
+python Supplements/Atlas/paths.py
+python Supplements/Atlas/overlap.py
+~~~
+
+Remaining questions include general spatial loads, finite precision and restarted iterations, nonconstant material coefficients, and computable defect estimates for learned subdomain reactions.

@@ -1,12 +1,16 @@
 # Research roadmap
 
-[From Schwarz to learned solvers](Supplements/Atlas/README.md) · [44 Lean proof paths](Supplements/Atlas/Paths.md)
+[From Schwarz to learned solvers](Supplements/Atlas/README.md) · [60 Lean proof paths](Supplements/Atlas/Paths.md)
+
+## Residual transfer after the joint replay
+
+The [omitted-row condition](Supplements/Atlas/Transfer.md#2-an-exact-test-for-agreement) resolves the previous minimizer question for an orthogonal split. Fixed-subspace invariance is proved with an adjoint. The two-trace geometry now includes arbitrary cuts and arbitrary pairs of preconditioned load amplitudes. See [scope and literature](Supplements/Atlas/TransferSources.md).
 
 ## Current questions after the joint replay
 
 1. Derive the common ordered-splitting cost from actual adaptive covers and coefficient assumptions. Test failure as overlap shrinks.
 2. For an inexact local response, majorize the transported defect by an observable local residual without discarding all directional information.
-3. For restricted Krylov solves, replace the sufficient affine relation between objectives by a characterization using residual orthogonality. Test weighted interface products and reconstructed fields.
+3. Derive a practical bound for nonorthogonal transfers and reconstructed fields. Test distributed physical loads, coefficient contrast, restart and roundoff independently of the two-trace result.
 4. For nonmatching learned transmission, track the lower gain, material tangent and true reaction residual together. Treat general BDDC and FETI estimates as open until their coarse-space assumptions have been verified.
 
 The project follows mathematical dependencies. Independent questions can proceed in parallel. The classical track has priority. The [verified inventory](TheoremInventory.json) records which individual results are available.

@@ -1,5 +1,7 @@
 # Theorem register
 
+The [residual-transfer chapter](Supplements/Atlas/Transfer.md) checks a restricted Arnoldi column, gives a quantitative minimizer criterion and proves a first-step limit for varying overlaps. The [operator and load assumptions](Supplements/Atlas/Transfer.md#3-an-arbitrary-overlap-on-a-one-dimensional-grid) matter in interpreting the limit. See the [current combined index](Supplements/Atlas/declarations.csv).
+
 [Combined declaration index](Supplements/Atlas/declarations.csv) · [Direct dependencies](Supplements/Atlas/dependencies.csv) · [Audit](Supplements/Atlas/verification.txt)
 
 [From Schwarz to learned solvers](Supplements/Atlas/README.md) covers the core and supplemental proofs. See [Changing the order of local solves](Supplements/Atlas/VariableSweep.md) for a convergence criterion and [Why full and reduced GMRES disagree](Supplements/Atlas/KrylovTrace.md) for the scope of a restriction identity. The earlier register below concerns the original core.

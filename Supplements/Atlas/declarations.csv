@@ -2298,6 +2298,47 @@ DDM.Output.residual_displacement,Outputs,theorem,112,Classical.choice Quot.sound
 DDM.Output.residual_energy,Outputs,theorem,100,Classical.choice Quot.sound propext
 DDM.Output.signed_remainder,Outputs,theorem,41,Classical.choice Quot.sound propext
 DDM.Output.tested_goal,Outputs,theorem,35,Classical.choice Quot.sound propext
+DDM.OverlapBounds.any_schedule,OverlapBounds,theorem,77,Classical.choice Quot.sound propext
+DDM.OverlapBounds.attained,OverlapBounds,theorem,27,Classical.choice Quot.sound propext
+DDM.OverlapBounds.directional_bounds,OverlapBounds,theorem,37,Classical.choice Quot.sound propext
+DDM.OverlapBounds.endpoints,OverlapBounds,theorem,14,Classical.choice Quot.sound propext
+DDM.OverlapBounds.factor,OverlapBounds,definition,11,Classical.choice Quot.sound propext
+DDM.OverlapBounds.improvement,OverlapBounds,theorem,63,Classical.choice Quot.sound propext
+DDM.OverlapBounds.loss,OverlapBounds,definition,12,Classical.choice Quot.sound propext
+DDM.OverlapBounds.loss.eq_1,OverlapBounds,theorem,,Classical.choice Quot.sound propext
+DDM.OverlapBounds.uniform,OverlapBounds,theorem,49,Classical.choice Quot.sound propext
+DDM.OverlapFit.D,OverlapFit,definition,14,Classical.choice Quot.sound propext
+DDM.OverlapFit.D.eq_1,OverlapFit,theorem,,Classical.choice Quot.sound propext
+DDM.OverlapFit.F,OverlapFit,definition,16,Classical.choice Quot.sound propext
+DDM.OverlapFit.F.eq_1,OverlapFit,theorem,,Classical.choice Quot.sound propext
+DDM.OverlapFit.G,OverlapFit,definition,13,Classical.choice Quot.sound propext
+DDM.OverlapFit.G._proof_1,OverlapFit,theorem,,propext
+DDM.OverlapFit.G.eq_1,OverlapFit,theorem,,Classical.choice Quot.sound propext
+DDM.OverlapFit.H,OverlapFit,definition,12,Classical.choice Quot.sound propext
+DDM.OverlapFit.H.eq_1,OverlapFit,theorem,,Classical.choice Quot.sound propext
+DDM.OverlapFit.H_bounds,OverlapFit,theorem,66,Classical.choice Quot.sound propext
+DDM.OverlapFit.alpha,OverlapFit,definition,17,Classical.choice Quot.sound propext
+DDM.OverlapFit.alpha.eq_1,OverlapFit,theorem,,Classical.choice Quot.sound propext
+DDM.OverlapFit.bulk,OverlapFit,definition,22,Classical.choice Quot.sound propext
+DDM.OverlapFit.bulk_poly,OverlapFit,theorem,61,Classical.choice Quot.sound propext
+DDM.OverlapFit.bulk_split,OverlapFit,theorem,53,Classical.choice Quot.sound propext
+DDM.OverlapFit.error,OverlapFit,definition,19,Classical.choice Quot.sound propext
+DDM.OverlapFit.error.eq_1,OverlapFit,theorem,,Classical.choice Quot.sound propext
+DDM.OverlapFit.error_trace,OverlapFit,theorem,27,Classical.choice Quot.sound propext
+DDM.OverlapFit.face,OverlapFit,definition,25,Classical.choice Quot.sound propext
+DDM.OverlapFit.face.eq_1,OverlapFit,theorem,,Classical.choice Quot.sound propext
+DDM.OverlapFit.mass,OverlapFit,definition,11,Classical.choice Quot.sound propext
+DDM.OverlapFit.mass.eq_1,OverlapFit,theorem,,Classical.choice Quot.sound propext
+DDM.OverlapFit.min_poly,OverlapFit,theorem,102,Classical.choice Quot.sound propext
+DDM.OverlapFit.minimizers,OverlapFit,theorem,115,Classical.choice Quot.sound propext
+DDM.OverlapFit.opt,OverlapFit,definition,99,Classical.choice Quot.sound propext
+DDM.OverlapFit.opt.eq_1,OverlapFit,theorem,,Classical.choice Quot.sound propext
+DDM.OverlapFit.positive,OverlapFit,theorem,89,Classical.choice Quot.sound propext
+DDM.OverlapFit.relation,OverlapFit,definition,100,Classical.choice Quot.sound propext
+DDM.OverlapFit.relation.eq_1,OverlapBounds,theorem,,Classical.choice Quot.sound propext
+DDM.OverlapFit.rows,OverlapFit,theorem,38,Classical.choice Quot.sound propext
+DDM.OverlapFit.spectrum,OverlapFit,theorem,78,Classical.choice Quot.sound propext
+DDM.OverlapFit.trace_poly,OverlapFit,theorem,31,Classical.choice Quot.sound propext
 DDM.OverlapMany.Update,OverlapMany,definition,31,Classical.choice Quot.sound propext
 DDM.OverlapMany.any_limit_iff,OverlapMany,theorem,60,Classical.choice Quot.sound propext
 DDM.OverlapMany.assemble,OverlapMany,definition,13,Classical.choice Quot.sound propext
@@ -2308,6 +2349,44 @@ DDM.OverlapMany.comparison,OverlapMany,theorem,35,Classical.choice Quot.sound pr
 DDM.OverlapMany.defect_eq,OverlapMany,theorem,48,Classical.choice Quot.sound propext
 DDM.OverlapMany.exact_iff,OverlapMany,theorem,53,Classical.choice Quot.sound propext
 DDM.OverlapMany.sufficient,OverlapMany,theorem,66,Classical.choice Quot.sound propext
+DDM.OverlapMap.A,OverlapMap,definition,29,Classical.choice Quot.sound propext
+DDM.OverlapMap.A._proof_1,OverlapMap,theorem,,Classical.choice Quot.sound propext
+DDM.OverlapMap.A.eq_1,OverlapMap,theorem,,Classical.choice Quot.sound propext
+DDM.OverlapMap.B,OverlapMap,definition,30,Classical.choice Quot.sound propext
+DDM.OverlapMap.B.eq_1,OverlapFit,theorem,,Classical.choice Quot.sound propext
+DDM.OverlapMap.Half,OverlapMap,definition,10,Classical.choice Quot.sound propext
+DDM.OverlapMap.L,OverlapMap,definition,15,Classical.choice Quot.sound propext
+DDM.OverlapMap.L._proof_1,OverlapMap,theorem,,propext
+DDM.OverlapMap.L.eq_1,OverlapMap,theorem,,Classical.choice Quot.sound propext
+DDM.OverlapMap.Pair,OverlapMap,definition,12,Classical.choice Quot.sound propext
+DDM.OverlapMap.State,OverlapMap,definition,11,Classical.choice Quot.sound propext
+DDM.OverlapMap.assemble,OverlapMap,theorem,62,Classical.choice Quot.sound propext
+DDM.OverlapMap.extRows,OverlapMap,definition,24,Classical.choice Quot.sound propext
+DDM.OverlapMap.extRows._proof_1,OverlapMap,theorem,,Classical.choice Quot.sound propext
+DDM.OverlapMap.extRows._proof_2,OverlapMap,theorem,,Classical.choice Quot.sound propext
+DDM.OverlapMap.extRows.eq_1,OverlapMap,theorem,,Classical.choice Quot.sound propext
+DDM.OverlapMap.geometry,OverlapMap,theorem,34,Classical.choice Quot.sound propext
+DDM.OverlapMap.intertwine,OverlapMap,theorem,69,Classical.choice Quot.sound propext
+DDM.OverlapMap.last,OverlapMap,definition,14,
+DDM.OverlapMap.lifting,OverlapMap,theorem,96,Classical.choice Quot.sound propext
+DDM.OverlapMap.load,OverlapMap,definition,92,Classical.choice Quot.sound propext
+DDM.OverlapMap.load.eq_1,OverlapMap,theorem,,Classical.choice Quot.sound propext
+DDM.OverlapMap.load_trace,OverlapMap,theorem,94,Classical.choice Quot.sound propext
+DDM.OverlapMap.mirror,OverlapMap,definition,16,Classical.choice Quot.sound propext
+DDM.OverlapMap.mirror.eq_1,OverlapMap,theorem,,Classical.choice Quot.sound propext
+DDM.OverlapMap.pick,OverlapMap,definition,19,Classical.choice Quot.sound propext
+DDM.OverlapMap.pick._proof_1,OverlapMap,theorem,,Classical.choice Quot.sound propext
+DDM.OverlapMap.pick._proof_2,OverlapMap,theorem,,Classical.choice Quot.sound propext
+DDM.OverlapMap.pick.eq_1,OverlapMap,theorem,,Classical.choice Quot.sound propext
+DDM.OverlapMap.pos,OverlapMap,theorem,45,Classical.choice Quot.sound propext
+DDM.OverlapMap.pulse,OverlapMap,definition,91,Classical.choice Quot.sound propext
+DDM.OverlapMap.pulse.eq_1,OverlapMap,theorem,,Classical.choice Quot.sound propext
+DDM.OverlapMap.range,OverlapMap,theorem,86,Classical.choice Quot.sound propext
+DDM.OverlapMap.reach,OverlapMap,theorem,76,Classical.choice Quot.sound propext
+DDM.OverlapMap.side,OverlapMap,theorem,47,Classical.choice Quot.sound propext
+DDM.OverlapMap.slope,OverlapMap,definition,17,Classical.choice Quot.sound propext
+DDM.OverlapMap.slope.eq_1,OverlapMap,theorem,,Classical.choice Quot.sound propext
+DDM.OverlapMap.swap_twice,OverlapMap,theorem,72,Classical.choice Quot.sound propext
 DDM.OverlapStencil.Grid,OverlapStencil,definition,9,Classical.choice Quot.sound propext
 DDM.OverlapStencil.K,OverlapStencil,definition,12,Classical.choice Quot.sound propext
 DDM.OverlapStencil.K._proof_1,OverlapStencil,theorem,,propext
@@ -2675,6 +2754,19 @@ DDM.Refresh.shadow.eq_1,DDM.Refresh,theorem,,Classical.choice Quot.sound propext
 DDM.Refresh.transition,DDM.Refresh,theorem,76,Classical.choice Quot.sound propext
 DDM.Refresh.two_terms,DDM.Refresh,theorem,17,Classical.choice Quot.sound propext
 DDM.Refresh.valid,DDM.Refresh,definition,47,Classical.choice Quot.sound propext
+DDM.RestrictedBasis.f,RestrictedBasis,definition,11,Classical.choice Quot.sound propext
+DDM.RestrictedBasis.f._proof_1,RestrictedBasis,theorem,,propext
+DDM.RestrictedBasis.f._proof_2,RestrictedBasis,theorem,,propext
+DDM.RestrictedBasis.f._proof_3,RestrictedBasis,theorem,,propext
+DDM.RestrictedBasis.f.eq_1,RestrictedBasis,theorem,,Classical.choice Quot.sound propext
+DDM.RestrictedBasis.image,RestrictedBasis,theorem,23,Classical.choice Quot.sound propext
+DDM.RestrictedBasis.load_solved,RestrictedBasis,theorem,14,Classical.choice Quot.sound propext
+DDM.RestrictedBasis.no_breakdown,RestrictedBasis,theorem,32,Classical.choice Quot.sound propext
+DDM.RestrictedBasis.norm_loss,RestrictedBasis,theorem,27,Classical.choice Quot.sound propext
+DDM.RestrictedBasis.parametric_iff,RestrictedBasis,theorem,55,Classical.choice Quot.sound propext
+DDM.RestrictedBasis.q,RestrictedBasis,definition,12,Classical.choice Quot.sound propext
+DDM.RestrictedBasis.q.eq_1,RestrictedBasis,theorem,,Classical.choice Quot.sound propext
+DDM.RestrictedBasis.restricted_column,RestrictedBasis,theorem,43,Classical.choice Quot.sound propext
 DDM.Robin.cycle,DDM.Robin,definition,26,Classical.choice Quot.sound propext
 DDM.Robin.cycle.eq_1,DDM.Robin,theorem,,Classical.choice Quot.sound propext
 DDM.Robin.denom,DDM.Robin,theorem,28,Classical.choice Quot.sound propext
@@ -3488,12 +3580,42 @@ DDM.TraceChange.pull.eq_1,TraceChange,theorem,,Classical.choice Quot.sound prope
 DDM.TraceChange.pull_pos,TraceChange,theorem,28,Classical.choice Quot.sound propext
 DDM.TraceChange.pull_value,TraceChange,theorem,14,Classical.choice Quot.sound propext
 DDM.TraceChange.transform,TraceChange,theorem,41,Classical.choice Quot.sound propext
+DDM.TraceMetric.Gap,TraceMetric,definition,14,Classical.choice Quot.sound propext
+DDM.TraceMetric.Near,TraceMetric,definition,84,Classical.choice Quot.sound propext
+DDM.TraceMetric.all_errors,TraceMetric,theorem,47,Classical.choice Quot.sound propext
+DDM.TraceMetric.gap_iff,TraceMetric,theorem,26,Classical.choice Quot.sound propext
+DDM.TraceMetric.near_iff,TraceMetric,theorem,87,Classical.choice Quot.sound propext
+DDM.TraceMetric.omitted,TraceMetric,theorem,67,Classical.choice Quot.sound propext
+DDM.TraceMetric.orthogonal_iff,TraceMetric,theorem,42,Classical.choice Quot.sound propext
+DDM.TraceMetric.transfer,TraceMetric,theorem,99,Classical.choice Quot.sound propext
 DDM.TracePositive.exchange,TracePositive,theorem,33,Classical.choice Quot.sound propext
 DDM.TracePositive.left_pos,TracePositive,theorem,50,Classical.choice Quot.sound propext
 DDM.TracePositive.mass_zero,TracePositive,theorem,23,Classical.choice Quot.sound propext
 DDM.TracePositive.realized,TracePositive,theorem,38,Classical.choice Quot.sound propext
 DDM.TracePositive.right_pos,TracePositive,theorem,58,Classical.choice Quot.sound propext
 DDM.TracePositive.separates,TracePositive,theorem,9,Classical.choice Quot.sound propext
+DDM.TraceRank.Reaches,TraceRank,definition,11,Classical.choice Quot.sound propext
+DDM.TraceRank.extend,TraceRank,definition,59,Classical.choice Quot.sound propext
+DDM.TraceRank.extend._proof_1,TraceRank,theorem,,Classical.choice Quot.sound propext
+DDM.TraceRank.extend._proof_2,TraceRank,theorem,,Classical.choice Quot.sound propext
+DDM.TraceRank.extend._proof_3,TraceRank,theorem,,propext
+DDM.TraceRank.extend._proof_4,TraceRank,theorem,,propext
+DDM.TraceRank.extend._proof_5,TraceRank,theorem,,propext
+DDM.TraceRank.extend.eq_1,TraceRank,theorem,,Classical.choice Quot.sound propext
+DDM.TraceRank.four_nodes,TraceRank,theorem,64,Classical.choice Quot.sound propext
+DDM.TraceRank.needs_three,TraceRank,theorem,99,Classical.choice Quot.sound propext
+DDM.TraceRank.needs_two,TraceRank,theorem,118,Classical.choice Quot.sound propext
+DDM.TraceRank.second,TraceRank,theorem,17,Classical.choice Quot.sound propext
+DDM.TraceRank.sharp,TraceRank,theorem,134,Classical.choice Quot.sound propext
+DDM.TraceRank.third,TraceRank,theorem,29,Classical.choice Quot.sound propext
+DDM.TraceRank.trial,TraceRank,theorem,13,Classical.choice Quot.sound propext
+DDM.TraceRank.two_traces,TraceRank,theorem,48,Classical.choice Quot.sound propext
+DDM.TraceRank.wall,TraceRank,definition,84,Classical.choice Quot.sound propext
+DDM.TraceRank.wall._proof_1,TraceRank,theorem,,Classical.choice Quot.sound propext
+DDM.TraceRank.wall._proof_2,TraceRank,theorem,,Classical.choice Quot.sound propext
+DDM.TraceRank.wall._proof_3,TraceRank,theorem,,Classical.choice Quot.sound propext
+DDM.TraceRank.wall._proof_4,TraceRank,theorem,,propext
+DDM.TraceRank.wall._proof_5,TraceRank,theorem,,propext
 DDM.TraceRatio.Bound,TraceRatio,definition,12,Classical.choice Quot.sound propext
 DDM.TraceRatio.Bound.eq_1,TraceChange,theorem,,Classical.choice Quot.sound propext
 DDM.TraceRatio.Pairing,TraceRatio,definition,46,Classical.choice Quot.sound propext
@@ -4227,6 +4349,26 @@ _private.NeuralTrace.0.DDM.NeuralTrace.gap_identity._abel_1_3,NeuralTrace,theore
 _private.NonlinearPorts.0.DDM.NonlinearPorts.gap_bounds._abel_1_1,NonlinearPorts,theorem,,Classical.choice Quot.sound propext
 _private.NonlinearPorts.0.DDM.NonlinearPorts.work_pair._abel_1_1,NonlinearPorts,theorem,,Classical.choice Quot.sound propext
 _private.Outputs.0.DDM.Output.best_residual._abel_1_1,Outputs,theorem,,Classical.choice Quot.sound propext
+_private.OverlapBounds.0.DDM.OverlapBounds.any_schedule._simp_1_1,OverlapBounds,theorem,,
+_private.OverlapBounds.0.DDM.OverlapBounds.directional_bounds._proof_1_1,OverlapBounds,theorem,,Quot.sound propext
+_private.OverlapBounds.0.DDM.OverlapBounds.uniform._proof_1_1,OverlapBounds,theorem,,Quot.sound propext
+_private.OverlapBounds.0.DDM.OverlapBounds.uniform._proof_1_2,OverlapBounds,theorem,,Quot.sound propext
+_private.OverlapFit.0.DDM.OverlapFit.bulk_split._proof_1_1,OverlapFit,theorem,,Quot.sound propext
+_private.OverlapFit.0.DDM.OverlapFit.positive._proof_1_1,OverlapFit,theorem,,Quot.sound propext
+_private.OverlapFit.0.DDM.OverlapFit.rows._simp_1_10,OverlapFit,theorem,,propext
+_private.OverlapFit.0.DDM.OverlapFit.rows._simp_1_4,OverlapFit,theorem,,propext
+_private.OverlapFit.0.DDM.OverlapFit.rows._simp_1_5,OverlapFit,theorem,,propext
+_private.OverlapFit.0.DDM.OverlapFit.rows._simp_1_6,OverlapFit,theorem,,propext
+_private.OverlapFit.0.DDM.OverlapFit.rows._simp_1_7,OverlapFit,theorem,,propext
+_private.OverlapFit.0.DDM.OverlapFit.rows._simp_1_8,OverlapFit,theorem,,propext
+_private.OverlapFit.0.DDM.OverlapFit.rows._simp_1_9,OverlapFit,theorem,,Classical.choice Quot.sound propext
+_private.OverlapMap.0.DDM.OverlapMap.geometry._proof_1_1,OverlapMap,theorem,,Quot.sound propext
+_private.OverlapMap.0.DDM.OverlapMap.geometry._proof_1_2,OverlapMap,theorem,,Quot.sound propext
+_private.OverlapMap.0.DDM.OverlapMap.geometry._proof_1_3,OverlapMap,theorem,,Quot.sound propext
+_private.OverlapMap.0.DDM.OverlapMap.geometry._proof_1_4,OverlapMap,theorem,,Quot.sound propext
+_private.OverlapMap.0.DDM.OverlapMap.lifting._proof_1_5,OverlapMap,theorem,,Quot.sound propext
+_private.OverlapMap.0.DDM.OverlapMap.lifting._proof_1_7,OverlapMap,theorem,,Quot.sound propext
+_private.OverlapMap.0.DDM.OverlapMap.side._proof_1_2,OverlapMap,theorem,,Quot.sound propext
 _private.OverlapStencil.0.DDM.OverlapStencil.assembled_error._simp_1_2,OverlapStencil,theorem,,Quot.sound propext
 _private.OverlapStencil.0.DDM.OverlapStencil.contraction._simp_1_1,OverlapStencil,theorem,,Quot.sound propext
 _private.PatchLoss.0.DDM.PatchLoss.failure._simp_1_1,PatchLoss,theorem,,Classical.choice Quot.sound propext
@@ -4301,6 +4443,11 @@ _private.Substructures.0.DDM.Substructure.tilt_energy._simp_1_2,Substructures,th
 _private.Substructures.0.DDM.Substructure.tilt_split._simp_1_3,Substructures,theorem,,Classical.choice Quot.sound propext
 _private.TraceAssembly.0.DDM.TraceAssembly.sector_step._abel_1_1,TraceAssembly,theorem,,Classical.choice Quot.sound propext
 _private.TraceChange.0.DDM.TraceChange.cancel_left._simp_1_1,TraceChange,theorem,,Classical.choice Quot.sound propext
+_private.TraceMetric.0.DDM.TraceMetric.all_errors._simp_1_1,TraceMetric,theorem,,Classical.choice Quot.sound propext
+_private.TraceMetric.0.DDM.TraceMetric.near_iff._abel_1_1,TraceMetric,theorem,,Classical.choice Quot.sound propext
+_private.TraceMetric.0.DDM.TraceMetric.scalar_bound,TraceMetric,theorem,17,Classical.choice Quot.sound propext
+_private.TraceRank.0.DDM.TraceRank.second._abel_1_1,TraceRank,theorem,,Classical.choice Quot.sound propext
+_private.TraceRank.0.DDM.TraceRank.third._abel_1_1,TraceRank,theorem,,Classical.choice Quot.sound propext
 _private.TrialAudit.0.DDM.TrialAudit.prior._abel_1_1,TrialAudit,theorem,,Classical.choice Quot.sound propext
 _private.TrialAudit.0.DDM.TrialAudit.reverse_bound._abel_1_1,TrialAudit,theorem,,Classical.choice Quot.sound propext
 _private.VanishingDefect.0.DDM.VanishingDefect.at_point._abel_1_1,VanishingDefect,theorem,,Classical.choice Quot.sound propext

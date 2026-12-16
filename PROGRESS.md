@@ -1,8 +1,18 @@
 # Lean-DDM research log
 
+## 2026-12-17 · Residual transfer and variable overlap
+
+[Mathematical account](Supplements/Atlas/Transfer.md) · [Passages](Supplements/Atlas/TransferSources.md) · [Machine checks](Supplements/Atlas/verification.txt)
+
+- Six additional modules contribute 46 public theorems and a private scalar lemma. The combined audit has 149 source modules, 2,051 theorem positions, 4,461 declarations and 18,019 distinct non-self pairs. All 4,314 preceding records were preserved. Sixty selected body paths pass cross-checks.
+- The restricted Arnoldi column can lose norm without breakdown. The theorem's parametrization survives. Orthogonality on omitted rows characterizes when a full minimizer remains optimal. The tolerance variant bounds squared suboptimality.
+- Exact polynomial corrections attain zero in at most three full steps and two reduced steps in the two-trace model. The bounds are attained. For any overlap and nonzero trace-supported preconditioned data the optimal first-step ratio vanishes on refinement, even for nonsymmetric pairs of amplitudes.
+- The earlier four-node source now imports the core directly. Seven modules compile and replay without the other supplements. A joint audit imports these objects alongside the previous chapters. The script and dependency checks are part of the workflow. The rational assembly comparison covers 775 cases.
+- Limits here refer to a discrete Poisson family with two patches. Data supported throughout the volume, variable coefficients, restarting and finite precision remain separate questions. See [the roadmap](ROADMAP.md).
+
 ## 2026-12-17 · Joint replay from Schwarz to reduced solvers
 
-[From Schwarz to learned solvers](Supplements/Atlas/README.md) · [44 Lean proof paths](Supplements/Atlas/Paths.md)
+[From Schwarz to learned solvers](Supplements/Atlas/README.md) · [60 Lean proof paths](Supplements/Atlas/Paths.md)
 
 The joint import contains 143 modules, 4,314 declarations and 17,377 distinct non-self pairs. Of the theorem constants, 2,004 have source positions. This count includes related lemmas and does not measure mathematical novelty. [Combined declaration index](Supplements/Atlas/declarations.csv) · [Direct dependencies](Supplements/Atlas/dependencies.csv) · [Audit](Supplements/Atlas/verification.txt)
 

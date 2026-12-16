@@ -1,25 +1,52 @@
-Lean 4.36.0, repository pins
-Strict compilation with -DautoImplicit=false -DwarningAsError=true
-Independent replay of each of the following eight modules with leanchecker -v
-Joint inspection with Scripts/Audit.lean adapted to import all source modules
+Residual transfer, Lean 4.36.0, 2026-12-17
+Independent clean run of check_transfer.py on the core alone
 
-Source Scaling 51 26f332030eea363eff54bb1d43124d7216637192b4e6e7c0a34b5271ad0968f6
-Previously compiled and replayed, identical source and object reused: Scaling
-Source ClassicalDD 159 5dc2e2fdec8b43b86f04fece24e1dad123e451878fc186abe28a91f343f24cce
-Previously compiled and replayed, identical source and object reused: ClassicalDD
-Source GridPatches 38 8e9e8ba16c6fa655d094a2693618a7371b1e3e0c8a411d805e709300985db923
-Previously compiled and replayed, identical source and object reused: GridPatches
-Source Companion 83 f2e142220813ea68c2d85443fcfcca8454faedcae43baedc365509e71a8caef6
-Previously compiled and replayed, identical source and object reused: Companion
-Source Averaging 56 b9d1959422a547e5abf2d9c970f7c0e67fde6ab2fbc32bbebdbda2dc8c23adab
-Previously compiled and replayed, identical source and object reused: Averaging
-Source KrylovTrace 28 c7605956a10634f402744abb08899d0f77806e0542e8cddab6601f2ab49f18b2
+Compiling KrylovTrace 28 4a079f212b1b52ba07b70a68883b34b7e8878d398b6a8d64a4699111fc061860
 replaying KrylovTrace
-Source Research 203 cc088a22854718a010e63d6462135c5f3fb63a8f574bedd3012e27706d6de9ce
-Previously compiled and replayed, identical source and object reused: Research
-Source VariableSweep 14 17a02573f7a9744a3d6c5d85c4bee665b2b5e0bbd7fd143213774bbcc3c32025
-Previously compiled and replayed, identical source and object reused: VariableSweep
-Audited 4314 declarations in the combined environment.
+Compiling RestrictedBasis 6 27c60507bfd67ad54d55a73b5ac90a948f362b071754ea7692869a106683c48e
+replaying RestrictedBasis
+Compiling TraceMetric 7 167212e75d771df5aefa096c00f39191520d6d46dbf9177e4660d5a9f636b15d
+replaying TraceMetric
+Compiling TraceRank 8 b78265be686b749dfb18df461583bb9f2a4696fac9d8f81981ad00c9c83aa4f8
+replaying TraceRank
+Compiling OverlapMap 10 4a2b77499f519e31744b8bcfa72b4008d2020958f50b0dfe07affadbe463143d
+replaying OverlapMap
+Compiling OverlapFit 10 9505a3e98c43ed0c52ff18d2ddee89ac7db21d4e41bd73b73b893c9a95b9a302
+replaying OverlapFit
+Compiling OverlapBounds 6 196fcbceefc5086ac8a9b39e14d07efd5f5f80b1ee557f9997813a2109706533
+replaying OverlapBounds
+Audited 273 declarations in transfer modules.
+'DDM.RestrictedBasis.restricted_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.RestrictedBasis.parametric_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceMetric.all_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceMetric.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceRank.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapMap.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapMap.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapFit.minimizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapBounds.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapBounds.any_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Matched 273 kernel records and 1003 dependency rows
+Checked 7 modules with 75 explicit theorem statements including private lemmas.
+
+The joint audit imported seven matching transfer modules and seven previously replayed Atlas modules. Its public theorem counts exclude a private scalar lemma.
+
+
+Imported Scaling 51 26f332030eea363eff54bb1d43124d7216637192b4e6e7c0a34b5271ad0968f6
+Imported ClassicalDD 159 5dc2e2fdec8b43b86f04fece24e1dad123e451878fc186abe28a91f343f24cce
+Imported GridPatches 38 8e9e8ba16c6fa655d094a2693618a7371b1e3e0c8a411d805e709300985db923
+Imported Companion 83 f2e142220813ea68c2d85443fcfcca8454faedcae43baedc365509e71a8caef6
+Imported Averaging 56 b9d1959422a547e5abf2d9c970f7c0e67fde6ab2fbc32bbebdbda2dc8c23adab
+Imported KrylovTrace 28 4a079f212b1b52ba07b70a68883b34b7e8878d398b6a8d64a4699111fc061860
+Imported Research 203 cc088a22854718a010e63d6462135c5f3fb63a8f574bedd3012e27706d6de9ce
+Imported VariableSweep 14 17a02573f7a9744a3d6c5d85c4bee665b2b5e0bbd7fd143213774bbcc3c32025
+Imported RestrictedBasis 6 27c60507bfd67ad54d55a73b5ac90a948f362b071754ea7692869a106683c48e
+Imported TraceMetric 6 167212e75d771df5aefa096c00f39191520d6d46dbf9177e4660d5a9f636b15d
+Imported TraceRank 8 b78265be686b749dfb18df461583bb9f2a4696fac9d8f81981ad00c9c83aa4f8
+Imported OverlapMap 10 4a2b77499f519e31744b8bcfa72b4008d2020958f50b0dfe07affadbe463143d
+Imported OverlapFit 10 9505a3e98c43ed0c52ff18d2ddee89ac7db21d4e41bd73b73b893c9a95b9a302
+Imported OverlapBounds 6 196fcbceefc5086ac8a9b39e14d07efd5f5f80b1ee557f9997813a2109706533
+Audited 4461 declarations in the combined environment.
 'DDM.Patches.local_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DDM.GridPatches.local_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DDM.Scaling.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -42,15 +69,24 @@ Audited 4314 declarations in the combined environment.
 'DDM.KrylovTrace.Family.four_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DDM.KrylovTrace.Family.solved_objectives' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DDM.KrylovTrace.Family.step_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
-Replayed modules 8 explicit theorems 632
-Full environment 143 modules 4314 declarations 17377 non-self pairs 29 self pairs
-Entries by kind {'definition': 1004, 'theorem': 3292, 'inductive': 6, 'constructor': 6, 'recursor': 6}
-Reintegrated theorems 590 new theorems 42
-Theorem records with source positions 2004
-Distinct non-self pairs in types and bodies 7597 16113
+'DDM.RestrictedBasis.restricted_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.RestrictedBasis.parametric_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceMetric.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceMetric.all_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceRank.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapMap.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapMap.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapFit.minimizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapBounds.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapBounds.any_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed modules 14 public theorem statements 678
+Full environment 149 modules 4461 declarations 18019 non-self pairs 29 self pairs
+Entries by kind {'definition': 1037, 'theorem': 3406, 'inductive': 6, 'constructor': 6, 'recursor': 6}
+Transfer extension public theorem statements 46
+Theorem records with source positions 2051
+Distinct non-self pairs in types and bodies 7936 16693
 All prior references and axiom sets agree.
 
-The final joint check reused seven individually replayed objects from the preceding pass after checking source identity. The expanded Krylov module was rebuilt and replayed.
-SymPy 1.14.0: 130 exact RAS tests passed via family.py.
-All 957 declarations from the five root blocks also agree with their separate exports on module, kind, line, type and body references, transitive axiom sets and pretty-printed type modulo whitespace and namespace substitution.
-Core and existing experiments passed at 39c512b via https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49862158687
+All 273 declarations in the isolated audit match the combined environment. All 4,314 earlier records compared equal on ID, kind, module, line, printed type, type and body references and axioms.
+149 module hashes and 60 selected paths verified.
+155 geometries, 775 exact assembly tests passed.

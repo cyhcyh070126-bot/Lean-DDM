@@ -94,6 +94,23 @@ queries = {
         ("KrylovTrace.Family.solved_objectives", "KrylovTrace.Family.symmetry"),
         ("KrylovTrace.Family.solved_objectives", "KrylovTrace.Family.row_value"),
         ("KrylovTrace.Family.step_limit", "KrylovTrace.Family.right_hand_side")],
+    "When the full and reduced objectives differ": [
+        ("RestrictedBasis.restricted_column", "KrylovTrace.powers"),
+        ("RestrictedBasis.restricted_column", "RestrictedBasis.load_solved"),
+        ("RestrictedBasis.parametric_iff", "KrylovTrace.restriction"),
+        ("TraceMetric.transfer", "KrylovTrace.powers"),
+        ("TraceMetric.transfer", "TraceMetric.gap_iff"),
+        ("TraceMetric.all_errors", "TraceMetric.orthogonal_iff"),
+        ("TraceRank.sharp", "TraceRank.third"),
+        ("TraceRank.sharp", "TraceRank.needs_three"),
+        ("OverlapMap.assemble", "KrylovTrace.Family.affine"),
+        ("OverlapMap.lifting", "TraceRank.two_traces"),
+        ("OverlapFit.minimizers", "KrylovTrace.Family.squares"),
+        ("OverlapBounds.any_schedule", "OverlapFit.rows"),
+        ("OverlapBounds.any_schedule", "OverlapMap.geometry"),
+        ("OverlapBounds.any_schedule", "OverlapFit.spectrum"),
+        ("OverlapBounds.attained", "OverlapFit.H_bounds"),
+        ("OverlapBounds.endpoints", "OverlapFit.spectrum")],
     "Nonmatching traces and learned corrections": [
         ("NoisyTrace.localized_minimax", "PatchSupport.reduction_exists"),
         ("TraceReturn.repeated", "TraceRatio.exact_threshold"),
@@ -107,7 +124,7 @@ queries = {
 
 def rendered():
     lines = ["# Paths through Lean proof terms", "",
-             "[Mathematical guide](README.md) · [Variable sweeps](VariableSweep.md) · [Dependency table](dependencies.csv)", "",
+             "[Mathematical guide](README.md) · [Variable sweeps](VariableSweep.md) · [Krylov transfer](Transfer.md) · [Dependency table](dependencies.csv)", "",
              "Read left to right, from prerequisite to result. Each arrow records a constant used in the next declaration's body. "
              "Breadth-first search selects one shortest path per query. Links go to the source line or, for generated constants without a source range, to the start of their module. "
              "The `GridPatches` links open the original `Patches` block in the root README.", ""]

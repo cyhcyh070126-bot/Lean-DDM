@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - '**.lean'
+      - 'Supplements/Atlas/**'
       - 'lean-toolchain'
       - 'lake*'
       - '**.json'
@@ -70,3 +71,8 @@ jobs:
           python3 Scripts/check_classical.py
           python3 Experiments/check.py --check
           git diff --exit-code --stat -- lake-manifest.json Verification/kernel.json Verification/snapshot.json
+      - name: Verify restricted Schwarz and GMRES
+        run: |
+          lake env python3 Supplements/Atlas/check_transfer.py
+          python3 Supplements/Atlas/paths.py
+          python3 Supplements/Atlas/overlap.py
