@@ -1,0 +1,41 @@
+name: Stopping criteria on a fixed FE mesh
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Experiments/trace_operator.py'
+      - 'Experiments/trace_results.json'
+      - 'Experiments/requirements.txt'
+      - 'Supplements/Stopping/**'
+      - 'Supplements/Atlas/dependencies.csv'
+      - 'Supplements/Atlas/locations.csv'
+      - 'Supplements/Atlas/declarations.csv'
+      - 'Supplements/Atlas/paths.py'
+      - '.github/workflows/stopping.yml'
+  pull_request:
+    paths:
+      - 'Experiments/**'
+      - 'Supplements/Stopping/**'
+      - 'Supplements/Atlas/**'
+      - '.github/workflows/stopping.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reaction:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Check four methods on ten training seeds
+        run: |
+          python3 -m venv "$RUNNER_TEMP/stopping"
+          "$RUNNER_TEMP/stopping/bin/python" -m pip install --only-binary=:all: -r Experiments/requirements.txt
+          "$RUNNER_TEMP/stopping/bin/python" Supplements/Stopping/study.py
+      - name: Check table, source lines and proof graph
+        run: |
+          python3 Supplements/Stopping/check.py

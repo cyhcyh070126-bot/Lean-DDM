@@ -1,5 +1,9 @@
 # Research roadmap
 
+## After the ten-seed reaction test
+
+The [fixed-mesh test](Supplements/Stopping/README.md) varies the training seed while holding the load, interface and geometry fixed. Vary the physical load and stiffness contrast next. Replace normalization by the reference solution with an observable scale. For a nonmatching traction test, preserve the virtual work pairing and measure the defect before estimating a stability factor. The [proof obligations](Supplements/Stopping/Readings.md#what-changes-at-the-learned-interface) remain distinct from the learned reaction experiment.
+
 [From Schwarz to learned solvers](Supplements/Atlas/README.md) · [66 Lean proof paths](Supplements/Atlas/Paths.md)
 
 ## From two transfer values to a volume solution

@@ -1,5 +1,13 @@
 # Lean-DDM research log
 
+## 2026-12-17 · Increment versus true reaction balance
+
+[Ten fits and four methods](Supplements/Stopping/README.md) · [Exact experiment settings and results](Supplements/Stopping/runs.csv) · [Reading notes](Supplements/Stopping/Readings.md)
+
+- Refit the fixed-grid reaction model for seeds 617–626. The first trace change at or below $10^{-6}$ relative to the reference trace leaves 1.34%–1.85% true relative force residual for the raw model. Both policies with reference checks remain below $2\times10^{-7}$ at their crossings. The reference-check counts are reported over complete trajectories.
+- The original solver stopping test remains in effect. All 40 records were reproduced locally, including the original seed's four complete histories. Reconstructed FE energy and the reference dual residual score were compared at every unguarded step. An independent workflow checks this study.
+- Added a twelve-theorem diagram from the [verified Lean tables](Supplements/Atlas/dependencies.csv). The checker validates the displayed edges and source links. No theorem count changed. The evidence concerns a single mesh and load. The next comparison needs load and coefficient variation.
+
 ## 2026-12-17 · What a trace can certify
 
 [Field comparison](Supplements/Atlas/Reconstruction.md) · [Proof](Supplements/Atlas/TraceRecovery.lean) · [Related estimators](Supplements/Atlas/TransferSources.md#estimating-a-reconstructed-field) · [Reproduction](Supplements/Atlas/verification.txt)
