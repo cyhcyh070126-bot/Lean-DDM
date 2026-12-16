@@ -1,0 +1,4237 @@
+{
+  "modules": {
+    "VaryingTrace": {
+      "sha256": "e4cc59d5d5ddc862ea772f0ea23326484db56b47ecf21055ef1b5012942fc618",
+      "named": 8,
+      "theorems": 6,
+      "exported": 10
+    },
+    "SchurLine": {
+      "sha256": "7fc85fbd734a73178951111bc68dc5d254a87d6498f0a355af752cb07e0cffbd",
+      "named": 14,
+      "theorems": 10,
+      "exported": 19
+    },
+    "LineBarrier": {
+      "sha256": "60b2dc66e1084bd34d6f36cbbf103913f49b4879dcb3f5637b0caf6e49b91248",
+      "named": 11,
+      "theorems": 6,
+      "exported": 14
+    },
+    "LineFit": {
+      "sha256": "0994b6c239a9521cee02ca6bd94dd29cd1b60078cd296e5b99d9710c0a8bf50c",
+      "named": 13,
+      "theorems": 6,
+      "exported": 22
+    },
+    "CoupledSearch": {
+      "sha256": "abd436cfe53bd624c10b992287755d03d70a806cff13803fb19fef3a940ae6db",
+      "named": 10,
+      "theorems": 7,
+      "exported": 17
+    },
+    "FieldsDN": {
+      "sha256": "c77bb54d51c6e92efbc5e0567452727dfaa56cb4a28e2d9e4b5fb8d9f4b574da",
+      "named": 6,
+      "theorems": 5,
+      "exported": 8
+    },
+    "OverlapStencil": {
+      "sha256": "f12e5d57261537abb937a615bbf6d10db678d866234c7711ffda4d793d18ffcd",
+      "named": 12,
+      "theorems": 7,
+      "exported": 21
+    },
+    "LearnedCycle": {
+      "sha256": "7d84dbb3a794b651f13fc5c36008e6fba34cbed6458ca2c139c848f26cd64cd4",
+      "named": 15,
+      "theorems": 11,
+      "exported": 27
+    },
+    "VanishingDefect": {
+      "sha256": "f521acb4d25dbc24f852ee121f4c345b217941593e78c6782f1ded05eeed9cd5",
+      "named": 6,
+      "theorems": 5,
+      "exported": 11
+    },
+    "SearchSpace": {
+      "sha256": "ae858e9d57cd730f8386b9b7642cc2c95a8e9d9e2aa4966983d49054b73686c3",
+      "named": 7,
+      "theorems": 6,
+      "exported": 9
+    },
+    "WindowDN": {
+      "sha256": "12b7f500f777612b2fd573d10a29a2fc405ea46d9cd5cc7c9df1745373ece462",
+      "named": 4,
+      "theorems": 2,
+      "exported": 11
+    },
+    "OverlapMany": {
+      "sha256": "a216fed2fe6f0b2f852993e6307ba21b52e2ff2a2a9d2977a4b6a7d0a4bef8e8",
+      "named": 9,
+      "theorems": 7,
+      "exported": 11
+    },
+    "HybridNewton": {
+      "sha256": "c18e425019b1a16251f23358efd600535d78d7094d8cb74cf3e081e832764288",
+      "named": 11,
+      "theorems": 8,
+      "exported": 15
+    }
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "statements": {
+    "DDM.VaryingTrace.Consistent": "{I : ℕ → Type} →\n  [(n : ℕ) → Fintype (I n)] →\n    [(n : ℕ) → DecidableEq (I n)] →\n      ((n : ℕ) → Matrix (I n) (I n) ℝ) →\n        ((n : ℕ) → Matrix (I n) (I n) ℝ) → ((n : ℕ) → Matrix (I n) (I n) ℝ) → (ℕ → ℝ) → Prop",
+    "DDM.VaryingTrace.all_schedules": "∀ {I : ℕ → Type} [inst : (n : ℕ) → Fintype (I n)] [inst_1 : (n : ℕ) → DecidableEq (I n)] [∀ (n : ℕ), Nonempty (I n)]\n  {A B C : (n : ℕ) → Matrix (I n) (I n) ℝ},\n  (∀ (n : ℕ), (A n).PosDef) →\n    (∀ (n : ℕ), (B n).PosDef) →\n      ((∀ (d : ℕ → ℝ),\n          (∀ (n : ℕ), 0 ≤ d n) → Filter.Tendsto d Filter.atTop (nhds 0) → DDM.VaryingTrace.Consistent A B C d) ↔\n        ∃ c, 0 < c ∧ ∀ᶠ (n : ℕ) in Filter.atTop, c ≤ DDM.VaryingTrace.floorSq A B C n)",
+    "DDM.VaryingTrace.consistency": "∀ {d : ℕ → ℝ} {I : ℕ → Type} [inst : (n : ℕ) → Fintype (I n)] [inst_1 : (n : ℕ) → DecidableEq (I n)]\n  [∀ (n : ℕ), Nonempty (I n)] {A B C : (n : ℕ) → Matrix (I n) (I n) ℝ},\n  (∀ (n : ℕ), (A n).PosDef) →\n    (∀ (n : ℕ), (B n).PosDef) →\n      (∀ (n : ℕ), 0 ≤ d n) →\n        (DDM.VaryingTrace.Consistent A B C d ↔\n          Filter.Tendsto (fun n => DDM.NoisyTrace.level (DDM.VaryingTrace.floorSq A B C n) (d n)) Filter.atTop (nhds 0))",
+    "DDM.VaryingTrace.floorSq": "{I : ℕ → Type} →\n  [(n : ℕ) → Fintype (I n)] →\n    [(n : ℕ) → DecidableEq (I n)] →\n      ((n : ℕ) → Matrix (I n) (I n) ℝ) → ((n : ℕ) → Matrix (I n) (I n) ℝ) → ((n : ℕ) → Matrix (I n) (I n) ℝ) → ℕ → ℝ",
+    "DDM.VaryingTrace.level_test": "∀ {s d : ℕ → ℝ},\n  (∀ (n : ℕ), 0 ≤ d n) →\n    (Filter.Tendsto (fun n => DDM.NoisyTrace.level (s n) (d n)) Filter.atTop (nhds 0) ↔\n      (∀ᶠ (n : ℕ) in Filter.atTop, 0 < s n) ∧ Filter.Tendsto (fun n => d n / s n) Filter.atTop (nhds 0))",
+    "DDM.VaryingTrace.robust_iff": "∀ {s : ℕ → ℝ},\n  (∀ (n : ℕ), 0 ≤ s n) →\n    ((∀ (d : ℕ → ℝ),\n        (∀ (n : ℕ), 0 ≤ d n) →\n          Filter.Tendsto d Filter.atTop (nhds 0) →\n            Filter.Tendsto (fun n => DDM.NoisyTrace.level (s n) (d n)) Filter.atTop (nhds 0)) ↔\n      ∃ c, 0 < c ∧ ∀ᶠ (n : ℕ) in Filter.atTop, c ≤ s n)",
+    "DDM.VaryingTrace.saturation": "∀ {s : ℕ → ℝ},\n  (∀ (n : ℕ), 0 ≤ s n) →\n    (¬∃ c, 0 < c ∧ ∀ᶠ (n : ℕ) in Filter.atTop, c ≤ s n) →\n      ∃ d,\n        (∀ (n : ℕ), 0 ≤ d n) ∧\n          Filter.Tendsto d Filter.atTop (nhds 0) ∧ ∀ (N : ℕ), ∃ n ≥ N, DDM.NoisyTrace.level (s n) (d n) = 1",
+    "DDM.VaryingTrace.schedule": "∀ {d : ℕ → ℝ} {I : ℕ → Type} [inst : (n : ℕ) → Fintype (I n)] [inst_1 : (n : ℕ) → DecidableEq (I n)]\n  [∀ (n : ℕ), Nonempty (I n)] {A B C : (n : ℕ) → Matrix (I n) (I n) ℝ},\n  (∀ (n : ℕ), (A n).PosDef) →\n    (∀ (n : ℕ), (B n).PosDef) →\n      (∀ (n : ℕ), 0 ≤ d n) →\n        (DDM.VaryingTrace.Consistent A B C d ↔\n          (∀ᶠ (n : ℕ) in Filter.atTop, 0 < DDM.VaryingTrace.floorSq A B C n) ∧\n            Filter.Tendsto (fun n => d n / DDM.VaryingTrace.floorSq A B C n) Filter.atTop (nhds 0))",
+    "DDM.SchurLine.alignment": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {N D : Matrix I I ℝ} {a b d : ℝ} {r p : I → ℝ},\n  N.PosDef →\n    D.PosSemidef →\n      DDM.SharpDN.Ends N (N + D) a b →\n        DDM.MatrixEnergy.Q N (r - p) ≤ d * DDM.MatrixEnergy.Q N r →\n          DDM.SchurLine.margin a b d * DDM.MatrixEnergy.Q N r ≤ 2 * DDM.SchurLine.image N D a b p ⬝ᵥ N.mulVec r",
+    "DDM.SchurLine.coarse": "∀ {I : Type} [inst : Fintype I] {N : Matrix I I ℝ},\n  N.PosDef → ∀ (x y : I → ℝ), DDM.MatrixEnergy.Q N y ≤ 2 * DDM.MatrixEnergy.Q N x + 2 * DDM.MatrixEnergy.Q N (x - y)",
+    "DDM.SchurLine.comparison": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {N D : Matrix I I ℝ} {a b : ℝ},\n  N.PosDef →\n    D.PosSemidef →\n      DDM.SharpDN.Ends N (N + D) a b →\n        ∀ (x : I → ℝ),\n          DDM.MatrixEnergy.Q N (x - DDM.SchurLine.image N D a b x) ≤ DDM.SchurLine.rho a b ^ 2 * DDM.MatrixEnergy.Q N x",
+    "DDM.SchurLine.decrease": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {N D : Matrix I I ℝ} {a b d : ℝ} {r p : I → ℝ},\n  N.PosDef →\n    D.PosSemidef →\n      DDM.SharpDN.Ends N (N + D) a b →\n        0 ≤ d →\n          0 < DDM.SchurLine.margin a b d →\n            DDM.MatrixEnergy.Q N (r - p) ≤ d * DDM.MatrixEnergy.Q N r →\n              DDM.MatrixEnergy.Q N (r - (DDM.SchurLine.margin a b d / 32) • DDM.SchurLine.image N D a b p) ≤\n                DDM.SchurLine.factor a b d * DDM.MatrixEnergy.Q N r",
+    "DDM.SchurLine.factor": "ℝ → ℝ → ℝ → ℝ",
+    "DDM.SchurLine.factor_range": "∀ {a b d : ℝ}, 0 ≤ d → 0 < DDM.SchurLine.margin a b d → 0 ≤ DDM.SchurLine.factor a b d ∧ DDM.SchurLine.factor a b d < 1",
+    "DDM.SchurLine.gap": "∀ {I : Type} [inst : Fintype I] {N : Matrix I I ℝ},\n  N.PosDef →\n    ∀ (r p v : I → ℝ),\n      DDM.MatrixEnergy.Q N r - DDM.MatrixEnergy.Q N (r - v) - DDM.MatrixEnergy.Q N (r - p) ≤ 2 * p ⬝ᵥ N.mulVec v",
+    "DDM.SchurLine.image": "{I : Type} → [Fintype I] → [DecidableEq I] → Matrix I I ℝ → Matrix I I ℝ → ℝ → ℝ → (I → ℝ) → I → ℝ",
+    "DDM.SchurLine.image_eq": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {N : Matrix I I ℝ},\n  N.PosDef →\n    ∀ (D : Matrix I I ℝ) (a b : ℝ) (p : I → ℝ),\n      N.mulVec (DDM.SchurLine.image N D a b p) = (2 / (a + b)) • (N + D).mulVec p",
+    "DDM.SchurLine.margin": "ℝ → ℝ → ℝ → ℝ",
+    "DDM.SchurLine.rho": "ℝ → ℝ → ℝ",
+    "DDM.SchurLine.size_bound": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {N D : Matrix I I ℝ} {a b d : ℝ} {r p : I → ℝ},\n  N.PosDef →\n    D.PosSemidef →\n      DDM.SharpDN.Ends N (N + D) a b →\n        0 ≤ d →\n          0 < DDM.SchurLine.margin a b d →\n            DDM.MatrixEnergy.Q N (r - p) ≤ d * DDM.MatrixEnergy.Q N r →\n              DDM.MatrixEnergy.Q N (DDM.SchurLine.image N D a b p) ≤ 16 * DDM.MatrixEnergy.Q N r",
+    "DDM.SchurLine.symmetric": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {N D : Matrix I I ℝ},\n  N.PosDef →\n    D.PosSemidef →\n      ∀ (a b : ℝ) (r p : I → ℝ),\n        DDM.SchurLine.image N D a b p ⬝ᵥ N.mulVec r = p ⬝ᵥ N.mulVec (DDM.SchurLine.image N D a b r)",
+    "DDM.SchurLine.threshold": "∀ {a b : ℝ}, 0 < a → a ≤ b → 1 - DDM.SchurLine.rho a b ^ 2 = 4 * a * b / (a + b) ^ 2",
+    "DDM.LineBarrier.M": "Type",
+    "DDM.LineBarrier.V": "Type",
+    "DDM.LineBarrier.energy": "∀ (x : DDM.LineBarrier.V), DDM.MatrixEnergy.Q 1 x = x 0 ^ 2 + x 1 ^ 2",
+    "DDM.LineBarrier.measured": "∀ {a b : ℝ},\n  1 ≤ a →\n    a ≤ b →\n      DDM.MatrixEnergy.Q 1 (DDM.LineBarrier.rhs a b) = a + b ∧\n        DDM.MatrixEnergy.Q 1 (DDM.LineBarrier.rhs a b - DDM.LineBarrier.trial a b) =\n          (1 - DDM.SchurLine.rho a b ^ 2) * DDM.MatrixEnergy.Q 1 (DDM.LineBarrier.rhs a b)",
+    "DDM.LineBarrier.model": "∀ {a b : ℝ},\n  1 ≤ a → a ≤ b → Matrix.PosSemidef (DDM.LineBarrier.part a b) ∧ DDM.SharpDN.Ends 1 (1 + DDM.LineBarrier.part a b) a b",
+    "DDM.LineBarrier.obstruction": "∀ {a b d : ℝ},\n  1 ≤ a →\n    a ≤ b →\n      4 * a * b / (a + b) ^ 2 ≤ d →\n        ∃ D r p,\n          Matrix.PosSemidef D ∧\n            DDM.SharpDN.Ends 1 (1 + D) a b ∧\n              0 < DDM.MatrixEnergy.Q 1 r ∧\n                DDM.MatrixEnergy.Q 1 (r - p) ≤ d * DDM.MatrixEnergy.Q 1 r ∧\n                  ∀ (t : ℝ), DDM.MatrixEnergy.Q 1 r ≤ DDM.MatrixEnergy.Q 1 (r - t • DDM.SchurLine.image 1 D a b p)",
+    "DDM.LineBarrier.part": "ℝ → ℝ → DDM.LineBarrier.M",
+    "DDM.LineBarrier.perpendicular": "∀ {a b : ℝ},\n  1 ≤ a →\n    a ≤ b →\n      DDM.SchurLine.image 1 (DDM.LineBarrier.part a b) a b (DDM.LineBarrier.trial a b) ⬝ᵥ\n          Matrix.mulVec 1 (DDM.LineBarrier.rhs a b) =\n        0",
+    "DDM.LineBarrier.rhs": "ℝ → ℝ → DDM.LineBarrier.V",
+    "DDM.LineBarrier.schur": "∀ (a b : ℝ) (x : DDM.LineBarrier.V), DDM.MatrixEnergy.Q (1 + DDM.LineBarrier.part a b) x = a * x 0 ^ 2 + b * x 1 ^ 2",
+    "DDM.LineBarrier.trial": "ℝ → ℝ → DDM.LineBarrier.V",
+    "DDM.LineFit.Dominates": "{I : Type} →\n  [Fintype I] → [DecidableEq I] → Matrix I I ℝ → Matrix I I ℝ → ℝ → ℝ → (I → ℝ) → (I → ℝ) → (I → ℝ) → (I → ℝ) → Prop",
+    "DDM.LineFit.Reduces": "ℝ → ℝ → ℝ → Prop",
+    "DDM.LineFit.equation": "∀ {I : Type} [inst : Fintype I] {N : Matrix I I ℝ} [inst_1 : DecidableEq I],\n  N.PosDef → ∀ (D : Matrix I I ℝ) (f x : I → ℝ), N.mulVec (DDM.LineFit.residual N D f x) = (N + D).mulVec x - f",
+    "DDM.LineFit.minimum": "∀ {I : Type} [inst : Fintype I] {N : Matrix I I ℝ},\n  N.PosDef →\n    ∀ (r v : I → ℝ) (t : ℝ), DDM.MatrixEnergy.Q N (r - DDM.LineFit.step N r v • v) ≤ DDM.MatrixEnergy.Q N (r - t • v)",
+    "DDM.LineFit.point": "{I : Type} → ℝ → ℝ → ℝ → (I → ℝ) → (I → ℝ) → I → ℝ",
+    "DDM.LineFit.progress": "∀ {I : Type} [inst : Fintype I] {N D : Matrix I I ℝ} {a b d : ℝ} [inst_1 : DecidableEq I],\n  N.PosDef →\n    D.PosSemidef →\n      DDM.SharpDN.Ends N (N + D) a b →\n        0 ≤ d →\n          0 < DDM.SchurLine.margin a b d →\n            ∀ {f x p y : I → ℝ},\n              DDM.MatrixEnergy.Q N (DDM.LineFit.residual N D f x - p) ≤ d * DDM.LineFit.score N D f x →\n                DDM.LineFit.Dominates N D a b f x p y →\n                  DDM.LineFit.score N D f y ≤ DDM.SchurLine.factor a b d * DDM.LineFit.score N D f x",
+    "DDM.LineFit.residual": "{I : Type} → [Fintype I] → [DecidableEq I] → Matrix I I ℝ → Matrix I I ℝ → (I → ℝ) → (I → ℝ) → I → ℝ",
+    "DDM.LineFit.score": "{I : Type} → [Fintype I] → [DecidableEq I] → Matrix I I ℝ → Matrix I I ℝ → (I → ℝ) → (I → ℝ) → ℝ",
+    "DDM.LineFit.select": "{I : Type} →\n  [Fintype I] → [DecidableEq I] → Matrix I I ℝ → Matrix I I ℝ → ℝ → ℝ → (I → ℝ) → (I → ℝ) → (I → ℝ) → (I → ℝ) → I → ℝ",
+    "DDM.LineFit.selected": "∀ {I : Type} [inst : Fintype I] {N : Matrix I I ℝ} [inst_1 : DecidableEq I],\n  N.PosDef →\n    ∀ (D : Matrix I I ℝ) (a b : ℝ) (f x p extra : I → ℝ),\n      DDM.LineFit.Dominates N D a b f x p (DDM.LineFit.select N D a b f x p extra)",
+    "DDM.LineFit.sharp": "∀ {a b d : ℝ}, 1 ≤ a → a ≤ b → 0 ≤ d → (DDM.LineFit.Reduces a b d ↔ d < 4 * a * b / (a + b) ^ 2)",
+    "DDM.LineFit.step": "{I : Type} → [Fintype I] → Matrix I I ℝ → (I → ℝ) → (I → ℝ) → ℝ",
+    "DDM.LineFit.transport": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (N D : Matrix I I ℝ) (f x p : I → ℝ) (a b t : ℝ),\n  DDM.LineFit.residual N D f (DDM.LineFit.point a b t x p) =\n    DDM.LineFit.residual N D f x - t • DDM.SchurLine.image N D a b p",
+    "DDM.CoupledSearch.Run": "{I : Type} → [Fintype I] → [DecidableEq I] → Matrix I I ℝ → Matrix I I ℝ → ℝ → ℝ → ℝ → (I → ℝ) → (ℕ → I → ℝ) → Prop",
+    "DDM.CoupledSearch.certified": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {N D : Matrix I I ℝ} [Nonempty I],\n  N.PosDef →\n    D.PosSemidef →\n      ∀ (f : I → ℝ),\n        ∃ z a b,\n          (N + D).mulVec z = f ∧\n            1 ≤ a ∧\n              DDM.SharpDN.Ends N (N + D) a b ∧\n                ∀ (d : ℝ),\n                  0 ≤ d →\n                    d < 4 * a * b / (a + b) ^ 2 →\n                      ∀ (x : I → ℝ) (P E : ℕ → (I → ℝ) → I → ℝ),\n                        Filter.Tendsto (DDM.CoupledSearch.solve N D a b d f x P E) Filter.atTop (nhds z)",
+    "DDM.CoupledSearch.check": "{I : Type} → [Fintype I] → Matrix I I ℝ → ℝ → (I → ℝ) → (I → ℝ) → I → ℝ",
+    "DDM.CoupledSearch.guarded": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {N : Matrix I I ℝ} {d : ℝ},\n  N.PosDef →\n    ∀ (D : Matrix I I ℝ) (a b : ℝ),\n      0 ≤ d →\n        ∀ (f x : I → ℝ) (P E : ℕ → (I → ℝ) → I → ℝ),\n          DDM.CoupledSearch.Run N D a b d f (DDM.CoupledSearch.solve N D a b d f x P E)",
+    "DDM.CoupledSearch.limit": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {N D : Matrix I I ℝ} {a b d : ℝ} {f z : I → ℝ} {X : ℕ → I → ℝ}\n  [Nonempty I],\n  N.PosDef →\n    D.PosSemidef →\n      DDM.SharpDN.Ends N (N + D) a b →\n        0 ≤ d →\n          0 < DDM.SchurLine.margin a b d →\n            (N + D).mulVec z = f → DDM.CoupledSearch.Run N D a b d f X → Filter.Tendsto X Filter.atTop (nhds z)",
+    "DDM.CoupledSearch.observation": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {N A C : Matrix I I ℝ} {d : ℝ} [Nonempty I],\n  A.PosDef →\n    N.PosDef →\n      0 < DDM.TraceRatio.gain A N C ^ 2 →\n        ∀ (r y : I → ℝ),\n          DDM.MatrixEnergy.Q A ((DDM.MortarWork.project A C).mulVec r - y) ≤\n              DDM.TraceRatio.gain A N C ^ 2 * (d * DDM.MatrixEnergy.Q N r) →\n            DDM.MatrixEnergy.Q N (r - (DDM.MortarWork.project A C)⁻¹.mulVec y) ≤ d * DDM.MatrixEnergy.Q N r",
+    "DDM.CoupledSearch.rate": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {N D : Matrix I I ℝ} {a b d : ℝ} {f : I → ℝ} {X : ℕ → I → ℝ},\n  N.PosDef →\n    D.PosSemidef →\n      DDM.SharpDN.Ends N (N + D) a b →\n        0 ≤ d →\n          0 < DDM.SchurLine.margin a b d →\n            DDM.CoupledSearch.Run N D a b d f X →\n              ∀ (k : ℕ), DDM.LineFit.score N D f (X k) ≤ DDM.SchurLine.factor a b d ^ k * DDM.LineFit.score N D f (X 0)",
+    "DDM.CoupledSearch.residual_error": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {N D : Matrix I I ℝ} {f z : I → ℝ},\n  N.PosDef →\n    D.PosSemidef →\n      (N + D).mulVec z = f →\n        ∀ (x : I → ℝ),\n          DDM.MatrixEnergy.Q N (x - z) ≤ DDM.MatrixEnergy.Q (N + D) (x - z) ∧\n            DDM.MatrixEnergy.Q (N + D) (x - z) ≤ DDM.LineFit.score N D f x",
+    "DDM.CoupledSearch.solve": "{I : Type} →\n  [Fintype I] →\n    [DecidableEq I] →\n      Matrix I I ℝ →\n        Matrix I I ℝ → ℝ → ℝ → ℝ → (I → ℝ) → (I → ℝ) → (ℕ → (I → ℝ) → I → ℝ) → (ℕ → (I → ℝ) → I → ℝ) → ℕ → I → ℝ",
+    "DDM.CoupledSearch.via_transfer": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {N D A C : Matrix I I ℝ} {a b d : ℝ} {f z : I → ℝ}\n  {X : ℕ → I → ℝ} [Nonempty I],\n  A.PosDef →\n    N.PosDef →\n      D.PosSemidef →\n        DDM.SharpDN.Ends N (N + D) a b →\n          0 ≤ d →\n            0 < DDM.SchurLine.margin a b d →\n              (N + D).mulVec z = f →\n                0 < DDM.TraceRatio.gain A N C ^ 2 →\n                  ∀ (Y : ℕ → I → ℝ),\n                    (∀ (k : ℕ),\n                        DDM.MatrixEnergy.Q A\n                            ((DDM.MortarWork.project A C).mulVec (DDM.LineFit.residual N D f (X k)) - Y k) ≤\n                          DDM.TraceRatio.gain A N C ^ 2 * (d * DDM.LineFit.score N D f (X k))) →\n                      (∀ (k : ℕ),\n                          DDM.LineFit.Dominates N D a b f (X k) ((DDM.MortarWork.project A C)⁻¹.mulVec (Y k))\n                            (X (k + 1))) →\n                        Filter.Tendsto X Filter.atTop (nhds z)",
+    "DDM.FieldsDN.continuous_field": "∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I] (A : Matrix I I ℝ) (B : Matrix I J ℝ)\n  (l : I → ℝ), Continuous (DDM.FieldsDN.field A B l)",
+    "DDM.FieldsDN.field": "{I J : Type} → [Fintype I] → [Fintype J] → [DecidableEq I] → Matrix I I ℝ → Matrix I J ℝ → (I → ℝ) → (J → ℝ) → I ⊕ J → ℝ",
+    "DDM.FieldsDN.field_energy": "∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I] {A : Matrix I I ℝ} {B : Matrix I J ℝ}\n  {H : Matrix J J ℝ},\n  (Matrix.fromBlocks A B B.conjTranspose H).PosDef →\n    ∀ (f : I → ℝ) (x z : J → ℝ),\n      DDM.MatrixEnergy.Q (Matrix.fromBlocks A B B.conjTranspose H)\n          (DDM.FieldsDN.field A B f x - DDM.FieldsDN.field A B f z) =\n        DDM.MatrixEnergy.Q (DDM.Schur.S A B H) (x - z)",
+    "DDM.FieldsDN.full_error": "∀ {I J K : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : Fintype K] [inst_3 : DecidableEq I]\n  [inst_4 : DecidableEq K] {A : Matrix I I ℝ} {B : Matrix I J ℝ} {H : Matrix J J ℝ} {L : Matrix K K ℝ}\n  {E : Matrix K J ℝ} {R : Matrix J J ℝ} [inst_5 : DecidableEq J],\n  (Matrix.fromBlocks A B B.conjTranspose H).PosDef →\n    (Matrix.fromBlocks L E E.conjTranspose R).PosDef →\n      ∀ (l : I → ℝ) (r : K → ℝ) (f x z : J → ℝ),\n        (DDM.Schur.S A B H + DDM.Schur.S L E R).mulVec z = f →\n          DDM.MatrixEnergy.Q (Matrix.fromBlocks A B B.conjTranspose H)\n                (DDM.FieldsDN.field A B l x - DDM.FieldsDN.field A B l z) +\n              DDM.MatrixEnergy.Q (Matrix.fromBlocks L E E.conjTranspose R)\n                (DDM.FieldsDN.field L E r x - DDM.FieldsDN.field L E r z) ≤\n            DDM.LineFit.score (DDM.Schur.S A B H) (DDM.Schur.S L E R) f x",
+    "DDM.FieldsDN.mechanical": "∀ {I J K : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : Fintype K] [inst_3 : DecidableEq I]\n  [inst_4 : DecidableEq K] {A : Matrix I I ℝ} {B : Matrix I J ℝ} {H : Matrix J J ℝ} {L : Matrix K K ℝ}\n  {E : Matrix K J ℝ} {R : Matrix J J ℝ},\n  (Matrix.fromBlocks A B B.conjTranspose H).PosDef →\n    (Matrix.fromBlocks L E E.conjTranspose R).PosDef →\n      ∀ (l : I → ℝ) (r : K → ℝ) (u v z : J → ℝ),\n        (DDM.Schur.S A B H + DDM.Schur.S L E R).mulVec z = DDM.Schur.rhs A B l u + DDM.Schur.rhs L E r v ↔\n          A.mulVec (DDM.Schur.recover A B l z) + B.mulVec z = l ∧\n            L.mulVec (DDM.Schur.recover L E r z) + E.mulVec z = r ∧\n              B.conjTranspose.mulVec (DDM.Schur.recover A B l z) + H.mulVec z - u +\n                  (E.conjTranspose.mulVec (DDM.Schur.recover L E r z) + R.mulVec z - v) =\n                0",
+    "DDM.FieldsDN.two_blocks": "∀ {I J K : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : Fintype K] [inst_3 : DecidableEq I]\n  [inst_4 : DecidableEq K] {A : Matrix I I ℝ} {B : Matrix I J ℝ} {H : Matrix J J ℝ} {L : Matrix K K ℝ}\n  {E : Matrix K J ℝ} {R : Matrix J J ℝ} [inst_5 : DecidableEq J] [Nonempty J],\n  (Matrix.fromBlocks A B B.conjTranspose H).PosDef →\n    (Matrix.fromBlocks L E E.conjTranspose R).PosDef →\n      ∀ (l : I → ℝ) (r : K → ℝ) (u v : J → ℝ),\n        ∃ z a b,\n          1 ≤ a ∧\n            DDM.SharpDN.Ends (DDM.Schur.S A B H) (DDM.Schur.S A B H + DDM.Schur.S L E R) a b ∧\n              (A.mulVec (DDM.Schur.recover A B l z) + B.mulVec z = l ∧\n                  L.mulVec (DDM.Schur.recover L E r z) + E.mulVec z = r ∧\n                    B.conjTranspose.mulVec (DDM.Schur.recover A B l z) + H.mulVec z - u +\n                        (E.conjTranspose.mulVec (DDM.Schur.recover L E r z) + R.mulVec z - v) =\n                      0) ∧\n                ∀ (d : ℝ),\n                  0 ≤ d →\n                    d < 4 * a * b / (a + b) ^ 2 →\n                      ∀ (x : J → ℝ) (P W : ℕ → (J → ℝ) → J → ℝ),\n                        have X :=\n                          DDM.CoupledSearch.solve (DDM.Schur.S A B H) (DDM.Schur.S L E R) a b d\n                            (DDM.Schur.rhs A B l u + DDM.Schur.rhs L E r v) x P W;\n                        Filter.Tendsto X Filter.atTop (nhds z) ∧\n                          Filter.Tendsto (DDM.FieldsDN.field A B l ∘ X) Filter.atTop\n                              (nhds (DDM.FieldsDN.field A B l z)) ∧\n                            Filter.Tendsto (DDM.FieldsDN.field L E r ∘ X) Filter.atTop\n                              (nhds (DDM.FieldsDN.field L E r z))",
+    "DDM.OverlapStencil.Grid": "Type",
+    "DDM.OverlapStencil.K": "Matrix (Fin 3) (Fin 3) ℝ",
+    "DDM.OverlapStencil.Patch": "Type",
+    "DDM.OverlapStencil.assembled_error": "∀ {c : ℝ},\n  0 ≤ c →\n    ∀ {S : ℝ → DDM.OverlapStencil.Patch},\n      (∀ (t : ℝ), ‖S t - DDM.OverlapStencil.harmonic t‖ ≤ c) →\n        ∀ (x : DDM.OverlapStencil.Grid),\n          ‖DDM.OverlapStencil.sweep S (1 / 2) x - DDM.OverlapStencil.sweep DDM.OverlapStencil.harmonic (1 / 2) x‖ ≤ c",
+    "DDM.OverlapStencil.contraction": "∀ (x y : DDM.OverlapStencil.Grid),\n  ‖DDM.OverlapStencil.sweep DDM.OverlapStencil.harmonic (1 / 2) x -\n        DDM.OverlapStencil.sweep DDM.OverlapStencil.harmonic (1 / 2) y‖ ≤\n    8 / 15 * ‖x - y‖",
+    "DDM.OverlapStencil.exact_map": "∀ (x : DDM.OverlapStencil.Grid),\n  DDM.OverlapStencil.sweep DDM.OverlapStencil.harmonic (1 / 2) x =\n    ![x 0 / 2 + x 2 / 30, 2 * (x 0 + x 2) / 15, x 2 / 2 + x 0 / 30]",
+    "DDM.OverlapStencil.exact_zero": "∀ (n : ℕ), (DDM.OverlapStencil.sweep DDM.OverlapStencil.harmonic (1 / 2))^[n] 0 = 0",
+    "DDM.OverlapStencil.harmonic": "ℝ → DDM.OverlapStencil.Patch",
+    "DDM.OverlapStencil.local_rows": "∀ (x : DDM.OverlapStencil.Grid),\n  (DDM.OverlapStencil.K.mulVec x 0 = 0 ∧ DDM.OverlapStencil.K.mulVec x 1 = 0 ↔\n      ![x 0, x 1] = DDM.OverlapStencil.harmonic (x 2)) ∧\n    (DDM.OverlapStencil.K.mulVec x 2 = 0 ∧ DDM.OverlapStencil.K.mulVec x 1 = 0 ↔\n      ![x 2, x 1] = DDM.OverlapStencil.harmonic (x 0))",
+    "DDM.OverlapStencil.patch_iff": "∀ (t : ℝ) (u : DDM.OverlapStencil.Patch), 4 * u 0 - u 1 = 0 ∧ 4 * u 1 - u 0 = t ↔ u = DDM.OverlapStencil.harmonic t",
+    "DDM.OverlapStencil.stiffness": "DDM.OverlapStencil.K.PosDef",
+    "DDM.OverlapStencil.sweep": "(ℝ → DDM.OverlapStencil.Patch) → ℝ → DDM.OverlapStencil.Grid → DDM.OverlapStencil.Grid",
+    "DDM.LearnedCycle.alternating": "∀ {h : ℝ},\n  0 ≤ h →\n    ∀ (n : ℕ), DDM.LearnedCycle.orbit h (2 * n) = 0 ∧ DDM.LearnedCycle.orbit h (2 * n + 1) = DDM.LearnedCycle.state h",
+    "DDM.LearnedCycle.bounded": "∀ {h : ℝ},\n  0 ≤ h →\n    ∀ (n : ℕ), ‖DDM.LearnedCycle.orbit h n - (DDM.OverlapStencil.sweep DDM.OverlapStencil.harmonic (1 / 2))^[n] 0‖ ≤ h",
+    "DDM.LearnedCycle.clip": "ℝ → ℝ → ℝ",
+    "DDM.LearnedCycle.damped": "∀ {h : ℝ} (s : ℝ),\n  0 ≤ s →\n    s ≤ h →\n      DDM.OverlapStencil.sweep (DDM.LearnedCycle.surrogate h) (1 / 4) (DDM.LearnedCycle.state s) =\n        DDM.LearnedCycle.state (h / 2)",
+    "DDM.LearnedCycle.midpoint": "∀ {h : ℝ},\n  0 ≤ h →\n    DDM.OverlapStencil.sweep (DDM.LearnedCycle.surrogate h) (1 / 2) (DDM.LearnedCycle.state (h / 2)) =\n      DDM.LearnedCycle.state (h / 2)",
+    "DDM.LearnedCycle.not_cauchy": "∀ {h : ℝ}, 0 < h → ¬CauchySeq (DDM.LearnedCycle.orbit h)",
+    "DDM.LearnedCycle.orbit": "ℝ → ℕ → DDM.OverlapStencil.Grid",
+    "DDM.LearnedCycle.regular": "∀ (h : ℝ), Continuous (DDM.LearnedCycle.surrogate h)",
+    "DDM.LearnedCycle.relu": "∀ (h t : ℝ), 0 ≤ h → DDM.LearnedCycle.clip h t = max 0 t - max 0 (t - h)",
+    "DDM.LearnedCycle.state": "ℝ → DDM.OverlapStencil.Grid",
+    "DDM.LearnedCycle.step": "∀ {h : ℝ} (s : ℝ),\n  0 ≤ s →\n    s ≤ h →\n      DDM.OverlapStencil.sweep (DDM.LearnedCycle.surrogate h) (1 / 2) (DDM.LearnedCycle.state s) =\n        DDM.LearnedCycle.state (h - s)",
+    "DDM.LearnedCycle.surrogate": "ℝ → ℝ → DDM.OverlapStencil.Patch",
+    "DDM.LearnedCycle.uniform": "∀ {h : ℝ}, 0 ≤ h → ∀ (t : ℝ), ‖DDM.LearnedCycle.surrogate h t - DDM.OverlapStencil.harmonic t‖ ≤ 2 * h",
+    "DDM.LearnedCycle.witness": "∀ {c : ℝ},\n  0 < c →\n    DDM.OverlapStencil.K.PosDef ∧\n      (∀ (x y : DDM.OverlapStencil.Grid),\n          ‖DDM.OverlapStencil.sweep DDM.OverlapStencil.harmonic (1 / 2) x -\n                DDM.OverlapStencil.sweep DDM.OverlapStencil.harmonic (1 / 2) y‖ ≤\n            8 / 15 * ‖x - y‖) ∧\n        ∃ S,\n          Continuous S ∧\n            (∀ (t : ℝ), ‖S t - DDM.OverlapStencil.harmonic t‖ ≤ c) ∧\n              (∀ (x : DDM.OverlapStencil.Grid),\n                  ‖DDM.OverlapStencil.sweep S (1 / 2) x -\n                        DDM.OverlapStencil.sweep DDM.OverlapStencil.harmonic (1 / 2) x‖ ≤\n                    c) ∧\n                (∃ z, DDM.OverlapStencil.sweep S (1 / 2) z = z) ∧\n                  (∀ (n : ℕ),\n                      ‖(DDM.OverlapStencil.sweep S (1 / 2))^[n] 0 -\n                            (DDM.OverlapStencil.sweep DDM.OverlapStencil.harmonic (1 / 2))^[n] 0‖ ≤\n                        c / 2) ∧\n                    ¬CauchySeq fun n => (DDM.OverlapStencil.sweep S (1 / 2))^[n] 0",
+    "DDM.LearnedCycle.zero_state": "DDM.LearnedCycle.state 0 = 0",
+    "DDM.VanishingDefect.at_point": "∀ {q : ℝ} {E : Type} [inst : NormedAddCommGroup E] {F : E → E},\n  0 ≤ q →\n    q < 1 →\n      (∀ (x y : E), ‖F x - F y‖ ≤ q * ‖x - y‖) →\n        ∀ (X : ℕ → E) (z : E),\n          Filter.Tendsto X Filter.atTop (nhds z) ↔\n            Filter.Tendsto (DDM.VanishingDefect.defect F X) Filter.atTop (nhds (z - F z))",
+    "DDM.VanishingDefect.converges_iff": "∀ {q : ℝ} {E : Type} [inst : NormedAddCommGroup E] {F : E → E} [CompleteSpace E],\n  0 ≤ q →\n    q < 1 →\n      (∀ (x y : E), ‖F x - F y‖ ≤ q * ‖x - y‖) →\n        ∀ (X : ℕ → E),\n          (∃ z, Filter.Tendsto X Filter.atTop (nhds z)) ↔\n            ∃ b, Filter.Tendsto (DDM.VanishingDefect.defect F X) Filter.atTop (nhds b)",
+    "DDM.VanishingDefect.defect": "{E : Type} → [NormedAddCommGroup E] → (E → E) → (ℕ → E) → ℕ → E",
+    "DDM.VanishingDefect.overlap": "∀ (X : ℕ → DDM.OverlapStencil.Grid),\n  ((∃ z, Filter.Tendsto X Filter.atTop (nhds z)) ↔\n      ∃ b,\n        Filter.Tendsto (DDM.VanishingDefect.defect (DDM.OverlapStencil.sweep DDM.OverlapStencil.harmonic (1 / 2)) X)\n          Filter.atTop (nhds b)) ∧\n    (Filter.Tendsto X Filter.atTop (nhds 0) ↔\n      Filter.Tendsto (DDM.VanishingDefect.defect (DDM.OverlapStencil.sweep DDM.OverlapStencil.harmonic (1 / 2)) X)\n        Filter.atTop (nhds 0))",
+    "DDM.VanishingDefect.shifted": "∀ {q : ℝ} {E : Type} [inst : NormedAddCommGroup E] {F : E → E} [CompleteSpace E],\n  0 ≤ q → q < 1 → (∀ (x y : E), ‖F x - F y‖ ≤ q * ‖x - y‖) → ∀ (b : E), ∃! z, z - F z = b",
+    "DDM.VanishingDefect.tail_zero": "∀ {q : ℝ} {u e : ℕ → ℝ},\n  0 ≤ q →\n    q < 1 →\n      (∀ (n : ℕ), 0 ≤ u n) →\n        Filter.Tendsto e Filter.atTop (nhds 0) →\n          (∀ (n : ℕ), u (n + 1) ≤ q * u n + e n) → Filter.Tendsto u Filter.atTop (nhds 0)",
+    "DDM.SearchSpace.Best": "{I : Type} →\n  [Fintype I] → [DecidableEq I] → Matrix I I ℝ → Matrix I I ℝ → (I → ℝ) → (I → ℝ) → Submodule ℝ (I → ℝ) → (I → ℝ) → Prop",
+    "DDM.SearchSpace.attained": "∀ {I : Type} [inst : Fintype I] [Nonempty I] {N : Matrix I I ℝ} [inst_2 : DecidableEq I],\n  N.PosDef → ∀ (D : Matrix I I ℝ) (f x : I → ℝ) (W : Submodule ℝ (I → ℝ)), ∃ y, DDM.SearchSpace.Best N D f x W y",
+    "DDM.SearchSpace.coercive": "∀ {I : Type} [inst : Fintype I] [Nonempty I] {N : Matrix I I ℝ},\n  N.PosDef → ∃ c, 0 < c ∧ ∀ (v : I → ℝ), c * ‖v‖ ^ 2 ≤ DDM.MatrixEnergy.Q N v",
+    "DDM.SearchSpace.contains_line": "∀ {I : Type} [inst : Fintype I] {N D : Matrix I I ℝ} [inst_1 : DecidableEq I] {f x p y : I → ℝ}\n  {W : Submodule ℝ (I → ℝ)},\n  DDM.SearchSpace.Best N D f x W y → p ∈ W → ∀ (a b : ℝ), DDM.LineFit.Dominates N D a b f x p y",
+    "DDM.SearchSpace.enriched": "∀ {I : Type} [inst : Fintype I] [Nonempty I] {N D : Matrix I I ℝ} [inst_2 : DecidableEq I],\n  N.PosDef →\n    D.PosSemidef →\n      ∀ {a b d : ℝ},\n        DDM.SharpDN.Ends N (N + D) a b →\n          0 ≤ d →\n            0 < DDM.SchurLine.margin a b d →\n              ∀ {f z : I → ℝ},\n                (N + D).mulVec z = f →\n                  ∀ (X : ℕ → I → ℝ) (W : ℕ → Submodule ℝ (I → ℝ)),\n                    (∀ (k : ℕ),\n                        ∃ p ∈ W k,\n                          DDM.MatrixEnergy.Q N (DDM.LineFit.residual N D f (X k) - p) ≤\n                            d * DDM.LineFit.score N D f (X k)) →\n                      (∀ (k : ℕ), DDM.SearchSpace.Best N D f (X k) (W k) (X (k + 1))) →\n                        Filter.Tendsto X Filter.atTop (nhds z)",
+    "DDM.SearchSpace.minimum_exists": "∀ {I : Type} [inst : Fintype I] [Nonempty I] {N : Matrix I I ℝ},\n  N.PosDef →\n    ∀ (r : I → ℝ) (W : Submodule ℝ (I → ℝ)),\n      ∃ v ∈ W, ∀ w ∈ W, DDM.MatrixEnergy.Q N (r - v) ≤ DDM.MatrixEnergy.Q N (r - w)",
+    "DDM.SearchSpace.subtract": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (N D : Matrix I I ℝ) (f x v : I → ℝ),\n  DDM.LineFit.residual N D f (x - v) = DDM.LineFit.residual N D f x - (DDM.MortarWork.project N (N + D)).mulVec v",
+    "DDM.WindowDN.admissible": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Nonempty I] {N : Matrix I I ℝ} {d : ℝ}\n  (hn : N.PosDef) (D : Matrix I I ℝ) (a b : ℝ),\n  0 ≤ d →\n    ∀ (f x : I → ℝ) (P : ℕ → (I → ℝ) → I → ℝ) (H : ℕ → (I → ℝ) → Set (I → ℝ)),\n      DDM.CoupledSearch.Run N D a b d f (DDM.WindowDN.iterate hn D d f x P H)",
+    "DDM.WindowDN.converges": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Nonempty I] {N D : Matrix I I ℝ} {a b d : ℝ}\n  {f z : I → ℝ} (hn : N.PosDef),\n  D.PosSemidef →\n    DDM.SharpDN.Ends N (N + D) a b →\n      0 ≤ d →\n        d < 4 * a * b / (a + b) ^ 2 →\n          (N + D).mulVec z = f →\n            ∀ (x : I → ℝ) (P : ℕ → (I → ℝ) → I → ℝ) (H : ℕ → (I → ℝ) → Set (I → ℝ)),\n              Filter.Tendsto (DDM.WindowDN.iterate hn D d f x P H) Filter.atTop (nhds z)",
+    "DDM.WindowDN.iterate": "{I : Type} →\n  [Fintype I] →\n    [DecidableEq I] →\n      [Nonempty I] →\n        {N : Matrix I I ℝ} →\n          N.PosDef →\n            Matrix I I ℝ → ℝ → (I → ℝ) → (I → ℝ) → (ℕ → (I → ℝ) → I → ℝ) → (ℕ → (I → ℝ) → Set (I → ℝ)) → ℕ → I → ℝ",
+    "DDM.WindowDN.space": "{I : Type} →\n  [Fintype I] →\n    [DecidableEq I] → Matrix I I ℝ → Matrix I I ℝ → ℝ → (I → ℝ) → (I → ℝ) → (I → ℝ) → Set (I → ℝ) → Submodule ℝ (I → ℝ)",
+    "DDM.OverlapMany.Update": "{J K : Type} → (J → Finset K) → ℝ → ((J → ℝ) → J → ℝ) → (ℕ → K → J → ℝ) → (ℕ → J → ℝ) → Prop",
+    "DDM.OverlapMany.any_limit_iff": "∀ {J K : Type} [inst : Fintype J] {w q : ℝ} {P : J → Finset K} {X : ℕ → J → ℝ} {F : (J → ℝ) → J → ℝ}\n  {e : ℕ → K → J → ℝ},\n  0 ≤ q →\n    q < 1 →\n      (∀ (x y : J → ℝ), ‖F x - F y‖ ≤ q * ‖x - y‖) →\n        DDM.OverlapMany.Update P w F e X →\n          ((∃ z, Filter.Tendsto X Filter.atTop (nhds z)) ↔\n            ∃ b, Filter.Tendsto (fun n => DDM.OverlapMany.assemble P w (e n)) Filter.atTop (nhds b))",
+    "DDM.OverlapMany.assemble": "{J K : Type} → (J → Finset K) → ℝ → (K → J → ℝ) → J → ℝ",
+    "DDM.OverlapMany.bound": "∀ {J K : Type} [inst : Fintype J] {T : ℕ} {c w : ℝ} {P : J → Finset K},\n  0 ≤ w →\n    0 ≤ c →\n      (∀ (j : J), (P j).card ≤ T) →\n        ∀ (e : K → J → ℝ), (∀ (j : J), ∀ i ∈ P j, |e i j| ≤ c) → ‖DDM.OverlapMany.assemble P w e‖ ≤ w * ↑T * c",
+    "DDM.OverlapMany.cancellation": "∀ (a : ℕ → ℝ) (w : ℝ) (n : ℕ),\n  (DDM.OverlapMany.assemble (fun x => Finset.univ) w fun i x => if i = 0 then a n else -a n) = 0",
+    "DDM.OverlapMany.comparison": "∀ {J K : Type} [inst : Fintype J] {T : ℕ} {c w q : ℝ} {P : J → Finset K} {X U : ℕ → J → ℝ} {F : (J → ℝ) → J → ℝ}\n  {e : ℕ → K → J → ℝ},\n  0 ≤ q →\n    q < 1 →\n      (∀ (x y : J → ℝ), ‖F x - F y‖ ≤ q * ‖x - y‖) →\n        0 ≤ w →\n          0 ≤ c →\n            (∀ (j : J), (P j).card ≤ T) →\n              (∀ (n : ℕ) (j : J), ∀ i ∈ P j, |e n i j| ≤ c) →\n                (∀ (n : ℕ), U (n + 1) = F (U n)) →\n                  DDM.OverlapMany.Update P w F e X →\n                    X 0 = U 0 → ∀ (n : ℕ), ‖X n - U n‖ ≤ w * ↑T * c / (1 - q) * (1 - q ^ n)",
+    "DDM.OverlapMany.defect_eq": "∀ {J K : Type} [inst : Fintype J] {w : ℝ} {P : J → Finset K} {X : ℕ → J → ℝ} {F : (J → ℝ) → J → ℝ} {e : ℕ → K → J → ℝ},\n  DDM.OverlapMany.Update P w F e X → DDM.VanishingDefect.defect F X = fun n => DDM.OverlapMany.assemble P w (e n)",
+    "DDM.OverlapMany.exact_iff": "∀ {J K : Type} [inst : Fintype J] {w q : ℝ} {P : J → Finset K} {X : ℕ → J → ℝ} {F : (J → ℝ) → J → ℝ}\n  {e : ℕ → K → J → ℝ},\n  0 ≤ q →\n    q < 1 →\n      (∀ (x y : J → ℝ), ‖F x - F y‖ ≤ q * ‖x - y‖) →\n        DDM.OverlapMany.Update P w F e X →\n          ∀ {z : J → ℝ},\n            F z = z →\n              (Filter.Tendsto X Filter.atTop (nhds z) ↔\n                Filter.Tendsto (fun n => DDM.OverlapMany.assemble P w (e n)) Filter.atTop (nhds 0))",
+    "DDM.OverlapMany.sufficient": "∀ {J K : Type} [inst : Fintype J] {w q : ℝ} {P : J → Finset K} {X : ℕ → J → ℝ} {F : (J → ℝ) → J → ℝ}\n  {e : ℕ → K → J → ℝ},\n  0 ≤ q →\n    q < 1 →\n      (∀ (x y : J → ℝ), ‖F x - F y‖ ≤ q * ‖x - y‖) →\n        DDM.OverlapMany.Update P w F e X →\n          ∀ {z : J → ℝ},\n            F z = z →\n              (∀ (j : J), ∀ i ∈ P j, Filter.Tendsto (fun n => e n i j) Filter.atTop (nhds 0)) →\n                Filter.Tendsto X Filter.atTop (nhds z)",
+    "DDM.HybridNewton.absolute_changes": "‖(1 / 4) • (0 - 1)‖ ≤ 1 / 2 ∧ ¬‖0 - 1‖ ≤ 1 / 2",
+    "DDM.HybridNewton.correction": "∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {t : ℝ},\n  t ≠ 0 → ∀ (J : E →L[ℝ] E) (b p : E), (t • J) p = t • b ↔ J p = b",
+    "DDM.HybridNewton.dn_inner": "∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {G : E → E} {L : E →L[ℝ] E} {x : E} {t : ℝ},\n  t ≠ 0 →\n    HasFDerivAt G L x →\n      ∀ (J : E →L[ℝ] E),\n        HasFDerivAt (DDM.HybridNewton.gap (DDM.HybridNewton.relaxed G t)) J x →\n          ∀ (p : E) (eta : ℝ),\n            (J p = DDM.HybridNewton.gap (DDM.HybridNewton.relaxed G t) x ↔\n                (ContinuousLinearMap.id ℝ E - L) p = DDM.HybridNewton.gap G x) ∧\n              (DDM.HybridNewton.pass J (DDM.HybridNewton.gap (DDM.HybridNewton.relaxed G t) x) p eta ↔\n                DDM.HybridNewton.pass (ContinuousLinearMap.id ℝ E - L) (DDM.HybridNewton.gap G x) p eta)",
+    "DDM.HybridNewton.gap": "{E : Type} → [NormedAddCommGroup E] → (E → E) → E → E",
+    "DDM.HybridNewton.outer_bound": "∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {G : E → E} {x : E} {J : E →L[ℝ] E} {p : E}\n  {eta c : ℝ},\n  DDM.HybridNewton.pass J (DDM.HybridNewton.gap G x) p eta →\n    ‖DDM.HybridNewton.gap G (x - p) - (DDM.HybridNewton.gap G x - J p)‖ ≤ c * ‖p‖ ^ 2 →\n      ‖DDM.HybridNewton.gap G (x - p)‖ ≤ eta * ‖DDM.HybridNewton.gap G x‖ + c * ‖p‖ ^ 2",
+    "DDM.HybridNewton.pass": "{E : Type} → [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → (E →L[ℝ] E) → E → E → ℝ → Prop",
+    "DDM.HybridNewton.relative": "∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {t : ℝ},\n  t ≠ 0 →\n    ∀ (J : E →L[ℝ] E) (b p : E) (eta : ℝ), DDM.HybridNewton.pass (t • J) (t • b) p eta ↔ DDM.HybridNewton.pass J b p eta",
+    "DDM.HybridNewton.relaxed": "{E : Type} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → (E → E) → ℝ → E → E",
+    "DDM.HybridNewton.residual": "∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (G : E → E) (t : ℝ),\n  DDM.HybridNewton.gap (DDM.HybridNewton.relaxed G t) = t • DDM.HybridNewton.gap G",
+    "DDM.HybridNewton.state_dependent": "HasDerivAt (fun y => y) 1 1 ∧ HasDerivAt (fun y => y * y) 2 1 ∧ 1 - 1 / 1 ≠ 1 - 1 * 1 / 2",
+    "DDM.HybridNewton.tangent": "∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {G : E → E} {L : E →L[ℝ] E} {x : E},\n  HasFDerivAt G L x →\n    ∀ (t : ℝ),\n      HasFDerivAt (DDM.HybridNewton.gap (DDM.HybridNewton.relaxed G t)) (t • (ContinuousLinearMap.id ℝ E - L)) x"
+  },
+  "links": [
+    {
+      "user": "DDM.NoisyTrace.Safe.congr_simp",
+      "requires": "DDM.NoisyTrace.Safe",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.level.eq_1",
+      "requires": "DDM.NoisyTrace.level",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.VaryingTrace.Consistent",
+      "requires": "DDM.NoisyTrace.Safe",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.VaryingTrace.all_schedules",
+      "requires": "DDM.NoisyTrace.level",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.VaryingTrace.all_schedules",
+      "requires": "DDM.TraceRatio.gain",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.VaryingTrace.all_schedules",
+      "requires": "DDM.VaryingTrace.Consistent",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.VaryingTrace.all_schedules",
+      "requires": "DDM.VaryingTrace.consistency",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.VaryingTrace.all_schedules",
+      "requires": "DDM.VaryingTrace.floorSq",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.VaryingTrace.all_schedules",
+      "requires": "DDM.VaryingTrace.robust_iff",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.VaryingTrace.consistency",
+      "requires": "DDM.NoisyTrace.Safe",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.VaryingTrace.consistency",
+      "requires": "DDM.NoisyTrace.achievable",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.VaryingTrace.consistency",
+      "requires": "DDM.NoisyTrace.budget",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.VaryingTrace.consistency",
+      "requires": "DDM.NoisyTrace.level",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.VaryingTrace.consistency",
+      "requires": "DDM.NoisyTrace.minimax",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.VaryingTrace.consistency",
+      "requires": "DDM.TraceRatio.gain",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.VaryingTrace.consistency",
+      "requires": "DDM.VaryingTrace.Consistent",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.VaryingTrace.consistency",
+      "requires": "DDM.VaryingTrace.floorSq",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.VaryingTrace.floorSq",
+      "requires": "DDM.TraceRatio.gain",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.VaryingTrace.level_test",
+      "requires": "DDM.NoisyTrace.level",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.VaryingTrace.robust_iff",
+      "requires": "DDM.NoisyTrace.level",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.VaryingTrace.robust_iff",
+      "requires": "DDM.VaryingTrace.level_test",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.VaryingTrace.robust_iff",
+      "requires": "DDM.VaryingTrace.saturation",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.VaryingTrace.saturation",
+      "requires": "DDM.NoisyTrace.level",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.VaryingTrace.schedule",
+      "requires": "DDM.NoisyTrace.level",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.VaryingTrace.schedule",
+      "requires": "DDM.VaryingTrace.Consistent",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.VaryingTrace.schedule",
+      "requires": "DDM.VaryingTrace.consistency",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.VaryingTrace.schedule",
+      "requires": "DDM.VaryingTrace.floorSq",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.VaryingTrace.schedule",
+      "requires": "DDM.VaryingTrace.level_test",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.alignment",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.alignment",
+      "requires": "DDM.SchurLine.comparison",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.alignment",
+      "requires": "DDM.SchurLine.gap",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.alignment",
+      "requires": "DDM.SchurLine.image",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.alignment",
+      "requires": "DDM.SchurLine.margin",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.alignment",
+      "requires": "DDM.SchurLine.rho",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.alignment",
+      "requires": "DDM.SchurLine.symmetric",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.alignment",
+      "requires": "DDM.SharpDN.Ends",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.coarse",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.coarse",
+      "requires": "DDM.MatrixEnergy.cross",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.coarse",
+      "requires": "DDM.MatrixEnergy.diff",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.coarse",
+      "requires": "DDM.MatrixEnergy.expand",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.coarse",
+      "requires": "DDM.MatrixEnergy.nonneg",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.comparison",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.comparison",
+      "requires": "DDM.SchurLine.image",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.comparison",
+      "requires": "DDM.SchurLine.image_eq",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.comparison",
+      "requires": "DDM.SchurLine.rho",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.comparison",
+      "requires": "DDM.SharpDN.Ends",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.comparison",
+      "requires": "DDM.SharpDN.FormBound",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.comparison",
+      "requires": "DDM.SharpDN.Uniform",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.comparison",
+      "requires": "DDM.SharpDN.optimal",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.comparison",
+      "requires": "DDM.SharpDN.step_bound",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.comparison",
+      "requires": "DDM.SharpDN.uniform_iff",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.decrease",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.decrease",
+      "requires": "DDM.MatrixEnergy.expand",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.decrease",
+      "requires": "DDM.SchurLine.alignment",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.decrease",
+      "requires": "DDM.SchurLine.factor",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.decrease",
+      "requires": "DDM.SchurLine.factor._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.decrease",
+      "requires": "DDM.SchurLine.factor.eq_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.decrease",
+      "requires": "DDM.SchurLine.image",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.decrease",
+      "requires": "DDM.SchurLine.margin",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.decrease",
+      "requires": "DDM.SchurLine.size_bound",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.decrease",
+      "requires": "DDM.SharpDN.Ends",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.factor",
+      "requires": "DDM.SchurLine.factor._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.factor",
+      "requires": "DDM.SchurLine.margin",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.factor.eq_1",
+      "requires": "DDM.SchurLine.factor",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.factor.eq_1",
+      "requires": "DDM.SchurLine.factor._proof_1",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.factor.eq_1",
+      "requires": "DDM.SchurLine.margin",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.factor_range",
+      "requires": "DDM.SchurLine.factor",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.factor_range",
+      "requires": "DDM.SchurLine.factor._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.factor_range",
+      "requires": "DDM.SchurLine.margin",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.factor_range",
+      "requires": "DDM.SchurLine.rho",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.gap",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.gap",
+      "requires": "DDM.MatrixEnergy.cross",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.gap",
+      "requires": "DDM.MatrixEnergy.diff",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.gap",
+      "requires": "DDM.MatrixEnergy.nonneg",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.image",
+      "requires": "DDM.MortarWork.project",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.image",
+      "requires": "DDM.SchurLine.image._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.image.congr_simp",
+      "requires": "DDM.SchurLine.image",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.image.eq_1",
+      "requires": "DDM.MortarWork.project",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.image.eq_1",
+      "requires": "DDM.SchurLine.image",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.image.eq_1",
+      "requires": "DDM.SchurLine.image._proof_1",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.image_eq",
+      "requires": "DDM.MortarWork.mass_equation",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.image_eq",
+      "requires": "DDM.MortarWork.project",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.image_eq",
+      "requires": "DDM.SchurLine.image",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.image_eq",
+      "requires": "DDM.SchurLine.image._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.image_eq",
+      "requires": "DDM.SchurLine.image.eq_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.margin",
+      "requires": "DDM.SchurLine.rho",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.size_bound",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.size_bound",
+      "requires": "DDM.MatrixEnergy.nonneg",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.size_bound",
+      "requires": "DDM.SchurLine.coarse",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.size_bound",
+      "requires": "DDM.SchurLine.comparison",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.size_bound",
+      "requires": "DDM.SchurLine.image",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.size_bound",
+      "requires": "DDM.SchurLine.margin",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.size_bound",
+      "requires": "DDM.SchurLine.rho",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.size_bound",
+      "requires": "DDM.SharpDN.Ends",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.symmetric",
+      "requires": "DDM.MatrixEnergy.cross",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.symmetric",
+      "requires": "DDM.SchurLine.image",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.symmetric",
+      "requires": "DDM.SchurLine.image_eq",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.threshold",
+      "requires": "DDM.SchurLine.rho",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.energy",
+      "requires": "DDM.LineBarrier.M",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.energy",
+      "requires": "DDM.LineBarrier.V",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.energy",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.measured",
+      "requires": "DDM.LineBarrier.M",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineBarrier.measured",
+      "requires": "DDM.LineBarrier.V",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.measured",
+      "requires": "DDM.LineBarrier.energy",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineBarrier.measured",
+      "requires": "DDM.LineBarrier.rhs",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.measured",
+      "requires": "DDM.LineBarrier.trial",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.measured",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.measured",
+      "requires": "DDM.SchurLine.rho",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.model",
+      "requires": "DDM.LineBarrier.M",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.model",
+      "requires": "DDM.LineBarrier.energy",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineBarrier.model",
+      "requires": "DDM.LineBarrier.part",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.model",
+      "requires": "DDM.LineBarrier.schur",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineBarrier.model",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineBarrier.model",
+      "requires": "DDM.SharpDN.Ends",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.obstruction",
+      "requires": "DDM.LineBarrier.M",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.obstruction",
+      "requires": "DDM.LineBarrier.V",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.obstruction",
+      "requires": "DDM.LineBarrier.measured",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineBarrier.obstruction",
+      "requires": "DDM.LineBarrier.model",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineBarrier.obstruction",
+      "requires": "DDM.LineBarrier.part",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineBarrier.obstruction",
+      "requires": "DDM.LineBarrier.perpendicular",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineBarrier.obstruction",
+      "requires": "DDM.LineBarrier.rhs",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineBarrier.obstruction",
+      "requires": "DDM.LineBarrier.trial",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineBarrier.obstruction",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.obstruction",
+      "requires": "DDM.MatrixEnergy.expand",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineBarrier.obstruction",
+      "requires": "DDM.MatrixEnergy.nonneg",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineBarrier.obstruction",
+      "requires": "DDM.SchurLine.image",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.obstruction",
+      "requires": "DDM.SchurLine.rho",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineBarrier.obstruction",
+      "requires": "DDM.SchurLine.threshold",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineBarrier.obstruction",
+      "requires": "DDM.SharpDN.Ends",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.part",
+      "requires": "DDM.LineBarrier.M",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.part.eq_1",
+      "requires": "DDM.LineBarrier.M",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.part.eq_1",
+      "requires": "DDM.LineBarrier.part",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.perpendicular",
+      "requires": "DDM.LineBarrier.M",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.perpendicular",
+      "requires": "DDM.LineBarrier.model",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineBarrier.perpendicular",
+      "requires": "DDM.LineBarrier.part",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.perpendicular",
+      "requires": "DDM.LineBarrier.rhs",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.perpendicular",
+      "requires": "DDM.LineBarrier.trial",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.perpendicular",
+      "requires": "DDM.SchurLine.image",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.perpendicular",
+      "requires": "DDM.SchurLine.image_eq",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineBarrier.perpendicular",
+      "requires": "DDM.SchurLine.rho",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineBarrier.perpendicular",
+      "requires": "DDM.SchurLine.symmetric",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineBarrier.perpendicular",
+      "requires": "DDM.SharpDN.Ends",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineBarrier.rhs",
+      "requires": "DDM.LineBarrier.V",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.rhs.eq_1",
+      "requires": "DDM.LineBarrier.V",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.rhs.eq_1",
+      "requires": "DDM.LineBarrier.rhs",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.schur",
+      "requires": "DDM.LineBarrier.M",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.schur",
+      "requires": "DDM.LineBarrier.V",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.schur",
+      "requires": "DDM.LineBarrier.part",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.schur",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.trial",
+      "requires": "DDM.LineBarrier.V",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.trial",
+      "requires": "DDM.SchurLine.rho",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineBarrier.trial.eq_1",
+      "requires": "DDM.LineBarrier.V",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.trial.eq_1",
+      "requires": "DDM.LineBarrier.trial",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineBarrier.trial.eq_1",
+      "requires": "DDM.SchurLine.rho",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineFit.Dominates",
+      "requires": "DDM.LineFit.point",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.Dominates",
+      "requires": "DDM.LineFit.score",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.Reduces",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.Reduces",
+      "requires": "DDM.SchurLine.image",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.Reduces",
+      "requires": "DDM.SharpDN.Ends",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.equation",
+      "requires": "DDM.LineFit.residual",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineFit.equation",
+      "requires": "DDM.TraceChange.onto",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.minimum",
+      "requires": "DDM.LineFit.step",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineFit.minimum",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineFit.minimum",
+      "requires": "DDM.MatrixEnergy.expand",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.minimum",
+      "requires": "DDM.SharpDN.positive",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.point",
+      "requires": "DDM.LineFit.point._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.point.eq_1",
+      "requires": "DDM.LineFit.point",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineFit.point.eq_1",
+      "requires": "DDM.LineFit.point._proof_1",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineFit.progress",
+      "requires": "DDM.LineFit.Dominates",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineFit.progress",
+      "requires": "DDM.LineFit.point",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.progress",
+      "requires": "DDM.LineFit.residual",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineFit.progress",
+      "requires": "DDM.LineFit.score",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineFit.progress",
+      "requires": "DDM.LineFit.score.eq_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.progress",
+      "requires": "DDM.LineFit.transport",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.progress",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineFit.progress",
+      "requires": "DDM.SchurLine.decrease",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.progress",
+      "requires": "DDM.SchurLine.factor",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineFit.progress",
+      "requires": "DDM.SchurLine.image",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.progress",
+      "requires": "DDM.SchurLine.margin",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineFit.progress",
+      "requires": "DDM.SharpDN.Ends",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineFit.residual.congr_simp",
+      "requires": "DDM.LineFit.residual",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineFit.residual.eq_1",
+      "requires": "DDM.LineFit.residual",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineFit.score",
+      "requires": "DDM.LineFit.residual",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.score",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.score.congr_simp",
+      "requires": "DDM.LineFit.score",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineFit.score.eq_1",
+      "requires": "DDM.LineFit.residual",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineFit.score.eq_1",
+      "requires": "DDM.LineFit.score",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineFit.score.eq_1",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineFit.select",
+      "requires": "DDM.LineFit.point",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.select",
+      "requires": "DDM.LineFit.residual",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.select",
+      "requires": "DDM.LineFit.score",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.select",
+      "requires": "DDM.LineFit.step",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.select",
+      "requires": "DDM.SchurLine.image",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.selected",
+      "requires": "DDM.LineFit.Dominates",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineFit.selected",
+      "requires": "DDM.LineFit.minimum",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.selected",
+      "requires": "DDM.LineFit.point",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.selected",
+      "requires": "DDM.LineFit.residual",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.selected",
+      "requires": "DDM.LineFit.score",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.selected",
+      "requires": "DDM.LineFit.score.congr_simp",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.selected",
+      "requires": "DDM.LineFit.score.eq_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.selected",
+      "requires": "DDM.LineFit.select",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineFit.selected",
+      "requires": "DDM.LineFit.step",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.selected",
+      "requires": "DDM.LineFit.transport",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.selected",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.selected",
+      "requires": "DDM.SchurLine.image",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.sharp",
+      "requires": "DDM.LineBarrier.M",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.sharp",
+      "requires": "DDM.LineBarrier.V",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.sharp",
+      "requires": "DDM.LineBarrier.obstruction",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.sharp",
+      "requires": "DDM.LineFit.Reduces",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineFit.sharp",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.sharp",
+      "requires": "DDM.SchurLine.decrease",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.sharp",
+      "requires": "DDM.SchurLine.factor",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.sharp",
+      "requires": "DDM.SchurLine.factor_range",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.sharp",
+      "requires": "DDM.SchurLine.image",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.sharp",
+      "requires": "DDM.SchurLine.margin",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.sharp",
+      "requires": "DDM.SchurLine.margin.eq_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.sharp",
+      "requires": "DDM.SchurLine.rho",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.sharp",
+      "requires": "DDM.SchurLine.threshold",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.sharp",
+      "requires": "DDM.SharpDN.Ends",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.step",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.transport",
+      "requires": "DDM.LineFit.point",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineFit.transport",
+      "requires": "DDM.LineFit.point._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.transport",
+      "requires": "DDM.LineFit.residual",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineFit.transport",
+      "requires": "DDM.MortarWork.project",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.transport",
+      "requires": "DDM.SchurLine.image",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LineFit.transport",
+      "requires": "DDM.SchurLine.image._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.transport",
+      "requires": "_private.LineFit.0.DDM.LineFit.transport._abel_1_4",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LineFit.transport",
+      "requires": "_private.LineFit.0.DDM.LineFit.transport._simp_1_3",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SchurLine.margin.eq_1",
+      "requires": "DDM.SchurLine.margin",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SchurLine.margin.eq_1",
+      "requires": "DDM.SchurLine.rho",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "_private.LineFit.0.DDM.LineFit.transport._abel_1_4",
+      "requires": "DDM.LineFit.point._proof_1",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "_private.LineFit.0.DDM.LineFit.transport._abel_1_4",
+      "requires": "DDM.SchurLine.image._proof_1",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.Run",
+      "requires": "DDM.LineFit.Dominates",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.Run",
+      "requires": "DDM.LineFit.residual",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.Run",
+      "requires": "DDM.LineFit.score",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.Run",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.certified",
+      "requires": "DDM.CoupledSearch.guarded",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.certified",
+      "requires": "DDM.CoupledSearch.limit",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.certified",
+      "requires": "DDM.CoupledSearch.solve",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.certified",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.certified",
+      "requires": "DDM.SchurLine.margin",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.certified",
+      "requires": "DDM.SchurLine.margin.eq_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.certified",
+      "requires": "DDM.SchurLine.rho",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.certified",
+      "requires": "DDM.SchurLine.threshold",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.certified",
+      "requires": "DDM.SharpDN.Ends",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.certified",
+      "requires": "DDM.SharpDN.Uniform",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.certified",
+      "requires": "DDM.SharpDN.dirichlet_neumann",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.certified",
+      "requires": "DDM.SharpDN.update",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.check",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.guarded",
+      "requires": "DDM.CoupledSearch.Run",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.guarded",
+      "requires": "DDM.CoupledSearch.check",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.guarded",
+      "requires": "DDM.CoupledSearch.solve",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.guarded",
+      "requires": "DDM.CoupledSearch.solve.eq_2",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.guarded",
+      "requires": "DDM.LineFit.Dominates",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.guarded",
+      "requires": "DDM.LineFit.residual",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.guarded",
+      "requires": "DDM.LineFit.score",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.guarded",
+      "requires": "DDM.LineFit.select",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.guarded",
+      "requires": "DDM.LineFit.selected",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.guarded",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.guarded",
+      "requires": "DDM.MatrixEnergy.nonneg",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.limit",
+      "requires": "DDM.CoupledSearch.Run",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.limit",
+      "requires": "DDM.CoupledSearch.rate",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.limit",
+      "requires": "DDM.CoupledSearch.residual_error",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.limit",
+      "requires": "DDM.LineFit.score",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.limit",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.limit",
+      "requires": "DDM.MatrixEnergy.nonneg",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.limit",
+      "requires": "DDM.SchurLine.factor",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.limit",
+      "requires": "DDM.SchurLine.factor_range",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.limit",
+      "requires": "DDM.SchurLine.margin",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.limit",
+      "requires": "DDM.SharpDN.Ends",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.limit",
+      "requires": "DDM.SharpDN.energy_topology",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.observation",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.observation",
+      "requires": "DDM.MortarWork.project",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.observation",
+      "requires": "DDM.NoisyTrace.invertible",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.observation",
+      "requires": "DDM.NoisyTrace.stable",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.observation",
+      "requires": "DDM.TraceChange.onto",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.observation",
+      "requires": "DDM.TraceRatio.gain",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.rate",
+      "requires": "DDM.CoupledSearch.Run",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.rate",
+      "requires": "DDM.LineFit.Dominates",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.rate",
+      "requires": "DDM.LineFit.progress",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.rate",
+      "requires": "DDM.LineFit.residual",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.rate",
+      "requires": "DDM.LineFit.score",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.rate",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.rate",
+      "requires": "DDM.SchurLine.factor",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.rate",
+      "requires": "DDM.SchurLine.factor_range",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.rate",
+      "requires": "DDM.SchurLine.margin",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.rate",
+      "requires": "DDM.SharpDN.Ends",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.residual_error",
+      "requires": "DDM.LineFit.equation",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.residual_error",
+      "requires": "DDM.LineFit.residual",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.residual_error",
+      "requires": "DDM.LineFit.score",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.residual_error",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.residual_error",
+      "requires": "DDM.MatrixEnergy.nonneg",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.residual_error",
+      "requires": "DDM.MatrixEnergy.reference_bound",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.solve",
+      "requires": "DDM.CoupledSearch.solve._f",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.solve._f",
+      "requires": "DDM.CoupledSearch.check",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.solve._f",
+      "requires": "DDM.CoupledSearch.solve.match_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.solve._f",
+      "requires": "DDM.LineFit.residual",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.solve._f",
+      "requires": "DDM.LineFit.select",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.solve._sunfold",
+      "requires": "DDM.CoupledSearch.check",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.solve._sunfold",
+      "requires": "DDM.CoupledSearch.solve",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.solve._sunfold",
+      "requires": "DDM.CoupledSearch.solve.match_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.solve._sunfold",
+      "requires": "DDM.LineFit.residual",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.solve._sunfold",
+      "requires": "DDM.LineFit.select",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.solve._unsafe_rec",
+      "requires": "DDM.CoupledSearch.check",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.solve._unsafe_rec",
+      "requires": "DDM.CoupledSearch.solve._unsafe_rec",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.solve._unsafe_rec",
+      "requires": "DDM.CoupledSearch.solve.match_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.solve._unsafe_rec",
+      "requires": "DDM.LineFit.residual",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.solve._unsafe_rec",
+      "requires": "DDM.LineFit.select",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.solve.congr_simp",
+      "requires": "DDM.CoupledSearch.solve",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.solve.eq_1",
+      "requires": "DDM.CoupledSearch.solve",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.solve.eq_2",
+      "requires": "DDM.CoupledSearch.check",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.solve.eq_2",
+      "requires": "DDM.CoupledSearch.solve",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.solve.eq_2",
+      "requires": "DDM.LineFit.residual",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.solve.eq_2",
+      "requires": "DDM.LineFit.select",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.via_transfer",
+      "requires": "DDM.CoupledSearch.limit",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.via_transfer",
+      "requires": "DDM.CoupledSearch.observation",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.CoupledSearch.via_transfer",
+      "requires": "DDM.LineFit.Dominates",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.via_transfer",
+      "requires": "DDM.LineFit.residual",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.via_transfer",
+      "requires": "DDM.LineFit.score",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.via_transfer",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.via_transfer",
+      "requires": "DDM.MortarWork.project",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.via_transfer",
+      "requires": "DDM.SchurLine.margin",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.via_transfer",
+      "requires": "DDM.SharpDN.Ends",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.CoupledSearch.via_transfer",
+      "requires": "DDM.TraceRatio.gain",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.FieldsDN.continuous_field",
+      "requires": "DDM.FieldsDN.field",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.FieldsDN.continuous_field",
+      "requires": "DDM.Schur.recover",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.FieldsDN.field",
+      "requires": "DDM.Schur.recover",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.FieldsDN.field_energy",
+      "requires": "DDM.FieldsDN.field",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.FieldsDN.field_energy",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.FieldsDN.field_energy",
+      "requires": "DDM.Schur.S",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.FieldsDN.field_energy",
+      "requires": "DDM.Schur.energy",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.FieldsDN.field_energy",
+      "requires": "DDM.Schur.harmonic_value",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.FieldsDN.field_energy",
+      "requires": "DDM.Schur.recover",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.FieldsDN.field_energy",
+      "requires": "_private.FieldsDN.0.DDM.FieldsDN.field_energy._abel_1_2",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.FieldsDN.field_energy",
+      "requires": "_private.FieldsDN.0.DDM.FieldsDN.field_energy._simp_1_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.FieldsDN.full_error",
+      "requires": "DDM.CoupledSearch.residual_error",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.FieldsDN.full_error",
+      "requires": "DDM.FieldsDN.field",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.FieldsDN.full_error",
+      "requires": "DDM.FieldsDN.field_energy",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.FieldsDN.full_error",
+      "requires": "DDM.LineFit.score",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.FieldsDN.full_error",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.FieldsDN.full_error",
+      "requires": "DDM.Schur.S",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.FieldsDN.full_error",
+      "requires": "DDM.Schur.positive",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.FieldsDN.mechanical",
+      "requires": "DDM.Interface.balance_iff",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.FieldsDN.mechanical",
+      "requires": "DDM.Interface.reaction",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.FieldsDN.mechanical",
+      "requires": "DDM.Interface.recovered_reaction",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.FieldsDN.mechanical",
+      "requires": "DDM.Schur.S",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.FieldsDN.mechanical",
+      "requires": "DDM.Schur.inner_row",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.FieldsDN.mechanical",
+      "requires": "DDM.Schur.recover",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.FieldsDN.mechanical",
+      "requires": "DDM.Schur.rhs",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.FieldsDN.two_blocks",
+      "requires": "DDM.CoupledSearch.certified",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.FieldsDN.two_blocks",
+      "requires": "DDM.CoupledSearch.solve",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.FieldsDN.two_blocks",
+      "requires": "DDM.FieldsDN.continuous_field",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.FieldsDN.two_blocks",
+      "requires": "DDM.FieldsDN.field",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.FieldsDN.two_blocks",
+      "requires": "DDM.FieldsDN.mechanical",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.FieldsDN.two_blocks",
+      "requires": "DDM.Schur.S",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.FieldsDN.two_blocks",
+      "requires": "DDM.Schur.positive",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.FieldsDN.two_blocks",
+      "requires": "DDM.Schur.recover",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.FieldsDN.two_blocks",
+      "requires": "DDM.Schur.rhs",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.FieldsDN.two_blocks",
+      "requires": "DDM.SharpDN.Ends",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.K",
+      "requires": "DDM.OverlapStencil.K._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapStencil.K.eq_1",
+      "requires": "DDM.OverlapStencil.K",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.K.eq_1",
+      "requires": "DDM.OverlapStencil.K._proof_1",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.assembled_error",
+      "requires": "DDM.OverlapStencil.Grid",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.assembled_error",
+      "requires": "DDM.OverlapStencil.Patch",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.assembled_error",
+      "requires": "DDM.OverlapStencil.harmonic",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.assembled_error",
+      "requires": "DDM.OverlapStencil.sweep",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.assembled_error",
+      "requires": "DDM.OverlapStencil.sweep._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapStencil.assembled_error",
+      "requires": "DDM.OverlapStencil.sweep._proof_2",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapStencil.assembled_error",
+      "requires": "_private.OverlapStencil.0.DDM.OverlapStencil.assembled_error._simp_1_2",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapStencil.contraction",
+      "requires": "DDM.OverlapStencil.Grid",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.contraction",
+      "requires": "DDM.OverlapStencil.exact_map",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapStencil.contraction",
+      "requires": "DDM.OverlapStencil.harmonic",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.contraction",
+      "requires": "DDM.OverlapStencil.sweep",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.contraction",
+      "requires": "_private.OverlapStencil.0.DDM.OverlapStencil.contraction._simp_1_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapStencil.exact_map",
+      "requires": "DDM.OverlapStencil.Grid",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.exact_map",
+      "requires": "DDM.OverlapStencil.K._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapStencil.exact_map",
+      "requires": "DDM.OverlapStencil.harmonic",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.exact_map",
+      "requires": "DDM.OverlapStencil.harmonic._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapStencil.exact_map",
+      "requires": "DDM.OverlapStencil.sweep",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.exact_map",
+      "requires": "DDM.OverlapStencil.sweep._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapStencil.exact_map",
+      "requires": "DDM.OverlapStencil.sweep._proof_2",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapStencil.exact_zero",
+      "requires": "DDM.OverlapStencil.Grid",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.exact_zero",
+      "requires": "DDM.OverlapStencil.exact_map",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapStencil.exact_zero",
+      "requires": "DDM.OverlapStencil.harmonic",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.exact_zero",
+      "requires": "DDM.OverlapStencil.sweep",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.harmonic",
+      "requires": "DDM.OverlapStencil.K._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapStencil.harmonic",
+      "requires": "DDM.OverlapStencil.Patch",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.harmonic",
+      "requires": "DDM.OverlapStencil.harmonic._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapStencil.harmonic.eq_1",
+      "requires": "DDM.OverlapStencil.K._proof_1",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.harmonic.eq_1",
+      "requires": "DDM.OverlapStencil.Patch",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.harmonic.eq_1",
+      "requires": "DDM.OverlapStencil.harmonic",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.harmonic.eq_1",
+      "requires": "DDM.OverlapStencil.harmonic._proof_1",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.local_rows",
+      "requires": "DDM.OverlapStencil.Grid",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.local_rows",
+      "requires": "DDM.OverlapStencil.K",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.local_rows",
+      "requires": "DDM.OverlapStencil.K._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapStencil.local_rows",
+      "requires": "DDM.OverlapStencil.Patch",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapStencil.local_rows",
+      "requires": "DDM.OverlapStencil.harmonic",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.local_rows",
+      "requires": "DDM.OverlapStencil.patch_iff",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapStencil.patch_iff",
+      "requires": "DDM.OverlapStencil.K._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapStencil.patch_iff",
+      "requires": "DDM.OverlapStencil.Patch",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.patch_iff",
+      "requires": "DDM.OverlapStencil.harmonic",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.patch_iff",
+      "requires": "DDM.OverlapStencil.harmonic._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapStencil.stiffness",
+      "requires": "DDM.OverlapStencil.K",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.stiffness",
+      "requires": "DDM.OverlapStencil.K._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapStencil.sweep",
+      "requires": "DDM.OverlapStencil.Grid",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.sweep",
+      "requires": "DDM.OverlapStencil.Patch",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.sweep",
+      "requires": "DDM.OverlapStencil.sweep._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapStencil.sweep",
+      "requires": "DDM.OverlapStencil.sweep._proof_2",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapStencil.sweep.eq_1",
+      "requires": "DDM.OverlapStencil.Grid",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.sweep.eq_1",
+      "requires": "DDM.OverlapStencil.Patch",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.sweep.eq_1",
+      "requires": "DDM.OverlapStencil.sweep",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.sweep.eq_1",
+      "requires": "DDM.OverlapStencil.sweep._proof_1",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapStencil.sweep.eq_1",
+      "requires": "DDM.OverlapStencil.sweep._proof_2",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.alternating",
+      "requires": "DDM.LearnedCycle.orbit",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.alternating",
+      "requires": "DDM.LearnedCycle.state",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.alternating",
+      "requires": "DDM.LearnedCycle.step",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.alternating",
+      "requires": "DDM.LearnedCycle.surrogate",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.alternating",
+      "requires": "DDM.LearnedCycle.surrogate._proof_2",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.alternating",
+      "requires": "DDM.LearnedCycle.zero_state",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.alternating",
+      "requires": "DDM.OverlapStencil.Grid",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.alternating",
+      "requires": "DDM.OverlapStencil.sweep",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.alternating",
+      "requires": "_private.LearnedCycle.0.DDM.LearnedCycle.alternating._proof_1_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.bounded",
+      "requires": "DDM.LearnedCycle.alternating",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.bounded",
+      "requires": "DDM.LearnedCycle.orbit",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.bounded",
+      "requires": "DDM.LearnedCycle.state",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.bounded",
+      "requires": "DDM.OverlapStencil.Grid",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.bounded",
+      "requires": "DDM.OverlapStencil.exact_zero",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.bounded",
+      "requires": "DDM.OverlapStencil.harmonic",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.bounded",
+      "requires": "DDM.OverlapStencil.sweep",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.bounded",
+      "requires": "_private.LearnedCycle.0.DDM.LearnedCycle.bounded._proof_1_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.clip.eq_1",
+      "requires": "DDM.LearnedCycle.clip",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.damped",
+      "requires": "DDM.LearnedCycle.clip",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.damped",
+      "requires": "DDM.LearnedCycle.clip.eq_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.damped",
+      "requires": "DDM.LearnedCycle.state",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.damped",
+      "requires": "DDM.LearnedCycle.surrogate",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.damped",
+      "requires": "DDM.LearnedCycle.surrogate._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.damped",
+      "requires": "DDM.LearnedCycle.surrogate._proof_2",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.damped",
+      "requires": "DDM.LearnedCycle.surrogate._proof_3",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.damped",
+      "requires": "DDM.LearnedCycle.surrogate._proof_4",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.damped",
+      "requires": "DDM.OverlapStencil.Grid",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.damped",
+      "requires": "DDM.OverlapStencil.sweep",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.damped",
+      "requires": "DDM.OverlapStencil.sweep._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.damped",
+      "requires": "DDM.OverlapStencil.sweep._proof_2",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.midpoint",
+      "requires": "DDM.LearnedCycle.state",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.midpoint",
+      "requires": "DDM.LearnedCycle.step",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.midpoint",
+      "requires": "DDM.LearnedCycle.surrogate",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.midpoint",
+      "requires": "DDM.OverlapStencil.Grid",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.midpoint",
+      "requires": "DDM.OverlapStencil.sweep",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.not_cauchy",
+      "requires": "DDM.LearnedCycle.alternating",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.not_cauchy",
+      "requires": "DDM.LearnedCycle.orbit",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.not_cauchy",
+      "requires": "DDM.LearnedCycle.state",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.not_cauchy",
+      "requires": "DDM.OverlapStencil.Grid",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.not_cauchy",
+      "requires": "_private.LearnedCycle.0.DDM.LearnedCycle.not_cauchy._proof_1_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.not_cauchy",
+      "requires": "_private.LearnedCycle.0.DDM.LearnedCycle.not_cauchy._proof_1_2",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.orbit",
+      "requires": "DDM.LearnedCycle.surrogate",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.orbit",
+      "requires": "DDM.LearnedCycle.surrogate._proof_2",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.orbit",
+      "requires": "DDM.OverlapStencil.Grid",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.orbit",
+      "requires": "DDM.OverlapStencil.sweep",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.regular",
+      "requires": "DDM.LearnedCycle.surrogate",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.regular",
+      "requires": "DDM.LearnedCycle.surrogate._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.regular",
+      "requires": "DDM.LearnedCycle.surrogate._proof_2",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.regular",
+      "requires": "DDM.LearnedCycle.surrogate._proof_3",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.regular",
+      "requires": "DDM.LearnedCycle.surrogate._proof_4",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.regular",
+      "requires": "DDM.OverlapStencil.Patch",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.relu",
+      "requires": "DDM.LearnedCycle.clip",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.state",
+      "requires": "DDM.OverlapStencil.Grid",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.state.eq_1",
+      "requires": "DDM.LearnedCycle.state",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.state.eq_1",
+      "requires": "DDM.OverlapStencil.Grid",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.step",
+      "requires": "DDM.LearnedCycle.clip",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.step",
+      "requires": "DDM.LearnedCycle.clip.eq_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.step",
+      "requires": "DDM.LearnedCycle.state",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.step",
+      "requires": "DDM.LearnedCycle.surrogate",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.step",
+      "requires": "DDM.LearnedCycle.surrogate._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.step",
+      "requires": "DDM.LearnedCycle.surrogate._proof_2",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.step",
+      "requires": "DDM.LearnedCycle.surrogate._proof_3",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.step",
+      "requires": "DDM.LearnedCycle.surrogate._proof_4",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.step",
+      "requires": "DDM.OverlapStencil.Grid",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.step",
+      "requires": "DDM.OverlapStencil.sweep",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.step",
+      "requires": "DDM.OverlapStencil.sweep._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.step",
+      "requires": "DDM.OverlapStencil.sweep._proof_2",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.surrogate",
+      "requires": "DDM.LearnedCycle.clip",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.surrogate",
+      "requires": "DDM.LearnedCycle.surrogate._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.surrogate",
+      "requires": "DDM.LearnedCycle.surrogate._proof_2",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.surrogate",
+      "requires": "DDM.LearnedCycle.surrogate._proof_3",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.surrogate",
+      "requires": "DDM.LearnedCycle.surrogate._proof_4",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.surrogate",
+      "requires": "DDM.OverlapStencil.Patch",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.surrogate.eq_1",
+      "requires": "DDM.LearnedCycle.clip",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.surrogate.eq_1",
+      "requires": "DDM.LearnedCycle.surrogate",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.surrogate.eq_1",
+      "requires": "DDM.LearnedCycle.surrogate._proof_1",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.surrogate.eq_1",
+      "requires": "DDM.LearnedCycle.surrogate._proof_2",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.surrogate.eq_1",
+      "requires": "DDM.LearnedCycle.surrogate._proof_3",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.surrogate.eq_1",
+      "requires": "DDM.LearnedCycle.surrogate._proof_4",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.surrogate.eq_1",
+      "requires": "DDM.OverlapStencil.Patch",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.uniform",
+      "requires": "DDM.LearnedCycle.clip",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.uniform",
+      "requires": "DDM.LearnedCycle.surrogate",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.uniform",
+      "requires": "DDM.LearnedCycle.surrogate._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.uniform",
+      "requires": "DDM.LearnedCycle.surrogate._proof_2",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.uniform",
+      "requires": "DDM.LearnedCycle.surrogate._proof_3",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.uniform",
+      "requires": "DDM.LearnedCycle.surrogate._proof_4",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.uniform",
+      "requires": "DDM.OverlapStencil.K._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.uniform",
+      "requires": "DDM.OverlapStencil.Patch",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.uniform",
+      "requires": "DDM.OverlapStencil.harmonic",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.uniform",
+      "requires": "DDM.OverlapStencil.harmonic._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.uniform",
+      "requires": "_private.LearnedCycle.0.DDM.LearnedCycle.uniform._simp_1_2",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.witness",
+      "requires": "DDM.LearnedCycle.bounded",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.witness",
+      "requires": "DDM.LearnedCycle.midpoint",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.witness",
+      "requires": "DDM.LearnedCycle.not_cauchy",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.witness",
+      "requires": "DDM.LearnedCycle.regular",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.witness",
+      "requires": "DDM.LearnedCycle.state",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.witness",
+      "requires": "DDM.LearnedCycle.surrogate",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.witness",
+      "requires": "DDM.LearnedCycle.uniform",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.witness",
+      "requires": "DDM.OverlapStencil.Grid",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.witness",
+      "requires": "DDM.OverlapStencil.K",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.witness",
+      "requires": "DDM.OverlapStencil.Patch",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.witness",
+      "requires": "DDM.OverlapStencil.assembled_error",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.witness",
+      "requires": "DDM.OverlapStencil.contraction",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.witness",
+      "requires": "DDM.OverlapStencil.harmonic",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.witness",
+      "requires": "DDM.OverlapStencil.stiffness",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.LearnedCycle.witness",
+      "requires": "DDM.OverlapStencil.sweep",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.zero_state",
+      "requires": "DDM.LearnedCycle.state",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.LearnedCycle.zero_state",
+      "requires": "DDM.OverlapStencil.Grid",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.VanishingDefect.at_point",
+      "requires": "DDM.VanishingDefect.defect",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.VanishingDefect.at_point",
+      "requires": "DDM.VanishingDefect.tail_zero",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.VanishingDefect.at_point",
+      "requires": "_private.VanishingDefect.0.DDM.VanishingDefect.at_point._abel_1_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.VanishingDefect.converges_iff",
+      "requires": "DDM.VanishingDefect.at_point",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.VanishingDefect.converges_iff",
+      "requires": "DDM.VanishingDefect.defect",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.VanishingDefect.converges_iff",
+      "requires": "DDM.VanishingDefect.shifted",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.VanishingDefect.overlap",
+      "requires": "DDM.OverlapStencil.Grid",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.VanishingDefect.overlap",
+      "requires": "DDM.OverlapStencil.contraction",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.VanishingDefect.overlap",
+      "requires": "DDM.OverlapStencil.exact_zero",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.VanishingDefect.overlap",
+      "requires": "DDM.OverlapStencil.harmonic",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.VanishingDefect.overlap",
+      "requires": "DDM.OverlapStencil.sweep",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.VanishingDefect.overlap",
+      "requires": "DDM.VanishingDefect.at_point",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.VanishingDefect.overlap",
+      "requires": "DDM.VanishingDefect.converges_iff",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.VanishingDefect.overlap",
+      "requires": "DDM.VanishingDefect.defect",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.VanishingDefect.tail_zero",
+      "requires": "DDM.Error.tube",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.VanishingDefect.tail_zero",
+      "requires": "_private.VanishingDefect.0.DDM.VanishingDefect.tail_zero._proof_1_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.VanishingDefect.tail_zero",
+      "requires": "_private.VanishingDefect.0.DDM.VanishingDefect.tail_zero._proof_1_2",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.VanishingDefect.tail_zero",
+      "requires": "_private.VanishingDefect.0.DDM.VanishingDefect.tail_zero._proof_1_3",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.VanishingDefect.tail_zero",
+      "requires": "_private.VanishingDefect.0.DDM.VanishingDefect.tail_zero._proof_1_4",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SearchSpace.Best",
+      "requires": "DDM.LineFit.score",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SearchSpace.attained",
+      "requires": "DDM.LineFit.residual",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SearchSpace.attained",
+      "requires": "DDM.LineFit.score",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SearchSpace.attained",
+      "requires": "DDM.LineFit.score.eq_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SearchSpace.attained",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SearchSpace.attained",
+      "requires": "DDM.MortarWork.project",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SearchSpace.attained",
+      "requires": "DDM.SearchSpace.Best",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SearchSpace.attained",
+      "requires": "DDM.SearchSpace.minimum_exists",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SearchSpace.attained",
+      "requires": "DDM.SearchSpace.subtract",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SearchSpace.coercive",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SearchSpace.coercive",
+      "requires": "DDM.SharpDN.continuous_Q",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SearchSpace.coercive",
+      "requires": "DDM.SharpDN.positive",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SearchSpace.coercive",
+      "requires": "DDM.SharpDN.scale",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SearchSpace.contains_line",
+      "requires": "DDM.LineFit.Dominates",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.SearchSpace.contains_line",
+      "requires": "DDM.LineFit.point._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SearchSpace.contains_line",
+      "requires": "DDM.LineFit.score",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SearchSpace.contains_line",
+      "requires": "DDM.SearchSpace.Best",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SearchSpace.enriched",
+      "requires": "DDM.CoupledSearch.limit",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SearchSpace.enriched",
+      "requires": "DDM.LineFit.Dominates",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SearchSpace.enriched",
+      "requires": "DDM.LineFit.residual",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SearchSpace.enriched",
+      "requires": "DDM.LineFit.score",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SearchSpace.enriched",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SearchSpace.enriched",
+      "requires": "DDM.SchurLine.margin",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SearchSpace.enriched",
+      "requires": "DDM.SearchSpace.Best",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SearchSpace.enriched",
+      "requires": "DDM.SearchSpace.contains_line",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SearchSpace.enriched",
+      "requires": "DDM.SharpDN.Ends",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SearchSpace.minimum_exists",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SearchSpace.minimum_exists",
+      "requires": "DDM.SchurLine.coarse",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SearchSpace.minimum_exists",
+      "requires": "DDM.SearchSpace.coercive",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SearchSpace.minimum_exists",
+      "requires": "DDM.SharpDN.continuous_Q",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SearchSpace.subtract",
+      "requires": "DDM.LineFit.residual",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SearchSpace.subtract",
+      "requires": "DDM.MortarWork.project",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.SearchSpace.subtract",
+      "requires": "_private.SearchSpace.0.DDM.SearchSpace.subtract._abel_1_2",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.SearchSpace.subtract",
+      "requires": "_private.SearchSpace.0.DDM.SearchSpace.subtract._simp_1_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.admissible",
+      "requires": "DDM.CoupledSearch.Run",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.WindowDN.admissible",
+      "requires": "DDM.CoupledSearch.check",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.admissible",
+      "requires": "DDM.LineFit.Dominates",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.admissible",
+      "requires": "DDM.LineFit.residual",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.admissible",
+      "requires": "DDM.LineFit.score",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.admissible",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.admissible",
+      "requires": "DDM.MatrixEnergy.nonneg",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.admissible",
+      "requires": "DDM.SearchSpace.Best",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.admissible",
+      "requires": "DDM.SearchSpace.attained",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.admissible",
+      "requires": "DDM.SearchSpace.contains_line",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.admissible",
+      "requires": "DDM.WindowDN.iterate",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.WindowDN.admissible",
+      "requires": "DDM.WindowDN.iterate._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.admissible",
+      "requires": "DDM.WindowDN.iterate.eq_2",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.admissible",
+      "requires": "DDM.WindowDN.space",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.converges",
+      "requires": "DDM.CoupledSearch.limit",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.converges",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.converges",
+      "requires": "DDM.SchurLine.margin",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.converges",
+      "requires": "DDM.SchurLine.margin.eq_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.converges",
+      "requires": "DDM.SchurLine.rho",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.converges",
+      "requires": "DDM.SchurLine.threshold",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.converges",
+      "requires": "DDM.SharpDN.Ends",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.WindowDN.converges",
+      "requires": "DDM.WindowDN.admissible",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.converges",
+      "requires": "DDM.WindowDN.iterate",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.WindowDN.iterate",
+      "requires": "DDM.WindowDN.iterate._f",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.iterate._f",
+      "requires": "DDM.SearchSpace.Best",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.iterate._f",
+      "requires": "DDM.SearchSpace.attained",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.iterate._f",
+      "requires": "DDM.WindowDN.iterate.match_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.iterate._f",
+      "requires": "DDM.WindowDN.space",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.iterate._proof_1",
+      "requires": "DDM.SearchSpace.Best",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.WindowDN.iterate._proof_1",
+      "requires": "DDM.SearchSpace.attained",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.iterate._proof_1",
+      "requires": "DDM.WindowDN.iterate",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.WindowDN.iterate._proof_1",
+      "requires": "DDM.WindowDN.space",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.WindowDN.iterate._sunfold",
+      "requires": "DDM.SearchSpace.Best",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.iterate._sunfold",
+      "requires": "DDM.WindowDN.iterate",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.iterate._sunfold",
+      "requires": "DDM.WindowDN.iterate._proof_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.iterate._sunfold",
+      "requires": "DDM.WindowDN.iterate.match_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.iterate._sunfold",
+      "requires": "DDM.WindowDN.space",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.iterate._unsafe_rec",
+      "requires": "DDM.SearchSpace.Best",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.iterate._unsafe_rec",
+      "requires": "DDM.SearchSpace.attained",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.iterate._unsafe_rec",
+      "requires": "DDM.WindowDN.iterate._unsafe_rec",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.iterate._unsafe_rec",
+      "requires": "DDM.WindowDN.iterate.match_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.iterate._unsafe_rec",
+      "requires": "DDM.WindowDN.space",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.iterate.eq_1",
+      "requires": "DDM.WindowDN.iterate",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.WindowDN.iterate.eq_2",
+      "requires": "DDM.SearchSpace.Best",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.WindowDN.iterate.eq_2",
+      "requires": "DDM.WindowDN.iterate",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.WindowDN.iterate.eq_2",
+      "requires": "DDM.WindowDN.iterate._proof_1",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.WindowDN.iterate.eq_2",
+      "requires": "DDM.WindowDN.space",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.WindowDN.space",
+      "requires": "DDM.CoupledSearch.check",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.WindowDN.space",
+      "requires": "DDM.LineFit.residual",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapMany.Update",
+      "requires": "DDM.OverlapMany.assemble",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapMany.any_limit_iff",
+      "requires": "DDM.OverlapMany.Update",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapMany.any_limit_iff",
+      "requires": "DDM.OverlapMany.assemble",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapMany.any_limit_iff",
+      "requires": "DDM.OverlapMany.defect_eq",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapMany.any_limit_iff",
+      "requires": "DDM.VanishingDefect.converges_iff",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapMany.any_limit_iff",
+      "requires": "DDM.VanishingDefect.defect",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapMany.assemble.eq_1",
+      "requires": "DDM.OverlapMany.assemble",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapMany.bound",
+      "requires": "DDM.OverlapMany.assemble",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapMany.bound",
+      "requires": "DDM.OverlapMany.assemble.eq_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapMany.cancellation",
+      "requires": "DDM.OverlapMany.assemble",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapMany.comparison",
+      "requires": "DDM.Error.tube",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapMany.comparison",
+      "requires": "DDM.OverlapMany.Update",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapMany.comparison",
+      "requires": "DDM.OverlapMany.assemble",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapMany.comparison",
+      "requires": "DDM.OverlapMany.bound",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapMany.defect_eq",
+      "requires": "DDM.OverlapMany.Update",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapMany.defect_eq",
+      "requires": "DDM.OverlapMany.assemble",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapMany.defect_eq",
+      "requires": "DDM.VanishingDefect.defect",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapMany.defect_eq",
+      "requires": "DDM.VanishingDefect.defect.eq_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapMany.exact_iff",
+      "requires": "DDM.OverlapMany.Update",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapMany.exact_iff",
+      "requires": "DDM.OverlapMany.assemble",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapMany.exact_iff",
+      "requires": "DDM.OverlapMany.defect_eq",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapMany.exact_iff",
+      "requires": "DDM.VanishingDefect.at_point",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapMany.exact_iff",
+      "requires": "DDM.VanishingDefect.defect",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapMany.sufficient",
+      "requires": "DDM.OverlapMany.Update",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.OverlapMany.sufficient",
+      "requires": "DDM.OverlapMany.assemble",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.OverlapMany.sufficient",
+      "requires": "DDM.OverlapMany.exact_iff",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.VanishingDefect.defect.eq_1",
+      "requires": "DDM.VanishingDefect.defect",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.HybridNewton.dn_inner",
+      "requires": "DDM.HybridNewton.correction",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.HybridNewton.dn_inner",
+      "requires": "DDM.HybridNewton.gap",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.HybridNewton.dn_inner",
+      "requires": "DDM.HybridNewton.pass",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.HybridNewton.dn_inner",
+      "requires": "DDM.HybridNewton.relative",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.HybridNewton.dn_inner",
+      "requires": "DDM.HybridNewton.relaxed",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.HybridNewton.dn_inner",
+      "requires": "DDM.HybridNewton.residual",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.HybridNewton.dn_inner",
+      "requires": "DDM.HybridNewton.tangent",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.HybridNewton.gap.eq_1",
+      "requires": "DDM.HybridNewton.gap",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.HybridNewton.outer_bound",
+      "requires": "DDM.HybridNewton.gap",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.HybridNewton.outer_bound",
+      "requires": "DDM.HybridNewton.pass",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.HybridNewton.pass.eq_1",
+      "requires": "DDM.HybridNewton.pass",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.HybridNewton.relative",
+      "requires": "DDM.HybridNewton.pass",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.HybridNewton.relative",
+      "requires": "DDM.HybridNewton.pass.eq_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.HybridNewton.relaxed.eq_1",
+      "requires": "DDM.HybridNewton.relaxed",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.HybridNewton.residual",
+      "requires": "DDM.HybridNewton.gap",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.HybridNewton.residual",
+      "requires": "DDM.HybridNewton.relaxed",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.HybridNewton.residual",
+      "requires": "_private.HybridNewton.0.DDM.HybridNewton.residual._abel_1_3",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.HybridNewton.tangent",
+      "requires": "DDM.HybridNewton.gap",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.HybridNewton.tangent",
+      "requires": "DDM.HybridNewton.relaxed",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.HybridNewton.tangent",
+      "requires": "DDM.HybridNewton.residual",
+      "body": true,
+      "signature": false
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+2026-12-17. Strict incremental supplement verification, on the Recovery dependency set.
+Per module: lean -DautoImplicit=false -DwarningAsError=true -o <module>.olean <module>.lean
+leanchecker -v <module>, then environment audit and #print axioms for each named declaration.
+The first batch compiled twelve modules. The second replayed OverlapMany and reused the unchanged exports.
+Directory paths omitted. Consolidated counts and paths appear after the module logs.
+
+replaying VaryingTrace
+Audited 10 declarations in VaryingTrace.
+'DDM.VaryingTrace.level_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.VaryingTrace.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.VaryingTrace.robust_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.VaryingTrace.Consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.VaryingTrace.floorSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.VaryingTrace.consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.VaryingTrace.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.VaryingTrace.all_schedules' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SchurLine
+Audited 19 declarations in SchurLine.
+'DDM.SchurLine.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SchurLine.rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SchurLine.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SchurLine.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SchurLine.image_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SchurLine.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SchurLine.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SchurLine.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SchurLine.factor_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SchurLine.coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SchurLine.size_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SchurLine.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SchurLine.alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SchurLine.decrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LineBarrier
+Audited 14 declarations in LineBarrier.
+'DDM.LineBarrier.V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LineBarrier.M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LineBarrier.part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LineBarrier.rhs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LineBarrier.trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LineBarrier.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LineBarrier.schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LineBarrier.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LineBarrier.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LineBarrier.perpendicular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LineBarrier.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LineFit
+Audited 22 declarations in LineFit.
+'DDM.LineFit.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LineFit.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LineFit.Reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LineFit.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LineFit.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LineFit.equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LineFit.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LineFit.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LineFit.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LineFit.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LineFit.Dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LineFit.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LineFit.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CoupledSearch
+Audited 17 declarations in CoupledSearch.
+'DDM.CoupledSearch.Run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.CoupledSearch.residual_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.CoupledSearch.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.CoupledSearch.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.CoupledSearch.check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.CoupledSearch.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.CoupledSearch.guarded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.CoupledSearch.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.CoupledSearch.observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.CoupledSearch.via_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FieldsDN
+Audited 8 declarations in FieldsDN.
+'DDM.FieldsDN.field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.FieldsDN.field_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.FieldsDN.mechanical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.FieldsDN.full_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.FieldsDN.continuous_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.FieldsDN.two_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying OverlapStencil
+Audited 21 declarations in OverlapStencil.
+'DDM.OverlapStencil.Grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapStencil.Patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapStencil.K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapStencil.stiffness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapStencil.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapStencil.patch_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapStencil.local_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapStencil.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapStencil.exact_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapStencil.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapStencil.assembled_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapStencil.exact_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LearnedCycle
+Audited 27 declarations in LearnedCycle.
+'DDM.LearnedCycle.clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LearnedCycle.surrogate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LearnedCycle.state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LearnedCycle.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LearnedCycle.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LearnedCycle.relu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LearnedCycle.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LearnedCycle.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LearnedCycle.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LearnedCycle.damped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LearnedCycle.zero_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LearnedCycle.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LearnedCycle.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LearnedCycle.not_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LearnedCycle.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying VanishingDefect
+Audited 11 declarations in VanishingDefect.
+'DDM.VanishingDefect.tail_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.VanishingDefect.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.VanishingDefect.at_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.VanishingDefect.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.VanishingDefect.converges_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.VanishingDefect.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SearchSpace
+Audited 9 declarations in SearchSpace.
+'DDM.SearchSpace.coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SearchSpace.minimum_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SearchSpace.subtract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SearchSpace.Best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SearchSpace.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SearchSpace.contains_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SearchSpace.enriched' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying WindowDN
+Audited 11 declarations in WindowDN.
+'DDM.WindowDN.space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.WindowDN.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.WindowDN.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.WindowDN.converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying HybridNewton
+Audited 15 declarations in HybridNewton.
+'DDM.HybridNewton.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.HybridNewton.relaxed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.HybridNewton.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.HybridNewton.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.HybridNewton.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.HybridNewton.pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.HybridNewton.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.HybridNewton.dn_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.HybridNewton.outer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.HybridNewton.absolute_changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.HybridNewton.state_dependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying OverlapMany
+Audited 11 declarations in OverlapMany.
+'DDM.OverlapMany.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapMany.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapMany.Update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapMany.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapMany.defect_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapMany.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapMany.any_limit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapMany.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapMany.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+{'VaryingTrace': {'sha256': 'e4cc59d5d5ddc862ea772f0ea23326484db56b47ecf21055ef1b5012942fc618', 'named': 8, 'theorems': 6, 'exported': 10}, 'SchurLine': {'sha256': '7fc85fbd734a73178951111bc68dc5d254a87d6498f0a355af752cb07e0cffbd', 'named': 14, 'theorems': 10, 'exported': 19}, 'LineBarrier': {'sha256': '60b2dc66e1084bd34d6f36cbbf103913f49b4879dcb3f5637b0caf6e49b91248', 'named': 11, 'theorems': 6, 'exported': 14}, 'LineFit': {'sha256': '0994b6c239a9521cee02ca6bd94dd29cd1b60078cd296e5b99d9710c0a8bf50c', 'named': 13, 'theorems': 6, 'exported': 22}, 'CoupledSearch': {'sha256': 'abd436cfe53bd624c10b992287755d03d70a806cff13803fb19fef3a940ae6db', 'named': 10, 'theorems': 7, 'exported': 17}, 'FieldsDN': {'sha256': 'c77bb54d51c6e92efbc5e0567452727dfaa56cb4a28e2d9e4b5fb8d9f4b574da', 'named': 6, 'theorems': 5, 'exported': 8}, 'OverlapStencil': {'sha256': 'f12e5d57261537abb937a615bbf6d10db678d866234c7711ffda4d793d18ffcd', 'named': 12, 'theorems': 7, 'exported': 21}, 'LearnedCycle': {'sha256': '7d84dbb3a794b651f13fc5c36008e6fba34cbed6458ca2c139c848f26cd64cd4', 'named': 15, 'theorems': 11, 'exported': 27}, 'VanishingDefect': {'sha256': 'f521acb4d25dbc24f852ee121f4c345b217941593e78c6782f1ded05eeed9cd5', 'named': 6, 'theorems': 5, 'exported': 11}, 'SearchSpace': {'sha256': 'ae858e9d57cd730f8386b9b7642cc2c95a8e9d9e2aa4966983d49054b73686c3', 'named': 7, 'theorems': 6, 'exported': 9}, 'WindowDN': {'sha256': '12b7f500f777612b2fd573d10a29a2fc405ea46d9cd5cc7c9df1745373ece462', 'named': 4, 'theorems': 2, 'exported': 11}, 'OverlapMany': {'sha256': 'a216fed2fe6f0b2f852993e6307ba21b52e2ff2a2a9d2977a4b6a7d0a4bef8e8', 'named': 9, 'theorems': 7, 'exported': 11}, 'HybridNewton': {'sha256': 'c18e425019b1a16251f23358efd600535d78d7094d8cb74cf3e081e832764288', 'named': 11, 'theorems': 8, 'exported': 15}} ['Classical.choice', 'Quot.sound', 'propext'] 670 project references
+nodes 3078 pairs 12583 body 11568 type 5596 self 19 cross 590
+DDM.RunOrder.optimal_order -> DDM.Anchored.optimal_order -> DDM.MixedBound.quadratic_decay
+DDM.RunOrder.optimal_order -> DDM.RunOrder.lower -> DDM.RunStability.uniform -> DDM.RunStability.telescope -> DDM.RunStability.local_step -> DDM.RunWeight.reversed -> DDM.RunWeight.transition
+DDM.RunStability.localized -> DDM.RunStability.uniform -> DDM.RunStability.telescope -> DDM.RunStability.local_step -> DDM.RunWeight.reversed -> DDM.RunWeight.transition -> DDM.RunWeight.young
+DDM.RunStability.uniform -> DDM.RunStability.telescope -> DDM.RunLength.shortest
+DDM.RunStability.uniform -> DDM.RunStability.telescope -> DDM.RunStability.local_step -> DDM.RunWeight.reversed -> DDM.Anchored.local_bound -> DDM.Anchored.local_identity
+DDM.RunStability.uniform -> DDM.RunStability.telescope -> DDM.RunStability.local_step -> DDM.RunWeight.matching -> DDM.Alternating.corner
+DDM.DiagonalPatch.sharp -> DDM.DiagonalPatch.work -> DDM.TraceTables.cross_form
+DDM.DiagonalPatch.sharp -> DDM.DiagonalPatch.masses -> DDM.CellTransfer.definite -> DDM.CellTransfer.detected
+DDM.DiagonalPatch.sharp -> DDM.DiagonalPatch.masses -> DDM.TracePositive.left_pos -> DDM.TracePositive.mass_zero -> DDM.TracePositive.separates
+DDM.DiagonalPatch.sharp -> DDM.TraceRatio.exact_threshold -> DDM.TraceRatio.pairing_iff
+DDM.DiagonalPatch.spectrum -> DDM.PatchSupport.complete_spectrum -> DDM.PatchSpectrum.spectrum_split -> DDM.CommonBlock.simultaneous
+DDM.LeastMode.localized_root -> DDM.LeastMode.smallest_root -> DDM.LeastMode.attained -> DDM.SharpDN.extrema
+DDM.PatchSupport.reduction_exists -> DDM.PatchSupport.reduced_definite -> DDM.CommonBlock.reduced_pos -> DDM.Schur.positive
+DDM.PatchSupport.transfer -> DDM.PatchMinimum.local_min -> DDM.PatchMinimum.squared -> DDM.PatchMinimum.inf_sup -> DDM.TraceRatio.pairing_iff -> DDM.Equilibration.q_cauchy
+DDM.PatchSupport.complete_spectrum -> DDM.PatchSpectrum.spectrum_split -> DDM.CommonBlock.simultaneous
+DDM.Alternating.uniform -> DDM.Alternating.column -> DDM.Alternating.cell_step -> DDM.Anchored.local_bound -> DDM.Anchored.local_identity
+DDM.BlendRate.necessary_share -> DDM.BlendRate.upper_rate -> DDM.MixedBound.quadratic_decay -> DDM.MixedBound.global_bound -> DDM.MixedBound.combine -> DDM.Taper.telescoping -> DDM.Taper.difference -> DDM.Taper.expansion
+DDM.BlendRate.lower_rate -> DDM.Anchored.assembled -> DDM.Anchored.column_bound -> DDM.Anchored.vertical
+DDM.Anchored.optimal_order -> DDM.MixedBound.quadratic_decay
+DDM.Anchored.optimal_order -> DDM.Anchored.lower -> DDM.Anchored.same_test -> DDM.Anchored.assembled -> DDM.Anchored.column_bound -> DDM.Anchored.local_bound -> DDM.Anchored.local_identity
+DDM.TrialAudit.terminates -> DDM.TrialAudit.prior -> DDM.SafeStep.certified_step -> DDM.Inversion.ptolemy
+DDM.MixedBound.quadratic_decay -> DDM.MixedBound.global_bound -> DDM.MixedBound.combine -> DDM.Taper.telescoping -> DDM.Taper.difference -> DDM.Taper.expansion
+DDM.SideEstimate.sandwich -> DDM.SideEstimate.surface -> DDM.Cancellation.twice -> DDM.Cancellation.one_column -> DDM.CrossedTrace.cancel -> DDM.CrossedCell.split
+DDM.RadialLaw.centered_blocks -> DDM.RadialLaw.firm_each -> DDM.RadialLaw.firm_clip -> DDM.RadialLaw.normal
+DDM.HybridSolve.certified -> DDM.HybridSolve.exists_execution -> DDM.HybridSolve.local_output -> DDM.FiniteExit.finite_local -> DDM.FiniteExit.local_rate -> DDM.LocalRepair.contraction -> DDM.Equilibration.repair_min
+DDM.SafeStep.history -> DDM.SafeStep.guarded_proposal -> DDM.SafeStep.certified_step -> DDM.Inversion.ptolemy
+DDM.CrossedTrace.no_uniform -> DDM.CrossedTrace.fails -> DDM.CrossedTrace.small_pairing -> DDM.CrossedTrace.inf_sup_upper -> DDM.CrossedTrace.total -> DDM.CrossedTrace.column -> DDM.CrossedTrace.cancel -> DDM.CrossedCell.split
+DDM.TraceBlend.uniform -> DDM.TraceBlend.lower_bound -> DDM.TraceBlend.diagonal -> DDM.TraceBlend.nonnegative -> DDM.TraceBlend.compatible -> DDM.TraceBlend.cross_identity
+DDM.PatchLoss.failure -> DDM.FreeTrace.nonunique -> DDM.FreeTrace.hidden
+DDM.FreeTrace.solve_all -> DDM.FreeTrace.solve -> DDM.SecantLaw.law_solve
+DDM.FreeTrace.stopping -> DDM.FreeTrace.inexact_step -> DDM.CoupledGuard.gap_estimates -> DDM.NonlinearPorts.gap_bounds
+DDM.MortarBounds.mortar_cover -> DDM.MortarBounds.stable -> DDM.MortarBounds.mass_split -> DDM.MortarWork.mass_equation
+DDM.MortarBounds.selective_stop -> DDM.CoupledGuard.certified_history -> DDM.FieldStop.geometric_stop
+DDM.CoupledGuard.first_stop -> DDM.CoupledGuard.certified_history -> DDM.CoupledGuard.reliable -> DDM.CoupledGuard.gap_estimates -> DDM.NonlinearPorts.gap_bounds
+DDM.TraceAssembly.full_solve -> DDM.TraceAssembly.recover -> DDM.TraceAssembly.local_exists -> DDM.NonlinearPorts.solve_interior -> DDM.SecantLaw.law_solve
+DDM.TraceAssembly.layered_work -> DDM.MortarWork.staged_work
+DDM.TrialGuard.arbitrary_history -> DDM.TrialGuard.accelerated_step -> DDM.ReactionGuard.guarded_step -> DDM.MatrixEnergy.matched_step
+DDM.TrialGuard.arbitrary_history -> DDM.ReactionGuard.reliable -> DDM.WeakReaction.split_error -> DDM.WeakReaction.interior_work -> DDM.Substructure.scatter
+DDM.FaceObstruction.cannot_converge -> DDM.FaceObstruction.energy_lower -> DDM.Equilibration.q_cauchy
+DDM.FieldsDN.two_blocks -> DDM.CoupledSearch.certified -> DDM.SharpDN.dirichlet_neumann -> DDM.SharpDN.optimal
+DDM.FieldsDN.two_blocks -> DDM.FieldsDN.mechanical -> DDM.Interface.recovered_reaction
+DDM.FieldsDN.full_error -> DDM.FieldsDN.field_energy -> DDM.Schur.harmonic_value -> DDM.Schur.energy_split
+DDM.VaryingTrace.all_schedules -> DDM.VaryingTrace.consistency -> DDM.NoisyTrace.minimax
+DDM.CoupledSearch.via_transfer -> DDM.CoupledSearch.observation -> DDM.NoisyTrace.invertible
+DDM.LineFit.sharp -> DDM.LineBarrier.obstruction -> DDM.LineBarrier.perpendicular
+DDM.LineFit.sharp -> DDM.SchurLine.decrease -> DDM.SchurLine.alignment -> DDM.SchurLine.comparison -> DDM.SharpDN.step_bound
+DDM.LearnedCycle.witness -> DDM.LearnedCycle.bounded -> DDM.LearnedCycle.alternating
+DDM.LearnedCycle.witness -> DDM.OverlapStencil.stiffness
+DDM.VanishingDefect.overlap -> DDM.VanishingDefect.at_point -> DDM.VanishingDefect.tail_zero -> DDM.Error.tube
+DDM.OverlapMany.exact_iff -> DDM.VanishingDefect.at_point -> DDM.VanishingDefect.tail_zero -> DDM.Error.tube
+DDM.OverlapMany.comparison -> DDM.OverlapMany.bound
+DDM.WindowDN.converges -> DDM.WindowDN.admissible -> DDM.SearchSpace.attained -> DDM.SearchSpace.minimum_exists
+DDM.WindowDN.converges -> DDM.CoupledSearch.limit -> DDM.CoupledSearch.rate -> DDM.LineFit.progress -> DDM.SchurLine.decrease
+DDM.HybridNewton.dn_inner -> DDM.HybridNewton.tangent
+All replays and graph checks passed.

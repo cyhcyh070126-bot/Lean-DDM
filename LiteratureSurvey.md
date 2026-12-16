@@ -4,6 +4,10 @@
 
 Start with the [classical reading guide](References/Classical.md) and the [74 statement groups](References/ClassicIndex.md). The guide follows the construction of [rectangular solutions, stopping bounds and layered transmission](References/Classical.md). A [comparison with Lean-PF](Blueprint/ResearchAudit.md) examines how the quantifiers in an asymptotic statement affect its interpretation.
 
+## Which hypotheses survive solver composition?
+
+[Seventeen additional readings](Supplements/SolverBridge/Sources.md) follow Schwarz preconditioning into GMRES, multilevel methods, Newton and operator learning. [The discrete counterexample](Supplements/SolverBridge/README.md#a-period-two-orbit-on-two-overlapping-patches) checks the hypotheses of Huang et al., Theorem 1, arXiv v2. A bounded trajectory error does not by itself imply convergence. [The corrected criterion](Supplements/SolverBridge/VanishingDefect.lean) compares the signed defect with its candidate limit. For single-direction search, Rao's endpoint formula gives the classical geometric interpretation of the [sharp cutoff](Supplements/SolverBridge/LineFit.lean).
+
 ## From projection estimates to observation error
 
 The [passage register](Supplements/Recovery/Sources.md) links 52 works to 44 related Lean-DDM statements. It includes 48 PDF fingerprints and four web readings. The scope is selected passages. There is overlap with earlier readings. The [structured comparisons](Supplements/Recovery/sources.json) and [proof-term references](Supplements/Recovery/audit.json) have different meanings.
