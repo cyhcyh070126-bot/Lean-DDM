@@ -144,6 +144,81 @@ if __name__=="__main__":
 
 </details>
 
+### Free translation and nonzero prescribed jumps
+
+A separate exact regression uses two unanchored two-node pieces with stiffness blocks $L$ and $3L$, where $L$ has diagonal entries $1$ and off-diagonal entries $-1$. The two rigid translations and their sum form a deliberately dependent generator list. Test the displacement $(3,1,0,1)^T$ with the two endpoint differences as prescribed jumps. Construct the load from this reference and a choice of multiplier. The common translation remains free, so the test compares stiffness images and constraint values, allowing different representatives.
+
+| Constraints | Rank of $B$ | Rank of $BZ$ | Active steps | Squared gap at the test field |
+|---|---:|---:|---:|---:|
+| Both differences | 2 | 1 | 1 | 28 |
+| Both repeated with factor $-3$ | 2 | 1 | 1 | 28 |
+| One difference, consistent new load | 1 | 1 | 0 | 19 |
+
+Dropping a constraint need not preserve a previous reference solution. The program checks that the old load fails the reference equilibrium test for the one-row system before constructing the consistent load. Adding a net force along the free translation makes coarse balance impossible in every case. The effective dimension here is at most one, so no previous search direction is required. The following standalone SymPy check runs with `python floating.py`.
+
+<details>
+<summary>floating.py · singular and affine cases</summary>
+
+```python floating.py
+"""Guard singular and affine edge cases of the discrete theorems."""
+import sympy as s
+def gram_repair(B,g,v):
+    t=(B*B.T).pinv()*(B*v-g)
+    w=v-B.T*t
+    assert B*w==g
+    return w
+def check(B,K,Z,u,f):
+    assert B.T.row_join(f-K*u).rank()==B.T.rank()
+    C=B*Z
+    g=B*u
+    mu=gram_repair(C.T,Z.T*f,s.zeros(B.rows,1))
+    z=K.pinv()*(f-B.T*mu)
+    m=B.rank()-C.rank()
+    assert K*z+B.T*mu==f
+    def q(x):
+        return x.dot(K*x)
+    v=s.Matrix([1,-2,4,1])
+    w=gram_repair(B,g,v)
+    pp=gram_repair(B.col_join(-3*B),g.col_join(-3*g),v)
+    assert pp==w
+    gap=q(w-z)
+    assert gap==q(w-u)+q(z-u)
+    a=q(2*v-w-z)
+    assert (4*q(v-u)-a-gap)**2<=4*a*gap
+    for k in range(m+1):
+        r=B*z-g
+        d=gram_repair(C.T,s.zeros(C.cols,1),r)
+        assert d.dot(r)==d.dot(d)
+        if d.is_zero_matrix:
+            zc=z-Z*C.pinv()*r
+            assert K*zc+B.T*mu==f and B*zc==g and (K*(zc-u)).is_zero_matrix
+            assert q(z-u)==0 and k<=m
+            break
+        h=K.pinv()*B.T*d
+        assert K*h==B.T*d and q(h)>0
+        alpha=d.dot(d)/q(h)
+        z,mu=z-alpha*h,mu+alpha*d
+    else:
+        raise AssertionError
+    # Inconsistent loading on a free global translation cannot be balanced.
+    bad=f+s.ones(K.rows,1)
+    assert C.T.row_join(Z.T*bad).rank()>C.T.rank()
+    print("rows",B.rows,"rank",B.rank(),"C rank",C.rank(),"capacity",m,"steps",k,"gap",gap)
+L=s.Matrix([[1,-1],[-1,1]])
+K=s.diag(L,3*L)
+Z=s.Matrix([[1,0,1],[1,0,1],[0,1,1],[0,1,1]])
+u=s.Matrix([3,1,0,1])
+B=s.Matrix([[1,0,-1,0],[0,1,0,-1]])
+f=K*u+B.T*s.Matrix([2,5])
+check(B,K,Z,u,f)
+check(B.col_join(-3*B),K,Z,u,f)
+one=B[:1,:]
+assert one.T.row_join(f-K*u).rank()>one.T.rank()
+check(one,K,Z,u,K*u+one.T*s.Matrix([2]))
+```
+
+</details>
+
 ## Three tests for one output
 
 Let $J(u)=\ell^T u$ be a **linear functional of a fixed discrete displacement field**. Take any $w$ with $Bw=g$ and any adjoint trial $a$ with $Ba=0$. Neither field needs to solve its global system. Write $e=u-w$ and form
