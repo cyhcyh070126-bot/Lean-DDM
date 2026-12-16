@@ -1,5 +1,5 @@
-Residual transfer, Lean 4.36.0, 2026-12-17
-Independent clean run of check_transfer.py on the core alone
+Field recovery, Lean 4.36.0, 2026-12-17
+Clean transfer check on the pinned core alone
 
 Compiling KrylovTrace 28 4a079f212b1b52ba07b70a68883b34b7e8878d398b6a8d64a4699111fc061860
 replaying KrylovTrace
@@ -15,7 +15,9 @@ Compiling OverlapFit 10 9505a3e98c43ed0c52ff18d2ddee89ac7db21d4e41bd73b73b893c9a
 replaying OverlapFit
 Compiling OverlapBounds 6 196fcbceefc5086ac8a9b39e14d07efd5f5f80b1ee557f9997813a2109706533
 replaying OverlapBounds
-Audited 273 declarations in transfer modules.
+Compiling TraceRecovery 16 103ba711ee1d87cb1c8c595b62491f756e95b1c5c7fb94f698959aa292673e63
+replaying TraceRecovery
+Audited 328 declarations in transfer modules.
 'DDM.RestrictedBasis.restricted_column' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DDM.RestrictedBasis.parametric_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DDM.TraceMetric.all_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -26,27 +28,48 @@ Audited 273 declarations in transfer modules.
 'DDM.OverlapFit.minimizers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DDM.OverlapBounds.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DDM.OverlapBounds.any_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
-Matched 273 kernel records and 1003 dependency rows
-Checked 7 modules with 75 explicit theorem statements including private lemmas.
+'DDM.TraceRecovery.exact_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceRecovery.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceRecovery.field_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceRecovery.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceRecovery.realizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceRecovery.invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Matched 328 kernel records and 1273 dependency rows
+Checked 8 modules with 91 explicit theorem statements including private lemmas.
 
-The joint audit imported seven matching transfer modules and seven previously replayed Atlas modules. Its public theorem counts exclude a private scalar lemma.
+Combined replay of 15 modules against prior chapters
 
-
-Imported Scaling 51 26f332030eea363eff54bb1d43124d7216637192b4e6e7c0a34b5271ad0968f6
-Imported ClassicalDD 159 5dc2e2fdec8b43b86f04fece24e1dad123e451878fc186abe28a91f343f24cce
-Imported GridPatches 38 8e9e8ba16c6fa655d094a2693618a7371b1e3e0c8a411d805e709300985db923
-Imported Companion 83 f2e142220813ea68c2d85443fcfcca8454faedcae43baedc365509e71a8caef6
-Imported Averaging 56 b9d1959422a547e5abf2d9c970f7c0e67fde6ab2fbc32bbebdbda2dc8c23adab
-Imported KrylovTrace 28 4a079f212b1b52ba07b70a68883b34b7e8878d398b6a8d64a4699111fc061860
-Imported Research 203 cc088a22854718a010e63d6462135c5f3fb63a8f574bedd3012e27706d6de9ce
-Imported VariableSweep 14 17a02573f7a9744a3d6c5d85c4bee665b2b5e0bbd7fd143213774bbcc3c32025
-Imported RestrictedBasis 6 27c60507bfd67ad54d55a73b5ac90a948f362b071754ea7692869a106683c48e
-Imported TraceMetric 6 167212e75d771df5aefa096c00f39191520d6d46dbf9177e4660d5a9f636b15d
-Imported TraceRank 8 b78265be686b749dfb18df461583bb9f2a4696fac9d8f81981ad00c9c83aa4f8
-Imported OverlapMap 10 4a2b77499f519e31744b8bcfa72b4008d2020958f50b0dfe07affadbe463143d
-Imported OverlapFit 10 9505a3e98c43ed0c52ff18d2ddee89ac7db21d4e41bd73b73b893c9a95b9a302
-Imported OverlapBounds 6 196fcbceefc5086ac8a9b39e14d07efd5f5f80b1ee557f9997813a2109706533
-Audited 4461 declarations in the combined environment.
+Compiling Scaling 51 26f332030eea363eff54bb1d43124d7216637192b4e6e7c0a34b5271ad0968f6
+replaying Scaling
+Compiling ClassicalDD 159 5dc2e2fdec8b43b86f04fece24e1dad123e451878fc186abe28a91f343f24cce
+replaying ClassicalDD
+Compiling GridPatches 38 8e9e8ba16c6fa655d094a2693618a7371b1e3e0c8a411d805e709300985db923
+replaying GridPatches
+Compiling Companion 83 f2e142220813ea68c2d85443fcfcca8454faedcae43baedc365509e71a8caef6
+replaying Companion
+Compiling Averaging 56 b9d1959422a547e5abf2d9c970f7c0e67fde6ab2fbc32bbebdbda2dc8c23adab
+replaying Averaging
+Compiling KrylovTrace 28 4a079f212b1b52ba07b70a68883b34b7e8878d398b6a8d64a4699111fc061860
+replaying KrylovTrace
+Compiling Research 203 cc088a22854718a010e63d6462135c5f3fb63a8f574bedd3012e27706d6de9ce
+replaying Research
+Compiling VariableSweep 14 17a02573f7a9744a3d6c5d85c4bee665b2b5e0bbd7fd143213774bbcc3c32025
+replaying VariableSweep
+Compiling RestrictedBasis 6 27c60507bfd67ad54d55a73b5ac90a948f362b071754ea7692869a106683c48e
+replaying RestrictedBasis
+Compiling TraceMetric 6 167212e75d771df5aefa096c00f39191520d6d46dbf9177e4660d5a9f636b15d
+replaying TraceMetric
+Compiling TraceRank 8 b78265be686b749dfb18df461583bb9f2a4696fac9d8f81981ad00c9c83aa4f8
+replaying TraceRank
+Compiling OverlapMap 10 4a2b77499f519e31744b8bcfa72b4008d2020958f50b0dfe07affadbe463143d
+replaying OverlapMap
+Compiling OverlapFit 10 9505a3e98c43ed0c52ff18d2ddee89ac7db21d4e41bd73b73b893c9a95b9a302
+replaying OverlapFit
+Compiling OverlapBounds 6 196fcbceefc5086ac8a9b39e14d07efd5f5f80b1ee557f9997813a2109706533
+replaying OverlapBounds
+Compiling TraceRecovery 16 103ba711ee1d87cb1c8c595b62491f756e95b1c5c7fb94f698959aa292673e63
+replaying TraceRecovery
+Audited 4516 declarations in the combined environment.
 'DDM.Patches.local_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DDM.GridPatches.local_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DDM.Scaling.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -79,14 +102,23 @@ Audited 4461 declarations in the combined environment.
 'DDM.OverlapFit.minimizers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DDM.OverlapBounds.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DDM.OverlapBounds.any_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
-Replayed modules 14 public theorem statements 678
-Full environment 149 modules 4461 declarations 18019 non-self pairs 29 self pairs
-Entries by kind {'definition': 1037, 'theorem': 3406, 'inductive': 6, 'constructor': 6, 'recursor': 6}
-Transfer extension public theorem statements 46
-Theorem records with source positions 2051
-Distinct non-self pairs in types and bodies 7936 16693
+'DDM.TraceRecovery.exact_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceRecovery.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceRecovery.field_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceRecovery.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceRecovery.realizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceRecovery.invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed modules 15 public theorem statements 694
+Full environment 150 modules 4516 declarations 18289 non-self pairs 29 self pairs
+Entries by kind {'definition': 1042, 'theorem': 3456, 'inductive': 6, 'constructor': 6, 'recursor': 6}
+Transfer extension public theorem statements 62
+Theorem records with source positions 2067
+Distinct non-self pairs in types and bodies 8091 16952
 All prior references and axiom sets agree.
 
-All 273 declarations in the isolated audit match the combined environment. All 4,314 earlier records compared equal on ID, kind, module, line, printed type, type and body references and axioms.
-149 module hashes and 60 selected paths verified.
+The 328 declaration records from the isolated check also match the joint audit.
+The full replay and the audit with previously checked objects agree on all 4,516 records.
+The previous 4,461 records are unchanged, including types, references, source positions and axiom sets.
+150 module hashes and 66 selected body paths checked.
 155 geometries, 775 exact assembly tests passed.
+155 grids, 465 distributed-load solves, 1860 exact reconstructions and 1860 interior perturbations verified.

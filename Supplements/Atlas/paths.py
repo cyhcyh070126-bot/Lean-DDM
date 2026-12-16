@@ -111,6 +111,13 @@ queries = {
         ("OverlapBounds.any_schedule", "OverlapFit.spectrum"),
         ("OverlapBounds.attained", "OverlapFit.H_bounds"),
         ("OverlapBounds.endpoints", "OverlapFit.spectrum")],
+    "Full fields from two residual components": [
+        ("TraceRecovery.comparison", "KrylovTrace.Family.squares"),
+        ("TraceRecovery.comparison", "TraceRecovery.residual"),
+        ("TraceRecovery.field_bound", "TraceRecovery.modes"),
+        ("TraceRecovery.field_bound", "OverlapMap.intertwine"),
+        ("TraceRecovery.bound", "OverlapFit.spectrum"),
+        ("TraceRecovery.realizable", "TraceRank.two_traces")],
     "Nonmatching traces and learned corrections": [
         ("NoisyTrace.localized_minimax", "PatchSupport.reduction_exists"),
         ("TraceReturn.repeated", "TraceRatio.exact_threshold"),

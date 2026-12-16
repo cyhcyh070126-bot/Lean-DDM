@@ -1,6 +1,10 @@
 # Research roadmap
 
-[From Schwarz to learned solvers](Supplements/Atlas/README.md) · [60 Lean proof paths](Supplements/Atlas/Paths.md)
+[From Schwarz to learned solvers](Supplements/Atlas/README.md) · [66 Lean proof paths](Supplements/Atlas/Paths.md)
+
+## From two transfer values to a volume solution
+
+[Recovered fields](Supplements/Atlas/Reconstruction.md) now covers distributed loads for a fixed trial trace, including the case of an arbitrary field returned separately. The first-step coefficient limit still uses a restricted load family.
 
 ## Residual transfer after the joint replay
 
@@ -10,7 +14,7 @@ The [omitted-row condition](Supplements/Atlas/Transfer.md#2-an-exact-test-for-ag
 
 1. Derive the common ordered-splitting cost from actual adaptive covers and coefficient assumptions. Test failure as overlap shrinks.
 2. For an inexact local response, majorize the transported defect by an observable local residual without discarding all directional information.
-3. Derive a practical bound for nonorthogonal transfers and reconstructed fields. Test distributed physical loads, coefficient contrast, restart and roundoff independently of the two-trace result.
+3. Extend the reconstruction estimate to nonorthogonal transfer and variable stiffness. Compare the two-by-two modal formula with the matrix of the extension in the correct energy norm. Test first-step limits for distributed loads, restart and roundoff separately.
 4. For nonmatching learned transmission, track the lower gain, material tangent and true reaction residual together. Treat general BDDC and FETI estimates as open until their coarse-space assumptions have been verified.
 
 The project follows mathematical dependencies. Independent questions can proceed in parallel. The classical track has priority. The [verified inventory](TheoremInventory.json) records which individual results are available.

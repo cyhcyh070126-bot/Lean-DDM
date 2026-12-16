@@ -33,11 +33,12 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/trace"
           "$RUNNER_TEMP/trace/bin/python" -m pip install --only-binary=:all: -r Experiments/requirements.txt
           "$RUNNER_TEMP/trace/bin/python" Experiments/trace_operator.py --check
-      - name: Check overlapping finite elements and render six figures
+      - name: Check overlapping finite elements and render seven figures
         run: |
           "$RUNNER_TEMP/trace/bin/python" -m pip install --only-binary=:all: -r Figures/requirements.txt
           "$RUNNER_TEMP/trace/bin/python" Figures/render.py --test
           "$RUNNER_TEMP/trace/bin/python" Figures/transfer.py
+          "$RUNNER_TEMP/trace/bin/python" Figures/fields.py
   kernel:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -77,3 +78,4 @@ jobs:
           lake env python3 Supplements/Atlas/check_transfer.py
           python3 Supplements/Atlas/paths.py
           python3 Supplements/Atlas/overlap.py
+          python3 Supplements/Atlas/reconstruction.py

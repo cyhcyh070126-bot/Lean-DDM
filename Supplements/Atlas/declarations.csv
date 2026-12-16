@@ -3637,6 +3637,34 @@ DDM.TraceRatio.pairing_iff,TraceRatio,theorem,64,Classical.choice Quot.sound pro
 DDM.TraceRatio.pos,TraceRatio,theorem,20,Classical.choice Quot.sound propext
 DDM.TraceRatio.values,TraceRatio,definition,15,Classical.choice Quot.sound propext
 DDM.TraceRatio.values.eq_1,MassFactor,theorem,,Classical.choice Quot.sound propext
+DDM.TraceRecovery.attained,TraceRecovery,theorem,118,Classical.choice Quot.sound propext
+DDM.TraceRecovery.bound,TraceRecovery,theorem,86,Classical.choice Quot.sound propext
+DDM.TraceRecovery.comparison,TraceRecovery,theorem,48,Classical.choice Quot.sound propext
+DDM.TraceRecovery.enclosure,TraceRecovery,theorem,71,Classical.choice Quot.sound propext
+DDM.TraceRecovery.estimate,TraceRecovery,definition,94,Classical.choice Quot.sound propext
+DDM.TraceRecovery.estimate.eq_1,TraceRecovery,theorem,,Classical.choice Quot.sound propext
+DDM.TraceRecovery.exact_error,TraceRecovery,theorem,113,Classical.choice Quot.sound propext
+DDM.TraceRecovery.exact_split,TraceRecovery,theorem,55,Classical.choice Quot.sound propext
+DDM.TraceRecovery.field_bound,TraceRecovery,theorem,152,Classical.choice Quot.sound propext
+DDM.TraceRecovery.gap,TraceRecovery,definition,13,Classical.choice Quot.sound propext
+DDM.TraceRecovery.gap.eq_1,TraceRecovery,theorem,,Classical.choice Quot.sound propext
+DDM.TraceRecovery.inexact,TraceRecovery,theorem,137,Classical.choice Quot.sound propext
+DDM.TraceRecovery.invisible,TraceRecovery,theorem,165,Classical.choice Quot.sound propext
+DDM.TraceRecovery.modes,TraceRecovery,theorem,97,Classical.choice Quot.sound propext
+DDM.TraceRecovery.moment,TraceRecovery,definition,19,Classical.choice Quot.sound propext
+DDM.TraceRecovery.moment._proof_1,TraceRecovery,theorem,,propext
+DDM.TraceRecovery.moment._proof_2,TraceRecovery,theorem,,propext
+DDM.TraceRecovery.moment.eq_1,TraceRecovery,theorem,,Classical.choice Quot.sound propext
+DDM.TraceRecovery.norm_ext,TraceRecovery,theorem,29,Classical.choice Quot.sound propext
+DDM.TraceRecovery.realizable,TraceRecovery,theorem,145,Classical.choice Quot.sound propext
+DDM.TraceRecovery.recover,TraceRecovery,definition,11,Classical.choice Quot.sound propext
+DDM.TraceRecovery.recover.eq_1,TraceRecovery,theorem,,Classical.choice Quot.sound propext
+DDM.TraceRecovery.residual,TraceRecovery,theorem,23,Classical.choice Quot.sound propext
+DDM.TraceRecovery.residual_norm,TraceRecovery,theorem,42,Classical.choice Quot.sound propext
+DDM.TraceRecovery.scaling,TraceRecovery,theorem,64,Classical.choice Quot.sound propext
+DDM.TraceRecovery.sqRows,TraceRecovery,definition,16,Classical.choice Quot.sound propext
+DDM.TraceRecovery.sqRows.eq_1,TraceRecovery,theorem,,Classical.choice Quot.sound propext
+DDM.TraceRecovery.sqRows_add,TraceRecovery,theorem,126,Classical.choice Quot.sound propext
 DDM.TraceReturn.cycle,TraceReturn,definition,13,Classical.choice Quot.sound propext
 DDM.TraceReturn.cycle.congr_simp,TraceReturn,theorem,,Classical.choice Quot.sound propext
 DDM.TraceReturn.cycle.eq_1,TraceReturn,theorem,,Classical.choice Quot.sound propext
@@ -4448,6 +4476,33 @@ _private.TraceMetric.0.DDM.TraceMetric.near_iff._abel_1_1,TraceMetric,theorem,,C
 _private.TraceMetric.0.DDM.TraceMetric.scalar_bound,TraceMetric,theorem,17,Classical.choice Quot.sound propext
 _private.TraceRank.0.DDM.TraceRank.second._abel_1_1,TraceRank,theorem,,Classical.choice Quot.sound propext
 _private.TraceRank.0.DDM.TraceRank.third._abel_1_1,TraceRank,theorem,,Classical.choice Quot.sound propext
+_private.TraceRecovery.0.DDM.TraceRecovery.attained._simp_1_2,TraceRecovery,theorem,,propext
+_private.TraceRecovery.0.DDM.TraceRecovery.attained._simp_1_3,TraceRecovery,theorem,,propext
+_private.TraceRecovery.0.DDM.TraceRecovery.attained._simp_1_4,TraceRecovery,theorem,,propext
+_private.TraceRecovery.0.DDM.TraceRecovery.attained._simp_1_5,TraceRecovery,theorem,,propext
+_private.TraceRecovery.0.DDM.TraceRecovery.attained._simp_1_6,TraceRecovery,theorem,,propext
+_private.TraceRecovery.0.DDM.TraceRecovery.attained._simp_1_7,TraceRecovery,theorem,,Classical.choice Quot.sound propext
+_private.TraceRecovery.0.DDM.TraceRecovery.attained._simp_1_8,TraceRecovery,theorem,,propext
+_private.TraceRecovery.0.DDM.TraceRecovery.enclosure._simp_1_1,TraceRecovery,theorem,,propext
+_private.TraceRecovery.0.DDM.TraceRecovery.enclosure._simp_1_2,TraceRecovery,theorem,,propext
+_private.TraceRecovery.0.DDM.TraceRecovery.enclosure._simp_1_3,TraceRecovery,theorem,,propext
+_private.TraceRecovery.0.DDM.TraceRecovery.enclosure._simp_1_4,TraceRecovery,theorem,,propext
+_private.TraceRecovery.0.DDM.TraceRecovery.enclosure._simp_1_5,TraceRecovery,theorem,,propext
+_private.TraceRecovery.0.DDM.TraceRecovery.enclosure._simp_1_6,TraceRecovery,theorem,,Classical.choice Quot.sound propext
+_private.TraceRecovery.0.DDM.TraceRecovery.enclosure._simp_1_7,TraceRecovery,theorem,,propext
+_private.TraceRecovery.0.DDM.TraceRecovery.exact_split._abel_1_2,TraceRecovery,theorem,,Classical.choice Quot.sound propext
+_private.TraceRecovery.0.DDM.TraceRecovery.field_bound._abel_1_2,TraceRecovery,theorem,,Classical.choice Quot.sound propext
+_private.TraceRecovery.0.DDM.TraceRecovery.invisible._proof_1_1,TraceRecovery,theorem,,Quot.sound propext
+_private.TraceRecovery.0.DDM.TraceRecovery.invisible._proof_1_2,TraceRecovery,theorem,,Quot.sound propext
+_private.TraceRecovery.0.DDM.TraceRecovery.invisible._proof_1_3,TraceRecovery,theorem,,Quot.sound propext
+_private.TraceRecovery.0.DDM.TraceRecovery.residual._abel_1_3,TraceRecovery,theorem,,Classical.choice Quot.sound propext
+_private.TraceRecovery.0.DDM.TraceRecovery.scaling._simp_1_1,TraceRecovery,theorem,,propext
+_private.TraceRecovery.0.DDM.TraceRecovery.scaling._simp_1_2,TraceRecovery,theorem,,propext
+_private.TraceRecovery.0.DDM.TraceRecovery.scaling._simp_1_3,TraceRecovery,theorem,,propext
+_private.TraceRecovery.0.DDM.TraceRecovery.scaling._simp_1_4,TraceRecovery,theorem,,propext
+_private.TraceRecovery.0.DDM.TraceRecovery.scaling._simp_1_5,TraceRecovery,theorem,,propext
+_private.TraceRecovery.0.DDM.TraceRecovery.scaling._simp_1_6,TraceRecovery,theorem,,Classical.choice Quot.sound propext
+_private.TraceRecovery.0.DDM.TraceRecovery.scaling._simp_1_7,TraceRecovery,theorem,,propext
 _private.TrialAudit.0.DDM.TrialAudit.prior._abel_1_1,TrialAudit,theorem,,Classical.choice Quot.sound propext
 _private.TrialAudit.0.DDM.TrialAudit.reverse_bound._abel_1_1,TrialAudit,theorem,,Classical.choice Quot.sound propext
 _private.VanishingDefect.0.DDM.VanishingDefect.at_point._abel_1_1,VanishingDefect,theorem,,Classical.choice Quot.sound propext

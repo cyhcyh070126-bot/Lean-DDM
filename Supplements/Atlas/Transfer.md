@@ -2,7 +2,7 @@
 
 [Proof paths](Paths.md) · [Four-node derivation](KrylovTrace.md) · [Exact comparison](overlap.csv) · [Literature notes](TransferSources.md) · [Verification](verification.txt)
 
-Two minimizations can range over corresponding spaces and choose different corrections. The difference can grow under refinement, even when both systems are solved in at most three unrestarted iterations. We separate three issues.
+Two minimizations can range over corresponding spaces and choose different corrections. The difference can grow under refinement, even when both systems are solved in at most three unrestarted iterations. The [reconstruction study](Reconstruction.md) then asks how well a given trace determines the full solution.
 
 | Question | Result | Lean source |
 | --- | --- | --- |
@@ -12,6 +12,7 @@ Two minimizations can range over corresponding spaces and choose different corre
 | How does overlap enter the operator? | Local solves, restricted assembly, arbitrary transfer location | [OverlapMap](OverlapMap.lean) |
 | Which step is selected? | Two exact quadratics and their unique minimizers | [OverlapFit](OverlapFit.lean) |
 | Does the gap persist on refinement? | Sharp directional bounds and limits uniform in the transfer index | [OverlapBounds](OverlapBounds.lean) |
+| What does a trial trace guarantee? | [Exact nodal error and a hidden interior defect](Reconstruction.md) | [TraceRecovery](TraceRecovery.lean) |
 
 ## 1. Restriction preserves a span
 
@@ -130,13 +131,14 @@ These are trial-space results in exact arithmetic. An unrestarted residual minim
 
 ## 5. Reproduce the results
 
-Run from the root after building the pinned core. The [dedicated check](check_transfer.py) extracts the four-node source, compiles six further Lean modules, replays each with `leanchecker` and compares the audited terms with the combined project tables. Python 3.11 or later suffices for the [exact arithmetic tests](overlap.py).
+Run from the root after building the pinned core. The [dedicated check](check_transfer.py) extracts the four-node source, compiles seven further Lean modules, replays each with `leanchecker` and compares the audited terms with the combined project tables. Python 3.11 or later suffices for the [exact arithmetic tests](overlap.py).
 
 ```sh
 lake build
 lake env python Supplements/Atlas/check_transfer.py
 python Supplements/Atlas/overlap.py
 python Supplements/Atlas/paths.py
+python Supplements/Atlas/reconstruction.py
 ```
 
 Two independent tridiagonal eliminations per operator application give 775 comparisons on 155 geometries with five loads per geometry. Every transfer index is checked for $2\le m\le16$. Four transfer indices are checked for each of five larger grids up to $2m=1024$. The checks include the adjoint-free omitted-row identity, attainable full and reduced solutions, both first-step minimizers and the sharp bounds. Read the [exact fractions](overlap.csv) alongside the [verification log](verification.txt).

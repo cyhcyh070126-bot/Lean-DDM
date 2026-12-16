@@ -53,6 +53,7 @@ direct={
     'OverlapMap':'4a2b77499f519e31744b8bcfa72b4008d2020958f50b0dfe07affadbe463143d',
     'OverlapFit':'9505a3e98c43ed0c52ff18d2ddee89ac7db21d4e41bd73b73b893c9a95b9a302',
     'OverlapBounds':'196fcbceefc5086ac8a9b39e14d07efd5f5f80b1ee557f9997813a2109706533',
+    'TraceRecovery':'103ba711ee1d87cb1c8c595b62491f756e95b1c5c7fb94f698959aa292673e63',
 }
 for name,digest in direct.items():
     src=(here/(name+'.lean')).read_text(encoding='utf8')
@@ -85,7 +86,9 @@ job+=''.join('#print axioms '+name+'\n' for name in [
   'DDM.RestrictedBasis.restricted_column','DDM.RestrictedBasis.parametric_iff',
   'DDM.TraceMetric.transfer','DDM.TraceMetric.all_errors','DDM.TraceRank.sharp',
   'DDM.OverlapMap.assemble','DDM.OverlapMap.reach','DDM.OverlapFit.minimizers',
-  'DDM.OverlapBounds.attained','DDM.OverlapBounds.any_schedule'])
+  'DDM.OverlapBounds.attained','DDM.OverlapBounds.any_schedule',
+  'DDM.TraceRecovery.exact_error','DDM.TraceRecovery.bound','DDM.TraceRecovery.field_bound',
+  'DDM.TraceRecovery.comparison','DDM.TraceRecovery.realizable','DDM.TraceRecovery.invisible'])
 (out/'InspectAtlas.lean').write_bytes(job.encode())
 run('lean','InspectAtlas.lean')
 rows=json.loads((out/'whole.json').read_bytes())

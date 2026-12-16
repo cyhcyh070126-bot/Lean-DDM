@@ -12,6 +12,7 @@ Each row below separates the computation used to draw a figure from its mathemat
 | 4. [Projection rates](projections.svg) | Two-dimensional projections and orthogonal finite sums | [Planes](../DDM/Planes.lean) · [Slow](../DDM/Slow.lean) |
 | 5. [Learned reactions](learned.svg) | [Fixed-mesh training](../Experiments/trace_operator.py) and [reference histories](../Experiments/trace_results.json) | [Conditional energy bounds](../DDM/MatrixEnergy.lean) · [Refresh](../DDM/Refresh.lean) |
 | 6. [First GMRES step](transfer.svg) | [775 rational comparisons](../Supplements/Atlas/overlap.csv) on 155 geometries | [Minimizers](../Supplements/Atlas/OverlapFit.lean) · [Sharp endpoints and refinement](../Supplements/Atlas/OverlapBounds.lean) |
+| 7. [Recovered fields](fields.svg) | [1,860 reconstructions](../Supplements/Atlas/reconstruction.csv) and internal perturbations | [Exact error](../Supplements/Atlas/TraceRecovery.lean#L113) · [Perturbed fields](../Supplements/Atlas/TraceRecovery.lean#L152) |
 
 ## Reproduction from the repository root
 
@@ -24,6 +25,8 @@ python Experiments/trace_operator.py --check
 python Figures/render.py --test
 python Supplements/Atlas/overlap.py
 python Figures/transfer.py
+python Supplements/Atlas/reconstruction.py
+python Figures/fields.py
 ```
 
 * `python Figures/overlap.py --check` runs the finite element study alone. CSV comparisons use relative tolerance $10^{-9}$ and absolute tolerance $3\times10^{-12}$.
@@ -115,3 +118,13 @@ Each schematic uses 16 interior nodes. Each row shows one patch. The shaded node
 Panel (a) uses $k=m-1$, so the overlap contains two nodes for every mesh. Panel (b) uses $k=m/2$, so half the interior nodes are shared. The panels have different logarithmic vertical ranges. In (a), the symmetric curve drops fastest because $L-k=3$ stays fixed under refinement. In (b), $L-k=m+1$ grows with the grid. The antisymmetric numerator $(L+k)^2$ is the same for both schedules.
 
 Run `python Figures/transfer.py --write` to regenerate this pair of files. Without flags, the script checks all 775 rational ratios and the shared node counts, renders the two panels in memory and checks their labels and SVG dimensions. The 48 markers use exact tabulated values at powers of two. The curves evaluate the derived formula at even half-sizes. Markers shrink where two curves nearly coincide. The plot uses STIX General and a shared legend.
+
+## 7. Reconstructing the global field
+
+[![Global nodal solution and two local reconstructions for the ramp load](fields.svg)](fields.png)
+
+[Derivation](../Supplements/Atlas/Reconstruction.md) · [SVG](fields.svg) · [600 dpi PNG](fields.png) · [Renderer](fields.py) · [Comparison](../Supplements/Atlas/reconstruction.py)
+
+Both panels use the same ramp load, nodes 3 and 6 as transfer locations, and two common interior nodes in gray. The orange diamond replaces the reconstructed value at node 1. Every other coefficient stays fixed. On the right, all unperturbed patch values coincide with the global solution. Both fields in this panel pass the restricted residual check.
+
+Run `python Figures/fields.py --write` to regenerate the artwork. The renderer solves the tridiagonal systems and checks the plotted values against the exact error records. With no flags it runs these checks without rewriting the files.

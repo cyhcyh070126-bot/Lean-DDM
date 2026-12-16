@@ -14,7 +14,7 @@ if not __debug__:
 root = Path.cwd()
 here = root / "Supplements/Atlas"
 mods = ["KrylovTrace", "RestrictedBasis", "TraceMetric", "TraceRank",
-        "OverlapMap", "OverlapFit", "OverlapBounds"]
+        "OverlapMap", "OverlapFit", "OverlapBounds", "TraceRecovery"]
 out = Path(tempfile.mkdtemp(prefix="ddm-trace-"))
 print("Artifacts", out, flush=True)
 paths = [Path(p).resolve() for p in os.environ["LEAN_PATH"].split(os.pathsep) if p]
@@ -74,7 +74,9 @@ audit=audit.replace(condition," || ".join("mod == "+chr(96)+m for m in mods))
 audit=audit.replace("Verification/kernel.json","slice.json").replace("in DDM modules","in transfer modules")
 for n in ["RestrictedBasis.restricted_column","RestrictedBasis.parametric_iff","TraceMetric.all_errors",
           "TraceMetric.transfer","TraceRank.sharp","OverlapMap.assemble","OverlapMap.reach",
-          "OverlapFit.minimizers","OverlapBounds.attained","OverlapBounds.any_schedule"]:
+          "OverlapFit.minimizers","OverlapBounds.attained","OverlapBounds.any_schedule",
+          "TraceRecovery.exact_error","TraceRecovery.bound","TraceRecovery.field_bound",
+          "TraceRecovery.comparison","TraceRecovery.realizable","TraceRecovery.invisible"]:
     audit+="#print axioms DDM."+n+"\n"
 (out/"TransferCheck.lean").write_bytes(audit.encode())
 run("lean","TransferCheck.lean")

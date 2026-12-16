@@ -71,6 +71,15 @@ Read left to right, from prerequisite to result. Each arrow records a constant u
 - [`OverlapFit.H_bounds`](../../Supplements/Atlas/OverlapFit.lean#L66) → [`OverlapFit.positive`](../../Supplements/Atlas/OverlapFit.lean#L89) → [`OverlapBounds.attained`](../../Supplements/Atlas/OverlapBounds.lean#L27)
 - [`OverlapFit.spectrum`](../../Supplements/Atlas/OverlapFit.lean#L78) → [`OverlapBounds.endpoints`](../../Supplements/Atlas/OverlapBounds.lean#L14)
 
+## Full fields from two residual components
+
+- [`KrylovTrace.Family.squares`](../../Supplements/Atlas/KrylovTrace.md#L220) → [`TraceRecovery.norm_ext`](../../Supplements/Atlas/TraceRecovery.lean#L29) → [`TraceRecovery.residual_norm`](../../Supplements/Atlas/TraceRecovery.lean#L42) → [`TraceRecovery.comparison`](../../Supplements/Atlas/TraceRecovery.lean#L48)
+- [`TraceRecovery.residual`](../../Supplements/Atlas/TraceRecovery.lean#L23) → [`TraceRecovery.residual_norm`](../../Supplements/Atlas/TraceRecovery.lean#L42) → [`TraceRecovery.comparison`](../../Supplements/Atlas/TraceRecovery.lean#L48)
+- [`TraceRecovery.modes`](../../Supplements/Atlas/TraceRecovery.lean#L97) → [`TraceRecovery.exact_error`](../../Supplements/Atlas/TraceRecovery.lean#L113) → [`TraceRecovery.inexact`](../../Supplements/Atlas/TraceRecovery.lean#L137) → [`TraceRecovery.field_bound`](../../Supplements/Atlas/TraceRecovery.lean#L152)
+- [`OverlapMap.intertwine`](../../Supplements/Atlas/OverlapMap.lean#L69) → [`TraceRecovery.field_bound`](../../Supplements/Atlas/TraceRecovery.lean#L152)
+- [`OverlapFit.spectrum`](../../Supplements/Atlas/OverlapFit.lean#L78) → [`TraceRecovery.enclosure`](../../Supplements/Atlas/TraceRecovery.lean#L71) → [`TraceRecovery.bound`](../../Supplements/Atlas/TraceRecovery.lean#L86)
+- [`TraceRank.two_traces`](../../Supplements/Atlas/TraceRank.lean#L48) → [`OverlapMap.reach`](../../Supplements/Atlas/OverlapMap.lean#L76) → [`TraceRecovery.realizable`](../../Supplements/Atlas/TraceRecovery.lean#L145)
+
 ## Nonmatching traces and learned corrections
 
 - [`PatchSupport.reduction_exists`](../../Supplements/Localization/README.md#L1079) → [`NoisyTrace.localized_minimax`](../../Supplements/Recovery/NoisyTrace.lean#L110)

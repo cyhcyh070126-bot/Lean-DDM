@@ -1,5 +1,14 @@
 # Lean-DDM research log
 
+## 2026-12-17 · What a trace can certify
+
+[Field comparison](Supplements/Atlas/Reconstruction.md) · [Proof](Supplements/Atlas/TraceRecovery.lean) · [Related estimators](Supplements/Atlas/TransferSources.md#estimating-a-reconstructed-field) · [Reproduction](Supplements/Atlas/verification.txt)
+
+- Sixteen public theorems quantify the error after reconstruction with distributed right-hand sides. The estimator uses the symmetric and antisymmetric components of the true reduced residual. Arbitrary submitted fields require a consistency term. A unit interior defect illustrates why.
+- Recompiled and replayed the fifteen modules in this chapter series. The joint audit now covers 150 modules, 2,067 theorem positions, 4,516 kernel declarations, 18,289 distinct non-self dependency pairs and 66 selected proof paths. All 4,461 previous records match. The isolated eight-module transfer audit matched 328 records and 1,273 dependency rows.
+- The rational comparison uses 465 full solves. It checks 1,860 local reconstructions and 1,860 perturbed fields. The two new figures use exact data and a common legend per figure. The earlier [proof run](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49874312871) and [first-step plot run](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49875517501) passed.
+- The norm is the unweighted sum of squared coefficient errors on the retained grid before taking a square root. This permits an exact expression for this uniform stencil. The next steps are variable-coefficient extensions and a traction-based test with local residual information. The current results imply no convergence guarantee for a learned material model.
+
 ## 2026-12-17 · Residual transfer and variable overlap
 
 [Mathematical account](Supplements/Atlas/Transfer.md) · [Passages](Supplements/Atlas/TransferSources.md) · [Machine checks](Supplements/Atlas/verification.txt)

@@ -1,5 +1,7 @@
 # Literature survey and formalization choices
 
+[Which error is measured?](Supplements/Atlas/TransferSources.md#estimating-a-reconstructed-field) connects the volume extension in substructured RAS to error estimates in overlapping and non-overlapping methods. It compares the displacement change in Wang et al., equation (27), with the residual used in [the discrete recovery proof](Supplements/Atlas/Reconstruction.md).
+
 [Comparing the journal and preprint proofs](Supplements/Atlas/TransferSources.md) distinguishes the restricted basis from its span. The range identity suffices for the score minimization. The [four-node witness](Supplements/Atlas/RestrictedBasis.lean) checks the missing normalization and rules out first-step Arnoldi breakdown. The study also compares weighted and sketched residuals, one-dimensional harmonic extension and low-rank GMRES. No priority claim is made.
 
 [From Schwarz to learned solvers](Supplements/Atlas/README.md)

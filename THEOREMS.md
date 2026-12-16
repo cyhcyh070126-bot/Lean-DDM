@@ -1,5 +1,7 @@
 # Theorem register
 
+[Full-field recovery](Supplements/Atlas/Reconstruction.md) gives the exact nodal error after two local Dirichlet solves for arbitrary distributed data in the specified model. [TraceRecovery](Supplements/Atlas/TraceRecovery.lean) also bounds any separately supplied field and constructs a unit defect with zero restricted residual.
+
 The [residual-transfer chapter](Supplements/Atlas/Transfer.md) checks a restricted Arnoldi column, gives a quantitative minimizer criterion and proves a first-step limit for varying overlaps. The [operator and load assumptions](Supplements/Atlas/Transfer.md#3-an-arbitrary-overlap-on-a-one-dimensional-grid) matter in interpreting the limit. See the [current combined index](Supplements/Atlas/declarations.csv).
 
 [Combined declaration index](Supplements/Atlas/declarations.csv) · [Direct dependencies](Supplements/Atlas/dependencies.csv) · [Audit](Supplements/Atlas/verification.txt)
