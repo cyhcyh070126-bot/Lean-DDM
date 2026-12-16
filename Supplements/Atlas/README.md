@@ -86,7 +86,7 @@ For a different exchange law, compare [`Transmission.nn_range`](../../DDM/Transm
 
 ## 5. Schwarz inside an outer solver
 
-- **Krylov minimization.** [GMRES](../SolverBridge/Sources.md#gm58) takes a residual minimum over an affine space. In the [four-node restricted Schwarz example](KrylovTrace.md), restriction carries the full Krylov space onto the reduced one at every order. The first full and reduced minimizers still choose $12/13$ and $4/3$. The second step length solves the interface exactly. A zero extension leaves squared full preconditioned residual $8/9$. With two shared nodes, the full-to-reduced step ratio [tends to zero in the derived scalar family](KrylovTrace.md#does-the-discrepancy-disappear-on-larger-grids).
+- **Krylov minimization.** [GMRES](../SolverBridge/Sources.md#gm58) takes a residual minimum over an affine space. In the [four-node restricted Schwarz example](KrylovTrace.md), restriction carries the full Krylov space onto the reduced one at every order. The first full and reduced minimizers still choose $12/13$ and $4/3$. The second step length solves the interface exactly. A zero extension leaves squared full preconditioned residual $8/9$. With two shared nodes, the full-to-reduced step ratio [tends to zero for the symmetric patch family](KrylovTrace.md#does-the-discrepancy-disappear-on-larger-grids).
 - **Variable search histories.** [`SearchSpace.minimum_exists`](../../Supplements/SolverBridge/SearchSpace.lean#L32) treats an arbitrary residual subspace. [`LineFit.sharp`](../../Supplements/SolverBridge/LineFit.lean#L33) identifies the relative direction threshold $2\sqrt{ab}/(a+b)$ in the stated metric. [`WindowDN.converges`](../../Supplements/SolverBridge/WindowDN.lean#L41) applies to the guarded construction that retains an admissible direction. It does not certify every acceleration using history.
 - **Nonlinear problems.** Compare [RASPEN](../Recovery/Sources.md#ra), [SRASPEN](../Recovery/Sources.md#sr) and [nonlinear D–N preconditioning](../SolverBridge/Sources.md#dn58). Applying Newton to $G(u)-u$ uses a different residual from applying Schwarz inside a linear Newton solve. [`NonlinearPorts.solve_interior`](../../Supplements/Interfaces/README.md#L1178) addresses local solvability. [`HybridNewton.dn_inner`](../../Supplements/SolverBridge/HybridNewton.lean#L41) concerns the effect of constant relaxation on a tangent solve and relative forcing. These statements do not prove global convergence for arbitrary constitutive laws.
 
@@ -112,15 +112,15 @@ The source registers include overlapping coverage with earlier reading notes. Pu
 
 ## How to audit a claim
 
-The joint environment contains **143 source modules, 1,994 theorem records with a source position and 4,257 kernel declarations**. The latter include 3,245 theorem constants, generated lemmas among them. There are 17,264 distinct non-self prerequisite–user pairs. Of these, 16,005 occur in a body and 7,563 in a type, with 6,304 in both. The export also preserves 29 self-references. Removing only self-references yields an acyclic graph.
+The joint environment contains **143 source modules, 2,004 theorem records with a source position and 4,314 kernel declarations**. The latter include 3,292 theorem constants, generated lemmas among them. There are 17,377 distinct non-self prerequisite–user pairs. Of these, 16,113 occur in a body and 7,597 in a type, with 6,333 in both. The export also preserves 29 self-references. Removing only self-references yields an acyclic graph.
 
 - [Declarations](declarations.csv) record the name, source module, kind, line when available and transitive axiom set.
 - [Dependencies](dependencies.csv) mark body and type uses independently. Only project declarations are graph vertices. The axiom audit traverses external dependencies as well.
 - [Source locations](locations.csv) map modules to Lean or Markdown sources. Add the offset to the module line. SHA-256 uses UTF-8 with LF line endings.
-- [Replayed sources](modules.csv) and the [verification log](verification.txt) distinguish six previously separate modules with 590 explicit theorem statements from two additions with 32 statements.
+- [Replayed sources](modules.csv) and the [verification log](verification.txt) distinguish six previously separate modules with 590 explicit theorem statements from two additions with 42 statements.
 - The [core inventory](../../TheoremInventory.json) and earlier chapter graphs retain their original revision boundaries. The tables in this directory cover the combined environment.
 
-Use Python 3.11 or later at the repository root. The first command verifies the source hashes, source positions and all 40 selected paths. The second prints a body path with file positions, and the third lists immediate uses and users.
+Use Python 3.11 or later at the repository root. The first command verifies the source hashes, source positions and all 44 selected paths. The second prints a body path with file positions, and the third lists immediate uses and users.
 
 ```sh
 python Supplements/Atlas/paths.py

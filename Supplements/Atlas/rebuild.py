@@ -23,7 +23,7 @@ modules={
  'GridPatches':('lean4 Patches','97a3e05dd2a374f18a884ecaac001833f062b1baa980621b8cb8bc5aced31f5d'),
  'Companion':('lean','f2e142220813ea68c2d85443fcfcca8454faedcae43baedc365509e71a8caef6'),
  'Averaging':('lean4 Averaging','b9d1959422a547e5abf2d9c970f7c0e67fde6ab2fbc32bbebdbda2dc8c23adab'),
- 'KrylovTrace':('lean4 KrylovTrace','abfabc5632f46f02f43e5c8fc6cc4cd40ad3d9e0f8ee448323b9491688124535'),
+ 'KrylovTrace':('lean4 KrylovTrace','c7605956a10634f402744abb08899d0f77806e0542e8cddab6601f2ab49f18b2'),
  'Research':('lean4','cc088a22854718a010e63d6462135c5f3fb63a8f574bedd3012e27706d6de9ce')}
 def sha(s):return hashlib.sha256(s.encode()).hexdigest()
 manifest=[]
@@ -71,7 +71,8 @@ job+=''.join('#print axioms '+name+'\n' for name in [
   'DDM.VariableSweep.limit_iff','DDM.VariableSweep.projection_iff',
   'DDM.VariableSweep.no_common_cost','DDM.VariableSweep.same_size',
   'DDM.KrylovTrace.agreement','DDM.KrylovTrace.matched','DDM.KrylovTrace.different',
-  'DDM.KrylovTrace.Family.vanishes','DDM.KrylovTrace.Family.four_nodes'])
+  'DDM.KrylovTrace.Family.vanishes','DDM.KrylovTrace.Family.four_nodes',
+  'DDM.KrylovTrace.Family.solved_objectives','DDM.KrylovTrace.Family.step_limit'])
 (out/'InspectAtlas.lean').write_bytes(job.encode())
 run('lean','InspectAtlas.lean')
 rows=json.loads((out/'whole.json').read_bytes())

@@ -89,7 +89,11 @@ queries = {
         ("KrylovTrace.different", "KrylovTrace.objectives"),
         ("KrylovTrace.different", "KrylovTrace.action"),
         ("KrylovTrace.Family.vanishes", "KrylovTrace.Family.squares"),
-        ("KrylovTrace.Family.four_nodes", "KrylovTrace.objectives")],
+        ("KrylovTrace.Family.four_nodes", "KrylovTrace.objectives"),
+        ("KrylovTrace.Family.solved_objectives", "KrylovTrace.Family.affine"),
+        ("KrylovTrace.Family.solved_objectives", "KrylovTrace.Family.symmetry"),
+        ("KrylovTrace.Family.solved_objectives", "KrylovTrace.Family.row_value"),
+        ("KrylovTrace.Family.step_limit", "KrylovTrace.Family.right_hand_side")],
     "Nonmatching traces and learned corrections": [
         ("NoisyTrace.localized_minimax", "PatchSupport.reduction_exists"),
         ("TraceReturn.repeated", "TraceRatio.exact_threshold"),

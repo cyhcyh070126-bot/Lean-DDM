@@ -295,13 +295,175 @@ theorem four_nodes (a : ℝ) :
   constructor <;> push_cast <;> ring
 
 end DDM.KrylovTrace.Family
+
+namespace DDM.KrylovTrace.Family
+
+open Filter Topology
+
+/-- Index j denotes the stencil centered at node j+1 in one orientation. -/
+def lap (x : ℕ → ℝ) (j : ℕ) := 2*x (j+1) - x j - x (j+2)
+
+def solves (m : ℕ) (x u : ℕ → ℝ) : Prop :=
+  u 0 = 0 ∧ u (m+2) = 0 ∧ ∀ j ≤ m, lap u j = lap x j
+
+def localField (m : ℕ) (x : ℕ → ℝ) (j : ℕ) :=
+  x j - (j:ℝ) * x (m+2) / ((m:ℝ)+2)
+
+theorem solves_patch (m : ℕ) (x : ℕ → ℝ) (h : x 0 = 0) :
+    solves m x (localField m x) := by
+  refine ⟨by simp [localField,h], ?_, ?_⟩
+  · unfold localField
+    push_cast
+    field_simp
+    ring
+  · intro j _
+    unfold lap localField
+    push_cast
+    ring
+
+theorem affine (m : ℕ) (w : ℕ → ℝ) (h : w 0 = 0)
+    (hw : ∀ j ≤ m, lap w j = 0) (k : ℕ) (hk : k ≤ m+2) :
+    w k = k * w 1 := by
+  induction k using Nat.strong_induction_on with
+  | ind k ih =>
+    match k with
+    | 0 => simp [h]
+    | 1 => simp
+    | j+2 =>
+      have hd := hw j (by omega)
+      unfold lap at hd
+      have h1 := ih j (by omega) (by omega)
+      have h2 := ih (j+1) (by omega) (by omega)
+      push_cast at *
+      linarith
+
+theorem unique_patch (m : ℕ) (x u : ℕ → ℝ) (h : x 0 = 0)
+    (hu : solves m x u) (k : ℕ) (hk : k ≤ m+2) :
+    u k = localField m x k := by
+  let w := fun i => u i - localField m x i
+  have hl := solves_patch m x h
+  have hz : w 0 = 0 := sub_eq_zero.mpr (hu.1.trans hl.1.symm)
+  have hd (j : ℕ) (hj : j ≤ m) : lap w j = 0 := by
+    have a := hu.2.2 j hj
+    have b := hl.2.2 j hj
+    unfold lap at a b ⊢
+    unfold w
+    linarith
+  have he : w (m+2) = 0 := sub_eq_zero.mpr (hu.2.1.trans hl.2.1.symm)
+  rw [affine m w hz hd _ le_rfl] at he
+  have ho : w 1 = 0 := (mul_eq_zero.mp he).resolve_left (by positivity)
+  apply sub_eq_zero.mp
+  exact (affine m w hz hd k hk).trans (by rw [ho,mul_zero])
+
+/-- Both oriented halves carry the same symmetric data. Nodes m+1 and m+2
+    are the reflections of nodes m and m-1. -/
+def data (m j : ℕ) : ℝ := if j = m-1 ∨ j = m+2 then 1 else 0
+def physical (m j : ℕ) : ℝ :=
+  if j = m+1 then (m:ℝ)/3 else
+    if j = m+2 then ((m:ℝ)+2)/3 else data m j + (j:ℝ)/3
+
+variable {m : ℕ}
+
+theorem symmetry (hm : 2 ≤ m) :
+    data m 0 = 0 ∧ data m (m+1) = data m m ∧ data m (m+2) = data m (m-1) ∧
+    physical m 0 = 0 ∧ physical m (m+1) = physical m m ∧
+    physical m (m+2) = physical m (m-1) := by
+  have hp : (1:ℕ) ≤ m := by omega
+  simp [physical,data,show 0 ≠ m-1 by omega, show m+1 ≠ m-1 by omega,
+    show m-1 ≠ m+1 by omega, show m ≠ m-1 by omega, show m-1 ≠ m+2 by omega, Nat.cast_sub hp]
+  ring
+
+theorem right_hand_side (hm : 2 ≤ m) (j : ℕ) (hj : j ≤ m) :
+    localField m (physical m) j = data m j := by
+  have hj' : j ≠ m+1 := by omega
+  simp [localField,physical,hj',show j ≠ m+2 by omega]
+  field_simp
+  ring
+
+/-- The trial correction equals a times the preconditioned right hand side. -/
+def stepSize (m : ℕ) (t : ℝ) := ((m:ℝ)+2)/3*t
+def entry (m : ℕ) (t : ℝ) (j : ℕ) :=
+  localField m (physical m) j - stepSize m t * localField m (data m) j
+
+theorem row_value (hm : 2 ≤ m) (t : ℝ) (j : ℕ) (hj : j ≤ m) :
+    entry m t j = if j=m-1 then 1-t else (j:ℝ)*(t/3) := by
+  unfold entry
+  rw [right_hand_side hm j hj,localField,show data m (m+2)=1 by simp [data]]
+  unfold stepSize data
+  have hp : (1:ℕ) ≤ m := by omega
+  by_cases e : j=m-1
+  · subst j
+    simp [Nat.cast_sub hp]
+    field_simp
+    ring
+  · simp [e,show j ≠ m+2 by omega]
+    field_simp
+
+def measuredFull (m : ℕ) (t : ℝ) :=
+  2 * ∑ j ∈ Finset.range (m+1), (entry m t j)^2
+def measuredFace (m : ℕ) (t : ℝ) := 2 * (entry m t (m-1))^2
+
+theorem reduction (hm : 2 ≤ m) (t : ℝ) :
+    measuredFull m t = full m t ∧ measuredFace m t = face t := by
+  have hp : (1:ℕ) ≤ m := by omega
+  have sum : (∑ j ∈ Finset.range (m+1), (entry m t j)^2) =
+      ∑ j ∈ Finset.range (m+1), ((j:ℝ)^2*(t/3)^2 +
+        if j=m-1 then (1-t)^2-((m:ℝ)-1)^2*(t/3)^2 else 0) := by
+    refine Finset.sum_congr rfl fun j hj => ?_
+    rw [row_value hm t j (Nat.le_of_lt_succ (Finset.mem_range.mp hj))]
+    by_cases e : j=m-1
+    · subst j
+      simp [Nat.cast_sub hp]
+    · simp [e,mul_pow]
+  constructor
+  · unfold measuredFull full missing
+    rw [sum,Finset.sum_add_distrib, ← Finset.sum_mul,Finset.sum_ite_eq']
+    rw [ite_eq_left (Finset.mem_range.mpr (by omega))]
+    ring
+  · unfold measuredFace face
+    rw [row_value hm _ _ (by omega),ite_eq_left rfl]
+
+theorem optimal_steps (hm : 2 ≤ m) (t : ℝ) :
+    (measuredFull m t ≤ measuredFull m (ratio m) ↔ t = ratio m) ∧
+    (measuredFace m t ≤ measuredFace m 1 ↔ t = 1) ∧
+    stepSize m (ratio m) / stepSize m 1 = ratio m := by
+  rw [(reduction hm t).1,(reduction hm (ratio m)).1,
+      (reduction hm t).2,(reduction hm 1).2]
+  refine ⟨(unique hm t).1,(unique hm t).2,?_⟩
+  unfold stepSize
+  field_simp
+
+theorem solved_objectives (hm : 2 ≤ m) (u v : ℕ → ℝ)
+    (hu : solves m (physical m) u) (hv : solves m (data m) v) (t : ℝ) :
+    (2 * ∑ j ∈ Finset.range (m+1), (u j-stepSize m t * v j)^2) = full m t ∧
+    2*(u (m-1)-stepSize m t * v (m-1))^2 = face t := by
+  have hu0 := (symmetry hm).2.2.2.1
+  have hv0 := (symmetry hm).1
+  have h (j : ℕ) (hj : j ≤ m) :
+      u j - stepSize m t * v j = entry m t j := by
+    rw [unique_patch m _ _ hu0 hu j (by omega), unique_patch m _ _ hv0 hv j (by omega)]
+    rfl
+  rw [← (reduction hm t).1, ← (reduction hm t).2, h (m-1) (by omega)]
+  refine ⟨?_,rfl⟩
+  unfold measuredFull
+  congr 1
+  exact Finset.sum_congr rfl fun j hj => by
+    rw [h j (Nat.le_of_lt_succ (Finset.mem_range.mp hj))]
+
+theorem step_limit : Tendsto (fun m => stepSize m (ratio m) / stepSize m 1)
+    atTop (𝓝 0) := by
+  apply vanishes.congr'
+  filter_upwards [eventually_ge_atTop 2] with m hm
+  exact (optimal_steps hm 0).2.2.symm
+
+end DDM.KrylovTrace.Family
 ```
 
 ## Does the discrepancy disappear on larger grids?
 
 Keep two shared interior nodes and increase the number of unknowns to $2m$ with $m\ge 2$. Use the same tridiagonal matrix up to a common scalar stiffness factor. The patches are $1,\ldots,m+1$ and $m,\ldots,2m$. Keep the left and right halves, respectively. The transfer nodes are $m-1$ and $m+2$. Use a left-preconditioned right-hand side $r$ equal to one at those two nodes and zero elsewhere.
 
-**Reduction by hand.** The last column of the inverse of the left local stiffness matrix has entries $j/(m+2)$, $1\le j\le m+1$. Its second difference vanishes in the interior and the last row evaluates to one. The other patch is its mirror image. For $1\le j\le m$ this gives
+**Local patch equations.** The last column of the inverse of the left local stiffness matrix has entries $j/(m+2)$, $1\le j\le m+1$. Its second difference vanishes in the interior and the last row evaluates to one. The other patch is its mirror image. For $1\le j\le m$ this gives
 
 $$
 (Ax)_j=x_j-\frac{j}{m+2}x_{m+2}.
@@ -324,7 +486,7 @@ $$
 \longrightarrow 0 .
 $$
 
-This is `Family.separation` and `Family.vanishes`. The equality with the actual four-node objectives at $m=2$ is `Family.four_nodes`. For $m>2$ the general matrix-to-objective reduction above remains a paper derivation. The scalar formulas, their minimizers and the limit are machine checked for every $m\ge2$.
+This is `Family.separation` and `Family.vanishes`. The equality with the actual four-node objectives at $m=2$ is `Family.four_nodes`. The arbitrary-size argument uses the two identical halves of this symmetric load. In Lean, `lap` is the local three-point stiffness stencil and `solves` prescribes zero data at the two outer nodes of the local solve. `solves_patch` proves existence, and `affine` and `unique_patch` give uniqueness on the finite patch. `symmetry` checks the two mirrored entries for each input. `right_hand_side` verifies the load and `row_value` evaluates the preconditioned residual at every retained index. The zero boundary entry contributes nothing to the sum. `solved_objectives` takes any two such local solutions and gives the two objective formulas. `optimal_steps` and `step_limit` give the comparison and its limit. For general sizes the reduction uses symmetric half-domain stencils, with a factor two in the squared norms. It does not assert a result for arbitrary right-hand sides or arbitrary partitions.
 
 | Interior unknowns | Full step | Reduced step | Ratio |
 | ---: | ---: | ---: | ---: |

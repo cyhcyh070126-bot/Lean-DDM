@@ -1797,17 +1797,39 @@ DDM.KrylovCheck.start_energy,KrylovCheck,theorem,155,Classical.choice Quot.sound
 DDM.KrylovCheck.strict_improvement,KrylovCheck,theorem,83,Classical.choice Quot.sound propext
 DDM.KrylovCheck.unbounded,KrylovCheck,theorem,134,Classical.choice Quot.sound propext
 DDM.KrylovTrace.Face,KrylovTrace,definition,48,Classical.choice Quot.sound propext
+DDM.KrylovTrace.Family.affine,KrylovTrace,theorem,262,Classical.choice Quot.sound propext
 DDM.KrylovTrace.Family.cubic,KrylovTrace,theorem,166,Classical.choice Quot.sound propext
+DDM.KrylovTrace.Family.data,KrylovTrace,definition,298,Classical.choice Quot.sound propext
+DDM.KrylovTrace.Family.data.eq_1,KrylovTrace,theorem,,Classical.choice Quot.sound propext
+DDM.KrylovTrace.Family.entry,KrylovTrace,definition,323,Classical.choice Quot.sound propext
 DDM.KrylovTrace.Family.excess,KrylovTrace,theorem,177,Classical.choice Quot.sound propext
 DDM.KrylovTrace.Family.face,KrylovTrace,definition,174,Classical.choice Quot.sound propext
 DDM.KrylovTrace.Family.four_nodes,KrylovTrace,theorem,228,Classical.choice Quot.sound propext
 DDM.KrylovTrace.Family.full,KrylovTrace,definition,173,Classical.choice Quot.sound propext
+DDM.KrylovTrace.Family.lap,KrylovTrace,definition,242,Classical.choice Quot.sound propext
+DDM.KrylovTrace.Family.localField,KrylovTrace,definition,247,Classical.choice Quot.sound propext
+DDM.KrylovTrace.Family.localField.eq_1,KrylovTrace,theorem,,Classical.choice Quot.sound propext
+DDM.KrylovTrace.Family.measuredFace,KrylovTrace,definition,342,Classical.choice Quot.sound propext
+DDM.KrylovTrace.Family.measuredFull,KrylovTrace,definition,340,Classical.choice Quot.sound propext
 DDM.KrylovTrace.Family.missing,KrylovTrace,definition,155,Classical.choice Quot.sound propext
+DDM.KrylovTrace.Family.optimal_steps,KrylovTrace,theorem,364,Classical.choice Quot.sound propext
+DDM.KrylovTrace.Family.physical,KrylovTrace,definition,299,Classical.choice Quot.sound propext
+DDM.KrylovTrace.Family.physical.eq_1,KrylovTrace,theorem,,Classical.choice Quot.sound propext
 DDM.KrylovTrace.Family.ratio,KrylovTrace,definition,175,Classical.choice Quot.sound propext
 DDM.KrylovTrace.Family.ratio._proof_1,KrylovTrace,theorem,,propext
+DDM.KrylovTrace.Family.reduction,KrylovTrace,theorem,344,Classical.choice Quot.sound propext
+DDM.KrylovTrace.Family.right_hand_side,KrylovTrace,theorem,314,Classical.choice Quot.sound propext
+DDM.KrylovTrace.Family.row_value,KrylovTrace,theorem,326,Classical.choice Quot.sound propext
 DDM.KrylovTrace.Family.separation,KrylovTrace,theorem,207,Classical.choice Quot.sound propext
+DDM.KrylovTrace.Family.solved_objectives,KrylovTrace,theorem,374,Classical.choice Quot.sound propext
+DDM.KrylovTrace.Family.solves,KrylovTrace,definition,244,Classical.choice Quot.sound propext
+DDM.KrylovTrace.Family.solves_patch,KrylovTrace,theorem,250,Classical.choice Quot.sound propext
 DDM.KrylovTrace.Family.squares,KrylovTrace,theorem,158,Classical.choice Quot.sound propext
+DDM.KrylovTrace.Family.stepSize,KrylovTrace,definition,322,Classical.choice Quot.sound propext
+DDM.KrylovTrace.Family.step_limit,KrylovTrace,theorem,391,Classical.choice Quot.sound propext
+DDM.KrylovTrace.Family.symmetry,KrylovTrace,theorem,305,Classical.choice Quot.sound propext
 DDM.KrylovTrace.Family.unique,KrylovTrace,theorem,186,Classical.choice Quot.sound propext
+DDM.KrylovTrace.Family.unique_patch,KrylovTrace,theorem,278,Classical.choice Quot.sound propext
 DDM.KrylovTrace.Family.vanishes,KrylovTrace,theorem,217,Classical.choice Quot.sound propext
 DDM.KrylovTrace.Full,KrylovTrace,definition,47,Classical.choice Quot.sound propext
 DDM.KrylovTrace.P,KrylovTrace,definition,98,Classical.choice Quot.sound propext
@@ -4150,7 +4172,42 @@ _private.InexactPatch.0.DDM.InexactPatch.nested_pair._abel_1_1,InexactPatch,theo
 _private.InexactPatch.0.DDM.InexactPatch.residual_remainder._abel_1_1,InexactPatch,theorem,,Classical.choice Quot.sound propext
 _private.KrylovCheck.0.DDM.KrylovCheck.running_iff._simp_1_2,KrylovCheck,theorem,,propext
 _private.KrylovCheck.0.DDM.KrylovCheck.running_iff._simp_1_3,KrylovCheck,theorem,,propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.affine._proof_1_3,KrylovTrace,theorem,,Quot.sound propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.affine._proof_1_4,KrylovTrace,theorem,,Quot.sound propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.affine._proof_1_5,KrylovTrace,theorem,,Quot.sound propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.affine._proof_1_6,KrylovTrace,theorem,,Quot.sound propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.affine._proof_1_7,KrylovTrace,theorem,,Quot.sound propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.affine.match_1_1,KrylovTrace,definition,,Classical.choice Quot.sound propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.optimal_steps._simp_1_1,KrylovTrace,theorem,,propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.optimal_steps._simp_1_2,KrylovTrace,theorem,,propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.optimal_steps._simp_1_3,KrylovTrace,theorem,,propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.optimal_steps._simp_1_4,KrylovTrace,theorem,,propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.optimal_steps._simp_1_5,KrylovTrace,theorem,,propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.optimal_steps._simp_1_6,KrylovTrace,theorem,,Classical.choice Quot.sound propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.optimal_steps._simp_1_7,KrylovTrace,theorem,,propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.reduction._proof_1_1,KrylovTrace,theorem,,Quot.sound propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.reduction._proof_1_2,KrylovTrace,theorem,,Quot.sound propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.reduction._proof_1_3,KrylovTrace,theorem,,Quot.sound propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.right_hand_side._proof_1_1,KrylovTrace,theorem,,Quot.sound propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.right_hand_side._proof_1_4,KrylovTrace,theorem,,Quot.sound propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.row_value._proof_1_11,KrylovTrace,theorem,,Quot.sound propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.row_value._proof_1_3,KrylovTrace,theorem,,Quot.sound propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.row_value._simp_1_10,KrylovTrace,theorem,,propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.row_value._simp_1_4,KrylovTrace,theorem,,propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.row_value._simp_1_5,KrylovTrace,theorem,,propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.row_value._simp_1_6,KrylovTrace,theorem,,propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.row_value._simp_1_7,KrylovTrace,theorem,,propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.row_value._simp_1_8,KrylovTrace,theorem,,propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.row_value._simp_1_9,KrylovTrace,theorem,,Classical.choice Quot.sound propext
 _private.KrylovTrace.0.DDM.KrylovTrace.Family.separation._proof_1_1,KrylovTrace,theorem,,Quot.sound propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.solved_objectives._proof_1_1,KrylovTrace,theorem,,Quot.sound propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.solved_objectives._proof_1_2,KrylovTrace,theorem,,Quot.sound propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.symmetry._proof_1_1,KrylovTrace,theorem,,Quot.sound propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.symmetry._proof_1_4,KrylovTrace,theorem,,Quot.sound propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.symmetry._proof_1_5,KrylovTrace,theorem,,Quot.sound propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.symmetry._proof_1_6,KrylovTrace,theorem,,Quot.sound propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.symmetry._proof_1_7,KrylovTrace,theorem,,Quot.sound propext
+_private.KrylovTrace.0.DDM.KrylovTrace.Family.symmetry._proof_1_8,KrylovTrace,theorem,,Quot.sound propext
 _private.KrylovTrace.0.DDM.KrylovTrace.Family.vanishes._simp_1_1,KrylovTrace,theorem,,
 _private.KrylovTrace.0.DDM.KrylovTrace.different._simp_1_1,KrylovTrace,theorem,,propext
 _private.LearnedCycle.0.DDM.LearnedCycle.alternating._proof_1_1,LearnedCycle,theorem,,Quot.sound propext

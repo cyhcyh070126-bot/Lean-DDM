@@ -47,6 +47,10 @@ Read left to right, from prerequisite to result. Each arrow records a constant u
 - [`KrylovTrace.action`](../../Supplements/Atlas/KrylovTrace.md#L135) → [`KrylovTrace.objectives`](../../Supplements/Atlas/KrylovTrace.md#L187) → [`KrylovTrace.different`](../../Supplements/Atlas/KrylovTrace.md#L194)
 - [`KrylovTrace.Family.squares`](../../Supplements/Atlas/KrylovTrace.md#L220) → [`KrylovTrace.Family.cubic`](../../Supplements/Atlas/KrylovTrace.md#L228) → [`KrylovTrace.Family.separation`](../../Supplements/Atlas/KrylovTrace.md#L269) → [`KrylovTrace.Family.vanishes`](../../Supplements/Atlas/KrylovTrace.md#L279)
 - [`KrylovTrace.objectives`](../../Supplements/Atlas/KrylovTrace.md#L187) → [`KrylovTrace.Family.four_nodes`](../../Supplements/Atlas/KrylovTrace.md#L290)
+- [`KrylovTrace.Family.affine`](../../Supplements/Atlas/KrylovTrace.md#L324) → [`KrylovTrace.Family.unique_patch`](../../Supplements/Atlas/KrylovTrace.md#L340) → [`KrylovTrace.Family.solved_objectives`](../../Supplements/Atlas/KrylovTrace.md#L436)
+- [`KrylovTrace.Family.symmetry`](../../Supplements/Atlas/KrylovTrace.md#L367) → [`KrylovTrace.Family.solved_objectives`](../../Supplements/Atlas/KrylovTrace.md#L436)
+- [`KrylovTrace.Family.row_value`](../../Supplements/Atlas/KrylovTrace.md#L388) → [`KrylovTrace.Family.reduction`](../../Supplements/Atlas/KrylovTrace.md#L406) → [`KrylovTrace.Family.solved_objectives`](../../Supplements/Atlas/KrylovTrace.md#L436)
+- [`KrylovTrace.Family.right_hand_side`](../../Supplements/Atlas/KrylovTrace.md#L376) → [`KrylovTrace.Family.row_value`](../../Supplements/Atlas/KrylovTrace.md#L388) → [`KrylovTrace.Family.reduction`](../../Supplements/Atlas/KrylovTrace.md#L406) → [`KrylovTrace.Family.optimal_steps`](../../Supplements/Atlas/KrylovTrace.md#L426) → [`KrylovTrace.Family.step_limit`](../../Supplements/Atlas/KrylovTrace.md#L453)
 
 ## Nonmatching traces and learned corrections
 

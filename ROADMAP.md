@@ -1,6 +1,6 @@
 # Research roadmap
 
-[From Schwarz to learned solvers](Supplements/Atlas/README.md) · [40 Lean proof paths](Supplements/Atlas/Paths.md)
+[From Schwarz to learned solvers](Supplements/Atlas/README.md) · [44 Lean proof paths](Supplements/Atlas/Paths.md)
 
 ## Current questions after the joint replay
 

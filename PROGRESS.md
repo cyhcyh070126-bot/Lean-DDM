@@ -2,13 +2,13 @@
 
 ## 2026-12-17 · Joint replay from Schwarz to reduced solvers
 
-[From Schwarz to learned solvers](Supplements/Atlas/README.md) · [40 Lean proof paths](Supplements/Atlas/Paths.md)
+[From Schwarz to learned solvers](Supplements/Atlas/README.md) · [44 Lean proof paths](Supplements/Atlas/Paths.md)
 
-The joint import contains 143 modules, 4,257 declarations and 17,264 distinct non-self pairs. Of the theorem constants, 1,994 have source positions. This count includes related lemmas and does not measure mathematical novelty. [Combined declaration index](Supplements/Atlas/declarations.csv) · [Direct dependencies](Supplements/Atlas/dependencies.csv) · [Audit](Supplements/Atlas/verification.txt)
+The joint import contains 143 modules, 4,314 declarations and 17,377 distinct non-self pairs. Of the theorem constants, 2,004 have source positions. This count includes related lemmas and does not measure mathematical novelty. [Combined declaration index](Supplements/Atlas/declarations.csv) · [Direct dependencies](Supplements/Atlas/dependencies.csv) · [Audit](Supplements/Atlas/verification.txt)
 
 - Recovered five root modules and Schur scaling, 590 previously proved theorem statements. The two original Patches modules used one common name for different results. The grid namespace is disambiguated during extraction with both digests recorded.
 - [Changing the order of local solves](Supplements/Atlas/VariableSweep.md) adds 14 theorems. The inexact XZ estimate and the contraction tail bound imply an exact transmitted-error criterion. Two scalar sequences with equal error magnitudes have different limits.
-- [Why full and reduced GMRES disagree](Supplements/Atlas/KrylovTrace.md) adds 18 theorems. The restriction of every Krylov space agrees in a four-node RAS model. The two residual minimizers differ. For the derived scalar family the ratio vanishes. The general reduction remains a paper derivation beyond four nodes. Exact rational patch solves passed for 130 sizes. See [source comparisons](LiteratureSurvey.md#permutation-order-and-reduced-residuals).
+- [Why full and reduced GMRES disagree](Supplements/Atlas/KrylovTrace.md) adds 28 theorems. The restriction of every Krylov space agrees in a four-node RAS model. The two residual minimizers differ. For the symmetric patch family the ratio vanishes. Ten additional theorems extend the proof to both oriented stencils through the mirror identities, exact local solves, residual sums and optimal steps. The extension covers the stated symmetric load and a fixed two-node overlap. Exact rational patch solves passed for 130 sizes. See [source comparisons](LiteratureSurvey.md#permutation-order-and-reduced-residuals).
 - All eight modules passed strict compilation and independent replay. The combined axiom audit used only propext, Classical.choice and Quot.sound. Earlier checks supplied the remaining objects. The GitHub workflow covers the core and experiments. See the [reproduction steps](Supplements/Atlas/README.md#rebuild-the-combined-environment).
 - Open work includes geometry-dependent uniform bounds, weighted Krylov residual equivalence and a computable transported error for actual learned reactions. See [next questions](ROADMAP.md#current-questions-after-the-joint-replay). No priority claim is made.
 
