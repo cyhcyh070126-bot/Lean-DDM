@@ -4,7 +4,7 @@ How do we know that local solves recover the global finite element field? On one
 
 **Lean-DDM** develops the mathematics of Schwarz iteration, transmission conditions and subspace correction in Lean 4 and Mathlib. The proofs specify the assumptions behind convergence and stopping tests. The numerical experiments check what happens on a given mesh when those assumptions or the measured quantities change.
 
-[Full-field comparison](#three-reconstructions-against-one-global-solve) · [Refinement and modes](#when-the-sweep-counts-change) · [Stopping theorem](#a-stopping-rule-that-accounts-for-overlap) · [Matched FE–NO test](#a-learned-reaction-on-the-same-poisson-problem) · [Inexact fields](#what-the-interface-test-can-miss) · [Accept or fall back](#accepting-a-learned-field-or-taking-an-fe-step) · [Sharp rate](#the-exact-rate-with-a-common-subspace) · [FETI](#floating-subdomains-and-the-feti-projection) · [BDDC](#bddc-and-feti-dp-at-eigenvalue-one) · [Additional proofs](#replaying-the-additional-proofs) · [Disk and square](#schwarz-on-a-disk-and-a-square) · [Interface losses](#which-interface-losses-detect-a-wrong-field) · [Switching test](#when-stable-robin-steps-become-unstable) · [Transmission proofs](#replaying-the-transmission-proofs) · [Coarse correction](#what-one-coarse-function-changes) · [Many subdomains](#why-more-subdomains-need-a-coarse-solve) · [Five mesh sizes](#global-fem-and-two-reconstructions) · [Inexact XZ](#when-approximate-local-solves-still-contract) · [Mesh and XZ proofs](#replaying-the-mesh-and-inexact-proofs) · [Interface weights](#how-interface-weights-affect-three-solvers) · [Two-square test](#a-two-dimensional-interface-check) · [Weight proofs](#replaying-the-interface-weight-proofs) · [Proof atlas](#from-classical-sources-to-lean-declarations) · [Verification](Verification/README.md)
+[Full-field comparison](#three-reconstructions-against-one-global-solve) · [Refinement and modes](#when-the-sweep-counts-change) · [Stopping theorem](#a-stopping-rule-that-accounts-for-overlap) · [Matched FE–NO test](#a-learned-reaction-on-the-same-poisson-problem) · [Inexact fields](#what-the-interface-test-can-miss) · [Accept or fall back](#accepting-a-learned-field-or-taking-an-fe-step) · [Sharp rate](#the-exact-rate-with-a-common-subspace) · [Assembled Schur system](#when-local-stiffness-matrices-are-singular) · [Sharp residual bound](#a-sharp-bound-using-the-uncondensed-residuals) · [FETI](#floating-subdomains-and-the-feti-projection) · [BDDC](#bddc-and-feti-dp-at-eigenvalue-one) · [Additional proofs](#replaying-the-additional-proofs) · [Disk and square](#schwarz-on-a-disk-and-a-square) · [Interface losses](#which-interface-losses-detect-a-wrong-field) · [Switching test](#when-stable-robin-steps-become-unstable) · [Transmission proofs](#replaying-the-transmission-proofs) · [Coarse correction](#what-one-coarse-function-changes) · [Many subdomains](#why-more-subdomains-need-a-coarse-solve) · [Five mesh sizes](#global-fem-and-two-reconstructions) · [Inexact XZ](#when-approximate-local-solves-still-contract) · [Mesh and XZ proofs](#replaying-the-mesh-and-inexact-proofs) · [Interface weights](#how-interface-weights-affect-three-solvers) · [Two-square test](#a-two-dimensional-interface-check) · [Weight proofs](#replaying-the-interface-weight-proofs) · [Proof atlas](#from-classical-sources-to-lean-declarations) · [Verification](Verification/README.md)
 
 **Why check the whole exchange?** [Two exact subdomain solves](#two-stable-choices-that-diverge-in-alternation) can satisfy their transmitted conditions at every step and still diverge. The [disk and square](#schwarz-on-a-disk-and-a-square) give a complementary example where geometry alone yields a uniform contraction. Both results include the derivations and [replayable Lean proofs](#replaying-the-transmission-proofs).
 
@@ -673,6 +673,872 @@ If $A+B$ is closed, a bounded decomposition with constant $K$ gives $\|u\|\le K\
 For multiplicative Schwarz use the **orthogonal complements** of the two correction spaces. Uniform convergence to the projection onto their common uncorrected directions holds exactly when the sum of the correction spaces is closed. At cosine one, the worst-case norm stays one at every finite sweep even though [every fixed orbit converges](DDM/VonNeumann.lean). If the sum is dense as well as closed, the limit projection vanishes.
 
 The sharp constant goes back to [Kayalar and Weinert (1988)](https://doi.org/10.1007/BF02551235). See [Bauschke, Deutsch and Hundal, §1, including Lemma 1.3](https://arxiv.org/pdf/0710.2387#page=2) for the angle criterion and [Ciaramella and Gander (2018), Part III, Theorem 2.6](https://etna.ricam.oeaw.ac.at/vol.49.2018/pp210-243.dir/pp210-243.pdf#page=11) for closed sums.
+
+## When local stiffness matrices are singular
+
+**Can every subdomain move freely on its own while the assembled problem has a unique solution?** Yes. Three pieces of a clamped bar give a small example. The same bar shows why balanced interface forces alone can miss arbitrarily large field errors. The [sharp residual bound](#a-sharp-bound-using-the-uncondensed-residuals) tells us how to check the two sets of equilibrium equations together.
+
+### From local equilibrium to one interface solve
+
+For each piece $i$, let $R_i$ map a shared trace $x$ to local coordinates. Scatter forces by $R_i^\top$ so that their work is preserved. Interior and trace sizes may differ across pieces. Use real matrices with
+
+```math
+K_i=\begin{pmatrix}A_i&B_i\\B_i^\top&D_i\end{pmatrix},
+\quad A_i\succ0,\quad K_i\succeq0,\qquad
+S_i=D_i-B_i^\top A_i^{-1}B_i,\quad c_i=g_i-B_i^\top A_i^{-1}f_i .
+```
+
+Here $f_i,g_i$ are interior and trace loads. For any trial interiors $v_i$ and common trace $y$, the uncondensed equilibrium residuals are
+
+```math
+p_i=A_i v_i+B_iR_i y-f_i,\qquad
+q=\sum_i R_i^\top(B_i^\top v_i+D_iR_i y-g_i).
+```
+
+Solve the first row for $v_i$ while retaining $p_i$. Substitution into the second gives the **corrected** residual
+
+```math
+\begin{aligned}
+S&=\sum_i R_i^\top S_i R_i,\quad c=\sum_i R_i^\top c_i,\quad H_i=B_iR_i,\\
+d(p)&=\sum_i H_i^\top A_i^{-1}p_i,\qquad
+\boxed{q-d(p)=Sy-c.}
+\end{aligned}
+```
+
+Thus $p=0$ and $q=0$ hold exactly when $Sy=c$ and $v_i=A_i^{-1}(f_i-H_i y)$ for every piece. The equivalence only uses $A_i\succ0$. Positivity of the full local blocks enters in the next step.
+
+### Which motions survive assembly?
+
+Minimizing the local quadratic form over the interior gives $S_i\succeq0$. Since $z^\top S z$ is a sum of nonnegative terms, its vanishing forces **each** local energy to vanish. Define $h_i(z)=-A_i^{-1}H_i z$. Then
+
+```math
+Sz=0\ \Longleftrightarrow\ \forall i,\ S_iR_i z=0
+\ \Longleftrightarrow\ \forall i,\ K_i\binom{h_i(z)}{R_i z}=0.
+```
+
+* **Uniqueness.** There is exactly one full equilibrium if and only if the only such $z$ is zero. No individual contribution needs to control the whole trace.
+* **Compatibility.** A solution exists if and only if $\sum_i(h_i(z)^\top f_i+(R_i z)^\top g_i)=0$ for every surviving mode $z$. This sum is $z^\top c$. Symmetry gives necessity. For sufficiency, a linear functional separating $c$ from the range of $S$ would produce a kernel vector with nonzero work.
+* **All solutions.** Given one solution $(u,x)$, add $((h_i(z))_i,z)$ for any surviving mode. This parametrizes every equilibrium.
+
+With $Q_M(w)=w^\top M w$, define $E^2$ as the sum of the local $K_i$ quadratic forms on $(v_i-u_i,R_i(y-x))$. Completing each square gives
+
+```math
+a(p)=\sum_i Q_{A_i^{-1}}(p_i),\qquad
+\boxed{E^2=a(p)+Q_S(y-x)=a(p)+w^\top(q-d(p))}
+\quad\text{for any }Sw=q-d(p).
+```
+
+The last equality uses symmetry and $S(y-x)=q-d(p)$. It is independent of the chosen correction even for singular $S$. In that case the energy cannot detect a surviving mode. For $S\succ0$, the interface term is $Q_{S^{-1}}(q-d(p))$. Evaluating this identity directly can cost another interface solve.
+
+### A sharp bound using the uncondensed residuals
+
+For $S\succ0$, fix any equilibrium and positive numbers $r,s$. Put $C=\sum_i H_i^\top A_i^{-1}H_i$. The following two statements are **equivalent** ([Lean source and replay](#checking-the-assembled-schur-proofs), `sharp_budget`).
+
+```math
+\begin{aligned}
+&\text{Before solving} && S-rC-sI\succeq0,\\
+&\text{For every trial field} && E^2\le (1+1/r)\,a(p)+\|q\|_2^2/s.
+\end{aligned}
+```
+
+**Why sufficiency holds.** Write $e=y-x$. Using $Se=q-d(p)$, expand the gap between the proposed bound and the error.
+
+```math
+\begin{aligned}
+(1+1/r)a(p)+\|q\|_2^2/s-E^2
+&=\frac{1}{r}\sum_i Q_{A_i^{-1}}(p_i+rH_i e)\\
+&\quad+\frac{1}{s}\|q-se\|_2^2+Q_{S-rC-sI}(e).
+\end{aligned}
+```
+
+**Why necessity holds.** For any $z$, prescribe $p_i=-rH_i z$ and $q=sz$. These are attainable. Solve $Sy=c+q-d(p)$ and take $v_i=A_i^{-1}(p_i+f_i-H_i y)$. Then $Se=(rC+sI)z$. The assumed bound implies $Q_S(e)\le Q_{rC+sI}(z)$. Expanding $0\le Q_S(e-z)$ gives $Q_S(z)\ge Q_{rC+sI}(z)$. A direction violating the matrix inequality therefore constructs an actual failing field.
+
+**Use during a solve.** If proven local bounds $A_i\succeq m_i I$ with $m_i>0$ are available, `online_bound` gives a sufficient test without applying any inverse to a residual. Accept a conforming field to energy tolerance $\varepsilon\ge0$ whenever
+
+```math
+(1+1/r)\sum_i\|p_i\|_2^2/m_i+\|q\|_2^2/s\le\varepsilon^2 .
+```
+
+A failed sufficient test is inconclusive. The sharp equivalence uses the exact $a(p)$. The matrix condition must be established for the actual stiffness and trace maps. An FE or neural candidate must supply a conforming field, and both residuals must be evaluated with the actual FE rows. A predicted reaction alone cannot run this check. This bounds algebraic error relative to the same discrete problem. It gives no pointwise stress estimate or automatic guarantee for a changing tangent matrix.
+
+### A bar with balanced reactions and an incorrect field
+
+Clamp both ends of six springs of stiffness two. Group consecutive pairs into three pieces. The physical node order is $(0,u,a,v,b,w,0)$. Each piece has one interior node and two trace slots. Its unrestricted stiffness and its restriction of the common trace are
+
+```math
+K_i=\begin{pmatrix}4&-2&-2\\-2&2&0\\-2&0&2\end{pmatrix},
+\qquad R_1z=(0,a),\ R_2z=(a,b),\ R_3z=(b,0),\quad z=(a,b).
+```
+
+Every $K_i$ admits a translation. All three contributions to $S$ have rank one. Their sum has eigenvalues 1 and 3.
+
+```math
+S=\begin{pmatrix}2&-1\\-1&2\end{pmatrix},
+\quad C=\begin{pmatrix}2&1\\1&2\end{pmatrix},
+\quad S-rC-sI\succeq0\ \Longleftrightarrow\ 3r+s\le1 .
+```
+
+The symmetric mode gives $1-3r-s$. The antisymmetric mode gives $3-r-s$, larger for $r>0$. For zero load, the exact field vanishes. If all five free values equal $t$, the two interface rows vanish, while $p=(2t,0,2t)$ and $E^2=4t^2$. Lean checks this full family in `hidden_error`.
+
+| Trial $(u,v,w,\ a,b)$ | $(r,s)$ | Raw $q$ | Corrected $q-d(p)$ | $E^2$ | Proposed bound |
+|---|---|---|---|---:|---:|
+| $(1,1,1,\ 1,1)$ | $(1/4,1/4)$ | $(0,0)$ | $(1,1)$ | 4 | 10 |
+| $(5/8,5/4,5/8,\ 1,1)$ | $(1/4,1/4)$ | $(1/4,1/4)$ | $(1,1)$ | 19/8 | 19/8 |
+| $(3/4,3/2,3/4,\ 5/4,5/4)$ | $(1/4,1/2)$ | $(1/2,1/2)$ | $(5/4,5/4)$ | 7/2 | **23/8, invalid** |
+
+For $t=3r+s$, choose $(u,v,w)=((t+r)/2,t+r,(t+r)/2)$ and $a=b=t$. The signed margin is $2t(1-t)$. The Lean theorem `spring_budget_iff` proves the exact threshold directly from the five residual rows and the six spring energies, independently of the abstract proof. SymPy performs the assembly check connecting those coordinates to the matrices.
+
+<details>
+<summary>Reproduce the exact table, a heterogeneous bar and a free bar in SymPy</summary>
+
+The second bar has stiffnesses $(2,3,5,7,11,13)$ and nonzero interior and trace loads. Independent full assembly and condensation give the trace $(27489,-8020)/40361$, unchanged by rotating the middle piece's trace coordinates and transforming its stiffness consistently. Releasing the ends leaves a translation. The last two rank checks compare work 0 (solvable) and 6 (incompatible).
+
+```python
+# Python 3 with SymPy 1.14.0. All checks use exact arithmetic.
+from sympy import Matrix, Rational as R, diag, eye, zeros, ones, symbols, factor
+
+def chain(k, fixed=True, rotate=False):
+    n = 2 if fixed else 4
+    Z = zeros(1, n)
+    traces = [eye(n)[i, :] for i in range(n)]
+    if fixed:
+        traces = [Z] + traces + [Z]
+    L = Matrix([[1,-1,0],[1,0,-1]])
+    H, S = zeros(3+n), zeros(n)
+    for i in range(3):
+        K = L.T * diag(*k[2*i:2*i+2]) * L
+        T = traces[i].col_join(traces[i+1])
+        if rotate and i == 1:
+            U = Matrix([[0,-1],[1,0]])
+            W = diag(1,U)
+            K, T = W*K*W.T, U*T
+        assert K.rank() == 2 and K.is_positive_semidefinite
+        B = K[:1,1:]
+        Si = K[1:,1:] - B.T*B/K[0,0]
+        assert Si.rank() == 1 and (T.T*Si*T).rank() == 1
+        P = diag(eye(3)[i,:], T)
+        H += P.T*K*P
+        S += T.T*Si*T
+    # Independent reference assembled in physical node order.
+    D = eye(7)[:6,:] - eye(7)[1:,:]
+    N = D.T*diag(*k)*D
+    order = [1,3,5] + ([2,4] if fixed else [0,2,4,6])
+    assert H == N.extract(order,order)
+    A, B = H[:3,:3], H[:3,3:]
+    C = B.T*A.inv()*B
+    assert S == H[3:,3:] - C
+    return H,A,B,S,C
+
+H,A,B,S,C = chain([2]*6)
+assert H.is_positive_definite and S == Matrix([[2,-1],[-1,2]])
+r,s = symbols("r s", positive=True)
+M = S - r*C - s*eye(2)
+for z in [ones(2,1),Matrix([1,-1])]:
+    lam = factor((M*z)[0])
+    assert M*z == lam*z
+    print("slack eigenvalue", lam)
+
+def check(w,r,s):
+    F = H*w
+    p,q = F[:3,:], F[3:,:]
+    a = p.dot(A.inv()*p)
+    t = q-B.T*A.inv()*p
+    E = w.dot(F)
+    assert t == S*w[3:,:] and E == a + t.dot(S.inv()*t)
+    U = (1+1/r)*a + q.dot(q)/s
+    print("p, q, corrected, E^2, budget", list(p),list(q),list(t),E,U)
+    return E,U
+
+r = R(1,4)
+assert check(ones(5,1),r,r) == (4,10)
+for s,expected in [(r,(R(19,8),R(19,8))), (R(1,2),(R(7,2),R(23,8)))]:
+    z = ones(2,1)
+    w = H.inv()*((-r*B*z).col_join(s*z))
+    assert check(w,r,s) == expected
+
+k = [2,3,5,7,11,13]
+G,A,B,S,C = chain(k)
+assert chain(k,rotate=True) == (G,A,B,S,C)
+f,g = Matrix([3,-1,4]), Matrix([2,-5])
+x = S.inv()*(g-B.T*A.inv()*f)
+u = A.inv()*(f-B*x)
+assert u.col_join(x) == G.inv()*f.col_join(g)
+print("heterogeneous trace", list(x))
+G,A,B,S,C = chain(k,False)
+assert G.rank()==6 and S.rank()==3 and G*ones(7,1)==zeros(7,1)
+for g,ok in [(Matrix([-6,0,0,0]),True), (zeros(4,1),False)]:
+    b,c = f.col_join(g), g-B.T*A.inv()*f
+    assert sum(c)==sum(b)
+    assert (G.row_join(b).rank()==6) == (S.row_join(c).rank()==3) == ok
+    print("work, solvable",sum(c),ok)
+```
+
+</details>
+
+### Checking the assembled Schur proofs
+
+**Sources and scope.** [Bjørstad and Widlund (1986)](https://epubs.siam.org/doi/10.1137/0723075) study local solves with iteration on the interfaces. [Gosselet and Rey, arXiv version (2012), §2.4.3, equations (13)–(18)](https://arxiv.org/pdf/1208.4209#page=12) give local condensation and kernel transfer. [Equation (31)](https://arxiv.org/pdf/1208.4209#page=16) gives the assembled primal equation. [Boyd and Vandenberghe, Appendix A.5.5](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=664) explain the underlying block factorization and quadratic minimization. [Rey, Gosselet and Rey (2016)](https://arxiv.org/abs/1606.06662) separate algebraic and discretization errors in a different estimation problem.
+
+The extension here replaces the single definite contribution in [Assembly](DDM/Assembly.lean) with an exact common-kernel criterion, then proves both directions of the residual bound and constructs violating fields. The bound can also be understood as a block matrix inequality. We make no priority claim.
+
+**Verification.** The self-contained supplement below imports [DDM.Assembly](DDM/Assembly.lean) and Mathlib. It has **51 named theorems, 25 definitions and one structure**. With generated declarations the audit covers 134 entries. It records 703 direct references from types and bodies to declarations in the supplement or project. Only `propext`, `Classical.choice` and `Quot.sound` occur in the axiom reports. This separate replay leaves the core inventory and graph counts unchanged.
+
+Each arrow below goes from a theorem to a declaration used directly in its proof. The replay checks these arrows and exports the complete supplement graph.
+
+```mermaid
+flowchart LR
+  compatible_iff --> exists_iff --> full_iff --> corrected --> off_equilibrium
+  compatible_iff --> work_iff
+  unique_iff --> positive_iff --> kernel_iff --> energy_sum
+  sharp_budget --> positive_iff
+  sharp_budget --> test_of_budget --> realize
+  sharp_budget --> budget_of_test --> error_split --> local_split
+  online_bound --> budget_of_test
+  spring_budget_iff --> witness
+  spring_budget_iff --> margin_split
+```
+
+<details>
+<summary>Lean 4 source · Substructures.lean</summary>
+
+```lean4 Substructures
+module
+public import DDM.Assembly
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+
+@[expose] public section
+noncomputable section
+open Matrix
+namespace DDM.Substructure
+open DDM.MatrixEnergy DDM.Schur
+
+section Elimination
+variable {I J V : Type} [Fintype I] [Fintype J] [Fintype V] [DecidableEq I]
+variable {A : Matrix I I ℝ} {B : Matrix I J ℝ} {D : Matrix J J ℝ}
+
+theorem inner_iff (ha : A.PosDef) (f u : I → ℝ) (v : J → ℝ) :
+    A *ᵥ u + B *ᵥ v = f ↔ u = recover A B f v := by
+  have hr : A *ᵥ recover A B f v = f - B *ᵥ v := by
+    rw [recover, mulVec_mulVec, A.mul_nonsing_inv (A.isUnit_iff_isUnit_det.mp ha.isUnit),
+      one_mulVec]
+  rw [← eq_sub_iff_add_eq, ← hr]
+  exact ha.mulVec_injective.eq_iff
+
+omit [Fintype J] in
+theorem schur_psd (ha : A.PosDef) (hk : (fromBlocks A B Bᴴ D).PosSemidef) :
+    (S A B D).PosSemidef := by
+  let _ := ha.isUnit.invertible
+  exact (Matrix.PosDef.fromBlocks₁₁ B D ha).mp hk
+
+theorem local_split (ha : A.PosDef) (B : Matrix I J ℝ) (D : Matrix J J ℝ)
+    (u : I → ℝ) (v : J → ℝ) :
+    Q (fromBlocks A B Bᴴ D) (Sum.elim u v) =
+      Q A (u + (A⁻¹ * B) *ᵥ v) + Q (S A B D) v := by
+  let _ := ha.isUnit.invertible
+  unfold Q S
+  simpa only [star_trivial, dotProduct_mulVec] using
+    (Matrix.schur_complement_eq₁₁ B D u v ha.1)
+
+theorem local_zero (ha : A.PosDef) (B : Matrix I J ℝ) (D : Matrix J J ℝ)
+    (u : I → ℝ) (v : J → ℝ) :
+    (fromBlocks A B Bᴴ D) *ᵥ Sum.elim u v = 0 ↔
+      u = -((A⁻¹ * B) *ᵥ v) ∧ S A B D *ᵥ v = 0 := by
+  have hi : A *ᵥ u + B *ᵥ v = 0 ↔ u = -((A⁻¹ * B) *ᵥ v) := by
+    rw [inner_iff ha]
+    rw [recover,zero_sub,mulVec_neg,mulVec_mulVec]
+  rw [fromBlocks_mulVec]
+  constructor
+  · intro he
+    have hu := hi.mp (funext fun j => congrFun he (Sum.inl j))
+    have hv : Bᴴ *ᵥ u + D *ᵥ v = 0 := funext fun j => congrFun he (Sum.inr j)
+    rw [hu,mulVec_neg,neg_add_eq_sub] at hv
+    exact ⟨hu, by simpa only [S,sub_mulVec,mulVec_mulVec,Matrix.mul_assoc] using hv⟩
+  · rintro ⟨hu,hv⟩
+    funext j
+    cases j with
+    | inl j => exact congrFun (hi.mpr hu) j
+    | inr j =>
+      have ht : Bᴴ *ᵥ u + D *ᵥ v = 0 := by
+        rw [hu,mulVec_neg,neg_add_eq_sub]
+        simpa only [S,sub_mulVec,mulVec_mulVec,Matrix.mul_assoc] using hv
+      exact congrFun ht j
+
+theorem off_equilibrium (ha : A.PosDef) (B : Matrix I J ℝ) (D : Matrix J J ℝ)
+    (u f : I → ℝ) (v g : J → ℝ) :
+    Bᴴ *ᵥ u + D *ᵥ v - g =
+    (S A B D *ᵥ v - rhs A B f g) + Bᴴ *ᵥ (A⁻¹ *ᵥ (A *ᵥ u + B *ᵥ v - f)) := by
+  rw [S,rhs,sub_mulVec,mulVec_sub,mulVec_add,mulVec_mulVec u,
+    A.nonsing_inv_mul (A.isUnit_iff_isUnit_det.mp ha.isUnit),one_mulVec,
+    mulVec_sub,mulVec_add]
+  simp only [mulVec_mulVec,Matrix.mul_assoc]
+  abel
+
+end Elimination
+
+section QuadraticForms
+variable {V J : Type} [Fintype V] [Fintype J] {M : Matrix V V ℝ}
+
+theorem scatter (R : Matrix J V ℝ) (x : V → ℝ) (y : J → ℝ) :
+    x ⬝ᵥ (Rᴴ *ᵥ y) = (R *ᵥ x) ⬝ᵥ y := by
+  rw [conjTranspose_eq_transpose_of_trivial,dotProduct_transpose_mulVec,dotProduct_comm]
+
+theorem q_zero (h : M.PosSemidef) (x : V → ℝ) : Q M x = 0 ↔ M *ᵥ x = 0 := by
+  simpa only [Q,star_trivial] using h.dotProduct_mulVec_zero_iff (x := x)
+
+theorem work_iff (h : M.PosSemidef) (b : V → ℝ) :
+    (∃ x, M *ᵥ x = b) ↔ ∀ z, M *ᵥ z = 0 → z ⬝ᵥ b = 0 := by
+  classical
+  constructor
+  · rintro ⟨x,rfl⟩ z hz
+    have ht : Mᵀ = M := by simpa using h.1.eq
+    simpa only [ht,hz,dotProduct_zero] using dotProduct_transpose_mulVec M z x
+  · intro hw
+    by_contra hn
+    have nb : b ∉ LinearMap.range M.mulVecLin := hn
+    obtain ⟨f,hfb,hf⟩ := Submodule.exists_dual_map_eq_bot_of_notMem nb inferInstance
+    let z : V → ℝ := fun i => f (Pi.single i 1)
+    have rep (v : V → ℝ) : f v = z ⬝ᵥ v := by
+      have hex : ∑ i, v i • (Pi.single i 1 : V → ℝ) = v := by
+        funext j
+        simp [Finset.sum_apply,Pi.single_apply]
+      calc
+        f v = f (∑ i, v i • (Pi.single i 1 : V → ℝ)) := congrArg f hex.symm
+        _ = z ⬝ᵥ v := by simp [map_sum,dotProduct,z,mul_comm]
+    have hmem : f (M *ᵥ z) ∈ (LinearMap.range M.mulVecLin).map f := ⟨_,⟨z,rfl⟩,rfl⟩
+    rw [hf,Submodule.mem_bot,rep] at hmem
+    exact hfb ((rep b).trans (hw z ((q_zero h z).mp hmem)))
+
+theorem definite_iff (h : M.PosSemidef) :
+    M.PosDef ↔ ∀ z, M *ᵥ z = 0 → z = 0 := by
+  classical
+  constructor
+  · intro hd z hz
+    exact hd.mulVec_injective (hz.trans (mulVec_zero M).symm)
+  · intro hk
+    refine PosDef.of_dotProduct_mulVec_pos h.1 ?_
+    intro z hn
+    rw [star_trivial]
+    exact lt_of_le_of_ne (nonneg h z) (fun he => hn (hk z ((q_zero h z).mp he.symm)))
+
+theorem inverse_work [DecidableEq V] (h : M.PosDef) (p : V → ℝ) :
+    Q M (M⁻¹ *ᵥ p) = Q M⁻¹ p := by
+  rw [Q,Q,mulVec_mulVec,M.mul_nonsing_inv (M.isUnit_iff_isUnit_det.mp h.isUnit),
+    one_mulVec,dotProduct_comm]
+
+theorem square_gap (h : M.PosDef) {t : ℝ} (ht : 0 < t) (a b : V → ℝ) :
+    2 * (b ⬝ᵥ (M *ᵥ a)) =
+    t⁻¹ * Q M a + t * Q M b - t⁻¹ * Q M (a - t • b) := by
+  rw [expand h]
+  apply mul_left_cancel₀ ht.ne'
+  rw [mul_sub,mul_add,← mul_assoc t t⁻¹,mul_inv_cancel₀ ht.ne',
+      ← mul_assoc t t⁻¹,mul_inv_cancel₀ ht.ne']
+  ring
+
+theorem weighted_pair (h : M.PosDef) {t : ℝ} (ht : 0 < t) (a b : V → ℝ) :
+    2 * (b ⬝ᵥ (M *ᵥ a)) ≤ t⁻¹ * Q M a + t * Q M b := by
+  rw [square_gap h ht]
+  exact sub_le_self _ (mul_nonneg (inv_pos.mpr ht).le (nonneg h.posSemidef _))
+
+theorem squared_pair {t : ℝ} (ht : 0 < t) (a b : V → ℝ) :
+    2 * (b ⬝ᵥ a) ≤ t⁻¹ * (a ⬝ᵥ a) + t * (b ⬝ᵥ b) := by
+  classical
+  simpa only [Q,one_mulVec] using
+    weighted_pair (M := (1 : Matrix V V ℝ)) PosDef.one ht a b
+
+theorem neg_pair (h : M.PosDef) {t : ℝ} (ht : 0 < t) (a b : V → ℝ) :
+    -(2 * (b ⬝ᵥ (M *ᵥ a))) ≤ t⁻¹ * Q M a + t * Q M b := by
+  simpa only [Q,neg_dotProduct,mulVec_neg,dotProduct_neg,neg_neg,mul_neg] using
+    weighted_pair h ht a (-b)
+
+theorem saturated (h : M.PosDef) {t : ℝ} (ht : 0 < t) (a : V → ℝ) :
+    -(2 * (a ⬝ᵥ (M *ᵥ ((-t) • a)))) =
+    t⁻¹ * Q M ((-t) • a) + t * Q M a := by
+  have he := square_gap h ht ((-t) • a) (-a)
+  rw [smul_neg,neg_smul,sub_self] at he
+  simpa only [Q,neg_smul,neg_dotProduct,mulVec_neg,dotProduct_neg,neg_neg,mul_neg,
+    zero_dotProduct,mul_zero,sub_zero] using he
+
+theorem sat_sq {t : ℝ} (ht : 0 < t) (b : V → ℝ) :
+    2 * (b ⬝ᵥ (t • b)) = t⁻¹ * ((t • b) ⬝ᵥ (t • b)) + t * (b ⬝ᵥ b) := by
+  classical
+  have he := square_gap (M := (1 : Matrix V V ℝ)) PosDef.one ht (t • b) b
+  rw [sub_self] at he
+  simpa only [Q,one_mulVec,zero_dotProduct,mul_zero,sub_zero] using he
+
+end QuadraticForms
+
+structure Piece (I J V : Type) where
+  A : Matrix I I ℝ
+  B : Matrix I J ℝ
+  D : Matrix J J ℝ
+  R : Matrix J V ℝ
+  f : I → ℝ
+  g : J → ℝ
+
+variable {T V : Type} {I J : T → Type}
+variable [Fintype T] [Fintype V] [∀ i, Fintype (I i)] [∀ i, Fintype (J i)]
+variable [∀ i, DecidableEq (I i)]
+variable (P : ∀ i, Piece (I i) (J i) V)
+
+def Interior := ∀ i, (P i).A.PosDef
+
+def Stable := ∀ i, (fromBlocks (P i).A (P i).B (P i).Bᴴ (P i).D).PosSemidef
+
+def block (i : T) := S (P i).A (P i).B (P i).D
+
+def assembled := ∑ i, (P i).Rᴴ * block P i * (P i).R
+
+def load := ∑ i, (P i).Rᴴ *ᵥ rhs (P i).A (P i).B (P i).f (P i).g
+
+def liftField (x : V → ℝ) (i : T) :=
+  recover (P i).A (P i).B (P i).f ((P i).R *ᵥ x)
+
+def bulk (u : ∀ i, I i → ℝ) (x : V → ℝ) (i : T) :=
+  (P i).A *ᵥ u i + (P i).B *ᵥ ((P i).R *ᵥ x) - (P i).f
+
+def reaction (u : ∀ i, I i → ℝ) (x : V → ℝ) :=
+  ∑ i, (P i).Rᴴ *ᵥ ((P i).Bᴴ *ᵥ u i + (P i).D *ᵥ ((P i).R *ᵥ x) - (P i).g)
+
+def defect (u : ∀ i, I i → ℝ) (x : V → ℝ) :=
+  ∑ i, (P i).Rᴴ *ᵥ ((P i).Bᴴ *ᵥ ((P i).A⁻¹ *ᵥ bulk P u x i))
+
+def Full (u : ∀ i, I i → ℝ) (x : V → ℝ) :=
+  bulk P u x = 0 ∧ reaction P u x = 0
+
+def Reduced (x : V → ℝ) := assembled P *ᵥ x = load P
+
+theorem corrected (ha : Interior P) (u : ∀ i, I i → ℝ) (x : V → ℝ) :
+    reaction P u x - defect P u x = assembled P *ᵥ x - load P := by
+  rw [reaction,defect,assembled,load,sum_mulVec,← Finset.sum_sub_distrib,
+    ← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  unfold bulk
+  rw [off_equilibrium (ha i) _ _ _ (P i).f,mulVec_add,add_sub_cancel_right,mulVec_sub]
+  simp only [block,mulVec_mulVec,Matrix.mul_assoc]
+
+omit [Fintype T] in
+theorem recover_iff (ha : Interior P) (u : ∀ i, I i → ℝ) (x : V → ℝ) :
+    bulk P u x = 0 ↔ u = liftField P x := by
+  rw [funext_iff,funext_iff (f := u)]
+  exact forall_congr' fun i => sub_eq_zero.trans (inner_iff (ha i) _ _ _)
+
+theorem full_iff (ha : Interior P) (u : ∀ i, I i → ℝ) (x : V → ℝ) :
+    Full P u x ↔ u = liftField P x ∧ Reduced P x := by
+  rw [Full,← recover_iff P ha,Reduced]
+  conv_rhs => rhs; rw [← sub_eq_zero,← corrected P ha u x]
+  refine and_congr_right fun h => ?_
+  have hz : defect P u x = 0 := by simp [defect,h]
+  rw [hz,sub_zero]
+
+theorem exists_iff (ha : Interior P) :
+    (∃ u x, Full P u x) ↔ ∃ x, Reduced P x := by
+  constructor
+  · rintro ⟨u,x,h⟩
+    exact ⟨x,((full_iff P ha u x).mp h).2⟩
+  · rintro ⟨x,h⟩
+    exact ⟨_,x,(full_iff P ha _ x).mpr ⟨rfl,h⟩⟩
+
+def Mode (z : V → ℝ) := ∀ i, block P i *ᵥ ((P i).R *ᵥ z) = 0
+
+def Fixed := ∀ z, Mode P z → z = 0
+
+def extension (z : V → ℝ) (i : T) := -(((P i).A⁻¹ * (P i).B) *ᵥ ((P i).R *ᵥ z))
+
+omit [Fintype T] in
+theorem mode_iff (ha : Interior P) (z : V → ℝ) :
+    Mode P z ↔ ∀ i, fromBlocks (P i).A (P i).B (P i).Bᴴ (P i).D *ᵥ
+      Sum.elim (extension P z i) ((P i).R *ᵥ z) = 0 := by
+  refine forall_congr' fun i => ?_
+  rw [local_zero (ha i),extension,and_iff_right rfl]
+  rfl
+
+omit [Fintype V] in
+theorem assembled_psd (ha : Interior P) (hk : Stable P) : (assembled P).PosSemidef :=
+  posSemidef_sum _ fun i _ => (schur_psd (ha i) (hk i)).conjTranspose_mul_mul_same (P i).R
+
+theorem energy_sum (x : V → ℝ) :
+    Q (assembled P) x = ∑ i, Q (block P i) ((P i).R *ᵥ x) := by
+  rw [Q,assembled,sum_mulVec,dotProduct_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [← mulVec_mulVec,← mulVec_mulVec,scatter]
+  rfl
+
+theorem kernel_iff (ha : Interior P) (hk : Stable P) (z : V → ℝ) :
+    assembled P *ᵥ z = 0 ↔ Mode P z := by
+  rw [← q_zero (assembled_psd P ha hk),energy_sum]
+  have hp (i : T) : (block P i).PosSemidef := schur_psd (ha i) (hk i)
+  rw [Finset.sum_eq_zero_iff_of_nonneg (fun i _ => nonneg (hp i) _)]
+  simp only [Finset.mem_univ,forall_const,Mode,q_zero (hp _)]
+
+theorem positive_iff (ha : Interior P) (hk : Stable P) :
+    (assembled P).PosDef ↔ Fixed P := by
+  simp only [definite_iff (assembled_psd P ha hk),kernel_iff P ha hk,Fixed]
+
+theorem difference (ha : Interior P) (hk : Stable P) {x : V → ℝ}
+    (h : Reduced P x) (y : V → ℝ) : Reduced P y ↔ Mode P (y - x) := by
+  rw [Reduced,← kernel_iff P ha hk,mulVec_sub,sub_eq_zero,show assembled P *ᵥ x = _ from h]
+
+omit [Fintype T] in
+theorem piece_work (ha : Interior P) (z : V → ℝ) (i : T) :
+    ((P i).R *ᵥ z) ⬝ᵥ rhs (P i).A (P i).B (P i).f (P i).g =
+    extension P z i ⬝ᵥ (P i).f + ((P i).R *ᵥ z) ⬝ᵥ (P i).g := by
+  rw [rhs,dotProduct_sub,scatter,cross (ha i).inv,extension,neg_dotProduct,
+    ← mulVec_mulVec,dotProduct_comm (P i).f,neg_add_eq_sub]
+
+theorem load_work (ha : Interior P) (z : V → ℝ) :
+    z ⬝ᵥ load P = ∑ i, (extension P z i ⬝ᵥ (P i).f + ((P i).R *ᵥ z) ⬝ᵥ (P i).g) := by
+  rw [load,dotProduct_sum]
+  exact Finset.sum_congr rfl fun i _ => (scatter _ _ _).trans (piece_work P ha z i)
+
+theorem compatible_iff (ha : Interior P) (hk : Stable P) :
+    (∃ u x, Full P u x) ↔ ∀ z, Mode P z →
+      (∑ i, (extension P z i ⬝ᵥ (P i).f + ((P i).R *ᵥ z) ⬝ᵥ (P i).g)) = 0 := by
+  rw [exists_iff P ha]
+  unfold Reduced
+  rw [work_iff (assembled_psd P ha hk)]
+  simp only [kernel_iff P ha hk,load_work P ha]
+
+theorem all_solutions (ha : Interior P) (hk : Stable P) {u : ∀ i, I i → ℝ} {x : V → ℝ}
+    (h : Full P u x) (v : ∀ i, I i → ℝ) (y : V → ℝ) :
+    Full P v y ↔ v - u = extension P (y - x) ∧ Mode P (y - x) := by
+  obtain ⟨hu,hx⟩ := (full_iff P ha u x).mp h
+  have hs : liftField P y - liftField P x = extension P (y - x) := by
+    funext i
+    simp only [Pi.sub_apply,liftField,recover,extension,mulVec_sub,mulVec_mulVec,Matrix.mul_assoc]
+    abel
+  rw [full_iff P ha,difference P ha hk hx,hu,← hs,sub_left_inj]
+
+theorem unique_iff (ha : Interior P) (hk : Stable P) :
+    (∃! w : (∀ i, I i → ℝ) × (V → ℝ), Full P w.1 w.2) ↔ Fixed P := by
+  classical
+  constructor
+  · rintro ⟨⟨u,x⟩,h,hu⟩ z hz
+    have hx := ((full_iff P ha u x).mp h).2
+    have hs : Reduced P (z + x) := (difference P ha hk hx _).mpr (by simpa using hz)
+    have he : (liftField P (z + x), z + x) = (u,x) :=
+      hu _ ((full_iff P ha _ _).mpr ⟨rfl,hs⟩)
+    exact add_right_cancel (show z + x = 0 + x by rw [zero_add]; exact congrArg Prod.snd he)
+  · intro hf
+    have hp := (positive_iff P ha hk).mpr hf
+    let x := (assembled P)⁻¹ *ᵥ load P
+    have hx : Reduced P x := by
+      unfold Reduced x
+      rw [mulVec_mulVec,
+        (assembled P).mul_nonsing_inv ((assembled P).isUnit_iff_isUnit_det.mp hp.isUnit),
+        one_mulVec]
+    refine ⟨(liftField P x,x),(full_iff P ha _ _).mpr ⟨rfl,hx⟩,?_⟩
+    rintro ⟨v,y⟩ h
+    obtain ⟨hv,hy⟩ := (full_iff P ha v y).mp h
+    have he : y = x := sub_eq_zero.mp (hf _ ((difference P ha hk hx y).mp hy))
+    exact Prod.ext (hv.trans (congrArg (liftField P) he)) he
+
+def fieldEnergy (u : ∀ i, I i → ℝ) (x : V → ℝ) :=
+  ∑ i, Q (fromBlocks (P i).A (P i).B (P i).Bᴴ (P i).D) (Sum.elim (u i) ((P i).R *ᵥ x))
+
+def bulkCost (u : ∀ i, I i → ℝ) (x : V → ℝ) :=
+  ∑ i, Q (P i).A⁻¹ (bulk P u x i)
+
+omit [Fintype T] in
+theorem interior_error (ha : Interior P) {u : ∀ i, I i → ℝ} {x : V → ℝ}
+    (h : bulk P u x = 0) (v : ∀ i, I i → ℝ) (y : V → ℝ) (i : T) :
+    (v - u) i + ((P i).A⁻¹ * (P i).B) *ᵥ ((P i).R *ᵥ (y - x)) =
+    (P i).A⁻¹ *ᵥ bulk P v y i := by
+  have he := congrFun ((recover_iff P ha u x).mp h) i
+  rw [Pi.sub_apply,he,liftField,recover,bulk,mulVec_sub (P i).A⁻¹,
+    mulVec_sub (P i).A⁻¹,mulVec_add,mulVec_mulVec (v i),
+    (P i).A.nonsing_inv_mul ((P i).A.isUnit_iff_isUnit_det.mp (ha i).isUnit),one_mulVec]
+  simp only [mulVec_sub,mulVec_mulVec,Matrix.mul_assoc]
+  abel
+
+theorem error_split (ha : Interior P) {u : ∀ i, I i → ℝ} {x : V → ℝ}
+    (h : bulk P u x = 0) (v : ∀ i, I i → ℝ) (y : V → ℝ) :
+    fieldEnergy P (v - u) (y - x) = bulkCost P v y + Q (assembled P) (y - x) := by
+  rw [fieldEnergy,bulkCost,energy_sum,← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [local_split (ha i),interior_error P ha h,inverse_work (ha i)]
+  rfl
+
+theorem residual_eq (ha : Interior P) {u : ∀ i, I i → ℝ} {x : V → ℝ} (h : Full P u x)
+    (v : ∀ i, I i → ℝ) (y : V → ℝ) :
+    reaction P v y - defect P v y = assembled P *ᵥ (y - x) := by
+  rw [corrected P ha,mulVec_sub,show assembled P *ᵥ x = load P from
+    ((full_iff P ha u x).mp h).2]
+
+theorem correction_work (ha : Interior P) (hk : Stable P)
+    {u : ∀ i, I i → ℝ} {x : V → ℝ} (h : Full P u x)
+    (v : ∀ i, I i → ℝ) (y w : V → ℝ)
+    (hw : assembled P *ᵥ w = reaction P v y - defect P v y) :
+    fieldEnergy P (v - u) (y - x) =
+      bulkCost P v y + w ⬝ᵥ (reaction P v y - defect P v y) := by
+  have ht : (assembled P)ᵀ = assembled P := by simpa using (assembled_psd P ha hk).1.eq
+  rw [error_split P ha h.1,Q,residual_eq P ha h]
+  rw [residual_eq P ha h] at hw
+  have hc := dotProduct_transpose_mulVec (assembled P) w (y - x)
+  rw [ht,hw] at hc
+  rw [hc]
+
+theorem inverse_certificate [DecidableEq V] (ha : Interior P) (hk : Stable P) (hf : Fixed P)
+    {u : ∀ i, I i → ℝ} {x : V → ℝ} (h : Full P u x)
+    (v : ∀ i, I i → ℝ) (y : V → ℝ) :
+    fieldEnergy P (v - u) (y - x) =
+      bulkCost P v y + Q (assembled P)⁻¹ (reaction P v y - defect P v y) := by
+  have hp := (positive_iff P ha hk).mpr hf
+  rw [error_split P ha h.1,residual_eq P ha h,← inverse_work hp,mulVec_mulVec,
+    (assembled P).nonsing_inv_mul ((assembled P).isUnit_iff_isUnit_det.mp hp.isUnit),
+    one_mulVec]
+
+def couplingLoad (z : V → ℝ) (i : T) := (P i).B *ᵥ ((P i).R *ᵥ z)
+
+def cost (p : ∀ i, I i → ℝ) := ∑ i, Q (P i).A⁻¹ (p i)
+
+def transfer (p : ∀ i, I i → ℝ) :=
+  ∑ i, (P i).Rᴴ *ᵥ ((P i).Bᴴ *ᵥ ((P i).A⁻¹ *ᵥ p i))
+
+def Test (r s : ℝ) := ∀ z, r * cost P (couplingLoad P z) + s * (z ⬝ᵥ z) ≤ Q (assembled P) z
+
+def Budget (u : ∀ i, I i → ℝ) (x : V → ℝ) (r s : ℝ) :=
+  ∀ v y, fieldEnergy P (v - u) (y - x) ≤
+    (1 + r⁻¹) * bulkCost P v y + s⁻¹ * (reaction P v y ⬝ᵥ reaction P v y)
+
+theorem transfer_pair (p : ∀ i, I i → ℝ) (z : V → ℝ) :
+    -(2 * (z ⬝ᵥ transfer P p)) =
+    ∑ i, -(2 * (couplingLoad P z i ⬝ᵥ ((P i).A⁻¹ *ᵥ p i))) := by
+  rw [transfer,dotProduct_sum,Finset.mul_sum,← Finset.sum_neg_distrib]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [scatter,scatter,couplingLoad]
+
+theorem transfer_le (ha : Interior P) {r : ℝ} (hr : 0 < r)
+    (p : ∀ i, I i → ℝ) (z : V → ℝ) :
+    -(2 * (z ⬝ᵥ transfer P p)) ≤ r⁻¹ * cost P p + r * cost P (couplingLoad P z) := by
+  rw [transfer_pair,cost,cost,Finset.mul_sum,Finset.mul_sum,← Finset.sum_add_distrib]
+  exact Finset.sum_le_sum fun i _ => neg_pair (ha i).inv hr _ _
+
+theorem transfer_eq (ha : Interior P) {r : ℝ} (hr : 0 < r) (z : V → ℝ) :
+    -(2 * (z ⬝ᵥ transfer P ((-r) • couplingLoad P z))) =
+    r⁻¹ * cost P ((-r) • couplingLoad P z) + r * cost P (couplingLoad P z) := by
+  rw [transfer_pair,cost,cost,Finset.mul_sum,Finset.mul_sum,← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun i _ => saturated (ha i).inv hr _
+
+theorem budget_of_test (ha : Interior P) {u : ∀ i, I i → ℝ} {x : V → ℝ}
+    (h : Full P u x) {r s : ℝ} (hr : 0 < r) (hs : 0 < s) (ht : Test P r s) :
+    Budget P u x r s := by
+  intro v y
+  let e := y - x
+  have he : Q (assembled P) e = e ⬝ᵥ reaction P v y - e ⬝ᵥ transfer P (bulk P v y) := by
+    rw [Q,← residual_eq P ha h v y,dotProduct_sub]
+    rfl
+  rw [error_split P ha h.1]
+  change cost P (bulk P v y) + Q (assembled P) e ≤
+    (1 + r⁻¹) * cost P (bulk P v y) + s⁻¹ * (reaction P v y ⬝ᵥ reaction P v y)
+  linarith only [he,ht e,transfer_le P ha hr (bulk P v y) e,squared_pair hs (reaction P v y) e]
+
+theorem realize (ha : Interior P) (hp : (assembled P).PosDef)
+    (p : ∀ i, I i → ℝ) (q : V → ℝ) : ∃ v y, bulk P v y = p ∧ reaction P v y = q := by
+  classical
+  let y := (assembled P)⁻¹ *ᵥ (q - transfer P p + load P)
+  let v := fun i => recover (P i).A (P i).B (p i + (P i).f) ((P i).R *ᵥ y)
+  have hb : bulk P v y = p := by
+    funext i
+    rw [bulk,sub_eq_iff_eq_add,inner_iff (ha i)]
+  refine ⟨v,y,hb,?_⟩
+  have hc := corrected P ha v y
+  change reaction P v y - transfer P (bulk P v y) = _ at hc
+  unfold y at hc
+  rw [hb,mulVec_mulVec,
+    (assembled P).mul_nonsing_inv ((assembled P).isUnit_iff_isUnit_det.mp hp.isUnit),
+    one_mulVec,add_sub_cancel_right] at hc
+  exact sub_left_inj.mp hc
+
+theorem test_of_budget (ha : Interior P) (hp : (assembled P).PosDef)
+    {u : ∀ i, I i → ℝ} {x : V → ℝ} (h : Full P u x)
+    {r s : ℝ} (hr : 0 < r) (hs : 0 < s) (hb : Budget P u x r s) : Test P r s := by
+  intro z
+  let p := (-r) • couplingLoad P z
+  let q := s • z
+  obtain ⟨v,y,hv,hy⟩ := realize P ha hp p q
+  have bound := hb v y
+  rw [error_split P ha h.1,hy] at bound
+  change cost P (bulk P v y) + _ ≤ (1 + r⁻¹) * cost P (bulk P v y) + _ at bound
+  rw [hv] at bound
+  have ht := nonneg hp.posSemidef (y - x - z)
+  have he := residual_eq P ha h v y
+  change reaction P v y - transfer P (bulk P v y) = _ at he
+  rw [hy,hv] at he
+  rw [diff hp,← he,dotProduct_sub] at ht
+  have hq : 2 * (z ⬝ᵥ q) = s⁻¹ * (q ⬝ᵥ q) + s * (z ⬝ᵥ z) := sat_sq hs z
+  have hc : -(2 * (z ⬝ᵥ transfer P p)) =
+      r⁻¹ * cost P p + r * cost P (couplingLoad P z) := transfer_eq P ha hr z
+  linarith only [bound,ht,hq,hc]
+
+theorem sharp_budget (ha : Interior P) (hk : Stable P) (hf : Fixed P)
+    {u : ∀ i, I i → ℝ} {x : V → ℝ} (h : Full P u x)
+    {r s : ℝ} (hr : 0 < r) (hs : 0 < s) : Budget P u x r s ↔ Test P r s :=
+  ⟨test_of_budget P ha ((positive_iff P ha hk).mpr hf) h hr hs,
+    budget_of_test P ha h hr hs⟩
+
+theorem local_cost {W : Type} [Fintype W] [DecidableEq W] {A : Matrix W W ℝ}
+    (ha : A.PosDef) {m : ℝ} (hm : 0 < m) (hl : ∀ w, m * (w ⬝ᵥ w) ≤ Q A w)
+    (p : W → ℝ) : Q A⁻¹ p ≤ m⁻¹ * (p ⬝ᵥ p) := by
+  have ht := hl (A⁻¹ *ᵥ p)
+  rw [inverse_work ha] at ht
+  have hy := squared_pair hm p (A⁻¹ *ᵥ p)
+  rw [dotProduct_comm (A⁻¹ *ᵥ p) p] at hy
+  unfold Q at ht ⊢
+  linarith only [ht,hy]
+
+theorem online_bound (ha : Interior P) {u : ∀ i, I i → ℝ} {x : V → ℝ}
+    (h : Full P u x) {r s : ℝ} (hr : 0 < r) (hs : 0 < s) (ht : Test P r s)
+    (m : T → ℝ) (hm : ∀ i, 0 < m i) (hl : ∀ i w, m i * (w ⬝ᵥ w) ≤ Q (P i).A w)
+    (v : ∀ i, I i → ℝ) (y : V → ℝ) :
+    fieldEnergy P (v - u) (y - x) ≤
+    (1 + r⁻¹) * (∑ i, (m i)⁻¹ * (bulk P v y i ⬝ᵥ bulk P v y i)) +
+    s⁻¹ * (reaction P v y ⬝ᵥ reaction P v y) := by
+  refine le_trans (budget_of_test P ha h hr hs ht v y) (add_le_add_left ?_ _)
+  exact mul_le_mul_of_nonneg_left
+    (Finset.sum_le_sum fun i _ => local_cost (ha i) (hm i) (hl i) _)
+    (add_nonneg zero_le_one (inv_pos.mpr hr).le)
+
+theorem three_piece_test {r s : ℝ} (hr : 0 < r) :
+    (∀ a b : ℝ, r * (2*a^2 + 2*a*b + 2*b^2) + s * (a^2 + b^2) ≤
+      2*a^2 - 2*a*b + 2*b^2) ↔ 3*r + s ≤ 1 := by
+  constructor
+  · intro h
+    linarith only [h 1 1]
+  · intro h a b
+    have h₁ := mul_nonneg (sub_nonneg.mpr h) (add_nonneg (sq_nonneg a) (sq_nonneg b))
+    have h₂ := mul_nonneg (add_nonneg zero_le_one hr.le) (sq_nonneg (a-b))
+    linarith only [h₁,h₂]
+
+def springs (u v w a b : ℝ) :=
+  2 * (u^2 + (u-a)^2 + (a-v)^2 + (v-b)^2 + (b-w)^2 + w^2)
+
+def rawSq (u v w a b : ℝ) := (4*a-2*(u+v))^2 + (4*b-2*(v+w))^2
+
+def innerSq (u v w a b : ℝ) :=
+  (4*u-2*a)^2 + (4*v-2*(a+b))^2 + (4*w-2*b)^2
+
+def margin (r s u v w a b : ℝ) :=
+  (1+r⁻¹) * innerSq u v w a b / 4 + s⁻¹ * rawSq u v w a b - springs u v w a b
+
+theorem hidden_error (t : ℝ) :
+    rawSq t t t t t = 0 ∧ innerSq t t t t t = 8*t^2 ∧ springs t t t t t = 4*t^2 := by
+  unfold rawSq innerSq springs
+  constructor
+  · ring
+  · constructor <;> ring
+
+theorem margin_split {r s : ℝ} (hr : 0 < r) (hs : 0 < s) (u v w a b : ℝ) :
+    margin r s u v w a b =
+      ((4*u-2*a-2*r*a)^2 + (4*v-2*(a+b)-2*r*(a+b))^2 + (4*w-2*b-2*r*b)^2)/(4*r) +
+      ((4*a-2*(u+v)-s*a)^2 + (4*b-2*(v+w)-s*b)^2)/s +
+      ((1-(3*r+s))*(a^2+b^2) + (1+r)*(a-b)^2) := by
+  unfold margin innerSq rawSq springs
+  field_simp
+  ring
+
+theorem witness {r s : ℝ} (hr : 0 < r) (hs : 0 < s) :
+    margin r s ((4*r+s)/2) (4*r+s) ((4*r+s)/2) (3*r+s) (3*r+s) =
+    2*(3*r+s)*(1-(3*r+s)) := by
+  unfold margin innerSq rawSq springs
+  field_simp
+  ring
+
+theorem spring_budget_iff {r s : ℝ} (hr : 0 < r) (hs : 0 < s) :
+    (∀ u v w a b, 0 ≤ margin r s u v w a b) ↔ 3*r+s ≤ 1 := by
+  constructor
+  · intro h
+    have hn := h ((4*r+s)/2) (4*r+s) ((4*r+s)/2) (3*r+s) (3*r+s)
+    rw [witness hr hs] at hn
+    exact sub_nonneg.mp (nonneg_of_mul_nonneg_right hn (by positivity))
+  · intro h u v w a b
+    rw [margin_split hr hs]
+    have h₀ := sub_nonneg.mpr h
+    positivity
+
+theorem boundary_examples :
+    margin (1/4) (1/4) (5/8) (5/4) (5/8) 1 1 = 0 ∧
+    springs (5/8) (5/4) (5/8) 1 1 = 19/8 ∧
+    margin (1/4) (1/2) (3/4) (3/2) (3/4) (5/4) (5/4) = -5/8 ∧
+    springs (3/4) (3/2) (3/4) (5/4) (5/4) = 7/2 := by
+  norm_num [margin,innerSq,rawSq,springs]
+
+end DDM.Substructure
+```
+
+</details>
+
+<details>
+<summary>Compile, replay, audit axioms and export direct dependencies</summary>
+
+Run `lake build` at the repository root with the pinned toolchain. Save this block as `check_schur.py`, then run `lake env python check_schur.py` from that root. The temporary directory printed by the script contains the exact source, `substructures.json` with separate type and body references, and `edges9.txt` with the sorted edges. The script checks both source and edge digests.
+
+```python
+from pathlib import Path
+import hashlib, json, os, re, subprocess, tempfile
+if not __debug__:
+    raise SystemExit("Run Python without -O")
+root = Path.cwd()
+md = (root / "README.md").read_text(encoding="utf-8")
+out = Path(tempfile.mkdtemp(prefix="ddm-schur-"))
+print("Artifacts", out)
+paths = [str(Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p]
+os.environ["LEAN_PATH"] = os.pathsep.join([str(out)] + paths)
+os.chdir(out)
+modules = [
+    ("Substructures", "lean4 Substructures", "efb185be2ff3c804cd9491b8759ae7896e761e9d758d7d4cec799ee6710cbf95"),
+]
+for module, tag, digest in modules:
+    parts = re.findall(r"^```" + re.escape(tag) + r"\n(.*?)^```$", md, re.M | re.S)
+    assert len(parts) == 1
+    src = parts[0].encode()
+    assert hashlib.sha256(src).hexdigest() == digest
+    assert not re.search(rb"\b(sorry|admit|axiom|unsafe|native_decide)\b", src)
+    Path(module + ".lean").write_bytes(src)
+    subprocess.run(["lean", "-DautoImplicit=false", "-DwarningAsError=true",
+                    "-o", module+".olean", module+".lean"], check=True)
+    subprocess.run(["leanchecker", "-v", module], check=True)
+    print(module, digest)
+audit = (root / "Scripts/Audit.lean").read_text(encoding="utf-8").split("#print axioms")[0]
+audit = audit.replace("import DDM\n", "import Substructures\n")
+audit = audit.replace("mod == `DDM || mod.getRoot == `DDM", "mod == `Substructures")
+audit = audit.replace("Verification/kernel.json", "substructures.json")
+audit = audit.replace("in DDM modules", "in the substructures")
+ns, names = "", []
+for line in src.decode().splitlines():
+    if line.startswith("namespace "):
+        ns = line.split()[1]
+    m = re.match(r"(theorem|def|structure) ([\w.]+)", line)
+    if m:
+        names.append(ns + "." + m[2])
+audit += "".join("#print axioms " + name + "\n" for name in names)
+Path("InspectSubstructures.lean").write_bytes(audit.encode())
+subprocess.run(["lean", "InspectSubstructures.lean"], check=True)
+nodes = json.loads(Path("substructures.json").read_bytes())
+records = {n["id"]: n for n in nodes}
+assert set(names) <= records.keys()
+counts = [sum(records[n]["kind"] == k for n in names) for k in ("theorem","definition","inductive")]
+assert counts == [51,25,1]
+print(*counts, "theorems / definitions / structures")
+arcs = sorted((n["id"], ref) for n in nodes
+              for ref in set(n["typeRefs"] + n["bodyRefs"])
+              if ref in records or ref.startswith(("DDM.", "FEMNO.")))
+Path("edges9.txt").write_bytes("".join(f"{s} -> {t}\n" for s, t in arcs).encode())
+print(len(names), "named declarations,", len(nodes), "total,", len(arcs), "direct edges")
+digest = hashlib.sha256(Path("edges9.txt").read_bytes()).hexdigest()
+print("Edge SHA-256", digest)
+assert (len(names), len(nodes), len(arcs)) == (77, 134, 703)
+assert digest == "a2b31b8a0339ca16b393d036b3e606639cdb66a8f1e86b073e7800704005c5f9"
+lines = md.split("### Checking the assembled Schur proofs\n",1)[1].split("```mermaid\n",1)[1].split("\n```",1)[0]
+ns = "DDM.Substructure."
+for line in lines.splitlines():
+    if " --> " in line:
+        path = line.strip().split(" --> ")
+        for a,b in zip(path,path[1:]):
+            assert ns+b in records[ns+a]["bodyRefs"], (a,b)
+print("All displayed arrows checked against proof terms")
+```
+
+</details>
 
 ## Floating subdomains and the FETI projection
 
@@ -8565,7 +9431,7 @@ Download [the offline explorer](Website/index.html) and open the file in a brows
 
 ## Replaying the proofs and rebuilding the figures
 
-The [first supplement](#replaying-the-additional-proofs), [transmission proofs](#replaying-the-transmission-proofs), [mesh and inexact proofs](#replaying-the-mesh-and-inexact-proofs), [many-subdomain proof](#checking-the-many-subdomain-proof) and [interface weight proofs](#replaying-the-interface-weight-proofs) each have a separate replay script. The project pins Lean 4.36.0 and [Mathlib fc4f59e](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). With elan and Python installed, run the kernel checks from the repository root.
+The [first supplement](#replaying-the-additional-proofs), [transmission proofs](#replaying-the-transmission-proofs), [mesh and inexact proofs](#replaying-the-mesh-and-inexact-proofs), [many-subdomain proof](#checking-the-many-subdomain-proof), [assembled Schur proofs](#checking-the-assembled-schur-proofs) and [interface weight proofs](#replaying-the-interface-weight-proofs) each have a separate replay script. The project pins Lean 4.36.0 and [Mathlib fc4f59e](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). With elan and Python installed, run the kernel checks from the repository root.
 
 ```sh
 python Scripts/verify.py --cache
