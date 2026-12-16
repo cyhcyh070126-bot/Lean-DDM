@@ -198,6 +198,28 @@ A fixed lower target $b>0$ therefore requires $t\ge b/4$ whenever $N^4 b^2\ge115
 
 For `spectrum.py` let $F_t=(1-t)C+tA$. Solve the symmetric generalized eigenproblem with off-diagonal blocks $F_t,F_t^\top$ and block mass $\operatorname{diag}(A,B)$. Its eigenvalues occur in opposite pairs of mass-normalized singular values. Sparse shift-invert iterations target the pair nearest zero. We check the normalized residual, the symmetry of the pair and agreement with dense singular values through $N=20$ for $t=0$. At $N=96$ the estimate for $N^2\beta_0$ is 0.56928. This value describes one resolution. The limiting constant remains open.
 
+### Does the location of the flipped cells matter?
+
+![Four layouts on identical quadratic nodes and the corresponding smallest singular values as the square grid is refined](patterns.svg)
+
+**Figure 3.** The target uses the rising diagonal throughout. Colored cells reverse that diagonal on the source mesh. Panels (b), (c) and (d) reverse exactly half the cells. Panel (e) shows dense singular values of the mass-normalized cross-matrix. All calculations here use pure projection without nodal mixing.
+
+Keep the target triangulation fixed. In each cell the source can either match the target or reverse its diagonal. Suppose that **no two vertically consecutive cells in any column both reverse the diagonal**. Columns can start with either choice, and there is no constraint between columns. Under the same horizontal end conditions as above, [Alternating.uniform](#alternating-graph) gives the mesh-independent bound
+
+```math
+\boxed{\qquad\beta\ge\frac1{160}.\qquad}
+```
+
+To prove it, let $M_j$ be the target self-mass of the coefficient vector on cell $j$ of a column, and let $Z_j$ be its interaction with the same vector on the source. For a matching cell $Z_j=M_j$. For a reversed cell $Z_j$ is the crossed pairing. At the lower left vertex let $x_j$ be the coefficient. Set $p_j=x_j^2/3$ if the cell reverses the diagonal and $p_j=0$ otherwise. Extend the pattern by a matching row above the domain. Then
+
+```math
+M_j+p_{j+1}-p_j\le80 Z_j.
+```
+
+On a reversed cell the next cell must match, so $p_{j+1}=0$. The anchored cell estimate gives $M_j\le80 Z_j+x_j^2/3$. On a matching cell the top-left corner estimate $x_{j+1}^2\le180M_j$ gives $M_j+p_{j+1}\le61M_j$. Summing cancels the interior terms and the bottom term vanishes. Thus the target mass is at most 80 times the mixed pairing. The source mass is at most four times the target mass on either cell type. Using the same coefficients as test gives the result.
+
+At $N=20$ the minimum ratios in `motifs.py` are 0.001424 for full reversal, 0.002883 for the left half, 0.252183 for alternate rows and 0.405580 for a checkerboard. Only the last two satisfy the sufficient condition proved here. The block of reversed columns illustrates the importance of location. Its asymptotic rate has not been established by this experiment.
+
 ## A uniform iteration in the reference energy
 
 ### What is normalized
@@ -347,7 +369,7 @@ In normalized coordinates an accelerator proposes $s$ and the next point is $y'=
 
 ![The global P1 solution and two hybrid reconstructions, with force residuals and strain errors for the same trial](strips.svg)
 
-**Figure 3.** Three antiplane strips, $n=32$, first load, seed 617. The fields use one color scale. Almost identical displacement plots conceal different errors. At exit the residual-only run has normalized residual $7.20\times10^{-7}$ and strain error 0.0395. The guarded run has strain error $7.33\times10^{-7}$.
+**Figure 4.** Three antiplane strips, $n=32$, first load, seed 617. The fields use one color scale. Almost identical displacement plots conceal different errors. At exit the residual-only run has normalized residual $7.20\times10^{-7}$ and strain error 0.0395. The guarded run has strain error $7.33\times10^{-7}$.
 
 ### From a boundary trace to an assembled force
 
@@ -378,7 +400,7 @@ A separate diagnostic uses opposite unresolved traces at $n=32$. Their 30 sensor
 
 ![Held-out field accuracy by spectrum and mesh, and cumulative outer updates and local checks under five policies](effort.svg)
 
-**Figure 4.** Panel (a) uses the first lift and 128 held-out traces per grid and spectrum. The bands span three seed medians. Panel (b) counts work in the original 96 learned runs with local repair. Each check includes one reference backsolve. A rejected trial is charged. These counts omit model evaluation, setup, linear algebra outside the checks and wall-clock costs.
+**Figure 5.** Panel (a) uses the first lift and 128 held-out traces per grid and spectrum. The bands span three seed medians. Panel (b) counts work in the original 96 learned runs with local repair. Each check includes one reference backsolve. A rejected trial is charged. These counts omit model evaluation, setup, linear algebra outside the checks and wall-clock costs.
 
 Use the preceding repaired field plus either the difference of two predictions or the harmonic lift of the trace increment. Starting from this guess, `repair.py` iterates the local correction to the absolute or relative threshold. It never needs a new nonlinear factorization. In `robust.py` we vary $\eta=\|g\|_{\rm allowed}/\|v\|$ across $1/32,1/16,1/8,3/16,15/64$, using the equivalent product inequality even at zero. There are 96 new load cases, three predictors and five thresholds. All 1,440 runs meet the target, with maximum error $9.68\times10^{-7}$ rounded upward.
 
@@ -432,7 +454,7 @@ The results separate the effect of the accelerator from that of the initializer.
 
 ![Quarter-tube cross sections from the full quadratic solve and the learned coupling with their difference, the coupling residual and interface error](tube.svg)
 
-**Figure 5.** The section at $z=2$ samples 15,385 points in each subdomain, slightly inside the faceted walls. The first two panels share a displacement scale. The third uses the norm of the vector difference. The hybrid reconstruction combines the learned inner nodal field with an outer Dirichlet FE solve at the final iterate. No averaging across the seam is used. The lower panels follow the iterations themselves.
+**Figure 6.** The section at $z=2$ samples 15,385 points in each subdomain, slightly inside the faceted walls. The first two panels share a displacement scale. The third uses the norm of the vector difference. The hybrid reconstruction combines the learned inner nodal field with an outer Dirichlet FE solve at the final iterate. No averaging across the seam is used. The lower panels follow the iterations themselves.
 
 ### Which model and which solve?
 
@@ -516,7 +538,7 @@ This investigation followed the earlier [interface results](../Interfaces/README
 
 ### Progress and next tests
 
-1. The axial trial first gave a bound of order $N^{-1}$ on general arrays. A second summation by parts identified the lateral contribution on squares. The two-direction trial and a matching coercivity estimate then established the $N^{-2}$ order of the minimum. Test the sharp asymptotic constant, changes in diagonal orientation and nonuniform area weights next.
+1. The axial trial first gave a bound of order $N^{-1}$ on general arrays. A second summation by parts identified the lateral contribution on squares. The two-direction trial and a matching coercivity estimate then established the $N^{-2}$ order of the minimum. A subsequent proof covers mixed orientations with no vertically adjacent reversals. The sharp asymptotic constant, arbitrarily long reversed strips and nonuniform area weights remain open here.
 2. A normalized iteration and a terminating correction policy now cover arbitrary finite block counts satisfying the stated hypotheses. A next step is to replace the exact reference inverse by a spectrally equivalent approximation and track the additional constants. The current results do not prove convergence to a continuum solution under refinement.
 3. The paired tests retain a classical control because a better field predictor need not reduce work. More informative tests would separate setup time, inference, local factorizations and communications. For the tube, a future comparison should use a newly trained encoder that consumes every point and should retain the same force checks. No result here establishes that changing the encoder alone fixes the benchmark.
 
@@ -531,7 +553,7 @@ s=Path("Supplements/Refinement/README.md").read_text(encoding="utf8")
 p=Path("run-refinement")
 p.mkdir(exist_ok=False)
 files=re.findall(r"^```python ([a-zA-Z0-9_]+\.py)\n(.*?)^```$",s,re.M|re.S)
-assert sorted(name for name,t in files)==['ablation.py', 'bridge.py', 'check40.py', 'coupled.py', 'factor.py', 'iqn.py', 'learn.py', 'materials.py', 'mesh.py', 'mortar3.py', 'omission.py', 'order.py', 'posterior.py', 'proofmap.py', 'quadratic.py', 'repair.py', 'restart.py', 'robust.py', 'section.py', 'sharp.py', 'spec_plot.py', 'spectrum.py', 'strip_plot.py', 'style.py', 'symbolic.py', 'tube.py', 'tube2.py', 'tube_plot.py', 'wave_plot.py', 'waves.py']
+assert sorted(name for name,t in files)==['ablation.py', 'bridge.py', 'check40.py', 'coupled.py', 'factor.py', 'iqn.py', 'learn.py', 'materials.py', 'mesh.py', 'mortar3.py', 'motif_plot.py', 'motifs.py', 'omission.py', 'order.py', 'posterior.py', 'proofmap.py', 'quadratic.py', 'repair.py', 'restart.py', 'robust.py', 'section.py', 'sharp.py', 'spec_plot.py', 'spectrum.py', 'strip_plot.py', 'style.py', 'symbolic.py', 'tube.py', 'tube2.py', 'tube_plot.py', 'wave_plot.py', 'waves.py']
 for name,src in files:
     (p/name).write_bytes(src.encode("utf8"))
 print(len(files),"standalone files extracted")
@@ -552,19 +574,19 @@ python run-refinement/proofmap.py "ARTIFACTS" DDM.Anchored.optimal_order DDM.Anc
 python run-refinement/proofmap.py "ARTIFACTS" DDM.TrialAudit.terminates
 ```
 
-The replay extracts the 52 supplementary modules, checks source hashes, rejects proof placeholders, compiles with implicit variable creation disabled and warnings treated as errors, runs `leanchecker -v`, inspects axiom dependencies, verifies the reference hashes and checks each displayed arrow against the corresponding proof body. This module count covers the supplementary chain starting with `Substructures`. The separate [core audit](../../Verification/README.md) supplies `Verification/kernel.json`.
+The replay extracts the 53 supplementary modules, checks source hashes, rejects proof placeholders, compiles with implicit variable creation disabled and warnings treated as errors, runs `leanchecker -v`, inspects axiom dependencies, verifies the reference hashes and checks each displayed arrow against the corresponding proof body. This module count covers the supplementary chain starting with `Substructures`. The separate [core audit](../../Verification/README.md) supplies `Verification/kernel.json`.
 
 | Verification record | Result |
 | --- | --- |
 | Core replay | 51 core mathematical modules replayed independently. The existing core export supplies 1,051 kernel declarations. |
-| This chapter | 27 modules, 196 explicitly named theorems, 292 named declarations, 557 kernel declarations and 2,953 project reference pairs. |
-| Supplementary replay | 1,579 kernel declarations and 7,780 reference pairs. All 19 distinct external project targets resolve to core declarations. |
-| Merged graph | 2,630 unique kernel declarations, 10,720 distinct non-self ordered pairs, 9,826 with a body reference and 4,774 with a type reference. A further 17 typed self references are recorded separately. A pair can have both kinds. |
+| This chapter | 28 modules, 202 explicitly named theorems, 305 named declarations, 573 kernel declarations and 3,059 project reference pairs. |
+| Supplementary replay | 1,595 kernel declarations and 7,886 reference pairs. All 19 distinct external project targets resolve to core declarations. |
+| Merged graph | 2,646 unique kernel declarations, 10,826 distinct non-self ordered pairs, 9,927 with a body reference and 4,827 with a type reference. A further 17 typed self references are recorded separately. A pair can have both kinds. |
 | Axioms observed | Only `propext`, `Classical.choice` and `Quot.sound`. No unproved declarations are counted as completed proofs. |
 
 The graph counts cover the core and this supplementary chain. Other standalone examples embedded only in the main README are outside this export. For example, the replay reads the `Patches` module from the acceleration supplement, using its source hash to distinguish it from an earlier same-name demonstration in the main README.
 
-The recorded verification used the pinned, already built core, with successive clean-directory replay batches of 43, 7, 1 and 1 modules. Earlier declarations and their checked source data were retained between batches. The distributed script performs these steps in one run. `dependency_graph.json` uses result-to-prerequisite pairs. `combined.json` and `combined.graphml` export the reverse direction for browsing, with self references recorded separately in the JSON. A topological sort checks the remaining graph. The query above traces the lower estimate from the main theorem to the cell identity. In the diagrams below an arrow points to a prerequisite.
+The recorded verification used the pinned, already built core, with successive clean-directory replay batches of 43, 7, 1, 1 and 1 modules. Earlier declarations and their checked source data were retained between batches. The distributed script performs these steps in one run. `dependency_graph.json` uses result-to-prerequisite pairs. `combined.json` and `combined.graphml` export the reverse direction for browsing, with self references recorded separately in the JSON. A topological sort checks the remaining graph. The query above traces the lower estimate from the main theorem to the cell identity. In the diagrams below an arrow points to a prerequisite.
 
 ### Numerical replay
 
@@ -606,11 +628,13 @@ python-fe sharp.py
 python-fe spectrum.py
 python-fe wave_plot.py
 python-fe spec_plot.py
+python-fe motifs.py
+python-fe motif_plot.py
 ```
 
 `tube.py` downloads only the two meshes and the numeric checkpoint if absent, verifies their Git blob IDs and reads the array payload without executing pickle instructions. The original data and weights are not redistributed. The strip training commands regenerate all six sets of parameters. `mesh.py` and `style.py` are supporting imports.
 
-The numerical replay in a second directory started with only the extracted programs and the three checked input files. Of 25 JSON results, 22 matched byte for byte. For `bridge.json`, `restart.json` and `tube.json` every key and discrete count matched, with maximum $|a-b|/\max(1,|a|,|b|)<3.1\times10^{-12}$. All five SVG plots matched byte for byte on this machine. The programs also write 600 dpi PNGs and smaller previews. Floating-point order, library versions and fonts can change exact bytes on other systems.
+The numerical replay in a second directory started with only the extracted programs and the three checked input files. Of 26 JSON results, 23 matched byte for byte. For `bridge.json`, `restart.json` and `tube.json` every key and discrete count matched, with maximum $|a-b|/\max(1,|a|,|b|)<3.1\times10^{-12}$. All six SVG plots matched byte for byte on this machine. The programs also write 600 dpi PNGs and smaller previews. Floating-point order, library versions and fonts can change exact bytes on other systems.
 
 ## Formal inventory
 
@@ -645,7 +669,8 @@ Each arrow in the small diagrams runs from a result to a declaration used in its
 | [MixedBound](#mixedbound-graph) | 8 | 10 | 13 | 155 |
 | [Anchored](#anchored-graph) | 9 | 10 | 65 | 338 |
 | [BlendRate](#blendrate-graph) | 6 | 9 | 13 | 92 |
-| **Total** | 196 | 292 | 557 | 2953 |
+| [Alternating](#alternating-graph) | 6 | 13 | 16 | 106 |
+| **Total** | 202 | 305 | 573 | 3059 |
 
 ### StressBall graph
 
@@ -3890,6 +3915,125 @@ theorem necessary_share {n : ℕ} (hn : 3 ≤ n) {t b : ℝ} (hp : 0 ≤ t) (ht 
   linarith only [upper_rate hn h,hsize,hw,mul_lt_mul_of_pos_left hlt (pow_pos hn' 4)]
 
 end DDM.BlendRate
+```
+
+</details>
+
+### Alternating graph
+
+A uniform inf-sup bound holds when no two consecutive cells along a column both reverse the diagonal.
+
+```mermaid
+flowchart LR
+    cell_step --> credit_nn
+    cell_step --> corner
+    column --> credit_nn
+    column --> cell_step
+    uniform --> column
+    uniform --> comparison
+```
+
+<details>
+<summary>Lean 4 · Alternating</summary>
+
+```lean4 Alternating
+module
+public import Anchored
+
+@[expose] public section
+noncomputable section
+open Finset DDM.CrossedCell DDM.CrossedTrace
+namespace DDM.Alternating
+
+abbrev Pattern := ℕ → ℕ → Bool
+
+def isolated (F : Pattern) : Prop :=
+  ∀ i j, F i j = true → F i (j+1) = false
+
+def source (F : Pattern) (Q : Grid) (i j : ℕ) :=
+  if F i j then mass (turn (cell Q i j)) else mass (cell Q i j)
+
+def interaction (F : Pattern) (U Q : Grid) (i j : ℕ) :=
+  if F i j then cross (cell U i j) (cell Q i j)
+  else CrossedCell.inner (cell U i j) (cell Q i j)
+
+def credit (F : Pattern) (Q : Grid) (i j : ℕ) :=
+  if F i j then (Q.vertex i j)^2/3 else 0
+
+theorem credit_nn (F : Pattern) (Q : Grid) (i j : ℕ) : 0 ≤ credit F Q i j := by
+  unfold credit
+  split <;> positivity
+
+theorem corner (u : Patch) : u.d^2 ≤ 180*mass u := by
+  have h := DDM.SideEstimate.triangle_bound (upper u)
+  have hm : mass u = (normSq (lower u)+normSq (upper u))/2 := rfl
+  have he : 2*(u.c^2+u.d^2+u.a^2)+8*(u.g^2+u.h^2+u.o^2) ≤ 180*normSq (upper u) := h
+  linarith only [hm,he,positive (lower u),sq_nonneg u.c,sq_nonneg u.a,
+    sq_nonneg u.g,sq_nonneg u.h,sq_nonneg u.o]
+
+theorem cell_step {F : Pattern} (hf : isolated F) (Q : Grid) (i j : ℕ) :
+    mass (cell Q i j) + (credit F Q i (j+1)-credit F Q i j) ≤
+      80*interaction F Q Q i j := by
+  cases hj : F i j with
+  | false =>
+    have hs : (Q.vertex i (j+1))^2 ≤ 180*mass (cell Q i j) := corner (cell Q i j)
+    have hz : credit F Q i (j+1) ≤ 60*mass (cell Q i j) := by
+      unfold credit
+      split
+      · linarith only [hs]
+      · exact mul_nonneg (by norm_num) (mass_nonneg _)
+    have h : interaction F Q Q i j = mass (cell Q i j) := by simp [interaction,hj,mass]
+    rw [h]
+    linarith only [hz,credit_nn F Q i j,mass_nonneg (cell Q i j)]
+  | true =>
+    have ha : 3*mass (cell Q i j)+(Q.vertex i (j+1)-Q.vertex i j)^2 ≤
+        240*cross (cell Q i j) (cell Q i j)+(Q.vertex i j)^2 :=
+      DDM.Anchored.local_bound _
+    simp only [credit,interaction,hj,hf i j hj,ite_true,Bool.false_eq_true,ite_false]
+    linarith only [ha,sq_nonneg (Q.vertex i (j+1)-Q.vertex i j)]
+
+theorem column {F : Pattern} (hf : isolated F) {Q : Grid} {n : ℕ} (hq : clamped n Q)
+    (i : ℕ) : (∑ j ∈ range n, mass (cell Q i j)) ≤
+      80 * ∑ j ∈ range n, interaction F Q Q i j := by
+  have h := sum_le_sum (s := range n) fun j _ => cell_step hf Q i j
+  have hz : credit F Q i 0 = 0 := by simp [credit,(hq i).1]
+  rw [sum_add_distrib,sum_range_sub,hz,sub_zero,← mul_sum] at h
+  exact (le_add_of_nonneg_right (credit_nn F Q i n)).trans h
+
+def mixedGrid (F : Pattern) (l n : ℕ) (U Q : Grid) :=
+  ∑ i ∈ range l, ∑ j ∈ range n, interaction F U Q i j
+
+def total (F : Pattern) (l n : ℕ) (Q : Grid) :=
+  ∑ i ∈ range l, ∑ j ∈ range n, source F Q i j
+
+theorem comparison (F : Pattern) (l n : ℕ) (Q : Grid) :
+    total F l n Q ≤ 4*leftMass l n Q := by
+  unfold total leftMass
+  rw [mul_sum]
+  apply sum_le_sum
+  intro i _
+  rw [mul_sum]
+  apply sum_le_sum
+  intro j _
+  unfold source
+  split
+  · exact DDM.TraceBlend.direct _
+  · linarith only [mass_nonneg (cell Q i j)]
+
+theorem uniform {F : Pattern} (hf : isolated F) (l n : ℕ)
+    (Q : Grid) (hq : clamped n Q) (hp : 0 < total F l n Q) :
+    ∃ U, clamped n U ∧ 0 < leftMass l n U ∧
+      (1/160:ℝ)^2*leftMass l n U*total F l n Q ≤ (mixedGrid F l n U Q)^2 := by
+  have hc := comparison F l n Q
+  have hl : 0 < leftMass l n Q := by linarith only [hp,hc]
+  have he : leftMass l n Q ≤ 80*mixedGrid F l n Q Q := by
+    unfold leftMass mixedGrid
+    rw [mul_sum]
+    exact sum_le_sum fun i _ => column hf hq i
+  refine ⟨Q,hq,hl,?_⟩
+  linarith only [pow_le_pow_left₀ hl.le he 2,mul_le_mul_of_nonneg_left hc hl.le]
+
+end DDM.Alternating
 ```
 
 </details>
@@ -7186,6 +7330,9 @@ audit("Anchored","DDM.Anchored",more.split("### Anchored graph\n",1)[1],
 audit("BlendRate","DDM.BlendRate",more.split("### BlendRate graph\n",1)[1],
       "fe2a53b47e2bead8402b82a96bd1564c455bffd59c9eed955470642c19dd1b1b",(6, 9, 13, 92),
       "0b7574a96d8beabed198c6ae817079192835a2306ace43e0019b821adc08625a")
+audit("Alternating","DDM.Alternating",more.split("### Alternating graph\n",1)[1],
+      "e067f05dbb57bf45b65381a30342c95c8c417c002663100fa942cec27df414a3",(6, 13, 16, 106),
+      "55a8342b83ef0309df0d6da719ddd21a21356c12c5820151891eb435cc0a5f76")
 edges = sorted((n,a) for n,r in graph.items() for a in set(r["typeRefs"]+r["bodyRefs"])
                if a in graph or a.startswith(("DDM.","FEMNO.")))
 for u,v in [("TrialAudit.accepted","NeuralTrace.certificate"),
@@ -7324,7 +7471,8 @@ def route(origin,end):
                 seen.add(nxt)
                 todo.append(p+[nxt])
     raise ValueError("No proof-body path between the supplied declarations")
-for a,b in [("DDM.BlendRate.necessary_share","DDM.Taper.expansion"),
+for a,b in [("DDM.Alternating.uniform","DDM.Anchored.local_identity"),
+            ("DDM.BlendRate.necessary_share","DDM.Taper.expansion"),
             ("DDM.BlendRate.lower_rate","DDM.Anchored.vertical"),
             ("DDM.Anchored.optimal_order","DDM.MixedBound.quadratic_decay"),
             ("DDM.Anchored.optimal_order","DDM.Anchored.local_identity"),
@@ -7358,6 +7506,102 @@ if len(sys.argv)>2:
         print("Direct proof users",users[name])
     else:
         print(*sorted(n for n in index if name.casefold() in n.casefold()),sep="\n")
+```
+
+</details>
+
+<details>
+<summary>motifs.py</summary>
+
+```python motifs.py
+"""Cross every cell, every other row, or a checkerboard of cells on the same P2 nodes."""
+from waves import A,B,C,grid,sp,np,json,Path
+from scipy.linalg import cholesky,solve_triangular,svdvals
+
+def smallest(H,J,V):
+    L=cholesky(H.toarray(),lower=True)
+    R=cholesky(J.toarray(),lower=True)
+    Z=solve_triangular(L,V.toarray(),lower=True)
+    M=solve_triangular(R,Z.T,lower=True).T
+    y=svdvals(M)
+    assert y[0]<=1+1.e-10 and y[-1]>0
+    return float(y[-1])
+
+def evaluate(n):
+    g,H,J,F=grid(n,n)
+    i,j=np.indices((n,n))
+    ids=2*i*(2*n+1)+2*j
+    q=ids.reshape(-1,1)+np.array([0,4*n+2,4*n+4,2,2*n+1,4*n+3,2*n+3,1,2*n+2])
+    keep=np.ones_like(g,bool)
+    keep[:,[0,-1]]=False
+    keep=keep.ravel()
+    def restricted(K):
+        return K[keep][:,keep].tocsc()
+    def mixed(flip,matrix):
+        v=np.where(flip.reshape(-1,1,1),matrix,A)
+        return sp.coo_matrix((v.ravel(),(q.repeat(9,axis=1).ravel(),np.tile(q,(1,9)).ravel())),
+            shape=H.shape).tocsr()
+    ans=[]
+    for key,flip in [("cross",np.ones_like(i,bool)),("row",j%2==0),
+                     ("checker",(i+j)%2==0),("half",i<n//2)]:
+        Q=mixed(flip,B)
+        V=mixed(flip,C)
+        if key=="cross":
+            assert abs(Q-J).sum()<1.e-10 and abs(V-F).sum()<1.e-10
+        b=smallest(restricted(H),restricted(Q),restricted(V))
+        if key in ("row","checker"):
+            assert not (flip[:,1:]&flip[:,:-1]).any() and b>=1/160
+        if key!="cross":
+            assert flip.sum()*2==n*n
+        print(n,key,round(b,8),flush=True)
+        ans.append(dict(n=n,pattern=key,beta=b))
+    return ans
+
+if __name__=="__main__":
+    rows=[entry for n in [4,8,12,16,20] for entry in evaluate(n)]
+    Path("motifs.json").write_text(json.dumps(rows,allow_nan=False)+"\n",encoding="utf8")
+```
+
+</details>
+
+<details>
+<summary>motif_plot.py</summary>
+
+```python motif_plot.py
+"""Identical nodes and equal reversed fractions can have different transfer properties."""
+from style import *
+from matplotlib.patches import Rectangle
+
+raw=load("motifs")
+fig=plt.figure(figsize=(7.4,4.28),facecolor="white")
+curve=ax(fig,[.12,.19,.825,.339],"e","Minimum norm ratio with zero horizontal end traces",True,y=1.074)
+guide=[]
+n=8
+for p,(tag,label,c,m) in enumerate([("cross","All cells",rust,"s"),("half","Left half",gold,"D"),
+                                   ("row","Alternate rows",blue,"^"),("checker","Checkerboard",teal,"o")]):
+    a=fig.add_axes([.037+.245*p,.655,.191,.272])
+    a.set_aspect("equal")
+    a.axis("off")
+    a.text(.5,1.059,r"$\mathbf{("+chr(97+p)+r")}$  "+label,transform=a.transAxes,
+           ha="center",va="bottom",fontsize=9.1)
+    for i in range(n):
+        for j in range(n):
+            f={"cross":True,"half":i<n//2,"row":j%2==0,"checker":(i+j)%2==0}[tag]
+            if f:
+                a.add_patch(Rectangle((i,j),1,1,ec="none",facecolor=c,alpha=.17))
+            a.plot([i,i+1],[j+int(f),j+int(not f)],c=c if f else gray,lw=.79 if f else .5)
+    for x in range(n+1):
+        a.plot([0,n],[x,x],c=ink,lw=.35)
+        a.plot([x,x],[0,n],c=ink,lw=.35)
+    a.set(xlim=(-.1,n+.1),ylim=(-.1,n+.1))
+    rows=[r for r in raw if r["pattern"]==tag]
+    k,=curve.plot([r["n"] for r in rows],[r["beta"] for r in rows],
+                  lw=1.3,c=c,marker=m,mec=c,mfc="white",ms=4.6,label=label)
+    guide.append(k)
+curve.set(ylim=(.00085,.83),xticks=[4,8,12,16,20],xlabel="Cells per direction, $N$",ylabel=r"Minimum ratio, $\beta$")
+curve.set_yticks([1.e-3,.01,.1])
+key(fig,guide,.038,4,sz=8.75,space=1.85)
+finish(fig,"patterns")
 ```
 
 </details>

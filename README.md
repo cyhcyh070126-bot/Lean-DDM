@@ -1101,6 +1101,8 @@ We also revisit the CG counterexample. [Shared search directions](Supplements/De
 
 At $t=0$ the worst ratio has **exact order** $N^{-2}$. At $N=96$ its numerical estimate is 0.00006177. A fixed share $t=1/8$ gives 0.12504 on the same grid. [The lower bound](Supplements/Refinement/README.md#the-matching-lower-bound) holds for every trial, and [the upper bound](Supplements/Refinement/README.md#what-happens-on-a-square-as-both-directions-refine) comes from an explicit oscillatory field. These statements use the specified grid and mass norms.
 
+**Location matters.** With the target diagonal fixed, [a different theorem](Supplements/Refinement/README.md#does-the-location-of-the-flipped-cells-matter) gives a uniform lower bound of $1/160$ for pure projection if no column contains two consecutive reversed cells. At $N=20$, reversing half the cells in a checkerboard gives a minimum ratio of 0.40558. Concentrating the same number of reversals in the left half gives 0.00288.
+
 ### Can the iteration stop at the wrong field?
 
 ![A global FE reference and two coupled fields with their residual and strain histories](Supplements/Refinement/strips.svg)
@@ -1125,7 +1127,7 @@ The factor is uniform over admissible discrete systems with the stated normaliza
 
 The [independent tube test](Supplements/Refinement/README.md#a-three-dimensional-checkpoint-test) uses published meshes and weights. Depth-eight IQN takes the P2 run from 118 updates to 24. At a relative fixed-point residual of $7.13\times10^{-8}$, the trace error is **2.094%** and the reaction imbalance recomputed with two FE solves is **23.16%** of the reference inner reaction norm. The two meshes share 15,741 quadratic node locations and no common triangular faces. [Testing the two transfers](Supplements/Refinement/README.md#the-two-interface-meshes) and [perturbing omitted sensors](Supplements/Refinement/README.md#what-the-sensor-ordering-hides) distinguish transmission, representation and iteration errors.
 
-[Read the derivations](Supplements/Refinement/README.md) · [196 named Lean theorems in 27 modules](Supplements/Refinement/README.md#formal-inventory) · [Replay the proofs, training and experiments](Supplements/Refinement/README.md#reproduce-this-study) · [Literature and limitations](Supplements/Refinement/README.md#literature-and-scope)
+[Read the derivations](Supplements/Refinement/README.md) · [202 named Lean theorems in 28 modules](Supplements/Refinement/README.md#formal-inventory) · [Replay the proofs, training and experiments](Supplements/Refinement/README.md#reproduce-this-study) · [Literature and limitations](Supplements/Refinement/README.md#literature-and-scope)
 
 ## Nonlinear coupling on nonmatching meshes
 
