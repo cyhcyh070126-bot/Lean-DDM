@@ -39,3 +39,34 @@ for m,v in json.loads((here/"audit.json").read_bytes())["modules"].items():
     assert hashlib.sha256((here/(m+".lean")).read_text(encoding="utf8").encode()).hexdigest()==v["sha256"]
 print(len(reg),"sources,",len(links),"distinct checked theorem targets.")
 print("Local links and formats only. No download or assessment of scholarly equivalence.")
+
+# Bibliographic consistency is distinct from the mathematical reading.
+import csv
+by_id = {r["id"]: r for r in reg}
+bib = (here / "references.bib").read_text(encoding="utf8")
+keys = re.findall(r"^@\w+\{ddm(\w+),", bib, re.M)
+assert len(keys) == len(reg) and set(keys) == set(by_id)
+for r in reg:
+    assert f"### {r['author']} ({r['year']})" in markdown
+trails = (here / "CitationPaths.md").read_text(encoding="utf8")
+for anchor in re.findall(r"\(Sources\.md#([a-z0-9]+)\)", trails):
+    assert f'<a id="{anchor}"></a>' in markdown
+pairs = set()
+with (here / "citations.csv").open(encoding="utf8", newline="") as f:
+    for edge in csv.DictReader(f):
+        a, b = edge["citing_id"], edge["cited_id"]
+        src = by_id[a]
+        assert a != b and b in by_id and (a, b) not in pairs
+        pairs.add((a, b))
+        page = int(edge["pdf_page"])
+        assert 1 <= page <= src["pdf_pages"]
+        assert src["pdf_sha256"] == edge["citing_pdf_sha256"]
+        assert edge["pdf_link"] == src["link"].split("#")[0] + f"#page={page}"
+        label = edge["entry"]
+        assert label == "unnumbered" or (label.isdigit() and int(label) > 0)
+        line = f"[{label} · p. {page}]({edge['pdf_link']})"
+        assert any(line in row and f"(Sources.md#{a.lower()}) |" in row
+                   and row.endswith(f"(Sources.md#{b.lower()})")
+                   for row in trails.splitlines())
+assert len(pairs) == trails.count(" · p. ")
+print(len(keys), "BibTeX keys and", len(pairs), "distinct citation rows checked.")

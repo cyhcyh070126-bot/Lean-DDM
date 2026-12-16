@@ -1,6 +1,6 @@
 # How much information survives an interface transfer?
 
-[Lean-DDM](../../README.md) · [52 source passages](Sources.md) · [Source records](sources.json) · [Two-way transfer](TraceReturn.lean) · [Optimal recovery](NoisyTrace.lean) · [Verification](verification.txt) · [Numerical tests](recovery_test.py)
+[Lean-DDM](../../README.md) · [52 source passages](Sources.md) · [Source records](sources.json) · [Two-way transfer](TraceReturn.lean) · [Optimal recovery](NoisyTrace.lean) · [Verification](verification.txt) · [Numerical tests](recovery_test.py) · [40 direct citations](CitationPaths.md) · [BibTeX](references.bib)
 
 An interface can conserve discrete work while losing almost all of a displacement mode. In a square array of $20\times20$ cells, reverse the diagonals in exactly half the cells. Alternating rows and a contiguous half have the same number of changes. With an additive error budget of $0.005$ in the target mass norm and a unit source ball, the smallest achievable worst-case error is about **0.01983** for the alternating rows and **1** for the contiguous half. In the latter example, two opposite unit displacements can produce the very same observation.
 

@@ -1,6 +1,6 @@
 # Source passages and their mathematical scope
 
-[Recovery theorem](README.md) · [Machine-readable records](sources.json) · [Earlier classical index](../../References/ClassicIndex.md) · [Proof dependencies](audit.json)
+[Recovery theorem](README.md) · [Machine-readable records](sources.json) · [Earlier classical index](../../References/ClassicIndex.md) · [Proof dependencies](audit.json) · [40 direct citations](CitationPaths.md) · [BibTeX](references.bib)
 
 This register compares 52 distinct works with Lean-DDM. Each entry gives the passage consulted, its hypotheses or construction, and the precise reason it matters here. The notes reflect selected passages. We retained SHA-256 fingerprints for 48 PDFs, including two scans. Four records use online passages. The year identifies the edition cited, which can differ from the first preprint date. No paper is counted twice for its journal and preprint versions.
 
@@ -332,7 +332,7 @@ A compatibility identity allows restriction of powers and identifies the two aff
 [`DDM.PatchSupport.complete_spectrum`](../Localization/README.md?plain=1#L1063) — A local Schur elimination that preserves a transfer spectrum alone gives no such intertwining for a preconditioned PDE system.
 
 <a id="layers"></a>
-### A. Viguerie, S. Bertoluzza and A. Veneziani (2021)
+### A. Viguerie, S. Bertoluzza, A. Veneziani and F. Auricchio (2021)
 [A theoretical and numerical analysis of a Dirichlet–Neumann domain decomposition method for diffusion problems in heterogeneous media](https://arxiv.org/pdf/2111.11085v1#page=9)  
 *Equations (42)–(43) and numerical discussion on PDF p. 13*
 

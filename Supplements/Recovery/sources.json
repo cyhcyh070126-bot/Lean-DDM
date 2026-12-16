@@ -625,7 +625,7 @@
     {
       "id": "layers",
       "group": "Iteration error, inexact solves and interface reaction",
-      "author": "A. Viguerie, S. Bertoluzza and A. Veneziani",
+      "author": "A. Viguerie, S. Bertoluzza, A. Veneziani and F. Auricchio",
       "title": "A theoretical and numerical analysis of a Dirichlet–Neumann domain decomposition method for diffusion problems in heterogeneous media",
       "year": 2021,
       "link": "https://arxiv.org/pdf/2111.11085v1#page=9",
