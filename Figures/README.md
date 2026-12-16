@@ -11,6 +11,7 @@ Each row below separates the computation used to draw a figure from its mathemat
 | 3. [Relaxation and norms](relaxation.svg) | [Condensed rods](../Experiments/results.json), endpoint envelope and a two-coordinate recurrence | [Layers](../DDM/Layers.lean) · [Contrast](../DDM/Contrast.lean) · [SharpDN](../DDM/SharpDN.lean) · [MetricExample](../DDM/MetricExample.lean) |
 | 4. [Projection rates](projections.svg) | Two-dimensional projections and orthogonal finite sums | [Planes](../DDM/Planes.lean) · [Slow](../DDM/Slow.lean) |
 | 5. [Learned reactions](learned.svg) | [Fixed-mesh training](../Experiments/trace_operator.py) and [reference histories](../Experiments/trace_results.json) | [Conditional energy bounds](../DDM/MatrixEnergy.lean) · [Refresh](../DDM/Refresh.lean) |
+| 6. [First GMRES step](transfer.svg) | [775 rational comparisons](../Supplements/Atlas/overlap.csv) on 155 geometries | [Minimizers](../Supplements/Atlas/OverlapFit.lean) · [Sharp endpoints and refinement](../Supplements/Atlas/OverlapBounds.lean) |
 
 ## Reproduction from the repository root
 
@@ -21,6 +22,8 @@ python -m pip install -r Figures/requirements.txt
 python Experiments/check.py --check
 python Experiments/trace_operator.py --check
 python Figures/render.py --test
+python Supplements/Atlas/overlap.py
+python Figures/transfer.py
 ```
 
 * `python Figures/overlap.py --check` runs the finite element study alone. CSV comparisons use relative tolerance $10^{-9}$ and absolute tolerance $3\times10^{-12}$.
@@ -100,3 +103,15 @@ Every finite truncation has a geometric bound. The quantifier over arbitrary nul
 ## 5. A fixed-grid learned reaction
 
 The renderer reuses the [experiment code](../Experiments/trace_operator.py) to assemble the two stiffness matrices and reconstruct the reference field. It refits the same seed and checks the four iteration histories. Panel (b) plots each signed component of $\widehat r(z)-Dz$ as a percentage of $\|Dz\|_2$. Panels (c) and (d) use the stored trajectories. See the [training protocol](../Experiments/README.md) for residual normalization, fallback decisions, model limitations and tolerances.
+
+## 6. First step of restricted Schwarz GMRES
+
+[![Ratio of the full first step to the interface step under two overlap schedules](transfer.svg)](transfer.png)
+
+[Derivation](../Supplements/Atlas/Transfer.md#3-an-arbitrary-overlap-on-a-one-dimensional-grid) · [Vector figure](transfer.svg) · [600 dpi](transfer.png) · [Renderer](transfer.py) · [Exact arithmetic](../Supplements/Atlas/overlap.py)
+
+Each schematic uses 16 interior nodes. Each row shows one patch. The shaded nodes belong to both patch interiors. Each open diamond on one patch supplies a Dirichlet value to the other patch, marked by the vertically aligned diamond. The plotted input pair gives the two entries of the preconditioned residual. All other entries vanish.
+
+Panel (a) uses $k=m-1$, so the overlap contains two nodes for every mesh. Panel (b) uses $k=m/2$, so half the interior nodes are shared. The panels have different logarithmic vertical ranges. In (a), the symmetric curve drops fastest because $L-k=3$ stays fixed under refinement. In (b), $L-k=m+1$ grows with the grid. The antisymmetric numerator $(L+k)^2$ is the same for both schedules.
+
+Run `python Figures/transfer.py --write` to regenerate this pair of files. Without flags, the script checks all 775 rational ratios and the shared node counts, renders the two panels in memory and checks their labels and SVG dimensions. The 48 markers use exact tabulated values at powers of two. The curves evaluate the derived formula at even half-sizes. Markers shrink where two curves nearly coincide. The plot uses STIX General and a shared legend.

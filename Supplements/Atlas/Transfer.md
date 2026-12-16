@@ -107,6 +107,14 @@ $$
 
 The upper bound is useful asymptotically. For small grids use the sharp endpoints. `any_schedule` proves that for **every** admissible sequence of transfer indices and load pairs the step ratio tends to zero while the optimal full squared residual divided by the initial squared residual tends to one. The test loads remain supported on two transfer nodes. This restriction precludes an inference for arbitrary full loads or smooth continuum data.
 
+### Two overlap schedules
+
+[![Patch geometry and the first GMRES coefficient ratio under two choices of overlap](../../Figures/transfer.svg)](../../Figures/README.md#6-first-step-of-restricted-schwarz-gmres)
+
+**Figure.** Gray bands show the shared interiors on a 16-node grid. The diamond pairs mark the two transfer locations. Panel (a) keeps two nodes shared. Panel (b) keeps half of all interior nodes shared. The vertical axes have different logarithmic ranges. The markers come from independent patch solves. The curves use the formula above.
+
+At 1,024 interior nodes in (a), the symmetric pair gives $9/44609288$ and the antisymmetric pair gives $1050625/45659904$. Changing the sign of a single trace entry multiplies the step ratio by more than 100,000. The ratio compares two **coefficients** at the first iteration. It does not measure the error in the reconstructed field.
+
 ## 4. Why the first step does not determine termination
 
 Let $J=ER$, $T=RE$ and $\theta=(k/L)^2<1$. Then $T^2=\theta I$ and $J^3=\theta J$. Two exact corrections are
