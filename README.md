@@ -4,7 +4,7 @@ How do we know that local solves recover the global finite element field? On one
 
 **Lean-DDM** develops the mathematics of Schwarz iteration, transmission conditions and subspace correction in Lean 4 and Mathlib. The proofs specify the assumptions behind convergence and stopping tests. The numerical experiments check what happens on a given mesh when those assumptions or the measured quantities change.
 
-[Full-field comparison](#three-reconstructions-against-one-global-solve) · [Refinement and modes](#when-the-sweep-counts-change) · [Stopping theorem](#a-stopping-rule-that-accounts-for-overlap) · [Matched FE–NO test](#a-learned-reaction-on-the-same-poisson-problem) · [Inexact fields](#what-the-interface-test-can-miss) · [Accept or fall back](#accepting-a-learned-field-or-taking-an-fe-step) · [Sharp rate](#the-exact-rate-with-a-common-subspace) · [Assembled Schur system](#when-local-stiffness-matrices-are-singular) · [Sharp residual bound](#a-sharp-bound-using-the-uncondensed-residuals) · [Local checks](#checking-the-bound-without-forming-a-schur-matrix) · [Four pieces](#four-pieces-and-one-curvature-measurement) · [Automatic weights](#choosing-residual-weights-automatically) · [Elasticity](#why-a-floating-subdomain-can-pass-the-energy-test) · [Output error](#when-a-displacement-or-stress-is-accurate-enough) · [Inexact patches](#how-early-can-the-local-solves-stop) · [Certified updates](#when-a-local-correction-is-itself-inexact) · [Nonmatching traces](#nonlinear-coupling-on-nonmatching-meshes) · [Elasticity](#can-we-trust-a-predicted-stress-field) · [FETI](#floating-subdomains-and-the-feti-projection) · [BDDC](#bddc-and-feti-dp-at-eigenvalue-one) · [Additional proofs](#replaying-the-additional-proofs) · [Disk and square](#schwarz-on-a-disk-and-a-square) · [Interface losses](#which-interface-losses-detect-a-wrong-field) · [Switching test](#when-stable-robin-steps-become-unstable) · [Transmission proofs](#replaying-the-transmission-proofs) · [Coarse correction](#what-one-coarse-function-changes) · [Many subdomains](#why-more-subdomains-need-a-coarse-solve) · [Five mesh sizes](#global-fem-and-two-reconstructions) · [Inexact XZ](#when-approximate-local-solves-still-contract) · [Mesh and XZ proofs](#replaying-the-mesh-and-inexact-proofs) · [Interface weights](#how-interface-weights-affect-three-solvers) · [Two-square test](#a-two-dimensional-interface-check) · [Weight proofs](#replaying-the-interface-weight-proofs) · [Proof atlas](#from-classical-sources-to-lean-declarations) · [Verification](Verification/README.md)
+[Full-field comparison](#three-reconstructions-against-one-global-solve) · [Refinement and modes](#when-the-sweep-counts-change) · [Stopping theorem](#a-stopping-rule-that-accounts-for-overlap) · [Matched FE–NO test](#a-learned-reaction-on-the-same-poisson-problem) · [Inexact fields](#what-the-interface-test-can-miss) · [Accept or fall back](#accepting-a-learned-field-or-taking-an-fe-step) · [Sharp rate](#the-exact-rate-with-a-common-subspace) · [Assembled Schur system](#when-local-stiffness-matrices-are-singular) · [Sharp residual bound](#a-sharp-bound-using-the-uncondensed-residuals) · [Local checks](#checking-the-bound-without-forming-a-schur-matrix) · [Four pieces](#four-pieces-and-one-curvature-measurement) · [Automatic weights](#choosing-residual-weights-automatically) · [Elasticity](#why-a-floating-subdomain-can-pass-the-energy-test) · [Output error](#when-a-displacement-or-stress-is-accurate-enough) · [Inexact patches](#how-early-can-the-local-solves-stop) · [Certified updates](#when-a-local-correction-is-itself-inexact) · [Refinement proofs](#what-survives-mesh-refinement) · [Nonmatching traces](#nonlinear-coupling-on-nonmatching-meshes) · [Elasticity](#can-we-trust-a-predicted-stress-field) · [FETI](#floating-subdomains-and-the-feti-projection) · [BDDC](#bddc-and-feti-dp-at-eigenvalue-one) · [Additional proofs](#replaying-the-additional-proofs) · [Disk and square](#schwarz-on-a-disk-and-a-square) · [Interface losses](#which-interface-losses-detect-a-wrong-field) · [Switching test](#when-stable-robin-steps-become-unstable) · [Transmission proofs](#replaying-the-transmission-proofs) · [Coarse correction](#what-one-coarse-function-changes) · [Many subdomains](#why-more-subdomains-need-a-coarse-solve) · [Five mesh sizes](#global-fem-and-two-reconstructions) · [Inexact XZ](#when-approximate-local-solves-still-contract) · [Mesh and XZ proofs](#replaying-the-mesh-and-inexact-proofs) · [Interface weights](#how-interface-weights-affect-three-solvers) · [Two-square test](#a-two-dimensional-interface-check) · [Weight proofs](#replaying-the-interface-weight-proofs) · [Proof atlas](#from-classical-sources-to-lean-declarations) · [Verification](Verification/README.md)
 
 **Why check the whole exchange?** [Two exact subdomain solves](#two-stable-choices-that-diverge-in-alternation) can satisfy their transmitted conditions at every step and still diverge. The [disk and square](#schwarz-on-a-disk-and-a-square) give a complementary example where geometry alone yields a uniform contraction. Both results include the derivations and [replayable Lean proofs](#replaying-the-transmission-proofs).
 
@@ -1085,6 +1085,47 @@ Can we still certify an output if we also stop the residual correction early? On
 **How reliable must a supplied load be?** In a separate test we deliberately omit a vertical tip force of $0.001$ from the estimator. Accounting for it still certifies the element stress at tolerance $0.01$. The displacement check becomes inconclusive. The [proved allowance](Supplements/Defects/README.md#how-much-to-allow-for-a-force-error) requires an independent force error budget.
 
 We also revisit the CG counterexample. [Shared search directions](Supplements/Defects/README.md#three-choices-of-directions) keep the intervals nested but can make slow progress. With conjugacy in the estimator's quadratic form and a spanning list, the final interval matches the exact patch interval. The [proof and reproduction guide](Supplements/Defects/README.md#replay-from-the-markdown) covers 67 named theorems in four modules.
+
+## What survives mesh refinement?
+
+**Matching every node can still lose an entire mode in the limit.** Two P2 surface meshes can share the locations of every vertex and edge midpoint while using opposite diagonals. The [cell calculation and assembled proof](Supplements/Refinement/README.md#what-goes-wrong-on-opposite-diagonals) give a two-sided estimate on an $N$ by $N$ rectangular array with zero traces at the two horizontal ends. Write $\beta_t$ for the smallest transmitted-to-original $L^2$ norm ratio when a fraction $t$ of the nodal copy is mixed with the variational projection.
+
+```math
+\frac{t}{2}+\frac{1-t}{160N^2}
+\;\le\;\beta_t\;\le\;
+\sqrt{8t^2+\frac{576000(1-t)^2}{N^4}},
+\qquad N\ge3,\quad 0\le t\le1.
+```
+
+![Minimum transmitted norm on opposite quadratic meshes and the same ratios divided by the two contributing scales](Supplements/Refinement/rates.svg)
+
+At $t=0$ the worst ratio has **exact order** $N^{-2}$. At $N=96$ its numerical estimate is 0.00006177. A fixed share $t=1/8$ gives 0.12504 on the same grid. [The lower bound](Supplements/Refinement/README.md#the-matching-lower-bound) holds for every trial, and [the upper bound](Supplements/Refinement/README.md#what-happens-on-a-square-as-both-directions-refine) comes from an explicit oscillatory field. These statements use the specified grid and mass norms.
+
+### Can the iteration stop at the wrong field?
+
+![A global FE reference and two coupled fields with their residual and strain histories](Supplements/Refinement/strips.svg)
+
+In a three-strip test a network takes boundary displacement samples and predicts the interior displacement correction. We trained it on nonlinear FE solutions. **All 96 residual-only runs using balanced stresses stopped, and none met the full strain target.** All 96 guarded runs met it, with frequent FE fallback. [Local correction and a rechecked IQN step](Supplements/Refinement/README.md#local-repair-and-iqn-ils) give another route. On fresh loads the improved network still needed 4.17% more local checks than classical harmonic transport.
+
+For [centered material increments](Supplements/Refinement/README.md#constitutive-assumptions) with common centre $m$ and radius $r<m$, normalize interface data using the assembled harmonic energy. Let $v$ be the balanced force residual and $g$ the constitutive defect. The [error certificate](Supplements/Refinement/README.md#a-computable-certificate) controls both trace and full weighted strain errors. For a continuing step choose $r<c<m$.
+
+```math
+\|e_{\rm trace}\|\le \|e_{\rm strain}\|\le \frac{\|v\|+\|g\|}{m-r},
+\qquad
+(m+c)\|g\|\le(c-r)\|v\|
+\ \Longrightarrow\
+\|e_{\rm trace}^{+}\|\le \frac{c}{m}\|e_{\rm trace}\|.
+```
+
+The factor is uniform over admissible discrete systems with the stated normalization. The proof makes no claim about the cost of applying the inverse reference operator, a continuum error rate, or convergence of an arbitrary learned solver.
+
+### A public checkpoint on a three-dimensional tube
+
+![Global quadratic FE field, independent hybrid reconstruction and error on a quarter tube, with iteration histories](Supplements/Refinement/tube.svg)
+
+The [independent tube test](Supplements/Refinement/README.md#a-three-dimensional-checkpoint-test) uses published meshes and weights. Depth-eight IQN takes the P2 run from 118 updates to 24. At a relative fixed-point residual of $7.13\times10^{-8}$, the trace error is **2.094%** and the reaction imbalance recomputed with two FE solves is **23.16%** of the reference inner reaction norm. The two meshes share 15,741 quadratic node locations and no common triangular faces. [Testing the two transfers](Supplements/Refinement/README.md#the-two-interface-meshes) and [perturbing omitted sensors](Supplements/Refinement/README.md#what-the-sensor-ordering-hides) distinguish transmission, representation and iteration errors.
+
+[Read the derivations](Supplements/Refinement/README.md) · [196 named Lean theorems in 27 modules](Supplements/Refinement/README.md#formal-inventory) · [Replay the proofs, training and experiments](Supplements/Refinement/README.md#reproduce-this-study) · [Literature and limitations](Supplements/Refinement/README.md#literature-and-scope)
 
 ## Nonlinear coupling on nonmatching meshes
 
