@@ -1,0 +1,67 @@
+replaying TraceReturn
+Audited 11 declarations in TraceReturn.
+'DDM.TraceReturn.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceReturn.work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceReturn.equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceReturn.psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceReturn.floor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceReturn.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceReturn.sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceReturn.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NoisyTrace
+Audited 13 declarations in NoisyTrace.
+'DDM.NoisyTrace.Safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NoisyTrace.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NoisyTrace.achievable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NoisyTrace.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NoisyTrace.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NoisyTrace.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NoisyTrace.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NoisyTrace.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NoisyTrace.invertible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NoisyTrace.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NoisyTrace.minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NoisyTrace.localized_minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+{'TraceReturn': {'sha256': 'bec4db3696e9bef50a539b4afb0668c73f3f7c3a1b353701fa2cd97e915b8e61', 'named': 8, 'theorems': 7, 'exported': 11}, 'NoisyTrace': {'sha256': '90f1e019dc16054b08d24deeb28407a1ac391274c18a307d161c0a000c4230d1', 'named': 12, 'theorems': 9, 'exported': 13}} ['Classical.choice', 'Quot.sound', 'propext'] 130 project references
+nodes 2883 pairs 11915 body 10940 type 5305 self 17 cross 484
+DDM.RunOrder.optimal_order -> DDM.Anchored.optimal_order -> DDM.MixedBound.quadratic_decay
+DDM.RunOrder.optimal_order -> DDM.RunOrder.lower -> DDM.RunStability.uniform -> DDM.RunStability.telescope -> DDM.RunStability.local_step -> DDM.RunWeight.reversed -> DDM.RunWeight.transition
+DDM.RunStability.localized -> DDM.RunStability.uniform -> DDM.RunStability.telescope -> DDM.RunStability.local_step -> DDM.RunWeight.reversed -> DDM.RunWeight.transition -> DDM.RunWeight.young
+DDM.RunStability.uniform -> DDM.RunStability.telescope -> DDM.RunLength.shortest
+DDM.RunStability.uniform -> DDM.RunStability.telescope -> DDM.RunStability.local_step -> DDM.RunWeight.reversed -> DDM.Anchored.local_bound -> DDM.Anchored.local_identity
+DDM.RunStability.uniform -> DDM.RunStability.telescope -> DDM.RunStability.local_step -> DDM.RunWeight.matching -> DDM.Alternating.corner
+DDM.DiagonalPatch.sharp -> DDM.DiagonalPatch.work -> DDM.TraceTables.cross_form
+DDM.DiagonalPatch.sharp -> DDM.DiagonalPatch.masses -> DDM.CellTransfer.definite -> DDM.CellTransfer.detected
+DDM.DiagonalPatch.sharp -> DDM.DiagonalPatch.masses -> DDM.TracePositive.left_pos -> DDM.TracePositive.mass_zero -> DDM.TracePositive.separates
+DDM.DiagonalPatch.sharp -> DDM.TraceRatio.exact_threshold -> DDM.TraceRatio.pairing_iff
+DDM.DiagonalPatch.spectrum -> DDM.PatchSupport.complete_spectrum -> DDM.PatchSpectrum.spectrum_split -> DDM.CommonBlock.simultaneous
+DDM.LeastMode.localized_root -> DDM.LeastMode.smallest_root -> DDM.LeastMode.attained -> DDM.SharpDN.extrema
+DDM.PatchSupport.reduction_exists -> DDM.PatchSupport.reduced_definite -> DDM.CommonBlock.reduced_pos -> DDM.Schur.positive
+DDM.PatchSupport.transfer -> DDM.PatchMinimum.local_min -> DDM.PatchMinimum.squared -> DDM.PatchMinimum.inf_sup -> DDM.TraceRatio.pairing_iff -> DDM.Equilibration.q_cauchy
+DDM.PatchSupport.complete_spectrum -> DDM.PatchSpectrum.spectrum_split -> DDM.CommonBlock.simultaneous
+DDM.Alternating.uniform -> DDM.Alternating.column -> DDM.Alternating.cell_step -> DDM.Anchored.local_bound -> DDM.Anchored.local_identity
+DDM.BlendRate.necessary_share -> DDM.BlendRate.upper_rate -> DDM.MixedBound.quadratic_decay -> DDM.MixedBound.global_bound -> DDM.MixedBound.combine -> DDM.Taper.telescoping -> DDM.Taper.difference -> DDM.Taper.expansion
+DDM.BlendRate.lower_rate -> DDM.Anchored.assembled -> DDM.Anchored.column_bound -> DDM.Anchored.vertical
+DDM.Anchored.optimal_order -> DDM.MixedBound.quadratic_decay
+DDM.Anchored.optimal_order -> DDM.Anchored.lower -> DDM.Anchored.same_test -> DDM.Anchored.assembled -> DDM.Anchored.column_bound -> DDM.Anchored.local_bound -> DDM.Anchored.local_identity
+DDM.TrialAudit.terminates -> DDM.TrialAudit.prior -> DDM.SafeStep.certified_step -> DDM.Inversion.ptolemy
+DDM.MixedBound.quadratic_decay -> DDM.MixedBound.global_bound -> DDM.MixedBound.combine -> DDM.Taper.telescoping -> DDM.Taper.difference -> DDM.Taper.expansion
+DDM.SideEstimate.sandwich -> DDM.SideEstimate.surface -> DDM.Cancellation.twice -> DDM.Cancellation.one_column -> DDM.CrossedTrace.cancel -> DDM.CrossedCell.split
+DDM.RadialLaw.centered_blocks -> DDM.RadialLaw.firm_each -> DDM.RadialLaw.firm_clip -> DDM.RadialLaw.normal
+DDM.HybridSolve.certified -> DDM.HybridSolve.exists_execution -> DDM.HybridSolve.local_output -> DDM.FiniteExit.finite_local -> DDM.FiniteExit.local_rate -> DDM.LocalRepair.contraction -> DDM.Equilibration.repair_min
+DDM.SafeStep.history -> DDM.SafeStep.guarded_proposal -> DDM.SafeStep.certified_step -> DDM.Inversion.ptolemy
+DDM.CrossedTrace.no_uniform -> DDM.CrossedTrace.fails -> DDM.CrossedTrace.small_pairing -> DDM.CrossedTrace.inf_sup_upper -> DDM.CrossedTrace.total -> DDM.CrossedTrace.column -> DDM.CrossedTrace.cancel -> DDM.CrossedCell.split
+DDM.TraceBlend.uniform -> DDM.TraceBlend.lower_bound -> DDM.TraceBlend.diagonal -> DDM.TraceBlend.nonnegative -> DDM.TraceBlend.compatible -> DDM.TraceBlend.cross_identity
+DDM.PatchLoss.failure -> DDM.FreeTrace.nonunique -> DDM.FreeTrace.hidden
+DDM.FreeTrace.solve_all -> DDM.FreeTrace.solve -> DDM.SecantLaw.law_solve
+DDM.FreeTrace.stopping -> DDM.FreeTrace.inexact_step -> DDM.CoupledGuard.gap_estimates -> DDM.NonlinearPorts.gap_bounds
+DDM.MortarBounds.mortar_cover -> DDM.MortarBounds.stable -> DDM.MortarBounds.mass_split -> DDM.MortarWork.mass_equation
+DDM.MortarBounds.selective_stop -> DDM.CoupledGuard.certified_history -> DDM.FieldStop.geometric_stop
+DDM.CoupledGuard.first_stop -> DDM.CoupledGuard.certified_history -> DDM.CoupledGuard.reliable -> DDM.CoupledGuard.gap_estimates -> DDM.NonlinearPorts.gap_bounds
+DDM.TraceAssembly.full_solve -> DDM.TraceAssembly.recover -> DDM.TraceAssembly.local_exists -> DDM.NonlinearPorts.solve_interior -> DDM.SecantLaw.law_solve
+DDM.TraceAssembly.layered_work -> DDM.MortarWork.staged_work
+DDM.TrialGuard.arbitrary_history -> DDM.TrialGuard.accelerated_step -> DDM.ReactionGuard.guarded_step -> DDM.MatrixEnergy.matched_step
+DDM.TrialGuard.arbitrary_history -> DDM.ReactionGuard.reliable -> DDM.WeakReaction.split_error -> DDM.WeakReaction.interior_work -> DDM.Substructure.scatter
+DDM.FaceObstruction.cannot_converge -> DDM.FaceObstruction.energy_lower -> DDM.Equilibration.q_cauchy
+DDM.NoisyTrace.localized_minimax -> DDM.NoisyTrace.minimax -> DDM.NoisyTrace.lower -> DDM.NoisyTrace.witness -> DDM.TraceReturn.minimum -> DDM.SharpDN.extrema
+Both replays and the graph check passed.

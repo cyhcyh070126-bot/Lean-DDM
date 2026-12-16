@@ -1,0 +1,825 @@
+{
+  "modules": {
+    "TraceReturn": {
+      "sha256": "bec4db3696e9bef50a539b4afb0668c73f3f7c3a1b353701fa2cd97e915b8e61",
+      "named": 8,
+      "theorems": 7,
+      "exported": 11
+    },
+    "NoisyTrace": {
+      "sha256": "90f1e019dc16054b08d24deeb28407a1ac391274c18a307d161c0a000c4230d1",
+      "named": 12,
+      "theorems": 9,
+      "exported": 13
+    }
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "statements": {
+    "DDM.TraceReturn.cycle": "{I : Type} → [Fintype I] → [DecidableEq I] → Matrix I I ℝ → Matrix I I ℝ → Matrix I I ℝ → (I → ℝ) → I → ℝ",
+    "DDM.TraceReturn.equation": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {B : Matrix I I ℝ},\n  B.PosDef →\n    ∀ (A C : Matrix I I ℝ) (x : I → ℝ), B.mulVec (DDM.TraceReturn.cycle A B C x) = (DDM.TraceRatio.gram A C).mulVec x",
+    "DDM.TraceReturn.floor_bound": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {A B : Matrix I I ℝ} [Nonempty I],\n  A.PosDef →\n    B.PosDef → ∀ (C : Matrix I I ℝ), DDM.TraceRatio.Bound B (DDM.TraceRatio.gram A C) (DDM.TraceRatio.gain A B C ^ 2)",
+    "DDM.TraceReturn.minimum": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {A B : Matrix I I ℝ} [Nonempty I],\n  A.PosDef →\n    B.PosDef → ∀ (C : Matrix I I ℝ), ∃ u, u ≠ 0 ∧ DDM.TraceReturn.cycle A B C u = DDM.TraceRatio.gain A B C ^ 2 • u",
+    "DDM.TraceReturn.psd": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {A : Matrix I I ℝ},\n  A.PosDef → ∀ (C : Matrix I I ℝ), (DDM.TraceRatio.gram A C).PosSemidef",
+    "DDM.TraceReturn.repeated": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {A B : Matrix I I ℝ} [Nonempty I],\n  A.PosDef →\n    B.PosDef →\n      ∀ (C : Matrix I I ℝ) (n : ℕ),\n        (∀ (x : I → ℝ),\n            ((DDM.TraceRatio.gain A B C ^ 2) ^ 2) ^ n * DDM.MatrixEnergy.Q B x ≤\n              DDM.MatrixEnergy.Q B ((DDM.TraceReturn.cycle A B C)^[n] x)) ∧\n          ∃ u, u ≠ 0 ∧ (DDM.TraceReturn.cycle A B C)^[n] u = (DDM.TraceRatio.gain A B C ^ 2) ^ n • u",
+    "DDM.TraceReturn.sharp_bound": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {A B : Matrix I I ℝ} [Nonempty I],\n  A.PosDef →\n    B.PosDef →\n      ∀ (C : Matrix I I ℝ) (x : I → ℝ),\n        (DDM.TraceRatio.gain A B C ^ 2) ^ 2 * DDM.MatrixEnergy.Q B x ≤\n          DDM.MatrixEnergy.Q B (DDM.TraceReturn.cycle A B C x)",
+    "DDM.TraceReturn.work": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {A B : Matrix I I ℝ},\n  A.PosDef →\n    B.PosDef →\n      ∀ (C : Matrix I I ℝ) (x y : I → ℝ),\n        y ⬝ᵥ B.mulVec (DDM.TraceReturn.cycle A B C x) =\n          (DDM.MortarWork.project A C).mulVec y ⬝ᵥ A.mulVec ((DDM.MortarWork.project A C).mulVec x)",
+    "DDM.NoisyTrace.Safe": "{I : Type} →\n  [Fintype I] → [DecidableEq I] → Matrix I I ℝ → Matrix I I ℝ → Matrix I I ℝ → ℝ → ((I → ℝ) → I → ℝ) → ℝ → Prop",
+    "DDM.NoisyTrace.achievable": "{I : Type} → [Fintype I] → [DecidableEq I] → Matrix I I ℝ → Matrix I I ℝ → Matrix I I ℝ → ℝ → Set ℝ",
+    "DDM.NoisyTrace.budget": "∀ {d : ℝ} (s : ℝ),\n  0 ≤ s → 0 ≤ d → 0 ≤ DDM.NoisyTrace.level s d ∧ DDM.NoisyTrace.level s d ≤ 1 ∧ s * DDM.NoisyTrace.level s d ≤ d",
+    "DDM.NoisyTrace.invertible": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {A B : Matrix I I ℝ} [Nonempty I],\n  A.PosDef → B.PosDef → ∀ (C : Matrix I I ℝ), 0 < DDM.TraceRatio.gain A B C ^ 2 → IsUnit (DDM.MortarWork.project A C)",
+    "DDM.NoisyTrace.level": "ℝ → ℝ → ℝ",
+    "DDM.NoisyTrace.localized_minimax": "∀ {X Y K : Type} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Fintype K] [inst_3 : DecidableEq X]\n  [inst_4 : DecidableEq Y] [Nonempty X] [Nonempty Y] {p : K → Fin 9 → Option (X ⊕ Y)} {f : K → Bool},\n  DDM.CellTransfer.Covers p →\n    DDM.DiagonalPatch.Active p f →\n      ∃ l r,\n        DDM.PatchSpectrum.factor (DDM.PatchSupport.reduced (DDM.DiagonalPatch.target p) (DDM.DiagonalPatch.target p))\n            l ∧\n          DDM.PatchSpectrum.factor\n              (DDM.PatchSupport.reduced (DDM.DiagonalPatch.target p) (DDM.DiagonalPatch.source p f)) r ∧\n            ∀ (e : ℝ),\n              0 ≤ e →\n                IsLeast\n                  (DDM.NoisyTrace.achievable (DDM.DiagonalPatch.target p) (DDM.DiagonalPatch.source p f)\n                    (DDM.DiagonalPatch.mixed p f) e)\n                  (DDM.NoisyTrace.level\n                    (min 1\n                        (DDM.PatchSpectrum.least\n                          (DDM.PatchSpectrum.white l\n                            (DDM.PatchSupport.reduced (DDM.DiagonalPatch.target p) (DDM.DiagonalPatch.mixed p f)) r)) ^\n                      2)\n                    e)",
+    "DDM.NoisyTrace.lower": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {A B : Matrix I I ℝ} {d r : ℝ} [Nonempty I],\n  A.PosDef →\n    B.PosDef →\n      0 ≤ d →\n        ∀ (C : Matrix I I ℝ),\n          r ∈ DDM.NoisyTrace.achievable A B C d → DDM.NoisyTrace.level (DDM.TraceRatio.gain A B C ^ 2) d ≤ r",
+    "DDM.NoisyTrace.minimax": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {A B : Matrix I I ℝ} {d : ℝ} [Nonempty I],\n  A.PosDef →\n    B.PosDef →\n      0 ≤ d →\n        ∀ (C : Matrix I I ℝ),\n          IsLeast (DDM.NoisyTrace.achievable A B C d) (DDM.NoisyTrace.level (DDM.TraceRatio.gain A B C ^ 2) d)",
+    "DDM.NoisyTrace.opposite": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {A B : Matrix I I ℝ} {d r : ℝ},\n  B.PosDef →\n    ∀ {C : Matrix I I ℝ} {D : (I → ℝ) → I → ℝ},\n      DDM.NoisyTrace.Safe A B C d D r →\n        ∀ (x : I → ℝ),\n          DDM.MatrixEnergy.Q B x ≤ 1 →\n            DDM.MatrixEnergy.Q A ((DDM.MortarWork.project A C).mulVec x) ≤ d → DDM.MatrixEnergy.Q B x ≤ r",
+    "DDM.NoisyTrace.stable": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {A B : Matrix I I ℝ} [Nonempty I],\n  A.PosDef →\n    B.PosDef →\n      ∀ (C : Matrix I I ℝ) (x : I → ℝ),\n        DDM.TraceRatio.gain A B C ^ 2 * DDM.MatrixEnergy.Q B x ≤\n          DDM.MatrixEnergy.Q A ((DDM.MortarWork.project A C).mulVec x)",
+    "DDM.NoisyTrace.upper": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {A B : Matrix I I ℝ} {d : ℝ} [Nonempty I],\n  A.PosDef →\n    B.PosDef →\n      0 ≤ d →\n        ∀ (C : Matrix I I ℝ), DDM.NoisyTrace.level (DDM.TraceRatio.gain A B C ^ 2) d ∈ DDM.NoisyTrace.achievable A B C d",
+    "DDM.NoisyTrace.witness": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {A B : Matrix I I ℝ} [Nonempty I],\n  A.PosDef →\n    B.PosDef →\n      ∀ (C : Matrix I I ℝ) (r : ℝ),\n        0 ≤ r →\n          ∃ x,\n            DDM.MatrixEnergy.Q B x = r ∧\n              DDM.MatrixEnergy.Q A ((DDM.MortarWork.project A C).mulVec x) = DDM.TraceRatio.gain A B C ^ 2 * r"
+  },
+  "links": [
+    {
+      "user": "DDM.TraceRatio.gain.congr_simp",
+      "requires": "DDM.TraceRatio.gain",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.TraceReturn.cycle",
+      "requires": "DDM.MortarWork.project",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.cycle.congr_simp",
+      "requires": "DDM.TraceReturn.cycle",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.TraceReturn.cycle.eq_1",
+      "requires": "DDM.MortarWork.project",
+      "body": false,
+      "signature": true
+    },
+    {
+      "user": "DDM.TraceReturn.cycle.eq_1",
+      "requires": "DDM.TraceReturn.cycle",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.TraceReturn.equation",
+      "requires": "DDM.MortarWork.mass_equation",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.equation",
+      "requires": "DDM.MortarWork.project",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.equation",
+      "requires": "DDM.TraceRatio.gram",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.TraceReturn.equation",
+      "requires": "DDM.TraceRatio.gram.eq_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.equation",
+      "requires": "DDM.TraceReturn.cycle",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.TraceReturn.equation",
+      "requires": "DDM.TraceReturn.cycle.eq_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.floor_bound",
+      "requires": "DDM.TraceRatio.Bound",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.TraceReturn.floor_bound",
+      "requires": "DDM.TraceRatio.Pairing",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.floor_bound",
+      "requires": "DDM.TraceRatio.exact_threshold",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.floor_bound",
+      "requires": "DDM.TraceRatio.gain",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.TraceReturn.floor_bound",
+      "requires": "DDM.TraceRatio.gram",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.TraceReturn.floor_bound",
+      "requires": "DDM.TraceRatio.pairing_iff",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.minimum",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.minimum",
+      "requires": "DDM.MatrixEnergy.Q.eq_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.minimum",
+      "requires": "DDM.SharpDN.Ends",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.minimum",
+      "requires": "DDM.SharpDN.extrema",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.minimum",
+      "requires": "DDM.TraceRatio.Bound",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.minimum",
+      "requires": "DDM.TraceRatio.Pairing",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.minimum",
+      "requires": "DDM.TraceRatio.exact_threshold",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.minimum",
+      "requires": "DDM.TraceRatio.gain",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.TraceReturn.minimum",
+      "requires": "DDM.TraceRatio.gram",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.minimum",
+      "requires": "DDM.TraceRatio.pairing_iff",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.minimum",
+      "requires": "DDM.TraceRatio.pos",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.minimum",
+      "requires": "DDM.TraceReturn.cycle",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.TraceReturn.minimum",
+      "requires": "DDM.TraceReturn.equation",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.minimum",
+      "requires": "DDM.TraceReturn.floor_bound",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.minimum",
+      "requires": "DDM.TraceReturn.psd",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.psd",
+      "requires": "DDM.MortarWork.project",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.psd",
+      "requires": "DDM.TraceChange.projection",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.psd",
+      "requires": "DDM.TraceRatio.gram",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.TraceReturn.psd",
+      "requires": "DDM.TraceRatio.gram.eq_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.repeated",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.TraceReturn.repeated",
+      "requires": "DDM.MortarWork.project",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.repeated",
+      "requires": "DDM.TraceRatio.gain",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.TraceReturn.repeated",
+      "requires": "DDM.TraceReturn.cycle",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.TraceReturn.repeated",
+      "requires": "DDM.TraceReturn.minimum",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.repeated",
+      "requires": "DDM.TraceReturn.sharp_bound",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.sharp_bound",
+      "requires": "DDM.Equilibration.q_cauchy",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.sharp_bound",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.TraceReturn.sharp_bound",
+      "requires": "DDM.MatrixEnergy.nonneg",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.sharp_bound",
+      "requires": "DDM.TraceRatio.gain",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.TraceReturn.sharp_bound",
+      "requires": "DDM.TraceRatio.gram",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.sharp_bound",
+      "requires": "DDM.TraceRatio.pos",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.sharp_bound",
+      "requires": "DDM.TraceReturn.cycle",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.TraceReturn.sharp_bound",
+      "requires": "DDM.TraceReturn.equation",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.sharp_bound",
+      "requires": "DDM.TraceReturn.floor_bound",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.work",
+      "requires": "DDM.MortarWork.density_iff",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.work",
+      "requires": "DDM.MortarWork.project",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.TraceReturn.work",
+      "requires": "DDM.MortarWork.pullDensity",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.work",
+      "requires": "DDM.MortarWork.reverse_projection",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.TraceReturn.work",
+      "requires": "DDM.TraceReturn.cycle",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.Safe",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.Safe",
+      "requires": "DDM.MortarWork.project",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.achievable",
+      "requires": "DDM.NoisyTrace.Safe",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.achievable.congr_simp",
+      "requires": "DDM.NoisyTrace.achievable",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.budget",
+      "requires": "DDM.NoisyTrace.level",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.invertible",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.invertible",
+      "requires": "DDM.MortarWork.project",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.invertible",
+      "requires": "DDM.NoisyTrace.stable",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.invertible",
+      "requires": "DDM.TraceRatio.gain",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.invertible",
+      "requires": "DDM.TraceRatio.pos",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.localized_minimax",
+      "requires": "DDM.CellTransfer.Covers",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.localized_minimax",
+      "requires": "DDM.DiagonalPatch.Active",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.localized_minimax",
+      "requires": "DDM.DiagonalPatch.masses",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.localized_minimax",
+      "requires": "DDM.DiagonalPatch.mixed",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.localized_minimax",
+      "requires": "DDM.DiagonalPatch.source",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.localized_minimax",
+      "requires": "DDM.DiagonalPatch.support_pair",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.localized_minimax",
+      "requires": "DDM.DiagonalPatch.target",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.localized_minimax",
+      "requires": "DDM.NoisyTrace.achievable",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.localized_minimax",
+      "requires": "DDM.NoisyTrace.level",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.localized_minimax",
+      "requires": "DDM.NoisyTrace.minimax",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.localized_minimax",
+      "requires": "DDM.PatchSpectrum.factor",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.localized_minimax",
+      "requires": "DDM.PatchSpectrum.least",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.localized_minimax",
+      "requires": "DDM.PatchSpectrum.white",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.localized_minimax",
+      "requires": "DDM.PatchSupport.Local",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.localized_minimax",
+      "requires": "DDM.PatchSupport.reduced",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.localized_minimax",
+      "requires": "DDM.PatchSupport.reduction_exists",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.localized_minimax",
+      "requires": "DDM.TraceRatio.gain",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.lower",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.lower",
+      "requires": "DDM.MortarWork.project",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.lower",
+      "requires": "DDM.NoisyTrace.Safe",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.lower",
+      "requires": "DDM.NoisyTrace.achievable",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.lower",
+      "requires": "DDM.NoisyTrace.budget",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.lower",
+      "requires": "DDM.NoisyTrace.level",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.lower",
+      "requires": "DDM.NoisyTrace.opposite",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.lower",
+      "requires": "DDM.NoisyTrace.witness",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.lower",
+      "requires": "DDM.TraceRatio.gain",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.minimax",
+      "requires": "DDM.NoisyTrace.achievable",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.minimax",
+      "requires": "DDM.NoisyTrace.level",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.minimax",
+      "requires": "DDM.NoisyTrace.lower",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.minimax",
+      "requires": "DDM.NoisyTrace.upper",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.minimax",
+      "requires": "DDM.TraceRatio.gain",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.opposite",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.opposite",
+      "requires": "DDM.MatrixEnergy.Q.eq_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.opposite",
+      "requires": "DDM.MatrixEnergy.diff",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.opposite",
+      "requires": "DDM.MatrixEnergy.nonneg",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.opposite",
+      "requires": "DDM.MortarWork.project",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.opposite",
+      "requires": "DDM.NoisyTrace.Safe",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.stable",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.stable",
+      "requires": "DDM.MortarWork.project",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.stable",
+      "requires": "DDM.TraceRatio.gain",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.stable",
+      "requires": "DDM.TraceRatio.gram",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.stable",
+      "requires": "DDM.TraceRatio.gram_value",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.stable",
+      "requires": "DDM.TraceReturn.floor_bound",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.upper",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.upper",
+      "requires": "DDM.MatrixEnergy.Q.eq_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.upper",
+      "requires": "DDM.MortarWork.project",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.upper",
+      "requires": "DDM.NoisyTrace.Safe",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.upper",
+      "requires": "DDM.NoisyTrace.achievable",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.upper",
+      "requires": "DDM.NoisyTrace.invertible",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.upper",
+      "requires": "DDM.NoisyTrace.level",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.upper",
+      "requires": "DDM.NoisyTrace.stable",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.upper",
+      "requires": "DDM.TraceChange.onto",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.upper",
+      "requires": "DDM.TraceRatio.gain",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.witness",
+      "requires": "DDM.MatrixEnergy.Q",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.witness",
+      "requires": "DDM.MatrixEnergy.Q.eq_1",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.witness",
+      "requires": "DDM.MortarWork.project",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.witness",
+      "requires": "DDM.SharpDN.scale",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.witness",
+      "requires": "DDM.TraceRatio.gain",
+      "body": true,
+      "signature": true
+    },
+    {
+      "user": "DDM.NoisyTrace.witness",
+      "requires": "DDM.TraceRatio.gram",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.witness",
+      "requires": "DDM.TraceRatio.gram_value",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.witness",
+      "requires": "DDM.TraceRatio.pos",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.witness",
+      "requires": "DDM.TraceReturn.cycle",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.witness",
+      "requires": "DDM.TraceReturn.equation",
+      "body": true,
+      "signature": false
+    },
+    {
+      "user": "DDM.NoisyTrace.witness",
+      "requires": "DDM.TraceReturn.minimum",
+      "body": true,
+      "signature": false
+    }
+  ]
+}

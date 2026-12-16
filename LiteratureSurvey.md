@@ -4,6 +4,20 @@
 
 Start with the [classical reading guide](References/Classical.md) and the [74 statement groups](References/ClassicIndex.md). The guide follows the construction of [rectangular solutions, stopping bounds and layered transmission](References/Classical.md). A [comparison with Lean-PF](Blueprint/ResearchAudit.md) examines how the quantifiers in an asymptotic statement affect its interpretation.
 
+## From projection estimates to observation error
+
+The [passage register](Supplements/Recovery/Sources.md) links 52 works to 44 related Lean-DDM statements. It includes 48 PDF fingerprints and four web readings. The scope is selected passages. There is overlap with earlier readings. The [structured comparisons](Supplements/Recovery/sources.json) and [proof-term references](Supplements/Recovery/audit.json) have different meanings.
+
+| Question | Primary passages | What must be checked |
+| --- | --- | --- |
+| What does a Schwarz sweep project? | [Lions I](Supplements/Recovery/Sources.md#l1), [Xu](Supplements/Recovery/Sources.md#xu), [Xu and Zikatanov](Supplements/Recovery/Sources.md#xz) | The correction space, the order of application and the energy product. |
+| Which angle governs the quantity of interest? | [Knyazev et al.](Supplements/Recovery/Sources.md#kja), [Zhu and Knyazev](Supplements/Recovery/Sources.md#zk) | Persistent error and worst data loss select different ends of the spectrum. |
+| Which mortar quantity is controlled? | [Lamichhane](Supplements/Recovery/Sources.md#lam), [Arbogast et al.](Supplements/Recovery/Sources.md#kl), [Wohlmuth](Supplements/Recovery/Sources.md#w) | One projection, two complementary observations and a dual multiplier pairing have different inf-sup tests. |
+| Which operation returns interface data? | [Unger et al.](Supplements/Recovery/Sources.md#uh), [Kolev and Pazner](Supplements/Recovery/Sources.md#kp) | Identify loads, densities and primal fields before comparing an adjoint with a left inverse. |
+| Can a solver use more information? | [Foucart and Liao](Supplements/Recovery/Sources.md#fl2), [Degroote et al.](Supplements/Recovery/Sources.md#iqn), [Wang et al.](Supplements/Recovery/Sources.md#p2) | A decoder seeing one noisy trace has no independent residuals, subdomain solves or history. |
+
+The [specialization and proof](Supplements/Recovery/README.md) include a singular observation and a zero budget. No priority claim follows. One open extension uses the two-sided trace assumption in Arbogast et al., equation (2.5), to determine when the stacked observations restore a positive lower bound across meshes.
+
 ## From boundary problems to interface solvers
 
 | Date | Source and evidence | Role in Lean-DDM |
