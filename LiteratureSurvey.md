@@ -1,5 +1,13 @@
 # Literature survey and formalization choices
 
+[From Schwarz to learned solvers](Supplements/Atlas/README.md)
+
+## Permutation order and reduced residuals
+
+[Hu, Xu and Zikatanov, Theorems 1 and 4](https://arxiv.org/pdf/1810.04504#page=11) use the XZ identity for random permutations. The [variable-sweep proof](Supplements/Atlas/VariableSweep.md) uses a uniform deterministic bound. A probability average does not imply that bound.
+
+[Chaouqui et al., equation (3.3)](https://arxiv.org/pdf/2103.16999#page=5) and [Theorem 3.3 with the subsequent discussion](https://arxiv.org/pdf/2103.16999#page=7) separate Krylov-space correspondence from equality of iterates. The [four-node proof](Supplements/Atlas/KrylovTrace.md) constructs different first minimizers and gives a sufficient metric condition for agreement. This extends the reading of an existing source record.
+
 [Home](README.md) · [Reading records](References/reading.json) · [Citation data](References/history.json) · [Verified declarations](TheoremInventory.json)
 
 Start with the [classical reading guide](References/Classical.md) and the [74 statement groups](References/ClassicIndex.md). The guide follows the construction of [rectangular solutions, stopping bounds and layered transmission](References/Classical.md). A [comparison with Lean-PF](Blueprint/ResearchAudit.md) examines how the quantifiers in an asymptotic statement affect its interpretation.

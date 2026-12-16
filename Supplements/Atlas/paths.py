@@ -1,0 +1,167 @@
+"""Look up project declarations and test paths in Lean term bodies. Standard library only."""
+from collections import defaultdict, deque
+from pathlib import Path
+import argparse
+import csv
+import hashlib
+
+base = Path(__file__).resolve().parent
+repo = base.parents[1]
+
+def read(name):
+    with (base / name).open(encoding="utf8", newline="") as f:
+        return list(csv.DictReader(f))
+
+decls = {d["id"]: d for d in read("declarations.csv")}
+modules = {d["module"]: d for d in read("locations.csv")}
+parents = defaultdict(set)
+children = defaultdict(set)
+for row in read("dependencies.csv"):
+    a, b = row["prerequisite"], row["user"]
+    assert a in decls and b in decls
+    if row["in_body"] == "1" and a != b:
+        parents[b].add(a)
+        children[a].add(b)
+
+def location(k):
+    d = decls[k]
+    src = modules[d["module"]]
+    pos = int(src["offset"])
+    if d["module"] == "GridPatches":
+        assert src["source"] == "README.md"
+    line = int(d["module_line"] or 1) + pos
+    return src["source"] + "#L" + str(line)
+
+def proof(user, prerequisite):
+    back = {user: None}
+    todo = deque([user])
+    while todo:
+        x = todo.popleft()
+        if x == prerequisite:
+            result = []
+            while x is not None:
+                result.append(x)
+                x = back[x]
+            return result
+        for v in sorted(parents[x]):
+            if v not in back:
+                back[v] = x
+                todo.append(v)
+    return []
+
+def link(k):
+    return "[`"+k.removeprefix("DDM.")+"`](../../"+location(k)+")"
+
+# Each tuple names the result first and the prerequisite second.
+queries = {
+    "Harmonic functions and overlap": [
+        ("Rectangle.end_to_end", "Dirichlet.well_posed"),
+        ("Rectangle.end_to_end", "Maximum.compare_abs"),
+        ("DiskSquare.classical", "Disk.analytic"),
+        ("DiskSquare.classical", "DiskSquare.contraction"),
+        ("DiskSquare.inexact_uniform", "Error.tube"),
+        ("Chain.worst_orbit", "Chain.decompose"),
+        ("GridPatches.limit", "Chain.positive")],
+    "Products of projections and variable local solvers": [
+        ("Cyclic.halperin", "Projection.energy"),
+        ("XZ.identity", "Projection.energy"),
+        ("InexactXZ.identity", "Projection.weak_solution"),
+        ("VariableSweep.projection_iff", "InexactXZ.exact_budget"),
+        ("VariableSweep.limit_iff", "Projection.energy"),
+        ("VariableSweep.limit_iff", "Error.tube"),
+        ("VariableSweep.no_common_cost", "InexactXZ.norm_iff"),
+        ("VariableSweep.same_size", "VariableSweep.scalar_balance")],
+    "Condensation, coupling and residual search": [
+        ("Averaging.schur_transfer", "Schur.minimum"),
+        ("SharpDN.dirichlet_neumann", "Interface.balance_iff"),
+        ("Transmission.nn_range", "Poisson.equation"),
+        ("FieldsDN.full_error", "Schur.energy_split"),
+        ("FieldsDN.two_blocks", "Interface.recovered_reaction"),
+        ("NonlinearPorts.solve_interior", "SecantLaw.law_solve"),
+        ("LineFit.sharp", "LineBarrier.perpendicular"),
+        ("LineFit.sharp", "SharpDN.step_bound"),
+        ("WindowDN.converges", "SearchSpace.minimum_exists"),
+        ("WindowDN.converges", "SchurLine.decrease"),
+        ("HybridNewton.dn_inner", "HybridNewton.tangent")],
+    "Full and reduced Krylov spaces": [
+        ("KrylovTrace.matched", "KrylovTrace.powers"),
+        ("KrylovTrace.agreement", "KrylovTrace.restriction"),
+        ("KrylovTrace.different", "KrylovTrace.objectives"),
+        ("KrylovTrace.different", "KrylovTrace.action"),
+        ("KrylovTrace.Family.vanishes", "KrylovTrace.Family.squares"),
+        ("KrylovTrace.Family.four_nodes", "KrylovTrace.objectives")],
+    "Nonmatching traces and learned corrections": [
+        ("NoisyTrace.localized_minimax", "PatchSupport.reduction_exists"),
+        ("TraceReturn.repeated", "TraceRatio.exact_threshold"),
+        ("RunOrder.optimal_order", "MixedBound.quadratic_decay"),
+        ("CoupledSearch.via_transfer", "NoisyTrace.invertible"),
+        ("FieldStop.closed_loop", "Interface.balance_iff"),
+        ("OverlapMany.exact_iff", "Error.tube"),
+        ("LearnedCycle.witness", "LearnedCycle.alternating"),
+        ("LearnedCycle.witness", "OverlapStencil.stiffness")]
+}
+
+def rendered():
+    lines = ["# Paths through Lean proof terms", "",
+             "[Mathematical guide](README.md) · [Variable sweeps](VariableSweep.md) · [Dependency table](dependencies.csv)", "",
+             "Read left to right, from prerequisite to result. Each arrow records a constant used in the next declaration's body. "
+             "Breadth-first search selects one shortest path per query. Links go to the source line or, for generated constants without a source range, to the start of their module. "
+             "The `GridPatches` links open the original `Patches` block in the root README.", ""]
+    for title, cases in queries.items():
+        lines.extend(["## "+title,""])
+        for target, start in cases:
+            path = proof("DDM."+target, "DDM."+start)
+            assert len(path) > 1, (target, start)
+            lines += ["- " + " → ".join(map(link, path))]
+        lines.append("")
+    return "\n".join(lines)
+
+def verify():
+    split = {}
+    for name, row in modules.items():
+        file = row["source"]
+        if file not in split:
+            split[file] = (repo / file).read_text(encoding="utf8").splitlines(keepends=True)
+        lines = split[file]
+        off = int(row["offset"])
+        stop = lines.index("```\n",off) if file.endswith(".md") else len(lines)
+        section = "".join(lines[off:stop])
+        assert hashlib.sha256(section.encode()).hexdigest() == row["source_sha256"], name
+    assert {x["module"] for x in decls.values()} == set(modules)
+    for k, d in decls.items():
+        if d["module_line"] and d["kind"] == "theorem":
+            file, line = location(k).rsplit("#L",1)
+            assert k.split(".")[-1] in split[file][int(line)-1], (file,line,k)
+    assert not proof("DDM.Patches.local_energy","DDM.GridPatches.local_energy")
+    assert not proof("DDM.GridPatches.local_energy","DDM.Patches.local_energy")
+    assert not proof("DDM.VariableSweep.limit_iff","DDM.XZ.identity")
+    print(len(modules),"module hashes verified,", sum(map(len,queries.values())), "paths checked")
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run without -O")
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("result", nargs="?")
+    p.add_argument("prerequisite", nargs="?")
+    p.add_argument("--write", action="store_true", help="update Paths.md")
+    args = p.parse_args()
+    for k in (args.result,args.prerequisite):
+        if k and k not in decls:
+            p.error("Unknown declaration "+k)
+    if args.result and args.prerequisite:
+        route = proof(args.result,args.prerequisite)
+        if not route:
+            raise SystemExit("No body path for these endpoints.")
+        for k in route:
+            print(k,location(k))
+    elif args.result:
+        k = args.result
+        print(k,location(k),decls[k]["axioms"])
+        print("Uses",*sorted(parents[k]))
+        print("Used by",*sorted(children[k]))
+    else:
+        expected = rendered()
+        verify()
+        if args.write:
+            (base/"Paths.md").write_bytes(expected.encode())
+        assert (base/"Paths.md").read_text(encoding="utf8") == expected

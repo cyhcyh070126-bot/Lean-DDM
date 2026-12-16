@@ -1,5 +1,14 @@
 # Research roadmap
 
+[From Schwarz to learned solvers](Supplements/Atlas/README.md) · [40 Lean proof paths](Supplements/Atlas/Paths.md)
+
+## Current questions after the joint replay
+
+1. Derive the common ordered-splitting cost from actual adaptive covers and coefficient assumptions. Test failure as overlap shrinks.
+2. For an inexact local response, majorize the transported defect by an observable local residual without discarding all directional information.
+3. For restricted Krylov solves, replace the sufficient affine relation between objectives by a characterization using residual orthogonality. Test weighted interface products and reconstructed fields.
+4. For nonmatching learned transmission, track the lower gain, material tangent and true reaction residual together. Treat general BDDC and FETI estimates as open until their coarse-space assumptions have been verified.
+
 The project follows mathematical dependencies. Independent questions can proceed in parallel. The classical track has priority. The [verified inventory](TheoremInventory.json) records which individual results are available.
 
 ## Long-term scope

@@ -1,5 +1,9 @@
 # Theorem register
 
+[Combined declaration index](Supplements/Atlas/declarations.csv) · [Direct dependencies](Supplements/Atlas/dependencies.csv) · [Audit](Supplements/Atlas/verification.txt)
+
+[From Schwarz to learned solvers](Supplements/Atlas/README.md) covers the core and supplemental proofs. See [Changing the order of local solves](Supplements/Atlas/VariableSweep.md) for a convergence criterion and [Why full and reduced GMRES disagree](Supplements/Atlas/KrylovTrace.md) for the scope of a restriction identity. The earlier register below concerns the original core.
+
 This register preserves the original scope of the project. A family can contain both verified results and open tasks. Use the [declaration inventory](TheoremInventory.json) to check a particular result and the [research log](PROGRESS.md) for its history. Give each individual claim a statement, hypotheses, sources and dependencies before attempting its proof.
 
 | Prefix | Family and targets |

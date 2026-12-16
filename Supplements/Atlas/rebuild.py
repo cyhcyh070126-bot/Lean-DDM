@@ -1,0 +1,136 @@
+"""Replay the historical sources, Schur scaling, variable sweeps and Krylov restriction."""
+from pathlib import Path
+import csv,os,json,hashlib,re,sys,subprocess,tempfile
+from graphlib import TopologicalSorter
+from collections import Counter
+if not __debug__:raise RuntimeError("Enable assertions")
+root=Path.cwd()
+here=Path(__file__).resolve().parent
+inputs=[Path(s).resolve() for s in sys.argv[1:]]
+if not inputs:raise SystemExit("Supply the SolverBridge replay directory followed by all earlier replay paths.")
+prev=json.loads((inputs[0]/'combined.json').read_bytes())
+md=(root/'README.md').read_text(encoding='utf8')
+base=(root/'Scripts/Audit.lean').read_text(encoding='utf8').split('#print axioms')[0]
+out=Path(tempfile.mkdtemp(prefix='ddm-atlas-'))
+print('Artifacts',out,flush=True)
+paths=[str(Path(p).resolve()) for p in os.environ['LEAN_PATH'].split(os.pathsep) if p]
+os.environ['LEAN_PATH']=os.pathsep.join([str(out),*map(str,inputs),*paths])
+def run(*args):
+    subprocess.run(args,cwd=out,check=True)
+modules={
+ 'Scaling':('lean4 Scaling','26f332030eea363eff54bb1d43124d7216637192b4e6e7c0a34b5271ad0968f6'),
+ 'ClassicalDD':('lean4 ClassicalDD','5dc2e2fdec8b43b86f04fece24e1dad123e451878fc186abe28a91f343f24cce'),
+ 'GridPatches':('lean4 Patches','97a3e05dd2a374f18a884ecaac001833f062b1baa980621b8cb8bc5aced31f5d'),
+ 'Companion':('lean','f2e142220813ea68c2d85443fcfcca8454faedcae43baedc365509e71a8caef6'),
+ 'Averaging':('lean4 Averaging','b9d1959422a547e5abf2d9c970f7c0e67fde6ab2fbc32bbebdbda2dc8c23adab'),
+ 'KrylovTrace':('lean4 KrylovTrace','abfabc5632f46f02f43e5c8fc6cc4cd40ad3d9e0f8ee448323b9491688124535'),
+ 'Research':('lean4','cc088a22854718a010e63d6462135c5f3fb63a8f574bedd3012e27706d6de9ce')}
+def sha(s):return hashlib.sha256(s.encode()).hexdigest()
+manifest=[]
+for name,(tag,digest) in modules.items():
+    source=(root/'Supplements/Schur/README.md').read_text(encoding='utf8') if name=='Scaling' else md
+    if name=='KrylovTrace':source=(root/'Supplements/Atlas/KrylovTrace.md').read_text(encoding='utf8')
+    hits=list(re.finditer(r'^'+'\x60'*3+re.escape(tag)+r'\n(.*?)^'+'\x60'*3+'$',source,re.M|re.S))
+    assert len(hits)==1
+    src=hits[0][1]
+    assert sha(src)==digest,name
+    if name=='GridPatches':
+        assert len(re.findall(r'^(?:namespace|end) DDM\.Patches$',src,re.M))==12
+        assert src.count('DDM.Patches')==12
+        src=src.replace('DDM.Patches','DDM.GridPatches')
+    assert not re.search(r'\b(sorry|admit|axiom|unsafe|native_decide)\b',src)
+    (out/(name+'.lean')).write_bytes(src.encode())
+    count=len(re.findall(r'^theorem ',src,re.M))
+    manifest.append([name,digest,sha(src),count])
+    print('Compiling',name,count,sha(src),flush=True)
+    run('lean','-DautoImplicit=false','-DwarningAsError=true','-o',name+'.olean',name+'.lean')
+    run('leanchecker','-v',name)
+name='VariableSweep'
+src=(here/(name+'.lean')).read_text(encoding='utf8')
+assert sha(src)=='17a02573f7a9744a3d6c5d85c4bee665b2b5e0bbd7fd143213774bbcc3c32025'
+assert not re.search(r'\b(sorry|admit|axiom|unsafe|native_decide)\b',src)
+(out/(name+'.lean')).write_bytes(src.encode())
+count=len(re.findall(r'^theorem ',src,re.M))
+manifest.append([name,'',sha(src),count])
+print('Compiling',name,count,sha(src),flush=True)
+run('lean','-DautoImplicit=false','-DwarningAsError=true','-o',name+'.olean',name+'.lean')
+run('leanchecker','-v',name)
+modules[name]=None
+existing={n['id']:n for n in prev['nodes']}
+oldmods=sorted({n['module'] for n in existing.values() if not n['module'].startswith('DDM.')})
+assert not set(modules).intersection(oldmods)
+imports=''.join('import '+m+'\n' for m in [*oldmods,*modules])
+job=base.replace('import DDM\n','import DDM\n'+imports)
+job=job.replace('mod == '+chr(96)+'DDM || mod.getRoot == '+chr(96)+'DDM',' || '.join(
+ ['mod.getRoot == '+chr(96)+'DDM']+['mod == '+chr(96)+m for m in [*oldmods,*modules]]))
+job=job.replace('Verification/kernel.json','whole.json').replace('in DDM modules','in the combined environment')
+job+=''.join('#print axioms '+name+'\n' for name in [
+  'DDM.Patches.local_energy','DDM.GridPatches.local_energy','DDM.Scaling.certified','DDM.InexactXZ.identity',
+  'DDM.Sharp.schwarz','DDM.Averaging.work','DDM.Disk.analytic','DDM.LearnedCycle.witness',
+  'DDM.WindowDN.converges','DDM.XZ.identity','DDM.Rectangle.end_to_end',
+  'DDM.VariableSweep.limit_iff','DDM.VariableSweep.projection_iff',
+  'DDM.VariableSweep.no_common_cost','DDM.VariableSweep.same_size',
+  'DDM.KrylovTrace.agreement','DDM.KrylovTrace.matched','DDM.KrylovTrace.different',
+  'DDM.KrylovTrace.Family.vanishes','DDM.KrylovTrace.Family.four_nodes'])
+(out/'InspectAtlas.lean').write_bytes(job.encode())
+run('lean','InspectAtlas.lean')
+rows=json.loads((out/'whole.json').read_bytes())
+idx={r['id']:r for r in rows}
+assert len(idx)==len(rows) and set(existing)<=set(idx)
+for key,r in existing.items():
+    for f in ['module','kind','typeRefs','bodyRefs','axioms']:
+        assert r[f]==idx[key][f],(f,key)
+assert all(r['module'] in modules for r in rows if r['id'] not in existing)
+assert {a for r in rows for a in r['axioms']}<={'propext','Classical.choice','Quot.sound'}
+pairs={}
+for key,r in idx.items():
+    ty,body=map(set,(r['typeRefs'],r['bodyRefs']))
+    for src in sorted((ty|body)&idx.keys()):
+        pairs[src,key]=(int(src in ty),int(src in body))
+prereqs={k:set() for k in idx}
+for src,dst in pairs:
+    if src!=dst:prereqs[dst].add(src)
+assert len(list(TopologicalSorter(prereqs).static_order()))==len(rows)
+def table(fn,header,data):
+    with (out/fn).open('w',encoding='utf8',newline='') as stream:
+        w=csv.writer(stream,lineterminator='\n')
+        w.writerow(header)
+        w.writerows(data)
+    if (here/fn).is_file():
+        assert (out/fn).read_bytes()==(here/fn).read_bytes().replace(b'\r\n',b'\n'),fn
+table('modules.csv',['module','extracted_sha256','compiled_sha256','named_theorems'],manifest)
+table('declarations.csv',['id','module','kind','module_line','axioms'],
+      [[k,idx[k]['module'],idx[k]['kind'],idx[k]['line'],' '.join(idx[k]['axioms'])] for k in sorted(idx)])
+table('dependencies.csv',['prerequisite','user','in_type','in_body','self_reference'],
+      [[s,t,*v,int(s==t)] for (s,t),v in sorted(pairs.items())])
+# Line offsets count preceding Markdown lines.
+sources={}
+def add(m,path,offset,text):
+    assert m not in sources,m
+    sources[m]=(path.relative_to(root).as_posix(),offset,sha(text))
+for path in sorted((root/'DDM').rglob('*.lean')):
+    add('.'.join(path.relative_to(root).with_suffix('').parts),path,0,path.read_text(encoding='utf8'))
+for path in sorted((root/'Supplements').glob('*/*.lean')):
+    add(path.stem,path,0,path.read_text(encoding='utf8'))
+for path in [root/'README.md',root/'Supplements/Atlas/KrylovTrace.md',*sorted((root/'Supplements').glob('*/README.md'))]:
+    content=path.read_text(encoding='utf8')
+    pattern=r'^'+'\x60'*3+r'(lean(?:4)?(?: \w+)?)\n(module\n.*?)^'+'\x60'*3+'$'
+    for found in re.finditer(pattern,content,re.M|re.S):
+        tag,code=found.groups()
+        if path==root/'README.md':
+            name=next(m for m,s in modules.items() if s and s[0]==tag)
+        else:
+            name=tag.split()[1]
+        add(name,path,content[:found.start(2)].count('\n'),code)
+assert set(sources)==set(r['module'] for r in rows),set(sources)^set(r['module'] for r in rows)
+table('locations.csv',['module','source','offset','source_sha256'],
+      [[m,*sources[m]] for m in sorted(sources)])
+print('Replayed modules',len(modules),'explicit theorems',sum(v[-1] for v in manifest))
+print('Full environment',len(set(r['module'] for r in rows)),'modules',len(rows),'declarations',
+      sum(s!=t for s,t in pairs),'non-self pairs',sum(s==t for s,t in pairs),'self pairs')
+print('Entries by kind',dict(Counter(r['kind'] for r in rows)))
+print('Reintegrated theorems',sum(v[-1] for v in manifest if v[0] not in ('KrylovTrace','VariableSweep')),
+      'new theorems',sum(v[-1] for v in manifest if v[0] in ('KrylovTrace','VariableSweep')))
+print('Theorem records with source positions',sum(r['kind']=='theorem' and r['line'] is not None for r in rows))
+print('Distinct non-self pairs in types and bodies',*(sum(s!=t and v[i] for (s,t),v in pairs.items()) for i in range(2)))
+print('All prior references and axiom sets agree.')

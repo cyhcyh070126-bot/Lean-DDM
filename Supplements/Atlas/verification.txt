@@ -1,0 +1,54 @@
+Lean 4.36.0, repository pins
+Strict compilation with -DautoImplicit=false -DwarningAsError=true
+Independent replay of each of the following eight modules with leanchecker -v
+Joint inspection with Scripts/Audit.lean adapted to import all source modules
+
+Source Scaling 51 26f332030eea363eff54bb1d43124d7216637192b4e6e7c0a34b5271ad0968f6
+Previously compiled and replayed, identical source and object reused: Scaling
+Source ClassicalDD 159 5dc2e2fdec8b43b86f04fece24e1dad123e451878fc186abe28a91f343f24cce
+Previously compiled and replayed, identical source and object reused: ClassicalDD
+Source GridPatches 38 8e9e8ba16c6fa655d094a2693618a7371b1e3e0c8a411d805e709300985db923
+Previously compiled and replayed, identical source and object reused: GridPatches
+Source Companion 83 f2e142220813ea68c2d85443fcfcca8454faedcae43baedc365509e71a8caef6
+Previously compiled and replayed, identical source and object reused: Companion
+Source Averaging 56 b9d1959422a547e5abf2d9c970f7c0e67fde6ab2fbc32bbebdbda2dc8c23adab
+Previously compiled and replayed, identical source and object reused: Averaging
+Source KrylovTrace 18 abfabc5632f46f02f43e5c8fc6cc4cd40ad3d9e0f8ee448323b9491688124535
+replaying KrylovTrace
+Source Research 203 cc088a22854718a010e63d6462135c5f3fb63a8f574bedd3012e27706d6de9ce
+Previously compiled and replayed, identical source and object reused: Research
+Source VariableSweep 14 17a02573f7a9744a3d6c5d85c4bee665b2b5e0bbd7fd143213774bbcc3c32025
+Previously compiled and replayed, identical source and object reused: VariableSweep
+Audited 4257 declarations in the combined environment.
+'DDM.Patches.local_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.GridPatches.local_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Scaling.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.InexactXZ.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Sharp.schwarz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Averaging.work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Disk.analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LearnedCycle.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.WindowDN.converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.XZ.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Rectangle.end_to_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.VariableSweep.limit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.VariableSweep.projection_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.VariableSweep.no_common_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.VariableSweep.same_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.KrylovTrace.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.KrylovTrace.matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.KrylovTrace.different' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.KrylovTrace.Family.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.KrylovTrace.Family.four_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed modules 8 explicit theorems 622
+Full environment 143 modules 4257 declarations 17264 non-self pairs 29 self pairs
+Entries by kind {'definition': 994, 'theorem': 3245, 'inductive': 6, 'constructor': 6, 'recursor': 6}
+Reintegrated theorems 590 new theorems 32
+Theorem records with source positions 1994
+Distinct non-self pairs in types and bodies 7563 16005
+All prior references and axiom sets agree.
+
+The final joint check reused seven individually replayed objects from the preceding pass after checking source identity. The expanded Krylov module was rebuilt and replayed.
+SymPy 1.14.0: 130 exact RAS tests passed via family.py.
+All 957 declarations from the five root blocks also agree with their separate exports on module, kind, line, type and body references, transitive axiom sets and pretty-printed type modulo whitespace and namespace substitution.
+Core and existing experiments passed at 39c512b via https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49862158687
