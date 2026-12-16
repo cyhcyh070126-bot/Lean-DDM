@@ -69,6 +69,81 @@ The [three meshes](../Equilibration/README.md#three-vector-elasticity-tests) use
 
 The zeros are exact rational equalities. Step 6 in 3D is rounded. By comparison, [projected steepest descent](../Equilibration/README.md#three-vector-elasticity-tests) still has relative energy $1.79363\times10^{-6}$ at step 6 in 3D. The theorem covers full reorthogonalization. Finite precision, a short recurrence, restarting, and truncated or learned directions would require additional analysis.
 
+### Independent constant-strain check
+
+The whole and broken assemblies share an element routine. Their agreement alone could miss a shared error. As a separate check, set both Lamé parameters to one. Every affine displacement satisfying the clamp on the entire left face has the form $u(x)=x_1 c$. Its exact constant stress and energy are
+
+```math
+\sigma=c_1I+ce_1^T+e_1c^T,\qquad Q(u)=|\Omega|\left(2c_1^2+c^Tc\right).
+```
+
+Integrate $\sigma n$ independently on **all** boundary faces and remove clamped degrees of freedom. This manufactured load includes side tractions. The check constructs boundary weights from the rectangular grid without consulting the volume element list. Each unit segment contributes $1/2$ at both endpoints. Each boundary square contributes $1/3$ at the diagonal endpoints and $1/6$ at the other corners.
+
+For every coordinate vector $c$ and one mixed rational vector, the assembled $Ku$ matched the boundary load entry by entry, and the energy matched exactly. All three 2D and four 3D cases passed. The original end-load vectors were checked separately. These finite tests probe affine consistency and load integration. They cannot establish correctness for all meshes or all material laws.
+
+After the [replay](#replay-from-the-markdown), save the following optional test as `patch_test.py` beside `examples.py` and run `python patch_test.py` with SymPy 1.14.0.
+
+<details>
+<summary>patch_test.py · analytic tractions and affine energy</summary>
+
+```python patch_test.py
+"""Independent constant-strain patch test with analytic face tractions."""
+from itertools import product
+import sympy as s
+from examples import mesh,assemble
+
+if not __debug__:
+    raise SystemExit("Use Python without -O")
+
+def weights(shape,axis,side):
+    # Integrals of boundary hats on a segment or a square cut low-to-high.
+    free = [j for j in range(len(shape)) if j!=axis]
+    for corner in product(*(range(shape[j]) for j in free)):
+        for bits in product((0,1),repeat=len(free)):
+            p = [0]*len(shape)
+            p[axis] = side*shape[axis]
+            for j,a,b in zip(free,corner,bits):
+                p[j] = a+b
+            if len(free)==1:
+                weight = s.Rational(1,2)
+            else:
+                weight = s.Rational(1,3 if bits[0]==bits[1] else 6)
+            yield tuple(p),weight
+
+def test(dim,height):
+    shape = [3,height]+([1] if dim==3 else [])
+    nodes,cells = mesh(dim,height)
+    K,f,indices = assemble(dim,nodes,cells,[1,1,1])
+    dof = {x:i for i,x in enumerate(indices)}
+    def surface(axis,side,traction):
+        v = s.zeros(K.rows,1)
+        for p,weight in weights(shape,axis,side):
+            if p[0]:
+                for j in range(dim):
+                    v[dof[p,j]] += weight*traction[j]
+        return v
+    load = s.Matrix([1,s.Rational(1,3),-s.Rational(1,5)][:dim])
+    assert f==surface(0,1,load)
+    # All affine vector fields satisfying the left clamp are u(x)=x_1*c.
+    for c in [s.eye(dim)[:,j] for j in range(dim)]+[load]:
+        ex = s.eye(dim)[:,0]
+        stress = c[0]*s.eye(dim)+c*ex.T+ex*c.T
+        field = s.Matrix([p[0]*c[j] for p,j in indices])
+        exact = s.zeros(K.rows,1)
+        for j in range(dim):
+            for side in (0,1):
+                exact += surface(j,side,(2*side-1)*stress[:,j])
+        assert K*field==exact
+        assert field.dot(K*field)==s.prod(shape)*(2*c[0]**2+c.dot(c))
+    print(dim,"D:",dim+1,"affine cases and the original end load passed")
+
+if __name__=="__main__":
+    test(2,2)
+    test(3,1)
+```
+
+</details>
+
 ## Three tests for one output
 
 Let $J(u)=\ell^T u$ be a **linear functional of a fixed discrete displacement field**. Take any $w$ with $Bw=g$ and any adjoint trial $a$ with $Ba=0$. Neither field needs to solve its global system. Write $e=u-w$ and form
