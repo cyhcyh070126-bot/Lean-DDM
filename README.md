@@ -4,7 +4,7 @@ How do we know that local solves recover the global finite element field? On one
 
 **Lean-DDM** develops the mathematics of Schwarz iteration, transmission conditions and subspace correction in Lean 4 and Mathlib. The proofs specify the assumptions behind convergence and stopping tests. The numerical experiments check what happens on a given mesh when those assumptions or the measured quantities change.
 
-[Full-field comparison](#three-reconstructions-against-one-global-solve) · [Refinement and modes](#when-the-sweep-counts-change) · [Stopping theorem](#a-stopping-rule-that-accounts-for-overlap) · [Matched FE–NO test](#a-learned-reaction-on-the-same-poisson-problem) · [Inexact fields](#what-the-interface-test-can-miss) · [Accept or fall back](#accepting-a-learned-field-or-taking-an-fe-step) · [Sharp rate](#the-exact-rate-with-a-common-subspace) · [Assembled Schur system](#when-local-stiffness-matrices-are-singular) · [Sharp residual bound](#a-sharp-bound-using-the-uncondensed-residuals) · [FETI](#floating-subdomains-and-the-feti-projection) · [BDDC](#bddc-and-feti-dp-at-eigenvalue-one) · [Additional proofs](#replaying-the-additional-proofs) · [Disk and square](#schwarz-on-a-disk-and-a-square) · [Interface losses](#which-interface-losses-detect-a-wrong-field) · [Switching test](#when-stable-robin-steps-become-unstable) · [Transmission proofs](#replaying-the-transmission-proofs) · [Coarse correction](#what-one-coarse-function-changes) · [Many subdomains](#why-more-subdomains-need-a-coarse-solve) · [Five mesh sizes](#global-fem-and-two-reconstructions) · [Inexact XZ](#when-approximate-local-solves-still-contract) · [Mesh and XZ proofs](#replaying-the-mesh-and-inexact-proofs) · [Interface weights](#how-interface-weights-affect-three-solvers) · [Two-square test](#a-two-dimensional-interface-check) · [Weight proofs](#replaying-the-interface-weight-proofs) · [Proof atlas](#from-classical-sources-to-lean-declarations) · [Verification](Verification/README.md)
+[Full-field comparison](#three-reconstructions-against-one-global-solve) · [Refinement and modes](#when-the-sweep-counts-change) · [Stopping theorem](#a-stopping-rule-that-accounts-for-overlap) · [Matched FE–NO test](#a-learned-reaction-on-the-same-poisson-problem) · [Inexact fields](#what-the-interface-test-can-miss) · [Accept or fall back](#accepting-a-learned-field-or-taking-an-fe-step) · [Sharp rate](#the-exact-rate-with-a-common-subspace) · [Assembled Schur system](#when-local-stiffness-matrices-are-singular) · [Sharp residual bound](#a-sharp-bound-using-the-uncondensed-residuals) · [Local checks](#checking-the-bound-without-forming-a-schur-matrix) · [Four pieces](#four-pieces-and-one-curvature-measurement) · [FETI](#floating-subdomains-and-the-feti-projection) · [BDDC](#bddc-and-feti-dp-at-eigenvalue-one) · [Additional proofs](#replaying-the-additional-proofs) · [Disk and square](#schwarz-on-a-disk-and-a-square) · [Interface losses](#which-interface-losses-detect-a-wrong-field) · [Switching test](#when-stable-robin-steps-become-unstable) · [Transmission proofs](#replaying-the-transmission-proofs) · [Coarse correction](#what-one-coarse-function-changes) · [Many subdomains](#why-more-subdomains-need-a-coarse-solve) · [Five mesh sizes](#global-fem-and-two-reconstructions) · [Inexact XZ](#when-approximate-local-solves-still-contract) · [Mesh and XZ proofs](#replaying-the-mesh-and-inexact-proofs) · [Interface weights](#how-interface-weights-affect-three-solvers) · [Two-square test](#a-two-dimensional-interface-check) · [Weight proofs](#replaying-the-interface-weight-proofs) · [Proof atlas](#from-classical-sources-to-lean-declarations) · [Verification](Verification/README.md)
 
 **Why check the whole exchange?** [Two exact subdomain solves](#two-stable-choices-that-diverge-in-alternation) can satisfy their transmitted conditions at every step and still diverge. The [disk and square](#schwarz-on-a-disk-and-a-square) give a complementary example where geometry alone yields a uniform contraction. Both results include the derivations and [replayable Lean proofs](#replaying-the-transmission-proofs).
 
@@ -875,13 +875,120 @@ for g,ok in [(Matrix([-6,0,0,0]),True), (zeros(4,1),False)]:
 
 </details>
 
+### Checking the bound without forming a Schur matrix
+
+For $r>0$ set $F_i=R_i^\top D_i R_i$. Work with the uncondensed blocks
+
+```math
+\begin{gathered}
+G_i=\begin{pmatrix}(1+r)A_i&(1+r)H_i\\(1+r)H_i^\top&F_i\end{pmatrix},\\
+S-rC\succeq sI\quad\Longleftrightarrow\quad
+\sum_i Q_{G_i}\left(\binom{u_i}{z}\right)\ge s\|z\|_2^2\quad\forall u,z .
+\end{gathered}
+```
+
+Completing the squares leaves $(1+r)\sum_i Q_{A_i}(u_i+A_i^{-1}H_i z)$ above $Q_{S-rC}(z)$. The squares can vanish simultaneously. This proves the equivalence (`sparse_iff`). The following sufficient check avoids applying an inverse.
+
+**Extract shared terms.** Choose a small set of shared linear measurements $Lz$. Remove $L^\top J_i L$ from the trace block of $G_i$, leaving a symmetric matrix $M_i$. Choosing all $J_i=0$ gives the plain row check.
+
+**Check the rows.** Choose any positive scaling vector $h_i$ per piece. For $M=M_i$ and $h=h_i$ compute
+
+```math
+b_j=M_{jj}-\sum_{k\ne j}|M_{jk}|\,h_k/h_j .
+```
+
+Pairing the two off-diagonal terms gives $Q_M(x)\ge\sum_j b_j x_j^2$ by a weighted square inequality. This uses [scaled diagonal dominance, Boman et al. (2005), Definition 7](https://www.cs.tau.ac.il/research/doron.chen/Pubs/factorwidth.pdf#page=4).
+
+**Assemble.** Require nonnegative interior rows. Sum the trace contributions across pieces, retaining any lower bounds $w_j$ on these sums. Restore the shared energy and verify
+
+```math
+\boxed{\operatorname{diag}(w)+L^\top\Big(\sum_i J_i\Big)L\succeq sI.}
+```
+
+Summing the row bounds proves `coarse_test`. The final test still lives on the trace. Its diagonal plus low-rank structure can make a short proof possible even when some $w_j$ are negative. Finding good scalings and shared measurements remains problem dependent.
+
+### Four pieces and one curvature measurement
+
+Clamp both ends of eight springs of stiffness two. Group them in pairs with physical node order $(0,u_1,a,u_2,b,u_3,c,u_4,0)$. At zero load, add $(a-2b+c)^2$ to the quadratic energy, counted once in the first piece. This is a discrete model. Fix $r=1/16$.
+
+**Why every plain row check fails.** Keep the diagonal of each $G_i$ and replace its off-diagonals by negative absolute values. All row bounds stay unchanged. At $z=(1,1,1)$ and $u=(1/2,1,1,1/2)$ these comparison matrices give total energy $-21/8$. Thus no positive local scalings can pass even at $s=0$ (`bar_obstruction`).
+
+**Retain the curvature energy.** Extract $L=(1,-2,1)$ with $J_1=1$ and the other shares zero. Use trace scaling $(8,9,8)$ and interior averages $(4,17/2,17/2,4)$. The interior rows give zero and the trace sums give $w=(87/128,-1/72,87/128)$. At $s=43/100$ the final quadratic slack equals
+
+```math
+\frac{799}{6400}(a-c)^2+
+\frac{(7199(a+c)-12800b)^2}{46073600}
++\frac{799}{7199\cdot1800}b^2 .
+```
+
+Hence the row check certifies $s=43/100$. The negative middle entry in $w$ would preclude any positive bound if we dropped the shared energy with this scaling.
+
+**How close is this to optimal?** For every trial field let $p$ collect the four interior rows and $q$ the three raw trace rows. Lean proves the uniform bound below holds for $s>0$ exactly up to $t$.
+
+```math
+E^2\le\frac{17}{4}\|p\|_2^2+\frac1s\|q\|_2^2,\qquad
+s\le t=\frac{78-\sqrt{5058}}{16}.
+```
+
+| Check | Coefficient on squared trace residual |
+|---|---:|
+| Plain rows on the original blocks | No certificate |
+| Restore one shared scalar (`raw_stop`) | $100/43\approx2.325581$ |
+| Best possible at this interior weight (`bar_sharp`) | $1/t\approx2.325452$ |
+
+The certified coefficient is within 0.006% of the optimum. For $d=47/8-t$, `bar_identity` completes the squares. At the minimizing interiors, $d$ times the slack in the sparse test at $t$ is
+
+```math
+\frac{d(15/8-t)}{2}(a-c)^2+
+\left(db-\frac{49}{16}(a+c)\right)^2.
+```
+
+It vanishes at $z=(d,49/8,d)$. To saturate the **residual bound**, use that trace with interiors $-(1+r)A^{-1}Bz$, where $A,B$ are the stacked interior and coupling blocks. The next check verifies equality directly.
+
+<details>
+<summary>SymPy 1.14.0 · exact spectrum, trial energy and equality case</summary>
+
+For trace $(8,9,8)$ with equilibrium interiors the squared error is 134 and the certified bound is 200. Near-optimal coefficients need not imply a tight bound for every field.
+
+```python
+from sympy import Matrix, Rational as R, eye, diag, sqrt, simplify, symbols
+T = Matrix([[1,0,0],[1,1,0],[0,1,1],[0,0,1]])
+L = Matrix([[1,-2,1]])
+A, B, D = 4*eye(4), -2*T, 4*eye(3)+L.T*L
+H = A.row_join(B).col_join(B.T.row_join(D))
+r, s = R(1,16), R(43,100)
+M = D-(1+r)*B.T*A.inv()*B
+t = (78-sqrt(5058))/16
+assert set(M.eigenvals()) == {t,R(15,8),(78+sqrt(5058))/16}
+z = Matrix([8,9,8])
+u = -A.inv()*B*z
+p, q = A*u+B*z, B.T*u+D*z
+v = u.col_join(z)
+assert p.is_zero_matrix and v.dot(H*v)==134 and q.dot(q)/s==200
+print(t.evalf(),1/s,v.dot(H*v),q.dot(q)/s)
+w = diag(R(87,128),-R(1,72),R(87,128))
+assert (w + L.T*L - s*eye(3)).is_positive_definite
+a,b,c = symbols("a b c")
+x = Matrix([a,b,c])
+gap = R(799,6400)*(a-c)**2+(7199*(a+c)-12800*b)**2/46073600+R(799,7199*1800)*b**2
+assert simplify(x.dot((w+L.T*L-s*eye(3))*x)-gap)==0
+d = R(47,8)-t
+z = Matrix([d,R(49,8),d])
+v = (-(1+r)*A.inv()*B*z).col_join(z)
+p,q = (H*v)[:4,:],(H*v)[4:,:]
+assert (q-t*z).applyfunc(simplify).is_zero_matrix
+assert simplify(v.dot(H*v)-R(17,4)*p.dot(p)-q.dot(q)/t)==0
+```
+
+</details>
+
 ### Checking the assembled Schur proofs
 
 **Sources and scope.** [Bjørstad and Widlund (1986)](https://epubs.siam.org/doi/10.1137/0723075) study local solves with iteration on the interfaces. [Gosselet and Rey, arXiv version (2012), §2.4.3, equations (13)–(18)](https://arxiv.org/pdf/1208.4209#page=12) give local condensation and kernel transfer. [Equation (31)](https://arxiv.org/pdf/1208.4209#page=16) gives the assembled primal equation. [Boyd and Vandenberghe, Appendix A.5.5](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=664) explain the underlying block factorization and quadratic minimization. [Rey, Gosselet and Rey (2016)](https://arxiv.org/abs/1606.06662) separate algebraic and discretization errors in a different estimation problem.
 
 The extension here replaces the single definite contribution in [Assembly](DDM/Assembly.lean) with an exact common-kernel criterion, then proves both directions of the residual bound and constructs violating fields. The bound can also be understood as a block matrix inequality. We make no priority claim.
 
-**Verification.** The self-contained supplement below imports [DDM.Assembly](DDM/Assembly.lean) and Mathlib. It has **51 named theorems, 25 definitions and one structure**. With generated declarations the audit covers 134 entries. It records 703 direct references from types and bodies to declarations in the supplement or project. Only `propext`, `Classical.choice` and `Quot.sound` occur in the axiom reports. This separate replay leaves the core inventory and graph counts unchanged.
+**Verification.** The self-contained supplement below imports [DDM.Assembly](DDM/Assembly.lean) and Mathlib. It has **74 named theorems, 40 definitions and one structure**. With generated declarations the audit covers 210 entries. It records 1,065 direct references from types and bodies to declarations in the supplement or project. Only `propext`, `Classical.choice` and `Quot.sound` occur in the axiom reports. This separate replay leaves the core inventory and graph counts unchanged.
 
 Each arrow below goes from a theorem to a declaration used directly in its proof. The replay checks these arrows and exports the complete supplement graph.
 
@@ -896,6 +1003,11 @@ flowchart LR
   online_bound --> budget_of_test
   spring_budget_iff --> witness
   spring_budget_iff --> margin_split
+  raw_stop --> scaled_stop --> bar_test --> coarse_test --> glue_rows --> floor_bound
+  bar_obstruction --> no_rows --> glue_rows
+  bar_sharp --> bar_endpoint --> bar_identity
+  bar_endpoint --> sparse_iff --> tilt_split
+  coarse_test --> sparse_iff
 ```
 
 <details>
@@ -903,6 +1015,7 @@ flowchart LR
 
 ```lean4 Substructures
 module
+public import Mathlib.Tactic.FinCases
 public import DDM.Assembly
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 
@@ -1462,6 +1575,362 @@ theorem boundary_examples :
     springs (3/4) (3/2) (3/4) (5/4) (5/4) = 7/2 := by
   norm_num [margin,innerSq,rawSq,springs]
 
+def tilt (r : ℝ) (i : T) :=
+  let H := (P i).B * (P i).R
+  fromBlocks ((1+r) • (P i).A) ((1+r) • H) ((1+r) • Hᴴ) ((P i).Rᴴ * (P i).D * (P i).R)
+
+omit [Fintype T] [∀ i, DecidableEq (I i)] in
+theorem tilt_energy (r : ℝ) (i : T) (u : I i → ℝ) (z : V → ℝ) :
+    Q (tilt P r i) (Sum.elim u z) =
+    (1+r) * Q (fromBlocks (P i).A (P i).B (P i).Bᴴ (P i).D)
+        (Sum.elim u ((P i).R *ᵥ z)) - r * Q (P i).D ((P i).R *ᵥ z) := by
+  simp only [tilt,Q,fromBlocks_mulVec,sumElim_dotProduct_sumElim,smul_mulVec,
+    Sum.elim_comp_inr,Sum.elim_comp_inl,
+    dotProduct_add,dotProduct_smul,smul_eq_mul,conjTranspose_mul,← mulVec_mulVec,scatter]
+  ring
+
+omit [Fintype T] in
+theorem tilt_split (ha : Interior P) (r : ℝ) (i : T) (u : I i → ℝ) (z : V → ℝ) :
+    Q (tilt P r i) (Sum.elim u z) =
+    (1+r) * Q (P i).A (u - extension P z i) + Q (block P i) ((P i).R *ᵥ z)
+      - r * Q (P i).A⁻¹ (couplingLoad P z i) := by
+  rw [tilt_energy,local_split (ha i),extension,sub_neg_eq_add]
+  have he : Q (block P i) ((P i).R *ᵥ z) =
+      Q (P i).D ((P i).R *ᵥ z) - Q (P i).A⁻¹ (couplingLoad P z i) := by
+    simp only [block,S,Q,sub_mulVec,dotProduct_sub,← mulVec_mulVec,scatter,couplingLoad]
+  rw [show S (P i).A (P i).B (P i).D = block P i from rfl,he]
+  ring
+
+def Sparse (r s : ℝ) := ∀ (u : ∀ i, I i → ℝ) (z : V → ℝ),
+  s * (z ⬝ᵥ z) ≤ ∑ i, Q (tilt P r i) (Sum.elim (u i) z)
+
+theorem sparse_iff (ha : Interior P) {r : ℝ} (hr : 0 < r) (s : ℝ) :
+    Sparse P r s ↔ Test P r s := by
+  have eqn (u : ∀ i, I i → ℝ) (z : V → ℝ) :
+      (∑ i, Q (tilt P r i) (Sum.elim (u i) z)) =
+      (1+r) * (∑ i, Q (P i).A (u i - extension P z i)) + Q (assembled P) z -
+      r * cost P (couplingLoad P z) := by
+    simp only [tilt_split P ha,Finset.sum_sub_distrib,Finset.sum_add_distrib,
+      ← Finset.mul_sum,energy_sum,cost]
+  constructor
+  · intro h z
+    have he := h (extension P z) z
+    rw [eqn] at he
+    simp only [sub_self,show ∀ i, Q (P i).A 0 = 0 from fun i => by simp [Q],
+      Finset.sum_const_zero,mul_zero,zero_add] at he
+    linarith only [he]
+  · intro h u z
+    rw [eqn]
+    have hn := mul_nonneg (add_nonneg zero_le_one hr.le)
+      (Finset.sum_nonneg (s := Finset.univ) fun i _ =>
+        nonneg (ha i).posSemidef (u i - extension P z i))
+    linarith only [hn,h z]
+
+section Scaling
+variable {N : Type} [Fintype N] [DecidableEq N]
+
+def charge (M : Matrix N N ℝ) (h : N → ℝ) (i j : N) :=
+  if i = j then M i j else -|M i j| * h j / h i
+
+def floorRow (M : Matrix N N ℝ) (h : N → ℝ) (i : N) := ∑ j, charge M h i j
+
+theorem pair_floor (a b m u v : ℝ) (hu : 0 < u) (hv : 0 < v) :
+    -|m| * v / u * a^2 + -|m| * u / v * b^2 ≤ 2*a*(m*b) := by
+  have h₁ : 2 * |a| * |b| ≤ v / u * a^2 + u / v * b^2 := by
+    have hx := sq_nonneg (v * |a| - u * |b|)
+    rw [sub_sq,mul_pow,mul_pow,sq_abs,sq_abs] at hx
+    field_simp
+    linarith only [hx]
+  have h₂ := neg_abs_le (a*(m*b))
+  rw [abs_mul,abs_mul] at h₂
+  simp only [mul_div_assoc]
+  linarith only [mul_le_mul_of_nonneg_left h₁ (abs_nonneg m),h₂]
+
+theorem floor_bound {M : Matrix N N ℝ} (hm : M.IsHermitian)
+    {h : N → ℝ} (hh : ∀ i, 0 < h i) (x : N → ℝ) :
+    (∑ i, floorRow M h i * (x i)^2) ≤ Q M x := by
+  let g := fun i j => charge M h i j * (x i)^2
+  have hpair (i j : N) : g i j + g j i ≤ 2 * x i * (M i j * x j) := by
+    have hs : M j i = M i j := by simpa using congrArg (fun A => A i j) hm.eq
+    by_cases he : i = j
+    · subst j
+      simp only [g,charge,ite_true]
+      exact le_of_eq (by ring)
+    · simp only [g,charge,ite_eq_right he,ite_eq_right (Ne.symm he),hs]
+      exact pair_floor _ _ _ _ _ (hh i) (hh j)
+  have ht := Finset.sum_le_sum (s := Finset.univ) fun i _ =>
+    Finset.sum_le_sum (s := Finset.univ) fun j _ => hpair i j
+  simp only [Finset.sum_add_distrib,← Finset.mul_sum,mul_assoc] at ht
+  rw [Finset.sum_comm (f := fun i j => g j i)] at ht
+  simp only [g,← Finset.sum_mul] at ht
+  simp only [floorRow,Q,mulVec,dotProduct]
+  linarith only [ht]
+
+end Scaling
+
+variable [DecidableEq V] {W : Type} [Fintype W]
+
+def stripped (r : ℝ) (L : Matrix W V ℝ) (C : T → Matrix W W ℝ) (i : T) :=
+  tilt P r i - fromBlocks 0 0 0 (Lᴴ * C i * L)
+
+omit [Fintype T] [∀ i, DecidableEq (I i)] [DecidableEq V] in
+theorem restore (r : ℝ) (L : Matrix W V ℝ) (C : T → Matrix W W ℝ)
+    (i : T) (u : I i → ℝ) (z : V → ℝ) :
+    Q (tilt P r i) (Sum.elim u z) =
+    Q (stripped P r L C i) (Sum.elim u z) + Q (C i) (L *ᵥ z) := by
+  rw [stripped,Q,Q,sub_mulVec,dotProduct_sub]
+  simp only [fromBlocks_mulVec,Sum.elim_comp_inl,Sum.elim_comp_inr,zero_mulVec,
+    add_zero,zero_add,sumElim_dotProduct_sumElim,dotProduct_zero,
+    ← mulVec_mulVec,scatter,Q,sub_add_cancel]
+
+def Rows (K : ∀ i, Matrix (I i ⊕ V) (I i ⊕ V) ℝ) (w : V → ℝ)
+    (h : ∀ i, I i ⊕ V → ℝ) :=
+  (∀ i, (K i).IsHermitian) ∧
+  (∀ i j, 0 < h i j) ∧
+  (∀ i j, 0 ≤ floorRow (K i) (h i) (Sum.inl j)) ∧
+  (∀ j, w j ≤ ∑ i, floorRow (K i) (h i) (Sum.inr j))
+
+theorem glue_rows {K : ∀ i, Matrix (I i ⊕ V) (I i ⊕ V) ℝ} {w : V → ℝ}
+    {h : ∀ i, I i ⊕ V → ℝ} (hh : Rows K w h) (u : ∀ i, I i → ℝ) (z : V → ℝ) :
+    (∑ j, w j * (z j)^2) ≤ ∑ i, Q (K i) (Sum.elim (u i) z) := by
+  obtain ⟨hs,hp,hi,hb⟩ := hh
+  let b := fun i j => floorRow (K i) (h i) (Sum.inr j) * (z j)^2
+  have piece (i : T) : ∑ j, b i j ≤ Q (K i) (Sum.elim (u i) z) := by
+    refine le_trans ?_ (floor_bound (hs i) (hp i) _)
+    rw [Fintype.sum_sum_type]
+    exact le_add_of_nonneg_left (Finset.sum_nonneg fun j _ => mul_nonneg (hi i j) (sq_nonneg _))
+  have trace : (∑ j, w j * (z j)^2) ≤ ∑ i, ∑ j, b i j := by
+    rw [Finset.sum_comm]
+    refine Finset.sum_le_sum fun j _ => ?_
+    simp only [b,← Finset.sum_mul]
+    exact mul_le_mul_of_nonneg_right (hb j) (sq_nonneg _)
+  exact trace.trans (Finset.sum_le_sum fun i _ => piece i)
+
+theorem coarse_test (ha : Interior P) {r s : ℝ} (hr : 0 < r)
+    {L : Matrix W V ℝ} {C : T → Matrix W W ℝ} {w : V → ℝ}
+    {h : ∀ i, I i ⊕ V → ℝ} (hh : Rows (stripped P r L C) w h)
+    (hc : ∀ z, s * (z ⬝ᵥ z) ≤ (∑ j, w j * (z j)^2) + Q (∑ i, C i) (L *ᵥ z)) : Test P r s := by
+  apply (sparse_iff P ha hr s).mp
+  intro u z
+  have hn := hc z
+  simp only [Q,sum_mulVec,dotProduct_sum] at hn
+  simp only [restore P r L C,Finset.sum_add_distrib]
+  exact hn.trans (add_le_add_left (glue_rows hh u z) _)
+
+def comparison {N : Type} [DecidableEq N] (M : Matrix N N ℝ) : Matrix N N ℝ :=
+  Matrix.of fun i j => if i = j then M i j else -|M i j|
+
+theorem same_rows {N : Type} [Fintype N] [DecidableEq N] (M : Matrix N N ℝ)
+    (h : N → ℝ) (i : N) : floorRow (comparison M) h i = floorRow M h i := by
+  refine Finset.sum_congr rfl fun j _ => ?_
+  by_cases he : i = j <;> simp [charge,comparison,he]
+
+theorem no_rows (K : ∀ i, Matrix (I i ⊕ V) (I i ⊕ V) ℝ) (s : ℝ)
+    (u : ∀ i, I i → ℝ) (z : V → ℝ)
+    (hw : ∑ i, Q (comparison (K i)) (Sum.elim (u i) z) < s * (z ⬝ᵥ z)) :
+    ¬ ∃ h, Rows K (fun _ => s) h := by
+  rintro ⟨h,hs,hp,hi,hb⟩
+  apply (not_le.mpr hw)
+  rw [dotProduct,Finset.mul_sum]
+  simp only [← sq]
+  refine glue_rows (w := fun _ => s) (K := fun i => comparison (K i)) (h := h) ⟨?_,hp,?_,?_⟩ u z
+  · intro i
+    ext j k
+    have he : K i k j = K i j k := by simpa using congrArg (fun A => A j k) (hs i).eq
+    simp [comparison,he,eq_comm]
+  · simpa only [same_rows] using hi
+  · simpa only [same_rows] using hb
+
+def inc4 : Fin 4 → Fin 3 → ℝ :=
+  ![![1,0,0],![1,1,0],![0,1,1],![0,0,1]]
+
+def bend : Matrix (Fin 1) (Fin 3) ℝ := Matrix.of fun _ => ![1,-2,1]
+
+def share (i : Fin 4) : Matrix (Fin 1) (Fin 1) ℝ := if i = 0 then 1 else 0
+
+def bar4 (i : Fin 4) : Piece (Fin 1) (Fin 3) (Fin 3) := {
+  A := (4:ℝ) • 1
+  B := Matrix.of fun _ j => -2 * inc4 i j
+  D := (2:ℝ) • diagonal (inc4 i) + bendᴴ * share i * bend
+  R := 1
+  f := 0
+  g := 0 }
+
+def scales4 (i : Fin 4) : Fin 1 ⊕ Fin 3 → ℝ :=
+  Sum.elim (fun _ => ![4,17/2,17/2,4] i) ![8,9,8]
+
+def panel (i : Fin 4) :=
+  let H := Matrix.of fun (_ : Fin 1) j => (-17/8:ℝ) * inc4 i j
+  fromBlocks ((17/4:ℝ) • (1 : Matrix (Fin 1) (Fin 1) ℝ)) H Hᴴ
+    ((2:ℝ) • diagonal (inc4 i))
+
+theorem strip_panel (i : Fin 4) :
+    stripped bar4 (1/16) bend share i = panel i := by
+  ext j k
+  cases j <;> cases k <;>
+    simp [stripped,tilt,bar4,panel,fromBlocks_apply₁₁,fromBlocks_apply₁₂,
+          fromBlocks_apply₂₁,fromBlocks_apply₂₂] <;> ring
+
+theorem panel_sym (i : Fin 4) : (panel i).IsHermitian := by
+  unfold panel
+  apply IsHermitian.fromBlocks
+  · simp [IsHermitian]
+  · rfl
+  · simp [IsHermitian]
+
+theorem bar_interior : Interior bar4 := by
+  intro i
+  exact PosDef.smul (PosDef.one) (show (0:ℝ) < 4 by norm_num)
+
+set_option maxHeartbeats 1000000 in
+theorem bar_rows : Rows (stripped bar4 (1/16) bend share) ![87/128,-1/72,87/128] scales4 := by
+  unfold Rows
+  simp only [strip_panel]
+  refine ⟨panel_sym,?_,?_,?_⟩
+  · intro i j
+    cases j with
+    | inl j => fin_cases i <;> norm_num [scales4]
+    | inr j => fin_cases j <;> norm_num [scales4]
+  · intro i j
+    fin_cases i <;> fin_cases j <;>
+      norm_num [floorRow,charge,scales4,panel,inc4,Fintype.sum_sum_type,Fin.sum_univ_succ]
+  · intro j
+    fin_cases j <;>
+      norm_num [floorRow,charge,scales4,panel,inc4,Fintype.sum_sum_type,Fin.sum_univ_succ,
+        diagonal_apply]
+
+theorem curvature (a b c : ℝ) :
+    43/100 * (a*a+b*b+c*c) ≤
+      87/128*a^2 - 1/72*b^2 + 87/128*c^2 + (a-2*b+c)^2 := by
+  linarith only [sq_nonneg (a-c),sq_nonneg (7199*(a+c)-12800*b),sq_nonneg b]
+
+theorem bar_test : Test bar4 (1/16) (43/100) := by
+  refine coarse_test bar4 bar_interior (by norm_num) bar_rows ?_
+  intro z
+  have hs : (∑ i, share i) = 1 := by simp [share]
+  rw [hs,Q,one_mulVec]
+  norm_num [bend,mulVec,dotProduct,Fin.sum_univ_succ]
+  linarith only [curvature (z 0) (z 1) (z 2)]
+
+set_option maxHeartbeats 1800000 in
+theorem bar_obstruction {s : ℝ} (hs : 0 ≤ s) : ¬ ∃ h, Rows (tilt bar4 (1/16)) (fun _ => s) h := by
+  let u : Fin 4 → Fin 1 → ℝ := fun i _ => ![1/2,1,1,1/2] i
+  let z : Fin 3 → ℝ := fun _ => 1
+  refine no_rows _ _ u z ?_
+  have h (i : Fin 4) : tilt bar4 (1/16) i =
+      panel i + fromBlocks 0 0 0 (bendᴴ * share i * bend) := sub_eq_iff_eq_add.mp (strip_panel i)
+  have val : (∑ i, Q (comparison (tilt bar4 (1/16) i)) (Sum.elim (u i) z)) = -21/8 := by
+    simp only [h]
+    norm_num [u,z,Q,dotProduct,mulVec,comparison,panel,inc4,Fintype.sum_sum_type,
+      Fin.sum_univ_succ,diagonal_apply,one_apply,share,bend,Matrix.mul_apply,Function.swap]
+  rw [val]
+  exact lt_of_lt_of_le (by norm_num : (-21/8:ℝ) < 0) (mul_nonneg hs (by norm_num [z,dotProduct,Fin.sum_univ_succ]))
+
+theorem zero_bar : Full bar4 0 0 := by
+  constructor
+  · funext i
+    simp [bulk,bar4]
+  · simp [reaction,bar4]
+
+theorem scaled_stop (v : Fin 4 → Fin 1 → ℝ) (y : Fin 3 → ℝ) :
+    fieldEnergy bar4 v y ≤
+      17 * bulkCost bar4 v y + (100/43) * (reaction bar4 v y ⬝ᵥ reaction bar4 v y) := by
+  have ht := budget_of_test bar4 bar_interior zero_bar (by norm_num : (0:ℝ) < 1/16)
+    (by norm_num : (0:ℝ) < 43/100) bar_test v y
+  norm_num at ht
+  exact ht
+
+theorem raw_stop (v : Fin 4 → Fin 1 → ℝ) (y : Fin 3 → ℝ) :
+    fieldEnergy bar4 v y ≤
+      (17/4) * (∑ i, bulk bar4 v y i ⬝ᵥ bulk bar4 v y i) +
+      (100/43) * (reaction bar4 v y ⬝ᵥ reaction bar4 v y) := by
+  have he (i : Fin 4) (p : Fin 1 → ℝ) : Q (bar4 i).A⁻¹ p = (1/4) * (p ⬝ᵥ p) := by
+    have hm : (bar4 i).A⁻¹ *ᵥ p = (1/4:ℝ) • p := by
+      apply (bar_interior i).mulVec_injective
+      rw [mulVec_mulVec,(bar4 i).A.mul_nonsing_inv
+        ((bar4 i).A.isUnit_iff_isUnit_det.mp (bar_interior i).isUnit),one_mulVec]
+      simp only [bar4,smul_mulVec,one_mulVec,smul_smul]
+      norm_num
+    rw [Q,hm,dotProduct_smul,smul_eq_mul]
+  have hb := scaled_stop v y
+  simp only [bulkCost,he,← Finset.mul_sum] at hb
+  linarith only [hb]
+
+def limit4 : ℝ := (78 - Real.sqrt 5058) / 16
+
+def rem4 (z : Fin 3 → ℝ) :=
+  let d := 47/8 - limit4
+  d * (15/8-limit4) * (z 0-z 2)^2 / 2 + (d*z 1 - 49/16*(z 0+z 2))^2
+
+set_option maxHeartbeats 2200000 in
+theorem bar_identity (u : Fin 4 → Fin 1 → ℝ) (z : Fin 3 → ℝ) :
+    (47/8-limit4) * ((∑ i, Q (tilt bar4 (1/16) i) (Sum.elim (u i) z)) -
+      limit4 * (z ⬝ᵥ z)) = rem4 z + (47/8-limit4) * (17/16) *
+      ((2*u 0 0-z 0)^2 + (2*u 1 0-z 0-z 1)^2 +
+       (2*u 2 0-z 1-z 2)^2 + (2*u 3 0-z 2)^2) := by
+  have h (i : Fin 4) : tilt bar4 (1/16) i =
+      panel i + fromBlocks 0 0 0 (bendᴴ * share i * bend) := sub_eq_iff_eq_add.mp (strip_panel i)
+  simp only [h]
+  norm_num [Q,dotProduct,mulVec,panel,inc4,Fintype.sum_sum_type,Fin.sum_univ_succ,
+    diagonal_apply,one_apply,share,bend,Matrix.mul_apply,Function.swap,rem4,limit4]
+  have hs := Real.sq_sqrt (show (0:ℝ) ≤ 5058 by norm_num)
+  linarith only [congrArg (fun k => k*(z 0+z 2)^2) hs]
+
+theorem bar_endpoint (s : ℝ) : Test bar4 (1/16) s ↔ s ≤ limit4 := by
+  have hl : 0 < 15/8-limit4 := by
+    unfold limit4
+    have h := Real.sqrt_nonneg 5058
+    nlinarith [Real.sq_sqrt (show (0:ℝ) ≤ 5058 by norm_num)]
+  let d : ℝ := 47/8-limit4
+  have hd : 0 < d := by unfold d; linarith
+  rw [← sparse_iff bar4 bar_interior (by norm_num : (0:ℝ) < 1/16)]
+  constructor
+  · intro h
+    let z : Fin 3 → ℝ := ![d,49/8,d]
+    let u : Fin 4 → Fin 1 → ℝ := fun i _ => ![d/2,(d+49/8)/2,(d+49/8)/2,d/2] i
+    have he := bar_identity u z
+    have hz : rem4 z = 0 := by norm_num [rem4,z,d]; ring
+    rw [hz,zero_add] at he
+    have hzero : (∑ i, Q (tilt bar4 (1/16) i) (Sum.elim (u i) z)) = limit4 * (z ⬝ᵥ z) := by
+      apply sub_eq_zero.mp
+      apply (mul_eq_zero.mp _).resolve_left hd.ne'
+      rw [show d = 47/8-limit4 from rfl,he]
+      norm_num [u,z]
+      right
+      ring
+    have hn : 0 < z ⬝ᵥ z := by norm_num [z,dotProduct,Fin.sum_univ_succ]; positivity
+    exact (mul_le_mul_iff_left₀ hn).mp ((h u z).trans_eq hzero)
+  · intro hs u z
+    have hn : 0 ≤ z ⬝ᵥ z := Finset.sum_nonneg fun i _ => mul_self_nonneg _
+    apply le_trans (mul_le_mul_of_nonneg_right hs hn)
+    apply sub_nonneg.mp
+    apply nonneg_of_mul_nonneg_right _ hd
+    rw [show d = 47/8-limit4 from rfl,bar_identity]
+    unfold rem4
+    dsimp only
+    unfold d at hd
+    positivity
+
+theorem bar_sharp {s : ℝ} (hs : 0 < s) :
+    Budget bar4 0 0 (1/16) s ↔ s ≤ limit4 := by
+  have hp : (assembled bar4).PosDef := by
+    refine PosDef.of_dotProduct_mulVec_pos ?_ ?_
+    · unfold assembled IsHermitian
+      rw [conjTranspose_sum]
+      apply Finset.sum_congr rfl
+      intro i _
+      unfold block S
+      by_cases hi : i = 0 <;> simp [bar4,share,Matrix.mul_assoc,hi]
+    · intro z hz
+      have hn : 0 < z ⬝ᵥ z := by simpa using dotProduct_self_star_pos_iff.mpr hz
+      have hc : 0 ≤ cost bar4 (couplingLoad bar4 z) :=
+        Finset.sum_nonneg fun i _ => nonneg (bar_interior i).inv.posSemidef _
+      rw [star_trivial]
+      exact lt_of_lt_of_le (by positivity) (bar_test z)
+  rw [← bar_endpoint]
+  exact ⟨test_of_budget bar4 bar_interior hp zero_bar (by norm_num) hs,
+    budget_of_test bar4 bar_interior zero_bar (by norm_num) hs⟩
+
 end DDM.Substructure
 ```
 
@@ -1470,7 +1939,7 @@ end DDM.Substructure
 <details>
 <summary>Compile, replay, audit axioms and export direct dependencies</summary>
 
-Run `lake build` at the repository root with the pinned toolchain. Save this block as `check_schur.py`, then run `lake env python check_schur.py` from that root. The temporary directory printed by the script contains the exact source, `substructures.json` with separate type and body references, and `edges9.txt` with the sorted edges. The script checks both source and edge digests.
+Run `lake build` at the repository root with the pinned toolchain. Save this block as `check_schur.py`, then run `lake env python check_schur.py` from that root. The temporary directory printed by the script contains the exact source, `substructures.json` with separate type and body references, and `edges10.txt` with the sorted edges. The script checks both source and edge digests.
 
 ```python
 from pathlib import Path
@@ -1485,7 +1954,7 @@ paths = [str(Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathse
 os.environ["LEAN_PATH"] = os.pathsep.join([str(out)] + paths)
 os.chdir(out)
 modules = [
-    ("Substructures", "lean4 Substructures", "efb185be2ff3c804cd9491b8759ae7896e761e9d758d7d4cec799ee6710cbf95"),
+    ("Substructures", "lean4 Substructures", "5c02254e5bd7ae537c8e83309cf3a5a39befdd109d644bb8ffb5c6aff8a03fcb"),
 ]
 for module, tag, digest in modules:
     parts = re.findall(r"^```" + re.escape(tag) + r"\n(.*?)^```$", md, re.M | re.S)
@@ -1517,17 +1986,17 @@ nodes = json.loads(Path("substructures.json").read_bytes())
 records = {n["id"]: n for n in nodes}
 assert set(names) <= records.keys()
 counts = [sum(records[n]["kind"] == k for n in names) for k in ("theorem","definition","inductive")]
-assert counts == [51,25,1]
+assert counts == [74,40,1]
 print(*counts, "theorems / definitions / structures")
 arcs = sorted((n["id"], ref) for n in nodes
               for ref in set(n["typeRefs"] + n["bodyRefs"])
               if ref in records or ref.startswith(("DDM.", "FEMNO.")))
-Path("edges9.txt").write_bytes("".join(f"{s} -> {t}\n" for s, t in arcs).encode())
+Path("edges10.txt").write_bytes("".join(f"{s} -> {t}\n" for s, t in arcs).encode())
 print(len(names), "named declarations,", len(nodes), "total,", len(arcs), "direct edges")
-digest = hashlib.sha256(Path("edges9.txt").read_bytes()).hexdigest()
+digest = hashlib.sha256(Path("edges10.txt").read_bytes()).hexdigest()
 print("Edge SHA-256", digest)
-assert (len(names), len(nodes), len(arcs)) == (77, 134, 703)
-assert digest == "a2b31b8a0339ca16b393d036b3e606639cdb66a8f1e86b073e7800704005c5f9"
+assert (len(names), len(nodes), len(arcs)) == (115, 210, 1065)
+assert digest == "309ff2049a836ff0512c3d0367318fd13eb046a9c18106ac61039bb8e152b790"
 lines = md.split("### Checking the assembled Schur proofs\n",1)[1].split("```mermaid\n",1)[1].split("\n```",1)[0]
 ns = "DDM.Substructure."
 for line in lines.splitlines():
