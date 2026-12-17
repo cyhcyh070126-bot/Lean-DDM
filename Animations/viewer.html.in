@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Lean–DDM · Schwarz methods</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#030710;color:#edf6ff;font:15px/1.5 Arial,sans-serif;color-scheme:dark;--a:#6be3db}
+button,input,select{font:inherit;color:inherit;background:transparent}button,input,select,a{outline-offset:4px}button,select{cursor:pointer;border:1px solid #26384a;border-radius:7px;padding:7px 11px}button:hover,button[aria-pressed=true]{background:#12273a;border-color:#557495}button:focus-visible,a:focus-visible{outline:2px solid #77d5fc}
+header,.row,.controls,nav{display:flex;gap:12px;align-items:center}header{height:72px;padding:0 26px;border-bottom:1px solid #1f2e3d;justify-content:space-between;background:#070d18}
+.brand{font-weight:700;letter-spacing:2px;color:#79eadd;font-size:15px}.headline{font:22px Georgia,serif}
+.find{position:relative;flex:0 1 416px}.find input{width:100%;border:1px solid #2a394c;border-radius:8px;background:#0a1421;padding:9px 14px}input::placeholder{color:#9aaabe}
+#results{position:absolute;right:0;top:50px;z-index:10;max-height:64vh;overflow:auto;width:min(490px,94vw);background:#0a1421;border:1px solid #314559;border-radius:9px;box-shadow:0 16px 40px #000a;padding:8px}
+#results button,#adj button{display:block;text-align:left;width:100%;overflow-wrap:anywhere;border:0}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(362px,32vw,510px);height:calc(100dvh - 72px)}
+#sky{position:relative;min-width:0;overflow:hidden}canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+#hint{color:#9fb4c7;position:absolute;left:24px;top:20px;pointer-events:none;font-size:13px}
+.controls{position:absolute;right:21px;top:16px;gap:6px}.controls button,nav button{background:#081322da;min-width:37px}
+nav{position:absolute;bottom:19px;left:23px;right:23px;padding:11px 13px;background:#081320ee;border:1px solid #1e3448;border-radius:13px}
+nav input{min-width:35px;flex:1;accent-color:#81e6e3;cursor:pointer}#play{width:80px;color:#a0f8ea}#count{font:13px Consolas,monospace;white-space:nowrap;color:#d7e5ef}
+aside{background:#080f1a;border-left:1px solid #1d3045;overflow:auto;padding:27px 27px 54px;scrollbar-color:#29435b #08111e}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;font-weight:bold;color:var(--a)}
+h1{margin:16px 0 8px;font:normal clamp(27px,2.4vw,37px)/1.12 Georgia,serif;overflow-wrap:anywhere}
+h2{font:normal 30px/1.2 "Cambria Math",Georgia,serif;margin:16px 0;color:#f2f7ff}
+a{color:#92d6fb;text-decoration:none}a:hover{text-decoration:underline}p{margin:12px 0;color:#b6c8da}hr{border:0;border-top:1px solid #213247;margin:24px 0}
+code,pre,.ref{font:13px/1.52 Consolas,monospace;overflow-wrap:anywhere}
+pre{background:#040b14;border-left:2px solid var(--a);padding:12px;max-height:170px;overflow:auto;white-space:pre-wrap;color:#d6e7f7}
+.small{font-size:13px;color:#9cb4cd}#titlebar{justify-content:space-between}#titlebar button{padding:3px 10px}
+#adj{margin:10px 0}#adj button,#results button{padding:8px;color:#dce9f7}
+#adj small,#results small{display:block;color:#95aec8;font:12px Arial,sans-serif;margin-top:3px}#adj button+button{border-top:1px solid #1e2a38}
+#tabs{flex-wrap:wrap;gap:6px}#tabs button{font-size:13px;padding:6px 9px}
+#tip{position:absolute;pointer-events:none;color:#eef9ff;background:#081523f5;box-shadow:0 6px 20px #0008;border:1px solid #40607a;border-radius:6px;padding:6px 10px;max-width:88%;overflow-wrap:anywhere;font-size:13px}
+details{font-size:13px;color:#acbdd2}summary{cursor:pointer;color:#cae2fa}
+@media(max-width:1030px){#hint{display:none}.headline{font-size:18px}}
+@media(max-width:760px){header{padding:0 14px;height:60px}.brand{font-size:12px;white-space:nowrap}.headline,#headsep{display:none}.find input{font-size:14px}main{display:flex;flex-direction:column;height:auto}#sky{height:63dvh;min-height:410px}aside{border-left:0;border-top:1px solid #1e3448;padding:20px 18px;overflow:visible}nav{bottom:10px;left:10px;right:10px;padding:7px;gap:6px}nav button{font-size:13px;padding:5px 7px}#play{width:61px}.controls{top:8px;right:10px}.controls button{font-size:14px;padding:4px 8px}#count{font-size:12px}#results{right:-6px;width:94vw}}
+</style></head>
+<body><header><div class="row"><span class="brand">LEAN–DDM</span><span id="headsep" class="small"> / </span><span class="headline">Schwarz methods</span></div>
+<div class="find"><input type="search" autocomplete="off" aria-label="Search Lean declarations" id="search" placeholder="Search 4,516 declarations…"><div id="results" hidden></div></div></header>
+<main><section id="sky" aria-label="Interactive three-dimensional proof graph">
+<canvas id="map" tabindex="0" aria-label="Drag to rotate. Use the wheel to zoom. Click a module or theorem to inspect it. Arrow keys rotate."></canvas>
+<div id="hint">Drag to rotate &nbsp;·&nbsp; Scroll to zoom &nbsp;·&nbsp; Select a branch</div>
+<div class="controls">
+<button id="spin" aria-pressed="false" title="Rotate automatically">Orbit</button>
+<button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="reset">Fit</button></div>
+<nav aria-label="Dependency timeline"><button id="play">Replay</button>
+<input type="range" id="scrub" aria-label="Dependency order" min="0" max="1000" value="1000">
+<span id="count"></span><button id="show">Show all</button></nav><div id="tip" hidden></div>
+</section><aside id="details">
+<div class="row" id="titlebar"><span class="eyebrow" id="kicker"></span><div class="row"><button aria-label="Previous theorem in tour" id="prev">←</button><button aria-label="Next theorem in tour" id="next">→</button></div></div>
+<h1 id="name"></h1><div id="key" class="ref"></div><h2 id="formula"></h2><p id="insight"></p>
+<div id="location"></div><pre id="source"></pre>
+<hr><div class="eyebrow">Direct references</div><p class="small">Select a declaration to follow a link in its type or proof body.</p>
+<div class="row" id="tabs"></div><div id="adj"></div>
+<hr><details><summary>Reading the tree</summary>
+<p>Large points are source modules. An arc groups actual references from one module to another. Small tips mark theorem records with source positions. Each short stem denotes membership in a module. The white route is one longest path of module references.</p>
+<p>Growth follows a topological order. Branch color and depth help distinguish neighboring modules. The tour visits eight results across distinct branches. It does not replay the sequence of tactics or the editing history.</p>
+<p>Every declaration in the audited table is searchable, including generated lemmas and definitions. Only theorems with a source position have their own tips. Entries without a source position open their module. The preview shows source lines beginning at the declaration. Use the source link for all hypotheses and proof steps.</p>
+<p>All data remain offline. Following a source link opens the private GitHub repository.</p>
+</details>
+</aside></main>
+<script>
+const D=/*DATA*/;
+/*ENGINE*/
+if(!location.search.includes('render')) {
+ const $=s=>document.getElementById(s), canvas=$('map'),ctx=canvas.getContext('2d');
+ const adj=D.decl.map(()=>[[],[]]), groups=M.map(()=>[]);
+ for(const [a,b,t] of D.deps){adj[b][0].push([a,t]);adj[a][1].push([b,t])}
+ for(const [m,i] of L)groups[m].push([i,0]);
+ let theta=0, tilt=0, zoom=1, px=0, py=0, sel=-1, id=-1, phase=MAX, playing=false, orbit=false, index=0;
+ let mode=0, W,H,scale=1,ox,oy,hover=[],dirty=true,alive=false,clock=0;
+ const motion=()=>{dirty=true;if(!alive){alive=true;requestAnimationFrame(loop)}};
+ function loop(ms){
+   const dt=Math.min(ms-clock,65);clock=ms;
+   if(orbit)theta+=dt*.000125;
+   if(playing){
+     phase=Math.min(MAX,phase+dt*(MAX+.4)/25000);
+     const current=S.findLastIndex(s=>M[s.mod].t+.05<phase);
+     if(current>=0&&index!==current){index=current;showInfo(S[current].id,true)}
+     if(phase>=MAX)play(false)
+   }
+   if(dirty||orbit||playing){draw();dirty=false}
+   if(orbit||playing||dirty)requestAnimationFrame(loop);else alive=false
+ }
+ function draw(){
+   const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio,2);
+   W=rect.width;H=rect.height;
+   if(!W||!H)return;
+   if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){
+     canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr)
+   }
+   ctx.setTransform(dpr,0,0,dpr,0,0);
+   bg(ctx,W,H);ox=W/2+px;oy=H/2-20+py;scale=Math.min(W/904,(H-151)/947)*zoom;
+   const project=makeProjection(theta,tilt);
+   const active=sel>=0&&phase>=M[sel].t?sel:-1;
+   let {pts}=view(ctx,[500,500],ox,oy,scale,()=>paint(ctx,project,phase,active,id,.035,active<0?0:.32));
+   hover=[];
+   const reg=(p,i,m,r)=>hover.push([ox+(p[0]-500)*scale,oy+(p[1]-500)*scale,i,m,r]);
+   for(const l of tips)if(phase>=l.start+.48)reg(project(l.point),l.i,l.m,Math.max(4,3*scale));
+   pts.forEach((p,i)=>{if(M[i].t<=phase)reg(p,-1,i,Math.max(7,6*scale))});
+   $('count').textContent=M.filter(x=>x.t<=phase).length+' / '+M.length;
+   $('scrub').value=Math.round(1000*sat((phase+.4)/(MAX+.4)));
+   $('play').textContent=playing?'Pause':phase>=MAX?'Replay':'Play';
+ }
+ function play(on){
+   if(on&&phase>=MAX){phase=-.4;index=-1;sel=-1;id=-1;reset()}
+   playing=on;motion()
+ }
+ function reset(){theta=tilt=px=py=0;zoom=1;motion()}
+ function focus(i){
+    const loc=makeProjection(theta,tilt)(M[i].p);
+    if(zoom>1.04||Math.abs(px)+Math.abs(py)>0){
+      px=(500-loc[0])*scale;py=(500-loc[1])*scale
+    }
+ }
+ function btn(txt,cls,callback,small){
+    let b=document.createElement('button');b.type='button';b.textContent=txt;b.className=cls;b.onclick=callback;
+    if(small){const s=document.createElement('small');s.textContent=small;b.append(s)}
+    return b
+ }
+ function links(){
+   const roster=[...(id<0?[[],[]]:adj[id]),groups[sel]||[]];
+   if(!roster[mode].length)mode=roster[0].length?0:2;
+   $('tabs').replaceChildren(...['Uses','Used by','In module'].map((s,j)=>{
+     let b=btn(s+' '+roster[j].length,'',()=>{mode=j;links()});
+     b.setAttribute('aria-pressed',mode===j?'true':'false');b.disabled=!roster[j].length;return b
+   }));
+   const list=roster[mode],frag=document.createDocumentFragment();
+   for(const [j,t] of list){
+     let d=D.decl[j],b=btn(d[0],'ref',()=>choose(j),[d[3],'Type','Body','Type and body'][t]);
+     if(j===id)b.setAttribute('aria-pressed','true');frag.append(b)
+   }
+   $('adj').replaceChildren(frag)
+ }
+ function showInfo(j,touring=false){
+   id=j;
+   const [key,m,n,kind]=D.decl[j];sel=m;
+   const stop=S.findIndex(s=>s.id===id);
+   if(stop>=0)index=stop;
+   document.body.style.setProperty('--a',nodeColor[sel]);
+   $('kicker').textContent=stop>=0?'Proof tour   /   '+String(stop+1).padStart(2,'0')+' of 08':kind+'   /   '+M[m].n+' theorem records';
+   $('name').textContent=stop>=0?S[stop].label:key.split('.').pop();
+   $('key').textContent=key;$('key').style.color=nodeColor[sel];
+   $('formula').textContent=stop>=0?S[stop].eq:'';
+   $('insight').textContent=stop>=0?S[stop].read:M[m].m+'  ·  '+M[m].n+' source-located theorem records';
+   let a=document.createElement('a');a.textContent=M[m].src.split('/').pop()+(n?'  ·  line '+n:'  ·  module')+'  ↗';
+   a.href='https://github.com/cyhcyh070126-bot/Lean-DDM/blob/49f7fd49eaf0df412fad3979f1ab87f070ef29b5/'+M[m].src+(n?'#L'+n:'');
+   a.target='_blank';a.rel='noreferrer noopener';a.className='ref';$('location').replaceChildren(a);
+   $('source').textContent=D.snippets[id]||'';$('source').hidden=!D.snippets[id];
+   mode=0;links();$('details').scrollTop=0;
+   if(!touring)focus(sel);motion()
+ }
+ function choose(j){play(false);phase=MAX;$('results').hidden=true;$('search').value='';showInfo(j)}
+ function selectModule(m){
+   const j=S.find(a=>a.mod===m)?.id??groups[m][0][0];choose(j);mode=2;links()
+ }
+ function nav(n){choose(S[(index+n+S.length)%S.length].id)}
+ $('prev').onclick=()=>nav(-1);$('next').onclick=()=>nav(1);
+ $('play').onclick=()=>play(!playing);
+ $('scrub').oninput=e=>{play(false);phase=+e.target.value/1000*(MAX+.4)-.4;
+   const s=S.findLast(a=>M[a.mod].t<phase);if(s&&id!==s.id)showInfo(s.id,true);motion()};
+ $('show').onclick=()=>{play(false);phase=MAX;motion()};
+ $('spin').onclick=()=>{orbit=!orbit;$('spin').setAttribute('aria-pressed',String(orbit));motion()};
+ $('reset').onclick=()=>{if(orbit)$('spin').click();reset()};
+ function mag(d,x,y){
+   const f=Math.max(.62,Math.min(6,zoom*d))/zoom;
+   px=(px-x+W/2)*f+x-W/2;py=(py-y+H/2-20)*f+y-H/2+9;zoom*=f;
+   px=Math.max(-W*zoom/2,Math.min(W*zoom/2,px));
+   py=Math.max(-H*zoom/2,Math.min(H*zoom/2,py));motion()
+ }
+ $('in').onclick=()=>{mag(1.4,W/2,H/2);if(sel>=0)focus(sel)};
+ $('out').onclick=()=>mag(1/1.4,W/2,H/2);
+ canvas.onwheel=e=>{e.preventDefault();mag(Math.exp(-Math.sign(e.deltaY)*.14),e.offsetX,e.offsetY)};
+ canvas.ondblclick=reset;
+ function hit(e){
+   let res=null,best=Infinity;
+   for(const [x,y,j,m,r] of hover){
+      const d=Math.hypot(x-e.offsetX,y-e.offsetY);
+      if(d<=r&&d/r<best){best=d/r;res={j,m}}
+   }return res
+ }
+ let start=null;
+ canvas.onpointerdown=e=>{
+   if(orbit)$('spin').click();
+   $('tip').hidden=true;canvas.setPointerCapture(e.pointerId);
+   start=[e.clientX,e.clientY,theta,tilt,px,py,e.shiftKey||e.button===2]
+ };
+ canvas.onpointermove=e=>{
+   if(start){
+     const [x,y,a,b,u,v,pan]=start;
+     if(pan){px=u+e.clientX-x;py=v+e.clientY-y}
+     else{theta=a+(e.clientX-x)*.008;tilt=Math.max(-1.34,Math.min(1.34,b-(e.clientY-y)*.007))}
+     motion();return
+   }
+   const h=hit(e);$('tip').hidden=!h;
+   if(h){
+     $('tip').textContent=h.j<0?M[h.m].m+'  ·  '+M[h.m].n+' theorem records':D.decl[h.j][0];
+     $('tip').style.left=Math.max(6,Math.min(W-$('tip').offsetWidth-8,e.offsetX+12))+'px';
+     $('tip').style.top=Math.max(5,e.offsetY-42)+'px'
+   }
+ };
+ canvas.onpointerleave=()=>{$('tip').hidden=true};
+ canvas.onpointerup=e=>{
+   if(start&&Math.hypot(e.clientX-start[0],e.clientY-start[1])<5){
+     let h=hit(e);if(h){if(h.j<0)selectModule(h.m);else choose(h.j)}
+   }
+   start=null
+ };
+ canvas.onpointercancel=()=>{start=null};canvas.oncontextmenu=e=>e.preventDefault();
+ canvas.onkeydown=e=>{
+   if(e.key==='ArrowLeft'||e.key==='ArrowRight')theta+=e.key==='ArrowLeft'?-.14:.14;
+   else if(e.key==='ArrowUp'||e.key==='ArrowDown')tilt+=e.key==='ArrowUp'?-.1:.1;
+   else if(e.key===' ')play(!playing);else return;
+   e.preventDefault();motion()
+ };
+ const search=$('search'),result=$('results');
+ search.oninput=()=>{
+   const query=search.value.trim().toLowerCase();result.hidden=!query;
+   if(!query)return;
+   const rows=D.decl.map((a,j)=>[a,j]).filter(([a])=>(a[0]+' '+M[a[1]].m).toLowerCase().includes(query));
+   rows.sort(([a],[b])=>(Number(!a[2])-Number(!b[2]))||a[0].length-b[0].length);
+   const info=document.createElement('div');info.className='small';info.textContent=rows.length+' matches'+(rows.length>70?' · Showing the first 70':'');
+   result.replaceChildren(info,...rows.slice(0,70).map(([a,i])=>btn(a[0],'ref',()=>choose(i),M[a[1]].m+'   /   '+a[3])))
+ };
+ search.onkeydown=e=>{if(e.key==='Enter')result.querySelector('button')?.click();if(e.key==='Escape')result.hidden=true};
+ document.addEventListener('pointerdown',e=>{if(!e.target.closest('.find'))result.hidden=true});
+ new ResizeObserver(motion).observe(canvas);
+ showInfo(S[0].id);draw()
+}
+</script></body></html>

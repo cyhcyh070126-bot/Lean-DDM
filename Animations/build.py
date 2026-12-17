@@ -1,0 +1,214 @@
+"""Build a dependency-ordered proof tree from the jointly checked Lean export."""
+from __future__ import annotations
+import csv
+import hashlib
+import json
+import math
+from pathlib import Path
+import random
+from collections import Counter, defaultdict
+from graphlib import TopologicalSorter
+
+HERE = Path(__file__).resolve().parent
+ATLAS = HERE.parent / 'Supplements' / 'Atlas'
+
+# Concept, source declaration, short mathematical caption, spoken-language reading.
+STOPS = [
+    ('Schur complement', 'DDM.Schur.condensation', 'S = D − Bᵀ A⁻¹ B',
+     'Eliminate the interior unknowns to obtain an equation on the interface.'),
+    ('Schwarz exchange', 'DDM.Schwarz.geometric', 'eₙ = qⁿ e₀',
+     'One round of two overlapping solves multiplies the trace error by q.'),
+    ('Optimal relaxation', 'DDM.SharpDN.optimal', 'ω∗ = 2 / (a + b)',
+     'The extreme interface modes determine the best fixed relaxation.'),
+    ('Subspace correction', 'DDM.XZ.identity', '‖S‖² = 1 − 1 / (1 + c∗)',
+     'The cost of splitting a vector controls a full sweep of projections.'),
+    ('Field reconstruction', 'DDM.TraceRecovery.exact_error', '‖x − z(y)‖² = Φ(g)',
+     'Two trace mismatches determine the nodal error of the reconstructed field.'),
+    ('Learned reactions', 'DDM.FieldStop.closed_loop', 'Uₙ ≤ ε²',
+     'A checked reaction and a local consistency test certify a stopping step.'),
+    ('Energy control', 'DDM.FieldsDN.full_error', '‖e‖²ₖ ≤ pᵀ N⁻¹ p',
+     'The reference force imbalance bounds the error after harmonic recovery.'),
+    ('History acceleration', 'DDM.WindowDN.converges', '0 ≤ d < 4ab / (a + b)²',
+     'A checked direction keeps the interface iteration convergent as its search space changes.'),
+]
+def table(name):
+    with (ATLAS/name).open(encoding='utf8', newline='') as f:
+        return list(csv.DictReader(f))
+
+def sha(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+def excerpt(row,location,cache):
+    line=int(row['module_line']) + int(location['offset'])
+    path=location['source']
+    if path not in cache:
+        cache[path]=(HERE.parent/path).read_text(encoding='utf8').splitlines()
+    lines=cache[path]
+    assert 1<=line<=len(lines) and row['id'].split('.')[-1] in lines[line-1],(path,line,row['id'])
+    # Excerpts are slices of source text, never reconstructed propositions.
+    result=[]
+    for entry in lines[line-1:line+14]:
+        if result and not entry.strip():break
+        if entry.startswith(chr(96)*3):break
+        result.append(entry.rstrip())
+        if ':=' in entry and not '(by' in entry:break
+    return '\n'.join(result)[:1550]
+
+def build():
+    rng=random.Random(7628)
+    src={r['module']:r for r in table('locations.csv')}
+    data=table('declarations.csv')
+    ids={r['id']:i for i,r in enumerate(data)}
+    assert len(ids)==len(data)
+    modules=sorted(src)
+    mid={m:i for i,m in enumerate(modules)}
+    groups=[[] for _ in modules]
+    deps=[]; edges=Counter(); parent={m:set() for m in modules}
+    decl=[]; snippets={}; cache={}
+    for i,r in enumerate(data):
+        mod=r['module']
+        doc=src[mod]
+        line=int(doc['offset'])+int(r['module_line']) if r['module_line'] else 0
+        decl.append([r['id'],mid[mod],line,r['kind']])
+        if line and r['kind']=='theorem':
+            groups[mid[mod]].append(i)
+            snippets[i]=excerpt(r,doc,cache)
+    for e in table('dependencies.csv'):
+        a,b=ids[e['prerequisite']],ids[e['user']]
+        if a==b: continue
+        mode=int(e['in_type'])+2*int(e['in_body'])
+        assert mode in (1,2,3)
+        deps.append([a,b,mode])
+        u,v=data[a]['module'],data[b]['module']
+        if u!=v:
+            edges[u,v]+=1
+            parent[v].add(u)
+    assert len(deps)==len({(a,b) for a,b,t in deps})
+    assert all(groups)
+    order=list(TopologicalSorter({m:sorted(parent[m]) for m in modules}).static_order())
+    depth={}; spine0={}; after=defaultdict(list)
+    for v in order:
+        for u in sorted(parent[v]): after[u].append(v)
+        path=max(parent[v],key=lambda u:(depth[u],edges[u,v],u),default=None)
+        spine0[v]=path
+        depth[v]=depth[path]+1 if path else 0
+    last=max(order,key=lambda m:(depth[m],m))
+    height=depth[last]
+    trunk=[]
+    while last is not None:
+        trunk.append(last)
+        last=spine0[last]
+    trunk=trunk[::-1]
+    # Distribute slack across a longest-path layering. Ends may linger higher
+    # to avoid filling the foot with short independent branches.
+    late={}
+    for m in reversed(order):
+        late[m]=min([late[k]-1 for k in after[m]] or [height])
+    anchors=[data[ids[s[1]]]['module'] for s in STOPS]
+    preferred=dict(zip(anchors,[0,2,4,6,9,12,16,17]))
+    assert height==preferred[anchors[-1]]
+    for m in reversed(order):
+        late[m]=min([late[m],preferred.get(m,height)]+[late[k]-1 for k in after[m]])
+        assert late[m]>=depth[m]
+    levels={}
+    for m in order:
+        earliest=max([levels[k]+1 for k in parent[m]] or [0])
+        goal=round(depth[m]+(late[m]-depth[m])*rng.uniform(.07,.69))
+        if m in preferred:goal=preferred[m]
+        if m in ['DDM.Poisson','DDM.Bar']: goal=0
+        if m in ['DDM.Modes','DDM.Error','DDM.Cyclic','DDM.Many']:goal=depth[m]
+        if m=='KrylovTrace': goal=1
+        if m in ('TraceRank','OverlapMap','OverlapFit','OverlapBounds'):goal=depth[m]+1
+        levels[m]=min(late[m],max(earliest,goal))
+    assert all(levels[a]<levels[b] for a,b in edges)
+    # Coordinates are in an orthographic 1000 x 1000 volume. The white route
+    # is selected exclusively from the measured cross-module edges.
+    def axis(t):return 498+48*math.sin((t-.03)*6.4)+21*math.sin(13*t+1.75)
+    depth_slots=defaultdict(list)
+    for m in modules: depth_slots[levels[m]].append(m)
+    xyz={}; radius={}
+    def flow(t):return .055+ .90*t
+    def span(t):return 80+270*math.sin(math.pi*(.06+.88*t))**.87
+    for lev,ms in depth_slots.items():
+        t=lev/height
+        rest=[m for m in ms if m not in trunk]
+        rng.shuffle(rest)
+        for i,m in enumerate(rest):
+            row=(i//2+1)/math.ceil(len(rest)/2)
+            s=1 if (i+lev)%2 else -1
+            y=t+rng.uniform(-.37,.37)/height
+            y=max(.028,min(.962,y))
+            x=axis(y)+s*span(y)*row*.87
+            z=(rng.random()-.5)*1.36*span(t)*math.sqrt(1-(row*.85)**2)
+            xyz[m]=[x,992-965*flow(y),z]
+        xyz[trunk[lev]]=[axis(t),992-965*flow(t),28*math.sin(7*t)]
+    # Relax crowded module centers and reserve extra room for larger fans.
+    for m in modules:radius[m]=13+math.sqrt(len(groups[mid[m]]))*4.6
+    for _ in range(70):
+        for j,a in enumerate(modules):
+            if a in trunk:continue
+            p=xyz[a]
+            for b in modules:
+                if a==b:continue
+                q=xyz[b]
+                dx=p[0]-q[0]; dy=p[1]-q[1]
+                dist=max(.001,math.hypot(dx,dy))
+                delta=radius[a]+radius[b]-dist
+                if delta>0:
+                    p[0]+=.24*delta*dx/dist
+                    p[1]+=.055*delta*dy/dist
+            p[0]=max(133,min(867,p[0]))
+            p[1]=max(111,min(929,p[1]))
+            base=xyz[trunk[levels[a]]][1]
+            p[1]=max(base-24,min(base+24,p[1]))
+    def cyc(m):return levels[m]/height
+    nodes=[]; leaves=[]
+    for i,m in enumerate(modules):
+        x,y,z=xyz[m]; t=cyc(m)
+        side=1 if x>axis(t) else -1
+        if m in trunk:side=1 if levels[m]%2 else -1
+        n=len(groups[i])
+        orient=math.atan2(-.48+rng.uniform(-.42,.45),side)
+        phase=levels[m]+rng.uniform(0,.34)
+        if m in trunk: phase=levels[m]+.05
+        nodes.append(dict(m=m,p=[round(v,3) for v in xyz[m]],d=levels[m],
+                          t=round(phase,4),n=n,src=src[m]['source'],s=side))
+        # Each curved filament is one source-located theorem, not a proof edge.
+        ordered=sorted(groups[i],key=lambda j:(decl[j][2],j))
+        for h,j in enumerate(ordered):
+            a=(h+.5)/n-.5
+            direction=orient+2.3*a
+            r=(36+6.4*math.sqrt(n))*(.56+.58*rng.random())*(1-.18*abs(2*a))
+            dx,dy=r*math.cos(direction),r*math.sin(direction)
+            if y+dy<33: dy=(34-y)*rng.uniform(.58,1)
+            if y+dy>966:dy=(965-y)*rng.uniform(.54,1)
+            if x+dx<27:dx=28-x
+            if x+dx>973:dx=972-x
+            leaves.append([i,j,*[round(v,3) for v in (dx,dy,rng.uniform(-.68,.68)*r,
+                        0.28*r*math.cos(orient),.28*r*math.sin(orient),phase+.08+.24*rng.random())]])
+    top=set(zip(trunk,trunk[1:]))
+    links=[[mid[a],mid[b],v,int((a,b) in top)] for (a,b),v in sorted(edges.items())]
+    stops=[dict(mod=mid[m],id=ids[s[1]],label=s[0],eq=s[2],read=s[3]) for s,m in zip(STOPS,anchors)]
+    assert all(s['id'] in groups[s['mod']] for s in stops)
+    assert all(nodes[a]['t']<nodes[b]['t'] for a,b,_,_ in links)
+    assert all(nodes[a['mod']]['d']<nodes[b['mod']]['d'] for a,b in zip(stops,stops[1:]))
+    assert all(abs(x[7]-nodes[x[0]]['t'])<.33 for x in leaves)
+    assert len({k[1] for k in leaves})==len(leaves)
+    assert len(top)==height
+    assert all(nodes[u]['t'] < nodes[v]['t']-.38 for u,v,_,_ in links)
+    assert max(l[-1]+.48 for l in leaves)<=height+1.07
+    output=dict(snippets=snippets,nodes=nodes,leaves=leaves,links=links,stops=stops,decl=decl,deps=deps,h=height)
+    manifest=dict(inputs={n:sha(ATLAS/n) for n in ('locations.csv','declarations.csv','dependencies.csv')},
+       counts={k:len(v) for k,v in output.items() if k!='h'},spine=trunk,
+       focus=[dict(module=s['m'],declaration=decl[r['id']][0],file=s['src'],
+                   line=decl[r['id']][2],level=s['d']) for r in stops for s in [nodes[r['mod']]]])
+    return output,manifest
+
+if __name__=='__main__':
+    obj,manifest=build()
+    print(manifest['counts'],[(k['module'],k['level']) for k in manifest['focus']])
+    print(manifest['spine'])
+    (HERE/'manifest.json').write_bytes((json.dumps(manifest,indent=2)+'\n').encode())
+    html=(HERE/'viewer.html.in').read_text(encoding='utf8').replace('/*ENGINE*/',(HERE/'tree.js').read_text(encoding='utf8'))
+    html=html.replace('/*DATA*/',json.dumps(obj,separators=(',',':'),ensure_ascii=False).replace('</','<\\/'))
+    (HERE/'explorer.html').write_bytes(html.encode('utf8'))

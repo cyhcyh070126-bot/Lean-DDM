@@ -1,0 +1,94 @@
+{
+  "inputs": {
+    "locations.csv": "faeabbc87786174e2dda462d214ed638ed80b7d2cbc9b180e1bee579ef852c9b",
+    "declarations.csv": "375aca1a198be74b5da96f427e789c7fbde40dcd2ee7f566e63a38f72a8cc91b",
+    "dependencies.csv": "84b1a08db2e0e546aabef5e2db9fd918d31234bc64a98428e129208fba7c3ea4"
+  },
+  "counts": {
+    "snippets": 2067,
+    "nodes": 150,
+    "leaves": 2067,
+    "links": 519,
+    "stops": 8,
+    "decl": 4516,
+    "deps": 18289
+  },
+  "spine": [
+    "DDM.Schur",
+    "DDM.Interface",
+    "DDM.MatrixEnergy",
+    "Substructures",
+    "Equilibration",
+    "MortarWork",
+    "TraceRatio",
+    "TraceChange",
+    "CommonBlock",
+    "PatchSpectrum",
+    "MassFactor",
+    "PatchSupport",
+    "CellTransfer",
+    "DiagonalPatch",
+    "NoisyTrace",
+    "CoupledSearch",
+    "SearchSpace",
+    "WindowDN"
+  ],
+  "focus": [
+    {
+      "module": "DDM.Schur",
+      "declaration": "DDM.Schur.condensation",
+      "file": "DDM/Schur.lean",
+      "line": 101,
+      "level": 0
+    },
+    {
+      "module": "DDM.Schwarz",
+      "declaration": "DDM.Schwarz.geometric",
+      "file": "DDM/Schwarz.lean",
+      "line": 51,
+      "level": 2
+    },
+    {
+      "module": "DDM.SharpDN",
+      "declaration": "DDM.SharpDN.optimal",
+      "file": "DDM/SharpDN.lean",
+      "line": 160,
+      "level": 4
+    },
+    {
+      "module": "DDM.XZ",
+      "declaration": "DDM.XZ.identity",
+      "file": "DDM/XZ.lean",
+      "line": 333,
+      "level": 6
+    },
+    {
+      "module": "TraceRecovery",
+      "declaration": "DDM.TraceRecovery.exact_error",
+      "file": "Supplements/Atlas/TraceRecovery.lean",
+      "line": 113,
+      "level": 9
+    },
+    {
+      "module": "FieldStop",
+      "declaration": "DDM.FieldStop.closed_loop",
+      "file": "Supplements/Reactions/README.md",
+      "line": 1011,
+      "level": 10
+    },
+    {
+      "module": "FieldsDN",
+      "declaration": "DDM.FieldsDN.full_error",
+      "file": "Supplements/SolverBridge/FieldsDN.lean",
+      "line": 49,
+      "level": 16
+    },
+    {
+      "module": "WindowDN",
+      "declaration": "DDM.WindowDN.converges",
+      "file": "Supplements/SolverBridge/WindowDN.lean",
+      "line": 41,
+      "level": 17
+    }
+  ]
+}

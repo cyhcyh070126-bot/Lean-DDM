@@ -1,0 +1,47 @@
+"""Check the published graph, its sources and the four exported animations."""
+import json
+import os
+import subprocess
+from PIL import Image, ImageSequence
+from build import HERE, build, sha
+from sweeps import history
+
+def verify():
+    if not __debug__:
+        raise RuntimeError('Run with Python assertions enabled.')
+    graph, meta = build()
+    assert json.loads((HERE/'manifest.json').read_bytes()) == meta
+    html = (HERE/'explorer.html').read_text(encoding='utf8')
+    payload = json.dumps(graph, separators=(',', ':'), ensure_ascii=False).replace('</','<\\/')
+    template = (HERE/'viewer.html.in').read_text(encoding='utf8')
+    engine = (HERE/'tree.js').read_text(encoding='utf8')
+    assert template.replace('/*ENGINE*/', engine).replace('/*DATA*/', payload) == html
+    print('Graph and source excerpts match the export.', meta['counts'])
+    assert [len(history(i)) for i in (16,8)] == [25,13]
+    for name, size, count, ms in [('proof.gif', (832,468), 192, 24000),
+                                  ('sweeps.gif', (1024,720), 25, 14310)]:
+        with Image.open(HERE/name) as gif:
+            assert gif.size == size and gif.n_frames == count and gif.info['loop'] == 0
+            total = 0
+            for frame in ImageSequence.Iterator(gif):
+                frame.load()
+                total += frame.info['duration']
+            assert abs(total-ms) <= 20
+            print(name, size, count, 'frames', total, 'ms')
+    for name, size, count in [('cinema.mp4', '1920x1080', 960), ('portrait.mp4','1120x1440',432)]:
+        result = subprocess.run([os.environ.get('FFMPEG','ffmpeg'), '-hide_banner', '-xerror',
+            '-nostats', '-progress', 'pipe:1', '-i', str(HERE/name), '-f', 'null', '-'],
+            check=True, capture_output=True, text=True, encoding='utf8', errors='replace')
+        stream = next(s for s in result.stderr.splitlines() if 'Video: h264' in s)
+        assert size in stream and '24 fps' in stream and any(fmt in stream for fmt in ('yuv420p', 'yuvj420p'))
+        progress = dict(l.split('=',1) for l in result.stdout.splitlines() if '=' in l)
+        assert progress['progress']=='end' and int(progress['frame']) == count
+        assert abs(int(progress['out_time_us'])-count*1000000/24) < 42000
+        print(name, size, count, 'frames decoded')
+    for row in (HERE/'SHA256SUMS').read_text().splitlines():
+        digest, name = row.split()
+        assert sha(HERE/name) == digest, name
+    print('Checked the recorded P1 sweeps and all file hashes.')
+
+if __name__ == '__main__':
+    verify()

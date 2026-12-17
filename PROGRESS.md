@@ -1,5 +1,13 @@
 # Lean-DDM research log
 
+## 2026-12-17 · Schwarz proofs and finite element sweeps in motion
+
+[Film, portrait and offline explorer](Animations/README.md) · [Graph inputs and camera stops](Animations/manifest.json) · [Overlap comparison](Animations/README.md#two-overlap-widths)
+
+- Mapped 18,289 direct references across 4,516 declarations to 519 cross-module connections among 150 modules. Each of the 2,067 theorem tips links to its source. The highlighted path spans 18 modules. The eight scenes visit several branches of the graph at commit 49f7fd49.
+- Recomputed 279 pairs of finite element solutions. The animated subset uses 38 pairs at mesh size 1/64, with the same scale and initial perturbation for both overlaps. The first recorded indices below the tolerance are 24 and 12. This comparison concerns one discrete example.
+- Checked source positions, the dependency order, offline interaction, desktop and mobile layout, and decoded all four animations. The Lean declarations and theorem count are unchanged. For the next graph export, review the eight captions against the source and update the pinned links before rendering.
+
 ## 2026-12-17 · Increment versus true reaction balance
 
 [Ten fits and four methods](Supplements/Stopping/README.md) · [Exact experiment settings and results](Supplements/Stopping/runs.csv) · [Reading notes](Supplements/Stopping/Readings.md)
