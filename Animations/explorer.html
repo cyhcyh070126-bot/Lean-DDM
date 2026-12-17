@@ -50,13 +50,33 @@ p{color:#433b49}
 aside{scrollbar-color:#c9bbd0 #fff}
 #results{box-shadow:0 10px 40px #3817441a}
 #tip{background:#fff;border-color:#cebcd9;color:#33183e;box-shadow:0 4px 22px #2715311a}
+#sky{container-type:inline-size}
+.controls{left:20px;right:20px}
+#layout{max-width:160px;background:#fff;font-size:14px}
+#spin{margin-left:auto}
+#hint{display:none}
+@container(max-width:540px){
+ .controls{left:10px;right:10px;gap:5px}
+ .controls button{padding:5px 7px;font-size:13px;min-width:28px}
+ #layout{font-size:13px;max-width:123px;padding:5px 2px}
+}
+@container(max-width:355px){
+ .controls{gap:4px;left:5px;right:5px}
+ #layout{max-width:104px}
+ nav{gap:4px;left:6px;right:6px}
+ #count{font-size:11px}
+}
 </style></head>
 <body><header><div class="row"><span class="brand">LEAN–DDM</span><span id="headsep" class="small"> / </span><span class="headline">Schwarz methods</span></div>
 <div class="find"><input type="search" autocomplete="off" aria-label="Search Lean declarations" id="search" placeholder="Search 4,516 declarations…"><div id="results" hidden></div></div></header>
 <main><section id="sky" aria-label="Interactive three-dimensional proof graph">
 <canvas id="map" tabindex="0" aria-label="Drag to rotate. Use the wheel to zoom. Click a module or theorem to inspect it. Arrow keys rotate."></canvas>
-<div id="hint">Drag to rotate &nbsp;·&nbsp; Scroll to zoom &nbsp;·&nbsp; Select a branch</div>
+
 <div class="controls">
+<select id="layout" aria-label="Graph layout">
+<option value="dendrite">Dendrite 3D</option><option value="fibers">Fibers 3D</option><option value="paper">Paper</option>
+</select>
+<button id="labels" aria-pressed="true" title="Show concept labels at the fitted scale">Labels</button>
 <button id="spin" aria-pressed="false" title="Rotate automatically">Orbit</button>
 <button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="reset">Fit</button></div>
 <nav aria-label="Dependency timeline"><button id="play">Replay</button>
@@ -69,6 +89,7 @@ aside{scrollbar-color:#c9bbd0 #fff}
 <hr><div class="eyebrow">Direct references</div><p class="small">Select a declaration to follow a link in its type or proof body.</p>
 <div class="row" id="tabs"></div><div id="adj"></div>
 <hr><details><summary>Reading the tree</summary>
+<p>Choose Dendrite 3D or Fibers 3D for the two camera views. Paper restores the original figure. Drag to rotate. Pinch or scroll to zoom. Shift-drag or right-drag to pan. Fit restores the front view and its labels on a wide display.</p>
 <p>Large points are source modules. An arc groups actual references from one module to another. Small tips mark theorem records with source positions. Each short stem denotes membership in a module. The deep plum route is one longest path of module references.</p>
 <p>Growth follows a topological order. Branch color and depth help distinguish neighboring modules. The tour visits eight results across distinct branches. It does not replay the sequence of tactics or the editing history.</p>
 <p>Every declaration in the audited table is searchable, including generated lemmas and definitions. Only theorems with a source position have their own tips. Entries without a source position open their module. The preview shows source lines beginning at the declaration. Use the source link for all hypotheses and proof steps.</p>
@@ -453,17 +474,243 @@ function printFrame(cv,f,kind){
   c.restore()
 }
 
+// A shared perspective camera for the two movies and the offline reader.
+// Only the drawing coordinates change. Each path retains the exported IDs.
+const volume = (() => {
+  const cache=new Map();
+  const vec=(a,b,t)=>a.map((v,j)=>mix(v,b[j],t));
+  const add3=(p,x,y,z)=>[p[0]+x,p[1]+y,p[2]+z];
+  const labels=paperLabels.flatMap((row,k)=>row.map(([i,s])=>({i,s,k})));
+  const seed=i=>sin(i*33.179+1.423);
+  const hues=['#6a2589','#056d91','#a71658','#533178','#157a78','#86276d','#235990','#b41f47'];
+  const modes=['dendrite','fibers'];
+  function geometry(key){
+    if(cache.has(key))return cache.get(key);
+    if(!modes.includes(key))throw Error('Invalid scene');
+    const folded=key==='fibers';
+    const lane=[],points=[],ink=[],paths=[];
+    // Balance the folds at each level, following the heaviest available
+    // incoming connection when adjacent modules can share the same lane.
+    for(let level=0;level<=D.h;level++){
+      const load=Array(8).fill(0);
+      const row=M.map((m,i)=>i).filter(i=>M[i].d===level).sort((i,j)=>M[j].n-M[i].n);
+      for(const i of row){
+        const guide=arcs.filter(e=>e.b===i&&!route.has(e.a)).sort((a,b)=>b.w-a.w)[0];
+        const pref=guide?lane[guide.a]:(3*i+level)%8;
+        const min=Math.min(...load);
+        const k=[0,3,5,1,7,4,2,6].map(h=>(h+pref)%8).find(g=>load[g]===min);
+        lane[i]=k;
+        if(!route.has(i))load[k]++;
+      }
+    }
+    function strand(t,k,spine){
+      const a=k*PI/4+1.1*t+1.32*sin(5.9*t+.38), r=Math.pow(Math.max(.001,sin(t*PI)),.68);
+      const b=sin(2*PI*t+k*.79);
+      const core=[-232+428*t+69*sin(t*TAU+.43),340-697*t+55*sin(10*t-.52),74*sin(8.2*t-.4)];
+      if(spine)return core;
+      return add3(core,r*(336+49*b)*cos(a)+22*sin(12*t+k),
+        r*(89*sin(a*2+.2)+66*cos(8.7*t+.72*k)),
+        r*(300+32*b)*sin(a)+21*cos(16*t+1.3*k));
+    }
+    M.forEach((m,i)=>{
+      const [x,y,z]=m.p, central=route.has(i),k=lane[i], d=m.d/D.h;
+      const t=central?d:.033+.934*d+.02*seed(i);
+      points.push(folded?add3(strand(t,k,central),central?0:14*seed(i+8),central?0:16*seed(i+3),central?0:24*seed(i+1)):
+        [x-484,y-500,central?39*sin(d*8.3):.68*z+141*sin(PI*d+.1)*sin(k*PI*.25+4*d)]);
+      ink.push(folded?(central?'#41144e':hues[k]):nodeColor[i]);
+    });
+    function connect(p,c1,c2,q,a,b,member,start,end,color,width,r,spine){
+      paths.push({p,c1,c2,q,a,b,member,start,end,color,width,r,spine})
+    }
+    for(const [i,e] of arcs.entries()){
+      const {a,b,spine}=e,p=points[a],q=points[b],k=lane[a];
+      let u,v;
+      if(folded){
+        const ta=M[a].d/D.h,tb=M[b].d/D.h;
+        const rad=spine?0:Math.min(102,32+12*(M[b].d-M[a].d));
+        const h=k*PI/4+ta*3.1+.5*seed(i);
+        u=add3(vec(p,q,.29),rad*cos(h),-rad*(.4+.36*seed(i)),rad*sin(h));
+        v=add3(vec(p,q,.71),rad*cos(h+.83),rad*(.35+.44*seed(i+1)),rad*sin(h+.83));
+        if(spine||k===lane[b]&&!route.has(a)&&!route.has(b)){
+          const sample=t=>strand(t,k,spine);
+          const grad=t=>sample(t+.001).map((x,j)=>(x-sample(t-.001)[j])*(tb-ta)/.006);
+          u=add3(p,...grad(ta));v=add3(q,...grad(tb).map(x=>-x));
+        }
+      }else{
+        const rise=spine?0:Math.min(142,24+Math.abs(p[1]-q[1])*.16);
+        u=[e.c1[0]-484,e.c1[1]-500,mix(p[2],q[2],.29)+rise*seed(i)];
+        v=[e.c2[0]-484,e.c2[1]-500,mix(p[2],q[2],.72)+rise*seed(i+1)];
+      }
+      connect(p,u,v,q,a,b,-1,e.start,e.end,spine?'#381544':blend(ink[a],ink[b],.57),
+        spine?4.9:.65+.28*Math.log2(e.w+1),0,!!spine)
+    }
+    for(const [j,l] of tips.entries()){
+      const p=points[l.m],m=M[l.m],k=lane[l.m];
+      let u,v,q;
+      if(folded){
+        const a=k*PI/4+2.5*m.d/D.h+1.31*sin(m.d*.47)+.56*seed(l.m);
+        const r=42+40*(.5+.5*seed(j))+Math.sqrt(m.n)*3.1;
+        const b=a+1.35*seed(j*.935),f=(.92*seed(2*j+1)-.34);
+        u=add3(p,r*.32*cos(a),-r*.4,r*.32*sin(a));
+        v=add3(p,r*.75*cos(b),r*.46*f-r*.32,r*.75*sin(b));
+        q=add3(p,r*cos(b),r*f,r*sin(b));
+      }else{
+        const dz=(l.point[2]-m.p[2])+35*seed(l.m);
+        u=[l.c1[0]-484,l.c1[1]-500,p[2]+.21*dz];v=[l.c2[0]-484,l.c2[1]-500,p[2]+.59*dz];
+        q=[l.point[0]-484,l.point[1]-500,p[2]+dz];
+      }
+      connect(p,u,v,q,l.m,-1,l.i,l.start,l.start+.48,ink[l.m],.81,l.r,false);
+    }
+    // Perspective bounds over a full revolution, including the cubic controls.
+    const controls=Array.from(new Set(paths.flatMap(l=>[l.p,l.c1,l.c2,l.q])));
+    for(const p of controls){
+      if(folded){
+        const r=Math.hypot(p[0],p[2]);
+        const stretch=Math.min(1.19,525/Math.max(1,r));
+        p[0]*=stretch;p[2]*=stretch;
+        p[1]*=.95;
+      }else{
+        const r=Math.hypot(p[0],p[2]);
+        const stretch=.895-.202*(r/355)**2;
+        p[0]*=stretch;p[2]*=stretch*.90;
+      }
+    }
+    const radius=Math.max(...controls.map(p=>Math.hypot(p[0],p[2])));
+    const height=Math.max(...controls.map(p=>Math.abs(p[1])));
+    const model={points,paths,ink,radius,height,folded};
+    cache.set(key,model);return model
+  }
+  function camera(theta,tilt){
+    const a=cos(theta),b=sin(theta),c=cos(tilt),d=sin(tilt);
+    return ([x,y,z])=>{
+      const Z=z*a-x*b,depth=Z*c+y*d,p=2400/(2400-depth);
+      return [(x*a+z*b)*p,(y*c-Z*d)*p,depth,p]
+    }
+  }
+  function scaleFor(g,w,h,caption){
+    const r=g.radius,b=g.height;
+    const safeX=(r+4)*(g.folded?1.06:1.025),safeY=(b+6)*(g.folded?1.195:1.06);
+    return Math.min(w*(caption?.61:.94)/(2*safeX), h*.94/(2*safeY));
+  }
+  function legends(c,model,projected,phase,w,h,scale,cx,cy,fs){
+    const {ink}=model,box=[];
+    const gap=fs*1.84;
+    const len=w*.186;
+    const base=w*.022;
+    for(let k=0;k<2;k++){
+      const nodes=labels.filter(l=>l.k===k).map(l=>{
+        let [x,y]=projected[l.i];
+        return {...l,x:cx+scale*x,y:cy+scale*y}
+      });
+      // Reserve a permanent line for every label. Its leader follows the orbit.
+      const step=Math.min(h*.84/(nodes.length-1),Math.max(gap,h*.099));
+      const left=k===0;
+      nodes.forEach(({x,y,i,s},j)=>{
+        const yy=h*.5+step*(j-(nodes.length-1)*.5),xx=left?len:w-len;
+        const op=ease((phase-M[i].t)/.27);
+        if(!op)return;
+        c.font=fs+'px Arial';
+        const size=Math.min(fs,fs*(len-base-9)/c.measureText(s).width);
+        const tx=left?base:w-base;
+        line(c,xx,yy,x,y,.049*fs,ink[i],.50*op);
+        dot(c,[xx,yy],.092*fs,ink[i],op);
+        dot(c,[x,y],.14*fs,ink[i],op);
+        label(c,s,tx,yy+.34*size,size,ink[i],left?'left':'right','Arial',400,op);
+        const a=c.measureText(s).width;
+        box.push([left?tx:tx-a,yy-size*.58,a,size*1.2])
+      })
+    }
+    c.globalAlpha=1;return box
+  }
+  function draw(c,key,phase,angle,tilt,cx,cy,scale,options={}){
+    const g=geometry(key),pr=camera(angle,tilt);
+    const pts=g.points.map(pr),layers=[],pick=[],sel=options.sel??-1,chosen=options.id??-1;
+    for(const l of g.paths){
+      if(phase<=l.start)continue;
+      const t=ease((phase-l.start)/(l.end-l.start));
+      const p=pts[l.a],q=l.b===-1?pr(l.q):pts[l.b],u=pr(l.c1),v=pr(l.c2);
+      const z=(p[2]+(u[2]+v[2]+q[2]-p[2]*3)*t/4);
+      layers.push({l,p,q,u,v,z,t});
+    }
+    for(let i=0;i<M.length;i++)if(phase>=M[i].t)layers.push({i,p:pts[i],z:pts[i][2]+3});
+    layers.sort((a,b)=>a.z-b.z);
+    c.save();c.translate(cx,cy);c.scale(scale,scale);c.lineCap='round';
+    const viewport=(p,j,m,r)=>pick.push([cx+p[0]*scale,cy+p[1]*scale,j,m,r]);
+    for(const {i,p,q,u,v,z,t,l} of layers){
+      const near=sat(.52+.53*z/g.radius);
+      if(l){
+        const hit=l.a===sel||l.b===sel&&sel>=0, focus=chosen>=0&&l.member===chosen;
+        const alpha=(sel<0||hit?1:.66)*(.37+.63*near);
+        const point=cubic(c,p.slice(0,2),u.slice(0,2),v.slice(0,2),q.slice(0,2),t);
+        const width=l.width*(.93+.43*near);
+        if(l.spine)stroke(c,'#68266f',width*1.46,.29*alpha);
+        stroke(c,focus?'#241530':l.color,width*(focus?3:hit?1.2:1),
+          focus?1:hit?.86:l.spine?.98:alpha*(l.b===-1?1:.63));
+        if(l.r){
+          dot(c,point,l.r*(.86+.32*near)*(focus?1.7:1),l.color,alpha);
+          if(t===1)viewport(point,l.member,l.a,Math.max(4,3*scale));
+          if(focus){c.beginPath();c.arc(...point,7,0,TAU);stroke(c,'#421245',1.5,1)}
+        }
+      }else{
+        const pt=p.slice(0,2),r=badges[i].w*(.66+.24*near),a=sel<0||sel===i?1:.78;
+        dot(c,pt,r+.92,'#fff',a);dot(c,pt,r,g.ink[i],a);
+        if(sel===i||M[i].d===D.h&&route.has(i)||M[i].m==='DDM.Schur'){
+          c.beginPath();c.arc(...pt,r+(sel===i?4:2),0,TAU);stroke(c,g.ink[i],1.33,1)
+        }
+        viewport(pt,-1,i,Math.max(7,6*scale));
+      }
+    }
+    c.restore();
+    const boxes=options.labels?legends(c,g,pts,phase,options.w,options.h,scale,cx,cy,options.fs):[];
+    return {pick,boxes,layers:layers.length}
+  }
+  function orbit(cv,f,key,all=false){
+    const c=cv.getContext('2d'),w=cv.width,h=cv.height,g=geometry(key);
+    const t=TAU*f-.21,tilt=.096+.082*sin(t+.72);
+    const phase=all?MAX:mix(-.04,MAX,sat((36*f-.26)/29.74));
+    const scale=scaleFor(g,w,h,true);
+    bg(c,w,h);
+    return draw(c,key,phase,t,tilt,w/2,h/2,scale,
+      {labels:true,w,h,fs:w*(w>=h?.0125:.0150)})
+  }
+  return {geometry,camera,draw,orbit,scaleFor,modes,labels}
+})();
+
 if(!location.search.includes('render')) {
  const $=s=>document.getElementById(s), canvas=$('map'),ctx=canvas.getContext('2d');
  const adj=D.decl.map(()=>[[],[]]), groups=M.map(()=>[]);
  for(const [a,b,t] of D.deps){adj[b][0].push([a,t]);adj[a][1].push([b,t])}
  for(const [m,i] of L)groups[m].push([i,0]);
+ let layout=location.hash.slice(1);
+ if(![...volume.modes,'paper'].includes(layout))layout='dendrite';
+ $('layout').value=layout;
+ function canLabel(){return layout!=='paper'&&W>=760&&H>=535}
+ function showLabels(){return canLabel()&&$('labels').getAttribute('aria-pressed')==='true'}
+ function baseScale(){
+   return layout==='paper'?Math.min(W/904,(H-151)/947):
+     volume.scaleFor(volume.geometry(layout),W,Math.max(140,H-142),showLabels())
+ }
+ function selectedInk(){return layout==='paper'?nodeColor[sel]:volume.geometry(layout).ink[sel]}
+ function accent(){
+   if(sel<0)return;
+   const color=selectedInk();
+   document.body.style.setProperty('--a',color);$('key').style.color=color
+ }
+ $('layout').onchange=()=>{
+   layout=$('layout').value;
+   $('tip').hidden=true;
+   reset();accent()
+ };
+ $('labels').onclick=()=>{
+   $('labels').setAttribute('aria-pressed',String(!showLabels()));
+   zoom=1;px=py=0;motion()
+ };
  let theta=0, tilt=0, zoom=1, px=0, py=0, sel=-1, id=-1, phase=MAX, playing=false, orbit=false, index=0;
  let mode=0, W,H,scale=1,ox,oy,hover=[],dirty=true,alive=false,clock=0;
  const motion=()=>{dirty=true;if(!alive){alive=true;requestAnimationFrame(loop)}};
  function loop(ms){
    const dt=Math.min(ms-clock,65);clock=ms;
-   if(orbit)theta+=dt*.000125;
+   if(orbit)theta+=dt*TAU/36000;
    if(playing){
      phase=Math.min(MAX,phase+dt*(MAX+.4)/25000);
      const current=S.findLastIndex(s=>M[s.mod].t+.05<phase);
@@ -481,7 +728,17 @@ if(!location.search.includes('render')) {
      canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr)
    }
    ctx.setTransform(dpr,0,0,dpr,0,0);
-   bg(ctx,W,H);ox=W/2+px;oy=H/2-20+py;scale=Math.min(W/904,(H-151)/947)*zoom;
+   bg(ctx,W,H);ox=W/2+px;oy=H/2-20+py;scale=baseScale()*zoom;
+   $('labels').hidden=!canLabel();
+   if(layout!=='paper'){
+     const show=showLabels()&&zoom===1&&px===0&&py===0;
+     const top=51;
+     ctx.save();ctx.translate(0,top);
+     const info=volume.draw(ctx,layout,phase,theta,tilt,ox,oy-top,scale,
+       {labels:show,w:W,h:H-142,fs:Math.min(17,Math.max(13,W*.013)),sel:phase>=MAX?sel:-1,id:phase>=MAX?id:-1});
+     ctx.restore();
+     hover=info.pick.map(([x,y,j,m,r])=>[x,y+top,j,m,r]);
+   }else{
    const project=makeProjection(theta,tilt);
    const active=sel>=0&&phase>=M[sel].t?sel:-1;
    let {pts}=view(ctx,[500,500],ox,oy,scale,()=>paint(ctx,project,phase,active,id,.035,active<0?0:.32));
@@ -489,6 +746,8 @@ if(!location.search.includes('render')) {
    const reg=(p,i,m,r)=>hover.push([ox+(p[0]-500)*scale,oy+(p[1]-500)*scale,i,m,r]);
    for(const l of tips)if(phase>=l.start+.48)reg(project(l.point),l.i,l.m,Math.max(4,3*scale));
    pts.forEach((p,i)=>{if(M[i].t<=phase)reg(p,-1,i,Math.max(7,6*scale))});
+   }
+   canvas.dataset.pose=[layout,theta,tilt,zoom,px,py].join(',');
    $('count').textContent=M.filter(x=>x.t<=phase).length+' / '+M.length;
    $('scrub').value=Math.round(1000*sat((phase+.4)/(MAX+.4)));
    $('play').textContent=playing?'Pause':phase>=MAX?'Replay':'Play';
@@ -499,6 +758,13 @@ if(!location.search.includes('render')) {
  }
  function reset(){theta=tilt=px=py=0;zoom=1;motion()}
  function focus(i){
+    if(layout!=='paper'){
+      if(zoom>1.04||Math.abs(px)+Math.abs(py)>0){
+        const [x,y]=volume.camera(theta,tilt)(volume.geometry(layout).points[i]);
+        const sc=baseScale()*zoom;px=-x*sc;py=-y*sc
+      }
+      return
+    }
     const loc=makeProjection(theta,tilt)(M[i].p);
     if(zoom>1.04||Math.abs(px)+Math.abs(py)>0){
       const next=Math.min(W/904,(H-151)/947)*zoom;
@@ -529,10 +795,10 @@ if(!location.search.includes('render')) {
    const [key,m,n,kind]=D.decl[j];sel=m;
    const stop=S.findIndex(s=>s.id===id);
    if(stop>=0)index=stop;
-   document.body.style.setProperty('--a',nodeColor[sel]);
+   accent();
    $('kicker').textContent=stop>=0?'Proof tour   /   '+String(stop+1).padStart(2,'0')+' of 08':kind+'   /   '+M[m].n+' theorem records';
    $('name').textContent=stop>=0?S[stop].label:key.split('.').pop();
-   $('key').textContent=key;$('key').style.color=nodeColor[sel];
+   $('key').textContent=key;
    $('formula').textContent=stop>=0?S[stop].eq:'';
    $('insight').textContent=stop>=0?S[stop].read:M[m].m+'  ·  '+M[m].n+' source-located theorem records';
    let a=document.createElement('a');a.textContent=M[m].src.split('/').pop()+(n?'  ·  line '+n:'  ·  module')+'  ↗';
@@ -571,13 +837,32 @@ if(!location.search.includes('render')) {
       if(d<=r&&d/r<best){best=d/r;res={j,m}}
    }return res
  }
- let start=null;
+ let start=null,pinched=false;
+ const fingers=new Map();
+ function pair(){
+   const [a,b]=Array.from(fingers.values());
+   return [Math.hypot(a.x-b.x,a.y-b.y),(a.x+b.x)/2,(a.y+b.y)/2]
+ }
  canvas.onpointerdown=e=>{
    if(orbit)$('spin').click();
    $('tip').hidden=true;canvas.setPointerCapture(e.pointerId);
+   fingers.set(e.pointerId,{x:e.offsetX,y:e.offsetY});
+   if(fingers.size>1){start=null;pinched=true;return}
    start=[e.clientX,e.clientY,theta,tilt,px,py,e.shiftKey||e.button===2]
  };
  canvas.onpointermove=e=>{
+   if(fingers.has(e.pointerId)){
+     const before=fingers.size===2?pair():null;
+     fingers.set(e.pointerId,{x:e.offsetX,y:e.offsetY});
+     if(before){
+       const [d,x,y]=pair();
+       if(d>4&&before[0]>4){
+         mag(d/before[0],before[1],before[2]);px+=x-before[1];py+=y-before[2]
+       }
+       return
+     }
+     if(pinched)return
+   }
    if(start){
      const [x,y,a,b,u,v,pan]=start;
      if(pan){px=u+e.clientX-x;py=v+e.clientY-y}
@@ -593,12 +878,14 @@ if(!location.search.includes('render')) {
  };
  canvas.onpointerleave=()=>{$('tip').hidden=true};
  canvas.onpointerup=e=>{
+   fingers.delete(e.pointerId);
+   if(pinched){if(!fingers.size)pinched=false;return}
    if(start&&Math.hypot(e.clientX-start[0],e.clientY-start[1])<5){
      let h=hit(e);if(h){if(h.j<0)selectModule(h.m);else choose(h.j)}
    }
    start=null
  };
- canvas.onpointercancel=()=>{start=null};canvas.oncontextmenu=e=>e.preventDefault();
+ canvas.onpointercancel=e=>{fingers.delete(e.pointerId);start=null;if(!fingers.size)pinched=false};canvas.oncontextmenu=e=>e.preventDefault();
  canvas.onkeydown=e=>{
    if(e.key==='ArrowLeft'||e.key==='ArrowRight')theta+=e.key==='ArrowLeft'?-.14:.14;
    else if(e.key==='ArrowUp'||e.key==='ArrowDown')tilt+=e.key==='ArrowUp'?-.1:.1;

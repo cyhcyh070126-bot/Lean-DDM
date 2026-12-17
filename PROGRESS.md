@@ -1,5 +1,14 @@
 # Lean-DDM research log
 
+## 2026-12-17 · Two 3D views of the same proof graph
+
+[Rotating views and offline explorer](Animations/README.md#the-same-proofs-in-three-dimensions) · [Geometry checks](Animations/audit-3d.cjs)
+
+- Used the 150 modules and 519 cross-module connections from the existing export. The tree and folded layouts have identical source membership and share one dependency clock. Both 36-second movies leave the completed graph in view for six seconds.
+- Verified every connection and theorem tip by ID in each layout. The projected control points stay within the graph area at all 1,728 sampled film positions. The 17 labels fit in each view. All nine movies and four GIFs decoded successfully.
+- The explorer retains the selected declaration and timeline position across layouts. Desktop navigation and mobile zoom and reset passed three consecutive runs. The camera returns to its exact pose. The pixel test allows one intensity level for antialiasing.
+- No Lean source, proof export or theorem count changed. Recheck both layouts when the next export changes the highlighted path or concept anchors.
+
 ## 2026-12-17 · White-background proof graph
 
 - Added a [vector figure](Animations/schwarz.svg), [five white-background films](Animations/README.md) and a short loop to the README. The full graph, portrait and landscape views show the dependency order. The two close-up films use a single concept heading at each of eight stops. The [dark film](Animations/cinema.mp4) retains the equations.

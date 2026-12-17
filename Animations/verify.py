@@ -15,10 +15,12 @@ def verify():
     payload = json.dumps(graph, separators=(',', ':'), ensure_ascii=False).replace('</','<\\/')
     template = (HERE/'viewer.html.in').read_text(encoding='utf8')
     engine = (HERE/'tree.js').read_text(encoding='utf8')
+    template = template.replace('/*VOLUME*/', (HERE/'volume.js').read_text(encoding='utf8'))
     assert template.replace('/*ENGINE*/', engine).replace('/*DATA*/', payload) == html
     print('Graph and source excerpts match the export.', meta['counts'])
     assert [len(history(i)) for i in (16,8)] == [25,13]
-    for name, size, count, ms in [('schwarz.gif', (980,855), 192, 24000),
+    for name, size, count, ms in [('orbit.gif', (760,380), 100, 10000),
+                                  ('schwarz.gif', (980,855), 192, 24000),
                                   ('proof.gif', (832,468), 192, 24000),
                                   ('sweeps.gif', (1024,720), 25, 14310)]:
         with Image.open(HERE/name) as gif:
@@ -26,12 +28,13 @@ def verify():
             total = 0
             for frame in ImageSequence.Iterator(gif):
                 frame.load()
-                if name=='schwarz.gif':
+                if name in ('schwarz.gif','orbit.gif'):
                     assert min(frame.convert('RGB').getpixel((0,0))) >= 250
                 total += frame.info['duration']
             assert abs(total-ms) <= 20
             print(name, size, count, 'frames', total, 'ms')
-    for name, size, count in [('dendrite.mp4','1960x1710',720),
+    for name, size, count in [('dendrite-3d.mp4','1080x1350',864), ('fibers-3d.mp4','1600x900',864),
+                              ('dendrite.mp4','1960x1710',720),
                               ('vertical.mp4','1080x1350',720), ('horizontal.mp4','1600x900',720),
                               ('detail.mp4','1920x1080',864), ('travel.mp4','1920x1080',864),
                               ('cinema.mp4', '1920x1080', 960), ('portrait.mp4','1120x1440',432)]:
@@ -45,7 +48,7 @@ def verify():
         assert abs(int(progress['out_time_us'])-count*1000000/24) < 42000
         print(name, size, count, 'frames decoded')
     checks = (HERE/'SHA256SUMS').read_text().splitlines()
-    assert len(checks) == 12
+    assert len(checks) == len({r.split()[1] for r in checks}) == 15
     for row in checks:
         digest, name = row.split()
         assert sha(HERE/name) == digest, name

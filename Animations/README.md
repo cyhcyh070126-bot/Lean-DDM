@@ -2,7 +2,7 @@
 
 [![The Lean-DDM graph grows from Schur condensation at the bottom to a guarded history search at the top.](schwarz.gif)](dendrite.mp4)
 
-[**Watch the full graph**](dendrite.mp4) · [Vector figure](schwarz.svg) · [Download the interactive graph](explorer.html?raw=1) · [Compare two overlaps](#two-overlap-widths)
+[**Watch the full graph**](dendrite.mp4) · [Two 3D views](#the-same-proofs-in-three-dimensions) · [Vector figure](schwarz.svg) · [Download the interactive graph](explorer.html?raw=1) · [Compare two overlaps](#two-overlap-widths)
 
 | White background | View | Duration |
 |---|---|---|
@@ -14,7 +14,17 @@
 
 The GIF previews the complete figure, then replays the growth in 24 seconds. The dark edition includes [a film with formulas](cinema.mp4), [a portrait view](portrait.mp4) and [a looping preview](proof.gif).
 
-**Try it offline.** Save [explorer.html](explorer.html?raw=1) and open the file in a browser. Choose **Replay** or drag the timeline. Rotate the graph by dragging it. Search for `DDM.TraceRecovery.exact_error`, then follow its users to see which proofs need the reconstruction identity. The file includes theorem excerpts and references. Opening a full source on GitHub requires repository access.
+## The same proofs in three dimensions
+
+[![A tree and folded fibers turn together, showing the same 150 modules and 2,067 source-located theorem records.](orbit.gif)](dendrite-3d.mp4)
+
+[**Dendrite 3D** · 1080 × 1350](dendrite-3d.mp4) · [**Fibers 3D** · 1600 × 900](fibers-3d.mp4) · [Offline explorer](explorer.html?raw=1)
+
+Both films make one revolution in 36 seconds. The first 30 seconds reveal the graph in dependency order. The complete graph turns for another six seconds. The short loop above shows only the assembled graph.
+
+The two layouts follow the presentation of the [MIT LAMM 3D atlas](https://github.com/lamm-mit/multiscale-fracture-lean/blob/6f32aaf17294dfb8ec21b880b705d37b4b0c9917/viz/3d/README.md). The tree adds depth to the paper figure. The second view distributes modules across eight folds. At each level the layout balances the folds, preferring the fold of the predecessor with the most references outside the highlighted path when possible. The colors, depth and folds are drawing choices. They carry no information about error, material properties or proof difficulty. The tree and the folds use exactly the same references between modules.
+
+**Try it offline.** Save [explorer.html](explorer.html?raw=1) and open the file in a browser. Choose **Replay** or drag the timeline. Select **Dendrite 3D**, **Fibers 3D** or **Paper** to switch layouts while retaining your selection and progress. Drag to rotate, pinch or scroll to zoom, and use **Fit** to restore the front view. On wider screens, **Labels** toggles the concept names at the fitted scale. Search for `DDM.TraceRecovery.exact_error`, then follow its users to see which proofs need the reconstruction identity. The file includes theorem excerpts and references. Opening a full source on GitHub requires repository access.
 
 ## Reading the graph
 
@@ -63,15 +73,19 @@ python ../Supplements/Atlas/paths.py
 python ../Figures/overlap.py --check
 python verify.py
 node test.cjs
+node audit-3d.cjs
 ```
 
-The [manifest](manifest.json) lists the input digests, path and scene locators. The verifier rebuilds the graph in memory, checks the HTML, compares all 38 displayed field pairs with the stored maximum errors, trace changes and bounds, decodes all seven movies and three GIFs and checks the [release hashes](SHA256SUMS). The browser test exercises navigation and layout at desktop and phone widths.
+The [manifest](manifest.json) lists the input digests, path and scene locators. The verifier rebuilds the graph in memory, checks the HTML, compares all 38 displayed field pairs with the stored maximum errors, trace changes and bounds, decodes all nine movies and four GIFs and checks the [release hashes](SHA256SUMS). The browser test covers navigation, layout switching, touch input and the camera reset. The [3D audit](audit-3d.cjs) checks the identities and activation times of all 519 connections and 2,067 theorem tips in each layout. It also checks the framing at all 864 camera positions per film and measures the 17 label boxes.
 
 To render fresh copies, run the following commands after the checks.
 
 ```sh
 python build.py
 node vector.cjs
+node render.cjs dendrite export 1080 36
+node render.cjs fibers export 1600 36
+node render.cjs pair gif 760
 node render.cjs loop gif 980
 node render.cjs paper export 1960 30
 node render.cjs portrait export 1080 30
