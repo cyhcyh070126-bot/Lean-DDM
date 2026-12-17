@@ -7,6 +7,8 @@ on:
       - 'Experiments/trace_results.json'
       - 'Experiments/requirements.txt'
       - 'Supplements/Stopping/**'
+      - 'Supplements/Atlas/history.py'
+      - 'Supplements/Atlas/history.csv'
       - 'Supplements/Atlas/dependencies.csv'
       - 'Supplements/Atlas/locations.csv'
       - 'Supplements/Atlas/declarations.csv'
@@ -36,6 +38,8 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/stopping"
           "$RUNNER_TEMP/stopping/bin/python" -m pip install --only-binary=:all: -r Experiments/requirements.txt
           "$RUNNER_TEMP/stopping/bin/python" Supplements/Stopping/study.py
+      - name: Assemble 105 free nodes and replay 1920 paths with interior solves
+        run: '"$RUNNER_TEMP/stopping/bin/python" Supplements/Stopping/full_grid.py'
       - name: Check table, source lines and proof graph
         run: |
           python3 Supplements/Stopping/check.py

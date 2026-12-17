@@ -89,6 +89,22 @@ flowchart TD
 
 The [checker](check.py) regenerates this diagram from Lean body references and checks the numerical table and source links. This diagram belongs to the one-dimensional model. The fixed-grid neural experiment above uses the separate Schur energy theorem.
 
+## Independent full-grid check
+
+Do the [1,920 cached-reaction runs](../Atlas/HistoryGuard.md#a-matched-fe-experiment) still meet the tolerance when the computer solves the finite element equations inside the subdomain? The [second implementation](full_grid.py) assembles the 105 free unknowns on the full grid in physical order. It uses the right-angle vertex $m$ of each triangle and the other two vertices $p,q$. For a triangle with constant conductivity $\kappa$ and legs of equal length, the contribution to $u^TKu$ is
+
+$$
+\frac{\kappa}{2}\big[(u_p-u_m)^2+(u_q-u_m)^2\big].
+$$
+
+The gradient components along the legs are the two differences divided by the leg length. The area cancels its square. Exterior Dirichlet nodes have prescribed value zero. The implementation accumulates these contributions without reading the previously condensed matrices.
+
+For each of the twelve load and conductivity cases, solve $Ku_\star=F$ on the whole domain. Retain the trained predictor, offline bounds, receiving operator and iteration from the [original experiment](../Atlas/history.py). On each reference query, impose the trace, solve the 49 left interior equations, then return the seven assembled reaction entries. After stopping, fix the returned trace and solve for all 98 interior unknowns. An independent right-half solve gives the load scale $S$. Compare the full energy $\sqrt{(u-u_\star)^T K(u-u_\star)/S}$ with the [saved interface error](../Atlas/history.csv).
+
+All 1,920 runs reproduced their update counts, reference counts and final query flags. The 9,229 left interior solves include queries at stopping. The twelve monolithic references and the final interior reconstructions are separate diagnostic work. On the recorded CPU run the largest normalized field error was $6.26049\times10^{-7}$ rounded to six significant figures. The maximum absolute difference from the saved interface norm was $1.12\times10^{-15}$ and the largest relative interior imbalance was $1.56\times10^{-15}$.
+
+This numerical check concerns fields reconstructed by exact local equations up to floating-point error. An independently predicted interior field can violate these equations. The [recovery argument](../Atlas/Reconstruction.md) describes why an additional defect term then matters.
+
 ## Reproduction and scope
 
 From the repository root, use Python 3.12 or 3.13.
@@ -97,6 +113,7 @@ From the repository root, use Python 3.12 or 3.13.
 python -m pip install -r Experiments/requirements.txt
 python Supplements/Stopping/study.py
 python Supplements/Stopping/check.py
+python Supplements/Stopping/full_grid.py
 ```
 
 `study.py` trains all ten models. Use `--write` only to regenerate the [CSV](runs.csv). The reference package is NumPy 2.3.5. Seed 617 is also checked against the existing [stored histories](../../Experiments/trace_results.json). The script compares branch counts and crossing indices exactly. Numerical columns use the existing relative and absolute comparison tolerances $2\times10^{-4}$ and $10^{-11}$.
