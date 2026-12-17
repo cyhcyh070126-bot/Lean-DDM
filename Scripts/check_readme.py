@@ -74,7 +74,14 @@ def check():
                   leaves=sum(1 for r in records if r["module_line"] and r["kind"] == "theorem"))
     for key, value in totals.items():
         assert counts[key] == value and f"{value:,}" in main, (key, value)
-    assert 'src="Animations/orbit.gif"' in main and 'srcset="Animations/orbit.webp"' in main
+    # Keep the landing page static even when new films are added to the gallery.
+    hero = main.split("<picture>", 1)[1].split("</picture>", 1)[0]
+    images = re.findall(r'(?:src|srcset)="([^"]+)"', hero)
+    assert images == ["assets/readme/proof-graph-mobile.png", "assets/readme/proof-graph.png"]
+    for image in images:
+        data = (ROOT / image).read_bytes()
+        assert data.startswith(b"\x89PNG\r\n\x1a\n") and b"acTL" not in data.split(b"IDAT", 1)[0]
+    assert 'href="Animations/orbit.mp4"' in main
     paths = sum(s.startswith("- ") for s in read(ATLAS / "Paths.md").splitlines())
     assert f"{paths} proof paths" in main
     for name, digest in json.loads(read(MOTION / "manifest.json"))["inputs"].items():

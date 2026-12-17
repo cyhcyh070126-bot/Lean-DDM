@@ -30,12 +30,15 @@ The following CSV files contain numerical histories for the figures. Errors are 
 
 | View | Open | What it shows |
 |---|---|---|
-| [18 theory labels](Animations/README.md#theory-labels) | [Desktop](Animations/orbit.webp) · [Phone](Animations/orbit-mobile.webp) · [GIF](Animations/orbit.gif) · [60 fps film](Animations/orbit.mp4) | Two layouts of the same 154 modules |
+| Static proof graph | [Desktop](assets/readme/proof-graph.png) · [Phone](assets/readme/proof-graph-mobile.png) | [18 theory labels and their Lean sources](Animations/README.md#theory-labels) |
+| Rotating proof graph | [Desktop](Animations/orbit.webp) · [Phone](Animations/orbit-mobile.webp) · [GIF](Animations/orbit.gif) · [60 fps film](Animations/orbit.mp4) | Two layouts of the same 154 modules |
 | Labeled 3D views | [Tree](Animations/dendrite-3d.mp4) · [Fibers](Animations/fibers-3d.mp4) | [Growth in dependency order](Animations/README.md#the-same-proofs-in-three-dimensions) |
 | Paper figure | [SVG](Animations/schwarz.svg) · [Film](Animations/dendrite.mp4) | [Module dependencies and theorem tips](Animations/README.md#reading-the-graph) |
 | Guided tour | [Overview](Animations/detail.mp4) · [Close-ups](Animations/travel.mp4) · [Formulas](Animations/cinema.mp4) | [Eight Lean declarations](Animations/README.md#eight-results-in-the-close-ups) |
 | Interactive 3D | [Save the explorer](Animations/explorer.html?raw=1) | [Search by name, then follow definitions and proofs](Supplements/Atlas/README.md#how-to-audit-a-claim) |
 | Original core | [Module tree](Website/atlas.svg) · [Core explorer](Website/index.html?raw=1) | [Imports in the original 51 modules](GRAPH_SPEC.md) |
+
+To reproduce the two static views, run `node render.cjs pair preview 1920 0` and `node render.cjs stacked preview 960 0` in [Animations](Animations/README.md#reproduce-the-animations). The outputs `pair0.png` and `stacked0.png` correspond to the desktop and phone versions.
 
 ## The first exchange
 

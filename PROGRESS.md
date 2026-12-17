@@ -1,5 +1,10 @@
 # Lean-DDM research log
 
+## 2026-12-17 · Static proof graph on the landing page
+
+- Rendered the opening view at 1920 × 960 for desktop and 960 × 1344 for phones. Both images retain the 18 theory labels. The [gallery](FIGURES.md#proof-graphs) keeps the original animations and rendering instructions.
+- The landing page check verifies both PNGs are static. No proof or numerical record changed.
+
 ## 2026-12-17 · Numerical comparisons on the project page
 
 - Organized the [numerical experiments](README.md#numerical-experiments) by problem, reference, transmitted quantity and error measure. The [data guide](FIGURES.md#numerical-records) links the Poisson, learned reaction and P2 tube histories.

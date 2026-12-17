@@ -4,7 +4,12 @@
 From the Dirichlet problem to Schwarz iteration and coupled finite element solvers</p>
 
 <p align="center">
-  <a href="Animations/README.md#the-same-proofs-in-three-dimensions"><picture><source media="(max-width: 680px)" type="image/webp" srcset="Animations/orbit-mobile.webp"><source type="image/webp" srcset="Animations/orbit.webp"><img src="Animations/orbit.gif" width="900" alt="Two rotating proof graphs with 18 English labels, from Poisson, Galerkin and Schur to Schwarz, Dirichlet–Neumann and hybrid solvers."></picture></a>
+  <a href="assets/readme/proof-graph.png">
+    <picture>
+      <source media="(max-width: 680px)" srcset="assets/readme/proof-graph-mobile.png">
+      <img src="assets/readme/proof-graph.png" width="900" alt="Two views of the same Lean proof graph with 18 labels, from the Poisson equation and Schur complement to Schwarz methods and hybrid solvers.">
+    </picture>
+  </a>
 </p>
 
 <p align="center">
