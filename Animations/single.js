@@ -22,11 +22,33 @@ const single=(()=>{
     });
     return z
   }
+  // Project the requested heights onto a stack of non-overlapping labels.
+  // Subtracting the row spacing reduces this to isotonic regression. Pool
+  // adjacent conflicts so both captions yield, keeping the same reading order.
+  function fitColumn(target,h,small){
+    const gap=small?98:52,pad=small?58:32,limit=h-pad-gap*(target.length-1);
+    const blocks=[];
+    target.forEach((y,i)=>{
+      blocks.push({sum:y-i*gap,n:1});
+      while(blocks.length>1){
+        const a=blocks.at(-2),b=blocks.at(-1);
+        if(a.sum/a.n<=b.sum/b.n)break;
+        a.sum+=b.sum;a.n+=b.n;blocks.pop()
+      }
+    });
+    const rows=[];
+    for(const {sum,n} of blocks){
+      const y=Math.min(limit,Math.max(pad,sum/n));
+      for(let i=0;i<n;i++)rows.push(y+gap*rows.length)
+    }
+    return rows
+  }
   function paintScene(c,small,turn,draw=true){
+    turn%=1;
     const w=1080,h=small?1240:864;
     const sx=small ? .825 : .974,sy=small?1.185:.828;
     const front=([x,y])=>[w/2+(x-492)*sx,h/2+(y-503)*sy];
-    const theta=turn*TAU,ca=cos(theta),sa=sin(theta),tilt=.086*sin(theta*2);
+    const theta=turn*TAU,ca=cos(theta),sa=sin(theta),tilt=.16*sin(theta*2)+.055*(1-ca);
     const ct=cos(tilt),st=sin(tilt);
     if(turn&&!depth)depth=buildDepth();
     const project=turn===0?front:p=>{
@@ -57,9 +79,13 @@ const single=(()=>{
       for(let j=1;j<yy.length;j++)yy[j]=Math.max(yy[j],yy[j-1]+gap);
       yy[yy.length-1]=Math.min(yy.at(-1),h-shift);
       for(let j=yy.length-2;j>=0;j--)yy[j]=Math.min(yy[j],yy[j+1]-gap);
+      // Retain the poster offsets in the front view. Elsewhere track each
+      // module's projected vertical displacement before resolving collisions.
+      const heights=turn===0?yy:fitColumn(
+        side.map((e,k)=>yy[k]+nodes[e.i][1]-e.y),h,small);
       side.forEach((e,k)=>{
         e={...e,x:nodes[e.i][0],y:nodes[e.i][1]};
-        const color=nodeColor[e.i],x0=isLeft?elbow:w-elbow,y0=yy[k];
+        const color=nodeColor[e.i],x0=isLeft?elbow:w-elbow,y0=heights[k];
         const tx=isLeft?pad:w-pad;
         const text=lines(e.text);
         c.font=fs+'px Arial';

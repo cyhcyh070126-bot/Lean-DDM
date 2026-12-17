@@ -1,5 +1,10 @@
 # Lean-DDM research log
 
+## 2026-12-17 · Labels that follow the rotating modules
+
+- Each of the 18 labels follows the vertical displacement of its module. The [film](Animations/proof-graph.mp4) and [interactive graph](Animations/proof-graph.html?raw=1) share the same camera and spacing rules. The click targets move with the text.
+- The [camera audit](Animations/audit-single.cjs) checks motion, spacing, label identity, endpoints and loop closure over 1,200 angles at both aspect ratios. The [browser tests](Animations/test-single.cjs) select each moving label at a different angle on desktop and phone layouts. The two static PNGs and the PDF reproduce byte for byte. The graph data, Lean proofs and numerical results are unchanged.
+
 ## 2026-12-17 · Rotating the single graph
 
 - The [film](Animations/proof-graph.mp4) and [offline viewer](Animations/proof-graph.html?raw=1) share the front view of the [vector figure](assets/readme/proof-graph.pdf). The 18 labels keep their positions throughout a full turn. Each points to a module and opens a representative theorem in the viewer.

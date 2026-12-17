@@ -15,14 +15,26 @@ const path=require('node:path');
         cv.width=1080;cv.height=small?1240:864;
         const ref=single.frame(cv,0,small);
         const front=cv.toDataURL();
-        let nearest=Infinity,gap=Infinity;
+        let nearest=Infinity,gap=Infinity,spacing=Infinity,maxStep=0;
+        const ys=ref.labels.map(n=>[n.y0]);
+        const names=new Map(D.decl.map(([id,m,line,kind])=>[id,{m,line,kind}]));
+        const step=small?98:52;
         for(let i=0;i<=frames;i++){
           const {labels,nodes,elbow,project}=single.frame(cv,i/frames,small,i===frames);
           check(new Set(labels.map(n=>n.i)).size===18,'missing label');
           for(const [k,n] of labels.entries()){
             const r=ref.labels[k];
-            check(n.theorem===r.theorem&&n.x0===r.x0&&n.y0===r.y0,'unstable caption');
-            check(D.decl.some(([id,m,line,kind])=>id===n.theorem && m===n.i && line && kind==='theorem'),'wrong anchor');
+            check(n.theorem===r.theorem&&n.x0===r.x0&&n.isLeft===r.isLeft,'changed side or identity');
+            if(k>0&&labels[k-1].isLeft===n.isLeft){
+              const sep=n.y0-labels[k-1].y0;
+              spacing=Math.min(spacing,sep);
+              check(sep>=step-1e-6,'overlapping labels')
+            }
+            check(n.y0>=(small?58:32)&&n.y0<=cv.height-(small?58:32),'caption clipped');
+            maxStep=Math.max(maxStep,Math.abs(ys[k].at(-1)-n.y0));
+            ys[k].push(n.y0);
+            const anchor=names.get(n.theorem);
+            check(anchor.m===n.i&&anchor.line&&anchor.kind==='theorem','wrong anchor');
             check(n.x===nodes[n.i][0]&&n.y===nodes[n.i][1],'disconnected leader')
           }
           for(const [x,y] of nodes.concat(tips.map(t=>project(t.point)))){
@@ -32,7 +44,9 @@ const path=require('node:path');
         }
         check(nearest>4&&gap>0,'drawing margin '+nearest+' / '+gap);
         check(cv.toDataURL()===front,'loop seam');
-        stats.push({small,frames,nearest,gap,anchors:frames*18})
+        const ranges=ys.map(row=>Math.max(...row)-Math.min(...row));
+        check(ranges.every(r=>r>1)&&maxStep<2,'fixed or jumping labels');
+        stats.push({small,frames,nearest,gap,anchors:frames*18,spacing,maxStep,ranges:ranges.map(Math.round)})
       }
       return stats
     });

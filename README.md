@@ -28,7 +28,7 @@ For [overlapping rectangles](#when-can-schwarz-iteration-stop), Lean proves a fi
 
 [Model](#the-model) · [Theorems](#what-is-proved) · [Numerical experiments](#numerical-experiments) · [Figures and data](FIGURES.md#numerical-records) · [Reproduction](#reproduce-the-results)
 
-Open the downloaded HTML file to rotate the graph. Select a label or a theorem point to pause and read its Lean excerpt. The graph shows **154 modules** and 530 directed dependencies between them. The fine branches end at 2,104 theorems with source locations. Explore the [14 root modules](Foundations.md#root-modules), follow [90 proof paths](Supplements/Atlas/Paths.md) or open the [derivations and code](Proofs.md).
+Open the downloaded HTML file to rotate the graph. The labels move with their modules. Select a label or a theorem point to pause and read the Lean excerpt. The graph shows **154 modules** and 530 directed dependencies between them. The fine branches end at 2,104 theorems with source locations. Explore the [14 root modules](Foundations.md#root-modules), follow [90 proof paths](Supplements/Atlas/Paths.md) or open the [derivations and code](Proofs.md).
 
 ## The model
 

@@ -11,14 +11,36 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       await p.locator('#reset').click();ok.equal(await p.evaluate(()=>turn),0);
       const labels=await p.locator('.target').all();
       ok.equal(labels.length,18);
-      for(const target of labels){
-        const title=(await target.getAttribute('title')).split(' · ')[1];
-        await target.click();
-        ok.equal(await p.locator('#name').textContent(),title);
+      // Exercise live screen coordinates, including positions that leave
+      // the original caption's clickable area during the turn.
+      const inspect=async()=>p.evaluate(()=>{
+        const out=[],box=canvas.getBoundingClientRect(),h=mobile.matches?1240:864;
+        for(const n of scene.labels){
+          const b=targets.get(n.i),rect=b.getBoundingClientRect();
+          const y=box.top+box.height*n.y0/h,x=rect.left+rect.width/2;
+          if(Math.abs(rect.top+rect.height/2-y)>1||document.elementFromPoint(x,y)!==b)
+            throw Error('Detached hit area '+n.text);
+          out.push({x,y,id:n.theorem})
+        }
+        return out
+      });
+      const front=await inspect(),moved=new Set();
+      for(let j=0;j<18;j++){
+        await p.locator('#angle').evaluate((el,j)=>{
+          el.value=String(15+19*j);el.dispatchEvent(new Event('input'))
+        },j);
+        const rows=await inspect();
+        for(const [k,t] of rows.entries())if(Math.abs(t.y-front[k].y)>1)moved.add(k);
+        const {x,y,id}=rows[j];
+        await p.mouse.click(x,y);
+        ok.equal(await p.locator('#name').textContent(),id);
         ok((await p.locator('#source').getAttribute('href')).includes('#L'));
-        ok((await p.locator('#snippet').textContent()).includes(title.split('.').at(-1)));
-        await p.locator('#close').click();
+        ok((await p.locator('#snippet').textContent()).includes(id.split('.').at(-1)));
+        await p.locator('#close').click()
       }
+      ok.equal(moved.size,18);
+      await p.locator('#reset').click();
+      ok.deepEqual(await inspect(),front);
       await p.locator('#find').click();ok.equal(await p.locator('#results button').count(),2104);
       await p.locator('#query').fill('DDM.Schur.condensation');
       await p.getByText('DDM.Schur.condensation',{exact:true}).first().click();
@@ -39,7 +61,7 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       ok(await p.locator('dialog').isVisible());ok.equal(errors.length,0);
       const tested=await p.evaluate(()=>records.every(j=>D.snippets[j]&&D.decl[j][2]>0));
       ok(tested);
-      console.log(width,'passed rotation, 18 captions, search, filter, drag, tip and all 2104 excerpts.');
+      console.log(width,'passed rotation, 18 moving captions and their hit areas, search, filter, drag, tip and all 2104 excerpts.');
       await p.close();
     }
   }finally{await b.close()}

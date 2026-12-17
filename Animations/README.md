@@ -8,7 +8,7 @@
 
 [**Watch one turn**](proof-graph.mp4?raw=1) · [**Download the interactive graph**](proof-graph.html?raw=1) · [Vector PDF](../assets/readme/proof-graph.pdf) · [Theory labels](#theory-labels)
 
-The film starts from the same view as the PDF and turns once in 20 seconds at 60 fps. The 18 names stay fixed as the lines follow the rotating modules. All 2,104 theorem points remain in the scene throughout the turn. Depth helps separate branches on screen and has no mathematical meaning.
+The film starts from the same view as the PDF and turns once in 20 seconds at 60 fps. The 18 labels move up and down with their modules. They stay horizontal and keep their order on either side. When two labels approach each other, both shift to leave room for the text. All 2,104 theorem points remain in the scene throughout the turn. Depth helps separate branches on screen and has no mathematical meaning.
 
 Open the downloaded HTML file in a browser. Drag the graph or move the slider to change the viewing angle. Select a topic for a representative theorem, a small point for a specific theorem or a module for its theorem list. **Find a theorem** searches the names. The excerpts work offline. **Open source on GitHub** requires repository access. **Front view** restores the camera position of the PDF.
 
@@ -133,7 +133,7 @@ node test-single.cjs
 
 The [manifest](manifest.json) lists the input digests, path and scene locators. The verifier rebuilds the graph in memory, checks the HTML, compares all 38 displayed field pairs with the stored maximum errors, trace changes and bounds, decodes all eleven movies and four GIFs plus two animated WebP files and checks the [release hashes](SHA256SUMS). The browser test covers navigation, layout switching, touch input and the camera reset. The [3D audit](audit-3d.cjs) checks the identities and activation times of all 530 connections and 2,104 theorem tips in each layout. It checks the 17 labels and 2,160 camera positions in each of the two 36-second films. For all four [paired exports](pair.js), it tests the position of every label and its projected endpoint at every camera angle.
 
-The [single-graph audit](audit-single.cjs) checks each of the 1,200 angles on desktop and phone, including the leader endpoints, label positions and return to the initial projection. The [camera](single.js) rotates the 3D Bézier controls around the vertical axis. At zero rotation it uses the poster projection.
+The [single-graph audit](audit-single.cjs) checks each of the 1,200 angles on desktop and phone, including the leader endpoints, label positions and return to the initial projection. The [camera](single.js) rotates the 3D Bézier controls around the vertical axis. The renderer adds the projected vertical displacement of each module to its label’s starting height. To keep neighboring labels apart, it subtracts the required spacing times each row index, applies isotonic regression to the resulting heights and adds the offsets back. This gives the closest feasible label positions in squared distance. The clickable regions follow the labels. At zero rotation it uses the poster projection.
 
 To render the current graph, run the following commands after the checks.
 

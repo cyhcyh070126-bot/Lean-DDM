@@ -38,7 +38,7 @@ The following CSV files contain numerical histories for the figures. Errors are 
 | View | Open | What it shows |
 |---|---|---|
 | Static proof graph | [**Vector PDF**](assets/readme/proof-graph.pdf?raw=1) · [Desktop](assets/readme/proof-graph.png) · [Phone](assets/readme/proof-graph-mobile.png) | [18 theory labels and their Lean sources](Animations/README.md#theory-labels) |
-| Single rotating graph | [60 fps film](Animations/proof-graph.mp4?raw=1) · [Interactive HTML](Animations/proof-graph.html?raw=1) | All 18 labels stay in view. Open the downloaded HTML file and select a label or a point to read the Lean excerpt. |
+| Single rotating graph | [60 fps film](Animations/proof-graph.mp4?raw=1) · [Interactive HTML](Animations/proof-graph.html?raw=1) | All 18 labels follow their modules vertically as the graph turns. Open the downloaded HTML file and select a label or a point to read the Lean excerpt. |
 | Two layouts | [Desktop](Animations/orbit.webp) · [Phone](Animations/orbit-mobile.webp) · [GIF](Animations/orbit.gif) · [60 fps film](Animations/orbit.mp4) | Two layouts of the same 154 modules |
 | Labeled 3D views | [Tree](Animations/dendrite-3d.mp4) · [Fibers](Animations/fibers-3d.mp4) | [Growth in dependency order](Animations/README.md#the-same-proofs-in-three-dimensions) |
 | Paper figure | [SVG](Animations/schwarz.svg) · [Film](Animations/dendrite.mp4) | [Module dependencies and theorem tips](Animations/README.md#reading-the-graph) |
