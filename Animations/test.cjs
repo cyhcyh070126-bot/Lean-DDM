@@ -11,6 +11,21 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
   await p.waitForTimeout(270);
   if(process.argv[2])await p.screenshot({path:path.join(process.argv[2],'atlas70.png')});
   assert.deepEqual(failures,[]);
+  assert.equal(await p.innerText('#key'),'DDM.Poisson.primitive');
+  const paths=await p.evaluate(()=>D.routes.map(r=>r.steps.map(s=>D.decl[s.id][0])));
+  assert.equal(paths.length,8);
+  for (const [i,steps] of paths.entries()){
+    await p.selectOption('#route',String(i));
+    for (const [j,key] of steps.entries()){
+      assert.equal(await p.innerText('#key'),key);
+      assert.equal(await p.innerText('#steps [aria-pressed=true]'),String(j+1));
+      assert.ok((await p.innerText('#source')).includes('theorem '));
+      if(j+1<steps.length)await p.click('#next');
+    }
+    await p.locator('#steps button').first().click();
+    assert.equal(await p.innerText('#key'),steps[0]);
+  }
+  await p.selectOption('#route','film');
   assert.equal(await p.innerText('#key'),'DDM.Schur.condensation');
   await p.click('#next');assert.equal(await p.innerText('#key'),'DDM.Schwarz.geometric');
   for(let step=2;step<8;step++)await p.click('#next');
@@ -120,6 +135,6 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
   const [mean,peak]=await change();
   assert(peak<=1&&mean<.005,'Changed pixels after Fit, peak '+peak+', mean '+mean);
   assert.deepEqual(failures,[]);
-  console.log('All three layouts, pinch, offline use, eight stops, source links, body references, search, scrubbing, rotation, zoom, picking and mobile layout passed.');
+  console.log('Eight proof routes, all three layouts, pinch, offline use, eight stops, source links, body references, search, scrubbing, rotation, zoom, picking and mobile layout passed.');
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

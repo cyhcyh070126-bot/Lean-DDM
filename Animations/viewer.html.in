@@ -66,6 +66,13 @@ aside{scrollbar-color:#c9bbd0 #fff}
  nav{gap:4px;left:6px;right:6px}
  #count{font-size:11px}
 }
+#guide{margin:0 0 14px}
+#route{width:100%;max-width:100%;background:#fcfbfd;font-size:14px;padding:9px}
+#steps{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+#steps button{font-size:13px;padding:3px 8px;min-width:29px}
+#steps [aria-pressed="true"]{color:white;border-color:var(--a);background:var(--a)}
+#details{min-width:0}#formula{font-size:clamp(21px,1.84vw,28px);overflow-wrap:anywhere}
+#guide label{display:block;margin-bottom:6px}
 </style></head>
 <body><header><div class="row"><span class="brand">LEAN–DDM</span><span id="headsep" class="small"> / </span><span class="headline">Schwarz methods</span></div>
 <div class="find"><input type="search" autocomplete="off" aria-label="Search Lean declarations" id="search" placeholder="Search Lean declarations…"><div id="results" hidden></div></div></header>
@@ -83,6 +90,8 @@ aside{scrollbar-color:#c9bbd0 #fff}
 <input type="range" id="scrub" aria-label="Dependency order" min="0" max="1000" value="1000">
 <span id="count"></span><button id="show">Show all</button></nav><div id="tip" hidden></div>
 </section><aside id="details">
+<div id="guide"><label for="route" class="eyebrow">Follow a proof</label>
+<select id="route"></select><div id="steps" role="group" aria-label="Steps in the selected proof"></div></div>
 <div class="row" id="titlebar"><span class="eyebrow" id="kicker"></span><div class="row"><button aria-label="Previous theorem in tour" id="prev">←</button><button aria-label="Next theorem in tour" id="next">→</button></div></div>
 <h1 id="name"></h1><div id="key" class="ref"></div><h2 id="formula"></h2><p id="insight"></p>
 <div id="location"></div><pre id="source"></pre>
@@ -91,9 +100,9 @@ aside{scrollbar-color:#c9bbd0 #fff}
 <hr><details><summary>Reading the tree</summary>
 <p>Choose Dendrite 3D or Fibers 3D for the two camera views. Paper restores the original figure. Drag to rotate. Pinch or scroll to zoom. Shift-drag or right-drag to pan. Fit restores the front view and its labels on a wide display.</p>
 <p>Large points are source modules. An arc groups actual references from one module to another. Small tips mark theorem records with source positions. Each short stem denotes membership in a module. The deep plum route is one longest path of module references.</p>
-<p>Growth follows a topological order. Branch color and depth help distinguish neighboring modules. The tour visits eight results across distinct branches. It does not replay the sequence of tactics or the editing history.</p>
+<p>Growth follows a topological order. Branch color and depth help distinguish neighboring modules. In Follow a proof, consecutive numbered steps follow actual references in Lean proof bodies. The film tour visits eight results across distinct branches. It does not replay the sequence of tactics or the editing history.</p>
 <p>Every declaration in the audited table is searchable, including generated lemmas and definitions. Only theorems with a source position have their own tips. Entries without a source position open their module. The preview shows source lines beginning at the declaration. Use the source link for all hypotheses and proof steps.</p>
-<p>All data remain offline. Following a source link opens the private GitHub repository.</p>
+<p>All data remain offline. Each source link opens the audited revision on GitHub.</p>
 </details>
 </aside></main>
 <script>
@@ -214,19 +223,40 @@ if(!location.search.includes('render')) {
    }
    $('adj').replaceChildren(frag)
  }
+ const guide=$('route');
+ D.routes.forEach((r,i)=>guide.add(new Option(r.title,i)));
+ guide.add(new Option('Film tour · Eight results','film'));
+ guide.add(new Option('Explore all declarations','browse'));
+ function activeSteps(){return D.routes[guide.value]?.steps||S}
+ function go(j){
+   const list=activeSteps();
+   if(guide.value==='browse')guide.value='film';
+   choose(list[j].id)
+ }
+ guide.onchange=()=>{if(guide.value==='browse')showInfo(id<0?S[0].id:id);else go(0)};
  function showInfo(j,touring=false){
    id=j;
    const [key,m,n,kind]=D.decl[j];sel=m;
    const stop=S.findIndex(s=>s.id===id);
    if(stop>=0)index=stop;
    accent();
-   $('kicker').textContent=stop>=0?'Proof tour   /   '+String(stop+1).padStart(2,'0')+' of 08':kind+'   /   '+M[m].n+' theorem records';
-   $('name').textContent=stop>=0?S[stop].label:key.split('.').pop();
+   if(touring)guide.value='film';
+   const list=activeSteps(),pos=list.findIndex(t=>t.id===j);
+   if(pos<0)guide.value='browse';
+   const guided=guide.value!=='browse';
+   const chapter=guided?list[pos]:S[stop];
+   $('steps').replaceChildren(...(guided?list.map((t,i)=>{
+     const b=btn(String(i+1),'',()=>go(i));
+     b.title=t.label;b.setAttribute('aria-label','Step '+(i+1)+' · '+t.label);
+     b.setAttribute('aria-pressed',String(i===pos));return b
+   }):[]));
+   $('kicker').textContent=guided?((guide.value==='film'?'Film':'Proof')+'   /   '+(pos+1)+' of '+list.length):kind+'   /   '+M[m].n+' theorem records';
+   $('name').textContent=chapter?chapter.label:key.split('.').pop();
    $('key').textContent=key;
-   $('formula').textContent=stop>=0?S[stop].eq:'';
-   $('insight').textContent=stop>=0?S[stop].read:M[m].m+'  ·  '+M[m].n+' source-located theorem records';
+   $('formula').textContent=chapter?chapter.eq:'';
+   $('insight').textContent=chapter?chapter.read:M[m].m+'  ·  '+M[m].n+' source-located theorem records';
    let a=document.createElement('a');a.textContent=M[m].src.split('/').pop()+(n?'  ·  line '+n:'  ·  module')+'  ↗';
-   const rev=M[m].src==='Proofs.md'?'main':'5de9bd38e75c9ce8832a389529e859d066ce4a31';
+   const rev='bb3ff254b7aa24d6025f3bc43838fa1e474edbfb';
    a.href='https://github.com/cyhcyh070126-bot/Lean-DDM/blob/'+rev+'/'+M[m].src+(n&&M[m].src.endsWith('.md')?'?plain=1':'')+(n?'#L'+n:'');
    a.target='_blank';a.rel='noreferrer noopener';a.className='ref';$('location').replaceChildren(a);
    $('source').textContent=D.snippets[id]||'';$('source').hidden=!D.snippets[id];
@@ -237,7 +267,11 @@ if(!location.search.includes('render')) {
  function selectModule(m){
    const j=S.find(a=>a.mod===m)?.id??groups[m][0][0];choose(j);mode=2;links()
  }
- function nav(n){choose(S[(index+n+S.length)%S.length].id)}
+ function nav(n){
+   if(guide.value==='browse')guide.value='film';
+   const list=activeSteps(),i=list.findIndex(t=>t.id===id);
+   go(i<0?(n>0?0:list.length-1):(i+n+list.length)%list.length)
+ }
  $('prev').onclick=()=>nav(-1);$('next').onclick=()=>nav(1);
  $('play').onclick=()=>play(!playing);
  $('scrub').oninput=e=>{play(false);phase=+e.target.value/1000*(MAX+.4)-.4;
@@ -329,6 +363,6 @@ if(!location.search.includes('render')) {
  search.onkeydown=e=>{if(e.key==='Enter')result.querySelector('button')?.click();if(e.key==='Escape')result.hidden=true};
  document.addEventListener('pointerdown',e=>{if(!e.target.closest('.find'))result.hidden=true});
  new ResizeObserver(motion).observe(canvas);
- showInfo(S[0].id);draw()
+ showInfo(D.routes[0].steps[0].id);draw()
 }
 </script></body></html>

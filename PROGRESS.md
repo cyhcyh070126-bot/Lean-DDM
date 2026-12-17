@@ -1,5 +1,12 @@
 # Lean-DDM research log
 
+## 2026-12-17 · From local solutions to interface estimates
+
+- Restored the [model and theorem tables](README.md#the-model) ahead of the numerical tests. The [two-panel comparison](Figures/first_exchange.svg) derives one overlapping and one nonoverlapping return from unit trace errors. Exact rational checks give $4/9$, $-2$ and zero after relaxation in the second problem.
+- Separated the [historical record](References/Classical.md) from [14 root modules and eight guided proofs](Foundations.md). The path builder checks 23 successive uses in Lean bodies. The 3D explorer starts with `Poisson.primitive`. The eight-scene film tour remains available.
+- Reprojected both layouts for the 60 fps films and the shorter 25 fps WebP and 20 fps GIF loops. [Reproduction and checks](Animations/README.md#reproduce-the-animations) include the display geometry, source locators, frame counts and hashes.
+- No Lean statement or proof changed. The 154-module export and all 18,654 direct non-self dependencies remain unchanged. A general multidimensional mesh-independent Schwarz estimate still needs a problem-specific stable decomposition.
+
 ## 2026-12-17 · A common source for the 3D graph and the proof companion
 
 [Home](README.md) · [Combined graph](Animations/README.md) · [Figures](FIGURES.md) · [Proof companion](Proofs.md)

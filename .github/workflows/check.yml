@@ -38,6 +38,7 @@ jobs:
       - name: Check overlapping finite elements and render seven figures
         run: |
           "$RUNNER_TEMP/trace/bin/python" -m pip install --only-binary=:all: -r Figures/requirements.txt
+          "$RUNNER_TEMP/trace/bin/python" Figures/first_exchange.py
           "$RUNNER_TEMP/trace/bin/python" Figures/render.py --test
           "$RUNNER_TEMP/trace/bin/python" Figures/transfer.py
           "$RUNNER_TEMP/trace/bin/python" Figures/fields.py

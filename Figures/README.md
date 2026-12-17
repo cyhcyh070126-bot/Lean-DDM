@@ -14,6 +14,10 @@ Each row below separates the computation used to draw a figure from its mathemat
 | 6. [First GMRES step](transfer.svg) | [775 rational comparisons](../Supplements/Atlas/overlap.csv) on 155 geometries | [Minimizers](../Supplements/Atlas/OverlapFit.lean) · [Sharp endpoints and refinement](../Supplements/Atlas/OverlapBounds.lean) |
 | 7. [Recovered fields](fields.svg) | [1,860 reconstructions](../Supplements/Atlas/reconstruction.csv) and internal perturbations | [Exact error](../Supplements/Atlas/TraceRecovery.lean#L113) · [Perturbed fields](../Supplements/Atlas/TraceRecovery.lean#L152) |
 
+## Two interval problems
+
+The [opening diagram](first_exchange.svg) uses the two exact affine error profiles in [the model](../README.md#the-model). Run `python Figures/first_exchange.py` to check the signed transfer, force balance and relaxation in rational arithmetic. Add `--write` to render the SVG. See the [guided Lean proofs](../Foundations.md).
+
 ## Reproduction from the repository root
 
 Use Python 3.13 in a virtual environment. No external dataset is needed.

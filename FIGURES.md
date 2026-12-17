@@ -12,12 +12,18 @@ Choose a figure to open it at full resolution. The last column links to the mode
 
 | View | Open | What it shows |
 |---|---|---|
-| Rotating pair | [GIF](Animations/orbit.gif) · [HD film](Animations/orbit.mp4) | Two layouts of the same 154 modules |
+| Rotating pair | [WebP](Animations/orbit.webp) · [GIF](Animations/orbit.gif) · [60 fps film](Animations/orbit.mp4) | Two layouts of the same 154 modules |
 | Labeled 3D views | [Tree](Animations/dendrite-3d.mp4) · [Fibers](Animations/fibers-3d.mp4) | [Growth in dependency order](Animations/README.md#the-same-proofs-in-three-dimensions) |
 | Paper figure | [SVG](Animations/schwarz.svg) · [Film](Animations/dendrite.mp4) | [Module dependencies and theorem tips](Animations/README.md#reading-the-graph) |
 | Guided tour | [Overview](Animations/detail.mp4) · [Close-ups](Animations/travel.mp4) · [Formulas](Animations/cinema.mp4) | [Eight Lean declarations](Animations/README.md#eight-results-in-the-close-ups) |
 | Interactive 3D | [Save the explorer](Animations/explorer.html?raw=1) | [Search by name, then follow definitions and proofs](Supplements/Atlas/README.md#how-to-audit-a-claim) |
 | Original core | [Module tree](Website/atlas.svg) · [Core explorer](Website/index.html?raw=1) | [Imports in the original 51 modules](GRAPH_SPEC.md) |
+
+## The first exchange
+
+[![Exact signed errors for two overlapping intervals and for a rod split at one interface.](Figures/first_exchange.svg)](README.md#the-model)
+
+Start with a unit trace error. In (a) evaluate the solid line at $b$, then the dashed line at $a$. In (b) the two values at $c$ are the imposed trace error and the raw return. The diamond is the value after relaxation. [Derivation](README.md#the-model) · [Exact fractions and plotting script](Figures/first_exchange.py) · [Guided proofs](Foundations.md)
 
 ## One global solution and three decompositions
 

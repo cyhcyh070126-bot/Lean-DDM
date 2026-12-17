@@ -45,13 +45,13 @@ const path=require('node:path');
         }
         check(observed.size===D.h&&M[cursor].m==='WindowDN','spine');
         const cv=document.createElement('canvas');
-        cv.width=g.folded?1600:1080;cv.height=g.folded?900:1350;
+        cv.width=g.folded?2560:1440;cv.height=g.folded?1440:1800;
         const {width:w,height:h}=cv,s=volume.scaleFor(g,w,h,true);
         const control=Array.from(new Set(g.paths.flatMap(e=>[e.p,e.q,e.c1,e.c2])));
         let margin=Infinity;
         // A projected cubic stays inside the hull of its projected controls.
-        for(let i=0;i<864;i++){
-          const f=i/863,theta=TAU*f-.21;
+        for(let i=0;i<2160;i++){
+          const f=i/2159,theta=TAU*f-.21;
           const pr=volume.camera(theta,.096+.082*sin(theta+.72));
           for(const pt of control){
             const [x,y]=pr(pt);
@@ -70,10 +70,44 @@ const path=require('node:path');
           }
         }
         return {mode:key,modules:g.points.length,connections:counts[0],tips:counts[1],
-          testedFrames:864,minimumClearance:Math.floor(margin),captions:boxes.length};
+          testedFrames:2160,minimumClearance:Math.floor(margin),captions:boxes.length};
       },mode);
       assert.equal(audit.mode,mode);
       console.log(audit)
     }
+    // Both views must fit at every viewing angle, including the seam of each loop.
+    const pairs=await page.evaluate(()=>{
+      const stats=[];
+      for (const [n,w] of [[200,960],[250,1120],[1080,2560]]){
+        const h=w/2, c=document.createElement('canvas');c.width=w;c.height=h;
+        let gap=w,minMargin=w;
+        const search=volume.modes.map((key,i)=>{
+          const g=volume.geometry(key),cx=(i?.668:.188)*w,s=volume.scaleFor(g,(i?.54:.37)*w,h,false);
+          const points=Array.from(new Set(g.paths.flatMap(l=>[l.p,l.q,l.c1,l.c2])));
+          return {s,cx,points,key,g}
+        });
+        for(let j=0;j<n;j++){
+          const t=j/n,angle=TAU*t-.21,tilt=.096+.082*sin(angle+.72),project=volume.camera(angle,tilt);
+          let right=0;
+          for(const [i,{s,cx,points,key,g}] of search.entries()){
+            let lo=w,hi=0;
+            for(const pt of points){
+              const [u,v]=project(pt),x=cx+u*s,y=h/2+v*s;
+              lo=Math.min(lo,x);hi=Math.max(hi,x);
+              minMargin=Math.min(minMargin,x,w-x,y,h-y)
+            }
+            if(i===0)right=hi;else gap=Math.min(gap,lo-right);
+            if(j%23===0){
+              const info=volume.draw(c.getContext('2d'),key,MAX,angle,tilt,cx,h/2,s);
+              if(info.pick.length!==M.length+g.paths.length-D.links.length || info.layers!==M.length+g.paths.length)throw Error('incomplete graph')
+            }
+          }
+        }
+        if(gap<=4||minMargin<=3)throw Error('tight framing');
+        stats.push({n,w,h,gap,minMargin});
+      }
+      return stats
+    });
+    console.log(pairs)
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

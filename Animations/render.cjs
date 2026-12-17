@@ -26,16 +26,29 @@ const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_pro
         const scale=volume.scaleFor(g,n*a,h,false);
         volume.draw(c,key,MAX,angle,tilt,(i?.668:.188)*n,h*.5,scale)
       }
-    }else if(volume.modes.includes(m))volume.orbit(window.cv,t,m);else render(window.cv,t,m);return cv.toDataURL('image/'+fmt,.975).split(',')[1]
+    }else if(volume.modes.includes(m))volume.orbit(window.cv,t,m);else render(window.cv,t,m);return cv.toDataURL('image/'+fmt,['pair','dendrite','fibers'].includes(m)?1:.975).split(',')[1]
   },[t,kind,fmt]),'base64');
   if(show){
     for(const f of process.argv.slice(5).map(Number))fs.writeFileSync(mode+f+'.png',await shot(f,'png'));
     return
   }
+  if(kind==='pair'&&process.argv[3]==='webp'){
+    const fps=25,frames=250,file='orbit.webp';
+    const ff=cp.spawn(process.env.FFMPEG||'ffmpeg',['-loglevel','error','-y','-f','image2pipe',
+      '-framerate',String(fps),'-vcodec','png','-i','-','-c:v','libwebp_anim','-quality','73',
+      '-compression_level','4','-loop','0',file],{windowsHide:true,stdio:['pipe','ignore','inherit']});
+    const close=once(ff,'close');
+    for(let i=0;i<frames;i++){
+      if(!ff.stdin.write(await shot(i/frames,'png')))await once(ff.stdin,'drain');
+    }
+    ff.stdin.end();if((await close)[0]!==0)throw Error('WebP encoding failed');
+    console.log('Wrote',file,w,h,frames,fs.statSync(file).size);
+    return
+  }
   if((kind==='cinema'||kind==='loop'||kind==='pair')&&process.argv[3]==='gif'){
-    const pair=kind==='pair',frames=pair?125:192, fps=pair?12.5:8, file=pair?'orbit.gif':dark?'proof.gif':'schwarz.gif';
+    const pair=kind==='pair',frames=pair?200:192, fps=pair?20:8, file=pair?'orbit.gif':dark?'proof.gif':'schwarz.gif';
     const ff=cp.spawn(process.env.FFMPEG||'ffmpeg',['-loglevel','error','-y','-f','image2pipe','-framerate',String(fps),'-vcodec','png','-i','-',
-        '-filter_complex','split[a][b];[a]palettegen=max_colors='+(pair?64:dark?256:160)+':reserve_transparent=0[pal];[b][pal]paletteuse=dither=none:diff_mode=rectangle',
+        '-filter_complex','split[a][b];[a]palettegen=max_colors='+(pair?96:dark?256:160)+':reserve_transparent=0[pal];[b][pal]paletteuse=dither=none:diff_mode=rectangle',
         '-loop','0','-gifflags','+transdiff+offsetting',file],{windowsHide:true,stdio:['pipe','ignore','inherit']});
     const close=once(ff,'close');
     for(let i=0;i<frames;i++){
@@ -46,8 +59,9 @@ const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_pro
     return
   }
   const isOrbit=['dendrite','fibers','pair'].includes(kind);
-  const seconds=Number(process.argv[5])||(kind==='dendrite'||kind==='fibers'?36:32),fps=24,n=fps*seconds;
-  const ff=cp.spawn(process.env.FFMPEG||'ffmpeg',['-loglevel','error','-y','-f','image2pipe','-framerate',String(fps),'-vcodec','mjpeg','-i','-',...(isOrbit?['-vf','scale=in_range=full:out_range=tv','-maxrate','8800k','-bufsize','14M']:[]),'-c:v','libx264','-pix_fmt','yuv420p','-preset',isOrbit?'fast':'veryfast','-crf',isOrbit?'17':'16','-threads','5','-movflags','+faststart','-an',name+'.mp4'],{windowsHide:true,stdio:['pipe','ignore','inherit']});
+  const seconds=Number(process.argv[5])||(kind==='dendrite'||kind==='fibers'?36:32),fps=isOrbit?60:24,n=fps*seconds;
+  const paired=kind==='pair';
+  const ff=cp.spawn(process.env.FFMPEG||'ffmpeg',['-loglevel','error','-y','-f','image2pipe','-framerate',String(fps),'-vcodec','mjpeg','-i','-',...(isOrbit?['-vf','scale=in_range=full:out_range=tv','-maxrate',paired?'14600k':'7350k','-bufsize',paired?'15M':'8M']:[]),'-c:v','libx264','-pix_fmt','yuv420p','-preset',isOrbit?'fast':'veryfast','-crf',isOrbit?'15':'16','-threads','5','-movflags','+faststart','-an',name+'.mp4'],{windowsHide:true,stdio:['pipe','ignore','inherit']});
   const close=once(ff,'close');
   for(let i=0;i<n;i++){
     if(!ff.stdin.write(await shot(i/(kind==='pair'?n:n-1),'jpeg')))await once(ff.stdin,'drain');

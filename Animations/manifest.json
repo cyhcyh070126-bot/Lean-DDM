@@ -5,6 +5,7 @@
     "dependencies.csv": "aae2ca5da96dd0d901c001ac1082e066817a7a820124dc3a76c3edddea0c83f1"
   },
   "counts": {
+    "routes": 8,
     "snippets": 2104,
     "nodes": 154,
     "leaves": 2104,

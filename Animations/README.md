@@ -4,15 +4,21 @@
 
 ## The same proofs in three dimensions
 
-[![A tree and a folded graph rotate together. Each contains 154 modules and 2,104 theorem records with source positions.](orbit.gif)](orbit.mp4)
+[![A tree and a folded graph rotate together. Each contains 154 modules and 2,104 theorem records with source positions.](orbit.webp)](orbit.mp4)
 
-[**Both layouts in HD**](orbit.mp4) · [**Dendrite 3D**](dendrite-3d.mp4) · [**Fibers 3D**](fibers-3d.mp4) · [Download the explorer](explorer.html?raw=1)
+[**Both layouts at 60 fps**](orbit.mp4) · [WebP](orbit.webp) · [GIF](orbit.gif) · [**Dendrite 3D**](dendrite-3d.mp4) · [**Fibers 3D**](fibers-3d.mp4) · [Download the explorer](explorer.html?raw=1)
 
-The 10-second loop and the slower 18-second film show the complete graph. In the individual films each layout turns once over 36 seconds. The first 30 seconds reveal the graph in dependency order. The final six seconds show all the connections. Every graph here uses the same [combined export](../Supplements/Atlas/README.md#how-to-audit-a-claim), including the [nonlinear field results](../Supplements/Atlas/NonlinearLift.md).
+The 10-second loop shows the complete graph at 1120 × 560 and 25 fps in WebP, or 960 × 480 and 20 fps in GIF. All three rotating films use 60 fps. Each frame projects the 3D control points at its own camera angle. The side-by-side film takes 18 seconds per revolution. In the individual films each layout turns once over 36 seconds. The first 30 seconds reveal the graph in dependency order. The final six seconds show all the connections. Every graph here uses the same [combined export](../Supplements/Atlas/README.md#how-to-audit-a-claim), including the [nonlinear field results](../Supplements/Atlas/NonlinearLift.md).
 
 The two layouts follow the presentation of the [MIT LAMM 3D atlas](https://github.com/lamm-mit/multiscale-fracture-lean/blob/6f32aaf17294dfb8ec21b880b705d37b4b0c9917/viz/3d/README.md). The tree adds depth to the paper figure. The second view distributes modules across eight folds. At each level the layout balances the folds, preferring the fold of the predecessor with the most references outside the highlighted path when possible. The colors, depth and folds are drawing choices. They carry no information about error, material properties or proof difficulty. The tree and the folds use exactly the same references between modules.
 
 **Try it offline.** Save [explorer.html](explorer.html?raw=1) and open the file in a browser. Choose **Replay** or drag the timeline. Select **Dendrite 3D**, **Fibers 3D** or **Paper** to switch layouts while retaining your selection and progress. Drag to rotate, pinch or scroll to zoom, and use **Fit** to restore the front view. On wider screens, **Labels** toggles the concept names at the fitted scale. Search for `DDM.NonlinearLift.nonlinear_solve` for the projected update or `DDM.IncrementTest.Example.more_calls` to see the one-dimensional counterexample, then follow its dependencies to the pointwise comparison. The file includes theorem excerpts and references. Opening a full source on GitHub requires repository access.
+
+## Follow a proof
+
+The [eight reading paths](../Foundations.md) start from local equations, boundary comparison, orthogonality, energy, transmission or block elimination. The initial path begins with the derivative of a definite integral. Use the numbered buttons to follow the calculation up to the exact geometric decay law. Every successive declaration uses the previous one in its body. The guide lists selected dependencies. **Uses** and **Used by** expose the others.
+
+Choose **Film tour** to visit the original eight scenes across branches. **Replay** animates the entire module graph in dependency order. The camera motion and the order of a mathematical proof serve different purposes.
 
 ## Labeled views
 
@@ -22,9 +28,9 @@ The two layouts follow the presentation of the [MIT LAMM 3D atlas](https://githu
 
 | Film | Resolution | Duration |
 |---|---|---|
-| [Two 3D layouts together](orbit.mp4) | 1440 × 720 | 18 s |
-| [Dendrite 3D](dendrite-3d.mp4) | 1080 × 1350 | 36 s |
-| [Fibers 3D](fibers-3d.mp4) | 1600 × 900 | 36 s |
+| [Two 3D layouts together](orbit.mp4) | 2560 × 1280 | 18 s |
+| [Dendrite 3D](dendrite-3d.mp4) | 1440 × 1800 | 36 s |
+| [Fibers 3D](fibers-3d.mp4) | 2560 × 1440 | 36 s |
 | [Labeled graph](dendrite.mp4) | 1960 × 1710 | 30 s |
 | [Portrait](vertical.mp4) | 1080 × 1350 | 30 s |
 | [Landscape](horizontal.mp4) | 1600 × 900 | 30 s |
@@ -72,12 +78,13 @@ The left solve takes the current trace, the right solve takes its return value, 
 
 ## Reproduce the animations
 
-Run in this directory with Python 3.13, Node.js 24, Chromium and FFmpeg 7.1 with libx264. The renderer uses Playwright Core. Set `FFMPEG` to the executable if it is outside your search path.
+Run in this directory with Python 3.13, Node.js 24, Chromium and FFmpeg 7.1 with libx264 and libwebp_anim. The renderer uses Playwright Core. Set `FFMPEG` to the executable if it is outside your search path.
 
 ```sh
 python -m pip install -r ../Figures/requirements.txt Pillow==12.0.0
 npm install --no-save --no-package-lock playwright-core@1.62.1
 npx playwright-core install chromium
+python ../Scripts/foundations.py
 python ../Supplements/Atlas/paths.py
 python ../Figures/overlap.py --check
 python verify.py
@@ -85,17 +92,18 @@ node test.cjs
 node audit-3d.cjs
 ```
 
-The [manifest](manifest.json) lists the input digests, path and scene locators. The verifier rebuilds the graph in memory, checks the HTML, compares all 38 displayed field pairs with the stored maximum errors, trace changes and bounds, decodes all ten movies and four GIFs and checks the [release hashes](SHA256SUMS). The browser test covers navigation, layout switching, touch input and the camera reset. The [3D audit](audit-3d.cjs) checks the identities and activation times of all 530 connections and 2,104 theorem tips in each layout. It also checks the framing at all 864 camera positions per film and measures the 17 label boxes.
+The [manifest](manifest.json) lists the input digests, path and scene locators. The verifier rebuilds the graph in memory, checks the HTML, compares all 38 displayed field pairs with the stored maximum errors, trace changes and bounds, decodes all ten movies and four GIFs plus one animated WebP and checks the [release hashes](SHA256SUMS). The browser test covers navigation, layout switching, touch input and the camera reset. The [3D audit](audit-3d.cjs) checks the identities and activation times of all 530 connections and 2,104 theorem tips in each layout. It also checks the framing at all 2,160 camera positions per individual film and the three paired exports and measures the 17 label boxes.
 
 To render the current graph, run the following commands after the checks.
 
 ```sh
 python build.py
 node vector.cjs
-node render.cjs dendrite export 1080 36
-node render.cjs fibers export 1600 36
-node render.cjs pair gif 760
-node render.cjs pair export 1440 18
+node render.cjs dendrite export 1440 36
+node render.cjs fibers export 2560 36
+node render.cjs pair webp 1120
+node render.cjs pair gif 960
+node render.cjs pair export 2560 18
 node render.cjs loop gif 980
 node render.cjs paper export 1960 30
 node render.cjs portrait export 1080 30

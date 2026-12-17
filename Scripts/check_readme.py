@@ -34,7 +34,7 @@ def anchors(path):
 
 def links(page):
     # Only the inline links and raw HTML used on the index pages are needed.
-    pattern = r'\]\(([^)\s]+)\)|(?:href|src)="([^"]+)"'
+    pattern = r'\]\(([^)\s]+)\)|(?:href|src|srcset)="([^"]+)"'
     for match in re.finditer(pattern, prose(page)):
         ref = match[1] or match[2]
         url = urlsplit(ref)
@@ -53,7 +53,7 @@ def links(page):
 def check():
     if not __debug__:
         raise RuntimeError("Enable Python assertions.")
-    files = ["README.md", "FIGURES.md", "Proofs.md", "Animations/README.md", "Supplements/Atlas/Paths.md"]
+    files = ["README.md", "Foundations.md", "FIGURES.md", "Proofs.md", "Animations/README.md", "Supplements/Atlas/Paths.md"]
     targets = [ref for name in files for ref in links(ROOT / name)]
     gallery = set(links(ROOT / "FIGURES.md"))
     for folder in ["assets/readme", "Figures", "Experiments", "Supplements", "Website"]:
@@ -74,7 +74,7 @@ def check():
                   leaves=sum(1 for r in records if r["module_line"] and r["kind"] == "theorem"))
     for key, value in totals.items():
         assert counts[key] == value and f"{value:,}" in main, (key, value)
-    assert 'src="Animations/orbit.gif"' in main
+    assert 'src="Animations/orbit.gif"' in main and 'srcset="Animations/orbit.webp"' in main
     paths = sum(s.startswith("- ") for s in read(ATLAS / "Paths.md").splitlines())
     assert f"{paths} proof paths" in main
     for name, digest in json.loads(read(MOTION / "manifest.json"))["inputs"].items():

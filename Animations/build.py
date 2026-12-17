@@ -1,6 +1,7 @@
 """Build a dependency-ordered proof tree from the jointly checked Lean export."""
 from __future__ import annotations
 import csv
+from foundations import checked_routes
 import hashlib
 import json
 import math
@@ -197,7 +198,7 @@ def build():
     assert len(top)==height
     assert all(nodes[u]['t'] < nodes[v]['t']-.38 for u,v,_,_ in links)
     assert max(l[-1]+.48 for l in leaves)<=height+1.07
-    output=dict(snippets=snippets,nodes=nodes,leaves=leaves,links=links,stops=stops,decl=decl,deps=deps,h=height)
+    output=dict(routes=checked_routes(ids,deps,snippets),snippets=snippets,nodes=nodes,leaves=leaves,links=links,stops=stops,decl=decl,deps=deps,h=height)
     manifest=dict(inputs={n:sha(ATLAS/n) for n in ('locations.csv','declarations.csv','dependencies.csv')},
        counts={k:len(v) for k,v in output.items() if k!='h'},spine=trunk,
        focus=[dict(module=s['m'],declaration=decl[r['id']][0],file=s['src'],

@@ -11,6 +11,7 @@ on:
       - '**.svg'
       - '**.png'
       - 'Scripts/check_readme.py'
+      - 'Scripts/foundations.py'
       - 'Supplements/Atlas/paths.py'
       - '.github/workflows/docs.yml'
   pull_request:
@@ -30,4 +31,5 @@ jobs:
       - name: Check source hashes, proof paths, links and media
         run: |
           python3 Supplements/Atlas/paths.py
+          python3 Scripts/foundations.py
           python3 Scripts/check_readme.py
