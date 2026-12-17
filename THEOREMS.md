@@ -1,5 +1,19 @@
 # Theorem register
 
+## A nonlinear trace iteration with inexact fields
+
+[Mathematical development](Supplements/Atlas/NonlinearLift.md) · [Source-level dependencies](Supplements/Atlas/Paths.md) · [Verification](Supplements/Atlas/verification.txt)
+
+| Result | Hypotheses and conclusion |
+|---|---|
+| [Material law](Supplements/Atlas/NonlinearLift.lean#L46) | Positive strain scales, nonnegative strength and work-adjoint contractions imply a monotone perturbation with Lipschitz constant $9c/8$. |
+| [Decrease](Supplements/Atlas/NonlinearLift.lean#L111) | An orthogonal trace projection and a relative bound on the interior residual give a decrease inequality controlling the full reference error. |
+| [Existence, fallback and first stop](Supplements/Atlas/NonlinearLift.lean#L261) | In a complete space with $L+\eta(1+L)<1$, the equilibrium is unique. Every trace admits an exact interior solve. Every trajectory satisfying the projected update and measured test converges and has a certified first stopping index. |
+| [Prescribed-trace asymptotics](Supplements/Atlas/SmallLoad.lean#L71) | With no interior load, a positive lower bound on the component scales and $L<1$, the interior correction relative to the harmonic field is at most cubic in trace norm. |
+| [Global asymptotics](Supplements/Atlas/SmallLoad.lean#L85) | At any equilibrium the deviation from the linear response is at most $c/d_0^2$ times the cubed load norm. |
+
+The 18 explicit theorems cover these mathematical statements. The discrete FE identification and the timing comparison are documented separately.
+
 ## Cached reactions on a fixed linear interface
 
 [Hypotheses, derivations, sources and experiment](Supplements/Atlas/HistoryGuard.md) · [Dependencies](Supplements/Atlas/Paths.md) · [Kernel audit](Supplements/Atlas/verification.txt)

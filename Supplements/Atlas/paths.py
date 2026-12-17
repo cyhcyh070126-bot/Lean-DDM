@@ -54,6 +54,20 @@ def link(k):
 
 # Each tuple names the result first and the prerequisite second.
 queries = {
+    "Departure from the reference field at small loads": [
+        ("SmallLoad.interior_cubic", "SmallLoad.excess_bound"),
+        ("SmallLoad.interior_cubic", "SmallLoad.local_bound"),
+        ("SmallLoad.load_cubic", "NonlinearLift.residual_bounds"),
+        ("SmallLoad.load_cubic", "NonlinearLift.sector")],
+    "Nonlinear material, interior solves and first stopping index": [
+        ("NonlinearLift.nonlinear_solve", "NonlinearLift.sector"),
+        ("NonlinearLift.nonlinear_solve", "NonlinearLift.material_control"),
+        ("NonlinearLift.nonlinear_solve", "NonlinearLift.equilibrium"),
+        ("NonlinearLift.nonlinear_solve", "NonlinearLift.fallback"),
+        ("NonlinearLift.nonlinear_solve", "NonlinearLift.first_stop"),
+        ("NonlinearLift.first_stop", "NonlinearLift.residual_bounds"),
+        ("NonlinearLift.first_stop", "Projection.energy"),
+        ("NonlinearLift.first_stop", "Error.exact_limit")],
     "Which increments can pass the test?": [
         ("IncrementTest.Example.more_calls", "IncrementTest.implies_linear"),
         ("IncrementTest.Example.more_calls", "IncrementTest.Example.conditions"),

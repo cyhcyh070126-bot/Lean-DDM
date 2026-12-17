@@ -28,18 +28,20 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Refit the fixed-grid neural trace map
+      - name: Refit the trace and nonlinear field maps
         run: |
           python3 -m venv "$RUNNER_TEMP/trace"
           "$RUNNER_TEMP/trace/bin/python" -m pip install --only-binary=:all: -r Experiments/requirements.txt
           "$RUNNER_TEMP/trace/bin/python" Experiments/trace_operator.py --check
           "$RUNNER_TEMP/trace/bin/python" Supplements/Atlas/history.py
+          "$RUNNER_TEMP/trace/bin/python" Supplements/Atlas/nonlinear.py
       - name: Check overlapping finite elements and render seven figures
         run: |
           "$RUNNER_TEMP/trace/bin/python" -m pip install --only-binary=:all: -r Figures/requirements.txt
           "$RUNNER_TEMP/trace/bin/python" Figures/render.py --test
           "$RUNNER_TEMP/trace/bin/python" Figures/transfer.py
           "$RUNNER_TEMP/trace/bin/python" Figures/fields.py
+          "$RUNNER_TEMP/trace/bin/python" Supplements/Atlas/plot_lift.py
   kernel:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -74,7 +76,7 @@ jobs:
           python3 Scripts/check_classical.py
           python3 Experiments/check.py --check
           git diff --exit-code --stat -- lake-manifest.json Verification/kernel.json Verification/snapshot.json
-      - name: Verify restricted Schwarz, GMRES and cached reactions
+      - name: Verify restricted Schwarz, GMRES, cached reactions and nonlinear lifts
         run: |
           lake env python3 Supplements/Atlas/check_transfer.py
           python3 Supplements/Atlas/paths.py

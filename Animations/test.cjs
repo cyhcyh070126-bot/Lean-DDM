@@ -16,7 +16,8 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
   for(let step=2;step<8;step++)await p.click('#next');
   await p.click('#next');assert.equal(await p.innerText('#key'),'DDM.Schur.condensation');
   for(const [module,name,line] of [['HistoryGuard','converges_and_stops',101],['IncrementTest','feasible_iff',62],
-                                   ['IncrementTest.Example','more_calls',190]]){
+                                   ['IncrementTest.Example','more_calls',190],
+                                   ['NonlinearLift','nonlinear_solve',261],['SmallLoad','load_cubic',85]]){
     await p.fill('#search',module+'.'+name);await p.press('#search','Enter');
     assert.equal(await p.innerText('#key'),'DDM.'+module+'.'+name);
     assert.ok((await p.innerText('#source')).includes('theorem '+name));

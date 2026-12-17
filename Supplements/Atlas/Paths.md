@@ -4,6 +4,24 @@
 
 Read left to right, from prerequisite to result. Each arrow records a constant used in the next declaration's body. Breadth-first search selects one shortest path per query. Links go to the source line or, for generated constants without a source range, to the start of their module. The `GridPatches` links open the original `Patches` block in the root README.
 
+## Departure from the reference field at small loads
+
+- [`SmallLoad.excess_bound`](../../Supplements/Atlas/SmallLoad.lean#L14) → [`SmallLoad.cubic`](../../Supplements/Atlas/SmallLoad.lean#L27) → [`SmallLoad.interior_cubic`](../../Supplements/Atlas/SmallLoad.lean#L71)
+- [`SmallLoad.local_bound`](../../Supplements/Atlas/SmallLoad.lean#L55) → [`SmallLoad.interior_cubic`](../../Supplements/Atlas/SmallLoad.lean#L71)
+- [`NonlinearLift.residual_bounds`](../../Supplements/Atlas/NonlinearLift.lean#L78) → [`SmallLoad.load_cubic`](../../Supplements/Atlas/SmallLoad.lean#L85)
+- [`NonlinearLift.sector`](../../Supplements/Atlas/NonlinearLift.lean#L14) → [`NonlinearLift.component`](../../Supplements/Atlas/NonlinearLift.lean#L27) → [`NonlinearLift.material_control`](../../Supplements/Atlas/NonlinearLift.lean#L46) → [`SmallLoad.load_cubic`](../../Supplements/Atlas/SmallLoad.lean#L85)
+
+## Nonlinear material, interior solves and first stopping index
+
+- [`NonlinearLift.sector`](../../Supplements/Atlas/NonlinearLift.lean#L14) → [`NonlinearLift.component`](../../Supplements/Atlas/NonlinearLift.lean#L27) → [`NonlinearLift.material_control`](../../Supplements/Atlas/NonlinearLift.lean#L46) → [`NonlinearLift.nonlinear_solve`](../../Supplements/Atlas/NonlinearLift.lean#L261)
+- [`NonlinearLift.material_control`](../../Supplements/Atlas/NonlinearLift.lean#L46) → [`NonlinearLift.nonlinear_solve`](../../Supplements/Atlas/NonlinearLift.lean#L261)
+- [`NonlinearLift.equilibrium`](../../Supplements/Atlas/NonlinearLift.lean#L162) → [`NonlinearLift.nonlinear_solve`](../../Supplements/Atlas/NonlinearLift.lean#L261)
+- [`NonlinearLift.fallback`](../../Supplements/Atlas/NonlinearLift.lean#L175) → [`NonlinearLift.nonlinear_solve`](../../Supplements/Atlas/NonlinearLift.lean#L261)
+- [`NonlinearLift.first_stop`](../../Supplements/Atlas/NonlinearLift.lean#L243) → [`NonlinearLift.nonlinear_solve`](../../Supplements/Atlas/NonlinearLift.lean#L261)
+- [`NonlinearLift.residual_bounds`](../../Supplements/Atlas/NonlinearLift.lean#L78) → [`NonlinearLift.first_stop`](../../Supplements/Atlas/NonlinearLift.lean#L243)
+- [`Projection.energy`](../../DDM/Projection.lean#L64) → [`NonlinearLift.decrease`](../../Supplements/Atlas/NonlinearLift.lean#L111) → [`NonlinearLift.convergence`](../../Supplements/Atlas/NonlinearLift.lean#L208) → [`NonlinearLift.first_stop`](../../Supplements/Atlas/NonlinearLift.lean#L243)
+- [`Error.exact_limit`](../../DDM/Error.lean#L30) → [`NonlinearLift.convergence`](../../Supplements/Atlas/NonlinearLift.lean#L208) → [`NonlinearLift.first_stop`](../../Supplements/Atlas/NonlinearLift.lean#L243)
+
 ## Which increments can pass the test?
 
 - [`IncrementTest.implies_linear`](../../Supplements/Atlas/IncrementTest.lean#L83) → [`IncrementTest.Example.more_calls`](../../Supplements/Atlas/IncrementTest.lean#L190)

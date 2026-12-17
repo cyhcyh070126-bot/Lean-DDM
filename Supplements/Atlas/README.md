@@ -1,6 +1,6 @@
 # From Schwarz's boundary exchange to learned subdomain solvers
 
-[Project](../../README.md) · [Stopping with stored reactions](HistoryGuard.md) · [Full-field recovery](Reconstruction.md) · [Proof paths](Paths.md) · [Residual transfer and changing overlap](Transfer.md) · [Variable sweeps](VariableSweep.md) · [Krylov example](KrylovTrace.md) · [Verification](verification.txt)
+[Project](../../README.md) · [Nonlinear field lifts](NonlinearLift.md) · [Stopping with stored reactions](HistoryGuard.md) · [Full-field recovery](Reconstruction.md) · [Proof paths](Paths.md) · [Residual transfer and changing overlap](Transfer.md) · [Variable sweeps](VariableSweep.md) · [Krylov example](KrylovTrace.md) · [Verification](verification.txt)
 
 **If each patch solves its own equations, what still has to be proved about the whole domain?** Three questions recur. Do the local fields agree across cuts? Does repeated exchange approach the right solution? Does the quantity used to stop the algorithm control the error of interest?
 
@@ -114,15 +114,15 @@ The source registers include overlapping coverage with earlier reading notes. Pu
 
 ## How to audit a claim
 
-The joint environment contains **152 source modules, 2,086 theorem records with a source position and 4,571 kernel declarations**. The latter include 3,498 theorem constants, generated lemmas among them. There are 18,556 distinct non-self prerequisite–user pairs. Of these, 17,181 occur in a body and 8,231 in a type, with 6,856 in both. The export also preserves 29 self-references. Removing only self-references yields an acyclic graph.
+The joint environment contains **154 source modules, 2,104 theorem records with a source position and 4,606 kernel declarations**. The latter include 3,527 theorem constants, generated lemmas among them. There are 18,654 distinct non-self prerequisite–user pairs. Of these, 17,277 occur in a body and 8,278 in a type, with 6,901 in both. The export also preserves 29 self-references. Removing only self-references yields an acyclic graph.
 
 - [Declarations](declarations.csv) record the name, source module, kind, line when available and transitive axiom set.
 - [Dependencies](dependencies.csv) mark body and type uses independently. Only project declarations are graph vertices. The axiom audit traverses external dependencies as well.
 - [Source locations](locations.csv) map modules to Lean or Markdown sources. Add the offset to the module line. SHA-256 uses UTF-8 with LF line endings.
-- [Replayed sources](modules.csv) and the [verification log](verification.txt) distinguish six previously separate modules with 590 explicit theorem statements from the 42 statements of the original two extensions and 81 further public theorem statements. The private scalar lemma in the new extension also has a source position.
+- [Replayed sources](modules.csv) and the [verification log](verification.txt) distinguish six previously separate modules with 590 explicit theorem statements from the 42 statements of the original two extensions and 99 further public theorem statements. The private scalar lemma in the new extension also has a source position.
 - The [core inventory](../../TheoremInventory.json) and earlier chapter graphs retain their original revision boundaries. The tables in this directory cover the combined environment.
 
-Use Python 3.11 or later at the repository root. The first command verifies the source hashes, source positions and all 78 selected paths. The second prints a body path with file positions, and the third lists immediate uses and users.
+Use Python 3.11 or later at the repository root. The first command verifies the source hashes, source positions and all 90 selected paths. The second prints a body path with file positions, and the third lists immediate uses and users.
 
 ```sh
 python Supplements/Atlas/paths.py
@@ -143,9 +143,9 @@ lake env python Supplements/Atlas/rebuild.py "BRIDGE_DIR" "RECOVERY_DIR" "LOCALI
 python Supplements/Atlas/paths.py
 ```
 
-The [rebuild script](rebuild.py) compiles seventeen modules in a fresh directory, runs `leanchecker -v` on each and imports all chapters together. It uses the repository's [Lean audit](../../Scripts/Audit.lean) to check the transitive axiom sets, recover constant references and emit `whole.json` with pretty-printed statements. It compares the four CSV files byte for byte after newline normalization. The joint audit used the checked core and preceding chapter objects. All seventeen modules were recompiled and independently replayed. The ten-module transfer and reaction check also ran in isolation on the pinned core. All 4,516 earlier records agree on names, types, modules, kinds, positions, references and axiom sets. The extraction of the earlier grid module uses the namespace adjustment above.
+The [rebuild script](rebuild.py) compiles nineteen modules in a fresh directory, runs `leanchecker -v` on each and imports all chapters together. It uses the repository's [Lean audit](../../Scripts/Audit.lean) to check the transitive axiom sets, recover constant references and emit `whole.json` with pretty-printed statements. It compares the four CSV files byte for byte after newline normalization. The joint audit used the checked core and preceding chapter objects. All nineteen modules were recompiled and independently replayed. The twelve-module transfer and reaction check also ran in isolation on the pinned core. All 4,571 earlier records agree on names, types, modules, kinds, positions, references and axiom sets. The extraction of the earlier grid module uses the namespace adjustment above.
 
-For a short replay of the [transfer chapter](Transfer.md) and [reaction tests](HistoryGuard.md), the only Lean prerequisite is the pinned core. The GitHub workflow runs these checks on the core job.
+For a short replay of the [transfer chapter](Transfer.md), [reaction tests](HistoryGuard.md) and [nonlinear field bounds](NonlinearLift.md), the only Lean prerequisite is the pinned core. The GitHub workflow runs these checks on the core job.
 
 ~~~sh
 lake build

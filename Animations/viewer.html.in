@@ -226,7 +226,7 @@ if(!location.search.includes('render')) {
    $('formula').textContent=stop>=0?S[stop].eq:'';
    $('insight').textContent=stop>=0?S[stop].read:M[m].m+'  ·  '+M[m].n+' source-located theorem records';
    let a=document.createElement('a');a.textContent=M[m].src.split('/').pop()+(n?'  ·  line '+n:'  ·  module')+'  ↗';
-   const rev=['HistoryGuard','IncrementTest'].includes(M[m].m)?'main':'49f7fd49eaf0df412fad3979f1ab87f070ef29b5';
+   const rev=['NonlinearLift','SmallLoad'].includes(M[m].m)?'main':'6f039bd46e76c7888fea789ed2948753dbda0438';
    a.href='https://github.com/cyhcyh070126-bot/Lean-DDM/blob/'+rev+'/'+M[m].src+(n?'#L'+n:'');
    a.target='_blank';a.rel='noreferrer noopener';a.className='ref';$('location').replaceChildren(a);
    $('source').textContent=D.snippets[id]||'';$('source').hidden=!D.snippets[id];

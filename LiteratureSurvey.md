@@ -1,5 +1,9 @@
 # Literature survey and formalization choices
 
+## Nonlinear subdomain exchange and approximate field lifts
+
+[Source notes and comparison](Supplements/Atlas/NonlinearLift.md#relation-to-the-literature) distinguish the preconditioned monotone iteration of Engström and Hansen (Theorem 6.2 and discrete operators in Theorem 8.1), Engström's local splitting argument (Theorem 2.1) and displacement-based recovery in the non-overlapping FE–NO study of Wang et al. The present result uses an orthogonal reference lift and a measured interior residual. The scalar sector bound is established by direct algebra in [Lean](Supplements/Atlas/NonlinearLift.lean#L14). No priority claim is made.
+
 ## Stored data and online reaction checks
 
 [Three source passages and their mathematical roles](Supplements/Atlas/HistoryGuard.md#related-work-and-scope) compare the offline evaluation of residuals (Patera and Rozza, §4.4.1), recovery from measurements (Binev et al., Theorem 2.8) and inverse Jacobian fitting (Delaissé et al., Eq. 69). Each uses different information. Here the solver stores exact input and output pairs of a fixed linear subdomain, combines both with the same coefficients and tests a predicted increment against a separate offline inequality. These comparisons supply context for the [formal results](Supplements/Atlas/Paths.md). They do not establish priority.

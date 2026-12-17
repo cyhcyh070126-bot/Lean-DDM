@@ -2296,6 +2296,29 @@ DDM.NoisyTrace.opposite,NoisyTrace,theorem,22,Classical.choice Quot.sound propex
 DDM.NoisyTrace.stable,NoisyTrace,theorem,72,Classical.choice Quot.sound propext
 DDM.NoisyTrace.upper,NoisyTrace,theorem,86,Classical.choice Quot.sound propext
 DDM.NoisyTrace.witness,NoisyTrace,theorem,48,Classical.choice Quot.sound propext
+DDM.NonlinearLift.admissible,NonlinearLift,definition,94,Classical.choice Quot.sound propext
+DDM.NonlinearLift.component,NonlinearLift,theorem,27,Classical.choice Quot.sound propext
+DDM.NonlinearLift.controlled,NonlinearLift,definition,41,Classical.choice Quot.sound propext
+DDM.NonlinearLift.convergence,NonlinearLift,theorem,208,Classical.choice Quot.sound propext
+DDM.NonlinearLift.decrease,NonlinearLift,theorem,111,Classical.choice Quot.sound propext
+DDM.NonlinearLift.equilibrium,NonlinearLift,theorem,162,Classical.choice Quot.sound propext
+DDM.NonlinearLift.excess,NonlinearLift,definition,12,Classical.choice Quot.sound propext
+DDM.NonlinearLift.excess.eq_1,SmallLoad,theorem,,Classical.choice Quot.sound propext
+DDM.NonlinearLift.factor,NonlinearLift,definition,109,Classical.choice Quot.sound propext
+DDM.NonlinearLift.factor.eq_1,NonlinearLift,theorem,,Classical.choice Quot.sound propext
+DDM.NonlinearLift.fallback,NonlinearLift,theorem,175,Classical.choice Quot.sound propext
+DDM.NonlinearLift.first_stop,NonlinearLift,theorem,243,Classical.choice Quot.sound propext
+DDM.NonlinearLift.fixed,NonlinearLift,theorem,139,Classical.choice Quot.sound propext
+DDM.NonlinearLift.idempotent,NonlinearLift,theorem,97,Classical.choice Quot.sound propext
+DDM.NonlinearLift.material,NonlinearLift,definition,38,Classical.choice Quot.sound propext
+DDM.NonlinearLift.material.eq_1,SmallLoad,theorem,,Classical.choice Quot.sound propext
+DDM.NonlinearLift.material_control,NonlinearLift,theorem,46,Classical.choice Quot.sound propext
+DDM.NonlinearLift.nonlinear_solve,NonlinearLift,theorem,261,Classical.choice Quot.sound propext
+DDM.NonlinearLift.residual,NonlinearLift,definition,76,Classical.choice Quot.sound propext
+DDM.NonlinearLift.residual.eq_1,SmallLoad,theorem,,Classical.choice Quot.sound propext
+DDM.NonlinearLift.residual_bounds,NonlinearLift,theorem,78,Classical.choice Quot.sound propext
+DDM.NonlinearLift.sector,NonlinearLift,theorem,14,Classical.choice Quot.sound propext
+DDM.NonlinearLift.split_trace,NonlinearLift,theorem,101,Classical.choice Quot.sound propext
 DDM.NonlinearPorts.Frame,NonlinearPorts,definition,65,Classical.choice Quot.sound propext
 DDM.NonlinearPorts.adjoint_bound,NonlinearPorts,theorem,55,Classical.choice Quot.sound propext
 DDM.NonlinearPorts.core,NonlinearPorts,definition,68,Classical.choice Quot.sound propext
@@ -3245,6 +3268,11 @@ DDM.Slow.repeatList.eq_2,DDM.Slow,theorem,,
 DDM.Slow.repeatList.match_1,DDM.Slow,definition,,
 DDM.Slow.simultaneous,DDM.Slow,theorem,61,Classical.choice Quot.sound propext
 DDM.Slow.span_append,DDM.Slow,theorem,108,Classical.choice Quot.sound propext
+DDM.SmallLoad.cubic,SmallLoad,theorem,27,Classical.choice Quot.sound propext
+DDM.SmallLoad.excess_bound,SmallLoad,theorem,14,Classical.choice Quot.sound propext
+DDM.SmallLoad.interior_cubic,SmallLoad,theorem,71,Classical.choice Quot.sound propext
+DDM.SmallLoad.load_cubic,SmallLoad,theorem,85,Classical.choice Quot.sound propext
+DDM.SmallLoad.local_bound,SmallLoad,theorem,55,Classical.choice Quot.sound propext
 DDM.Stopping.accept,DDM.Stopping,theorem,49,Classical.choice Quot.sound propext
 DDM.Stopping.certificate,DDM.Stopping,theorem,34,Classical.choice Quot.sound propext
 DDM.Stopping.interface,DDM.Stopping,theorem,18,Classical.choice Quot.sound propext
@@ -4429,6 +4457,11 @@ _private.MassFactor.0.DDM.MassFactor.least_variational._simp_1_4,MassFactor,theo
 _private.MassFactor.0.DDM.MassFactor.unit_case._simp_1_1,MassFactor,theorem,,
 _private.MixedBound.0.DDM.MixedBound.product._simp_1_1,MixedBound,theorem,,Quot.sound propext
 _private.NeuralTrace.0.DDM.NeuralTrace.gap_identity._abel_1_3,NeuralTrace,theorem,,Classical.choice Quot.sound propext
+_private.NonlinearLift.0.DDM.NonlinearLift.decrease._abel_1_1,NonlinearLift,theorem,,Classical.choice Quot.sound propext
+_private.NonlinearLift.0.DDM.NonlinearLift.decrease._abel_1_3,NonlinearLift,theorem,,Classical.choice Quot.sound propext
+_private.NonlinearLift.0.DDM.NonlinearLift.fallback._abel_1_1,NonlinearLift,theorem,,Classical.choice Quot.sound propext
+_private.NonlinearLift.0.DDM.NonlinearLift.fallback._abel_1_2,NonlinearLift,theorem,,Classical.choice Quot.sound propext
+_private.NonlinearLift.0.DDM.NonlinearLift.residual_bounds._abel_1_1,NonlinearLift,theorem,,Classical.choice Quot.sound propext
 _private.NonlinearPorts.0.DDM.NonlinearPorts.gap_bounds._abel_1_1,NonlinearPorts,theorem,,Classical.choice Quot.sound propext
 _private.NonlinearPorts.0.DDM.NonlinearPorts.work_pair._abel_1_1,NonlinearPorts,theorem,,Classical.choice Quot.sound propext
 _private.Outputs.0.DDM.Output.best_residual._abel_1_1,Outputs,theorem,,Classical.choice Quot.sound propext
@@ -4509,6 +4542,8 @@ _private.SharedLine.0.DDM.SharedLine.rank_one._abel_1_1,SharedLine,theorem,,Clas
 _private.SharedLine.0.DDM.SharedLine.rank_one._abel_1_2,SharedLine,theorem,,Classical.choice Quot.sound propext
 _private.SharedLine.0.DDM.SharedLine.update._abel_1_1,SharedLine,theorem,,Classical.choice Quot.sound propext
 _private.SideEstimate.0.DDM.SideEstimate.sandwich._proof_1_1,SideEstimate,theorem,,Quot.sound propext
+_private.SmallLoad.0.DDM.SmallLoad.load_cubic._abel_1_4,SmallLoad,theorem,,Classical.choice Quot.sound propext
+_private.SmallLoad.0.DDM.SmallLoad.local_bound._abel_1_1,SmallLoad,theorem,,Classical.choice Quot.sound propext
 _private.Substructures.0.DDM.Substructure.all_solutions._abel_1_4,Substructures,theorem,,Classical.choice Quot.sound propext
 _private.Substructures.0.DDM.Substructure.floor_bound._simp_1_2,Substructures,theorem,,Quot.sound propext
 _private.Substructures.0.DDM.Substructure.floor_bound._simp_1_3,Substructures,theorem,,Quot.sound propext

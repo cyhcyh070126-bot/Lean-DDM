@@ -1,5 +1,15 @@
 # Lean-DDM research log
 
+## 2026-12-17 · Nonlinear fields and the small-load limit
+
+[Problem, proofs and data](Supplements/Atlas/NonlinearLift.md) · [Field comparison](Supplements/Atlas/nonlinear.svg) · [Full replay log](Supplements/Atlas/verification.txt)
+
+- Replaced exact superposition of stored linear responses with a measured interior residual test. Added 13 explicit results on the rational stress law, equilibrium, fallback, contraction and stopping, and five on the small-load regime. Reused the orthogonal energy decomposition and geometric convergence proof.
+- The joint export contains 154 modules, 4,606 declarations and 18,654 distinct non-self pairs. All 4,571 earlier records agree. The updated explorer and SVG show 2,104 theorem records with source positions. The films retain their archived snapshot.
+- Compared nine policies on 84 physical systems and 9,072 trajectories. The full-grid P1 calculation checked 67,132 accepted states. The maximum normalized field error was below 9.29e-7. All original runs persisted when the two follow-up suites were added.
+- Two Picard corrections beat the plain network in aggregate in the first nonlinear suite. Combining a fitted map with a physical correction reduced local calls on a fresh suite, with a loss at low amplitude. A readout without a linear term improved the third suite by only five calls against the unrestricted hybrid. Training cost exceeded the measured online savings for that batch.
+- These results concern one mesh, the stated reference operator and one material family. Next, investigate predictor selection and errors in the reference solve. A literature comparison and the limits of the experiment are in the chapter.
+
 ## 2026-12-17 · Stored reactions and a counterexample to comparing costs one step at a time
 
 [Derivation and sources](Supplements/Atlas/HistoryGuard.md) · [Proof paths](Supplements/Atlas/Paths.md) · [Verification](Supplements/Atlas/verification.txt) · [Paired trajectories](Supplements/Atlas/history.csv)

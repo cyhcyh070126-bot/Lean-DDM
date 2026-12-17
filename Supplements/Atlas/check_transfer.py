@@ -1,4 +1,4 @@
-"""Compile and replay the residual-transfer and cached reaction chapters on the core alone."""
+"""Compile and replay the residual-transfer, cached reaction and nonlinear chapters on the core alone."""
 import csv
 import hashlib
 import json
@@ -14,7 +14,7 @@ if not __debug__:
 root = Path.cwd()
 here = root / "Supplements/Atlas"
 mods = ["KrylovTrace", "RestrictedBasis", "TraceMetric", "TraceRank",
-        "OverlapMap", "OverlapFit", "OverlapBounds", "TraceRecovery", "HistoryGuard", "IncrementTest"]
+        "OverlapMap", "OverlapFit", "OverlapBounds", "TraceRecovery", "HistoryGuard", "IncrementTest", "NonlinearLift", "SmallLoad"]
 out = Path(tempfile.mkdtemp(prefix="ddm-trace-"))
 print("Artifacts", out, flush=True)
 paths = [Path(p).resolve() for p in os.environ["LEAN_PATH"].split(os.pathsep) if p]
@@ -95,7 +95,25 @@ for n in ["RestrictedBasis.restricted_column","RestrictedBasis.parametric_iff","
   'IncrementTest.guarded_spec',
   'IncrementTest.linear_stopping',
   'IncrementTest.Example.conditions',
-  'IncrementTest.Example.more_calls']:
+  'IncrementTest.Example.more_calls',
+  'NonlinearLift.sector',
+  'NonlinearLift.component',
+  'NonlinearLift.material_control',
+  'NonlinearLift.residual_bounds',
+  'NonlinearLift.idempotent',
+  'NonlinearLift.split_trace',
+  'NonlinearLift.decrease',
+  'NonlinearLift.fixed',
+  'NonlinearLift.equilibrium',
+  'NonlinearLift.fallback',
+  'NonlinearLift.convergence',
+  'NonlinearLift.first_stop',
+  'NonlinearLift.nonlinear_solve',
+  'SmallLoad.excess_bound',
+  'SmallLoad.cubic',
+  'SmallLoad.local_bound',
+  'SmallLoad.interior_cubic',
+  'SmallLoad.load_cubic']:
     audit+="#print axioms DDM."+n+"\n"
 (out/"TransferCheck.lean").write_bytes(audit.encode())
 run("lean","TransferCheck.lean")

@@ -1,4 +1,4 @@
-"""Replay the historical sources, Schur scaling, variable sweeps, Krylov restriction and cached reactions."""
+"""Replay the historical sources, Schur scaling, variable sweeps, Krylov restriction, cached reactions and nonlinear field lifts."""
 from pathlib import Path
 import csv,os,json,hashlib,re,sys,subprocess,tempfile
 from graphlib import TopologicalSorter
@@ -56,6 +56,8 @@ direct={
     'TraceRecovery':'103ba711ee1d87cb1c8c595b62491f756e95b1c5c7fb94f698959aa292673e63',
     'HistoryGuard':'ad02003a211b1c6af3dc1d87129e627f9a7acc642b3be07150b70e7bbbad5538',
     'IncrementTest':'acc6b114e0d8eb0ef4db442916f1e276b0321ce78d22032a857bdf52082e0715',
+    'NonlinearLift':'7b373f9d4dd4d95911bc430d6196f5c4f06054f68c1c8b8d1717922577f1035a',
+    'SmallLoad':'53900e7b1fc2b2eeb5a4f12af0a13b514d840c59f7403c89c952c679cd12f45a',
 }
 for name,digest in direct.items():
     src=(here/(name+'.lean')).read_text(encoding='utf8')
@@ -109,7 +111,25 @@ job+=''.join('#print axioms '+name+'\n' for name in [
   'DDM.IncrementTest.guarded_spec',
   'DDM.IncrementTest.linear_stopping',
   'DDM.IncrementTest.Example.conditions',
-  'DDM.IncrementTest.Example.more_calls'])
+  'DDM.IncrementTest.Example.more_calls',
+  'DDM.NonlinearLift.sector',
+  'DDM.NonlinearLift.component',
+  'DDM.NonlinearLift.material_control',
+  'DDM.NonlinearLift.residual_bounds',
+  'DDM.NonlinearLift.idempotent',
+  'DDM.NonlinearLift.split_trace',
+  'DDM.NonlinearLift.decrease',
+  'DDM.NonlinearLift.fixed',
+  'DDM.NonlinearLift.equilibrium',
+  'DDM.NonlinearLift.fallback',
+  'DDM.NonlinearLift.convergence',
+  'DDM.NonlinearLift.first_stop',
+  'DDM.NonlinearLift.nonlinear_solve',
+  'DDM.SmallLoad.excess_bound',
+  'DDM.SmallLoad.cubic',
+  'DDM.SmallLoad.local_bound',
+  'DDM.SmallLoad.interior_cubic',
+  'DDM.SmallLoad.load_cubic'])
 (out/'InspectAtlas.lean').write_bytes(job.encode())
 run('lean','InspectAtlas.lean')
 rows=json.loads((out/'whole.json').read_bytes())

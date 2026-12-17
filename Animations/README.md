@@ -4,7 +4,7 @@
 
 [**Watch the full graph**](dendrite.mp4) · [Two 3D views](#the-same-proofs-in-three-dimensions) · [Vector figure](schwarz.svg) · [Download the interactive graph](explorer.html?raw=1) · [Compare two overlaps](#two-overlap-widths)
 
-The [live graph](explorer.html?raw=1) and [SVG](schwarz.svg) include the [new stopping results](../Supplements/Atlas/HistoryGuard.md). The films and GIF previews retain the [150-module snapshot](https://github.com/cyhcyh070126-bot/Lean-DDM/tree/369b2a253409238a407c851df8d43082b43cc98c/Animations). Use that revision to reproduce the archived films.
+The [live graph](explorer.html?raw=1) and [SVG](schwarz.svg) include the [nonlinear field results](../Supplements/Atlas/NonlinearLift.md). The films and GIF previews retain the [150-module snapshot](https://github.com/cyhcyh070126-bot/Lean-DDM/tree/369b2a253409238a407c851df8d43082b43cc98c/Animations). Use that revision to reproduce the archived films.
 
 | White background | View | Duration |
 |---|---|---|
@@ -26,14 +26,14 @@ Both films make one revolution in 36 seconds. The first 30 seconds reveal the gr
 
 The two layouts follow the presentation of the [MIT LAMM 3D atlas](https://github.com/lamm-mit/multiscale-fracture-lean/blob/6f32aaf17294dfb8ec21b880b705d37b4b0c9917/viz/3d/README.md). The tree adds depth to the paper figure. The second view distributes modules across eight folds. At each level the layout balances the folds, preferring the fold of the predecessor with the most references outside the highlighted path when possible. The colors, depth and folds are drawing choices. They carry no information about error, material properties or proof difficulty. The tree and the folds use exactly the same references between modules.
 
-**Try it offline.** Save [explorer.html](explorer.html?raw=1) and open the file in a browser. Choose **Replay** or drag the timeline. Select **Dendrite 3D**, **Fibers 3D** or **Paper** to switch layouts while retaining your selection and progress. Drag to rotate, pinch or scroll to zoom, and use **Fit** to restore the front view. On wider screens, **Labels** toggles the concept names at the fitted scale. Search for `DDM.IncrementTest.Example.more_calls` to see the one-dimensional counterexample, then follow its dependencies to the pointwise comparison. The file includes theorem excerpts and references. Opening a full source on GitHub requires repository access.
+**Try it offline.** Save [explorer.html](explorer.html?raw=1) and open the file in a browser. Choose **Replay** or drag the timeline. Select **Dendrite 3D**, **Fibers 3D** or **Paper** to switch layouts while retaining your selection and progress. Drag to rotate, pinch or scroll to zoom, and use **Fit** to restore the front view. On wider screens, **Labels** toggles the concept names at the fitted scale. Search for `DDM.NonlinearLift.nonlinear_solve` for the projected update or `DDM.IncrementTest.Example.more_calls` to see the one-dimensional counterexample, then follow its dependencies to the pointwise comparison. The file includes theorem excerpts and references. Opening a full source on GitHub requires repository access.
 
 ## Reading the graph
 
-The current [export](../Supplements/Atlas/) contains **4,571 declarations** and **18,556 distinct direct references** between different declarations. A reference may occur in the type, the body or both. The explorer retains those distinctions.
+The current [export](../Supplements/Atlas/) contains **4,606 declarations** and **18,654 distinct direct references** between different declarations. A reference may occur in the type, the body or both. The explorer retains those distinctions.
 
-- **152 large points** represent source modules. **526 directed connections** group references across modules, from prerequisite to user. The deep purple path on white paper follows 17 of these connections across 18 modules. It is one longest path at this resolution.
-- **2,086 small tips** mark theorem records with a source position. A short stem associates a theorem with its module. Intra-module dependencies remain accessible through the declaration panel.
+- **154 large points** represent source modules. **530 directed connections** group references across modules, from prerequisite to user. The deep purple path on white paper follows 17 of these connections across 18 modules. It is one longest path at this resolution.
+- **2,104 small tips** mark theorem records with a source position. A short stem associates a theorem with its module. Intra-module dependencies remain accessible through the declaration panel.
 - Growth follows a topological ordering of modules. Color and spatial depth help separate nearby branches. The eight close-ups visit several branches. Consecutive scenes need not depend on one another.
 
 The progressive views, borderless close-ups and full-screen camera moves follow the formats described in [MIT LAMM’s multiscale fracture visualization](https://github.com/lamm-mit/multiscale-fracture-lean/blob/6f32aaf17294dfb8ec21b880b705d37b4b0c9917/viz/animation/README.md). The layout, drawing code, camera motion and data here are specific to Lean-DDM.
@@ -78,7 +78,7 @@ node test.cjs
 node audit-3d.cjs
 ```
 
-The [manifest](manifest.json) lists the input digests, path and scene locators. The verifier rebuilds the graph in memory, checks the HTML, compares all 38 displayed field pairs with the stored maximum errors, trace changes and bounds, decodes all nine movies and four GIFs and checks the [release hashes](SHA256SUMS). The browser test covers navigation, layout switching, touch input and the camera reset. The [3D audit](audit-3d.cjs) checks the identities and activation times of all 526 connections and 2,086 theorem tips in each layout. It also checks the framing at all 864 camera positions per film and measures the 17 label boxes.
+The [manifest](manifest.json) lists the input digests, path and scene locators. The verifier rebuilds the graph in memory, checks the HTML, compares all 38 displayed field pairs with the stored maximum errors, trace changes and bounds, decodes all nine movies and four GIFs and checks the [release hashes](SHA256SUMS). The browser test covers navigation, layout switching, touch input and the camera reset. The [3D audit](audit-3d.cjs) checks the identities and activation times of all 530 connections and 2,104 theorem tips in each layout. It also checks the framing at all 864 camera positions per film and measures the 17 label boxes.
 
 To render the current graph, run the following commands after the checks.
 

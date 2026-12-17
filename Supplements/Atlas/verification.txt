@@ -1,3 +1,277 @@
+Nonlinear field prediction and small-load estimates, 2026-12-17
+Pinned Lean 4.36.0 and Mathlib. See README.md and NonlinearLift.md for commands.
+The isolated and combined scripts both used fresh temporary directories, enabled
+-DautoImplicit=false -DwarningAsError=true and invoked leanchecker -v on each
+compiled module. The core and the earlier chapter imports were already built.
+
+Isolated replay on the pinned core, check_transfer.py
+Compiling KrylovTrace 28 4a079f212b1b52ba07b70a68883b34b7e8878d398b6a8d64a4699111fc061860
+replaying KrylovTrace
+Compiling RestrictedBasis 6 27c60507bfd67ad54d55a73b5ac90a948f362b071754ea7692869a106683c48e
+replaying RestrictedBasis
+Compiling TraceMetric 7 167212e75d771df5aefa096c00f39191520d6d46dbf9177e4660d5a9f636b15d
+replaying TraceMetric
+Compiling TraceRank 8 b78265be686b749dfb18df461583bb9f2a4696fac9d8f81981ad00c9c83aa4f8
+replaying TraceRank
+Compiling OverlapMap 10 4a2b77499f519e31744b8bcfa72b4008d2020958f50b0dfe07affadbe463143d
+replaying OverlapMap
+Compiling OverlapFit 10 9505a3e98c43ed0c52ff18d2ddee89ac7db21d4e41bd73b73b893c9a95b9a302
+replaying OverlapFit
+Compiling OverlapBounds 6 196fcbceefc5086ac8a9b39e14d07efd5f5f80b1ee557f9997813a2109706533
+replaying OverlapBounds
+Compiling TraceRecovery 16 103ba711ee1d87cb1c8c595b62491f756e95b1c5c7fb94f698959aa292673e63
+replaying TraceRecovery
+Compiling HistoryGuard 7 ad02003a211b1c6af3dc1d87129e627f9a7acc642b3be07150b70e7bbbad5538
+replaying HistoryGuard
+Compiling IncrementTest 12 acc6b114e0d8eb0ef4db442916f1e276b0321ce78d22032a857bdf52082e0715
+replaying IncrementTest
+Compiling NonlinearLift 13 7b373f9d4dd4d95911bc430d6196f5c4f06054f68c1c8b8d1717922577f1035a
+replaying NonlinearLift
+Compiling SmallLoad 5 53900e7b1fc2b2eeb5a4f12af0a13b514d840c59f7403c89c952c679cd12f45a
+replaying SmallLoad
+Audited 418 declarations in transfer modules.
+'DDM.RestrictedBasis.restricted_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.RestrictedBasis.parametric_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceMetric.all_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceMetric.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceRank.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapMap.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapMap.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapFit.minimizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapBounds.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapBounds.any_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceRecovery.exact_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceRecovery.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceRecovery.field_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceRecovery.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceRecovery.realizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceRecovery.invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.HistoryGuard.sample_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.HistoryGuard.direction_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.HistoryGuard.on_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.HistoryGuard.error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.HistoryGuard.decrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.HistoryGuard.score_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.HistoryGuard.converges_and_stops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.IncrementTest.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.IncrementTest.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.IncrementTest.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.IncrementTest.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.IncrementTest.feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.IncrementTest.implies_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.IncrementTest.linear_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.IncrementTest.strict_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.IncrementTest.guarded_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.IncrementTest.linear_stopping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.IncrementTest.Example.conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.IncrementTest.Example.more_calls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NonlinearLift.sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NonlinearLift.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NonlinearLift.material_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NonlinearLift.residual_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NonlinearLift.idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NonlinearLift.split_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NonlinearLift.decrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NonlinearLift.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NonlinearLift.equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NonlinearLift.fallback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NonlinearLift.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NonlinearLift.first_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NonlinearLift.nonlinear_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SmallLoad.excess_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SmallLoad.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SmallLoad.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SmallLoad.interior_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SmallLoad.load_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Matched 418 kernel records and 1638 dependency rows
+Checked 12 modules with 128 explicit theorem statements including private lemmas.
+
+Joint replay, rebuild.py
+Compiling Scaling 51 26f332030eea363eff54bb1d43124d7216637192b4e6e7c0a34b5271ad0968f6
+replaying Scaling
+Compiling ClassicalDD 159 5dc2e2fdec8b43b86f04fece24e1dad123e451878fc186abe28a91f343f24cce
+replaying ClassicalDD
+Compiling GridPatches 38 8e9e8ba16c6fa655d094a2693618a7371b1e3e0c8a411d805e709300985db923
+replaying GridPatches
+Compiling Companion 83 f2e142220813ea68c2d85443fcfcca8454faedcae43baedc365509e71a8caef6
+replaying Companion
+Compiling Averaging 56 b9d1959422a547e5abf2d9c970f7c0e67fde6ab2fbc32bbebdbda2dc8c23adab
+replaying Averaging
+Compiling KrylovTrace 28 4a079f212b1b52ba07b70a68883b34b7e8878d398b6a8d64a4699111fc061860
+replaying KrylovTrace
+Compiling Research 203 cc088a22854718a010e63d6462135c5f3fb63a8f574bedd3012e27706d6de9ce
+replaying Research
+Compiling VariableSweep 14 17a02573f7a9744a3d6c5d85c4bee665b2b5e0bbd7fd143213774bbcc3c32025
+replaying VariableSweep
+Compiling RestrictedBasis 6 27c60507bfd67ad54d55a73b5ac90a948f362b071754ea7692869a106683c48e
+replaying RestrictedBasis
+Compiling TraceMetric 6 167212e75d771df5aefa096c00f39191520d6d46dbf9177e4660d5a9f636b15d
+replaying TraceMetric
+Compiling TraceRank 8 b78265be686b749dfb18df461583bb9f2a4696fac9d8f81981ad00c9c83aa4f8
+replaying TraceRank
+Compiling OverlapMap 10 4a2b77499f519e31744b8bcfa72b4008d2020958f50b0dfe07affadbe463143d
+replaying OverlapMap
+Compiling OverlapFit 10 9505a3e98c43ed0c52ff18d2ddee89ac7db21d4e41bd73b73b893c9a95b9a302
+replaying OverlapFit
+Compiling OverlapBounds 6 196fcbceefc5086ac8a9b39e14d07efd5f5f80b1ee557f9997813a2109706533
+replaying OverlapBounds
+Compiling TraceRecovery 16 103ba711ee1d87cb1c8c595b62491f756e95b1c5c7fb94f698959aa292673e63
+replaying TraceRecovery
+Compiling HistoryGuard 7 ad02003a211b1c6af3dc1d87129e627f9a7acc642b3be07150b70e7bbbad5538
+replaying HistoryGuard
+Compiling IncrementTest 12 acc6b114e0d8eb0ef4db442916f1e276b0321ce78d22032a857bdf52082e0715
+replaying IncrementTest
+Compiling NonlinearLift 13 7b373f9d4dd4d95911bc430d6196f5c4f06054f68c1c8b8d1717922577f1035a
+replaying NonlinearLift
+Compiling SmallLoad 5 53900e7b1fc2b2eeb5a4f12af0a13b514d840c59f7403c89c952c679cd12f45a
+replaying SmallLoad
+Audited 4606 declarations in the combined environment.
+'DDM.Patches.local_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.GridPatches.local_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Scaling.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.InexactXZ.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Sharp.schwarz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Averaging.work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Disk.analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.LearnedCycle.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.WindowDN.converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.XZ.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.Rectangle.end_to_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.VariableSweep.limit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.VariableSweep.projection_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.VariableSweep.no_common_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.VariableSweep.same_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.KrylovTrace.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.KrylovTrace.matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.KrylovTrace.different' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.KrylovTrace.Family.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.KrylovTrace.Family.four_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.KrylovTrace.Family.solved_objectives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.KrylovTrace.Family.step_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.RestrictedBasis.restricted_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.RestrictedBasis.parametric_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceMetric.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceMetric.all_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceRank.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapMap.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapMap.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapFit.minimizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapBounds.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.OverlapBounds.any_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceRecovery.exact_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceRecovery.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceRecovery.field_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceRecovery.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceRecovery.realizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.TraceRecovery.invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.HistoryGuard.sample_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.HistoryGuard.direction_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.HistoryGuard.on_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.HistoryGuard.error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.HistoryGuard.decrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.HistoryGuard.score_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.HistoryGuard.converges_and_stops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.IncrementTest.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.IncrementTest.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.IncrementTest.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.IncrementTest.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.IncrementTest.feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.IncrementTest.implies_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.IncrementTest.linear_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.IncrementTest.strict_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.IncrementTest.guarded_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.IncrementTest.linear_stopping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.IncrementTest.Example.conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.IncrementTest.Example.more_calls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NonlinearLift.sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NonlinearLift.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NonlinearLift.material_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NonlinearLift.residual_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NonlinearLift.idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NonlinearLift.split_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NonlinearLift.decrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NonlinearLift.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NonlinearLift.equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NonlinearLift.fallback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NonlinearLift.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NonlinearLift.first_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.NonlinearLift.nonlinear_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SmallLoad.excess_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SmallLoad.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SmallLoad.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SmallLoad.interior_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DDM.SmallLoad.load_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed modules 19 public theorem statements 731
+Full environment 154 modules 4606 declarations 18654 non-self pairs 29 self pairs
+Entries by kind {'definition': 1061, 'theorem': 3527, 'inductive': 6, 'constructor': 6, 'recursor': 6}
+Transfer extension public theorem statements 99
+Theorem records with source positions 2104
+Distinct non-self pairs in types and bodies 8278 17277
+All prior references and axiom sets agree.
+
+All 418 isolated records and all 4,571 prior records agree with the fresh joint audit.
+The incremental and full replays have identical information for all 4,606 records.
+The four generated tables match the publication files byte for byte.
+The two modules added 18 source-located theorems. The other new records include
+definitions and generated lemmas. Only the three standard axioms listed above occur.
+All 154 source hashes and 90 selected body paths checked.
+
+The numerical checks below use CPU NumPy 2.3.5 with comparisons to nonlinear.csv.
+Columns after the policy are trace updates, local solves, Newton linear systems,
+refreshes at the final check and maximum normalized error in the reference energy.
+Matched tables, paired counts and 67132 accepted states.
+0.0 solve 144 144 0 144 max field error 7.130641900329273e-16
+0.0 harmonic 144 0 0 0 max field error 7.130641900329273e-16
+0.0 tangent 144 0 0 0 max field error 7.130641900329273e-16
+0.0 network 144 0 0 0 max field error 7.130641900329273e-16
+0.0 picard1 144 0 0 0 max field error 7.130641900329273e-16
+0.0 picard2 144 0 0 0 max field error 7.130641900329273e-16
+0.0 hybrid 144 0 0 0 max field error 7.130641900329273e-16
+0.0 cubic 144 0 0 0 max field error 7.130641900329273e-16
+0.0 cubic_hybrid 144 0 0 0 max field error 7.130641900329273e-16
+0.25 solve 792 792 1476 144 max field error 6.817497589335783e-07
+0.25 harmonic 792 648 1240 120 max field error 6.817497589335783e-07
+0.25 tangent 792 660 1237 132 max field error 6.817497589385241e-07
+0.25 network 792 358 586 61 max field error 6.87364259492604e-07
+0.25 picard1 792 380 660 84 max field error 6.817497588515008e-07
+0.25 picard2 792 220 376 40 max field error 6.839248147149835e-07
+0.25 hybrid 792 207 312 49 max field error 6.847349933281147e-07
+0.25 cubic 792 310 506 44 max field error 6.905502175135799e-07
+0.25 cubic_hybrid 792 202 307 51 max field error 6.874195841506347e-07
+0.5 solve 1092 1092 2172 144 max field error 7.891649228252956e-07
+0.5 harmonic 1092 912 1824 124 max field error 7.891649228252956e-07
+0.5 tangent 1092 927 1827 140 max field error 7.891649228196774e-07
+0.5 network 1092 488 858 84 max field error 8.031674067092663e-07
+0.5 picard1 1092 624 1216 84 max field error 7.891649233791371e-07
+0.5 picard2 1096 468 864 84 max field error 7.891649226823253e-07
+0.5 hybrid 1092 291 480 42 max field error 7.980080555960893e-07
+0.5 cubic 1092 446 819 68 max field error 8.013725045658714e-07
+0.5 cubic_hybrid 1092 295 488 55 max field error 8.026959376377243e-07
+0.375 solve 2184 2184 4272 288 max field error 6.81474399079014e-07
+0.375 harmonic 2184 1976 3896 264 max field error 6.892987421725538e-07
+0.375 tangent 2184 1960 3852 247 max field error 6.882724693633143e-07
+0.375 network 2179 895 1492 141 max field error 8.175365731049198e-07
+0.375 picard1 2176 1332 2548 176 max field error 8.050845104944913e-07
+0.375 picard2 2176 840 1500 152 max field error 8.110123255957993e-07
+0.375 hybrid 2178 593 1000 104 max field error 8.17514771882493e-07
+0.375 cubic 2178 856 1462 178 max field error 8.17415759847577e-07
+0.375 cubic_hybrid 2177 557 894 77 max field error 8.17532191356342e-07
+0.45 solve 2244 2244 4416 288 max field error 9.200224907517509e-07
+0.45 harmonic 2244 1988 3960 256 max field error 9.200224907517509e-07
+0.45 tangent 2244 2009 3977 265 max field error 9.200224907522293e-07
+0.45 network 2244 950 1674 157 max field error 9.200224907523699e-07
+0.45 picard1 2236 1404 2676 164 max field error 9.199730452709726e-07
+0.45 picard2 2244 952 1816 124 max field error 9.20022668892939e-07
+0.45 hybrid 2244 567 947 44 max field error 9.211462251354454e-07
+0.45 cubic 2244 836 1562 95 max field error 9.281510018125119e-07
+0.45 cubic_hybrid 2244 562 945 107 max field error 9.209993065177297e-07
+
+All 9,072 trajectories met the target and passed the global field audit.
+The extension retained all 2,592 original and all 5,040 intermediate rows.
+plot_lift.py reproduced the selected field and checked panel bounds. Maximum
+absolute nodal error in the selected example was 5.820318327298679e-08.
+The timing file is observational and is not used as a CI acceptance condition.
+
 Stored subdomain actions and trajectory cost, Lean 4.36.0, 2026-12-17
 Commands and prerequisites are in README.md and HistoryGuard.md in this directory.
 Both scripts used -DautoImplicit=false -DwarningAsError=true and leanchecker -v.

@@ -1,5 +1,14 @@
 # Research roadmap
 
+## After the nonlinear field tests
+
+The [nonlinear chapter](Supplements/Atlas/NonlinearLift.md) proves convergence with a measurable relative interior residual and bounds the small-load correction. The 105-unknown experiment treats scalar, componentwise hardening with an exact reference preconditioner.
+
+1. Separate the choice of predictor from its safety check. Test a load-dependent switch between two untrained Picard steps and a trained correction on new samples. The present data motivated this question and cannot serve as its independent validation.
+2. Derive the projected residual test when the reference metric itself is applied approximately. Account for the two solver errors separately.
+3. Track the scaled-gradient constants through refinement and nonmatching work transfer. The small-load coefficient contains the inverse square of a minimum component scale.
+4. Extend to coupled strain components through a matrix sector bound. The current scalar proof gives no general guarantee for hyperelastic materials, loss of ellipticity or irreversible history variables.
+
 ## After the cached reaction tests
 
 The [matched comparison](Supplements/Atlas/HistoryGuard.md) now varies load, stiffness ratio and history length. The stopping scale uses the applied load. The scalar [counterexample](Supplements/Atlas/IncrementTest.lean#L190) rules out a trajectory cost comparison based only on inclusion of one-step acceptance sets.
@@ -10,7 +19,7 @@ The [matched comparison](Supplements/Atlas/HistoryGuard.md) now varies load, sti
 
 The [earlier stopping study](Supplements/Stopping/README.md) and [transmission hypotheses](Supplements/Stopping/Readings.md#what-changes-at-the-learned-interface) give the starting point.
 
-[From Schwarz to learned solvers](Supplements/Atlas/README.md) · [78 Lean proof paths](Supplements/Atlas/Paths.md)
+[From Schwarz to learned solvers](Supplements/Atlas/README.md) · [90 Lean proof paths](Supplements/Atlas/Paths.md)
 
 ## From two transfer values to a volume solution
 
