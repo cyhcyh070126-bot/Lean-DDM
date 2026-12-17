@@ -4,9 +4,20 @@
 
 ## The same proofs in three dimensions
 
-[![A single rotating proof graph with 18 labeled topics.](../assets/readme/proof-graph.png)](proof-graph.mp4?raw=1)
+<p align="center">
+  <a href="proof-graph.webp?raw=1" title="Open the rotating graph">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce) and (max-width: 680px)" srcset="../assets/readme/proof-graph-mobile.png">
+      <source media="(prefers-reduced-motion: reduce)" srcset="../assets/readme/proof-graph.png">
+      <source media="(max-width: 680px)" type="image/webp" srcset="proof-graph-mobile.webp">
+      <img src="proof-graph.webp" width="800" alt="A single Lean dependency graph with 18 labels. The graph rotates from a front view with the Poisson equation and Schur complement at the base, Schwarz methods in the middle and hybrid solvers at the top.">
+    </picture>
+  </a>
+</p>
 
 [**Watch one turn**](proof-graph.mp4?raw=1) · [**Download the interactive graph**](proof-graph.html?raw=1) · [Vector PDF](../assets/readme/proof-graph.pdf) · [Theory labels](#theory-labels)
+
+The README plays a 10-second loop at 20 fps. [Desktop](proof-graph.webp) and [phone](proof-graph-mobile.webp) previews show the same turn. The phone layout wraps each label onto two lines. Browsers that request reduced motion get the [static figure](../FIGURES.md#proof-graphs).
 
 The film starts from the same view as the PDF and turns once in 20 seconds at 60 fps. The 18 labels move up and down with their modules. They stay horizontal and keep their order on either side. When two labels approach each other, both shift to leave room for the text. All 2,104 theorem points remain in the scene throughout the turn. Depth helps separate branches on screen and has no mathematical meaning.
 
@@ -131,7 +142,9 @@ node audit-single.cjs
 node test-single.cjs
 ```
 
-The [manifest](manifest.json) lists the input digests, path and scene locators. The verifier rebuilds the graph in memory, checks the HTML, compares all 38 displayed field pairs with the stored maximum errors, trace changes and bounds, decodes all eleven movies and four GIFs plus two animated WebP files and checks the [release hashes](SHA256SUMS). The browser test covers navigation, layout switching, touch input and the camera reset. The [3D audit](audit-3d.cjs) checks the identities and activation times of all 530 connections and 2,104 theorem tips in each layout. It checks the 17 labels and 2,160 camera positions in each of the two 36-second films. For all four [paired exports](pair.js), it tests the position of every label and its projected endpoint at every camera angle.
+The [manifest](manifest.json) lists the input digests, path and scene locators. The verifier rebuilds the graph in memory, checks the HTML, compares all 38 displayed field pairs with the stored maximum errors, trace changes and bounds, decodes all eleven movies and four GIFs plus four animated WebP files and checks the [release hashes](SHA256SUMS). The browser test covers navigation, layout switching, touch input and the camera reset. The [3D audit](audit-3d.cjs) checks the identities and activation times of all 530 connections and 2,104 theorem tips in each layout. It checks the 17 labels and 2,160 camera positions in each of the two 36-second films. For all four [paired exports](pair.js), it tests the position of every label and its projected endpoint at every camera angle.
+
+The [README renderer](hero.cjs) samples every sixth frame of the 60 fps film for the desktop loop. It renders the same 200 angles separately for the phone layout. Both previews loop without a duplicate final frame.
 
 The [single-graph audit](audit-single.cjs) checks each of the 1,200 angles on desktop and phone, including the leader endpoints, label positions and return to the initial projection. The [camera](single.js) rotates the 3D Bézier controls around the vertical axis. The renderer adds the projected vertical displacement of each module to its label’s starting height. To keep neighboring labels apart, it subtracts the required spacing times each row index, applies isotonic regression to the resulting heights and adds the offsets back. This gives the closest feasible label positions in squared distance. The clickable regions follow the labels. At zero rotation it uses the poster projection.
 
@@ -141,6 +154,7 @@ To render the current graph, run the following commands after the checks.
 python build.py
 python single.py
 node render.cjs single export 2160 20
+node hero.cjs
 node vector.cjs
 node render.cjs dendrite export 1440 36
 node render.cjs fibers export 2560 36

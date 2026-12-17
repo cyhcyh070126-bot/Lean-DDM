@@ -21,7 +21,9 @@ def verify():
     assert (HERE/'proof-graph.html').read_text(encoding='utf8') == bundle(graph)
     print('Graph and source excerpts match the export.', meta['counts'])
     assert [len(history(i)) for i in (16,8)] == [25,13]
-    for name, size, count, ms in [('orbit.gif', (960,480), 200, 10000),
+    for name, size, count, ms in [('proof-graph.webp', (800,640), 200, 10000),
+                                  ('proof-graph-mobile.webp', (540,620), 200, 10000),
+                                  ('orbit.gif', (960,480), 200, 10000),
                                   ('orbit.webp', (1120,560), 250, 10000),
                                   ('orbit-mobile.webp', (800,1120), 250, 10000),
                                   ('schwarz.gif', (980,855), 192, 24000),
@@ -33,6 +35,10 @@ def verify():
             distinct = set()
             for frame in ImageSequence.Iterator(gif):
                 frame.load()
+                if name.startswith('proof-graph'):
+                    assert frame.info['duration'] == 50
+                    distinct.add(hash(frame.tobytes()))
+                    assert min(frame.convert('RGB').getpixel((0,0))) >= 245
                 if name in ('schwarz.gif','orbit.gif'):
                     assert min(frame.convert('RGB').getpixel((0,0))) >= 250
                 if name.startswith('orbit'):
@@ -54,7 +60,7 @@ def verify():
                     for x in [0, gif.width-1]:
                         assert min(rgb.crop((x, 0, x+1, gif.height)).getextrema()[j][0] for j in range(3)) >= 250
                 total += frame.info['duration']
-            if name.startswith('orbit'):
+            if name.startswith(('orbit', 'proof-graph')):
                 assert len(distinct) == count
             assert abs(total-ms) <= 20
             print(name, size, count, 'frames', total, 'ms')
@@ -74,7 +80,7 @@ def verify():
         assert abs(int(progress['out_time_us'])-count*1000000/fps) < 1000000/fps
         print(name, size, count, 'frames decoded')
     checks = (HERE/'SHA256SUMS').read_text().splitlines()
-    assert len(checks) == len({r.split()[1] for r in checks}) == 20
+    assert len(checks) == len({r.split()[1] for r in checks}) == 22
     for row in checks:
         digest, name = row.split()
         assert sha(HERE/name) == digest, name

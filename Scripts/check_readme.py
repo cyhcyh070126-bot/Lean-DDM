@@ -74,13 +74,33 @@ def check():
                   leaves=sum(1 for r in records if r["module_line"] and r["kind"] == "theorem"))
     for key, value in totals.items():
         assert counts[key] == value and f"{value:,}" in main, (key, value)
-    # Keep the landing page static even when new films are added to the gallery.
+    # Serve one rotating graph by default and a still on reduced-motion devices.
     hero = main.split("<picture>", 1)[1].split("</picture>", 1)[0]
-    images = re.findall(r'(?:src|srcset)="([^"]+)"', hero)
-    assert images == ["assets/readme/proof-graph-mobile.png", "assets/readme/proof-graph.png"]
-    for image in images:
+    sources = re.findall(r'<source media="([^"]+)"[^>]*srcset="([^"]+)"', hero)
+    assert sources == [
+        ("(prefers-reduced-motion: reduce) and (max-width: 680px)", "assets/readme/proof-graph-mobile.png"),
+        ("(prefers-reduced-motion: reduce)", "assets/readme/proof-graph.png"),
+        ("(max-width: 680px)", "Animations/proof-graph-mobile.webp"),
+    ]
+    assert re.findall(r'<img src="([^"]+)"', hero) == ["Animations/proof-graph.webp"]
+    for _, image in sources[:2]:
         data = (ROOT / image).read_bytes()
         assert data.startswith(b"\x89PNG\r\n\x1a\n") and b"acTL" not in data.split(b"IDAT", 1)[0]
+    for name in ["proof-graph.webp", "proof-graph-mobile.webp"]:
+        data = (MOTION / name).read_bytes()
+        assert data[:4] == b"RIFF" and data[8:12] == b"WEBP"
+        assert int.from_bytes(data[4:8], "little") + 8 == len(data)
+        frames, loops, offset = 0, None, 12
+        while offset < len(data):
+            tag = data[offset:offset+4]
+            size = int.from_bytes(data[offset+4:offset+8], "little")
+            if tag == b"ANIM":
+                loops = int.from_bytes(data[offset+12:offset+14], "little")
+            if tag == b"ANMF":
+                assert int.from_bytes(data[offset+20:offset+23], "little") == 50
+                frames += 1
+            offset += 8 + size + size % 2
+        assert offset == len(data) and loops == 0 and frames == 200, name
     assert 'href="Animations/orbit.mp4"' in main
     paths = sum(s.startswith("- ") for s in read(ATLAS / "Paths.md").splitlines())
     assert f"{paths} proof paths" in main

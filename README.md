@@ -4,10 +4,12 @@
 From the Dirichlet problem to Schwarz iteration and coupled finite element solvers</p>
 
 <p align="center">
-  <a href="assets/readme/proof-graph.pdf" title="Open the vector PDF">
+  <a href="Animations/proof-graph.webp?raw=1" title="Open the rotating graph">
     <picture>
-      <source media="(max-width: 680px)" srcset="assets/readme/proof-graph-mobile.png">
-      <img src="assets/readme/proof-graph.png" width="900" alt="A single Lean dependency graph with 18 labels. The Poisson equation and Schur complement appear at the base, Schwarz methods in the middle and hybrid solvers at the top.">
+      <source media="(prefers-reduced-motion: reduce) and (max-width: 680px)" srcset="assets/readme/proof-graph-mobile.png">
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/proof-graph.png">
+      <source media="(max-width: 680px)" type="image/webp" srcset="Animations/proof-graph-mobile.webp">
+      <img src="Animations/proof-graph.webp" width="800" alt="A single Lean dependency graph with 18 labels. The graph rotates from a front view with the Poisson equation and Schur complement at the base, Schwarz methods in the middle and hybrid solvers at the top.">
     </picture>
   </a>
 </p>
@@ -19,6 +21,7 @@ From the Dirichlet problem to Schwarz iteration and coupled finite element solve
   <a href="Animations/proof-graph.mp4?raw=1">3D film · 60 fps</a> &nbsp;·&nbsp;
   <a href="Animations/proof-graph.html?raw=1"><strong>Rotate and inspect</strong></a> &nbsp;·&nbsp;
   <a href="Animations/README.md#theory-labels">18&nbsp;theory&nbsp;labels</a> &nbsp;·&nbsp;
+  <a href="FIGURES.md#proof-graphs">Still image</a> &nbsp;·&nbsp;
   <a href="FIGURES.md">All figures</a>
 </p>
 
@@ -28,7 +31,7 @@ For [overlapping rectangles](#when-can-schwarz-iteration-stop), Lean proves a fi
 
 [Model](#the-model) · [Theorems](#what-is-proved) · [Numerical experiments](#numerical-experiments) · [Figures and data](FIGURES.md#numerical-records) · [Reproduction](#reproduce-the-results)
 
-Open the downloaded HTML file to rotate the graph. The labels move with their modules. Select a label or a theorem point to pause and read the Lean excerpt. The graph shows **154 modules** and 530 directed dependencies between them. The fine branches end at 2,104 theorems with source locations. Explore the [14 root modules](Foundations.md#root-modules), follow [90 proof paths](Supplements/Atlas/Paths.md) or open the [derivations and code](Proofs.md).
+The labels move with their modules as the graph turns. For manual rotation, download **Rotate and inspect** and open the HTML file in a browser. Select a label or a theorem point to pause and read the Lean excerpt. The graph shows **154 modules** and 530 directed dependencies between them. The fine branches end at 2,104 theorems with source locations. Explore the [14 root modules](Foundations.md#root-modules), follow [90 proof paths](Supplements/Atlas/Paths.md) or open the [derivations and code](Proofs.md).
 
 ## The model
 

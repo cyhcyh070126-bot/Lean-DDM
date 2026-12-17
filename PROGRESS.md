@@ -1,5 +1,10 @@
 # Lean-DDM research log
 
+## 2026-12-17 · Animated README preview
+
+- The first image in the [README](README.md) now plays the single rotating graph with moving labels. The two responsive WebP files each contain 200 frames. Reduced-motion layouts use the existing PNGs.
+- The [still image](FIGURES.md#proof-graphs), [vector PDF](assets/readme/proof-graph.pdf), 60 fps movie and interactive viewer are unchanged. The [page check](Scripts/check_readme.py) checks image selection and animation frames. The [media check](Animations/verify.py) decodes each loop and checks its timing and distinct frames.
+
 ## 2026-12-17 · Labels that follow the rotating modules
 
 - Each of the 18 labels follows the vertical displacement of its module. The [film](Animations/proof-graph.mp4) and [interactive graph](Animations/proof-graph.html?raw=1) share the same camera and spacing rules. The click targets move with the text.
