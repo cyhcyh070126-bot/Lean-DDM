@@ -16,8 +16,8 @@ From the Dirichlet problem to Schwarz iteration and coupled finite element solve
 
 <p align="center">
   <a href="assets/readme/proof-graph.pdf?raw=1"><strong>Vector PDF</strong></a> &nbsp;·&nbsp;
-  <a href="Animations/orbit.mp4">3D film · 60 fps</a> &nbsp;·&nbsp;
-  <a href="Animations/explorer.html?raw=1">Download the 3D explorer</a> &nbsp;·&nbsp;
+  <a href="Animations/proof-graph.mp4?raw=1">3D film · 60 fps</a> &nbsp;·&nbsp;
+  <a href="Animations/proof-graph.html?raw=1"><strong>Rotate and inspect</strong></a> &nbsp;·&nbsp;
   <a href="Animations/README.md#theory-labels">18&nbsp;theory&nbsp;labels</a> &nbsp;·&nbsp;
   <a href="FIGURES.md">All figures</a>
 </p>
@@ -28,7 +28,7 @@ For [overlapping rectangles](#when-can-schwarz-iteration-stop), Lean proves a fi
 
 [Model](#the-model) · [Theorems](#what-is-proved) · [Numerical experiments](#numerical-experiments) · [Figures and data](FIGURES.md#numerical-records) · [Reproduction](#reproduce-the-results)
 
-The graph shows **154 modules** and 530 directed dependencies between them. The fine branches end at 2,104 theorems with source locations. Explore the [14 root modules](Foundations.md#root-modules), follow [90 proof paths](Supplements/Atlas/Paths.md) or open the [derivations and code](Proofs.md).
+Open the downloaded HTML file to rotate the graph. Select a label or a theorem point to pause and read its Lean excerpt. The graph shows **154 modules** and 530 directed dependencies between them. The fine branches end at 2,104 theorems with source locations. Explore the [14 root modules](Foundations.md#root-modules), follow [90 proof paths](Supplements/Atlas/Paths.md) or open the [derivations and code](Proofs.md).
 
 ## The model
 
@@ -318,6 +318,8 @@ python Supplements/Atlas/plot_lift.py
 The [Poisson reconstruction](Proofs.md#three-reconstructions-against-one-global-solve) and [31-node training](Proofs.md#five-training-runs-and-two-stopping-decisions) have separate NumPy examples. The [spring networks](Supplements/Interfaces/README.md#reproduce-the-results), [elasticity model](Supplements/Reactions/README.md#reproduce-the-results) and [tube](Supplements/Refinement/README.md#reproduce-this-study) include their own scripts and dependency lists. The tube also requires the external meshes and weights.
 
 ### Lean and the proof graph
+
+The [single graph](Animations/proof-graph.html?raw=1) lets you search the theorems and read their statements offline. The [full explorer](Animations/explorer.html?raw=1) also shows which declarations each proof uses. A separate <a href="Animations/orbit.mp4">comparison film</a> shows two layouts of the same graph.
 
 From the repository root, use Python 3.13 to verify the module hashes, source positions and selected paths. The first two commands check the reading paths and source positions. The third prints a chain of proof dependencies.
 

@@ -9,19 +9,21 @@ const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_pro
   const mode=process.argv[2]||'paper', show=process.argv[3]==='preview';
   const stacked=mode==='stacked';
   const dark=mode.startsWith('dark-'),kind=stacked?'pair':dark?mode.slice(5):mode;
-  const names={pair:'orbit',dendrite:'dendrite-3d',fibers:'fibers-3d',paper:'dendrite',loop:'schwarz',portrait:'vertical',landscape:'horizontal',detail:'detail',travel:'travel'};
+  const names={single:'proof-graph',pair:'orbit',dendrite:'dendrite-3d',fibers:'fibers-3d',paper:'dendrite',loop:'schwarz',portrait:'vertical',landscape:'horizontal',detail:'detail',travel:'travel'};
   const name=dark?kind:names[kind];
   if(stacked&&!show&&process.argv[3]!=='webp')throw Error('Use stacked webp or stacked preview');
   if(!name||(dark&&!['cinema','portrait'].includes(kind)))throw Error('Unknown film '+mode);
   await page.goto(pathToFileURL(path.resolve('explorer.html')).href+(dark?'?render&dark':'?render'));
-  if(kind==='pair')await page.addScriptTag({path:path.resolve('pair.js')});
+  if(['pair','single'].includes(kind))await page.addScriptTag({path:path.resolve('pair.js')});
+  if(kind==='single')await page.addScriptTag({path:path.resolve('single.js')});
   const w=Number(process.argv[4])||(show?1088:kind==='portrait'?dark?1120:1080:kind==='paper'?1960:kind==='loop'?980:1920);
-  const ratio=stacked?1.4:kind==='pair'?.5:kind==='dendrite'?1.25:kind==='portrait'?dark?1440/1120:1.25:kind==='paper'||kind==='loop'?855/980:9/16;
+  const ratio=kind==='single'?0.8:stacked?1.4:kind==='pair'?.5:kind==='dendrite'?1.25:kind==='portrait'?dark?1440/1120:1.25:kind==='paper'||kind==='loop'?855/980:9/16;
   const h=kind==='loop'||show?Math.round(w*ratio):2*Math.round(w*ratio/2);
   await page.evaluate(([w,h])=>{window.cv=document.createElement('canvas');cv.width=w;cv.height=h},[w,h]);
   const shot=async(t,fmt)=>Buffer.from(await page.evaluate(([t,m,fmt])=>{
-    if(m==='pair')pairView.frame(cv,t);
-    else if(volume.modes.includes(m))volume.orbit(window.cv,t,m);else render(window.cv,t,m);return cv.toDataURL('image/'+fmt,['pair','dendrite','fibers'].includes(m)?1:.975).split(',')[1]
+    if(m==='single')single.frame(cv,t);
+    else if(m==='pair')pairView.frame(cv,t);
+    else if(volume.modes.includes(m))volume.orbit(window.cv,t,m);else render(window.cv,t,m);return cv.toDataURL('image/'+fmt,['single','pair','dendrite','fibers'].includes(m)?1:.975).split(',')[1]
   },[t,kind,fmt]),'base64');
   if(show){
     for(const f of process.argv.slice(5).map(Number))fs.writeFileSync(mode+f+'.png',await shot(f,'png'));
@@ -53,13 +55,13 @@ const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_pro
     console.log('Wrote',mode,w,h,frames,fs.statSync(file).size);
     return
   }
-  const isOrbit=['dendrite','fibers','pair'].includes(kind);
+  const isOrbit=['single','dendrite','fibers','pair'].includes(kind);
   const seconds=Number(process.argv[5])||(kind==='dendrite'||kind==='fibers'?36:32),fps=isOrbit?60:24,n=fps*seconds;
-  const paired=kind==='pair';
+  const paired=kind==='pair'||kind==='single';
   const ff=cp.spawn(process.env.FFMPEG||'ffmpeg',['-loglevel','error','-y','-f','image2pipe','-framerate',String(fps),'-vcodec','mjpeg','-i','-',...(isOrbit?['-vf','scale=in_range=full:out_range=tv','-maxrate',paired?'14600k':'7350k','-bufsize',paired?'15M':'8M']:[]),'-c:v','libx264','-pix_fmt','yuv420p','-preset',isOrbit?'fast':'veryfast','-crf',isOrbit?'15':'16','-threads','5','-movflags','+faststart','-an',name+'.mp4'],{windowsHide:true,stdio:['pipe','ignore','inherit']});
   const close=once(ff,'close');
   for(let i=0;i<n;i++){
-    if(!ff.stdin.write(await shot(i/(kind==='pair'?n:n-1),'jpeg')))await once(ff.stdin,'drain');
+    if(!ff.stdin.write(await shot(i/(paired?n:n-1),'jpeg')))await once(ff.stdin,'drain');
     if(i%96===0)console.log(mode,i,n)
   }
   ff.stdin.end();if((await close)[0]!==0)throw Error('FFmpeg failed');

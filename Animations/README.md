@@ -4,11 +4,19 @@
 
 ## The same proofs in three dimensions
 
-<p align="center"><a href="orbit.mp4"><picture><source media="(max-width: 680px)" type="image/webp" srcset="orbit-mobile.webp"><source type="image/webp" srcset="orbit.webp"><img src="orbit.gif" width="900" alt="Two rotating proof graphs with 18 English labels, from Poisson, Galerkin and Schur to Schwarz, Dirichlet–Neumann and hybrid solvers."></picture></a></p>
+[![A single rotating proof graph with 18 labeled topics.](../assets/readme/proof-graph.png)](proof-graph.mp4?raw=1)
+
+[**Watch one turn**](proof-graph.mp4?raw=1) · [**Download the interactive graph**](proof-graph.html?raw=1) · [Vector PDF](../assets/readme/proof-graph.pdf) · [Theory labels](#theory-labels)
+
+The film starts from the same view as the PDF and turns once in 20 seconds at 60 fps. The 18 names stay fixed as the lines follow the rotating modules. All 2,104 theorem points remain in the scene throughout the turn. Depth helps separate branches on screen and has no mathematical meaning.
+
+Open the downloaded HTML file in a browser. Drag the graph or move the slider to change the viewing angle. Select a topic for a representative theorem, a small point for a specific theorem or a module for its theorem list. **Find a theorem** searches the names. The excerpts work offline. **Open source on GitHub** requires repository access. **Front view** restores the camera position of the PDF.
+
+### Other layouts
 
 [**Both layouts at 60 fps**](orbit.mp4) · [Desktop](orbit.webp) · [Phone](orbit-mobile.webp) · [Theory labels](#theory-labels) · [GIF](orbit.gif) · [**Dendrite 3D**](dendrite-3d.mp4) · [**Fibers 3D**](fibers-3d.mp4) · [Download the explorer](explorer.html?raw=1)
 
-The 10-second loop shows the complete graph at 25 fps in WebP (1120 × 560 side by side, 800 × 1120 stacked) or 20 fps in GIF (960 × 480). All three rotating films use 60 fps. Each frame projects the 3D control points at its own camera angle. The side-by-side film takes 18 seconds per revolution. In the individual films each layout turns once over 36 seconds. The first 30 seconds reveal the graph in dependency order. The final six seconds show all the connections. Every graph here uses the same [combined export](../Supplements/Atlas/README.md#how-to-audit-a-claim), including the [nonlinear field results](../Supplements/Atlas/NonlinearLift.md).
+The 10-second loop shows the complete graph at 25 fps in WebP (1120 × 560 side by side, 800 × 1120 stacked) or 20 fps in GIF (960 × 480). All four rotating films use 60 fps. Each frame projects the 3D control points at its own camera angle. The side-by-side film takes 18 seconds per revolution. In the Dendrite 3D and Fibers 3D films each layout turns once over 36 seconds. The first 30 seconds reveal the graph in dependency order. The final six seconds show all the connections. Every graph here uses the same [combined export](../Supplements/Atlas/README.md#how-to-audit-a-claim), including the [nonlinear field results](../Supplements/Atlas/NonlinearLift.md).
 
 The two layouts follow the presentation of the [MIT LAMM 3D atlas](https://github.com/lamm-mit/multiscale-fracture-lean/blob/6f32aaf17294dfb8ec21b880b705d37b4b0c9917/viz/3d/README.md). The tree adds depth to the paper figure. The second view distributes modules across eight folds. At each level the layout balances the folds, preferring the fold of the predecessor with the most references outside the highlighted path when possible. The colors, depth and folds are drawing choices. They carry no information about error, material properties or proof difficulty. The tree and the folds use exactly the same references between modules.
 
@@ -16,7 +24,7 @@ The two layouts follow the presentation of the [MIT LAMM 3D atlas](https://githu
 
 ## Theory labels
 
-The [static graph](../README.md) and [vector PDF](../assets/readme/proof-graph.pdf) show all 18 labels on one drawing. Each column below follows one side of the graph from top to bottom. Select a label to open a theorem in that module. Straight lines connect labels to modules. Curves between modules show dependencies. The rotating film splits these labels across two views.
+The [static graph](../README.md) and [vector PDF](../assets/readme/proof-graph.pdf) show all 18 labels on one drawing. Each column below follows one side of the graph from top to bottom. Select a label to open a theorem in that module. Straight lines connect labels to modules. Curves between modules show dependencies. The comparison film splits the same labels across two views.
 
 | Left labels | Right labels |
 |---|---|
@@ -44,6 +52,7 @@ Choose **Film tour** to visit the original eight scenes across branches. **Repla
 
 | Film | Resolution | Duration |
 |---|---|---|
+| [Single labeled graph](proof-graph.mp4) | 2160 × 1728 | 20 s |
 | [Two 3D layouts together](orbit.mp4) | 2560 × 1280 | 18 s |
 | [Dendrite 3D](dendrite-3d.mp4) | 1440 × 1800 | 36 s |
 | [Fibers 3D](fibers-3d.mp4) | 2560 × 1440 | 36 s |
@@ -118,14 +127,20 @@ python ../Figures/overlap.py --check
 python verify.py
 node test.cjs
 node audit-3d.cjs
+node audit-single.cjs
+node test-single.cjs
 ```
 
-The [manifest](manifest.json) lists the input digests, path and scene locators. The verifier rebuilds the graph in memory, checks the HTML, compares all 38 displayed field pairs with the stored maximum errors, trace changes and bounds, decodes all ten movies and four GIFs plus two animated WebP files and checks the [release hashes](SHA256SUMS). The browser test covers navigation, layout switching, touch input and the camera reset. The [3D audit](audit-3d.cjs) checks the identities and activation times of all 530 connections and 2,104 theorem tips in each layout. It checks the 17 labels and 2,160 camera positions in each individual film. For all four [paired exports](pair.js), it tests the position of every label and its projected endpoint at every camera angle.
+The [manifest](manifest.json) lists the input digests, path and scene locators. The verifier rebuilds the graph in memory, checks the HTML, compares all 38 displayed field pairs with the stored maximum errors, trace changes and bounds, decodes all eleven movies and four GIFs plus two animated WebP files and checks the [release hashes](SHA256SUMS). The browser test covers navigation, layout switching, touch input and the camera reset. The [3D audit](audit-3d.cjs) checks the identities and activation times of all 530 connections and 2,104 theorem tips in each layout. It checks the 17 labels and 2,160 camera positions in each of the two 36-second films. For all four [paired exports](pair.js), it tests the position of every label and its projected endpoint at every camera angle.
+
+The [single-graph audit](audit-single.cjs) checks each of the 1,200 angles on desktop and phone, including the leader endpoints, label positions and return to the initial projection. The [camera](single.js) rotates the 3D Bézier controls around the vertical axis. At zero rotation it uses the poster projection.
 
 To render the current graph, run the following commands after the checks.
 
 ```sh
 python build.py
+python single.py
+node render.cjs single export 2160 20
 node vector.cjs
 node render.cjs dendrite export 1440 36
 node render.cjs fibers export 2560 36

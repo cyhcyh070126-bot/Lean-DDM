@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean-DDM · Rotating proof graph</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#231931;--plum:#55246c;--muted:#655f70;--rule:#e9e6ed;font:15px/1.45 system-ui,sans-serif;color:var(--ink);background:white}
+body{margin:auto;max-width:1450px;padding:0 clamp(12px,3vw,58px)}
+button,input{font:inherit;color:inherit}
+button,a{touch-action:manipulation;cursor:pointer}
+button{background:none;border:0;padding:0}
+button:hover,a:hover{color:#82238e}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #08718f;outline-offset:3px}
+header,footer,.row,.group,nav{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{height:68px;border-bottom:1px solid var(--rule)}
+h1{font-size:21px;letter-spacing:-.55px;margin:0}
+h1 span{color:var(--muted);font-size:15px;font-weight:400;letter-spacing:0;padding-left:16px;margin-left:16px;border-left:1px solid #dcd7e1}
+.group{gap:9px;font-size:.93rem}
+svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#stage{width:min(100%,max(580px,calc((100dvh - 198px)*1.25)));position:relative;margin:10px auto}
+canvas{display:block;width:100%;aspect-ratio:5/4;touch-action:pan-y;cursor:grab}
+canvas:active{cursor:grabbing}
+.target{position:absolute;z-index:1;border-radius:5px}
+.target:hover,.target:focus-visible{background:#78309b0b}
+nav{max-width:860px;margin:0 auto;gap:18px;padding:0 6px}
+#toggle{color:white;background:var(--plum);border-radius:50%;flex:none;display:grid;place-items:center;width:40px;height:40px}
+#toggle:hover{background:#762994}
+#toggle svg{fill:white;stroke:none}
+#toggle[aria-label="Pause"] .play,#toggle[aria-label="Play"] .pause{display:none}
+input[type=range]{min-width:0;flex:1;margin:0;accent-color:var(--plum);cursor:pointer;height:6px}
+output{font-variant-numeric:tabular-nums;font-size:14px;width:39px;text-align:right}
+#reset{border-left:1px solid var(--rule);padding-left:16px;white-space:nowrap}
+footer{font-size:13px;color:var(--muted);margin:20px auto 0;border-top:1px solid var(--rule);padding:14px 0}
+footer p{margin:0}
+dialog{border:1px solid var(--rule);padding:24px;border-radius:14px;color:inherit;width:min(720px,94vw);max-height:85dvh;box-shadow:0 15px 70px #2109361f}
+dialog::backdrop{background:#22162a35}
+#close{display:grid;place-items:center;width:32px;height:32px;background:#f4f2f6;border-radius:50%;flex:none}
+#topic{font-weight:600;color:var(--plum)}
+h2{font-size:20px;line-height:1.4;margin:16px 0;overflow-wrap:anywhere}
+pre{font:14px/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#33283f;background:#f7f6fa;padding:18px;border-left:3px solid var(--plum);border-radius:0 6px 6px 0}
+a{color:#006584}
+#query{display:block;border:1px solid #ded7e6;border-radius:6px;padding:11px;width:100%;margin:14px 0}
+#results{height:44dvh;overflow:auto}
+#results button{display:block;width:100%;border-bottom:1px solid var(--rule);text-align:left;padding:10px 2px;overflow-wrap:anywhere}
+#results button:hover{background:#faf8fc}
+#more,#hits{font-size:13px;color:var(--muted)}
+#detail .row{flex-wrap:wrap;font-size:14px}
+@media(max-width:690px){
+ h1{font-size:18px}h1 span{display:none}header{height:58px}
+ #stage{width:100%;margin:12px auto 18px}
+ canvas{aspect-ratio:1080/1240}
+ nav{gap:10px}#reset{padding-left:10px}#reset svg{display:none}
+ footer{display:block;text-align:center;line-height:1.7}
+ dialog{padding:16px}pre{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header><h1>Lean-DDM<span>Proof graph</span></h1>
+<button id="find" class="group"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15L21 21"/></svg>Find a theorem</button></header>
+<main>
+<div id="stage"><canvas aria-label="A rotating graph of Lean modules and their theorems. Choose a topic or use Find a theorem."></canvas></div>
+<nav aria-label="Rotation">
+<button id="toggle" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="play" d="M6 3L21 12L6 21Z"/></svg></button>
+<input id="angle" type="range" min="0" max="360" step=".1" value="0" aria-label="Rotation in degrees">
+<output id="degrees" for="angle">0°</output>
+<button id="reset" class="group"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>Front view</button>
+</nav>
+</main>
+<footer><p>Drag to rotate. Select a label or a point to read the Lean excerpt.</p><p id="counts"></p></footer>
+<dialog aria-labelledby="topic">
+<div class="row"><span id="topic"></span><button id="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div id="search"><input type="search" id="query" autocomplete="off" placeholder="Search by module or theorem name" aria-label="Search by module or theorem name"><div id="hits"></div><div id="results"></div></div>
+<div id="detail"><h2 id="name"></h2><pre id="snippet"></pre><div class="row"><button id="more"></button><a id="source" target="_blank" rel="noopener noreferrer">Open source on GitHub ↗</a></div></div>
+</dialog>
+<script>
+const D=/*DATA*/;
+/*ENGINE*/
+/*VOLUME*/
+/*PAIR*/
+/*SINGLE*/
+const $=id=>document.getElementById(id);
+const canvas=document.querySelector('canvas'),dialog=document.querySelector('dialog');
+const mobile=matchMedia('(max-width:690px)');
+const records=tips.map(t=>t.i).sort((i,j)=>D.decl[i][0].localeCompare(D.decl[j][0]));
+const ids=new Map(records.map(i=>[D.decl[i][0],i]));
+const count=n=>n.toLocaleString('en-US');
+$('counts').textContent=count(M.length)+' modules · '+count(arcs.length)+' dependencies · '+count(records.length)+' theorems';
+let turn=0,playing=false,last=0,scene,start=null,frameId=0;
+function paintGraph(){
+  scene=single.frame(canvas,turn,mobile.matches);
+  const degrees=turn*360;
+  $('angle').value=degrees;$('degrees').value=Math.round(degrees)+'°';
+}
+function update(now){
+  if(!playing)return;
+  if(!last||now-last>=30){
+    turn=(turn+(last?Math.min(100,now-last)/20000:0))%1;
+    last=now;paintGraph()
+  }
+  frameId=requestAnimationFrame(update)
+}
+function play(on){
+  cancelAnimationFrame(frameId);playing=on;last=0;
+  $('toggle').setAttribute('aria-label',on?'Pause':'Play');
+  if(on)frameId=requestAnimationFrame(update)
+}
+function layout(){
+  const h=mobile.matches?1240:864;
+  canvas.width=Math.min(2160,Math.max(1080,Math.round(canvas.clientWidth*devicePixelRatio)));
+  canvas.height=Math.ceil(canvas.width*h/1080);
+  paintGraph();
+  document.querySelectorAll('.target').forEach(el=>el.remove());
+  for(const n of scene.labels){
+    const b=document.createElement('button');b.className='target';
+    b.setAttribute('aria-label',n.text);b.title=n.text+' · '+n.theorem;
+    const r=mobile.matches?48:23;
+    Object.assign(b.style,{left:(n.isLeft?0:100*n.x0/1080)+'%',top:100*(n.y0-r)/h+'%',
+      width:100*scene.elbow/1080+'%',height:200*r/h+'%'});
+    b.onclick=()=>detail(ids.get(n.theorem),n.text);$('stage').append(b)
+  }
+}
+function show(search,title){
+  play(false);$('topic').textContent=title;
+  $('search').hidden=!search;$('detail').hidden=search;
+  if(!dialog.open)dialog.showModal();
+  (search?$('query'):$('close')).focus()
+}
+function detail(j,caption){
+  const [id,m,n]=D.decl[j],src=M[m].src;
+  show(false,caption||M[m].m);
+  $('name').textContent=id;
+  $('snippet').textContent=D.snippets[j];
+  $('source').href='https://github.com/cyhcyh070126-bot/Lean-DDM/blob/e27eada0ec79f169729a2fe44e85de453c67caf2/'+src+(src.endsWith('.md')?'?plain=1':'')+'#L'+n;
+  $('more').textContent='More in '+M[m].m;
+  $('more').onclick=()=>search(m)
+}
+let scope;
+function results(){
+  const query=$('query').value.toLowerCase().trim();
+  const matches=records.filter(j=>{
+    const [name,m]=D.decl[j];
+    return (scope==null||m===scope)&&(name+' '+M[m].m).toLowerCase().includes(query)
+  });
+  $('hits').textContent=count(matches.length)+(matches.length===1?' theorem':' theorems');
+  $('results').replaceChildren(...matches.map(j=>{
+    const b=document.createElement('button');b.textContent=D.decl[j][0];b.onclick=()=>detail(j);return b
+  }));
+  $('results').scrollTop=0
+}
+function search(m=null){
+  scope=m;$('query').value='';results();show(true,m==null?'Find a theorem':M[m].m)
+}
+$('query').oninput=results;$('find').onclick=()=>search();
+$('close').onclick=()=>dialog.close();
+dialog.onclick=e=>{
+  const r=dialog.getBoundingClientRect();
+  if(e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))dialog.close()
+};
+$('toggle').onclick=()=>play(!playing);
+$('reset').onclick=()=>{play(false);turn=0;paintGraph()};
+$('angle').oninput=e=>{play(false);turn=Number(e.target.value)/360;paintGraph()};
+canvas.onpointerdown=e=>{
+  if(!e.isPrimary)return;
+  play(false);start={x:e.clientX,y:e.clientY,t:turn};canvas.setPointerCapture(e.pointerId)
+};
+canvas.onpointermove=e=>{
+  if(!start||!e.isPrimary)return;
+  turn=(start.t+(e.clientX-start.x)/canvas.clientWidth+2)%1;paintGraph()
+};
+canvas.onpointercancel=()=>{start=null};
+canvas.onpointerup=e=>{
+  if(!start||!e.isPrimary)return;
+  const moved=Math.hypot(e.clientX-start.x,e.clientY-start.y);start=null;
+  if(moved>4)return;
+  const rect=canvas.getBoundingClientRect(),x=(e.clientX-rect.left)*1080/rect.width,y=(e.clientY-rect.top)*(mobile.matches?1240:864)/rect.height;
+  let best=mobile.matches?20:11,found;
+  function hit([a,b],j,m){
+    const d=Math.hypot(a-x,b-y);
+    if(d<best){found={j,m};best=d}
+  }
+  scene.nodes.forEach((p,m)=>hit(p,null,m));
+  tips.forEach(t=>hit(scene.project(t.point),t.i,t.m));
+  if(found)found.j==null?search(found.m):detail(found.j)
+};
+window.addEventListener('resize',layout);
+document.addEventListener('visibilitychange',()=>{last=0});
+layout();play(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+</script>
+</body></html>

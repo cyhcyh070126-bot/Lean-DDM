@@ -5,6 +5,7 @@ import subprocess
 from PIL import Image, ImageSequence
 from build import HERE, build, sha
 from sweeps import history
+from single import bundle
 
 def verify():
     if not __debug__:
@@ -17,6 +18,7 @@ def verify():
     engine = (HERE/'tree.js').read_text(encoding='utf8')
     template = template.replace('/*VOLUME*/', (HERE/'volume.js').read_text(encoding='utf8'))
     assert template.replace('/*ENGINE*/', engine).replace('/*DATA*/', payload) == html
+    assert (HERE/'proof-graph.html').read_text(encoding='utf8') == bundle(graph)
     print('Graph and source excerpts match the export.', meta['counts'])
     assert [len(history(i)) for i in (16,8)] == [25,13]
     for name, size, count, ms in [('orbit.gif', (960,480), 200, 10000),
@@ -56,7 +58,7 @@ def verify():
                 assert len(distinct) == count
             assert abs(total-ms) <= 20
             print(name, size, count, 'frames', total, 'ms')
-    for name, size, count in [('orbit.mp4','2560x1280',1080), ('dendrite-3d.mp4','1440x1800',2160), ('fibers-3d.mp4','2560x1440',2160),
+    for name, size, count in [('proof-graph.mp4','2160x1728',1200), ('orbit.mp4','2560x1280',1080), ('dendrite-3d.mp4','1440x1800',2160), ('fibers-3d.mp4','2560x1440',2160),
                               ('dendrite.mp4','1960x1710',720),
                               ('vertical.mp4','1080x1350',720), ('horizontal.mp4','1600x900',720),
                               ('detail.mp4','1920x1080',864), ('travel.mp4','1920x1080',864),
@@ -65,14 +67,14 @@ def verify():
             '-nostats', '-progress', 'pipe:1', '-i', str(HERE/name), '-f', 'null', '-'],
             check=True, capture_output=True, text=True, encoding='utf8', errors='replace')
         stream = next(s for s in result.stderr.splitlines() if 'Video: h264' in s)
-        fps = 60 if name in ('orbit.mp4', 'dendrite-3d.mp4', 'fibers-3d.mp4') else 24
+        fps = 60 if name in ('proof-graph.mp4', 'orbit.mp4', 'dendrite-3d.mp4', 'fibers-3d.mp4') else 24
         assert size in stream and f'{fps} fps' in stream and any(fmt in stream for fmt in ('yuv420p', 'yuvj420p'))
         progress = dict(l.split('=',1) for l in result.stdout.splitlines() if '=' in l)
         assert progress['progress']=='end' and int(progress['frame']) == count
         assert abs(int(progress['out_time_us'])-count*1000000/fps) < 1000000/fps
         print(name, size, count, 'frames decoded')
     checks = (HERE/'SHA256SUMS').read_text().splitlines()
-    assert len(checks) == len({r.split()[1] for r in checks}) == 18
+    assert len(checks) == len({r.split()[1] for r in checks}) == 20
     for row in checks:
         digest, name = row.split()
         assert sha(HERE/name) == digest, name

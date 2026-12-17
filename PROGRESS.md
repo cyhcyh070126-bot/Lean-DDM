@@ -1,5 +1,10 @@
 # Lean-DDM research log
 
+## 2026-12-17 · Rotating the single graph
+
+- The [film](Animations/proof-graph.mp4) and [offline viewer](Animations/proof-graph.html?raw=1) share the front view of the [vector figure](assets/readme/proof-graph.pdf). The 18 labels keep their positions throughout a full turn. Each points to a module and opens a representative theorem in the viewer.
+- The viewer includes searchable source excerpts for 2,104 theorems. The camera audit checks the projected points and label anchors at 1,200 angles in both layouts. Regenerating the PDF and both PNGs gave byte-identical files. No Lean statements or numerical data changed.
+
 ## 2026-12-17 · Vector edition of the proof graph
 
 - The overview links to a [single-page PDF](assets/readme/proof-graph.pdf) for zooming and printing. The static PNG previews are unchanged.
