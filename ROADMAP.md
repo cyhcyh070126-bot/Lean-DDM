@@ -1,10 +1,16 @@
 # Research roadmap
 
-## After the ten-seed reaction test
+## After the cached reaction tests
 
-The [fixed-mesh test](Supplements/Stopping/README.md) varies the training seed while holding the load, interface and geometry fixed. Vary the physical load and stiffness contrast next. Replace normalization by the reference solution with an observable scale. For a nonmatching traction test, preserve the virtual work pairing and measure the defect before estimating a stability factor. The [proof obligations](Supplements/Stopping/Readings.md#what-changes-at-the-learned-interface) remain distinct from the learned reaction experiment.
+The [matched comparison](Supplements/Atlas/HistoryGuard.md) now varies load, stiffness ratio and history length. The stopping scale uses the applied load. The scalar [counterexample](Supplements/Atlas/IncrementTest.lean#L190) rules out a trajectory cost comparison based only on inclusion of one-step acceptance sets.
 
-[From Schwarz to learned solvers](Supplements/Atlas/README.md) · [66 Lean proof paths](Supplements/Atlas/Paths.md)
+1. Bound the extra defect when stored reactions have certified errors. Negative least-squares coefficients can amplify those errors. Track the sum of absolute coefficients weighted by the individual error bounds.
+2. On nonmatching grids, transport reactions by the adjoint of the trace map in the virtual work pairing. Quantify the part of the residual invisible to the receiving space before using it as a stopping test.
+3. Separate setup, network evaluation, projection and full subdomain solve times on a family of meshes. Compare a tangent learned from data with a comparator constructed independently of the network. For changing nonlinear tangents, old columns need a new consistency bound.
+
+The [earlier stopping study](Supplements/Stopping/README.md) and [transmission hypotheses](Supplements/Stopping/Readings.md#what-changes-at-the-learned-interface) give the starting point.
+
+[From Schwarz to learned solvers](Supplements/Atlas/README.md) · [78 Lean proof paths](Supplements/Atlas/Paths.md)
 
 ## From two transfer values to a volume solution
 

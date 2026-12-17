@@ -4,6 +4,24 @@
 
 Read left to right, from prerequisite to result. Each arrow records a constant used in the next declaration's body. Breadth-first search selects one shortest path per query. Links go to the source line or, for generated constants without a source range, to the start of their module. The `GridPatches` links open the original `Patches` block in the root README.
 
+## Which increments can pass the test?
+
+- [`IncrementTest.implies_linear`](../../Supplements/Atlas/IncrementTest.lean#L83) → [`IncrementTest.Example.more_calls`](../../Supplements/Atlas/IncrementTest.lean#L190)
+- [`IncrementTest.Example.conditions`](../../Supplements/Atlas/IncrementTest.lean#L160) → [`IncrementTest.Example.more_calls`](../../Supplements/Atlas/IncrementTest.lean#L190)
+- [`IncrementTest.square`](../../Supplements/Atlas/IncrementTest.lean#L17) → [`IncrementTest.attained`](../../Supplements/Atlas/IncrementTest.lean#L33) → [`IncrementTest.feasible_iff`](../../Supplements/Atlas/IncrementTest.lean#L62)
+- [`IncrementTest.attained`](../../Supplements/Atlas/IncrementTest.lean#L33) → [`IncrementTest.feasible_iff`](../../Supplements/Atlas/IncrementTest.lean#L62) → [`IncrementTest.implies_linear`](../../Supplements/Atlas/IncrementTest.lean#L83)
+- [`IncrementTest.linear_safe`](../../Supplements/Atlas/IncrementTest.lean#L90) → [`IncrementTest.guarded_spec`](../../Supplements/Atlas/IncrementTest.lean#L112) → [`IncrementTest.linear_stopping`](../../Supplements/Atlas/IncrementTest.lean#L121)
+- [`HistoryGuard.decrease`](../../Supplements/Atlas/HistoryGuard.lean#L65) → [`HistoryGuard.score_limit`](../../Supplements/Atlas/HistoryGuard.lean#L78) → [`IncrementTest.linear_stopping`](../../Supplements/Atlas/IncrementTest.lean#L121)
+- [`MatrixEnergy.energy_step`](../../DDM/MatrixEnergy.lean#L83) → [`MatrixEnergy.accepted_step`](../../DDM/MatrixEnergy.lean#L156) → [`MatrixEnergy.converge`](../../DDM/MatrixEnergy.lean#L166) → [`IncrementTest.linear_stopping`](../../Supplements/Atlas/IncrementTest.lean#L121)
+
+## Exact samples and a computed stopping score
+
+- [`HistoryGuard.sample_valid`](../../Supplements/Atlas/HistoryGuard.lean#L22) → [`HistoryGuard.converges_and_stops`](../../Supplements/Atlas/HistoryGuard.lean#L101)
+- [`Refresh.dominates`](../../DDM/Refresh.lean#L35) → [`Refresh.transition`](../../DDM/Refresh.lean#L76) → [`HistoryGuard.converges_and_stops`](../../Supplements/Atlas/HistoryGuard.lean#L101)
+- [`MatrixEnergy.energy_step`](../../DDM/MatrixEnergy.lean#L83) → [`MatrixEnergy.accepted_step`](../../DDM/MatrixEnergy.lean#L156) → [`MatrixEnergy.converge`](../../DDM/MatrixEnergy.lean#L166) → [`HistoryGuard.converges_and_stops`](../../Supplements/Atlas/HistoryGuard.lean#L101)
+- [`HistoryGuard.decrease`](../../Supplements/Atlas/HistoryGuard.lean#L65) → [`HistoryGuard.score_limit`](../../Supplements/Atlas/HistoryGuard.lean#L78) → [`HistoryGuard.converges_and_stops`](../../Supplements/Atlas/HistoryGuard.lean#L101)
+- [`MatrixEnergy.reference_bound`](../../DDM/MatrixEnergy.lean#L53) → [`MatrixEnergy.compare`](../../DDM/MatrixEnergy.lean#L64) → [`HistoryGuard.error_bound`](../../Supplements/Atlas/HistoryGuard.lean#L57) → [`HistoryGuard.converges_and_stops`](../../Supplements/Atlas/HistoryGuard.lean#L101)
+
 ## Harmonic functions and overlap
 
 - [`Dirichlet.well_posed`](../../DDM/Dirichlet.lean#L85) → [`Rectangle.end_to_end`](../../DDM/Rectangle.lean#L96)

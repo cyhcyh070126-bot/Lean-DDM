@@ -56,7 +56,9 @@ const fs=require('node:fs'),path=require('node:path');
         (p.x<500?p.x+p.width>191:p.x<789));
       return [labels.length,bad.length,document.querySelectorAll('path').length];
     });
-    if(stats[0]!==17||stats[1]||stats[2]!==519+17+2067+17)throw Error('Vector geometry '+stats);
+    const meta=JSON.parse(fs.readFileSync('manifest.json','utf8'));
+    const expected=meta.counts.links+meta.spine.length-1+meta.counts.leaves+stats[0];
+    if(stats[0]!==17||stats[1]||stats[2]!==expected)throw Error('Vector geometry '+stats);
     if(process.argv[2])await page.screenshot({path:process.argv[2]});
     console.log('Verified',stats[0],'clear labels and',stats[2],'SVG paths.');
   }finally{await browser.close()}

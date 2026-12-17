@@ -1,5 +1,9 @@
 # Literature survey and formalization choices
 
+## Stored data and online reaction checks
+
+[Three source passages and their mathematical roles](Supplements/Atlas/HistoryGuard.md#related-work-and-scope) compare the offline evaluation of residuals (Patera and Rozza, §4.4.1), recovery from measurements (Binev et al., Theorem 2.8) and inverse Jacobian fitting (Delaissé et al., Eq. 69). Each uses different information. Here the solver stores exact input and output pairs of a fixed linear subdomain, combines both with the same coefficients and tests a predicted increment against a separate offline inequality. These comparisons supply context for the [formal results](Supplements/Atlas/Paths.md). They do not establish priority.
+
 [Which quantity controls the error?](Supplements/Stopping/Readings.md) follows the 1952 energy decrease identity into finite-precision error estimation, mixed residual norms, variable preconditioning, nested iteration and the two FE–NO transmission laws. The [ten-seed comparison](Supplements/Stopping/README.md) evaluates four update policies at the same retrospective threshold. The direct dependencies in its proof diagram are extracted separately from the literature comparison.
 
 [Which error is measured?](Supplements/Atlas/TransferSources.md#estimating-a-reconstructed-field) connects the volume extension in substructured RAS to error estimates in overlapping and non-overlapping methods. It compares the displacement change in Wang et al., equation (27), with the residual used in [the discrete recovery proof](Supplements/Atlas/Reconstruction.md).

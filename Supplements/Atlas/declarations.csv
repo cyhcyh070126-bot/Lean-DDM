@@ -1573,6 +1573,18 @@ DDM.HarmonicBasis.traceMap,HarmonicBasis,definition,15,Classical.choice Quot.sou
 DDM.HarmonicBasis.traceMap._proof_1,HarmonicBasis,theorem,,Classical.choice Quot.sound propext
 DDM.HarmonicBasis.traceMap._proof_2,HarmonicBasis,theorem,,Classical.choice Quot.sound propext
 DDM.HarmonicBasis.traceMap._proof_3,HarmonicBasis,theorem,,propext
+DDM.HistoryGuard.converges_and_stops,HistoryGuard,theorem,101,Classical.choice Quot.sound propext
+DDM.HistoryGuard.decrease,HistoryGuard,theorem,65,Classical.choice Quot.sound propext
+DDM.HistoryGuard.direction,HistoryGuard,definition,33,Classical.choice Quot.sound propext
+DDM.HistoryGuard.direction.eq_1,IncrementTest,theorem,,Classical.choice Quot.sound propext
+DDM.HistoryGuard.direction_eq,HistoryGuard,theorem,37,Classical.choice Quot.sound propext
+DDM.HistoryGuard.error_bound,HistoryGuard,theorem,57,Classical.choice Quot.sound propext
+DDM.HistoryGuard.on_span,HistoryGuard,theorem,45,Classical.choice Quot.sound propext
+DDM.HistoryGuard.sample,HistoryGuard,definition,17,Classical.choice Quot.sound propext
+DDM.HistoryGuard.sample_valid,HistoryGuard,theorem,22,Classical.choice Quot.sound propext
+DDM.HistoryGuard.score,HistoryGuard,definition,55,Classical.choice Quot.sound propext
+DDM.HistoryGuard.score.eq_1,IncrementTest,theorem,,Classical.choice Quot.sound propext
+DDM.HistoryGuard.score_limit,HistoryGuard,theorem,78,Classical.choice Quot.sound propext
 DDM.HybridNewton.absolute_changes,HybridNewton,theorem,58,Classical.choice Quot.sound propext
 DDM.HybridNewton.correction,HybridNewton,theorem,29,Classical.choice Quot.sound propext
 DDM.HybridNewton.dn_inner,HybridNewton,theorem,41,Classical.choice Quot.sound propext
@@ -1592,6 +1604,45 @@ DDM.HybridSolve.First,HybridSolve,definition,17,Classical.choice Quot.sound prop
 DDM.HybridSolve.certified,HybridSolve,theorem,59,Classical.choice Quot.sound propext
 DDM.HybridSolve.exists_execution,HybridSolve,theorem,40,Classical.choice Quot.sound propext
 DDM.HybridSolve.local_output,HybridSolve,theorem,24,Classical.choice Quot.sound propext
+DDM.IncrementTest.Example.IdMat,IncrementTest,definition,155,Classical.choice Quot.sound propext
+DDM.IncrementTest.Example.col,IncrementTest,definition,156,Classical.choice Quot.sound propext
+DDM.IncrementTest.Example.col.eq_1,IncrementTest,theorem,,Classical.choice Quot.sound propext
+DDM.IncrementTest.Example.conditions,IncrementTest,theorem,160,Classical.choice Quot.sound propext
+DDM.IncrementTest.Example.more_calls,IncrementTest,theorem,190,Classical.choice Quot.sound propext
+DDM.IncrementTest.Example.predictor,IncrementTest,definition,158,Classical.choice Quot.sound propext
+DDM.IncrementTest.Example.predictor.eq_1,IncrementTest,theorem,,Classical.choice Quot.sound propext
+DDM.IncrementTest.Example.tangent,IncrementTest,definition,157,Classical.choice Quot.sound propext
+DDM.IncrementTest.Example.tangent._proof_1,IncrementTest,theorem,,propext
+DDM.IncrementTest.Example.tangent._proof_2,IncrementTest,theorem,,propext
+DDM.IncrementTest.Example.tangent.eq_1,IncrementTest,theorem,,Classical.choice Quot.sound propext
+DDM.IncrementTest.Example.trial,IncrementTest,definition,178,Classical.choice Quot.sound propext
+DDM.IncrementTest.Example.trial._proof_1,IncrementTest,theorem,,propext
+DDM.IncrementTest.Example.trial._proof_2,IncrementTest,theorem,,propext
+DDM.IncrementTest.Example.trial._proof_3,IncrementTest,theorem,,propext
+DDM.IncrementTest.Example.trial._proof_4,IncrementTest,theorem,,propext
+DDM.IncrementTest.Example.trial.eq_1,IncrementTest,theorem,,Classical.choice Quot.sound propext
+DDM.IncrementTest.attained,IncrementTest,theorem,33,Classical.choice Quot.sound propext
+DDM.IncrementTest.center,IncrementTest,definition,48,Classical.choice Quot.sound propext
+DDM.IncrementTest.center.congr_simp,IncrementTest,theorem,,Classical.choice Quot.sound propext
+DDM.IncrementTest.center.eq_1,IncrementTest,theorem,,Classical.choice Quot.sound propext
+DDM.IncrementTest.feasible_iff,IncrementTest,theorem,62,Classical.choice Quot.sound propext
+DDM.IncrementTest.guarded,IncrementTest,definition,109,Classical.choice Quot.sound propext
+DDM.IncrementTest.guarded.eq_1,IncrementTest,theorem,,Classical.choice Quot.sound propext
+DDM.IncrementTest.guarded_spec,IncrementTest,theorem,112,Classical.choice Quot.sound propext
+DDM.IncrementTest.implies_linear,IncrementTest,theorem,83,Classical.choice Quot.sound propext
+DDM.IncrementTest.linearJump,IncrementTest,definition,47,Classical.choice Quot.sound propext
+DDM.IncrementTest.linearJump.eq_1,IncrementTest,theorem,,Classical.choice Quot.sound propext
+DDM.IncrementTest.linearPass,IncrementTest,definition,80,Classical.choice Quot.sound propext
+DDM.IncrementTest.linearPass.congr_simp,IncrementTest,theorem,,Classical.choice Quot.sound propext
+DDM.IncrementTest.linearPass.eq_1,IncrementTest,theorem,,Classical.choice Quot.sound propext
+DDM.IncrementTest.linear_safe,IncrementTest,theorem,90,Classical.choice Quot.sound propext
+DDM.IncrementTest.linear_stopping,IncrementTest,theorem,121,Classical.choice Quot.sound propext
+DDM.IncrementTest.necessary,IncrementTest,theorem,26,Classical.choice Quot.sound propext
+DDM.IncrementTest.radiusSq,IncrementTest,definition,50,Classical.choice Quot.sound propext
+DDM.IncrementTest.radiusSq.eq_1,IncrementTest,theorem,,Classical.choice Quot.sound propext
+DDM.IncrementTest.split,IncrementTest,theorem,53,Classical.choice Quot.sound propext
+DDM.IncrementTest.square,IncrementTest,theorem,17,Classical.choice Quot.sound propext
+DDM.IncrementTest.strict_example,IncrementTest,theorem,99,Classical.choice Quot.sound propext
 DDM.InexactPatch.Residual,InexactPatch,definition,24,Classical.choice Quot.sound propext
 DDM.InexactPatch.Residual.eq_1,InexactPatch,theorem,,Classical.choice Quot.sound propext
 DDM.InexactPatch.center,InexactPatch,definition,147,Classical.choice Quot.sound propext
@@ -2735,12 +2786,15 @@ DDM.Refresh.bound._proof_1,DDM.Refresh,theorem,,propext
 DDM.Refresh.bound.eq_1,DDM.Refresh,theorem,,Classical.choice Quot.sound propext
 DDM.Refresh.cached_limit,DDM.Refresh,theorem,101,Classical.choice Quot.sound propext
 DDM.Refresh.candidate,DDM.Refresh,definition,50,Classical.choice Quot.sound propext
+DDM.Refresh.candidate.congr_simp,HistoryGuard,theorem,,Classical.choice Quot.sound propext
 DDM.Refresh.candidate.eq_1,DDM.Refresh,theorem,,Classical.choice Quot.sound propext
 DDM.Refresh.defect,DDM.Refresh,definition,33,Classical.choice Quot.sound propext
 DDM.Refresh.defect.eq_1,DDM.Refresh,theorem,,Classical.choice Quot.sound propext
 DDM.Refresh.dominates,DDM.Refresh,theorem,35,Classical.choice Quot.sound propext
 DDM.Refresh.gram_certified,DDM.Refresh,theorem,152,Classical.choice Quot.sound propext
 DDM.Refresh.passes,DDM.Refresh,definition,53,Classical.choice Quot.sound propext
+DDM.Refresh.passes.congr_simp,HistoryGuard,theorem,,Classical.choice Quot.sound propext
+DDM.Refresh.passes.eq_1,IncrementTest,theorem,,Classical.choice Quot.sound propext
 DDM.Refresh.proposal_eq,DDM.Refresh,theorem,56,Classical.choice Quot.sound propext
 DDM.Refresh.run,DDM.Refresh,definition,94,Classical.choice Quot.sound propext
 DDM.Refresh.run._f,DDM.Refresh,definition,,Classical.choice Quot.sound propext
@@ -4317,6 +4371,7 @@ _private.GridPatches.0.DDM.GridPatches.three._proof_1_1,GridPatches,theorem,,Quo
 _private.GridPatches.0.DDM.GridPatches.three._proof_1_2,GridPatches,theorem,,Quot.sound propext
 _private.HarmonicBasis.0.DDM.HarmonicBasis.make_basis._simp_1_1,HarmonicBasis,theorem,,Classical.choice Quot.sound propext
 _private.HybridNewton.0.DDM.HybridNewton.residual._abel_1_3,HybridNewton,theorem,,Classical.choice Quot.sound propext
+_private.IncrementTest.0.DDM.IncrementTest.split._abel_1_1,IncrementTest,theorem,,Classical.choice Quot.sound propext
 _private.InexactPatch.0.DDM.InexactPatch.combine._abel_1_1,InexactPatch,theorem,,Classical.choice Quot.sound propext
 _private.InexactPatch.0.DDM.InexactPatch.nested_pair._abel_1_1,InexactPatch,theorem,,Classical.choice Quot.sound propext
 _private.InexactPatch.0.DDM.InexactPatch.residual_remainder._abel_1_1,InexactPatch,theorem,,Classical.choice Quot.sound propext

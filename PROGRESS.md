@@ -1,5 +1,14 @@
 # Lean-DDM research log
 
+## 2026-12-17 · Stored reactions and a counterexample to comparing costs one step at a time
+
+[Derivation and sources](Supplements/Atlas/HistoryGuard.md) · [Proof paths](Supplements/Atlas/Paths.md) · [Verification](Supplements/Atlas/verification.txt) · [Paired trajectories](Supplements/Atlas/history.csv)
+
+- Added 19 explicit theorems across two modules. Exact cached actions support a pre-update energy test with a finite first hit. A completed square characterizes feasibility of the original increment test. Its pointwise comparison with a sharper tangent test does not order the number of calls over a solve. Lean evaluates the two paths of a scalar counterexample.
+- The combined audit now covers 152 modules, 4,571 declarations and 18,556 distinct non-self pairs. All 4,516 previous records agree. The 78 selected paths use body references only. The refreshed interactive graph and SVG show 2,086 source-located theorem records. The films retain the previous snapshot.
+- Expanded the experiment to 16 policies on 120 matched cases. The three-column neural and tangent policies with identical two-term guards tied in call counts and updates in all 120 pairs. The sharper tangent test used 356 instead of 376 calls and 1,095 instead of 1,079 updates. On unchanged single anchors the neural policy saved a call in eight cases. The tangent comes from the trained network.
+- Used supervised reaction data, an observable load scale, fixed operators and a post-run reference audit. Offline setup and full solve time remain outside the call counts. Next, bound amplification of imperfect samples and identify residual components lost by nonmatching transfer.
+
 ## 2026-12-17 · Two 3D views of the same proof graph
 
 [Rotating views and offline explorer](Animations/README.md#the-same-proofs-in-three-dimensions) · [Geometry checks](Animations/audit-3d.cjs)

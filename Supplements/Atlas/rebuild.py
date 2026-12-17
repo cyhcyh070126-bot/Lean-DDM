@@ -1,4 +1,4 @@
-"""Replay the historical sources, Schur scaling, variable sweeps and Krylov restriction."""
+"""Replay the historical sources, Schur scaling, variable sweeps, Krylov restriction and cached reactions."""
 from pathlib import Path
 import csv,os,json,hashlib,re,sys,subprocess,tempfile
 from graphlib import TopologicalSorter
@@ -54,6 +54,8 @@ direct={
     'OverlapFit':'9505a3e98c43ed0c52ff18d2ddee89ac7db21d4e41bd73b73b893c9a95b9a302',
     'OverlapBounds':'196fcbceefc5086ac8a9b39e14d07efd5f5f80b1ee557f9997813a2109706533',
     'TraceRecovery':'103ba711ee1d87cb1c8c595b62491f756e95b1c5c7fb94f698959aa292673e63',
+    'HistoryGuard':'ad02003a211b1c6af3dc1d87129e627f9a7acc642b3be07150b70e7bbbad5538',
+    'IncrementTest':'acc6b114e0d8eb0ef4db442916f1e276b0321ce78d22032a857bdf52082e0715',
 }
 for name,digest in direct.items():
     src=(here/(name+'.lean')).read_text(encoding='utf8')
@@ -88,7 +90,26 @@ job+=''.join('#print axioms '+name+'\n' for name in [
   'DDM.OverlapMap.assemble','DDM.OverlapMap.reach','DDM.OverlapFit.minimizers',
   'DDM.OverlapBounds.attained','DDM.OverlapBounds.any_schedule',
   'DDM.TraceRecovery.exact_error','DDM.TraceRecovery.bound','DDM.TraceRecovery.field_bound',
-  'DDM.TraceRecovery.comparison','DDM.TraceRecovery.realizable','DDM.TraceRecovery.invisible'])
+  'DDM.TraceRecovery.comparison','DDM.TraceRecovery.realizable','DDM.TraceRecovery.invisible',
+  'DDM.HistoryGuard.sample_valid',
+  'DDM.HistoryGuard.direction_eq',
+  'DDM.HistoryGuard.on_span',
+  'DDM.HistoryGuard.error_bound',
+  'DDM.HistoryGuard.decrease',
+  'DDM.HistoryGuard.score_limit',
+  'DDM.HistoryGuard.converges_and_stops',
+  'DDM.IncrementTest.square',
+  'DDM.IncrementTest.necessary',
+  'DDM.IncrementTest.attained',
+  'DDM.IncrementTest.split',
+  'DDM.IncrementTest.feasible_iff',
+  'DDM.IncrementTest.implies_linear',
+  'DDM.IncrementTest.linear_safe',
+  'DDM.IncrementTest.strict_example',
+  'DDM.IncrementTest.guarded_spec',
+  'DDM.IncrementTest.linear_stopping',
+  'DDM.IncrementTest.Example.conditions',
+  'DDM.IncrementTest.Example.more_calls'])
 (out/'InspectAtlas.lean').write_bytes(job.encode())
 run('lean','InspectAtlas.lean')
 rows=json.loads((out/'whole.json').read_bytes())

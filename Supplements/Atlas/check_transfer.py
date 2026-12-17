@@ -1,4 +1,4 @@
-"""Compile and replay the residual-transfer chapter on the core alone."""
+"""Compile and replay the residual-transfer and cached reaction chapters on the core alone."""
 import csv
 import hashlib
 import json
@@ -14,7 +14,7 @@ if not __debug__:
 root = Path.cwd()
 here = root / "Supplements/Atlas"
 mods = ["KrylovTrace", "RestrictedBasis", "TraceMetric", "TraceRank",
-        "OverlapMap", "OverlapFit", "OverlapBounds", "TraceRecovery"]
+        "OverlapMap", "OverlapFit", "OverlapBounds", "TraceRecovery", "HistoryGuard", "IncrementTest"]
 out = Path(tempfile.mkdtemp(prefix="ddm-trace-"))
 print("Artifacts", out, flush=True)
 paths = [Path(p).resolve() for p in os.environ["LEAN_PATH"].split(os.pathsep) if p]
@@ -57,7 +57,7 @@ count=0
 for m in mods:
     src=source(m)
     assert not re.search(r"\b(sorry|admit|axiom|unsafe|native_decide)\b",src)
-    assert all(i=="DDM" or i in mods[:mods.index(m)] for i in
+    assert all(i in ("DDM","DDM.Refresh") or i in mods[:mods.index(m)] for i in
                re.findall(r"^(?:public )?import (\S+)",src,re.M))
     (out/(m+".lean")).write_bytes(src.encode())
     n=len(re.findall(r"^(?:private )?theorem ",src,re.M))
@@ -76,7 +76,26 @@ for n in ["RestrictedBasis.restricted_column","RestrictedBasis.parametric_iff","
           "TraceMetric.transfer","TraceRank.sharp","OverlapMap.assemble","OverlapMap.reach",
           "OverlapFit.minimizers","OverlapBounds.attained","OverlapBounds.any_schedule",
           "TraceRecovery.exact_error","TraceRecovery.bound","TraceRecovery.field_bound",
-          "TraceRecovery.comparison","TraceRecovery.realizable","TraceRecovery.invisible"]:
+          "TraceRecovery.comparison","TraceRecovery.realizable","TraceRecovery.invisible",
+  'HistoryGuard.sample_valid',
+  'HistoryGuard.direction_eq',
+  'HistoryGuard.on_span',
+  'HistoryGuard.error_bound',
+  'HistoryGuard.decrease',
+  'HistoryGuard.score_limit',
+  'HistoryGuard.converges_and_stops',
+  'IncrementTest.square',
+  'IncrementTest.necessary',
+  'IncrementTest.attained',
+  'IncrementTest.split',
+  'IncrementTest.feasible_iff',
+  'IncrementTest.implies_linear',
+  'IncrementTest.linear_safe',
+  'IncrementTest.strict_example',
+  'IncrementTest.guarded_spec',
+  'IncrementTest.linear_stopping',
+  'IncrementTest.Example.conditions',
+  'IncrementTest.Example.more_calls']:
     audit+="#print axioms DDM."+n+"\n"
 (out/"TransferCheck.lean").write_bytes(audit.encode())
 run("lean","TransferCheck.lean")

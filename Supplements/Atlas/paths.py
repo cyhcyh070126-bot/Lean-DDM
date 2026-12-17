@@ -54,6 +54,20 @@ def link(k):
 
 # Each tuple names the result first and the prerequisite second.
 queries = {
+    "Which increments can pass the test?": [
+        ("IncrementTest.Example.more_calls", "IncrementTest.implies_linear"),
+        ("IncrementTest.Example.more_calls", "IncrementTest.Example.conditions"),
+        ("IncrementTest.feasible_iff", "IncrementTest.square"),
+        ("IncrementTest.implies_linear", "IncrementTest.attained"),
+        ("IncrementTest.linear_stopping", "IncrementTest.linear_safe"),
+        ("IncrementTest.linear_stopping", "HistoryGuard.decrease"),
+        ("IncrementTest.linear_stopping", "MatrixEnergy.energy_step")],
+    "Exact samples and a computed stopping score": [
+        ("HistoryGuard.converges_and_stops", "HistoryGuard.sample_valid"),
+        ("HistoryGuard.converges_and_stops", "Refresh.dominates"),
+        ("HistoryGuard.converges_and_stops", "MatrixEnergy.energy_step"),
+        ("HistoryGuard.converges_and_stops", "HistoryGuard.decrease"),
+        ("HistoryGuard.converges_and_stops", "MatrixEnergy.reference_bound")],
     "Harmonic functions and overlap": [
         ("Rectangle.end_to_end", "Dirichlet.well_posed"),
         ("Rectangle.end_to_end", "Maximum.compare_abs"),

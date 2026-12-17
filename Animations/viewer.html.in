@@ -68,7 +68,7 @@ aside{scrollbar-color:#c9bbd0 #fff}
 }
 </style></head>
 <body><header><div class="row"><span class="brand">LEAN–DDM</span><span id="headsep" class="small"> / </span><span class="headline">Schwarz methods</span></div>
-<div class="find"><input type="search" autocomplete="off" aria-label="Search Lean declarations" id="search" placeholder="Search 4,516 declarations…"><div id="results" hidden></div></div></header>
+<div class="find"><input type="search" autocomplete="off" aria-label="Search Lean declarations" id="search" placeholder="Search Lean declarations…"><div id="results" hidden></div></div></header>
 <main><section id="sky" aria-label="Interactive three-dimensional proof graph">
 <canvas id="map" tabindex="0" aria-label="Drag to rotate. Use the wheel to zoom. Click a module or theorem to inspect it. Arrow keys rotate."></canvas>
 
@@ -226,7 +226,8 @@ if(!location.search.includes('render')) {
    $('formula').textContent=stop>=0?S[stop].eq:'';
    $('insight').textContent=stop>=0?S[stop].read:M[m].m+'  ·  '+M[m].n+' source-located theorem records';
    let a=document.createElement('a');a.textContent=M[m].src.split('/').pop()+(n?'  ·  line '+n:'  ·  module')+'  ↗';
-   a.href='https://github.com/cyhcyh070126-bot/Lean-DDM/blob/49f7fd49eaf0df412fad3979f1ab87f070ef29b5/'+M[m].src+(n?'#L'+n:'');
+   const rev=['HistoryGuard','IncrementTest'].includes(M[m].m)?'main':'49f7fd49eaf0df412fad3979f1ab87f070ef29b5';
+   a.href='https://github.com/cyhcyh070126-bot/Lean-DDM/blob/'+rev+'/'+M[m].src+(n?'#L'+n:'');
    a.target='_blank';a.rel='noreferrer noopener';a.className='ref';$('location').replaceChildren(a);
    $('source').textContent=D.snippets[id]||'';$('source').hidden=!D.snippets[id];
    mode=0;links();$('details').scrollTop=0;

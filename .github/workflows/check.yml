@@ -33,6 +33,7 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/trace"
           "$RUNNER_TEMP/trace/bin/python" -m pip install --only-binary=:all: -r Experiments/requirements.txt
           "$RUNNER_TEMP/trace/bin/python" Experiments/trace_operator.py --check
+          "$RUNNER_TEMP/trace/bin/python" Supplements/Atlas/history.py
       - name: Check overlapping finite elements and render seven figures
         run: |
           "$RUNNER_TEMP/trace/bin/python" -m pip install --only-binary=:all: -r Figures/requirements.txt
@@ -73,7 +74,7 @@ jobs:
           python3 Scripts/check_classical.py
           python3 Experiments/check.py --check
           git diff --exit-code --stat -- lake-manifest.json Verification/kernel.json Verification/snapshot.json
-      - name: Verify restricted Schwarz and GMRES
+      - name: Verify restricted Schwarz, GMRES and cached reactions
         run: |
           lake env python3 Supplements/Atlas/check_transfer.py
           python3 Supplements/Atlas/paths.py

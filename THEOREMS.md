@@ -1,5 +1,20 @@
 # Theorem register
 
+## Cached reactions on a fixed linear interface
+
+[Hypotheses, derivations, sources and experiment](Supplements/Atlas/HistoryGuard.md) · [Dependencies](Supplements/Atlas/Paths.md) · [Kernel audit](Supplements/Atlas/verification.txt)
+
+| Result | What the Lean statement checks |
+|---|---|
+| [Stored actions](Supplements/Atlas/HistoryGuard.lean#L22) | Arbitrary finite linear combinations preserve the reaction at a combined trace after one load subtraction. |
+| [First stopping index](Supplements/Atlas/HistoryGuard.lean#L101) | Under a fixed spectral upper bound, certified comparator and admissible relaxation, the interface energy and computed score vanish. The first hit meets the energy tolerance. |
+| [Feasibility](Supplements/Atlas/IncrementTest.lean#L62) | Completing the square gives a necessary and sufficient condition for any passing increment when the squared parameter is less than two. |
+| [Pointwise comparison](Supplements/Atlas/IncrementTest.lean#L83) | For a squared parameter at most one, feasibility implies passage of the sharper linear test. The [scalar converse](Supplements/Atlas/IncrementTest.lean#L99) fails. |
+| [Linear fallback](Supplements/Atlas/IncrementTest.lean#L121) | A valid cache at every step suffices for convergence, error control and a finite stop with the sharper linear test. |
+| [Call count reversal](Supplements/Atlas/IncrementTest.lean#L190) | For one scalar problem the linear rule passes at least as many proposals at each common state, yet requires two reference calls against one on the two computed paths. |
+
+These results analyze specific policies in this repository. No novelty or end-to-end timing claim is attached to them.
+
 [Full-field recovery](Supplements/Atlas/Reconstruction.md) gives the exact nodal error after two local Dirichlet solves for arbitrary distributed data in the specified model. [TraceRecovery](Supplements/Atlas/TraceRecovery.lean) also bounds any separately supplied field and constructs a unit defect with zero restricted residual.
 
 The [residual-transfer chapter](Supplements/Atlas/Transfer.md) checks a restricted Arnoldi column, gives a quantitative minimizer criterion and proves a first-step limit for varying overlaps. The [operator and load assumptions](Supplements/Atlas/Transfer.md#3-an-arbitrary-overlap-on-a-one-dimensional-grid) matter in interpreting the limit. See the [current combined index](Supplements/Atlas/declarations.csv).
