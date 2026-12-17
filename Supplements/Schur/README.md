@@ -1,6 +1,6 @@
 # Choosing weights for Schur residual bounds
 
-[Project overview](../../README.md) · [Original Schur model](../../README.md#when-local-stiffness-matrices-are-singular) · [Shared weights](#one-set-of-trace-weights-is-enough) · [Four-piece family](#recovering-the-curvature-and-the-sharp-weight) · [Stopping test](#one-stopping-constant-from-the-stiffness) · [Replay](#reproduce-the-results)
+[Project overview](../../README.md) · [Original Schur model](../../Proofs.md#when-local-stiffness-matrices-are-singular) · [Shared weights](#one-set-of-trace-weights-is-enough) · [Four-piece family](#recovering-the-curvature-and-the-sharp-weight) · [Stopping test](#one-stopping-constant-from-the-stiffness) · [Replay](#reproduce-the-results)
 
 **Question.** A subdomain solver can report small interface reactions while its internal equations remain out of balance. How do we choose weights for both residuals, and how can we tell when a local certificate is impossible?
 
@@ -8,7 +8,7 @@ The first result is a feasibility test for arbitrary finite real symmetric block
 
 ## One set of trace weights is enough
 
-Take a finite family of symmetric matrices $K_i$ acting on private coordinates $I_i$ and the same trace coordinates $V$. These are the matrices to be tested, such as the [modified local blocks](../../README.md#checking-the-bound-without-forming-a-schur-matrix). The physical stiffness may use smaller trace spaces with restriction maps. Inactive rows on the common trace can be zero.
+Take a finite family of symmetric matrices $K_i$ acting on private coordinates $I_i$ and the same trace coordinates $V$. These are the matrices to be tested, such as the [modified local blocks](../../Proofs.md#checking-the-bound-without-forming-a-schur-matrix). The physical stiffness may use smaller trace spaces with restriction maps. Inactive rows on the common trace can be zero.
 
 For a positive local vector $h_i$, the lower bound in row $j$ is
 
@@ -57,7 +57,7 @@ K_1=\begin{pmatrix}1&1\\1&1\end{pmatrix},\quad
 K_2=\begin{pmatrix}1&-1\\-1&1\end{pmatrix},\quad w=(1,1).
 ```
 
-Summing first gives $2I$ and passes a global row test. Comparing first gives $D$ with diagonal 1 and off-diagonal $-2$, so the requested local bound is impossible. Its negative direction is $(1,1)$. When each original block already has nonpositive off-diagonals, no comparison loss occurs. For the tilted blocks `sharp_rows` proves equivalence with the full uniform two-residual bound under the [original assumptions](../../README.md#a-sharp-bound-using-the-uncondensed-residuals). For general signs an infeasible row test rules out that certificate alone.
+Summing first gives $2I$ and passes a global row test. Comparing first gives $D$ with diagonal 1 and off-diagonal $-2$, so the requested local bound is impossible. Its negative direction is $(1,1)$. When each original block already has nonpositive off-diagonals, no comparison loss occurs. For the tilted blocks `sharp_rows` proves equivalence with the full uniform two-residual bound under the [original assumptions](../../Proofs.md#a-sharp-bound-using-the-uncondensed-residuals). For general signs an infeasible row test rules out that certificate alone.
 
 ### Relation to earlier work
 
@@ -65,7 +65,7 @@ Summing first gives $2I$ and passes a global row test. Comparing first gives $D$
 
 ## Recovering the curvature and the sharp weight
 
-Use the [four-piece model](../../README.md#four-pieces-and-one-curvature-measurement) with eight springs of stiffness two, fixed ends and zero load. The free trace is $z=(a,b,c)$ and each piece has one interior node. Add $\kappa(a-2b+c)^2$ to the quadratic energy, with arbitrary $\kappa\ge0$.
+Use the [four-piece model](../../Proofs.md#four-pieces-and-one-curvature-measurement) with eight springs of stiffness two, fixed ends and zero load. The free trace is $z=(a,b,c)$ and each piece has one interior node. Add $\kappa(a-2b+c)^2$ to the quadratic energy, with arbitrary $\kappa\ge0$.
 
 **Identify the shared measurement.** On three equally spaced nodes a stencil $L$ that vanishes on constants and affine functions and has first coefficient 1 must be $(1,-2,1)$ (`normalized_stencil`). Only the added term couples the first and third trace nodes directly. Hence $\kappa$ is entry $(1,3)$ of the **uncondensed trace block**, counting from one (`infer_exact`). The code checks the entire physical matrix against this family before using the formula. An unrelated coupling in that entry breaks the identification.
 
@@ -170,7 +170,7 @@ The experiments check finite examples. The four-piece closed form uses the state
 | `Substructures` | 74 | 41 | 210 | 1,065 |
 | `Scaling` | 51 | 29 | 117 | 594 |
 
-The first module is the unchanged source for the [assembled Schur proofs](../../README.md#checking-the-assembled-schur-proofs). The second imports it. Each direct reference counts one ordered source–target pair from declaration types or bodies to the module or project. Generated entries are included. Both modules passed Lean 4.36.0 compilation, kernel replay and the axiom audit with the pinned Mathlib revision. The only axiom dependencies found were `propext`, `Classical.choice` and `Quot.sound`. The core CI and inventory have separate counts.
+The first module is the unchanged source for the [assembled Schur proofs](../../Proofs.md#checking-the-assembled-schur-proofs). The second imports it. Each direct reference counts one ordered source–target pair from declaration types or bodies to the module or project. Generated entries are included. Both modules passed Lean 4.36.0 compilation, kernel replay and the axiom audit with the pinned Mathlib revision. The only axiom dependencies found were `propext`, `Classical.choice` and `Quot.sound`. The core CI and inventory have separate counts.
 
 ## Proof dependencies
 
@@ -1859,7 +1859,7 @@ import hashlib, json, os, re, subprocess, tempfile
 if not __debug__:
     raise SystemExit("Use Python without -O")
 root = Path.cwd()
-main = (root/"README.md").read_text(encoding="utf8")
+main = (root/"Proofs.md").read_text(encoding="utf8")
 chapter = (root/"Supplements/Schur/README.md").read_text(encoding="utf8")
 out = Path(tempfile.mkdtemp(prefix="ddm-scale-"))
 print("Artifacts", out, flush=True)

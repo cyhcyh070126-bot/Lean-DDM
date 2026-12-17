@@ -33,9 +33,9 @@ const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_pro
     return
   }
   if((kind==='cinema'||kind==='loop'||kind==='pair')&&process.argv[3]==='gif'){
-    const pair=kind==='pair',frames=pair?100:192, fps=pair?10:8, file=pair?'orbit.gif':dark?'proof.gif':'schwarz.gif';
+    const pair=kind==='pair',frames=pair?125:192, fps=pair?12.5:8, file=pair?'orbit.gif':dark?'proof.gif':'schwarz.gif';
     const ff=cp.spawn(process.env.FFMPEG||'ffmpeg',['-loglevel','error','-y','-f','image2pipe','-framerate',String(fps),'-vcodec','png','-i','-',
-        '-filter_complex','split[a][b];[a]palettegen=max_colors='+(pair?84:dark?256:160)+':reserve_transparent=0[pal];[b][pal]paletteuse=dither=none:diff_mode=rectangle',
+        '-filter_complex','split[a][b];[a]palettegen=max_colors='+(pair?64:dark?256:160)+':reserve_transparent=0[pal];[b][pal]paletteuse=dither=none:diff_mode=rectangle',
         '-loop','0','-gifflags','+transdiff+offsetting',file],{windowsHide:true,stdio:['pipe','ignore','inherit']});
     const close=once(ff,'close');
     for(let i=0;i<frames;i++){
@@ -45,12 +45,12 @@ const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_pro
     console.log('Wrote',mode,w,h,frames,fs.statSync(file).size);
     return
   }
-  const isOrbit=['dendrite','fibers'].includes(kind);
+  const isOrbit=['dendrite','fibers','pair'].includes(kind);
   const seconds=Number(process.argv[5])||(kind==='dendrite'||kind==='fibers'?36:32),fps=24,n=fps*seconds;
   const ff=cp.spawn(process.env.FFMPEG||'ffmpeg',['-loglevel','error','-y','-f','image2pipe','-framerate',String(fps),'-vcodec','mjpeg','-i','-',...(isOrbit?['-vf','scale=in_range=full:out_range=tv','-maxrate','8800k','-bufsize','14M']:[]),'-c:v','libx264','-pix_fmt','yuv420p','-preset',isOrbit?'fast':'veryfast','-crf',isOrbit?'17':'16','-threads','5','-movflags','+faststart','-an',name+'.mp4'],{windowsHide:true,stdio:['pipe','ignore','inherit']});
   const close=once(ff,'close');
   for(let i=0;i<n;i++){
-    if(!ff.stdin.write(await shot(i/(n-1),'jpeg')))await once(ff.stdin,'drain');
+    if(!ff.stdin.write(await shot(i/(kind==='pair'?n:n-1),'jpeg')))await once(ff.stdin,'drain');
     if(i%96===0)console.log(mode,i,n)
   }
   ff.stdin.end();if((await close)[0]!==0)throw Error('FFmpeg failed');

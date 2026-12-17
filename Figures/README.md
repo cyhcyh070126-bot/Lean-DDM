@@ -1,6 +1,6 @@
 # Numerical evidence for Schwarz iteration
 
-[Research overview](../README.md) · [Figure generator](render.py) · [Overlapping solver](overlap.py) · [Sweep data](overlap.csv)
+[Research overview](../README.md) · [All figures](../FIGURES.md) · [Figure generator](render.py) · [Overlapping solver](overlap.py) · [Sweep data](overlap.csv)
 
 Each row below separates the computation used to draw a figure from its mathematical source. The Lean kernel checks the linked declarations. Python evaluates examples and checks numerical records.
 

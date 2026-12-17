@@ -1,0 +1,33 @@
+name: Proof links and release figures
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.md'
+      - '**.lean'
+      - 'Supplements/Atlas/*.csv'
+      - 'Animations/**'
+      - 'assets/readme/**'
+      - '**.svg'
+      - '**.png'
+      - 'Scripts/check_readme.py'
+      - 'Supplements/Atlas/paths.py'
+      - '.github/workflows/docs.yml'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  figures:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Check source hashes, proof paths, links and media
+        run: |
+          python3 Supplements/Atlas/paths.py
+          python3 Scripts/check_readme.py

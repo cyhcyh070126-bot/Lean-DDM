@@ -19,21 +19,31 @@ def verify():
     assert template.replace('/*ENGINE*/', engine).replace('/*DATA*/', payload) == html
     print('Graph and source excerpts match the export.', meta['counts'])
     assert [len(history(i)) for i in (16,8)] == [25,13]
-    for name, size, count, ms in [('orbit.gif', (760,380), 100, 10000),
+    for name, size, count, ms in [('orbit.gif', (760,380), 125, 10000),
                                   ('schwarz.gif', (980,855), 192, 24000),
                                   ('proof.gif', (832,468), 192, 24000),
                                   ('sweeps.gif', (1024,720), 25, 14310)]:
         with Image.open(HERE/name) as gif:
             assert gif.size == size and gif.n_frames == count and gif.info['loop'] == 0
             total = 0
+            distinct = set()
             for frame in ImageSequence.Iterator(gif):
                 frame.load()
                 if name in ('schwarz.gif','orbit.gif'):
                     assert min(frame.convert('RGB').getpixel((0,0))) >= 250
+                if name == 'orbit.gif':
+                    rgb = frame.convert('RGB')
+                    assert frame.info['duration'] == 80
+                    distinct.add(hash(rgb.tobytes()))
+                    for x in [0, 291, 759]:
+                        assert min(rgb.crop((x, 0, x+1, 380)).getextrema()[j][0] for j in range(3)) >= 250
                 total += frame.info['duration']
+            if name == 'orbit.gif':
+                assert len(distinct) == count
+                assert (HERE/name).stat().st_size < 10000000
             assert abs(total-ms) <= 20
             print(name, size, count, 'frames', total, 'ms')
-    for name, size, count in [('dendrite-3d.mp4','1080x1350',864), ('fibers-3d.mp4','1600x900',864),
+    for name, size, count in [('orbit.mp4','1440x720',432), ('dendrite-3d.mp4','1080x1350',864), ('fibers-3d.mp4','1600x900',864),
                               ('dendrite.mp4','1960x1710',720),
                               ('vertical.mp4','1080x1350',720), ('horizontal.mp4','1600x900',720),
                               ('detail.mp4','1920x1080',864), ('travel.mp4','1920x1080',864),
@@ -48,7 +58,7 @@ def verify():
         assert abs(int(progress['out_time_us'])-count*1000000/24) < 42000
         print(name, size, count, 'frames decoded')
     checks = (HERE/'SHA256SUMS').read_text().splitlines()
-    assert len(checks) == len({r.split()[1] for r in checks}) == 15
+    assert len(checks) == len({r.split()[1] for r in checks}) == 16
     for row in checks:
         digest, name = row.split()
         assert sha(HERE/name) == digest, name

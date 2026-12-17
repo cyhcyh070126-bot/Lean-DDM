@@ -1,0 +1,76 @@
+# Lean-DDM figures
+
+[Home](README.md) · [Proofs and derivations](Proofs.md) · [3D films](Animations/README.md) · [Figure scripts](Figures/README.md)
+
+Choose a figure to open it at full resolution. The last column links to the model, proof or computation that gives the figure its meaning. All numerical comparisons depend on the stated mesh, load and stopping criterion.
+
+## Proof graphs
+
+[![The labeled Lean graph grows from Schur condensation to a search over earlier interface steps.](Animations/schwarz.gif)](Animations/schwarz.svg)
+
+**Read from bottom to top.** The highlighted chain crosses 18 modules. Each connection groups references between two modules. The short branches ending in dots attach individual theorem records to the module that contains them. To inspect an actual sequence of proof steps, follow a [path through proof terms](Supplements/Atlas/Paths.md).
+
+| View | Open | What it shows |
+|---|---|---|
+| Rotating pair | [GIF](Animations/orbit.gif) · [HD film](Animations/orbit.mp4) | Two layouts of the same 154 modules |
+| Labeled 3D views | [Tree](Animations/dendrite-3d.mp4) · [Fibers](Animations/fibers-3d.mp4) | [Growth in dependency order](Animations/README.md#the-same-proofs-in-three-dimensions) |
+| Paper figure | [SVG](Animations/schwarz.svg) · [Film](Animations/dendrite.mp4) | [Module dependencies and theorem tips](Animations/README.md#reading-the-graph) |
+| Guided tour | [Overview](Animations/detail.mp4) · [Close-ups](Animations/travel.mp4) · [Formulas](Animations/cinema.mp4) | [Eight Lean declarations](Animations/README.md#eight-results-in-the-close-ups) |
+| Interactive 3D | [Save the explorer](Animations/explorer.html?raw=1) | [Search by name, then follow definitions and proofs](Supplements/Atlas/README.md#how-to-audit-a-claim) |
+| Original core | [Module tree](Website/atlas.svg) · [Core explorer](Website/index.html?raw=1) | [Imports in the original 51 modules](GRAPH_SPEC.md) |
+
+## One global solution and three decompositions
+
+[![The left and right subdomain solutions and the blended field after 1, 4 and 24 sweeps.](assets/readme/schwarz.png)](Proofs.md#overlapping-schwarz-transfers-two-dirichlet-traces)
+
+The vertical lines in the local fields mark where a neighbor samples the trace. The two lines in the last row enclose the blending region.
+
+| Question | Figures | Derivation or data |
+|---|---|---|
+| What is the reference problem? | [Mesh, load response and flux](assets/readme/reference.png) | [Poisson equation and quadrature](Proofs.md#one-poisson-problem-on-a-common-mesh) |
+| How closely does each reconstruction match the reference? | [Fields and errors](assets/readme/comparison.png) | [Global comparison](Proofs.md#three-reconstructions-against-one-global-solve) |
+| What crosses the cut? | [Overlapping fields](assets/readme/schwarz.png) · [Trace and reaction](assets/readme/transmission.png) | [Schur equation](Proofs.md#dirichletneumann-reduces-the-interface-imbalance) |
+| Why does the fastest method change? | [Mode decay](assets/readme/rates.png) · [Resolution and loading](assets/readme/stress.png) | [Frequency test](Proofs.md#a-small-change-in-the-solution-reverses-the-ranking) |
+| Can a learned reaction replace the left solve? | [Fields at update 27](assets/readme/matched.png) · [Acceptance decisions](assets/readme/decisions.png) | [Fixed-grid DeepONet](Proofs.md#a-learned-reaction-on-the-same-poisson-problem) |
+
+## Convergence and stopping
+
+[![The two local error fields and their measured maxima for two physical overlap widths.](Animations/sweeps.gif)](Animations/README.md#two-overlap-widths)
+
+In this harmonic benchmark the two runs use the same grid and different overlaps. The wider overlap first meets the local error threshold at index 12, the narrower at index 24. The index starts at zero. The Poisson comparison above counts completed sweeps and measures the error of a blended field.
+
+| Question | Figures | Derivation or data |
+|---|---|---|
+| How does overlap affect the error? | [Four widths](Figures/overlap.svg) · [PNG](Figures/overlap.png) · [Two in motion](Animations/sweeps.gif) | [279 pairs of local solves](Figures/overlap.csv) |
+| Can the trace change be small too early? | [Stopping and undersampling](Figures/stopping.svg) · [PNG](Figures/stopping.png) | [Harmonic construction](Proofs.md#the-first-harmonic-mode-exposes-premature-stopping) |
+| What controls the relaxation parameter? | [Two rods and a change of norm](Figures/relaxation.svg) · [PNG](Figures/relaxation.png) | [Exact examples](Figures/README.md#3-two-kinds-of-relaxation) |
+| Can two fixed spaces converge arbitrarily slowly? | [Projection rates](Figures/projections.svg) · [PNG](Figures/projections.png) | [Plane mixtures](Proofs.md#two-fixed-spaces-admit-arbitrarily-slow-orbits) |
+| Do full and restricted GMRES choose the same step? | [Step ratios](Figures/transfer.svg) · [PNG](Figures/transfer.png) | [775 rational comparisons](Supplements/Atlas/overlap.csv) |
+| Does an exact trace determine the interior? | [Two reconstructions](Figures/fields.svg) · [PNG](Figures/fields.png) | [Recovery and perturbation](Supplements/Atlas/Reconstruction.md) |
+
+## Local solvers, nonmatching meshes and elasticity
+
+| Question | Figures | Derivation or data |
+|---|---|---|
+| What controls a displacement or a stress output? | [Equilibrated fields](Supplements/Equilibration/elasticity.svg) · [Correction spaces](Supplements/Acceleration/checks.svg) | [Elasticity](Supplements/Equilibration/README.md) · [Acceleration](Supplements/Acceleration/README.md) |
+| When can the local iterations stop? | [Local PCG](Supplements/Inexact/stopping.svg) · [Step comparison](Supplements/Inexact/comparison.svg) | [Inexact corrections](Supplements/Inexact/README.md) |
+| Which residuals should be corrected? | [Budgets](Supplements/Defects/budgets.svg) · [Directions](Supplements/Defects/directions.svg) | [Output error](Supplements/Defects/README.md) |
+| Can a nonmatching interface hide a mode? | [Geometry](Supplements/Interfaces/grid.svg) · [Invisible mode](Supplements/Interfaces/visibility.svg) · [Selective repair](Supplements/Interfaces/traces.svg) | [Nonlinear strips](Supplements/Interfaces/README.md) |
+| How far does a local mesh change reach? | [Changed cells](Supplements/Localization/locality.svg) · [Four patterns](Supplements/Refinement/patterns.svg) | [Local elimination](Supplements/Localization/README.md) |
+| What survives refinement? | [Opposite diagonals](Supplements/Refinement/crossed.svg) · [Transmission rates](Supplements/Refinement/rates.svg) | [Quadratic traces](Supplements/Refinement/README.md#what-goes-wrong-on-opposite-diagonals) |
+
+## Learned fields and reactions
+
+[![Reference displacement, coupled field, pointwise error and convergence histories for a three-dimensional tube.](Supplements/Refinement/tube.svg)](Supplements/Refinement/README.md#a-three-dimensional-checkpoint-test)
+
+In this tube test the fixed-point residual falls below $10^{-7}$ while the relative trace error remains above 2%. The finite element reference supplies a separate accuracy check.
+
+| Prediction | Figures | Derivation or data |
+|---|---|---|
+| Nodal reaction | [Residuals](Experiments/traces.svg) · [Four coupling rules](Figures/learned.svg) · [PNG](Figures/learned.png) | [Training](Experiments/README.md) · [Ten fits](Supplements/Stopping/README.md) |
+| Stress and traction | [Displacement fields](Supplements/Reactions/fields.svg) · [Stopping tests](Supplements/Reactions/stopping.svg) | [Assembly and residual bounds](Supplements/Reactions/README.md) |
+| Interior displacement | [Strip fields](Supplements/Refinement/strips.svg) · [Solver effort](Supplements/Refinement/effort.svg) | [Training and reference checks](Supplements/Refinement/README.md#a-trained-interior-solver) |
+| Three-dimensional tube | [Quadratic FE and DeepONet](Supplements/Refinement/tube.svg) | [Published checkpoint test](Supplements/Refinement/README.md#a-three-dimensional-checkpoint-test) |
+| Nonlinear correction | [Fields, errors and local solves](Supplements/Atlas/nonlinear.svg) | [Full study](Supplements/Atlas/NonlinearLift.md) · [Trajectories](Supplements/Atlas/nonlinear.csv) |
+
+[Rebuild the numerical figures](Figures/README.md) · [Rebuild the animations](Animations/README.md#reproduce-the-animations) · [Return to Lean-DDM](README.md)

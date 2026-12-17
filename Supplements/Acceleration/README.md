@@ -427,7 +427,7 @@ import hashlib, json, os, re, subprocess, tempfile
 if not __debug__:
     raise SystemExit("Use Python without -O")
 root = Path.cwd()
-main = (root/"README.md").read_text(encoding="utf8")
+main = (root/"Proofs.md").read_text(encoding="utf8")
 chapter = (root/"Supplements/Equilibration/README.md").read_text(encoding="utf8")
 extra = (root/"Supplements/Acceleration/README.md").read_text(encoding="utf8")
 parent = (root/"Supplements/Schur/README.md").read_text(encoding="utf8")

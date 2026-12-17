@@ -1,32 +1,39 @@
-# From Schur elimination to accelerated interface solves
+# The Lean-DDM proof graph
 
-[![The Lean-DDM graph grows from Schur condensation at the bottom to a guarded history search at the top.](schwarz.gif)](dendrite.mp4)
-
-[**Watch the full graph**](dendrite.mp4) · [Two 3D views](#the-same-proofs-in-three-dimensions) · [Vector figure](schwarz.svg) · [Download the interactive graph](explorer.html?raw=1) · [Compare two overlaps](#two-overlap-widths)
-
-The [live graph](explorer.html?raw=1) and [SVG](schwarz.svg) include the [nonlinear field results](../Supplements/Atlas/NonlinearLift.md). The films and GIF previews retain the [150-module snapshot](https://github.com/cyhcyh070126-bot/Lean-DDM/tree/369b2a253409238a407c851df8d43082b43cc98c/Animations). Use that revision to reproduce the archived films.
-
-| White background | View | Duration |
-|---|---|---|
-| [Full graph](dendrite.mp4) | 1960 × 1710, with 17 labeled concepts | 30 s |
-| [Portrait](vertical.mp4) | 1080 × 1350, with labels along both margins | 30 s |
-| [Landscape](horizontal.mp4) | 1600 × 900, from left to right | 30 s |
-| [Overview and detail](detail.mp4) | 1920 × 1080, with one concept heading under each close-up | 36 s |
-| [Full-screen close-ups](travel.mp4) | 1920 × 1080, with a continuous camera move through eight results | 36 s |
-
-The GIF previews the complete figure, then replays the growth in 24 seconds. The dark edition includes [a film with formulas](cinema.mp4), [a portrait view](portrait.mp4) and [a looping preview](proof.gif).
+[Home](../README.md) · [All figures](../FIGURES.md) · [Graph data](manifest.json) · [Reproduction](#reproduce-the-animations)
 
 ## The same proofs in three dimensions
 
-[![A tree and folded fibers turn together, showing the same 150 modules and 2,067 source-located theorem records.](orbit.gif)](dendrite-3d.mp4)
+[![A tree and a folded graph rotate together. Each contains 154 modules and 2,104 theorem records with source positions.](orbit.gif)](orbit.mp4)
 
-[**Dendrite 3D** · 1080 × 1350](dendrite-3d.mp4) · [**Fibers 3D** · 1600 × 900](fibers-3d.mp4) · [Offline explorer](explorer.html?raw=1)
+[**Both layouts in HD**](orbit.mp4) · [**Dendrite 3D**](dendrite-3d.mp4) · [**Fibers 3D**](fibers-3d.mp4) · [Download the explorer](explorer.html?raw=1)
 
-Both films make one revolution in 36 seconds. The first 30 seconds reveal the graph in dependency order. The complete graph turns for another six seconds. The short loop above shows only the assembled graph.
+The 10-second loop and the slower 18-second film show the complete graph. In the individual films each layout turns once over 36 seconds. The first 30 seconds reveal the graph in dependency order. The final six seconds show all the connections. Every graph here uses the same [combined export](../Supplements/Atlas/README.md#how-to-audit-a-claim), including the [nonlinear field results](../Supplements/Atlas/NonlinearLift.md).
 
 The two layouts follow the presentation of the [MIT LAMM 3D atlas](https://github.com/lamm-mit/multiscale-fracture-lean/blob/6f32aaf17294dfb8ec21b880b705d37b4b0c9917/viz/3d/README.md). The tree adds depth to the paper figure. The second view distributes modules across eight folds. At each level the layout balances the folds, preferring the fold of the predecessor with the most references outside the highlighted path when possible. The colors, depth and folds are drawing choices. They carry no information about error, material properties or proof difficulty. The tree and the folds use exactly the same references between modules.
 
 **Try it offline.** Save [explorer.html](explorer.html?raw=1) and open the file in a browser. Choose **Replay** or drag the timeline. Select **Dendrite 3D**, **Fibers 3D** or **Paper** to switch layouts while retaining your selection and progress. Drag to rotate, pinch or scroll to zoom, and use **Fit** to restore the front view. On wider screens, **Labels** toggles the concept names at the fitted scale. Search for `DDM.NonlinearLift.nonlinear_solve` for the projected update or `DDM.IncrementTest.Example.more_calls` to see the one-dimensional counterexample, then follow its dependencies to the pointwise comparison. The file includes theorem excerpts and references. Opening a full source on GitHub requires repository access.
+
+## Labeled views
+
+[![The graph grows from Schur condensation to a history search.](schwarz.gif)](dendrite.mp4)
+
+[**Full graph**](dendrite.mp4) · [**Vector figure**](schwarz.svg) · [Eight results](#eight-results-in-the-close-ups) · [Two overlap widths](#two-overlap-widths)
+
+| Film | Resolution | Duration |
+|---|---|---|
+| [Two 3D layouts together](orbit.mp4) | 1440 × 720 | 18 s |
+| [Dendrite 3D](dendrite-3d.mp4) | 1080 × 1350 | 36 s |
+| [Fibers 3D](fibers-3d.mp4) | 1600 × 900 | 36 s |
+| [Labeled graph](dendrite.mp4) | 1960 × 1710 | 30 s |
+| [Portrait](vertical.mp4) | 1080 × 1350 | 30 s |
+| [Landscape](horizontal.mp4) | 1600 × 900 | 30 s |
+| [Overview and detail](detail.mp4) | 1920 × 1080 | 36 s |
+| [Full-screen close-ups](travel.mp4) | 1920 × 1080 | 36 s |
+| [Dark background with formulas](cinema.mp4) | 1920 × 1080 | 40 s |
+| [Dark portrait](portrait.mp4) | 1120 × 1440 | 18 s |
+
+The white [24-second loop](schwarz.gif) shows the whole chain first, then draws it in dependency order. A [dark preview](proof.gif) includes the eight formulas.
 
 ## Reading the graph
 
@@ -49,7 +56,7 @@ The white films show the concept headings. The explorer and the dark film includ
 | 3 | Which fixed relaxation minimizes the worst-case bound when the spectral endpoints are attained? | [SharpDN.optimal](../DDM/SharpDN.lean#L160) |
 | 4 | How does the cost of a subspace splitting determine the norm of a sweep? | [XZ.identity](../DDM/XZ.lean#L333) |
 | 5 | How can two trace gaps give the exact squared error on a one-dimensional grid? | [TraceRecovery.exact_error](../Supplements/Atlas/TraceRecovery.lean#L113) |
-| 6 | When does a guarded prediction meet the stopping tolerance for the field? | [FieldStop.closed_loop](../Supplements/Reactions/README.md#L1011) |
+| 6 | When does a guarded prediction meet the stopping tolerance for the field? | [FieldStop.closed_loop](../Supplements/Reactions/README.md?plain=1#L1011) |
 | 7 | How does the reference residual control the energy error of both recovered fields? | [FieldsDN.full_error](../Supplements/SolverBridge/FieldsDN.lean#L49) |
 | 8 | When does a changing search space containing a checked direction preserve convergence? | [WindowDN.converges](../Supplements/SolverBridge/WindowDN.lean#L41) |
 
@@ -78,7 +85,7 @@ node test.cjs
 node audit-3d.cjs
 ```
 
-The [manifest](manifest.json) lists the input digests, path and scene locators. The verifier rebuilds the graph in memory, checks the HTML, compares all 38 displayed field pairs with the stored maximum errors, trace changes and bounds, decodes all nine movies and four GIFs and checks the [release hashes](SHA256SUMS). The browser test covers navigation, layout switching, touch input and the camera reset. The [3D audit](audit-3d.cjs) checks the identities and activation times of all 530 connections and 2,104 theorem tips in each layout. It also checks the framing at all 864 camera positions per film and measures the 17 label boxes.
+The [manifest](manifest.json) lists the input digests, path and scene locators. The verifier rebuilds the graph in memory, checks the HTML, compares all 38 displayed field pairs with the stored maximum errors, trace changes and bounds, decodes all ten movies and four GIFs and checks the [release hashes](SHA256SUMS). The browser test covers navigation, layout switching, touch input and the camera reset. The [3D audit](audit-3d.cjs) checks the identities and activation times of all 530 connections and 2,104 theorem tips in each layout. It also checks the framing at all 864 camera positions per film and measures the 17 label boxes.
 
 To render the current graph, run the following commands after the checks.
 
@@ -88,6 +95,7 @@ node vector.cjs
 node render.cjs dendrite export 1080 36
 node render.cjs fibers export 1600 36
 node render.cjs pair gif 760
+node render.cjs pair export 1440 18
 node render.cjs loop gif 980
 node render.cjs paper export 1960 30
 node render.cjs portrait export 1080 30

@@ -28,7 +28,7 @@ def location(k):
     src = modules[d["module"]]
     pos = int(src["offset"])
     if d["module"] == "GridPatches":
-        assert src["source"] == "README.md"
+        assert src["source"] == "Proofs.md"
     line = int(d["module_line"] or 1) + pos
     return src["source"] + "#L" + str(line)
 
@@ -50,7 +50,7 @@ def proof(user, prerequisite):
     return []
 
 def link(k):
-    return "[`"+k.removeprefix("DDM.")+"`](../../"+location(k)+")"
+    return "[`"+k.removeprefix("DDM.")+"`](../../"+location(k).replace(".md#L", ".md?plain=1#L")+")"
 
 # Each tuple names the result first and the prerequisite second.
 queries = {
@@ -162,7 +162,7 @@ def rendered():
              "[Mathematical guide](README.md) · [Variable sweeps](VariableSweep.md) · [Krylov transfer](Transfer.md) · [Dependency table](dependencies.csv)", "",
              "Read left to right, from prerequisite to result. Each arrow records a constant used in the next declaration's body. "
              "Breadth-first search selects one shortest path per query. Links go to the source line or, for generated constants without a source range, to the start of their module. "
-             "The `GridPatches` links open the original `Patches` block in the root README.", ""]
+             "The `GridPatches` links open the original `Patches` block in [the proof companion](../../Proofs.md).", ""]
     for title, cases in queries.items():
         lines.extend(["## "+title,""])
         for target, start in cases:

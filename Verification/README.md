@@ -4,7 +4,7 @@
 
 ## Reproduce the checked snapshot
 
-Clone the private repository with its history. Install [elan](https://github.com/leanprover/elan) and Python 3.12 or 3.13. The first run downloads the pinned toolchain, dependencies and required Mathlib cache. From the repository root run
+Clone the repository with its history. Install [elan](https://github.com/leanprover/elan) and Python 3.12 or 3.13. The first run downloads the pinned toolchain, dependencies and required Mathlib cache. From the repository root run
 
 ```sh
 python Scripts/verify.py --cache
@@ -78,3 +78,7 @@ Check `DDM.Rectangle.end_to_end`, `DDM.Stopping.accept`, `DDM.Thin.false_stop`, 
 For the extended results inspect `DDM.Cyclic.halperin`, `DDM.XZ.identity`, `DDM.Samples.blind_grid`, `DDM.SharpDN.dirichlet_neumann` and `DDM.MetricExample.transient`. Also inspect `DDM.Planes.example_slow` for a fixed pair, `DDM.Obstruction.step_three` for the published counterexample and `DDM.Threshold.step_two_insufficient` for the quantified test of Step 2. The [source guide](../References/Classical.md) records which version of each theorem is covered.
 
 A kernel check establishes the formal statement under its assumptions. The mathematical model, correspondence to a paper, mesh generation, floating-point rounding, trained operator behavior and research priority need separate evidence.
+
+## Check the publication files
+
+From the root, run `python Scripts/check_readme.py` and `python Supplements/Atlas/paths.py` with assertions enabled. Both use the standard library. The first checks local targets on the five main reading pages, the figure index, the graph totals and the file hashes in [the media manifest](../Animations/SHA256SUMS). The second checks source hashes, theorem positions and 90 paths through Lean terms. See [the animation audit](../Animations/README.md#reproduce-the-animations) to decode the films and test the camera and browser controls.

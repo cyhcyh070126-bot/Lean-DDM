@@ -310,10 +310,10 @@ function printFrame(cv,f,kind){
   const c=cv.getContext('2d'),project=makeProjection();
   c.save();c.scale(cv.width/w,cv.height/h);bg(c,w,h);
   if(tall||page||arb){
-    const poster=kind==='loop'&&f<.056;
-    const t=sat((f-(kind==='loop'?.056:0))/(kind==='loop'?.84:.92));
+    const poster=kind==='loop'&&f<.105;
+    const t=sat((f-(kind==='loop'?.105:0))/(kind==='loop'?.755:.92));
     const phase=poster?MAX:mix(.32,MAX,t*.64+ease(t)*.36);
-    const lum=poster?1-ease((f-.033)/.023):1;
+    const lum=poster?1-ease((f-.08)/.025):1;
     const scale=tall?1.295:page?.834:1.49;
     const ty=tall?-2:page?-4:0;
     const proj=arb?([x,y])=>[1000-y,500+(x-486)*.762]:tall?([x,y])=>[500+.78*(x-486),y]:project;
@@ -323,7 +323,7 @@ function printFrame(cv,f,kind){
         const [px,py]=p.pts[i],x=w/2+(px-500)*scale,y=h/2+ty+(py-500)*scale;
         return {i,s,x,y,anchor:arb?x:y}
       }).sort((a,b)=>a.anchor-b.anchor);
-      const size=tall?17:arb?16:12.9, gap=arb?184:tall?70:44;
+      const size=tall?17:arb?16:15.5, gap=arb?184:tall?70:44;
       const lower=arb?105:tall?60:51,upper=arb?w-105:tall?h-62:h-64;
       let last=lower-gap;
       rows.forEach(({i,s,x,y,anchor},j)=>{

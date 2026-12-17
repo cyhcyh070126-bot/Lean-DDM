@@ -9,7 +9,7 @@ here=Path(__file__).resolve().parent
 inputs=[Path(s).resolve() for s in sys.argv[1:]]
 if not inputs:raise SystemExit("Supply the SolverBridge replay directory followed by all earlier replay paths.")
 prev=json.loads((inputs[0]/'combined.json').read_bytes())
-md=(root/'README.md').read_text(encoding='utf8')
+md=(root/'Proofs.md').read_text(encoding='utf8')
 base=(root/'Scripts/Audit.lean').read_text(encoding='utf8').split('#print axioms')[0]
 out=Path(tempfile.mkdtemp(prefix='ddm-atlas-'))
 print('Artifacts',out,flush=True)
@@ -170,12 +170,12 @@ for path in sorted((root/'DDM').rglob('*.lean')):
     add('.'.join(path.relative_to(root).with_suffix('').parts),path,0,path.read_text(encoding='utf8'))
 for path in sorted((root/'Supplements').glob('*/*.lean')):
     add(path.stem,path,0,path.read_text(encoding='utf8'))
-for path in [root/'README.md',root/'Supplements/Atlas/KrylovTrace.md',*sorted((root/'Supplements').glob('*/README.md'))]:
+for path in [root/'Proofs.md',root/'Supplements/Atlas/KrylovTrace.md',*sorted((root/'Supplements').glob('*/README.md'))]:
     content=path.read_text(encoding='utf8')
     pattern=r'^'+'\x60'*3+r'(lean(?:4)?(?: \w+)?)\n(module\n.*?)^'+'\x60'*3+'$'
     for found in re.finditer(pattern,content,re.M|re.S):
         tag,code=found.groups()
-        if path==root/'README.md':
+        if path==root/'Proofs.md':
             name=next(m for m,s in modules.items() if s and s[0]==tag)
         else:
             name=tag.split()[1]

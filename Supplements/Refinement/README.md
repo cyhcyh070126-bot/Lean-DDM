@@ -584,7 +584,7 @@ The replay extracts the 53 supplementary modules, checks source hashes, rejects 
 | Merged graph | 2,646 unique kernel declarations, 10,826 distinct non-self ordered pairs, 9,927 with a body reference and 4,827 with a type reference. A further 17 typed self references are recorded separately. A pair can have both kinds. |
 | Axioms observed | Only `propext`, `Classical.choice` and `Quot.sound`. No unproved declarations are counted as completed proofs. |
 
-The graph counts cover the core and this supplementary chain. Other standalone examples embedded only in the main README are outside this export. For example, the replay reads the `Patches` module from the acceleration supplement, using its source hash to distinguish it from an earlier same-name demonstration in the main README.
+The graph counts cover the core and this supplementary chain. Other standalone examples embedded only in the [proof companion](../../Proofs.md) are outside this export. For example, the replay reads the `Patches` module from the acceleration supplement, using its source hash to distinguish it from an earlier same-name demonstration in the [proof companion](../../Proofs.md).
 
 The recorded verification used the pinned, already built core, with successive clean-directory replay batches of 43, 7, 1, 1 and 1 modules. Earlier declarations and their checked source data were retained between batches. The distributed script performs these steps in one run. `dependency_graph.json` uses result-to-prerequisite pairs. `combined.json` and `combined.graphml` export the reverse direction for browsing, with self references recorded separately in the JSON. A topological sort checks the remaining graph. The query above traces the lower estimate from the main theorem to the cell identity. In the diagrams below an arrow points to a prerequisite.
 
@@ -7119,7 +7119,7 @@ import hashlib, json, os, re, subprocess, tempfile
 if not __debug__:
     raise SystemExit("Use Python without -O")
 root = Path.cwd()
-main = (root/"README.md").read_text(encoding="utf8")
+main = (root/"Proofs.md").read_text(encoding="utf8")
 chapter = (root/"Supplements/Equilibration/README.md").read_text(encoding="utf8")
 extra = (root/"Supplements/Acceleration/README.md").read_text(encoding="utf8")
 addition = (root/"Supplements/Inexact/README.md").read_text(encoding="utf8")

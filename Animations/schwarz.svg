@@ -5076,54 +5076,54 @@
 </g></g></g>
 <path d="M471.775 100.723L192 100.723" fill="none" stroke="#80339d" stroke-width="0.63" stroke-linecap="round" opacity="0.64"/>
 <circle cx="192" cy="100.723" r="1.22" fill="#80339d" opacity="1"/>
-<text x="25" y="105.109" font-family="Arial, Helvetica, sans-serif" font-size="12.9" fill="#80339d" text-anchor="start">Energy control</text>
+<text x="25" y="105.993" font-family="Arial, Helvetica, sans-serif" font-size="15.5" fill="#80339d" text-anchor="start">Energy control</text>
 <path d="M515.849 178.249L192 178.249" fill="none" stroke="#55216d" stroke-width="0.63" stroke-linecap="round" opacity="0.64"/>
 <circle cx="192" cy="178.249" r="1.22" fill="#55216d" opacity="1"/>
-<text x="25" y="182.635" font-family="Arial, Helvetica, sans-serif" font-size="12.9" fill="#55216d" text-anchor="start">Neural traces</text>
+<text x="25" y="183.519" font-family="Arial, Helvetica, sans-serif" font-size="15.5" fill="#55216d" text-anchor="start">Neural traces</text>
 <path d="M504.416 332.319L192 332.319" fill="none" stroke="#bb1f56" stroke-width="0.63" stroke-linecap="round" opacity="0.64"/>
 <circle cx="192" cy="332.319" r="1.22" fill="#bb1f56" opacity="1"/>
-<text x="25" y="336.705" font-family="Arial, Helvetica, sans-serif" font-size="12.9" fill="#bb1f56" text-anchor="start">Inexact patches</text>
+<text x="25" y="337.589" font-family="Arial, Helvetica, sans-serif" font-size="15.5" fill="#bb1f56" text-anchor="start">Inexact patches</text>
 <path d="M553.523 381.307L192 381.307" fill="none" stroke="#b21b52" stroke-width="0.63" stroke-linecap="round" opacity="0.64"/>
 <circle cx="192" cy="381.307" r="1.22" fill="#b21b52" opacity="1"/>
-<text x="25" y="385.693" font-family="Arial, Helvetica, sans-serif" font-size="12.9" fill="#b21b52" text-anchor="start">Learned reactions</text>
+<text x="25" y="386.577" font-family="Arial, Helvetica, sans-serif" font-size="15.5" fill="#b21b52" text-anchor="start">Learned reactions</text>
 <path d="M618.186 406.919L192 425.307" fill="none" stroke="#074d67" stroke-width="0.63" stroke-linecap="round" opacity="0.64"/>
 <circle cx="192" cy="425.307" r="1.22" fill="#074d67" opacity="1"/>
-<text x="25" y="429.693" font-family="Arial, Helvetica, sans-serif" font-size="12.9" fill="#074d67" text-anchor="start">Field recovery</text>
+<text x="25" y="430.577" font-family="Arial, Helvetica, sans-serif" font-size="15.5" fill="#074d67" text-anchor="start">Field recovery</text>
 <path d="M554.324 546.636L192 546.636" fill="none" stroke="#074962" stroke-width="0.63" stroke-linecap="round" opacity="0.64"/>
 <circle cx="192" cy="546.636" r="1.22" fill="#074962" opacity="1"/>
-<text x="25" y="551.022" font-family="Arial, Helvetica, sans-serif" font-size="12.9" fill="#074962" text-anchor="start">Subspace correction</text>
+<text x="25" y="551.906" font-family="Arial, Helvetica, sans-serif" font-size="15.5" fill="#074962" text-anchor="start">Subspace correction</text>
 <path d="M480.526 669.579L192 669.579" fill="none" stroke="#441d53" stroke-width="0.63" stroke-linecap="round" opacity="0.64"/>
 <circle cx="192" cy="669.579" r="1.22" fill="#441d53" opacity="1"/>
-<text x="25" y="673.965" font-family="Arial, Helvetica, sans-serif" font-size="12.9" fill="#441d53" text-anchor="start">Substructuring</text>
+<text x="25" y="674.849" font-family="Arial, Helvetica, sans-serif" font-size="15.5" fill="#441d53" text-anchor="start">Substructuring</text>
 <path d="M442.215 776.629L192 776.629" fill="none" stroke="#07506b" stroke-width="0.63" stroke-linecap="round" opacity="0.64"/>
 <circle cx="192" cy="776.629" r="1.22" fill="#07506b" opacity="1"/>
-<text x="25" y="781.015" font-family="Arial, Helvetica, sans-serif" font-size="12.9" fill="#07506b" text-anchor="start">Poisson problem</text>
+<text x="25" y="781.899" font-family="Arial, Helvetica, sans-serif" font-size="15.5" fill="#07506b" text-anchor="start">Poisson problem</text>
 <path d="M462.053 43.196L788 51" fill="none" stroke="#4a205a" stroke-width="0.63" stroke-linecap="round" opacity="0.64"/>
 <circle cx="788" cy="51" r="1.22" fill="#4a205a" opacity="1"/>
-<text x="955" y="55.386" font-family="Arial, Helvetica, sans-serif" font-size="12.9" fill="#4a205a" text-anchor="end">History search</text>
+<text x="955" y="56.27" font-family="Arial, Helvetica, sans-serif" font-size="15.5" fill="#4a205a" text-anchor="end">History search</text>
 <path d="M446.343 87.938L788 119.938" fill="none" stroke="#461e55" stroke-width="0.63" stroke-linecap="round" opacity="0.64"/>
 <circle cx="788" cy="119.938" r="1.22" fill="#461e55" opacity="1"/>
-<text x="955" y="124.324" font-family="Arial, Helvetica, sans-serif" font-size="12.9" fill="#461e55" text-anchor="end">Search subspaces</text>
+<text x="955" y="125.208" font-family="Arial, Helvetica, sans-serif" font-size="15.5" fill="#461e55" text-anchor="end">Search subspaces</text>
 <path d="M477.841 213.329L788 213.329" fill="none" stroke="#712d8c" stroke-width="0.63" stroke-linecap="round" opacity="0.64"/>
 <circle cx="788" cy="213.329" r="1.22" fill="#712d8c" opacity="1"/>
-<text x="955" y="217.715" font-family="Arial, Helvetica, sans-serif" font-size="12.9" fill="#712d8c" text-anchor="end">Thin overlap</text>
+<text x="955" y="218.599" font-family="Arial, Helvetica, sans-serif" font-size="15.5" fill="#712d8c" text-anchor="end">Thin overlap</text>
 <path d="M277.122 239.596L788 257.329" fill="none" stroke="#5b2474" stroke-width="0.63" stroke-linecap="round" opacity="0.64"/>
 <circle cx="788" cy="257.329" r="1.22" fill="#5b2474" opacity="1"/>
-<text x="955" y="261.715" font-family="Arial, Helvetica, sans-serif" font-size="12.9" fill="#5b2474" text-anchor="end">Robin transmission</text>
+<text x="955" y="262.599" font-family="Arial, Helvetica, sans-serif" font-size="15.5" fill="#5b2474" text-anchor="end">Robin transmission</text>
 <path d="M420.918 450.451L788 450.451" fill="none" stroke="#065571" stroke-width="0.63" stroke-linecap="round" opacity="0.64"/>
 <circle cx="788" cy="450.451" r="1.22" fill="#065571" opacity="1"/>
-<text x="955" y="454.837" font-family="Arial, Helvetica, sans-serif" font-size="12.9" fill="#065571" text-anchor="end">Nonlinear coupling</text>
+<text x="955" y="455.721" font-family="Arial, Helvetica, sans-serif" font-size="15.5" fill="#065571" text-anchor="end">Nonlinear coupling</text>
 <path d="M522.995 580.096L788 580.096" fill="none" stroke="#461e55" stroke-width="0.63" stroke-linecap="round" opacity="0.64"/>
 <circle cx="788" cy="580.096" r="1.22" fill="#461e55" opacity="1"/>
-<text x="955" y="584.482" font-family="Arial, Helvetica, sans-serif" font-size="12.9" fill="#461e55" text-anchor="end">Mortar transfer</text>
+<text x="955" y="585.366" font-family="Arial, Helvetica, sans-serif" font-size="15.5" fill="#461e55" text-anchor="end">Mortar transfer</text>
 <path d="M402.689 621.848L788 624.096" fill="none" stroke="#056a8c" stroke-width="0.63" stroke-linecap="round" opacity="0.64"/>
 <circle cx="788" cy="624.096" r="1.22" fill="#056a8c" opacity="1"/>
-<text x="955" y="628.482" font-family="Arial, Helvetica, sans-serif" font-size="12.9" fill="#056a8c" text-anchor="end">Optimal relaxation</text>
+<text x="955" y="629.366" font-family="Arial, Helvetica, sans-serif" font-size="15.5" fill="#056a8c" text-anchor="end">Optimal relaxation</text>
 <path d="M438.582 714.891L788 714.891" fill="none" stroke="#074c65" stroke-width="0.63" stroke-linecap="round" opacity="0.64"/>
 <circle cx="788" cy="714.891" r="1.22" fill="#074c65" opacity="1"/>
-<text x="955" y="719.277" font-family="Arial, Helvetica, sans-serif" font-size="12.9" fill="#074c65" text-anchor="end">Schwarz exchange</text>
+<text x="955" y="720.161" font-family="Arial, Helvetica, sans-serif" font-size="15.5" fill="#074c65" text-anchor="end">Schwarz exchange</text>
 <path d="M421.292 803.804L788 791" fill="none" stroke="#4c215b" stroke-width="0.63" stroke-linecap="round" opacity="0.64"/>
 <circle cx="788" cy="791" r="1.22" fill="#4c215b" opacity="1"/>
-<text x="955" y="795.386" font-family="Arial, Helvetica, sans-serif" font-size="12.9" fill="#4c215b" text-anchor="end">Schur complement</text>
+<text x="955" y="796.27" font-family="Arial, Helvetica, sans-serif" font-size="15.5" fill="#4c215b" text-anchor="end">Schur complement</text>
 </g>
 </svg>

@@ -29,7 +29,7 @@ flowchart TD
 
 [Schwarz's 1870 paper](../Recovery/Sources.md#schwarz) starts from local Dirichlet problems. On two overlapping patches, solve the first problem using the old trace from its neighbor. Transfer the new trace to the second patch. A fixed point is useful only after proving that the two solutions agree in the overlap and that their union solves the boundary problem.
 
-For rectangles, follow [`Dirichlet.well_posed`](../../DDM/Dirichlet.lean#L85), [`Maximum.compare_abs`](../../DDM/Maximum.lean#L120) and [`Rectangle.end_to_end`](../../DDM/Rectangle.lean#L96). For a curved example, [`DiskSquare.classical`](../../README.md#L4411) reaches both [`Disk.analytic`](../../README.md#L3442) and [`DiskSquare.contraction`](../../README.md#L3770). In the latter model, an input discrepancy bounded by $M$ on the square gives an output discrepancy at most $M/2$ after one complete exchange.
+For rectangles, follow [`Dirichlet.well_posed`](../../DDM/Dirichlet.lean#L85), [`Maximum.compare_abs`](../../DDM/Maximum.lean#L120) and [`Rectangle.end_to_end`](../../DDM/Rectangle.lean#L96). For a curved example, [`DiskSquare.classical`](../../Proofs.md?plain=1#L4411) reaches both [`Disk.analytic`](../../Proofs.md?plain=1#L3442) and [`DiskSquare.contraction`](../../Proofs.md?plain=1#L3770). In the latter model, an input discrepancy bounded by $M$ on the square gives an output discrepancy at most $M/2$ after one complete exchange.
 
 There is a separate numerical question. When the factor $q$ approaches one, an update of size $M$ can permit an error as large as the geometric bound $M/(1-q)$. Read [`Stopping.certificate`](../../DDM/Stopping.lean#L34) alongside [`Thin.false_stop`](../../DDM/Thin.lean#L89). The latter constructs a thin-overlap obstruction to using a raw increment as a geometry-independent test.
 
@@ -43,7 +43,7 @@ $$
 \|e\|^2=\|(I-P_i)e\|^2+\|P_i e\|^2.
 $$
 
-See [`Projection.energy`](../../DDM/Projection.lean#L64), [`Projection.cea`](../../DDM/Projection.lean#L36) and [`Cyclic.halperin`](../../DDM/Cyclic.lean#L203). The latter concerns convergence of a fixed cyclic product. A uniform geometric bound requires more information. For two spaces [`Sharp.schwarz`](../../README.md#L1825) gives the norm distance to the limiting projection after $n+1$ cycles as $c^{2n+1}$ with a least angle bound $c$. The case $c=1$ explains why a strong limit and an operator-norm rate must be distinguished.
+See [`Projection.energy`](../../DDM/Projection.lean#L64), [`Projection.cea`](../../DDM/Projection.lean#L36) and [`Cyclic.halperin`](../../DDM/Cyclic.lean#L203). The latter concerns convergence of a fixed cyclic product. A uniform geometric bound requires more information. For two spaces [`Sharp.schwarz`](../../Proofs.md?plain=1#L1825) gives the norm distance to the limiting projection after $n+1$ cycles as $c^{2n+1}$ with a least angle bound $c$. The case $c=1$ explains why a strong limit and an operator-norm rate must be distinguished.
 
 ## 3. Overlap, coarse spaces and order
 
@@ -53,7 +53,7 @@ $$
 \|S\|^2=1-\frac{1}{1+c_*}.
 $$
 
-The general local-map convention in [`InexactXZ.identity`](../../README.md#L8045) absorbs the first $1$ into its cost. [`InexactXZ.exact_budget`](../../README.md#L8142) proves the translation. See [`Projection.additive_converge`](../../DDM/Stable.lean#L46) for a parallel correction and [`Many.sequential_bound`](../../DDM/Many.lean#L140) for a successive sweep. In the finite chain model [`Chain.worst_orbit`](../../README.md#L7459) exhibits an initial error attaining the decay law. The two-level form in [`Chain.two_bound`](../../README.md#L6991) lies between one and two times the energy on the specified mean-zero space. General multilevel estimates still need their own stable decomposition and overlap constants.
+The general local-map convention in [`InexactXZ.identity`](../../Proofs.md?plain=1#L8045) absorbs the first $1$ into its cost. [`InexactXZ.exact_budget`](../../Proofs.md?plain=1#L8142) proves the translation. See [`Projection.additive_converge`](../../DDM/Stable.lean#L46) for a parallel correction and [`Many.sequential_bound`](../../DDM/Many.lean#L140) for a successive sweep. In the finite chain model [`Chain.worst_orbit`](../../Proofs.md?plain=1#L7459) exhibits an initial error attaining the decay law. The two-level form in [`Chain.two_bound`](../../Proofs.md?plain=1#L6991) lies between one and two times the energy on the specified mean-zero space. General multilevel estimates still need their own stable decomposition and overlap constants.
 
 **A direct connection to changing solvers.** [The variable-sweep theorem](VariableSweep.md) allows different visit lists, linear reference propagators and realized local errors on successive sweeps. With one common inexact cost bound $C$, the errors satisfy
 
@@ -62,7 +62,7 @@ x_{n+1}=S_nx_n+D_n,\quad \|S_n\|^2\leq1-1/C,\qquad
 x_n\to0\ \Longleftrightarrow\ D_n\to0.
 $$
 
-Here $D_n$ sums local errors after transport by the remaining corrections. Run the query below to trace [`VariableSweep.limit_iff`](../../Supplements/Atlas/VariableSweep.lean#L54) through the inexact cost proof to the original energy identity. This proof uses [`InexactXZ.norm_iff`](../../README.md#L7926) directly. The exact XZ norm formula is a related result.
+Here $D_n$ sums local errors after transport by the remaining corrections. Run the query below to trace [`VariableSweep.limit_iff`](../../Supplements/Atlas/VariableSweep.lean#L54) through the inexact cost proof to the original energy identity. This proof uses [`InexactXZ.norm_iff`](../../Proofs.md?plain=1#L7926) directly. The exact XZ norm formula is a related result.
 
 ## 4. Disjoint interiors and a shared interface
 
@@ -82,7 +82,7 @@ $$
 q_*=\frac{b-a}{b+a}.
 $$
 
-For a different exchange law, compare [`Transmission.nn_range`](../../DDM/Transmission.lean#L189) and [`Modes.robin_optimum`](../../DDM/Modes.lean#L83). The model hypotheses change with the transmission conditions. [FETI](https://doi.org/10.1002/nme.1620320604) and [BDDC](https://doi.org/10.1137/S1064827502412887) motivate different constraints and coarse solves. [`Averaging.schur_transfer`](../../README.md#L8979) and [`Scaling.certified`](../../Supplements/Schur/README.md#L1827) treat particular component estimates. A complete condition-number theory for general FETI and BDDC discretizations is open in this project.
+For a different exchange law, compare [`Transmission.nn_range`](../../DDM/Transmission.lean#L189) and [`Modes.robin_optimum`](../../DDM/Modes.lean#L83). The model hypotheses change with the transmission conditions. [FETI](https://doi.org/10.1002/nme.1620320604) and [BDDC](https://doi.org/10.1137/S1064827502412887) motivate different constraints and coarse solves. [`Averaging.schur_transfer`](../../Proofs.md?plain=1#L8979) and [`Scaling.certified`](../../Supplements/Schur/README.md#L1827) treat particular component estimates. A complete condition-number theory for general FETI and BDDC discretizations is open in this project.
 
 ## 5. Schwarz inside an outer solver
 
@@ -130,7 +130,7 @@ python Supplements/Atlas/paths.py DDM.VariableSweep.limit_iff DDM.Projection.ene
 python Supplements/Atlas/paths.py DDM.KrylovTrace.different
 ```
 
-The root README and the acceleration chapter both called unrelated results `DDM.Patches.local_energy`. In the extracted grid source we change only the six namespace openings and their matching ends from `DDM.Patches` to `DDM.GridPatches`. The grid proof concerns a projected chain energy. The acceleration proof concerns a local solve and a full residual. Both are checked in the same environment. Their original source blocks remain intact.
+The [proof companion](../../Proofs.md) and the acceleration chapter both called unrelated results `DDM.Patches.local_energy`. In the extracted grid source we change only the six namespace openings and their matching ends from `DDM.Patches` to `DDM.GridPatches`. The grid proof concerns a projected chain energy. The acceleration proof concerns a local solve and a full residual. Both are checked in the same environment. Their original source blocks remain intact.
 
 ### Rebuild the combined environment
 

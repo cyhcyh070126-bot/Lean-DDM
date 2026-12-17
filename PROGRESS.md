@@ -1,5 +1,13 @@
 # Lean-DDM research log
 
+## 2026-12-17 · A common source for the 3D graph and the proof companion
+
+[Home](README.md) · [Combined graph](Animations/README.md) · [Figures](FIGURES.md) · [Proof companion](Proofs.md)
+
+- Moved the five embedded modules from the project overview to the companion. All five block hashes and source line numbers are unchanged. Updated the replay scripts, the source map and links in the explorer. The declaration and dependency tables are unchanged.
+- Rendered both rotating layouts and the labeled films from the same 154 modules. The tree and folded views use identical sets of 530 module connections and 2,104 theorem tips. The new side-by-side film lets readers compare their geometry at the same angle.
+- The proof examples and numerical results on the landing page come from earlier entries below. This revision adds no mathematical claims. Recheck the source hashes and 90 paths with `python Supplements/Atlas/paths.py` and the media with `python Animations/verify.py`. See [animation tests](Animations/README.md#reproduce-the-animations) for the browser and camera checks.
+
 ## 2026-12-17 · Nonlinear fields and the small-load limit
 
 [Problem, proofs and data](Supplements/Atlas/NonlinearLift.md) · [Field comparison](Supplements/Atlas/nonlinear.svg) · [Full replay log](Supplements/Atlas/verification.txt)

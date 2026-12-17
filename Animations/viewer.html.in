@@ -226,8 +226,8 @@ if(!location.search.includes('render')) {
    $('formula').textContent=stop>=0?S[stop].eq:'';
    $('insight').textContent=stop>=0?S[stop].read:M[m].m+'  ·  '+M[m].n+' source-located theorem records';
    let a=document.createElement('a');a.textContent=M[m].src.split('/').pop()+(n?'  ·  line '+n:'  ·  module')+'  ↗';
-   const rev=['NonlinearLift','SmallLoad'].includes(M[m].m)?'main':'6f039bd46e76c7888fea789ed2948753dbda0438';
-   a.href='https://github.com/cyhcyh070126-bot/Lean-DDM/blob/'+rev+'/'+M[m].src+(n?'#L'+n:'');
+   const rev=M[m].src==='Proofs.md'?'main':'5de9bd38e75c9ce8832a389529e859d066ce4a31';
+   a.href='https://github.com/cyhcyh070126-bot/Lean-DDM/blob/'+rev+'/'+M[m].src+(n&&M[m].src.endsWith('.md')?'?plain=1':'')+(n?'#L'+n:'');
    a.target='_blank';a.rel='noreferrer noopener';a.className='ref';$('location').replaceChildren(a);
    $('source').textContent=D.snippets[id]||'';$('source').hidden=!D.snippets[id];
    mode=0;links();$('details').scrollTop=0;
