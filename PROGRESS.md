@@ -1,5 +1,10 @@
 # Lean-DDM research log
 
+## 2026-12-17 · One graph for all 18 theory labels
+
+- The [overview](README.md) places 18 labels around a single graph. Each module and each theorem with a source location appears once. The dark path follows 17 existing dependencies from `DDM.Schur` to `WindowDN`. All 14 root modules remain in the graph.
+- The [renderer](Animations/poster.cjs) checks the path, the module edges, the theorem tips and the label positions on both screen sizes. The [source index](Animations/README.md#theory-labels) follows the labels on each side. Proofs, numerical records and films are unchanged.
+
 ## 2026-12-17 · Static proof graph on the landing page
 
 - Rendered the opening view at 1920 × 960 for desktop and 960 × 1344 for phones. Both images retain the 18 theory labels. The [gallery](FIGURES.md#proof-graphs) keeps the original animations and rendering instructions.

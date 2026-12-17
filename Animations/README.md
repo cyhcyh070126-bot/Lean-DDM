@@ -16,15 +16,15 @@ The two layouts follow the presentation of the [MIT LAMM 3D atlas](https://githu
 
 ## Theory labels
 
-The colored leaders follow the same 18 modules throughout the rotation. Read the table from top to bottom to locate a label, or start at the bottom for the Poisson equation and Schur complement. On a phone the tree appears above the folded graph. Each link opens one theorem in the indicated module. The lines joining text to dots are annotations. Only the curves between modules represent dependencies.
+The [static graph](../README.md) shows all 18 labels on one drawing. Each column below follows one side of the graph from top to bottom. Select a label to open a theorem in that module. Straight lines connect labels to modules. Curves between modules show dependencies. The rotating film splits these labels across two views.
 
-| Tree | Folded graph |
+| Left labels | Right labels |
 |---|---|
 | [Hybrid solvers](../Supplements/Refinement/README.md?plain=1#L1889) | [History search](../Supplements/SolverBridge/WindowDN.lean#L41) |
-| [Neural traces](../Supplements/Refinement/README.md?plain=1#L1287) | [Thin overlap](../DDM/Thin.lean#L89) |
-| [Stopping criterion](../DDM/Stopping.lean#L34) | [Robin transmission](../DDM/Robin.lean#L105) |
-| [Dirichlet problem](../DDM/Dirichlet.lean#L85) | [Inexact sweeps](../Supplements/Atlas/VariableSweep.lean#L54) |
-| [Alternating Schwarz](../DDM/Alternating.lean#L117) | [Nonlinear residual](../Supplements/Atlas/NonlinearLift.lean#L261) |
+| [Stopping criterion](../DDM/Stopping.lean#L34) | [Neural traces](../Supplements/Refinement/README.md?plain=1#L1287) |
+| [Robin transmission](../DDM/Robin.lean#L105) | [Thin overlap](../DDM/Thin.lean#L89) |
+| [Inexact sweeps](../Supplements/Atlas/VariableSweep.lean#L54) | [Dirichlet problem](../DDM/Dirichlet.lean#L85) |
+| [Nonlinear residual](../Supplements/Atlas/NonlinearLift.lean#L261) | [Alternating Schwarz](../DDM/Alternating.lean#L117) |
 | [Maximum principle](../DDM/Maximum.lean#L120) | [Xu–Zikatanov identity](../DDM/XZ.lean#L333) |
 | [Additive Schwarz](../DDM/Stable.lean#L46) | [Mortar transfer](../Supplements/Interfaces/README.md?plain=1#L799) |
 | [Galerkin method](../DDM/Projection.lean#L30) | [Dirichlet–Neumann](../DDM/SharpDN.lean#L269) |
@@ -94,7 +94,15 @@ The left solve takes the current trace, the right solve takes its return value, 
 
 ## Reproduce the animations
 
-Run in this directory with Python 3.13, Node.js 24, Chromium and FFmpeg 7.1 with libx264 and libwebp_anim. The renderer uses Playwright Core. Set `FFMPEG` to the executable if it is outside your search path.
+For the [static graph](poster.cjs) alone, run these commands in `Animations` with Node.js 24. Playwright renders the graph in Chromium and Sharp compresses the PNGs. The desktop and phone images use the same coordinates with different horizontal and vertical scales.
+
+```sh
+npm install --no-save --no-package-lock playwright-core@1.62.1 sharp@0.35.5
+npx playwright-core install chromium
+node poster.cjs
+```
+
+For the films, run in this directory with Python 3.13, Node.js 24, Chromium and FFmpeg 7.1 with libx264 and libwebp_anim. The renderer uses Playwright Core. Set `FFMPEG` to the executable if it is outside your search path.
 
 ```sh
 python -m pip install -r ../Figures/requirements.txt Pillow==12.0.0

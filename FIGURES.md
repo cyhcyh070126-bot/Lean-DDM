@@ -24,7 +24,14 @@ The following CSV files contain numerical histories for the figures. Errors are 
 
 ## Proof graphs
 
-[![The labeled Lean graph grows from Schur condensation to a search over earlier interface steps.](Animations/schwarz.gif)](Animations/schwarz.svg)
+<p align="center">
+  <a href="assets/readme/proof-graph.png">
+    <picture>
+      <source media="(max-width: 680px)" srcset="assets/readme/proof-graph-mobile.png">
+      <img src="assets/readme/proof-graph.png" width="900" alt="A single Lean dependency graph with 18 labels. The Poisson equation and Schur complement appear at the base, Schwarz methods in the middle and hybrid solvers at the top.">
+    </picture>
+  </a>
+</p>
 
 **Read from bottom to top.** The highlighted chain crosses 18 modules. Each connection groups references between two modules. The short branches ending in dots attach individual theorem records to the module that contains them. To inspect an actual sequence of proof steps, follow a [path through proof terms](Supplements/Atlas/Paths.md).
 
@@ -38,7 +45,7 @@ The following CSV files contain numerical histories for the figures. Errors are 
 | Interactive 3D | [Save the explorer](Animations/explorer.html?raw=1) | [Search by name, then follow definitions and proofs](Supplements/Atlas/README.md#how-to-audit-a-claim) |
 | Original core | [Module tree](Website/atlas.svg) · [Core explorer](Website/index.html?raw=1) | [Imports in the original 51 modules](GRAPH_SPEC.md) |
 
-To reproduce the two static views, run `node render.cjs pair preview 1920 0` and `node render.cjs stacked preview 960 0` in [Animations](Animations/README.md#reproduce-the-animations). The outputs `pair0.png` and `stacked0.png` correspond to the desktop and phone versions.
+To reproduce the static graph, follow the [setup instructions](Animations/README.md#reproduce-the-animations) and run `node poster.cjs` in `Animations`. The [renderer](Animations/poster.cjs) checks module dependencies, theorem coverage and the highlighted path before writing the desktop and phone PNGs.
 
 ## The first exchange
 

@@ -7,10 +7,12 @@ From the Dirichlet problem to Schwarz iteration and coupled finite element solve
   <a href="assets/readme/proof-graph.png">
     <picture>
       <source media="(max-width: 680px)" srcset="assets/readme/proof-graph-mobile.png">
-      <img src="assets/readme/proof-graph.png" width="900" alt="Two views of the same Lean proof graph with 18 labels, from the Poisson equation and Schur complement to Schwarz methods and hybrid solvers.">
+      <img src="assets/readme/proof-graph.png" width="900" alt="A single Lean dependency graph with 18 labels. The Poisson equation and Schur complement appear at the base, Schwarz methods in the middle and hybrid solvers at the top.">
     </picture>
   </a>
 </p>
+
+<p align="center"><em>Follow the dark branch from the Schur complement at the bottom to a search over past interface updates at the top.</em></p>
 
 <p align="center">
   <a href="Animations/orbit.mp4">3D film · 60 fps</a> &nbsp;·&nbsp;
@@ -25,7 +27,7 @@ For [overlapping rectangles](#when-can-schwarz-iteration-stop), Lean proves a fi
 
 [Model](#the-model) · [Theorems](#what-is-proved) · [Numerical experiments](#numerical-experiments) · [Figures and data](FIGURES.md#numerical-records) · [Reproduction](#reproduce-the-results)
 
-The two views above show the same **154 modules**, 530 directed connections and 2,104 theorem records with source locations. The dark branch follows a path through Schur elimination. Explore the [14 root modules](Foundations.md#root-modules), follow [90 proof paths](Supplements/Atlas/Paths.md) or open the [derivations and code](Proofs.md).
+The graph shows **154 modules** and 530 directed dependencies between them. The fine branches end at 2,104 theorems with source locations. Explore the [14 root modules](Foundations.md#root-modules), follow [90 proof paths](Supplements/Atlas/Paths.md) or open the [derivations and code](Proofs.md).
 
 ## The model
 
