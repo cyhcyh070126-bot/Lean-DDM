@@ -36,6 +36,14 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
   await p.waitForTimeout(160);await p.click('#reset');await p.waitForTimeout(180);
   const [x,y]=await p.evaluate(()=>{let n=D.nodes[D.stops[0].mod];const {width:w,height:h}=document.getElementById('map').getBoundingClientRect();
     const a=Math.min(w/904,(h-151)/947);return [w/2+(n.p[0]-500)*a,h/2-20+(n.p[1]-500)*a]});
+  // A zoom in and out over the same trace must leave that trace under the pointer.
+  await p.mouse.move(x+r.x,y+r.y);await p.waitForTimeout(80);
+  assert.match(await p.innerText('#tip'),/DDM\.Schur +·/);
+  for(const delta of [-120,120,-120,120]){
+    await p.mouse.wheel(0,delta);await p.waitForTimeout(100);
+    await p.mouse.move(x+r.x+1,y+r.y);await p.mouse.move(x+r.x,y+r.y);
+    assert.match(await p.innerText('#tip'),/DDM\.Schur +·/);
+  }
   await p.mouse.click(x+r.x,y+r.y);
   assert.equal(await p.innerText('#key'),'DDM.Schur.condensation');
   await p.setViewportSize({width:390,height:844});await p.waitForTimeout(160);

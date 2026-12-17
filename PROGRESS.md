@@ -1,5 +1,10 @@
 # Lean-DDM research log
 
+## 2026-12-17 · White-background proof graph
+
+- Added a [vector figure](Animations/schwarz.svg), [five white-background films](Animations/README.md) and a short loop to the README. The full graph, portrait and landscape views show the dependency order. The two close-up films use a single concept heading at each of eight stops. The [dark film](Animations/cinema.mp4) retains the equations.
+- Checked the 17 label margins in the SVG and its 2,620 paths, including 17 second strokes on the highlighted path and 17 label leaders. Verified frame counts, timing and decoding, the shared graph, file hashes, and cursor position after zooming in and out. The graph tables, Lean sources and proof locations remain unchanged.
+
 ## 2026-12-17 · Schwarz proofs and finite element sweeps in motion
 
 [Film, portrait and offline explorer](Animations/README.md) · [Graph inputs and camera stops](Animations/manifest.json) · [Overlap comparison](Animations/README.md#two-overlap-widths)

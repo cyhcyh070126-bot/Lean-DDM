@@ -1,8 +1,18 @@
 # From Schur elimination to accelerated interface solves
 
-[**Watch the 40 s film**](cinema.mp4) · [Portrait cut, 18 s](portrait.mp4) · [Download the interactive graph](explorer.html?raw=1) · [Compare two overlaps](#two-overlap-widths)
+[![The Lean-DDM graph grows from Schur condensation at the bottom to a guarded history search at the top.](schwarz.gif)](dendrite.mp4)
 
-[![A branching Lean dependency graph grows beside close-ups of eight results on domain decomposition.](proof.gif)](cinema.mp4)
+[**Watch the full graph**](dendrite.mp4) · [Vector figure](schwarz.svg) · [Download the interactive graph](explorer.html?raw=1) · [Compare two overlaps](#two-overlap-widths)
+
+| White background | View | Duration |
+|---|---|---|
+| [Full graph](dendrite.mp4) | 1960 × 1710, with 17 labeled concepts | 30 s |
+| [Portrait](vertical.mp4) | 1080 × 1350, with labels along both margins | 30 s |
+| [Landscape](horizontal.mp4) | 1600 × 900, from left to right | 30 s |
+| [Overview and detail](detail.mp4) | 1920 × 1080, with one concept heading under each close-up | 36 s |
+| [Full-screen close-ups](travel.mp4) | 1920 × 1080, with a continuous camera move through eight results | 36 s |
+
+The GIF previews the complete figure, then replays the growth in 24 seconds. The dark edition includes [a film with formulas](cinema.mp4), [a portrait view](portrait.mp4) and [a looping preview](proof.gif).
 
 **Try it offline.** Save [explorer.html](explorer.html?raw=1) and open the file in a browser. Choose **Replay** or drag the timeline. Rotate the graph by dragging it. Search for `DDM.TraceRecovery.exact_error`, then follow its users to see which proofs need the reconstruction identity. The file includes theorem excerpts and references. Opening a full source on GitHub requires repository access.
 
@@ -10,15 +20,15 @@
 
 The [export](../Supplements/Atlas/) at [49f7fd49](https://github.com/cyhcyh070126-bot/Lean-DDM/tree/49f7fd49eaf0df412fad3979f1ab87f070ef29b5) contains **4,516 declarations** and **18,289 distinct direct references** between different declarations. A reference may occur in the type, the body or both. The explorer retains those distinctions.
 
-- **150 large points** represent source modules. **519 directed connections** group references across modules, from prerequisite to user. The white path follows 17 of these connections across 18 modules. It is one longest path at this resolution.
+- **150 large points** represent source modules. **519 directed connections** group references across modules, from prerequisite to user. The deep purple path on white paper follows 17 of these connections across 18 modules. It is one longest path at this resolution.
 - **2,067 small tips** mark theorem records with a source position. A short stem associates a theorem with its module. Intra-module dependencies remain accessible through the declaration panel.
 - Growth follows a topological ordering of modules. Color and spatial depth help separate nearby branches. The eight close-ups visit several branches. Consecutive scenes need not depend on one another.
 
-The split screen, progressive growth and portrait view take inspiration from [MIT LAMM’s multiscale fracture visualization](https://github.com/lamm-mit/multiscale-fracture-lean/blob/6f32aaf17294dfb8ec21b880b705d37b4b0c9917/viz/animation/README.md). The layout, drawing code, camera motion and data here are specific to Lean-DDM.
+The progressive views, borderless close-ups and full-screen camera moves follow the formats described in [MIT LAMM’s multiscale fracture visualization](https://github.com/lamm-mit/multiscale-fracture-lean/blob/6f32aaf17294dfb8ec21b880b705d37b4b0c9917/viz/animation/README.md). The layout, drawing code, camera motion and data here are specific to Lean-DDM.
 
-## Eight results in the film
+## Eight results in the close-ups
 
-The displayed formulas abbreviate the results. Follow each source link for the hypotheses and proof.
+The white films show the concept headings. The explorer and the dark film include abbreviated formulas. Follow each source link for the hypotheses and proof.
 
 | Scene | Question | Lean declaration |
 |---|---|---|
@@ -55,16 +65,23 @@ python verify.py
 node test.cjs
 ```
 
-The [manifest](manifest.json) lists the input digests, path and scene locators. The verifier rebuilds the graph in memory, checks the HTML, compares all 38 displayed field pairs with the stored maximum errors, trace changes and bounds, decodes both movies and GIFs and checks the [release hashes](SHA256SUMS). The browser test exercises navigation and layout at desktop and phone widths.
+The [manifest](manifest.json) lists the input digests, path and scene locators. The verifier rebuilds the graph in memory, checks the HTML, compares all 38 displayed field pairs with the stored maximum errors, trace changes and bounds, decodes all seven movies and three GIFs and checks the [release hashes](SHA256SUMS). The browser test exercises navigation and layout at desktop and phone widths.
 
 To render fresh copies, run the following commands after the checks.
 
 ```sh
 python build.py
-node render.cjs cinema export 1920 40
-node render.cjs portrait export 1120 18
-node render.cjs cinema gif 832
+node vector.cjs
+node render.cjs loop gif 980
+node render.cjs paper export 1960 30
+node render.cjs portrait export 1080 30
+node render.cjs landscape export 1600 30
+node render.cjs detail export 1920 36
+node render.cjs travel export 1920 36
+node render.cjs dark-cinema export 1920 40
+node render.cjs dark-portrait export 1120 18
+node render.cjs dark-cinema gif 832
 python sweeps.py
 ```
 
-The layout uses a fixed seed. Platform fonts, rasterization and video encoders can change the output bytes. The published hashes identify these exports. When updating the Lean snapshot, review source links, captions, module levels and the camera path before replacing the media and hashes.
+The SVG uses the same drawing commands as the last frame of the full graph. Its exporter checks the path count and reserves clear space for all 17 labels. The layout uses a fixed seed. Platform fonts, rasterization and video encoders can change the output bytes. The published hashes identify these exports. When updating the Lean snapshot, review source links, captions, module levels and the camera path before replacing the media and hashes.

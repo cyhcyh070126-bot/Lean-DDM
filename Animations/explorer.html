@@ -32,6 +32,24 @@ pre{background:#040b14;border-left:2px solid var(--a);padding:12px;max-height:17
 details{font-size:13px;color:#acbdd2}summary{cursor:pointer;color:#cae2fa}
 @media(max-width:1030px){#hint{display:none}.headline{font-size:18px}}
 @media(max-width:760px){header{padding:0 14px;height:60px}.brand{font-size:12px;white-space:nowrap}.headline,#headsep{display:none}.find input{font-size:14px}main{display:flex;flex-direction:column;height:auto}#sky{height:63dvh;min-height:410px}aside{border-left:0;border-top:1px solid #1e3448;padding:20px 18px;overflow:visible}nav{bottom:10px;left:10px;right:10px;padding:7px;gap:6px}nav button{font-size:13px;padding:5px 7px}#play{width:61px}.controls{top:8px;right:10px}.controls button{font-size:14px;padding:4px 8px}#count{font-size:12px}#results{right:-6px;width:94vw}}
+body{background:white;color:#27172f;color-scheme:light;--a:#552069}
+header,aside,#results{background:#fff;border-color:#e0dce4}
+.brand{color:#54216a}
+button,select,.find input{border-color:#d5cddc;color:#261731}
+.find input,pre{background:#f9f7fb}
+button:hover,button[aria-pressed=true]{background:#f2eaf6;border-color:#b796c9}
+button:focus-visible,a:focus-visible{outline-color:#602779}
+input::placeholder,#hint,.small,#adj small,#results small,details{color:#635969}
+.controls button,nav button,nav{background:#ffffffed;border-color:#ddd6e3}
+.controls button:hover,nav button:hover,.controls button[aria-pressed=true]{background:#f2eaf6}
+nav input{accent-color:#5f2874}
+a,#play,summary{color:#63207a}
+#count,h2,pre,#adj button,#results button{color:#271634}
+p{color:#433b49}
+#adj button+button,hr{border-color:#e0dce4}
+aside{scrollbar-color:#c9bbd0 #fff}
+#results{box-shadow:0 10px 40px #3817441a}
+#tip{background:#fff;border-color:#cebcd9;color:#33183e;box-shadow:0 4px 22px #2715311a}
 </style></head>
 <body><header><div class="row"><span class="brand">LEAN–DDM</span><span id="headsep" class="small"> / </span><span class="headline">Schwarz methods</span></div>
 <div class="find"><input type="search" autocomplete="off" aria-label="Search Lean declarations" id="search" placeholder="Search 4,516 declarations…"><div id="results" hidden></div></div></header>
@@ -51,7 +69,7 @@ details{font-size:13px;color:#acbdd2}summary{cursor:pointer;color:#cae2fa}
 <hr><div class="eyebrow">Direct references</div><p class="small">Select a declaration to follow a link in its type or proof body.</p>
 <div class="row" id="tabs"></div><div id="adj"></div>
 <hr><details><summary>Reading the tree</summary>
-<p>Large points are source modules. An arc groups actual references from one module to another. Small tips mark theorem records with source positions. Each short stem denotes membership in a module. The white route is one longest path of module references.</p>
+<p>Large points are source modules. An arc groups actual references from one module to another. Small tips mark theorem records with source positions. Each short stem denotes membership in a module. The deep plum route is one longest path of module references.</p>
 <p>Growth follows a topological order. Branch color and depth help distinguish neighboring modules. The tour visits eight results across distinct branches. It does not replay the sequence of tactics or the editing history.</p>
 <p>Every declaration in the audited table is searchable, including generated lemmas and definitions. Only theorems with a source position have their own tips. Entries without a source position open their module. The preview shows source lines beginning at the declaration. Use the source link for all hypotheses and proof steps.</p>
 <p>All data remain offline. Following a source link opens the private GitHub repository.</p>
@@ -70,25 +88,60 @@ function hue(x){
   const k=sat(x)*8.999;
   return blend(colors[k|0],colors[(k|0)+1],k%1)
 }
-const nodeColor=M.map(({p:[x,y,z],d,s})=>hue(.02+(1-y/990)*.89+(x-500)*.00046+z*.00021));
+// White-paper edition. Keep membership and dependency IDs shared across exports.
+const paper=!location.search.includes('render&dark');
+function bow(t){return 500+62*sin((t-.12)*6.84)-14*sin(11*t+.7)-28}
+function spread(t){return .70*Math.pow(sat(Math.sin(PI*(.016+.978*t))),.38)}
+if(paper){
+  const spine=M.map((m,i)=>i).filter(i=>A.some(a=>a[3]&&(a[0]===i||a[1]===i)));
+  const xs=M.map(m=>m.p[0]);
+  M.forEach((m,i)=>{
+    const t=m.d/D.h,axis=spine.find(k=>M[k].d===m.d),on=i===axis;
+    m.p[0]=bow(t)+spread(t)*(xs[i]-xs[axis])+(on?0:13*sin(7*i)+15*sin(i*2.3));
+    m.p[1]=on?956-912*t:Math.max(84,Math.min(926,500+(m.p[1]-500)*1.012+11*Math.sin(7.5*i)));
+    m.p[2]*=.74
+  });
+  L.forEach((l,i)=>{
+    const [x,y]=M[l[0]].p;
+    let angle=Math.atan2(l[3],l[2])+.34*sin(l[0]*3.52);
+    let r=Math.hypot(l[2],l[3])*(.91+.14*sin(i*.733));
+    l[2]=Math.min(790-x,Math.max(203-x,r*cos(angle)));
+    l[3]=r*sin(angle);
+    if(y+l[3]<41)l[3]=(42-y)*(.5+.43*sin(i*.26));
+    if(y+l[3]>982)l[3]=(983-y)*(.57+.4*sin(i*.29));
+    if(x+l[2]<=203||x+l[2]>=790) l[2]*=.81+.18*sin(i*.863);
+    l[4]*=.75;l[5]*=.76;l[6]*=.74
+  })
+}
+function printInk(m,i){
+  const [x,y]=m.p, t=m.d/D.h, side=x-bow(t), noise=Math.sin(121*i)*.5+.5;
+  const axis=Math.abs(side)<4;
+  if(axis)return blend('#321440','#69307a',.21+.33*noise);
+  if(side>39&&y>288&&y<777&&!(y>459&&noise<.22))return blend('#930e45','#be2057',noise);
+  if(y<282||Math.abs(side)<90&&y<510||side<0&&y<388)return blend('#55216d','#8334a0',noise);
+  if(side<25&&noise<.06)return '#a41b53';
+  return blend('#074962','#056c8e',noise)
+}
+const nodeColor=paper?M.map(printInk):M.map(({p:[x,y,z],d,s})=>hue(.02+(1-y/990)*.89+(x-500)*.00046+z*.00021));
 const stopColors=S.map(s=>nodeColor[s.mod]);
 const tips=L.map(([m,i,dx,dy,dz,cx,cy,start],j)=>{
   const [x,y,z]=M[m].p;
   const point=[x+dx,y+dy,z+dz], c1=[x+cx,y+cy,z+dz*.1];
   const c2=[x+dx*.59+cx*.92,y+dy*.3+cy*.98,z+dz*.58];
-  const ink=blend(nodeColor[m],hue((1-y/1000)*.92+(x-500)*.00095+.085*sin(7*j)),.48);
-  return {m,i,point,c1,c2,start,ink,tip:blend(ink,'#ffffff',.33),r:1.08+.94*(.5+.5*sin(j*734.71))}
+  const ink=paper?blend(nodeColor[m],'#170d26',.04):blend(nodeColor[m],hue((1-y/1000)*.92+(x-500)*.00095+.085*sin(7*j)),.48);
+  return {m,i,point,c1,c2,start,ink,tip:paper?ink:blend(ink,'#ffffff',.33),r:paper?.89+1.44*(.5+.5*sin(j*734.71)):1.08+.94*(.5+.5*sin(j*734.71))}
 });
 const route=new Set(A.filter(t=>t[3]).flatMap(t=>t.slice(0,2)));
 const arcs=A.map(([a,b,w,spine],j)=>{
   const p=M[a].p,q=M[b].p;
   const [x,y,z]=p, [u,v,h]=q;
   let dx=u-x,dy=v-y, d=Math.hypot(dx,dy);
-  let off=(12+.11*d)*sin(j*8.53);
+  let off=(12+(paper?.145:.11)*d)*sin(j*8.53);
   let c1=[x+off+.05*dx,y+.56*dy-.06*d,z+.1*(h-z)],c2=[u+.57*off-.24*dx,v-.08*dy-.13*d,z+.62*(h-z)];
   if(spine){
     c1=[x+.31*dx,y+.34*dy,z+.34*(h-z)];
-    c2=[u-.33*dx,y+.67*dy,h-.33*(h-z)]
+    c2=[u-.33*dx,y+.67*dy,h-.33*(h-z)];
+    if(paper){c1[0]=x+(bow((M[a].d+.005)/D.h)-bow(M[a].d/D.h))*67;c2[0]=u-(bow(M[b].d/D.h)-bow((M[b].d-.005)/D.h))*67}
   }
   return {a,b,w,spine,p,q,c1,c2,color:blend(nodeColor[a],nodeColor[b],.64),
     start:M[b].t-.38,end:M[b].t}
@@ -135,6 +188,17 @@ function paint(c,project,phase,focus=-1,member=-1,ghost=.052,dim=0,loc=null,lum=
     if(loc&&[p,q,aa,bb].every(pt=>pt[0]>loc[0]+loc[2]))continue;
     let end=cubic(c,p,aa,bb,q,f||1);
     let alpha=(f?lum:ghost)*(on?1:1-dim);
+    if(paper){
+      if(a.spine){
+        stroke(c,'#542062',6.4,.42*alpha);
+        stroke(c,'#37113f',3.8,.92*alpha);
+      }else{
+        const k=Math.log2(a.w+1);
+        stroke(c,on?'#40134b':a.color,on?1.38:.52+.155*k,(on?.87:.22+.068*k)*alpha)
+      }
+      if(f>0&&f<1)dot(c,end,1.58,a.color,alpha);
+      continue
+    }
     if(a.spine){
       stroke(c,a.color,16,.083*alpha);
       stroke(c,a.color,8,.33*alpha);
@@ -154,6 +218,15 @@ function paint(c,project,phase,focus=-1,member=-1,ghost=.052,dim=0,loc=null,lum=
     let on=l.m===focus,hi=l.i===member;
     let alpha=(u?lum:ghost)*(near.has(l.m)?1:1-dim);
     let p=cubic(c,a,project(l.c1),project(l.c2),project(l.point),u||1);
+    if(paper){
+      stroke(c,hi?'#25112e':l.ink,hi?2.05:on?1.08:.78,(hi?1:on?.95:.75)*alpha);
+      dot(c,p,hi?3.2:on?l.r*1.12:l.r,hi?'#300739':l.tip,alpha*.95);
+      if(hi&&u===1){
+        c.beginPath();c.arc(...p,5.6,0,TAU);stroke(c,'#571c6d',.86,1)
+      }
+      if(u===1&&on)hits.push([p,l.i]);
+      continue
+    }
     stroke(c,hi?'#ffffff':l.ink,hi?2.6:on?1.15:.78,(hi?1:on?.93:.72)*alpha);
     if(u>0&&u<1)dot(c,p,2.1,'#fcfdff',alpha*.96);
     else dot(c,p,hi?3.7:on?l.r*1.3:l.r,hi?'#ffffff':l.tip,alpha*.94);
@@ -168,6 +241,15 @@ function paint(c,project,phase,focus=-1,member=-1,ghost=.052,dim=0,loc=null,lum=
     if(!inRange(...p,32))continue;
     let a=(phase>=m.t?lum:ghost)*(near.has(i)?1:1-dim);
     let pulse=phase<m.t?0:1-sat((phase-m.t)/.65);
+    if(paper){
+      const end=m.m==='DDM.Schur'||m.m==='WindowDN', r=end?5.15:w*.62;
+      dot(c,p,r+.6,'#ffffff',a);dot(c,p,r,ink,a);
+      if(on||end||pulse>0){
+        c.beginPath();c.arc(...p,r+(on?3.5:end?2.1:1+(1-pulse)*11),0,TAU);
+        stroke(c,ink,on?1.3:.85,(on||end?1:pulse)*a)
+      }
+      continue
+    }
     if(a>.1)halo(c,p,w*(on?9:6),ink,(.44+pulse*.45)*a);
     dot(c,p,w+1.1,'#050919',a);
     dot(c,p,w,ink,a);dot(c,p,w*.51,'#fff',a);
@@ -179,6 +261,7 @@ function paint(c,project,phase,focus=-1,member=-1,ghost=.052,dim=0,loc=null,lum=
   c.restore();return {pts,hits}
 }
 function bg(c,w,h){
+  if(paper){c.save();c.globalAlpha=1;c.fillStyle='#fff';c.fillRect(0,0,w,h);c.restore();return}
   c.save();c.globalAlpha=1;c.fillStyle='#030710';c.fillRect(0,0,w,h);
   const g=c.createRadialGradient(w*.35,h*.45,0,w*.35,h*.45,w*.59);
   g.addColorStop(0,'#0a1727');g.addColorStop(1,'#030710');
@@ -199,6 +282,7 @@ function view(c,p,x,y,scale,scene){
   let out=scene();c.restore();return out
 }
 function render(cv,f,mode='cinema'){
+  if(paper)return printFrame(cv,f,mode);
   const c=cv.getContext('2d'), portrait=mode==='portrait',W=portrait?1120:1600,H=portrait?1440:900;
   c.save();c.scale(cv.width/W,cv.height/H);bg(c,W,H);
   let project=makeProjection(), p0=[500,500];
@@ -289,6 +373,86 @@ function render(cv,f,mode='cinema'){
   c.restore()
 }
 
+
+// Short labels describe the module they point to. The tour uses declarations.
+const paperLabels=[
+  [['FieldsDN','Energy control'],['NeuralTrace','Neural traces'],['InexactPatch','Inexact patches'],
+   ['FieldStop','Learned reactions'],['TraceRecovery','Field recovery'],['DDM.XZ','Subspace correction'],
+   ['Substructures','Substructuring'],['DDM.Poisson','Poisson problem']],
+  [['WindowDN','History search'],['SearchSpace','Search subspaces'],['DDM.Thin','Thin overlap'],['DDM.Robin','Robin transmission'],
+   ['NonlinearPorts','Nonlinear coupling'],['MortarWork','Mortar transfer'],['DDM.SharpDN','Optimal relaxation'],
+   ['DDM.Schwarz','Schwarz exchange'],['DDM.Schur','Schur complement']]
+].map(rows=>rows.map(([m,text])=>[M.findIndex(o=>o.m===m),text]));
+function printFrame(cv,f,kind){
+  const tall=kind==='portrait', page=kind==='paper'||kind==='loop', arb=kind==='landscape';
+  const w=tall?1080:page?980:1600,h=tall?1350:page?855:900;
+  const c=cv.getContext('2d'),project=makeProjection();
+  c.save();c.scale(cv.width/w,cv.height/h);bg(c,w,h);
+  if(tall||page||arb){
+    const poster=kind==='loop'&&f<.056;
+    const t=sat((f-(kind==='loop'?.056:0))/(kind==='loop'?.84:.92));
+    const phase=poster?MAX:mix(.32,MAX,t*.64+ease(t)*.36);
+    const lum=poster?1-ease((f-.033)/.023):1;
+    const scale=tall?1.295:page?.834:1.49;
+    const ty=tall?-2:page?-4:0;
+    const proj=arb?([x,y])=>[1000-y,500+(x-486)*.762]:tall?([x,y])=>[500+.78*(x-486),y]:project;
+    const p=view(c,[500,500],w/2,h/2+ty,scale,()=>paint(c,proj,phase,-1,-1,0,0,null,lum));
+    for(let col=0;col<2;col++){
+      let rows=paperLabels[col].filter(([i])=>!arb||M[i].m!=='SearchSpace').map(([i,s])=>{
+        const [px,py]=p.pts[i],x=w/2+(px-500)*scale,y=h/2+ty+(py-500)*scale;
+        return {i,s,x,y,anchor:arb?x:y}
+      }).sort((a,b)=>a.anchor-b.anchor);
+      const size=tall?17:arb?16:12.9, gap=arb?184:tall?70:44;
+      const lower=arb?105:tall?60:51,upper=arb?w-105:tall?h-62:h-64;
+      let last=lower-gap;
+      rows.forEach(({i,s,x,y,anchor},j)=>{
+        const k=Math.max(last+gap, Math.min(upper-gap*(rows.length-1-j),!arb&&M[i].m==='SearchSpace'?anchor+32:anchor));
+        last=k;
+        const u=ease((phase-M[i].t)/.33)*lum;
+        if(u<=0)return;
+        const color=nodeColor[i];
+        const x0=arb?k:col?w-192:192,y0=arb?(col?h-74:74):k;
+        const dx=col?w-(tall?20:25):tall?20:25,dy=col?h-37:45;
+        line(c,x,y,x0,y0,tall?.83:.63,color,u*.64);
+        dot(c,[x0,y0],tall?1.8:1.22,color,u);
+        label(c,s,arb?k:dx,arb?dy:k+size*.34,size,color,arb?'center':col?'right':'left','Arial',400,u)
+      })
+    }
+  }else{
+    // Overview and detail share one camera target and one dependency clock.
+    const full=kind==='travel',position=Math.min(S.length-1e-7,f*S.length);
+    const j=Math.floor(position),u=position-j,s=S[j],last=S[Math.max(0,j-1)];
+    const locus=o=>{
+      let p=M[o.mod].p,q=tips.find(l=>l.i===o.id).point;
+      return [mix(p[0],q[0],.42),mix(p[1],q[1],.42)]
+    };
+    const from=locus(last),to=locus(s),move=ease(u/.39);
+    const cam=to.map((a,k)=>mix(from[k],a,move));
+    let phase=mix(j?M[last.mod].t+.9:.37,j===S.length-1?MAX:M[s.mod].t+.9,ease(u/.43));
+    const landed=ease((u-.42)/.13)*(1-ease((u-.93)/.07));
+    const on=landed>.1;
+    const width=full?1552:832,height=full?660:484,left=full?24:715,top=full?120:142;
+    const z=(full?3.25:3.72)*(1-.18*sin(PI*move)+.08*ease(u));
+    cam[1]=Math.min(997-height/z*.41,Math.max(24+height/z*.42,cam[1]));
+    if(!full){
+      const scale=.73,cx=368,cy=475;
+      view(c,[500,500],cx,cy,scale,()=>paint(c,project,phase,-1,-1,0));
+      const a=width/z*scale,b=height/z*scale;
+      corners(c,cx+(cam[0]-500)*scale-a/2,cy+(cam[1]-500)*scale-b/2,a,b,12,1.15,'#3a1847',.88)
+    }
+    c.save();c.beginPath();c.rect(left,top,width,height);c.clip();
+    view(c,cam,left+width/2,top+height/2,z,()=>paint(c,project,phase,on?s.mod:-1,on?s.id:-1,0,.22,[...cam,.59*width/z]));
+    for(const [x0,y0,x1,y1] of [[0,0,46,0],[0,0,0,46],[width,0,width-46,0],[0,height,0,height-46]]){
+      const fade=c.createLinearGradient(x0+left,y0+top,x1+left,y1+top);
+      fade.addColorStop(0,'#ffffff');fade.addColorStop(1,'#ffffff00');
+      c.globalAlpha=1;c.fillStyle=fade;c.fillRect(left,top,width,height)
+    }
+    c.restore();
+    label(c,s.label,full?62:left+16,full?848:723,42,'#26152f','left','Arial',700,landed);
+  }
+  c.restore()
+}
+
 if(!location.search.includes('render')) {
  const $=s=>document.getElementById(s), canvas=$('map'),ctx=canvas.getContext('2d');
  const adj=D.decl.map(()=>[[],[]]), groups=M.map(()=>[]);
@@ -337,7 +501,8 @@ if(!location.search.includes('render')) {
  function focus(i){
     const loc=makeProjection(theta,tilt)(M[i].p);
     if(zoom>1.04||Math.abs(px)+Math.abs(py)>0){
-      px=(500-loc[0])*scale;py=(500-loc[1])*scale
+      const next=Math.min(W/904,(H-151)/947)*zoom;
+      px=(500-loc[0])*next;py=(500-loc[1])*next
     }
  }
  function btn(txt,cls,callback,small){
@@ -391,7 +556,7 @@ if(!location.search.includes('render')) {
  $('reset').onclick=()=>{if(orbit)$('spin').click();reset()};
  function mag(d,x,y){
    const f=Math.max(.62,Math.min(6,zoom*d))/zoom;
-   px=(px-x+W/2)*f+x-W/2;py=(py-y+H/2-20)*f+y-H/2+9;zoom*=f;
+   px=(px-x+W/2)*f+x-W/2;py=(py-y+H/2-20)*f+y-H/2+20;zoom*=f;
    px=Math.max(-W*zoom/2,Math.min(W*zoom/2,px));
    py=Math.max(-H*zoom/2,Math.min(H*zoom/2,py));motion()
  }

@@ -32,6 +32,24 @@ pre{background:#040b14;border-left:2px solid var(--a);padding:12px;max-height:17
 details{font-size:13px;color:#acbdd2}summary{cursor:pointer;color:#cae2fa}
 @media(max-width:1030px){#hint{display:none}.headline{font-size:18px}}
 @media(max-width:760px){header{padding:0 14px;height:60px}.brand{font-size:12px;white-space:nowrap}.headline,#headsep{display:none}.find input{font-size:14px}main{display:flex;flex-direction:column;height:auto}#sky{height:63dvh;min-height:410px}aside{border-left:0;border-top:1px solid #1e3448;padding:20px 18px;overflow:visible}nav{bottom:10px;left:10px;right:10px;padding:7px;gap:6px}nav button{font-size:13px;padding:5px 7px}#play{width:61px}.controls{top:8px;right:10px}.controls button{font-size:14px;padding:4px 8px}#count{font-size:12px}#results{right:-6px;width:94vw}}
+body{background:white;color:#27172f;color-scheme:light;--a:#552069}
+header,aside,#results{background:#fff;border-color:#e0dce4}
+.brand{color:#54216a}
+button,select,.find input{border-color:#d5cddc;color:#261731}
+.find input,pre{background:#f9f7fb}
+button:hover,button[aria-pressed=true]{background:#f2eaf6;border-color:#b796c9}
+button:focus-visible,a:focus-visible{outline-color:#602779}
+input::placeholder,#hint,.small,#adj small,#results small,details{color:#635969}
+.controls button,nav button,nav{background:#ffffffed;border-color:#ddd6e3}
+.controls button:hover,nav button:hover,.controls button[aria-pressed=true]{background:#f2eaf6}
+nav input{accent-color:#5f2874}
+a,#play,summary{color:#63207a}
+#count,h2,pre,#adj button,#results button{color:#271634}
+p{color:#433b49}
+#adj button+button,hr{border-color:#e0dce4}
+aside{scrollbar-color:#c9bbd0 #fff}
+#results{box-shadow:0 10px 40px #3817441a}
+#tip{background:#fff;border-color:#cebcd9;color:#33183e;box-shadow:0 4px 22px #2715311a}
 </style></head>
 <body><header><div class="row"><span class="brand">LEAN–DDM</span><span id="headsep" class="small"> / </span><span class="headline">Schwarz methods</span></div>
 <div class="find"><input type="search" autocomplete="off" aria-label="Search Lean declarations" id="search" placeholder="Search 4,516 declarations…"><div id="results" hidden></div></div></header>
@@ -51,7 +69,7 @@ details{font-size:13px;color:#acbdd2}summary{cursor:pointer;color:#cae2fa}
 <hr><div class="eyebrow">Direct references</div><p class="small">Select a declaration to follow a link in its type or proof body.</p>
 <div class="row" id="tabs"></div><div id="adj"></div>
 <hr><details><summary>Reading the tree</summary>
-<p>Large points are source modules. An arc groups actual references from one module to another. Small tips mark theorem records with source positions. Each short stem denotes membership in a module. The white route is one longest path of module references.</p>
+<p>Large points are source modules. An arc groups actual references from one module to another. Small tips mark theorem records with source positions. Each short stem denotes membership in a module. The deep plum route is one longest path of module references.</p>
 <p>Growth follows a topological order. Branch color and depth help distinguish neighboring modules. The tour visits eight results across distinct branches. It does not replay the sequence of tactics or the editing history.</p>
 <p>Every declaration in the audited table is searchable, including generated lemmas and definitions. Only theorems with a source position have their own tips. Entries without a source position open their module. The preview shows source lines beginning at the declaration. Use the source link for all hypotheses and proof steps.</p>
 <p>All data remain offline. Following a source link opens the private GitHub repository.</p>
@@ -108,7 +126,8 @@ if(!location.search.includes('render')) {
  function focus(i){
     const loc=makeProjection(theta,tilt)(M[i].p);
     if(zoom>1.04||Math.abs(px)+Math.abs(py)>0){
-      px=(500-loc[0])*scale;py=(500-loc[1])*scale
+      const next=Math.min(W/904,(H-151)/947)*zoom;
+      px=(500-loc[0])*next;py=(500-loc[1])*next
     }
  }
  function btn(txt,cls,callback,small){
@@ -162,7 +181,7 @@ if(!location.search.includes('render')) {
  $('reset').onclick=()=>{if(orbit)$('spin').click();reset()};
  function mag(d,x,y){
    const f=Math.max(.62,Math.min(6,zoom*d))/zoom;
-   px=(px-x+W/2)*f+x-W/2;py=(py-y+H/2-20)*f+y-H/2+9;zoom*=f;
+   px=(px-x+W/2)*f+x-W/2;py=(py-y+H/2-20)*f+y-H/2+20;zoom*=f;
    px=Math.max(-W*zoom/2,Math.min(W*zoom/2,px));
    py=Math.max(-H*zoom/2,Math.min(H*zoom/2,py));motion()
  }

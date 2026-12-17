@@ -1,4 +1,4 @@
-"""Check the published graph, its sources and the four exported animations."""
+"""Check the published graph, its sources and the exported animations."""
 import json
 import os
 import subprocess
@@ -18,17 +18,23 @@ def verify():
     assert template.replace('/*ENGINE*/', engine).replace('/*DATA*/', payload) == html
     print('Graph and source excerpts match the export.', meta['counts'])
     assert [len(history(i)) for i in (16,8)] == [25,13]
-    for name, size, count, ms in [('proof.gif', (832,468), 192, 24000),
+    for name, size, count, ms in [('schwarz.gif', (980,855), 192, 24000),
+                                  ('proof.gif', (832,468), 192, 24000),
                                   ('sweeps.gif', (1024,720), 25, 14310)]:
         with Image.open(HERE/name) as gif:
             assert gif.size == size and gif.n_frames == count and gif.info['loop'] == 0
             total = 0
             for frame in ImageSequence.Iterator(gif):
                 frame.load()
+                if name=='schwarz.gif':
+                    assert min(frame.convert('RGB').getpixel((0,0))) >= 250
                 total += frame.info['duration']
             assert abs(total-ms) <= 20
             print(name, size, count, 'frames', total, 'ms')
-    for name, size, count in [('cinema.mp4', '1920x1080', 960), ('portrait.mp4','1120x1440',432)]:
+    for name, size, count in [('dendrite.mp4','1960x1710',720),
+                              ('vertical.mp4','1080x1350',720), ('horizontal.mp4','1600x900',720),
+                              ('detail.mp4','1920x1080',864), ('travel.mp4','1920x1080',864),
+                              ('cinema.mp4', '1920x1080', 960), ('portrait.mp4','1120x1440',432)]:
         result = subprocess.run([os.environ.get('FFMPEG','ffmpeg'), '-hide_banner', '-xerror',
             '-nostats', '-progress', 'pipe:1', '-i', str(HERE/name), '-f', 'null', '-'],
             check=True, capture_output=True, text=True, encoding='utf8', errors='replace')
@@ -38,7 +44,9 @@ def verify():
         assert progress['progress']=='end' and int(progress['frame']) == count
         assert abs(int(progress['out_time_us'])-count*1000000/24) < 42000
         print(name, size, count, 'frames decoded')
-    for row in (HERE/'SHA256SUMS').read_text().splitlines():
+    checks = (HERE/'SHA256SUMS').read_text().splitlines()
+    assert len(checks) == 12
+    for row in checks:
         digest, name = row.split()
         assert sha(HERE/name) == digest, name
     print('Checked the recorded P1 sweeps and all file hashes.')
