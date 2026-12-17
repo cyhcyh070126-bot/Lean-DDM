@@ -4,13 +4,13 @@
 From the Dirichlet problem to Schwarz iteration and coupled finite element solvers</p>
 
 <p align="center">
-  <a href="Animations/README.md#the-same-proofs-in-three-dimensions"><picture><source type="image/webp" srcset="Animations/orbit.webp"><img src="Animations/orbit.gif" width="900" alt="Two rotating views of the same Lean modules, from local boundary problems and block elimination to coupled solvers."></picture></a>
+  <a href="Animations/README.md#the-same-proofs-in-three-dimensions"><picture><source media="(max-width: 680px)" type="image/webp" srcset="Animations/orbit-mobile.webp"><source type="image/webp" srcset="Animations/orbit.webp"><img src="Animations/orbit.gif" width="900" alt="Two rotating proof graphs with 18 English labels, from Poisson, Galerkin and Schur to Schwarz, Dirichlet–Neumann and hybrid solvers."></picture></a>
 </p>
 
 <p align="center">
   <a href="Animations/orbit.mp4">3D film · 60 fps</a> &nbsp;·&nbsp;
   <a href="Animations/explorer.html?raw=1">Download the 3D explorer</a> &nbsp;·&nbsp;
-  <a href="Animations/schwarz.svg">Labeled graph</a> &nbsp;·&nbsp;
+  <a href="Animations/README.md#theory-labels">18&nbsp;theory&nbsp;labels</a> &nbsp;·&nbsp;
   <a href="FIGURES.md">All figures</a>
 </p>
 
@@ -18,7 +18,7 @@ From the Dirichlet problem to Schwarz iteration and coupled finite element solve
 
 Lean-DDM follows that argument for specific geometries. It also studies two other ways to decompose a problem. Orthogonal projections describe the energy removed by each correction. Block elimination describes the reaction returned by a subdomain. Both viewpoints help decide when an approximate local solve is accurate enough.
 
-The two views above show **154 modules**, 530 directed connections between modules and 2,104 theorem records with source locations. The dark branch highlights one long path through Schur elimination. The project has [14 root modules](Foundations.md#root-modules) in its own dependency graph. In the explorer, **Follow a proof** starts with the fundamental theorem of calculus.
+The two views above show **154 modules**, 530 directed connections between modules and 2,104 theorem records with source locations. Follow the colored lines from the English labels to the corresponding modules. The dark branch highlights a path through Schur elimination. The project has [14 root modules](Foundations.md#root-modules) in its own dependency graph. In the explorer, **Follow a proof** starts with the fundamental theorem of calculus.
 
 [The model](#the-model) · [What is proved](#what-is-proved) · [90 proof paths](Supplements/Atlas/Paths.md) · [Derivations and code](Proofs.md) · [Literature](LiteratureSurvey.md) · [Reproduction](#reproduce-the-results)
 

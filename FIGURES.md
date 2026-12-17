@@ -12,7 +12,7 @@ Choose a figure to open it at full resolution. The last column links to the mode
 
 | View | Open | What it shows |
 |---|---|---|
-| Rotating pair | [WebP](Animations/orbit.webp) · [GIF](Animations/orbit.gif) · [60 fps film](Animations/orbit.mp4) | Two layouts of the same 154 modules |
+| [18 theory labels](Animations/README.md#theory-labels) | [Desktop](Animations/orbit.webp) · [Phone](Animations/orbit-mobile.webp) · [GIF](Animations/orbit.gif) · [60 fps film](Animations/orbit.mp4) | Two layouts of the same 154 modules |
 | Labeled 3D views | [Tree](Animations/dendrite-3d.mp4) · [Fibers](Animations/fibers-3d.mp4) | [Growth in dependency order](Animations/README.md#the-same-proofs-in-three-dimensions) |
 | Paper figure | [SVG](Animations/schwarz.svg) · [Film](Animations/dendrite.mp4) | [Module dependencies and theorem tips](Animations/README.md#reading-the-graph) |
 | Guided tour | [Overview](Animations/detail.mp4) · [Close-ups](Animations/travel.mp4) · [Formulas](Animations/cinema.mp4) | [Eight Lean declarations](Animations/README.md#eight-results-in-the-close-ups) |

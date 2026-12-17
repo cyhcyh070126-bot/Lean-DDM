@@ -7,35 +7,30 @@ const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_pro
   page.on('pageerror',e=>{throw e});
 
   const mode=process.argv[2]||'paper', show=process.argv[3]==='preview';
-  const dark=mode.startsWith('dark-'),kind=dark?mode.slice(5):mode;
+  const stacked=mode==='stacked';
+  const dark=mode.startsWith('dark-'),kind=stacked?'pair':dark?mode.slice(5):mode;
   const names={pair:'orbit',dendrite:'dendrite-3d',fibers:'fibers-3d',paper:'dendrite',loop:'schwarz',portrait:'vertical',landscape:'horizontal',detail:'detail',travel:'travel'};
   const name=dark?kind:names[kind];
+  if(stacked&&!show&&process.argv[3]!=='webp')throw Error('Use stacked webp or stacked preview');
   if(!name||(dark&&!['cinema','portrait'].includes(kind)))throw Error('Unknown film '+mode);
   await page.goto(pathToFileURL(path.resolve('explorer.html')).href+(dark?'?render&dark':'?render'));
+  if(kind==='pair')await page.addScriptTag({path:path.resolve('pair.js')});
   const w=Number(process.argv[4])||(show?1088:kind==='portrait'?dark?1120:1080:kind==='paper'?1960:kind==='loop'?980:1920);
-  const ratio=kind==='pair'?.5:kind==='dendrite'?1.25:kind==='portrait'?dark?1440/1120:1.25:kind==='paper'||kind==='loop'?855/980:9/16;
+  const ratio=stacked?1.4:kind==='pair'?.5:kind==='dendrite'?1.25:kind==='portrait'?dark?1440/1120:1.25:kind==='paper'||kind==='loop'?855/980:9/16;
   const h=kind==='loop'||show?Math.round(w*ratio):2*Math.round(w*ratio/2);
   await page.evaluate(([w,h])=>{window.cv=document.createElement('canvas');cv.width=w;cv.height=h},[w,h]);
   const shot=async(t,fmt)=>Buffer.from(await page.evaluate(([t,m,fmt])=>{
-    if(m==='pair'){
-      const c=cv.getContext('2d'),n=cv.width,h=cv.height;
-      bg(c,n,h);
-      const angle=TAU*t-.21,tilt=.096+.082*sin(angle+.72);
-      for(const [i,key] of volume.modes.entries()){
-        const g=volume.geometry(key),a=i?.54:.37;
-        const scale=volume.scaleFor(g,n*a,h,false);
-        volume.draw(c,key,MAX,angle,tilt,(i?.668:.188)*n,h*.5,scale)
-      }
-    }else if(volume.modes.includes(m))volume.orbit(window.cv,t,m);else render(window.cv,t,m);return cv.toDataURL('image/'+fmt,['pair','dendrite','fibers'].includes(m)?1:.975).split(',')[1]
+    if(m==='pair')pairView.frame(cv,t);
+    else if(volume.modes.includes(m))volume.orbit(window.cv,t,m);else render(window.cv,t,m);return cv.toDataURL('image/'+fmt,['pair','dendrite','fibers'].includes(m)?1:.975).split(',')[1]
   },[t,kind,fmt]),'base64');
   if(show){
     for(const f of process.argv.slice(5).map(Number))fs.writeFileSync(mode+f+'.png',await shot(f,'png'));
     return
   }
   if(kind==='pair'&&process.argv[3]==='webp'){
-    const fps=25,frames=250,file='orbit.webp';
+    const fps=25,frames=250,file=stacked?'orbit-mobile.webp':'orbit.webp';
     const ff=cp.spawn(process.env.FFMPEG||'ffmpeg',['-loglevel','error','-y','-f','image2pipe',
-      '-framerate',String(fps),'-vcodec','png','-i','-','-c:v','libwebp_anim','-quality','73',
+      '-framerate',String(fps),'-vcodec','png','-i','-','-c:v','libwebp_anim','-quality','85',
       '-compression_level','4','-loop','0',file],{windowsHide:true,stdio:['pipe','ignore','inherit']});
     const close=once(ff,'close');
     for(let i=0;i<frames;i++){
@@ -48,7 +43,7 @@ const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_pro
   if((kind==='cinema'||kind==='loop'||kind==='pair')&&process.argv[3]==='gif'){
     const pair=kind==='pair',frames=pair?200:192, fps=pair?20:8, file=pair?'orbit.gif':dark?'proof.gif':'schwarz.gif';
     const ff=cp.spawn(process.env.FFMPEG||'ffmpeg',['-loglevel','error','-y','-f','image2pipe','-framerate',String(fps),'-vcodec','png','-i','-',
-        '-filter_complex','split[a][b];[a]palettegen=max_colors='+(pair?96:dark?256:160)+':reserve_transparent=0[pal];[b][pal]paletteuse=dither=none:diff_mode=rectangle',
+        '-filter_complex','split[a][b];[a]palettegen=max_colors='+(pair?192:dark?256:160)+':reserve_transparent=0[pal];[b][pal]paletteuse=dither=none:diff_mode=rectangle',
         '-loop','0','-gifflags','+transdiff+offsetting',file],{windowsHide:true,stdio:['pipe','ignore','inherit']});
     const close=once(ff,'close');
     for(let i=0;i<frames;i++){

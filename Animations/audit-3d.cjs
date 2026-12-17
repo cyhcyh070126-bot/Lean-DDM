@@ -75,36 +75,58 @@ const path=require('node:path');
       assert.equal(audit.mode,mode);
       console.log(audit)
     }
-    // Both views must fit at every viewing angle, including the seam of each loop.
+    await page.addScriptTag({path:path.resolve('pair.js')});
+    // Read the exact layout used by the renderer. Check the projected control
+    // hulls and all 18 anchors on every frame, including both sides of the seam.
     const pairs=await page.evaluate(()=>{
       const stats=[];
-      for (const [n,w] of [[200,960],[250,1120],[1080,2560]]){
-        const h=w/2, c=document.createElement('canvas');c.width=w;c.height=h;
-        let gap=w,minMargin=w;
-        const search=volume.modes.map((key,i)=>{
-          const g=volume.geometry(key),cx=(i?.668:.188)*w,s=volume.scaleFor(g,(i?.54:.37)*w,h,false);
-          const points=Array.from(new Set(g.paths.flatMap(l=>[l.p,l.q,l.c1,l.c2])));
-          return {s,cx,points,key,g}
-        });
+      for(const [n,w,h] of [[200,960,480],[250,1120,560],[250,800,1120],[1080,2560,1280]]){
+        const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+        const views=pairView.layout(w,h).map(v=>({...v,
+          points:Array.from(new Set(v.g.paths.flatMap(l=>[l.p,l.q,l.c1,l.c2])))
+        }));
+        let gap=w,margin=w,clearance=w;
+        const check=(ok,msg)=>{if(!ok)throw Error(w+' px: '+msg)};
         for(let j=0;j<n;j++){
-          const t=j/n,angle=TAU*t-.21,tilt=.096+.082*sin(angle+.72),project=volume.camera(angle,tilt);
-          let right=0;
-          for(const [i,{s,cx,points,key,g}] of search.entries()){
-            let lo=w,hi=0;
+          const paint=j%41===0||j===n-1;
+          const {notes,views:rendered}=pairView.frame(cv,j/n,paint);
+          check(notes.length===18&&new Set(notes.map(e=>e.module)).size===18,'module labels');
+          const angle=TAU*j/n-.21,project=volume.camera(angle,.096+.082*sin(angle+.72));
+          let firstEnd;
+          for(const [i,{points,s,cx,cy,g,key,start,left,size}] of views.entries()){
+            let lo=Infinity,hi=-Infinity;
             for(const pt of points){
-              const [u,v]=project(pt),x=cx+u*s,y=h/2+v*s;
-              lo=Math.min(lo,x);hi=Math.max(hi,x);
-              minMargin=Math.min(minMargin,x,w-x,y,h-y)
+              const [u,v]=project(pt),x=cx+u*s,y=cy+v*s,z=w>h?x:y;
+              lo=Math.min(lo,z);hi=Math.max(hi,z);
+              margin=Math.min(margin,x,w-x,y,h-y);
+              clearance=Math.min(clearance,left?x-start:start-x)
             }
-            if(i===0)right=hi;else gap=Math.min(gap,lo-right);
-            if(j%23===0){
-              const info=volume.draw(c.getContext('2d'),key,MAX,angle,tilt,cx,h/2,s);
-              if(info.pick.length!==M.length+g.paths.length-D.links.length || info.layers!==M.length+g.paths.length)throw Error('incomplete graph')
+            if(!i)firstEnd=hi;else gap=Math.min(gap,lo-firstEnd);
+            if(paint){
+              check(rendered[i].layers===M.length+g.paths.length,'graph layers');
+              check(rendered[i].pick.length===M.length+g.paths.length-D.links.length,'graph coverage')
+            }
+            for(const note of notes.filter(r=>r.key===key)){
+              const [x,y,a,b]=note.box;
+              check(x>0&&y>0&&x+a<w&&y+b<h,'cropped '+note.text);
+              check((left?start-x-a:x-start)>size*.32,'leader touches '+note.text);
+              check(M[note.i].m===note.module,'module mismatch');
+              const [u,v]=project(g.points[note.i]);
+              check(Math.hypot(cx+s*u-note.x1,cy+s*v-note.y1)<.01,'detached endpoint');
+              if(paint){
+                const p=rendered[i].pick.find(e=>e[2]===-1&&e[3]===note.i);
+                check(p&&Math.hypot(p[0]-note.x1,p[1]-note.y1)<.01,'rendered vertex')
+              }
+              for(const other of notes){
+                if(other===note)continue;
+                const [r,t,c,d]=other.box;
+                check(x+a<r||r+c<x||y+b<t||t+d<y,'label collision')
+              }
             }
           }
         }
-        if(gap<=4||minMargin<=3)throw Error('tight framing');
-        stats.push({n,w,h,gap,minMargin});
+        check(gap>4&&margin>4&&clearance>0,'insufficient graph separation '+[gap,margin,clearance]);
+        stats.push({n,w,h,labels:18,gap,margin,clearance})
       }
       return stats
     });

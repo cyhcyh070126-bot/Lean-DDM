@@ -4,15 +4,31 @@
 
 ## The same proofs in three dimensions
 
-[![A tree and a folded graph rotate together. Each contains 154 modules and 2,104 theorem records with source positions.](orbit.webp)](orbit.mp4)
+<p align="center"><a href="orbit.mp4"><picture><source media="(max-width: 680px)" type="image/webp" srcset="orbit-mobile.webp"><source type="image/webp" srcset="orbit.webp"><img src="orbit.gif" width="900" alt="Two rotating proof graphs with 18 English labels, from Poisson, Galerkin and Schur to Schwarz, Dirichlet–Neumann and hybrid solvers."></picture></a></p>
 
-[**Both layouts at 60 fps**](orbit.mp4) · [WebP](orbit.webp) · [GIF](orbit.gif) · [**Dendrite 3D**](dendrite-3d.mp4) · [**Fibers 3D**](fibers-3d.mp4) · [Download the explorer](explorer.html?raw=1)
+[**Both layouts at 60 fps**](orbit.mp4) · [Desktop](orbit.webp) · [Phone](orbit-mobile.webp) · [Theory labels](#theory-labels) · [GIF](orbit.gif) · [**Dendrite 3D**](dendrite-3d.mp4) · [**Fibers 3D**](fibers-3d.mp4) · [Download the explorer](explorer.html?raw=1)
 
-The 10-second loop shows the complete graph at 1120 × 560 and 25 fps in WebP, or 960 × 480 and 20 fps in GIF. All three rotating films use 60 fps. Each frame projects the 3D control points at its own camera angle. The side-by-side film takes 18 seconds per revolution. In the individual films each layout turns once over 36 seconds. The first 30 seconds reveal the graph in dependency order. The final six seconds show all the connections. Every graph here uses the same [combined export](../Supplements/Atlas/README.md#how-to-audit-a-claim), including the [nonlinear field results](../Supplements/Atlas/NonlinearLift.md).
+The 10-second loop shows the complete graph at 25 fps in WebP (1120 × 560 side by side, 800 × 1120 stacked) or 20 fps in GIF (960 × 480). All three rotating films use 60 fps. Each frame projects the 3D control points at its own camera angle. The side-by-side film takes 18 seconds per revolution. In the individual films each layout turns once over 36 seconds. The first 30 seconds reveal the graph in dependency order. The final six seconds show all the connections. Every graph here uses the same [combined export](../Supplements/Atlas/README.md#how-to-audit-a-claim), including the [nonlinear field results](../Supplements/Atlas/NonlinearLift.md).
 
 The two layouts follow the presentation of the [MIT LAMM 3D atlas](https://github.com/lamm-mit/multiscale-fracture-lean/blob/6f32aaf17294dfb8ec21b880b705d37b4b0c9917/viz/3d/README.md). The tree adds depth to the paper figure. The second view distributes modules across eight folds. At each level the layout balances the folds, preferring the fold of the predecessor with the most references outside the highlighted path when possible. The colors, depth and folds are drawing choices. They carry no information about error, material properties or proof difficulty. The tree and the folds use exactly the same references between modules.
 
 **Try it offline.** Save [explorer.html](explorer.html?raw=1) and open the file in a browser. Choose **Replay** or drag the timeline. Select **Dendrite 3D**, **Fibers 3D** or **Paper** to switch layouts while retaining your selection and progress. Drag to rotate, pinch or scroll to zoom, and use **Fit** to restore the front view. On wider screens, **Labels** toggles the concept names at the fitted scale. Search for `DDM.NonlinearLift.nonlinear_solve` for the projected update or `DDM.IncrementTest.Example.more_calls` to see the one-dimensional counterexample, then follow its dependencies to the pointwise comparison. The file includes theorem excerpts and references. Opening a full source on GitHub requires repository access.
+
+## Theory labels
+
+The colored leaders follow the same 18 modules throughout the rotation. Read the table from top to bottom to locate a label, or start at the bottom for the Poisson equation and Schur complement. On a phone the tree appears above the folded graph. Each link opens one theorem in the indicated module. The lines joining text to dots are annotations. Only the curves between modules represent dependencies.
+
+| Tree | Folded graph |
+|---|---|
+| [Hybrid solvers](../Supplements/Refinement/README.md?plain=1#L1889) | [History search](../Supplements/SolverBridge/WindowDN.lean#L41) |
+| [Neural traces](../Supplements/Refinement/README.md?plain=1#L1287) | [Thin overlap](../DDM/Thin.lean#L89) |
+| [Stopping criterion](../DDM/Stopping.lean#L34) | [Robin transmission](../DDM/Robin.lean#L105) |
+| [Dirichlet problem](../DDM/Dirichlet.lean#L85) | [Inexact sweeps](../Supplements/Atlas/VariableSweep.lean#L54) |
+| [Alternating Schwarz](../DDM/Alternating.lean#L117) | [Nonlinear residual](../Supplements/Atlas/NonlinearLift.lean#L261) |
+| [Maximum principle](../DDM/Maximum.lean#L120) | [Xu–Zikatanov identity](../DDM/XZ.lean#L333) |
+| [Additive Schwarz](../DDM/Stable.lean#L46) | [Mortar transfer](../Supplements/Interfaces/README.md?plain=1#L799) |
+| [Galerkin method](../DDM/Projection.lean#L30) | [Dirichlet–Neumann](../DDM/SharpDN.lean#L269) |
+| [Poisson equation](../DDM/Poisson.lean#L52) | [Schur complement](../DDM/Schur.lean#L101) |
 
 ## Follow a proof
 
@@ -92,7 +108,7 @@ node test.cjs
 node audit-3d.cjs
 ```
 
-The [manifest](manifest.json) lists the input digests, path and scene locators. The verifier rebuilds the graph in memory, checks the HTML, compares all 38 displayed field pairs with the stored maximum errors, trace changes and bounds, decodes all ten movies and four GIFs plus one animated WebP and checks the [release hashes](SHA256SUMS). The browser test covers navigation, layout switching, touch input and the camera reset. The [3D audit](audit-3d.cjs) checks the identities and activation times of all 530 connections and 2,104 theorem tips in each layout. It also checks the framing at all 2,160 camera positions per individual film and the three paired exports and measures the 17 label boxes.
+The [manifest](manifest.json) lists the input digests, path and scene locators. The verifier rebuilds the graph in memory, checks the HTML, compares all 38 displayed field pairs with the stored maximum errors, trace changes and bounds, decodes all ten movies and four GIFs plus two animated WebP files and checks the [release hashes](SHA256SUMS). The browser test covers navigation, layout switching, touch input and the camera reset. The [3D audit](audit-3d.cjs) checks the identities and activation times of all 530 connections and 2,104 theorem tips in each layout. It checks the 17 labels and 2,160 camera positions in each individual film. For all four [paired exports](pair.js), it tests the position of every label and its projected endpoint at every camera angle.
 
 To render the current graph, run the following commands after the checks.
 
@@ -102,6 +118,7 @@ node vector.cjs
 node render.cjs dendrite export 1440 36
 node render.cjs fibers export 2560 36
 node render.cjs pair webp 1120
+node render.cjs stacked webp 800
 node render.cjs pair gif 960
 node render.cjs pair export 2560 18
 node render.cjs loop gif 980

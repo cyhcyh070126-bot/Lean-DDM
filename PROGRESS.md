@@ -1,5 +1,10 @@
 # Lean-DDM research log
 
+## 2026-12-17 · English theory labels on the rotating graphs
+
+- Added [18 module labels](Animations/README.md#theory-labels) to the desktop and phone loops, GIF and 60 fps paired film. Every label has a named theorem in the combined export and a link to its source. The two outside columns stay still as the corresponding nodes rotate.
+- The [camera audit](Animations/audit-3d.cjs) checks the two layouts at 1,780 frame positions across four exports. The leader lines are visual annotations. The Lean sources, dependency tables and theorem counts are unchanged.
+
 ## 2026-12-17 · From local solutions to interface estimates
 
 - Restored the [model and theorem tables](README.md#the-model) ahead of the numerical tests. The [two-panel comparison](Figures/first_exchange.svg) derives one overlapping and one nonoverlapping return from unit trace errors. Exact rational checks give $4/9$, $-2$ and zero after relaxation in the second problem.

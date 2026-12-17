@@ -21,6 +21,7 @@ def verify():
     assert [len(history(i)) for i in (16,8)] == [25,13]
     for name, size, count, ms in [('orbit.gif', (960,480), 200, 10000),
                                   ('orbit.webp', (1120,560), 250, 10000),
+                                  ('orbit-mobile.webp', (800,1120), 250, 10000),
                                   ('schwarz.gif', (980,855), 192, 24000),
                                   ('proof.gif', (832,468), 192, 24000),
                                   ('sweeps.gif', (1024,720), 25, 14310)]:
@@ -32,14 +33,26 @@ def verify():
                 frame.load()
                 if name in ('schwarz.gif','orbit.gif'):
                     assert min(frame.convert('RGB').getpixel((0,0))) >= 250
-                if name in ('orbit.gif', 'orbit.webp'):
+                if name.startswith('orbit'):
                     rgb = frame.convert('RGB')
                     assert frame.info['duration'] == (40 if name.endswith('.webp') else 50)
                     distinct.add(hash(rgb.tobytes()))
-                    for x in [0, gif.width*38//100, gif.width-1]:
+                    # Both desktop columns and both phone rows must contain type.
+                    w, h = rgb.size
+                    tall = h > w
+                    for side in range(2):
+                        for row in range(9):
+                            cy = h * (((.763 if side else .263) if tall else .5) +
+                                      (row-4)*(.0485 if tall else (.091 if side else .102)))
+                            edge = round(w*(.30 if tall else .15))
+                            x = w-edge if side else 0
+                            b = round(w*(.019 if tall else .011))
+                            band = rgb.crop((x, round(cy)-b, x+edge, round(cy)+b))
+                            assert band.convert('L').getextrema()[0] < 190, (name, row, side)
+                    for x in [0, gif.width-1]:
                         assert min(rgb.crop((x, 0, x+1, gif.height)).getextrema()[j][0] for j in range(3)) >= 250
                 total += frame.info['duration']
-            if name in ('orbit.gif', 'orbit.webp'):
+            if name.startswith('orbit'):
                 assert len(distinct) == count
             assert abs(total-ms) <= 20
             print(name, size, count, 'frames', total, 'ms')
@@ -59,7 +72,7 @@ def verify():
         assert abs(int(progress['out_time_us'])-count*1000000/fps) < 1000000/fps
         print(name, size, count, 'frames decoded')
     checks = (HERE/'SHA256SUMS').read_text().splitlines()
-    assert len(checks) == len({r.split()[1] for r in checks}) == 17
+    assert len(checks) == len({r.split()[1] for r in checks}) == 18
     for row in checks:
         digest, name = row.split()
         assert sha(HERE/name) == digest, name
