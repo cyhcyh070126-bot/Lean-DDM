@@ -16,7 +16,7 @@ The two layouts follow the presentation of the [MIT LAMM 3D atlas](https://githu
 
 ## Theory labels
 
-The [static graph](../README.md) shows all 18 labels on one drawing. Each column below follows one side of the graph from top to bottom. Select a label to open a theorem in that module. Straight lines connect labels to modules. Curves between modules show dependencies. The rotating film splits these labels across two views.
+The [static graph](../README.md) and [vector PDF](../assets/readme/proof-graph.pdf) show all 18 labels on one drawing. Each column below follows one side of the graph from top to bottom. Select a label to open a theorem in that module. Straight lines connect labels to modules. Curves between modules show dependencies. The rotating film splits these labels across two views.
 
 | Left labels | Right labels |
 |---|---|
@@ -94,13 +94,17 @@ The left solve takes the current trace, the right solve takes its return value, 
 
 ## Reproduce the animations
 
-For the [static graph](poster.cjs) alone, run these commands in `Animations` with Node.js 24. Playwright renders the graph in Chromium and Sharp compresses the PNGs. The desktop and phone images use the same coordinates with different horizontal and vertical scales.
+For the static graph, run these commands in `Animations` with Node.js 24 and Python 3.12. The [renderer](poster.cjs) uses the same module and theorem coordinates for both PNGs and the [vector PDF](../assets/readme/proof-graph.pdf). The phone layout adjusts the scale and wraps the labels.
 
 ```sh
 npm install --no-save --no-package-lock playwright-core@1.62.1 sharp@0.35.5
 npx playwright-core install chromium
 node poster.cjs
+python -m pip install reportlab==4.4.9 pypdf==6.21.4
+python poster_pdf.py
 ```
+
+The [PDF exporter](poster_pdf.py) reads the Bézier curves, node positions and labels directly from `node poster.cjs --paths`. It embeds Bitstream Vera Sans and checks that the single page contains no raster images and that all 18 labels can be extracted in order.
 
 For the films, run in this directory with Python 3.13, Node.js 24, Chromium and FFmpeg 7.1 with libx264 and libwebp_anim. The renderer uses Playwright Core. Set `FFMPEG` to the executable if it is outside your search path.
 

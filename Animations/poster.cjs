@@ -1,7 +1,8 @@
 // Render a single annotated graph using the same module and theorem IDs as the explorer.
 // Run from Animations with the Playwright and Chromium setup used for render.cjs.
 const {chromium}=require('playwright-core');
-const sharp=require('sharp');
+const vector=process.argv.includes('--paths');
+const sharp=vector?null:require('sharp');
 const path=require('node:path'),{pathToFileURL}=require('node:url');
 
 async function render(){
@@ -10,14 +11,43 @@ async function render(){
     const page=await browser.newPage();
     await page.goto(pathToFileURL(path.resolve('explorer.html')).href+'?render');
     await page.addScriptTag({path:path.resolve('pair.js')});
-    for(const mobile of [false,true]){
-      const result=await page.evaluate(small=>{
+    for(const mobile of vector?[false]:[false,true]){
+      const result=await page.evaluate(({small,vector})=>{
         const check=(value,name)=>{if(!value)throw Error(name)};
         const view=document.createElement('canvas');
         const w=1080,h=small?1240:864,density=small?1:2;
         view.width=w*density;view.height=h*density;
         const c=view.getContext('2d');
         c.scale(density,density);bg(c,w,h);
+        // PDF mode records the final paths in poster coordinates, before rasterization.
+        // The renderer uses uniform scaling and one segment per path.
+        const paths=[];
+        if(vector){
+          const unit=()=>{
+            const t=c.getTransform();
+            check(t.a===t.d && !t.b && !t.c && !t.e && !t.f,'unexpected transform');
+            return t.a/density
+          };
+          let shape;
+          c.beginPath=()=>{shape=[]};
+          c.moveTo=(x,y)=>{shape=[x,y]};
+          c.lineTo=(x,y)=>shape.push(x,y);
+          c.bezierCurveTo=(...coords)=>shape.push(...coords);
+          c.arc=(x,y,r,a,b)=>{
+            check(a===0 && b===2*Math.PI,'partial circle');
+            shape=[x,y,r]
+          };
+          const record=fill=>{
+            check([3,4,8].includes(shape.length),'unknown path');
+            const z=unit();
+            paths.push([fill?'fill':'stroke',fill?c.fillStyle:c.strokeStyle,c.globalAlpha,
+              fill?0:c.lineWidth*z,shape.map(x=>x*z)])
+          };
+          c.fill=()=>record(true);
+          c.stroke=()=>record(false);
+          c.fillText=(t,x,y)=>paths.push(['text',c.fillStyle,c.globalAlpha,
+            parseFloat(c.font)*unit(),[x*unit(),y*unit(),t,c.textAlign]]);
+        }
         const index=pairView.entries.flat();
         const left=new Set(['HybridSolve','DDM.Stopping','DDM.Robin','VariableSweep','NonlinearLift',
           'DDM.Maximum','DDM.Stable','DDM.Projection','DDM.Poisson']);
@@ -80,9 +110,19 @@ async function render(){
         const margin=Math.min(...all.map(([x,y])=>Math.min(x,w-x,y,h-y)));
         check(margin>4,'clipped graph');
         check(all.every(([x])=>x>elbow && x<w-elbow),'graph spills into label band');
+        if(vector){
+          const curves=paths.filter(p=>p[0]==='stroke'&&p[4].length===8);
+          check(curves.length===arcs.length+spine.length+members.size,'missing PDF curves');
+          check(paths.filter(p=>p[0]==='text').length===labels.length,'missing PDF labels');
+          return {w,h,paths}
+        }
         return {data:view.toDataURL().split(',')[1],stats:{modules:nodes.length,edges:arcs.length,
           theorems:members.size,roots:roots.length,labels:labels.length,margin,dimensions:[view.width,view.height]}}
-      },mobile);
+      },{small:mobile,vector});
+      if(vector){
+        process.stdout.write(JSON.stringify(result));
+        return
+      }
       const output=path.resolve('../assets/readme',mobile?'proof-graph-mobile.png':'proof-graph.png');
       // A fixed-size palette keeps the static images small enough for a repository page.
       await sharp(Buffer.from(result.data,'base64')).removeAlpha()

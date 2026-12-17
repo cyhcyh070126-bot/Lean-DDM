@@ -4,7 +4,7 @@
 From the Dirichlet problem to Schwarz iteration and coupled finite element solvers</p>
 
 <p align="center">
-  <a href="assets/readme/proof-graph.png">
+  <a href="assets/readme/proof-graph.pdf" title="Open the vector PDF">
     <picture>
       <source media="(max-width: 680px)" srcset="assets/readme/proof-graph-mobile.png">
       <img src="assets/readme/proof-graph.png" width="900" alt="A single Lean dependency graph with 18 labels. The Poisson equation and Schur complement appear at the base, Schwarz methods in the middle and hybrid solvers at the top.">
@@ -15,6 +15,7 @@ From the Dirichlet problem to Schwarz iteration and coupled finite element solve
 <p align="center"><em>Follow the dark branch from the Schur complement at the bottom to a search over past interface updates at the top.</em></p>
 
 <p align="center">
+  <a href="assets/readme/proof-graph.pdf?raw=1"><strong>Vector PDF</strong></a> &nbsp;·&nbsp;
   <a href="Animations/orbit.mp4">3D film · 60 fps</a> &nbsp;·&nbsp;
   <a href="Animations/explorer.html?raw=1">Download the 3D explorer</a> &nbsp;·&nbsp;
   <a href="Animations/README.md#theory-labels">18&nbsp;theory&nbsp;labels</a> &nbsp;·&nbsp;

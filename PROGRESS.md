@@ -1,5 +1,10 @@
 # Lean-DDM research log
 
+## 2026-12-17 · Vector edition of the proof graph
+
+- The overview links to a [single-page PDF](assets/readme/proof-graph.pdf) for zooming and printing. The static PNG previews are unchanged.
+- The [exporter](Animations/poster_pdf.py) checks for embedded fonts, searchable labels and the absence of raster images. The graph, Lean sources and numerical results are unchanged.
+
 ## 2026-12-17 · One graph for all 18 theory labels
 
 - The [overview](README.md) places 18 labels around a single graph. Each module and each theorem with a source location appears once. The dark path follows 17 existing dependencies from `DDM.Schur` to `WindowDN`. All 14 root modules remain in the graph.
