@@ -1,5 +1,11 @@
 # Lean-DDM research log
 
+## 2026-12-17 · Numerical comparisons on the project page
+
+- Organized the [numerical experiments](README.md#numerical-experiments) by problem, reference, transmitted quantity and error measure. The [data guide](FIGURES.md#numerical-records) links the Poisson, learned reaction and P2 tube histories.
+- Replayed the NumPy examples in the proof companion, including five 31-node fits. Checked the 279 local solve pairs, ten seven-node fits, 9,072 nonlinear runs and the nonlinear figure. Replayed the three-strip and plane-strain examples from the embedded Python sources.
+- Extracted the two plotted P2 runs from the saved tube histories and recomputed the final IQN-ILS trace error and force imbalance from the saved trace and reactions. The three-dimensional solver was not rerun in this documentation update. Lean sources and the graph export are unchanged.
+
 ## 2026-12-17 · English theory labels on the rotating graphs
 
 - Added [18 module labels](Animations/README.md#theory-labels) to the desktop and phone loops, GIF and 60 fps paired film. Every label has a named theorem in the combined export and a link to its source. The two outside columns stay still as the corresponding nodes rotate.

@@ -14,15 +14,17 @@ From the Dirichlet problem to Schwarz iteration and coupled finite element solve
   <a href="FIGURES.md">All figures</a>
 </p>
 
-**How can solutions on two smaller domains determine a solution on their union?** In [Schwarz’s 1870 paper, pp. 275–280](https://www.e-rara.ch/download/pdf/29398852.pdf#page=6), the starting point is a pair of local Dirichlet problems. The argument bounds the effect of a boundary perturbation, alternates between the domains and proves that the limits agree in the overlap.
+**When does a small interface update mean that the whole field is accurate?** Lean-DDM formalizes convergence and stopping conditions for domain decomposition in Lean 4. The numerical experiments compare local reconstructions with a global finite element (FE) solution and test what happens when a neural operator replaces part of a subdomain solve.
 
-Lean-DDM follows that argument for specific geometries. It also studies two other ways to decompose a problem. Orthogonal projections describe the energy removed by each correction. Block elimination describes the reaction returned by a subdomain. Both viewpoints help decide when an approximate local solve is accurate enough.
+For [overlapping rectangles](#when-can-schwarz-iteration-stop), Lean proves a field error bound from the trace change and overlap width. A [three-dimensional tube test](#a-three-dimensional-tube) illustrates why the choice of residual matters. Using IQN-ILS to accelerate the learned iteration cut the number of updates from **118 to 24**. The relative FE force imbalance at the final interface displacement was still **23.16%**.
 
-The two views above show **154 modules**, 530 directed connections between modules and 2,104 theorem records with source locations. Follow the colored lines from the English labels to the corresponding modules. The dark branch highlights a path through Schur elimination. The project has [14 root modules](Foundations.md#root-modules) in its own dependency graph. In the explorer, **Follow a proof** starts with the fundamental theorem of calculus.
+[Model](#the-model) · [Theorems](#what-is-proved) · [Numerical experiments](#numerical-experiments) · [Figures and data](FIGURES.md#numerical-records) · [Reproduction](#reproduce-the-results)
 
-[The model](#the-model) · [What is proved](#what-is-proved) · [90 proof paths](Supplements/Atlas/Paths.md) · [Derivations and code](Proofs.md) · [Literature](LiteratureSurvey.md) · [Reproduction](#reproduce-the-results)
+The two views above show the same **154 modules**, 530 directed connections and 2,104 theorem records with source locations. The dark branch follows a path through Schur elimination. Explore the [14 root modules](Foundations.md#root-modules), follow [90 proof paths](Supplements/Atlas/Paths.md) or open the [derivations and code](Proofs.md).
 
 ## The model
+
+[Schwarz’s 1870 argument, pp. 275–280](https://www.e-rara.ch/download/pdf/29398852.pdf#page=6) alternates local Dirichlet solves and shows that their limits agree in the overlap. We start with an interval where each transfer can be computed explicitly. [Historical sources](References/Classical.md) · [Literature survey](LiteratureSurvey.md)
 
 On an interval $[\ell,r]$ with $\ell<r$, prescribe a continuous source $f$ and endpoint values $g_\ell,g_r$. The [local solver](DDM/Poisson.lean#L16) uses the convention $u''=f$. Write
 
@@ -59,15 +61,15 @@ The tables give selected statements with their source lines. The [historical acc
 
 ### Local solvability and the alternating method
 
-| Lean file | Theorems | Statement |
-|---|---|---|
-| [Poisson](DDM/Poisson.lean) | [`primitive`](DDM/Poisson.lean#L30), [`dirichlet`](DDM/Poisson.lean#L115) | Two integrations and an affine correction solve the interval problem. Any two solutions agree on the closed interval. |
-| [Poisson](DDM/Poisson.lean) | [`affine_gap`](DDM/Poisson.lean#L85), [`interpolation`](DDM/Poisson.lean#L99) | For equal forcing, the endpoint errors determine the entire difference. |
-| [Schwarz](DDM/Schwarz.lean) | [`transfer`](DDM/Schwarz.lean#L43), [`geometric`](DDM/Schwarz.lean#L51) | The exact signed interval trace error is multiplied by $q$ in one sequential sweep. |
-| [Maximum](DDM/Maximum.lean) and [Strips](DDM/Strips.lean) | [`compare_abs`](DDM/Maximum.lean#L120), [`from_right`](DDM/Strips.lean#L22) | A linear barrier on the boundary bounds the absolute harmonic error inside a rectangle. |
-| [Alternating](DDM/Alternating.lean) | [`increments`](DDM/Alternating.lean#L49), [`series`](DDM/Alternating.lean#L75), [`glue`](DDM/Alternating.lean#L117) | For a rectangular alternating run, the increments are summable and the two uniform limits agree throughout the overlap. |
-| [Dirichlet](DDM/Dirichlet.lean) and [Rectangle](DDM/Rectangle.lean) | [`well_posed`](DDM/Dirichlet.lean#L85), [`end_to_end`](DDM/Rectangle.lean#L96) | Compatible continuous boundary data and a valid initial trace give a run and a unique global harmonic solution. Both local fields converge uniformly to its restrictions. |
-| [Disk and square](Proofs.md#schwarz-on-a-disk-and-a-square) | [`DiskSquare.contraction`](Proofs.md?plain=1#L3770), [`classical`](Proofs.md?plain=1#L4411) | In the specified centered geometry, reflection yields an upper bound of $1/2$ for a complete exchange. |
+| Lean source | Statement |
+|---|---|
+| [Poisson](DDM/Poisson.lean)<br>[`primitive`](DDM/Poisson.lean#L30), [`dirichlet`](DDM/Poisson.lean#L115) | Two integrations and an affine correction solve the interval problem. Any two solutions agree on the closed interval. |
+| [Poisson](DDM/Poisson.lean)<br>[`affine_gap`](DDM/Poisson.lean#L85), [`interpolation`](DDM/Poisson.lean#L99) | For equal forcing, the endpoint errors determine the entire difference. |
+| [Schwarz](DDM/Schwarz.lean)<br>[`transfer`](DDM/Schwarz.lean#L43), [`geometric`](DDM/Schwarz.lean#L51) | The exact signed interval trace error is multiplied by $q$ in one sequential sweep. |
+| [Maximum](DDM/Maximum.lean) and [Strips](DDM/Strips.lean)<br>[`compare_abs`](DDM/Maximum.lean#L120), [`from_right`](DDM/Strips.lean#L22) | A linear barrier on the boundary bounds the absolute harmonic error inside a rectangle. |
+| [Alternating](DDM/Alternating.lean)<br>[`increments`](DDM/Alternating.lean#L49), [`series`](DDM/Alternating.lean#L75), [`glue`](DDM/Alternating.lean#L117) | For a rectangular alternating run, the increments are summable and the two uniform limits agree throughout the overlap. |
+| [Dirichlet](DDM/Dirichlet.lean) and [Rectangle](DDM/Rectangle.lean)<br>[`well_posed`](DDM/Dirichlet.lean#L85), [`end_to_end`](DDM/Rectangle.lean#L96) | Compatible continuous boundary data and a valid initial trace give a run and a unique global harmonic solution. Both local fields converge uniformly to its restrictions. |
+| [Disk and square](Proofs.md#schwarz-on-a-disk-and-a-square)<br>[`DiskSquare.contraction`](Proofs.md?plain=1#L3770), [`classical`](Proofs.md?plain=1#L4411) | In the specified centered geometry, reflection yields an upper bound of $1/2$ for a complete exchange. |
 
 ### Weak equations, projections and subspace correction
 
@@ -78,14 +80,14 @@ For a bounded coercive bilinear form $a$, the Galerkin error is orthogonal to th
 S=(I-P_m)\cdots(I-P_1).
 ```
 
-| Lean file | Theorems | Statement |
-|---|---|---|
-| [Projection](DDM/Projection.lean) | [`weak_solution`](DDM/Projection.lean#L20) | Mathlib’s Lax–Milgram theorem gives a unique solution of $a(u,v)=\langle f,v\rangle$ on a real Hilbert space. |
-| [Projection](DDM/Projection.lean) | [`galerkin`](DDM/Projection.lean#L30), [`cea`](DDM/Projection.lean#L36) | The Galerkin error is at most M/α times the error of any trial vector. Here M bounds the form and α > 0 is its coercivity constant. |
-| [Stable](DDM/Stable.lean) | [`additive_contract`](DDM/Stable.lean#L39), [`additive_converge`](DDM/Stable.lean#L46) | For two spaces with stable splitting constant C ≥ 1, the half-weighted additive step has squared error factor at most 1 − 1/(2C). |
-| [Cyclic](DDM/Cyclic.lean) | [`halperin`](DDM/Cyclic.lean#L203) | Repetition of a fixed finite projection product gives strong convergence to the limiting projection. |
-| [XZ](DDM/XZ.lean) | [`norm_iff`](DDM/XZ.lean#L276), [`identity`](DDM/XZ.lean#L333) | For a full algebraic sum in a nontrivial Hilbert space, the ordered splitting cost c∗ gives the exact squared product norm 1 − 1/(1 + c∗). |
-| [InexactXZ](Proofs.md#when-approximate-local-solves-still-contract) and [VariableSweep](Supplements/Atlas/VariableSweep.md) | [`norm_iff`](Proofs.md?plain=1#L7926), [`limit_iff`](Supplements/Atlas/VariableSweep.lean#L54) | Under the common inexact cost bound, convergence to zero is equivalent to decay of the transported defect of each sweep. |
+| Lean source | Statement |
+|---|---|
+| [Projection](DDM/Projection.lean)<br>[`weak_solution`](DDM/Projection.lean#L20) | Mathlib’s Lax–Milgram theorem gives a unique solution of $a(u,v)=\langle f,v\rangle$ on a real Hilbert space. |
+| [Projection](DDM/Projection.lean)<br>[`galerkin`](DDM/Projection.lean#L30), [`cea`](DDM/Projection.lean#L36) | The Galerkin error is at most M/α times the error of any trial vector. Here M bounds the form and α > 0 is its coercivity constant. |
+| [Stable](DDM/Stable.lean)<br>[`additive_contract`](DDM/Stable.lean#L39), [`additive_converge`](DDM/Stable.lean#L46) | For two spaces with stable splitting constant C ≥ 1, the half-weighted additive step has squared error factor at most 1 − 1/(2C). |
+| [Cyclic](DDM/Cyclic.lean)<br>[`halperin`](DDM/Cyclic.lean#L203) | Repetition of a fixed finite projection product gives strong convergence to the limiting projection. |
+| [XZ](DDM/XZ.lean)<br>[`norm_iff`](DDM/XZ.lean#L276), [`identity`](DDM/XZ.lean#L333) | For a full algebraic sum in a nontrivial Hilbert space, the ordered splitting cost c∗ gives the exact squared product norm 1 − 1/(1 + c∗). |
+| [InexactXZ](Proofs.md#when-approximate-local-solves-still-contract) and [VariableSweep](Supplements/Atlas/VariableSweep.md)<br>[`norm_iff`](Proofs.md?plain=1#L7926), [`limit_iff`](Supplements/Atlas/VariableSweep.lean#L54) | Under the common inexact cost bound, convergence to zero is equivalent to decay of the transported defect of each sweep. |
 
 [Halperin, 1962](Supplements/Recovery/Sources.md#h) · [Céa, 1964](Supplements/Recovery/Sources.md#ce) · [Lions, 1988](Supplements/Recovery/Sources.md#l1) · [Xu, 1992](Supplements/Recovery/Sources.md#xu) · [Xu and Zikatanov, 2002](Supplements/Recovery/Sources.md#xz)
 
@@ -103,14 +105,14 @@ u=A^{-1}(f-B\lambda),\\
 \end{cases}
 ```
 
-| Lean file | Theorems | Statement |
-|---|---|---|
-| [Schur](DDM/Schur.lean) | [`interior_pos`](DDM/Schur.lean#L31), [`energy_split`](DDM/Schur.lean#L38), [`positive`](DDM/Schur.lean#L73) | The interior block and Schur complement are positive definite. At a fixed trace the harmonic extension minimizes the quadratic energy. |
-| [Schur](DDM/Schur.lean) and [Interface](DDM/Interface.lean) | [`condensation`](DDM/Schur.lean#L101), [`recovered_reaction`](DDM/Interface.lean#L16), [`balance_iff`](DDM/Interface.lean#L26) | Interior recovery gives the condensed reaction. Cancellation of the two outward reactions is equivalent to the assembled trace equation. |
-| [Layers](DDM/Layers.lean) | [`one_round`](DDM/Layers.lean#L95), [`uniform_iff`](DDM/Layers.lean#L123) | The two-material relaxation interval in panel (b) is necessary and sufficient for uniform convergence of both fields for every starting trace. |
-| [Transmission](DDM/Transmission.lean) | [`nn_range`](DDM/Transmission.lean#L189) | For the unit-coefficient interval, the Neumann–Neumann weight must satisfy $0<\theta<2c(L-c)/L^2$, and this suffices. |
-| [Robin](DDM/Robin.lean) | [`round_error`](DDM/Robin.lean#L105), [`transparent`](DDM/Robin.lean#L137) | For $p>0$ the two reflection factors multiply. Taking $p$ equal to the reciprocal length of either interval zeros that product. |
-| [SharpDN](DDM/SharpDN.lean) | [`optimal`](DDM/SharpDN.lean#L160), [`dirichlet_neumann`](DDM/SharpDN.lean#L269) | With a positive definite Neumann-side matrix $N$ and a positive semidefinite Dirichlet-side matrix $D$, let $\alpha,\beta$ bound the generalized spectrum of $(N+D,N)$ sharply. On a nonempty finite trace space, convergence for every initial trace holds exactly for $0<\omega<2/\beta$. The optimal fixed weight in the $N$-energy norm is $2/(\alpha+\beta)$. |
+| Lean source | Statement |
+|---|---|
+| [Schur](DDM/Schur.lean)<br>[`interior_pos`](DDM/Schur.lean#L31), [`energy_split`](DDM/Schur.lean#L38), [`positive`](DDM/Schur.lean#L73) | The interior block and Schur complement are positive definite. At a fixed trace the harmonic extension minimizes the quadratic energy. |
+| [Schur](DDM/Schur.lean) and [Interface](DDM/Interface.lean)<br>[`condensation`](DDM/Schur.lean#L101), [`recovered_reaction`](DDM/Interface.lean#L16), [`balance_iff`](DDM/Interface.lean#L26) | Interior recovery gives the condensed reaction. Cancellation of the two outward reactions is equivalent to the assembled trace equation. |
+| [Layers](DDM/Layers.lean)<br>[`one_round`](DDM/Layers.lean#L95), [`uniform_iff`](DDM/Layers.lean#L123) | The two-material relaxation interval in panel (b) is necessary and sufficient for uniform convergence of both fields for every starting trace. |
+| [Transmission](DDM/Transmission.lean)<br>[`nn_range`](DDM/Transmission.lean#L189) | For the unit-coefficient interval, the Neumann–Neumann weight must satisfy $0<\theta<2c(L-c)/L^2$, and this suffices. |
+| [Robin](DDM/Robin.lean)<br>[`round_error`](DDM/Robin.lean#L105), [`transparent`](DDM/Robin.lean#L137) | For $p>0$ the two reflection factors multiply. Taking $p$ equal to the reciprocal length of either interval zeros that product. |
+| [SharpDN](DDM/SharpDN.lean)<br>[`optimal`](DDM/SharpDN.lean#L160), [`dirichlet_neumann`](DDM/SharpDN.lean#L269) | With a positive definite Neumann-side matrix $N$ and a positive semidefinite Dirichlet-side matrix $D$, let $\alpha,\beta$ bound the generalized spectrum of $(N+D,N)$ sharply. On a nonempty finite trace space, convergence for every initial trace holds exactly for $0<\omega<2/\beta$. The optimal fixed weight in the $N$-energy norm is $2/(\alpha+\beta)$. |
 
 [Singular local matrices](Proofs.md#when-local-stiffness-matrices-are-singular) · [FETI projection](Proofs.md#floating-subdomains-and-the-feti-projection) · [BDDC and FETI-DP](Proofs.md#bddc-and-feti-dp-at-eigenvalue-one) · [Restricted GMRES](Supplements/Atlas/Transfer.md) · [Nonmatching meshes](Proofs.md#nonlinear-coupling-on-nonmatching-meshes)
 
@@ -129,35 +131,185 @@ The test $D_n\leq(1-q)\tau$ guarantees $E_n\leq\tau$. With thin enough overlap, 
 
 [Proof and assumptions](Proofs.md#a-stopping-rule-that-accounts-for-overlap) · [Lean dependencies](Supplements/Atlas/Paths.md#harmonic-functions-and-overlap) · [Two overlap widths in motion](Animations/README.md#two-overlap-widths)
 
-## Three methods on one mesh
+<details>
+<summary>Discrete harmonic benchmark on three meshes and four overlap widths</summary>
 
-For a separate Poisson problem we solve the global finite element system on 4,096 triangles. Each row compares that solution with a reconstruction on the same mesh. The right column uses one error scale across all three methods.
+![Local error fields, decay of the nodal error and refinement of the first-mode factor.](Figures/overlap.svg)
 
-[![Global finite element solution, reconstruction and absolute error for overlapping Schwarz, Dirichlet–Neumann and Robin–Robin.](assets/readme/comparison.png)](Proofs.md#three-reconstructions-against-one-global-solve)
+For boundary data $xy$ on the rectangle $[0,2]\times[0,1]$, the nodal reference values are known exactly. On all three meshes, physical overlap widths of 1/16, 1/8, 1/4 and 1/2 require **48, 25, 13 and 7** pairs of local solves to reach maximum local nodal error at most 1e−8. The CSV uses zero-based indices. This test measures both local fields before blending. The Poisson experiment below measures the blended field.
 
-To reach a maximum nodal error below $10^{-8}$, overlapping Schwarz takes **24 sweeps**, Dirichlet–Neumann **27** and Robin–Robin **11**. Adding a high-frequency component of amplitude 0.001 raises the Robin count to 61. The other two counts stay the same. These measurements use a known reference solution.
+[All 279 pairs](Figures/overlap.csv) · [Discrete mode formula](Figures/README.md#1-a-discrete-solution-independent-of-the-sparse-solver)
 
-[Mesh and load](Proofs.md#one-poisson-problem-on-a-common-mesh) · [Exchange equations](Proofs.md#overlapping-schwarz-transfers-two-dirichlet-traces) · [Why the ranking changes](Proofs.md#a-small-change-in-the-solution-reverses-the-ranking)
+</details>
 
-## What changes when a network replaces a local solve?
+## Numerical experiments
 
-A learned reaction can produce a small displacement update while the forces remain out of balance. In a [fixed-grid test with ten fits](Supplements/Stopping/README.md), the first relative update below $10^{-6}$ left a relative force imbalance of **1.34% to 1.85%**.
+We use the global discrete solution on each mesh as the reference. In the learned coupling tests we also evaluate the original FE equations at the returned interface displacement. These numerical tests use the loads, tolerances and initial data below. The [Lean theorems](#what-is-proved) state the assumptions under which an error estimate holds.
 
-A second experiment uses a network to predict an interior field. The solver checks its residual and recomputes the interior when the test fails. For a [specified nonlinear material and projected update](Supplements/Atlas/NonlinearLift.md#problem-and-hypotheses), Lean proves [convergence and an error bound at the first accepted stopping index](Supplements/Atlas/NonlinearLift.lean#L261).
+| Experiment | Main observation |
+|---|---|
+| [Poisson equation](#three-methods-on-one-mesh) | A high-frequency component raises the Robin count from 11 sweeps to 61. |
+| [Learned reaction](#what-changes-when-a-network-replaces-a-local-solve) | For seed 617 the update approaches zero while the FE residual stays near 5.45%. |
+| [Nonmatching grids](#three-strips-on-nonmatching-grids) | The wrong force transfer shifts the trace by 2.40% even with exact local solves. |
+| [Plane strain](#plane-strain-with-predicted-stresses) | With a field check and IQN-ILS, the energy error falls to 5.87e−8 in nine updates for seed 17. |
+| [Nonlinear diffusion](#nonlinear-interior-prediction) | The hybrid uses fewer local solves overall but more at the smallest load. |
+| [Elastic tube](#a-three-dimensional-tube) | Both iterations meet the fixed-point tolerance with about 2.09% trace error. |
 
-[![Global and hybrid fields with their nodal error, cumulative local solves and the comparison across three loads.](Supplements/Atlas/nonlinear.svg)](Supplements/Atlas/NonlinearLift.md)
+### Three methods on one mesh
 
-**Local solves on a fixed grid.** Across 288 paired runs in suite C, the constrained network with one Picard correction required **562** local solves, compared with **952** for two Picard steps. At the smallest amplitude, two Picard steps needed only **28**, against **88** for the hybrid. The counts exclude training and residual evaluations.
+We solve $-\Delta u=f$ on $[0,2]\times[0,1]$ with zero boundary values and a [manufactured smooth solution](Proofs.md#one-poisson-problem-on-a-common-mesh). The global solution $U_h$ uses 4,096 linear triangles and 1,953 free nodes. The maximum nodal discretization error is $1.20\times10^{-3}$. The much smaller **iteration error** below measures agreement with $U_h$.
 
-[Derivation](Supplements/Atlas/NonlinearLift.md#derivation) · [9,072 trajectories](Supplements/Atlas/nonlinear.csv) · [Training and timing](Supplements/Atlas/NonlinearLift.md#timing) · [Three-dimensional tube test](Supplements/Refinement/README.md#a-three-dimensional-checkpoint-test)
+[![The three rows compare Schwarz, Dirichlet–Neumann and Robin–Robin. Each shows the full FE field, reconstructed solution and absolute nodal error.](assets/readme/comparison.png)](Proofs.md#three-reconstructions-against-one-global-solve)
+
+**Global field, reconstruction and error.** Each row starts from zero interface data and ends at the first completed sweep with maximum nodal error at most $10^{-8}$. The right column uses one color scale across methods. The largest errors lie near the internal cuts.
+
+We use overlap width 1/8 for Schwarz, weight 1/4 for Dirichlet–Neumann (D–N) and impedance 2.5 for Robin–Robin. The error column gives the final nodal error for the original load.
+
+| Method | Sweeps | Error | Sweeps with mode 15 |
+|---|---:|---:|---:|
+| Schwarz | 24 | 9.27e−9 | 24 |
+| D–N | 27 | 8.05e−9 | 27 |
+| Robin | 11 | 2.11e−9 | 61 |
+
+**Why the order changes.** For the last column we add $0.001\sin(\pi x/2)\sin(15\pi y)$ to the analytical solution and recompute the load. The chosen Robin parameter leaves 82.4% of mode 15 after one sweep, compared with 1.34% of mode 1. This changes the Robin count from **11 to 61**. The other two counts stay fixed. The cost per sweep differs across methods.
+
+<details>
+<summary>See the mesh, the two local fields and the effect of refinement</summary>
+
+![Overlap, common mesh, global solution and element flux magnitude.](assets/readme/reference.png)
+
+**Geometry and load response.** The cuts for the overlapping method are at $15/16$ and $17/16$. The two nonoverlapping methods use $x=1$.
+
+![Left and right local fields above their blended reconstruction after 1, 4 and 24 sweeps.](assets/readme/schwarz.png)
+
+**Before and after blending.** Read each column downwards. At sweep 24 the maximum error over the separate local fields is still 1.30e−8. Linear blending in the overlap reduces it to 9.27e−9.
+
+![Mesh refinement at fixed physical width and at fixed cell count, plus the decay of three Robin modes.](assets/readme/stress.png)
+
+**What refinement holds fixed.** For $1/h=16,32,64,128$, a physical width of 1/8 gives **24 sweeps on every mesh**. Holding the overlap at two cells gives **24, 48, 94 and 188**. A two-cell strip gets narrower each time the mesh is refined. The fixed-width counts apply to this load and tolerance.
+
+[Schwarz reconstruction](Proofs.md#overlapping-schwarz-transfers-two-dirichlet-traces) · [Interface reactions](assets/readme/transmission.png) · [Modal decay](assets/readme/rates.png)
+
+</details>
+
+[714 sweep records](assets/readme/poisson.csv) · [Refinement and frequency tests](Proofs.md#when-the-sweep-counts-change) · [Data columns](FIGURES.md#numerical-records)
+
+### What changes when a network replaces a local solve?
+
+We keep the Poisson mesh, original load, right-hand FE solve and D–N weight fixed. In the finite element–neural operator (FE–NO) coupling, a fixed-grid DeepONet takes **31 interface displacements** and returns **31 nodal reactions** for the homogeneous left problem. The load contribution stays exact. Each of five fits uses 1,536 FE training pairs and 512 held-out traces. Both interiors in the figure come from FE recovery at the predicted trace.
+
+[![At update 27 the direct learned reaction leaves a much larger error than either the FE baseline or the checked reaction.](assets/readme/matched.png)](Proofs.md#a-learned-reaction-on-the-same-poisson-problem)
+
+**Field comparison at update 27.** For seed 617 the maximum nodal errors are **8.05e−9** for FE–FE, **1.33e−2** for direct substitution and **1.04e−8** for the checked method. The logarithmic scale in the last column reveals a difference of six orders of magnitude that is hard to see in the reconstructed fields.
+
+The checked method evaluates the true FE reaction and falls back when the [reaction defect is too large](Proofs.md#a-small-learned-update-can-conceal-a-persistent-residual). In each of the five fits it accepts five predictions and makes 24 FE corrections. The [residual bound](Proofs.md#how-to-check-the-field-without-the-reference-solution) first reaches $10^{-8}$ at update 29. Computing the exact reaction for validation costs work.
+
+<details>
+<summary>See why a small update can conceal a force imbalance</summary>
+
+![Direct displacement updates and FE residuals, the five accepted proposals, field errors and residual bounds.](assets/readme/decisions.png)
+
+For seed 617, the direct displacement update approaches machine precision while the relative FE residual remains **5.45%** at update 64. The iteration has nearly solved the learned interface equation, but the two FE reactions still fail to balance.
+
+A [separate diffusion test](Supplements/Stopping/README.md) uses seven free interface nodes and ten fits. At the first relative displacement increment at most $10^{-6}$, direct substitution leaves **1.34%–1.85%** relative force imbalance. Checking the reaction or refreshing a stored reaction keeps it below 2e−7. This comparison normalizes increments by the known FE trace norm.
+
+[Seven-node model](Experiments/README.md#problem-and-training) · [Four policies](Figures/learned.svg) · [Ten fits](Supplements/Stopping/runs.csv)
+
+</details>
+
+[Five fits and FE baseline](assets/readme/matched.csv) · [Training and stopping rules](Proofs.md#five-training-runs-and-two-stopping-decisions) · [Lean acceptance condition](DDM/MatrixEnergy.lean#L141)
+
+### Three strips on nonmatching grids
+
+Three nonlinear spring networks have four, five and six boundary levels. Two shared traces each have three displacement coordinates. If $P$ maps a shared displacement to local samples, the integrated nodal force returns through $P^\top$ by virtual work. We compare both load directions against the unreduced 21-unknown system.
+
+[![Three strips with different boundary nodes and the trace errors on both interfaces for opposite loads.](Supplements/Interfaces/grid.svg)](Supplements/Interfaces/README.md#three-subdomains-with-two-shared-interfaces)
+
+**Two sources of error.** Even with exact local solves, using the wrong force transfer changes the trace by **2.402%** under $f$ and **3.534%** under $-f$. With the correct transfer but approximate local responses, a residual of 7.43e−7 under $f$ still leaves a combined trace and strain error of 5.47e−2. Selectively recomputing local responses reduces that error to **7.57e−7** in 16 exact evaluations. Recomputing all three strips on each failure takes 18.
+
+[Work identity](Supplements/Interfaces/README.md#which-quantity-crosses-the-interface) · [Error and recomputation histories](Supplements/Interfaces/traces.svg) · [Reproduce](Supplements/Interfaces/README.md#reproduce-the-results)
+
+### Plane strain with predicted stresses
+
+Two clamped elastic blocks share six free interface displacement components. A supervised model maps those inputs to six interior displacement components and three stress components on each of the eight left triangles. We project the stress prediction onto the equilibrium constraints, assemble nodal forces by virtual work and solve the right block by FE. The reference uses all 16 triangles in one system.
+
+[![Deformed mesh with displacement magnitude for the global solve, face transfer, learned fields and a checked accelerated solve.](Supplements/Reactions/fields.svg)](Supplements/Reactions/README.md#an-elasticity-experiment-with-two-independent-assemblies)
+
+**Displacement error in the global energy norm, seed 17.** Panel (b) uses exact element stresses but transfers constant face tractions. That transfer misses an alternating nodal mode. Panel (c) stops on a small step. Panel (d) checks the field error bound and uses IQN-ILS to fit interface corrections to recent residuals by least squares.
+
+| Method | Steps | Left FE calls | Energy error |
+|---|---:|---:|---:|
+| FE–FE | 32 | 33 | 9.22e−7 |
+| Step test only | 32 | 0 | 4.39e−3 |
+| Check and refresh | 33 | 3 | 6.34e−7 |
+| Check, refresh and IQN-ILS | 9 | 3 | 5.87e−8 |
+
+The third and fourth rows refresh the stored reference when a prediction fails the check. The accelerated run accepted seven of nine interface trials. The final field check can require a local response, so the response count can exceed the number of updates.
+
+[What face integration misses](Supplements/Reactions/README.md#a-trace-mode-that-edge-averaging-misses) · [Stopping histories](Supplements/Reactions/stopping.svg) · [Three training seeds](Supplements/Reactions/README.md#what-happened-at-the-first-stop)
+
+### Nonlinear interior prediction
+
+On two unit squares with 105 free nodal values, the left flux is $\sigma(e)=a(e+ce^3/(1+e^2))$ for each gradient component. The right flux is linear. The network maps **seven trace coordinates to 49 interior corrections**. Each fit uses 1,024 nonlinear FE solves for supervision. The constrained model omits the linear term in the readout. The hybrid applies one Picard correction to the prediction. A failed local residual test triggers a Newton solve at the current trace.
+
+[![Global and hybrid fields, their nodal difference, cumulative local solves and mean local solves at three load amplitudes.](Supplements/Atlas/nonlinear.svg)](Supplements/Atlas/NonlinearLift.md)
+
+**Effect of load amplitude.** Panels (a)–(d) show one run at amplitude 0.65. Its maximum nodal error against an independent global Newton solve is 5.82e−8. Panel (e) shows means. The table gives **total local Newton calls** for the same cases in suite C, with $c=0.45$ and 96 paired runs per amplitude.
+
+| Load amplitude | Two Picard steps | Constrained network and one Picard step |
+|---|---:|---:|
+| 0.03 | **28** | 88 |
+| 0.65 | 484 | **236** |
+| 3.5 | 440 | **238** |
+| All 288 pairs | 952 | **562** |
+
+The hybrid required **41% fewer calls overall**. Two Picard steps required fewer at the smallest load. The counts exclude training and residual evaluation. The measured online savings in suite C did not cover the training cost.
+
+[Lean convergence and stopping theorem](Supplements/Atlas/NonlinearLift.lean#L261) · [9,072 trajectories across all suites](Supplements/Atlas/nonlinear.csv) · [Timing and training costs](Supplements/Atlas/NonlinearLift.md#timing)
+
+### A three-dimensional tube
+
+We evaluated the [published DeepONet checkpoint and meshes](Supplements/Refinement/README.md#which-model-and-which-solve) on a static elastic quarter tube. The network predicts inner displacement from interface data. We differentiate that field to obtain strain and evaluate the linear elastic stress. We integrate the resulting traction and apply the opposite load to the outer FE model. The quadratic (P2) reference ties 15,741 interface locations and has 882,928 free displacement components.
+
+[![At mid-height the tied FE and hybrid tube fields appear similar. IQN-ILS reduces the fixed-point residual faster, while both trace errors level off near two percent.](Supplements/Refinement/tube.svg)](Supplements/Refinement/README.md#a-three-dimensional-checkpoint-test)
+
+**What acceleration changes.** Panels (a)–(c) show the section at $z=2$. In (d) both methods reach a relative fixed-point residual below $10^{-7}$. In (e) both retain about **2.09% displacement error** on the interface.
+
+| P2 measurement | Relaxation 0.1 | IQN-ILS, depth 8 |
+|---|---:|---:|
+| Updates | 118 | 24 |
+| Fixed-point residual | 9.46e−8 | 7.13e−8 |
+| Trace error | 2.094% | 2.094% |
+| FE force imbalance | 23.16% | 23.16% |
+
+For the last row we impose the final trace on **both FE subdomains** and sum their outward reactions. We divide the norm of this sum by the norm of the inner FE reaction at the reference trace. IQN-ILS reaches the fixed-point tolerance in fewer updates while the FE check still detects a substantial imbalance. These measurements describe our coupling of the published model.
+
+[Both iteration histories](assets/readme/tube_p2.csv) · [Norms and P1 comparison](Supplements/Refinement/README.md#does-the-fixed-point-satisfy-the-fe-equations) · [Meshes, weights and replay](Supplements/Refinement/README.md#reproduce-this-study)
 
 ## Scope of the verification
 
-The [mathematical guide](Supplements/Atlas/README.md) connects classical results with [field recovery](Supplements/Atlas/Reconstruction.md), [reuse of stored reactions](Supplements/Atlas/HistoryGuard.md) and [nonlinear field predictions](Supplements/Atlas/NonlinearLift.md). The projection and interface estimates require the stated coercivity, stability or residual assumptions. The discretization and training experiments test particular meshes and loads.
+The Lean kernel checks the formal statements and proofs. Mesh assembly, model fitting, numerical trajectories and plots use separate computational checks. The [mathematical guide](Supplements/Atlas/README.md) connects classical results with [field recovery](Supplements/Atlas/Reconstruction.md), [reuse of stored reactions](Supplements/Atlas/HistoryGuard.md) and [nonlinear field predictions](Supplements/Atlas/NonlinearLift.md). The projection and interface estimates require the stated coercivity, stability or residual assumptions. The discretization and training experiments test particular meshes and loads.
 
 The [combined export](Supplements/Atlas/README.md#how-to-audit-a-claim) contains **4,606 declarations** and **18,654 distinct direct dependencies** between different declarations. The [edge table](Supplements/Atlas/dependencies.csv) distinguishes references in types from references in bodies. The [core inventory](TheoremInventory.json) covers the original 51 modules. [Historical citations](References/Classical.md) have a separate record.
 
 ## Reproduce the results
+
+### Numerical checks
+
+From the repository root, run these commands in a Python 3.13 virtual environment. They verify the harmonic sweeps, repeat the seven-node training study and compare the nonlinear trajectories with the recorded data.
+
+```sh
+python -m pip install -r Figures/requirements.txt
+python Figures/overlap.py --check
+python Supplements/Stopping/study.py
+python Supplements/Stopping/check.py
+python Supplements/Atlas/nonlinear.py
+python Supplements/Atlas/plot_lift.py
+```
+
+The [Poisson reconstruction](Proofs.md#three-reconstructions-against-one-global-solve) and [31-node training](Proofs.md#five-training-runs-and-two-stopping-decisions) have separate NumPy examples. The [spring networks](Supplements/Interfaces/README.md#reproduce-the-results), [elasticity model](Supplements/Reactions/README.md#reproduce-the-results) and [tube](Supplements/Refinement/README.md#reproduce-this-study) include their own scripts and dependency lists. The tube also requires the external meshes and weights.
+
+### Lean and the proof graph
 
 From the repository root, use Python 3.13 to verify the module hashes, source positions and selected paths. The first two commands check the reading paths and source positions. The third prints a chain of proof dependencies.
 
@@ -174,7 +326,7 @@ python Scripts/verify.py --cache
 lake env python Supplements/Atlas/check_transfer.py
 ```
 
-Follow the [combined replay instructions](Supplements/Atlas/README.md#rebuild-the-combined-environment) for the full export. The [audit](Supplements/Atlas/verification.txt) found only `propext`, `Classical.choice` and `Quot.sound` among the transitive axioms. The numerical experiments run separately from Lean.
+Follow the [combined replay instructions](Supplements/Atlas/README.md#rebuild-the-combined-environment) for the full export. The [audit](Supplements/Atlas/verification.txt) found only `propext`, `Classical.choice` and `Quot.sound` among the transitive axioms.
 
 [Verification logs](Verification/README.md) · [CI](https://github.com/cyhcyh070126-bot/Lean-DDM/actions) · [Figure scripts](Figures/README.md) · [Animation scripts](Animations/README.md#reproduce-the-animations) · [Open problems](ROADMAP.md)
 

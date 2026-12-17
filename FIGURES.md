@@ -4,6 +4,24 @@
 
 Choose a figure to open it at full resolution. The last column links to the model, proof or computation that gives the figure its meaning. All numerical comparisons depend on the stated mesh, load and stopping criterion.
 
+## Numerical records
+
+[Six experiments with results](README.md#numerical-experiments) · [Harmonic sweeps](Figures/overlap.csv) · [Seven-node reaction fits](Supplements/Stopping/runs.csv) · [Nonlinear field predictions](Supplements/Atlas/nonlinear.csv)
+
+The following CSV files contain numerical histories for the figures. Errors are in the units of the field unless marked relative. A blank cell means that the quantity does not apply or was not evaluated.
+
+| Data | Rows | How to read the records |
+|---|---:|---|
+| [Poisson sweeps](assets/readme/poisson.csv) | 714 | One row per completed sweep. Group by cells per unit length, solution, method and overlap rule. The last row of each run is the first with maximum iteration error at most 1e−8. |
+| [Fixed-grid DeepONet](assets/readme/matched.csv) | 504 | One FE–FE baseline and five pairs of direct and guarded runs, including update zero. The baseline has no seed. `next_reaction` gives the choice for the next update. |
+| [Quarter tube, P2](assets/readme/tube_p2.csv) | 144 | The two converged runs in the figure, both starting at update zero. The FE imbalance is measured only at exit. The [relaxation 0.2 excursion](Supplements/Refinement/README.md#does-the-fixed-point-satisfy-the-fe-equations) is a separate run. |
+
+**Poisson.** The [discrete sine expansion](Proofs.md#when-the-sweep-counts-change) gives the error history. `max_discretization_error` compares the full FE solution with the analytical solution at mesh nodes. `max_iteration_error` compares the reconstruction with the full FE solution. The overlap rule is blank for the two methods with a single interface. [Field comparison](assets/readme/comparison.png) · [Mesh and frequency tests](assets/readme/stress.png)
+
+**Learned reactions.** The [five-fit experiment](Proofs.md#five-training-runs-and-two-stopping-decisions) uses the original Poisson mesh and load. `residual_bound` is the product of the infinity norms of the inverse interface matrix and the FE residual. The relative FE residual and increment use Euclidean norms, normalized by the interface load and reference trace respectively. The increment starts at update one. [Fields](assets/readme/matched.png) · [Decisions](assets/readme/decisions.png)
+
+**Tube.** The [P2 comparison](Supplements/Refinement/README.md#a-three-dimensional-checkpoint-test) uses a published checkpoint. Both the fixed-point residual and trace error use the norm of the tied FE trace as denominator. The last column divides the norm of the sum of the FE reactions by the norm of the reference inner reaction. The CSV contains measurements from Lean-DDM. The original model and meshes remain with their authors. [Tube sections and curves](Supplements/Refinement/tube.svg) · [Numerical replay](Supplements/Refinement/README.md#numerical-replay)
+
 ## Proof graphs
 
 [![The labeled Lean graph grows from Schur condensation to a search over earlier interface steps.](Animations/schwarz.gif)](Animations/schwarz.svg)
