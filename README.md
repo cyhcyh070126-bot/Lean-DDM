@@ -379,6 +379,8 @@ Five independently trained DeepONets predict the nominal left reaction on a seve
 
 All five frozen traces passed the nominal squared energy tolerance $10^{-3}$. **All five failed after the change.** One full target reaction per trial certified each failure. Using that same column and two endpoint solves gave five corrected traces with certified upper bounds below $7.2\times10^{-4}$. Even the exact nominal FE solution failed on the changed material. The experiment separates material mismatch from neural approximation error. Panel (d) uses a separate sequence of center queries.
 
+**Can a reference solve replace the two endpoint solves?** With a larger proportional prior, [a rank-one update](docs/ReactionReuse.md) uses one reference solve per trial after a shared load solve. All five learned starts and two controls without a network meet the tolerance after correction. For the learned starts, the competing reference correction has smaller actual losses but inconclusive bounds.
+
 [Assembly, controls and arithmetic](Experiments/ReactionBounds/README.md) · [Training and checks](Experiments/ReactionBounds/study.py) · [Data](Experiments/ReactionBounds/results.json) · [Vector figure](assets/readme/reaction-bounds.svg?raw=1)
 
 ## Scope of the verification

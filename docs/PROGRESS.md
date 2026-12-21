@@ -1,5 +1,11 @@
 # Lean-DDM research log
 
+## 2026-12-22 · Reusing the known stiffness after one measured reaction
+
+- Applied [the rank-one inverse formula and residual equation](ReactionReuse.md#reuse-of-the-reference-solve) to the proportional enclosure of the nonmatching FE experiment. The fixed reference and the known load permit one additional solve for both endpoint corrections.
+- Verified all seven cases with exact rational arithmetic, independent endpoint solves and the reference solution. All original trials fail the tolerance. The centered bound certifies all replacements including both controls without learning. The simpler correction actually has smaller error for all five learned starts. No inference about speed or superiority of learning follows.
+- This is a worked application of the verified estimates. The [reproduction block](ReactionReuse.md#reproduction) is separate from the Lean declaration count. Remaining issues include rounding, near-zero pivots, measured response errors and cost at scale.
+
 ## 2026-12-22 · A fixed reference solve
 
 - Compared the [momentum coefficients and initial data](../Supplements/Probes/Sources.md#conjugate-gradients-and-inverse-quadratic-forms) with K12–K17. The coefficients are classical. The exact operator model, supplied load and starting pair are essential to the conclusion. No priority claim.

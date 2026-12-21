@@ -6,6 +6,8 @@
 
 Which parts of the calculation follow directly from known results? Which require an argument in this chapter? The entries below report the specific comparison. The links point to the version used or its publication record. The years of preprints refer to the first posting unless the version is specified. A locator means the cited section or statement was consulted. It does not imply independent verification of an entire paper. Metadata-only leads are separated below.
 
+There are 64 comparison rows linked to 61 distinct URLs after removing page and section fragments. K04–K06 use three passages from the same lecture notes. K07 and K12 use different sections of one monograph. This counts locators, not independent results. Bibliographic leads below are excluded. For the direct connection to the experiment, start with D05 for interface exchange, D13 for the residual equation, S06 for consistency of measured columns and S10 for the inverse calculation.
+
 The main search paths were symmetric interpolation and operator extensions, shorted forms and SR1, recovery from linear information, minimax regret for uncertain operators, error bounds for inverse quadratic forms, and reaction transfer in domain decomposition. Searches used combinations of “matrix interval”, “Loewner order”, “uncertain stiffness”, “quadratic form”, “energy norm”, “Chebyshev center”, “optimal recovery”, “Gauss–Radau”, “Dirichlet-to-Neumann” and “non-overlapping”. Citation tracing followed the interpolation restatement back to its original theorem, the variational principle back to shorting and the rate back to reciprocal approximation. This is a targeted review with open priority questions. The [project DOI register](../../References/doi_registry.csv) tracks bibliographic identities separately.
 
 ## Shorting and reaction data
@@ -21,6 +23,7 @@ The main search paths were symmetric interpolation and operator extensions, shor
 | S07 | [Bousselmi et al. (2025), Theorem 1.2](https://arxiv.org/pdf/2511.16360#page=3) | Explicitly credits S06. This restatement is one line of evidence, not a second independent proof of the scalar spectral criterion. |
 | S08 | [Rodomanov and Nesterov (2021), Eq. (2.3)](https://arxiv.org/pdf/2002.00657#page=4) | The correction of one upper approximation is the symmetric rank-one update. Reversing the signed defect gives the lower update. The entire feasible interval and the work error still need separate proofs. |
 | S09 | [Chen, Epperly, Tropp and Webber (2022, v6 of 2024), §2.2, Algorithm 2](https://arxiv.org/pdf/2207.06503v6#page=4) | A column-pivoted Cholesky residual is a one-sided short along a coordinate. Their randomized low-rank approximation objective differs from the deterministic two-sided work radius. |
+| S10 | [Hager (1989), p. 221, Eqs. (1) and (2)](https://people.clas.ufl.edu/hager/files/update-1.pdf#page=1) | Rank-one inverse updates for both signs. The [seven-trial calculation](../../docs/ReactionReuse.md) specializes this identity to two observed stiffness bounds with a common reference. |
 
 For a matrix $X$ of inputs and $Y$ of outputs, S06 uses the following conditions with scalar spectral endpoints $\mu,\lambda$.
 
@@ -121,6 +124,7 @@ This is a paper-and-pencil comparison for $q>1$. It explains why the factor itse
 | D10 | [Chumbipuma et al. (2026), §§3–4](https://arxiv.org/pdf/2609.17841#page=6) | Overlapping Schwarz with numerics-informed networks. The present dual assembly is for a shared interface with two different trace grids. |
 | D11 | [Huang et al. (2026), §§3.1–3.3](https://arxiv.org/pdf/2612.21304#page=5) | Boundary-exact local solution maps expose the distinction between exact imposed Dirichlet values and accurate reactions. |
 | D12 | [Qiu, Dahmen and Chen (2025), §§1–2 and 6.5](https://arxiv.org/html/2512.21319v1) | Variational error estimation and operator learning. Here the network proposes a displacement. The guarantee uses the true ordered FE response, independently of the learning architecture. |
+| D13 | [Patera and Rozza (2007), Eqs. (4.21)–(4.24)](https://personal.math.vt.edu/beattie/MoRTransDomPhen/materials/Rozza/AddnlBkgrMat/Patera_Rozza_bookPartI_BV1.pdf#page=133) | The error solves the residual equation. The [reference calculation](../../docs/ReactionReuse.md#reuse-of-the-reference-solve) uses this identity on the discrete interface. It does not require a Galerkin orthogonality claim for a learned trial. |
 
 ## Source status and priority
 

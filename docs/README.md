@@ -4,6 +4,8 @@
 
 ## Measured reactions
 
+[One reference solve after measuring a trace](ReactionReuse.md) · [Fixed reference iteration](../Supplements/Probes/Momentum.md)
+
 [Proofs and counterexample](../Supplements/Probes/README.md) · [Source comparisons](../Supplements/Probes/Sources.md) · [Adaptive measurements](../Supplements/Probes/Adaptive.md) · [Single-query minimax theorem](../Supplements/Probes/OneQuery.lean) · [Nonmatching material change](../Experiments/ReactionBounds/README.md)
 
 ## From a boundary value problem to an iteration
