@@ -34,7 +34,7 @@ q=1-\frac{\omega(D+N)}{N}.
 | [`FEMNO.increment`](../DDM/Bar.lean#L46) | Derivation · The increment times N is minus the relaxed sum of the true residual and the bias. | [`clear`](../DDM/Bar.lean#L23) |
 | [`FEMNO.force_mix`](../DDM/Bar.lean#L54) | Derivation · Mix forces using the old force implied by the same trace. The identity uses an affine receiving solve. | [`cancel`](../DDM/Bar.lean#L26), [`clear`](../DDM/Bar.lean#L23), [`increment`](../DDM/Bar.lean#L46) |
 | [`FEMNO.hybrid_error`](../DDM/Bar.lean#L62) | Derivation · Retain the signed additive bias when subtracting equilibrium. | [`cancel`](../DDM/Bar.lean#L26), [`clear`](../DDM/Bar.lean#L23), [`factor_eq`](../DDM/Bar.lean#L40), [`increment`](../DDM/Bar.lean#L46) |
-| [`FEMNO.exact_error`](../DDM/Bar.lean#L72) | Comparison · Gander `2.2 and Dubois–Gander `4 give the exact linear factor after the substitutions above. | [`hybrid_error`](../DDM/Bar.lean#L62) |
+| [`FEMNO.exact_error`](../DDM/Bar.lean#L72) | Comparison · The substitutions above give the same linear factor for Section 2.2 of Gander and Section 4 of Dubois and Gander. | [`hybrid_error`](../DDM/Bar.lean#L62) |
 | [`FEMNO.geometric`](../DDM/Bar.lean#L81) | Derivation · Iterate the constant multiplier by induction. | [`exact_error`](../DDM/Bar.lean#L72) |
 | [`FEMNO.one_step`](../DDM/Bar.lean#L87) | Comparison · Gander p. 13 gives the weight annihilating the interval trace error. | [`cancel`](../DDM/Bar.lean#L26), [`clear`](../DDM/Bar.lean#L23), [`exact_error`](../DDM/Bar.lean#L72), [`factor_eq`](../DDM/Bar.lean#L40) |
 | [`FEMNO.square_iff`](../DDM/Bar.lean#L112) | Derivation · Factor the difference between one and the squared multiplier. | — |

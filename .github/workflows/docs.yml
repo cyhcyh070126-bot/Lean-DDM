@@ -47,3 +47,7 @@ jobs:
           "$RUNNER_TEMP/points/bin/python" Visualization/check_points.py
           "$RUNNER_TEMP/points/bin/python" Visualization/check_pdf.py
           "$RUNNER_TEMP/points/bin/python" Visualization/poisson_figures.py
+      - name: Typeset every tracked Markdown formula
+        run: |
+          npm install --prefix "$RUNNER_TEMP/math" --ignore-scripts --no-audit --no-fund --no-package-lock mathjax-full@3.2.2
+          NODE_PATH="$RUNNER_TEMP/math/node_modules" node Visualization/check_math.cjs

@@ -1,5 +1,10 @@
 # Lean-DDM research log
 
+## 2026-12-22 · Formula and reference display
+
+- Checked that the expressions in the Markdown sources reached GitHub's formula elements in order and with the intended inline or display mode. Added the [local typesetting check](FigureAudit.md#formula-rendering) to continuous integration.
+- Corrected the [relaxation references](ScientificReview.md#classical-results-and-qualifications). The interface update appears on manuscript page 26 of Dubois and Gander. The optimization theorem follows on page 27.
+
 ## 2026-12-22 · Common-mesh figures and formula checks
 
 - Added a [generator and print edition](FIGURES.md#common-mesh-comparisons) for eight figures. Compared the discrete sine calculation with assembled local solves for the original load and checked the 714 sweep records across both loads and all four mesh sizes.
@@ -72,7 +77,7 @@
 ## 2026-12-21 · Source comparisons for the interface estimates
 
 - [Origins of the interface proofs](../Blueprint/Origins.md) traces all 76 core statements previously indexed only to a module. Seven compare to published formulas, 56 give local derivations and 13 treat constructed examples. A theorem in a proof of an example counts as one statement.
-- Matched the placement of the relaxation weight in Gander `2.2 and Dubois–Gander `4. Checked the independent-mode optimum against Theorem 11 and Zhang Remark 2.10, and the Robin parameter against equation (5.5) of Gander’s historical survey.
+- Matched the two conventions for the relaxation weight in Section 2.2 of Gander and Section 4 of Dubois and Gander. Checked the independent-mode optimum against Theorem 11 and Zhang Remark 2.10, and the Robin parameter against equation (5.5) of Gander’s historical survey.
 - Checked 15 interval cuts at 33 new-trace weights each, plus 36 bands in both DN orientations and 36 Robin bands with rational arithmetic. Swapping the optimal weight lost one-step convergence on 14 cuts, including five without strict decay.
 - Ran the embedded coverage check against the statement register and the extracted proof graph. All 77 listed body references to source-located core theorems agree. These mathematical comparisons remain separate from the exported source categories. Lean statements and proof terms are unchanged.
 - Chapter-level sourcing remains for the supplementary statements. Evaluate them against the original passages before making stronger source claims.

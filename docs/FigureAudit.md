@@ -45,6 +45,19 @@ node audit-single.cjs
 
 The first test compares both exported animations with the 3D projection at 40 keyframes each. The second samples the camera path. These tests cover geometry in the reference browser. Player settings, reduced motion and display scaling can change the presentation.
 
+## Formula rendering
+
+Run the [MathJax check](../Visualization/check_math.cjs) from a Git checkout with Node.js installed. These commands use a POSIX shell.
+
+```sh
+npm install --prefix build/math --no-save --no-package-lock --ignore-scripts mathjax-full@3.2.2
+NODE_PATH="$PWD/build/math/node_modules" node Visualization/check_math.cjs
+```
+
+The check reads tracked Markdown files, skips fenced source code and typesets the inline and displayed mathematics as SVG. It flags missing glyphs, unmatched delimiters and certain combinations of formulas, references and links that GitHub Markdown can misinterpret. Missing characters in the caption font also stop the Poisson print export.
+
+The release review additionally compared the TeX source with the formula elements returned by GitHub. This separate comparison can catch a formula that disappears during Markdown processing. For example, placing the link on the name of a quantity leaves its formula available for typesetting. The local script cannot check future changes in GitHub’s renderer.
+
 ## Coverage of the figure review
 
 The first set of numerical plots covered 15 files in [Experiments/Figures](../Experiments/Figures/), 19 supplementary SVGs and five plots in [assets/readme](../assets/readme/) (`reaction-bounds`, `trace-fields`, `trace-loads`, `tube-balance` and `tube-section`). Reproducing a plot from archived fields or training records checks the rendering step. Repeating a fit or solving a new volume problem requires the corresponding experiment and its inputs.

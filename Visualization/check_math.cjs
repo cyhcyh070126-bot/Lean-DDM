@@ -1,0 +1,80 @@
+// Validate the mathematical markup used by the tracked Markdown documents.
+// See docs/FigureAudit.md for the dependency and the separate GitHub check.
+const fs = require("node:fs");
+const path = require("node:path");
+const {execFileSync} = require("node:child_process");
+const {mathjax} = require("mathjax-full/js/mathjax.js");
+const {TeX} = require("mathjax-full/js/input/tex.js");
+const {SVG} = require("mathjax-full/js/output/svg.js");
+const {liteAdaptor} = require("mathjax-full/js/adaptors/liteAdaptor.js");
+const {RegisterHTMLHandler} = require("mathjax-full/js/handlers/html.js");
+require("mathjax-full/js/input/tex/AllPackages.js");
+
+const root = path.resolve(__dirname, "..");
+const adaptor = liteAdaptor();
+RegisterHTMLHandler(adaptor);
+const tex = new TeX({
+  packages: ["base", "ams", "newcommand", "configmacros", "textmacros",
+             "boldsymbol", "mathtools", "color", "cancel", "unicode", "upgreek"],
+  formatError: (_jax, e) => { throw Error(e.message); },
+});
+const doc = mathjax.document("", {InputJax: tex, OutputJax: new SVG({fontCache:"none"})});
+const counts = {files: 0, inline: 0, display: 0};
+
+function check(file, source) {
+  const fail = (line, message) => { throw Error(file+" at line "+line+" — "+message); };
+  // Fenced code is opaque except for fenced math. Support both $...$ and
+  // backtick-protected inline math, along with the two display conventions.
+  const token = /^(```|~~~)([^\n]*)\n([\s\S]*?)^\1[ \t]*$|^\$\n([\s\S]*?)^\$$|\$\$([\s\S]*?)\$\$|\$([^$\n]+)\$/gm;
+  const rest = source.replace(token, (whole, fence, language, body, single, pair, inline, pos) => {
+    const blank = "\n".repeat(whole.split("\n").length-1);
+    if (fence && language.trim() !== "math") return blank;
+    const line = source.slice(0,pos).split("\n").length;
+    const mode = inline === undefined ? "display" : "inline";
+    let value = (body ?? single ?? pair ?? inline).trim();
+    if (value.startsWith("`") && value.endsWith("`")) value = value.slice(1,-1);
+    if (!value || value.includes("`") || value.includes("$")) fail(line, "bad math delimiters");
+    if (mode === "inline" &&
+        /\[[^\]\n]*$/.test(source.slice(Math.max(0,pos-240),pos)) &&
+        /^[^\[\]\n]*\]\(/.test(source.slice(pos+whole.length,pos+whole.length+240))) {
+      fail(line, "put the link on nearby prose to keep this formula visible");
+    }
+    tex.reset();
+    try {
+      const svg = adaptor.outerHTML(doc.convert(value, {display: mode==="display"}));
+      if (/merror|mjx-error|mjx-utext|<text\b|\ufffd|NaN/.test(svg) || !svg.includes("<svg")) {
+        fail(line, "missing glyph or invalid SVG");
+      }
+    } catch (err) {
+      fail(line, err.message+" in "+value.slice(0,96));
+    }
+    counts[mode]++;
+    return blank;
+  });
+  rest.split("\n").forEach((line, i) => {
+    if (line.includes("$")) fail(i+1,"unpaired dollar sign");
+    for (const match of line.matchAll(/`([^`]+)`/g)) {
+      if (/\]\(|^\d+(?:\.\d+)* and [A-Z]/.test(match[1])) {
+        fail(i+1,"a code span may be swallowing a reference");
+      }
+    }
+  });
+  counts.files++;
+}
+
+function main() {
+  const paths = execFileSync("git", ["ls-files","-z","--","*.md"], {cwd:root})
+    .toString("utf8").split("\0").filter(Boolean);
+  if (!paths.includes("README.md")) throw Error("No tracked README");
+  for (const file of paths) {
+    const source = fs.readFileSync(path.join(root,file),"utf8").replace(/\r\n/g,"\n");
+    if (/[\ufffd\x00-\x08\x0B-\x0C\x0E-\x1F\x7F-\x9F]/.test(source))
+      throw Error("Unexpected control or replacement character in "+file);
+    check(file,source);
+  }
+  if (!counts.inline || !counts.display) throw Error("No inline or display math found");
+  console.log("MathJax SVG check",counts);
+}
+
+if (require.main === module) main();
+module.exports = {check, counts};
