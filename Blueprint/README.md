@@ -2,6 +2,8 @@
 
 These notes explain how the statements fit together. For exact assumptions consult the Lean types linked from the [theorem index](../References/ClassicIndex.md). The [verification map](../Verification/formalization.json) records the classical groups. In this repository DDM means domain decomposition, D–N means Dirichlet–Neumann, and NO denotes a neural operator.
 
+[From published formulas to the interface proofs](Origins.md) compares the two relaxation conventions, the scalar mode optimum and the Robin symbol. It traces the proof steps for 76 core lemmas, including exact examples and a residual test.
+
 ## Classical problems
 
 1. [Interval solvers, transmission and orthogonal projections](Classic.md). Compare a sequential sweep with two parallel exchanges. Follow the projected error when the subspaces need only span a dense sum.

@@ -1,6 +1,6 @@
 # Reading Lean-DDM
 
-[Home](../README.md) · [Scientific review](ScientificReview.md) · [Tube equilibrium check](TubeBalance.md) · [Theorem statements](../Verification/Proofs.csv) · [Proof companion](../Proofs.md) · [Figures and data](FIGURES.md) · [Interactive graph](../Visualization/README.md)
+[Home](../README.md) · [Scientific review](ScientificReview.md) · [Derivations and sources](../Blueprint/Origins.md) · [Tube equilibrium check](TubeBalance.md) · [Theorem statements](../Verification/Proofs.csv) · [Proof companion](../Proofs.md) · [Figures and data](FIGURES.md) · [Interactive graph](../Visualization/README.md)
 
 ## From a boundary value problem to an iteration
 

@@ -4,7 +4,7 @@
 
 ## Rebuild all 154 modules
 
-[Scientific review](../docs/ScientificReview.md) · [Statement register](Proofs.csv) · [Direct dependencies](../Supplements/Atlas/dependencies.csv)
+[Scientific review](../docs/ScientificReview.md) · [Statement register](Proofs.csv) · [Check the 76 derivation records](../Blueprint/Origins.md#check-the-tables) · [Direct dependencies](../Supplements/Atlas/dependencies.csv)
 
 From the repository root, use the pinned Lean toolchain and Python with assertions enabled.
 
