@@ -56,6 +56,10 @@ jobs:
           "$RUNNER_TEMP/trace/bin/python" Verification/check_poisson.py
           "$RUNNER_TEMP/trace/bin/python" -m Experiments.TraceAudit.study
           "$RUNNER_TEMP/trace/bin/python" Verification/check_results.py
+      - name: Refit the elastic predictor and solve the nonmatching networks
+        run: |
+          "$RUNNER_TEMP/trace/bin/python" -m pip install --only-binary=:all: sympy==1.14.0 mpmath==1.3.0
+          "$RUNNER_TEMP/trace/bin/python" Verification/check_mechanics.py
   kernel:
     runs-on: ubuntu-latest
     timeout-minutes: 55

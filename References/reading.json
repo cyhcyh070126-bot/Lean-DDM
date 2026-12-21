@@ -98,7 +98,7 @@
     "title": "A Non-Overlapping Schwarz Hybrid Finite Element–Neural Operator Framework for Solid Mechanics on Irregular Domains",
     "url": "https://arxiv.org/html/2606.08796#S2.SS3",
     "level": "Selected pages",
-    "location": "`2.3, Algorithm 1 and (26)–(27). The stopping rule sums the two displacement increments in L². Our trace iteration uses a different test. Case 5 is in `3.4."
+    "location": "Section 2.3, Algorithm 1 and (26)–(27). The stopping rule sums the two displacement increments in L². Our trace iteration uses a different test. Case 5 is in Section 3.4."
   },
   {
     "id": "mathschur",

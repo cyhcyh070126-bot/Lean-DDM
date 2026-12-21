@@ -3040,5 +3040,299 @@
     "locator": "Matrix.add_mulVec",
     "relation": "direct_library_use",
     "scope": "Equality of fixed-point and coupled equations. R need not make the coupled equation invertible."
+  },
+  "DDM.Projection.sweep_energy": {
+    "source": "mathproj",
+    "locator": "Submodule.norm_sq_eq_add_norm_sq_starProjection via DDM.Projection.energy",
+    "relation": "consequence",
+    "scope": "Two exact projections in the indicated order."
+  },
+  "DDM.Projection.captured": {
+    "source": "mathproj",
+    "locator": "Submodule.norm_starProjection_apply_le",
+    "relation": "direct_library_use",
+    "scope": "The factor three is a local upper bound."
+  },
+  "DDM.Projection.contract": {
+    "source": "xu",
+    "locator": "Section 4.1, Theorem 4.4 (successive correction)",
+    "relation": "independent_derivation",
+    "scope": "An elementary sufficient estimate. The inequality itself allows c≤0."
+  },
+  "DDM.Projection.geometric": {
+    "source": "xu",
+    "locator": "Section 4.1, Theorem 4.4 (successive correction)",
+    "relation": "independent_derivation",
+    "scope": "No decay claim at c=0."
+  },
+  "DDM.Projection.converge": {
+    "source": "mathlimit",
+    "locator": "tendsto_pow_atTop_nhds_zero_of_lt_one",
+    "relation": "direct_library_use",
+    "scope": "Convergence for each starting vector."
+  },
+  "DDM.Projection.local_bound": {
+    "source": "mathproj",
+    "locator": "Submodule.starProjection_inner_eq_zero",
+    "relation": "direct_library_use",
+    "scope": "A weighted Young inequality in one subspace."
+  },
+  "DDM.Projection.lower_of_stable": {
+    "source": "tw",
+    "locator": "Chapter 2, Assumption 2.2 (stable decomposition)",
+    "relation": "independent_derivation",
+    "scope": "C multiplies the sum-of-squares estimate in this normalization."
+  },
+  "DDM.Projection.additive_contract": {
+    "source": "xu",
+    "locator": "Section 4.1, Theorem 4.1 (parallel correction)",
+    "relation": "independent_derivation",
+    "scope": "Two equally weighted corrections. No mesh bound on C is inferred."
+  },
+  "DDM.Projection.additive_converge": {
+    "source": "mathlimit",
+    "locator": "tendsto_pow_atTop_nhds_zero_of_lt_one",
+    "relation": "direct_library_use",
+    "scope": "Fixed projections and a common splitting constant."
+  },
+  "DDM.Projection.sweep_converge": {
+    "source": "tw",
+    "locator": "Chapter 2, Assumption 2.2 (stable decomposition)",
+    "relation": "independent_derivation",
+    "scope": "Two-space implication of the assumed splitting estimate."
+  },
+  "DDM.Many.lower": {
+    "source": "tw",
+    "locator": "Chapter 2, Assumption 2.2 (stable decomposition)",
+    "relation": "independent_derivation",
+    "scope": "Finite-index normalization."
+  },
+  "DDM.Many.sum_bound": {
+    "source": "xu",
+    "locator": "Section 4.1, Theorem 4.1 (parallel correction)",
+    "relation": "proof_tool",
+    "scope": "Local counting estimate used in the parallel bound. No overlap graph is assumed."
+  },
+  "DDM.Many.dot_sum": {
+    "source": "mathproj",
+    "locator": "Submodule.starProjection_inner_eq_zero",
+    "relation": "direct_library_use",
+    "scope": "Exact projectors."
+  },
+  "DDM.Many.parallel_bound": {
+    "source": "xu",
+    "locator": "Section 4.1, Theorem 4.1 (parallel correction)",
+    "relation": "independent_derivation",
+    "scope": "Conservative step of weight 1/m."
+  },
+  "DDM.Many.split_drop": {
+    "source": "mathproj",
+    "locator": "Submodule.norm_sq_eq_add_norm_sq_starProjection via DDM.Projection.energy",
+    "relation": "consequence",
+    "scope": "Repeated indices allowed."
+  },
+  "DDM.Many.drop_nonneg": {
+    "source": "mathproj",
+    "locator": "DDM.Many.split_drop via DDM.Projection.energy",
+    "relation": "consequence",
+    "scope": "Single sweep only."
+  },
+  "DDM.Many.combine": {
+    "source": "xu",
+    "locator": "Section 4.1, Theorem 4.4 (successive correction)",
+    "relation": "proof_tool",
+    "scope": "Local counting inequality used for a sequential sweep."
+  },
+  "DDM.Many.one_projection": {
+    "source": "mathproj",
+    "locator": "Submodule.norm_starProjection_apply_le",
+    "relation": "direct_library_use",
+    "scope": "Counts list positions including repetitions."
+  },
+  "DDM.Many.iteration": {
+    "source": "mathlimit",
+    "locator": "tendsto_pow_atTop_nhds_zero_of_lt_one via DDM.Error.exact_limit",
+    "relation": "consequence",
+    "scope": "No linearity of f is needed."
+  },
+  "DDM.Many.sequential_bound": {
+    "source": "xu",
+    "locator": "Section 4.1, Theorem 4.4 (successive correction)",
+    "relation": "independent_derivation",
+    "scope": "Counts both distinct indices and positions. The estimate need not be sharp."
+  },
+  "DDM.Acceleration.scalar_ls": {
+    "source": "iqn",
+    "locator": "Section 4, (11a,b)–(15), residual and output differences",
+    "relation": "independent_derivation",
+    "scope": "One residual column."
+  },
+  "DDM.Acceleration.unique_ls": {
+    "source": "iqn",
+    "locator": "Section 4, (11a,b)–(15), residual and output differences",
+    "relation": "independent_derivation",
+    "scope": "Unique zero in the scalar fit."
+  },
+  "DDM.Acceleration.aitken_eq_iqn": {
+    "source": "iqn",
+    "locator": "Section 4, (11a,b)–(15), residual and output differences",
+    "relation": "independent_derivation",
+    "scope": "Scalar Δ² formula for these consecutive inputs."
+  },
+  "DDM.Acceleration.affine_exact": {
+    "source": "iqn",
+    "locator": "Section 4, (11a,b)–(15), residual and output differences",
+    "relation": "independent_derivation",
+    "scope": "Exact arithmetic and one affine map."
+  },
+  "DDM.Acceleration.bias_survives": {
+    "source": "iqn",
+    "locator": "Section 4, (11a,b)–(15), residual and output differences",
+    "relation": "independent_derivation",
+    "scope": "A correct accelerated solve of a biased model can retain a true defect."
+  },
+  "DDM.Acceleration.inverse_error": {
+    "source": "iqn",
+    "locator": "Section 4, (11a,b)–(15), residual and output differences",
+    "relation": "independent_derivation",
+    "scope": "Scalar perturbation calculation for a history column."
+  },
+  "DDM.Acceleration.inverse_update": {
+    "source": "iqn",
+    "locator": "Section 4, (11a,b)–(15), residual and output differences",
+    "relation": "independent_derivation",
+    "scope": "One scalar secant constraint. No multidimensional update theorem."
+  },
+  "DDM.Multisecant.certificate": {
+    "source": "iqn",
+    "locator": "Section 4, (11a,b)–(15), residual and output differences",
+    "relation": "derived_with_perturbations",
+    "scope": "One-step residual estimate with two error terms."
+  },
+  "DDM.Multisecant.reachable": {
+    "source": "iqn",
+    "locator": "Section 4, (11a,b)–(15), residual and output differences",
+    "relation": "independent_derivation",
+    "scope": "No claim of reachability for an arbitrary history."
+  },
+  "DDM.Multisecant.balance_iff": {
+    "source": "iqn",
+    "locator": "Section 4, (11a,b)–(15), residual and output differences",
+    "relation": "derived_with_perturbations",
+    "scope": "Current and historical defects may cancel."
+  },
+  "DDM.Multisecant.exact": {
+    "source": "iqn",
+    "locator": "Section 4, (11a,b)–(15), residual and output differences",
+    "relation": "independent_derivation",
+    "scope": "Exact history and an attainable zero gap."
+  },
+  "DDM.Error.exact_limit": {
+    "source": "mathlimit",
+    "locator": "tendsto_pow_atTop_nhds_zero_of_lt_one",
+    "relation": "direct_library_use",
+    "scope": "Library step in a local derivation. Use tube with zero forcing. Squeeze against qⁿe₀."
+  },
+  "DDM.Robust.anchored": {
+    "source": "mathlimit",
+    "locator": "tendsto_pow_atTop_nhds_zero_of_lt_one",
+    "relation": "direct_library_use",
+    "scope": "Library step in a local derivation. The forcing term vanishes. Squeeze the error by the geometric sequence."
+  },
+  "DDM.Sensitivity.local_limit": {
+    "source": "mathlimit",
+    "locator": "tendsto_pow_atTop_nhds_zero_of_lt_one",
+    "relation": "direct_library_use",
+    "scope": "Library step in a local derivation. Derive a Lipschitz bound on the convex ball, prove invariance and iterate within it."
+  },
+  "DDM.Vector.anchored": {
+    "source": "mathlimit",
+    "locator": "tendsto_pow_atTop_nhds_zero_of_lt_one",
+    "relation": "direct_library_use",
+    "scope": "Library step in a local derivation. Subtract the fixed point at zero and iterate the one-step estimate."
+  },
+  "DDM.MatrixEnergy.adverse_step": {
+    "source": "mathpd",
+    "locator": "Matrix.PosDef.isUnit",
+    "relation": "direct_library_use",
+    "scope": "Library step in a local derivation. The proposed correction is Λx/(1−η). Its defect saturates the squared acceptance test, so the safeguard retains it."
+  },
+  "DDM.MatrixEnergy.converge": {
+    "source": "mathpd",
+    "locator": "Matrix.PosDef.add_posSemidef",
+    "relation": "direct_library_use",
+    "scope": "Library step in a local derivation. Get a common rate in [0,1). Apply exact_limit to the nonnegative energies via accepted_step."
+  },
+  "DDM.MatrixEnergy.correction": {
+    "source": "mathpd",
+    "locator": "Matrix.PosDef.isUnit",
+    "relation": "direct_library_use",
+    "scope": "Library step in a local derivation. Cancel N against its inverse and combine the two reactions using the reference equation."
+  },
+  "DDM.MatrixEnergy.energy_step": {
+    "source": "mathpd",
+    "locator": "Matrix.PosDef.add_posSemidef",
+    "relation": "direct_library_use",
+    "scope": "Library step in a local derivation. Expand the new energy, control the mixed term by relative and the quadratic term by the spectral upper bound. Apply compare to the guaranteed decrease."
+  },
+  "DDM.MatrixEnergy.expand": {
+    "source": "mathmul",
+    "locator": "Matrix.mulVec_sub",
+    "relation": "direct_library_use",
+    "scope": "Library step in a local derivation. Distribute the matrix action and the dot products. Merge mixed terms by cross."
+  },
+  "DDM.MatrixEnergy.fallback": {
+    "source": "mathpd",
+    "locator": "Matrix.PosDef.posSemidef",
+    "relation": "direct_library_use",
+    "scope": "Library step in a local derivation. The left side vanishes. The right side is a square times a nonnegative form."
+  },
+  "DDM.MatrixEnergy.matched_step": {
+    "source": "mathpd",
+    "locator": "Matrix.PosDef.add_posSemidef",
+    "relation": "direct_library_use",
+    "scope": "Library step in a local derivation. Use the rescaled test at the matched weight to simplify the energy drop."
+  },
+  "DDM.MatrixEnergy.nonneg": {
+    "source": "mathpd",
+    "locator": "Matrix.PosSemidef.dotProduct_mulVec_nonneg",
+    "relation": "direct_library_use",
+    "scope": "Library step in a local derivation. Specialize positivity of the quadratic form to real entries."
+  },
+  "DDM.MatrixEnergy.obstruction": {
+    "source": "mathpd",
+    "locator": "Matrix.PosDef.dotProduct_mulVec_pos",
+    "relation": "direct_library_use",
+    "scope": "Library step in a local derivation. Choose a proportional trial correction at the edge of acceptance. Its multiplier has magnitude at least one."
+  },
+  "DDM.MatrixEnergy.reference_bound": {
+    "source": "mathpd",
+    "locator": "Matrix.PosDef.posSemidef",
+    "relation": "direct_library_use",
+    "scope": "Library step in a local derivation. Expand Q_N(v−e)≥0. Replace the cross term by the target energy and use Q_N(e)≤Q_(N+D)(e)."
+  },
+  "DDM.MatrixEnergy.relative": {
+    "source": "mathpd",
+    "locator": "Matrix.PosDef.dotProduct_mulVec_pos",
+    "relation": "direct_library_use",
+    "scope": "Library step in a local derivation. At η=0 strict positivity forces t=0. Otherwise expand both nonnegative forms Q_N(t±ηv)."
+  },
+  "DDM.Refresh.block_certified": {
+    "source": "mathpd",
+    "locator": "Matrix.PosDef.isUnit",
+    "relation": "direct_library_use",
+    "scope": "Library step in a local derivation. Test the block quadratic form at (−N⁻¹Ey,y) to obtain the offline bound."
+  },
+  "DDM.Refresh.two_terms": {
+    "source": "mathpd",
+    "locator": "Matrix.PosDef.posSemidef",
+    "relation": "direct_library_use",
+    "scope": "Library step in a local derivation. Subtract the two expressions to obtain the nonnegative form Q_N(s−u)."
+  },
+  "DDM.Refresh.proposal_eq": {
+    "source": "mathmul",
+    "locator": "Matrix.mulVec_sub",
+    "relation": "direct_library_use",
+    "scope": "Library step in a local derivation. Substitute the cache invariant. Expand D(x−a) and cancel the current exact term."
   }
 }

@@ -55,19 +55,19 @@
     "argument": "Subtract the variational equations and use orthogonality before estimating the error."
   },
   "DDM.Projection.lower_of_stable": {
-    "formula": "‖Px‖² + ‖Qx‖² ≥ ‖x‖²/C",
-    "assumptions": "Stable two-space decomposition with C > 0 and orthogonal projections.",
-    "argument": "Pair the error with its components and apply Cauchy–Schwarz to the projected terms."
+    "formula": "‖x‖²/C ≤ ‖Px‖²+‖Qx‖²",
+    "assumptions": "Real inner product space and orthogonal projections P,Q onto two subspaces. C>0. Every x=u+v admits components in the two spaces with ‖u‖²+‖v‖² ≤ C‖x‖².",
+    "argument": "Apply local_bound to each component. Add the inequalities and use the splitting estimate. Divide by C²."
   },
   "DDM.Projection.additive_converge": {
-    "formula": "‖[I−(P+Q)/2]ⁿ x‖² → 0",
-    "assumptions": "Two projectable subspaces with a stable splitting and C ≥ 1.",
-    "argument": "Bound the energy of the averaged correction using the captured component and iterate."
+    "formula": "‖(I−(P+Q)/2)ⁿx‖² → 0",
+    "assumptions": "Real inner product space and orthogonal projections P,Q onto two subspaces. C>0. Every x=u+v admits components in the two spaces with ‖u‖²+‖v‖² ≤ C‖x‖². Require C≥1.",
+    "argument": "Induct on n using the half-weighted bound and squeeze against a geometric sequence."
   },
   "DDM.Projection.sweep_converge": {
-    "formula": "‖[(I−Q)(I−P)]ⁿ x‖² → 0",
-    "assumptions": "Two projectable subspaces with a stable splitting and C ≥ 1.",
-    "argument": "Control the second projection before correction by the two energy drops and apply geometric decay."
+    "formula": "‖((I−Q)(I−P))ⁿx‖² → 0",
+    "assumptions": "Real inner product space and orthogonal projections P,Q onto two subspaces. C>0. Every x=u+v admits components in the two spaces with ‖u‖²+‖v‖² ≤ C‖x‖². Require C≥1.",
+    "argument": "Take c=1/C in converge using lower_of_stable and 0<1/C≤1."
   },
   "DDM.Error.tube": {
     "formula": "eₙ ≤ qⁿe₀ + ε(1−qⁿ)/(1−q)",
@@ -110,24 +110,24 @@
     "argument": "Combine the exact coercivity bound with the fallback ratio for arbitrary proposals."
   },
   "DDM.Acceleration.aitken_eq_iqn": {
-    "formula": "Aitken Δ²(x) = IQN(x,G(x))",
-    "assumptions": "Two successive scalar iterates and a nonzero residual difference.",
-    "argument": "Expand the secant quotient of the two residuals and cancel the denominator."
+    "formula": "Aitken(x)=IQN(x,G(x))",
+    "assumptions": "Scalar G. The residual G−I takes distinct values at x and G(x).",
+    "argument": "Write IQN as a residual secant step. Put y=G(x) and cancel the nonzero second difference."
   },
   "DDM.Acceleration.bias_survives": {
-    "formula": "r_true(xᴵᑫᴺ) = −b",
-    "assumptions": "Affine slope a ≠ 1, distinct history points and constant output bias b.",
-    "argument": "The secant solves the observed equation. Evaluating the true equation leaves the negative bias."
+    "formula": "G(z)−z=−b",
+    "assumptions": "G(x)=ax+c, a≠1, y≠x. z is the scalar IQN update for G+b.",
+    "argument": "Apply affine_exact with intercept c+b. Substitute the resulting point into the original residual."
   },
   "DDM.Multisecant.balance_iff": {
-    "formula": "r(y⁺) = 0  ⇔  δ + d = 0",
-    "assumptions": "Affine true residual, attainable zero least-squares remainder and an optimal coefficient vector.",
-    "argument": "Optimality forces a zero remainder. The residual identity leaves the sum of both defects."
+    "formula": "residual(step)=0 ↔ δ+m=0",
+    "assumptions": "Real linear A,U,R with residual Ay−b, current defect δ, fitted gap g=Ay−b+δ+Rc and mismatch m=Rc−AUc. The gap can be zero and c minimizes its norm globally.",
+    "argument": "Use reachable in the accounting identity. The remaining residual is −δ−m."
   },
   "DDM.Multisecant.certificate": {
-    "formula": "‖r(y⁺)‖ ≤ (1+M)‖ℓ‖ + ‖δ‖ + ‖d‖",
-    "assumptions": "Residual Ay−b with ‖Av‖ ≤ M‖v‖ and consistent observed difference columns.",
-    "argument": "Apply the triangle inequality and operator bound to the history identity."
+    "formula": "‖residual(step)‖ ≤ (1+M)‖g‖+‖δ‖+‖m‖",
+    "assumptions": "Real linear A,U,R with residual Ay−b, current defect δ, fitted gap g=Ay−b+δ+Rc and mismatch m=Rc−AUc. Assume ‖Az‖≤M‖z‖ for every z.",
+    "argument": "Use the accounting identity g+Ag−δ−m. Apply the triangle inequality and the bound on A."
   },
   "DDM.Modes.optimum": {
     "formula": "g★ = 2/(a+b),  R★ = (b−a+2L)/(a+b)",
@@ -2328,5 +2328,485 @@
     "formula": "step(x,0,ω)=x ↔ (N+D)x=b+c",
     "assumptions": "Real matrices on a common finite trace space. N is positive definite and the weight is nonzero.",
     "argument": "Set the force defect to zero, then apply reaction balance."
+  },
+  "DDM.Projection.sweep_energy": {
+    "formula": "‖Sx‖² + ‖Px‖² + ‖Q(I−P)x‖² = ‖x‖²",
+    "assumptions": "Real inner product space and orthogonal projections P,Q onto two subspaces. S=(I−Q)(I−P).",
+    "argument": "Apply the orthogonal norm identity first at x, then at (I−P)x. Eliminate the intermediate norm."
+  },
+  "DDM.Projection.captured": {
+    "formula": "‖Px‖²+‖Qx‖² ≤ 3(‖Px‖²+‖Q(I−P)x‖²)",
+    "assumptions": "Real inner product space and orthogonal projections P,Q onto two subspaces. ",
+    "argument": "Split Qx into Q(I−P)x and QPx. Bound the second term by ‖Px‖, square the triangle bound and absorb the cross term."
+  },
+  "DDM.Projection.contract": {
+    "formula": "‖Sx‖² ≤ (1−c/3)‖x‖²",
+    "assumptions": "Real inner product space and orthogonal projections P,Q onto two subspaces. For every x, ‖Px‖²+‖Qx‖² ≥ c‖x‖².",
+    "argument": "Combine the lower bound with captured, then subtract the guaranteed loss using sweep_energy."
+  },
+  "DDM.Projection.geometric": {
+    "formula": "‖Sⁿx‖² ≤ (1−c/3)ⁿ‖x‖²",
+    "assumptions": "Real inner product space and orthogonal projections P,Q onto two subspaces. For every x, ‖Px‖²+‖Qx‖² ≥ c‖x‖². Assume c≤3 and n≥0 integral.",
+    "argument": "Iterate contract by induction. The factor 1−c/3 must be nonnegative to multiply the induction hypothesis."
+  },
+  "DDM.Projection.converge": {
+    "formula": "‖Sⁿx‖² → 0",
+    "assumptions": "Real inner product space and orthogonal projections P,Q onto two subspaces. For every x, ‖Px‖²+‖Qx‖² ≥ c‖x‖². Assume 0<c≤3.",
+    "argument": "The geometric factor lies in [0,1). Squeeze the squared norms between zero and the geometric bound."
+  },
+  "DDM.Projection.local_bound": {
+    "formula": "2C⟨x,u⟩ ≤ C²‖Px‖²+‖u‖²",
+    "assumptions": "Real inner product space, u in the projected space, C≥0.",
+    "argument": "Replace ⟨x,u⟩ by ⟨Px,u⟩. Expand the nonnegative square ‖C Px−u‖²."
+  },
+  "DDM.Projection.additive_contract": {
+    "formula": "‖(I−(P+Q)/2)x‖² ≤ (1−1/(2C))‖x‖²",
+    "assumptions": "Real inner product space and orthogonal projections P,Q onto two subspaces. C>0. Every x=u+v admits components in the two spaces with ‖u‖²+‖v‖² ≤ C‖x‖².",
+    "argument": "Bound the squared norm of the average by the average of the squared norms. Apply the energy identity and lower_of_stable."
+  },
+  "DDM.Many.lower": {
+    "formula": "‖x‖² ≤ C Σᵢ‖Pᵢx‖²",
+    "assumptions": "Real inner product space with orthogonally projectable subspaces. Finite family indexed by s. Each x=Σuᵢ has a decomposition with uᵢ in the indicated spaces and Σ‖uᵢ‖² ≤ C‖x‖². C>0.",
+    "argument": "Sum the local weighted Young inequalities over a stable decomposition of x. Use Σuᵢ=x and the bound on its component energies."
+  },
+  "DDM.Many.sum_bound": {
+    "formula": "‖Σfᵢ‖² ≤ m Σ‖fᵢ‖²",
+    "assumptions": "Real inner product space and a nonempty finite set of cardinality m.",
+    "argument": "Write y=Σfᵢ. Sum ‖y−mfᵢ‖²≥0 and divide by m."
+  },
+  "DDM.Many.dot_sum": {
+    "formula": "⟨x,ΣPᵢx⟩ = Σ‖Pᵢx‖²",
+    "assumptions": "Real inner product space with orthogonally projectable subspaces. Finite index set.",
+    "argument": "Distribute the inner product over the sum. Orthogonality of x−Pᵢx to Pᵢx identifies each summand."
+  },
+  "DDM.Many.parallel_bound": {
+    "formula": "‖(I−ΣPᵢ/m)x‖² ≤ (1−1/(Cm))‖x‖²",
+    "assumptions": "Real inner product space with orthogonally projectable subspaces. Finite family indexed by s. Each x=Σuᵢ has a decomposition with uᵢ in the indicated spaces and Σ‖uᵢ‖² ≤ C‖x‖². C>0. m=|s|>0.",
+    "argument": "Expand the square. Use dot_sum for the mixed term and sum_bound for the last term. Apply lower to the captured energy."
+  },
+  "DDM.Many.split_drop": {
+    "formula": "Δ(i::l,x)=‖Pᵢx‖²+Δ(l,(I−Pᵢ)x)",
+    "assumptions": "Real inner product space with orthogonally projectable subspaces. Δ is the decrease of squared norm during a list of corrections.",
+    "argument": "Unfold the first correction and telescope using the single projection identity."
+  },
+  "DDM.Many.drop_nonneg": {
+    "formula": "Δ(l,x)≥0",
+    "assumptions": "Real inner product space with orthogonally projectable subspaces. Finite ordered list, possibly empty.",
+    "argument": "Start with zero loss on the empty list and add the first nonnegative projection square at each induction step."
+  },
+  "DDM.Many.combine": {
+    "formula": "(p+q)² ≤ (n+1)(p²+R)",
+    "assumptions": "Real scalars, n>0 and q²≤nR.",
+    "argument": "Expand (np−q)²≥0 to obtain 2pq≤np²+R. Add p² and the bound on q²."
+  },
+  "DDM.Many.one_projection": {
+    "formula": "‖Pᵢx‖² ≤ length(l) Δ(l,x)",
+    "assumptions": "Real inner product space with orthogonally projectable subspaces. Index i occurs in the list l.",
+    "argument": "Induct along the list. At a later occurrence, split off the first correction, use projection nonexpansiveness and combine the two terms."
+  },
+  "DDM.Many.iteration": {
+    "formula": "‖fⁿx‖² → 0",
+    "assumptions": "Normed additive group, K≥1 and ‖f(x)‖² ≤ (1−1/K)‖x‖² for every x.",
+    "argument": "Apply the scalar exact limit result to successive squared norms with 0≤1−1/K<1."
+  },
+  "DDM.Many.sequential_bound": {
+    "formula": "‖Sₗx‖² ≤ (1−1/(Cmn))‖x‖²",
+    "assumptions": "Real inner product space with orthogonally projectable subspaces. Finite family indexed by s. Each x=Σuᵢ has a decomposition with uᵢ in the indicated spaces and Σ‖uᵢ‖² ≤ C‖x‖². C>0. l nonempty, s its distinct indices, m=|s|, n=length(l).",
+    "argument": "Sum one_projection over distinct indices. Bound ‖x‖² by C times their captured energy, then solve for the final squared norm."
+  },
+  "DDM.Acceleration.scalar_ls": {
+    "formula": "(r+dc)² = d²(c−c*)²",
+    "assumptions": "Real r,c and d≠0. c*=−r/d.",
+    "argument": "Clear the denominator and expand the two squares."
+  },
+  "DDM.Acceleration.unique_ls": {
+    "formula": "(r+dc)²=0 ↔ c=−r/d",
+    "assumptions": "Real r,c and d≠0.",
+    "argument": "Apply scalar_ls and cancel the nonzero d²."
+  },
+  "DDM.Acceleration.affine_exact": {
+    "formula": "IQN(x,y)=c/(1−a)",
+    "assumptions": "Scalar G(x)=ax+c, a≠1 and y≠x.",
+    "argument": "The residual difference is (a−1)(y−x). Substitute it into the secant identity."
+  },
+  "DDM.Acceleration.inverse_error": {
+    "formula": "1/(d+δ)−1/d = −δ/(d(d+δ))",
+    "assumptions": "Real d and δ with d≠0 and d+δ≠0.",
+    "argument": "Subtract over the common denominator."
+  },
+  "DDM.Acceleration.inverse_update": {
+    "formula": "h+(s−hd)d/d²=s/d",
+    "assumptions": "Real s and h, d≠0.",
+    "argument": "Clear the denominator and cancel the terms in h."
+  },
+  "DDM.Multisecant.reachable": {
+    "formula": "g=0",
+    "assumptions": "Real linear A,U,R with residual Ay−b, current defect δ, fitted gap g=Ay−b+δ+Rc and mismatch m=Rc−AUc. The gap can be zero and c minimizes its norm globally.",
+    "argument": "Compare the chosen norm with the norm at a zero-gap coefficient. A vector with norm at most zero vanishes."
+  },
+  "DDM.Multisecant.exact": {
+    "formula": "residual(step)=0",
+    "assumptions": "Real linear A,U,R with residual Ay−b, current defect δ, fitted gap g=Ay−b+δ+Rc and mismatch m=Rc−AUc. The gap can be zero and c minimizes its norm globally. Assume R=A∘U and δ=0.",
+    "argument": "Both defects vanish by construction. Apply the balance equivalence."
+  },
+  "FEMNO.clear": {
+    "formula": "(x/y)y=x",
+    "assumptions": "Field, y≠0.",
+    "argument": "Write division as multiplication by the inverse and cancel the adjacent factors."
+  },
+  "FEMNO.cancel": {
+    "formula": "xc=yc ⇒ x=y",
+    "assumptions": "Field, c≠0.",
+    "argument": "Multiply both sides on the right by the inverse of c."
+  },
+  "FEMNO.equilibrium": {
+    "formula": "F(f/(D+N))=0",
+    "assumptions": "Field, D+N≠0, F(x)=(D+N)x−f.",
+    "argument": "Use clear for the total stiffness in the definition of the residual."
+  },
+  "FEMNO.factor_eq": {
+    "formula": "Nq=N−ω(D+N)",
+    "assumptions": "Field, N≠0, q=1−ω(D+N)/N.",
+    "argument": "Multiply the factor by N and clear its denominator."
+  },
+  "FEMNO.increment": {
+    "formula": "N(x⁺−x)=−ω(F(x)+b)",
+    "assumptions": "Field, N≠0, reaction defect b and relaxed scalar step.",
+    "argument": "Substitute the receiving solve and collect the two stiffness terms."
+  },
+  "FEMNO.force_mix": {
+    "formula": "[f−((1−ω)(f−Nx)+ω(Dx+b))]/N=x⁺",
+    "assumptions": "Field, N≠0. The previous force is f−Nx.",
+    "argument": "Clear N. Distribute the relaxation weight and identify the displacement update."
+  },
+  "FEMNO.hybrid_error": {
+    "formula": "x⁺−z=q(x−z)−ωb/N",
+    "assumptions": "Field, N≠0 and F(z)=0.",
+    "argument": "Subtract the exact balance from the update identity. Use factor_eq and cancel N."
+  },
+  "FEMNO.exact_error": {
+    "formula": "x⁺−z=q(x−z)",
+    "assumptions": "Field, N≠0, F(z)=0 and b=0.",
+    "argument": "Set the force defect to zero in the scalar error equation."
+  },
+  "FEMNO.geometric": {
+    "formula": "xₙ−z=qⁿ(x₀−z)",
+    "assumptions": "Field, N≠0, F(z)=0, constant weight and exact scalar steps.",
+    "argument": "Induct on the update number using exact_error."
+  },
+  "FEMNO.one_step": {
+    "formula": "ω=N/(D+N) ⇒ x⁺=z",
+    "assumptions": "Field, N≠0, D+N≠0, F(z)=0 and exact response.",
+    "argument": "The chosen weight zeros the error multiplier."
+  },
+  "FEMNO.relaxation_iff": {
+    "formula": "−1<q<1 ↔ 0<ω<2N/(D+N)",
+    "assumptions": "Ordered field and D,N>0.",
+    "argument": "Multiply the two inequalities by positive N and isolate ω using D+N>0."
+  },
+  "FEMNO.square_iff": {
+    "formula": "q²<1 ↔ −1<q<1",
+    "assumptions": "Ordered field.",
+    "argument": "Use the signs of 1−q and 1+q in 1−q²."
+  },
+  "FEMNO.strict_decay": {
+    "formula": "(x⁺−z)²<(x−z)² ↔ 0<ω<2N/(D+N)",
+    "assumptions": "Ordered field, D,N>0, F(z)=0, x≠z, exact scalar step.",
+    "argument": "Divide the squared error comparison by the positive initial squared error. Apply square_iff and relaxation_iff."
+  },
+  "FEMNO.bar_gate": {
+    "formula": "−(D+N)τ ≤ F(x) ≤ (D+N)τ ↔ −τ ≤ x−z ≤ τ",
+    "assumptions": "Ordered field, D,N>0 and F(z)=0.",
+    "argument": "Write the force as (D+N)(x−z), then cancel the positive stiffness in each inequality."
+  },
+  "FEMNO.decay_limit": {
+    "formula": "∀ε>0, eventually aₙ<ε",
+    "assumptions": "Archimedean ordered field in the stated copies formulation, aₙ≥0, aₙ₊₁≤s aₙ and s<1.",
+    "argument": "The sequence is nonincreasing. While above ε it loses at least (1−s)ε per step. The Archimedean property prevents this from persisting."
+  },
+  "FEMNO.Interface.young": {
+    "formula": "2α⟨e,r⟩ ≤ ‖r‖²+α²‖e‖²",
+    "assumptions": "Ordered scalar arithmetic over a finite list of indices. Norm squares count repeated entries.",
+    "argument": "Induct over the index list, adding the nonnegative square of rᵢ−αeᵢ at each step."
+  },
+  "FEMNO.Interface.residual_bound": {
+    "formula": "α²‖e‖² ≤ ‖r‖²",
+    "assumptions": "α>0 and ⟨e,r⟩≥α‖e‖² along this pair of vectors with the listed indices.",
+    "argument": "Multiply the directional lower bound by α and combine with young."
+  },
+  "FEMNO.Interface.true_bound": {
+    "formula": "α²‖x−z‖² ≤ ‖F(x)‖²",
+    "assumptions": "α>0, F strongly monotone on the listed coordinates and F(z)=0 on every component.",
+    "argument": "Apply the strong lower bound at x,z, remove the zero residual and use residual_bound."
+  },
+  "FEMNO.Interface.accept": {
+    "formula": "‖x−z‖² ≤ τ²",
+    "assumptions": "Strong monotonicity with α>0, F(z)=0 and the true squared residual at most α²τ².",
+    "argument": "Chain true_bound with the measured inequality. Divide by the positive square of α."
+  },
+  "FEMNO.Interface.guard_step": {
+    "formula": "M(choose(x,y,b))≤ρM(x)",
+    "assumptions": "The backup b has M(b)≤ρM(x). The proposal y can be arbitrary.",
+    "argument": "Split on the proposal test. The passing branch uses the test and the other uses the backup bound."
+  },
+  "FEMNO.Interface.guarded_run": {
+    "formula": "M(xₙ)≤ρⁿ M(x₀)",
+    "assumptions": "ρ≥0. At every step the backup meets the merit bound and the run uses choose.",
+    "argument": "Induct using guard_step. Nonnegativity preserves the inequality when multiplying by ρ."
+  },
+  "FEMNO.Pair.root": {
+    "formula": "F(1/10,1/5)=0",
+    "assumptions": "Two rational coordinates, stiffness matrix with diagonal 4 and off-diagonal −1, load (1/5,7/10).",
+    "argument": "Evaluate each of the two components exactly."
+  },
+  "FEMNO.Pair.coercive": {
+    "formula": "⟨F(x)−F(y),x−y⟩ ≥ 3‖x−y‖²",
+    "assumptions": "The same rational two-coordinate system with both indices listed once.",
+    "argument": "After subtracting the lower bound the remainder is the squared difference between the two error components."
+  },
+  "FEMNO.Pair.backup_ratio": {
+    "formula": "M(x−F(x)/4)=M(x)/16",
+    "assumptions": "Squared residual merit for the specified rational pair.",
+    "argument": "The new residual swaps the two components and scales them by 1/4. Sum their squares."
+  },
+  "FEMNO.Pair.rejected_fixed_point": {
+    "formula": "y=(47/500,103/500), proposal(y)=y, M(y)=9/5000",
+    "assumptions": "The two-coordinate model with bias (3/100,−3/100) and merit factor 1/16.",
+    "argument": "Evaluate the proposal, true merit, backup choice and strict squared-error lower bound 10⁻⁶ in rational arithmetic."
+  },
+  "DDM.Error.exact_limit": {
+    "formula": "eₙ→0",
+    "assumptions": "Real sequence eₙ≥0, eₙ₊₁≤q eₙ, 0≤q<1.",
+    "argument": "Use tube with zero forcing. Squeeze against qⁿe₀."
+  },
+  "DDM.Error.fixed_bias": {
+    "formula": "d≤ε/(1−q)",
+    "assumptions": "Real d≤qd+ε and q<1.",
+    "argument": "Rearrange and divide by the positive number 1−q."
+  },
+  "DDM.Error.alternating": {
+    "formula": "The bounded sequence (−1)ⁿ has no real limit.",
+    "assumptions": "Real scalar sequence indexed by natural numbers.",
+    "argument": "A limit must equal its own negative by shifting the sequence once. This would give limit zero, although the absolute value is always one."
+  },
+  "DDM.Coupling.dn_form": {
+    "formula": "T(x)=(1−ω(D+N)/N)x+ωf/N−ωb(x)/N",
+    "assumptions": "Real scalars and N>0. The defect function is arbitrary.",
+    "argument": "Clear N in the scalar D–N step and group the affine and perturbation terms."
+  },
+  "DDM.Coupling.overlap_exact": {
+    "formula": "T(x)=((ℓ−a)/(ℓ−b))(b/a)x",
+    "assumptions": "Zero perturbation. The algebraic identity uses Lean real division. The interval interpretation requires 0<b<a<ℓ.",
+    "argument": "Unfold both affine trace maps and their composition."
+  },
+  "DDM.Robust.upper": {
+    "formula": "Lip(qx+c−gb(x))≤R, R=abs(q)+abs(g)L",
+    "assumptions": "Real scalar b with the stated slope inequality of constant L.",
+    "argument": "Subtract the two images, cancel c and apply the triangle inequality."
+  },
+  "DDM.Robust.linear_slope": {
+    "formula": "Lip(x↦ax)≤abs(a)",
+    "assumptions": "Real a.",
+    "argument": "Factor the difference and use multiplicativity of absolute value."
+  },
+  "DDM.Robust.orbit_bound": {
+    "formula": "abs(xₙ−z)≤Rⁿ abs(x₀−z)+abs(gb(z))(1−Rⁿ)/(1−R)",
+    "assumptions": "R=abs(q)+abs(g)L<1, L≥0, b has slope bound L and qz+c=z.",
+    "argument": "Bound the difference from the perturbed image of z first. Its fixed defect gives the forcing term in Error.tube."
+  },
+  "DDM.Robust.anchored": {
+    "formula": "abs(xₙ−z)→0",
+    "assumptions": "qz+c=z, b(z)=0, b has slope bound L≥0, abs(q)+abs(g)L<1.",
+    "argument": "The forcing term vanishes. Squeeze the error by the geometric sequence."
+  },
+  "DDM.Robust.dn_region": {
+    "formula": "abs(1−gK)+abs(g)L<1 ↔ L<K and g(K+L)<2",
+    "assumptions": "Real g>0.",
+    "argument": "Expand the two sides of the absolute-value test and cancel the positive gain."
+  },
+  "DDM.Robust.dn_optimum": {
+    "formula": "min R(g)=L/K at g=1/K",
+    "assumptions": "K>0, 0≤L<K, gain g≥0 and R(g)=abs(1−gK)+gL.",
+    "argument": "Balance the two affine pieces. For gains on either side bound R from below by L/K."
+  },
+  "DDM.Robust.overlap_region": {
+    "formula": "abs(βα)+abs(β)L<1 ↔ L<1/β−α",
+    "assumptions": "α≥0, β>0.",
+    "argument": "Remove the absolute values and divide by the positive second transfer factor."
+  },
+  "DDM.Modes.modal_iff": {
+    "formula": "Uniform slope bound r ↔ max(1−g(a−L),g(b+L)−1)≤r",
+    "assumptions": "Uncoupled real modes a≤t≤b with a≤b, g≥0, all defects of slope bound L≥0.",
+    "argument": "Use the scalar sharp estimate at the two endpoints. The two affine envelopes bound every intermediate mode."
+  },
+  "DDM.Modes.admissible": {
+    "formula": "A common factor below one exists ↔ L<a and g(b+L)<2",
+    "assumptions": "a≤b, g>0, L≥0. All uncoupled scalar modes and allowable defects.",
+    "argument": "Require each term of the endpoint maximum to be strictly below one."
+  },
+  "DDM.Modes.antitone": {
+    "formula": "R(p,u)≤R(p,t)",
+    "assumptions": "R(p,t)=(p−t)/(p+t), p>0 and 0<t≤u.",
+    "argument": "Cross-multiply using positive denominators and use the order of the modes."
+  },
+  "DDM.Modes.monotone": {
+    "formula": "R(p,t)≤R(s,t)",
+    "assumptions": "R(p,t)=(p−t)/(p+t), t>0 and 0<p≤s.",
+    "argument": "Cancel the positive denominators and use the parameter order."
+  },
+  "DDM.Modes.robin_iff": {
+    "formula": "Uniform absolute reflection ≤r ↔ max(R(p,a),−R(p,b))≤r",
+    "assumptions": "0<a≤b, p>0, real modes in [a,b].",
+    "argument": "Test both endpoints for necessity. Monotonicity in the mode gives both inequalities throughout the interval."
+  },
+  "DDM.Vector.radial_lip": {
+    "formula": "e(x)=−L‖x‖u has Lipschitz constant at most L",
+    "assumptions": "Real normed space, L≥0 and ‖u‖=1.",
+    "argument": "Factor the common direction. Apply the reverse triangle inequality to the two radii."
+  },
+  "DDM.Vector.extremizer": {
+    "formula": "There exists an anchored e with ‖Tv−ge(v)‖=‖Tv‖+gL‖v‖",
+    "assumptions": "Real normed space, linear T, given v and nonnegative g,L. The perturbation must have slope bound L.",
+    "argument": "If Tv≠0 choose the negative radial direction of Tv. If Tv=0 use the scaled identity. The choice may depend on v."
+  },
+  "DDM.Sensitivity.invariant": {
+    "formula": "‖xₙ‖≤rⁿ‖x₀‖ and ‖xₙ‖≤R",
+    "assumptions": "On the closed ball, e is differentiable with derivative norm ≤L. Assume e(0)=0, g≥0, ‖Tv‖+gL‖v‖≤r‖v‖ for all v, 0≤r<1 and ‖x₀‖≤R.",
+    "argument": "Compare the perturbed image to zero using local_lip. Induct simultaneously on decay and ball membership."
+  },
+  "DDM.Sensitivity.amplitude": {
+    "formula": "abs(ε sin((8/ε)(x−1/4)))≤ε",
+    "assumptions": "Real ε>0.",
+    "argument": "Use the unit bound on the absolute sine and multiply by ε."
+  },
+  "DDM.Sensitivity.formula": {
+    "formula": "learned(x)=1/4−ripple(x)/4",
+    "assumptions": "The scalar D–N parameters D=3,N=1,f=1,ω=1/4.",
+    "argument": "Expand the raw solve and the relaxation step. The exact trace multiplier cancels."
+  },
+  "DDM.Sensitivity.fixed": {
+    "formula": "learned(1/4)=1/4",
+    "assumptions": "The specified sinusoidal example for real ε.",
+    "argument": "The sine argument is zero at the reference point."
+  },
+  "DDM.MatrixEnergy.nonneg": {
+    "formula": "Q_N(x)≥0",
+    "assumptions": "Finite real matrix N positive semidefinite and Q_N(x)=xᵀNx.",
+    "argument": "Specialize positivity of the quadratic form to real entries."
+  },
+  "DDM.MatrixEnergy.cross": {
+    "formula": "xᵀNy=yᵀNx",
+    "assumptions": "Finite real SPD matrix N.",
+    "argument": "Use self-adjointness and the symmetry of the real dot product."
+  },
+  "DDM.MatrixEnergy.expand": {
+    "formula": "Q_N(x−sy)=Q_N(x)−2s yᵀNx+s²Q_N(y)",
+    "assumptions": "Finite real SPD N and scalar s.",
+    "argument": "Distribute the matrix action and the dot products. Merge mixed terms by cross."
+  },
+  "DDM.MatrixEnergy.diff": {
+    "formula": "Q_N(x−y)=Q_N(x)−2 yᵀNx+Q_N(y)",
+    "assumptions": "Finite real SPD N.",
+    "argument": "Specialize expand at s=1."
+  },
+  "DDM.MatrixEnergy.relative": {
+    "formula": "abs(vᵀNt)≤ηQ_N(v)",
+    "assumptions": "N SPD, η≥0 and Q_N(t)≤η²Q_N(v).",
+    "argument": "At η=0 strict positivity forces t=0. Otherwise expand both nonnegative forms Q_N(t±ηv)."
+  },
+  "DDM.MatrixEnergy.reference_bound": {
+    "formula": "Q_(N+D)(e)≤Q_N(v)",
+    "assumptions": "N SPD, D positive semidefinite and Nv=(N+D)e.",
+    "argument": "Expand Q_N(v−e)≥0. Replace the cross term by the target energy and use Q_N(e)≤Q_(N+D)(e)."
+  },
+  "DDM.MatrixEnergy.compare": {
+    "formula": "Q_(N+D)(e)≤(1+η)²Q_N(v)",
+    "assumptions": "N SPD, D positive semidefinite, N(v−t)=(N+D)e, η≥0 and Q_N(t)≤η²Q_N(v).",
+    "argument": "Apply reference_bound to v−t. Use the relative cross-term estimate to control its energy."
+  },
+  "DDM.MatrixEnergy.energy_step": {
+    "formula": "Q_(N+D)(e−ωv)≤rate(Λ,η,ω) Q_(N+D)(e)",
+    "assumptions": "N SPD, D positive semidefinite, N+D≤ΛN in quadratic forms, η≥0, ω>0, ωΛ<2(1−η). Require N(v−t)=(N+D)e and Q_N(t)≤η²Q_N(v).",
+    "argument": "Expand the new energy, control the mixed term by relative and the quadratic term by the spectral upper bound. Apply compare to the guaranteed decrease."
+  },
+  "DDM.MatrixEnergy.fallback": {
+    "formula": "δ=0 passes the relative test",
+    "assumptions": "N SPD, arbitrary real D, data and threshold η.",
+    "argument": "The left side vanishes. The right side is a square times a nonnegative form."
+  },
+  "DDM.MatrixEnergy.correction": {
+    "formula": "N(v−N⁻¹δ)=(N+D)(x−z)",
+    "assumptions": "N SPD, (N+D)z=b+c, v the proposal for perturbation δ.",
+    "argument": "Cancel N against its inverse and combine the two reactions using the reference equation."
+  },
+  "DDM.MatrixEnergy.accepted_step": {
+    "formula": "Q_(N+D)(x⁺−z)≤rate(Λ,η,ω) Q_(N+D)(x−z)",
+    "assumptions": "N SPD, D positive semidefinite, N+D≤ΛN, η≥0, ω>0, ωΛ<2(1−η), balanced z and a passing proposal.",
+    "argument": "Use correction for the link in energy_step with t=N⁻¹δ."
+  },
+  "DDM.MatrixEnergy.converge": {
+    "formula": "Q_(N+D)(xₙ−z)→0",
+    "assumptions": "N SPD, D positive semidefinite, N+D≤ΛN, Λ≥1, η≥0, ω>0, ωΛ<2(1−η), balanced z and iterated steps all accepted.",
+    "argument": "Get a common rate in [0,1). Apply exact_limit to the nonnegative energies via accepted_step."
+  },
+  "DDM.MatrixEnergy.safe_accepts": {
+    "formula": "The selected defect always passes.",
+    "assumptions": "N SPD. Selection keeps a passing defect and otherwise uses zero.",
+    "argument": "Split on the test and use fallback in the rejection branch."
+  },
+  "DDM.MatrixEnergy.scale": {
+    "formula": "Q_A(sx)=s²Q_A(x)",
+    "assumptions": "Any finite real matrix A, vector x and scalar s.",
+    "argument": "Move both scalar factors out of the dot product."
+  },
+  "DDM.MatrixEnergy.proportional": {
+    "formula": "N+(Λ−1)N=ΛN",
+    "assumptions": "Finite real matrix N and real Λ.",
+    "argument": "Distribute scalar multiplication and cancel N."
+  },
+  "DDM.MatrixEnergy.adverse_step": {
+    "formula": "x⁺=(1−ωΛ/(1−η))x",
+    "assumptions": "N SPD, η<1, D=(Λ−1)N, zero loads and the specified adversarial defect.",
+    "argument": "The proposed correction is Λx/(1−η). Its defect saturates the squared acceptance test, so the safeguard retains it."
+  },
+  "DDM.Refresh.two_terms": {
+    "formula": "Q_N(s+u)≤2(Q_N(s)+Q_N(u))",
+    "assumptions": "Finite real SPD N.",
+    "argument": "Subtract the two expressions to obtain the nonnegative form Q_N(s−u)."
+  },
+  "DDM.Refresh.proposal_eq": {
+    "formula": "The cached candidate equals the proposal with defect h−D(x−a).",
+    "assumptions": "A valid cache holds the exact reaction Da−c at the stored point a. h is the proposed force increment.",
+    "argument": "Substitute the cache invariant. Expand D(x−a) and cancel the current exact term."
+  },
+  "DDM.Assembly.reactions": {
+    "formula": "Σᵢ(Dᵢx−cᵢ)=(ΣᵢDᵢ)x−Σᵢcᵢ",
+    "assumptions": "Finite family with a common real trace space.",
+    "argument": "Distribute the finite sum over subtraction and matrix action."
+  },
+  "FEMNO.stopped": {
+    "formula": "x⁺=x ⇒ F(x)=−b",
+    "assumptions": "Scalar field, N≠0 and ω≠0.",
+    "argument": "Use increment with zero change, then cancel the nonzero relaxation weight."
+  },
+  "DDM.Projection.energy": {
+    "formula": "‖x‖²=‖Px‖²+‖(I−P)x‖²",
+    "assumptions": "Real inner product space and an orthogonally projectable subspace.",
+    "argument": "Apply Mathlib’s orthogonal norm decomposition and identify the complementary projection."
+  },
+  "DDM.Sensitivity.local_lip": {
+    "formula": "‖e(x)−e(y)‖≤L‖x−y‖",
+    "assumptions": "Differentiability and derivative norm at most L throughout the closed ball centered at zero. Both points lie in that ball.",
+    "argument": "Apply the mean value inequality on the convex closed ball."
+  },
+  "DDM.Acceleration.iqn_eq_secant": {
+    "formula": "IQN(x,y)=secant(G−I,x,y)",
+    "assumptions": "Scalar G with distinct residual values at x and y.",
+    "argument": "Clear the nonzero residual difference and expand the output and residual differences. The expressions agree."
+  },
+  "DDM.Multisecant.accounting": {
+    "formula": "residual(step)=g+Ag−δ−m",
+    "assumptions": "Linear maps A,U,R. Define g=Ay−b+δ+Rc and m=Rc−AUc with step y+Ay−b+δ+Uc+Rc.",
+    "argument": "Distribute A over the update and collect the current gap and historical mismatch."
   }
 }
