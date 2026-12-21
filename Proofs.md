@@ -364,7 +364,7 @@ We train with seeds 617–621. Each fit uses 1,536 independent Gaussian traces, 
 | 620 | 2.84% | 0.01280 | 28 | 29 | 5 / 24 |
 | 621 | 2.63% | 0.01538 | 28 | 29 | 5 / 24 |
 
-The exact FE–FE baseline reaches the two thresholds at 27 and 28 updates. In all five direct runs an **absolute interface step** below $10^{-8}$ would first stop at update 27, while the maximum field error still lies between 0.0077 and 0.0154. All five guarded runs meet the residual bound at update 29. The guard evaluates the exact reaction to measure the defect. These runs test accuracy and fallback behavior. They establish no speedup or guarantee for other loads, grids or networks.
+The exact FE–FE baseline reaches the two thresholds at 27 and 28 updates. In all five direct runs the **absolute maximum norm** of the interface step first falls below $10^{-8}$ at update 27, while the maximum field error still lies between 0.0077 and 0.0154. The absolute Euclidean step meets the same threshold at update 29. The [paired controls](Experiments/TraceAudit/README.md) also report the relative Euclidean step, normalized by the FE trace norm. All five guarded runs meet the residual bound at update 29. The guard evaluates the exact reaction to measure the defect. These runs test accuracy and fallback behavior. They establish no speedup or guarantee for other loads, grids or networks.
 
 <details>
 <summary>Reproduce the matched experiment and recover the fields in Figures 8–9</summary>

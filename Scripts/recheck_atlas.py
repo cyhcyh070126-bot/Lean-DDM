@@ -10,6 +10,8 @@ import re
 import subprocess
 import tempfile
 
+import statement_register
+
 ROOT = Path(__file__).resolve().parents[1]
 ATLAS = ROOT / "Supplements" / "Atlas"
 
@@ -99,7 +101,9 @@ def run():
         invoke("leanchecker", "-v", name)
     (out / "InspectAll.lean").write_bytes(inspect_source(order).encode())
     invoke("lean", "InspectAll.lean")
-    compare(json.loads((out / "all.json").read_bytes()))
+    entries = json.loads((out / "all.json").read_bytes())
+    compare(entries)
+    statement_register.check(entries)
 
 
 if __name__ == "__main__":

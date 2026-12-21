@@ -12,6 +12,10 @@ on:
       - '**.json'
       - 'Scripts/**'
       - 'Experiments/**'
+      - 'Verification/*.py'
+      - 'Verification/Proofs.csv'
+      - 'assets/readme/*.csv'
+      - 'Supplements/*/*.csv'
       - 'Visualization/Website/**'
       - '.github/workflows/check.yml'
   pull_request:
@@ -23,7 +27,11 @@ permissions:
 jobs:
   experiment:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 14
+    env:
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -43,6 +51,11 @@ jobs:
           "$RUNNER_TEMP/trace/bin/python" Experiments/Figures/transfer.py
           "$RUNNER_TEMP/trace/bin/python" Experiments/Figures/fields.py
           "$RUNNER_TEMP/trace/bin/python" Supplements/Atlas/plot_lift.py
+      - name: Reassemble P1 operators, refit paired controls and audit the published numbers
+        run: |
+          "$RUNNER_TEMP/trace/bin/python" Verification/check_poisson.py
+          "$RUNNER_TEMP/trace/bin/python" -m Experiments.TraceAudit.study
+          "$RUNNER_TEMP/trace/bin/python" Verification/check_results.py
   kernel:
     runs-on: ubuntu-latest
     timeout-minutes: 55
