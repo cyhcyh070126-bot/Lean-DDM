@@ -37,6 +37,22 @@ The two layouts follow the presentation of the [MIT LAMM 3D atlas](https://githu
 
 **Try it offline.** Save [explorer.html](explorer.html?raw=1) and open the file in a browser. Choose **Replay** or drag the timeline. Select **Dendrite 3D**, **Fibers 3D** or **Paper** to switch layouts while retaining your selection and progress. Drag to rotate, pinch or scroll to zoom, and use **Fit** to restore the front view. On wider screens, **Labels** toggles the concept names at the fitted scale. Search for `DDM.NonlinearLift.nonlinear_solve` for the projected update or `DDM.IncrementTest.Example.more_calls` to see the one-dimensional counterexample, then follow its dependencies to the pointwise comparison. The file includes theorem excerpts and references. Opening a full source on GitHub requires repository access.
 
+## Counting the theorem points
+
+Lean classifies 4,006 records in the joint export as `theorem`. The graph draws a small point only when the export also supplies a line number. This leaves 2,349 points. The other 1,657 records remain part of the declaration data.
+
+| Source form | Points | Where to check |
+|---|---:|---|
+| `theorem` | 2,334 | [Atlas register](../Supplements/Atlas/declarations.csv) and [reaction register](../Supplements/Probes/claims.csv) |
+| `private theorem` | 1 | [TraceMetric.scalar_bound](../Supplements/Atlas/TraceMetric.lean#L17) |
+| `instance` with a propositional target | 1 | [Planes.projectable](../DDM/Planes.lean#L23) |
+| Projections of proof fields in `TraceAssembly.Model` | 4 | [Model fields](../Supplements/Interfaces/README.md?plain=1#L1219) |
+| Projections of proof fields in `Game.Split` | 9 | [Split fields](../Supplements/Probes/GameSpace.lean#L42) |
+
+The 2,335 explicit declarations include the private theorem. A projection retrieves a hypothesis from a structure. It does not supply a new proof of that hypothesis. The number of points measures source coverage. It gives no count of independent mathematical results.
+
+From the repository root, run `python Visualization/check_sources.py` to [check the classification](check_sources.py). The script adds the recorded offsets for Lean blocks embedded in Markdown, checks each source line, and resolves all 22 label targets against the resulting index.
+
 ## Theory labels
 
 The [static graph](../assets/readme/proof-graph.png) and [vector PDF](../assets/readme/proof-graph.pdf) show all 22 labels on one drawing. Each column below follows one side of the graph from top to bottom. Select a label to open a theorem in that module. Straight lines connect labels to modules. Curves between modules show dependencies. The archived comparison film uses the original 18 labels.
@@ -90,7 +106,7 @@ The white [24-second loop](media/schwarz.gif) shows the whole chain first, then 
 The [Atlas](../Supplements/Atlas/) and [reaction](../Supplements/Probes/) exports together contain **5,264 declarations** and **22,177 distinct direct references** between different declarations. A reference may occur in the type, the body or both. The explorer retains those distinctions.
 
 - **193 large points** represent source modules. **722 directed connections** group references across modules, from prerequisite to user. The deep purple path on white paper follows 17 of these connections across 18 modules. It is one longest path at this resolution.
-- **2,349 small tips** mark theorem records with a source position. Nine tips refer to generated projections of proof fields in [Split](../Supplements/Probes/GameSpace.lean#L41). A short stem associates a theorem with its module. Intra-module dependencies remain accessible through the declaration panel.
+- **2,349 small tips** mark theorem records with a source position. The [source count](#counting-the-theorem-points) separates explicit declarations from generated projections and an instance. A short stem associates a theorem with its module. Intra-module dependencies remain accessible through the declaration panel.
 - Growth follows a topological ordering of modules. Color and spatial depth help separate nearby branches. The eight close-ups visit several branches. Consecutive scenes need not depend on one another.
 
 The progressive views, borderless close-ups and full-screen camera moves follow the formats described in [MIT LAMM’s multiscale fracture visualization](https://github.com/lamm-mit/multiscale-fracture-lean/blob/6f32aaf17294dfb8ec21b880b705d37b4b0c9917/viz/animation/README.md). The layout, drawing code, camera motion and data here are specific to Lean-DDM.

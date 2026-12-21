@@ -27,6 +27,7 @@ python Scripts/check_readme.py
 python Visualization/catalogue.py
 python Visualization/check_points.py
 python Visualization/check_pdf.py
+python Visualization/check_sources.py
 python Visualization/poisson_figures.py
 ```
 

@@ -36,6 +36,7 @@ jobs:
           python3 Supplements/Atlas/paths.py
           python3 Scripts/foundations.py
           python3 Scripts/check_readme.py
+          python3 Visualization/check_sources.py
           python3 Verification/check_evidence.py
           python3 Verification/check_results.py
       - name: Check plotted values against independent assembly and exported PDF text
