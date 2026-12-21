@@ -176,8 +176,8 @@ def index():
             history.append(edge)
     graph=dict(direction="prerequisite_to_dependent",nodes=compact,edges=edges,
                recursion=loops,topological_order=order,commit=evidence["commit"])
-    emit("dependency_graph.json",graph)
-    emit("TheoremInventory.json",dict(version=2,scope="named declarations",sources=refs,records=records))
+    emit("Verification/dependency_graph.json",graph)
+    emit("Verification/TheoremInventory.json",dict(version=2,scope="named declarations",sources=refs,records=records))
     emit("References/history.json",dict(direction="cited_to_citing",edges=history,
         nodes=sorted(dois | set(bib["unresolved"])),unresolved=bib["unresolved"]))
     xml=ET.Element("graphml",xmlns="http://graphml.graphdrawing.org/xmlns")
@@ -191,7 +191,7 @@ def index():
     for edge in edges+loops:
         e=ET.SubElement(G,"edge",source=number[edge["source"]],target=number[edge["target"]])
         ET.SubElement(e,"data",key="k").text=edge["kind"]
-    emit("Website/dependencies.graphml",ET.tostring(xml,encoding="unicode"))
+    emit("Visualization/Website/dependencies.graphml",ET.tostring(xml,encoding="unicode"))
     print(len(raw),"kernel entries,",len(records),"named,",len(edges),"typed edges,",
           sum(map(len,preds.values())),"distinct pairs,",len(loops),"recursive self references,",
           len(history),"DOI citation records")

@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 
 from transfer import INK, GRAY, GRID, plt, Line2D
 
-DATA = Path(__file__).resolve().parents[1] / "Supplements" / "Atlas"
+DATA = Path(__file__).resolve().parents[2] / "Supplements" / "Atlas"
 sys.path.insert(0, str(DATA))
 from reconstruction import K, thomas, sq, sub, local_fields, patch
 

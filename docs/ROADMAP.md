@@ -2,7 +2,7 @@
 
 ## After the nonlinear field tests
 
-The [nonlinear chapter](Supplements/Atlas/NonlinearLift.md) proves convergence with a measurable relative interior residual and bounds the small-load correction. The 105-unknown experiment treats scalar, componentwise hardening with an exact reference preconditioner.
+The [nonlinear chapter](../Supplements/Atlas/NonlinearLift.md) proves convergence with a measurable relative interior residual and bounds the small-load correction. The 105-unknown experiment treats scalar, componentwise hardening with an exact reference preconditioner.
 
 1. Separate the choice of predictor from its safety check. Test a load-dependent switch between two untrained Picard steps and a trained correction on new samples. The present data motivated this question and cannot serve as its independent validation.
 2. Derive the projected residual test when the reference metric itself is applied approximately. Account for the two solver errors separately.
@@ -11,23 +11,23 @@ The [nonlinear chapter](Supplements/Atlas/NonlinearLift.md) proves convergence w
 
 ## After the cached reaction tests
 
-The [matched comparison](Supplements/Atlas/HistoryGuard.md) now varies load, stiffness ratio and history length. The stopping scale uses the applied load. The scalar [counterexample](Supplements/Atlas/IncrementTest.lean#L190) rules out a trajectory cost comparison based only on inclusion of one-step acceptance sets.
+The [matched comparison](../Supplements/Atlas/HistoryGuard.md) now varies load, stiffness ratio and history length. The stopping scale uses the applied load. The scalar [counterexample](../Supplements/Atlas/IncrementTest.lean#L190) rules out a trajectory cost comparison based only on inclusion of one-step acceptance sets.
 
 1. Bound the extra defect when stored reactions have certified errors. Negative least-squares coefficients can amplify those errors. Track the sum of absolute coefficients weighted by the individual error bounds.
 2. On nonmatching grids, transport reactions by the adjoint of the trace map in the virtual work pairing. Quantify the part of the residual invisible to the receiving space before using it as a stopping test.
 3. Separate setup, network evaluation, projection and full subdomain solve times on a family of meshes. Compare a tangent learned from data with a comparator constructed independently of the network. For changing nonlinear tangents, old columns need a new consistency bound.
 
-The [earlier stopping study](Supplements/Stopping/README.md) and [transmission hypotheses](Supplements/Stopping/Readings.md#what-changes-at-the-learned-interface) give the starting point.
+The [earlier stopping study](../Supplements/Stopping/README.md) and [transmission hypotheses](../Supplements/Stopping/Readings.md#what-changes-at-the-learned-interface) give the starting point.
 
-[From Schwarz to learned solvers](Supplements/Atlas/README.md) · [90 Lean proof paths](Supplements/Atlas/Paths.md)
+[From Schwarz to learned solvers](../Supplements/Atlas/README.md) · [90 Lean proof paths](../Supplements/Atlas/Paths.md)
 
 ## From two transfer values to a volume solution
 
-[Recovered fields](Supplements/Atlas/Reconstruction.md) now covers distributed loads for a fixed trial trace, including the case of an arbitrary field returned separately. The first-step coefficient limit still uses a restricted load family.
+[Recovered fields](../Supplements/Atlas/Reconstruction.md) now covers distributed loads for a fixed trial trace, including the case of an arbitrary field returned separately. The first-step coefficient limit still uses a restricted load family.
 
 ## Residual transfer after the joint replay
 
-The [omitted-row condition](Supplements/Atlas/Transfer.md#2-an-exact-test-for-agreement) resolves the previous minimizer question for an orthogonal split. Fixed-subspace invariance is proved with an adjoint. The two-trace geometry now includes arbitrary cuts and arbitrary pairs of preconditioned load amplitudes. See [scope and literature](Supplements/Atlas/TransferSources.md).
+The [omitted-row condition](../Supplements/Atlas/Transfer.md#2-an-exact-test-for-agreement) resolves the previous minimizer question for an orthogonal split. Fixed-subspace invariance is proved with an adjoint. The two-trace geometry now includes arbitrary cuts and arbitrary pairs of preconditioned load amplitudes. See [scope and literature](../Supplements/Atlas/TransferSources.md).
 
 ## Current questions after the joint replay
 
@@ -36,7 +36,7 @@ The [omitted-row condition](Supplements/Atlas/Transfer.md#2-an-exact-test-for-ag
 3. Extend the reconstruction estimate to nonorthogonal transfer and variable stiffness. Compare the two-by-two modal formula with the matrix of the extension in the correct energy norm. Test first-step limits for distributed loads, restart and roundoff separately.
 4. For nonmatching learned transmission, track the lower gain, material tangent and true reaction residual together. Treat general BDDC and FETI estimates as open until their coarse-space assumptions have been verified.
 
-The project follows mathematical dependencies. Independent questions can proceed in parallel. The classical track has priority. The [verified inventory](TheoremInventory.json) records which individual results are available.
+The project follows mathematical dependencies. Independent questions can proceed in parallel. The classical track has priority. The [verified inventory](../Verification/TheoremInventory.json) records which individual results are available.
 
 ## Long-term scope
 
@@ -100,15 +100,15 @@ Each entry describes a specific case. Later classical results appear below.
 
 ## Classical priorities · 2026-12-15
 
-Use the [historical guide](References/Classical.md) and the [classical proof outlines](Blueprint/Classic.md) to check scope. The applications and discrete branches remain on the roadmap.
+Use the [historical guide](../References/Classical.md) and the [classical proof outlines](../Blueprint/Classic.md) to check scope. The applications and discrete branches remain on the roadmap.
 
 | Order | Starting point | Next acceptance criterion |
 |---|---|---|
-| 1 | [Closed sums and cyclic projection limits](Blueprint/ClassicalExtensions.md) and [the exact norm identity](Blueprint/XZ.md) | The [concrete slow pair](Blueprint/Slow.md) and [Step 3 correction](Blueprint/Obstruction.md) now cover the dense proper case. Next pass to the orthogonal complement of a nonzero intersection and prove the sharp two-space angle factor for powers. Check the stronger inner-product version of slow convergence separately. |
-| 2 | [Rectangular harmonic limits and sampled stopping](Blueprint/ClassicalExtensions.md) | Construct the disk Poisson extension with positivity, normalization and boundary control. Reconstruct the disk-and-square example using the original geometry. |
-| 3 | [Stable decompositions](Blueprint/Many.md) and exact orthogonal corrections | Give a mesh-scale estimate with explicit overlap dependence. Prove an additive spectral bound and track coarse-space constants through a two-level example. |
-| 4 | [Matrix transmission](Blueprint/SharpDN.md) and optimal material weights | Formulate Steklov–Poincaré pairing and compatibility on a quotient in the presence of floating subdomains. Apply this to constrained N–N, FETI and BDDC. |
-| 5 | [Exact tail costs](Blueprint/XZ.md) | Compare the original inexact XZ identity with the exact version. Derive each local positivity assumption before changing the loss functional. |
+| 1 | [Closed sums and cyclic projection limits](../Blueprint/ClassicalExtensions.md) and [the exact norm identity](../Blueprint/XZ.md) | The [concrete slow pair](../Blueprint/Slow.md) and [Step 3 correction](../Blueprint/Obstruction.md) now cover the dense proper case. Next pass to the orthogonal complement of a nonzero intersection and prove the sharp two-space angle factor for powers. Check the stronger inner-product version of slow convergence separately. |
+| 2 | [Rectangular harmonic limits and sampled stopping](../Blueprint/ClassicalExtensions.md) | Construct the disk Poisson extension with positivity, normalization and boundary control. Reconstruct the disk-and-square example using the original geometry. |
+| 3 | [Stable decompositions](../Blueprint/Many.md) and exact orthogonal corrections | Give a mesh-scale estimate with explicit overlap dependence. Prove an additive spectral bound and track coarse-space constants through a two-level example. |
+| 4 | [Matrix transmission](../Blueprint/SharpDN.md) and optimal material weights | Formulate Steklov–Poincaré pairing and compatibility on a quotient in the presence of floating subdomains. Apply this to constrained N–N, FETI and BDDC. |
+| 5 | [Exact tail costs](../Blueprint/XZ.md) | Compare the original inexact XZ identity with the exact version. Derive each local positivity assumption before changing the loss functional. |
 | 6 | Recent estimates for truncated projection kernels | State disk kernel positivity and normalization precisely. Separate the entire disk from interior regions that depend on truncation order. Check published results first. |
 
 Keep new FE–FE and FE–neural solver experiments deferred while filling the classical proof and source gaps. The existing fixed-grid experiment stays in the regression suite.

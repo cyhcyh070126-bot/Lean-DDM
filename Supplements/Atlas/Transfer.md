@@ -110,7 +110,7 @@ The upper bound is useful asymptotically. For small grids use the sharp endpoint
 
 ### Two overlap schedules
 
-[![Patch geometry and the first GMRES coefficient ratio under two choices of overlap](../../Figures/transfer.svg)](../../Figures/README.md#6-first-step-of-restricted-schwarz-gmres)
+[![Patch geometry and the first GMRES coefficient ratio under two choices of overlap](../../Experiments/Figures/transfer.svg)](../../Experiments/Figures/README.md#6-first-step-of-restricted-schwarz-gmres)
 
 **Figure.** Gray bands show the shared interiors on a 16-node grid. The diamond pairs mark the two transfer locations. Panel (a) keeps two nodes shared. Panel (b) keeps half of all interior nodes shared. The vertical axes have different logarithmic ranges. The markers come from independent patch solves. The curves use the formula above.
 

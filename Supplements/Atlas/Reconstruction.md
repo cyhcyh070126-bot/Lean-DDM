@@ -4,7 +4,7 @@
 
 On a one-dimensional grid, two numbers determine the squared error of an entire **reconstructed** field. An interior change to a separately supplied field can escape the same interface check. The distinction matters when a solver predicts both interface values and a volume field.
 
-[![Eight-node ramp problem. Inexact and exact traces produce different reconstructions. A unit defect on the first interior node leaves the trace unchanged in both panels.](../../Figures/fields.svg)](../../Figures/README.md#7-reconstructing-the-global-field)
+[![Eight-node ramp problem. Inexact and exact traces produce different reconstructions. A unit defect on the first interior node leaves the trace unchanged in both panels.](../../Experiments/Figures/fields.svg)](../../Experiments/Figures/README.md#7-reconstructing-the-global-field)
 
 **An eight-node test.** Take unit stiffness, $f_j=j/9$, homogeneous end values and $k=3$. Dotted lines mark nodes 3 and 6. Nodes 4 and 5 belong to both patches. Each patch receives one of the two trial values as an artificial boundary condition. The assembled field retains the first four rows from the left and the last four from the right. The orange diamond replaces just the first interior value by that value plus one.
 

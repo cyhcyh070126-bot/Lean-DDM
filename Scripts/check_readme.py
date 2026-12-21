@@ -9,7 +9,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 ATLAS = ROOT / "Supplements/Atlas"
-MOTION = ROOT / "Animations"
+MOTION = ROOT / "Visualization"
 
 
 @lru_cache(None)
@@ -50,13 +50,42 @@ def links(page):
         yield target
 
 
+def check_rotation(path, counts, mobile):
+    from collections import Counter
+    from xml.etree import ElementTree as ET
+
+    svg = ET.parse(path).getroot()
+    ns = "{http://www.w3.org/2000/svg}"
+    assert svg.tag == ns + "svg" and int(svg.attrib["width"]) >= 2160
+    assert not any(node.tag in {ns + "script", ns + "image", ns + "foreignObject"} for node in svg.iter())
+    kinds = Counter()
+    for stroke in svg.iter(ns + "path"):
+        kinds[stroke.attrib["data-kind"]] += stroke.attrib["d"].count("M")
+    assert kinds["edge"] + kinds["spine"] == counts["links"]
+    assert kinds["theorem"] == kinds["tip"] == counts["leaves"]
+    assert kinds["module"] == counts["nodes"]
+    assert kinds["leader"] == kinds["focus"] == 18
+    labels = list(svg.iter(ns + "text"))
+    assert len(labels) == (36 if mobile else 18)
+    for node in list(svg.iter(ns + "path")) + labels:
+        anim = node.find(ns + "animate")
+        assert anim is not None and anim.attrib["repeatCount"] == "indefinite"
+        key = "y" if node.tag == ns + "text" else "d"
+        assert anim.attrib["attributeName"] == key and anim.attrib["dur"] == "16s"
+        values = anim.attrib["values"].split(";")
+        assert len(values) == 41 and values[0] == values[-1] == node.attrib[key]
+        assert len(set(values)) > 1
+        if key == "d":
+            assert len({v.count("M") for v in values}) == 1
+
+
 def check():
     if not __debug__:
         raise RuntimeError("Enable Python assertions.")
-    files = ["README.md", "Foundations.md", "FIGURES.md", "Proofs.md", "Animations/README.md", "Supplements/Atlas/Paths.md"]
+    files = ["README.md", "docs/README.md", "docs/Foundations.md", "docs/FIGURES.md", "Proofs.md", "Visualization/README.md", "Supplements/Atlas/Paths.md"]
     targets = [ref for name in files for ref in links(ROOT / name)]
-    gallery = set(links(ROOT / "FIGURES.md"))
-    for folder in ["assets/readme", "Figures", "Experiments", "Supplements", "Website"]:
+    gallery = set(links(ROOT / "docs/FIGURES.md"))
+    for folder in ["assets/readme", "Experiments", "Supplements", "Visualization/Website"]:
         for path in (ROOT / folder).rglob("*"):
             if path.suffix in {".svg", ".png"}:
                 assert path in gallery, path
@@ -80,14 +109,16 @@ def check():
     assert sources == [
         ("(prefers-reduced-motion: reduce) and (max-width: 680px)", "assets/readme/proof-graph-mobile.png"),
         ("(prefers-reduced-motion: reduce)", "assets/readme/proof-graph.png"),
-        ("(max-width: 680px)", "Animations/proof-graph-mobile.webp"),
+        ("(max-width: 680px)", "assets/readme/proof-graph-mobile.svg"),
     ]
-    assert re.findall(r'<img src="([^"]+)"', hero) == ["Animations/proof-graph.webp"]
+    assert re.findall(r'<img src="([^"]+)"', hero) == ["assets/readme/proof-graph.svg"]
+    check_rotation(ROOT / "assets/readme/proof-graph.svg", counts, False)
+    check_rotation(ROOT / sources[-1][1], counts, True)
     for _, image in sources[:2]:
         data = (ROOT / image).read_bytes()
         assert data.startswith(b"\x89PNG\r\n\x1a\n") and b"acTL" not in data.split(b"IDAT", 1)[0]
     for name in ["proof-graph.webp", "proof-graph-mobile.webp"]:
-        data = (MOTION / name).read_bytes()
+        data = (MOTION / "media" / name).read_bytes()
         assert data[:4] == b"RIFF" and data[8:12] == b"WEBP"
         assert int.from_bytes(data[4:8], "little") + 8 == len(data)
         frames, loops, offset = 0, None, 12
@@ -101,7 +132,7 @@ def check():
                 frames += 1
             offset += 8 + size + size % 2
         assert offset == len(data) and loops == 0 and frames == 200, name
-    assert 'href="Animations/orbit.mp4"' in main
+    assert 'href="Visualization/media/orbit.mp4"' in main
     paths = sum(s.startswith("- ") for s in read(ATLAS / "Paths.md").splitlines())
     assert f"{paths} proof paths" in main
     for name, digest in json.loads(read(MOTION / "manifest.json"))["inputs"].items():

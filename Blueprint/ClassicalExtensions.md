@@ -1,6 +1,6 @@
 # From exact subspace corrections to quantitative tests
 
-[Classical reading guide](../References/Classical.md) · [Theorem register](../THEOREMS.md) · [Verification](../Verification/README.md)
+[Classical reading guide](../References/Classical.md) · [Theorem register](../docs/THEOREMS.md) · [Verification](../Verification/README.md)
 
 ## Closed sums and stable splittings
 

@@ -1,5 +1,5 @@
 // Render a single annotated graph using the same module and theorem IDs as the explorer.
-// Run from Animations with the Playwright and Chromium setup used for render.cjs.
+// Run from Visualization with the Playwright and Chromium setup used for render.cjs.
 const {chromium}=require('playwright-core');
 const vector=process.argv.includes('--paths');
 const sharp=vector?null:require('sharp');

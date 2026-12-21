@@ -56,7 +56,7 @@ Here $E$ is the larger uniform field error. The index $J$ can depend on the tole
 
 ## Extracted dependencies
 
-Trace type and body references backwards through the [kernel graph](../dependency_graph.json), including generated auxiliaries. The entries below include transitive prerequisites.
+Trace type and body references backwards through the [kernel graph](../Verification/dependency_graph.json), including generated auxiliaries. The entries below include transitive prerequisites.
 
 | Result | Examples of actual prerequisites | Interpretation |
 |---|---|---|
@@ -71,6 +71,6 @@ Trace type and body references backwards through the [kernel graph](../dependenc
 
 A maximum on a continuum edge can exceed all sampled values. A discrete model needs a transfer analysis or bounds for sampling and discretization errors. A learned local solve can violate exact harmonicity or the exchange equations. The continuous geometric factor cannot certify such a solver without additional estimates.
 
-At the reviewed revision, Lean-PF’s [mapping](https://github.com/dazhizhao/Lean-PF/blob/804130edccf52b5306d0762dbcb2d9b6fa5af4ae/verification/formalization.json) contains 68 groups with 60 marked VERIFIED, four ANALYTICAL and four NUMERICAL. Its [graph](https://github.com/dazhizhao/Lean-PF/blob/804130edccf52b5306d0762dbcb2d9b6fa5af4ae/verification/proof_graph.json) reports 2,124 nodes and 6,990 edges directed from a declaration to the constants it uses. Our [graph conventions](../GRAPH_SPEC.md) orient edges from prerequisite to dependent and distinguish type from body references. Auxiliary declarations and statement granularity affect counts. Neither count establishes scientific coverage or priority.
+At the reviewed revision, Lean-PF’s [mapping](https://github.com/dazhizhao/Lean-PF/blob/804130edccf52b5306d0762dbcb2d9b6fa5af4ae/verification/formalization.json) contains 68 groups with 60 marked VERIFIED, four ANALYTICAL and four NUMERICAL. Its [graph](https://github.com/dazhizhao/Lean-PF/blob/804130edccf52b5306d0762dbcb2d9b6fa5af4ae/verification/proof_graph.json) reports 2,124 nodes and 6,990 edges directed from a declaration to the constants it uses. Our [graph conventions](../docs/GRAPH_SPEC.md) orient edges from prerequisite to dependent and distinguish type from body references. Auxiliary declarations and statement granularity affect counts. Neither count establishes scientific coverage or priority.
 
 The [reading guide](../References/Classical.md) distinguishes classical ingredients from the deductions formalized here. No mathematical priority claim is made.

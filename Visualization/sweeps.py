@@ -10,7 +10,7 @@ import numpy as np
 from PIL import Image
 
 HERE=Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent/'Figures'))
+sys.path.insert(0, str(HERE.parent/'Experiments'/'Figures'))
 from overlap import dirichlet, TABLE
 
 def history(den):
@@ -114,7 +114,7 @@ def film():
         if n==0:palette=small.quantize(colors=256)
         full.append(small.quantize(palette=palette,dither=Image.Dither.NONE))
     plt.close(fig)
-    full[0].save(HERE/'sweeps.gif',save_all=True,append_images=full[1:],
+    full[0].save(HERE/'media'/'sweeps.gif',save_all=True,append_images=full[1:],
           duration=[1250]+[430]*11+[1300]+[430]*11+[2300],loop=0,optimize=False,disposal=1)
     print('38 FE snapshots match the recorded maximum, increment and bound. Stops at indices 24 and 12.')
 

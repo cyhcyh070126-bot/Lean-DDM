@@ -13,7 +13,7 @@ from matplotlib.lines import Line2D
 from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
 
 HERE=Path(__file__).resolve().parent
-DATA=HERE.parent/"Supplements/Atlas/overlap.csv"
+DATA=HERE.parent.parent/"Supplements/Atlas/overlap.csv"
 INK,GRAY,GRID="#162635","#516573","#d9e2e6"
 LOADS=[((1,1),"#00766d","o","-",r"Symmetric  $(1,1)$"),
        ((1,0),"#9b4f13","s",(0,(4,2)),r"One-sided  $(1,0)$"),

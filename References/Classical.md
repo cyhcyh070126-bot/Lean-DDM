@@ -1,6 +1,6 @@
 # How Schwarz alternation led to subspace correction
 
-[Home](../README.md) · [74 theorem groups](ClassicIndex.md) · [Derivations A–N](../Blueprint/Classic.md) · [Explorer](../Website/index.html) · [Source records](reading.json)
+[Home](../README.md) · [74 theorem groups](ClassicIndex.md) · [Derivations A–N](../Blueprint/Classic.md) · [Explorer](../Visualization/Website/index.html) · [Source records](reading.json)
 
 Why do two local solves approach the same answer? One line of proof follows the decay of boundary errors through space. Another measures the energy removed by each correction. Their hypotheses and conclusions differ.
 

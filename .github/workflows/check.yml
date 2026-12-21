@@ -10,9 +10,7 @@ on:
       - '**.json'
       - 'Scripts/**'
       - 'Experiments/**'
-      - 'Figures/**'
-      - 'Website/**'
-      - 'ThirdParty/**'
+      - 'Visualization/Website/**'
       - '.github/workflows/check.yml'
   pull_request:
   workflow_dispatch:
@@ -37,11 +35,11 @@ jobs:
           "$RUNNER_TEMP/trace/bin/python" Supplements/Atlas/nonlinear.py
       - name: Check overlapping finite elements and render seven figures
         run: |
-          "$RUNNER_TEMP/trace/bin/python" -m pip install --only-binary=:all: -r Figures/requirements.txt
-          "$RUNNER_TEMP/trace/bin/python" Figures/first_exchange.py
-          "$RUNNER_TEMP/trace/bin/python" Figures/render.py --test
-          "$RUNNER_TEMP/trace/bin/python" Figures/transfer.py
-          "$RUNNER_TEMP/trace/bin/python" Figures/fields.py
+          "$RUNNER_TEMP/trace/bin/python" -m pip install --only-binary=:all: -r Experiments/Figures/requirements.txt
+          "$RUNNER_TEMP/trace/bin/python" Experiments/Figures/first_exchange.py
+          "$RUNNER_TEMP/trace/bin/python" Experiments/Figures/render.py --test
+          "$RUNNER_TEMP/trace/bin/python" Experiments/Figures/transfer.py
+          "$RUNNER_TEMP/trace/bin/python" Experiments/Figures/fields.py
           "$RUNNER_TEMP/trace/bin/python" Supplements/Atlas/plot_lift.py
   kernel:
     runs-on: ubuntu-latest

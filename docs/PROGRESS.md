@@ -1,29 +1,35 @@
 # Lean-DDM research log
 
+## 2026-12-21 · Vector animation and repository layout
+
+- The [README](../README.md) now uses two responsive SVGs. Each projects the same 154 modules, 530 inter-module connections and 2,104 theorem points. The 18 labels track their modules during a 16-second revolution.
+- The [reading guide](README.md) locates the proofs, historical sources, experiments and graph exports. The core indexes live in `Verification/`. Earlier log entries retain the directory names used at the time.
+- The release checks compare the vector paths with the atlas counts, test the loop endpoints and validate the media hashes. The Lean sources and formal statements are unchanged.
+
 ## 2026-12-17 · Animated README preview
 
-- The first image in the [README](README.md) now plays the single rotating graph with moving labels. The two responsive WebP files each contain 200 frames. Reduced-motion layouts use the existing PNGs.
-- The [still image](FIGURES.md#proof-graphs), [vector PDF](assets/readme/proof-graph.pdf), 60 fps movie and interactive viewer are unchanged. The [page check](Scripts/check_readme.py) checks image selection and animation frames. The [media check](Animations/verify.py) decodes each loop and checks its timing and distinct frames.
+- The first image in the [README](../README.md) now plays the single rotating graph with moving labels. The two responsive WebP files each contain 200 frames. Reduced-motion layouts use the existing PNGs.
+- The [still image](FIGURES.md#proof-graphs), [vector PDF](../assets/readme/proof-graph.pdf), 60 fps movie and interactive viewer are unchanged. The [page check](../Scripts/check_readme.py) checks image selection and animation frames. The [media check](../Visualization/verify.py) decodes each loop and checks its timing and distinct frames.
 
 ## 2026-12-17 · Labels that follow the rotating modules
 
-- Each of the 18 labels follows the vertical displacement of its module. The [film](Animations/proof-graph.mp4) and [interactive graph](Animations/proof-graph.html?raw=1) share the same camera and spacing rules. The click targets move with the text.
-- The [camera audit](Animations/audit-single.cjs) checks motion, spacing, label identity, endpoints and loop closure over 1,200 angles at both aspect ratios. The [browser tests](Animations/test-single.cjs) select each moving label at a different angle on desktop and phone layouts. The two static PNGs and the PDF reproduce byte for byte. The graph data, Lean proofs and numerical results are unchanged.
+- Each of the 18 labels follows the vertical displacement of its module. The [film](../Visualization/media/proof-graph.mp4) and [interactive graph](../Visualization/proof-graph.html?raw=1) share the same camera and spacing rules. The click targets move with the text.
+- The [camera audit](../Visualization/audit-single.cjs) checks motion, spacing, label identity, endpoints and loop closure over 1,200 angles at both aspect ratios. The [browser tests](../Visualization/test-single.cjs) select each moving label at a different angle on desktop and phone layouts. The two static PNGs and the PDF reproduce byte for byte. The graph data, Lean proofs and numerical results are unchanged.
 
 ## 2026-12-17 · Rotating the single graph
 
-- The [film](Animations/proof-graph.mp4) and [offline viewer](Animations/proof-graph.html?raw=1) share the front view of the [vector figure](assets/readme/proof-graph.pdf). The 18 labels keep their positions throughout a full turn. Each points to a module and opens a representative theorem in the viewer.
+- The [film](../Visualization/media/proof-graph.mp4) and [offline viewer](../Visualization/proof-graph.html?raw=1) share the front view of the [vector figure](../assets/readme/proof-graph.pdf). The 18 labels keep their positions throughout a full turn. Each points to a module and opens a representative theorem in the viewer.
 - The viewer includes searchable source excerpts for 2,104 theorems. The camera audit checks the projected points and label anchors at 1,200 angles in both layouts. Regenerating the PDF and both PNGs gave byte-identical files. No Lean statements or numerical data changed.
 
 ## 2026-12-17 · Vector edition of the proof graph
 
-- The overview links to a [single-page PDF](assets/readme/proof-graph.pdf) for zooming and printing. The static PNG previews are unchanged.
-- The [exporter](Animations/poster_pdf.py) checks for embedded fonts, searchable labels and the absence of raster images. The graph, Lean sources and numerical results are unchanged.
+- The overview links to a [single-page PDF](../assets/readme/proof-graph.pdf) for zooming and printing. The static PNG previews are unchanged.
+- The [exporter](../Visualization/poster_pdf.py) checks for embedded fonts, searchable labels and the absence of raster images. The graph, Lean sources and numerical results are unchanged.
 
 ## 2026-12-17 · One graph for all 18 theory labels
 
-- The [overview](README.md) places 18 labels around a single graph. Each module and each theorem with a source location appears once. The dark path follows 17 existing dependencies from `DDM.Schur` to `WindowDN`. All 14 root modules remain in the graph.
-- The [renderer](Animations/poster.cjs) checks the path, the module edges, the theorem tips and the label positions on both screen sizes. The [source index](Animations/README.md#theory-labels) follows the labels on each side. Proofs, numerical records and films are unchanged.
+- The [overview](../README.md) places 18 labels around a single graph. Each module and each theorem with a source location appears once. The dark path follows 17 existing dependencies from `DDM.Schur` to `WindowDN`. All 14 root modules remain in the graph.
+- The [renderer](../Visualization/poster.cjs) checks the path, the module edges, the theorem tips and the label positions on both screen sizes. The [source index](../Visualization/README.md#theory-labels) follows the labels on each side. Proofs, numerical records and films are unchanged.
 
 ## 2026-12-17 · Static proof graph on the landing page
 
@@ -32,33 +38,33 @@
 
 ## 2026-12-17 · Numerical comparisons on the project page
 
-- Organized the [numerical experiments](README.md#numerical-experiments) by problem, reference, transmitted quantity and error measure. The [data guide](FIGURES.md#numerical-records) links the Poisson, learned reaction and P2 tube histories.
+- Organized the [numerical experiments](../README.md#numerical-experiments) by problem, reference, transmitted quantity and error measure. The [data guide](FIGURES.md#numerical-records) links the Poisson, learned reaction and P2 tube histories.
 - Replayed the NumPy examples in the proof companion, including five 31-node fits. Checked the 279 local solve pairs, ten seven-node fits, 9,072 nonlinear runs and the nonlinear figure. Replayed the three-strip and plane-strain examples from the embedded Python sources.
 - Extracted the two plotted P2 runs from the saved tube histories and recomputed the final IQN-ILS trace error and force imbalance from the saved trace and reactions. The three-dimensional solver was not rerun in this documentation update. Lean sources and the graph export are unchanged.
 
 ## 2026-12-17 · English theory labels on the rotating graphs
 
-- Added [18 module labels](Animations/README.md#theory-labels) to the desktop and phone loops, GIF and 60 fps paired film. Every label has a named theorem in the combined export and a link to its source. The two outside columns stay still as the corresponding nodes rotate.
-- The [camera audit](Animations/audit-3d.cjs) checks the two layouts at 1,780 frame positions across four exports. The leader lines are visual annotations. The Lean sources, dependency tables and theorem counts are unchanged.
+- Added [18 module labels](../Visualization/README.md#theory-labels) to the desktop and phone loops, GIF and 60 fps paired film. Every label has a named theorem in the combined export and a link to its source. The two outside columns stay still as the corresponding nodes rotate.
+- The [camera audit](../Visualization/audit-3d.cjs) checks the two layouts at 1,780 frame positions across four exports. The leader lines are visual annotations. The Lean sources, dependency tables and theorem counts are unchanged.
 
 ## 2026-12-17 · From local solutions to interface estimates
 
-- Restored the [model and theorem tables](README.md#the-model) ahead of the numerical tests. The [two-panel comparison](Figures/first_exchange.svg) derives one overlapping and one nonoverlapping return from unit trace errors. Exact rational checks give $4/9$, $-2$ and zero after relaxation in the second problem.
-- Separated the [historical record](References/Classical.md) from [14 root modules and eight guided proofs](Foundations.md). The path builder checks 23 successive uses in Lean bodies. The 3D explorer starts with `Poisson.primitive`. The eight-scene film tour remains available.
-- Reprojected both layouts for the 60 fps films and the shorter 25 fps WebP and 20 fps GIF loops. [Reproduction and checks](Animations/README.md#reproduce-the-animations) include the display geometry, source locators, frame counts and hashes.
+- Restored the [model and theorem tables](../README.md#the-model) ahead of the numerical tests. The [two-panel comparison](../Experiments/Figures/first_exchange.svg) derives one overlapping and one nonoverlapping return from unit trace errors. Exact rational checks give $4/9$, $-2$ and zero after relaxation in the second problem.
+- Separated the [historical record](../References/Classical.md) from [14 root modules and eight guided proofs](Foundations.md). The path builder checks 23 successive uses in Lean bodies. The 3D explorer starts with `Poisson.primitive`. The eight-scene film tour remains available.
+- Reprojected both layouts for the 60 fps films and the shorter 25 fps WebP and 20 fps GIF loops. [Reproduction and checks](../Visualization/README.md#reproduce-the-animations) include the display geometry, source locators, frame counts and hashes.
 - No Lean statement or proof changed. The 154-module export and all 18,654 direct non-self dependencies remain unchanged. A general multidimensional mesh-independent Schwarz estimate still needs a problem-specific stable decomposition.
 
 ## 2026-12-17 · A common source for the 3D graph and the proof companion
 
-[Home](README.md) · [Combined graph](Animations/README.md) · [Figures](FIGURES.md) · [Proof companion](Proofs.md)
+[Home](../README.md) · [Combined graph](../Visualization/README.md) · [Figures](FIGURES.md) · [Proof companion](../Proofs.md)
 
 - Moved the five embedded modules from the project overview to the companion. All five block hashes and source line numbers are unchanged. Updated the replay scripts, the source map and links in the explorer. The declaration and dependency tables are unchanged.
 - Rendered both rotating layouts and the labeled films from the same 154 modules. The tree and folded views use identical sets of 530 module connections and 2,104 theorem tips. The new side-by-side film lets readers compare their geometry at the same angle.
-- The proof examples and numerical results on the landing page come from earlier entries below. This revision adds no mathematical claims. Recheck the source hashes and 90 paths with `python Supplements/Atlas/paths.py` and the media with `python Animations/verify.py`. See [animation tests](Animations/README.md#reproduce-the-animations) for the browser and camera checks.
+- The proof examples and numerical results on the landing page come from earlier entries below. This revision adds no mathematical claims. Recheck the source hashes and 90 paths with `python Supplements/Atlas/paths.py` and the media with `python Animations/verify.py`. See [animation tests](../Visualization/README.md#reproduce-the-animations) for the browser and camera checks.
 
 ## 2026-12-17 · Nonlinear fields and the small-load limit
 
-[Problem, proofs and data](Supplements/Atlas/NonlinearLift.md) · [Field comparison](Supplements/Atlas/nonlinear.svg) · [Full replay log](Supplements/Atlas/verification.txt)
+[Problem, proofs and data](../Supplements/Atlas/NonlinearLift.md) · [Field comparison](../Supplements/Atlas/nonlinear.svg) · [Full replay log](../Supplements/Atlas/verification.txt)
 
 - Replaced exact superposition of stored linear responses with a measured interior residual test. Added 13 explicit results on the rational stress law, equilibrium, fallback, contraction and stopping, and five on the small-load regime. Reused the orthogonal energy decomposition and geometric convergence proof.
 - The joint export contains 154 modules, 4,606 declarations and 18,654 distinct non-self pairs. All 4,571 earlier records agree. The updated explorer and SVG show 2,104 theorem records with source positions. The films retain their archived snapshot.
@@ -68,17 +74,17 @@
 
 ## 2026-12-17 · Stored reactions and a counterexample to comparing costs one step at a time
 
-[Derivation and sources](Supplements/Atlas/HistoryGuard.md) · [Proof paths](Supplements/Atlas/Paths.md) · [Verification](Supplements/Atlas/verification.txt) · [Paired trajectories](Supplements/Atlas/history.csv)
+[Derivation and sources](../Supplements/Atlas/HistoryGuard.md) · [Proof paths](../Supplements/Atlas/Paths.md) · [Verification](../Supplements/Atlas/verification.txt) · [Paired trajectories](../Supplements/Atlas/history.csv)
 
 - Added 19 explicit theorems across two modules. Exact cached actions support a pre-update energy test with a finite first hit. A completed square characterizes feasibility of the original increment test. Its pointwise comparison with a sharper tangent test does not order the number of calls over a solve. Lean evaluates the two paths of a scalar counterexample.
 - The combined audit now covers 152 modules, 4,571 declarations and 18,556 distinct non-self pairs. All 4,516 previous records agree. The 78 selected paths use body references only. The refreshed interactive graph and SVG show 2,086 source-located theorem records. The films retain the previous snapshot.
-- [Full-grid replay](Supplements/Stopping/README.md#independent-full-grid-check) assembled 105 free unknowns from triangle leg contributions and repeated the same policies using 9,229 left interior solves. All 1,920 update counts, call counts and final query flags matched. The largest difference between the reconstructed field energy norm and the stored interface norm after load normalization was 1.12e-15. This is an independent numerical assembly check.
+- [Full-grid replay](../Supplements/Stopping/README.md#independent-full-grid-check) assembled 105 free unknowns from triangle leg contributions and repeated the same policies using 9,229 left interior solves. All 1,920 update counts, call counts and final query flags matched. The largest difference between the reconstructed field energy norm and the stored interface norm after load normalization was 1.12e-15. This is an independent numerical assembly check.
 - Expanded the experiment to 16 policies on 120 matched cases. The three-column neural and tangent policies with identical two-term guards tied in call counts and updates in all 120 pairs. The sharper tangent test used 356 instead of 376 calls and 1,095 instead of 1,079 updates. On unchanged single anchors the neural policy saved a call in eight cases. The tangent comes from the trained network.
 - Used supervised reaction data, an observable load scale, fixed operators and a post-run reference audit. Offline setup and full solve time remain outside the call counts. Next, bound amplification of imperfect samples and identify residual components lost by nonmatching transfer.
 
 ## 2026-12-17 · Two 3D views of the same proof graph
 
-[Rotating views and offline explorer](Animations/README.md#the-same-proofs-in-three-dimensions) · [Geometry checks](Animations/audit-3d.cjs)
+[Rotating views and offline explorer](../Visualization/README.md#the-same-proofs-in-three-dimensions) · [Geometry checks](../Visualization/audit-3d.cjs)
 
 - Used the 150 modules and 519 cross-module connections from the existing export. The tree and folded layouts have identical source membership and share one dependency clock. Both 36-second movies leave the completed graph in view for six seconds.
 - Verified every connection and theorem tip by ID in each layout. The projected control points stay within the graph area at all 1,728 sampled film positions. The 17 labels fit in each view. All nine movies and four GIFs decoded successfully.
@@ -87,12 +93,12 @@
 
 ## 2026-12-17 · White-background proof graph
 
-- Added a [vector figure](Animations/schwarz.svg), [five white-background films](Animations/README.md) and a short loop to the README. The full graph, portrait and landscape views show the dependency order. The two close-up films use a single concept heading at each of eight stops. The [dark film](Animations/cinema.mp4) retains the equations.
+- Added a [vector figure](../Visualization/schwarz.svg), [five white-background films](../Visualization/README.md) and a short loop to the README. The full graph, portrait and landscape views show the dependency order. The two close-up films use a single concept heading at each of eight stops. The [dark film](../Visualization/media/cinema.mp4) retains the equations.
 - Checked the 17 label margins in the SVG and its 2,620 paths, including 17 second strokes on the highlighted path and 17 label leaders. Verified frame counts, timing and decoding, the shared graph, file hashes, and cursor position after zooming in and out. The graph tables, Lean sources and proof locations remain unchanged.
 
 ## 2026-12-17 · Schwarz proofs and finite element sweeps in motion
 
-[Film, portrait and offline explorer](Animations/README.md) · [Graph inputs and camera stops](Animations/manifest.json) · [Overlap comparison](Animations/README.md#two-overlap-widths)
+[Film, portrait and offline explorer](../Visualization/README.md) · [Graph inputs and camera stops](../Visualization/manifest.json) · [Overlap comparison](../Visualization/README.md#two-overlap-widths)
 
 - Mapped 18,289 direct references across 4,516 declarations to 519 cross-module connections among 150 modules. Each of the 2,067 theorem tips links to its source. The highlighted path spans 18 modules. The eight scenes visit several branches of the graph at commit 49f7fd49.
 - Recomputed 279 pairs of finite element solutions. The animated subset uses 38 pairs at mesh size 1/64, with the same scale and initial perturbation for both overlaps. The first recorded indices below the tolerance are 24 and 12. This comparison concerns one discrete example.
@@ -100,15 +106,15 @@
 
 ## 2026-12-17 · Increment versus true reaction balance
 
-[Ten fits and four methods](Supplements/Stopping/README.md) · [Exact experiment settings and results](Supplements/Stopping/runs.csv) · [Reading notes](Supplements/Stopping/Readings.md)
+[Ten fits and four methods](../Supplements/Stopping/README.md) · [Exact experiment settings and results](../Supplements/Stopping/runs.csv) · [Reading notes](../Supplements/Stopping/Readings.md)
 
 - Refit the fixed-grid reaction model for seeds 617–626. The first trace change at or below $10^{-6}$ relative to the reference trace leaves 1.34%–1.85% true relative force residual for the raw model. Both policies with reference checks remain below $2\times10^{-7}$ at their crossings. The reference-check counts are reported over complete trajectories.
 - The original solver stopping test remains in effect. All 40 records were reproduced locally, including the original seed's four complete histories. Reconstructed FE energy and the reference dual residual score were compared at every unguarded step. An independent workflow checks this study.
-- Added a twelve-theorem diagram from the [verified Lean tables](Supplements/Atlas/dependencies.csv). The checker validates the displayed edges and source links. No theorem count changed. The evidence concerns a single mesh and load. The next comparison needs load and coefficient variation.
+- Added a twelve-theorem diagram from the [verified Lean tables](../Supplements/Atlas/dependencies.csv). The checker validates the displayed edges and source links. No theorem count changed. The evidence concerns a single mesh and load. The next comparison needs load and coefficient variation.
 
 ## 2026-12-17 · What a trace can certify
 
-[Field comparison](Supplements/Atlas/Reconstruction.md) · [Proof](Supplements/Atlas/TraceRecovery.lean) · [Related estimators](Supplements/Atlas/TransferSources.md#estimating-a-reconstructed-field) · [Reproduction](Supplements/Atlas/verification.txt)
+[Field comparison](../Supplements/Atlas/Reconstruction.md) · [Proof](../Supplements/Atlas/TraceRecovery.lean) · [Related estimators](../Supplements/Atlas/TransferSources.md#estimating-a-reconstructed-field) · [Reproduction](../Supplements/Atlas/verification.txt)
 
 - Sixteen public theorems quantify the error after reconstruction with distributed right-hand sides. The estimator uses the symmetric and antisymmetric components of the true reduced residual. Arbitrary submitted fields require a consistency term. A unit interior defect illustrates why.
 - Recompiled and replayed the fifteen modules in this chapter series. The joint audit now covers 150 modules, 2,067 theorem positions, 4,516 kernel declarations, 18,289 distinct non-self dependency pairs and 66 selected proof paths. All 4,461 previous records match. The isolated eight-module transfer audit matched 328 records and 1,273 dependency rows.
@@ -117,7 +123,7 @@
 
 ## 2026-12-17 · Residual transfer and variable overlap
 
-[Mathematical account](Supplements/Atlas/Transfer.md) · [Passages](Supplements/Atlas/TransferSources.md) · [Machine checks](Supplements/Atlas/verification.txt)
+[Mathematical account](../Supplements/Atlas/Transfer.md) · [Passages](../Supplements/Atlas/TransferSources.md) · [Machine checks](../Supplements/Atlas/verification.txt)
 
 - Six additional modules contribute 46 public theorems and a private scalar lemma. The combined audit has 149 source modules, 2,051 theorem positions, 4,461 declarations and 18,019 distinct non-self pairs. All 4,314 preceding records were preserved. Sixty selected body paths pass cross-checks.
 - The restricted Arnoldi column can lose norm without breakdown. The theorem's parametrization survives. Orthogonality on omitted rows characterizes when a full minimizer remains optimal. The tolerance variant bounds squared suboptimality.
@@ -127,27 +133,27 @@
 
 ## 2026-12-17 · Joint replay from Schwarz to reduced solvers
 
-[From Schwarz to learned solvers](Supplements/Atlas/README.md) · [60 Lean proof paths](Supplements/Atlas/Paths.md)
+[From Schwarz to learned solvers](../Supplements/Atlas/README.md) · [60 Lean proof paths](../Supplements/Atlas/Paths.md)
 
-The joint import contains 143 modules, 4,314 declarations and 17,377 distinct non-self pairs. Of the theorem constants, 2,004 have source positions. This count includes related lemmas and does not measure mathematical novelty. [Combined declaration index](Supplements/Atlas/declarations.csv) · [Direct dependencies](Supplements/Atlas/dependencies.csv) · [Audit](Supplements/Atlas/verification.txt)
+The joint import contains 143 modules, 4,314 declarations and 17,377 distinct non-self pairs. Of the theorem constants, 2,004 have source positions. This count includes related lemmas and does not measure mathematical novelty. [Combined declaration index](../Supplements/Atlas/declarations.csv) · [Direct dependencies](../Supplements/Atlas/dependencies.csv) · [Audit](../Supplements/Atlas/verification.txt)
 
 - Recovered five root modules and Schur scaling, 590 previously proved theorem statements. The two original Patches modules used one common name for different results. The grid namespace is disambiguated during extraction with both digests recorded.
-- [Changing the order of local solves](Supplements/Atlas/VariableSweep.md) adds 14 theorems. The inexact XZ estimate and the contraction tail bound imply an exact transmitted-error criterion. Two scalar sequences with equal error magnitudes have different limits.
-- [Why full and reduced GMRES disagree](Supplements/Atlas/KrylovTrace.md) adds 28 theorems. The restriction of every Krylov space agrees in a four-node RAS model. The two residual minimizers differ. For the symmetric patch family the ratio vanishes. Ten additional theorems extend the proof to both oriented stencils through the mirror identities, exact local solves, residual sums and optimal steps. The extension covers the stated symmetric load and a fixed two-node overlap. Exact rational patch solves passed for 130 sizes. See [source comparisons](LiteratureSurvey.md#permutation-order-and-reduced-residuals).
-- All eight modules passed strict compilation and independent replay. The combined axiom audit used only propext, Classical.choice and Quot.sound. Earlier checks supplied the remaining objects. The GitHub workflow covers the core and experiments. See the [reproduction steps](Supplements/Atlas/README.md#rebuild-the-combined-environment).
+- [Changing the order of local solves](../Supplements/Atlas/VariableSweep.md) adds 14 theorems. The inexact XZ estimate and the contraction tail bound imply an exact transmitted-error criterion. Two scalar sequences with equal error magnitudes have different limits.
+- [Why full and reduced GMRES disagree](../Supplements/Atlas/KrylovTrace.md) adds 28 theorems. The restriction of every Krylov space agrees in a four-node RAS model. The two residual minimizers differ. For the symmetric patch family the ratio vanishes. Ten additional theorems extend the proof to both oriented stencils through the mirror identities, exact local solves, residual sums and optimal steps. The extension covers the stated symmetric load and a fixed two-node overlap. Exact rational patch solves passed for 130 sizes. See [source comparisons](LiteratureSurvey.md#permutation-order-and-reduced-residuals).
+- All eight modules passed strict compilation and independent replay. The combined axiom audit used only propext, Classical.choice and Quot.sound. Earlier checks supplied the remaining objects. The GitHub workflow covers the core and experiments. See the [reproduction steps](../Supplements/Atlas/README.md#rebuild-the-combined-environment).
 - Open work includes geometry-dependent uniform bounds, weighted Krylov residual equivalence and a computable transported error for actual learned reactions. See [next questions](ROADMAP.md#current-questions-after-the-joint-replay). No priority claim is made.
 
 ## Earlier core snapshots
 
-The entries below document successive snapshots on 2026-12-15. Counts refer to the indicated revision. See [the current inventory](TheoremInventory.json) for the present formal results.
+The entries below document successive snapshots on 2026-12-15. Counts refer to the indicated revision. See [the current inventory](../Verification/TheoremInventory.json) for the present formal results.
 
 ## Starting point
 
-The project adopted the name Lean-DDM after reviewing eight initial specifications. The [blueprint](Blueprint/README.md) set out the Schur complement, projection and error arguments before graph generation. Older scalar drafts required separate checks. The target was Lean 4.36.0 and Mathlib `fc4f59e` to facilitate comparison with Lean-PF. At this point there was no successful build to report.
+The project adopted the name Lean-DDM after reviewing eight initial specifications. The [blueprint](../Blueprint/README.md) set out the Schur complement, projection and error arguments before graph generation. Older scalar drafts required separate checks. The target was Lean 4.36.0 and Mathlib `fc4f59e` to facilitate comparison with Lean-PF. At this point there was no successful build to report.
 
 ## 1. Initial build
 
-- Used Lean 4.36.0 with Mathlib v4.36.0. The cache supplied 2,509 precompiled files for the import closure. Ran `lake update`, `lake exe cache get` with the relevant imports, `lake build` and `lake env lean Scripts/Audit.lean`. The build and audit returned zero. See [the initial log](Verification/first-build.txt).
+- Used Lean 4.36.0 with Mathlib v4.36.0. The cache supplied 2,509 precompiled files for the import closure. Ran `lake update`, `lake exe cache get` with the relevant imports, `lake build` and `lake env lean Scripts/Audit.lean`. The build and audit returned zero. See [the initial log](../Verification/first-build.txt).
 - Ten modules yielded 252 kernel declarations, including 83 named theorems and 45 definitions with source locations. Results covered real matrix condensation, projections, a Céa estimate, one-dimensional overlap and D–N, sharp slope perturbation bounds, residual acceptance, scalar Aitken and one-column IQN. The hypotheses were not tested on a real network.
 - The historical route began with Schwarz. Mathematical prerequisites determined the build order. Thirteen Crossref seeds yielded 442 citation records and 238 titled DOI entries. Four identifiers remained unmatched. Independent builds, more subdomains and explicit spectral estimates were still pending.
 
@@ -167,7 +173,7 @@ The project adopted the name Lean-DDM after reviewing eight initial specificatio
 
 ## 4. Matrix bounds and several subspaces
 
-- [Linux CI](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49485622402) reproduced the build, audit, replay, graph and examples for `c7f6df3`. Revision `61bd743` added a matrix iteration with relative acceptance and exact fallback, a threshold counterexample, error conversion, assembly in common coordinates and convergence for any finite number of spaces. See [matrix energy](Blueprint/MatrixEnergy.md) and [several spaces](Blueprint/Many.md).
+- [Linux CI](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49485622402) reproduced the build, audit, replay, graph and examples for `c7f6df3`. Revision `61bd743` added a matrix iteration with relative acceptance and exact fallback, a threshold counterexample, error conversion, assembly in common coordinates and convergence for any finite number of spaces. See [matrix energy](../Blueprint/MatrixEnergy.md) and [several spaces](../Blueprint/Many.md).
 - The build, axiom audit and replay passed for 17 modules. The 384 declarations included 139 named theorems and 69 definitions. The graph recorded 807 distinct nonrecursive pairs and five separate recursive references. Thirty-eight individual explanations were checked.
 - Among 1,875 additional noncommuting matrix tests, 973 proposals were accepted and 902 used fallback. All satisfied the corresponding energy bound. The threshold case alternated between $(1,-2)$ and $(-1,2)$. Relative inexact gradient literature was reviewed without claiming priority.
 - Acceptance required the exact reaction or a certified bias bound. Assembly required shared coordinates and a positive definite reference block on the entire interface.
@@ -182,15 +188,15 @@ A branch–trunk model trained from scratch with NumPy 2.3.5 on a fixed seven-co
 
 - Derived an incremental reaction bound relative to a linear reference. The candidate uses the stored reaction, current displacement and increment. Lean verified the estimate, cache invariant and closed-loop limit under an offline linear error bound.
 - Revision `ac05d85` had 19 modules, 153 named theorems and 81 definitions. Its 428 declarations gave 1,371 classified references, 962 distinct pairs and six separate recursive references. Forty-five entries had individual explanations. The remaining entries linked to code and module notes.
-- The build, audit and all 19 replays passed. On the same synthetic load the cached variant took 16 steps and eight refreshes. The refit and a directional finite difference of the final Jacobian were checked separately. All trajectories retained true residual diagnostics. No speedup was measured. See [the experiment](Experiments/README.md).
+- The build, audit and all 19 replays passed. On the same synthetic load the cached variant took 16 steps and eight refreshes. The refit and a directional finite difference of the final Jacobian were checked separately. All trajectories retained true residual diagnostics. No speedup was measured. See [the experiment](../Experiments/README.md).
 - The offline explorer gained four trajectories, selectable metrics and SVG export. `node Scripts/ui.cjs --export` passed six views at two viewport sizes.
 
 ## 7. Certifying the offline bound
 
-- Revision `52168d0` added [block_certified and gram_certified](DDM/Refresh.lean). For positive definite $N$, evaluating a positive semidefinite block form with blocks $N$, $P-D$ and $\beta^2 N$ at a particular vector gives the error bound. A Gram representation gives another sufficient condition. See [the related literature](LiteratureSurvey.md). Priority remains open.
+- Revision `52168d0` added [block_certified and gram_certified](../DDM/Refresh.lean). For positive definite $N$, evaluating a positive semidefinite block form with blocks $N$, $P-D$ and $\beta^2 N$ at a particular vector gives the error bound. A Gram representation gives another sufficient condition. See [the related literature](LiteratureSurvey.md). Priority remains open.
 - The 19 modules contained 155 named theorems, 81 definitions and 430 declarations including helpers. The 1,377 classified references gave 968 pairs plus six separately tracked recursive references. Forty-seven entries had individual notes and 15 had direct paper or library correspondence. Earlier entries still needed source work.
-- Python used rational elimination on four stored matrices. All $7+7+7+14$ pivots were positive. Refitting reproduced [the four trajectories](Experiments/trace_results.json). The check did not certify assembly roundoff, real materials or neural arithmetic.
-- Regenerated the snapshot, atlas and site with `Scripts/snapshot.py`, `Scripts/atlas.py` and `Scripts/site.py`. The six-view browser and export tests passed at two sizes. [The preceding run](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49490311329) and [Linux CI for 7814598](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49491475986) passed. Windows also passed `python Scripts/verify.py --lean-bin ../work/toolchain/lean-4.36.0-windows/bin --train` with 19 successful replays and the same three allowed axioms. See [verification](Verification/README.md).
+- Python used rational elimination on four stored matrices. All $7+7+7+14$ pivots were positive. Refitting reproduced [the four trajectories](../Experiments/trace_results.json). The check did not certify assembly roundoff, real materials or neural arithmetic.
+- Regenerated the snapshot, atlas and site with `Scripts/snapshot.py`, `Scripts/atlas.py` and `Scripts/site.py`. The six-view browser and export tests passed at two sizes. [The preceding run](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49490311329) and [Linux CI for 7814598](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49491475986) passed. Windows also passed `python Scripts/verify.py --lean-bin ../work/toolchain/lean-4.36.0-windows/bin --train` with 19 successful replays and the same three allowed axioms. See [verification](../Verification/README.md).
 - Next questions included verifying a rational $LDL^\top$ factorization in Lean and separating diagnostic calls from refreshes across loads and grids. Compare reference solves, stress and time. Other targets included discrete existence, overlap-dependent stable decompositions, floating subdomain compatibility and the XZ identity. See the [roadmap](ROADMAP.md) and [counterexamples](DISCOVERY.md).
 
 ## 8. Classical Schwarz, primary sources and projections
@@ -198,8 +204,8 @@ A branch–trunk model trained from scratch with NumPy 2.3.5 on a fixed seven-co
 - Classical theory took priority over additional neural and finite element work. [Revision 0c2b582](https://github.com/cyhcyh070126-bot/Lean-DDM/commit/0c2b582) added ten modules covering one-dimensional local problems with continuous sources, uniqueness, sequential and parallel transmission, a zero-overlap counterexample, D–N, N–N, dual and Robin iterations, and maximum estimates and gluing for two rectangles of equal height. [Linux CI](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49501880949) passed for the first corresponding graph, `a515e05`.
 - Located Theorems 1 and 2 and the corollary on pages 330–332 of the 1958 Babuška scan. [Revision bbbb575](https://github.com/cyhcyh070126-bot/Lean-DDM/commit/bbbb575) added `VonNeumann`. In a real Hilbert space the strong limit is the projection onto the intersection. The error of exact alternating minimization tends to zero for every initial value exactly when the sum of the correction spaces is dense. This uses no quantitative stable splitting. The proof adapts the distance estimate of Bauschke and coauthors (2004) by induction on complete sweeps.
 - The classical increment added 126 theorems and 42 definitions, all with individual explanations and sources. The full library reached 30 modules, 281 named theorems, 123 definitions, 229 helpers, 1,625 distinct dependency pairs and six separate recursive references. At this point 215 entries had individual explanations and 183 had source correspondence.
-- Maintained [edition fingerprints and page numbers](References/reading.json), a [reading guide](References/Classical.md), a [generated index](References/ClassicIndex.md) and a [formalization map](Verification/formalization.json). Forty seeds yielded 512 titled records and 1,041 citation fields, including 646 with DOIs. Five identifiers or aliases were unmatched. Checked selected pages and SHA-256 fingerprints of 14 primary documents. The repository stores references and hashes without redistributing the PDFs. Reviewed the public organization of Lean-PF and MIT LAMM without rebuilding either project.
-- Wrote the [classical outline](Blueprint/Classic.md) first. Used the pinned Mathlib with the following cache request, then tested each module with `lake env lean DDM/<module>.lean`.
+- Maintained [edition fingerprints and page numbers](../References/reading.json), a [reading guide](../References/Classical.md), a [generated index](../References/ClassicIndex.md) and a [formalization map](../Verification/formalization.json). Forty seeds yielded 512 titled records and 1,041 citation fields, including 646 with DOIs. Five identifiers or aliases were unmatched. Checked selected pages and SHA-256 fingerprints of 14 primary documents. The repository stores references and hashes without redistributing the PDFs. Reviewed the public organization of Lean-PF and MIT LAMM without rebuilding either project.
+- Wrote the [classical outline](../Blueprint/Classic.md) first. Used the pinned Mathlib with the following cache request, then tested each module with `lake env lean DDM/<module>.lean`.
 
 ```sh
 lake exe cache get Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus Mathlib.Analysis.Calculus.Deriv.MeanValue Mathlib.Analysis.SpecificLimits.Normed Mathlib.Tactic.FieldSimp
@@ -212,13 +218,13 @@ lake exe cache get Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalcul
 
 ## 9. From boundary data to convergence, stopping and material contrast
 
-**Choice of problems.** The project focused on the Laplace equation in two overlapping rectangles and a one-dimensional equation in two materials. The [research audit](Blueprint/ResearchAudit.md) compares the public statement of `joint_slope_iff` in Lean-PF. No external build was performed. The earlier H2 result assumed the local solutions and therefore could not construct them from the data.
+**Choice of problems.** The project focused on the Laplace equation in two overlapping rectangles and a one-dimensional equation in two materials. The [research audit](../Blueprint/ResearchAudit.md) compares the public statement of `joint_slope_iff` in Lean-PF. No external build was performed. The earlier H2 result assumed the local solutions and therefore could not construct them from the data.
 
-**Overlap.** Revision `1c51d82` added limits of real parts of entire functions, one-sided extensions, corner interpolation, maximum comparison, a solution on the closed rectangle and an alternating iteration. The new `end_to_end` result starts from geometry, compatible continuous boundary values and a compatible initial trace. Further results cover a stopping criterion, a premature stopping example and the necessary and sufficient condition for uniform convergence on varying geometries. See [the derivation](Blueprint/Rectangle.md) and [Linux CI for f86943a](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49512228047).
+**Overlap.** Revision `1c51d82` added limits of real parts of entire functions, one-sided extensions, corner interpolation, maximum comparison, a solution on the closed rectangle and an alternating iteration. The new `end_to_end` result starts from geometry, compatible continuous boundary values and a compatible initial trace. Further results cover a stopping criterion, a premature stopping example and the necessary and sufficient condition for uniform convergence on varying geometries. See [the derivation](../Blueprint/Rectangle.md) and [Linux CI for f86943a](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49512228047).
 
-**Nonoverlap.** Revision `b3fff22` starts from independent continuous normalized sources and matched weighted flux. It establishes existence and uniqueness of the transmission pair, the exact interval for uniform convergence of both fields from every initial value, an optimal one-step update and a counterexample to half relaxation on equal lengths. See [the derivation and rational example](Blueprint/Layers.md).
+**Nonoverlap.** Revision `b3fff22` starts from independent continuous normalized sources and matched weighted flux. It establishes existence and uniqueness of the transmission pair, the exact interval for uniform convergence of both fields from every initial value, an optimal one-step update and a counterexample to half relaxation on equal lengths. See [the derivation and rational example](../Blueprint/Layers.md).
 
-**Sources and graph.** The [historical guide](References/Classical.md) gained sources on separation of variables, a posteriori stopping, heterogeneous diffusion and complex analysis. The classical track reached 20 modules, 49 groups, 190 theorems and 67 definitions, all with formulas, hypotheses, proof notes and source correspondence. The full library contained 39 mathematical modules, 345 named theorems, 148 named definitions and 266 helpers. The graph recorded 2,824 type and body references between 2,070 distinct pairs, with six recursive references stored separately. Reachability was checked. Existence and error estimates retain their actual dependencies.
+**Sources and graph.** The [historical guide](../References/Classical.md) gained sources on separation of variables, a posteriori stopping, heterogeneous diffusion and complex analysis. The classical track reached 20 modules, 49 groups, 190 theorems and 67 definitions, all with formulas, hypotheses, proof notes and source correspondence. The full library contained 39 mathematical modules, 345 named theorems, 148 named definitions and 266 helpers. The graph recorded 2,824 type and body references between 2,070 distinct pairs, with six recursive references stored separately. Reachability was checked. Existence and error estimates retain their actual dependencies.
 
 **Windows checks.** Tested individual files with `lake env lean`, then ran `lake build`, `lake env lean Scripts/Audit.lean` and `python Scripts/replay.py`. All 39 modules replayed successfully. Repeating the batch reproduced the checked-in replay log line by line. The axiom closure of each declaration was a subset of `propext`, `Classical.choice` and `Quot.sound`. No placeholders or additional axioms were accepted. Regenerated the snapshot, atlas and site and ran `python Scripts/site.py --check`. The atlas had 493 leaves and 61 imports. The inventory had 304 individual explanations. `node Scripts/ui.cjs` passed eight views at two viewport sizes offline, including the stopping example. `python Experiments/check.py --check` passed rational D–N, overlap and modal tests. Reran the Python examples in both mathematical notes.
 
@@ -230,7 +236,7 @@ lake exe cache get Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalcul
 
 The mathematical sources remain at `b3fff22`. Revision `db4cac9` updated the explorer, declaration titles, source notes and generated indexes in English. [Linux verification](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49517283443) passed both jobs. Revision `9500529` updated the introduction, derivations, experiment guide and literature notes. The [verification run for those guides](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49519255151) passed both jobs on the same mathematical sources, including all 39 module replays. The remaining changes cover the project instructions, roadmap, research log, graph conventions, bibliography, theorem register, conjectures and verification guide.
 
-Compared the English edition with `2fe2795`. All 493 named declarations retained their identifiers, Lean statements and source, axiom closures, source associations and formal neighbors. The graph retained all classified edges, recursive references, topological order and source revision. The offline tests exercised all eight views at desktop and phone widths. Checked 540 local Markdown links across 24 documents, reran the two embedded Python examples and checked all 117 tracked files for language consistency. The earlier Git history is preserved. The [working language](AGENTS.md) now applies to future documentation, graph labels and commit messages.
+Compared the English edition with `2fe2795`. All 493 named declarations retained their identifiers, Lean statements and source, axiom closures, source associations and formal neighbors. The graph retained all classified edges, recursive references, topological order and source revision. The offline tests exercised all eight views at desktop and phone widths. Checked 540 local Markdown links across 24 documents, reran the two embedded Python examples and checked all 117 tracked files for language consistency. The earlier Git history is preserved. The [working language](../AGENTS.md) now applies to future documentation, graph labels and commit messages.
 
 ## 11. Classical convergence, quantitative rates and a proof correction · 2026-12-15
 
@@ -240,27 +246,27 @@ Compared the English edition with `2fe2795`. All 493 named declarations retained
 
 | Revision | Checked work | Key distinction |
 |---|---|---|
-| `f1a83b6` | [Closed sums, cyclic products, harmonic limits, sampled estimates and material uncertainty](Blueprint/ClassicalExtensions.md) | A covering grid and independent regularity bound suffice for a stopping test. A grid alone misses a tailored harmonic mode. |
-| `fa00f2b` | [Exact Xu–Zikatanov identity](Blueprint/XZ.md) | Derive coercivity by uniform boundedness, solve the loss equation by Lax–Milgram and construct a minimizing split. |
-| `2cf2e9e` | [Sharp matrix transmission](Blueprint/SharpDN.md) and strong versus uniform convergence | Compactness yields extremal energy ratios. A genuine upper mode proves necessity. For a finite sequence of exact corrections, density and full span characterize different properties. |
-| `c9833c0` | [Two-coordinate counterexample](DDM/MetricExample.lean) | The optimal energy step can increase the Euclidean error even though every initial trace converges. |
-| `ad4fd21` | [One orbit above a prescribed null sequence](Blueprint/Slow.md) and a concrete pair in a sequence space | Signed perturbations and a geometric tail bound deliver one vector for all times. The example uses one pair for all target sequences. |
-| `8b2e89a` | [A failed decomposition](DDM/Obstruction.lean) | Check the coordinate recurrence, trivial intersection, nonclosed sum and the scaled witness from the 2007 correction. |
-| `010bcca` | [Step 2 hypotheses](DDM/Threshold.lean) | Choose increasingly sparse unit pairs after receiving the entire threshold sequence. The disputed equality can fail even under all three off-diagonal orthogonality tests. |
+| `f1a83b6` | [Closed sums, cyclic products, harmonic limits, sampled estimates and material uncertainty](../Blueprint/ClassicalExtensions.md) | A covering grid and independent regularity bound suffice for a stopping test. A grid alone misses a tailored harmonic mode. |
+| `fa00f2b` | [Exact Xu–Zikatanov identity](../Blueprint/XZ.md) | Derive coercivity by uniform boundedness, solve the loss equation by Lax–Milgram and construct a minimizing split. |
+| `2cf2e9e` | [Sharp matrix transmission](../Blueprint/SharpDN.md) and strong versus uniform convergence | Compactness yields extremal energy ratios. A genuine upper mode proves necessity. For a finite sequence of exact corrections, density and full span characterize different properties. |
+| `c9833c0` | [Two-coordinate counterexample](../DDM/MetricExample.lean) | The optimal energy step can increase the Euclidean error even though every initial trace converges. |
+| `ad4fd21` | [One orbit above a prescribed null sequence](../Blueprint/Slow.md) and a concrete pair in a sequence space | Signed perturbations and a geometric tail bound deliver one vector for all times. The example uses one pair for all target sequences. |
+| `8b2e89a` | [A failed decomposition](../DDM/Obstruction.lean) | Check the coordinate recurrence, trivial intersection, nonclosed sum and the scaled witness from the 2007 correction. |
+| `010bcca` | [Step 2 hypotheses](../DDM/Threshold.lean) | Choose increasingly sparse unit pairs after receiving the entire threshold sequence. The disputed equality can fail even under all three off-diagonal orthogonality tests. |
 
-The [comparison of the 1997 proof with its correction](Blueprint/Obstruction.md) is a test of a specific argument. We attribute the original counterexample to its published authors. The slow convergence proof is independent of the failed step. The full affine trichotomy, essential spectrum and all inexact XZ variants remain outside this result.
+The [comparison of the 1997 proof with its correction](../Blueprint/Obstruction.md) is a test of a specific argument. We attribute the original counterexample to its published authors. The slow convergence proof is independent of the failed step. The full affine trichotomy, essential spectrum and all inexact XZ variants remain outside this result.
 
 ### Research trail and implementation choices
 
-- The [classical guide](References/Classical.md) follows the projection route through Halperin, the 1997 proof, its correction and the later product dichotomy. The sampling and nonoverlap results are scoped to their own models. No novelty claim is made.
-- The [reading records](References/reading.json) now number 66, including 16 Mathlib sources. Preserved fingerprints for 22 PDFs and one PostScript edition. We inspected the source-hosted 1997 argument on pp. 31–32 and the separate correction, printed pp. 10–12. Full bibliographic coverage is open.
-- The [identifier audit](References/Identifiers.md) and `62968c0` resolve five aliases to 513 distinct DOI records without overwriting the original reference strings. The [395 fields without a DOI](References/Unlinked.md) remain a position-based reading queue. There are 646 DOI-bearing citation records with 644 distinct pairs.
-- The [classical mapping](Verification/formalization.json) now covers 32 modules, 74 groups, 302 theorem entries and 105 definitions. The full library gained 12 modules, 112 named theorems and 38 definitions. Its 51 modules now contain 457 named theorem entries, including the projection-instance proof, and 186 named definitions. The kernel export contains 1,051 declarations, including 408 helpers. Helpers are excluded from the 643 named declarations.
-- The proof graph has 2,793 body references and 1,218 type references across 2,945 distinct pairs. Twelve recursive references are separate. The [extraction checks](Scripts/check_classical.py) verify the full classified edge set, 43 body-only paths, exact statements of the grouped entries and the citation multiset. See the [proof walkthrough](Verification/ProofPaths.md) for examples.
+- The [classical guide](../References/Classical.md) follows the projection route through Halperin, the 1997 proof, its correction and the later product dichotomy. The sampling and nonoverlap results are scoped to their own models. No novelty claim is made.
+- The [reading records](../References/reading.json) now number 66, including 16 Mathlib sources. Preserved fingerprints for 22 PDFs and one PostScript edition. We inspected the source-hosted 1997 argument on pp. 31–32 and the separate correction, printed pp. 10–12. Full bibliographic coverage is open.
+- The [identifier audit](../References/Identifiers.md) and `62968c0` resolve five aliases to 513 distinct DOI records without overwriting the original reference strings. The [395 fields without a DOI](../References/Unlinked.md) remain a position-based reading queue. There are 646 DOI-bearing citation records with 644 distinct pairs.
+- The [classical mapping](../Verification/formalization.json) now covers 32 modules, 74 groups, 302 theorem entries and 105 definitions. The full library gained 12 modules, 112 named theorems and 38 definitions. Its 51 modules now contain 457 named theorem entries, including the projection-instance proof, and 186 named definitions. The kernel export contains 1,051 declarations, including 408 helpers. Helpers are excluded from the 643 named declarations.
+- The proof graph has 2,793 body references and 1,218 type references across 2,945 distinct pairs. Twelve recursive references are separate. The [extraction checks](../Scripts/check_classical.py) verify the full classified edge set, 43 body-only paths, exact statements of the grouped entries and the citation multiset. See the [proof walkthrough](../Verification/ProofPaths.md) for examples.
 
 ### Verification
 
-On Windows, ran `lake env lean` during development, `lake build` and `lake env lean Scripts/Audit.lean` for the integrated snapshots. The final build completed 6,042 jobs including library dependencies. The final audit covered all 1,051 declarations. Every axiom closure is a subset of `propext`, `Classical.choice` and `Quot.sound`. The [replay log](Verification/replay.txt) combines the first 44 independent replays with individual `lake env leanchecker -v` runs for the seven further modules, each against its final built code. All 51 exited successfully. The [snapshot](Verification/snapshot.json) pins the Lean source revision separately from later index and documentation changes.
+On Windows, ran `lake env lean` during development, `lake build` and `lake env lean Scripts/Audit.lean` for the integrated snapshots. The final build completed 6,042 jobs including library dependencies. The final audit covered all 1,051 declarations. Every axiom closure is a subset of `propext`, `Classical.choice` and `Quot.sound`. The [replay log](../Verification/replay.txt) combines the first 44 independent replays with individual `lake env leanchecker -v` runs for the seven further modules, each against its final built code. All 51 exited successfully. The [snapshot](../Verification/snapshot.json) pins the Lean source revision separately from later index and documentation changes.
 
 Regenerated with `python Scripts/snapshot.py`, `python Scripts/atlas.py` and `python Scripts/site.py`. The atlas has 643 named leaves and 90 imports. Ran `python Scripts/site.py --check`, `python Scripts/check_classical.py` and `python Experiments/check.py --check`. The rational checks covered 16,800 transmission, 1,539 overlap and 4,608 modal cases. In-memory negative tests rejected an altered strict inequality, a missing proof edge and a lost original DOI.
 
@@ -274,7 +280,7 @@ The next targets include a nonzero common projection space, the sharp two-space 
 
 ## 2026-12-15 · Overlapping finite elements and five research figures
 
-Reorganized the [overview](README.md) around the mathematical claims. The [plotting notes](Figures/README.md) connect the existing Lean declarations to data, scripts and assumptions. [MIT LAMM](https://github.com/lamm-mit/multiscale-fracture-lean) informed the distinction between proofs and numerical checks. [Lean-PF](https://github.com/dazhizhao/Lean-PF/blob/main/experiments/release_atlas/plots.py) informed the layout of figures, labels and scales. Lean-DDM supplies its own numerical fields and curves.
+Reorganized the [overview](../README.md) around the mathematical claims. The [plotting notes](../Experiments/Figures/README.md) connect the existing Lean declarations to data, scripts and assumptions. [MIT LAMM](https://github.com/lamm-mit/multiscale-fracture-lean) informed the distinction between proofs and numerical checks. [Lean-PF](https://github.com/dazhizhao/Lean-PF/blob/main/experiments/release_atlas/plots.py) informed the layout of figures, labels and scales. Lean-DDM supplies its own numerical fields and curves.
 
 Added the overlapping P1 experiment on a rectangle with prescribed harmonic data. The discrete two-mode recurrence matched the returned trace for 279 pairs of subdomain solves within absolute tolerance $3\times10^{-12}$. For widths $1/16,1/8,1/4,1/2$ the first completed sweep counts to nodal error at most $10^{-8}$ were 48, 25, 13 and 7 on each mesh. The first-mode factor differences fell by approximately four with each refinement. These are measurements for a fixed domain and trace. The derivation for the nodal stencil is written in the figure notes. It remains outside the Lean proof graph.
 
@@ -284,16 +290,16 @@ No Lean statements, axioms or dependency edges changed. The next numerical-analy
 
 ## 2026-12-17 · Two-way transfer and uncertainty
 
-- [Trace recovery](Supplements/Recovery/README.md) derives the sharp finite-cycle lower bound, the exact optimal error from a noisy observation and the reduced-patch formula for that error. The program quantifies over all deterministic decoders on the given observation space.
-- [Source register](Supplements/Recovery/Sources.md) compares 52 works with 44 Lean statements. The matched passages include Kolev and Pazner on transfer, Foucart and Liao on optimal recovery, and the two distinct FE–NO exchanges. The IQN–ILS reading pointer now opens the history construction on PDF p. 10.
-- [Verification](Supplements/Recovery/verification.txt) uses the pinned toolchain, existing core and 69 checked supplement dependencies. Both new modules were compiled and individually replayed, with 16 named theorems, 4 definitions and 24 total kernel records. No axiom outside the three standard dependencies appeared. The augmented graph has 2,883 declarations and 11,915 non-self pairs. The core snapshot retains its own scope.
-- [Dense recomputation](Supplements/Recovery/results.json) checks 528 small masks, 16 larger cases and four algebraic controls. The largest one- or two-cycle absolute mode discrepancy was below 5.2e-15. The noise level is a chosen budget, independent of learned-model data.
+- [Trace recovery](../Supplements/Recovery/README.md) derives the sharp finite-cycle lower bound, the exact optimal error from a noisy observation and the reduced-patch formula for that error. The program quantifies over all deterministic decoders on the given observation space.
+- [Source register](../Supplements/Recovery/Sources.md) compares 52 works with 44 Lean statements. The matched passages include Kolev and Pazner on transfer, Foucart and Liao on optimal recovery, and the two distinct FE–NO exchanges. The IQN–ILS reading pointer now opens the history construction on PDF p. 10.
+- [Verification](../Supplements/Recovery/verification.txt) uses the pinned toolchain, existing core and 69 checked supplement dependencies. Both new modules were compiled and individually replayed, with 16 named theorems, 4 definitions and 24 total kernel records. No axiom outside the three standard dependencies appeared. The augmented graph has 2,883 declarations and 11,915 non-self pairs. The core snapshot retains its own scope.
+- [Dense recomputation](../Supplements/Recovery/results.json) checks 528 small masks, 16 larger cases and four algebraic controls. The largest one- or two-cycle absolute mode discrepancy was below 5.2e-15. The noise level is a chosen budget, independent of learned-model data.
 - We used finite square transfer matrices so a positive least gain gives an inverse. Next, prove a stacked rectangular observation theorem and identify the clamped grid arrays with the free-node mass matrices. An extra FE query or load input changes the information available. Establishing an actual noise budget for FE–NO and rigorous numerical enclosures remains open.
 
 ## 2026-12-17 · Overlap, directional errors and solver coupling
 
-- [Mathematical arguments](Supplements/SolverBridge/README.md) start with a positive definite three-node model. For any positive local error budget a shared continuous map gives a two-cycle from zero under the additive overlap update. The exact contraction and the uniform trajectory estimate still hold. A Banach-space proof characterizes convergence by the signed defect, with a separate assembly theorem for arbitrary finite overlap.
+- [Mathematical arguments](../Supplements/SolverBridge/README.md) start with a positive definite three-node model. For any positive local error budget a shared continuous map gives a two-cycle from zero under the additive overlap update. The exact contraction and the uniform trajectory estimate still hold. A Banach-space proof characterizes convergence by the signed defect, with a separate assembly theorem for arbitrary finite overlap.
 - For two Schur forms we proved a sharp worst-case cutoff for a one-direction minimal-residual search. Checked arbitrary candidates and moving subspaces converge under the stated test. Exact interior reconstruction gives full-field convergence and an energy certificate. Other results treat grid-dependent transfer uncertainty and the effect of scaling Newton equations.
-- [Seventeen more sources](Supplements/SolverBridge/Sources.md) include the exact passage in Huang et al., Appendix C, and the antecedents in Birken, Rao, Saad and Chaouqui et al. Root reading counts include overlaps and supplementary scopes. The two chapter bibliographies compiled together with 69 keys. The historical bibliography also contains leads. No priority claim.
-- [Strict checks](Supplements/SolverBridge/verification.txt) cover 13 modules in two batches, 86 named theorems, 195 kernel records and 670 local references. The integrated dependency export has 3,078 declarations and 12,583 non-self pairs. These supplements have a separate replay from the root CI. [Numerical tests](Supplements/SolverBridge/comparison.py) checked an exact triangle assembly, the two-cycle and 12 full-field comparisons. The directions were manufactured.
+- [Seventeen more sources](../Supplements/SolverBridge/Sources.md) include the exact passage in Huang et al., Appendix C, and the antecedents in Birken, Rao, Saad and Chaouqui et al. Root reading counts include overlaps and supplementary scopes. The two chapter bibliographies compiled together with 69 keys. The historical bibliography also contains leads. No priority claim.
+- [Strict checks](../Supplements/SolverBridge/verification.txt) cover 13 modules in two batches, 86 named theorems, 195 kernel records and 670 local references. The integrated dependency export has 3,078 declarations and 12,583 non-self pairs. These supplements have a separate replay from the root CI. [Numerical tests](../Supplements/SolverBridge/comparison.py) checked an exact triangle assembly, the two-cycle and 12 full-field comparisons. The directions were manufactured.
 - We chose the maximum norm for nodewise overlap and the receiving Schur product for the line search. The latter requires a true residual, which can be costly. Next derive a computable surrogate for the residual test, track the cost of verification, check nonlinear Jacobian estimates on physical interfaces and examine nonsymmetric search directions. Mesh-independent stability of a trained surrogate remains open.

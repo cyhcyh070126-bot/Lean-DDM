@@ -1,6 +1,6 @@
 # Domain decomposition · Derivations and proofs
 
-[Lean-DDM](README.md) · [Figures](FIGURES.md) · [Proof paths](Supplements/Atlas/Paths.md) · [Full replay](Supplements/Atlas/README.md#rebuild-the-combined-environment)
+[Lean-DDM](README.md) · [Figures](docs/FIGURES.md) · [Proof paths](Supplements/Atlas/Paths.md) · [Full replay](Supplements/Atlas/README.md#rebuild-the-combined-environment)
 
 The first example follows three methods on one mesh. Later sections derive error bounds, give counterexamples and include the Lean sources for five modules. Expand the code blocks in each replay section to reproduce the calculations.
 
@@ -262,7 +262,7 @@ V_n(x,y)&=r_m^{2n+1}\frac{\sinh(m(2-x))}{\sinh(ma)}\sin(my).
 
 Hence $E_n=r_m^{2n}$ and $D_n=(1-r_m^2)E_n$. At $m=1$, $d=10^{-5}$ and $n=5$, the change is **0.000052506** and the error is **0.999737**. [Lean proves the underlying counterexample](DDM/Thin.lean#L89) for every fixed index and every positive tolerance by choosing a sufficiently thin overlap.
 
-[![The field error remains near one as the change vanishes. Three sweep budgets give distinct limits. Seven samples miss a sixth harmonic.](Figures/stopping.png)](Figures/stopping.svg)
+[![The field error remains near one as the change vanishes. Three sweep budgets give distinct limits. Seven samples miss a sixth harmonic.](Experiments/Figures/stopping.png)](Experiments/Figures/stopping.svg)
 
 **Figure 7.** (a) compares error and change at $n=5$. (b) follows the first mode along $d_j=4^{-j}$. Only the fastest of these three schedules drives the error to zero. (c, d) show the sixth mode at $d=10^{-5}$ and $n=5$. Each circle sits at a zero of the trace. The peaks lie between samples.
 
@@ -302,11 +302,11 @@ We assemble linear triangular elements on three meshes and solve both Dirichlet 
 |---|---:|---:|---:|---:|
 | Completed sweeps $n+1$ | 48 | 25 | 13 | 7 |
 
-[![Two finite element error fields, convergence histories for four widths and the first-mode factor under mesh refinement](Figures/overlap.png)](Figures/overlap.svg)
+[![Two finite element error fields, convergence histories for four widths and the first-mode factor under mesh refinement](Experiments/Figures/overlap.png)](Experiments/Figures/overlap.svg)
 
 **Supplementary Figure S1.** (a, b) show the two local error fields after the first sweep at $h=1/64$ and $2d=1/4$ on a common color scale. White dashed lines mark where each solve transfers data. (c) compares the four widths on that mesh. (d) uses the same legend to compare the discrete first-mode factor with its continuum value. Halving $h$ reduces this difference by about four on the meshes tested.
 
-The [solver](Figures/overlap.py) checks every returned trace against an independent discrete sine expansion. The [279 recorded sweeps](Figures/overlap.csv) measure nodal error. The continuum theorem above concerns the entire field.
+The [solver](Experiments/Figures/overlap.py) checks every returned trace against an independent discrete sine expansion. The [279 recorded sweeps](Experiments/Figures/overlap.csv) measure nodal error. The continuum theorem above concerns the entire field.
 
 </details>
 
@@ -369,7 +369,7 @@ The exact FE–FE baseline reaches the two thresholds at 27 and 28 updates. In a
 <details>
 <summary>Reproduce the matched experiment and recover the fields in Figures 8–9</summary>
 
-Run from the repository root with the [existing Python dependencies](Figures/requirements.txt). This uses the repository's [forward map and loss gradient](Experiments/trace_operator.py) with a 48-unit branch and 31 trunk channels. The sine basis diagonalizes both half-domain Schur matrices for this grid. The training targets and audit residuals use that exact discrete operator.
+Run from the repository root with the [existing Python dependencies](Experiments/Figures/requirements.txt). This uses the repository's [forward map and loss gradient](Experiments/trace_operator.py) with a 48-unit branch and 31 trunk channels. The sine basis diagonalizes both half-domain Schur matrices for this grid. The training targets and audit residuals use that exact discrete operator.
 
 In each history a row contains the measured maximum error, the bound, the current trace and the nodal error array with the two fixed horizontal boundaries omitted. Add zero columns to that error and add it to `U` to recover the whole field. We separately checked the extension against assembled finite element solves to absolute tolerance $10^{-12}$. Last digits can vary with the numerical libraries.
 
@@ -460,7 +460,7 @@ for seed in range(617,622):
 
 **Separate numerical experiment.** The following study changes the load, coefficient and mesh. Split a diffusion problem at $x=1$ on a fixed triangular mesh with seven free interface nodes. A small DeepONet learns the left reaction $Dz$ from 1,536 training traces. Its relative error on 512 held-out traces is 1.656%. We then put the model inside the iteration and evaluate the true FE residual at every step.
 
-[![Reference finite element field, nodal reaction errors, residual histories of four methods and stagnation of direct FE–NO](Figures/learned.png)](Figures/learned.svg)
+[![Reference finite element field, nodal reaction errors, residual histories of four methods and stagnation of direct FE–NO](Experiments/Figures/learned.png)](Experiments/Figures/learned.svg)
 
 **Supplementary Figure S2.** (a) shows the reference field on all 256 triangles. The seven white markers identify the free interface nodes. (b) evaluates the learned reaction at that solution. (c) compares four coupling rules. (d) shows the direct FE–NO update shrinking to machine precision while the true relative residual stays near **1.44%**.
 
@@ -489,7 +489,7 @@ e_{n+1}=[1-\omega(1+\mu)]e_n,\qquad
 
 For two equal lengths with $k_L=3k_R$, $\omega=1/2$ produces a two-cycle. At $\omega=1/4$ the interface value is exact after one update. We then reconstruct both fields at that value. When only $0<\mu_-\le\mu\le\mu_+$ is known, [the unique minimax weight](DDM/Contrast.lean) is $2/(2+\mu_-+\mu_+)$.
 
-[![Signed errors for two rods, the minimax relaxation weight, an energy ellipse and the squared norms of successive interface errors](Figures/relaxation.png)](Figures/relaxation.svg)
+[![Signed errors for two rods, the minimax relaxation weight, an energy ellipse and the squared norms of successive interface errors](Experiments/Figures/relaxation.png)](Experiments/Figures/relaxation.svg)
 
 **Figure 10.** (a) uses interface stiffnesses 3 and 1 from [two rods with seven and five elements](Experiments/check.py). (b) locates the minimax weight at $1/3$ for $1\le\mu\le3$. (c) shows a step into the energy ellipse and out of the Euclidean unit circle. (d) follows both squared norms through eight steps.
 
@@ -525,7 +525,7 @@ c_0=\sup_{\|u\|=1}\min_{\sum_i v_i=u,\ v_i\in V_i}
 
 In a real sequence space with orthonormal pairs $(e_k,f_k)$, take $U$ and $W$ to be the closed spans of $e_k$ and $ke_k+f_k$, respectively. Their sum is dense and proper. For **every** real sequence $a_n\to0$, [one initial vector](DDM/Planes.lean#L85) satisfies both $T^n x\to0$ and $\|T^n x\|>a_n$ for **every** $n\ge0$. The spaces stay fixed. The vector depends on the requested sequence.
 
-[![Two-plane correction geometry, normalized finite mixtures, first-sweep energy loss and decay for four modes](Figures/projections.png)](Figures/projections.svg)
+[![Two-plane correction geometry, normalized finite mixtures, first-sweep energy loss and decay for four modes](Experiments/Figures/projections.png)](Experiments/Figures/projections.svg)
 
 **Figure 11.** (a) shows the correction of $f_2$. (b) uses normalized sums of $f_k/k$ over the first $K$ planes. (c) shows how the loss of squared norm in one sweep tends to zero as the lines approach each other. (d) follows four initial errors $f_k$ identified by the shared legend. These finite curves illustrate the mechanism. The [infinite-dimensional proof](DDM/Slow.lean#L135) constructs a single orbit for all indices.
 
@@ -2881,7 +2881,7 @@ The last three rows attain the respective worst two-step factors $356/95$, $29/2
 <details>
 <summary>Reproduce the rational checks and the three-panel figure</summary>
 
-With [the figure dependencies](Figures/requirements.txt) installed, save this block as `robin.py` and run `python robin.py` in an output directory. The first part uses exact fractions to check each Robin equation. Matplotlib writes a vector PDF, a 600 dpi PNG and a preview. Each panel starts with a lowercase label and a short title on one line, aligned with the left axis. Both use regular 9 pt Times New Roman on a 7.2-inch canvas, with STIXGeneral as a fallback. Panel (a) compares the left solutions after two parallel steps. The right solution is zero at even steps for this initial state. Panel (b) uses a logarithmic scale for the absolute trace errors. Panel (c) varies the margin, with shading for the stable region. The diamond and triangle match the two alternating schedules. Marker shape and line pattern supplement the common color legend.
+With [the figure dependencies](Experiments/Figures/requirements.txt) installed, save this block as `robin.py` and run `python robin.py` in an output directory. The first part uses exact fractions to check each Robin equation. Matplotlib writes a vector PDF, a 600 dpi PNG and a preview. Each panel starts with a lowercase label and a short title on one line, aligned with the left axis. Both use regular 9 pt Times New Roman on a 7.2-inch canvas, with STIXGeneral as a fallback. Panel (a) compares the left solutions after two parallel steps. The right solution is zero at even steps for this initial state. Panel (b) uses a logarithmic scale for the absolute trace errors. Panel (c) varies the margin, with shading for the stable region. The diamond and triangle match the two alternating schedules. Marker shape and line pattern supplement the common color legend.
 
 ```python
 from fractions import Fraction as F
@@ -9057,11 +9057,11 @@ end DDM.Averaging
 ## From classical sources to Lean declarations
 
 <p align="center">
-  <img src="Website/atlas.svg" width="720" alt="The Lean-DDM proof atlas groups 643 named declarations by module">
+  <img src="Visualization/Website/atlas.svg" width="720" alt="The Lean-DDM proof atlas groups 643 named declarations by module">
 </p>
 <p align="center"><em>Each branch follows a module import. Each leaf represents one theorem or definition.</em></p>
 
-[Eight proofs in detail](Verification/ProofPaths.md) · [Interactive explorer](Website/index.html) · [Additional figures and data](Figures/README.md) · [Historical sources](References/Classical.md) · [Build and replay](Verification/README.md)
+[Eight proofs in detail](Verification/ProofPaths.md) · [Interactive explorer](Visualization/Website/index.html) · [Additional figures and data](Experiments/Figures/README.md) · [Historical sources](References/Classical.md) · [Build and replay](Verification/README.md)
 
 | Mathematical question | Proofs and derivations |
 |---|---|
@@ -9070,9 +9070,9 @@ end DDM.Averaging
 | How does a decomposition control the error? | [Alternating projections](DDM/VonNeumann.lean) · [Stable splitting](DDM/Stable.lean) · [Several spaces](Blueprint/Many.md) |
 | Which approximations preserve convergence? | [Schur elimination](Blueprint/Derivation.md) · [Sensitivity](Blueprint/Sensitivity.md) · [Modal bounds](Blueprint/Extensions.md) · [Multisecant updates](DDM/Multisecant.lean) |
 
-The core [inventory](TheoremInventory.json) lists 457 named theorems and 186 definitions across 51 modules. The [classical index](References/ClassicIndex.md) groups 302 theorems and 105 definitions. The [dependency graph](dependency_graph.json) records references in Lean types and proof terms. The [historical bibliography](References/Classical.md) and [citation audit](References/Identifiers.md) track sources separately.
+The core [inventory](Verification/TheoremInventory.json) lists 457 named theorems and 186 definitions across 51 modules. The [classical index](References/ClassicIndex.md) groups 302 theorems and 105 definitions. The [dependency graph](Verification/dependency_graph.json) records references in Lean types and proof terms. The [historical bibliography](References/Classical.md) and [citation audit](References/Identifiers.md) track sources separately.
 
-Download [the offline explorer](Website/index.html) and open the file in a browser. Select **Stopping test** to vary the overlap and sweep count. See the [graph conventions](GRAPH_SPEC.md) and [mathematical blueprints](Blueprint/README.md) for the meaning of each link.
+Download [the offline explorer](Visualization/Website/index.html) and open the file in a browser. Select **Stopping test** to vary the overlap and sweep count. See the [graph conventions](docs/GRAPH_SPEC.md) and [mathematical blueprints](Blueprint/README.md) for the meaning of each link.
 
 ## Replaying the proofs and rebuilding the figures
 
@@ -9090,10 +9090,10 @@ python Experiments/check.py --check
 python Figures/render.py
 ```
 
-[Figure formulas and data checks](Figures/README.md) · [Build log](Verification/build.txt) · [Module replay](Verification/replay.txt) · [CI](https://github.com/cyhcyh070126-bot/Lean-DDM/actions) · [Research log](PROGRESS.md)
+[Figure formulas and data checks](Experiments/Figures/README.md) · [Build log](Verification/build.txt) · [Module replay](Verification/replay.txt) · [CI](https://github.com/cyhcyh070126-bot/Lean-DDM/actions) · [Research log](docs/PROGRESS.md)
 
 ## Geometries and algorithms still open in Lean-DDM
 
-The continuous geometric proofs cover intervals, rectangles and a centered disk intersecting a square. For the last geometry the proof uses reflection in a diameter. Moving that cut calls for a different harmonic measure bound. Further work includes trace spaces on general domains, scalable coarse decompositions on multidimensional meshes with many subdomains and switching tests for coupled matrix-valued interface maps. For FETI and BDDC, the reference-energy estimate covers full-rank SPD systems. We still need mesh bounds for local face and edge averaging, singular subdomain energies with primal constraints and a projected Krylov iteration. For learned fields, the full residual test requires FE access. A cheaper certified decision using only partial measurements is still open here. See the [core roadmap](ROADMAP.md). The repository makes no claim of mathematical priority.
+The continuous geometric proofs cover intervals, rectangles and a centered disk intersecting a square. For the last geometry the proof uses reflection in a diameter. Moving that cut calls for a different harmonic measure bound. Further work includes trace spaces on general domains, scalable coarse decompositions on multidimensional meshes with many subdomains and switching tests for coupled matrix-valued interface maps. For FETI and BDDC, the reference-energy estimate covers full-rank SPD systems. We still need mesh bounds for local face and edge averaging, singular subdomain energies with primal constraints and a projected Krylov iteration. For learned fields, the full residual test requires FE access. A cheaper certified decision using only partial measurements is still open here. See the [core roadmap](docs/ROADMAP.md). The repository makes no claim of mathematical priority.
 
-The [MIT LAMM project](https://github.com/lamm-mit/multiscale-fracture-lean) inspired the module tree and the separation of mathematical statements from numerical checks. See the [visualization notice](ThirdParty/LAMM/NOTICE). [Lean-PF](https://github.com/dazhizhao/Lean-PF) inspired the pairing of each result with its formula and figure. The scientific figures use Lean-DDM's own models and computations.
+The [MIT LAMM project](https://github.com/lamm-mit/multiscale-fracture-lean) inspired the module tree and the separation of mathematical statements from numerical checks. See the [visualization notice](Scripts/ThirdParty/LAMM/NOTICE). [Lean-PF](https://github.com/dazhizhao/Lean-PF) inspired the pairing of each result with its formula and figure. The scientific figures use Lean-DDM's own models and computations.

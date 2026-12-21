@@ -4,12 +4,12 @@
 From the Dirichlet problem to Schwarz iteration and coupled finite element solvers</p>
 
 <p align="center">
-  <a href="Animations/proof-graph.webp?raw=1" title="Open the rotating graph">
+  <a href="assets/readme/proof-graph.svg?raw=1" title="Open the rotating graph">
     <picture>
       <source media="(prefers-reduced-motion: reduce) and (max-width: 680px)" srcset="assets/readme/proof-graph-mobile.png">
       <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/proof-graph.png">
-      <source media="(max-width: 680px)" type="image/webp" srcset="Animations/proof-graph-mobile.webp">
-      <img src="Animations/proof-graph.webp" width="800" alt="A single Lean dependency graph with 18 labels. The graph rotates from a front view with the Poisson equation and Schur complement at the base, Schwarz methods in the middle and hybrid solvers at the top.">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="assets/readme/proof-graph-mobile.svg">
+      <img src="assets/readme/proof-graph.svg" width="1080" alt="A single Lean dependency graph with 18 labels. The graph rotates from a front view with the Poisson equation and Schur complement at the base, Schwarz methods in the middle and hybrid solvers at the top.">
     </picture>
   </a>
 </p>
@@ -18,24 +18,24 @@ From the Dirichlet problem to Schwarz iteration and coupled finite element solve
 
 <p align="center">
   <a href="assets/readme/proof-graph.pdf?raw=1"><strong>Vector PDF</strong></a> &nbsp;·&nbsp;
-  <a href="Animations/proof-graph.mp4?raw=1">3D film · 60 fps</a> &nbsp;·&nbsp;
-  <a href="Animations/proof-graph.html?raw=1"><strong>Rotate and inspect</strong></a> &nbsp;·&nbsp;
-  <a href="Animations/README.md#theory-labels">18&nbsp;theory&nbsp;labels</a> &nbsp;·&nbsp;
-  <a href="FIGURES.md#proof-graphs">Still image</a> &nbsp;·&nbsp;
-  <a href="FIGURES.md">All figures</a>
+  <a href="Visualization/media/proof-graph.mp4?raw=1">3D film · 60 fps</a> &nbsp;·&nbsp;
+  <a href="Visualization/proof-graph.html?raw=1"><strong>Rotate and inspect</strong></a> &nbsp;·&nbsp;
+  <a href="Visualization/README.md#theory-labels">18&nbsp;theory&nbsp;labels</a> &nbsp;·&nbsp;
+  <a href="docs/FIGURES.md#proof-graphs">Still image</a> &nbsp;·&nbsp;
+  <a href="docs/FIGURES.md">All figures</a>
 </p>
 
 **When does a small interface update mean that the whole field is accurate?** Lean-DDM formalizes convergence and stopping conditions for domain decomposition in Lean 4. The numerical experiments compare local reconstructions with a global finite element (FE) solution and test what happens when a neural operator replaces part of a subdomain solve.
 
 For [overlapping rectangles](#when-can-schwarz-iteration-stop), Lean proves a field error bound from the trace change and overlap width. A [three-dimensional tube test](#a-three-dimensional-tube) illustrates why the choice of residual matters. Using IQN-ILS to accelerate the learned iteration cut the number of updates from **118 to 24**. The relative FE force imbalance at the final interface displacement was still **23.16%**.
 
-[Model](#the-model) · [Theorems](#what-is-proved) · [Numerical experiments](#numerical-experiments) · [Figures and data](FIGURES.md#numerical-records) · [Reproduction](#reproduce-the-results)
+[Model](#the-model) · [Theorems](#what-is-proved) · [Numerical experiments](#numerical-experiments) · [Figures and data](docs/FIGURES.md#numerical-records) · [Reproduction](#reproduce-the-results) · [Documentation](docs/README.md)
 
-The labels move with their modules as the graph turns. For manual rotation, download **Rotate and inspect** and open the HTML file in a browser. Select a label or a theorem point to pause and read the Lean excerpt. The graph shows **154 modules** and 530 directed dependencies between them. The fine branches end at 2,104 theorems with source locations. Explore the [14 root modules](Foundations.md#root-modules), follow [90 proof paths](Supplements/Atlas/Paths.md) or open the [derivations and code](Proofs.md).
+The 18 labels follow their modules as the graph turns. [Open the vector animation](assets/readme/proof-graph.svg?raw=1) to zoom in. For manual rotation, download **Rotate and inspect** and open the HTML file in a browser. Select a label or a theorem point to pause and read the Lean excerpt. The graph shows **154 modules** and 530 directed dependencies between them. The fine branches end at 2,104 theorems with source locations. Explore the [14 root modules](docs/Foundations.md#root-modules), follow [90 proof paths](Supplements/Atlas/Paths.md) or open the [derivations and code](Proofs.md).
 
 ## The model
 
-[Schwarz’s 1870 argument, pp. 275–280](https://www.e-rara.ch/download/pdf/29398852.pdf#page=6) alternates local Dirichlet solves and shows that their limits agree in the overlap. We start with an interval where each transfer can be computed explicitly. [Historical sources](References/Classical.md) · [Literature survey](LiteratureSurvey.md)
+[Schwarz’s 1870 argument, pp. 275–280](https://www.e-rara.ch/download/pdf/29398852.pdf#page=6) alternates local Dirichlet solves and shows that their limits agree in the overlap. We start with an interval where each transfer can be computed explicitly. [Historical sources](References/Classical.md) · [Literature survey](docs/LiteratureSurvey.md)
 
 On an interval $[\ell,r]$ with $\ell<r$, prescribe a continuous source $f$ and endpoint values $g_\ell,g_r$. The [local solver](DDM/Poisson.lean#L16) uses the convention $u''=f$. Write
 
@@ -47,7 +47,7 @@ u(x)=G(x)+g_\ell-G(\ell)
 
 Subtract two solutions with the same source. Their difference is affine. If only the right endpoint changes by $e$, the error at $x$ is $(x-\ell)e/(r-\ell)$. This one calculation explains both panels below.
 
-[![Two exact error profiles. Overlapping Schwarz returns four ninths. A Dirichlet–Neumann step returns minus two and relaxation gives zero.](Figures/first_exchange.svg)](Figures/first_exchange.svg)
+[![Two exact error profiles. Overlapping Schwarz returns four ninths. A Dirichlet–Neumann step returns minus two and relaxation gives zero.](Experiments/Figures/first_exchange.svg)](Experiments/Figures/first_exchange.svg)
 
 **(a) Overlapping Schwarz.** Split $[0,L]$ into $[0,a]$ and $[b,L]$, with $0<b<a<L$. Begin with a trace error $e_n$ at $a$. The left solution passes $(b/a)e_n$ at $b$. The right solution returns the fraction $(L-a)/(L-b)$ of that value at $a$. For $L=2$, $b=4/5$, $a=6/5$, the two transfers take $1$ to $2/3$ and then to $4/9$.
 
@@ -64,11 +64,11 @@ e_{n+1}=[1-\omega(1+\rho)]e_n,\qquad
 
 For $L=2$, $c=1$, $k=2$ and $j=1$, the raw error is $-2$ from a unit input. The weight $1/3$ cancels it in one step. A general interface has several modes and usually requires more than one step.
 
-[Reproduce both panels](Figures/first_exchange.py) · [Interval proof](Foundations.md#1-interval--poisson-to-schwarz) · [Two-material proof](Foundations.md#5-two-materials--dirichletneumann)
+[Reproduce both panels](Experiments/Figures/first_exchange.py) · [Interval proof](docs/Foundations.md#1-interval--poisson-to-schwarz) · [Two-material proof](docs/Foundations.md#5-two-materials--dirichletneumann)
 
 ## What is proved
 
-The tables give selected statements with their source lines. The [historical account](References/Classical.md) tracks papers and printed pages. The [eight guided paths](Foundations.md) follow references that actually occur in Lean proof bodies.
+The tables give selected statements with their source lines. The [historical account](References/Classical.md) tracks papers and printed pages. The [eight guided paths](docs/Foundations.md) follow references that actually occur in Lean proof bodies.
 
 ### Local solvability and the alternating method
 
@@ -140,16 +140,16 @@ E_{n+k}\leq\frac{q^k}{1-q}D_n,\quad k\geq 0.
 
 The test $D_n\leq(1-q)\tau$ guarantees $E_n\leq\tau$. With thin enough overlap, [a harmonic counterexample](DDM/Thin.lean#L89) makes the update arbitrarily small while the error remains close to one.
 
-[Proof and assumptions](Proofs.md#a-stopping-rule-that-accounts-for-overlap) · [Lean dependencies](Supplements/Atlas/Paths.md#harmonic-functions-and-overlap) · [Two overlap widths in motion](Animations/README.md#two-overlap-widths)
+[Proof and assumptions](Proofs.md#a-stopping-rule-that-accounts-for-overlap) · [Lean dependencies](Supplements/Atlas/Paths.md#harmonic-functions-and-overlap) · [Two overlap widths in motion](Visualization/README.md#two-overlap-widths)
 
 <details>
 <summary>Discrete harmonic benchmark on three meshes and four overlap widths</summary>
 
-![Local error fields, decay of the nodal error and refinement of the first-mode factor.](Figures/overlap.svg)
+![Local error fields, decay of the nodal error and refinement of the first-mode factor.](Experiments/Figures/overlap.svg)
 
 For boundary data $xy$ on the rectangle $[0,2]\times[0,1]$, the nodal reference values are known exactly. On all three meshes, physical overlap widths of 1/16, 1/8, 1/4 and 1/2 require **48, 25, 13 and 7** pairs of local solves to reach maximum local nodal error at most 1e−8. The CSV uses zero-based indices. This test measures both local fields before blending. The Poisson experiment below measures the blended field.
 
-[All 279 pairs](Figures/overlap.csv) · [Discrete mode formula](Figures/README.md#1-a-discrete-solution-independent-of-the-sparse-solver)
+[All 279 pairs](Experiments/Figures/overlap.csv) · [Discrete mode formula](Experiments/Figures/README.md#1-a-discrete-solution-independent-of-the-sparse-solver)
 
 </details>
 
@@ -203,7 +203,7 @@ We use overlap width 1/8 for Schwarz, weight 1/4 for Dirichlet–Neumann (D–N)
 
 </details>
 
-[714 sweep records](assets/readme/poisson.csv) · [Refinement and frequency tests](Proofs.md#when-the-sweep-counts-change) · [Data columns](FIGURES.md#numerical-records)
+[714 sweep records](assets/readme/poisson.csv) · [Refinement and frequency tests](Proofs.md#when-the-sweep-counts-change) · [Data columns](docs/FIGURES.md#numerical-records)
 
 ### What changes when a network replaces a local solve?
 
@@ -224,7 +224,7 @@ For seed 617, the direct displacement update approaches machine precision while 
 
 A [separate diffusion test](Supplements/Stopping/README.md) uses seven free interface nodes and ten fits. At the first relative displacement increment at most $10^{-6}$, direct substitution leaves **1.34%–1.85%** relative force imbalance. Checking the reaction or refreshing a stored reaction keeps it below 2e−7. This comparison normalizes increments by the known FE trace norm.
 
-[Seven-node model](Experiments/README.md#problem-and-training) · [Four policies](Figures/learned.svg) · [Ten fits](Supplements/Stopping/runs.csv)
+[Seven-node model](Experiments/README.md#problem-and-training) · [Four policies](Experiments/Figures/learned.svg) · [Ten fits](Supplements/Stopping/runs.csv)
 
 </details>
 
@@ -301,7 +301,7 @@ For the last row we impose the final trace on **both FE subdomains** and sum the
 
 The Lean kernel checks the formal statements and proofs. Mesh assembly, model fitting, numerical trajectories and plots use separate computational checks. The [mathematical guide](Supplements/Atlas/README.md) connects classical results with [field recovery](Supplements/Atlas/Reconstruction.md), [reuse of stored reactions](Supplements/Atlas/HistoryGuard.md) and [nonlinear field predictions](Supplements/Atlas/NonlinearLift.md). The projection and interface estimates require the stated coercivity, stability or residual assumptions. The discretization and training experiments test particular meshes and loads.
 
-The [combined export](Supplements/Atlas/README.md#how-to-audit-a-claim) contains **4,606 declarations** and **18,654 distinct direct dependencies** between different declarations. The [edge table](Supplements/Atlas/dependencies.csv) distinguishes references in types from references in bodies. The [core inventory](TheoremInventory.json) covers the original 51 modules. [Historical citations](References/Classical.md) have a separate record.
+The [combined export](Supplements/Atlas/README.md#how-to-audit-a-claim) contains **4,606 declarations** and **18,654 distinct direct dependencies** between different declarations. The [edge table](Supplements/Atlas/dependencies.csv) distinguishes references in types from references in bodies. The [core inventory](Verification/TheoremInventory.json) covers the original 51 modules. [Historical citations](References/Classical.md) have a separate record.
 
 ## Reproduce the results
 
@@ -310,8 +310,8 @@ The [combined export](Supplements/Atlas/README.md#how-to-audit-a-claim) contains
 From the repository root, run these commands in a Python 3.13 virtual environment. They verify the harmonic sweeps, repeat the seven-node training study and compare the nonlinear trajectories with the recorded data.
 
 ```sh
-python -m pip install -r Figures/requirements.txt
-python Figures/overlap.py --check
+python -m pip install -r Experiments/Figures/requirements.txt
+python Experiments/Figures/overlap.py --check
 python Supplements/Stopping/study.py
 python Supplements/Stopping/check.py
 python Supplements/Atlas/nonlinear.py
@@ -322,7 +322,7 @@ The [Poisson reconstruction](Proofs.md#three-reconstructions-against-one-global-
 
 ### Lean and the proof graph
 
-The [single graph](Animations/proof-graph.html?raw=1) lets you search the theorems and read their statements offline. The [full explorer](Animations/explorer.html?raw=1) also shows which declarations each proof uses. A separate <a href="Animations/orbit.mp4">comparison film</a> shows two layouts of the same graph.
+The [single graph](Visualization/proof-graph.html?raw=1) lets you search the theorems and read their statements offline. The [full explorer](Visualization/explorer.html?raw=1) also shows which declarations each proof uses. A separate <a href="Visualization/media/orbit.mp4">comparison film</a> shows two layouts of the same graph.
 
 From the repository root, use Python 3.13 to verify the module hashes, source positions and selected paths. The first two commands check the reading paths and source positions. The third prints a chain of proof dependencies.
 
@@ -341,6 +341,6 @@ lake env python Supplements/Atlas/check_transfer.py
 
 Follow the [combined replay instructions](Supplements/Atlas/README.md#rebuild-the-combined-environment) for the full export. The [audit](Supplements/Atlas/verification.txt) found only `propext`, `Classical.choice` and `Quot.sound` among the transitive axioms.
 
-[Verification logs](Verification/README.md) · [CI](https://github.com/cyhcyh070126-bot/Lean-DDM/actions) · [Figure scripts](Figures/README.md) · [Animation scripts](Animations/README.md#reproduce-the-animations) · [Open problems](ROADMAP.md)
+[Verification logs](Verification/README.md) · [CI](https://github.com/cyhcyh070126-bot/Lean-DDM/actions) · [Figure scripts](Experiments/Figures/README.md) · [Animation scripts](Visualization/README.md#reproduce-the-animations) · [Open problems](docs/ROADMAP.md)
 
-The [MIT LAMM project](https://github.com/lamm-mit/multiscale-fracture-lean) inspired the graph layouts and the organization by model and theorem. See the [visualization notice](ThirdParty/LAMM/NOTICE). [Lean-PF](https://github.com/dazhizhao/Lean-PF) inspired the presentation of formulas alongside figures. The proof data and numerical comparisons come from Lean-DDM.
+The [MIT LAMM project](https://github.com/lamm-mit/multiscale-fracture-lean) inspired the graph layouts and the organization by model and theorem. See the [visualization notice](Scripts/ThirdParty/LAMM/NOTICE). [Lean-PF](https://github.com/dazhizhao/Lean-PF) inspired the presentation of formulas alongside figures. The proof data and numerical comparisons come from Lean-DDM.

@@ -65,7 +65,7 @@ python Scripts/check_classical.py
 
 5. Run `node Scripts/ui.cjs` with Node.js, Playwright and Chromium. Set `DDM_CHROME` to select an executable. The test uses a temporary browser context and checks eight views at two sizes, including three stopping-test states. It also checks concept boxes and arrow endpoints, samples routes for occlusion, and exercises each of the five legacy DOI queries. Add `--export` to refresh the experiment chart.
 6. Keep the bibliography offline during ordinary checks. For an intentional refresh use `python Scripts/references.py <cache-directory> --refresh` with a separate cache. Recheck DOI correspondence after changes. Fingerprints identify editions. CI does not download or interpret the papers.
-7. Update the [progress log](../PROGRESS.md) with commands, evidence, limitations and the Linux run.
+7. Update the [progress log](../docs/PROGRESS.md) with commands, evidence, limitations and the Linux run.
 
 The [classical regression test](../Scripts/check_classical.py) compares all typed edges with the audit export, checks statements and source records for each grouped entry, and tests reachability through proof bodies. For example, the exact identity must use the weak solution theorem, and the matrix convergence result must use the interface solution and an attained mode.
 
@@ -81,4 +81,4 @@ A kernel check establishes the formal statement under its assumptions. The mathe
 
 ## Check the publication files
 
-Check the [guided paths](../Foundations.md) with `python Scripts/foundations.py`. From the root, run `python Scripts/check_readme.py` and `python Supplements/Atlas/paths.py` with assertions enabled. Both use the standard library. The first checks local targets on the six main reading pages, the figure index, the graph totals and the file hashes in [the media manifest](../Animations/SHA256SUMS). The second checks source hashes, theorem positions and 90 paths through Lean terms. See [the animation audit](../Animations/README.md#reproduce-the-animations) to decode the films and test the camera and browser controls.
+Check the [guided paths](../docs/Foundations.md) with `python Scripts/foundations.py`. From the root, run `python Scripts/check_readme.py` and `python Supplements/Atlas/paths.py` with assertions enabled. Both use the standard library. The first checks local targets on the six main reading pages, the figure index, the graph totals and the file hashes in [the media manifest](../Visualization/SHA256SUMS). The second checks source hashes, theorem positions and 90 paths through Lean terms. See [the animation audit](../Visualization/README.md#reproduce-the-animations) to decode the films and test the camera and browser controls.

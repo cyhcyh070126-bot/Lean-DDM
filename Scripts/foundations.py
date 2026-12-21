@@ -6,7 +6,7 @@ import argparse
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "Animations"))
+sys.path.insert(0, str(ROOT / "Visualization"))
 from foundations import ROUTES
 
 # Reader annotations. The set of roots and the links below are computed.
@@ -55,11 +55,11 @@ def generate():
         assert r["kind"] == "theorem" and r["module_line"]
         line = int(m["offset"]) + int(r["module_line"])
         path = m["source"] + ("?plain=1" if m["source"].endswith(".md") else "")
-        return f"[`{name}`]({path}#L{line})"
+        return f"[`{name}`](../{path}#L{line})"
 
     result = [
         "# Starting points in the Lean proofs", "",
-        "[The model](README.md#the-model) · [3D explorer](Animations/explorer.html?raw=1) · [Historical sources](References/Classical.md) · [More proof paths](Supplements/Atlas/Paths.md)", "",
+        "[The model](../README.md#the-model) · [3D explorer](../Visualization/explorer.html?raw=1) · [Historical sources](../References/Classical.md) · [More proof paths](../Supplements/Atlas/Paths.md)", "",
         "## Eight routes through the proofs", "",
         "In the downloaded explorer, choose **Follow a proof** and use the numbered steps. Each step after the first uses the preceding declaration in its Lean body. Other hypotheses and dependencies still enter at every step. The links below open the actual source lines.", ""]
     for i, (title, steps) in enumerate(ROUTES, 1):
@@ -82,7 +82,7 @@ def generate():
         assert dec[example]["module"] == m
         result.append(f"| `{m}` | {subject} | {link(example)} | {counts[m]} | {len(after[m])} |")
     result += ["", "## Reproduction", "",
-        "Run `python Scripts/foundations.py` from the root. The command checks every route against [proof bodies](Supplements/Atlas/dependencies.csv), recomputes the root set and verifies this index against [the guide](Animations/foundations.py). To regenerate it after an intentional change, add `--write`. Run `python Supplements/Atlas/paths.py` to check source hashes and positions.", ""]
+        "Run `python Scripts/foundations.py` from the root. The command checks every route against [proof bodies](../Supplements/Atlas/dependencies.csv), recomputes the root set and verifies this index against [the guide](../Visualization/foundations.py). To regenerate it after an intentional change, add `--write`. Run `python Supplements/Atlas/paths.py` to check source hashes and positions.", ""]
     return "\n".join(result)
 
 
@@ -91,7 +91,7 @@ if __name__ == "__main__":
         raise RuntimeError("Run with assertions enabled.")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true")
-    page = ROOT / "Foundations.md"
+    page = ROOT / "docs" / "Foundations.md"
     text = generate()
     if parser.parse_args().write:
         page.write_bytes(text.encode())

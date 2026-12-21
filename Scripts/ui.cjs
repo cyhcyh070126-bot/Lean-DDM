@@ -15,7 +15,7 @@ async function test(){
   const tab=m=>p.locator('[data-mode="'+m+'"]').click();
   const count=()=>p.locator('.dot').count();
   const read=()=>p.locator('#panel').innerText();
-  await p.goto(pathToFileURL(path.resolve('Website/index.html')).href);
+  await p.goto(pathToFileURL(path.resolve('Visualization/Website/index.html')).href);
   const totals=await p.locator('#payload').evaluate(el=>{
    const rows=JSON.parse(el.textContent).nodes;return [rows.length,rows.filter(n=>!n.generated).length];
   });

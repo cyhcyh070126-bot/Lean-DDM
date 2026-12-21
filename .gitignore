@@ -10,5 +10,5 @@ __pycache__/
 .env.*
 .venv/
 node_modules/
-Website/cache/
+Visualization/Website/cache/
 .tmp/

@@ -1,0 +1,96 @@
+// Animated vector previews for GitHub. Run with Node from Visualization.
+const fs=require('node:fs'), path=require('node:path');
+const {pathToFileURL}=require('node:url');
+const {chromium}=require('playwright-core');
+
+(async()=>{
+  const browser=await chromium.launch({headless:true});
+  try{
+    const page=await browser.newPage();
+    await page.goto(pathToFileURL(path.resolve('explorer.html')).href+'?render');
+    for (const src of ['pair.js','single.js']) await page.addScriptTag({path:path.resolve(src)});
+    for (const mobile of [false,true]){
+      const result=await page.evaluate(small=>{
+        const cv=document.createElement('canvas');
+        const w=1080,h=small?1240:864,N=40,k=10;
+        cv.width=w;cv.height=h;
+        const scene=Array.from({length:N},(_,i)=>single.frame(cv,i/N,small,false));
+        const steps=scene.map(({project})=>point=>{
+          const [x,y]=project(point);return Math.round(x*k)+' '+Math.round(y*k)
+        });
+        const header='<svg xmlns="http://www.w3.org/2000/svg" width="'+2*w+'" height="'+2*h+'" viewBox="0 0 '+w*k+' '+h*k+'" role="img" aria-labelledby="heading description">';
+        const out=[header,'<title id="heading">Domain decomposition in Lean 4</title>',
+          '<desc id="description">The 154 source modules, 530 directed inter-module connections and 2,104 theorem tips rotate together. Eighteen topic labels follow their modules.</desc>',
+          '<rect width="100%" height="100%" fill="white"/>','<g fill="none" stroke-linecap="round" stroke-linejoin="round">'];
+        const attr=(name,values)=>'<animate attributeName="'+name+'" dur="16s" repeatCount="indefinite" values="'+values.concat(values[0]).join(';')+'"/>';
+        function draw(d,color,width,alpha,kind){
+          out.push('<path data-kind="'+kind+'" stroke="'+color+'" stroke-width="'+Math.round(width*k)+'" opacity="'+alpha+'" d="'+d[0]+'">'+attr('d',d)+'</path>')
+        }
+        function groups(rows,key){
+          const map=new Map();
+          for(const r of rows){
+            const v=key(r);if(!map.has(v))map.set(v,[]);
+            map.get(v).push(r)
+          }
+          return [...map.values()]
+        }
+        function curves(rows,color,width,alpha,kind){
+          const d=steps.map(xy=>rows.map(e=>'M'+xy(M[e.a??e.m].p)+'C'+xy(e.c1)+' '+xy(e.c2)+' '+xy(e.point??M[e.b].p)).join(''));
+          draw(d,color,width,alpha,kind)
+        }
+        function dots(points,color,diameter,kind){
+          draw(steps.map(xy=>points.map(p=>'M'+xy(p)+'h0').join('')),color,diameter,1,kind);
+        }
+        // Batch strokes by style. Each curve is a separate subpath with the same
+        // endpoints in every pose. The browser interpolates the control points.
+        const normal=arcs.filter(e=>!e.spine),spine=arcs.filter(e=>e.spine);
+        const tone=s=>'#'+[1,3,5].map(n=>Math.min(255,Math.round(parseInt(s.slice(n,n+2),16)/16)*16).toString(16).padStart(2,'0')).join('');
+        for(const group of groups(normal,e=>tone(e.color)+'_'+Math.min(3,Math.floor(Math.log2(e.w))))){
+          const e=group[0],t=Math.min(3,Math.floor(Math.log2(e.w)));
+          curves(group,e.color,.72+.18*t,.32+.07*t,'edge')
+        }
+        curves(spine,'#542062',5.9,.38,'spine-halo');
+        curves(spine,'#37113f',3.55,.96,'spine');
+        for(const group of groups(tips,e=>tone(e.ink)))curves(group,group[0].ink,small ? .96 : .78,.76,'theorem');
+        for(const group of groups(tips,e=>tone(e.ink)+Math.round(e.r*2))){
+          dots(group.map(e=>e.point),group[0].ink,Math.round(group[0].r*2)*(small?1.22:1),'tip')
+        }
+        for(const group of groups(badges,e=>Math.round(e.w))){
+          dots(group.map(e=>M[e.i].p),'#ffffff',Math.round(group[0].w)*1.23+1.6,'module-halo')
+        }
+        for(const group of groups(badges,e=>tone(e.c)+Math.round(e.w))){
+          dots(group.map(e=>M[e.i].p),group[0].c,Math.round(group[0].w)*1.23,'module')
+        }
+        const fs=small?32:17.8;
+        const line=(a,b)=>'M'+a+'L'+b;
+        const pos=(x,y)=>Math.round(x*k)+' '+Math.round(y*k);
+        const leaders=[],text=[];
+        for(const [j,l] of scene[0].labels.entries()){
+          const data=scene.map(f=>f.labels[j]);
+          const coords=data.map(r=>pos(r.x0,r.y0)),node=data.map(r=>pos(r.x,r.y));
+          const lines=node.map((q,i)=>line(q,coords[i]));
+          draw(lines,'white',fs*.14,.75,'leader-halo');
+          draw(lines,l.color,fs*.055,.78,'leader');
+          draw(coords.map(p=>'M'+p+'h0'),l.color,fs*.18,1,'anchor');
+          const radius=(l.module==='DDM.Schur'||l.module==='WindowDN') ? .60 : .40;
+          leaders.push(()=>{
+            draw(node.map(p=>'M'+p+'h0'),'#fff',fs*(radius+.146),1,'focus-halo');
+            draw(node.map(p=>'M'+p+'h0'),l.color,fs*radius,1,'focus')
+          });
+          const parts=!small?[l.text]:l.text==='Dirichlet–Neumann'?['Dirichlet–','Neumann']:l.text.split(' ');
+          for(const [i,part] of parts.entries()){
+            const y=data.map(e=>Math.round((e.y0+fs*(.335+1.10*(i-(parts.length-1)/2)))*k));
+            const x=(l.isLeft?21:w-21)*k;
+            text.push('<text x="'+x+'" y="'+y[0]+'" fill="'+l.color+'" text-anchor="'+(l.isLeft?'start':'end')+'">'+part+attr('y',y)+'</text>')
+          }
+        }
+        leaders.forEach(f=>f());
+        out.push('</g>','<g font-family="Arial, Helvetica, sans-serif" font-size="'+fs*k+'" font-weight="500">',...text,'</g>','</svg>');
+        return out.join('\n')+'\n'
+      },mobile);
+      const name='proof-graph'+(mobile?'-mobile':'')+'.svg';
+      fs.writeFileSync(path.resolve('../assets/readme',name),result);
+      console.log(name,Buffer.byteLength(result))
+    }
+  }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

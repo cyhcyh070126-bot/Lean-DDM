@@ -45,9 +45,9 @@ def check_history():
 def verify():
     check_history()
     raw = {r["id"]: r for r in read("Verification/kernel.json")}
-    graph = read("dependency_graph.json")
+    graph = read("Verification/dependency_graph.json")
     groups = read("Verification/formalization.json")
-    records = {r["id"]: r for r in read("TheoremInventory.json")["records"]}
+    records = {r["id"]: r for r in read("Verification/TheoremInventory.json")["records"]}
     snapshot = read("Verification/snapshot.json")["commit"]
     require(snapshot == graph["commit"] == groups["commit"], "Mixed snapshots")
     require(set(records) == {i for i in raw if raw[i]["line"]}, "Named coverage")

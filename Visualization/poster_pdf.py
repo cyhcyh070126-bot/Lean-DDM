@@ -1,4 +1,4 @@
-"""Render and audit the single graph as a vector PDF. Run in Animations."""
+"""Render and audit the single graph as a vector PDF. Run in Visualization."""
 import io
 import json
 import subprocess

@@ -4,7 +4,7 @@ from pathlib import Path
 import json
 from collections import defaultdict
 
-sys.path.insert(0, str(Path("ThirdParty/LAMM").resolve()))
+sys.path.insert(0, str(Path("Scripts/ThirdParty/LAMM").resolve()))
 from source import extract
 from vertical import render
 
@@ -71,7 +71,7 @@ for entry in K:
         decl[entry["module"]].append(entry["id"])
 assert set(decl) | {"DDM"} == set(rows)
 report = render(D, decl, "DDM", "DDM.Error", "dendrite-strong", "prism",
-                Path("Website/atlas.svg"), custom={k:v[0] for k,v in rows.items()},
+                Path("Visualization/Website/atlas.svg"), custom={k:v[0] for k,v in rows.items()},
                 positions={k:v[1:] for k,v in rows.items()})
 assert report["label_count"] == len(rows)
 print(report["canvas"], report["label_count"], report["assertions"])

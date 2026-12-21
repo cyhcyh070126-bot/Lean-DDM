@@ -1,6 +1,6 @@
 # Lean-DDM project instructions
 
-Develop a machine-checked map from mathematical foundations and classical Schwarz methods to modern domain decomposition and FEM–neural operator coupling. Explore candidate theorems and advance ROADMAP.md and THEOREMS.md in dependency order, with classical theory first. Continue autonomously within the available execution budget without waiting for a separate instruction for each item. Keep existing work intact. Continue independent work when permissions, resources or unresolved mathematics block a branch. Record the limitation and the next step. Never imply that work continues in the background when it has stopped.
+Develop a machine-checked map from mathematical foundations and classical Schwarz methods to modern domain decomposition and FEM–neural operator coupling. Explore candidate theorems and advance docs/ROADMAP.md and docs/THEOREMS.md in dependency order, with classical theory first. Continue autonomously within the available execution budget without waiting for a separate instruction for each item. Keep existing work intact. Continue independent work when permissions, resources or unresolved mathematics block a branch. Record the limitation and the next step. Never imply that work continues in the background when it has stopped.
 
 ## Working language
 

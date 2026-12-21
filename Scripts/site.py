@@ -7,7 +7,7 @@ from bibliography import bibliography
 from index import data, read, emit, index
 
 raw,graph,records,modules,refs,concepts,bib,history = index()
-atlas = read("Website/atlas.svg").split("?>")[-1].strip()
+atlas = read("Visualization/Website/atlas.svg").split("?>")[-1].strip()
 svg = ET.fromstring(atlas)
 titles = [t.text for t in svg.iter("{http://www.w3.org/2000/svg}title")]
 leaves = sorted(v.split(" contains ")[1] for v in titles if " contains " in v)
@@ -43,9 +43,9 @@ dataset = dict(classics=classic,experiment=data("Experiments/trace_results.json"
                cites=[[e["source"],e["target"]] for e in history],atlas=atlas,labels=labels,
                edges=[[a,b,k] for (a,b),k in pairs.items()],commit=graph["commit"])
 payload=json.dumps(dataset,ensure_ascii=False,separators=(",",":")).replace("<",r"\u003c")
-js="\n".join(read("Website/"+f+".js") for f in ("graph","views","demo"))
-page=read("Website/template.html").replace("@@STYLE@@",read("Website/style.css"))
+js="\n".join(read("Visualization/Website/"+f+".js") for f in ("graph","views","demo"))
+page=read("Visualization/Website/template.html").replace("@@STYLE@@",read("Visualization/Website/style.css"))
 page=page.replace("@@APP@@",js).replace("@@DATA@@",payload)
 assert "@@" not in page
-emit("Website/index.html",page)
+emit("Visualization/Website/index.html",page)
 print(len(leaves),"SVG leaves,",len(imports),"imports,",len(review),"individual proof notes")

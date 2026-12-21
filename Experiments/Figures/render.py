@@ -8,7 +8,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "Experiments"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import trace_operator as fe
 import matplotlib as mpl
 import matplotlib.tri
@@ -19,7 +19,7 @@ import numpy as np
 from overlap import experiment, WIDTHS
 
 HERE = Path(__file__).resolve().parent
-EXP = HERE.parent / "Experiments"
+EXP = HERE.parent
 INK, GREY = "#182531", "#586874"
 TEAL, PLUM, GOLD, BLUE = "#006f69", "#763e86", "#ba4a17", "#2858a2"
 COLORS = (PLUM, BLUE, TEAL, GOLD)

@@ -292,7 +292,7 @@ The replay includes 17 Markdown modules across six chapters. It checks 403 named
 
 The optional merge resolves all 19 external project targets against the 1,051 declarations in the [core audit](../../Verification/kernel.json). It covers that snapshot and the 17 modules only. The combined dependency graph contains **1,846 declarations and 6,674 distinct nonrecursive dependency pairs**. Of those pairs, 6,274 occur in bodies and 2,999 in types, with 2,599 in both. There are 390 distinct links from core prerequisites into the supplement modules. The merge stores 16 generated self-references separately and checks a topological ordering. No count here measures historical citations, conjectures or mathematical novelty.
 
-To follow [the repository convention](../../GRAPH_SPEC.md), the combined JSON points **from a prerequisite to its user**. It keeps separate `formal_type` and `formal_proof` edges. The GraphML view combines their flags and includes the recursive self-links. The query prints prerequisites by traversing proof edges backwards. This export leaves the core snapshot and existing website unchanged.
+To follow [the repository convention](../../docs/GRAPH_SPEC.md), the combined JSON points **from a prerequisite to its user**. It keeps separate `formal_type` and `formal_proof` edges. The GraphML view combines their flags and includes the recursive self-links. The query prints prerequisites by traversing proof edges backwards. This export leaves the core snapshot and existing website unchanged.
 
 ## Reproduce the results
 

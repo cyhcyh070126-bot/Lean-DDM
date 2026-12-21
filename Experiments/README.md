@@ -2,7 +2,7 @@
 
 ## Overlapping Schwarz on a triangular mesh
 
-The [overlap study](../Figures/README.md) compares three mesh spacings and four overlap widths for harmonic Dirichlet data. Run `python Figures/overlap.py --check` after installing [the figure dependencies](../Figures/requirements.txt). The [sweep histories](../Figures/overlap.csv) record the nodal error, interface change and discrete first-mode factor. [View the field and convergence plots](../Figures/overlap.svg).
+The [overlap study](Figures/README.md) compares three mesh spacings and four overlap widths for harmonic Dirichlet data. Run `python Experiments/Figures/overlap.py --check` after installing [the figure dependencies](Figures/requirements.txt). The [sweep histories](Figures/overlap.csv) record the nodal error, interface change and discrete first-mode factor. [View the field and convergence plots](Figures/overlap.svg).
 
 ## Rational regression tests
 

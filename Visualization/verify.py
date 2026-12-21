@@ -29,7 +29,7 @@ def verify():
                                   ('schwarz.gif', (980,855), 192, 24000),
                                   ('proof.gif', (832,468), 192, 24000),
                                   ('sweeps.gif', (1024,720), 25, 14310)]:
-        with Image.open(HERE/name) as gif:
+        with Image.open(HERE/'media'/name) as gif:
             assert gif.size == size and gif.n_frames == count and gif.info['loop'] == 0
             total = 0
             distinct = set()
@@ -70,7 +70,7 @@ def verify():
                               ('detail.mp4','1920x1080',864), ('travel.mp4','1920x1080',864),
                               ('cinema.mp4', '1920x1080', 960), ('portrait.mp4','1120x1440',432)]:
         result = subprocess.run([os.environ.get('FFMPEG','ffmpeg'), '-hide_banner', '-xerror',
-            '-nostats', '-progress', 'pipe:1', '-i', str(HERE/name), '-f', 'null', '-'],
+            '-nostats', '-progress', 'pipe:1', '-i', str(HERE/'media'/name), '-f', 'null', '-'],
             check=True, capture_output=True, text=True, encoding='utf8', errors='replace')
         stream = next(s for s in result.stderr.splitlines() if 'Video: h264' in s)
         fps = 60 if name in ('proof-graph.mp4', 'orbit.mp4', 'dendrite-3d.mp4', 'fibers-3d.mp4') else 24

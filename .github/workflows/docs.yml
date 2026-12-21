@@ -6,7 +6,7 @@ on:
       - '**.md'
       - '**.lean'
       - 'Supplements/Atlas/*.csv'
-      - 'Animations/**'
+      - 'Visualization/**'
       - 'assets/readme/**'
       - '**.svg'
       - '**.png'

@@ -1,6 +1,6 @@
 # Reading eight checked proofs
 
-[Verification](README.md) · [Kernel export](kernel.json) · [Graph conventions](../GRAPH_SPEC.md) · [Explorer](../Website/index.html)
+[Verification](README.md) · [Kernel export](kernel.json) · [Graph conventions](../docs/GRAPH_SPEC.md) · [Explorer](../Visualization/Website/index.html)
 
 ## What the numbers mean
 

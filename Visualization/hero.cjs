@@ -1,4 +1,4 @@
-// Animated README previews. Sample exactly one revolution without a repeated final frame.
+// Alternative WebP previews. Sample exactly one revolution without a repeated final frame.
 const {chromium}=require('playwright-core');
 const {pathToFileURL}=require('node:url');
 const {spawn,execFileSync}=require('node:child_process');
@@ -18,7 +18,7 @@ async function phone(){
       preview.width=1296;preview.height=1488;
     });
     const worker=spawn(ff,[...base,'-f','image2pipe','-framerate','20','-vcodec','mjpeg','-i','-',
-      '-vf','scale=540:620:flags=lanczos',...webp(49),'proof-graph-mobile.webp'],
+      '-vf','scale=540:620:flags=lanczos',...webp(49),'media/proof-graph-mobile.webp'],
       {windowsHide:true,stdio:['pipe','ignore','inherit']});
     const closed=once(worker,'close');
     try{
@@ -34,9 +34,9 @@ async function phone(){
   }finally{await browser.close()}
 }
 (async()=>{
-  execFileSync(ff,[...base,'-i','proof-graph.mp4','-vf',
+  execFileSync(ff,[...base,'-i','media/proof-graph.mp4','-vf',
     'select=not(mod(n\\,6)),setpts=N/(20*TB),scale=800:640:flags=lanczos',
-    '-r','20','-frames:v','200',...webp(46),'proof-graph.webp'],{windowsHide:true});
+    '-r','20','-frames:v','200',...webp(46),'media/proof-graph.webp'],{windowsHide:true});
   console.log('Desktop loop complete.');
   await phone();
   console.log('Phone loop complete.');
