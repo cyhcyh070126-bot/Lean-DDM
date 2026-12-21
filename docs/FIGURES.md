@@ -1,10 +1,32 @@
 # Lean-DDM figures
 
-[Seven numerical figures (PDF)](../assets/readme/solver-figures.pdf?raw=1) · [Figure checks](FigureAudit.md) · [Reproduction](#reproduce-the-numerical-figures) · [Home](../README.md) · [Proofs and derivations](../Proofs.md) · [3D films](../Visualization/README.md) · [Figure scripts](../Experiments/Figures/README.md)
+[Eight Poisson comparisons (PDF)](../assets/readme/poisson-figures.pdf?raw=1) · [Seven solver figures (PDF)](../assets/readme/solver-figures.pdf?raw=1) · [Figure checks](FigureAudit.md) · [Reproduction](#reproduce-the-numerical-figures) · [Home](../README.md) · [Proofs and derivations](../Proofs.md) · [3D films](../Visualization/README.md) · [Figure scripts](../Experiments/Figures/README.md)
 
 The [nonmatching reaction test](../assets/readme/reaction-bounds.svg) compares five learned traces with their measured loss intervals and shows the decay of the compliance width. [Numerical protocol](../Experiments/ReactionBounds/README.md) · [Lean proof](../Supplements/Probes/README.md)
 
 Choose a figure to open it at full resolution. The last column links to the model, proof or computation that gives the figure its meaning. All numerical comparisons depend on the stated mesh, load and stopping criterion.
+
+## Common-mesh comparisons
+
+The [eight-page PDF](../assets/readme/poisson-figures.pdf?raw=1) follows Figures 1–6, 8 and 9 in the [proof companion](../Proofs.md). Figure 7 concerns a different problem, the [thin-overlap stopping test](../Experiments/Figures/stopping.svg).
+
+| Pages | Question | Evidence |
+|---|---|---|
+| 1–2 | How close is the reconstructed field to the full solution? | [Global mesh and flux](../assets/readme/reference.png) · [Three methods](../assets/readme/comparison.png) |
+| 3–4 | What data cross the two artificial boundaries or the shared cut? | [Overlapping fields](../assets/readme/schwarz.png) · [Trace and reaction](../assets/readme/transmission.png) |
+| 5–6 | How do overlap and load affect the rate? | [Predicted and observed decay](../assets/readme/rates.png) · [Refinement and mode 15](../assets/readme/stress.png) |
+| 7–8 | What changes when a network predicts the reaction? | [Matched fields](../assets/readme/matched.png) · [Guard decisions](../assets/readme/decisions.png) |
+
+The [generator](../Visualization/poisson_figures.py) computes the modal errors for all 714 recorded sweeps. At 32 cells per unit length it also assembles the 4,096 triangles and recovers all 62 fields for the original load. It checks the trace predictions against the computed traces. It refits seeds 617–621 and checks the 504 reaction records. For seed 617 it evaluates the guard ratio at each of the 29 proposals.
+
+After installing [the pinned packages](../Experiments/Figures/requirements.txt), run these commands at the repository root.
+
+```sh
+python Visualization/poisson_figures.py
+python Visualization/poisson_figures.py --out build/poisson --pdf
+```
+
+The first command runs the numerical and layout checks. The second exports eight 600 dpi PNGs and a print edition with searchable captions. The PDF uses raster layers for the dense mesh and shaded fields. The line plots and labels retain vector geometry. Use `--check-pixels` for an exact comparison with the stored PNGs on a matching rendering stack. Differences in fonts or rendering libraries can affect pixels.
 
 ## Material catalogue
 

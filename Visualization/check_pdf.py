@@ -1,4 +1,5 @@
-"""Read exported text and cell coordinates from the three reader PDFs."""
+"""Read exported text and cell coordinates from the four reader PDFs."""
+import ast
 import csv
 from pathlib import Path
 import re
@@ -74,10 +75,26 @@ def check_captions():
             assert text.splitlines()[1] == title and text.endswith(f"{i} / 7")
 
 
+def check_poisson():
+    # Read the caption literals without importing the numerical dependencies.
+    tree = ast.parse((HERE / "poisson_figures.py").read_text(encoding="utf8"))
+    captions, = [ast.literal_eval(node.value) for node in tree.body
+                 if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name)
+                 and node.targets[0].id == "PAGES"]
+    assert len(captions) == 8
+    with pdfplumber.open(ART / "poisson-figures.pdf") as doc:
+        for i, (page, row) in enumerate(zip(doc.pages, captions.values(), strict=True), 1):
+            heading, caption, source = row
+            text = " ".join(clean(page).split())
+            for value in [heading, caption, source, f"Lean-DDM / {i:02d}"]:
+                assert " ".join(value.split()) in text, (i, value)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable Python assertions")
     check_materials()
     check_labels()
     check_captions()
-    print("PDF text checked for 224 material bounds, 22 graph labels and 7 solver headings.")
+    check_poisson()
+    print("PDF text checked for 224 material bounds, 22 graph labels, 7 solver headings and 8 Poisson captions.")

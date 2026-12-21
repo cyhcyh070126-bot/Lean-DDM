@@ -1,5 +1,11 @@
 # Lean-DDM research log
 
+## 2026-12-22 · Common-mesh figures and formula checks
+
+- Added a [generator and print edition](FIGURES.md#common-mesh-comparisons) for eight figures. Compared the discrete sine calculation with assembled local solves for the original load and checked the 714 sweep records across both loads and all four mesh sizes.
+- Refit five predictors and checked the 504 reaction records. The seed 617 guard accepts the first five proposals and uses the exact reaction for the remaining 24 updates.
+- Reflowed long expressions while preserving the embedded Lean sources. The [figure checks](FigureAudit.md) distinguish the FE comparison tolerance from a stopping test that can run without a reference solution.
+
 ## 2026-12-22 · Reproduction and reader guide
 
 - Preserved the long derivations in [Results](Results.md) and separated the principal theorems, experiments and verification instructions on the landing page. Corrected four outdated script and dependency paths in the proof companion and reconstruction guide.

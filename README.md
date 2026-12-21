@@ -87,6 +87,16 @@ The squared energy error of $y$ is $(y-A^{-1}f)^\top A(y-A^{-1}f)$. The guarante
 
 These experiments compare particular discretizations, loads and solver settings. The numerical checks cover assembly, training and error measurement. The Lean proofs concern mathematical models of these operations.
 
+### Three solvers on the same mesh
+
+We solve the [Poisson problem](Proofs.md#one-poisson-problem-on-a-common-mesh) on 4,096 linear triangles. Each row starts from zero interface data. We stop at the first sweep for which the largest absolute nodal difference from the full FE solution is at most $10^{-8}$. This comparison requires the global reference solution.
+
+[![Global FE solution, reconstructed solution and absolute error for overlapping Schwarz, Dirichlet–Neumann and Robin–Robin on the same mesh.](assets/readme/comparison.png)](assets/readme/poisson-figures.pdf?raw=1)
+
+The first two columns share a field scale. The last column uses a common error scale in billionths. With the original load, Schwarz takes **24** sweeps, Dirichlet–Neumann **27** and Robin–Robin **11**. Adding [vertical mode 15](Proofs.md#when-the-sweep-counts-change) raises the Robin count to **61** at fixed impedance. The other two counts stay the same. Work per sweep differs across methods.
+
+[Eight figures with captions](assets/readme/poisson-figures.pdf?raw=1) · [Local fields and reconstruction](assets/readme/schwarz.png) · [Convergence histories](assets/readme/rates.png) · [Sweep records](assets/readme/poisson.csv)
+
 ### Checking a learned trace after a material change
 
 Five supervised DeepONet fits map seven interface displacements to the left subdomain's nodal reaction vector. The right subdomain has ten free trace nodes. Linear interpolation sends displacements to that grid and the transpose returns the reactions. Each nominal run reached an update below $10^{-11}$. After a material change, all five frozen traces exceeded the squared energy tolerance $10^{-3}$. A single exact reaction at each trace certified the failure.
@@ -120,7 +130,6 @@ Let $T$ denote the unaccelerated trace map and $x_{\mathrm{FE}}$ the reference F
 
 | Experiment | Observation under the stated protocol |
 |---|---|
-| [Poisson equation](docs/Results.md#three-methods-on-one-mesh) | Adding mode 15 raises the Robin count from 11 to 61 sweeps. Schwarz and Dirichlet–Neumann retain 24 and 27 sweeps. |
 | [Learned reactions](docs/Results.md#what-changes-when-a-network-replaces-a-local-solve) | The relative FE residual is 5.45% at update 64 for seed 617. A separate [seven-node experiment](Supplements/Stopping/README.md) gives 1.34%–1.85% imbalance over ten fits at the increment threshold. |
 | [Nonmatching grids](docs/Results.md#three-strips-on-nonmatching-grids) | An inconsistent force transfer changes the trace by 2.402% under the forward load, even with exact subdomain solves. |
 | [Plane strain](docs/Results.md#plane-strain-with-predicted-stresses) | The checked IQN-ILS run for seed 17 takes nine updates and three left FE calls. |
@@ -136,7 +145,7 @@ In [suite C](docs/Results.md#nonlinear-interior-prediction), each method runs on
 | 3.5 | 440 | **237** | 238 |
 | All 288 runs per method | 952 | 567 | **562** |
 
-[Detailed results and figures](docs/Results.md#numerical-experiments) · [Numerical records](docs/FIGURES.md#numerical-records) · [Seven figures with captions](assets/readme/solver-figures.pdf?raw=1)
+[Detailed results and figures](docs/Results.md#numerical-experiments) · [Numerical records](docs/FIGURES.md#numerical-records) · [Seven solver figures](assets/readme/solver-figures.pdf?raw=1)
 
 ## Scope of the verification
 

@@ -175,6 +175,8 @@ We use the global discrete solution on each mesh as the reference. In the learne
 
 ### Three methods on one mesh
 
+[Eight-page print edition](../assets/readme/poisson-figures.pdf?raw=1) · [Reproduction and checks](FIGURES.md#common-mesh-comparisons)
+
 We solve $-\Delta u=f$ on $[0,2]\times[0,1]$ with zero boundary values and a [manufactured smooth solution](../Proofs.md#one-poisson-problem-on-a-common-mesh). The global solution $U_h$ uses 4,096 linear triangles and 1,953 free nodes. The maximum nodal discretization error is $1.20\times10^{-3}$. The much smaller **iteration error** below measures agreement with $U_h$.
 
 [![The three rows compare Schwarz, Dirichlet–Neumann and Robin–Robin. Each shows the full FE field, reconstructed solution and absolute nodal error.](../assets/readme/comparison.png)](../Proofs.md#three-reconstructions-against-one-global-solve)

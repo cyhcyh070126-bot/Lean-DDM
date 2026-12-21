@@ -27,13 +27,14 @@ python Scripts/check_readme.py
 python Visualization/catalogue.py
 python Visualization/check_points.py
 python Visualization/check_pdf.py
+python Visualization/poisson_figures.py
 ```
 
 The [rational calculation](../Visualization/catalogue.py) tests the error bounds before rounding and reproduces the CSV and SVG. To repeat the training of the five nominal predictors first run [the reaction study](../Experiments/ReactionBounds/study.py) with the procedure in its [guide](../Experiments/ReactionBounds/README.md).
 
 The [independent check](../Visualization/check_points.py) assembles element gradients from coordinates. It imposes the trace interpolation directly in a 156-variable system and solves for all 16 material patterns. It compares seven quantities for each trial against the CSV with absolute tolerance `2e-13`. This calculation uses floating point. The rational calculation determines which cases pass.
 
-The same script checks the positions, fills and printed integers in all 224 SVG cells. It checks the four line paths, sample coordinates, marker types and tooltips of the seven-node histories. The [PDF check](../Visualization/check_pdf.py) reads the printed integers at their expected row and column positions, checks all 22 proof graph labels, and checks the seven solver page titles and page numbers. The PDF text check does not recover contour values from rendered images.
+The same script checks the positions, fills and printed integers in all 224 SVG cells. It checks the four line paths, sample coordinates, marker types and tooltips of the seven-node histories. The [PDF check](../Visualization/check_pdf.py) reads the printed integers at their expected row and column positions, checks all 22 proof graph labels, and checks the seven solver page titles and page numbers. It also checks all eight titles, captions and source lines in the [Poisson print edition](../assets/readme/poisson-figures.pdf). The PDF text check does not recover contour values from rendered images.
 
 For the animated graph, follow the [browser setup](../Visualization/README.md#reproduce-the-animations) and run these commands in `Visualization`.
 
@@ -46,9 +47,9 @@ The first test compares both exported animations with the 3D projection at 40 ke
 
 ## Coverage of the figure review
 
-The numerical rerender covered 15 files in [Experiments/Figures](../Experiments/Figures/), 19 supplementary SVGs and five plots in [assets/readme](../assets/readme/) (`reaction-bounds`, `trace-fields`, `trace-loads`, `tube-balance` and `tube-section`). Reproducing a plot from archived fields or training records checks the rendering step. Repeating a fit or solving a new volume problem requires the corresponding experiment and its inputs.
+The first set of numerical plots covered 15 files in [Experiments/Figures](../Experiments/Figures/), 19 supplementary SVGs and five plots in [assets/readme](../assets/readme/) (`reaction-bounds`, `trace-fields`, `trace-loads`, `tube-balance` and `tube-section`). Reproducing a plot from archived fields or training records checks the rendering step. Repeating a fit or solving a new volume problem requires the corresponding experiment and its inputs.
 
-The eight earlier PNGs named `comparison`, `decisions`, `matched`, `rates`, `reference`, `schwarz`, `stress` and `transmission` have no complete pixel regeneration check in this review. They remain available for comparison. Use the linked numerical records for quantitative work.
+The [common-mesh comparisons](FIGURES.md#common-mesh-comparisons) have a dedicated generator. The current eight PNGs replaced earlier renders. All eight matched a second export pixel for pixel in the review environment. The counts refer to individual files, including multiple formats of the same plot.
 
 The [older comparison films](FIGURES.md#proof-graphs) describe the 154-module snapshot. The single rotating graph, its stills and the two current offline viewers use 193 modules. The original [core atlas](../Visualization/Website/index.html) has a separate scope.
 
