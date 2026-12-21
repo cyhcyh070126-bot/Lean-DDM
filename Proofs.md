@@ -38,7 +38,7 @@ Each square of side $h=1/32$ has a southwest-to-northeast diagonal. We use nodal
 | Dirichlet–Neumann | New-trace weight $1/4$ | 27 | 8.05e−9 |
 | Robin–Robin | Impedance $p=2.5$ | 11 | 2.11e−9 |
 
-Every method starts from a zero trace. We report the first completed sweep with $\max_i |U^{(k)}_i-U_{h,i}|\le10^{-8}$. This diagnostic needs the reference solution. The [stopping theorem](#a-stopping-rule-that-accounts-for-overlap) addresses what can be certified from an update alone. Sweep counts depend on the chosen parameters and the excited modes. They do not measure wall time.
+Every method starts from a zero trace. We report the first completed sweep with $`\max_i |U^{(k)}_i-U_{h,i}|\le10^{-8}`$. This diagnostic needs the reference solution. The [stopping theorem](#a-stopping-rule-that-accounts-for-overlap) addresses what can be certified from an update alone. Sweep counts depend on the chosen parameters and the excited modes. They do not measure wall time.
 
 ### Overlapping Schwarz transfers two Dirichlet traces
 
@@ -80,7 +80,7 @@ For sequential Robin exchange set $\tau=ph$. From the current right trace we sol
 
 ```math
 \begin{aligned}
-(D+\tau I)\ell &=g+(\tau I-N)\lambda_k,\\
+(D+\tau I)\ell &=g+(\tau I-N)\lambda_k,\\[0pt]
 (N+\tau I)\lambda_{k+1} &=g+(\tau I-D)\ell.
 \end{aligned}
 ```
@@ -94,15 +94,15 @@ The symmetric halves have $D=N$. The chosen D–N weight gives a factor $1/2$ pe
 <details>
 <summary>Reproduce Figures 1–5 numerically with NumPy and the discrete sine expansion</summary>
 
-The plots use assembled local finite element systems. This independent check exploits the five-point interior stencil on this mesh. For mode $m$, let $\gamma_m=2\operatorname{arsinh}(\sin(m\pi h/2))$ and $s_m=\sinh(\gamma_m)\coth(\gamma_m/h)$. The horizontal amplitude satisfies $v_{i+1}-2\cosh(\gamma_m)v_i+v_{i-1}=0$ for the error. A zero outer value gives a hyperbolic sine profile. Its outgoing nodal reaction at the center cut is $s_m$ times the trace amplitude.
+The plots use assembled local finite element systems. This independent check exploits the five-point interior stencil on this mesh.
+For mode $m$, let $\gamma_m=2\operatorname{arsinh}(\sin(m\pi h/2))$ and $s_m=\sinh(\gamma_m)\coth(\gamma_m/h)$.
+The horizontal amplitude satisfies $v_{i+1}-2\cosh(\gamma_m)v_i+v_{i-1}=0$ for the error.
+A zero outer value gives a hyperbolic sine profile.
+Its outgoing nodal reaction at the center cut is $s_m$ times the trace amplitude.
 
 The three full-sweep multipliers are
 
-```math
-\left(\frac{\sinh(30\gamma_m)}{\sinh(34\gamma_m)}\right)^2,\qquad
-1-2\omega,\qquad
-\left(\frac{ph-s_m}{ph+s_m}\right)^2.
-```
+$\displaystyle \left(\frac{\sinh(30\gamma_m)}{\sinh(34\gamma_m)}\right)^2,\qquad 1-2\omega,\qquad \left(\frac{ph-s_m}{ph+s_m}\right)^2.$
 
 The snippet recovers the global nodal solution and each reconstructed field. Across all 62 sweeps, the maximum difference between this independent reconstruction and the local numerical solves was below $10^{-12}$. This is a numerical cross-check. The linked Lean results cover the algebraic identities and the hypotheses of the specific theorems. The mesh assembly, plots and floating-point calculations remain outside the proof.
 
@@ -254,8 +254,8 @@ Take $L=2$, $H=\pi$, $a=1+d$, $b=1-d$ and zero exterior values. With initial tra
 
 ```math
 \begin{aligned}
-r_m&=\frac{\sinh(m(1-d))}{\sinh(m(1+d))},\\
-U_n(x,y)&=r_m^{2n}\frac{\sinh(mx)}{\sinh(ma)}\sin(my),\\
+r_m&=\frac{\sinh(m(1-d))}{\sinh(m(1+d))},\\[0pt]
+U_n(x,y)&=r_m^{2n}\frac{\sinh(mx)}{\sinh(ma)}\sin(my),\\[0pt]
 V_n(x,y)&=r_m^{2n+1}\frac{\sinh(m(2-x))}{\sinh(ma)}\sin(my).
 \end{aligned}
 ```
@@ -290,11 +290,11 @@ Solve $\Delta u=0$ on $[0,L]\times[0,H]$ with continuous boundary values that ag
 
 The [rectangle theorem](DDM/Rectangle.lean#L96) constructs the iteration for every continuous initial trace compatible with the exterior values at its endpoints. It also gives existence and uniqueness of the global solution. We index the first pair of local fields by $n=0$.
 
-On $[0,2]\times[0,1]$ prescribe $u=xy$ on the outer boundary. The exact harmonic solution is $xy$. Let $a=1+d$ and $b=1-d$. Perturb the incoming trace by two sine modes,
+On $[0,2]\times[0,1]$ prescribe $u=xy$ on the outer boundary.
+The exact harmonic solution is $xy$. Let $a=1+d$ and $b=1-d$.
+Perturb the incoming trace by two sine modes,
 
-```math
-t_0(y)=ay+\sin(\pi y)+0.2\sin(3\pi y).
-```
+$\displaystyle t_0(y)=ay+\sin(\pi y)+0.2\sin(3\pi y).$
 
 We assemble linear triangular elements on three meshes and solve both Dirichlet problems at every sweep. All three meshes first reach a maximum nodal error of $10^{-8}$ or less at the same sweep counts.
 
@@ -333,7 +333,7 @@ E(t)=\max_i |U_i(t)-U_{h,i}|=\|S^{-1}r\|_\infty
 \le \underbrace{\|S^{-1}\|_\infty\|r\|_\infty}_{B(t)}.
 ```
 
-Here $\|S^{-1}\|_\infty\approx5.910154$. We precompute it as the largest absolute row sum of the inverse of the 31 × 31 interface matrix. A stop at $B(t)\le10^{-8}$ uses the **true FE residual**, without access to $U_h$. The discrete maximum principle is specific to this stencil. A different mesh or an inexact interior solve requires a separate argument. The computed bound uses ordinary floating point. [The supplement derives the comparison principle and an inexact-field bound](#what-the-interface-test-can-miss).
+Here $`\|S^{-1}\|_\infty\approx5.910154`$. We precompute it as the largest absolute row sum of the inverse of the 31 × 31 interface matrix. A stop at $B(t)\le10^{-8}$ uses the **true FE residual**, without access to $U_h$. The discrete maximum principle is specific to this stencil. A different mesh or an inexact interior solve requires a separate argument. The computed bound uses ordinary floating point. [The supplement derives the comparison principle and an inexact-field bound](#what-the-interface-test-can-miss).
 
 ### A small learned update can conceal a persistent residual
 
@@ -504,7 +504,7 @@ Let $N$ be real symmetric positive definite and $D$ real symmetric positive semi
 \rho_*=\frac{\beta-\alpha}{\beta+\alpha}.
 ```
 
-In the [two-coordinate example](DDM/MetricExample.lean), $N=\left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$ and every entry of $D$ equals 4. The optimal weight $1/3$ sends $(1,0)$ to $(2/3,-4/3)$. The squared energy norm drops from $2$ to $8/9$ while the squared Euclidean norm rises from $1$ to $20/9$.
+In the [two-coordinate example](DDM/MetricExample.lean), $`N=\left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)`$ and every entry of $D$ equals 4. The optimal weight $1/3$ sends $(1,0)$ to $(2/3,-4/3)$. The squared energy norm drops from $2$ to $8/9$ while the squared Euclidean norm rises from $1$ to $20/9$.
 
 ## Subspace geometry determines the Schwarz rate
 
@@ -523,7 +523,7 @@ c_0=\sup_{\|u\|=1}\min_{\sum_i v_i=u,\ v_i\in V_i}
 
 ### Two fixed spaces admit arbitrarily slow orbits
 
-In a real sequence space with orthonormal pairs $(e_k,f_k)$, take $U$ and $W$ to be the closed spans of $e_k$ and $ke_k+f_k$, respectively. Their sum is dense and proper. For **every** real sequence $a_n\to0$, [one initial vector](DDM/Planes.lean#L85) satisfies both $T^n x\to0$ and $\|T^n x\|>a_n$ for **every** $n\ge0$. The spaces stay fixed. The vector depends on the requested sequence.
+In a real sequence space with orthonormal pairs $(e_k,f_k)$, take $U$ and $W$ to be the closed spans of $e_k$ and $ke_k+f_k$, respectively. Their sum is dense and proper. For **every** real sequence $a_n\to0$, [one initial vector](DDM/Planes.lean#L85) satisfies both $T^n x\to0$ and $`\|T^n x\|>a_n`$ for **every** $n\ge0$. The spaces stay fixed. The vector depends on the requested sequence.
 
 [![Two-plane correction geometry, normalized finite mixtures, first-sweep energy loss and decay for four modes](Experiments/Figures/projections.png)](Experiments/Figures/projections.svg)
 
@@ -537,11 +537,11 @@ Our [formal check](DDM/Obstruction.lean#L144) exhibits the missing vector $3u_6+
 
 ## What the interface test can miss
 
-The current DeepONet predicts a reaction. A model that also supplies the interior field changes what we have to check. Let $K=\begin{pmatrix}A&B\\B^\top&D\end{pmatrix}$ be a real symmetric positive definite stiffness matrix with exact solution $(u,v)$ for load $(f,g)$. Use a conforming trial field $(U,t)$. Define
+The current DeepONet predicts a reaction. A model that also supplies the interior field changes what we have to check. Let $`K=\begin{pmatrix}A&B\\B^\top&D\end{pmatrix}`$ be a real symmetric positive definite stiffness matrix with exact solution $(u,v)$ for load $(f,g)$. Use a conforming trial field $(U,t)$. Define
 
 ```math
 \begin{aligned}
-S&=D-B^\top A^{-1}B, & p&=AU+Bt-f,\\
+S&=D-B^\top A^{-1}B, & p&=AU+Bt-f,\\[0pt]
 q&=B^\top U+Dt-g, & r&=q-B^\top A^{-1}p=St-(g-B^\top A^{-1}f).
 \end{aligned}
 ```
@@ -557,7 +557,7 @@ The complete energy error is
 
 ### A stopping test for an inexact field
 
-Suppose $A$ has nonpositive off-diagonal entries, $B\le 0$ entrywise and $A\mathbf1+B\mathbf1\ge0$. Let the measured residual be $\widehat r=r+W x$, with $x$ the error of a predicted quantity and $W$ its linear assembly map. Let $a,s,w$ bound the maximum absolute row sums of $A^{-1}, S^{-1}, W$, respectively. With nonnegative budgets $\|p\|_\infty\le e$, $\|\widehat r\|_\infty\le\rho$ and $\|x\|_\infty\le d$,
+Suppose $A$ has nonpositive off-diagonal entries, $B\le 0$ entrywise and $A\mathbf1+B\mathbf1\ge0$. Let the measured residual be $\widehat r=r+W x$, with $x$ the error of a predicted quantity and $W$ its linear assembly map. Let $a,s,w$ bound the maximum absolute row sums of $A^{-1}, S^{-1}, W$, respectively. With nonnegative budgets $`\|p\|_\infty\le e`$, $`\|\widehat r\|_\infty\le\rho`$ and $`\|x\|_\infty\le d`$,
 
 ```math
 \boxed{\max\{\|U-u\|_\infty,\|t-v\|_\infty\}
@@ -576,7 +576,7 @@ Choose weights $w_i>0$, a damping $a>0$ and $0\le q<1$. Check once that $\sum_j|
 
 ```math
 x_{n+1}=\begin{cases}
-y_n & s(y_n)\le\theta s(x_n),\\
+y_n & s(y_n)\le\theta s(x_n),\\[0pt]
 x_n-aR(x_n) & \text{otherwise}.
 \end{cases}
 ```
@@ -600,7 +600,7 @@ A simpler absolute stopping criterion on this mesh is
 \boxed{\|x-z\|_\infty\le128\,\|Kx-f\|_\infty.}
 ```
 
-For $b=\|Kx-f\|_\infty$, compare both signs of $x-z$ with $bw/2$ using the earlier matrix comparison lemma. This argument uses positive definiteness, nonpositive off-diagonals and the two barrier inequalities. The constant depends on the stiffness scaling and mesh. No analogous constant for an arbitrary elasticity discretization follows.
+For $`b=\|Kx-f\|_\infty`$, compare both signs of $x-z$ with $bw/2$ using the earlier matrix comparison lemma. This argument uses positive definiteness, nonpositive off-diagonals and the two barrier inequalities. The constant depends on the stiffness scaling and mesh. No analogous constant for an arbitrary elasticity discretization follows.
 
 **Exact-arithmetic check.** For a separate zero-load test on the same 1,953 free nodes, start with one unit error at $(10,16)$. Both the displacement and the raw residual vanish on the cut $i=32$. The true full residual has maximum four. At $\theta=3/4$, the following two trials start from that same field.
 
@@ -668,9 +668,9 @@ This is the Friedrichs cosine. The definition also gives $c=0$ if a reduced spac
 \boxed{\|(QP)^k-R\|=c^{2k-1}.}
 ```
 
-**Why the exponent is odd.** Write $X=P-R$, $Y=Q-R$, $T=YX$, $G=T^*T$. Absorption gives $(QP)^k-R=T^k=T G^{k-1}$. The squared norm is $\|G^{2k-1}\|$. The Lean proof derives the power identity for a symmetric operator from the inner product, submultiplicativity and $\|T^*T\|=\|T\|^2$. Testing on $Xx,YXx$ proves minimality of $\|T\|=c$. No maximizing vector is required.
+**Why the exponent is odd.** Write $X=P-R$, $Y=Q-R$, $T=YX$, $G=T^*T$. Absorption gives $(QP)^k-R=T^k=T G^{k-1}$. The squared norm is $`\|G^{2k-1}\|`$. The Lean proof derives the power identity for a symmetric operator from the inner product, submultiplicativity and $`\|T^*T\|=\|T\|^2`$. Testing on $Xx,YXx$ proves minimality of $`\|T\|=c`$. No maximizing vector is required.
 
-If $A+B$ is closed, a bounded decomposition with constant $K$ gives $\|u\|\le K\|u-Qu\|$ for $u\in A\cap C^\perp$. Pythagoras yields $c\le K/\sqrt{1+K^2}<1$. Conversely, $(1-c)\|u\|\le\|u+v\|$ for every $v\in B$. The [reduced closed-sum criterion](DDM/ClosedSum.lean) finishes the converse.
+If $A+B$ is closed, a bounded decomposition with constant $K$ gives $`\|u\|\le K\|u-Qu\|`$ for $u\in A\cap C^\perp$. Pythagoras yields $c\le K/\sqrt{1+K^2}<1$. Conversely, $`(1-c)\|u\|\le\|u+v\|`$ for every $v\in B$. The [reduced closed-sum criterion](DDM/ClosedSum.lean) finishes the converse.
 
 For multiplicative Schwarz use the **orthogonal complements** of the two correction spaces. Uniform convergence to the projection onto their common uncorrected directions holds exactly when the sum of the correction spaces is closed. At cosine one, the worst-case norm stays one at every finite sweep even though [every fixed orbit converges](DDM/VonNeumann.lean). If the sum is dense as well as closed, the limit projection vanishes.
 
@@ -701,7 +701,7 @@ Solve the first row for $v_i$ while retaining $p_i$. Substitution into the secon
 
 ```math
 \begin{aligned}
-S&=\sum_i R_i^\top S_i R_i,\quad c=\sum_i R_i^\top c_i,\quad H_i=B_iR_i,\\
+S&=\sum_i R_i^\top S_i R_i,\quad c=\sum_i R_i^\top c_i,\quad H_i=B_iR_i,\\[0pt]
 d(p)&=\sum_i H_i^\top A_i^{-1}p_i,\qquad
 \boxed{q-d(p)=Sy-c.}
 \end{aligned}
@@ -738,7 +738,7 @@ For $S\succ0$, fix any equilibrium and positive numbers $r,s$. Put $C=\sum_i H_i
 
 ```math
 \begin{aligned}
-&\text{Before solving} && S-rC-sI\succeq0,\\
+&\text{Before solving} && S-rC-sI\succeq0,\\[0pt]
 &\text{For every trial field} && E^2\le (1+1/r)\,a(p)+\|q\|_2^2/s.
 \end{aligned}
 ```
@@ -748,7 +748,7 @@ For $S\succ0$, fix any equilibrium and positive numbers $r,s$. Put $C=\sum_i H_i
 ```math
 \begin{aligned}
 (1+1/r)a(p)+\|q\|_2^2/s-E^2
-&=\frac{1}{r}\sum_i Q_{A_i^{-1}}(p_i+rH_i e)\\
+&=\frac{1}{r}\sum_i Q_{A_i^{-1}}(p_i+rH_i e)\\[0pt]
 &\quad+\frac{1}{s}\|q-se\|_2^2+Q_{S-rC-sI}(e).
 \end{aligned}
 ```
@@ -883,7 +883,7 @@ For $r>0$ set $F_i=R_i^\top D_i R_i$. Work with the uncondensed blocks
 
 ```math
 \begin{gathered}
-G_i=\begin{pmatrix}(1+r)A_i&(1+r)H_i\\(1+r)H_i^\top&F_i\end{pmatrix},\\
+G_i=\begin{pmatrix}(1+r)A_i&(1+r)H_i\\(1+r)H_i^\top&F_i\end{pmatrix},\\[0pt]
 S-rC\succeq sI\quad\Longleftrightarrow\quad
 \sum_i Q_{G_i}\left(\binom{u_i}{z}\right)\ge s\|z\|_2^2\quad\forall u,z .
 \end{gathered}
@@ -1143,7 +1143,7 @@ For [centered material increments](Supplements/Refinement/README.md#constitutive
 \|e_{\rm trace}\|\le \|e_{\rm strain}\|\le \frac{\|v\|+\|g\|}{m-r},
 \qquad
 (m+c)\|g\|\le(c-r)\|v\|
-\ \Longrightarrow\
+\ \Longrightarrow\enspace
 \|e_{\rm trace}^{+}\|\le \frac{c}{m}\|e_{\rm trace}\|.
 ```
 
@@ -1211,7 +1211,7 @@ Write the energy on the intermediate space as a real SPD matrix $A$. Let $P$ inj
 
 ```math
 \begin{aligned}
-M_P&=(LA^{-1}L^\top)(P^\top A P),\\
+M_P&=(LA^{-1}L^\top)(P^\top A P),\\[0pt]
 M_D&=(Q^\top A Q)(B A^{-1}B^\top).
 \end{aligned}
 ```
@@ -1231,9 +1231,9 @@ d+m_P(1)=p+m_D(1),\qquad
 
 **A three-coordinate test.** Take $A=I_3$, $P=e_1$, $L=P^\top$, $Q=[e_2\ e_3]$, $B=Q^\top$. The assembled space is the first coordinate axis. The remaining coordinates are the two jumps. All three matrix identities hold, yet $M_P=I_1$ and $M_D=I_2$. The multiplicities are **1 and 2**, respectively. Lean checks both characteristic polynomials. The direction of the final inequality in Theorem 4.2(b) therefore needs a dimension condition in this abstract setting. The example makes no assertion about a particular FE partition, later versions, or priority.
 
-**The eigenvalue bounds survive.** Suppose $\|PLy\|_A^2\le C_P\|y\|_A^2$ and $\|QBy\|_A^2\le C_D\|y\|_A^2$ for all $y$. Each real eigenpair satisfies $1\le\lambda_P\le C_P$ or $1\le\lambda_D\le C_D$ on its corresponding side, as in (36). For a primal eigenvector $x$ set $u=Px$, $y=A^{-1}(PL)^\top Au$. Then $PLy=\lambda u$ and $\langle v,y\rangle_A=\langle PLv,u\rangle_A$. Expanding the energy of $y-u$ gives $(\lambda-1)\|u\|_A^2\ge0$. Applying the bound on $PL$ to $y$ gives $\lambda^2\le C_P\lambda$. For the dual case, $BA^{-1}B^\top$ maps the eigenvector to a nonzero eigenvector of the reversed product. Apply the primal argument with $Q,B$.
+**The eigenvalue bounds survive.** Suppose $`\|PLy\|_A^2\le C_P\|y\|_A^2`$ and $`\|QBy\|_A^2\le C_D\|y\|_A^2`$ for all $y$. Each real eigenpair satisfies $1\le\lambda_P\le C_P$ or $1\le\lambda_D\le C_D$ on its corresponding side, as in (36). For a primal eigenvector $x$ set $u=Px$, $y=A^{-1}(PL)^\top Au$. Then $PLy=\lambda u$ and $\langle v,y\rangle_A=\langle PLv,u\rangle_A$. Expanding the energy of $y-u$ gives $`(\lambda-1)\|u\|_A^2\ge0`$. Applying the bound on $PL$ to $y$ gives $\lambda^2\le C_P\lambda$. For the dual case, $BA^{-1}B^\top$ maps the eigenvector to a nonzero eigenvector of the reversed product. Apply the primal argument with $Q,B$.
 
-**The same sharp bound on both sides.** If $p,d>0$, the two projections admit exactly the same squared energy bounds, giving (37). Put $u=PLx$, $v=QBx$ and denote their energies by $a,b$, with $t=\langle u,v\rangle_A$. A bound $C$ on $PL$ satisfies $C\ge1$. For $a,b>0$ test it at $u-(t/b)v$ to obtain $ab\le C(ab-t^2)$. Adding $C(a+t)^2$ to the nonnegative difference gives $a(C\|x\|_A^2-b)\ge0$. The zero cases are immediate. Interchanging the projections proves the reverse implication.
+**The same sharp bound on both sides.** If $p,d>0$, the two projections admit exactly the same squared energy bounds, giving (37). Put $u=PLx$, $v=QBx$ and denote their energies by $a,b$, with $t=\langle u,v\rangle_A$. A bound $C$ on $PL$ satisfies $C\ge1$. For $a,b>0$ test it at $u-(t/b)v$ to obtain $ab\le C(ab-t^2)$. Adding $C(a+t)^2$ to the nonnegative difference gives $`a(C\|x\|_A^2-b)\ge0`$. The zero cases are immediate. Interchanging the projections proves the reverse implication.
 
 ## Replaying the additional proofs
 
@@ -2654,9 +2654,9 @@ Can two local Dirichlet solvers **construct** a global solution if we have no re
 
 [Schwarz's 1870 paper, pp. 277–280](https://doi.org/10.3931/e-rara-119443) illustrates the alternating procedure with a disk and a square. See the [searchable transcription](https://readthemasters.org/works/schwarz-1870-grenzuebergang-alternirendes-verfahren/) and [Gander (2008), §2](https://www.unige.ch/~gander/Preprints/SchwarzHistorical.pdf#page=2). We choose the following dimensions to make the transfer constant explicit. The historical sketch does not prescribe these dimensions.
 
-$$
+```math
 D=\{(x,y):(x-2)^2+y^2<1\},\qquad Q=(0,4)^2,\qquad \Omega=D\cup Q.
-$$
+```
 
 For any real continuous datum on $\partial\Omega$ there exists a harmonic function on $\Omega$, continuous on its closure, with that trace. It is unique on the closure. The final Lean statement, `DDM.DiskSquare.classical`, uses Mathlib's `HarmonicContOnCl` on the complex plane, translated so the disk center is $0$. The intermediate theorem `build` gives the convergent iterates.
 
@@ -2671,24 +2671,24 @@ For any real continuous datum on $\partial\Omega$ there exists a harmonic functi
 
 **Where the factor comes from.** Write $P$ for the unit-disk Poisson extension in centered coordinates and let $g$ be the difference of two inputs. For $|z|<1$,
 
-$$
+```math
 (Pg)(z)=\frac{1}{2\pi}\int_0^{2\pi}
  \frac{1-|z|^2}{|e^{i\theta}-z|^2}\,g(e^{i\theta})\,d\theta .
-$$
+```
 
 The kernel is positive with mass one. For continuity at a rim point $b$, the harmonic function $2-2\operatorname{Re}(z\bar b)$ equals $|z-b|^2$ on the circle. It controls the part of the trace away from $b$ while continuity controls the near part. The [pinned Mathlib Poisson library](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Complex/Harmonic/Poisson.lean) supplies the integral identities.
 
 Here $g$ vanishes on the entire lower arc. At every boundary point at most one of $g(z)$ and $g(\bar z)$ can be nonzero. For real $w$ the two extensions have equal value by reflection. Thus
 
-$$
+```math
 2|(Pg)(w)|=|P(g+g\circ\mathrm{conj})(w)|\le\|g\|_\infty,\qquad -1\le w\le1.
-$$
+```
 
 The endpoints follow from the contact values. Square stability preserves that bound. With $U_n$ the square iterate, $D_n$ the disk field computed from $U_n$ and $M$ any initial square error bound, `DiskSquare.rate` gives
 
-$$
+```math
 \max\{\|U_n-U_*\|_{\infty,Q},\|D_n-D_*\|_{\infty,D}\}\le 2^{-n}M .
-$$
+```
 
 This is a bound for a full serial sweep in this placement. No optimality claim is needed.
 
@@ -2706,16 +2706,16 @@ To see the constants, enclose the domain in a disk of squared radius $R^2$ about
 
 With $\delta=d_D+d_Q$, `inexact_step` and `inexact_stop` imply
 
-$$
+```math
 \begin{aligned}
-\|W-U_*\|_\infty &\le \tfrac12\|U-U_*\|_\infty+\delta,\\
+\|W-U_*\|_\infty &\le \tfrac12\|U-U_*\|_\infty+\delta,\\[0pt]
 \|U-W\|_\infty\le\tau\quad &\Longrightarrow\quad
 \begin{cases}
-\|W-U_*\|_\infty\le \tau+2\delta,\\
+\|W-U_*\|_\infty\le \tau+2\delta,\\[0pt]
 \|T-D_*\|_\infty\le d_D+2(\tau+\delta).
 \end{cases}
 \end{aligned}
-$$
+```
 
 The second line follows by applying the triangle inequality at a point attaining the old square error. For example, $\alpha=\beta=10^{-5}$, $\mu=4\cdot10^{-5}$, $\nu=5\cdot10^{-6}$ and $\tau=10^{-5}$ give square and disk bounds of $9\cdot10^{-5}$ and $1.2\cdot10^{-4}$. These are illustrative inputs.
 
@@ -2803,11 +2803,11 @@ $$
 
 For **inexact** solves take $L=R=1$ and assume twice differentiable local extensions on each closed interval with $|u''-f|,|v''-f|\le\eta$ on their respective sides. At each $x$ use the field $z$ from that side, testing both traces at zero. Then
 
-$$
+```math
 \boxed{\displaystyle
  |z(x)-w(x)|\le \frac{|d|+|j|+\eta(1-x^2)}2
  \le \frac{\rho+\sigma}{e}+\frac{\eta}{2}(1-x^2).}
-$$
+```
 
 **Proof.** For either sign $h=\pm1$, the fields $h(z-w)+\eta x^2/2$ have nonnegative second derivatives. Their supporting lines at zero, tested at the exterior endpoints, bound the sum of the two center values by $\eta+hj$. The center difference is $hd$. Hence each center value is at most $(\eta+|j|+|d|)/2$. The endpoint maximum property gives the same bound throughout. Subtract the quadratic and use both signs. The profile $\eta(1-x^2)/2$ with $f=0$ attains the residual contribution everywhere. See `PoissonCertificate.support`, `signed`, `pointwise`, `certificate` and `saturates`.
 
@@ -2836,9 +2836,9 @@ $$
 
 **Sharp test for arbitrary schedules.** Fix $0<l\le r<1$. Define
 
-$$
+```math
 P=\max_{a\in\{l,r\}} |g(a;s,t)|,\qquad Q=\max_{b\in\{l,r\}} |g(b;t,s)|.
-$$
+```
 
 The following three conditions are equivalent.
 
@@ -5716,7 +5716,7 @@ Local functions on a patch $F$ correspond to increments supported on $F$ with su
 
 ```math
 (P_F x)_i = \begin{cases}
-x_i - |F|^{-1}\sum_{j\in F}x_j & i\in F,\\
+x_i - |F|^{-1}\sum_{j\in F}x_j & i\in F,\\[0pt]
 0 & i\notin F.
 \end{cases}
 ```
@@ -5729,8 +5729,8 @@ Set $S=P_{A\cup O}+P_{O\cup B}$, $L=\sum_A x_i$ and $R=\sum_B x_i$. Subtracting 
 
 ```math
 \begin{aligned}
-\langle x,Sx\rangle &= E(x)+E_O(x)-\frac{L^2+R^2}{p+k},\\
-S_2x &= Sx+\frac{L-R}{2p}\,w,\\
+\langle x,Sx\rangle &= E(x)+E_O(x)-\frac{L^2+R^2}{p+k},\\[0pt]
+S_2x &= Sx+\frac{L-R}{2p}\,w,\\[0pt]
 \langle x,S_2x\rangle &= \langle x,Sx\rangle+\frac{(L-R)^2}{2p}.
 \end{aligned}
 ```
@@ -5756,7 +5756,7 @@ x^{n+1}=(I-\omega T)x^n,\qquad
 E(x^n)\le \left(\frac{2-a}{2+a}\right)^{2n}E(x^0).
 ```
 
-The bound holds at $\omega_*$ for all positive $p,k$. The minimizer is unique for $S$ if $k\ge2$, and for $S_2$ if also $p\ge 2$. At $\omega_*=2/3$ the two-level bound gives $|u^n_j|^2\le j\,9^{-n}E(x^0)$ (`nodal_two`).
+The bound holds at $`\omega_*`$ for all positive $`p,k`$. The minimizer is unique for $`S`$ if $`k\ge2`$, and for $`S_2`$ if also $`p\ge 2`$. At $`\omega_*=2/3`$ the two-level bound gives $`|u^n_j|^2\le j\,9^{-n}E(x^0)`$ (`nodal_two`).
 
 For a sequential sweep $M=(I-P_{O\cup B})(I-P_{A\cup O})$, write $r=p/(p+k)$. After one sweep the increments equal $-R/(p+k)$ on $A$ and $rR/(p+k)$ elsewhere on the chain. The right sum becomes $r^2 R$. Applying Cauchy–Schwarz to each part of the initial chain gives a sharp first-step norm bound $r$. Each further sweep contributes $r^2$.
 
@@ -8207,7 +8207,7 @@ Take $A=\operatorname{diag}(D,N)$ with $D,N>0$, $P=(1,1)^\top$, $B=(1,-1)$, $L=(
 
 ```math
 \begin{aligned}
-m &= 1-(1-t)(D+N)/N,\\
+m &= 1-(1-t)(D+N)/N,\\[0pt]
 \lambda_P=\lambda_D
  &= 1+\frac{((D+N)t-D)^2}{DN}
   = 1+\frac ND m^2.
@@ -8227,7 +8227,7 @@ l=1+\frac{ad}{bn},\qquad h=1+\frac{bd}{an},\qquad
 \boxed{\omega_*=\frac2{l+h},\quad q_*=\frac{h-l}{h+l}<1}.
 ```
 
-For $d=n=a=1$ and $b=4$ we get $\omega_*=8/25$ and $q_*=3/5$. This solves the minimax problem over the entire scalar box (`corner_test`, `minimax`, `contrast`). Tighter information on a particular pair can improve the rate.
+For $d=n=a=1$ and $b=4$ we get $`\omega_*=8/25`$ and $`q_*=3/5`$. This solves the minimax problem over the entire scalar box (`corner_test`, `minimax`, `contrast`). Tighter information on a particular pair can improve the rate.
 
 For matrix Schur complements assume a **common** SPD reference $H$ with $adH\preceq D\preceq bdH$ and $anH\preceq N\preceq bnH$. Apply the scalar result to $D[v]/H[v]$ and $N[v]/H[v]$ for each nonzero $v$. The [polarization proof](DDM/SharpDN.lean) converts this quadratic bound into a norm estimate. For the affine D–N iteration with the exact equilibrium subtracted,
 

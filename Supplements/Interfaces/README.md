@@ -70,7 +70,7 @@ s_1(t)=t+\max(t,0),\qquad s_2(t)=t+\frac{t}{1+|t|}.
 
 The first has different stiffness on either side of zero. The second has a saturating increment. Neither example needs differentiation. The proof of the first example includes its failure of additivity.
 
-Assume the interior frame bounds $m_i\|v\|^2\le\|G_i v\|^2\le M_i\|v\|^2$, where $0<m_i\le M_i$. For fixed $x$ the interior residual $F_i(u)=G_i^T\sigma_i(G_i u+B_i x)$ inherits the same two inequalities with constants $\alpha_i m_i$ and $\beta_i M_i$. This follows from virtual work and $\|G_i^T p\|^2\le M_i\|p\|^2$.
+Assume the interior frame bounds $`m_i\|v\|^2\le\|G_i v\|^2\le M_i\|v\|^2`$, where $0<m_i\le M_i$. For fixed $x$ the interior residual $F_i(u)=G_i^T\sigma_i(G_i u+B_i x)$ inherits the same two inequalities with constants $\alpha_i m_i$ and $\beta_i M_i$. This follows from virtual work and $`\|G_i^T p\|^2\le M_i\|p\|^2`$.
 
 For a map with constants $a,b$ satisfying the two inequalities, the map $u\mapsto u-b^{-1}(F(u)-g)$ contracts squared distances by at most $1-a/b$. Lean constructs the limit using a geometric Cauchy estimate in Mathlib's finite Euclidean space. Thus each interior equilibrium exists uniquely for every imposed trace. Write it as $u_i(x)$ and denote its stress by $p_i(x)$.
 
@@ -82,7 +82,7 @@ Assume one joint upper bound on the trace couplings,
 \sum_i\beta_i\|B_i y\|^2\le\kappa\|y\|^2\quad\text{for every }y,\qquad \kappa>0.
 ```
 
-The contributions may share coordinates. With $B_i=T_iP_i$, `MortarBounds.mortar_cover` gives one sufficient route. Check $\beta_i\|T_i b\|^2\le c_i Q_{M_i^{\rm face}}(b)$, $c_i\ge0$ and $\sum_i c_i Q_{N_i}(y)\le\kappa\|y\|^2$. Projection stability then proves the joint bound. A direct assembled matrix check can give a tighter constant.
+The contributions may share coordinates. With $B_i=T_iP_i$, `MortarBounds.mortar_cover` gives one sufficient route. Check $`\beta_i\|T_i b\|^2\le c_i Q_{M_i^{\rm face}}(b)`$, $c_i\ge0$ and $`\sum_i c_i Q_{N_i}(y)\le\kappa\|y\|^2`$. Projection stability then proves the joint bound. A direct assembled matrix check can give a tighter constant.
 
 Set $D(x)=\sum_i B_i^Tp_i(x)$. For any family $s_i$ and $t=\sum_iB_i^Ts_i$, weighted Young inequalities tested at $t$ give
 
@@ -109,7 +109,7 @@ Consider the exact iteration $T_f(x)=x-\omega(x+D(x)-f)$. Its difference is $(1-
 
 ## How to check an inexact field
 
-Let $z$ be the exact trace, $k_i^*$ the exact strains and $p_i^*$ the exact stresses. A predictor supplies interior displacements $u_i$ and arbitrary stress vectors. Project each raw stress to $G_i^T p_i=0$ using the [equilibrium repair](../Equilibration/README.md). Form the compatible strain $k_i=G_i u_i+B_i x$ and compute
+Let $z$ be the exact trace, $`k_i^*`$ the exact strains and $`p_i^*`$ the exact stresses. A predictor supplies interior displacements $u_i$ and arbitrary stress vectors. Project each raw stress to $G_i^T p_i=0$ using the [equilibrium repair](../Equilibration/README.md). Form the compatible strain $k_i=G_i u_i+B_i x$ and compute
 
 ```math
 g_i=\sigma_i(k_i)-p_i,\qquad
@@ -121,13 +121,13 @@ The test uses the nonlinear constitutive law and the proposed fields. It needs n
 
 ### Reliability of the field bound
 
-For the proof only, let $e=x-z$, $d_i=k_i-k_i^*$, $s_i=p_i-p_i^*$, $E=\|e\|^2$ and $w=\sum_i d_i^T s_i=e^T(v-e)$. The difference between the two constitutive evaluations is $s_i+g_i$. Strong monotonicity and Young's inequality yield
+For the proof only, let $e=x-z$, $`d_i=k_i-k_i^*`$, $`s_i=p_i-p_i^*`$, $`E=\|e\|^2`$ and $w=\sum_i d_i^T s_i=e^T(v-e)$. The difference between the two constitutive evaluations is $s_i+g_i$. Strong monotonicity and Young's inequality yield
 
 ```math
 \alpha_i\|d_i\|^2\le 2d_i^Ts_i+\frac{\|g_i\|^2}{\alpha_i}.
 ```
 
-Adding the trace error and using $V=E+2w+\|v-e\|^2$ proves the certificate
+Adding the trace error and using $`V=E+2w+\|v-e\|^2`$ proves the certificate
 
 ```math
 \boxed{E\le W=E+\sum_i\alpha_i\|d_i\|^2\le U.}
@@ -137,7 +137,7 @@ Consequently $U\le\varepsilon^2$ bounds the trace error and the weighted error i
 
 ### Convergence with imperfect responses
 
-Write $J_i=\|g_i\|^2/\alpha_i$. The bound $\alpha_i\le\beta_i$, the squared triangle inequality and cocoercivity give
+Write $`J_i=\|g_i\|^2/\alpha_i`$. The bound $\alpha_i\le\beta_i$, the squared triangle inequality and cocoercivity give
 
 ```math
 \frac{\|s_i\|^2}{\beta_i}
@@ -145,7 +145,7 @@ Write $J_i=\|g_i\|^2/\alpha_i$. The bound $\alpha_i\le\beta_i$, the squared tria
 \le 4(d_i^Ts_i+J_i).
 ```
 
-For the last inequality use $2d_i^Tg_i\le\alpha_i\|d_i\|^2+J_i$ and the preceding reliability argument. The assembled dual bound gives $\|v-e\|^2\le4\kappa(w+J)$. Expanding $V$ then yields
+For the last inequality use $`2d_i^Tg_i\le\alpha_i\|d_i\|^2+J_i`$ and the preceding reliability argument. The assembled dual bound gives $`\|v-e\|^2\le4\kappa(w+J)`$. Expanding $V$ then yields
 
 ```math
 V+(1+4\kappa)E\le 2(1+2\kappa)e^Tv+4\kappa J.
@@ -158,7 +158,7 @@ Choose $\tau\ge0$ with $4\kappa\tau<1$. Accept fields satisfying equilibrium and
 q=1-\frac{\omega(1+4\kappa)}{1+2\kappa}.
 ```
 
-Substitution cancels the term in $V$, proving $E^+\le qE$ with $0\le q<1$. Since $\omega^2 V=\|e-e^+\|^2\le4E$, the selected certificate also satisfies $U\le4(1+\tau)E/\omega^2$. Both $E_n$ and $U_n$ tend to zero. `CoupledGuard.first_stop` gives a least certified index for every positive tolerance, with exact fallback whenever the whole proposal fails. `certified_history` covers arbitrary prediction histories that pass the test at each stored iterate. The guarded step is more conservative than the exact-response step.
+Substitution cancels the term in $V$, proving $E^+\le qE$ with $0\le q<1$. Since $`\omega^2 V=\|e-e^+\|^2\le4E`$, the selected certificate also satisfies $U\le4(1+\tau)E/\omega^2$. Both $E_n$ and $U_n$ tend to zero. `CoupledGuard.first_stop` gives a least certified index for every positive tolerance, with exact fallback whenever the whole proposal fails. `certified_history` covers arbitrary prediction histories that pass the test at each stored iterate. The guarded step is more conservative than the exact-response step.
 
 ### Selective recomputation
 
@@ -168,7 +168,7 @@ For a set $L$ of subdomains, recompute their exact states at the current trace. 
 J_L=\sum_{i\notin L}J_i.
 ```
 
-Use the residual $v_L$ of the **updated** stresses. The correct test is $J_L\le\tau\|v_L\|^2$. A test that holds the old denominator fixed can admit an invalid pair.
+Use the residual $v_L$ of the **updated** stresses. The correct test is $`J_L\le\tau\|v_L\|^2`$. A test that holds the old denominator fixed can admit an invalid pair.
 
 For example, take two scalar ports with identity laws, unit trace coefficients, $x=0$, $f=1/5$ and proposed reactions $1,1/5$. Set $\tau=1/16$. After replacing the first reaction by its exact value zero, the gap is $1/25$. The previous squared residual was one and would pass the new gap. The updated residual is zero, so the pair fails. This algebraic control is checked in `network.py`.
 
@@ -210,7 +210,7 @@ The inexpensive predictor reuses the last exact state of each strip and applies 
 
 With $f$, the unchecked residual is $7.43\times10^{-7}$ at termination. Its full error is about $5.47\times10^{-2}$. Selective repair calls the three exact solvers 6, 5 and 5 times. With $-f$ the counts are 4, 4 and 5. The exact method evaluates three responses at every stored point, including the final check. Selective repair saves two evaluations relative to recomputing all strips for each load. Its extra iterations, projection and repeated residual checks have costs. These counts do not measure elapsed-time savings.
 
-The incorrect force map gives relative trace errors of **2.402%** and **3.534%** for $f$ and $-f$. The relative residuals measured with the correct transfer are 2.585% and 3.392%. For the correct system $\|z(f)+z(-f)\|/\|z(f)\|$ is 4.847%, confirming that load reversal changes the active response.
+The incorrect force map gives relative trace errors of **2.402%** and **3.534%** for $f$ and $-f$. The relative residuals measured with the correct transfer are 2.585% and 3.392%. For the correct system $`\|z(f)+z(-f)\|/\|z(f)\|`$ is 4.847%, confirming that load reversal changes the active response.
 
 ## When the subdomains must carry the whole load
 
@@ -231,7 +231,7 @@ G_i^T r_i=0,\qquad \sum_i B_i^T r_i=\mu e,\qquad
 \sum_i\frac{\|r_i\|^2}{\alpha_i}\le\mu\|e\|^2 .
 ```
 
-Indeed, $2\mu\|e\|^2=2\sum_i (G_i b_i+B_i e)^T r_i\le H(e,b)+\mu\|e\|^2$. This proves the lower bound (`lift_visible`). The test requires no nonlinear reference solve. For the exact equilibrium response, the work identity and strong monotonicity now give
+Indeed, $`2\mu\|e\|^2=2\sum_i (G_i b_i+B_i e)^T r_i\le H(e,b)+\mu\|e\|^2`$. This proves the lower bound (`lift_visible`). The test requires no nonlinear reference solve. For the exact equilibrium response, the work identity and strong monotonicity now give
 
 ```math
 \mu\|x-z\|^2\le (x-z)^T(D(x)-D(z)),\qquad
@@ -242,7 +242,7 @@ Indeed, $2\mu\|e\|^2=2\sum_i (G_i b_i+B_i e)^T r_i\le H(e,b)+\mu\|e\|^2$. This p
 
 ### An error bound for imperfect subdomain fields
 
-Keep the same compatible strains and static stress repair. Redefine $v=\sum_i B_i^Tp_i-f$, $V=\|v\|^2$, $w=e^Tv$, and write $H=H(e,u-u^*)$. The constitutive gap $J$ stays the same. Then $\mu E\le H\le 2w+J$. Apply $2w\le \mu E/2+2V/\mu$ to obtain the computable bound
+Keep the same compatible strains and static stress repair. Redefine $v=\sum_i B_i^Tp_i-f$, $`V=\|v\|^2`$, $w=e^Tv$, and write $H=H(e,u-u^*)$. The constitutive gap $J$ stays the same. Then $\mu E\le H\le 2w+J$. Apply $2w\le \mu E/2+2V/\mu$ to obtain the computable bound
 
 ```math
 \boxed{E\le H/\mu\le C=\frac{4V}{\mu^2}+\frac{2J}{\mu}.}

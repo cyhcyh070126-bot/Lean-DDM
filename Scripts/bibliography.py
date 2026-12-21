@@ -15,7 +15,13 @@ def bibliography(groups, refs, bib, records):
         return "https://doi.org/" + quote(doi, safe="/:;")
 
     def doi_link(ref):
-        return f"[{esc(ref['title'])}](<{doi_url(ref['doi'])}>)"
+        # GitHub skips TeX inside link labels. Keep a trailing formula outside.
+        title = esc(ref["title"])
+        url = doi_url(ref["doi"])
+        match = re.fullmatch(r"(.+) in \$\$([^$]+)\$\$", title)
+        if match:
+            return f"[{match[1]}](<{url}>) in ${match[2]}$"
+        return f"[{title}](<{url}>)"
 
     def by_year(r):
         return (r["year"] or 9999, r["title"])

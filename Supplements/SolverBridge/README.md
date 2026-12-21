@@ -12,11 +12,11 @@ The first question has a negative answer with only a uniform absolute error boun
 
 **Geometry.** Solve the zero-load Dirichlet Poisson problem on $[0,4]\times[0,2]$ using unit grid squares cut along the rising diagonal. The three free vertices on the middle row have values $(x,y,z)$. The two patches cover $[0,3]$ and $[1,4]$ in the horizontal direction. Their free interior lists are $(x,y)$ and $(z,y)$ respectively. The right patch uses reflected ordering. The overlap multiplicity is two.
 
-$$
+```math
 K=\begin{pmatrix}4&-1&0\\-1&4&-1\\0&-1&4\end{pmatrix},
 \qquad 4u_1-u_2=0,\quad 4u_2-u_1=t,
 \qquad S(t)=(t/15,4t/15).
-$$
+```
 
 [OverlapStencil](OverlapStencil.lean) proves positive definiteness and derives these two local systems from the rows of $K$. An independent [rational P1 assembly](comparison.py) checks the matrix and both local rows directly from the triangles. Geometry and element integration are outside the Lean statement.
 
@@ -69,10 +69,10 @@ $$
 
 Eliminating the two interiors gives $(N+D)z=f$, with $N$ positive definite and $D$ positive semidefinite. Write $Q_N(v)=v^\top Nv$, $T=N^{-1}(N+D)$ and $r=N^{-1}((N+D)x-f)$. Let $a,b$ be the extreme generalized eigenvalues of $(N+D,N)$, so $1\le a\le b$. Set
 
-$$
+```math
 \omega=\frac2{a+b},\quad B=\omega T,\quad
 \rho=\frac{b-a}{b+a},\qquad Q_N(r-p)\le d\,Q_N(r).
-$$
+```
 
 The proposal $p$ can depend on the current iterate. A trial update $x-t\omega p$ has preconditioned residual $r-tBp$. [LineFit.sharp](LineFit.lean) proves the following equivalence for fixed $a,b$ and nonnegative $d$.
 
@@ -110,9 +110,9 @@ For a sequence of square transfer problems with possibly changing finite dimensi
 
 For a fixed invertible transfer $P=A^{-1}C$ and one measurement $y$ of the residual $r$, the sufficient relative observation test is
 
-$$
+```math
 Q_A(Pr-y)\le\beta^2 d\,Q_N(r).
-$$
+```
 
 [CoupledSearch.via_transfer](CoupledSearch.lean) shows that $p=P^{-1}y$ meets the direction criterion. It requires the source norm to use the receiving Schur matrix $N$. Converting an unrelated mass norm into that norm may introduce mesh-dependent constants. The theorem does not certify a trained model or bound the gain for every geometry.
 
@@ -128,9 +128,9 @@ We transform by a Cholesky factor of $N$ so that Euclidean least squares has the
 
 | Interior rows | Fixed D–N | Checked line | Checked window | GMRES(5) | Window relative energy error |
 |---:|---:|---:|---:|---:|---:|
-| 8 | 82 | 76 | 25 | 13 | $5.71\,10^{-10}$ |
-| 16 | 82 | 80 | 34 | 15 | $5.48\,10^{-10}$ |
-| 32 | 82 | 80 | 36 | 17 | $2.58\,10^{-10}$ |
+| 8 | 82 | 76 | 25 | 13 | $`5.71\,10^{-10}`$ |
+| 16 | 82 | 80 | 34 | 15 | $`5.48\,10^{-10}`$ |
+| 32 | 82 | 80 | 36 | 17 | $`2.58\,10^{-10}`$ |
 
 The counts denote outer updates for the first three methods and inner Krylov steps for restarted GMRES. Their costs differ. The tests give neither a runtime comparison nor a mesh-independent convergence proof. The measured endpoints come from dense eigenvalue calculations without certified rounding bounds.
 

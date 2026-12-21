@@ -21,7 +21,7 @@ Ku+B^T\lambda=f,\qquad Bu=g.
 The saddle system is solvable exactly when $g$ lies in the range of $B$ and $f$ annihilates $\ker K\cap\ker B$. To see this, test the homogeneous first equation by the displacement. Its energy vanishes, hence it lies in $\ker K$. What remains of the multiplier lies in $\ker B^T$. The symmetric block matrix has range equal to the orthogonal complement of this kernel. This proves both directions of `saddle_iff`. Only the common displacement kernel matters for uniqueness of the displacement. Redundant rows can prevent uniqueness of the multiplier.
 
 * **Repair a displacement.** For a candidate $v$, solve $BB^T t=Bv-g$ and put $w=v-B^Tt$. Feasibility makes this consistent even if rows repeat. The correction is orthogonal to every allowed displacement difference. For each feasible $x$,
-  $\|v-x\|_2^2=\|v-w\|_2^2+\|w-x\|_2^2$.
+  $`\|v-x\|_2^2=\|v-w\|_2^2+\|w-x\|_2^2`$.
   Thus the repair is unique and is invariant under every representation of the same affine feasible set. The Euclidean metric on displacement coordinates stays fixed.
 * **Repair a force.** Let the columns of $Z$ span exactly $\ker K$ and put $C=BZ$. A field $z$ with $Kz+B^T\mu=f$ exists exactly when $C^T\mu=Z^Tf$. Apply the first repair with operator $C^T$ and target $Z^Tf$ to any multiplier guess. The load test above is precisely feasibility of this coarse constraint. Local Neumann solves then produce $z$, up to null modes. Neither repair needs full rank. The chosen nearest multiplier does depend on the multiplier metric.
 
@@ -41,13 +41,13 @@ The upper bound on $E_p$ is sharp exactly when $Kz=Ku$ (`gap_sharp`). One can al
 \frac{(\sqrt A-\sqrt G)^2}{4}\le Q(v-u)\le\frac{(\sqrt A+\sqrt G)^2}{4}.
 ```
 
-Choose $w$ as the nearest feasible field to $v$. Add $\beta\|v-w\|_2^2$ to all three expressions with a fixed $\beta>0$ in consistent stiffness units. The middle quantity vanishes exactly when $v-u\in\ker K\cap\ker B$. Thus it detects every displacement error exactly when the common kernel is trivial (`separates_iff`). An upper bound on this quantity is a sufficient stopping test. A large upper bound alone cannot prove failure.
+Choose $w$ as the nearest feasible field to $v$. Add $`\beta\|v-w\|_2^2`$ to all three expressions with a fixed $\beta>0$ in consistent stiffness units. The middle quantity vanishes exactly when $v-u\in\ker K\cap\ker B$. Thus it detects every displacement error exactly when the common kernel is trivial (`separates_iff`). An upper bound on this quantity is a sufficient stopping test. A large upper bound alone cannot prove failure.
 
-**Negative control.** Translate a floating strip by one unit along $x$ starting from equilibrium. This preserves its force equations and gives zero energy error. In each 2D mesh below $\|Bv\|_2^2=3$. Replacing $B$ by the stack of $B$ and $2B$ raises this value to $15$ while the squared nearest displacement correction stays $3/2$. In 3D the three corresponding values are $4,20,2$. The general witness is `rigid_witness`. If the structure is globally unanchored, a common rigid motion is intrinsically undetectable by this test.
+**Negative control.** Translate a floating strip by one unit along $x$ starting from equilibrium. This preserves its force equations and gives zero energy error. In each 2D mesh below $`\|Bv\|_2^2=3`$. Replacing $B$ by the stack of $B$ and $2B$ raises this value to $15$ while the squared nearest displacement correction stays $3/2$. In 3D the three corresponding values are $4,20,2$. The general witness is `rigid_witness`. If the structure is globally unanchored, a common rigid motion is intrinsically undetectable by this test.
 
 ### What a zero projected jump means
 
-Project $Bz-g$ orthogonally onto $\ker C^T$, obtaining $d$. Then $d^T(Bz-g)=\|d\|_2^2$. Adding any local rigid mode leaves $d$ unchanged. The part removed is $Ct$, so subtract $Zt$ from $z$ to leave precisely the jump $d$. For balanced $z$ and a solution $u$,
+Project $Bz-g$ orthogonally onto $\ker C^T$, obtaining $d$. Then $`d^T(Bz-g)=\|d\|_2^2`$. Adding any local rigid mode leaves $d$ unchanged. The part removed is $Ct$, so subtract $Zt$ from $z$ to leave precisely the jump $d$. For balanced $z$ and a solution $u$,
 
 ```math
 d=0 \ \Longleftrightarrow\ \exists x\in\ker K:\ z-x\text{ solves the saddle problem}

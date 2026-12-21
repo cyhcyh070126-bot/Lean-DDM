@@ -77,7 +77,7 @@ A call is one evaluation of the already condensed reference action $Dx$ during t
 | Project onto last three inputs | 376 / 1,079 | 376 / 1,079 | **356 / 1,095** |
 | Project onto last seven inputs | 376 / 1,079 | 376 / 1,079 | **356 / 1,095** |
 
-Projection minimizes $\|x-W\theta\|_N$ over stored columns using a Cholesky factor and a least-squares cutoff of $10^{-10}$. The same coefficients multiply the stored actions. With no columns, use zero. Only a reference call adds a column.
+Projection minimizes $`\|x-W\theta\|_N`$ over stored columns using a Cholesky factor and a least-squares cutoff of $10^{-10}$. The same coefficients multiply the stored actions. With no columns, use zero. Only a reference call adds a column.
 
 - **History.** With neural increments, rescaling the last column alone saved 29 calls. Allowing three columns saved another 116. In that second comparison 88 cases saved one, 14 saved two and 18 tied.
 - **Predictor.** With three columns and the same two-term bound, neural and linear increments tied on calls and updates in all 120 pairs. Their final query decisions differed in three cases. With the unchanged last input, the neural rule saved one call in eight pairs relative to the sharper tangent rule. For example, seed 617, unit scale and mixed load took four versus five calls.

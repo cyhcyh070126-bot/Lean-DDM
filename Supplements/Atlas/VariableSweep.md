@@ -18,21 +18,21 @@ $$
 
 The Lean statement uses two assumptions from `DDM.InexactXZ` in the [classical source](../../README.md).
 
-1. `Valid` supplies $K_r=J_r^*$ and $J_r x-x\in W_{i_r}$. For the orthogonal projector $P_r$ onto that space, each map satisfies $\|J_r x-(I-P_r)x\|^2\leq\theta_r\|P_r x\|^2$ with $0\leq\theta_r<1$.
+1. `Valid` supplies $K_r=J_r^*$ and $J_r x-x\in W_{i_r}$. For the orthogonal projector $P_r$ onto that space, each map satisfies $`\|J_r x-(I-P_r)x\|^2\leq\theta_r\|P_r x\|^2`$ with $0\leq\theta_r<1$.
 2. `Budget` supplies **one finite $C\geq1$ for all sweeps**. For each $u$ one can choose $z_r\in W_{i_r}$ and states $u_1=u$, $u_{m+1}=0$ such that
 
-$$
+```math
 u_r=(I-K_rJ_r)z_r+K_ru_{r+1},\qquad
 \sum_{r=1}^m(\|z_r\|^2-\|J_rz_r\|^2)\leq C\|u\|^2.
-$$
+```
 
-By `InexactXZ.norm_iff` the budget bounds $\|S_n\|$ by $q=\sqrt{1-1/C}<1$. Under these hypotheses `limit_iff` proves
+By `InexactXZ.norm_iff` the budget bounds $`\|S_n\|`$ by $q=\sqrt{1-1/C}<1$. Under these hypotheses `limit_iff` proves
 
 $$
 \boxed{\quad x_n\to0\quad\Longleftrightarrow\quad D_n\to0.\quad}
 $$
 
-**Proof.** Necessity follows from $\|D_n\|\leq\|x_{n+1}\|+q\|x_n\|$. For sufficiency use $\|x_{n+1}\|\leq q\|x_n\|+\|D_n\|$. Fix $\varepsilon>0$ and take $k$ so that $\|D_j\|\leq(1-q)\varepsilon/2$ for $j\geq k$. Then $\|x_{k+r}\|\leq q^r\|x_k\|+\varepsilon/2$ and the first term eventually falls below $\varepsilon/2$. Lean uses `VanishingDefect.tail_zero`. For exact projections, `projection_iff` obtains $C=1+c$ from the classical `XZ.Admissible` condition with common $c$.
+**Proof.** Necessity follows from $`\|D_n\|\leq\|x_{n+1}\|+q\|x_n\|`$. For sufficiency use $`\|x_{n+1}\|\leq q\|x_n\|+\|D_n\|`$. Fix $\varepsilon>0$ and take $k$ so that $`\|D_j\|\leq(1-q)\varepsilon/2`$ for $j\geq k$. Then $`\|x_{k+r}\|\leq q^r\|x_k\|+\varepsilon/2`$ and the first term eventually falls below $\varepsilon/2$. Lean uses `VanishingDefect.tail_zero`. For exact projections, `projection_iff` obtains $C=1+c$ from the classical `XZ.Admissible` condition with common $c$.
 
 The criterion concerns the signed **vector** $D_n$. For two visits, errors $v$ and $-J_2v$ cancel exactly (`two_visits`). Independently bounding the two norms can miss that cancellation. Computing $D_n$ from a learned solver requires additional information about its reference response.
 

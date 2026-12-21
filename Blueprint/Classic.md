@@ -6,7 +6,7 @@ Consider $u''=f$ on $[0,L]$ with $u(0)=g_0$ and $u(L)=g_L$. Assume a continuous 
 
 ## A. Local Dirichlet problems
 
-Let $p(x)=\int_0^x\int_0^s f(t)\,dt\,ds$. For $l<r$ and data $y,z$, set
+Let $`p(x)=\int_0^x\int_0^s f(t)\,dt\,ds`$. For $l<r$ and data $y,z$, set
 
 $$U_{l,r}(y,z)(x)=p(x)+y-p(l)+(x-l)\frac{z-p(r)-y+p(l)}{r-l}.$$
 
@@ -38,7 +38,7 @@ Prescribe the same trace $t$ on both sides. Write $e=t-u(c)$. The coordinate der
 
 $$J=\frac{L}{c(L-c)}e.$$
 
-The homogeneous corrections $xJ$ and $(L-x)J$ vanish at their exterior endpoints and both have outward derivative $J$ at the interface. Their trace sum is $LJ$. The update $t-\theta LJ$ has factor $1-\theta L^2/[c(L-c)]$. The exact weight is $\theta_*=c(L-c)/L^2$. The strict interval is $(0,2\theta_*)$. Each side has an exterior Dirichlet anchor.
+The homogeneous corrections $xJ$ and $(L-x)J$ vanish at their exterior endpoints and both have outward derivative $J$ at the interface. Their trace sum is $LJ$. The update $t-\theta LJ$ has factor $1-\theta L^2/[c(L-c)]$. The exact weight is $`\theta_*=c(L-c)/L^2`$. The strict interval is $`(0,2\theta_*)`$. Each side has an exterior Dirichlet anchor.
 
 ## F. Dual flux iteration
 
@@ -76,12 +76,12 @@ For $0<b\le a<L$, $1-q=L(a-b)/(a(L-b))$. On the unit interval set $a=(1+d)/2$, $
 
 ## M. Alternating projections without a rate
 
-Following [Bauschke, Matoušková and Reich (2004), p. 721, Theorem 3.1, (8)–(11)](https://www.math.toronto.edu/almut/MAT1000/P1P2-2004.pdf#page=7), take closed subspaces $A,B$ of a real Hilbert space and $T=P_BP_A$. For $x,y\in B$, orthogonality gives $\langle Tx,y\rangle=\langle x,Ty\rangle$ and $\langle Tx,x\rangle=\|P_Ax\|^2\ge\|Tx\|^2$. Move one factor across the inner product and use induction in steps of two with nonexpansiveness to obtain $\langle T^jx,x\rangle\ge\|T^jx\|^2$.
+Following [Bauschke, Matoušková and Reich (2004), p. 721, Theorem 3.1, (8)–(11)](https://www.math.toronto.edu/almut/MAT1000/P1P2-2004.pdf#page=7), take closed subspaces $A,B$ of a real Hilbert space and $T=P_BP_A$. For $x,y\in B$, orthogonality gives $\langle Tx,y\rangle=\langle x,Ty\rangle$ and $`\langle Tx,x\rangle=\|P_Ax\|^2\ge\|Tx\|^2`$. Move one factor across the inner product and use induction in steps of two with nonexpansiveness to obtain $`\langle T^jx,x\rangle\ge\|T^jx\|^2`$.
 
 For $x_n=T^nx_0$ and $m\ge n\ge1$,
-
-$$\|x_m-x_n\|^2\le\|x_n\|^2-\|x_m\|^2.$$
-
+```math
+\|x_m-x_n\|^2\le\|x_n\|^2-\|x_m\|^2.
+```
 Energy decreases to a finite limit, so the orbit is Cauchy. Its limit is fixed by continuity. Equality of projection energies puts it in the intersection. Pairings with vectors in the intersection are preserved, identifying the orthogonal projection. Continuity of $P_A$ gives the intermediate limit.
 
 For $A=U^\perp,B=W^\perp$, this is multiplicative Schwarz error propagation. The limit is the common orthogonal component. No uniform geometric rate follows from this argument.
@@ -89,7 +89,7 @@ For $A=U^\perp,B=W^\perp$, this is multiplicative Schwarz error propagation. The
 ## N. From minimization to correction
 
 [Babuška (1958), pp. 330–332, Theorems 1–2 and corollaries](https://dml.cz/bitstream/handle/10338.dmlcz/100308/CzechMathJ_08-1958-3_2.pdf#page=4) describes a per-vector limit and successive minimizations. For $v\in U$,
-
-$$\|x+v\|^2=\|x-P_U x\|^2+\|P_U x+v\|^2.$$
-
+```math
+\|x+v\|^2=\|x-P_U x\|^2+\|P_U x+v\|^2.
+```
 The unique minimizing update is $x-P_Ux$. Both sequences of alternating minimizers converge to the projection onto $U^\perp\cap W^\perp$. The double-complement rule gives convergence to zero from all initial data iff $\overline{U+W}=H$. Density alone supplies no stable splitting constant. [VonNeumann](../DDM/VonNeumann.lean).

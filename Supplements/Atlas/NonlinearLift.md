@@ -31,21 +31,21 @@ $$
 
 Summing the component inequalities and applying the work identity gives monotonicity of $T$ and a Lipschitz constant $L=9c/8$. For an equilibrium $R(z)=0$, the squared norm expansion and the triangle inequality yield
 
-$$
+```math
 \|u-z\|\le\|R(u)\|\le (1+L)\|u-z\|.
-$$
+```
 
-Accept any field satisfying $\|(I-P)R(u)\|\le\eta\|R(u)\|$, with $\eta\ge0$. Otherwise refresh the local Dirichlet solution at the same trace and check it again. Exact interior equilibrium automatically passes. Stop when $\|R(u)\|\le\varepsilon$. Otherwise choose the next trace by $Pu^+=Pu-PR(u)$. Set $q=L+\eta(1+L)<1$. For $e=u-z$, the vector $w=e-PR(u)$ satisfies
+Accept any field satisfying $`\|(I-P)R(u)\|\le\eta\|R(u)\|`$, with $\eta\ge0$. Otherwise refresh the local Dirichlet solution at the same trace and check it again. Exact interior equilibrium automatically passes. Stop when $`\|R(u)\|\le\varepsilon`$. Otherwise choose the next trace by $Pu^+=Pu-PR(u)$. Set $q=L+\eta(1+L)<1$. For $e=u-z$, the vector $w=e-PR(u)$ satisfies
 
-$$
+```math
 w=-(T(u)-T(z))+(I-P)R(u),\qquad \|w\|\le q\|e\|.
-$$
+```
 
 The interior part of $w$ equals that of $e$, and its trace part equals $P(u^+-z)$. Orthogonality therefore gives
 
-$$
+```math
 \|P(u^+-z)\|^2 + (1-q^2)\|u-z\|^2 \le \|P(u-z)\|^2.
-$$
+```
 
 Thus the next squared trace error is at most $q^2$ times the current one. The same estimate forces the accepted full-field error and residual to vanish. Every positive tolerance has a finite first hit. This argument permits a different predictor or local solve at every step. The [combined theorem](NonlinearLift.lean#L261) retains the step and admissibility conditions explicitly.
 
@@ -61,20 +61,20 @@ The proof uses the [scalar secant identity](NonlinearLift.lean#L14), [work and n
 
 The linear harmonic extension already accounts for the first-order response. How large can the remaining interior correction be? For $d_i\ge d_0>0$,
 
-$$
+```math
 |\chi_{d_i}(s)|\le |s|^3/d_0^2,\qquad
 \|T(v)\|\le (c/d_0^2)\|v\|^3.
-$$
+```
 
 The second inequality follows by bounding each $|(Gv)_i|^2$ by the squared field norm, summing squares of the components and using the assembly bound. Take a harmonic field $x=Px$ and an equilibrated field $w$ at the same trace and with no interior load. Then $w-x=-(I-P)T(w)$. By nonexpansiveness,
 
-$$
+```math
 (1-L)\|w-x\|\le\|T(x)\|\le (c/d_0^2)\|x\|^3.
-$$
+```
 
 Dividing by the trace norm and taking the limit gives zero derivative of the interior correction at the origin. The constant need not be uniform under refinement.
 
-For a global solution, $T(0)=0$ and the residual estimate at the origin gives $\|z\|\le\|f\|$. Since $z-f=-T(z)$, the full deviation from the reference linear solve obeys $\|z-f\|\le(c/d_0^2)\|f\|^3$ without the contraction restriction when a solution is given.
+For a global solution, $T(0)=0$ and the residual estimate at the origin gives $`\|z\|\le\|f\|`$. Since $z-f=-T(z)$, the full deviation from the reference linear solve obeys $`\|z-f\|\le(c/d_0^2)\|f\|^3`$ without the contraction restriction when a solution is given.
 
 Lean checks the [component estimate](SmallLoad.lean#L14), [field bound](SmallLoad.lean#L27), [prescribed-trace conclusion](SmallLoad.lean#L71) and [load bound](SmallLoad.lean#L85). The derivative statement is a consequence explained here. These inequalities motivated removing a linear skip from the predicted correction. They do not imply that this change saves any solves.
 
@@ -90,7 +90,7 @@ The right flux is linear. For a left component, $d_i^2$ equals triangle area tim
 
 Each model takes seven trace coordinates and predicts 49 interior correction coordinates. A fixed hidden layer computes 256 values $\chi_d(Hx)$. The unconstrained readout is $W_1 x+W_2\chi_d(Hx)$. Its derivative at zero is $W_1$. A second fit omits $W_1x$. Both readouts use ridge regression with penalty $10^{-6}$ and the same 1,024 supervised interior solves per fit pair. Sample directions are normalized Gaussian vectors with log-uniform amplitudes from 0.02 to 5. This is a fixed-grid network using material features. Its training labels come from nonlinear FE solves. The response at a new mesh has not been tested.
 
-For a stored pair $(a,y_a)$ each candidate uses $y_a+p(x)-p(a)$. Only a reference solve changes the anchor. The zero pair is known initially. A Picard correction at trace $x$ replaces $y$ by $-cA^T\chi_d(Ay+Hx)$. Two Picard steps start at zero. The hybrids apply one Picard correction to the network map before differencing. The physical harmonic control keeps the stored interior correction unchanged. On failure, Newton starts from the candidate and solves at the same trace. Its internal tolerance is $3\times10^{-14}(1+\|x\|)$. All accepted states must satisfy the relative interior test. The outer stopping threshold is $10^{-6}\|f\|$.
+For a stored pair $(a,y_a)$ each candidate uses $y_a+p(x)-p(a)$. Only a reference solve changes the anchor. The zero pair is known initially. A Picard correction at trace $x$ replaces $y$ by $-cA^T\chi_d(Ay+Hx)$. Two Picard steps start at zero. The hybrids apply one Picard correction to the network map before differencing. The physical harmonic control keeps the stored interior correction unchanged. On failure, Newton starts from the candidate and solves at the same trace. Its internal tolerance is $`3\times10^{-14}(1+\|x\|)`$. All accepted states must satisfy the relative interior test. The outer stopping threshold is $`10^{-6}\|f\|`$.
 
 ## Study sequence
 

@@ -78,7 +78,7 @@ Use a common list of free nodes. Write $A$ for the target mass, $B$ for the sour
 ```math
 \beta^2=\inf_{x\ne0}\frac{x^\top G x}{x^\top B x},
 \qquad
-s\le\beta^2\ \Longleftrightarrow\
+s\le\beta^2\ \Longleftrightarrow\enspace
 \forall x\ne0,\ \exists y\ne0,\quad
 s(y^\top A y)(x^\top Bx)\le(y^\top Cx)^2.
 ```

@@ -35,7 +35,7 @@ The extrema range over the indicated trial and test spaces, with positive masses
 \boxed{\quad\beta_{L,N}^2\le\frac{85}{16(6N^2+1)} < \frac{1}{N^2}.\quad}
 ```
 
-For the exact variational projection $P=A^{-1}C$ on the free degrees of freedom, the supremum for a fixed trial is $\|Pq\|_A/\|q\|_B$ by Cauchy–Schwarz and testing with $Pq$ when nonzero. Restricting tests can only reduce the supremum. No conclusion about the rank of each finite global matrix follows just from this upper bound.
+For the exact variational projection $P=A^{-1}C$ on the free degrees of freedom, the supremum for a fixed trial is $`\|Pq\|_A/\|q\|_B`$ by Cauchy–Schwarz and testing with $Pq$ when nonzero. Restricting tests can only reduce the supremum. No conclusion about the rank of each finite global matrix follows just from this upper bound.
 
 ### From one cell to the entire grid
 
@@ -46,11 +46,11 @@ For ordered triangle values $(a,b,c,ab,bc,ca)$, the mean product uses the matrix
 ```math
 \frac{1}{180}
 \begin{pmatrix}
-6&-1&-1&0&-4&0\\
--1&6&-1&0&0&-4\\
--1&-1&6&-4&0&0\\
-0&0&-4&32&16&16\\
--4&0&0&16&32&16\\
+6&-1&-1&0&-4&0\\[0pt]
+-1&6&-1&0&0&-4\\[0pt]
+-1&-1&6&-4&0&0\\[0pt]
+0&0&-4&32&16&16\\[0pt]
+-4&0&0&16&32&16\\[0pt]
 0&-4&0&16&16&32
 \end{pmatrix}.
 ```
@@ -68,8 +68,8 @@ For the local mass matrices $A_0,B_0,C_0$, [the cell split](#crossedcell-graph) 
 ```math
 \begin{aligned}
 v^\top C_0 w &= \frac{y(v_d-v_c)-x(v_a-v_b)}{60}
-             +(y-x)v^\top A_0 p,\\
-p^\top A_0 p &=17/960,\\
+             +(y-x)v^\top A_0 p,\\[0pt]
+p^\top A_0 p &=17/960,\\[0pt]
 w^\top B_0 w &=x^2/12+xy/30+y^2/12 .
 \end{aligned}
 ```
@@ -87,41 +87,41 @@ Sum the nonnegative target masses of $v-s(a_{j+1}-a_j)p$ cell by cell for arbitr
 
 The previous bound works for arbitrary aspect ratios of the **array**. On an $N$ by $N$ array the axial witness is more strongly attenuated than that estimate suggests. Let $v_{ij}$ be vertex test values and $h_{ij}$ the midpoint values on vertical edges. Put $\delta_j=a_{j+1}-a_j$ and $D=\sum_j\delta_j^2=N(N^2-1)/3$. When both tests and trials vanish at the two horizontal ends, [Cancellation.twice](#cancellation-graph) gives
 
-$
+```math
 120v^\top Cq =
 2\sum_{i,j=0}^{N-1}v_{i+1,j}
 +\sum_{j=0}^{N-1}\delta_j
 \left[(v_{Nj}-2h_{Nj})-(v_{0j}-2h_{0j})\right].
-$
+```
 
 Indeed $120v^\top A_0p=v_c-v_a+2v_h-2v_f$ in local notation. Summation by parts uses $\delta_j-\delta_{j+1}=2$. The lateral boundary term survives. Set all test coefficients to zero except $h_{0j}=\delta_j$. This test has mass $4D/45$ and pairing $D/60$. Conversely Cauchy–Schwarz on the three sums and local nodal control give a squared pairing at most $3(N^2+D)v^\top Av/20$. For this **particular** axial trial, [SideEstimate.sandwich](#sideestimate-graph) proves the two sides of
 
-$
+```math
 \frac{1}{8N^3}\le\frac{\|Pq\|_A^2}{\|q\|_B^2}\le\frac{45}{2N^3}.
-$
+```
 
 This lower bound cannot be transferred to the infimum over trials. To see why, take $N\ge3$ and use the quartic sequence
 
-$
+```math
 w_i=i(i+1)(N-i)(N-1-i),\quad d_i=w_{i+1}-w_i,\quad k_i=d_{i-1}-d_i,\quad d_{-1}=0.
-$
+```
 
 Put $w_iw_j$ at each vertex, minus one half of the endpoint mean at each edge midpoint, and the mean of the four vertices at the centre. Denote this second trial by $Q$. Two consecutive zeros at each end of the extended sequence remove boundary terms in both directions. With $W=\sum_{i=0}^{N-1}w_i^2$ and $K=\sum_{i=0}^{N-1}k_i^2$, [Envelope](#envelope-graph) proves $W>0$, $N^4K\le1600W$ and $(\sum_i d_i^2)^2\le WK$. For example, with $F=N(N^2-1)(N^2-4)$, the exact sums are $\sum_i w_i=F/30$ and $K=4F/5$. The last inequality follows from $\sum_i d_i^2=\sum_i w_i k_i$.
 
 For any continuous test, including free-end tests, [Taper](#taper-graph) expands the mixed cell polynomial and cancels two flux differences. Inside the sum $v_a,\ldots,v_o$ are local coefficients of cell $(i,j)$.
 
-$
+```math
 \begin{aligned}
-720v^\top CQ&=\sum_{ij}\left[6w_i k_j v_b+6k_i w_j v_d+d_i d_j Z(v)\right],\\
+720v^\top CQ&=\sum_{ij}\left[6w_i k_j v_b+6k_i w_j v_d+d_i d_j Z(v)\right],\\[0pt]
 Z(v)&=3v_a-7v_b+15v_c-7v_d+4(v_e+v_f+v_g+v_h+v_o).
 \end{aligned}
-$
+```
 
 The remaining terms are bounded by Cauchy–Schwarz and local mass estimates. [MixedBound](#mixedbound-graph) proves $(v^\top CQ)^2\le WK v^\top Av$ and $Q^\top BQ\ge W^2/180$. Consequently
 
-$
+```math
 \boxed{\quad\beta_{N,N}^2\le\frac{288000}{N^4}.\quad}
-$
+```
 
 The constant is conservative. This improves the asymptotic power and does not determine the exact smallest singular value. `sharp.py` independently applies the assembled cross-mass, checks the telescoped formula on the retained rows, and compares the two trials with the smallest mass-normalized singular value for clamped tests and trials.
 
@@ -136,23 +136,23 @@ The constant is conservative. This improves the asymptotic power and does not de
 
 The mixed form on a single cell has a nonnegative symmetric part with a one-dimensional kernel, as seen from the eight independent squared coordinates of the form in [TraceBlend](#traceblend-graph). Continuity makes it possible to control that kernel. Write $M=v^\top A_0 v$ and $Z=v^\top C_0v$ on one cell. An exact rational factorization gives
 
-$
+```math
 3M+(v_d-v_a)^2\le240Z+v_a^2,\qquad (v_d-v_a)^2\le240Z.
-$
+```
 
 The first inequality follows by expanding the nine squares in [Anchored.local_identity](#anchored-graph). The file `factor.py` reconstructs these squares by rational $LDL^\top$ factorization. Lean checks the identity with the displayed coefficients. The second inequality follows by grouping squares in [TraceBlend](#traceblend-graph). No numerical eigenvalue bound is used.
 
 At the left vertices of a column take the sequence $x_j$ with $x_0=0$. Telescope the increments from the bottom and apply Cauchy–Schwarz to each prefix, bounding its energy by the full sum. This gives $\sum_{j<N} x_j^2\le N^2\sum_{j<N}(x_{j+1}-x_j)^2$. Sum the first local inequality over a column. The right side after moving the differences is at most $240\sum Z+(N^2-1)\sum(v_d-v_a)^2\le240N^2\sum Z$. Summing over columns proves
 
-$
+```math
 q^\top A q\le80N^2 q^\top Cq,\qquad q^\top Bq\le4q^\top Aq.
-$
+```
 
 Test against the same nodal vector. The lower bound holds for any number of columns and for either test convention. Combining on square arrays with the two-direction trial gives [Anchored.optimal_order](#anchored-graph) for $N\ge3$.
 
-$
+```math
 \boxed{\qquad\frac{1}{160N^2}\le\beta_{N,N}\le\frac{\sqrt{288000}}{N^2}.\qquad}
-$
+```
 
 This resolves the power of $N$ for this grid and these spaces. The constants are not sharp. The proof uses clamping of the trial and the two fixed diagonal orientations. Changing the trace degrees, multiplier space or boundary conditions requires a new argument.
 
@@ -173,7 +173,7 @@ q^\top A P_t q\ge t q^\top Aq,\qquad
 \boxed{\quad\|P_t q\|_A\ge(t/2)\|q\|_B.\quad}
 ```
 
-Lean proves the squared pairing bound and produces the admissible test. The norm form above follows by Cauchy–Schwarz. The result controls loss of information in these two spaces. It gives no optimal mixing parameter or universal PDE error estimate. Orthogonal projection also minimizes target mismatch. For any fixed trace, the extra squared mismatch of the blend equals $t^2\|(I-P)q\|_A^2$ by orthogonality in the target space. The cost of extra stability is therefore measurable.
+Lean proves the squared pairing bound and produces the admissible test. The norm form above follows by Cauchy–Schwarz. The result controls loss of information in these two spaces. It gives no optimal mixing parameter or universal PDE error estimate. Orthogonal projection also minimizes target mismatch. For any fixed trace, the extra squared mismatch of the blend equals $`t^2\|(I-P)q\|_A^2`$ by orthogonality in the target space. The cost of extra stability is therefore measurable.
 
 The `waves.py` sweep uses $N=2,4,8,12,16,24,32,48,64,79$ and $L=\max(1,\operatorname{round}(49N/79))$. At $N=79$ the witness has projection ratio 0.001699 with free tests and 0.001363 with the end constraint. Its proved upper bound is 0.011911. The separate sinusoidal probe on the tube appears [below](#the-two-interface-meshes).
 
@@ -237,7 +237,7 @@ The second assumption rules out a free zero-strain trace. It is a joint conditio
 ```math
 \begin{aligned}
 H_i&=-(G_i^\top G_i)^{-1}G_i^\top T_i,&
-D_i&=G_i H_i+T_i,\\
+D_i&=G_i H_i+T_i,\\[0pt]
 K_0&=\sum_i D_i^\top D_i,&
 R^\top K_0 R&=I,\qquad B_i=D_iR.
 \end{aligned}
@@ -245,7 +245,7 @@ R^\top K_0 R&=I,\qquad B_i=D_iR.
 
 The columns of $D_i$ are orthogonal to the interior gradients. The stacked map has trivial kernel by the joint assumption. An orthonormal basis of its range yields an invertible $R$ in [HarmonicBasis](#harmonicbasis-graph). [RawMesh](#rawmesh-graph) also constructs finite interior frame bounds from a left inverse. They may depend on the mesh. No uniform bound on the condition number of $G_i$ in nodal coordinates is used.
 
-Write $x=Ry$ and physical interior variables as $H_i x+u_i$. The field is $d_i(y,u_i)=G_i u_i+B_i y$. In these coordinates $\sum_i\|B_i y\|^2=\|y\|^2$. The Euclidean trace error is exactly the physical error measured in $K_0$. The code uses the inverse transpose of the Cholesky factor. A normalized residual step maps back to a physical step using $RR^\top=K_0^{-1}$. A fixed contraction factor here does **not** imply bounded cost of applying that inverse or a rate for an unpreconditioned Euclidean iteration.
+Write $x=Ry$ and physical interior variables as $H_i x+u_i$. The field is $d_i(y,u_i)=G_i u_i+B_i y$. In these coordinates $`\sum_i\|B_i y\|^2=\|y\|^2`$. The Euclidean trace error is exactly the physical error measured in $K_0$. The code uses the inverse transpose of the Cholesky factor. A normalized residual step maps back to a physical step using $RR^\top=K_0^{-1}$. A fixed contraction factor here does **not** imply bounded cost of applying that inverse or a rate for an unpreconditioned Euclidean iteration.
 
 ### Constitutive assumptions
 
@@ -280,7 +280,7 @@ An exact local displacement solves $G_i^\top \sigma_i(d_i)=0$. Let $y_*$ denote 
 
 ```math
 \begin{aligned}
-e &= y-y_*, & v&=\sum_i B_i^\top p_i-f_0,\\
+e &= y-y_*, & v&=\sum_i B_i^\top p_i-f_0,\\[0pt]
 d &= (d_i(y,u_i)-d_i^*)_i, &
 g&=(\sigma_i(d_i(y,u_i))-p_i)_i,\qquad s=(p_i-\sigma_i(d_i^*))_i .
 \end{aligned}
@@ -310,7 +310,7 @@ For $r\le c<m$, accept a continuing step when
 (m+c)\|g\|\le(c-r)\|v\|.
 ```
 
-Indeed $\|v\|\le(m+r)\|d\|+\|g\|$ gives $\|g\|\le(c-r)\|d\|$. This enlarges the centered radius to $c$ before the projection to the interface. Thus
+Indeed $`\|v\|\le(m+r)\|d\|+\|g\|`$ gives $`\|g\|\le(c-r)\|d\|`$. This enlarges the centered radius to $c$ before the projection to the interface. Thus
 
 ```math
 (m-c)\|d\|\le\|v\|\le(m+c)\|e\|,\qquad
@@ -342,26 +342,26 @@ p_i=h_i-G_i w_i,\qquad
 u_i^+=u_i-w_i/m.
 ```
 
-The new strain equals the old strain minus $g_i/m$. The previous $p_i$ remains an admissible balanced competitor at the next projection. The best-approximation property of the projection and the centered law yield $\|g^+\|\le(r/m)\|g\|$ in [LocalRepair](#localrepair-graph). This corrects compatible displacements and balances stresses together.
+The new strain equals the old strain minus $g_i/m$. The previous $p_i$ remains an admissible balanced competitor at the next projection. The best-approximation property of the projection and the centered law yield $`\|g^+\|\le(r/m)\|g\|`$ in [LocalRepair](#localrepair-graph). This corrects compatible displacements and balances stresses together.
 
-For a positive absolute budget $\delta$ first stop if $\|v\|+\|g\|\le\delta$. Otherwise check the relative test above. If $r<c<m$, a defect below $(c-r)\delta/[(m+c)+(c-r)]$ suffices for one of the two decisions. This handles $\|v\|=0$ without dividing by it. The strict slack matters for finite local exit.
+For a positive absolute budget $\delta$ first stop if $`\|v\|+\|g\|\le\delta`$. Otherwise check the relative test above. If $r<c<m$, a defect below $(c-r)\delta/[(m+c)+(c-r)]$ suffices for one of the two decisions. This handles $`\|v\|=0`$ without dividing by it. The strict slack matters for finite local exit.
 
-[FiniteExit](#finiteexit-graph) proves first local exit and a finite outer bound. For an initial bound $D\ge\|e_0\|$, the outer budget is met by any $N$ with $2(m+c)(c/m)^N D\le\delta$. [HybridSolve.certified](#hybridsolve-graph) constructs such an execution for arbitrary initializers and memory updates. It uses an infinite recurrence to specify the trajectory and proves a finite certified prefix. The number of local projections can depend on the quality of each guess.
+[FiniteExit](#finiteexit-graph) proves first local exit and a finite outer bound. For an initial bound $`D\ge\|e_0\|`$, the outer budget is met by any $N$ with $2(m+c)(c/m)^N D\le\delta$. [HybridSolve.certified](#hybridsolve-graph) constructs such an execution for arbitrary initializers and memory updates. It uses an infinite recurrence to specify the trajectory and proves a finite certified prefix. The number of local projections can depend on the quality of each guess.
 
 ### Radial saturation and skew response
 
-For a positive radius $a$, set $P_a(z)=z$ when $\|z\|\le a$ and $P_a(z)=az/\|z\|$ otherwise. The residual $z-P_a(z)$ has nonpositive pairing with $y-P_a(z)$ for every point $y$ in the ball. Apply this normal inequality twice with the two outputs as comparison points and add. The result $\|\Delta P_a\|^2\le\langle\Delta z,\Delta P_a\rangle$ passes to stacks with different radii. [RadialLaw.centered_blocks](#radiallaw-graph) gives the centered estimate for $(m-r)z+2r P_a(z)$. It permits a change of branch and a change of direction in the same increment. This is a memoryless constitutive example. A path-dependent plastic return map would need an evolution law and extra state estimates.
+For a positive radius $a$, set $P_a(z)=z$ when $`\|z\|\le a`$ and $`P_a(z)=az/\|z\|`$ otherwise. The residual $z-P_a(z)$ has nonpositive pairing with $y-P_a(z)$ for every point $y$ in the ball. Apply this normal inequality twice with the two outputs as comparison points and add. The result $`\|\Delta P_a\|^2\le\langle\Delta z,\Delta P_a\rangle`$ passes to stacks with different radii. [RadialLaw.centered_blocks](#radiallaw-graph) gives the centered estimate for $(m-r)z+2r P_a(z)$. It permits a change of branch and a change of direction in the same increment. This is a memoryless constitutive example. A path-dependent plastic return map would need an evolution law and extra state estimates.
 
 ### Which accelerated steps are safe
 
 In normalized coordinates an accelerator proposes $s$ and the next point is $y'=y-s$. Fix $c/m\le\theta<1$. Two tests have different costs.
 
-1. **Before solving at the trial point.** Require $\|v-ms\|+c\|s\|\le\theta\|v\|$. [Inversion.ptolemy](#inversion-graph) implies
-   $\|v\|\|e-s\|\le\|e\|\|v-ms\|+\|s\|\|v-me\|$.
-   The centered bound gives $\|e-s\|\le\theta\|e\|$ when $v\ne0$. For $v=0$ both $e$ and the allowed $s$ vanish. [SafeStep](#safestep-graph) proves that $s=v/m$ always passes.
+1. **Before solving at the trial point.** Require $`\|v-ms\|+c\|s\|\le\theta\|v\|`$. [Inversion.ptolemy](#inversion-graph) implies
+   $`\|v\|\|e-s\|\le\|e\|\|v-ms\|+\|s\|\|v-me\|`$.
+   The centered bound gives $`\|e-s\|\le\theta\|e\|`$ when $v\ne0$. For $v=0$ both $e$ and the allowed $s$ vanish. [SafeStep](#safestep-graph) proves that $s=v/m$ always passes.
 2. **After evaluating a trial.** For balanced stresses at the trial point compute $v',g'$. Accept if
-   $(1+\theta)(\|v'\|+\|g'\|)\le\theta(m-r)\|s\|$.
-   The error certificate bounds $(1+\theta)\|e'\|$ by $\theta\|s\|$. Use $\|s\|\le\|e\|+\|e'\|$ to obtain the same contraction. An already certified terminal point can be returned directly.
+   $`(1+\theta)(\|v'\|+\|g'\|)\le\theta(m-r)\|s\|`$.
+   The error certificate bounds $`(1+\theta)\|e'\|`$ by $`\theta\|s\|`$. Use $`\|s\|\le\|e\|+\|e'\|`$ to obtain the same contraction. An already certified terminal point can be returned directly.
 
 [TrialAudit.terminates](#trialaudit-graph) covers histories that alternate the two tests, provided every continuing state satisfies the relative defect test. The accelerator can use arbitrary memory. The policy always has a backup, and a sufficiently small geometric error implies termination. Nothing here requires the unguarded extrapolation itself to converge.
 
@@ -383,7 +383,7 @@ The training loss is the mean squared weighted strain error divided sample by sa
 
 ### Four stopping rules
 
-On $n=4,8,12,16,24,32,48,64$ use a smooth load, its negative, a shifted load and $K_0$ applied to a rough trace. Normalize errors and indicators by $\|R^\top f\|$. The target full strain error is $10^{-6}$ in these units. The first lifting rule linearly interpolates the two traces across the strip. All procedures start from the zero trace. `coupled.py` checks every final error against the uncondensed reference.
+On $n=4,8,12,16,24,32,48,64$ use a smooth load, its negative, a shifted load and $K_0$ applied to a rough trace. Normalize errors and indicators by $`\|R^\top f\|`$. The target full strain error is $10^{-6}$ in these units. The first lifting rule linearly interpolates the two traces across the strip. All procedures start from the zero trace. `coupled.py` checks every final error against the uncondensed reference.
 
 | Procedure | Runs | Stopped | Met strain target | Median error | Maximum error |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -392,7 +392,7 @@ On $n=4,8,12,16,24,32,48,64$ use a smooth load, its negative, a shifted load and
 | Balanced neural stress and residual | 96 | 96 | 0 | 0.0306 | 1.2314 |
 | Relative check with FE fallback | 96 | 96 | 96 | $7.37\times10^{-7}$ | $9.80\times10^{-7}$ |
 
-The raw run uses the reaction from the unbalanced constitutive stress. The balanced run uses the projected stress but ignores its defect at exit. The guard requires $\|g\|\le\|v\|/8$, giving $c=10/7$ and a certified contraction factor $5/7$. It stops on the bound $\|v\|/(2-c)$ with $c=1$ for a full FE solve. Out of 1,912 inspected neural states, 208 passed directly, including 96 zero initial states. **1,704 required a full local FE fallback.** The success rate of the error test alone would obscure that cost.
+The raw run uses the reaction from the unbalanced constitutive stress. The balanced run uses the projected stress but ignores its defect at exit. The guard requires $`\|g\|\le\|v\|/8`$, giving $c=10/7$ and a certified contraction factor $5/7$. It stops on the bound $`\|v\|/(2-c)`$ with $c=1$ for a full FE solve. Out of 1,912 inspected neural states, 208 passed directly, including 96 zero initial states. **1,704 required a full local FE fallback.** The success rate of the error test alone would obscure that cost.
 
 A separate diagnostic uses opposite unresolved traces at $n=32$. Their 30 sensor values agree exactly. The prescribed lifts may differ, but the learned corrections coincide. By the triangle inequality one correction error must reach at least half the separation of the true corrections. The lower bound is 17.8225 in absolute weighted strain units and the observed errors are 17.8456 and 17.8538. This construction depends on the sensor map and on the lift.
 
@@ -402,7 +402,7 @@ A separate diagnostic uses opposite unresolved traces at $n=32$. Their 30 sensor
 
 **Figure 5.** Panel (a) uses the first lift and 128 held-out traces per grid and spectrum. The bands span three seed medians. Panel (b) counts work in the original 96 learned runs with local repair. Each check includes one reference backsolve. A rejected trial is charged. These counts omit model evaluation, setup, linear algebra outside the checks and wall-clock costs.
 
-Use the preceding repaired field plus either the difference of two predictions or the harmonic lift of the trace increment. Starting from this guess, `repair.py` iterates the local correction to the absolute or relative threshold. It never needs a new nonlinear factorization. In `robust.py` we vary $\eta=\|g\|_{\rm allowed}/\|v\|$ across $1/32,1/16,1/8,3/16,15/64$, using the equivalent product inequality even at zero. There are 96 new load cases, three predictors and five thresholds. All 1,440 runs meet the target, with maximum error $9.68\times10^{-7}$ rounded upward.
+Use the preceding repaired field plus either the difference of two predictions or the harmonic lift of the trace increment. Starting from this guess, `repair.py` iterates the local correction to the absolute or relative threshold. It never needs a new nonlinear factorization. In `robust.py` we vary $`\eta=\|g\|_{\rm allowed}/\|v\|`$ across $1/32,1/16,1/8,3/16,15/64$, using the equivalent product inequality even at zero. There are 96 new load cases, three predictors and five thresholds. All 1,440 runs meet the target, with maximum error $9.68\times10^{-7}$ rounded upward.
 
 For acceleration retain at most eight consecutive differences of normalized states and residuals. Compute
 
@@ -476,7 +476,7 @@ Here $M_\Gamma$ integrates the nodal traction interpolant in the tied calculatio
 
 ### Does the fixed point satisfy the FE equations?
 
-Let $T(x)$ denote the returned exterior trace. We track $\|T(x)-x\|_2/\|x_*\|_2$ and $\|x-x_*\|_2/\|x_*\|_2$, where $x_*$ is the tied FE reference for the given degree. This normalization deliberately uses the known reference for diagnosis. At exit, impose the same candidate $x$ on both FE subdomains, recompute their Dirichlet reactions on free components and report
+Let $T(x)$ denote the returned exterior trace. We track $`\|T(x)-x\|_2/\|x_*\|_2`$ and $`\|x-x_*\|_2/\|x_*\|_2`$, where $`x_*`$ is the tied FE reference for the given degree. This normalization deliberately uses the known reference for diagnosis. At exit, impose the same candidate $x$ on both FE subdomains, recompute their Dirichlet reactions on free components and report
 
 ```math
 \rho_{\rm FE}(x)=

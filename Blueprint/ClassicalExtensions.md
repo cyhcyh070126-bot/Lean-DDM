@@ -6,7 +6,7 @@
 
 Consider closed linear subspaces $A,B$ of a real Hilbert space. Write $J=A\cap B$. The target is the three-way equivalence in [Ciaramella and Gander, Part III, Theorem 2.6, p. 220](https://etna.ricam.oeaw.ac.at/vol.49.2018/pp210-243.dir/pp210-243.pdf#page=11). Closedness of $A+B$ is equivalent both to closedness of $A^\perp+B^\perp$ and to a uniform bound for decompositions of elements of $A+B$.
 
-If the sum is closed, addition from the product with max norm onto the sum is a bounded surjection of Banach spaces. The open mapping theorem provides a decomposition with $\max(\|a\|,\|b\|)\le C\|x\|$. To reverse this, choose the unique first component in $A\cap J^\perp$ by subtracting its projection onto $J$. Its norm can only decrease. Thus addition on this reduced product has an inverse norm bound of $1+C$ on its range. Completeness makes the range closed.
+If the sum is closed, addition from the product with max norm onto the sum is a bounded surjection of Banach spaces. The open mapping theorem provides a decomposition with $`\max(\|a\|,\|b\|)\le C\|x\|`$. To reverse this, choose the unique first component in $A\cap J^\perp$ by subtracting its projection onto $J$. Its norm can only decrease. Thus addition on this reduced product has an inverse norm bound of $1+C$ on its range. Completeness makes the range closed.
 
 For the dual implication take $y\in A^\perp$ perpendicular to $A^\perp\cap B^\perp$. Closedness places $y$ in $A+B$. Choose a bounded split $y=a+b$. For any $z\in B^\perp$,
 

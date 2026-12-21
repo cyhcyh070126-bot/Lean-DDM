@@ -20,10 +20,10 @@ Write $A=M^{-1}K$ for a left-preconditioned operator, $R$ for restriction, $P$ f
 
 In the [proof of Theorem 3, equation (23)](https://doi.org/10.1007/s11075-022-01255-5), the authors describe the columns of the restricted full Arnoldi basis as orthonormal. This does not follow from the span identity. Consider the [four-node system](KrylovTrace.md#exact-restricted-additive-schwarz-on-four-unknowns), now with physical load $f=(2/5,4/5,-2/5,0)^T$ and zero initial iterate. The local solves give
 
-$$
+```math
 r=M^{-1}f=(3/5,4/5,0,0)^T,\qquad
 \|r\|_2^2=1,\qquad \|Rr\|_2^2=9/25.
-$$
+```
 
 Thus $r$ itself is the first full Arnoldi vector and $Rr$ has length $3/5$. Both first Arnoldi steps avoid breakdown. `restricted_column` checks these properties and the span identity at every order. The load in the original four-node comparison has zero omitted entries at the first step and would miss this issue.
 
@@ -39,19 +39,19 @@ $$
 
 For any $\delta\geq 0$, `TraceMetric.transfer` gives the equivalence
 
-$$
+```math
 \begin{aligned}
 \|Re\|^2 &\leq \|Rr-Bz\|^2+\delta^2
-\quad\text{for every } z\in\mathcal K_j(B,Rr)\\
+\quad\text{for every } z\in\mathcal K_j(B,Rr)\\[0pt]
 &\Longleftrightarrow\quad
 |\langle Ce,Cw\rangle|\leq\delta\|Rw\|
 \quad\text{for every }w\in W.
 \end{aligned}
-$$
+```
 
-For $\delta=0$ this tests exact optimality. For $\delta>0$ it bounds the excess of the **squared** residual, with no division by a potentially vanishing $\|Rw\|$.
+For $\delta=0$ this tests exact optimality. For $\delta>0$ it bounds the excess of the **squared** residual, with no division by a potentially vanishing $`\|Rw\|`$.
 
-**Proof.** Full optimality gives $e\perp W$. Hence $\langle Re,Rw\rangle=-\langle Ce,Cw\rangle$. For every nonzero trial image $y=Rw$, optimize the residual along $ty$. Its maximal squared improvement is $|\langle Re,y\rangle|^2/\|y\|^2$. For $y=0$ the improvement is zero. Conversely the stated inequality bounds the improvement along every direction by completing the square. The proof uses `gap_iff`, `omitted`, `near_iff` and the earlier `KrylovTrace.restriction`.
+**Proof.** Full optimality gives $e\perp W$. Hence $\langle Re,Rw\rangle=-\langle Ce,Cw\rangle$. For every nonzero trial image $y=Rw$, optimize the residual along $ty$. Its maximal squared improvement is $`|\langle Re,y\rangle|^2/\|y\|^2`$. For $y=0$ the improvement is zero. Conversely the stated inequality bounds the improvement along every direction by completing the square. The proof uses `gap_iff`, `omitted`, `near_iff` and the earlier `KrylovTrace.restriction`.
 
 **An operator test for fixed $W$.** If $W$ has an orthogonal projection and $J$ is an adjoint of $R$, every $e\perp W$ has $Re\perp RW$ exactly when $JR(W)\subseteq W$. This is `all_errors`. It follows by testing $\langle e,JRw\rangle$ and using $W^{\perp\perp}=W$. Holding $W$ fixed matters because a Krylov space can depend on the load. The test does not assume that the full and reduced objective functions differ by a positive affine transformation.
 
@@ -61,10 +61,10 @@ Take $2m$ interior nodes, $m\geq2$, unit element stiffness, homogeneous exterior
 
 In local coordinates, solving with the three-point stencil subtracts the line $j x_L/L$ from the original field on the left. The other patch subtracts its mirror. `side` and `assemble` derive this result from the earlier uniqueness proof. If $E$ extends two transfer values onto the retained rows by these slopes and $R$ picks the two trace entries, then
 
-$$
+```math
 A=I-ER,\qquad B=I-RE,\qquad RE=\frac{k}{L}
 \begin{pmatrix}0&1\\1&0\end{pmatrix}.
-$$
+```
 
 The Lean fields use two sequences indexed from the two exterior boundaries. The physical norms below sum only the retained rows. The zero boundary row adds nothing. `lifting` produces a homogeneous-boundary field realizing each trace-supported preconditioned load. The results start from the discrete stiffness stencil.
 
@@ -101,10 +101,10 @@ Equal-sign equal loads attain the lower endpoint. Opposite equal loads attain th
 
 Because $L+k\leq3m$ and $H\ge m^3/8$, the ratio is bounded by $72/m$ independently of overlap and of the nonzero load pair. Cauchy–Schwarz gives $G^2\le DS$. Consequently,
 
-$$
+```math
 0\le 1-\frac{\|r-a_FAr\|_2^2}{\|r\|_2^2}
 =\frac{G^2}{(D+HS)S}\le \rho\le \frac{72}{m}.
-$$
+```
 
 The upper bound is useful asymptotically. For small grids use the sharp endpoints. `any_schedule` proves that for **every** admissible sequence of transfer indices and load pairs the step ratio tends to zero while the optimal full squared residual divided by the initial squared residual tends to one. The test loads remain supported on two transfer nodes. This restriction precludes an inference for arbitrary full loads or smooth continuum data.
 

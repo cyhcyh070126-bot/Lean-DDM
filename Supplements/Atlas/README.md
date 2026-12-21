@@ -39,9 +39,9 @@ The [historical notes](../../References/Classical.md) distinguish primary passag
 
 In a real energy space let $P_i$ be the orthogonal projector onto the correction space. Then
 
-$$
+```math
 \|e\|^2=\|(I-P_i)e\|^2+\|P_i e\|^2.
-$$
+```
 
 See [`Projection.energy`](../../DDM/Projection.lean#L64), [`Projection.cea`](../../DDM/Projection.lean#L36) and [`Cyclic.halperin`](../../DDM/Cyclic.lean#L203). The latter concerns convergence of a fixed cyclic product. A uniform geometric bound requires more information. For two spaces [`Sharp.schwarz`](../../Proofs.md?plain=1#L1825) gives the norm distance to the limiting projection after $n+1$ cycles as $c^{2n+1}$ with a least angle bound $c$. The case $c=1$ explains why a strong limit and an operator-norm rate must be distinguished.
 
@@ -49,18 +49,18 @@ See [`Projection.energy`](../../DDM/Projection.lean#L64), [`Projection.cea`](../
 
 [Xu, 1992](../Recovery/Sources.md#xu) organizes parallel and successive corrections. [Xu and Zikatanov, 2002](../Recovery/Sources.md#xz) relate a product norm to the cost of an ordered decomposition. For the exact product with full algebraic sum, [`XZ.identity`](../../DDM/XZ.lean#L333) gives
 
-$$
+```math
 \|S\|^2=1-\frac{1}{1+c_*}.
-$$
+```
 
 The general local-map convention in [`InexactXZ.identity`](../../Proofs.md?plain=1#L8045) absorbs the first $1$ into its cost. [`InexactXZ.exact_budget`](../../Proofs.md?plain=1#L8142) proves the translation. See [`Projection.additive_converge`](../../DDM/Stable.lean#L46) for a parallel correction and [`Many.sequential_bound`](../../DDM/Many.lean#L140) for a successive sweep. In the finite chain model [`Chain.worst_orbit`](../../Proofs.md?plain=1#L7459) exhibits an initial error attaining the decay law. The two-level form in [`Chain.two_bound`](../../Proofs.md?plain=1#L6991) lies between one and two times the energy on the specified mean-zero space. General multilevel estimates still need their own stable decomposition and overlap constants.
 
 **A direct connection to changing solvers.** [The variable-sweep theorem](VariableSweep.md) allows different visit lists, linear reference propagators and realized local errors on successive sweeps. With one common inexact cost bound $C$, the errors satisfy
 
-$$
+```math
 x_{n+1}=S_nx_n+D_n,\quad \|S_n\|^2\leq1-1/C,\qquad
 x_n\to0\ \Longleftrightarrow\ D_n\to0.
-$$
+```
 
 Here $D_n$ sums local errors after transport by the remaining corrections. Run the query below to trace [`VariableSweep.limit_iff`](../../Supplements/Atlas/VariableSweep.lean#L54) through the inexact cost proof to the original energy identity. This proof uses [`InexactXZ.norm_iff`](../../Proofs.md?plain=1#L7926) directly. The exact XZ norm formula is a related result.
 
@@ -76,11 +76,11 @@ $$
 
 For Dirichlet–Neumann iteration let $N$ be positive definite and $D$ positive semidefinite. Let $a,b$ be the attained extreme quotients of $N+D$ relative to $N$. In this orientation, [`SharpDN.convergence_iff`](../../DDM/SharpDN.lean#L198) and [`SharpDN.optimal`](../../DDM/SharpDN.lean#L160) give
 
-$$
+```math
 0<\omega<\frac{2}{b},\qquad
 \omega_*=\frac{2}{a+b},\qquad
 q_*=\frac{b-a}{b+a}.
-$$
+```
 
 For a different exchange law, compare [`Transmission.nn_range`](../../DDM/Transmission.lean#L189) and [`Modes.robin_optimum`](../../DDM/Modes.lean#L83). The model hypotheses change with the transmission conditions. [FETI](https://doi.org/10.1002/nme.1620320604) and [BDDC](https://doi.org/10.1137/S1064827502412887) motivate different constraints and coarse solves. [`Averaging.schur_transfer`](../../Proofs.md?plain=1#L8979) and [`Scaling.certified`](../../Supplements/Schur/README.md#L1827) treat particular component estimates. A complete condition-number theory for general FETI and BDDC discretizations is open in this project.
 

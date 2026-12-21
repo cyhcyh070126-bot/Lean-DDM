@@ -45,8 +45,8 @@ Compute three scalars
 
 ```math
 \begin{aligned}
-A &=2i^Tp-Q_M(i)+Q_W(h),\\
-H &=2j^Tq-Q_M(j)+Q_W(l),\\
+A &=2i^Tp-Q_M(i)+Q_W(h),\\[0pt]
+H &=2j^Tq-Q_M(j)+Q_W(l),\\[0pt]
 F &=i^Tq+j^Tp-i^TMj+h^TWl.
 \end{aligned}
 ```
@@ -90,7 +90,7 @@ For the one-load proof write $\Delta=M-W$ and $z=h'-(1-\alpha)h$. The correction
 Q_\Delta(h)=A-Q_M(i_*)+Q_M(i+h-i_*).
 ```
 
-The surplus identity at $C=2,y=i_*$ gives $A\ge Q_M(i_*)$. For constant $\eta>0$, the excess over the exact local cost decays by at least the factor $1-\eta$ at each step and tends to zero (`excess_limit`).
+The surplus identity at $`C=2,y=i_*`$ gives $`A\ge Q_M(i_*)`$. For constant $\eta>0$, the excess over the exact local cost decays by at least the factor $1-\eta$ at each step and tends to zero (`excess_limit`).
 
 For the signed interval apply the decrease to **all** combined loads. This is where common damping enters. Comparing quadratic coefficients by the discriminant test gives $(F'-F)^2\le (A-A')(H-H')$. The two-component Cauchy inequality then gives
 
@@ -111,7 +111,7 @@ B=0,\quad g=0,\quad C=1,\quad
 p=q=f=\ell=(m,1)^T,\quad w=a=0.
 ```
 
-This is the identity stable decomposition. Both $M$ and $M-I$ are positive definite. The exact solution is $x_*=(m/2,1/m^2)^T$. Both local trials are $tp$ and the corrections are $p-tMp$. Consequently $A=H=F$. The general output theorem applies, and `signed_endpoints` identifies the interval as $[0,A(t)]$ containing $p^Tx_*$.
+This is the identity stable decomposition. Both $M$ and $M-I$ are positive definite. The exact solution is $`x_*=(m/2,1/m^2)^T`$. Both local trials are $`tp`$ and the corrections are $`p-tMp`$. Consequently $`A=H=F`$. The general output theorem applies, and `signed_endpoints` identifies the interval as $`[0,A(t)]`$ containing $`p^Tx_*`$.
 
 Let $E(t)=Q_M(x_*-tp)$. With identity preconditioning, the first CG step from zero is
 

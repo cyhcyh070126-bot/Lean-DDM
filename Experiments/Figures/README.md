@@ -49,8 +49,8 @@ On $[0,2]\times[0,1]$ use a uniform grid of spacing $h=1/M$, where $M=32,64,128$
 ```math
 K_T=\frac12
 \begin{pmatrix}
-2&-1&-1\\
--1&1&0\\
+2&-1&-1\\[0pt]
+-1&1&0\\[0pt]
 -1&0&1
 \end{pmatrix}.
 ```
@@ -99,7 +99,7 @@ For stiffness ratio 3 the signed error factor is $1-4\omega$. The script checks 
 
 ## 4. Exact planar projections and finite truncations
 
-Set $T=(I-P_W)(I-P_U)$ and $t_k=k/\sqrt{1+k^2}$. Projecting directly gives $\|T^n f_k\|=t_k^{2n-1}$ for $n\ge1$. The renderer checks powers of the two-by-two matrices. For $x_K$ proportional to $\sum_{k=1}^K f_k/k$ and normalized to unit length, orthogonality gives
+Set $T=(I-P_W)(I-P_U)$ and $t_k=k/\sqrt{1+k^2}$. Projecting directly gives $`\|T^n f_k\|=t_k^{2n-1}`$ for $n\ge1$. The renderer checks powers of the two-by-two matrices. For $x_K$ proportional to $\sum_{k=1}^K f_k/k$ and normalized to unit length, orthogonality gives
 
 ```math
 \|T^n x_K\|^2=\frac{\sum_{k=1}^K k^{-2} t_k^{4n-2}}{\sum_{k=1}^K k^{-2}},\qquad n\ge1.
@@ -109,7 +109,7 @@ Every finite truncation has a geometric bound. The quantifier over arbitrary nul
 
 ## 5. A fixed-grid learned reaction
 
-The renderer reuses the [experiment code](../trace_operator.py) to assemble the two stiffness matrices and reconstruct the reference field. It refits the same seed and checks the four iteration histories. Panel (b) plots each signed component of $\widehat r(z)-Dz$ as a percentage of $\|Dz\|_2$. Panels (c) and (d) use the stored trajectories. See the [training protocol](../README.md) for residual normalization, fallback decisions, model limitations and tolerances.
+The renderer reuses the [experiment code](../trace_operator.py) to assemble the two stiffness matrices and reconstruct the reference field. It refits the same seed and checks the four iteration histories. Panel (b) plots each signed component of $\widehat r(z)-Dz$ as a percentage of $`\|Dz\|_2`$. Panels (c) and (d) use the stored trajectories. See the [training protocol](../README.md) for residual normalization, fallback decisions, model limitations and tolerances.
 
 ## 6. First step of restricted Schwarz GMRES
 

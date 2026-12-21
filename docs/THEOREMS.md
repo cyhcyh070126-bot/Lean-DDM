@@ -81,7 +81,7 @@ u^+=u+\omega S_o^{-1}\bigl(b-(S_o+S_i)u\bigr).
 
 ## From an inexact solve to a learned response
 
-Let $T$ be a contraction with factor $0\le q<1$ on a complete invariant set in a normed space, with fixed point $x^*$. If $x_{k+1}=T(x_k)+e_k$ remains in that set and $\|e_k\|\le\varepsilon$, the target estimate is
+Let $T$ be a contraction with factor $0\le q<1$ on a complete invariant set in a normed space, with fixed point $x^*$. If $x_{k+1}=T(x_k)+e_k$ remains in that set and $`\|e_k\|\le\varepsilon`$, the target estimate is
 
 ```math
 \|x_k-x^*\|\le q^k\|x_0-x^*\|+\varepsilon\frac{1-q^k}{1-q}.

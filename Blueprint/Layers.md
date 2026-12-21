@@ -17,9 +17,9 @@ In particular $A(t)-A(z)=-\mu(t-z)$ with $\mu=k(L-c)/(jc)>0$. The construction e
 ## Convergence of both fields
 
 Weight the new trace by $\omega$ and write $T(t)=(1-\omega)t+\omega A(t)$. Then
-
-$$T(t)-z=\bigl[1-\omega(1+\mu)\bigr]\,(t-z).$$
-
+```math
+T(t)-z=\bigl[1-\omega(1+\mu)\bigr]\,(t-z).
+```
 For every initial trace, both fields converge uniformly on their closed intervals iff $0<\omega<2/(1+\mu)$. For sufficiency use both field differences above. For necessity evaluate the left field at $c$. The choice $\omega=1/(1+\mu)$ gives the true trace in one update. A subsequent solve recovers both fields.
 
 ## A nonzero source and an exact check

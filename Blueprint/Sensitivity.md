@@ -1,10 +1,10 @@
 # Local contraction and derivative sensitivity
 
-Write $F(x)=Tx-g e(x)$ in error coordinates about the true trace. On a closed ball $\|x\|\le R$, assume $e(0)=0$, differentiability with $\|De(x)\|\le L$, $g\ge0$ and a uniform inequality
-
-$$\|Tv\|+gL\|v\|\le r\|v\|,\qquad 0\le r<1.$$
-
-Convexity and the mean value inequality give $\|e(x)-e(y)\|\le L\|x-y\|$. Thus $\|F(x)\|\le r\|x\|$. The ball is invariant and induction gives $\|F^n(x_0)\|\le r^n\|x_0\|\to0$. Sampled Jacobians alone cannot prove a derivative bound throughout the ball.
+Write $F(x)=Tx-g e(x)$ in error coordinates about the true trace. On a closed ball $`\|x\|\le R`$, assume $e(0)=0$, differentiability with $`\|De(x)\|\le L`$, $g\ge0$ and a uniform inequality
+```math
+\|Tv\|+gL\|v\|\le r\|v\|,\qquad 0\le r<1.
+```
+Convexity and the mean value inequality give $`\|e(x)-e(y)\|\le L\|x-y\|`$. Thus $`\|F(x)\|\le r\|x\|`$. The ball is invariant and induction gives $`\|F^n(x_0)\|\le r^n\|x_0\|\to0`$. Sampled Jacobians alone cannot prove a derivative bound throughout the ball.
 
 ## Arbitrarily small perturbations
 

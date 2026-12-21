@@ -5,18 +5,18 @@
 ## 1. From weak solution to approximation
 
 On a real Hilbert space let $a$ be continuous with bound $M$ and coercive with constant $\alpha>0$. Represent the load by a vector. Lax–Milgram gives the unique weak solution. Given a Galerkin solution $u_h$, subtract the equations to obtain $a(e,v_h)=0$ for $e=u-u_h$. For any competitor $w_h$,
-
-$$\alpha\|e\|^2\le a(e,e)=a(e,u-w_h)\le M\|e\|\|u-w_h\|.$$
-
+```math
+\alpha\|e\|^2\le a(e,e)=a(e,u-w_h)\le M\|e\|\|u-w_h\|.
+```
 Separate the zero case before dividing. This proves the [abstract Céa estimate](../DDM/Projection.lean). Mesh approximation rates require additional information about the trial space.
 
 ## 2. From interior unknowns to interface reactions
 
 For a real symmetric positive definite block system write
 
-$$
+```math
 K\binom{u}{v}=\begin{pmatrix}A&B\\B^\top&H\end{pmatrix}\binom{u}{v}=\binom{f}{g}.
-$$
+```
 
 Testing $(u,0)$ shows $A\succ0$. The first row gives $u=A^{-1}(f-Bv)$. Substitution and reconstruction give equivalence with
 
@@ -68,14 +68,14 @@ This concerns a perturbation in the first transfer. The D–N condition measures
 
 ## 6. Coupled modes
 
-For $T$ linear and $g,L\ge0$ the sharp uniform test over all Lipschitz perturbations becomes $\|Tv\|+gL\|v\|\le r\|v\|$ for every $v$. [The vector proof](Extensions.md) tests each direction with a matching radial perturbation. Independent modal estimates alone cannot exclude coupling between modes.
+For $T$ linear and $g,L\ge0$ the sharp uniform test over all Lipschitz perturbations becomes $`\|Tv\|+gL\|v\|\le r\|v\|`$ for every $v$. [The vector proof](Extensions.md) tests each direction with a matching radial perturbation. Independent modal estimates alone cannot exclude coupling between modes.
 
 ## 7. Acceptance and fallback
 
-Strong monotonicity with constant $\alpha>0$, $F(z)=0$ and Cauchy–Schwarz give $\|x-z\|\le\|F(x)\|/\alpha$. If each selected proposal or fallback reduces squared residual by a factor at most $0\le\rho<1$, then
-
-$$\alpha^2\|x_n-z\|^2\le\rho^n\|F(x_0)\|^2.$$
-
+Strong monotonicity with constant $\alpha>0$, $F(z)=0$ and Cauchy–Schwarz give $`\|x-z\|\le\|F(x)\|/\alpha`$. If each selected proposal or fallback reduces squared residual by a factor at most $0\le\rho<1$, then
+```math
+\alpha^2\|x_n-z\|^2\le\rho^n\|F(x_0)\|^2.
+```
 [Guard](../DDM/Guard.lean) and [Pair](../DDM/Pair.lean) give a general rule and an explicit two-coordinate example. For an SPD interface operator $A=N+D\succeq N$, the identity $r=A(x-z)$ yields $Q_A(x-z)\le r^\top N^{-1}r$. A correction-relative acceptance condition is analyzed in [MatrixEnergy](MatrixEnergy.md) and [Refresh](Refresh.md).
 
 ## 8. What acceleration can repair

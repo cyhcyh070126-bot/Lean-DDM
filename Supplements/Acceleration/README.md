@@ -27,9 +27,9 @@ A state contains a multiplier $\mu$, a Neumann representative $z$ with $Kz+B^T\m
 (p,y)=(d,v)-\sum_i\frac{y_i^TKv}{Q(y_i)}(p_i,y_i).
 ```
 
-3. Take $\alpha=\|d\|_2^2/Q(y)$, replace $z$ by $z-\alpha y$ and $\mu$ by $\mu+\alpha p$, then append $(p,y)$.
+3. Take $`\alpha=\|d\|_2^2/Q(y)`$, replace $z$ by $z-\alpha y$ and $\mu$ by $\mu+\alpha p$, then append $(p,y)$.
 
-The response equation survives the linear combination. Old directions do no work on the current jump, so $p^T(Bz-g)=\|d\|_2^2$. This is positive at a nonterminal state, forcing $Q(y)>0$. Old jump pairings remain zero by conjugacy. The new one vanishes by the step formula. The energy falls by $\|d\|_2^4/Q(y)$ (`new_direction`, `after_step`, `strict_drop`).
+The response equation survives the linear combination. Old directions do no work on the current jump, so $`p^T(Bz-g)=\|d\|_2^2`$. This is positive at a nonterminal state, forcing $Q(y)>0$. Old jump pairings remain zero by conjugacy. The new one vanishes by the step formula. The energy falls by $`\|d\|_2^4/Q(y)`$ (`new_direction`, `after_step`, `strict_drop`).
 
 **What does the history buy?** At the *same* start, let $E_{\rm SD}$ and $E_{\rm CD}$ denote the next squared energy errors from the raw and orthogonalized directions. Orthogonality gives $Q(v)=Q(y)+Q(v-y)$. The checked comparison is
 
@@ -55,7 +55,7 @@ Restrict $Z^T$ to $\operatorname{im}B^T$. Its kernel corresponds to $\mathcal U$
 m=\dim\mathcal U=\operatorname{rank}(B^T)-\operatorname{rank}((BZ)^T).
 ```
 
-The proof uses rank–nullity without an inverse (`capacity_formula`). Row representations with the same homogeneous kernel give the same $m$ (`capacity_invariant`). Each active step adds one independent direction. At capacity there can be no further active step. `finite_stop` covers every legal trajectory whose initial history already satisfies the invariants. `terminal_field` recovers equilibrium after at most $m$ steps from an empty history, with displacement unique only when $\ker K\cap\ker B=\{0\}$. It also covers $m=0$.
+The proof uses rank–nullity without an inverse (`capacity_formula`). Row representations with the same homogeneous kernel give the same $m$ (`capacity_invariant`). Each active step adds one independent direction. At capacity there can be no further active step. `finite_stop` covers every legal trajectory whose initial history already satisfies the invariants. `terminal_field` recovers equilibrium after at most $m$ steps from an empty history, with displacement unique only when $`\ker K\cap\ker B=\{0\}`$. It also covers $m=0$.
 
 ### Exact tests with repeated constraints
 
@@ -248,7 +248,7 @@ This is `signed_remainder` followed by `goal_circle`. The bound needs two verifi
 
 ### Projected Euclidean residuals
 
-For inexact local forces, use the Euclidean projector $\Pi$ onto $\ker B$. Set $r=\Pi(f-Kw)$ and $t=\Pi(\ell-Ka)$. Assume $C_0\ge0$ and $\|x\|_2^2\le C_0Q(x)$ on $\ker B$. One may check this using a spanning injection $R$ and $C_0R^TKR-R^TR\succeq0$ (`reduced_test`). Since $Q(e)=e^Tr$, Cauchy–Schwarz gives
+For inexact local forces, use the Euclidean projector $\Pi$ onto $\ker B$. Set $r=\Pi(f-Kw)$ and $t=\Pi(\ell-Ka)$. Assume $C_0\ge0$ and $`\|x\|_2^2\le C_0Q(x)`$ on $\ker B$. One may check this using a spanning injection $R$ and $C_0R^TKR-R^TR\succeq0$ (`reduced_test`). Since $Q(e)=e^Tr$, Cauchy–Schwarz gives
 
 ```math
 Q(e)\le C_0\|r\|_2^2,\qquad
@@ -318,7 +318,7 @@ For $0<\alpha(2-L\alpha)\le C$, `additive_limit` proves the geometric estimate a
 Use the 2D case with Lamé coefficients $(1,50,2)$ in strip order, the [same loading and P1 mesh](../Equilibration/README.md#three-vector-elasticity-tests) and absolute tolerance $1/100$. Check two outputs.
 
 * **Vertical displacement** at $(3,1)$ has reference value $1.7382979657$.
-* **Element stress** $\sigma_{xx}=3m\,\partial_x u_x+m\,\partial_y u_y$ on the triangle with vertices $(2,0),(3,0),(3,1)$ has reference value $1.3611708994$. Here $m=2$. The derivatives are constant on the linear element. This is a specific discrete functional, without a continuum pointwise claim.
+* **Element stress** $`\sigma_{xx}=3m\,\partial_x u_x+m\,\partial_y u_y`$ on the triangle with vertices $(2,0),(3,0),(3,1)$ has reference value $1.3611708994$. Here $m=2$. The derivatives are constant on the linear element. This is a specific discrete functional, without a continuum pointwise claim.
 
 At each step use the repaired direct field $w$ for the candidate $s=\ell^Tw$ and advance a separate adjoint trajectory for each output to the same index. The figure shows $|s-m|+h$, **including the center offset**, for each bound. We also test $s+0.05$ as a negative control. All tests compare squared rational quantities after checking the signs required for squaring. The global reference checks the answers and does not enter a decision.
 

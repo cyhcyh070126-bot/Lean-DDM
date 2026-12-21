@@ -30,8 +30,8 @@ Let $D\succeq 0$, $A\preceq\Lambda N$, $\Lambda\ge1$, $\eta\ge0$ and $\omega>0$.
 ```math
 \begin{aligned}
 Q_A(e-\omega v)
- &=Q_A(e)-2\omega v^\top N(v-t)+\omega^2 Q_A(v)\\
- &\le Q_A(e)-\omega[2(1-\eta)-\omega\Lambda]Q_N(v),\\
+ &=Q_A(e)-2\omega v^\top N(v-t)+\omega^2 Q_A(v)\\[0pt]
+ &\le Q_A(e)-\omega[2(1-\eta)-\omega\Lambda]Q_N(v),\\[0pt]
 Q_A(e)&\le Q_N(v-t)\le(1+\eta)^2Q_N(v).
 \end{aligned}
 ```
@@ -46,7 +46,7 @@ See [the comparison](../DDM/MatrixEnergy.lean#L64), [the single step](../DDM/Mat
 
 **Why the threshold is strict.** For $0\le\eta<1$, take $D=(\Lambda-1)N$, zero loads and $\delta=\eta\Lambda Nx/(1-\eta)$. Then $t=\eta v$ passes with equality. The step multiplies $x$ by $1-\omega\Lambda/(1-\eta)$. At equality in the step restriction this is $-1$. Above equality its magnitude exceeds one. [The obstruction](../DDM/MatrixEnergy.lean#L259) concerns a guarantee over the whole class. Individual problems may permit a larger step.
 
-The [true residual test](../DDM/Guard.lean#L45) requires a lower bound $\langle x-z,F(x)-F(z)\rangle\ge\alpha\|x-z\|^2$ with $\alpha>0$ and $F(z)=0$. It gives $\alpha\|x-z\|\le\|F(x)\|$ in the coordinate norm. Enumerate each free coordinate once for the Euclidean norm. An interior error bound additionally requires a stable lift or a local solve certificate. A mesh-independent estimate requires constants uniform in the mesh family.
+The [true residual test](../DDM/Guard.lean#L45) requires a lower bound $`\langle x-z,F(x)-F(z)\rangle\ge\alpha\|x-z\|^2`$ with $\alpha>0$ and $F(z)=0$. It gives $`\alpha\|x-z\|\le\|F(x)\|`$ in the coordinate norm. Enumerate each free coordinate once for the Euclidean norm. An interior error bound additionally requires a stable lift or a local solve certificate. A mesh-independent estimate requires constants uniform in the mesh family.
 
 ## Reproduction results
 
@@ -126,9 +126,9 @@ The 882,928-component reference took 119 linear iterations to a relative residua
 | Quantity | Definition | Relaxation 0.1 | IQN-ILS, depth 8 |
 | --- | --- | ---: | ---: |
 | Updates | First fixed-point residual below $10^{-7}$ | 118 | 24 |
-| Fixed-point residual | $\|T(x)-x\|_2/\|x_*\|_2$ | 9.46e−8 | 7.13e−8 |
-| Trace error | $\|x-x_*\|_2/\|x_*\|_2$ | 2.094% | 2.094% |
-| FE imbalance | $\|f_i(x)+f_o(x)\|_2/\|f_i(x_*)\|_2$ | 23.16164% | 23.16169% |
+| Fixed-point residual | $`\Vert T(x)-x\Vert_2/\Vert x_*\Vert_2`$ | 9.46e−8 | 7.13e−8 |
+| Trace error | $`\Vert x-x_*\Vert_2/\Vert x_*\Vert_2`$ | 2.094% | 2.094% |
+| FE imbalance | $`\Vert f_i(x)+f_o(x)\Vert_2/\Vert f_i(x_*)\Vert_2`$ | 23.16164% | 23.16169% |
 
 Here $x_*$ is the tied FE trace, $T$ returns the outer displacement and $f_i,f_o$ are the two outward FE reactions recomputed at the **same** iterate. The network predicts displacement. The implementation differentiates it at fixed branch input, computes stress and integrates traction. This test uses a published checkpoint without training it again. IQN changes the route to a small fixed-point residual. Neither run meets a force balance tolerance of 1%.
 
@@ -145,7 +145,7 @@ An apparent discrepancy in Dirichlet–Neumann relaxation comes from the argumen
 | Source and location | Comparison with the formalization |
 | --- | --- |
 | [Schwarz (1870), printed pp. 275–280](https://www.e-rara.ch/download/pdf/29398852.pdf#page=6) and [Lions (1988), pp. 4–5](https://www.ddm.org/DD01/On_the_Schwarz_Alternating_Method._I.pdf) | The original alternating boundary construction and the later projection formulation motivate separate arguments. The [rectangle](../DDM/Rectangle.lean#L96) uses its own barrier. The [disk and square](../Proofs.md#schwarz-on-a-disk-and-a-square) have their own symmetry hypotheses. |
-| [Céa (1964)](https://doi.org/10.5802/aif.181) and [Toselli & Widlund, Chapter 2, Assumption 2.2](https://doi.org/10.1007/b137868) | [Céa’s bound](../DDM/Projection.lean#L36) assumes both variational equations and membership of the trial solution. [Stable splitting](../DDM/Stable.lean#L16) bounds a sum of **squared** norms by $C\|x\|^2$. If a source uses $C_0^2$, translate $C=C_0^2$. |
+| [Céa (1964)](https://doi.org/10.5802/aif.181) and [Toselli & Widlund, Chapter 2, Assumption 2.2](https://doi.org/10.1007/b137868) | [Céa’s bound](../DDM/Projection.lean#L36) assumes both variational equations and membership of the trial solution. [Stable splitting](../DDM/Stable.lean#L16) bounds a sum of **squared** norms by $`C\Vert x\Vert^2`$. If a source uses $C_0^2$, translate $C=C_0^2$. |
 | [Xu (1992), Section 4.1, pp. 591–593](https://numerik.mi.fu-berlin.de/wiki/SS_2020/NumericsIII_Dokumente/Xu92.pdf#page=12), [DOI](https://doi.org/10.1137/1034116) | Theorem 4.1 concerns the condition number for (3.6). The scan labels $B$ “SSC” in the theorem sentence. We follow the summed operator in (3.6) and Algorithm 3.1 to identify the parallel update. Corollary 4.2 concerns Algorithm 3.1. Theorem 4.4 gives product estimate (4.8) for Algorithm 3.3. [Many.parallel_bound](../DDM/Many.lean#L61) uses weight $1/m$ and gives $1-1/(Cm)$ for the squared error. [Many.sequential_bound](../DDM/Many.lean#L140) has $1-1/(Cmn)$ for $m$ distinct spaces in a list of length $n$. These counting arguments give conservative constants. |
 | [Xu & Zikatanov (2002)](https://doi.org/10.1090/S0894-0347-02-00398-3) and [Zhang (2023), Corollary 4.21](https://lsec.cc.ac.cn/~zhangcs/pub/course2023/mgnote.pdf#page=130) | In [XZ.identity](../DDM/XZ.lean#L333) the recursive split projects the remainder after removing the current component. This is the strict tail $i>j$ in (4.21). Including the current term would give the alternative cost (4.22). The exact identity here assumes a nontrivial Hilbert space and full algebraic sum. |
 | [Bauschke, Deutsch & Hundal (2007), Section 4](https://arxiv.org/pdf/0710.2387#page=12) and [Ciaramella & Gander (2018), Theorem 2.6](https://etna.ricam.oeaw.ac.at/vol.49.2018/pp210-243.dir/pp210-243.pdf#page=11) | The [failed decomposition](../DDM/Obstruction.lean#L144) concerns an intermediate argument. The convergence dichotomy survives. [Closed sum](../DDM/ClosedSum.lean#L68) uses the bounded decomposition criterion on the sum itself. Full-space stability additionally needs coverage. |

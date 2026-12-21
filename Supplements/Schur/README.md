@@ -73,8 +73,8 @@ Let $p,q$ be the interior and assembled trace residuals evaluated with the actua
 
 ```math
 \begin{aligned}
-\gamma&=1+r,\qquad \delta=2(1-r),\qquad B=\gamma+2\kappa,\\
-t&=\frac{\sqrt{\kappa^2+2B^2}-\kappa}{B},\\
+\gamma&=1+r,\qquad \delta=2(1-r),\qquad B=\gamma+2\kappa,\\[0pt]
+t&=\frac{\sqrt{\kappa^2+2B^2}-\kappa}{B},\\[0pt]
 \lambda(r,\kappa)&=\delta+3\kappa-\sqrt{\kappa^2+2B^2}.
 \end{aligned}
 ```
@@ -117,9 +117,9 @@ For $0<\tau\le2$, matching the two weights gives $r=\tau/(4-\tau)$ and $s=\tau$.
 g_\kappa(\tau)=\tau-\lambda(\tau/(4-\tau),\kappa)
 ```
 
-is continuous and strictly increasing on $[0,2]$ with opposite signs at the ends. Hence there is exactly one root $\tau_*$ in $(0,2)$. The requested bound holds precisely for $0<\tau\le\tau_*$ (`optimal`). Values above 2 would imply a bound at 2, which already fails.
+is continuous and strictly increasing on $[0,2]$ with opposite signs at the ends. Hence there is exactly one root $`\tau_*`$ in $`(0,2)`$. The requested bound holds precisely for $`0<\tau\le\tau_*`$ (`optimal`). Values above 2 would imply a bound at 2, which already fails.
 
-**Use in a solve.** For a positive certified lower endpoint $\ell$ and desired energy tolerance $\varepsilon\ge0$, accept if $\|p\|_2^2+\|q\|_2^2\le\ell\varepsilon^2$. This criterion requires a conforming trial and the true discrete equilibrium rows. It applies to a field from FE or a neural operator under these assumptions. Changing coordinates, units or the stiffness can change the best constant.
+**Use in a solve.** For a positive certified lower endpoint $\ell$ and desired energy tolerance $\varepsilon\ge0$, accept if $`\|p\|_2^2+\|q\|_2^2\le\ell\varepsilon^2`$. This criterion requires a conforming trial and the true discrete equilibrium rows. It applies to a field from FE or a neural operator under these assumptions. Changing coordinates, units or the stiffness can change the best constant.
 
 ### Exact rational bisection
 
@@ -127,14 +127,14 @@ For rational $\kappa$ and a trial value $\tau$, set $r=\tau/(4-\tau)$ and $H=2(1
 
 ```math
 g_\kappa(\tau)\le0
-\quad\Longleftrightarrow\quad H\ge0\ \text{ and }\
+\quad\Longleftrightarrow\quad H\ge0\ \text{ and }\enspace
 \kappa^2+2(1+r+2\kappa)^2\le H^2 .
 ```
 
 The sign test is essential. The Lean function `bisect` starts at $[0,2]$. After $n$ steps, `bracket` and `certified` prove that $\ell\le\tau_*<u$, $u-\ell=2/2^n$, every positive lower endpoint is safe and the upper endpoint fails. The proof covers all $n$ and all rational $\kappa\ge0$. The replay executes `#eval DDM.Scaling.bisect 1 48` and checks the exact pair
 
 ```math
-\left(\frac{11740698719131}{35184372088832},\
+\left(\frac{11740698719131}{35184372088832},\enspace
 \frac{46962794876525}{140737488355328}\right).
 ```
 

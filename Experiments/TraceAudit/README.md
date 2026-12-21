@@ -35,12 +35,12 @@ We reuse the same five trained maps throughout. The FE baseline runs once per lo
 
 The ranges cover all five fits. Each method starts at zero and uses $\omega=1/4$. The code stops when $B\le 10^{-8}$ or after 64 updates. The reference trace $z$ is available for diagnostics. Write $r=2Dx-g$ and $d=\widehat D(x)-Dx$.
 
-$$
+```math
 B=\|(2D)^{-1}\|_\infty\,\|r\|_\infty,\qquad
 x^+-x=-\tfrac14 D^{-1}(r+d).
-$$
+```
 
-A small step controls the sum $r+d$. At a learned fixed point the FE residual equals $-d$ by [the fixed-point identity](../../DDM/Interface.lean). The [guard](../../DDM/MatrixEnergy.lean#L141) accepts a proposal only if $\|d\|_{D^{-1}}\le\frac14\|r+d\|_{D^{-1}}$. It sets $d=0$ otherwise. The [single-step theorem](../../DDM/MatrixEnergy.lean#L156) applies with $\Lambda=2$ and gives a squared energy factor of at most 0.84. We test this contraction numerically. Exact FE evaluation is needed to measure $d$.
+A small step controls the sum $r+d$. At a learned fixed point the FE residual equals $-d$ by [the fixed-point identity](../../DDM/Interface.lean). The [guard](../../DDM/MatrixEnergy.lean#L141) accepts a proposal only if $`\|d\|_{D^{-1}}\le\frac14\|r+d\|_{D^{-1}}`$. It sets $d=0$ otherwise. The [single-step theorem](../../DDM/MatrixEnergy.lean#L156) applies with $\Lambda=2$ and gives a squared energy factor of at most 0.84. We test this contraction numerically. Exact FE evaluation is needed to measure $d$.
 
 - **Direct substitution.** No run out of 60 reached the residual bound by update 64. In 50 runs the absolute Euclidean step first fell below $10^{-8}$ within the budget. At that first hit all 50 still had maximum nodal error above $10^{-3}$. The remaining ten did not meet this step test within the budget. No infinite-time divergence follows.
 - **Guard and controls.** All 60 guarded runs, all 60 linear fits and all 12 FE runs reached the bound. In ten guarded runs every proposal was rejected. Across 1,739 guarded updates, 173 used the learned reaction and 1,566 used the fallback. Checking a proposal itself costs an FE reaction. Counting accepted proposals cannot establish a speedup.
@@ -57,4 +57,4 @@ python -m Experiments.TraceAudit.study
 
 The default run fits both models, checks all 504 earlier rows and compares the new trajectories with the [stored table](runs.csv). Use `--write` only to generate a new table. The comparison allows absolute error $3\times10^{-12}$ and relative error $2\times10^{-5}$ for floating outputs. Actions and counts must match. The linear fit has a separate coefficient check at absolute tolerance $4\times10^{-14}$.
 
-`first_step_l2` and `first_step_linf` are the first strict threshold hits in the two absolute norms. The adjacent error columns give the maximum nodal error then. `first_step_relative_l2` divides by $\|z\|_2$. Blank entries indicate a threshold not reached by termination. `relative_force` is the final $\|r\|_2/\|g\|_2$. Only the neural policies use the acceptance and fallback columns. The fitted operator, geometry and error certificate are specific to this linear mesh. The new probes do not assess nonlinear materials, mesh transfer or continuum error.
+`first_step_l2` and `first_step_linf` are the first strict threshold hits in the two absolute norms. The adjacent error columns give the maximum nodal error then. `first_step_relative_l2` divides by $`\|z\|_2`$. Blank entries indicate a threshold not reached by termination. `relative_force` is the final $`\|r\|_2/\|g\|_2`$. Only the neural policies use the acceptance and fallback columns. The fitted operator, geometry and error certificate are specific to this linear mesh. The new probes do not assess nonlinear materials, mesh transfer or continuum error.

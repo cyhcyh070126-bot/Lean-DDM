@@ -10,7 +10,7 @@ Run `python Experiments/check.py --check` from the repository root. The [stored 
 
 - Two unit rods use seven and five linear elements with zero displacement at the outer endpoints. Exact Gaussian elimination recovers interface stiffnesses 3 and 1.
 - Compare algebraic tests with extreme slopes in 16,800 D–N, 1,539 overlapping and 4,608 spectral cases. A three-column IQN example with redundant history tests how fixed bias survives nonunique least-squares coefficients.
-- Set $N=\left(\begin{smallmatrix}3&1\\1&2\end{smallmatrix}\right)$ and $D=\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)$. These matrices do not commute. With $\Lambda=4$, 973 of 1,875 proposals pass and 902 trigger fallback. A separate case with $D=2N$, $\eta=1/4$ and $\omega=1/2$ exhibits a two-cycle at the endpoint.
+- Set $`N=\left(\begin{smallmatrix}3&1\\1&2\end{smallmatrix}\right)`$ and $`D=\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)`$. These matrices do not commute. With $\Lambda=4$, 973 of 1,875 proposals pass and 902 trigger fallback. A separate case with $D=2N$, $\eta=1/4$ and $\omega=1/2$ exhibits a two-cycle at the endpoint.
 
 ## Learning a reaction on a fixed mesh
 
@@ -35,11 +35,11 @@ Use a 32-unit branch, 12 trunk channels, manual backpropagation and 3,000 Adam s
 
 ### Four feedback loops
 
-Factor $N=CC^\top$. Take the largest numerical eigenvalue of $C^{-1}(N+D)C^{-\top}$ plus $10^{-8}$ for $\Lambda$, set $\eta=1/4$ and $\omega=(1-\eta^2)/\Lambda$. The cache uses $P=J_{\widehat r}(0)$ and an estimate of $\|C^{-1}(P-D)C^{-\top}\|_2$ plus $10^{-8}$ for $\beta$.
+Factor $N=CC^\top$. Take the largest numerical eigenvalue of $C^{-1}(N+D)C^{-\top}$ plus $10^{-8}$ for $\Lambda$, set $\eta=1/4$ and $\omega=(1-\eta^2)/\Lambda$. The cache uses $P=J_{\widehat r}(0)$ and an estimate of $`\|C^{-1}(P-D)C^{-\top}\|_2`$ plus $10^{-8}$ for $\beta$.
 
 After selecting these empirical margins, convert the stored binary64 values of symmetrized $D,N$ and of $P,\beta,\Lambda$ to exact rationals. Rational elimination checks 35 positive pivots across $D$, $N$, $\Lambda N-(N+D)$ and the [block certificate](../Blueprint/Refresh.md). This checks bounds for the stored matrices. Assembly, online rounding and discretization errors remain outside that check.
 
-We record the true relative residual $\|(N+D)x_k-f\|_2/\|f\|_2$, normalized increment $\|x_k-x_{k-1}\|_2/\|z\|_2$, relative trace error $\|x_k-z\|_2/\|z\|_2$ and squared energy ratio $Q_{N+D}(x_k-z)/Q_{N+D}(z)$. Stop below residual $10^{-10}$ or after 32 steps.
+We record the true relative residual $`\|(N+D)x_k-f\|_2/\|f\|_2`$, normalized increment $`\|x_k-x_{k-1}\|_2/\|z\|_2`$, relative trace error $`\|x_k-z\|_2/\|z\|_2`$ and squared energy ratio $`Q_{N+D}(x_k-z)/Q_{N+D}(z)`$. Stop below residual $10^{-10}$ or after 32 steps.
 
 | Method | Steps | Final residual | Trace error | Updates |
 |---|---:|---:|---:|---|

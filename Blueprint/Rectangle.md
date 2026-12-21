@@ -7,7 +7,7 @@ Let $0<b<a<L$ and $H>0$. Give continuous traces on the left, right, bottom and t
 ## Constructing the solutions
 
 1. [Interior](../DDM/Interior.lean). With $z=x+iy$, the coordinate curvatures of the real part of an entire function cancel because $i^2=-1$. If the real parts are uniformly Cauchy, translate at an interior point and subtract the central values. Borel–Carathéodory bounds the complex difference on a half-radius disk using its real part on the larger disk. The locally uniform limit is holomorphic. This avoids interchanging second derivatives with a uniform limit.
-2. [Edge](../DDM/Edge.lean). Write $\theta=\pi s/h$ on an edge of length $h>0$. For continuous $f$ vanishing at both endpoints set $D=\max\{\sin\theta,\varepsilon/2-|f|\}>0$. Replacing $f$ by $\sin\theta\,f/D$ costs at most $\varepsilon/2$ because the modification occurs only where $|f|<\varepsilon/2$. Cosine separates points on $[0,\pi]$. Apply Stone–Weierstrass to the algebra of liftable multipliers, which contains cosine by the sine addition formula. Approximate the continuous factor $f/D$ within the remaining tolerance.
+2. [Edge](../DDM/Edge.lean). Write $\theta=\pi s/h$ on an edge of length $h>0$. For continuous $f$ vanishing at both endpoints set $`D=\max\{\sin\theta,\varepsilon/2-|f|\}>0`$. Replacing $f$ by $`\sin\theta\,f/D`$ costs at most $\varepsilon/2$ because the modification occurs only where $|f|<\varepsilon/2$. Cosine separates points on $[0,\pi]$. Apply Stone–Weierstrass to the algebra of liftable multipliers, which contains cosine by the sine addition formula. Approximate the continuous factor $f/D$ within the remaining tolerance.
 3. [Boundary](../DDM/Boundary.lean). A nonzero mode with $k=n\pi/h$ extends as $\sinh(kd)\sin(ks)/\sinh(kw)$, where $d$ is normal distance and $w\ne0$ the signed distance to the target edge. The zero mode vanishes. Rotation and translation handle all four sides. Subtract a bilinear corner interpolant before lifting the four zero-endpoint traces, then add it back.
 4. [Dirichlet](../DDM/Dirichlet.lean#L85). Transfer the boundary Cauchy estimate to the box by comparison. Step 1 proves harmonicity in the interior. The limit has the required traces. Apply the same comparison to two solutions for uniqueness on the box.
 5. [Rectangle](../DDM/Rectangle.lean). Use the local existence theorem recursively, with classical choice of representatives. Restrict the global solution to both boxes and subtract it. The resulting orbit has homogeneous exterior errors. This is an existence proof for functions in real arithmetic.
@@ -16,9 +16,9 @@ Let $0<b<a<L$ and $H>0$. Give continuous traces on the left, right, bottom and t
 ## Field error and stopping
 
 Let $u$ be the unique solution and $M=\max_{0\le y\le H}|t(y)-u(a,y)|$. Compare the left error of either sign with $Mx/a$. At $x=b$ this gives $Mb/a$. The corresponding right barrier is $Mb(L-x)/(a(L-b))$. At $x=a$ the next input error is at most $Mq$, where $q=b(L-a)/(a(L-b))$. Induction yields
-
-$$\max\{\|U_n-u\|_{\infty,\mathrm{left}},\|V_n-u\|_{\infty,\mathrm{right}}\}\le M q^n.$$
-
+```math
+\max\{\|U_n-u\|_{\infty,\mathrm{left}},\|V_n-u\|_{\infty,\mathrm{right}}\}\le M q^n.
+```
 Let $e_n$ be the maximum incoming trace error and $D_n$ the largest change from input $n$ to $n+1$. At a maximizer of the current error, the triangle inequality gives $e_n\le D_n+q e_n$. Restart the field estimate at $n$ to obtain
 
 $$E_{n+k}\le q^kD_n/(1-q),\qquad k\ge0,$$

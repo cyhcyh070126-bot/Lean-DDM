@@ -19,9 +19,9 @@ x^+-z=q(x-z)-\frac{\omega b}{N},\qquad
 q=1-\frac{\omega(D+N)}{N}.
 ```
 
-[Gander, *Seven things*, `2.2, manuscript pp. 11–13](https://www.unige.ch/~gander/Preprints/7Things.pdf#page=11) considers a unit interval cut at $\alpha$. Take $D=1/\alpha$, $N=1/(1-\alpha)$ and $b=0$. His $\theta$ multiplies the **previous** trace, hence $\omega=1-\theta$. The signed multiplier is $1-\omega/\alpha$. His $\theta_*=1-\alpha$ gives $\omega_*=\alpha$. One update then produces the correct interface datum. The local fields just computed used the previous datum. A second sweep reconstructs the fields using the correct one. The Lean one-step statement ends at the trace.
+[Gander, *Seven things*, Section 2.2, manuscript pp. 11–13](https://www.unige.ch/~gander/Preprints/7Things.pdf#page=11) considers a unit interval cut at $\alpha$. Take $D=1/\alpha$, $N=1/(1-\alpha)$ and $b=0$. His $\theta$ multiplies the **previous** trace, hence $\omega=1-\theta$. The signed multiplier is $1-\omega/\alpha$. His $`\theta_*=1-\alpha`$ gives $`\omega_*=\alpha`$. One update then produces the correct interface datum. The local fields just computed used the previous datum. A second sweep reconstructs the fields using the correct one. The Lean one-step statement ends at the trace.
 
-[Dubois and Gander, `4, manuscript pp. 26–27](https://unige.ch/~gander/Preprints/DuboisGander_OSMDiscontCoeff.pdf#page=26) give $\theta$ to the **new** trace. In their DN orientation $D/N=F(k)$, the positive flux-symbol ratio for frequency $k$, so their factor is $|q|$ with $\omega=\theta$. Reversing the exchange inverts this ratio. Their two half-planes and the finite bar lead to the same scalar algebra after their respective reductions.
+[Dubois and Gander, Section 4, manuscript pp. 26–27](https://unige.ch/~gander/Preprints/DuboisGander_OSMDiscontCoeff.pdf#page=26) give $\theta$ to the **new** trace. In their DN orientation $D/N=F(k)$, the positive flux-symbol ratio for frequency $k$, so their factor is $|q|$ with $\omega=\theta$. Reversing the exchange inverts this ratio. Their two half-planes and the finite bar lead to the same scalar algebra after their respective reductions.
 
 **Numerical check.** At $\alpha=1/4$ one has $D=4$ and $N=4/3$. The new weight $1/4$ gives $q=0$. Using the old weight $3/4$ in the new-weight slot gives $q=-2$ instead. At $\omega=1/2$ the signed factor is $-1$. A nonzero error then oscillates. This explains the strict endpoint and the nonzero-initial-error hypothesis.
 
@@ -46,7 +46,7 @@ q=1-\frac{\omega(D+N)}{N}.
 
 ## Overlap and the first perturbed trace
 
-[Gander, `2.1, manuscript pp. 9–10, after (3)](https://www.unige.ch/~gander/Preprints/7Things.pdf#page=9) uses cuts $\alpha<\beta$. Write $\alpha=b/\ell$ and $\beta=a/\ell$ with $0<b<a<\ell$. The left and right affine transfers are $u=b/a$ and $v=(\ell-a)/(\ell-b)$. The sequential sweep multiplies the error by $uv$. This identification uses the homogeneous one-dimensional equation.
+[Gander, Section 2.1, manuscript pp. 9–10, after (3)](https://www.unige.ch/~gander/Preprints/7Things.pdf#page=9) uses cuts $\alpha<\beta$. Write $\alpha=b/\ell$ and $\beta=a/\ell$ with $0<b<a<\ell$. The left and right affine transfers are $u=b/a$ and $v=(\ell-a)/(\ell-b)$. The sequential sweep multiplies the error by $uv$. This identification uses the homogeneous one-dimensional equation.
 
 If the first transfer acquires an additive displacement error with Lipschitz constant at most $L$, the largest possible slope magnitude after both transfers is $v(u+L)$. On a unit interval with $a=(1+\delta)/2$ and $b=(1-\delta)/2$, both gains equal $(1-\delta)/(1+\delta)$. Requiring $v(u+L)<1$ gives $L<4\delta/(1-\delta^2)$. This last inequality is a derivation for a specified perturbation class. A reaction error has different units.
 
@@ -66,7 +66,7 @@ For independent real modes $t\in[a,b]$, gain $g\ge0$ and additive errors of slop
 =\max\{1-g(a-L),\,g(b+L)-1\}.
 ```
 
-For $L<a$ the decreasing and increasing lines meet at $g_*=2/(a+b)$. Setting $L=0$ recovers [Zhang, Remark 2.10, printed p. 44](https://lsec.cc.ac.cn/~zhangcs/pub/course2023/mgnote.pdf#page=47) for Richardson iteration on a positive spectrum. For the DN version of [Dubois and Gander, Theorem 11](https://unige.ch/~gander/Preprints/DuboisGander_OSMDiscontCoeff.pdf#page=27), let $a,b$ be the ordered values of $1+F(k)$ at the two band edges. The ratio inside the square root defining $F$ is fractional linear in $k^2$ with positive denominator and has constant derivative sign there. Thus the endpoints suffice and $g_*=2/(2+F(k_1)+F(k_2))$. The Lean minimization establishes the scalar optimum. It does not formalize their Fourier reduction or a uniqueness theorem.
+For $L<a$ the decreasing and increasing lines meet at $`g_*=2/(a+b)`$. Setting $`L=0`$ recovers [Zhang, Remark 2.10, printed p. 44](https://lsec.cc.ac.cn/~zhangcs/pub/course2023/mgnote.pdf#page=47) for Richardson iteration on a positive spectrum. For the DN version of [Dubois and Gander, Theorem 11](https://unige.ch/~gander/Preprints/DuboisGander_OSMDiscontCoeff.pdf#page=27), let $`a,b`$ be the ordered values of $`1+F(k)`$ at the two band edges. The ratio inside the square root defining $`F`$ is fractional linear in $`k^2`$ with positive denominator and has constant derivative sign there. Thus the endpoints suffice and $`g_*=2/(2+F(k_1)+F(k_2))`$. The Lean minimization establishes the scalar optimum. It does not formalize their Fourier reduction or a uniqueness theorem.
 
 For Robin transmission take $0<a\le b$ and minimize the envelope of a **single reflection** $(p-t)/(p+t)$ in absolute value over positive $p$. The endpoints have equal and opposite values at $p^2=ab$. Substitute $a=\sqrt{k_{\min}^2+\eta}$ and $b=\sqrt{k_{\max}^2+\eta}$ for the positive reaction–diffusion symbol. This gives the fourth root in [Gander, *Schwarz Methods over the Course of Time*, (5.5), manuscript p. 23](https://www.unige.ch/~gander/Preprints/SchwarzHistorical.pdf#page=23). A round trip with two identical reflections squares the factor and preserves the minimizing parameter. Different symbols and positive overlap require separate analysis.
 
@@ -113,7 +113,7 @@ In the vector version the quantifiers matter. For each vector $v$ the proof can 
 
 ## A stopping test on a finite list of coordinates
 
-Write $F(z)=0$, $r=F(x)$, $e=x-z$ and assume $\langle e,r\rangle\ge\alpha\|e\|^2$ for $\alpha>0$. Expand $\|r-\alpha e\|^2\ge0$ to get $\alpha^2\|e\|^2\le\|r\|^2$. The Lean sums count every occurrence in a list of indices. Using the result for an ordinary Euclidean norm on all free degrees of freedom requires listing each one once. With omissions it can only control the listed coordinates. No theorem here supplies $\alpha$ for an arbitrary mesh.
+Write $F(z)=0$, $r=F(x)$, $e=x-z$ and assume $`\langle e,r\rangle\ge\alpha\|e\|^2`$ for $\alpha>0$. Expand $`\|r-\alpha e\|^2\ge0`$ to get $`\alpha^2\|e\|^2\le\|r\|^2`$. The Lean sums count every occurrence in a list of indices. Using the result for an ordinary Euclidean norm on all free degrees of freedom requires listing each one once. With omissions it can only control the listed coordinates. No theorem here supplies $\alpha$ for an arbitrary mesh.
 
 In the two-coordinate example the exact stiffness has diagonal 4 and off-diagonal $-1$. The true load is $(1/5,7/10)$. The biased proposal uses the residual plus $(3/100,-3/100)$. At the biased fixed point the true squared residual equals $9/5000$, so leaving the point unchanged fails a required reduction by a factor of $1/16$. This calculation uses rational arithmetic and needs no trained model.
 

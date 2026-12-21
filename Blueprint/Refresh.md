@@ -23,9 +23,9 @@ Write $\delta=h-D(x-a)$ and $t=N^{-1}\delta=s+N^{-1}(P-D)(x-a)$. Expanding $Q_N(
 ## Sufficient offline tests
 
 With $E=P-D$, consider
-
-$$M=\begin{pmatrix}N&E\\ E^\top&\beta^2N\end{pmatrix}.$$
-
+```math
+M=\begin{pmatrix}N&E\\ E^\top&\beta^2N\end{pmatrix}.
+```
 If $M\succeq0$, evaluate its quadratic form at $(-N^{-1}Ey,y)$ to get the offline bound. An exact Gram factorization $M=G^\top G$ also suffices. Symmetry of $P$ is unnecessary.
 
 The small experiment takes $P=J_{\widehat r_D}(0)$ and adds a margin to a singular value estimate. Python checks the stored binary64 matrices by rational elimination. The formal results concern the real inequalities. They do not establish rounding guarantees or a cheap way to obtain $P,\beta$ at scale.

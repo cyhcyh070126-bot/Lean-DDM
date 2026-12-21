@@ -8,7 +8,7 @@ For the unguarded neural reaction, the first relative displacement update below 
 
 Use the [two-dimensional scalar diffusion problem](../../Experiments/README.md#problem-and-training). Two triangular meshes, each with 49 interior unknowns, share seven free interface nodes. The exact condensed equation is $(N+D)z=f$. The network maps a seven-component interface displacement to the seven nodal forces on the left. It learns from FE reactions on a fixed grid. The network in this experiment has no volume output.
 
-Choose $k$ to be the first positive step with $\|x_k-x_{k-1}\|_2/\|z\|_2\le10^{-6}$. Evaluate the force imbalance $\|(N+D)x_k-f\|_2/\|f\|_2$ and displacement error $\|x_k-z\|_2/\|z\|_2$ at that step.
+Choose $k$ to be the first positive step with $`\|x_k-x_{k-1}\|_2/\|z\|_2\le10^{-6}`$. Evaluate the force imbalance $`\|(N+D)x_k-f\|_2/\|f\|_2`$ and displacement error $`\|x_k-z\|_2/\|z\|_2`$ at that step.
 
 | Method | First step below threshold | Relative force imbalance | Relative trace error |
 | --- | ---: | ---: | ---: |
@@ -32,14 +32,14 @@ $$
 x^+-x=-\omega N^{-1}\widehat p .
 $$
 
-A small update measures a scaled, preconditioned balance in the learned equation. Estimating the true balance also requires control of the reaction defect. At the first crossing of seed 617, $\|\widehat p\|_2/\|f\|_2=6.13\times10^{-8}$ and $\|p\|_2/\|f\|_2=0.0144065$. The relative reaction defect is $0.0144065$ to the same precision. Step 32 changes the learned balance to roundoff scale while the true imbalance persists.
+A small update measures a scaled, preconditioned balance in the learned equation. Estimating the true balance also requires control of the reaction defect. At the first crossing of seed 617, $`\|\widehat p\|_2/\|f\|_2=6.13\times10^{-8}`$ and $`\|p\|_2/\|f\|_2=0.0144065`$. The relative reaction defect is $0.0144065$ to the same precision. Step 32 changes the learned balance to roundoff scale while the true imbalance persists.
 
 For a quantitative cross-check, recover both interior fields using the **exact FE harmonic extensions** at $x$. Let these fields, with the common trace included, be $u_i(x)$ and write $K_i$ for each stiffness matrix. With symmetric positive definite blocks as in [`DDM.FieldsDN.full_error`](../../Supplements/SolverBridge/FieldsDN.lean#L49), the two energy contributions obey
 
-$$
+```math
 \sum_i \|u_i(x)-u_i(z)\|_{K_i}^2
 = (x-z)^\top(N+D)(x-z)\le p^\top N^{-1}p.
-$$
+```
 
 [The numerical audit](study.py) independently evaluates the left side on both local stiffness matrices and the right side by solving with $N$. At the first crossing for seed 617 they are $0.00101858$ and $0.00248670$ respectively. These are unnormalized squared quantities. The same inequality is checked at every recorded raw step for all ten fits. The Lean theorem covers the conditional linear algebra. The floating-point arrays and training runs are numerical evidence.
 

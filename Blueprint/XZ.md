@@ -2,7 +2,7 @@
 
 [Classical track](ClassicalExtensions.md) · [Earlier estimates](Many.md) · [Source guide](../References/Classical.md)
 
-Let $P_i$ be the orthogonal projections onto a finite ordered list of closed subspaces of a real Hilbert space, in order of application. Put $Q_i=I-P_i$, $T=Q_m\cdots Q_1$ and $D(x)=\|x\|^2-\|Tx\|^2$. The target is the exact local solve case of the [Xu–Zikatanov identity](https://doi.org/10.1090/S0894-0347-02-00398-3). We use the tail convention in [Zhang, §4.3.2, Corollary 4.21, (4.21)–(4.22)](https://lsec.cc.ac.cn/~zhangcs/pub/course2023/mgnote.pdf#page=130).
+Let $P_i$ be the orthogonal projections onto a finite ordered list of closed subspaces of a real Hilbert space, in order of application. Put $Q_i=I-P_i$, $T=Q_m\cdots Q_1$ and $`D(x)=\|x\|^2-\|Tx\|^2`$. The target is the exact local solve case of the [Xu–Zikatanov identity](https://doi.org/10.1090/S0894-0347-02-00398-3). We use the tail convention in [Zhang, §4.3.2, Corollary 4.21, (4.21)–(4.22)](https://lsec.cc.ac.cn/~zhangcs/pub/course2023/mgnote.pdf#page=130).
 
 For a splitting $u=\sum_i v_i$ with $v_i$ in the corresponding correction space, set
 
@@ -10,7 +10,7 @@ For a splitting $u=\sum_i v_i$ with $v_i$ in the corresponding correction space,
 d(v)=\sum_{i=1}^m\left\|P_i\sum_{j>i}v_j\right\|^2.
 ```
 
-Represent a splitting recursively by its current remainder $u$, the next remainder $w$, and the remaining cost. Require $u-w$ in the first space and charge $\|P_1w\|^2$. The empty list accepts only zero with zero cost. Repeated visits have independent components.
+Represent a splitting recursively by its current remainder $u$, the next remainder $w$, and the remaining cost. Require $u-w$ in the first space and charge $`\|P_1w\|^2`$. The empty list accepts only zero with zero cost. Repeated visits have independent components.
 
 ## An inequality and a construction attaining equality
 
@@ -20,13 +20,13 @@ The target inequality for every split is
 2\langle x,u\rangle\le D(x)+\|u\|^2+d(v).
 ```
 
-Write $P=P_1$ and $Q=I-P$. The induction on the tail uses $Qx,w$. The new gap in the inequality is $\|Px-Pu\|^2$, since $Qw=Qu$. Define the loss operator $M$ recursively by $M_\varnothing=0$ and $M=P+Q M_{\rm tail} Q$. Then $\langle Mx,x\rangle=D(x)$. For $u=Mx$, take $w=M_{\rm tail}Qx$. The first component $u-w=P(x-w)$ is admissible. The gap vanishes at every stage. Thus this constructed split costs exactly $D(x)-\|Mx\|^2$.
+Write $P=P_1$ and $Q=I-P$. The induction on the tail uses $Qx,w$. The new gap in the inequality is $`\|Px-Pu\|^2`$, since $Qw=Qu$. Define the loss operator $M$ recursively by $M_\varnothing=0$ and $M=P+Q M_{\rm tail} Q$. Then $\langle Mx,x\rangle=D(x)$. For $u=Mx$, take $w=M_{\rm tail}Qx$. The first component $u-w=P(x-w)$ is admissible. The gap vanishes at every stage. Thus this constructed split costs exactly $`D(x)-\|Mx\|^2`$.
 
 ## From pointwise to uniform control
 
-Suppose every vector splits, with no uniform constant supplied. The inequality applied to $x$ and $-x$ bounds each scalar product on the set $D(x)\le1$. Uniform boundedness applied to the family of inner-product functionals gives a common bound on $\|x\|$ on that set. Scaling gives coercivity, including the zero-loss case. Conversely coercivity makes $M$ onto by Lax–Milgram, hence every vector splits.
+Suppose every vector splits, with no uniform constant supplied. The inequality applied to $x$ and $-x$ bounds each scalar product on the set $D(x)\le1$. Uniform boundedness applied to the family of inner-product functionals gives a common bound on $`\|x\|`$ on that set. Scaling gives coercivity, including the zero-loss case. Conversely coercivity makes $M$ onto by Lax–Milgram, hence every vector splits.
 
-For $c\ge0$ put $K=1+c$. If each $u$ has a split with $d(v)\le c\|u\|^2$, substitute $Kx$ and $u=x$ into the inequality to obtain $\|x\|^2\le K D(x)$. Conversely solve $Mx=u$. From $\|x\|^2\le K D(x)$ and $D(x)=\langle u,x\rangle$ obtain $D(x)\le K\|u\|^2$. Use the equality construction. This proves equivalence at every threshold, including the best one.
+For $c\ge0$ put $K=1+c$. If each $u$ has a split with $`d(v)\le c\|u\|^2`$, substitute $Kx$ and $u=x$ into the inequality to obtain $`\|x\|^2\le K D(x)`$. Conversely solve $Mx=u$. From $`\|x\|^2\le K D(x)`$ and $D(x)=\langle u,x\rangle$ obtain $`D(x)\le K\|u\|^2`$. Use the equality construction. This proves equivalence at every threshold, including the best one.
 
 ## Sharp constant
 

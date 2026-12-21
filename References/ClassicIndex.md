@@ -821,7 +821,7 @@ The lists overlap. The following case-insensitive filter screens titles and does
 | 2013 | Eric Cancès, Yvon Maday, Benjamin Stamm | [Domain decomposition for implicit solvation models](<https://doi.org/10.1063/1.4816767>) |
 | 2013 | Filippo Lipparini, Benjamin Stamm, Eric Cancès, Yvon Maday, Benedetta Mennucci | [Fast Domain Decomposition Algorithm for Continuum Solvation Models: Energy and First Derivatives](<https://doi.org/10.1021/ct400280b>) |
 | 2013 | Murthy N Guddati, Senganal Thirunavukkarasu | [Improving the Convergence of Schwarz Methods for Helmholtz Equation](<https://doi.org/10.1007/978-3-642-35275-1_22>) |
-| 2013 | Martin J. Gander, Laurence Halpern, Kévin Santugini Repiquet | [Non Shape Regular Domain Decompositions: An Analysis Using a Stable Decomposition in $$H^{1}_{0}$$](<https://doi.org/10.1007/978-3-642-35275-1_57>) |
+| 2013 | Martin J. Gander, Laurence Halpern, Kévin Santugini Repiquet | [Non Shape Regular Domain Decompositions: An Analysis Using a Stable Decomposition](<https://doi.org/10.1007/978-3-642-35275-1_57>) in $H^{1}_{0}$ |
 | 2013 | Martin J. Gander, Felix Kwok | [On the Applicability of Lions’ Energy Estimates in the Analysis of Discrete Optimized Schwarz Methods with Cross Points](<https://doi.org/10.1007/978-3-642-35275-1_56>) |
 | 2014 | I. Maier, B. Haasdonk | [A Dirichlet–Neumann reduced basis method for homogeneous domain decomposition problems](<https://doi.org/10.1016/j.apnum.2013.12.001>) |
 | 2014 | Yongxiang Liu, Xuejun Xu | [A Robin-type Domain Decomposition Method with Red-Black Partition](<https://doi.org/10.1137/130933915>) |

@@ -72,7 +72,7 @@ Useful consistency checks follow.
 
 - `one_layer` reproduces the [earlier residual formula](../Inexact/README.md#signed-interval-and-decisions) with exact correction solves.
 - `same_metric` shows that consecutive trial contributions at the same metric telescope to the contribution of their sum.
-- `exact_valid` and `least` identify the least certificate when $Mi_*=p$ and $Mj_*=q$ are solvable. Its entries are $Q_M(i_*),i_*^TMj_*,Q_M(j_*)$.
+- `exact_valid` and `least` identify the least certificate when $`Mi_*=p`$ and $`Mj_*=q`$ are solvable. Its entries are $`Q_M(i_*),i_*^TMj_*,Q_M(j_*)`$.
 - `nesting` converts matrix domination into interval inclusion. If $G\succeq G'$ and $G'$ is valid, then $|d'-d|+r'\le r$. Indeed $|F'-F|\le\sqrt{(A-A')(H-H')}$, and Cauchy bounds the sum of this term and $\sqrt{A'H'}$ by $\sqrt{AH}$. Every valid interval thus contains the exact patch interval at fixed $c,C$.
 
 **A check on omission.** Let $K=M=4$, $P=C=1$, $W=2$, terminal metric $N=1$, $p=q=4$ and $w=a=0$, with no active jump. Use $i=j=1/2$ and inner trials $h=l=1/4$. Omitting the final residual contribution produces $[0,31/8]$, which misses the true output $4$. Adding the terminal work restores $[0,49/8]$. This scalar calculation is an exact Python regression test.
@@ -110,7 +110,7 @@ The matrix difference has rank at most one. Thus `rank_one`, `line_interval` and
 
 ### A convergent choice without spectral input at runtime
 
-One sweep uses $v=h$ for both responses, refreshes both, then takes the **new** adjoint correction as the second shared direction. Assume $M\preceq D W$ with $D\ge1$ and pick a comparison parameter $\omega$ such that $\eta=\omega(2-D\omega)>0$. Let $e_p=A-Q_M(i_*)$ and $e_q=H-Q_M(j_*)$.
+One sweep uses $v=h$ for both responses, refreshes both, then takes the **new** adjoint correction as the second shared direction. Assume $M\preceq D W$ with $D\ge1$ and pick a comparison parameter $\omega$ such that $\eta=\omega(2-D\omega)>0$. Let $`e_p=A-Q_M(i_*)`$ and $`e_q=H-Q_M(j_*)`$.
 
 The first shared step is at least as good for the primal cost as the earlier [fixed damping rule](../Inexact/README.md#when-every-new-interval-fits-inside-the-last) applied with $\omega$. It cannot increase the adjoint cost. The second step reverses the roles. Hence both excesses are nonnegative and contract by a factor no larger than $1-\eta$ per sweep. Domination of the exact Gram matrix gives
 

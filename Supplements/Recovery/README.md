@@ -8,11 +8,11 @@ An interface can conserve discrete work while losing almost all of a displacemen
 
 Use the [quadratic cell construction](../Localization/README.md). The two triangle meshes have identical nodal positions, with zero values prescribed along the horizontal boundaries. The target uses rising diagonals. The source reverses selected diagonals. Let $A$ and $B$ be the target and source mass matrices and let $C$ contain the mixed products with target tests on the left. Set
 
-$$
+```math
 T=A^{-1}C,\qquad R=B^{-1}C^\top,\qquad
 \beta=\min_{x\ne0}\frac{\|Tx\|_A}{\|x\|_B},\qquad
 \|x\|_B^2=x^\top Bx.
-$$
+```
 
 The two mass matrices must be real symmetric positive definite on the same finite, nonempty index set. The algebra below permits any real square $C$, including a singular one. In the projection example $\beta\le1$. For arbitrary $C$ that upper bound need not hold.
 
@@ -22,15 +22,15 @@ For a vector of assembled target loads $f$, the source load is $T^\top f$. When 
 
 **Proposition 1.** For every integer $n\ge0$,
 
-$$
+```math
 \min_{x\ne0}\frac{\|(RT)^n x\|_B}{\|x\|_B}=\beta^{2n}.
-$$
+```
 
 **Proof.** The [work identity](TraceReturn.lean) gives $\langle y,RTx\rangle_B=\langle Ty,Tx\rangle_A$. Thus $G=BRT=C^\top A^{-1}C$ is positive semidefinite. The minimum of $x^\top Gx/(x^\top Bx)$ is $\beta^2$. It is attained by compactness after normalization. Since $G-\beta^2 B$ is positive semidefinite, a minimizer $u$ lies in its kernel. Thus $RTu=\beta^2u$. On every input,
 
-$$
+```math
 \beta^2\|x\|_B^2\le \langle x,RTx\rangle_B\le \|x\|_B\,\|RTx\|_B.
-$$
+```
 
 Iteration gives the bound. The same $u$ realizes equality for every $n$, including when $T$ has a kernel. In Lean, `TraceReturn.repeated` states a squared lower bound for all vectors and exhibits an attaining vector. The norm formula above follows by taking square roots.
 
@@ -38,24 +38,24 @@ Iteration gives the bound. The same $u$ realizes equality for every $n$, includi
 
 ## Recovery from one noisy observation
 
-Suppose the only observation is $y=Tx+e$, with $\|x\|_B\le1$ and $\|e\|_A\le\delta$. The source and target use absolute budgets, with $\delta\ge0$. Allow every deterministic function $D$ of this one observation. It can be nonlinear and can depend on the fixed matrices and the noise budget.
+Suppose the only observation is $y=Tx+e$, with $`\|x\|_B\le1`$ and $`\|e\|_A\le\delta`$. The source and target use absolute budgets, with $\delta\ge0$. Allow every deterministic function $D$ of this one observation. It can be nonlinear and can depend on the fixed matrices and the noise budget.
 
 **Proposition 2.** The smallest possible uniform bound on the source error is
 
-$$
+```math
 \min_D\ \sup_{\|x\|_B\le1,\ \|e\|_A\le\delta}
   \|D(Tx+e)-x\|_B
 =\begin{cases}
-1 & \beta\le\delta,\\
+1 & \beta\le\delta,\\[0pt]
 \delta/\beta & \beta>\delta.
 \end{cases}
-$$
+```
 
 This includes $\delta=\beta=0$. The unit ball is a substantive assumption. With an unbounded source and a nontrivial nullspace no finite guarantee of this kind is possible.
 
-**Lower bound.** Choose a weakest unit vector $u$ from Proposition 1. Put $t=1$ if $\beta\le\delta$ and $t=\delta/\beta$ otherwise. For the two inputs $\pm tu$, choose errors $\mp tTu$. Both observations are zero and both errors satisfy the budget. The mean of the two squared errors of any decoder equals $\|D(0)\|_B^2+t^2$. At least one error is at least $t$.
+**Lower bound.** Choose a weakest unit vector $u$ from Proposition 1. Put $t=1$ if $\beta\le\delta$ and $t=\delta/\beta$ otherwise. For the two inputs $\pm tu$, choose errors $\mp tTu$. Both observations are zero and both errors satisfy the budget. The mean of the two squared errors of any decoder equals $`\|D(0)\|_B^2+t^2`$. At least one error is at least $t$.
 
-**Attainment.** For $\beta\le\delta$, the constant zero decoder gives error at most one. For $\beta>\delta$, injectivity and equal dimensions give an inverse. Choosing $D(y)=T^{-1}y$ yields $\|D(y)-x\|_B\le\|e\|_A/\beta$. The inverse solves a different problem from work-preserving load transfer. In the saturated regime the zero decoder supplies a mathematical upper bound. It would be inappropriate to substitute zero for a physical boundary condition on that basis.
+**Attainment.** For $\beta\le\delta$, the constant zero decoder gives error at most one. For $\beta>\delta$, injectivity and equal dimensions give an inverse. Choosing $D(y)=T^{-1}y$ yields $`\|D(y)-x\|_B\le\|e\|_A/\beta`$. The inverse solves a different problem from work-preserving load transfer. In the saturated regime the zero decoder supplies a mathematical upper bound. It would be inappropriate to substitute zero for a physical boundary condition on that basis.
 
 **Connection to prior work.** [Foucart and Liao, Lemma 11](Sources.md#fl) use indistinguishable opposite inputs. Their [two-ellipsoid result, Theorem 8](Sources.md#fl2) gives a broader formulation. In mass-normalized coordinates write $W=A^{1/2}TB^{-1/2}$. For identity output and positive budgets, their quadratic domination constraint becomes $cI+dW^\top W\succeq I$ with $c,d\ge0$. Testing the weakest mode reduces it exactly to $c+d\beta^2\ge1$. Minimizing $c+d\delta^2$ gives the square of Proposition 2. Our direct Lean proof also treats zero budgets and singular data. We make no claim of priority for this specialization.
 
@@ -63,9 +63,9 @@ This includes $\delta=\beta=0$. The unit ball is a substantive assumption. With 
 
 [The local elimination theorem](../Localization/README.md#eliminating-the-unchanged-nodes) uses a common exterior block in all three matrices. Keep every free degree of freedom touched by a reversal and eliminate the unchanged exterior. Denote the three resulting Schur complements by $S_A,S_B,S_C$. If both index sets are nonempty, $S_A=LL^\top$, $S_B=UU^\top$ and
 
-$$
+```math
 \beta=\min\{1,\sigma_{\min}(L^{-1} S_C U^{-\top})\}.
-$$
+```
 
 `NoisyTrace.localized_minimax` proves that the reduced expression determines the optimal error for **the original full observations**, simultaneously for all noise budgets. It requires coverage of all free indices by the cell map and retention of every active free node. Exterior solves still enter the Schur complements. The theorem does not authorize discarding measured data outside the patch.
 

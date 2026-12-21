@@ -36,10 +36,10 @@ $$
 
 These are [`residual`](TraceRecovery.lean#L23) and [`exact_split`](TraceRecovery.lean#L55). Define $J=\sum_{j=1}^m j^2=m(m+1)(2m+1)/6$. Summing the squares of the two affine extensions gives
 
-$$
+```math
 \|Ec\|_2^2=\frac{J}{L^2}\|c\|_2^2,\qquad
 \|r-Az(y)\|_2^2=\frac{J}{L^2}\|g\|_2^2 .
-$$
+```
 
 The sums use every retained interior coordinate once. Lean includes the zero exterior row. The coefficient $J/L^2$ is positive. Thus any two trial pairs are ranked in the same order by reduced residual and full residual **on the affine family $z(y)$**. This [comparison](TraceRecovery.lean#L48) coexists with the [different first GMRES steps](Transfer.md#3-an-arbitrary-overlap-on-a-one-dimensional-grid) because the full Krylov trial set there is a different family.
 
@@ -54,20 +54,20 @@ $$
 
 Both factors are positive. Expanding the two squares and using the extension identity proves [`exact_error`](TraceRecovery.lean#L113),
 
-$$
+```math
 \boxed{\ \|x-z(y)\|_2^2 =
 \Phi(g)=\frac{J}{2}
 \left[\frac{(g_1+g_2)^2}{(L-k)^2}+
       \frac{(g_1-g_2)^2}{(L+k)^2}\right].\ }
-$$
+```
 
 Only $g$, $m$ and $k$ enter the right-hand side. An exact stopping test for nodal tolerance $\varepsilon\ge0$ is $\Phi(g)\le\varepsilon^2$. Discarding the direction of $g$ gives
 
-$$
+```math
 \frac{J}{(L+k)^2}\|g\|_2^2
 \le\|x-z(y)\|_2^2
 \le\frac{J}{(L-k)^2}\|g\|_2^2.
-$$
+```
 
 The [enclosure](TraceRecovery.lean#L71) is sharp. Antisymmetric residuals attain the lower endpoint and symmetric residuals the upper one. [Every residual pair is realizable](TraceRecovery.lean#L145) for fixed $r$. The proof invokes the two-step polynomial solution of $By=Rr-g$. For a fixed absolute trace tolerance, refinement can amplify the squared nodal error. With two shared nodes $L-k=3$, the upper coefficient grows cubically in $m$. With half the nodes shared $L-k=m+1$, it grows linearly. These rates follow directly from the displayed coefficients.
 
@@ -75,16 +75,16 @@ The [enclosure](TraceRecovery.lean#L71) is sharp. Antisymmetric residuals attain
 
 Let $v$ be arbitrary. Split $x-v=(x-z(y))+(z(y)-v)$. Young's inequality, applied to each retained coordinate, gives for every $t>0$
 
-$$
+```math
 \|x-v\|_2^2\le
 (1+t)\Phi(g)+(1+1/t)\|z(y)-v\|_2^2.
-$$
+```
 
 The second term measures the difference between the submitted field and the patch solves. For $y=Rv$, set $p=r-Av$. Then $g=Rp$ and $z(y)-v=p$. This gives the [observable bound](TraceRecovery.lean#L152)
 
-$$
+```math
 \|x-v\|_2^2\le (1+t)\Phi(Rp)+(1+1/t)\|p\|_2^2.
-$$
+```
 
 [`invisible`](TraceRecovery.lean#L165) constructs a unit spike at a retained non-transfer node for every admissible cut when $m\ge2$. For zero data its restricted preconditioned residual is zero and the nodal squared error is one. Linearity permits adding this spike to any exact solution. Checking the full residual or recomputing the local fields has a cost. No surrogate accuracy, cost saving, or convergence of the process that produces $y$ or $v$ is assumed.
 

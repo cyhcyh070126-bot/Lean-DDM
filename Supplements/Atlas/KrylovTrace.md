@@ -33,16 +33,16 @@ $$
 
 Transfer nodes 1 and 4 carry the data needed from outside each patch. With $Rx=(x_1,x_4)$ and $Py=(y_1,0,0,y_2)$, `intertwines` verifies $RA=RAPR$ for all $x$. The theorem `matched` proves the Krylov-space identity for every dimension. Starting at zero gives $r=M^{-1}f=(1,0,0,1)^T$. The first GMRES steps minimize the following squared residuals along $ar$ and $aRr$.
 
-$$
+```math
 \begin{aligned}
 F(a)&=\|r-A(ar)\|_2^2
 =2(1-3a/4)^2+2(a/2)^2
-=\frac8{13}+\frac{13}8(a-12/13)^2,\\
+=\frac8{13}+\frac{13}8(a-12/13)^2,\\[0pt]
 G(a)&=\|Rr-B(aRr)\|_2^2
 =2(1-3a/4)^2
 =\frac98(a-4/3)^2.
 \end{aligned}
-$$
+```
 
 | Step length | Full squared residual | Restricted squared residual |
 | --- | ---: | ---: |
