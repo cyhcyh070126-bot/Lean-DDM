@@ -37,12 +37,14 @@ The 18 labels follow their modules as the graph turns. [Open the vector animatio
 
 [Schwarz’s 1870 argument, pp. 275–280](https://www.e-rara.ch/download/pdf/29398852.pdf#page=6) alternates local Dirichlet solves and shows that their limits agree in the overlap. We start with an interval where each transfer can be computed explicitly. [Historical sources](References/Classical.md) · [Literature survey](docs/LiteratureSurvey.md)
 
-On an interval $[\ell,r]$ with $\ell<r$, prescribe a continuous source $f:\mathbb{R}\to\mathbb{R}$ and endpoint values $g_\ell,g_r$. The [local solver](DDM/Poisson.lean#L16) uses the convention $u''=f$, with ordinary derivatives of extensions at the endpoints. The two-dimensional Poisson experiment below uses the opposite sign convention for the Laplacian. Write
+On an interval $[\ell,r]$ with $\ell<r$, prescribe a continuous source $f:\mathbb{R}\to\mathbb{R}$ and endpoint values $g_\ell,g_r$. The [local solver](DDM/Poisson.lean#L16) uses the convention $u''=f$, with ordinary derivatives of extensions at the endpoints. The two-dimensional Poisson experiment below uses the opposite sign convention for the Laplacian. Let $m$ be the slope of the affine correction that enforces the endpoint values.
 
 ```math
-G(x)=\int_0^x\int_0^s f(t)\,dt\,ds,\qquad
-u(x)=G(x)+g_\ell-G(\ell)
-+\frac{x-\ell}{r-\ell}\big[g_r-G(r)-g_\ell+G(\ell)\big].
+\begin{aligned}
+G(x)&=\int_0^x\int_0^s f(t)\,dt\,ds,\\[4pt]
+m&=\frac{g_r-G(r)-g_\ell+G(\ell)}{r-\ell},\\[4pt]
+u(x)&=G(x)+g_\ell-G(\ell)+(x-\ell)m.
+\end{aligned}
 ```
 
 Subtract two solutions with the same source. Their difference is affine. If only the right endpoint changes by $e$, the error at $x$ is $(x-\ell)e/(r-\ell)$. This one calculation explains both panels below.
@@ -52,14 +54,20 @@ Subtract two solutions with the same source. Their difference is affine. If only
 **(a) Overlapping Schwarz.** Split $[0,L]$ into $[0,a]$ and $[b,L]$, with $0<b<a<L$. Begin with a trace error $e_n$ at $a$. The left solution passes $(b/a)e_n$ at $b$. The right solution returns the fraction $(L-a)/(L-b)$ of that value at $a$. For $L=2$, $b=4/5$, $a=6/5$, the two transfers take $1$ to $2/3$ and then to $4/9$.
 
 ```math
-e_{n+1}=q e_n,\qquad q=\frac{b(L-a)}{a(L-b)},\qquad e_n=q^n e_0.
+\begin{gathered}
+q=\frac{b(L-a)}{a(L-b)},\\[4pt]
+e_{n+1}=q e_n,\qquad e_n=q^n e_0.
+\end{gathered}
 ```
 
-**(b) Nonoverlapping Dirichlet–Neumann.** Cut at $c\in(0,L)$. With positive material coefficients $k,j$, the two stiffnesses are $K_L=k/c$ and $K_R=j/(L-c)$. The left field produces a reaction error $K_L e_n$. The right field takes the opposite reaction, so its raw trace error is $-\rho e_n$ with $\rho=K_L/K_R$. Relaxing the new trace with weight $\omega$ gives
+**(b) Nonoverlapping Dirichlet–Neumann.** Cut at $c\in(0,L)$. With positive material coefficients $k,j$, the two stiffnesses are $K_L=k/c$ and $K_R=j/(L-c)$. The left field produces a reaction error $K_L e_n$. The right field takes the opposite reaction, so its raw trace error is $-\rho e_n$ with $\rho=K_L/K_R$. With weight $\omega$, the relaxed iteration converges to the exact trace for every initial value if and only if the error multiplier has modulus less than one.
 
 ```math
-e_{n+1}=[1-\omega(1+\rho)]e_n,\qquad
-\text{convergence for every initial trace}\iff 0<\omega<\frac{2}{1+\rho}.
+\begin{gathered}
+e_{n+1}=[1-\omega(1+\rho)]e_n,\\[4pt]
+\lvert 1-\omega(1+\rho)\rvert<1
+\iff 0<\omega<\frac{2}{1+\rho}.
+\end{gathered}
 ```
 
 For $L=2$, $c=1$, $k=2$ and $j=1$, the raw error is $-2$ from a unit input. The weight $1/3$ cancels it in one step. A general interface has several modes and usually requires more than one step.
@@ -87,8 +95,10 @@ The tables give selected statements with their source lines. The [historical acc
 For a bounded coercive bilinear form $a$, the Galerkin error is orthogonal to the test space in the sense of $a$. For the projection results we choose a real energy inner product. An exact local solve removes the orthogonal component $P_i e$ of the current error.
 
 ```math
-\|e\|^2=\|P_i e\|^2+\|(I-P_i)e\|^2,\qquad
+\begin{gathered}
+\|e\|^2=\|P_i e\|^2+\|(I-P_i)e\|^2,\\[4pt]
 S=(I-P_m)\cdots(I-P_1).
+\end{gathered}
 ```
 
 | Lean source | Statement |
@@ -104,16 +114,19 @@ S=(I-P_m)\cdots(I-P_1).
 
 ### Interface equations and nonoverlapping methods
 
-Let $K$ be a real symmetric positive definite stiffness matrix. Write $u$ for the interior unknowns and $\lambda$ for the trace. Eliminating $u$ yields the interface equation
+Let $K$ be a real symmetric positive definite stiffness matrix. Write $u$ for the interior unknowns and $\lambda$ for the trace. Eliminating $u$ gives an equivalent system. Its second equation involves only the trace.
 
 ```math
+\begin{gathered}
 \begin{pmatrix}A&B\\ B^\top&D\end{pmatrix}
-\binom{u}{\lambda}=\binom{f}{g}
-\quad\Longleftrightarrow\quad
+\begin{pmatrix}u\\ \lambda\end{pmatrix}
+=\begin{pmatrix}f\\ g\end{pmatrix}\\[3pt]
+\Updownarrow\\[3pt]
 \begin{cases}
-u=A^{-1}(f-B\lambda),
-\\ (D-B^\top A^{-1}B)\lambda=g-B^\top A^{-1}f.
+u=A^{-1}(f-B\lambda),\\[2pt]
+(D-B^\top A^{-1}B)\lambda=g-B^\top A^{-1}f.
 \end{cases}
+\end{gathered}
 ```
 
 | Lean source | Statement |
@@ -134,8 +147,10 @@ Suppose two subdomains exchange boundary values and the change is less than a pr
 For the Laplace equation on $[0,L]\times[0,H]$, split the rectangle into two strips with horizontal intervals $[0,a]$ and $[b,L]$, where $0<b<a<L$ and $H>0$. Assume compatible continuous boundary data, a compatible continuous initial trace and exact sequential Dirichlet solves. Let $D_n$ bound the absolute change of the incoming trace at $x=a$ **at every height** between sweeps $n$ and $n+1$. A few samples need a separate bound between sensors. Let $E_n$ be the larger of the two maximum field errors. The [stopping theorem](DDM/Stopping.lean#L34) gives
 
 ```math
-q=\frac{b(L-a)}{a(L-b)},\qquad
+\begin{gathered}
+q=\frac{b(L-a)}{a(L-b)},\\[4pt]
 E_{n+k}\leq\frac{q^k}{1-q}D_n,\quad k\geq 0.
+\end{gathered}
 ```
 
 The test $D_n\leq(1-q)\tau$ guarantees $E_n\leq\tau$. For every fixed sweep number $n$ and every $\varepsilon>0$, [a harmonic example](DDM/Thin.lean#L89) admits a positive overlap so thin that the entire trace changes by less than $\varepsilon$ while the error at the midpoint exceeds $1-\varepsilon$ at both sweeps. Each chosen run converges. A single raw update threshold cannot guarantee accuracy uniformly over these overlaps.
