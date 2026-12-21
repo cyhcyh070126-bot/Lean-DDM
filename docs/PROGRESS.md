@@ -1,5 +1,10 @@
 # Lean-DDM research log
 
+## 2026-12-22 · A limit on identification under refinement
+
+- [Condensed two uniform strips](ReactionReuse.md#under-mesh-refinement) mode by mode and bounded the optimal single-input separation by a quantity decaying inversely with the mesh count. This rules out the fixed noise allowance on sufficiently fine meshes in the stated coordinates.
+- Verified two rational matrix identities at even cell counts from 2 to 12. The all-mesh proof is analytic. A Lean proof and a comparison in mass-scaled norms remain open.
+
 ## 2026-12-22 · A finite material catalogue
 
 - [Tested 112 trace and material combinations](ReactionReuse.md#finite-catalogue-check) using the same reference and one measured vector per case. The upper bounds certify 3 reference and 112 conditioned corrections. Independent solves find 84 and 112 actual passes.

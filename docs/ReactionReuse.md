@@ -258,3 +258,64 @@ for C in diffs:
 assert Q(4, 1000) - 8*Q(2, 10**9) > upper
 print("All 120 pairs checked")
 ```
+
+## Under mesh refinement
+
+**Proposition.** Keep the binary quadrant family, three homogeneous outer edges, uniform left mesh and unweighted nodal norms above. Let $N=2m\ge2$ be the number of cells on a side. With one nonzero displacement and a full reaction, even the best possible worst-pair separation satisfies
+
+```math
+s_{*,N}<\frac{3}{10N}.
+```
+
+Thus a noise allowance of $0.001\lVert x\rVert_2$ cannot guarantee identification for every material for any even $N\ge150$. This sufficient cutoff need not be the first failure. The bound concerns integrated nodal forces and raw displacement coordinates. A mass-scaled traction or a different input norm changes the question.
+
+**Proof.** It suffices to compare `0000` with `1010`, whose far half is entirely high. Any fixed contribution from the right cancels. Denote the two left Schur matrices by $S_0,S_1$. The following discrete calculation uses [sine separation](https://www.math.umd.edu/~petersd/464/html/LaplaceD.html) and the [Dirichlet difference matrix](https://www.math.purdue.edu/~zhan1966/teaching/598/Opt_notes.pdf#page=148).
+
+In the transverse direction use the orthonormal sine modes proportional to $\sin(k\pi j/N)$, $1\le k<N$. For a given mode write $\mu=2-2\cos(k\pi/N)$ and $2\cosh\theta=2+\mu$. The [cell assembly](../Experiments/ReactionBounds/study.py) counts each interior edge twice with weight one half and each end edge once. Hence the unit-coefficient energy of a strip of width $m$ on this mode, with column amplitudes $r_i$, is
+
+```math
+\sum_{i=0}^{m-1}\left[(r_{i+1}-r_i)^2+
+\frac{\mu}{2}(r_i^2+r_{i+1}^2)\right].
+```
+
+Orthogonality removes the cross terms between modes. The interior equations give $r_{i+1}+r_{i-1}=2\cosh(\theta)r_i$. Thus $r_i=[r_0\sinh((m-i)\theta)+r_m\sinh(i\theta)]/\sinh(m\theta)$. Substitution into the left reaction $\cosh(\theta)r_0-r_1$ and its reflection gives the two-end matrix
+
+```math
+\begin{pmatrix}c&-p\\-p&c\end{pmatrix},
+\qquad c=\sinh\theta\coth(m\theta),\qquad
+p=\frac{\sinh\theta}{\sinh(m\theta)}.
+```
+
+With far coefficient $a$ and near coefficient $b=1/2$, the middle stiffness is $(a+b)c$ and the coupling to the trace is $-bp$. Eliminating the middle gives $bc-b^2p^2/((a+b)c)$. Subtract the value for $a=b$ from the value for $a=2$ to obtain the eigenvalue of $S_1-S_0$,
+
+```math
+\frac{3}{20}\frac{p^2}{c}
+=\frac{3}{10}\frac{\sinh\theta}{\sinh(N\theta)}
+<\frac{3}{10N}.
+```
+
+The last step follows from strict convexity of the hyperbolic sine on positive arguments. Every eigenvalue is positive. The norm of this pair difference bounds the minimum separation for every unit input. At the stated cutoff the midpoint of these two responses lies within both permitted noise balls. This proves the impossibility claim without assuming the closest pair remains unchanged.
+
+**Exact cross-check outside Lean.** Continue after the preceding blocks. The recurrence for `curr` has modal value $\sinh(N\theta)/\sinh\theta$. As a second check, evaluate the extra far-half energy $W$ on the original harmonic lift. Its middle amplitude is $p/(2c)$ for a unit trace, so the extra energy is $(2-b)c(p/(2c))^2$. This predicts $S_1-S_0=(2/5)W$. Both identities are checked directly on the assembled matrices. The general result rests on the derivation above.
+
+```python
+# Multiple grids, independent of the supplied right stiffness.
+for n in (2, 4, 6, 8, 10, 12):
+    m = n//2
+    K0, S0, Z = block(n, True, lambda i, j: Q(1, 2))
+    K1, S1, _ = block(n, True, lambda i, j: Q(2) if i < m else Q(1, 2))
+    W = Z.T*(K1-K0)*Z
+    R = s.eye(n-1)
+    H = 4*R
+    for j in range(n-2):
+        H[j, j+1] = H[j+1, j] = -1
+    prev, curr = s.zeros(n-1), R
+    for k in range(1, n):
+        prev, curr = curr, H*curr-prev
+    assert W*curr == Q(3, 4)*R
+    positive(Q(3, 4*n)*R-W)
+    assert S1-S0 == Q(2, 5)*W
+    positive(S1-S0)
+    positive(W-(S1-S0))
+    print(n, "verified")
+```
