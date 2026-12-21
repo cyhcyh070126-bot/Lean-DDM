@@ -79,7 +79,7 @@ The last command needs NumPy. Keep Python assertions enabled. The initial setup 
 
 1. Write a mathematical outline with assumptions, notation and source locators. Import new modules in DDM.lean.
 2. Compile, audit and replay. Retain updated build and replay logs. Commit the checked mathematical sources before refreshing the snapshot.
-3. Update [modules](../Blueprint/modules.json), [proof notes](../Blueprint/review.json), [source correspondence](../Blueprint/sources.json), [groups](../Blueprint/classic.json) and [concepts](../Blueprint/concepts.json). Place any new modules in Scripts/atlas.py, Website/graph.js and Website/views.js.
+3. Update [modules](../Blueprint/modules.json), [proof notes](../Blueprint/review.json), [source correspondence](../Blueprint/sources.json), [groups](../Blueprint/classic.json) and [concepts](../Blueprint/concepts.json). Place any new modules in [the layout script](../Scripts/atlas.py), [the graph](../Visualization/Website/graph.js) and [the views](../Visualization/Website/views.js).
 4. Run the commands below. Regenerating the atlas requires NumPy, Pillow and Arial or Liberation Sans. The checked-in SVG suffices for normal verification.
 
 ```sh

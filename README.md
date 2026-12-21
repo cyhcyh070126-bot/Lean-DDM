@@ -213,7 +213,7 @@ We keep the Poisson mesh, original load, right-hand FE solve and D–N weight fi
 
 **Field comparison at update 27.** For seed 617 the maximum nodal errors are **8.05e−9** for FE–FE, **1.33e−2** for direct substitution and **1.04e−8** for the checked method. The logarithmic scale in the last column reveals a difference of six orders of magnitude that is hard to see in the reconstructed fields.
 
-**What a fixed point certifies.** For a nonsingular positive definite receiving block $N$, nonzero relaxation and a reaction defect $\delta$, the [Lean identity](DDM/Interface.lean#L46) is
+**What a fixed point certifies.** For a positive definite receiving block $N$, nonzero relaxation and a reaction defect $\delta$, the [Lean identity](DDM/Interface.lean#L46) is
 
 ```math
 x^+=x\quad\Longleftrightarrow\quad
@@ -293,6 +293,8 @@ On two unit squares with 105 free nodal values, the left flux is $\sigma(e)=a(e+
 
 The hybrid required **41% fewer calls overall** and reduced the number of Newton linear systems from 1,816 to 945. In 288 paired comparisons, it used fewer calls in 192, the same number in 36 and more in 60. The pairs share four fits, eight loading directions, three amplitudes and three acceptance tolerances. They are dependent. Two Picard steps required fewer calls at the smallest amplitude. The counts exclude training and residual evaluation. The measured online savings in suite C did not cover the training cost.
 
+**What did the constraint add?** With the same Picard correction, the unconstrained hybrid used 567 calls. The constrained version used 562. Of the [288 direct comparisons](docs/ScientificReview.md#what-the-nonlinear-comparison-isolates), 271 tied, 11 favored the constrained readout and six favored the unconstrained one. The 41% reduction above is relative to two Picard steps.
+
 [Lean convergence and stopping theorem](Supplements/Atlas/NonlinearLift.lean#L261) · [9,072 trajectories across all suites](Supplements/Atlas/nonlinear.csv) · [Timing and training costs](Supplements/Atlas/NonlinearLift.md#timing)
 
 ### A three-dimensional tube
@@ -315,6 +317,14 @@ We evaluated the [published DeepONet checkpoint and meshes](Supplements/Refineme
 For the last row we impose the final trace on **both FE subdomains** and sum their outward reactions. We divide the norm of this sum by the norm of the inner FE reaction at the reference trace. IQN-ILS reaches the fixed-point tolerance in fewer updates while the FE check still detects a substantial imbalance. These measurements describe our coupling of the published model.
 
 [Both iteration histories](assets/readme/tube_p2.csv) · [Norms and P1 comparison](Supplements/Refinement/README.md#does-the-fixed-point-satisfy-the-fe-equations) · [Meshes, weights and replay](Supplements/Refinement/README.md#reproduce-this-study)
+
+**Can we check balance without solving the whole domain?** We repeated the test from zero without loading the global FE solution. We divided the trace defect by the current trace norm. At the sampled updates we imposed the same trace on both FE subdomains and divided the norm of the force sum by the sum of the two force norms.
+
+[![Between updates 6 and 24, the IQN-ILS trace defect falls nearly five orders of magnitude while the FE imbalance rises from 9.73% to 11.47%.](assets/readme/tube-balance.svg)](docs/TubeBalance.md)
+
+With IQN-ILS the relative trace defect fell by a factor of about **91,300** between updates 6 and 24. Over those same updates, the force imbalance rose from **9.73% to 11.47%**. Even the unscaled force discrepancy grew. The denominator here differs from the one used for 23.16% above. Each check costs two local FE solves.
+
+[Definitions, 12 measurements and runnable code](docs/TubeBalance.md) · [Vector figure](assets/readme/tube-balance.svg)
 
 ## Scope of the verification
 

@@ -15,6 +15,7 @@ The following CSV files contain numerical histories for the figures. Errors are 
 | [Poisson sweeps](../assets/readme/poisson.csv) | 714 | One row per completed sweep. Group by cells per unit length, solution, method and overlap rule. The last row of each run is the first with maximum iteration error at most 1e−8. |
 | [Fixed-grid DeepONet](../assets/readme/matched.csv) | 504 | One FE–FE baseline and five pairs of direct and guarded runs, including update zero. The baseline has no seed. `next_reaction` gives the choice for the next update. |
 | [Quarter tube, P2](../assets/readme/tube_p2.csv) | 144 | The two converged runs in the figure, both starting at update zero. The FE imbalance is measured only at exit. The [relaxation 0.2 excursion](../Supplements/Refinement/README.md#does-the-fixed-point-satisfy-the-fe-equations) is a separate run. |
+| [Tube without a reference solution](TubeBalance.md#measured-values) | 12 | Five IQN-ILS and seven relaxation samples. Imbalance uses the sum of the current reaction norms. |
 
 **Poisson.** The [discrete sine expansion](../Proofs.md#when-the-sweep-counts-change) gives the error history. `max_discretization_error` compares the full FE solution with the analytical solution at mesh nodes. `max_iteration_error` compares the reconstruction with the full FE solution. The overlap rule is blank for the two methods with a single interface. [Field comparison](../assets/readme/comparison.png) · [Mesh and frequency tests](../assets/readme/stress.png)
 
@@ -108,6 +109,7 @@ In this tube test the fixed-point residual falls below $10^{-7}$ while the relat
 | Stress and traction | [Displacement fields](../Supplements/Reactions/fields.svg) · [Stopping tests](../Supplements/Reactions/stopping.svg) | [Assembly and residual bounds](../Supplements/Reactions/README.md) |
 | Interior displacement | [Strip fields](../Supplements/Refinement/strips.svg) · [Solver effort](../Supplements/Refinement/effort.svg) | [Training and reference checks](../Supplements/Refinement/README.md#a-trained-interior-solver) |
 | Three-dimensional tube | [Quadratic FE and DeepONet](../Supplements/Refinement/tube.svg) | [Published checkpoint test](../Supplements/Refinement/README.md#a-three-dimensional-checkpoint-test) |
+| Tube equilibrium at matched updates | [Trace defect and force imbalance](../assets/readme/tube-balance.svg) | [Data, local FE check and plotting code](TubeBalance.md) |
 | Nonlinear correction | [Fields, errors and local solves](../Supplements/Atlas/nonlinear.svg) | [Full study](../Supplements/Atlas/NonlinearLift.md) · [Trajectories](../Supplements/Atlas/nonlinear.csv) |
 
 [Rebuild the numerical figures](../Experiments/Figures/README.md) · [Rebuild the animations](../Visualization/README.md#reproduce-the-animations) · [Return to Lean-DDM](../README.md)

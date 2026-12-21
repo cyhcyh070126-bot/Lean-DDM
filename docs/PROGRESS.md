@@ -1,5 +1,12 @@
 # Lean-DDM research log
 
+## 2026-12-21 · Tube equilibrium without a reference solution
+
+- [Diagnostic and executable source](TubeBalance.md) uses the same external P2 inputs but no joined solution. At 12 sampled iterates, the 24 independent Dirichlet solves all reached relative linear residuals below 1e−10. With IQN-ILS, the map defect fell by about 91,300 times while the symmetric imbalance increased between updates 6 and 24. The alternative denominator changes the percentage.
+- Ran `python balance.py` using the documented environment. Recomputed the tabulated ratios and rendered a two-panel SVG at common iterations. The [nonlinear comparison](ScientificReview.md#what-the-nonlinear-comparison-isolates) now includes the unconstrained hybrid, final refresh counts and matched-pair outcomes.
+- Local checks included `python Verification/check_evidence.py` with the pinned Mathlib tree and private source map, `python Verification/check_results.py`, `python Scripts/check_readme.py` and `node Scripts/ui.cjs`. Deliberate changes in 11 in-memory test cases were detected, including a changed type, a false axiom entry, a removed body dependency, a missing erratum and perturbed numerical values.
+- The [combined kernel and numerical run](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/50753871081) replayed the modules with the expanded notes. The [subsequent run](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/50755722268) also checks bibliographic data and Mathlib source hashes. The 3D runs use external inputs and remain separate.
+
 ## 2026-12-21 · Scientific review and reproducibility
 
 - [Evidence and limitations](ScientificReview.md) compares the model, proof hypotheses and measured quantities. Every core theorem now has a formula, assumptions and proof notes. There are 381 specific source relationships, including 50 direct library uses, and 76 module backgrounds. The supplement crosswalk remains chapter-based.

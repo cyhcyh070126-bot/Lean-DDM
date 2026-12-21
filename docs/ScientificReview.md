@@ -60,6 +60,57 @@ The [true residual test](../DDM/Guard.lean#L45) requires a lower bound $\langle 
 | Nonlinear interior lift | [9,072 recorded trajectories](../Supplements/Atlas/nonlinear.csv) and [paired comparison](../Verification/check_results.py). Suite C has four fits × eight directions × three amplitudes × three tolerances. The two compared policies save 390 local Newton calls in aggregate, with savings of 98, 97, 98 and 97 per fit. | Repeated uses of a fit or load are dependent. The hybrid loses on 60 pairs, including a higher total at the smallest amplitude. Counts exclude training and residual evaluation. No population confidence interval or wall-clock speedup follows. |
 | P2 tube | [External input procedure](../Supplements/Refinement/README.md#reproduce-this-study) and [history checker](../Verification/check_tube.py). All 144 records agree, including update zero for each route. | A reference-normalized trace defect can be small despite substantial FE force imbalance. A finite excursion at relaxation 0.2 does not establish divergence. |
 
+### What the nonlinear comparison isolates
+
+The constrained readout suppresses the linear part of the learned correction. Its effect is easiest to see by keeping the Picard step fixed. In the [stored trajectories](../Supplements/Atlas/nonlinear.csv), match on seed, material strength, load direction, amplitude and acceptance threshold. Every row below covers the same 288 combinations.
+
+| Policy | Trace updates | Local Newton calls | Newton linear systems | Final refreshes | Median online time for 288 trajectories |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Two Picard steps | 2,244 | 952 | 1,816 | 124 | 411 ms |
+| Network and one Picard step | 2,244 | 567 | 947 | 44 | 281 ms |
+| Constrained network and one Picard step | 2,244 | 562 | 945 | 107 | 292 ms |
+
+The two hybrids differ by five calls and two linear systems. The constrained version uses fewer calls on 11 pairs, the same number on 271 and more on six. It refreshes at termination more often. The much larger difference against two Picard steps combines the change of predictor and the change in correction count.
+
+The [five timing repetitions](../Supplements/Atlas/timing.csv) give ranges of 220–412 ms and 212–475 ms for the unconstrained and constrained hybrids. The four data generation and paired fitting runs together took 1.02 s. These timings come from the earlier Windows CPU study. They exclude reference solves, diagnostic checks and mesh preparation. The paired **counts** were rechecked. A time advantage between the hybrids cannot be inferred from these measurements.
+
+The following standard-library check uses the files in this revision. Run from the repository root.
+
+```python
+from collections import Counter
+from pathlib import Path
+from statistics import median
+import csv
+
+root = Path("Supplements/Atlas")
+def read_table(name):
+    with (root / name).open(encoding="utf8", newline="") as f:
+        return list(csv.DictReader(f))
+
+cases = read_table("nonlinear.csv")
+times = read_table("timing.csv")
+keys = ("seed", "strength", "load", "amplitude", "eta")
+metrics = ("updates", "local_solves", "newton_systems", "final_refresh")
+counts = {}
+for name, expected in [("picard2", [2244, 952, 1816, 124]),
+                       ("hybrid", [2244, 567, 947, 44]),
+                       ("cubic_hybrid", [2244, 562, 945, 107])]:
+    rows = [x for x in cases if 625 <= int(x["seed"]) <= 628 and x["policy"] == name]
+    assert {float(x["strength"]) for x in rows} == {.45}
+    counts[name] = {tuple(r[k] for k in keys): int(r["local_solves"]) for r in rows}
+    assert len(rows) == len(counts[name]) == 288
+    assert [sum(int(x[k]) for x in rows) for k in metrics] == expected
+    elapsed = [int(x["elapsed_ns"])/1e6 for x in times if x["policy"] == name]
+    assert len(elapsed) == 5
+    print(name, round(median(elapsed)), "ms")
+
+for baseline, expected in [("picard2", (192, 36, 60)), ("hybrid", (11, 271, 6))]:
+    a, b = counts[baseline], counts["cubic_hybrid"]
+    assert a.keys() == b.keys()
+    paired = Counter((a[k] > b[k]) - (a[k] < b[k]) for k in a)
+    assert tuple(paired[k] for k in [1, 0, -1]) == expected
+```
+
 ### The tube experiment
 
 The public input revision is [c912947b9d9f2d143494ee281e9e367567b8a6fc](https://github.com/Centrum-IntelliPhysics/Time-Marching-Non-overlapping-Neural-operator-FE-Coupling/tree/c912947b9d9f2d143494ee281e9e367567b8a6fc/Non_overlapping_cylinder_3D). The local replay used Python 3.13, NumPy 2.3.5, SciPy 1.16.3, Numba 0.62.1 and PyAMG 5.4.1. We checked these Git blob identifiers before rerunning the P2 nodal tie.
@@ -81,6 +132,10 @@ The 882,928-component reference took 119 linear iterations to a relative residua
 
 Here $x_*$ is the tied FE trace, $T$ returns the outer displacement and $f_i,f_o$ are the two outward FE reactions recomputed at the **same** iterate. The network predicts displacement. The implementation differentiates it at fixed branch input, computes stress and integrates traction. This test uses a published checkpoint without training it again. IQN changes the route to a small fixed-point residual. Neither run meets a force balance tolerance of 1%.
 
+### A diagnostic without the joined solve
+
+The [second tube experiment](TubeBalance.md) uses only the current trace and two local Dirichlet solves per sample. The relative trace defect and FE force imbalance move in opposite directions from updates 6 to 24 of IQN-ILS. The denominator of the force ratio changes, so the two experiments report different percentages. The new run checks both the normalized and unscaled discrepancies.
+
 ## Literature and scope
 
 ### Classical results and qualifications
@@ -89,7 +144,7 @@ Here $x_*$ is the tied FE trace, $T$ returns the outer displacement and $f_i,f_o
 | --- | --- |
 | [Schwarz (1870), printed pp. 275–280](https://www.e-rara.ch/download/pdf/29398852.pdf#page=6) and [Lions (1988), pp. 4–5](https://www.ddm.org/DD01/On_the_Schwarz_Alternating_Method._I.pdf) | The original alternating boundary construction and the later projection formulation motivate separate arguments. The [rectangle](../DDM/Rectangle.lean#L96) uses its own barrier. The [disk and square](../Proofs.md#schwarz-on-a-disk-and-a-square) have their own symmetry hypotheses. |
 | [Céa (1964)](https://doi.org/10.5802/aif.181) and [Toselli & Widlund, Chapter 2, Assumption 2.2](https://doi.org/10.1007/b137868) | [Céa’s bound](../DDM/Projection.lean#L36) assumes both variational equations and membership of the trial solution. [Stable splitting](../DDM/Stable.lean#L16) bounds a sum of **squared** norms by $C\|x\|^2$. If a source uses $C_0^2$, translate $C=C_0^2$. |
-| [Xu (1992), Section 4.1, pp. 591–593](https://numerik.mi.fu-berlin.de/wiki/SS_2020/NumericsIII_Dokumente/Xu92.pdf#page=12), [DOI](https://doi.org/10.1137/1034116) | Theorem 4.1 concerns the condition number for (3.6). Corollary 4.2 concerns Algorithm 3.1. Theorem 4.4 gives product estimate (4.8) for Algorithm 3.3. [Many.parallel_bound](../DDM/Many.lean#L61) uses weight $1/m$ and gives $1-1/(Cm)$ for the squared error. [Many.sequential_bound](../DDM/Many.lean#L140) has $1-1/(Cmn)$ for $m$ distinct spaces in a list of length $n$. These counting arguments give conservative constants. |
+| [Xu (1992), Section 4.1, pp. 591–593](https://numerik.mi.fu-berlin.de/wiki/SS_2020/NumericsIII_Dokumente/Xu92.pdf#page=12), [DOI](https://doi.org/10.1137/1034116) | Theorem 4.1 concerns the condition number for (3.6). The scan labels $B$ “SSC” in the theorem sentence. We follow the summed operator in (3.6) and Algorithm 3.1 to identify the parallel update. Corollary 4.2 concerns Algorithm 3.1. Theorem 4.4 gives product estimate (4.8) for Algorithm 3.3. [Many.parallel_bound](../DDM/Many.lean#L61) uses weight $1/m$ and gives $1-1/(Cm)$ for the squared error. [Many.sequential_bound](../DDM/Many.lean#L140) has $1-1/(Cmn)$ for $m$ distinct spaces in a list of length $n$. These counting arguments give conservative constants. |
 | [Xu & Zikatanov (2002)](https://doi.org/10.1090/S0894-0347-02-00398-3) and [Zhang (2023), Corollary 4.21](https://lsec.cc.ac.cn/~zhangcs/pub/course2023/mgnote.pdf#page=130) | In [XZ.identity](../DDM/XZ.lean#L333) the recursive split projects the remainder after removing the current component. This is the strict tail $i>j$ in (4.21). Including the current term would give the alternative cost (4.22). The exact identity here assumes a nontrivial Hilbert space and full algebraic sum. |
 | [Bauschke, Deutsch & Hundal (2007), Section 4](https://arxiv.org/pdf/0710.2387#page=12) and [Ciaramella & Gander (2018), Theorem 2.6](https://etna.ricam.oeaw.ac.at/vol.49.2018/pp210-243.dir/pp210-243.pdf#page=11) | The [failed decomposition](../DDM/Obstruction.lean#L144) concerns an intermediate argument. The convergence dichotomy survives. [Closed sum](../DDM/ClosedSum.lean#L68) uses the bounded decomposition criterion on the sum itself. Full-space stability additionally needs coverage. |
 | [Ghosh, Theorem 5.3, (5.13)–(5.15)](https://arxiv.org/pdf/2610.13793#page=13) | The truncated spherical kernel uses an odd cutoff and a restricted radius for positivity. Its hypotheses do not follow from the maximum principle on a rectangle. |
@@ -116,7 +171,7 @@ Thus the proposed ordering needs $d\le p$ in this abstraction. The [three-coordi
 | Can convexity assumptions be imported unchanged? | The [2017 solid mechanics paper](https://doi.org/10.1016/j.cma.2017.02.006) has a [corrigendum](https://doi.org/10.1016/j.cma.2017.10.031). The [authors’ notice](https://www.sandia.gov/research/publications/details/corrigendum-to-the-schwarz-alternating-method-in-solid-mechanics-comput-met-2017-12-06/) dates to 2017 and reports that the strict convexity assumption in Theorem 1 was relaxed. The correction has a 2019 issue date. Consult the corrected hypotheses for any nonlinear extension. [Transient dynamics](https://doi.org/10.1002/nme.6982) adds time integration. |
 | What does the network learn? | [Lu et al.](https://doi.org/10.1038/s42256-021-00302-5) provide the branch–trunk architecture. [Klawonn, Lanser & Weber](https://doi.org/10.1007/s44207-024-00003-y) survey several roles for learning. Here the 31-node predictor learns a supervised reaction map. The tube checkpoint predicts displacement. The nonlinear lift predicts interior corrections. These tasks have different output norms and training sets. |
 | What crosses the boundary? | [Wang et al., overlapping Algorithm 1](https://arxiv.org/html/2504.11383v1), [journal](https://doi.org/10.1016/j.cma.2025.118319), exchange displacement. The [nonoverlapping algorithm](https://arxiv.org/html/2606.08796#S2.SS3) mixes stress in (26) and measures both local displacement increments in (27). Its [journal record](https://doi.org/10.1016/j.cma.2026.119365) has a 2027 issue year. The 2026 preprint supplies the section numbers. The present trace loop uses a different stopping quantity. |
-| What other models are relevant? | [Moore et al., Section 5](https://arxiv.org/html/2409.01433#S5) study overlapping operator inference for heat flow. [Wentland et al.](https://arxiv.org/html/2410.04668#S5) use sensors in finite-volume coupling. [Rodríguez et al.](https://arxiv.org/html/2509.12228#S5) compare transmission choices for waves. [Tezaur et al.](https://doi.org/10.1002/nme.70408) address operator inference. These comparisons identify model assumptions to test. They do not validate the present network or certify a new mesh. |
+| What other models are relevant? | [Moore et al., Section 5](https://arxiv.org/html/2409.01433#S5) study overlapping operator inference for heat flow. [Wentland et al.](https://arxiv.org/html/2410.04668#S5) use sensors in finite-volume coupling. [Rodriguez et al.](https://arxiv.org/html/2509.12228#S5) compare transmission choices for waves. [Tezaur et al.](https://doi.org/10.1002/nme.70408) address operator inference. These comparisons identify model assumptions to test. They do not validate the present network or certify a new mesh. |
 
 ## Bibliographic records
 
