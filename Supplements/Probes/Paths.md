@@ -4,6 +4,15 @@
 
 Each step below is present in the elaborated body of the next declaration. The first item is the prerequisite. The last is the result. These are selected shortest paths. The verifier tests every displayed step and keeps generated helpers in the export. Type-only references remain in the edge table.
 
+## Momentum from measured columns · Game.Momentum.implements
+
+- [`Game.Momentum.output`](../../Supplements/Probes/MomentumPlan.lean#L31) → [`Game.Momentum.implements`](../../Supplements/Probes/MomentumPlan.lean#L49)
+- [`Game.Momentum.make_scale`](../../Supplements/Probes/MomentumScale.lean#L23) → [`Game.Momentum.solver`](../../Supplements/Probes/MomentumRun.lean#L52) → [`Game.Momentum.implements`](../../Supplements/Probes/MomentumPlan.lean#L49)
+- [`Game.Momentum.contractions`](../../Supplements/Probes/MomentumScale.lean#L38) → [`Game.Momentum.solver`](../../Supplements/Probes/MomentumRun.lean#L52) → [`Game.Momentum.implements`](../../Supplements/Probes/MomentumPlan.lean#L49)
+- [`Game.Momentum.rotate`](../../Supplements/Probes/MomentumIdentity.lean#L18) → [`Game.Momentum.propagate`](../../Supplements/Probes/MomentumIdentity.lean#L31) → [`Game.Momentum.solver`](../../Supplements/Probes/MomentumRun.lean#L52) → [`Game.Momentum.implements`](../../Supplements/Probes/MomentumPlan.lean#L49)
+- [`Game.Momentum.init_track`](../../Supplements/Probes/MomentumIdentity.lean#L65) → [`Game.Momentum.solver`](../../Supplements/Probes/MomentumRun.lean#L52) → [`Game.Momentum.implements`](../../Supplements/Probes/MomentumPlan.lean#L49)
+- [`Game.Momentum.cost_init`](../../Supplements/Probes/MomentumRun.lean#L14) → [`Game.Momentum.solver`](../../Supplements/Probes/MomentumRun.lean#L52) → [`Game.Momentum.implements`](../../Supplements/Probes/MomentumPlan.lean#L49)
+
 ## Minimax compliance width · Game.adaptive_width
 
 - [`Game.simulated`](../../Supplements/Probes/GameTree.lean#L35) → [`Game.Split.hidePair`](../../Supplements/Probes/GameLower.lean#L34) → [`Game.adverse`](../../Supplements/Probes/GameLower.lean#L61) → [`Game.lower_strategy`](../../Supplements/Probes/GameOptimal.lean#L29) → [`Game.adaptive_width`](../../Supplements/Probes/GameOptimal.lean#L59)

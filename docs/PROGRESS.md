@@ -1,5 +1,11 @@
 # Lean-DDM research log
 
+## 2026-12-22 · A fixed reference solve
+
+- Compared the [momentum coefficients and initial data](../Supplements/Probes/Sources.md#conjugate-gradients-and-inverse-quadratic-forms) with K12–K17. The coefficients are classical. The exact operator model, supplied load and starting pair are essential to the conclusion. No priority claim.
+- Proved [the energy identity and the query implementation](../Supplements/Probes/Momentum.md) in four additional modules. Combined check of 193 modules, 5,264 declarations and 22,177 non-self references. The [45 selected paths](../Supplements/Probes/Paths.md) trace actual proof bodies. All 658 reaction declarations use at most the three standard axioms.
+- Nine rational systems, ten steps per system and a wrong-start counterexample check the implementation independently. The method targets guaranteed energy loss. It does not calculate a posterior interval. Next investigate a bounded error in each response or reference solve.
+
 ## 2026-12-22 · Multiple adaptive measurements
 
 - Proved [exact minimax thresholds](../Supplements/Probes/Adaptive.md) for both compliance and displacement loss with a known fixed load and proportional prior. No span restriction on the deterministic strategy. The extra dimension in the second theorem is a sufficient condition for the construction.

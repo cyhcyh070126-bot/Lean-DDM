@@ -12,6 +12,8 @@ The results concern a linear self-adjoint equilibrium with fixed condensed load.
 
 **Several measurements.** The [adaptive results](Adaptive.md) give the exact worst compliance width and squared energy guarantee after any fixed number of full reaction queries under proportional bounds and the stated dimension conditions. The lower bounds allow the next displacement to depend on every prior reaction.
 
+The [fixed reference method](Momentum.md) attains the same minimax energy guarantee with the classical heavy-ball coefficients and a symmetric start. It avoids the two changing endpoint solves.
+
 ## Model and conventions
 
 Let $V$ be the real trace space, $f$ a linear functional on $V$, and $A$ a symmetric stiffness. We use $A[v]=A(v,v)$ and $(Av)(w)=A(v,w)$. Order means nonnegative quadratic difference. A positive definite stiffness is assumed for inverse operations. Several forward results allow semidefinite forms. With $Ay=f$, define the loss and the compliance by
@@ -255,4 +257,4 @@ lake env python Scripts/recheck_atlas.py --probes
 lake env python Scripts/recheck_atlas.py
 ```
 
-The focused command recompiles the 35 modules against the built core. The last command also replays the earlier supplements and compares their archived exports. [The checker](../../Scripts/probes.py) compares source hashes, Lean types, axiom sets and direct type and term references. The full run writes joint tables in its printed audit directory. See [counts](counts.json), [sources](sources.csv), [claims](claims.csv), [edges](edges.csv) and [paths](Paths.md). A source location can also refer to generated declarations. Among the 232 source-located theorem declarations in this chapter, 223 are explicit theorems and nine are Lean projections for fields of [Split](GameSpace.lean#L41). Counts are not measures of originality. The [experiment](../../Experiments/ReactionBounds/README.md) has a separate numerical check.
+The focused command recompiles the 39 modules against the built core. The last command also replays the earlier supplements and compares their archived exports. [The checker](../../Scripts/probes.py) compares source hashes, Lean types, axiom sets and direct type and term references. The full run writes joint tables in its printed audit directory. See [counts](counts.json), [sources](sources.csv), [claims](claims.csv), [edges](edges.csv) and [paths](Paths.md). A source location can also refer to generated declarations. Among the 245 source-located theorem declarations in this chapter, 236 are explicit theorems and nine are Lean projections for fields of [Split](GameSpace.lean#L41). Counts are not measures of originality. The [experiment](../../Experiments/ReactionBounds/README.md) has a separate numerical check.

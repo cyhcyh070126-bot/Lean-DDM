@@ -86,6 +86,8 @@ A separate binary64 test constructs both signs of the adverse completion for 360
 
 [Six exact tridiagonal examples](../../Supplements/Probes/Adaptive.md#an-exact-example) attain both adaptive bounds. These use proportional bounds and a unit load. They test a separate family from the finite element experiment.
 
+The [fixed reference comparison](../../Supplements/Probes/Momentum.md) uses nine rational systems and checks ten steps of each run. Both extreme proportional systems reach the energy bound. A scalar test with equal starting iterates violates it.
+
 ## Reproduction
 
 Run from the repository root in a Python environment with the [figure dependencies](../Figures/requirements.txt), SymPy 1.14.0 and mpmath 1.3.0.

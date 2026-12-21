@@ -40,6 +40,10 @@ HIGHLIGHTS = [
     "Game.adverse",
     "Game.adaptive_width",
     "Game.adaptive_energy",
+    "Game.Momentum.contractions",
+    "Game.Momentum.rotate",
+    "Game.Momentum.solver",
+    "Game.Momentum.implements",
 ]
 TOPICS = {
     "ReactionForms": "Shorted forms",
@@ -77,6 +81,10 @@ TOPICS = {
     "GameLower": "Adaptive lower bound",
     "GameOptimal": "Minimax compliance width",
     "GameEnergy": "Minimax energy recovery",
+    "MomentumScale": "Scaled interface operator",
+    "MomentumIdentity": "Quadratic invariant",
+    "MomentumRun": "A fixed reference system",
+    "MomentumPlan": "Momentum from measured columns",
 }
 
 
@@ -219,6 +227,9 @@ def compare(entries, out, write=False):
         return f"[`{k.removeprefix('DDM.Probes.')}`]({location}#L{int(line[k]) + offset})"
 
     selection = {
+        "Game.Momentum.implements": ["Game.Momentum.output", "Game.Momentum.make_scale",
+                                     "Game.Momentum.contractions", "Game.Momentum.rotate",
+                                     "Game.Momentum.init_track", "Game.Momentum.cost_init"],
         "Game.adaptive_width": ["Game.simulated", "Game.Step.squares", "Game.Split.lift",
                                 "Game.enough", "Game.first_step", "Game.later_step", "center_step"],
         "Game.adaptive_energy": ["Game.lower_strategy", "Game.between", "Game.upper_recovery",

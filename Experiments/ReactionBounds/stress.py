@@ -67,6 +67,47 @@ def exact():
     print(f"Gram vs. recursive feasibility, {count} exact data sets, {passes} accepted, both orders.")
 
 
+def momentum(B, A, f, q, n):
+    """Fixed reference solve, symmetric initialization. Assert the bound at every step."""
+    S = B.inv()
+    a = S*f
+    x = a/q
+    p = -x
+    r = (q-1)/(q+1)
+    alpha = 4/(q+1)**2
+    width = (1-1/q**2)*f.dot(a)
+    xs = [x]
+    for _ in range(n):
+        z = A*x
+        p, x = x, x + r**2*(x-p) + alpha*S*(f-z)
+        xs.append(x)
+    # Reference evaluation is deliberately outside the query loop.
+    y = A.inv()*f
+    for i, v in enumerate(xs):
+        assert (v-y).dot(A*(v-y)) <= r**(2*i+1)*width
+    return xs
+
+
+def weighted_momentum():
+    # Congruence by an integer shear gives a nondiagonal reference.
+    M = s.Matrix([[1, 1, -2], [0, 1, 3], [0, 0, 1]])
+    B = M.T*M
+    f = M.T*s.Matrix([2, -1, 1])
+    for q in [s.Rational(5, 4), s.Integer(2), s.Integer(9)]:
+        for A in [B, q**2*B, M.T*s.diag(1, q, q**2)*M]:
+            xs = momentum(B, A, f, q, 10)
+            if A == B or A == q**2*B:
+                r = (q-1)/(q+1)
+                y = A.inv()*f
+                for i, v in enumerate(xs):
+                    assert (v-y).dot(A*(v-y)) == 6*r**(2*i+1)*(1-1/q**2)
+    # Starting with equal iterates at the same current value breaks the sharp bound.
+    z = s.Rational(1, 2)
+    wrong = z+s.Rational(4, 9)*(1-4*z)
+    assert 4*(wrong-s.Rational(1, 4))**2 == s.Rational(49, 324) > s.Rational(1, 36)
+    print("Momentum checked for nine rational systems and ten steps. Both scalar endpoints are sharp.")
+
+
 def chain(n):
     """Ordered extremal pair from GameLift. Dedicated extra coordinate for energy."""
     # A single unresolved active direction, then one spare and n passive directions.
@@ -172,4 +213,5 @@ if __name__ == "__main__":
         raise RuntimeError("Assertions are required.")
     exact()
     repeated()
+    weighted_momentum()
     sharpness()

@@ -1,5 +1,9 @@
 # Theorem register
 
+## Fixed reference iteration
+
+The [identity](../Supplements/Probes/MomentumIdentity.lean#L18) yields the [finite-step estimate](../Supplements/Probes/MomentumRun.lean#L52). The [explicit policy](../Supplements/Probes/MomentumPlan.lean#L49) initializes at opposite traces, uses a fixed reference solve and attains the adaptive energy bound. A [scalar counterexample](../Supplements/Probes/Momentum.md#testing-the-initialization) checks the importance of this start.
+
 ## Optimal adaptive measurements
 
 For a finite-dimensional real space, fixed load and the full proportional stiffness interval, [compliance width](../Supplements/Probes/GameOptimal.lean#L59) and [squared energy loss](../Supplements/Probes/GameEnergy.lean#L99) have exact minimax thresholds. The dimension hypotheses and response model are part of the [proof](../Supplements/Probes/Adaptive.md).
