@@ -150,6 +150,7 @@ python verify.py
 node test.cjs
 node audit-3d.cjs
 node audit-single.cjs
+node check_export.cjs
 node test-single.cjs
 ```
 
@@ -158,6 +159,8 @@ The [manifest](manifest.json) lists the input digests, path and scene locators. 
 The [SVG renderer](rotation.cjs) projects every curve, theorem point and label at 40 evenly spaced angles. The browser interpolates the coordinates between successive views, including the transition back to the first view. Text remains horizontal throughout. The SVGs contain no scripts or embedded raster images.
 
 The [WebP renderer](hero.cjs) samples every sixth frame of the 60 fps film for the desktop loop. It renders the same 200 angles separately for the phone layout. Both previews loop without a duplicate final frame.
+
+The [SVG export test](check_export.cjs) compares both exported animations against projections in the offline viewer. At all 40 keyframes it checks the full multiset of module marks, cubic curves, theorem points and leader endpoints, then checks the text and baseline of each label. The browser interpolates between these keyframes.
 
 The [single-graph audit](audit-single.cjs) checks each of the 1,200 angles on desktop and phone, including the leader endpoints, label positions and return to the initial projection. The [camera](single.js) rotates the 3D Bézier controls around the vertical axis. The renderer adds the projected vertical displacement of each module to its label’s starting height. To keep neighboring labels apart, it subtracts the required spacing times each row index, applies isotonic regression to the resulting heights and adds the offsets back. This gives the closest feasible label positions in squared distance. The clickable regions follow the labels. At zero rotation it uses the poster projection.
 

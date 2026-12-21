@@ -94,8 +94,8 @@ The second term measures the difference between the submitted field and the patc
 lake build
 lake env python Supplements/Atlas/check_transfer.py
 python Supplements/Atlas/reconstruction.py
-python -m pip install -r Figures/requirements.txt
-python Figures/fields.py
+python -m pip install -r Experiments/Figures/requirements.txt
+python Experiments/Figures/fields.py
 ~~~
 
 The [rational test](reconstruction.py) solves the full tridiagonal problem and two smaller problems with imposed boundary data. It uses constant, ramp and alternating physical loads on 155 grid and cut combinations. Four offsets from the reference trace yield 1,860 reconstructions. The reference solution defines the test inputs and checks the error. The formula itself uses the reduced residual. An additional unit perturbation per case tests the field bounds at three positive weights. The [CSV](reconstruction.csv) stores exact fractions.

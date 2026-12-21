@@ -9082,12 +9082,12 @@ The [first supplement](#replaying-the-additional-proofs), [transmission proofs](
 python Scripts/verify.py --cache
 ```
 
-Use Python 3.13 and install the requirements below. The expandable calculations above reproduce the numerical values in Figures 1–6 and 8–9. Run each snippet separately from the repository root. The commands below check the rational cases and regenerate the plots for Figures 7, 10, 11, S1 and S2.
+Use Python 3.13 and install the requirements below. The expandable calculations above reproduce the numerical values in Figures 1–6 and 8–9. Run each snippet separately from the repository root. The commands below check the rational cases and compare regenerated figures with the stored files. Use `--test` for the data and rendering checks on platforms with different font or rasterization libraries.
 
 ```sh
-python -m pip install -r Figures/requirements.txt
+python -m pip install -r Experiments/Figures/requirements.txt
 python Experiments/check.py --check
-python Figures/render.py
+python Experiments/Figures/render.py --check
 ```
 
 [Figure formulas and data checks](Experiments/Figures/README.md) · [Build log](Verification/build.txt) · [Module replay](Verification/replay.txt) · [CI](https://github.com/cyhcyh070126-bot/Lean-DDM/actions) · [Research log](docs/PROGRESS.md)
