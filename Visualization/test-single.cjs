@@ -10,7 +10,7 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       else await p.waitForFunction(()=>turn>.003);
       await p.locator('#reset').click();ok.equal(await p.evaluate(()=>turn),0);
       const labels=await p.locator('.target').all();
-      ok.equal(labels.length,18);
+      ok.equal(labels.length,22);
       // Exercise live screen coordinates, including positions that leave
       // the original caption's clickable area during the turn.
       const inspect=async()=>p.evaluate(()=>{
@@ -25,9 +25,9 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
         return out
       });
       const front=await inspect(),moved=new Set();
-      for(let j=0;j<18;j++){
+      for(let j=0;j<22;j++){
         await p.locator('#angle').evaluate((el,j)=>{
-          el.value=String(15+19*j);el.dispatchEvent(new Event('input'))
+          el.value=String((15+17*j)%360);el.dispatchEvent(new Event('input'))
         },j);
         const rows=await inspect();
         for(const [k,t] of rows.entries())if(Math.abs(t.y-front[k].y)>1)moved.add(k);
@@ -38,10 +38,10 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
         ok((await p.locator('#snippet').textContent()).includes(id.split('.').at(-1)));
         await p.locator('#close').click()
       }
-      ok.equal(moved.size,18);
+      ok.equal(moved.size,22);
       await p.locator('#reset').click();
       ok.deepEqual(await inspect(),front);
-      await p.locator('#find').click();ok.equal(await p.locator('#results button').count(),2104);
+      await p.locator('#find').click();ok.equal(await p.locator('#results button').count(),2349);
       await p.locator('#query').fill('DDM.Schur.condensation');
       await p.getByText('DDM.Schur.condensation',{exact:true}).first().click();
       await p.locator('#more').click();ok((await p.locator('#results button').count())>1);
@@ -61,7 +61,7 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       ok(await p.locator('dialog').isVisible());ok.equal(errors.length,0);
       const tested=await p.evaluate(()=>records.every(j=>D.snippets[j]&&D.decl[j][2]>0));
       ok(tested);
-      console.log(width,'passed rotation, 18 moving captions and their hit areas, search, filter, drag, tip and all 2104 excerpts.');
+      console.log(width,'passed rotation, 22 moving captions and their hit areas, search, filter, drag, tip and all 2349 excerpts.');
       await p.close();
     }
   }finally{await b.close()}

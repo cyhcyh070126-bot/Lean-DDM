@@ -32,9 +32,19 @@ STOPS = [
     ('History acceleration', 'DDM.WindowDN.converges', '0 ≤ d < 4ab / (a + b)²',
      'A checked direction keeps the interface iteration convergent as its search space changes.'),
 ]
+PROBES = ATLAS.parent / 'Probes'
+EXTRA = {'locations.csv':'sources.csv', 'declarations.csv':'claims.csv', 'dependencies.csv':'edges.csv'}
+
+
 def table(name):
-    with (ATLAS/name).open(encoding='utf8', newline='') as f:
-        return list(csv.DictReader(f))
+    def read(path):
+        with path.open(encoding='utf8', newline='') as f:
+            return list(csv.DictReader(f))
+    base = read(ATLAS/name)
+    new = read(PROBES/EXTRA[name])
+    assert all(set(base[0]).issubset(r) for r in new)
+    return base + new
+
 
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -47,6 +57,9 @@ def excerpt(row,location,cache):
     lines=cache[path]
     assert 1<=line<=len(lines) and row['id'].split('.')[-1] in lines[line-1],(path,line,row['id'])
     # Excerpts are slices of source text, never reconstructed propositions.
+    if row['id'].startswith('DDM.Probes.Game.Split.'):
+        # Lean projections point at the corresponding structure field.
+        return lines[line-1].strip()
     result=[]
     for entry in lines[line-1:line+14]:
         if result and not entry.strip():break
@@ -200,6 +213,7 @@ def build():
     assert max(l[-1]+.48 for l in leaves)<=height+1.07
     output=dict(routes=checked_routes(ids,deps,snippets),snippets=snippets,nodes=nodes,leaves=leaves,links=links,stops=stops,decl=decl,deps=deps,h=height)
     manifest=dict(inputs={n:sha(ATLAS/n) for n in ('locations.csv','declarations.csv','dependencies.csv')},
+       probe_inputs={n:sha(PROBES/n) for n in EXTRA.values()},
        counts={k:len(v) for k,v in output.items() if k!='h'},spine=trunk,
        focus=[dict(module=s['m'],declaration=decl[r['id']][0],file=s['src'],
                    line=decl[r['id']][2],level=s['d']) for r in stops for s in [nodes[r['mod']]]])

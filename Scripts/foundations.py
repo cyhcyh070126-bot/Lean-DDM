@@ -1,6 +1,5 @@
 """Generate the reading index from the combined Lean export and verify its proof edges."""
 from collections import Counter, defaultdict
-import csv
 from pathlib import Path
 import argparse
 import sys
@@ -8,6 +7,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "Visualization"))
 from foundations import ROUTES
+from build import table
 
 # Reader annotations. The set of roots and the links below are computed.
 TOPICS = {
@@ -24,13 +24,13 @@ TOPICS = {
     "OverlapStencil": ("Discrete overlapping patches", "DDM.OverlapStencil.exact_map"),
     "KrylovTrace": ("Full and restricted residuals", "DDM.KrylovTrace.different"),
     "CrossedCell": ("Transfer across opposite diagonals", "DDM.CrossedCell.corner_rule"),
+    "ReactionForms": ("Positive forms for reaction measurements", "DDM.Probes.Pos.cauchy"),
     "HybridNewton": ("Local nonlinear corrections", "DDM.HybridNewton.correction"),
 }
 
 
 def records(name):
-    with (ROOT / "Supplements" / "Atlas" / (name + ".csv")).open(encoding="utf8", newline="") as stream:
-        yield from csv.DictReader(stream)
+    yield from table(name + ".csv")
 
 
 def generate():
@@ -82,7 +82,7 @@ def generate():
         assert dec[example]["module"] == m
         result.append(f"| `{m}` | {subject} | {link(example)} | {counts[m]} | {len(after[m])} |")
     result += ["", "## Reproduction", "",
-        "Run `python Scripts/foundations.py` from the root. The command checks every route against [proof bodies](../Supplements/Atlas/dependencies.csv), recomputes the root set and verifies this index against [the guide](../Visualization/foundations.py). To regenerate it after an intentional change, add `--write`. Run `python Supplements/Atlas/paths.py` to check source hashes and positions.", ""]
+        "Run `python Scripts/foundations.py` from the root. The command checks every route against the [atlas references](../Supplements/Atlas/dependencies.csv) and [reaction references](../Supplements/Probes/edges.csv), recomputes the root set and verifies this index against [the guide](../Visualization/foundations.py). To regenerate it after an intentional change, add `--write`. Run `python Supplements/Atlas/paths.py` to check source hashes and positions.", ""]
     return "\n".join(result)
 
 

@@ -20,7 +20,7 @@ const {chromium}=require('playwright-core');
         });
         const header='<svg xmlns="http://www.w3.org/2000/svg" width="'+2*w+'" height="'+2*h+'" viewBox="0 0 '+w*k+' '+h*k+'" role="img" aria-labelledby="heading description">';
         const out=[header,'<title id="heading">Domain decomposition in Lean 4</title>',
-          '<desc id="description">The 154 source modules, 530 directed inter-module connections and 2,104 theorem tips rotate together. Eighteen topic labels follow their modules.</desc>',
+          '<desc id="description">The 193 source modules, 722 directed inter-module connections and 2,349 theorem tips rotate together. Twenty-two topic labels follow their modules.</desc>',
           '<rect width="100%" height="100%" fill="white"/>','<g fill="none" stroke-linecap="round" stroke-linejoin="round">'];
         const attr=(name,values)=>'<animate attributeName="'+name+'" dur="16s" repeatCount="indefinite" values="'+values.concat(values[0]).join(';')+'"/>';
         function draw(d,color,width,alpha,kind){
@@ -47,11 +47,11 @@ const {chromium}=require('playwright-core');
         const tone=s=>'#'+[1,3,5].map(n=>Math.min(255,Math.round(parseInt(s.slice(n,n+2),16)/16)*16).toString(16).padStart(2,'0')).join('');
         for(const group of groups(normal,e=>tone(e.color)+'_'+Math.min(3,Math.floor(Math.log2(e.w))))){
           const e=group[0],t=Math.min(3,Math.floor(Math.log2(e.w)));
-          curves(group,e.color,.72+.18*t,.32+.07*t,'edge')
+          curves(group,e.color,.65+.16*t,.25+.068*t,'edge')
         }
         curves(spine,'#542062',5.9,.38,'spine-halo');
         curves(spine,'#37113f',3.55,.96,'spine');
-        for(const group of groups(tips,e=>tone(e.ink)))curves(group,group[0].ink,small ? .96 : .78,.76,'theorem');
+        for(const group of groups(tips,e=>tone(e.ink)))curves(group,group[0].ink,small ? .89 : .72,.65,'theorem');
         for(const group of groups(tips,e=>tone(e.ink)+Math.round(e.r*2))){
           dots(group.map(e=>e.point),group[0].ink,Math.round(group[0].r*2)*(small?1.22:1),'tip')
         }
@@ -69,7 +69,7 @@ const {chromium}=require('playwright-core');
           const data=scene.map(f=>f.labels[j]);
           const coords=data.map(r=>pos(r.x0,r.y0)),node=data.map(r=>pos(r.x,r.y));
           const lines=node.map((q,i)=>line(q,coords[i]));
-          draw(lines,'white',fs*.14,.75,'leader-halo');
+          draw(lines,'white',fs*.18,.86,'leader-halo');
           draw(lines,l.color,fs*.055,.78,'leader');
           draw(coords.map(p=>'M'+p+'h0'),l.color,fs*.18,1,'anchor');
           const radius=(l.module==='DDM.Schur'||l.module==='WindowDN') ? .60 : .40;

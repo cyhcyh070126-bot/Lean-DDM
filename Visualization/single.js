@@ -63,17 +63,28 @@ const single=(()=>{
       c.restore();
       nodes=pts.map(([x,y])=>[x*scale,y*scale])
     }else nodes=M.map(n=>project(n.p));
-    const index=pairView.entries.flat();
-    const left=new Set(['HybridSolve','DDM.Stopping','DDM.Robin','VariableSweep','NonlinearLift',
+    const additional=[
+      ['ReactionData','Reaction data','condition_exact'],
+      ['GameOptimal','Adaptive probes','adaptive_width'],
+      ['GameEnergy','Energy recovery','adaptive_energy'],
+      ['MomentumPlan','Heavy ball','implements']
+    ].map(([module,text,lemma])=>{
+      const i=M.findIndex(n=>n.m===module);
+      const names=D.decl.filter(([id,m,line,kind])=>m===i&&line&&kind==='theorem'&&id.endsWith('.'+lemma));
+      check(i>=0&&names.length===1,'Unresolved label '+text);
+      return {module,text,i,theorem:names[0][0]}
+    });
+    const index=[...pairView.entries.flat(),...additional];
+    const left=new Set(['GameOptimal','ReactionData','HybridSolve','DDM.Stopping','DDM.Robin','VariableSweep','NonlinearLift',
       'DDM.Maximum','DDM.Stable','DDM.Projection','DDM.Poisson']);
-    const fs=small?31:16.6,pad=small?21:23,elbow=small?280:211;
+    const fs=small?32:17.1,pad=small?21:23,elbow=small?280:211;
     const lines=text=>!small?[text]:text==='Dirichlet–Neumann'?['Dirichlet–','Neumann']:text.split(' ');
     const labels=[];
     for(const isLeft of [true,false]){
       const side=index.filter(e=>left.has(e.module)===isLeft).map(e=>{
         const y=front(M[e.i].p)[1];return {...e,y}
       }).sort((a,b)=>a.y-b.y);
-      const shift=small?67:41,gap=small?110:76;
+      const shift=small?67:41,gap=small?101:61;
       const yy=side.map((n,j)=>Math.max(shift,Math.min(h-shift,
         .44*n.y+.56*(shift+j*(h-2*shift)/(side.length-1)))));
       for(let j=1;j<yy.length;j++)yy[j]=Math.max(yy[j],yy[j-1]+gap);
@@ -95,8 +106,8 @@ const single=(()=>{
         check(y0>fs&&y0<h-fs,'clipped label');
         check(isLeft?e.x>x0:e.x<x0,'branch '+e.text);
         if(draw){
-          line(c,x0,y0,e.x,e.y,fs*.14,'#fff',.67);
-          line(c,x0,y0,e.x,e.y,fs*.053,color,.64);
+          line(c,x0,y0,e.x,e.y,fs*.18,'#fff',.86);
+          line(c,x0,y0,e.x,e.y,fs*.054,color,.77);
           dot(c,[x0,y0],fs*.089,color);
           text.forEach((l,j)=>label(c,l,tx,y0+(.34+1.10*(j-(text.length-1)/2))*fs,fs,color,
               isLeft?'left':'right','Arial'));

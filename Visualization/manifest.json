@@ -4,15 +4,20 @@
     "declarations.csv": "389c270aa93beb8b93eb1a5e4ebc42678a163dcd4b03bbb5abbe45922c392916",
     "dependencies.csv": "aae2ca5da96dd0d901c001ac1082e066817a7a820124dc3a76c3edddea0c83f1"
   },
+  "probe_inputs": {
+    "sources.csv": "41c85097a468cacbd4f7c8ec907207d9041e1834ac31a84ef693230ea4843af9",
+    "claims.csv": "0416f0f6c3be2da9836f5627c7f9d0f10f7814877ee081b2450ac0c22b2c547e",
+    "edges.csv": "6d83f643dbfd4a256fe3305c8f7d693e0603c9e0275e254845e5e9b7d2e3cf30"
+  },
   "counts": {
     "routes": 8,
-    "snippets": 2104,
-    "nodes": 154,
-    "leaves": 2104,
-    "links": 530,
+    "snippets": 2349,
+    "nodes": 193,
+    "leaves": 2349,
+    "links": 722,
     "stops": 8,
-    "decl": 4606,
-    "deps": 18654
+    "decl": 5264,
+    "deps": 22177
   },
   "spine": [
     "DDM.Schur",

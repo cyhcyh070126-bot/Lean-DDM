@@ -21,7 +21,7 @@ const path=require('node:path');
         const step=small?98:52;
         for(let i=0;i<=frames;i++){
           const {labels,nodes,elbow,project}=single.frame(cv,i/frames,small,i===frames);
-          check(new Set(labels.map(n=>n.i)).size===18,'missing label');
+          check(new Set(labels.map(n=>n.i)).size===22,'missing label');
           for(const [k,n] of labels.entries()){
             const r=ref.labels[k];
             check(n.theorem===r.theorem&&n.x0===r.x0&&n.isLeft===r.isLeft,'changed side or identity');
@@ -46,7 +46,7 @@ const path=require('node:path');
         check(cv.toDataURL()===front,'loop seam');
         const ranges=ys.map(row=>Math.max(...row)-Math.min(...row));
         check(ranges.every(r=>r>1)&&maxStep<2,'fixed or jumping labels');
-        stats.push({small,frames,nearest,gap,anchors:frames*18,spacing,maxStep,ranges:ranges.map(Math.round)})
+        stats.push({small,frames,nearest,gap,anchors:frames*22,spacing,maxStep,ranges:ranges.map(Math.round)})
       }
       return stats
     });

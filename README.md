@@ -9,7 +9,7 @@ From the Dirichlet problem to Schwarz iteration and coupled finite element solve
       <source media="(prefers-reduced-motion: reduce) and (max-width: 680px)" srcset="assets/readme/proof-graph-mobile.png">
       <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/proof-graph.png">
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="assets/readme/proof-graph-mobile.svg">
-      <img src="assets/readme/proof-graph.svg" width="1080" alt="A single Lean dependency graph with 18 labels. The graph rotates from a front view with the Poisson equation and Schur complement at the base, Schwarz methods in the middle and hybrid solvers at the top.">
+      <img src="assets/readme/proof-graph.svg" width="1080" alt="A single Lean dependency graph with 22 labels. The graph rotates from a front view with the Poisson equation and Schur complement at the base, Schwarz methods in the middle and hybrid solvers at the top.">
     </picture>
   </a>
 </p>
@@ -20,7 +20,7 @@ From the Dirichlet problem to Schwarz iteration and coupled finite element solve
   <a href="assets/readme/proof-graph.pdf?raw=1"><strong>Vector PDF</strong></a> &nbsp;·&nbsp;
   <a href="Visualization/media/proof-graph.mp4?raw=1">3D film · 60 fps</a> &nbsp;·&nbsp;
   <a href="Visualization/proof-graph.html?raw=1"><strong>Rotate and inspect</strong></a> &nbsp;·&nbsp;
-  <a href="Visualization/README.md#theory-labels">18&nbsp;theory&nbsp;labels</a> &nbsp;·&nbsp;
+  <a href="Visualization/README.md#theory-labels">22&nbsp;theory&nbsp;labels</a> &nbsp;·&nbsp;
   <a href="docs/FIGURES.md#proof-graphs">Still image</a> &nbsp;·&nbsp;
   <a href="docs/FIGURES.md">All figures</a>
 </p>
@@ -31,7 +31,7 @@ For [overlapping rectangles](#when-can-schwarz-iteration-stop), Lean proves a fi
 
 [Model](#the-model) · [Theorems](#what-is-proved) · [Numerical experiments](#numerical-experiments) · [Figures and data](docs/FIGURES.md#numerical-records) · [Reproduction](#reproduce-the-results) · [Scientific review](docs/ScientificReview.md) · [Documentation](docs/README.md)
 
-The 18 labels follow their modules as the graph turns. [Open the vector animation](assets/readme/proof-graph.svg?raw=1) to zoom in. For manual rotation, download **Rotate and inspect** and open the HTML file in a browser. Select a label or a theorem point to pause and read the Lean excerpt. The animated snapshot shows **154 modules** and 530 directed dependencies between them. The fine branches end at 2,104 theorems with source locations. Explore the [14 root modules](docs/Foundations.md#root-modules), follow [90 proof paths](Supplements/Atlas/Paths.md) or open the [derivations and code](Proofs.md).
+The 22 labels follow their modules as the graph turns. [Open the vector animation](assets/readme/proof-graph.svg?raw=1) to zoom in. For manual rotation, download **Rotate and inspect** and open the HTML file in a browser. Select a label or a theorem point to pause and read the Lean excerpt. The main graph shows **193 modules** and 722 directed connections between modules. Its 2,349 small points mark theorem declarations with source locations. Explore the [15 root modules](docs/Foundations.md#root-modules), follow [90 proof paths](Supplements/Atlas/Paths.md) or open the [derivations and code](Proofs.md).
 
 ## The model
 
@@ -389,9 +389,9 @@ All five frozen traces passed the nominal squared energy tolerance $10^{-3}$. **
 
 The Lean kernel checks the formal statements and proofs. Mesh assembly, model fitting, numerical trajectories and plots use separate computational checks. The [mathematical guide](Supplements/Atlas/README.md) connects classical results with [field recovery](Supplements/Atlas/Reconstruction.md), [reuse of stored reactions](Supplements/Atlas/HistoryGuard.md) and [nonlinear field predictions](Supplements/Atlas/NonlinearLift.md). The projection and interface estimates require the stated coercivity, stability or residual assumptions. The discretization and training experiments test particular meshes and loads.
 
-**Current proof coverage** includes **193 modules**, **5,264 declarations**, **2,349 source-located theorem declarations** and **22,177 direct dependencies** excluding self-references. The [reaction supplement](Supplements/Probes/README.md) adds 236 explicit theorems and nine source-located projections of proof fields. Its [statements](Supplements/Probes/claims.csv) and [direct references](Supplements/Probes/edges.csv) extend the archived graph. The [joint check](Verification/README.md) reconstructs both layers. The animation and offline explorer show the earlier snapshot.
+**Current proof coverage** includes **193 modules**, **5,264 declarations**, **2,349 source-located theorem declarations** and **22,177 direct dependencies** excluding self-references. The [reaction supplement](Supplements/Probes/README.md) adds 236 explicit theorems and nine source-located projections of proof fields. Its [statements](Supplements/Probes/claims.csv) and [direct references](Supplements/Probes/edges.csv) extend the archived graph. The [joint check](Verification/README.md) reconstructs both layers. The animation and both HTML viewers include both layers.
 
-The [export behind the animation](Supplements/Atlas/README.md#how-to-audit-a-claim) contains **4,606 declarations** and **18,654 distinct direct dependencies** between different declarations. The [edge table](Supplements/Atlas/dependencies.csv) distinguishes references in types from references in bodies. The [statement register](Verification/Proofs.csv) lists its 2,104 source-located theorems. Each of the 457 core theorems has [a formula, hypotheses and proof notes](Verification/TheoremInventory.json). The register gives specific source relationships for 381. A [companion for the remaining 76](Blueprint/Origins.md) distinguishes seven comparisons with published formulas, 56 local derivations and 13 statements about examples. The 1,647 supplementary theorems are indexed by chapter. [Source guide and limits](docs/ScientificReview.md) · [Historical citations](References/Classical.md)
+The [earlier 154-module export](Supplements/Atlas/README.md#how-to-audit-a-claim) contains **4,606 declarations** and **18,654 distinct direct dependencies** between different declarations. The [edge table](Supplements/Atlas/dependencies.csv) distinguishes references in types from references in bodies. The [statement register](Verification/Proofs.csv) lists its 2,104 source-located theorems. Each of the 457 core theorems has [a formula, hypotheses and proof notes](Verification/TheoremInventory.json). The register gives specific source relationships for 381. A [companion for the remaining 76](Blueprint/Origins.md) distinguishes seven comparisons with published formulas, 56 local derivations and 13 statements about examples. The 1,647 supplementary theorems are indexed by chapter. [Source guide and limits](docs/ScientificReview.md) · [Historical citations](References/Classical.md)
 
 ## Reproduce the results
 
@@ -417,7 +417,7 @@ The [Poisson reconstruction](Proofs.md#three-reconstructions-against-one-global-
 
 ### Lean and the proof graph
 
-The [single graph](Visualization/proof-graph.html?raw=1) lets you search the theorems and read their statements offline. The [full explorer](Visualization/explorer.html?raw=1) also shows which declarations each proof uses. A separate <a href="Visualization/media/orbit.mp4">comparison film</a> shows two layouts of the same graph.
+The [single graph](Visualization/proof-graph.html?raw=1) lets you search the theorems and read their statements offline. The [full explorer](Visualization/explorer.html?raw=1) also shows which declarations each proof uses. A separate <a href="Visualization/media/orbit.mp4">comparison film</a> preserves two layouts of the 154-module edition.
 
 From the repository root, use Python 3.13 to verify the module hashes, source positions and selected paths. The first two commands check the reading paths and source positions. The third prints a chain of proof dependencies.
 

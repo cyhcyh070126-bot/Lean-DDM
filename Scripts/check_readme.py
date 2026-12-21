@@ -3,13 +3,16 @@ from functools import lru_cache
 from hashlib import sha256
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
-import csv
+import sys
 import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
 ATLAS = ROOT / "Supplements/Atlas"
 MOTION = ROOT / "Visualization"
+sys.path.insert(0, str(MOTION))
+from build import build, table
+from single import bundle
 
 
 @lru_cache(None)
@@ -64,9 +67,9 @@ def check_rotation(path, counts, mobile):
     assert kinds["edge"] + kinds["spine"] == counts["links"]
     assert kinds["theorem"] == kinds["tip"] == counts["leaves"]
     assert kinds["module"] == counts["nodes"]
-    assert kinds["leader"] == kinds["focus"] == 18
+    assert kinds["leader"] == kinds["focus"] == 22
     labels = list(svg.iter(ns + "text"))
-    assert len(labels) == (36 if mobile else 18)
+    assert len(labels) == (44 if mobile else 22)
     for node in list(svg.iter(ns + "path")) + labels:
         anim = node.find(ns + "animate")
         assert anim is not None and anim.attrib["repeatCount"] == "indefinite"
@@ -92,14 +95,24 @@ def check():
     print(len(targets), "local links and embeds checked across", len(files), "documents")
 
     main = read(ROOT / "README.md")
-    counts = json.loads(read(MOTION / "manifest.json"))["counts"]
-    with (ATLAS / "declarations.csv").open(encoding="utf8", newline="") as f:
-        records = list(csv.DictReader(f))
+    graph, manifest = build()
+    assert manifest == json.loads(read(MOTION / "manifest.json"))
+    counts = manifest["counts"]
+    assert read(MOTION / "proof-graph.html") == bundle(graph)
+    template = read(MOTION / "viewer.html.in")
+    template = template.replace("/*ENGINE*/", read(MOTION / "tree.js"))
+    template = template.replace("/*VOLUME*/", read(MOTION / "volume.js"))
+    payload = json.dumps(graph, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
+    assert template.replace("/*DATA*/", payload) == read(MOTION / "explorer.html")
+    records = table("declarations.csv")
     names = {r["id"]: r["module"] for r in records}
-    with (ATLAS / "dependencies.csv").open(encoding="utf8", newline="") as f:
-        edges = {(r["prerequisite"], r["user"]) for r in csv.DictReader(f) if r["prerequisite"] != r["user"]}
+    edges = {(r["prerequisite"], r["user"]) for r in table("dependencies.csv")
+             if r["prerequisite"] != r["user"]}
+    module_edges = {(names[u], names[v]) for u,v in edges if names[u] != names[v]}
+    roots = set(names.values()) - {v for _,v in module_edges}
+    assert f"{len(roots)} root modules" in main
     totals = dict(nodes=len(set(names.values())), decl=len(names), deps=len(edges),
-                  links=len({(names[u], names[v]) for u, v in edges if names[u] != names[v]}),
+                  links=len(module_edges),
                   leaves=sum(1 for r in records if r["module_line"] and r["kind"] == "theorem"))
     for key, value in totals.items():
         assert counts[key] == value and f"{value:,}" in main, (key, value)
@@ -107,8 +120,9 @@ def check():
     merged = json.loads(read(extra / "counts.json"))
     for key, group in [("nodes", "modules"), ("decl", "declarations"),
                        ("deps", "dependencies"), ("leaves", "located_theorems")]:
-        total = totals[key] + merged["new_" + group]
-        assert merged["total_" + group] == total and f"{total:,}" in main, group
+        assert totals[key] == merged["total_" + group], group
+    for name, digest in manifest["probe_inputs"].items():
+        assert sha256((extra / name).read_bytes()).hexdigest() == digest, name
     # Serve one rotating graph by default and a still on reduced-motion devices.
     hero = main.split("<picture>", 1)[1].split("</picture>", 1)[0]
     sources = re.findall(r'<source media="([^"]+)"[^>]*srcset="([^"]+)"', hero)
@@ -138,9 +152,10 @@ def check():
                 frames += 1
             offset += 8 + size + size % 2
         assert offset == len(data) and loops == 0 and frames == 200, name
-    assert 'href="Visualization/media/orbit.mp4"' in main
+    assert 'Visualization/media/orbit.mp4' in read(ROOT / 'docs/FIGURES.md')
     paths = sum(s.startswith("- ") for s in read(ATLAS / "Paths.md").splitlines())
     assert f"{paths} proof paths" in main
+    assert "22&nbsp;theory&nbsp;labels" in main
     for name, digest in json.loads(read(MOTION / "manifest.json"))["inputs"].items():
         assert sha256((ATLAS / name).read_bytes()).hexdigest() == digest, name
     published = set(links(MOTION / "README.md")) | gallery

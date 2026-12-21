@@ -22,15 +22,24 @@ if(paper){
     m.p[1]=on?956-912*t:Math.max(84,Math.min(926,500+(m.p[1]-500)*1.012+11*Math.sin(7.5*i)));
     m.p[2]*=.74
   });
+  // Place selected modules nearer their captions in the initial view.
+  // Only horizontal coordinates change. All edges retain their endpoints.
+  const guide=new Map(Object.entries({
+    MomentumPlan:609, GameEnergy:648, NeuralTrace:680, 'DDM.Dirichlet':696,
+    'DDM.Robin':390, HybridSolve:370, 'DDM.Maximum':386, 'DDM.Projection':425,
+    ReactionData:328, 'DDM.Alternating':700, 'DDM.Stable':355
+  }));
+  for(const n of M)if(guide.has(n.m))n.p[0]=guide.get(n.m);
   L.forEach((l,i)=>{
     const [x,y]=M[l[0]].p;
     let angle=Math.atan2(l[3],l[2])+.34*sin(l[0]*3.52);
     let r=Math.hypot(l[2],l[3])*(.91+.14*sin(i*.733));
-    l[2]=Math.min(790-x,Math.max(203-x,r*cos(angle)));
+    // Taper the outer fans instead of cutting off their tips at one x.
+    const dx=r*cos(angle),room=dx>0?790-x:x-203;
+    l[2]=room>0?room*Math.tanh(dx/room):0;
     l[3]=r*sin(angle);
     if(y+l[3]<41)l[3]=(42-y)*(.5+.43*sin(i*.26));
     if(y+l[3]>982)l[3]=(983-y)*(.57+.4*sin(i*.29));
-    if(x+l[2]<=203||x+l[2]>=790) l[2]*=.81+.18*sin(i*.863);
     l[4]*=.75;l[5]*=.76;l[6]*=.74
   })
 }
@@ -140,7 +149,7 @@ function paint(c,project,phase,focus=-1,member=-1,ghost=.052,dim=0,loc=null,lum=
     let alpha=(u?lum:ghost)*(near.has(l.m)?1:1-dim);
     let p=cubic(c,a,project(l.c1),project(l.c2),project(l.point),u||1);
     if(paper){
-      stroke(c,hi?'#25112e':l.ink,hi?2.05:on?1.08:.78,(hi?1:on?.95:.75)*alpha);
+      stroke(c,hi?'#25112e':l.ink,hi?2.05:on?1.08:.72,(hi?1:on?.95:.64)*alpha);
       dot(c,p,hi?3.2:on?l.r*1.12:l.r,hi?'#300739':l.tip,alpha*.95);
       if(hi&&u===1){
         c.beginPath();c.arc(...p,5.6,0,TAU);stroke(c,'#571c6d',.86,1)
