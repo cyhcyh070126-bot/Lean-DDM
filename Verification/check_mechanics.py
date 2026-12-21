@@ -76,3 +76,7 @@ if __name__ == "__main__":
     interfaces(run(folder, "Interfaces", "network.py",
                    "795b2084ece335899a43b799093412e01de9989ee9a8d5443a4eb0a2da1bc7da", "network.json"))
     print("Checked 15 elasticity runs and 8 spring-network runs.")
+    subprocess.run([sys.executable, str(ROOT / "Experiments/ReactionBounds/study.py")],
+                   cwd=ROOT, check=True)
+    subprocess.run([sys.executable, str(ROOT / "Experiments/ReactionBounds/stress.py")],
+                   cwd=ROOT, check=True)

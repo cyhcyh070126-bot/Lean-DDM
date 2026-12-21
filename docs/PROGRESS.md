@@ -1,5 +1,13 @@
 # Lean-DDM research log
 
+## 2026-12-22 · Measured reactions and compliance
+
+- Developed the [reaction proofs](../Supplements/Probes/README.md) from positive form shorting, symmetric interpolation and optimal recovery. The [reading notes](../Supplements/Probes/Sources.md) give pinpoint comparisons and distinguish publication records from inspected passages. No priority claim.
+- Tested the conjecture that the two endpoint losses suffice. A coupled two-dimensional matrix disproves it. Proved the corrected test after measurement, a minimax estimate, a contraction valid for noncommuting bounds and the optimal one-column query for proportional bounds in dimension at least three.
+- Compiled and replayed 27 modules with the pinned Lean toolchain. The [export](../Supplements/Probes/counts.json) adds 186 theorems with source locations and 2,442 directed non-self references. Inspected transitive axioms and selected `#print axioms` reports. Only `propext`, `Quot.sound` and `Classical.choice` occur. Kept the animated snapshot reproducible and extended the [joint check](../Verification/README.md) with the new declarations.
+- Independently assembled [nonmatching FE grids](../Experiments/ReactionBounds/README.md), compared the tied full solve with reconstruction and refit five supervised maps. All five frozen predictions failed the chosen tolerance on the changed material. The same happened with the exact nominal solver. One column per trial and two endpoint solves gave certified replacements. Used rational arithmetic after freezing the trials and marked the precision change in the longer trajectory.
+- Open questions include material realizability, inexact reactions and multistep optimality. See the [next tests](ROADMAP.md#after-the-single-query-result).
+
 ## 2026-12-21 · Matched fields and stopping tests
 
 - Recovered both P1 interiors independently at update 27. The [trace profiles and error maps](../assets/readme/trace-fields.svg) use the full 4,096-triangle solution and all 31 free trace nodes. Checked the three histories against the saved records. The [load comparison](../assets/readme/trace-loads.svg) retains both groups without a small step by update 64.

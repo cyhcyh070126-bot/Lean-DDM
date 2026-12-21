@@ -1,5 +1,19 @@
 # Theorem register
 
+## Measurements of linear interface reactions
+
+[Derivation](../Supplements/Probes/README.md) · [Full Lean statements](../Supplements/Probes/claims.csv) · [Dependencies](../Supplements/Probes/Paths.md) · [Reading notes](../Supplements/Probes/Sources.md)
+
+| Result | What is quantified |
+|---|---|
+| [Column update](../Supplements/Probes/ReactionData.lean) | Exact compatibility with an ordered pair of symmetric forms, including singular gaps and dependent columns. |
+| [Weighted trace](../Supplements/Probes/README.md#the-minimax-displacement) | A uniform upper bound at a spectral cap. At a saturating direction an adverse completion proves sharpness for the full interval. |
+| [Condensation](../Supplements/Probes/README.md#what-survives-static-condensation) | Every intermediate trace form lifts to a full stiffness in the unrestricted positive definite interval. |
+| [Many subdomains](../Supplements/Probes/LocalAssembly.lean) | Exact variational test for a trial with independent local intervals and a positive definite assembled lower form. |
+| [Stopping](../Supplements/Probes/StoppingBand.lean) | For a measured trial the lower stiffness gives the largest possible loss. |
+| [Contraction](../Supplements/Probes/CenterRun.lean) | The same spectral cap bounds the compliance width and squared loss at every center query. |
+| [Optimal information](../Supplements/Probes/OneQuery.lean) | Sharp threshold and all optimal deterministic one-column queries for proportional bounds in dimension at least three. |
+
 ## A nonlinear trace iteration with inexact fields
 
 [Mathematical development](../Supplements/Atlas/NonlinearLift.md) · [Source-level dependencies](../Supplements/Atlas/Paths.md) · [Verification](../Supplements/Atlas/verification.txt)

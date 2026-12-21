@@ -2,6 +2,10 @@
 
 [Home](../README.md) · [Scientific review](ScientificReview.md) · [Derivations and sources](../Blueprint/Origins.md) · [Tube equilibrium check](TubeBalance.md) · [Theorem statements](../Verification/Proofs.csv) · [Proof companion](../Proofs.md) · [Figures and data](FIGURES.md) · [Interactive graph](../Visualization/README.md)
 
+## Measured reactions
+
+[Proofs and counterexample](../Supplements/Probes/README.md) · [Source comparisons](../Supplements/Probes/Sources.md) · [Single-query minimax theorem](../Supplements/Probes/OneQuery.lean) · [Nonmatching material change](../Experiments/ReactionBounds/README.md)
+
 ## From a boundary value problem to an iteration
 
 Start with the [interval problem](Foundations.md#1-interval--poisson-to-schwarz). Two overlapping subdomains exchange Dirichlet data. Follow the [two-material example](Foundations.md#5-two-materials--dirichletneumann) to see how exchanging a displacement and a reaction changes the iteration. The [first exchange](FIGURES.md#the-first-exchange) shows both constructions.

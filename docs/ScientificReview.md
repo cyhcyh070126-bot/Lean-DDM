@@ -2,6 +2,16 @@
 
 [Overview](../README.md) · [Theorem statements](../Verification/Proofs.csv) · [Verification](../Verification/README.md) · [Reading index](../References/reading.json) · [DOI register](../References/doi_registry.csv)
 
+## Single reaction audit
+
+The [source review](../Supplements/Probes/Sources.md) compares the information model with symmetric interpolation, shorted forms, energy loss, reciprocal approximation and FE coupling. Three quantifier checks are critical.
+
+- The full operator interval can contain dense matrices. Any upper bound carries over to a contained FE family. Attainment need not carry over.
+- [Optimal direction](../Supplements/Probes/OneQuery.lean#L92) concerns one predetermined displacement, one fixed load, a full exact response and proportional bounds. The [contraction](../Supplements/Probes/Contraction.lean#L47) also holds for nonproportional bounds. It makes no claim of optimality for that wider setting.
+- The [five fits](../Experiments/ReactionBounds/README.md) use the same geometry and material change. They measure training variability. They cannot estimate a probability of failure under new materials. The exact nominal control also fails, so the results cannot attribute the failures to training. A reference solve is used to assess error and is excluded from the decision rule.
+
+The older tables below concern the archived proof and reference sets. The [additional declaration register](../Supplements/Probes/claims.csv) and [source links](../Supplements/Probes/Sources.md) are reviewed separately.
+
 ## What can a stopping test certify?
 
 An update, a residual and a field error answer different questions. An implementable stopping rule needs an error bound for the reported quantity with constants that can be evaluated in the intended setting. A reference solution can diagnose a failure even when the same test would be unavailable in production.

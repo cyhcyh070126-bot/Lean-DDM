@@ -103,6 +103,12 @@ def check():
                   leaves=sum(1 for r in records if r["module_line"] and r["kind"] == "theorem"))
     for key, value in totals.items():
         assert counts[key] == value and f"{value:,}" in main, (key, value)
+    extra = ATLAS.parent / "Probes"
+    merged = json.loads(read(extra / "counts.json"))
+    for key, group in [("nodes", "modules"), ("decl", "declarations"),
+                       ("deps", "dependencies"), ("leaves", "located_theorems")]:
+        total = totals[key] + merged["new_" + group]
+        assert merged["total_" + group] == total and f"{total:,}" in main, group
     # Serve one rotating graph by default and a still on reduced-motion devices.
     hero = main.split("<picture>", 1)[1].split("</picture>", 1)[0]
     sources = re.findall(r'<source media="([^"]+)"[^>]*srcset="([^"]+)"', hero)

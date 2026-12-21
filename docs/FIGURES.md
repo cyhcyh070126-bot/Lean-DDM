@@ -2,6 +2,8 @@
 
 [Seven numerical figures (PDF)](../assets/readme/solver-figures.pdf?raw=1) · [Reproduction](#reproduce-the-numerical-figures) · [Home](../README.md) · [Proofs and derivations](../Proofs.md) · [3D films](../Visualization/README.md) · [Figure scripts](../Experiments/Figures/README.md)
 
+The [nonmatching reaction test](../assets/readme/reaction-bounds.svg) compares five learned traces with their measured loss intervals and shows the decay of the compliance width. [Numerical protocol](../Experiments/ReactionBounds/README.md) · [Lean proof](../Supplements/Probes/README.md)
+
 Choose a figure to open it at full resolution. The last column links to the model, proof or computation that gives the figure its meaning. All numerical comparisons depend on the stated mesh, load and stopping criterion.
 
 ## Numerical records

@@ -53,6 +53,10 @@ if __name__ == "__main__":
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
     data = json.loads(args.export.read_bytes())
+    # The archived statement register covers the first 154 modules.
+    # Probes has a separately verified export and new declarations.
+    import probes
+    data = [r for r in data if r["module"] not in probes.TOPICS]
     if args.write:
         OUT.write_bytes(register(data))
     else:

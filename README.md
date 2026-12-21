@@ -31,7 +31,7 @@ For [overlapping rectangles](#when-can-schwarz-iteration-stop), Lean proves a fi
 
 [Model](#the-model) · [Theorems](#what-is-proved) · [Numerical experiments](#numerical-experiments) · [Figures and data](docs/FIGURES.md#numerical-records) · [Reproduction](#reproduce-the-results) · [Scientific review](docs/ScientificReview.md) · [Documentation](docs/README.md)
 
-The 18 labels follow their modules as the graph turns. [Open the vector animation](assets/readme/proof-graph.svg?raw=1) to zoom in. For manual rotation, download **Rotate and inspect** and open the HTML file in a browser. Select a label or a theorem point to pause and read the Lean excerpt. The graph shows **154 modules** and 530 directed dependencies between them. The fine branches end at 2,104 theorems with source locations. Explore the [14 root modules](docs/Foundations.md#root-modules), follow [90 proof paths](Supplements/Atlas/Paths.md) or open the [derivations and code](Proofs.md).
+The 18 labels follow their modules as the graph turns. [Open the vector animation](assets/readme/proof-graph.svg?raw=1) to zoom in. For manual rotation, download **Rotate and inspect** and open the HTML file in a browser. Select a label or a theorem point to pause and read the Lean excerpt. The animated snapshot shows **154 modules** and 530 directed dependencies between them. The fine branches end at 2,104 theorems with source locations. Explore the [14 root modules](docs/Foundations.md#root-modules), follow [90 proof paths](Supplements/Atlas/Paths.md) or open the [derivations and code](Proofs.md).
 
 ## The model
 
@@ -140,6 +140,20 @@ u=A^{-1}(f-B\lambda),\\[2pt]
 
 [Singular local matrices](Proofs.md#when-local-stiffness-matrices-are-singular) · [FETI projection](Proofs.md#floating-subdomains-and-the-feti-projection) · [BDDC and FETI-DP](Proofs.md#bddc-and-feti-dp-at-eigenvalue-one) · [Restricted GMRES](Supplements/Atlas/Transfer.md) · [Nonmatching meshes](Proofs.md#nonlinear-coupling-on-nonmatching-meshes)
 
+### What can one exact reaction tell us?
+
+Let $A$ be the unknown positive definite interface stiffness, $f$ the fixed load and $C_A=f^\top A^{-1}f$ the compliance. Assume known bounds $L\preceq A\preceq U\preceq q^2 L$ with $L$ positive definite and $q>1$. Measure the full reaction at the weighted trace $c$. Update both bounds to match the measured column. With $\Delta=C_L-C_U$ and $t=(q-1)/(q+1)$, the [one-step theorem](Supplements/Probes/Contraction.lean#L47) gives
+
+```math
+c=\frac{L^{-1}f+qU^{-1}f}{1+q},\qquad
+\Delta_{\mathrm{next}}\le t^2\Delta,\qquad
+\|c-A^{-1}f\|_A^2\le t\Delta .
+```
+
+The energy bound applies **before** the measurement. For the new trace, use the new endpoints and width. The proof allows noncommuting bounds. For $U=q^2 L$ in dimension at least three, [no deterministic single query guarantees a smaller width](Supplements/Probes/OneQuery.lean#L81). With nonzero load, [all optimal queries](Supplements/Probes/OneQuery.lean#L92) are nonzero multiples of $L^{-1}f$. For example, if $U=4L$, the best worst-case fraction of the initial width is $1/9$.
+
+A solver may already have produced a trial $x$. Measuring $Ax$ instead gives [sharp error bounds for that trial](Supplements/Probes/StoppingBand.lean#L23). These guarantees concern exact reactions and a fixed linear system. [Derivation and counterexample](Supplements/Probes/README.md) · [Related work](Supplements/Probes/Sources.md) · [Proof paths](Supplements/Probes/Paths.md)
+
 ## When can Schwarz iteration stop?
 
 Suppose two subdomains exchange boundary values and the change is less than a prescribed tolerance. How far can the fields still be from the global solution?
@@ -182,6 +196,7 @@ We use the global discrete solution on each mesh as the reference. In the learne
 | [Plane strain](#plane-strain-with-predicted-stresses) | With a field check and IQN-ILS, the energy error falls to 5.87e−8 in nine updates for seed 17. |
 | [Nonlinear diffusion](#nonlinear-interior-prediction) | The hybrid uses fewer local solves overall but more at the smallest load. |
 | [Elastic tube](#a-three-dimensional-tube) | Both iterations meet the fixed-point tolerance with about 2.09% trace error. |
+| [Material change](#checking-a-learned-trace-after-a-material-change) | A single target reaction certifies failure of each frozen prediction and gives enough information to correct it. |
 
 ### Three methods on one mesh
 
@@ -352,11 +367,23 @@ With IQN-ILS the relative trace defect fell by a factor of about **91,300** betw
 
 [Definitions, 12 measurements and runnable code](docs/TubeBalance.md) · [Vector figure](assets/readme/tube-balance.svg)
 
+### Checking a learned trace after a material change
+
+Five independently trained DeepONets predict the nominal left reaction on a seven-dimensional interface. The right subdomain has ten free trace nodes. The coupling interpolates displacements and returns reactions by the transpose. Each iteration reached an update below $10^{-11}$. We then froze each proposed trace and tested it against a heterogeneous left subdomain that had supplied no training data.
+
+![Nonmatching finite element meshes, predicted and reference traces, guaranteed energy intervals, and decay of the compliance width](assets/readme/reaction-bounds.svg)
+
+All five frozen traces passed the nominal squared energy tolerance $10^{-3}$. **All five failed after the change.** One full target reaction per trial certified each failure. Using that same column and two endpoint solves gave five corrected traces with certified upper bounds below $7.2\times10^{-4}$. Even the exact nominal FE solution failed on the changed material. The experiment separates material mismatch from neural approximation error. Panel (d) uses a separate sequence of center queries.
+
+[Assembly, controls and arithmetic](Experiments/ReactionBounds/README.md) · [Training and checks](Experiments/ReactionBounds/study.py) · [Data](Experiments/ReactionBounds/results.json) · [Vector figure](assets/readme/reaction-bounds.svg?raw=1)
+
 ## Scope of the verification
 
 The Lean kernel checks the formal statements and proofs. Mesh assembly, model fitting, numerical trajectories and plots use separate computational checks. The [mathematical guide](Supplements/Atlas/README.md) connects classical results with [field recovery](Supplements/Atlas/Reconstruction.md), [reuse of stored reactions](Supplements/Atlas/HistoryGuard.md) and [nonlinear field predictions](Supplements/Atlas/NonlinearLift.md). The projection and interface estimates require the stated coercivity, stability or residual assumptions. The discretization and training experiments test particular meshes and loads.
 
-The [combined export](Supplements/Atlas/README.md#how-to-audit-a-claim) contains **4,606 declarations** and **18,654 distinct direct dependencies** between different declarations. The [edge table](Supplements/Atlas/dependencies.csv) distinguishes references in types from references in bodies. The [statement register](Verification/Proofs.csv) lists all 2,104 source-located theorems. Each of the 457 core theorems has [a formula, hypotheses and proof notes](Verification/TheoremInventory.json). The register gives specific source relationships for 381. A [companion for the remaining 76](Blueprint/Origins.md) distinguishes seven comparisons with published formulas, 56 local derivations and 13 statements about examples. The 1,647 supplementary theorems are indexed by chapter. [Source guide and limits](docs/ScientificReview.md) · [Historical citations](References/Classical.md)
+**Current proof coverage** includes **181 modules**, **5,048 declarations**, **2,290 source-located theorems** and **21,096 direct dependencies** excluding self-references. The [reaction supplement](Supplements/Probes/README.md) adds 186 source-located theorems. Its [statements](Supplements/Probes/claims.csv) and [direct references](Supplements/Probes/edges.csv) extend the archived graph. The [joint check](Verification/README.md) reconstructs both layers. The animation and offline explorer show the earlier snapshot.
+
+The [export behind the animation](Supplements/Atlas/README.md#how-to-audit-a-claim) contains **4,606 declarations** and **18,654 distinct direct dependencies** between different declarations. The [edge table](Supplements/Atlas/dependencies.csv) distinguishes references in types from references in bodies. The [statement register](Verification/Proofs.csv) lists its 2,104 source-located theorems. Each of the 457 core theorems has [a formula, hypotheses and proof notes](Verification/TheoremInventory.json). The register gives specific source relationships for 381. A [companion for the remaining 76](Blueprint/Origins.md) distinguishes seven comparisons with published formulas, 56 local derivations and 13 statements about examples. The 1,647 supplementary theorems are indexed by chapter. [Source guide and limits](docs/ScientificReview.md) · [Historical citations](References/Classical.md)
 
 ## Reproduce the results
 
@@ -392,7 +419,7 @@ python Supplements/Atlas/paths.py
 python Supplements/Atlas/paths.py DDM.NonlinearLift.nonlinear_solve DDM.Projection.energy
 ```
 
-For kernel verification, install [elan](https://github.com/leanprover/elan). The project pins [Lean 4.36.0](lean-toolchain) and [Mathlib fc4f59e](lake-manifest.json). These commands build and audit the 51 core modules, then compile and independently replay all 103 supplementary modules and compare the combined export with the statement and dependency tables.
+For kernel verification, install [elan](https://github.com/leanprover/elan). The project pins [Lean 4.36.0](lean-toolchain) and [Mathlib fc4f59e](lake-manifest.json). These commands build and audit the 51 core modules, then compile and independently replay the 103 earlier supplements and 27 reaction modules and compare the combined export with the statement and dependency tables.
 
 ```sh
 python Scripts/verify.py --cache

@@ -1,4 +1,5 @@
-"""Recompile the supplementary Lean modules against a built core and compare both CSVs."""
+"""Recompile the supplementary Lean modules against a built core and compare the proof graph and chapter exports."""
+import argparse
 from collections import Counter
 import csv
 from graphlib import TopologicalSorter
@@ -11,6 +12,7 @@ import subprocess
 import tempfile
 
 import statement_register
+import probes
 
 ROOT = Path(__file__).resolve().parents[1]
 ATLAS = ROOT / "Supplements" / "Atlas"
@@ -74,7 +76,7 @@ def compare(entries):
     print("Kinds", dict(Counter(r["kind"] for r in entries)))
 
 
-def run():
+def run(focused=False, refresh=False):
     if not __debug__ or not os.environ.get("LEAN_PATH"):
         raise SystemExit("Run lake build, then lake env python Scripts/recheck_atlas.py with assertions enabled.")
     pin = (ROOT / "lean-toolchain").read_text().strip().split(":v")[-1]
@@ -83,6 +85,11 @@ def run():
     sources = {r["module"]: extract(r) for r in rows}
     assert len(sources) == len(rows)
     extras = {k: v for k, v in sources.items() if not k.startswith("DDM.")}
+    if focused:
+        extras = {}
+    chapter = probes.sources()
+    assert not extras.keys() & chapter.keys()
+    extras.update(chapter)
     graph = {k: set(re.findall(r"^(?:public )?import (\S+)", v, re.M)) & extras.keys()
              for k, v in extras.items()}
     order = list(TopologicalSorter(graph).static_order())
@@ -99,12 +106,19 @@ def run():
         (out / (name + ".lean")).write_bytes(extras[name].encode())
         invoke("lean", "-DautoImplicit=false", "-DwarningAsError=true", "-o", name + ".olean", name + ".lean")
         invoke("leanchecker", "-v", name)
-    (out / "InspectAll.lean").write_bytes(inspect_source(order).encode())
+    (out / "InspectAll.lean").write_bytes((inspect_source(order) + probes.audit_commands()).encode())
     invoke("lean", "InspectAll.lean")
     entries = json.loads((out / "all.json").read_bytes())
-    compare(entries)
-    statement_register.check(entries)
+    if not focused:
+        earlier = [e for e in entries if e["module"] not in chapter]
+        compare(earlier)
+        statement_register.check(earlier)
+    probes.compare(entries, out, refresh)
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--probes", action="store_true", help="Recompile only the reaction supplement over the core.")
+    parser.add_argument("--write-probes", action="store_true", help="Regenerate the reaction exports after review.")
+    args = parser.parse_args()
+    run(args.probes, args.write_probes)

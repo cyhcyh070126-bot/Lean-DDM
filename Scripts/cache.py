@@ -4,10 +4,12 @@ import re
 import subprocess
 
 from recheck_atlas import extract, table
+import probes
 
 # Include Lean embedded in the companions. The core alone misses imports
 # needed by the polynomial and harmonic-extension chapters.
 sources = [extract(row) for row in table("locations.csv")]
+sources.extend(probes.sources().values())
 imports = sorted({name for src in sources
                   for name in re.findall(r"^(?:public )?import (Mathlib[\w.]+)", src, re.M)})
 assert imports

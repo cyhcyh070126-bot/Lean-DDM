@@ -2,6 +2,10 @@
 
 [Passage comparisons and publisher updates](ScientificReview.md#literature-and-scope) · [DOI register](../References/doi_registry.csv) · [Lean statements](../Verification/Proofs.csv)
 
+## Recovering an interface operator
+
+The [reading notes](../Supplements/Probes/Sources.md) start from the greatest positive minorant annihilating a measured direction. They compare scalar spectral interpolation with general order bounds, distinguish information about a linear work functional from information about compliance, and relate the convergence factor to the best polynomial approximation of a reciprocal. The final section compares the measured column with data exchanged by FE and learned subdomains. The [derivation](../Supplements/Probes/README.md) states where a complete response, a fixed load or an unrestricted interval is essential.
+
 ## Nonlinear subdomain exchange and approximate field lifts
 
 [Source notes and comparison](../Supplements/Atlas/NonlinearLift.md#relation-to-the-literature) distinguish the preconditioned monotone iteration of Engström and Hansen (Theorem 6.2 and discrete operators in Theorem 8.1), Engström's local splitting argument (Theorem 2.1) and displacement-based recovery in the non-overlapping FE–NO study of Wang et al. The present result uses an orthogonal reference lift and a measured interior residual. The scalar sector bound is established by direct algebra in [Lean](../Supplements/Atlas/NonlinearLift.lean#L14). No priority claim is made.
