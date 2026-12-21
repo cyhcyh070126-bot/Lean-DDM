@@ -16,7 +16,7 @@ Continuous source on ℝ and l < r. Derivatives at the endpoints use ordinary ex
 
 ### P2 · Integrating the source twice
 
-[Mathlib · intervalIntegral.integral_hasDerivAt_right](<https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean>) · intervalIntegral.integral_hasDerivAt_right
+[Mathlib · intervalIntegral.integral_hasDerivAt_right](<https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean#L725>) · intervalIntegral.integral_hasDerivAt_right
 
 The source is continuous. The affine correction is arbitrary. The fundamental theorem of calculus supplies a particular solution.
 
@@ -32,7 +32,7 @@ Arbitrary endpoint values. The right identity needs l < r. The smaller interval 
 
 ### P4 · Differences of solutions are affine
 
-[Mathlib · exists_hasDerivAt_eq_slope](<https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Calculus/Deriv/MeanValue.lean>) · exists_hasDerivAt_eq_slope
+[Mathlib · exists_hasDerivAt_eq_slope](<https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Calculus/Deriv/MeanValue.lean#L124>) · exists_hasDerivAt_eq_slope
 
 Both classical solutions have the same source. The evaluation point is in the closed interval. For quotients assume l < r. The mean value theorem yields interpolation, uniqueness and well-posedness.
 
@@ -104,7 +104,7 @@ Continuous source, 0 < c < L, z = u(c), e = t − z. Coordinate derivatives use 
 
 ### D3 · Convergence from every initial value
 
-[Mathlib · Specific limits](<https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/SpecificLimits/Basic.lean>) · tendsto_pow_atTop_nhds_zero_iff
+[Mathlib · Specific limits](<https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/SpecificLimits/Basic.lean#L189>) · tendsto_pow_atTop_nhds_zero_iff
 
 T(t) − z = q(t − z), where q = 1 − w/s and s > 0. A geometric power test gives both directions of the weight criterion.
 
@@ -280,7 +280,7 @@ Real inner product space with projectable correction spaces. For the limit assum
 
 ### I1 · Complex coordinates and directional derivatives
 
-[Mathlib v4.36.0 · RealDeriv](<https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Complex/RealDeriv.lean>) · RealDeriv · HasDerivAt.real_of_complex
+[Mathlib v4.36.0 · RealDeriv](<https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Complex/RealDeriv.lean#L47>) · RealDeriv · HasDerivAt.real_of_complex
 
 A holomorphic function on a neighborhood, real parameters and the coordinate z = x + iy. The two coordinate curvatures of the real part cancel.
 
@@ -288,7 +288,7 @@ A holomorphic function on a neighborhood, real parameters and the coordinate z =
 
 ### I2 · Harmonicity under uniform limits
 
-[Mathlib v4.36.0 · BorelCaratheodory](<https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Complex/BorelCaratheodory.lean>) · Complex.borelCaratheodory_zero and LocallyUniformLimit
+[Mathlib v4.36.0 · BorelCaratheodory](<https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Complex/BorelCaratheodory.lean#L86>) · Complex.borelCaratheodory_zero and LocallyUniformLimit
 
 Real parts of entire functions converge uniformly on a set. Use a small disk around an interior point. Normalize at the center before bounding imaginary parts. No derivative is exchanged with a uniform limit.
 
@@ -304,7 +304,7 @@ Edge length h > 0 and signed normal distance w ≠ 0. A real part of an entire f
 
 ### E2 · Approximating continuous traces at zero endpoints
 
-[Mathlib v4.36.0 · StoneWeierstrass](<https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Topology/ContinuousMap/StoneWeierstrass.lean>) · ContinuousMap.exists_mem_subalgebra_near_continuousMap_of_separatesPoints
+[Mathlib v4.36.0 · StoneWeierstrass](<https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Topology/ContinuousMap/StoneWeierstrass.lean#L295>) · ContinuousMap.exists_mem_subalgebra_near_continuousMap_of_separatesPoints
 
 h > 0, w ≠ 0. The target trace is continuous and vanishes at both ends. Apply Stone–Weierstrass to multipliers of the sine modes.
 
@@ -598,7 +598,7 @@ For each real sequence with all terms below one, use unit vectors in the explici
 
 [The next odd generator is missed](../DDM/Threshold.lean#L76) (theorem) · [All Step 2 tests can hold when Step 3 fails](../DDM/Threshold.lean#L103) (theorem)
 
-## Fingerprinted sources · 23 files
+## Fingerprinted sources · 24 files
 
 Page counts use the downloaded PDF and PostScript editions. Printed and author page numbers can differ. Fingerprints identify editions without redistributing the texts.
 
@@ -623,6 +623,9 @@ Page counts use the downloaded PDF and PostScript editions. Printed and author p
 - 1990 · [P.-L. Lions · On the Schwarz Alternating Method III: A Variant for Nonoverlapping Subdomains](<https://www.ddm.org/DD03/On_the_Schwarz_Alternating_Method_III_A_Variant_for_Nonoverlapping_Subdomains_(Lions).pdf>) · 22 pages
   - pp. 205–208, II (1)–(10) and III Theorem 1. Equation (4) reads old neighboring data. General weak convergence lies outside this proof.
   - SHA-256 `572a24ee7501f45b05dfeb1dbca6f6cd2b66a4474d3039e8dbd3fd753c72df5f`
+- 1992 · [J. Xu · Iterative Methods by Space Decomposition and Subspace Correction](<https://numerik.mi.fu-berlin.de/wiki/SS_2020/NumericsIII_Dokumente/Xu92.pdf#page=12>) · 34 pages
+  - Section 4.1, pp. 591–593 (PDF pp. 12–14). Theorem 4.1 bounds the condition number for (3.6). Corollary 4.2 concerns Algorithm 3.1. Theorem 4.4 bounds the successive product in Algorithm 3.3. Our projection estimates use their own constants.
+  - SHA-256 `ff8eb20163f547b542fb477736f865c8ce738029fb6959ce3fc0cfcc05a648dc`
 - 1997 · [H. H. Bauschke, J. M. Borwein & A. S. Lewis · The method of cyclic projections for closed convex sets in Hilbert space](<https://people.orie.cornell.edu/aslewis/publications/97-method.ps>) · 38 pages
   - Author-hosted PostScript dated 1996, published in Contemporary Mathematics 204 (1997). Theorem 5.7.16, Step 2 on p. 31, Step 3 display on p. 32 and Example 5.7.18. See the later correction by Bauschke, Deutsch and Hundal.
   - SHA-256 `dbc60587a13da15b3d1ad5f57ad702bf0dbd75db50a51ce4078ce6e0faf83b48`

@@ -1,5 +1,14 @@
 # Lean-DDM research log
 
+## 2026-12-21 · Scientific review and reproducibility
+
+- [Evidence and limitations](ScientificReview.md) compares the model, proof hypotheses and measured quantities. Every core theorem now has a formula, assumptions and proof notes. There are 381 specific source relationships, including 50 direct library uses, and 76 module backgrounds. The supplement crosswalk remains chapter-based.
+- Rebuilt the 51 core and 103 supplementary modules. The [combined check](../Scripts/recheck_atlas.py) compares 4,606 declarations, 18,683 dependency records including 29 self-references, and 2,104 source-located theorem statements. No Lean statement was modified. The earlier abbreviated cache request missed four direct Mathlib imports.
+- [Bibliographic verification](../References/doi_registry.csv) reconciles 513 historical records with explicit resolver links, including a corrigendum and an addendum. Added the original Xu article fingerprint. Corrected the Schur identity locator, section markers and three broken source links. The [37 Mathlib locators](../References/mathlib.csv) pin the dependency revision.
+- [The matched study](../Experiments/TraceAudit/README.md) compares a linear fit and five network fits, repeats all 504 historical rows, and examines twelve loads. The former statement about update 27 needed a norm. It holds in the maximum norm. The absolute Euclidean step first meets the tolerance at update 29.
+- Recomputed 714 Poisson rows, 15 plane-strain runs, eight spring-network cases and the P2 reference and histories using the public mesh and checkpoint revision. The nonlinear analysis pairs outcomes across shared fits and reports losses. New checks distinguish the measured tube imbalance from the displacement test in the original paper.
+- Remaining tasks include tracing individual supplementary sources, deriving mesh-uniform constants for defined families, and measuring the cost of residual checks across independent problems. Neither priority nor generalization follows from these checks.
+
 ## 2026-12-21 · Vector animation and repository layout
 
 - The [README](../README.md) now uses two responsive SVGs. Each projects the same 154 modules, 530 inter-module connections and 2,104 theorem points. The 18 labels track their modules during a 16-second revolution.

@@ -5,7 +5,10 @@ on:
     paths:
       - '**.md'
       - '**.lean'
-      - 'Supplements/Atlas/*.csv'
+      - '**.csv'
+      - 'Verification/check*.py'
+      - 'References/**'
+      - 'Blueprint/**'
       - 'Visualization/**'
       - 'assets/readme/**'
       - '**.svg'
@@ -33,3 +36,5 @@ jobs:
           python3 Supplements/Atlas/paths.py
           python3 Scripts/foundations.py
           python3 Scripts/check_readme.py
+          python3 Verification/check_evidence.py
+          python3 Verification/check_results.py

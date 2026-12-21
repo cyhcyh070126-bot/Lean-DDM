@@ -111,10 +111,12 @@ The bibliography branches through [inner and outer iterations (1985)](https://do
 
 ## 5. Following the citations
 
+The [source audit](../docs/ScientificReview.md#bibliographic-records) distinguishes the historical graph, linked papers, publisher updates and passages actually checked. The [DOI register](doi_registry.csv) records the identifiers and titles.
+
 The [Lean-PF source list](https://github.com/dazhizhao/Lean-PF/blob/main/verification/sources.json) and [mapping](https://github.com/dazhizhao/Lean-PF/blob/main/verification/formalization.json) informed the separation of edition, locator, informal statement, formal declaration and graph. We inspected these records without replaying that repository.
 
 1. The [Crossref snapshot](crossref.json) starts with 40 DOI seeds. Of 1,041 reference fields, 646 contain DOIs, yielding 644 distinct citation pairs. [Another 395](Unlinked.md) lack DOIs. The [identifier audit](Identifiers.md) resolves five mismatches while preserving the raw lookup strings.
 2. One trail runs [Gander (2026)](https://doi.org/10.1007/978-3-032-17810-7_5) → [Chain II](https://doi.org/10.1137/17m1115885) → [Chain I](https://doi.org/10.1137/16m1065215) → [Optimized Schwarz](https://doi.org/10.1137/S0036142903425409) → [Bjørstad–Widlund](https://doi.org/10.1137/0723075). Positions 20, 6, 7 and 1 refer to the returned arrays. The graph draws these arrows in the opposite direction, from cited work to citing work.
 3. [Title screening](ClassicIndex.md) finds 167 loose keyword matches among 513 normalized metadata records. Early non-English works, reports without DOIs and missing citations need manual review. We retain discrepancies. Gander item 32 gives volume 35 versus [SIAM volume 25](https://doi.org/10.1137/0725069). Item 76 gives 1988 versus [Calcolo registration in 1987](https://doi.org/10.1007/BF02679107).
-4. The [reading index](reading.json) has 66 records, including 16 Mathlib entries. Twenty-two PDFs and one PostScript file have locators and fingerprints. Counts overlap. Reading claims extend only to specified passages.
+4. The [reading index](reading.json) has 69 records, including 19 Mathlib entries. Twenty-three PDFs and one PostScript file have locators and fingerprints. Counts overlap. Reading claims extend only to specified passages.
 5. The [74 groups](../Verification/formalization.json) cover 302 classical theorems and 105 definitions with formulae, assumptions, arguments and [correspondences](../Blueprint/sources.json). Local IDs differ from source numbering. Kernel acceptance and mathematical priority are separate questions.

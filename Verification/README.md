@@ -2,6 +2,33 @@
 
 [Home](../README.md) · [Source snapshot](snapshot.json) · [Build log](build.txt) · [Replay log](replay.txt) · [Workflow](../.github/workflows/check.yml)
 
+## Rebuild all 154 modules
+
+[Scientific review](../docs/ScientificReview.md) · [Statement register](Proofs.csv) · [Direct dependencies](../Supplements/Atlas/dependencies.csv)
+
+From the repository root, use the pinned Lean toolchain and Python with assertions enabled.
+
+```sh
+python Scripts/verify.py --cache
+lake env python Scripts/recheck_atlas.py
+python Verification/check_results.py
+python Verification/check_evidence.py
+```
+
+The first command replays the core. The second creates a fresh directory, prints its path, verifies the chapter code hashes, compiles each supplementary module in import order and runs `leanchecker -v` on it. It loads all modules into one environment and compares the export to the two atlas CSVs and [Proofs.csv](Proofs.csv). The historical `GridPatches` chapter uses a namespace translation to avoid a collision. [The extraction code](../Scripts/recheck_atlas.py) checks the original hash and the exact number of replacements.
+
+Each statement row gives the fully qualified declaration, original file and one-based line, transitive axioms and the pretty-printed Lean type with whitespace folded. Counts of project prerequisites in the type and body omit self-references. The same prerequisite may occur in both columns. Displayed text is for inspection. The kernel checks terms. After reviewing a deliberate change, use `python Scripts/statement_register.py path/to/all.json --write` to regenerate the register from the combined environment.
+
+The two final commands use saved records. For fresh solves and fits use the [numerical commands](../README.md#numerical-checks). The tube comparison requires external inputs.
+
+## Source coverage and editions
+
+The default `python Verification/check_evidence.py` reads the frozen records and follows internal Markdown links. It checks the source relationships against the core proof bodies, compares the historical titles and issued years where available, checks update links and accounts for each DOI resolver link outside fenced code. The test does not contact publishers.
+
+- After Lake has fetched dependencies, add `--mathlib .lake/packages/mathlib` to compare all [Mathlib locators](../References/mathlib.csv) to the pinned source files. File hashes use LF endings.
+- For the 24 fingerprinted sources, install PyMuPDF and add `--originals /path/to/copies`. Name the files by [reading ID](../References/reading.json), for example `xu.pdf` and `bbl97.ps`. Alternatively, `--file-map path/to/map.json` accepts a private JSON object with an absolute filename for each reading ID. The check reads the files in place. Copyrighted texts and local paths stay outside the repository.
+- Use `python References/lookup.py 10.1016/j.cma.2017.02.006` for an optional live metadata comparison on a specific DOI. The register stores Crossref dates as returned. The [review](../docs/ScientificReview.md#bibliographic-records) discusses the missing PML date and the addendum. Inspect changes before revising the snapshot.
+
 ## Reproduce the checked snapshot
 
 Clone the repository with its history. Install [elan](https://github.com/leanprover/elan) and Python 3.12 or 3.13. The first run downloads the pinned toolchain, dependencies and required Mathlib cache. From the repository root run
@@ -81,4 +108,4 @@ A kernel check establishes the formal statement under its assumptions. The mathe
 
 ## Check the publication files
 
-Check the [guided paths](../docs/Foundations.md) with `python Scripts/foundations.py`. From the root, run `python Scripts/check_readme.py` and `python Supplements/Atlas/paths.py` with assertions enabled. Both use the standard library. The first checks local targets on the six main reading pages, the figure index, the graph totals and the file hashes in [the media manifest](../Visualization/SHA256SUMS). The second checks source hashes, theorem positions and 90 paths through Lean terms. See [the animation audit](../Visualization/README.md#reproduce-the-animations) to decode the films and test the camera and browser controls.
+Check the [guided paths](../docs/Foundations.md) with `python Scripts/foundations.py`. From the root, run `python Scripts/check_readme.py` and `python Supplements/Atlas/paths.py` with assertions enabled. Both use the standard library. The first checks local targets on the seven main reading pages, the figure index, the graph totals and the file hashes in [the media manifest](../Visualization/SHA256SUMS). The second checks source hashes, theorem positions and 90 paths through Lean terms. See [the animation audit](../Visualization/README.md#reproduce-the-animations) to decode the films and test the camera and browser controls.

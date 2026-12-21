@@ -29,7 +29,7 @@ From the Dirichlet problem to Schwarz iteration and coupled finite element solve
 
 For [overlapping rectangles](#when-can-schwarz-iteration-stop), Lean proves a field error bound from the trace change and overlap width. A [three-dimensional tube test](#a-three-dimensional-tube) illustrates why the choice of residual matters. Using IQN-ILS to accelerate the learned iteration cut the number of updates from **118 to 24**. The relative FE force imbalance at the final interface displacement was still **23.16%**.
 
-[Model](#the-model) · [Theorems](#what-is-proved) · [Numerical experiments](#numerical-experiments) · [Figures and data](docs/FIGURES.md#numerical-records) · [Reproduction](#reproduce-the-results) · [Documentation](docs/README.md)
+[Model](#the-model) · [Theorems](#what-is-proved) · [Numerical experiments](#numerical-experiments) · [Figures and data](docs/FIGURES.md#numerical-records) · [Reproduction](#reproduce-the-results) · [Scientific review](docs/ScientificReview.md) · [Documentation](docs/README.md)
 
 The 18 labels follow their modules as the graph turns. [Open the vector animation](assets/readme/proof-graph.svg?raw=1) to zoom in. For manual rotation, download **Rotate and inspect** and open the HTML file in a browser. Select a label or a theorem point to pause and read the Lean excerpt. The graph shows **154 modules** and 530 directed dependencies between them. The fine branches end at 2,104 theorems with source locations. Explore the [14 root modules](docs/Foundations.md#root-modules), follow [90 proof paths](Supplements/Atlas/Paths.md) or open the [derivations and code](Proofs.md).
 
@@ -37,7 +37,7 @@ The 18 labels follow their modules as the graph turns. [Open the vector animatio
 
 [Schwarz’s 1870 argument, pp. 275–280](https://www.e-rara.ch/download/pdf/29398852.pdf#page=6) alternates local Dirichlet solves and shows that their limits agree in the overlap. We start with an interval where each transfer can be computed explicitly. [Historical sources](References/Classical.md) · [Literature survey](docs/LiteratureSurvey.md)
 
-On an interval $[\ell,r]$ with $\ell<r$, prescribe a continuous source $f$ and endpoint values $g_\ell,g_r$. The [local solver](DDM/Poisson.lean#L16) uses the convention $u''=f$. Write
+On an interval $[\ell,r]$ with $\ell<r$, prescribe a continuous source $f:\mathbb{R}\to\mathbb{R}$ and endpoint values $g_\ell,g_r$. The [local solver](DDM/Poisson.lean#L16) uses the convention $u''=f$, with ordinary derivatives of extensions at the endpoints. The two-dimensional Poisson experiment below uses the opposite sign convention for the Laplacian. Write
 
 ```math
 G(x)=\int_0^x\int_0^s f(t)\,dt\,ds,\qquad
@@ -94,8 +94,8 @@ S=(I-P_m)\cdots(I-P_1).
 | Lean source | Statement |
 |---|---|
 | [Projection](DDM/Projection.lean)<br>[`weak_solution`](DDM/Projection.lean#L20) | Mathlib’s Lax–Milgram theorem gives a unique solution of $a(u,v)=\langle f,v\rangle$ on a real Hilbert space. |
-| [Projection](DDM/Projection.lean)<br>[`galerkin`](DDM/Projection.lean#L30), [`cea`](DDM/Projection.lean#L36) | The Galerkin error is at most M/α times the error of any trial vector. Here M bounds the form and α > 0 is its coercivity constant. |
-| [Stable](DDM/Stable.lean)<br>[`additive_contract`](DDM/Stable.lean#L39), [`additive_converge`](DDM/Stable.lean#L46) | For two spaces with stable splitting constant C ≥ 1, the half-weighted additive step has squared error factor at most 1 − 1/(2C). |
+| [Projection](DDM/Projection.lean)<br>[`galerkin`](DDM/Projection.lean#L30), [`cea`](DDM/Projection.lean#L36) | Take $w\in W$ satisfying the restricted equations. For every $v\in W$ the norm of $u-w$ is at most $M/\alpha$ times the norm of $u-v$. Boundedness and positive coercivity suffice without symmetry. |
+| [Stable](DDM/Stable.lean)<br>[`additive_contract`](DDM/Stable.lean#L39), [`additive_converge`](DDM/Stable.lean#L46) | For a splitting $x=u+v$ with $\|u\|^2+\|v\|^2\le C\|x\|^2$ available for every $x$ and $C\ge 1$, the half-weighted additive step has squared error factor at most 1 − 1/(2C). |
 | [Cyclic](DDM/Cyclic.lean)<br>[`halperin`](DDM/Cyclic.lean#L203) | Repetition of a fixed finite projection product gives strong convergence to the limiting projection. |
 | [XZ](DDM/XZ.lean)<br>[`norm_iff`](DDM/XZ.lean#L276), [`identity`](DDM/XZ.lean#L333) | For a full algebraic sum in a nontrivial Hilbert space, the ordered splitting cost c∗ gives the exact squared product norm 1 − 1/(1 + c∗). |
 | [InexactXZ](Proofs.md#when-approximate-local-solves-still-contract) and [VariableSweep](Supplements/Atlas/VariableSweep.md)<br>[`norm_iff`](Proofs.md?plain=1#L7926), [`limit_iff`](Supplements/Atlas/VariableSweep.lean#L54) | Under the common inexact cost bound, convergence to zero is equivalent to decay of the transported defect of each sweep. |
@@ -118,7 +118,7 @@ u=A^{-1}(f-B\lambda),\\
 
 | Lean source | Statement |
 |---|---|
-| [Schur](DDM/Schur.lean)<br>[`interior_pos`](DDM/Schur.lean#L31), [`energy_split`](DDM/Schur.lean#L38), [`positive`](DDM/Schur.lean#L73) | The interior block and Schur complement are positive definite. At a fixed trace the harmonic extension minimizes the quadratic energy. |
+| [Schur](DDM/Schur.lean)<br>[`interior_pos`](DDM/Schur.lean#L31), [`energy_split`](DDM/Schur.lean#L38), [`positive`](DDM/Schur.lean#L73) | For a real symmetric positive definite block matrix, both the interior block and the Schur complement are positive definite. At a fixed trace and zero interior load the harmonic extension uniquely minimizes the quadratic energy. |
 | [Schur](DDM/Schur.lean) and [Interface](DDM/Interface.lean)<br>[`condensation`](DDM/Schur.lean#L101), [`recovered_reaction`](DDM/Interface.lean#L16), [`balance_iff`](DDM/Interface.lean#L26) | Interior recovery gives the condensed reaction. Cancellation of the two outward reactions is equivalent to the assembled trace equation. |
 | [Layers](DDM/Layers.lean)<br>[`one_round`](DDM/Layers.lean#L95), [`uniform_iff`](DDM/Layers.lean#L123) | The two-material relaxation interval in panel (b) is necessary and sufficient for uniform convergence of both fields for every starting trace. |
 | [Transmission](DDM/Transmission.lean)<br>[`nn_range`](DDM/Transmission.lean#L189) | For the unit-coefficient interval, the Neumann–Neumann weight must satisfy $0<\theta<2c(L-c)/L^2$, and this suffices. |
@@ -131,14 +131,14 @@ u=A^{-1}(f-B\lambda),\\
 
 Suppose two subdomains exchange boundary values and the change is less than a prescribed tolerance. How far can the fields still be from the global solution?
 
-For the Laplace equation on $[0,L]\times[0,H]$, split the rectangle into two strips with horizontal intervals $[0,a]$ and $[b,L]$, where $0<b<a<L$ and $H>0$. Assume compatible continuous boundary data, a compatible continuous initial trace and exact sequential Dirichlet solves. Let $D_n$ be the largest change in the incoming trace at $x=a$ from sweep $n$ to $n+1$. Let $E_n$ be the larger of the two maximum field errors. The [stopping theorem](DDM/Stopping.lean#L34) gives
+For the Laplace equation on $[0,L]\times[0,H]$, split the rectangle into two strips with horizontal intervals $[0,a]$ and $[b,L]$, where $0<b<a<L$ and $H>0$. Assume compatible continuous boundary data, a compatible continuous initial trace and exact sequential Dirichlet solves. Let $D_n$ bound the absolute change of the incoming trace at $x=a$ **at every height** between sweeps $n$ and $n+1$. A few samples need a separate bound between sensors. Let $E_n$ be the larger of the two maximum field errors. The [stopping theorem](DDM/Stopping.lean#L34) gives
 
 ```math
 q=\frac{b(L-a)}{a(L-b)},\qquad
 E_{n+k}\leq\frac{q^k}{1-q}D_n,\quad k\geq 0.
 ```
 
-The test $D_n\leq(1-q)\tau$ guarantees $E_n\leq\tau$. With thin enough overlap, [a harmonic counterexample](DDM/Thin.lean#L89) makes the update arbitrarily small while the error remains close to one.
+The test $D_n\leq(1-q)\tau$ guarantees $E_n\leq\tau$. For every fixed sweep number $n$ and every $\varepsilon>0$, [a harmonic example](DDM/Thin.lean#L89) admits a positive overlap so thin that the entire trace changes by less than $\varepsilon$ while the error at the midpoint exceeds $1-\varepsilon$ at both sweeps. Each chosen run converges. A single raw update threshold cannot guarantee accuracy uniformly over these overlaps.
 
 [Proof and assumptions](Proofs.md#a-stopping-rule-that-accounts-for-overlap) · [Lean dependencies](Supplements/Atlas/Paths.md#harmonic-functions-and-overlap) · [Two overlap widths in motion](Visualization/README.md#two-overlap-widths)
 
@@ -213,6 +213,21 @@ We keep the Poisson mesh, original load, right-hand FE solve and D–N weight fi
 
 **Field comparison at update 27.** For seed 617 the maximum nodal errors are **8.05e−9** for FE–FE, **1.33e−2** for direct substitution and **1.04e−8** for the checked method. The logarithmic scale in the last column reveals a difference of six orders of magnitude that is hard to see in the reconstructed fields.
 
+**What a fixed point certifies.** For a nonsingular positive definite receiving block $N$, nonzero relaxation and a reaction defect $\delta$, the [Lean identity](DDM/Interface.lean#L46) is
+
+```math
+x^+=x\quad\Longleftrightarrow\quad
+r_N(x)+r_D(x)=-\delta.
+```
+
+The [energy estimate](DDM/MatrixEnergy.lean#L166) gives a way to recover convergence. With $N\succ0$, $D\succeq0$, $N+D\preceq\Lambda N$ and $\Lambda\ge1$, write $r=r_N+r_D$. Require $\eta\ge0$, $\omega>0$ and $\omega\Lambda<2(1-\eta)$. If each step satisfies
+
+```math
+\|\delta\|_{N^{-1}}\le\eta\,\|r+\delta\|_{N^{-1}},
+```
+
+the squared error in the $N+D$ energy tends to zero at a balanced reference solution. The [proof and numerical check](Experiments/TraceAudit/README.md) use $\Lambda=2$ and $\eta=\omega=1/4$ on this mesh.
+
 The checked method evaluates the true FE reaction and falls back when the [reaction defect is too large](Proofs.md#a-small-learned-update-can-conceal-a-persistent-residual). In each of the five fits it accepts five predictions and makes 24 FE corrections. The [residual bound](Proofs.md#how-to-check-the-field-without-the-reference-solution) first reaches $10^{-8}$ at update 29. Computing the exact reaction for validation costs work.
 
 <details>
@@ -221,6 +236,8 @@ The checked method evaluates the true FE reaction and falls back when the [react
 ![Direct displacement updates and FE residuals, the five accepted proposals, field errors and residual bounds.](assets/readme/decisions.png)
 
 For seed 617, the direct displacement update approaches machine precision while the relative FE residual remains **5.45%** at update 64. The iteration has nearly solved the learned interface equation, but the two FE reactions still fail to balance.
+
+**Control on the same training pairs.** This homogeneous FE reaction is exactly linear. In all five full-rank designs a linear least-squares fit recovered it to numerical precision. Relative test errors were $1.18\times10^{-15}$ to $2.87\times10^{-15}$ for the linear fits and **2.63%–2.84%** for DeepONet. On [12 loads and five fits](Experiments/TraceAudit/README.md), 50 of 60 unguarded runs had an absolute Euclidean step below $10^{-8}$ by update 64. All 50 still had maximum nodal errors above $10^{-3}$ at the first such step. All 60 guarded runs reached the residual bound, with **1,566 FE fallbacks in 1,739 updates**. This linear problem gives no evidence of an advantage over the linear fit.
 
 A [separate diffusion test](Supplements/Stopping/README.md) uses seven free interface nodes and ten fits. At the first relative displacement increment at most $10^{-6}$, direct substitution leaves **1.34%–1.85%** relative force imbalance. Checking the reaction or refreshing a stored reaction keeps it below 2e−7. This comparison normalizes increments by the known FE trace norm.
 
@@ -255,7 +272,7 @@ Two clamped elastic blocks share six free interface displacement components. A s
 | Check and refresh | 33 | 3 | 6.34e−7 |
 | Check, refresh and IQN-ILS | 9 | 3 | 5.87e−8 |
 
-The third and fourth rows refresh the stored reference when a prediction fails the check. The accelerated run accepted seven of nine interface trials. The final field check can require a local response, so the response count can exceed the number of updates.
+The third and fourth rows refresh the stored reference when a prediction fails the check. The accelerated run accepted seven of nine interface trials. With seeds 37 and 97 the method took ten steps each, also with three left FE calls. Their final energy errors were 1.07e−7 and 3.95e−7. The final field check can require a local response, so the response count can exceed the number of updates.
 
 [What face integration misses](Supplements/Reactions/README.md#a-trace-mode-that-edge-averaging-misses) · [Stopping histories](Supplements/Reactions/stopping.svg) · [Three training seeds](Supplements/Reactions/README.md#what-happened-at-the-first-stop)
 
@@ -274,13 +291,15 @@ On two unit squares with 105 free nodal values, the left flux is $\sigma(e)=a(e+
 | 3.5 | 440 | **238** |
 | All 288 pairs | 952 | **562** |
 
-The hybrid required **41% fewer calls overall**. Two Picard steps required fewer at the smallest load. The counts exclude training and residual evaluation. The measured online savings in suite C did not cover the training cost.
+The hybrid required **41% fewer calls overall** and reduced the number of Newton linear systems from 1,816 to 945. In 288 paired comparisons, it used fewer calls in 192, the same number in 36 and more in 60. The pairs share four fits, eight loading directions, three amplitudes and three acceptance tolerances. They are dependent. Two Picard steps required fewer calls at the smallest amplitude. The counts exclude training and residual evaluation. The measured online savings in suite C did not cover the training cost.
 
 [Lean convergence and stopping theorem](Supplements/Atlas/NonlinearLift.lean#L261) · [9,072 trajectories across all suites](Supplements/Atlas/nonlinear.csv) · [Timing and training costs](Supplements/Atlas/NonlinearLift.md#timing)
 
 ### A three-dimensional tube
 
-We evaluated the [published DeepONet checkpoint and meshes](Supplements/Refinement/README.md#which-model-and-which-solve) on a static elastic quarter tube. The network predicts inner displacement from interface data. We differentiate that field to obtain strain and evaluate the linear elastic stress. We integrate the resulting traction and apply the opposite load to the outer FE model. The quadratic (P2) reference ties 15,741 interface locations and has 882,928 free displacement components.
+We evaluated the [published DeepONet checkpoint and meshes](Supplements/Refinement/README.md#which-model-and-which-solve) on a static elastic quarter tube. The network predicts inner displacement from interface data. We differentiate that field to obtain strain and evaluate the linear elastic stress. We integrate the resulting traction and apply the opposite load to the outer FE model. The quadratic (P2) reference ties 15,741 interface locations and has 882,928 free displacement components. The two [surface meshes](Supplements/Refinement/README.md#the-two-interface-meshes) use opposite diagonals. The nodal tie leaves a small jump between nodes.
+
+**Which test stops the run?** [Wang et al., Algorithm 1 and equations (26)–(27)](https://arxiv.org/html/2606.08796#S2.SS3) relax interface stress and monitor the sum of two subdomain displacement increments in $L^2$. Our static variant relaxes or accelerates the exterior trace map $T$. It stops on $\|T(x)-x\|_2/\|x_*\|_2$, using the known FE trace $x_*$ for retrospective comparison. The counts below belong to this implementation.
 
 [![At mid-height the tied FE and hybrid tube fields appear similar. IQN-ILS reduces the fixed-point residual faster, while both trace errors level off near two percent.](Supplements/Refinement/tube.svg)](Supplements/Refinement/README.md#a-three-dimensional-checkpoint-test)
 
@@ -301,7 +320,7 @@ For the last row we impose the final trace on **both FE subdomains** and sum the
 
 The Lean kernel checks the formal statements and proofs. Mesh assembly, model fitting, numerical trajectories and plots use separate computational checks. The [mathematical guide](Supplements/Atlas/README.md) connects classical results with [field recovery](Supplements/Atlas/Reconstruction.md), [reuse of stored reactions](Supplements/Atlas/HistoryGuard.md) and [nonlinear field predictions](Supplements/Atlas/NonlinearLift.md). The projection and interface estimates require the stated coercivity, stability or residual assumptions. The discretization and training experiments test particular meshes and loads.
 
-The [combined export](Supplements/Atlas/README.md#how-to-audit-a-claim) contains **4,606 declarations** and **18,654 distinct direct dependencies** between different declarations. The [edge table](Supplements/Atlas/dependencies.csv) distinguishes references in types from references in bodies. The [core inventory](Verification/TheoremInventory.json) covers the original 51 modules. [Historical citations](References/Classical.md) have a separate record.
+The [combined export](Supplements/Atlas/README.md#how-to-audit-a-claim) contains **4,606 declarations** and **18,654 distinct direct dependencies** between different declarations. The [edge table](Supplements/Atlas/dependencies.csv) distinguishes references in types from references in bodies. The [statement register](Verification/Proofs.csv) lists all 2,104 source-located theorems. Each of the 457 core theorems has [a formula, hypotheses and proof notes](Verification/TheoremInventory.json). Of these, 381 have a specific source relationship and 76 have module-level references. The 1,647 supplementary theorems are indexed by chapter. [Source guide and limits](docs/ScientificReview.md) · [Historical citations](References/Classical.md)
 
 ## Reproduce the results
 
@@ -311,14 +330,19 @@ From the repository root, run these commands in a Python 3.13 virtual environmen
 
 ```sh
 python -m pip install -r Experiments/Figures/requirements.txt
+python -m pip install sympy==1.14.0 mpmath==1.3.0
 python Experiments/Figures/overlap.py --check
+python Verification/check_poisson.py
+python -m Experiments.TraceAudit.study
+python Verification/check_mechanics.py
+python Verification/check_results.py
 python Supplements/Stopping/study.py
 python Supplements/Stopping/check.py
 python Supplements/Atlas/nonlinear.py
 python Supplements/Atlas/plot_lift.py
 ```
 
-The [Poisson reconstruction](Proofs.md#three-reconstructions-against-one-global-solve) and [31-node training](Proofs.md#five-training-runs-and-two-stopping-decisions) have separate NumPy examples. The [spring networks](Supplements/Interfaces/README.md#reproduce-the-results), [elasticity model](Supplements/Reactions/README.md#reproduce-the-results) and [tube](Supplements/Refinement/README.md#reproduce-this-study) include their own scripts and dependency lists. The tube also requires the external meshes and weights.
+The [Poisson reconstruction](Proofs.md#three-reconstructions-against-one-global-solve) and [31-node training](Proofs.md#five-training-runs-and-two-stopping-decisions) have separate NumPy examples. The [spring networks](Supplements/Interfaces/README.md#reproduce-the-results), [elasticity model](Supplements/Reactions/README.md#reproduce-the-results) and [tube](Supplements/Refinement/README.md#reproduce-this-study) include their own scripts and dependency lists. The tube also requires the external meshes and weights. After the quadratic run, use `python Verification/check_tube.py path/to/quad_results.json` to compare all 144 records.
 
 ### Lean and the proof graph
 
@@ -332,14 +356,14 @@ python Supplements/Atlas/paths.py
 python Supplements/Atlas/paths.py DDM.NonlinearLift.nonlinear_solve DDM.Projection.energy
 ```
 
-For kernel verification, install [elan](https://github.com/leanprover/elan). The project pins [Lean 4.36.0](lean-toolchain) and [Mathlib fc4f59e](lake-manifest.json). These commands build and audit the core, then replay twelve additional modules.
+For kernel verification, install [elan](https://github.com/leanprover/elan). The project pins [Lean 4.36.0](lean-toolchain) and [Mathlib fc4f59e](lake-manifest.json). These commands build and audit the 51 core modules, then compile and independently replay all 103 supplementary modules and compare the combined export with the statement and dependency tables.
 
 ```sh
 python Scripts/verify.py --cache
-lake env python Supplements/Atlas/check_transfer.py
+lake env python Scripts/recheck_atlas.py
 ```
 
-Follow the [combined replay instructions](Supplements/Atlas/README.md#rebuild-the-combined-environment) for the full export. The [audit](Supplements/Atlas/verification.txt) found only `propext`, `Classical.choice` and `Quot.sound` among the transitive axioms.
+The [chapter-by-chapter route](Supplements/Atlas/README.md#rebuild-the-combined-environment) documents the earlier incremental build. The [audit](Supplements/Atlas/verification.txt) found only `propext`, `Classical.choice` and `Quot.sound` among the transitive axioms.
 
 [Verification logs](Verification/README.md) · [CI](https://github.com/cyhcyh070126-bot/Lean-DDM/actions) · [Figure scripts](Experiments/Figures/README.md) · [Animation scripts](Visualization/README.md#reproduce-the-animations) · [Open problems](docs/ROADMAP.md)
 

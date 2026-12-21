@@ -50,7 +50,10 @@
     "title": "J. Xu · Iterative Methods by Space Decomposition and Subspace Correction",
     "url": "https://numerik.mi.fu-berlin.de/wiki/SS_2020/NumericsIII_Dokumente/Xu92.pdf#page=12",
     "level": "Selected pages",
-    "location": "§4.1, Theorems 4.1 and 4.4. Our exact projection specialization uses conservative estimates."
+    "location": "Section 4.1, pp. 591–593 (PDF pp. 12–14). Theorem 4.1 bounds the condition number for (3.6). Corollary 4.2 concerns Algorithm 3.1. Theorem 4.4 bounds the successive product in Algorithm 3.3. Our projection estimates use their own constants.",
+    "sha256": "ff8eb20163f547b542fb477736f865c8ce738029fb6959ce3fc0cfcc05a648dc",
+    "pages": 34,
+    "doi": "10.1137/1034116"
   },
   {
     "id": "xz",
@@ -103,16 +106,16 @@
   {
     "id": "mathschur",
     "year": null,
-    "title": "Mathlib · SchurComplement",
-    "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/LinearAlgebra/Matrix/SchurComplement.lean",
+    "title": "Mathlib · Hermitian block quadratic forms",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/Matrix/Hermitian.lean#L382",
     "level": "Source code",
-    "location": "Matrix.schur_complement_eq₁₁"
+    "location": "Matrix.schur_complement_eq₁₁, line 382. Complete the square in the first block."
   },
   {
     "id": "mathproj",
     "year": null,
     "title": "Mathlib · Orthogonal projection",
-    "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean#L164",
     "level": "Source code",
     "location": "Submodule.starProjection and the orthogonal norm identity."
   },
@@ -120,7 +123,7 @@
     "id": "mathlax",
     "year": null,
     "title": "Mathlib · Lax–Milgram",
-    "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/InnerProductSpace/LaxMilgram.lean",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/InnerProductSpace/LaxMilgram.lean#L105",
     "level": "Source code",
     "location": "IsCoercive.continuousLinearEquivOfBilin"
   },
@@ -128,7 +131,7 @@
     "id": "mathlimit",
     "year": null,
     "title": "Mathlib · Specific limits",
-    "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/SpecificLimits/Basic.lean",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/SpecificLimits/Basic.lean#L189",
     "level": "Source code",
     "location": "Geometric limits and squeezing."
   },
@@ -184,7 +187,7 @@
     "id": "mean",
     "year": null,
     "title": "Mathlib · Convex mean value inequality",
-    "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Calculus/MeanValue.lean",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Calculus/MeanValue.lean#L510",
     "level": "Source code",
     "location": "Convex.norm_image_sub_le_of_norm_fderiv_le, scalar and vector cases."
   },
@@ -313,7 +316,7 @@
     "title": "Mathlib · exists_hasDerivAt_eq_slope",
     "location": "exists_hasDerivAt_eq_slope",
     "level": "Source code",
-    "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Calculus/Deriv/MeanValue.lean"
+    "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Calculus/Deriv/MeanValue.lean#L124"
   },
   {
     "id": "ftc",
@@ -321,7 +324,7 @@
     "title": "Mathlib · intervalIntegral.integral_hasDerivAt_right",
     "location": "intervalIntegral.integral_hasDerivAt_right",
     "level": "Source code",
-    "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean"
+    "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean#L725"
   },
   {
     "id": "geometric",
@@ -329,7 +332,7 @@
     "title": "Mathlib · cauchySeq_of_le_geometric and dist_le_of_le_geometric_of_tendsto",
     "location": "cauchySeq_of_le_geometric and dist_le_of_le_geometric_of_tendsto",
     "level": "Source code",
-    "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/SpecificLimits/Basic.lean"
+    "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/SpecificLimits/Basic.lean#L527"
   },
   {
     "id": "bab",
@@ -393,7 +396,7 @@
     "title": "Mathlib v4.36.0 · RealDeriv",
     "level": "Source code",
     "location": "HasDerivAt.real_of_complex",
-    "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Complex/RealDeriv.lean"
+    "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Complex/RealDeriv.lean#L47"
   },
   {
     "id": "borel",
@@ -401,7 +404,7 @@
     "title": "Mathlib v4.36.0 · BorelCaratheodory",
     "level": "Source code",
     "location": "Complex.borelCaratheodory_zero",
-    "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Complex/BorelCaratheodory.lean"
+    "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Complex/BorelCaratheodory.lean#L86"
   },
   {
     "id": "local",
@@ -409,7 +412,7 @@
     "title": "Mathlib v4.36.0 · LocallyUniformLimit",
     "level": "Source code",
     "location": "TendstoLocallyUniformlyOn.differentiableOn",
-    "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Complex/LocallyUniformLimit.lean"
+    "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Complex/LocallyUniformLimit.lean#L136"
   },
   {
     "id": "stone",
@@ -417,7 +420,7 @@
     "title": "Mathlib v4.36.0 · StoneWeierstrass",
     "level": "Source code",
     "location": "ContinuousMap.exists_mem_subalgebra_near_continuousMap_of_separatesPoints",
-    "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Topology/ContinuousMap/StoneWeierstrass.lean"
+    "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Topology/ContinuousMap/StoneWeierstrass.lean#L295"
   },
   {
     "id": "chas",
@@ -534,7 +537,7 @@
     "id": "mathshift",
     "title": "Mathlib · Translation of derivatives",
     "year": null,
-    "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Calculus/Deriv/Shift.lean",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Calculus/Deriv/Shift.lean#L31",
     "level": "Source code",
     "location": "HasDerivAt.comp_const_add, applied twice along each coordinate."
   },
@@ -542,7 +545,7 @@
     "id": "ubp",
     "title": "Mathlib · Uniform boundedness",
     "year": null,
-    "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Normed/Operator/BanachSteinhaus.lean",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Normed/Operator/BanachSteinhaus.lean#L40",
     "level": "Source code",
     "location": "banach_steinhaus. Applied to the family of functionals indexed by vectors with energy loss at most one."
   },
@@ -550,7 +553,7 @@
     "id": "openmap",
     "title": "Mathlib · Open mapping theorem",
     "year": null,
-    "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Normed/Operator/Banach.lean",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Normed/Operator/Banach.lean#L165",
     "level": "Source code",
     "location": "ContinuousLinearMap.exists_preimage_norm_le. Used on the addition map onto a closed sum."
   },
@@ -579,7 +582,7 @@
     "id": "l2",
     "title": "Mathlib · Hilbert bases and square-summable sequences",
     "year": null,
-    "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/InnerProductSpace/l2Space.lean",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/InnerProductSpace/l2Space.lean#L376",
     "level": "Source code",
     "location": "HilbertBasis.ofRepr, orthonormal, repr_apply_apply and dense_span realize the coordinate systems in Planes and Obstruction."
   },
@@ -587,7 +590,7 @@
     "id": "mathpd",
     "year": null,
     "title": "Mathlib v4.36.0 · LinearAlgebra/Matrix/PosDef",
-    "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/LinearAlgebra/Matrix/PosDef.lean",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/Matrix/PosDef.lean#L184",
     "level": "Source code",
     "location": "PosDef.submatrix (187), add_posSemidef (259), dotProduct_mulVec_pos (503), mulVec_injective (561), isUnit (636), inv (639)."
   },
@@ -595,7 +598,7 @@
     "id": "mathblock",
     "year": null,
     "title": "Mathlib v4.36.0 · Data/Matrix/Block",
-    "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Data/Matrix/Block.lean",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Matrix/Block.lean#L238",
     "level": "Source code",
     "location": "Matrix.fromBlocks_mulVec (238)."
   },
@@ -603,7 +606,7 @@
     "id": "mathmul",
     "year": null,
     "title": "Mathlib v4.36.0 · Data/Matrix/Mul",
-    "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Data/Matrix/Mul.lean",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Matrix/Mul.lean#L822",
     "level": "Source code",
     "location": "Matrix.add_mulVec (822), mulVec_mulVec (914), mulVec_sub (1095)."
   }

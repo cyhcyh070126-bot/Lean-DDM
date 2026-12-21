@@ -1,5 +1,7 @@
 # Literature survey and formalization choices
 
+[Passage comparisons and publisher updates](ScientificReview.md#literature-and-scope) · [DOI register](../References/doi_registry.csv) · [Lean statements](../Verification/Proofs.csv)
+
 ## Nonlinear subdomain exchange and approximate field lifts
 
 [Source notes and comparison](../Supplements/Atlas/NonlinearLift.md#relation-to-the-literature) distinguish the preconditioned monotone iteration of Engström and Hansen (Theorem 6.2 and discrete operators in Theorem 8.1), Engström's local splitting argument (Theorem 2.1) and displacement-based recovery in the non-overlapping FE–NO study of Wang et al. The present result uses an orthogonal reference lift and a measured interior residual. The scalar sector bound is established by direct algebra in [Lean](../Supplements/Atlas/NonlinearLift.lean#L14). No priority claim is made.
@@ -70,7 +72,7 @@ The [specialization and proof](../Supplements/Recovery/README.md) include a sing
 | 2008 | [Küttler and Wall](https://doi.org/10.1007/s00466-008-0255-5) | Dynamic relaxation motivates the scalar example. Aitken’s scalar identity does not settle vector relaxation. |
 | 2009–2010 | [Haelterman et al. on QN–LS](https://doi.org/10.1137/070710469), [IQN–ILS and GMRES](https://doi.org/10.1137/090750354), [Degroote et al., §4, (11a,b)](https://backoffice.biblio.ugent.be/download/940207/940246#page=10) | Track input, output and residual difference columns separately. One-column equivalence and the multicolumn balance identity use explicit assumptions. |
 | 2016 / 2021 | [RASPEN](https://arxiv.org/abs/1605.04419) and [SRASPEN](https://arxiv.org/abs/2103.16999), preprint abstracts | Distinguish a local nonlinear solve, outer interface root finding and nonlinear preconditioning. |
-| 2017 / 2022 | Mota, Tezaur and collaborators via [references 24 and 25](https://arxiv.org/html/2504.11383v1) | Solid mechanics, transient integration, recovered stress and nonlinear constitutive laws require their own checks. |
+| 2017 / 2019 / 2022 | Mota et al., [solid mechanics](https://doi.org/10.1016/j.cma.2017.02.006), [corrigendum](https://doi.org/10.1016/j.cma.2017.10.031) and [transient solid dynamics](https://doi.org/10.1002/nme.6982) | The [authors’ notice](https://www.sandia.gov/research/publications/details/corrigendum-to-the-schwarz-alternating-method-in-solid-mechanics-comput-met-2017-12-06/) reports a relaxation of strict convexity in Theorem 1. Consult the correction before comparing assumptions. The static tests here do not establish a transient theorem. |
 | 2019 / 2020 | [DeepONet](https://arxiv.org/abs/1910.03193) and [Spenke et al. on multivector updates](https://doi.org/10.1016/j.cma.2019.112810) | The experiment uses a branch–trunk representation. History reuse and inverse Jacobian maintenance remain separate tasks. |
 | 2024 | [Machine learning and domain decomposition methods](https://link.springer.com/article/10.1007/s44207-024-00003-y), §5.2 | Replacing a subdomain, learning transmission conditions and learning a preconditioner are distinct. The experiment addresses replacement. |
 | 2025 | [Wang et al., overlapping FEM–NO](https://arxiv.org/html/2504.11383v1), Algorithm 1 | The one-dimensional model perturbs the first displacement transfer only. It omits time stepping, additional relaxation and interpolation. |

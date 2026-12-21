@@ -1,0 +1,551 @@
+doi,registry,canonical_doi,issued_year,title,updates,updated_by,checked_utc,citation_graph,linked_from
+10.1002/(sici)1097-0207(19990620)45:5<569::aid-nme595>3.0.co;2-a,Crossref,10.1002/(sici)1097-0207(19990620)45:5<569::aid-nme595>3.0.co;2-a,1999,Energy-conserving and decaying Algorithms in non-linear structural dynamics,,,2026-12-21,1,
+10.1002/(sici)1099-1506(199605/06)3:3<221::aid-nla80>3.0.co;2-7,Crossref,10.1002/(sici)1099-1506(199605/06)3:3<221::aid-nla80>3.0.co;2-7,1996,Overlapping Domain Decomposition Algorithms for General Sparse Matrices,,,2026-12-21,1,References/ClassicIndex.md References/Identifiers.md
+10.1002/1099-1506(200010/12)7:7/8<505::aid-nla210>3.0.co;2-z,Crossref,10.1002/1099-1506(200010/12)7:7/8<505::aid-nla210>3.0.co;2-z,2000,AILU: a preconditioner based on the analytic factorization of the elliptic operator,,,2026-12-21,1,
+10.1002/1099-1506(200010/12)7:7/8<687::aid-nla219>3.0.co;2-s,Crossref,10.1002/1099-1506(200010/12)7:7/8<687::aid-nla219>3.0.co;2-s,2000,A scalable dual-primal domain decomposition method,,,2026-12-21,1,References/ClassicIndex.md
+10.1002/9780470050118.ecse159,Crossref,10.1002/9780470050118.ecse159,2008,Finite Element Method,,,2026-12-21,1,
+10.1002/cnm.1640090307,Crossref,10.1002/cnm.1640090307,1993,Balancing domain decomposition,,,2026-12-21,1,References/ClassicIndex.md
+10.1002/cpa.20358,Crossref,10.1002/cpa.20358,2011,Sweeping preconditioner for the Helmholtz equation: Hierarchical matrix representation,,,2026-12-21,1,
+10.1002/fld.1093,Crossref,10.1002/fld.1093,2006,On the geometric conservation law in transient flow calculations on deforming domains,,,2026-12-21,1,
+10.1002/fld.1430,Crossref,10.1002/fld.1430,2007,Modelling of fluid–structure interactions with the space–time finite elements: Solution techniques,,,2026-12-21,1,
+10.1002/fld.1433,Crossref,10.1002/fld.1433,2007,An optimized Schwarz method with two‐sided Robin transmission conditions for the Helmholtz equation,,,2026-12-21,1,References/ClassicIndex.md
+10.1002/fld.1443,Crossref,10.1002/fld.1443,2007,Modelling of fluid–structure interactions with the space–time finite elements: Arterial fluid mechanics,,,2026-12-21,1,
+10.1002/fld.1474,Crossref,10.1002/fld.1474,2007,A framework for stabilized partitioned analysis of thin membrane–wind interaction,,,2026-12-21,1,
+10.1002/fld.1923,Crossref,10.1002/fld.1923,2008,Stabilized finite element formulation for incompressible flow on distorted meshes,,,2026-12-21,1,
+10.1002/fld.850,Crossref,10.1002/fld.850,2004,An interface Newton–Krylov solver for fluid–structure interaction,,,2026-12-21,1,
+10.1002/nme.1147,Crossref,10.1002/nme.1147,2004,Common‐refinement‐based data transfer between non‐matching meshes in multiphysics simulations,,,2026-12-21,0,Supplements/Recovery/Sources.md
+10.1002/nme.1620010306,Crossref,10.1002/nme.1620010306,1969,A version of the Aitken accelerator for computer iteration,,,2026-12-21,1,
+10.1002/nme.1620240912,Crossref,10.1002/nme.1620240912,1987,A new finite element concurrent computer program architecture,,,2026-12-21,1,
+10.1002/nme.1620320604,Crossref,10.1002/nme.1620320604,1991,A method of finite element tearing and interconnecting and its parallel solution algorithm,,,2026-12-21,1,References/ClassicIndex.md References/Unlinked.md Supplements/Atlas/README.md Supplements/Equilibration/README.md docs/LiteratureSurvey.md
+10.1002/nme.1998,Crossref,10.1002/nme.1998,2007,On some fluid–structure iterative algorithms using pressure segregation methods. Application to aeroelasticity,,,2026-12-21,1,
+10.1002/nme.2579,Crossref,10.1002/nme.2579,2009,Gmsh: A 3‐D finite element mesh generator with built‐in pre‐ and post‐processing facilities,,,2026-12-21,1,
+10.1002/nme.5164,Crossref,10.1002/nme.5164,2015,A two‐level domain decomposition method with accurate interface conditions for the Helmholtz problem,,,2026-12-21,1,References/ClassicIndex.md
+10.1002/nme.6982,Crossref,10.1002/nme.6982,2022,The Schwarz alternating method for transient solid dynamics,,,2026-12-21,0,docs/LiteratureSurvey.md docs/ScientificReview.md
+10.1002/nme.70039,Crossref,10.1002/nme.70039,2025,A Fundamentally New Coupled Approach to Contact Mechanics via the Dirichlet‐Neumann Schwarz Alternating Method,,,2026-12-21,1,References/ClassicIndex.md
+10.1002/nme.70408,Crossref,10.1002/nme.70408,2026,Hybrid Coupling With Operator Inference and the Overlapping Schwarz Alternating Method,,,2026-12-21,0,docs/ScientificReview.md
+10.1002/nme.76,Crossref,10.1002/nme.76,2001,FETI‐DP: a dual–primal unified FETI method—part I: A faster alternative to the two‐level FETI method,,,2026-12-21,1,
+10.1002/nme.959,Crossref,10.1002/nme.959,2004,Finite element developments for general fluid flows with structural interactions,,,2026-12-21,1,
+10.1002/nme.967,Crossref,10.1002/nme.967,2004,Shell structures—a sensitive interrelation between physics and numerics,,,2026-12-21,1,
+10.1002/num.1690020304,Crossref,10.1002/num.1690020304,1986,A multidomain spectral approximation of elliptic equations,,,2026-12-21,1,
+10.1002/zamm.19560360711,Crossref,10.1002/zamm.19560360711,1956,Begründung des alternierenden Verfahrens durch Orthogonalprojektion,,,2026-12-21,1,References/ClassicIndex.md References/Classical.md References/Unlinked.md
+10.1002/zamm.19570370704,Crossref,10.1002/zamm.19570370704,1957,Über Schwarzsche Algorithmen in partiellen Differentialgleichungen der mathematischen Physik,,,2026-12-21,1,References/ClassicIndex.md References/Classical.md
+10.1006/jath.1994.1136,Crossref,10.1006/jath.1994.1136,1994,Dykstra′s Alternating Projection Algorithm for Two Sets,,,2026-12-21,1,References/ClassicIndex.md
+10.1006/jcph.1994.1034,Crossref,10.1006/jcph.1994.1034,1994,Simulating Free Surface Flows with SPH,,,2026-12-21,1,
+10.1007/3-540-34596-5_1,Crossref,10.1007/3-540-34596-5_1,2006,Implicit Coupling of Partitioned Fluid-Structure Interaction Solvers using Reduced-Order Models,,,2026-12-21,1,docs/ScientificReview.md
+10.1007/978-0-387-70914-7,Crossref,10.1007/978-0-387-70914-7,2011,"Functional Analysis, Sobolev Spaces and Partial Differential Equations",,,2026-12-21,1,
+10.1007/978-1-4471-3467-1,Crossref,10.1007/978-1-4471-3467-1,1994,Optimization and Dynamical Systems,,,2026-12-21,1,
+10.1007/978-1-4612-0849-5_10,Crossref,10.1007/978-1-4612-0849-5_10,1994,Domain Decomposition,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/978-1-4612-4288-8,Crossref,10.1007/978-1-4612-4288-8,1994,Iterative Solution of Large Sparse Systems of Equations,,,2026-12-21,1,
+10.1007/978-1-4614-5838-8,Crossref,10.1007/978-1-4614-5838-8,2013,Optimization,,,2026-12-21,1,
+10.1007/978-1-4757-5592-3,Crossref,10.1007/978-1-4757-5592-3,1980,Introduction to Numerical Analysis,,,2026-12-21,1,
+10.1007/978-3-030-56750-7_35,Crossref,10.1007/978-3-030-56750-7_35,2020,A Discrete Domain Decomposition Method for Acoustics with Uniform Exponential Rate of Convergence Using Non-local Impedance Operators,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/978-3-030-56750-7_5,Crossref,10.1007/978-3-030-56750-7_5,2020,Analysis of Double Sweep Optimized Schwarz Methods: the Positive Definite Case,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/978-3-030-56750-7_56,Crossref,10.1007/978-3-030-56750-7_56,2020,New Coarse Corrections for Optimized Restricted Additive Schwarz Using PETSc,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/978-3-030-56750-7_8,Crossref,10.1007/978-3-030-56750-7_8,2020,A Local Coarse Space Correction Leading to a Well-Posed Continuous Neumann-Neumann Method in the Presence of Cross Points,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/978-3-030-95025-5_11,Crossref,10.1007/978-3-030-95025-5_11,2022,Inexact Subdomain Solves Using Deflated GMRES for Helmholtz Problems,,,2026-12-21,1,
+10.1007/978-3-030-95025-5_26,Crossref,10.1007/978-3-030-95025-5_26,2022,A Simple Finite Difference Discretization for Ventcell Transmission Conditions at Cross Points,,,2026-12-21,1,
+10.1007/978-3-030-95025-5_30,Crossref,10.1007/978-3-030-95025-5_30,2022,A Variational Interpretation of Restricted Additive Schwarz With Impedance Transmission Condition for the Helmholtz Problem,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/978-3-030-95025-5_4,Crossref,10.1007/978-3-030-95025-5_4,2022,Fundamental Coarse Space Components for Schwarz Methods with Crosspoints,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/978-3-031-50769-4_13,Crossref,10.1007/978-3-031-50769-4_13,2024,Cross-Points in the Neumann-Neumann Method,,,2026-12-21,1,References/ClassicIndex.md References/Classical.md
+10.1007/978-3-031-50769-4_22,Crossref,10.1007/978-3-031-50769-4_22,2024,"Piece-wise Constant, Linear and Oscillatory: a Historical Introduction to Spectral Coarse Spaces with Focus on Schwarz Methods",,,2026-12-21,1,References/ClassicIndex.md
+10.1007/978-3-031-50769-4_25,Crossref,10.1007/978-3-031-50769-4_25,2024,An Introduction to Heterogeneous Domain Decomposition Methods for Multi-Physics Problems,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/978-3-032-17810-7_5,Crossref,10.1007/978-3-032-17810-7_5,2026,Seven Things I Would Have Liked to Have Known When Starting to Work on Domain Decomposition,,,2026-12-21,1,References/ClassicIndex.md References/Classical.md References/Unlinked.md
+10.1007/978-3-319-02099-0,Crossref,10.1007/978-3-319-02099-0,2014,Introduction to Partial Differential Equations,,,2026-12-21,1,
+10.1007/978-3-319-05789-7_24,Crossref,10.1007/978-3-319-05789-7_24,2014,A New Coarse Grid Correction for RAS/AS,,,2026-12-21,1,
+10.1007/978-3-319-05789-7_27,Crossref,10.1007/978-3-319-05789-7_27,2014,Block Jacobi for Discontinuous Galerkin Discretizations: No Ordinary Schwarz Methods,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/978-3-319-05789-7_29,Crossref,10.1007/978-3-319-05789-7_29,2014,On the Influence of Curvature on Transmission Conditions,,,2026-12-21,1,
+10.1007/978-3-319-05789-7_46,Crossref,10.1007/978-3-319-05789-7_46,2014,The Origins of the Alternating Schwarz Method,,,2026-12-21,1,References/ClassicIndex.md References/Unlinked.md Supplements/Recovery/Sources.md
+10.1007/978-3-319-05789-7_55,Crossref,10.1007/978-3-319-05789-7_55,2014,Block Jacobi Relaxation for Plane Wave Discontinuous Galerkin Methods,,,2026-12-21,1,
+10.1007/978-3-319-18827-0_20,Crossref,10.1007/978-3-319-18827-0_20,2016,On the Relation Between Optimized Schwarz Methods and Source Transfer,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/978-3-319-18827-0_24,Crossref,10.1007/978-3-319-18827-0_24,2016,An Optimized Schwarz Algorithm for a Discontinuous Galerkin Method,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/978-3-319-18827-0_65,Crossref,10.1007/978-3-319-18827-0_65,2016,Optimized Schwarz Method with Two-Sided Transmission Conditions in an Unsymmetric Domain Decomposition,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/978-3-319-52389-7_11,Crossref,10.1007/978-3-319-52389-7_11,2017,On Nilpotent Subdomain Iterations,,,2026-12-21,1,
+10.1007/978-3-319-52389-7_32,Crossref,10.1007/978-3-319-52389-7_32,2017,SHEM: An Optimal Coarse Space for RAS and Its Multiscale Approximation,,,2026-12-21,1,
+10.1007/978-3-319-93873-8_10,Crossref,10.1007/978-3-319-93873-8_10,2018,Does SHEM for Additive Schwarz Work Better than Predicted by Its Condition Number Estimate?,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/978-3-319-93873-8_11,Crossref,10.1007/978-3-319-93873-8_11,2018,Two-Level Preconditioners for the Helmholtz Equation,,,2026-12-21,1,
+10.1007/978-3-319-93873-8_13,Crossref,10.1007/978-3-319-93873-8_13,2018,A Coarse Space to Remove the Logarithmic Dependency in Neumann–Neumann Methods,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/978-3-319-93873-8_35,Crossref,10.1007/978-3-319-93873-8_35,2018,An Adaptive GDSW Coarse Space for Two-Level Overlapping Schwarz Methods in Two Dimensions,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/978-3-322-85997-6_11,Crossref,10.1007/978-3-322-85997-6_11,1987,An Extension Theorem for Finite Element Spaces with Three Applications,,,2026-12-21,1,
+10.1007/978-3-540-34469-8_21,Crossref,10.1007/978-3-540-34469-8_21,,Additive Schwarz Method for Scattering Problems Using the PML Method at Interfaces,,,2026-12-21,1,References/ClassicIndex.md docs/ScientificReview.md
+10.1007/978-3-540-46375-7_5,Crossref,10.1007/978-3-540-46375-7_5,2007,A Brief Introduction to Krylov Space Methods for Solving Linear Systems,,,2026-12-21,1,
+10.1007/978-3-642-11304-8_11,Crossref,10.1007/978-3-642-11304-8_11,2010,Can the Discretization Modify the Performance of Schwarz Methods?,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/978-3-642-11304-8_51,Crossref,10.1007/978-3-642-11304-8_51,2010,Is Additive Schwarz with Harmonic Extension Just Lions’ Method in Disguise?,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/978-3-642-11304-8_9,Crossref,10.1007/978-3-642-11304-8_9,2010,Optimal Interface Conditions for an Arbitrary Decomposition into Subdomains,,,2026-12-21,1,
+10.1007/978-3-642-22061-6_10,Crossref,10.1007/978-3-642-22061-6_10,2011,Why it is Difficult to Solve Helmholtz Problems with Classical Iterative Methods,,,2026-12-21,1,
+10.1007/978-3-642-35275-1_22,Crossref,10.1007/978-3-642-35275-1_22,2013,Improving the Convergence of Schwarz Methods for Helmholtz Equation,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/978-3-642-35275-1_56,Crossref,10.1007/978-3-642-35275-1_56,2013,On the Applicability of Lions’ Energy Estimates in the Analysis of Discrete Optimized Schwarz Methods with Cross Points,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/978-3-642-35275-1_57,Crossref,10.1007/978-3-642-35275-1_57,2013,Non Shape Regular Domain Decompositions: An Analysis Using a Stable Decomposition in $$H^{1}_{0}$$,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/978-3-642-50665-9,Crossref,10.1007/978-3-642-50665-9,1890,Gesammelte Mathematische Abhandlungen,,,2026-12-21,1,
+10.1007/978-3-642-55856-6_51,Crossref,10.1007/978-3-642-55856-6_51,2003,Dealing with Cross-Points in a Non-Overlapping Domain Decomposition Solution of the Helmholtz Equation,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/978-3-642-65161-8,Crossref,10.1007/978-3-642-65161-8,1972,Non-Homogeneous Boundary Value Problems and Applications,,,2026-12-21,1,
+10.1007/978-3-642-84108-8,Crossref,10.1007/978-3-642-84108-8,1988,Spectral Methods in Fluid Dynamics,,,2026-12-21,1,
+10.1007/978-3-642-97146-4,Crossref,10.1007/978-3-642-97146-4,1989,Linear Integral Equations,,,2026-12-21,1,
+10.1007/978-3-662-02427-0,Crossref,10.1007/978-3-662-02427-0,1985,Multi-Grid Methods and Applications,,,2026-12-21,1,
+10.1007/978-88-470-5522-3_18,Crossref,10.1007/978-88-470-5522-3_18,2014,Domain decomposition methods,,,2026-12-21,0,References/ClassicIndex.md
+10.1007/978-94-011-4647-0_11,Crossref,10.1007/978-94-011-4647-0_11,1999,Domain Decomposition Methods for Compressible Flows,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/b137868,Crossref,10.1007/b137868,2005,Domain Decomposition Methods — Algorithms and Theory,,,2026-12-21,1,References/ClassicIndex.md References/Classical.md docs/LiteratureSurvey.md docs/REFERENCES.md docs/ScientificReview.md
+10.1007/b98874,Crossref,10.1007/b98874,1999,Numerical Optimization,,,2026-12-21,1,
+10.1007/bf01027691,Crossref,10.1007/bf01027691,1993,On the convergence of von Neumann's alternating projection algorithm for two sets,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/bf01066482,Crossref,10.1007/bf01066482,1988,Domain decomposition preconditioners for the spectral collocation method,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/bf01385495,Crossref,10.1007/bf01385495,1992,The hierarchical basis multigrid method for convection-diffusion equations,,,2026-12-21,1,
+10.1007/bf01385617,Crossref,10.1007/bf01385617,1990,Two preconditioners based on the multi-level splitting of finite element spaces,,,2026-12-21,1,
+10.1007/bf01385707,Crossref,10.1007/bf01385707,1993,On additive Schwarz preconditioners for sparse grid discretizations,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/bf01385742,Crossref,10.1007/bf01385742,1993,A parallel iterative procedure applicable to the approximate solution of second order partial differential equations by mixed finite element methods,,,2026-12-21,1,
+10.1007/bf01388699,Crossref,10.1007/bf01388699,1993,A basic norm equivalence for the theory of multilevel methods,,,2026-12-21,1,
+10.1007/bf01389538,Crossref,10.1007/bf01389538,1986,On the multi-level splitting of finite element spaces,,,2026-12-21,1,
+10.1007/bf01396415,Crossref,10.1007/bf01396415,1980,Mixed finite elements in ?3,,,2026-12-21,1,
+10.1007/bf01397683,Crossref,10.1007/bf01397683,1965,Numerical analogs to the Schwarz alternating procedure,,,2026-12-21,1,References/ClassicIndex.md References/Classical.md References/Unlinked.md
+10.1007/bf01398883,Crossref,10.1007/bf01398883,1987,Domain decomposition methods for pseudo spectral approximations,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/bf01398917,Crossref,10.1007/bf01398917,1989,A relaxation procedure for domain decomposition methods using finite elements,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/bf01399311,Crossref,10.1007/bf01399311,1982,A capacitance matrix method for Dirichlet problem on polygon region,,,2026-12-21,1,
+10.1007/bf01400311,Crossref,10.1007/bf01400311,1981,Legendre and Chebyshev spectral approximations of Burgers' equation,,,2026-12-21,1,
+10.1007/bf01409783,Crossref,10.1007/bf01409783,1989,Algebraic multilevel preconditioning methods. I,,,2026-12-21,1,
+10.1007/bf01410102,Crossref,10.1007/bf01410102,1984,A finite element ? Capacitance method for elliptic problems on regions partitioned into subregions,,,2026-12-21,1,
+10.1007/bf01442544,Crossref,10.1007/bf01442544,1979,Refinements of necessary optimality conditions in nondifferentiable programming I,,,2026-12-21,1,
+10.1007/bf01462238,Crossref,10.1007/bf01462238,1988,The hierarchical basis multigrid method,,,2026-12-21,1,
+10.1007/bf02162087,Crossref,10.1007/bf02162087,1966,A second order finite difference analog of the first biharmonic boundary value problem,,,2026-12-21,1,
+10.1007/bf02242278,Crossref,10.1007/bf02242278,1984,A Quasi-Newton method with modification of one column per iteration,,,2026-12-21,1,
+10.1007/bf02551235,Crossref,10.1007/bf02551235,1988,Error bounds for the method of alternating projections,,,2026-12-21,1,Proofs.md References/ClassicIndex.md References/Classical.md
+10.1007/bf02564273,Crossref,10.1007/bf02564273,1955,On the factorization of matrices,,,2026-12-21,1,References/ClassicIndex.md References/Classical.md
+10.1007/bf02576357,Crossref,10.1007/bf02576357,1981,Spectral and pseudo-spectral methods for parabolic problems with non periodic boundary conditions,,,2026-12-21,1,
+10.1007/bf02679107,Crossref,10.1007/bf02679107,1987,Domain decomposition algorithms for spectral methods,,,2026-12-21,1,References/ClassicIndex.md References/Classical.md References/Unlinked.md
+10.1007/bf02683333,Crossref,10.1007/bf02683333,1997,Hilbertian convex feasibility problem: Convergence of projection methods,,,2026-12-21,1,
+10.1007/bf02757276,Crossref,10.1007/bf02757276,1975,An example concerning fixed points,,,2026-12-21,1,
+10.1007/bf02761171,Crossref,10.1007/bf02761171,1978,Produits infinis de resolvantes,,,2026-12-21,1,
+10.1007/bf03322582,Crossref,10.1007/bf03322582,2011,On the influence of geometry on optimized Schwarz methods,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/s00211-009-0261-3,Crossref,10.1007/s00211-009-0261-3,2009,On the geometric convergence of optimized Schwarz methods with applications to elliptic problems,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/s00211-013-0576-y,Crossref,10.1007/s00211-013-0576-y,2013,Abstract robust coarse spaces for systems of PDEs via generalized eigenproblems in the overlaps,,,2026-12-21,1,
+10.1007/s00211-015-0700-2,Crossref,10.1007/s00211-015-0700-2,2015,Applying GMRES to the Helmholtz equation with shifted Laplacian preconditioning: what is the largest shift for which wavenumber-independent convergence is guaranteed?,,,2026-12-21,1,
+10.1007/s00211-021-01251-2,Crossref,10.1007/s00211-021-01251-2,2021,Corners and stable optimized domain decomposition methods for the Helmholtz problem,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/s00211-022-01288-x,Crossref,10.1007/s00211-022-01288-x,2022,Robust treatment of cross-points in optimized Schwarz methods,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/s00211-022-01318-8,Crossref,10.1007/s00211-022-01318-8,2022,Convergence of parallel overlapping domain decomposition methods for the Helmholtz equation,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/s002110050115,Crossref,10.1007/s002110050115,1995,On the abstract theory of additive and multiplicative Schwarz algorithms,,,2026-12-21,1,References/ClassicIndex.md References/Classical.md
+10.1007/s002110050189,Crossref,10.1007/s002110050189,1996,Overlapping Schwarz methods on unstructured meshes using non-matching coarse grids,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/s002110050243,Crossref,10.1007/s002110050243,1997,Convergence rate of some domain decomposition methods for overlapping and nonoverlapping subdomains,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/s00466-006-0066-5,Crossref,10.1007/s00466-006-0066-5,2006,A Solution for the Incompressibility Dilemma in Partitioned Fluid–Structure Interaction with Pure Dirichlet Fluid Domains,,,2026-12-21,1,
+10.1007/s00466-006-0084-3,Crossref,10.1007/s00466-006-0084-3,2006,Isogeometric Fluid–structure Interaction Analysis with Applications to Arterial Blood Flow,,,2026-12-21,1,
+10.1007/s00466-008-0255-5,Crossref,10.1007/s00466-008-0255-5,2008,Fixed-point fluid–structure interaction solvers with dynamic relaxation,,,2026-12-21,1,References/ClassicIndex.md References/Unlinked.md docs/LiteratureSurvey.md
+10.1007/s10013-018-0316-9,Crossref,10.1007/s10013-018-0316-9,2018,On the Scalability of Classical One-Level Domain-Decomposition Methods,,,2026-12-21,1,
+10.1007/s10444-016-9475-y,Crossref,10.1007/s10444-016-9475-y,2016,An improved sweeping domain decomposition preconditioner for the Helmholtz equation,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/s10543-020-00823-2,Crossref,10.1007/s10543-020-00823-2,2020,Dirichlet–Neumann waveform relaxation methods for parabolic and hyperbolic problems in multiple subdomains,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/s10915-008-9234-4,Crossref,10.1007/s10915-008-9234-4,2008,Improved Interface Conditions for 2D Domain Decomposition with Corners: Numerical Applications,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/s10915-020-01133-z,Crossref,10.1007/s10915-020-01133-z,2020,Sweeping Preconditioners for the Iterative Solution of Quasiperiodic Helmholtz Transmission Problems in Layered Media,,,2026-12-21,1,
+10.1007/s10915-020-01249-2,Crossref,10.1007/s10915-020-01249-2,2020,A Pure Source Transfer Domain Decomposition Method for Helmholtz Equations in Unbounded Domain,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/s10915-020-01394-8,Crossref,10.1007/s10915-020-01394-8,2021,Optimized Schwarz Methods with Elliptical Domain Decompositions,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/s10915-021-01631-8,Crossref,10.1007/s10915-021-01631-8,2021,Analysis of the SORAS Domain Decomposition Preconditioner for Non-self-adjoint or Indefinite Problems,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/s10915-021-01640-7,Crossref,10.1007/s10915-021-01640-7,2021,Convergence Analysis of the Continuous and Discrete Non-overlapping Double Sweep Domain Decomposition Method Based on PMLs for the Helmholtz Equation,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/s11075-014-9884-2,Crossref,10.1007/s11075-014-9884-2,2014,Optimized Schwarz methods for a diffusion problem with discontinuous coefficient,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/s11075-019-00851-2,Crossref,10.1007/s11075-019-00851-2,2019,On prescribing the convergence behavior of the conjugate gradient algorithm,,,2026-12-21,0,Supplements/Inexact/README.md
+10.1007/s11075-020-00949-y,Crossref,10.1007/s11075-020-00949-y,2020,Analysis of two new parareal algorithms based on the Dirichlet-Neumann/Neumann-Neumann waveform relaxation method for the heat equation,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/s11075-022-01255-5,Crossref,10.1007/s11075-022-01255-5,2022,Linear and nonlinear substructured Restricted Additive Schwarz iterations and preconditioning,,,2026-12-21,0,Supplements/Atlas/Transfer.md docs/ScientificReview.md
+10.1007/s11075-022-01445-1,Crossref,10.1007/s11075-022-01445-1,2022,Cross-points in the Dirichlet-Neumann method I: well-posedness and convergence issues,,,2026-12-21,1,References/ClassicIndex.md References/Classical.md References/Unlinked.md
+10.1007/s11425-008-0103-2,Crossref,10.1007/s11425-008-0103-2,2008,On the convergence rate of a parallel nonoverlapping domain decomposition method,,,2026-12-21,1,References/ClassicIndex.md
+10.1007/s11464-012-0191-8,Crossref,10.1007/s11464-012-0191-8,2012,A sweeping preconditioner for Yee’s finite difference approximation of time-harmonic Maxwell’s equations,,,2026-12-21,1,
+10.1007/s11831-015-9143-2,Crossref,10.1007/s11831-015-9143-2,2015,Deforming Fluid Domains Within the Finite Element Method: Five Mesh-Based Tracking Methods in Comparison,,,2026-12-21,1,
+10.1007/s42985-020-00019-x,Crossref,10.1007/s42985-020-00019-x,2020,Sweeping preconditioners for stratified media in the presence of reflections,,,2026-12-21,1,
+10.1007/s44207-024-00003-y,Crossref,10.1007/s44207-024-00003-y,2024,Machine learning and domain decomposition methods - a survey,,,2026-12-21,0,docs/ScientificReview.md
+10.1007/s44379-026-00058-y,Crossref,10.1007/s44379-026-00058-y,2026,Causality-respecting adaptive refinement for PINNs: enabling precise interface evolution in phase field modeling,,,2026-12-21,1,
+10.1016/0009-2614(95)00541-b,Crossref,10.1016/0009-2614(95)00541-b,1995,"A new method for incorporating solvent effect into the classical, ab initio molecular orbital and density functional theory frameworks for arbitrary shape cavity",,,2026-12-21,1,
+10.1016/0021-9991(80)90005-4,Crossref,10.1016/0021-9991(80)90005-4,1980,Spectral methods for problems in complex geometries,,,2026-12-21,1,
+10.1016/0021-9991(81)90105-4,Crossref,10.1016/0021-9991(81)90105-4,1981,Chebyshev expansion methods for the solution of elliptic partial differential equations,,,2026-12-21,1,
+10.1016/0021-9991(82)90063-8,Crossref,10.1016/0021-9991(82)90063-8,1982,Spectral multigrid methods for elliptic equations,,,2026-12-21,1,
+10.1016/0021-9991(84)90018-4,Crossref,10.1016/0021-9991(84)90018-4,1984,Chebyshev 3-D spectral and 2-D pseudospectral solvers for the Helmholtz equation,,,2026-12-21,1,
+10.1016/0021-9991(84)90128-1,Crossref,10.1016/0021-9991(84)90128-1,1984,A spectral element method for fluid dynamics: Laminar flow in a channel expansion,,,2026-12-21,1,
+10.1016/0021-9991(85)90010-5,Crossref,10.1016/0021-9991(85)90010-5,1985,Preconditioned minimal residual methods for chebyshev spectral calculations,,,2026-12-21,1,
+10.1016/0021-9991(89)90187-3,Crossref,10.1016/0021-9991(89)90187-3,1989,A class of implicit upwind schemes for Euler simulations with unstructured meshes,,,2026-12-21,1,
+10.1016/0021-9991(89)90213-1,Crossref,10.1016/0021-9991(89)90213-1,1989,A three-dimensional computational method for blood flow in the heart I. Immersed elastic fibers in a viscous incompressible fluid,,,2026-12-21,1,
+10.1016/0022-1236(80)90097-x,Crossref,10.1016/0022-1236(80)90097-x,1980,"Product formulas, nonlinear semigroups, and accretive operators",,,2026-12-21,1,
+10.1016/0022-247x(81)90013-5,Crossref,10.1016/0022-247x(81)90013-5,1981,On the asymptotic behavior of nonlinear semigroups and the range of accretive operators,,,2026-12-21,1,
+10.1016/0022-247x(82)90157-3,Crossref,10.1016/0022-247x(82)90157-3,1982,On the asymptotic behavior of nonlinear semigroups and the range of accretive operators II,,,2026-12-21,1,
+10.1016/0022-247x(85)90187-8,Crossref,10.1016/0022-247x(85)90187-8,1985,Averaged mappings in the Hilbert ball,,,2026-12-21,1,
+10.1016/0022-247x(86)90085-5,Crossref,10.1016/0022-247x(86)90085-5,1986,On the von Neumann alternating algorithm in Hilbert space,,,2026-12-21,0,References/Classical.md
+10.1016/0022-247x(91)90385-d,Crossref,10.1016/0022-247x(91)90385-d,1991,On the unrestricted iteration of projections in Hilbert space,,,2026-12-21,1,
+10.1016/0024-3795(74)90066-4,Crossref,10.1016/0024-3795(74)90066-4,1974,Manifestations of the Schur complement,,,2026-12-21,1,
+10.1016/0024-3795(87)90168-6,Crossref,10.1016/0024-3795(87)90168-6,1987,Normal matrices,,,2026-12-21,1,
+10.1016/0024-3795(89)90719-2,Crossref,10.1016/0024-3795(89)90719-2,1989,Accelerating with rank-one updates,,,2026-12-21,1,
+10.1016/0024-3795(92)90407-2,Crossref,10.1016/0024-3795(92)90407-2,1992,Characterization of the subdifferential of some matrix norms,,,2026-12-21,1,
+10.1016/0024-3795(92)90444-f,Crossref,10.1016/0024-3795(92)90444-f,1992,A comparison of some GMRES-like methods,,,2026-12-21,1,
+10.1016/0041-5553(62)90031-9,Crossref,10.1016/0041-5553(62)90031-9,1962,A relaxation method for solving elliptic difference equations,,,2026-12-21,1,
+10.1016/0041-5553(63)90463-4,Crossref,10.1016/0041-5553(63)90463-4,1963,On a relaxation method of solving systems of linear inequalities,,,2026-12-21,1,
+10.1016/0045-7825(83)90045-2,Crossref,10.1016/0045-7825(83)90045-2,1983,Domain decomposition methods for nonlinear problems in fluid dynamics,,,2026-12-21,1,References/ClassicIndex.md
+10.1016/0045-7825(86)90094-0,Crossref,10.1016/0045-7825(86)90094-0,1986,Unconditionally stable concurrent procedures for transient finite element analysis,,,2026-12-21,1,
+10.1016/0045-7825(92)90060-w,Crossref,10.1016/0045-7825(92)90060-w,1992,"A new strategy for finite element computations involving moving boundaries and interfaces—The deforming-spatial-domain/space-time procedure: II. Computation of free-surface flows, two-liquid flows, and flows with drifting cylinders",,,2026-12-21,1,
+10.1016/0045-7825(95)92707-9,Crossref,10.1016/0045-7825(95)92707-9,1995,"Partitioned procedures for the transient solution of coupled aroelastic problems Part I: Model problem, theory and two-dimensional application",,,2026-12-21,1,
+10.1016/0045-7949(80)90136-4,Crossref,10.1016/0045-7949(80)90136-4,1980,A structural database for offshore platforms,,,2026-12-21,1,
+10.1016/0045-7949(88)90004-1,Crossref,10.1016/0045-7949(88)90004-1,1988,A simple and efficient automatic fem domain decomposer,,,2026-12-21,1,
+10.1016/0045-7949(89)90046-1,Crossref,10.1016/0045-7949(89)90046-1,1989,On the mapping of massively parallel processors onto finite element graphs,,,2026-12-21,1,
+10.1016/0167-8191(85)90003-1,Crossref,10.1016/0167-8191(85)90003-1,1985,Inner/outer iterative methods and numerical Schwarz algorithms,,,2026-12-21,1,References/ClassicIndex.md References/Classical.md References/Unlinked.md
+10.1016/0167-8191(86)90005-0,Crossref,10.1016/0167-8191(86)90005-0,1986,Parallelizing conjugate gradient for the CRAY X-MP,,,2026-12-21,1,
+10.1016/0168-9274(86)90019-x,Crossref,10.1016/0168-9274(86)90019-x,1986,Improvements in spectral collocation discretization through a multiple domain technique,,,2026-12-21,1,
+10.1016/0893-9659(88)90097-3,Crossref,10.1016/0893-9659(88)90097-3,1988,Numerical experiments on a domain decomposition algorithm for nonlinear elliptic boundary value problems,,,2026-12-21,1,References/ClassicIndex.md
+10.1016/0898-1221(95)00144-n,Crossref,10.1016/0898-1221(95)00144-n,1995,Finite element solution of the Helmholtz equation with high wave number Part I: The h-version of the FEM,,,2026-12-21,1,
+10.1016/0899-8248(90)90014-2,Crossref,10.1016/0899-8248(90)90014-2,1990,Fast secant methods for the iterative solution of large nonsymmetric linear systems,,,2026-12-21,1,
+10.1016/0956-0521(94)00024-g,Crossref,10.1016/0956-0521(94)00024-g,1995,TOP/DOMDEC—A software tool for mesh partitioning and parallel processing,,,2026-12-21,1,
+10.1016/b978-0-12-100560-3.50023-8,Crossref,10.1016/b978-0-12-100560-3.50023-8,1984,SOLVING ELLIPTIC PROBLEMS ON REGIONS PARTITIONED INTO SUBSTRUCTURES,,,2026-12-21,1,
+10.1016/b978-0-12-100560-3.50032-9,Crossref,10.1016/b978-0-12-100560-3.50032-9,1984,SOLVING ELLIPTIC PROBLEMS BY DOMAIN DECOMPOSITION METHODS WTIH APPLICATIONS,,,2026-12-21,1,References/ClassicIndex.md
+10.1016/b978-0-12-141050-6.50009-x,Crossref,10.1016/b978-0-12-141050-6.50009-x,1976,A Recursive Analysis of Dissection Strategies††This work was supported in part by the Office of Naval Research under contract N00014-75-C-0243.,,,2026-12-21,1,
+10.1016/b978-0-12-141050-6.50023-4,Crossref,10.1016/b978-0-12-141050-6.50023-4,1976,A GENERALIZED CONJUGATE GRADIENT METHOD FOR THE NUMERICAL SOLUTION OF ELLIPTIC PARTIAL DIFFERENTIAL EQUATIONS,,,2026-12-21,1,
+10.1016/b978-0-12-407475-0.50022-x,Crossref,10.1016/b978-0-12-407475-0.50022-x,1990,Some Domain Decomposition Algorithms for Elliptic Problems,,,2026-12-21,1,References/ClassicIndex.md
+10.1016/j.apnum.2007.01.015,Crossref,10.1016/j.apnum.2007.01.015,2008,Optimized Schwarz methods with an overset grid for the shallow-water equations: preliminary results,,,2026-12-21,1,References/ClassicIndex.md
+10.1016/j.apnum.2013.12.001,Crossref,10.1016/j.apnum.2013.12.001,2014,A Dirichlet–Neumann reduced basis method for homogeneous domain decomposition problems,,,2026-12-21,1,References/ClassicIndex.md
+10.1016/j.cam.2014.03.031,Crossref,10.1016/j.cam.2014.03.031,2014,A coarse space for heterogeneous Helmholtz problems based on the Dirichlet-to-Neumann operator,,addendum 10.1016/j.cam.2015.04.031,2026-12-21,1,docs/ScientificReview.md
+10.1016/j.cam.2015.04.031,Crossref,10.1016/j.cam.2015.04.031,2015,Addendum to “A coarse space for heterogeneous Helmholtz problems based on the Dirichlet-to-Neumann operator” [J. Comput. Appl. Math. 271 (2014) 83–99],addendum 10.1016/j.cam.2014.03.031,,2026-12-21,0,docs/ScientificReview.md
+10.1016/j.cam.2019.03.016,Crossref,10.1016/j.cam.2019.03.016,2019,On controllability methods for the Helmholtz equation,,,2026-12-21,1,
+10.1016/j.camwa.2016.07.024,Crossref,10.1016/j.camwa.2016.07.024,2016,Optimized double sweep Schwarz method by complete radiation boundary conditions,,,2026-12-21,1,References/ClassicIndex.md
+10.1016/j.camwa.2019.08.019,Crossref,10.1016/j.camwa.2019.08.019,2020,A parallel shared-memory implementation of a high-order accurate solution technique for variable coefficient Helmholtz problems,,,2026-12-21,1,
+10.1016/j.camwa.2021.01.017,Crossref,10.1016/j.camwa.2021.01.017,2021,An adaptive multigrid solver for DPG methods with applications in linear acoustics and electromagnetics,,,2026-12-21,1,
+10.1016/j.camwa.2021.07.011,Crossref,10.1016/j.camwa.2021.07.011,2021,A comparison of coarse spaces for Helmholtz problems in the high frequency regime,,,2026-12-21,1,
+10.1016/j.cma.2003.09.006,Crossref,10.1016/j.cma.2003.09.006,2004,An efficient solver for the fully coupled solution of large-displacement fluid–structure interaction problems,,,2026-12-21,1,
+10.1016/j.cma.2003.09.027,Crossref,10.1016/j.cma.2003.09.027,2004,Design and analysis of robust ALE time-integrators for the solution of unsteady flow problems on moving grids,,,2026-12-21,1,
+10.1016/j.cma.2004.01.024,Crossref,10.1016/j.cma.2004.01.024,2004,A monolithic approach to fluid–structure interaction using space–time finite elements,,,2026-12-21,1,
+10.1016/j.cma.2004.09.014,Crossref,10.1016/j.cma.2004.09.014,2006,Space–time finite element techniques for computation of fluid–structure interactions,,,2026-12-21,1,
+10.1016/j.cma.2004.10.008,Crossref,10.1016/j.cma.2004.10.008,2005,"Isogeometric analysis: CAD, finite elements, NURBS, exact geometry and mesh refinement",,,2026-12-21,1,
+10.1016/j.cma.2004.11.031,Crossref,10.1016/j.cma.2004.11.031,2006,Provably second-order time-accurate loosely-coupled solution algorithms for transient nonlinear computational aeroelasticity,,,2026-12-21,1,
+10.1016/j.cma.2004.11.032,Crossref,10.1016/j.cma.2004.11.032,2006,Algorithms for strong coupling procedures,,,2026-12-21,1,
+10.1016/j.cma.2004.12.005,Crossref,10.1016/j.cma.2004.12.005,2005,Added-mass effect in the design of partitioned algorithms for fluid–structure problems,,,2026-12-21,1,
+10.1016/j.cma.2005.01.018,Crossref,10.1016/j.cma.2005.01.018,2006,Error-amplification analysis of subiteration-preconditioned GMRES for fluid–structure interaction,,,2026-12-21,1,
+10.1016/j.cma.2005.08.023,Crossref,10.1016/j.cma.2005.08.023,2006,Solution techniques for the fully discretized equations in computation of fluid–structure interactions with the space–time formulations,,,2026-12-21,1,
+10.1016/j.cma.2005.09.029,Crossref,10.1016/j.cma.2005.09.029,2006,Fluid–structure algorithms based on Steklov–Poincaré operators,,,2026-12-21,1,
+10.1016/j.cma.2005.10.019,Crossref,10.1016/j.cma.2005.10.019,2006,A computational framework for fluid–structure interaction: Finite element formulation and applications,,,2026-12-21,1,
+10.1016/j.cma.2006.03.012,Crossref,10.1016/j.cma.2006.03.012,2007,BDDC and FETI-DP without matrices or vectors,,,2026-12-21,0,docs/ScientificReview.md
+10.1016/j.cma.2006.03.014,Crossref,10.1016/j.cma.2006.03.014,2007,Two level algorithms for partitioned fluid–structure interaction computations,,,2026-12-21,1,
+10.1016/j.cma.2006.03.017,Crossref,10.1016/j.cma.2006.03.017,2007,Review of coupling methods for non-matching meshes,,,2026-12-21,1,
+10.1016/j.cma.2006.09.002,Crossref,10.1016/j.cma.2006.09.002,2007,Artificial added mass instabilities in sequential staggered coupling of nonlinear structures and incompressible viscous flows,,,2026-12-21,1,
+10.1016/j.cma.2010.02.019,Crossref,10.1016/j.cma.2010.02.019,2010,Partitioned simulation of the interaction between an elastic structure and free surface flow,,,2026-12-21,1,
+10.1016/j.cma.2011.03.015,Crossref,10.1016/j.cma.2011.03.015,2011,Multi-solver algorithms for the partitioned simulation of fluid–structure interaction,,,2026-12-21,1,
+10.1016/j.cma.2012.09.010,Crossref,10.1016/j.cma.2012.09.010,2013,Isogeometric Reissner–Mindlin shell analysis with exactly calculated director vectors,,,2026-12-21,1,
+10.1016/j.cma.2013.12.001,Crossref,10.1016/j.cma.2013.12.001,2014,A strict error bound with separated contributions of the discretization and of the iterative solver in non-overlapping domain decomposition methods,,,2026-12-21,0,docs/ScientificReview.md
+10.1016/j.cma.2014.03.017,Crossref,10.1016/j.cma.2014.03.017,2014,Treatment of Reissner–Mindlin shells with kinks without the need for drilling rotation stabilization in an isogeometric framework,,,2026-12-21,1,
+10.1016/j.cma.2014.06.033,Crossref,10.1016/j.cma.2014.06.033,2014,Quasi-Newton methods for implicit black-box FSI coupling,,,2026-12-21,1,
+10.1016/j.cma.2017.02.006,Crossref,10.1016/j.cma.2017.02.006,2017,The Schwarz alternating method in solid mechanics,,erratum 10.1016/j.cma.2017.10.031,2026-12-21,1,References/ClassicIndex.md docs/LiteratureSurvey.md docs/ScientificReview.md
+10.1016/j.cma.2017.10.031,Crossref,10.1016/j.cma.2017.10.031,2019,Corrigendum to “The Schwarz alternating method in solid mechanics” [Comput. Methods Appl. Mech. Engrg. 319 (2017) 19–51],erratum 10.1016/j.cma.2017.02.006,,2026-12-21,0,docs/LiteratureSurvey.md docs/ScientificReview.md
+10.1016/j.cma.2018.01.003,Crossref,10.1016/j.cma.2018.01.003,2018,Fluid–structure interaction with NURBS-based coupling,,,2026-12-21,1,
+10.1016/j.cma.2019.112810,Crossref,10.1016/j.cma.2019.112810,2020,A multi-vector interface quasi-Newton method with linear complexity for partitioned fluid–structure interaction,,,2026-12-21,1,References/ClassicIndex.md References/Unlinked.md docs/LiteratureSurvey.md
+10.1016/j.cma.2020.112846,Crossref,10.1016/j.cma.2020.112846,2020,Parallel controllability methods for the Helmholtz equation,,,2026-12-21,1,
+10.1016/j.cma.2020.113028,Crossref,10.1016/j.cma.2020.113028,2020,Conservative physics-informed neural networks on discrete domains for conservation laws: Applications to forward and inverse problems,,,2026-12-21,0,Proofs.md
+10.1016/j.cma.2020.113162,Crossref,10.1016/j.cma.2020.113162,2020,A non-overlapping domain decomposition method with high-order transmission conditions and cross-point treatment for Helmholtz problems,,,2026-12-21,1,References/ClassicIndex.md
+10.1016/j.cma.2021.113694,Crossref,10.1016/j.cma.2021.113694,2021,Towards accuracy and scalability: Combining Isogeometric Analysis with deflation to obtain scalable convergence for the Helmholtz equation,,,2026-12-21,1,
+10.1016/j.cma.2022.115006,Crossref,10.1016/j.cma.2022.115006,2022,A non-overlapping domain decomposition method with perfectly matched layer transmission conditions for the Helmholtz equation,,,2026-12-21,1,References/ClassicIndex.md
+10.1016/j.cma.2022.115783,Crossref,10.1016/j.cma.2022.115783,2023,Wavelet Neural Operator for solving parametric partial differential equations in computational mechanics problems,,,2026-12-21,1,
+10.1016/j.cma.2024.117586,Crossref,10.1016/j.cma.2024.117586,2025,Separable physics-informed DeepONet: Breaking the curse of dimensionality in physics-informed machine learning,,,2026-12-21,1,
+10.1016/j.cma.2025.118319,Crossref,10.1016/j.cma.2025.118319,2025,Time-marching neural operator–FE coupling: AI-accelerated physics modeling,,,2026-12-21,1,docs/ScientificReview.md
+10.1016/j.cma.2025.118645,Crossref,10.1016/j.cma.2025.118645,2026,I-FENN with DeepONets: Accelerating simulations in coupled multiphysics problems,,,2026-12-21,1,
+10.1016/j.cma.2026.118917,Crossref,10.1016/j.cma.2026.118917,2026,Physics-informed time-integrated DeepONet: Temporal tangent space operator learning for high-accuracy inference,,,2026-12-21,1,
+10.1016/j.cma.2026.119365,Crossref,10.1016/j.cma.2026.119365,2027,A non-overlapping Schwarz hybrid finite element–neural operator framework for solid mechanics on irregular domains,,,2026-12-21,1,References/ClassicIndex.md References/Unlinked.md Supplements/Reactions/README.md docs/LiteratureSurvey.md docs/ScientificReview.md
+10.1016/j.cmpb.2026.109398,Crossref,10.1016/j.cmpb.2026.109398,2026,Multimodal neural operators for real-time biomechanical modelling of traumatic brain injury,,,2026-12-21,1,
+10.1016/j.compfluid.2005.02.010,Crossref,10.1016/j.compfluid.2005.02.010,2007,Finite elements in fluids: Special methods and enhanced solution techniques,,,2026-12-21,1,
+10.1016/j.compfluid.2005.02.011,Crossref,10.1016/j.compfluid.2005.02.011,2007,Finite elements in fluids: Stabilized formulations and moving boundaries and interfaces,,,2026-12-21,1,
+10.1016/j.compstruc.2004.03.083,Crossref,10.1016/j.compstruc.2004.03.083,2005,Fluid–structure interaction in blood flows on geometries based on medical imaging,,,2026-12-21,1,
+10.1016/j.compstruc.2004.04.021,Crossref,10.1016/j.compstruc.2004.04.021,2005,A Newton method using exact jacobians for solving fluid–structure coupling,,,2026-12-21,1,
+10.1016/j.compstruc.2006.11.006,Crossref,10.1016/j.compstruc.2006.11.006,2007,Implicit coupling of partitioned fluid–structure interaction problems with reduced order models,,,2026-12-21,1,
+10.1016/j.compstruc.2007.01.005,Crossref,10.1016/j.compstruc.2007.01.005,2007,Application of Navier–Stokes simulations for aeroelastic stability assessment in transonic regime,,,2026-12-21,1,
+10.1016/j.compstruc.2007.01.010,Crossref,10.1016/j.compstruc.2007.01.010,2007,Comparison of various fluid–structure interaction methods for deformable bodies,,,2026-12-21,1,
+10.1016/j.compstruc.2007.01.013,Crossref,10.1016/j.compstruc.2007.01.013,2007,Mesh deformation based on radial basis function interpolation,,,2026-12-21,1,
+10.1016/j.compstruc.2007.01.019,Crossref,10.1016/j.compstruc.2007.01.019,2007,Fluid–shell structure interaction analysis by coupled particle and finite element method,,,2026-12-21,1,
+10.1016/j.compstruc.2008.05.005,Crossref,10.1016/j.compstruc.2008.05.005,2008,Stability of a coupling technique for partitioned solvers in FSI applications,,,2026-12-21,1,
+10.1016/j.compstruc.2008.09.009,Crossref,10.1016/j.compstruc.2008.09.009,2009,Modeling accidental-type fluid–structure interaction problems with the SPH method,,,2026-12-21,1,
+10.1016/j.compstruc.2008.11.013,Crossref,10.1016/j.compstruc.2008.11.013,2009,Performance of a new partitioned procedure versus a monolithic procedure in fluid–structure interaction,,,2026-12-21,1,Supplements/Reactions/README.md
+10.1016/j.compstruc.2009.09.003,Crossref,10.1016/j.compstruc.2009.09.003,2010,Stability analysis of Gauss–Seidel iterations in a partitioned simulation of fluid–structure interaction,,,2026-12-21,1,
+10.1016/j.compstruc.2009.12.006,Crossref,10.1016/j.compstruc.2009.12.006,2010,Performance of partitioned procedures in fluid–structure interaction,,,2026-12-21,1,References/ClassicIndex.md References/Unlinked.md Supplements/Recovery/Sources.md docs/ScientificReview.md
+10.1016/j.compstruc.2016.04.001,Crossref,10.1016/j.compstruc.2016.04.001,2016,Improving the performance of the partitioned QN-ILS procedure for fluid–structure interaction problems: Filtering,,,2026-12-21,1,
+10.1016/j.crhy.2014.04.005,Crossref,10.1016/j.crhy.2014.04.005,2014,Quasi-local transmission conditions for non-overlapping domain decomposition methods for the Helmholtz equation,,,2026-12-21,1,References/ClassicIndex.md
+10.1016/j.crma.2006.03.024,Crossref,10.1016/j.crma.2006.03.024,2006,Improved interface conditions for a non-overlapping domain decomposition of a non-convex polygonal domain,,,2026-12-21,1,References/ClassicIndex.md
+10.1016/j.jcp.2003.08.010,Crossref,10.1016/j.jcp.2003.08.010,2004,Jacobian-free Newton–Krylov methods: a survey of approaches and applications,,,2026-12-21,1,
+10.1016/j.jcp.2006.01.032,Crossref,10.1016/j.jcp.2006.01.032,2006,A fluid–structure interaction method with solid-rigid contact for heart valve dynamics,,,2026-12-21,1,
+10.1016/j.jcp.2007.03.024,Crossref,10.1016/j.jcp.2007.03.024,2007,Higher-order time integration through smooth mesh deformation for 3D fluid–structure interaction simulations,,,2026-12-21,1,
+10.1016/j.jcp.2007.04.017,Crossref,10.1016/j.jcp.2007.04.017,2007,Domain decomposition method for Maxwell’s equations: Scattering off periodic structures,,,2026-12-21,1,References/ClassicIndex.md
+10.1016/j.jcp.2011.08.007,Crossref,10.1016/j.jcp.2011.08.007,2012,A quasi-optimal non-overlapping domain decomposition algorithm for the Helmholtz equation,,,2026-12-21,1,References/ClassicIndex.md
+10.1016/j.jcp.2012.01.025,Crossref,10.1016/j.jcp.2012.01.025,2012,A sweeping preconditioner for time-harmonic Maxwell’s equations with finite elements,,,2026-12-21,1,
+10.1016/j.jcp.2013.01.039,Crossref,10.1016/j.jcp.2013.01.039,2013,A rapidly converging domain decomposition method for the Helmholtz equation,,,2026-12-21,1,References/ClassicIndex.md
+10.1016/j.jcp.2014.02.015,Crossref,10.1016/j.jcp.2014.02.015,2014,Double sweep preconditioner for optimized Schwarz methods applied to the Helmholtz problem,,,2026-12-21,1,References/ClassicIndex.md
+10.1016/j.jcp.2015.11.040,Crossref,10.1016/j.jcp.2015.11.040,2016,The method of polarized traces for the 2D Helmholtz equation,,,2026-12-21,1,
+10.1016/j.jcp.2016.02.048,Crossref,10.1016/j.jcp.2016.02.048,2016,Babich's expansion and the fast Huygens sweeping method for the Helmholtz wave equation at high frequencies,,,2026-12-21,1,
+10.1016/j.jcp.2018.03.011,Crossref,10.1016/j.jcp.2018.03.011,2018,A hybrid approach to solve the high-frequency Helmholtz equation with source singularity in smooth heterogeneous media,,,2026-12-21,1,
+10.1016/j.jcp.2020.109706,Crossref,10.1016/j.jcp.2020.109706,2020,"L-Sweeps: A scalable, parallel preconditioner for the high-frequency Helmholtz equation",,,2026-12-21,1,
+10.1016/j.jcp.2021.110357,Crossref,10.1016/j.jcp.2021.110357,2021,Numerical solutions for point-source high frequency Helmholtz equation through efficient time propagators for Schrödinger equation,,,2026-12-21,1,
+10.1016/j.jcp.2021.110683,Crossref,10.1016/j.jcp.2021.110683,2021,Parallel physics-informed neural networks via domain decomposition,,,2026-12-21,0,Proofs.md
+10.1016/j.jcp.2021.110887,Crossref,10.1016/j.jcp.2021.110887,2022,Multidirectional sweeping preconditioners with non-overlapping checkerboard domain decomposition for Helmholtz problems,,,2026-12-21,1,References/ClassicIndex.md
+10.1016/j.jcp.2021.110914,Crossref,10.1016/j.jcp.2021.110914,2022,Full waveform inversion through double-sweeping solver,,,2026-12-21,1,
+10.1016/j.jcp.2022.110980,Crossref,10.1016/j.jcp.2022.110980,2022,Trace transfer-based diagonal sweeping domain decomposition method for the Helmholtz equation: Algorithms and convergence analysis,,,2026-12-21,1,References/ClassicIndex.md
+10.1016/j.jfa.2010.05.018,Crossref,10.1016/j.jfa.2010.05.018,2010,Angles between infinite dimensional subspaces with applications to the Rayleigh–Ritz and alternating projectors methods,,,2026-12-21,0,Supplements/Recovery/Sources.md
+10.1016/j.jmaa.2005.05.077,Crossref,10.1016/j.jmaa.2005.05.077,2006,Convergence of quasi-Newton method with new inexact line search,,,2026-12-21,1,
+10.1016/j.laa.2005.03.029,Crossref,10.1016/j.laa.2005.03.029,2005,On factor width and symmetric H-matrices,,,2026-12-21,0,Supplements/Schur/README.md
+10.1016/j.laa.2012.04.052,Crossref,10.1016/j.laa.2012.04.052,2012,Greedy and randomized versions of the multiplicative Schwarz method,,,2026-12-21,0,Supplements/Equilibration/README.md
+10.1016/j.laa.2024.04.003,Crossref,10.1016/j.laa.2024.04.003,2024,Towards understanding CG and GMRES through examples,,,2026-12-21,1,
+10.1016/j.na.2003.10.010,Crossref,10.1016/j.na.2003.10.010,2004,Projection and proximal point methods: convergence results and counterexamples,,,2026-12-21,1,References/ClassicIndex.md References/Unlinked.md
+10.1016/s0045-7825(00)00204-8,Crossref,10.1016/s0045-7825(00)00204-8,2000,A parallel 3D computational method for fluid–structure interactions in parachute systems,,,2026-12-21,1,
+10.1016/s0045-7825(00)00378-9,Crossref,10.1016/s0045-7825(00)00378-9,2001,Partitioned formulation of internal fluid–structure interaction problems by localized Lagrange multipliers,,,2026-12-21,1,
+10.1016/s0045-7825(00)00381-9,Crossref,10.1016/s0045-7825(00)00381-9,2001,Fluid structure interaction with large structural displacements,,,2026-12-21,1,
+10.1016/s0045-7825(00)00386-8,Crossref,10.1016/s0045-7825(00)00386-8,2001,Partitioned procedures for the transient solution of coupled aeroelastic problems – Part II: energy transfer analysis and three-dimensional applications,,,2026-12-21,1,
+10.1016/s0045-7825(01)00302-4,Crossref,10.1016/s0045-7825(01)00302-4,2001,On the coupling of 3D and 1D Navier–Stokes equations for flow problems in compliant vessels,,,2026-12-21,1,
+10.1016/s0045-7825(02)00444-9,Crossref,10.1016/s0045-7825(02)00444-9,2002,Free-surface flow simulations in the presence of inclined walls,,,2026-12-21,1,
+10.1016/s0045-7825(03)00312-8,Crossref,10.1016/s0045-7825(03)00312-8,2003,Interface relaxation algorithms for BEM–BEM coupling and FEM–BEM coupling,,,2026-12-21,1,
+10.1016/s0045-7825(97)00146-1,Crossref,10.1016/s0045-7825(97)00146-1,1998,The two-level FETI method for static and dynamic plate problems Part I: An optimal iterative solver for biharmonic systems,,,2026-12-21,1,
+10.1016/s0045-7825(97)00216-8,Crossref,10.1016/s0045-7825(97)00216-8,1998,"Load and motion transfer algorithms for fluid/structure interaction problems with non-matching discrete interfaces: Momentum and energy conservation, optimal discretization and application to aeroelasticity",,,2026-12-21,1,Supplements/Interfaces/README.md
+10.1016/s0045-7825(99)00228-5,Crossref,10.1016/s0045-7825(99)00228-5,2000,Domain decomposition method for harmonic wave propagation: a general presentation,,,2026-12-21,1,References/ClassicIndex.md
+10.1016/s0045-7949(02)00409-1,Crossref,10.1016/s0045-7949(02)00409-1,2003,Partitioned strong coupling algorithms for fluid–structure interaction,,,2026-12-21,1,
+10.1016/s0096-3003(97)10157-6,Crossref,10.1016/s0096-3003(97)10157-6,1999,A new implementation of EN method,,,2026-12-21,1,
+10.1016/s0167-739x(00)00072-8,Crossref,10.1016/s0167-739x(00)00072-8,2001,The optimized order 2 method,,,2026-12-21,1,
+10.1016/s0167-8191(84)90181-9,Crossref,10.1016/s0167-8191(84)90181-9,1984,A simulator for MIMD performance prediction: application to the S-1 MkIIa multiprocessor,,,2026-12-21,1,
+10.1016/s0168-9274(98)00019-1,Crossref,10.1016/s0168-9274(98)00019-1,1998,Absorbing boundary conditions for domain decomposition,,,2026-12-21,1,References/ClassicIndex.md
+10.1016/s0377-0427(00)00419-2,Crossref,10.1016/s0377-0427(00)00419-2,2000,ABS algorithms for linear equations and optimization,,,2026-12-21,1,
+10.1016/s0377-0427(00)00434-9,Crossref,10.1016/s0377-0427(00)00434-9,2000,Practical quasi-Newton methods for solving nonlinear systems,,,2026-12-21,1,
+10.1016/s0764-4442(01)02084-5,Crossref,10.1016/s0764-4442(01)02084-5,2001,Méthodes de décomposition de domaines pour l'équation des ondes en dimension 1,,,2026-12-21,1,
+10.1016/s0924-6509(09)70252-1,Crossref,10.1016/s0924-6509(09)70252-1,1986,Duality for the Sum of Convex Functions in General Banach Spaces,,,2026-12-21,1,
+10.1016/s1631-073x(03)00009-8,Crossref,10.1016/s1631-073x(03)00009-8,2003,Méthodes de relaxation d'ondes (SWR) pour l'équation de la chaleur en dimension 1,,,2026-12-21,1,
+10.1016/s1631-073x(03)00151-1,Crossref,10.1016/s1631-073x(03)00151-1,2003,An exact Block–Newton algorithm for solving fluid–structure interaction problems,,,2026-12-21,1,
+10.1017/cbo9780511615115,Crossref,10.1017/cbo9780511615115,2003,Iterative Krylov Methods for Large Linear Systems,,,2026-12-21,1,
+10.1017/s0962492900002385,Crossref,10.1017/s0962492900002385,1993,Old and new convergence proofs for multigrid methods,,,2026-12-21,1,
+10.1017/s0962492900002427,Crossref,10.1017/s0962492900002427,1994,Domain decomposition algorithms,,,2026-12-21,1,References/ClassicIndex.md
+10.1017/s0962492922000034,Crossref,10.1017/s0962492922000034,2022,Schwarz methods by domain truncation,,,2026-12-21,1,References/ClassicIndex.md References/Classical.md References/Unlinked.md
+10.1017/s0962492924000072,Crossref,10.1017/s0962492924000072,2025,Time parallelization for hyperbolic and parabolic problems,,,2026-12-21,1,
+10.1021/ct400280b,Crossref,10.1021/ct400280b,2013,Fast Domain Decomposition Algorithm for Continuum Solvation Models: Energy and First Derivatives,,,2026-12-21,1,References/ClassicIndex.md
+10.1021/jp9716997,Crossref,10.1021/jp9716997,1998,Quantum Calculation of Molecular Energies and Energy Gradients in Solution by a Conductor Solvent Model,,,2026-12-21,1,
+10.1023/a:1011521413158,Crossref,10.1023/a:1011521413158,1997,"A parallel, implicit, cell‐centered method for two‐phase flow with a preconditioned Newton–Krylov solver",,,2026-12-21,1,
+10.1023/b:bitn.0000014563.33622.1d,Crossref,10.1023/b:bitn.0000014563.33622.1d,2003,Why Restricted Additive Schwarz Converges Faster than Additive Schwarz,,,2026-12-21,1,References/ClassicIndex.md
+10.1038/s42254-024-00712-5,Crossref,10.1038/s42254-024-00712-5,2024,Neural operators for accelerating scientific simulations and design,,,2026-12-21,1,
+10.1038/s42256-021-00302-5,Crossref,10.1038/s42256-021-00302-5,2021,Learning nonlinear operators via DeepONet based on the universal approximation theorem of operators,,,2026-12-21,1,docs/ScientificReview.md
+10.1038/s42256-023-00761-y,Crossref,10.1038/s42256-023-00761-y,2023,Physics-enhanced deep surrogates for partial differential equations,,,2026-12-21,1,
+10.1038/s42256-024-00844-4,Crossref,10.1038/s42256-024-00844-4,2024,Laplace neural operator for solving differential equations,,,2026-12-21,1,
+10.1038/s43588-024-00643-2,Crossref,10.1038/s43588-024-00643-2,2024,Promising directions of machine learning for partial differential equations,,,2026-12-21,1,
+10.1038/s43588-026-00974-2,Crossref,10.1038/s43588-026-00974-2,2026,NOEM: efficient and scalable finite element method enabled by reusable neural operators,,,2026-12-21,1,
+10.1039/p29930000799,Crossref,10.1039/p29930000799,1993,COSMO: a new approach to dielectric screening in solvents with explicit expressions for the screening energy and its gradient,,,2026-12-21,1,
+10.1051/m2an/197408r201291,Crossref,10.1051/m2an/197408r201291,1974,"On the existence, uniqueness and approximation of saddle-point problems arising from lagrangian multipliers",,,2026-12-21,0,Supplements/Recovery/Sources.md
+10.1051/m2an/1997310202891,Crossref,10.1051/m2an/1997310202891,1997,The mortar element method for three dimensional finite elements,,,2026-12-21,0,Supplements/Recovery/Sources.md
+10.1051/m2an/1998320101071,Crossref,10.1051/m2an/1998320101071,1998,A Schwarz auditive method with high order interface conditions and nonoverlapping subdomains,,,2026-12-21,1,References/ClassicIndex.md References/Unlinked.md
+10.1051/m2an/2014043,Crossref,10.1051/m2an/2014043,2015,Continuous analysis of the additive Schwarz method: A stable decomposition in <i>H</i> <sup>1</sup> with explicit constants,,,2026-12-21,1,References/ClassicIndex.md
+10.1051/m2an/2018041,Crossref,10.1051/m2an/2018041,2018,Asymptotic analysis of optimized Schwarz methods for maxwell’s equations with discontinuous coefficients,,,2026-12-21,1,References/ClassicIndex.md
+10.1051/m2an/2019050,Crossref,10.1051/m2an/2019050,2020,Exponentially convergent non overlapping domain decomposition methods for the Helmholtz equation,,,2026-12-21,1,References/ClassicIndex.md
+10.1051/m2an/2020083,Crossref,10.1051/m2an/2020083,2021,Non-local variant of the optimised Schwarz method for arbitrary non-overlapping subdomain partitions,,,2026-12-21,1,References/ClassicIndex.md
+10.1051/m2an:1999161,Crossref,10.1051/m2an:1999161,1999,Nonconforming Galerkin methods based on quadrilateral elements for second order elliptic problems,,,2026-12-21,1,
+10.1051/m2an:2003002,Crossref,10.1051/m2an:2003002,2002,A Comparison of Dual Lagrange Multiplier Spaces for Mortar Finite Element Discretizations,,,2026-12-21,0,Supplements/Recovery/Sources.md
+10.1051/m2an:2003049,Crossref,10.1051/m2an:2003049,2003,A Quasi-Newton Algorithm Based on a Reduced Model for Fluid-Structure Interaction Problems in Blood Flows,,,2026-12-21,1,
+10.1051/proc/201861093,Crossref,10.1051/proc/201861093,2018,Improved sweeping preconditioners for domain decomposition algorithms applied to time-harmonic Helmholtz and Maxwell problems,,,2026-12-21,1,References/ClassicIndex.md
+10.1061/(asce)em.1943-7889.0002121,Crossref,10.1061/(asce)em.1943-7889.0002121,2022,Energy-Based Error Bound of Physics-Informed Neural Network Solutions in Elasticity,,,2026-12-21,0,Supplements/Recovery/Sources.md
+10.1061/jmcea3.0000098,Crossref,10.1061/jmcea3.0000098,1959,A Method of Computation for Structural Dynamics,,,2026-12-21,1,
+10.1063/1.1721447,Crossref,10.1063/1.1721447,1953,A Set of Principles to Interconnect the Solutions of Physical Systems,,,2026-12-21,1,
+10.1063/1.3056800,Crossref,10.1063/1.3056800,1960,Approximate Methods of Higher Analysis,,,2026-12-21,1,
+10.1063/1.4816767,Crossref,10.1063/1.4816767,2013,Domain decomposition for implicit solvation models,,,2026-12-21,1,References/ClassicIndex.md
+10.1063/1.4823072,Crossref,10.1063/1.4823072,1992,Computation Unravels Mysteries of Molecular Biophysics,,,2026-12-21,1,
+10.1063/1.4901304,Crossref,10.1063/1.4901304,2014,"Quantum, classical, and hybrid QM/MM calculations in solution: General implementation of the ddCOSMO linear scaling strategy",,,2026-12-21,1,
+10.1080/00207169208804106,Crossref,10.1080/00207169208804106,1992,The non-overlapping domain decomposition multiplicative schwarz method,,,2026-12-21,1,References/ClassicIndex.md
+10.1080/03081088308817526,Crossref,10.1080/03081088308817526,1983,A limit theorem for projections,,,2026-12-21,1,
+10.1080/10556780310001610484,Crossref,10.1080/10556780310001610484,2003,Convergence of String-Averaging Projection Schemes for Inconsistent Convex Feasibility Problems,,,2026-12-21,1,
+10.1080/10556789208805512,Crossref,10.1080/10556789208805512,1992,An inverse column-updating method for solving large–scale nonlinear systems of equations,,,2026-12-21,1,
+10.1080/10556789508805629,Crossref,10.1080/10556789508805629,1995,Convergence properties of the inverse column-updating method,,,2026-12-21,1,
+10.1090/coll/048,Crossref,10.1090/coll/048,1999,Geometric Nonlinear Functional Analysis,,,2026-12-21,1,
+10.1090/conm/204/02620,Crossref,10.1090/conm/204/02620,1997,The method of cyclic projections for closed convex sets in Hilbert space,,,2026-12-21,1,References/Classical.md
+10.1090/conm/218/03034,Crossref,10.1090/conm/218/03034,1998,Overlapping Schwarz algorithms for solving Helmholtz’s equation,,,2026-12-21,1,References/ClassicIndex.md
+10.1090/conm/218/03035,Crossref,10.1090/conm/218/03035,1998,Symmetrized method with optimized second-order conditions for the Helmholtz equation,,,2026-12-21,1,
+10.1090/conm/218/03046,Crossref,10.1090/conm/218/03046,1998,A minimum overlap restricted additive Schwarz preconditioner and applications in 3D flow simulations,,,2026-12-21,1,References/ClassicIndex.md
+10.1090/crmp/021/10,Crossref,10.1090/crmp/021/10,1999,Two-level overlapping Schwarz methods for plate elements on unstructured meshes using non-matching coarse grids,,,2026-12-21,1,References/ClassicIndex.md
+10.1090/mcom/3127,Crossref,10.1090/mcom/3127,2016,Optimized Schwarz methods with nonoverlapping circular domain decomposition,,,2026-12-21,1,References/ClassicIndex.md
+10.1090/mcom/3293,Crossref,10.1090/mcom/3293,2017,Analysis of Schwarz methods for a hybridizable discontinuous Galerkin discretization: The many-subdomain case,,,2026-12-21,1,References/ClassicIndex.md
+10.1090/mcom/3772,Crossref,10.1090/mcom/3772,2022,Convergence of restricted additive Schwarz with impedance transmission conditions for discretised Helmholtz problems,,,2026-12-21,1,References/ClassicIndex.md
+10.1090/psapm/006/0084178,Crossref,10.1090/psapm/006/0084178,1956,The conjugate-gradient method for solving linear systems,,,2026-12-21,1,
+10.1090/qam/25902,Crossref,10.1090/qam/25902,1947,Approximations in elasticity based on the concept of function space,,,2026-12-21,0,Supplements/Equilibration/README.md Supplements/Reactions/README.md
+10.1090/qam/44225,Crossref,10.1090/qam/44225,1952,On the numerical solution of the Dirichlet problem for Laplace’s difference equation,,,2026-12-21,1,
+10.1090/s0002-9947-03-03136-2,Crossref,10.1090/s0002-9947-03-03136-2,2003,Accelerating the convergence of the method of alternating projections,,,2026-12-21,1,References/ClassicIndex.md
+10.1090/s0002-9947-1956-0084194-4,Crossref,10.1090/s0002-9947-1956-0084194-4,1956,On the numerical solution of heat conduction problems in two and three space variables,,,2026-12-21,1,
+10.1090/s0025-5718-04-01646-1,Crossref,10.1090/s0025-5718-04-01646-1,2004,"The inexact, inexact perturbed, and quasi-Newton methods are equivalent models",,,2026-12-21,1,
+10.1090/s0025-5718-08-02145-5,Crossref,10.1090/s0025-5718-08-02145-5,2009,A homographic best approximation problem with application to optimized Schwarz waveform relaxation,,,2026-12-21,1,References/ClassicIndex.md
+10.1090/s0025-5718-1965-0178586-1,Crossref,10.1090/s0025-5718-1965-0178586-1,1965,An algorithm for the machine calculation of complex Fourier series,,,2026-12-21,1,
+10.1090/s0025-5718-1965-0198670-6,Crossref,10.1090/s0025-5718-1965-0198670-6,1965,A class of methods for solving nonlinear simultaneous equations,,,2026-12-21,1,
+10.1090/s0025-5718-1967-0224273-2,Crossref,10.1090/s0025-5718-1967-0224273-2,1967,Quasi-Newton methods and their application to function minimisation,,,2026-12-21,1,
+10.1090/s0025-5718-1974-0343581-1,Crossref,10.1090/s0025-5718-1974-0343581-1,1974,A characterization of superlinear convergence and its application to quasi-Newton methods,,,2026-12-21,1,
+10.1090/s0025-5718-1976-0421102-4,Crossref,10.1090/s0025-5718-1976-0421102-4,1976,On the numerical solution of Helmholtz’s equation by the capacitance matrix method,,,2026-12-21,1,
+10.1090/s0025-5718-1977-0431719-x,Crossref,10.1090/s0025-5718-1977-0431719-x,1977,Multi-level adaptive solutions to boundary-value problems,,,2026-12-21,1,
+10.1090/s0025-5718-1982-0637287-3,Crossref,10.1090/s0025-5718-1982-0637287-3,1982,Approximation results for orthogonal polynomials in Sobolev spaces,,,2026-12-21,1,
+10.1090/s0025-5718-1983-0701623-0,Crossref,10.1090/s0025-5718-1983-0701623-0,1983,Unigrid for multigrid simulation,,,2026-12-21,1,
+10.1090/s0025-5718-1986-0829613-0,Crossref,10.1090/s0025-5718-1986-0829613-0,1986,An iterative method for elliptic problems on regions partitioned into substructures,,,2026-12-21,1,
+10.1090/s0025-5718-1986-0842125-3,Crossref,10.1090/s0025-5718-1986-0842125-3,1986,The construction of preconditioners for elliptic problems by substructuring. I,,,2026-12-21,1,
+10.1090/s0025-5718-1987-0890250-4,Crossref,10.1090/s0025-5718-1987-0890250-4,1987,The construction of preconditioners for elliptic problems by substructuring. II,,,2026-12-21,1,
+10.1090/s0025-5718-1987-0906174-x,Crossref,10.1090/s0025-5718-1987-0906174-x,1987,New convergence estimates for multigrid algorithms,,,2026-12-21,1,References/Identifiers.md
+10.1090/s0025-5718-1988-0930226-2,Crossref,10.1090/s0025-5718-1988-0930226-2,1988,Spectral methods and a maximum principle,,,2026-12-21,1,
+10.1090/s0025-5718-1988-0935071-x,Crossref,10.1090/s0025-5718-1988-0935071-x,1988,The construction of preconditioners for elliptic problems by substructuring. III,,,2026-12-21,1,
+10.1090/s0025-5718-1989-0970699-3,Crossref,10.1090/s0025-5718-1989-0970699-3,1989,The construction of preconditioners for elliptic problems by substructuring. IV,,,2026-12-21,1,
+10.1090/s0025-5718-1990-1023042-6,Crossref,10.1090/s0025-5718-1990-1023042-6,1990,Parallel multilevel preconditioners,,,2026-12-21,1,References/Identifiers.md
+10.1090/s0025-5718-1991-1052086-4,Crossref,10.1090/s0025-5718-1991-1052086-4,1991,The analysis of multigrid algorithms with nonnested spaces or noninherited quadratic forms,,,2026-12-21,1,
+10.1090/s0025-5718-1991-1079008-4,Crossref,10.1090/s0025-5718-1991-1079008-4,1991,Convergence estimates for multigrid algorithms without regularity assumptions,,,2026-12-21,1,References/Identifiers.md
+10.1090/s0025-5718-1991-1090464-8,Crossref,10.1090/s0025-5718-1991-1090464-8,1991,Convergence estimates for product iterative methods with applications to domain decomposition,,,2026-12-21,1,References/ClassicIndex.md References/Identifiers.md
+10.1090/s0025-5718-1992-1134741-1,Crossref,10.1090/s0025-5718-1992-1134741-1,1992,A preconditioned GMRES method for nonsymmetric or indefinite problems,,,2026-12-21,1,
+10.1090/s0025-5718-1993-1146834-4,Crossref,10.1090/s0025-5718-1993-1146834-4,1993,Iterative schemes for nonsymmetric and indefinite elliptic boundary value problems,,,2026-12-21,1,
+10.1090/s0025-5718-1993-1176705-9,Crossref,10.1090/s0025-5718-1993-1176705-9,1993,New estimates for multilevel algorithms including the 𝑉-cycle,,,2026-12-21,1,
+10.1090/s0894-0347-02-00398-3,Crossref,10.1090/s0894-0347-02-00398-3,2002,The method of alternating projections and the method of subspace corrections in Hilbert space,,,2026-12-21,1,Blueprint/XZ.md Proofs.md References/ClassicIndex.md References/Classical.md References/Identifiers.md References/Unlinked.md Supplements/Recovery/Sources.md docs/LiteratureSurvey.md docs/REFERENCES.md docs/ScientificReview.md
+10.1093/imanum/draa080,Crossref,10.1093/imanum/draa080,2020,Domain decomposition preconditioners for high-order discretizations of the heterogeneous Helmholtz equation,,,2026-12-21,1,References/ClassicIndex.md
+10.1093/imanum/drm011,Crossref,10.1093/imanum/drm011,2008,A Lions non-overlapping domain decomposition method for domains with an arbitrary interface,,,2026-12-21,1,References/ClassicIndex.md
+10.1093/oso/9780198501787.001.0001,Crossref,10.1093/oso/9780198501787.001.0001,1999,Domain Decomposition Methods for Partial Differential Equations,,,2026-12-21,1,References/ClassicIndex.md
+10.1109/tc.1981.1675756,Crossref,10.1109/tc.1981.1675756,1981,On the Mapping Problem,,,2026-12-21,1,
+10.1109/tcsvt.2013.2244797,Crossref,10.1109/tcsvt.2013.2244797,2013,Evaluation and FPGA Implementation of Sparse Linear Solvers for Video Processing Applications,,,2026-12-21,1,
+10.1111/j.1475-3995.2008.00682.x,Crossref,10.1111/j.1475-3995.2008.00682.x,2009,Characterizing arbitrarily slow convergence in the method of alternating projections,,,2026-12-21,0,References/Classical.md
+10.1112/jlms/s2-29.3.545,Crossref,10.1112/jlms/s2-29.3.545,1984,The Alternating Algorithm in Uniformly Convex Spaces,,,2026-12-21,0,References/Classical.md
+10.1115/1.2746378,Crossref,10.1115/1.2746378,2007,Comparison of the Hemodynamic and Thrombogenic Performance of Two Bileaflet Mechanical Heart Valves Using a CFD/FSI Model,,,2026-12-21,1,
+10.1115/1.2900803,Crossref,10.1115/1.2900803,1993,A Time Integration Algorithm for Structural Dynamics With Improved Numerical Dissipation: The Generalized-α Method,,,2026-12-21,1,
+10.1115/1.3059565,Crossref,10.1115/1.3059565,2009,Added Mass Effects of Compressible and Incompressible Flows in Fluid-Structure Interaction,,,2026-12-21,1,
+10.1137/0149099,Crossref,10.1137/0149099,1989,Convergence of a Multiple Reflection Method for Calculating Stokes Flow in a Suspension,,,2026-12-21,1,
+10.1137/0314056,Crossref,10.1137/0314056,1976,Monotone Operators and the Proximal Point Algorithm,,,2026-12-21,1,
+10.1137/0329022,Crossref,10.1137/0329022,1991,On the Convergence of the Proximal Point Algorithm for Convex Minimization,,,2026-12-21,1,
+10.1137/05063790x,Crossref,10.1137/05063790x,2006,On a Parallel Robin‐Type Nonoverlapping Domain Decomposition Method,,,2026-12-21,1,References/ClassicIndex.md
+10.1137/060652610,Crossref,10.1137/060652610,2007,"Optimized Multiplicative, Additive, and Restricted Additive Schwarz Preconditioning",,,2026-12-21,1,References/ClassicIndex.md
+10.1137/060662587,Crossref,10.1137/060662587,2007,A Multiscale Mortar Mixed Finite Element Method,,,2026-12-21,0,Supplements/Recovery/Sources.md
+10.1137/0611029,Crossref,10.1137/0611029,1990,Multilevel Filtering Elliptic Preconditioners,,,2026-12-21,1,
+10.1137/070697859,Crossref,10.1137/070697859,2008,A BDDC Method for Mortar Discretizations Using a Transformation of Basis,,,2026-12-21,0,Supplements/Recovery/Sources.md
+10.1137/070710469,Crossref,10.1137/070710469,2009,The Quasi-Newton Least Squares Method: A New and Fast Secant Method Analyzed for Linear Systems,,,2026-12-21,1,References/ClassicIndex.md References/Unlinked.md docs/LiteratureSurvey.md
+10.1137/0714055,Crossref,10.1137/0714055,1977,Marching Algorithms for Elliptic Boundary Value Problems. I: The Constant Coefficient Case,,,2026-12-21,1,
+10.1137/0716027,Crossref,10.1137/0716027,1979,Generalized Nested Dissection,,,2026-12-21,1,
+10.1137/0716047,Crossref,10.1137/0716047,1979,Some Convergence Properties of Broyden’s Method,,,2026-12-21,1,
+10.1137/0718033,Crossref,10.1137/0718033,1981,The <i>p</i> -Version of the Finite Element Method,,,2026-12-21,1,
+10.1137/0720004,Crossref,10.1137/0720004,1983,Fast Numerical Solution of the Biharmonic Dirichlet Problem on Rectangles,,,2026-12-21,1,
+10.1137/0720023,Crossref,10.1137/0720023,1983,Variational Iterative Methods for Nonsymmetric Systems of Linear Equations,,,2026-12-21,1,
+10.1137/0720045,Crossref,10.1137/0720045,1983,A Finite Element-Capacitance Matrix Method for the Elliptic Problem,,,2026-12-21,1,
+10.1137/0720066,Crossref,10.1137/0720066,1983,A New Convergence Proof for the Multigrid Method Including the <i>V</i> -Cycle,,,2026-12-21,1,
+10.1137/0721045,Crossref,10.1137/0721045,1984,Multigrid Methods: Convergence Theory in a Variational Framework,,,2026-12-21,1,
+10.1137/0723075,Crossref,10.1137/0723075,1986,Iterative Methods for the Solution of Elliptic Problems on Regions Partitioned into Substructures,,,2026-12-21,1,References/ClassicIndex.md References/Classical.md References/Unlinked.md Supplements/Atlas/README.md docs/LiteratureSurvey.md docs/ScientificReview.md
+10.1137/0724027,Crossref,10.1137/0724027,1987,Deflation of Conjugate Gradients with Applications to Boundary Value Problems,,,2026-12-21,1,
+10.1137/0725003,Crossref,10.1137/0725003,1988,The Schwarz Algorithm for Spectral Methods,,,2026-12-21,1,References/ClassicIndex.md References/Classical.md References/Unlinked.md
+10.1137/0725069,Crossref,10.1137/0725069,1988,An Iterative Procedure with Interface Relaxation for Domain Decomposition Methods,,,2026-12-21,1,References/ClassicIndex.md References/Classical.md References/Unlinked.md
+10.1137/0727021,Crossref,10.1137/0727021,1990,Second-Order Absorbing Boundary Conditions for the Wave Equation: A Solution for the Corner Problem,,,2026-12-21,1,
+10.1137/0727091,Crossref,10.1137/0727091,1990,A Taxonomy for Conjugate Gradient Methods,,,2026-12-21,1,
+10.1137/0727092,Crossref,10.1137/0727092,1990,"Algebraic Multilevel Preconditioning Methods, II",,,2026-12-21,1,
+10.1137/0729020,Crossref,10.1137/0729020,1992,A New Class of Iterative Methods for Nonselfadjoint or Indefinite Problems,,,2026-12-21,1,
+10.1137/0729060,Crossref,10.1137/0729060,1992,Convergence Analysis without Regularity Assumptions for Multigrid Algorithms Based on SOR Smoothing,,,2026-12-21,1,
+10.1137/0730021,Crossref,10.1137/0730021,1993,Domain Decomposition for Fourth-Order Problems,,,2026-12-21,1,References/ClassicIndex.md
+10.1137/080713653,Crossref,10.1137/080713653,2010,Spectral Analysis of Dirichlet–Neumann Operators and Optimized Schwarz Methods with Robin Transmission Conditions,,,2026-12-21,1,References/ClassicIndex.md
+10.1137/080728536,Crossref,10.1137/080728536,2009,Optimized Schwarz Methods for Maxwell's Equations,,,2026-12-21,1,References/ClassicIndex.md
+10.1137/08073706x,Crossref,10.1137/08073706x,2010,A Posteriori Error Estimates Including Algebraic Error and Stopping Criteria for Iterative Solvers,,,2026-12-21,0,docs/ScientificReview.md
+10.1137/0901029,Crossref,10.1137/0901029,1980,A Finite Element-Capacitance Matrix Method for the Neumann Problem for Laplace’s Equation,,,2026-12-21,1,
+10.1137/0905045,Crossref,10.1137/0905045,1984,The Multifrontal Solution of Unsymmetric Sets of Linear Equations,,,2026-12-21,1,
+10.1137/0907058,Crossref,10.1137/0907058,1986,GMRES: A Generalized Minimal Residual Algorithm for Solving Nonsymmetric Linear Systems,,,2026-12-21,1,
+10.1137/090750354,Crossref,10.1137/090750354,2010,On the Similarities Between the Quasi-Newton Inverse Least Squares Method and GMRes,,,2026-12-21,1,References/ClassicIndex.md References/Unlinked.md docs/LiteratureSurvey.md docs/ScientificReview.md
+10.1137/090781632,Crossref,10.1137/090781632,2011,Optimized Additive Schwarz with Harmonic Extension as a Discretization of the Continuous Parallel Schwarz Method,,,2026-12-21,1,References/ClassicIndex.md
+10.1137/0910004,Crossref,10.1137/0910004,1989,"CGS, A Fast Lanczos-Type Solver for Nonsymmetric Linear systems",,,2026-12-21,1,
+10.1137/0910063,Crossref,10.1137/0910063,1989,To Overlap or Not to Overlap: A Note on a Domain Decomposition Method for Elliptic Problems,,,2026-12-21,1,References/ClassicIndex.md References/Classical.md References/Unlinked.md
+10.1137/0911026,Crossref,10.1137/0911026,1990,Hybrid Krylov Methods for Nonlinear Systems of Equations,,,2026-12-21,1,
+10.1137/0913013,Crossref,10.1137/0913013,1992,Domain Decomposition Algorithms for Indefinite Elliptic Problems,,,2026-12-21,1,References/ClassicIndex.md
+10.1137/0913032,Crossref,10.1137/0913032,1992,Generalized Schwarz Splittings,,,2026-12-21,1,References/ClassicIndex.md References/Classical.md
+10.1137/0913035,Crossref,10.1137/0913035,1992,Bi-CGSTAB: A Fast and Smoothly Converging Variant of Bi-CG for the Solution of Nonsymmetric Linear Systems,,,2026-12-21,1,
+10.1137/0914028,Crossref,10.1137/0914028,1993,A Flexible Inner-Outer Preconditioned GMRES Algorithm,,,2026-12-21,0,Supplements/SolverBridge/Sources.md
+10.1137/0915040,Crossref,10.1137/0915040,1994,Domain Decomposition Algorithms with Small Overlap,,,2026-12-21,1,Proofs.md References/ClassicIndex.md
+10.1137/0916016,Crossref,10.1137/0916016,1995,The Use of Pointwise Interpolation in Domain Decomposition Methods with Nonnested Meshes,,,2026-12-21,1,References/ClassicIndex.md
+10.1137/0917057,Crossref,10.1137/0917057,1996,An Overdetermined Schwarz Alternating Method,,,2026-12-21,1,References/ClassicIndex.md
+10.1137/1.9780898717907,Crossref,10.1137/1.9780898717907,2004,Matrix Analysis for Scientists and Engineers,,,2026-12-21,1,
+10.1137/1.9780898718003,Crossref,10.1137/1.9780898718003,2003,Iterative Methods for Sparse Linear Systems,,,2026-12-21,1,
+10.1137/1.9780898719468,Crossref,10.1137/1.9780898719468,2000,Iterative Solution of Nonlinear Equations in Several Variables,,,2026-12-21,1,
+10.1137/1.9781611970425,Crossref,10.1137/1.9781611970425,1977,Numerical Analysis of Spectral Methods,,,2026-12-21,1,
+10.1137/1.9781611970944,Crossref,10.1137/1.9781611970944,1995,Iterative Methods for Linear and Nonlinear Equations,,,2026-12-21,1,
+10.1137/1.9781611971026,Crossref,10.1137/1.9781611971026,1989,Multilevel Adaptive Methods for Partial Differential Equations,,,2026-12-21,1,
+10.1137/1.9781611971057,Crossref,10.1137/1.9781611971057,1987,Multigrid Methods,,,2026-12-21,1,
+10.1137/1.9781611971309,Crossref,10.1137/1.9781611971309,1990,Optimization and Nonsmooth Analysis,,,2026-12-21,1,
+10.1137/1.9781611972030,Crossref,10.1137/1.9781611972030,2011,Elliptic Problems in Nonsmooth Domains,,,2026-12-21,1,
+10.1137/1.9781611972597,Crossref,10.1137/1.9781611972597,2013,Linear and Nonlinear Functional Analysis with Applications,,,2026-12-21,1,
+10.1137/1.9781611974065,Crossref,10.1137/1.9781611974065,2015,An Introduction to Domain Decomposition Methods,,,2026-12-21,1,References/ClassicIndex.md
+10.1137/1.9781611974065.ch5,Crossref,10.1137/1.9781611974065.ch5,2015,Chapter 5: Theory of two-level additive Schwarz methods,,,2026-12-21,0,Proofs.md
+10.1137/1.9781611976908,Crossref,10.1137/1.9781611976908,2022,Iterative Methods and Preconditioners for Systems of Linear Equations,,,2026-12-21,1,
+10.1137/1.9781611978025,Crossref,10.1137/1.9781611978025,2024,Time Parallel Time Integration,,,2026-12-21,1,
+10.1137/100796376,Crossref,10.1137/100796376,2011,A Coarse Space Construction Based on Local Dirichlet-to-Neumann Maps,,,2026-12-21,1,
+10.1137/100803316,Crossref,10.1137/100803316,2013,Condition Number Estimates for the Nonoverlapping Optimized Schwarz Method and the 2-Lagrange Multiplier Method for General Domains and Cross Points,,,2026-12-21,1,References/ClassicIndex.md
+10.1137/100804036,Crossref,10.1137/100804036,2012,"From Euler, Ritz, and Galerkin to Modern Computing",,,2026-12-21,1,
+10.1137/100804644,Crossref,10.1137/100804644,2011,Sweeping Preconditioner for the Helmholtz Equation: Moving Perfectly Matched Layers,,,2026-12-21,1,
+10.1137/1019005,Crossref,10.1137/1019005,1977,"Quasi-Newton Methods, Motivation and Theory",,,2026-12-21,1,
+10.1137/1021091,Crossref,10.1137/1021091,1979,Least Change Secant Updates for Quasi-Newton Methods,,,2026-12-21,1,
+10.1137/1031003,Crossref,10.1137/1031003,1989,Some History of the Conjugate Gradient and Lanczos Algorithms: 1948–1976,,,2026-12-21,1,
+10.1137/1034116,Crossref,10.1137/1034116,1992,Iterative Methods by Space Decomposition and Subspace Correction,,,2026-12-21,1,References/ClassicIndex.md References/Unlinked.md Supplements/Acceleration/README.md Supplements/Defects/README.md Supplements/Equilibration/README.md Supplements/Inexact/README.md Supplements/Recovery/Sources.md docs/LiteratureSurvey.md docs/REFERENCES.md docs/ScientificReview.md
+10.1137/110837218,Crossref,10.1137/110837218,2012,Best Robin Parameters for Optimized Schwarz Methods at Cross Points,,,2026-12-21,1,References/ClassicIndex.md
+10.1137/110842995,Crossref,10.1137/110842995,2012,Optimized Schwarz Methods for the Time-Harmonic Maxwell Equations with Damping,,,2026-12-21,1,References/ClassicIndex.md
+10.1137/120871985,Crossref,10.1137/120871985,2013,A Parallel Sweeping Preconditioner for Heterogeneous 3D Helmholtz Equations,,,2026-12-21,1,
+10.1137/130917144,Crossref,10.1137/130917144,2013,A Source Transfer Domain Decomposition Method for Helmholtz Equations in Unbounded Domain,,,2026-12-21,1,References/ClassicIndex.md
+10.1137/130933915,Crossref,10.1137/130933915,2014,A Robin-type Domain Decomposition Method with Red-Black Partition,,,2026-12-21,1,References/ClassicIndex.md
+10.1137/130946125,Crossref,10.1137/130946125,2014,Optimized Schwarz Methods for Circular Domain Decompositions with Overlap,,,2026-12-21,1,References/ClassicIndex.md
+10.1137/140961857,Crossref,10.1137/140961857,2015,Analysis of Schwarz Methods for a Hybridizable Discontinuous Galerkin Discretization,,,2026-12-21,1,References/ClassicIndex.md
+10.1137/140980491,Crossref,10.1137/140980491,2015,Optimized Schwarz Method with Complete Radiation Transmission Conditions for the Helmholtz Equation in Waveguides,,,2026-12-21,1,References/ClassicIndex.md
+10.1137/15m1010154,Crossref,10.1137/15m1010154,2016,Recursive Sweeping Preconditioner for the Three-Dimensional Helmholtz Equation,,,2026-12-21,1,
+10.1137/15m1021659,Crossref,10.1137/15m1021659,2016,Optimized Schwarz Methods with Overlap for the Helmholtz Equation,,,2026-12-21,1,References/ClassicIndex.md
+10.1137/15m104582x,Crossref,10.1137/15m104582x,2018,Nested Domain Decomposition with Polarized Traces for the 2D Helmholtz Equation,,,2026-12-21,1,References/ClassicIndex.md
+10.1137/15m1053943,Crossref,10.1137/15m1053943,2016,Optimized Schwarz Methods for Model Problems with Continuously Variable Coefficients,,,2026-12-21,1,References/ClassicIndex.md
+10.1137/16m1060066,Crossref,10.1137/16m1060066,2017,An Additive Schwarz Method Type Theory for Lions's Algorithm and a Symmetrized Optimized Restricted Additive Schwarz Method,,,2026-12-21,1,References/ClassicIndex.md
+10.1137/16m1065215,Crossref,10.1137/16m1065215,2017,Analysis of the Parallel Schwarz Method for Growing Chains of Fixed-Sized Subdomains: Part I,,,2026-12-21,1,References/ClassicIndex.md References/Classical.md References/Unlinked.md
+10.1137/16m1082020,Crossref,10.1137/16m1082020,2017,Robust Multisecant Quasi-Newton Variants for Parallel Fluid-Structure Simulations---and Other Multiphysics Applications,,,2026-12-21,1,
+10.1137/16m109781x,Crossref,10.1137/16m109781x,2019,"A Class of Iterative Solvers for the Helmholtz Equation: Factorizations, Sweeping Preconditioners, Source Transfer, Single Layer Potentials, Polarized Traces, and Optimized Schwarz Methods",,,2026-12-21,1,References/ClassicIndex.md
+10.1137/17m1115885,Crossref,10.1137/17m1115885,2018,Analysis of the Parallel Schwarz Method for Growing Chains of Fixed-sized Subdomains: Part II,,,2026-12-21,1,References/ClassicIndex.md References/Classical.md References/Unlinked.md
+10.1137/18m1192093,Crossref,10.1137/18m1192093,2020,Scalable Convergence Using Two-Level Deflation Preconditioning for the Helmholtz Equation,,,2026-12-21,1,
+10.1137/18m1196170,Crossref,10.1137/18m1196170,2019,An Additive Overlapping Domain Decomposition Method for the Helmholtz Equation,,,2026-12-21,1,References/ClassicIndex.md
+10.1137/18m122114x,Crossref,10.1137/18m122114x,2019,Heterogeneous Optimized Schwarz Methods for Second Order Elliptic PDEs,,,2026-12-21,1,References/ClassicIndex.md
+10.1137/18m1230906,Crossref,10.1137/18m1230906,2019,A Parallel Domain Decomposition Method for the Helmholtz Equation in Layered Media,,,2026-12-21,1,References/ClassicIndex.md
+10.1137/19m125858x,Crossref,10.1137/19m125858x,2020,Natural Domain Decomposition Algorithms for the Solution of Time-Harmonic Elastic Waves,,,2026-12-21,1,References/ClassicIndex.md
+10.1137/19m1272512,Crossref,10.1137/19m1272512,2020,Domain Decomposition with Local Impedance Conditions for the Helmholtz Equation with Absorption,,,2026-12-21,1,References/ClassicIndex.md
+10.1137/19m1294071,Crossref,10.1137/19m1294071,2021,A Truly Exact Perfect Absorbing Layer for Time-Harmonic Acoustic Wave Scattering Problems,,,2026-12-21,1,
+10.1137/19m1299062,Crossref,10.1137/19m1299062,2020,WaveHoltz: Iterative Solution of the Helmholtz Equation via the Wave Equation,,,2026-12-21,1,
+10.1137/20m1342161,Crossref,10.1137/20m1342161,2021,Optimal Complex Relaxation Parameters in Multigrid for Complex-Shifted Linear Systems,,,2026-12-21,1,
+10.1137/20m1349667,Crossref,10.1137/20m1349667,2021,Sparse Approximate Multifrontal Factorization with Butterfly Compression for High-Frequency Wave Equations,,,2026-12-21,1,
+10.1137/20m1358013,Crossref,10.1137/20m1358013,2021,On the Sobolev and $L^p$-Stability of the $L^2$-Projection,,,2026-12-21,0,Supplements/Recovery/Sources.md
+10.1137/20m1359997,Crossref,10.1137/20m1359997,2021,A Time-Domain Preconditioner for the Helmholtz Equation,,,2026-12-21,1,
+10.1137/20m1365958,Crossref,10.1137/20m1365958,2022,A Hierarchical Preconditioner for Wave Problems in Quasilinear Complexity,,,2026-12-21,1,
+10.1137/20m1381757,Crossref,10.1137/20m1381757,2021,Learned Infinite Elements,,,2026-12-21,1,
+10.1137/21m1403916,Crossref,10.1137/21m1403916,2022,Conservative and Accurate Solution Transfer Between High-Order and Low-Order Refined Finite Element Spaces,,,2026-12-21,0,Supplements/Recovery/Sources.md
+10.1137/s003614290139559x,Crossref,10.1137/s003614290139559x,2003,Optimal Schwarz Waveform Relaxation for the One Dimensional Wave Equation,,,2026-12-21,1,References/ClassicIndex.md
+10.1137/s0036142902401281,Crossref,10.1137/s0036142902401281,2003,An Optimal Parallel Nonoverlapping Domain Decomposition Iterative Procedure,,,2026-12-21,1,References/ClassicIndex.md References/Classical.md References/Unlinked.md
+10.1137/s0036142903425409,Crossref,10.1137/s0036142903425409,2006,Optimized Schwarz Methods,,,2026-12-21,1,Proofs.md References/ClassicIndex.md References/Classical.md References/Unlinked.md docs/LiteratureSurvey.md docs/ScientificReview.md
+10.1137/s0036142994275743,Crossref,10.1137/s0036142994275743,1997,Schwarz Methods: To Symmetrize or Not to Symmetrize,,,2026-12-21,1,References/ClassicIndex.md References/Classical.md References/Unlinked.md
+10.1137/s0036142995291019,Crossref,10.1137/s0036142995291019,1998,A Neumann--Neumann Domain Decomposition Algorithm for Solving Plate and Shell Problems,,,2026-12-21,1,References/ClassicIndex.md
+10.1137/s0036142998341040,Crossref,10.1137/s0036142998341040,2000,Multigrid for the Mortar Finite Element Method,,,2026-12-21,0,Supplements/Recovery/Sources.md
+10.1137/s0036144593251710,Crossref,10.1137/s0036144593251710,1996,On Projection Algorithms for Solving Convex Feasibility Problems,,,2026-12-21,1,
+10.1137/s0036144596306800,Crossref,10.1137/s0036144596306800,1998,Some Nonoverlapping Domain Decomposition Methods,,,2026-12-21,1,References/ClassicIndex.md
+10.1137/s1064827501387012,Crossref,10.1137/s1064827501387012,2002,Optimized Schwarz Methods without Overlap for the Helmholtz Equation,,,2026-12-21,1,References/ClassicIndex.md
+10.1137/s1064827502412887,Crossref,10.1137/s1064827502412887,2003,A Preconditioner for Substructuring Based on Constrained Energy Minimization,,,2026-12-21,1,References/ClassicIndex.md References/Unlinked.md Supplements/Atlas/README.md docs/LiteratureSurvey.md
+10.1137/s1064827595286797,Crossref,10.1137/s1064827595286797,1997,Timely Communicaton: An Analysis for a Nonoverlapping Domain Decomposition Iterative Procedure,,,2026-12-21,1,References/ClassicIndex.md References/Classical.md
+10.1137/s1064827596305337,Crossref,10.1137/s1064827596305337,1998,Space-Time Continuous Analysis of Waveform Relaxation for the Heat Equation,,,2026-12-21,1,
+10.1137/s106482759732678x,Crossref,10.1137/s106482759732678x,1999,A Restricted Additive Schwarz Preconditioner for General Sparse Linear Systems,,,2026-12-21,1,References/ClassicIndex.md References/Classical.md References/Identifiers.md References/Unlinked.md
+10.1137/s1064827599352495,Crossref,10.1137/s1064827599352495,2000,A Domain Decomposition Method with Lagrange Multipliers and Inexact Solvers for Linear Elasticity,,,2026-12-21,1,References/ClassicIndex.md
+10.1142/s0218202507002170,Crossref,10.1142/s0218202507002170,2007,A SEMI-IMPLICIT APPROACH FOR FLUID-STRUCTURE INTERACTION BASED ON AN ALGEBRAIC FRACTIONAL STEP METHOD,,,2026-12-21,1,
+10.1142/s021820259500005x,Crossref,10.1142/s021820259500005x,1995,FACTORIZATION OF THE CONVECTION-DIFFUSION OPERATOR AND THE SCHWARZ ALGORITHM,,,2026-12-21,1,References/ClassicIndex.md
+10.1142/s0218202596000183,Crossref,10.1142/s0218202596000183,1996,ABSORBING BOUNDARY CONDITIONS IN BLOCK GAUSS–SEIDEL METHODS FOR CONVECTION PROBLEMS,,,2026-12-21,1,
+10.1142/s0218396x05002803,Crossref,10.1142/s0218396x05002803,2005,AN INCOMPLETE LU PRECONDITIONER FOR PROBLEMS IN ACOUSTICS,,,2026-12-21,1,
+10.1142/s0219876204000204,Crossref,10.1142/s0219876204000204,2004,THE PARTICLE FINITE ELEMENT METHOD — AN OVERVIEW,,,2026-12-21,1,
+10.1145/318789.318895,Crossref,10.1145/318789.318895,1989,Acceleration of the outer conjugate gradient by reorthogonalization for a domain decomposition method for structural analysis problems,,,2026-12-21,1,References/ClassicIndex.md
+10.1145/355887.355890,Crossref,10.1145/355887.355890,1980,Automatic Differentiation of Computer Programs,,,2026-12-21,1,
+10.1145/355945.355954,Crossref,10.1145/355945.355954,1981,Algorithm 572: Solution of the Helmholtz Equation for the Dirichlet Problem on General Bounded Three-Dimensional Regions [D3],,,2026-12-21,1,
+10.1145/55364.55391,Crossref,10.1145/55364.55391,1988,Tests on parallel machines of a domain decomposition method for a composite three-dimensional structural analysis problem,,,2026-12-21,1,References/ClassicIndex.md
+10.1155/2009/164519,Crossref,10.1155/2009/164519,2009,"Minimization of Functional Majorant in a Posteriori Error Analysis Based on <mml:math xmlns:mml=""http://www.w3.org/1998/Math/MathML""><mml:mi>H</mml:mi><mml:mtext>(div)</mml:mtext></mml:math> Multigrid-Preconditioned CG Method",,,2026-12-21,0,Supplements/Defects/README.md
+10.1190/segam2014-1275.1,Crossref,10.1190/segam2014-1275.1,2014,Preconditioning the 2D Helmholtz equation with polarized traces,,,2026-12-21,1,
+10.1214/aoms/1177729893,Crossref,10.1214/aoms/1177729893,1950,Adjustment of an Inverse Matrix Corresponding to a Change in One Element of a Given Matrix,,,2026-12-21,1,
+10.1215/s0012-7094-40-00725-6,Crossref,10.1215/s0012-7094-40-00725-6,1940,The method of orthogonal projection in potential theory,,,2026-12-21,1,
+10.1215/s0012-7094-62-02933-2,Crossref,10.1215/s0012-7094-62-02933-2,1962,Monotone (nonlinear) operators in Hilbert space,,,2026-12-21,1,
+10.1287/moor.1.2.165,Crossref,10.1287/moor.1.2.165,1976,A New Approach to Lagrange Multipliers,,,2026-12-21,1,
+10.1287/moor.26.2.248.10558,Crossref,10.1287/moor.26.2.248.10558,2001,A Weak-to-Strong Convergence Principle for Fejér-Monotone Methods in Hilbert Spaces,,,2026-12-21,1,
+10.12989/imm.2008.1.1.033,Crossref,10.12989/imm.2008.1.1.033,2008,Partitioned analysis of nonlinear soil-structure interaction using iterative coupling,,,2026-12-21,1,
+10.1371/journal.pcbi.1013550,Crossref,10.1371/journal.pcbi.1013550,2025,Importance of localized dilatation and distensibility in identifying determinants of thoracic aortic aneurysm with neural operators,new_version 10.1371/journal.pcbi.1013550,new_version 10.1371/journal.pcbi.1013550,2026-12-21,1,docs/ScientificReview.md
+10.1515/cmam-2018-0010,Crossref,10.1515/cmam-2018-0010,2018,A Posteriori Stopping Criteria for Optimized Schwarz Domain Decomposition Algorithms in Mixed Formulations,,,2026-12-21,0,References/ClassicIndex.md References/Classical.md docs/ScientificReview.md
+10.1515/crll.1905.129.63,Crossref,10.1515/crll.1905.129.63,1905,Über das Dirichletsche Prinzip.*),,,2026-12-21,1,
+10.1515/crll.1939.180.121,Crossref,10.1515/crll.1939.180.121,1939,Über das alternierende Verfahren von Schwarz.,,,2026-12-21,1,References/ClassicIndex.md
+10.1553/etna_vol48s156,Crossref,10.1553/etna_vol48s156,2018,Multiscale coarse spaces for overlapping Schwarz methods based on the ACMS space in 2D,,,2026-12-21,1,References/ClassicIndex.md
+10.1553/etna_vol49s210,Crossref,10.1553/etna_vol49s210,2018,Analysis of the parallel Schwarz method for growing chains of fixed-sized subdomains: Part III,,,2026-12-21,1,References/ClassicIndex.md Supplements/Recovery/Sources.md
+10.21136/cmj.1958.100308,Crossref,10.21136/cmj.1958.100308,1958,On Schwarz' algorithms in partial differential equations of mathematical physics,,,2026-12-21,1,References/ClassicIndex.md References/Classical.md docs/LiteratureSurvey.md
+10.21236/ad0705364,Crossref,10.21236/ad0705364,1969,GRAPH THEORY,,,2026-12-21,1,
+10.21236/ada199806,Crossref,10.21236/ada199806,1988,Analysis of Domain Decomposition Preconditioners on L-Shaped and C- Shaped Regions,,,2026-12-21,1,References/ClassicIndex.md
+10.2140/pjm.1966.16.1,Crossref,10.2140/pjm.1966.16.1,1966,Minimization of functions having Lipschitz continuous first partial derivatives,,,2026-12-21,1,
+10.2140/pjm.1970.33.209,Crossref,10.2140/pjm.1970.33.209,1970,On the maximal monotonicity of subdifferential mappings,,,2026-12-21,1,
+10.2307/1968944,Crossref,10.2307/1968944,1939,The Lattice Theory of Ova,,,2026-12-21,1,
+10.2307/1969463,Crossref,10.2307/1969463,1949,On Rings of Operators. Reduction Theory,,,2026-12-21,1,
+10.2307/2006065,Crossref,10.2307/2006065,1979,Capacitance Matrix Methods for the Helmholtz Equation on General Three-Dimensional Regions,,,2026-12-21,1,
+10.2307/2008391,Crossref,10.2307/2008391,1991,Some Estimates for a Weighted L 2 Projection,,,2026-12-21,1,
+10.24033/bsmf.1625,Crossref,10.24033/bsmf.1625,1965,Proximité et dualité dans un espace hilbertien,,,2026-12-21,1,
+10.2478/v10006-007-0032-1,Crossref,10.2478/v10006-007-0032-1,2007,Analysis of Patch Substructuring Methods,,,2026-12-21,1,
+10.2514/1.3660,Crossref,10.2514/1.3660,2005,Analysis and Stabilization of Fluid-Structure Interaction Algorithm for Rigid-Body Motion,,,2026-12-21,1,
+10.2514/2.7555,Crossref,10.2514/2.7555,1998,Higher-Order Subiteration-Free Staggered Algorithm for Nonlinear Transient Aeroelastic Problems,,,2026-12-21,1,
+10.2514/3.1483,Crossref,10.2514/3.1483,1963,MATRIX STRUCTURAL ANALYSIS OF SUBSTRUCTURES,,,2026-12-21,1,
+10.2514/3.25229,Crossref,10.2514/3.25229,1990,Unsteady Euler airfoil solutions using unstructured dynamic meshes,,,2026-12-21,1,
+10.2514/6.1983-1949,Crossref,10.2514/6.1983-1949,1983,A spectral method for the solution of transonic potential flow aboutan arbitrary two-dimensional airfoil,,,2026-12-21,1,
+10.2514/6.2000-2328,Crossref,10.2514/6.2000-2328,2000,Status of multidimensional upwind residual distribution schemes and applications in aeronautics,,,2026-12-21,1,
+10.3931/e-rara-119443,DataCite,10.3931/e-rara-119443,1870,Ueber einen Grenzübergang durch alternirendes Verfahren,,,2026-12-21,0,Proofs.md References/Classical.md Supplements/Recovery/Sources.md docs/ScientificReview.md
+10.4064/fm-22-1-77-108,Crossref,10.4064/fm-22-1-77-108,1934,Über die zusammenziehende und Lipschitzsche Transformationen,,,2026-12-21,1,
+10.4153/cmb-1986-076-7,Crossref,10.4153/cmb-1986-076-7,1986,A General Formula on the Conjugate of the Difference of Functions,,,2026-12-21,1,
+10.4171/zaa/380,Crossref,10.4171/zaa/380,1990,On Function Spaces Related to Finite Element Approximation Theory,,,2026-12-21,1,
+10.4208/cicp.oa-2018-0063,Crossref,10.4208/cicp.oa-2018-0063,2019,Double Source Transfer Domain Decomposition Method For Helmholtz Problems,,,2026-12-21,1,References/ClassicIndex.md
+10.4208/cicp.oa-2020-0169,Crossref,10.4208/cicp.oa-2020-0169,2020,A Diagonal Sweeping Domain Decomposition Method with Source Transfer for the Helmholtz Equation,,,2026-12-21,1,References/ClassicIndex.md
+10.4208/nmtma.2013.1217nm,Crossref,10.4208/nmtma.2013.1217nm,2013,A Source Transfer Domain Decomposition Method for Helmholtz Equations in Unbounded Domain Part II: Extensions,,,2026-12-21,1,References/ClassicIndex.md
+10.4208/nmtma.2014.1218nm,Crossref,10.4208/nmtma.2014.1218nm,2014,Evaluating Local Approximations of the L2-Orthogonal Projection Between Non-Nested Finite Element Spaces,,,2026-12-21,0,Supplements/Recovery/Sources.md
+10.5194/gmd-16-7375-2023,Crossref,10.5194/gmd-16-7375-2023,2023,Perspectives of physics-based machine learning strategies for geoscientific applications governed by partial differential equations,,,2026-12-21,1,
+10.5479/sil.52126.39088015628399,Crossref,10.5479/sil.52126.39088015628399,1687,Philosophiae naturalis principia mathematica,,,2026-12-21,1,
+10.5802/aif.181,Crossref,10.5802/aif.181,1964,Approximation variationnelle des problèmes aux limites,,,2026-12-21,0,Supplements/Recovery/Sources.md docs/ScientificReview.md
+10.6028/jres.049.044,Crossref,10.6028/jres.049.044,1952,Methods of conjugate gradients for solving linear systems,,,2026-12-21,1,
+10.6028/jres.051.038,Crossref,10.6028/jres.051.038,1953,On the accuracy of the numerical solution of the Dirichlet problem by finite differences,,,2026-12-21,1,

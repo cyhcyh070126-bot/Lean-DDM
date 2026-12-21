@@ -1,0 +1,142 @@
+# Scientific review of Lean-DDM
+
+[Overview](../README.md) · [Theorem statements](../Verification/Proofs.csv) · [Verification](../Verification/README.md) · [Reading index](../References/reading.json) · [DOI register](../References/doi_registry.csv)
+
+## What can a stopping test certify?
+
+An update, a residual and a field error answer different questions. An implementable stopping rule needs an error bound for the reported quantity with constants that can be evaluated in the intended setting. A reference solution can diagnose a failure even when the same test would be unavailable in production.
+
+| Claim | Evidence | Limitation |
+| --- | --- | --- |
+| A trace change can bound two harmonic fields. | [Stopping.certificate](../DDM/Stopping.lean#L34) propagates a pointwise trace bound through a geometric series. | Sequential exact Dirichlet solves on two rectangles. The bound deteriorates with overlap. |
+| An arbitrarily small change can coexist with an order-one error. | [Thin.false_stop](../DDM/Thin.lean#L89) chooses a positive overlap for any specified finite sweep and tolerance. | The geometry varies. Each constructed run converges. |
+| A balanced FE solution can differ from a fixed point of an approximate iteration. | [Interface.fixed_iff](../DDM/Interface.lean#L46) identifies the imbalance at that point. [Pair.rejected_fixed_point](../DDM/Pair.lean#L35) exhibits a rational example. | Existence and convergence to a learned fixed point are separate questions. |
+| A relative defect check gives energy convergence. | [MatrixEnergy.converge](../DDM/MatrixEnergy.lean#L166) permits history-dependent defects. [Refresh.cached_limit](../DDM/Refresh.lean#L101) treats a certified cache. | The check needs the true defect or a proved upper bound, a spectral bound and a suitable relaxation. |
+| A fixed-grid learned iteration can settle with an appreciable true residual. | [Five refits on twelve loads](../Experiments/TraceAudit/README.md) and [the three-dimensional example](../Supplements/Refinement/README.md#does-the-fixed-point-satisfy-the-fe-equations). | These are floating-point measurements at a finite budget, specific to the recorded operators. |
+
+### The sign, the norm and the denominator
+
+On a real finite trace space put $A=N+D$, $r=Ax-(b+c)$ and $Az=b+c$. The outward residuals are $Nx-b$ and $Dx-c$. Write $\delta$ for the error **added** to the second reaction. With $N$ positive definite and $\omega\ne 0$,
+
+```math
+v=N^{-1}(r+\delta),\qquad x^+=x-\omega v,\qquad
+x^+=x\ \Longleftrightarrow\ r=-\delta.
+```
+
+A learned fixed point can therefore be exactly stationary and unbalanced. For instance, in [the scalar example](../DDM/Bar.lean#L193), the exact root is $1/4$, the biased point is $1/5$ and its true residual is $-1/5$. An exact secant solve of a biased affine problem also retains the bias [in the original residual](../DDM/Acceleration.lean#L79).
+
+Let $D\succeq 0$, $A\preceq\Lambda N$, $\Lambda\ge1$, $\eta\ge0$ and $\omega>0$. Write $Q_M(y)=y^\top M y$, $e=x-z$ and $t=N^{-1}\delta$. The [acceptance test](../DDM/MatrixEnergy.lean#L141) is $Q_N(t)\le\eta^2Q_N(v)$. Its right side uses the **proposed** correction. With $N(v-t)=Ae$, one obtains
+
+```math
+\begin{aligned}
+Q_A(e-\omega v)
+ &=Q_A(e)-2\omega v^\top N(v-t)+\omega^2 Q_A(v)\\
+ &\le Q_A(e)-\omega[2(1-\eta)-\omega\Lambda]Q_N(v),\\
+Q_A(e)&\le Q_N(v-t)\le(1+\eta)^2Q_N(v).
+\end{aligned}
+```
+
+For $\omega\Lambda<2(1-\eta)$ the resulting squared-energy factor is at most
+
+```math
+1-\frac{\omega[2(1-\eta)-\omega\Lambda]}{(1+\eta)^2}.
+```
+
+See [the comparison](../DDM/MatrixEnergy.lean#L64), [the single step](../DDM/MatrixEnergy.lean#L156) and [the limit](../DDM/MatrixEnergy.lean#L166). On the matched mesh $N=D$, $\Lambda=2$ and $\omega=\eta=1/4$ give 0.84. The bound applies to the ratio of squared energy norms for nonzero initial error.
+
+**Why the threshold is strict.** For $0\le\eta<1$, take $D=(\Lambda-1)N$, zero loads and $\delta=\eta\Lambda Nx/(1-\eta)$. Then $t=\eta v$ passes with equality. The step multiplies $x$ by $1-\omega\Lambda/(1-\eta)$. At equality in the step restriction this is $-1$. Above equality its magnitude exceeds one. [The obstruction](../DDM/MatrixEnergy.lean#L259) concerns a guarantee over the whole class. Individual problems may permit a larger step.
+
+The [true residual test](../DDM/Guard.lean#L45) requires a lower bound $\langle x-z,F(x)-F(z)\rangle\ge\alpha\|x-z\|^2$ with $\alpha>0$ and $F(z)=0$. It gives $\alpha\|x-z\|\le\|F(x)\|$ in the coordinate norm. Enumerate each free coordinate once for the Euclidean norm. An interior error bound additionally requires a stable lift or a local solve certificate. A mesh-independent estimate requires constants uniform in the mesh family.
+
+## Reproduction results
+
+| Study | Replay and comparison | Interpretation |
+| --- | --- | --- |
+| Poisson | [Independent tridiagonal solves](../Verification/check_poisson.py) recomputed 714 sweeps in 19 histories. All first crossings agree. | The discrete solution defines the iteration error. Changing a Robin parameter, load spectrum or overlap law can change the ranking. |
+| Learned homogeneous reaction | [Sparse P1 assembly and refits](../Experiments/TraceAudit/study.py) checked every value and decision in [504 rows](../assets/readme/matched.csv) within the stated tolerances. | At the original load, the first strict $10^{-8}$ change occurs at update 27 in the maximum norm and 29 in the Euclidean norm. Dividing the latter by the known reference norm gives 27. |
+| Linear control | All five full-column-rank designs recover the homogeneous matrix to numerical precision. [The 192 runs](../Experiments/TraceAudit/runs.csv) include 12 FE baselines and 60 runs for each of three alternatives. | A full linear fit is an appropriate comparator for these linear, noiseless labels. The network error at zero is nonzero, so small inputs deserve separate tests. The new mode loads are exploratory. |
+| Nonmatching spring networks | [Two load directions and four policies](../Verification/check_mechanics.py) reproduced the trace shifts of 2.402% and 3.534% with the wrong transfer. Selective refresh used 16 versus 18 exact calls forward and 13 versus 15 in reverse. | $P^\top$ acts on integrated nodal forces. A density represented in a different trace basis also needs its integration or mass map. |
+| Plane strain | Three fits and five policies. The face map has rank four and the weak reaction map rank six. The guarded IQN runs took 9, 10 and 10 updates, each with three left FE calls. | The [rank obstruction](../Supplements/Reactions/README.md#a-trace-mode-that-edge-averaging-misses) is specific to this mesh and transfer. A field check may incur an additional local solve. |
+| Nonlinear interior lift | [9,072 recorded trajectories](../Supplements/Atlas/nonlinear.csv) and [paired comparison](../Verification/check_results.py). Suite C has four fits × eight directions × three amplitudes × three tolerances. The two compared policies save 390 local Newton calls in aggregate, with savings of 98, 97, 98 and 97 per fit. | Repeated uses of a fit or load are dependent. The hybrid loses on 60 pairs, including a higher total at the smallest amplitude. Counts exclude training and residual evaluation. No population confidence interval or wall-clock speedup follows. |
+| P2 tube | [External input procedure](../Supplements/Refinement/README.md#reproduce-this-study) and [history checker](../Verification/check_tube.py). All 144 records agree, including update zero for each route. | A reference-normalized trace defect can be small despite substantial FE force imbalance. A finite excursion at relaxation 0.2 does not establish divergence. |
+
+### The tube experiment
+
+The public input revision is [c912947b9d9f2d143494ee281e9e367567b8a6fc](https://github.com/Centrum-IntelliPhysics/Time-Marching-Non-overlapping-Neural-operator-FE-Coupling/tree/c912947b9d9f2d143494ee281e9e367567b8a6fc/Non_overlapping_cylinder_3D). The local replay used Python 3.13, NumPy 2.3.5, SciPy 1.16.3, Numba 0.62.1 and PyAMG 5.4.1. We checked these Git blob identifiers before rerunning the P2 nodal tie.
+
+| Input | Git blob |
+| --- | --- |
+| `Tube_inner.msh` | `487d1c7e7a28888babe3ec769f6045deffef892c` |
+| `Tube_outer.msh` | `297c2d35aa500aeb16703f3f50d18ac46573925a` |
+| `DeepONet_3D_tube_r_2.pkl` | `5593a377eec78125aaf60acca5fcd3cc4581ea55` |
+
+The 882,928-component reference took 119 linear iterations to a relative residual of $9.25\times10^{-11}$. The reference force imbalance was $2.65\times10^{-9}$. At this reference trace the learned force discrepancy was 0.18751 with the implemented normal orientation and 1.98988 with the sign reversed. The nodal tie pairs 15,741 positions, but the opposite diagonals produce different trace interpolants. A [mortar calculation](../Supplements/Refinement/README.md#the-two-interface-meshes) is a separate experiment.
+
+| Quantity | Definition | Relaxation 0.1 | IQN-ILS, depth 8 |
+| --- | --- | ---: | ---: |
+| Updates | First fixed-point residual below $10^{-7}$ | 118 | 24 |
+| Fixed-point residual | $\|T(x)-x\|_2/\|x_*\|_2$ | 9.46e−8 | 7.13e−8 |
+| Trace error | $\|x-x_*\|_2/\|x_*\|_2$ | 2.094% | 2.094% |
+| FE imbalance | $\|f_i(x)+f_o(x)\|_2/\|f_i(x_*)\|_2$ | 23.16164% | 23.16169% |
+
+Here $x_*$ is the tied FE trace, $T$ returns the outer displacement and $f_i,f_o$ are the two outward FE reactions recomputed at the **same** iterate. The network predicts displacement. The implementation differentiates it at fixed branch input, computes stress and integrates traction. This test uses a published checkpoint without training it again. IQN changes the route to a small fixed-point residual. Neither run meets a force balance tolerance of 1%.
+
+## Literature and scope
+
+### Classical results and qualifications
+
+| Source and location | Comparison with the formalization |
+| --- | --- |
+| [Schwarz (1870), printed pp. 275–280](https://www.e-rara.ch/download/pdf/29398852.pdf#page=6) and [Lions (1988), pp. 4–5](https://www.ddm.org/DD01/On_the_Schwarz_Alternating_Method._I.pdf) | The original alternating boundary construction and the later projection formulation motivate separate arguments. The [rectangle](../DDM/Rectangle.lean#L96) uses its own barrier. The [disk and square](../Proofs.md#schwarz-on-a-disk-and-a-square) have their own symmetry hypotheses. |
+| [Céa (1964)](https://doi.org/10.5802/aif.181) and [Toselli & Widlund, Chapter 2, Assumption 2.2](https://doi.org/10.1007/b137868) | [Céa’s bound](../DDM/Projection.lean#L36) assumes both variational equations and membership of the trial solution. [Stable splitting](../DDM/Stable.lean#L16) bounds a sum of **squared** norms by $C\|x\|^2$. If a source uses $C_0^2$, translate $C=C_0^2$. |
+| [Xu (1992), Section 4.1, pp. 591–593](https://numerik.mi.fu-berlin.de/wiki/SS_2020/NumericsIII_Dokumente/Xu92.pdf#page=12), [DOI](https://doi.org/10.1137/1034116) | Theorem 4.1 concerns the condition number for (3.6). Corollary 4.2 concerns Algorithm 3.1. Theorem 4.4 gives product estimate (4.8) for Algorithm 3.3. [Many.parallel_bound](../DDM/Many.lean#L61) uses weight $1/m$ and gives $1-1/(Cm)$ for the squared error. [Many.sequential_bound](../DDM/Many.lean#L140) has $1-1/(Cmn)$ for $m$ distinct spaces in a list of length $n$. These counting arguments give conservative constants. |
+| [Xu & Zikatanov (2002)](https://doi.org/10.1090/S0894-0347-02-00398-3) and [Zhang (2023), Corollary 4.21](https://lsec.cc.ac.cn/~zhangcs/pub/course2023/mgnote.pdf#page=130) | In [XZ.identity](../DDM/XZ.lean#L333) the recursive split projects the remainder after removing the current component. This is the strict tail $i>j$ in (4.21). Including the current term would give the alternative cost (4.22). The exact identity here assumes a nontrivial Hilbert space and full algebraic sum. |
+| [Bauschke, Deutsch & Hundal (2007), Section 4](https://arxiv.org/pdf/0710.2387#page=12) and [Ciaramella & Gander (2018), Theorem 2.6](https://etna.ricam.oeaw.ac.at/vol.49.2018/pp210-243.dir/pp210-243.pdf#page=11) | The [failed decomposition](../DDM/Obstruction.lean#L144) concerns an intermediate argument. The convergence dichotomy survives. [Closed sum](../DDM/ClosedSum.lean#L68) uses the bounded decomposition criterion on the sum itself. Full-space stability additionally needs coverage. |
+| [Ghosh, Theorem 5.3, (5.13)–(5.15)](https://arxiv.org/pdf/2610.13793#page=13) | The truncated spherical kernel uses an odd cutoff and a restricted radius for positivity. Its hypotheses do not follow from the maximum principle on a rectangle. |
+| [Gander on optimized transmission](https://doi.org/10.1137/S0036142903425409) and [Bjørstad & Widlund on substructuring](https://doi.org/10.1137/0723075) | [Robin minimax](../DDM/Modes.lean#L83) concerns uncoupled real impedances. [Sharp D–N](../DDM/SharpDN.lean#L269) instead uses the receiving matrix and the generalized spectrum. Their optimal parameters have different meanings. |
+
+### Two questions about published proofs
+
+**Unit eigenvalues.** In [Mandel & Sousedík, assumptions (3)–(7)](https://arxiv.org/pdf/0708.4031#page=3), the averaging operator projects onto the assembled space and the jump map is onto. Its right inverse gives the complementary projection. [Theorem 4.2(b)](https://arxiv.org/pdf/0708.4031#page=8) orders the multiplicities of the eigenvalue one. In the finite real matrix formulation, let $p$ be the assembled dimension and $d$ the number of independent jumps. The [characteristic-polynomial identity](../Proofs.md?plain=1#L2206) gives
+
+```math
+m_{\mathrm{FETI\text{-}DP}}(1)-m_{\mathrm{BDDC}}(1)=d-p.
+```
+
+Thus the proposed ordering needs $d\le p$ in this abstraction. The [three-coordinate example](../Proofs.md?plain=1#L2268) has $A=I_3$, projection onto the first axis, and two remaining jump coordinates. The unit multiplicities are two and one. The [equivalence](../Proofs.md?plain=1#L2230) leaves the nonunit comparison intact. This check concerns the cited preprint and its stated abstract hypotheses. It does not decide a particular mesh, a different edition or the scope of [Brenner & Sung (2007)](https://doi.org/10.1016/j.cma.2006.03.012). No priority claim is made.
+
+**Restricted Krylov columns.** Compare [Chaouqui et al., proof of Theorem 3.4](https://arxiv.org/pdf/2103.16999v1#page=8) and [the journal proof of Theorem 3](https://doi.org/10.1007/s11075-022-01255-5). Restriction can change the norm of a basis vector as the [four-node example](../Supplements/Atlas/RestrictedBasis.lean#L43) shows. The [parametrization argument](../Supplements/Atlas/RestrictedBasis.lean#L55) uses equality of ranges to compare the minima. The [edition comparison](../Supplements/Atlas/TransferSources.md) specifies the residual representation that remains an assumption.
+
+### Stopping, acceleration and learned subdomains
+
+| Question | Evidence and boundary of the comparison |
+| --- | --- |
+| Which error is estimated? | [Jiránek et al.](https://doi.org/10.1137/08073706X), [Rey, Rey & Gosselet, Theorem 1, (17)](https://arxiv.org/pdf/1312.4505#page=10) and [Ali Hassan et al.](https://doi.org/10.1515/cmam-2018-0010) discuss algebraic and discretization contributions. The [nonoverlapping estimate](https://doi.org/10.1016/j.cma.2013.12.001) and the mixed Robin criterion use additional reconstruction information. A fixed-mesh residual in this repository bounds a discrete error under its stated hypotheses. |
+| Which residual enters the least-squares fit? | [Degroote et al., Section 4, (11a,b)–(15)](https://backoffice.biblio.ugent.be/download/940207/940246#page=10) use residual differences and output differences. Compare the [journal record](https://doi.org/10.1016/j.compstruc.2009.12.006) and [Haelterman et al.](https://doi.org/10.1137/090750354). [The scalar identity](../DDM/Acceleration.lean#L45) needs a nonzero residual difference. [The history analysis](../DDM/Multisecant.lean) keeps current and stored defects separate. Neither establishes unrestricted multicolumn convergence. |
+| Can convexity assumptions be imported unchanged? | The [2017 solid mechanics paper](https://doi.org/10.1016/j.cma.2017.02.006) has a [corrigendum](https://doi.org/10.1016/j.cma.2017.10.031). The [authors’ notice](https://www.sandia.gov/research/publications/details/corrigendum-to-the-schwarz-alternating-method-in-solid-mechanics-comput-met-2017-12-06/) dates to 2017 and reports that the strict convexity assumption in Theorem 1 was relaxed. The correction has a 2019 issue date. Consult the corrected hypotheses for any nonlinear extension. [Transient dynamics](https://doi.org/10.1002/nme.6982) adds time integration. |
+| What does the network learn? | [Lu et al.](https://doi.org/10.1038/s42256-021-00302-5) provide the branch–trunk architecture. [Klawonn, Lanser & Weber](https://doi.org/10.1007/s44207-024-00003-y) survey several roles for learning. Here the 31-node predictor learns a supervised reaction map. The tube checkpoint predicts displacement. The nonlinear lift predicts interior corrections. These tasks have different output norms and training sets. |
+| What crosses the boundary? | [Wang et al., overlapping Algorithm 1](https://arxiv.org/html/2504.11383v1), [journal](https://doi.org/10.1016/j.cma.2025.118319), exchange displacement. The [nonoverlapping algorithm](https://arxiv.org/html/2606.08796#S2.SS3) mixes stress in (26) and measures both local displacement increments in (27). Its [journal record](https://doi.org/10.1016/j.cma.2026.119365) has a 2027 issue year. The 2026 preprint supplies the section numbers. The present trace loop uses a different stopping quantity. |
+| What other models are relevant? | [Moore et al., Section 5](https://arxiv.org/html/2409.01433#S5) study overlapping operator inference for heat flow. [Wentland et al.](https://arxiv.org/html/2410.04668#S5) use sensors in finite-volume coupling. [Rodríguez et al.](https://arxiv.org/html/2509.12228#S5) compare transmission choices for waves. [Tezaur et al.](https://doi.org/10.1002/nme.70408) address operator inference. These comparisons identify model assumptions to test. They do not validate the present network or certify a new mesh. |
+
+## Bibliographic records
+
+The historical citation graph has 513 normalized records after the [five documented identifier reconciliations](../References/Identifiers.md). Its 644 distinct citation pairs come from 40 seeds. The [395 reference fields without DOI links](../References/Unlinked.md) remain visible. The [DOI register](../References/doi_registry.csv) combines these 513 normalized records with 226 distinct DOI resolver links outside Markdown code fences, giving 550 identifiers after deduplication. The register includes generated reading lists. Its size measures metadata coverage.
+
+The check recorded the resolver identifier, returned DOI, title, issue year when present, retrieval date, page paths and publisher update relationships. Crossref supplied the journal metadata. DataCite supplied the [Schwarz facsimile record](https://doi.org/10.3931/e-rara-119443). Normalized titles match the historical records. A title match cannot establish that the cited result supports a mathematical step.
+
+- The original [DtN coarse space paper](https://doi.org/10.1016/j.cam.2014.03.031) has a [2015 addendum](https://doi.org/10.1016/j.cam.2015.04.031). This flags the edition for review before using that construction. No conclusion about its detailed changes follows from the metadata alone.
+- The update for [Li et al.](https://doi.org/10.1371/journal.pcbi.1013550) points to the same identifier with a new version. It is one bibliographic work. This application is peripheral to the proof chain.
+- The [Vierendeels chapter](https://doi.org/10.1007/3-540-34596-5_1) now has issued year 2006. The [PML chapter](https://doi.org/10.1007/978-3-540-34469-8_21) still has no Crossref issued year in the lookup. [Zschiedrich’s publication list](https://zib.de/members/zschiedrich) records 2007, volume 55, pp. 205–212. The original snapshot is preserved.
+
+The [reading index](../References/reading.json) distinguishes specific passages, abstracts, background and code. Fingerprints and page counts were checked for **23 PDFs and one PostScript file**. The [Mathlib index](../References/mathlib.csv) gives 37 declarations or constructors across 18 source files at the pinned revision. In particular, the [quadratic completion](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/Matrix/Hermitian.lean#L382) is in `Hermitian.lean`. A chapter title or an import path alone is insufficient to locate this declaration.
+
+## Formal scope and remaining work
+
+The [statement register](../Verification/Proofs.csv) includes 457 core and 1,647 supplementary theorems with source lines. All 457 core statements have a formula, hypotheses and a proof note. Of the 381 individual source relationships, 50 identify a direct library use in the proof body. Other relations include independent derivations, specializations, comparisons and proof tools. The remaining 76 core entries retain module backgrounds. The supplements have chapter-level bibliographies. The full Lean types take precedence over summaries. The 3,527 kernel theorem entries include generated declarations, so that count cannot stand for 3,527 separately sourced mathematical results.
+
+1. Trace the remaining 76 core entries and the supplementary statements to individual passages when a genuine correspondence exists. Preserve local algebra and counterexamples as such.
+2. Establish uniform stability or document deterioration across specified families of refined, nonmatching meshes. Include discretization error before making continuum accuracy claims.
+3. Test independent geometries, material parameters and training sets. Record the expense of certification, training, reference computation and rejection. Compare against exact condensation and linear or reduced-order models.
+4. Audit the constitutive law, nonlinear tangent and time integrator separately before transferring a linear SPD guarantee. The current nonlinear diffusion test does not cover general solid mechanics.
+
+[Reproduction commands](../Verification/README.md) · [Literature survey](LiteratureSurvey.md) · [Open questions](ROADMAP.md)
