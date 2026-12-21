@@ -95,7 +95,7 @@ S=(I-P_m)\cdots(I-P_1).
 |---|---|
 | [Projection](DDM/Projection.lean)<br>[`weak_solution`](DDM/Projection.lean#L20) | Mathlib’s Lax–Milgram theorem gives a unique solution of $a(u,v)=\langle f,v\rangle$ on a real Hilbert space. |
 | [Projection](DDM/Projection.lean)<br>[`galerkin`](DDM/Projection.lean#L30), [`cea`](DDM/Projection.lean#L36) | Take $w\in W$ satisfying the restricted equations. For every $v\in W$ the norm of $u-w$ is at most $M/\alpha$ times the norm of $u-v$. Boundedness and positive coercivity suffice without symmetry. |
-| [Stable](DDM/Stable.lean)<br>[`additive_contract`](DDM/Stable.lean#L39), [`additive_converge`](DDM/Stable.lean#L46) | For a splitting $x=u+v$ with $\|u\|^2+\|v\|^2\le C\|x\|^2$ available for every $x$ and $C\ge 1$, the half-weighted additive step has squared error factor at most 1 − 1/(2C). |
+| [Stable](DDM/Stable.lean)<br>[`additive_contract`](DDM/Stable.lean#L39), [`additive_converge`](DDM/Stable.lean#L46) | For a splitting $x=u+v$ with $\lVert u\rVert^2+\lVert v\rVert^2\le C\lVert x\rVert^2$ available for every $x$ and $C\ge 1$, the half-weighted additive step has squared error factor at most 1 − 1/(2C). |
 | [Cyclic](DDM/Cyclic.lean)<br>[`halperin`](DDM/Cyclic.lean#L203) | Repetition of a fixed finite projection product gives strong convergence to the limiting projection. |
 | [XZ](DDM/XZ.lean)<br>[`norm_iff`](DDM/XZ.lean#L276), [`identity`](DDM/XZ.lean#L333) | For a full algebraic sum in a nontrivial Hilbert space, the ordered splitting cost c∗ gives the exact squared product norm 1 − 1/(1 + c∗). |
 | [InexactXZ](Proofs.md#when-approximate-local-solves-still-contract) and [VariableSweep](Supplements/Atlas/VariableSweep.md)<br>[`norm_iff`](Proofs.md?plain=1#L7926), [`limit_iff`](Supplements/Atlas/VariableSweep.lean#L54) | Under the common inexact cost bound, convergence to zero is equivalent to decay of the transported defect of each sweep. |
@@ -111,8 +111,8 @@ Let $K$ be a real symmetric positive definite stiffness matrix. Write $u$ for th
 \binom{u}{\lambda}=\binom{f}{g}
 \quad\Longleftrightarrow\quad
 \begin{cases}
-u=A^{-1}(f-B\lambda),\\
-(D-B^\top A^{-1}B)\lambda=g-B^\top A^{-1}f.
+u=A^{-1}(f-B\lambda),
+\\ (D-B^\top A^{-1}B)\lambda=g-B^\top A^{-1}f.
 \end{cases}
 ```
 
@@ -312,7 +312,7 @@ Compared with two Picard steps, the constrained hybrid required **41% fewer call
 
 We evaluated the [published DeepONet checkpoint and meshes](Supplements/Refinement/README.md#which-model-and-which-solve) on a static elastic quarter tube. The network predicts inner displacement from interface data. We differentiate that field to obtain strain and evaluate the linear elastic stress. We integrate the resulting traction and apply the opposite load to the outer FE model. The quadratic (P2) reference ties 15,741 interface locations and has 882,928 free displacement components. The two [surface meshes](Supplements/Refinement/README.md#the-two-interface-meshes) use opposite diagonals. The nodal tie leaves a small jump between nodes.
 
-**Which test stops the run?** [Wang et al., Algorithm 1 and equations (26)–(27)](https://arxiv.org/html/2606.08796#S2.SS3) relax interface stress and monitor the sum of two subdomain displacement increments in $L^2$. Our static variant relaxes or accelerates the exterior trace map $T$. It stops on $\|T(x)-x\|_2/\|x_*\|_2$, using the known FE trace $x_*$ for retrospective comparison. The counts below belong to this implementation.
+**Which test stops the run?** [Wang et al., Algorithm 1 and equations (26)–(27)](https://arxiv.org/html/2606.08796#S2.SS3) relax interface stress and monitor the sum of two subdomain displacement increments in $L^2$. Our static variant relaxes or accelerates the exterior trace map $T$. It stops on $\lVert T(x)-x\rVert_2/\lVert x_{\ast}\rVert_2$, using the known FE trace $x_{\ast}$ for retrospective comparison. The counts below belong to this implementation.
 
 [![At mid-height the tied FE and hybrid tube fields appear similar. IQN-ILS reduces the fixed-point residual faster, while both trace errors level off near two percent.](assets/readme/tube-section.svg)](Supplements/Refinement/README.md#a-three-dimensional-checkpoint-test)
 
