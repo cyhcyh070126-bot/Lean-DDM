@@ -50,7 +50,7 @@ We record the true relative residual $`\|(N+D)x_k-f\|_2/\|f\|_2`$, normalized in
 
 ![True relative residual versus iteration on a logarithmic scale](traces.svg)
 
-Blue denotes FE–FE, orange the direct surrogate, green the guard and purple the cache. Hollow markers indicate a fallback or refresh on the step starting there. Three convergent histories partially coincide.
+Each point shows $\lVert Ax_k-f\rVert_2/\lVert f\rVert_2$ for the FE matrix $A=D+N$ and the applied load $f$. A hollow marker records the decision for the step starting at that point. The FE–FE, guarded and cached histories partially coincide. The [vector plot](traces.svg) includes all 82 samples, including update zero in each series. Run `python Visualization/trace_history.py` from the root to redraw it from [the records](trace_results.json). The [coordinate check](../Visualization/check_points.py) compares the line segments, markers, tooltips and decisions with those records.
 
 The held-out relative Frobenius error is 1.656%. At the reference solution the relative reaction error is 2.450% and the relative spectral-norm Jacobian error is 2.545%. The direct update has a Jacobian spectral radius around 0.208 there, yet the reference solution is no longer a fixed point. One spectral radius cannot certify global contraction.
 

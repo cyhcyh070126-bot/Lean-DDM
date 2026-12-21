@@ -23,7 +23,7 @@ The [conditioned endpoints](../Supplements/Probes/ReactionData.lean) for this en
 G=L+pp^\top/\eta,\qquad H=q^2L-ww^\top/\beta.
 ```
 
-All seven trials have strictly positive pivots. In exact arithmetic a zero pivot with a zero column contributes zero. A zero pivot with a nonzero column makes the data inconsistent. The script permits a zero lower column for the all-low material in the catalogue and checks strict positivity for the upper update. It has no rule for rounding noisy pivots.
+These quotient formulas require positive pivots. All seven trials in the first table have strictly positive pivots. In exact arithmetic a zero pivot with a zero column contributes zero. A zero pivot with a nonzero column makes the data inconsistent. The script permits a zero lower column for the all-low material in the catalogue and checks strict positivity for the upper update. It has no rule for rounding noisy pivots.
 
 ## Reuse of the reference solve
 
@@ -40,7 +40,7 @@ d=G^{-1}r=t-v\frac{p^\top t}{\eta+p^\top v},\qquad
 e=H^{-1}r=\frac{1}{q^2}\left(t+b\frac{w^\top t}{q^2\beta-w^\top b}\right).
 ```
 
-Multiplying by $G$ and $H$ respectively gives $Gd=He=r$. The first denominator is positive. For the second, $w\ne0$ and positive definiteness imply $H[b]=(w^\top b)(q^2\beta-w^\top b)/\beta>0$ with $w^\top b>0$.
+Multiplying by $G$ and $H$ respectively gives $Gd=He=r$. For the strict branch the first denominator is positive. If the lower update vanishes, use $G=L$ and $d=t$. For the second, $w\ne0$ and positive definiteness imply $H[b]=(w^\top b)(q^2\beta-w^\top b)/\beta>0$ with $w^\top b>0$.
 
 Since $Gx=Hx=z$, the endpoint solutions are $x+d$ and $x+e$. The error equation $A(y-x)=r$ for the exact trace $y$ is the discrete counterpart of [Patera and Rozza, Eqs. (4.21)–(4.24)](https://personal.math.vt.edu/beattie/MoRTransDomPhen/materials/Rozza/AddnlBkgrMat/Patera_Rozza_bookPartI_BV1.pdf#page=133). The [stopping theorem](../Supplements/Probes/StoppingBand.lean#L23) gives the tight lower and upper squared errors for the measured trial over this enlarged, conditioned family.
 
@@ -135,6 +135,12 @@ for name, x in trials.items():
 ```
 
 ## Finite catalogue check
+
+[![The two correction bounds for all material and starting-trace combinations.](../assets/readme/material-catalogue.svg)](../assets/readme/material-catalogue.pdf?raw=1)
+
+[Cell-by-cell record](../Visualization/catalogue.csv) · [Vector drawing](../assets/readme/material-catalogue.pdf?raw=1) · [Exact calculations and plot](../Visualization/catalogue.py)
+
+The colors distinguish success established by the bound, success found only by evaluating the actual error, and failure of the actual error test. The numbers are upper bounds in units of $10^{-6}$ rounded up. FE starts at the nominal FE solution and Ref. starts at $a/q$. The CSV gives decimal approximations to 18 significant digits. Decisions and integer ceilings use exact fractions before conversion. Run `python Visualization/catalogue.py` from the root in the [experiment environment](../Experiments/ReactionBounds/README.md#reproduction). The script recalculates both endpoint solutions, checks the table and compares the SVG with a fresh render. The graphics comparison requires matching fonts and Matplotlib versions.
 
 Keep the right block, interpolation, load and seven starting traces fixed. On the left split the $8\times8$ cells into four equal squares. A bit assigns coefficient $1/2$ (zero) or $2$ (one) to each square, in order from lower left to lower right, then upper left to upper right. All 16 assignments enter the test. The target of the first table uses a different coefficient field. These are repeated deterministic comparisons on a fixed mesh.
 

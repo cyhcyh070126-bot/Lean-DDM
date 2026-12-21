@@ -1,5 +1,7 @@
 # Reading Lean-DDM
 
+[Detailed mathematical results](Results.md#what-is-proved) · [Experimental protocols](Results.md#numerical-experiments) · [Reproduction commands](Results.md#reproduce-the-results)
+
 [Home](../README.md) · [Scientific review](ScientificReview.md) · [Derivations and sources](../Blueprint/Origins.md) · [Tube equilibrium check](TubeBalance.md) · [Theorem statements](../Verification/Proofs.csv) · [Proof companion](../Proofs.md) · [Figures and data](FIGURES.md) · [Interactive graph](../Visualization/README.md)
 
 ## Measured reactions
@@ -22,7 +24,7 @@ Start with the [interval problem](Foundations.md#1-interval--poisson-to-schwarz)
 ## Evidence and provenance
 
 - **Literature.** The [survey](LiteratureSurvey.md), [reference notes](REFERENCES.md) and [classical source index](../References/ClassicIndex.md) connect mathematical claims to published work.
-- **Proofs.** The [core inventory](../Verification/TheoremInventory.json) and [core graph](../Verification/dependency_graph.json) cover the original modules. The [combined atlas](../Supplements/Atlas/README.md#how-to-audit-a-claim) also covers the supplementary proofs. The [graph specification](GRAPH_SPEC.md) distinguishes citations from Lean dependencies.
+- **Proofs.** The [core inventory](../Verification/TheoremInventory.json) and [core graph](../Verification/dependency_graph.json) cover the original modules. The [Atlas](../Supplements/Atlas/README.md#how-to-audit-a-claim) and [reaction chapter](../Supplements/Probes/README.md) together cover the supplementary proofs. The [graph specification](GRAPH_SPEC.md) distinguishes citations from Lean dependencies.
 - **Figures.** The [figure index](FIGURES.md) links to data and plots. The [numerical scripts](../Experiments/Figures/README.md) and [visualization guide](../Visualization/README.md#reproduce-the-animations) explain how to rebuild them.
 - **Verification.** Use the [reproduction instructions](../README.md#reproduce-the-results) and [verification records](../Verification/) to check an export.
 

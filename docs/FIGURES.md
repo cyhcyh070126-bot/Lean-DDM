@@ -6,6 +6,16 @@ The [nonmatching reaction test](../assets/readme/reaction-bounds.svg) compares f
 
 Choose a figure to open it at full resolution. The last column links to the model, proof or computation that gives the figure its meaning. All numerical comparisons depend on the stated mesh, load and stopping criterion.
 
+## Material catalogue
+
+[![Upper bounds for the reference and conditioned corrections for each of 16 materials and seven starts.](../assets/readme/material-catalogue.svg)](../assets/readme/material-catalogue.pdf?raw=1)
+
+**Read one cell.** For material `0001` and start 617, the reference correction passes the independent error check, but its upper bound rounds up to 1,340 in units of one millionth. The conditioned correction has a certified upper bound of 784 in the same units. The tolerance is 1,000. The [comparison](ReactionReuse.md#finite-catalogue-check) gives the assumptions and definitions. Dark squares denote conductivity 2 and white squares denote 1/2. Read the bottom row from left to right, then the top row. The interface lies on the right.
+
+[Vector PDF](../assets/readme/material-catalogue.pdf?raw=1) · [SVG](../assets/readme/material-catalogue.svg) · [112 records](../Visualization/catalogue.csv) · [Generator](../Visualization/catalogue.py) · [Independent check](../Visualization/check_points.py)
+
+Run `python Visualization/check_points.py` from the repository root with NumPy installed. It assembles each triangle from its coordinates and imposes the trace ties during assembly. It compares solutions of the resulting 156-variable systems with the rational catalogue, then checks positions, colors and numeric glyphs for all 224 bound cells. This second calculation uses floating point. The rational comparison determines the classifications. It also checks all 82 markers and four line paths in the [seven-node trace plot](../Experiments/traces.svg) against the iteration records.
+
 ## Numerical records
 
 [Numerical experiments and results](../README.md#numerical-experiments) · [Harmonic sweeps](../Experiments/Figures/overlap.csv) · [Seven-node reaction fits](../Supplements/Stopping/runs.csv) · [Nonlinear field predictions](../Supplements/Atlas/nonlinear.csv)
@@ -27,7 +37,7 @@ The following CSV files contain numerical histories for the figures. Errors are 
 
 ## Reproduce the numerical figures
 
-The [seven-page PDF](../assets/readme/solver-figures.pdf) uses the same SVG files as the main page. Vector text outlines, mesh edges, axes and line plots stay sharp when enlarged. The shaded fields use high-resolution raster layers. Compositing each set of filled contours once prevents browsers from drawing white seams at the boundaries between adjacent colors.
+The [seven-page PDF](../assets/readme/solver-figures.pdf) uses the SVG files linked below. Vector text outlines, mesh edges, axes and line plots stay sharp when enlarged. The shaded fields use high-resolution raster layers. Compositing each set of filled contours once prevents browsers from drawing white seams at the boundaries between adjacent colors.
 
 | Page | Plotted quantity | Inputs and procedure |
 | --- | --- | --- |
@@ -86,9 +96,9 @@ The [vector PDF](../assets/readme/proof-graph.pdf) preserves the curves and embe
 
 ## The first exchange
 
-[![Exact signed errors for two overlapping intervals and for a rod split at one interface.](../Experiments/Figures/first_exchange.svg)](../README.md#the-model)
+[![Exact signed errors for two overlapping intervals and for a rod split at one interface.](../Experiments/Figures/first_exchange.svg)](Results.md#the-model)
 
-Start with a unit trace error. In (a) evaluate the solid line at $b$, then the dashed line at $a$. In (b) the two values at $c$ are the imposed trace error and the raw return. The diamond is the value after relaxation. [Derivation](../README.md#the-model) · [Exact fractions and plotting script](../Experiments/Figures/first_exchange.py) · [Guided proofs](Foundations.md)
+Start with a unit trace error. In (a) evaluate the solid line at $b$, then the dashed line at $a$. In (b) the two values at $c$ are the imposed trace error and the raw return. The diamond is the value after relaxation. [Derivation](Results.md#the-model) · [Exact fractions and plotting script](../Experiments/Figures/first_exchange.py) · [Guided proofs](Foundations.md)
 
 ## One global solution and three decompositions
 

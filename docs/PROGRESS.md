@@ -1,5 +1,11 @@
 # Lean-DDM research log
 
+## 2026-12-22 · Reproduction and reader guide
+
+- Preserved the long derivations in [Results](Results.md) and separated the principal theorems, experiments and verification instructions on the landing page. Corrected four outdated script and dependency paths in the proof companion and reconstruction guide.
+- Added the [material comparison](FIGURES.md#material-catalogue), a 112-row table and an independent assembly check for all 224 corrected bounds. Labeled the four reaction histories and checked the coordinates of all 82 samples.
+- The export check compares the actual curves, dots, label strings and vertical positions of both SVG animations at every keyframe. The comparison uses the offline camera and the audited module graph. It does not verify browser interpolation or physical models.
+
 ## 2026-12-22 · Joint proof graph
 
 - Rebuilt the [single graph and both offline viewers](../Visualization/README.md) from the six Atlas and Probes input tables. The [root index](Foundations.md#root-modules) now includes ReactionForms. The highlighted 17-edge module chain still ends at WindowDN.
