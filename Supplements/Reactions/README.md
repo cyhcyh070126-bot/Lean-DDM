@@ -1602,7 +1602,7 @@ mpl.rcParams.update({"font.family":"serif","font.serif":
     "axes.labelcolor":ink,"xtick.color":ink,"ytick.color":ink})
 
 def save(fig,name):
-    fig.savefig(name+".svg",metadata={"Date":None})
+    fig.savefig(name+".svg",dpi=480,metadata={"Date":None})
     fig.savefig(name+".png",dpi=600)
     plt.close(fig)
 
@@ -1616,7 +1616,7 @@ def draw(data):
         coef,exponent=("%.2e"%a).split("e")
         return r"$\|e\|_A="+coef+r"\times 10^{"+str(int(exponent))+"}$"
     fe=nodes(data["reference"])
-    fig=plt.figure(figsize=(7.55,5.48),facecolor="white")
+    fig=plt.figure(figsize=(7.55,5.72),facecolor="white")
     fields=[("Monolithic FE",fe,"Reference"),
             ("Exact stress, face transfer",nodes(data["face"]["end"]),sci(data["face"]["field"])),
             ("Learned, step test",nodes(run["unchecked"]["end"]),sci(run["unchecked"]["history"][-1]["field"])),
@@ -1625,24 +1625,34 @@ def draw(data):
         ["#eff6fb","#addcdb","#48b3ae","#297f9d","#303966"],N=256)
     norm=mpl.colors.Normalize(0,.8)
     for i,(title,uv,label) in enumerate(fields):
-        ax=fig.add_axes([.032+.51*(i%2),.613-.437*(i//2),.428,.30])
+        ax=fig.add_axes([.032+.51*(i%2),.623-.429*(i//2),.428,.30])
         tx,ty=(xy+.65*uv).T
         tr=Triangulation(tx,ty,tri)
         mag=np.linalg.norm(uv,axis=1)
         assert mag.max()<.8
-        ax.tricontourf(tr,mag,levels=np.linspace(0,.8,49),cmap=cm,norm=norm,antialiased=False)
-        ax.triplot(tr,color="#16364e",lw=.55,alpha=.78)
+        # Composite the interpolated scalar first. Keep the actual element
+        # edges, interface markers and dashed reference geometry as vectors.
+        ax.set_rasterization_zorder(0)
+        ax.tricontourf(tr,mag,levels=np.linspace(0,.8,257),cmap=cm,norm=norm,
+                       antialiased=False,zorder=-1)
+        ax.triplot(tr,color="#16364e",lw=.64,alpha=.86)
         ax.plot([0,4,4,0,0],[0,0,2,2,0],color="#6c727e",lw=.75,ls=(0,(3,2)))
         if i:
             ax.plot(tx[6:9],ty[6:9],color="white",lw=2.2)
-            ax.plot(tx[6:9],ty[6:9],color=rust,lw=1.2,marker="o",mec="white",mew=.5,ms=3.6)
+            ax.plot(tx[6:9],ty[6:9],color=rust,lw=1.2,marker="o",mec="white",mew=.5,ms=4.1,zorder=4)
         ax.set(aspect="equal",xlim=(-.08,4.08),ylim=(-.04,2.41))
+        vertices=xy+.65*uv
+        # Highlight the 15 actual vertices, including the clamped end nodes.
+        ax.scatter(*vertices.T,s=8,facecolor="white",edgecolor=ink,lw=.6,zorder=3)
         ax.set_axis_off()
-        ax.set_title("("+chr(97+i)+")  "+title,pad=6)
-        ax.text(.5,-.06,label,ha="center",va="top",transform=ax.transAxes,fontsize=8.5)
+        ax.text(0,1.055,"("+chr(97+i)+")",weight="bold",size=11,
+                transform=ax.transAxes,ha="left",va="baseline")
+        ax.text(.53,1.055,title,fontsize=10.6,
+                transform=ax.transAxes,ha="center",va="baseline")
+        ax.text(.5,-.065,label,ha="center",va="top",transform=ax.transAxes,fontsize=9.5)
     cb=fig.colorbar(mpl.cm.ScalarMappable(norm=norm,cmap=cm),
-        cax=fig.add_axes([.208,.088,.584,.021]),orientation="horizontal",ticks=np.arange(0,.81,.2))
-    cb.solids.set_rasterized(False)
+        cax=fig.add_axes([.196,.093,.608,.022]),orientation="horizontal",ticks=np.arange(0,.81,.2))
+    cb.solids.set_rasterized(True)
     cb.set_label(r"Nodal displacement magnitude $|u_h|$   ·   geometry shown as $X+0.65u_h$",labelpad=2)
     cb.ax.tick_params(length=2.4,width=.55,pad=1.7)
     save(fig,"fields")

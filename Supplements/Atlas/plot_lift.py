@@ -7,12 +7,10 @@ import matplotlib as mpl
 mpl.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.tri import Triangulation
-from matplotlib.ticker import MaxNLocator
-
-RULES = ("tangent","picard2","cubic_hybrid")
-NAMES = ("Network tangent", "Two Picard steps", "Constrained network + Picard")
-INK = ("#6d7383","#b14c12","#006c8c")
-MARKS = ("s","^","o")
+RULES = ("picard2", "hybrid", "cubic_hybrid")
+NAMES = ("Two Picard steps", "Network + Picard", "Constrained network + Picard")
+COLORS = ("#496984", "#bd501a", "#00776f")
+INK = "#162c42"
 
 
 def mesh():
@@ -45,7 +43,7 @@ def data():
     W = nl.fit(G,d2,c,625)
     with nl.OUT.open(encoding="utf8",newline="") as stream:
         rows = [r for r in csv.DictReader(stream) if r["strength"]=="0.45"]
-    cost,means = [],[]
+    cost, totals = [], []
     for rule in RULES:
         log,calls,_ = nl.trajectory(G,d2,c,W,rule,eta,f)
         nl.audit((K,B,w,basis,rhs,z,f),c,eta,log)
@@ -60,83 +58,106 @@ def data():
         for amp in (.03,.65,3.5):
             q = [int(r["local_solves"]) for r in subset if float(r["amplitude"])==amp]
             assert len(q)==96
-            group.append(np.mean(q))
-        means.append(group)
-    return z,field,cost,np.array(means)
+            group.append(sum(q))
+        totals.append(group)
+    totals = np.array(totals)
+    assert np.array_equal(totals.sum(axis=1), [952, 567, 562])
+    assert np.array_equal(cost[1], cost[2])
+    return z, field, cost, totals
 
 
 def draw():
-    ref,field,cost,means = data()
-    tri,expand = mesh()
-    mpl.rcParams.update({"font.family":"DejaVu Sans","font.size":10.5,"axes.labelsize":11,
-        "axes.linewidth":.75,"axes.edgecolor":"#35414c","xtick.color":"#293746",
-        "ytick.color":"#293746","text.color":"#162332","axes.labelcolor":"#162332",
-        "svg.fonttype":"none","svg.hashsalt":"nonlinear-lift","mathtext.fontset":"dejavusans"})
-    fig = plt.figure(figsize=(11.7,6.85),facecolor="white")
-    fig.set_dpi(110)
-    axes = [fig.add_axes([.054+i*.325,.683,.274,.234]) for i in range(3)]
-    z,u = expand(ref),expand(field)
-    vmax = np.max(np.abs(np.r_[z,u]))
+    ref, field, cost, totals = data()
+    tri, expand = mesh()
+    mpl.rcParams.update({
+        "font.family": "STIXGeneral", "font.size": 14, "axes.labelsize": 14.5,
+        "axes.linewidth": .8, "axes.edgecolor": "#53687a", "xtick.color": INK,
+        "ytick.color": INK, "text.color": INK, "axes.labelcolor": INK,
+        "svg.fonttype": "path", "svg.hashsalt": "nonlinear-lift", "mathtext.fontset": "stix",
+        "xtick.labelsize": 12.5, "ytick.labelsize": 12.5,
+    })
+    fig = plt.figure(figsize=(10.5, 7.15), facecolor="white", dpi=110)
+    z, u = expand(ref), expand(field)
     diff = np.abs(z-u)
-    exp = int(np.floor(np.log10(diff.max())))
-    def title(ax,key,label):
-        ax.text(0,1.098,"("+key+")",weight="bold",fontsize=12,transform=ax.transAxes)
-        ax.text(.125 if key<"d" else .088,1.098,label,fontsize=11.7,transform=ax.transAxes)
-    for i,(ax,v,head) in enumerate(zip(axes,(z,u,diff/10.**exp),
-                                       ("Monolithic FE","Hybrid field","Absolute nodal error"))):
-        image = ax.tripcolor(tri,v,shading="gouraud",rasterized=True,
-                             cmap="RdBu_r" if i<2 else "viridis",
-                             vmin=-vmax if i<2 else 0,vmax=vmax if i<2 else v.max())
-        ax.triplot(tri,lw=.25,color="#172434" if i<2 else "white",alpha=.24)
-        ax.set(xlim=(0,2),ylim=(0,1),aspect="equal",xticks=(0,1,2),yticks=(0,.5,1))
-        ax.tick_params(labelsize=9.5,pad=3,length=2.7)
-        title(ax,"abc"[i],head)
-        if i>0:
-            ax.axvline(1,color="white",lw=2.)
-            ax.axvline(1,color="#182532",lw=1.05,ls=(0,(3,2)))
-        if i==1:
-            main=image
-    def scale(obj,rect,label):
-        cb = fig.colorbar(obj,cax=fig.add_axes(rect),orientation="horizontal")
-        cb.locator = MaxNLocator(nbins=5)
-        cb.update_ticks()
-        cb.ax.tick_params(labelsize=9.5,length=2.5)
-        cb.set_label(label,fontsize=10.5,labelpad=2.5)
-    scale(main,[.106,.597,.496,.016],"Displacement  $u$")
-    scale(image,[.715,.597,.252,.016],r"$|u-u_\star|\ \ (\times 10^{"+str(exp)+r"})$")
-    ax = fig.add_axes([.081,.158,.386,.275])
-    bx = fig.add_axes([.585,.158,.385,.275])
-    title(ax,"d","Reference calls along one solve")
-    title(bx,"e","Mean cost across paired tests")
-    for a in [ax,bx]:
+    assert np.max(np.abs([z, u])) < .32 and 5.81e-8 < diff.max() < 5.83e-8
+
+    def title(ax, letter, name):
+        ax.annotate("("+letter+")", (0,1), xycoords="axes fraction", xytext=(0,12),
+                    textcoords="offset points", weight="bold", fontsize=15)
+        ax.annotate(name, (.55,1), xycoords="axes fraction", xytext=(0,12),
+                    textcoords="offset points", ha="center", fontsize=15)
+
+    for i, (v, head) in enumerate(zip((z, u, diff*1e8),
+                       ("Global FE", "Constrained hybrid", "Absolute nodal error"))):
+        ax = fig.add_axes([.05 + i*.322, .721, .28, .28*10.5/7.15/2])
+        # Interpolate nodal scalars on the actual P1 triangles before mapping
+        # to colors. Keep the element edges, ticks and interface in vector form.
+        cmap, lo, hi = ("RdBu_r", -.32, .32) if i < 2 else ("viridis", 0, 6)
+        ax.set_rasterization_zorder(0)
+        ax.tricontourf(tri, v, levels=np.linspace(lo, hi, 257), antialiased=False,
+                       cmap=cmap, vmin=lo, vmax=hi, zorder=-1)
+        ax.triplot(tri, lw=.36, color="#25374b" if i < 2 else "white", alpha=.24)
+        ax.set(xlim=(0, 2), ylim=(0, 1), aspect="equal", xticks=(0, 1, 2), yticks=(0, .5, 1))
+        ax.tick_params(pad=3, length=2.6)
+        ax.set_yticklabels(["0", "0.5", "1"])
+        title(ax, "abc"[i], head)
+        if i:
+            ax.axvline(1, color="white", lw=2)
+            ax.axvline(1, color="#182532", lw=1.05, ls=(0,(3,2)))
+        if i != 0:
+            rect = [.09, .627, .522, .017] if i == 1 else [.694, .627, .28, .017]
+            scale = mpl.cm.ScalarMappable(mpl.colors.Normalize(lo, hi), cmap)
+            ticks = [-.32, -.16, 0, .16, .32] if i == 1 else [0, 2, 4, 6]
+            cb = fig.colorbar(scale, cax=fig.add_axes(rect), orientation="horizontal", ticks=ticks)
+            cb.ax.tick_params(length=2.6)
+            cb.set_label(r"Displacement  $u$" if i == 1 else r"$|u-u_\star|$  $(\times\,10^{-8})$", labelpad=2)
+
+    ax = fig.add_axes([.072,.162,.368,.303])
+    bx = fig.add_axes([.551,.162,.427,.303])
+    title(ax, "d", "One load, amplitude 0.65")
+    title(bx, "e", "96 runs per load amplitude")
+    for a in (ax, bx):
         a.spines[["right","top"]].set_visible(False)
-        a.grid(axis="y",lw=.6,color="#d9dfe6")
+        a.grid(axis="y", lw=.65, color="#dce4eb")
         a.set_axisbelow(True)
-        a.tick_params(length=3,pad=4,labelsize=10)
-    for k,(label,col,symbol) in enumerate(zip(NAMES,INK,MARKS)):
-        ax.plot(cost[k],marker=symbol,color=col,markerfacecolor="white",markeredgewidth=1.4,
-                lw=1.75,ms=5.7,drawstyle="steps-post",label=label)
-        bx.bar(np.arange(3)+(k-1)*.236,means[k],width=.216,color=col)
-    ax.set(xlabel="Trace update",ylabel="Cumulative solves",xticks=range(0,11,2),
-           yticks=range(0,11,2),ylim=(-.42,10.6),xlim=(-.28,10.35))
-    bx.set(xlabel=r"Load amplitude  $\|f\|$",ylabel="Solves per trajectory",xticks=range(3),
-           xticklabels=["0.03","0.65","3.5"],yticks=range(0,13,3),ylim=(0,12))
-    fig.legend(*ax.get_legend_handles_labels(),loc="lower center",bbox_to_anchor=(.52,.006),
-               ncol=3,frameon=False,columnspacing=2.8,fontsize=10.8,handlelength=2.2)
+        a.tick_params(length=3, pad=4)
+    # The two hybrid paths agree at every update. Concentric symbols show
+    # both observations at their true coordinates without a horizontal shift.
+    for k, (col, symbol) in enumerate(zip(COLORS, ("s", "o", "o"))):
+        ax.plot(cost[k], marker=symbol, color=col, mfc=col if k==2 else "white",
+                mew=1.7 if k!=2 else .5, lw=[1.85, 2.9, 1.4][k],
+                ms=[6, 9, 4.5][k], drawstyle="steps-post")
+        bars = bx.bar(np.arange(3)+(k-1)*.266, totals[k], width=.234, color=col,
+                      label=NAMES[k])
+        bx.bar_label(bars, padding=3, fontsize=12.8, color=INK)
+    ax.set(xlabel="Trace update", ylabel="Cumulative Newton calls", xticks=range(0,11,2),
+           yticks=range(6), ylim=(-.28,5.54), xlim=(-.4,10.4))
+    ax.annotate("Both hybrids", (8.55,2), xytext=(7.95,.36), ha="center", fontsize=13,
+                arrowprops={"arrowstyle":"-", "color":INK, "lw":.9, "shrinkB":6})
+    bx.set(xlabel=r"Load amplitude  $\Vert f\Vert$", ylabel="Total Newton calls", xticks=range(3),
+           xticklabels=["0.03","0.65","3.5"], yticks=range(0,501,100), ylim=(0,552))
+    bx.set_xlim(-.49, 2.49)
+    legend = fig.legend(*bx.get_legend_handles_labels(), loc="lower center",
+                        bbox_to_anchor=(.51,.006), ncol=3, frameon=False,
+                        columnspacing=2, fontsize=14, handlelength=1.6, handleheight=.75)
     fig.canvas.draw()
+    rd = fig.canvas.get_renderer()
     for a in fig.axes:
-        box = a.get_tightbbox(fig.canvas.get_renderer())
+        box = a.get_tightbbox(rd)
         assert box.x0>0 and box.y0>0 and box.x1<fig.bbox.width and box.y1<fig.bbox.height
-    print("Field maximum, maximum nodal error",vmax,diff.max())
-    print("Calls",*[q[-1] for q in cost], "means",means.tolist())
+        assert not legend.get_window_extent(rd).overlaps(box)
+    for i, t in enumerate(bx.texts[2:]):
+        assert all(not t.get_window_extent(rd).overlaps(j.get_window_extent(rd))
+                   for j in bx.texts[2:2+i])
+    print("Maximum nodal error", diff.max(), "calls", [q[-1] for q in cost], totals.tolist())
     if "--write" in sys.argv:
         target = nl.HERE/"nonlinear.svg"
-        fig.savefig(target,dpi=330,metadata={"Date":None})
+        fig.savefig(target, dpi=480, metadata={"Date": None})
         target.write_bytes(target.read_text(encoding="utf8").encode("utf8"))
     if "--preview" in sys.argv:
-        fig.savefig(sys.argv[sys.argv.index("--preview")+1],dpi=110)
+        fig.savefig(sys.argv[sys.argv.index("--preview")+1], dpi=150)
     plt.close(fig)
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     draw()

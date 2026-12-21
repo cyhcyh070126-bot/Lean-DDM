@@ -109,7 +109,11 @@ def overlap(data):
     for ax, field, start, end, cut, name in zip(
             (left, right), fields, (0, .875), (1.125, 2), (.875, 1.125), ("Left", "Right")):
         x, y = np.linspace(start, end, field.shape[1]), np.linspace(0, 1, field.shape[0])
-        z = ax.contourf(x, y, field, levels=np.linspace(0, .9, 91), cmap="viridis")
+        # Paint the filled level sets as one layer. Browser antialiasing of
+        # adjacent SVG polygons otherwise produces spurious white contours.
+        ax.set_rasterization_zorder(0)
+        z = ax.contourf(x, y, field, levels=np.linspace(0, .9, 181),
+                        cmap="viridis", antialiased=False, zorder=-1)
         ax.contour(x, y, field, levels=[.1, .2, .4, .6, .8], colors="white", linewidths=.6)
         ax.axvline(cut, color="white", ls="--", lw=1.7)
         ax.set(ylim=(0, 1), ylabel="$y$", xlabel="$x$", yticks=[0, .25, .5, .75, 1])

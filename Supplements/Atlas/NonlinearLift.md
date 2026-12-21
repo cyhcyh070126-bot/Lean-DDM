@@ -4,9 +4,9 @@
 
 **Can learning save nonlinear subdomain solves?** In the initial nonlinear cases, a supervised field map requested 846 solves against 1,587 for its own linearization. Two untrained Picard iterations requested 688. A trained field followed by a single physical correction performed better in aggregate on a fresh set of loads. At the lowest load amplitude the two Picard iterations still won. The convergence result below applies to all predictors that meet the same measured acceptance test.
 
-![Whole-domain finite element solution, hybrid reconstruction and nodal error. Cumulative reference solves and mean solves are shown below.](nonlinear.svg)
+![Whole-domain finite element solution, hybrid reconstruction and nodal error. The two hybrids coincide on one trajectory. The bars give total local Newton calls for 96 runs at each amplitude.](nonlinear.svg)
 
-*Panels (a)–(c)* show the global reference, the constrained network with one Picard correction and their absolute nodal difference. The dashed line marks the interface. The two displacement panels share a symmetric color scale. The error has its own scale. P1 nodal values are shown on the actual triangulation. *Panel (d)* follows the same run, with seed 625, random direction 0, amplitude 0.65 and $\eta=0.075$ in suite C. The maximum nodal difference is $5.82\times10^{-8}$. *Panel (e)* averages 96 trajectories per amplitude in that suite. [Matplotlib source](plot_lift.py)
+*Panels (a)–(c)* show the global reference, the constrained network with one Picard correction and their absolute nodal difference. The dashed line marks the interface. The two displacement panels share a symmetric color scale. The error has its own scale. P1 nodal values are shown on the actual triangulation. *Panel (d)* follows the same run, with seed 625, random direction 0, amplitude 0.65 and $\eta=0.075$ in suite C. The maximum nodal difference is $5.82\times10^{-8}$. *Panel (d)* uses concentric circles because the two hybrids request the same Newton calls at every update in this run. *Panel (e)* totals 96 trajectories per method at each amplitude in that suite. Across the full set the two hybrids differ by only five calls. The [paired comparison](../../docs/ScientificReview.md#what-the-nonlinear-comparison-isolates) separates the effect of the constraint from the choice of baseline. [Matplotlib source](plot_lift.py)
 
 ## Problem and hypotheses
 
@@ -153,9 +153,9 @@ lake build
 lake env python Supplements/Atlas/check_transfer.py
 python Supplements/Atlas/paths.py DDM.NonlinearLift.nonlinear_solve DDM.NonlinearLift.sector
 python Supplements/Atlas/paths.py DDM.SmallLoad.load_cubic DDM.NonlinearLift.residual_bounds
-python -m pip install -r Figures/requirements.txt
+python -m pip install -r Experiments/Figures/requirements.txt
 python Supplements/Atlas/nonlinear.py
-python Supplements/Atlas/plot_lift.py
+python Supplements/Atlas/plot_lift.py --write
 python Supplements/Atlas/time_lift.py
 ~~~
 

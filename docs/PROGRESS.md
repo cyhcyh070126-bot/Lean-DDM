@@ -1,5 +1,11 @@
 # Lean-DDM research log
 
+## 2026-12-21 · Mesh rendering and matched nonlinear controls
+
+- Recomputed all 279 overlap pairs and the three plane-strain fits. The contour fills now render in a single high-resolution layer below vector edges, removing false white seams between adjacent filled regions. The plane-strain comparison marks all 15 vertices.
+- Refitted the suite C example and compared both hybrids with two Picard steps. The [nonlinear plot](../Supplements/Atlas/nonlinear.svg) uses concentric symbols for coincident histories and reports totals for 96 trajectories per amplitude. The unconstrained network uses two fewer Newton calls at amplitude 0.65 and one fewer at 3.5. The constrained network uses eight fewer at 0.03.
+- Ran `python Experiments/Figures/overlap.py --check`, rendered the overlap pair, ran the [elasticity scripts](../Supplements/Reactions/README.md#reproduce-the-results) and `python Supplements/Atlas/plot_lift.py --write`. Checked browser rendering at README width. The solver inputs, raw tables and Lean source blocks are unchanged.
+
 ## 2026-12-21 · Source comparisons for the interface estimates
 
 - [Origins of the interface proofs](../Blueprint/Origins.md) traces all 76 core statements previously indexed only to a module. Seven compare to published formulas, 56 give local derivations and 13 treat constructed examples. A theorem in a proof of an example counts as one statement.

@@ -280,18 +280,18 @@ The third and fourth rows refresh the stored reference when a prediction fails t
 
 On two unit squares with 105 free nodal values, the left flux is $\sigma(e)=a(e+ce^3/(1+e^2))$ for each gradient component. The right flux is linear. The network maps **seven trace coordinates to 49 interior corrections**. Each fit uses 1,024 nonlinear FE solves for supervision. The constrained model omits the linear term in the readout. The hybrid applies one Picard correction to the prediction. A failed local residual test triggers a Newton solve at the current trace.
 
-[![Global and hybrid fields, their nodal difference, cumulative local solves and mean local solves at three load amplitudes.](Supplements/Atlas/nonlinear.svg)](Supplements/Atlas/NonlinearLift.md)
+[![Global and hybrid fields, their nodal difference, cumulative local Newton calls and totals for the three methods at each load amplitude.](Supplements/Atlas/nonlinear.svg)](Supplements/Atlas/NonlinearLift.md)
 
-**Effect of load amplitude.** Panels (a)–(d) show one run at amplitude 0.65. Its maximum nodal error against an independent global Newton solve is 5.82e−8. Panel (e) shows means. The table gives **total local Newton calls** for the same cases in suite C, with $c=0.45$ and 96 paired runs per amplitude.
+**Effect of load amplitude.** Panels (a)–(d) show one run at amplitude 0.65. Its maximum nodal error against an independent global Newton solve is 5.82e−8. In panel (d) the two hybrid histories coincide at all updates. The concentric circles mark both. Panel (e) and the table give **total local Newton calls** in suite C, with $c=0.45$ and 96 paired runs per amplitude.
 
-| Load amplitude | Two Picard steps | Constrained network and one Picard step |
-|---|---:|---:|
-| 0.03 | **28** | 88 |
-| 0.65 | 484 | **236** |
-| 3.5 | 440 | **238** |
-| All 288 pairs | 952 | **562** |
+| Load amplitude | Two Picard steps | Network + Picard | Constrained network + Picard |
+|---|---:|---:|---:|
+| 0.03 | **28** | 96 | 88 |
+| 0.65 | 484 | **234** | 236 |
+| 3.5 | 440 | **237** | 238 |
+| All 288 runs per method | 952 | 567 | **562** |
 
-The hybrid required **41% fewer calls overall** and reduced the number of Newton linear systems from 1,816 to 945. In 288 paired comparisons, it used fewer calls in 192, the same number in 36 and more in 60. The pairs share four fits, eight loading directions, three amplitudes and three acceptance tolerances. They are dependent. Two Picard steps required fewer calls at the smallest amplitude. The counts exclude training and residual evaluation. The measured online savings in suite C did not cover the training cost.
+Compared with two Picard steps, the constrained hybrid required **41% fewer calls overall** and reduced the number of Newton linear systems from 1,816 to 945. In 288 paired comparisons, it used fewer calls in 192, the same number in 36 and more in 60. The pairs share four fits, eight loading directions, three amplitudes and three acceptance tolerances. They are dependent. Two Picard steps required fewer calls at the smallest amplitude. The counts exclude training and residual evaluation. The measured online savings in suite C did not cover the training cost.
 
 **What did the constraint add?** With the same Picard correction, the unconstrained hybrid used 567 calls. The constrained version used 562. Of the [288 direct comparisons](docs/ScientificReview.md#what-the-nonlinear-comparison-isolates), 271 tied, 11 favored the constrained readout and six favored the unconstrained one. The 41% reduction above is relative to two Picard steps.
 
