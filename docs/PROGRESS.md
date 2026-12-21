@@ -1,5 +1,12 @@
 # Lean-DDM research log
 
+## 2026-12-21 · Matched fields and stopping tests
+
+- Recovered both P1 interiors independently at update 27. The [trace profiles and error maps](../assets/readme/trace-fields.svg) use the full 4,096-triangle solution and all 31 free trace nodes. Checked the three histories against the saved records. The [load comparison](../assets/readme/trace-loads.svg) retains both groups without a small step by update 64.
+- Resampled the P2 tube on both sides of the interface using `section.py`. Rendered the [section](../assets/readme/tube-section.svg) and [local reaction diagnostic](../assets/readme/tube-balance.svg) with consistent method colors and line styles. These runs normalize the trace defect differently.
+- Extended the automated nonlinear table check to include the unconstrained readout. The initial three-column table exposed an assumption of two columns in the old check. The new check compares all three totals, Newton system counts and both sets of 288 matched outcomes.
+- [Figure sources and reproduction](FIGURES.md#reproduce-the-numerical-figures) describe the checks for the seven-page collection. Inspected SVG rendering at README width and verified each PDF page. The figures report the same fixed-mesh experiments and do not establish convergence under refinement.
+
 ## 2026-12-21 · Mesh rendering and matched nonlinear controls
 
 - Recomputed all 279 overlap pairs and the three plane-strain fits. The contour fills now render in a single high-resolution layer below vector edges, removing false white seams between adjacent filled regions. The plane-strain comparison marks all 15 vertices.

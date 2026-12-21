@@ -164,19 +164,22 @@ for row in rows:
     samples[key] = (delta, 100*balance)
 assert {k for k, v in samples.items() if v[0] < 1e-7} == {(0, 118), (8, 24)}
 assert samples[8, 6][1] < samples[8, 24][1]
-mpl.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11.3,
+mpl.rcParams.update({"font.family": "STIXGeneral", "font.size": 14, "mathtext.fontset": "stix",
                      "axes.edgecolor": "#72808c", "axes.linewidth": .78,
                      "axes.spines.top": False, "axes.spines.right": False,
                      "text.color": "#192737", "axes.labelcolor": "#192737",
                      "xtick.color": "#36495c", "ytick.color": "#36495c",
                      "svg.hashsalt": "P2-local", "svg.fonttype": "path"})
 fig, axes = plt.subplots(1, 2, figsize=(10.7, 4.45))
-fig.subplots_adjust(left=.085, bottom=.267, top=.834, right=.971, wspace=.30)
+fig.subplots_adjust(left=.085, bottom=.284, top=.825, right=.971, wspace=.36)
 xs = [6, 12, 18, 24]
-colors = ["#006197", "#b33e19"]
+colors = ["#255a9b", "#b54611"]
 for k, ax in enumerate(axes):
-    ax.set_title(["(a)   Relative trace defect", "(b)   FE force imbalance"][k],
-                 loc="left", pad=15, fontweight="semibold", fontsize=13)
+    ax.annotate(("(a)", "(b)")[k], (0,1), (0,14), xycoords="axes fraction",
+                textcoords="offset points", weight="bold", fontsize=15)
+    ax.annotate(("Relative trace defect", "FE force imbalance")[k],
+                (.55,1), (0,14), xycoords="axes fraction",
+                textcoords="offset points", ha="center", fontsize=15)
     ax.set_xlabel("Interface updates", labelpad=6)
     ax.set_xlim(4.7, 25.3)
     ax.set_xticks(xs)
@@ -185,27 +188,31 @@ for k, ax in enumerate(axes):
     ax.grid(axis="y", color="#dce3e8", linewidth=.85)
     if k == 0:
         ax.set_yscale("log")
-        ax.set_ylim(1.8e-8, .9)
+        ax.set_ylim(1.25e-8, .9)
         ax.set_yticks([10.**(-i) for i in [1, 3, 5, 7]])
         ax.minorticks_off()
     else:
-        ax.set_ylim(8, 19.3)
+        ax.set_ylim(7.25, 19.3)
         ax.set_yticks([9, 12, 15, 18])
         ax.yaxis.set_major_formatter(PercentFormatter(100, decimals=0))
     for i, depth in enumerate([0, 8]):
         ys = [samples[depth, j][k] for j in xs]
-        ax.plot(xs, ys, color=colors[i], lw=2.05, linestyle=["--", "-"][i],
+        ax.plot(xs, ys, color=colors[i], lw=2.05, linestyle=["-", "--"][i],
                 marker=["s", "o"][i], ms=7.7, mec=colors[i], mew=1.6,
                 mfc=["white", colors[i]][i], clip_on=False,
-                label=["Relaxation (0.1)", "IQN-ILS (depth 8)"][i])
-for j, xy, side in [(6, (1, -19), "left"), (24, (1, 10), "right")]:
+                label=["Relaxation (0.1)", "IQN-ILS, depth 8"][i])
+for j, xy, side in [(6, (3, -22), "left"), (24, (1, 10), "right")]:
     y = samples[8, j][1]
     axes[1].annotate(f"{y:.2f}%", (j, y), xytext=xy, ha=side, textcoords="offset points",
-                     color=colors[1], fontweight="semibold", fontsize=10.6)
+                     color=colors[1], fontweight="semibold", fontsize=13)
 axes[0].annotate(r"$7.16\times10^{-8}$", (24, samples[8, 24][0]),
-                 xytext=(3, 38), ha="right", textcoords="offset points",
-                 color=colors[1], fontsize=11.2)
+                 xytext=(6, 56), ha="right", textcoords="offset points",
+                 color=colors[1], fontsize=13.5,
+                 arrowprops=dict(arrowstyle="-", lw=.8, color=colors[1], shrinkB=5))
 fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", frameon=False,
            bbox_to_anchor=(.52, .014), ncol=2, columnspacing=3, handlelength=3.1)
-fig.savefig("assets/readme/tube-balance.svg", metadata={"Date": None})
+out = Path("assets/readme/tube-balance.svg")
+fig.savefig(out, metadata={"Date": None})
+out.write_bytes(out.read_text(encoding="utf8").encode("utf8"))
+plt.close(fig)
 ```

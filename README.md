@@ -155,6 +155,8 @@ For boundary data $xy$ on the rectangle $[0,2]\times[0,1]$, the nodal reference 
 
 ## Numerical experiments
 
+[Download seven numerical figures with captions (PDF)](assets/readme/solver-figures.pdf?raw=1) · [Data and plotting code](docs/FIGURES.md#reproduce-the-numerical-figures)
+
 We use the global discrete solution on each mesh as the reference. In the learned coupling tests we also evaluate the original FE equations at the returned interface displacement. These numerical tests use the loads, tolerances and initial data below. The [Lean theorems](#what-is-proved) state the assumptions under which an error estimate holds.
 
 | Experiment | Main observation |
@@ -209,9 +211,9 @@ We use overlap width 1/8 for Schwarz, weight 1/4 for Dirichlet–Neumann (D–N)
 
 We keep the Poisson mesh, original load, right-hand FE solve and D–N weight fixed. In the finite element–neural operator (FE–NO) coupling, a fixed-grid DeepONet takes **31 interface displacements** and returns **31 nodal reactions** for the homogeneous left problem. The load contribution stays exact. Each of five fits uses 1,536 FE training pairs and 512 held-out traces. Both interiors in the figure come from FE recovery at the predicted trace.
 
-[![At update 27 the direct learned reaction leaves a much larger error than either the FE baseline or the checked reaction.](assets/readme/matched.png)](Proofs.md#a-learned-reaction-on-the-same-poisson-problem)
+[![One global FE solution, three trace error profiles at update 27, and three reconstructions with their absolute nodal errors. The direct FE–NO error is about six orders of magnitude larger.](assets/readme/trace-fields.svg)](Proofs.md#a-learned-reaction-on-the-same-poisson-problem)
 
-**Field comparison at update 27.** For seed 617 the maximum nodal errors are **8.05e−9** for FE–FE, **1.33e−2** for direct substitution and **1.04e−8** for the checked method. The logarithmic scale in the last column reveals a difference of six orders of magnitude that is hard to see in the reconstructed fields.
+**Field comparison at update 27.** Panel (a) shows the common reference. Panel (b) compares all 31 free interface nodes. The three columns below pair each reconstruction with its absolute nodal error. For seed 617 the maximum nodal errors are **8.05e−9** for FE–FE, **1.33e−2** for direct substitution and **1.04e−8** for the checked method. The last row uses a shared logarithmic scale with a display floor of $10^{-10}$. The profile and maxima use the original nodal values.
 
 **What a fixed point certifies.** For a positive definite receiving block $N$, nonzero relaxation and a reaction defect $\delta$, the [Lean identity](DDM/Interface.lean#L46) is
 
@@ -237,7 +239,16 @@ The checked method evaluates the true FE reaction and falls back when the [react
 
 For seed 617, the direct displacement update approaches machine precision while the relative FE residual remains **5.45%** at update 64. The iteration has nearly solved the learned interface equation, but the two FE reactions still fail to balance.
 
+</details>
+
 **Control on the same training pairs.** This homogeneous FE reaction is exactly linear. In all five full-rank designs a linear least-squares fit recovered it to numerical precision. Relative test errors were $1.18\times10^{-15}$ to $2.87\times10^{-15}$ for the linear fits and **2.63%–2.84%** for DeepONet. On [12 loads and five fits](Experiments/TraceAudit/README.md), 50 of 60 unguarded runs had an absolute Euclidean step below $10^{-8}$ by update 64. All 50 still had maximum nodal errors above $10^{-3}$ at the first such step. All 60 guarded runs reached the residual bound, with **1,566 FE fallbacks in 1,739 updates**. This linear problem gives no evidence of an advantage over the linear fit.
+
+[![The first small step leaves large errors in 50 cases. Ten cases never cross the threshold. The bar labels give the number of FE fallbacks out of all guarded updates.](assets/readme/trace-loads.svg)](Experiments/TraceAudit/README.md#load-and-frequency-tests)
+
+**How to read the load tests.** Each row uses the same five fits. Panel (a) samples the maximum nodal error at the first small step. Panel (b) measures the true relative FE residual at update 64, even if a step was small earlier. Panel (c) shows the number of FE fallbacks divided by the number of guarded updates, pooled over the five fits. The two missing groups in (a) are the largest loads in modes 15 and 31.
+
+<details>
+<summary>Seven-node diffusion comparison</summary>
 
 A [separate diffusion test](Supplements/Stopping/README.md) uses seven free interface nodes and ten fits. At the first relative displacement increment at most $10^{-6}$, direct substitution leaves **1.34%–1.85%** relative force imbalance. Checking the reaction or refreshing a stored reaction keeps it below 2e−7. This comparison normalizes increments by the known FE trace norm.
 
@@ -303,9 +314,9 @@ We evaluated the [published DeepONet checkpoint and meshes](Supplements/Refineme
 
 **Which test stops the run?** [Wang et al., Algorithm 1 and equations (26)–(27)](https://arxiv.org/html/2606.08796#S2.SS3) relax interface stress and monitor the sum of two subdomain displacement increments in $L^2$. Our static variant relaxes or accelerates the exterior trace map $T$. It stops on $\|T(x)-x\|_2/\|x_*\|_2$, using the known FE trace $x_*$ for retrospective comparison. The counts below belong to this implementation.
 
-[![At mid-height the tied FE and hybrid tube fields appear similar. IQN-ILS reduces the fixed-point residual faster, while both trace errors level off near two percent.](Supplements/Refinement/tube.svg)](Supplements/Refinement/README.md#a-three-dimensional-checkpoint-test)
+[![At mid-height the tied FE and hybrid tube fields appear similar. IQN-ILS reduces the fixed-point residual faster, while both trace errors level off near two percent.](assets/readme/tube-section.svg)](Supplements/Refinement/README.md#a-three-dimensional-checkpoint-test)
 
-**What acceleration changes.** Panels (a)–(c) show the section at $z=2$. In (d) both methods reach a relative fixed-point residual below $10^{-7}$. In (e) both retain about **2.09% displacement error** on the interface.
+**What acceleration changes.** Panels (a)–(c) show the section at $z=2$. The hybrid field combines the inner prediction and the outer FE solution recovered with the final accelerated trace imposed. We sample the two meshes independently on either side of the dashed arc. In (d) both methods reach a relative fixed-point residual below $10^{-7}$. In (e) both retain about **2.09% displacement error** on the interface.
 
 | P2 measurement | Relaxation 0.1 | IQN-ILS, depth 8 |
 |---|---:|---:|

@@ -1,6 +1,6 @@
 # Lean-DDM figures
 
-[Home](../README.md) · [Proofs and derivations](../Proofs.md) · [3D films](../Visualization/README.md) · [Figure scripts](../Experiments/Figures/README.md)
+[Seven numerical figures (PDF)](../assets/readme/solver-figures.pdf?raw=1) · [Reproduction](#reproduce-the-numerical-figures) · [Home](../README.md) · [Proofs and derivations](../Proofs.md) · [3D films](../Visualization/README.md) · [Figure scripts](../Experiments/Figures/README.md)
 
 Choose a figure to open it at full resolution. The last column links to the model, proof or computation that gives the figure its meaning. All numerical comparisons depend on the stated mesh, load and stopping criterion.
 
@@ -19,9 +19,40 @@ The following CSV files contain numerical histories for the figures. Errors are 
 
 **Poisson.** The [discrete sine expansion](../Proofs.md#when-the-sweep-counts-change) gives the error history. `max_discretization_error` compares the full FE solution with the analytical solution at mesh nodes. `max_iteration_error` compares the reconstruction with the full FE solution. The overlap rule is blank for the two methods with a single interface. [Field comparison](../assets/readme/comparison.png) · [Mesh and frequency tests](../assets/readme/stress.png)
 
-**Learned reactions.** The [five-fit experiment](../Proofs.md#five-training-runs-and-two-stopping-decisions) uses the original Poisson mesh and load. `residual_bound` is the product of the infinity norms of the inverse interface matrix and the FE residual. The relative FE residual and increment use Euclidean norms, normalized by the interface load and reference trace respectively. The increment starts at update one. [Fields](../assets/readme/matched.png) · [Decisions](../assets/readme/decisions.png)
+**Learned reactions.** The [five-fit experiment](../Proofs.md#five-training-runs-and-two-stopping-decisions) uses the original Poisson mesh and load. `residual_bound` is the product of the infinity norms of the inverse interface matrix and the FE residual. The relative FE residual and increment use Euclidean norms, normalized by the interface load and reference trace respectively. The increment starts at update one. [Fields and profiles](../assets/readme/trace-fields.svg) · [Twelve loads](../assets/readme/trace-loads.svg) · [Original grid](../assets/readme/matched.png) · [Decisions](../assets/readme/decisions.png)
 
 **Tube.** The [P2 comparison](../Supplements/Refinement/README.md#a-three-dimensional-checkpoint-test) uses a published checkpoint. Both the fixed-point residual and trace error use the norm of the tied FE trace as denominator. The last column divides the norm of the sum of the FE reactions by the norm of the reference inner reaction. The CSV contains measurements from Lean-DDM. The original model and meshes remain with their authors. [Tube sections and curves](../Supplements/Refinement/tube.svg) · [Numerical replay](../Supplements/Refinement/README.md#numerical-replay)
+
+## Reproduce the numerical figures
+
+The [seven-page PDF](../assets/readme/solver-figures.pdf) uses the same SVG files as the main page. Vector text outlines, mesh edges, axes and line plots stay sharp when enlarged. The shaded fields use high-resolution raster layers. Compositing each set of filled contours once prevents browsers from drawing white seams at the boundaries between adjacent colors.
+
+| Page | Plotted quantity | Inputs and procedure |
+| --- | --- | --- |
+| 1 | [Overlapping Schwarz](../Experiments/Figures/overlap.svg) | [279 pairs](../Experiments/Figures/overlap.csv) and the [sparse element solves](../Experiments/Figures/README.md#1-a-discrete-solution-independent-of-the-sparse-solver). The transfer lines mark the neighbor's boundary. |
+| 2 | [Global solve, traces and fields](../assets/readme/trace-fields.svg) | [Seed 617 and FE baseline](../assets/readme/matched.csv). Assemble a global system and recover both subdomain interiors independently at update 27. Compare the nodal maxima and the interface residual before rendering. |
+| 3 | [Direct and guarded reactions](../assets/readme/trace-loads.svg) | [All 192 trajectories](../Experiments/TraceAudit/runs.csv). Within each load row, vertical offsets order the fits from 617 to 621. Panel (a) shows the first strict absolute Euclidean step below $10^{-8}$, plotting the error then. Panel (b) uses the terminal force norm divided by the applied interface load norm. Panel (c) prints fallback counts over total updates. |
+| 4 | [Plane strain](../Supplements/Reactions/fields.svg) | [Elasticity and rendering scripts](../Supplements/Reactions/README.md#reproduce-the-results). The 15 markers denote physical vertices. Colors interpolate the nodal magnitudes on the 16 deformed triangles. |
+| 5 | [Nonlinear subdomain solves](../Supplements/Atlas/nonlinear.svg) | [Recompute the representative case](../Supplements/Atlas/plot_lift.py) and sum the paired [suite C counts](../Supplements/Atlas/nonlinear.csv). Concentric marks denote exact coincidence of the two hybrid call histories in that example. |
+| 6 | [P2 tube section and histories](../assets/readme/tube-section.svg) | [Section procedure](../Supplements/Refinement/README.md#reproduce-this-study) and [144 records](../assets/readme/tube_p2.csv). The inner prediction and recovered outer field are evaluated at 15,385 points per side. No interpolation crosses the interface. The denominator in both histories is the reference trace norm. |
+| 7 | [Force equilibrium](../assets/readme/tube-balance.svg) | [Four common samples from a separate experiment](TubeBalance.md). The defect uses the current trace norm. The force ratio uses the sum of the two current reaction norms. Lines between samples are visual guides. |
+
+From the root, with Python assertions enabled, the [trace renderer](../Visualization/trace_figures.py) checks the reaction histories against the saved records, then writes pages 2 and 3 as SVG. It leaves all solver tables intact.
+
+```sh
+python -m pip install -r Experiments/Figures/requirements.txt
+python Visualization/trace_figures.py --write
+```
+
+For page 6, follow the [P2 instructions](../Supplements/Refinement/README.md#reproduce-this-study) through `tube2.py`, then run the chapter's `section.py` beside `fields2.npz`. Pass `--section path/to/section.npz` to the trace renderer. Omit `--write` for an in-memory check or use `--out DIR` in its place to export SVG, PDF and 600 dpi PNG files separately for these plots. The [original sectional plot](../Supplements/Refinement/tube.svg) remains in the chapter.
+
+To regenerate page 1 alone without changing any records, run the following from `Experiments/Figures`. For page 4 use the embedded `panels.py`. For page 5 run `python Supplements/Atlas/plot_lift.py --write` at the repository root. Page 7 uses the plotting block in [the balance note](TubeBalance.md).
+
+```sh
+python -c "import render as r; r.export(r.overlap(r.experiment(True)), 'overlap', 'render')"
+```
+
+The [PDF builder](../Visualization/solver_figures.cjs) reads only the checked-in SVGs. It was tested with Node 24.14.1, Playwright 1.62.1 and pdf-lib 1.17.1, with Chromium installed for Playwright. Run `node Visualization/solver_figures.cjs --write` from the root. Without `--write` it validates the page count in memory. The output has a common page width and a height fitted to each figure. Browser and font versions may change line breaks.
 
 ## Proof graphs
 
@@ -99,7 +130,7 @@ In this harmonic benchmark the two runs use the same grid and different overlaps
 
 ## Learned fields and reactions
 
-[![Reference displacement, coupled field, pointwise error and convergence histories for a three-dimensional tube.](../Supplements/Refinement/tube.svg)](../Supplements/Refinement/README.md#a-three-dimensional-checkpoint-test)
+[![Reference displacement, coupled field, pointwise error and convergence histories for a three-dimensional tube.](../assets/readme/tube-section.svg)](../Supplements/Refinement/README.md#a-three-dimensional-checkpoint-test)
 
 In this tube test the fixed-point residual falls below $10^{-7}$ while the relative trace error remains above 2%. The finite element reference supplies a separate accuracy check.
 
