@@ -4,7 +4,7 @@
 
 ## Measured reactions
 
-[One reference solve after measuring a trace](ReactionReuse.md) · [Fixed reference iteration](../Supplements/Probes/Momentum.md)
+[One reference solve after measuring a trace](ReactionReuse.md) · [Material catalogue](ReactionReuse.md#finite-catalogue-check) · [Optimal measurement](ReactionReuse.md#a-sharp-design-result-for-this-mesh) · [Fixed reference iteration](../Supplements/Probes/Momentum.md)
 
 [Proofs and counterexample](../Supplements/Probes/README.md) · [Source comparisons](../Supplements/Probes/Sources.md) · [Adaptive measurements](../Supplements/Probes/Adaptive.md) · [Single-query minimax theorem](../Supplements/Probes/OneQuery.lean) · [Nonmatching material change](../Experiments/ReactionBounds/README.md)
 

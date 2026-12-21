@@ -1,6 +1,6 @@
 # Checking and correcting a trace with one reference solve
 
-[Problem and data](../Experiments/ReactionBounds/README.md) · [Exact conditioning](../Supplements/Probes/README.md#exact-conditioning) · [Energy guarantee](../Supplements/Probes/README.md#the-minimax-displacement) · [Code for the table](#reproduction)
+[Problem and data](../Experiments/ReactionBounds/README.md) · [Exact conditioning](../Supplements/Probes/README.md#exact-conditioning) · [Energy guarantee](../Supplements/Probes/README.md#the-minimax-displacement) · [Code for the table](#reproduction) · [Sixteen materials](#finite-catalogue-check) · [Optimal input](#a-sharp-design-result-for-this-mesh)
 
 The nonmatching experiment uses a target reaction at a frozen displacement. Its corrected trace uses two updated endpoint systems. Can the same observation support a correction when only a fixed reference factorization is available?
 
@@ -23,7 +23,7 @@ The [conditioned endpoints](../Supplements/Probes/ReactionData.lean) for this en
 G=L+pp^\top/\eta,\qquad H=q^2L-ww^\top/\beta.
 ```
 
-All seven trials have strictly positive pivots. In exact arithmetic a zero pivot with a zero column contributes zero. A zero pivot with a nonzero column makes the data inconsistent. The script below asserts the strict case. It has no rule for rounding noisy pivots.
+All seven trials have strictly positive pivots. In exact arithmetic a zero pivot with a zero column contributes zero. A zero pivot with a nonzero column makes the data inconsistent. The script permits a zero lower column for the all-low material in the catalogue and checks strict positivity for the upper update. It has no rule for rounding noisy pivots.
 
 ## Reuse of the reference solve
 
@@ -105,9 +105,9 @@ def repair(x, z):
     eta, beta = p.dot(x), w.dot(x)
     den = q**2*beta - w.dot(b)
     assert L*v == p and L*b == w
-    # These seven cases use the strict branch of each update.
-    assert eta > 0 and beta > 0 and den > 0
-    d = t - v*(p.dot(t)/(eta + p.dot(v)))
+    assert beta > 0 and den > 0 and eta >= 0
+    assert eta > 0 or p.is_zero_matrix
+    d = t if eta == 0 else t - v*(p.dot(t)/(eta + p.dot(v)))
     e = (t + b*(w.dot(t)/den))/q**2
     lo, hi = r.dot(e), r.dot(d)
     base = x + t/q
@@ -132,4 +132,129 @@ for name, x in trials.items():
     vals += [s.ceiling(10**6*z) for z in (cap0, cap1)]
     vals += [s.floor(10**6*z+Q(1, 2)) for z in (err0, err1)]
     print("|", name, "|", " | ".join(map(str, vals)), "|")
+```
+
+## Finite catalogue check
+
+Keep the right block, interpolation, load and seven starting traces fixed. On the left split the $8\times8$ cells into four equal squares. A bit assigns coefficient $1/2$ (zero) or $2$ (one) to each square, in order from lower left to lower right, then upper left to upper right. All 16 assignments enter the test. The target of the first table uses a different coefficient field. These are repeated deterministic comparisons on a fixed mesh.
+
+For each pair of a start and a material, evaluate both corrections using the same single full response. The correction has no access to the catalogue. Solve the actual interface system independently to score the loss. The threshold remains $10^{-3}$ in squared energy.
+
+| Trace evaluated | Actual passes | Certified passes | Certified failures | Inconclusive |
+|---|---:|---:|---:|---:|
+| Uncorrected | 0 | 0 | 112 | 0 |
+| Reference correction | 84 | 3 | — | 109 |
+| Conditioned center | 112 | 112 | — | 0 |
+
+A dash means no lower-bound test was run. The two correction tests only compute upper bounds on the corrected loss. For the reference correction 109 cases lack an acceptance certificate. Of those, 81 satisfy the threshold and 28 fail it. All three certified reference passes use the non-neural reference start. No independence or frequency model is assumed.
+
+### What can a single response distinguish?
+
+Let $A_i$ denote one of the 16 assembled operators. For nonzero input $x$ define the worst pair separation and its optimal value in Euclidean nodal coordinates by
+
+```math
+s(x)=\min_{i<j}\frac{\lVert (A_i-A_j)x\rVert_2}{\lVert x\rVert_2},
+\qquad s_*=\max_{\lVert x\rVert_2=1}s(x).
+```
+
+This question follows [Isaacson's distinguishability criterion](https://pubmed.ncbi.nlm.nih.gov/18243992/) and the [dependence on the input constraint](https://arxiv.org/pdf/physics/0003094#page=1). Here a displacement is imposed, a full reaction vector is measured and every pair competes for the same input. The [source comparisons](../Supplements/Probes/Sources.md#domain-decomposition-and-learned-subdomains) distinguish this finite test from continuum uniqueness.
+
+For **every** one of the seven starts, $0.002189<s(x)<0.002190$. The closest pair is `0010` and `1000`. Both have a single high-conductivity square on the side farthest from the interface. If the true material belongs to this known catalogue and the observation is $A_i x+e$ with $\lVert e\rVert_2\le 0.001\lVert x\rVert_2$, the nearest stored response recovers its label uniquely. Indeed every other response is at distance at least $s(x)\lVert x\rVert_2-\lVert e\rVert_2>\lVert e\rVert_2$. At half the minimum distance a midpoint can cause a tie. This noise margin applies only to identification. The stopping results above require exact reactions.
+
+Run this continuation in the same interpreter as the first block. Counts are trial upper passes, trial lower failures, trial actual passes, then upper and actual passes for the reference and the center in turn.
+
+```python
+from itertools import combinations, product
+from study import block, N
+
+labels = ["".join(m) for m in product("01", repeat=4)]
+operators = {}
+for m in labels:
+    def material(i, j):
+        return (Q(1, 2), Q(2))[int(m[int(i >= 4) + 2*int(j >= 4)])]
+
+    _, D, _ = block(N, True, material)
+    operators[m] = right + D
+
+assert operators["0000"] == L and operators["1111"] == U
+truth = {m: solve(K, F) for m, K in operators.items()}
+for name, x in trials.items():
+    columns = {m: K*x for m, K in operators.items()}
+    sep2, i, j = min(((u-v).dot(u-v)/x.dot(x), i, j)
+                     for (i, u), (j, v) in combinations(columns.items(), 2))
+    assert Q(2189, 10**6)**2 < sep2 < Q(2190, 10**6)**2
+    assert (i, j) == ("0010", "1000")
+    counts = [0]*7
+    for m, K in operators.items():
+        z = columns[m]
+        d, e, lo, hi, base, center, cap0, cap1 = repair(x, z)
+        G, H = update(L, q**2*L, x, z)
+        assert G*d == H*e == F-z
+        loss = quadratic(K, x-truth[m])
+        assert lo <= loss <= hi
+        err0, err1 = [quadratic(K, y-truth[m]) for y in (base, center)]
+        assert err0 <= cap0 and err1 <= cap1
+        for k, ok in enumerate((hi <= tol, lo > tol, loss <= tol, cap0 <= tol,
+                                err0 <= tol, cap1 <= tol, err1 <= tol)):
+            counts[k] += int(bool(ok))
+    assert counts[:3] == [0, 16, 0] and counts[4:] == [12, 16, 16]
+    assert counts[3] == (3 if name == "Reference" else 0)
+    print(name, i, j, counts)
+```
+
+### A sharp design result for this mesh
+
+**Proposition.** Write $D=A_{0010}-A_{1000}$, with subscripts interpreted as bit strings. Then
+
+```math
+s_*=\lVert D\rVert_2,\qquad
+0.0022034742923574319242 < s_* < 0.0022034742923574319243 .
+```
+
+In particular the seven existing inputs all attain more than **99.3%** of the best worst-pair separation, including the two controls. Maximizing separation is a different objective from minimizing the solution error.
+
+**Proof.** Denote the displayed endpoints by $\ell,u$, let $T=D^\top D$ and let $v$ be the normalized integer vector $h$ in the last block. For any unit input, the minimum over pairs is at most its response under $D$. Direct rational tests give $u^2I-T\succ0$ and $\lVert Cv\rVert_2>\ell$ for every pair difference $C$. This already brackets the optimum. To establish equality with the operator norm, it remains to check that an exact maximizing direction of $D$ also separates the other 119 pairs.
+
+Let $J$ reverse the nodes and $P=(I+J)/2$. The tests give $D=D^\top$, $JDJ=-D$ and $Pv=v$. Thus $T=D^2$ preserves the even and odd subspaces of $J$, and $D$ interchanges them. The top eigenvalue $\lambda=\lVert D\rVert_2^2>0$ occurs on the even subspace. Indeed, if a top eigenvector is odd, applying $D$ gives a nonzero even eigenvector of $T$ at the same eigenvalue.
+
+On the even subspace the trace is less than $1.01\ell^2$. Since $\lambda>\ell^2$ and $T$ is positive semidefinite, each remaining even eigenvalue is below $0.01\ell^2$. Choose an even unit top eigenvector $w$ with $w^\top v\ge0$. Expanding $v$ in this eigenbasis yields
+
+```math
+0.99\ell^2(1-(w^\top v)^2)
+\le \lambda-v^\top T v < u^2-\ell^2 < 10^{-19}\ell^2 .
+```
+
+Consequently $\lVert w-v\rVert_2^2=2(1-w^\top v)\le2(1-(w^\top v)^2)$ and $\lVert w-v\rVert_2<2\cdot10^{-9}$. All other pairs satisfy $\lVert Cv\rVert_2>0.004$ and $\lVert C\rVert_F<8$. By the triangle inequality their responses at $w$ exceed $0.004-8(2\cdot10^{-9})>u$. Thus the minimizing pair at $w$ is exactly the one defining $D$, which proves the claim.
+
+**Verification scope.** A numerical eigensolve suggested the even input after symmetrization and rounding. The certificate uses only integers and rational matrix operations. The proof above uses the finite-dimensional spectral theorem. This mesh-specific proposition and its arithmetic checks have not been formalized in Lean. Neither the worst pair nor the noise margin is asserted to persist under refinement, different transfer rules or other norms.
+
+```python
+# An integer approximation to a symmetric probe, in increasing node order.
+h = s.Matrix([3503243827, 5669463383, 6162049560, 5935252792,
+              6162049560, 5669463383, 3503243827])
+lower = Q(22034742923574319242, 10**22)
+upper = lower + Q(1, 10**22)
+D = operators["0010"] - operators["1000"]
+positive(upper**2*s.eye(7) - D.T*D)
+diffs = [K-J for K, J in combinations(operators.values(), 2)]
+assert len(diffs) == 120
+for C in diffs:
+    u = C*h
+    assert u.dot(u) > lower**2*h.dot(h)
+assert Q(2189, 10**6) > Q(993, 1000)*upper
+I = s.eye(7)
+J = I[::-1, :]
+P = (I+J)/2
+T = D.T*D
+assert D == D.T and J*D*J == -D and P*h == h
+assert (P*T).trace() < Q(101, 100)*lower**2
+assert upper**2 - lower**2 < Q(1, 10**19)*lower**2
+assert diffs.count(D) == 1
+for C in diffs:
+    if C != D:
+        u = C*h
+        assert u.dot(u) > Q(4, 1000)**2*h.dot(h)
+        assert (C.T*C).trace() < 64
+assert Q(4, 1000) - 8*Q(2, 10**9) > upper
+print("All 120 pairs checked")
 ```

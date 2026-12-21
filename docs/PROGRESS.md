@@ -1,5 +1,11 @@
 # Lean-DDM research log
 
+## 2026-12-22 · A finite material catalogue
+
+- [Tested 112 trace and material combinations](ReactionReuse.md#finite-catalogue-check) using the same reference and one measured vector per case. The upper bounds certify 3 reference and 112 conditioned corrections. Independent solves find 84 and 112 actual passes.
+- [Derived the optimal Euclidean separation](ReactionReuse.md#a-sharp-design-result-for-this-mesh) for these operators from reflection symmetry, an even-subspace gap and rational checks on all 120 pairs. Comparisons D14–D20 in the [source notes](../Supplements/Probes/Sources.md#domain-decomposition-and-learned-subdomains) describe related measurement design and inverse problems.
+- The finite certificate is separate from the Lean results. Open tasks include formalizing the spectral argument and testing the stability of this design under refinement. Identification with perturbed data leaves the robustness of the stopping rule open.
+
 ## 2026-12-22 · Reusing the known stiffness after one measured reaction
 
 - Applied [the rank-one inverse formula and residual equation](ReactionReuse.md#reuse-of-the-reference-solve) to the proportional enclosure of the nonmatching FE experiment. The fixed reference and the known load permit one additional solve for both endpoint corrections.
