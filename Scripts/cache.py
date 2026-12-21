@@ -3,9 +3,13 @@ from pathlib import Path
 import re
 import subprocess
 
-imports = sorted({name for path in Path("DDM").glob("*.lean")
-                  for name in re.findall(r"^(?:public )?import (Mathlib[\w.]+)",
-                                         path.read_text(encoding="utf-8"), re.M)})
+from recheck_atlas import extract, table
+
+# Include Lean embedded in the companions. The core alone misses imports
+# needed by the polynomial and harmonic-extension chapters.
+sources = [extract(row) for row in table("locations.csv")]
+imports = sorted({name for src in sources
+                  for name in re.findall(r"^(?:public )?import (Mathlib[\w.]+)", src, re.M)})
 assert imports
 print("Lake cache roots:", *imports, flush=True)
 subprocess.run(["lake", "exe", "cache", "get", *imports], check=True)

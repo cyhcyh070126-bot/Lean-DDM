@@ -2944,5 +2944,101 @@
     "relation": "independent_derivation",
     "scope": "An independent quantifier check on the published counterexample. No priority claim or refutation of the convergence theorem.",
     "group": "TH2"
+  },
+  "DDM.Projection.galerkin": {
+    "source": "cea",
+    "locator": "1964 article, historical context only. Local proof by subtraction in DDM.Projection.galerkin.",
+    "relation": "independent_derivation",
+    "scope": "This step alone requires neither coercivity nor trial membership. The later quasi-optimality bound uses both."
+  },
+  "DDM.Schur.interior_pos": {
+    "source": "mathpd",
+    "locator": "Matrix.PosDef.submatrix",
+    "relation": "direct_library_use",
+    "scope": "Principal-block positivity."
+  },
+  "DDM.Schur.interior_unit": {
+    "source": "mathpd",
+    "locator": "Matrix.PosDef.isUnit",
+    "relation": "direct_library_use",
+    "scope": "Finite-dimensional invertibility."
+  },
+  "DDM.Schur.harmonic_value": {
+    "source": "mathschur",
+    "locator": "Matrix.schur_complement_eq₁₁ via DDM.Schur.energy_split",
+    "relation": "consequence",
+    "scope": "Quadratic energy at a fixed trace."
+  },
+  "DDM.Schur.minimum": {
+    "source": "mathpd",
+    "locator": "Matrix.PosDef.posSemidef",
+    "relation": "direct_library_use",
+    "scope": "Existence of the minimum, without a linear load term."
+  },
+  "DDM.Schur.unique_minimum": {
+    "source": "mathpd",
+    "locator": "Matrix.PosDef.dotProduct_mulVec_pos",
+    "relation": "direct_library_use",
+    "scope": "Uniqueness with trace fixed."
+  },
+  "DDM.Schur.positive": {
+    "source": "mathpd",
+    "locator": "Matrix.PosDef.of_dotProduct_mulVec_pos",
+    "relation": "direct_library_use",
+    "scope": "The trace quadratic form inherits positivity without a quantitative mesh bound."
+  },
+  "DDM.Schur.inner_row": {
+    "source": "mathpd",
+    "locator": "Matrix.PosDef.mulVec_injective",
+    "relation": "direct_library_use",
+    "scope": "Solve the interior row with a general load."
+  },
+  "DDM.Schur.condensed_row": {
+    "source": "mathmul",
+    "locator": "Matrix.mulVec_sub",
+    "relation": "direct_library_use",
+    "scope": "An algebraic substitution using the total matrix inverse. This lemma alone gives no solvability assertion."
+  },
+  "DDM.Schur.condensation": {
+    "source": "mathblock",
+    "locator": "Matrix.fromBlocks_mulVec",
+    "relation": "direct_library_use",
+    "scope": "Static condensation. The connection to FEM is through the assumed block system."
+  },
+  "DDM.Interface.recovered_reaction": {
+    "source": "mathmul",
+    "locator": "Matrix.mulVec_mulVec",
+    "relation": "direct_library_use",
+    "scope": "The quantity returned is a nodal load vector."
+  },
+  "DDM.Interface.balance_iff": {
+    "source": "mathmul",
+    "locator": "Matrix.add_mulVec",
+    "relation": "direct_library_use",
+    "scope": "Algebraic balance alone does not prove well-posedness."
+  },
+  "DDM.Interface.wellposed": {
+    "source": "mathpd",
+    "locator": "Matrix.PosDef.add_posSemidef",
+    "relation": "direct_library_use",
+    "scope": "Existence and uniqueness of the balanced trace."
+  },
+  "DDM.Interface.fixed_iff": {
+    "source": "mathpd",
+    "locator": "Matrix.PosDef.inv",
+    "relation": "direct_library_use",
+    "scope": "Pointwise identity for an additive force defect. No stability claim."
+  },
+  "DDM.Interface.physical_fixed": {
+    "source": "mathpd",
+    "locator": "Matrix.PosDef.inv via DDM.Interface.fixed_iff",
+    "relation": "consequence",
+    "scope": "Identifies the target of the iteration without proving it is reached."
+  },
+  "DDM.Interface.schur_fixed": {
+    "source": "mathmul",
+    "locator": "Matrix.add_mulVec",
+    "relation": "direct_library_use",
+    "scope": "Equality of fixed-point and coupled equations. R need not make the coupled equation invertible."
   }
 }

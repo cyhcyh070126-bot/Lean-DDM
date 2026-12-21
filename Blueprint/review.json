@@ -2268,5 +2268,65 @@
     "formula": "∀ αⱼ<1, ∃ unit pairs satisfying all lower bounds and off-diagonal tests with a failed decomposition",
     "argument": "Combine strict index selection with the witness, the zero intersection and the nonclosed sum. The vectors are chosen after the entire threshold sequence.",
     "assumptions": "For each real sequence with all terms below one, use unit vectors in the explicit left and right spaces. The spans are closed linear spans."
+  },
+  "DDM.Projection.galerkin": {
+    "formula": "a(u−w,v) = 0 for v ∈ W",
+    "assumptions": "A continuous bilinear form on a real inner product space. The exact and test equations agree on W. The load is a function.",
+    "argument": "Subtract the two equations for the same v in W. Linearity in the first argument gives the result."
+  },
+  "DDM.Schur.interior_pos": {
+    "formula": "A ≻ 0",
+    "assumptions": "Finite real blocks with K = [A B; Bᵀ D] symmetric positive definite.",
+    "argument": "Restrict K along the injective inclusion of interior indices."
+  },
+  "DDM.Schur.interior_unit": {
+    "formula": "A is invertible",
+    "assumptions": "Finite real blocks with K = [A B; Bᵀ D] symmetric positive definite.",
+    "argument": "Apply invertibility of positive definite matrices to the principal block."
+  },
+  "DDM.Schur.energy_split": {
+    "formula": "E_K(u,v) = E_A(u+A⁻¹Bv) + E_S(v)",
+    "assumptions": "Finite real blocks with K = [A B; Bᵀ D] symmetric positive definite.",
+    "argument": "Install the inverse of A and complete the square with the Mathlib Schur identity."
+  },
+  "DDM.Schur.harmonic_value": {
+    "formula": "E_K(−A⁻¹Bv,v) = E_S(v)",
+    "assumptions": "Finite real blocks with K = [A B; Bᵀ D] symmetric positive definite. The interior load is zero.",
+    "argument": "Make the shifted interior variable zero in the energy split."
+  },
+  "DDM.Schur.unique_minimum": {
+    "formula": "E_K(u,v) = E_S(v) ↔ u = −A⁻¹Bv",
+    "assumptions": "Finite real blocks with K = [A B; Bᵀ D] symmetric positive definite.",
+    "argument": "Strict positivity makes a nonzero shifted interior component incompatible with equality. Substitute the extension for the converse."
+  },
+  "DDM.Schur.inner_row": {
+    "formula": "Au+Bv=f ↔ u=A⁻¹(f−Bv)",
+    "assumptions": "Finite real blocks with K = [A B; Bᵀ D] symmetric positive definite.",
+    "argument": "Use injectivity of multiplication by A and cancel the inverse."
+  },
+  "DDM.Schur.condensed_row": {
+    "formula": "Bᵀrecover(f,v)+Dv=g ↔ Sv=g−BᵀA⁻¹f",
+    "assumptions": "Finite real blocks of compatible dimensions.",
+    "argument": "Expand the defined recovery expression, distribute products and regroup terms."
+  },
+  "DDM.Interface.recovered_reaction": {
+    "formula": "Bᵀu+Dv−g = Sv−rhs(f,g)",
+    "assumptions": "Finite real blocks with K = [A B; Bᵀ D] symmetric positive definite. The interior equation holds.",
+    "argument": "Substitute the recovered interior displacement and regroup the matrix products."
+  },
+  "DDM.Interface.balance_iff": {
+    "formula": "r_N(x)+r_D(x)=0 ↔ (N+D)x=b+c",
+    "assumptions": "Real matrices on a common finite trace space. Both reactions use the same coordinates and outward convention.",
+    "argument": "Distribute the sum of matrices and collect the load terms."
+  },
+  "DDM.Interface.wellposed": {
+    "formula": "∃! x, r_N(x)+r_D(x)=0",
+    "assumptions": "Real matrices on a common finite trace space. N is positive definite and D positive semidefinite.",
+    "argument": "Use positivity of N+D to construct its inverse and prove injectivity."
+  },
+  "DDM.Interface.physical_fixed": {
+    "formula": "step(x,0,ω)=x ↔ (N+D)x=b+c",
+    "assumptions": "Real matrices on a common finite trace space. N is positive definite and the weight is nonzero.",
+    "argument": "Set the force defect to zero, then apply reaction balance."
   }
 }

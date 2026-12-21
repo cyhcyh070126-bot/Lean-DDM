@@ -101,7 +101,7 @@
       "title": "A Non-Overlapping Schwarz Hybrid Finite Element–Neural Operator Framework for Solid Mechanics on Irregular Domains",
       "url": "https://arxiv.org/html/2606.08796#S2.SS3",
       "level": "Selected pages",
-      "location": "§2.3, Algorithm 1, (26) and (27). Year of preprint."
+      "location": "`2.3, Algorithm 1 and (26)–(27). The stopping rule sums the two displacement increments in L². Our trace iteration uses a different test. Case 5 is in `3.4."
     },
     "mathschur": {
       "id": "mathschur",
@@ -141,7 +141,7 @@
       "title": "Farhat & Roux · Finite element tearing and interconnecting",
       "url": "https://doi.org/10.1002/nme.1620320604",
       "level": "Bibliographic entry",
-      "location": "FETI, planned."
+      "location": "Original FETI context. The finite-dimensional projection analysis in Proofs.md has separate hypotheses."
     },
     "bddc": {
       "id": "bddc",
@@ -149,7 +149,7 @@
       "title": "C. R. Dohrmann · A preconditioner based on constrained energy minimization",
       "url": "https://doi.org/10.1137/S1064827502412887",
       "level": "Bibliographic entry",
-      "location": "BDDC, planned."
+      "location": "Original BDDC context. For the abstract spectral comparison see Mandel and Sousedík, arXiv:0708.4031, Theorem 4.2."
     },
     "raspen": {
       "id": "raspen",
@@ -585,6 +585,30 @@
       "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/InnerProductSpace/l2Space.lean",
       "level": "Source code",
       "location": "HilbertBasis.ofRepr, orthonormal, repr_apply_apply and dense_span realize the coordinate systems in Planes and Obstruction."
+    },
+    "mathpd": {
+      "id": "mathpd",
+      "year": null,
+      "title": "Mathlib v4.36.0 · LinearAlgebra/Matrix/PosDef",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/LinearAlgebra/Matrix/PosDef.lean",
+      "level": "Source code",
+      "location": "PosDef.submatrix (187), add_posSemidef (259), dotProduct_mulVec_pos (503), mulVec_injective (561), isUnit (636), inv (639)."
+    },
+    "mathblock": {
+      "id": "mathblock",
+      "year": null,
+      "title": "Mathlib v4.36.0 · Data/Matrix/Block",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Data/Matrix/Block.lean",
+      "level": "Source code",
+      "location": "Matrix.fromBlocks_mulVec (238)."
+    },
+    "mathmul": {
+      "id": "mathmul",
+      "year": null,
+      "title": "Mathlib v4.36.0 · Data/Matrix/Mul",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Data/Matrix/Mul.lean",
+      "level": "Source code",
+      "location": "Matrix.add_mulVec (822), mulVec_mulVec (914), mulVec_sub (1095)."
     }
   },
   "records": [
@@ -1102,7 +1126,9 @@
       "related_sources": [
         "sub",
         "tw",
-        "no"
+        "no",
+        "mathmul",
+        "mathpd"
       ],
       "source_status": "background_only",
       "crosswalk": null,
@@ -2653,7 +2679,10 @@
       "related_sources": [
         "mathschur",
         "tw",
-        "sub"
+        "sub",
+        "mathpd",
+        "mathmul",
+        "mathblock"
       ],
       "source_status": "background_only",
       "crosswalk": null,
@@ -2704,7 +2733,10 @@
       "related_sources": [
         "mathschur",
         "tw",
-        "sub"
+        "sub",
+        "mathpd",
+        "mathmul",
+        "mathblock"
       ],
       "source_status": "background_only",
       "crosswalk": null,
@@ -2750,7 +2782,10 @@
       "related_sources": [
         "mathschur",
         "tw",
-        "sub"
+        "sub",
+        "mathpd",
+        "mathmul",
+        "mathblock"
       ],
       "source_status": "background_only",
       "crosswalk": null,
@@ -3371,8 +3406,8 @@
       "lean_file": "DDM/Projection.lean",
       "lean_declaration": "DDM.Projection.galerkin",
       "statement": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (a : V →L[ℝ] V →L[ℝ] ℝ) (f : V → ℝ)\n  (W : Submodule ℝ V) {u w : V}, (∀ (v : V), (a u) v = f v) → (∀ v ∈ W, (a w) v = f v) → ∀ v ∈ W, (a (u - w)) v = 0",
-      "assumptions": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (a : V →L[ℝ] V →L[ℝ] ℝ) (f : V → ℝ)\n  (W : Submodule ℝ V) {u w : V}, (∀ (v : V), (a u) v = f v) → (∀ v ∈ W, (a w) v = f v) → ∀ v ∈ W, (a (u - w)) v = 0",
-      "formula": null,
+      "assumptions": "A continuous bilinear form on a real inner product space. The exact and test equations agree on W. The load is a function.",
+      "formula": "a(u−w,v) = 0 for v ∈ W",
       "source_code": "theorem galerkin (a : V →L[ℝ] V →L[ℝ] ℝ) (f : V → ℝ) (W : Submodule ℝ V)\n    {u w : V} (hu : ∀ v, a u v = f v) (hw : ∀ v ∈ W, a w v = f v) :\n    ∀ v ∈ W, a (u - w) v = 0 := by\n  intro v hv\n  rw [map_sub, sub_apply, hu, hw v hv, sub_self]",
       "axioms": [
         "Classical.choice",
@@ -3390,14 +3425,19 @@
         "xu",
         "xz"
       ],
-      "source_status": "background_only",
-      "crosswalk": null,
+      "source_status": "independent_derivation",
+      "crosswalk": {
+        "source": "cea",
+        "locator": "1964 article, historical context only. Local proof by subtraction in DDM.Projection.galerkin.",
+        "relation": "independent_derivation",
+        "scope": "This step alone requires neither coercivity nor trial membership. The later quasi-optimality bound uses both."
+      },
       "source_theorem_number": null,
-      "source_locator": null,
+      "source_locator": "1964 article, historical context only. Local proof by subtraction in DDM.Projection.galerkin.",
       "group": null,
-      "year": null,
-      "proof_summary": "Derive quasi-optimality and the energy loss of two successive corrections.",
-      "summary_scope": "module",
+      "year": 1964,
+      "proof_summary": "Subtract the two equations for the same v in W. Linearity in the first argument gives the result.",
+      "summary_scope": "declaration",
       "upstream": [],
       "downstream": [
         "DDM.Projection.cea"
@@ -3950,7 +3990,10 @@
       "related_sources": [
         "mathschur",
         "tw",
-        "sub"
+        "sub",
+        "mathpd",
+        "mathmul",
+        "mathblock"
       ],
       "source_status": "background_only",
       "crosswalk": null,
@@ -3981,8 +4024,8 @@
       "lean_file": "DDM/Schur.lean",
       "lean_declaration": "DDM.Schur.interior_pos",
       "statement": "∀ {I : Type u_1} {J : Type u_2} {A : Matrix I I ℝ} {B : Matrix I J ℝ} {D : Matrix J J ℝ},\n  (Matrix.fromBlocks A B B.conjTranspose D).PosDef → A.PosDef",
-      "assumptions": "∀ {I : Type u_1} {J : Type u_2} {A : Matrix I I ℝ} {B : Matrix I J ℝ} {D : Matrix J J ℝ},\n  (Matrix.fromBlocks A B B.conjTranspose D).PosDef → A.PosDef",
-      "formula": null,
+      "assumptions": "Finite real blocks with K = [A B; Bᵀ D] symmetric positive definite.",
+      "formula": "A ≻ 0",
       "source_code": "theorem interior_pos (hk : (fromBlocks A B Bᴴ D).PosDef) : A.PosDef := by\n  exact hk.submatrix (e := Sum.inl) Sum.inl_injective",
       "axioms": [
         "Classical.choice",
@@ -3996,16 +4039,24 @@
       "related_sources": [
         "mathschur",
         "tw",
-        "sub"
+        "sub",
+        "mathpd",
+        "mathmul",
+        "mathblock"
       ],
-      "source_status": "background_only",
-      "crosswalk": null,
+      "source_status": "direct_library_use",
+      "crosswalk": {
+        "source": "mathpd",
+        "locator": "Matrix.PosDef.submatrix",
+        "relation": "direct_library_use",
+        "scope": "Principal-block positivity."
+      },
       "source_theorem_number": null,
-      "source_locator": null,
+      "source_locator": "Matrix.PosDef.submatrix",
       "group": null,
       "year": null,
-      "proof_summary": "Recover the interior unknowns and identify the minimum energy of a prescribed trace.",
-      "summary_scope": "module",
+      "proof_summary": "Restrict K along the injective inclusion of interior indices.",
+      "summary_scope": "declaration",
       "upstream": [],
       "downstream": [
         "DDM.Schur.energy_split",
@@ -5365,7 +5416,9 @@
       "related_sources": [
         "sub",
         "tw",
-        "no"
+        "no",
+        "mathmul",
+        "mathpd"
       ],
       "source_status": "background_only",
       "crosswalk": null,
@@ -8316,8 +8369,8 @@
       "lean_file": "DDM/Schur.lean",
       "lean_declaration": "DDM.Schur.interior_unit",
       "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] {A : Matrix I I ℝ} {B : Matrix I J ℝ}\n  {D : Matrix J J ℝ}, (Matrix.fromBlocks A B B.conjTranspose D).PosDef → IsUnit A",
-      "assumptions": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] {A : Matrix I I ℝ} {B : Matrix I J ℝ}\n  {D : Matrix J J ℝ}, (Matrix.fromBlocks A B B.conjTranspose D).PosDef → IsUnit A",
-      "formula": null,
+      "assumptions": "Finite real blocks with K = [A B; Bᵀ D] symmetric positive definite.",
+      "formula": "A is invertible",
       "source_code": "theorem interior_unit (hk : (fromBlocks A B Bᴴ D).PosDef) : IsUnit A :=\n  (interior_pos hk).isUnit",
       "axioms": [
         "Classical.choice",
@@ -8331,16 +8384,24 @@
       "related_sources": [
         "mathschur",
         "tw",
-        "sub"
+        "sub",
+        "mathpd",
+        "mathmul",
+        "mathblock"
       ],
-      "source_status": "background_only",
-      "crosswalk": null,
+      "source_status": "direct_library_use",
+      "crosswalk": {
+        "source": "mathpd",
+        "locator": "Matrix.PosDef.isUnit",
+        "relation": "direct_library_use",
+        "scope": "Finite-dimensional invertibility."
+      },
       "source_theorem_number": null,
-      "source_locator": null,
+      "source_locator": "Matrix.PosDef.isUnit",
       "group": null,
       "year": null,
-      "proof_summary": "Recover the interior unknowns and identify the minimum energy of a prescribed trace.",
-      "summary_scope": "module",
+      "proof_summary": "Apply invertibility of positive definite matrices to the principal block.",
+      "summary_scope": "declaration",
       "upstream": [
         "DDM.Schur.interior_pos"
       ],
@@ -9666,8 +9727,8 @@
       "lean_file": "DDM/Interface.lean",
       "lean_declaration": "DDM.Interface.balance_iff",
       "statement": "∀ {J : Type u_2} [inst : Fintype J] (N D : Matrix J J ℝ) (b c x : J → ℝ),\n  DDM.Interface.reaction N b x + DDM.Interface.reaction D c x = 0 ↔ (N + D).mulVec x = b + c",
-      "assumptions": "∀ {J : Type u_2} [inst : Fintype J] (N D : Matrix J J ℝ) (b c x : J → ℝ),\n  DDM.Interface.reaction N b x + DDM.Interface.reaction D c x = 0 ↔ (N + D).mulVec x = b + c",
-      "formula": null,
+      "assumptions": "Real matrices on a common finite trace space. Both reactions use the same coordinates and outward convention.",
+      "formula": "r_N(x)+r_D(x)=0 ↔ (N+D)x=b+c",
       "source_code": "theorem balance_iff (N D : Matrix J J ℝ) (b c x : J → ℝ) :\n    reaction N b x + reaction D c x = 0 ↔ (N+D) *ᵥ x = b+c := by\n  rw [reaction, reaction, add_mulVec,\n    show N *ᵥ x - b + (D *ᵥ x - c) = (N *ᵥ x + D *ᵥ x) - (b+c) by abel,\n    sub_eq_zero]",
       "axioms": [
         "Classical.choice",
@@ -9681,16 +9742,23 @@
       "related_sources": [
         "sub",
         "tw",
-        "no"
+        "no",
+        "mathmul",
+        "mathpd"
       ],
-      "source_status": "background_only",
-      "crosswalk": null,
+      "source_status": "direct_library_use",
+      "crosswalk": {
+        "source": "mathmul",
+        "locator": "Matrix.add_mulVec",
+        "relation": "direct_library_use",
+        "scope": "Algebraic balance alone does not prove well-posedness."
+      },
       "source_theorem_number": null,
-      "source_locator": null,
+      "source_locator": "Matrix.add_mulVec",
       "group": null,
       "year": null,
-      "proof_summary": "Write balance using the sum of outward reactions.",
-      "summary_scope": "module",
+      "proof_summary": "Distribute the sum of matrices and collect the load terms.",
+      "summary_scope": "declaration",
       "upstream": [
         "DDM.Interface.reaction",
         "DDM.Interface.reaction.eq_1",
@@ -11874,8 +11942,8 @@
       "lean_file": "DDM/Schur.lean",
       "lean_declaration": "DDM.Schur.condensed_row",
       "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I] (A : Matrix I I ℝ)\n  (B : Matrix I J ℝ) (D : Matrix J J ℝ) (f : I → ℝ) (g v : J → ℝ),\n  B.conjTranspose.mulVec (DDM.Schur.recover A B f v) + D.mulVec v = g ↔\n    (DDM.Schur.S A B D).mulVec v = DDM.Schur.rhs A B f g",
-      "assumptions": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I] (A : Matrix I I ℝ)\n  (B : Matrix I J ℝ) (D : Matrix J J ℝ) (f : I → ℝ) (g v : J → ℝ),\n  B.conjTranspose.mulVec (DDM.Schur.recover A B f v) + D.mulVec v = g ↔\n    (DDM.Schur.S A B D).mulVec v = DDM.Schur.rhs A B f g",
-      "formula": null,
+      "assumptions": "Finite real blocks of compatible dimensions.",
+      "formula": "Bᵀrecover(f,v)+Dv=g ↔ Sv=g−BᵀA⁻¹f",
       "source_code": "theorem condensed_row (A : Matrix I I ℝ) (B : Matrix I J ℝ) (D : Matrix J J ℝ)\n    (f : I → ℝ) (g v : J → ℝ) :\n    Bᴴ *ᵥ recover A B f v + D *ᵥ v = g ↔ (S A B D) *ᵥ v = rhs A B f g := by\n  rw [recover, S, rhs, sub_mulVec, mulVec_sub, mulVec_sub, eq_sub_iff_add_eq]\n  simp only [mulVec_mulVec, Matrix.mul_assoc]\n  rw [show (Bᴴ * A⁻¹) *ᵥ f - (Bᴴ * (A⁻¹ * B)) *ᵥ v + D *ᵥ v =\n      D *ᵥ v - (Bᴴ * (A⁻¹ * B)) *ᵥ v + (Bᴴ * A⁻¹) *ᵥ f by abel]",
       "axioms": [
         "Classical.choice",
@@ -11889,16 +11957,24 @@
       "related_sources": [
         "mathschur",
         "tw",
-        "sub"
+        "sub",
+        "mathpd",
+        "mathmul",
+        "mathblock"
       ],
-      "source_status": "background_only",
-      "crosswalk": null,
+      "source_status": "direct_library_use",
+      "crosswalk": {
+        "source": "mathmul",
+        "locator": "Matrix.mulVec_sub",
+        "relation": "direct_library_use",
+        "scope": "An algebraic substitution using the total matrix inverse. This lemma alone gives no solvability assertion."
+      },
       "source_theorem_number": null,
-      "source_locator": null,
+      "source_locator": "Matrix.mulVec_sub",
       "group": null,
       "year": null,
-      "proof_summary": "Recover the interior unknowns and identify the minimum energy of a prescribed trace.",
-      "summary_scope": "module",
+      "proof_summary": "Expand the defined recovery expression, distribute products and regroup terms.",
+      "summary_scope": "declaration",
       "upstream": [
         "DDM.Schur.S",
         "DDM.Schur.S.eq_1",
@@ -13126,8 +13202,8 @@
       "lean_file": "DDM/Schur.lean",
       "lean_declaration": "DDM.Schur.energy_split",
       "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I] {A : Matrix I I ℝ}\n  {B : Matrix I J ℝ} {D : Matrix J J ℝ},\n  (Matrix.fromBlocks A B B.conjTranspose D).PosDef →\n    ∀ (u : I → ℝ) (v : J → ℝ),\n      DDM.Schur.energy (Matrix.fromBlocks A B B.conjTranspose D) (Sum.elim u v) =\n        DDM.Schur.energy A (u + (A⁻¹ * B).mulVec v) + DDM.Schur.energy (DDM.Schur.S A B D) v",
-      "assumptions": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I] {A : Matrix I I ℝ}\n  {B : Matrix I J ℝ} {D : Matrix J J ℝ},\n  (Matrix.fromBlocks A B B.conjTranspose D).PosDef →\n    ∀ (u : I → ℝ) (v : J → ℝ),\n      DDM.Schur.energy (Matrix.fromBlocks A B B.conjTranspose D) (Sum.elim u v) =\n        DDM.Schur.energy A (u + (A⁻¹ * B).mulVec v) + DDM.Schur.energy (DDM.Schur.S A B D) v",
-      "formula": null,
+      "assumptions": "Finite real blocks with K = [A B; Bᵀ D] symmetric positive definite.",
+      "formula": "E_K(u,v) = E_A(u+A⁻¹Bv) + E_S(v)",
       "source_code": "theorem energy_split (hk : (fromBlocks A B Bᴴ D).PosDef) (u : I → ℝ) (v : J → ℝ) :\n    energy (fromBlocks A B Bᴴ D) (Sum.elim u v) =\n    energy A (u + (A⁻¹ * B) *ᵥ v) + energy (S A B D) v := by\n  let _ := (interior_unit hk).invertible\n  unfold energy S\n  simp only [dotProduct_mulVec]\n  exact Matrix.schur_complement_eq₁₁ B D u v (interior_pos hk).1",
       "axioms": [
         "Classical.choice",
@@ -13141,7 +13217,10 @@
       "related_sources": [
         "mathschur",
         "tw",
-        "sub"
+        "sub",
+        "mathpd",
+        "mathmul",
+        "mathblock"
       ],
       "source_status": "direct_library_use",
       "crosswalk": {
@@ -13154,8 +13233,8 @@
       "source_locator": "Matrix.schur_complement_eq₁₁",
       "group": null,
       "year": null,
-      "proof_summary": "Recover the interior unknowns and identify the minimum energy of a prescribed trace.",
-      "summary_scope": "module",
+      "proof_summary": "Install the inverse of A and complete the square with the Mathlib Schur identity.",
+      "summary_scope": "declaration",
       "upstream": [
         "DDM.Schur.S",
         "DDM.Schur.energy",
@@ -13179,8 +13258,8 @@
       "lean_file": "DDM/Schur.lean",
       "lean_declaration": "DDM.Schur.inner_row",
       "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I] {A : Matrix I I ℝ}\n  {B : Matrix I J ℝ} {D : Matrix J J ℝ},\n  (Matrix.fromBlocks A B B.conjTranspose D).PosDef →\n    ∀ (f u : I → ℝ) (v : J → ℝ), A.mulVec u + B.mulVec v = f ↔ u = DDM.Schur.recover A B f v",
-      "assumptions": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I] {A : Matrix I I ℝ}\n  {B : Matrix I J ℝ} {D : Matrix J J ℝ},\n  (Matrix.fromBlocks A B B.conjTranspose D).PosDef →\n    ∀ (f u : I → ℝ) (v : J → ℝ), A.mulVec u + B.mulVec v = f ↔ u = DDM.Schur.recover A B f v",
-      "formula": null,
+      "assumptions": "Finite real blocks with K = [A B; Bᵀ D] symmetric positive definite.",
+      "formula": "Au+Bv=f ↔ u=A⁻¹(f−Bv)",
       "source_code": "theorem inner_row (hk : (fromBlocks A B Bᴴ D).PosDef) (f u : I → ℝ) (v : J → ℝ) :\n    A *ᵥ u + B *ᵥ v = f ↔ u = recover A B f v := by\n  have hr : A *ᵥ recover A B f v = f - B *ᵥ v := by\n    rw [recover, mulVec_mulVec, A.mul_nonsing_inv (A.isUnit_iff_isUnit_det.mp (interior_unit hk)),\n        one_mulVec]\n  rw [← eq_sub_iff_add_eq, ← hr]\n  exact (interior_pos hk).mulVec_injective.eq_iff",
       "axioms": [
         "Classical.choice",
@@ -13194,16 +13273,24 @@
       "related_sources": [
         "mathschur",
         "tw",
-        "sub"
+        "sub",
+        "mathpd",
+        "mathmul",
+        "mathblock"
       ],
-      "source_status": "background_only",
-      "crosswalk": null,
+      "source_status": "direct_library_use",
+      "crosswalk": {
+        "source": "mathpd",
+        "locator": "Matrix.PosDef.mulVec_injective",
+        "relation": "direct_library_use",
+        "scope": "Solve the interior row with a general load."
+      },
       "source_theorem_number": null,
-      "source_locator": null,
+      "source_locator": "Matrix.PosDef.mulVec_injective",
       "group": null,
       "year": null,
-      "proof_summary": "Recover the interior unknowns and identify the minimum energy of a prescribed trace.",
-      "summary_scope": "module",
+      "proof_summary": "Use injectivity of multiplication by A and cancel the inverse.",
+      "summary_scope": "declaration",
       "upstream": [
         "DDM.Schur.interior_pos",
         "DDM.Schur.interior_unit",
@@ -14791,8 +14878,8 @@
       "lean_file": "DDM/Interface.lean",
       "lean_declaration": "DDM.Interface.wellposed",
       "statement": "∀ {J : Type u_2} [inst : Fintype J] [DecidableEq J] {N D : Matrix J J ℝ},\n  N.PosDef → D.PosSemidef → ∀ (b c : J → ℝ), ∃! x, DDM.Interface.reaction N b x + DDM.Interface.reaction D c x = 0",
-      "assumptions": "∀ {J : Type u_2} [inst : Fintype J] [DecidableEq J] {N D : Matrix J J ℝ},\n  N.PosDef → D.PosSemidef → ∀ (b c : J → ℝ), ∃! x, DDM.Interface.reaction N b x + DDM.Interface.reaction D c x = 0",
-      "formula": null,
+      "assumptions": "Real matrices on a common finite trace space. N is positive definite and D positive semidefinite.",
+      "formula": "∃! x, r_N(x)+r_D(x)=0",
       "source_code": "theorem wellposed {N D : Matrix J J ℝ} (hn : N.PosDef) (hd : D.PosSemidef)\n    (b c : J → ℝ) : ∃! x, reaction N b x + reaction D c x = 0 := by\n  have h := hn.add_posSemidef hd\n  let x := (N+D)⁻¹ *ᵥ (b+c)\n  have he : (N+D) *ᵥ x = b+c := by\n    dsimp [x]\n    rw [mulVec_mulVec, mul_nonsing_inv _ ((N+D).isUnit_iff_isUnit_det.mp h.isUnit), one_mulVec]\n  refine ⟨x, (balance_iff _ _ _ _ _).mpr he, ?_⟩\n  intro y hy\n  exact h.mulVec_injective (((balance_iff _ _ _ _ _).mp hy).trans he.symm)",
       "axioms": [
         "Classical.choice",
@@ -14806,16 +14893,23 @@
       "related_sources": [
         "sub",
         "tw",
-        "no"
+        "no",
+        "mathmul",
+        "mathpd"
       ],
-      "source_status": "background_only",
-      "crosswalk": null,
+      "source_status": "direct_library_use",
+      "crosswalk": {
+        "source": "mathpd",
+        "locator": "Matrix.PosDef.add_posSemidef",
+        "relation": "direct_library_use",
+        "scope": "Existence and uniqueness of the balanced trace."
+      },
       "source_theorem_number": null,
-      "source_locator": null,
+      "source_locator": "Matrix.PosDef.add_posSemidef",
       "group": null,
       "year": null,
-      "proof_summary": "Write balance using the sum of outward reactions.",
-      "summary_scope": "module",
+      "proof_summary": "Use positivity of N+D to construct its inverse and prove injectivity.",
+      "summary_scope": "declaration",
       "upstream": [
         "DDM.Interface.balance_iff",
         "DDM.Interface.reaction"
@@ -14852,12 +14946,19 @@
       "related_sources": [
         "sub",
         "tw",
-        "no"
+        "no",
+        "mathmul",
+        "mathpd"
       ],
-      "source_status": "background_only",
-      "crosswalk": null,
+      "source_status": "direct_library_use",
+      "crosswalk": {
+        "source": "mathpd",
+        "locator": "Matrix.PosDef.inv",
+        "relation": "direct_library_use",
+        "scope": "Pointwise identity for an additive force defect. No stability claim."
+      },
       "source_theorem_number": null,
-      "source_locator": null,
+      "source_locator": "Matrix.PosDef.inv",
       "group": null,
       "year": null,
       "proof_summary": "Cancel the relaxation and the invertible Neumann solve to recover balance with the defect.",
@@ -17935,8 +18036,8 @@
       "lean_file": "DDM/Schur.lean",
       "lean_declaration": "DDM.Schur.harmonic_value",
       "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I] {A : Matrix I I ℝ}\n  {B : Matrix I J ℝ} {D : Matrix J J ℝ},\n  (Matrix.fromBlocks A B B.conjTranspose D).PosDef →\n    ∀ (v : J → ℝ),\n      DDM.Schur.energy (Matrix.fromBlocks A B B.conjTranspose D) (Sum.elim (-(A⁻¹ * B).mulVec v) v) =\n        DDM.Schur.energy (DDM.Schur.S A B D) v",
-      "assumptions": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I] {A : Matrix I I ℝ}\n  {B : Matrix I J ℝ} {D : Matrix J J ℝ},\n  (Matrix.fromBlocks A B B.conjTranspose D).PosDef →\n    ∀ (v : J → ℝ),\n      DDM.Schur.energy (Matrix.fromBlocks A B B.conjTranspose D) (Sum.elim (-(A⁻¹ * B).mulVec v) v) =\n        DDM.Schur.energy (DDM.Schur.S A B D) v",
-      "formula": null,
+      "assumptions": "Finite real blocks with K = [A B; Bᵀ D] symmetric positive definite. The interior load is zero.",
+      "formula": "E_K(−A⁻¹Bv,v) = E_S(v)",
       "source_code": "theorem harmonic_value (hk : (fromBlocks A B Bᴴ D).PosDef) (v : J → ℝ) :\n    energy (fromBlocks A B Bᴴ D) (Sum.elim (-((A⁻¹ * B) *ᵥ v)) v) =\n      energy (S A B D) v := by\n  rw [energy_split hk, neg_add_cancel]\n  simp [energy]",
       "axioms": [
         "Classical.choice",
@@ -17950,16 +18051,24 @@
       "related_sources": [
         "mathschur",
         "tw",
-        "sub"
+        "sub",
+        "mathpd",
+        "mathmul",
+        "mathblock"
       ],
-      "source_status": "background_only",
-      "crosswalk": null,
+      "source_status": "consequence",
+      "crosswalk": {
+        "source": "mathschur",
+        "locator": "Matrix.schur_complement_eq₁₁ via DDM.Schur.energy_split",
+        "relation": "consequence",
+        "scope": "Quadratic energy at a fixed trace."
+      },
       "source_theorem_number": null,
-      "source_locator": null,
+      "source_locator": "Matrix.schur_complement_eq₁₁ via DDM.Schur.energy_split",
       "group": null,
       "year": null,
-      "proof_summary": "Recover the interior unknowns and identify the minimum energy of a prescribed trace.",
-      "summary_scope": "module",
+      "proof_summary": "Make the shifted interior variable zero in the energy split.",
+      "summary_scope": "declaration",
       "upstream": [
         "DDM.Schur.S",
         "DDM.Schur.energy",
@@ -17982,8 +18091,8 @@
       "lean_file": "DDM/Interface.lean",
       "lean_declaration": "DDM.Interface.recovered_reaction",
       "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I] {A : Matrix I I ℝ}\n  {B : Matrix I J ℝ} {D : Matrix J J ℝ},\n  (Matrix.fromBlocks A B B.conjTranspose D).PosDef →\n    ∀ (f u : I → ℝ) (g v : J → ℝ),\n      A.mulVec u + B.mulVec v = f →\n        B.conjTranspose.mulVec u + D.mulVec v - g = DDM.Interface.reaction (DDM.Schur.S A B D) (DDM.Schur.rhs A B f g) v",
-      "assumptions": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I] {A : Matrix I I ℝ}\n  {B : Matrix I J ℝ} {D : Matrix J J ℝ},\n  (Matrix.fromBlocks A B B.conjTranspose D).PosDef →\n    ∀ (f u : I → ℝ) (g v : J → ℝ),\n      A.mulVec u + B.mulVec v = f →\n        B.conjTranspose.mulVec u + D.mulVec v - g = DDM.Interface.reaction (DDM.Schur.S A B D) (DDM.Schur.rhs A B f g) v",
-      "formula": null,
+      "assumptions": "Finite real blocks with K = [A B; Bᵀ D] symmetric positive definite. The interior equation holds.",
+      "formula": "Bᵀu+Dv−g = Sv−rhs(f,g)",
       "source_code": "theorem recovered_reaction {A : Matrix I I ℝ} {B : Matrix I J ℝ} {D : Matrix J J ℝ}\n    (hk : (fromBlocks A B Bᴴ D).PosDef) (f u : I → ℝ) (g v : J → ℝ)\n    (hu : A *ᵥ u + B *ᵥ v = f) :\n    Bᴴ *ᵥ u + D *ᵥ v - g = reaction (Schur.S A B D) (Schur.rhs A B f g) v := by\n  rw [(Schur.inner_row hk f u v).mp hu, reaction, Schur.S, Schur.rhs, Schur.recover,\n    sub_mulVec, mulVec_sub, mulVec_sub]\n  simp only [mulVec_mulVec, Matrix.mul_assoc]\n  abel",
       "axioms": [
         "Classical.choice",
@@ -17997,16 +18106,23 @@
       "related_sources": [
         "sub",
         "tw",
-        "no"
+        "no",
+        "mathmul",
+        "mathpd"
       ],
-      "source_status": "background_only",
-      "crosswalk": null,
+      "source_status": "direct_library_use",
+      "crosswalk": {
+        "source": "mathmul",
+        "locator": "Matrix.mulVec_mulVec",
+        "relation": "direct_library_use",
+        "scope": "The quantity returned is a nodal load vector."
+      },
       "source_theorem_number": null,
-      "source_locator": null,
+      "source_locator": "Matrix.mulVec_mulVec",
       "group": null,
       "year": null,
-      "proof_summary": "Write balance using the sum of outward reactions.",
-      "summary_scope": "module",
+      "proof_summary": "Substitute the recovered interior displacement and regroup the matrix products.",
+      "summary_scope": "declaration",
       "upstream": [
         "DDM.Interface.reaction",
         "DDM.Interface.reaction.eq_1",
@@ -18047,12 +18163,20 @@
       "related_sources": [
         "mathschur",
         "tw",
-        "sub"
+        "sub",
+        "mathpd",
+        "mathmul",
+        "mathblock"
       ],
-      "source_status": "background_only",
-      "crosswalk": null,
+      "source_status": "direct_library_use",
+      "crosswalk": {
+        "source": "mathblock",
+        "locator": "Matrix.fromBlocks_mulVec",
+        "relation": "direct_library_use",
+        "scope": "Static condensation. The connection to FEM is through the assumed block system."
+      },
       "source_theorem_number": null,
-      "source_locator": null,
+      "source_locator": "Matrix.fromBlocks_mulVec",
       "group": null,
       "year": null,
       "proof_summary": "Solve the first row using A⁻¹ and substitute in the second. Substitute the recovered vector in both rows for the converse.",
@@ -18956,8 +19080,8 @@
       "lean_file": "DDM/Interface.lean",
       "lean_declaration": "DDM.Interface.physical_fixed",
       "statement": "∀ {J : Type u_2} [inst : Fintype J] [inst_1 : DecidableEq J] {N D : Matrix J J ℝ},\n  N.PosDef → ∀ (b c x : J → ℝ) {ω : ℝ}, ω ≠ 0 → (DDM.Interface.step N D b c x 0 ω = x ↔ (N + D).mulVec x = b + c)",
-      "assumptions": "∀ {J : Type u_2} [inst : Fintype J] [inst_1 : DecidableEq J] {N D : Matrix J J ℝ},\n  N.PosDef → ∀ (b c x : J → ℝ) {ω : ℝ}, ω ≠ 0 → (DDM.Interface.step N D b c x 0 ω = x ↔ (N + D).mulVec x = b + c)",
-      "formula": null,
+      "assumptions": "Real matrices on a common finite trace space. N is positive definite and the weight is nonzero.",
+      "formula": "step(x,0,ω)=x ↔ (N+D)x=b+c",
       "source_code": "theorem physical_fixed {N D : Matrix J J ℝ} (hn : N.PosDef)\n    (b c x : J → ℝ) {ω : ℝ} (hw : ω ≠ 0) :\n    step N D b c x 0 ω = x ↔ (N+D) *ᵥ x = b+c := by\n  rw [fixed_iff hn _ _ _ _ hw, neg_zero, balance_iff]",
       "axioms": [
         "Classical.choice",
@@ -18971,16 +19095,23 @@
       "related_sources": [
         "sub",
         "tw",
-        "no"
+        "no",
+        "mathmul",
+        "mathpd"
       ],
-      "source_status": "background_only",
-      "crosswalk": null,
+      "source_status": "consequence",
+      "crosswalk": {
+        "source": "mathpd",
+        "locator": "Matrix.PosDef.inv via DDM.Interface.fixed_iff",
+        "relation": "consequence",
+        "scope": "Identifies the target of the iteration without proving it is reached."
+      },
       "source_theorem_number": null,
-      "source_locator": null,
+      "source_locator": "Matrix.PosDef.inv via DDM.Interface.fixed_iff",
       "group": null,
       "year": null,
-      "proof_summary": "Write balance using the sum of outward reactions.",
-      "summary_scope": "module",
+      "proof_summary": "Set the force defect to zero, then apply reaction balance.",
+      "summary_scope": "declaration",
       "upstream": [
         "DDM.Interface.balance_iff",
         "DDM.Interface.fixed_iff",
@@ -21212,12 +21343,20 @@
       "related_sources": [
         "mathschur",
         "tw",
-        "sub"
+        "sub",
+        "mathpd",
+        "mathmul",
+        "mathblock"
       ],
-      "source_status": "background_only",
-      "crosswalk": null,
+      "source_status": "direct_library_use",
+      "crosswalk": {
+        "source": "mathpd",
+        "locator": "Matrix.PosDef.posSemidef",
+        "relation": "direct_library_use",
+        "scope": "Existence of the minimum, without a linear load term."
+      },
       "source_theorem_number": null,
-      "source_locator": null,
+      "source_locator": "Matrix.PosDef.posSemidef",
       "group": null,
       "year": null,
       "proof_summary": "Complete the square. The harmonic extension makes the remaining nonnegative term vanish.",
@@ -21257,12 +21396,20 @@
       "related_sources": [
         "mathschur",
         "tw",
-        "sub"
+        "sub",
+        "mathpd",
+        "mathmul",
+        "mathblock"
       ],
-      "source_status": "background_only",
-      "crosswalk": null,
+      "source_status": "direct_library_use",
+      "crosswalk": {
+        "source": "mathpd",
+        "locator": "Matrix.PosDef.of_dotProduct_mulVec_pos",
+        "relation": "direct_library_use",
+        "scope": "The trace quadratic form inherits positivity without a quantitative mesh bound."
+      },
       "source_theorem_number": null,
-      "source_locator": null,
+      "source_locator": "Matrix.PosDef.of_dotProduct_mulVec_pos",
       "group": null,
       "year": null,
       "proof_summary": "Evaluate its energy on the harmonic lift of a nonzero trace.",
@@ -21288,8 +21435,8 @@
       "lean_file": "DDM/Schur.lean",
       "lean_declaration": "DDM.Schur.unique_minimum",
       "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I] {A : Matrix I I ℝ}\n  {B : Matrix I J ℝ} {D : Matrix J J ℝ},\n  (Matrix.fromBlocks A B B.conjTranspose D).PosDef →\n    ∀ (u : I → ℝ) (v : J → ℝ),\n      DDM.Schur.energy (Matrix.fromBlocks A B B.conjTranspose D) (Sum.elim u v) =\n          DDM.Schur.energy (DDM.Schur.S A B D) v ↔\n        u = -(A⁻¹ * B).mulVec v",
-      "assumptions": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I] {A : Matrix I I ℝ}\n  {B : Matrix I J ℝ} {D : Matrix J J ℝ},\n  (Matrix.fromBlocks A B B.conjTranspose D).PosDef →\n    ∀ (u : I → ℝ) (v : J → ℝ),\n      DDM.Schur.energy (Matrix.fromBlocks A B B.conjTranspose D) (Sum.elim u v) =\n          DDM.Schur.energy (DDM.Schur.S A B D) v ↔\n        u = -(A⁻¹ * B).mulVec v",
-      "formula": null,
+      "assumptions": "Finite real blocks with K = [A B; Bᵀ D] symmetric positive definite.",
+      "formula": "E_K(u,v) = E_S(v) ↔ u = −A⁻¹Bv",
       "source_code": "theorem unique_minimum (hk : (fromBlocks A B Bᴴ D).PosDef) (u : I → ℝ) (v : J → ℝ) :\n    energy (fromBlocks A B Bᴴ D) (Sum.elim u v) = energy (S A B D) v ↔\n      u = -((A⁻¹ * B) *ᵥ v) := by\n  constructor\n  · intro he\n    rw [energy_split hk, add_eq_right] at he\n    by_contra h\n    have hn : u + (A⁻¹ * B) *ᵥ v ≠ 0 := fun e => h (eq_neg_of_add_eq_zero_left e)\n    exact (ne_of_gt ((interior_pos hk).dotProduct_mulVec_pos hn)) he\n  · rintro rfl\n    exact harmonic_value hk v",
       "axioms": [
         "Classical.choice",
@@ -21303,16 +21450,24 @@
       "related_sources": [
         "mathschur",
         "tw",
-        "sub"
+        "sub",
+        "mathpd",
+        "mathmul",
+        "mathblock"
       ],
-      "source_status": "background_only",
-      "crosswalk": null,
+      "source_status": "direct_library_use",
+      "crosswalk": {
+        "source": "mathpd",
+        "locator": "Matrix.PosDef.dotProduct_mulVec_pos",
+        "relation": "direct_library_use",
+        "scope": "Uniqueness with trace fixed."
+      },
       "source_theorem_number": null,
-      "source_locator": null,
+      "source_locator": "Matrix.PosDef.dotProduct_mulVec_pos",
       "group": null,
       "year": null,
-      "proof_summary": "Recover the interior unknowns and identify the minimum energy of a prescribed trace.",
-      "summary_scope": "module",
+      "proof_summary": "Strict positivity makes a nonzero shifted interior component incompatible with equality. Substitute the extension for the converse.",
+      "summary_scope": "declaration",
       "upstream": [
         "DDM.Schur.S",
         "DDM.Schur.energy",
@@ -24711,12 +24866,19 @@
       "related_sources": [
         "sub",
         "tw",
-        "no"
+        "no",
+        "mathmul",
+        "mathpd"
       ],
-      "source_status": "background_only",
-      "crosswalk": null,
+      "source_status": "direct_library_use",
+      "crosswalk": {
+        "source": "mathmul",
+        "locator": "Matrix.add_mulVec",
+        "relation": "direct_library_use",
+        "scope": "Equality of fixed-point and coupled equations. R need not make the coupled equation invertible."
+      },
       "source_theorem_number": null,
-      "source_locator": null,
+      "source_locator": "Matrix.add_mulVec",
       "group": null,
       "year": null,
       "proof_summary": "Combine fixed-point balance with the two recovered rows.",

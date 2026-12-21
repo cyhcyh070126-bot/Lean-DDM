@@ -6,7 +6,10 @@
     "refs": [
       "mathschur",
       "tw",
-      "sub"
+      "sub",
+      "mathpd",
+      "mathmul",
+      "mathblock"
     ],
     "focus": "condensation",
     "names": {
@@ -33,7 +36,9 @@
     "refs": [
       "sub",
       "tw",
-      "no"
+      "no",
+      "mathmul",
+      "mathpd"
     ],
     "focus": "schur_fixed",
     "names": {

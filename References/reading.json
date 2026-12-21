@@ -98,7 +98,7 @@
     "title": "A Non-Overlapping Schwarz Hybrid Finite Element–Neural Operator Framework for Solid Mechanics on Irregular Domains",
     "url": "https://arxiv.org/html/2606.08796#S2.SS3",
     "level": "Selected pages",
-    "location": "§2.3, Algorithm 1, (26) and (27). Year of preprint."
+    "location": "`2.3, Algorithm 1 and (26)–(27). The stopping rule sums the two displacement increments in L². Our trace iteration uses a different test. Case 5 is in `3.4."
   },
   {
     "id": "mathschur",
@@ -138,7 +138,7 @@
     "title": "Farhat & Roux · Finite element tearing and interconnecting",
     "url": "https://doi.org/10.1002/nme.1620320604",
     "level": "Bibliographic entry",
-    "location": "FETI, planned."
+    "location": "Original FETI context. The finite-dimensional projection analysis in Proofs.md has separate hypotheses."
   },
   {
     "id": "bddc",
@@ -146,7 +146,7 @@
     "title": "C. R. Dohrmann · A preconditioner based on constrained energy minimization",
     "url": "https://doi.org/10.1137/S1064827502412887",
     "level": "Bibliographic entry",
-    "location": "BDDC, planned."
+    "location": "Original BDDC context. For the abstract spectral comparison see Mandel and Sousedík, arXiv:0708.4031, Theorem 4.2."
   },
   {
     "id": "raspen",
@@ -582,5 +582,29 @@
     "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/InnerProductSpace/l2Space.lean",
     "level": "Source code",
     "location": "HilbertBasis.ofRepr, orthonormal, repr_apply_apply and dense_span realize the coordinate systems in Planes and Obstruction."
+  },
+  {
+    "id": "mathpd",
+    "year": null,
+    "title": "Mathlib v4.36.0 · LinearAlgebra/Matrix/PosDef",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/LinearAlgebra/Matrix/PosDef.lean",
+    "level": "Source code",
+    "location": "PosDef.submatrix (187), add_posSemidef (259), dotProduct_mulVec_pos (503), mulVec_injective (561), isUnit (636), inv (639)."
+  },
+  {
+    "id": "mathblock",
+    "year": null,
+    "title": "Mathlib v4.36.0 · Data/Matrix/Block",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Data/Matrix/Block.lean",
+    "level": "Source code",
+    "location": "Matrix.fromBlocks_mulVec (238)."
+  },
+  {
+    "id": "mathmul",
+    "year": null,
+    "title": "Mathlib v4.36.0 · Data/Matrix/Mul",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Data/Matrix/Mul.lean",
+    "level": "Source code",
+    "location": "Matrix.add_mulVec (822), mulVec_mulVec (914), mulVec_sub (1095)."
   }
 ]

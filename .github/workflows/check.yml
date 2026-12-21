@@ -5,6 +5,8 @@ on:
     paths:
       - '**.lean'
       - 'Supplements/Atlas/**'
+      - 'Supplements/*/README.md'
+      - 'Proofs.md'
       - 'lean-toolchain'
       - 'lake*'
       - '**.json'
@@ -43,7 +45,7 @@ jobs:
           "$RUNNER_TEMP/trace/bin/python" Supplements/Atlas/plot_lift.py
   kernel:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 55
     env:
       LEAN_NUM_THREADS: '3'
       MATHLIB_NO_CACHE_ON_UPDATE: '1'
@@ -75,9 +77,9 @@ jobs:
           python3 Scripts/check_classical.py
           python3 Experiments/check.py --check
           git diff --exit-code --stat -- lake-manifest.json Verification/kernel.json Verification/snapshot.json
-      - name: Verify restricted Schwarz, GMRES, cached reactions and nonlinear lifts
+      - name: Recompile supplementary Lean modules and compare the full graph
         run: |
-          lake env python3 Supplements/Atlas/check_transfer.py
+          lake env python3 Scripts/recheck_atlas.py
           python3 Supplements/Atlas/paths.py
           python3 Supplements/Atlas/overlap.py
           python3 Supplements/Atlas/reconstruction.py
