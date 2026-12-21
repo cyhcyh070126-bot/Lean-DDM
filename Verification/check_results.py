@@ -115,21 +115,33 @@ def numerical():
     cases = [x for x in all_runs if int(x["seed"]) in range(625,629)]
     pairs = group(cases, "seed", "strength", "load", "amplitude", "eta")
     assert len(pairs) == 288 and all(len(v) == 9 for v in pairs.values())
-    wins, counts, systems, seed_savings = [], defaultdict(Counter), Counter(), Counter()
+    wins, matched = Counter(), Counter()
+    counts, systems, seed_savings = defaultdict(Counter), Counter(), Counter()
+    policies = ("picard2", "hybrid", "cubic_hybrid")
     for (seed, c, load, amp, eta), rs in pairs.items():
         assert float(c) == .45 and len({r["policy"] for r in rs}) == 9
-        a, b = (next(x for x in rs if x["policy"] == pol) for pol in ("picard2", "cubic_hybrid"))
-        diff = int(a["local_solves"]) - int(b["local_solves"])
-        wins.append((diff>0) - (diff<0))
-        seed_savings[seed] += diff
-        for r in (a,b):
-            counts[amp][r["policy"]] += int(r["local_solves"])
-            systems[r["policy"]] += int(r["newton_systems"])
-    assert Counter(wins) == {1:192, 0:36, -1:60}
-    assert systems == {"picard2":1816, "cubic_hybrid":945}
-    for amp, a, b in [("0.03",28,88), ("0.65",484,236), ("3.5",440,238)]:
-        assert counts[amp] == {"picard2":a, "cubic_hybrid":b}
-        assert f"| {amp} |" in main and f"| {amp} | {a} | {b} |" in main.replace("**","")
+        by_policy = {r["policy"]: r for r in rs}
+        a, h, b = (int(by_policy[p]["local_solves"]) for p in policies)
+        wins[(a > b) - (a < b)] += 1
+        matched[(h > b) - (h < b)] += 1
+        seed_savings[seed] += a - b
+        for p in policies:
+            counts[amp][p] += int(by_policy[p]["local_solves"])
+            systems[p] += int(by_policy[p]["newton_systems"])
+    assert wins == {1:192, 0:36, -1:60}
+    assert matched == {1:11, 0:271, -1:6}
+    assert systems == {"picard2":1816, "hybrid":947, "cubic_hybrid":945}
+    assert set(counts) == {"0.03", "0.65", "3.5"}
+    totals = Counter()
+    table = main.replace("**", "").splitlines()
+    assert "| Load amplitude | Two Picard steps | Network + Picard | Constrained network + Picard |" in table
+    for amp, a, h, b in [("0.03",28,96,88), ("0.65",484,234,236), ("3.5",440,237,238)]:
+        assert sum(key[3] == amp for key in pairs) == 96
+        assert counts[amp] == dict(zip(policies, (a,h,b)))
+        assert f"| {amp} | {a} | {h} | {b} |" in table
+        totals.update(counts[amp])
+    assert [totals[p] for p in policies] == [952, 567, 562]
+    assert "| All 288 runs per method | 952 | 567 | 562 |" in table
     assert sum(seed_savings.values()) == 390
     print("Additional Newton calls avoided by fit", sorted(seed_savings.items()))
     print("Checked 714 Poisson sweeps, 504 reaction records, 40 stopping cases, 144 tube rows,")
