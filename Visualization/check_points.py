@@ -87,6 +87,7 @@ def audit_catalogue():
     svg = ET.parse(ART / "material-catalogue.svg")
     groups = {el.get("id"):el for el in svg.iter() if el.get("id")}
     assert len([k for k in groups if re.fullmatch(r"m[01]{4}-s[0-6]-p[01]", k)]) == 224
+    assert len(groups) == sum(bool(el.get("id")) for el in svg.iter())
     worst = 0.
     for i in range(16):
         m = f"{i:04b}"
@@ -127,7 +128,7 @@ def audit_catalogue():
                 np.testing.assert_allclose([a,b], [.72*(x0-35),.72*(y0-15.5)], atol=1e-6)
                 mark = groups[tag+"-value"]
                 value = "".join(chr(int(g.get(X).split("-")[-1],16)) for g in mark.iter() if g.get(X))
-                assert int(value) == int(row[key+"_ceiling_1e6"])
+                assert value == row[key+"_ceiling_1e6"]
                 assert int(value)-1-2e-7 < 1e6*upper <= int(value)+2e-7
     print("112 trials and 224 SVG cells. Maximum absolute discrepancy", worst)
 

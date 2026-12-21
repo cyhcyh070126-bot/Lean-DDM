@@ -106,9 +106,9 @@ Thus the full interval nests. `decision_monotone` proves that a certified accept
 Does exact line minimization suffice for nested bounds? Take one patch and no active jump constraint. For $m\ge2$ put
 
 ```math
-K=M=\operatorname{diag}(2,m^2),\quad W=P=I,\quad
-B=0,\quad g=0,\quad C=1,\quad
-p=q=f=\ell=(m,1)^T,\quad w=a=0.
+\begin{gathered}K=M=\operatorname{diag}(2,m^2),\quad W=P=I,\\[2pt]
+B=0,\quad g=0,\quad C=1,\\[2pt]
+p=q=f=\ell=(m,1)^T,\quad w=a=0.\end{gathered}
 ```
 
 This is the identity stable decomposition. Both $M$ and $M-I$ are positive definite. The exact solution is $`x_*=(m/2,1/m^2)^T`$. Both local trials are $`tp`$ and the corrections are $`p-tMp`$. Consequently $`A=H=F`$. The general output theorem applies, and `signed_endpoints` identifies the interval as $`[0,A(t)]`$ containing $`p^Tx_*`$.
@@ -182,8 +182,8 @@ We reuse the [plane strain assembly](../Equilibration/README.md) and [projected 
 Let $R$ copy shared coordinates and $K_g=R^TKR$. The columns of $U,V$ select global node columns $(1,2)$ and $(2,3)$. Use $P=R[U,V]$ and $M=\operatorname{diag}(U^TK_gU,V^TK_gV)$. The split $S$ assigns the common column to the first patch. The script verifies $PS=R$, $BP=0$, spanning by rank, and the following bounds by exact matrix identities and rational LDL factorizations.
 
 ```math
-S^TMS\preceq 32K_g,\quad W=\frac{\operatorname{diag}(M)}{256},
-\qquad W\preceq M\preceq 1024W,\quad P^TKP\preceq2M\preceq2048W.
+\begin{gathered}S^TMS\preceq 32K_g,\quad W=\frac{\operatorname{diag}(M)}{256},
+\\ W\preceq M\preceq 1024W,\quad P^TKP\preceq2M\preceq2048W.\end{gathered}
 ```
 
 Here $\operatorname{diag}(M)$ retains only the diagonal. Flipping the second block's sign transforms $P^TKP$ into $2M-P^TKP$. The element strain formula with positive moduli gives $K\succeq0$. The chosen constants are sufficient. This small dense verification uses a global comparison and makes no assertion about affordable bounds on other meshes.

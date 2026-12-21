@@ -10,7 +10,7 @@
 
 - Rebuilt the [single graph and both offline viewers](../Visualization/README.md) from the six Atlas and Probes input tables. The [root index](Foundations.md#root-modules) now includes ReactionForms. The highlighted 17-edge module chain still ends at WindowDN.
 - Reviewed 22 source labels and tested the camera at 1,200 angles on both desktop and phone. Widened the safety margin of the folded layout after the initial projection entered the label band. Archived comparison recordings retain their original coverage.
-- Kept the mathematical statements and dependency exports unchanged. The next presentation task is to make experiment controls and evidence boundaries easier to compare.
+- Kept the mathematical statements and dependency exports unchanged. The [reader guide](Results.md) records the control experiments and the scope of each result.
 
 ## 2026-12-22 · A limit on identification under refinement
 

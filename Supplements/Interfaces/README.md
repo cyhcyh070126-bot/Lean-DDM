@@ -112,9 +112,9 @@ Consider the exact iteration $T_f(x)=x-\omega(x+D(x)-f)$. Its difference is $(1-
 Let $z$ be the exact trace, $`k_i^*`$ the exact strains and $`p_i^*`$ the exact stresses. A predictor supplies interior displacements $u_i$ and arbitrary stress vectors. Project each raw stress to $G_i^T p_i=0$ using the [equilibrium repair](../Equilibration/README.md). Form the compatible strain $k_i=G_i u_i+B_i x$ and compute
 
 ```math
-g_i=\sigma_i(k_i)-p_i,\qquad
-v=x+\sum_i B_i^Tp_i-f,\qquad
-J=\sum_i\frac{\|g_i\|^2}{\alpha_i},\quad V=\|v\|^2,\quad U=V+J.
+\begin{gathered}g_i=\sigma_i(k_i)-p_i,\qquad
+v=x+\sum_i B_i^Tp_i-f,\\[2pt]
+J=\sum_i\frac{\|g_i\|^2}{\alpha_i},\quad V=\|v\|^2,\quad U=V+J.\end{gathered}
 ```
 
 The test uses the nonlinear constitutive law and the proposed fields. It needs no reference solution or exact response at the current trace. A learned model or a numerical approximation can supply the proposal.
@@ -231,11 +231,11 @@ G_i^T r_i=0,\qquad \sum_i B_i^T r_i=\mu e,\qquad
 \sum_i\frac{\|r_i\|^2}{\alpha_i}\le\mu\|e\|^2 .
 ```
 
-Indeed, $`2\mu\|e\|^2=2\sum_i (G_i b_i+B_i e)^T r_i\le H(e,b)+\mu\|e\|^2`$. This proves the lower bound (`lift_visible`). The test requires no nonlinear reference solve. For the exact equilibrium response, the work identity and strong monotonicity now give
+Indeed, $`2\mu\|e\|^2=2\sum_i (G_i b_i+B_i e)^T r_i`$ and this sum is at most $`H(e,b)+\mu\|e\|^2`$. This proves the lower bound (`lift_visible`). The test requires no nonlinear reference solve. For the exact equilibrium response, the work identity and strong monotonicity now give
 
 ```math
-\mu\|x-z\|^2\le (x-z)^T(D(x)-D(z)),\qquad
-\|D(x)-D(z)\|^2\le\kappa (x-z)^T(D(x)-D(z)).
+\begin{gathered}\mu\|x-z\|^2\le (x-z)^T(D(x)-D(z)),\\[2pt]
+\|D(x)-D(z)\|^2\le\kappa (x-z)^T(D(x)-D(z)).\end{gathered}
 ```
 
 `solve_all` gives a unique trace and all interior states for every load. With $x^+=x-(D(x)-f)/\kappa$, expanding the square gives $E^+\le(1-\mu/\kappa)E$. This estimate is for **squared** distance.

@@ -2,7 +2,7 @@
 
 [Detailed mathematical results](Results.md#what-is-proved) · [Experimental protocols](Results.md#numerical-experiments) · [Reproduction commands](Results.md#reproduce-the-results)
 
-[Home](../README.md) · [Scientific review](ScientificReview.md) · [Derivations and sources](../Blueprint/Origins.md) · [Tube equilibrium check](TubeBalance.md) · [Theorem statements](../Verification/Proofs.csv) · [Proof companion](../Proofs.md) · [Figures and data](FIGURES.md) · [Interactive graph](../Visualization/README.md)
+[Home](../README.md) · [Scientific review](ScientificReview.md) · [Derivations and sources](../Blueprint/Origins.md) · [Tube equilibrium check](TubeBalance.md) · [Theorem statements](../Verification/Proofs.csv) · [Proof companion](../Proofs.md) · [Figures and data](FIGURES.md) · [Figure checks](FigureAudit.md) · [Interactive graph](../Visualization/README.md)
 
 ## Measured reactions
 

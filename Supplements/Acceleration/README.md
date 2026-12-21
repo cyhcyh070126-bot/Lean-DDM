@@ -238,7 +238,7 @@ Suppose $Kz+B^T\mu=f$ and $Kb+B^T\nu=\ell$. The auxiliary $b$ need not satisfy d
 m_b=c+\tfrac12(z-w)^TK(b-a).
 ```
 
-Now $2(J(u)-m_b)=(2u-w-z)^TK(b-a)$. The [discrete hypercircle](../Equilibration/README.md#a-discrete-hypercircle) gives $Q(2u-w-z)=Q(w-z)$. By Cauchy–Schwarz,
+Now $`\begin{gathered}2(J(u)-m_b)\\=(2u-w-z)^TK(b-a)\end{gathered}`$. The [discrete hypercircle](../Equilibration/README.md#a-discrete-hypercircle) gives $Q(2u-w-z)=Q(w-z)$. By Cauchy–Schwarz,
 
 ```math
 |J(u)-m_b|\le\tfrac12\sqrt{Q(w-z)Q(a-b)}.
@@ -336,7 +336,7 @@ At each step use the repaired direct field $w$ for the candidate $s=\ell^Tw$ and
 
 We use the smallest tested constant, $32$, before evaluating either output. The separate Euclidean test also gives $C_0=32$. No optimization over all possible splits is claimed. For the additive run, flipping the signs of the second block with $S=\operatorname{diag}(I,-I)$ gives $2M-P^TKP=S^TP^TKPS$, proving $L=2$ by `two_patches`. The program checks the identity exactly.
 
-**A separate overlapping solve** starts at zero with $\alpha=1/2$. Its guaranteed per-step energy factor is $63/64$. Measured relative energy at steps $1,4,8,12$ is $0.8241213,0.5847086,0.3937421,0.2790244$. This run checks the additive theorem. The output curves above use the nonoverlapping full-history trajectory with patches applied only for error estimation.
+**A separate overlapping solve** starts at zero with $\alpha=1/2$. Its guaranteed per-step energy factor is $63/64$. Measured relative energy at steps $1,4,8,12$ is $0.8241213$, $0.5847086$, $0.3937421$, $0.2790244$. This run checks the additive theorem. The output curves above use the nonoverlapping full-history trajectory with patches applied only for error estimation.
 
 ## Mathematical sources and boundaries
 

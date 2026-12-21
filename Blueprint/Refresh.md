@@ -8,11 +8,11 @@ $$Q_N(N^{-1}(P-D)y)\le\beta^2 Q_N(y)\quad\text{for all }y.$$
 
 Define
 
-$$
-v=N^{-1}(Nx-b+r_D(a)+h),\quad
-s=N^{-1}[h-P(x-a)],\quad
-B=2[Q_N(s)+\beta^2Q_N(x-a)].
-$$
+```math
+\begin{gathered}v=N^{-1}(Nx-b+r_D(a)+h),\\[2pt]
+s=N^{-1}[h-P(x-a)],\\[2pt]
+B=2[Q_N(s)+\beta^2Q_N(x-a)].\end{gathered}
+```
 
 When $B\le\eta^2 Q_N(v)$, update $x^+=x-\omega v$ and retain the cache. Otherwise evaluate the exact reaction, set $a^+=x$ and use the exact step. The acceptance decision needs only the cache, proposal, linear approximation and offline bound. Separate diagnostics may still require a true reaction.
 

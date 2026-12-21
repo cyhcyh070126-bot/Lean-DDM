@@ -1,0 +1,55 @@
+# How to check the figures
+
+[Home](../README.md) · [Figure index](FIGURES.md) · [Methods and numerical results](Results.md) · [Proof coverage](ScientificReview.md)
+
+## What each figure measures
+
+| Figure | Source of the plotted quantities | How to check the interpretation |
+|---|---|---|
+| [Proof graph](../assets/readme/proof-graph.pdf) | The [Atlas](../Supplements/Atlas/declarations.csv) and [Probes](../Supplements/Probes/claims.csv) exports | Follow an edge from a prerequisite to its user. A short stem attaches a theorem to its module. Only the directed module connections represent dependencies. [Graph conventions](../Visualization/README.md#reading-the-graph) |
+| [First exchange](../Experiments/Figures/first_exchange.svg) | [Two scalar problems](Results.md#the-model) | On the overlapping intervals multiply the two trace ratios. On the split rod apply the negative left reaction to the right half before mixing the new displacement with the old one. |
+| [Seven-node histories](../Experiments/traces.svg) | [Individual updates](../Experiments/trace_results.json) and the [assembled matrix](../Experiments/trace_operator.py) | Each of the 82 samples uses the FE residual at that iterate. A hollow marker identifies a fallback or refresh for the next update. |
+| [Reaction bounds](../assets/readme/reaction-bounds.svg) | [Five fitted traces](../Experiments/ReactionBounds/results.json) on [nonmatching meshes](../Experiments/ReactionBounds/README.md) | The original error interval and the upper bound after correction refer to different displacements. The compliance experiment in panel (d) has its own sequence of measurements. |
+| [Material catalogue](../assets/readme/material-catalogue.pdf) | [112 trials](../Visualization/catalogue.csv) and [the correction formulas](ReactionReuse.md#finite-catalogue-check) | Each number is an upper bound rounded upward in millionths. The independent solution supplies the actual error. An inconclusive upper bound can occur even when the error meets tolerance. |
+| [Tube section](../assets/readme/tube-section.svg) | [144 iterates](../assets/readme/tube_p2.csv) and the [section protocol](../Supplements/Refinement/README.md#reproduce-this-study) | Compare the unaccelerated map defect and the error against the tied FE solution. The [force check](TubeBalance.md) requires two additional FE solves at each sampled trace and uses a different normalization. |
+| [Seven solver figures](../assets/readme/solver-figures.pdf) | [Page-by-page inputs and reproduction steps](FIGURES.md#reproduce-the-numerical-figures) | Each caption identifies its mesh or loading protocol. A count of local Newton calls omits costs such as training and residual evaluation. |
+
+## Reproduction checks
+
+Run these commands from the repository root in a Python 3.13 virtual environment. Keep Python assertions enabled.
+
+```sh
+python -m pip install -r Experiments/Figures/requirements.txt
+python -m pip install sympy==1.14.0 mpmath==1.3.0 pdfplumber==0.11.9
+python Verification/check_evidence.py
+python Verification/check_results.py
+python Scripts/check_readme.py
+python Visualization/catalogue.py
+python Visualization/check_points.py
+python Visualization/check_pdf.py
+```
+
+The [rational calculation](../Visualization/catalogue.py) tests the error bounds before rounding and reproduces the CSV and SVG. To repeat the training of the five nominal predictors first run [the reaction study](../Experiments/ReactionBounds/study.py) with the procedure in its [guide](../Experiments/ReactionBounds/README.md).
+
+The [independent check](../Visualization/check_points.py) assembles element gradients from coordinates. It imposes the trace interpolation directly in a 156-variable system and solves for all 16 material patterns. It compares seven quantities for each trial against the CSV with absolute tolerance `2e-13`. This calculation uses floating point. The rational calculation determines which cases pass.
+
+The same script checks the positions, fills and printed integers in all 224 SVG cells. It checks the four line paths, sample coordinates, marker types and tooltips of the seven-node histories. The [PDF check](../Visualization/check_pdf.py) reads the printed integers at their expected row and column positions, checks all 22 proof graph labels, and checks the seven solver page titles and page numbers. The PDF text check does not recover contour values from rendered images.
+
+For the animated graph, follow the [browser setup](../Visualization/README.md#reproduce-the-animations) and run these commands in `Visualization`.
+
+```sh
+node check_export.cjs
+node audit-single.cjs
+```
+
+The first test compares both exported animations with the 3D projection at 40 keyframes each. The second samples the camera path. These tests cover geometry in the reference browser. Player settings, reduced motion and display scaling can change the presentation.
+
+## Coverage of the figure review
+
+The numerical rerender covered 15 files in [Experiments/Figures](../Experiments/Figures/), 19 supplementary SVGs and five plots in [assets/readme](../assets/readme/) (`reaction-bounds`, `trace-fields`, `trace-loads`, `tube-balance` and `tube-section`). Reproducing a plot from archived fields or training records checks the rendering step. Repeating a fit or solving a new volume problem requires the corresponding experiment and its inputs.
+
+The eight earlier PNGs named `comparison`, `decisions`, `matched`, `rates`, `reference`, `schwarz`, `stress` and `transmission` have no complete pixel regeneration check in this review. They remain available for comparison. Use the linked numerical records for quantitative work.
+
+The [older comparison films](FIGURES.md#proof-graphs) describe the 154-module snapshot. The single rotating graph, its stills and the two current offline viewers use 193 modules. The original [core atlas](../Visualization/Website/index.html) has a separate scope.
+
+Lean checks formal statements under their hypotheses. Plot reproduction, formula rendering and agreement with recorded runs are separate checks. None of these checks establishes research priority.

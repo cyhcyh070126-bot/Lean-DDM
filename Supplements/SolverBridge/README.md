@@ -13,9 +13,9 @@ The first question has a negative answer with only a uniform absolute error boun
 **Geometry.** Solve the zero-load Dirichlet Poisson problem on $[0,4]\times[0,2]$ using unit grid squares cut along the rising diagonal. The three free vertices on the middle row have values $(x,y,z)$. The two patches cover $[0,3]$ and $[1,4]$ in the horizontal direction. Their free interior lists are $(x,y)$ and $(z,y)$ respectively. The right patch uses reflected ordering. The overlap multiplicity is two.
 
 ```math
-K=\begin{pmatrix}4&-1&0\\-1&4&-1\\0&-1&4\end{pmatrix},
-\qquad 4u_1-u_2=0,\quad 4u_2-u_1=t,
-\qquad S(t)=(t/15,4t/15).
+\begin{gathered}K=\begin{pmatrix}4&-1&0\\-1&4&-1\\0&-1&4\end{pmatrix},
+\\ 4u_1-u_2=0,\quad 4u_2-u_1=t,
+\\ S(t)=(t/15,4t/15).\end{gathered}
 ```
 
 [OverlapStencil](OverlapStencil.lean) proves positive definiteness and derives these two local systems from the rows of $K$. An independent [rational P1 assembly](comparison.py) checks the matrix and both local rows directly from the triangles. Geometry and element integration are outside the Lean statement.

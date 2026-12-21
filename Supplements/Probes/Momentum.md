@@ -9,8 +9,8 @@ The center strategy maintains two updated bounds. For the full proportional prio
 Assume $B\succ0$, $B\preceq A\preceq q^2B$, $q>1$, $a=B^{-1}f$ and $Ay=f$. Let $t=(q-1)/(q+1)$. Use the following symmetric initialization and constant coefficients.
 
 ```math
-x_{-1}=-a/q,\qquad x_0=a/q,\qquad
-x_{k+1}=x_k+t^2(x_k-x_{k-1})+\frac{4}{(q+1)^2}B^{-1}(f-Ax_k).
+\begin{gathered}x_{-1}=-a/q,\qquad x_0=a/q,\\[2pt]
+x_{k+1}=x_k+t^2(x_k-x_{k-1})+\frac{4}{(q+1)^2}B^{-1}(f-Ax_k).\end{gathered}
 ```
 
 These are the classical Polyak heavy-ball coefficients in the reference metric, with spectral endpoints $1$ and $q^2$. See [K12–K15](Sources.md#conjugate-gradients-and-inverse-quadratic-forms). The starting pair is part of the guarantee. There is one initial solve for $a$. Every further step uses one full unknown reaction at the current trace, one more solve with the **same** $B$ and vector arithmetic. A fixed factorization may be reused. Obtaining and applying it still has a cost.

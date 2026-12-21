@@ -57,29 +57,29 @@ For the Laplace equation on $[0,L]\times[0,H]$, split the horizontal interval in
 Let $D_n$ bound the change of the left trace at $x=a$ between sweeps $n$ and $n+1$ **at every height**. Write $E_n$ for the larger of the two maximum absolute field errors against the global solution. For each integer $k\geq0$, the [Lean certificate](DDM/Stopping.lean#L34) gives
 
 ```math
-q=\frac{b(L-a)}{a(L-b)}, \qquad
-E_{n+k}\leq\frac{q^k}{1-q}D_n .
+\begin{gathered}q=\frac{b(L-a)}{a(L-b)}, \\[2pt]
+E_{n+k}\leq\frac{q^k}{1-q}D_n .\end{gathered}
 ```
 
 Thus $D_n\leq(1-q)\tau$ is sufficient for $E_n\leq\tau$. When the overlap shrinks to zero around a fixed interior cut, $q$ approaches one. A [formal counterexample](DDM/Thin.lean#L89) shows that the trace change can be arbitrarily small while a pointwise error remains close to one. A finite set of sensors also requires a bound between sample points.
 
-### What can one exact reaction tell us?
+### What can exact reactions tell us?
 
-Consider a separate, finite-dimensional problem $Ax=f$ with fixed known load $f$. Assume a known symmetric positive definite reference $B$ and allow **every** symmetric stiffness satisfying $B\preceq A\preceq q^2B$. Here $q>1$ measures stiffness uncertainty. Define
+Consider a linear system $Ax=f$ on a finite-dimensional real vector space $V$ with fixed known load $f$. Assume a known symmetric positive definite reference $B$ and allow **every** symmetric stiffness satisfying $B\preceq A\preceq q^2B$. Here $q>1$ measures stiffness uncertainty. Define
 
 ```math
-t=\frac{q-1}{q+1},\qquad
-\Delta_0=(1-q^{-2})\,f^\top B^{-1}f .
+\begin{gathered}t=\frac{q-1}{q+1},\\[2pt]
+\Delta_0=(1-q^{-2})\,f^\top B^{-1}f .\end{gathered}
 ```
 
 A deterministic algorithm may choose each displacement using all earlier measurements. One query returns the full, exact vector $Ax$. The following are the smallest uniform worst-case bounds after $n$ queries. The proof gives both an attaining strategy and a lower bound for every such strategy.
 
-| Quantity | Sufficient dimension | Optimal bound |
+| Quantity | Dimension hypothesis | Optimal bound |
 |---|---:|---:|
-| [Compliance width](Supplements/Probes/GameOptimal.lean#L59) for $f^\top A^{-1}f$ | $2n+1$ | $t^{2n}\Delta_0$ |
-| [Squared energy error](Supplements/Probes/GameEnergy.lean#L99) of a reconstructed displacement | $2n+2$ | $t^{2n+1}\Delta_0$ |
+| [Compliance width](Supplements/Probes/GameOptimal.lean#L59) for $f^\top A^{-1}f$ | $\dim V\ge 2n+1$ | $t^{2n}\Delta_0$ |
+| [Squared energy error](Supplements/Probes/GameEnergy.lean#L99) of a reconstructed displacement | $\dim V\ge 2n+2$ | $t^{2n+1}\Delta_0$ |
 
-Here the squared energy error of $y$ is $(y-A^{-1}f)^\top A(y-A^{-1}f)$. The guarantee counts queries to the unknown operator. It assigns no cost to solves with known matrices. The [heavy-ball construction](Supplements/Probes/Momentum.md) uses a specific starting pair. A restricted family of physical coefficients can be easier to identify.
+The squared energy error of $y$ is $(y-A^{-1}f)^\top A(y-A^{-1}f)$. The guarantee counts queries to the unknown operator. It assigns no cost to solves with known matrices. The [heavy-ball construction](Supplements/Probes/Momentum.md) uses a specific starting pair. A restricted family of physical coefficients can be easier to identify.
 
 [Derivation and example](Supplements/Probes/Adaptive.md) · [Source comparisons](Supplements/Probes/Sources.md) · [Limits on priority claims](Supplements/Probes/Sources.md#source-status-and-priority)
 
@@ -114,7 +114,7 @@ The [published DeepONet checkpoint](Supplements/Refinement/README.md#which-model
 | Trace error | 2.094% | 2.094% |
 | FE force imbalance | 23.16% | 23.16% |
 
-The fixed-point residual divides the norm of the update proposed by the unaccelerated trace map by the reference FE trace norm. The last row imposes the final displacement on **both FE subdomains** and divides the norm of the summed reactions by the inner reaction norm at the reference solution. The [separate balance test](docs/TubeBalance.md) uses a different denominator and requires no reference solution.
+Let $T$ denote the unaccelerated trace map and $x_{\mathrm{FE}}$ the reference FE trace. The fixed-point residual is $\lVert T(x)-x\rVert_2/\lVert x_{\mathrm{FE}}\rVert_2$. The last row imposes the final displacement on **both FE subdomains** and divides the norm of the summed reactions by the inner reaction norm at the reference solution. The [separate balance test](docs/TubeBalance.md) uses a different denominator and requires no reference solution.
 
 ### Other solver comparisons
 
@@ -143,7 +143,7 @@ In [suite C](docs/Results.md#nonlinear-interior-prediction), each method runs on
 The [joint graph](Visualization/README.md#reading-the-graph) groups **5,264 declarations** in **193 modules**. Of **22,177 direct references** between distinct declarations, those crossing module boundaries form **722 directed module pairs**. Types and proof bodies are tracked separately. The **2,349 theorem declarations with source locations** include nine automatically generated projections of proof fields in the reaction chapter. These counts describe the export and do not measure originality.
 
 - [15 root modules](docs/Foundations.md#root-modules) · [90 proof paths](Supplements/Atlas/Paths.md) · [Reaction proof paths](Supplements/Probes/Paths.md)
-- [Earlier statement register](Verification/Proofs.csv) · [Reaction statements](Supplements/Probes/claims.csv) · [Proof and citation review](docs/ScientificReview.md)
+- [Earlier statement register](Verification/Proofs.csv) · [Reaction statements](Supplements/Probes/claims.csv) · [Proof and citation review](docs/ScientificReview.md) · [Figure checks](docs/FigureAudit.md)
 - [Scope and open questions](docs/ROADMAP.md) · [Documentation](docs/README.md)
 
 Download the [interactive graph](Visualization/proof-graph.html?raw=1) and open the HTML file locally. Choose a label to read a Lean excerpt. The [full explorer](Visualization/explorer.html?raw=1) also lists dependencies. The older comparison films are identified in the [figure index](docs/FIGURES.md#proof-graphs).

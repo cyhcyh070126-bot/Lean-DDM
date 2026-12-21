@@ -68,7 +68,7 @@ P=\frac{p^2}{Q(x)},\qquad D=\frac{r^2}{Q(y)} .
 Set the step and gain to zero for a zero curvature. In this case the corresponding work must vanish by the two pairing identities. The code uses Lean's total real division. For the projected direction, nonzero $d$ forces positive curvature by `projected_pos`.
 
 Expand the energy on each line. For the primal direction,
-$Q(w-u-a x)=E_p-P+Q(x)(a-p/Q(x))^2$.
+$Q(w-u-a x)=E_p-P+Q(x)b^2$ with $b=a-p/Q(x)$ for $Q(x)>0$. At zero curvature take $b=a$.
 The dual expression uses $E_d,D,y,r$ instead. Nonnegativity and $E_p+E_d=G$ give simultaneous brackets (`simultaneous_bounds`)
 
 ```math
@@ -106,9 +106,9 @@ These are energy limits. The dual representatives still require the rigid adjust
 **How to supply the constant.** Check the following finite matrix equality using trial columns $a_i^\star,b_i^\star$. It implies the stability hypothesis for every $e$, without running the iteration.
 
 ```math
-K=\sum_i\left[(Kx_i)(Ka_i^\star)^T+(Ky_i)(Kb_i^\star)^T\right],
-\qquad
-C_s=\max\left\{1,\sum_i[Q(a_i^\star)Q(x_i)+Q(b_i^\star)Q(y_i)]\right\}.
+\begin{gathered}K=\sum_i\left[(Kx_i)(Ka_i^\star)^T+(Ky_i)(Kb_i^\star)^T\right],
+\\[2pt]
+C_s=\max\left\{1,\sum_i[Q(a_i^\star)Q(x_i)+Q(b_i^\star)Q(y_i)]\right\}.\end{gathered}
 ```
 
 Indeed, multiply by $e$ and choose its pairings with the two starred columns as coefficients. Cauchy–Schwarz bounds each squared coefficient, proving `frame_bound`. The combined result is `frame_convergence`. This sufficient constant can be very conservative. It need not be independent of the mesh or the material contrast.

@@ -45,10 +45,10 @@ The numbers are approximately $5.2506\times10^{-5}$, $0.999737$ and $1.31268$. T
 
 ## Quantifiers in the iteration criterion
 
-[Budget.uniform_iff](../DDM/Budget.lean#L88) concerns every sequence of half-widths $0<d_j<1$ tending to zero and every sequence of nonnegative integer indices $m_j$. Its accuracy requirement has the order
+[Budget.uniform_iff](../DDM/Budget.lean#L88) concerns every sequence of half-widths $0<d_j<1$ tending to zero and every sequence of nonnegative integer indices $m_j$. Let $\mathcal R_j$ contain exactly the admissible data and exact runs with initial trace error at most one for half-width $d_j$. The order of the quantifiers matters.
 
 $$\forall\varepsilon>0,\quad\exists J,\quad\forall j\ge J,\quad
-\forall\text{ admissible data and exact runs with initial trace error at most one},\quad E_{m_j}<\varepsilon.$$
+\forall R\in\mathcal R_j,\qquad E_{m_j}(R)<\varepsilon.$$
 
 Here $E$ is the larger uniform field error. The index $J$ can depend on the tolerance and on both sequences. It must work across all admissible data. The exact criterion is $m_jd_j\to+\infty$. For $d_j=1/(j+2)$, choosing $m_j=j+2$ fails this requirement. Taking $m_j=(j+2)^2$ succeeds. Quadratic growth is only one example. With an already exact trace no update is needed.
 

@@ -102,7 +102,7 @@ Its outgoing nodal reaction at the center cut is $s_m$ times the trace amplitude
 
 The three full-sweep multipliers are
 
-$\displaystyle \left(\frac{\sinh(30\gamma_m)}{\sinh(34\gamma_m)}\right)^2,\qquad 1-2\omega,\qquad \left(\frac{ph-s_m}{ph+s_m}\right)^2.$
+$`\displaystyle \left(\frac{\sinh(30\gamma_m)}{\sinh(34\gamma_m)}\right)^2,`$ $1-2\omega$, $`\displaystyle \left(\frac{ph-s_m}{ph+s_m}\right)^2.`$
 
 The snippet recovers the global nodal solution and each reconstructed field. Across all 62 sweeps, the maximum difference between this independent reconstruction and the local numerical solves was below $10^{-12}$. This is a numerical cross-check. The linked Lean results cover the algebraic identities and the hypotheses of the specific theorems. The mesh assembly, plots and floating-point calculations remain outside the proof.
 
@@ -685,9 +685,9 @@ The sharp constant goes back to [Kayalar and Weinert (1988)](https://doi.org/10.
 For each piece $i$, let $R_i$ map a shared trace $x$ to local coordinates. Scatter forces by $R_i^\top$ so that their work is preserved. Interior and trace sizes may differ across pieces. Use real matrices with
 
 ```math
-K_i=\begin{pmatrix}A_i&B_i\\B_i^\top&D_i\end{pmatrix},
-\quad A_i\succ0,\quad K_i\succeq0,\qquad
-S_i=D_i-B_i^\top A_i^{-1}B_i,\quad c_i=g_i-B_i^\top A_i^{-1}f_i .
+\begin{gathered}K_i=\begin{pmatrix}A_i&B_i\\B_i^\top&D_i\end{pmatrix},
+\quad A_i\succ0,\quad K_i\succeq0,\\[2pt]
+S_i=D_i-B_i^\top A_i^{-1}B_i,\quad c_i=g_i-B_i^\top A_i^{-1}f_i .\end{gathered}
 ```
 
 Here $f_i,g_i$ are interior and trace loads. For any trial interiors $v_i$ and common trace $y$, the uncondensed equilibrium residuals are
@@ -725,9 +725,9 @@ Sz=0\ \Longleftrightarrow\ \forall i,\ S_iR_i z=0
 With $Q_M(w)=w^\top M w$, define $E^2$ as the sum of the local $K_i$ quadratic forms on $(v_i-u_i,R_i(y-x))$. Completing each square gives
 
 ```math
-a(p)=\sum_i Q_{A_i^{-1}}(p_i),\qquad
+\begin{gathered}a(p)=\sum_i Q_{A_i^{-1}}(p_i),\\[2pt]
 \boxed{E^2=a(p)+Q_S(y-x)=a(p)+w^\top(q-d(p))}
-\quad\text{for any }Sw=q-d(p).
+\\\text{for any }w\text{ satisfying }Sw=q-d(p).\end{gathered}
 ```
 
 The last equality uses symmetry and $S(y-x)=q-d(p)$. It is independent of the chosen correction even for singular $S$. In that case the energy cannot detect a surviving mode. For $S\succ0$, the interface term is $Q_{S^{-1}}(q-d(p))$. Evaluating this identity directly can cost another interface solve.
@@ -768,8 +768,8 @@ A failed sufficient test is inconclusive. The sharp equivalence uses the exact $
 Clamp both ends of six springs of stiffness two. Group consecutive pairs into three pieces. The physical node order is $(0,u,a,v,b,w,0)$. Each piece has one interior node and two trace slots. Its unrestricted stiffness and its restriction of the common trace are
 
 ```math
-K_i=\begin{pmatrix}4&-2&-2\\-2&2&0\\-2&0&2\end{pmatrix},
-\qquad R_1z=(0,a),\ R_2z=(a,b),\ R_3z=(b,0),\quad z=(a,b).
+\begin{gathered}K_i=\begin{pmatrix}4&-2&-2\\-2&2&0\\-2&0&2\end{pmatrix},
+\\ R_1z=(0,a),\ R_2z=(a,b),\ R_3z=(b,0),\quad z=(a,b).\end{gathered}
 ```
 
 Every $K_i$ admits a translation. All three contributions to $S$ have rank one. Their sum has eigenvalues 1 and 3.
@@ -788,7 +788,7 @@ The symmetric mode gives $1-3r-s$. The antisymmetric mode gives $3-r-s$, larger 
 | $(5/8,5/4,5/8,\ 1,1)$ | $(1/4,1/4)$ | $(1/4,1/4)$ | $(1,1)$ | 19/8 | 19/8 |
 | $(3/4,3/2,3/4,\ 5/4,5/4)$ | $(1/4,1/2)$ | $(1/2,1/2)$ | $(5/4,5/4)$ | 7/2 | **23/8, invalid** |
 
-For $t=3r+s$, choose $(u,v,w)=((t+r)/2,t+r,(t+r)/2)$ and $a=b=t$. The signed margin is $2t(1-t)$. The Lean theorem `spring_budget_iff` proves the exact threshold directly from the five residual rows and the six spring energies, independently of the abstract proof. SymPy performs the assembly check connecting those coordinates to the matrices.
+For $t=3r+s$, choose $u=w=(t+r)/2$, $v=t+r$ and $a=b=t$. The signed margin is $2t(1-t)$. The Lean theorem `spring_budget_iff` proves the exact threshold directly from the five residual rows and the six spring energies, independently of the abstract proof. SymPy performs the assembly check connecting those coordinates to the matrices.
 
 <details>
 <summary>Reproduce the exact table, a heterogeneous bar and a free bar in SymPy</summary>
@@ -1140,11 +1140,11 @@ In a three-strip test a network takes boundary displacement samples and predicts
 For [centered material increments](Supplements/Refinement/README.md#constitutive-assumptions) with common centre $m$ and radius $r<m$, normalize interface data using the assembled harmonic energy. Let $v$ be the balanced force residual and $g$ the constitutive defect. The [error certificate](Supplements/Refinement/README.md#a-computable-certificate) controls both trace and full weighted strain errors. For a continuing step choose $r<c<m$.
 
 ```math
-\|e_{\rm trace}\|\le \|e_{\rm strain}\|\le \frac{\|v\|+\|g\|}{m-r},
-\qquad
+\begin{gathered}\|e_{\rm trace}\|\le \|e_{\rm strain}\|\le \frac{\|v\|+\|g\|}{m-r},
+\\[2pt]
 (m+c)\|g\|\le(c-r)\|v\|
 \ \Longrightarrow\enspace
-\|e_{\rm trace}^{+}\|\le \frac{c}{m}\|e_{\rm trace}\|.
+\|e_{\rm trace}^{+}\|\le \frac{c}{m}\|e_{\rm trace}\|.\end{gathered}
 ```
 
 The factor is uniform over admissible discrete systems with the stated normalization. The proof makes no claim about the cost of applying the inverse reference operator, a continuum error rate, or convergence of an arbitrary learned solver.
@@ -2825,7 +2825,7 @@ $$
 U_n(\xi)=x_n(1+s\xi),\qquad V_n(\xi)=y_n(1-t\xi).
 $$
 
-Their outward derivatives are $sx_n,ty_n$. Both sides use old neighbor data. For weights $a_n,b_n\in(0,1)$, the first equation is $a_n(x_{n+1}-y_n)+(1-a_n)(sx_{n+1}+ty_n)=0$. Solving both equations gives
+Their outward derivatives are $sx_n,ty_n$. Both sides use old neighbor data. For weights $a_n,b_n\in(0,1)$, the first equation is $`\begin{gathered}a_n(x_{n+1}-y_n)\\+(1-a_n)(sx_{n+1}+ty_n)=0\end{gathered}`$. Solving both equations gives
 
 $$
 g(a;s,t)=\frac{a-(1-a)t}{a+(1-a)s},\qquad
@@ -5735,7 +5735,7 @@ S_2x &= Sx+\frac{L-R}{2p}\,w,\\[0pt]
 \end{aligned}
 ```
 
-Cauchy–Schwarz gives $L^2+R^2\le p(E_A+E_B)$. For the second lower bound use $(L+R)^2\le kE_O$. Indeed the excess over $E$ is $E_O-(L+R)^2/[2(p+k)]+k(L-R)^2/[2p(p+k)]$. The projection onto $w$ has energy at most $E_A+E_B$. Putting these together gives
+Cauchy–Schwarz gives $L^2+R^2\le p(E_A+E_B)$. For the second lower bound use $(L+R)^2\le kE_O$. Indeed the excess over $E$ is $`\begin{gathered}E_O-(L+R)^2/[2(p+k)]\\+k(L-R)^2/[2p(p+k)]\end{gathered}`$. The projection onto $w$ has energy at most $E_A+E_B$. Putting these together gives
 
 ```math
 \frac{\delta}{H}E(x)\le \langle x,Sx\rangle\le 2E(x),
@@ -5854,9 +5854,9 @@ The coarse correction replaces the increments in each core by their mean. On int
 Enlargement increases the projected energy because the local space grows. Summing the element energies on the enlarged patches counts each element at most $m$ times. This yields
 
 ```math
-E(x)\le\langle x,Tx\rangle\le(1+m)E(x),\qquad
+\begin{gathered}E(x)\le\langle x,Tx\rangle\le(1+m)E(x),\\[2pt]
 E\left(\left(I-\frac2{m+2}T\right)^j x\right)
-\le\left(\frac{m}{m+2}\right)^{2j}E(x).
+\le\left(\frac{m}{m+2}\right)^{2j}E(x).\end{gathered}
 ```
 
 Lean proves the bound by polarization and induction. For the three-core patches above, `three` counts at most three occurrences of each element, including near the endpoints. Thus $\omega=2/5$ guarantees $E_j/E_0\le(9/25)^j$ for every nonzero initial error, independently of the number and size of the cores. This is a sufficient bound for this geometry. It makes no claim about elapsed time or optimality.
@@ -6567,7 +6567,7 @@ This is a strict **operator norm** criterion. Density of the sum alone does not 
 
 ### Recovering exact Schwarz
 
-When $J_i=I-P_i$, the sweep is exactly [the sequential correction](DDM/Many.lean). Now $z_i=v_i+P_iw_i$ and orthogonality gives $\Vert z_i\Vert^2=\Vert v_i+w_i\Vert^2-\Vert w_i\Vert^2+\Vert P_i w_i\Vert^2$. Summing cancels the intermediate tail energies.
+When $J_i=I-P_i$, the sweep is exactly [the sequential correction](DDM/Many.lean). Now $z_i=v_i+P_iw_i$ and orthogonality gives $`\begin{gathered}\Vert z_i\Vert^2=\Vert v_i+w_i\Vert^2\\-\Vert w_i\Vert^2+\Vert P_i w_i\Vert^2\end{gathered}`$. Summing cancels the intermediate tail energies.
 
 ```math
 d=\Vert u\Vert^2+\sum_i\Vert P_i w_i\Vert^2,\qquad C=1+c_0.

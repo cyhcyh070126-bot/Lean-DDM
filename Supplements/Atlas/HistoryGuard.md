@@ -25,7 +25,7 @@ $$
 
 On rejection replace $v$ by the reference correction and set $\delta=0$. Either branch gives $Q_N(N^{-1}\delta)\le\eta^2Q_N(v)$. The accepted branch uses only stored responses. When $a=x$ and $h=0$ the bound vanishes.
 
-3. Since $N(v-N^{-1}\delta)=(N+D)(x-z)$, the energy estimate yields $E=Q_{N+D}(x-z)\le U=(1+\eta)^2Q_N(v)$. Stop **before updating** if $U\le\varepsilon^2$. The returned trace is $x$.
+3. Since $N(v-N^{-1}\delta)=(N+D)(x-z)$, the energy estimate yields $E=Q_{N+D}(x-z)\le U$ with $U=(1+\eta)^2Q_N(v)$. Stop **before updating** if $U\le\varepsilon^2$. The returned trace is $x$.
 4. For $\Lambda\ge1$, $\eta\ge0$, $\omega>0$ and $\omega\Lambda<2(1-\eta)$ the guarded step $x^+=x-\omega v$ decreases $E$ by at least $\omega(2(1-\eta)-\omega\Lambda) Q_N(v)$. Convergence follows from the existing relative-error estimate. This decrease also forces $U$ to vanish, so every positive tolerance is eventually met. The proof permits changing spans and predictors along the trajectory.
 
 [Exact samples](HistoryGuard.lean#L22) give a [valid direction](HistoryGuard.lean#L37). The [error bound](HistoryGuard.lean#L57) and [decrease estimate](HistoryGuard.lean#L65) lead to [convergence and the first finite stopping index](HistoryGuard.lean#L101).
@@ -34,12 +34,12 @@ The estimate concerns the fixed discrete interface energy. Changing the material
 
 ## Which increments can possibly pass?
 
-At a fixed trace and fixed sample combination, put $r=N^{-1}(Nx-b+Da-c+P(x-a))$, $u=N^{-1}(h-P(x-a))$, $B_0=\beta^2 Q_N(x-a)$ and $t=\eta^2<2$. Now $v=r+u$. Completing the square gives
+At a fixed trace and fixed sample combination, put $r=N^{-1}(Nx-b+h_0)$ with $h_0=Da-c+P(x-a)$, $u=N^{-1}(h-P(x-a))$, $B_0=\beta^2 Q_N(x-a)$ and $t=\eta^2<2$. Now $v=r+u$. Completing the square gives
 
-$$
-(2-t)\big[2(Q_N(u)+B_0)-t Q_N(r+u)\big]
-=Q_N((2-t)u-tr)+2(2-t)B_0-2tQ_N(r).
-$$
+```math
+\begin{gathered}(2-t)\big[2(Q_N(u)+B_0)-t Q_N(r+u)\big]\\[2pt]
+=Q_N((2-t)u-tr)+2(2-t)B_0-2tQ_N(r).\end{gathered}
+```
 
 Since $N$ is invertible, every $u$ is realizable by some increment. In particular $u=tr/(2-t)$ attains the minimum. Existence of any passing increment is therefore equivalent to $(2-t)B_0\le t Q_N(r)$. The linear prediction has the sharper sufficient test $B_0\le t Q_N(r)$ by the offline bound alone. For $t\le 1$, the original two-term test can never admit a learned increment at a state where that sharper linear test fails. The two updates may lead to different subsequent states.
 

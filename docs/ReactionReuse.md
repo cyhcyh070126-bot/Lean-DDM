@@ -230,7 +230,7 @@ On the even subspace the trace is less than $1.01\ell^2$. Since $\lambda>\ell^2$
 \le \lambda-v^\top T v < u^2-\ell^2 < 10^{-19}\ell^2 .
 ```
 
-Consequently $\lVert w-v\rVert_2^2=2(1-w^\top v)\le2(1-(w^\top v)^2)$ and $\lVert w-v\rVert_2<2\cdot10^{-9}$. All other pairs satisfy $\lVert Cv\rVert_2>0.004$ and $\lVert C\rVert_F<8$. By the triangle inequality their responses at $w$ exceed $0.004-8(2\cdot10^{-9})>u$. Thus the minimizing pair at $w$ is exactly the one defining $D$, which proves the claim.
+Consequently $\lVert w-v\rVert_2^2=2(1-w^\top v)$, which is at most $2(1-(w^\top v)^2)$, and $\lVert w-v\rVert_2<2\cdot10^{-9}$. All other pairs satisfy $\lVert Cv\rVert_2>0.004$ and $\lVert C\rVert_F<8$. By the triangle inequality their responses at $w$ exceed $0.004-8(2\cdot10^{-9})>u$. Thus the minimizing pair at $w$ is exactly the one defining $D$, which proves the claim.
 
 **Verification scope.** A numerical eigensolve suggested the even input after symmetrization and rounding. The certificate uses only integers and rational matrix operations. The proof above uses the finite-dimensional spectral theorem. This mesh-specific proposition and its arithmetic checks have not been formalized in Lean. Neither the worst pair nor the noise margin is asserted to persist under refinement, different transfer rules or other norms.
 
@@ -284,7 +284,7 @@ In the transverse direction use the orthonormal sine modes proportional to $\sin
 \frac{\mu}{2}(r_i^2+r_{i+1}^2)\right].
 ```
 
-Orthogonality removes the cross terms between modes. The interior equations give $r_{i+1}+r_{i-1}=2\cosh(\theta)r_i$. Thus $r_i=[r_0\sinh((m-i)\theta)+r_m\sinh(i\theta)]/\sinh(m\theta)$. Substitution into the left reaction $\cosh(\theta)r_0-r_1$ and its reflection gives the two-end matrix
+Orthogonality removes the cross terms between modes. The interior equations give $r_{i+1}+r_{i-1}=2\cosh(\theta)r_i$. Thus $r_i=\alpha_{m-i}r_0+\alpha_i r_m$ with $\alpha_j=\sinh(j\theta)/\sinh(m\theta)$. Substitution into the left reaction $\cosh(\theta)r_0-r_1$ and its reflection gives the two-end matrix
 
 ```math
 \begin{pmatrix}c&-p\\-p&c\end{pmatrix},

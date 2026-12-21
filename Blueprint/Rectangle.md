@@ -35,7 +35,7 @@ Each fixed geometry converges to zero. At fixed $n$, $r\to1$ as $d\to0^+$. Both 
 
 Let $d_j\to0^+$ with $d_j<1$, and take sweep indices $m_j$ with the first pair indexed by zero. Require uniform field convergence over all compatible data with initial trace error at most one. Then [Budget.uniform_iff](../DDM/Budget.lean#L88) gives the exact condition $m_jd_j\to+\infty$.
 
-For sufficiency use $q=((1-d)/(1+d))^2\le1-d\le e^{-d}$. For necessity test the sine orbit. Put $R(d)=[S(1-d)/S(1+d)]^2$. Since $R(0)=1$ and $-\log R$ is differentiable at zero, $-\log R(d)\le Cd$ for small positive $d$ and a constant $C>0$. If $R(d_j)^{m_j}\to0$, its negative logarithm diverges and is bounded above by $Cm_jd_j$. This necessity concerns the whole class. An initial trace equal to the true trace already has zero error.
+For sufficiency use $q=((1-d)/(1+d))^2$ and $q\le1-d\le e^{-d}$. For necessity test the sine orbit. Put $R(d)=[S(1-d)/S(1+d)]^2$. Since $R(0)=1$ and $-\log R$ is differentiable at zero, $-\log R(d)\le Cd$ for small positive $d$ and a constant $C>0$. If $R(d_j)^{m_j}\to0$, its negative logarithm diverges and is bounded above by $Cm_jd_j$. This necessity concerns the whole class. An initial trace equal to the true trace already has zero error.
 
 ## Sources
 

@@ -191,7 +191,7 @@ To see the source of the square, let $r=f-Gc=f-Hc$, $g=G^{-1}[r]$, $h=H^{-1}[r]$
 (g+qh)^2\le s(J_1[r]+q^2J_2[r])\le s(q^2h-g).
 ```
 
-Use $(q-1)^2(g+qh)^2-4q(q^2h-g)(g-h)=(q+1)^2(g-qh)^2$. For $d>0$ this yields $4qd\le (q-1)^2s$, as required. The case $d=0$ is immediate. No common eigenbasis is needed.
+The difference between $(q-1)^2(g+qh)^2$ and $4q(q^2h-g)(g-h)$ equals $(q+1)^2(g-qh)^2$. For $d>0$ this yields $4qd\le (q-1)^2s$, as required. The case $d=0$ is immediate. No common eigenbasis is needed.
 
 The original cap still holds after each update. Iterating gives [`center_run`](CenterRun.lean#L37), with $c_n$ formed **after** the first $n$ measurements.
 

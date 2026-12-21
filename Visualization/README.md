@@ -39,7 +39,7 @@ The two layouts follow the presentation of the [MIT LAMM 3D atlas](https://githu
 
 ## Theory labels
 
-The [static graph](../README.md) and [vector PDF](../assets/readme/proof-graph.pdf) show all 22 labels on one drawing. Each column below follows one side of the graph from top to bottom. Select a label to open a theorem in that module. Straight lines connect labels to modules. Curves between modules show dependencies. The archived comparison film uses the original 18 labels.
+The [static graph](../assets/readme/proof-graph.png) and [vector PDF](../assets/readme/proof-graph.pdf) show all 22 labels on one drawing. Each column below follows one side of the graph from top to bottom. Select a label to open a theorem in that module. Straight lines connect labels to modules. Curves between modules show dependencies. The archived comparison film uses the original 18 labels.
 
 | Left labels | Right labels |
 |---|---|

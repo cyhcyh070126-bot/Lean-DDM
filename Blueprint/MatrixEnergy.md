@@ -32,7 +32,7 @@ Expand both sides of
 
 $$Q_N(t-\eta^2v)-\eta^2Q_N(w)=(1-\eta^2)[Q_N(t)-\eta^2Q_N(v)].$$
 
-The test is equivalent to $Q_N((1-\eta^2)v-w)\le\eta^2Q_N(w)$. This scaling permits comparison with relative true-gradient models. For $\omega\Lambda=1-\eta^2$, substitute $2\langle v,Nw\rangle=Q_N(v)+Q_N(w)-Q_N(t)$ in the expansion to obtain
+The test is equivalent to $Q_N((1-\eta^2)v-w)\le\eta^2Q_N(w)$. This scaling permits comparison with relative true-gradient models. For $\omega\Lambda=1-\eta^2$, substitute $`2\langle v,\!Nw\rangle=Q_N(v)+Q_N(w)-Q_N(t)`$ in the expansion to obtain
 
 $$Q_A(e^+)\le Q_A(e)-\omega Q_N(w)\le(1-\omega)Q_A(e).$$
 

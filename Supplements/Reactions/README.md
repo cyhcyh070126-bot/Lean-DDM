@@ -73,7 +73,7 @@ p=\left[I-B_s^T(B_sB_s^T)^{-1}B_s\right]p_{\rm raw}.
 The displacement prediction $u$ need not be harmonic. With the current trace imposed by construction, compute
 
 ```math
-Nv=Nx+r(p)-f,\quad g=Gu+Tx-p,\quad V=Q_N(v),\quad J=Q_C(g),\quad U=V+J.
+\begin{gathered}Nv=Nx+r(p)-f,\quad g=Gu+Tx-p,\\ V=Q_N(v),\quad J=Q_C(g),\quad U=V+J.\end{gathered}
 ```
 
 Let $e=x-z$, $a=Gu+Tx-Lz$ and $d=p-Lz$. Both stresses are equilibrated. Subtract the two balance equations to obtain $N(v-e)=r(d)$. Virtual work therefore gives $a^TCd=e^TN(v-e)$. Expand $Q_C(a-d)$ and $Q_N(e+(v-e))$. The two cross terms cancel, giving the exact identity
@@ -134,7 +134,7 @@ At a selected point with certificate $U$, let any method propose $y$. Obtain a d
 K U_y\le(1-\omega)U.
 ```
 
-Indeed, $K E(y)\le K U_y\le(1-\omega)U\le(1-\omega)K E(x)$. Since $K>0$, division proves the same contraction. If the test fails, take the ordinary guarded step. At the next stored trace select the pair anew. `TrialGuard.arbitrary_history` proves the convergence and least-stop guarantees for any such trajectory. It covers predictions from a changing reference point or a history of secants. It assumes that the stated checks are performed.
+Indeed, $K E(y)\le K U_y\le(1-\omega)U$ and $(1-\omega)U\le(1-\omega)K E(x)$. Since $K>0$, division proves the same contraction. If the test fails, take the ordinary guarded step. At the next stored trace select the pair anew. `TrialGuard.arbitrary_history` proves the convergence and least-stop guarantees for any such trajectory. It covers predictions from a changing reference point or a history of secants. It assumes that the stated checks are performed.
 
 The experiment proposes trials from an IQN-ILS variant. Write $\tilde x_i=x_i-v_i$ and $r_i=\tilde x_i-x_i$. Stack up to six successive differences of $r$ and $\tilde x$ in $V_s$ and $W_s$. Use
 

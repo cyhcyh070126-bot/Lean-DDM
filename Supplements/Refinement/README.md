@@ -63,7 +63,7 @@ At adjacent rows of a given cell take amplitudes $x,y$. Assign source nodal coef
 w(x,y)=(x,x,y,y,-x/2,-(x+y)/4,-y/2,-(x+y)/4,(x+y)/2).
 ```
 
-For the local mass matrices $A_0,B_0,C_0$, [the cell split](#crossedcell-graph) gives the following exact identities with $p=(-12,0,12,0,7,-11,-7,11,0)^\top/32$.
+For the local mass matrices $A_0,B_0,C_0$, [the cell split](#crossedcell-graph) gives the following exact identities with $`32p^\top=(-12,0,12,0,7,-11,-7,11,0)`$.
 
 ```math
 \begin{aligned}
@@ -142,7 +142,7 @@ The mixed form on a single cell has a nonnegative symmetric part with a one-dime
 
 The first inequality follows by expanding the nine squares in [Anchored.local_identity](#anchored-graph). The file `factor.py` reconstructs these squares by rational $LDL^\top$ factorization. Lean checks the identity with the displayed coefficients. The second inequality follows by grouping squares in [TraceBlend](#traceblend-graph). No numerical eigenvalue bound is used.
 
-At the left vertices of a column take the sequence $x_j$ with $x_0=0$. Telescope the increments from the bottom and apply Cauchy–Schwarz to each prefix, bounding its energy by the full sum. This gives $\sum_{j<N} x_j^2\le N^2\sum_{j<N}(x_{j+1}-x_j)^2$. Sum the first local inequality over a column. The right side after moving the differences is at most $240\sum Z+(N^2-1)\sum(v_d-v_a)^2\le240N^2\sum Z$. Summing over columns proves
+At the left vertices of a column take the sequence $x_j$ with $x_0=0$. Telescope the increments from the bottom and apply Cauchy–Schwarz to each prefix, bounding its energy by the full sum. This gives $\sum_{j<N} x_j^2\le N^2\sum_{j<N}(x_{j+1}-x_j)^2$. Sum the first local inequality over a column. The right side after moving the differences is at most $`\begin{gathered}240\sum Z+(N^2-1)\sum(v_d-v_a)^2\\\le240N^2\sum Z\end{gathered}`$. Summing over columns proves
 
 ```math
 q^\top A q\le80N^2 q^\top Cq,\qquad q^\top Bq\le4q^\top Aq.
@@ -313,9 +313,9 @@ For $r\le c<m$, accept a continuing step when
 Indeed $`\|v\|\le(m+r)\|d\|+\|g\|`$ gives $`\|g\|\le(c-r)\|d\|`$. This enlarges the centered radius to $c$ before the projection to the interface. Thus
 
 ```math
-(m-c)\|d\|\le\|v\|\le(m+c)\|e\|,\qquad
-\|v-me\|\le c\|e\|,\qquad
-\|e-v/m\|\le(c/m)\|e\|.
+\begin{gathered}(m-c)\|d\|\le\|v\|\le(m+c)\|e\|,\\[2pt]
+\|v-me\|\le c\|e\|,\\[2pt]
+\|e-v/m\|\le(c/m)\|e\|.\end{gathered}
 ```
 
 ### Quantifiers and finite work
@@ -357,7 +357,7 @@ For a positive radius $a$, set $P_a(z)=z$ when $`\|z\|\le a`$ and $`P_a(z)=az/\|
 In normalized coordinates an accelerator proposes $s$ and the next point is $y'=y-s$. Fix $c/m\le\theta<1$. Two tests have different costs.
 
 1. **Before solving at the trial point.** Require $`\|v-ms\|+c\|s\|\le\theta\|v\|`$. [Inversion.ptolemy](#inversion-graph) implies
-   $`\|v\|\|e-s\|\le\|e\|\|v-ms\|+\|s\|\|v-me\|`$.
+   $`\begin{gathered}\|v\|\|e-s\|\\\le\|e\|\|v-ms\|+\|s\|\|v-me\|\end{gathered}`$.
    The centered bound gives $`\|e-s\|\le\theta\|e\|`$ when $v\ne0$. For $v=0$ both $e$ and the allowed $s$ vanish. [SafeStep](#safestep-graph) proves that $s=v/m$ always passes.
 2. **After evaluating a trial.** For balanced stresses at the trial point compute $v',g'$. Accept if
    $`(1+\theta)(\|v'\|+\|g'\|)\le\theta(m-r)\|s\|`$.

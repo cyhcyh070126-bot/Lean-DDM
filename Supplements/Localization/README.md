@@ -76,11 +76,11 @@ Together these results fix the power $K^{-2}$ for the worst case. They leave the
 Use a common list of free nodes. Write $A$ for the target mass, $B$ for the source mass, and $C$ for the mixed matrix with target tests on the left. In the algebraic proof $A,B$ are real symmetric positive definite. The mixed matrix may be nonsymmetric or singular. Define $G=C^\top A^{-1}C$. For nonzero source vectors and nonempty spaces,
 
 ```math
-\beta^2=\inf_{x\ne0}\frac{x^\top G x}{x^\top B x},
-\qquad
+\begin{gathered}\beta^2=\inf_{x\ne0}\frac{x^\top G x}{x^\top B x},
+\\[2pt]
 s\le\beta^2\ \Longleftrightarrow\enspace
-\forall x\ne0,\ \exists y\ne0,\quad
-s(y^\top A y)(x^\top Bx)\le(y^\top Cx)^2.
+\forall x\ne0,\ \exists y\ne0,\\[2pt]
+s(y^\top A y)(x^\top Bx)\le(y^\top Cx)^2.\end{gathered}
 ```
 
 Indeed, the projection $u=A^{-1}Cx$ satisfies $y^\top Cx=y^\top Au$. Mass Cauchy–Schwarz proves necessity of $sB\preceq G$. Taking $y=u$ proves sufficiency whenever $u\ne0$. Otherwise the matrix bound forces $s\le0$ and any nonzero test works. This case matters for a lost mode.
@@ -97,7 +97,7 @@ T=\begin{pmatrix}D&E\\E^\top&T_{YY}\end{pmatrix},
 
 The same shear gives $P^\top T P=\operatorname{diag}(D,S_T)$ for all three forms. The leading block is positive definite. Both reduced masses are positive definite by the Schur complement theorem. In the transformed coordinates the Gram matrix becomes $\operatorname{diag}(D,S_C^\top S_A^{-1}S_C)$. The matrix inequality therefore splits into two independent bounds. Test each component separately for necessity, then add the inequalities for sufficiency.
 
-For mass factors $A=LL^\top,\ B=RR^\top,\ S_A=ll^\top,\ S_B=rr^\top$, put $W=L^{-1}CR^{-\top}$ and $W_p=l^{-1}S_Cr^{-\top}$. With both blocks nonempty,
+For mass factors $A=LL^\top$, $B=RR^\top$, $S_A=ll^\top$, $S_B=rr^\top$, put $W=L^{-1}CR^{-\top}$ and $W_p=l^{-1}S_Cr^{-\top}$. With both blocks nonempty,
 
 ```math
 \boxed{\sigma_{\min}(W)=\min\{1,\sigma_{\min}(W_p)\}}.
