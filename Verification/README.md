@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Source snapshot](snapshot.json) · [Build log](build.txt) · [Replay log](replay.txt) · [Workflow](../.github/workflows/check.yml)
 
-## Rebuild all 181 modules
+## Rebuild all 189 modules
 
 [Scientific review](../docs/ScientificReview.md) · [Statement register](Proofs.csv) · [Check the 76 derivation records](../Blueprint/Origins.md#check-the-tables) · [Direct dependencies](../Supplements/Atlas/dependencies.csv)
 
@@ -15,7 +15,7 @@ python Verification/check_results.py
 python Verification/check_evidence.py
 ```
 
-The first command replays the core. The second creates a fresh directory, prints its path, verifies the chapter code hashes, compiles each supplementary module in import order and runs `leanchecker -v` on it. It loads all modules into one environment and compares the original 154 modules to the two atlas CSVs and [Proofs.csv](Proofs.csv). It checks 27 further modules against the [reaction register](../Supplements/Probes/claims.csv), [source hashes](../Supplements/Probes/sources.csv) and [type and proof references](../Supplements/Probes/edges.csv). The joint `locations.csv`, `declarations.csv` and `dependencies.csv` are written to the printed audit directory. A focused `lake env python Scripts/recheck_atlas.py --probes` rebuilds only the reaction layer against the core and uses the saved tables for earlier supplements. Use the full command for the joint replay. The historical `GridPatches` chapter uses a namespace translation to avoid a collision. [The extraction code](../Scripts/recheck_atlas.py) checks the original hash and the exact number of replacements.
+The first command replays the core. The second creates a fresh directory, prints its path, verifies the chapter code hashes, compiles each supplementary module in import order and runs `leanchecker -v` on it. It loads all modules into one environment and compares the original 154 modules to the two atlas CSVs and [Proofs.csv](Proofs.csv). It checks 35 further modules against the [reaction register](../Supplements/Probes/claims.csv), [source hashes](../Supplements/Probes/sources.csv) and [type and proof references](../Supplements/Probes/edges.csv). The joint `locations.csv`, `declarations.csv` and `dependencies.csv` are written to the printed audit directory. A focused `lake env python Scripts/recheck_atlas.py --probes` rebuilds only the reaction layer against the core and uses the saved tables for earlier supplements. Use the full command for the joint replay. The historical `GridPatches` chapter uses a namespace translation to avoid a collision. [The extraction code](../Scripts/recheck_atlas.py) checks the original hash and the exact number of replacements.
 
 In the original register each statement row gives the fully qualified declaration, original file and one-based line, transitive axioms and the pretty-printed Lean type with whitespace folded. Counts of project prerequisites in the type and body omit self-references. The same prerequisite may occur in both columns. Displayed text is for inspection. The kernel checks terms. After reviewing a deliberate change, use `python Scripts/statement_register.py path/to/all.json --write` to regenerate the register from the combined environment.
 

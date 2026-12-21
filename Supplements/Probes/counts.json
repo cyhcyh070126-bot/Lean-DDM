@@ -1,12 +1,12 @@
 {
-  "new_modules": 27,
-  "new_declarations": 442,
-  "new_located_theorems": 186,
-  "new_dependencies": 2442,
-  "new_self_references": 4,
+  "new_modules": 35,
+  "new_declarations": 599,
+  "new_located_theorems": 232,
+  "new_dependencies": 3289,
+  "new_self_references": 8,
   "outside_to_new": 29,
-  "total_modules": 181,
-  "total_declarations": 5048,
-  "total_located_theorems": 2290,
-  "total_dependencies": 21096
+  "total_modules": 189,
+  "total_declarations": 5205,
+  "total_located_theorems": 2336,
+  "total_dependencies": 21943
 }

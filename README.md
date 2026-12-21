@@ -152,6 +152,8 @@ c=\frac{L^{-1}f+qU^{-1}f}{1+q},\qquad
 
 The energy bound applies **before** the measurement. For the new trace, use the new endpoints and width. The proof allows noncommuting bounds. For $U=q^2 L$ in dimension at least three, [no deterministic single query guarantees a smaller width](Supplements/Probes/OneQuery.lean#L81). With nonzero load, [all optimal queries](Supplements/Probes/OneQuery.lean#L92) are nonzero multiples of $L^{-1}f$. For example, if $U=4L$, the best worst-case fraction of the initial width is $1/9$.
 
+**Adaptive queries.** With the same proportional prior, let $n$ be the number of full reactions. The next query can depend on all previous responses. The smallest guaranteed [compliance width](Supplements/Probes/GameOptimal.lean#L59) is $t^{2n}\Delta$ in dimension at least $2n+1$. The smallest guaranteed [squared energy loss](Supplements/Probes/GameEnergy.lean#L99) is $t^{2n+1}\Delta$ in dimension at least $2n+2$. The [proof and exact examples](Supplements/Probes/Adaptive.md) give two stiffnesses that a given strategy cannot distinguish. These results count reaction evaluations. Endpoint solves also incur cost.
+
 A solver may already have produced a trial $x$. Measuring $Ax$ instead gives [sharp error bounds for that trial](Supplements/Probes/StoppingBand.lean#L23). These guarantees concern exact reactions and a fixed linear system. [Derivation and counterexample](Supplements/Probes/README.md) · [Related work](Supplements/Probes/Sources.md) · [Proof paths](Supplements/Probes/Paths.md)
 
 ## When can Schwarz iteration stop?
@@ -381,7 +383,7 @@ All five frozen traces passed the nominal squared energy tolerance $10^{-3}$. **
 
 The Lean kernel checks the formal statements and proofs. Mesh assembly, model fitting, numerical trajectories and plots use separate computational checks. The [mathematical guide](Supplements/Atlas/README.md) connects classical results with [field recovery](Supplements/Atlas/Reconstruction.md), [reuse of stored reactions](Supplements/Atlas/HistoryGuard.md) and [nonlinear field predictions](Supplements/Atlas/NonlinearLift.md). The projection and interface estimates require the stated coercivity, stability or residual assumptions. The discretization and training experiments test particular meshes and loads.
 
-**Current proof coverage** includes **181 modules**, **5,048 declarations**, **2,290 source-located theorems** and **21,096 direct dependencies** excluding self-references. The [reaction supplement](Supplements/Probes/README.md) adds 186 source-located theorems. Its [statements](Supplements/Probes/claims.csv) and [direct references](Supplements/Probes/edges.csv) extend the archived graph. The [joint check](Verification/README.md) reconstructs both layers. The animation and offline explorer show the earlier snapshot.
+**Current proof coverage** includes **189 modules**, **5,205 declarations**, **2,336 source-located theorem declarations** and **21,943 direct dependencies** excluding self-references. The [reaction supplement](Supplements/Probes/README.md) adds 223 explicit theorems and nine source-located projections of proof fields. Its [statements](Supplements/Probes/claims.csv) and [direct references](Supplements/Probes/edges.csv) extend the archived graph. The [joint check](Verification/README.md) reconstructs both layers. The animation and offline explorer show the earlier snapshot.
 
 The [export behind the animation](Supplements/Atlas/README.md#how-to-audit-a-claim) contains **4,606 declarations** and **18,654 distinct direct dependencies** between different declarations. The [edge table](Supplements/Atlas/dependencies.csv) distinguishes references in types from references in bodies. The [statement register](Verification/Proofs.csv) lists its 2,104 source-located theorems. Each of the 457 core theorems has [a formula, hypotheses and proof notes](Verification/TheoremInventory.json). The register gives specific source relationships for 381. A [companion for the remaining 76](Blueprint/Origins.md) distinguishes seven comparisons with published formulas, 56 local derivations and 13 statements about examples. The 1,647 supplementary theorems are indexed by chapter. [Source guide and limits](docs/ScientificReview.md) · [Historical citations](References/Classical.md)
 
@@ -419,7 +421,7 @@ python Supplements/Atlas/paths.py
 python Supplements/Atlas/paths.py DDM.NonlinearLift.nonlinear_solve DDM.Projection.energy
 ```
 
-For kernel verification, install [elan](https://github.com/leanprover/elan). The project pins [Lean 4.36.0](lean-toolchain) and [Mathlib fc4f59e](lake-manifest.json). These commands build and audit the 51 core modules, then compile and independently replay the 103 earlier supplements and 27 reaction modules and compare the combined export with the statement and dependency tables.
+For kernel verification, install [elan](https://github.com/leanprover/elan). The project pins [Lean 4.36.0](lean-toolchain) and [Mathlib fc4f59e](lake-manifest.json). These commands build and audit the 51 core modules, then compile and independently replay the 103 earlier supplements and 35 reaction modules and compare the combined export with the statement and dependency tables.
 
 ```sh
 python Scripts/verify.py --cache

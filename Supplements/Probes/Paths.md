@@ -4,6 +4,24 @@
 
 Each step below is present in the elaborated body of the next declaration. The first item is the prerequisite. The last is the result. These are selected shortest paths. The verifier tests every displayed step and keeps generated helpers in the export. Type-only references remain in the edge table.
 
+## Minimax compliance width · Game.adaptive_width
+
+- [`Game.simulated`](../../Supplements/Probes/GameTree.lean#L35) → [`Game.Split.hidePair`](../../Supplements/Probes/GameLower.lean#L34) → [`Game.adverse`](../../Supplements/Probes/GameLower.lean#L61) → [`Game.lower_strategy`](../../Supplements/Probes/GameOptimal.lean#L29) → [`Game.adaptive_width`](../../Supplements/Probes/GameOptimal.lean#L59)
+- [`Game.Step.squares`](../../Supplements/Probes/GameStep.lean#L46) → [`Game.Split.extend`](../../Supplements/Probes/GameLift.lean#L31) → [`Game.Split.hidePair`](../../Supplements/Probes/GameLower.lean#L34) → [`Game.adverse`](../../Supplements/Probes/GameLower.lean#L61) → [`Game.lower_strategy`](../../Supplements/Probes/GameOptimal.lean#L29) → [`Game.adaptive_width`](../../Supplements/Probes/GameOptimal.lean#L59)
+- [`Game.Split.lift`](../../Supplements/Probes/GameLift.lean#L63) → [`Game.Split.hidePair`](../../Supplements/Probes/GameLower.lean#L34) → [`Game.adverse`](../../Supplements/Probes/GameLower.lean#L61) → [`Game.lower_strategy`](../../Supplements/Probes/GameOptimal.lean#L29) → [`Game.adaptive_width`](../../Supplements/Probes/GameOptimal.lean#L59)
+- [`Game.enough`](../../Supplements/Probes/GameSpace.lean#L86) → [`Game.adverse`](../../Supplements/Probes/GameLower.lean#L61) → [`Game.lower_strategy`](../../Supplements/Probes/GameOptimal.lean#L29) → [`Game.adaptive_width`](../../Supplements/Probes/GameOptimal.lean#L59)
+- [`Game.first_step`](../../Supplements/Probes/GameStep.lean#L21) → [`Game.lower_strategy`](../../Supplements/Probes/GameOptimal.lean#L29) → [`Game.adaptive_width`](../../Supplements/Probes/GameOptimal.lean#L59)
+- [`Game.later_step`](../../Supplements/Probes/GameStep.lean#L31) → [`Game.adverse`](../../Supplements/Probes/GameLower.lean#L61) → [`Game.lower_strategy`](../../Supplements/Probes/GameOptimal.lean#L29) → [`Game.adaptive_width`](../../Supplements/Probes/GameOptimal.lean#L59)
+- [`center_step`](../../Supplements/Probes/Contraction.lean#L47) → [`after_center`](../../Supplements/Probes/Contraction.lean#L72) → [`Game.upper_strategy`](../../Supplements/Probes/GameTree.lean#L48) → [`Game.upper_width`](../../Supplements/Probes/GameOptimal.lean#L49) → [`Game.adaptive_width`](../../Supplements/Probes/GameOptimal.lean#L59)
+
+## Minimax energy recovery · Game.adaptive_energy
+
+- [`Game.lower_strategy`](../../Supplements/Probes/GameOptimal.lean#L29) → [`Game.adaptive_energy`](../../Supplements/Probes/GameEnergy.lean#L99)
+- [`Game.between`](../../Supplements/Probes/GameEnergy.lean#L17) → [`Game.lower_recovery`](../../Supplements/Probes/GameEnergy.lean#L71) → [`Game.adaptive_energy`](../../Supplements/Probes/GameEnergy.lean#L99)
+- [`Game.upper_recovery`](../../Supplements/Probes/GameEnergy.lean#L30) → [`Game.adaptive_energy`](../../Supplements/Probes/GameEnergy.lean#L99)
+- [`Game.Split.unused`](../../Supplements/Probes/GameSlack.lean#L36) → [`Game.Split.hidePair`](../../Supplements/Probes/GameLower.lean#L34) → [`Game.adverse`](../../Supplements/Probes/GameLower.lean#L61) → [`Game.lower_strategy`](../../Supplements/Probes/GameOptimal.lean#L29) → [`Game.adaptive_energy`](../../Supplements/Probes/GameEnergy.lean#L99)
+- [`minimax_energy`](../../Supplements/Probes/EnergyMinimax.lean#L29) → [`Game.lower_recovery`](../../Supplements/Probes/GameEnergy.lean#L71) → [`Game.adaptive_energy`](../../Supplements/Probes/GameEnergy.lean#L99)
+
 ## Optimal directions · One.optimal_iff
 
 - [`One.hidden`](../../Supplements/Probes/ProbePlane.lean#L32) → [`One.lower`](../../Supplements/Probes/OneQuery.lean#L42) → [`One.optimal_iff`](../../Supplements/Probes/OneQuery.lean#L92)

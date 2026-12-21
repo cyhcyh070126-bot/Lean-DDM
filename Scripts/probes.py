@@ -34,7 +34,12 @@ HIGHLIGHTS = [
     "stop_iff",
     "One.plane_lower",
     "One.one_query",
-    "One.optimal_iff"
+    "One.optimal_iff",
+    "Game.Step.squares",
+    "Game.Split.hidePair",
+    "Game.adverse",
+    "Game.adaptive_width",
+    "Game.adaptive_energy",
 ]
 TOPICS = {
     "ReactionForms": "Shorted forms",
@@ -64,6 +69,14 @@ TOPICS = {
     "HiddenPair": "Two compatible systems",
     "OneLower": "Adverse compliance",
     "OneQuery": "Optimal directions",
+    "GameStep": "Sharp scalar recurrence",
+    "GameSpace": "Unobserved subspace",
+    "GameLift": "Lifting a smaller system",
+    "GameTree": "Sequential queries",
+    "GameSlack": "An unused direction",
+    "GameLower": "Adaptive lower bound",
+    "GameOptimal": "Minimax compliance width",
+    "GameEnergy": "Minimax energy recovery",
 }
 
 
@@ -139,7 +152,21 @@ def compare(entries, out, write=False):
         pos = r["line"] or ""
         if pos:
             assert 1 <= pos <= len(code[name].splitlines())
-            assert k.split(".")[-1] in code[name].splitlines()[pos - 1], k
+            line = code[name].splitlines()[pos - 1]
+            if k.split(".")[-1] not in line:
+                # Lean points generated eliminators at their parent declaration.
+                parent, _, suffix = k.rpartition(".")
+                allowed = {
+                    "DDM.Probes.Game.Plan": ("GameTree", "inductive Plan ",
+                        {"below", "brecOn", "casesOn", "ctorElim", "noConfusion", "rec", "recOn"}),
+                    "DDM.Probes.Game.Plan.ask": ("GameTree", "| ask ", {"elim", "noConfusion"}),
+                    "DDM.Probes.Game.Plan.done": ("GameTree", "| done ", {"elim"}),
+                    "DDM.Probes.Game.Split": ("GameSpace", "structure Split ",
+                        {"casesOn", "mk", "rec", "recOn"}),
+                }
+                assert parent in allowed and r["kind"] in {"definition", "constructor", "recursor"}, k
+                mod, prefix, generated = allowed[parent]
+                assert mod == name and line.strip().startswith(prefix) and suffix in generated, k
         ax = " ".join(r["axioms"])
         decl.append([k, name, r["kind"], pos, ax])
         extra.append([k, name, r["kind"], pos, ax, " ".join(r["type"].split())])
@@ -192,6 +219,10 @@ def compare(entries, out, write=False):
         return f"[`{k.removeprefix('DDM.Probes.')}`]({location}#L{int(line[k]) + offset})"
 
     selection = {
+        "Game.adaptive_width": ["Game.simulated", "Game.Step.squares", "Game.Split.lift",
+                                "Game.enough", "Game.first_step", "Game.later_step", "center_step"],
+        "Game.adaptive_energy": ["Game.lower_strategy", "Game.between", "Game.upper_recovery",
+                                 "Game.Split.unused", "minimax_energy"],
         "One.optimal_iff": ["One.hidden", "One.exact_separation", "center_step", "Pair.saturate"],
         "One.one_query": ["One.plane_solution", "after_center"],
         "full_minimax": ["DDM.Schur.condensation", "DDM.Schur.minimum", "DDM.SharpDN.extrema",

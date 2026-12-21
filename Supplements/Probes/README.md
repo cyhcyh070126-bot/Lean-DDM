@@ -10,6 +10,8 @@ A local solver is expensive. Given permission to call it at just one displacemen
 
 The results concern a linear self-adjoint equilibrium with fixed condensed load. A neural prediction may supply the proposed displacement. The measured response that updates the guarantee must be the true action of the same linear operator at every step.
 
+**Several measurements.** The [adaptive results](Adaptive.md) give the exact worst compliance width and squared energy guarantee after any fixed number of full reaction queries under proportional bounds and the stated dimension conditions. The lower bounds allow the next displacement to depend on every prior reaction.
+
 ## Model and conventions
 
 Let $V$ be the real trace space, $f$ a linear functional on $V$, and $A$ a symmetric stiffness. We use $A[v]=A(v,v)$ and $(Av)(w)=A(v,w)$. Order means nonnegative quadratic difference. A positive definite stiffness is assumed for inverse operations. Several forward results allow semidefinite forms. With $Ay=f$, define the loss and the compliance by
@@ -206,7 +208,7 @@ G_2=\begin{pmatrix}q&d_0\\d_0&1+q(q-1)/2\end{pmatrix},\qquad
 H_2=\begin{pmatrix}q&d_0\\d_0&q^2-(q-1)/2\end{pmatrix}.
 ```
 
-The changes from the outer endpoints are rank one. The remaining gap is diagonal with second entry $(q^2-1)/2$. Solving the two systems gives exactly $t^2(1-q^{-2})$. See [`Pair.cuts`](RateExample.lean#L75) and [`Pair.sharp_rate`](RateExample.lean#L136). This proves one-step sharpness for every $q>1$. It does not establish that the same history can saturate each successive step.
+The changes from the outer endpoints are rank one. The remaining gap is diagonal with second entry $(q^2-1)/2$. Solving the two systems gives exactly $t^2(1-q^{-2})$. See [`Pair.cuts`](RateExample.lean#L75) and [`Pair.sharp_rate`](RateExample.lean#L136). This proves one-step sharpness for every $q>1$. A [separate adversarial construction](Adaptive.md#separation-in-compliance) addresses the successive steps.
 
 ## Which single query is best?
 
@@ -240,7 +242,7 @@ C_G-C_H=(1-q^{-2})\big(t^2s^2+B[p]\big)
 
 A nonzero transverse component makes the guarantee strictly worse. The zero query leaves the whole prior width. If $f=0$, every query is optimal. See [`One.hidden`](ProbePlane.lean#L32), [`One.plane_order`](HiddenPair.lean#L47), [`One.exact_separation`](OneLower.lean#L42), [`One.plane_lower`](OneLower.lean#L55) and [`One.idle`](OneLower.lean#L79). For $q=2$ the optimal fraction of the original width is $1/9$. With $B=I$ and unit load, the lower bound on this fraction rises to $5/9$ for a query making a $45^\circ$ angle with the load.
 
-This argument concerns one query, a fixed load and proportional endpoints. The general one-step inequality permits nonproportional endpoints. Optimality for those endpoints, several adaptive queries, noisy reactions and structured coefficient classes are separate questions. [Related work and priority](Sources.md#source-status-and-priority) distinguish records we checked from leads.
+This argument concerns one query, a fixed load and proportional endpoints. The general one-step inequality permits nonproportional endpoints. [Several adaptive queries](Adaptive.md) admit a proof for proportional bounds. Optimality for nonproportional endpoints, noisy reactions and structured coefficient classes remains separate. [Related work and priority](Sources.md#source-status-and-priority) distinguish records we checked from leads.
 
 ## Reproduction
 
@@ -253,4 +255,4 @@ lake env python Scripts/recheck_atlas.py --probes
 lake env python Scripts/recheck_atlas.py
 ```
 
-The focused command recompiles the 27 modules against the built core. The last command also replays the earlier supplements and compares their archived exports. [The checker](../../Scripts/probes.py) compares source hashes, Lean types, axiom sets and direct type and term references. The full run writes joint tables in its printed audit directory. See [counts](counts.json), [sources](sources.csv), [claims](claims.csv), [edges](edges.csv) and [paths](Paths.md). A source location distinguishes an explicit declaration from generated helpers. Counts are not measures of originality. The [experiment](../../Experiments/ReactionBounds/README.md) has a separate numerical check.
+The focused command recompiles the 35 modules against the built core. The last command also replays the earlier supplements and compares their archived exports. [The checker](../../Scripts/probes.py) compares source hashes, Lean types, axiom sets and direct type and term references. The full run writes joint tables in its printed audit directory. See [counts](counts.json), [sources](sources.csv), [claims](claims.csv), [edges](edges.csv) and [paths](Paths.md). A source location can also refer to generated declarations. Among the 232 source-located theorem declarations in this chapter, 223 are explicit theorems and nine are Lean projections for fields of [Split](GameSpace.lean#L41). Counts are not measures of originality. The [experiment](../../Experiments/ReactionBounds/README.md) has a separate numerical check.

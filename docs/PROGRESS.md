@@ -1,12 +1,19 @@
 # Lean-DDM research log
 
+## 2026-12-22 · Multiple adaptive measurements
+
+- Proved [exact minimax thresholds](../Supplements/Probes/Adaptive.md) for both compliance and displacement loss with a known fixed load and proportional prior. No span restriction on the deterministic strategy. The extra dimension in the second theorem is a sufficient condition for the construction.
+- Compiled eight more modules and replayed each. The combined environment has 189 modules and 21,943 non-self references. All 599 declarations in the reaction chapter use only the three standard axioms or subsets of them. The chapter adds 223 explicit theorems and nine generated proof projections. The [39 selected paths](../Supplements/Probes/Paths.md) use proof bodies.
+- Compared with [K02 and K04–K11](../Supplements/Probes/Sources.md#conjugate-gradients-and-inverse-quadratic-forms). The reciprocal approximation rate is classical. Publication priority for the precise statements remains unresolved. Checked six exact chains against both bounds in [stress.py](../Experiments/ReactionBounds/stress.py).
+- Retain the original animation as a fixed snapshot. Next investigate smaller dimensions, anisotropic priors and errors in measured reactions.
+
 ## 2026-12-22 · Measured reactions and compliance
 
 - Developed the [reaction proofs](../Supplements/Probes/README.md) from positive form shorting, symmetric interpolation and optimal recovery. The [reading notes](../Supplements/Probes/Sources.md) give pinpoint comparisons and distinguish publication records from inspected passages. No priority claim.
 - Tested the conjecture that the two endpoint losses suffice. A coupled two-dimensional matrix disproves it. Proved the corrected test after measurement, a minimax estimate, a contraction valid for noncommuting bounds and the optimal one-column query for proportional bounds in dimension at least three.
 - Compiled and replayed 27 modules with the pinned Lean toolchain. The [export](../Supplements/Probes/counts.json) adds 186 theorems with source locations and 2,442 directed non-self references. Inspected transitive axioms and selected `#print axioms` reports. Only `propext`, `Quot.sound` and `Classical.choice` occur. Kept the animated snapshot reproducible and extended the [joint check](../Verification/README.md) with the new declarations.
 - Independently assembled [nonmatching FE grids](../Experiments/ReactionBounds/README.md), compared the tied full solve with reconstruction and refit five supervised maps. All five frozen predictions failed the chosen tolerance on the changed material. The same happened with the exact nominal solver. One column per trial and two endpoint solves gave certified replacements. Used rational arithmetic after freezing the trials and marked the precision change in the longer trajectory.
-- Open questions include material realizability, inexact reactions and multistep optimality. See the [next tests](ROADMAP.md#after-the-single-query-result).
+- Open questions include material realizability, inexact reactions and multistep optimality outside proportional bounds. See the [next tests](ROADMAP.md#after-the-single-query-result).
 
 ## 2026-12-21 · Matched fields and stopping tests
 

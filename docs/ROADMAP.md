@@ -3,7 +3,7 @@
 ## After the single query result
 
 1. For a fixed trial and strictly ordered finite matrices, can the [auxiliary equation](../Supplements/Probes/README.md#one-auxiliary-solve) always attain its bound? Treat a singular pencil at the edge of the spectral interval explicitly.
-2. Compare an adaptive sequence of exact columns with the truncated moment problem. The sharpness of a single update gives no lower bound for two adaptive measurements. Start with proportional priors and allow an unrestricted comparison policy.
+2. The [adaptive lower bound](../Supplements/Probes/Adaptive.md) settles the proportional case under dimension conditions. Determine the low-dimensional transition before the system becomes identifiable. Investigate the best first query for an anisotropic gap.
 3. Replace an exact reaction by a dual norm ball derived from the interior residual. An approximate secant imposed as an equality can exclude the true system. Preserve the true system through rounding and test against a fully solved field.
 4. Impose a shared material parametrization across subdomains. Check whether the dense adverse completions in the [condensation argument](../Supplements/Probes/README.md#what-survives-static-condensation) remain realizable. Measure the cost of the endpoint solves before making performance comparisons.
 

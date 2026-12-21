@@ -1,5 +1,9 @@
 # Theorem register
 
+## Optimal adaptive measurements
+
+For a finite-dimensional real space, fixed load and the full proportional stiffness interval, [compliance width](../Supplements/Probes/GameOptimal.lean#L59) and [squared energy loss](../Supplements/Probes/GameEnergy.lean#L99) have exact minimax thresholds. The dimension hypotheses and response model are part of the [proof](../Supplements/Probes/Adaptive.md).
+
 ## Measurements of linear interface reactions
 
 [Derivation](../Supplements/Probes/README.md) · [Full Lean statements](../Supplements/Probes/claims.csv) · [Dependencies](../Supplements/Probes/Paths.md) · [Reading notes](../Supplements/Probes/Sources.md)

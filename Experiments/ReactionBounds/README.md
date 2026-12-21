@@ -84,6 +84,8 @@ The code checks the original and updated reaction equations exactly through thre
 
 A separate binary64 test constructs both signs of the adverse completion for 360 stiffness intervals in dimensions 1 to 18. It checks order, equilibrium and equality with the predicted loss for all 720 cases. The threshold is $10^{-9}$ after the scaling in the script. It includes rank-deficient gaps. No probabilistic guarantee follows from these finite tests.
 
+[Six exact tridiagonal examples](../../Supplements/Probes/Adaptive.md#an-exact-example) attain both adaptive bounds. These use proportional bounds and a unit load. They test a separate family from the finite element experiment.
+
 ## Reproduction
 
 Run from the repository root in a Python environment with the [figure dependencies](../Figures/requirements.txt), SymPy 1.14.0 and mpmath 1.3.0.

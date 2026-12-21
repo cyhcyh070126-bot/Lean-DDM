@@ -67,6 +67,63 @@ def exact():
     print(f"Gram vs. recursive feasibility, {count} exact data sets, {passes} accepted, both orders.")
 
 
+def chain(n):
+    """Ordered extremal pair from GameLift. Dedicated extra coordinate for energy."""
+    # A single unresolved active direction, then one spare and n passive directions.
+    G, H = s.diag(s.Rational(3, 2), *([1]*(n+1))), s.diag(3, 4, *([1]*n))
+    for i in reversed(range(n)):
+        if i == 0:
+            m, h = 2, s.Rational(1, 2)
+        else:
+            m, h = s.Rational(9, 4), s.Rational(1, 3)
+        v = s.zeros(G.rows+1, 1)
+        v[0], v[1] = 1, h
+        G, H = [s.diag(0, A)+m*v*v.T for A in (G, H)]
+    return G, H
+
+
+def repeated():
+    """Exact sharpness on one path of the center strategy, at q=2."""
+    for n in range(1, 7):
+        G, H = chain(n)
+        I = s.eye(2*n+2)
+        f, spare = I[:, 0], I[:, n+1]
+        # Rational semidefinite elimination, explicitly requiring zero rows at zero pivots.
+        for gap in [G-I, H-G, 4*I-H]:
+            assert gap == gap.T
+            while gap.rows:
+                p = gap[0, 0]
+                assert p >= 0
+                if p == 0:
+                    assert gap[:, 0] == s.zeros(gap.rows, 1)
+                    gap = gap[1:, 1:]
+                else:
+                    gap = gap[1:, 1:] - gap[1:, 0]*gap[0, 1:]/p
+        target = s.Rational(3, 4*9**n)
+        assert f.dot((G.inv()-H.inv())*f) == target
+        L, U = I, 4*I
+        for i in range(n+1):
+            a, b = L.inv()*f, U.inv()*f
+            assert f.dot(a-b) == s.Rational(3, 4*9**i)
+            c = (a+2*b)/3
+            if i < n:
+                assert G*c == H*c
+                L, U = update(L, U, c, G*c)
+        # For the fixed pair the spare direction has energies 1 and 4.
+        # The matching completion at this center uses z = sqrt(target/6) * spare.
+        assert G*spare == spare and H*spare == 4*spare
+        a, b = G.inv()*f, H.inv()*f
+        assert (a+2*b)/3 == c
+        z = s.sqrt(target/6)*spare
+        y = (2*a+b)/3+z
+        v = b-z
+        p = (H-G)*v
+        assert v.dot(p) > 0
+        A = G+p*p.T/v.dot(p)
+        assert A*y == f and (c-y).dot(A*(c-y)) == target/3
+    print("Six exact chains attain the width and squared energy bounds at q=2.")
+
+
 def sharpness():
     # Independent binary64 reconstruction of both signs of the adverse completion.
     rng = np.random.default_rng(27423)
@@ -114,4 +171,5 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Assertions are required.")
     exact()
+    repeated()
     sharpness()

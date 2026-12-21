@@ -2,6 +2,10 @@
 
 [Overview](../README.md) · [Theorem statements](../Verification/Proofs.csv) · [Verification](../Verification/README.md) · [Reading index](../References/reading.json) · [DOI register](../References/doi_registry.csv)
 
+## Adaptive measurements
+
+For [the two adaptive results](../Supplements/Probes/Adaptive.md), the load is fixed and known. Each plan branches on full dual vectors. The energy output is a function of the transcript. The proof constructs an indistinguishable pair for every plan, then uses an intermediate system for the energy lower bound. The extra dimension supplies an unused spectral direction. Multiplication by the unknown stiffness is the only operation counted. The [literature comparisons](../Supplements/Probes/Sources.md#conjugate-gradients-and-inverse-quadratic-forms) include polynomial approximation, information-based complexity, first-order methods and the distinction between worst-case and instance guarantees.
+
 ## Single reaction audit
 
 The [source review](../Supplements/Probes/Sources.md) compares the information model with symmetric interpolation, shorted forms, energy loss, reciprocal approximation and FE coupling. Three quantifier checks are critical.
