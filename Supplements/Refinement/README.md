@@ -276,7 +276,7 @@ The last inequality is firm nonexpansiveness for inputs $a$. Pulling $F$ back by
 
 ### A computable certificate
 
-An exact local displacement solves $G_i^\top \sigma_i(d_i)=0$. Let $y_*$ denote the normalized trace solving the true force equation. Let $f$ be the external physical interface load, $f_0=R^\top f$. For an arbitrary learned or classical candidate choose stresses $p_i$ satisfying $G_i^\top p_i=0$. Define
+An exact local displacement solves $G_i^\top \sigma_i(d_i)=0$. Let $`y_*`$ denote the normalized trace solving the true force equation. Let $f$ be the external physical interface load, $f_0=R^\top f$. For an arbitrary learned or classical candidate choose stresses $p_i$ satisfying $G_i^\top p_i=0$. Define
 
 ```math
 \begin{aligned}

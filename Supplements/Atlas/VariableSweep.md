@@ -18,7 +18,7 @@ $$
 
 The Lean statement uses two assumptions from `DDM.InexactXZ` in the [classical source](../../README.md).
 
-1. `Valid` supplies $K_r=J_r^*$ and $J_r x-x\in W_{i_r}$. For the orthogonal projector $P_r$ onto that space, each map satisfies $`\|J_r x-(I-P_r)x\|^2\leq\theta_r\|P_r x\|^2`$ with $0\leq\theta_r<1$.
+1. `Valid` supplies $`K_r=J_r^*`$ and $J_r x-x\in W_{i_r}$. For the orthogonal projector $P_r$ onto that space, each map satisfies $`\|J_r x-(I-P_r)x\|^2\leq\theta_r\|P_r x\|^2`$ with $0\leq\theta_r<1$.
 2. `Budget` supplies **one finite $C\geq1$ for all sweeps**. For each $u$ one can choose $z_r\in W_{i_r}$ and states $u_1=u$, $u_{m+1}=0$ such that
 
 ```math

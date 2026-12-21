@@ -2,7 +2,7 @@
 
 [Mathematical guide](README.md) · [Variable sweeps](VariableSweep.md) · [Krylov transfer](Transfer.md) · [Dependency table](dependencies.csv)
 
-Read left to right, from prerequisite to result. Each arrow records a constant used in the next declaration's body. Breadth-first search selects one shortest path per query. Links go to the source line or, for generated constants without a source range, to the start of their module. The `GridPatches` links open the original `Patches` block in [the proof companion](../../Proofs.md).
+Read left to right, from prerequisite to result. Each arrow records a constant used in the next declaration's body. Breadth-first search selects one shortest path per query. For generated constants without a source range, the link in parentheses opens the enclosing declaration when identifiable or the module start. The `GridPatches` links open the original `Patches` block in [the proof companion](../../Proofs.md).
 
 ## Departure from the reference field at small loads
 
@@ -95,7 +95,7 @@ Read left to right, from prerequisite to result. Each arrow records a constant u
 - [`KrylovTrace.restriction`](../../Supplements/Atlas/KrylovTrace.md?plain=1#L84) → [`RestrictedBasis.parametric_iff`](../../Supplements/Atlas/RestrictedBasis.lean#L55)
 - [`KrylovTrace.powers`](../../Supplements/Atlas/KrylovTrace.md?plain=1#L78) → [`KrylovTrace.restriction`](../../Supplements/Atlas/KrylovTrace.md?plain=1#L84) → [`TraceMetric.transfer`](../../Supplements/Atlas/TraceMetric.lean#L99)
 - [`TraceMetric.gap_iff`](../../Supplements/Atlas/TraceMetric.lean#L26) → [`TraceMetric.omitted`](../../Supplements/Atlas/TraceMetric.lean#L67) → [`TraceMetric.transfer`](../../Supplements/Atlas/TraceMetric.lean#L99)
-- [`TraceMetric.orthogonal_iff`](../../Supplements/Atlas/TraceMetric.lean#L42) → [`_private.TraceMetric.0.DDM.TraceMetric.all_errors._simp_1_1`](../../Supplements/Atlas/TraceMetric.lean#L1) → [`TraceMetric.all_errors`](../../Supplements/Atlas/TraceMetric.lean#L47)
+- [`TraceMetric.orthogonal_iff`](../../Supplements/Atlas/TraceMetric.lean#L42) → `_private.TraceMetric.0.DDM.TraceMetric.all_errors._simp_1_1` (generated in [`TraceMetric.all_errors`](../../Supplements/Atlas/TraceMetric.lean#L47)) → [`TraceMetric.all_errors`](../../Supplements/Atlas/TraceMetric.lean#L47)
 - [`TraceRank.third`](../../Supplements/Atlas/TraceRank.lean#L29) → [`TraceRank.two_traces`](../../Supplements/Atlas/TraceRank.lean#L48) → [`TraceRank.four_nodes`](../../Supplements/Atlas/TraceRank.lean#L64) → [`TraceRank.sharp`](../../Supplements/Atlas/TraceRank.lean#L134)
 - [`TraceRank.needs_three`](../../Supplements/Atlas/TraceRank.lean#L99) → [`TraceRank.sharp`](../../Supplements/Atlas/TraceRank.lean#L134)
 - [`KrylovTrace.Family.affine`](../../Supplements/Atlas/KrylovTrace.md?plain=1#L324) → [`KrylovTrace.Family.unique_patch`](../../Supplements/Atlas/KrylovTrace.md?plain=1#L340) → [`OverlapMap.side`](../../Supplements/Atlas/OverlapMap.lean#L47) → [`OverlapMap.assemble`](../../Supplements/Atlas/OverlapMap.lean#L62)

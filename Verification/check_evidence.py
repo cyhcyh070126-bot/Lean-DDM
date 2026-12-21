@@ -41,6 +41,26 @@ def catalog():
     return graph
 
 
+def check_math_markup(source, rel):
+    """Catch known GitHub Markdown collisions in prose outside code fences."""
+    # The order matters. Recognize protected math before ordinary code spans.
+    spans = re.compile(r"\$`([^`\n]+)`\$|`+[^`]*`+|\\\$|\$([^$\n]+)\$|\$")
+    for line in re.sub(r"\$\$.*?\$\$", "", source, flags=re.S).splitlines():
+        if "$" not in line:
+            continue
+        for span in spans.finditer(line):
+            assert span[0] != "$", (rel, "unmatched dollar", line[:120])
+            value = span[1] or span[2]
+            if value is None:
+                continue
+            # A table may consume even the backslash of a protected norm.
+            assert not (line.lstrip().startswith("|") and "|" in value), (
+                rel, span[0], "use named vertical delimiters in a table")
+            if span[2] is not None:
+                assert "*" not in value and not re.search(r"\\[^\w\s]", value), (
+                    rel, span[0], "protect inline TeX with backticks inside the dollar signs")
+
+
 def links():
     result = defaultdict(set)
     counts = Counter()
@@ -52,6 +72,7 @@ def links():
         rel = page.relative_to(ROOT).as_posix()
         source = prose(page)
         counts["pages"] += 1
+        check_math_markup(source, rel)
         for token in re.findall(r"https?://(?:dx\.)?doi\.org/([^\s)>]+)", source, re.I):
             result[unquote(token).lower()].add(rel)
         for match in re.finditer(pattern, source):
@@ -66,6 +87,8 @@ def links():
             tag = unquote(url.fragment)
             if re.fullmatch(r"L\d+(?:-L?\d+)?", tag):
                 counts["line anchors"] += 1
+                if path.suffix == ".md":
+                    assert "plain=1" in url.query.split("&"), (rel, value, "open the source view")
                 lines = read(path).splitlines()
                 lo, *hi = [int(n) for n in re.findall(r"\d+", tag)]
                 assert 1 <= lo <= (hi or [lo])[0] <= len(lines), (rel, value)

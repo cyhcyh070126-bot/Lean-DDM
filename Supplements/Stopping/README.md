@@ -53,7 +53,7 @@ For a quantitative cross-check, recover both interior fields using the **exact F
 | The same check on an independently supplied field | An extra measurement of the interior inconsistency | [`DDM.TraceRecovery.field_bound`](../../Supplements/Atlas/TraceRecovery.lean#L152) bounds the field. [`DDM.TraceRecovery.invisible`](../../Supplements/Atlas/TraceRecovery.lean#L165) gives a unit error with zero restricted residual. |
 | Accumulated error over a sequence of local solves | A uniform bound on the inexact ordered decomposition cost | [`DDM.VariableSweep.limit_iff`](../../Supplements/Atlas/VariableSweep.lean#L54) requires the transported per-sweep defect to vanish for convergence to zero. |
 | Local accuracy of a learned update | A uniform local accuracy bound alone permits oscillation | [`DDM.LearnedCycle.witness`](../../Supplements/SolverBridge/LearnedCycle.lean#L100) constructs a continuous approximation with a bounded non-Cauchy trajectory. |
-| Interface update plus constitutive inconsistency | Finite-dimensional harmonic model, positivity, admissibility, relative defect and relaxation hypotheses | [`DDM.ReactionGuard.reliable`](../../Supplements/Reactions/README.md#L814) and [`DDM.FieldStop.closed_loop`](../../Supplements/Reactions/README.md#L1011) give a different certificate with a stopping guarantee. |
+| Interface update plus constitutive inconsistency | Finite-dimensional harmonic model, positivity, admissibility, relative defect and relaxation hypotheses | [`DDM.ReactionGuard.reliable`](../../Supplements/Reactions/README.md?plain=1#L814) and [`DDM.FieldStop.closed_loop`](../../Supplements/Reactions/README.md?plain=1#L1011) give a different certificate with a stopping guarantee. |
 
 ### Direct proof dependencies of the reconstruction result
 

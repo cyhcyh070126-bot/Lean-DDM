@@ -49,8 +49,20 @@ def proof(user, prerequisite):
                 todo.append(v)
     return []
 
+def source_link(k):
+    return location(k).replace(".md#L", ".md?plain=1#L")
+
 def link(k):
-    return "[`"+k.removeprefix("DDM.")+"`](../../"+location(k).replace(".md#L", ".md?plain=1#L")+")"
+    name = "`" + k.removeprefix("DDM.") + "`"
+    if decls[k]["module_line"]:
+        return f"[{name}](../../{source_link(k)})"
+    # Generated constants have no source range. Require a matching name,
+    # the same module and a direct body dependency before linking an owner.
+    owners = [u for u in children[k] if decls[u]["module_line"]
+              and decls[u]["module"] == decls[k]["module"] and f".{u}." in k]
+    if len(owners) == 1:
+        return f"{name} (generated in {link(owners[0])})"
+    return f"{name} ([module start](../../{source_link(k)}))"
 
 # Each tuple names the result first and the prerequisite second.
 queries = {
@@ -161,7 +173,7 @@ def rendered():
     lines = ["# Paths through Lean proof terms", "",
              "[Mathematical guide](README.md) · [Variable sweeps](VariableSweep.md) · [Krylov transfer](Transfer.md) · [Dependency table](dependencies.csv)", "",
              "Read left to right, from prerequisite to result. Each arrow records a constant used in the next declaration's body. "
-             "Breadth-first search selects one shortest path per query. Links go to the source line or, for generated constants without a source range, to the start of their module. "
+             "Breadth-first search selects one shortest path per query. For generated constants without a source range, the link in parentheses opens the enclosing declaration when identifiable or the module start. "
              "The `GridPatches` links open the original `Patches` block in [the proof companion](../../Proofs.md).", ""]
     for title, cases in queries.items():
         lines.extend(["## "+title,""])

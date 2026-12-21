@@ -76,7 +76,7 @@ Eliminating the two interiors gives $(N+D)z=f$, with $N$ positive definite and $
 
 The proposal $p$ can depend on the current iterate. A trial update $x-t\omega p$ has preconditioned residual $r-tBp$. [LineFit.sharp](LineFit.lean) proves the following equivalence for fixed $a,b$ and nonnegative $d$.
 
-> There is a single squared reduction factor $0\le q_*<1$ valid for every finite real system with these endpoints and every admissible pair $(r,p)$, allowing a separately chosen scalar $t$ for each pair, if and only if
+> There is a single squared reduction factor $`0\le q_*<1`$ valid for every finite real system with these endpoints and every admissible pair $(r,p)$, allowing a separately chosen scalar $t$ for each pair, if and only if
 >
 > $$d < 1-\rho^2=\frac{4ab}{(a+b)^2}.$$
 
@@ -88,7 +88,7 @@ $$
 2\langle r,Bp\rangle_N\ge mQ_N(r),\qquad Q_N(Bp)\le16Q_N(r).
 $$
 
-The second bound follows by applying $Q_N(y)\le 2Q_N(x)+2Q_N(x-y)$ twice. The trial $t=m/32$ yields $q_*=1-m^2/64$. This conservative factor establishes strict progress. Only the cutoff is sharp. The [line minimizer](LineFit.lean) is at least as good and also handles zero search images.
+The second bound follows by applying $Q_N(y)\le 2Q_N(x)+2Q_N(x-y)$ twice. The trial $t=m/32$ yields $`q_*=1-m^2/64`$. This conservative factor establishes strict progress. Only the cutoff is sharp. The [line minimizer](LineFit.lean) is at least as good and also handles zero search images.
 
 **Necessity.** Take $N=I$, $D=\operatorname{diag}(a-1,b-1)$, $r=(\sqrt b,\sqrt a)$ and $p=\rho(\sqrt b,-\sqrt a)$. The defect attains the cutoff and $Bp$ is orthogonal to $r$. Every step has residual norm at least the initial one. This includes $a=b$, when $p=0$. See [LineBarrier.obstruction](LineBarrier.lean).
 

@@ -15,7 +15,7 @@ No column independence is required. When zero remainder is attainable every leas
 
 ## Independent modes and Robin reflection
 
-For $0<a\le b$, gain $g>0$ and normalized slope bound $L\ge0$, the worst endpoint envelope is $`\max\{1-g(a-L),g(b+L)-1\}`$. A strict common contraction exists for the given gain iff $L<a$ and $g(b+L)<2$. When $L<a$, balancing the branches yields $g_*=2/(a+b)$ and factor $(b-a+2L)/(a+b)$.
+For $0<a\le b$, gain $g>0$ and normalized slope bound $L\ge0$, the worst endpoint envelope is $`\max\{1-g(a-L),g(b+L)-1\}`$. A strict common contraction exists for the given gain iff $L<a$ and $g(b+L)<2$. When $L<a$, balancing the branches yields $`g_*=2/(a+b)`$ and factor $(b-a+2L)/(a+b)$.
 
 The single reflection $R(p,t)=(p-t)/(p+t)$ decreases in $t$ and increases in $p>0$. Its maximum magnitude over $[a,b]$ is $`\max\{R(p,a),-R(p,b)\}`$. Matching the branches gives $p=\sqrt{ab}$. [Modes.lean](../DDM/Modes.lean) treats the scalar symbol without an overlap exponential or a PDE Fourier reduction.
 

@@ -130,7 +130,7 @@ The 882,928-component reference took 119 linear iterations to a relative residua
 | Trace error | $`\Vert x-x_*\Vert_2/\Vert x_*\Vert_2`$ | 2.094% | 2.094% |
 | FE imbalance | $`\Vert f_i(x)+f_o(x)\Vert_2/\Vert f_i(x_*)\Vert_2`$ | 23.16164% | 23.16169% |
 
-Here $x_*$ is the tied FE trace, $T$ returns the outer displacement and $f_i,f_o$ are the two outward FE reactions recomputed at the **same** iterate. The network predicts displacement. The implementation differentiates it at fixed branch input, computes stress and integrates traction. This test uses a published checkpoint without training it again. IQN changes the route to a small fixed-point residual. Neither run meets a force balance tolerance of 1%.
+Here $`x_*`$ is the tied FE trace, $T$ returns the outer displacement and $f_i,f_o$ are the two outward FE reactions recomputed at the **same** iterate. The network predicts displacement. The implementation differentiates it at fixed branch input, computes stress and integrates traction. This test uses a published checkpoint without training it again. IQN changes the route to a small fixed-point residual. Neither run meets a force balance tolerance of 1%.
 
 ### A diagnostic without the joined solve
 

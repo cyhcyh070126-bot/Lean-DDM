@@ -57,7 +57,7 @@ if __name__ == "__main__":
     assert "\n".join(rows()) in doc
     count = 0
     for k, pin in re.findall(r"\[`(DDM\.[\w.]+)`\]\(\.\./\.\./([^)]+)\)", doc):
-        assert paths.location(k) == pin, (k, pin, paths.location(k))
+        assert paths.source_link(k) == pin, (k, pin, paths.source_link(k))
         count += 1
     assert count >= 8
     print("Checked four rows,", count, "theorem links and", diagram().count("-->"), "proof edges.")

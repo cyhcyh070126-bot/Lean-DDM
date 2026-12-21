@@ -131,20 +131,20 @@ g_\kappa(\tau)\le0
 \kappa^2+2(1+r+2\kappa)^2\le H^2 .
 ```
 
-The sign test is essential. The Lean function `bisect` starts at $[0,2]$. After $n$ steps, `bracket` and `certified` prove that $\ell\le\tau_*<u$, $u-\ell=2/2^n$, every positive lower endpoint is safe and the upper endpoint fails. The proof covers all $n$ and all rational $\kappa\ge0$. The replay executes `#eval DDM.Scaling.bisect 1 48` and checks the exact pair
+The sign test is essential. The Lean function `bisect` starts at $[0,2]$. After $n$ steps, `bracket` and `certified` prove that $`\ell\le\tau_*<u`$, $u-\ell=2/2^n$, every positive lower endpoint is safe and the upper endpoint fails. The proof covers all $n$ and all rational $\kappa\ge0$. The replay executes `#eval DDM.Scaling.bisect 1 48` and checks the exact pair
 
 ```math
 \left(\frac{11740698719131}{35184372088832},\enspace
 \frac{46962794876525}{140737488355328}\right).
 ```
 
-For $\kappa=1$, $1/\tau_*\approx2.99678689749$. The earlier pair $17/4$ and $100/43$ would give a common coefficient $17/4$ by taking the larger. The optimized common coefficient is about 29.5% smaller. This comparison concerns a single coefficient on the sum. If the trace residual dominates, the previous separate weights can give a smaller bound.
+For $\kappa=1$, $`1/\tau_*\approx2.99678689749`$. The earlier pair $17/4$ and $100/43$ would give a common coefficient $17/4$ by taking the larger. The optimized common coefficient is about 29.5% smaller. This comparison concerns a single coefficient on the sum. If the trace residual dominates, the previous separate weights can give a smaller bound.
 
 ### Independent checks against the full stiffness
 
 The SymPy script assembles the seven free rows from the eight physical springs and the curvature stencil in node order, then permutes them. For each $\kappa$ below it performs 48 bisections, checks the full $K-\ell I$ by exact symmetric elimination, finds $x$ with $x^\top(K-uI)x<0$ and verifies that the field $K^{-1}x$ fails the proposed bound at $u$.
 
-| Curvature stiffness | Best $1/\tau_*$, rounded |
+| Curvature stiffness | Best $`1/\tau_*`$, rounded |
 |---:|---:|
 | 0 | 3.284268 |
 | 1/2 | 3.064644 |

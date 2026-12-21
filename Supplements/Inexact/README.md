@@ -84,7 +84,7 @@ i'=i+\alpha h,\qquad j'=j+\alpha l,\qquad
 A'\le A-\eta Q_{M-W}(h).
 ```
 
-For the one-load proof write $\Delta=M-W$ and $z=h'-(1-\alpha)h$. The correction equations give $Wz=-\alpha\Delta h$. Semidefinite Cauchy and $\Delta\preceq(D-1)W$ imply $Q_W(z)\le\alpha^2(D-1)Q_\Delta(h)$, including $Q_W(z)=0$. Substitution gives `cost_decline`. If $Mi_*=p$, then
+For the one-load proof write $\Delta=M-W$ and $z=h'-(1-\alpha)h$. The correction equations give $Wz=-\alpha\Delta h$. Semidefinite Cauchy and $\Delta\preceq(D-1)W$ imply $Q_W(z)\le\alpha^2(D-1)Q_\Delta(h)$, including $Q_W(z)=0$. Substitution gives `cost_decline`. If $`Mi_*=p`$, then
 
 ```math
 Q_\Delta(h)=A-Q_M(i_*)+Q_M(i+h-i_*).
@@ -113,14 +113,14 @@ p=q=f=\ell=(m,1)^T,\quad w=a=0.
 
 This is the identity stable decomposition. Both $M$ and $M-I$ are positive definite. The exact solution is $`x_*=(m/2,1/m^2)^T`$. Both local trials are $`tp`$ and the corrections are $`p-tMp`$. Consequently $`A=H=F`$. The general output theorem applies, and `signed_endpoints` identifies the interval as $`[0,A(t)]`$ containing $`p^Tx_*`$.
 
-Let $E(t)=Q_M(x_*-tp)$. With identity preconditioning, the first CG step from zero is
+Let $`E(t)=Q_M(x_*-tp)`$. With identity preconditioning, the first CG step from zero is
 
 ```math
 t_*=\frac{p^Tp}{p^TMp}=\frac{m^2+1}{3m^2},
 \qquad E(t)-E(t_*)=3m^2(t-t_*)^2.
 ```
 
-In particular $t_*$ minimizes the error over the whole line. The residual correction gives
+In particular $`t_*`$ minimizes the error over the whole line. The residual correction gives
 
 ```math
 A(t)=2t(m^2+1)-3m^2t^2+m^2(1-2t)^2+(1-m^2t)^2.

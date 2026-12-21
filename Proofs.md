@@ -67,7 +67,7 @@ Cut at $x=1$. Each side receives half the interface load. After eliminating the 
 
 **Figure 4.** (a, b) Both subdomains are solved at the same updated trace to recover one continuous finite element field. (c, d) The interface trace approaches its limit as the imbalance per unit mesh spacing tends to zero. The quantity in (d) is a scaled nodal reaction residual.
 
-For both nonoverlapping methods we recover interior values with the original load. The difference of two such solutions with identical interior loads is a discrete harmonic extension. With $K$ the global free-node stiffness and $\lambda_*$ the reference trace, [Schur energy splitting](DDM/Schur.lean#L38) and [harmonic extension](DDM/Schur.lean#L46) give
+For both nonoverlapping methods we recover interior values with the original load. The difference of two such solutions with identical interior loads is a discrete harmonic extension. With $K$ the global free-node stiffness and $`\lambda_*`$ the reference trace, [Schur energy splitting](DDM/Schur.lean#L38) and [harmonic extension](DDM/Schur.lean#L46) give
 
 ```math
 (U^{(k)}-U_h)^\top K(U^{(k)}-U_h)
@@ -668,7 +668,7 @@ This is the Friedrichs cosine. The definition also gives $c=0$ if a reduced spac
 \boxed{\|(QP)^k-R\|=c^{2k-1}.}
 ```
 
-**Why the exponent is odd.** Write $X=P-R$, $Y=Q-R$, $T=YX$, $G=T^*T$. Absorption gives $(QP)^k-R=T^k=T G^{k-1}$. The squared norm is $`\|G^{2k-1}\|`$. The Lean proof derives the power identity for a symmetric operator from the inner product, submultiplicativity and $`\|T^*T\|=\|T\|^2`$. Testing on $Xx,YXx$ proves minimality of $`\|T\|=c`$. No maximizing vector is required.
+**Why the exponent is odd.** Write $X=P-R$, $Y=Q-R$, $T=YX$, $`G=T^*T`$. Absorption gives $(QP)^k-R=T^k=T G^{k-1}$. The squared norm is $`\|G^{2k-1}\|`$. The Lean proof derives the power identity for a symmetric operator from the inner product, submultiplicativity and $`\|T^*T\|=\|T\|^2`$. Testing on $Xx,YXx$ proves minimality of $`\|T\|=c`$. No maximizing vector is required.
 
 If $A+B$ is closed, a bounded decomposition with constant $K$ gives $`\|u\|\le K\|u-Qu\|`$ for $u\in A\cap C^\perp$. Pythagoras yields $c\le K/\sqrt{1+K^2}<1$. Conversely, $`(1-c)\|u\|\le\|u+v\|`$ for every $v\in B$. The [reduced closed-sum criterion](DDM/ClosedSum.lean) finishes the converse.
 
@@ -1187,7 +1187,7 @@ The step-only run in panel (a) stops with a field error of 0.00439 at tolerance 
 
 ## Floating subdomains and the FETI projection
 
-A free subdomain may move without changing its energy. Let $S$ be a symmetric positive semidefinite operator on a finite-dimensional real inner product space, $N=\ker S$, $J$ the jump map and $L=J^*$. The energy pairing $\langle Sx,y\rangle$ descends to a positive definite form on $V/N$. The local equation $Su=b$ is solvable exactly for $b\perp N$, and all its solutions define one class.
+A free subdomain may move without changing its energy. Let $S$ be a symmetric positive semidefinite operator on a finite-dimensional real inner product space, $N=\ker S$, $J$ the jump map and $`L=J^*`$. The energy pairing $\langle Sx,y\rangle$ descends to a positive definite form on $V/N$. The local equation $Su=b$ is solvable exactly for $b\perp N$, and all its solutions define one class.
 
 **Where constraints enter.** The load space $S(\ker J)+\operatorname{range}L$ has orthogonal complement $N\cap\ker J$. Indeed, any vector orthogonal to the load space has zero jump, so it can test against its own image under $S$ and must have zero energy. To prove zero energy implies membership in $N$, test positivity at $y-tx$ for arbitrary $y,t$.
 
@@ -6524,7 +6524,7 @@ The size of an inexact local correction matters even if every subspace is visite
 
 ### Local dissipation
 
-Let $V$ be a nonzero real Hilbert space and $W_i$ closed subspaces with orthogonal projections $P_i$. In a finite sweep visit $1,\ldots,m$ in order. Write $J_i$ for the bounded linear **error update**, $K_i=J_i^*$ and $T=J_m\cdots J_1$. Require, for all $x$, that $J_ix-x\in W_i$ and
+Let $V$ be a nonzero real Hilbert space and $W_i$ closed subspaces with orthogonal projections $P_i$. In a finite sweep visit $1,\ldots,m$ in order. Write $J_i$ for the bounded linear **error update**, $`K_i=J_i^*`$ and $T=J_m\cdots J_1$. Require, for all $x$, that $J_ix-x\in W_i$ and
 
 ```math
 \Vert J_i x-(I-P_i)x\Vert^2\le\theta_i\Vert P_i x\Vert^2,\qquad 0\le\theta_i<1.
@@ -6550,7 +6550,7 @@ D_i z_i=v_i+(I-K_i)w_i,\qquad d=\sum_i\langle D_i z_i,z_i\rangle.
 
 The right side is local because $J_i$ fixes $W_i^\perp$. The recursion `Cost` stores $v_i+w_i=D_i z_i+K_iw_i$ and the remaining cost. A finite cost exists exactly on the algebraic sum of the visited spaces.
 
-Completing a square at each visit yields $2\langle x,u\rangle\le\Vert x\Vert^2-\Vert Tx\Vert^2+d$. For $u=(I-T^*T)x$, the projected intermediate errors attain equality (`bound`, `realize`). When every $u$ has a decomposition, apply uniform boundedness to the functionals $u\mapsto\langle x,u\rangle$ indexed by $\Vert x\Vert^2-\Vert Tx\Vert^2\le 1$. This gives a positive lower bound for the sweep loss on unit vectors (`coercive`). Solving the resulting coercive equation yields an attained minimum cost for each $u$.
+Completing a square at each visit yields $2\langle x,u\rangle\le\Vert x\Vert^2-\Vert Tx\Vert^2+d$. For $`u=(I-T^*T)x`$, the projected intermediate errors attain equality (`bound`, `realize`). When every $u$ has a decomposition, apply uniform boundedness to the functionals $u\mapsto\langle x,u\rangle$ indexed by $\Vert x\Vert^2-\Vert Tx\Vert^2\le 1$. This gives a positive lower bound for the sweep loss on unit vectors (`coercive`). Solving the resulting coercive equation yields an attained minimum cost for each $u$.
 
 ```math
 \boxed{\Vert T\Vert^2<1\quad\Longleftrightarrow\quad W_1+\cdots+W_m=V}

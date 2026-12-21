@@ -242,7 +242,7 @@ Indeed, $`2\mu\|e\|^2=2\sum_i (G_i b_i+B_i e)^T r_i\le H(e,b)+\mu\|e\|^2`$. This
 
 ### An error bound for imperfect subdomain fields
 
-Keep the same compatible strains and static stress repair. Redefine $v=\sum_i B_i^Tp_i-f$, $`V=\|v\|^2`$, $w=e^Tv$, and write $H=H(e,u-u^*)$. The constitutive gap $J$ stays the same. Then $\mu E\le H\le 2w+J$. Apply $2w\le \mu E/2+2V/\mu$ to obtain the computable bound
+Keep the same compatible strains and static stress repair. Redefine $v=\sum_i B_i^Tp_i-f$, $`V=\|v\|^2`$, $w=e^Tv$, and write $`H=H(e,u-u^*)`$. The constitutive gap $J$ stays the same. Then $\mu E\le H\le 2w+J$. Apply $2w\le \mu E/2+2V/\mu$ to obtain the computable bound
 
 ```math
 \boxed{E\le H/\mu\le C=\frac{4V}{\mu^2}+\frac{2J}{\mu}.}

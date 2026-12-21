@@ -312,7 +312,7 @@ assert len({(r["citing"], r["position"]) for r in rows}) == len(rows)
 | 4 | 4 | Position | — | — | — |
 | 8 | 8 | Title | Bramble, James H. | 1993 | Multigrid methods |
 | 13 | 13 | Title | Bramble, James H. | 2000 | The analysis of multigrid methods |
-| 14 | 14 | Title | Brezzi, F. | 1974 | On the existence, uniqueness and approximation of saddle-point problems arising from Lagrangian multipliers · Rev. Fran\c{c}aise Automat. Informat. Recherche Op\'{e}rationnelle S\'{e}r. Rouge |
+| 14 | 14 | Title | Brezzi, F. | 1974 | On the existence, uniqueness and approximation of saddle-point problems arising from Lagrangian multipliers · Rev. Française Automat. Informat. Recherche Opérationnelle Sér. Rouge · [NUMDAM, pp. 129–151](https://www.numdam.org/item/M2AN_1974__8_2_129_0/) |
 | 15 | 15 | Title | Deutsch, Frank | 1983 | Applications of von Neumann’s alternating projections algorithm |
 | 16 | 16 | Title | Deutsch, Frank | 1983 | von Neumann’s alternating method: the rate of convergence |
 | 17 | 17 | Title | Deutsch, Frank | 1985 | Rate of convergence of the method of alternating projections |
