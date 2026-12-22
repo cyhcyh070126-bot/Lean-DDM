@@ -1,0 +1,37 @@
+key,observation,decision
+Glowinski:1985:FEL,spelling,compare title
+Funaro:1988:DDM,subtitle and year,check edition
+Oswald:1993:BPE,mathematical notation,compare title
+Laevskii:1995:EID,different pagination,check language edition
+Cai:1996:ODD,"different author pair, title and pages",reject DOI
+Deng:1997:TCA,spelling,compare title
+Laevskii:1998:MSG,different pagination,check language edition
+Lhalouani:1998:MEF,French title and gloss,retain both forms
+Lions:1998:APP,French title and gloss,retain both forms
+Lions:1998:CPS,French title and gloss,retain both forms
+Abrashin:2000:ASD,different pagination,check language edition
+Boag:2000:MDD,mathematical notation,compare title
+Egorov:2000:IDD,different pagination,check language edition
+Gaiffe:2000:MDD,French title and gloss,retain both forms
+Huang:2000:SEU,different pagination,check language edition
+Milyukova:2000:PIM,different pagination,check language edition
+Yang:2000:DDA,spelling,compare title
+Korneev:2001:AOM,different pagination,check language edition
+Bank:2002:WOD,shifted range 1818–1842 vs 1817–1841,check issue pages
+Du:2002:DDM,no title in deposit,require full text
+Gaiffe:2002:DDS,no title in deposit,require full text
+Akhmetzyanov:2004:UMM,different pagination,check language edition
+mongaMade:2004:PPI,mathematical notation,compare title
+Sergienko:2004:OCE,different pagination,check language edition
+Griebel:2005:PPU,part number or subtitle,compare full title
+Ryabenkii:2006:ACS,different pagination,check language edition
+Korneev:2007:SDD,different pagination,check language edition
+Rivers:2007:FFL,short title and article number,check article and locator
+Ali:2008:DDT,spelling,compare title
+Barka:2008:ISB,mathematical notation,compare title
+Linardakis:2008:ASG,short title and article number,check article and locator
+Sala:2008:PHP,short title and article number,check article and locator
+Ghosh:2009:FPC,spelling,compare title
+Wicke:2009:MBF,article number,check article and locator
+DAmbra:2010:MPP,short title and article number,check article and locator
+Sunkavalli:2010:MSI,article number,check article and locator

@@ -20,7 +20,7 @@ MODELS = (
 )
 
 
-def main():
+def main(models=MODELS, graph_name="model_graph.csv"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="Record reviewed dependency changes")
     args = parser.parse_args()
@@ -33,7 +33,7 @@ def main():
     paths = [str(Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p]
     env = dict(os.environ, LEAN_PATH=os.pathsep.join([str(out), *paths]))
     graph = ""
-    for name, tag, targets, required in MODELS:
+    for name, tag, targets, required in models:
         filename = name + ".lean"
         (out / filename).write_bytes((ROOT / "References" / filename).read_bytes())
         run = subprocess.run(["lean", "-DautoImplicit=false", "-DwarningAsError=true", "-o",
@@ -46,12 +46,12 @@ def main():
         subprocess.run(["leanchecker", "-v", name], cwd=out, env=env, check=True)
         chunk = export(run.stdout, tag, name, targets, required)
         graph += chunk.partition("\n")[2] if graph else chunk
-    path = ROOT / "References/model_graph.csv"
+    path = ROOT / "References" / graph_name
     if args.write:
         path.write_text(graph, encoding="utf-8", newline="\n")
     if graph != path.read_text(encoding="utf-8"):
         raise SystemExit("The extracted model proof references changed")
-    print("All", len(MODELS), "companions replayed with matching direct references")
+    print("All", len(models), "companions replayed with matching direct references")
 
 
 if __name__ == "__main__":

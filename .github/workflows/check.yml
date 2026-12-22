@@ -6,6 +6,10 @@ on:
       - '**.lean'
       - 'References/check_field.py'
       - 'References/check_schur.py'
+      - 'References/check_newton.py'
+      - 'References/newton_graph.csv'
+      - 'References/check_parallel.py'
+      - 'References/parallel_graph.csv'
       - 'References/check_models.py'
       - 'References/model_graph.csv'
       - 'References/schur_graph.csv'
@@ -97,6 +101,10 @@ jobs:
         run: lake env python3 References/check_schur.py
       - name: Replay Robin transmission, random power tests and common sample bounds
         run: lake env python3 References/check_models.py
+      - name: Replay full and reduced Newton steps and perturbation bounds
+        run: lake env python3 References/check_newton.py
+      - name: Check both RAS iteration units and the four-site Poisson example
+        run: lake env python3 References/check_parallel.py
       - name: Audit the kernel and independently replay each module
         run: |
           lake env lean Scripts/Audit.lean

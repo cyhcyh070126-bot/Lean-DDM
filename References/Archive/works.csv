@@ -1,0 +1,510 @@
+input_doi,resolved_doi,title,issued,first_family,volume,page
+10.1002/(sici)1098-2426(199611)12:6<643::aid-num1>3.3.co;2-y,10.1002/(sici)1098-2426(199611)12:6<643::aid-num1>3.3.co;2-y,Domain decomposition methods for the study of the particular behavior of a very thin long structure,1996,Charpentier,12,643-655
+10.1002/(sici)1099-1506(199605/06)3:3<205::aid-nla79>3.0.co;2-k,10.1002/(sici)1099-1506(199605/06)3:3<205::aid-nla79>3.0.co;2-k,Convergence Estimates of Multilevel Additive and Multiplicative Algorithms for Non-symmetric and Indefinite Problems,1996,Cai,3,205-220
+10.1002/(sici)1099-1506(199809/10)5:5<401::aid-nla140>3.0.co;2-7,10.1002/(sici)1099-1506(199809/10)5:5<401::aid-nla140>3.0.co;2-7,Parallel multilevel preconditioners for thin smooth shell finite element analysis,1998,Thess,5,401-440
+10.1002/1099-1506(200010/12)7:7/8<687::aid-nla219>3.0.co;2-s,10.1002/1099-1506(200010/12)7:7/8<687::aid-nla219>3.0.co;2-s,A scalable dual-primal domain decomposition method,2000,Farhat,7,687-714
+10.1002/anac.200410008,10.1002/anac.200410008,Preconditioning the Mortar Method by Substructuring: The High Order Case.,2004,Bertoluzza,1,434-454
+10.1002/cnm.1062,10.1002/cnm.1062,A fast method for numerical simulation of casting solidification,2007,Tavakoli,24,1723-1740
+10.1002/cnm.1158,10.1002/cnm.1158,Numerical analysis of the rectangular domain decomposition method,2008,Jun,25,810-826
+10.1002/cnm.881,10.1002/cnm.881,Total FETI-an easier implementable variant of the FETI method for numerical solution of elliptic PDE,2006,Dostál,22,1155-1162
+10.1002/cpe.569,10.1002/cpe.569,A new parallel domain decomposition method for the adaptive finite element solution of elliptic partial differential equations,2001,Bank,13,327-350
+10.1002/cpe.740,10.1002/cpe.740,Parallel application of a novel domain decomposition preconditioner for the adaptive finite‐element solution of three‐dimensional convection‐dominated PDEs,2003,Jimack,15,939-956
+10.1002/fld.1215,10.1002/fld.1215,Numerical approximation of the heat transfer between domains separated by thin walls,2006,Codina,52,963-986
+10.1002/fld.794,10.1002/fld.794,Finite element methods based on a new formulation for the non‐stationary incompressible Navier–Stokes equations,2004,Lin,46,1169-1180
+10.1002/nla.289,10.1002/nla.289,"Operator trigonometry of preconditioning, domain decomposition, sparse approximate inverses, successive overrelaxation, minimum residual schemes",2002,Gustafson,10,291-315
+10.1002/nla.293,10.1002/nla.293,Sobolev space preconditioning for Newton's method using domain decomposition,2002,Axelsson,9,585-598
+10.1002/nla.315,10.1002/nla.315,Domain decomposition for model heterogeneous anisotropic problem,2002,Kwak,10,129-157
+10.1002/nla.316,10.1002/nla.316,Balancing domain decomposition for mortar mixed finite element methods,2002,Pencheva,10,159-180
+10.1002/nla.324,10.1002/nla.324,Grid transfer operators for highly variable coefficient problems in two‐level non‐overlapping domain decomposition methods,2003,Giraud,10,467-484
+10.1002/nla.341,10.1002/nla.341,Convergence of a balancing domain decomposition by constraints and energy minimization,2003,Mandel,10,639-659
+10.1002/nla.348,10.1002/nla.348,Performance of parallel incomplete LDL<sup>t</sup> factorizations for solving acoustic wave propagation problems from industry,2004,Made,11,813-830
+10.1002/nla.555,10.1002/nla.555,Projector preconditioning for partially bound‐constrained quadratic optimization,2007,Domorádová,14,791-806
+10.1002/nla.566,10.1002/nla.566,Domain decomposition preconditioners for elliptic equations with jump coefficients,2008,Zhu,15,271-289
+10.1002/nla.639,10.1002/nla.639,Convergence analysis of a balancing domain decomposition method for solving a class of indefinite linear systems,2009,Li,16,745-773
+10.1002/nme.1620382209,10.1002/nme.1620382209,<i>hp</i>‐version discontinuous Galerkin methods for hyperbolic conservation laws: A parallel adaptive strategy,1995,Bey,38,3889-3908
+10.1002/nme.1998,10.1002/nme.1998,On some fluid–structure iterative algorithms using pressure segregation methods. Application to aeroelasticity,2007,Badia,72,46-71
+10.1002/nme.2348,10.1002/nme.2348,ODDLS: A new unstructured mesh finite element method for the analysis of free surface flow problems,2008,Garcia‐Espinosa,76,1297-1327
+10.1002/nme.2361,10.1002/nme.2361,Asynchronous multi‐domain variational integrators for non‐linear problems,2008,Gates,76,1353-1378
+10.1002/nme.2380,10.1002/nme.2380,Bounds for quantities of interest and adaptivity in the element‐free Galerkin method,2008,Vidal,76,1782-1818
+10.1002/nme.2565,10.1002/nme.2565,Multi‐scale domain decomposition method for large‐scale structural analysis with a zooming technique: Application to plate assembly,2009,Amini,79,417-443
+10.1002/nme.2595,10.1002/nme.2595,A FETI‐preconditioned conjugate gradient method for large‐scale stochastic finite element problems,2009,Ghosh,80,914-931
+10.1002/nme.2608,10.1002/nme.2608,An adaptive domain decomposition coupled finite element–boundary element method for solving problems in elasto‐plasticity,2009,Elleithy,79,1019-1040
+10.1002/nme.2614,10.1002/nme.2614,A finite deformation mortar contact formulation using a primal–dual active set strategy,2009,Popp,79,1354-1391
+10.1002/num.1690010205,10.1002/num.1690010205,Principles of electricity and economics in fluid dynamics,1985,Gustafson,1,145-157
+10.1002/num.1690050304,10.1002/num.1690050304,A parallel domain reduction method,1989,Brezzi,5,195-202
+10.1002/num.20394,10.1002/num.20394,Parallel Galerkin domain decomposition procedures for parabolic equation on general domain,2008,Ma,25,1167-1194
+10.1002/num.20410,10.1002/num.20410,Node adaptive domain decomposition method by radial basis functions,2008,González‐Casanova,25,1482-1501
+10.1002/zamm.200610294,10.1002/zamm.200610294,Coupled Finite and Boundary Element Tearing and Interconnecting solvers for nonlinear potential problems,2006,Langer,86,915-931
+10.1002/zamm.200900329,10.1002/zamm.200900329,Highly scalable parallel domain decomposition methods with an application to biomechanics,2009,Klawonn,90,5-32
+10.1006/jcph.1993.1187,10.1006/jcph.1993.1187,Simulation of 2D External Viscous Flows by Means of a Domain Decomposition Method,1993,Guermond,108,343-352
+10.1006/jcph.1995.1135,10.1006/jcph.1995.1135,Domain Decomposition for Compressible Navier-Stokes Equations with Different Discretizations and Formulations,1995,Tidriri,119,271-282
+10.1006/jpdc.1996.0070,10.1006/jpdc.1996.0070,Design and Analysis of a Parallel Molecular Dynamics Application,1996,Eisenhauer,35,76-90
+10.1006/jpdc.1997.1408,10.1006/jpdc.1997.1408,Achieving Scalable Parallel Molecular Dynamics Using Dynamic Spatial Domain Decomposition Techniques,1997,Nyland,47,125-138
+10.1007/3-540-26825-1_28,10.1007/3-540-26825-1_28,Optimized Overlapping Schwarz Methods for Parabolic PDEs with Time-Delay,,Vandewalle,,291-298
+10.1007/3-540-26825-1_29,10.1007/3-540-26825-1_29,A More General Version of the Hybrid-Trefftz Finite Element Model by Application of TH-Domain Decomposition,,Herrera,,301-308
+10.1007/3-540-26825-1_30,10.1007/3-540-26825-1_30,Mixed Finite Element Methods for Diffusion Equations on Nonmatching Grids,,Kuznetsov,,311-318
+10.1007/3-540-26825-1_31,10.1007/3-540-26825-1_31,Mortar Finite Elements with Dual Lagrange Multipliers: Some Applications,,Lamichhane,,319-326
+10.1007/3-540-26825-1_32,10.1007/3-540-26825-1_32,Non-Conforming Finite Element Methods for Nonmatching Grids in Three Dimensions,,McGee,,327-334
+10.1007/3-540-26825-1_33,10.1007/3-540-26825-1_33,On an Additive Schwarz Preconditioner for the Crouzeix-Raviart Mortar Finite Element,,Rahman,,335-342
+10.1007/3-540-26825-1_34,10.1007/3-540-26825-1_34,A FETI-DP Method for the Mortar Discretization of Elliptic Problems with Discontinuous Coefficients,,Dryja,,345-352
+10.1007/3-540-26825-1_35,10.1007/3-540-26825-1_35,A FETI-DP Formulation for Two-dimensional Stokes Problem on Nonmatching Grids,,Kim,,353-360
+10.1007/3-540-26825-1_36,10.1007/3-540-26825-1_36,Some Computational Results for Dual-Primal FETI Methods for Elliptic Problems in 3D,,Klawonn,,361-368
+10.1007/3-540-26825-1_37,10.1007/3-540-26825-1_37,The FETI Based Domain Decomposition Method for Solving 3D-Multibody Contact Problems with Coulomb Friction,,Kučera,,369-376
+10.1007/3-540-26825-1_38,10.1007/3-540-26825-1_38,Choosing Nonmortars: Does it Influence the Performance of FETI-DP Algorithms?,,Stefanica,,377-384
+10.1007/3-540-26825-1_39,10.1007/3-540-26825-1_39,Domain Decomposition Methods in Electrothermomechanical Coupling Problems,,Hoppe,,387-394
+10.1007/3-540-26825-1_40,10.1007/3-540-26825-1_40,A Multiphysics Strategy for Free Surface Flows,2005,Miglio,,395-402
+10.1007/3-540-26825-1_41,10.1007/3-540-26825-1_41,Weighted Norm-Equivalences for Preconditioning,,Scherer,,405-412
+10.1007/3-540-26825-1_42,10.1007/3-540-26825-1_42,Preconditioning for Heterogeneous Problems,,Nepomnyaschikh,,415-422
+10.1007/3-540-26825-1_43,10.1007/3-540-26825-1_43,On the Convergence and the Stability of the Parareal Algorithm to Solve Partial Differential Equations,,Bal,,425-432
+10.1007/3-540-26825-1_44,10.1007/3-540-26825-1_44,A Parareal in Time Semi-implicit Approximation of the Navier-Stokes Equations,,Fischer,,433-440
+10.1007/3-540-26825-1_45,10.1007/3-540-26825-1_45,The Parareal in Time Iterative Solver: a Further Direction to Parallel Implementation,,Maday,,441-448
+10.1007/3-540-26825-1_46,10.1007/3-540-26825-1_46,Stability of the Parareal Algorithm,,Staff,,449-456
+10.1007/3-540-26825-1_47,10.1007/3-540-26825-1_47,Multilevel Homotopic Adaptive Finite Element Methods for Convection Dominated Problems,,Chen,,459-468
+10.1007/3-540-26825-1_48,10.1007/3-540-26825-1_48,A Convergent Algorithm for Time Parallelization Applied to Reservoir Simulation,,Garrido,,469-476
+10.1007/3-540-26825-1_49,10.1007/3-540-26825-1_49,Nonlinear Positive Interpolation Operators for Analysis with Multilevel Grids,,Tai,,477-484
+10.1007/3-540-26825-1_50,10.1007/3-540-26825-1_50,On Scalable Algorithms for Numerical Solution of Variational Inequalities Based on FETI and Semi-monotonic Augmented Lagrangians,,Dostál,,487-494
+10.1007/3-540-26825-1_51,10.1007/3-540-26825-1_51,Fast Solving of Contact Problems on Complicated Geometries,,Krause,,495-502
+10.1007/3-540-26825-1_52,10.1007/3-540-26825-1_52,Generalized Aitken-like Acceleration of the Schwarz Method,,Baranger,,505-512
+10.1007/3-540-26825-1_53,10.1007/3-540-26825-1_53,The Fat Boundary Method: Semi-Discrete Scheme and Some Numerical Experiments,,Bertoluzza,,513-520
+10.1007/3-540-26825-1_54,10.1007/3-540-26825-1_54,Modelling of an Underground Waste Disposal Site by Upscaling and Simulation with Domain Decomposition Method,,Boursier,,521-528
+10.1007/3-540-26825-1_55,10.1007/3-540-26825-1_55,Non-Overlapping DDMs to Solve Flow in Heterogeneous Porous Media,,Calugaru,,529-536
+10.1007/3-540-26825-1_56,10.1007/3-540-26825-1_56,Domain Embedding/Controllability Methods for the Conjugate Gradient Solution of Wave Propagation Problems,,Chen,,537-546
+10.1007/3-540-26825-1_57,10.1007/3-540-26825-1_57,An Accelerated Block-Parallel Newton Method via Overlapped Partitioning,,Chen,,547-554
+10.1007/3-540-26825-1_58,10.1007/3-540-26825-1_58,Generation of Balanced Subdomain Clusters with Minimum Interface for Distributed Domain Decomposition Applications,,Charmpis,,555-562
+10.1007/3-540-26825-1_59,10.1007/3-540-26825-1_59,Iterative Methods for Stokes/Darcy Coupling,2005,Discacciati,,563-570
+10.1007/3-540-26825-1_60,10.1007/3-540-26825-1_60,Preconditioning Techniques for the Bidomain Equations,2005,Dos Santos,,571-580
+10.1007/3-540-26825-1_61,10.1007/3-540-26825-1_61,Direct Schur Complement Method by Hierarchical Matrix Techniques,,Hackbusch,,581-588
+10.1007/3-540-26825-1_62,10.1007/3-540-26825-1_62,Balancing Neumann-Neumann Methods for Elliptic Optimal Control Problems,,Heinkenschloss,,589-596
+10.1007/3-540-26825-1_63,10.1007/3-540-26825-1_63,Domain Decomposition Preconditioners for Spectral Nédélec Elements in Two and Three Dimensions,,Hientzsch,,597-604
+10.1007/3-540-26825-1_64,10.1007/3-540-26825-1_64,Parallel Distributed Object-Oriented Framework for Domain Decomposition,,Kopyssov,,605-614
+10.1007/3-540-26825-1_65,10.1007/3-540-26825-1_65,A Domain Decomposition Based Two-Level Newton Scheme for Nonlinear Problems,2005,Kulkarni,,615-622
+10.1007/3-540-26825-1_66,10.1007/3-540-26825-1_66,Domain Decomposition for Discontinuous Galerkin Method with Application to Stokes Flow,,Krzyżanowski,,623-630
+10.1007/3-540-26825-1_67,10.1007/3-540-26825-1_67,Hierarchical Matrices for Convection-Dominated Problems,2005,Le Borne,,631-638
+10.1007/3-540-26825-1_68,10.1007/3-540-26825-1_68,Parallel Performance of Some Two-Level ASPIN Algorithms,,Marcinkowski,,639-646
+10.1007/3-540-26825-1_69,10.1007/3-540-26825-1_69,Algebraic Analysis of Schwarz Methods for Singular Systems,,Marek,,647-652
+10.1007/3-540-26825-1_70,10.1007/3-540-26825-1_70,Schwarz Waveform Relaxation Method for the Viscous Shallow Water Equations,,Martin,,653-660
+10.1007/3-540-26825-1_71,10.1007/3-540-26825-1_71,A Two-Grid Alternate Strip-Based Domain Decomposition Strategy in Two-Dimensions,,Mihai,,661-668
+10.1007/3-540-26825-1_72,10.1007/3-540-26825-1_72,Parallel Solution of Cardiac Reaction-Diffusion Models,,Pavarino,,669-676
+10.1007/3-540-26825-1_73,10.1007/3-540-26825-1_73,Predictor-Corrector Methods for Solving Continuous Casting Problem,,Pieskä,,677-684
+10.1007/3-540-27099-x_5,10.1007/3-540-27099-x_5,A Particle-Partition of Unity Method Part VI: A p-robust Multilevel Solver,,Griebel,,71-92
+10.1007/3-540-31619-1,10.1007/3-540-31619-1,Numerical Solution of Partial Differential Equations on Parallel Computers,2006,,,
+10.1007/3-540-31619-1_4,10.1007/3-540-31619-1_4,Domain Decomposition Techniques,2006,Formaggia,,135-163
+10.1007/3-540-44512-9,10.1007/3-540-44512-9,Fluid Mechanics and the Environment: Dynamical Approaches,2001,,,
+10.1007/3-540-44512-9_19,10.1007/3-540-44512-9_19,A Spectral Domain Decomposition Method and Its Application to the Simulation of Shear-Stratified Turbulence,2001,Tse,,353-378
+10.1007/3-540-44839-x_51,10.1007/3-540-44839-x_51,Parallel Coupled Thermomechanical Simulation Using Hybrid Domain Decomposition,2003,Adamidis,,472-482
+10.1007/3-540-44839-x_63,10.1007/3-540-44839-x_63,Some Recent Results on a Domain Decomposition Method in Biomechanics of Human Joints,2003,Nedoma,,587-600
+10.1007/3-540-45262-1,10.1007/3-540-45262-1,Numerical Analysis and Its Applications,2001,,,
+10.1007/3-540-45262-1_31,10.1007/3-540-45262-1_31,Local Refinement in Non-overlapping Domain Decomposition,2001,Dobrev,,253-264
+10.1007/3-540-45262-1_89,10.1007/3-540-45262-1_89,A Domain Decomposition Finite Difference Method for Singularly Perturbed Elliptic Equations in Composed Domains,2001,Tselishcheva,,756-764
+10.1007/3-540-45467-5,10.1007/3-540-45467-5,Numerical Treatment of Multiphase Flows in Porous Media,2000,,,
+10.1007/3-540-45467-5_2,10.1007/3-540-45467-5_2,Domain Decomposition for Some Transmission Problems in Flow in Porous Media,,Alboin,,22-34
+10.1007/3-540-45467-5_31,10.1007/3-540-45467-5_31,Domain Decomposition Algprithm for a New Characteristic Mixed Finite Element Method for Compressible Miscible Displacement,,Yang,,362-372
+10.1007/3-540-45467-5_36,10.1007/3-540-45467-5_36,Domain Decomposition Preconditioners for Non-selfconjugate Second Order Elliptic Problems,,Zhang,,409-418
+10.1007/3-540-46043-8_32,10.1007/3-540-46043-8_32,A Fractional Splitting Algorithm for Non-overlapping Domain Decomposition,2002,Daoud,,324-334
+10.1007/3-540-46043-8_34,10.1007/3-540-46043-8_34,Domain Decomposition and Multigrid Methods for Obstacle Problems,2002,Tai,,345-352
+10.1007/3-540-46080-2_50,10.1007/3-540-46080-2_50,Domain Decomposition Using a 2- Level Correction Scheme,2002,Marsden,,480-489
+10.1007/3-540-46080-2_84,10.1007/3-540-46080-2_84,A Parallel Domain Decomposition Algorithm for the Adaptive Finite Element Solution of 3-D Convection-Diffusion Problems,2002,Jimack,,797-805
+10.1007/3-540-47789-6_85,10.1007/3-540-47789-6_85,Domain Decomposition Algorithm for Solving Contact of Elastic Bodies,2002,Daněk,,820-829
+10.1007/3-540-53619-1,10.1007/3-540-53619-1,Twelfth International Conference on Numerical Methods in Fluid Dynamics,1990,,,
+10.1007/3-540-56320-2,10.1007/3-540-56320-2,"Future Tendencies in Computer Science, Control and Applied Mathematics",1992,,,
+10.1007/3-540-59280-6,10.1007/3-540-59280-6,Fourteenth International Conference on Numerical Methods in Fluid Dynamics,1995,,,
+10.1007/3-540-59280-6_95,10.1007/3-540-59280-6_95,Aerodynamic applications of Newton- Krylov-Schwarz solvers,,Keyes,,1-20
+10.1007/3-540-68535-9,10.1007/3-540-68535-9,Computing and Combinatorics,1998,,,
+10.1007/3-540-68535-9_17,10.1007/3-540-68535-9_17,Min-Max-Boundary Domain Decomposition,1998,Kiwi,,137-147
+10.1007/978-1-4020-6095-3_11,10.1007/978-1-4020-6095-3_11,A Hybrid Meshless/Spectral-Element Method for the Shallow Water Equations on the Sphere,,Blakely,,199-219
+10.1007/978-1-4020-6405-0_8,10.1007/978-1-4020-6405-0_8,Recent Extensions of Mortar-Based Contact Formulations: Lubrication Modeling and Parallel Implementations,,Laursen,,123-146
+10.1007/978-1-4020-8758-5,10.1007/978-1-4020-8758-5,Partial Differential Equations,2008,,,
+10.1007/978-1-4020-8758-5_7,10.1007/978-1-4020-8758-5_7,A Lagrange Multiplier Based Domain Decomposition Method for the Solution of a Wave Problem with Discontinuous Coefficients,2008,Lapin,,131-145
+10.1007/978-1-4020-8758-5_8,10.1007/978-1-4020-8758-5_8,Domain Decomposition and Electronic Structure Computations: A Promising Approach,2008,Bencteux,,147-164
+10.1007/978-3-211-77298-0_5,10.1007/978-3-211-77298-0_5,Contact on Multiprocessor Environment: from Multicontact Problems to Multiscale Approaches,2007,Alart,,163-217
+10.1007/978-3-540-32862-9,10.1007/978-3-540-32862-9,Scientific Computing in Electrical Engineering,2006,,,
+10.1007/978-3-540-32862-9_58,10.1007/978-3-540-32862-9_58,Domain Decomposition Techniques and Coupled PDE/ODE Simulation of Semiconductor Devices,2006,Alì,,407-411
+10.1007/978-3-540-34288-5,10.1007/978-3-540-34288-5,Numerical Mathematics and Advanced Applications,2006,,,
+10.1007/978-3-540-34288-5_1,10.1007/978-3-540-34288-5_1,Compatible Discretizations in Two Dimensions,,Buffa,,3-20
+10.1007/978-3-540-34288-5_121,10.1007/978-3-540-34288-5_121,Domain Decomposition Methods for Wave Propagation in Heterogeneous Media,,Glowinski,,1203-1211
+10.1007/978-3-540-34288-5_37,10.1007/978-3-540-34288-5_37,Schwarz Domain Decomposition Preconditioners for Interior Penalty Approximations of Elliptic Problems,,Antonietti,,423-431
+10.1007/978-3-540-34961-7,10.1007/978-3-540-34961-7,Multifield Problems in Solid and Fluid Mechanics,2006,,,
+10.1007/978-3-540-34961-7_13,10.1007/978-3-540-34961-7_13,Heterogeneous Domain Decomposition for Numerical Aeroacoustics,,Utzmann,,429-459
+10.1007/978-3-540-34961-7_14,10.1007/978-3-540-34961-7_14,Boundary Element Tearing and Interconnecting Domain Decomposition Methods,2006,Of,,461-490
+10.1007/978-3-540-71584-9,10.1007/978-3-540-71584-9,Numerical Treatment of Partial Differential Equations,2007,Grossmann,,
+10.1007/978-3-540-71992-2,10.1007/978-3-540-71992-2,Progress in Industrial Mathematics at ECMI 2006,2008,,,
+10.1007/978-3-540-71992-2_78,10.1007/978-3-540-71992-2_78,Domain Decomposition Techniques or Microelectronic Modeling,2008,Alì,,500-505
+10.1007/978-3-540-75199-1_68,10.1007/978-3-540-75199-1_68,PDE-based Parameter Reconstruction through Schur and Schwarz Decompositions,2008,He,,543-550
+10.1007/978-3-540-75199-1_69,10.1007/978-3-540-75199-1_69,Numerical Method for Wave Propagation Problem by FDTD Method with PML,2008,Kako,,551-558
+10.1007/978-3-540-75199-1_70,10.1007/978-3-540-75199-1_70,Fast Domain Decomposition Algorithms for Discretizations of 3-d Elliptic Equations by Spectral Elements,2008,Korneev,,559-565
+10.1007/978-3-540-75199-1_71,10.1007/978-3-540-75199-1_71,Reinforcement-Matrix Interaction Modeled by FETI Method,2008,Kruis,,567-573
+10.1007/978-3-540-75199-1_72,10.1007/978-3-540-75199-1_72,The Dilemma of Domain Decomposition Approaches in Fluid-Structure Interactions with Fully Enclosed Incompressible Fluids,2008,Küttler,,575-582
+10.1007/978-3-540-75199-1_73,10.1007/978-3-540-75199-1_73,A FETI-DP Method for Mortar Finite Element Discretization of a Fourth Order Problem,2008,Marcinkowski,,583-590
+10.1007/978-3-540-75199-1_74,10.1007/978-3-540-75199-1_74,Concepts for an Efficient Implementation of Domain Decomposition Approaches for Fluid-Structure Interactions,2008,Mehl,,591-598
+10.1007/978-3-540-75199-1_75,10.1007/978-3-540-75199-1_75,An Overlapping Additive Schwarz-Richardson Method for Monotone Nonlinear Parabolic Problems,2008,Munteanu,,599-606
+10.1007/978-3-540-75199-1_76,10.1007/978-3-540-75199-1_76,Parallel Numerical Solution of Intracellular Calcium Dynamics,2008,Nagaiah,,607-614
+10.1007/978-3-540-75199-1_77,10.1007/978-3-540-75199-1_77,AMDiS - Adaptive Multidimensional Simulations: Parallel Concepts,2008,Ribalta,,615-621
+10.1007/978-3-540-75199-1_78,10.1007/978-3-540-75199-1_78,Generalization of Lions' Nonoverlapping Domain Decomposition Method for Contact Problems,2008,Sassi,,623-630
+10.1007/978-3-540-75199-1_79,10.1007/978-3-540-75199-1_79,Multilevel Schwarz and Multigrid Preconditioners for the Bidomain System,2008,Scacchi,,631-638
+10.1007/978-3-540-75199-1_80,10.1007/978-3-540-75199-1_80,Preconditioners for Low Order Thin Plate Spline Approximations,2008,Stals,,639-646
+10.1007/978-3-540-75199-1_81,10.1007/978-3-540-75199-1_81,Domain Decomposition Algorithms for an Indefinite Hypersingular Integral Equation in Three Dimensions,2008,Stephan,,647-655
+10.1007/978-3-540-75712-2,10.1007/978-3-540-75712-2,"Hyperbolic Problems: Theory, Numerics, Applications",2008,,,
+10.1007/978-3-540-75712-2_43,10.1007/978-3-540-75712-2_43,Domain Decomposition Techniques and Hybrid Multiscale Methods for Kinetic Equations,2008,Dimarco,,457-464
+10.1007/978-3-540-78827-0_11,10.1007/978-3-540-78827-0_11,Development of a 3D Parallel Finite Element Monte Carlo Simulator for Nano-MOSFETs,2008,Aldegunde,,115-122
+10.1007/bf00227862,10.1007/bf00227862,Three-dimensional electromagnetic particle-in-cell with Monte Carlo collision simulations on three MIMD parallel computers,1997,Wang,10,
+10.1007/bf01060870,10.1007/bf01060870,Parallelizing implicit algorithms for time-dependent problems by parabolic domain decomposition,1993,Israeli,8,151-166
+10.1007/bf01060991,10.1007/bf01060991,Parallel pseudospectral domain decomposition techniques,1989,Gottlieb,4,309-325
+10.1007/bf01061144,10.1007/bf01061144,A noniterative solution approach for parallel pseudospectral domain decomposition,1993,Nguyen,8,357-372
+10.1007/bf01061266,10.1007/bf01061266,A four-color parallel algorithm for the solution of a two-dimensional advection-diffusion equation with the finite element method,1989,Succi,4,61-70
+10.1007/bf01066482,10.1007/bf01066482,Domain decomposition preconditioners for the spectral collocation method,1988,Quarteroni,3,45-76
+10.1007/bf01108035,10.1007/bf01108035,Polynomial collocation using a domain decomposition solution to parabolic PDE's via the penalty method and explicit/implicit time marching,1992,Black,7,313-338
+10.1007/bf01385608,10.1007/bf01385608,Analysis and comparison of several component mode synthesis methods on one-dimensional domains,1990,Bourquin,58,11-33
+10.1007/bf01385635,10.1007/bf01385635,A multidomain spectral collocation method for the Stokes problem,1990,Sacchi Landriani,58,441-464
+10.1007/bf01385693,10.1007/bf01385693,Domain decomposition method and elastic multi-structures: The stiffened plate problem,1993,d'Hennezel,66,181-197
+10.1007/bf01385722,10.1007/bf01385722,A domain decomposition algorithm for elliptic problems in three dimensions,1991,Smith,60,219-234
+10.1007/bf01396343,10.1007/bf01396343,Comparison of linear system solvers applied to diffusion-type finite element equations,1989,Greenbaum,56,529-546
+10.1007/bf01398883,10.1007/bf01398883,Domain decomposition methods for pseudo spectral approximations,1987,Funaro,52,329-344
+10.1007/bf01409781,10.1007/bf01409781,Convergence and comparison analysis of some numerical Schwarz methods,1989,Rodrigue,56,123-138
+10.1007/bf01575037,10.1007/bf01575037,Conforming spectral methods for Poisson problems in cuboidal domains,1994,Karageorghis,9,341-350
+10.1007/bf01932738,10.1007/bf01932738,The effect of ordering on preconditioned conjugate gradients,1989,Duff,29,635-657
+10.1007/bf01932749,10.1007/bf01932749,Preconditioned conjugate gradient methods for large-scale fluid flow applications,1989,Ewing,29,850-866
+10.1007/bf01994844,10.1007/bf01994844,A mixed directed-undirected data structure for a parallel implementation of a domain decomposition algorithm,1992,Perkins,32,598-608
+10.1007/bf02088951,10.1007/bf02088951,Adaptive domain decomposition algorithms and finite volume/finite element approximation for advection-diffusion equations,1996,Ciccoli,11,299-341
+10.1007/bf02109838,10.1007/bf02109838,Explicit-implicit domain decomposition methods for solving parabolic equations,1995,Laevskii,36,506-516
+10.1007/bf02141747,10.1007/bf02141747,On parallel asynchronous high-order solutions of parabolic PDEs,1996,Amitai,12,159-192
+10.1007/bf02207701,10.1007/bf02207701,A convergence theory of multilevel additive Schwarz methods on unstructured meshes,1996,Chan,13,365-398
+10.1007/bf02243847,10.1007/bf02243847,On a BPX-preconditioner for P1 elements,1993,Oswald,51,125-133
+10.1007/bf02247405,10.1007/bf02247405,An adaptive hierarchical approximation method on the sphere using axisymmetric locally supported basis functions,1996,Brand,57,187-212
+10.1007/bf02250634,10.1007/bf02250634,A parallel preconditioned conjugate gradient method using domain decomposition and inexact solvers on each subdomain,1990,Meyer,45,217-234
+10.1007/bf02253431,10.1007/bf02253431,The approximate Dirichlet Domain Decomposition method. Part I: An algebraic approach,1991,Haase,47,137-151
+10.1007/bf02253432,10.1007/bf02253432,The approximate Dirichlet Domain Decomposition method. Part II: Applications to 2nd-order Elliptic B.V.P.s,1991,Haase,47,153-167
+10.1007/bf02330875,10.1007/bf02330875,A preconditioned domain decomposition algorithm for the solution of the elliptic Neumann problem,1992,Kiss,24,151-165
+10.1007/bf02428361,10.1007/bf02428361,On the spectral equivalence of unconventional finite elements and their conventional relatives,2000,Jian-guo,21,915-920
+10.1007/bf02575748,10.1007/bf02575748,Parallel algorithms for the capacitance matrix method in domain decompositions,1988,Quarteroni,25,75-102
+10.1007/bf02575749,10.1007/bf02575749,Domain decomposition preconditioners for the conjugate gradient method,1988,Meurant,25,103-119
+10.1007/bf02575820,10.1007/bf02575820,Domain decomposition techniques using spectral methods,1987,Quarteroni,24,141-177
+10.1007/bf02575856,10.1007/bf02575856,On the construction of a well-conditioned basis for the projection decomposition method,1993,Ovtchinnikov,30,255-271
+10.1007/bf02576507,10.1007/bf02576507,Iterative methods for domain decomposition using spectral tau and collocation approximation,1989,Zampieri,26,61-91
+10.1007/bf02674125,10.1007/bf02674125,On methods for solving grid parabolic problems which are based on bordering,1998,Laevsky,39,1140-1152
+10.1007/bf02679107,10.1007/bf02679107,Domain decomposition algorithms for spectral methods,1987,Zanolli,24,201-240
+10.1007/bf02754239,10.1007/bf02754239,An iterative domain decomposition method for problems of mathematical physics. III,2000,Egorov,36,783-788
+10.1007/bf02754502,10.1007/bf02754502,Asymptotic stability of the decomposition method for parabolic equations,2000,Abrashin,36,1010-1020
+10.1007/bf02754508,10.1007/bf02754508,A parallel iterative method with a factorized preconditioning matrix for elliptic equations,2000,Milyukova,36,1058-1068
+10.1007/bfb0030093,10.1007/bfb0030093,Parallel Algorithms for Irregularly Structured Problems,1996,,,
+10.1007/bfb0072654,10.1007/bfb0072654,Multigrid method in subspace and domain partitioning in the discrete solution of elliptic problems,1986,Vassilevski,,301-314
+10.1007/bfb0074528,10.1007/bfb0074528,Numerical Methods in Fluid Dynamics,1985,,,
+10.1007/bfb0074529,10.1007/bfb0074529,"Finite element, least squares and domains decomposition methods for the numerical solution of nonlinear problems in fluid dynamics",,Glowinski,,1-114
+10.1007/bfb0078536,10.1007/bfb0078536,Numerical Methods for Partial Differential Equations,1987,,,
+10.1007/bfb0078540,10.1007/bfb0078540,Parallel algorithms and domain decomposition,1987,Kang,,61-75
+10.1007/bfb0087892,10.1007/bfb0087892,Computational Methods and Function Theory,1990,,,
+10.1007/bfb0087905,10.1007/bfb0087905,On the numerical performance of a domain decomposition method for conformal mapping,1990,Papamichael,,155-169
+10.1007/s00158-007-0190-7,10.1007/s00158-007-0190-7,Large-scale parallel topology optimization using a dual-primal substructuring solver,2007,Evgrafov,36,329-345
+10.1007/s00211-002-0444-7,10.1007/s00211-002-0444-7,Comparisons between multiplicative and additive Schwarz iterations in domain decomposition methods,2003,Nabben,95,145-162
+10.1007/s00211-006-0010-9,10.1007/s00211-006-0010-9,Non-overlapping Domain Decomposition Method for a Nodal Finite Element Method,2006,Bendali,103,515-537
+10.1007/s00211-007-0074-1,10.1007/s00211-007-0074-1,Domain decomposition for multiscale PDEs,2007,Graham,106,589-626
+10.1007/s00211-007-0103-0,10.1007/s00211-007-0103-0,A domain decomposition discretization of parabolic problems,2007,Dryja,107,625-640
+10.1007/s00211-009-0269-8,10.1007/s00211-009-0269-8,Preconditioners for pseudodifferential equations on the sphere with radial basis functions,2009,Tran,115,141-163
+10.1007/s002110050234,10.1007/s002110050234,The cascadic multigrid method for elliptic problems,1996,Bornemann,75,135-152
+10.1007/s002110100298,10.1007/s002110100298,Error estimate for a stabilised domain decomposition method with nonmatching grids,2002,Buffa,90,617-640
+10.1007/s002110100340,10.1007/s002110100340,Analysis of a stabilized three-fields domain decomposition method,2003,Bertoluzza,93,611-634
+10.1007/s002110100345,10.1007/s002110100345,Space-time domain decomposition for parabolic problems,2002,Giladi,93,279-313
+10.1007/s002110100367,10.1007/s002110100367,,2002,Gaiffe,93,53-75
+10.1007/s002110100376,10.1007/s002110100376,Lower bounds for three-dimensional nonoverlapping domain decomposition algorithms,2003,Brenner,93,445-470
+10.1007/s00466-009-0413-4,10.1007/s00466-009-0413-4,Coupling subdomains with heterogeneous time integrators and incompatible time steps,2009,Mahjoubi,44,825-843
+10.1007/s00607-001-1432-y,10.1007/s00607-001-1432-y,,2002,Du,68,111-129
+10.1007/s00607-004-0091-1,10.1007/s00607-004-0091-1,A Domain Decomposition Preconditioner for p-FEM Discretizations of Two-dimensional Elliptic Problems,2005,Beuchler,74,299-317
+10.1007/s00607-004-0093-z,10.1007/s00607-004-0093-z,Numerical Integrations and Unit Resolution Multipliers for Domain Decomposition Methods with Nonmatching Grids,2004,Hu,74,101-129
+10.1007/s00607-005-0123-5,10.1007/s00607-005-0123-5,Nitsche Type Mortaring for Singularly Perturbed Reaction-diffusion Problems,2005,Heinrich,75,257-279
+10.1007/s00607-006-0168-0,10.1007/s00607-006-0168-0,Monotone Iterates for Solving Nonlinear Monotone Difference Schemes,2006,Boglaev,78,17-30
+10.1007/s00607-007-0235-1,10.1007/s00607-007-0235-1,Hierarchical matrix techniques for a domain decomposition algorithm,2007,Ovall,80,287-297
+10.1007/s00607-007-0254-y,10.1007/s00607-007-0254-y,BDDC and FETI-DP under minimalist assumptions,2007,Mandel,81,269-280
+10.1007/s00607-008-0257-3,10.1007/s00607-008-0257-3,Theoretically supported scalable BETI method for variational inequalities,2008,Bouchala,82,53-75
+10.1007/s00607-009-0054-7,10.1007/s00607-009-0054-7,Normalized implicit eigenvector least squares operators for noisy scattered data: radial basis functions,2009,Nielson,86,199-212
+10.1007/s007780100049,10.1007/s007780100049,Approximate query processing using wavelets,2001,Chakrabarti,10,199-223
+10.1007/s00791-004-0140-5,10.1007/s00791-004-0140-5,"A parallel, load-balanced MHD code on locally-adapted, unstructured grids in 3d",2004,Dedner,7,79-96
+10.1007/s10092-004-0087-4,10.1007/s10092-004-0087-4,A comparison of mortar and Nitsche techniques for linear elasticity,2004,Fritz,41,115-137
+10.1007/s100920050013,10.1007/s100920050013,Accelerated domain decomposition iterative procedures for mixed methods based on Robin transmission conditions,1998,"Douglas, Jr.",35,131-147
+10.1007/s102550200004,10.1007/s102550200004,Multiscale Domain Decomposition Methods for Elliptic Problems with High Aspect Ratios,2002,Aarnes*,18,63-76
+10.1007/s102550200045,10.1007/s102550200045,On the Convergence Rate of a Space Decomposition Method,2002,Zhou,18,455-460
+10.1007/s10483-009-0912-6,10.1007/s10483-009-0912-6,Fourier analysis of Schwarz domain decomposition methods for the biharmonic equation,2009,Shang,30,1177-1182
+10.1007/s10496-009-0254-1,10.1007/s10496-009-0254-1,Analysis of augmented three-field macro-hybrid mixed finite element schemes,2009,Alduncin,25,254-282
+10.1007/s10559-005-0026-7,10.1007/s10559-005-0026-7,Optimal control of an elliptic system with conjugation conditions and Neumann boundary conditions,2004,Sergienko,40,865-882
+10.1007/s10596-007-9054-x,10.1007/s10596-007-9054-x,Lagrange multiplier-based domain decomposition methods for a non-linear sedimentary basin problem,2007,Koko,11,307-317
+10.1007/s10665-006-9066-x,10.1007/s10665-006-9066-x,Neumann–Neumann–Schur complement methods for Fekete spectral elements,2006,Pasquetti,56,323-335
+10.1007/s10915-006-9085-9,10.1007/s10915-006-9085-9,Padé-Legendre Interpolants for Gibbs Reconstruction,2006,Hesthaven,28,337-359
+10.1007/s10915-010-9349-2,10.1007/s10915-010-9349-2,Efficient Parallel Solution of Nonlinear Parabolic Partial Differential Equations by a Probabilistic Domain Decomposition,2010,Acebrón,43,135-157
+10.1007/s11075-004-3629-6,10.1007/s11075-004-3629-6,Multilevel scattered data approximation by adaptive domain decomposition,2005,Iske,39,187-198
+10.1007/s11424-010-7054-8,10.1007/s11424-010-7054-8,New design and analysis of finite difference domain decomposition algorithm for the two-dimensional heat equation,2010,Wan,23,403-412
+10.1007/s11425-009-0040-8,10.1007/s11425-009-0040-8,Corrected explicit-implicit domain decomposition algorithms for two-dimensional semilinear parabolic equations,2009,Liao,52,2362-2388
+10.1007/s11741-006-0049-y,10.1007/s11741-006-0049-y,Parallel computing for finite element structural analysis using conjugate gradient method based on domain decomposition,2006,Fu,10,517-521
+10.1007/s11831-009-9035-4,10.1007/s11831-009-9035-4,Parallel Iterative Substructuring in Structural Mechanics,2009,Rheinbach,16,425-463
+10.1007/s11859-010-0104-1,10.1007/s11859-010-0104-1,Dynamic domain decomposition method and its application on nonlinear problem,2010,Gong,15,16-20
+10.1016/0010-4655(89)90167-7,10.1016/0010-4655(89)90167-7,Parallelizing preconditioned conjugate gradient algorithms,1989,Greenbaum,53,295-309
+10.1016/0010-4655(94)90042-6,10.1016/0010-4655(94)90042-6,Parallel computing on Unix workstation arrays,1994,Reale,83,130-140
+10.1016/0021-9991(86)90262-7,10.1016/0021-9991(86)90262-7,Numerical solution of poisson's equation with arbitrarily shaped boundaries using a domain decomposition and overlapping technique,1986,Miki,67,263-278
+10.1016/0045-7825(83)90045-2,10.1016/0045-7825(83)90045-2,Domain decomposition methods for nonlinear problems in fluid dynamics,1983,Glowinski,40,27-109
+10.1016/0045-7825(87)90057-0,10.1016/0045-7825(87)90057-0,Multisplittings and parallel iterative methods,1987,White,64,567-577
+10.1016/0045-7825(89)90023-6,10.1016/0045-7825(89)90023-6,Multigrid domain decomposition methods for elliptic problems,1989,Kuznetsov,75,185-193
+10.1016/0045-7825(89)90032-7,10.1016/0045-7825(89)90032-7,Iterative methods for the solution of stokes equations,1989,Aboulaich,75,317-324
+10.1016/0045-7825(89)90040-6,10.1016/0045-7825(89)90040-6,A multi-element group preconditioned GMRES algorithm for nonsymmetric systems arising in finite element analysis,1989,Shakib,75,415-456
+10.1016/0045-7825(90)90012-b,10.1016/0045-7825(90)90012-b,Chebyshev collocation solutions of flow problems,1990,Deville,80,27-37
+10.1016/0045-7825(93)90020-x,10.1016/0045-7825(93)90020-x,Delamination of composites as a substationarity problem: Numerical approximation and algorithms,1993,Tzaferopoulos,110,63-85
+10.1016/0045-7825(95)00857-7,10.1016/0045-7825(95)00857-7,An overlapping domain decomposition preconditioner for an anisotropic h-adaptive finite element method,1995,Rachowicz,127,269-292
+10.1016/0045-7930(96)00006-0,10.1016/0045-7930(96)00006-0,A spectral domain decomposition approach for steady Navier-Stokes problems in circular geometries,1996,Karageorghis,25,541-549
+10.1016/0096-3003(93)90087-u,10.1016/0096-3003(93)90087-u,Spectral multigrid methods for domain decomposition problems using patching techniques,1993,Heinrichs,59,165-176
+10.1016/0167-8191(85)90003-1,10.1016/0167-8191(85)90003-1,Inner/outer iterative methods and numerical Schwarz algorithms,1985,Rodrigue,2,205-218
+10.1016/0167-8191(87)90022-6,10.1016/0167-8191(87)90022-6,Domain decomposition for elliptic partial differential equations with Neumann boundary conditions,1987,Gonzalez,5,257-263
+10.1016/0167-8191(95)00031-7,10.1016/0167-8191(95)00031-7,Comparative efficiencies of domain decompositions,1995,Floros,21,1823-1835
+10.1016/0168-9274(89)90053-6,10.1016/0168-9274(89)90053-6,Approximation results for spectral methods with domain decomposition,1989,Bernardi,6,33-52
+10.1016/0168-9274(89)90054-8,10.1016/0168-9274(89)90054-8,Schur complement domain decomposition algorithms for spectral methods,1989,Chan,6,53-64
+10.1016/0168-9274(89)90057-3,10.1016/0168-9274(89)90057-3,Thermal convection solutions by Chebyshev pseudospectral multi-domain decomposition and finite element preconditioning,1989,Demaret,6,107-121
+10.1016/0168-9274(89)90059-7,10.1016/0168-9274(89)90059-7,Domain decomposition with both spectral and finite difference methods for the accurate computation of flows with shocks,1989,Kopriva,6,141-151
+10.1016/0168-9274(91)90071-7,10.1016/0168-9274(91)90071-7,Domain decomposition for parallel row projection algorithms,1991,Bramley,8,303-315
+10.1016/0168-9274(91)90072-8,10.1016/0168-9274(91)90072-8,Domain decomposition interface preconditioners for fourth-order elliptic problems,1991,Chan,8,317-331
+10.1016/0168-9274(91)90073-9,10.1016/0168-9274(91)90073-9,A domain decomposition preconditioner with reduced rank interdomain coupling,1991,Dorr,8,333-352
+10.1016/0168-9274(91)90074-a,10.1016/0168-9274(91)90074-a,A tupleware approach to domain decomposition methods,1991,Douglas,8,353-373
+10.1016/0168-9274(91)90075-b,10.1016/0168-9274(91)90075-b,Application of domain decomposition techniques in large-scale fluid flow problems,1991,Ewing,8,375-388
+10.1016/0168-9274(91)90076-c,10.1016/0168-9274(91)90076-c,The eigenvalue spectrum of domain decomposed preconditioners,1991,Goovaerts,8,389-410
+10.1016/0168-9274(91)90077-d,10.1016/0168-9274(91)90077-d,Domain decomposition preconditioning for p-version finite elements with high aspect ratios,1991,Mandel,8,411-425
+10.1016/0168-9274(91)90078-e,10.1016/0168-9274(91)90078-e,A domain decomposition method for parabolic problems,1991,Meurant,8,427-441
+10.1016/0168-9274(91)90111-c,10.1016/0168-9274(91)90111-c,Domain decomposition for spectral approximation to stokes equations via divergence-free functions,1991,Pasquarelli,8,493-514
+10.1016/0168-9274(95)00131-x,10.1016/0168-9274(95)00131-x,Multidomain finite elements for advection-diffusion equations,1996,Trotta,21,91-118
+10.1016/0377-0427(87)90148-8,10.1016/0377-0427(87)90148-8,Implicit finite difference methods on composite grids,1987,Mastin,20,317-323
+10.1016/0377-0427(88)90343-3,10.1016/0377-0427(88)90343-3,Block preconditioning and domain decomposition methods. II,1988,Axelsson,24,55-72
+10.1016/0377-0427(89)90321-x,10.1016/0377-0427(89)90321-x,Numerical conformal mapping onto a rectangle with applications to the solution of Laplacian problems,1989,Papamichael,28,63-83
+10.1016/0377-0427(89)90351-8,10.1016/0377-0427(89)90351-8,Domain decomposition technique for the continuity equations of semiconductor device models,1989,Wu,28,403-412
+10.1016/0377-0427(90)90364-6,10.1016/0377-0427(90)90364-6,On efficient direct methods for conforming spectral domain decomposition techniques,1990,Karageorghis,33,141-155
+10.1016/0377-0427(95)00065-8,10.1016/0377-0427(95)00065-8,Nonlinear simulation of electromagnetic fields with domain decomposition methods on MIMD parallel computers,1995,Heise,63,373-381
+10.1016/0377-0427(96)80912-5,10.1016/0377-0427(96)80912-5,Duality based domain decomposition with proportioning for the solution of free boundary problems,1995,Dostál,63,203-208
+10.1016/0893-9659(88)90092-4,10.1016/0893-9659(88)90092-4,On a domain decomposition method for the computation of conformal modules,1988,Papamichael,1,277-280
+10.1016/0893-9659(88)90097-3,10.1016/0893-9659(88)90097-3,Numerical experiments on a domain decomposition algorithm for nonlinear elliptic boundary value problems,1988,Hagstrom,1,299-302
+10.1016/0893-9659(94)90110-4,10.1016/0893-9659(94)90110-4,Domain decomposition method for fourth order equations,1994,Torre,7,39-43
+10.1016/b978-008043568-8/50016-x,10.1016/b978-008043568-8/50016-x,Duality Based Domain Decomposition with Adaptive Natural Coarse Grid Projectors for Contact Problems,2000,Dostál,,259-270
+10.1016/j.amc.2003.10.042,10.1016/j.amc.2003.10.042,A Schwarz alternating algorithm for elliptic boundary value problems in an infinite domain with a concave angle,2004,Yang,159,199-220
+10.1016/j.amc.2005.11.153,10.1016/j.amc.2005.11.153,Meshless Galerkin method using radial basis functions based on domain decomposition,2006,Duan,179,750-762
+10.1016/j.amc.2005.12.023,10.1016/j.amc.2005.12.023,Iterative methods for the Poisson equation in L-shape domain based on domain decomposition method,2006,Cheng,180,393-400
+10.1016/j.amc.2006.06.008,10.1016/j.amc.2006.06.008,Domain decomposition method for parabolic problems with Neumann conditions,2006,Jun,182,1683-1695
+10.1016/j.amc.2009.09.022,10.1016/j.amc.2009.09.022,An efficient domain decomposition method for three-dimensional parabolic problems,2009,Jun,215,2815-2825
+10.1016/j.aml.2003.10.010,10.1016/j.aml.2003.10.010,A Neumann-Neumanndomain decomposition algorithm for the Signorini problem,2004,Bayada,17,1153-1159
+10.1016/j.aml.2009.03.021,10.1016/j.aml.2009.03.021,Uzawa block relaxation domain decomposition method for a two-body frictionless contact problem,2009,Koko,22,1534-1538
+10.1016/j.anihpc.2006.06.009,10.1016/j.anihpc.2006.06.009,Singular limits for a 4-dimensional semilinear elliptic problem with exponential nonlinearity,2007,Baraket,24,875-895
+10.1016/j.apnum.2007.01.009,10.1016/j.apnum.2007.01.009,An explicit formulation of the multiplicative Schwarz preconditioner,2007,Kahou,57,1197-1213
+10.1016/j.apnum.2009.10.001,10.1016/j.apnum.2009.10.001,Towards efficient interface conditions for a Schwarz domain decomposition algorithm for an advection equation with biharmonic diffusion,2010,Nourtier-Mazauric,60,83-93
+10.1016/j.cam.2004.02.010,10.1016/j.cam.2004.02.010,Monotone iterative algorithms for a nonlinear singularly perturbed parabolic problem,2004,Boglaev,172,313-335
+10.1016/j.cam.2009.05.021,10.1016/j.cam.2009.05.021,Contractivity of domain decomposition splitting methods for nonlinear parabolic problems,2010,Portero,234,1078-1087
+10.1016/j.cam.2009.09.022,10.1016/j.cam.2009.09.022,Parallel Galerkin domain decomposition procedures for wave equation,2010,Sun,233,1850-1865
+10.1016/j.cam.2009.11.024,10.1016/j.cam.2009.11.024,Parallel domain decomposition procedures of improved D–D type for parabolic problems,2010,Yang,233,2779-2794
+10.1016/j.camwa.2004.08.008,10.1016/j.camwa.2004.08.008,Differential quadrature domain decomposition method for a class of parabolic equations,2004,Xionghua,48,1819-1832
+10.1016/j.cma.2004.04.006,10.1016/j.cma.2004.04.006,A domain decomposition method for domains with holes using a complementary decomposition,2004,Mair,193,4961-4978
+10.1016/j.cma.2005.11.017,10.1016/j.cma.2005.11.017,On domain decomposition algorithms for covolume methods for elliptic problems,2006,Zhang,196,24-32
+10.1016/j.cma.2006.03.026,10.1016/j.cma.2006.03.026,On correction equations and domain decomposition for computing invariant subspaces,2007,Philippe,196,1471-1483
+10.1016/j.cma.2006.04.006,10.1016/j.cma.2006.04.006,Convergence analysis of P1 finite element method for free boundary problems on non-overlapping subdomains,2006,Jiang,196,371-378
+10.1016/j.cma.2008.08.011,10.1016/j.cma.2008.08.011,Uzawa block relaxation domain decomposition method for the two-body contact problem with Tresca friction,2008,Koko,198,420-431
+10.1016/j.cma.2008.08.017,10.1016/j.cma.2008.08.017,Spectral element FETI-DP and BDDC preconditioners with multi-element subdomains,2008,Klawonn,198,511-523
+10.1016/j.cma.2009.07.014,10.1016/j.cma.2009.07.014,"A parallel, multiscale domain decomposition method for the transient dynamic analysis of assemblies with friction",2010,Odièvre,199,1297-1306
+10.1016/j.cma.2009.09.009,10.1016/j.cma.2009.09.009,Implementation of a mortar mixed finite element method using a Multiscale Flux Basis,2009,Ganis,198,3989-3998
+10.1016/j.cpc.2007.11.001,10.1016/j.cpc.2007.11.001,Implementation of spectral basis functions in BEM/FEM/GSM Domain Decomposition Methods devoted to scattering and radiation applications,2008,Barka,178,438-448
+10.1016/j.crma.2004.09.021,10.1016/j.crma.2004.09.021,Domain decomposition methods of dual-primal FETI type for edge element approximations in three dimensions,2004,Toselli,339,673-678
+10.1016/j.enganabound.2009.05.002,10.1016/j.enganabound.2009.05.002,A novel domain decomposition method for highly oscillating partial differential equations,2009,Duan,33,1284-1288
+10.1016/j.jco.2007.02.003,10.1016/j.jco.2007.02.003,BDDC methods for discontinuous Galerkin discretization of elliptic problems,2007,Dryja,23,715-739
+10.1016/j.jcp.2004.03.007,10.1016/j.jcp.2004.03.007,A hybrid kinetic/fluid model for solving the gas dynamics Boltzmann–BGK equation,2004,Crouseilles,199,776-808
+10.1016/j.jcp.2004.06.003,10.1016/j.jcp.2004.06.003,Domain decomposition method for dynamic faulting under slip-dependent friction,2004,Badea,201,487-510
+10.1016/j.jcp.2006.05.011,10.1016/j.jcp.2006.05.011,Parallelization of an Euler–Lagrange model using mixed domain decomposition and a mirror domain technique: Application to dispersed gas–liquid two-phase flow,2006,Darmana,220,216-248
+10.1016/j.jcp.2007.04.017,10.1016/j.jcp.2007.04.017,Domain decomposition method for Maxwell’s equations: Scattering off periodic structures,2007,Schädle,226,477-493
+10.1016/j.jcp.2007.08.027,10.1016/j.jcp.2007.08.027,A moving interface method for dynamic kinetic–fluid coupling,2007,Degond,227,1176-1208
+10.1016/j.jcp.2007.08.032,10.1016/j.jcp.2007.08.032,Multidomain spectral method for the helically reduced wave equation,2007,Lau,227,1126-1161
+10.1016/j.jcp.2007.10.010,10.1016/j.jcp.2007.10.010,Combining the vortex-in-cell and parallel fast multipole methods for efficient domain decomposition simulations,2008,Cocle,227,9091-9120
+10.1016/j.jcp.2008.08.012,10.1016/j.jcp.2008.08.012,A Schwarz generalized eigen-oscillation spectral element method (GeSEM) for 2-D high frequency electromagnetic scattering in dispersive inhomogeneous media,2008,Cai,227,9933-9954
+10.1016/j.jcp.2009.04.034,10.1016/j.jcp.2009.04.034,Domain decomposition solution of nonlinear two-dimensional parabolic problems by random trees,2009,Acebrón,228,5574-5591
+10.1016/j.jcp.2009.05.008,10.1016/j.jcp.2009.05.008,A domain decomposition method for two-phase transport model in the cathode of a polymer electrolyte fuel cell,2009,Sun,228,6016-6036
+10.1016/j.jcp.2009.05.024,10.1016/j.jcp.2009.05.024,Performance of a parallel algebraic multilevel preconditioner for stabilized finite element semiconductor device modeling,2009,Lin,228,6250-6267
+10.1016/j.jcp.2009.06.019,10.1016/j.jcp.2009.06.019,A particle–particle hybrid method for kinetic and continuum equations,2009,Tiwari,228,7109-7124
+10.1016/j.jcp.2009.07.016,10.1016/j.jcp.2009.07.016,On dual Schur domain decomposition method for linear first-order transient problems,2009,Nakshatrala,228,7957-7985
+10.1016/j.jcp.2009.07.019,10.1016/j.jcp.2009.07.019,Coupling Biot and Navier–Stokes equations for modelling fluid–poroelastic media interaction,2009,Badia,228,7986-8014
+10.1016/j.jcp.2009.10.015,10.1016/j.jcp.2009.10.015,Improved transmission conditions for a one-dimensional domain decomposition method applied to the solution of the Helmholtz equation,2010,Stupfel,229,851-874
+10.1016/j.jcp.2009.10.024,10.1016/j.jcp.2009.10.024,One way domain decomposition method with second order transmission conditions for solving electromagnetic wave problems,2010,Peng,229,1181-1197
+10.1016/j.jcp.2009.12.023,10.1016/j.jcp.2009.12.023,An angular multigrid method for computing mono-energetic particle beams in Flatland,2010,Börgers,229,2914-2931
+10.1016/j.jcp.2010.02.019,10.1016/j.jcp.2010.02.019,An efficient S-DDM iterative approach for compressible contamination fluid flows in porous media,2010,Du,229,4501-4521
+10.1016/j.jcp.2010.03.028,10.1016/j.jcp.2010.03.028,Parallel finite element simulations of incompressible viscous fluid flow by domain decomposition with Lagrange multipliers,2010,Rivera,229,5123-5143
+10.1016/j.laa.2003.10.022,10.1016/j.laa.2003.10.022,Overlapping additive and multiplicative Schwarz iterations for H-matrices,2004,Bru,393,91-105
+10.1016/j.matcom.2007.01.033,10.1016/j.matcom.2007.01.033,A domain decomposition solver for ferromagnetism,2007,Janka,76,86-93
+10.1016/j.matcom.2009.05.010,10.1016/j.matcom.2009.05.010,A finite volume method parallelization for the simulation of free surface shallow water flows,2009,Delis,79,3339-3359
+10.1016/j.mcm.2005.01.002,10.1016/j.mcm.2005.01.002,Preconditioning for radial basis functions with domain decomposition methods,2004,Ling,40,1413-1427
+10.1016/j.parco.2009.12.006,10.1016/j.parco.2009.12.006,Using multiple levels of parallelism to enhance the performance of domain decomposition solvers,2010,Giraud,36,285-296
+10.1016/s0045-7825(00)00216-4,10.1016/s0045-7825(00)00216-4,A discontinuous finite element-based domain decomposition method,2000,Dutra do Carmo,190,825-843
+10.1016/s0362-546x(01)00536-3,10.1016/s0362-546x(01)00536-3,The CGBI method for viscous channel flows and its preconditioning,2001,Kräutle,47,4193-4203
+10.1016/s0362-546x(01)00541-7,10.1016/s0362-546x(01)00541-7,High-order accurate spectral approximations for Navier–Stokes problems,2001,Serre,47,4257-4268
+10.1016/s0377-0427(00)00488-x,10.1016/s0377-0427(00)00488-x,Domain decomposition methods via boundary integral equations,2000,Hsiao,125,521-537
+10.1016/s0377-0427(99)00368-4,10.1016/s0377-0427(99)00368-4,Duality-based domain decomposition with natural coarse-space for variational inequalities,2000,Dostál,126,397-415
+10.1016/s0764-4442(00)01704-3,10.1016/s0764-4442(00)01704-3,Méthodes de décomposition de domaine et d'opérateur pour les problèmes paraboliques,2000,Gaiffe,331,739-744
+10.1016/s0764-4442(99)80041-x,10.1016/s0764-4442(99)80041-x,Méthode d'éléments finis hybrides en décomposition de domaines pour des problèmes de contact unilatéral,1998,Lhalouani,327,901-905
+10.1016/s0764-4442(99)80141-4,10.1016/s0764-4442(99)80141-4,Algorithmes parallèles pour la solution de problèmes aux limites,1998,Lions,327,947-952
+10.1016/s0764-4442(99)80167-0,10.1016/s0764-4442(99)80167-0,Sur le contrôle parallèle des systèmes distribués,1998,Lions,327,993-998
+10.1016/s1570-579x(06)80010-8,10.1016/s1570-579x(06)80010-8,Computational Aspects of Radial Basis Function Approximation,2006,,,231-256
+10.1017/s0022112004009516,10.1017/s0022112004009516,Three-dimensional Green's function for harmonic water waves over a bottom topography with different depths at infinity,2004,BELIBASSAKIS,510,267-302
+10.1023/a:1007909328601,10.1023/a:1007909328601,Highly Scalable Two- and Three-Dimensional Navier-Stokes Parallel Solvers on MIMD Multiprocessors,1997,Averbuch,11,7-39
+10.1023/a:1008196906753,10.1023/a:1008196906753,Domain Decomposition Models for Parallel Monte Carlo Transport,2001,Alme,18,5-23
+10.1023/a:1011558421335,10.1023/a:1011558421335,Adaptive hierarchical upscaling of flow in heterogeneous reservoirs based on an a posteriori error estimate,1998,Hersvik,2,311-336
+10.1023/a:1011970023932,10.1023/a:1011970023932,An Almost Optimal Method for Dirichlet Problems on Decomposition Subdomains of the Hierarchical hp-Version,2001,Korneev,37,1008-1018
+10.1023/a:1018989523557,10.1023/a:1018989523557,Multi-parameter extrapolation methods for boundary integral equations,1998,Rüde,9,173-190
+10.1023/a:1019133818553,10.1023/a:1019133818553,A hybrid nonoverlapping domain decomposition scheme for advection dominated advection–diffusion problems,1998,Espedal,18,321-336
+10.1023/a:1020538522302,10.1023/a:1020538522302,Domain Decomposition–Finite Difference Approximate Inverse Preconditioned Schemes for Solving Fourth-Order Equations,2002,Gravvanis,1,181-192
+10.1023/a:1021976809294,10.1023/a:1021976809294,Partitioned-GMRES in Domain Decomposition with Approximate Subdomain Solution,2001,Dekker,41,924-935
+10.1023/b:aurc.0000038722.90816.a9,10.1023/b:aurc.0000038722.90816.a9,Nontraditional Mathematical Models of Fluid Filtration in Porous Media,2004,Akhmetzyanov,65,1177-1186
+10.1023/b:comg.0000035076.46993.dd,10.1023/b:comg.0000035076.46993.dd,Asymptotic Analysis and Layer Decomposition for the Couplex Exercise,2004,Del Pino,8,149-162
+10.1051/m2an:2004038,10.1051/m2an:2004038,Analysis of two-level domain decomposition preconditioners based on aggregation,2004,Sala,38,765-780
+10.1051/m2an:2006026,10.1051/m2an:2006026,A new domain decomposition method for the compressible Euler equations,2006,Dolean,40,689-703
+10.1080/00036810008840866,10.1080/00036810008840866,The Gauss Theorem for Domain Decompositions in Sobolev Spaces,2000,Berlanga,76,67-81
+10.1080/00036810802282533,10.1080/00036810802282533,The finite volume implementation of the partial asymptotic domain decomposition,2008,Panasenko,87,1397-1424
+10.1080/00036810903157204,10.1080/00036810903157204,Scaling up through domain decomposition,2009,Pechstein,88,1589-1608
+10.1080/00036819208840137,10.1080/00036819208840137,"Domain decomposition for multi-dimensional, first order systems of partial differential equations",1992,Layton,47,139-150
+10.1080/00036819508840409,10.1080/00036819508840409,Augmented hybrid finite element method for domain decomposition,1995,Agouzal,59,341-347
+10.1080/00036819608840498,10.1080/00036819608840498,Domain decomposition methods for boundary integral equations of the first kind: numerical results,1996,Matthias,63,111-132
+10.1080/0020717042000269613,10.1080/0020717042000269613,Two-time-scale distributions and singular perturbations,2004,Oloomi *,77,1040-1049
+10.1080/00411450008200001,10.1080/00411450008200001,Application of Moment Realizability Criteria for the Coupling of the Boltzmann and Euler Equations,2000,Tiwari,29,759-783
+10.1080/00411450802522961,10.1080/00411450802522961,Methods of Iterations on Subdomains for Neutron Transport Theory Problems,2008,Abramov,37,208-235
+10.1080/00411459008260825,10.1080/00411459008260825,Errata: Computation of the asymptotic states for linear half space kinetic problems,1990,Coron,19,581-583
+10.1080/10618560108940730,10.1080/10618560108940730,A Hybrid Domain Decomposition and Multigrid Method for the Acceleration of Compressible Viscous Flow Calculations on Unstructured Triangular Meshes,2001,DOLEAN,14,287-304
+10.1080/10618560108970022,10.1080/10618560108970022,Development and Study of Newton-Krylov-Schwarz Algorithms,2001,TIDRIRI,15,115-126
+10.1080/10637199408915456,10.1080/10637199408915456,THE DOMAIN DECOMPOSITION METHOD FOR MULTIDIMENSIONAL AND LARGE SCALE NONLINEAR SYSTEMS—CASE OF SUBDOMAINS OVERLAPPING,1994,QIMING,4,77-90
+10.1080/10637199508915529,10.1080/10637199508915529,SYMMETRIC DOMAIN DECOMPOSITION METHOD FOR LARGE SCALE AND NONLINEAR EVOLUTION SYSTEMS,1995,HE,7,161-175
+10.1088/0266-5611/17/6/322,10.1088/0266-5611/17/6/322,A nonlinear inverse problem inspired by three-dimensional diffuse tomography,2001,Grünbaum,17,1907-1922
+10.1088/0266-5611/23/6/014,10.1088/0266-5611/23/6/014,Domain decomposition methods for linear inverse problems with sparsity constraints,2007,Fornasier,23,2505-2526
+10.1093/imanum/20.4.533,10.1093/imanum/20.4.533,Wavelet stabilization and preconditioning for domain decomposition,2000,Bertoluzza,20,533-559
+10.1093/imanum/24.4.643,10.1093/imanum/24.4.643,Preconditioning Poincare-Steklov operators arising from domain decompositions with mortar multipliers,2004,Hu,24,643-669
+10.1093/imanum/24.4.671,10.1093/imanum/24.4.671,A priori error estimates for a coupled finite element method and mixed finite element method for a fluid-solid interaction problem,2004,Feng,24,671-698
+10.1093/imanum/drl030,10.1093/imanum/drl030,A GSVD formulation of a domain decomposition method forplanar eigenvalue problems,2006,Betcke,27,451-478
+10.1093/imanum/drl038,10.1093/imanum/drl038,Optimal defect corrections on composite nonmatching finite-element meshes,2007,Bradji,27,765-780
+10.1093/imanum/drm011,10.1093/imanum/drm011,A Lions non-overlapping domain decomposition method for domains with an arbitrary interface,2008,Lui,29,332-349
+10.1109/83.862638,10.1109/83.862638,A multilevel domain decomposition algorithm for fast O(N/sup 2/logN) reprojection of tomographic images,2000,Boag,9,1573-1582
+10.1109/sfcs.1996.548468,10.1109/sfcs.1996.548468,Spectral partitioning works: planar graphs and finite element meshes,1996,Spielman,,96-105
+10.1109/tap.2006.882178,10.1109/tap.2006.882178,A New Explicit Time-Domain Finite-Element Method Based on Element-Level Decomposition,2006,Lou,54,2990-2999
+10.1109/tap.2006.882191,10.1109/tap.2006.882191,A Vector Dual-Primal Finite Element Tearing and Interconnecting Method for Solving 3-D Large-Scale Electromagnetic Problems,2006,Li,54,3000-3009
+10.1109/tap.2007.905954,10.1109/tap.2007.905954,A New Dual-Primal Domain Decomposition Approach for Finite Element Simulation of 3-D Large-Scale Electromagnetic Problems,2007,Li,55,2803-2810
+10.1109/tap.2009.2024579,10.1109/tap.2009.2024579,Preconditioned Formulation of FE-BI Equations With Domain Decomposition Method for Calculation of Electromagnetic Scattering From Cavities,2009,Fu-Gang Hu,57,2506-2511
+10.1109/tnet.2009.2026748,10.1109/tnet.2009.2026748,Cooperative Interdomain Traffic Engineering Using Nash Bargaining and Decomposition,2010,Shrimali,18,341-352
+10.1134/s0965542506100137,10.1134/s0965542506100137,Algorithm composition scheme for problems in composite domains based on the difference potential method,2006,Ryaben’kii,46,1768-1784
+10.1134/s0965542507100077,10.1134/s0965542507100077,Spectral discretizations of 3-D elliptic problems and fast domain decomposition methods,2007,Korneev,47,1656-1674
+10.1137/030600692,10.1137/030600692,Domain Decomposition Solution of Elliptic Boundary-Value Problems via Monte Carlo and Quasi-Monte Carlo Methods,2005,Acebrón,27,440-457
+10.1137/03060268x,10.1137/03060268x,A Two-Scale Nonperturbative Approach to Uncertainty Analysis of Diffusion in Random Composites,2004,Xiu,2,662-674
+10.1137/040607423,10.1137/040607423,On Convergence of a Domain Decomposition Method for a Scalar Conservation Law,2007,Tang,45,1453-1471
+10.1137/040609215,10.1137/040609215,Unconditional Stability of Corrected Explicit‐Implicit Domain Decomposition Algorithms for Parallel Approximation of Heat Equations,2006,Shi,44,1584-1611
+10.1137/040617455,10.1137/040617455,An Improved Convergence Bound for Aggregation-Based Domain Decomposition Preconditioners,2005,Sala,27,744-756
+10.1137/050624364,10.1137/050624364,A Parallel Implementation of Dual‐Primal FETI Methods for Three‐Dimensional Linear Elasticity Using a Transformation of Basis,2006,Klawonn,28,1886-1906
+10.1137/050628556,10.1137/050628556,BDDC Algorithms for Incompressible Stokes Equations,2006,Li,44,2432-2455
+10.1137/050634736,10.1137/050634736,A Domain Decomposition Method Based on Weighted Interior Penalties for Advection‐Diffusion‐Reaction Problems,2006,Burman,44,1612-1638
+10.1137/05063790x,10.1137/05063790x,On a Parallel Robin‐Type Nonoverlapping Domain Decomposition Method,2006,Qin,44,2539-2558
+10.1137/06065091x,10.1137/06065091x,Robin–Robin Domain Decomposition Methods for the Stokes–Darcy Coupling,2007,Discacciati,45,1246-1268
+10.1137/060655407,10.1137/060655407,Numerical Analysis of Vanka‐Type Solvers for Steady Stokes and Navier–Stokes Flows,2006,Manservisi,44,2025-2056
+10.1137/060661624,10.1137/060661624,Block Locally Optimal Preconditioned Eigenvalue Xolvers (BLOPEX) in Hypre and PETSc,2007,Knyazev,29,2224-2239
+10.1137/060662381,10.1137/060662381,Parallel Domain Decomposition Methods for Stochastic Elliptic Equations,2007,Jin,29,2096-2114
+10.1137/070682149,10.1137/070682149,Optimized Schwarz Methods with Robin Transmission Conditions for Parabolic Problems,2008,Qin,31,608-623
+10.1137/070682848,10.1137/070682848,Connecting Atomistic-to-Continuum Coupling and Domain Decomposition,2008,Parks,7,362-380
+10.1137/070685841,10.1137/070685841,Domain Decomposition for Less Regular Subdomains: Overlapping Schwarz in Two Dimensions,2008,Dohrmann,46,2153-2168
+10.1137/070703090,10.1137/070703090,A Finite Element Splitting Extrapolation for Second Order Hyperbolic Equations,2009,He,31,4244-4265
+10.1137/070705374,10.1137/070705374,The Domain Decomposition Method for Maxwell's Equations in Time Domain Simulations with Dispersive Metallic Media,2010,Park,32,684-702
+10.1137/0724029,10.1137/0724029,Analysis of Preconditioners for Domain Decomposition,1987,Chan,24,382-390
+10.1137/0725069,10.1137/0725069,An Iterative Procedure with Interface Relaxation for Domain Decomposition Methods,1988,Funaro,25,1213-1236
+10.1137/0727094,10.1137/0727094,On the Conjugate Gradient Solution of the Schur Complement System Obtained from Domain Decomposition,1990,Mansfield,27,1612-1620
+10.1137/0730080,10.1137/0730080,Domain Decomposition Type Iterative Techniques for Parabolic Problems on Locally Refined Grids,1993,Ewing,30,1537-1557
+10.1137/0732082,10.1137/0732082,A Domain Decomposition Method for the Polar Factorization of Vector-Valued Mappings,1995,Benamou,32,1808-1838
+10.1137/080717729,10.1137/080717729,Robust BDDC Preconditioners for Reissner–Mindlin Plate Bending Problems and MITC Elements,2010,da Veiga,47,4214-4238
+10.1137/080721868,10.1137/080721868,Numerical Solution to a Mixed Navier–Stokes/Darcy Model by the Two-Grid Approach,2009,Cai,47,3325-3338
+10.1137/080727014,10.1137/080727014,Optimized Domain Decomposition Methods for the Spherical Laplacian,2010,Loisel,48,524-551
+10.1137/080727348,10.1137/080727348,A Fully Implicit Domain Decomposition Algorithm for Shallow Water Equations on the Cubed-Sphere,2010,Yang,32,418-438
+10.1137/080733723,10.1137/080733723,Parallel in Time Simulation of Multiscale Stochastic Chemical Kinetics,2009,Engblom,8,46-68
+10.1137/080742117,10.1137/080742117,An Operator Formulation of the Multiscale Finite-Volume Method with Correction Function,2009,Lunati,8,96-109
+10.1137/0908020,10.1137/0908020,A Comparison of Domain Decomposition Techniques for Elliptic Partial Differential Equations and their Parallel Implementation,1987,Keyes,8,s166-s202
+10.1137/0909020,10.1137/0909020,Complexity of Parallel Implementation of Domain Decomposition Techniques for Elliptic Partial Differential Equations,1988,Gropp,9,312-326
+10.1137/0911058,10.1137/0911058,Domain Decomposition Methods for Systems of Conservation Laws: Spectral Collocation Approximations,1990,Quarteroni,11,1029-1052
+10.1137/0911069,10.1137/0911069,A Domain Decomposition Algorithm Using a Hierarchical Basis,1990,Smith,11,1212-1220
+10.1137/1021028,10.1137/1021028,Numerical Methods for the First Biharmonic Equation and for the Two-Dimensional Stokes Problem,1979,Glowinski,21,167-212
+10.1137/1034116,10.1137/1034116,Iterative Methods by Space Decomposition and Subspace Correction,1992,Xu,34,581-613
+10.1137/s0036141094271259,10.1137/s0036141094271259,On the Solution of Time-Harmonic Scattering Problems for Maxwell’s Equations,1996,Hazard,27,1597-1630
+10.1137/s0036141098333451,10.1137/s0036141098333451,Wavelets on Manifolds I: Construction and Domain Decomposition,1999,Dahmen,31,184-230
+10.1137/s0036142900368824,10.1137/s0036142900368824,A Stabilized Domain Decomposition Method with Nonmatching Grids for the Stokes Problem in Three Dimensions,2004,Ben Belgacem,42,667-685
+10.1137/s0036142900371192,10.1137/s0036142900371192,Domain Decomposition Methods for Mortar Finite Element Discretizations of Plate Problems,2001,Marcinkowski,39,1097-1114
+10.1137/s0036142900380273,10.1137/s0036142900380273,Optimization Based Nonoverlapping Domain Decomposition Algorithms and Their Convergence,2001,Du,39,1056-1077
+10.1137/s0036142900381710,10.1137/s0036142900381710,Efficient Parallel Algorithms for Parabolic Problems,2002,Du,39,1469-1487
+10.1137/s0036142901393851,10.1137/s0036142901393851,"Multigrid Solver for the Inner Problem in Domain Decomposition Methods for
+                    <i>p</i>
+                    -FEM",2002,Beuchler,40,928-944
+10.1137/s0036142901396909,10.1137/s0036142901396909,A Nonoverlapping Domain Decomposition Method for Maxwell's Equations in Three Dimensions,2003,Hu,41,1682-1708
+10.1137/s0036142901399793,10.1137/s0036142901399793,A Nonoverlapping Domain Decomposition Method for Orthogonal Spline Collocation Problems,2003,Bialecki,41,1709-1728
+10.1137/s0036142902401281,10.1137/s0036142902401281,An Optimal Parallel Nonoverlapping Domain Decomposition Iterative Procedure,2003,Deng,41,964-982
+10.1137/s0036142902404108,10.1137/s0036142902404108,Efficient Solvers for Saddle-Point Problems Arising from Domain Decompositions with Lagrange Multipliers,2004,Hu,42,905-933
+10.1137/s0036142902407150,10.1137/s0036142902407150,Generalizations and Accelerations of Lions' Nonoverlapping Domain Decomposition Method for Linear Elliptic PDE,2003,Guo,41,2056-2080
+10.1137/s0036142903423836,10.1137/s0036142903423836,Domain Decomposition Spectral Approximations for an Eigenvalue Problem with a Piecewise Constant Coefficient,2005,Min,43,502-520
+10.1137/s0036142903430451,10.1137/s0036142903430451,A Comparison of Deflation and Coarse Grid Correction Applied to Porous Media Flow,2004,Nabben,42,1631-1647
+10.1137/s0036142903434059,10.1137/s0036142903434059,Finite Volume Methods for Domain Decomposition on Nonmatching Grids with Arbitrary Interface Conditions,2005,Saas,43,860-890
+10.1137/s0036142994267102,10.1137/s0036142994267102,A Domain Decomposition Method with Coupled Transmission Conditions for the Optimal Control of Systems Governed by Elliptic Partial Differential Equations,1996,Benamou,33,2401-2416
+10.1137/s0036142996296935,10.1137/s0036142996296935,Domain Decomposition for a Mixed Finite Element Method in Three Dimensions,2003,Cai,41,181-194
+10.1137/s0036142998332864,10.1137/s0036142998332864,An Optimization-Based Domain Decomposition Method for the Navier--Stokes Equations,2000,Gunzburger,37,1455-1480
+10.1137/s0036142998343087,10.1137/s0036142998343087,A Gradient Method Approach to Optimization-Based Multidisciplinary Simulations and Nonoverlapping Domain Decomposition Algorithms,2000,Du,37,1513-1541
+10.1137/s0036142999361372,10.1137/s0036142999361372,A FETI Domain Decomposition Method for Edge Element Approximations in Two Dimensions with Discontinuous Coefficients,2001,Toselli,39,932-956
+10.1137/s0036142999361529,10.1137/s0036142999361529,Analysis of Finite Element Methods and Domain Decomposition Algorithms for a Fluid-Solid Interaction Problem,2000,Feng,38,1312-1336
+10.1137/s0036144596306800,10.1137/s0036144596306800,Some Nonoverlapping Domain Decomposition Methods,1998,Xu,40,857-914
+10.1137/s0363012997331986,10.1137/s0363012997331986,Dynamic Domain Decomposition of Optimal Control Problems for Networks of Strings and Timoshenko Beams,1999,Leugering,37,1649-1675
+10.1137/s0363012998333530,10.1137/s0363012998333530,Dynamic Domain Decomposition in Approximate and Exact Boundary Control in Problems of Transmission for Wave Equations,2000,Lagnese,38,503-537
+10.1137/s0895479802403459,10.1137/s0895479802403459,Inexact Krylov Subspace Methods for Linear Systems,2004,van den Eshof,26,125-153
+10.1137/s0895479894270154,10.1137/s0895479894270154,A Domain Decomposition Method for First-Order PDEs,1995,Hemmingsson,16,1241-1267
+10.1137/s1064827500315360,10.1137/s1064827500315360,A Local Space-Time Adaptive Scheme in Solving Two-Dimensional Parabolic Problems Based on Domain Decomposition Methods,2001,Yu,23,304-322
+10.1137/s1064827500372274,10.1137/s1064827500372274,An Aggregation-Based Domain Decomposition Preconditioner for 	Groundwater Flow,2001,Jenkins,23,430-441
+10.1137/s1064827501361425,10.1137/s1064827501361425,A Weakly Overlapping Domain Decomposition Preconditioner for the Finite Element Solution of Elliptic Partial Differential Equations,2002,Bank,23,1817-1841
+10.1137/s1064827501384755,10.1137/s1064827501384755,Stabilized Explicit-Implicit Domain Decomposition Methods for the Numerical Solution of Parabolic Equations,2002,Zhuang,24,335-358
+10.1137/s1064827502415351,10.1137/s1064827502415351,Optimal Discrete Transmission Conditions for a Nonoverlapping Domain Decomposition Method for the Helmholtz Equation,2004,Magoulès,25,1497-1515
+10.1137/s1064827502417039,10.1137/s1064827502417039,A Hierarchical 3-D Direct Helmholtz Solver by Domain Decomposition and Modified Fourier Method,2005,Braverman,26,1504-1524
+10.1137/s1064827502419932,10.1137/s1064827502419932,The Reduced Basis Element Method: Application to a Thermal Fin Problem,2004,Maday,26,240-258
+10.1137/s106482750342711x,10.1137/s106482750342711x,Effective Properties of Random Composites,2004,Tartakovsky,26,625-635
+10.1137/s1064827503428096,10.1137/s1064827503428096,A Domain Decomposition Solver for a Parallel Adaptive Meshing Paradigm,2004,Bank,26,105-127
+10.1137/s1064827594272578,10.1137/s1064827594272578,"A Hierarchical Domain Decomposition Preconditioner for
+                    <i>h</i>
+                    -
+                    <i>P</i>
+                    Finite Element Approximation on Locally Refined Meshes",1996,Ainsworth,17,1395-1413
+10.1137/s1064827594274309,10.1137/s1064827594274309,Domain Decomposition using Spectral Expansions of Steklov--Poincaré Operators II: A Matrix Formulation,1997,Natarajan,18,1187-1199
+10.1137/s1064827594274656,10.1137/s1064827594274656,Domain Decomposition Methods for Large Markov Chain Control Problems and Nonlinear Elliptic-Type Equations,1997,Kushner,18,1494-1516
+10.1137/s1064827594276540,10.1137/s1064827594276540,A Stable Penalty Method for the Compressible Navier--Stokes Equations: II. One-Dimensional Domain Decomposition Schemes,1997,Hesthaven,18,658-685
+10.1137/s1064827595286177,10.1137/s1064827595286177,Asymptotic-Induced Domain Decomposition Methods for Kinetic and Drift Diffusion Semiconductor Equations,1998,Klar,19,2032-2050
+10.1137/s1064827595286797,10.1137/s1064827595286797,Timely Communicaton: An Analysis for a Nonoverlapping Domain Decomposition Iterative Procedure,1997,Deng,18,1517-1525
+10.1137/s1064827595288206,10.1137/s1064827595288206,Domain Decomposition Operator Splittings for the Solution of Parabolic Equations,1998,Mathew,19,912-932
+10.1137/s1064827595296161,10.1137/s1064827595296161,Domain Decomposition Algorithms for Indefinite Hypersingular Integral Equations: The h and p Versions,1998,Stephan,19,1139-1153
+10.1137/s1064827596299470,10.1137/s1064827596299470,A Stable Penalty Method for the Compressible Navier--Stokes Equations: III. Multidimensional Domain Decomposition Schemes,1998,Hesthaven,20,62-93
+10.1137/s1064827597325323,10.1137/s1064827597325323,A Domain Decomposition Method for the Helmholtz Equation in a Multilayer Domain,1999,Larsson,20,1713-1731
+10.1137/s1064827598340809,10.1137/s1064827598340809,Algebraic Two-Level Preconditioners for the Schur Complement Method,2001,Carvalho,22,1987-2005
+10.1137/s1064827599350769,10.1137/s1064827599350769,Blending Finite-Difference and Vortex Methods for Incompressible Flow Computations,2001,Ould-Salihi,22,1655-1674
+10.1137/s1064827599352495,10.1137/s1064827599352495,A Domain Decomposition Method with Lagrange Multipliers and Inexact Solvers for Linear Elasticity,2000,Klawonn,22,1199-1219
+10.1137/s1064827599361771,10.1137/s1064827599361771,Fast Solution of the Radial Basis Function Interpolation Equations: Domain Decomposition Methods,2001,Beatson,22,1717-1740
+10.1142/9789812709394_0047,10.1142/9789812709394_0047,GEOMETRIC MULTISCALE APPROACH BY OPTIMAL CONTROL FOR SHALLOW WATER EQUATIONS,2007,SALERI,,537-548
+10.1142/s0218202509003723,10.1142/s0218202509003723,DECOUPLED SCHWARZ ALGORITHMS FOR IMPLICIT DISCRETIZATIONS OF NONLINEAR MONODOMAIN AND BIDOMAIN SYSTEMS,2009,MUNTEANU,19,1065-1097
+10.1142/s0218202591000253,10.1142/s0218202591000253,DOMAIN DECOMPOSITION APPROXIMATION TO A GENERALIZED STOKES PROBLEM BY SPECTRAL METHODS,1991,CARLENZOLI,01,501-515
+10.1142/s0218202595000516,10.1142/s0218202595000516,PRECONDITIONERS FOR THE MORTAR METHOD BASED ON LOCAL APPROXIMATIONS OF THE STEKLOV-POINCARÉ OPERATOR,1995,ACHDOU,05,967-997
+10.1142/s0218202596000493,10.1142/s0218202596000493,PARALLEL DOMAIN DECOMPOSITION METHODS WITH THE OVERLAPPING OF SUBDOMAINS FOR PARABOLIC PROBLEMS,1996,SHISHKIN,06,1169-1185
+10.1142/s0219876209001942,10.1142/s0219876209001942,A NONCONFORMING DOMAIN DECOMPOSITION SCHEME BASED ON A DISCRETIZATION WITHOUT CROSS-POINTS AND ALTERNATING OBLIQUE PROJECTIONS,2009,HERNÁNDEZ-RAMOS,06,473-483
+10.1145/1055531.1055538,10.1145/1055531.1055538,"Algorithm 840: computation of grid points, quadrature weights and derivatives for spectral element methods using prolate spheroidal wave functions---prolate elements",2005,Boyd,31,149-165
+10.1145/1275808.1276480,10.1145/1275808.1276480,FastLSM,2007,Rivers,,82
+10.1145/1322436.1322440,10.1145/1322436.1322440,Algorithm 870,2008,Linardakis,34,1-28
+10.1145/1326548.1326549,10.1145/1326548.1326549,PyTrilinos,2008,Sala,34,1-33
+10.1145/1531326.1531345,10.1145/1531326.1531345,Modular bases for fluid dynamics,2009,Wicke,28,1-8
+10.1145/1778765.1778862,10.1145/1778765.1778862,Multi-scale image harmonization,2010,Sunkavalli,29,1-10
+10.1145/1824801.1824808,10.1145/1824801.1824808,MLD2P4,2010,D’Ambra,37,7-23
+10.1145/271130.271201,10.1145/271130.271201,Parallelism in MuPAD,1997,Heckler,31,48
+10.1145/55595.55598,10.1145/55595.55598,Performance evaluation for multiprocessors programmed using monitors,1988,Lucier,,22-29
+10.1163/156939506779874590,10.1163/156939506779874590,Monotone algorithms for solving nonlinear monotone difference schemes of parabolic type in the canonical form,2006,Boglaev,14,247-266
+10.1260/174830108786231704,10.1260/174830108786231704,A Fast Navier Stokes Flow Simulation Tool Forimage Based CFD,2008,Hadri,2,527-556
+10.1364/josab.24.002406,10.1364/josab.24.002406,Fast full-wave analysis of large-scale three-dimensional photonic crystal devices,2007,Li,24,2406
+10.1515/jnum.2007.012,10.1515/jnum.2007.012,Overlapping additive Schwarz preconditioners for isotropic elliptic problems with degenerate coefficients,2007,Beuchler,15,
+10.1515/jnum.2008.013,10.1515/jnum.2008.013,Balancing waveform relaxation for age-structured populations in a multilayer environment,2008,Gerardo-Giorda,16,
+10.1515/rjnamm.2008.029,10.1515/rjnamm.2008.029,Advanced forms of functional a posteriori error estimates for elliptic problems,2008,Repin,23,
+10.1515/rnam.1993.8.4.341,10.1515/rnam.1993.8.4.341,Iterative grid methods for singularly perturbed elliptic equations degenerating into zero-order ones,1993,SHISHKIN,8,
+10.1515/rnam.1996.11.6.497,10.1515/rnam.1996.11.6.497,Preconditioning operators for grid parabolic problems,1996,LAEVSKY,11,
+10.2307/2008084,10.1090/s0025-5718-1986-0842125-3,The construction of preconditioners for elliptic problems by substructuring. I,1986,Bramble,47,103-134
+10.2307/2008246,10.1090/s0025-5718-1987-0890250-4,The construction of preconditioners for elliptic problems by substructuring. II,1987,Bramble,49,1-16
+10.2307/2008756,10.2307/2008756,"The Construction of Preconditioners for Elliptic Problems by Substructuring, III",1988,Bramble,51,415
+10.2307/2153480,10.1090/s0025-5718-1995-1297465-9,Balancing domain decomposition for mixed finite elements,1995,Cowsar,64,989-1015
+10.2478/v10006-007-0032-1,10.2478/v10006-007-0032-1,Analysis of Patch Substructuring Methods,2007,Gander,17,395-402
+10.2495/978-1-84564-100-9,10.2495/978-1-84564-100-9,Domain Decomposition Techniques for Boundary Elements,2007,,,
+10.2495/be07,10.2495/be07,Boundary Elements and Other Mesh Reduction Methods XXIX,2007,,,
+10.2495/be070021,10.2495/be070021,Non-overlapping domain decomposition scheme for the symmetric radial basis function meshless approach with double collocation at the sub-domain interfaces,2007,Power,I,13-22
+10.2495/be070151,10.2495/be070151,Parallelized iterative domain decomposition boundary element method for thermoelasticity,2007,Gámez,I,149-158
+10.2495/be080181,10.2495/be080181,Boundary element dual reciprocity method with overlapping sub-domains,2008,Thanh Tu,I,179-187
+10.3934/ipi.2010.4.523,10.3934/ipi.2010.4.523,A two-level domain decomposition method for image restoration,2010,Xu,4,523-545
+10.4064/bc81-0-4,10.4064/bc81-0-4,Numerical simulation of a viscoelastic fluid with a preconditioned Schwarz method,2008,Borges,,65-80
+10.4171/056-1/19,10.4171/056-1/19,Optimal algorithms for discretized partial differential equations,,Xu,,409-444
+10.4171/ifb/1,10.4171/ifb/1,Parallel algorithms for the solution of variational inequalities,1999,Lions,1,3-16
+10.4208/cicp.2009.v6.p342,10.4208/cicp.2009.v6.p342,A Preconditioned Recycling GMRES Solver for Stochastic Helmholtz Problems,2009,Jin,,342-353

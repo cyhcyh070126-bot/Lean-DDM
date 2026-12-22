@@ -1,0 +1,1812 @@
+key,year,kind,key_1998,relation,resolved_doi,title_candidate,candidate_year,title_check,issued,page_check,topics
+Schwarz:1890:GMA,1890,InBook,Schwarz:1890:GMA,title lead,,10.1007/978-3-642-50665-9,1890,absent,,,
+Poincare:1896:MNP,1896,Article,Poincare:1896:MNP,no crosswalk link,,,,absent,,,transmission
+Steklov:1901:GMS,1901,Book,Steklov:1901:GMS,no crosswalk link,,,,absent,,,
+Hardy:1934:I,1934,Book,Hardy:1934:I,no crosswalk link,,,,absent,,,
+Sobolev:1936:LST,1936,Article,Sobolev:1936:LST,no crosswalk link,,,,absent,,,Schwarz mechanics
+Bellman:1944:NIS,1944,Article,Bellman:1944:NIS,no crosswalk link,,,,absent,,,
+Hestenes:1956:CGM,1956,InProceedings,Hestenes:1956:CGM,title lead,,10.1090/psapm/006/0084178,1956,absent,,,iterative
+Morgenstern:1956:BAV,1956,Article,Morgenstern:1956:BAV,title lead,,10.1002/zamm.19560360711,1956,absent,,,
+Babuska:1957:SAP,1957,Article,Babuska:1957:SAP,no crosswalk link,,,,absent,,,Schwarz
+Babuska:1958:SAP,1958,Article,Babuska:1958:SAP,no crosswalk link,,,,absent,,,Schwarz
+Varga:1962:MIA,1962,Book,Varga:1962:MIA,no crosswalk link,,,,absent,,,
+Przemieniecki:1963:MSA,1963,Article,Przemieniecki:1963:MSA,title lead,,10.2514/3.1483,1963,absent,,,substructure
+Bramble:1966:SOF,1966,Article,Bramble:1966:SOF,no crosswalk link,,,,absent,,,
+Necas:1967:MDT,1967,Book,Necas:1967:MDT,no crosswalk link,,,,absent,,,
+Ilin:1969:PSC,1969,InBook,Ilin:1969:PSC,no crosswalk link,,,,absent,,,
+Schultz:1971:EBR,1971,Article,Schultz:1971:EBR,no crosswalk link,,,,absent,,,
+Lions:1972:NBV,1972,Book,Lions:1972:NBV,title lead,,10.1007/978-3-642-65161-8,1972,absent,,,
+Strang:1972:AFE,1972,Article,Strang:1972:AFE,no crosswalk link,,,,absent,,,inexact
+Bell:1973:NPS,1973,Book,Bell:1973:NPS,no crosswalk link,,,,absent,,,
+George:1973:NDR,1973,Article,George:1973:NDR,no crosswalk link,,,,absent,,,
+Strang:1973:AFE,1973,Book,Strang:1973:AFE,no crosswalk link,,,,absent,,,
+Schatz:1974:OCR,1974,Article,Schatz:1974:OCR,no crosswalk link,,,,absent,,,
+Raviart:1975:MFE,1975,InProceedings,Raviart:1975:MFE,no crosswalk link,,,,absent,,,
+Concus:1976:GCG,1976,InProceedings,Concus:1976:GCG,no crosswalk link,,,,absent,,,iterative
+Astrakhatsev:1978:MFD,1978,Article,Astrakhatsev:1978:MFD,no crosswalk link,,,,absent,,,
+Ciarlet:1978:FEM,1978,Book,Ciarlet:1978:FEM,no crosswalk link,,,,absent,,,
+Lions:1978:ISM,1978,Article,Lions:1978:ISM,no crosswalk link,,,,absent,,,Schwarz
+Glowinski:1979:NMF,1979,Article,Glowinski:1979:NMF,outside frozen index,10.1137/1021028,,,normalized match,1979,same start,
+Bjorstad:1980:NSB,1980,PhdThesis,Bjorstad:1980:NSB,no crosswalk link,,,,absent,,,
+Dinh:1980:ADD,1980,InCollection,,no crosswalk link,,,,absent,,,
+Chin:1981:PCD,1981,TechReport,,no crosswalk link,,,,absent,,,parallel
+Dryja:1981:ACM,1981,InProceedings,Dryja:1981:ACM,no crosswalk link,,,,absent,,,
+George:1981:CSL,1981,Book,George:1981:CSL,no crosswalk link,,,,absent,,,
+Dryja:1982:CMM,1982,Article,Dryja:1982:CMM,title lead,,10.1007/bf01399311,1982,absent,,,transmission
+Oden:1982:IMT,1982,Book,Oden:1982:IMT,no crosswalk link,,,,absent,,,
+Zavadskii:1982:MKR,1982,Book,,no crosswalk link,,,,absent,,,
+Dinh:1983:ASN,1983,InCollection,,no crosswalk link,,,,absent,,,inexact
+Eisenstat:1983:VIM,1983,Article,Eisenstat:1983:VIM,title lead,,10.1137/0720023,1983,absent,,,
+Feng:1983:FEM,1983,InProceedings,Feng:1983:FEM,no crosswalk link,,,,absent,,,
+Glowinski:1983:DDM,1983,Article,,identifier match,10.1016/0045-7825(83)90045-2,10.1016/0045-7825(83)90045-2,1983,normalized match,1983,same start,nonlinear
+Kuznetsov:1983:IMU,1983,InCollection,,no crosswalk link,,,,absent,,,evolution
+Bjorstad:1984:SEP,1984,InProceedings,Bjorstad:1984:SEP,title lead,,10.1016/b978-0-12-100560-3.50023-8,1984,absent,,,substructure
+Dihn:1984:SEP,1984,InProceedings,Dihn:1984:SEP,no crosswalk link,,,,absent,,,
+Dryja:1984:FEC,1984,Article,Dryja:1984:FEC,title lead,,10.1007/bf01410102,1984,absent,,,
+Egorov:1984:CRG,1984,Book,,no crosswalk link,,,,absent,,,
+Golub:1984:UPI,1984,InProceedings,Golub:1984:UPI,no crosswalk link,,,,absent,,,iterative
+Hackbusch:1984:LDC,1984,InProceedings,,no crosswalk link,,,,absent,,,
+Lappalainen:1984:PCN,1984,Article,,no crosswalk link,,,,absent,,,parallel
+McCormick:1984:FAC,1984,InProceedings,McCormick:1984:FAC,no crosswalk link,,,,absent,,,
+Nepomnyaschikh:1984:AMB,1984,TechReport,Nepomnyaschikh:1984:AMB,no crosswalk link,,,,absent,,,
+Widlund:1984:IME,1984,InProceedings,Widlund:1984:IME,no crosswalk link,,,,absent,,,substructure transmission
+Agapov:1985:PAR,1985,InCollection,,no crosswalk link,,,,absent,,,inexact
+Chan:1985:DDF,1985,TechReport,Chan:1985:DDF,no crosswalk link,,,,absent,,,
+Chan:1985:SPD,1985,TechReport,Chan:1985:SPD,no crosswalk link,,,,absent,,,iterative
+Glowinski:1985:FEL,1985,InCollection,,outside frozen index,10.1007/bfb0074529,,,inspect difference,,same start,nonlinear
+Grisvard:1985:EPN,1985,Book,Grisvard:1985:EPN,title lead,,10.1137/1.9781611972030,2011,absent,,,
+Gustafson:1985:PEE,1985,Article,,outside frozen index,10.1002/num.1690010205,,,normalized match,1985,same start,
+Kuznetsov:1985:MVP,1985,Book,,no crosswalk link,,,,absent,,,
+Matsokin:1985:SAM,1985,Article,Matsokin:1985:SAM,no crosswalk link,,,,absent,,,Schwarz
+Przemieniecki:1985:TMS,1985,Book,Przemieniecki:1985:TMS,no crosswalk link,,,,absent,,,
+Rodrigue:1985:IOI,1985,Article,,identifier match,10.1016/0167-8191(85)90003-1,10.1016/0167-8191(85)90003-1,1985,normalized match,1985,same start,Schwarz
+Trufanov:1985:MDD,1985,InCollection,,no crosswalk link,,,,absent,,,
+Yserentant:1985:HBF,1985,Article,Yserentant:1985:HBF,no crosswalk link,,,,absent,,,multilevel
+Agoshkov:1986:DDM,1986,InCollection,,no crosswalk link,,,,absent,,,
+Bespalov:1986:MRO,1986,Book,,no crosswalk link,,,,absent,,,
+Bjorstad:1986:IMS,1986,Article,Bjorstad:1986:IMS,title lead,,10.1137/0723075,1986,absent,,,substructure
+Bramble:1986:CPE,1986,Article,Bramble:1986:CPE,identifier match,10.1090/s0025-5718-1986-0842125-3,10.1090/s0025-5718-1986-0842125-3,1986,normalized match,1986,same start,substructure iterative
+Bramble:1986:IME,1986,Article,Bramble:1986:IME,title lead,,10.1090/s0025-5718-1986-0829613-0,1986,absent,,,substructure
+Dryja:1986:MDD,1986,InProceedings,Dryja:1986:MDD,no crosswalk link,,,,absent,,,
+Glowinski:1986:DMS,1986,InCollection,,no crosswalk link,,,,absent,,,
+Kuznetsov:1986:FCD,1986,InCollection,,no crosswalk link,,,,absent,,,
+Kuznetsov:1986:IMS,1986,InCollection,,no crosswalk link,,,,absent,,,
+Lebedev:1986:CM,1986,Book,Lebedev:1986:CM,no crosswalk link,,,,absent,,,
+Marchuk:1986:FDD,1986,Article,Marchuk:1986:FDD,no crosswalk link,,,,absent,,,
+McCormick:1986:FAC,1986,Article,McCormick:1986:FAC,no crosswalk link,,,,absent,,,
+Miellou:1986:IMP,1986,Article,,no crosswalk link,,,,absent,,,parallel
+Miki:1986:NSP,1986,Article,,outside frozen index,10.1016/0021-9991(86)90262-7,,,normalized match,1986,same start,overlap
+Nepomnyaschikh:1986:DDS,1986,PhdThesis,Nepomnyaschikh:1986:DDS,no crosswalk link,,,,absent,,,Schwarz inexact
+Saad:1986:GGM,1986,Article,Saad:1986:GGM,no crosswalk link,,,,absent,,,iterative
+Vassilevski:1986:MMS,1986,InCollection,,outside frozen index,10.1007/bfb0072654,,,normalized match,1986,same start,multilevel
+Yserentant:1986:HBG,1986,Article,Yserentant:1986:HBG,no crosswalk link,,,,absent,,,iterative multilevel
+Yserentant:1986:MLSa,1986,Article,Yserentant:1986:MLSa,title lead,,10.1007/bf01389538,1986,absent,,,multilevel
+Yserentant:1986:MLSb,1986,Article,Yserentant:1986:MLSb,no crosswalk link,,,,absent,,,multilevel
+Agoshkov:1987:ROD,1987,Article,,no crosswalk link,,,,absent,,,
+Bespalov:1987:FEM,1987,InCollection,,no crosswalk link,,,,absent,,,
+Bespalov:1987:RCC,1987,Article,,no crosswalk link,,,,absent,,,
+Bramble:1987:CPE,1987,Article,Bramble:1987:CPE,identifier match,10.1090/s0025-5718-1987-0890250-4,10.1090/s0025-5718-1987-0890250-4,1987,normalized match,1987,same start,substructure iterative
+Bramble:1987:PTI,1987,TechReport,Bramble:1987:PTI,no crosswalk link,,,,absent,,,iterative inexact
+Chan:1987:ADD,1987,InProceedings,Chan:1987:ADD,no crosswalk link,,,,absent,,,iterative
+Chan:1987:APD,1987,Article,Chan:1987:APD,outside frozen index,10.1137/0724029,,,normalized match,1987,same start,iterative
+Dryja:1987:AVS,1987,TechReport,Dryja:1987:AVS,no crosswalk link,,,,absent,,,Schwarz
+Gear:1987:SCP,1987,Article,,no crosswalk link,,,,absent,,,parallel
+Glowinski:1987:DDM,1987,TechReport,Glowinski:1987:DDM,no crosswalk link,,,,absent,,,
+Glowinski:1987:NMN,1987,InCollection,,no crosswalk link,,,,absent,,,nonlinear
+Gonzalez:1987:DDE,1987,Article,,outside frozen index,10.1016/0167-8191(87)90022-6,,,normalized match,1987,same start,transmission
+Hart:1987:AMA,1987,TechReport,Hart:1987:AMA,no crosswalk link,,,,absent,,,multilevel parallel
+Johnson:1987:NSP,1987,Book,Johnson:1987:NSP,no crosswalk link,,,,absent,,,
+Kang:1987:PAD,1987,InCollection,,outside frozen index,10.1007/bfb0078540,,,normalized match,1987,same start,parallel
+Keyes:1987:CDD,1987,Article,Keyes:1987:CDD,outside frozen index,10.1137/0908020,,,normalized match,1987,same start,parallel
+Kuznetsov:1987:DDM,1987,Article,,no crosswalk link,,,,absent,,,evolution
+Lee:1987:FPS,1987,TechReport,,no crosswalk link,,,,absent,,,
+Mastin:1987:IFD,1987,InProceedings,,outside frozen index,10.1016/0377-0427(87)90148-8,,,normalized match,1987,same start,
+Quarteroni:1987:DDT,1987,Article,,outside frozen index,10.1007/bf02575820,,,normalized match,1987,same start,
+Takagi:1987:NAE,1987,Article,,no crosswalk link,,,,absent,,,overlap
+White:1987:MPI,1987,InProceedings,,outside frozen index,10.1016/0045-7825(87)90057-0,,,normalized match,1987,same start,parallel
+Widlund:1987:ETF,1987,InProceedings,Widlund:1987:ETF,title lead,,10.1007/978-3-322-85997-6_11,1987,absent,,,
+Zanolli:1987:DDA,1987,Article,,identifier match,10.1007/bf02679107,10.1007/bf02679107,1987,normalized match,1987,same start,
+Zhao:1987:MTF,1987,Article,,no crosswalk link,,,,absent,,,
+Agapov:1988:SVD,1988,Article,,no crosswalk link,,,,absent,,,
+Agoshkov:1988:NRM,1988,InCollection,,no crosswalk link,,,,absent,,,
+Agoshkov:1988:PSO,1988,InProceedings,Agoshkov:1988:PSO,no crosswalk link,,,,absent,,,substructure
+Agoshkov:1988:SUA,1988,Book,,no crosswalk link,,,,absent,,,
+Axelsson:1988:BPD,1988,Article,,outside frozen index,10.1016/0377-0427(88)90343-3,,,normalized match,1988,same start,iterative
+Bank:1988:HBM,1988,Article,Bank:1988:HBM,title lead,,10.1007/bf01462238,1988,absent,,,multilevel
+Bjorstad:1988:IMS,1988,InProceedings,Bjorstad:1988:IMS,no crosswalk link,,,,absent,,,substructure mechanics
+Boulbrachene:1988:MFE,1988,InCollection,,no crosswalk link,,,,absent,,,
+Bourgat:1988:FVA,1988,Article,,no crosswalk link,,,,absent,,,
+Bramble:1988:CPE,1988,Article,Bramble:1988:CPE,parallel identifiers,10.2307/2008756,10.1090/s0025-5718-1988-0935071-x,1988,normalized match,1988,same start,substructure iterative
+Bramble:1988:PTE,1988,Article,Bramble:1988:PTE,no crosswalk link,,,,absent,,,iterative
+Brezzi:1988:SMF,1988,InCollection,,no crosswalk link,,,,absent,,,
+Buleev:1988:MMD,1988,InCollection,,no crosswalk link,,,,absent,,,
+Canuto:1988:SAS,1988,Article,Canuto:1988:SAS,title lead,,10.1137/0725003,1988,absent,,,Schwarz
+Chan:1988:ADD,1988,TechReport,Chan:1988:ADD,no crosswalk link,,,,absent,,,iterative
+Chan:1988:DDA,1988,Article,,no crosswalk link,,,,absent,,,
+Chan:1988:DDI,1988,TechReport,Chan:1988:DDI,no crosswalk link,,,,absent,,,transmission iterative
+Chan:1988:SSO,1988,TechReport,Chan:1988:SSO,no crosswalk link,,,,absent,,,Schwarz overlap
+Chen:1988:SDD,1988,TechReport,,no crosswalk link,,,,absent,,,
+Dinh:1988:CVI,1988,InCollection,,no crosswalk link,,,,absent,,,
+Dryja:1988:MDD,1988,InProceedings,Dryja:1988:MDD,no crosswalk link,,,,absent,,,
+Ewing:1988:LRT,1988,TechReport,Ewing:1988:LRT,no crosswalk link,,,,absent,,,
+Funaro:1988:DDM,1988,Article,,identifier match,10.1007/bf01398883,,,inspect difference,1987,same start,inexact
+Funaro:1988:IPI,1988,Article,,identifier match,10.1137/0725069,10.1137/0725069,1988,normalized match,1988,same start,transmission
+Gallopoulos:1988:BID,1988,TechReport,,no crosswalk link,,,,absent,,,multilevel
+Gianni:1988:GBP,1988,Article,,no crosswalk link,,,,absent,,,
+Glowinski:1988:DDMb,1988,InProceedings,Glowinski:1988:DDMb,no crosswalk link,,,,absent,,,
+Gropp:1988:CPI,1988,Article,,outside frozen index,10.1137/0909020,,,normalized match,1988,same start,parallel
+Hagstrom:1988:NED,1988,Article,,identifier match,10.1016/0893-9659(88)90097-3,10.1016/0893-9659(88)90097-3,1988,normalized match,1988,same start,nonlinear
+Hughes:1988:FVE,1988,InProceedings,Hughes:1988:FVE,no crosswalk link,,,,absent,,,iterative nonlinear mechanics
+Khoromskii:1988:KZMa,1988,Book,,no crosswalk link,,,,absent,,,
+Khoromskii:1988:KZMb,1988,Book,,no crosswalk link,,,,absent,,,
+Knyazev:1988:MIM,1988,Book,,no crosswalk link,,,,absent,,,
+Kuznetsov:1988:DDM,1988,Article,,no crosswalk link,,,,absent,,,
+Kuznetsov:1988:MMD,1988,InCollection,,no crosswalk link,,,,absent,,,multilevel
+Kvarteroni:1988:DDM,1988,InCollection,,no crosswalk link,,,,absent,,,
+Lai:1988:FEU,1988,Article,,no crosswalk link,,,,absent,,,
+Lazarov:1988:SEP,1988,InCollection,,no crosswalk link,,,,absent,,,iterative multilevel
+Lions:1988:SAM,1988,InProceedings,Lions:1988:SAM,no crosswalk link,,,,absent,,,Schwarz
+Lucier:1988:PEM,1988,Article,,outside frozen index,10.1145/55595.55598,,,normalized match,1988,same start,
+Marinescu:1988:NAL,1988,TechReport,,no crosswalk link,,,,absent,,,
+Marini:1988:IPD,1988,InCollection,,no crosswalk link,,,,absent,,,
+Matsokin:1988:NST,1988,Article,,no crosswalk link,,,,absent,,,
+Meurant:1988:DDM,1988,Article,,no crosswalk link,,,,absent,,,parallel
+Meurant:1988:DDP,1988,Article,,outside frozen index,10.1007/bf02575749,,,normalized match,1988,same start,iterative
+Mierendorff:1988:PMM,1988,InCollection,,no crosswalk link,,,,absent,,,multilevel parallel
+Nicolaides:1988:IME,1988,InCollection,,no crosswalk link,,,,absent,,,
+Overton:1988:MME,1988,Article,Overton:1988:MME,no crosswalk link,,,,absent,,,
+Papamichael:1988:DDM,1988,Article,,outside frozen index,10.1016/0893-9659(88)90092-4,,,normalized match,1988,same start,
+Pasciak:1988:DDPa,1988,InProceedings,Pasciak:1988:DDP,no crosswalk link,,,,absent,,,iterative
+Pasciak:1988:DDPb,1988,InProceedings,,no crosswalk link,,,,absent,,,iterative
+Pierce:1988:TLP,1988,InCollection,,no crosswalk link,,,,absent,,,iterative
+Quarteroni:1988:DDP,1988,Article,,identifier match,10.1007/bf01066482,10.1007/bf01066482,1988,normalized match,1988,same start,iterative
+Quarteroni:1988:PAC,1988,Article,,outside frozen index,10.1007/bf02575748,,,normalized match,1988,same start,parallel
+Raju:1988:FFD,1988,Article,,no crosswalk link,,,,absent,,,
+Scroggs:1988:SPP,1988,TechReport,,no crosswalk link,,,,absent,,,evolution
+Temam:1988:SSF,1988,InCollection,,no crosswalk link,,,,absent,,,
+Tezduyar:1988:EEI,1988,InProceedings,Tezduyar:1988:EEI,no crosswalk link,,,,absent,,,
+Wait:1988:FEA,1988,InCollection,,no crosswalk link,,,,absent,,,parallel
+Wait:1988:PPF,1988,Article,,no crosswalk link,,,,absent,,,iterative
+Widlund:1988:CSD,1988,TechReport,Widlund:1988:CSD,no crosswalk link,,,,absent,,,
+Widlund:1988:ISMa,1988,InProceedings,Widlund:1988:ISMa,no crosswalk link,,,,absent,,,substructure
+Widlund:1988:ISMb,1988,InProceedings,Widlund:1988:ISMb,no crosswalk link,,,,absent,,,substructure
+Aboulaich:1989:IMS,1989,InProceedings,,outside frozen index,10.1016/0045-7825(89)90032-7,,,normalized match,1989,same start,
+Agoshkov:1989:DDM,1989,InCollection,,no crosswalk link,,,,absent,,,
+Agoshkov:1989:SUA,1989,Book,,no crosswalk link,,,,absent,,,
+Anonymous:1989:MS,1989,Book,,no crosswalk link,,,,absent,,,
+Babuska:1989:PSS,1989,Article,Babuska:1989:PSS,no crosswalk link,,,,absent,,,
+Bernardi:1989:ARS,1989,Article,,outside frozen index,10.1016/0168-9274(89)90053-6,,,normalized match,1989,same start,inexact
+Berry:1989:ADC,1989,TechReport,,no crosswalk link,,,,absent,,,
+Bjorstad:1989:MAS,1989,InProceedings,Bjorstad:1989:MAS,no crosswalk link,,,,absent,,,Schwarz
+Bjorstad:1989:OON,1989,Article,Bjorstad:1989:OON,title lead,,10.1137/0910063,1989,absent,,,overlap
+Boergers:1989:DDL,1989,Article,Boergers:1989:DDL,no crosswalk link,,,,absent,,,
+Boergers:1989:NDD,1989,Article,Boergers:1989:NDD,no crosswalk link,,,,absent,,,transmission inexact
+Borgers:1989:DDL,1989,Article,,no crosswalk link,,,,absent,,,
+Borgers:1989:NDD,1989,Article,,no crosswalk link,,,,absent,,,transmission inexact
+Bourgat:1989:VFA,1989,InProceedings,Bourgat:1989:VFA,no crosswalk link,,,,absent,,,
+Bramble:1989:CPE,1989,Article,Bramble:1989:CPE,title lead,,10.1090/s0025-5718-1989-0970699-3,1989,absent,,,substructure iterative
+Brezzi:1989:PDR,1989,Article,,outside frozen index,10.1002/num.1690050304,,,normalized match,1989,same start,parallel
+Buleev:1989:ISD,1989,InCollection,,no crosswalk link,,,,absent,,,
+Cai:1989:SDD,1989,PhdThesis,Cai:1989:SDD,no crosswalk link,,,,absent,,,evolution
+Chan:1989:DDA,1989,InCollection,,no crosswalk link,,,,absent,,,
+Chan:1989:IPD,1989,TechReport,Chan:1989:IPD,no crosswalk link,,,,absent,,,transmission iterative
+Chan:1989:SCD,1989,Article,,outside frozen index,10.1016/0168-9274(89)90054-8,,,normalized match,1989,same start,
+Chen:1989:DDM,1989,TechReport,,no crosswalk link,,,,absent,,,mechanics
+Demaret:1989:NSS,1989,InCollection,,no crosswalk link,,,,absent,,,iterative
+Demaret:1989:TCS,1989,Article,,outside frozen index,10.1016/0168-9274(89)90057-3,,,normalized match,1989,same start,iterative
+Dong:1989:DPD,1989,InProceedings,,no crosswalk link,,,,absent,,,parallel
+Dryja:1989:ASA,1989,InProceedings,Dryja:1989:ASA,no crosswalk link,,,,absent,,,Schwarz
+Dryja:1989:OAI,1989,InProceedings,Dryja:1989:OAI,no crosswalk link,,,,absent,,,
+Dryja:1989:SDD,1989,InProceedings,Dryja:1989:SDD,title lead,,10.1016/b978-0-12-407475-0.50022-x,1990,absent,,,
+Duff:1989:EOP,1989,Article,,outside frozen index,10.1007/bf01932738,,,normalized match,1989,same start,iterative
+Ewing:1989:DDT,1989,InProceedings,Ewing:1989:DDT,no crosswalk link,,,,absent,,,
+Ewing:1989:PCG,1989,Article,,outside frozen index,10.1007/bf01932749,,,normalized match,1989,same start,iterative
+Gazdag:1989:CCS,1989,Article,,no crosswalk link,,,,absent,,,
+Golub:1989:MC,1989,Book,Golub:1989:MC,no crosswalk link,,,,absent,,,
+Gottlieb:1989:PPD,1989,Article,,outside frozen index,10.1007/bf01060991,,,normalized match,1989,same start,parallel
+Greenbaum:1989:CLS,1989,Article,,outside frozen index,10.1007/bf01396343,,,normalized match,1989,same start,
+Greenbaum:1989:PPC,1989,Article,Greenbaum:1989:PPC,outside frozen index,10.1016/0010-4655(89)90167-7,,,normalized match,1989,same start,iterative parallel
+Gropp:1989:DDP,1989,Article,Gropp:1989:DDP,no crosswalk link,,,,absent,,,parallel
+Ilin:1989:PSM,1989,Book,,no crosswalk link,,,,absent,,,
+Keyes:1989:DDL,1989,TechReport,Keyes:1989:DDL,no crosswalk link,,,,absent,,,
+Keyes:1989:DDT,1989,InCollection,,no crosswalk link,,,,absent,,,
+Kolotilina:1989:BSP,1989,Article,Kolotilina:1989:BSP,no crosswalk link,,,,absent,,,iterative
+Kopriva:1989:DDB,1989,Article,,outside frozen index,10.1016/0168-9274(89)90059-7,,,normalized match,1989,same start,
+Kuznetsov:1989:AMD,1989,Article,,no crosswalk link,,,,absent,,,multilevel
+Kuznetsov:1989:DDM,1989,InCollection,,no crosswalk link,,,,absent,,,
+Kuznetsov:1989:MDDa,1989,InProceedings,,outside frozen index,10.1016/0045-7825(89)90023-6,,,normalized match,1989,same start,multilevel
+Kuznetsov:1989:MDDb,1989,InProceedings,,no crosswalk link,,,,absent,,,
+Kuznetsov:1989:MDDc,1989,Article,Kuznetsov:1989:MDD,no crosswalk link,,,,absent,,,multilevel
+Kuznetsov:1989:MMD,1989,Book,,no crosswalk link,,,,absent,,,
+Lapin:1989:MDO,1989,Book,,no crosswalk link,,,,absent,,,
+Liang:1989:NDD,1989,Article,,no crosswalk link,,,,absent,,,nonmatching
+Lions:1989:SAM,1989,InProceedings,Lions:1989:SAM,no crosswalk link,,,,absent,,,Schwarz
+Lu:1989:PAV,1989,InCollection,,no crosswalk link,,,,absent,,,parallel
+Lu:1989:SDD,1989,InCollection,,no crosswalk link,,,,absent,,,
+Mandel:1989:BDS,1989,TechReport,Mandel:1989:BDS,no crosswalk link,,,,absent,,,iterative
+Mandel:1989:EDD,1989,TechReport,Mandel:1989:EDD,no crosswalk link,,,,absent,,,iterative
+Mandel:1989:ISEa,1989,InProceedings,Mandel:1989:ISEa,no crosswalk link,,,,absent,,,
+Mandel:1989:ISEb,1989,InProceedings,Mandel:1989:ISEb,no crosswalk link,,,,absent,,,multilevel
+Marchuk:1989:DDM,1989,Book,,title lead,,10.1007/978-88-470-5522-3_18,2014,absent,,,
+Marchuk:1989:MVM,1989,Book,,no crosswalk link,,,,absent,,,
+Marini:1989:RPD,1989,Article,,title lead,,10.1007/bf01398917,1989,absent,,,
+Mathew:1989:DDI,1989,PhdThesis,Mathew:1989:DDI,no crosswalk link,,,,absent,,,
+Matsokin:1989:UBM,1989,Article,,no crosswalk link,,,,absent,,,
+McCormick:1989:MAM,1989,Book,McCormick:1989:MAM,title lead,,10.1137/1.9781611971026,1989,absent,,,multilevel
+McCormick:1989:MAS,1989,InProceedings,,no crosswalk link,,,,absent,,,multilevel
+Meurant:1989:DDM,1989,InCollection,,no crosswalk link,,,,absent,,,parallel
+Mroz:1989:DDM,1989,Article,,no crosswalk link,,,,absent,,,
+Ong:1989:HBP,1989,TechReport,Ong:1989:HBP,no crosswalk link,,,,absent,,,iterative multilevel
+Oswald:1989:EHB,1989,TechReport,Oswald:1989:EHB,no crosswalk link,,,,absent,,,multilevel
+Oswald:1989:IHS,1989,TechReport,Oswald:1989:IHS,no crosswalk link,,,,absent,,,multilevel
+Papamichael:1989:NCM,1989,InProceedings,,outside frozen index,10.1016/0377-0427(89)90321-x,,,normalized match,1989,same start,
+Quarteroni:1989:DDA,1989,InProceedings,Quarteroni:1989:DDA,no crosswalk link,,,,absent,,,
+Quarteroni:1989:ISN,1989,InCollection,,no crosswalk link,,,,absent,,,
+Rodrigue:1989:CCA,1989,Article,,outside frozen index,10.1007/bf01409781,,,normalized match,1989,same start,Schwarz
+Roeck:1989:LPD,1989,TechReport,Roeck:1989:LPD,no crosswalk link,,,,absent,,,iterative
+Rogers:1989:PDT,1989,Article,,no crosswalk link,,,,absent,,,
+Shakib:1989:EEA,1989,InCollection,,no crosswalk link,,,,absent,,,
+Shakib:1989:MEG,1989,InProceedings,,outside frozen index,10.1016/0045-7825(89)90040-6,,,normalized match,1989,same start,iterative
+Smelov:1989:FIP,1989,Article,,no crosswalk link,,,,absent,,,inexact
+Succi:1989:FCP,1989,Article,,outside frozen index,10.1007/bf01061266,,,normalized match,1989,same start,parallel
+Widlund:1989:ISE,1989,InProceedings,Widlund:1989:ISE,no crosswalk link,,,,absent,,,
+Widlund:1989:OIR,1989,InProceedings,Widlund:1989:OIR,no crosswalk link,,,,absent,,,
+Widlund:1989:RCC,1989,TechReport,Widlund:1989:RCC,no crosswalk link,,,,absent,,,Schwarz
+Widlund:1989:SDD,1989,Article,Widlund:1989:SDD,no crosswalk link,,,,absent,,,
+Wu:1989:DDT,1989,InProceedings,,outside frozen index,10.1016/0377-0427(89)90351-8,,,normalized match,1989,same start,
+Xu:1989:TMM,1989,PhdThesis,Xu:1989:TMM,no crosswalk link,,,,absent,,,multilevel
+Zampieri:1989:IMD,1989,Article,,outside frozen index,10.1007/bf02576507,,,normalized match,1989,same start,inexact
+Abdulaev:1990:DDM,1990,InCollection,,no crosswalk link,,,,absent,,,
+Agoshkov:1990:ASD,1990,InCollection,,no crosswalk link,,,,absent,,,
+Agoshkov:1990:GSA,1990,Article,,no crosswalk link,,,,absent,,,Schwarz
+Agoshkov:1990:MRO,1990,Book,,no crosswalk link,,,,absent,,,
+Agoshkov:1990:SUV,1990,Book,,no crosswalk link,,,,absent,,,
+Agoshkov:1990:VAD,1990,Article,,no crosswalk link,,,,absent,,,
+Anonymous:1990:SJN,1990,Book,,no crosswalk link,,,,absent,,,
+Baber:1990:HAD,1990,TechReport,,no crosswalk link,,,,absent,,,parallel
+Bank:1990:PSP,1990,Book,Bank:1990:PSP,no crosswalk link,,,,absent,,,
+Bernardi:1990:RPT,1990,Article,Bernardi:1990:RPT,no crosswalk link,,,,absent,,,
+Bjorstad:1990:PDD,1990,InProceedings,Bjorstad:1990:PDD,no crosswalk link,,,,absent,,,parallel
+Borgers:1990:FED,1990,Article,Borgers:1990:FED,no crosswalk link,,,,absent,,,
+Bourquin:1990:ACS,1990,Article,,outside frozen index,10.1007/bf01385608,,,normalized match,1990,same start,
+Bramble:1990:DDM,1990,TechReport,Bramble:1990:DDM,no crosswalk link,,,,absent,,,
+Bramble:1990:DDT,1990,Article,,no crosswalk link,,,,absent,,,
+Bramble:1990:PMP,1990,Article,Bramble:1990:PMP,title lead,,10.1090/s0025-5718-1990-1023042-6,1990,absent,,,iterative multilevel parallel
+Bramley:1990:DDP,1990,TechReport,,no crosswalk link,,,,absent,,,parallel
+Buleev:1990:PRA,1990,Book,,no crosswalk link,,,,absent,,,
+Cai:1990:ASA,1990,InProceedings,Cai:1990:ASA,no crosswalk link,,,,absent,,,Schwarz
+Cai:1990:CRE,1990,TechReport,Cai:1990:CRE,no crosswalk link,,,,absent,,,
+Coron:1990:ECA,1990,Article,,outside frozen index,10.1080/00411459008260825,,,normalized match,1990,same start,
+Despres:1990:DDP,1990,Article,,no crosswalk link,,,,absent,,,
+Deville:1990:CCS,1990,Article,,outside frozen index,10.1016/0045-7825(90)90012-b,,,normalized match,1990,same start,
+Dostal:1990:PPD,1990,Article,,no crosswalk link,,,,absent,,,iterative
+Dryja:1990:TUT,1990,InProceedings,Dryja:1990:TUT,no crosswalk link,,,,absent,,,
+Frank:1990:ECM,1990,MastersThesis,,no crosswalk link,,,,absent,,,parallel
+Frank:1990:EEP,1990,TechReport,,no crosswalk link,,,,absent,,,
+Gaier:1990:MLQ,1990,Article,,no crosswalk link,,,,absent,,,
+Glowinski:1990:ADD,1990,InProceedings,Glowinski:1990:ADD,no crosswalk link,,,,absent,,,multilevel
+Haase:1990:NADa,1990,TechReport,Haase:1990:NAD,no crosswalk link,,,,absent,,,transmission
+Haase:1990:NADb,1990,InCollection,,no crosswalk link,,,,absent,,,transmission
+Huang:1990:UFD,1990,Article,,no crosswalk link,,,,absent,,,
+Hvidsten:1990:PFE,1990,TechReport,Hvidsten:1990:PFE,no crosswalk link,,,,absent,,,parallel
+Ilin:1990:CMM,1990,Book,,no crosswalk link,,,,absent,,,
+Kang:1990:DDM,1990,Article,,no crosswalk link,,,,absent,,,
+Karageorghis:1990:EDM,1990,Article,,outside frozen index,10.1016/0377-0427(90)90364-6,,,normalized match,1990,same start,
+Keyes:1990:DDT,1990,Article,Keyes:1990:DDT,no crosswalk link,,,,absent,,,parallel
+Khoromsky:1990:DDM,1990,Article,,no crosswalk link,,,,absent,,,nonlinear
+Kiss:1990:IMN,1990,Article,,no crosswalk link,,,,absent,,,substructure
+Konshin:1990:OMD,1990,InCollection,,no crosswalk link,,,,absent,,,multilevel
+Korshiya:1990:DMS,1990,Article,,no crosswalk link,,,,absent,,,
+Kuznetsov:1990:CMP,1990,Book,,no crosswalk link,,,,absent,,,
+Kuznetsov:1990:DDMa,1990,InCollection,,no crosswalk link,,,,absent,,,parallel
+Kuznetsov:1990:DDMb,1990,InCollection,,no crosswalk link,,,,absent,,,
+Kuznetsov:1990:MLD,1990,Article,,no crosswalk link,,,,absent,,,multilevel
+Kuznetsov:1990:MMP,1990,Article,,no crosswalk link,,,,absent,,,multilevel mechanics
+Landriani:1990:MSC,1990,Article,,outside frozen index,10.1007/bf01385635,,,normalized match,1990,same start,
+Liang:1990:NDD,1990,Article,,no crosswalk link,,,,absent,,,nonmatching
+Lions:1990:SAM,1990,InProceedings,Lions:1990:SAM,no crosswalk link,,,,absent,,,Schwarz overlap
+Mandel:1990:HPP,1990,InProceedings,Mandel:1990:HPP,no crosswalk link,,,,absent,,,iterative multilevel
+Mandel:1990:ISS,1990,Article,Mandel:1990:ISS,no crosswalk link,,,,absent,,,substructure
+Mandel:1990:TLD,1990,Article,Mandel:1990:TLD,no crosswalk link,,,,absent,,,iterative
+Mansfield:1990:CGS,1990,Article,,outside frozen index,10.1137/0727094,,,normalized match,1990,same start,iterative
+Meyer:1990:PPC,1990,Article,,outside frozen index,10.1007/bf02250634,,,normalized match,1990,same start,iterative inexact parallel
+Morandi:1990:CMI,1990,Article,,no crosswalk link,,,,absent,,,
+Nepomnyashchikh:1990:MRO,1990,Book,,no crosswalk link,,,,absent,,,
+Neta:1990:DDM,1990,TechReport,,no crosswalk link,,,,absent,,,
+Oswald:1990:DNS,1990,Article,Oswald:1990:DNS,no crosswalk link,,,,absent,,,inexact nonlinear
+Oswald:1990:FSR,1990,Article,Oswald:1990:FSR,title lead,,10.4171/zaa/380,1990,absent,,,inexact
+Papamichael:1990:NPD,1990,InCollection,,outside frozen index,10.1007/bfb0087905,,,normalized match,1990,same start,
+Perkins:1990:DDM,1990,Article,,no crosswalk link,,,,absent,,,
+Phillips:1990:SDD,1990,InCollection,,no crosswalk link,,,,absent,,,
+Quarteroni:1990:DDG,1990,InProceedings,,no crosswalk link,,,,absent,,,
+Quarteroni:1990:DDM,1990,Article,,outside frozen index,10.1137/0911058,,,normalized match,1990,same start,inexact
+Shao:1990:SDD,1990,Article,,no crosswalk link,,,,absent,,,
+Smith:1990:DDAa,1990,PhdThesis,Smith:1990:DDAb,no crosswalk link,,,,absent,,,mechanics
+Smith:1990:DDAb,1990,Article,Smith:1990:DDAa,outside frozen index,10.1137/0911069,,,normalized match,1990,same start,multilevel
+Vabishchevich:1990:IMD,1990,Article,,no crosswalk link,,,,absent,,,overlap
+Vasilevskii:1990:DDM,1990,InCollection,,no crosswalk link,,,,absent,,,inexact
+Yserentant:1990:TPB,1990,Article,Yserentant:1990:TPB,title lead,,10.1007/bf01385617,1990,absent,,,iterative multilevel
+Agoshkov:1991:DDM,1991,InCollection,,no crosswalk link,,,,absent,,,
+Babuska:1991:EPV,1991,Article,Babuska:1991:EPV,no crosswalk link,,,,absent,,,iterative
+BacchelliMontefusco:1991:DDM,1991,Article,,no crosswalk link,,,,absent,,,inexact parallel
+Bjorstad:1991:PDD,1991,InCollection,,no crosswalk link,,,,absent,,,parallel
+Bjorstad:1991:SSO,1991,Article,Bjorstad:1991:SSO,no crosswalk link,,,,absent,,,parallel
+Bramble:1991:CEM,1991,Article,Bramble:1991:CEM,title lead,,10.1090/s0025-5718-1991-1079008-4,1991,absent,,,multilevel
+Bramble:1991:CEP,1991,Article,Bramble:1991:CEP,title lead,,10.1090/s0025-5718-1991-1090464-8,1991,absent,,,
+Bramble:1991:ISN,1991,TechReport,Bramble:1991:ISN,title lead,,10.1090/s0025-5718-1993-1146834-4,1993,absent,,,
+Bramble:1991:NEM,1991,TechReport,Bramble:1991:NEM,no crosswalk link,,,,absent,,,multilevel
+Bramble:1991:SEW,1991,Article,Bramble:1991:SEW,title lead,,10.2307/2008391,1991,absent,,,
+Bramley:1991:DDP,1991,Article,,outside frozen index,10.1016/0168-9274(91)90071-7,,,normalized match,1991,same start,parallel
+Bramley:1991:SOD,1991,TechReport,,no crosswalk link,,,,absent,,,multilevel
+Bruch:1991:MDD,1991,InCollection,,no crosswalk link,,,,absent,,,
+Cai:1991:ASA,1991,Article,Cai:1991:ASA,no crosswalk link,,,,absent,,,Schwarz evolution
+Carlenzoli:1991:DDA,1991,Article,,outside frozen index,10.1142/s0218202591000253,,,normalized match,1991,same start,inexact
+Chan:1991:APT,1991,InProceedings,Chan:1991:APT,no crosswalk link,,,,absent,,,transmission
+Chan:1991:DDI,1991,Article,,outside frozen index,10.1016/0168-9274(91)90072-8,,,normalized match,1991,same start,transmission iterative
+Chan:1991:EDD,1991,Article,,no crosswalk link,,,,absent,,,transmission
+Chan:1991:GRC,1991,Article,,no crosswalk link,,,,absent,,,
+Cottet:1991:PGD,1991,InCollection,,no crosswalk link,,,,absent,,,
+Cowsar:1991:PDDb,1991,InProceedings,Cowsar:1991:PDD,no crosswalk link,,,,absent,,,parallel
+Dannevik:1991:CMM,1991,InProceedings,,no crosswalk link,,,,absent,,,
+Dawson:1991:DDM,1991,InProceedings,Dawson:1991:DDM,no crosswalk link,,,,absent,,,evolution
+Dawson:1991:FDD,1991,Article,,no crosswalk link,,,,absent,,,
+DeRoeck:1991:ATL,1991,InProceedings,Roeck:1991:ATL,no crosswalk link,,,,absent,,,iterative
+DeRoeck:1991:ROM,1991,PhdThesis,Roeck:1991:ROM,no crosswalk link,,,,absent,,,mechanics
+Despres:1991:MDD,1991,Book,,no crosswalk link,,,,absent,,,evolution
+Donato:1991:IMS,1991,PhdThesis,Donato:1991:IMS,no crosswalk link,,,,absent,,,
+Dorr:1991:DDP,1991,Article,,outside frozen index,10.1016/0168-9274(91)90073-9,,,normalized match,1991,same start,iterative
+Douglas:1991:TAD,1991,Article,,outside frozen index,10.1016/0168-9274(91)90074-a,,,normalized match,1991,same start,
+Dryja:1991:MAM,1991,InProceedings,Dryja:1991:MAM,no crosswalk link,,,,absent,,,multilevel
+Dryja:1991:SMP,1991,InProceedings,Dryja:1991:SMP,no crosswalk link,,,,absent,,,substructure evolution
+Ewing:1991:ADD,1991,Article,,outside frozen index,10.1016/0168-9274(91)90075-b,,,normalized match,1991,same start,
+Ewing:1991:ASA,1991,TechReport,Ewing:1991:ASA,no crosswalk link,,,,absent,,,Schwarz
+Freund:1991:ISL,1991,InBook,Freund:1991:ISL,no crosswalk link,,,,absent,,,
+Georgiev:1991:DDM,1991,InCollection,,no crosswalk link,,,,absent,,,
+Goovaerts:1991:ESD,1991,Article,,outside frozen index,10.1016/0168-9274(91)90076-c,,,normalized match,1991,same start,iterative
+Gropp:1991:PDD,1991,InProceedings,Gropp:1991:PDD,no crosswalk link,,,,absent,,,nonlinear parallel
+Haase:1991:ADDa,1991,Article,,outside frozen index,10.1007/bf02253431,,,normalized match,1991,same start,transmission inexact
+Haase:1991:ADDb,1991,Article,,outside frozen index,10.1007/bf02253432,,,normalized match,1991,same start,transmission inexact
+Haase:1991:UMP,1991,InCollection,,no crosswalk link,,,,absent,,,iterative multilevel
+Hackbusch:1991:FDM,1991,TechReport,Hackbusch:1991:FDM,no crosswalk link,,,,absent,,,Schwarz
+Hu:1991:PSE,1991,Article,,no crosswalk link,,,,absent,,,iterative
+Ilin:1991:AIF,1991,Article,,no crosswalk link,,,,absent,,,inexact
+Jung:1991:AMM,1991,Article,,no crosswalk link,,,,absent,,,multilevel
+Kamenetskii:1991:BEP,1991,Article,,no crosswalk link,,,,absent,,,
+Kamenetskii:1991:DAB,1991,Article,,no crosswalk link,,,,absent,,,
+Kiss:1991:PDD,1991,InCollection,,no crosswalk link,,,,absent,,,transmission iterative
+Kojima:1991:IMF,1991,InCollection,,no crosswalk link,,,,absent,,,
+Kolodziej:1991:DDB,1991,InCollection,,no crosswalk link,,,,absent,,,
+Kuznetsov:1991:MDD,1991,Article,,no crosswalk link,,,,absent,,,
+Kuznetsov:1991:ODD,1991,InProceedings,Kuznetsov:1991:ODD,no crosswalk link,,,,absent,,,overlap
+Lu:1991:PAV,1991,Article,,no crosswalk link,,,,absent,,,parallel
+Mandel:1991:DDP,1991,Article,Mandel:1991:DDP,outside frozen index,10.1016/0168-9274(91)90077-d,,,normalized match,1991,same start,iterative
+Marchuk:1991:VPS,1991,Book,,no crosswalk link,,,,absent,,,
+Meddahi:1991:DDM,1991,InProceedings,,no crosswalk link,,,,absent,,,evolution
+Meurant:1991:DDM,1991,Article,,outside frozen index,10.1016/0168-9274(91)90078-e,,,normalized match,1991,same start,evolution
+Meurant:1991:NED,1991,InProceedings,Meurant:1991:NED,no crosswalk link,,,,absent,,,evolution parallel
+Miellou:1991:SDM,1991,InCollection,,no crosswalk link,,,,absent,,,overlap parallel
+Nepomnyaschikh:1991:ADD,1991,InProceedings,Nepomnyaschikh:1991:ADD,no crosswalk link,,,,absent,,,
+Nepomnyaschikh:1991:ETC,1991,TechReport,Nepomnyaschikh:1991:ETC,no crosswalk link,,,,absent,,,
+NKaoua:1991:SNR,1991,Article,,no crosswalk link,,,,absent,,,nonlinear
+Oswald:1991:BPP,1991,TechReport,Oswald:1991:BPP,no crosswalk link,,,,absent,,,iterative
+Oswald:1991:DNE,1991,InProceedings,Oswald:1991:DNE,no crosswalk link,,,,absent,,,iterative multilevel
+Oswald:1991:MPA,1991,TechReport,Oswald:1991:MPA,no crosswalk link,,,,absent,,,iterative multilevel
+Oswald:1991:PDB,1991,TechReport,Oswald:1991:PDB,no crosswalk link,,,,absent,,,iterative
+Oswald:1991:TRM,1991,TechReport,Oswald:1991:TRM,no crosswalk link,,,,absent,,,iterative multilevel
+Papadopoulos:1991:DDF,1991,InCollection,,no crosswalk link,,,,absent,,,
+Pasquarelli:1991:DDS,1991,Article,,outside frozen index,10.1016/0168-9274(91)90111-c,,,normalized match,1991,same start,inexact
+Pavarino:1991:ASM,1991,TechReport,Pavarino:1991:ASM,no crosswalk link,,,,absent,,,Schwarz
+Quarteroni:1991:CVI,1991,Article,,no crosswalk link,,,,absent,,,
+Quarteroni:1991:DDP,1991,Article,,no crosswalk link,,,,absent,,,parallel
+Quarteroni:1991:TAS,1991,InCollection,,no crosswalk link,,,,absent,,,substructure
+Sbosny:1991:DDM,1991,InCollection,,no crosswalk link,,,,absent,,,multilevel parallel
+Sbosny:1991:PMU,1991,InCollection,,no crosswalk link,,,,absent,,,multilevel parallel
+Scroggs:1991:PMD,1991,Article,,no crosswalk link,,,,absent,,,
+Smith:1991:DDA,1991,Article,Smith:1991:DDAa,outside frozen index,10.1007/bf01385722,,,normalized match,1991,same start,
+Szabo:1991:FEA,1991,Book,Szabo:1991:FEA,no crosswalk link,,,,absent,,,
+Tallec:1991:DDM,1991,Article,Tallec:1991:DDM,no crosswalk link,,,,absent,,,
+Thomas:1991:DDE,1991,InCollection,,no crosswalk link,,,,absent,,,
+Tong:1991:DDP,1991,Article,Tong:1991:DDP,no crosswalk link,,,,absent,,,iterative multilevel
+Trompert:1991:SRM,1991,Article,,no crosswalk link,,,,absent,,,evolution
+Vabishchevich:1991:NSE,1991,Article,,no crosswalk link,,,,absent,,,
+Xu:1991:CCW,1991,Article,Xu:1991:CCW,no crosswalk link,,,,absent,,,
+Zhang:1991:MML,1991,Article,,no crosswalk link,,,,absent,,,multilevel
+Zhang:1991:SDD,1991,PhdThesis,Zhang:1991:SDD,no crosswalk link,,,,absent,,,transmission multilevel
+Baiocchi:1992:SGM,1992,InCollection,,no crosswalk link,,,,absent,,,
+Beckie:1992:MAD,1992,InCollection,,no crosswalk link,,,,absent,,,multilevel
+Bjorstad:1992:DDA,1992,InProceedings,Bjorstad:1992:DDA,no crosswalk link,,,,absent,,,Schwarz parallel
+Black:1992:PCU,1992,Article,,outside frozen index,10.1007/bf01108035,,,normalized match,1992,same start,evolution
+Boglaev:1992:DDT,1992,InCollection,,no crosswalk link,,,,absent,,,parallel
+Bornemann:1992:BNE,1992,TechReport,Bornemann:1992:BNE,title lead,,10.1007/bf01388699,1993,absent,,,multilevel
+Bramble:1992:DDM,1992,Article,,no crosswalk link,,,,absent,,,
+Brezzi:1992:SGM,1992,Article,,no crosswalk link,,,,absent,,,
+Cai:1992:CRE,1992,Article,,no crosswalk link,,,,absent,,,
+Cai:1992:CSD,1992,InProceedings,Cai:1992:CSD,no crosswalk link,,,,absent,,,
+Cai:1992:DDA,1992,Article,Cai:1992:DDA,title lead,,10.1137/0913013,1992,absent,,,
+Cao:1992:FAP,1992,Article,,no crosswalk link,,,,absent,,,iterative
+Chan:1992:EVV,1992,TechReport,Chan:1992:EVV,no crosswalk link,,,,absent,,,
+Chan:1992:IPT,1992,Article,Chan:1992:IPT,no crosswalk link,,,,absent,,,transmission
+Chan:1992:RBO,1992,Article,,no crosswalk link,,,,absent,,,overlap
+Chu:1992:CPB,1992,Article,,no crosswalk link,,,,absent,,,iterative
+Cowsar:1992:BDD,1992,Unpublished,Cowsar:1992:BDD,no crosswalk link,,,,absent,,,balancing
+Cowsar:1992:DPT,1992,InProceedings,,no crosswalk link,,,,absent,,,
+Cowsar:1992:PMD,1992,InProceedings,Cowsar:1992:PMD,no crosswalk link,,,,absent,,,multilevel parallel
+Dawson:1992:EIC,1992,Article,,no crosswalk link,,,,absent,,,evolution
+DeValerio:1992:DDM,1992,InCollection,,no crosswalk link,,,,absent,,,
+dHennezel:1992:MDD,1992,Book,,no crosswalk link,,,,absent,,,
+Douglas:1992:MMD,1992,Article,,no crosswalk link,,,,absent,,,multilevel
+Dryja:1992:ASM,1992,InProceedings,Dryja:1992:ASM,no crosswalk link,,,,absent,,,Schwarz
+Dryja:1992:DDA,1992,TechReport,Dryja:1992:DDA,title lead,,10.1137/0915040,1994,absent,,,overlap
+Farhat:1992:UDD,1992,Article,,no crosswalk link,,,,absent,,,parallel
+Gastaldi:1992:DDM,1992,Article,,no crosswalk link,,,,absent,,,evolution
+Gropp:1992:DDL,1992,Article,,no crosswalk link,,,,absent,,,
+Gropp:1992:EDDa,1992,TechReport,Gropp:1992:EDDa,no crosswalk link,,,,absent,,,Schwarz overlap
+Gropp:1992:EDDb,1992,InProceedings,,no crosswalk link,,,,absent,,,overlap
+Gropp:1992:PCD,1992,InProceedings,Gropp:1992:PCD,no crosswalk link,,,,absent,,,parallel
+Haase:1992:DDP,1992,Article,,no crosswalk link,,,,absent,,,iterative inexact
+Hu:1992:SAD,1992,Article,,no crosswalk link,,,,absent,,,iterative
+Ilin:1992:IFM,1992,Article,,no crosswalk link,,,,absent,,,inexact
+Kiss:1992:PDD,1992,Article,,outside frozen index,10.1007/bf02330875,,,normalized match,1992,same start,transmission iterative
+Kushner:1992:NMS,1992,Book,,no crosswalk link,,,,absent,,,
+Kuznetsov:1992:CMM,1992,Book,,no crosswalk link,,,,absent,,,
+Kuznetsov:1992:ODD,1992,InCollection,,no crosswalk link,,,,absent,,,overlap transmission
+Laevskii:1992:DDA,1992,Article,,no crosswalk link,,,,absent,,,overlap evolution
+Laevskii:1992:OOP,1992,Book,,no crosswalk link,,,,absent,,,evolution
+Laevskii:1992:PMD,1992,Book,,no crosswalk link,,,,absent,,,evolution
+Lai:1992:ATN,1992,InCollection,,no crosswalk link,,,,absent,,,overlap
+Langer:1992:SSM,1992,Article,,no crosswalk link,,,,absent,,,Schwarz
+Layton:1992:DDM,1992,Article,,outside frozen index,10.1080/00036819208840137,,,normalized match,1992,same start,
+Loheac:1992:ABC,1992,InCollection,,no crosswalk link,,,,absent,,,
+Lu:1992:DDMa,1992,Article,,no crosswalk link,,,,absent,,,
+Lu:1992:DDMb,1992,Article,,no crosswalk link,,,,absent,,,
+Lu:1992:DDMc,1992,Article,,no crosswalk link,,,,absent,,,
+Mandel:1992:AIS,1992,InCollection,Mandel:1992:AIS,no crosswalk link,,,,absent,,,
+Mandel:1992:BDDa,1992,TechReport,Mandel:1992:BDDa,title lead,,10.1002/cnm.1640090307,1993,absent,,,balancing
+Mandel:1992:BDDb,1992,TechReport,Mandel:1992:BDDb,no crosswalk link,,,,absent,,,balancing
+Mandel:1992:ISP,1992,Unpublished,Mandel:1992:ISP,no crosswalk link,,,,absent,,,
+Mu:1992:PDD,1992,TechReport,,no crosswalk link,,,,absent,,,iterative inexact
+Nepomnyashchikh:1992:DDM,1992,Article,,no crosswalk link,,,,absent,,,
+Oswald:1992:HBM,1992,Article,Oswald:1992:HBM,no crosswalk link,,,,absent,,,nonmatching multilevel
+Oswald:1992:HCF,1992,Article,Oswald:1992:HCF,no crosswalk link,,,,absent,,,multilevel
+Papamichael:1992:DDM,1992,Article,,no crosswalk link,,,,absent,,,inexact
+Pavarino:1992:DDA,1992,PhdThesis,Pavarino:1992:DDA,no crosswalk link,,,,absent,,,
+Perkins:1992:MDU,1992,Article,,outside frozen index,10.1007/bf01994844,,,normalized match,1992,same start,parallel
+Phillips:1992:PDD,1992,InCollection,,no crosswalk link,,,,absent,,,
+Pini:1992:DDN,1992,Article,,no crosswalk link,,,,absent,,,parallel
+Ronquist:1992:DDM,1992,InCollection,,no crosswalk link,,,,absent,,,
+Rozvany:1992:SLO,1992,Book,,no crosswalk link,,,,absent,,,
+Rusten:1992:MFE,1992,InCollection,,no crosswalk link,,,,absent,,,
+Sidilkover:1992:NSE,1992,InCollection,,no crosswalk link,,,,absent,,,evolution
+Skogen:1992:SMP,1992,PhdThesis,Skogen:1992:SMP,no crosswalk link,,,,absent,,,Schwarz parallel
+Smith:1992:ISAa,1992,InProceedings,Smith:1992:ISAa,no crosswalk link,,,,absent,,,substructure
+Smith:1992:ODD,1992,Article,Smith:1992:ODDa,no crosswalk link,,,,absent,,,iterative mechanics
+Srinivasan:1992:AMD,1992,InCollection,,no crosswalk link,,,,absent,,,multilevel
+Stagg:1992:ANI,1992,InCollection,,no crosswalk link,,,,absent,,,nonlinear parallel
+Taha:1992:PAI,1992,InCollection,,no crosswalk link,,,,absent,,,parallel
+Tidriri:1992:CAM,1992,Book,,no crosswalk link,,,,absent,,,inexact
+Vasilevskii:1992:DDM,1992,InCollection,,no crosswalk link,,,,absent,,,
+Widlund:1992:SSM,1992,InProceedings,Widlund:1992:SSM,no crosswalk link,,,,absent,,,Schwarz
+Williams:1992:VOMa,1992,TechReport,,no crosswalk link,,,,absent,,,
+Williams:1992:VOMb,1992,Article,,no crosswalk link,,,,absent,,,
+Wu:1992:DDM,1992,Article,,no crosswalk link,,,,absent,,,
+Xu:1992:IMS,1992,Article,Xu:1992:IMS,identifier match,10.1137/1034116,10.1137/1034116,1992,normalized match,1992,same start,
+Xu:1992:NCI,1992,Article,Xu:1992:NCI,title lead,,10.1137/0729020,1992,absent,,,
+Xu:1992:PGM,1992,Article,Xu:1992:PGM,title lead,,10.1090/s0025-5718-1992-1134741-1,1992,absent,,,iterative
+Zampieri:1992:MSC,1992,InCollection,,no crosswalk link,,,,absent,,,mechanics
+Zhang:1992:DDA,1992,InProceedings,Zhang:1992:DDA,no crosswalk link,,,,absent,,,transmission
+Zhang:1992:MSMa,1992,Article,Zhang:1992:MSMa,no crosswalk link,,,,absent,,,Schwarz multilevel
+Zhang:1992:MSMb,1992,TechReport,Zhang:1992:MSMb,no crosswalk link,,,,absent,,,Schwarz transmission multilevel
+Zhang:1992:PDD,1992,Article,,no crosswalk link,,,,absent,,,iterative
+Zhang:1992:PIA,1992,Article,,no crosswalk link,,,,absent,,,parallel
+Zhang:1992:PID,1992,Article,,no crosswalk link,,,,absent,,,parallel
+Abdoulaev:1993:ODD,1993,Article,,no crosswalk link,,,,absent,,,overlap
+Aguilar:1993:DDM,1993,InCollection,,no crosswalk link,,,,absent,,,
+Belgacem:1993:NCS,1993,Article,,no crosswalk link,,,,absent,,,nonmatching
+Bialecki:1993:FDD,1993,Article,,no crosswalk link,,,,absent,,,
+Boglaev:1993:ADD,1993,InCollection,,no crosswalk link,,,,absent,,,
+Boglaev:1993:CMS,1993,Article,,no crosswalk link,,,,absent,,,parallel
+Brezzi:1993:MHE,1993,InCollection,,no crosswalk link,,,,absent,,,
+Cai:1993:CSD,1993,Article,Cai:1993:CSD,no crosswalk link,,,,absent,,,iterative
+Cai:1993:MSA,1993,Article,Cai:1993:MSA,no crosswalk link,,,,absent,,,Schwarz
+Cai:1993:NEP,1993,Article,,no crosswalk link,,,,absent,,,
+Cai:1993:OTL,1993,Article,Cai:1993:OTL,no crosswalk link,,,,absent,,,overlap
+Chan:1993:IMQ,1993,InCollection,,no crosswalk link,,,,absent,,,
+Chu:1993:CDD,1993,Article,,no crosswalk link,,,,absent,,,evolution
+Chu:1993:PCG,1993,Article,,no crosswalk link,,,,absent,,,overlap iterative
+Cowsar:1993:BDD,1993,TechReport,Cowsar:1993:BDD,no crosswalk link,,,,absent,,,balancing
+Cowsar:1993:DVS,1993,TechReport,Cowsar:1993:DVS,no crosswalk link,,,,absent,,,Schwarz
+Dagum:1993:APU,1993,InProceedings,,no crosswalk link,,,,absent,,,
+dHennezel:1993:DDM,1993,Article,,outside frozen index,10.1007/bf01385693,,,normalized match,1993,same start,mechanics
+Douglas:1993:MPI,1993,InCollection,,no crosswalk link,,,,absent,,,mechanics parallel
+Douglas:1993:NFM,1993,Article,,no crosswalk link,,,,absent,,,
+Douglas:1993:PIP,1993,Article,,title lead,,10.1007/bf01385742,1993,absent,,,inexact parallel
+Dryja:1993:SAIa,1993,TechReport,Dryja:1993:SAIa,no crosswalk link,,,,absent,,,Schwarz substructure
+Dryja:1993:SMN,1993,TechReport,Dryja:1993:SMN,no crosswalk link,,,,absent,,,Schwarz transmission
+Dryja:1993:SRR,1993,InProceedings,Dryja:1993:SRR,no crosswalk link,,,,absent,,,Schwarz
+Ewing:1993:DDT,1993,Article,,outside frozen index,10.1137/0730080,,,normalized match,1993,same start,evolution
+Gastaldi:1993:DDB,1993,InCollection,,no crosswalk link,,,,absent,,,
+Gastaldi:1993:MDT,1993,InCollection,,no crosswalk link,,,,absent,,,
+Guermond:1993:SDE,1993,Article,,outside frozen index,10.1006/jcph.1993.1187,,,normalized match,1993,same start,
+Haase:1993:PVC,1993,InCollection,,no crosswalk link,,,,absent,,,parallel
+Heinrichs:1993:DDF,1993,Article,,title lead,,10.1137/0730021,1993,absent,,,
+Heinrichs:1993:SMM,1993,Article,,outside frozen index,10.1016/0096-3003(93)90087-u,,,normalized match,1993,same start,multilevel
+Hoffmann:1993:PED,1993,Article,,no crosswalk link,,,,absent,,,parallel
+Huang:1993:DDD,1993,Article,,no crosswalk link,,,,absent,,,
+Ilin:1993:VMT,1993,Book,,no crosswalk link,,,,absent,,,
+Israeli:1993:DDM,1993,Article,,no crosswalk link,,,,absent,,,evolution
+Israeli:1993:PIA,1993,Article,,outside frozen index,10.1007/bf01060870,,,normalized match,1993,same start,evolution parallel
+Kalia:1993:PAM,1993,Article,,no crosswalk link,,,,absent,,,parallel
+Khoromskij:1993:CEC,1993,Book,,no crosswalk link,,,,absent,,,transmission
+Khoromskij:1993:SEP,1993,Article,,no crosswalk link,,,,absent,,,substructure iterative
+Kurbatov:1993:SEC,1993,Article,,no crosswalk link,,,,absent,,,overlap
+Laevskii:1993:DDP,1993,InCollection,,no crosswalk link,,,,absent,,,evolution
+Laevskii:1993:EID,1993,InCollection,,no crosswalk link,,,,absent,,,evolution
+Laevskii:1993:MDO,1993,Book,,no crosswalk link,,,,absent,,,evolution
+Laevskii:1993:MKE,1993,Book,,no crosswalk link,,,,absent,,,evolution
+Lai:1993:DDM,1993,Article,,no crosswalk link,,,,absent,,,
+Lai:1993:SSD,1993,Article,,no crosswalk link,,,,absent,,,
+Li:1993:DDM,1993,Article,,no crosswalk link,,,,absent,,,mechanics
+Liang:1993:NCD,1993,Article,,no crosswalk link,,,,absent,,,nonmatching
+Lions:1993:BVP,1993,Book,,no crosswalk link,,,,absent,,,
+Mandel:1993:HDD,1993,InProceedings,Mandel:1993:HDD,no crosswalk link,,,,absent,,,
+Mathew:1993:SAIa,1993,Article,Mathew:1993:SAIa,no crosswalk link,,,,absent,,,Schwarz
+Mathew:1993:SAIb,1993,Article,Mathew:1993:SAIb,no crosswalk link,,,,absent,,,Schwarz
+Miller:1993:AAC,1993,Book,,no crosswalk link,,,,absent,,,
+Nguyen:1993:NSA,1993,Article,,outside frozen index,10.1007/bf01061144,,,normalized match,1993,same start,parallel
+Ohring:1993:MDD,1993,InCollection,,no crosswalk link,,,,absent,,,
+Oswald:1993:BPE,1993,Article,,outside frozen index,10.1007/bf02243847,,,inspect difference,1993,same start,iterative
+Ovtchinnikov:1993:CWC,1993,Article,,outside frozen index,10.1007/bf02575856,,,normalized match,1993,same start,
+Pavarino:1993:ISM,1993,TechReport,Pavarino:1993:ISM,no crosswalk link,,,,absent,,,substructure
+Pavarino:1993:SML,1993,TechReport,Pavarino:1993:SML,no crosswalk link,,,,absent,,,Schwarz
+Pavarino:1993:SSA,1993,InProceedings,Pavarino:1993:SSA,no crosswalk link,,,,absent,,,Schwarz
+Peric:1993:PMS,1993,InCollection,,no crosswalk link,,,,absent,,,parallel
+Prager:1993:TPI,1993,InProceedings,,no crosswalk link,,,,absent,,,
+Rice:1993:CAN,1993,TechReport,,no crosswalk link,,,,absent,,,overlap
+Roeck:1993:NES,1993,Article,,no crosswalk link,,,,absent,,,nonlinear mechanics
+Rui:1993:SAM,1993,Article,,no crosswalk link,,,,absent,,,Schwarz evolution
+Rusten:1993:SPE,1993,Article,,no crosswalk link,,,,absent,,,substructure iterative
+Sarkis:1993:TLS,1993,TechReport,Sarkis:1993:TLS,no crosswalk link,,,,absent,,,Schwarz nonmatching
+Shishkin:1993:IGM,1993,Article,,outside frozen index,10.1515/rnam.1993.8.4.341,,,normalized match,1993,missing,
+Singh:1993:PAF,1993,InProceedings,,no crosswalk link,,,,absent,,,parallel
+Smith:1993:PIIa,1993,Article,Smith:1993:PIIa,no crosswalk link,,,,absent,,,substructure parallel
+Strikwerda:1993:DDM,1993,Article,,no crosswalk link,,,,absent,,,
+Swann:1993:ULM,1993,Article,,no crosswalk link,,,,absent,,,
+Szyld:1993:VAS,1993,Article,Szyld:1993:VAS,no crosswalk link,,,,absent,,,iterative
+Tallec:1993:DDM,1993,InCollection,,no crosswalk link,,,,absent,,,nonmatching
+Tallec:1993:NND,1993,Article,,no crosswalk link,,,,absent,,,transmission nonmatching
+Timmermans:1993:SMA,1993,InCollection,,no crosswalk link,,,,absent,,,
+Tzaferopoulos:1993:DCS,1993,Article,,outside frozen index,10.1016/0045-7825(93)90020-x,,,normalized match,1993,same start,inexact
+Vajtersic:1993:AEP,1993,Book,,no crosswalk link,,,,absent,,,
+VanderWijngaart:1993:EID,1993,InProceedings,,no crosswalk link,,,,absent,,,
+Yang:1993:SDD,1993,Article,,no crosswalk link,,,,absent,,,Schwarz
+Zhang:1993:OPD,1993,Article,,no crosswalk link,,,,absent,,,iterative
+Adzic:1994:DDS,1994,Article,,no crosswalk link,,,,absent,,,inexact
+Ambrosiano:1994:HCS,1994,InProceedings,,no crosswalk link,,,,absent,,,
+Bjorstad:1994:PDDa,1994,TechReport,,no crosswalk link,,,,absent,,,parallel
+Bubak:1994:FLG,1994,InProceedings,,no crosswalk link,,,,absent,,,
+Bubak:1994:IPL,1994,InProceedings,,no crosswalk link,,,,absent,,,parallel
+Cai:1994:CSD,1994,Article,,no crosswalk link,,,,absent,,,iterative
+Cai:1994:PIM,1994,InCollection,,no crosswalk link,,,,absent,,,parallel
+Camilli:1994:DDM,1994,InCollection,,no crosswalk link,,,,absent,,,
+Chan:1994:ASD,1994,Article,,no crosswalk link,,,,absent,,,Schwarz
+Chan:1994:DDM,1994,Article,,no crosswalk link,,,,absent,,,multilevel
+Chan:1994:EVV,1994,Article,,no crosswalk link,,,,absent,,,
+Chu:1994:CGD,1994,Article,,no crosswalk link,,,,absent,,,
+Chu:1994:DDM,1994,Article,,no crosswalk link,,,,absent,,,inexact
+Ciarlet:1994:IDD,1994,Article,,no crosswalk link,,,,absent,,,parallel
+Coomer:1994:DDM,1994,InCollection,,no crosswalk link,,,,absent,,,
+Coron:1994:CBF,1994,InCollection,,no crosswalk link,,,,absent,,,
+Dawson:1994:EIC,1994,Article,,no crosswalk link,,,,absent,,,evolution
+Dawson:1994:TGM,1994,InCollection,,no crosswalk link,,,,absent,,,inexact nonlinear evolution
+Dryja:1994:DDA,1994,Article,,title lead,,10.1137/0915040,1994,absent,,,overlap
+Ernst:1994:DDA,1994,InProceedings,,no crosswalk link,,,,absent,,,
+Escaig:1994:PMD,1994,Article,,no crosswalk link,,,,absent,,,multilevel parallel
+Evans:1994:PIM,1994,Book,,no crosswalk link,,,,absent,,,iterative
+Ewing:1994:APP,1994,Article,,no crosswalk link,,,,absent,,,inexact evolution
+Falcone:1994:SAH,1994,Article,,no crosswalk link,,,,absent,,,
+Farhat:1994:TDD,1994,InCollection,,no crosswalk link,,,,absent,,,multilevel parallel
+Garbey:1994:DDS,1994,Article,,no crosswalk link,,,,absent,,,
+Gastaldi:1994:DDT,1994,Article,,no crosswalk link,,,,absent,,,inexact
+Glowinski:1994:OSD,1994,InCollection,,no crosswalk link,,,,absent,,,
+Griebel:1994:DOM,1994,InCollection,,no crosswalk link,,,,absent,,,multilevel
+Gu:1994:DDM,1994,Article,,no crosswalk link,,,,absent,,,overlap substructure
+Gu:1994:ODD,1994,Article,,no crosswalk link,,,,absent,,,overlap
+Gu:1994:PSA,1994,Article,,no crosswalk link,,,,absent,,,Schwarz parallel
+He:1994:ASL,1994,Article,,no crosswalk link,,,,absent,,,
+Holst:1994:MDD,1994,InCollection,,no crosswalk link,,,,absent,,,multilevel
+Hsiao:1994:ECM,1994,InCollection,,no crosswalk link,,,,absent,,,
+Karageorghis:1994:CSM,1994,Article,,outside frozen index,10.1007/bf01575037,,,normalized match,1994,same start,
+Katzer:1994:PSD,1994,InCollection,,no crosswalk link,,,,absent,,,evolution parallel
+Kim:1994:NTH,1994,InCollection,,no crosswalk link,,,,absent,,,
+Kuznetsov:1994:SMO,1994,InCollection,,no crosswalk link,,,,absent,,,Schwarz
+Lai:1994:DDD,1994,Article,,no crosswalk link,,,,absent,,,parallel
+Lai:1994:DDS,1994,InCollection,,no crosswalk link,,,,absent,,,
+Larriba-Pey:1994:APC,1994,TechReport,,no crosswalk link,,,,absent,,,parallel
+Layton:1994:RMH,1994,InCollection,,no crosswalk link,,,,absent,,,
+Li:1994:IMP,1994,InProceedings,,no crosswalk link,,,,absent,,,
+Lybeck:1994:DDS,1994,InCollection,,no crosswalk link,,,,absent,,,
+Mehrabi:1994:FEN,1994,InCollection,,no crosswalk link,,,,absent,,,nonlinear parallel
+Mejzlik:1994:BMF,1994,InCollection,,no crosswalk link,,,,absent,,,nonlinear
+Mishev:1994:PCC,1994,InCollection,,no crosswalk link,,,,absent,,,iterative
+Mu:1994:MCP,1994,InCollection,,no crosswalk link,,,,absent,,,
+Mu:1994:PDD,1994,Article,,no crosswalk link,,,,absent,,,iterative inexact
+Nataf:1994:OBC,1994,InCollection,,no crosswalk link,,,,absent,,,
+Nguyen:1994:DCE,1994,InProceedings,,no crosswalk link,,,,absent,,,evolution parallel
+Oswald:1994:CRS,1994,Article,,no crosswalk link,,,,absent,,,
+Papadrakakis:1994:DDP,1994,InCollection,,no crosswalk link,,,,absent,,,parallel
+Qiming:1994:DDM,1994,Article,,outside frozen index,10.1080/10637199408915456,,,normalized match,1994,same start,overlap nonlinear
+Quarteroni:1994:MAD,1994,InCollection,,no crosswalk link,,,,absent,,,
+Reale:1994:PCU,1994,Article,,outside frozen index,10.1016/0010-4655(94)90042-6,,,normalized match,1994,same start,parallel
+Schwandt:1994:IAD,1994,Article,,no crosswalk link,,,,absent,,,
+Scott:1994:EPU,1994,InCollection,,no crosswalk link,,,,absent,,,iterative
+Shao:1994:MVS,1994,InCollection,,no crosswalk link,,,,absent,,,transmission
+Shih:1994:MCS,1994,InCollection,,no crosswalk link,,,,absent,,,
+Steinbach:1994:BED,1994,InCollection,,no crosswalk link,,,,absent,,,
+Su:1994:DDM,1994,Article,,no crosswalk link,,,,absent,,,evolution
+Sun:1994:OSA,1994,InCollection,,title lead,,10.1137/0917057,1996,absent,,,Schwarz
+Sydow:1994:PSA,1994,InProceedings,,no crosswalk link,,,,absent,,,parallel
+Tai:1994:DDL,1994,InCollection,,no crosswalk link,,,,absent,,,nonlinear
+Tallec:1994:BDD,1994,InCollection,,no crosswalk link,,,,absent,,,balancing
+Tallec:1994:CBN,1994,InCollection,,no crosswalk link,,,,absent,,,
+Tarvainen:1994:BRM,1994,Book,,no crosswalk link,,,,absent,,,
+Torre:1994:DDM,1994,Article,,outside frozen index,10.1016/0893-9659(94)90110-4,,,normalized match,1994,same start,
+Vozovoi:1994:MDF,1994,InCollection,,no crosswalk link,,,,absent,,,parallel
+Xanthis:1994:DDMa,1994,InCollection,,no crosswalk link,,,,absent,,,
+Xanthis:1994:DDMb,1994,InCollection,,no crosswalk link,,,,absent,,,
+Xu:1994:DDM,1994,Article,,no crosswalk link,,,,absent,,,
+Yu:1994:DDM,1994,Article,,no crosswalk link,,,,absent,,,
+Abrashin:1995:CAD,1995,Article,,no crosswalk link,,,,absent,,,
+Achdou:1995:PMM,1995,Article,,outside frozen index,10.1142/s0218202595000516,,,normalized match,1995,same start,substructure nonmatching iterative inexact
+Adzic:1995:ALS,1995,Article,,no crosswalk link,,,,absent,,,inexact
+Agouzal:1995:AHF,1995,Article,,outside frozen index,10.1080/00036819508840409,,,normalized match,1995,same start,
+Agouzal:1995:MEF,1995,Article,,no crosswalk link,,,,absent,,,
+Albuquerque:1995:SDD,1995,InCollection,,no crosswalk link,,,,absent,,,
+Averbuch:1995:PIN,1995,Article,,no crosswalk link,,,,absent,,,nonlinear evolution parallel
+Benamou:1995:DDM,1995,Article,,outside frozen index,10.1137/0732082,,,normalized match,1995,same start,
+Bey:1995:VDG,1995,Article,,outside frozen index,10.1002/nme.1620382209,,,normalized match,1995,same start,evolution parallel
+Brenner:1995:TLA,1995,Article,,no crosswalk link,,,,absent,,,Schwarz iterative inexact
+Bruaset:1995:SPI,1995,Book,,no crosswalk link,,,,absent,,,iterative
+Cai:1995:UPI,1995,Article,,title lead,,10.1137/0916016,1995,absent,,,
+Carlenzoli:1995:ADD,1995,InCollection,,no crosswalk link,,,,absent,,,
+Carvalho:1995:LAK,1995,TechReport,,no crosswalk link,,,,absent,,,parallel
+Chan:1995:EAS,1995,Article,,no crosswalk link,,,,absent,,,Schwarz
+Chan:1995:PCD,1995,Article,,no crosswalk link,,,,absent,,,multilevel parallel
+Chapple:1995:PUL,1995,InProceedings,,no crosswalk link,,,,absent,,,parallel
+Chen:1995:SMP,1995,Article,,no crosswalk link,,,,absent,,,evolution
+Cowsar:1995:BDD,1995,Article,,outside frozen index,10.1090/s0025-5718-1995-1297465-9,,,normalized match,1995,same start,balancing
+Dai:1995:DDM,1995,Article,,no crosswalk link,,,,absent,,,nonmatching
+Diaz:1995:DDS,1995,Article,,no crosswalk link,,,,absent,,,
+Dostal:1995:DBD,1995,Article,,outside frozen index,10.1016/0377-0427(96)80912-5,,,normalized match,1995,same start,
+Floros:1995:CED,1995,Article,,outside frozen index,10.1016/0167-8191(95)00031-7,,,normalized match,1995,same start,
+Gaier:1995:CMT,1995,InCollection,,no crosswalk link,,,,absent,,,
+Globisch:1995:APG,1995,Article,,no crosswalk link,,,,absent,,,parallel
+Griebel:1995:ATA,1995,Article,,title lead,,10.1007/s002110050115,1995,absent,,,Schwarz
+Gu:1995:ODD,1995,Article,,no crosswalk link,,,,absent,,,overlap
+Hahne:1995:FSC,1995,InCollection,,no crosswalk link,,,,absent,,,
+He:1995:SDD,1995,Article,,outside frozen index,10.1080/10637199508915529,,,normalized match,1995,same start,nonlinear
+Heise:1995:NSE,1995,Article,,outside frozen index,10.1016/0377-0427(95)00065-8,,,normalized match,1995,same start,nonlinear parallel
+Hemmingsson:1995:DDM,1995,Article,,outside frozen index,10.1137/s0895479894270154,,,normalized match,1995,same start,
+Huang:1995:DDM,1995,Article,,no crosswalk link,,,,absent,,,overlap nonmatching
+Ivanov:1995:CCF,1995,Article,,no crosswalk link,,,,absent,,,iterative
+Kahlert:1995:CDP,1995,InCollection,,no crosswalk link,,,,absent,,,
+Kapurkin:1995:DDM,1995,InCollection,,no crosswalk link,,,,absent,,,
+Keyes:1995:AAN,1995,InCollection,,outside frozen index,10.1007/3-540-59280-6_95,,,normalized match,,same start,Schwarz iterative nonlinear
+Klaassen:1995:PNM,1995,InProceedings,,no crosswalk link,,,,absent,,,parallel
+Laevskii:1995:EID,1995,Article,,outside frozen index,10.1007/bf02109838,,,inspect difference,1995,inspect start,evolution
+Layton:1995:PRP,1995,Article,,no crosswalk link,,,,absent,,,
+Lee:1995:RCB,1995,Article,,no crosswalk link,,,,absent,,,
+LeTallec:1995:DDN,1995,Article,,no crosswalk link,,,,absent,,,nonmatching
+Li:1995:DDA,1995,Article,,no crosswalk link,,,,absent,,,
+Lippert:1995:FWB,1995,Article,,no crosswalk link,,,,absent,,,
+Lou:1995:PIN,1995,InProceedings,,no crosswalk link,,,,absent,,,multilevel parallel
+Mu:1995:NFP,1995,Article,,no crosswalk link,,,,absent,,,iterative
+Nataf:1995:DDM,1995,InCollection,,no crosswalk link,,,,absent,,,
+Natarajan:1995:DDU,1995,Article,,no crosswalk link,,,,absent,,,substructure
+Papamichael:1995:DDC,1995,InCollection,,no crosswalk link,,,,absent,,,
+Park:1995:DDM,1995,Article,,no crosswalk link,,,,absent,,,
+Pavarino:1995:NEO,1995,Article,,no crosswalk link,,,,absent,,,Schwarz overlap parallel
+Pringle:1995:ETM,1995,Article,,no crosswalk link,,,,absent,,,parallel
+Rachowicz:1995:ODD,1995,Article,,outside frozen index,10.1016/0045-7825(95)00857-7,,,normalized match,1995,same start,overlap iterative
+Roache:1995:EMM,1995,Book,,no crosswalk link,,,,absent,,,
+Samarskii:1995:VAS,1995,Article,,no crosswalk link,,,,absent,,,evolution
+Shi:1995:OPD,1995,Article,,no crosswalk link,,,,absent,,,
+Steinbach:1995:PIS,1995,InCollection,,no crosswalk link,,,,absent,,,parallel
+Thanh:1995:DDM,1995,InCollection,,no crosswalk link,,,,absent,,,inexact
+Tidriri:1995:DDC,1995,Article,,outside frozen index,10.1006/jcph.1995.1135,,,normalized match,1995,same start,
+Wehner:1995:PDM,1995,Article,,no crosswalk link,,,,absent,,,parallel
+Xu:1995:NSM,1995,Article,,no crosswalk link,,,,absent,,,
+Yu:1995:RBS,1995,Article,,no crosswalk link,,,,absent,,,substructure
+Zhadaeva:1995:DDM,1995,Article,,no crosswalk link,,,,absent,,,
+Zhou:1995:IDD,1995,Article,,no crosswalk link,,,,absent,,,inexact
+Zhou:1995:OSS,1995,Article,,no crosswalk link,,,,absent,,,
+Zhu:1995:DDA,1995,Article,,no crosswalk link,,,,absent,,,
+Abrashin:1996:CAD,1996,Article,,no crosswalk link,,,,absent,,,
+Abrashin:1996:DDM,1996,Article,,no crosswalk link,,,,absent,,,
+Agouzal:1996:FDD,1996,Article,,no crosswalk link,,,,absent,,,evolution
+Ainsworth:1996:HDD,1996,Article,,outside frozen index,10.1137/s1064827594272578,,,normalized match,1996,same start,iterative multilevel inexact
+Ainsworth:1996:PBD,1996,Article,,no crosswalk link,,,,absent,,,iterative inexact
+Amitai:1996:PAH,1996,Article,,outside frozen index,10.1007/bf02141747,,,normalized match,1996,same start,evolution parallel
+Baker:1996:MES,1996,Article,,no crosswalk link,,,,absent,,,
+Baronio:1996:DDT,1996,Article,,no crosswalk link,,,,absent,,,parallel
+Benamou:1996:DDM,1996,Article,,outside frozen index,10.1137/s0036142994267102,,,normalized match,1996,same start,transmission
+Bjoerstad:1996:PIS,1996,Article,,no crosswalk link,,,,absent,,,Schwarz parallel
+Bjoerstad:1996:PRS,1996,Article,,no crosswalk link,,,,absent,,,parallel
+Bollhofer:1996:ADD,1996,InCollection,,no crosswalk link,,,,absent,,,
+Bornemann:1996:CMM,1996,Article,,outside frozen index,10.1007/s002110050234,,,normalized match,1996,same start,multilevel
+Brand:1996:AHA,1996,Article,,outside frozen index,10.1007/bf02247405,,,normalized match,1996,same start,multilevel inexact
+Cai:1996:ODD,1996,Article,,wrong work in bibliography,10.1002/(sici)1099-1506(199605/06)3:3<205::aid-nla79>3.0.co;2-k,10.1002/(sici)1099-1506(199605/06)3:3<221::aid-nla80>3.0.co;2-7,1996,inspect difference,1996,inspect start,overlap
+Carvalho:1996:LAK,1996,InProceedings,,no crosswalk link,,,,absent,,,parallel
+Cela:1996:PPL,1996,Article,,no crosswalk link,,,,absent,,,parallel
+Chan:1996:CTM,1996,Article,,outside frozen index,10.1007/bf02207701,,,normalized match,1996,same start,Schwarz multilevel
+Chan:1996:OSM,1996,Article,,title lead,,10.1007/s002110050189,1996,absent,,,Schwarz overlap nonmatching multilevel
+Charpentier:1996:DDM,1996,Article,,outside frozen index,10.1002/(sici)1098-2426(199611)12:6<643::aid-num1>3.3.co;2-y,,,normalized match,1996,same start,
+Chen:1996:DDA,1996,Article,,no crosswalk link,,,,absent,,,
+Ciccoli:1996:ADD,1996,Article,,outside frozen index,10.1007/bf02088951,,,normalized match,1996,same start,inexact
+Dai:1996:NDD,1996,Article,,no crosswalk link,,,,absent,,,nonmatching
+Dostal:1996:NNT,1996,InProceedings,,no crosswalk link,,,,absent,,,transmission
+Douglas:1996:NEN,1996,InCollection,,no crosswalk link,,,,absent,,,overlap
+Egeciouglu:1996:DDP,1996,Article,,no crosswalk link,,,,absent,,,
+Eisenhauer:1996:DAP,1996,Article,,outside frozen index,10.1006/jpdc.1996.0070,,,normalized match,1996,same start,parallel
+Everaars:1996:CDP,1996,Article,,no crosswalk link,,,,absent,,,parallel
+Foster:1996:CPP,1996,Article,,no crosswalk link,,,,absent,,,parallel
+Gastaldi:1996:ADD,1996,Article,,no crosswalk link,,,,absent,,,
+Georgiev:1996:IAO,1996,Article,,no crosswalk link,,,,absent,,,overlap mechanics
+Griffiths:1996:NA,1996,Book,,no crosswalk link,,,,absent,,,
+Hahne:1996:SIE,1996,Article,,no crosswalk link,,,,absent,,,Schwarz
+Hazard:1996:STH,1996,Article,,outside frozen index,10.1137/s0036141094271259,,,normalized match,1996,same start,evolution
+He:1996:DDM,1996,Article,,no crosswalk link,,,,absent,,,nonlinear
+Hegarty:1996:DDD,1996,Article,,no crosswalk link,,,,absent,,,balancing parallel
+Heise:1996:PSL,1996,Article,,no crosswalk link,,,,absent,,,nonlinear parallel
+Huang:1996:ASA,1996,Article,,no crosswalk link,,,,absent,,,Schwarz overlap nonmatching
+Hwang:1996:BEI,1996,Article,,no crosswalk link,,,,absent,,,parallel
+Jiang:1996:MAD,1996,Article,,no crosswalk link,,,,absent,,,
+Kahlert:1996:GPV,1996,Article,,no crosswalk link,,,,absent,,,
+Karageorghis:1996:SDD,1996,Article,,outside frozen index,10.1016/0045-7930(96)00006-0,,,normalized match,1996,same start,
+Khoromskij:1996:FCI,1996,Article,,no crosswalk link,,,,absent,,,
+Korneev:1996:PDD,1996,InProceedings,,no crosswalk link,,,,absent,,,iterative multilevel
+Kuhn:1996:DDB,1996,InCollection,,no crosswalk link,,,,absent,,,parallel
+Laevsky:1996:POG,1996,Article,,outside frozen index,10.1515/rnam.1996.11.6.497,,,normalized match,1996,missing,iterative evolution
+Lybeck:1996:SMD,1996,Article,,no crosswalk link,,,,absent,,,
+Ma:1996:PPC,1996,Article,,no crosswalk link,,,,absent,,,iterative
+Maischak:1996:DDM,1996,Article,,outside frozen index,10.1080/00036819608840498,,,normalized match,1996,same start,
+Mandel:1996:BDD,1996,Article,,no crosswalk link,,,,absent,,,balancing
+Markus:1996:PEM,1996,InProceedings,,no crosswalk link,,,,absent,,,parallel
+Rui:1996:NDD,1996,Article,,no crosswalk link,,,,absent,,,overlap
+Samarskii:1996:ICA,1996,Article,,no crosswalk link,,,,absent,,,
+Schnack:1996:NOD,1996,InProceedings,,no crosswalk link,,,,absent,,,overlap
+Schwandt:1996:GCI,1996,InProceedings,,no crosswalk link,,,,absent,,,nonlinear parallel
+Shao:1996:ADD,1996,InCollection,,no crosswalk link,,,,absent,,,evolution
+Shishkin:1996:PDD,1996,Article,,outside frozen index,10.1142/s0218202596000493,,,normalized match,1996,same start,overlap evolution parallel
+Smith:1996:DD,1996,Book,,title lead,,10.1007/978-1-4612-0849-5_10,1994,absent,,,
+Spielman:1996:SPW,1996,InCollection,,outside frozen index,10.1109/sfcs.1996.548468,,,normalized match,1996,same start,
+Steinbach:1996:GRE,1996,Book,,no crosswalk link,,,,absent,,,
+Strietzel:1996:PTS,1996,InProceedings,,no crosswalk link,,,,absent,,,parallel
+Trotsenko:1996:ADD,1996,Article,,no crosswalk link,,,,absent,,,nonlinear
+Trotta:1996:MFE,1996,Article,,outside frozen index,10.1016/0168-9274(95)00131-x,,,normalized match,1996,same start,
+Tsui:1996:PDD,1996,Article,,no crosswalk link,,,,absent,,,iterative
+Vabishchevich:1996:DSD,1996,Article,,no crosswalk link,,,,absent,,,
+Widlund:1996:DDM,1996,Article,,no crosswalk link,,,,absent,,,nonmatching inexact
+Xiong:1996:CPD,1996,Article,,no crosswalk link,,,,absent,,,
+Xu:1996:DDM,1996,Article,,no crosswalk link,,,,absent,,,
+Yang:1996:PIN,1996,Article,,no crosswalk link,,,,absent,,,overlap parallel
+Yu:1996:DND,1996,Article,,no crosswalk link,,,,absent,,,overlap
+Yuan:1996:LBP,1996,Article,,no crosswalk link,,,,absent,,,balancing parallel
+Zeng:1996:DDM,1996,Article,,no crosswalk link,,,,absent,,,
+Zhang:1996:IDD,1996,Article,,no crosswalk link,,,,absent,,,
+Achdou:1997:AME,1997,InCollection,,no crosswalk link,,,,absent,,,nonmatching
+Achdou:1997:MEM,1997,InCollection,,no crosswalk link,,,,absent,,,nonmatching
+Ashcraft:1997:UDD,1997,Article,,no crosswalk link,,,,absent,,,
+Averbuch:1997:HST,1997,Article,,outside frozen index,10.1023/a:1007909328601,,,normalized match,1997,same start,parallel
+Averbuch:1997:PIM,1997,InCollection,,no crosswalk link,,,,absent,,,parallel
+Bamberger:1997:DDM,1997,Article,,no crosswalk link,,,,absent,,,evolution
+Bjorstad:1997:ASM,1997,InCollection,,no crosswalk link,,,,absent,,,Schwarz overlap multilevel
+Bornemann:1997:CMM,1997,InCollection,,no crosswalk link,,,,absent,,,multilevel
+Brakkee:1997:DDI,1997,InCollection,,no crosswalk link,,,,absent,,,
+Bristeau:1997:ECD,1997,InCollection,,no crosswalk link,,,,absent,,,nonmatching
+Bristeau:1997:FDM,1997,InCollection,,no crosswalk link,,,,absent,,,evolution
+Cai:1997:SMU,1997,InCollection,,no crosswalk link,,,,absent,,,Schwarz
+Carstensen:1997:DDN,1997,Article,,no crosswalk link,,,,absent,,,mechanics
+Carvalho:1997:PCC,1997,Article,,no crosswalk link,,,,absent,,,parallel
+Cermele:1997:NUD,1997,Article,,no crosswalk link,,,,absent,,,
+Chan:1997:MDD,1997,InCollection,,no crosswalk link,,,,absent,,,multilevel
+Chang:1997:CPS,1997,InCollection,,no crosswalk link,,,,absent,,,Schwarz parallel
+Chen:1997:DDM,1997,InCollection,,no crosswalk link,,,,absent,,,nonmatching iterative multilevel
+Chen:1997:SSB,1997,InCollection,,no crosswalk link,,,,absent,,,
+Chu:1997:DDA,1997,InCollection,,no crosswalk link,,,,absent,,,
+Deng:1997:TCA,1997,Article,,identifier match,10.1137/s1064827595286797,,,inspect difference,1997,same start,overlap
+DiasDAlmeida:1997:PNL,1997,Article,,no crosswalk link,,,,absent,,,iterative
+Douglas:1997:ADD,1997,Article,,no crosswalk link,,,,absent,,,transmission
+Dryja:1997:NDD,1997,Article,,no crosswalk link,,,,absent,,,nonlinear
+Eikemo:1997:DDM,1997,InCollection,,no crosswalk link,,,,absent,,,
+Ersland:1997:DDM,1997,InCollection,,no crosswalk link,,,,absent,,,
+Fornasari:1997:DDT,1997,Article,,no crosswalk link,,,,absent,,,parallel
+Garbey:1997:HDD,1997,Article,,no crosswalk link,,,,absent,,,
+Germain:1997:HCS,1997,Article,,no crosswalk link,,,,absent,,,
+Gu:1997:ECR,1997,InCollection,,no crosswalk link,,,,absent,,,parallel
+Gu:1997:SRD,1997,InCollection,,no crosswalk link,,,,absent,,,nonmatching
+Haase:1997:HEO,1997,Article,,no crosswalk link,,,,absent,,,iterative multilevel
+Haase:1997:NMV,1997,Article,,no crosswalk link,,,,absent,,,overlap
+He:1997:SDD,1997,InCollection,,no crosswalk link,,,,absent,,,Schwarz overlap nonlinear
+Heckler:1997:PM,1997,Article,,outside frozen index,10.1145/271130.271201,,,normalized match,1997,same start,parallel
+Heise:1997:PSN,1997,Article,,no crosswalk link,,,,absent,,,nonlinear parallel
+Hesthaven:1997:SPM,1997,Article,,outside frozen index,10.1137/s1064827594276540,,,normalized match,1997,same start,
+Hodgson:1997:DDP,1997,Article,,no crosswalk link,,,,absent,,,iterative parallel
+Huang:1997:CIM,1997,InCollection,,no crosswalk link,,,,absent,,,
+Jung:1997:PMG,1997,Article,,no crosswalk link,,,,absent,,,overlap parallel
+Kang:1997:CEM,1997,InCollection,,no crosswalk link,,,,absent,,,multilevel
+Karageorghis:1997:CSD,1997,Article,,no crosswalk link,,,,absent,,,
+Kawarada:1997:VIN,1997,InCollection,,no crosswalk link,,,,absent,,,
+Kornhuber:1997:AMM,1997,InCollection,,no crosswalk link,,,,absent,,,multilevel
+Kushner:1997:DDM,1997,Article,,outside frozen index,10.1137/s1064827594274656,,,normalized match,1997,same start,nonlinear
+Lai:1997:DDT,1997,InCollection,,no crosswalk link,,,,absent,,,
+Lambert:1997:PDM,1997,Article,,no crosswalk link,,,,absent,,,parallel
+Li:1997:CAP,1997,InCollection,,no crosswalk link,,,,absent,,,parallel
+Li:1997:DDM,1997,InCollection,,no crosswalk link,,,,absent,,,
+Liem:1997:SEM,1997,InCollection,,no crosswalk link,,,,absent,,,parallel
+Littlefield:1997:OOA,1997,Article,,no crosswalk link,,,,absent,,,
+Ma:1997:CMO,1997,InCollection,,no crosswalk link,,,,absent,,,nonmatching multilevel
+Morlet:1997:SAS,1997,Article,,no crosswalk link,,,,absent,,,Schwarz
+Mroz:1997:DDM,1997,InCollection,,no crosswalk link,,,,absent,,,substructure
+Murio:1997:BRE,1997,Article,,no crosswalk link,,,,absent,,,
+Nataf:1997:CRS,1997,Article,,title lead,,10.1007/s002110050243,1997,absent,,,overlap
+Natarajan:1997:DDU,1997,Article,,outside frozen index,10.1137/s1064827594274309,,,normalized match,1997,same start,substructure
+Nepomnyaschikh:1997:DDM,1997,InCollection,,no crosswalk link,,,,absent,,,iterative multilevel
+Nyland:1997:ASP,1997,Article,,outside frozen index,10.1006/jpdc.1997.1408,,,normalized match,1997,same start,parallel
+Oden:1997:PDD,1997,Article,,no crosswalk link,,,,absent,,,parallel
+Oualibouch:1997:PDD,1997,InCollection,,no crosswalk link,,,,absent,,,
+Paglieri:1997:PCS,1997,Article,,no crosswalk link,,,,absent,,,parallel
+Periaux:1997:DDM,1997,InCollection,,no crosswalk link,,,,absent,,,
+Rice:1997:ANO,1997,Article,,no crosswalk link,,,,absent,,,overlap
+Rude:1997:SIE,1997,InCollection,,no crosswalk link,,,,absent,,,
+Rui:1997:SDD,1997,InCollection,,no crosswalk link,,,,absent,,,Schwarz evolution
+Shi:1997:SPN,1997,InCollection,,no crosswalk link,,,,absent,,,substructure nonmatching iterative
+Steinbach:1997:EPB,1997,InCollection,,no crosswalk link,,,,absent,,,iterative
+Suzuki:1997:INO,1997,InCollection,,no crosswalk link,,,,absent,,,overlap parallel
+Tai:1997:CDS,1997,InCollection,,no crosswalk link,,,,absent,,,
+Tallec:1997:AMD,1997,InCollection,,no crosswalk link,,,,absent,,,
+Tan:1997:DDP,1997,InCollection,,no crosswalk link,,,,absent,,,
+Vanek:1997:TLM,1997,InCollection,,no crosswalk link,,,,absent,,,multilevel
+Wang:1997:CBD,1997,InCollection,,no crosswalk link,,,,absent,,,transmission evolution
+Wang:1997:PDD,1997,InCollection,,no crosswalk link,,,,absent,,,parallel
+Wang:1997:TDE,1997,Article,,outside frozen index,10.1007/bf00227862,,,normalized match,1997,missing,parallel
+Widlund:1997:PSM,1997,InCollection,,no crosswalk link,,,,absent,,,nonmatching iterative
+Xu:1997:BNR,1997,Article,,no crosswalk link,,,,absent,,,
+Yu:1997:DDM,1997,InCollection,,no crosswalk link,,,,absent,,,
+Yu:1997:MMN,1997,InCollection,,no crosswalk link,,,,absent,,,multilevel nonlinear evolution
+Zhou:1997:ASA,1997,InCollection,,no crosswalk link,,,,absent,,,Schwarz
+Zhou:1997:MPP,1997,InCollection,,no crosswalk link,,,,absent,,,inexact parallel
+Zhou:1997:NDD,1997,InCollection,,no crosswalk link,,,,absent,,,
+Abrashin:1998:IDD,1998,Article,,no crosswalk link,,,,absent,,,
+Abrashin:1998:IMD,1998,InCollection,,no crosswalk link,,,,absent,,,
+Adzic:1998:MIS,1998,Article,,no crosswalk link,,,,absent,,,inexact nonlinear
+Agouzal:1998:NMD,1998,Article,,no crosswalk link,,,,absent,,,
+Averbuch:1998:TDP,1998,Article,,no crosswalk link,,,,absent,,,parallel
+Borchers:1998:PHH,1998,InCollection,,no crosswalk link,,,,absent,,,parallel
+Bramble:1998:ANO,1998,Article,,no crosswalk link,,,,absent,,,overlap inexact
+Canuto:1998:NSE,1998,InCollection,,no crosswalk link,,,,absent,,,
+Carstensen:1998:FPS,1998,Article,,no crosswalk link,,,,absent,,,parallel
+Deo:1998:LBP,1998,Article,,no crosswalk link,,,,absent,,,balancing parallel
+Dostal:1998:FDD,1998,InCollection,,no crosswalk link,,,,absent,,,balancing
+Douglas:1998:ADD,1998,Article,,outside frozen index,10.1007/s100920050013,,,normalized match,1998,same start,transmission
+Engquist:1998:ABCa,1998,InCollection,,title lead,,10.1016/s0168-9274(98)00019-1,1998,absent,,,
+Engquist:1998:ABCb,1998,Article,,title lead,,10.1016/s0168-9274(98)00019-1,1998,absent,,,
+Espedal:1998:HND,1998,Article,,outside frozen index,10.1023/a:1019133818553,,,normalized match,1998,same start,overlap
+Feng:1998:ADD,1998,Article,,no crosswalk link,,,,absent,,,evolution mechanics
+Fujima:1998:DDU,1998,Article,,no crosswalk link,,,,absent,,,inexact
+Fujita:1998:RCI,1998,InProceedings,,no crosswalk link,,,,absent,,,
+Gatica:1998:NDD,1998,InCollection,,no crosswalk link,,,,absent,,,overlap nonlinear
+Grama:1998:SPF,1998,Article,,no crosswalk link,,,,absent,,,parallel
+Gunzburger:1998:FCO,1998,Book,,no crosswalk link,,,,absent,,,
+Heikkola:1998:DDM,1998,InCollection,,no crosswalk link,,,,absent,,,nonmatching
+Herrera:1998:UAD,1998,InCollection,,no crosswalk link,,,,absent,,,
+Hersvik:1998:AHU,1998,Article,,outside frozen index,10.1023/a:1011558421335,,,normalized match,1998,same start,multilevel
+Hesthaven:1998:SPM,1998,Article,,outside frozen index,10.1137/s1064827596299470,,,normalized match,1998,same start,
+Houzeaux:1998:DDM,1998,InCollection,,no crosswalk link,,,,absent,,,
+Ibanescu:1998:DDM,1998,Article,,no crosswalk link,,,,absent,,,
+Ikeda:1998:PCS,1998,InProceedings,,no crosswalk link,,,,absent,,,parallel
+Kim:1998:DDI,1998,Article,,no crosswalk link,,,,absent,,,
+Kim:1998:URI,1998,Article,,no crosswalk link,,,,absent,,,
+Kitagawa:1998:CBS,1998,Article,,no crosswalk link,,,,absent,,,substructure
+Kiwi:1998:MMB,1998,Article,,outside frozen index,10.1007/3-540-68535-9_17,,,normalized match,1998,same start,
+Klar:1998:AID,1998,Article,,outside frozen index,10.1137/s1064827595286177,,,normalized match,1998,same start,
+Knyazev:1998:PEO,1998,Article,,no crosswalk link,,,,absent,,,iterative
+Kuhn:1998:EPF,1998,InCollection,,no crosswalk link,,,,absent,,,parallel
+Kuznetsov:1998:ODD,1998,Article,,no crosswalk link,,,,absent,,,overlap nonmatching
+Laevskii:1998:MSG,1998,Article,,outside frozen index,10.1007/bf02674125,,,inspect difference,1998,inspect start,evolution
+Lai:1998:BSM,1998,InCollection,,no crosswalk link,,,,absent,,,
+Leugering:1998:DDD,1998,InCollection,,no crosswalk link,,,,absent,,,
+Leugering:1998:DDO,1998,InCollection,,no crosswalk link,,,,absent,,,
+Lhalouani:1998:MEF,1998,Article,,outside frozen index,10.1016/s0764-4442(99)80041-x,,,inspect difference,1998,same start,
+Lions:1998:APP,1998,Article,,outside frozen index,10.1016/s0764-4442(99)80141-4,,,inspect difference,1998,same start,parallel
+Lions:1998:CPS,1998,Article,,outside frozen index,10.1016/s0764-4442(99)80167-0,,,inspect difference,1998,same start,parallel
+Liu:1998:FEM,1998,InProceedings,,no crosswalk link,,,,absent,,,
+Lube:1998:NOD,1998,Article,,no crosswalk link,,,,absent,,,overlap evolution
+Lukshin:1998:DDM,1998,Article,,no crosswalk link,,,,absent,,,
+Marrocu:1998:PPM,1998,Article,,no crosswalk link,,,,absent,,,parallel
+Mathew:1998:DDO,1998,Article,,outside frozen index,10.1137/s1064827595288206,,,normalized match,1998,same start,evolution
+Mirin:1998:EFT,1998,Article,,no crosswalk link,,,,absent,,,parallel
+Murea:1998:DDM,1998,Article,,no crosswalk link,,,,absent,,,
+Rude:1998:MPE,1998,Article,,outside frozen index,10.1023/a:1018989523557,,,normalized match,1998,same start,
+Rui:1998:DDP,1998,Article,,no crosswalk link,,,,absent,,,parallel
+Saad:1998:DDM,1998,InCollection,,no crosswalk link,,,,absent,,,multilevel
+Santos:1998:GPD,1998,Article,,no crosswalk link,,,,absent,,,parallel
+Schoberl:1998:SSP,1998,Article,,no crosswalk link,,,,absent,,,
+Smith:1998:DDP,1998,Article,,no crosswalk link,,,,absent,,,multilevel parallel
+Sobolevskii:1998:HIS,1998,InCollection,,no crosswalk link,,,,absent,,,
+Stephan:1998:DDA,1998,Article,,outside frozen index,10.1137/s1064827595296161,,,normalized match,1998,same start,
+Tallec:1998:NND,1998,Article,,title lead,,10.1137/s0036142995291019,1998,absent,,,transmission
+Tatsumi:1998:OOA,1998,Article,,no crosswalk link,,,,absent,,,parallel
+Thess:1998:PMP,1998,Article,,outside frozen index,10.1002/(sici)1099-1506(199809/10)5:5<401::aid-nla140>3.0.co;2-7,,,normalized match,1998,same start,iterative multilevel parallel
+Xu:1998:SND,1998,Article,,identifier match,10.1137/s0036144596306800,10.1137/s0036144596306800,1998,normalized match,1998,same start,overlap
+Ye:1998:DDLa,1998,Article,,no crosswalk link,,,,absent,,,
+Ye:1998:DDLb,1998,Article,,no crosswalk link,,,,absent,,,
+Yu:1998:DDM,1998,InProceedings,,no crosswalk link,,,,absent,,,
+Achdou:1999:DDM,1999,InCollection,,no crosswalk link,,,,absent,,,
+Al-Lawatia:1999:NCD,1999,InCollection,,no crosswalk link,,,,absent,,,overlap
+Alonso:1999:ODD,1999,Article,,no crosswalk link,,,,absent,,,iterative evolution
+Barth:1999:PDD,1999,Article,,no crosswalk link,,,,absent,,,iterative parallel
+Boglaev:1999:FDD,1999,InCollection,,no crosswalk link,,,,absent,,,evolution
+Brenner:1999:BDD,1999,Article,,no crosswalk link,,,,absent,,,balancing nonmatching
+Brenner:1999:CNS,1999,Article,,no crosswalk link,,,,absent,,,
+Cai:1999:EMM,1999,InCollection,,no crosswalk link,,,,absent,,,
+Casarin:1999:OSM,1999,InCollection,,no crosswalk link,,,,absent,,,Schwarz overlap
+Chan:1999:MSP,1999,InCollection,,no crosswalk link,,,,absent,,,multilevel
+Chien:1999:CDD,1999,Article,,no crosswalk link,,,,absent,,,
+Coclici:1999:DDM,1999,InCollection,,no crosswalk link,,,,absent,,,
+Cummings:1999:DDM,1999,InCollection,,no crosswalk link,,,,absent,,,mechanics
+Dahmen:1999:WMC,1999,Article,,outside frozen index,10.1137/s0036141098333451,,,normalized match,1999,same start,
+Driscoll:1999:NDD,1999,Article,,no crosswalk link,,,,absent,,,overlap
+Evans:1999:CGA,1999,InCollection,,no crosswalk link,,,,absent,,,nonlinear parallel
+Ewing:1999:DDC,1999,InCollection,,no crosswalk link,,,,absent,,,nonmatching
+Farhat:1999:FHS,1999,InCollection,,no crosswalk link,,,,absent,,,balancing
+Friese:1999:MMC,1999,InCollection,,no crosswalk link,,,,absent,,,multilevel
+Furuyama:1999:SDD,1999,Article,,no crosswalk link,,,,absent,,,
+Gander:1999:OCO,1999,InCollection,,no crosswalk link,,,,absent,,,Schwarz overlap
+Georgiev:1999:PDD,1999,InCollection,,no crosswalk link,,,,absent,,,parallel
+Germain-Renaud:1999:JBC,1999,Article,,no crosswalk link,,,,absent,,,parallel
+Goyon:1999:MPC,1999,InCollection,,no crosswalk link,,,,absent,,,multilevel parallel
+Graham:1999:FIT,1999,InCollection,,no crosswalk link,,,,absent,,,
+Heuer:1999:DDI,1999,InCollection,,no crosswalk link,,,,absent,,,
+Hu:1999:SDM,1999,Article,,no crosswalk link,,,,absent,,,
+Jung:1999:VAP,1999,Article,,no crosswalk link,,,,absent,,,iterative
+Kaporin:1999:PSL,1999,Article,,no crosswalk link,,,,absent,,,overlap parallel
+Keyes:1999:HSD,1999,InCollection,,no crosswalk link,,,,absent,,,
+Klawonn:1999:DDM,1999,InCollection,,no crosswalk link,,,,absent,,,mechanics
+Komornik:1999:RAC,1999,Book,,no crosswalk link,,,,absent,,,
+Korneev:1999:DDP,1999,Article,,no crosswalk link,,,,absent,,,iterative multilevel
+Kupka:1999:SGS,1999,InCollection,,no crosswalk link,,,,absent,,,inexact
+Lagnese:1999:DDE,1999,Article,,no crosswalk link,,,,absent,,,evolution
+Lagnese:1999:DDO,1999,InCollection,,no crosswalk link,,,,absent,,,
+Larsson:1999:DDM,1999,Article,,outside frozen index,10.1137/s1064827597325323,,,normalized match,1999,same start,
+Leugering:1999:DDD,1999,Article,,outside frozen index,10.1137/s0363012997331986,,,normalized match,1999,same start,
+Lions:1999:PAS,1999,Article,,outside frozen index,10.4171/ifb/1,,,normalized match,1999,same start,parallel
+Lube:1999:NOD,1999,InCollection,,no crosswalk link,,,,absent,,,overlap transmission evolution
+Lui:1999:SAM,1999,InCollection,,no crosswalk link,,,,absent,,,Schwarz
+Mateescu:1999:ISP,1999,InCollection,,no crosswalk link,,,,absent,,,substructure iterative
+McManus:1999:CLH,1999,InCollection,,no crosswalk link,,,,absent,,,iterative parallel
+Morlet:1999:CSO,1999,Article,,no crosswalk link,,,,absent,,,overlap
+Nepomnyaschikh:1999:POE,1999,InCollection,,no crosswalk link,,,,absent,,,iterative
+Niedermeier:1999:IAP,1999,InCollection,,no crosswalk link,,,,absent,,,
+Novak:1999:TCD,1999,InCollection,,no crosswalk link,,,,absent,,,
+Oswald:1999:IPM,1999,InCollection,,no crosswalk link,,,,absent,,,transmission iterative multilevel
+Otto:1999:PEN,1999,Article,,no crosswalk link,,,,absent,,,overlap
+Ovtchinnikov:1999:RSC,1999,InCollection,,no crosswalk link,,,,absent,,,mechanics
+Pain:1999:SAT,1999,Article,,no crosswalk link,,,,absent,,,parallel
+Pavarino:1999:DDA,1999,Article,,no crosswalk link,,,,absent,,,
+Quarteroni:1999:DDM,1999,Book,,title lead,,10.1093/oso/9780198501787.001.0001,1999,absent,,,
+Ronquist:1999:DDM,1999,InCollection,,no crosswalk link,,,,absent,,,
+Samarskii:1999:ASD,1999,Book,,no crosswalk link,,,,absent,,,
+Samarskii:1999:DDM,1999,InCollection,,no crosswalk link,,,,absent,,,evolution
+Shi:1999:CMM,1999,InCollection,,no crosswalk link,,,,absent,,,nonmatching multilevel
+Shishkin:1999:GAS,1999,Article,,no crosswalk link,,,,absent,,,inexact
+Stefanica:1999:FMM,1999,InCollection,,no crosswalk link,,,,absent,,,balancing nonmatching
+Steinbach:1999:DDB,1999,InCollection,,no crosswalk link,,,,absent,,,
+Tai:1999:ASD,1999,InCollection,,no crosswalk link,,,,absent,,,parallel
+Tai:1999:SCM,1999,InCollection,,no crosswalk link,,,,absent,,,
+Tallec:1999:CAD,1999,Article,,no crosswalk link,,,,absent,,,overlap
+Tallec:1999:ESM,1999,Article,,no crosswalk link,,,,absent,,,
+Xu:1999:SLP,1999,InCollection,,no crosswalk link,,,,absent,,,parallel
+Yu:1999:NIO,1999,InCollection,,no crosswalk link,,,,absent,,,
+Yu:1999:SPP,1999,Article,,no crosswalk link,,,,absent,,,evolution
+Kaporin:19xx:BSP,19xx,TechReport,Kaporin:19xx:BSP,no crosswalk link,,,,absent,,,iterative inexact
+Kolotilina:19xx:FSA,19xx,TechReport,Kolotilina:19xx:FSA,no crosswalk link,,,,absent,,,iterative inexact
+Abdoulaev:2000:DDN,2000,InCollection,,no crosswalk link,,,,absent,,,
+Abrashin:2000:ASD,2000,Article,,outside frozen index,10.1007/bf02754502,,,normalized match,2000,inspect start,evolution
+Abrashin:2000:EIS,2000,Article,,no crosswalk link,,,,absent,,,
+Alboin:2000:DDS,2000,InCollection,,outside frozen index,10.1007/3-540-45467-5_2,,,normalized match,,same start,transmission
+Alme:2000:DDM,2000,InCollection,,no crosswalk link,,,,absent,,,parallel
+Averbuch:2000:MPS,2000,InCollection,,no crosswalk link,,,,absent,,,parallel
+Baker:2000:NAV,2000,Book,,no crosswalk link,,,,absent,,,
+Beatson:2000:FSR,2000,Article,,outside frozen index,10.1137/s1064827599361771,,,normalized match,2001,same start,
+Berlanga:2000:GTD,2000,Article,,outside frozen index,10.1080/00036810008840866,,,normalized match,2000,same start,
+Bertoluzza:2000:WSP,2000,Article,,outside frozen index,10.1093/imanum/20.4.533,,,normalized match,2000,same start,iterative
+Bjorstad:2000:ASA,2000,InCollection,,no crosswalk link,,,,absent,,,Schwarz
+Blackburn:2000:DDR,2000,InProceedings,,no crosswalk link,,,,absent,,,transmission
+Boag:2000:MDD,2000,Article,,outside frozen index,10.1109/83.862638,,,inspect difference,2000,same start,multilevel
+Boglaev:2000:DDB,2000,Article,,no crosswalk link,,,,absent,,,
+Brenner:2000:LBN,2000,Article,,no crosswalk link,,,,absent,,,overlap iterative
+Ciegis:2000:ASM,2000,Article,,no crosswalk link,,,,absent,,,evolution
+Cohen:2000:WAM,2000,Article,,no crosswalk link,,,,absent,,,
+doCarmo:2000:DFE,2000,Article,,outside frozen index,10.1016/s0045-7825(00)00216-4,,,normalized match,2000,same start,
+Dostal:2000:DBDa,2000,InCollection,,outside frozen index,10.1016/b978-008043568-8/50016-x,,,normalized match,2000,same start,multilevel
+Dostal:2000:DBDb,2000,Article,,outside frozen index,10.1016/s0377-0427(99)00368-4,,,normalized match,2000,same start,multilevel
+Du:2000:GMA,2000,Article,,outside frozen index,10.1137/s0036142998343087,,,normalized match,2000,same start,overlap
+Egorov:2000:IDD,2000,Article,,outside frozen index,10.1007/bf02754239,,,inspect difference,2000,inspect start,
+Engelmann:2000:AFE,2000,InCollection,,no crosswalk link,,,,absent,,,nonmatching
+Farhat:2000:SDP,2000,Article,,identifier match,10.1002/1099-1506(200010/12)7:7/8<687::aid-nla219>3.0.co;2-s,10.1002/1099-1506(200010/12)7:7/8<687::aid-nla219>3.0.co;2-s,2000,normalized match,2000,same start,
+Farhat:2000:TLD,2000,Article,,no crosswalk link,,,,absent,,,
+Feng:2000:AFE,2000,Article,,outside frozen index,10.1137/s0036142999361529,,,normalized match,2000,same start,
+Fournier:2000:AAH,2000,InProceedings,,no crosswalk link,,,,absent,,,multilevel parallel
+Gaiffe:2000:MDD,2000,Article,,outside frozen index,10.1016/s0764-4442(00)01704-3,,,inspect difference,2000,same start,evolution
+Gervasio:2000:SAN,2000,InCollection,,no crosswalk link,,,,absent,,,inexact
+Gunzburger:2000:OBD,2000,Article,,outside frozen index,10.1137/s0036142998332864,,,normalized match,2000,same start,
+Gunzburger:2000:SEP,2000,Article,,no crosswalk link,,,,absent,,,
+Guo:2000:VBC,2000,Article,,no crosswalk link,,,,absent,,,multilevel parallel
+Gustafsson:2000:IHO,2000,Article,,no crosswalk link,,,,absent,,,evolution
+Haase:2000:PAO,2000,Article,,no crosswalk link,,,,absent,,,overlap parallel
+Hsiao:2000:DDM,2000,Article,,outside frozen index,10.1016/s0377-0427(00)00488-x,,,normalized match,2000,same start,
+Hsiao:2000:VMB,2000,InCollection,,no crosswalk link,,,,absent,,,
+Huang:2000:SEU,2000,Article,,outside frozen index,10.1007/bf02428361,,,normalized match,2000,inspect start,
+Klawonn:2000:DDM,2000,Article,,identifier match,10.1137/s1064827599352495,10.1137/s1064827599352495,2000,normalized match,2000,same start,inexact mechanics
+Krause:2000:NDD,2000,Article,,no crosswalk link,,,,absent,,,nonmatching mechanics
+Lagnese:2000:DDD,2000,Article,,outside frozen index,10.1137/s0363012998333530,,,normalized match,2000,same start,transmission inexact evolution
+Lai:2000:SDD,2000,Article,,no crosswalk link,,,,absent,,,Schwarz
+Laitinen:2000:MAI,2000,InCollection,,no crosswalk link,,,,absent,,,inexact
+Lee:2000:OBD,2000,Article,,no crosswalk link,,,,absent,,,nonlinear
+Li:2000:BEM,2000,Article,,no crosswalk link,,,,absent,,,
+Lions:2000:CIP,2000,InCollection,,no crosswalk link,,,,absent,,,
+Louchart:2000:SID,2000,Article,,no crosswalk link,,,,absent,,,
+Lube:2000:NNO,2000,Article,,no crosswalk link,,,,absent,,,overlap
+Lube:2000:NOD,2000,Article,,no crosswalk link,,,,absent,,,overlap
+Milyukova:2000:PIM,2000,Article,,outside frozen index,10.1007/bf02754508,,,inspect difference,2000,inspect start,iterative parallel
+Ould-Salihi:2000:BFD,2000,Article,,outside frozen index,10.1137/s1064827599350769,,,normalized match,2001,same start,
+Pavarino:2000:DDM,2000,Article,,no crosswalk link,,,,absent,,,overlap
+Pavarino:2000:ISM,2000,InCollection,,no crosswalk link,,,,absent,,,substructure
+Pousin:2000:DDN,2000,Article,,no crosswalk link,,,,absent,,,nonmatching
+Prado:2000:BTV,2000,Article,,no crosswalk link,,,,absent,,,evolution
+Rathmann:2000:MSS,2000,Article,,no crosswalk link,,,,absent,,,
+Stephan:2000:DDA,2000,Article,,no crosswalk link,,,,absent,,,
+Suzuki:2000:DDM,2000,Article,,no crosswalk link,,,,absent,,,
+Tiwari:2000:AMR,2000,Article,,outside frozen index,10.1080/00411450008200001,,,normalized match,2000,same start,
+Tse:2000:SPC,2000,Article,,no crosswalk link,,,,absent,,,
+White:2000:DDS,2000,Article,,no crosswalk link,,,,absent,,,
+Yang:2000:DDA,2000,InCollection,,outside frozen index,10.1007/3-540-45467-5_31,,,inspect difference,,same start,
+Zhang:2000:DDP,2000,InCollection,,outside frozen index,10.1007/3-540-45467-5_36,,,normalized match,,same start,iterative
+Alme:2001:DDM,2001,Article,,outside frozen index,10.1023/a:1008196906753,,,normalized match,2001,same start,parallel
+Auweter-Kurtz:2001:HDD,2001,InCollection,,no crosswalk link,,,,absent,,,
+Babin:2001:PDD,2001,Article,,no crosswalk link,,,,absent,,,parallel
+Bank:2001:NPD,2001,Article,,outside frozen index,10.1002/cpe.569,,,normalized match,2001,same start,parallel
+Bernardi:2001:SED,2001,Article,,no crosswalk link,,,,absent,,,
+Bjorstad:2001:DDS,2001,Article,,no crosswalk link,,,,absent,,,
+Boglaev:2001:DDS,2001,InCollection,,no crosswalk link,,,,absent,,,evolution
+Carvalho:2001:ATL,2001,Article,,outside frozen index,10.1137/s1064827598340809,,,normalized match,2001,same start,iterative
+Carvalho:2001:LPT,2001,Article,,no crosswalk link,,,,absent,,,overlap iterative
+Chakrabarti:2001:AQP,2001,Article,,outside frozen index,10.1007/s007780100049,,,normalized match,2001,same start,inexact
+Davies:2001:DDA,2001,InCollection,,no crosswalk link,,,,absent,,,
+Dekker:2001:PGD,2001,Article,,outside frozen index,10.1023/a:1021976809294,,,normalized match,2001,same start,iterative inexact
+Dobrev:2001:LRN,2001,InCollection,,outside frozen index,10.1007/3-540-45262-1_31,,,normalized match,2001,same start,overlap
+Dolean:2001:HDD,2001,Article,,outside frozen index,10.1080/10618560108940730,,,normalized match,2001,same start,multilevel
+Dostal:2001:FDD,2001,InCollection,,no crosswalk link,,,,absent,,,balancing
+Du:2001:EPA,2001,Article,,outside frozen index,10.1137/s0036142900381710,,,normalized match,2002,same start,evolution parallel
+Du:2001:OBN,2001,Article,,outside frozen index,10.1137/s0036142900380273,,,normalized match,2001,same start,overlap
+Dubois:2001:PRP,2001,InCollection,,no crosswalk link,,,,absent,,,
+Giles:2001:NRB,2001,InCollection,,no crosswalk link,,,,absent,,,
+Givoli:2001:OLA,2001,InCollection,,no crosswalk link,,,,absent,,,
+Grote:2001:NBC,2001,InCollection,,no crosswalk link,,,,absent,,,
+Grunbaum:2001:NIP,2001,Article,,outside frozen index,10.1088/0266-5611/17/6/322,,,normalized match,2001,same start,nonlinear
+Gubitoso:2001:DBD,2001,Article,,no crosswalk link,,,,absent,,,
+Gustafsson:2001:HOM,2001,InCollection,,no crosswalk link,,,,absent,,,
+Hagstrom:2001:TEA,2001,InCollection,,no crosswalk link,,,,absent,,,inexact
+Hoppe:2001:ODD,2001,Article,,no crosswalk link,,,,absent,,,overlap parallel
+Huang:2001:CVS,2001,Article,,no crosswalk link,,,,absent,,,iterative
+Jangveladze:2001:DDB,2001,Article,,no crosswalk link,,,,absent,,,
+Japhet:2001:BIC,2001,InCollection,,no crosswalk link,,,,absent,,,transmission
+Jenkins:2001:ABD,2001,Article,,outside frozen index,10.1137/s1064827500372274,,,normalized match,2001,same start,iterative
+Jia:2001:ODD,2001,Article,,no crosswalk link,,,,absent,,,overlap
+Jimack:2001:PAN,2001,Article,,no crosswalk link,,,,absent,,,iterative parallel
+Kiwi:2001:MMB,2001,Article,,no crosswalk link,,,,absent,,,
+Kluev:2001:TAT,2001,Book,,no crosswalk link,,,,absent,,,
+Korneev:2001:AOM,2001,Article,,outside frozen index,10.1023/a:1011970023932,,,inspect difference,2001,inspect start,transmission multilevel
+Krautle:2001:CMV,2001,InProceedings,,outside frozen index,10.1016/s0362-546x(01)00536-3,,,normalized match,2001,same start,iterative
+Laitinen:2001:ADD,2001,InCollection,,no crosswalk link,,,,absent,,,parallel
+Lazarov:2001:IPD,2001,Article,,no crosswalk link,,,,absent,,,inexact
+Made:2001:GDD,2001,Article,,no crosswalk link,,,,absent,,,iterative inexact parallel
+Marcinkowski:2001:DDM,2001,Article,,outside frozen index,10.1137/s0036142900371192,,,normalized match,2001,same start,nonmatching
+Nicoud:2001:BCC,2001,InCollection,,no crosswalk link,,,,absent,,,
+Nordstrom:2001:MPA,2001,InCollection,,no crosswalk link,,,,absent,,,
+Rahmouni:2001:PML,2001,InCollection,,no crosswalk link,,,,absent,,,
+Ramos:2001:DDT,2001,Article,,no crosswalk link,,,,absent,,,
+Serre:2001:HOA,2001,InProceedings,,outside frozen index,10.1016/s0362-546x(01)00541-7,,,normalized match,2001,same start,inexact
+Tidriri:2001:DSN,2001,Article,,outside frozen index,10.1080/10618560108970022,,,normalized match,2001,same start,Schwarz iterative nonlinear
+Toselli:2001:FDD,2001,Article,,outside frozen index,10.1137/s0036142999361372,,,normalized match,2001,same start,balancing inexact
+Tourette:2001:ABC,2001,InCollection,,no crosswalk link,,,,absent,,,
+Tourrette:2001:ABL,2001,Book,,no crosswalk link,,,,absent,,,
+Tse:2001:SDD,2001,InCollection,,outside frozen index,10.1007/3-540-44512-9_19,,,normalized match,2001,same start,
+Tselishcheva:2001:DDF,2001,InCollection,,outside frozen index,10.1007/3-540-45262-1_89,,,normalized match,2001,same start,
+Tsynkov:2001:CPM,2001,InCollection,,no crosswalk link,,,,absent,,,
+Tsynkov:2001:ITE,2001,InCollection,,no crosswalk link,,,,absent,,,
+Wang:2001:NCP,2001,Article,,no crosswalk link,,,,absent,,,parallel
+Wilhelm:2001:DDM,2001,InCollection,,no crosswalk link,,,,absent,,,
+Wohlmuth:2001:DMI,2001,Book,,no crosswalk link,,,,absent,,,
+Yotov:2001:ISP,2001,InCollection,,no crosswalk link,,,,absent,,,transmission iterative
+Yu:2001:LST,2001,Article,,outside frozen index,10.1137/s1064827500315360,,,normalized match,2001,same start,evolution
+Zhuang:2001:SGN,2001,InProceedings,,no crosswalk link,,,,absent,,,overlap evolution parallel
+Aarnes:2002:MDD,2002,Article,,outside frozen index,10.1007/s102550200004,,,normalized match,2002,same start,
+Almeida:2002:NCB,2002,Article,,no crosswalk link,,,,absent,,,
+Axelsson:2002:SSP,2002,Article,,outside frozen index,10.1002/nla.293,,,normalized match,2002,same start,iterative nonlinear
+Bank:2002:WOD,2002,Article,,outside frozen index,10.1137/s1064827501361425,,,normalized match,2002,inspect start,overlap iterative
+Baranger:2002:RDA,2002,InCollection,,no crosswalk link,,,,absent,,,Schwarz
+Beuchler:2002:MSI,2002,Article,,outside frozen index,10.1137/s0036142901393851,,,normalized match,2002,same start,multilevel
+Bjorstad:2002:ESM,2002,InCollection,,no crosswalk link,,,,absent,,,Schwarz nonmatching
+Boglaev:2002:SSP,2002,Article,,no crosswalk link,,,,absent,,,
+Boglaev:2002:UDD,2002,InCollection,,no crosswalk link,,,,absent,,,
+Boubendir:2002:DDM,2002,InCollection,,no crosswalk link,,,,absent,,,
+Bounaim:2002:UIS,2002,InCollection,,no crosswalk link,,,,absent,,,Schwarz
+Buffa:2002:EES,2002,Article,,outside frozen index,10.1007/s002110100298,,,normalized match,2002,same start,nonmatching
+Cai:2002:NAS,2002,InCollection,,no crosswalk link,,,,absent,,,Schwarz iterative inexact nonlinear
+Cai:2002:RRA,2002,InCollection,,no crosswalk link,,,,absent,,,Schwarz overlap iterative
+Cautres:2002:FVS,2002,InCollection,,no crosswalk link,,,,absent,,,nonmatching
+Chow:2002:SST,2002,Article,,no crosswalk link,,,,absent,,,
+Danek:2002:DDA,2002,Article,,outside frozen index,10.1007/3-540-47789-6_85,,,normalized match,2002,same start,mechanics
+Daoud:2002:FSA,2002,Article,,outside frozen index,10.1007/3-540-46043-8_32,,,normalized match,2002,same start,overlap
+Dashevski:2002:FDB,2002,InCollection,,no crosswalk link,,,,absent,,,
+Djambazov:2002:ADC,2002,InCollection,,no crosswalk link,,,,absent,,,
+Dolean:2002:NDD,2002,InCollection,,no crosswalk link,,,,absent,,,overlap
+Dostal:2002:SFV,2002,InCollection,,no crosswalk link,,,,absent,,,balancing
+Du:2002:DDM,2002,Article,,outside frozen index,10.1007/s00607-001-1432-y,,,untitled metadata,2002,same start,nonlinear evolution
+Faille:2002:NFM,2002,InCollection,,no crosswalk link,,,,absent,,,
+Frommer:2002:ACT,2002,InCollection,,no crosswalk link,,,,absent,,,Schwarz
+Gaiffe:2002:DDS,2002,Article,,outside frozen index,10.1007/s002110100367,,,untitled metadata,2002,same start,nonmatching inexact evolution
+Garbey:2002:FSS,2002,InCollection,,no crosswalk link,,,,absent,,,
+Giladi:2002:STD,2002,Article,,outside frozen index,10.1007/s002110100345,,,normalized match,2002,same start,evolution
+Gmati:2002:DDM,2002,InCollection,,no crosswalk link,,,,absent,,,
+Gravvanis:2002:DDF,2002,Article,,outside frozen index,10.1023/a:1020538522302,,,normalized match,2002,same start,iterative inexact
+Hoppe:2002:SOE,2002,InCollection,,no crosswalk link,,,,absent,,,
+Houzeaux:2002:GDD,2002,Book,,no crosswalk link,,,,absent,,,
+Israeli:2002:HDD,2002,InCollection,,no crosswalk link,,,,absent,,,multilevel
+Jimack:2002:PDD,2002,Article,,outside frozen index,10.1007/3-540-46080-2_84,,,normalized match,2002,same start,parallel
+Jurczyk:2002:DDC,2002,Article,,no crosswalk link,,,,absent,,,
+Kako:2002:DDM,2002,InCollection,,no crosswalk link,,,,absent,,,
+Klawonn:2002:FDM,2002,InCollection,,no crosswalk link,,,,absent,,,balancing
+Knopp:2002:ISM,2002,InCollection,,no crosswalk link,,,,absent,,,substructure
+Korneev:2002:FDD,2002,InCollection,,no crosswalk link,,,,absent,,,
+Kuznetsov:2002:DDF,2002,InCollection,,no crosswalk link,,,,absent,,,parallel
+Kwak:2002:DDP,2002,InCollection,,no crosswalk link,,,,absent,,,iterative
+Laitinen:2002:CDD,2002,InCollection,,no crosswalk link,,,,absent,,,
+Lemarchand:2002:MRM,2002,InCollection,,no crosswalk link,,,,absent,,,
+Marsden:2002:DDU,2002,Article,,outside frozen index,10.1007/3-540-46080-2_50,,,normalized match,2002,same start,
+Martikainen:2002:PLE,2002,InCollection,,no crosswalk link,,,,absent,,,iterative mechanics
+Mullen:2002:UDN,2002,InCollection,,no crosswalk link,,,,absent,,,overlap
+Pavarino:2002:BPI,2002,InCollection,,no crosswalk link,,,,absent,,,iterative
+Popoviciu:2002:PMS,2002,Article,,no crosswalk link,,,,absent,,,parallel
+Rapin:2002:CTI,2002,InCollection,,no crosswalk link,,,,absent,,,substructure
+Saas:2002:DDR,2002,InCollection,,no crosswalk link,,,,absent,,,transmission nonmatching
+Shi:2002:MMT,2002,InCollection,,no crosswalk link,,,,absent,,,nonmatching multilevel
+Tai:2002:DDM,2002,Article,,outside frozen index,10.1007/3-540-46043-8_34,,,normalized match,2002,same start,multilevel
+Yang:2002:PDD,2002,Article,,no crosswalk link,,,,absent,,,transmission parallel
+Zhou:2002:CRS,2002,Article,,outside frozen index,10.1007/s102550200045,,,normalized match,2002,same start,
+Zhu:2002:BEM,2002,Article,,no crosswalk link,,,,absent,,,overlap
+Zhuang:2002:SEI,2002,Article,,outside frozen index,10.1137/s1064827501384755,,,normalized match,2002,same start,evolution
+Adamidis:2003:PCT,2003,InCollection,,outside frozen index,10.1007/3-540-44839-x_51,,,normalized match,2003,same start,parallel
+Badea:2003:CTC,2003,Book,,no crosswalk link,,,,absent,,,
+Badea:2003:MSD,2003,InCollection,,no crosswalk link,,,,absent,,,Schwarz
+Bertoluzza:2003:AST,2003,Article,,outside frozen index,10.1007/s002110100340,,,normalized match,2003,same start,
+Bertoluzza:2003:MMA,2003,InCollection,,no crosswalk link,,,,absent,,,nonmatching inexact
+Bialecki:2003:NDD,2003,Article,,outside frozen index,10.1137/s0036142901399793,,,normalized match,2003,same start,overlap
+Boglaev:2003:DDA,2003,Article,,no crosswalk link,,,,absent,,,evolution
+Brenner:2003:LBT,2003,Article,,outside frozen index,10.1007/s002110100376,,,normalized match,2003,same start,overlap
+Brezzi:2003:CMM,2003,InCollection,,no crosswalk link,,,,absent,,,
+Cai:2003:DDM,2003,Article,,outside frozen index,10.1137/s0036142996296935,,,normalized match,2003,same start,
+Deng:2003:OPN,2003,Article,,identifier match,10.1137/s0036142902401281,10.1137/s0036142902401281,2003,normalized match,2003,same start,overlap parallel
+Diaz:2003:IMC,2003,InCollection,,no crosswalk link,,,,absent,,,
+Discacciati:2003:ADD,2003,InCollection,,no crosswalk link,,,,absent,,,
+Dryja:2003:DPM,2003,InCollection,,no crosswalk link,,,,absent,,,nonmatching iterative
+Dryja:2003:GFD,2003,InCollection,,no crosswalk link,,,,absent,,,balancing nonmatching
+Falletta:2003:AWM,2003,InCollection,,no crosswalk link,,,,absent,,,
+Gander:2003:NOO,2003,InCollection,,no crosswalk link,,,,absent,,,Schwarz overlap
+Garcia-Nocetti:2003:DAD,2003,InCollection,,no crosswalk link,,,,absent,,,
+Genseberger:2003:OSM,2003,InCollection,,no crosswalk link,,,,absent,,,Schwarz
+Giorda:2003:RRP,2003,InCollection,,no crosswalk link,,,,absent,,,transmission iterative
+Giraud:2003:GTO,2003,Article,,outside frozen index,10.1002/nla.324,,,normalized match,2003,same start,overlap
+Goldfeld:2003:BNN,2003,InCollection,,no crosswalk link,,,,absent,,,transmission balancing mechanics parallel
+Gosselet:2003:SRK,2003,InCollection,,no crosswalk link,,,,absent,,,iterative nonlinear mechanics
+Guo:2003:GAL,2003,Article,,outside frozen index,10.1137/s0036142902407150,,,normalized match,2003,same start,overlap
+Gustafson:2003:OTP,2003,Article,,outside frozen index,10.1002/nla.289,,,normalized match,2002,same start,iterative inexact
+Hackbusch:2003:DDD,2003,InCollection,,no crosswalk link,,,,absent,,,multilevel
+Heinrich:2003:NTF,2003,InCollection,,no crosswalk link,,,,absent,,,
+Herrera:2003:IAD,2003,InCollection,,no crosswalk link,,,,absent,,,
+Hientzsch:2003:FSS,2003,InCollection,,no crosswalk link,,,,absent,,,Schwarz iterative
+Holst:2003:ADD,2003,InCollection,,no crosswalk link,,,,absent,,,
+Hoppe:2003:ADD,2003,InCollection,,no crosswalk link,,,,absent,,,
+Houzeaux:2003:DRI,2003,InCollection,,no crosswalk link,,,,absent,,,overlap transmission
+Hu:2003:NDD,2003,Article,,outside frozen index,10.1137/s0036142901396909,,,normalized match,2003,same start,overlap
+Jimack:2003:PAN,2003,Article,,outside frozen index,10.1002/cpe.740,,,normalized match,2003,same start,iterative parallel
+Juarez:2003:NSM,2003,InCollection,,no crosswalk link,,,,absent,,,
+Kanaun:2003:BPM,2003,InCollection,,no crosswalk link,,,,absent,,,
+Keyes:2003:DDM,2003,InCollection,,no crosswalk link,,,,absent,,,
+Kloucek:2003:CMM,2003,InCollection,,no crosswalk link,,,,absent,,,nonmatching
+Kornhuber:2003:MMV,2003,InCollection,,no crosswalk link,,,,absent,,,multilevel
+Kwak:2003:CMC,2003,InCollection,,no crosswalk link,,,,absent,,,multilevel
+Kwak:2003:DDM,2003,Article,,outside frozen index,10.1002/nla.315,,,normalized match,2002,same start,
+Laitinen:2003:ADD,2003,InCollection,,no crosswalk link,,,,absent,,,parallel
+Lasser:2003:ODD,2003,Article,,no crosswalk link,,,,absent,,,overlap iterative inexact
+Lee:2003:SSC,2003,InCollection,,no crosswalk link,,,,absent,,,
+Li:2003:DPF,2003,InCollection,,no crosswalk link,,,,absent,,,balancing
+Lui:2003:NPN,2003,InCollection,,no crosswalk link,,,,absent,,,iterative nonlinear
+Mandel:2003:CBD,2003,Article,,outside frozen index,10.1002/nla.341,,,normalized match,2003,same start,balancing
+Mandel:2003:ISL,2003,InCollection,,no crosswalk link,,,,absent,,,substructure
+Nabben:2003:CBM,2003,Article,,outside frozen index,10.1007/s00211-002-0444-7,,,normalized match,2003,same start,Schwarz
+Nedoma:2003:SRR,2003,InCollection,,outside frozen index,10.1007/3-540-44839-x_63,,,normalized match,2003,same start,
+Pan:2003:DSM,2003,InCollection,,no crosswalk link,,,,absent,,,nonlinear
+Peirano:2003:DDS,2003,InCollection,,no crosswalk link,,,,absent,,,
+Pencheva:2003:BDD,2003,Article,,outside frozen index,10.1002/nla.316,,,normalized match,2002,same start,balancing nonmatching
+Qiang:2003:PPC,2003,InProceedings,,no crosswalk link,,,,absent,,,parallel
+Rivera-Gallego:2003:SAN,2003,Article,,no crosswalk link,,,,absent,,,
+Roux:2003:OIO,2003,InCollection,,no crosswalk link,,,,absent,,,transmission
+Sarkis:2003:PUC,2003,InCollection,,no crosswalk link,,,,absent,,,multilevel mechanics
+Sassi:2003:DDA,2003,InCollection,,no crosswalk link,,,,absent,,,transmission nonlinear
+Sherwin:2003:AAM,2003,InCollection,,no crosswalk link,,,,absent,,,
+Tai:2003:SND,2003,InCollection,,no crosswalk link,,,,absent,,,multilevel
+Tu:2003:SFE,2003,InCollection,,no crosswalk link,,,,absent,,,nonmatching
+Tzatchkov:2003:DDS,2003,InCollection,,no crosswalk link,,,,absent,,,
+Wan:2003:WPA,2003,InCollection,,no crosswalk link,,,,absent,,,multilevel evolution
+Wang:2003:QAD,2003,Article,,no crosswalk link,,,,absent,,,
+Wu:2003:DDA,2003,InCollection,,no crosswalk link,,,,absent,,,
+Yang:2003:CSU,2003,InProceedings,,no crosswalk link,,,,absent,,,
+Yates:2003:PIC,2003,InCollection,,no crosswalk link,,,,absent,,,parallel
+Zhou:2003:ODD,2003,Article,,no crosswalk link,,,,absent,,,overlap
+A:2004:DDM,2004,InCollection,,no crosswalk link,,,,absent,,,
+Akhmetzyanov:2004:UMM,2004,Article,,outside frozen index,10.1023/b:aurc.0000038722.90816.a9,,,inspect difference,2004,inspect start,
+Alaa:2004:DDM,2004,InCollection,,no crosswalk link,,,,absent,,,nonlinear
+Arina:2004:DDT,2004,Article,,no crosswalk link,,,,absent,,,
+Badea:2004:DDM,2004,Article,,outside frozen index,10.1016/j.jcp.2004.06.003,,,normalized match,2004,same start,
+Bank:2004:DDS,2004,Article,,outside frozen index,10.1137/s1064827503428096,,,normalized match,2004,same start,parallel
+Bayada:2004:NND,2004,Article,,outside frozen index,10.1016/j.aml.2003.10.010,,,normalized match,2004,same start,transmission
+Belgacem:2004:SDD,2004,Article,,outside frozen index,10.1137/s0036142900368824,,,normalized match,2004,same start,nonmatching
+Belibassakis:2004:TDG,2004,Article,,outside frozen index,10.1017/s0022112004009516,,,normalized match,2004,same start,
+Bertoluzza:2004:PMM,2004,Article,,outside frozen index,10.1002/anac.200410008,,,normalized match,2004,same start,substructure nonmatching iterative
+Bertoluzza:2004:SPT,2004,Article,,no crosswalk link,,,,absent,,,substructure iterative
+Blaheta:2004:SDP,2004,InCollection,,no crosswalk link,,,,absent,,,iterative parallel
+Boglaev:2004:MIA,2004,Article,,outside frozen index,10.1016/j.cam.2004.02.010,,,normalized match,2004,same start,nonlinear evolution
+Bru:2004:OAM,2004,Article,,outside frozen index,10.1016/j.laa.2003.10.022,,,normalized match,2004,same start,Schwarz overlap
+Cai:2004:RAS,2004,Article,,no crosswalk link,,,,absent,,,Schwarz overlap iterative
+Cautres:2004:LDD,2004,Article,,no crosswalk link,,,,absent,,,nonmatching
+Chang:2004:DDP,2004,Article,,no crosswalk link,,,,absent,,,evolution
+Crouseilles:2004:HKF,2004,Article,,outside frozen index,10.1016/j.jcp.2004.03.007,,,normalized match,2004,same start,
+Darvishi:2004:PDD,2004,Article,,no crosswalk link,,,,absent,,,iterative
+Dedner:2004:PLB,2004,Article,,outside frozen index,10.1007/s00791-004-0140-5,,,normalized match,2004,same start,balancing parallel
+Diaz:2004:NST,2004,InCollection,,no crosswalk link,,,,absent,,,
+Du:2004:NOD,2004,Article,,no crosswalk link,,,,absent,,,overlap evolution
+Feng:2004:PEE,2004,Article,,outside frozen index,10.1093/imanum/24.4.671,,,normalized match,2004,same start,
+Flemisch:2004:NDT,2004,InCollection,,no crosswalk link,,,,absent,,,overlap nonmatching
+Fritz:2004:CMN,2004,Article,,outside frozen index,10.1007/s10092-004-0087-4,,,normalized match,2004,same start,nonmatching mechanics
+Girault:2004:DDM,2004,Article,,no crosswalk link,,,,absent,,,evolution
+Hardy:2004:PIM,2004,Article,,no crosswalk link,,,,absent,,,nonlinear parallel
+Hu:2004:ESS,2004,Article,,outside frozen index,10.1137/s0036142902404108,,,normalized match,2004,same start,
+Hu:2004:PPS,2004,Article,,outside frozen index,10.1093/imanum/24.4.643,,,normalized match,2004,same start,substructure nonmatching iterative
+Huang:2004:NSE,2004,Article,,no crosswalk link,,,,absent,,,overlap mechanics
+Krizek:2004:CGA,2004,Book,,no crosswalk link,,,,absent,,,iterative
+Lagnese:2004:DDM,2004,Book,,no crosswalk link,,,,absent,,,
+Lin:2004:FEM,2004,Article,,outside frozen index,10.1002/fld.794,,,normalized match,2004,same start,
+Ling:2004:PRB,2004,Article,,outside frozen index,10.1016/j.mcm.2005.01.002,,,normalized match,2004,same start,iterative
+Maday:2004:RBE,2004,Article,,outside frozen index,10.1137/s1064827502419932,,,normalized match,2004,same start,
+Magoules:2004:ODT,2004,Article,,outside frozen index,10.1137/s1064827502415351,,,normalized match,2004,same start,overlap transmission
+Mair:2004:DDM,2004,Article,,outside frozen index,10.1016/j.cma.2004.04.006,,,normalized match,2004,same start,
+mongaMade:2004:PPI,2004,Article,,outside frozen index,10.1002/nla.348,,,inspect difference,2004,same start,inexact evolution parallel
+Nabben:2004:CDC,2004,Article,,outside frozen index,10.1137/s0036142903430451,,,normalized match,2004,same start,multilevel
+Oloomi:2004:TTS,2004,Article,,outside frozen index,10.1080/0020717042000269613,,,normalized match,2004,same start,evolution
+Park:2004:PMD,2004,Article,,no crosswalk link,,,,absent,,,nonmatching
+Pieska:2004:DDM,2004,Article,,no crosswalk link,,,,absent,,,
+Pino:2004:AAL,2004,Article,,outside frozen index,10.1023/b:comg.0000035076.46993.dd,,,normalized match,2004,same start,
+Rapin:2004:STF,2004,Article,,no crosswalk link,,,,absent,,,
+Rebollo:2004:SNO,2004,Article,,no crosswalk link,,,,absent,,,overlap
+Sala:2004:ATL,2004,Article,,outside frozen index,10.1051/m2an:2004038,,,normalized match,2004,same start,iterative
+Sergienko:2004:OCE,2004,Article,,outside frozen index,10.1007/s10559-005-0026-7,,,normalized match,2004,inspect start,transmission
+Sheng:2004:DDA,2004,Article,,no crosswalk link,,,,absent,,,evolution
+Tartakovsky:2004:EPR,2004,Article,,outside frozen index,10.1137/s106482750342711x,,,normalized match,2004,same start,
+Toselli:2004:DDM,2004,Article,,outside frozen index,10.1016/j.crma.2004.09.021,,,normalized match,2004,same start,balancing inexact
+Toselli:2004:DDP,2004,Article,,no crosswalk link,,,,absent,,,transmission iterative inexact
+vandenEshof:2004:IKS,2004,Article,,outside frozen index,10.1137/s0895479802403459,,,normalized match,2004,same start,iterative inexact
+Wendland:2004:SLG,2004,InCollection,,no crosswalk link,,,,absent,,,
+Wu:2004:DQD,2004,Article,,outside frozen index,10.1016/j.camwa.2004.08.008,,,normalized match,2004,same start,evolution
+Xiu:2004:TSN,2004,Article,,outside frozen index,10.1137/03060268x,,,normalized match,2004,same start,
+Yang:2004:SAA,2004,Article,,outside frozen index,10.1016/j.amc.2003.10.042,,,normalized match,2004,same start,Schwarz
+Zhu:2004:ODD,2004,Article,,no crosswalk link,,,,absent,,,overlap
+Acebron:2005:DDS,2005,Article,,outside frozen index,10.1137/030600692,,,normalized match,2005,same start,
+Bal:2005:CSP,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_43,,,normalized match,,same start,
+Baranger:2005:GAL,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_52,,,normalized match,,same start,Schwarz
+Bertoluzza:2005:FBM,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_53,,,normalized match,,same start,
+Beuchler:2005:DDP,2005,Article,,outside frozen index,10.1007/s00607-004-0091-1,,,normalized match,2005,same start,iterative
+Borne:2005:HMC,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_67,,,normalized match,2005,same start,multilevel
+Boursier:2005:MUW,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_54,,,normalized match,,same start,
+Boyd:2005:ACG,2005,Article,,outside frozen index,10.1145/1055531.1055538,,,normalized match,2005,same start,evolution
+Braverman:2005:HDD,2005,Article,,outside frozen index,10.1137/s1064827502417039,,,normalized match,2005,same start,multilevel
+Calugaru:2005:NOD,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_55,,,normalized match,,same start,overlap
+Chang:2005:DDM,2005,Article,,no crosswalk link,,,,absent,,,evolution
+Charmpis:2005:GBS,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_58,,,normalized match,,same start,transmission balancing parallel
+Chen:2005:ABP,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_57,,,normalized match,,same start,overlap nonlinear parallel
+Chen:2005:DEC,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_56,,,normalized match,,same start,iterative evolution
+Chen:2005:MHA,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_47,,,normalized match,,same start,multilevel
+Discacciati:2005:IMS,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_59,,,normalized match,2005,same start,
+Dostal:2005:SAN,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_50,,,normalized match,,same start,balancing
+Dryja:2005:FDM,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_34,,,normalized match,,same start,balancing nonmatching
+Farhat:2005:IDD,2005,Article,,no crosswalk link,,,,absent,,,
+Fischer:2005:PTS,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_44,,,normalized match,,same start,inexact evolution
+Garrido:2005:CAT,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_48,,,normalized match,,same start,evolution parallel
+Girault:2005:DGM,2005,Article,,no crosswalk link,,,,absent,,,overlap
+Griebel:2005:PPU,2005,InCollection,,outside frozen index,10.1007/3-540-27099-x_5,,,inspect difference,,same start,multilevel
+Hackbusch:2005:DSC,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_61,,,normalized match,,same start,multilevel
+Heinkenschloss:2005:BNN,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_62,,,normalized match,,same start,transmission balancing
+Heinrich:2005:NTM,2005,Article,,outside frozen index,10.1007/s00607-005-0123-5,,,normalized match,2005,same start,nonmatching
+Herrera:2005:MGV,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_29,,,normalized match,,same start,
+Hientzsch:2005:DDP,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_63,,,normalized match,,same start,iterative
+Hoppe:2005:DDM,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_39,,,normalized match,,same start,
+Hu:2005:NIU,2005,Article,,outside frozen index,10.1007/s00607-004-0093-z,,,normalized match,2004,same start,nonmatching
+Iske:2005:MSD,2005,Article,,outside frozen index,10.1007/s11075-004-3629-6,,,normalized match,2005,same start,multilevel inexact
+Kim:2005:FDF,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_35,,,normalized match,,same start,balancing nonmatching
+Klawonn:2005:SCR,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_36,,,normalized match,,same start,balancing
+Kopyssov:2005:PDO,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_64,,,normalized match,,same start,parallel
+Krause:2005:FSC,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_51,,,normalized match,,same start,
+Krautle:2005:DDM,2005,Article,,no crosswalk link,,,,absent,,,transmission iterative
+Krzyzanowski:2005:DDD,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_66,,,normalized match,,same start,
+Kucera:2005:FBD,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_37,,,normalized match,,same start,balancing
+Kulkarni:2005:DDB,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_65,,,normalized match,2005,same start,nonlinear
+Kuznetsov:2005:MFE,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_30,,,normalized match,,same start,nonmatching
+Lamichhane:2005:MFE,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_31,,,normalized match,,same start,nonmatching
+Li:2005:RTC,2005,Article,,no crosswalk link,,,,absent,,,Schwarz overlap transmission
+Maday:2005:PTI,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_45,,,normalized match,,same start,evolution parallel
+Marcinkowski:2005:PPS,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_68,,,normalized match,,same start,parallel
+Marek:2005:AAS,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_69,,,normalized match,,same start,Schwarz
+Martin:2005:SWR,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_70,,,normalized match,,same start,Schwarz
+McGee:2005:NCF,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_32,,,normalized match,,same start,nonmatching
+Miglio:2005:MSF,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_40,,,normalized match,2005,same start,
+Mihai:2005:TGA,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_71,,,normalized match,,same start,
+Min:2005:DDS,2005,Article,,outside frozen index,10.1137/s0036142903423836,,,normalized match,2005,same start,inexact
+Mokhtarzadeh:2005:SIM,2005,Article,,no crosswalk link,,,,absent,,,
+Nepomnyaschikh:2005:PHP,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_42,,,normalized match,,same start,iterative
+Pavarino:2005:PSC,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_72,,,normalized match,,same start,parallel
+Pieska:2005:PCM,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_73,,,normalized match,,same start,
+Rahman:2005:ASP,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_33,,,normalized match,,same start,Schwarz nonmatching iterative
+Rebollo:2005:SNO,2005,Article,,no crosswalk link,,,,absent,,,overlap
+Saas:2005:FVM,2005,Article,,outside frozen index,10.1137/s0036142903434059,,,normalized match,2005,same start,transmission nonmatching
+Sala:2005:ICB,2005,Article,,outside frozen index,10.1137/040617455,,,normalized match,2005,same start,iterative
+Santos:2005:PTB,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_60,,,normalized match,2005,same start,iterative
+Scherer:2005:WNE,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_41,,,normalized match,,same start,iterative
+Staff:2005:SPA,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_46,,,normalized match,,same start,
+Stefanica:2005:CND,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_38,,,normalized match,,same start,balancing nonmatching
+Steinbach:2005:NDD,2005,Article,,no crosswalk link,,,,absent,,,nonmatching
+Tai:2005:NPI,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_49,,,normalized match,,same start,multilevel nonlinear
+Vandewalle:2005:OOS,2005,InCollection,,outside frozen index,10.1007/3-540-26825-1_28,,,normalized match,,same start,Schwarz overlap evolution
+Vasilevskii:2005:CT,2005,InCollection,,no crosswalk link,,,,absent,,,
+Zhou:2005:DDM,2005,Article,,no crosswalk link,,,,absent,,,evolution
+Ali:2006:DDT,2006,InCollection,,outside frozen index,10.1007/978-3-540-32862-9_58,,,normalized match,2006,same start,
+Antonietti:2006:SDD,2006,InCollection,,outside frozen index,10.1007/978-3-540-34288-5_37,,,normalized match,,same start,Schwarz iterative inexact
+Badea:2006:DDM,2006,Article,,no crosswalk link,,,,absent,,,
+Bendali:2006:NOD,2006,Article,,outside frozen index,10.1007/s00211-006-0010-9,,,normalized match,2006,same start,overlap
+Boglaev:2006:IDD,2006,Article,,no crosswalk link,,,,absent,,,nonlinear
+Boglaev:2006:MAS,2006,Article,,outside frozen index,10.1163/156939506779874590,,,normalized match,2006,same start,nonlinear evolution
+Boglaev:2006:MDD,2006,Article,,no crosswalk link,,,,absent,,,nonlinear evolution
+Boglaev:2006:MIS,2006,Article,,outside frozen index,10.1007/s00607-006-0168-0,,,normalized match,2006,same start,nonlinear
+Bresch:2006:OSL,2006,Article,,no crosswalk link,,,,absent,,,
+Bruaset:2006:NSP,2006,Book,,outside frozen index,10.1007/3-540-31619-1,,,normalized match,2006,missing,parallel
+Buffa:2006:CDT,2006,InCollection,,outside frozen index,10.1007/978-3-540-34288-5_1,,,normalized match,,same start,
+Burman:2006:DDM,2006,Article,,outside frozen index,10.1137/050634736,,,normalized match,2006,same start,
+Chang:2006:DDM,2006,Article,,no crosswalk link,,,,absent,,,evolution
+Cheng:2006:IMP,2006,Article,,outside frozen index,10.1016/j.amc.2005.12.023,,,normalized match,2006,same start,
+Clement:2006:DDS,2006,Article,,no crosswalk link,,,,absent,,,
+Codina:2006:NAH,2006,Article,,outside frozen index,10.1002/fld.1215,,,normalized match,2006,same start,inexact
+Darmana:2006:PEL,2006,Article,,outside frozen index,10.1016/j.jcp.2006.05.011,,,normalized match,2006,same start,parallel
+Dolean:2006:NDD,2006,Article,,outside frozen index,10.1051/m2an:2006026,,,normalized match,2006,same start,
+Dostal:2006:TFE,2006,Article,,outside frozen index,10.1002/cnm.881,,,normalized match,2006,same start,balancing
+Duan:2006:MGM,2006,Article,,outside frozen index,10.1016/j.amc.2005.11.153,,,normalized match,2006,same start,
+Formaggia:2006:DDT,2006,InCollection,,outside frozen index,10.1007/3-540-31619-1_4,,,normalized match,2006,same start,
+Fu:2006:PCF,2006,Article,,outside frozen index,10.1007/s11741-006-0049-y,,,normalized match,2006,same start,iterative parallel
+Glowinski:2006:DDM,2006,InCollection,,outside frozen index,10.1007/978-3-540-34288-5_121,,,normalized match,,same start,evolution
+Gosselet:2006:NOD,2006,Article,,no crosswalk link,,,,absent,,,overlap
+Heinkenschloss:2006:NND,2006,Article,,no crosswalk link,,,,absent,,,transmission iterative
+Helmig:2006:MPS,2006,Book,,outside frozen index,10.1007/978-3-540-34961-7,,,normalized match,2006,missing,
+Hesthaven:2006:PLI,2006,Article,,outside frozen index,10.1007/s10915-006-9085-9,,,normalized match,2006,same start,
+Hlavacek:2006:WSD,2006,Article,,no crosswalk link,,,,absent,,,
+Ivanov:2006:DDA,2006,Article,,no crosswalk link,,,,absent,,,parallel
+Jiang:2006:CAF,2006,Article,,outside frozen index,10.1016/j.cma.2006.04.006,,,normalized match,2006,same start,overlap
+Jiang:2006:MME,2006,Article,,no crosswalk link,,,,absent,,,nonmatching multilevel
+Jun:2006:AMD,2006,Article,,no crosswalk link,,,,absent,,,
+Jun:2006:DDM,2006,Article,,outside frozen index,10.1016/j.amc.2006.06.008,,,normalized match,2006,same start,transmission evolution
+Jun:2006:IDD,2006,Article,,no crosswalk link,,,,absent,,,evolution
+Jun:2006:RDD,2006,Article,,no crosswalk link,,,,absent,,,evolution
+Klawonn:2006:FDD,2006,Article,,no crosswalk link,,,,absent,,,balancing
+Klawonn:2006:PID,2006,Article,,outside frozen index,10.1137/050624364,,,normalized match,2006,same start,balancing mechanics parallel
+Langer:2006:CFB,2006,Article,,outside frozen index,10.1002/zamm.200610294,,,normalized match,2006,same start,nonlinear
+Lee:2006:OBD,2006,Article,,no crosswalk link,,,,absent,,,evolution
+Li:2006:BAI,2006,Article,,outside frozen index,10.1137/050628556,,,normalized match,2006,same start,balancing
+Li:2006:DDC,2006,Article,,no crosswalk link,,,,absent,,,evolution
+Li:2006:FDN,2006,Article,,no crosswalk link,,,,absent,,,overlap nonmatching
+Li:2006:VDP,2006,Article,,outside frozen index,10.1109/tap.2006.882191,,,normalized match,2006,same start,
+Lou:2006:NET,2006,Article,,outside frozen index,10.1109/tap.2006.882178,,,normalized match,2006,same start,evolution
+Lu:2006:FDD,2006,Article,,no crosswalk link,,,,absent,,,
+Manservisi:2006:NAV,2006,Article,,outside frozen index,10.1137/060655407,,,normalized match,2006,same start,
+Mokhtarzadeh:2006:BCE,2006,Article,,no crosswalk link,,,,absent,,,parallel
+Of:2006:BET,2006,InCollection,,outside frozen index,10.1007/978-3-540-34961-7_14,,,normalized match,2006,same start,
+Pasquetti:2006:NNS,2006,Article,,outside frozen index,10.1007/s10665-006-9066-x,,,normalized match,2006,same start,transmission
+Pohoata:2006:BET,2006,Article,,no crosswalk link,,,,absent,,,
+Qin:2006:PRT,2006,Article,,identifier match,10.1137/05063790x,10.1137/05063790x,2006,normalized match,2006,same start,overlap transmission parallel
+Quarteroni:2006:ISD,2006,Article,,no crosswalk link,,,,absent,,,transmission iterative
+Rodriguez:2006:NND,2006,Article,,no crosswalk link,,,,absent,,,overlap
+Ryabenkii:2006:ACS,2006,Article,,outside frozen index,10.1134/s0965542506100137,,,inspect difference,2006,inspect start,
+Shi:2006:USC,2006,Article,,outside frozen index,10.1137/040609215,,,normalized match,2006,same start,inexact parallel
+Utzmann:2006:HDD,2006,InCollection,,outside frozen index,10.1007/978-3-540-34961-7_13,,,normalized match,,same start,
+Wang:2006:RFP,2006,Article,,no crosswalk link,,,,absent,,,parallel
+Wendland:2006:CAR,2006,InCollection,,outside frozen index,10.1016/s1570-579x(06)80010-8,,,normalized match,2006,same start,inexact
+Wong:2006:DDR,2006,Article,,no crosswalk link,,,,absent,,,
+Zhang:2006:DDA,2006,Article,,outside frozen index,10.1016/j.cma.2005.11.017,,,normalized match,2006,same start,
+Adibi:2007:NSB,2007,Article,,no crosswalk link,,,,absent,,,multilevel
+Alart:2007:CME,2007,InCollection,,outside frozen index,10.1007/978-3-211-77298-0_5,,,normalized match,2007,same start,
+Badia:2007:SFS,2007,Article,,identifier match,10.1002/nme.1998,10.1002/nme.1998,2007,normalized match,2007,same start,mechanics
+Baraket:2007:SLD,2007,Article,,outside frozen index,10.1016/j.anihpc.2006.06.009,,,normalized match,2007,same start,nonlinear
+Betcke:2007:GFD,2007,Article,,outside frozen index,10.1093/imanum/drl030,,,normalized match,2006,same start,
+Beuchler:2007:OAS,2007,Article,,outside frozen index,10.1515/jnum.2007.012,,,normalized match,2007,missing,Schwarz overlap iterative
+Biegler:2007:RTP,2007,Book,,no crosswalk link,,,,absent,,,evolution
+Blakely:2007:HMS,2007,InCollection,,outside frozen index,10.1007/978-1-4020-6095-3_11,,,normalized match,,same start,
+Boglaev:2007:BMD,2007,Article,,no crosswalk link,,,,absent,,,
+Boglaev:2007:MIS,2007,Article,,no crosswalk link,,,,absent,,,
+Borne:2007:JDD,2007,Article,,no crosswalk link,,,,absent,,,iterative
+Bradji:2007:ODC,2007,Article,,outside frozen index,10.1093/imanum/drl038,,,normalized match,2007,same start,nonmatching
+Daoud:2007:TLE,2007,Article,,no crosswalk link,,,,absent,,,overlap transmission evolution parallel
+Degond:2007:MIM,2007,Article,,outside frozen index,10.1016/j.jcp.2007.08.027,,,normalized match,2007,same start,transmission
+Discacciati:2007:RRD,2007,Article,,outside frozen index,10.1137/06065091x,,,normalized match,2007,same start,transmission
+Domoradova:2007:PPP,2007,Article,,outside frozen index,10.1002/nla.555,,,normalized match,2007,same start,iterative
+Dryja:2007:BMD,2007,Article,,outside frozen index,10.1016/j.jco.2007.02.003,,,normalized match,2007,same start,balancing
+Dryja:2007:DDD,2007,Article,,outside frozen index,10.1007/s00211-007-0103-0,,,normalized match,2007,same start,evolution
+Feng:2007:SDH,2007,Article,,no crosswalk link,,,,absent,,,
+Fornasier:2007:DDM,2007,Article,,outside frozen index,10.1088/0266-5611/23/6/014,,,normalized match,2007,same start,
+Galanin:2007:FFS,2007,Article,,no crosswalk link,,,,absent,,,
+Gamez:2007:PID,2007,InCollection,,outside frozen index,10.2495/be070151,,,normalized match,2007,same start,mechanics parallel
+Gander:2007:APS,2007,Article,,identifier match,10.2478/v10006-007-0032-1,10.2478/v10006-007-0032-1,2007,normalized match,2007,same start,substructure
+Graham:2007:DDM,2007,Article,,outside frozen index,10.1007/s00211-007-0074-1,,,normalized match,2007,same start,
+Grossmann:2007:NTP,2007,Book,,outside frozen index,10.1007/978-3-540-71584-9,,,normalized match,2007,missing,
+Herty:2007:DDM,2007,Article,,no crosswalk link,,,,absent,,,
+Hosseini:2007:EIR,2007,Article,,no crosswalk link,,,,absent,,,
+Iliev:2007:NST,2007,Article,,no crosswalk link,,,,absent,,,iterative
+Janka:2007:DDS,2007,Article,,outside frozen index,10.1016/j.matcom.2007.01.033,,,normalized match,2007,same start,
+Jin:2007:PDD,2007,Article,,outside frozen index,10.1137/060662381,,,normalized match,2007,same start,parallel
+Kahou:2007:EFM,2007,Article,,outside frozen index,10.1016/j.apnum.2007.01.009,,,normalized match,2007,same start,Schwarz iterative
+Kim:2007:FDP,2007,Article,,no crosswalk link,,,,absent,,,balancing nonmatching iterative
+Knyazev:2007:BLO,2007,Article,,outside frozen index,10.1137/060661624,,,normalized match,2007,same start,iterative
+Koko:2007:LMB,2007,Article,,outside frozen index,10.1007/s10596-007-9054-x,,,normalized match,2007,same start,nonlinear
+Korneev:2007:SDD,2007,Article,,outside frozen index,10.1134/s0965542507100077,,,normalized match,2007,inspect start,
+Lau:2007:MSM,2007,Article,,outside frozen index,10.1016/j.jcp.2007.08.032,,,normalized match,2007,same start,evolution
+Laursen:2007:REM,2007,InCollection,,outside frozen index,10.1007/978-1-4020-6405-0_8,,,normalized match,,same start,nonmatching parallel
+Lerner:2007:CSI,2007,Article,,no crosswalk link,,,,absent,,,balancing
+Li:2007:DDU,2007,Article,,no crosswalk link,,,,absent,,,evolution
+Li:2007:FFW,2007,Article,,outside frozen index,10.1364/josab.24.002406,,,normalized match,2007,same start,evolution
+Li:2007:NDP,2007,Article,,outside frozen index,10.1109/tap.2007.905954,,,normalized match,2007,same start,
+Liu:2007:DQD,2007,Article,,no crosswalk link,,,,absent,,,
+Lu:2007:FDD,2007,Article,,no crosswalk link,,,,absent,,,evolution
+Mandel:2007:BFD,2007,Article,,outside frozen index,10.1007/s00607-007-0254-y,,,normalized match,2007,same start,balancing
+Marcinkowski:2007:ASM,2007,Article,,no crosswalk link,,,,absent,,,Schwarz nonmatching
+Min:2007:PFD,2007,Article,,no crosswalk link,,,,absent,,,overlap parallel
+Nepomnyaschikh:2007:DDM,2007,InCollection,,title lead,,10.1007/978-88-470-5522-3_18,2014,absent,,,
+Ovall:2007:HMT,2007,Article,,outside frozen index,10.1007/s00607-007-0235-1,,,normalized match,2007,same start,multilevel
+Philippe:2007:CED,2007,Article,,outside frozen index,10.1016/j.cma.2006.03.026,,,normalized match,2007,same start,
+Popov:2007:DDT,2007,Book,,outside frozen index,10.2495/978-1-84564-100-9,,,normalized match,2007,missing,
+Power:2007:NOD,2007,InCollection,,outside frozen index,10.2495/be070021,,,normalized match,2007,same start,overlap transmission
+Rivers:2007:FFL,2007,Article,,outside frozen index,10.1145/1275808.1276480,,,inspect difference,2007,inspect start,evolution mechanics
+Roberts:2007:PFV,2007,Article,,no crosswalk link,,,,absent,,,parallel
+Saleri:2007:GMA,2007,InCollection,,outside frozen index,10.1142/9789812709394_0047,,,normalized match,2007,same start,
+Schadle:2007:DDM,2007,Article,,identifier match,10.1016/j.jcp.2007.04.017,10.1016/j.jcp.2007.04.017,2007,normalized match,2007,same start,
+Sergienko:2007:IPT,2007,Article,,no crosswalk link,,,,absent,,,
+Tang:2007:CDD,2007,Article,,outside frozen index,10.1137/040607423,,,normalized match,2007,same start,
+Tavakoli:2007:NPG,2007,Article,,no crosswalk link,,,,absent,,,parallel
+Tian:2007:ODD,2007,Article,,no crosswalk link,,,,absent,,,overlap evolution parallel
+Tu:2007:BAF,2007,Article,,no crosswalk link,,,,absent,,,balancing
+Ulbrich:2007:GSM,2007,InCollection,,no crosswalk link,,,,absent,,,evolution
+Zeng:2007:NDD,2007,Article,,no crosswalk link,,,,absent,,,overlap transmission
+Abramov:2008:MIS,2008,Article,,outside frozen index,10.1080/00411450802522961,,,normalized match,2008,same start,
+Aldegunde:2008:DPF,2008,InCollection,,outside frozen index,10.1007/978-3-540-78827-0_11,,,normalized match,2008,same start,parallel
+Ali:2008:DDT,2008,InCollection,,outside frozen index,10.1007/978-3-540-71992-2_78,,,inspect difference,2008,same start,
+Barka:2008:ISB,2008,Article,,outside frozen index,10.1016/j.cpc.2007.11.001,,,inspect difference,2008,same start,
+Bencteux:2008:DDE,2008,InCollection,,outside frozen index,10.1007/978-1-4020-8758-5_8,,,normalized match,2008,same start,
+Boglaev:2008:SSE,2008,Article,,no crosswalk link,,,,absent,,,
+Borges:2008:NSV,2008,InCollection,,outside frozen index,10.4064/bc81-0-4,,,normalized match,2008,same start,Schwarz iterative mechanics
+Bouchala:2008:TSS,2008,Article,,outside frozen index,10.1007/s00607-008-0257-3,,,normalized match,2008,same start,
+Cai:2008:SGE,2008,Article,,outside frozen index,10.1016/j.jcp.2008.08.012,,,normalized match,2008,same start,Schwarz
+Casazza:2008:RFF,2008,InCollection,,no crosswalk link,,,,absent,,,
+Cocle:2008:CVC,2008,Article,,outside frozen index,10.1016/j.jcp.2007.10.010,,,normalized match,2008,same start,parallel
+Dimarco:2008:DDT,2008,InCollection,,outside frozen index,10.1007/978-3-540-75712-2_43,,,normalized match,2008,same start,
+Dohrmann:2008:DDL,2008,Article,,outside frozen index,10.1137/070685841,,,normalized match,2008,same start,Schwarz overlap
+Evgrafov:2008:LSP,2008,Article,,outside frozen index,10.1007/s00158-007-0190-7,,,normalized match,2007,same start,substructure parallel
+Fernandez:2008:DDB,2008,InCollection,,no crosswalk link,,,,absent,,,nonlinear
+Gander:2008:SMC,2008,Article,,no crosswalk link,,,,absent,,,Schwarz
+Garcia-Espinosa:2008:ONU,2008,Article,,outside frozen index,10.1002/nme.2348,,,normalized match,2008,same start,
+Gates:2008:AMD,2008,Article,,outside frozen index,10.1002/nme.2361,,,normalized match,2008,same start,nonlinear parallel
+Gerardo-Giorda:2008:BWR,2008,Article,,outside frozen index,10.1515/jnum.2008.013,,,normalized match,2008,missing,balancing
+Glowinski:2008:PDE,2008,Book,,outside frozen index,10.1007/978-1-4020-8758-5,,,normalized match,2008,missing,
+Hadri:2008:FNS,2008,Article,,outside frozen index,10.1260/174830108786231704,,,normalized match,2008,same start,
+He:2008:PBP,2008,InCollection,,outside frozen index,10.1007/978-3-540-75199-1_68,,,normalized match,2008,same start,Schwarz
+Jenkins:2008:DDM,2008,Article,,no crosswalk link,,,,absent,,,mechanics
+Kako:2008:NMW,2008,InCollection,,outside frozen index,10.1007/978-3-540-75199-1_69,,,normalized match,2008,same start,evolution
+Khanal:2008:ENM,2008,Article,,no crosswalk link,,,,absent,,,
+Klawonn:2008:SEF,2008,Article,,outside frozen index,10.1016/j.cma.2008.08.017,,,normalized match,2008,same start,balancing iterative
+Koko:2008:CAO,2008,Article,,no crosswalk link,,,,absent,,,
+Koko:2008:UBR,2008,Article,,outside frozen index,10.1016/j.cma.2008.08.011,,,normalized match,2008,same start,
+Korneev:2008:FDD,2008,InCollection,,outside frozen index,10.1007/978-3-540-75199-1_70,,,normalized match,2008,same start,
+Kruis:2008:RMI,2008,InCollection,,outside frozen index,10.1007/978-3-540-75199-1_71,,,normalized match,2008,same start,balancing
+Kuttler:2008:DDD,2008,InCollection,,outside frozen index,10.1007/978-3-540-75199-1_72,,,normalized match,2008,same start,
+Lapin:2008:LMB,2008,InCollection,,outside frozen index,10.1007/978-1-4020-8758-5_7,,,normalized match,2008,same start,evolution
+Li:2008:DDC,2008,Article,,no crosswalk link,,,,absent,,,
+Li:2008:SSM,2008,Article,,no crosswalk link,,,,absent,,,
+Linardakis:2008:ASG,2008,Article,,outside frozen index,10.1145/1322436.1322440,,,inspect difference,2008,inspect start,
+Mai-Duy:2008:EHO,2008,InCollection,,no crosswalk link,,,,absent,,,
+Marcinkowski:2008:FDM,2008,InCollection,,outside frozen index,10.1007/978-3-540-75199-1_73,,,normalized match,2008,same start,balancing nonmatching
+Mehl:2008:CEI,2008,InCollection,,outside frozen index,10.1007/978-3-540-75199-1_74,,,normalized match,2008,same start,
+Munteanu:2008:OAS,2008,InCollection,,outside frozen index,10.1007/978-3-540-75199-1_75,,,normalized match,2008,same start,Schwarz overlap nonlinear evolution
+Nagaiah:2008:ANS,2008,Article,,no crosswalk link,,,,absent,,,
+Nagaiah:2008:PNS,2008,InCollection,,outside frozen index,10.1007/978-3-540-75199-1_76,,,normalized match,2008,same start,parallel
+Panasenko:2008:FVI,2008,Article,,outside frozen index,10.1080/00036810802282533,,,normalized match,2008,same start,
+Parks:2008:CAC,2008,Article,,outside frozen index,10.1137/070682848,,,normalized match,2008,same start,
+Qin:2008:OSM,2008,Article,,outside frozen index,10.1137/070682149,,,normalized match,2008,same start,Schwarz transmission evolution
+Repin:2008:AFF,2008,Article,,outside frozen index,10.1515/rjnamm.2008.029,,,normalized match,2008,missing,
+Ribalta:2008:AAM,2008,InCollection,,outside frozen index,10.1007/978-3-540-75199-1_77,,,normalized match,2008,same start,parallel
+Sala:2008:PHP,2008,Article,,outside frozen index,10.1145/1326548.1326549,,,inspect difference,2008,inspect start,parallel
+Sassi:2008:GLN,2008,InCollection,,outside frozen index,10.1007/978-3-540-75199-1_78,,,normalized match,2008,same start,overlap
+Scacchi:2008:MSM,2008,InCollection,,outside frozen index,10.1007/978-3-540-75199-1_79,,,normalized match,2008,same start,Schwarz iterative multilevel
+Stals:2008:PLO,2008,InCollection,,outside frozen index,10.1007/978-3-540-75199-1_80,,,normalized match,2008,same start,iterative inexact
+Stephan:2008:DDA,2008,InCollection,,outside frozen index,10.1007/978-3-540-75199-1_81,,,normalized match,2008,same start,
+Tavakoli:2008:FMN,2008,Article,,outside frozen index,10.1002/cnm.1062,,,normalized match,2007,same start,
+Tu:2008:BED,2008,InCollection,,outside frozen index,10.2495/be080181,,,normalized match,2008,same start,overlap
+Tutberidze:2008:MDD,2008,Article,,no crosswalk link,,,,absent,,,
+Vabishchevich:2008:DDM,2008,Article,,no crosswalk link,,,,absent,,,overlap evolution
+Vidal:2008:BQI,2008,Article,,outside frozen index,10.1002/nme.2380,,,normalized match,2008,same start,
+Wheeler:2008:MCM,2008,InCollection,,no crosswalk link,,,,absent,,,nonmatching
+Zhang:2008:DDM,2008,Article,,no crosswalk link,,,,absent,,,
+Zhu:2008:DDP,2008,Article,,outside frozen index,10.1002/nla.566,,,normalized match,2008,same start,iterative
+Acebron:2009:DDS,2009,Article,,outside frozen index,10.1016/j.jcp.2009.04.034,,,normalized match,2009,same start,nonlinear evolution
+Alduncin:2009:AAT,2009,Article,,outside frozen index,10.1007/s10496-009-0254-1,,,normalized match,2009,same start,
+Amini:2009:MSD,2009,Article,,outside frozen index,10.1002/nme.2565,,,normalized match,2009,same start,
+Aulisa:2009:CDD,2009,InProceedings,,no crosswalk link,,,,absent,,,
+Badia:2009:CBN,2009,Article,,outside frozen index,10.1016/j.jcp.2009.07.019,,,normalized match,2009,same start,mechanics
+Bernardi:2009:PEA,2009,Article,,no crosswalk link,,,,absent,,,overlap
+Blatt:2009:CCD,2009,Article,,no crosswalk link,,,,absent,,,parallel
+Borhanifar:2009:USP,2009,Article,,no crosswalk link,,,,absent,,,parallel
+Cai:2009:NSM,2009,Article,,outside frozen index,10.1137/080721868,,,normalized match,2009,same start,
+Chen:2009:DDM,2009,Article,,no crosswalk link,,,,absent,,,nonmatching
+Delis:2009:FVM,2009,Article,,outside frozen index,10.1016/j.matcom.2009.05.010,,,normalized match,2009,same start,parallel
+Diyak:2009:CNP,2009,Article,,no crosswalk link,,,,absent,,,transmission mechanics parallel
+Dolean:2009:DND,2009,Article,,no crosswalk link,,,,absent,,,
+Duan:2009:NDD,2009,Article,,outside frozen index,10.1016/j.enganabound.2009.05.002,,,normalized match,2009,same start,
+Elleithy:2009:ADD,2009,Article,,outside frozen index,10.1002/nme.2608,,,normalized match,2009,same start,mechanics
+Engblom:2009:PTS,2009,Article,,outside frozen index,10.1137/080733723,,,normalized match,2009,same start,evolution parallel
+Ganis:2009:IMM,2009,Article,,outside frozen index,10.1016/j.cma.2009.09.009,,,normalized match,2009,same start,nonmatching
+Geiser:2009:DDM,2009,Article,,no crosswalk link,,,,absent,,,
+Ghosh:2009:FPC,2009,Article,,outside frozen index,10.1002/nme.2595,,,inspect difference,2009,same start,balancing iterative
+Gonzalez-Casanova:2009:NAD,2009,Article,,outside frozen index,10.1002/num.20410,,,normalized match,2008,same start,
+Grasedyck:2009:DDB,2009,Article,,no crosswalk link,,,,absent,,,iterative
+Guo:2009:CGL,2009,Article,,no crosswalk link,,,,absent,,,
+Guo:2009:SDD,2009,Article,,no crosswalk link,,,,absent,,,
+He:2009:FES,2009,Article,,outside frozen index,10.1137/070703090,,,normalized match,2009,same start,evolution
+Hernandez-Ramos:2009:NDD,2009,Article,,outside frozen index,10.1142/s0219876209001942,,,normalized match,2009,same start,nonmatching
+Hu:2009:PFF,2009,Article,,outside frozen index,10.1109/tap.2009.2024579,,,normalized match,2009,same start,iterative
+Jin:2009:PRG,2009,Article,,outside frozen index,10.4208/cicp.2009.v6.p342,,,normalized match,2009,same start,iterative
+Jun:2009:EDD,2009,Article,,outside frozen index,10.1016/j.amc.2009.09.022,,,normalized match,2009,same start,evolution
+Jun:2009:NAR,2009,Article,,outside frozen index,10.1002/cnm.1158,,,normalized match,2008,same start,
+Koko:2009:UBR,2009,Article,,outside frozen index,10.1016/j.aml.2009.03.021,,,normalized match,2009,same start,
+Kopteva:2009:ROS,2009,Article,,no crosswalk link,,,,absent,,,Schwarz overlap
+Krause:2009:NMM,2009,Article,,no crosswalk link,,,,absent,,,multilevel
+Lai:2009:DDM,2009,Article,,no crosswalk link,,,,absent,,,
+Li:2009:CAB,2009,Article,,outside frozen index,10.1002/nla.639,,,normalized match,2009,same start,balancing
+Li:2009:MUD,2009,Article,,no crosswalk link,,,,absent,,,
+Liao:2009:CEI,2009,Article,,outside frozen index,10.1007/s11425-009-0040-8,,,normalized match,2009,same start,evolution
+Lin:2009:PPA,2009,Article,,outside frozen index,10.1016/j.jcp.2009.05.024,,,normalized match,2009,same start,iterative multilevel parallel
+Liu:2009:DDM,2009,Article,,no crosswalk link,,,,absent,,,inexact nonlinear evolution
+Liu:2009:NOD,2009,Article,,no crosswalk link,,,,absent,,,overlap
+Lui:2009:LNO,2009,Article,,identifier match,10.1093/imanum/drm011,10.1093/imanum/drm011,2008,normalized match,2008,same start,overlap transmission
+Lunati:2009:OFM,2009,Article,,outside frozen index,10.1137/080742117,,,normalized match,2009,same start,
+Ma:2009:PGD,2009,Article,,outside frozen index,10.1002/num.20394,,,normalized match,2008,same start,evolution parallel
+Mahjoubi:2009:CSH,2009,Article,,outside frozen index,10.1007/s00466-009-0413-4,,,normalized match,2009,same start,evolution
+Munteanu:2009:DSA,2009,Article,,outside frozen index,10.1142/s0218202509003723,,,normalized match,2009,same start,Schwarz nonlinear
+Nakshatrala:2009:DSD,2009,Article,,outside frozen index,10.1016/j.jcp.2009.07.016,,,normalized match,2009,same start,
+Nielson:2009:NIE,2009,Article,,outside frozen index,10.1007/s00607-009-0054-7,,,normalized match,2009,same start,
+Omrane:2009:GFD,2009,Article,,no crosswalk link,,,,absent,,,nonlinear
+Pechstein:2009:STD,2009,Article,,outside frozen index,10.1080/00036810903157204,,,normalized match,2009,same start,
+Popp:2009:FDM,2009,Article,,outside frozen index,10.1002/nme.2614,,,normalized match,2009,same start,nonmatching mechanics
+Rheinbach:2009:PIS,2009,Article,,outside frozen index,10.1007/s11831-009-9035-4,,,normalized match,2009,same start,substructure parallel
+Saeed:2009:DDS,2009,Article,,no crosswalk link,,,,absent,,,
+Shang:2009:FAS,2009,Article,,outside frozen index,10.1007/s10483-009-0912-6,,,normalized match,2009,same start,Schwarz
+Sun:2009:DDMa,2009,Article,,no crosswalk link,,,,absent,,,
+Sun:2009:DDMb,2009,Article,,outside frozen index,10.1016/j.jcp.2009.05.008,,,normalized match,2009,same start,
+Tiwari:2009:PPH,2009,Article,,outside frozen index,10.1016/j.jcp.2009.06.019,,,normalized match,2009,same start,
+vanderVorst:2009:IKM,2009,Book,,title lead,,10.1017/cbo9780511615115,2003,absent,,,iterative
+Wang:2009:FDA,2009,Article,,no crosswalk link,,,,absent,,,evolution
+Wicke:2009:MBF,2009,Article,,outside frozen index,10.1145/1531326.1531345,,,normalized match,2009,inspect start,
+Xie:2009:DDP,2009,Article,,no crosswalk link,,,,absent,,,parallel
+Xu:2009:OAD,2009,InCollection,,outside frozen index,10.4171/056-1/19,,,normalized match,,same start,
+Zhu:2009:EIP,2009,Article,,no crosswalk link,,,,absent,,,evolution
+Acebron:2010:EPS,2010,Article,,outside frozen index,10.1007/s10915-010-9349-2,,,normalized match,2010,same start,nonlinear evolution parallel
+BeiraodaVeiga:2010:RBP,2010,Article,,outside frozen index,10.1137/080717729,,,normalized match,2010,same start,balancing iterative
+Borgers:2010:AMM,2010,Article,,outside frozen index,10.1016/j.jcp.2009.12.023,,,normalized match,2010,same start,multilevel
+DAmbra:2010:MPP,2010,Article,,outside frozen index,10.1145/1824801.1824808,,,inspect difference,2010,inspect start,iterative multilevel parallel
+Dohrmann:2010:HDD,2010,Article,,no crosswalk link,,,,absent,,,mechanics
+Dostal:2010:STA,2010,Article,,no crosswalk link,,,,absent,,,mechanics
+Du:2010:EDI,2010,Article,,outside frozen index,10.1016/j.jcp.2010.02.019,,,normalized match,2010,same start,
+Galvis:2010:FBP,2010,Article,,no crosswalk link,,,,absent,,,balancing nonmatching iterative
+Giraud:2010:UML,2010,Article,,outside frozen index,10.1016/j.parco.2009.12.006,,,normalized match,2010,same start,parallel
+Gong:2010:DDD,2010,Article,,outside frozen index,10.1007/s11859-010-0104-1,,,normalized match,2010,same start,nonlinear
+Herrera:2010:MFD,2010,Article,,no crosswalk link,,,,absent,,,
+Hesch:2010:TTD,2010,Article,,no crosswalk link,,,,absent,,,nonmatching
+Hu:2010:NDD,2010,Article,,no crosswalk link,,,,absent,,,overlap multilevel
+Jun:2010:SNP,2010,Article,,no crosswalk link,,,,absent,,,evolution
+Klawonn:2010:HSP,2010,Article,,outside frozen index,10.1002/zamm.200900329,,,normalized match,2009,same start,parallel
+Leiva:2010:ISC,2010,Article,,no crosswalk link,,,,absent,,,
+Loisel:2010:ODD,2010,Article,,outside frozen index,10.1137/080727014,,,normalized match,2010,same start,
+Ma:2010:GDD,2010,Article,,no crosswalk link,,,,absent,,,evolution
+Nourtier-Mazauric:2010:TEI,2010,Article,,outside frozen index,10.1016/j.apnum.2009.10.001,,,normalized match,2010,same start,Schwarz transmission
+Odievre:2010:PMD,2010,Article,,outside frozen index,10.1016/j.cma.2009.07.014,,,normalized match,2010,same start,parallel
+Park:2010:DDM,2010,Article,,outside frozen index,10.1137/070705374,,,normalized match,2010,same start,evolution
+Peng:2010:OWD,2010,Article,,outside frozen index,10.1016/j.jcp.2009.10.024,,,normalized match,2010,same start,transmission evolution
+Portero:2010:CDD,2010,Article,,outside frozen index,10.1016/j.cam.2009.05.021,,,normalized match,2010,same start,nonlinear evolution
+Rivera:2010:PFE,2010,Article,,outside frozen index,10.1016/j.jcp.2010.03.028,,,normalized match,2010,same start,parallel
+Shrimali:2010:CIT,2010,Article,,outside frozen index,10.1109/tnet.2009.2026748,,,normalized match,2010,same start,
+Stupfel:2010:ITC,2010,Article,,outside frozen index,10.1016/j.jcp.2009.10.015,,,normalized match,2010,same start,transmission
+Sun:2010:PGD,2010,Article,,outside frozen index,10.1016/j.cam.2009.09.022,,,normalized match,2010,same start,evolution parallel
+Sunkavalli:2010:MSI,2010,Article,,outside frozen index,10.1145/1778765.1778862,,,normalized match,2010,inspect start,
+Tran:2010:PPE,2010,Article,,outside frozen index,10.1007/s00211-009-0269-8,,,normalized match,2009,same start,iterative
+Vodicka:2010:SLM,2010,Article,,no crosswalk link,,,,absent,,,transmission nonmatching mechanics
+Wan:2010:NDA,2010,Article,,outside frozen index,10.1007/s11424-010-7054-8,,,normalized match,2010,same start,
+Wang:2010:ODD,2010,Article,,no crosswalk link,,,,absent,,,overlap
+Xu:2010:CAB,2010,Article,,no crosswalk link,,,,absent,,,
+Xu:2010:TLD,2010,Article,,outside frozen index,10.3934/ipi.2010.4.523,,,normalized match,2010,same start,
+Yang:2010:FID,2010,Article,,outside frozen index,10.1137/080727348,,,normalized match,2010,same start,
+Yang:2010:PDD,2010,Article,,outside frozen index,10.1016/j.cam.2009.11.024,,,normalized match,2010,same start,evolution parallel
+Zhu:2010:CDD,2010,Article,,no crosswalk link,,,,absent,,,
+Zhu:2010:EEI,2010,Article,,no crosswalk link,,,,absent,,,
+Absi:1980:NME,1980,Proceedings,,no crosswalk link,,,,absent,,,
+Pereyra:1983:NM,1983,Proceedings,,no crosswalk link,,,,absent,,,
+Voevodin:1983:VML,1983,Proceedings,,no crosswalk link,,,,absent,,,
+Birkhoff:1984:EPS,1984,Proceedings,,no crosswalk link,,,,absent,,,
+Bohmer:1984:DCM,1984,Proceedings,,no crosswalk link,,,,absent,,,
+Brezzi:1985:NMF,1985,Proceedings,,outside frozen index,10.1007/bfb0074528,,,normalized match,1985,missing,
+Cosnard:1986:PAA,1986,Proceedings,,no crosswalk link,,,,absent,,,parallel
+Glowinski:1986:CMA,1986,Proceedings,,no crosswalk link,,,,absent,,,
+Natori:1987:IMN,1987,Proceedings,,no crosswalk link,,,,absent,,,
+Zhu:1987:NMP,1987,Proceedings,,outside frozen index,10.1007/bfb0078536,,,normalized match,1987,missing,
+Glowinski:1988:DDMa,1988,Proceedings,Glowinski:1988:DDMa,title lead,,10.1093/oso/9780198501787.001.0001,1999,absent,,,
+Glowinski:1988:FIS,1988,Proceedings,,no crosswalk link,,,,absent,,,
+Houstis:1988:S,1988,Proceedings,,no crosswalk link,,,,absent,,,
+Kuznetsov:1988:CAM,1988,Proceedings,,no crosswalk link,,,,absent,,,
+Natori:1988:SS,1988,Proceedings,,no crosswalk link,,,,absent,,,
+Schultz:1988:NAM,1988,Proceedings,,no crosswalk link,,,,absent,,,parallel
+Anonymous:1989:CUS,1989,Proceedings,,no crosswalk link,,,,absent,,,
+Brezinski:1989:NAM,1989,Proceedings,,no crosswalk link,,,,absent,,,
+Broeckx:1989:PIC,1989,Proceedings,,no crosswalk link,,,,absent,,,
+Chan:1989:DDM,1989,Proceedings,Chan:1989:DDM,title lead,,10.1007/978-88-470-5522-3_18,2014,absent,,,
+Clifford:1989:PAS,1989,Proceedings,,no crosswalk link,,,,absent,,,
+Cosnard:1989:PDA,1989,Proceedings,,no crosswalk link,,,,absent,,,parallel
+Dongarra:1989:VPC,1989,Proceedings,,no crosswalk link,,,,absent,,,parallel
+Glowinski:1989:PEI,1989,Proceedings,,no crosswalk link,,,,absent,,,
+Gruber:1989:PFI,1989,Proceedings,,no crosswalk link,,,,absent,,,
+Kane:1989:SSP,1989,Proceedings,,no crosswalk link,,,,absent,,,
+Canuto:1990:SHO,1990,Proceedings,,no crosswalk link,,,,absent,,,
+Chan:1990:TIS,1990,Proceedings,Chan:1990:TIS,no crosswalk link,,,,absent,,,
+Glowinski:1990:CMA,1990,Proceedings,,no crosswalk link,,,,absent,,,
+Hengst:1990:FMS,1990,Proceedings,,no crosswalk link,,,,absent,,,multilevel
+Manley:1990:PTE,1990,Proceedings,,no crosswalk link,,,,absent,,,
+Morton:1990:TIC,1990,Proceedings,,outside frozen index,10.1007/3-540-53619-1,,,normalized match,1990,missing,
+Ruscheweyh:1990:CMF,1990,Proceedings,,outside frozen index,10.1007/bfb0087892,,,normalized match,1990,missing,
+Anderson:1991:VDV,1991,Proceedings,,no crosswalk link,,,,absent,,,
+Anonymous:1991:ADX,1991,Proceedings,,no crosswalk link,,,,absent,,,
+Bowers:1991:CCI,1991,Proceedings,,no crosswalk link,,,,absent,,,
+Carasso:1991:MAS,1991,Proceedings,,no crosswalk link,,,,absent,,,
+Glowinski:1991:FIS,1991,Proceedings,Glowinski:1991:FIS,no crosswalk link,,,,absent,,,
+Hackbusch:1991:MMS,1991,Proceedings,,no crosswalk link,,,,absent,,,multilevel
+Hackbusch:1991:PAP,1991,Proceedings,,no crosswalk link,,,,absent,,,parallel
+IEEE:1991:PSA,1991,Proceedings,,no crosswalk link,,,,absent,,,
+Kaucher:1991:CAS,1991,Proceedings,,no crosswalk link,,,,absent,,,
+Wrobel:1991:CMF,1991,Proceedings,,no crosswalk link,,,,absent,,,
+Ames:1992:CAM,1992,Proceedings,,no crosswalk link,,,,absent,,,
+Bensoussan:1992:FTC,1992,Proceedings,,outside frozen index,10.1007/3-540-56320-2,,,normalized match,1992,missing,
+Brezinski:1992:CAM,1992,Proceedings,,no crosswalk link,,,,absent,,,
+Chan:1992:FIS,1992,Proceedings,Chan:1992:FIS,no crosswalk link,,,,absent,,,
+Dongarra:1992:PPS,1992,Proceedings,,no crosswalk link,,,,absent,,,parallel
+Evans:1992:PC,1992,Proceedings,,no crosswalk link,,,,absent,,,parallel
+Natori:1992:PPS,1992,Proceedings,,no crosswalk link,,,,absent,,,parallel
+Russell:1992:CMW,1992,Proceedings,,no crosswalk link,,,,absent,,,
+Anonymous:1993:PII,1993,Proceedings,,no crosswalk link,,,,absent,,,
+Casal:1993:ICM,1993,Proceedings,,no crosswalk link,,,,absent,,,
+Desideri:1993:OC,1993,Proceedings,,no crosswalk link,,,,absent,,,
+IEEE:1993:PSP,1993,Proceedings,,no crosswalk link,,,,absent,,,
+Morgan:1993:FEF,1993,Proceedings,,no crosswalk link,,,,absent,,,
+Dimov:1994:ANM,1994,Proceedings,,no crosswalk link,,,,absent,,,
+Dongarra:1994:PSC,1994,Proceedings,,no crosswalk link,,,,absent,,,parallel
+Gruber:1994:PJE,1994,Proceedings,,no crosswalk link,,,,absent,,,
+IEEE:1994:PSH,1994,Proceedings,,no crosswalk link,,,,absent,,,
+IEEE:1994:PTI,1994,Proceedings,,no crosswalk link,,,,absent,,,parallel
+Joseph:1994:FEC,1994,Proceedings,,no crosswalk link,,,,absent,,,
+Keys:1994:DDM,1994,Proceedings,,no crosswalk link,,,,absent,,,
+Lipitakis:1994:HER,1994,Proceedings,,no crosswalk link,,,,absent,,,
+Lopez:1994:MVM,1994,Proceedings,,no crosswalk link,,,,absent,,,
+Pehrson:1994:IPP,1994,Proceedings,,no crosswalk link,,,,absent,,,
+Quarteroni:1994:DDM,1994,Proceedings,,no crosswalk link,,,,absent,,,
+Alekseev:1995:AMC,1995,Proceedings,,no crosswalk link,,,,absent,,,
+Ali:1995:CMF,1995,Proceedings,,no crosswalk link,,,,absent,,,
+Babuska:1995:MMG,1995,Proceedings,,no crosswalk link,,,,absent,,,
+Bailey:1995:PSS,1995,Proceedings,,no crosswalk link,,,,absent,,,parallel
+Deshpande:1995:FIC,1995,Proceedings,,outside frozen index,10.1007/3-540-59280-6,,,normalized match,1995,missing,
+Duc:1995:AMC,1995,Proceedings,,no crosswalk link,,,,absent,,,
+Hackbusch:1995:FSF,1995,Proceedings,,no crosswalk link,,,,absent,,,
+Herrmann:1995:WSB,1995,Proceedings,,no crosswalk link,,,,absent,,,
+IEEE:1995:PSP,1995,Proceedings,,no crosswalk link,,,,absent,,,parallel
+Keyes:1995:DDM,1995,Proceedings,,no crosswalk link,,,,absent,,,
+Marques:1995:TAM,1995,Proceedings,,no crosswalk link,,,,absent,,,
+Nedoma:1995:ISM,1995,Proceedings,,no crosswalk link,,,,absent,,,
+Sequeira:1995:NSE,1995,Proceedings,,no crosswalk link,,,,absent,,,nonlinear
+Alefeld:1996:IG,1996,Proceedings,,no crosswalk link,,,,absent,,,
+Alefeld:1996:SCV,1996,Proceedings,,no crosswalk link,,,,absent,,,
+Anonymous:1996:PICa,1996,Proceedings,,no crosswalk link,,,,absent,,,inexact
+Anonymous:1996:PICb,1996,Proceedings,,no crosswalk link,,,,absent,,,
+Anonymous:1996:PPM,1996,Proceedings,,no crosswalk link,,,,absent,,,
+Axelsson:1996:AMI,1996,Proceedings,,no crosswalk link,,,,absent,,,multilevel
+Bates:1996:DEA,1996,Proceedings,,no crosswalk link,,,,absent,,,
+Ferreira:1996:PAI,1996,Proceedings,,outside frozen index,10.1007/bfb0030093,,,normalized match,1996,missing,parallel
+Hackbusch:1996:BEI,1996,Proceedings,,no crosswalk link,,,,absent,,,
+IEEE:1996:PSM,1996,Proceedings,,no crosswalk link,,,,absent,,,
+Liddell:1996:HCN,1996,Proceedings,,no crosswalk link,,,,absent,,,
+Papadrakakis:1996:ACM,1996,Proceedings,,no crosswalk link,,,,absent,,,
+Xue:1996:CSC,1996,Proceedings,,no crosswalk link,,,,absent,,,
+Glowinski:1997:DDM,1997,Proceedings,,no crosswalk link,,,,absent,,,
+Anonymous:1998:HHH,1998,Proceedings,,no crosswalk link,,,,absent,,,
+Anonymous:1998:SKA,1998,Proceedings,,no crosswalk link,,,,absent,,,
+Bock:1998:E,1998,Proceedings,,no crosswalk link,,,,absent,,,
+Chui:1998:ATI,1998,Proceedings,,no crosswalk link,,,,absent,,,inexact
+Fabre:1998:CPD,1998,Proceedings,,no crosswalk link,,,,absent,,,
+Geers:1998:ISC,1998,Proceedings,,no crosswalk link,,,,absent,,,
+Hsu:1998:CC,1998,Proceedings,,outside frozen index,10.1007/3-540-68535-9,,,normalized match,1998,missing,
+Idelsohn:1998:CM,1998,Proceedings,,no crosswalk link,,,,absent,,,
+Samarskii:1998:SIC,1998,Proceedings,,no crosswalk link,,,,absent,,,
+Shi:1998:PTC,1998,Proceedings,,no crosswalk link,,,,absent,,,
+Chen:1999:CDP,1999,Proceedings,,no crosswalk link,,,,absent,,,parallel
+Iliev:1999:RAN,1999,Proceedings,,no crosswalk link,,,,absent,,,
+Kawarada:1999:ANM,1999,Proceedings,,no crosswalk link,,,,absent,,,
+Lai:1999:EIC,1999,Proceedings,,no crosswalk link,,,,absent,,,
+Anonymous:2000:HHN,2000,Proceedings,,no crosswalk link,,,,absent,,,
+Ball:2000:I,2000,Proceedings,,no crosswalk link,,,,absent,,,
+Bjorstad:2000:PSP,2000,Proceedings,,no crosswalk link,,,,absent,,,parallel
+Chen:2000:NTM,2000,Proceedings,,outside frozen index,10.1007/3-540-45467-5,,,normalized match,2000,missing,
+Dick:2000:MMV,2000,Proceedings,,no crosswalk link,,,,absent,,,multilevel
+Neittaanmaki:2000:NMA,2000,Proceedings,,no crosswalk link,,,,absent,,,
+Niederreiter:2000:MCQ,2000,Proceedings,,no crosswalk link,,,,absent,,,
+Saad:2000:PTL,2000,Proceedings,,no crosswalk link,,,,absent,,,iterative
+Tran:2000:PIC,2000,Proceedings,,no crosswalk link,,,,absent,,,
+Whiteman:2000:MFE,2000,Proceedings,,no crosswalk link,,,,absent,,,
+ACM:2001:SHP,2001,Proceedings,,no crosswalk link,,,,absent,,,
+Bathe:2001:CFS,2001,Proceedings,,no crosswalk link,,,,absent,,,mechanics
+Beskos:2001:BEX,2001,Proceedings,,no crosswalk link,,,,absent,,,
+Freistuhler:2001:HPT,2001,Proceedings,,no crosswalk link,,,,absent,,,evolution
+Koelbel:2001:TSC,2001,Proceedings,,no crosswalk link,,,,absent,,,parallel
+Lapin:2001:NMC,2001,Proceedings,,no crosswalk link,,,,absent,,,
+Lumley:2001:FME,2001,Proceedings,,outside frozen index,10.1007/3-540-44512-9,,,normalized match,2001,missing,
+Minev:2001:SCA,2001,Proceedings,,no crosswalk link,,,,absent,,,
+Neittaanmaki:2001:FEM,2001,Proceedings,,no crosswalk link,,,,absent,,,
+Satofuka:2001:CFD,2001,Proceedings,,no crosswalk link,,,,absent,,,
+Vulkov:2001:NAA,2001,Proceedings,,outside frozen index,10.1007/3-540-45262-1,,,normalized match,2001,missing,
+Herbin:2002:FVC,2002,Proceedings,,no crosswalk link,,,,absent,,,
+Herrera:2002:DDM,2002,Proceedings,,no crosswalk link,,,,absent,,,
+Mikhailov:2002:ICC,2002,Proceedings,,no crosswalk link,,,,absent,,,
+Sloot:2002:CSIa,2002,Proceedings,,no crosswalk link,,,,absent,,,
+Sloot:2002:CSIb,2002,Proceedings,,no crosswalk link,,,,absent,,,
+Sloot:2002:CSIc,2002,Proceedings,,no crosswalk link,,,,absent,,,
+Wirgin:2002:AMR,2002,Proceedings,,no crosswalk link,,,,absent,,,
+ACM:2003:SII,2003,Proceedings,,no crosswalk link,,,,absent,,,
+Brezzi:2003:NMA,2003,Proceedings,,no crosswalk link,,,,absent,,,
+Kumar:2003:CSA,2003,Proceedings,,no crosswalk link,,,,absent,,,
+Li:2003:WAA,2003,Proceedings,,no crosswalk link,,,,absent,,,
+Feistauer:2004:NMA,2004,Proceedings,,no crosswalk link,,,,absent,,,
+Son:2004:MCC,2004,Proceedings,,no crosswalk link,,,,absent,,,
+Wyrzykowski:2004:PPA,2004,Proceedings,,no crosswalk link,,,,absent,,,parallel
+Anile:2006:SCE,2006,Proceedings,,outside frozen index,10.1007/978-3-540-32862-9,,,normalized match,2006,missing,
+deCastro:2006:NMA,2006,Proceedings,,outside frozen index,10.1007/978-3-540-34288-5,,,normalized match,2006,missing,
+Brebbia:2007:BEO,2007,Proceedings,,outside frozen index,10.2495/be07,,,normalized match,2007,missing,
+Kraus:2007:LAC,2007,Proceedings,,no crosswalk link,,,,absent,,,
+Benzoni-Gavage:2008:HPT,2008,Proceedings,,outside frozen index,10.1007/978-3-540-75712-2,,,normalized match,2008,missing,evolution
+Bonilla:2008:PIM,2008,Proceedings,,outside frozen index,10.1007/978-3-540-71992-2,,,normalized match,2008,missing,
+Caloz:2008:CCN,2008,Proceedings,,no crosswalk link,,,,absent,,,
+Graef:2009:PSM,2009,Proceedings,,no crosswalk link,,,,absent,,,

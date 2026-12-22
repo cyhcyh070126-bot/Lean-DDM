@@ -67,6 +67,29 @@ Each result below identifies what a solver can infer from a particular measureme
 
 **How much can a stiffness penalty improve a residual bound?** In a [four-piece spring chain](References/SchurAudit.md), increasing the penalty strictly improves the best coefficient $s$ in the inequality relating squared energy error to squared residual, $s E^2\le \lVert r\rVert_2^2$. The coefficient has a strict ceiling of $4-\sqrt{40/3}\approx 0.34852$. The proof fixes the mesh, units and stiffness family.
 
+### One update or two?
+
+In parallel restricted additive Schwarz (RAS), a subdomain sends boundary data to its neighbor. The information returns after the next update. Let $P$ be the product of the norms of the two interface maps in the [block factorization](References/TwoPass.md). For the finite-dimensional iteration matrix $T$ we prove
+
+```math
+\rho(T)\le\sqrt{P},\qquad \rho(T^2)\le P .
+```
+
+The distinction changes a prediction. On [four Poisson sites](References/PoissonFour.lean#L48) with two overlapping three-site solves, the error $(1,2,2,1)$ shrinks by **1/4 per parallel update**. The value **1/16** applies to a pair. Using the pair factor for one update would predict a sixteenfold reduction in half the required steps.
+
+### When do two Newton solves agree?
+
+Let $R$ restrict a full state to its interface. If a full residual $F$ and a reduced residual $G$ satisfy $RF=G\circ R$, then their derivatives commute with restriction. With compatible starting states, exact corrections and an injective reduced derivative at every step, [both Newton iterations give the same trace](References/RestrictedNewton.lean#L82).
+
+An equal tolerance on both linear solves gives a weaker result. Starting from $v=Ru$, suppose each linear residual is at most $\eta$ times its own nonlinear residual in norm. If the reduced derivative has lower bound $`\beta>0`$, the [next traces](References/RestrictedNewton.md) obey
+
+```math
+\lVert v^+-Ru^+\rVert
+\le \frac{2\eta\lVert R\rVert\lVert F(u)\rVert}{\beta}.
+```
+
+The [factor two is sharp](References/NewtonBudget.lean#L40). If a learned response changes the value or derivative of the reduced residual, [two additional terms](References/NewtonDefect.lean#L23) enter the comparison.
+
 ### Choosing a transmission parameter
 
 **A parameter that is optimal for the exact solver can amplify error after a local replacement.** Consider two uncoupled modes with impedances $t_1=1$ and $t_2=16$. A return crosses the interface twice. At each pass the deviation from scalar reflection has Lipschitz constant at most $\varepsilon_i$. The sharp worst-case return factor is
@@ -310,7 +333,9 @@ In [suite C](docs/Results.md#nonlinear-interior-prediction), each method runs on
 
 Lean checks the mathematical implications under their stated assumptions. The [experiment scripts](docs/Results.md#numerical-checks) test particular meshes, loads and trained models. The Python solvers and trained networks have no end-to-end Lean verification. The [literature review](docs/LiteratureSurvey.md) records the origins of the results and the [research audit](docs/ScientificReview.md) discusses their limits.
 
-The [source audit](References/ClaimAudit.md) follows two routes from classical Schwarz theory to coupled solvers and compares the stopping tests in successive FE–NO preprints. Its [declaration index](References/coverage.csv) distinguishes derivations, comparisons and gaps. The [companion register](References/Companions.md) tracks 74 further explicit theorems in ten files, including the field, Schur, transmission and sampling results. These have [separate dependency exports](References/companion_edges.csv) and are excluded from the opening graphic.
+The [source audit](References/ClaimAudit.md) follows two routes from classical Schwarz theory to coupled solvers and compares the stopping tests in successive FE–NO preprints. Its [declaration index](References/coverage.csv) distinguishes derivations, comparisons and gaps. The [companion register](References/Companions.md) tracks 112 further explicit theorems in fifteen files, including the field, Schur, transmission, sampling, RAS and Newton results. These have [separate dependency exports](References/companion_edges.csv) and are excluded from the opening graphic.
+
+The [historical cross-check](References/Archive/README.md) compares two bibliography editions. Of 1,811 later records, 503 carried usable DOIs. The comparison exposed a misassigned article, two exchanged keys and 481 further identifiers outside the project index. These leads and the [open comparisons](References/coverage.csv) show where the literature review remains incomplete.
 
 The [joint graph](Visualization/README.md#reading-the-graph) groups **5,264 declarations** in **193 modules**. Of **22,177 direct references** between distinct declarations, those crossing module boundaries form **722 directed module pairs**. Types and proof bodies are tracked separately. The [**2,349 source locations**](Visualization/README.md#counting-the-theorem-points) marked by small dots comprise 2,335 explicit theorem declarations, 13 projections of proof fields and one instance. These counts describe the export and do not measure originality.
 
@@ -337,6 +362,9 @@ python References/check_schur_notes.py
 lake env python References/check_schur.py
 python References/check_review.py
 lake env python References/check_models.py
+lake env python References/check_parallel.py
+lake env python References/check_newton.py
+python References/Archive/check.py
 ```
 
 The [kernel checks](Verification/README.md) cover the core and the supplementary modules. The audited axiom sets are contained in `propext`, `Classical.choice` and `Quot.sound`. The [CI runs](https://github.com/cyhcyh070126-bot/Lean-DDM/actions) report verification and experiment checks separately.

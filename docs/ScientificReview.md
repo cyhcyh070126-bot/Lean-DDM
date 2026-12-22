@@ -1,5 +1,9 @@
 # Scientific review of Lean-DDM
 
+## Two ways a comparison can fail
+
+A spectral rate depends on the [unit of iteration](../References/TwoPass.md). The four-point Poisson witness rules out using the paired norm product as a general bound per parallel RAS update. The proof of the paired estimate remains valid. The [Newton test](../References/RestrictedNewton.md) shows why small relative residuals of the linear solves alone cannot imply equality of full and reduced corrections. These are mathematical tests under explicit assumptions. Neither measures the runtime of a particular code.
+
 ## Selection after sampling
 
 The [two power estimates](../References/PowerTests.md) share a sample stream for one fixed bounded linear map. Their convergence is an iterated limit. It supplies neither a finite training budget nor a guarantee after reusing those draws to select the map. The [uniform alternative](../References/ProbeCoverage.md) assumes a directional cover and proves that the same event works for every bounded linear map. Applications must establish coverage or a lower bound on every target cell mass. The [transmission example](../References/ModeBudget.md) also requires independent scalar modes and global Lipschitz defect bounds. None of these results certifies a fitted neural solver in this repository.

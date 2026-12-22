@@ -1,5 +1,7 @@
 # Literature survey and formalization choices
 
+The [comparison of two Bjørstad bibliographies](../References/Archive/README.md) tests coverage against an independent historical list. The larger list ends in 2010. For later theory see [parallel Schwarz rates](../References/TwoPass.md) for Gander, Loisel and Szyld (2012), and [Newton restriction](../References/RestrictedNewton.md) for the development from Dolean et al. (2016) to Chaouqui et al. (2021 preprint). These links lead to derivations and counterexamples as well as source pages.
+
 The [edition review](../References/EditionNotes.md) records pagination conflicts, the mechanics correction and fourteen further source files. Follow [the Robin calculation](../References/RobinBand.md) from the exact symbol to unequal perturbations. For learned solvers, distinguish [estimating a fixed map](../References/PowerTests.md) from [certifying a map selected on the probes](../References/ProbeCoverage.md).
 
 [Passage comparisons and publisher updates](ScientificReview.md#literature-and-scope) · [DOI register](../References/doi_registry.csv) · [Lean statements](../Verification/Proofs.csv)

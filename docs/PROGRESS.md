@@ -1,5 +1,13 @@
 # Lean-DDM research log
 
+## 2026-12-22 · Rates and nonlinear restriction
+
+- Traced the [two interface factors](../References/TwoPass.md) of Gander, Loisel and Szyld (2012). Verified distinct bounds for one and two parallel RAS updates. A four-point Dirichlet example attains both.
+- Recovered the [Newton restriction implication](../References/RestrictedNewton.md) of Chaouqui et al. from differentiability and the residual identity. Separated derivative, value and linear solve errors. Proved a sharp factor of two for a common forcing tolerance.
+- Compiled and replayed five additional modules under the pinned toolchain with the standard axiom whitelist. The [register](../References/Companions.md) now lists 112 explicit theorems across fifteen files. Preserved the earlier graph as a separate data set.
+- Compared the [1998 and 2025 bibliographies](../References/Archive/README.md) against the frozen index. Checked 503 deposits and followed all 71 missing or differing dates. Retained conflicting locators. New DOI leads need edition and theorem checks before use.
+- The factorization is an input for general RAS matrices. The nonlinear derivative and lower norm bounds still need verification in each application. Next check the cost of estimating them and the hypotheses of inexact multilevel methods.
+
 ## 2026-12-22 · Transmission and operator tests
 
 - Reconstructed the finite-band branch of Gander (2006), Theorem 4.4 from the symbol. Proved the shared-parameter criterion for unequal errors and checked a two-mode expansion witness.
