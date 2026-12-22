@@ -2,9 +2,9 @@
 
 <p align="center"><strong>Domain decomposition in Lean 4</strong><br>Convergence, interface residuals and reconstruction error</p>
 
-A Schwarz iteration can produce nearly identical interface displacements in two successive steps while the subdomains remain out of equilibrium. In the [Poisson experiment](#learned-and-exact-reactions-on-the-same-mesh) below, two runs reached a relative change below $10^{-8}$ on the same mesh at step 27. The relative force imbalance was 5.45% in one run and $1.40\times10^{-8}$ in the other. The difference lay in how the solver treated a predicted reaction.
+A small change in interface displacement can coincide with a large force imbalance. In a [Poisson problem](#learned-and-exact-reactions-on-the-same-mesh) with a learned subdomain reaction, two runs of the same Schwarz scheme gave relative displacement increments below $10^{-8}$ at step 27. Using every prediction left a relative force imbalance of 5.45%. Checking each prediction against a finite element (FE) reaction reduced the imbalance to $1.40\times10^{-8}$.
 
-Lean-DDM formalizes conditions under which interface data bound the error in the entire solution. The [Lean proofs](Proofs.md) cover alternating Schwarz iteration, subspace correction, Schur elimination and inexact interface updates. For overlapping subdomains we also determine [where to join the local solutions](#optimal-reconstruction-after-two-parallel-updates) to minimize the worst nodal error after two parallel updates. The [experiments](#numerical-experiments) compare these estimates with finite element (FE) solutions and test the effect of replacing a subdomain response by a neural operator.
+Lean-DDM studies when interface measurements control the error in a reconstructed solution. The [Lean proofs](Proofs.md) derive stopping criteria for alternating Schwarz iteration and error bounds for exact and inexact interface solves. For overlapping subdomains, we determine [which nodes to retain from each local solution](#optimal-reconstruction-after-two-parallel-updates) to minimize the maximum nodal error after two parallel updates. The [numerical experiments](#numerical-experiments) compare these reconstructions with a global FE solution and measure the effect of replacing a subdomain response by a neural operator.
 
 [Proof index](docs/Foundations.md) · [Numerical results](docs/Results.md) · [Figures](docs/FIGURES.md) · [Literature](docs/LiteratureSurvey.md) · [Reproduction](#reproduce-the-results)
 
@@ -36,7 +36,7 @@ The [figure book](docs/FigureBook.pdf?raw=1) contains 63 plates with links to th
 
 ## Schwarz iteration and interface error estimates
 
-The trace of a subdomain solution gives its values on the boundary. On overlapping intervals, each Dirichlet solve supplies the next boundary value. On a shared interface, a Dirichlet–Neumann iteration instead transfers a reaction force in one direction and a displacement in the other.
+On overlapping subdomains, each Dirichlet solve supplies the boundary values for the next solve. For nonoverlapping subdomains, the Dirichlet–Neumann method transfers a reaction force in one direction and a displacement in the other.
 
 <p align="center">
   <a href="docs/Results.md#the-model">
@@ -63,7 +63,7 @@ The [a posteriori estimate](DDM/Stopping.lean#L34) gives, for every integer $k\g
 E_{n+k}\le \frac{\rho^k}{1-\rho}\,D_n.
 ```
 
-Thus $D_n\le (1-\rho)\tau$ suffices for $E_n\le\tau$. Computing $D_n$ requires the trace from sweep $n+1$. The supremum also ranges over the entire exchange boundary. A test at finitely many sensors requires a bound between sensors. As the overlap shrinks about an interior point, $\rho$ tends to one. In the [thin-overlap example](DDM/Thin.lean#L89), the trace change tends to zero while a pointwise error remains close to one.
+If $D_n\le (1-\rho)\tau$, then $E_n\le\tau$. Evaluating this criterion requires the trace from sweep $n+1$ along the entire exchange boundary. With finitely many sensors, one also needs a bound on the variation between sensors. As the overlap shrinks to an interior point, $\rho$ tends to one. In the [thin-overlap example](DDM/Thin.lean#L89), the trace change tends to zero while a pointwise error remains close to one.
 
 For a nonoverlapping partition, [Schur elimination](DDM/Schur.lean#L101) reduces the FE system to an equation for the trace. Let $N\succ 0$ and $D\succeq 0$ denote the two interface stiffness matrices on a nonempty finite interface. If $\beta$ is the largest generalized eigenvalue of $(N+D,N)$, the [relaxed Dirichlet–Neumann iteration](DDM/SharpDN.lean#L269) converges from every initial trace precisely for $0<\omega<2/\beta$. The [assembly proof](DDM/Interface.lean#L60) recovers the original block equations from the interface fixed point.
 
@@ -90,7 +90,7 @@ In (a), the sum of two volume increments is $2\sqrt{h/3}$ for a unit trace error
 
 ## Optimal reconstruction after two parallel updates
 
-In parallel restricted additive Schwarz (RAS), a trace must cross the overlap twice to return to its original side. For the two-subdomain block splitting, let $T$ be the finite-dimensional error operator for one update and $P$ the product of the two interface map norms in the [block factorization](References/TwoPass.md). Then
+In a two-subdomain parallel restricted additive Schwarz (RAS) iteration, the error in a trace returns to the same interface after two exchanges. Let $T$ denote the error operator for one update and $P$ the product of the two interface map norms in the [block factorization](References/TwoPass.md). In finite dimensions,
 
 ```math
 \rho(T^2)\le P,\qquad \rho(T)\le\sqrt{P}.
@@ -104,17 +104,17 @@ The first pair of updates need not reduce the whole field by the same factor as 
 
 ![The first pair scales both exchanged errors by one tenth. At site 5 it scales the error by one quarter. After the first reconstruction every site follows the one-tenth law.](References/Figures/retained.svg)
 
-On a uniform Poisson grid with $L$ intervals, solve the Dirichlet problems on $[0,a]$ and $[b,L]$ in parallel, with integer endpoints $0<b<a<L$. For an integer cut $b\le m<a$, retain the left solution through node $m$ and the right solution from node $m+1$ onward. The two peaks in the reconstructed field give the induced maximum norm
+Consider a uniform one-dimensional Poisson grid with $L$ intervals and integer endpoints $0<b<a<L$. Solve the Dirichlet problems on $[0,a]$ and $[b,L]$ in parallel. For each integer cut $b\le m<a$, retain the left solution through node $m$ and the right solution from node $m+1$ onward. Let $T_m$ denote the resulting error operator for one update. Its induced maximum norm after two updates is
 
 ```math
 G(m)=\lVert T_m^2\rVert_\infty
 =\frac{\max\{(L-a)m,\ b(L-m-1)\}}{a(L-b)}.
 ```
 
-The first term increases with the cut index and the second decreases. Comparing adjacent cuts gives the [complete set of minimizers](References/TwoPass.md#a-direct-integer-formula). Write $D=L-a+b$ and $bL=kD+r$ with $0\le r<D$. Then
+The left contribution increases with $m$ and the right contribution decreases. Let $\mathcal M$ denote the set of admissible cuts that minimize $G$. Write $D=L-a+b$ and divide $bL$ by $D$ to obtain $bL=kD+r$ with $0\le r<D$. A [comparison of adjacent cuts](References/TwoPass.md#a-direct-integer-formula) gives
 
 ```math
-\underset{m\in\{b,\ldots,a-1\}}{\operatorname{arg\,min}}\,G(m)
+\mathcal M
 =\begin{cases}
 \{k\}, & r>0,\\[3pt]
 \{k-1,k\}, & r=0.
@@ -123,7 +123,7 @@ The first term increases with the cut index and the second decreases. Comparing 
 
 ![The dashed line marks the crossing. Rings mark the optimal integer cuts at 3 and 4 on the left and at 1 and 2 on the right.](References/Figures/cuts.svg)
 
-The two panels illustrate ties. In (a), moving the cut from 5 to 4 lowers the worst error from 0.25 to 0.20 with the trace factor fixed at 0.10. In (b), the better of the two central cuts still gives 1.5 times the optimal peak. The [stencil calculation](References/check_stencil.py) evaluates [715 cuts](References/Figures/cuts.csv) independently.
+Both examples have two minimizers. In (a), moving the cut from 5 to 4 reduces the maximum error from 0.25 to 0.20 while the trace factor remains 0.10. In (b), even the better of the two central cuts gives a maximum error 1.5 times the minimum. An [independent stencil calculation](References/check_stencil.py) evaluates [715 cuts](References/Figures/cuts.csv).
 
 <details>
 <summary>Discrete minimization and proof dependencies</summary>
@@ -136,12 +136,12 @@ The diagram shows 16 of the 23 theorems in the OptimalCut module and 21 direct r
 
 </details>
 
-On a graded chain with $0<b<a<N$, let $X_i=\sum_{e<i}r_e$ be the cumulative resistance, where $r_e>0$ and $X_0=0$. With $N$ edges, the [gain formula](References/Columns/ColumnCut.lean#L650) and [optimality criterion](References/Columns/ColumnCut.lean#L714) become
+For a chain of $N$ edges with resistances $r_e>0$, define $X_i=\sum_{e=0}^{i-1}r_e$ and $X_0=0$. Keep $0<b<a<N$ and $b\le m<a$. In resistance coordinates, the [two-step gain](References/Columns/ColumnCut.lean#L650) and the [optimality criterion](References/Columns/ColumnCut.lean#L714) are
 
 ```math
 \begin{aligned}
 G(m)&=\frac{\max\{(X_N-X_a)X_m,\ X_b(X_N-X_{m+1})\}}{X_a(X_N-X_b)},\\[5pt]
-m\in\operatorname{arg\,min}G
+m\in\mathcal M
 &\iff X_m\le\frac{X_bX_N}{X_N-X_a+X_b}\le X_{m+1}.
 \end{aligned}
 ```
@@ -250,7 +250,7 @@ t=\frac{q-1}{q+1},\qquad
 \Delta_0=(1-q^{-2})f^\top B^{-1}f.
 ```
 
-The following bounds are minimax values after $n$ queries. Each proof supplies a strategy attaining the bound and a matching lower bound.
+The table gives the minimax values after $n$ queries under the stated dimension assumptions. For each quantity the proof supplies a strategy attaining the bound and a matching lower bound for all deterministic strategies.
 
 | Quantity | Dimension hypothesis | Optimal bound |
 |---|---:|---:|
@@ -275,7 +275,7 @@ The first two columns share a color scale. The last column interpolates absolute
 
 <a id="learned-and-exact-reactions-on-the-same-mesh"></a>
 
-We next fixed the mesh, load, relaxation weight and right FE solve. A DeepONet trained with seed 617 took 31 interface displacements as input and predicted the homogeneous part of the left reaction. The load contribution remained exact. Panel (a) uses every prediction. Panel (b) applies the [reaction test](#inexact-interface-solves-and-learned-reactions) with $\eta=1/4$.
+For the reaction comparison we fixed the mesh, load, relaxation weight and right subdomain solve. A DeepONet trained with seed 617 maps 31 interface displacements to the homogeneous part of the left reaction. We evaluated the load contribution exactly. Panel (a) uses every prediction. Panel (b) applies the [reaction test](#inexact-interface-solves-and-learned-reactions) with $\eta=1/4$.
 
 <p align="center">
   <a href="assets/readme/reaction-check.pdf?raw=1">
@@ -304,7 +304,7 @@ E_k &= \lVert S^{-1}r_k\rVert_\infty \\[4pt]
 \end{aligned}
 ```
 
-The checked iteration first satisfied $B_k\le10^{-8}$ at step 29, after five accepted predictions and 24 FE corrections. The computed bound was $8.67\times10^{-9}$ and the observed error was $2.61\times10^{-9}$. Direct prediction still left a 5.45% imbalance at step 64. Computing the bound requires a precomputed inverse norm. The comparison measures accuracy in floating-point arithmetic.
+The bound first met the tolerance $B_k\le10^{-8}$ at step 29, after five accepted predictions and 24 FE corrections. The bound was $8.67\times10^{-9}$ and the measured error was $2.61\times10^{-9}$. The run that accepted every prediction still had a 5.45% force imbalance at step 64. We evaluated the bound in floating-point arithmetic using a precomputed inverse norm.
 
 [Vector PDF](assets/readme/reaction-check.pdf?raw=1) · [Full fields](assets/readme/trace-fields.svg) · [Decision history](assets/readme/decisions.png) · [All updates](assets/readme/matched.csv) · [Training and linear control](docs/Results.md#learned-reactions-on-the-poisson-mesh)
 
@@ -341,7 +341,7 @@ The second test pairs 16 material configurations with seven initial traces. Both
 
 Dark and white quadrants have diffusivities 2 and $1/2$, respectively. Columns 617–621 use learned traces. FE denotes the nominal FE solution and Ref. a scaled reference solve. Entries are upper bounds on the squared energy error, rounded up in units of $10^{-6}$. The tolerance is 1,000 in these units.
 
-For material `0000` and seed 617 the bound decreases from 1,614 to 5. Independent FE solves show that 84 reference corrections met the tolerance, of which the bound certified three. All 112 conditioned corrections met the tolerance and all 112 were certified, including the two non-neural initializations. This comparison does not measure the cost of prediction.
+For material `0000` and seed 617, the bound fell from 1,614 to 5. Independent FE solves confirmed that 84 of the 112 reference corrections met the tolerance. The bound certified three of those 84 cases. All 112 conditioned corrections met the tolerance, and the bound certified every case. The comparison includes both FE initializations and excludes the cost of prediction.
 
 [Original target](Experiments/ReactionBounds/README.md) · [All 112 cases](Visualization/catalogue.csv) · [Exact arithmetic and controls](docs/ReactionReuse.md#finite-catalogue-check) · [Mesh refinement](docs/ReactionReuse.md#under-mesh-refinement)
 
@@ -402,7 +402,7 @@ The [joint graph](Visualization/README.md#reading-the-graph) contains 5,729 decl
 
 The [companion index](References/ProofIndex.md#how-to-read-the-evidence) classifies 167 theorems by their relation to the literature. Together with the [38 theorems on column cuts](References/Columns/Proofs.md), these give 205 entries in the companion search. The [edition notes](docs/LiteratureSurvey.md#editions-and-online-access) document source versions and access limits. The [historical cross-check](References/Archive/README.md) records gaps in the bibliography. The [research plan](docs/ROADMAP.md) lists open problems. We make no claim of priority for the formalized results.
 
-The Python solvers, floating-point computations and trained networks have no end-to-end Lean verification. The [numerical records](docs/Results.md), [proof review](docs/ScientificReview.md) and [figure checks](docs/FigureAudit.md) document the separate tests.
+The [numerical records](docs/Results.md), [proof review](docs/ScientificReview.md) and [figure checks](docs/FigureAudit.md) describe how we tested the computations against the mathematical results. The scope of the Lean proofs excludes the Python implementations, floating-point arithmetic and trained networks.
 
 ## Reproduce the results
 
