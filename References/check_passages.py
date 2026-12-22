@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter, defaultdict
 import csv
+from datetime import date
 from hashlib import sha256
 import io
 import json
@@ -12,6 +13,7 @@ import sys
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / "Scripts"))
 from bibliography import pattern, publication_fields
+from check_readme import markdown_files, read
 
 
 def data(rel):
@@ -65,52 +67,114 @@ def titles(write):
     return len(ids), old, new
 
 
+def check_preprints():
+    """Check identifiers and version suffixes against the archived arXiv metadata."""
+    refs = defaultdict(Counter)
+    pattern = re.compile(
+        r"https?://arxiv\.org/(?:abs|pdf|html)/"
+        r"(\d{4}\.\d{4,5}|[a-z.-]+/\d{7})(v\d+)?(?=\.pdf\b|[^\w.]|$)"
+    )
+    for path in markdown_files():
+        for key, version in pattern.findall(read(path)):
+            refs[key][version] += 1
+
+    records = rows("References/preprints.csv")
+    assert len(records) == len(refs)
+    assert {r["arxiv_id"] for r in records} == set(refs)
+    for r in records:
+        key = r["arxiv_id"]
+        assert r["landing_page"] == "https://arxiv.org/abs/" + key
+        assert r["title"] and r["authors"] and date.fromisoformat(r["first_submitted"]), key
+        assert r["checked_local_date"] == "2026-12-23", key
+        history = r["version_history"].split()
+        assert history and history == [f"v{i+1}" for i in range(len(history))], key
+        cited = set(refs[key]) - {""}
+        assert cited <= set(history), (key, cited - set(history))
+        assert r["cited_versions"].split() == [v for v in history if v in cited], key
+        assert int(r["unversioned_links"]) == refs[key][""], key
+        assert int(r["versioned_links"]) == sum(refs[key][v] for v in cited), key
+    print(len(records), "arXiv records,", sum(sum(c.values()) for c in refs.values()), "references")
+
+
 def check_retrievals():
-    """Compare the dated retrieval record with the five source inventories offline."""
+    """Group the seven inventories by the SHA-256 digest of the edition consulted."""
     files = [r for r in data("References/reading.json") if r.get("sha256")]
     for path in ("editions.csv", "Archive/reading.csv", "passages.csv", "schur_sources.csv"):
         files.extend(rows("References/" + path))
-    expected = {}
+    for study in ("Recovery", "SolverBridge"):
+        for r in data(f"Supplements/{study}/sources.json")["sources"]:
+            if r.get("pdf_sha256"):
+                files.append(dict(id=r["id"], sha256=r["pdf_sha256"],
+                                  url=r.get("retrieved_from") or r["read_from"]))
+
+    editions = defaultdict(set)
     for r in files:
         key = r.get("id") or r["edition"]
         url = r["url"].partition("#")[0].replace("https://arxiv.org/abs/", "https://arxiv.org/pdf/")
         assert re.fullmatch("[a-f0-9]{64}", r["sha256"]), key
-        assert expected.setdefault(key, (url, r["sha256"])) == (url, r["sha256"]), key
+        editions[r["sha256"]].add((key, url))
+
     records = rows("References/retrieval.csv")
-    assert len(records) == len(expected) == len({r["edition"] for r in records})
+    assert len(records) == len(editions) == len({r["edition"] for r in records})
+    assert {r["recorded_sha256"] for r in records} == set(editions)
     for r in records:
         key, digest = r["edition"], r["retrieved_sha256"]
-        assert expected[key] == (r["url"], r["recorded_sha256"]), key
+        assert (key, r["url"]) in editions[r["recorded_sha256"]], key
         assert r["checked_local_date"] == "2026-12-23", key
+        assert r["download_url"].startswith("https://"), key
+        if r["download_url"] != r["url"]:
+            assert r["status"] == "match", key
         if digest:
             assert re.fullmatch("[a-f0-9]{64}", digest), key
             assert r["status"] == ("match" if digest == r["recorded_sha256"] else "different"), key
         else:
             assert r["status"] in {"access_page", "connection_error"}, key
     totals = Counter(r["status"] for r in records)
-    assert totals == dict(match=68, different=1, access_page=4, connection_error=2), totals
+    assert totals == dict(match=113, different=2, access_page=4, connection_error=2), totals
     print(len(files), "source records,", len(records), "files,", totals["match"], "matching digests")
 
 
-def retrieve(key):
-    """Stream a single edition without changing the recorded hash or storing the file."""
+def download_digest(url):
     from urllib.request import Request, urlopen
+
+    req = Request(url, headers={"User-Agent": "LeanDDM-reference-check/1.0"})
+    with urlopen(req, timeout=35) as response:
+        first = response.read(1024)
+        if b"%PDF-" not in first and not first.startswith(b"%!PS"):
+            raise ValueError("expected a PDF or PostScript file")
+        h = sha256(first)
+        for chunk in iter(lambda: response.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def retrieve(key):
+    """Stream a single edition without writing to the historical record."""
+    from http.client import HTTPException
+    from time import sleep
 
     index = {r["edition"]: r for r in rows("References/retrieval.csv")}
     if key not in index:
         raise SystemExit("Choose an edition from References/retrieval.csv")
     r = index[key]
-    req = Request(r["url"], headers={"User-Agent": "LeanDDM-reference-check/1.0"})
-    with urlopen(req, timeout=45) as response:
-        first = response.read(1024)
-        if b"%PDF-" not in first and not first.startswith(b"%!PS"):
-            raise SystemExit("The response was neither PDF nor PostScript")
-        h = sha256(first)
-        for chunk in iter(lambda: response.read(1 << 20), b""):
-            h.update(chunk)
-    print(key, h.hexdigest())
-    if h.hexdigest() != r["recorded_sha256"]:
-        raise SystemExit("File differs from the cited edition. Check the passage and pagination.")
+    # Prefer the copy used for the comparison. Retry transient connection failures.
+    for url in dict.fromkeys((r["download_url"], r["url"])):
+        for attempt in range(2):
+            try:
+                digest = download_digest(url)
+            except ValueError as err:
+                print(url, err, file=sys.stderr)
+                break
+            except (OSError, HTTPException) as err:
+                print(url, err, file=sys.stderr)
+                if attempt == 0:
+                    sleep(4)
+                continue
+            print(key, digest, url)
+            if digest != r["recorded_sha256"]:
+                raise SystemExit("File differs from the cited edition. Check the passage and pagination.")
+            return
+    raise SystemExit("No file was obtained. The digest comparison is inconclusive.")
 
 
 def main():
@@ -122,6 +186,7 @@ def main():
     parser.add_argument("--retrieve", metavar="EDITION", help="compare one live download with the original digest")
     args = parser.parse_args()
     check_retrievals()
+    check_preprints()
     if args.retrieve:
         return retrieve(args.retrieve)
     mapping = json.loads(args.pdf_map.read_bytes()) if args.pdf_map else {}
