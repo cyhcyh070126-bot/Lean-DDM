@@ -1,7 +1,14 @@
 <h1 align="center">Lean-DDM</h1>
 
-<p align="center"><strong>Domain decomposition in Lean 4 and Mathlib</strong><br>
-Convergence, stopping criteria and error bounds for coupled solvers</p>
+<p align="center"><strong>When can a domain decomposition solver stop?</strong></p>
+
+Domain decomposition splits a large problem into smaller ones. The local solvers exchange values along their boundaries. **If those values barely change, can we trust the solution on the whole domain?**
+
+Lean-DDM is a library of mathematical proofs checked by Lean 4 with Mathlib. For Schwarz iteration on overlapping rectangles, we prove how the overlap width enters a stopping rule and give a counterexample to using a small update alone. For subdomains sharing an interface, we prove when a force measurement can certify a candidate solution, including one proposed by a neural operator.
+
+In a [finite element (FE) experiment](#learned-and-exact-reactions-on-the-same-mesh), the relative displacement update fell below $10^{-8}$ while the force imbalance remained at **5.45%**. Checking the predicted reaction and switching to the FE reaction when needed brought the maximum nodal error below $10^{-8}$ on the same mesh.
+
+[What we proved](#what-is-proved) · [Numerical experiments](#numerical-experiments) · [Verification scope](#scope-of-the-verification) · [Reproduction](#reproduce-the-results) · [References](docs/LiteratureSurvey.md)
 
 <p align="center">
   <a href="assets/readme/proof-graph.svg?raw=1" title="Open the rotating graph">
@@ -13,7 +20,7 @@ Convergence, stopping criteria and error bounds for coupled solvers</p>
     </picture>
   </a>
 </p>
-<p align="center"><em>The dark path follows 17 module dependencies from Schur elimination to an interface iteration that uses previous updates. Small dots identify theorem declarations.</em></p>
+<p align="center"><em>The proof graph connects each prerequisite module to the modules that use it. The dark path follows 17 such connections from Schur elimination to an iteration that uses previous interface updates. Small dots mark theorem records.</em></p>
 
 <p align="center">
   <a href="Visualization/proof-graph.html?raw=1"><strong>Interactive graph</strong></a> &nbsp;·&nbsp;
@@ -22,12 +29,6 @@ Convergence, stopping criteria and error bounds for coupled solvers</p>
   <a href="Visualization/README.md#theory-labels">22&nbsp;theory&nbsp;labels</a> &nbsp;·&nbsp;
   <a href="docs/FIGURES.md">All figures</a>
 </p>
-
-**When can a domain decomposition solver stop?** Two subdomains may exchange almost identical boundary values on successive sweeps even when the reconstructed field is inaccurate. Lean-DDM studies what extra information turns an interface measurement into an error bound.
-
-For overlapping strips, the bound depends on the width of the overlap. For a learned subdomain, the residual of the learned iteration can differ substantially from the force imbalance in the original finite element (FE) equations. In a [quarter-tube experiment](#a-three-dimensional-tube), acceleration reduced the iteration count from 118 to 24. The final FE imbalance was **23.16%** in both runs.
-
-[Mathematical results](#what-is-proved) · [Experiments](#numerical-experiments) · [Proof coverage](#scope-of-the-verification) · [Reproduction](#reproduce-the-results) · [Detailed guide](docs/Results.md) · [References](docs/LiteratureSurvey.md)
 
 ## The model
 
@@ -50,12 +51,19 @@ Partition a domain into two parts. Each local solver takes boundary data and ret
 
 ## What is proved
 
-| Question | Mathematical setting | Proof and hypotheses |
-|---|---|---|
-| Do the local solutions agree in the overlap? | Harmonic comparison and exact alternating solves | [Dirichlet problems and Schwarz](docs/Results.md#local-solvability-and-the-alternating-method) |
-| How does a subspace splitting control convergence? | Energy projections and subspace correction | [Galerkin and the Xu–Zikatanov identity](docs/Results.md#weak-equations-projections-and-subspace-correction) |
-| Which error remains after eliminating interior unknowns? | Block systems, Schur complements and interface transfer | [Condensation and nonoverlapping methods](docs/Results.md#interface-equations-and-nonoverlapping-methods) |
-| How much information does a reaction supply? | Ordered, symmetric positive definite interface operators | [A measurement at a trial trace](Supplements/Probes/StoppingBand.lean#L37) · [Optimal adaptive measurements](Supplements/Probes/Adaptive.md) |
+The two examples lead to different mathematical questions. Overlapping subdomains exchange boundary values. At a shared cut, a displacement must also produce forces that balance. The table groups the results by the information available to the solver.
+
+| What the solver knows | What the Lean proofs establish |
+|---|---|
+| **Overlap and boundary changes** | On two [overlapping rectangles](DDM/Rectangle.lean#L96), exact alternating solves converge. A bound on the change along the entire interface [controls both local fields](DDM/Stopping.lean#L34). As the overlap shrinks, a [counterexample](DDM/Thin.lean#L89) has arbitrarily small changes with pointwise error close to one. |
+| **Energy removed by local corrections** | For successive orthogonal projections, the [Xu–Zikatanov identity](DDM/XZ.lean#L276) relates the contraction of a full sweep to the cost of splitting a vector among the subspaces. |
+| **Stiffness at a shared interface** | [Schur elimination](DDM/Schur.lean#L101) reduces a positive definite block system to an interface equation and interior recovery. The [Dirichlet–Neumann theorem](DDM/SharpDN.lean#L269) gives the exact range of constant relaxation weights that converge from every starting trace under its spectral hypotheses. |
+| **An approximate reaction** | The [fixed-point identity](DDM/Interface.lean#L46) identifies the force imbalance left by a prediction error. A [relative error test](DDM/MatrixEnergy.lean#L166), together with stiffness and relaxation bounds, guarantees convergence in energy. |
+| **A limited number of exact reactions** | With a fixed load and known stiffness bounds, [one measurement](Supplements/Probes/StoppingBand.lean#L37) can certify a proposed displacement. For proportional bounds and sufficient dimension, we prove [optimal worst-case guarantees](Supplements/Probes/Adaptive.md) after a prescribed number of measurements. |
+
+**How the proofs connect.** At a shared cut, [force balance](DDM/Interface.lean#L26) and the [fixed-point identity](DDM/Interface.lean#L46) establish that an [exact fixed point](DDM/Interface.lean#L55) solves the interface equation. The [next proof](DDM/Interface.lean#L60) combines that result with Schur elimination to recover the original block equations. These links appear in the Lean proof terms.
+
+[Eight paths through the proofs](docs/Foundations.md) · [Assumptions and derivations](docs/Results.md#what-is-proved) · [Proof paths for reaction measurements](Supplements/Probes/Paths.md)
 
 ## When can Schwarz iteration stop?
 
@@ -70,7 +78,22 @@ E_{n+k}\leq\frac{q^k}{1-q}D_n .\end{gathered}
 
 Thus $D_n\leq(1-q)\tau$ is sufficient for $E_n\leq\tau$. When the overlap shrinks to zero around a fixed interior cut, $q$ approaches one. A [formal counterexample](DDM/Thin.lean#L89) shows that the trace change can be arbitrarily small while a pointwise error remains close to one. A finite set of sensors also requires a bound between sample points.
 
-### What can exact reactions tell us?
+## When a neural operator predicts the reaction
+
+Suppose the two FE subdomains share a displacement $x$. Let $r_N(x)$ and $r_D(x)$ be their outward reactions, including the applied loads. Equilibrium requires their sum to vanish. If a neural operator returns $r_D(x)+\delta$ instead of $r_D(x)$, what does a stationary update mean?
+
+Let $N$ be the positive definite stiffness on the receiving side and $\omega$ a nonzero relaxation weight. The [linear interface update](DDM/Interface.lean#L43) and its [fixed-point theorem](DDM/Interface.lean#L46) give
+
+```math
+\begin{gathered}
+x^+=x-\omega N^{-1}\bigl(r_N(x)+r_D(x)+\delta\bigr),\\[3pt]
+x^+=x \quad\Longleftrightarrow\quad r_N(x)+r_D(x)=-\delta .
+\end{gathered}
+```
+
+The prediction error can exactly cancel the true force imbalance in the update. To check a candidate, we can evaluate the missing FE reaction, compare the defect with the proposed imbalance and use the FE reaction if the prediction fails the [acceptance test](docs/Results.md#what-changes-when-a-network-replaces-a-local-solve). This check costs an FE evaluation. The [convergence proof](DDM/MatrixEnergy.lean#L166) requires the applied reaction to pass the test at every step, along with bounds on the stiffness and relaxation weight.
+
+## What can exact reactions tell us?
 
 Consider a linear system $Ax=f$ on a finite-dimensional real vector space $V$ with fixed known load $f$. Assume a known symmetric positive definite reference $B$ and allow **every** symmetric stiffness satisfying $B\preceq A\preceq q^2B$. Here $q\gt 1$ measures stiffness uncertainty. Define
 
@@ -103,6 +126,20 @@ We solve the [Poisson problem](Proofs.md#one-poisson-problem-on-a-common-mesh) o
 Read each row from left to right. The global solution and the reconstruction share a color scale. The last column interpolates the absolute nodal errors. A value of 2 on its color bar means an error of $2\times10^{-9}$. With the original load, Schwarz takes **24** sweeps, Dirichlet–Neumann **27** and Robin–Robin **11**. Adding [vertical mode 15](Proofs.md#when-the-sweep-counts-change) raises the Robin count to **61** at fixed impedance. The other two counts stay the same. Work per sweep differs across methods.
 
 [Eight figures with captions](assets/readme/poisson-figures.pdf?raw=1) · [Local fields and reconstruction](assets/readme/schwarz.png) · [Convergence histories](assets/readme/rates.png) · [Sweep records](assets/readme/poisson.csv)
+
+### Learned and exact reactions on the same mesh
+
+We kept the mesh, load, relaxation and right FE solve fixed. A DeepONet predicted the homogeneous part of the left reaction from 31 interface displacements. The load contribution stayed exact. The table compares three runs at **update 27** against the same global FE solution, using seed 617 for the network.
+
+| Left reaction | Maximum nodal error | Relative FE force imbalance |
+|---|---:|---:|
+| Exact FE | $8.05\times10^{-9}$ | $7.45\times10^{-9}$ |
+| Direct prediction | $1.33\times10^{-2}$ | $5.45\times10^{-2}$ |
+| Prediction checked against FE, with fallback | $1.04\times10^{-8}$ | $1.40\times10^{-8}$ |
+
+At update 27 the direct run had a relative displacement update of $6.51\times10^{-9}$. By update 64 its force imbalance was still **5.45%**. The checked run reached a maximum nodal error bound of $8.67\times10^{-9}$ at **update 29**, after five accepted predictions and 24 FE corrections. The relative update uses the norm of the reference interface displacement. The relative imbalance uses the norm of the interface load.
+
+[Field comparison](assets/readme/trace-fields.svg) · [Decision history](assets/readme/decisions.png) · [All updates](assets/readme/matched.csv) · [Training and linear control](docs/Results.md#what-changes-when-a-network-replaces-a-local-solve)
 
 ### Checking a learned trace after a material change
 
@@ -150,7 +187,7 @@ The [published DeepONet checkpoint](Supplements/Refinement/README.md#which-model
 
 [![Tube cross sections, displacement differences and convergence histories for relaxation and IQN-ILS.](assets/readme/tube-section.svg)](docs/Results.md#a-three-dimensional-tube)
 
-**What changed with acceleration?** At $z=2$, (a) and (b) share a displacement scale. The dashed arc marks the interface. Panel (c) shows the norm of the vector difference at each sampled point. IQN-ILS reaches the dotted threshold in (d) in 24 updates. Both runs finish with the same trace error to the precision shown in (e).
+**What changed with acceleration?** At $z=2$, (a) and (b) share a displacement scale. The dashed arc marks the interface. Panel (c) shows the norm of the vector difference at each sampled point. IQN-ILS reaches the dotted threshold in (d) in 24 updates. Both runs finish with the same trace error to the precision shown in (e). The final FE force imbalance is **23.16%** in both runs.
 
 | P2 measurement | Relaxation 0.1 | IQN-ILS, depth 8 |
 |---|---:|---:|
@@ -165,7 +202,7 @@ Let $T$ denote the unaccelerated trace map and $x_{\mathrm{FE}}$ the reference F
 
 | Experiment | Observation under the stated protocol |
 |---|---|
-| [Learned reactions](docs/Results.md#what-changes-when-a-network-replaces-a-local-solve) | The relative FE residual is 5.45% at update 64 for seed 617. A separate [seven-node experiment](Supplements/Stopping/README.md) gives 1.34%–1.85% imbalance over ten fits at the increment threshold. |
+| [Seven-node interface](Supplements/Stopping/README.md) | At the increment threshold the force imbalance spans 1.34%–1.85% across ten fits. |
 | [Nonmatching grids](docs/Results.md#three-strips-on-nonmatching-grids) | An inconsistent force transfer changes the trace by 2.402% under the forward load, even with exact subdomain solves. |
 | [Plane strain](docs/Results.md#plane-strain-with-predicted-stresses) | The checked IQN-ILS run for seed 17 takes nine updates and three left FE calls. |
 
@@ -183,6 +220,8 @@ In [suite C](docs/Results.md#nonlinear-interior-prediction), each method runs on
 [Detailed results and figures](docs/Results.md#numerical-experiments) · [Numerical records](docs/FIGURES.md#numerical-records) · [Seven solver figures](assets/readme/solver-figures.pdf?raw=1)
 
 ## Scope of the verification
+
+Lean checks the mathematical implications under their stated assumptions. The [experiment scripts](docs/Results.md#numerical-checks) test particular meshes, loads and trained models. The Python solvers and trained networks have no end-to-end Lean verification. The [literature review](docs/LiteratureSurvey.md) records the origins of the results and the [research audit](docs/ScientificReview.md) discusses their limits.
 
 The [joint graph](Visualization/README.md#reading-the-graph) groups **5,264 declarations** in **193 modules**. Of **22,177 direct references** between distinct declarations, those crossing module boundaries form **722 directed module pairs**. Types and proof bodies are tracked separately. The [**2,349 source locations**](Visualization/README.md#counting-the-theorem-points) marked by small dots comprise 2,335 explicit theorem declarations, 13 projections of proof fields and one instance. These counts describe the export and do not measure originality.
 

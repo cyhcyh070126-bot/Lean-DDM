@@ -1,5 +1,10 @@
 # Lean-DDM research log
 
+## 2026-12-22 · From a fixed point to force balance
+
+- The [overview](../README.md) now follows a specific proof from the interface equation to recovery of the interior solution. The [kernel export](../Verification/kernel.json) records the direct uses of `balance_iff` and `fixed_iff` in `physical_fixed`, and of `physical_fixed` and `condensation` in `schur_fixed`.
+- The [comparison at update 27](../README.md#learned-and-exact-reactions-on-the-same-mesh) pairs the prediction error identity with [recorded FE residuals and nodal errors](../assets/readme/matched.csv). These are measurements on the specified mesh. No theorem or training run changed in this documentation update.
+
 ## 2026-12-22 · Numerical figures
 
 - Regenerated the [numerical figures](FIGURES.md) with a shared text scale and added the [reaction bounds PDF](../assets/readme/reaction-bounds.pdf). The updated captions distinguish measured errors, guaranteed upper bounds and the separate sequence of center queries.
