@@ -1,4 +1,4 @@
-"""Replay the RAS factor bounds and the four-site test."""
+"""Replay the RAS factor bounds and optimal cut on a uniform grid."""
 from check_models import main
 
 PAIR = (
@@ -9,3 +9,5 @@ PAIR = (
 
 if __name__ == "__main__":
     main(PAIR, "parallel_graph.csv")
+    main((("OptimalCut", "CUT", ("optimal", "minimizers"), "OptimalCut.exact_gain"),),
+         "cut_graph.csv")
