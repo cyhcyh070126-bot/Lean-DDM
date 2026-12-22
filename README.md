@@ -92,6 +92,8 @@ In parallel restricted additive Schwarz (RAS), a subdomain sends boundary data t
 \rho(T)\le\sqrt{P},\qquad \rho(T^2)\le P .
 ```
 
+In the [one-dimensional Poisson problem](References/TwoPass.md#count-the-solves-before-comparing-rates), **two parallel updates** reduce both interface errors by the same factor as **one sequential sweep** reduces its input error. The distinction matters when comparing iteration counts across papers. The [continuous trace proof](DDM/Parallel.lean#L26) and an [independent rational calculation](References/check_stencil.py) for 715 discrete configurations use the same two boundary transfers.
+
 On [four Poisson sites](References/PoissonFour.lean#L48) with two overlapping three-site solves, the error $(1,2,2,1)$ shrinks by **1/4 per parallel update**. The value **1/16** applies to a pair. Counting a pair as one update would double the predicted number of halvings.
 
 ![The peak of a four-point error falls from one to one quarter to one sixteenth. The dashed curve predicts twice the actual number of error halvings.](References/Figures/parallel.svg)
@@ -374,7 +376,11 @@ In [suite C](docs/Results.md#nonlinear-interior-prediction), each method runs on
 
 Lean checks the mathematical implications under their stated assumptions. The [experiment scripts](docs/Results.md#numerical-checks) test particular meshes, loads and trained models. The Python solvers and trained networks have no end-to-end Lean verification. The [literature review](docs/LiteratureSurvey.md) records the origins of the results and the [research audit](docs/ScientificReview.md) discusses their limits.
 
-The [source audit](References/ClaimAudit.md) follows two routes from classical Schwarz theory to coupled solvers and compares the stopping tests in successive FE–NO preprints. Its [declaration index](References/coverage.csv) distinguishes derivations, comparisons and gaps. The [companion register](References/Companions.md) tracks 144 further explicit theorems in 22 files, including the field, Schur, transmission, sampling, RAS, Newton and weighted Schwarz results. The [theorem index](References/ProofIndex.md) links their 152 direct theorem-to-theorem references in both directions. They have [separate dependency exports](References/companion_edges.csv) and are excluded from the opening graphic.
+The [source audit](References/ClaimAudit.md) follows two routes from classical Schwarz theory to coupled solvers and compares the stopping tests in successive FE–NO preprints. Its [declaration index](References/coverage.csv) distinguishes derivations, comparisons and gaps.
+
+The [companion register](References/Companions.md) tracks **144 further theorems in 22 files**. Our [comparison with the sources](References/ProofIndex.md#how-to-read-the-evidence) identifies 7 results or steps from the cited texts, 53 deductions under revised questions or hypotheses, 61 auxiliary results and 23 tests of sharpness or limitations. These classifications describe the role of each proof. They establish no claim of originality.
+
+The [theorem index](References/ProofIndex.md#modules) links all 152 direct proof references between these theorems in both directions. The companion files have [separate dependency exports](References/companion_edges.csv) and are excluded from the opening graphic.
 
 The [historical cross-check](References/Archive/README.md) compares two bibliography editions. Of 1,811 later records, 503 carried usable DOIs. The comparison exposed a misassigned article, two exchanged keys and 481 further identifiers outside the project index. The [eight follow-up readings](References/Archive/Reading.md) include two papers found among these leads. These leads and the [open comparisons](References/coverage.csv) show where the literature review remains incomplete.
 

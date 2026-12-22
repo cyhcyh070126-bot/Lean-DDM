@@ -1,5 +1,12 @@
 # Lean-DDM research log
 
+## 2026-12-22 · Evidence for individual theorems and the unit of iteration
+
+- Assigned each of the [144 companion theorems](../References/ProofIndex.md) one role in 46 groups. Sixteen PDF editions and the four-piece Schur model provide the comparison points. The checks enforce coverage, uniqueness, page ranges and correspondence with the source module. The interpretation is a human-readable comparison, outside Lean.
+- Compared the even iterates of Gander (2006), (2.7)–(2.8), with the [sequential and parallel Poisson recurrences](../References/TwoPass.md#count-the-solves-before-comparing-rates). Related the two retained traces to the full finite-difference matrix for an arbitrary admissible cut.
+- Ran exact elimination on all 6,578 columns across 715 configurations. The generic grid argument is written mathematics. The four-site assembly and the continuous trace recurrences have separate Lean proofs. No new Lean declarations in this documentation and testing pass.
+- Next compare trace norms with whole-field error under nonuniform spacing and coefficient jumps. The homogeneous uniform-grid identity supplies no general estimate for those problems.
+
 ## 2026-12-22 · Proof index and analytical figures
 
 - Built the [companion theorem index](../References/ProofIndex.md) from 152 direct proof-body dependencies among 144 theorems. Every entry links to the Lean source line. The weighted map displays 19 selected theorems and 21 of those edges.

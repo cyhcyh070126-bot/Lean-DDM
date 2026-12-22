@@ -31,6 +31,46 @@ Take a nonzero eigenvalue $\lambda$ and an eigenvector $(x,y)$. Set $u=Cy$ and $
 
 The zero eigenvalue satisfies the same bound. In finite dimensions $\rho(T^2)=\rho(T)^2$ by spectral mapping. Thus $P$ controls a pair of parallel steps. Either bound gives the same sufficient convergence test $P<1$. The rate per parallel step matters for predicting the iteration count.
 
+## Count the solves before comparing rates
+
+[Gander (2006), printed p. 702, (2.7)–(2.8)](https://access.archive-ouverte.unige.ch/access/metadata/00bf6603-970d-4f28-98cb-2cfe9baf687d/download#page=5) evaluates the Fourier trace at even iterates. At frequency $k$ the factor $\exp(-2L\sqrt{k^2+\eta})$ uses two parallel exchanges across overlap $L$. The same count appears in a different problem where we can derive the trace map without Fourier analysis.
+
+For the one-dimensional Poisson equation use $L$ for **total length**, with subdomains $[0,a]$ and $[b,L]$, where $0<b<a<L$. Take a continuous load and prescribed exterior values. Subtracting the global solution cancels the load, so the local errors are affine. Order the two incoming errors by their locations $(a,b)$. Evaluating the left error at $b$ and the right error at $a$ gives
+
+```math
+\alpha=\frac{L-a}{L-b},\qquad \beta=\frac{b}{a},\qquad
+J=\begin{pmatrix}0&\alpha\\ \beta&0\end{pmatrix},\qquad
+J^2=\alpha\beta I.
+```
+
+| What is counted | Effect on the error | Lean derivation |
+|---|---|---|
+| One parallel update | Both solves use the old pair. The trace error becomes $J e$. | [Affine difference](../DDM/Poisson.lean#L99) · [Exchange](../DDM/Parallel.lean#L19) |
+| Two parallel updates | The old pair is scaled by $\alpha\beta$. | [Two rounds](../DDM/Parallel.lean#L26) · [Convergence](../DDM/Parallel.lean#L73) |
+| One sequential sweep | The right solve uses the new left trace. The error at $a$ is scaled by $\alpha\beta$. | [Transfer](../DDM/Schwarz.lean#L43) · [Geometric law](../DDM/Schwarz.lean#L51) |
+
+The characteristic polynomial is $\lambda^2-\alpha\beta$, so $\rho(J)=\sqrt{\alpha\beta}$. With unequal factors the worst one-step amplification in the maximum norm is $\max(\alpha,\beta)$. For example, $L=6$, $a=3$, $b=1$ give $\alpha=3/5$, $\beta=1/3$, a paired factor of $1/5$ and a single-step radius of $1/\sqrt{5}$. A bound on the spectral radius alone cannot replace a one-step norm bound in a stopping test. At $a=b$ the [parallel traces swap](../DDM/Parallel.lean#L35) and the [sequential trace stays fixed](../DDM/Schwarz.lean#L60).
+
+### A check using the discrete residual
+
+Take integer endpoints and unit spacing. Let $H$ have diagonal 2 and adjacent entries $-1$ on the interior sites. Set the exterior errors to zero. Restrict $He$ to the interiors of the two subdomains, solve the Dirichlet correction equations and subtract the corrections. Keep the left values through site $m$ and the right values thereafter, with $b\le m<a$. On either patch the corrected error has zero second difference. The artificial boundary values are the old errors. Consequently
+
+```math
+(Te)_j=
+\begin{cases}
+(j/a)e_a & 1\le j\le m,\\
+((L-j)/(L-b))e_b & m<j<L.
+\end{cases}
+```
+
+Define $R e=(e_a,e_b)$ and let $K$ reconstruct the field from the two inputs by this formula. Then $T=KR$, $RK=J$, and $RT=JR$. If $Tv=\lambda v$ with $\lambda\ne0$, then $Rv\ne0$ and $J(Rv)=\lambda Rv$. Conversely, $Ju=\lambda u$ with $\lambda\ne0$ implies $Ku\ne0$ and $T(Ku)=\lambda Ku$. This proves equality of the nonzero eigenvalue sets for every such cut. For an arbitrary initial field the two-step scaling law need not hold. For example, an error supported at a single interior site other than $a$ or $b$ vanishes in one update even though the product is positive. After one update the field lies in the range of $K$, where the two-step law does hold. In operator form,
+
+```math
+T^3=KJ^2R=\alpha\beta T.
+```
+
+This last discrete argument is a written derivation. [Exact rational elimination](check_stencil.py) independently solves both tridiagonal systems on every coordinate vector for $3\le L\le12$ and every admissible $a,b,m$. It checks the transfer formula and cubic identity across 220 endpoint triples, 715 choices including the cut and 6,578 matrix columns. Run `python References/check_stencil.py`. The [Lean assembly check](PoissonFour.lean#L48) below covers the specific case $(L,a,b,m)=(5,4,1,2)$.
+
 ## Four interior points with homogeneous end values
 
 Let $H$ be the tridiagonal matrix with diagonal 2 and adjacent entries $-1$ on four interior unknowns. Use the overlapping triples $(1,2,3)$ and $(2,3,4)$ in (2.5), keep entries $(1,2)$ and $(3,4)$ as in (2.9), and take $D_1=D_2=0$. The local matrix $J$ has the same stencil on three sites. Its inverse has columns

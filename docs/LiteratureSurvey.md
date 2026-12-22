@@ -1,5 +1,7 @@
 # Literature survey and formalization choices
 
+The [theorem index](../References/ProofIndex.md#how-to-read-the-evidence) pairs each of the 144 companion results with a comparison passage or the local Schur model. For example, compare [Gander (2006), (2.7)–(2.8)](https://access.archive-ouverte.unige.ch/access/metadata/00bf6603-970d-4f28-98cb-2cfe9baf687d/download#page=5) with [Gander, Loisel and Szyld (2012), (3.16)](https://pure.hw.ac.uk/ws/portalfiles/portal/9225249/szyld2.pdf#page=9). The first source counts pairs of parallel iterations explicitly. The [Poisson calculation](../References/TwoPass.md#count-the-solves-before-comparing-rates) derives the effect of this convention on the predicted rate and distinguishes trace and field errors.
+
 For the 2026 PINN–FEM Robin–Neumann scheme, [the parameter audit](../References/UnpairedRobin.md) compares Theorem 2 with its Appendix D.2. These formulas apply to one unrelaxed exchange. They have a different iteration unit from the two Robin reflections below.
 
 The [weighted maximum norm route](../References/Archive/Reading.md) follows 1990s work on subspace interactions and splittings to H-matrices and parallel rates. The [exact convergence argument](../References/WeightedSchwarz.md) includes both additive and multiplicative Schwarz. The source reading distinguishes the inexact algebraic hypotheses from geometric overlap estimates.

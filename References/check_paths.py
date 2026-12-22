@@ -24,7 +24,64 @@ def load():
     return by_name,direct
 
 
+CATEGORIES = {
+    "Source": "a specific conclusion or step in a source, with the stated restrictions",
+    "Extension": "a deduction here with a changed question, hypothesis or conclusion",
+    "Auxiliary": "a step supporting the derivation, such as a norm estimate or construction",
+    "Test": "a witness, obstruction or sharpness check, sometimes for our own bound",
+}
+
+
+def evidence(by_name):
+    """Editorial comparisons are independent of the Lean dependency graph."""
+    sources = {}
+    for file in ("passages.csv", "editions.csv", "Archive/reading.csv"):
+        for item in read(file):
+            key = item["edition"]
+            if key in sources:
+                assert sources[key]["sha256"] == item["sha256"]
+            sources[key] = item
+
+    def cite(ref):
+        key, raw_page = ref.rsplit(":", 1)
+        page = int(raw_page)
+        if key == "chain-local":
+            path = "Supplements/Schur/README.md"
+            lines = (ROOT.parent / path).read_text(encoding="utf-8").splitlines()
+            assert 1 <= page <= len(lines) and lines[page - 1].strip()
+            return f"[Four-piece model, line {page}](../{path}?plain=1#L{page})"
+        item = sources[key]
+        assert 1 <= page <= int(item["pdf_pages"])
+        assert len(bytes.fromhex(item["sha256"])) == 32
+        url = item["url"].split("#", 1)[0]
+        assert url.startswith("https://")
+        edition = f" {key}" if key[0].isdigit() else ""
+        return f'[{item["authors"]}{edition}, PDF p. {page}]({url}#page={page})'
+
+    groups = defaultdict(list)
+    roles = {}
+    totals = dict.fromkeys(CATEGORIES, 0)
+    for entry in read("roles.csv"):
+        mod, kind = entry["module"], entry["kind"]
+        targets = entry["theorems"].split()
+        refs = entry["locators"].split()
+        scope = entry["scope"].strip()
+        assert targets and scope and refs and len(set(refs)) == len(refs)
+        code = kind[0] + str(len(groups[mod]) + 1)
+        citations = " · ".join(cite(r) for r in refs)
+        groups[mod].append(f"- **{code} · {kind}.** {scope} {citations}")
+        for target in targets:
+            name = f"{mod}.{target}"
+            assert name in by_name and name not in roles, name
+            assert Path(by_name[name]["source"]).stem == mod
+            roles[name] = code
+            totals[kind] += 1
+    assert roles.keys() == by_name.keys(), by_name.keys() - roles.keys()
+    return groups, roles, totals
+
+
 def index(by_name, edges):
+    groups, roles, totals = evidence(by_name)
     modules = defaultdict(list)
     inputs = {n:set() for n in by_name}
     uses = {n:set() for n in by_name}
@@ -60,12 +117,26 @@ def index(by_name, edges):
         " · [Export with Mathlib inputs](companion_theorems.csv)", "",
         f"Follow **{len(edges)} direct proof references** among **{len(by_name)} explicit theorems** "
         f"in {len(modules)} companion files. Each name opens the declaration in Lean. "
-        "An empty cell means no direct neighbor in this selection. A theorem may still use "
+        "A dash means no direct neighbor in this selection. A theorem may still use "
         "definitions, generated equations, Mathlib or the main atlas. Depth counts the longest "
         "chain of selected references ending at the theorem, starting at zero.", "",
         "![Selected direct dependencies for the two weighted Schwarz limits and the endpoint example.](Figures/weighted_proof.svg)",
         "", "[Derivation](WeightedSchwarz.md) · [Vector map](Figures/weighted_proof.pdf?raw=1)", ""
     ]
+    out.extend([
+        "## How to read the evidence", "",
+        "The **Role** column points to a note above each table. Codes restart in each module. "
+        "The [comparisons](roles.csv) are editorial judgments. A link gives the passage to compare, "
+        "including cases in which our hypotheses differ. Only the last two columns of the module tables track direct "
+        "uses in Lean proofs.", "",
+        "| Role | Theorems | Interpretation |", "|---|---:|---|",
+        *(f"| {kind} | {totals[kind]} | {meaning} |" for kind, meaning in CATEGORIES.items()), "",
+        "No category implies an originality claim or a check of an entire paper. Page numbers count "
+        "from the first PDF page. The Schur calculation refers to a local model. "
+        "For the exact files see the [algorithm and theory passages](passages.csv), "
+        "[design and sampling texts](editions.csv) and [archive readings](Archive/reading.csv).", "",
+        "## Modules", ""
+    ])
     for label,group in [("Overlapping Schwarz",titles[:6]), ("Parallel rates",titles[6:8]),
                         ("Newton methods",titles[8:11]), ("Stopping and stiffness",titles[11:13]),
                         ("Transmission",titles[13:16]), ("Sampling",titles[16:])]:
@@ -75,9 +146,10 @@ def index(by_name, edges):
         guide = Path(by_name[names[0]]["guide"]).name
         assert all(Path(by_name[n]["guide"]).name == guide for n in names)
         out.extend(["## "+mod,"",f"[Mathematical statement and assumptions]({guide}) · [Source]({mod}.lean)","",
-                    "| Depth | Theorem | Directly uses | Used directly by |","|---:|---|---|---|"])
+                    *groups[mod], "",
+                    "| Role | Depth | Theorem | Directly uses | Used directly by |","|---|---:|---|---|---|"])
         for n in sorted(names,key=lambda x:(depth[x], x)):
-            out.append(f"| {depth[n]} | {link(n,mod)} | {links(inputs[n],mod)} | {links(uses[n],mod)} |")
+            out.append(f"| {roles[n]} | {depth[n]} | {link(n,mod)} | {links(inputs[n],mod)} | {links(uses[n],mod)} |")
         out.append("")
     return "\n".join(out)
 
@@ -88,6 +160,9 @@ if __name__ == "__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--write",action="store_true")
     args=p.parse_args()
+    from check_stencil import verify
+    assert verify() == (220, 715, 6578)
+    print("Discrete trace transfer and cubic identity checked on 6,578 columns")
     data, pairs = load()
     content = index(data,pairs)
     page = ROOT / "ProofIndex.md"

@@ -1,0 +1,47 @@
+module,kind,locators,scope,theorems
+WeightedRows,Auxiliary,hbru:2 fss97:4,Recover a positive weight using a nonnegative inverse of the comparison matrix. The maximum argument is the scaling technique of Lemma 2.1.,split scaling maximum row
+SchwarzPatch,Auxiliary,hbru:3,Work in error coordinates. Keep exterior rows fixed and solve the principal block. Prove bijectivity using a zero-envelope test.,rows unique exact_patch
+SchwarzPatch,Extension,hbru:8,Allow a componentwise defect in the updated equations. The residual test differs from the matrix conditions (32)–(33).,estimate shrink
+WeightedSweep,Extension,hbru:4,Each selected row is controlled in the same incoming envelope. Apply the estimates to simultaneous corrections or a list of visits.,visits multiplicative additive
+SchwarzRate,Auxiliary,hbru:2,Iterate a one-sweep majorant and pass to the limit component by component.,powers limit
+SchwarzRate,Extension,hbru:9 hbru:11,The contraction uses a fixed family of local maps satisfying a scaled residual test for all incoming errors. This is a separate sufficient condition.,parallel_limit successive_limit
+HSchwarz,Auxiliary,hbru:3,Identify the error equation and the physical residual equation for prescribed exterior data.,global_system translation update
+HSchwarz,Source,hbru:7 hbru:10,Convergence in Theorems 2 and 6 for exact coordinate subproblems. The proof uses a finite cover and strictly positive damping for the additive part.,full
+SchwarzEndpoint,Test,hbru:8 hbru:9,At equality in the repository residual condition a nonzero stationary mode can survive every patch. No refutation of Theorem 5 is implied.,stationary fixed stall obstruction sharp
+TwoPass,Auxiliary,nszyld:7,Start with the rectangular factors. Compress the eigenvector equations and bound each interface product by two induced norms.,interface eigen_bound lower compressed squared_eigen pair_lower
+TwoPass,Source,nszyld:9,"Under (3.7)–(3.8), the product controls the radius of the squared iteration in finite dimension. This follows the proof of (3.16) with a pair of updates as the unit.",paired
+TwoPass,Extension,nszyld:5 nszyld:9 gander06:5,Bound the radius per single parallel update by the square root of that product. Compare the even iterates in (2.7) of Gander (2006).,radius
+PoissonFour,Auxiliary,nszyld:6,"Assemble the simultaneous update with two three-site solves, no transmission modification and disjoint retained rows.",inverse explicit assemble factors value
+PoissonFour,Test,nszyld:9,A four-site mode separates a single parallel update from a pair. The same matrix attains both upper bounds.,eigen power exact_radius one_step two_steps
+RestrictedNewton,Auxiliary,2103.16999v1:12 2103.16999v1:13,"Under differentiability, derive the Jacobian relation from equality of functions. Restriction can be rectangular.",fiber_iff reduced_derivative commute inverse_commutes
+RestrictedNewton,Source,2103.16999v1:12,"Theorem 4.2, with compatible initialization and the full and reduced derivatives as continuous linear equivalences.",newton_steps
+RestrictedNewton,Extension,2103.16999v1:12,"If corrections exist, injectivity of the reduced derivative suffices. Invertibility of the full derivative is unnecessary in this implication.",correction iterates
+NewtonDefect,Extension,2103.16999v1:13,Retain both model discrepancies and both signed solve residuals before applying the norm bound.,identity norm_budget bound restricted_residual matching_iff matched_bound
+NewtonDefect,Test,2103.16999v1:12,Two affine maps agree at the initial state and produce different exact Newton updates.,point_agreement_insufficient
+NewtonBudget,Extension,2103.16999v1:13,A common relative forcing term controls a one-step discrepancy. A propagation bound is also required along distinct trajectories.,forcing transport trajectory invariant
+NewtonBudget,Test,2103.16999v1:13,Opposite signs of the allowable residuals attain the factor two in the scalar normalization.,attain sharp
+FieldStop,Auxiliary,2504.11383v4:11,Algorithm 1 measures volume increments. Complete a square in the given linear-element mass polynomial to obtain a sharp trace factor.,split sharp observe
+FieldStop,Extension,2504.11383v4:11 2606.08796v2:10,"Add contraction, reconstruction and approximation hypotheses before bounding the error. The algorithms alone do not supply them.",current total
+FieldStop,Test,2606.08796v2:10,"Compare Algorithm 1, line 17. In an affine model two volume increments can have arbitrarily small norm while the new trace error stays at one.",small_mass
+SchurCeiling,Auxiliary,chain-local:1746,Expand the exact gap for the four-piece chain with the stated penalty and equilibrium normalization.,gap_formula signs margin_iff
+SchurCeiling,Extension,chain-local:1746,Quantify over the penalty to obtain strict improvement and an unattained ceiling. The mesh and all eight spring stiffnesses stay fixed.,necessary construct feasible_iff better optimal_strict
+RobinBand,Auxiliary,gander06:11,Order the decay constants and reduce the equal-parameter minimax calculation to the endpoints of the frequency band.,positive ordered worst_endpoint nonneg return_max strictly_increasing balance
+RobinBand,Source,gander06:10 gander06:11,"The zero-overlap equal-parameter result of Theorem 4.4, from the transformed reflection coefficient to the unique optimum on a finite band.",minimizer_unique optimal_factor fourth_power
+RobinBand,Extension,gander06:11,Distinguish an overlap estimate from feasibility of a target factor as the zero-overlap band expands.,uniform_overlap interval_test band_possible no_uniform_band
+RobinBand,Extension,gander06:11,Add a Lipschitz budget to each scalar pass and test a common target. No interaction between modes is assumed.,one_mode robust_band robust_possible
+ModeBudget,Extension,gander06:11 helly:2,Intersect closed parameter intervals for a nonempty family. A finite endpoint supplies boundedness for the infinite intersection argument.,amplitude interval valid_iff shared
+ModeBudget,Test,gander06:11,Use prescribed impedances and unequal perturbation budgets to show that the exact minimizer can amplify an admissible error.,budget_pos attainable least exact_design_unsafe unique expansion
+UnpairedRobin,Source,landajuela:5 landajuela:20,The single-mode inequality in the contractive band of Theorem 2 for an unrelaxed step.,band
+UnpairedRobin,Test,landajuela:5 landajuela:21,One mismatched pair refutes an claim that the geometric-mean default always contracts. It leaves the aligned minimax result intact.,exceeds
+UnpairedRobin,Extension,landajuela:20,Choose the least worst factor over all scalar pairs satisfying separate bounds. No commutation theorem is asserted.,bound attained uniform midpoint_value optimal
+PowerMean,Auxiliary,interfaceML:5 mggnn:6,Handle the exponential weights with a ratio of Cesàro means. Use the spectral radius formula from Mathlib. The spectral-radius identification here assumes a complex Banach algebra.,denominator finite asymptotic power softmax complex
+PowerMean,Test,interfaceML:5 mggnn:6,A probability cannot strictly exceed one. The boundary value of zero failure probability must be excluded.,zero_risk_impossible
+DenseDraws,Auxiliary,interfaceML:5,"Use independence and a positive lower probability for each nonempty open set, uniform in the draw index. A countable base gives density.",hit dense
+PowerProbe,Auxiliary,v18:97,Bound the operator norm from a metric net and use density to recover the supremum. Uniform coverage is stronger than a finite random draw.,mono bounded sampled net_bound exact_limit
+PowerProbe,Auxiliary,interfaceML:5 mggnn:6,Hold the power horizon fixed while increasing the number of probes. Reuse one stream of samples for all powers.,observed weighted
+PowerTest,Auxiliary,interfaceML:5 mggnn:6,Build the event and identify the order of the limits before passing to probabilities.,cont_peak open_good horizon
+PowerTest,Extension,interfaceML:5 mggnn:6,"For a fixed map, control both objectives on one event with positive failure allowance. The number of probes may depend on the chosen horizon.",reliability confidence
+ProbeCaps,Auxiliary,cosFin:3 cosSub:4,Relate unit-vector distance and absolute inner products. Full-space coverage is required for the universal operator estimate.,ball peak_location direction
+ProbeCaps,Extension,cosFin:3 switch:4,Use a rank-one test for necessity and the adjoint and Cauchy–Schwarz for sufficiency. Include bounded measurement errors in the upper estimate.,necessary sufficient exact_iff noisy
+ProbeCaps,Test,cosSub:4,An orthogonal direction permits an arbitrary invisible rank-one response.,invisible
+ProbeSets,Extension,switch:4 sphere:1,Bound the probability of missing any prescribed cell. The resulting event permits a bounded linear map to be selected after sampling.,missed all_hit cells simultaneous
