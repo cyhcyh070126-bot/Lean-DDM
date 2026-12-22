@@ -82,6 +82,6 @@ The first set of numerical plots covered 15 files in [Experiments/Figures](../Ex
 
 The [common-mesh comparisons](FIGURES.md#common-mesh-comparisons) have a dedicated generator. The current eight PNGs replaced earlier renders. All eight matched a second export pixel for pixel in the review environment. The counts refer to individual files, including multiple formats of the same plot.
 
-The [films and loops](FIGURES.md#proof-graphs), the stills and both HTML viewers use 216 modules. The finite element sweep animation shows solution fields on the original grid. The original [core atlas](../Visualization/Website/index.html) has a separate scope.
+The [films and loops](FIGURES.md#proof-graphs), the stills and both HTML viewers use 217 modules. The finite element sweep animation shows solution fields on the original grid. The original [core atlas](../Visualization/Website/index.html) has a separate scope.
 
 Lean checks formal statements under their hypotheses. Plot reproduction, formula rendering and agreement with recorded runs are separate checks. None of these checks establishes research priority.

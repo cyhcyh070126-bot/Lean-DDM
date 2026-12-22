@@ -18,6 +18,12 @@ Use English for the repository, including documentation, code comments, theorem 
 8. For candidate discoveries, test counterexamples, prove the precise claim and review priority independently. A restatement of a classical result is not a new mathematical discovery.
 9. Do not publish the repository, purchase services or transmit private data without authorization. Report execution commands, results, open questions and autonomous choices.
 
+## After every verified Lean change
+
+- Replay the affected Lean sources and compare the axiom and dependency exports. Update the source inventories, proof routes, README claims, equations, examples, captions and research log together. Regenerate affected numerical figures from their data. Recheck unchanged experiments without attributing new results to them.
+- Follow [the complete refresh procedure](Visualization/README.md#refresh-after-a-lean-change). Regenerate the entire proof graph, including both animated SVGs, all static and mobile copies, both viewers, the vector PDF, all movies, loops and the figure book. Inspect the front view and the labels at speed, confirm the new results are searchable and check the release hashes. Keep historical snapshots labeled.
+- Publish the source and book commits together only when authorized. Confirm the remote commit, visibility and CI state. If any part fails, report the missing artifact or check explicitly. Do not describe an update as complete on the basis of Lean compilation alone.
+
 ## Completion
 
 A result is complete only with traceable sources, a reviewed statement, successful Lean compilation, an axiom audit, traceable dependencies, synchronized graph status and reproducible checks.

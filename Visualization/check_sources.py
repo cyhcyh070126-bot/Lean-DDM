@@ -1,5 +1,6 @@
 """Check the source line and category of every labeled theorem point."""
 import csv
+from build import nested
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
@@ -18,6 +19,16 @@ def rows(path):
 @lru_cache(None)
 def lines(file):
     return file.read_text(encoding="utf8").splitlines()
+
+
+def companion_records():
+    records = list(rows(ROOT / "References/companion_theorems.csv"))
+    assert len(records) == 167
+    chapters = nested()
+    files = {r["module"]: r["source"] for r in chapters["locations.csv"]}
+    records.extend(dict(source=files[r["module"]], line=r["module_line"], theorem=r["id"])
+                   for r in chapters["declarations.csv"] if r["kind"] == "theorem")
+    return records
 
 
 def classify():
@@ -57,8 +68,7 @@ def classify():
                 count[name.rsplit(".", 1)[0]] += 1
             else:
                 raise ValueError((name, file, line, txt))
-    records = list(rows(ROOT / "References/companion_theorems.csv"))
-    assert len(records) == 167
+    records = companion_records()
     for r in records:
         path, n, name = ROOT / r["source"], int(r["line"]), r["theorem"]
         assert name not in names and (path, n) not in points
@@ -68,7 +78,7 @@ def classify():
         points[path,n] = name
         count["theorem"] += 1
     assert count == Counter({
-        "theorem": 2501, "private theorem": 1, "instance": 1,
+        "theorem": 2334 + len(records), "private theorem": 1, "instance": 1,
         "DDM.TraceAssembly.Model": 4, "DDM.Probes.Game.Split": 9,
         "no location": 1657,
     }), count
@@ -79,9 +89,9 @@ def check_labels(points):
     table = (HERE / "README.md").read_text(encoding="utf8").split(
         "## Theory labels", 1)[1].split("## Follow a proof", 1)[0]
     entries = re.findall(r"\| \[([^]]+)\]\(([^?#]+)(?:\?plain=1)?#L(\d+)\)", table)
-    assert len({label for label, _, _ in entries}) == len(entries) == 28
+    assert len({label for label, _, _ in entries}) == len(entries) == 29
     ids = [points[(HERE/path).resolve(), int(number)] for _, path, number in entries]
-    assert len(set(ids)) == 28
+    assert len(set(ids)) == 29
 
 
 if __name__ == "__main__":
@@ -89,4 +99,4 @@ if __name__ == "__main__":
         raise RuntimeError("Enable assertions to check the source locations")
     points, counts = classify()
     check_labels(points)
-    print(len(points), "source positions and 28 label targets checked", counts)
+    print(len(points), "source positions and 29 label targets checked", counts)

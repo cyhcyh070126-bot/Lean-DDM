@@ -74,7 +74,7 @@ a{color:#006584}
 <button id="reset" class="group"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>Front view</button>
 </nav>
 </main>
-<footer><p>Drag to rotate. Select a label or a point. <button id="companions">Browse 167 companion theorems</button></p><p id="counts"></p></footer>
+<footer><p>Drag to rotate. Select a label or a point. <button id="companions">Browse companion theorems</button></p><p id="counts"></p></footer>
 <dialog aria-labelledby="topic">
 <div class="row"><span id="topic"></span><button id="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <div id="search"><input type="search" id="query" autocomplete="off" placeholder="Search by module or theorem name" aria-label="Search by module or theorem name"><div id="hits"></div><div id="results"></div></div>

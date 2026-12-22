@@ -27,6 +27,7 @@ TOPICS = {
     "ReactionForms": ("Positive forms for reaction measurements", "DDM.Probes.Pos.cauchy"),
     "HybridNewton": ("Local nonlinear corrections", "DDM.HybridNewton.correction"),
     "Ref.WeightedRows": ("Positive comparison weights", "WeightedRows.scaling"),
+    "Ref.ColumnCut": ("Optimal cuts on nonlinear grids", "ColumnCut.grounded_cut"),
     "Ref.OptimalCut": ("Optimal cut for a pair of parallel updates", "OptimalCut.optimal"),
     "Ref.TwoPass": ("Parallel interface products", "TwoPass.radius"),
     "Ref.UnpairedRobin": ("Mismatched scalar spectra", "UnpairedRobin.band"),
@@ -67,7 +68,7 @@ def generate():
     result = [
         "# Starting points in the Lean proofs", "",
         "[The model](../README.md#the-model) · [3D explorer](../Visualization/explorer.html?raw=1) · [Historical sources](../References/Classical.md) · [More proof paths](../Supplements/Atlas/Paths.md)", "",
-        "## Fourteen routes through the proofs", "",
+        f"## {len(ROUTES)} routes through the proofs", "",
         "In the downloaded explorer, choose **Follow a proof** and use the numbered steps. Each step after the first uses the preceding declaration in its Lean body. Other hypotheses and dependencies still enter at every step. The links below open the actual source lines.", ""]
     for i, (title, steps) in enumerate(ROUTES, 1):
         result += [f"### {i}. {title}", "", "| Step | Declaration | Reading |", "|---|---|---|"]
@@ -89,7 +90,7 @@ def generate():
         assert dec[example]["module"] == m
         result.append(f"| `{m}` | {subject} | {link(example)} | {counts[m]} | {len(after[m])} |")
     result += ["", "## Reproduction", "",
-        "Run `python Scripts/foundations.py` from the root. The command checks every route against the [atlas references](../Supplements/Atlas/dependencies.csv), [reaction references](../Supplements/Probes/edges.csv) and [companion references](../References/companion_edges.csv), recomputes the root set and verifies this index against [the guide](../Visualization/foundations.py). To regenerate it after an intentional change, add `--write`. Run `python Supplements/Atlas/paths.py` to check source hashes and positions.", ""]
+        "Run `python Scripts/foundations.py` from the root. The command checks every route against the [atlas references](../Supplements/Atlas/dependencies.csv), [reaction references](../Supplements/Probes/edges.csv), [companion references](../References/companion_edges.csv) and [column-cut references](../References/Columns/column_graph.csv), recomputes the root set and verifies this index against [the guide](../Visualization/foundations.py). To regenerate it after an intentional change, add `--write`. Run `python Supplements/Atlas/paths.py` to check source hashes and positions.", ""]
     return "\n".join(result)
 
 

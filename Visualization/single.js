@@ -26,7 +26,7 @@ const single=(()=>{
   // Subtracting the row spacing reduces this to isotonic regression. Pool
   // adjacent conflicts so both captions yield, keeping the same reading order.
   function fitColumn(target,h,small){
-    const gap=small?82:49,pad=small?58:32,limit=h-pad-gap*(target.length-1);
+    const gap=small?75:49,pad=small?58:32,limit=h-pad-gap*(target.length-1);
     const blocks=[];
     target.forEach((y,i)=>{
       blocks.push({sum:y-i*gap,n:1});
@@ -69,6 +69,7 @@ const single=(()=>{
       ['GameEnergy','Energy recovery','adaptive_energy'],
       ['MomentumPlan','Heavy ball','implements'],
       ['Ref.OptimalCut','Optimal cut','optimal'],
+      ['Ref.ColumnCut','Nonlinear cuts','grounded_cut'],
       ['Ref.RestrictedNewton','Newton step','newton_steps'],
       ['Ref.HSchwarz','Weighted Schwarz','full'],
       ['Ref.PoissonFour','Parallel RAS','one_step'],
@@ -90,7 +91,7 @@ const single=(()=>{
       const side=index.filter(e=>left.has(e.module)===isLeft).map(e=>{
         const y=front(M[e.i].p)[1];return {...e,y}
       }).sort((a,b)=>a.y-b.y);
-      const shift=small?67:41,gap=small?85:55;
+      const shift=small?64:41,gap=small?78:54;
       const yy=side.map((n,j)=>Math.max(shift,Math.min(h-shift,
         .44*n.y+.56*(shift+j*(h-2*shift)/(side.length-1)))));
       for(let j=1;j<yy.length;j++)yy[j]=Math.max(yy[j],yy[j-1]+gap);

@@ -217,7 +217,7 @@ With `python References/Columns/matrix.py` and NumPy, each of the ten computed n
 
 ![Selected direct proof references for the interval, finite table and nonlinear graph theorems](proof.svg)
 
-The three panels show 31 direct proof references within the indicated groups. The [source-linked inventory](Proofs.md) includes all 52 direct references between 38 named theorems. [The full export](column_graph.csv) also records definitions, type inputs and imported constants. The column study has its own graph and counts, separate from the rotating overview.
+The three panels show 31 direct proof references within the indicated groups. The [source-linked inventory](Proofs.md) includes all 52 direct references between 38 named theorems. [The full export](column_graph.csv) also records definitions, type inputs and imported constants. In the [rotating overview](../../Visualization/proof-graph.html?raw=1), select **Nonlinear cuts** to open `ColumnCut.grounded_cut` or search `ColumnCut.` for all 38 named theorems. The module contributes 128 declarations and 467 direct references between distinct declarations.
 
 From the repository root with the [pinned environment](../../README.md#reproduce-the-results), run
 

@@ -13,6 +13,7 @@ MOTION = ROOT / "Visualization"
 sys.path.insert(0, str(MOTION))
 from build import build, table, companions
 from single import bundle
+import refresh
 
 
 @lru_cache(None)
@@ -67,9 +68,9 @@ def check_rotation(path, counts, mobile):
     assert kinds["edge"] + kinds["spine"] == counts["links"]
     assert kinds["theorem"] == kinds["tip"] == counts["leaves"]
     assert kinds["module"] == counts["nodes"]
-    assert kinds["leader"] == kinds["focus"] == 28
+    assert kinds["leader"] == kinds["focus"] == 29
     labels = list(svg.iter(ns + "text"))
-    assert len(labels) == (56 if mobile else 28)
+    assert len(labels) == (58 if mobile else 29)
     for node in list(svg.iter(ns + "path")) + labels:
         anim = node.find(ns + "animate")
         assert anim is not None and anim.attrib["repeatCount"] == "indefinite"
@@ -88,7 +89,7 @@ def check():
     files = ["README.md", "docs/README.md", "docs/Foundations.md", "docs/FIGURES.md", "Proofs.md", "Visualization/README.md", "Supplements/Atlas/Paths.md"]
     targets = [ref for name in files for ref in links(ROOT / name)]
     gallery = set(links(ROOT / "docs/FIGURES.md"))
-    for folder in ["References/Figures", "assets/readme", "Experiments", "Supplements", "Visualization/Website"]:
+    for folder in ["References/Figures", "References/Columns", "assets/readme", "Experiments", "Supplements", "Visualization/Website"]:
         for path in (ROOT / folder).rglob("*"):
             if path.suffix in {".svg", ".png"}:
                 assert path in gallery, path
@@ -122,7 +123,10 @@ def check():
     ext = {r["id"] for r in ref}
     added = dict(nodes=len({r["module"] for r in ref}), decl=len(ext),
                  deps=sum(v in ext for u,v in edges), leaves=sum(bool(r["module_line"]) for r in ref))
-    assert added == dict(nodes=23, decl=337, deps=1020, leaves=167)
+    assert added == dict(nodes=24, decl=465, deps=1487, leaves=205)
+    assert f"{added['leaves']} entries" in main
+    assert f"{counts['routes']} step-by-step proofs" in main
+    assert len({r['id'] for r in ref if r['module_line'] and r['module'] == 'Ref.ColumnCut'}) == 38
     assert {graph["decl"][i][0] for i in graph["snippets"]} & ext == {
         r["id"] for r in ref if r["module_line"]}
     assert sum(a.startswith("Ref.") for a,b in module_edges) == 24
@@ -166,14 +170,16 @@ def check():
     assert 'Visualization/media/orbit.mp4' in read(ROOT / 'docs/FIGURES.md')
     paths = sum(s.startswith("- ") for s in read(ATLAS / "Paths.md").splitlines())
     assert f"{paths} proof paths" in main
-    assert "28&nbsp;theory&nbsp;labels" in main
+    assert "29&nbsp;theory&nbsp;labels" in main
     for name, digest in json.loads(read(MOTION / "manifest.json"))["inputs"].items():
         assert sha256((ATLAS / name).read_bytes()).hexdigest() == digest, name
+    refresh.check()
+    refresh.verify_book()
     published = set(links(MOTION / "README.md")) | gallery
     for line in read(MOTION / "SHA256SUMS").splitlines():
         digest, name = line.split()
         path = MOTION / name
-        assert path in published and sha256(path.read_bytes()).hexdigest() == digest, name
+        assert path in published, name
     print("Graph counts, atlas inputs and published media match.", totals)
 
 

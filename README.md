@@ -18,17 +18,17 @@ A domain decomposition solver splits a problem into smaller ones and exchanges d
       <source media="(prefers-reduced-motion: reduce) and (max-width: 680px)" srcset="assets/readme/proof-graph-mobile.png">
       <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/proof-graph.png">
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="assets/readme/proof-graph-mobile.svg">
-      <img src="assets/readme/proof-graph.svg" width="1080" alt="A single Lean dependency graph with 28 labels. The graph rotates from a front view with the Poisson equation and Schur complement at the base, Schwarz methods in the middle and hybrid solvers at the top.">
+      <img src="assets/readme/proof-graph.svg" width="1080" alt="A single Lean dependency graph with 29 labels. The graph rotates from a front view with the Poisson equation and Schur complement at the base, Schwarz methods in the middle and hybrid solvers at the top.">
     </picture>
   </a>
 </p>
-<p align="center"><em>The 2,516 small points mark source locations in 216 modules. The <a href="References/Columns/proof.svg">column-cut study</a> has its own proof map. Follow the dark path from Schur elimination to the use of previous interface updates. The 28 labels move with the modules they identify.</em></p>
+<p align="center"><em>The 2,554 small points mark source locations in 217 modules. Select <strong>Nonlinear cuts</strong> in the interactive graph to reach the new grid results. See the <a href="References/Columns/proof.svg">detailed proof map</a> for the individual steps. Follow the dark path from Schur elimination to the use of previous interface updates. The 29 labels move with the modules they identify.</em></p>
 
 <p align="center">
   <a href="Visualization/proof-graph.html?raw=1"><strong>Interactive graph</strong></a> &nbsp;·&nbsp;
   <a href="assets/readme/proof-graph.pdf?raw=1">Vector PDF</a> &nbsp;·&nbsp;
   <a href="Visualization/media/proof-graph.mp4?raw=1">Film · 60 fps</a> &nbsp;·&nbsp;
-  <a href="Visualization/README.md#theory-labels">28&nbsp;theory&nbsp;labels</a> &nbsp;·&nbsp;
+  <a href="Visualization/README.md#theory-labels">29&nbsp;theory&nbsp;labels</a> &nbsp;·&nbsp;
   <a href="docs/FIGURES.md">All figures</a>
 </p>
 
@@ -36,7 +36,7 @@ A domain decomposition solver splits a problem into smaller ones and exchanges d
 
 Choose a title on the first page to jump to a figure. Plates 12–14 show why the first pair of updates can behave differently in the interior and at the interface. Plates 15–22 compare the global FE solution with three decompositions. Plates 43–57 follow learned reactions, predicted fields and the tube experiment. Plates 58 to 63 cover optimal cuts on graded chains and nonlinear grids. Each plate links to its source and study notes.
 
-**Explore the proofs.** In the [rotating viewer](Visualization/proof-graph.html?raw=1), choose **Browse 167 companion theorems** or select **Optimal cut** to open the minimum theorem. [Weighted Schwarz](References/WeightedSchwarz.md) asks how accurate a local solve must be. [Parallel RAS](References/TwoPass.md) distinguishes one update from two. [Probe coverage](References/ProbeCoverage.md) tests what finite samples can establish. [Robin mismatch](References/UnpairedRobin.md) shows how one parameter can amplify a mode. The [full explorer](Visualization/explorer.html?raw=1) offers [14 step-by-step proofs](docs/Foundations.md) and the underlying dependencies.
+**Explore the proofs.** In the [rotating viewer](Visualization/proof-graph.html?raw=1), select **Optimal cut** for the uniform chain or **Nonlinear cuts** for a finite grid. Choose **Browse companion theorems** to search all 205 entries, including the 38 results in `ColumnCut`. [Weighted Schwarz](References/WeightedSchwarz.md) asks how accurate a local solve must be. [Parallel RAS](References/TwoPass.md) distinguishes one update from two. [Probe coverage](References/ProbeCoverage.md) tests what finite samples can establish. [Robin mismatch](References/UnpairedRobin.md) shows how one parameter can amplify a mode. The [full explorer](Visualization/explorer.html?raw=1) offers [18 step-by-step proofs](docs/Foundations.md) and the underlying dependencies.
 
 ## The model
 
@@ -55,7 +55,7 @@ The value of the solution along an interface is its **trace**. Start with a unit
 
 **(b) Dirichlet–Neumann.** The diamond at $c$ marks the relaxed value. On a rod split into two unit lengths with stiffnesses 2 and 1, the left subdomain returns a reaction. The right subdomain receives its negative. A unit displacement error becomes $-2$. Weighting the returned displacement by $1/3$ and the previous one by $2/3$ cancels the error for this scalar problem.
 
-[Schwarz’s original argument](References/Classical.md) · [Both derivations](docs/Results.md#the-model) · [Fourteen paths through the Lean proofs](docs/Foundations.md)
+[Schwarz’s original argument](References/Classical.md) · [Both derivations](docs/Results.md#the-model) · [Eighteen paths through the Lean proofs](docs/Foundations.md)
 
 ## What is proved
 
@@ -286,7 +286,7 @@ This condition is also necessary for that bound to hold for **all** such maps. I
 
 At a shared cut, [force balance](DDM/Interface.lean#L26) and the [fixed-point identity](DDM/Interface.lean#L46) establish that an [exact fixed point](DDM/Interface.lean#L55) solves the interface equation. The [next proof](DDM/Interface.lean#L60) combines that result with Schur elimination to recover the original block equations. These links appear in the Lean proof terms.
 
-[Fourteen paths through the proofs](docs/Foundations.md) · [Assumptions and derivations](docs/Results.md#what-is-proved) · [Proof paths for reaction measurements](Supplements/Probes/Paths.md)
+[Eighteen paths through the proofs](docs/Foundations.md) · [Assumptions and derivations](docs/Results.md#what-is-proved) · [Proof paths for reaction measurements](Supplements/Probes/Paths.md)
 
 ## When can Schwarz iteration stop?
 
@@ -506,13 +506,13 @@ The [companion register](References/Companions.md) tracks **167 further theorems
 
 The [theorem index](References/ProofIndex.md#modules) links all 195 direct proof references between these theorems in both directions. The opening graphic includes these theorems. Their [separate dependency table](References/companion_edges.csv) supplies 1,020 direct references between distinct declarations in the combined graph.
 
-The [column-cut study](References/Columns/ColumnCut.md) adds a separate [inventory of 38 named theorems](References/Columns/Proofs.md) with 52 direct theorem references. Its [128 declarations](References/Columns/column_graph.csv) are tracked separately from the rotating graph and the 23-file register. [Review the assumptions and literature](References/Columns/Sources.md).
+The [column-cut study](References/Columns/ColumnCut.md) adds a separate [inventory of 38 named theorems](References/Columns/Proofs.md) with 52 direct theorem references. Its [128 declarations](References/Columns/column_graph.csv) contribute 467 direct references to the rotating graph. This module has no cross-module proof edge. Its inventory remains separate from the 23-file register. [Review the assumptions and literature](References/Columns/Sources.md).
 
 The [historical cross-check](References/Archive/README.md) compares two bibliography editions. Of 1,811 later records, 503 carried usable DOIs. The comparison exposed a misassigned article, two exchanged keys and 481 further identifiers outside the project index. The [eight follow-up readings](References/Archive/Reading.md) include two papers found among these leads. These leads and the [open comparisons](References/coverage.csv) show where the literature review remains incomplete.
 
-The [joint graph](Visualization/README.md#reading-the-graph) groups **5,601 declarations** in **216 modules**. Of **23,197 direct references** between distinct declarations, those crossing module boundaries form **752 directed module pairs**. Types and proof bodies are tracked separately. The [**2,516 source locations**](Visualization/README.md#counting-the-theorem-points) marked by small dots comprise 2,502 explicit theorem declarations, 13 projections of proof fields and one instance. These counts describe the export and do not measure originality.
+The [joint graph](Visualization/README.md#reading-the-graph) groups **5,729 declarations** in **217 modules**. Of **23,664 direct references** between distinct declarations, those crossing module boundaries form **752 directed module pairs**. Types and proof bodies are tracked separately. The [**2,554 source locations**](Visualization/README.md#counting-the-theorem-points) marked by small dots comprise 2,540 explicit theorem declarations, 13 projections of proof fields and one instance. These counts describe the export and do not measure originality.
 
-- [22 root modules](docs/Foundations.md#root-modules) · [90 proof paths](Supplements/Atlas/Paths.md) · [Reaction proof paths](Supplements/Probes/Paths.md)
+- [23 root modules](docs/Foundations.md#root-modules) · [90 proof paths](Supplements/Atlas/Paths.md) · [Reaction proof paths](Supplements/Probes/Paths.md)
 - [Earlier statement register](Verification/Proofs.csv) · [Reaction statements](Supplements/Probes/claims.csv) · [Proof and citation review](docs/ScientificReview.md) · [Figure checks](docs/FigureAudit.md)
 - [Scope and open questions](docs/ROADMAP.md) · [Documentation](docs/README.md)
 

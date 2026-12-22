@@ -2,7 +2,7 @@
 
 [The model](../README.md#the-model) · [3D explorer](../Visualization/explorer.html?raw=1) · [Historical sources](../References/Classical.md) · [More proof paths](../Supplements/Atlas/Paths.md)
 
-## Fourteen routes through the proofs
+## 18 routes through the proofs
 
 In the downloaded explorer, choose **Follow a proof** and use the numbered steps. Each step after the first uses the preceding declaration in its Lean body. Other hypotheses and dependencies still enter at every step. The links below open the actual source lines.
 
@@ -134,9 +134,44 @@ In the downloaded explorer, choose **Follow a proof** and use the numbered steps
 | 4 | [`OptimalCut.exact_gain`](../References/OptimalCut.lean#L195) | **Identify the norm.** G(m) = ‖T²‖∞<br>The row bound matches the attained lower bound in the maximum norm. |
 | 5 | [`OptimalCut.optimal`](../References/OptimalCut.lean#L212) | **Compare two legal cuts.** x = b(L−1)/(L−a+b)<br>Take the smaller gain at the floor and ceiling of x. Either one may attain it, and both can tie. |
 
+### 15. Graded chain · Locate every optimal cut
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ColumnCut.Chain.constants`](../References/Columns/ColumnCut.lean#L637) | **Order the interfaces.** 0 < Xᵦ < Xₐ < Xₙ<br>Assume a strictly increasing coordinate starting at zero and two interior interfaces b < a. |
+| 2 | [`ColumnCut.Chain.location`](../References/Columns/ColumnCut.lean#L686) | **Locate the crossing.** Xᵦ < X* < Xₐ<br>The two affine responses cross at X* = Xᵦ Xₙ / (Xₙ − Xₐ + Xᵦ). |
+| 3 | [`ColumnCut.Chain.crossing_iff`](../References/Columns/ColumnCut.lean#L714) | **Characterize all minimizers.** Xₘ ≤ X* ≤ Xₘ₊₁<br>Compare neighboring cuts. If the target is a node, both adjacent legal cuts minimize the gain. |
+| 4 | [`ColumnCut.Chain.optimal`](../References/Columns/ColumnCut.lean#L775) | **Attain the minimax gain.** minₘ maxᵤ ‖Tₘ²u‖∞<br>A legal bracket exists. The worst value for that bracket is attained on the unit box. |
+
+### 16. Nonlinear grids · Obtain the two local solves
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ColumnCut.compare`](../References/Columns/ColumnCut.lean#L238) | **Compare residuals.** F(u) ≤ F(v) ⇒ u ≤ v<br>Use the grounded network and monotonicity of the site reactions. |
+| 2 | [`ColumnCut.between`](../References/Columns/ColumnCut.lean#L335) | **Solve between barriers.** ∃! v, F(v) = f<br>With continuous reactions, lower and upper solutions enclose a unique solution. |
+| 3 | [`ColumnCut.homogeneous`](../References/Columns/ColumnCut.lean#L386) | **Construct barriers.** F(u) = f<br>For reactions vanishing at zero, constant barriers give a solution for every trace when the nonnegative boundary weights sum to at most the local grounding coefficient. |
+| 4 | [`ColumnCut.grounded_cut`](../References/Columns/ColumnCut.lean#L443) | **Choose a column.** minₘ maxᵤ ‖Tₘ²u − r‖∞<br>Use both weighted boundary loads and the two corners of an ordered input box on a finite rectangular grid. |
+
+### 17. Nonlinear grids · Certify the sharp error
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ColumnCut.two_sweeps`](../References/Columns/ColumnCut.lean#L126) | **Separate the two compositions.** P ∘ Q, Q ∘ P<br>The exchange uses only the prescribed trace on each side of every legal cut. |
+| 2 | [`ColumnCut.box_bound`](../References/Columns/ColumnCut.lean#L146) | **Evaluate the endpoints.** l ≤ u ≤ h<br>Monotone compositions bound every site error by the larger of its two endpoint errors. |
+| 3 | [`ColumnCut.optimal_box`](../References/Columns/ColumnCut.lean#L207) | **Minimize the worst error.** minₘ maxᵤ ‖Tₘ²u − r‖∞<br>Choose a legal cut for the two envelopes. A box endpoint realizes the peak. |
+| 4 | [`ColumnCut.rectangle`](../References/Columns/ColumnCut.lean#L421) | **Apply the network comparison.** P, Q monotone<br>Exact solves with monotone trace loads give the ordering needed on a finite rectangle. |
+| 5 | [`ColumnCut.grounded_cut`](../References/Columns/ColumnCut.lean#L443) | **Supply the solvers.** F(u) = f<br>Grounded local systems with continuous monotone reactions vanishing at zero admit these solves. |
+
+### 18. Staircase cuts · Free row choices
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ColumnCut.transfer`](../References/Columns/ColumnCut.lean#L42) | **Preserve a peak bound.** maxᵢ eᵢ ≤ v<br>A feasible threshold for one legal cut also bounds the selected cut. |
+| 2 | [`ColumnCut.staircase`](../References/Columns/ColumnCut.lean#L555) | **Choose each row independently.** minₖ maxᵢ eᵢ(k)<br>Apply the bound row by row. This comparison imposes no smoothness or slope constraint between rows. |
+
 ## Root modules
 
-The combined export has 22 modules with no incoming reference from a different project module. Both declaration types and proof bodies count. Imports alone do not create an edge. For example, `DDM.Maximum` imports `DDM.Poisson`, but its exported declarations do not refer to any declaration in that module.
+The combined export has 23 modules with no incoming reference from a different project module. Both declaration types and proof bodies count. Imports alone do not create an edge. For example, `DDM.Maximum` imports `DDM.Poisson`, but its exported declarations do not refer to any declaration in that module.
 
 A root may use Mathlib, Lean primitives and earlier results within the same file. An independent modern example can therefore be a root. The count in the last column is the number of distinct other modules that refer directly to this module.
 
@@ -158,6 +193,7 @@ A root may use Mathlib, Lean primitives and earlier results within the same file
 | `ReactionForms` | Positive forms for reaction measurements | [`DDM.Probes.Pos.cauchy`](../Supplements/Probes/ReactionForms.lean#L56) | 15 | 37 |
 | `HybridNewton` | Local nonlinear corrections | [`DDM.HybridNewton.correction`](../Supplements/SolverBridge/HybridNewton.lean#L29) | 8 | 0 |
 | `Ref.WeightedRows` | Positive comparison weights | [`WeightedRows.scaling`](../References/WeightedRows.lean#L38) | 4 | 5 |
+| `Ref.ColumnCut` | Optimal cuts on nonlinear grids | [`ColumnCut.grounded_cut`](../References/Columns/ColumnCut.lean#L443) | 38 | 0 |
 | `Ref.OptimalCut` | Optimal cut for a pair of parallel updates | [`OptimalCut.optimal`](../References/OptimalCut.lean#L212) | 23 | 0 |
 | `Ref.TwoPass` | Parallel interface products | [`TwoPass.radius`](../References/TwoPass.lean#L56) | 8 | 1 |
 | `Ref.UnpairedRobin` | Mismatched scalar spectra | [`UnpairedRobin.band`](../References/UnpairedRobin.lean#L19) | 7 | 0 |
@@ -167,4 +203,4 @@ A root may use Mathlib, Lean primitives and earlier results within the same file
 
 ## Reproduction
 
-Run `python Scripts/foundations.py` from the root. The command checks every route against the [atlas references](../Supplements/Atlas/dependencies.csv), [reaction references](../Supplements/Probes/edges.csv) and [companion references](../References/companion_edges.csv), recomputes the root set and verifies this index against [the guide](../Visualization/foundations.py). To regenerate it after an intentional change, add `--write`. Run `python Supplements/Atlas/paths.py` to check source hashes and positions.
+Run `python Scripts/foundations.py` from the root. The command checks every route against the [atlas references](../Supplements/Atlas/dependencies.csv), [reaction references](../Supplements/Probes/edges.csv), [companion references](../References/companion_edges.csv) and [column-cut references](../References/Columns/column_graph.csv), recomputes the root set and verifies this index against [the guide](../Visualization/foundations.py). To regenerate it after an intentional change, add `--write`. Run `python Supplements/Atlas/paths.py` to check source hashes and positions.

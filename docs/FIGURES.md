@@ -136,27 +136,27 @@ The [PDF builder](../Visualization/solver_figures.cjs) reads only the checked-in
   <a href="../assets/readme/proof-graph.pdf" title="Open the vector PDF">
     <picture>
       <source media="(max-width: 680px)" srcset="../assets/readme/proof-graph-mobile.png">
-      <img src="../assets/readme/proof-graph.png" width="900" alt="A single Lean dependency graph with 28 labels. The Poisson equation and Schur complement appear at the base, Schwarz methods in the middle and hybrid solvers at the top.">
+      <img src="../assets/readme/proof-graph.png" width="900" alt="A single Lean dependency graph with 29 labels. The Poisson equation and Schur complement appear at the base, Schwarz methods in the middle and hybrid solvers at the top.">
     </picture>
   </a>
 </p>
 
-**Read from bottom to top.** The still, rotating SVGs, PDF, two HTML viewers and single-graph film include all 216 modules. The 752 inter-module links aggregate a subset of the 23,197 direct references. The graph has 2,516 theorem tips with source locations. The highlighted chain crosses 18 modules. Each connection groups references between two modules. The short branches ending in dots attach individual theorem records to the module that contains them. To inspect an actual sequence of proof steps, follow a [path through proof terms](../Supplements/Atlas/Paths.md).
+**Read from bottom to top.** The still, rotating SVGs, PDF, two HTML viewers and single-graph film include all 217 modules. The 752 inter-module links aggregate a subset of the 23,664 direct references. The graph has 2,554 theorem tips with source locations. The highlighted chain crosses 18 modules. Each connection groups references between two modules. The short branches ending in dots attach individual theorem records to the module that contains them. To inspect an actual sequence of proof steps, follow a [path through proof terms](../Supplements/Atlas/Paths.md).
 
 | View | Open | What it shows |
 |---|---|---|
-| Static proof graph | [**Vector PDF**](../assets/readme/proof-graph.pdf?raw=1) · [Desktop](../assets/readme/proof-graph.png) · [Phone](../assets/readme/proof-graph-mobile.png) | [28 theory labels and their Lean sources](../Visualization/README.md#theory-labels) |
-| Animated vector graph | [Desktop](../assets/readme/proof-graph.svg) · [Phone](../assets/readme/proof-graph-mobile.svg) | The graph turns once every 16 seconds. Its 28 labels follow the highlighted modules. |
+| Static proof graph | [**Vector PDF**](../assets/readme/proof-graph.pdf?raw=1) · [Desktop](../assets/readme/proof-graph.png) · [Phone](../assets/readme/proof-graph-mobile.png) | [29 theory labels and their Lean sources](../Visualization/README.md#theory-labels) |
+| Animated vector graph | [Desktop](../assets/readme/proof-graph.svg) · [Phone](../assets/readme/proof-graph-mobile.svg) | The graph turns once every 16 seconds. Its 29 labels follow the highlighted modules. |
 | WebP previews | [Desktop](../Visualization/media/proof-graph.webp) · [Phone](../Visualization/media/proof-graph-mobile.webp) | One 10-second turn at 20 fps. The graph above shows the front view. |
-| Single rotating graph | [60 fps film](../Visualization/media/proof-graph.mp4?raw=1) · [Interactive HTML](../Visualization/proof-graph.html?raw=1) | All 28 labels follow their modules vertically as the graph turns. Open the downloaded HTML file and select a label or a point to read the Lean excerpt. |
-| Two layouts | [Desktop](../Visualization/media/orbit.webp) · [Phone](../Visualization/media/orbit-mobile.webp) · [GIF](../Visualization/media/orbit.gif) · [60 fps film](../Visualization/media/orbit.mp4) | 216 modules in both layouts |
+| Single rotating graph | [60 fps film](../Visualization/media/proof-graph.mp4?raw=1) · [Interactive HTML](../Visualization/proof-graph.html?raw=1) | All 29 labels follow their modules vertically as the graph turns. Open the downloaded HTML file and select a label or a point to read the Lean excerpt. |
+| Two layouts | [Desktop](../Visualization/media/orbit.webp) · [Phone](../Visualization/media/orbit-mobile.webp) · [GIF](../Visualization/media/orbit.gif) · [60 fps film](../Visualization/media/orbit.mp4) | 217 modules in both layouts |
 | Other 3D views | [Tree](../Visualization/media/dendrite-3d.mp4) · [Fibers](../Visualization/media/fibers-3d.mp4) | [Growth in dependency order](../Visualization/README.md#the-same-proofs-in-three-dimensions) |
 | Paper figure | [SVG](../Visualization/schwarz.svg) · [Film](../Visualization/media/dendrite.mp4) | [Module dependencies and theorem tips](../Visualization/README.md#reading-the-graph) |
 | Guided tour | [Overview](../Visualization/media/detail.mp4) · [Close-ups](../Visualization/media/travel.mp4) · [Formulas](../Visualization/media/cinema.mp4) | [Eight Lean declarations](../Visualization/README.md#eight-results-in-the-close-ups) |
 | Interactive 3D | [Save the explorer](../Visualization/explorer.html?raw=1) | [Search by name, then follow definitions and proofs](../Supplements/Atlas/README.md#how-to-audit-a-claim) |
 | Original core | [Module tree](../Visualization/Website/atlas.svg) · [Core explorer](../Visualization/Website/index.html?raw=1) | [Imports in the original 51 modules](GRAPH_SPEC.md) |
 
-The [vector PDF](../assets/readme/proof-graph.pdf) preserves the curves and embeds all 28 labels as searchable text. To reproduce the figure, follow the [setup instructions](../Visualization/README.md#reproduce-the-animations) in `Visualization`. Run `node poster.cjs` for the PNGs or `python poster_pdf.py` for the PDF. Both use the same [graph and layout checks](../Visualization/poster.cjs).
+The [vector PDF](../assets/readme/proof-graph.pdf) preserves the curves and embeds all 29 labels as searchable text. To reproduce the figure, follow the [setup instructions](../Visualization/README.md#reproduce-the-animations) in `Visualization`. Run `node poster.cjs` for the PNGs or `python poster_pdf.py` for the PDF. Both use the same [graph and layout checks](../Visualization/poster.cjs).
 
 ## The first exchange
 

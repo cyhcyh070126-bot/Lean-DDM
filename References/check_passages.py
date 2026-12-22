@@ -77,6 +77,7 @@ def main():
     core = index.keys() - supp
     # This audit covers the atlas and reaction exports, even when a
     # kernel theorem is really the projection of a field from a structure.
+    sys.path.insert(0, str(root / "Visualization"))
     from importlib.util import module_from_spec, spec_from_file_location
     spec = spec_from_file_location("point_kinds", root / "Visualization/check_sources.py")
     mod = module_from_spec(spec)
@@ -94,10 +95,10 @@ def main():
                            line=str(int(source["offset"]) + int(item["module_line"])))
         probes.add(name)
     # Require a disjoint, exhaustive partition of the rendered graph. Companion
-    # roles and source comparisons are checked separately by check_paths.py.
-    ref_rows = rows("References/companion_theorems.csv")
+    # roles and source comparisons are checked separately by check_paths.py and the chapter verifiers.
+    ref_rows = mod.companion_records()
     other = {r["theorem"] for r in ref_rows}
-    assert len(other) == len(ref_rows) == 167
+    assert len(other) == len(ref_rows) == 205
     assert not other.intersection(index)
     assert set(points.values()) == set(index) | other
     assert len(points) == len(index) + len(other)

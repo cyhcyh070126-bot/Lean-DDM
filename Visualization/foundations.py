@@ -131,6 +131,40 @@ ROUTES = [
          "The row bound matches the attained lower bound in the maximum norm."),
         ("OptimalCut.optimal", "Compare two legal cuts", "x = b(L−1)/(L−a+b)",
          "Take the smaller gain at the floor and ceiling of x. Either one may attain it, and both can tie.")]),
+    ("Graded chain · Locate every optimal cut", [
+        ("ColumnCut.Chain.constants", "Order the interfaces", "0 < Xᵦ < Xₐ < Xₙ",
+         "Assume a strictly increasing coordinate starting at zero and two interior interfaces b < a."),
+        ("ColumnCut.Chain.location", "Locate the crossing", "Xᵦ < X* < Xₐ",
+         "The two affine responses cross at X* = Xᵦ Xₙ / (Xₙ − Xₐ + Xᵦ)."),
+        ("ColumnCut.Chain.crossing_iff", "Characterize all minimizers", "Xₘ ≤ X* ≤ Xₘ₊₁",
+         "Compare neighboring cuts. If the target is a node, both adjacent legal cuts minimize the gain."),
+        ("ColumnCut.Chain.optimal", "Attain the minimax gain", "minₘ maxᵤ ‖Tₘ²u‖∞",
+         "A legal bracket exists. The worst value for that bracket is attained on the unit box.")]),
+    ("Nonlinear grids · Obtain the two local solves", [
+        ("ColumnCut.compare", "Compare residuals", "F(u) ≤ F(v) ⇒ u ≤ v",
+         "Use the grounded network and monotonicity of the site reactions."),
+        ("ColumnCut.between", "Solve between barriers", "∃! v, F(v) = f",
+         "With continuous reactions, lower and upper solutions enclose a unique solution."),
+        ("ColumnCut.homogeneous", "Construct barriers", "F(u) = f",
+         "For reactions vanishing at zero, constant barriers give a solution for every trace when the nonnegative boundary weights sum to at most the local grounding coefficient."),
+        ("ColumnCut.grounded_cut", "Choose a column", "minₘ maxᵤ ‖Tₘ²u − r‖∞",
+         "Use both weighted boundary loads and the two corners of an ordered input box on a finite rectangular grid.")]),
+    ("Nonlinear grids · Certify the sharp error", [
+        ("ColumnCut.two_sweeps", "Separate the two compositions", "P ∘ Q, Q ∘ P",
+         "The exchange uses only the prescribed trace on each side of every legal cut."),
+        ("ColumnCut.box_bound", "Evaluate the endpoints", "l ≤ u ≤ h",
+         "Monotone compositions bound every site error by the larger of its two endpoint errors."),
+        ("ColumnCut.optimal_box", "Minimize the worst error", "minₘ maxᵤ ‖Tₘ²u − r‖∞",
+         "Choose a legal cut for the two envelopes. A box endpoint realizes the peak."),
+        ("ColumnCut.rectangle", "Apply the network comparison", "P, Q monotone",
+         "Exact solves with monotone trace loads give the ordering needed on a finite rectangle."),
+        ("ColumnCut.grounded_cut", "Supply the solvers", "F(u) = f",
+         "Grounded local systems with continuous monotone reactions vanishing at zero admit these solves.")]),
+    ("Staircase cuts · Free row choices", [
+        ("ColumnCut.transfer", "Preserve a peak bound", "maxᵢ eᵢ ≤ v",
+         "A feasible threshold for one legal cut also bounds the selected cut."),
+        ("ColumnCut.staircase", "Choose each row independently", "minₖ maxᵢ eᵢ(k)",
+         "Apply the bound row by row. This comparison imposes no smoothness or slope constraint between rows.")]),
 ]
 
 

@@ -46,7 +46,7 @@ def read(path):
         return list(csv.DictReader(f))
 
 
-def companions(name):
+def legacy(name):
     # Keep the Lean names intact. Prefix only the module key to disambiguate FieldStop.
     rows = read(REF / 'companion_theorems.csv')
     ts = {r['theorem']: r for r in rows}
@@ -72,6 +72,66 @@ def companions(name):
     assert len(missing) == 4 and all(e['prerequisite'] == 'DDM.Modes.reflect.eq_1' for e in missing)
     return [dict(prerequisite=e['prerequisite'], user=e['dependent'],
                  in_type=e['type'], in_body=e['body']) for e in entries if e not in missing]
+
+
+def nested():
+    """Read chapter-local Lean exports. Match explicit theorems to their source lines."""
+    paths = sorted(p for p in REF.rglob('*_graph.csv') if p.parent != REF)
+    locations, declarations, entries, inputs = {}, {}, {}, {}
+    for p in paths:
+        inputs[p.relative_to(REF).as_posix()] = sha(p)
+        records = read(p)
+        assert records, p
+        for r in records:
+            name = r['declaration']
+            key = name.split('.')[0]
+            src = p.with_name(key + '.lean')
+            assert name not in entries and src.is_file(), (name, p)
+            assert locations.setdefault(key, src) == src
+            entries[name] = r
+    for key, path in sorted(locations.items()):
+        src = path.relative_to(HERE.parent).as_posix()
+        module = 'Ref.' + key
+        locations[key] = dict(module=module, source=src, offset='0', source_sha256=sha(path))
+        names = {n for n in entries if n.startswith(key + '.')}
+        lines = {}
+        for i, line in enumerate(path.read_text(encoding='utf8').splitlines(), 1):
+            tokens = line.split()
+            if tokens[:1] != ['theorem']:
+                continue
+            hits = [n for n in names if n.endswith('.' + tokens[1])]
+            assert len(hits) == 1 and hits[0] not in lines, (path, i, hits)
+            lines[hits[0]] = str(i)
+        assert lines, path
+        for name in sorted(names):
+            declarations[name] = dict(id=name, module=module, module_line=lines.get(name, ''),
+                kind='theorem' if name in lines else 'auxiliary', axioms=entries[name]['axioms'])
+    known = set(declarations)
+    for rows in (read(ATLAS/'declarations.csv'), read(PROBES/'claims.csv'),
+                 legacy('declarations.csv')):
+        known.update(r['id'] for r in rows)
+    deps = []
+    for name, r in sorted(entries.items()):
+        types, body = (set(r[k].split()) for k in ('type_inputs', 'body_inputs'))
+        for dep in sorted(((types | body) & known) - {name}):
+            deps.append(dict(prerequisite=dep, user=name, in_type=str(int(dep in types)), in_body=str(int(dep in body))))
+    return {'locations.csv':list(locations.values()), 'declarations.csv':list(declarations.values()),
+            'dependencies.csv':deps, 'inputs':inputs}
+
+
+def companions(name):
+    return legacy(name) + nested()[name]
+
+
+def sources(src):
+    root = HERE.parent
+    paths = {r['source'] for r in src.values()}
+    files = {p.relative_to(root).as_posix() for folder in ('References', 'DDM', 'Supplements')
+             for p in (root/folder).rglob('*.lean')}
+    files.update(p.name for p in root.glob('*.lean') if p.name != 'DDM.lean')
+    assert files <= paths, ('Lean files missing from the graph', sorted(files - paths))
+    paths.update(('DDM.lean', 'lean-toolchain', 'lake-manifest.json', 'lakefile.toml'))
+    return {p:sha(root/p) for p in sorted(paths)}
 
 
 def table(name):
@@ -100,7 +160,7 @@ def excerpt(row,location,cache):
         if result and not entry.strip():break
         if entry.startswith(chr(96)*3):break
         result.append(entry.rstrip())
-        if ':=' in entry and not '(by' in entry:break
+        if ':=' in entry and not '(by' in entry and not entry.strip().startswith('let '):break
     return '\n'.join(result)[:1550]
 
 def build():
@@ -248,7 +308,8 @@ def build():
     assert max(l[-1]+.48 for l in leaves)<=height+1.07
     output=dict(routes=checked_routes(ids,deps,snippets),snippets=snippets,nodes=nodes,leaves=leaves,links=links,stops=stops,decl=decl,deps=deps,h=height)
     manifest=dict(inputs={n:sha(ATLAS/n) for n in ('locations.csv','declarations.csv','dependencies.csv')},
-       companion_inputs={n:sha(REF/n) for n in FILES},
+       companion_inputs={**{n:sha(REF/n) for n in FILES}, **nested()['inputs']},
+       source_inputs=sources(src),
        probe_inputs={n:sha(PROBES/n) for n in EXTRA.values()},
        counts={k:len(v) for k,v in output.items() if k!='h'},spine=trunk,
        focus=[dict(module=s['m'],declaration=decl[r['id']][0],file=s['src'],
