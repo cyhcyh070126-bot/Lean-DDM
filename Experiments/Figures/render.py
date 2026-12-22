@@ -24,10 +24,10 @@ INK, GREY = "#182531", "#586874"
 TEAL, PLUM, GOLD, BLUE = "#006f69", "#763e86", "#ba4a17", "#2858a2"
 COLORS = (PLUM, BLUE, TEAL, GOLD)
 MARKS = ("o", "s", "^", "D")
-FONT = ("Times New Roman" if "Times New Roman" in mpl.font_manager.get_font_names()
-        else "STIXGeneral")
+sys.path.insert(0, str(HERE.parents[1]))
+from Visualization import typography as paper
+
 mpl.rcParams.update({
-    "font.family": FONT, "mathtext.fontset": "stix", "font.size": 14,
     "axes.titlesize": 16, "axes.labelsize": 15, "axes.titlepad": 10,
     "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": .85,
     "axes.edgecolor": GREY, "axes.labelcolor": INK, "text.color": INK,
@@ -50,17 +50,13 @@ def panels(top=2.75, gap=1.48, row_gap=1.55, shared=False):
     for y, height in ((y0 + lower + row_gap, top), (y0, lower)):
         for x in (x0, x0+width+gap):
             ax = fig.add_axes([x/w, y/h, width/w, height/h])
-            tag = f"({'abcd'[len(axes)]})"
-            ax.annotate(tag, (0, 1), (-8, 13), xycoords="axes fraction",
-                        textcoords="offset points", ha="left", va="baseline",
-                        fontsize=16, weight="bold")
+            ax.panel_letter = "abcd"[len(axes)]
             axes.append(ax)
     return fig, np.array(axes).reshape(2, 2)
 
 
 def header(ax, title):
-    ax.annotate(title, (.55, 1), (0, 13), xycoords="axes fraction",
-                textcoords="offset points", ha="center", va="baseline", fontsize=16)
+    paper.header(ax, ax.panel_letter, title, pad=13)
 
 
 def scale(fig, ax, values, ticks, title):
@@ -166,7 +162,7 @@ def stopping():
     ax.axvline(1e-5, color=GREY, lw=1, ls=":")
     for values, color, marker in ((error, PLUM, "o"), (change, TEAL, "s")):
         ax.loglog(d, values, color=color, marker=marker, markevery=[100], ms=6)
-    ax.text(1.48e-7, .21, r"Field error  $E_5$", color=PLUM)
+    ax.text(1.38e-7, .23, r"Error  $E_5$", color=PLUM)
     ax.text(8e-5, .038, r"Change  $D_5$", color=TEAL)
     ax.text(1.7e-7, 1.6e-4, r"$\tau=10^{-4}$", color=GREY)
     ax.set(xlim=(1e-7, .1), ylim=(1e-7, 2))
@@ -192,7 +188,9 @@ def stopping():
     np.testing.assert_allclose(trace[::100], 0, atol=1e-14)
     assert trace[50] > .998
     u = np.outer(np.sinh(m*x)/np.sinh(m*(1+d)), trace)
-    z = field.contourf(y/np.pi, x/(1+d), u, np.linspace(-1, 1, 51), cmap="RdBu_r")
+    field.set_rasterization_zorder(0)
+    z = field.contourf(y/np.pi, x/(1+d), u, np.linspace(-1, 1, 51), cmap="RdBu_r",
+                       antialiased=False, zorder=-1)
     field.contour(y/np.pi, x/(1+d), u, [-.5, -.1, .1, .5], colors=INK, linewidths=.5)
     scale(fig, field, z, [-1, -.5, 0, .5, 1], "$U_5$")
     header(field, "Harmonic field  $U_5$")
@@ -312,7 +310,7 @@ def projections():
         curve(ax, [mode], [1/(1+mode**2)], i, None)
         y = t**(2*n-1)
         curve(decay, n, y, i, f"$k={mode}$", markevery=[int(np.argmin(abs(y-.65)))])
-    ax.text(1.65, 1.1e-3, r"$1/(1+k^2)$", color=INK, fontsize=16)
+    ax.text(1.65, 1.7e-3, r"$1/(1+k^2)$", color=INK, fontsize=16)
     label(ax, "Loss in the first sweep", "Plane index  $k$", r"$1-\|Tf_k\|^2$")
     label(decay, "Repeated projections", "Completed sweeps  $n$", r"Error norm  $\|T^n f_k\|$")
     decay.set(xscale="log", xlim=(1, 1e5), ylim=(-.03, 1.05))
@@ -355,8 +353,9 @@ def learned():
     b, c, d = a+1, a+m+1, a+m+2
     cells = np.vstack((np.stack([a, c, d], 1), np.stack([a, d, b], 1)))
     tri = mpl.tri.Triangulation(x.ravel(), y.ravel(), cells)
+    field.set_rasterization_zorder(0)
     colors = field.tricontourf(tri, u.ravel(), levels=np.linspace(0, 1.2, 97),
-                               cmap="viridis")
+                               cmap="viridis", antialiased=False, zorder=-1)
     field.triplot(tri, lw=.44, color="white", alpha=.44)
     field.axvline(1, color=INK, lw=1.1)
     field.plot(np.ones(m-1), np.arange(1, m)/m, "o", mfc="white", mec=INK, ms=4.5)
@@ -401,7 +400,7 @@ def learned():
 
 
 def export(fig, slug, mode):
-    fig.canvas.draw()
+    paper.finish(fig)
     for ax, letter in zip(fig.axes[:4], "abcd", strict=True):
         tag, title = [obj for obj in ax.texts if isinstance(obj, mpl.text.Annotation)
                       and obj.xycoords == "axes fraction"]
@@ -415,10 +414,15 @@ def export(fig, slug, mode):
         lo = min(ax.get_tightbbox(fig.canvas.get_renderer()).y0 for ax in fig.axes[:4])
         if box.y1 > lo - 4:
             raise ValueError(f"Shared legend too close to axes in {slug}.")
+    for ax in fig.axes:
+        bounds = ax.get_tightbbox(fig.canvas.get_renderer())
+        if not (0 < bounds.x0 < bounds.x1 < fig.bbox.width and
+                0 < bounds.y0 < bounds.y1 < fig.bbox.height):
+            raise ValueError(f"Panel outside {slug} ({fig.bbox.width}, {fig.bbox.height}): {bounds}")
     for fmt in ("png", "svg"):
         out = HERE / f"{slug}.{fmt}"
         buf = BytesIO()
-        fig.savefig(buf, format=fmt, dpi=600, bbox_inches="tight", pad_inches=.09,
+        fig.savefig(buf, format=fmt, dpi=600,
                     metadata={"Date": None} if fmt == "svg" else {})
         content = buf.getvalue()
         if fmt == "svg":
@@ -450,6 +454,7 @@ if __name__ == "__main__":
                          help="Verify the data and render in memory across platforms.")
     parser.set_defaults(mode="render")
     mode = parser.parse_args().mode
+    paper.configure(export=mode != "test")
     data = experiment(mode != "render")
     export(overlap(data), "overlap", mode)
     for plot in (stopping, relaxation, projections, learned):

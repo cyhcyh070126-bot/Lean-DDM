@@ -3,6 +3,10 @@ import csv
 import sys
 import nonlinear as nl
 import numpy as np
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from Visualization import typography as paper
+
 import matplotlib as mpl
 mpl.use("Agg")
 import matplotlib.pyplot as plt
@@ -70,22 +74,19 @@ def draw():
     ref, field, cost, totals = data()
     tri, expand = mesh()
     mpl.rcParams.update({
-        "font.family": "STIXGeneral", "font.size": 14, "axes.labelsize": 14.5,
         "axes.linewidth": .8, "axes.edgecolor": "#53687a", "xtick.color": INK,
         "ytick.color": INK, "text.color": INK, "axes.labelcolor": INK,
-        "svg.fonttype": "path", "svg.hashsalt": "nonlinear-lift", "mathtext.fontset": "stix",
+        "svg.fonttype": "path", "svg.hashsalt": "nonlinear-lift",
         "xtick.labelsize": 12.5, "ytick.labelsize": 12.5,
     })
+    paper.configure(export="--write" in sys.argv)
     fig = plt.figure(figsize=(10.5, 7.15), facecolor="white", dpi=110)
     z, u = expand(ref), expand(field)
     diff = np.abs(z-u)
     assert np.max(np.abs([z, u])) < .32 and 5.81e-8 < diff.max() < 5.83e-8
 
     def title(ax, letter, name):
-        ax.annotate("("+letter+")", (0,1), xycoords="axes fraction", xytext=(0,12),
-                    textcoords="offset points", weight="bold", fontsize=15)
-        ax.annotate(name, (.55,1), xycoords="axes fraction", xytext=(0,12),
-                    textcoords="offset points", ha="center", fontsize=15)
+        paper.header(ax, letter, name, pad=12)
 
     for i, (v, head) in enumerate(zip((z, u, diff*1e8),
                        ("Global FE", "Constrained hybrid", "Absolute nodal error"))):
@@ -140,7 +141,7 @@ def draw():
     legend = fig.legend(*bx.get_legend_handles_labels(), loc="lower center",
                         bbox_to_anchor=(.51,.006), ncol=3, frameon=False,
                         columnspacing=2, fontsize=14, handlelength=1.6, handleheight=.75)
-    fig.canvas.draw()
+    paper.finish(fig)
     rd = fig.canvas.get_renderer()
     for a in fig.axes:
         box = a.get_tightbbox(rd)

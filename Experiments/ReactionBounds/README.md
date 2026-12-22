@@ -1,6 +1,6 @@
 # Can one exact reaction check and repair a learned trace?
 
-[Proofs](../../Supplements/Probes/README.md) · [Data](results.json) · [Experiment](study.py) · [Training code](../trace_operator.py) · [Plot](plot.py)
+[Proofs](../../Supplements/Probes/README.md) · [Data](results.json) · [Experiment](study.py) · [Training code](../trace_operator.py) · [Plot](plot.py) · [Vector PDF](../../assets/readme/reaction-bounds.pdf?raw=1)
 
 All five neural iterations ended with a displacement update below $10^{-11}$. After a material change, **none** of their traces met the illustrative squared energy tolerance $10^{-3}$. A single target reaction at each proposed trace ruled it out. Using the same column to update the two stiffness bounds produced a replacement with guaranteed loss below $7.2\times10^{-4}$ in all five runs.
 
@@ -95,7 +95,7 @@ Run from the repository root in a Python environment with the [figure dependenci
 ```sh
 python Experiments/ReactionBounds/study.py
 python Experiments/ReactionBounds/stress.py
-python Experiments/ReactionBounds/plot.py --output reaction-bounds.svg
+python Experiments/ReactionBounds/plot.py --output reaction-bounds.svg --preview reaction-bounds.pdf
 ```
 
-The first command regenerates all controls, compares against [the recorded numbers](results.json) and raises on any failed invariant. The `--write` flag refreshes those numbers after review. The plotting script reads the recorded data. [Related literature and distinctions](../../Supplements/Probes/Sources.md) · [Stopping test](../../Supplements/Probes/StoppingBand.lean)
+The first command regenerates all controls, compares against [the recorded numbers](results.json) and raises on any failed invariant. The `--write` flag refreshes those numbers after review. The plotting script reads the recorded data. Install Times New Roman locally for the SVG and PDF exports. [Related literature and distinctions](../../Supplements/Probes/Sources.md) · [Stopping test](../../Supplements/Probes/StoppingBand.lean)

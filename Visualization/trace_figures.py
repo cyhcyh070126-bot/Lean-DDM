@@ -24,6 +24,7 @@ from scipy.sparse.linalg import splu
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from Visualization import typography as paper
 from Experiments.TraceAudit import study as fe
 
 INK, GRID = "#172f48", "#d8e1ea"
@@ -33,12 +34,12 @@ METHODS = ("FE–FE", "Direct FE–NO", "Guarded FE–NO")
 COLORS = (BLUE, RUST, GREEN)
 PROBES = ("original", "mode1", "mode15", "mode31")
 mpl.rcParams.update({
-    "font.family": "STIXGeneral", "font.size": 14, "mathtext.fontset": "stix",
     "axes.labelsize": 14.5, "axes.linewidth": .82, "axes.edgecolor": "#566d82",
     "xtick.color": INK, "ytick.color": INK, "text.color": INK, "axes.labelcolor": INK,
     "xtick.labelsize": 12.8, "ytick.labelsize": 12.8, "figure.facecolor": "white",
     "svg.fonttype": "path", "svg.hashsalt": "ddm-trace-audit",
 })
+paper.configure()
 
 
 def records(path):
@@ -47,11 +48,7 @@ def records(path):
 
 
 def title(ax, letter, text, height=12):
-    a = ax.annotate("("+letter+")", (0, 1), (0, height), xycoords="axes fraction",
-                    textcoords="offset points", weight="bold", fontsize=15)
-    b = ax.annotate(text, (.56, 1), (0, height), xycoords="axes fraction",
-                    textcoords="offset points", ha="center", fontsize=15)
-    ax.header = (a, b)
+    paper.header(ax, letter, text, pad=height, center=.56)
 
 
 def audit_loads():
@@ -280,7 +277,7 @@ def tube_section(path):
                 ax.plot(xx,yy,color="white",lw=2.6)
             ax.plot(xx,yy,color=INK,ls=(0,(3,3)) if radius==2 else "-",lw=.86)
         ax.set_xlabel("$x$",labelpad=2)
-        ax.set_ylabel("$y$",labelpad=7,rotation=0,va="center")
+        ax.set_ylabel("$y$",labelpad=13,rotation=0,va="center")
         ax.text(.45,.28,r"$z=2$",ha="center",fontsize=12.4)
         if i != 0:
             rect = [.112,.519,.47,.017] if i==1 else [.714,.519,.248,.017]
@@ -299,10 +296,10 @@ def tube_section(path):
         ax.yaxis.set_minor_locator(NullLocator())
         ax.grid(axis="y",color=GRID,lw=.67)
     a.set(ylim=(1.35e-8,15),yticks=[1e-7,1e-5,1e-3,1e-1,10],
-          ylabel=r"$\Vert T(x)-x\Vert_2\,/\,\Vert x_*\Vert_2$")
+          ylabel=r"$\Vert T(x)-x\Vert_2\,/\,\Vert x_{\mathrm{FE}}\Vert_2$")
     a.axhline(1.e-7,color="#526882",ls=":",lw=1.3)
     b.set(ylim=(.009,1.5),yticks=[.01,.03,.1,.3,1],yticklabels=["1%","3%","10%","30%","100%"],
-          ylabel=r"$\Vert x-x_*\Vert_2\,/\,\Vert x_*\Vert_2$")
+          ylabel=r"$\Vert x-x_{\mathrm{FE}}\Vert_2\,/\,\Vert x_{\mathrm{FE}}\Vert_2$")
     rows = records("assets/readme/tube_p2.csv")
     assert len(rows) == 144
     for policy, stop, label, color, ls, mark in (
@@ -321,14 +318,14 @@ def tube_section(path):
         a.annotate(str(stop), (stop,float(run[-1]["relative_fixed_point_residual"])),
                    xytext=(-9, 15) if policy=="relaxation" else (9,9),
                    textcoords="offset points",color=color,ha="center",size=13)
-    b.text(72,.036,"2.09% at both exits",ha="center",size=13.5)
+    b.text(72,.036,"2.09% at termination",ha="center",size=13.5)
     fig.legend(*a.get_legend_handles_labels(),loc="lower center",bbox_to_anchor=(.51,.004),
                ncol=2,frameon=False,columnspacing=3,handlelength=2.6)
     return fig
 
 
 def export(fig, name, directory=None, extras=False):
-    fig.canvas.draw()
+    paper.finish(fig)
     rd = fig.canvas.get_renderer()
     for ax in fig.axes:
         if hasattr(ax, "header"):
@@ -360,6 +357,7 @@ if __name__ == "__main__":
     group.add_argument("--out", type=Path)
     parser.add_argument("--section", type=Path, help="section.npz from the P2 tube experiment")
     args = parser.parse_args()
+    paper.configure(export=bool(args.write or args.out))
     if not __debug__:
         raise RuntimeError("Assertions are required")
     if args.out:

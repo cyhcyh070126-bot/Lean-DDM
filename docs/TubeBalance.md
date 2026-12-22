@@ -164,7 +164,9 @@ for row in rows:
     samples[key] = (delta, 100*balance)
 assert {k for k, v in samples.items() if v[0] < 1e-7} == {(0, 118), (8, 24)}
 assert samples[8, 6][1] < samples[8, 24][1]
-mpl.rcParams.update({"font.family": "STIXGeneral", "font.size": 14, "mathtext.fontset": "stix",
+from Visualization import typography as paper
+paper.configure(export=True)
+mpl.rcParams.update({
                      "axes.edgecolor": "#72808c", "axes.linewidth": .78,
                      "axes.spines.top": False, "axes.spines.right": False,
                      "text.color": "#192737", "axes.labelcolor": "#192737",
@@ -175,11 +177,7 @@ fig.subplots_adjust(left=.085, bottom=.284, top=.825, right=.971, wspace=.36)
 xs = [6, 12, 18, 24]
 colors = ["#255a9b", "#b54611"]
 for k, ax in enumerate(axes):
-    ax.annotate(("(a)", "(b)")[k], (0,1), (0,14), xycoords="axes fraction",
-                textcoords="offset points", weight="bold", fontsize=15)
-    ax.annotate(("Relative trace defect", "FE force imbalance")[k],
-                (.55,1), (0,14), xycoords="axes fraction",
-                textcoords="offset points", ha="center", fontsize=15)
+    paper.header(ax, "ab"[k], ("Relative trace defect", "FE force imbalance")[k], pad=14)
     ax.set_xlabel("Interface updates", labelpad=6)
     ax.set_xlim(4.7, 25.3)
     ax.set_xticks(xs)
@@ -211,6 +209,7 @@ axes[0].annotate(r"$7.16\times10^{-8}$", (24, samples[8, 24][0]),
                  arrowprops=dict(arrowstyle="-", lw=.8, color=colors[1], shrinkB=5))
 fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", frameon=False,
            bbox_to_anchor=(.52, .014), ncol=2, columnspacing=3, handlelength=3.1)
+paper.finish(fig)
 out = Path("assets/readme/tube-balance.svg")
 fig.savefig(out, metadata={"Date": None})
 out.write_bytes(out.read_text(encoding="utf8").encode("utf8"))

@@ -6,6 +6,10 @@ from io import BytesIO
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from Visualization import typography as paper
+
 import matplotlib as mpl
 mpl.use("Agg")
 from matplotlib import pyplot as plt
@@ -18,7 +22,7 @@ INK,GRAY,GRID="#162635","#516573","#d9e2e6"
 LOADS=[((1,1),"#00766d","o","-",r"Symmetric  $(1,1)$"),
        ((1,0),"#9b4f13","s",(0,(4,2)),r"One-sided  $(1,0)$"),
        ((1,-1),"#694692","^",(0,(5,2,1,2)),r"Antisymmetric  $(1,-1)$")]
-mpl.rcParams.update({"font.family":"STIXGeneral","mathtext.fontset":"stix","font.size":14,
+mpl.rcParams.update({
  "axes.spines.right":False,"axes.spines.top":False,"axes.edgecolor":GRAY,"axes.linewidth":.8,
  "text.color":INK,"axes.labelcolor":INK,"xtick.color":INK,"ytick.color":INK,
  "xtick.labelsize":13,"ytick.labelsize":13,"legend.fontsize":14,
@@ -65,14 +69,16 @@ def geometry(ax,i):
         ax.plot([x,x],[y0,y1],color=GRAY,lw=.95,ls=(0,(1.7,1.5)),zorder=0)
         ax.scatter([x],[y1],marker="D",s=33,lw=1.1,edgecolor=INK,facecolor="white",zorder=3)
 
+paper.configure(export="--write" in sys.argv)
+
 def draw():
     data=read()
     fig=plt.figure(figsize=(11.3,6.08))
     handles=[]
     for i,x0 in enumerate([.092,.589]):
         w=.381
-        fig.text(x0-.017,.937,"("+("ab"[i])+")",weight="bold",size=17)
-        fig.text(x0+.19,.937,["Two shared nodes","Half of the nodes shared"][i],ha="center",size=17)
+        fig.text(x0-.017,.937,"("+("ab"[i])+")",weight="bold",size=paper.size(fig, paper.HEADING))
+        fig.text(x0+.19,.937,["Two shared nodes","Half of the nodes shared"][i],ha="center",size=paper.size(fig, paper.HEADING))
         geometry(fig.add_axes([x0-.019,.753,w+.04,.144]),i)
         ax=fig.add_axes([x0,.226,w,.474])
         ax.set_xscale("log",base=2)
@@ -110,7 +116,7 @@ def draw():
                                       mew=1.4,mfc="white",label=label))
     legend=fig.legend(handles=handles,ncol=3,loc="lower center",bbox_to_anchor=(.507,.015),
                       frameon=False,columnspacing=2.65,handlelength=2.6,handletextpad=.6)
-    fig.canvas.draw()
+    paper.finish(fig)
     renderer=fig.canvas.get_renderer()
     for ax in fig.axes:
         if not ax.axison:

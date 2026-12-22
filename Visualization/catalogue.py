@@ -7,6 +7,7 @@ import io
 from collections import Counter
 from itertools import combinations, product
 
+import typography as paper
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -108,7 +109,8 @@ def plate():
     writer.writerow(["material", "start", "trial_loss", "trial_lower", "trial_upper",
                      "reference_loss", "reference_bound", "center_loss", "center_bound",
                      "reference_label", "reference_ceiling_1e6", "center_label", "center_ceiling_1e6"])
-    plt.rcParams.update({"font.family":"DejaVu Sans", "svg.hashsalt":"DDM.Materials",
+    paper.configure(export="--write" in sys.argv)
+    plt.rcParams.update({ "svg.hashsalt":"DDM.Materials",
                          "svg.fonttype":"path", "pdf.fonttype":42, "text.color":"#152d42"})
     fig = plt.figure(figsize=(12, 7.6), facecolor="white")
     ax = fig.add_axes([0, 0, 1, 1])
@@ -118,7 +120,7 @@ def plate():
               "inconclusive":("#ffe8b7", "#623a0c"),
               "failed":("#754565", "#ffffff")}
 
-    def label(x, y, text, size=10.5, ink="#152d42", bold=False, align="center", gid=None):
+    def label(x, y, text, size=13.0, ink="#152d42", bold=False, align="center", gid=None):
         ax.text(x, y, text, ha=align, va="center", fontsize=size, color=ink,
                 fontweight="bold" if bold else "normal", gid=gid)
 
@@ -129,7 +131,7 @@ def plate():
         for b, bit in enumerate(m):
             ax.add_patch(Rectangle((23+11*(b%2), y-11*(b//2)), 11, 11,
                                    fc="#324a62" if bit=="1" else "#fff", ec="#8091a2", lw=.55))
-        label(81, y, m, 10)
+        label(81, y, m, 13)
         for j, start in enumerate(starts):
             vals = grid[m, start]
             codes = []
@@ -149,18 +151,30 @@ def plate():
     assert stats == [Counter(certified=3, inconclusive=81, failed=28), Counter(certified=112)]
     for h, title in enumerate(["(a)  Reference correction", "(b)  Conditioned correction"]):
         x0 = 125+545*h
-        label(x0, 28, title, 14.6, bold=True, align="left")
+        tag, heading = title.split("  ", 1)
+        label(x0, 26, tag, paper.HEADING, bold=True, align="left")
+        label(x0+260, 26, heading, paper.HEADING)
         c = stats[h]["certified"]
         p = c+stats[h]["inconclusive"]
-        label(x0, 55, f"{p} of 112 within tolerance   /   {c} certified", 11, "#526373", align="left")
+        label(x0+260, 54, f"{p} of 112 within tolerance    ·    {c} certified", paper.KEY, "#41576c")
         for j, name in enumerate(["617", "618", "619", "620", "621", "FE", "Ref."]):
-            label(x0+35+j*73+(6 if j>=5 else 0), 80, name, 10.5, bold=True)
-    label(68, 80, "Material", 10.5, bold=True)
-    label(600, 666, "Upper bounds on squared energy error   (units of 10⁻⁶, rounded up)     ·     Tolerance  1,000", 11.3)
+            label(x0+35+j*73+(6 if j>=5 else 0), 80, name, 13.5, bold=True)
+    label(68, 80, "Material", 13.5, bold=True)
+    label(600, 671, "Upper bounds on squared energy error in units of 10⁻⁶, rounded up     ·     Tolerance  1,000", paper.LABEL)
     legend = ["Pass, certified", "Pass, bound inconclusive", "Actual error above tolerance"]
     fig.legend(handles=[Patch(facecolor=c[0],label=t) for c,t in zip(colors.values(),legend)],
                loc="lower center", bbox_to_anchor=(.5,.031), ncol=3, frameon=False,
-               handlelength=1.55, handleheight=1, columnspacing=2.4, fontsize=11.1)
+               handlelength=1.55, handleheight=1, columnspacing=2.4, fontsize=paper.KEY)
+    paper.finish(fig)
+    rd = fig.canvas.get_renderer()
+    boxes = []
+    for tag in ax.texts:
+        bounds = tag.get_window_extent(rd)
+        assert not any(bounds.overlaps(b) for b in boxes), tag.get_text()
+        assert not bounds.overlaps(fig.legends[0].get_window_extent(rd))
+        if tag.get_gid():
+            assert bounds.width < 70*fig.dpi/100 and bounds.height < 31*fig.dpi/100
+        boxes.append(bounds)
     return fig, stream.getvalue()
 
 
@@ -173,6 +187,10 @@ if __name__ == "__main__":
     if args.write:
         record.write_bytes(data.encode("utf8"))
     assert data == record.read_text(encoding="utf8")
+    if not paper.AVAILABLE:
+        print("Checked catalogue data only. Install Times New Roman for a byte comparison.")
+        plt.close(fig)
+        sys.exit(0)
     for fmt in ["svg","pdf"]:
         image=io.BytesIO()
         meta={"Date":None} if fmt=="svg" else {"CreationDate":None, "ModDate":None}

@@ -2,6 +2,10 @@
 from fractions import Fraction as Q
 from pathlib import Path
 import argparse
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from Visualization import typography as paper
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -29,17 +33,16 @@ def profiles():
 
 
 def plot():
-    plt.rcParams.update({"font.family": "STIXGeneral", "mathtext.fontset": "stix",
-        "font.size": 15, "text.color": NAVY, "axes.labelcolor": NAVY,
+    plt.rcParams.update({"text.color": NAVY, "axes.labelcolor": NAVY,
         "xtick.color": NAVY, "ytick.color": NAVY, "axes.edgecolor": NAVY,
         "svg.hashsalt": "ddm-intervals", "svg.fonttype": "path"})
+    paper.configure(export="--write" in sys.argv)
     fig = plt.figure(figsize=(12, 4.7), dpi=120)
     names = ("Overlapping Schwarz", "Dirichlet–Neumann")
     for i, (left, right) in enumerate(profiles()):
         x0 = (.083, .574)[i]
         ax = fig.add_axes((x0, .273, .385, .535))
-        fig.text(x0-.028, .902, ("(a)", "(b)")[i], weight="bold", fontsize=18)
-        fig.text(x0+.1925, .902, names[i], ha="center", fontsize=19)
+        paper.header(ax, "ab"[i], names[i], pad=19)
         ax.set_xlim(-.03, 2.03)
         ax.set_ylim(*[(-.045, 1.15), (-2.22, 1.3)][i])
         ax.set_ylabel("Signed error", labelpad=6)
@@ -73,7 +76,7 @@ def plot():
                     label=("Left solve", "Right solve before relaxation")[j])
     fig.legend(*ax.get_legend_handles_labels(), loc="lower center", bbox_to_anchor=(.5, .012),
                ncol=2, frameon=False, columnspacing=3, handlelength=3)
-    fig.canvas.draw()
+    paper.finish(fig)
     for text in fig.findobj(matplotlib.text.Text):
         if text.get_text() and text.get_visible():
             box = text.get_window_extent()

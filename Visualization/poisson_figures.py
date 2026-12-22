@@ -527,7 +527,6 @@ PAGES = {
 
 def print_page(pdf,fig,name):
     """Preserve the physical axes sizes when adding the title and caption."""
-    import textwrap
     heading,caption,source = PAGES[name]
     index = list(PAGES).index(name)+1
     w,h = fig.get_size_inches()
@@ -546,8 +545,23 @@ def print_page(pdf,fig,name):
     fig.text(.052,1-.48/height,heading,fontsize=21,weight="bold")
     fig.text(.95,1-.45/height,f"Lean-DDM    /    {index:02d}",ha="right",
              color=tf.GREEN,weight="bold",fontsize=13)
-    fig.text(.052,1.24/height,textwrap.fill(caption,width=115,break_on_hyphens=False),
-             va="top",family="DejaVu Serif",fontsize=12.25,linespacing=1.25)
+    # Balance the caption by measured line width and keep quantities together.
+    from matplotlib.font_manager import FontProperties
+    font = FontProperties(family=tf.paper.FACE, size=13.5)
+    rd = fig.canvas.get_renderer()
+    words = caption.split()
+    def length(line):
+        return rd.get_text_width_height_descent(line, font, False)[0]
+    options = []
+    for n in range(1,len(words)):
+        if words[n-1] in {"×","a","the","of","at","and","to","in","by","for"} or words[n]=="×":
+            continue
+        a,b = " ".join(words[:n])," ".join(words[n:])
+        options.append((max(length(a),length(b)),a,b))
+    extent,first,last = min(options)
+    assert extent < .89*width*fig.dpi, name
+    fig.text(.052,1.21/height,first+"\n"+last,
+             va="top",family=tf.paper.FACE,fontsize=13.5,linespacing=1.25)
     fig.text(.052,.225/height,source,fontsize=11.8,color=tf.SLATE)
     for p in [height-.62,1.35]:
         fig.add_artist(tf.Line2D([.052,.95],[p/height]*2,transform=fig.transFigure,
@@ -571,6 +585,7 @@ def main():
     parser.add_argument("--pdf",action="store_true")
     parser.add_argument("--check-pixels",action="store_true")
     args = parser.parse_args()
+    tf.paper.configure(export=bool(args.out or args.check_pixels))
     if args.pdf and not args.out:
         parser.error("--pdf requires --out")
     if args.out:
@@ -587,6 +602,7 @@ def main():
 
 def output(args,book):
     for name,fig in figures():
+        tf.paper.finish(fig)
         check_layout(fig,name)
         if args.out or args.check_pixels:
             from PIL import Image

@@ -38,7 +38,7 @@ python Experiments/Figures/fields.py
 * `python Experiments/Figures/render.py` regenerates the CSV and the five pairs of PNG and SVG files.
 * `python Experiments/Figures/render.py --check` additionally requires byte-identical PNG and SVG output. The reference environment uses Windows, Python 3.13.9 and the [pinned packages](requirements.txt). Fonts, rendering libraries and linear algebra backends can change the output bytes across platforms. CI uses the portable numerical tests.
 
-The 2 × 2 figures use Times New Roman with STIX math. Systems without Times New Roman fall back to STIX General. Lowercase panel labels (a)–(d) use 16 pt bold. Panel titles are 16 pt, axis labels 15 pt, ticks and legends 13 pt. Sizes refer to the original canvas. PNG files use 600 dpi on white. The SVGs preserve glyph outlines.
+The [shared style](../../Visualization/typography.py) scales text to the width of each figure. At a common width of 12 inches the lowercase panel letters are 17 pt bold, titles 17 pt regular, axis labels 14.5 pt and ticks and legend entries 13.5 pt. Exports require Times New Roman. A small number of mathematical symbols use STIX. In-memory tests can use Liberation Serif or STIX General on systems without Times New Roman. The PNG files use 600 dpi on white. The SVGs preserve glyph outlines.
 
 The [Lean-PF plotting conventions](https://github.com/dazhizhao/Lean-PF/blob/main/experiments/release_atlas/plots.py) informed the typography. We reserve separate columns for quantitative scales. Figure 1 uses one color scale for both local errors. The two lower panels of Figures 1 and 4 share one centered key per figure. The code checks matching colors and symbols and a clear gap to the axis labels. The reference field uses the original 2:1 geometry and all 256 triangular cells.
 
@@ -121,7 +121,7 @@ Each schematic uses 16 interior nodes. Each row shows one patch. The shaded node
 
 Panel (a) uses $k=m-1$, so the overlap contains two nodes for every mesh. Panel (b) uses $k=m/2$, so half the interior nodes are shared. The panels have different logarithmic vertical ranges. In (a), the symmetric curve drops fastest because $L-k=3$ stays fixed under refinement. In (b), $L-k=m+1$ grows with the grid. The antisymmetric numerator $(L+k)^2$ is the same for both schedules.
 
-Run `python Experiments/Figures/transfer.py --write` to regenerate this pair of files. Without flags, the script checks all 775 rational ratios and the shared node counts, renders the two panels in memory and checks their labels and SVG dimensions. The 48 markers use exact tabulated values at powers of two. The curves evaluate the derived formula at even half-sizes. Markers shrink where two curves nearly coincide. The plot uses STIX General and a shared legend.
+Run `python Experiments/Figures/transfer.py --write` to regenerate this pair of files. Without flags, the script checks all 775 rational ratios and the shared node counts, renders the two panels in memory and checks their labels and SVG dimensions. The 48 markers use exact tabulated values at powers of two. The curves evaluate the derived formula at even half-sizes. Markers shrink where two curves nearly coincide. The two panels share a legend.
 
 ## 7. Reconstructing the global field
 

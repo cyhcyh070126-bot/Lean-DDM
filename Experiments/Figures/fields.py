@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 import xml.etree.ElementTree as ET
 
-from transfer import INK, GRAY, GRID, plt, Line2D
+from transfer import paper, INK, GRAY, GRID, plt, Line2D
 
 DATA = Path(__file__).resolve().parents[2] / "Supplements" / "Atlas"
 sys.path.insert(0, str(DATA))
@@ -48,8 +48,8 @@ def draw():
     for i, (x, z, w1, y) in enumerate(data()):
         x0 = [.071, .56][i]
         title = ("Inexact" if i == 0 else "Exact") + r" trace,  $y=(" + str(y[0]) + "," + str(y[1]) + ")$"
-        fig.text(x0-.018, .906, "("+("ab"[i])+")", size=17, weight="bold")
-        fig.text(x0+.205, .906, title, size=17, ha="center")
+        fig.text(x0-.018, .906, "("+("ab"[i])+")", size=paper.size(fig, paper.HEADING), weight="bold")
+        fig.text(x0+.205, .906, title, size=paper.size(fig, paper.HEADING), ha="center")
         ax = fig.add_axes([x0, .277, .409, .567])
         ax.set(xlim=(-.2, 9.2), ylim=(-.17, 7.5), xticks=range(10), yticks=range(8))
         ax.tick_params(pad=4, length=3)
@@ -75,7 +75,7 @@ def draw():
                       label="Perturbed value at node 1")]
     legend = fig.legend(handles=handles, ncol=3, loc="lower center", bbox_to_anchor=(.51, .012),
                         columnspacing=2.2, handlelength=2.2, handletextpad=.65, frameon=False)
-    fig.canvas.draw()
+    paper.finish(fig)
     rend = fig.canvas.get_renderer()
     bounds = [ax.get_tightbbox(rend) for ax in fig.axes]
     assert bounds[0].x1+10 < bounds[1].x0
