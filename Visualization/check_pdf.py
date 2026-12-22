@@ -1,4 +1,4 @@
-"""Read exported text and cell coordinates from the four reader PDFs."""
+"""Read exported text and cell coordinates from the five reader PDFs."""
 import ast
 import csv
 from pathlib import Path
@@ -14,6 +14,17 @@ def clean(page):
     text = page.extract_text()
     assert text and "\ufffd" not in text and "(cid:" not in text
     return text
+
+
+def check_reactions():
+    with pdfplumber.open(ART / "reaction-bounds.pdf") as doc:
+        page, = doc.pages
+        text = " ".join(clean(page).split())
+        for phrase in ["(a) Diffusivity on nonmatching P1 grids", "(b) Trace correction for seed 617",
+                       "(c) Error bounds for five trials", "(d) Repeated queries at updated centers",
+                       "Target FE FE–NO trial Corrected", "Trial interval Trial error Corrected upper bound",
+                       "Rational 90 digits", "Tolerance", "Squared energy error"]:
+            assert phrase in text, phrase
 
 
 def check_materials():
@@ -93,8 +104,9 @@ def check_poisson():
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable Python assertions")
+    check_reactions()
     check_materials()
     check_labels()
     check_captions()
     check_poisson()
-    print("PDF text checked for 224 material bounds, 22 graph labels, 7 solver headings and 8 Poisson captions.")
+    print("PDF text checked for four reaction panels, 224 material bounds, 22 graph labels, 7 solver headings and 8 Poisson captions.")

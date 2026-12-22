@@ -27,15 +27,18 @@ python Scripts/check_readme.py
 python Visualization/catalogue.py
 python Visualization/check_points.py
 python Visualization/check_pdf.py
+python Visualization/check_typography.py
 python Visualization/check_sources.py
 python Visualization/poisson_figures.py
 ```
 
-The [rational calculation](../Visualization/catalogue.py) tests the error bounds before rounding and reproduces the CSV and SVG. To repeat the training of the five nominal predictors first run [the reaction study](../Experiments/ReactionBounds/study.py) with the procedure in its [guide](../Experiments/ReactionBounds/README.md).
+The [rational calculation](../Visualization/catalogue.py) tests the error bounds before rounding and compares the CSV. The SVG byte comparison also requires Times New Roman in the reference rendering environment. To repeat the training of the five nominal predictors first run [the reaction study](../Experiments/ReactionBounds/study.py) with the procedure in its [guide](../Experiments/ReactionBounds/README.md).
 
 The [independent check](../Visualization/check_points.py) assembles element gradients from coordinates. It imposes the trace interpolation directly in a 156-variable system and solves for all 16 material patterns. It compares seven quantities for each trial against the CSV with absolute tolerance `2e-13`. This calculation uses floating point. The rational calculation determines which cases pass.
 
-The same script checks the positions, fills and printed integers in all 224 SVG cells. It checks the four line paths, sample coordinates, marker types and tooltips of the seven-node histories. The [PDF check](../Visualization/check_pdf.py) reads the printed integers at their expected row and column positions, checks all 22 proof graph labels, and checks the seven solver page titles and page numbers. It also checks all eight titles, captions and source lines in the [Poisson print edition](../assets/readme/poisson-figures.pdf). The PDF text check does not recover contour values from rendered images.
+The reaction plot check compares the exported SVG coordinates with the input data transformed to the display scale. It checks 185 cell polygons and colors, 17 offset interface markers, three traces including both endpoints, the tolerance line, five error intervals, measured trial errors and corrected upper bounds. It also checks the seven widths and the dashed upper bound in the separate center experiment. The coordinate tolerance is `2e-6` print points. These checks verify the mapping from archived numbers to the graphic.
+
+The same script checks the positions, fills and printed integers in all 224 SVG cells. It checks the four line paths, sample coordinates, marker types and tooltips of the seven-node histories. The [PDF check](../Visualization/check_pdf.py) checks the reaction panel headings and legend text, reads the printed integers at their expected row and column positions, checks all 22 proof graph labels, and checks the seven solver page titles and page numbers. It also checks all eight titles, captions and source lines in the [Poisson print edition](../assets/readme/poisson-figures.pdf). The PDF text check does not recover contour values from rendered images.
 
 For the animated graph, follow the [browser setup](../Visualization/README.md#reproduce-the-animations) and run these commands in `Visualization`.
 
@@ -45,6 +48,12 @@ node audit-single.cjs
 ```
 
 The first test compares both exported animations with the 3D projection at 40 keyframes each. The second samples the camera path. These tests cover geometry in the reference browser. Player settings, reduced motion and display scaling can change the presentation.
+
+## Numerical figure typography
+
+[The export check](../Visualization/check_typography.py) reads the glyph references in 15 SVGs, verifies the lettering and relative size of 55 panel labels, and samples the heading, axis, tick and legend sizes on the reaction and material figures. It checks the font names in the text layers of 17 pages across four numerical PDFs. In the solver volume the plotted text consists of paths. The PDF check there covers the surrounding text.
+
+The numerical lettering uses Times New Roman. The gradient, transpose and star symbols use STIX where needed. The proof graph, the website and the host platform's Markdown styling are outside this numerical figure check.
 
 ## Formula rendering
 

@@ -47,6 +47,7 @@ jobs:
           "$RUNNER_TEMP/points/bin/python" -m pip install --only-binary=:all: -r Experiments/Figures/requirements.txt pdfplumber==0.11.9
           "$RUNNER_TEMP/points/bin/python" Visualization/check_points.py
           "$RUNNER_TEMP/points/bin/python" Visualization/check_pdf.py
+          "$RUNNER_TEMP/points/bin/python" Visualization/check_typography.py
           "$RUNNER_TEMP/points/bin/python" Visualization/poisson_figures.py
       - name: Typeset every tracked Markdown formula
         run: |

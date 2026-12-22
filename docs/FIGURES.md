@@ -2,9 +2,17 @@
 
 [Eight Poisson comparisons (PDF)](../assets/readme/poisson-figures.pdf?raw=1) · [Seven solver figures (PDF)](../assets/readme/solver-figures.pdf?raw=1) · [Figure checks](FigureAudit.md) · [Reproduction](#reproduce-the-numerical-figures) · [Home](../README.md) · [Proofs and derivations](../Proofs.md) · [3D films](../Visualization/README.md) · [Figure scripts](../Experiments/Figures/README.md)
 
-The [nonmatching reaction test](../assets/readme/reaction-bounds.svg) compares five learned traces with their measured loss intervals and shows the decay of the compliance width. [Numerical protocol](../Experiments/ReactionBounds/README.md) · [Lean proof](../Supplements/Probes/README.md)
+[Nonmatching grids and reaction bounds (PDF)](../assets/readme/reaction-bounds.pdf?raw=1) · [Material comparison (PDF)](../assets/readme/material-catalogue.pdf?raw=1)
+
+The [nonmatching reaction test](../assets/readme/reaction-bounds.svg) asks whether one exact reaction can rule out a learned trace and certify a correction. In panel (c) compare both ends of each interval and the triangular upper bound with the vertical tolerance line. Panel (d) studies a separate sequence of weighted centers. [Numerical protocol](../Experiments/ReactionBounds/README.md) · [Lean proof](../Supplements/Probes/README.md)
 
 Choose a figure to open it at full resolution. The last column links to the model, proof or computation that gives the figure its meaning. All numerical comparisons depend on the stated mesh, load and stopping criterion.
+
+## Numerical figure typography
+
+The [shared style](../Visualization/typography.py) sets text sizes relative to the canvas width. At a width of 12 inches the panel letters are 17 pt bold, headings 17 pt regular, axis labels 14.5 pt and ticks and legend entries 13.5 pt. The SVGs preserve the glyph outlines. No local font installation is needed to view them.
+
+To regenerate these figures, install the regular, italic, bold and bold italic faces of Times New Roman. The repository contains no font files. On machines without this family the in-memory numerical checks may use Liberation Serif or STIX General. The [checks on the published artwork](FigureAudit.md#numerical-figure-typography) inspect the actual SVG and PDF files.
 
 ## Common-mesh comparisons
 

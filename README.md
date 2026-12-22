@@ -35,9 +35,9 @@ Partition a domain into two parts. Each local solver takes boundary data and ret
 
 [![A unit trace error falls to four ninths after two overlapping solves. On a split rod the raw update reverses the sign and doubles the error.](Experiments/Figures/first_exchange.svg)](docs/Results.md#the-model)
 
-**(a) Overlapping Schwarz.** On $[0,2]$, take the left interval to end at $6/5$ and the right interval to start at $4/5$. For the one-dimensional Poisson problem, the difference of two solutions with the same source is affine. Each transfer multiplies the trace error by $2/3$, so a complete sweep multiplies it by $4/9$.
+**(a) Overlapping Schwarz.** The shaded strip marks the overlap. On $[0,2]$, take the left interval to end at $6/5$ and the right interval to start at $4/5$. For the one-dimensional Poisson problem, the difference of two solutions with the same source is affine. Each transfer multiplies the trace error by $2/3$, so a complete sweep multiplies it by $4/9$.
 
-**(b) Dirichlet–Neumann.** On a rod split into two unit lengths with stiffnesses 2 and 1, the left subdomain returns a reaction. The right subdomain receives its negative. A unit displacement error becomes $-2$. Weighting the returned displacement by $1/3$ and the previous one by $2/3$ cancels the error for this scalar problem.
+**(b) Dirichlet–Neumann.** The diamond at $c$ marks the relaxed value. On a rod split into two unit lengths with stiffnesses 2 and 1, the left subdomain returns a reaction. The right subdomain receives its negative. A unit displacement error becomes $-2$. Weighting the returned displacement by $1/3$ and the previous one by $2/3$ cancels the error for this scalar problem.
 
 [Schwarz’s original argument](References/Classical.md) · [Both derivations](docs/Results.md#the-model) · [Eight paths through the Lean proofs](docs/Foundations.md)
 
@@ -93,21 +93,33 @@ We solve the [Poisson problem](Proofs.md#one-poisson-problem-on-a-common-mesh) o
 
 [![Global FE solution, reconstructed solution and absolute error for overlapping Schwarz, Dirichlet–Neumann and Robin–Robin on the same mesh.](assets/readme/comparison.png)](assets/readme/poisson-figures.pdf?raw=1)
 
-The first two columns share a field scale. The last column uses a common error scale in billionths. With the original load, Schwarz takes **24** sweeps, Dirichlet–Neumann **27** and Robin–Robin **11**. Adding [vertical mode 15](Proofs.md#when-the-sweep-counts-change) raises the Robin count to **61** at fixed impedance. The other two counts stay the same. Work per sweep differs across methods.
+Read each row from left to right. The global solution and the reconstruction share a color scale. The last column interpolates the absolute nodal errors. A value of 2 on its color bar means an error of $2\times10^{-9}$. With the original load, Schwarz takes **24** sweeps, Dirichlet–Neumann **27** and Robin–Robin **11**. Adding [vertical mode 15](Proofs.md#when-the-sweep-counts-change) raises the Robin count to **61** at fixed impedance. The other two counts stay the same. Work per sweep differs across methods.
 
 [Eight figures with captions](assets/readme/poisson-figures.pdf?raw=1) · [Local fields and reconstruction](assets/readme/schwarz.png) · [Convergence histories](assets/readme/rates.png) · [Sweep records](assets/readme/poisson.csv)
 
 ### Checking a learned trace after a material change
 
-Five supervised DeepONet fits map seven interface displacements to the left subdomain's nodal reaction vector. The right subdomain has ten free trace nodes. Linear interpolation sends displacements to that grid and the transpose returns the reactions. Each nominal run reached an update below $10^{-11}$. After a material change, all five frozen traces exceeded the squared energy tolerance $10^{-3}$. A single exact reaction at each trace certified the failure.
+We trained five DeepONets to predict the left subdomain’s nodal reactions from seven interface displacements. The right subdomain has ten free trace nodes. Linear interpolation sends displacements to that grid and the transpose returns the reactions. Each nominal run reached an update below $10^{-11}$. After a material change, all five frozen traces exceeded the squared energy tolerance $10^{-3}$. One exact reaction at each trace certified the failure and supplied the data for a correction.
 
-[![Nonmatching meshes, trace predictions, error bounds on the changed material and compliance width under repeated queries.](assets/readme/reaction-bounds.svg)](Experiments/ReactionBounds/README.md)
+[![For all five seeds the original error interval lies above tolerance and the corrected upper bound lies below it. A separate experiment tracks the compliance interval.](assets/readme/reaction-bounds.svg)](assets/readme/reaction-bounds.pdf?raw=1)
 
-**How often can the bound certify success?** A second test uses all 16 binary assignments of four material regions. Each row below holds the material fixed. Columns 617–621 use the five learned starting traces. FE uses the nominal FE solution. Ref. uses a scaled reference solve. Both corrections use the same measured response and one additional reference solve after a shared load solve.
+**How to read the test.** In (a) the circles and squares mark nodes on the same interface, offset slightly for visibility. Panel (b) compares the trial and corrected traces for training seed 617 with the target FE solution.
+
+In **(c)** each orange interval bounds the squared energy error of the original trial. A separate FE solve gives the dark dot. Every interval lies to the right of the tolerance line. The triangles bound the **corrected** errors from above. Even the largest of these bounds is below $7.2\times10^{-4}$.
+
+**Panel (d) starts a separate experiment.** Each query uses the current weighted center, starting without a learned trace. The solid curve shows the width of the interval of possible compliance values. After $k$ queries the dashed bound is the initial width divided by $9^k$. Filled circles mark rational calculations and open circles mark calculations at 90 decimal digits.
+
+[Vector PDF](assets/readme/reaction-bounds.pdf?raw=1) · [Problem, training and checks](Experiments/ReactionBounds/README.md) · [Numerical values](Experiments/ReactionBounds/results.json)
+
+**How often can the bound certify success?** A second test pairs 16 materials with seven starting traces. For each pair, both corrections use the same measured response and one additional reference solve after a shared load solve. The conditioned correction uses the measurement to tighten the stiffness bounds.
 
 [![Seven starts on sixteen materials. The reference bound certifies three corrections. The conditioned bound certifies all 112.](assets/readme/material-catalogue.svg)](assets/readme/material-catalogue.pdf?raw=1)
 
-The dark quadrants have conductivity 2 and the white quadrants have conductivity 1/2. The entries are **upper bounds** in units of $10^{-6}$, rounded up. Independent solves determine the actual pass counts. Of 84 successful reference corrections, 81 had inconclusive bounds. All 112 conditioned corrections met the tolerance and were certified. Both non-neural controls succeeded after conditioning. These tests establish no speed advantage for a neural predictor.
+**Reading one cell.** Dark quadrants have diffusivity 2 and white quadrants have diffusivity $1/2$. Columns 617–621 use learned traces, FE uses the nominal FE solution and Ref. uses a scaled reference solve. Each number is an **upper bound** on the squared energy error, rounded up in units of $10^{-6}$. The tolerance is 1,000 in these units.
+
+For material `0000` and seed 617 the bound falls from **1,614** in (a) to **5** in (b). A separate solve gives the actual error. Teal marks a certified success, yellow a successful correction with an inconclusive bound and purple an error above tolerance.
+
+Of 84 successful reference corrections, 81 had inconclusive bounds. All 112 conditioned corrections met the tolerance and were certified, including both non-neural starting choices. These tests establish no speed advantage for a neural predictor.
 
 [Original target](Experiments/ReactionBounds/README.md) · [All 112 cases](Visualization/catalogue.csv) · [Exact arithmetic and controls](docs/ReactionReuse.md#finite-catalogue-check) · [Mesh refinement](docs/ReactionReuse.md#under-mesh-refinement)
 
@@ -116,6 +128,8 @@ The dark quadrants have conductivity 2 and the white quadrants have conductivity
 The [published DeepONet checkpoint](Supplements/Refinement/README.md#which-model-and-which-solve) predicts inner displacements. Differentiating the field gives strain, from which the elastic law gives stress. The outer FE solver receives the opposite integrated traction. This static experiment uses a different stopping rule from the [coupling paper](https://arxiv.org/html/2606.08796#S2.SS3).
 
 [![Tube cross sections, displacement differences and convergence histories for relaxation and IQN-ILS.](assets/readme/tube-section.svg)](docs/Results.md#a-three-dimensional-tube)
+
+**What changed with acceleration?** At $z=2$, (a) and (b) share a displacement scale. The dashed arc marks the interface. Panel (c) shows the norm of the vector difference at each sampled point. IQN-ILS reaches the dotted threshold in (d) in 24 updates. Both runs finish with the same trace error to the precision shown in (e).
 
 | P2 measurement | Relaxation 0.1 | IQN-ILS, depth 8 |
 |---|---:|---:|

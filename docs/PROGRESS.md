@@ -1,5 +1,11 @@
 # Lean-DDM research log
 
+## 2026-12-22 · Numerical figures
+
+- Regenerated the [numerical figures](FIGURES.md) with a shared text scale and added the [reaction bounds PDF](../assets/readme/reaction-bounds.pdf). The updated captions distinguish measured errors, guaranteed upper bounds and the separate sequence of center queries.
+- Checked the [SVG coordinates](../Visualization/check_points.py) against the archived reaction experiment and inspected the [numerical figure typography](FigureAudit.md#numerical-figure-typography). All eight common-mesh PNGs matched a second render pixel for pixel. The five PNG and SVG pairs from `Experiments/Figures/render.py` passed the byte comparison.
+- The experiment data and Lean declarations are unchanged.
+
 ## 2026-12-22 · Formula and reference display
 
 - Checked that the expressions in the Markdown sources reached GitHub's formula elements in order and with the intended inline or display mode. Added the [local typesetting check](FigureAudit.md#formula-rendering) to continuous integration.

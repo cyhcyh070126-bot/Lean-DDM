@@ -1,4 +1,4 @@
-"""Independent cross-check of the 112 cases and all 224 annotated cells.
+"""Cross-check the material catalogue, reaction panels and seven-node histories.
 
 Assemble physical triangles directly on the tied mesh. Use floating-point
 monolithic solves as an independent comparison to the rational calculation
@@ -133,6 +133,110 @@ def audit_catalogue():
     print("112 trials and 224 SVG cells. Maximum absolute discrepancy", worst)
 
 
+def audit_reactions():
+    """Decode panel coordinates from the shipped SVG in print points."""
+    data = json.loads((ROOT / "Experiments/ReactionBounds/results.json").read_bytes())
+    parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))
+    chart = ET.parse(ART / "reaction-bounds.svg", parser=parser)
+    meshes, traces, errors, widths = [chart.find(f".//*[@id='axes_{j}']") for j in range(1, 5)]
+
+    def groups(ax, prefix):
+        return [g for g in ax if g.get("id", "").startswith(prefix + "_")]
+
+    def path(node):
+        parts = re.findall(r"[ML]\s*([.\d-]+)\s+([.\d-]+)", node.get("d"))
+        return np.array(parts, dtype=float)
+
+    def project(ax, xlim, ylim, x, y, logx=False, logy=False):
+        box = path(groups(ax, "patch")[0][0])
+        left, top = box.min(axis=0)
+        right, bottom = box.max(axis=0)
+
+        def fraction(value, limits, log):
+            a, b = limits
+            if log:
+                value, a, b = np.log(value), np.log(a), np.log(b)
+            return (np.asarray(value)-a)/(b-a)
+
+        return np.column_stack([left+(right-left)*fraction(x, xlim, logx),
+                                bottom-(bottom-top)*fraction(y, ylim, logy)])
+
+    def match(actual, expected):
+        np.testing.assert_allclose(actual, expected, rtol=0, atol=2e-6)
+
+    def markers(group, expected, color):
+        marks = group.findall(".//{*}use")
+        assert all(color in m.get("style", "") for m in marks)
+        match([[float(m.get("x")), float(m.get("y"))] for m in marks], expected)
+
+    def legend(ax, names, colors):
+        key, = groups(ax, "legend")
+        assert [t.text.strip() for t in key.iter(ET.Comment)] == names
+        marks = [m for m in key.findall(".//{*}use") if m.get("style")]
+        for mark, color in zip(marks, colors, strict=True):
+            assert color in mark.get("style")
+
+    ink, rust, blue = "#162e43", "#b44c19", "#006f8a"
+    palette = {0.5: "#f6e4c5", 1: "#e7eef2", 1.5: "#8ececb", 2: "#288692"}
+    for side, cells, dots, m in zip((0, 1), groups(meshes, "PolyCollection"),
+                                    groups(meshes, "PathCollection"), (8, 11), strict=True):
+        assert len(cells) == m*m
+        for k, cell in enumerate(cells):
+            i, j = divmod(k, m)
+            if side:
+                value = 1
+            elif (i >= 5 and j <= 3) or (1 <= i <= 3 and j >= 4):
+                value = 2
+            else:
+                value = 0.5 if i >= 4 or j <= 1 else 1.5
+            assert "fill: "+palette[value] in cell.get("style")
+            x = side + np.array([i, i+1, i+1, i])/m
+            y = np.array([j, j, j+1, j+1])/m
+            match(path(cell), project(meshes, (0, 2), (0, 1), x, y))
+        x = np.full(m-1, 1 + (2*side-1)*.017)
+        markers(dots, project(meshes, (0, 2), (0, 1), x, np.arange(1, m)/m), (ink, rust)[side])
+    key, = groups(meshes, "legend")
+    assert [float(t.text) for t in key.iter(ET.Comment)] == list(palette)
+    for patch, color in zip(groups(key, "patch"), palette.values(), strict=True):
+        assert color in patch[0].get("style")
+
+    fits = data["fits"]
+    assert [r["seed"] for r in fits] == list(range(617, 622))
+    series = [data["true_trace"], fits[0]["trace"], fits[0]["corrected"]]
+    legend(traces, ["Target FE", "FE–NO trial", "Corrected"], [ink, rust, blue])
+    for line, values, color in zip(groups(traces, "line2d"), series, [ink, rust, blue], strict=True):
+        points = project(traces, (-.024, 1.024), (-.008, .2), np.arange(9)/8, [0, *values, 0])
+        match(path(line[0]), points)
+        markers(line, points, color)
+
+    legend(errors, ["Trial interval", "Trial error", "Corrected upper bound"], [rust, ink, blue])
+    limit, *intervals = groups(errors, "line2d")
+    dots = groups(errors, "PathCollection")
+    assert len(dots) == 10
+    def error_points(x, y):
+        return project(errors, (.00051, .0075), (-.48, 4.86), x, y, logx=True)
+    match(path(limit[0]), error_points([TOL, TOL], [-.48, 4.86]))
+    for i, (fit, line) in enumerate(zip(fits, intervals, strict=True)):
+        y = 4-i
+        ends = error_points([fit["optimistic"], fit["guaranteed"]], [y, y])
+        match(path(line[0]), ends)
+        markers(line, ends, rust)
+        markers(dots[2*i], error_points([fit["actual"]], [y]), ink)
+        markers(dots[2*i+1], error_points([fit["corrected_cap"]], [y]), blue)
+
+    bound, curve, filled, hollow = groups(widths, "line2d")
+    w = np.array([r["width"] for r in data["high_precision"]])
+    k = np.arange(7)
+    def decay(y):
+        return project(widths, (-.12, 6.15), (1e-15, 1), k, y, logy=True)
+    match(path(bound[0]), decay(w[0]/9.**k))
+    match(path(curve[0]), decay(w))
+    markers(filled, decay(w)[:4], "fill: "+blue)
+    markers(hollow, decay(w)[4:], "fill: #ffffff")
+    legend(widths, [r"Bound  $\Delta_0/9^k$", "Rational", "90 digits"], ["fill: "+blue, "fill: #ffffff"])
+    print("Reaction SVG checked for 185 cells, 17 nodes, 27 trace values, five intervals and seven widths.")
+
+
 def audit_history():
     src = ROOT / "Experiments"
     payload = json.loads((src/"trace_results.json").read_bytes())["traces"]
@@ -165,4 +269,5 @@ if __name__=="__main__":
     if not __debug__:
         raise RuntimeError("Enable Python assertions")
     audit_catalogue()
+    audit_reactions()
     audit_history()
