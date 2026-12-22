@@ -97,8 +97,7 @@ x=\frac{b(L-1)}{L-a+b},\qquad
 ```math
 (T_m^2 e)_j =
 \begin{cases}
-q(j/b)e_b & 1\le j\le m,\\
-q((L-j)/(L-a))e_a & m<j<L.
+q\dfrac{j}{b} e_b & 1\le j\le m,\\[4pt] q\dfrac{L-j}{L-a} e_a & m<j<L.
 \end{cases}
 ```
 

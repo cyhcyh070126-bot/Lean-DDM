@@ -39,6 +39,10 @@ function check(file, source) {
         /^[^\[\]\n]*\]\(/.test(source.slice(pos+whole.length,pos+whole.length+240))) {
       fail(line, "put the link on nearby prose to keep this formula visible");
     }
+    // GitHub can add a backslash to a TeX row break at a Markdown line ending.
+    if (body !== undefined && /\\\\[ \t]*\r?\n/.test(value)) {
+      fail(line, "place the next math row on the same line or specify row spacing");
+    }
     tex.reset();
     try {
       const svg = adaptor.outerHTML(doc.convert(value, {display: mode==="display"}));
