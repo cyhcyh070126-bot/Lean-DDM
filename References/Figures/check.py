@@ -70,15 +70,105 @@ def data():
         close(upper**2,2*y*y)
         assert true <= upper+1e-14
     assert dirs[90][1] < 1 < dirs[90][3]
+    sites, half = read("sites",6), read("halvings",6)
+    for i, (j,e,u,v) in enumerate(sites):
+        assert j == i and e == [0,.5,1,1,.5,0][i]
+        close(4*u,e)
+        close(16*v,e)
+    for i,(n,y,pair) in enumerate(half):
+        assert n == i
+        close(y,2*i)
+        close(pair,4*i)
+    # The local inverse has diagonal 100/91 and off-diagonal 30/91.
+    # Every entry of each update is nonnegative, so apply it to the
+    # all-ones vector to obtain the infinity norm by row sums.
+    three, bound = read("three_sites",101),read("row_bound",81)
+    for i,(e,a,m) in enumerate(three):
+        close(200*e,i)
+        t = (10*e+3)/7
+        r, s = (e+.3)*t, e+.3*t
+        close(a,max((1+t)/2,t))
+        close(m,max(t,(100*r+30*s)/91,(30*r+100*s)/91))
+        if i < len(bound):
+            u,y,z = bound[i]
+            close(u,e)
+            close(y,1-.5*(1-.6-e))
+            close(z,.6+e)
+            assert a <= y+1e-12 and m <= z+1e-12
+        if i == 80:
+            close(a,1)
+            close(m,1)
+        else:
+            assert (a<1) == (m<1) == (i<80)
+    slopes, gaps = read("slopes",176),read("gaps",101)
+    for i,(x,y,z) in enumerate(slopes):
+        close(100*x,i-125)
+        close(y-x,1)
+        close(z-y,x)
+    for i,(t,a,b,c) in enumerate(gaps):
+        close(200*t,i)
+        close(2*a,1+3*t)
+        close(b,2*t)
+        close(c,0)
+    pairs = read("pairing",261)
+    for i,(p,x,y,z) in enumerate(pairs):
+        close(20*p,i+60)
+        close(x*(p+1),abs(p-1))
+        close(y*(p+16),abs(p-16))
+        close(z*(p+1),abs(p-16))
+    for col,star,q in [(2,4,.6),(3,8.5,15/19)]:
+        opt = min(pairs,key=lambda r:max(r[1],r[col]))
+        assert opt[0]==star
+        close(opt[1],q)
+        close(opt[col],q)
+    close(pairs[20][3],2.4)
     return [
         ("increments", [(mass,[1,2],None,(-.03,1.23)),(stiff,[1],None,(.300,.356))]),
         ("transmission", [(robin,[1,2],(.38,8.12),(0,1.62)),(robin,[4,5],(.38,8.12),(0,1.62))]),
-        ("sampling", [(powers,[1,2],None,(.52,1.56)),(dirs,[1,2],(-1,91),(.72,1.78))])]
+        ("sampling", [(powers,[1,2],None,(.52,1.56)),(dirs,[1,2],(-1,91),(.72,1.78))]),
+        ("parallel",[(sites,[1,2,3],(-.12,5.12),(-.055,1.07)),(half,[1,2],(-.1,5.1),(-.6,21))]),
+        ("weighted",[(three,[(bound,i),i],(-.008,.508),(.35,1.37)) for i in [1,2]]),
+        ("newton",[(slopes,[1,2],(-1.25,.5),(-1.62,2.15)),
+                   (gaps,[1,2,3],(-.008,.508),(-.045,1.32))]),
+        ("unpaired",[(pairs,[1,2],(2.82,16.18),(-.027,1.09)),
+                     (pairs,[1,3],(2.82,16.18),(-.093,3.51))])]
 
 
-def vectors(plates):
-    total = 0
-    for name, panels in plates:
+def marked(name, panel, ax, traces):
+    # (plotted series, sample index). Exclude legend symbols.
+    picks = {
+        ("increments",1): [(0,90)],
+        ("transmission",0): [(0,140)],
+        ("transmission",1): [(0,60),(0,140)],
+        ("sampling",1): [(0,90)],
+        ("weighted",0): [(1,80)], ("weighted",1): [(1,80)],
+        ("newton",0): [(0,25),(1,75),(0,125)],
+        ("unpaired",0): [(0,20)],
+        ("unpaired",1): [(0,110),(1,20)]}
+    coords = [(float(n.get("x")), float(n.get("y"))) for g in ax.findall(".//{*}g")
+              if g.get("id","").startswith("PathCollection_") for n in g.findall(".//{*}use")]
+    selected = picks.get((name,panel),[])
+    assert len(coords)==len(selected), (name,panel,coords)
+    for (x,y),(line,idx) in zip(coords,selected,strict=True):
+        sx,sy=traces[line][idx]
+        close(x,sx,1.1e-6)
+        close(y,sy,1.1e-6)
+    return len(coords)
+
+
+def pdf_paths(name, page, traces):
+    lines = [c["pts"] for c in page.curves if c["width"] > 200 and len(c["pts"]) >= 6]
+    assert len(lines)==len(traces), (name,len(lines),len(traces))
+    for path, points in zip(lines,traces,strict=True):
+        for (x,y),(u,v) in zip(path,points,strict=True):
+            close(x,u,1.1e-6)
+            close(y,v,1.1e-6)
+
+
+def vectors(plates, book):
+    total = highlights = 0
+    for (name, panels), page in zip(plates,book.pages,strict=True):
+        traces = []
         path = HERE/(name+".svg")
         check_svg(path,2)
         root = ET.parse(path).getroot()
@@ -89,9 +179,13 @@ def vectors(plates):
             paths = [p.get("d").split() for p in ax.findall(".//{*}path")
                      if p.get("clip-path") and len(p.get("d").split())>7]
             assert len(paths)==len(cols)
+            offset = len(traces)
             for pts,col in zip(paths,cols):
-                assert len(pts)==3*len(rows)
-                for i,r in enumerate(rows):
+                points = []
+                traces.append(points)
+                series,col = col if isinstance(col,tuple) else (rows,col)
+                assert len(pts)==3*len(series), (name, j, col, len(pts), len(series))
+                for i,r in enumerate(series):
                     cmd,x,y = pts[i*3:i*3+3]
                     assert cmd==("M" if i==0 else "L")
                     if bounds:
@@ -99,15 +193,19 @@ def vectors(plates):
                     else:
                         u=(math.log(r[0]/rows[0][0])/math.log(rows[-1][0]/rows[0][0])+.05)/1.1
                     v=(r[col]-ylim[0])/(ylim[1]-ylim[0])
+                    assert 0 <= u <= 1 and 0 <= v <= 1, (name,j,i,u,v)
                     close(float(x),width*(.086+.502*j+.384*u),1e-6)
                     close(float(y),height*(1-.279-.57*v),1e-6)
+                    points.append((float(x),float(y)))
                     total+=1
-    print("Verified",total,"vector vertices in three SVGs")
+            highlights+=marked(name,j,ax,traces[offset:])
+        pdf_paths(name,page,traces)
+    print("Verified",total,"vertices in both formats and", highlights, "highlight markers in SVG")
 
 
 def pdf():
     with pdfplumber.open(HERE/"examples.pdf") as book:
-        assert len(book.pages)==3
+        assert len(book.pages)==7
         for i, page in enumerate(book.pages):
             assert not page.images
             colors = Counter()
@@ -127,7 +225,8 @@ def pdf():
                 if any(shade):
                     assert y>38 and font.endswith("BoldMT")
                     colors["".join(f"{round(255*x):02x}" for x in shade)] += 1
-            assert set(colors)==[{"006e6a"},{"006e6a","b5440d"},set()][i]
+            assert set(colors)==[{"006e6a"},{"006e6a","b5440d"},set(),set(),
+                                    {"006e6a"},{"006e6a"},{"006e6a","b5440d"}][i]
             axes=ticks=0
             for s in page.lines:
                 length=max(s["width"],s["height"])
@@ -144,6 +243,7 @@ if __name__ == "__main__":
     for line in (HERE/"SHA256SUMS").read_text(encoding="utf-8").splitlines():
         digest,filename = line.split()
         assert sha256((HERE/filename).read_bytes()).hexdigest()==digest, filename
-    vectors(data())
+    with pdfplumber.open(HERE/"examples.pdf") as book:
+        vectors(data(),book)
     pdf()
-    print("Checked all five tables, embedded fonts, panel letters and text colors")
+    print("Checked all twelve tables, embedded fonts, panel letters and text colors")

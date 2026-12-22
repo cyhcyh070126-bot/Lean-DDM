@@ -2,6 +2,10 @@
 
 [Home](../README.md) · [Figure index](FIGURES.md) · [Methods and numerical results](Results.md) · [Proof coverage](ScientificReview.md)
 
+## Interface and iteration examples
+
+The [seven paired plates](../References/Figures/README.md) use twelve CSV tables. The [checker](../References/Figures/check.py) compares the mathematical values, axes, highlighted points, font families and coordinates in the SVGs and the PDF. The [proof diagram](../References/Figures/branch.py) checks its selection of 21 edges against the actual body inputs of the named theorems. It excludes inferred and transitive links unless a proof uses the input directly.
+
 ## What each figure measures
 
 | Figure | Source of the plotted quantities | How to check the interpretation |

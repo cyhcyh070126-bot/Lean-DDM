@@ -1,5 +1,11 @@
 # Lean-DDM research log
 
+## 2026-12-22 · Proof index and analytical figures
+
+- Built the [companion theorem index](../References/ProofIndex.md) from 152 direct proof-body dependencies among 144 theorems. Every entry links to the Lean source line. The weighted map displays 19 selected theorems and 21 of those edges.
+- Added four paired plates covering parallel update counts, inexact patches, Newton steps and spectral mismatch. The [seven-page collection](../References/Figures/README.md) includes twelve data tables. Independently checked 4,122 plotted vertices in SVG and PDF and 13 highlighted SVG points. Corrected the vertical range of the successive sweep panel.
+- Kept the main atlas and companion graph distinct. A future integration must preserve their different node definitions and the raw dependency exports.
+
 ## 2026-12-22 · Unequal Robin–Neumann spectra
 
 - Rechecked the unrelaxed rate and contractive band in [Theorem 2 of arXiv:2606.14181v1](../References/UnpairedRobin.md). Checked the arithmetic of a counterexample to the default-parameter assertion for mismatched spectra.

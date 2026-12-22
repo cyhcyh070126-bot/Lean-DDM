@@ -1,6 +1,8 @@
 # Lean-DDM figures
 
-[Six analytical examples](../References/Figures/README.md) · [Trace and penalty](../References/Figures/increments.svg) · [Robin transmission](../References/Figures/transmission.svg) · [Power and directional tests](../References/Figures/sampling.svg) · [Three-page vector PDF](../References/Figures/examples.pdf?raw=1)
+[Seven pairs of analytical plots](../References/Figures/README.md) · [Trace and penalty](../References/Figures/increments.svg) · [Robin transmission](../References/Figures/transmission.svg) · [Power and directional tests](../References/Figures/sampling.svg) · [Seven-page vector PDF](../References/Figures/examples.pdf?raw=1)
+
+[One parallel update or two](../References/Figures/parallel.svg) · [Weighted Schwarz](../References/Figures/weighted.svg) · [Newton residuals](../References/Figures/newton.svg) · [Unequal spectra](../References/Figures/unpaired.svg) · [Direct proof dependencies](../References/ProofIndex.md)
 
 [Eight Poisson comparisons (PDF)](../assets/readme/poisson-figures.pdf?raw=1) · [Seven solver figures (PDF)](../assets/readme/solver-figures.pdf?raw=1) · [Figure checks](FigureAudit.md) · [Reproduction](#reproduce-the-numerical-figures) · [Home](../README.md) · [Proofs and derivations](../Proofs.md) · [3D films](../Visualization/README.md) · [Figure scripts](../Experiments/Figures/README.md)
 

@@ -1,4 +1,4 @@
-"""Render the three pairs of analytic examples with embedded Times New Roman."""
+"""Render the seven pairs of analytic examples with embedded Times New Roman."""
 import argparse
 import csv
 from hashlib import sha256
@@ -14,7 +14,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 BLUE, RED, TEAL, VIOLET = "#164972", "#b5440d", "#006e6a", "#714185"
 GRAY = "#596875"
-NAMES = ("increments", "transmission", "sampling")
+NAMES = ("increments", "transmission", "sampling", "parallel", "weighted", "newton", "unpaired")
 PT = 13.5
 
 
@@ -166,14 +166,142 @@ def sampling():
     return fig
 
 
+def parallel():
+    fig, (a, b) = plate(["Error on four Poisson sites", "Counting parallel updates"])
+    # Interior points 1..4. Compute both corrections from the same residual.
+    H = 2*np.eye(4) - np.eye(4, k=1) - np.eye(4, k=-1)
+    loc = np.array([[0,1,2],[1,2,3]])
+    z = np.array([.5,1.,1.,.5])
+    errors = [z.copy()]
+    for _ in range(5):
+        r = H @ z
+        u, v = [np.linalg.solve(H[np.ix_(i,i)], r[i]) for i in loc]
+        z = z - np.r_[u[:2], v[1:]]
+        errors.append(z.copy())
+    sites = np.arange(6)
+    traces = [np.r_[0.,x,0.] for x in errors[:3]]
+    for values, name, color, marker in zip(traces, ("Initial","One update","Two updates"),
+                                            (BLUE, RED, TEAL), ("o","s","^"), strict=True):
+        a.plot(sites, values, label=name, c=color, marker=marker, markersize=5.8,
+               markeredgewidth=.65, markeredgecolor="white")
+    a.set(xlabel="Site index (fixed ends at 0 and 5)", ylabel="Error", xticks=sites,
+          xlim=(-.12,5.12), ylim=(-.055,1.07), yticks=np.arange(0,1.01,.25))
+    key(a,3)
+    n = np.arange(6)
+    actual = -np.log2(np.max(np.abs(errors),axis=1))
+    prediction = 4*n
+    b.plot(n, actual, color=BLUE, marker="o", label="Measured on the mode")
+    b.plot(n, prediction, color=RED, marker="s", ls=(0,(5,2.7)), markerfacecolor="white",
+           label="Pair counted as one")
+    b.set(xlabel="Parallel updates",ylabel="Number of error halvings",
+          xticks=n, xlim=(-.10,5.10), ylim=(-.6,21), yticks=np.arange(0,21,4))
+    key(b,2)
+    data("sites","site initial once twice",(sites,*traces))
+    data("halvings","step actual pair_misread",(n,actual,prediction))
+    return fig
+
+
+def paired_legend(fig, ax):
+    fig.legend(*ax.get_legend_handles_labels(), ncol=3, loc="center",
+               bbox_to_anchor=(.518,.046), frameon=False, handlelength=2.4,
+               handletextpad=.65, columnspacing=2.1, borderpad=0)
+
+
+def weighted():
+    fig, axes = plate(["Additive Schwarz", "Multiplicative Schwarz"])
+    A = 1.3*np.eye(3) - .3*np.ones((3,3))
+    I = np.eye(3)
+    eps = np.arange(101) / 200
+    vals = []
+    for t in eps:
+        steps = []
+        for indices in ([0,1],[1,2]):
+            J = I[indices]
+            steps.append(I - J.T @ np.linalg.solve(J@A@J.T, J@(A-t*I)))
+        left,right = steps
+        vals.append([np.linalg.norm(P, np.inf) for P in ((left+right)/2, right@left)])
+    vals = np.array(vals)
+    for i, ax in enumerate(axes):
+        factor = (.8+.5*eps, .6+eps)[i]
+        ax.axhline(1, color=GRAY, ls=(0,(1.5,2.5)), lw=1.45, label="Unit factor")
+        ax.plot(eps, vals[:,i], color=BLUE, label="Computed maximum norm",
+                marker="o", markevery=10, markersize=4.5, zorder=4)
+        ax.plot(eps[:81], factor[:81], color=RED, ls=(0,(5,2.7)),
+                label="Row estimate up to the endpoint")
+        ax.vlines(.4,.35,1, color=GRAY, ls=":", lw=1.1)
+        ax.annotate("Stagnation", (.4,1), xytext=(-26,25), ha="right",
+                    color=TEAL, weight="bold", textcoords="offset points",
+                    arrowprops=dict(arrowstyle="-",color=TEAL,lw=.9))
+        ax.scatter([.4],[1],c=TEAL,s=66,edgecolor="white",zorder=5)
+        ax.set(xlabel="Relative row allowance",ylabel="Factor per sweep",
+               xticks=np.arange(0,.51,.1),xlim=(-.008,.508),ylim=(.35,1.37),
+               yticks=np.arange(.4,1.31,.1))
+    paired_legend(fig,axes[0])
+    data("three_sites","epsilon additive successive",(eps,*vals.T))
+    data("row_bound","epsilon additive successive",(eps[:81],.8+.5*eps[:81],.6+eps[:81]))
+    return fig
+
+
+def newton():
+    fig, (a,b) = plate(["Agreement at one state", "Distance between Newton updates"])
+    x = np.arange(-125,51)/100
+    a.axhline(0, color=GRAY, lw=1.05)
+    a.plot(x,1+x,c=BLUE,label="Full residual")
+    a.plot(x,1+2*x,c=RED,ls=(0,(5,2.7)),label="Reduced residual")
+    a.scatter([-1,-.5,0],[0,0,1],c=[BLUE,RED,TEAL],s=56,zorder=5,edgecolor="white")
+    a.annotate("Start", (0,1),xytext=(23,-20),color=TEAL,weight="bold",
+               textcoords="offset points",arrowprops=dict(arrowstyle="-",color=TEAL,lw=.85))
+    a.set(xlabel="State",ylabel="Residual",xlim=(-1.25,.5),ylim=(-1.62,2.15),
+          xticks=[-1.25,-1,-.75,-.5,-.25,0,.25,.5],yticks=np.arange(-1.5,2.01,.5))
+    key(a,2)
+    e = np.arange(101)/200
+    wrong = 1+e - (1-e)/2
+    b.plot(e,wrong,c=RED,ls=(0,(5,2.7)), marker="s", markevery=20, markersize=4.6, label="Slope doubled")
+    b.plot(e,2*e,c=BLUE,label="Same slope")
+    b.plot(e,0*e,c=TEAL,ls=(0,(1.4,2.3)),label="Matched solves")
+    b.set(xlabel="Relative solve tolerance",ylabel="Absolute difference",
+          xlim=(-.008,.508),ylim=(-.045,1.32),xticks=np.arange(0,.51,.1),
+          yticks=np.arange(0,1.26,.25))
+    key(b,3)
+    data("slopes","state full reduced",(x,1+x,1+2*x))
+    data("gaps","tolerance slope_two slope_one matched",(e,wrong,2*e,0*e))
+    return fig
+
+
+def unpaired():
+    fig, (a,b) = plate(["Aligned spectra", "Unequal spectra"])
+    p = np.arange(60,321)/20
+    low = (p-1)/(p+1)
+    aligned = (16-p)/(p+16)
+    other = (16-p)/(p+1)
+    for i,ax in enumerate([a,b]):
+        ax.axhline(1,color=GRAY,ls=(0,(1.5,2.5)),lw=1.45,label="Unit factor")
+        ax.plot(p,low,c=BLUE,label="Pair (1, 1)")
+        ax.plot(p,[aligned,other][i],color=RED,ls=(0,(5,2.7)),
+                label=["Pair (16, 16)", "Pair (1, 16)"][i])
+        px,py = [(4,.6),(8.5,15/19)][i]
+        ax.scatter([px],[py],s=69,c=TEAL,edgecolor="white",zorder=5)
+        ax.annotate(["p = 4","p = 8.5"][i],(px,py),xytext=[(19,-38),(-6,42)][i],
+                    color=TEAL,weight="bold",textcoords="offset points",
+                    arrowprops=dict(arrowstyle="-",color=TEAL,lw=.9))
+        ax.set(xlabel="Robin parameter",ylabel="Factor per update",xlim=(2.82,16.18),
+               ylim=[(-.027,1.09),(-.093,3.51)][i],xticks=[3,4,6,8,10,12,14,16])
+        key(ax,3)
+    b.scatter([4],[2.4],s=44,marker="s",facecolor="white",edgecolor=RED,zorder=5)
+    b.annotate("2.4 at p = 4",(4,2.4),xytext=(29,13),color=RED,weight="bold",
+               textcoords="offset points",arrowprops=dict(arrowstyle="-",color=RED,lw=.9))
+    data("pairing","p low aligned mismatched",(p,low,aligned,other))
+    return fig
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--preview",type=Path,help="Optional directory for raster review copies")
     args=ap.parse_args()
     configure()
     with PdfPages(HERE / "examples.pdf", metadata={"CreationDate":None, "ModDate":None,
-                                                 "Title":"Transmission and operator tests"}) as pdf:
-        for name, render in zip(NAMES, (increments,transmission,sampling), strict=True):
+                                                 "Title":"Domain decomposition: exact and approximate interface solves"}) as pdf:
+        for name, render in zip(NAMES, (increments,transmission,sampling,parallel,weighted,newton,unpaired), strict=True):
             fig=render()
             fig.savefig(HERE / (name+".svg"),metadata={"Date":None})
             svg=HERE / (name+".svg")

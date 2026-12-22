@@ -1,4 +1,4 @@
-# How to read the six panels
+# How to read the fourteen panels
 
 [Vector PDF](examples.pdf?raw=1) · [Proofs and hypotheses](../Companions.md) · [Source comparisons](../EditionNotes.md) · [Rendering code](plots.py) · [Independent checks](check.py)
 
@@ -40,13 +40,58 @@ The series labeled *Weighted mean* uses weights proportional to $\exp(a_k)$ for 
 
 **(b)** Vary $u=(\cos\theta,\sin\theta)$ in $A=1.2uu^\top$ and probe the two coordinate vectors. The measured maximum is $`M=1.2\max(|\cos\theta|,|\sin\theta|)`$. At 45 degrees it is about 0.849, even though $\lVert A\rVert=1.2$. Since the largest coordinate of a unit vector has magnitude at least $1/\sqrt{2}$, the certified upper bound is $\sqrt{2}M$. The example uses no probabilistic assumptions. [Directions](directions.csv) · [Coverage theorem](../ProbeCoverage.md)
 
+## A full step and a pair
+
+![Starting from a symmetric mode, each parallel update halves the error twice. Counting a pair as a single update would predict four halvings.](parallel.svg)
+
+**(a)** The four unknowns solve a unit tridiagonal Poisson stencil with diagonal 2 and adjacent entries $-1$. Two three-site solves use the same old residual. They retain sites 1–2 and 3–4 respectively. The initial error is the eigenvector $(1,2,2,1)$ divided by two. After each update the peak is a quarter of its previous value. Lines connect the nodes for readability. [Site errors](sites.csv)
+
+**(b)** The blue points plot the base-two logarithm of the ratio of initial to current peak. Five parallel steps reduce the error by a factor of 1,024. Applying the two-step rate five times would predict a factor of 1,048,576. The orange line displays this counting error. [Halvings](halvings.csv) · [Spectral argument](../TwoPass.md)
+
+## Local inaccuracy on overlapping patches
+
+![Both computed norms reach one at a residual allowance of 0.4. The row estimates bound the computed curves below that endpoint.](weighted.svg)
+
+This numerical example uses **three sites**, to allow two distinct proper overlapping patches. The separate two-site Lean witness establishes the limiting case analytically. In this example the diagonal of $A$ is one, all other entries are $-0.3$, the weights are one and the ratio $\mu$ is 0.6. The two row selectors pick sites 1–2 and 2–3. The patch update with selector $J$ is
+
+```math
+L_J(\epsilon)=I-J^\top(JAJ^\top)^{-1}J(A-\epsilon I).
+```
+
+The updated rows satisfy $(Ay)_i=\epsilon x_i$ for $y=L_J x$. Each computed factor is the induced maximum norm, the largest absolute row sum. **(a)** With damping 1/2 the additive matrix is $(L_1+L_2)/2$. **(b)** The successive matrix is $L_2L_1$. In both panels the dashed row estimate ends at $\epsilon=0.4$. There each patch preserves the all-ones vector, so this error never decreases. A norm above one to the right of that point concerns one sweep and by itself does not prove divergence.
+
+[Computed factors](three_sites.csv) · [Row estimates](row_bound.csv) · [Exact theorem and scope](../WeightedSchwarz.md)
+
+## Starting at the same trace
+
+![Two linear residuals cross at zero state and have different roots. Oppositely signed linear residuals separate the next states even with equal derivatives.](newton.svg)
+
+**(a)** At the starting state zero, $F(x)=1+x$ and $G(x)=1+2x$ both have value one. Their exact corrections are 1 and 1/2. The intersection of the residual curves marks the starting value. The two roots mark the new states. [Residuals](slopes.csv)
+
+**(b)** Start both solves at zero with $F(x)=1+x$ and $G(x)=1+bx$. Use corrections $s=1+\eta$ and $t=(1-\eta)/b$. The signed solve residuals are $+\eta$ and $-\eta$. The gap is $2\eta$ when $b=1$ and $(1+3\eta)/2$ when $b=2$. The teal control uses $b=1$ with identical signed solve residuals, so the gap is zero. The sharp factor of two pertains to the blue case. [Update gaps](gaps.csv) · [Restriction and the derivative discrepancy](../RestrictedNewton.md)
+
+## Unequal spectra in one exchange
+
+![The best common impedance for the two aligned modes is four. Substituting the pair one and sixteen moves the optimum to 8.5 and gives a factor of 2.4 at four.](unpaired.svg)
+
+The pair $(f,g)$ denotes the two eigenvalues **on the same mode**. Each curve shows $`|p-g|/(p+f)`$ for one unrelaxed Robin–Neumann update. The upper of the two curves gives the worst rate. The vertical scales differ so that the increase above one remains visible.
+
+**(a)** Modes $(1,1)$ and $(16,16)$ balance at $p=4$ with rate $3/5$. Squaring this gives the two-reflection value in the earlier panel. **(b)** With modes $(1,1)$ and $(1,16)$, the best common parameter is $17/2$ and the worst factor there is $15/19$. At $p=4$ the second factor reaches $12/5$. The plotted interval is $3\le p\le16$. The minimax proof covers all positive parameters. [Parameter sweep](pairing.csv) · [Unpaired range proof](../UnpairedRobin.md)
+
+## A route through the proofs
+
+The [weighted Schwarz map](weighted_proof.svg) draws 21 direct proof references between 19 named theorems. See the [theorem index](../ProofIndex.md) for the other dependencies and the [vector PDF](weighted_proof.pdf?raw=1) for print. Each arrow starts at the prerequisite. The layout is editorial. The edge test uses the names extracted from the compiled proof terms.
+
 ## Reproduction
 
-Run the following from the project root. Rendering uses NumPy 2.3.5, Matplotlib 3.10.6 and a local installation of Times New Roman. The check uses pdfplumber 0.11.9 and does not need a system font. SVG uses outlines and PDF embeds the fonts. Every pair shares the same 12-inch width, 17-point bold headings and panel letters, 13.5-point axis labels and 12.5-point ticks. Data curves differ in markers or line patterns as well as color. The common legend for the two transmission panels appears below both axes.
+Run the following from the project root. Rendering uses NumPy 2.3.5, Matplotlib 3.10.6 and a local installation of Times New Roman. The check uses pdfplumber 0.11.9 and does not need a system font. SVG uses outlines and PDF embeds the fonts. Every pair shares the same 12-inch width, 17-point bold headings and panel letters, 13.5-point axis labels and 12.5-point ticks. Data curves differ in markers or line patterns as well as color. Shared legends for the transmission and weighted Schwarz comparisons appear below both axes.
 
 ```sh
+python References/check_paths.py
+python References/Figures/branch.py --render
 python References/Figures/plots.py
+python References/Figures/branch.py
 python References/Figures/check.py
 ```
 
-The checker reads all rows of the five CSV files and reconstructs 2,029 plotted vertices in SVG coordinates. It verifies the penalty eigenvalue by a quartic factor of the [independent characteristic polynomial](../check_chain.py), tests the extrema on the plotted grid and inspects black axes, ticks, panel labels and embedded font families. The symbolic and sampled checks support the figure. The universal bounds require the linked Lean proofs.
+The checker reads all rows of the twelve CSV files and reconstructs 4,122 plotted vertices in SVG coordinates. It matches those vertices to the PDF paths and checks the positions of the 13 highlighted data markers in the SVGs. It verifies the penalty eigenvalue by a quartic factor of the [independent characteristic polynomial](../check_chain.py), tests the extrema on the plotted grid and inspects black axes, ticks, panel labels and embedded font families. The symbolic and sampled checks support the figure. The universal bounds require the linked Lean proofs.

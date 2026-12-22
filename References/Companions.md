@@ -1,6 +1,6 @@
 # Proofs behind the interface and sampling tests
 
-[Home](../README.md) · [Source passages](EditionNotes.md) · [Theorems with locations](companion_theorems.csv) · [Direct project references](companion_edges.csv) · [Figures and data](Figures/README.md)
+[Home](../README.md) · [Source passages](EditionNotes.md) · [Theorem index](ProofIndex.md) · [Theorems with locations](companion_theorems.csv) · [Direct project references](companion_edges.csv) · [Figures and data](Figures/README.md)
 
 ## Two different uses of a learned interface map
 
@@ -10,6 +10,12 @@ A solver designer can ask which Robin parameter works under a specified error bu
 - **Estimation.** The [probability theorem](PowerTests.md) concerns a fixed linear map. Large powers measure the long-run rate. The proof permits transient growth and dependence between observations of different powers.
 - **Certification.** The [directional criterion](ProbeCoverage.md) characterizes when one finite probe set controls the norm of every bounded linear map on a real Hilbert space. This permits a linear map to be selected after sampling. The price is a geometric coverage hypothesis.
 - **Stopping.** The [field test](FieldStop.md) asks how an increment controls the trace. The [spring-chain test](SchurAudit.md) asks how the residual controls an energy error for a specified stiffness. Neither calculation treats a trained map as exact.
+
+## From a local equation to a full sweep
+
+![Selected dependencies for exact Schwarz convergence and failure at the endpoint of the tolerable residual range.](Figures/weighted_proof.svg)
+
+The blue arrows follow the linear systems, the green arrows follow the two updates and the orange arrows lead to a stationary error. Each of the 21 arrows points from a theorem to a proof that uses it directly. The diagram selects 19 of the 25 [weighted Schwarz](WeightedSchwarz.md) theorems. The [index](ProofIndex.md#weightedrows) includes the other proofs and omitted references.
 
 ## What the proof terms use
 

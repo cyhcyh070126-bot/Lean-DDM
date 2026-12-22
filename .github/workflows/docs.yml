@@ -42,6 +42,7 @@ jobs:
           python3 References/check_passages.py
           python3 References/check_schur_notes.py
           python3 References/check_review.py
+          python3 References/check_paths.py
           python3 References/Archive/check.py
           python3 Verification/check_results.py
       - name: Check plotted values against independent assembly and exported PDF text
@@ -54,6 +55,7 @@ jobs:
           "$RUNNER_TEMP/points/bin/python" Visualization/check_pdf.py
           "$RUNNER_TEMP/points/bin/python" Visualization/check_typography.py
           "$RUNNER_TEMP/points/bin/python" References/Figures/check.py
+          "$RUNNER_TEMP/points/bin/python" References/Figures/branch.py
           "$RUNNER_TEMP/points/bin/python" Visualization/poisson_figures.py
       - name: Typeset every tracked Markdown formula
         run: |

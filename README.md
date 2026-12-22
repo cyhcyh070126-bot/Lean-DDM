@@ -10,7 +10,7 @@ A domain decomposition solver splits a problem into smaller ones and exchanges d
 
 **What we observed.** In a [Poisson experiment](#learned-and-exact-reactions-on-the-same-mesh), two runs reached relative displacement changes below $10^{-8}$ at update 27. The relative FE force imbalance was **5.45%** with direct prediction and $1.40\times10^{-8}$ with the check. At update 29 the checked run also met the prescribed bound on the maximum nodal error.
 
-[What we proved](#what-is-proved) · [Numerical experiments](#numerical-experiments) · [Verification scope](#scope-of-the-verification) · [Reproduction](#reproduce-the-results) · [References](docs/LiteratureSurvey.md)
+[What we proved](#what-is-proved) · [Theorem index](References/ProofIndex.md) · [Numerical experiments](#numerical-experiments) · [Verification scope](#scope-of-the-verification) · [Reproduction](#reproduce-the-results) · [References](docs/LiteratureSurvey.md)
 
 <p align="center">
   <a href="assets/readme/proof-graph.svg?raw=1" title="Open the rotating graph">
@@ -80,6 +80,10 @@ q_{\mathrm{succ}}\le\mu+\epsilon.
 
 At equality, a [two-site example](References/SchwarzEndpoint.lean#L75) passes every local test while leaving the error unchanged. The allowance depends on an incoming error bound. A practical stopping test needs an independent estimate of that bound.
 
+![Both the additive and multiplicative three-site examples preserve a constant error when the relative row allowance reaches 0.4.](References/Figures/weighted.svg)
+
+In this [three-site calculation](References/Figures/README.md#local-inaccuracy-on-overlapping-patches), patches 1–2 and 2–3 overlap at one site. The row ratio is 0.6. The two curves meet at a residual allowance of 0.4, where both updates preserve a constant error. [Follow the proof dependencies](References/ProofIndex.md#weightedrows) · [Open the vector map](References/Figures/weighted_proof.pdf?raw=1)
+
 ### One update or two?
 
 In parallel restricted additive Schwarz (RAS), a subdomain sends boundary data to its neighbor. The information returns after the next update. Let $P$ be the product of the norms of the two interface maps in the [block factorization](References/TwoPass.md). For the finite-dimensional iteration matrix $T$ we prove
@@ -88,7 +92,11 @@ In parallel restricted additive Schwarz (RAS), a subdomain sends boundary data t
 \rho(T)\le\sqrt{P},\qquad \rho(T^2)\le P .
 ```
 
-The distinction changes a prediction. On [four Poisson sites](References/PoissonFour.lean#L48) with two overlapping three-site solves, the error $(1,2,2,1)$ shrinks by **1/4 per parallel update**. The value **1/16** applies to a pair. Using the pair factor for one update would predict a sixteenfold reduction in half the required steps.
+On [four Poisson sites](References/PoissonFour.lean#L48) with two overlapping three-site solves, the error $(1,2,2,1)$ shrinks by **1/4 per parallel update**. The value **1/16** applies to a pair. Counting a pair as one update would double the predicted number of halvings.
+
+![The peak of a four-point error falls from one to one quarter to one sixteenth. The dashed curve predicts twice the actual number of error halvings.](References/Figures/parallel.svg)
+
+Five parallel updates reduce the peak by a factor of 1,024. The [four-point calculation](References/Figures/README.md#a-full-step-and-a-pair) checks the iteration unit in [Theorem 3.2 of Gander, Loisel and Szyld](https://pure.hw.ac.uk/ws/portalfiles/portal/9225249/szyld2.pdf#page=9).
 
 ### When do two Newton solves agree?
 
@@ -102,6 +110,15 @@ An equal tolerance on both linear solves gives a weaker result. Starting from $v
 ```
 
 The [factor two is sharp](References/NewtonBudget.lean#L40). If a learned response changes the value or derivative of the reduced residual, [two additional terms](References/NewtonDefect.lean#L23) enter the comparison.
+
+<details>
+<summary>Newton example · residuals that agree at the starting point</summary>
+
+![Two residuals equal one at zero but have distinct roots. Equal relative solver tolerances also permit different updates.](References/Figures/newton.svg)
+
+For $F(x)=1+x$ and $G(x)=1+2x$, the exact next states from zero differ by 1/2. The [right panel](References/Figures/README.md#starting-at-the-same-trace) varies the linear solve tolerance with opposite signed residuals, then compares this with matching signed residuals.
+
+</details>
 
 ### Choosing a transmission parameter
 
@@ -118,6 +135,15 @@ Read the **higher curve** at each parameter. With exact reflections the minimum 
 
 For a **single Robin–Neumann update**, the two sides can have different impedances. In the [mismatched one-mode test](References/UnpairedRobin.md), the geometric mean of 1 and 16 gives a factor of **2.4**. When the denominator impedance has a known positive lower bound and the other lies in a known interval, we prove that the midpoint of the latter interval minimizes the worst factor over all such pairs.
 
+<details>
+<summary>One exchange · why the two impedance ranges matter</summary>
+
+![Aligned modes give the best parameter at four. Replacing the second pair by one and sixteen moves the minimum to 8.5 and makes four unstable.](References/Figures/unpaired.svg)
+
+For separate ranges $f\ge1$ and $1\le g\le16$, the largest value of $`|p-g|/(p+f)`$ is smallest at $p=8.5$, with factor $15/19$. [Derivation and data](References/Figures/README.md#unequal-spectra-in-one-exchange)
+
+</details>
+
 ### What a finite set of tests can certify
 
 For a **fixed** linear error map, [two estimates based on the same random probes](References/PowerTests.md) approach the long-run growth rate in a specified order of limits. If the map is chosen after seeing the inputs, the [directional coverage criterion](References/ProbeCoverage.md) gives a different guarantee. Suppose every unit vector has absolute inner product at least $c>0$ with one of the unit probes $x_j$. Then every bounded linear map $A$ on that real Hilbert space satisfies
@@ -128,7 +154,7 @@ For a **fixed** linear error map, [two estimates based on the same random probes
 
 This condition is also necessary for that bound to hold for **all** such maps. In the [two-coordinate example](References/Figures/README.md#long-run-growth-and-a-finite-test), the largest measured value is 0.849 to three decimals, yet the operator norm is 1.2. The coverage factor $c=1/\sqrt{2}$ recovers the correct upper bound before rounding. No finite set of values alone gives the same guarantee for an unrestricted nonlinear operator.
 
-[All six panels and data](References/Figures/README.md) · [Vector PDF](References/Figures/examples.pdf?raw=1) · [Source editions](References/EditionNotes.md) · [Proof register](References/Companions.md)
+[All 14 panels and data](References/Figures/README.md) · [Vector PDF](References/Figures/examples.pdf?raw=1) · [Source editions](References/EditionNotes.md) · [Proof register](References/Companions.md)
 
 ### How the interface proofs connect
 
@@ -348,7 +374,7 @@ In [suite C](docs/Results.md#nonlinear-interior-prediction), each method runs on
 
 Lean checks the mathematical implications under their stated assumptions. The [experiment scripts](docs/Results.md#numerical-checks) test particular meshes, loads and trained models. The Python solvers and trained networks have no end-to-end Lean verification. The [literature review](docs/LiteratureSurvey.md) records the origins of the results and the [research audit](docs/ScientificReview.md) discusses their limits.
 
-The [source audit](References/ClaimAudit.md) follows two routes from classical Schwarz theory to coupled solvers and compares the stopping tests in successive FE–NO preprints. Its [declaration index](References/coverage.csv) distinguishes derivations, comparisons and gaps. The [companion register](References/Companions.md) tracks 144 further explicit theorems in 22 files, including the field, Schur, transmission, sampling, RAS, Newton and weighted Schwarz results. These have [separate dependency exports](References/companion_edges.csv) and are excluded from the opening graphic.
+The [source audit](References/ClaimAudit.md) follows two routes from classical Schwarz theory to coupled solvers and compares the stopping tests in successive FE–NO preprints. Its [declaration index](References/coverage.csv) distinguishes derivations, comparisons and gaps. The [companion register](References/Companions.md) tracks 144 further explicit theorems in 22 files, including the field, Schur, transmission, sampling, RAS, Newton and weighted Schwarz results. The [theorem index](References/ProofIndex.md) links their 152 direct theorem-to-theorem references in both directions. They have [separate dependency exports](References/companion_edges.csv) and are excluded from the opening graphic.
 
 The [historical cross-check](References/Archive/README.md) compares two bibliography editions. Of 1,811 later records, 503 carried usable DOIs. The comparison exposed a misassigned article, two exchanged keys and 481 further identifiers outside the project index. The [eight follow-up readings](References/Archive/Reading.md) include two papers found among these leads. These leads and the [open comparisons](References/coverage.csv) show where the literature review remains incomplete.
 
@@ -376,6 +402,7 @@ lake env python References/check_field.py
 python References/check_schur_notes.py
 lake env python References/check_schur.py
 python References/check_review.py
+python References/check_paths.py
 lake env python References/check_models.py
 lake env python References/check_parallel.py
 lake env python References/check_weighted.py
