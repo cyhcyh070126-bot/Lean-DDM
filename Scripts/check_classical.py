@@ -21,6 +21,7 @@ def require(condition, message):
 
 def check_history():
     raw = read("References/crossref.json")
+    require("\ufffd" not in json.dumps(raw, ensure_ascii=False), "Invalid Crossref character")
     graph = read("References/history.json")
     matches = read("References/aliases.json")["matches"]
     aliases = {m["requested"]: m["returned"]["doi"] for m in matches}

@@ -13,6 +13,9 @@ on:
       - 'assets/readme/**'
       - '**.svg'
       - '**.png'
+      - '**.pdf'
+      - 'lean-toolchain'
+      - 'lake*'
       - 'Scripts/check_readme.py'
       - 'Scripts/foundations.py'
       - 'Supplements/Atlas/paths.py'
@@ -50,9 +53,10 @@ jobs:
           OPENBLAS_NUM_THREADS: "1"
         run: |
           python3 -m venv "$RUNNER_TEMP/points"
-          "$RUNNER_TEMP/points/bin/python" -m pip install --only-binary=:all: -r Experiments/Figures/requirements.txt pdfplumber==0.11.9
+          "$RUNNER_TEMP/points/bin/python" -m pip install --only-binary=:all: -r Experiments/Figures/requirements.txt pdfplumber==0.11.9 PyMuPDF==1.27.2.3
           "$RUNNER_TEMP/points/bin/python" Visualization/check_points.py
           "$RUNNER_TEMP/points/bin/python" Visualization/check_pdf.py
+          "$RUNNER_TEMP/points/bin/python" Visualization/figure_book.py
           "$RUNNER_TEMP/points/bin/python" Visualization/check_typography.py
           "$RUNNER_TEMP/points/bin/python" References/Figures/check.py
           "$RUNNER_TEMP/points/bin/python" References/Figures/branch.py

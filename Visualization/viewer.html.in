@@ -161,7 +161,9 @@ if(!location.search.includes('render')) {
      canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr)
    }
    ctx.setTransform(dpr,0,0,dpr,0,0);
-   bg(ctx,W,H);ox=W/2+px;oy=H/2-20+py;scale=baseScale()*zoom;
+   // CSS sizes may be fractional. Paint every backing pixel on each frame.
+   bg(ctx,canvas.width/dpr,canvas.height/dpr);
+   ox=W/2+px;oy=H/2-20+py;scale=baseScale()*zoom;
    $('labels').hidden=!canLabel();
    if(layout!=='paper'){
      const show=showLabels()&&zoom===1&&px===0&&py===0;
@@ -256,7 +258,7 @@ if(!location.search.includes('render')) {
    $('formula').textContent=chapter?chapter.eq:'';
    $('insight').textContent=chapter?chapter.read:M[m].m+'  ·  '+M[m].n+' source-located theorem records';
    let a=document.createElement('a');a.textContent=M[m].src.split('/').pop()+(n?'  ·  line '+n:'  ·  module')+'  ↗';
-   const rev='af06610a74b26b41331a697b9f7e6956d39a9f58';
+   const rev=D.revision;
    a.href='https://github.com/cyhcyh070126-bot/Lean-DDM/blob/'+rev+'/'+M[m].src+(n&&M[m].src.endsWith('.md')?'?plain=1':'')+(n?'#L'+n:'');
    a.target='_blank';a.rel='noreferrer noopener';a.className='ref';$('location').replaceChildren(a);
    $('source').textContent=D.snippets[id]||'';$('source').hidden=!D.snippets[id];

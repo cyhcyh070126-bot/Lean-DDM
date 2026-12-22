@@ -186,7 +186,7 @@ Hold the two exchange columns and local solves fixed. The black line separates t
 
 ![Same scale for the straight and row-dependent reconstructions, with exchange columns in blue](References/Columns/straight.svg)
 
-**How to find the cut.** At node $i$ in column $c_i$, let $L_i$ and $R_i$ be the worst absolute errors from retaining the left and right outputs after two updates. Compare each right cost with the largest left cost through the same column. The last column that passes the strict test gives one optimal cut, with $b$ as the fallback.
+**How to find the cut.** Assume each local solver reads only its prescribed exchange column and the input set is fixed and nonempty. At node $i$ in column $c_i$, let $L_i$ and $R_i$ be the finite suprema of the absolute errors from retaining the left and right outputs after two updates. Compare each right cost with the largest left cost through the same column. The last column that passes the strict test gives one optimal cut, with $b$ as the fallback.
 
 ```math
 m^\star=\max\left(\{b\}\cup
@@ -197,12 +197,14 @@ This [rule](References/Columns/ColumnCut.lean#L532) also works when the spatial 
 
 ### What changes with a nonlinear reaction?
 
-For order-preserving local solves $P,Q$ that read one fixed exchange trace each, only two input fields are needed. On an input box $\ell\le u\le h$, the [exact nodal error](References/Columns/ColumnCut.lean#L177) relative to $z$ is
+For order-preserving local solves $P,Q$ that read one fixed exchange trace each, the lowest and highest admissible input fields determine the worst error. On an input box $\ell\le u\le h$, the [worst absolute nodal error](References/Columns/ColumnCut.lean#L177) relative to $z$ is
 
 ```math
 E_i(F)=\max\{z_i-F(\ell)_i,\ F(h)_i-z_i\},
 \qquad L_i=E_i(P\circ Q),\quad R_i=E_i(Q\circ P).
 ```
+
+This simplification can fail for [signed transfer weights](References/Columns/ColumnCut.lean#L475).
 
 The [network theorem](References/Columns/ColumnCut.lean#L443) constructs the local solutions under explicit sign, grounding, continuity and boundary-weight assumptions. We tested a cubic reaction on the first six columns of the same graph. Increasing the input radius from 1 to 4 to 16 moves the unique best straight cut from **9 to 10 to 11**. The color shows absolute error divided by radius.
 

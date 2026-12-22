@@ -3,6 +3,7 @@ Usage: python Scripts/references.py PATH_TO_LOCAL_CACHE [--refresh]
 The bundled JSON is a frozen snapshot. Network refresh is optional.
 """
 from pathlib import Path
+from bibliography import publication_fields
 from urllib import request, parse
 import argparse, hashlib, json, time, re, html
 ROOT = Path(__file__).resolve().parents[1]
@@ -67,6 +68,12 @@ def build(folder,refresh):
             references.append(record)
     targets = sorted({r['cited'] for r in references if r['cited']} | set(seeds))
     entries = [summary(doc) for doi in targets if (doc:=load(doi))]
+    for entry in entries:
+        entry["title"], entry["year"] = publication_fields(entry["doi"], entry["title"], entry["year"])
+        # The author spelling follows the DBLP volume index cited in docs/LiteratureSurvey.md.
+        if entry['doi'] == '10.1002/1099-1506(200010/12)7:7/8<505::aid-nla210>3.0.co;2-z':
+            entry['authors'] = ['Frédéric Nataf' if s == 'Fr\ufffdd\ufffdric Nataf' else s
+                                for s in entry['authors']]
     missing = sorted(set(targets) - {e['doi'] for e in entries})
     result = dict(provider='Crossref REST /works/{doi}',coverage='metadata only',seeds=seeds,
                   entries=entries,citations=references,unresolved=missing)

@@ -5,6 +5,7 @@ import csv
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+from check_selector import check_selectors
 from verify import HERE, audit, chain, profiles_by_cut, CUTS, b
 
 NAMES = ("graded","straight","limits","reacting","amplitude","proof")
@@ -14,6 +15,7 @@ THRESHOLDS = ("0.050","0.056","0.061","0.070","0.100","0.160")
 def run():
     if not __debug__:
         raise SystemExit("Enable assertions")
+    check_selectors()
     csvtext, studies = audit((HERE/"witnesses.json").read_bytes())
     assert csvtext == (HERE/"gains.csv").read_text(encoding="utf8")
     assert len(csvtext.splitlines()) == 121

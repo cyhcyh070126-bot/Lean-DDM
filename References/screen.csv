@@ -1,5 +1,4 @@
 doi,year,title,original_match,additional_topics
-10.1007/978-3-540-34469-8_21,,Additive Schwarz Method for Scattering Problems Using the PML Method at Interfaces,1,
 10.5479/sil.52126.39088015628399,1687,Philosophiae naturalis principia mathematica,0,
 10.1007/978-3-642-50665-9,1890,Gesammelte Mathematische Abhandlungen,0,
 10.1515/crll.1905.129.63,1905,Über das Dirichletsche Prinzip.*),0,
@@ -55,7 +54,7 @@ doi,year,title,original_match,additional_topics
 10.1137/1021091,1979,Least Change Secant Updates for Quasi-Newton Methods,0,acceleration
 10.2307/2006065,1979,Capacitance Matrix Methods for the Helmholtz Equation on General Three-Dimensional Regions,0,
 10.1007/978-1-4757-5592-3,1980,Introduction to Numerical Analysis,0,
-10.1007/bf01396415,1980,Mixed finite elements in ?3,0,
+10.1007/bf01396415,1980,Mixed finite elements in ℝ³,0,
 10.1016/0021-9991(80)90005-4,1980,Spectral methods for problems in complex geometries,0,
 10.1016/0022-1236(80)90097-x,1980,"Product formulas, nonlinear semigroups, and accretive operators",0,
 10.1016/0045-7949(80)90136-4,1980,A structural database for offshore platforms,0,
@@ -80,7 +79,7 @@ doi,year,title,original_match,additional_topics
 10.1137/0720045,1983,A Finite Element-Capacitance Matrix Method for the Elliptic Problem,0,
 10.1137/0720066,1983,A New Convergence Proof for the Multigrid Method Including the <i>V</i> -Cycle,0,multilevel
 10.2514/6.1983-1949,1983,A spectral method for the solution of transonic potential flow aboutan arbitrary two-dimensional airfoil,0,
-10.1007/bf01410102,1984,A finite element ? Capacitance method for elliptic problems on regions partitioned into subregions,0,
+10.1007/bf01410102,1984,A finite element — Capacitance method for elliptic problems on regions partitioned into subregions,0,
 10.1007/bf02242278,1984,A Quasi-Newton method with modification of one column per iteration,0,acceleration
 10.1016/0021-9991(84)90018-4,1984,Chebyshev 3-D spectral and 2-D pseudospectral solvers for the Helmholtz equation,0,
 10.1016/0021-9991(84)90128-1,1984,A spectral element method for fluid dynamics: Laminar flow in a channel expansion,0,
@@ -304,6 +303,7 @@ doi,year,title,original_match,additional_topics
 10.1002/fld.1443,2007,Modelling of fluid–structure interactions with the space–time finite elements: Arterial fluid mechanics,0,coupling
 10.1002/fld.1474,2007,A framework for stabilized partitioned analysis of thin membrane–wind interaction,0,
 10.1002/nme.1998,2007,On some fluid–structure iterative algorithms using pressure segregation methods. Application to aeroelasticity,0,coupling
+10.1007/978-3-540-34469-8_21,2007,Additive Schwarz Method for Scattering Problems Using the PML Method at Interfaces,1,
 10.1007/978-3-540-46375-7_5,2007,A Brief Introduction to Krylov Space Methods for Solving Linear Systems,0,acceleration
 10.1016/j.cma.2006.03.014,2007,Two level algorithms for partitioned fluid–structure interaction computations,0,coupling
 10.1016/j.cma.2006.03.017,2007,Review of coupling methods for non-matching meshes,0,

@@ -5,6 +5,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
  const b=await chromium.launch({headless:true,args:['--disable-accelerated-2d-canvas']});
  try{
   const p=await b.newPage({viewport:{width:1360,height:836}});
+  const expected=require('./source-revision.json').commit;
   const failures=[];
   p.on('pageerror',e=>{failures.push(e.message);console.log(e.message)});
   p.on('request',r=>{if(!r.url().startsWith('file:'))failures.push(r.url())});
@@ -21,6 +22,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
       assert.equal(await p.innerText('#key'),key);
       assert.equal(await p.innerText('#steps [aria-pressed=true]'),String(j+1));
       assert.ok((await p.innerText('#source')).includes('theorem '));
+      assert.ok((await p.getAttribute('#location a','href')).includes('/blob/'+expected+'/'));
       if(j+1<steps.length)await p.click('#next');
     }
     await p.locator('#steps button').first().click();
@@ -113,6 +115,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
   // Retain the reference pixels in the page so no image is re-encoded.
   const change=()=>canvas.evaluate(el=>{
     const a=el.getContext('2d').getImageData(0,0,el.width,el.height).data;
+    for(let i=3;i<a.length;i+=4)if(a[i]!==255)throw Error('Partly painted backing pixel at '+((i-3)/4));
     if(!window.initialPixels){window.initialPixels=a;return 0}
     const b=window.initialPixels;
     if(a.length!==b.length)throw Error('Canvas size changed');

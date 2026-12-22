@@ -14,7 +14,8 @@ import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "Scripts"))
-from check_readme import anchors, prose, read
+from check_readme import LINK_PATTERN, anchors, markdown_files, prose, read
+from bibliography import publication_fields
 
 
 def data(path):
@@ -64,18 +65,14 @@ def check_math_markup(source, rel):
 def links():
     result = defaultdict(set)
     counts = Counter()
-    top = [ROOT / name for name in ("Blueprint", "DDM", "Experiments", "References", "Scripts",
-                                    "Supplements", "Verification", "Visualization", "assets", "docs")]
-    docs = [*ROOT.glob("*.md"), *(p for d in top for p in d.rglob("*.md"))]
-    pattern = r'\]\((<[^>]*>|[^)\s]+)\)|(?:href|src|srcset)="([^"]+)"'
-    for page in sorted(docs):
+    for page in sorted(markdown_files()):
         rel = page.relative_to(ROOT).as_posix()
         source = prose(page)
         counts["pages"] += 1
         check_math_markup(source, rel)
         for token in re.findall(r"https?://(?:dx\.)?doi\.org/([^\s)>]+)", source, re.I):
             result[unquote(token).lower()].add(rel)
-        for match in re.finditer(pattern, source):
+        for match in re.finditer(LINK_PATTERN, source):
             value = (match[1] or match[2]).strip("<>")
             assert "`" not in value, (rel, value)
             url = urlsplit(value)
@@ -116,9 +113,9 @@ def registry():
         assert r["linked_from"] == " ".join(sorted(uses.get(d, ()))), d
         assert int(r["citation_graph"]) == int(d in graph)
         if d in graph:
-            assert normalize(graph[d]["title"]) == normalize(r["title"]), d
-            if graph[d]["year"]:
-                assert str(graph[d]["year"]) == r["issued_year"], d
+            title, year = publication_fields(d, r["title"], r["issued_year"])
+            assert normalize(graph[d]["title"]) == normalize(title), d
+            assert graph[d]["year"] and str(graph[d]["year"]) == str(year), d
         updates[d] = (r["updates"], r["updated_by"])
     for first, second, kind in [("10.1016/j.cma.2017.02.006", "10.1016/j.cma.2017.10.031", "erratum"),
                                 ("10.1016/j.cam.2014.03.031", "10.1016/j.cam.2015.04.031", "addendum")]:

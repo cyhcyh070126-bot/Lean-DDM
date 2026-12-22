@@ -100,6 +100,8 @@ L_i>v\ \Longrightarrow\ m<c_i\qquad (i\in I).
 
 Thus the optimal columns form an integer interval. [Lean equivalence](ColumnCut.lean#L91) gives both implications. No ordering assumption on the spatial profiles is needed.
 
+As a finite regression test, [exhaustive search](check_selector.py) compares the full set of minimizers with the two rules above. It checks 179,604 choices of a chain and exchange pair on three to eight edges of resistance 1, 2 or 5. It also checks 242,757 cost tables with costs drawn from 0, 1 and 2 on five layouts, including repeated and missing column labels. These counts describe the test inputs. The proofs apply beyond the enumerated cases.
+
 ## Two-dimensional and nonlinear local equations
 
 For a local field $v$ on a finite graph let

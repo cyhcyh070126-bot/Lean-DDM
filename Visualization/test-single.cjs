@@ -1,5 +1,6 @@
 const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFileURL}=require('node:url'),ok=require('node:assert/strict');
 (async()=>{
+  const expected=require('./source-revision.json').commit;
   const b=await chromium.launch({headless:true});
   try{
     for(const width of [1280,390]){
@@ -45,7 +46,7 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       ok.equal(await p.locator('#results button').count(),38);
       await p.locator('#query').fill('ColumnCut.grounded_cut');
       await p.locator('#results button').click();
-      ok((await p.locator('#source').getAttribute('href')).endsWith('/References/Columns/ColumnCut.lean#L443'));
+      ok.equal(await p.locator('#source').getAttribute('href'),'https://github.com/cyhcyh070126-bot/Lean-DDM/blob/'+expected+'/References/Columns/ColumnCut.lean#L443');
       ok((await p.locator('#snippet').textContent()).includes('IsGreatest'));
       await p.locator('#close').click();
       await p.locator('#companions').click();

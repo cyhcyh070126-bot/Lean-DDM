@@ -796,6 +796,7 @@ The lists overlap. The following case-insensitive filter screens titles and does
 | 2006 | Chokri Chniti, Frédéric Nataf, Francis Nier | [Improved interface conditions for a non-overlapping domain decomposition of a non-convex polygonal domain](<https://doi.org/10.1016/j.crma.2006.03.024>) |
 | 2006 | Lizhen Qin, Xuejun Xu | [On a Parallel Robin‐Type Nonoverlapping Domain Decomposition Method](<https://doi.org/10.1137/05063790x>) |
 | 2006 | Martin J. Gander | [Optimized Schwarz Methods](<https://doi.org/10.1137/s0036142903425409>) |
+| 2007 | Achim Schädle, Lin Zschiedrich | [Additive Schwarz Method for Scattering Problems Using the PML Method at Interfaces](<https://doi.org/10.1007/978-3-540-34469-8_21>) |
 | 2007 | M. J. Gander, L. Halpern, F. Magoulès | [An optimized Schwarz method with two‐sided Robin transmission conditions for the Helmholtz equation](<https://doi.org/10.1002/fld.1433>) |
 | 2007 | Achim Schädle, Lin Zschiedrich, Sven Burger, Roland Klose, Frank Schmidt | [Domain decomposition method for Maxwell’s equations: Scattering off periodic structures](<https://doi.org/10.1016/j.jcp.2007.04.017>) |
 | 2007 | A. St-Cyr, M. J. Gander, S. J. Thomas | [Optimized Multiplicative, Additive, and Restricted Additive Schwarz Preconditioning](<https://doi.org/10.1137/060652610>) |
@@ -896,4 +897,3 @@ The lists overlap. The following case-insensitive filter screens titles and does
 | 2025 | Alejandro Mota, Daria Koliesnikova, Irina Tezaur, Jonathan Hoy | [A Fundamentally New Coupled Approach to Contact Mechanics via the Dirichlet‐Neumann Schwarz Alternating Method](<https://doi.org/10.1002/nme.70039>) |
 | 2026 | Martin J. Gander | [Seven Things I Would Have Liked to Have Known When Starting to Work on Domain Decomposition](<https://doi.org/10.1007/978-3-032-17810-7_5>) |
 | 2027 | Wei Wang, Abhinav Gupta, Haihui Ruan, Somdatta Goswami | [A non-overlapping Schwarz hybrid finite element–neural operator framework for solid mechanics on irregular domains](<https://doi.org/10.1016/j.cma.2026.119365>) |
-| Unknown | Achim Schädle, Lin Zschiedrich | [Additive Schwarz Method for Scattering Problems Using the PML Method at Interfaces](<https://doi.org/10.1007/978-3-540-34469-8_21>) |

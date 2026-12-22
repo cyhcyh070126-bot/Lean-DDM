@@ -57,6 +57,7 @@ function check(file, source) {
   });
   rest.split("\n").forEach((line, i) => {
     if (line.includes("$")) fail(i+1,"unpaired dollar sign");
+    if ((line.match(/`/g)||[]).length % 2) fail(i+1,"unpaired inline backtick");
     for (const match of line.matchAll(/`([^`]+)`/g)) {
       if (/\]\(|^\d+(?:\.\d+)* and [A-Z]/.test(match[1])) {
         fail(i+1,"a code span may be swallowing a reference");

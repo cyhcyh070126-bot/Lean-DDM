@@ -10,6 +10,8 @@ on:
       - 'References/newton_graph.csv'
       - 'References/check_parallel.py'
       - 'References/parallel_graph.csv'
+      - 'References/Columns/**'
+      - 'Visualization/source_revision.py'
       - 'References/check_weighted.py'
       - 'References/weighted_graph.csv'
       - 'References/check_models.py'
@@ -86,6 +88,8 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      - name: Verify the source commit used in both proof viewers
+        run: python3 Visualization/source_revision.py
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:
           auto-config: 'false'

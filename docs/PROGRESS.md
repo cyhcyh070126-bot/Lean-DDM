@@ -1,5 +1,14 @@
 # Lean-DDM research log
 
+## 2026-12-22 · Audit of proof links and cut selection
+
+- Recompiled [ColumnCut](../References/Columns/ColumnCut.lean) and ran the independent Lean replay. The export still has 128 declarations and 38 named theorems with 52 direct proof references between them. The axiom check found only `propext`, `Classical.choice` and `Quot.sound`. No mathematical statement or proof changed.
+- The two graph viewers linked to a revision that predated this module. All 38 of its line links led to a missing file. Both viewers now share a [source revision](../Visualization/source-revision.json). The [Git check](../Visualization/source_revision.py) matches 156 input files against that tree. Injecting a missing file, a different blob and an outdated digest into the checks produced the expected failures.
+- Fixed nine truncated statements and three proof fields that included neighboring fields. In Chromium, selecting each of the 2,554 source points in each viewer returned its expected name, excerpt and GitHub line link. The phone canvas now paints the entire last pixel row on reset. The browser test checks opacity as well as the restored image.
+- [Exact enumeration](../References/Columns/check_selector.py) compared the resistance bracket with 461,322 candidate gains in 179,604 chain configurations. Two cuts tied in 6,074 configurations. For 242,757 small cost tables, the marked-column rule returned a minimizer and the interval recovered every tie. The numerical checks supplement the [general proofs](../References/Columns/Proofs.md).
+- Rechecked the plotted numbers and the six grid plates against the existing experiments. Added verification of the figure book's table of contents, navigation, captions and link destinations to CI. [Publisher corrections](LiteratureSurvey.md#publisher-corrections) cover two damaged titles, two missing chapter years and one author. The [column source comparison](../References/Columns/Sources.md) now renders the section locator correctly.
+- The source audit checks addresses, proof exports and selected passages. It does not settle priority or supply a passage-level review of every bibliographic record. The next mathematical check is whether a proposed finite element assembly satisfies the sign and grounding conditions required for monotone local solves.
+
 ## 2026-12-22 · Grid results in the full proof graph
 
 - Recompiled and replayed [ColumnCut](../References/Columns/ColumnCut.lean) with Lean 4.36.0. The export matches 128 declarations and 38 named theorems. The axiom audit found only `propext`, `Classical.choice` and `Quot.sound`. No statement or proof changed in this update.

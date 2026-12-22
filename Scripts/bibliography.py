@@ -7,6 +7,20 @@ import re
 pattern = r"Schwarz|domain decomposition|alternating projection|dirichlet.neumann|neumann.neumann|subspace correction"
 
 
+def publication_fields(doi, title, year):
+    """Apply publisher readings to specific damaged fields in the DOI snapshots."""
+    # Publisher records and the raw register are linked in docs/LiteratureSurvey.md.
+    if doi == "10.1007/bf01396415" and title == "Mixed finite elements in ?3":
+        title = "Mixed finite elements in ℝ³"
+    if doi == "10.1007/bf01410102":
+        title = title.replace("element ? Capacitance", "element — Capacitance")
+    if not year and doi == "10.1007/3-540-34596-5_1":
+        year = 2006
+    if not year and doi == "10.1007/978-3-540-34469-8_21":
+        year = 2007
+    return title, year
+
+
 def bibliography(groups, refs, bib, records):
     def esc(s):
         return str(s).replace("|", "&#124;").replace("\n", " ").replace("[", r"\[").replace("]", r"\]")

@@ -2,11 +2,13 @@
 from __future__ import annotations
 import csv
 from foundations import checked_routes
+from source_revision import revision
 import hashlib
 import json
 import math
 from pathlib import Path
 import random
+import re
 from collections import Counter, defaultdict
 from graphlib import TopologicalSorter
 
@@ -151,17 +153,30 @@ def excerpt(row,location,cache):
         cache[path]=(HERE.parent/path).read_text(encoding='utf8').splitlines()
     lines=cache[path]
     assert 1<=line<=len(lines) and row['id'].split('.')[-1] in lines[line-1],(path,line,row['id'])
-    # Excerpts are slices of source text, never reconstructed propositions.
-    if row['id'].startswith('DDM.Probes.Game.Split.'):
-        # Lean projections point at the corresponding structure field.
-        return lines[line-1].strip()
-    result=[]
-    for entry in lines[line-1:line+14]:
-        if result and not entry.strip():break
-        if entry.startswith(chr(96)*3):break
-        result.append(entry.rstrip())
-        if ':=' in entry and not '(by' in entry and not entry.strip().startswith('let '):break
-    return '\n'.join(result)[:1550]
+    # Treat a projection as a field only when the source line is a field.
+    # Split also has ordinary theorems in the same namespace.
+    first = lines[line - 1].strip()
+    if first.startswith(row['id'].split('.')[-1] + ' :'):
+        return first
+    assert first.startswith(('theorem ', 'private theorem ', 'instance ')), (path, line)
+    result = []
+    depth = 0
+    for k in range(line - 1, len(lines)):
+        entry = lines[k].rstrip()
+        # Never run into the next declaration or silently cut off a conclusion.
+        if entry.startswith(chr(96)*3) or (result and entry and not entry[0].isspace()):
+            break
+        result.append(entry)
+        # An assignment in a binder or a local let is part of the statement.
+        for match in re.finditer(r'[(){}\[\]]|:=', entry.split('--', 1)[0]):
+            token = match.group()
+            if token == ':=':
+                if not depth and not re.search(r'\blet\b', entry[:match.start()]):
+                    return '\n'.join(result)
+            else:
+                depth += 1 if token in '([{' else -1
+                assert depth >= 0, (path, k + 1, entry)
+    raise ValueError(f"Incomplete Lean source excerpt for {row['id']} at {path}:{line}")
 
 def build():
     rng=random.Random(7628)
@@ -314,6 +329,7 @@ def build():
        counts={k:len(v) for k,v in output.items() if k!='h'},spine=trunk,
        focus=[dict(module=s['m'],declaration=decl[r['id']][0],file=s['src'],
                    line=decl[r['id']][2],level=s['d']) for r in stops for s in [nodes[r['mod']]]])
+    output['revision'] = manifest['source_revision'] = revision(manifest['source_inputs'])
     return output,manifest
 
 if __name__=='__main__':

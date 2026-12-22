@@ -23,7 +23,7 @@ The [desktop SVG](../assets/readme/proof-graph.svg) and [phone SVG](../assets/re
 
 The film starts from the same view as the PDF and turns once in 20 seconds at 60 fps. The 29 labels move up and down with their modules. They stay horizontal and keep their order on either side. When two labels approach each other, both shift to leave room for the text. All 2,554 theorem points remain in the scene throughout the turn. Depth helps separate branches on screen and has no mathematical meaning.
 
-Open the downloaded HTML file in a browser. Drag the graph or move the slider to change the viewing angle. Select a topic for a representative theorem, a small point for a specific theorem or a module for its theorem list. **Find a theorem** searches the names. Choose **Browse companion theorems** to restrict the list to 205 proofs. Search `ColumnCut.` for the 38 grid results. In a detail panel, follow direct proof inputs or the later proofs that use the result. These links cover source points only. The full explorer also exposes types, definitions and helper declarations. The excerpts work offline. **Open source on GitHub** requires repository access. **Front view** restores the camera position of the PDF.
+Open the downloaded HTML file in a browser. Drag the graph or move the slider to change the viewing angle. Select a topic for a representative theorem, a small point for a specific theorem or a module for its theorem list. **Find a theorem** searches the names. Choose **Browse companion theorems** to restrict the list to 205 proofs. Search `ColumnCut.` for the 38 grid results. In a detail panel, follow direct proof inputs or the later proofs that use the result. These links cover source points only. The full explorer also exposes types, definitions and helper declarations. The excerpts work offline. Every explicit theorem includes the conclusion through the proof delimiter. A projection shows just its own structure field. **Open source on GitHub** requires repository access. **Front view** restores the camera position of the PDF.
 
 ### Other layouts
 
@@ -148,6 +148,8 @@ The left solve takes the current trace, the right solve takes its return value, 
 
 First run the [Lean build and replay checks](../Verification/README.md) for the affected exports. Regenerate the declaration and reference tables, check every new source anchor and update the result statements, formulas, counts and figure captions. Recompute any experiment whose assumptions, inputs or outputs changed. Treat a missing module or an outdated count as a failed release check.
 
+Commit the verified Lean sources and embedded chapters before rendering. In a Git checkout the renderer checks each file against the committed tree and records a shared [source revision](source-revision.json) for the two viewers. A source archive reuses its stored revision.
+
 Use the rendering dependencies below, including Sharp, ReportLab and Playwright, plus PyMuPDF 1.27.2.3 and pdfplumber 0.11.9. From the repository root run
 
 ```sh
@@ -161,7 +163,7 @@ python Visualization/refresh.py book "$(git rev-parse HEAD)"
 python Visualization/refresh.py check
 ```
 
-Commit the rebuilt book and its revision pin, then push the two commits together. The [documentation check](../Scripts/check_readme.py) rebuilds the graph in memory and compares the Lean inputs, render records, poster and media digests and the figure book's plate fingerprint. It runs on changes to Lean files. These checks detect stale tracked files. They do not establish the correctness of a proof or rerender video on CI.
+Commit the rebuilt book and its revision pin, then push the two commits together. The [Git check](source_revision.py) verifies the source pin in the full-history Lean job. The figure job compares the table of contents, plate titles, captions and links against the [book inventory](plates.txt). The [documentation check](../Scripts/check_readme.py) rebuilds the graph in memory and compares the Lean inputs, render records, poster and media digests and the figure book's plate fingerprint. It runs on changes to Lean files. These checks detect stale tracked files. They do not establish the correctness of a proof or rerender video on CI.
 
 Chapter exports under `References/` use `*_graph.csv` and a Lean file named for the root namespace in the same folder. Each explicit theorem must have a unique local name in the export. The source check fails on missing or ambiguous matches. Extend the reader for a different naming scheme. Changes to topic labels, reviewed totals or root modules also require updating the corresponding tests and text.
 

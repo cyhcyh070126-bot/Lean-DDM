@@ -3,6 +3,7 @@ from functools import lru_cache
 from hashlib import sha256
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+import subprocess
 import sys
 import json
 import re
@@ -36,12 +37,25 @@ def anchors(path):
     return ids
 
 
+LINK_PATTERN = r'\]\((<[^>]*>|[^)\s]+)\)|(?:href|src|srcset)="([^"]+)"'
+
+def markdown_files():
+    if (ROOT / ".git").exists():
+        files = subprocess.check_output(
+            ["git", "ls-files", "-z", "--", "*.md"], cwd=ROOT
+        ).decode("utf8").rstrip("\0").split("\0")
+    else:
+        files = [p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.md")
+                 if not p.relative_to(ROOT).parts[0].startswith(".")
+                 and "node_modules" not in p.parts]
+    assert "README.md" in files and "References/Columns/Proofs.md" in files
+    return [ROOT / name for name in files]
+
+
 def links(page):
-    # Only the inline links and raw HTML used on the index pages are needed.
-    pattern = r'\]\(([^)\s]+)\)|(?:href|src|srcset)="([^"]+)"'
-    for match in re.finditer(pattern, prose(page)):
+    for match in re.finditer(LINK_PATTERN, prose(page)):
         ref = match[1] or match[2]
-        url = urlsplit(ref)
+        url = urlsplit(ref.strip("<>"))
         if url.scheme or url.netloc:
             continue
         target = (page.parent / unquote(url.path)).resolve() if url.path else page
@@ -49,6 +63,9 @@ def links(page):
         tag = unquote(url.fragment)
         if re.fullmatch(r"L\d+", tag):
             assert 0 < int(tag[1:]) <= len(read(target).splitlines()), (page, ref)
+        elif re.fullmatch(r"L\d+-L\d+", tag):
+            lo, hi = map(int, tag[1:].split("-L"))
+            assert 1 <= lo <= hi <= len(read(target).splitlines()), (page, ref)
         elif tag:
             assert tag in anchors(target), (page, ref)
         yield target
@@ -86,8 +103,8 @@ def check_rotation(path, counts, mobile):
 def check():
     if not __debug__:
         raise RuntimeError("Enable Python assertions.")
-    files = ["README.md", "docs/README.md", "docs/Foundations.md", "docs/FIGURES.md", "Proofs.md", "Visualization/README.md", "Supplements/Atlas/Paths.md"]
-    targets = [ref for name in files for ref in links(ROOT / name)]
+    files = markdown_files()
+    targets = [ref for page in files for ref in links(page)]
     gallery = set(links(ROOT / "docs/FIGURES.md"))
     for folder in ["References/Figures", "References/Columns", "assets/readme", "Experiments", "Supplements", "Visualization/Website"]:
         for path in (ROOT / folder).rglob("*"):

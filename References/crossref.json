@@ -62,7 +62,7 @@
       "venue": "Numerical Linear Algebra with Applications",
       "authors": [
         "Martin J. Gander",
-        "Fr�d�ric Nataf"
+        "Frédéric Nataf"
       ],
       "year": 2000,
       "pages": "505-526",
@@ -397,7 +397,7 @@
       "authors": [
         "Jan Vierendeels"
       ],
-      "year": null,
+      "year": 2006,
       "pages": "1-18",
       "kind": "book-chapter"
     },
@@ -831,7 +831,7 @@
         "Achim Schädle",
         "Lin Zschiedrich"
       ],
-      "year": null,
+      "year": 2007,
       "pages": "205-212",
       "kind": "book-chapter"
     },
@@ -1132,7 +1132,7 @@
     },
     {
       "doi": "10.1007/bf01396415",
-      "title": "Mixed finite elements in ?3",
+      "title": "Mixed finite elements in ℝ³",
       "venue": "Numerische Mathematik",
       "authors": [
         "J. C. Nedelec"
@@ -1212,7 +1212,7 @@
     },
     {
       "doi": "10.1007/bf01410102",
-      "title": "A finite element ? Capacitance method for elliptic problems on regions partitioned into subregions",
+      "title": "A finite element — Capacitance method for elliptic problems on regions partitioned into subregions",
       "venue": "Numerische Mathematik",
       "authors": [
         "M. Dryja"

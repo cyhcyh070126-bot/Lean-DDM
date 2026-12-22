@@ -7,7 +7,8 @@ import re
 import subprocess
 import sys
 
-from build import HERE, build, sha
+from build import HERE, build, sha, sources, table
+from source_revision import pin_head
 
 ROOT = HERE.parent
 LOCK = HERE / "render-lock.json"
@@ -73,6 +74,7 @@ def verify_book():
 
 def render():
     py = sys.executable
+    pin_head(sources({r["module"]: r for r in table("locations.csv")}))
     run(py, "build.py")
     run(py, "single.py")
     run(py, "../Scripts/foundations.py", "--write")

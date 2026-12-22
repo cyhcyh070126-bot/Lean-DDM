@@ -10,7 +10,9 @@ The [companion register](../References/Companions.md) explains the direct refere
 
 The [source audit](../References/ClaimAudit.md) matches both exports to their actual source lines. Run `python References/check_passages.py` from the root. With the pinned core built, run `lake env python References/check_field.py` to elaborate [the stopping calculation](../References/FieldStop.lean) and check its [separate direct dependencies](../References/field_graph.csv). For the [Schur extension](../References/SchurAudit.md), use `python References/check_schur_notes.py` and `lake env python References/check_schur.py`. Both exports feed the joint graph. The parallel replay also checks [the grid extension](../References/Columns/replay.py). Follow the [graph and figure refresh](../Visualization/README.md#refresh-after-a-lean-change) after each verified change.
 
-## Rebuild all 193 modules
+## Rebuild the 193 Atlas and reaction modules
+
+These two layers account for 193 of the 217 modules in the graph. The other 24 come from 23 companion files and the [column-cut chapter](../References/Columns/Proofs.md). Run the [complete sequence](../README.md#lean-and-the-proof-graph) to cover all four groups. In a full Git checkout, `python Visualization/source_revision.py` checks the two offline viewers against the actual files at the linked commit.
 
 [Scientific review](../docs/ScientificReview.md) · [Statement register](Proofs.csv) · [Check the 76 derivation records](../Blueprint/Origins.md#check-the-tables) · [Direct dependencies](../Supplements/Atlas/dependencies.csv)
 

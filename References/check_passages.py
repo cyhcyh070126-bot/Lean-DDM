@@ -11,7 +11,7 @@ import sys
 
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / "Scripts"))
-from bibliography import pattern
+from bibliography import pattern, publication_fields
 
 
 def data(rel):
@@ -44,6 +44,9 @@ def titles(write):
     }
     graph = data("References/history.json")
     metadata = rows("References/doi_registry.csv")
+    for row in metadata:
+        title, year = publication_fields(row["doi"], row["title"], row["issued_year"])
+        row.update(title=title, issued_year=str(year))
     ids = set(graph["nodes"])
     assert ids == {r["doi"] for r in metadata if r["citation_graph"] == "1"}
     table = [["doi", "year", "title", "original_match", "additional_topics"]]

@@ -1,6 +1,6 @@
 """Check the source line and category of every labeled theorem point."""
 import csv
-from build import nested
+from build import build, nested
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
@@ -85,6 +85,29 @@ def classify():
     return points, count
 
 
+def check_excerpts(points):
+    graph, _ = build()
+    reviewed = set()
+    for index, excerpt in graph["snippets"].items():
+        name, module, line, kind = graph["decl"][index]
+        src = ROOT / graph["nodes"][module]["src"]
+        assert points[src, line] == name and kind == "theorem", name
+        reviewed.add((src, line))
+        source = lines(src)
+        first = source[line - 1].strip()
+        if first.startswith(("theorem ", "private theorem ", "instance ")):
+            # No line or character cap, no first-line-only treatment for namespace members.
+            last = excerpt.splitlines()[-1]
+            assert ":=" in last and "let " not in last.split(":=", 1)[0], name
+            end = line + len(excerpt.splitlines()) - 1
+            assert excerpt == "\n".join(s.rstrip() for s in source[line - 1:end]), name
+        else:
+            # A single proof-field projection must not absorb its neighbors.
+            assert first.startswith(name.split(".")[-1] + " :") and first == excerpt, name
+    assert reviewed == set(points)
+    return graph["revision"]
+
+
 def check_labels(points):
     table = (HERE / "README.md").read_text(encoding="utf8").split(
         "## Theory labels", 1)[1].split("## Follow a proof", 1)[0]
@@ -99,4 +122,5 @@ if __name__ == "__main__":
         raise RuntimeError("Enable assertions to check the source locations")
     points, counts = classify()
     check_labels(points)
+    print('Checked all excerpts against source files pinned at', check_excerpts(points))
     print(len(points), "source positions and 29 label targets checked", counts)

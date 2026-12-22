@@ -151,7 +151,7 @@ function detail(j,caption){
   show(false,caption||M[m].m);
   $('name').textContent=id;
   $('snippet').textContent=D.snippets[j];
-  $('source').href='https://github.com/cyhcyh070126-bot/Lean-DDM/blob/af06610a74b26b41331a697b9f7e6956d39a9f58/'+src+(src.endsWith('.md')?'?plain=1':'')+'#L'+n;
+  $('source').href='https://github.com/cyhcyh070126-bot/Lean-DDM/blob/'+D.revision+'/'+src+(src.endsWith('.md')?'?plain=1':'')+'#L'+n;
   $('more').textContent='More in '+M[m].m;
   $('more').onclick=()=>search(m);
   const area=$('proofs');
