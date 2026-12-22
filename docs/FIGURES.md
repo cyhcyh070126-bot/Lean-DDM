@@ -14,6 +14,8 @@ The [shared style](../Visualization/typography.py) sets text sizes relative to t
 
 To regenerate these figures, install the regular, italic, bold and bold italic faces of Times New Roman. The repository contains no font files. On machines without this family the in-memory numerical checks may use Liberation Serif or STIX General. The [checks on the published artwork](FigureAudit.md#numerical-figure-typography) inspect the actual SVG and PDF files.
 
+At viewport widths up to 620 pixels the README stacks three figures vertically. [First exchange](../assets/readme/first-exchange-mobile.svg) · [Reaction bounds](../assets/readme/reaction-bounds-mobile.svg) · [Material comparison](../assets/readme/material-catalogue-mobile.svg). The [layout script](../Visualization/mobile_figures.py) reuses the original SVG paths. It repeats the material column beside both halves of the table. Run `python Visualization/mobile_figures.py --write` after updating those figures and omit `--write` to check the saved layouts.
+
 ## Common-mesh comparisons
 
 The [eight-page PDF](../assets/readme/poisson-figures.pdf?raw=1) follows Figures 1–6, 8 and 9 in the [proof companion](../Proofs.md). Figure 7 concerns a different problem, the [thin-overlap stopping test](../Experiments/Figures/stopping.svg).

@@ -33,7 +33,14 @@ For overlapping strips, the bound depends on the width of the overlap. For a lea
 
 Partition a domain into two parts. Each local solver takes boundary data and returns a quantity that the other solver needs. The choice of that quantity changes the error equation.
 
-[![A unit trace error falls to four ninths after two overlapping solves. On a split rod the raw update reverses the sign and doubles the error.](Experiments/Figures/first_exchange.svg)](docs/Results.md#the-model)
+<p align="center">
+  <a href="docs/Results.md#the-model">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="assets/readme/first-exchange-mobile.svg">
+      <img src="Experiments/Figures/first_exchange.svg" alt="A unit trace error falls to four ninths after two overlapping solves. On a split rod the raw update reverses the sign and doubles the error.">
+    </picture>
+  </a>
+</p>
 
 **(a) Overlapping Schwarz.** The shaded strip marks the overlap. On $[0,2]$, take the left interval to end at $6/5$ and the right interval to start at $4/5$. For the one-dimensional Poisson problem, the difference of two solutions with the same source is affine. Each transfer multiplies the trace error by $2/3$, so a complete sweep multiplies it by $4/9$.
 
@@ -52,7 +59,7 @@ Partition a domain into two parts. Each local solver takes boundary data and ret
 
 ## When can Schwarz iteration stop?
 
-For the Laplace equation on $[0,L]\times[0,H]$, split the horizontal interval into $[0,a]$ and $[b,L]$, where $0<b<a<L$ and $H>0$. Assume compatible Dirichlet data, an exact global solution and exact sequential local solves with a compatible initial trace.
+For the Laplace equation on $[0,L]\times[0,H]$, split the horizontal interval into $[0,a]$ and $[b,L]$, where $0\lt b\lt a\lt L$ and $H\gt 0$. Assume compatible Dirichlet data, an exact global solution and exact sequential local solves with a compatible initial trace.
 
 Let $D_n$ bound the change of the left trace at $x=a$ between sweeps $n$ and $n+1$ **at every height**. Write $E_n$ for the larger of the two maximum absolute field errors against the global solution. For each integer $k\geq0$, the [Lean certificate](DDM/Stopping.lean#L34) gives
 
@@ -65,7 +72,7 @@ Thus $D_n\leq(1-q)\tau$ is sufficient for $E_n\leq\tau$. When the overlap shrink
 
 ### What can exact reactions tell us?
 
-Consider a linear system $Ax=f$ on a finite-dimensional real vector space $V$ with fixed known load $f$. Assume a known symmetric positive definite reference $B$ and allow **every** symmetric stiffness satisfying $B\preceq A\preceq q^2B$. Here $q>1$ measures stiffness uncertainty. Define
+Consider a linear system $Ax=f$ on a finite-dimensional real vector space $V$ with fixed known load $f$. Assume a known symmetric positive definite reference $B$ and allow **every** symmetric stiffness satisfying $B\preceq A\preceq q^2B$. Here $q\gt 1$ measures stiffness uncertainty. Define
 
 ```math
 \begin{gathered}t=\frac{q-1}{q+1},\\[2pt]
@@ -101,7 +108,14 @@ Read each row from left to right. The global solution and the reconstruction sha
 
 We trained five DeepONets to predict the left subdomain’s nodal reactions from seven interface displacements. The right subdomain has ten free trace nodes. Linear interpolation sends displacements to that grid and the transpose returns the reactions. Each nominal run reached an update below $10^{-11}$. After a material change, all five frozen traces exceeded the squared energy tolerance $10^{-3}$. One exact reaction at each trace certified the failure and supplied the data for a correction.
 
-[![For all five seeds the original error interval lies above tolerance and the corrected upper bound lies below it. A separate experiment tracks the compliance interval.](assets/readme/reaction-bounds.svg)](assets/readme/reaction-bounds.pdf?raw=1)
+<p align="center">
+  <a href="assets/readme/reaction-bounds.pdf?raw=1">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="assets/readme/reaction-bounds-mobile.svg">
+      <img src="assets/readme/reaction-bounds.svg" alt="For all five seeds the original error interval lies above tolerance and the corrected upper bound lies below it. A separate experiment tracks the compliance interval.">
+    </picture>
+  </a>
+</p>
 
 **How to read the test.** In (a) the circles and squares mark nodes on the same interface, offset slightly for visibility. Panel (b) compares the trial and corrected traces for training seed 617 with the target FE solution.
 
@@ -113,7 +127,14 @@ In **(c)** each orange interval bounds the squared energy error of the original 
 
 **How often can the bound certify success?** A second test pairs 16 materials with seven starting traces. For each pair, both corrections use the same measured response and one additional reference solve after a shared load solve. The conditioned correction uses the measurement to tighten the stiffness bounds.
 
-[![Seven starts on sixteen materials. The reference bound certifies three corrections. The conditioned bound certifies all 112.](assets/readme/material-catalogue.svg)](assets/readme/material-catalogue.pdf?raw=1)
+<p align="center">
+  <a href="assets/readme/material-catalogue.pdf?raw=1">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="assets/readme/material-catalogue-mobile.svg">
+      <img src="assets/readme/material-catalogue.svg" alt="Seven starts on sixteen materials. The reference bound certifies three corrections. The conditioned bound certifies all 112.">
+    </picture>
+  </a>
+</p>
 
 **Reading one cell.** Dark quadrants have diffusivity 2 and white quadrants have diffusivity $1/2$. Columns 617–621 use learned traces, FE uses the nominal FE solution and Ref. uses a scaled reference solve. Each number is an **upper bound** on the squared energy error, rounded up in units of $10^{-6}$. The tolerance is 1,000 in these units.
 

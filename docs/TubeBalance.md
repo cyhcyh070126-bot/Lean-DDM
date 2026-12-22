@@ -19,7 +19,7 @@ b(x)=\frac{\|f_i(x)+f_o(x)\|_2}{\|f_i(x)\|_2+\|f_o(x)\|_2}.
 
 The two FE Dirichlet solves impose the **same** $x$ and use zero interior initial guesses. Map the inner and outer reactions to a common coordinate order, zero the constrained components and take Euclidean norms over the remaining entries. The diagnostic needs no reference displacement, stored FE reaction or joined solve. Each force check costs two additional FE solves.
 
-At the zero starting trace the code skips the relative stopping decision. For nonzero $x$ it stops at the first $d(x)<10^{-7}$. For positive denominator $0\le b(x)\le1$ by the triangle inequality and $b(x)=0$ exactly at equilibrium. If both reactions vanish, the ratio is undefined and the code refuses to report it. This is a force diagnostic on the specified mesh. It supplies no mesh-independent displacement bound. In particular, $d$ measures the **unrelaxed map defect**, which can differ from the change between successive accelerated iterates.
+At the zero starting trace the code skips the relative stopping decision. For nonzero $x$ it stops at the first $d(x)\lt 10^{-7}$. For positive denominator $0\le b(x)\le1$ by the triangle inequality and $b(x)=0$ exactly at equilibrium. If both reactions vanish, the ratio is undefined and the code refuses to report it. This is a force diagnostic on the specified mesh. It supplies no mesh-independent displacement bound. In particular, $d$ measures the **unrelaxed map defect**, which can differ from the change between successive accelerated iterates.
 
 | Method | First crossing | Trace defect $d$ | Imbalance $b$ | Reference-scaled FE imbalance |
 | --- | ---: | ---: | ---: | ---: |
