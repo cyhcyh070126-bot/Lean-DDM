@@ -1,5 +1,7 @@
 # Literature survey and formalization choices
 
+The [edition review](../References/EditionNotes.md) records pagination conflicts, the mechanics correction and fourteen further source files. Follow [the Robin calculation](../References/RobinBand.md) from the exact symbol to unequal perturbations. For learned solvers, distinguish [estimating a fixed map](../References/PowerTests.md) from [certifying a map selected on the probes](../References/ProbeCoverage.md).
+
 [Passage comparisons and publisher updates](ScientificReview.md#literature-and-scope) · [DOI register](../References/doi_registry.csv) · [Lean statements](../Verification/Proofs.csv)
 
 ## What the references support
@@ -70,7 +72,7 @@ The [specialization and proof](../Supplements/Recovery/README.md) include a sing
 | 2002 | [Xu and Zikatanov, JAMS 15, 573–597](https://doi.org/10.1090/S0894-0347-02-00398-3), bibliography and abstract, with [Zhang, Corollary 4.21](https://lsec.cc.ac.cn/~zhangcs/pub/course2023/mgnote.pdf#page=130) for the precise formula | The [exact identity](../DDM/XZ.lean#L333) constructs the optimal splitting. The [inexact proof](../Proofs.md?plain=1#L8045) requires the local validity conditions. Compare [Zhang, Theorem 4.17](https://lsec.cc.ac.cn/~zhangcs/pub/course2023/mgnote.pdf#page=128) and the [2002 passage notes](../Supplements/Recovery/Sources.md). |
 | 2003 | [Dohrmann on constrained energy minimization](https://doi.org/10.1137/S1064827502412887), bibliography | The [spectral comparison](../Proofs.md?plain=1#L2206) treats complementary projections. A [dimension check](../References/ClaimAudit.md#floating-subdomains-and-the-unit-eigenvalue) limits what follows at eigenvalue one. This leaves general coarse-space and scaling estimates open. |
 | 2005 | [Toselli and Widlund](https://doi.org/10.1007/b137868), [Chapter 2, p. 40](https://link.springer.com/chapter/10.1007/3-540-26662-3_2), Assumption 2.2 | Our constant C bounds the sum of squared norms in a common energy space. Inexact solves, strengthened Cauchy–Schwarz and uniform mesh constants are separate assumptions. |
-| 2006 | [Gander on optimized Schwarz](https://doi.org/10.1137/S0036142903425409), bibliographic lead | A scalar reflection over a mode interval supplies a tractable minimax test. |
+| 2006 | [Gander on optimized Schwarz](https://doi.org/10.1137/S0036142903425409), Theorem 4.4 | [The zero-overlap branch](../References/RobinBand.md) covers a finite band. [Unequal error budgets](../References/ModeBudget.md) can change the optimal parameter. |
 | 2007 | [Bauschke, Deutsch and Hundal, Theorem 1.4 and §4](https://arxiv.org/abs/0710.2387) | The publication distinguishes a correct rate conclusion from errors in an earlier proof. [Obstruction](../DDM/Obstruction.lean) formalizes the second obstruction. |
 | 2008 | [Gander, ETNA 31, 228–255](https://etna.ricam.oeaw.ac.at/volumes/2001-2010/vol31/abstract.php?pages=228-255), [§3 and Fig. 3.1](https://etna.ricam.oeaw.ac.at/vol.31.2008/pp228-255.dir/pp228-255.pdf#page=8) | Compare boundary data, overlap, update schedules and the sequential Robin convention. |
 

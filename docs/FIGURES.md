@@ -1,5 +1,7 @@
 # Lean-DDM figures
 
+[Six analytical examples](../References/Figures/README.md) · [Trace and penalty](../References/Figures/increments.svg) · [Robin transmission](../References/Figures/transmission.svg) · [Power and directional tests](../References/Figures/sampling.svg) · [Three-page vector PDF](../References/Figures/examples.pdf?raw=1)
+
 [Eight Poisson comparisons (PDF)](../assets/readme/poisson-figures.pdf?raw=1) · [Seven solver figures (PDF)](../assets/readme/solver-figures.pdf?raw=1) · [Figure checks](FigureAudit.md) · [Reproduction](#reproduce-the-numerical-figures) · [Home](../README.md) · [Proofs and derivations](../Proofs.md) · [3D films](../Visualization/README.md) · [Figure scripts](../Experiments/Figures/README.md)
 
 [Nonmatching grids and reaction bounds (PDF)](../assets/readme/reaction-bounds.pdf?raw=1) · [Material comparison (PDF)](../assets/readme/material-catalogue.pdf?raw=1)

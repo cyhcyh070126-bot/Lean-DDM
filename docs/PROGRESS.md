@@ -1,5 +1,13 @@
 # Lean-DDM research log
 
+## 2026-12-22 · Transmission and operator tests
+
+- Reconstructed the finite-band branch of Gander (2006), Theorem 4.4 from the symbol. Proved the shared-parameter criterion for unequal errors and checked a two-mode expansion witness.
+- Reworked the power objectives in two learned domain decomposition papers as a joint probability statement. Assumed positive failure probability. Handled zero power norms, dependence across powers and an explicit order of limits.
+- Proved the directional coverage equivalence on a real Hilbert space and a measurable event for testing all linear maps at once. Cell geometry and probability lower bounds remain inputs.
+- The [eight added modules](../References/Companions.md) contain 60 explicit theorems. Local strict compilation, axiom screening and independent replay passed with Lean 4.36.0. The direct graph also retains generated declarations. The release graph remains separately versioned.
+- The [edition notes](../References/EditionNotes.md) compare fourteen additional fingerprinted files. The [figure checks](../References/Figures/check.py) passed on five tables, 2,029 plotted vertices and three vector pages. Next, reconcile the older subject bibliography with the DOI index and examine the nonlinear restriction step. No priority claim is made.
+
 ## 2026-12-22 · Strict ceiling for the four-piece chain
 
 - The [Schur review](../References/SchurAudit.md) classifies 125 theorem locations into 24 disjoint groups. Eight source editions were checked locally against [the fingerprints](../References/schur_sources.csv). The groups identify relevant passages, local algebra and family-specific constructions separately.

@@ -6,6 +6,8 @@ on:
       - '**.lean'
       - 'References/check_field.py'
       - 'References/check_schur.py'
+      - 'References/check_models.py'
+      - 'References/model_graph.csv'
       - 'References/schur_graph.csv'
       - 'References/check_chain.py'
       - 'References/field_graph.csv'
@@ -93,6 +95,8 @@ jobs:
         run: lake env python3 References/check_field.py
       - name: Replay the Schur supplement and its strict ceiling result
         run: lake env python3 References/check_schur.py
+      - name: Replay Robin transmission, random power tests and common sample bounds
+        run: lake env python3 References/check_models.py
       - name: Audit the kernel and independently replay each module
         run: |
           lake env lean Scripts/Audit.lean

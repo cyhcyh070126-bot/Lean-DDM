@@ -67,7 +67,34 @@ Each result below identifies what a solver can infer from a particular measureme
 
 **How much can a stiffness penalty improve a residual bound?** In a [four-piece spring chain](References/SchurAudit.md), increasing the penalty strictly improves the best coefficient $s$ in the inequality relating squared energy error to squared residual, $s E^2\le \lVert r\rVert_2^2$. The coefficient has a strict ceiling of $4-\sqrt{40/3}\approx 0.34852$. The proof fixes the mesh, units and stiffness family.
 
-**How the proofs connect.** At a shared cut, [force balance](DDM/Interface.lean#L26) and the [fixed-point identity](DDM/Interface.lean#L46) establish that an [exact fixed point](DDM/Interface.lean#L55) solves the interface equation. The [next proof](DDM/Interface.lean#L60) combines that result with Schur elimination to recover the original block equations. These links appear in the Lean proof terms.
+### Choosing a transmission parameter
+
+**A parameter that is optimal for the exact solver can amplify error after a local replacement.** Consider two uncoupled modes with impedances $t_1=1$ and $t_2=16$. A return crosses the interface twice. At each pass the deviation from scalar reflection has Lipschitz constant at most $\varepsilon_i$. The sharp worst-case return factor is
+
+```math
+Q(p)=\max_{i=1,2}
+\left(\left|\frac{p-t_i}{p+t_i}\right|+\varepsilon_i\right)^2,\qquad p>0.
+```
+
+![Exact reflection curves have their best common parameter at four. With a defect on impedance one the optimum is two and the original choice can amplify errors.](References/Figures/transmission.svg)
+
+Read the **higher curve** at each parameter. With exact reflections the minimum is $9/25$ at $p=4$. With budgets $4/9$ and zero, the old choice permits $(47/45)^2>1$. The new minimum is $49/81$ at $p=2$. The [finite-band derivation](References/RobinBand.md) starts from Gander's transmission symbol. The [common-parameter theorem](References/ModeBudget.md) gives the admissible intervals and an explicit expanding example. The two modes are prescribed. A coupled neural network would need a separate argument.
+
+### What a finite set of tests can certify
+
+For a **fixed** linear error map, [two estimates based on the same random probes](References/PowerTests.md) approach the long-run growth rate in a specified order of limits. If the map is chosen after seeing the inputs, the [directional coverage criterion](References/ProbeCoverage.md) gives a different guarantee. Suppose every unit vector has absolute inner product at least $c>0$ with one of the unit probes $x_j$. Then every bounded linear map $A$ on that real Hilbert space satisfies
+
+```math
+\lVert A\rVert\le\frac{\max_j \lVert A x_j\rVert}{c}.
+```
+
+This condition is also necessary for that bound to hold for **all** such maps. In the [two-coordinate example](References/Figures/README.md#long-run-growth-and-a-finite-test), the largest measured value is 0.849 to three decimals, yet the operator norm is 1.2. The coverage factor $c=1/\sqrt{2}$ recovers the correct upper bound before rounding. No finite set of values alone gives the same guarantee for an unrestricted nonlinear operator.
+
+[All six panels and data](References/Figures/README.md) · [Vector PDF](References/Figures/examples.pdf?raw=1) · [Source editions](References/EditionNotes.md) · [Proof register](References/Companions.md)
+
+### How the interface proofs connect
+
+At a shared cut, [force balance](DDM/Interface.lean#L26) and the [fixed-point identity](DDM/Interface.lean#L46) establish that an [exact fixed point](DDM/Interface.lean#L55) solves the interface equation. The [next proof](DDM/Interface.lean#L60) combines that result with Schur elimination to recover the original block equations. These links appear in the Lean proof terms.
 
 [Eight paths through the proofs](docs/Foundations.md) · [Assumptions and derivations](docs/Results.md#what-is-proved) · [Proof paths for reaction measurements](Supplements/Probes/Paths.md)
 
@@ -283,7 +310,7 @@ In [suite C](docs/Results.md#nonlinear-interior-prediction), each method runs on
 
 Lean checks the mathematical implications under their stated assumptions. The [experiment scripts](docs/Results.md#numerical-checks) test particular meshes, loads and trained models. The Python solvers and trained networks have no end-to-end Lean verification. The [literature review](docs/LiteratureSurvey.md) records the origins of the results and the [research audit](docs/ScientificReview.md) discusses their limits.
 
-The [source audit](References/ClaimAudit.md) follows two routes from classical Schwarz theory to coupled solvers and compares the stopping tests in successive FE–NO preprints. Its [declaration index](References/coverage.csv) distinguishes derivations, comparisons and gaps. The [field increment check](References/field_graph.csv) and [Schur ceiling](References/schur_graph.csv) have separate dependency exports.
+The [source audit](References/ClaimAudit.md) follows two routes from classical Schwarz theory to coupled solvers and compares the stopping tests in successive FE–NO preprints. Its [declaration index](References/coverage.csv) distinguishes derivations, comparisons and gaps. The [companion register](References/Companions.md) tracks 74 further explicit theorems in ten files, including the field, Schur, transmission and sampling results. These have [separate dependency exports](References/companion_edges.csv) and are excluded from the opening graphic.
 
 The [joint graph](Visualization/README.md#reading-the-graph) groups **5,264 declarations** in **193 modules**. Of **22,177 direct references** between distinct declarations, those crossing module boundaries form **722 directed module pairs**. Types and proof bodies are tracked separately. The [**2,349 source locations**](Visualization/README.md#counting-the-theorem-points) marked by small dots comprise 2,335 explicit theorem declarations, 13 projections of proof fields and one instance. These counts describe the export and do not measure originality.
 
@@ -308,6 +335,8 @@ python References/check_passages.py
 lake env python References/check_field.py
 python References/check_schur_notes.py
 lake env python References/check_schur.py
+python References/check_review.py
+lake env python References/check_models.py
 ```
 
 The [kernel checks](Verification/README.md) cover the core and the supplementary modules. The audited axiom sets are contained in `propext`, `Classical.choice` and `Quot.sound`. The [CI runs](https://github.com/cyhcyh070126-bot/Lean-DDM/actions) report verification and experiment checks separately.

@@ -1,5 +1,9 @@
 # Build, audit, replay and regenerate
 
+## Check the transmission and sampling arguments
+
+The [companion register](../References/Companions.md) explains the direct references, including generated names. Run `python References/check_review.py` to check all ten source files against the three exports. Run `lake env python References/check_models.py` after the pinned cache and build to compile and replay the eight transmission and sampling modules. The [edition table](../References/editions.csv) is checked independently of the Lean graph. For the [six analytical panels](../References/Figures/README.md) use `python References/Figures/check.py` with pdfplumber 0.11.9.
+
 [Home](../README.md) · [Source snapshot](snapshot.json) · [Build log](build.txt) · [Replay log](replay.txt) · [Workflow](../.github/workflows/check.yml)
 
 ## Check the literature and stopping calculation

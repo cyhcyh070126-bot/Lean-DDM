@@ -1,5 +1,9 @@
 # Scientific review of Lean-DDM
 
+## Selection after sampling
+
+The [two power estimates](../References/PowerTests.md) share a sample stream for one fixed bounded linear map. Their convergence is an iterated limit. It supplies neither a finite training budget nor a guarantee after reusing those draws to select the map. The [uniform alternative](../References/ProbeCoverage.md) assumes a directional cover and proves that the same event works for every bounded linear map. Applications must establish coverage or a lower bound on every target cell mass. The [transmission example](../References/ModeBudget.md) also requires independent scalar modes and global Lipschitz defect bounds. None of these results certifies a fitted neural solver in this repository.
+
 [Overview](../README.md) · [Theorem statements](../Verification/Proofs.csv) · [Verification](../Verification/README.md) · [Reading index](../References/reading.json) · [DOI register](../References/doi_registry.csv)
 
 ## Adaptive measurements
