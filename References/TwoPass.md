@@ -58,8 +58,7 @@ Take integer endpoints and unit spacing. Let $H$ have diagonal 2 and adjacent en
 ```math
 (Te)_j=
 \begin{cases}
-(j/a)e_a & 1\le j\le m,\\
-((L-j)/(L-b))e_b & m<j<L.
+\dfrac{j}{a}e_a & 1\le j\le m,\\[4pt] \dfrac{L-j}{L-b}e_b & m<j<L.
 \end{cases}
 ```
 
