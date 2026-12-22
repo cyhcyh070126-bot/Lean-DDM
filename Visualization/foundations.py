@@ -120,6 +120,17 @@ ROUTES = [
          "For a single unrelaxed exchange with positive f, g and p, compare |p − g| with p + f."),
         ("UnpairedRobin.exceeds", "Test the geometric mean", "f = 1, g = 16, p = 4",
          "The rate is 12/5 for these two positive impedances. Sharing an eigenbasis does not force equal paired eigenvalues.")]),
+    ("Optimal cut · The first two updates", [
+        ("OptimalCut.step_left", "Reconstruct the left field", "(T e)ⱼ = (j/a) eₐ",
+         "The left subdomain retains the sites through m. Its artificial boundary takes the previous value at a."),
+        ("OptimalCut.pair_left", "Return across the overlap", "(T² e)ⱼ = q(j/b) eᵦ",
+         "After a second update the left field depends on the old value at b. The right field has the complementary slope."),
+        ("OptimalCut.gain_lower", "Attain both peaks", "G(m) ≤ ‖T²‖∞",
+         "The input equal to one at every interior site attains the left and right peaks at m and m+1."),
+        ("OptimalCut.exact_gain", "Identify the norm", "G(m) = ‖T²‖∞",
+         "The row bound matches the attained lower bound in the maximum norm."),
+        ("OptimalCut.optimal", "Compare two legal cuts", "x = b(L−1)/(L−a+b)",
+         "Take the smaller gain at the floor and ceiling of x. Either one may attain it, and both can tie.")]),
 ]
 
 

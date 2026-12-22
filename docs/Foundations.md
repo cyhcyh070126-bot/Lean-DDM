@@ -2,7 +2,7 @@
 
 [The model](../README.md#the-model) · [3D explorer](../Visualization/explorer.html?raw=1) · [Historical sources](../References/Classical.md) · [More proof paths](../Supplements/Atlas/Paths.md)
 
-## Thirteen routes through the proofs
+## Fourteen routes through the proofs
 
 In the downloaded explorer, choose **Follow a proof** and use the numbered steps. Each step after the first uses the preceding declaration in its Lean body. Other hypotheses and dependencies still enter at every step. The links below open the actual source lines.
 
@@ -124,9 +124,19 @@ In the downloaded explorer, choose **Follow a proof** and use the numbered steps
 | 1 | [`UnpairedRobin.band`](../References/UnpairedRobin.lean#L19) | **Check a common mode.** r < 1  ⇔  g − f < 2p<br>For a single unrelaxed exchange with positive f, g and p, compare \|p − g\| with p + f. |
 | 2 | [`UnpairedRobin.exceeds`](../References/UnpairedRobin.lean#L28) | **Test the geometric mean.** f = 1, g = 16, p = 4<br>The rate is 12/5 for these two positive impedances. Sharing an eigenbasis does not force equal paired eigenvalues. |
 
+### 14. Optimal cut · The first two updates
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`OptimalCut.step_left`](../References/OptimalCut.lean#L106) | **Reconstruct the left field.** (T e)ⱼ = (j/a) eₐ<br>The left subdomain retains the sites through m. Its artificial boundary takes the previous value at a. |
+| 2 | [`OptimalCut.pair_left`](../References/OptimalCut.lean#L116) | **Return across the overlap.** (T² e)ⱼ = q(j/b) eᵦ<br>After a second update the left field depends on the old value at b. The right field has the complementary slope. |
+| 3 | [`OptimalCut.gain_lower`](../References/OptimalCut.lean#L168) | **Attain both peaks.** G(m) ≤ ‖T²‖∞<br>The input equal to one at every interior site attains the left and right peaks at m and m+1. |
+| 4 | [`OptimalCut.exact_gain`](../References/OptimalCut.lean#L195) | **Identify the norm.** G(m) = ‖T²‖∞<br>The row bound matches the attained lower bound in the maximum norm. |
+| 5 | [`OptimalCut.optimal`](../References/OptimalCut.lean#L212) | **Compare two legal cuts.** x = b(L−1)/(L−a+b)<br>Take the smaller gain at the floor and ceiling of x. Either one may attain it, and both can tie. |
+
 ## Root modules
 
-The combined export has 21 modules with no incoming reference from a different project module. Both declaration types and proof bodies count. Imports alone do not create an edge. For example, `DDM.Maximum` imports `DDM.Poisson`, but its exported declarations do not refer to any declaration in that module.
+The combined export has 22 modules with no incoming reference from a different project module. Both declaration types and proof bodies count. Imports alone do not create an edge. For example, `DDM.Maximum` imports `DDM.Poisson`, but its exported declarations do not refer to any declaration in that module.
 
 A root may use Mathlib, Lean primitives and earlier results within the same file. An independent modern example can therefore be a root. The count in the last column is the number of distinct other modules that refer directly to this module.
 
@@ -148,6 +158,7 @@ A root may use Mathlib, Lean primitives and earlier results within the same file
 | `ReactionForms` | Positive forms for reaction measurements | [`DDM.Probes.Pos.cauchy`](../Supplements/Probes/ReactionForms.lean#L56) | 15 | 37 |
 | `HybridNewton` | Local nonlinear corrections | [`DDM.HybridNewton.correction`](../Supplements/SolverBridge/HybridNewton.lean#L29) | 8 | 0 |
 | `Ref.WeightedRows` | Positive comparison weights | [`WeightedRows.scaling`](../References/WeightedRows.lean#L38) | 4 | 5 |
+| `Ref.OptimalCut` | Optimal cut for a pair of parallel updates | [`OptimalCut.optimal`](../References/OptimalCut.lean#L212) | 23 | 0 |
 | `Ref.TwoPass` | Parallel interface products | [`TwoPass.radius`](../References/TwoPass.lean#L56) | 8 | 1 |
 | `Ref.UnpairedRobin` | Mismatched scalar spectra | [`UnpairedRobin.band`](../References/UnpairedRobin.lean#L19) | 7 | 0 |
 | `Ref.RestrictedNewton` | Restriction of a Newton update | [`RestrictedNewton.newton_steps`](../References/RestrictedNewton.lean#L82) | 7 | 2 |

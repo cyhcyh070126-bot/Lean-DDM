@@ -4,7 +4,7 @@
 
 ## Interface and iteration examples
 
-The [nine paired plates](../References/Figures/README.md) use fourteen CSV tables. The [checker](../References/Figures/check.py) compares the mathematical values, axes, highlighted points, font families and coordinates in the SVGs and the PDF. The [proof diagram](../References/Figures/branch.py) checks its selection of 21 edges against the actual body inputs of the named theorems. It excludes inferred and transitive links unless a proof uses the input directly.
+The [nine paired plates](../References/Figures/README.md) use fourteen CSV tables. The [checker](../References/Figures/check.py) compares the mathematical values, axes, highlighted points, font families and coordinates in the SVGs and the PDF. The [proof diagram checker](../References/Figures/branch.py) verifies 21 direct references in the weighted Schwarz diagram and another 21 in the [optimal cut diagram](../References/Figures/cut_proof.svg). The numerical checker also verifies the real crossing in both panels against the exported SVG and PDF coordinates. It excludes inferred and transitive links unless a proof uses the input directly.
 
 ## What each figure measures
 
@@ -44,7 +44,7 @@ The [independent check](../Visualization/check_points.py) assembles element grad
 
 The reaction plot check compares the exported SVG coordinates with the input data transformed to the display scale. It checks 185 cell polygons and colors, 17 offset interface markers, three traces including both endpoints, the tolerance line, five error intervals, measured trial errors and corrected upper bounds. It also checks the seven widths and the dashed upper bound in the separate center experiment. The coordinate tolerance is `2e-6` print points. These checks verify the mapping from archived numbers to the graphic.
 
-The same script checks the positions, fills and printed integers in all 224 SVG cells. It checks the four line paths, sample coordinates, marker types and tooltips of the seven-node histories. The [PDF check](../Visualization/check_pdf.py) checks the reaction panel headings and legend text, reads the printed integers at their expected row and column positions, checks all 26 proof graph labels, and checks the seven solver page titles and page numbers. It also checks all eight titles, captions and source lines in the [Poisson print edition](../assets/readme/poisson-figures.pdf). The PDF text check does not recover contour values from rendered images.
+The same script checks the positions, fills and printed integers in all 224 SVG cells. It checks the four line paths, sample coordinates, marker types and tooltips of the seven-node histories. The [PDF check](../Visualization/check_pdf.py) checks the reaction panel headings and legend text, reads the printed integers at their expected row and column positions, checks all 28 proof graph labels, and checks the seven solver page titles and page numbers. It also checks all eight titles, captions and source lines in the [Poisson print edition](../assets/readme/poisson-figures.pdf). The PDF text check does not recover contour values from rendered images.
 
 For the animated graph, follow the [browser setup](../Visualization/README.md#reproduce-the-animations) and run these commands in `Visualization`.
 
@@ -82,6 +82,6 @@ The first set of numerical plots covered 15 files in [Experiments/Figures](../Ex
 
 The [common-mesh comparisons](FIGURES.md#common-mesh-comparisons) have a dedicated generator. The current eight PNGs replaced earlier renders. All eight matched a second export pixel for pixel in the review environment. The counts refer to individual files, including multiple formats of the same plot.
 
-The [films and loops](FIGURES.md#proof-graphs), the stills and both HTML viewers use 215 modules. The finite element sweep animation shows solution fields on the original grid. The original [core atlas](../Visualization/Website/index.html) has a separate scope.
+The [films and loops](FIGURES.md#proof-graphs), the stills and both HTML viewers use 216 modules. The finite element sweep animation shows solution fields on the original grid. The original [core atlas](../Visualization/Website/index.html) has a separate scope.
 
 Lean checks formal statements under their hypotheses. Plot reproduction, formula rendering and agreement with recorded runs are separate checks. None of these checks establishes research priority.

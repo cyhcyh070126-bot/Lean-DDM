@@ -19,7 +19,7 @@ The blue arrows follow the linear systems, the green arrows follow the two updat
 
 ## What the proof terms use
 
-The table groups 144 explicit theorems by file. The field and Schur modules contain 14, transmission and sampling 67, the nonlinear comparison 20, the parallel RAS analysis 18 and weighted Schwarz 25. Counts are separate from the release graph on the landing page. There is no assumption that the proofs form a single chain.
+The table groups 167 explicit theorems by file. The field and Schur modules contain 14, transmission and sampling 67, the nonlinear comparison 20, the parallel RAS analysis 41 and weighted Schwarz 25. The graph on the landing page includes these declarations. There is no assumption that the proofs form a single chain.
 
 | File | Theorems | Key statement and boundary |
 |---|---:|---|
@@ -37,6 +37,7 @@ The table groups 144 explicit theorems by file. The field and Schur modules cont
 | [NewtonDefect](NewtonDefect.lean) | 7 | `matching_iff` needs matching signed residuals. Point agreement alone fails. |
 | [NewtonBudget](NewtonBudget.lean) | 6 | `sharp` gives a factor of two for equal tolerances. `invariant` propagates an error allowance. |
 | [TwoPass](TwoPass.lean) | 8 | [One and two parallel updates](TwoPass.md) have different spectral bounds in finite dimensions. |
+| [OptimalCut](OptimalCut.lean) | 23 | [Exact peak gain and all minimizing cuts](TwoPass.md#where-to-join-the-reconstructed-fields) for the first two parallel updates with exact local solves on a uniform grid. |
 | [PoissonFour](PoissonFour.lean) | 10 | The four-site example attains both bounds. The product in the two-update estimate fails as a one-update bound. |
 | [WeightedRows](WeightedRows.lean) | 4 | `scaling` obtains a positive weight from the comparison matrix. |
 | [SchwarzPatch](SchwarzPatch.lean) | 5 | `unique` proves that a patch equation with prescribed exterior data is bijective. |
@@ -50,7 +51,7 @@ For example, [`reliability`](PowerTest.lean) directly uses `DenseDraws.dense`, `
 
 ## How to check the counts
 
-The [field](field_graph.csv), [chain](schur_graph.csv), [model](model_graph.csv), [Newton](newton_graph.csv), [parallel RAS](parallel_graph.csv) and [weighted Schwarz](weighted_graph.csv) exports contain 260 namespace declarations, including definitions and generated helpers. Each records constants in the type and body separately. The [edge file](companion_edges.csv) takes the union of those two sets for each dependent declaration, exposing both flags. It contains 689 internal references, 79 references to atlas declarations and four uses of the generated equation `DDM.Modes.reflect.eq_1`. That equation is recorded separately because it lacks a standalone row in the atlas. The [combined graph](../Visualization/README.md#reading-the-graph) also omits the one recursive self-reference. It therefore includes 688 internal links and 79 links from earlier results, a total of 767. Mathlib and core Lean constants are retained in the six raw exports. No citation is inferred from a Lean edge.
+The [field](field_graph.csv), [chain](schur_graph.csv), [model](model_graph.csv), [Newton](newton_graph.csv), [parallel RAS](parallel_graph.csv), [optimal cut](cut_graph.csv) and [weighted Schwarz](weighted_graph.csv) exports contain 337 namespace declarations, including definitions and generated helpers. Each records constants in the type and body separately. The [edge file](companion_edges.csv) takes the union of those two sets for each dependent declaration, exposing both flags. It contains 942 internal references, 79 references to atlas declarations and four uses of the generated equation `DDM.Modes.reflect.eq_1`. That equation is recorded separately because it lacks a standalone row in the atlas. The [combined graph](../Visualization/README.md#reading-the-graph) also omits the one recursive self-reference. It therefore includes 941 internal links and 79 links from earlier results, a total of 1,020. Mathlib and core Lean constants are retained in the seven raw exports. No citation is inferred from a Lean edge.
 
 Run from the project root after [installing the pinned dependencies](../Verification/README.md). The first script checks source locations against the committed exports. The next six compile and replay the companions. The last checks the stiffness calculation.
 

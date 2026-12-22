@@ -345,6 +345,14 @@ def cuts():
         ax.plot(m, right, marker="s", color=RED, markersize=4.8,
                 ls=(0,(4,2)), label="Right peak")
         ax.plot(m, trace, lw=1.55, ls=(0,(1.4,2)), color=GRAY, label="Trace factor", zorder=1)
+        # The intersection is a real number. Only integer cuts are feasible.
+        from fractions import Fraction
+        crossing = Fraction(11*b, 12-(b+6)+b)
+        ax.axvline(float(crossing), color=GRAY, lw=1.05, ls=(0,(4,3)), zorder=0,
+                   gid="crossing-" + str(b))
+        ax.annotate(f"x = {crossing}", (float(crossing), .37), xytext=(6,0),
+                    textcoords="offset points", fontsize=13.5, va="center",
+                    bbox=dict(facecolor="white",edgecolor="none",pad=1))
         best = peak == peak.min()
         ax.scatter(m[best], peak[best], s=158, facecolors="none", edgecolors=TEAL,
                    linewidths=1.55, zorder=4, label="Minimum of the larger peak")

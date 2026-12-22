@@ -27,6 +27,7 @@ TOPICS = {
     "ReactionForms": ("Positive forms for reaction measurements", "DDM.Probes.Pos.cauchy"),
     "HybridNewton": ("Local nonlinear corrections", "DDM.HybridNewton.correction"),
     "Ref.WeightedRows": ("Positive comparison weights", "WeightedRows.scaling"),
+    "Ref.OptimalCut": ("Optimal cut for a pair of parallel updates", "OptimalCut.optimal"),
     "Ref.TwoPass": ("Parallel interface products", "TwoPass.radius"),
     "Ref.UnpairedRobin": ("Mismatched scalar spectra", "UnpairedRobin.band"),
     "Ref.RestrictedNewton": ("Restriction of a Newton update", "RestrictedNewton.newton_steps"),
@@ -66,7 +67,7 @@ def generate():
     result = [
         "# Starting points in the Lean proofs", "",
         "[The model](../README.md#the-model) · [3D explorer](../Visualization/explorer.html?raw=1) · [Historical sources](../References/Classical.md) · [More proof paths](../Supplements/Atlas/Paths.md)", "",
-        "## Thirteen routes through the proofs", "",
+        "## Fourteen routes through the proofs", "",
         "In the downloaded explorer, choose **Follow a proof** and use the numbered steps. Each step after the first uses the preceding declaration in its Lean body. Other hypotheses and dependencies still enter at every step. The links below open the actual source lines.", ""]
     for i, (title, steps) in enumerate(ROUTES, 1):
         result += [f"### {i}. {title}", "", "| Step | Declaration | Reading |", "|---|---|---|"]

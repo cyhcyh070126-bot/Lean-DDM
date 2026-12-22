@@ -13,7 +13,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
   assert.deepEqual(failures,[]);
   assert.equal(await p.innerText('#key'),'DDM.Poisson.primitive');
   const paths=await p.evaluate(()=>D.routes.map(r=>r.steps.map(s=>D.decl[s.id][0])));
-  assert.equal(paths.length,13);
+  assert.equal(paths.length,14);
   for (const [i,steps] of paths.entries()){
     await p.selectOption('#route',String(i));
     for (const [j,key] of steps.entries()){
@@ -135,6 +135,6 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
   const [mean,peak]=await change();
   assert(peak<=1&&mean<.005,'Changed pixels after Fit, peak '+peak+', mean '+mean);
   assert.deepEqual(failures,[]);
-  console.log('Thirteen proof routes, all three layouts, pinch, offline use, eight stops, source links, body references, search, scrubbing, rotation, zoom, picking and mobile layout passed.');
+  console.log('Fourteen proof routes, all three layouts, pinch, offline use, eight stops, source links, body references, search, scrubbing, rotation, zoom, picking and mobile layout passed.');
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

@@ -67,9 +67,9 @@ def check_rotation(path, counts, mobile):
     assert kinds["edge"] + kinds["spine"] == counts["links"]
     assert kinds["theorem"] == kinds["tip"] == counts["leaves"]
     assert kinds["module"] == counts["nodes"]
-    assert kinds["leader"] == kinds["focus"] == 26
+    assert kinds["leader"] == kinds["focus"] == 28
     labels = list(svg.iter(ns + "text"))
-    assert len(labels) == (52 if mobile else 26)
+    assert len(labels) == (56 if mobile else 28)
     for node in list(svg.iter(ns + "path")) + labels:
         anim = node.find(ns + "animate")
         assert anim is not None and anim.attrib["repeatCount"] == "indefinite"
@@ -122,7 +122,7 @@ def check():
     ext = {r["id"] for r in ref}
     added = dict(nodes=len({r["module"] for r in ref}), decl=len(ext),
                  deps=sum(v in ext for u,v in edges), leaves=sum(bool(r["module_line"]) for r in ref))
-    assert added == dict(nodes=22, decl=260, deps=767, leaves=144)
+    assert added == dict(nodes=23, decl=337, deps=1020, leaves=167)
     assert {graph["decl"][i][0] for i in graph["snippets"]} & ext == {
         r["id"] for r in ref if r["module_line"]}
     assert sum(a.startswith("Ref.") for a,b in module_edges) == 24
@@ -166,7 +166,7 @@ def check():
     assert 'Visualization/media/orbit.mp4' in read(ROOT / 'docs/FIGURES.md')
     paths = sum(s.startswith("- ") for s in read(ATLAS / "Paths.md").splitlines())
     assert f"{paths} proof paths" in main
-    assert "26&nbsp;theory&nbsp;labels" in main
+    assert "28&nbsp;theory&nbsp;labels" in main
     for name, digest in json.loads(read(MOTION / "manifest.json"))["inputs"].items():
         assert sha256((ATLAS / name).read_bytes()).hexdigest() == digest, name
     published = set(links(MOTION / "README.md")) | gallery

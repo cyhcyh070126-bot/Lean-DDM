@@ -2,7 +2,7 @@
 
 [Results](Companions.md) · [Full list of direct project references](companion_edges.csv) · [Export with Mathlib inputs](companion_theorems.csv)
 
-Follow **152 direct proof references** among **144 explicit theorems** in 22 companion files. Each name opens the declaration in Lean. A dash means no direct neighbor in this selection. A theorem may still use definitions, generated equations, Mathlib or the main atlas. Depth counts the longest chain of selected references ending at the theorem, starting at zero.
+Follow **195 direct proof references** among **167 explicit theorems** in 23 companion files. Each name opens the declaration in Lean. A dash means no direct neighbor in this selection. A theorem may still use definitions, generated equations, Mathlib or the main atlas. Depth counts the longest chain of selected references ending at the theorem, starting at zero.
 
 ![Selected direct dependencies for the two weighted Schwarz limits and the endpoint example.](Figures/weighted_proof.svg)
 
@@ -15,8 +15,8 @@ The **Role** column points to a note above each table. Codes restart in each mod
 | Role | Theorems | Interpretation |
 |---|---:|---|
 | Source | 7 | a specific conclusion or step in a source, with the stated restrictions |
-| Extension | 53 | a deduction here with a changed question, hypothesis or conclusion |
-| Auxiliary | 61 | a step supporting the derivation, such as a norm estimate or construction |
+| Extension | 59 | a deduction here with a changed question, hypothesis or conclusion |
+| Auxiliary | 78 | a step supporting the derivation, such as a norm estimate or construction |
 | Test | 23 | a witness, obstruction or sharpness check, sometimes for our own bound |
 
 No category implies an originality claim or a check of an entire paper. Page numbers count from the first PDF page. The Schur calculation refers to a local model. For the exact files see the [algorithm and theory passages](passages.csv), [design and sampling texts](editions.csv) and [archive readings](Archive/reading.csv).
@@ -25,7 +25,7 @@ No category implies an originality claim or a check of an entire paper. Page num
 
 **Overlapping Schwarz**  [WeightedRows](#weightedrows) · [SchwarzPatch](#schwarzpatch) · [WeightedSweep](#weightedsweep) · [SchwarzRate](#schwarzrate) · [HSchwarz](#hschwarz) · [SchwarzEndpoint](#schwarzendpoint)
 
-**Parallel rates**  [TwoPass](#twopass) · [PoissonFour](#poissonfour)
+**Parallel rates**  [TwoPass](#twopass) · [PoissonFour](#poissonfour) · [OptimalCut](#optimalcut)
 
 **Newton methods**  [RestrictedNewton](#restrictednewton) · [NewtonDefect](#newtondefect) · [NewtonBudget](#newtonbudget)
 
@@ -155,6 +155,42 @@ No category implies an originality claim or a check of an entire paper. Page num
 | T2 | 3 | [`exact_radius`](PoissonFour.lean#L73) | [`eigen`](PoissonFour.lean#L61) · [`value`](PoissonFour.lean#L56) · [`TwoPass.lower`](TwoPass.lean#L66) · [`TwoPass.radius`](TwoPass.lean#L56) | [`one_step`](PoissonFour.lean#L88) |
 | T2 | 3 | [`two_steps`](PoissonFour.lean#L92) | [`eigen`](PoissonFour.lean#L61) · [`value`](PoissonFour.lean#L56) · [`TwoPass.pair_lower`](TwoPass.lean#L113) · [`TwoPass.paired`](TwoPass.lean#L104) | — |
 | T2 | 4 | [`one_step`](PoissonFour.lean#L88) | [`exact_radius`](PoissonFour.lean#L73) · [`value`](PoissonFour.lean#L56) | — |
+
+## OptimalCut
+
+[Mathematical statement and assumptions](TwoPass.md) · [Source](OptimalCut.lean)
+
+- **A1 · Auxiliary.** Recover the affine updates from exact local Dirichlet residual equations on the uniform grid. Index the right correction from the right endpoint. [Gander, Loisel and Szyld, PDF p. 6](https://pure.hw.ac.uk/ws/portalfiles/portal/9225249/szyld2.pdf#page=6)
+- **A2 · Auxiliary.** Compute the two rows after a pair of simultaneous exchanges and identify the subsequent scaling law. [Gander, Loisel and Szyld, PDF p. 6](https://pure.hw.ac.uk/ws/portalfiles/portal/9225249/szyld2.pdf#page=6) · [Gander (2006), PDF p. 5](https://access.archive-ouverte.unige.ch/access/metadata/00bf6603-970d-4f28-98cb-2cfe9baf687d/download#page=5)
+- **E3 · Extension.** Compute the sharp induced maximum norm on arbitrary initial fields for the first two updates. The cited comparison addresses spectral radii. [Gander, Loisel and Szyld, PDF p. 9](https://pure.hw.ac.uk/ws/portalfiles/portal/9225249/szyld2.pdf#page=9)
+- **A4 · Auxiliary.** Locate the crossing of the two extreme rows and prove strict monotonicity on each side. [Gander, Loisel and Szyld, PDF p. 6](https://pure.hw.ac.uk/ws/portalfiles/portal/9225249/szyld2.pdf#page=6)
+- **E5 · Extension.** Optimize the first two updates over all legal choices of retained rows. The general cut formula and the ties are separate deductions here. [Gander, Loisel and Szyld, PDF p. 6](https://pure.hw.ac.uk/ws/portalfiles/portal/9225249/szyld2.pdf#page=6) · [Gander, Loisel and Szyld, PDF p. 9](https://pure.hw.ac.uk/ws/portalfiles/portal/9225249/szyld2.pdf#page=9)
+
+| Role | Depth | Theorem | Directly uses | Used directly by |
+|---|---:|---|---|---|
+| A1 | 0 | [`exists_solve`](OptimalCut.lean#L271) | — | — |
+| A1 | 0 | [`extend_at`](OptimalCut.lean#L284) | — | [`assemble`](OptimalCut.lean#L287) |
+| A1 | 0 | [`local_formula`](OptimalCut.lean#L252) | — | [`assemble`](OptimalCut.lean#L287) |
+| A2 | 0 | [`positive`](OptimalCut.lean#L35) | — | [`admissible`](OptimalCut.lean#L44) · [`after`](OptimalCut.lean#L90) · [`before`](OptimalCut.lean#L82) · [`cubic`](OptimalCut.lean#L306) · [`factor_pos`](OptimalCut.lean#L39) · [`gain_upper`](OptimalCut.lean#L141) · [`left_dominates`](OptimalCut.lean#L76) · [`pair_left`](OptimalCut.lean#L116) · [`pair_right`](OptimalCut.lean#L128) · [`right_dominates`](OptimalCut.lean#L70) |
+| A1 | 0 | [`step_left`](OptimalCut.lean#L106) | — | [`assemble`](OptimalCut.lean#L287) · [`cubic`](OptimalCut.lean#L306) · [`pair_left`](OptimalCut.lean#L116) · [`pair_right`](OptimalCut.lean#L128) |
+| A1 | 0 | [`step_right`](OptimalCut.lean#L111) | — | [`assemble`](OptimalCut.lean#L287) · [`cubic`](OptimalCut.lean#L306) · [`pair_left`](OptimalCut.lean#L116) · [`pair_right`](OptimalCut.lean#L128) |
+| A4 | 1 | [`admissible`](OptimalCut.lean#L44) | [`positive`](OptimalCut.lean#L35) | [`neighbors`](OptimalCut.lean#L56) · [`strict_outside`](OptimalCut.lean#L202) |
+| A1 | 1 | [`assemble`](OptimalCut.lean#L287) | [`extend_at`](OptimalCut.lean#L284) · [`local_formula`](OptimalCut.lean#L252) · [`step_left`](OptimalCut.lean#L106) · [`step_right`](OptimalCut.lean#L111) | — |
+| A2 | 1 | [`factor_pos`](OptimalCut.lean#L39) | [`positive`](OptimalCut.lean#L35) | [`after`](OptimalCut.lean#L90) · [`before`](OptimalCut.lean#L82) · [`gain_lower`](OptimalCut.lean#L168) · [`gain_upper`](OptimalCut.lean#L141) |
+| A4 | 1 | [`left_dominates`](OptimalCut.lean#L76) | [`positive`](OptimalCut.lean#L35) | [`after`](OptimalCut.lean#L90) |
+| A2 | 1 | [`pair_left`](OptimalCut.lean#L116) | [`positive`](OptimalCut.lean#L35) · [`step_left`](OptimalCut.lean#L106) · [`step_right`](OptimalCut.lean#L111) | [`cubic`](OptimalCut.lean#L306) · [`gain_lower`](OptimalCut.lean#L168) · [`gain_upper`](OptimalCut.lean#L141) |
+| A2 | 1 | [`pair_right`](OptimalCut.lean#L128) | [`positive`](OptimalCut.lean#L35) · [`step_left`](OptimalCut.lean#L106) · [`step_right`](OptimalCut.lean#L111) | [`cubic`](OptimalCut.lean#L306) · [`gain_lower`](OptimalCut.lean#L168) · [`gain_upper`](OptimalCut.lean#L141) |
+| A4 | 1 | [`right_dominates`](OptimalCut.lean#L70) | [`positive`](OptimalCut.lean#L35) | [`before`](OptimalCut.lean#L82) |
+| A4 | 2 | [`after`](OptimalCut.lean#L90) | [`factor_pos`](OptimalCut.lean#L39) · [`left_dominates`](OptimalCut.lean#L76) · [`positive`](OptimalCut.lean#L35) | [`strict_outside`](OptimalCut.lean#L202) |
+| A4 | 2 | [`before`](OptimalCut.lean#L82) | [`factor_pos`](OptimalCut.lean#L39) · [`positive`](OptimalCut.lean#L35) · [`right_dominates`](OptimalCut.lean#L70) | [`strict_outside`](OptimalCut.lean#L202) |
+| A2 | 2 | [`cubic`](OptimalCut.lean#L306) | [`pair_left`](OptimalCut.lean#L116) · [`pair_right`](OptimalCut.lean#L128) · [`positive`](OptimalCut.lean#L35) · [`step_left`](OptimalCut.lean#L106) · [`step_right`](OptimalCut.lean#L111) | — |
+| E3 | 2 | [`gain_lower`](OptimalCut.lean#L168) | [`factor_pos`](OptimalCut.lean#L39) · [`pair_left`](OptimalCut.lean#L116) · [`pair_right`](OptimalCut.lean#L128) | [`exact_gain`](OptimalCut.lean#L195) |
+| E3 | 2 | [`gain_upper`](OptimalCut.lean#L141) | [`factor_pos`](OptimalCut.lean#L39) · [`pair_left`](OptimalCut.lean#L116) · [`pair_right`](OptimalCut.lean#L128) · [`positive`](OptimalCut.lean#L35) | [`exact_gain`](OptimalCut.lean#L195) |
+| A4 | 2 | [`neighbors`](OptimalCut.lean#L56) | [`admissible`](OptimalCut.lean#L44) | [`optimal`](OptimalCut.lean#L212) |
+| E3 | 3 | [`exact_gain`](OptimalCut.lean#L195) | [`gain_lower`](OptimalCut.lean#L168) · [`gain_upper`](OptimalCut.lean#L141) | [`minimizers`](OptimalCut.lean#L230) · [`optimal`](OptimalCut.lean#L212) |
+| E5 | 3 | [`strict_outside`](OptimalCut.lean#L202) | [`admissible`](OptimalCut.lean#L44) · [`after`](OptimalCut.lean#L90) · [`before`](OptimalCut.lean#L82) | [`minimizers`](OptimalCut.lean#L230) · [`optimal`](OptimalCut.lean#L212) |
+| E5 | 4 | [`minimizers`](OptimalCut.lean#L230) | [`exact_gain`](OptimalCut.lean#L195) · [`strict_outside`](OptimalCut.lean#L202) | — |
+| E5 | 4 | [`optimal`](OptimalCut.lean#L212) | [`exact_gain`](OptimalCut.lean#L195) · [`neighbors`](OptimalCut.lean#L56) · [`strict_outside`](OptimalCut.lean#L202) | — |
 
 ## RestrictedNewton
 

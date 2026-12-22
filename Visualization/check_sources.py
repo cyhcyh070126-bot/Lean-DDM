@@ -58,7 +58,7 @@ def classify():
             else:
                 raise ValueError((name, file, line, txt))
     records = list(rows(ROOT / "References/companion_theorems.csv"))
-    assert len(records) == 144
+    assert len(records) == 167
     for r in records:
         path, n, name = ROOT / r["source"], int(r["line"]), r["theorem"]
         assert name not in names and (path, n) not in points
@@ -68,7 +68,7 @@ def classify():
         points[path,n] = name
         count["theorem"] += 1
     assert count == Counter({
-        "theorem": 2478, "private theorem": 1, "instance": 1,
+        "theorem": 2501, "private theorem": 1, "instance": 1,
         "DDM.TraceAssembly.Model": 4, "DDM.Probes.Game.Split": 9,
         "no location": 1657,
     }), count
@@ -79,9 +79,9 @@ def check_labels(points):
     table = (HERE / "README.md").read_text(encoding="utf8").split(
         "## Theory labels", 1)[1].split("## Follow a proof", 1)[0]
     entries = re.findall(r"\| \[([^]]+)\]\(([^?#]+)(?:\?plain=1)?#L(\d+)\)", table)
-    assert len({label for label, _, _ in entries}) == len(entries) == 26
+    assert len({label for label, _, _ in entries}) == len(entries) == 28
     ids = [points[(HERE/path).resolve(), int(number)] for _, path, number in entries]
-    assert len(set(ids)) == 26
+    assert len(set(ids)) == 28
 
 
 if __name__ == "__main__":
@@ -89,4 +89,4 @@ if __name__ == "__main__":
         raise RuntimeError("Enable assertions to check the source locations")
     points, counts = classify()
     check_labels(points)
-    print(len(points), "source positions and 26 label targets checked", counts)
+    print(len(points), "source positions and 28 label targets checked", counts)

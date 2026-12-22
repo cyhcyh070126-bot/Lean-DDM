@@ -37,7 +37,7 @@ EXTRA = {'locations.csv':'sources.csv', 'declarations.csv':'claims.csv', 'depend
 
 
 REF = HERE.parent / 'References'
-REGISTERS = [n + '_graph.csv' for n in ('field', 'schur', 'model', 'newton', 'parallel', 'weighted')]
+REGISTERS = [n + '_graph.csv' for n in ('field', 'schur', 'model', 'newton', 'parallel', 'weighted', 'cut')]
 FILES = REGISTERS + ['companion_theorems.csv', 'companion_edges.csv']
 
 
@@ -50,16 +50,16 @@ def companions(name):
     # Keep the Lean names intact. Prefix only the module key to disambiguate FieldStop.
     rows = read(REF / 'companion_theorems.csv')
     ts = {r['theorem']: r for r in rows}
-    assert len(ts) == len(rows) == 144
+    assert len(ts) == len(rows) == 167
     modules = {r['theorem'].split('.')[0]: r['source'] for r in rows}
-    assert len(modules) == 22
+    assert len(modules) == 23
     if name == 'locations.csv':
         return [dict(module='Ref.' + key, source=src, offset='0',
                      source_sha256=sha(HERE.parent / src)) for key, src in sorted(modules.items())]
     if name == 'declarations.csv':
         records = [row for f in REGISTERS for row in read(REF / f)]
         indexed = {r['declaration']: r for r in records}
-        assert len(indexed) == len(records) == 260
+        assert len(indexed) == len(records) == 337
         assert all(all(indexed[k][field] == r[field] for field in ('axioms', 'type_inputs', 'body_inputs'))
                    for k, r in ts.items())
         return [dict(id=k, module='Ref.' + k.split('.')[0],

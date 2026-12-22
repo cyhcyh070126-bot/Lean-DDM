@@ -1,5 +1,13 @@
 # Lean-DDM research log
 
+## 2026-12-22 · Optimal cut for parallel Poisson updates
+
+- Formalized the [uniform grid result](../References/TwoPass.md#where-to-join-the-reconstructed-fields). The 23 theorems in [OptimalCut](../References/OptimalCut.lean) cover existence of local corrections, reconstruction from the residual, the cubic identity, the exact two-step operator norm and the set of minimizing integer cuts. The [proof plan](../Blueprint/OptimalCut.md) separates the model from the finite tests.
+- Compiled on Lean 4.36.0 with implicit parameters disabled by default and warnings treated as errors. Replayed the module with `leanchecker` and repeated `python References/check_parallel.py` in an environment with the pinned dependencies. The [export](../References/cut_graph.csv) contains 77 declarations. The axiom check found only `propext`, `Classical.choice` and `Quot.sound`.
+- Compared the RAS construction with [Gander, Loisel and Szyld (2012), pp. 656–657](https://pure.hw.ac.uk/ws/portalfiles/portal/9225249/szyld2.pdf#page=5). Their spectral analysis motivates the comparison. The new module treats a different objective, the first pair of updates measured in the induced maximum norm. We make no claim of priority.
+- Added [a diagram of 21 direct references](../References/Figures/cut_proof.svg) and checked both crossing positions in the [cut comparison](../References/Figures/cuts.svg). The combined graph now covers 216 modules, 5,601 declarations, 23,197 direct references and 2,516 source points. The new module depends on Mathlib and has no incoming reference from another project module.
+- The theorem uses the uniform one-dimensional stencil and exact solves. Variable coefficients and inexact local corrections require new estimates. A useful next test is whether both peak functions stay monotone in a resistance coordinate.
+
 ## 2026-12-22 · Cut selection and collected figures
 
 - Derived the [two-step maximum norm and optimal cut](../References/TwoPass.md#where-to-join-the-reconstructed-fields) for the one-dimensional uniform Poisson stencil. Compared squared-update row sums from exact residual solves with all [715 cuts](../References/Figures/cuts.csv). In 60 of 220 endpoint triples the better central cut gives a larger worst-case peak than the optimum. The maximum ratio in this enumeration is 1.8. The formula has a written proof and finite checks. No new Lean theorem or originality claim accompanies it.

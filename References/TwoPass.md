@@ -68,7 +68,7 @@ Define $R e=(e_a,e_b)$ and let $K$ reconstruct the field from the two inputs by 
 T^3=KJ^2R=\alpha\beta T.
 ```
 
-This last discrete argument is a written derivation. [Exact rational elimination](check_stencil.py) independently solves both tridiagonal systems on every coordinate vector for $3\le L\le12$ and every admissible $a,b,m$. It checks the transfer formula and cubic identity across 220 endpoint triples, 715 choices including the cut and 6,578 matrix columns. Run `python References/check_stencil.py`. The [Lean assembly check](PoissonFour.lean#L48) below covers the specific case $(L,a,b,m)=(5,4,1,2)$.
+The [assembly](OptimalCut.lean#L287) and [cubic identity](OptimalCut.lean#L306) are verified in Lean. The comparison of the two nonzero eigenvalue sets above is a written argument. [Exact rational elimination](check_stencil.py) independently solves both tridiagonal systems on every coordinate vector for $3\le L\le12$ and every admissible $a,b,m$. It checks the transfer formula and cubic identity across 220 endpoint triples, 715 choices including the cut and 6,578 matrix columns. Run `python References/check_stencil.py`. The [Lean assembly check](PoissonFour.lean#L48) below covers the specific case $(L,a,b,m)=(5,4,1,2)$.
 
 The [twelve-interval example](Figures/README.md#from-the-exchanged-traces-to-the-whole-field) shows the distinction point by point.
 
@@ -114,9 +114,27 @@ On either side, moving toward the crossing reduces the larger term. Comparing th
 
 **Finite check.** For comparison, take the better central cut among the integers closest to $(a+b-1)/2$. Across all 220 triples with $3\le L\le12$, the best central cut is suboptimal in 60. The largest ratio of central to optimal gain is $9/5$. For example, at $(L,a,b)=(12,11,6)$ the central cut $m=8$ gives $3/11$, while $m=10$ gives $5/33$.
 
-[Exact residual solves](check_stencil.py) recover each nonzero column of the squared update and sum the absolute entries in each row. The [independent check](Figures/check.py) compares those rational norms with the formula at all 715 cuts and tests both candidates against exhaustive minimization. The [table](Figures/cuts.csv) stores decimal values for plotting. The proposition is a written derivation with finite checks. Its general statement has no Lean proof in this repository. We make no priority claim.
+[Exact residual solves](check_stencil.py) recover each nonzero column of the squared update and sum the absolute entries in each row. The [independent check](Figures/check.py) compares those rational norms with the formula at all 715 cuts and tests both candidates against exhaustive minimization. The [table](Figures/cuts.csv) stores decimal values for plotting. The [Lean proof](OptimalCut.lean#L212) covers all admissible integer grids without the enumeration limit. We make no priority claim.
 
 [Two worked examples](Figures/README.md#moving-the-cut-inside-the-overlap) show how to read the larger of the two peaks.
+
+### Verification in Lean
+
+The formalization uses real fields on the finite set of interior sites with Mathlib's supremum norm. The definition of `pair` composes the update with itself. Both local solves in an update use the same input field.
+
+| Result | What Lean checks |
+|---|---|
+| [Local solve](OptimalCut.lean#L252) · [Existence](OptimalCut.lean#L271) | Exact residual corrections exist. With zero physical endpoint error, every such correction leaves the affine Dirichlet extension. |
+| [Assembly](OptimalCut.lean#L287) | Retaining the specified rows of the two corrected fields gives `step`, with the right patch indexed from the physical endpoint. |
+| [Left branch](OptimalCut.lean#L116) · [Right branch](OptimalCut.lean#L128) | Composing the updates gives the two coefficients used in the proof. |
+| [Upper bound](OptimalCut.lean#L141) · [Witness](OptimalCut.lean#L168) · [Equality](OptimalCut.lean#L195) | The operator norm equals the larger peak. The Lean witness is one on the whole interior. It has the same two input traces as the sparse witness above. |
+| [Legal neighbors](OptimalCut.lean#L56) · [Exclusion](OptimalCut.lean#L202) | The floor and ceiling are admissible. Every other cut has strictly larger gain than the better candidate. |
+| [Minimum](OptimalCut.lean#L212) · [All minimizers](OptimalCut.lean#L230) | `IsLeast` gives attainment and a bound on every competitor. The equivalence handles one feasible cut, an integral crossing and a tie between two distinct cuts. |
+| [Cubic identity](OptimalCut.lean#L306) | The third update is the first multiplied by $q$ on every field. |
+
+[Proof diagram](Figures/cut_proof.svg) · [Blueprint](../Blueprint/OptimalCut.md) · [Direct declaration references](cut_graph.csv)
+
+After the [pinned build](../README.md#reproduce-the-results), run `lake env python References/check_parallel.py`. This compiles the source, checks each declaration's axiom dependencies, runs `leanchecker` and compares the exported type and proof references with the committed tables.
 
 ## Four interior points with homogeneous end values
 

@@ -98,13 +98,15 @@ The vertical guides mark the exchanged sites. **(a)** compares the initial error
 
 ![Left peaks rise and right peaks fall. Rings mark cuts 3 and 4 in the first example and 1 and 2 in the second.](cuts.svg)
 
-The grid has 12 intervals in each panel. The horizontal coordinate is the last site retained from the left solve. For each integer cut, take the **higher** of the two colored markers. The rings mark the minimum of those higher values, and the dotted line gives the trace factor. Lines between integer sites guide the eye.
+The grid has 12 intervals in each panel. The horizontal coordinate is the last site retained from the left solve. For each integer cut, take the **higher** of the two colored markers. The vertical dashed line marks the crossing $x$. The rings mark the minimum over integer cuts, and the horizontal dotted line gives the trace factor. Lines between integer sites guide the eye.
 
 **(a)** With exchange sites 2 and 8, cuts 3 and 4 give a peak gain of $1/5$. The previous figure used cut 5 and reached $1/4$. All three cuts have trace factor $1/10$.
 
 **(b)** Move both sites one interval to the left. The overlap still spans six intervals. Cuts 1 and 2 give $10/77$, while the better of the two central cuts gives $15/77$. The trace factor is $5/77$.
 
 [Minimization and proof](../TwoPass.md#where-to-join-the-reconstructed-fields) · [All 715 cuts](cuts.csv) · [Row sums from exact solves](../check_stencil.py)
+
+The [proof diagram](cut_proof.svg) shows the norm calculation and the integer minimization side by side. Its 21 arrows are direct uses in the proofs of 16 selected theorems. The [full module](../OptimalCut.lean) includes the local residual equations and their reconstruction. [Vector map](cut_proof.pdf) · [Proof index](../ProofIndex.md#optimalcut)
 
 ## A route through the proofs
 

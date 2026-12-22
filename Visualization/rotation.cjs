@@ -20,7 +20,7 @@ const {chromium}=require('playwright-core');
         });
         const header='<svg xmlns="http://www.w3.org/2000/svg" width="'+2*w+'" height="'+2*h+'" viewBox="0 0 '+w*k+' '+h*k+'" role="img" aria-labelledby="heading description">';
         const out=[header,'<title id="heading">Domain decomposition in Lean 4</title>',
-          '<desc id="description">The 215 modules, 752 directed inter-module connections and 2,493 source points rotate together. Twenty-six topic labels follow their modules.</desc>',
+          '<desc id="description">The 216 modules, 752 directed inter-module connections and 2,516 source points rotate together. Twenty-eight topic labels follow their modules.</desc>',
           '<rect width="100%" height="100%" fill="white"/>','<g fill="none" stroke-linecap="round" stroke-linejoin="round">'];
         const attr=(name,values)=>'<animate attributeName="'+name+'" dur="16s" repeatCount="indefinite" values="'+values.concat(values[0]).join(';')+'"/>';
         function draw(d,color,width,alpha,kind){

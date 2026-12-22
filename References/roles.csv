@@ -45,3 +45,8 @@ ProbeCaps,Auxiliary,cosFin:3 cosSub:4,Relate unit-vector distance and absolute i
 ProbeCaps,Extension,cosFin:3 switch:4,Use a rank-one test for necessity and the adjoint and Cauchy–Schwarz for sufficiency. Include bounded measurement errors in the upper estimate.,necessary sufficient exact_iff noisy
 ProbeCaps,Test,cosSub:4,An orthogonal direction permits an arbitrary invisible rank-one response.,invisible
 ProbeSets,Extension,switch:4 sphere:1,Bound the probability of missing any prescribed cell. The resulting event permits a bounded linear map to be selected after sampling.,missed all_hit cells simultaneous
+OptimalCut,Auxiliary,nszyld:6,Recover the affine updates from exact local Dirichlet residual equations on the uniform grid. Index the right correction from the right endpoint.,local_formula exists_solve extend_at assemble step_left step_right
+OptimalCut,Auxiliary,nszyld:6 gander06:5,Compute the two rows after a pair of simultaneous exchanges and identify the subsequent scaling law.,positive factor_pos pair_left pair_right cubic
+OptimalCut,Extension,nszyld:9,Compute the sharp induced maximum norm on arbitrary initial fields for the first two updates. The cited comparison addresses spectral radii.,gain_upper gain_lower exact_gain
+OptimalCut,Auxiliary,nszyld:6,Locate the crossing of the two extreme rows and prove strict monotonicity on each side.,admissible neighbors right_dominates left_dominates before after
+OptimalCut,Extension,nszyld:6 nszyld:9,Optimize the first two updates over all legal choices of retained rows. The general cut formula and the ties are separate deductions here.,strict_outside optimal minimizers

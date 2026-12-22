@@ -10,7 +10,7 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       else await p.waitForFunction(()=>turn>.003);
       await p.locator('#reset').click();ok.equal(await p.evaluate(()=>turn),0);
       const labels=await p.locator('.target').all();
-      ok.equal(labels.length,26);
+      ok.equal(labels.length,28);
       // Exercise live screen coordinates, including positions that leave
       // the original caption's clickable area during the turn.
       const inspect=async()=>p.evaluate(()=>{
@@ -25,7 +25,7 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
         return out
       });
       const front=await inspect(),moved=new Set();
-      for(let j=0;j<26;j++){
+      for(let j=0;j<28;j++){
         await p.locator('#angle').evaluate((el,j)=>{
           el.value=String((15+17*j)%360);el.dispatchEvent(new Event('input'))
         },j);
@@ -38,9 +38,9 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
         ok((await p.locator('#snippet').textContent()).includes(id.split('.').at(-1)));
         await p.locator('#close').click()
       }
-      ok.equal(moved.size,26);
+      ok.equal(moved.size,28);
       await p.locator('#companions').click();
-      ok.equal(await p.locator('#results button').count(),144);
+      ok.equal(await p.locator('#results button').count(),167);
       await p.locator('#query').fill('PoissonFour.one_step');
       await p.locator('#results button').click();
       ok((await p.locator('#source').getAttribute('href')).endsWith('/References/PoissonFour.lean#L88'));
@@ -51,7 +51,7 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       await p.locator('#close').click();
       await p.locator('#reset').click();
       ok.deepEqual(await inspect(),front);
-      await p.locator('#find').click();ok.equal(await p.locator('#results button').count(),2493);
+      await p.locator('#find').click();ok.equal(await p.locator('#results button').count(),2516);
       await p.locator('#query').fill('DDM.Schur.condensation');
       await p.getByText('DDM.Schur.condensation',{exact:true}).first().click();
       await p.locator('#more').click();ok((await p.locator('#results button').count())>1);
@@ -71,7 +71,7 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       ok(await p.locator('dialog').isVisible());ok.equal(errors.length,0);
       const tested=await p.evaluate(()=>records.every(j=>D.snippets[j]&&D.decl[j][2]>0));
       ok(tested);
-      console.log(width,'passed rotation, 26 moving captions and their hit areas, search, filter, drag, tip and all 2493 excerpts.');
+      console.log(width,'passed rotation, 28 moving captions and their hit areas, search, filter, drag, tip and all 2516 excerpts.');
       await p.close();
     }
   }finally{await b.close()}

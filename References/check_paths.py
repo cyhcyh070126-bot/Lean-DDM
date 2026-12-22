@@ -106,7 +106,7 @@ def index(by_name, edges):
 
     titles = [
         "WeightedRows", "SchwarzPatch", "WeightedSweep", "SchwarzRate", "HSchwarz",
-        "SchwarzEndpoint", "TwoPass", "PoissonFour", "RestrictedNewton", "NewtonDefect",
+        "SchwarzEndpoint", "TwoPass", "PoissonFour", "OptimalCut", "RestrictedNewton", "NewtonDefect",
         "NewtonBudget", "FieldStop", "SchurCeiling", "RobinBand", "ModeBudget",
         "UnpairedRobin", "PowerMean", "DenseDraws", "PowerProbe", "PowerTest", "ProbeCaps", "ProbeSets"
     ]
@@ -137,9 +137,9 @@ def index(by_name, edges):
         "[design and sampling texts](editions.csv) and [archive readings](Archive/reading.csv).", "",
         "## Modules", ""
     ])
-    for label,group in [("Overlapping Schwarz",titles[:6]), ("Parallel rates",titles[6:8]),
-                        ("Newton methods",titles[8:11]), ("Stopping and stiffness",titles[11:13]),
-                        ("Transmission",titles[13:16]), ("Sampling",titles[16:])]:
+    for label,group in [("Overlapping Schwarz",titles[:6]), ("Parallel rates",titles[6:9]),
+                        ("Newton methods",titles[9:12]), ("Stopping and stiffness",titles[12:14]),
+                        ("Transmission",titles[14:17]), ("Sampling",titles[17:])]:
         out.extend(["**"+label+"**  "+ " · ".join(f"[{t}](#{t.lower()})" for t in group),""])
     for mod in titles:
         names = modules[mod]

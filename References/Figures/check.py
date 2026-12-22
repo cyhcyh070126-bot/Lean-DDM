@@ -237,6 +237,18 @@ def vectors(plates, book):
             paths = [p.get("d").split() for p in ax.findall(".//{*}path")
                      if p.get("clip-path") and len(p.get("d").split())>7]
             assert len(paths)==len(cols)
+            if name == "cuts":
+                from fractions import Fraction
+                guide = ax.find(".//{*}g[@id='crossing-"+str(2-j)+"']/{*}path")
+                cmd,x,y,line,x2,y2 = guide.get("d").split()
+                assert (cmd,line)==("M","L")
+                cross = Fraction(11,3) if j==0 else Fraction(11,6)
+                pos = width*(.086+.502*j+.384*(float(cross)-bounds[0])/(bounds[1]-bounds[0]))
+                close(float(x),pos,1e-6)
+                close(float(x2),pos,1e-6)
+                close(abs(float(y2)-float(y)),height*.57,1e-6)
+                assert any(abs(t["x0"]-pos)<1e-6 and abs(t["height"]-height*.57)<1e-6
+                           for t in page.lines)
             offset = len(traces)
             for pts,col in zip(paths,cols):
                 points = []

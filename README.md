@@ -4,7 +4,7 @@
 
 A domain decomposition solver splits a problem into smaller ones and exchanges data at their boundaries. **When the exchanged values barely change, how accurate is the solution on the whole domain?**
 
-**What we proved.** Using Lean 4 and Mathlib, we derived a stopping rule for Schwarz iteration on overlapping rectangles and constructed a counterexample that explains why the overlap width matters. For subdomains sharing an interface, we proved when the forces on that interface can bound the error and how much information a fixed number of exact force measurements can provide.
+**What we proved.** Using Lean 4 and Mathlib, we derived a stopping rule for Schwarz iteration on overlapping rectangles and constructed a counterexample that explains why the overlap width matters. For subdomains sharing an interface, we proved when the forces on that interface can bound the error and how much information a fixed number of exact force measurements can provide. For a one-dimensional Poisson grid, we also proved [where to join the two local solutions](#where-should-two-overlapping-solutions-meet) to minimize the worst error after the first two parallel updates.
 
 **How to use the results.** A solver that couples finite elements (FE) to a neural operator has two decisions to make. It can [check a predicted reaction force](#when-a-neural-operator-predicts-the-reaction) against an FE evaluation before using it in the next update. If the check fails, it uses the FE reaction. A separate [error bound](#learned-and-exact-reactions-on-the-same-mesh) tells the solver when it can stop.
 
@@ -18,17 +18,17 @@ A domain decomposition solver splits a problem into smaller ones and exchanges d
       <source media="(prefers-reduced-motion: reduce) and (max-width: 680px)" srcset="assets/readme/proof-graph-mobile.png">
       <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/proof-graph.png">
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="assets/readme/proof-graph-mobile.svg">
-      <img src="assets/readme/proof-graph.svg" width="1080" alt="A single Lean dependency graph with 26 labels. The graph rotates from a front view with the Poisson equation and Schur complement at the base, Schwarz methods in the middle and hybrid solvers at the top.">
+      <img src="assets/readme/proof-graph.svg" width="1080" alt="A single Lean dependency graph with 28 labels. The graph rotates from a front view with the Poisson equation and Schur complement at the base, Schwarz methods in the middle and hybrid solvers at the top.">
     </picture>
   </a>
 </p>
-<p align="center"><em>The 2,493 small points mark source locations in 215 modules. Follow the dark path from Schur elimination to the use of previous interface updates. The 26 labels move with the modules they identify.</em></p>
+<p align="center"><em>The 2,516 small points mark source locations in 216 modules. Follow the dark path from Schur elimination to the use of previous interface updates. The 28 labels move with the modules they identify.</em></p>
 
 <p align="center">
   <a href="Visualization/proof-graph.html?raw=1"><strong>Interactive graph</strong></a> &nbsp;·&nbsp;
   <a href="assets/readme/proof-graph.pdf?raw=1">Vector PDF</a> &nbsp;·&nbsp;
   <a href="Visualization/media/proof-graph.mp4?raw=1">Film · 60 fps</a> &nbsp;·&nbsp;
-  <a href="Visualization/README.md#theory-labels">26&nbsp;theory&nbsp;labels</a> &nbsp;·&nbsp;
+  <a href="Visualization/README.md#theory-labels">28&nbsp;theory&nbsp;labels</a> &nbsp;·&nbsp;
   <a href="docs/FIGURES.md">All figures</a>
 </p>
 
@@ -36,7 +36,7 @@ A domain decomposition solver splits a problem into smaller ones and exchanges d
 
 Choose a title on the first page to jump to a figure. Plates 12–13 show why the first pair of updates can behave differently in the interior and at the interface. Plates 14–21 compare the global FE solution with three decompositions. Plates 42–56 follow learned reactions, predicted fields and the tube experiment. Each plate links to its source and study notes.
 
-**Explore the proofs.** In the [rotating viewer](Visualization/proof-graph.html?raw=1), choose **Browse 144 companion theorems** or select one of the four new labels. [Weighted Schwarz](References/WeightedSchwarz.md) asks how accurate a local solve must be. [Parallel RAS](References/TwoPass.md) distinguishes one update from two. [Probe coverage](References/ProbeCoverage.md) tests what finite samples can establish. [Robin mismatch](References/UnpairedRobin.md) shows how one parameter can amplify a mode. The [full explorer](Visualization/explorer.html?raw=1) offers [13 step-by-step proofs](docs/Foundations.md) and the underlying dependencies.
+**Explore the proofs.** In the [rotating viewer](Visualization/proof-graph.html?raw=1), choose **Browse 167 companion theorems** or select **Optimal cut** to open the minimum theorem. [Weighted Schwarz](References/WeightedSchwarz.md) asks how accurate a local solve must be. [Parallel RAS](References/TwoPass.md) distinguishes one update from two. [Probe coverage](References/ProbeCoverage.md) tests what finite samples can establish. [Robin mismatch](References/UnpairedRobin.md) shows how one parameter can amplify a mode. The [full explorer](Visualization/explorer.html?raw=1) offers [14 step-by-step proofs](docs/Foundations.md) and the underlying dependencies.
 
 ## The model
 
@@ -55,7 +55,7 @@ The value of the solution along an interface is its **trace**. Start with a unit
 
 **(b) Dirichlet–Neumann.** The diamond at $c$ marks the relaxed value. On a rod split into two unit lengths with stiffnesses 2 and 1, the left subdomain returns a reaction. The right subdomain receives its negative. A unit displacement error becomes $-2$. Weighting the returned displacement by $1/3$ and the previous one by $2/3$ cancels the error for this scalar problem.
 
-[Schwarz’s original argument](References/Classical.md) · [Both derivations](docs/Results.md#the-model) · [Thirteen paths through the Lean proofs](docs/Foundations.md)
+[Schwarz’s original argument](References/Classical.md) · [Both derivations](docs/Results.md#the-model) · [Fourteen paths through the Lean proofs](docs/Foundations.md)
 
 ## What is proved
 
@@ -121,11 +121,36 @@ Five parallel updates reduce the peak by a factor of 1,024. The [four-point calc
 
 In **(a)** the incoming error is one at every interior site. After two updates the error is 0.10 at sites 2 and 8 but 0.25 at site 5. In **(b)** the comparison starts one update later. Both curves now agree everywhere because the reconstructed field is determined by the two traces. For this stencil $T^3=T/10$. [Derivation](References/TwoPass.md#a-check-using-the-discrete-residual) · [Grid data](References/Figures/retained.csv) · [Independent check](References/Figures/check.py)
 
-**Where should the two fields meet?** Keep both local solves fixed and vary the last site retained from the left. The larger of the two colored values gives the worst full-field error after two updates for an initial maximum error of one. Rings mark the best cuts.
+### Where should two overlapping solutions meet?
 
-![Two pairs of exchange sites on a twelve-interval grid. The minimum of the larger peak occurs at cuts 3 and 4 on the left and 1 and 2 on the right.](References/Figures/cuts.svg)
+**For the first two parallel updates, it suffices to compare two integers.** On a uniform one-dimensional Dirichlet grid, the two subdomains exchange values at $b$ and $a$, with $0<b<a<L$. There are $L$ intervals. Keep sites through $m$ from the left solution and sites from $m+1$ onward from the right, where $b\le m<a$.
 
-In **(a)** moving the cut from 5 to 4 reduces the worst peak error from 0.25 to 0.20. The interface factor stays at 0.10. In **(b)** even the better central cut gives 1.5 times the optimal peak. The [written minimization proof](References/TwoPass.md#where-to-join-the-reconstructed-fields) reduces the search to two integers. [Exact arithmetic](References/Figures/check.py) checks [715 cuts](References/Figures/cuts.csv) on grids with 3 to 12 intervals. The general cut formula has yet to be formalized in Lean.
+For the exact parallel RAS error operator $T_m$, the worst error after two updates from a unit initial maximum error is
+
+```math
+G(m)=\lVert T_m^2\rVert_\infty
+=\frac{b(L-a)}{a(L-b)}
+\max\left\{\frac{m}{b},\frac{L-1-m}{L-a}\right\}.
+```
+
+The first peak increases with $m$ and the second decreases. Their crossing $x$ determines **all** possible minimizers.
+
+```math
+x=\frac{b(L-1)}{L-a+b},\qquad
+\min_{b\le m<a}G(m)=\min\{G(\lfloor x\rfloor),G(\lceil x\rceil)\}.
+```
+
+Take the lower value. If the two distinct candidates tie, both are optimal. The [Lean proof of the minimum](References/OptimalCut.lean#L212) and the [characterization of every minimizer](References/OptimalCut.lean#L230) hold for arbitrary admissible grid sizes.
+
+![The dashed line marks the crossing. Rings mark the optimal integer cuts at 3 and 4 on the left and at 1 and 2 on the right.](References/Figures/cuts.svg)
+
+Read the higher colored marker at each integer. In **(a)**, moving the cut from 5 to 4 reduces the worst error from 0.25 to 0.20. The trace factor stays at 0.10. In **(b)**, even the better central cut gives 1.5 times the optimal peak. The [independent residual calculation](References/check_stencil.py) checks [715 cuts](References/Figures/cuts.csv) on grids with 3 to 12 intervals.
+
+**What changes after the first reconstruction?** The [cubic identity](References/OptimalCut.lean#L306) gives the same two-step factor for every cut once the field has been reconstructed. The choice above optimizes the initial pair in the maximum norm. It makes no prediction about run time or higher-dimensional problems.
+
+![The norm estimates on the left meet the integer comparison on the right. Arrows show direct proof references.](References/Figures/cut_proof.svg)
+
+The diagram shows 16 of the 23 theorems in this proof and 21 direct references. The [assembly proof](References/OptimalCut.lean#L287) also derives the operator from the two local residual equations. [Derivation and assumptions](References/TwoPass.md#where-to-join-the-reconstructed-fields) · [Proof diagram PDF](References/Figures/cut_proof.pdf?raw=1) · [All proof inputs](References/cut_graph.csv)
 
 ### When do two Newton solves agree?
 
@@ -199,7 +224,7 @@ This condition is also necessary for that bound to hold for **all** such maps. I
 
 At a shared cut, [force balance](DDM/Interface.lean#L26) and the [fixed-point identity](DDM/Interface.lean#L46) establish that an [exact fixed point](DDM/Interface.lean#L55) solves the interface equation. The [next proof](DDM/Interface.lean#L60) combines that result with Schur elimination to recover the original block equations. These links appear in the Lean proof terms.
 
-[Thirteen paths through the proofs](docs/Foundations.md) · [Assumptions and derivations](docs/Results.md#what-is-proved) · [Proof paths for reaction measurements](Supplements/Probes/Paths.md)
+[Fourteen paths through the proofs](docs/Foundations.md) · [Assumptions and derivations](docs/Results.md#what-is-proved) · [Proof paths for reaction measurements](Supplements/Probes/Paths.md)
 
 ## When can Schwarz iteration stop?
 
@@ -415,15 +440,15 @@ Lean checks the mathematical implications under their stated assumptions. The [e
 
 The [source audit](References/ClaimAudit.md) follows two routes from classical Schwarz theory to coupled solvers and compares the stopping tests in successive FE–NO preprints. Its [declaration index](References/coverage.csv) distinguishes derivations, comparisons and gaps.
 
-The [companion register](References/Companions.md) tracks **144 further theorems in 22 files**. Our [comparison with the sources](References/ProofIndex.md#how-to-read-the-evidence) identifies 7 results or steps from the cited texts, 53 deductions under revised questions or hypotheses, 61 auxiliary results and 23 tests of sharpness or limitations. These classifications describe the role of each proof. They establish no claim of originality.
+The [companion register](References/Companions.md) tracks **167 further theorems in 23 files**. Our [comparison with the sources](References/ProofIndex.md#how-to-read-the-evidence) identifies 7 results or steps from the cited texts, 59 deductions under revised questions or hypotheses, 78 auxiliary results and 23 tests of sharpness or limitations. These classifications describe the role of each proof. They establish no claim of originality.
 
-The [theorem index](References/ProofIndex.md#modules) links all 152 direct proof references between these theorems in both directions. The opening graphic includes these theorems. Their [separate dependency table](References/companion_edges.csv) supplies 767 direct references between distinct declarations in the combined graph.
+The [theorem index](References/ProofIndex.md#modules) links all 195 direct proof references between these theorems in both directions. The opening graphic includes these theorems. Their [separate dependency table](References/companion_edges.csv) supplies 1,020 direct references between distinct declarations in the combined graph.
 
 The [historical cross-check](References/Archive/README.md) compares two bibliography editions. Of 1,811 later records, 503 carried usable DOIs. The comparison exposed a misassigned article, two exchanged keys and 481 further identifiers outside the project index. The [eight follow-up readings](References/Archive/Reading.md) include two papers found among these leads. These leads and the [open comparisons](References/coverage.csv) show where the literature review remains incomplete.
 
-The [joint graph](Visualization/README.md#reading-the-graph) groups **5,524 declarations** in **215 modules**. Of **22,944 direct references** between distinct declarations, those crossing module boundaries form **752 directed module pairs**. Types and proof bodies are tracked separately. The [**2,493 source locations**](Visualization/README.md#counting-the-theorem-points) marked by small dots comprise 2,479 explicit theorem declarations, 13 projections of proof fields and one instance. These counts describe the export and do not measure originality.
+The [joint graph](Visualization/README.md#reading-the-graph) groups **5,601 declarations** in **216 modules**. Of **23,197 direct references** between distinct declarations, those crossing module boundaries form **752 directed module pairs**. Types and proof bodies are tracked separately. The [**2,516 source locations**](Visualization/README.md#counting-the-theorem-points) marked by small dots comprise 2,502 explicit theorem declarations, 13 projections of proof fields and one instance. These counts describe the export and do not measure originality.
 
-- [21 root modules](docs/Foundations.md#root-modules) · [90 proof paths](Supplements/Atlas/Paths.md) · [Reaction proof paths](Supplements/Probes/Paths.md)
+- [22 root modules](docs/Foundations.md#root-modules) · [90 proof paths](Supplements/Atlas/Paths.md) · [Reaction proof paths](Supplements/Probes/Paths.md)
 - [Earlier statement register](Verification/Proofs.csv) · [Reaction statements](Supplements/Probes/claims.csv) · [Proof and citation review](docs/ScientificReview.md) · [Figure checks](docs/FigureAudit.md)
 - [Scope and open questions](docs/ROADMAP.md) · [Documentation](docs/README.md)
 

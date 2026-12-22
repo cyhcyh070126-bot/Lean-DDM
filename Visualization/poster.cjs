@@ -57,7 +57,7 @@ async function render(){
           .filter(([a,b])=>a!==b).map(([a,b])=>a+'>'+b));
         check(arcs.length===links.size&&arcs.every(e=>links.delete(e.a+'>'+e.b)),'module edges');
         check(nodes.length===M.length&&new Set(M.map(n=>n.m)).size===nodes.length,'unique modules');
-        check(labels.length===26&&new Set(labels.map(n=>n.i)).size===26,'labels');
+        check(labels.length===28&&new Set(labels.map(n=>n.i)).size===28,'labels');
         const roots=[...M.keys()].filter(i=>!arcs.some(e=>e.b===i));
         const spine=arcs.filter(e=>e.spine).sort((u,v)=>M[u.a].d-M[v.a].d);
         check(spine.length===17 && spine.every((e,j)=>!j || spine[j-1].b===e.a),'broken module path');

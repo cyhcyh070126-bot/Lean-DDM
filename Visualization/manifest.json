@@ -11,8 +11,9 @@
     "newton_graph.csv": "add85374198e53f0d2b7d517144025d89652f44f14b856a290f15d41592f8172",
     "parallel_graph.csv": "508b49b49aae75a38ac6b76a77ce630298df76748356c9c70a2d53ab4bdbd4c2",
     "weighted_graph.csv": "f65c08400a42cf581f70eb0b30fbf5006ffe2d8b733f65de14d644918df43309",
-    "companion_theorems.csv": "fad80cfc8f22bcc990b1be7626b18f88f90d487ff7b9893d083bc5d554d29f70",
-    "companion_edges.csv": "ac5b7ac30115662b1bac005b95f0a9e6caf9b5d3b3e94252f37ccab506240da8"
+    "cut_graph.csv": "70a8debca01065c1e77a6c2577552551468846d7c1bb65fdb8ada115177ea0b8",
+    "companion_theorems.csv": "b59ebee8465c7812981cf1a3ab0fc8c204689344f1a142eb71659164c2be6b23",
+    "companion_edges.csv": "232a4aea1b3cd7c87ebbaafa06caee802b1d6f0277ec61d9a1027759e662a649"
   },
   "probe_inputs": {
     "sources.csv": "41c85097a468cacbd4f7c8ec907207d9041e1834ac31a84ef693230ea4843af9",
@@ -20,14 +21,14 @@
     "edges.csv": "6d83f643dbfd4a256fe3305c8f7d693e0603c9e0275e254845e5e9b7d2e3cf30"
   },
   "counts": {
-    "routes": 13,
-    "snippets": 2493,
-    "nodes": 215,
-    "leaves": 2493,
+    "routes": 14,
+    "snippets": 2516,
+    "nodes": 216,
+    "leaves": 2516,
     "links": 752,
     "stops": 8,
-    "decl": 5524,
-    "deps": 22944
+    "decl": 5601,
+    "deps": 23197
   },
   "spine": [
     "DDM.Schur",

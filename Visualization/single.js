@@ -26,7 +26,7 @@ const single=(()=>{
   // Subtracting the row spacing reduces this to isotonic regression. Pool
   // adjacent conflicts so both captions yield, keeping the same reading order.
   function fitColumn(target,h,small){
-    const gap=small?85:49,pad=small?58:32,limit=h-pad-gap*(target.length-1);
+    const gap=small?82:49,pad=small?58:32,limit=h-pad-gap*(target.length-1);
     const blocks=[];
     target.forEach((y,i)=>{
       blocks.push({sum:y-i*gap,n:1});
@@ -68,6 +68,8 @@ const single=(()=>{
       ['GameOptimal','Adaptive probes','adaptive_width'],
       ['GameEnergy','Energy recovery','adaptive_energy'],
       ['MomentumPlan','Heavy ball','implements'],
+      ['Ref.OptimalCut','Optimal cut','optimal'],
+      ['Ref.RestrictedNewton','Newton step','newton_steps'],
       ['Ref.HSchwarz','Weighted Schwarz','full'],
       ['Ref.PoissonFour','Parallel RAS','one_step'],
       ['Ref.UnpairedRobin','Robin mismatch','optimal'],
@@ -79,7 +81,7 @@ const single=(()=>{
       return {module,text,i,theorem:names[0][0]}
     });
     const index=[...pairView.entries.flat(),...additional];
-    const left=new Set(['Ref.HSchwarz','Ref.ProbeCaps','GameOptimal','ReactionData','HybridSolve','DDM.Stopping','DDM.Robin','VariableSweep','NonlinearLift',
+    const left=new Set(['Ref.OptimalCut','Ref.HSchwarz','Ref.ProbeCaps','GameOptimal','ReactionData','HybridSolve','DDM.Stopping','DDM.Robin','VariableSweep','NonlinearLift',
       'DDM.Maximum','DDM.Stable','DDM.Projection','DDM.Poisson']);
     const fs=small?32:18.4,pad=small?21:23,elbow=small?280:211;
     const lines=text=>!small?[text]:text==='Dirichlet–Neumann'?['Dirichlet–','Neumann']:text.split(' ');
@@ -88,7 +90,7 @@ const single=(()=>{
       const side=index.filter(e=>left.has(e.module)===isLeft).map(e=>{
         const y=front(M[e.i].p)[1];return {...e,y}
       }).sort((a,b)=>a.y-b.y);
-      const shift=small?67:41,gap=small?89:55;
+      const shift=small?67:41,gap=small?85:55;
       const yy=side.map((n,j)=>Math.max(shift,Math.min(h-shift,
         .44*n.y+.56*(shift+j*(h-2*shift)/(side.length-1)))));
       for(let j=1;j<yy.length;j++)yy[j]=Math.max(yy[j],yy[j-1]+gap);
