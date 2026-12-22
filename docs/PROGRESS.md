@@ -1,5 +1,12 @@
 # Lean-DDM research log
 
+## 2026-12-22 · Overlap and real H-matrices
+
+- Followed [two DOI leads](../References/Archive/Reading.md) into Theorems 2 and 6 of Bru et al. and the geometry estimate of Dohrmann et al. Rechecked seven further PDF fingerprints, bringing four source comparisons to 62 distinct files.
+- Derived the [weighted Schwarz bounds](../References/WeightedSchwarz.md) from a positive scaling. The patch system uses identity rows outside the patch. Proved exact solvability, two convergence statements and stagnation at the endpoint of a separate componentwise residual condition.
+- Compiled and independently replayed six new modules, 25 explicit theorems, under the pinned toolchain. The [combined register](../References/Companions.md) lists 137. Exported actual type and body references separately.
+- Next compare the residual test with matrix splitting conditions, derive computable local budgets and tackle geometric decomposition constants. No claim of uniformity in mesh size.
+
 ## 2026-12-22 · Rates and nonlinear restriction
 
 - Traced the [two interface factors](../References/TwoPass.md) of Gander, Loisel and Szyld (2012). Verified distinct bounds for one and two parallel RAS updates. A four-point Dirichlet example attains both.

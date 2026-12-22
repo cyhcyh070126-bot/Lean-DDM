@@ -1,5 +1,7 @@
 # Literature survey and formalization choices
 
+The [weighted maximum norm route](../References/Archive/Reading.md) follows 1990s work on subspace interactions and splittings to H-matrices and parallel rates. The [exact convergence argument](../References/WeightedSchwarz.md) includes both additive and multiplicative Schwarz. The source reading distinguishes the inexact algebraic hypotheses from geometric overlap estimates.
+
 The [comparison of two Bjørstad bibliographies](../References/Archive/README.md) tests coverage against an independent historical list. The larger list ends in 2010. For later theory see [parallel Schwarz rates](../References/TwoPass.md) for Gander, Loisel and Szyld (2012), and [Newton restriction](../References/RestrictedNewton.md) for the development from Dolean et al. (2016) to Chaouqui et al. (2021 preprint). These links lead to derivations and counterexamples as well as source pages.
 
 The [edition review](../References/EditionNotes.md) records pagination conflicts, the mechanics correction and fourteen further source files. Follow [the Robin calculation](../References/RobinBand.md) from the exact symbol to unequal perturbations. For learned solvers, distinguish [estimating a fixed map](../References/PowerTests.md) from [certifying a map selected on the probes](../References/ProbeCoverage.md).

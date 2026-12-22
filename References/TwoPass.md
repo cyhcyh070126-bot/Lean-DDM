@@ -11,8 +11,7 @@ Let $E,F$ be the two spaces of retained unknowns, $U,V$ the two interface spaces
 ```math
 \begin{aligned}
 A&=\widetilde B_3^{(1)},&
-C&=(I+D_1 B_{33})^{-1}[D_1,\,-A_{34}],\\
-B&=\widetilde B_1^{(2)},&
+C&=(I+D_1 B_{33})^{-1}[D_1,\,-A_{34}],\\ B&=\widetilde B_1^{(2)},&
 D&=(I+D_2 B_{11})^{-1}[-A_{21},\,D_2].
 \end{aligned}
 ```
@@ -41,7 +40,7 @@ J^{-1}=\frac14
 \begin{pmatrix}3&2&1\\2&4&2\\1&2&3\end{pmatrix}.
 ```
 
-For the restricted residual $(He)_{1:3}$, subtracting the local solution from $e_{1:3}$ leaves $J^{-1}(0,0,e_4)^\top$. On the right it leaves $J^{-1}(e_1,0,0)^\top$. Retaining two entries from each gives
+For the restricted residual $`(He)_{1:3}`$, subtracting the local solution from $`e_{1:3}`$ leaves $J^{-1}(0,0,e_4)^\top$. On the right it leaves $J^{-1}(e_1,0,0)^\top$. Retaining two entries from each gives
 
 ```math
 Te=(e_4/4,e_4/2,e_1/2,e_1/4)^\top .

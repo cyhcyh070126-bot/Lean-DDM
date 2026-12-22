@@ -13,7 +13,7 @@ A solver designer can ask which Robin parameter works under a specified error bu
 
 ## What the proof terms use
 
-The table groups 112 explicit theorems by file. The field and Schur modules contain 14, transmission and sampling 60, the nonlinear comparison 20 and the parallel RAS analysis 18. Counts are separate from the release graph on the landing page. There is no assumption that the proofs form a single chain.
+The table groups 137 explicit theorems by file. The field and Schur modules contain 14, transmission and sampling 60, the nonlinear comparison 20, the parallel RAS analysis 18 and weighted Schwarz 25. Counts are separate from the release graph on the landing page. There is no assumption that the proofs form a single chain.
 
 | File | Theorems | Key statement and boundary |
 |---|---:|---|
@@ -32,14 +32,20 @@ The table groups 112 explicit theorems by file. The field and Schur modules cont
 | [NewtonBudget](NewtonBudget.lean) | 6 | `sharp` gives a factor of two for equal tolerances. `invariant` propagates an error allowance. |
 | [TwoPass](TwoPass.lean) | 8 | [One and two parallel updates](TwoPass.md) have different spectral bounds in finite dimensions. |
 | [PoissonFour](PoissonFour.lean) | 10 | The four-site example attains both bounds. The product in the two-update estimate fails as a one-update bound. |
+| [WeightedRows](WeightedRows.lean) | 4 | `scaling` obtains a positive weight from the comparison matrix. |
+| [SchwarzPatch](SchwarzPatch.lean) | 5 | `unique` proves that a patch equation with prescribed exterior data is bijective. |
+| [WeightedSweep](WeightedSweep.lean) | 3 | Row bounds yield both additive and successive sweep estimates. |
+| [SchwarzRate](SchwarzRate.lean) | 4 | `parallel_limit` and `successive_limit` use a uniform residual allowance. |
+| [HSchwarz](HSchwarz.lean) | 4 | [Both exact methods](WeightedSchwarz.md) converge in error coordinates for a real H-matrix. |
+| [SchwarzEndpoint](SchwarzEndpoint.lean) | 5 | `sharp` shows that a non-strict residual threshold can permit stagnation. |
 
 For example, [`reliability`](PowerTest.lean) directly uses `DenseDraws.dense`, `PowerTest.open_good` and `PowerTest.horizon`. The last of these uses `PowerMean.power`, `PowerMean.softmax`, `PowerProbe.observed` and `PowerProbe.weighted`. In contrast, [`simultaneous`](ProbeSets.lean) directly uses `ProbeSets.all_hit` and `ProbeCaps.exact_iff`. One cannot substitute the first path for the second after choosing the map on the validation data.
 
 ## How to check the counts
 
-The [field](field_graph.csv), [chain](schur_graph.csv), [model](model_graph.csv), [Newton](newton_graph.csv) and [parallel RAS](parallel_graph.csv) exports contain 204 namespace declarations, including definitions and generated helpers. Each records constants in the type and body separately. The [edge file](companion_edges.csv) takes the union of those two sets for each dependent declaration, exposing both flags. It contains 540 internal references, 79 references to atlas declarations and four uses of the generated equation `DDM.Modes.reflect.eq_1`. That equation is recorded separately because it lacks a standalone row in the atlas. Mathlib and core Lean constants are retained in the five raw exports. No citation is inferred from a Lean edge.
+The [field](field_graph.csv), [chain](schur_graph.csv), [model](model_graph.csv), [Newton](newton_graph.csv), [parallel RAS](parallel_graph.csv) and [weighted Schwarz](weighted_graph.csv) exports contain 247 namespace declarations, including definitions and generated helpers. Each records constants in the type and body separately. The [edge file](companion_edges.csv) takes the union of those two sets for each dependent declaration, exposing both flags. It contains 663 internal references, 79 references to atlas declarations and four uses of the generated equation `DDM.Modes.reflect.eq_1`. That equation is recorded separately because it lacks a standalone row in the atlas. Mathlib and core Lean constants are retained in the six raw exports. No citation is inferred from a Lean edge.
 
-Run from the project root after [installing the pinned dependencies](../Verification/README.md). The first script checks source locations against the committed exports. The next five compile and replay the companions. The last checks the stiffness calculation.
+Run from the project root after [installing the pinned dependencies](../Verification/README.md). The first script checks source locations against the committed exports. The next six compile and replay the companions. The last checks the stiffness calculation.
 
 ```sh
 python References/check_review.py
@@ -48,6 +54,7 @@ lake env python References/check_schur.py
 lake env python References/check_models.py
 lake env python References/check_newton.py
 lake env python References/check_parallel.py
+lake env python References/check_weighted.py
 python References/check_chain.py
 ```
 

@@ -196,10 +196,34 @@ def exceptions(result):
                for r in result) == 25
 
 
+def reading(file):
+    entries = read("reading.csv")
+    notes = (HERE / "Reading.md").read_text(encoding="utf-8")
+    locations = json.loads(file.read_bytes()) if file else None
+    by_id = {r["edition"] for r in entries}
+    assert len(by_id) == len(entries) == 7
+    if file:
+        assert by_id == locations.keys()
+    old = {row["sha256"] for fn in ("passages", "schur_sources", "editions")
+           for row in read("../" + fn + ".csv")}
+    assert len(old) == 55
+    leads = {r["key"] for r in read("comparison.csv") if r["relation"] == "outside frozen index"}
+    assert {r["record"] for r in entries} & leads == {"Bru:2004:OAM", "Dohrmann:2008:DDL"}
+    for r in entries:
+        assert r["url"] + "#page=" + r["page"] in notes
+        assert 1 <= int(r["page"]) <= int(r["pdf_pages"])
+        assert re.fullmatch("[0-9a-f]{64}", r["sha256"]) and r["sha256"] not in old
+        if file:
+            assert sha256(Path(locations[r["edition"]]).read_bytes()).hexdigest() == r["sha256"]
+        old.add(r["sha256"])
+    print("Distinct fingerprints across four source comparisons", len(old))
+
+
 def main():
     if not __debug__:
         raise SystemExit("Assertions required")
     arg=argparse.ArgumentParser(description=__doc__)
+    arg.add_argument("--pdf-map",type=Path)
     arg.add_argument("--early",type=Path)
     arg.add_argument("--later",type=Path)
     arg.add_argument("--crossref-dir",type=Path)
@@ -236,6 +260,7 @@ def main():
     assert sum(r["year"]!=r["issued"] for r in result if r["issued"])==17
     dates(result, args.date_dir, args.write)
     exceptions(result)
+    reading(args.pdf_map)
     print("Page comparison",Counter(r["page_check"] for r in result))
     print("Cross-edition keys",len(early),same,"unchanged")
     print("Project comparison",Counter(r["relation"] for r in result))

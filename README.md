@@ -67,6 +67,19 @@ Each result below identifies what a solver can infer from a particular measureme
 
 **How much can a stiffness penalty improve a residual bound?** In a [four-piece spring chain](References/SchurAudit.md), increasing the penalty strictly improves the best coefficient $s$ in the inequality relating squared energy error to squared residual, $s E^2\le \lVert r\rVert_2^2$. The coefficient has a strict ceiling of $4-\sqrt{40/3}\approx 0.34852$. The proof fixes the mesh, units and stiffness family.
 
+### How accurate must a subdomain solve be?
+
+For a real H-matrix, a positive scaling gives a maximum weighted off-diagonal row ratio $\mu<1$. We [construct exact local solves](References/HSchwarz.lean#L42) and prove convergence of damped additive and successive Schwarz from every starting error. Symmetry is unnecessary.
+
+For inexact solves, let $\epsilon$ bound the residual on each selected row in the [specified scaling](References/WeightedSchwarz.md). A complete cover and positive damping $\theta$ with $\theta$ times the largest overlap count at most one give the following bounds on the weighted maximum error per sweep when $\mu+\epsilon<1$.
+
+```math
+q_{\mathrm{add}}\le 1-\theta(1-\mu-\epsilon),\qquad
+q_{\mathrm{succ}}\le\mu+\epsilon.
+```
+
+At equality, a [two-site example](References/SchwarzEndpoint.lean#L75) passes every local test while leaving the error unchanged. The allowance depends on an incoming error bound. A practical stopping test needs an independent estimate of that bound.
+
 ### One update or two?
 
 In parallel restricted additive Schwarz (RAS), a subdomain sends boundary data to its neighbor. The information returns after the next update. Let $P$ be the product of the norms of the two interface maps in the [block factorization](References/TwoPass.md). For the finite-dimensional iteration matrix $T$ we prove
@@ -333,9 +346,9 @@ In [suite C](docs/Results.md#nonlinear-interior-prediction), each method runs on
 
 Lean checks the mathematical implications under their stated assumptions. The [experiment scripts](docs/Results.md#numerical-checks) test particular meshes, loads and trained models. The Python solvers and trained networks have no end-to-end Lean verification. The [literature review](docs/LiteratureSurvey.md) records the origins of the results and the [research audit](docs/ScientificReview.md) discusses their limits.
 
-The [source audit](References/ClaimAudit.md) follows two routes from classical Schwarz theory to coupled solvers and compares the stopping tests in successive FE–NO preprints. Its [declaration index](References/coverage.csv) distinguishes derivations, comparisons and gaps. The [companion register](References/Companions.md) tracks 112 further explicit theorems in fifteen files, including the field, Schur, transmission, sampling, RAS and Newton results. These have [separate dependency exports](References/companion_edges.csv) and are excluded from the opening graphic.
+The [source audit](References/ClaimAudit.md) follows two routes from classical Schwarz theory to coupled solvers and compares the stopping tests in successive FE–NO preprints. Its [declaration index](References/coverage.csv) distinguishes derivations, comparisons and gaps. The [companion register](References/Companions.md) tracks 137 further explicit theorems in 21 files, including the field, Schur, transmission, sampling, RAS, Newton and weighted Schwarz results. These have [separate dependency exports](References/companion_edges.csv) and are excluded from the opening graphic.
 
-The [historical cross-check](References/Archive/README.md) compares two bibliography editions. Of 1,811 later records, 503 carried usable DOIs. The comparison exposed a misassigned article, two exchanged keys and 481 further identifiers outside the project index. These leads and the [open comparisons](References/coverage.csv) show where the literature review remains incomplete.
+The [historical cross-check](References/Archive/README.md) compares two bibliography editions. Of 1,811 later records, 503 carried usable DOIs. The comparison exposed a misassigned article, two exchanged keys and 481 further identifiers outside the project index. The [seven follow-up readings](References/Archive/Reading.md) include two papers found among these leads. These leads and the [open comparisons](References/coverage.csv) show where the literature review remains incomplete.
 
 The [joint graph](Visualization/README.md#reading-the-graph) groups **5,264 declarations** in **193 modules**. Of **22,177 direct references** between distinct declarations, those crossing module boundaries form **722 directed module pairs**. Types and proof bodies are tracked separately. The [**2,349 source locations**](Visualization/README.md#counting-the-theorem-points) marked by small dots comprise 2,335 explicit theorem declarations, 13 projections of proof fields and one instance. These counts describe the export and do not measure originality.
 
@@ -363,6 +376,7 @@ lake env python References/check_schur.py
 python References/check_review.py
 lake env python References/check_models.py
 lake env python References/check_parallel.py
+lake env python References/check_weighted.py
 lake env python References/check_newton.py
 python References/Archive/check.py
 ```

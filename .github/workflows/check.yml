@@ -10,6 +10,8 @@ on:
       - 'References/newton_graph.csv'
       - 'References/check_parallel.py'
       - 'References/parallel_graph.csv'
+      - 'References/check_weighted.py'
+      - 'References/weighted_graph.csv'
       - 'References/check_models.py'
       - 'References/model_graph.csv'
       - 'References/schur_graph.csv'
@@ -105,6 +107,8 @@ jobs:
         run: lake env python3 References/check_newton.py
       - name: Check both RAS iteration units and the four-site Poisson example
         run: lake env python3 References/check_parallel.py
+      - name: Check weighted Schwarz iteration and the endpoint witness
+        run: lake env python3 References/check_weighted.py
       - name: Audit the kernel and independently replay each module
         run: |
           lake env lean Scripts/Audit.lean

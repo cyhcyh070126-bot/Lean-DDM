@@ -9,6 +9,13 @@ import re
 from check_passages import root, rows, emit
 
 CHAPTERS = {
+    "WeightedRows": "WeightedSchwarz",
+    "SchwarzPatch": "WeightedSchwarz",
+    "WeightedSweep": "WeightedSchwarz",
+    "SchwarzRate": "WeightedSchwarz",
+    "HSchwarz": "WeightedSchwarz",
+    "SchwarzEndpoint": "WeightedSchwarz",
+
     "TwoPass": "TwoPass",
     "PoissonFour": "TwoPass",
     "RestrictedNewton": "RestrictedNewton",
@@ -48,7 +55,7 @@ def editions(pdf_map):
 
 
 def register(write):
-    records = [r for src in ("field", "schur", "model", "newton", "parallel")
+    records = [r for src in ("field", "schur", "model", "newton", "parallel", "weighted")
                for r in rows(f"References/{src}_graph.csv")]
     graph = {r["declaration"]: r for r in records}
     assert len(records) == len(graph)
@@ -87,7 +94,7 @@ def register(write):
                 record = graph[name]
                 terms.append((name, path, i, "References/" + chapter + ".md",
                               *(record[k] for k in ("axioms", "type_inputs", "body_inputs"))))
-    assert len(terms) - 1 == len({t[0] for t in terms[1:]}) == 112
+    assert len(terms) - 1 == len({t[0] for t in terms[1:]}) == 137
     emit("companion_theorems.csv", terms, write)
     print(len(terms)-1, "explicit theorems,", len(graph), "exported names,", dict(direct))
 
