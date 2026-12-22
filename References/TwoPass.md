@@ -136,6 +136,152 @@ The formalization uses real fields on the finite set of interior sites with Math
 
 After the [pinned build](../README.md#reproduce-the-results), run `lake env python References/check_parallel.py`. This compiles the source, checks each declaration's axiom dependencies, runs `leanchecker` and compares the exported type and proof references with the committed tables.
 
+### A direct integer formula
+
+Let $D=L-a+b$ and $y=bL/D$. The complete set of optimal cuts is
+
+```math
+\{m\in\mathbb N:m\le y\le m+1\}.
+```
+
+Compute $(k,r)=\operatorname{divmod}(bL,D)$ once. Use $k$ if $r>0$. If $r=0$, both $k-1$ and $k$ minimize the error, and there are no other minimizers. The shift from $x=b(L-1)/D$ to $y$ matters. The two branches agree at the **same** point for $x$, whereas the discrete choice compares one branch at $m$ with the other at $m+1$.
+
+**Proof.** Write $A_i=i/b$ and $B_i=(L-1-i)/(L-a)$. Since $b<y<a$, every integer satisfying $m\le y\le m+1$ is legal. For a competitor $n<m$, the inequality $mD\le bL$ gives $A_m\le B_{m-1}\le B_n$ and also $B_m<B_n$. For $n>m$, the inequality $bL\le(m+1)D$ gives $B_m\le A_{m+1}\le A_n$ and $A_m<A_n$. In either case $G(m)\le G(n)$. In particular $k=\lfloor y\rfloor$ is optimal.
+
+Conversely, if $m>y$, then $A_m$ exceeds both $A_k$ and $B_k$ since $k\le y\le k+1$. If $m+1<y$, then $B_m$ exceeds both $A_k$ and $B_k$. Each excluded cut therefore gives strictly larger error than $k$.
+
+**Check against the data.** All 220 grids in [the finite study](Figures/cuts.csv) give the same minimizers by division and exhaustive comparison. There are 39 ties. Even after excluding half-integer crossings, eight grids give a strictly suboptimal nearest integer to $x$.
+
+The [checker](check_cut_example.py) extracts the Lean proofs in this section and the next, compiles them against a fresh copy of [OptimalCut.lean](OptimalCut.lean), audits their axioms and runs `leanchecker`. These two documented consequences are separate from the module inventory. Run `lake env python References/check_cut_example.py` to repeat both checks and the finite comparison.
+
+<details>
+<summary>Lean proof of the closed form and all equality cases</summary>
+
+```lean
+import OptimalCut
+
+set_option autoImplicit false
+set_option warningAsError true
+open OptimalCut
+
+theorem CutRule.optimal_iff {L a b : ℕ} (h : Grid L a b) :
+    let y : ℝ := (b:ℝ) * L / (L - (a:ℝ) + b)
+    (Legal a b ⌊y⌋₊ ∧ ‖pair h ⌊y⌋₊‖ = best L a b) ∧
+    ∀ m : ℕ, (Legal a b m ∧ ‖pair h m‖ = best L a b) ↔
+      (m:ℝ) ≤ y ∧ y ≤ (m:ℝ) + 1 := by
+  intro y
+  obtain ⟨hb,hba,ha⟩ := positive h
+  have hp := sub_pos.mpr ha
+  have hd := add_pos hp hb
+  have hy : y * ((L:ℝ) - a + b) = (b:ℝ) * L := div_mul_cancel₀ _ hd.ne'
+  have hby : (b:ℝ) < y := by
+    apply (lt_div_iff₀ hd).mpr
+    linarith only [mul_pos hb (sub_pos.mpr hba)]
+  have hya : y < (a:ℝ) := by
+    apply (div_lt_iff₀ hd).mpr
+    linarith only [mul_pos hp (sub_pos.mpr hba)]
+  have legal {m : ℕ} (low : (m:ℝ) ≤ y) (high : y ≤ (m:ℝ) + 1) :
+      Legal a b m := by
+    have h₁ : b < m + 1 := by exact_mod_cast hby.trans_le high
+    have h₂ : m < a := by exact_mod_cast low.trans_lt hya
+    exact ⟨Nat.le_of_lt_succ h₁,h₂⟩
+  have suffices_for_optimum {m : ℕ} (low : (m:ℝ) ≤ y) (high : y ≤ (m:ℝ) + 1) :
+      Legal a b m ∧ ‖pair h m‖ = best L a b := by
+    have hm := legal low high
+    refine ⟨hm, le_antisymm ?_ ((optimal h).2 ⟨m,hm,rfl⟩)⟩
+    obtain ⟨n,hn,he⟩ := (optimal h).1
+    rw [← he, exact_gain h hm, exact_gain h hn]
+    apply mul_le_mul_of_nonneg_left _ (factor_pos h).le
+    rcases lt_trichotomy m n with hl|heq|hr
+    · have hmn : (m:ℝ) + 1 ≤ n := by exact_mod_cast hl
+      apply le_trans _ (le_max_left _ _)
+      apply max_le
+      · exact div_le_div_of_nonneg_right (by linarith only [hmn]) hb.le
+      · apply (div_le_div_iff₀ hp hb).mpr
+        linarith only [hy, mul_le_mul_of_nonneg_right high hd.le,
+          mul_le_mul_of_nonneg_right hmn hp.le]
+    · rw [heq]
+    · have hnm : (n:ℝ) + 1 ≤ m := by exact_mod_cast hr
+      apply le_trans _ (le_max_right _ _)
+      apply max_le
+      · apply (div_le_div_iff₀ hb hp).mpr
+        linarith only [hy, mul_le_mul_of_nonneg_right low hd.le,
+          mul_le_mul_of_nonneg_right hnm hb.le]
+      · exact div_le_div_of_nonneg_right (by linarith only [hnm]) hp.le
+  let k := ⌊y⌋₊
+  have hk : (k:ℝ) ≤ y := Nat.floor_le (hb.trans hby).le
+  have hk' : y ≤ (k:ℝ) + 1 := (Nat.lt_floor_add_one y).le
+  obtain ⟨hleg,heq⟩ := suffices_for_optimum hk hk'
+  refine ⟨⟨hleg,heq⟩, fun m => ⟨?_, fun ⟨u,v⟩ => suffices_for_optimum u v⟩⟩
+  rintro ⟨hm,he⟩
+  rw [exact_gain h hm] at he
+  rw [exact_gain h hleg] at heq
+  have hmax := (mul_right_inj' (factor_pos h).ne').mp (heq.trans he.symm)
+  constructor
+  · by_contra! ht
+    have hlt : max (left b k) (right L a k) < left b m := by
+      apply max_lt
+      · exact div_lt_div_of_pos_right (hk.trans_lt ht) hb
+      · apply (div_lt_div_iff₀ hp hb).mpr
+        linarith only [hy, mul_le_mul_of_nonneg_right hk' hb.le,
+          mul_lt_mul_of_pos_right ht hp]
+    exact (ne_of_lt (hlt.trans_le (le_max_left _ _))) hmax
+  · by_contra! ht
+    have hlt : max (left b k) (right L a k) < right L a m := by
+      apply max_lt
+      · apply (div_lt_div_iff₀ hb hp).mpr
+        linarith only [hy, mul_le_mul_of_nonneg_right hk hp.le,
+          mul_lt_mul_of_pos_right ht hb]
+      · exact div_lt_div_of_pos_right (by linarith only [ht,hk']) hp
+    exact (ne_of_lt (hlt.trans_le (le_max_right _ _))) hmax
+```
+
+</details>
+
+### A counterexample to rounding
+
+The crossing need not round to a minimizing cut. Take $(L,a,b)=(12,6,1)$. The real crossing is $11/7$, so the nearest integer is 2. Yet $G(1)=5/33$ and $G(2)=2/11$. The second value is 20% larger. Here the ascending peak grows six times as fast as the other peak falls.
+
+The example below proves that 1 is the **unique** minimizer, including a comparison with every admissible cut. It applies the general theorem. The two examples in the [numerical figure](Figures/cuts.svg) instead exhibit ties.
+
+<details>
+<summary>Lean example for the asymmetric grid</summary>
+
+```lean
+import OptimalCut
+
+set_option autoImplicit false
+set_option warningAsError true
+open OptimalCut
+
+theorem CutRule.rounding_failure (h : Grid 12 6 1) :
+    crossing 12 6 1 = 11/7 ∧
+    ‖pair h 1‖ = 5/33 ∧ ‖pair h 2‖ = 2/11 ∧
+    ∀ m, Legal 6 1 m → (‖pair h m‖ = best 12 6 1 ↔ m = 1) := by
+  have hx : crossing 12 6 1 = 11/7 := by norm_num [crossing]
+  have hf : ⌊crossing 12 6 1⌋₊ = 1 := by
+    rw [hx, Nat.floor_eq_iff (by norm_num)]
+    norm_num
+  have hc : ⌈crossing 12 6 1⌉₊ = 2 := by
+    rw [hx, Nat.ceil_eq_iff (by decide)]
+    norm_num
+  have g1 : gain 12 6 1 1 = 5/33 := by norm_num [gain, factor, left, right, max_def]
+  have g2 : gain 12 6 1 2 = 2/11 := by norm_num [gain, factor, left, right, max_def]
+  refine ⟨hx, (exact_gain h (m := 1) (by unfold Legal; omega)).trans g1,
+    (exact_gain h (m := 2) (by unfold Legal; omega)).trans g2, ?_⟩
+  intro m hm
+  rw [minimizers h hm, hf, hc, g1, g2]
+  constructor
+  · rintro (⟨rfl,_⟩|⟨rfl,hu⟩)
+    · rfl
+    · rw [g2] at hu
+      norm_num at hu
+  · rintro rfl
+    exact Or.inl ⟨rfl, by rw [g1]; norm_num⟩
+```
+
+</details>
+
 ## Four interior points with homogeneous end values
 
 Let $H$ be the tridiagonal matrix with diagonal 2 and adjacent entries $-1$ on four interior unknowns. Use the overlapping triples $(1,2,3)$ and $(2,3,4)$ in (2.5), keep entries $(1,2)$ and $(3,4)$ as in (2.9), and take $D_1=D_2=0$. The local matrix $J$ has the same stencil on three sites. Its inverse has columns

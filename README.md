@@ -32,9 +32,9 @@ A domain decomposition solver splits a problem into smaller ones and exchanges d
   <a href="docs/FIGURES.md">All figures</a>
 </p>
 
-**[Download the complete figure book · 56 plates (PDF)](docs/FigureBook.pdf?raw=1)**
+**[Download the complete figure book · 57 plates (PDF)](docs/FigureBook.pdf?raw=1)**
 
-Choose a title on the first page to jump to a figure. Plates 12–13 show why the first pair of updates can behave differently in the interior and at the interface. Plates 14–21 compare the global FE solution with three decompositions. Plates 42–56 follow learned reactions, predicted fields and the tube experiment. Each plate links to its source and study notes.
+Choose a title on the first page to jump to a figure. Plates 12–14 show why the first pair of updates can behave differently in the interior and at the interface. Plates 15–22 compare the global FE solution with three decompositions. Plates 43–57 follow learned reactions, predicted fields and the tube experiment. Each plate links to its source and study notes.
 
 **Explore the proofs.** In the [rotating viewer](Visualization/proof-graph.html?raw=1), choose **Browse 167 companion theorems** or select **Optimal cut** to open the minimum theorem. [Weighted Schwarz](References/WeightedSchwarz.md) asks how accurate a local solve must be. [Parallel RAS](References/TwoPass.md) distinguishes one update from two. [Probe coverage](References/ProbeCoverage.md) tests what finite samples can establish. [Robin mismatch](References/UnpairedRobin.md) shows how one parameter can amplify a mode. The [full explorer](Visualization/explorer.html?raw=1) offers [14 step-by-step proofs](docs/Foundations.md) and the underlying dependencies.
 
@@ -123,9 +123,20 @@ In **(a)** the incoming error is one at every interior site. After two updates t
 
 ### Where should two overlapping solutions meet?
 
-**For the first two parallel updates, it suffices to compare two integers.** On a uniform one-dimensional Dirichlet grid, the two subdomains exchange values at $b$ and $a$, with $0<b<a<L$. There are $L$ intervals. Keep sites through $m$ from the left solution and sites from $m+1$ onward from the right, where $b\le m<a$.
+**One integer division gives every optimal cut.** On a uniform one-dimensional Poisson grid with $L$ intervals, solve the two overlapping Dirichlet problems on $[0,a]$ and $[b,L]$ exactly in parallel, where $0<b<a<L$. Keep sites through $m$ from the left solution and sites from $m+1$ onward from the right, with $b\le m<a$. We minimize the worst full-field error after the first two updates, starting from a unit maximum error.
 
-For the exact parallel RAS error operator $T_m$, the worst error after two updates from a unit initial maximum error is
+Divide $bL$ by $D=L-a+b$ to obtain quotient $k$ and remainder $r$. The [closed formula and its Lean proof](References/TwoPass.md#a-direct-integer-formula) give
+
+```math
+bL=kD+r,\quad 0\le r<D,\qquad
+\operatorname*{arg\,min}_{b\le m<a} G(m)=
+\begin{cases}
+\{k\} & r>0,\\[4pt]
+\{k-1,k\} & r=0.
+\end{cases}
+```
+
+**Why this division works.** For the exact parallel RAS error operator $T_m$, the two peaks in the reconstructed field give
 
 ```math
 G(m)=\lVert T_m^2\rVert_\infty
@@ -133,24 +144,26 @@ G(m)=\lVert T_m^2\rVert_\infty
 \max\left\{\frac{m}{b},\frac{L-1-m}{L-a}\right\}.
 ```
 
-The first peak increases with $m$ and the second decreases. Their crossing $x$ determines **all** possible minimizers.
+The first peak increases with $m$ and the second decreases. The dashed lines in the figure mark their crossing $x$. This gives another way to find the minimum.
 
 ```math
 x=\frac{b(L-1)}{L-a+b},\qquad
 \min_{b\le m<a}G(m)=\min\{G(\lfloor x\rfloor),G(\lceil x\rceil)\}.
 ```
 
-Take the lower value. If the two distinct candidates tie, both are optimal. The [Lean proof of the minimum](References/OptimalCut.lean#L212) and the [characterization of every minimizer](References/OptimalCut.lean#L230) hold for arbitrary admissible grid sizes.
+The smaller gain wins. Comparing each candidate with its neighbors gives the equivalent condition $m\le bL/D\le m+1$. The [Lean proof of the minimum](References/OptimalCut.lean#L212) and the [characterization of every minimizer](References/OptimalCut.lean#L230) hold for arbitrary admissible grid sizes.
 
 ![The dashed line marks the crossing. Rings mark the optimal integer cuts at 3 and 4 on the left and at 1 and 2 on the right.](References/Figures/cuts.svg)
 
-Read the higher colored marker at each integer. In **(a)**, moving the cut from 5 to 4 reduces the worst error from 0.25 to 0.20. The trace factor stays at 0.10. In **(b)**, even the better central cut gives 1.5 times the optimal peak. The [independent residual calculation](References/check_stencil.py) checks [715 cuts](References/Figures/cuts.csv) on grids with 3 to 12 intervals.
+Read the higher colored marker at each integer. In **(a)**, $24/6=4$ gives cuts 3 and 4. In **(b)**, $12/6=2$ gives cuts 1 and 2. Both panels show ties. In **(a)**, moving the cut from 5 to 4 reduces the worst error from 0.25 to 0.20. The trace factor stays at 0.10. In **(b)**, even the better central cut gives 1.5 times the optimal peak. The [independent residual calculation](References/check_stencil.py) checks [715 cuts](References/Figures/cuts.csv) on grids with 3 to 12 intervals.
+
+**Can we just round the crossing?** [Lean verifies a counterexample](References/TwoPass.md#a-counterexample-to-rounding). For $(L,a,b)=(12,6,1)$, the crossing $11/7$ rounds to 2. Division gives $12=1\cdot 7+5$, so cut 1 is the unique minimizer. The two gains are $G(1)=5/33$ and $G(2)=2/11$. Rounding increases the worst two-step error by 20%.
 
 **What changes after the first reconstruction?** The [cubic identity](References/OptimalCut.lean#L306) gives the same two-step factor for every cut once the field has been reconstructed. The choice above optimizes the initial pair in the maximum norm. It makes no prediction about run time or higher-dimensional problems.
 
 ![The norm estimates on the left meet the integer comparison on the right. Arrows show direct proof references.](References/Figures/cut_proof.svg)
 
-The diagram shows 16 of the 23 theorems in this proof and 21 direct references. The [assembly proof](References/OptimalCut.lean#L287) also derives the operator from the two local residual equations. [Derivation and assumptions](References/TwoPass.md#where-to-join-the-reconstructed-fields) · [Proof diagram PDF](References/Figures/cut_proof.pdf?raw=1) · [All proof inputs](References/cut_graph.csv)
+The diagram shows 16 of the 23 theorems in the OptimalCut module and 21 direct references. The [assembly proof](References/OptimalCut.lean#L287) also derives the operator from the two local residual equations. [Derivation and assumptions](References/TwoPass.md#where-to-join-the-reconstructed-fields) · [Proof diagram PDF](References/Figures/cut_proof.pdf?raw=1) · [All proof inputs](References/cut_graph.csv)
 
 ### When do two Newton solves agree?
 

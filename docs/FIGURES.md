@@ -1,19 +1,19 @@
 # Lean-DDM figures
 
-[Download all 56 plates (PDF)](FigureBook.pdf?raw=1) · [View on GitHub](FigureBook.pdf) · [Rebuild the figure book](#rebuild-the-figure-book)
+[Download all 57 plates (PDF)](FigureBook.pdf?raw=1) · [View on GitHub](FigureBook.pdf) · [Rebuild the figure book](#rebuild-the-figure-book)
 
 The first page links to every plate. PDF bookmarks group the figures by topic. **Original figure** and **Study notes** open files at the revision used to assemble the book. Download the file for internal navigation if the browser preview does not follow PDF links.
 
 | Plates | Question |
 |---|---|
 | 01–04 | How do the modules and individual proofs depend on one another? |
-| 05–13 | What can an interface update tell us about the full error? |
-| 14–21 | How do three reconstructions compare with a global Poisson solve? |
-| 22–28 | How do overlap, relaxation and restriction change the iteration? |
-| 29–34 | Can unfinished local solves still bound the output error? |
-| 35–41 | Which components can a nonmatching grid lose under refinement? |
-| 42–48 | When can one accept or correct a learned reaction or trace? |
-| 49–56 | What do the strip, nonlinear diffusion and tube experiments measure? |
+| 05–14 | What can an interface update tell us about the full error? |
+| 15–22 | How do three reconstructions compare with a global Poisson solve? |
+| 23–29 | How do overlap, relaxation and restriction change the iteration? |
+| 30–35 | Can unfinished local solves still bound the output error? |
+| 36–42 | Which components can a nonmatching grid lose under refinement? |
+| 43–49 | When can one accept or correct a learned reaction or trace? |
+| 50–57 | What do the strip, nonlinear diffusion and tube experiments measure? |
 
 The count covers distinct static plates. Each pair of PNG and SVG editions counts once, and the desktop view represents its phone layout. The opening plate uses the static version of the [rotating graph](../assets/readme/proof-graph.svg). The two quarter-tube views use the same experiment.
 
