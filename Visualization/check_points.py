@@ -237,6 +237,32 @@ def audit_reactions():
     print("Reaction SVG checked for 185 cells, 17 nodes, 27 trace values, five intervals and seven widths.")
 
 
+def audit_signals():
+    """Match each line vertex to a recorded iteration, including the initial residual."""
+    with (ART / "matched.csv").open(encoding="utf8", newline="") as f:
+        data = [r for r in csv.DictReader(f) if r["seed"] == "617"]
+    chart = ET.parse(ART / "reaction-check.svg")
+    count = 0
+    for j, method in enumerate(("direct", "guarded")):
+        rows = [r for r in data if r["method"] == method and int(r["update"]) <= 27]
+        assert [int(r["update"]) for r in rows] == list(range(28))
+        for field, first, color in (("relative_increment", 1, "#17668b"),
+                                    ("relative_FE_residual", 0, "#ab4216")):
+            group = chart.find(f".//*[@id='{method}-{field}']")
+            line = group.find("{*}path")
+            assert color in line.get("style")
+            points = np.array(re.findall(r"[ML]\s*([.\d-]+)\s+([.\d-]+)", line.get("d")), dtype=float)
+            k = np.arange(first, 28)
+            values = np.array([float(row[field]) for row in rows[first:]])
+            # SVG coordinates start at the upper left of the 864 x 360 pt page.
+            x = 864*(.092 + .5*j + .38*(k+.45)/28.1)
+            y = 360*(1 - .268 - .602*(np.log10(values)+9)/(math.log10(2.5)+9))
+            np.testing.assert_allclose(points, np.column_stack((x, y)), rtol=0, atol=2e-6)
+            count += len(points)
+    assert count == 110
+    print(f"{count} displacement and force coordinates checked against matched.csv.")
+
+
 def audit_history():
     src = ROOT / "Experiments"
     payload = json.loads((src/"trace_results.json").read_bytes())["traces"]
@@ -270,4 +296,5 @@ if __name__=="__main__":
         raise RuntimeError("Enable Python assertions")
     audit_catalogue()
     audit_reactions()
+    audit_signals()
     audit_history()

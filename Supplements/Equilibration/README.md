@@ -1336,6 +1336,14 @@ def draw(cases):
     fig.legend([handles[i] for i in order],[labels[i] for i in order],
                loc="lower center",bbox_to_anchor=(.5,.001),ncol=3,frameon=False,
                columnspacing=2.7,handletextpad=.6,handlelength=2.8)
+    # Black labels and axes. Retain line colors, field values and white overlays.
+    for pane in fig.axes:
+        pane.tick_params(axis="both", which="both", colors="black")
+        for spine in pane.spines.values():
+            spine.set_edgecolor("black")
+    for text in fig.findobj(mpl.text.Text):
+        if mpl.colors.to_hex(text.get_color()) != "#ffffff":
+            text.set_color("black")
     fig.savefig("elasticity.svg",metadata={"Date":None})
     fig.savefig("elasticity.png",dpi=600)
     plt.close(fig)

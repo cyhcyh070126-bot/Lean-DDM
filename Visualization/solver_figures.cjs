@@ -48,14 +48,14 @@ async function print() {
       const html = [
         '<!doctype html><meta charset="utf-8"><title>Lean-DDM</title><style>',
         '@page{margin:0} *{box-sizing:border-box}body{margin:0;width:1080px;',
-        'color:#142b42;-webkit-print-color-adjust:exact;font:20px/1.43 "Times New Roman","Liberation Serif",serif}',
+        'color:#000000;-webkit-print-color-adjust:exact;font:20px/1.43 "Times New Roman","Liberation Serif",serif}',
         'article{padding:38px 54px 32px}header,footer{display:flex;align-items:center;justify-content:space-between;',
-        'font:17px/1.4 "Times New Roman",serif;color:#405971}',
+        'font:17px/1.4 "Times New Roman",serif;color:#000000}',
         'header{border-bottom:1px solid #b2c5d4;padding-bottom:12px;letter-spacing:.5px}',
-        'strong{color:#006d68;letter-spacing:1.2px;font-size:16px}h1{font-size:35px;font-weight:normal;',
+        'strong{color:#000000;letter-spacing:1.2px;font-size:16px}h1{font-size:35px;font-weight:normal;',
         'margin:19px 0 23px;line-height:1.13}img{display:block;width:100%;height:auto}',
         'p{text-wrap:balance;margin:22px 0 0;padding:15px 0 18px;border-top:1px solid #bfceda}.nowrap{white-space:nowrap}',
-        'footer{font-size:17px;color:#49617a}</style><article>',
+        'footer{font-size:17px;color:#000000}</style><article>',
         '<header><strong>LEAN-DDM</strong><span>'+topic+'</span></header>',
         '<h1>'+title+'</h1><img src="'+src+'"><p>'+
           caption.replace(/IQN-ILS|FE–NO|FE–FE|[0-9.]+ × 10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,

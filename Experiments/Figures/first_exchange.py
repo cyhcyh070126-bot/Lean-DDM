@@ -50,7 +50,7 @@ def plot():
         ax.spines[["right", "top"]].set_visible(False)
         ax.yaxis.set_major_locator(FixedLocator(([0, .5, 1], [-2, -1, 0, 1])[i]))
         ax.tick_params(labelsize=14, length=3)
-        ax.axhline(0, lw=.9, color="#6f8291")
+        ax.axhline(0, lw=.9, color=paper.INK)
         if not i:
             ax.set_xticks([0, .8, 1.2, 2], ["0", "$b$", "$a$", "$L$"])
             ax.axvspan(.8, 1.2, color="#eae5f5")

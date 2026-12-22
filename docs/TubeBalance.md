@@ -167,10 +167,10 @@ assert samples[8, 6][1] < samples[8, 24][1]
 from Visualization import typography as paper
 paper.configure(export=True)
 mpl.rcParams.update({
-                     "axes.edgecolor": "#72808c", "axes.linewidth": .78,
+                     "axes.edgecolor": paper.INK, "axes.linewidth": .9,
                      "axes.spines.top": False, "axes.spines.right": False,
-                     "text.color": "#192737", "axes.labelcolor": "#192737",
-                     "xtick.color": "#36495c", "ytick.color": "#36495c",
+                     "text.color": paper.INK, "axes.labelcolor": paper.INK,
+                     "xtick.color": paper.INK, "ytick.color": paper.INK,
                      "svg.hashsalt": "P2-local", "svg.fonttype": "path"})
 fig, axes = plt.subplots(1, 2, figsize=(10.7, 4.45))
 fig.subplots_adjust(left=.085, bottom=.284, top=.825, right=.971, wspace=.36)

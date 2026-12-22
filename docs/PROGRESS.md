@@ -1,5 +1,11 @@
 # Lean-DDM research log
 
+## 2026-12-22 · Displacement updates and force balance
+
+- The [overview](../README.md) distinguishes the acceptance test for a predicted reaction from the stopping test for the reconstructed field. It gives the hypotheses for the two tests and compares their outcomes on the same Poisson mesh.
+- The numerical figures use black axes, tick labels, headings, panel letters and keys. The [export checks](FigureAudit.md#numerical-figure-typography) inspect the SVGs and PDF text. For the 33 existing Matplotlib SVGs we compared path coordinates, element positions and transforms against the prior exports. They agree.
+- The [new figure](FIGURES.md#displacement-updates-and-force-balance) uses the existing seed 617 histories. The [coordinate check](../Visualization/check_points.py) compares the four curves with the recorded iterations. The formal statements, training runs and numerical data are unchanged.
+
 ## 2026-12-22 · From a fixed point to force balance
 
 - The [overview](../README.md) now follows a specific proof from the interface equation to recovery of the interior solution. The [kernel export](../Verification/kernel.json) records the direct uses of `balance_iff` and `fixed_iff` in `physical_fixed`, and of `physical_fixed` and `condensation` in `schur_fixed`.

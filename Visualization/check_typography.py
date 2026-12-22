@@ -12,6 +12,7 @@ HREF = "{http://www.w3.org/1999/xlink}href"
 FONTS = {"TimesNewRomanPSMT", "TimesNewRomanPS-BoldMT",
          "TimesNewRomanPS-ItalicMT", "TimesNewRomanPS-BoldItalicMT"}
 PLATES = {
+    ART / "reaction-check.svg": 2,
     FIG / "first_exchange.svg": 2, FIG / "transfer.svg": 2, FIG / "fields.svg": 2,
     **{FIG / (name+".svg"): 4 for name in
        ["learned", "overlap", "projections", "relaxation", "stopping"]},
@@ -51,6 +52,10 @@ def check_svg(path, count):
     letters = sorted(k for k in groups if re.fullmatch(r"\([a-z]\)", k))
     assert letters == [f"({chr(97+i)})" for i in range(count)], (path, letters)
     sizes = {letter: 17 for letter in letters}
+    if path.stem == "reaction-check":
+        sizes.update({"Direct prediction": 17, "Prediction with FE fallback": 17,
+                      "Displacement update": 13.5, "FE force imbalance": 13.5,
+                      "First FE correction": 13.5, "5.45%": 14.5})
     if path.stem == "reaction-bounds":
         sizes.update(dict.fromkeys(["Diffusivity on nonmatching P1 grids", "Trace correction for seed 617",
                                     "Error bounds for five trials", "Repeated queries at updated centers"], 17))
@@ -66,15 +71,67 @@ def check_svg(path, count):
         assert abs(value-expected) < .002, (path, name, value)
 
 
+def check_ink(path):
+    """Read the published vector styles independently of Matplotlib settings."""
+    parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))
+    root = ET.parse(path, parser=parser).getroot()
+    labels = spines = ticks = reverse = 0
+    for group in root.iter():
+        name = group.get("id", "")
+        if len(group) >= 2 and group[-2].tag is ET.Comment and group[-1].get("transform"):
+            # Matplotlib emits no fill attribute for default SVG black.
+            style = group[-1].get("style", "")
+            if style == "fill: #ffffff":
+                reverse += 1
+            else:
+                assert style in ("", "fill: #000000"), (path, group[-2].text, style)
+            labels += 1
+        if name.startswith(("xtick_", "ytick_")):
+            for mark in group.findall(".//{*}use"):
+                style = mark.get("style", "")
+                if "stroke:" in style:
+                    assert "stroke: #000000" in style, (path, name, style)
+                    ticks += 1
+        if name.startswith("patch_"):
+            for line in group.findall("{*}path"):
+                style = line.get("style", "")
+                if "fill: none" in style and "stroke-linejoin: miter" in style and "stroke-linecap: square" in style:
+                    assert "stroke: #000000" in style, (path, name, style)
+                    spines += 1
+    assert labels, path
+    assert reverse == {"learned.svg": 2, "trace-loads.svg": 12,
+                       "material-catalogue.svg": 28}.get(path.name, 0), (path, reverse)
+    return labels, reverse, spines, ticks
+
+
+def check_palette():
+    plots = set(PLATES) | set((ROOT / "Supplements").glob("*/*.svg"))
+    counts = [check_ink(path) for path in sorted(plots)]
+    labels, reverse, spines, ticks = map(sum, zip(*counts))
+    history = ET.parse(ROOT / "Experiments/traces.svg").getroot()
+    assert history.find("{*}g").get("fill") == "#000000"
+    assert all(t.get("fill", "#000000") == "#000000" for t in history.iterfind(".//{*}text"))
+    strokes = [e.get("stroke") for e in history.iterfind(".//{*}path")
+               if e.get("d") == "M86 41V445H876" or e.get("d", "").endswith("445v5")]
+    assert strokes == ["#000000"]*10
+    print(f"Black ink in {len(plots)} plates and the trace history. "
+          f"{labels-reverse} black labels, {reverse} white overlays, {spines} spines, {ticks} tick marks.")
+
+
 def check_books():
     pages = 0
-    for name, n in [("reaction-bounds", 1), ("material-catalogue", 1),
+    for name, n in [("reaction-check", 1), ("reaction-bounds", 1), ("material-catalogue", 1),
                     ("solver-figures", 7), ("poisson-figures", 8)]:
         with pdfplumber.open(ART / (name+".pdf")) as doc:
             assert len(doc.pages) == n
             for page in doc.pages:
                 assert page.chars
                 for c in page.chars:
+                    shade = c["non_stroking_color"]
+                    if isinstance(shade, (float, int)):
+                        shade = [shade]
+                    assert set(shade) == {0} or (name == "material-catalogue" and set(shade) == {1}), (
+                        name, page.page_number, c["text"], shade)
                     font = c["fontname"].split("+")[-1]
                     if font == "STIXGeneral-Regular" and c["text"] == "∇":
                         continue
@@ -86,6 +143,7 @@ def check_books():
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable Python assertions")
+    check_palette()
     for path, count in PLATES.items():
         check_svg(path, count)
     print(f"Checked {len(PLATES)} SVGs, {sum(PLATES.values())} panel labels and {check_books()} PDF pages.")

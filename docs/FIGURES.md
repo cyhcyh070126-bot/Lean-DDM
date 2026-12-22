@@ -8,13 +8,21 @@ The [nonmatching reaction test](../assets/readme/reaction-bounds.svg) asks wheth
 
 Choose a figure to open it at full resolution. The last column links to the model, proof or computation that gives the figure its meaning. All numerical comparisons depend on the stated mesh, load and stopping criterion.
 
+## Displacement updates and force balance
+
+[View the comparison](../assets/readme/reaction-check.svg) · [Vector PDF](../assets/readme/reaction-check.pdf?raw=1) · [Iteration data](../assets/readme/matched.csv) · [Plotting script](../Visualization/reaction_check.py)
+
+Both panels use the same Poisson problem and the same learned reaction map (training seed 617). Circles track the displacement change relative to the exact FE trace norm. Squares track the force imbalance relative to the condensed load norm. The displacement change first exists after one update. In panel (b), the first five predictions pass the check. The first FE correction occurs at update 6. Compare the squares at update 27, then see [the field error and the stopping bound](../README.md#learned-and-exact-reactions-on-the-same-mesh).
+
+Run `python Visualization/reaction_check.py --write` followed by `python Visualization/mobile_figures.py --write` to regenerate this comparison.
+
 ## Numerical figure typography
 
-The [shared style](../Visualization/typography.py) sets text sizes relative to the canvas width. At a width of 12 inches the panel letters are 17 pt bold, headings 17 pt regular, axis labels 14.5 pt and ticks and legend entries 13.5 pt. The SVGs preserve the glyph outlines. No local font installation is needed to view them.
+The [shared style](../Visualization/typography.py) sets text sizes relative to the canvas width. At a width of 12 inches the panel letters are 17 pt bold, headings 17 pt regular, axis labels 14.5 pt and ticks and legend entries 13.5 pt. Axis lines, tick marks, scale labels, panel letters, headings and legend text are black. Color distinguishes the data. Light gridlines sit behind the curves, and white lettering remains on dark backgrounds. The SVGs preserve the glyph outlines. No local font installation is needed to view them.
 
 To regenerate these figures, install the regular, italic, bold and bold italic faces of Times New Roman. The repository contains no font files. On machines without this family the in-memory numerical checks may use Liberation Serif or STIX General. The [checks on the published artwork](FigureAudit.md#numerical-figure-typography) inspect the actual SVG and PDF files.
 
-At viewport widths up to 620 pixels the README stacks three figures vertically. [First exchange](../assets/readme/first-exchange-mobile.svg) · [Reaction bounds](../assets/readme/reaction-bounds-mobile.svg) · [Material comparison](../assets/readme/material-catalogue-mobile.svg). The [layout script](../Visualization/mobile_figures.py) reuses the original SVG paths. It repeats the material column beside both halves of the table. Run `python Visualization/mobile_figures.py --write` after updating those figures and omit `--write` to check the saved layouts.
+At viewport widths up to 620 pixels the README stacks panels vertically in four figures. [Prediction and fallback](../assets/readme/reaction-check-mobile.svg) · [First exchange](../assets/readme/first-exchange-mobile.svg) · [Reaction bounds](../assets/readme/reaction-bounds-mobile.svg) · [Material comparison](../assets/readme/material-catalogue-mobile.svg). The [layout script](../Visualization/mobile_figures.py) reuses the original SVG paths. It repeats the material column beside both halves of the table. Run `python Visualization/mobile_figures.py --write` after updating those figures and omit `--write` to check the saved layouts.
 
 ## Common-mesh comparisons
 

@@ -1682,6 +1682,14 @@ def axes_pair():
 
 
 def finish(fig,name):
+    # Black labels and axes. Retain line colors, field values and white overlays.
+    for pane in fig.axes:
+        pane.tick_params(axis="both", which="both", colors="black")
+        for spine in pane.spines.values():
+            spine.set_edgecolor("black")
+    for text in fig.findobj(mpl.text.Text):
+        if mpl.colors.to_hex(text.get_color()) != "#ffffff":
+            text.set_color("black")
     fig.savefig(name+".svg",metadata={"Date":None})
     fig.savefig(name+".png",dpi=600)
     plt.close(fig)

@@ -10,6 +10,12 @@ ART = ROOT / "assets/readme"
 # Coordinates are in the original SVG user units. Repeat the material column for
 # the second table. Both halves use the original legend and the same units.
 LAYOUT = {
+    ART / "reaction-check.svg": (
+        (864, 360), (432, 660), [
+            (0, 0, 432, 309, 0, 0, 1),
+            (432, 0, 432, 309, 0, 307, 1),
+            (216, 309, 432, 51, 0, 609, 1),
+        ]),
     ROOT / "Experiments/Figures/first_exchange.svg": (
         (864, 338.4), (432, 627), [
             (0, 0, 432, 289, 0, 0, 1),

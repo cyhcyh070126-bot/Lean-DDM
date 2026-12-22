@@ -7,6 +7,7 @@
 | Figure | Source of the plotted quantities | How to check the interpretation |
 |---|---|---|
 | [Proof graph](../assets/readme/proof-graph.pdf) | The [Atlas](../Supplements/Atlas/declarations.csv) and [Probes](../Supplements/Probes/claims.csv) exports | Follow an edge from a prerequisite to its user. A short stem attaches a theorem to its module. Only the directed module connections represent dependencies. [Graph conventions](../Visualization/README.md#reading-the-graph) |
+| [Displacement and force](../assets/readme/reaction-check.svg) | [Seed 617, direct and guarded iterations](../assets/readme/matched.csv) | Compare the force imbalances at update 27. The coordinate check maps all 110 line vertices to the iteration indices and log-scaled values in the CSV. The field bound first meets the tolerance at update 29 in the guarded run, beyond the plotted interval. |
 | [First exchange](../Experiments/Figures/first_exchange.svg) | [Two scalar problems](Results.md#the-model) | On the overlapping intervals multiply the two trace ratios. On the split rod apply the negative left reaction to the right half before mixing the new displacement with the old one. |
 | [Seven-node histories](../Experiments/traces.svg) | [Individual updates](../Experiments/trace_results.json) and the [assembled matrix](../Experiments/trace_operator.py) | Each of the 82 samples uses the FE residual at that iterate. A hollow marker identifies a fallback or refresh for the next update. |
 | [Reaction bounds](../assets/readme/reaction-bounds.svg) | [Five fitted traces](../Experiments/ReactionBounds/results.json) on [nonmatching meshes](../Experiments/ReactionBounds/README.md) | The original error interval and the upper bound after correction refer to different displacements. The compliance experiment in panel (d) has its own sequence of measurements. |
@@ -25,6 +26,7 @@ python Verification/check_evidence.py
 python Verification/check_results.py
 python Scripts/check_readme.py
 python Visualization/catalogue.py
+python Visualization/reaction_check.py
 python Visualization/check_points.py
 python Visualization/check_pdf.py
 python Visualization/check_typography.py
@@ -51,7 +53,9 @@ The first test compares both exported animations with the 3D projection at 40 ke
 
 ## Numerical figure typography
 
-[The export check](../Visualization/check_typography.py) reads the glyph references in 15 SVGs, verifies the lettering and relative size of 55 panel labels, and samples the heading, axis, tick and legend sizes on the reaction and material figures. It checks the font names in the text layers of 17 pages across four numerical PDFs. In the solver volume the plotted text consists of paths. The PDF check there covers the surrounding text.
+The palette check reads the published files. Across 34 Matplotlib figures it checks label fills, tick strokes and axis spines. White lettering is reserved for dark material cells, load bars and subdomain labels. The separately drawn [iteration history](../Experiments/traces.svg) has its own checks for black text and axes. These checks leave the data colors and light gridlines independent of the lettering. The PDF check also reads the fill color of each character in the five numerical volumes.
+
+[The export check](../Visualization/check_typography.py) reads the glyph references in 16 SVGs, verifies the lettering and relative size of 57 panel labels, and samples the heading, axis, tick and legend sizes on the reaction and material figures. It checks the font names in the text layers of 18 pages across five numerical PDFs. In the solver volume the plotted text consists of paths. The PDF check there covers the surrounding text.
 
 The numerical lettering uses Times New Roman. The gradient, transpose and star symbols use STIX where needed. The proof graph, the website and the host platform's Markdown styling are outside this numerical figure check.
 

@@ -1639,6 +1639,14 @@ def draw(curves):
     fig.legend(handles[::-1],labels[::-1],ncol=4,loc="lower center",
                bbox_to_anchor=(.5,.02),columnspacing=1.65,handlelength=2.8,
                handletextpad=.5,frameon=False)
+    # Black labels and axes. Retain line colors, field values and white overlays.
+    for pane in fig.axes:
+        pane.tick_params(axis="both", which="both", colors="black")
+        for spine in pane.spines.values():
+            spine.set_edgecolor("black")
+    for text in fig.findobj(mpl.text.Text):
+        if mpl.colors.to_hex(text.get_color()) != "#ffffff":
+            text.set_color("black")
     fig.savefig("checks.svg",metadata={"Date":None})
     fig.savefig("checks.png",dpi=600)
     plt.close(fig)

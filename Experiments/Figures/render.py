@@ -199,7 +199,7 @@ def stopping():
     field.plot(grid, np.ones_like(grid), "o", mfc="white", mec=INK, ms=6, clip_on=False)
     ax.tick_params(axis='y', pad=6)
     ax.plot(y/np.pi, trace, color=BLUE)
-    ax.axhline(0, color=GREY, lw=1, ls="--")
+    ax.axhline(0, color=paper.INK, lw=1, ls="--")
     ax.plot(grid, trace[::100], "o", mfc="white", mec=INK, ms=6, clip_on=False)
     ax.set(ylim=(-1.16, 1.16), xlim=(0, 1), yticks=[-1, -.5, 0, .5, 1])
     label(ax, "Seven zero readings", r"$y/\pi$", r"Incoming trace  $U_5(a,y)$")
@@ -266,8 +266,8 @@ def relaxation():
     ax.set(xlim=(-1.84, 1.84), ylim=(-2.17, 2.17), aspect="equal",
            xlabel="First coordinate", ylabel="Second coordinate")
     header(ax, "One optimal step")
-    ax.axhline(0, lw=.65, color=GREY, zorder=0)
-    ax.axvline(0, lw=.65, color=GREY, zorder=0)
+    ax.axhline(0, lw=.9, color=paper.INK, zorder=0)
+    ax.axvline(0, lw=.9, color=paper.INK, zorder=0)
     curve(norms, n, euclidean, 0, r"Euclidean  $\|e_n\|_2^2$", ls="--")
     curve(norms, n, energy, 2, r"Energy  $e_n^\top N e_n$")
     norms.set(yscale="log", xticks=n, ylim=(.001, 4))
@@ -371,7 +371,7 @@ def learned():
     fe.compare(float(np.linalg.norm(defect)), reference["operator_error_at_root"])
     reaction.bar(np.arange(1, m), 100*defect, width=.64,
                  color=[TEAL if v >= 0 else PLUM for v in defect])
-    reaction.axhline(0, color=INK, lw=.85)
+    reaction.axhline(0, color=paper.INK, lw=.85)
     reaction.set_xticks(np.arange(1, m))
     label(reaction, "Nodal reaction error", "Free interface node  $i$",
           r"$100\,(\hat r_i-r_i)/\|r\|_2$  (%)")

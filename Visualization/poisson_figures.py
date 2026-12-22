@@ -542,9 +542,9 @@ def print_page(pdf,fig,name):
                          w*pos.width/width,h*pos.height/height])
     for leg,pos in zip(fig.legends,legends):
         leg.set_bbox_to_anchor(((left+w*pos.x0)/width,(bottom+h*pos.y0)/height))
-    fig.text(.052,1-.48/height,heading,fontsize=21,weight="bold")
+    fig.text(.052,1-.48/height,heading,color=tf.paper.INK,fontsize=21,weight="bold")
     fig.text(.95,1-.45/height,f"Lean-DDM    /    {index:02d}",ha="right",
-             color=tf.GREEN,weight="bold",fontsize=13)
+             color=tf.paper.INK,weight="bold",fontsize=13)
     # Balance the caption by measured line width and keep quantities together.
     from matplotlib.font_manager import FontProperties
     font = FontProperties(family=tf.paper.FACE, size=13.5)
@@ -561,8 +561,8 @@ def print_page(pdf,fig,name):
     extent,first,last = min(options)
     assert extent < .89*width*fig.dpi, name
     fig.text(.052,1.21/height,first+"\n"+last,
-             va="top",family=tf.paper.FACE,fontsize=13.5,linespacing=1.25)
-    fig.text(.052,.225/height,source,fontsize=11.8,color=tf.SLATE)
+             va="top",color=tf.paper.INK,family=tf.paper.FACE,fontsize=13.5,linespacing=1.25)
+    fig.text(.052,.225/height,source,fontsize=11.8,color=tf.paper.INK)
     for p in [height-.62,1.35]:
         fig.add_artist(tf.Line2D([.052,.95],[p/height]*2,transform=fig.transFigure,
                                  color="#9eb6c9",lw=.85))

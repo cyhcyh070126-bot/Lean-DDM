@@ -1,12 +1,14 @@
 <h1 align="center">Lean-DDM</h1>
 
-<p align="center"><strong>When can a domain decomposition solver stop?</strong></p>
+<p align="center"><strong>Convergence and error bounds for domain decomposition in Lean 4</strong></p>
 
-Domain decomposition splits a large problem into smaller ones. The local solvers exchange values along their boundaries. **If those values barely change, can we trust the solution on the whole domain?**
+A domain decomposition solver splits a problem into smaller ones and exchanges data at their boundaries. **When the exchanged values barely change, how accurate is the solution on the whole domain?**
 
-Lean-DDM is a library of mathematical proofs checked by Lean 4 with Mathlib. For Schwarz iteration on overlapping rectangles, we prove how the overlap width enters a stopping rule and give a counterexample to using a small update alone. For subdomains sharing an interface, we prove when a force measurement can certify a candidate solution, including one proposed by a neural operator.
+**What we proved.** Using Lean 4 and Mathlib, we derived a stopping rule for Schwarz iteration on overlapping rectangles and constructed a counterexample that explains why the overlap width matters. For subdomains sharing an interface, we proved when the forces on that interface can bound the error and how much information a fixed number of exact force measurements can provide.
 
-In a [finite element (FE) experiment](#learned-and-exact-reactions-on-the-same-mesh), the relative displacement update fell below $10^{-8}$ while the force imbalance remained at **5.45%**. Checking the predicted reaction and switching to the FE reaction when needed brought the maximum nodal error below $10^{-8}$ on the same mesh.
+**How to use the results.** A solver that couples finite elements (FE) to a neural operator has two decisions to make. It can [check a predicted reaction force](#when-a-neural-operator-predicts-the-reaction) against an FE evaluation before using it in the next update. If the check fails, it uses the FE reaction. A separate [error bound](#learned-and-exact-reactions-on-the-same-mesh) tells the solver when it can stop.
+
+**What we observed.** In a [Poisson experiment](#learned-and-exact-reactions-on-the-same-mesh), two runs reached relative displacement changes below $10^{-8}$ at update 27. The relative FE force imbalance was **5.45%** with direct prediction and $1.40\times10^{-8}$ with the check. At update 29 the checked run also met the prescribed bound on the maximum nodal error.
 
 [What we proved](#what-is-proved) · [Numerical experiments](#numerical-experiments) · [Verification scope](#scope-of-the-verification) · [Reproduction](#reproduce-the-results) · [References](docs/LiteratureSurvey.md)
 
@@ -32,7 +34,7 @@ In a [finite element (FE) experiment](#learned-and-exact-reactions-on-the-same-m
 
 ## The model
 
-Partition a domain into two parts. Each local solver takes boundary data and returns a quantity that the other solver needs. The choice of that quantity changes the error equation.
+The value of the solution along an interface is its **trace**. Start with a unit trace error. On overlapping intervals each solver passes a value to the next. On a split rod the left solver returns a force, and the right solver converts that force back into a displacement.
 
 <p align="center">
   <a href="docs/Results.md#the-model">
@@ -51,13 +53,13 @@ Partition a domain into two parts. Each local solver takes boundary data and ret
 
 ## What is proved
 
-The two examples lead to different mathematical questions. Overlapping subdomains exchange boundary values. At a shared cut, a displacement must also produce forces that balance. The table groups the results by the information available to the solver.
+Each result below identifies what a solver can infer from a particular measurement or property of the problem. The links lead to the mathematical hypotheses and Lean proofs.
 
 | What the solver knows | What the Lean proofs establish |
 |---|---|
 | **Overlap and boundary changes** | On two [overlapping rectangles](DDM/Rectangle.lean#L96), exact alternating solves converge. A bound on the change along the entire interface [controls both local fields](DDM/Stopping.lean#L34). As the overlap shrinks, a [counterexample](DDM/Thin.lean#L89) has arbitrarily small changes with pointwise error close to one. |
 | **Energy removed by local corrections** | For successive orthogonal projections, the [Xu–Zikatanov identity](DDM/XZ.lean#L276) relates the contraction of a full sweep to the cost of splitting a vector among the subspaces. |
-| **Stiffness at a shared interface** | [Schur elimination](DDM/Schur.lean#L101) reduces a positive definite block system to an interface equation and interior recovery. The [Dirichlet–Neumann theorem](DDM/SharpDN.lean#L269) gives the exact range of constant relaxation weights that converge from every starting trace under its spectral hypotheses. |
+| **Stiffness at a shared interface** | [Schur elimination](DDM/Schur.lean#L101) reduces a positive definite block system to an interface equation and interior recovery. For $N\succ0$ and $D\succeq0$, [Dirichlet–Neumann iteration](DDM/SharpDN.lean#L269) converges from every starting trace exactly when $0\lt\omega\lt2/\beta$, with $\beta$ the largest generalized eigenvalue of $(N+D,N)$ on the nonempty finite interface. |
 | **An approximate reaction** | The [fixed-point identity](DDM/Interface.lean#L46) identifies the force imbalance left by a prediction error. A [relative error test](DDM/MatrixEnergy.lean#L166), together with stiffness and relaxation bounds, guarantees convergence in energy. |
 | **A limited number of exact reactions** | With a fixed load and known stiffness bounds, [one measurement](Supplements/Probes/StoppingBand.lean#L37) can certify a proposed displacement. For proportional bounds and sufficient dimension, we prove [optimal worst-case guarantees](Supplements/Probes/Adaptive.md) after a prescribed number of measurements. |
 
@@ -67,39 +69,64 @@ The two examples lead to different mathematical questions. Overlapping subdomain
 
 ## When can Schwarz iteration stop?
 
-For the Laplace equation on $[0,L]\times[0,H]$, split the horizontal interval into $[0,a]$ and $[b,L]$, where $0\lt b\lt a\lt L$ and $H\gt 0$. Assume compatible Dirichlet data, an exact global solution and exact sequential local solves with a compatible initial trace.
+Consider the Laplace equation on $[0,L]\times[0,H]$. The left rectangle ends at $x=a$ and the right one begins at $x=b$, with $0\lt b\lt a\lt L$ and $H\gt0$. Assume compatible Dirichlet data, a compatible initial trace, an exact global solution and exact sequential subdomain solves.
 
-Let $D_n$ bound the change of the left trace at $x=a$ between sweeps $n$ and $n+1$ **at every height**. Write $E_n$ for the larger of the two maximum absolute field errors against the global solution. For each integer $k\geq0$, the [Lean certificate](DDM/Stopping.lean#L34) gives
+Let $D_n$ bound the absolute change in the left trace at $x=a$ **at every height** between sweeps $n$ and $n+1$. Let $E_n$ be the larger of the two maximum absolute errors against the global solution. Define the geometric factor
 
 ```math
-\begin{gathered}q=\frac{b(L-a)}{a(L-b)}, \\[2pt]
-E_{n+k}\leq\frac{q^k}{1-q}D_n .\end{gathered}
+\rho=\frac{b}{a}\,\frac{L-a}{L-b}.
 ```
 
-Thus $D_n\leq(1-q)\tau$ is sufficient for $E_n\leq\tau$. When the overlap shrinks to zero around a fixed interior cut, $q$ approaches one. A [formal counterexample](DDM/Thin.lean#L89) shows that the trace change can be arbitrarily small while a pointwise error remains close to one. A finite set of sensors also requires a bound between sample points.
-
-## When a neural operator predicts the reaction
-
-Suppose the two FE subdomains share a displacement $x$. Let $r_N(x)$ and $r_D(x)$ be their outward reactions, including the applied loads. Equilibrium requires their sum to vanish. If a neural operator returns $r_D(x)+\delta$ instead of $r_D(x)$, what does a stationary update mean?
-
-Let $N$ be the positive definite stiffness on the receiving side and $\omega$ a nonzero relaxation weight. The [linear interface update](DDM/Interface.lean#L43) and its [fixed-point theorem](DDM/Interface.lean#L46) give
+The [Lean theorem](DDM/Stopping.lean#L34) bounds the error after $k$ further sweeps for every integer $k\geq0$. Taking $k=0$ gives a test for a requested tolerance $\tau$.
 
 ```math
 \begin{gathered}
-x^+=x-\omega N^{-1}\bigl(r_N(x)+r_D(x)+\delta\bigr),\\[3pt]
-x^+=x \quad\Longleftrightarrow\quad r_N(x)+r_D(x)=-\delta .
+E_{n+k}\leq \frac{\rho^k}{1-\rho}\,D_n,\\[5pt]
+D_n\leq (1-\rho)\tau
+\quad\Longrightarrow\quad E_n\leq\tau .
 \end{gathered}
 ```
 
-The prediction error can exactly cancel the true force imbalance in the update. To check a candidate, we can evaluate the missing FE reaction, compare the defect with the proposed imbalance and use the FE reaction if the prediction fails the [acceptance test](docs/Results.md#what-changes-when-a-network-replaces-a-local-solve). This check costs an FE evaluation. The [convergence proof](DDM/MatrixEnergy.lean#L166) requires the applied reaction to pass the test at every step, along with bounds on the stiffness and relaxation weight.
+**Why the overlap matters.** In the [interval example](#the-model), $\rho=4/9$, so the sufficient threshold is $5\tau/9$. As the overlap shrinks around an interior cut, $\rho$ approaches one. The [counterexample](DDM/Thin.lean#L89) gives arbitrarily small updates while a pointwise error stays close to one. Applying the rule to finitely many sensors also requires control between sensors.
+
+## When a neural operator predicts the reaction
+
+For a shared displacement $x$, let $r_N(x)$ and $r_D(x)$ be the outward FE reactions, including the applied loads. Their sum $r(x)=r_N(x)+r_D(x)$ vanishes at equilibrium. Write $\delta=\widehat r_D(x)-r_D(x)$ for the prediction error.
+
+**What does a stationary update imply?** Let $N$ be the positive definite receiving stiffness and $\omega$ a nonzero relaxation weight. The [update](DDM/Interface.lean#L43) and the [fixed-point identity](DDM/Interface.lean#L46) give
+
+```math
+\begin{gathered}
+x^+=x-\omega N^{-1}\bigl(r(x)+\delta\bigr),\\[5pt]
+x^+=x \quad\Longleftrightarrow\quad r(x)=-\delta .
+\end{gathered}
+```
+
+The update can vanish because the prediction error cancels the true force imbalance.
+
+**Can the solver use this prediction?** In the [checked iteration](docs/Results.md#what-changes-when-a-network-replaces-a-local-solve), evaluate the FE reaction and accept the prediction only if
+
+```math
+\begin{gathered}
+\lVert\delta\rVert_{N^{-1}}
+\leq \eta\,\lVert r(x)+\delta\rVert_{N^{-1}},\\[5pt]
+\lVert v\rVert_{N^{-1}}^2=v^\top N^{-1}v .
+\end{gathered}
+```
+
+Otherwise use the FE reaction, which sets the applied defect to zero. The [energy convergence theorem](DDM/MatrixEnergy.lean#L166) assumes this test holds at every step, $D\succeq0$, $N+D\preceq\Lambda N$, $\Lambda\geq1$, $\eta\geq0$ and $0\lt\omega\Lambda\lt2(1-\eta)$. Here $D$ is the stiffness of the side being approximated.
+
+**Can the solver stop?** Acceptance controls one step. A stopping decision requires an error estimate for the current solution. The [mesh experiment](#learned-and-exact-reactions-on-the-same-mesh) uses the true FE residual for this second decision. Computing that residual costs an FE evaluation.
 
 ## What can exact reactions tell us?
 
-Consider a linear system $Ax=f$ on a finite-dimensional real vector space $V$ with fixed known load $f$. Assume a known symmetric positive definite reference $B$ and allow **every** symmetric stiffness satisfying $B\preceq A\preceq q^2B$. Here $q\gt 1$ measures stiffness uncertainty. Define
+If the interface stiffness is uncertain, which displacement should we test next? Consider a linear system $Ax=f$ on a finite-dimensional real vector space $V$ with fixed known load $f$. Assume a known symmetric positive definite reference $B$ and allow **every** symmetric stiffness satisfying $B\preceq A\preceq q^2B$. Here $q\gt 1$ measures stiffness uncertainty. Define
 
 ```math
-\begin{gathered}t=\frac{q-1}{q+1},\\[2pt]
-\Delta_0=(1-q^{-2})\,f^\top B^{-1}f .\end{gathered}
+\begin{gathered}
+t=\frac{q-1}{q+1},\\[5pt]
+\Delta_0=(1-q^{-2})\,f^\top B^{-1}f .
+\end{gathered}
 ```
 
 A deterministic algorithm may choose each displacement using all earlier measurements. One query returns the full, exact vector $Ax$. The following are the smallest uniform worst-case bounds after $n$ queries. The proof gives both an attaining strategy and a lower bound for every such strategy.
@@ -108,6 +135,8 @@ A deterministic algorithm may choose each displacement using all earlier measure
 |---|---:|---:|
 | [Compliance width](Supplements/Probes/GameOptimal.lean#L59) for $f^\top A^{-1}f$ | $\dim V\ge 2n+1$ | $t^{2n}\Delta_0$ |
 | [Squared energy error](Supplements/Probes/GameEnergy.lean#L99) of a reconstructed displacement | $\dim V\ge 2n+2$ | $t^{2n+1}\Delta_0$ |
+
+For example, $q=2$ gives $t=1/3$. Under the dimension condition in the first row, one optimally chosen query reduces the worst-case compliance width to one ninth of its initial value.
 
 The squared energy error of $y$ is $(y-A^{-1}f)^\top A(y-A^{-1}f)$. The guarantee counts queries to the unknown operator. It assigns no cost to solves with known matrices. The [heavy-ball construction](Supplements/Probes/Momentum.md) uses a specific starting pair. A restricted family of physical coefficients can be easier to identify.
 
@@ -129,17 +158,38 @@ Read each row from left to right. The global solution and the reconstruction sha
 
 ### Learned and exact reactions on the same mesh
 
-We kept the mesh, load, relaxation and right FE solve fixed. A DeepONet predicted the homogeneous part of the left reaction from 31 interface displacements. The load contribution stayed exact. The table compares three runs at **update 27** against the same global FE solution, using seed 617 for the network.
+We kept the Poisson mesh, load, relaxation weight and right FE solve fixed. A DeepONet trained with seed 617 took 31 interface displacements and predicted the homogeneous part of the left reaction. The load contribution stayed exact. In panel (a) the solver used every prediction. In panel (b) it applied the [reaction test](#when-a-neural-operator-predicts-the-reaction) with $\eta=1/4$ and used the FE reaction whenever the test failed.
 
-| Left reaction | Maximum nodal error | Relative FE force imbalance |
+<p align="center">
+  <a href="assets/readme/reaction-check.pdf?raw=1">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="assets/readme/reaction-check-mobile.svg">
+      <img src="assets/readme/reaction-check.svg" alt="Direct prediction leaves a 5.45% force imbalance at update 27 despite a tiny displacement change. With FE fallback from update 6 the relative force imbalance falls to 1.40 times ten to the minus eight.">
+    </picture>
+  </a>
+</p>
+
+**Similar displacement changes, different errors.** At update 27 the relative displacement changes were $6.51\times10^{-9}$ in (a) and $9.03\times10^{-9}$ in (b). The circles show the change in displacement divided by the reference trace norm. The squares show the imbalance of the two FE reactions divided by the condensed load norm. Both ratios use Euclidean norms.
+
+| Left reaction at update 27 | Maximum nodal error | Relative FE force imbalance |
 |---|---:|---:|
 | Exact FE | $8.05\times10^{-9}$ | $7.45\times10^{-9}$ |
 | Direct prediction | $1.33\times10^{-2}$ | $5.45\times10^{-2}$ |
-| Prediction checked against FE, with fallback | $1.04\times10^{-8}$ | $1.40\times10^{-8}$ |
+| Prediction with FE fallback | $1.04\times10^{-8}$ | $1.40\times10^{-8}$ |
 
-At update 27 the direct run had a relative displacement update of $6.51\times10^{-9}$. By update 64 its force imbalance was still **5.45%**. The checked run reached a maximum nodal error bound of $8.67\times10^{-9}$ at **update 29**, after five accepted predictions and 24 FE corrections. The relative update uses the norm of the reference interface displacement. The relative imbalance uses the norm of the interface load.
+**Stopping without the reference field.** For this mesh let $S$ be the assembled interface stiffness, $g$ the condensed load and $r_k=Sx_k-g$ the true force imbalance. Exact interior recovery and the [discrete maximum principle for this stencil](Proofs.md#how-to-check-the-field-without-the-reference-solution) give the following bound on the maximum absolute nodal error $E_k$.
 
-[Field comparison](assets/readme/trace-fields.svg) · [Decision history](assets/readme/decisions.png) · [All updates](assets/readme/matched.csv) · [Training and linear control](docs/Results.md#what-changes-when-a-network-replaces-a-local-solve)
+```math
+\begin{aligned}
+E_k &= \lVert S^{-1}r_k\rVert_\infty \\[4pt]
+    &\leq \lVert S^{-1}\rVert_\infty\,\lVert r_k\rVert_\infty
+      = B_k .
+\end{aligned}
+```
+
+The checked run first met $B_k\leq10^{-8}$ at **update 29**, after five accepted predictions and 24 FE corrections. The computed bound was $8.67\times10^{-9}$ and the reference solve gave an actual error of $2.61\times10^{-9}$. In the direct run the relative FE imbalance was still **5.45%** at update 64. The bound uses a precomputed inverse norm and floating-point arithmetic. This comparison measures accuracy and does not establish a speedup.
+
+[Vector PDF](assets/readme/reaction-check.pdf?raw=1) · [Full fields](assets/readme/trace-fields.svg) · [Decision history](assets/readme/decisions.png) · [All updates](assets/readme/matched.csv) · [Training and linear control](docs/Results.md#what-changes-when-a-network-replaces-a-local-solve)
 
 ### Checking a learned trace after a material change
 
@@ -192,11 +242,17 @@ The [published DeepONet checkpoint](Supplements/Refinement/README.md#which-model
 | P2 measurement | Relaxation 0.1 | IQN-ILS, depth 8 |
 |---|---:|---:|
 | Updates | 118 | 24 |
-| Fixed-point residual | 9.46e−8 | 7.13e−8 |
+| Fixed-point residual | $9.46\times10^{-8}$ | $7.13\times10^{-8}$ |
 | Trace error | 2.094% | 2.094% |
 | FE force imbalance | 23.16% | 23.16% |
 
-Let $T$ denote the unaccelerated trace map and $x_{\mathrm{FE}}$ the reference FE trace. The fixed-point residual is $\lVert T(x)-x\rVert_2/\lVert x_{\mathrm{FE}}\rVert_2$. The last row imposes the final displacement on **both FE subdomains** and divides the norm of the summed reactions by the inner reaction norm at the reference solution. The [separate balance test](docs/TubeBalance.md) uses a different denominator and requires no reference solution.
+Let $T$ denote the unaccelerated trace map and $x_{\mathrm{FE}}$ the reference FE trace. The fixed-point residual in the table is
+
+```math
+\frac{\lVert T(x)-x\rVert_2}{\lVert x_{\mathrm{FE}}\rVert_2}.
+```
+
+The last row imposes the final displacement on **both FE subdomains** and divides the norm of the summed reactions by the inner reaction norm at the reference solution. The [separate balance test](docs/TubeBalance.md) uses a different denominator and requires no reference solution.
 
 ### Other solver comparisons
 

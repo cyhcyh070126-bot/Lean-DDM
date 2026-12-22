@@ -2,7 +2,7 @@
 <title id="title">Relative residual of the original FE interface equations</title>
 <desc id="desc">The direct surrogate stalls above one percent. Hollow symbols mark fallback or refresh decisions on the next step.</desc>
 <rect width="914" height="600" fill="white"/>
-<g font-family="Times New Roman, Liberation Serif, serif" font-size="18" fill="#172d43">
+<g font-family="Times New Roman, Liberation Serif, serif" font-size="18" fill="#000000">
 <path d="M86 48.0H876" stroke="#d4dee7"/>
 <text x="75" y="54.0" text-anchor="end">10<tspan dy="-7" font-size="13">0</tspan></text>
 <path d="M86 114.16666666666667H876" stroke="#d4dee7"/>
@@ -17,25 +17,25 @@
 <text x="75" y="384.8333333333333" text-anchor="end">10<tspan dy="-7" font-size="13">−10</tspan></text>
 <path d="M86 445.0H876" stroke="#d4dee7"/>
 <text x="75" y="451.0" text-anchor="end">10<tspan dy="-7" font-size="13">−12</tspan></text>
-<path d="M86.0 445v5" stroke="#4f6478"/>
+<path d="M86.0 445v5" stroke="#000000"/>
 <text x="86.0" y="470" text-anchor="middle">0</text>
-<path d="M184.75 445v5" stroke="#4f6478"/>
+<path d="M184.75 445v5" stroke="#000000"/>
 <text x="184.75" y="470" text-anchor="middle">4</text>
-<path d="M283.5 445v5" stroke="#4f6478"/>
+<path d="M283.5 445v5" stroke="#000000"/>
 <text x="283.5" y="470" text-anchor="middle">8</text>
-<path d="M382.25 445v5" stroke="#4f6478"/>
+<path d="M382.25 445v5" stroke="#000000"/>
 <text x="382.25" y="470" text-anchor="middle">12</text>
-<path d="M481.0 445v5" stroke="#4f6478"/>
+<path d="M481.0 445v5" stroke="#000000"/>
 <text x="481.0" y="470" text-anchor="middle">16</text>
-<path d="M579.75 445v5" stroke="#4f6478"/>
+<path d="M579.75 445v5" stroke="#000000"/>
 <text x="579.75" y="470" text-anchor="middle">20</text>
-<path d="M678.5 445v5" stroke="#4f6478"/>
+<path d="M678.5 445v5" stroke="#000000"/>
 <text x="678.5" y="470" text-anchor="middle">24</text>
-<path d="M777.25 445v5" stroke="#4f6478"/>
+<path d="M777.25 445v5" stroke="#000000"/>
 <text x="777.25" y="470" text-anchor="middle">28</text>
-<path d="M876.0 445v5" stroke="#4f6478"/>
+<path d="M876.0 445v5" stroke="#000000"/>
 <text x="876.0" y="470" text-anchor="middle">32</text>
-<path d="M86 41V445H876" fill="none" stroke="#52687b"/>
+<path d="M86 41V445H876" fill="none" stroke="#000000"/>
 <text x="481" y="501" text-anchor="middle" font-size="20">Completed interface updates</text>
 <text transform="translate(23 247) rotate(-90)" text-anchor="middle" font-size="20">Relative FE residual</text>
 <path id="FE-FE" d="M86.0 48.0 L110.6875 78.63144228976087 L135.375 104.37616332666383 L160.0625 127.24749004214529 L184.75 149.32785787363576 L209.4375 171.2306395499972 L234.125 193.08484679801614 L258.8125 214.9205402114439 L283.5 236.74795693977646 L308.1875 258.5723071202607 L332.875 280.39681483934066 L357.5625 302.2235625233642 L382.25 324.05386200310596 L406.9375 345.8884853554426 L431.625 367.7278151298232 L456.3125 389.5719998088111" fill="none" stroke="#205b96" stroke-width="2.5"/>
@@ -132,5 +132,5 @@
 <circle cx="481.0" cy="397.43410458807307" r="4" stroke="#714497" stroke-width="1.9" fill="#714497"><title>Cached increments · k=16 · 2.7400599e-11</title></circle>
 <path d="M657 540h38" fill="none" stroke="#714497" stroke-width="2.5" stroke-dasharray="2 4"/>
 <text x="704" y="546">Cached increments</text>
-<text x="457" y="582" text-anchor="middle" fill="#445b70" font-size="17">Hollow markers denote a fallback or refresh for the next update.</text>
+<text x="457" y="582" text-anchor="middle" fill="#000000" font-size="17">Hollow markers denote a fallback or refresh for the next update.</text>
 </g></svg>

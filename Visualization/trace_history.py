@@ -9,7 +9,7 @@ out = ['<svg xmlns="http://www.w3.org/2000/svg" width="914" height="600" viewBox
        '<title id="title">Relative residual of the original FE interface equations</title>',
        '<desc id="desc">The direct surrogate stalls above one percent. Hollow symbols mark fallback or refresh decisions on the next step.</desc>',
        '<rect width="914" height="600" fill="white"/>',
-       '<g font-family="Times New Roman, Liberation Serif, serif" font-size="18" fill="#172d43">']
+       '<g font-family="Times New Roman, Liberation Serif, serif" font-size="18" fill="#000000">']
 keys = [
     ('FE-FE','FE–FE','#205b96','',94),
     ('FE-NO','Direct surrogate','#bd450d','10 4',267),
@@ -23,9 +23,9 @@ for power in range(0, 13, 2):
     out.append(f'<text x="75" y="{y+6}" text-anchor="end">10<tspan dy="-7" font-size="13">{exp}</tspan></text>')
 for step in range(0, 33, 4):
     x = 86+790*step/32
-    out.append(f'<path d="M{x} 445v5" stroke="#4f6478"/>')
+    out.append(f'<path d="M{x} 445v5" stroke="#000000"/>')
     out.append(f'<text x="{x}" y="470" text-anchor="middle">{step}</text>')
-out.extend(['<path d="M86 41V445H876" fill="none" stroke="#52687b"/>',
+out.extend(['<path d="M86 41V445H876" fill="none" stroke="#000000"/>',
             '<text x="481" y="501" text-anchor="middle" font-size="20">Completed interface updates</text>',
             '<text transform="translate(23 247) rotate(-90)" text-anchor="middle" font-size="20">Relative FE residual</text>'])
 for key, title, color, dash, x0 in keys:
@@ -44,6 +44,6 @@ for key, title, color, dash, x0 in keys:
     out.extend(dots)
     out.append(f'<path d="M{x0} 540h38" {style}/>')
     out.append(f'<text x="{x0+47}" y="546">{title}</text>')
-out.append('<text x="457" y="582" text-anchor="middle" fill="#445b70" font-size="17">Hollow markers denote a fallback or refresh for the next update.</text>')
+out.append('<text x="457" y="582" text-anchor="middle" fill="#000000" font-size="17">Hollow markers denote a fallback or refresh for the next update.</text>')
 out.append('</g></svg>')
 (HERE/"traces.svg").write_bytes(("\n".join(out)+"\n").encode("utf8"))

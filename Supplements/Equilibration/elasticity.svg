@@ -770,7 +770,7 @@ z
     </g>
     <g id="text_5">
      <!-- $x$ -->
-     <g style="fill: #162e42" transform="translate(106.37244 130.688505) scale(0.09 -0.09)">
+     <g transform="translate(106.37244 130.688505) scale(0.09 -0.09)">
       <defs>
        <path id="STIXGeneral-Italic-78" d="M 1555 2272 
 L 1632 1907 
@@ -871,7 +871,7 @@ L -2.5 0
     </g>
     <g id="text_9">
      <!-- $y$ -->
-     <g style="fill: #162e42" transform="translate(30.115004 70.77636) rotate(-90) scale(0.09 -0.09)">
+     <g transform="translate(30.115004 70.77636) rotate(-90) scale(0.09 -0.09)">
       <defs>
        <path id="STIXGeneral-Italic-79" d="M 1555 1190 
 L 1690 486 
@@ -928,26 +928,26 @@ L 130.1832 25.17984
    <g id="patch_3">
     <path d="M 43.04016 112.32288 
 L 43.04016 25.17984 
-" style="fill: none; stroke: #263d50; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_4">
     <path d="M 173.75472 112.32288 
 L 173.75472 25.17984 
-" style="fill: none; stroke: #263d50; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_5">
     <path d="M 43.04016 112.32288 
 L 173.75472 112.32288 
-" style="fill: none; stroke: #263d50; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_6">
     <path d="M 43.04016 25.17984 
 L 173.75472 25.17984 
-" style="fill: none; stroke: #263d50; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_10">
     <!-- (a)  Monolithic solve -->
-    <g style="fill: #162e42" transform="translate(43.04016 18.17984) scale(0.09 -0.09)">
+    <g transform="translate(43.04016 18.17984) scale(0.09 -0.09)">
      <defs>
       <path id="TimesNewRomanPSMT-28" d="M 1988 -1253 
 L 1988 -1369 
@@ -2005,7 +2005,7 @@ L 345.384 68.75136
     </g>
     <g id="text_15">
      <!-- $x$ -->
-     <g style="fill: #162e42" transform="translate(278.00172 130.688505) scale(0.09 -0.09)">
+     <g transform="translate(278.00172 130.688505) scale(0.09 -0.09)">
       <use xlink:href="#STIXGeneral-Italic-78" transform="translate(0 0.90625)"/>
      </g>
     </g>
@@ -2065,26 +2065,26 @@ L 301.81248 25.17984
    <g id="patch_8">
     <path d="M 214.66944 112.32288 
 L 214.66944 25.17984 
-" style="fill: none; stroke: #263d50; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_9">
     <path d="M 345.384 112.32288 
 L 345.384 25.17984 
-" style="fill: none; stroke: #263d50; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_10">
     <path d="M 214.66944 112.32288 
 L 345.384 112.32288 
-" style="fill: none; stroke: #263d50; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_11">
     <path d="M 214.66944 25.17984 
 L 345.384 25.17984 
-" style="fill: none; stroke: #263d50; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_19">
     <!-- (b)  Repaired field, $k=1$ -->
-    <g style="fill: #162e42" transform="translate(214.66944 18.17984) scale(0.09 -0.09)">
+    <g transform="translate(214.66944 18.17984) scale(0.09 -0.09)">
      <defs>
       <path id="TimesNewRomanPSMT-62" d="M 984 2369 
 Q 1400 2947 1881 2947 
@@ -3102,7 +3102,7 @@ L 517.01328 68.75136
     </g>
     <g id="text_24">
      <!-- $x$ -->
-     <g style="fill: #162e42" transform="translate(449.631 130.688505) scale(0.09 -0.09)">
+     <g transform="translate(449.631 130.688505) scale(0.09 -0.09)">
       <use xlink:href="#STIXGeneral-Italic-78" transform="translate(0 0.90625)"/>
      </g>
     </g>
@@ -3162,26 +3162,26 @@ L 473.44176 25.17984
    <g id="patch_13">
     <path d="M 386.29872 112.32288 
 L 386.29872 25.17984 
-" style="fill: none; stroke: #263d50; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_14">
     <path d="M 517.01328 112.32288 
 L 517.01328 25.17984 
-" style="fill: none; stroke: #263d50; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_15">
     <path d="M 386.29872 112.32288 
 L 517.01328 112.32288 
-" style="fill: none; stroke: #263d50; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_16">
     <path d="M 386.29872 25.17984 
 L 517.01328 25.17984 
-" style="fill: none; stroke: #263d50; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_28">
     <!-- (c)  Signed difference -->
-    <g style="fill: #162e42" transform="translate(386.29872 18.17984) scale(0.09 -0.09)">
+    <g transform="translate(386.29872 18.17984) scale(0.09 -0.09)">
      <defs>
       <path id="TimesNewRomanPSMT-53" d="M 2934 4334 
 L 2934 2869 
@@ -3788,7 +3788,7 @@ z
     </g>
     <g id="text_36">
      <!-- Horizontal displacement -->
-     <g style="fill: #162e42" transform="translate(150.36651 179.005385) scale(0.09 -0.09)">
+     <g transform="translate(150.36651 179.005385) scale(0.09 -0.09)">
       <defs>
        <path id="TimesNewRomanPSMT-48" d="M 1316 2272 
 L 3284 2272 
@@ -3967,7 +3967,7 @@ L 319.34736 156.85632
 L 319.34736 159.98976 
 L 69.60816 159.98976 
 z
-" style="fill: none; stroke: #263d50; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
   </g>
   <g id="axes_5">
@@ -4304,7 +4304,7 @@ z
     </g>
     <g id="text_40">
      <!-- $w_x-u_x$ -->
-     <g style="fill: #162e42" transform="translate(438.786 179.005385) scale(0.09 -0.09)">
+     <g transform="translate(438.786 179.005385) scale(0.09 -0.09)">
       <defs>
        <path id="STIXGeneral-Italic-77" d="M 2579 2726 
 L 2784 474 
@@ -4402,7 +4402,7 @@ L 517.01328 156.85632
 L 517.01328 159.98976 
 L 386.29872 159.98976 
 z
-" style="fill: none; stroke: #263d50; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
   </g>
   <g id="axes_6">
@@ -4508,7 +4508,7 @@ z
     </g>
     <g id="text_48">
      <!-- Dual step $k$ -->
-     <g style="fill: #162e42" transform="translate(88.14744 330.61793) scale(0.09 -0.09)">
+     <g transform="translate(88.14744 330.61793) scale(0.09 -0.09)">
       <defs>
        <path id="TimesNewRomanPSMT-44" d="M 109 0 
 L 109 116 
@@ -4672,7 +4672,7 @@ L 173.75472 304.854739
     </g>
     <g id="text_53">
      <!-- Relative energy -->
-     <g style="fill: #162e42" transform="translate(18.118129 292.599489) rotate(-90) scale(0.09 -0.09)">
+     <g transform="translate(18.118129 292.599489) rotate(-90) scale(0.09 -0.09)">
       <defs>
        <path id="TimesNewRomanPSMT-79" d="M 38 2863 
 L 1372 2863 
@@ -4844,16 +4844,16 @@ z
    <g id="patch_22">
     <path d="M 43.04016 308.55168 
 L 43.04016 220.07808 
-" style="fill: none; stroke: #263d50; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_23">
     <path d="M 43.04016 308.55168 
 L 173.75472 308.55168 
-" style="fill: none; stroke: #263d50; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_54">
     <!-- (d)  Uniform plane strain -->
-    <g style="fill: #162e42" transform="translate(43.04016 213.07808) scale(0.09 -0.09)">
+    <g transform="translate(43.04016 213.07808) scale(0.09 -0.09)">
      <defs>
       <path id="TimesNewRomanPSMT-55" d="M 3053 4122 
 L 3053 4238 
@@ -5025,7 +5025,7 @@ z
     </g>
     <g id="text_62">
      <!-- Dual step $k$ -->
-     <g style="fill: #162e42" transform="translate(259.77672 330.61793) scale(0.09 -0.09)">
+     <g transform="translate(259.77672 330.61793) scale(0.09 -0.09)">
       <use xlink:href="#TimesNewRomanPSMT-44" transform="translate(0 0.5625)"/>
       <use xlink:href="#TimesNewRomanPSMT-75" transform="translate(72.216797 0.5625)"/>
       <use xlink:href="#TimesNewRomanPSMT-61" transform="translate(122.216797 0.5625)"/>
@@ -5210,16 +5210,16 @@ L 341.29917 295.593509
    <g id="patch_25">
     <path d="M 214.66944 308.55168 
 L 214.66944 220.07808 
-" style="fill: none; stroke: #263d50; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_26">
     <path d="M 214.66944 308.55168 
 L 345.384 308.55168 
-" style="fill: none; stroke: #263d50; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_67">
     <!-- (e)  Layered plane strain -->
-    <g style="fill: #162e42" transform="translate(214.66944 213.07808) scale(0.09 -0.09)">
+    <g transform="translate(214.66944 213.07808) scale(0.09 -0.09)">
      <defs>
       <path id="TimesNewRomanPSMT-4c" d="M 3669 1172 
 L 3772 1150 
@@ -5381,7 +5381,7 @@ z
     </g>
     <g id="text_75">
      <!-- Dual step $k$ -->
-     <g style="fill: #162e42" transform="translate(431.406 330.61793) scale(0.09 -0.09)">
+     <g transform="translate(431.406 330.61793) scale(0.09 -0.09)">
       <use xlink:href="#TimesNewRomanPSMT-44" transform="translate(0 0.5625)"/>
       <use xlink:href="#TimesNewRomanPSMT-75" transform="translate(72.216797 0.5625)"/>
       <use xlink:href="#TimesNewRomanPSMT-61" transform="translate(122.216797 0.5625)"/>
@@ -5566,16 +5566,16 @@ L 512.92845 301.738665
    <g id="patch_28">
     <path d="M 386.29872 308.55168 
 L 386.29872 220.07808 
-" style="fill: none; stroke: #263d50; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_29">
     <path d="M 386.29872 308.55168 
 L 517.01328 308.55168 
-" style="fill: none; stroke: #263d50; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 0.58; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_80">
     <!-- (f)  Layered 3D solid -->
-    <g style="fill: #162e42" transform="translate(386.29872 213.07808) scale(0.09 -0.09)">
+    <g transform="translate(386.29872 213.07808) scale(0.09 -0.09)">
      <use xlink:href="#TimesNewRomanPSMT-28"/>
      <use xlink:href="#TimesNewRomanPSMT-66" transform="translate(33.300781 0)"/>
      <use xlink:href="#TimesNewRomanPSMT-29" transform="translate(66.601562 0)"/>
@@ -5612,7 +5612,7 @@ L 144.836016 355.096204
    </g>
    <g id="text_81">
     <!-- Lower bound -->
-    <g style="fill: #162e42" transform="translate(150.236016 358.246204) scale(0.09 -0.09)">
+    <g transform="translate(150.236016 358.246204) scale(0.09 -0.09)">
      <defs>
       <path id="TimesNewRomanPSMT-77" d="M 41 2863 
 L 1241 2863 
@@ -5676,7 +5676,7 @@ L 247.974609 355.096204
    </g>
    <g id="text_82">
     <!-- Reference error -->
-    <g style="fill: #162e42" transform="translate(253.374609 358.246204) scale(0.09 -0.09)">
+    <g transform="translate(253.374609 358.246204) scale(0.09 -0.09)">
      <use xlink:href="#TimesNewRomanPSMT-52"/>
      <use xlink:href="#TimesNewRomanPSMT-65" transform="translate(66.699219 0)"/>
      <use xlink:href="#TimesNewRomanPSMT-66" transform="translate(111.083984 0)"/>
@@ -5705,7 +5705,7 @@ L 359.082422 355.096204
    </g>
    <g id="text_83">
     <!-- Upper bound -->
-    <g style="fill: #162e42" transform="translate(364.482422 358.246204) scale(0.09 -0.09)">
+    <g transform="translate(364.482422 358.246204) scale(0.09 -0.09)">
      <use xlink:href="#TimesNewRomanPSMT-55"/>
      <use xlink:href="#TimesNewRomanPSMT-70" transform="translate(72.216797 0)"/>
      <use xlink:href="#TimesNewRomanPSMT-70" transform="translate(122.216797 0)"/>

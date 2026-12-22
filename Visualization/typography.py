@@ -11,7 +11,7 @@ AVAILABLE = FAMILY in fm.get_font_names()
 FACE = FAMILY if AVAILABLE else (
     "Liberation Serif" if "Liberation Serif" in fm.get_font_names() else "STIXGeneral")
 HEADING, LABEL, TICK, KEY = 17.0, 14.5, 13.5, 13.5
-INK = "#142b42"
+INK = "#000000"
 
 
 def configure(*, export=False):
@@ -28,6 +28,8 @@ def configure(*, export=False):
                     raise RuntimeError(f"Missing {FACE} {weight} {style}")
     warnings.filterwarnings("error", message="Glyph .* missing from font.*")
     mpl.rcParams.update({
+        "axes.edgecolor": INK, "axes.labelcolor": INK, "text.color": INK,
+        "xtick.color": INK, "ytick.color": INK, "axes.titlecolor": INK,
         "font.family": FACE, "font.serif": [FACE], "font.size": LABEL,
         "axes.labelsize": LABEL, "axes.titlesize": HEADING,
         "axes.titleweight": "normal", "legend.fontsize": KEY,
@@ -56,8 +58,15 @@ def header(ax, letter, text, pad=11, center=.55):
 
 def finish(fig):
     """Normalize typographic roles after adding all axes and colorbars."""
+    # Apply after plot-specific styles. Never recolor the data artists or grid.
     for ax in fig.axes:
+        ax.tick_params(axis="both", which="both", colors=INK)
+        for spine in ax.spines.values():
+            spine.set_edgecolor(INK)
+            spine.set_linewidth(max(spine.get_linewidth(), size(fig, .9)))
         for axis in (ax.xaxis, ax.yaxis):
+            axis.label.set_color(INK)
+            axis.get_offset_text().set_color(INK)
             axis.label.set_fontsize(size(fig,LABEL))
             axis.get_offset_text().set_fontsize(size(fig,TICK))
             for tick in axis.get_ticklabels():
@@ -69,6 +78,10 @@ def finish(fig):
     for leg in legends:
         for text in leg.get_texts():
             text.set_fontsize(size(fig,KEY))
+    # Keep white lettering on dark fields and failed material cells legible.
+    for text in fig.findobj(mpl.text.Text):
+        if mpl.colors.to_hex(text.get_color()) != "#ffffff":
+            text.set_color(INK)
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
     for ax in fig.axes:
