@@ -118,7 +118,7 @@ Indeed, multiply by $e$ and choose its pairings with the two starred columns as 
 Each body has three strips of unit width. The plane strain rectangle is $[0,3]\times[0,2]$ with 12 linear triangles. The solid is $[0,3]\times[0,1]^2$ with 18 linear tetrahedra. Split each unit cell along the coordinate permutations. Clamp $x=0$, apply constant traction $(1,1/3)$ or $(1,1/3,-1/5)$ at $x=3$ and leave the remaining faces free. Coordinates and loads use dimensionless units. In each strip both Lamé coefficients equal the listed modulus. The element bilinear form is the volume times
 
 ```math
-m_j\big[\operatorname{tr}\varepsilon(v)\operatorname{tr}\varepsilon(w)
+m_j\big[\mathrm{tr}\,\varepsilon(v)\mathrm{tr}\,\varepsilon(w)
        +2\varepsilon(v):\varepsilon(w)\big],\qquad
 \varepsilon(v)=(\nabla v+\nabla v^T)/2 .
 ```

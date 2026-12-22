@@ -25,7 +25,7 @@ Indeed each reduced competitor has a full preimage in the Krylov space. Compare 
 
 ## Exact restricted additive Schwarz on four unknowns
 
-Let $K=\operatorname{tridiag}(-1,2,-1)$ and $f=(2,-2/3,-2/3,2)^T$. Solve the principal triples $(1,2,3)$ and $(2,3,4)$ exactly. Keep rows 1 and 2 of the first patch and rows 3 and 4 in global numbering from the second. This defines $M^{-1}$, with $A=M^{-1}K$. The two-sided inverse of either local block is checked by `exact_local`.
+Let $K=\mathrm{tridiag}(-1,2,-1)$ and $f=(2,-2/3,-2/3,2)^T$. Solve the principal triples $(1,2,3)$ and $(2,3,4)$ exactly. Keep rows 1 and 2 of the first patch and rows 3 and 4 in global numbering from the second. This defines $M^{-1}$, with $A=M^{-1}K$. The two-sided inverse of either local block is checked by `exact_local`.
 
 $$
 A x=(x_1-x_4/4,\ x_2-x_4/2,\ x_3-x_1/2,\ x_4-x_1/4)^T.
@@ -481,7 +481,7 @@ $$
 **Lean result.** For these scalar objectives, `Family.squares` and `Family.cubic` establish the sum formula and $H_m\ge m^3/6$. Completing the square in `Family.excess` gives the unique minimizers in `Family.unique`. The ratio of the optimal full and reduced step lengths satisfies
 
 $$
-0<\frac{a_{\rm full}}{a_{\rm reduced}}
+0<\frac{a_{\mathrm{full}}}{a_{\mathrm{reduced}}}
 =\frac{9}{9+H_m}\leq\frac{54}{m^3}
 \longrightarrow 0 .
 $$

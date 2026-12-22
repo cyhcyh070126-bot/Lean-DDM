@@ -19,7 +19,7 @@ b_{ij}(h_i)=(K_i)_{jj}-\sum_{\ell\ne j}|(K_i)_{j\ell}|\,h_{i\ell}/h_{ij}.
 Write $\mathrm{Rows}(K,w,h)$ when every interior row bound is nonnegative and $\sum_i b_{ij}(h_i)\ge w_j$ on each trace coordinate. Individual trace contributions and the target vector $w$ may be signed. Write $E_i$ for the map selecting piece $i$'s interior and copying the shared trace. Define $P_i$ by keeping the **signed diagonal** of $K_i$ and replacing off-diagonal entries with their negative absolute values.
 
 ```math
-D=\sum_i E_i^\top P_i E_i-\operatorname{diag}(0,w).
+D=\sum_i E_i^\top P_i E_i-\mathrm{diag}(0,w).
 ```
 
 **Theorem** (`feasible` and `synchronize`). The following statements are equivalent, including at a singular threshold.
@@ -96,7 +96,7 @@ w=(\delta-\gamma t,\ \delta-2\gamma/t,\ \delta-\gamma t).
 The ratio $t>1$ uniquely solves $B(t^2-2)+2\kappa t=0$ among positive ratios. Restoring the shared measurement gives the exact identity
 
 ```math
-z^\top(\operatorname{diag}(w)+\kappa L^\top L-\lambda I)z
+z^\top(\mathrm{diag}(w)+\kappa L^\top L-\lambda I)z
 =\kappa\left((t-1)(a-c)^2+\frac{(t(a+c)-2b)^2}{t}\right)\ge0 .
 ```
 

@@ -10,7 +10,7 @@ A solver can certify one requested output before it has recovered the entire dis
 
 ## Finite termination of the projected iteration
 
-Use the [saddle system and notation from the elasticity chapter](../Equilibration/README.md#error-bounds-for-the-two-fields). Work in exact finite real arithmetic. The broken stiffness $K$ is symmetric positive semidefinite, $B$ is rectangular and $Z$ spans $\ker K$ exactly. Assume $g\in\operatorname{im}B$ and $f\perp\ker K\cap\ker B$. The discrete reference satisfies
+Use the [saddle system and notation from the elasticity chapter](../Equilibration/README.md#error-bounds-for-the-two-fields). Work in exact finite real arithmetic. The broken stiffness $K$ is symmetric positive semidefinite, $B$ is rectangular and $Z$ spans $\ker K$ exactly. Assume $`g\in\mathrm{im}\,B`$ and $f\perp\ker K\cap\ker B$. The discrete reference satisfies
 
 ```math
 Ku+B^T\lambda=f,\qquad Bu=g,\qquad Q(x)=x^TKx .
@@ -31,10 +31,10 @@ A state contains a multiplier $\mu$, a Neumann representative $z$ with $Kz+B^T\m
 
 The response equation survives the linear combination. Old directions do no work on the current jump, so $`p^T(Bz-g)=\|d\|_2^2`$. This is positive at a nonterminal state, forcing $Q(y)>0$. Old jump pairings remain zero by conjugacy. The new one vanishes by the step formula. The energy falls by $`\|d\|_2^4/Q(y)`$ (`new_direction`, `after_step`, `strict_drop`).
 
-For a common starting point, let $E_{\rm SD}$ and $E_{\rm CD}$ denote the next squared energy errors from the raw and orthogonalized directions. Orthogonality gives $Q(v)=Q(y)+Q(v-y)$. The checked comparison is
+For a common starting point, let $E_{\mathrm{SD}}$ and $E_{\mathrm{CD}}$ denote the next squared energy errors from the raw and orthogonalized directions. Orthogonality gives $Q(v)=Q(y)+Q(v-y)$. The checked comparison is
 
 ```math
-E_{\rm SD}-E_{\rm CD}=
+E_{\mathrm{SD}}-E_{\mathrm{CD}}=
 \frac{\|d\|_2^4\,Q(v-y)}{Q(y)Q(v)}\ge0.
 ```
 
@@ -45,14 +45,14 @@ There is a tie exactly when $K(v-y)=0$ (`advantage`, `no_worse`, `tie_iff`). Thi
 The load vectors $Ky_i$ are linearly independent. Pair a vanishing combination with $y_j$ to isolate the coefficient of the positive number $Q(y_j)$. Every such load belongs to
 
 ```math
-\mathcal U=\operatorname{im}K\cap\operatorname{im}B^T
+\mathcal U=\mathrm{im}\,K\cap\mathrm{im}\,B^T
           =B^T\ker((BZ)^T).
 ```
 
-Restrict $Z^T$ to $\operatorname{im}B^T$. Its kernel corresponds to $\mathcal U$ and its range is $\operatorname{im}(BZ)^T$. Thus
+Restrict $Z^T$ to $`\mathrm{im}\,B^T`$. Its kernel corresponds to $\mathcal U$ and its range is $\mathrm{im}(BZ)^T$. Thus
 
 ```math
-m=\dim\mathcal U=\operatorname{rank}(B^T)-\operatorname{rank}((BZ)^T).
+m=\dim\mathcal U=\mathrm{rank}(B^T)-\mathrm{rank}((BZ)^T).
 ```
 
 The proof uses rank–nullity without an inverse (`capacity_formula`). Row representations with the same homogeneous kernel give the same $m$ (`capacity_invariant`). Each active step adds one independent direction. At capacity there can be no further active step. `finite_stop` covers every legal trajectory whose initial history already satisfies the invariants. `terminal_field` recovers equilibrium after at most $m$ steps from an empty history, with displacement unique only when $`\ker K\cap\ker B=\{0\}`$. It also covers $m=0$.
@@ -328,13 +328,13 @@ At each step use the repaired direct field $w$ for the candidate $s=\ell^Tw$ and
 | Projected Euclidean residuals | 6 | 6 | 5 | 5 |
 | Shifted overlapping patch interval | 4 | 4 | 4 | 3 |
 
-**How the constants were chosen.** The assembled unknowns consist of three free columns at $x=1,2,3$, each with six displacement entries. The two patches use columns $(1,2)$ and $(2,3)$. Let $E_1,E_2$ be these coordinate injections. With $A=R^TKR$, take $P=R[E_1,E_2]$ and $M=\operatorname{diag}(E_1^TAE_1,E_2^TAE_2)$. Assign a fraction of the common column to the first patch and the rest to the second. Each split satisfies $PD=R$. For each comparison start at one and double the bound until an exact positive $LDL^T$ factorization succeeds. This sufficient check is stricter than semidefiniteness.
+**How the constants were chosen.** The assembled unknowns consist of three free columns at $x=1,2,3$, each with six displacement entries. The two patches use columns $(1,2)$ and $(2,3)$. Let $E_1,E_2$ be these coordinate injections. With $A=R^TKR$, take $P=R[E_1,E_2]$ and $M=\mathrm{diag}(E_1^TAE_1,E_2^TAE_2)$. Assign a fraction of the common column to the first patch and the rest to the second. Each split satisfies $PD=R$. For each comparison start at one and double the bound until an exact positive $LDL^T$ factorization succeeds. This sufficient check is stricter than semidefiniteness.
 
 | Fraction given to patch 1 | 0 | 1/2 | 1 |
 |---|---:|---:|---:|
 | Verified $C$ | 256 | 64 | 32 |
 
-We use the smallest tested constant, $32$, before evaluating either output. The separate Euclidean test also gives $C_0=32$. No optimization over all possible splits is claimed. For the additive run, flipping the signs of the second block with $S=\operatorname{diag}(I,-I)$ gives $2M-P^TKP=S^TP^TKPS$, proving $L=2$ by `two_patches`. The program checks the identity exactly.
+We use the smallest tested constant, $32$, before evaluating either output. The separate Euclidean test also gives $C_0=32$. No optimization over all possible splits is claimed. For the additive run, flipping the signs of the second block with $S=\mathrm{diag}(I,-I)$ gives $2M-P^TKP=S^TP^TKPS$, proving $L=2$ by `two_patches`. The program checks the identity exactly.
 
 **A separate overlapping solve** starts at zero with $\alpha=1/2$. Its guaranteed per-step energy factor is $63/64$. Measured relative energy at steps $1,4,8,12$ is $0.8241213$, $0.5847086$, $0.3937421$, $0.2790244$. This run checks the additive theorem. The output curves above use the nonoverlapping full-history trajectory with patches applied only for error estimation.
 

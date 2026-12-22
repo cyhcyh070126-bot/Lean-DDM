@@ -82,7 +82,7 @@ Assume one joint upper bound on the trace couplings,
 \sum_i\beta_i\|B_i y\|^2\le\kappa\|y\|^2\quad\text{for every }y,\qquad \kappa>0.
 ```
 
-The contributions may share coordinates. With $B_i=T_iP_i$, `MortarBounds.mortar_cover` gives one sufficient route. Check $`\beta_i\|T_i b\|^2\le c_i Q_{M_i^{\rm face}}(b)`$, $c_i\ge0$ and $`\sum_i c_i Q_{N_i}(y)\le\kappa\|y\|^2`$. Projection stability then proves the joint bound. A direct assembled matrix check can give a tighter constant.
+The contributions may share coordinates. With $B_i=T_iP_i$, `MortarBounds.mortar_cover` gives one sufficient route. Check $`\beta_i\|T_i b\|^2\le c_i Q_{M_i^{\mathrm{face}}}(b)`$, $c_i\ge0$ and $`\sum_i c_i Q_{N_i}(y)\le\kappa\|y\|^2`$. Projection stability then proves the joint bound. A direct assembled matrix check can give a tighter constant.
 
 Set $D(x)=\sum_i B_i^Tp_i(x)$. For any family $s_i$ and $t=\sum_iB_i^Ts_i$, weighted Young inequalities tested at $t$ give
 

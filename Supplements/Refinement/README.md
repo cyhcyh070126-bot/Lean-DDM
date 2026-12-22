@@ -161,7 +161,7 @@ This resolves the power of $N$ for this grid and these spaces. The constants are
 Keep a fixed share $0<t\le1$ of nodal copying. Use the same essential boundary constraints on both sides. In common nodal ordering the transfer and dual action are
 
 ```math
-P_t=(1-t)A^{-1}C+tI,\qquad f_{\rm source}=P_t^\top f_{\rm target}.
+P_t=(1-t)A^{-1}C+tI,\qquad f_{\mathrm{source}}=P_t^\top f_{\mathrm{target}}.
 ```
 
 Use the transpose on **assembled load vectors**. If traction coefficients are supplied instead, integrate them against the target shapes first. Work preservation is the identity $(P_t q)^\top f=q^\top P_t^\top f$.
@@ -175,7 +175,7 @@ q^\top A P_t q\ge t q^\top Aq,\qquad
 
 Lean proves the squared pairing bound and produces the admissible test. The norm form above follows by Cauchy–Schwarz. The result controls loss of information in these two spaces. It gives no optimal mixing parameter or universal PDE error estimate. Orthogonal projection also minimizes target mismatch. For any fixed trace, the extra squared mismatch of the blend equals $`t^2\|(I-P)q\|_A^2`$ by orthogonality in the target space. The cost of extra stability is therefore measurable.
 
-The `waves.py` sweep uses $N=2,4,8,12,16,24,32,48,64,79$ and $L=\max(1,\operatorname{round}(49N/79))$. At $N=79$ the witness has projection ratio 0.001699 with free tests and 0.001363 with the end constraint. Its proved upper bound is 0.011911. The separate sinusoidal probe on the tube appears [below](#the-two-interface-meshes).
+The `waves.py` sweep uses $N=2,4,8,12,16,24,32,48,64,79$ and $L=\max(1,\mathrm{round}(49N/79))$. At $N=79$ the witness has projection ratio 0.001699 with free tests and 0.001363 with the end constraint. Its proved upper bound is 0.011911. The separate sinusoidal probe on the tube appears [below](#the-two-interface-meshes).
 
 
 ### Nodal weight and the pairing constant
@@ -196,7 +196,7 @@ The lower bound adds the contributions on the same test. For the upper bound use
 
 A fixed lower target $b>0$ therefore requires $t\ge b/4$ whenever $N^4 b^2\ge1152000$. In particular, no sequence $t_N\to0$ keeps a uniform positive bound within this family. This statement concerns worst-case transmission. A particular smooth solution may be accurately transmitted at $t=0$.
 
-For `spectrum.py` let $F_t=(1-t)C+tA$. Solve the symmetric generalized eigenproblem with off-diagonal blocks $F_t,F_t^\top$ and block mass $\operatorname{diag}(A,B)$. Its eigenvalues occur in opposite pairs of mass-normalized singular values. Sparse shift-invert iterations target the pair nearest zero. We check the normalized residual, the symmetry of the pair and agreement with dense singular values through $N=20$ for $t=0$. At $N=96$ the estimate for $N^2\beta_0$ is 0.56928. This value describes one resolution. The limiting constant remains open.
+For `spectrum.py` let $F_t=(1-t)C+tA$. Solve the symmetric generalized eigenproblem with off-diagonal blocks $F_t,F_t^\top$ and block mass $\mathrm{diag}(A,B)$. Its eigenvalues occur in opposite pairs of mass-normalized singular values. Sparse shift-invert iterations target the pair nearest zero. We check the normalized residual, the symmetry of the pair and agreement with dense singular values through $N=20$ for $t=0$. At $N=96$ the estimate for $N^2\beta_0$ is 0.56928. This value describes one resolution. The limiting constant remains open.
 
 ### Dependence on the pattern of flipped cells
 
@@ -402,12 +402,12 @@ A separate diagnostic uses opposite unresolved traces at $n=32$. Their 30 sensor
 
 **Figure 5.** Panel (a) uses the first lift and 128 held-out traces per grid and spectrum. The bands span three seed medians. Panel (b) counts work in the original 96 learned runs with local repair. Each check includes one reference backsolve. A rejected trial is charged. These counts omit model evaluation, setup, linear algebra outside the checks and wall-clock costs.
 
-Use the preceding repaired field plus either the difference of two predictions or the harmonic lift of the trace increment. Starting from this guess, `repair.py` iterates the local correction to the absolute or relative threshold. It never needs a new nonlinear factorization. In `robust.py` we vary $`\eta=\|g\|_{\rm allowed}/\|v\|`$ across $1/32,1/16,1/8,3/16,15/64$, using the equivalent product inequality even at zero. There are 96 new load cases, three predictors and five thresholds. All 1,440 runs meet the target, with maximum error $9.68\times10^{-7}$ rounded upward.
+Use the preceding repaired field plus either the difference of two predictions or the harmonic lift of the trace increment. Starting from this guess, `repair.py` iterates the local correction to the absolute or relative threshold. It never needs a new nonlinear factorization. In `robust.py` we vary $`\eta=\|g\|_{\mathrm{allowed}}/\|v\|`$ across $1/32,1/16,1/8,3/16,15/64$, using the equivalent product inequality even at zero. There are 96 new load cases, three predictors and five thresholds. All 1,440 runs meet the target, with maximum error $9.68\times10^{-7}$ rounded upward.
 
-For acceleration retain at most eight consecutive differences of normalized states and residuals. Compute
+The acceleration step uses at most eight consecutive differences of normalized states and residuals. The least-squares coefficients $\alpha$ determine the step $s$ through
 
 ```math
-\alpha=\mathop{\rm argmin}_{a}\|\Delta V a-v\|_2,\qquad
+\|\Delta V\alpha-v\|_2=\min_a\|\Delta V a-v\|_2,\qquad
 s=\tfrac12 v+(\Delta Y-\tfrac12\Delta V)\alpha .
 ```
 
@@ -465,10 +465,10 @@ The quarter tube has radii 1, 2 and 4 and height 4. We use small-strain isotropi
 * **P1.** Assemble the stiffness explicitly. Tie coincident vertices. Supply interpolated edge values to the neural sensors. The coupled matrix has 125,418 displacement components before constraints.
 * **P2.** Use vertex and edge unknowns, with a matrix-free action and a linear auxiliary correction plus edge scaling. The assembled nodal tie has 319,543 nodes and 882,928 free components. Check the restriction to P1 and solve to a relative linear residual of $9.25\times10^{-11}$. The residual force balance of this reference is $2.65\times10^{-9}$ in the normalization below.
 
-The branch input pairs positions in the checkpoint ordering with the displacements multiplied by 500. The trunk gives spatial basis functions. We divide the contracted displacement by 500 and differentiate at fixed branch data. With $\varepsilon=\operatorname{sym}\nabla u$ and outward radial unit normal $n_i$, the predictions supply
+The branch input pairs positions in the checkpoint ordering with the displacements multiplied by 500. The trunk gives spatial basis functions. We divide the contracted displacement by 500 and differentiate at fixed branch data. With $`\varepsilon=\mathrm{sym}\,\nabla u`$ and outward radial unit normal $n_i$, the predictions supply
 
 ```math
-t_i=(2\mu\varepsilon+\lambda\operatorname{tr}(\varepsilon)I)n_i,
+t_i=(2\mu\varepsilon+\lambda\mathrm{tr}(\varepsilon)I)n_i,
 \qquad f_o=-M_\Gamma t_i .
 ```
 
@@ -479,8 +479,8 @@ Here $M_\Gamma$ integrates the nodal traction interpolant in the tied calculatio
 Let $T(x)$ denote the returned exterior trace. We track $`\|T(x)-x\|_2/\|x_*\|_2`$ and $`\|x-x_*\|_2/\|x_*\|_2`$, where $`x_*`$ is the tied FE reference for the given degree. This normalization deliberately uses the known reference for diagnosis. At exit, impose the same candidate $x$ on both FE subdomains, recompute their Dirichlet reactions on free components and report
 
 ```math
-\rho_{\rm FE}(x)=
-\frac{\|f_i^{\rm FE}(x)+f_o^{\rm FE}(x)\|_2}{\|f_i^{\rm FE}(x_*)\|_2}.
+\rho_{\mathrm{FE}}(x)=
+\frac{\|f_i^{\mathrm{FE}}(x)+f_o^{\mathrm{FE}}(x)\|_2}{\|f_i^{\mathrm{FE}}(x_*)\|_2}.
 ```
 
 | Degree | Relaxation 0.1 | Depth-eight IQN | Final IQN residual | Trace error | True force imbalance |

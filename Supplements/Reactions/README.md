@@ -67,7 +67,7 @@ The argument concerns straight edges, linear trace functions, endpoint loads fro
 First equilibrate the proposed stress. For $B_s=G^TC$, minimize the Euclidean distance to the raw strain-coordinate stress subject to $B_s p=0$. The [repair theorem](../Equilibration/README.md) supplies existence and uniqueness even with dependent rows. In this particular full-row-rank example,
 
 ```math
-p=\left[I-B_s^T(B_sB_s^T)^{-1}B_s\right]p_{\rm raw}.
+p=\left[I-B_s^T(B_sB_s^T)^{-1}B_s\right]p_{\mathrm{raw}}.
 ```
 
 The displacement prediction $u$ need not be harmonic. With the current trace imposed by construction, compute
@@ -136,13 +136,13 @@ K U_y\le(1-\omega)U.
 
 Indeed, $K E(y)\le K U_y\le(1-\omega)U$ and $(1-\omega)U\le(1-\omega)K E(x)$. Since $K>0$, division proves the same contraction. If the test fails, take the ordinary guarded step. At the next stored trace select the pair anew. `TrialGuard.arbitrary_history` proves the convergence and least-stop guarantees for any such trajectory. It covers predictions from a changing reference point or a history of secants. It assumes that the stated checks are performed.
 
-The experiment proposes trials from an IQN-ILS variant. Write $\tilde x_i=x_i-v_i$ and $r_i=\tilde x_i-x_i$. Stack up to six successive differences of $r$ and $\tilde x$ in $V_s$ and $W_s$. Use
+The IQN-ILS variant uses $\tilde x_i=x_i-v_i$ and $r_i=\tilde x_i-x_i$. The matrices $V_s$ and $W_s$ contain up to six successive differences of $r$ and $\tilde x$, respectively. The least-squares coefficients $c$ determine the trial $y$ through
 
 ```math
-c=\operatorname*{argmin}_b\|V_s b+r_i\|_2,\qquad y=\tilde x_i+W_s c.
+\|V_s c+r_i\|_2=\min_b\|V_s b+r_i\|_2,\qquad y=\tilde x_i+W_s c.
 ```
 
-The numerical least-squares solve uses a relative singular-value cutoff of $10^{-10}$ and a minimum-norm solution on the retained subspace. With no history use $y=\tilde x_0$. The proof permits arbitrary trial generation, including a poor least-squares step. It guarantees the checked rate. It makes no claim of superlinear convergence or that acceleration always helps.
+The implementation uses a relative singular-value cutoff of $10^{-10}$ and a minimum-norm solution on the retained subspace. The initial trial is $y=\tilde x_0$. The rate estimate holds for any trial that passes the acceptance test. It gives no guarantee of superlinear convergence.
 
 ## An elasticity experiment with two independent assemblies
 

@@ -12,10 +12,10 @@ The Poisson example compares three subdomain iterations on a common mesh. The de
 
 ## One Poisson problem on a common mesh
 
-Solve $-\Delta u=f$ on $[0,2]\times[0,1]$ with zero Dirichlet data on every side. We choose $f=-\Delta u_{\rm ex}$ from the smooth solution
+Solve $-\Delta u=f$ on $[0,2]\times[0,1]$ with zero Dirichlet data on every side. We choose $f=-\Delta u_{\mathrm{ex}}$ from the smooth solution
 
 ```math
-u_{\rm ex}(x,y)=
+u_{\mathrm{ex}}(x,y)=
 \sin(\pi x/2)\big[\sin(\pi y)+0.22\sin(2\pi y)\big]
 +0.16\sin(\pi x)\sin(\pi y).
 ```
@@ -24,7 +24,7 @@ u_{\rm ex}(x,y)=
 
 **Figure 1.** (a) The shaded strip is the overlap. The centerline is the cut for the two nonoverlapping methods. (b) The unpartitioned mesh has 4,096 linear triangles and 1,953 free nodes. (c) A direct solve of the full stiffness system gives $U_h$. (d) The flux magnitude $|\nabla U_h|$ is constant on each triangle.
 
-Each square of side $h=1/32$ has a southwest-to-northeast diagonal. We use nodal quadrature, so an interior load is $h^2f(x_i,y_j)$. The maximum nodal difference between $U_h$ and $u_{\rm ex}$ is about $1.20\times10^{-3}$. The much smaller errors below measure how closely a decomposition reproduces **the same discrete solution**.
+Each square of side $h=1/32$ has a southwest-to-northeast diagonal. We use nodal quadrature, so an interior load is $h^2f(x_i,y_j)$. The maximum nodal difference between $U_h$ and $u_{\mathrm{ex}}$ is about $1.20\times10^{-3}$. The much smaller errors below measure how closely a decomposition reproduces **the same discrete solution**.
 
 ## Three reconstructions against one global solve
 
@@ -95,7 +95,7 @@ The symmetric halves have $D=N$. The chosen D–N weight gives a factor $1/2$ pe
 <summary>Reproduce Figures 1–5 numerically with NumPy and the discrete sine expansion</summary>
 
 The plots use assembled local finite element systems. This independent check exploits the five-point interior stencil on this mesh.
-For mode $m$, let $\gamma_m=2\operatorname{arsinh}(\sin(m\pi h/2))$ and $s_m=\sinh(\gamma_m)\coth(\gamma_m/h)$.
+For mode $m$, let $\gamma_m=2\mathrm{arsinh}(\sin(m\pi h/2))$ and $s_m=\sinh(\gamma_m)\coth(\gamma_m/h)$.
 The horizontal amplitude satisfies $v_{i+1}-2\cosh(\gamma_m)v_i+v_{i-1}=0$ for the error.
 A zero outer value gives a hyperbolic sine profile.
 Its outgoing nodal reaction at the center cut is $s_m$ times the trace amplitude.
@@ -169,7 +169,7 @@ The two columns coincide at $M=16$ because they describe the same cut. At $M=128
 
 ### A small change in the solution reverses the ranking
 
-At $M=32$ add $0.001\sin(\pi x/2)\sin(15\pi y)$ to $u_{\rm ex}$ and recompute $f=-\Delta u_{\rm ex}$. The amplitude 0.001 describes the solution perturbation. The corresponding forcing amplitude is $0.001\pi^2(15^2+1/4)$.
+At $M=32$ add $0.001\sin(\pi x/2)\sin(15\pi y)$ to $u_{\mathrm{ex}}$ and recompute $f=-\Delta u_{\mathrm{ex}}$. The amplitude 0.001 describes the solution perturbation. The corresponding forcing amplitude is $0.001\pi^2(15^2+1/4)$.
 
 | Sweep count | Original solution | With mode 15 |
 |---|---:|---:|
@@ -904,7 +904,7 @@ Pairing the two off-diagonal terms gives $Q_M(x)\ge\sum_j b_j x_j^2$ by a weight
 **Assemble.** Require nonnegative interior rows. Sum the trace contributions across pieces, retaining any lower bounds $w_j$ on these sums. Restore the shared energy and verify
 
 ```math
-\boxed{\operatorname{diag}(w)+L^\top\Big(\sum_i J_i\Big)L\succeq sI.}
+\boxed{\mathrm{diag}(w)+L^\top\Big(\sum_i J_i\Big)L\succeq sI.}
 ```
 
 Summing the row bounds proves `coarse_test`. The final test still lives on the trace. Its diagonal plus low-rank structure can make a short proof possible even when some $w_j$ are negative. Finding good scalings and shared measurements remains problem dependent.
@@ -1021,7 +1021,7 @@ For a local test, replace off-diagonal entries of each tested block $K_i$ by the
 ```math
 \exists\,h_i>0\ \text{passing the local row checks}
 \quad\Longleftrightarrow\quad
-\sum_i E_i^\top P_i E_i-\operatorname{diag}(0,w)\succeq0 .
+\sum_i E_i^\top P_i E_i-\mathrm{diag}(0,w)\succeq0 .
 ```
 
 Whenever independent scalings work, one positive vector on the assembled coordinates also works by restriction. This includes singular systems. [The construction and counterexample](Supplements/Schur/README.md#one-set-of-trace-weights-is-enough) explain why comparing entries before assembly matters. For signed couplings, an impossible row check alone does not refute the underlying residual bound.
@@ -1140,11 +1140,11 @@ In a three-strip test a network takes boundary displacement samples and predicts
 For [centered material increments](Supplements/Refinement/README.md#constitutive-assumptions) with common centre $m$ and radius $r<m$, normalize interface data using the assembled harmonic energy. Let $v$ be the balanced force residual and $g$ the constitutive defect. The [error certificate](Supplements/Refinement/README.md#a-computable-certificate) controls both trace and full weighted strain errors. For a continuing step choose $r<c<m$.
 
 ```math
-\begin{gathered}\|e_{\rm trace}\|\le \|e_{\rm strain}\|\le \frac{\|v\|+\|g\|}{m-r},
+\begin{gathered}\|e_{\mathrm{trace}}\|\le \|e_{\mathrm{strain}}\|\le \frac{\|v\|+\|g\|}{m-r},
 \\[2pt]
 (m+c)\|g\|\le(c-r)\|v\|
 \ \Longrightarrow\enspace
-\|e_{\rm trace}^{+}\|\le \frac{c}{m}\|e_{\rm trace}\|.\end{gathered}
+\|e_{\mathrm{trace}}^{+}\|\le \frac{c}{m}\|e_{\mathrm{trace}}\|.\end{gathered}
 ```
 
 The factor is uniform over admissible discrete systems with the stated normalization. The proof makes no claim about the cost of applying the inverse reference operator, a continuum error rate, or convergence of an arbitrary learned solver.
@@ -1189,7 +1189,7 @@ The step-only run in panel (a) stops with a field error of 0.00439 at tolerance 
 
 A free subdomain may move without changing its energy. Let $S$ be a symmetric positive semidefinite operator on a finite-dimensional real inner product space, $N=\ker S$, $J$ the jump map and $`L=J^*`$. The energy pairing $\langle Sx,y\rangle$ descends to a positive definite form on $V/N$. The local equation $Su=b$ is solvable exactly for $b\perp N$, and all its solutions define one class.
 
-**Where constraints enter.** The load space $S(\ker J)+\operatorname{range}L$ has orthogonal complement $N\cap\ker J$. Indeed, any vector orthogonal to the load space has zero jump, so it can test against its own image under $S$ and must have zero energy. To prove zero energy implies membership in $N$, test positivity at $y-tx$ for arbitrary $y,t$.
+**Where constraints enter.** The load space $`S(\ker J)+\mathrm{range}\,L`$ has orthogonal complement $N\cap\ker J$. Indeed, any vector orthogonal to the load space has zero jump, so it can test against its own image under $S$ and must have zero energy. To prove zero energy implies membership in $N$, test positivity at $y-tx$ for arbitrary $y,t$.
 
 Consequently $Su+L\mu=f,\ Ju=0$ admits a solution exactly for $f\perp(N\cap\ker J)$. Displacement differences lie in $N\cap\ker J$ and multiplier differences lie in $\ker L$. Triviality of both gives existence and uniqueness for every load.
 
@@ -1207,7 +1207,7 @@ This treats the algebraic reduction in [Stefanica and Klawonn (1998), §3, start
 
 In the abstract setting, the relative dimensions of the two spaces determine which method can have more unit eigenvalues. Compare [Mandel and Sousedík, arXiv:0708.4031, assumptions (3)–(7)](https://arxiv.org/pdf/0708.4031#page=3), [operators (26)–(27)](https://arxiv.org/pdf/0708.4031#page=6) and [Theorem 4.2(b)](https://arxiv.org/pdf/0708.4031#page=8). The following calculation concerns the preprint's finite-dimensional hypotheses.
 
-Write the energy on the intermediate space as a real SPD matrix $A$. Let $P$ inject $p$ assembled coordinates and let $L$ average back to them. Let $B$ compute $d$ independent jumps and $Q$ lift them. Assume $LP=I_p$, $BQ=I_d$, $PL+QB=I$. Thus $PL$ is a projection onto $\operatorname{range}P=\ker B$, and $B$ is onto. The correspondence with the paper is $P=R$, $L=E$ in assembled coordinates and $Q=B_D^\top$.
+Write the energy on the intermediate space as a real SPD matrix $A$. Let $P$ inject $p$ assembled coordinates and let $L$ average back to them. Let $B$ compute $d$ independent jumps and $Q$ lift them. Assume $LP=I_p$, $BQ=I_d$, $PL+QB=I$. Thus $PL$ is a projection onto $`\mathrm{range}\,P=\ker B`$, and $B$ is onto. The correspondence with the paper is $P=R$, $L=E$ in assembled coordinates and $Q=B_D^\top$.
 
 ```math
 \begin{aligned}
@@ -2676,7 +2676,7 @@ For any real continuous datum on $\partial\Omega$ there exists a harmonic functi
  \frac{1-|z|^2}{|e^{i\theta}-z|^2}\,g(e^{i\theta})\,d\theta .
 ```
 
-The kernel is positive with mass one. For continuity at a rim point $b$, the harmonic function $2-2\operatorname{Re}(z\bar b)$ equals $|z-b|^2$ on the circle. It controls the part of the trace away from $b$ while continuity controls the near part. The [pinned Mathlib Poisson library](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Complex/Harmonic/Poisson.lean) supplies the integral identities.
+The kernel is positive with mass one. For continuity at a rim point $b$, the harmonic function $2-2\mathrm{Re}(z\bar b)$ equals $|z-b|^2$ on the circle. It controls the part of the trace away from $b$ while continuity controls the near part. The [pinned Mathlib Poisson library](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Complex/Harmonic/Poisson.lean) supplies the integral identities.
 
 Here $g$ vanishes on the entire lower arc. At every boundary point at most one of $g(z)$ and $g(\bar z)$ can be nonzero. For real $w$ the two extensions have equal value by reflection. Thus
 
@@ -8203,7 +8203,7 @@ For the classical framework see [Pechstein and Dohrmann (2017), §2.3, Theorem 2
 
 ### An attained bound and a divergent iteration
 
-Take $A=\operatorname{diag}(D,N)$ with $D,N>0$, $P=(1,1)^\top$, $B=(1,-1)$, $L=(t,1-t)$ and $Q=(1-t,-t)^\top$. The two preconditioned matrices reduce to the same scalar. For D–N let the left side receive displacement and let the right side receive force. The complementary weight $\omega=1-t$ gives the signed error multiplier $m$.
+Take $A=\mathrm{diag}(D,N)$ with $D,N>0$, $P=(1,1)^\top$, $B=(1,-1)$, $L=(t,1-t)$ and $Q=(1-t,-t)^\top$. The two preconditioned matrices reduce to the same scalar. For D–N let the left side receive displacement and let the right side receive force. The complementary weight $\omega=1-t$ gives the signed error multiplier $m$.
 
 ```math
 \begin{aligned}

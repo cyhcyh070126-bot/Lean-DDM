@@ -95,7 +95,7 @@ T=\begin{pmatrix}D&E\\E^\top&T_{YY}\end{pmatrix},
 \quad P=\begin{pmatrix}I&-D^{-1}E\\0&I\end{pmatrix}.
 ```
 
-The same shear gives $P^\top T P=\operatorname{diag}(D,S_T)$ for all three forms. The leading block is positive definite. Both reduced masses are positive definite by the Schur complement theorem. In the transformed coordinates the Gram matrix becomes $\operatorname{diag}(D,S_C^\top S_A^{-1}S_C)$. The matrix inequality therefore splits into two independent bounds. Test each component separately for necessity, then add the inequalities for sufficiency.
+The same shear gives $P^\top T P=\mathrm{diag}(D,S_T)$ for all three forms. The leading block is positive definite. Both reduced masses are positive definite by the Schur complement theorem. In the transformed coordinates the Gram matrix becomes $\mathrm{diag}(D,S_C^\top S_A^{-1}S_C)$. The matrix inequality therefore splits into two independent bounds. Test each component separately for necessity, then add the inequalities for sufficiency.
 
 For mass factors $A=LL^\top$, $B=RR^\top$, $S_A=ll^\top$, $S_B=rr^\top$, put $W=L^{-1}CR^{-\top}$ and $W_p=l^{-1}S_Cr^{-\top}$. With both blocks nonempty,
 
