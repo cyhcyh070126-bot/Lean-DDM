@@ -1,4 +1,4 @@
-# Which edition supports the claim?
+# Theorem statements across editions
 
 [Classical history](Classical.md) · [First source comparisons](ClaimAudit.md) · [Schur review](SchurAudit.md) · [Edition fingerprints](editions.csv) · [New proof register](Companions.md)
 
@@ -20,7 +20,7 @@ A citation can identify a source, supply an assumption, or suggest a proof. The 
 
 **2017 and 2019.** [Mota, Tezaur and Alleman, original manuscript, p. 14](https://www.sandia.gov/app/uploads/sites/127/2021/10/schwarz.pdf#page=14) list coercivity, Fréchet differentiability, strict convexity, lower semicontinuity and uniform continuity of the derivative on energy sublevels. Their [correction notice](https://www.sandia.gov/research/publications/details/corrigendum-to-the-schwarz-alternating-method-in-solid-mechanics-comput-met-2017-12-06/) says the strict convexity hypothesis in Theorem 1 was relaxed. We verified the original list and the notice. We do not infer the exact replacement assumptions from the notice. Applying the corrected result to a specific nonlinear material still requires the full amendment.
 
-## What is being sampled?
+## Sampling conventions
 
 - [Vershynin, Lemma 4.4.1](https://www.math.uci.edu/~rvershyn/papers/HDP-book/HDP-1.pdf#page=97) turns a covering radius into a deterministic one-step operator norm bound. [Halko, Martinsson and Tropp, Lemma 4.1](https://arxiv.org/pdf/0909.4061v2#page=24) instead sample standard Gaussian vectors for a fixed matrix. The vectors in the present proof have unit norm.
 - [Bürgisser, Cucker and Lotz](https://arxiv.org/pdf/0712.2816v3#page=1) study the probability that random caps leave some of a sphere uncovered. [Hare and Jarry-Bolduc, Definition 6](https://arxiv.org/pdf/2004.03507v1#page=3) give the cosine measure of a positive spanning set. [Audet, Hare and Jarry-Bolduc, Definitions 5–6](https://arxiv.org/pdf/2401.09609v2#page=4) distinguish ambient and subspace measures. Testing both signs of a direction accounts for the absolute value in our criterion.
@@ -30,4 +30,4 @@ A citation can identify a source, supply an assumption, or suggest a proof. The 
 
 ## Verification boundary
 
-The [edition table](editions.csv) holds 14 additional PDF fingerprints. The [earlier passage table](passages.csv) and [Schur source table](schur_sources.csv) retain their own scopes. Bibliographic and correction pages without a locally fingerprinted PDF are linked separately. A matching hash identifies the file used. The judgment that a particular result matches a formal statement must still be checked against its assumptions.
+The [edition table](editions.csv) holds 14 additional PDF fingerprints. The [access notes](../docs/LiteratureSurvey.md#editions-and-online-access) compare each subsequent download with the cited edition. The [earlier passage table](passages.csv) and [Schur source table](schur_sources.csv) retain their own scopes. Bibliographic and correction pages without a locally fingerprinted PDF are linked separately. A matching hash identifies the file used. The judgment that a particular result matches a formal statement must still be checked against its assumptions.

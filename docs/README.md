@@ -1,4 +1,4 @@
-# Reading Lean-DDM
+# Domain decomposition theory and computational experiments
 
 [Detailed mathematical results](Results.md#what-is-proved) · [Experimental protocols](Results.md#numerical-experiments) · [Reproduction commands](Results.md#reproduce-the-results)
 
@@ -10,16 +10,16 @@
 
 [Proofs and counterexample](../Supplements/Probes/README.md) · [Source comparisons](../Supplements/Probes/Sources.md) · [Adaptive measurements](../Supplements/Probes/Adaptive.md) · [Single-query minimax theorem](../Supplements/Probes/OneQuery.lean) · [Nonmatching material change](../Experiments/ReactionBounds/README.md)
 
-## From a boundary value problem to an iteration
+## Interface formulations
 
-Start with the [interval problem](Foundations.md#1-interval--poisson-to-schwarz). Two overlapping subdomains exchange Dirichlet data. Follow the [two-material example](Foundations.md#5-two-materials--dirichletneumann) to see how exchanging a displacement and a reaction changes the iteration. The [first exchange](FIGURES.md#the-first-exchange) shows both constructions.
+In the [interval problem](Foundations.md#1-interval--poisson-to-schwarz), overlapping subdomains exchange Dirichlet traces. In the [two-material problem](Foundations.md#5-two-materials--dirichletneumann), the interface carries a displacement and a reaction. The [first sweep](FIGURES.md#the-first-exchange) illustrates both iterations.
 
-| Question | Where to look |
+| Topic | Reference |
 | --- | --- |
-| Which assumptions does a result need? | [Theorem guide](THEOREMS.md), [mathematical derivations](../Blueprint/) and [Lean modules](../DDM/) |
-| What does a small update tell us about the field? | [Stopping criteria](../README.md#when-can-schwarz-iteration-stop) and [numerical comparisons](FIGURES.md#convergence-and-stopping) |
-| What changes with an approximate local solve? | [Experiments](../README.md#numerical-experiments), [learned fields and reactions](FIGURES.md#learned-fields-and-reactions) and [supplementary studies](../Supplements/) |
-| Which proof uses this result? | [Root modules](Foundations.md#root-modules), [proof paths](../Supplements/Atlas/Paths.md) and [declaration dependencies](../Supplements/Atlas/dependencies.csv) |
+| Theorem hypotheses | [Theorem guide](THEOREMS.md), [mathematical derivations](../Blueprint/) and [Lean modules](../DDM/) |
+| Field error from a trace update | [Stopping criteria](../README.md#when-can-schwarz-iteration-stop) and [numerical comparisons](FIGURES.md#convergence-and-stopping) |
+| Inexact subdomain solves | [Experiments](../README.md#numerical-experiments), [learned fields and reactions](FIGURES.md#learned-fields-and-reactions) and [supplementary studies](../Supplements/) |
+| Proof dependencies | [Root modules](Foundations.md#root-modules), [proof paths](../Supplements/Atlas/Paths.md) and [declaration dependencies](../Supplements/Atlas/dependencies.csv) |
 
 ## Evidence and provenance
 

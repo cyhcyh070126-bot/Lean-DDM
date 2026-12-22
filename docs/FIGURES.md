@@ -2,19 +2,19 @@
 
 [Download all 63 plates (PDF)](FigureBook.pdf?raw=1) · [View on GitHub](FigureBook.pdf) · [Rebuild the figure book](#rebuild-the-figure-book)
 
-The first page links to every plate. PDF bookmarks group the figures by topic. **Original figure** and **Study notes** open files at the revision used to assemble the book. Download the file for internal navigation if the browser preview does not follow PDF links.
+The PDF contents and bookmarks link to individual plates. Each plate cites the figure file and study notes at the revision used to assemble the book. Some browser previews require a local copy for internal navigation.
 
-| Plates | Question |
+| Plates | Topic |
 |---|---|
-| 01–04 | How do the modules and individual proofs depend on one another? |
-| 05–14 | What can an interface update tell us about the full error? |
-| 15–22 | How do three reconstructions compare with a global Poisson solve? |
-| 23–29 | How do overlap, relaxation and restriction change the iteration? |
-| 30–35 | Can unfinished local solves still bound the output error? |
-| 36–42 | Which components can a nonmatching grid lose under refinement? |
-| 43–49 | When can one accept or correct a learned reaction or trace? |
-| 50–57 | What do the strip, nonlinear diffusion and tube experiments measure? |
-| 58–63 | How should two overlapping solutions be joined on a graded chain or a nonlinear grid? |
+| 01–04 | Lean modules and theorem dependencies |
+| 05–14 | Interface updates and field error bounds |
+| 15–22 | Poisson solutions on a common finite element mesh |
+| 23–29 | Overlap, relaxation and restriction |
+| 30–35 | Output bounds for incomplete local solves |
+| 36–42 | Loss of trace modes on nonmatching grids |
+| 43–49 | Acceptance and correction of learned reactions |
+| 50–57 | Strip problems, nonlinear diffusion and tube elasticity |
+| 58–63 | Optimal cuts on graded chains and nonlinear grids |
 
 [Graded chain](../References/Columns/graded.svg) · [Straight and row-dependent cuts](../References/Columns/straight.svg) · [Tolerance test](../References/Columns/limits.svg) · [Cubic reaction](../References/Columns/reacting.svg) · [Input radii](../References/Columns/amplitude.svg) · [Proof map](../References/Columns/proof.svg) · [Six-page PDF](../References/Columns/columns.pdf?raw=1)
 
@@ -52,12 +52,12 @@ At viewport widths up to 620 pixels the README stacks panels vertically in four 
 
 The [eight-page PDF](../assets/readme/poisson-figures.pdf?raw=1) follows Figures 1–6, 8 and 9 in the [proof companion](../Proofs.md). Figure 7 concerns a different problem, the [thin-overlap stopping test](../Experiments/Figures/stopping.svg).
 
-| Pages | Question | Evidence |
+| Pages | Topic | Evidence |
 |---|---|---|
-| 1–2 | How close is the reconstructed field to the full solution? | [Global mesh and flux](../assets/readme/reference.png) · [Three methods](../assets/readme/comparison.png) |
-| 3–4 | What data cross the two artificial boundaries or the shared cut? | [Overlapping fields](../assets/readme/schwarz.png) · [Trace and reaction](../assets/readme/transmission.png) |
-| 5–6 | How do overlap and load affect the rate? | [Predicted and observed decay](../assets/readme/rates.png) · [Refinement and mode 15](../assets/readme/stress.png) |
-| 7–8 | What changes when a network predicts the reaction? | [Matched fields](../assets/readme/matched.png) · [Guard decisions](../assets/readme/decisions.png) |
+| 1–2 | Global and reconstructed fields | [Global mesh and flux](../assets/readme/reference.png) · [Three methods](../assets/readme/comparison.png) |
+| 3–4 | Transmission data on artificial boundaries | [Overlapping fields](../assets/readme/schwarz.png) · [Trace and reaction](../assets/readme/transmission.png) |
+| 5–6 | Convergence rates under changes in overlap and loading | [Predicted and observed decay](../assets/readme/rates.png) · [Refinement and mode 15](../assets/readme/stress.png) |
+| 7–8 | Learned and exact subdomain reactions | [Matched fields](../assets/readme/matched.png) · [Guard decisions](../assets/readme/decisions.png) |
 
 The [generator](../Visualization/poisson_figures.py) computes the modal errors for all 714 recorded sweeps. At 32 cells per unit length it also assembles the 4,096 triangles and recovers all 62 fields for the original load. It checks the trace predictions against the computed traces. It refits seeds 617–621 and checks the 504 reaction records. For seed 617 it evaluates the guard ratio at each of the 29 proposals.
 
@@ -90,10 +90,10 @@ The following CSV files contain numerical histories for the figures. Errors are 
 |---|---:|---|
 | [Poisson sweeps](../assets/readme/poisson.csv) | 714 | One row per completed sweep. Group by cells per unit length, solution, method and overlap rule. The last row of each run is the first with maximum iteration error at most 1e−8. |
 | [Fixed-grid DeepONet](../assets/readme/matched.csv) | 504 | One FE–FE baseline and five pairs of direct and guarded runs, including update zero. The baseline has no seed. `next_reaction` gives the choice for the next update. |
-| [Quarter tube, P2](../assets/readme/tube_p2.csv) | 144 | The two converged runs in the figure, both starting at update zero. The FE imbalance is measured only at exit. The [relaxation 0.2 excursion](../Supplements/Refinement/README.md#does-the-fixed-point-satisfy-the-fe-equations) is a separate run. |
+| [Quarter tube, P2](../assets/readme/tube_p2.csv) | 144 | The two converged runs in the figure, both starting at update zero. The FE imbalance is measured only at exit. The [relaxation 0.2 excursion](../Supplements/Refinement/README.md#finite-element-residual-at-the-coupled-fixed-point) is a separate run. |
 | [Tube without a reference solution](TubeBalance.md#measured-values) | 12 | Five IQN-ILS and seven relaxation samples. Imbalance uses the sum of the current reaction norms. |
 
-**Poisson.** The [discrete sine expansion](../Proofs.md#when-the-sweep-counts-change) gives the error history. `max_discretization_error` compares the full FE solution with the analytical solution at mesh nodes. `max_iteration_error` compares the reconstruction with the full FE solution. The overlap rule is blank for the two methods with a single interface. [Field comparison](../assets/readme/comparison.png) · [Mesh and frequency tests](../assets/readme/stress.png)
+**Poisson.** The [discrete sine expansion](../Proofs.md#dependence-of-sweep-counts-on-the-test-problem) gives the error history. `max_discretization_error` compares the full FE solution with the analytical solution at mesh nodes. `max_iteration_error` compares the reconstruction with the full FE solution. The overlap rule is blank for the two methods with a single interface. [Field comparison](../assets/readme/comparison.png) · [Mesh and frequency tests](../assets/readme/stress.png)
 
 **Learned reactions.** The [five-fit experiment](../Proofs.md#five-training-runs-and-two-stopping-decisions) uses the original Poisson mesh and load. `residual_bound` is the product of the infinity norms of the inverse interface matrix and the FE residual. The relative FE residual and increment use Euclidean norms, normalized by the interface load and reference trace respectively. The increment starts at update one. [Fields and profiles](../assets/readme/trace-fields.svg) · [Twelve loads](../assets/readme/trace-loads.svg) · [Original grid](../assets/readme/matched.png) · [Decisions](../assets/readme/decisions.png)
 
@@ -170,13 +170,13 @@ Start with a unit trace error. In (a) evaluate the solid line at $b$, then the d
 
 The vertical lines in the local fields mark where a neighbor samples the trace. The two lines in the last row enclose the blending region.
 
-| Question | Figures | Derivation or data |
+| Topic | Figures | Derivation or data |
 |---|---|---|
-| What is the reference problem? | [Mesh, load response and flux](../assets/readme/reference.png) | [Poisson equation and quadrature](../Proofs.md#one-poisson-problem-on-a-common-mesh) |
-| How closely does each reconstruction match the reference? | [Fields and errors](../assets/readme/comparison.png) | [Global comparison](../Proofs.md#three-reconstructions-against-one-global-solve) |
-| What crosses the cut? | [Overlapping fields](../assets/readme/schwarz.png) · [Trace and reaction](../assets/readme/transmission.png) | [Schur equation](../Proofs.md#dirichletneumann-reduces-the-interface-imbalance) |
-| Why does the fastest method change? | [Mode decay](../assets/readme/rates.png) · [Resolution and loading](../assets/readme/stress.png) | [Frequency test](../Proofs.md#a-small-change-in-the-solution-reverses-the-ranking) |
-| Can a learned reaction replace the left solve? | [Fields at update 27](../assets/readme/matched.png) · [Acceptance decisions](../assets/readme/decisions.png) | [Fixed-grid DeepONet](../Proofs.md#a-learned-reaction-on-the-same-poisson-problem) |
+| Reference problem | [Mesh, load response and flux](../assets/readme/reference.png) | [Poisson equation and quadrature](../Proofs.md#one-poisson-problem-on-a-common-mesh) |
+| Error relative to the monolithic solution | [Fields and errors](../assets/readme/comparison.png) | [Global comparison](../Proofs.md#three-reconstructions-against-one-global-solve) |
+| Interface data | [Overlapping fields](../assets/readme/schwarz.png) · [Trace and reaction](../assets/readme/transmission.png) | [Schur equation](../Proofs.md#dirichletneumann-reduces-the-interface-imbalance) |
+| Dependence of sweep counts on the load | [Mode decay](../assets/readme/rates.png) · [Resolution and loading](../assets/readme/stress.png) | [Frequency test](../Proofs.md#a-small-change-in-the-solution-reverses-the-ranking) |
+| Prediction of the left reaction | [Fields at update 27](../assets/readme/matched.png) · [Acceptance decisions](../assets/readme/decisions.png) | [Fixed-grid DeepONet](../Proofs.md#a-learned-reaction-on-the-same-poisson-problem) |
 
 ## Convergence and stopping
 
@@ -184,25 +184,25 @@ The vertical lines in the local fields mark where a neighbor samples the trace. 
 
 In this harmonic benchmark the two runs use the same grid and different overlaps. The wider overlap first meets the local error threshold at index 12, the narrower at index 24. The index starts at zero. The Poisson comparison above counts completed sweeps and measures the error of a blended field.
 
-| Question | Figures | Derivation or data |
+| Topic | Figures | Derivation or data |
 |---|---|---|
-| How does overlap affect the error? | [Four widths](../Experiments/Figures/overlap.svg) · [PNG](../Experiments/Figures/overlap.png) · [Two in motion](../Visualization/media/sweeps.gif) | [279 pairs of local solves](../Experiments/Figures/overlap.csv) |
-| Can the trace change be small too early? | [Stopping and undersampling](../Experiments/Figures/stopping.svg) · [PNG](../Experiments/Figures/stopping.png) | [Harmonic construction](../Proofs.md#the-first-harmonic-mode-exposes-premature-stopping) |
-| What controls the relaxation parameter? | [Two rods and a change of norm](../Experiments/Figures/relaxation.svg) · [PNG](../Experiments/Figures/relaxation.png) | [Exact examples](../Experiments/Figures/README.md#3-two-kinds-of-relaxation) |
-| Can two fixed spaces converge arbitrarily slowly? | [Projection rates](../Experiments/Figures/projections.svg) · [PNG](../Experiments/Figures/projections.png) | [Plane mixtures](../Proofs.md#two-fixed-spaces-admit-arbitrarily-slow-orbits) |
-| Do full and restricted GMRES choose the same step? | [Step ratios](../Experiments/Figures/transfer.svg) · [PNG](../Experiments/Figures/transfer.png) | [775 rational comparisons](../Supplements/Atlas/overlap.csv) |
-| Does an exact trace determine the interior? | [Two reconstructions](../Experiments/Figures/fields.svg) · [PNG](../Experiments/Figures/fields.png) | [Recovery and perturbation](../Supplements/Atlas/Reconstruction.md) |
+| Overlap and error reduction | [Four widths](../Experiments/Figures/overlap.svg) · [PNG](../Experiments/Figures/overlap.png) · [Two in motion](../Visualization/media/sweeps.gif) | [279 pairs of local solves](../Experiments/Figures/overlap.csv) |
+| Premature stopping based on trace increments | [Stopping and undersampling](../Experiments/Figures/stopping.svg) · [PNG](../Experiments/Figures/stopping.png) | [Harmonic construction](../Proofs.md#the-first-harmonic-mode-exposes-premature-stopping) |
+| Optimal relaxation parameters | [Two rods and a change of norm](../Experiments/Figures/relaxation.svg) · [PNG](../Experiments/Figures/relaxation.png) | [Exact examples](../Experiments/Figures/README.md#3-two-kinds-of-relaxation) |
+| Arbitrarily slow convergence for two fixed spaces | [Projection rates](../Experiments/Figures/projections.svg) · [PNG](../Experiments/Figures/projections.png) | [Plane mixtures](../Proofs.md#two-fixed-spaces-admit-arbitrarily-slow-orbits) |
+| Full and restricted GMRES steps | [Step ratios](../Experiments/Figures/transfer.svg) · [PNG](../Experiments/Figures/transfer.png) | [775 rational comparisons](../Supplements/Atlas/overlap.csv) |
+| Interior recovery from an exact trace | [Two reconstructions](../Experiments/Figures/fields.svg) · [PNG](../Experiments/Figures/fields.png) | [Recovery and perturbation](../Supplements/Atlas/Reconstruction.md) |
 
 ## Local solvers, nonmatching meshes and elasticity
 
-| Question | Figures | Derivation or data |
+| Topic | Figures | Derivation or data |
 |---|---|---|
-| What controls a displacement or a stress output? | [Equilibrated fields](../Supplements/Equilibration/elasticity.svg) · [Correction spaces](../Supplements/Acceleration/checks.svg) | [Elasticity](../Supplements/Equilibration/README.md) · [Acceleration](../Supplements/Acceleration/README.md) |
-| When can the local iterations stop? | [Local PCG](../Supplements/Inexact/stopping.svg) · [Step comparison](../Supplements/Inexact/comparison.svg) | [Inexact corrections](../Supplements/Inexact/README.md) |
-| Which residuals should be corrected? | [Budgets](../Supplements/Defects/budgets.svg) · [Directions](../Supplements/Defects/directions.svg) | [Output error](../Supplements/Defects/README.md) |
-| Can a nonmatching interface hide a mode? | [Geometry](../Supplements/Interfaces/grid.svg) · [Invisible mode](../Supplements/Interfaces/visibility.svg) · [Selective repair](../Supplements/Interfaces/traces.svg) | [Nonlinear strips](../Supplements/Interfaces/README.md) |
-| How far does a local mesh change reach? | [Changed cells](../Supplements/Localization/locality.svg) · [Four patterns](../Supplements/Refinement/patterns.svg) | [Local elimination](../Supplements/Localization/README.md) |
-| What survives refinement? | [Opposite diagonals](../Supplements/Refinement/crossed.svg) · [Transmission rates](../Supplements/Refinement/rates.svg) | [Quadratic traces](../Supplements/Refinement/README.md#what-goes-wrong-on-opposite-diagonals) |
+| Displacement and stress bounds | [Equilibrated fields](../Supplements/Equilibration/elasticity.svg) · [Correction spaces](../Supplements/Acceleration/checks.svg) | [Elasticity](../Supplements/Equilibration/README.md) · [Acceleration](../Supplements/Acceleration/README.md) |
+| Stopping criteria for local solves | [Local PCG](../Supplements/Inexact/stopping.svg) · [Step comparison](../Supplements/Inexact/comparison.svg) | [Inexact corrections](../Supplements/Inexact/README.md) |
+| Residual corrections | [Budgets](../Supplements/Defects/budgets.svg) · [Directions](../Supplements/Defects/directions.svg) | [Output error](../Supplements/Defects/README.md) |
+| Loss of trace modes | [Geometry](../Supplements/Interfaces/grid.svg) · [Invisible mode](../Supplements/Interfaces/visibility.svg) · [Selective repair](../Supplements/Interfaces/traces.svg) | [Nonlinear strips](../Supplements/Interfaces/README.md) |
+| Local mesh perturbations | [Changed cells](../Supplements/Localization/locality.svg) · [Four patterns](../Supplements/Refinement/patterns.svg) | [Local elimination](../Supplements/Localization/README.md) |
+| Stability under refinement | [Opposite diagonals](../Supplements/Refinement/crossed.svg) · [Transmission rates](../Supplements/Refinement/rates.svg) | [Quadratic traces](../Supplements/Refinement/README.md#opposite-diagonals-on-matching-nodes) |
 
 ## Learned fields and reactions
 

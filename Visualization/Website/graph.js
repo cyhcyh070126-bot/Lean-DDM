@@ -50,8 +50,12 @@ function related(id){
  return '<button class="related '+(id===selected?'active':'')+'" data-id="'+esc(id)+'">'+esc(n.title)+
   '<small>'+esc(id)+'</small></button>';
 }
+function alternateSource(r){
+ const copy = DATA.access[r.id];
+ return copy ? '<small>'+link(copy[1],copy[0])+'</small>' : '';
+}
 function sourceCard(r){
- return '<div class="related">'+link(r.url,r.title)+'<small>'+esc([r.year,r.level,r.location].filter(Boolean).join(' · '))+'</small>'+(r.sha256?'<details><summary>Source fingerprint · PDF '+esc(r.pages)+' pages</summary><pre>SHA-256 '+esc(r.sha256)+'</pre></details>':'')+'</div>';
+ return '<div class="related">'+link(r.url,r.title)+alternateSource(r)+'<small>'+esc([r.year,r.level,r.location].filter(Boolean).join(' · '))+'</small>'+(r.sha256?'<details><summary>Source file · '+esc(r.pages)+' pages</summary><pre>SHA-256 '+esc(r.sha256)+'</pre></details>':'')+'</div>';
 }
 function select(id,goto=false){
  if(goto&&mode!=='proof'){kind='all';scope='all';branch='';}

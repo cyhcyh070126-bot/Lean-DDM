@@ -2,7 +2,7 @@
 
 [Main theorem](NonlinearLift.lean#L261) · [Small-load theorem](SmallLoad.lean#L85) · [Proof dependencies](Paths.md) · [Experiment](nonlinear.py) · [Raw results](nonlinear.csv) · [Checks](verification.txt)
 
-**Can learning save nonlinear subdomain solves?** In the initial nonlinear cases, a supervised field map requested 846 solves against 1,587 for its own linearization. Two untrained Picard iterations requested 688. A trained field followed by a single physical correction performed better in aggregate on a fresh set of loads. At the lowest load amplitude the two Picard iterations still won. The convergence result below applies to all predictors that meet the same measured acceptance test.
+In the initial nonlinear tests the supervised field map required 846 local solves, its linearization required 1,587 and two Picard iterations required 688. On a separate set of loads the trained field followed by one physical correction reduced the total number of solves relative to two Picard iterations. At the lowest amplitude, the two Picard iterations required fewer solves. The convergence theorem applies to any predictor satisfying the measured acceptance test.
 
 ![Whole-domain finite element solution, hybrid reconstruction and nodal error. The two hybrids coincide on one trajectory. The bars give total local Newton calls for 96 runs at each amplitude.](nonlinear.svg)
 
@@ -10,7 +10,7 @@
 
 ## Problem and hypotheses
 
-Can a nonlinear trace-to-interior predictor reduce calls to an exact local solver relative to its own linearization? A fixed nonlinear reaction law generally fails to commute with linear combinations of cached responses. We test the candidate field by evaluating equilibrium at the current state.
+A fixed nonlinear reaction law generally fails to commute with linear combinations of cached responses. We test the candidate field by evaluating equilibrium at the current state.
 
 Use the inner product of a fixed positive definite reference stiffness $K_0$ after imposing exterior constraints. Identify forces with displacements by the Riesz map $K_0^{-1}$. Let $P$ be the orthogonal projection onto the reference harmonic lift of the trace, with $I-P$ projecting onto interior functions. Equivalently, transform the interior block and its trace Schur complement separately to Euclidean coordinates. Write
 
@@ -59,7 +59,7 @@ The proof uses the [scalar secant identity](NonlinearLift.lean#L14), [work and n
 
 ## Small loads and a constrained network
 
-The linear harmonic extension already accounts for the first-order response. How large can the remaining interior correction be? For $d_i\ge d_0>0$,
+The harmonic extension accounts for the first-order response. If $d_i\ge d_0>0$, the remaining terms satisfy
 
 ```math
 |\chi_{d_i}(s)|\le |s|^3/d_0^2,\qquad

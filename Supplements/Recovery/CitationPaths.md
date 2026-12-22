@@ -18,7 +18,7 @@ flowchart TD
     gander --> old["Schwarz · alternating solves (1870)"]
 ```
 
-### Which part of the original argument carries over?
+### Transfer of the original argument
 
 * **Transmission conditions.** [Lions I](Sources.md#l1) uses zero extensions and energy projections. [Lions III](Sources.md#li3) combines a trace and its normal derivative. The [FE–NO algorithm](Sources.md#p2) cites Part I and instead reconstructs traction from a stress field. A citation to Part I alone gives no estimate of that reaction error.
 * **Products of projections.** [Pazner and Kolev](Sources.md#ko) cite both [Xu](Sources.md#xu) and [Xu and Zikatanov](Sources.md#xz). Their discontinuous Galerkin result requires a decomposition of the finite element space. For a return transfer between grids, the relevant information here is the smallest gain in the mass norms. An upper bound on a correction norm cannot supply that lower bound.

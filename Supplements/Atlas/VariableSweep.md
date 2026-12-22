@@ -1,4 +1,4 @@
-# When does a sequence of inexact Schwarz sweeps converge?
+# Convergence of variable inexact Schwarz sweeps
 
 [Lean source](VariableSweep.lean) · [Classical subspace correction](../Recovery/Sources.md#xz) · [Fixed-map analysis](../SolverBridge/VanishingDefect.lean)
 

@@ -1,4 +1,4 @@
-# What does an interface residual tell us about the full field?
+# Field reconstruction from interface residuals
 
 [Operator and stencil](Transfer.md#3-an-arbitrary-overlap-on-a-one-dimensional-grid) · [Lean proofs](TraceRecovery.lean) · [Exact data](reconstruction.csv) · [Literature](TransferSources.md#estimating-a-reconstructed-field) · [Verification log](verification.txt)
 

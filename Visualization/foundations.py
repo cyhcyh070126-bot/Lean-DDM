@@ -86,7 +86,7 @@ ROUTES = [
          "Use fixed local maps satisfying the scaled residual condition for all incoming errors."),
         ("HSchwarz.full", "Solve the exact patches", "ε = 0",
          "A nonnegative inverse of the comparison matrix supplies suitable weights. The exact solves give convergence of both ordered and properly damped simultaneous updates.")]),
-    ("Parallel RAS · One update or two?", [
+    ("Parallel RAS · Single and paired iterations", [
         ("TwoPass.interface", "Compress an eigenmode", "CBv = λu,  DAu = λv",
          "For an eigenvector (x,y) of the parallel update use the two traces u = Cy and v = Dx."),
         ("TwoPass.eigen_bound", "Bound the product", "|λ|² ≤ ‖CB‖ ‖DA‖",

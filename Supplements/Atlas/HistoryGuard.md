@@ -2,11 +2,11 @@
 
 [Lean stopping proof](HistoryGuard.lean#L101) · [Acceptance criterion](IncrementTest.lean#L62) · [Counterexample](IncrementTest.lean#L190) · [Experiment](history.py) · [All runs](history.csv) · [Dependencies](Paths.md)
 
-**Does a more permissive test save reference calls?** At a fixed state and with the same stored data the sharper linear test accepts whenever the two-term test can accept any increment. Over a complete solve it can ask for more reactions. A one-dimensional example proves the distinction. A separate fixed-grid experiment measures the effect of the predictor, test and history length.
+For fixed data at a given iterate, the sharper linear test accepts whenever the two-term test can accept any increment. Over a complete solve it can ask for more reactions. A one-dimensional example proves the distinction. A separate fixed-grid experiment measures the effect of the predictor, test and history length.
 
 ## The question
 
-Can the tested solver stop without asking the reference subdomain for its current reaction at every iteration? Consider a fixed, linear, condensed interface problem
+The test uses stored reactions to bound the residual of a fixed linear interface problem. After condensation, the system is
 
 $$
 (N+D)z=b+c,\quad N=N^T\succ0,\quad D=D^T\succeq0,\quad N+D\preceq\Lambda N.
@@ -32,7 +32,7 @@ On rejection replace $v$ by the reference correction and set $\delta=0$. Either 
 
 The estimate concerns the fixed discrete interface energy. Changing the material matrix invalidates old samples unless their actions are verified again. A field predicted off the interface needs its own consistency estimate.
 
-## Which increments can possibly pass?
+## Admissible increments
 
 At a fixed trace and fixed sample combination, put $r=N^{-1}(Nx-b+h_0)$ with $h_0=Da-c+P(x-a)$, $u=N^{-1}(h-P(x-a))$, $B_0=\beta^2 Q_N(x-a)$ and $t=\eta^2<2$. Now $v=r+u$. Completing the square gives
 
@@ -45,7 +45,7 @@ Since $N$ is invertible, every $u$ is realizable by some increment. In particula
 
 [Feasibility](IncrementTest.lean#L62) and [the implication](IncrementTest.lean#L83) compare the two inequalities. To see that the converse fails, set $N=D=1$, $P=5/4$, $\beta=\eta=1/4$, $a=0$, $x=1$ and $b+c=5/4$. Then $r=1$ and $B_0=1/16$. The linear test passes at equality, yet every $u$ fails the two-term test by [this scalar inequality](IncrementTest.lean#L99). With a valid anchor and offline bound, the [linear step](IncrementTest.lean#L90) is safe. The [resulting iteration](IncrementTest.lean#L121) converges and reaches any positive tolerance under the same relaxation hypotheses.
 
-## Can the sharper test use more calls over a complete solve?
+## Reference evaluations over a complete solve
 
 Take $N=D=1$, $b=1$, $c=0$, $\Lambda=2$, $\eta=1/4$, $\omega=1/2$, $\varepsilon=1/10$, $x_0=1$ and $a_0=0$. Choose $g(x)=x+x(1-x)/8$, $P=g'(0)=9/8$, $\beta=1/8$. Both methods update the stored anchor only when they ask for a reference action. The polynomial gives the exact first increment, so the two-term policy moves to $1/2$ and rejects once at the stopping test. The tangent moves to $7/16$, rejects and advances to $1/2$, then rejects again at the stopping test. Lean checks the [matrix hypotheses](IncrementTest.lean#L160) and evaluates the [decision and stopping rules](IncrementTest.lean#L178) on the two paths. The [same theorem](IncrementTest.lean#L190) proves the pointwise implication and all five transitions. The polynomial is a constructed predictor, independent of the trained model below.
 

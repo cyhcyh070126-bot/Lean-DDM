@@ -80,7 +80,7 @@ queries = {
         ("NonlinearLift.first_stop", "NonlinearLift.residual_bounds"),
         ("NonlinearLift.first_stop", "Projection.energy"),
         ("NonlinearLift.first_stop", "Error.exact_limit")],
-    "Which increments can pass the test?": [
+    "Admissible increments": [
         ("IncrementTest.Example.more_calls", "IncrementTest.implies_linear"),
         ("IncrementTest.Example.more_calls", "IncrementTest.Example.conditions"),
         ("IncrementTest.feasible_iff", "IncrementTest.square"),

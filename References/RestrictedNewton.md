@@ -1,4 +1,4 @@
-# When do the full and interface Newton steps agree?
+# Restriction of Newton corrections to the interface
 
 [Full and reduced residuals](https://arxiv.org/pdf/2103.16999v1#page=12) · [Preconditioned equation](https://arxiv.org/pdf/1605.04419v1#page=3) · [Earlier comparison](ClaimAudit.md)
 

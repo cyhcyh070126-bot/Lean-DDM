@@ -89,7 +89,7 @@ In the downloaded explorer, choose **Follow a proof** and use the numbered steps
 | 6 | [`SchwarzRate.successive_limit`](../References/SchwarzRate.lean#L64) | **Repeat the sweep.** q < 1  ⇒  eₙ → 0<br>Use fixed local maps satisfying the scaled residual condition for all incoming errors. |
 | 7 | [`HSchwarz.full`](../References/HSchwarz.lean#L42) | **Solve the exact patches.** ε = 0<br>A nonnegative inverse of the comparison matrix supplies suitable weights. The exact solves give convergence of both ordered and properly damped simultaneous updates. |
 
-### 10. Parallel RAS · One update or two?
+### 10. Parallel RAS · Single and paired iterations
 
 | Step | Declaration | Reading |
 |---|---|---|

@@ -1,4 +1,4 @@
-# Can a test still certify a map chosen after seeing the probes?
+# Uniform operator bounds from finite probe sets
 
 [Hilbert-space proof](ProbeCaps.lean) · [Measurable event](ProbeSets.lean) · [Fixed-map probability](PowerTests.md) · [Scalar Robin returns](ModeBudget.md)
 

@@ -1,8 +1,8 @@
-# Which conclusions survive a change of solver?
+# Dependence of convergence results on the subdomain solver
 
 [Home](../README.md) · [Proof register](coverage.csv) · [By file](by_file.csv) · [Source passages](passages.csv) · [Title search](screen.csv)
 
-**The historical route is documented in selected cases. Complete coverage of the literature and a general convergence theorem for learned solvers remain open.** For example, convergence for each starting vector, contraction uniform in the mesh and a practical stopping rule are three separate claims. One can hold without the next.
+Convergence for each initial vector, a contraction factor uniform in the mesh and a computable stopping test require different estimates. The comparisons below identify which estimates the cited results supply. They cover selected papers and specific classes of learned solvers.
 
 ## What we counted
 
@@ -61,7 +61,7 @@ A different issue arises in the BDDC and FETI-DP comparison. With $p$ assembled 
 
 [The three-coordinate example](../Proofs.md?plain=1#L2268) takes $p=1,d=2$ and identity stiffness. The unit multiplicities are one and two respectively. This tests the second part of Theorem 4.2(b) in **arXiv:0708.4031v1**, restricted to the stated finite matrix model. It leaves the equality away from one intact. We have not established the wording in every published version or a priority claim.
 
-### Which stopping rule was implemented?
+### Stopping tests in the numerical implementations
 
 The two Wang algorithms both sum two volume increments. They exchange different data. Moore et al. use an absolute and a relative test. Rodriguez et al. include time derivatives. Chumbipuma et al. measure an interface maximum norm. A tolerance has meaning only after fixing the observable, the norm and the update convention.
 
@@ -69,7 +69,7 @@ The [worked example](FieldStop.md) proves a sharp one-element trace bound, propa
 
 ## Passage by passage
 
-The page link opens the edition inspected. The last column links one representative declaration. The [full register](passages.csv) lists all associated declarations, exact locators, the comparison type, page counts and SHA-256 fingerprints. A link to a Lean file is specific to this revision. For embedded proofs, open the source view at the indicated line.
+The page links identify the editions used for comparison. The [edition notes](../docs/LiteratureSurvey.md#editions-and-online-access) list alternative sources and record changes in access or file content. The last column links one representative declaration. The [full register](passages.csv) lists all associated declarations, exact locators, the comparison type, page counts and SHA-256 fingerprints. A link to a Lean file is specific to this revision. For embedded proofs, open the source view at the indicated line.
 
 | ID | Edition and passage | Scope of the comparison | Lean example |
 |---|---|---|---|
@@ -87,7 +87,7 @@ The page link opens the edition inspected. The last column links one representat
 | M | [Mandel and Sousedík (2007)](<https://arxiv.org/pdf/0708.4031v1#page=8>) · Assumptions (3)–(7), operators (26)–(27), Theorem 4.2(a,b) | Shift the matrix products by the identity. Non-unit eigenvalues and the lower spectral edge need separate arguments. | [`Complement.shifted`](../Proofs.md?plain=1#L2168) |
 | MU | [Mandel and Sousedík (2007)](<https://arxiv.org/pdf/0708.4031v1#page=8>) · Theorem 4.2(b), second multiplicity claim | Under the specified finite matrix assumptions the ordering needs d ≤ p. The three-coordinate construction violates the unconditional order for this version. | [`Complement.unit_iff`](../Proofs.md?plain=1#L2230) |
 | Q | [Degroote et al. (2010)](<https://backoffice.biblio.ugent.be/download/940207/940246#page=10>) · Section 4, (11a,b)–(16), PDF pp. 10–11, algorithm p. 13 | Stored residual differences and output differences have different roles. Affine exactness and the mismatch bound do not prove convergence of the full FSI loop. | [`Acceleration.affine_exact`](../DDM/Acceleration.lean#L59) |
-| D | [Dubois and Gander (2014)](<https://unige.ch/~gander/Preprints/DuboisGander_OSMDiscontCoeff.pdf#page=26>) · Section 4 and Theorem 11, manuscript pp. 26–27 | The published two-half-plane optimization weights new data. The interval or finite-mode calculation requires its own stiffness ratios. | [`Transmission.dn_error`](../DDM/Transmission.lean#L68) |
+| D | [Gander and Dubois (2015)](<https://unige.ch/~gander/Preprints/DuboisGander_OSMDiscontCoeff.pdf#page=26>) · Dubois and Gander manuscript, Section 4 and Theorem 11, pp. 26–27 | The relaxation parameter weights the new trace in the two-half-plane problem. The interval and finite-mode models use their own stiffness ratios. | [`Transmission.dn_error`](../DDM/Transmission.lean#L68) |
 | SF | [Sebestyén, Tarcsay and Titkos (2014)](<https://arxiv.org/pdf/1406.6635v1#page=3>) · Lemma 1.1 | One-direction shorting realizes the greatest positive minorant annihilating that direction. Monotonicity is a consequence of maximality. | [`Probes.Pos.short_below`](../Supplements/Probes/ReactionForms.lean#L108) |
 | R | [Dolean et al. (2016)](<https://arxiv.org/pdf/1605.04419v1#page=3>) · Section 2, (2.2)–(2.6) | The paper uses update minus state. Our gap has opposite sign. A forcing test and a quadratic remainder bound do not supply the local nonlinear solution maps. | [`HybridNewton.residual`](../Supplements/SolverBridge/HybridNewton.lean#L18) |
 | G | [Ciaramella and Gander (2018)](<https://etna.ricam.oeaw.ac.at/vol.49.2018/pp210-243.dir/pp210-243.pdf#page=11>) · Theorem 2.6(a–c), printed p. 220 | Closed range and stable splittings concern a fixed pair. Mesh-independent constants require an estimate for the entire family. | [`ClosedSum.closed_iff`](../DDM/ClosedSum.lean#L68) |

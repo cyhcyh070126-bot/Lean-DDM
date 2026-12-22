@@ -1,15 +1,15 @@
-# How Schwarz alternation led to subspace correction
+# Schwarz iteration and subspace correction
 
-[Home](../README.md) · [74 theorem groups](ClassicIndex.md) · [Derivations A–N](../Blueprint/Classic.md) · [Explorer](../Visualization/Website/index.html) · [Source records](reading.json)
+[Home](../README.md) · [74 theorem groups](ClassicIndex.md) · [Derivations A–N](../Blueprint/Classic.md) · [Explorer](../Visualization/Website/index.html) · [Source records](reading.json) · [Editions and alternative links](../docs/LiteratureSurvey.md#editions-and-online-access)
 
-Why do two local solves approach the same answer? One line of proof follows the decay of boundary errors through space. Another measures the energy removed by each correction. Their hypotheses and conclusions differ.
+Two arguments establish convergence of Schwarz iteration under different hypotheses. One estimates the spatial decay of boundary errors. The other measures the energy removed by successive subspace corrections.
 
-| Question | Start here | Formal result |
+| Topic | Source | Formal result |
 |---|---|---|
-| Can two sequences agree without a given global solution? | [Schwarz (1870), p. 280](https://www.e-rara.ch/download/pdf/29398852.pdf#page=11) | [H2](../DDM/Alternating.lean) assumes compatible local harmonic sequences and proves agreement of their uniform limits. |
-| What if there is no known contraction constant? | [Babuška (1958), pp. 330–332](https://dml.cz/bitstream/handle/10338.dmlcz/100308/CzechMathJ_08-1958-3_2.pdf#page=4) | [V3–V5](../DDM/VonNeumann.lean) identify the limit and characterize convergence to zero. |
-| What happens at zero overlap? | [Gander, §§2.1–2.2](https://www.unige.ch/~gander/Preprints/7Things.pdf#page=8) | [S3](../DDM/Schwarz.lean) shows stagnation of Dirichlet exchange. [D4](../DDM/Transmission.lean) gives a sharp range after switching to a derivative. |
-| Why do weights or iteration counts differ by two? | [Bourgat et al., p. 5](https://www.ddm.org/DD02/Variational_Formulation_and_Algrithm_for_Trace_Operator_in_Domain_Decomposition_Calcula.pdf#page=3) and [Lions III, p. 206](https://www.ddm.org/DD03/On_the_Schwarz_Alternating_Method_III_A_Variant_for_Nonoverlapping_Subdomains_%28Lions%29.pdf#page=5) | [W1–W2](../DDM/Conventions.lean) change conventions. [R2–R3](../DDM/Robin.lean) distinguish sequential and parallel exchange. |
+| Agreement of local limits | [Schwarz (1870), p. 280](https://www.e-rara.ch/download/pdf/29398852.pdf#page=11) | [H2](../DDM/Alternating.lean) assumes compatible local harmonic sequences and proves agreement of their uniform limits. |
+| Convergence without an explicit rate | [Babuška (1958), pp. 330–332](https://dml.cz/bitstream/handle/10338.dmlcz/100308/CzechMathJ_08-1958-3_2.pdf#page=4) | [V3–V5](../DDM/VonNeumann.lean) identify the limit and characterize convergence to zero. |
+| Zero overlap | [Gander, §§2.1–2.2](https://www.unige.ch/~gander/Preprints/7Things.pdf#page=8) | [S3](../DDM/Schwarz.lean) shows stagnation of Dirichlet exchange. [D4](../DDM/Transmission.lean) gives a sharp range after switching to a derivative. |
+| Relaxation weights and iteration counts | [Bourgat et al., p. 5](https://www.ddm.org/DD02/Variational_Formulation_and_Algrithm_for_Trace_Operator_in_Domain_Decomposition_Calcula.pdf#page=3) and [Lions III, p. 206](https://www.ddm.org/DD03/On_the_Schwarz_Alternating_Method_III_A_Variant_for_Nonoverlapping_Subdomains_%28Lions%29.pdf#page=5) | [W1–W2](../DDM/Conventions.lean) change conventions. [R2–R3](../DDM/Robin.lean) distinguish sequential and parallel exchange. |
 
 ## 1. Constructing a solution in the nineteenth century
 

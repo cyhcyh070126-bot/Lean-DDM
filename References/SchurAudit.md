@@ -1,4 +1,4 @@
-# Which parts of the Schur argument are general?
+# Schur residual estimates and their range of validity
 
 [Source audit](ClaimAudit.md) · [125 proof locations](schur_steps.csv) · [Four-piece model](../Supplements/Schur/README.md) · [Lean extension](SchurCeiling.lean)
 

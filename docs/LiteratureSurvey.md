@@ -32,9 +32,9 @@ The [reading notes](../Supplements/Probes/Sources.md) start from the greatest po
 
 [Three source passages and their mathematical roles](../Supplements/Atlas/HistoryGuard.md#related-work-and-scope) compare the offline evaluation of residuals (Patera and Rozza, §4.4.1), recovery from measurements (Binev et al., Theorem 2.8) and inverse Jacobian fitting (Delaissé et al., Eq. 69). Each uses different information. Here the solver stores exact input and output pairs of a fixed linear subdomain, combines both with the same coefficients and tests a predicted increment against a separate offline inequality. These comparisons supply context for the [formal results](../Supplements/Atlas/Paths.md). They do not establish priority.
 
-[Which quantity controls the error?](../Supplements/Stopping/Readings.md) follows the 1952 energy decrease identity into finite-precision error estimation, mixed residual norms, variable preconditioning, nested iteration and the two FE–NO transmission laws. The [ten-seed comparison](../Supplements/Stopping/README.md) evaluates four update policies at the same retrospective threshold. The direct dependencies in its proof diagram are extracted separately from the literature comparison.
+[Stopping criteria](../Supplements/Stopping/Readings.md) follows the 1952 energy decrease identity into finite-precision error estimation, mixed residual norms, variable preconditioning, nested iteration and the two FE–NO transmission laws. The [ten-seed comparison](../Supplements/Stopping/README.md) evaluates four update policies at the same retrospective threshold. The direct dependencies in its proof diagram are extracted separately from the literature comparison.
 
-[Which error is measured?](../Supplements/Atlas/TransferSources.md#estimating-a-reconstructed-field) connects the volume extension in substructured RAS to error estimates in overlapping and non-overlapping methods. It compares the displacement change in Wang et al., equation (27), with the residual used in [the discrete recovery proof](../Supplements/Atlas/Reconstruction.md).
+[Field reconstruction](../Supplements/Atlas/TransferSources.md#estimating-a-reconstructed-field) connects the volume extension in substructured RAS to error estimates in overlapping and non-overlapping methods. It compares the displacement change in Wang et al., equation (27), with the residual used in [the discrete recovery proof](../Supplements/Atlas/Reconstruction.md).
 
 [Comparing the journal and preprint proofs](../Supplements/Atlas/TransferSources.md) distinguishes the restricted basis from its span. The range identity suffices for the score minimization. The [four-node witness](../Supplements/Atlas/RestrictedBasis.lean) checks the missing normalization and rules out first-step Arnoldi breakdown. The study also compares weighted and sketched residuals, one-dimensional harmonic extension and low-rank GMRES. No priority claim is made.
 
@@ -50,7 +50,7 @@ The [reading notes](../Supplements/Probes/Sources.md) start from the greatest po
 
 Start with the [classical reading guide](../References/Classical.md) and the [74 statement groups](../References/ClassicIndex.md). The guide follows the construction of [rectangular solutions, stopping bounds and layered transmission](../References/Classical.md). A [comparison with Lean-PF](../Blueprint/ResearchAudit.md) examines how the quantifiers in an asymptotic statement affect its interpretation.
 
-## Which hypotheses survive solver composition?
+## Hypotheses for compositions of solvers
 
 [Seventeen additional readings](../Supplements/SolverBridge/Sources.md) follow Schwarz preconditioning into GMRES, multilevel methods, Newton and operator learning. [The discrete counterexample](../Supplements/SolverBridge/README.md#a-period-two-orbit-on-two-overlapping-patches) checks the hypotheses of Huang et al., Theorem 1, arXiv v2. A bounded trajectory error does not by itself imply convergence. [The corrected criterion](../Supplements/SolverBridge/VanishingDefect.lean) compares the signed defect with its candidate limit. For single-direction search, Rao's endpoint formula gives the classical geometric interpretation of the [sharp cutoff](../Supplements/SolverBridge/LineFit.lean).
 
@@ -58,13 +58,13 @@ Start with the [classical reading guide](../References/Classical.md) and the [74
 
 The [passage register](../Supplements/Recovery/Sources.md) links 52 works to 44 related Lean-DDM statements. It includes 48 PDF fingerprints and four web readings. The scope is selected passages. There is overlap with earlier readings. The [structured comparisons](../Supplements/Recovery/sources.json) and [proof-term references](../Supplements/Recovery/audit.json) have different meanings.
 
-| Question | Primary passages | What must be checked |
+| Topic | Primary passages | Conditions for application |
 | --- | --- | --- |
-| What does a Schwarz sweep project? | [Lions I](../Supplements/Recovery/Sources.md#l1), [Xu](../Supplements/Recovery/Sources.md#xu), [Xu and Zikatanov](../Supplements/Recovery/Sources.md#xz) | The correction space, the order of application and the energy product. |
-| Which angle governs the quantity of interest? | [Knyazev et al.](../Supplements/Recovery/Sources.md#kja), [Zhu and Knyazev](../Supplements/Recovery/Sources.md#zk) | Persistent error and worst data loss select different ends of the spectrum. |
-| Which mortar quantity is controlled? | [Lamichhane](../Supplements/Recovery/Sources.md#lam), [Arbogast et al.](../Supplements/Recovery/Sources.md#kl), [Wohlmuth](../Supplements/Recovery/Sources.md#w) | One projection, two complementary observations and a dual multiplier pairing have different inf-sup tests. |
-| Which operation returns interface data? | [Unger et al.](../Supplements/Recovery/Sources.md#uh), [Kolev and Pazner](../Supplements/Recovery/Sources.md#kp) | Identify loads, densities and primal fields before comparing an adjoint with a left inverse. |
-| Can a solver use more information? | [Foucart and Liao](../Supplements/Recovery/Sources.md#fl2), [Degroote et al.](../Supplements/Recovery/Sources.md#iqn), [Wang et al.](../Supplements/Recovery/Sources.md#p2) | A decoder seeing one noisy trace has no independent residuals, subdomain solves or history. |
+| Projection in a Schwarz sweep | [Lions I](../Supplements/Recovery/Sources.md#l1), [Xu](../Supplements/Recovery/Sources.md#xu), [Xu and Zikatanov](../Supplements/Recovery/Sources.md#xz) | The correction space, the order of application and the energy product. |
+| Angles between subspaces | [Knyazev et al.](../Supplements/Recovery/Sources.md#kja), [Zhu and Knyazev](../Supplements/Recovery/Sources.md#zk) | Persistent error and worst data loss select different ends of the spectrum. |
+| Mortar error estimates | [Lamichhane](../Supplements/Recovery/Sources.md#lam), [Arbogast et al.](../Supplements/Recovery/Sources.md#kl), [Wohlmuth](../Supplements/Recovery/Sources.md#w) | One projection, two complementary observations and a dual multiplier pairing have different inf-sup tests. |
+| Transfer of interface data | [Unger et al.](../Supplements/Recovery/Sources.md#uh), [Kolev and Pazner](../Supplements/Recovery/Sources.md#kp) | Identify loads, densities and primal fields before comparing an adjoint with a left inverse. |
+| Information available to a solver | [Foucart and Liao](../Supplements/Recovery/Sources.md#fl2), [Degroote et al.](../Supplements/Recovery/Sources.md#iqn), [Wang et al.](../Supplements/Recovery/Sources.md#p2) | A decoder seeing one noisy trace has no independent residuals, subdomain solves or history. |
 
 The [specialization and proof](../Supplements/Recovery/README.md) include a singular observation and a zero budget. No priority claim follows. One open extension uses the two-sided trace assumption in Arbogast et al., equation (2.5), to determine when the stacked observations restore a positive lower bound across meshes.
 
@@ -99,7 +99,7 @@ The [specialization and proof](../Supplements/Recovery/README.md) include a sing
 | 2024 | [Machine learning and domain decomposition methods](https://link.springer.com/article/10.1007/s44207-024-00003-y), §5.2 | Replacing a subdomain, learning transmission conditions and learning a preconditioner are distinct. The experiment addresses replacement. |
 | 2025 | [Wang et al., overlapping FEM–NO](https://arxiv.org/html/2504.11383v1), Algorithm 1 | The one-dimensional model perturbs the first displacement transfer only. It omits time stepping, additional relaxation and interpolation. |
 | 2025 | [Worst-case analysis of relatively inexact gradient descent](https://arxiv.org/html/2506.17145v1), introduction | The reference is the true gradient. We measure error relative to the received correction and supply a change of variables in MatrixEnergy.rescaling. |
-| 2026 | [Nonoverlapping FEM–NO](https://arxiv.org/html/2606.08796#S2.SS3), §2.3, Algorithm 1, (26)–(27). The [publication DOI](https://doi.org/10.1016/j.cma.2026.119365) has issued year 2027 in the snapshot. | The finite element side receives a previous traction. The operator takes displacements, then interface stress is mixed and projected. The paper monitors displacement changes. Our model concerns assembled nodal reactions. |
+| 2026 | [Nonoverlapping FEM–NO](https://arxiv.org/html/2606.08796v2#S2.SS3), §2.3, Algorithm 1, (26)–(27). The [publication DOI](https://doi.org/10.1016/j.cma.2026.119365) has issued year 2027 in the snapshot. | The finite element side receives a previous traction. The operator takes displacements, then interface stress is mixed and projected. The paper monitors displacement changes. Our model concerns assembled nodal reactions. |
 
 For outward reactions, discrete balance reads $r_N(x)+r_D(x)=0$. Stress requires an oriented normal to give traction. Obtaining nodal forces further requires integration against boundary basis functions. Our discrete model begins with assembled reactions. The force-mixing identity in [Bar](../DDM/Bar.lean) assumes a scalar affine response and compatible history. It does not imply general equivalence of stress and displacement relaxation.
 
@@ -110,6 +110,27 @@ For outward reactions, discrete balance reads $r_N(x)+r_D(x)=0$. Stress requires
 - [Meta ATLAS](https://github.com/facebookresearch/atlas-lean), [Lean Blueprint](https://github.com/PatrickMassot/leanblueprint) and [ProofGraph](https://proofgraph.org/) inform indexing, readable arguments and graph analysis. This project currently uses Markdown, a Lean environment extractor and offline SVG.
 - [PDEAtlas](https://lean-dojo.github.io/PDEAtlas/index.html), [OpenMath](https://github.com/uw-math-ai/OpenMath) and [Tau Ceti](https://github.com/TauCetiProject/TauCeti) are leads for PDE foundations and review practice. Public descriptions and directories were inspected. Versions, licenses and individual declarations need further review.
 - [SciLean](https://github.com/lecopivo/SciLean) and [Lean Computational Mathematics](https://github.com/the-numerical-proving-ground/lean-computational-mathematics) are candidates for later reuse. Mathlib is the current direct external mathematics dependency.
+
+## Editions and online access
+
+The [DOI register](../References/doi_registry.csv) records bibliographic metadata. For a cited theorem, the relevant evidence is the statement in the cited edition, including its hypotheses and the iteration or norm it uses. The [classical index](../References/ClassicIndex.md) records page references and, where available, file digests. A publisher's version can have different pagination.
+
+On 23 December 2026, all 550 identifiers in the register resolved through the [registry comparison](../References/lookup.py). Crossref supplied 549 records and DataCite supplied one. The canonical identifiers, titles, registry years and recorded update relations matched the stored fields after whitespace normalization and case normalization of identifiers. Some fields are blank in both records. The [publisher corrections](#publisher-corrections) below apply to the reading copies.
+
+The [retrieval record](../References/retrieval.csv) combines the [classical reading list](../References/reading.json), [edition table](../References/editions.csv), [historical studies](../References/Archive/reading.csv), [passage comparisons](../References/passages.csv) and [Schur references](../References/schur_sources.csv). Their 88 entries with recorded hashes represent 75 distinct files. We recovered 68 byte for byte, including 20 of the 24 in the classical list. Four addresses returned web pages in place of the manuscripts and two connections failed. The table gives alternative sources for these six works. Page numbers in the proof notes refer to the editions originally consulted.
+
+One further file differed. The [Heriot-Watt copy of Gander, Loisel and Szyld (2012)](https://pure.hw.ac.uk/ws/portalfiles/portal/9225249/szyld2.pdf#page=9) has a different SHA-256 digest. We checked the passage again on PDF page 9 (printed p. 660). The proof of Theorem 3.2 uses $T^2$ to obtain the product bound in (3.16). The [four-point calculation](../References/TwoPass.md) examines how to interpret that bound per iteration. Both file digests remain in the record.
+
+Run `python References/check_passages.py` to compare the record with all five inventories offline. For a fresh download of one edition, use its key, for example `python References/check_passages.py --retrieve schwarz`. The command compares the bytes against the original digest without overwriting the record. A different digest calls for a new comparison of the cited passage.
+
+| Work | Alternative access | Edition |
+|---|---|---|
+| Xu (1992), *Iterative Methods by Space Decomposition and Subspace Correction* | [Johns Hopkins copy](https://www.cs.jhu.edu/~misha/ReadingSeminar/Papers/Xu1992.pdf) | *SIAM Review* 34, 581–613. The PDF includes a cover page. |
+| Gander (2008), *Schwarz Methods over the Course of Time* | [ETNA article](https://etna.ricam.oeaw.ac.at/vol.31.2008/pp228-255.dir/pp228-255.pdf) | Volume 31, 228–255. Section 4.1 starts on p. 244. |
+| Gander and Wanner (2014), *The Origins of the Alternating Schwarz Method* | [Springer chapter](https://link.springer.com/chapter/10.1007/978-3-319-05789-7_46) | *Domain Decomposition Methods in Science and Engineering XXI*, 487–495. |
+| Gander (2026), *Seven Things I Would Have Liked to Have Known When Starting to Work on Domain Decomposition* | [Springer chapter](https://link.springer.com/chapter/10.1007/978-3-032-17810-7_5) | Published online on 2 January 2026, pp. 99–144. |
+| Gander (2006), *Optimized Schwarz Methods* | [SIAM article](https://epubs.siam.org/doi/10.1137/S0036142903425409) | *SIAM Journal on Numerical Analysis* 44, 699–731. Equations (2.7)–(2.8) count two parallel updates. |
+| Gander and Dubois (2015), *Optimized Schwarz methods for a diffusion problem with discontinuous coefficient* | [Journal article](https://link.springer.com/article/10.1007/s11075-014-9884-2) | *Numerical Algorithms* 69, 109–144, online 25 July 2014. The [manuscript](https://unige.ch/~gander/Preprints/DuboisGander_OSMDiscontCoeff.pdf#page=26) lists Dubois first. Theorem 11 and pp. 26–27 refer to that manuscript. |
 
 ## Publisher corrections
 

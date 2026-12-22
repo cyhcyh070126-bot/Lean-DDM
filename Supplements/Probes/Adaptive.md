@@ -1,8 +1,8 @@
-# How much can adaptive reaction queries reveal?
+# Minimax bounds for adaptive reaction queries
 
 [Chapter](README.md) · [Compliance theorem](GameOptimal.lean#L59) · [Energy theorem](GameEnergy.lean#L99) · [Sources K01–K11](Sources.md#conjugate-gradients-and-inverse-quadratic-forms) · [Direct proof paths](Paths.md)
 
-A subdomain may be queried repeatedly. Can a solver that chooses the next displacement after seeing all earlier reactions guarantee a smaller uncertainty than repeated center queries? For a full proportional stiffness interval in sufficiently high dimension, the weighted center strategy attains the exact worst-case bounds below.
+Each displacement may depend on every reaction observed so far. For the full proportional stiffness interval in sufficiently high dimension, the weighted center strategy attains the worst-case bounds below. No deterministic adaptive strategy improves them.
 
 ## The two guarantees
 

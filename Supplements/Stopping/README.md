@@ -23,7 +23,7 @@ The threshold is a retrospective diagnostic. It uses the exact reference norm fo
 - **Guarded** checks the dual norm of the actual reaction defect and substitutes the exact FE step if the test fails. Each complete trajectory takes 13 fallback steps.
 - **Cached** uses a stored reference reaction at an anchor, a learned difference and an offline discrepancy bound. It refreshes the anchor seven or eight times per complete trajectory. These counts include steps after the reported crossing.
 
-## Which equation did the learned iteration solve?
+## Equilibrium equation for the learned iteration
 
 For $\widehat d(x)$ the learned reaction, define $p=(N+D)x-f$ and $\widehat p=Nx+\widehat d(x)-f$. Then
 
@@ -43,7 +43,7 @@ For a quantitative cross-check, recover both interior fields using the **exact F
 
 [The numerical audit](study.py) independently evaluates the left side on both local stiffness matrices and the right side by solving with $N$. At the first crossing for seed 617 they are $0.00101858$ and $0.00248670$ respectively. These are unnormalized squared quantities. The same inequality is checked at every recorded raw step for all ten fits. The Lean theorem covers the conditional linear algebra. The floating-point arrays and training runs are numerical evidence.
 
-## Which certificate applies?
+## Error bounds under different assumptions
 
 | Measurement | Additional structure | Conclusion |
 | --- | --- | --- |
@@ -91,7 +91,7 @@ The [checker](check.py) regenerates this diagram from Lean body references and c
 
 ## Independent full-grid check
 
-Do the [1,920 cached-reaction runs](../Atlas/HistoryGuard.md#a-matched-fe-experiment) still meet the tolerance when the computer solves the finite element equations inside the subdomain? The [second implementation](full_grid.py) assembles the 105 free unknowns on the full grid in physical order. It uses the right-angle vertex $m$ of each triangle and the other two vertices $p,q$. For a triangle with constant conductivity $\kappa$ and legs of equal length, the contribution to $u^TKu$ is
+We repeated the [1,920 cached-reaction runs](../Atlas/HistoryGuard.md#a-matched-fe-experiment) with explicit interior finite element solves. The [second implementation](full_grid.py) assembles the 105 free unknowns on the full grid in physical order. It uses the right-angle vertex $m$ of each triangle and the other two vertices $p,q$. For a triangle with constant conductivity $\kappa$ and legs of equal length, the contribution to $u^TKu$ is
 
 $$
 \frac{\kappa}{2}\big[(u_p-u_m)^2+(u_q-u_m)^2\big].
@@ -120,4 +120,4 @@ python Supplements/Stopping/full_grid.py
 
 Seeds 617 through 626 change the generated examples, initialization and training batches. Each fit uses 1,536 training and 512 held-out inputs. The CSV repeats a fit's test error across its four rows. Diagnostic columns specific to the raw model are blank for the other methods. Mesh, coefficients, load, architecture and optimizer settings stay fixed. Ranges describe the observed fits. They are neither confidence intervals nor bounds for new loads.
 
-The [comparison with the two FE–NO papers](Readings.md#what-changes-at-the-learned-interface) explains the differences in exchanged variables and norms. This example evaluates a directly learned reaction. The mechanics study computes a traction from a relaxed stress. Extending the certificate requires a common work pairing, a lower stability bound and a separate check on the local fields.
+The [comparison with the two FE–NO papers](Readings.md#error-estimates-with-a-learned-interface-response) explains the differences in exchanged variables and norms. This example evaluates a directly learned reaction. The mechanics study computes a traction from a relaxed stress. Extending the certificate requires a common work pairing, a lower stability bound and a separate check on the local fields.

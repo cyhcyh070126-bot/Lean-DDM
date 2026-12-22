@@ -1,4 +1,4 @@
-# What does each proof establish?
+# Hypotheses and scope of the formal results
 
 [Home](../README.md) · [Rectangle](Rectangle.md) · [Two materials](Layers.md) · [Statement index](../References/ClassicIndex.md)
 
@@ -10,7 +10,7 @@ In the [Wu 2018 case study](https://github.com/dazhizhao/Lean-PF/blob/804130edcc
 
 $$\big(W_n(z_n)\to1\ \land\ W_n'(z_n)\to-1\big)\quad\Longleftrightarrow\quad H_n^2/z_n^3\to0.$$
 
-The derivative is taken with respect to $z$ on a fixed mesh before evaluating along the sequence. The reconstruction and limiting path matter. This illustrates a useful question for domain decomposition. When geometry changes, what does a small observable actually tell us about the target error?
+The derivative is taken with respect to $z$ on a fixed mesh before evaluating along the sequence. The reconstruction and limiting path matter. In domain decomposition the corresponding issue is whether the constant relating an observable to the target error stays bounded as the geometry varies.
 
 | Observable | Quantity of interest | Test |
 |---|---|---|
@@ -18,7 +18,7 @@ The derivative is taken with respect to $z$ on a fixed mesh before evaluating al
 | Successive Schwarz inputs | Maximum error of both fields | [Counterexample](../DDM/Thin.lean#L89) and [certified stopping](../DDM/Stopping.lean#L49) |
 | Equal subinterval lengths | Convergence across dissimilar materials | [Stiffness ratio and relaxation range](../DDM/Layers.lean#L123) |
 
-## Which objects must exist before the theorem applies?
+## Existence assumptions
 
 [H2](../DDM/Alternating.lean) starts from two sequences of local solutions and bounds their increments. Its conclusion gives continuous limits agreeing throughout the overlap. H2 alone cannot initialize those solves, and uniform convergence alone does not permit twice differentiating the limit.
 

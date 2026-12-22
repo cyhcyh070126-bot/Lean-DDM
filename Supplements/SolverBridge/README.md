@@ -1,8 +1,8 @@
-# When does a local solver improve the global iterate?
+# Convergence with approximate subdomain solvers
 
 [Lean-DDM](../../README.md) · [Reading guide](Sources.md) · [17 source records](sources.json) · [BibTeX](references.bib) · [Code and results](comparison.py) · [Audit](audit.json) · [Replay log](verification.txt)
 
-Two questions arise when replacing a local solve. Does an accurate approximation preserve convergence of an overlapping iteration? If a solver supplies an approximate direction on a common interface, how accurate must that direction be for a residual search to make progress?
+In an overlapping iteration the local error perturbs the next trace. At a shared interface the local solver can instead supply a search direction. The first analysis bounds the propagation of the error. The second gives a sufficient condition for a residual decrease.
 
 The first question has a negative answer with only a uniform absolute error bound. For the second, real positive definite interface forms give a sharp threshold on the relative error. Both answers depend on the precise way the outer method uses a local result.
 
@@ -44,7 +44,7 @@ From the same zero start as the exact iteration, the even iterates are zero and 
 
 [LearnedCycle.witness](LearnedCycle.lean) packages the quantifiers, error budgets and non-Cauchy conclusion. The proof uses exact real arithmetic. No fitted weights, random noise, or time-dependent adversary are needed.
 
-## Which error must tend to zero?
+## Vanishing perturbations
 
 Let $F$ be a contraction with constant $0\le q<1$ on a Banach space. For any sequence $X$, retain the **signed** update error $e_n=X_{n+1}-F(X_n)$. [VanishingDefect.at_point](VanishingDefect.lean) proves
 

@@ -1,8 +1,8 @@
-# Can one exact reaction check and repair a learned trace?
+# Error bounds and correction of a learned trace from one exact reaction
 
 [Proofs](../../Supplements/Probes/README.md) · [Data](results.json) · [Experiment](study.py) · [Training code](../trace_operator.py) · [Plot](plot.py) · [Vector PDF](../../assets/readme/reaction-bounds.pdf?raw=1)
 
-All five neural iterations ended with a displacement update below $10^{-11}$. After a material change, **none** of their traces met the illustrative squared energy tolerance $10^{-3}$. A single target reaction at each proposed trace ruled it out. Using the same column to update the two stiffness bounds produced a replacement with guaranteed loss below $7.2\times10^{-4}$ in all five runs.
+All five neural iterations ended with a displacement increment below $10^{-11}$. After the material change, all five traces exceeded the squared energy error tolerance of $10^{-3}$. One reaction evaluation per trial established this failure and supplied a column for updating both stiffness bounds. The resulting corrections had squared energy error bounds below $7.2\times10^{-4}$ in every case.
 
 ![Two nonmatching meshes, target and predicted traces, loss intervals for five independent fits, and decay of the compliance interval under center probes](../../assets/readme/reaction-bounds.svg)
 

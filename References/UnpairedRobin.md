@@ -12,7 +12,7 @@ This is less than one exactly when $g-f<2p$. If the two operators have identical
 
 Take the one-mode spectra $f=1$, $g=16$. The default $p=\sqrt{1\cdot16}=4$ gives $r=12/5$, whereas the strict band starts above $15/2$. The operators are positive and share a basis. This tests only the unrelaxed formula. It says nothing about the observed parameters in the paper's experiments.
 
-## What can be guaranteed using separate ranges?
+## Minimax bound for separate impedance ranges
 
 Suppose $f\ge m>0$ and $0<a\le g\le b$ with no information on the pairing. For fixed $p>0$ the largest possible factor is attained with $f=m$ and one of the two endpoint values for $g$. Its expression and optimum are
 

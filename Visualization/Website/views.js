@@ -139,9 +139,9 @@ function paperInfo(id){
    const a=papers.find(p=>p.id===k);return '<button class="related" data-paper="'+esc(k)+'">'+esc(a?.title||k)+'<small>'+esc(a?.year??'metadata pending')+'</small></button>'; })):'';
  const doi=r.doi??(r.url.startsWith('https://doi.org/')?r.url.slice(16).toLowerCase():'');
  panel.innerHTML='<div class="row"><span class="pill">'+esc(r.level)+'</span><span class="tag">'+esc(r.year??(r.level==='Source code'?'Mathlib':'Undated'))+'</span></div><h2>'+esc(r.title)+'</h2><p>'+
-  esc((r.authors??[]).join(' · '))+'</p><p>'+esc(r.location)+'</p>'+link(r.url,r.doi||'Reading record')+
+  esc((r.authors??[]).join(' · '))+'</p><p>'+esc(r.location)+'</p>'+link(r.url,r.doi||'Reading record')+alternateSource(r)+
   (r.aliases?'<h3>DOI in the original citation</h3>'+r.aliases.map(code=>'<p>'+esc(code)+'</p>').join(''):'')+(r.sha256?'<details><summary>Source fingerprint · '+esc(r.pages)+' pages</summary><pre>SHA-256 '+esc(r.sha256)+'</pre></details>':'')+
-  '<hr><p class="muted">Reading records and DOI metadata may describe the same paper. Links show one citation hop in this snapshot. Dates follow the database.</p>'+
+  '<hr><p class="muted">The lists give direct citations in the recorded bibliography. A paper can appear under both its reading record and its DOI.</p>'+
   chains(cites.filter(e=>e[1]===doi).map(e=>e[0]),'References')+chains(cites.filter(e=>e[0]===doi).map(e=>e[1]),'Cited by')+
   join(Object.keys(modules).filter(m=>modules[m].refs.includes(id)).map(m=>related(modules[m].focus)));
  panel.scrollTop=0;

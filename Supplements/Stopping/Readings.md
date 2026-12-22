@@ -1,4 +1,4 @@
-# What must be small before a solver stops?
+# Residuals, increments and stopping criteria
 
 [Ten-seed study](README.md) · [Classical results](../../References/Classical.md) · [Reconstruction estimates](../Atlas/TransferSources.md#estimating-a-reconstructed-field) · [Schwarz and subspace corrections](../Atlas/README.md)
 
@@ -31,12 +31,12 @@ A stopping tolerance needs an observable, a norm and a target. The selections be
 
 The [additional error-estimation notes](../Atlas/TransferSources.md#estimating-a-reconstructed-field) distinguish output bounds, spatial error and the exact discrete reconstruction formula. The [proof-step comparison](../Atlas/TransferSources.md#a-proof-step-in-two-editions) treats restricted Arnoldi vectors separately.
 
-## What changes at the learned interface?
+## Error estimates with a learned interface response
 
 | Implementation | Data exchanged | Diagnostic distinction |
 | --- | --- | --- |
 | W. Wang, M. Hakimzadeh, H. Ruan and S. Goswami (2025), [overlapping FE–NO, Algorithm 1, steps 9–14](https://arxiv.org/html/2504.11383v1) | The two artificial boundaries receive displacement data. Relaxation acts on the displacement exchange. | Consistency of the values on two different cuts involves extension through the overlap. |
-| W. Wang, A. Gupta, H. Ruan and S. Goswami (2026), [non-overlapping FE–NO, §2.3, (27), Algorithm 1, steps 12–16](https://arxiv.org/html/2606.08796#S2.SS3) | The FE side supplies displacement. The learned side provides stress, relaxation precedes multiplication by the normal, and the FE solve receives traction. | Equation (27) combines successive displacement changes on both subdomains. It does not evaluate the force residual of a separate reference FE operator. |
+| W. Wang, A. Gupta, H. Ruan and S. Goswami (2026), [non-overlapping FE–NO, §2.3, (27), Algorithm 1, steps 12–16](https://arxiv.org/html/2606.08796v2#S2.SS3) | The FE side supplies displacement. The learned side provides stress, relaxation precedes multiplication by the normal, and the FE solve receives traction. | Equation (27) combines successive displacement changes on both subdomains. It does not evaluate the force residual of a separate reference FE operator. |
 | [Fixed-grid experiment](../../Experiments/trace_operator.py#L133) | A learned map returns assembled nodal reactions directly from seven nodal interface values. | Our retrospective test uses the Euclidean change at the trace divided by the norm of the reference trace. It is a different test on a different system. |
 
 The [ten-seed result](README.md) makes no assertion about the numerical outcomes in either mechanics paper. A transfer to mechanics would have to specify the discrete virtual work pairing, how stress is integrated to obtain the nodal reaction, the true equilibrium residual and a lower stability bound in the selected norm. A predicted interior field would still need an independent consistency check.

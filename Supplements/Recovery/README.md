@@ -1,10 +1,10 @@
-# How much information survives an interface transfer?
+# Recoverability under interface transfer
 
 [Lean-DDM](../../README.md) · [52 source passages](Sources.md) · [Source records](sources.json) · [Two-way transfer](TraceReturn.lean) · [Optimal recovery](NoisyTrace.lean) · [Verification](verification.txt) · [Numerical tests](recovery_test.py) · [40 direct citations](CitationPaths.md) · [BibTeX](references.bib)
 
 An interface can conserve discrete work while losing almost all of a displacement mode. In a square array of $20\times20$ cells, reverse the diagonals in exactly half the cells. Alternating rows and a contiguous half have the same number of changes. With an additive error budget of $0.005$ in the target mass norm and a unit source ball, the smallest achievable worst-case error is about **0.01983** for the alternating rows and **1** for the contiguous half. In the latter example, two opposite unit displacements can produce the very same observation.
 
-## What is being transferred?
+## Trace spaces and transfer operators
 
 Use the [quadratic cell construction](../Localization/README.md). The two triangle meshes have identical nodal positions, with zero values prescribed along the horizontal boundaries. The target uses rising diagonals. The source reverses selected diagonals. Let $A$ and $B$ be the target and source mass matrices and let $C$ contain the mixed products with target tests on the left. Set
 
@@ -69,7 +69,7 @@ This includes $\delta=\beta=0$. The unit ball is a substantive assumption. With 
 
 `NoisyTrace.localized_minimax` proves that the reduced expression determines the optimal error for **the original full observations**, simultaneously for all noise budgets. It requires coverage of all free indices by the cell map and retention of every active free node. Exterior solves still enter the Schur complements. The theorem does not authorize discarding measured data outside the patch.
 
-The [run-length inequality](../Localization/README.md#why-the-length-of-a-run-matters) also suggests a sufficient design rule. If the projection is realized by those cell sums and there are at most $K$ vertically consecutive reversals, the recovery error is at most $\min(1,160K^2\delta)$. This follows on paper by substitution. The grid-array guarantee and the mass-matrix problem have different Lean representations. Connecting their coordinate maps is a remaining proof obligation.
+The [run-length inequality](../Localization/README.md#dependence-on-the-run-length) also suggests a sufficient design rule. If the projection is realized by those cell sums and there are at most $K$ vertically consecutive reversals, the recovery error is at most $\min(1,160K^2\delta)$. This follows on paper by substitution. The grid-array guarantee and the mass-matrix problem have different Lean representations. Connecting their coordinate maps is a remaining proof obligation.
 
 ## Computed checks
 

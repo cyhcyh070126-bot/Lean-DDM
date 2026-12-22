@@ -1,8 +1,8 @@
 # Testing conjectures in domain decomposition
 
-Start with a question that the current formal results leave open. Find reusable lemmas, state the weakest plausible hypotheses and look for counterexamples before attempting a proof. Useful tests include small matrices, floating subdomains, nonnormal operators, small perturbations with large derivatives and maps that leave the proposed invariant set.
+A candidate theorem needs an explicit class of operators, a norm and an order of quantifiers. Small matrices test the quantifiers cheaply. Floating subdomains expose missing constraints, and nonnormal operators separate transient amplification from asymptotic decay. A small perturbation with a large derivative tests whether the argument needs derivative control.
 
-Split the proof into obligations. If Lean cannot close one, distinguish a false statement, a missing lemma and a failed proof search. After verification, check that the hypotheses are satisfiable, that the model describes the proposed algorithm and that the conclusion answers the original question. Review primary sources separately for prior work. Keep a record from conjecture through proof, audit and literature review.
+An unsuccessful proof search leaves the statement open. A counterexample must satisfy the hypotheses, just as a completed proof must cover the proposed algorithm. The record for each conjecture includes the statement, any changes to the hypotheses, the Lean result and its relation to prior work.
 
 ## Questions for learned interface maps
 

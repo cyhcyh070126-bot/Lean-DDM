@@ -2,7 +2,7 @@
 
 [Project](../../README.md) · [Literature review](Sources.md) · [Numerical experiment](../../Experiments/ReactionBounds/README.md) · [Proof paths](Paths.md) · [Lean statements](claims.csv) · [Dependencies](edges.csv)
 
-A local solver is expensive. Given permission to call it at just one displacement, **which displacement should we send?** There are two distinct decisions. We can check a proposed displacement, or we can choose a new probe to reduce uncertainty before any displacement is accepted.
+A single reaction evaluation can serve two purposes. For a prescribed displacement it constrains the error of that trial. When the displacement is free, its choice determines the uncertainty left after the measurement.
 
 * **Check a proposal.** If the current estimate is $x$, measure its reaction. Two endpoint solves give sharp bounds on possible squared energy errors. A single lower-stiffness solve suffices for a uniform pass test. See [`stop_iff`](StoppingBand.lean#L37).
 * **Choose a probe.** If the prior bounds are proportional, $B\preceq A\preceq q^2B$, query along $B^{-1}f$. In dimension at least three this direction minimizes the largest remaining compliance width over all deterministic one-column queries. For nonzero load it is the only optimal direction up to nonzero scaling. See [`One.one_query`](OneQuery.lean#L81) and [`One.optimal_iff`](OneQuery.lean#L92).
@@ -212,7 +212,7 @@ H_2=\begin{pmatrix}q&d_0\\d_0&q^2-(q-1)/2\end{pmatrix}.
 
 The changes from the outer endpoints are rank one. The remaining gap is diagonal with second entry $(q^2-1)/2$. Solving the two systems gives exactly $t^2(1-q^{-2})$. See [`Pair.cuts`](RateExample.lean#L75) and [`Pair.sharp_rate`](RateExample.lean#L136). This proves one-step sharpness for every $q>1$. A [separate adversarial construction](Adaptive.md#separation-in-compliance) addresses the successive steps.
 
-## Which single query is best?
+## Optimal choice of a single query
 
 Fix $B\succ0$, $f=Ba$, $q>1$, and the entire prior $[B,q^2B]$ in real finite dimension at least three. A deterministic query $w$ is chosen before observing the unknown system. Say it resolves tolerance $\delta$ if **every** pair $G,H$ in the prior with $Gw=Hw$ satisfies $C_G-C_H\le\delta$. The two operators need not be ordered. Swapping them gives the absolute difference bound. The objective is the full width, twice the worst absolute error of the midpoint compliance estimate.
 

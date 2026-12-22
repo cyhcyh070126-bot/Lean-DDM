@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
-<title>Lean–DDM · Schwarz methods</title>
+<title>Lean-DDM · Proof dependencies for domain decomposition</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#030710;color:#edf6ff;font:15px/1.5 Arial,sans-serif;color-scheme:dark;--a:#6be3db}
 button,input,select{font:inherit;color:inherit;background:transparent}button,input,select,a{outline-offset:4px}button,select{cursor:pointer;border:1px solid #26384a;border-radius:7px;padding:7px 11px}button:hover,button[aria-pressed=true]{background:#12273a;border-color:#557495}button:focus-visible,a:focus-visible{outline:2px solid #77d5fc}
@@ -98,11 +98,11 @@ aside{scrollbar-color:#c9bbd0 #fff}
 <hr><div class="eyebrow">Direct references</div><p class="small">Select a declaration to follow a link in its type or proof body.</p>
 <div class="row" id="tabs"></div><div id="adj"></div>
 <hr><details><summary>Reading the tree</summary>
-<p>Choose Dendrite 3D or Fibers 3D for the two camera views. Paper restores the original figure. Drag to rotate. Pinch or scroll to zoom. Shift-drag or right-drag to pan. Fit restores the front view and its labels on a wide display.</p>
-<p>Large points are source modules. An arc groups actual references from one module to another. Small tips mark theorem records with source positions. Each short stem denotes membership in a module. The deep plum route is one longest path of module references.</p>
-<p>Growth follows a topological order. Branch color and depth help distinguish neighboring modules. In Follow a proof, consecutive numbered steps follow actual references in Lean proof bodies. The film tour visits eight results across distinct branches. It does not replay the sequence of tactics or the editing history.</p>
-<p>Every declaration in the audited table is searchable, including generated lemmas and definitions. Only theorems with a source position have their own tips. Entries without a source position open their module. The preview shows source lines beginning at the declaration. Use the source link for all hypotheses and proof steps.</p>
-<p>All data remain offline. Each source link opens the audited revision on GitHub.</p>
+<p>Dendrite 3D and Fibers 3D show two projections of the graph. Paper restores the static layout. Drag to rotate, pinch or scroll to zoom, and Shift-drag or right-drag to pan. Fit restores the front view and, on wider screens, the labels.</p>
+<p>Large points represent modules. An arc groups references between two modules. Small points identify source locations within a module. The dark purple path is one of the longest chains of module dependencies.</p>
+<p>The animation adds modules in topological order. In Follow a proof, each numbered step cites its predecessor in a Lean proof term. The film tour selects eight results from different branches. Color and depth distinguish modules.</p>
+<p>Search covers all declarations, including definitions and generated lemmas. Entries without a line number open the containing module. For a declaration with a source location, the preview gives the statement and the link opens the full proof.</p>
+<p>The graph works offline. Source links open the pinned revision on GitHub.</p>
 </details>
 </aside></main>
 <script>

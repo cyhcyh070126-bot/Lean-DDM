@@ -65,13 +65,65 @@ def titles(write):
     return len(ids), old, new
 
 
+def check_retrievals():
+    """Compare the dated retrieval record with the five source inventories offline."""
+    files = [r for r in data("References/reading.json") if r.get("sha256")]
+    for path in ("editions.csv", "Archive/reading.csv", "passages.csv", "schur_sources.csv"):
+        files.extend(rows("References/" + path))
+    expected = {}
+    for r in files:
+        key = r.get("id") or r["edition"]
+        url = r["url"].partition("#")[0].replace("https://arxiv.org/abs/", "https://arxiv.org/pdf/")
+        assert re.fullmatch("[a-f0-9]{64}", r["sha256"]), key
+        assert expected.setdefault(key, (url, r["sha256"])) == (url, r["sha256"]), key
+    records = rows("References/retrieval.csv")
+    assert len(records) == len(expected) == len({r["edition"] for r in records})
+    for r in records:
+        key, digest = r["edition"], r["retrieved_sha256"]
+        assert expected[key] == (r["url"], r["recorded_sha256"]), key
+        assert r["checked_local_date"] == "2026-12-23", key
+        if digest:
+            assert re.fullmatch("[a-f0-9]{64}", digest), key
+            assert r["status"] == ("match" if digest == r["recorded_sha256"] else "different"), key
+        else:
+            assert r["status"] in {"access_page", "connection_error"}, key
+    totals = Counter(r["status"] for r in records)
+    assert totals == dict(match=68, different=1, access_page=4, connection_error=2), totals
+    print(len(files), "source records,", len(records), "files,", totals["match"], "matching digests")
+
+
+def retrieve(key):
+    """Stream a single edition without changing the recorded hash or storing the file."""
+    from urllib.request import Request, urlopen
+
+    index = {r["edition"]: r for r in rows("References/retrieval.csv")}
+    if key not in index:
+        raise SystemExit("Choose an edition from References/retrieval.csv")
+    r = index[key]
+    req = Request(r["url"], headers={"User-Agent": "LeanDDM-reference-check/1.0"})
+    with urlopen(req, timeout=45) as response:
+        first = response.read(1024)
+        if b"%PDF-" not in first and not first.startswith(b"%!PS"):
+            raise SystemExit("The response was neither PDF nor PostScript")
+        h = sha256(first)
+        for chunk in iter(lambda: response.read(1 << 20), b""):
+            h.update(chunk)
+    print(key, h.hexdigest())
+    if h.hexdigest() != r["recorded_sha256"]:
+        raise SystemExit("File differs from the cited edition. Check the passage and pagination.")
+
+
 def main():
     if not __debug__:
         raise SystemExit("Assertions are required")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--pdf-map", type=Path, help="private JSON object mapping edition IDs to files")
+    parser.add_argument("--retrieve", metavar="EDITION", help="compare one live download with the original digest")
     args = parser.parse_args()
+    check_retrievals()
+    if args.retrieve:
+        return retrieve(args.retrieve)
     mapping = json.loads(args.pdf_map.read_bytes()) if args.pdf_map else {}
     proofs = rows("Verification/Proofs.csv")
     index = {r["id"]: r for r in proofs}

@@ -1,4 +1,4 @@
-# Why can a stationary interface still be out of balance?
+# Reaction errors at a stationary interface
 
 [Classical methods](Classic.md) · [Source index](../References/Classical.md) · [Numerical example](../Experiments/README.md)
 
@@ -42,7 +42,7 @@ $$e_{k+1}=q e_k,\qquad q=1-\omega K/N,\qquad e_k=q^k e_0.$$
 
 For nonzero initial error, convergence holds exactly when $0<\omega<2N/K$. Taking $\omega=N/K$ solves the trace in one update. With $D=3,N=f=1,\omega=1/4$ a constant defect $1/5$ sends every input to $1/5$ while the exact root is $1/4$. The residual then equals $-1/5$. A defect $8(x-1/4)$ instead preserves the root and doubles the magnitude of the error. [Exact examples](../DDM/Bar.lean).
 
-## 4. Which perturbations affect the iteration?
+## 4. Perturbations of the interface iteration
 
 Write $G_b(x)=qx+c-gb(x)$ with $L$-Lipschitz error $b$. For all inputs,
 

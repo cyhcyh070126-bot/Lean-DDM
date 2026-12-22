@@ -3,7 +3,7 @@ import ast
 import json
 import re
 from xml.etree import ElementTree as ET
-from bibliography import bibliography
+from bibliography import ACCESS, bibliography
 from index import data, read, emit, index
 
 raw,graph,records,modules,refs,concepts,bib,history = index()
@@ -39,7 +39,7 @@ for edge in graph["edges"]:
     pairs[key]=pairs.get(key,"")+("t" if edge["kind"]=="formal_type" else "b")
 classic = data("Verification/formalization.json")["mapping"]
 emit("References/ClassicIndex.md", bibliography(classic, refs, bib, records))
-dataset = dict(classics=classic,experiment=data("Experiments/trace_results.json"),nodes=nodes,modules=modules,refs=refs,concepts=concepts,books=bib["entries"],
+dataset = dict(access=ACCESS, classics=classic,experiment=data("Experiments/trace_results.json"),nodes=nodes,modules=modules,refs=refs,concepts=concepts,books=bib["entries"],
                cites=[[e["source"],e["target"]] for e in history],atlas=atlas,labels=labels,
                edges=[[a,b,k] for (a,b),k in pairs.items()],commit=graph["commit"])
 payload=json.dumps(dataset,ensure_ascii=False,separators=(",",":")).replace("<",r"\u003c")

@@ -2,7 +2,7 @@
 
 The question is which copy of each overlapping unknown to keep. Both patch solves, their exchange surfaces and the input set stay fixed. We measure the maximum nodal error after **two synchronous updates**. The cut changes which values enter the reconstructed field.
 
-[Lean module](ColumnCut.lean) · [38 named theorems](Proofs.md) · [Proof plan](../../Blueprint/ColumnCut.md) · [Six vector plates](columns.pdf) · [Source notes](Sources.md)
+[Lean module](ColumnCut.lean) · [38 named theorems](Proofs.md) · [Proof structure](../../Blueprint/ColumnCut.md) · [Six vector plates](columns.pdf) · [Source notes](Sources.md)
 
 ## A chain with unequal resistances
 
@@ -41,7 +41,7 @@ G(m)=\frac{\max\{rX_m,\ p(D-X_{m+1})\}}{C},
 m\ \text{is optimal}\ \Longleftrightarrow\quad X_m\le Y\le X_{m+1},\qquad Y=\frac{pD}{p+r}.
 ```
 
-**Why the bracket works.** Moving the cut from $m$ to $m+1$ exchanges responsibility for exactly one node. At that node compare $rX_{m+1}$ with $p(D-X_{m+1})$. The first increases with the index, the second decreases. Below $Y$ the move strictly improves the gain. Above $Y$ it strictly worsens it. Equality gives a tie. Since $X_b<Y<X_a$, at least one legal bracket exists. See [existence](ColumnCut.lean#L697), [both directions](ColumnCut.lean#L714) and [attainment and global optimality](ColumnCut.lean#L775). Taking $X_i=i$ gives the [integer division rule](../TwoPass.md#a-direct-integer-formula).
+Moving the cut from $m$ to $m+1$ exchanges responsibility for exactly one node. At that node compare $rX_{m+1}$ with $p(D-X_{m+1})$. The first increases with the index, the second decreases. Below $Y$ the move strictly improves the gain. Above $Y$ it strictly worsens it. Equality gives a tie. Since $X_b<Y<X_a$, at least one legal bracket exists. See [existence](ColumnCut.lean#L697), [both directions](ColumnCut.lean#L714) and [attainment and global optimality](ColumnCut.lean#L775). Taking $X_i=i$ gives the [integer division rule](../TwoPass.md#a-direct-integer-formula).
 
 ![Graded chain and gains at every legal cut](graded.svg)
 
@@ -79,7 +79,7 @@ The [upper-bound equivalence](ColumnCut.lean#L500) shows that the worst full-fie
 G(m)=\max\left\{\max_{c_i\le m}L_i,\ \max_{c_i>m}R_i\right\}.
 ```
 
-**Selection rule.** Mark node $i$ if it lies before column $a$ and its right cost strictly exceeds every left cost up to and including that column. One minimizer is
+Mark node $i$ if it lies before column $a$ and its right cost strictly exceeds every left cost up to and including that column. One minimizer is
 
 ```math
 \boxed{\displaystyle
@@ -91,7 +91,7 @@ An implementation can compute a maximum for each column and then a running maxim
 
 **Proof.** Suppose a competing cut $m$ keeps every cost at most $v$. If $k>m$, a marked node at $k$ was kept on the right by $m$. Its right cost is at most $v$, so every left cost through $k$ is below $v$. If $k<m$, any newly retained right cost above $v$ would mark its own column, since all left costs through that column are at most $v$. This contradicts maximality of $k$. The unchanged sites keep their bounds. See [transfer](ColumnCut.lean#L42), [minimum](ColumnCut.lean#L84) and [bounded nonlinear maps](ColumnCut.lean#L532).
 
-**All ties.** At $v=G(k)$ a legal $m$ is optimal exactly when
+At $v=G(k)$ a legal $m$ is optimal exactly when
 
 ```math
 R_i>v\ \Longrightarrow\ c_i\le m,\qquad
@@ -120,7 +120,7 @@ The sufficient conditions used in Lean are explicit.
 
 **Comparison and existence.** If $\mathcal A(v)\le\mathcal A(w)$ and $v-w$ has positive maximum, choose a maximizer of smallest rank. The diagonal contribution is strictly positive or one positive edge reaches a smaller difference. The remaining contributions are nonnegative. This contradicts the residual inequality. [Comparison](ColumnCut.lean#L238) gives [uniqueness](ColumnCut.lean#L269). For existence, maximize the sum of coordinates over the compact set of subsolutions between the two barriers. A slack coordinate could be raised slightly by continuity. The upper barrier rules out slack at a coordinate already on the barrier. Increasing one component cannot increase any other residual. This gives a contradiction to maximality.
 
-**Computable costs.** Comparison makes each solution map order preserving. Each output lies between its values at the two corners, so for $F=P\circ Q$ or $Q\circ P$ its exact cost is
+Comparison makes each solution map order preserving. Each output lies between its values at the two corners, so for $F=P\circ Q$ or $Q\circ P$ its exact cost is
 
 ```math
 E_i(F)=\max\{z_i-F(\ell)_i,\ F(h)_i-z_i\}.

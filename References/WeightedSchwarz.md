@@ -28,7 +28,7 @@ In the additive update let $m_i$ be the number of blocks containing site $i$. Ta
 
 With $\epsilon=0$ the estimates recover convergence for the exact coordinate blocks of [equations (8)–(11)](https://personales.upv.es/~rbru/Additive-H-matrices.pdf#page=4). The inexact extension imposes a residual test on each selected row. The [inexact matrix hypotheses (32)–(33)](https://personales.upv.es/~rbru/Additive-H-matrices.pdf#page=8) in the paper have a different form. We do not assume equivalence. The envelope may require knowledge of the error or an independent bound.
 
-## Can equality be allowed?
+## Failure of contraction at equality
 
 If the upper row ratio is attained in every row with the same sign pattern, take $`Aw=(1-\mu)\operatorname{diag}(|a_{ii}|)w`$. On a patch solve for the new error with right side $`(1-\mu)|a_{ii}|x_i`$ on selected rows and prescribed old values elsewhere. This fixed local rule meets the residual allowance for every envelope at $\epsilon=1-\mu$. By uniqueness it fixes $w$ on every patch, so every additive blend and every successive traversal fixes $w$ too.
 

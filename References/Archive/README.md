@@ -1,10 +1,10 @@
-# How much of the historical literature does the index reach?
+# Coverage of the Bjørstad domain decomposition bibliography
 
 [Eight source passages](Reading.md) · [Source survey](../../docs/LiteratureSurvey.md) · [Historical sources](../Classical.md) · [Comparison by key](comparison.csv) · [Review of the flagged records](exceptions.csv) · [Date checks](dates.csv)
 
 Two versions of the Bjørstad bibliography provide a test independent of the project's citation graph. We compared [version 1.08, November 1998](https://lsec.cc.ac.cn/pub/netlib/bibnet/subjects/domain-decomp.html) and [version 2.33, August 2025](https://ftp.math.utah.edu/pub/bibnet/subjects/domain-decomp.html) with the [550 distinct identifiers in the project index](../doi_registry.csv). The larger bibliography stops at **2010** by publication year. Neither its revision date nor the number of entries measures coverage of recent research. For work since then see the [source passages](../ClaimAudit.md), [edition notes](../EditionNotes.md) and [nonlinear comparison](../RestrictedNewton.md).
 
-## What the comparison measures
+## Matching criteria
 
 Of 1,811 records in the larger snapshot, 503 have a usable DOI field. We looked up all 503 in Crossref. Some journals and conference volumes are heavily represented and some fields are empty. The unit counted below is a **BibTeX record**. This is a test of discoverability by identifier and title, with no inference about whether an article was read or a result verified.
 

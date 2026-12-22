@@ -100,10 +100,21 @@ def check_rotation(path, counts, mobile):
             assert len({v.count("M") for v in values}) == 1
 
 
+def check_collapsed_math(path, source):
+    # GitHub renders inline math inside details, but can leave display blocks as text.
+    for section in re.finditer(r"<details\b[^>]*>.*?</details\s*>", source, re.I | re.S):
+        display = re.search(r"^[ \t]*(?:\$\$|(?:```|~~~)math\b)", section[0], re.I | re.M)
+        if display:
+            line = source.count("\n", 0, section.start() + display.start()) + 1
+            raise AssertionError(f"{path}:{line}: move the display formula outside <details>")
+
+
 def check():
     if not __debug__:
         raise RuntimeError("Enable Python assertions.")
     files = markdown_files()
+    for page in files:
+        check_collapsed_math(page.relative_to(ROOT), read(page))
     targets = [ref for page in files for ref in links(page)]
     gallery = set(links(ROOT / "docs/FIGURES.md"))
     for folder in ["References/Figures", "References/Columns", "assets/readme", "Experiments", "Supplements", "Visualization/Website"]:

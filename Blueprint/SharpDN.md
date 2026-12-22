@@ -24,7 +24,7 @@ The optimal weight is $2/(a+b)$ with factor $(b-a)/(b+a)$. Strict contraction im
 
 ## A monotonicity claim to test
 
-Does the optimal weight force the ordinary Euclidean error to decrease at every step? Consider zero loads and the following blocks.
+The optimal weight need not decrease the Euclidean error at every step. Consider zero loads and the following blocks.
 
 ```math
 N=\begin{pmatrix}2&1\\1&1\end{pmatrix},\quad

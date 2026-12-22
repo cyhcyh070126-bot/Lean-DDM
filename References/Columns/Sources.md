@@ -22,7 +22,7 @@ We followed the restriction, discrete diffusion, graph comparison and nonlinear 
 | Bonazzoli, Claeys, Nataf and Tournier (2022 preprint), [How does the partition of unity influence SORAS preconditioner?, Figure 1 and Tables 1–4](https://arxiv.org/pdf/2212.03132#page=3) | Compares two weight profiles for SORAS. The cut here is a binary choice between unblended values. Optimizing smoothly varying weights would change the feasible set. |
 | Westermann, Davydov and Turek (2026 preprint), [Overlapping Domain Decomposition for Meshless Finite Difference Methods, p. 4](https://arxiv.org/pdf/2607.00842#page=4) | Discusses combining local solutions by prolongation and a partition of unity in meshless discretizations. A meshless stencil needs its own monotonicity analysis before the corner simplification can be used. |
 
-## Which claims are local deductions?
+## Deductions specific to the cut selection problem
 
 - [Chain](ColumnCut.lean#L578) uses an affine potential, calculates the sharp two-step gain and proves an if-and-only-if criterion in cumulative resistance. The reduction to the chain starts with a conservative discrete flux.
 - [Finite cost tables](ColumnCut.lean#L35) give a constructive choice, all ties and a [rowwise extension](ColumnCut.lean#L555). The proof uses an exchange of retained costs under a fixed tolerance.

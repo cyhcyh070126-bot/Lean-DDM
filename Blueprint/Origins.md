@@ -2,7 +2,7 @@
 
 [Scientific review](../docs/ScientificReview.md) · [Exact statements](../Verification/Proofs.csv) · [Source notes](review.json) · [Kernel dependencies](../Verification/dependency_graph.json)
 
-Which weight multiplies the new trace? Why does one source count two iterations when a Lean lemma says one step? Under what assumptions can a residual justify stopping? These questions concern the 76 core statements classed as `core_background` in the [register](../Verification/Proofs.csv). The tables below give each one a role and a link to its proof.
+The 76 statements classified as `core_background` in the [register](../Verification/Proofs.csv) fix the relaxation convention, the number of local solves per iteration and the hypotheses for residual bounds. The tables link each statement to its Lean proof.
 
 There are 7 comparisons with published formulas, 56 local derivations and 13 example statements. Several statements can concern the same example.
 
@@ -21,7 +21,7 @@ q=1-\frac{\omega(D+N)}{N}.
 
 [Gander, *Seven things*, Section 2.2, manuscript pp. 11–13](https://www.unige.ch/~gander/Preprints/7Things.pdf#page=11) considers a unit interval cut at $\alpha$. Take $D=1/\alpha$, $N=1/(1-\alpha)$ and $b=0$. His $\theta$ multiplies the **previous** trace, hence $\omega=1-\theta$. The signed multiplier is $1-\omega/\alpha$. His $`\theta_*=1-\alpha`$ gives $`\omega_*=\alpha`$. One update then produces the correct interface datum. The local fields just computed used the previous datum. A second sweep reconstructs the fields using the correct one. The Lean one-step statement ends at the trace.
 
-[Dubois and Gander, Section 4, manuscript pp. 26–27](https://unige.ch/~gander/Preprints/DuboisGander_OSMDiscontCoeff.pdf#page=26) give $\theta$ to the **new** trace. In their DN orientation $D/N=F(k)$, the positive flux-symbol ratio for frequency $k$, so their factor is $|q|$ with $\omega=\theta$. Reversing the exchange inverts this ratio. Their two half-planes and the finite bar lead to the same scalar algebra after their respective reductions.
+[Dubois and Gander, Section 4, manuscript pp. 26–27](https://unige.ch/~gander/Preprints/DuboisGander_OSMDiscontCoeff.pdf#page=26) give $\theta$ to the **new** trace. In their DN orientation $D/N=F(k)$, the positive flux-symbol ratio for frequency $k$, so their factor is $|q|$ with $\omega=\theta$. Reversing the exchange inverts this ratio. Eliminating the subdomain unknowns gives the same scalar recurrence for each Fourier mode as for the finite bar. The [journal version](https://link.springer.com/article/10.1007/s11075-014-9884-2) lists Gander and Dubois in that order. It appeared online in 2014 and in volume 69 (2015).
 
 **Numerical check.** At $\alpha=1/4$ one has $D=4$ and $N=4/3$. The new weight $1/4$ gives $q=0$. Using the old weight $3/4$ in the new-weight slot gives $q=-2$ instead. At $\omega=1/2$ the signed factor is $-1$. A nonzero error then oscillates. This explains the strict endpoint and the nonzero-initial-error hypothesis.
 

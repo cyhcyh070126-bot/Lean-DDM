@@ -24,7 +24,7 @@ p_*=\sqrt{ab}=\big((\eta+k_0^2)(\eta+k_1^2)\big)^{1/4},\qquad
 R(p_*)^2=\left(\frac{\sqrt b-\sqrt a}{\sqrt b+\sqrt a}\right)^2.
 ```
 
-### What changes when the band expands?
+### Dependence on the impedance range
 
 Every finite band admits a strict factor. For a requested amplitude $0\le c<1$, simultaneous bounds on both endpoints require
 

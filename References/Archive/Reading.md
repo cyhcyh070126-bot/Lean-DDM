@@ -23,7 +23,7 @@ Two of the 481 DOI leads outside the frozen index led directly to the checks bel
 
 The initial partition uses John subdomains with shape-regular triangulations. The constant depends on the John and Poincaré parameters, coloring and shape regularity. The operator includes a coarse correction. Counting the number of patches at a coordinate does not give this result. In particular, the displayed estimate grows when the overlap decreases with fixed subdomain diameter. This geometric theorem remains a target.
 
-## Which constants can vary?
+## Dependence of the constants on the discretization
 
 **2007.** [Li and Widlund, Assumption 1](https://www.math.kent.edu/~li/Papers/LiCMAME.pdf#page=10) bound averaging in the broken energy seminorm. [Assumption 2](https://www.math.kent.edu/~li/Papers/LiCMAME.pdf#page=18) requires a common multigrid factor strictly below one. In [Theorem 3](https://www.math.kent.edu/~li/Papers/LiCMAME.pdf#page=19) the preconditioned quadratic form lies between $c$ and $C\Phi_2(H,h)$ times the original energy. Even if $c$ and $C$ are independent of the mesh and number of subdomains, one must still estimate $\Phi_2$. These statements use the authors' manuscript. The [journal version](https://www.sciencedirect.com/science/article/abs/pii/S0045782506002611) has different pagination.
 

@@ -1,4 +1,4 @@
-# Can one Robin parameter cover different local errors?
+# A common Robin parameter for mode-dependent errors
 
 [Zero-overlap model](RobinBand.md) · [Lean source](ModeBudget.lean) · [Earlier scalar perturbation bound](../DDM/Robust.lean)
 

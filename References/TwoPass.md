@@ -1,4 +1,4 @@
-# Is the convergence factor for one step or two?
+# Single and paired updates in restricted additive Schwarz iteration
 
 [Gander, Loisel and Szyld (2012)](https://epubs.siam.org/doi/10.1137/100796194) · [Published PDF, Theorem 3.2](https://pure.hw.ac.uk/ws/portalfiles/portal/9225249/szyld2.pdf#page=9)
 
@@ -33,7 +33,7 @@ The zero eigenvalue satisfies the same bound. In finite dimensions $\rho(T^2)=\r
 
 ## Count the solves before comparing rates
 
-[Gander (2006), printed p. 702, (2.7)–(2.8)](https://access.archive-ouverte.unige.ch/access/metadata/00bf6603-970d-4f28-98cb-2cfe9baf687d/download#page=5) evaluates the Fourier trace at even iterates. At frequency $k$ the factor $\exp(-2L\sqrt{k^2+\eta})$ uses two parallel exchanges across overlap $L$. The same count appears in a different problem where we can derive the trace map without Fourier analysis.
+[Gander (2006), printed p. 702, (2.7)–(2.8)](https://access.archive-ouverte.unige.ch/access/metadata/00bf6603-970d-4f28-98cb-2cfe9baf687d/download#page=5) defines the [classical Schwarz factor](https://epubs.siam.org/doi/10.1137/S0036142903425409) over two iterations. At frequency $k$ the factor $\exp(-2L\sqrt{k^2+\eta})$ uses two parallel exchanges across overlap $L$. The same count appears in a different problem where we can derive the trace map without Fourier analysis.
 
 For the one-dimensional Poisson equation use $L$ for **total length**, with subdomains $[0,a]$ and $[b,L]$, where $0<b<a<L$. Take a continuous load and prescribed exterior values. Subtracting the global solution cancels the load, so the local errors are affine. Order the two incoming errors by their locations $(a,b)$. Evaluating the left error at $b$ and the right error at $a$ gives
 

@@ -1,4 +1,4 @@
-# How much energy does one sweep remove?
+# Energy reduction and the Xu–Zikatanov identity
 
 [Classical track](ClassicalExtensions.md) · [Earlier estimates](Many.md) · [Source guide](../References/Classical.md)
 

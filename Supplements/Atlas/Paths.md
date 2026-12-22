@@ -22,7 +22,7 @@ Read left to right, from prerequisite to result. Each arrow records a constant u
 - [`Projection.energy`](../../DDM/Projection.lean#L64) → [`NonlinearLift.decrease`](../../Supplements/Atlas/NonlinearLift.lean#L111) → [`NonlinearLift.convergence`](../../Supplements/Atlas/NonlinearLift.lean#L208) → [`NonlinearLift.first_stop`](../../Supplements/Atlas/NonlinearLift.lean#L243)
 - [`Error.exact_limit`](../../DDM/Error.lean#L30) → [`NonlinearLift.convergence`](../../Supplements/Atlas/NonlinearLift.lean#L208) → [`NonlinearLift.first_stop`](../../Supplements/Atlas/NonlinearLift.lean#L243)
 
-## Which increments can pass the test?
+## Admissible increments
 
 - [`IncrementTest.implies_linear`](../../Supplements/Atlas/IncrementTest.lean#L83) → [`IncrementTest.Example.more_calls`](../../Supplements/Atlas/IncrementTest.lean#L190)
 - [`IncrementTest.Example.conditions`](../../Supplements/Atlas/IncrementTest.lean#L160) → [`IncrementTest.Example.more_calls`](../../Supplements/Atlas/IncrementTest.lean#L190)

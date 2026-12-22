@@ -1,4 +1,4 @@
-# What do random powers of a Schwarz iteration measure?
+# Random probes and powers of the Schwarz iteration matrix
 
 [Two-mode model](ModeBudget.md) · [Single-step stopping tests](FieldStop.md) · [Probability and proof scope](#probability-and-proof-scope)
 

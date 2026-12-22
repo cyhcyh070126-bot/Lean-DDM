@@ -2,7 +2,7 @@
 
 ## After the single query result
 
-1. For a fixed trial and strictly ordered finite matrices, can the [auxiliary equation](../Supplements/Probes/README.md#one-auxiliary-solve) always attain its bound? Treat a singular pencil at the edge of the spectral interval explicitly.
+1. Determine whether the [auxiliary equation](../Supplements/Probes/README.md#one-auxiliary-solve) attains its bound for every fixed trial and every strictly ordered pair of finite matrices, including a singular pencil at a spectral endpoint.
 2. The [adaptive lower bound](../Supplements/Probes/Adaptive.md) settles the proportional case under dimension conditions. Determine the low-dimensional transition before the system becomes identifiable. Investigate the best first query for an anisotropic gap.
 3. Replace an exact reaction by a dual norm ball derived from the interior residual. An approximate secant imposed as an equality can exclude the true system. Preserve the true system through rounding and test against a fully solved field.
 4. Impose a shared material parametrization across subdomains. Check whether the dense adverse completions in the [condensation argument](../Supplements/Probes/README.md#what-survives-static-condensation) remain realizable. Measure the cost of the endpoint solves before making performance comparisons.
@@ -24,7 +24,7 @@ The [matched comparison](../Supplements/Atlas/HistoryGuard.md) now varies load, 
 2. On nonmatching grids, transport reactions by the adjoint of the trace map in the virtual work pairing. Quantify the part of the residual invisible to the receiving space before using it as a stopping test.
 3. Separate setup, network evaluation, projection and full subdomain solve times on a family of meshes. Compare a tangent learned from data with a comparator constructed independently of the network. For changing nonlinear tangents, old columns need a new consistency bound.
 
-The [earlier stopping study](../Supplements/Stopping/README.md) and [transmission hypotheses](../Supplements/Stopping/Readings.md#what-changes-at-the-learned-interface) give the starting point.
+The [earlier stopping study](../Supplements/Stopping/README.md) and [transmission hypotheses](../Supplements/Stopping/Readings.md#error-estimates-with-a-learned-interface-response) give the starting point.
 
 [From Schwarz to learned solvers](../Supplements/Atlas/README.md) · [90 Lean proof paths](../Supplements/Atlas/Paths.md)
 

@@ -21,11 +21,11 @@ The rows overlap. Adding them would count shared work several times. The [contin
 
 ## Three tests of mathematical meaning
 
-**What happens if a proof in a paper breaks?** Inspect `Threshold.step_two_insufficient` and then `Planes.example_slow`. The former tests the hypotheses of the disputed step. The latter constructs a slow orbit by another argument. [Source comparison](../Blueprint/Obstruction.md).
+`Threshold.step_two_insufficient` tests the hypotheses of a disputed step in the published proof. `Planes.example_slow` constructs a slow orbit by an independent argument. [Source comparison](../Blueprint/Obstruction.md).
 
-**Does strong convergence give one common factor below one?** Compare `XZ.strong_iff` with `XZ.strict_iff`. Density and equality of the algebraic sum are distinct in infinite dimension. The fixed pair in [Planes](../DDM/Planes.lean) supplies an example where they separate.
+`XZ.strong_iff` and `XZ.strict_iff` distinguish strong convergence from uniform contraction. Density and equality of the algebraic sum are distinct in infinite dimension. The fixed pair in [Planes](../DDM/Planes.lean) supplies an example where they separate.
 
-**What does an optimal relaxation optimize?** Read the definition `SharpDN.Uniform` before `SharpDN.optimal`. The receiving quadratic form defines the norm. Compare with `MetricExample.transient` and check its two strict inequalities. [Matrix calculation](../Blueprint/SharpDN.md).
+`SharpDN.optimal` minimizes the uniform bound in `SharpDN.Uniform` in the norm induced by the receiving quadratic form. The two strict inequalities in `MetricExample.transient` illustrate the dependence on that choice of norm. [Matrix calculation](../Blueprint/SharpDN.md).
 
 ## Reproduce these counts
 

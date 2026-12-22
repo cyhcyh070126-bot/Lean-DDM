@@ -1,4 +1,4 @@
-# The Lean-DDM proof graph
+# Proof dependencies in Lean-DDM
 
 [Home](../README.md) · [All figures](../docs/FIGURES.md) · [Graph data](manifest.json) · [Media files](media/) · [Core atlas](Website/index.html?raw=1) · [Reproduction](#reproduce-the-animations)
 
@@ -123,16 +123,16 @@ The progressive views, borderless close-ups and full-screen camera moves follow 
 
 The white films show the concept headings. The explorer and the dark film include abbreviated formulas. Follow each source link for the hypotheses and proof.
 
-| Scene | Question | Lean declaration |
+| Scene | Topic | Lean declaration |
 |---|---|---|
-| 1 | When does solving the Schur system and recovering the interior solve the original block system? | [Schur.condensation](../DDM/Schur.lean#L101) |
-| 2 | How does a complete exchange change the trace error for a one-dimensional Poisson problem? | [Schwarz.geometric](../DDM/Schwarz.lean#L51) |
-| 3 | Which fixed relaxation minimizes the worst-case bound when the spectral endpoints are attained? | [SharpDN.optimal](../DDM/SharpDN.lean#L160) |
-| 4 | How does the cost of a subspace splitting determine the norm of a sweep? | [XZ.identity](../DDM/XZ.lean#L333) |
-| 5 | How can two trace gaps give the exact squared error on a one-dimensional grid? | [TraceRecovery.exact_error](../Supplements/Atlas/TraceRecovery.lean#L113) |
-| 6 | When does a guarded prediction meet the stopping tolerance for the field? | [FieldStop.closed_loop](../Supplements/Reactions/README.md?plain=1#L1011) |
-| 7 | How does the reference residual control the energy error of both recovered fields? | [FieldsDN.full_error](../Supplements/SolverBridge/FieldsDN.lean#L49) |
-| 8 | When does a changing search space containing a checked direction preserve convergence? | [WindowDN.converges](../Supplements/SolverBridge/WindowDN.lean#L41) |
+| 1 | Equivalence of the block and condensed systems | [Schur.condensation](../DDM/Schur.lean#L101) |
+| 2 | Trace error per sweep on a Poisson interval | [Schwarz.geometric](../DDM/Schwarz.lean#L51) |
+| 3 | Optimal fixed relaxation for attained spectral endpoints | [SharpDN.optimal](../DDM/SharpDN.lean#L160) |
+| 4 | Subspace decomposition and the norm of a sweep | [XZ.identity](../DDM/XZ.lean#L333) |
+| 5 | Squared field error from two trace discrepancies | [TraceRecovery.exact_error](../Supplements/Atlas/TraceRecovery.lean#L113) |
+| 6 | Stopping criterion for a checked prediction | [FieldStop.closed_loop](../Supplements/Reactions/README.md?plain=1#L1011) |
+| 7 | Energy bound for both reconstructed fields | [FieldsDN.full_error](../Supplements/SolverBridge/FieldsDN.lean#L49) |
+| 8 | Convergence with a variable search space | [WindowDN.converges](../Supplements/SolverBridge/WindowDN.lean#L41) |
 
 ## Two overlap widths
 

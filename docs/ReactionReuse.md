@@ -2,7 +2,7 @@
 
 [Problem and data](../Experiments/ReactionBounds/README.md) · [Exact conditioning](../Supplements/Probes/README.md#exact-conditioning) · [Energy guarantee](../Supplements/Probes/README.md#the-minimax-displacement) · [Code for the table](#reproduction) · [Sixteen materials](#finite-catalogue-check) · [Optimal input](#a-sharp-design-result-for-this-mesh)
 
-The nonmatching experiment uses a target reaction at a frozen displacement. Its corrected trace uses two updated endpoint systems. Can the same observation support a correction when only a fixed reference factorization is available?
+The nonmatching experiment evaluates the target reaction at a fixed displacement and corrects the trace with two updated endpoint systems. We derive an alternative correction that reuses a fixed reference factorization.
 
 For these seven trials, **one solve with the original lower stiffness after the measurement** gives both endpoint displacements. A solve for the prescribed load is shared across trials. The price is a larger prior interval. The test includes five supervised predictions and two controls without a network.
 
@@ -154,7 +154,7 @@ For each pair of a start and a material, evaluate both corrections using the sam
 
 A dash means no lower-bound test was run. The two correction tests only compute upper bounds on the corrected loss. For the reference correction 109 cases lack an acceptance certificate. Of those, 81 satisfy the threshold and 28 fail it. All three certified reference passes use the non-neural reference start. No independence or frequency model is assumed.
 
-### What can a single response distinguish?
+### Identifiability from a single response
 
 Let $A_i$ denote one of the 16 assembled operators. For nonzero input $x$ define the worst pair separation and its optimal value in Euclidean nodal coordinates by
 

@@ -1,5 +1,11 @@
 # Lean-DDM research log
 
+## 2026-12-23 · Interface estimates and cited editions
+
+The overview now separates the first pair of parallel updates from later Schwarz sweeps. The numerical section specifies the reference trace, the measured residual and the stopping test for each comparison. The eleven chapters that contain Lean source retain their code and line numbers. Both graph viewers resolve all 2,554 source locations against the [same revision](../Visualization/source-revision.json). The numerical data and formal statements are unchanged.
+
+All 550 DOI records agreed with their registry snapshots in the fields checked. The [retrieval record](../References/retrieval.csv) covers 75 distinct files. Of these, 68 matched their recorded hashes, six were unavailable at the original address and one differed. The [edition notes](LiteratureSurvey.md#editions-and-online-access) identify the alternative sources and the passage checked in the changed file. For the relaxation parameter, the notes distinguish the author order in the Dubois and Gander manuscript from that of the 2015 journal article. Future comparisons should establish the correspondence of the remaining manuscript and journal page references before changing any locators.
+
 ## 2026-12-22 · Audit of proof links and cut selection
 
 - Recompiled [ColumnCut](../References/Columns/ColumnCut.lean) and ran the independent Lean replay. The export still has 128 declarations and 38 named theorems with 52 direct proof references between them. The axiom check found only `propext`, `Classical.choice` and `Quot.sound`. No mathematical statement or proof changed.

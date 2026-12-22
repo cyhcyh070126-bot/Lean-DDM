@@ -1,18 +1,18 @@
-# What changes when GMRES moves to the interface?
+# GMRES on the full and reduced interface systems
 
 [Proof paths](Paths.md) · [Four-node derivation](KrylovTrace.md) · [Exact comparison](overlap.csv) · [Literature notes](TransferSources.md) · [Verification](verification.txt)
 
 Two minimizations can range over corresponding spaces and choose different corrections. The difference can grow under refinement, even when both systems are solved in at most three unrestarted iterations. The [reconstruction study](Reconstruction.md) then asks how well a given trace determines the full solution.
 
-| Question | Result | Lean source |
+| Topic | Result | Lean source |
 | --- | --- | --- |
-| What does restriction preserve? | A parametrization, with possible redundancy | [RestrictedBasis](RestrictedBasis.lean) |
-| When do minimizers agree? | A necessary and sufficient test and a tolerance for approximate agreement | [TraceMetric](TraceMetric.lean) |
-| How many iterations are needed? | Explicit polynomials, with a four-node example attaining both bounds | [TraceRank](TraceRank.lean) |
-| How does overlap enter the operator? | Local solves, restricted assembly, arbitrary transfer location | [OverlapMap](OverlapMap.lean) |
-| Which step is selected? | Two exact quadratics and their unique minimizers | [OverlapFit](OverlapFit.lean) |
-| Does the gap persist on refinement? | Sharp directional bounds and limits uniform in the transfer index | [OverlapBounds](OverlapBounds.lean) |
-| What does a trial trace guarantee? | [Exact nodal error and a hidden interior defect](Reconstruction.md) | [TraceRecovery](TraceRecovery.lean) |
+| Restriction of Krylov spaces | A parametrization, with possible redundancy | [RestrictedBasis](RestrictedBasis.lean) |
+| Coincidence of the minimizers | A necessary and sufficient test and a tolerance for approximate agreement | [TraceMetric](TraceMetric.lean) |
+| Iteration count | Explicit polynomials, with a four-node example attaining both bounds | [TraceRank](TraceRank.lean) |
+| Overlap in the reduced operator | Local solves, restricted assembly, arbitrary transfer location | [OverlapMap](OverlapMap.lean) |
+| Choice of the step | Two exact quadratics and their unique minimizers | [OverlapFit](OverlapFit.lean) |
+| Refinement limit | Sharp directional bounds and limits uniform in the transfer index | [OverlapBounds](OverlapBounds.lean) |
+| Error bound for a trial trace | [Exact nodal error and a hidden interior defect](Reconstruction.md) | [TraceRecovery](TraceRecovery.lean) |
 
 ## 1. Restriction preserves a span
 

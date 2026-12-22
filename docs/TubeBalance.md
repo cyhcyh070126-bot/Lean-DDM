@@ -2,7 +2,7 @@
 
 [Main results](../README.md#a-three-dimensional-tube) · [Reference-based comparison](ScientificReview.md#the-tube-experiment) · [P2 model and inputs](../Supplements/Refinement/README.md#a-three-dimensional-checkpoint-test)
 
-**Does a tiny displacement update imply that the forces balance?** In this static P2 case, the answer is no. From update 6 to 24 with IQN-ILS, the relative trace defect decreased by a factor of about 91,300. Over the same interval the measured force imbalance **increased** from 9.73% to 11.47%. The norm of the unscaled imbalance increased too, from $8.44\times10^{-8}$ to $9.99\times10^{-8}$ in the model's force units.
+In the static P2 test, a small displacement increment coexists with a large force imbalance. From update 6 to 24 with IQN-ILS, the relative trace defect decreased by a factor of about 91,300. Over the same interval the measured force imbalance **increased** from 9.73% to 11.47%. The norm of the unscaled imbalance increased too, from $8.44\times10^{-8}$ to $9.99\times10^{-8}$ in the model's force units.
 
 ![Relative trace defect and force imbalance at the same four updates. The orange IQN trace defect drops from 0.00654 to 7.16e−8 while its force imbalance rises from 9.73 to 11.47 percent.](../assets/readme/tube-balance.svg)
 
