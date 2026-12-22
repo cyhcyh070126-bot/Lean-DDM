@@ -58,10 +58,12 @@ Each result below identifies what a solver can infer from a particular measureme
 | What the solver knows | What the Lean proofs establish |
 |---|---|
 | **Overlap and boundary changes** | On two [overlapping rectangles](DDM/Rectangle.lean#L96), exact alternating solves converge. A bound on the change along the entire interface [controls both local fields](DDM/Stopping.lean#L34). As the overlap shrinks, a [counterexample](DDM/Thin.lean#L89) has arbitrarily small changes with pointwise error close to one. |
-| **Energy removed by local corrections** | For successive orthogonal projections, the [Xu–Zikatanov identity](DDM/XZ.lean#L276) relates the contraction of a full sweep to the cost of splitting a vector among the subspaces. |
+| **Energy removed by local corrections** | For successive orthogonal projections, the [Xu–Zikatanov identity](DDM/XZ.lean#L333) relates the contraction of a full sweep to the cost of splitting a vector among the subspaces. |
 | **Stiffness at a shared interface** | [Schur elimination](DDM/Schur.lean#L101) reduces a positive definite block system to an interface equation and interior recovery. For $N\succ0$ and $D\succeq0$, [Dirichlet–Neumann iteration](DDM/SharpDN.lean#L269) converges from every starting trace exactly when $0\lt\omega\lt2/\beta$, with $\beta$ the largest generalized eigenvalue of $(N+D,N)$ on the nonempty finite interface. |
 | **An approximate reaction** | The [fixed-point identity](DDM/Interface.lean#L46) identifies the force imbalance left by a prediction error. A [relative error test](DDM/MatrixEnergy.lean#L166), together with stiffness and relaxation bounds, guarantees convergence in energy. |
 | **A limited number of exact reactions** | With a fixed load and known stiffness bounds, [one measurement](Supplements/Probes/StoppingBand.lean#L37) can certify a proposed displacement. For proportional bounds and sufficient dimension, we prove [optimal worst-case guarantees](Supplements/Probes/Adaptive.md) after a prescribed number of measurements. |
+
+**Can a small change in the volume fields hide a large trace error?** Yes. In the [worked example](References/FieldStop.md), two linear elements share a trace. A step from 2 to 1 halves the error, yet the sum of the two volume increments is only $2\sqrt{h/3}$. It can pass any fixed tolerance as the element length $h$ shrinks. The [Lean check](References/FieldStop.lean) shows where the mesh size, contraction factor and reconstruction error enter a sufficient bound. The example concerns a prescribed update and affine fields.
 
 **How the proofs connect.** At a shared cut, [force balance](DDM/Interface.lean#L26) and the [fixed-point identity](DDM/Interface.lean#L46) establish that an [exact fixed point](DDM/Interface.lean#L55) solves the interface equation. The [next proof](DDM/Interface.lean#L60) combines that result with Schur elimination to recover the original block equations. These links appear in the Lean proof terms.
 
@@ -279,6 +281,8 @@ In [suite C](docs/Results.md#nonlinear-interior-prediction), each method runs on
 
 Lean checks the mathematical implications under their stated assumptions. The [experiment scripts](docs/Results.md#numerical-checks) test particular meshes, loads and trained models. The Python solvers and trained networks have no end-to-end Lean verification. The [literature review](docs/LiteratureSurvey.md) records the origins of the results and the [research audit](docs/ScientificReview.md) discusses their limits.
 
+The [source audit](References/ClaimAudit.md) follows two routes from classical Schwarz theory to coupled solvers and compares the stopping tests in successive FE–NO preprints. Its [declaration index](References/coverage.csv) distinguishes derivations, comparisons and gaps. The [field increment check](References/field_graph.csv) is tracked separately from the graph below.
+
 The [joint graph](Visualization/README.md#reading-the-graph) groups **5,264 declarations** in **193 modules**. Of **22,177 direct references** between distinct declarations, those crossing module boundaries form **722 directed module pairs**. Types and proof bodies are tracked separately. The [**2,349 source locations**](Visualization/README.md#counting-the-theorem-points) marked by small dots comprise 2,335 explicit theorem declarations, 13 projections of proof fields and one instance. These counts describe the export and do not measure originality.
 
 - [15 root modules](docs/Foundations.md#root-modules) · [90 proof paths](Supplements/Atlas/Paths.md) · [Reaction proof paths](Supplements/Probes/Paths.md)
@@ -298,6 +302,8 @@ python Scripts/verify.py --cache
 lake env python Scripts/recheck_atlas.py
 python Scripts/foundations.py
 python Scripts/check_readme.py
+python References/check_passages.py
+lake env python References/check_field.py
 ```
 
 The [kernel checks](Verification/README.md) cover the core and the supplementary modules. The audited axiom sets are contained in `propext`, `Classical.choice` and `Quot.sound`. The [CI runs](https://github.com/cyhcyh070126-bot/Lean-DDM/actions) report verification and experiment checks separately.

@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - '**.lean'
+      - 'References/check_field.py'
+      - 'References/field_graph.csv'
       - 'Supplements/Atlas/**'
       - 'Supplements/*/README.md'
       - 'Proofs.md'
@@ -83,6 +85,8 @@ jobs:
           lean --version
           python3 Scripts/cache.py
           lake build
+      - name: Check the volume stopping example and its proof references
+        run: lake env python3 References/check_field.py
       - name: Audit the kernel and independently replay each module
         run: |
           lake env lean Scripts/Audit.lean

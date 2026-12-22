@@ -2,6 +2,10 @@
 
 [Home](../README.md) · [Source snapshot](snapshot.json) · [Build log](build.txt) · [Replay log](replay.txt) · [Workflow](../.github/workflows/check.yml)
 
+## Check the literature and stopping calculation
+
+The [source audit](../References/ClaimAudit.md) matches both exports to their actual source lines. Run `python References/check_passages.py` from the root. With the pinned core built, run `lake env python References/check_field.py` to elaborate [the stopping calculation](../References/FieldStop.lean) and check its [separate direct dependencies](../References/field_graph.csv). Neither step updates the release visualization.
+
 ## Rebuild all 193 modules
 
 [Scientific review](../docs/ScientificReview.md) · [Statement register](Proofs.csv) · [Check the 76 derivation records](../Blueprint/Origins.md#check-the-tables) · [Direct dependencies](../Supplements/Atlas/dependencies.csv)

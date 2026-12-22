@@ -1,5 +1,14 @@
 # Lean-DDM research log
 
+## 2026-12-22 · From a source passage to a stopping guarantee
+
+- [Source review](../References/ClaimAudit.md) joins the two theorem registers and the earlier Recovery and SolverBridge comparisons. The 2,349 plotted source locations include 14 records other than explicit theorem declarations. There are 34 passage comparisons in this pass, tied to 93 declarations. Of these, 45 older supplementary statements and 11 reaction results had no individual link in the two earlier tables.
+- Rechecked the 33 PDF fingerprints in the [edition table](../References/passages.csv) against local files. Read selected passages and compared the stopping lines in four FE–NO editions. Screened 513 normalized titles. The extended vocabulary returned 152 additional candidates. No claim of an exhaustive search or priority follows.
+- [New derivation](../References/FieldStop.md) starts from the affine mass polynomial. The trace estimate retains the inverse square root of the mesh length. The current-iterate bound uses the contraction and consistency defect. The total bound invokes `DDM.Projection.cea`. The small-mass example gives a fixed remaining trace error for arbitrarily small positive tolerances.
+- Local Lean 4.36.0 replay through `python References/check_field.py` in the pinned environment checked six explicit theorems, one definition and a generated helper. The kernel reported only `Classical.choice`, `Quot.sound` and `propext` for the total bound and the example. The [direct export](../References/field_graph.csv) belongs to the companion. The 193-module visualization is unchanged.
+- Local checks included `python References/check_passages.py` with the private PDF map, the evidence check with the Mathlib checkout and 24 original files, the source-point check, 90 proof paths, the recorded numerical checks, plotted values, typography and Markdown math. The two sets of source files overlap. The private maps and PDFs are excluded from the repository.
+- The remaining work is to classify unassigned proof locations, particularly the static condensation and refinement arguments, and justify observation and reconstruction constants on actual meshes. The scalar example does not verify a trained network.
+
 ## 2026-12-22 · Distinguishing axis labels from data values
 
 - Restored the series colors on the annotated values in the [first exchange](../Experiments/Figures/first_exchange.svg), [force comparison](../assets/readme/reaction-check.svg) and related figures. Tick values, axis labels, titles and panel letters remain black.
