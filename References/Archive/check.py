@@ -201,7 +201,7 @@ def reading(file):
     notes = (HERE / "Reading.md").read_text(encoding="utf-8")
     locations = json.loads(file.read_bytes()) if file else None
     by_id = {r["edition"] for r in entries}
-    assert len(by_id) == len(entries) == 7
+    assert len(by_id) == len(entries) == 8
     if file:
         assert by_id == locations.keys()
     old = {row["sha256"] for fn in ("passages", "schur_sources", "editions")

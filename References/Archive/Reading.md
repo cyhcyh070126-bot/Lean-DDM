@@ -2,7 +2,7 @@
 
 [Comparison table](comparison.csv) · [Source fingerprints](reading.csv) · [Weighted proof](../WeightedSchwarz.md) · [One or two steps](../TwoPass.md)
 
-Two of the 481 DOI leads outside the frozen index led directly to the checks below. The other five files were selected to compare related methods and follow the arguments beyond the bibliography's year range. The locators use PDF page numbers, including any cover. Each claim refers to the linked edition.
+Two of the 481 DOI leads outside the frozen index led directly to the checks below. The other six files were selected to compare related methods and follow the arguments beyond the bibliography's year range. The locators use PDF page numbers, including any cover. Each claim refers to the linked edition.
 
 ## Earlier formulations
 
@@ -29,6 +29,8 @@ The initial partition uses John subdomains with shape-regular triangulations. Th
 
 **2012.** [Gander, Loisel and Szyld, Theorem 3.2](https://pure.hw.ac.uk/ws/portalfiles/portal/9225249/szyld2.pdf#page=9) use the two interface maps in (3.16). The [proof and four-point test](../TwoPass.md) distinguish a full return from one parallel update. The spectral bound concerns asymptotic rates. A one-step operator norm may still exceed one.
 
+**2026.** [Landajuela, Theorem 2](https://arxiv.org/pdf/2606.14181v1#page=5) treats a common eigenbasis. Our [parameter test](../UnpairedRobin.md) distinguishes the aligned geometric mean from the minimax choice when the pairing of the scalar eigenvalues is unknown.
+
 ## Recheck the editions
 
-Use `python References/Archive/check.py --pdf-map FILE` with a JSON object whose keys are the seven `edition` values in [reading.csv](reading.csv) and whose values are paths to the corresponding PDFs. The default offline check verifies metadata and links against the reading notes. The optional check compares the file bytes.
+Use `python References/Archive/check.py --pdf-map FILE` with a JSON object whose keys are the eight `edition` values in [reading.csv](reading.csv) and whose values are paths to the corresponding PDFs. The default offline check verifies metadata and links against the reading notes. The optional check compares the file bytes.

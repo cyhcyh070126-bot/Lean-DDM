@@ -17,6 +17,7 @@ MODELS = (
     ("PowerTest", "PROBABILITY", ("confidence", "reliability"), "PowerTest.reliability"),
     ("ProbeCaps", "CAPS", ("exact_iff", "noisy"), "ProbeCaps.necessary"),
     ("ProbeSets", "UNIFORM", ("simultaneous", "all_hit"), "ProbeSets.all_hit"),
+    ("UnpairedRobin", "UNPAIRED", ("uniform", "optimal"), "UnpairedRobin.band"),
 )
 
 

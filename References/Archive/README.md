@@ -1,6 +1,6 @@
 # How much of the historical literature does the index reach?
 
-[Seven source passages](Reading.md) · [Source survey](../../docs/LiteratureSurvey.md) · [Historical sources](../Classical.md) · [Comparison by key](comparison.csv) · [Review of the flagged records](exceptions.csv) · [Date checks](dates.csv)
+[Eight source passages](Reading.md) · [Source survey](../../docs/LiteratureSurvey.md) · [Historical sources](../Classical.md) · [Comparison by key](comparison.csv) · [Review of the flagged records](exceptions.csv) · [Date checks](dates.csv)
 
 Two versions of the Bjørstad bibliography provide a test independent of the project's citation graph. We compared [version 1.08, November 1998](https://lsec.cc.ac.cn/pub/netlib/bibnet/subjects/domain-decomp.html) and [version 2.33, August 2025](https://ftp.math.utah.edu/pub/bibnet/subjects/domain-decomp.html) with the [550 distinct identifiers in the project index](../doi_registry.csv). The larger bibliography stops at **2010** by publication year. Neither its revision date nor the number of entries measures coverage of recent research. For work since then see the [source passages](../ClaimAudit.md), [edition notes](../EditionNotes.md) and [nonlinear comparison](../RestrictedNewton.md).
 

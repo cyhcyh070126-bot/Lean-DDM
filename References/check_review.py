@@ -9,6 +9,7 @@ import re
 from check_passages import root, rows, emit
 
 CHAPTERS = {
+    "UnpairedRobin": "UnpairedRobin",
     "WeightedRows": "WeightedSchwarz",
     "SchwarzPatch": "WeightedSchwarz",
     "WeightedSweep": "WeightedSchwarz",
@@ -94,7 +95,7 @@ def register(write):
                 record = graph[name]
                 terms.append((name, path, i, "References/" + chapter + ".md",
                               *(record[k] for k in ("axioms", "type_inputs", "body_inputs"))))
-    assert len(terms) - 1 == len({t[0] for t in terms[1:]}) == 137
+    assert len(terms) - 1 == len({t[0] for t in terms[1:]}) == 144
     emit("companion_theorems.csv", terms, write)
     print(len(terms)-1, "explicit theorems,", len(graph), "exported names,", dict(direct))
 

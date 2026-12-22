@@ -1,5 +1,11 @@
 # Lean-DDM research log
 
+## 2026-12-22 · Unequal Robin–Neumann spectra
+
+- Rechecked the unrelaxed rate and contractive band in [Theorem 2 of arXiv:2606.14181v1](../References/UnpairedRobin.md). Checked the arithmetic of a counterexample to the default-parameter assertion for mismatched spectra.
+- Proved the optimal scalar choice over independent impedance ranges. Seven explicit results passed strict compilation, axiom checks and replay. The register now has 144 explicit theorems. The eight follow-up PDFs bring the four comparisons to 63 distinct files.
+- Scope is a scalar or common-mode calculation. Analyze the noncommuting case and assess spectral pairing in measured FE responses before using these formulas there.
+
 ## 2026-12-22 · Overlap and real H-matrices
 
 - Followed [two DOI leads](../References/Archive/Reading.md) into Theorems 2 and 6 of Bru et al. and the geometry estimate of Dohrmann et al. Rechecked seven further PDF fingerprints, bringing four source comparisons to 62 distinct files.

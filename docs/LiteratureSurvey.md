@@ -1,5 +1,7 @@
 # Literature survey and formalization choices
 
+For the 2026 PINN–FEM Robin–Neumann scheme, [the parameter audit](../References/UnpairedRobin.md) compares Theorem 2 with its Appendix D.2. These formulas apply to one unrelaxed exchange. They have a different iteration unit from the two Robin reflections below.
+
 The [weighted maximum norm route](../References/Archive/Reading.md) follows 1990s work on subspace interactions and splittings to H-matrices and parallel rates. The [exact convergence argument](../References/WeightedSchwarz.md) includes both additive and multiplicative Schwarz. The source reading distinguishes the inexact algebraic hypotheses from geometric overlap estimates.
 
 The [comparison of two Bjørstad bibliographies](../References/Archive/README.md) tests coverage against an independent historical list. The larger list ends in 2010. For later theory see [parallel Schwarz rates](../References/TwoPass.md) for Gander, Loisel and Szyld (2012), and [Newton restriction](../References/RestrictedNewton.md) for the development from Dolean et al. (2016) to Chaouqui et al. (2021 preprint). These links lead to derivations and counterexamples as well as source pages.
