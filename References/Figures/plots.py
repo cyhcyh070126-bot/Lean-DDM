@@ -1,4 +1,4 @@
-"""Render the seven pairs of analytic examples with embedded Times New Roman."""
+"""Render the nine pairs of analytic examples with embedded Times New Roman."""
 import argparse
 import csv
 from hashlib import sha256
@@ -14,7 +14,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 BLUE, RED, TEAL, VIOLET = "#164972", "#b5440d", "#006e6a", "#714185"
 GRAY = "#596875"
-NAMES = ("increments", "transmission", "sampling", "parallel", "weighted", "newton", "unpaired", "retained")
+NAMES = ("increments", "transmission", "sampling", "parallel", "weighted", "newton", "unpaired", "retained", "cuts")
 PT = 13.5
 
 
@@ -325,6 +325,36 @@ def retained():
     return fig
 
 
+def cuts():
+    """Vary ownership with both exchange sites fixed. Store the entire finite sweep."""
+    rows = []
+    for L in range(3, 13):
+        for a in range(2, L):
+            for b in range(1, a):
+                for m in range(b, a):
+                    den = a*(L-b)
+                    left, right = m*(L-a)/den, (L-1-m)*b/den
+                    rows.append((m, L, a, b, left, right, b*(L-a)/den, max(left,right)))
+    data("cuts", "m L a b left right trace peak", zip(*rows, strict=True))
+    fig, axes = plate(["Exchange at sites 2 and 8", "Exchange at sites 1 and 7"])
+    for ax, b in zip(axes, (2, 1), strict=True):
+        block = [r for r in rows if r[1:4] == (12, b+6, b)]
+        m, _, _, _, left, right, trace, peak = np.transpose(block)
+        ax.plot(m, left, marker="o", color=BLUE, markersize=6.0,
+                markerfacecolor="white", markeredgewidth=1.5, label="Left peak")
+        ax.plot(m, right, marker="s", color=RED, markersize=4.8,
+                ls=(0,(4,2)), label="Right peak")
+        ax.plot(m, trace, lw=1.55, ls=(0,(1.4,2)), color=GRAY, label="Trace factor", zorder=1)
+        best = peak == peak.min()
+        ax.scatter(m[best], peak[best], s=158, facecolors="none", edgecolors=TEAL,
+                   linewidths=1.55, zorder=4, label="Minimum of the larger peak")
+        ax.set(xlim=(b-.25,b+5.25), ylim=(0,.42), xticks=m, yticks=np.arange(0,.41,.1),
+               xlabel="Last site kept on the left", ylabel="Two-step gain")
+    fig.legend(*axes[0].get_legend_handles_labels(), ncol=4, loc="center",
+               bbox_to_anchor=(.5,.054), frameon=False, handlelength=2.5, columnspacing=2.2)
+    return fig
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--preview",type=Path,help="Optional directory for raster review copies")
@@ -332,7 +362,7 @@ def main():
     configure()
     with PdfPages(HERE / "examples.pdf", metadata={"CreationDate":None, "ModDate":None,
                                                  "Title":"Domain decomposition: exact and approximate interface solves"}) as pdf:
-        for name, render in zip(NAMES, (increments,transmission,sampling,parallel,weighted,newton,unpaired,retained), strict=True):
+        for name, render in zip(NAMES, (increments,transmission,sampling,parallel,weighted,newton,unpaired,retained,cuts), strict=True):
             fig=render()
             fig.savefig(HERE / (name+".svg"),metadata={"Date":None})
             svg=HERE / (name+".svg")

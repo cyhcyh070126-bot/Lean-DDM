@@ -4,7 +4,7 @@
 
 ## Interface and iteration examples
 
-The [eight paired plates](../References/Figures/README.md) use thirteen CSV tables. The [checker](../References/Figures/check.py) compares the mathematical values, axes, highlighted points, font families and coordinates in the SVGs and the PDF. The [proof diagram](../References/Figures/branch.py) checks its selection of 21 edges against the actual body inputs of the named theorems. It excludes inferred and transitive links unless a proof uses the input directly.
+The [nine paired plates](../References/Figures/README.md) use fourteen CSV tables. The [checker](../References/Figures/check.py) compares the mathematical values, axes, highlighted points, font families and coordinates in the SVGs and the PDF. The [proof diagram](../References/Figures/branch.py) checks its selection of 21 edges against the actual body inputs of the named theorems. It excludes inferred and transitive links unless a proof uses the input directly.
 
 ## What each figure measures
 

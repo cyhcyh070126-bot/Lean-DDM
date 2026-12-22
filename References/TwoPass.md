@@ -74,6 +74,51 @@ The [twelve-interval example](Figures/README.md#from-the-exchanged-traces-to-the
 
 ![The interface factor describes the field after one reconstruction.](Figures/retained.svg)
 
+## Where to join the reconstructed fields
+
+Keep the two solves and the exchange sites fixed. Only the choice of retained values changes. For $1\le b<a<L$ and $b\le m<a$, let $T_m$ denote the update above. Which cut minimizes the worst peak error after the first two parallel updates?
+
+**Proposition.** Write $q=b(L-a)/(a(L-b))$. The induced maximum norm is
+
+```math
+G(m)=\lVert T_m^2\rVert_\infty
+=q\max\left\{\frac{m}{b},\frac{L-1-m}{L-a}\right\}.
+```
+
+An optimal integer cut belongs to the two candidates immediately below and above the crossing, including the crossing itself if integral.
+
+```math
+x=\frac{b(L-1)}{L-a+b},\qquad
+\min_{b\le m<a}G(m)=\min\{G(\lfloor x\rfloor),G(\lceil x\rceil)\}.
+```
+
+**Proof.** The first update gives $(T_m e)_a=\alpha e_b$ and $(T_m e)_b=\beta e_a$. Substituting these two values into the reconstruction gives
+
+```math
+(T_m^2 e)_j =
+\begin{cases}
+q(j/b)e_b & 1\le j\le m,\\
+q((L-j)/(L-a))e_a & m<j<L.
+\end{cases}
+```
+
+For unit maximum norm the largest possible absolute entries on the two sides occur at $m$ and $m+1$. Taking $e_a=e_b=1$ and zero elsewhere attains both bounds. The first term in the maximum increases and the second decreases. They agree at $x$. Both candidates are admissible since
+
+```math
+x-b=\frac{b(a-b-1)}{L-a+b}\ge 0,\qquad
+a-1-x=\frac{(L-a)(a-b-1)}{L-a+b}\ge 0.
+```
+
+On either side, moving toward the crossing reduces the larger term. Comparing the two candidates proves the claim.
+
+**Interpretation.** The cut affects the first pair of updates. Once the field has been reconstructed, $T_m^3=qT_m$ gives the same two-step scaling for every cut. The result concerns the maximum norm for this uniform one-dimensional stencil. It makes no timing prediction.
+
+**Finite check.** For comparison, take the better central cut among the integers closest to $(a+b-1)/2$. Across all 220 triples with $3\le L\le12$, the best central cut is suboptimal in 60. The largest ratio of central to optimal gain is $9/5$. For example, at $(L,a,b)=(12,11,6)$ the central cut $m=8$ gives $3/11$, while $m=10$ gives $5/33$.
+
+[Exact residual solves](check_stencil.py) recover each nonzero column of the squared update and sum the absolute entries in each row. The [independent check](Figures/check.py) compares those rational norms with the formula at all 715 cuts and tests both candidates against exhaustive minimization. The [table](Figures/cuts.csv) stores decimal values for plotting. The proposition is a written derivation with finite checks. Its general statement has no Lean proof in this repository. We make no priority claim.
+
+[Two worked examples](Figures/README.md#moving-the-cut-inside-the-overlap) show how to read the larger of the two peaks.
+
 ## Four interior points with homogeneous end values
 
 Let $H$ be the tridiagonal matrix with diagonal 2 and adjacent entries $-1$ on four interior unknowns. Use the overlapping triples $(1,2,3)$ and $(2,3,4)$ in (2.5), keep entries $(1,2)$ and $(3,4)$ as in (2.9), and take $D_1=D_2=0$. The local matrix $J$ has the same stencil on three sites. Its inverse has columns

@@ -25,6 +25,42 @@ def close(x, y, eps=2e-11):
     assert math.isfinite(x) and abs(x-y) < eps, (x, y)
 
 
+def check_cuts():
+    from fractions import Fraction as Q
+    sys.path.insert(0, str(HERE.parent))
+    import check_stencil
+    measured = {}
+    assert check_stencil.verify(measured) == (220, 715, 6578)
+    table = read("cuts", 715)
+    groups = {}
+    for row in table:
+        m, L, a, b = key = tuple(map(int, row[:4]))
+        assert tuple(row[:4]) == key and len(row) == 8
+        left, right, q = measured.pop(key)
+        value = max(left, right)
+        for x, y in zip(row[4:], (left, right, q, value), strict=True):
+            close(x, float(y))
+        assert value == q*max(Q(m,b), Q(L-1-m,L-a))
+        groups.setdefault((L,a,b), {})[m] = value
+    assert not measured and len(groups) == 220
+    ratios = []
+    for (L,a,b), values in groups.items():
+        x = Q(b*(L-1), L-a+b)
+        best = min(values.values())
+        assert b <= x <= a-1
+        assert best == min(values[math.floor(x)], values[math.ceil(x)])
+        central = min(values[(a+b-1)//2], values[(a+b)//2])
+        ratios.append(central / best)
+    assert sum(r > 1 for r in ratios) == 60 and max(ratios) == Q(9,5)
+    panels = []
+    for b in (2, 1):
+        block = [r for r in table if r[1:4] == [12, b+6, b]]
+        assert [r[0] for r in block] == list(range(b,b+6))
+        assert [i for i,r in enumerate(block) if r[7] == min(s[7] for s in block)] == [b-1,b]
+        panels.append((block,[6,4,5],(b-.25,b+5.25),(0,.42)))
+    return panels
+
+
 def data():
     mass, stiff = read("trace", 13), read("penalty", 181)
     for i,(n,a,b) in enumerate(mass):
@@ -151,7 +187,8 @@ def data():
                    (gaps,[1,2,3],(-.008,.508),(-.045,1.32))]),
         ("unpaired",[(pairs,[1,2],(2.82,16.18),(-.027,1.09)),
                      (pairs,[1,3],(2.82,16.18),(-.093,3.51))]),
-        ("retained",[(retained,cols,(-.38,12.38),(-.1,2.74)) for cols in ([1,2],[3,4])])]
+        ("retained",[(retained,cols,(-.38,12.38),(-.1,2.74)) for cols in ([1,2],[3,4])]),
+        ("cuts",check_cuts())]
 
 
 def marked(name, panel, ax, traces):
@@ -164,7 +201,8 @@ def marked(name, panel, ax, traces):
         ("weighted",0): [(1,80)], ("weighted",1): [(1,80)],
         ("newton",0): [(0,25),(1,75),(0,125)],
         ("unpaired",0): [(0,20)],
-        ("unpaired",1): [(0,110),(1,20)]}
+        ("unpaired",1): [(0,110),(1,20)],
+        ("cuts",0): [(2,1),(1,2)], ("cuts",1): [(2,0),(1,1)]}
     coords = [(float(n.get("x")), float(n.get("y"))) for g in ax.findall(".//{*}g")
               if g.get("id","").startswith("PathCollection_") for n in g.findall(".//{*}use")]
     selected = picks.get((name,panel),[])
@@ -225,7 +263,7 @@ def vectors(plates, book):
 
 def pdf():
     with pdfplumber.open(HERE/"examples.pdf") as book:
-        assert len(book.pages)==8
+        assert len(book.pages)==9
         for i, page in enumerate(book.pages):
             assert not page.images
             colors = Counter()
@@ -246,7 +284,7 @@ def pdf():
                     assert y>38 and font.endswith("BoldMT")
                     colors["".join(f"{round(255*x):02x}" for x in shade)] += 1
             assert set(colors)==[{"006e6a"},{"006e6a","b5440d"},set(),set(),
-                                    {"006e6a"},{"006e6a"},{"006e6a","b5440d"},set()][i]
+                                    {"006e6a"},{"006e6a"},{"006e6a","b5440d"},set(),set()][i]
             axes=ticks=0
             for s in page.lines:
                 length=max(s["width"],s["height"])
@@ -266,4 +304,4 @@ if __name__ == "__main__":
     with pdfplumber.open(HERE/"examples.pdf") as book:
         vectors(data(),book)
     pdf()
-    print("Checked all thirteen tables, embedded fonts, panel letters and text colors")
+    print("Checked all fourteen tables, embedded fonts, panel letters and text colors")

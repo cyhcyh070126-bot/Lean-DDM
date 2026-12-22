@@ -1,8 +1,8 @@
 # Lean-DDM figures
 
-[Eight pairs of analytical plots](../References/Figures/README.md) · [Trace and penalty](../References/Figures/increments.svg) · [Robin transmission](../References/Figures/transmission.svg) · [Power and directional tests](../References/Figures/sampling.svg) · [Eight-page vector PDF](../References/Figures/examples.pdf?raw=1)
+[Nine pairs of analytical plots](../References/Figures/README.md) · [Trace and penalty](../References/Figures/increments.svg) · [Robin transmission](../References/Figures/transmission.svg) · [Power and directional tests](../References/Figures/sampling.svg) · [Nine-page vector PDF](../References/Figures/examples.pdf?raw=1)
 
-[One parallel update or two](../References/Figures/parallel.svg) · [Weighted Schwarz](../References/Figures/weighted.svg) · [Newton residuals](../References/Figures/newton.svg) · [Unequal spectra](../References/Figures/unpaired.svg) · [Trace and full field](../References/Figures/retained.svg) · [Weighted proof map](../References/Figures/weighted_proof.svg) · [Proof map PDF](../References/Figures/weighted_proof.pdf) · [Direct proof dependencies](../References/ProofIndex.md)
+[One parallel update or two](../References/Figures/parallel.svg) · [Weighted Schwarz](../References/Figures/weighted.svg) · [Newton residuals](../References/Figures/newton.svg) · [Unequal spectra](../References/Figures/unpaired.svg) · [Trace and full field](../References/Figures/retained.svg) · [Choosing the cut](../References/Figures/cuts.svg) · [Weighted proof map](../References/Figures/weighted_proof.svg) · [Proof map PDF](../References/Figures/weighted_proof.pdf) · [Direct proof dependencies](../References/ProofIndex.md)
 
 [Eight Poisson comparisons (PDF)](../assets/readme/poisson-figures.pdf?raw=1) · [Seven solver figures (PDF)](../assets/readme/solver-figures.pdf?raw=1) · [Figure checks](FigureAudit.md) · [Reproduction](#reproduce-the-numerical-figures) · [Home](../README.md) · [Proofs and derivations](../Proofs.md) · [3D films](../Visualization/README.md) · [Figure scripts](../Experiments/Figures/README.md)
 

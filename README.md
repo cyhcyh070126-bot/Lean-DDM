@@ -117,6 +117,12 @@ Five parallel updates reduce the peak by a factor of 1,024. The [four-point calc
 
 In **(a)** the incoming error is one at every interior site. After two updates the error is 0.10 at sites 2 and 8 but 0.25 at site 5. In **(b)** the comparison starts one update later. Both curves now agree everywhere because the reconstructed field is determined by the two traces. For this stencil $T^3=T/10$. [Derivation](References/TwoPass.md#a-check-using-the-discrete-residual) · [Grid data](References/Figures/retained.csv) · [Independent check](References/Figures/check.py)
 
+**Where should the two fields meet?** Keep both local solves fixed and vary the last site retained from the left. The larger of the two colored values gives the worst full-field error after two updates for an initial maximum error of one. Rings mark the best cuts.
+
+![Two pairs of exchange sites on a twelve-interval grid. The minimum of the larger peak occurs at cuts 3 and 4 on the left and 1 and 2 on the right.](References/Figures/cuts.svg)
+
+In **(a)** moving the cut from 5 to 4 reduces the worst peak error from 0.25 to 0.20. The interface factor stays at 0.10. In **(b)** even the better central cut gives 1.5 times the optimal peak. The [written minimization proof](References/TwoPass.md#where-to-join-the-reconstructed-fields) reduces the search to two integers. [Exact arithmetic](References/Figures/check.py) checks [715 cuts](References/Figures/cuts.csv) on grids with 3 to 12 intervals. The general cut formula has yet to be formalized in Lean.
+
 ### When do two Newton solves agree?
 
 Let $R$ restrict a full state to its interface. If a full residual $F$ and a reduced residual $G$ satisfy $RF=G\circ R$, then their derivatives commute with restriction. With compatible starting states, exact corrections and an injective reduced derivative at every step, [both Newton iterations give the same trace](References/RestrictedNewton.lean#L82).
@@ -177,7 +183,7 @@ For a **fixed** linear error map, [two estimates based on the same random probes
 
 This condition is also necessary for that bound to hold for **all** such maps. In the [two-coordinate example](References/Figures/README.md#long-run-growth-and-a-finite-test), the largest measured value is 0.849 to three decimals, yet the operator norm is 1.2. The coverage factor $c=1/\sqrt{2}$ recovers the correct upper bound before rounding. No finite set of values alone gives the same guarantee for an unrestricted nonlinear operator.
 
-[All 16 panels and data](References/Figures/README.md) · [Vector PDF](References/Figures/examples.pdf?raw=1) · [Source editions](References/EditionNotes.md) · [Proof register](References/Companions.md)
+[All 18 panels and data](References/Figures/README.md) · [Vector PDF](References/Figures/examples.pdf?raw=1) · [Source editions](References/EditionNotes.md) · [Proof register](References/Companions.md)
 
 ### What changes with scale?
 

@@ -27,7 +27,7 @@ def matvec(cols, vector):
     return [sum(column[j] * vector[i] for i, column in cols.items()) for j in range(len(vector))]
 
 
-def verify():
+def verify(measured=None):
     splits = cuts = columns = 0
     for L in range(3, 13):
         for b in range(1, L - 1):
@@ -55,7 +55,13 @@ def verify():
                         assert (alpha*t[b], beta*t[a]) == (alpha*beta*e[a], alpha*beta*e[b])
                         if (L, a, b, m) == (5, 4, 1, 2):
                             assert t[1:-1] == [Q(e[4],4), Q(e[4],2), Q(e[1],2), Q(e[1],4)]
-                for op in ops.values():
+                for m, op in ops.items():
+                    if measured is not None:
+                        # Row sums of |T^2| from the two independently assembled nonzero columns.
+                        squared = [matvec(op, v) for v in op.values()]
+                        gains = [sum(map(abs, row)) for row in zip(*squared, strict=True)]
+                        assert gains[a] == gains[b] == alpha * beta
+                        measured[m,L,a,b] = max(gains[1:m+1]), max(gains[m+1:L]), gains[a]
                     # T^3 = (alpha*beta) T. All other columns vanish on the first step.
                     assert set(op) == {a, b}
                     for column in op.values():

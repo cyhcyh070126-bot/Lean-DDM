@@ -1,4 +1,4 @@
-# How to read the sixteen panels
+# How to read the eighteen panels
 
 [Vector PDF](examples.pdf?raw=1) · [Proofs and hypotheses](../Companions.md) · [Source comparisons](../EditionNotes.md) · [Rendering code](plots.py) · [Independent checks](check.py)
 
@@ -94,13 +94,25 @@ The vertical guides mark the exchanged sites. **(a)** compares the initial error
 
 [Data](retained.csv) · [Plot](plots.py) · [Independent check](check.py). The renderer evaluates the affine transfer directly. The checker forms the global residual and solves both local problems using the discrete Green function $\min(i,j)(n-\max(i,j))/n$ on a patch with $n$ intervals. This is a rational check of the plotted example. The [four-site Lean proof](../PoissonFour.lean#L48) concerns a different grid.
 
+## Moving the cut inside the overlap
+
+![Left peaks rise and right peaks fall. Rings mark cuts 3 and 4 in the first example and 1 and 2 in the second.](cuts.svg)
+
+The grid has 12 intervals in each panel. The horizontal coordinate is the last site retained from the left solve. For each integer cut, take the **higher** of the two colored markers. The rings mark the minimum of those higher values, and the dotted line gives the trace factor. Lines between integer sites guide the eye.
+
+**(a)** With exchange sites 2 and 8, cuts 3 and 4 give a peak gain of $1/5$. The previous figure used cut 5 and reached $1/4$. All three cuts have trace factor $1/10$.
+
+**(b)** Move both sites one interval to the left. The overlap still spans six intervals. Cuts 1 and 2 give $10/77$, while the better of the two central cuts gives $15/77$. The trace factor is $5/77$.
+
+[Minimization and proof](../TwoPass.md#where-to-join-the-reconstructed-fields) · [All 715 cuts](cuts.csv) · [Row sums from exact solves](../check_stencil.py)
+
 ## A route through the proofs
 
 The [weighted Schwarz map](weighted_proof.svg) draws 21 direct proof references between 19 named theorems. See the [theorem index](../ProofIndex.md) for the other dependencies and the [vector PDF](weighted_proof.pdf?raw=1) for print. Each arrow starts at the prerequisite. The layout is editorial. The edge test uses the names extracted from the compiled proof terms.
 
 ## Reproduction
 
-Run the following from the project root. Rendering uses NumPy 2.3.5, Matplotlib 3.10.6 and a local installation of Times New Roman. The check uses pdfplumber 0.11.9 and does not need a system font. SVG uses outlines and PDF embeds the fonts. Every pair shares the same 12-inch width, 17-point bold headings and panel letters, 13.5-point axis labels and 12.5-point ticks. Data curves differ in markers or line patterns as well as color. Shared legends for the transmission, weighted Schwarz and retained-field comparisons appear below both axes.
+Run the following from the project root. Rendering uses NumPy 2.3.5, Matplotlib 3.10.6 and a local installation of Times New Roman. The check uses pdfplumber 0.11.9 and does not need a system font. SVG uses outlines and PDF embeds the fonts. Every pair shares the same 12-inch width, 17-point bold headings and panel letters, 13.5-point axis labels and 12.5-point ticks. Data curves differ in markers or line patterns as well as color. Shared legends for the transmission, weighted Schwarz, reconstruction and cut comparisons appear below both axes.
 
 ```sh
 python References/check_paths.py
@@ -110,4 +122,4 @@ python References/Figures/branch.py
 python References/Figures/check.py
 ```
 
-The checker reads all rows of the thirteen CSV files and reconstructs 4,174 plotted vertices in SVG coordinates. It matches those vertices to the PDF paths and checks the positions of the 13 highlighted data markers in the SVGs. It verifies the penalty eigenvalue by a quartic factor of the [independent characteristic polynomial](../check_chain.py), tests the extrema on the plotted grid and inspects black axes, ticks, panel labels and embedded font families. The symbolic and sampled checks support the figure. The universal bounds require the linked Lean proofs.
+The checker reads all rows of the fourteen CSV files and reconstructs 4,210 plotted vertices in SVG coordinates. It matches those vertices to the PDF paths and checks the positions of the 17 highlighted data markers in the SVGs. It verifies the penalty eigenvalue by a quartic factor of the [independent characteristic polynomial](../check_chain.py), tests the extrema on the plotted grid and inspects black axes, ticks, panel labels and embedded font families. The symbolic and sampled checks support the figure. The linked derivations distinguish Lean proofs from written results and finite tests.
