@@ -6475,12 +6475,14 @@ def load(name):
     return json.loads(Path(name+".json").read_bytes())
 
 def finish(fig,name):
-    # Black labels and axes. Retain line colors, field values and white overlays.
+    # Keep axes and headings black. Explicitly tagged data labels follow their series.
     for pane in fig.axes:
         pane.tick_params(axis="both", which="both", colors="black")
         for spine in pane.spines.values():
             spine.set_edgecolor("black")
     for text in fig.findobj(mpl.text.Text):
+        if (text.get_gid() or "").startswith("data-label-"):
+            continue
         if mpl.colors.to_hex(text.get_color()) != "#ffffff":
             text.set_color("black")
     fig.savefig(name+".svg",metadata={"Date":None})
@@ -6584,7 +6586,7 @@ def fields():
               yticks=[1,1e-2,1e-4,1e-6])
         g.axhline(1e-6,color=gray,lw=.8,ls=":",zorder=0)
         g.set_xlabel("Interface updates",labelpad=1.4)
-    b.text(14,.088,"0.0395",ha="center",color=rust,size=8.4)
+    b.text(14,.088,"0.0395",ha="center",color=rust,size=8.4,gid="data-label-strain")
     a.set_ylabel(r"$\|v\| \,/\, \|R^\mathsf{T} f\|$",labelpad=2)
     b.set_ylabel(r"$\|d\| \,/\, \|R^\mathsf{T} f\|$",labelpad=2)
     key(fig,handles,.117,2,.779,8.6,1.05)
@@ -6619,7 +6621,8 @@ def cost():
     b.barh(w+.17,checks,color="#83b4ba",height=.31)
     b.barh(w-.17,steps,color=blue,height=.29)
     for j,(t,v) in enumerate(zip(steps,checks)):
-        b.text(t+90,j-.17,f"{t:,}",ha="left",va="center",size=7.7,color=blue)
+        b.text(t+90,j-.17,f"{t:,}",ha="left",va="center",size=7.7,color=blue,
+               gid=f"data-label-updates-{j}")
         b.text(v+90,j+.17,f"{v:,}",ha="left",va="center",size=8.2)
     b.set_yticks(w,["Fixed step","Prior test","Clipped","Recheck","Free IQN"])
     b.tick_params(axis="y",length=0,pad=4)

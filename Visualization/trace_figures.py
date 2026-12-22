@@ -325,7 +325,7 @@ def tube_section(path):
 
 
 def export(fig, name, directory=None, extras=False):
-    paper.finish(fig)
+    paper.finish(fig, data_colors=(BLUE, RUST))
     rd = fig.canvas.get_renderer()
     for ax in fig.axes:
         if hasattr(ax, "header"):

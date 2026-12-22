@@ -1,4 +1,5 @@
 """Audit text in the numerical SVGs and PDFs without installing any fonts."""
+from collections import Counter, defaultdict
 from pathlib import Path
 import re
 from xml.etree import ElementTree as ET
@@ -71,18 +72,47 @@ def check_svg(path, count):
         assert abs(value-expected) < .002, (path, name, value)
 
 
+# Per-figure counts make an accidental all-black export fail, too. These
+# colors are allowed only on tagged annotations, never on ticks or headings.
+DATA_INK = {
+    FIG / "first_exchange.svg": {"#006e89": 3, "#b34821": 2, "#654176": 1, "#5b447f": 1},
+    FIG / "projections.svg": {"#763e86": 1, "#2858a2": 1, "#006f69": 1},
+    FIG / "relaxation.svg": {"#ba4a17": 1, "#006f69": 1, "#763e86": 1},
+    FIG / "stopping.svg": {"#763e86": 1, "#006f69": 1},
+    ROOT / "Supplements/Interfaces/visibility.svg": {"#2b65a1": 2},
+    ROOT / "Supplements/Refinement/effort.svg": {"#315c9b": 5},
+    ROOT / "Supplements/Refinement/strips.svg": {"#b4411d": 1},
+    ART / "reaction-check.svg": {"#ab4216": 2, "#17668b": 1},
+    ART / "tube-balance.svg": {"#b54611": 3},
+    ART / "tube-section.svg": {"#255a9b": 1, "#b54611": 1},
+    ART / "material-catalogue.svg": {"#084f50": 115, "#623a0c": 81},
+}
+
+
 def check_ink(path):
     """Read the published vector styles independently of Matplotlib settings."""
     parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))
     root = ET.parse(path, parser=parser).getroot()
     labels = spines = ticks = reverse = 0
+    colored = Counter()
+    structural = {child for group in root.iter()
+                  if group.get("id", "").startswith(("matplotlib.axis_", "legend_"))
+                  for child in group.iter()}
     for group in root.iter():
         name = group.get("id", "")
         if len(group) >= 2 and group[-2].tag is ET.Comment and group[-1].get("transform"):
             # Matplotlib emits no fill attribute for default SVG black.
             style = group[-1].get("style", "")
+            cell = path == ART / "material-catalogue.svg" and name.endswith("-value")
+            data = name.startswith("data-label-") or cell
+            if group in structural or re.fullmatch(r"\([a-z]\)", group[-2].text.strip()):
+                assert not data and style in ("", "fill: #000000"), (path, name, style)
             if style == "fill: #ffffff":
                 reverse += 1
+            elif data:
+                color = style.removeprefix("fill: ")
+                assert color in DATA_INK[path], (path, name, color)
+                colored[color] += 1
             else:
                 assert style in ("", "fill: #000000"), (path, group[-2].text, style)
             labels += 1
@@ -101,21 +131,49 @@ def check_ink(path):
     assert labels, path
     assert reverse == {"learned.svg": 2, "trace-loads.svg": 12,
                        "material-catalogue.svg": 28}.get(path.name, 0), (path, reverse)
-    return labels, reverse, spines, ticks
+    assert colored == DATA_INK.get(path, {}), (path, colored)
+    return labels, reverse, spines, ticks, sum(colored.values())
 
 
 def check_palette():
     plots = set(PLATES) | set((ROOT / "Supplements").glob("*/*.svg"))
     counts = [check_ink(path) for path in sorted(plots)]
-    labels, reverse, spines, ticks = map(sum, zip(*counts))
+    labels, reverse, spines, ticks, colored = map(sum, zip(*counts))
     history = ET.parse(ROOT / "Experiments/traces.svg").getroot()
     assert history.find("{*}g").get("fill") == "#000000"
     assert all(t.get("fill", "#000000") == "#000000" for t in history.iterfind(".//{*}text"))
     strokes = [e.get("stroke") for e in history.iterfind(".//{*}path")
                if e.get("d") == "M86 41V445H876" or e.get("d", "").endswith("445v5")]
     assert strokes == ["#000000"]*10
-    print(f"Black ink in {len(plots)} plates and the trace history. "
-          f"{labels-reverse} black labels, {reverse} white overlays, {spines} spines, {ticks} tick marks.")
+    print(f"Checked ink in {len(plots)} plates and the trace history. "
+          f"{labels-reverse-colored} black labels, {colored} colored labels, {reverse} white overlays, "
+          f"{spines} spines, {ticks} tick marks.")
+
+
+def check_text_colors(name, page):
+    # Compare the actual PDF text per color. Other pages use black text or
+    # embed complete SVG illustrations as paths, checked on their own above.
+    visible = defaultdict(str)
+    for c in page.chars:
+        shade = c["non_stroking_color"]
+        if isinstance(shade, (float, int)):
+            shade = [shade]
+        if set(shade) == {0}:
+            continue
+        assert len(shade) in (1, 3), (name, shade)
+        rgb = list(shade)*3 if len(shade) == 1 else shade
+        color = "#" + "".join(f"{round(v*255):02x}" for v in rgb)
+        visible[color] += c["text"]
+    if name == "material-catalogue":
+        assert set(visible) == {"#084f50", "#623a0c", "#ffffff"}
+        assert all(value.isdigit() for value in visible.values())
+        return
+    expected = {
+        ("reaction-check", 1): {"#ab4216": "5.45%1.40×10−8", "#17668b": "6.51×10−9"},
+        ("poisson-figures", 1): {"#007365": "ΩL", "#772e91": "ΩR"},
+        ("poisson-figures", 6): {"#255a9b": "24", "#b54611": "188", "#007365": "m=15"},
+    }
+    assert visible == expected.get((name, page.page_number), {}), (name, page.page_number, visible)
 
 
 def check_books():
@@ -126,12 +184,8 @@ def check_books():
             assert len(doc.pages) == n
             for page in doc.pages:
                 assert page.chars
+                check_text_colors(name, page)
                 for c in page.chars:
-                    shade = c["non_stroking_color"]
-                    if isinstance(shade, (float, int)):
-                        shade = [shade]
-                    assert set(shade) == {0} or (name == "material-catalogue" and set(shade) == {1}), (
-                        name, page.page_number, c["text"], shade)
                     font = c["fontname"].split("+")[-1]
                     if font == "STIXGeneral-Regular" and c["text"] == "∇":
                         continue

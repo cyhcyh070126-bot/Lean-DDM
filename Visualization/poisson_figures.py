@@ -602,7 +602,7 @@ def main():
 
 def output(args,book):
     for name,fig in figures():
-        tf.paper.finish(fig)
+        tf.paper.finish(fig, data_colors=(tf.BLUE, tf.RUST, tf.GREEN, COL[0]))
         check_layout(fig,name)
         if args.out or args.check_pixels:
             from PIL import Image

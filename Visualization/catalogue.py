@@ -165,7 +165,7 @@ def plate():
     fig.legend(handles=[Patch(facecolor=c[0],label=t) for c,t in zip(colors.values(),legend)],
                loc="lower center", bbox_to_anchor=(.5,.031), ncol=3, frameon=False,
                handlelength=1.55, handleheight=1, columnspacing=2.4, fontsize=paper.KEY)
-    paper.finish(fig)
+    paper.finish(fig, data_colors=[fg for _, fg in colors.values()])
     rd = fig.canvas.get_renderer()
     boxes = []
     for tag in ax.texts:

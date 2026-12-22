@@ -16601,9 +16601,9 @@ z
      <use xlink:href="#TimesNewRomanPSMT-72" transform="translate(755.335907 0.5625)"/>
     </g>
    </g>
-   <g id="text_53">
+   <g id="data-label-strain">
     <!-- 0.0395 -->
-    <g transform="translate(448.599634 223.066699) scale(0.084 -0.084)">
+    <g style="fill: #b4411d" transform="translate(448.599634 223.066699) scale(0.084 -0.084)">
      <defs>
       <path id="TimesNewRomanPSMT-39" d="M 338 -88 
 L 338 28 
@@ -16655,7 +16655,7 @@ L 375.646 370.992
      <use xlink:href="#m12878c7912" x="364.896384" y="370.991741" style="fill: #ffffff; stroke: #b4411d; stroke-width: 0.9; stroke-linejoin: miter"/>
     </g>
    </g>
-   <g id="text_54">
+   <g id="text_53">
     <!-- Residual only -->
     <g transform="translate(380.376384 374.001741) scale(0.086 -0.086)">
      <use xlink:href="#TimesNewRomanPSMT-52"/>
@@ -16682,7 +16682,7 @@ L 458.443 370.992
      <use xlink:href="#m0ddb07fd41" x="447.692884" y="370.991741" style="fill: #ffffff; stroke: #007365; stroke-width: 0.9"/>
     </g>
    </g>
-   <g id="text_55">
+   <g id="text_54">
     <!-- Guarded -->
     <g transform="translate(463.172884 374.001741) scale(0.086 -0.086)">
      <use xlink:href="#TimesNewRomanPSMT-47"/>

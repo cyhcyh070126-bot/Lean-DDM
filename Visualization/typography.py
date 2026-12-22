@@ -56,7 +56,7 @@ def header(ax, letter, text, pad=11, center=.55):
     ax.header = tag, name
 
 
-def finish(fig):
+def finish(fig, *, data_colors=()):
     """Normalize typographic roles after adding all axes and colorbars."""
     # Apply after plot-specific styles. Never recolor the data artists or grid.
     for ax in fig.axes:
@@ -78,9 +78,20 @@ def finish(fig):
     for leg in legends:
         for text in leg.get_texts():
             text.set_fontsize(size(fig,KEY))
-    # Keep white lettering on dark fields and failed material cells legible.
+    # Only in-panel data labels can inherit a series color. A tick or heading
+    # stays black even when its text is the same number as a plotted value.
+    palette = {mpl.colors.to_hex(c) for c in data_colors}
+    labels = set()
+    for i, ax in enumerate(fig.axes):
+        for j, text in enumerate(ax.texts):
+            if text in getattr(ax, "header", ()) or not text.get_text():
+                continue
+            if mpl.colors.to_hex(text.get_color()) in palette:
+                labels.add(text)
+                if text.get_gid() is None:
+                    text.set_gid(f"data-label-{i}-{j}")
     for text in fig.findobj(mpl.text.Text):
-        if mpl.colors.to_hex(text.get_color()) != "#ffffff":
+        if text not in labels and mpl.colors.to_hex(text.get_color()) != "#ffffff":
             text.set_color(INK)
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()

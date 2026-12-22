@@ -1,5 +1,10 @@
 # Lean-DDM research log
 
+## 2026-12-22 · Distinguishing axis labels from data values
+
+- Restored the series colors on the annotated values in the [first exchange](../Experiments/Figures/first_exchange.svg), [force comparison](../assets/readme/reaction-check.svg) and related figures. Tick values, axis labels, titles and panel letters remain black.
+- The [typography check](../Visualization/check_typography.py) distinguishes tagged data labels from axes and legends. The figures reuse the recorded data. The proofs and model parameters are unchanged.
+
 ## 2026-12-22 · Displacement updates and force balance
 
 - The [overview](../README.md) distinguishes the acceptance test for a predicted reaction from the stopping test for the reconstructed field. It gives the hypotheses for the two tests and compares their outcomes on the same Poisson mesh.

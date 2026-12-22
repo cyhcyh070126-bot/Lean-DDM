@@ -84,7 +84,7 @@ def draw(write):
                         arrowprops=dict(arrowstyle="-", color=BLUE, lw=1, shrinkB=5))
     fig.legend(*ax.get_legend_handles_labels(), loc="lower center", bbox_to_anchor=(.5, .012),
                ncol=2, frameon=False, handlelength=2.8, columnspacing=2.4)
-    paper.finish(fig)
+    paper.finish(fig, data_colors=(BLUE, RUST))
     rd = fig.canvas.get_renderer()
     key = fig.legends[0].get_window_extent(rd)
     for j, ax in enumerate(fig.axes):

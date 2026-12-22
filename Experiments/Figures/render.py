@@ -400,7 +400,7 @@ def learned():
 
 
 def export(fig, slug, mode):
-    paper.finish(fig)
+    paper.finish(fig, data_colors=COLORS)
     for ax, letter in zip(fig.axes[:4], "abcd", strict=True):
         tag, title = [obj for obj in ax.texts if isinstance(obj, mpl.text.Annotation)
                       and obj.xycoords == "axes fraction"]

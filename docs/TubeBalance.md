@@ -209,7 +209,7 @@ axes[0].annotate(r"$7.16\times10^{-8}$", (24, samples[8, 24][0]),
                  arrowprops=dict(arrowstyle="-", lw=.8, color=colors[1], shrinkB=5))
 fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", frameon=False,
            bbox_to_anchor=(.52, .014), ncol=2, columnspacing=3, handlelength=3.1)
-paper.finish(fig)
+paper.finish(fig, data_colors=colors)
 out = Path("assets/readme/tube-balance.svg")
 fig.savefig(out, metadata={"Date": None})
 out.write_bytes(out.read_text(encoding="utf8").encode("utf8"))

@@ -2517,12 +2517,14 @@ mpl.rcParams.update({"font.family":"serif","font.serif":["Times New Roman","Libe
     "text.color":ink,"axes.edgecolor":ink,"axes.labelcolor":ink,"xtick.color":ink,"ytick.color":ink})
 
 def finish(fig,name):
-    # Black labels and axes. Retain line colors, field values and white overlays.
+    # Keep axes and headings black. Explicitly tagged data labels follow their series.
     for pane in fig.axes:
         pane.tick_params(axis="both", which="both", colors="black")
         for spine in pane.spines.values():
             spine.set_edgecolor("black")
     for text in fig.findobj(mpl.text.Text):
+        if (text.get_gid() or "").startswith("data-label-"):
+            continue
         if mpl.colors.to_hex(text.get_color()) != "#ffffff":
             text.set_color("black")
     fig.savefig(name+".svg",metadata={"Date":None})
@@ -2650,7 +2652,8 @@ for i,key in enumerate(["forward","reverse"]):
                 mfc=teal if c==teal else "white",mew=.82,label=label)
     ax.plot(len(h)-1,h[-1,2],"s",color=blue,ms=4)
     ax.annotate(str(len(h)-1),xy=(len(h)-1,h[-1,2]),xytext=(0,15),
-                textcoords="offset points",ha="center",color=blue,fontsize=8.4)
+                textcoords="offset points",ha="center",color=blue,fontsize=8.4,
+                gid=f"data-label-step-{i}")
     ax.set_title(["(c)  No added support under $f$","(d)  No added support under $-f$"][i],pad=8)
 fig.legend(*ax.get_legend_handles_labels(),loc="lower center",bbox_to_anchor=(.5,.007),ncol=4,
            frameon=False,handletextpad=.45,columnspacing=1.52,fontsize=8.7)
