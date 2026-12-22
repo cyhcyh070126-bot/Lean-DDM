@@ -12,7 +12,7 @@ sources = [extract(row) for row in table("locations.csv")]
 sources.extend(probes.sources().values())
 # Standalone proofs import analysis and probability modules beyond the core.
 sources.extend(p.read_text(encoding="utf-8")
-               for p in (Path(__file__).resolve().parents[1] / "References").glob("*.lean"))
+               for p in (Path(__file__).resolve().parents[1] / "References").rglob("*.lean"))
 imports = sorted({name for src in sources
                   for name in re.findall(r"^(?:public )?import (Mathlib[\w.]+)", src, re.M)})
 assert imports

@@ -1,0 +1,822 @@
+import Lean
+import Mathlib.Analysis.Normed.Operator.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Data.Finset.Max
+
+/- Componentwise finite-horizon minimax reconstruction.
+   See ColumnCut.md for the discretization and the source comparison. -/
+set_option autoImplicit false
+set_option warningAsError true
+noncomputable section
+namespace ColumnCut
+open Finset
+open scoped Classical
+
+variable {I : Type} {a b m n : ℕ}
+abbrev Field (I : Type) := I → ℝ
+def legal (a b m : ℕ) : Prop := b ≤ m ∧ m < a
+
+def join (c : I → ℕ) (m : ℕ) (L R : Field I) : Field I :=
+  fun i => if c i ≤ m then L i else R i
+
+variable [Fintype I]
+
+def marked (c : I → ℕ) (a : ℕ) (L R : Field I) :=
+  univ.filter fun i => c i < a ∧ ∀ j, c j ≤ c i → L j < R i
+
+def choose (c : I → ℕ) (a b : ℕ) (L R : Field I) :=
+  max b ((marked c a L R).sup c)
+
+variable (c : I → ℕ) (L R : Field I)
+
+theorem admissible (h : b < a) : legal a b (choose c a b L R) := by
+  refine ⟨le_max_left _ _, ?_⟩
+  have ha : (marked c a L R).sup c ≤ a - 1 := by
+    exact Finset.sup_le fun i hi => Nat.le_sub_one_of_lt (mem_filter.mp hi).2.1
+  unfold choose
+  omega
+
+theorem transfer {v : ℝ} (hm : legal a b m) (hv : ∀ i, join c m L R i ≤ v) :
+    ∀ i, join c (choose c a b L R) L R i ≤ v := by
+  intro i
+  unfold join at *
+  split
+  next hi =>
+    by_contra! hbad
+    have hmi : m < c i := by
+      by_contra! hc
+      exact hbad.not_ge (by simpa [hc] using hv i)
+    have hs : (marked c a L R).sup c ≤ c i - 1 := by
+      apply Finset.sup_le
+      intro j hj
+      apply Nat.le_sub_one_of_lt
+      by_contra! hij
+      have hnj := hmi.trans_le hij
+      have hr : R j ≤ v := by simpa [hnj.not_ge] using hv j
+      exact hbad.not_ge (((mem_filter.mp hj).2.2 i hij).le.trans hr)
+    unfold choose at hi
+    have := hm.1
+    omega
+  next hi =>
+    by_contra! hbad
+    have him : c i ≤ m := by
+      by_contra hc
+      exact hbad.not_ge (by simpa [hc] using hv i)
+    have flag : i ∈ marked c a L R := by
+      refine mem_filter.mpr ⟨mem_univ _, him.trans_lt hm.2, ?_⟩
+      intro j hj
+      have h := hj.trans him
+      exact lt_of_le_of_lt (by simpa [h] using hv j) hbad
+    exact hi ((Finset.le_sup (f := c) flag).trans (le_max_right _ _))
+
+variable [Nonempty I]
+
+def peak (u : Field I) : ℝ := univ.sup' univ_nonempty u
+
+theorem peak_le (u : Field I) (v : ℝ) : peak u ≤ v ↔ ∀ i, u i ≤ v := by
+  simp [peak, Finset.sup'_le_iff]
+
+def cost (c : I → ℕ) (L R : Field I) (m : ℕ) := peak (join c m L R)
+
+theorem minimizes (h : b < a) :
+    IsLeast {v : ℝ | ∃ m, legal a b m ∧ cost c L R m = v}
+      (cost c L R (choose c a b L R)) := by
+  refine ⟨⟨_,admissible c L R h,rfl⟩, ?_⟩
+  rintro v ⟨m,hm,rfl⟩
+  exact (peak_le _ _).mpr (transfer c L R hm ((peak_le _ _).mp le_rfl))
+
+theorem all_cuts (hm : legal a b m) :
+    let v := cost c L R (choose c a b L R)
+    cost c L R m = v ↔
+      (∀ i, v < R i → c i ≤ m) ∧ (∀ i, v < L i → m < c i) := by
+  intro v
+  have hlow : v ≤ cost c L R m := (minimizes c L R (hm.1.trans_lt hm.2)).2 ⟨m,hm,rfl⟩
+  rw [le_antisymm_iff, and_iff_left hlow]
+  unfold cost
+  rw [peak_le]
+  unfold join
+  constructor
+  · intro ht
+    constructor
+    · intro i hi
+      by_contra hc
+      exact hi.not_ge (by simpa [hc] using ht i)
+    · intro i hi
+      by_contra! hc
+      exact hi.not_ge (by simpa [hc] using ht i)
+  · rintro ⟨hr,hl⟩ i
+    split
+    next hc => exact le_of_not_gt fun h => (hl i h).not_ge hc
+    next hc => exact le_of_not_gt fun h => hc (hr i h)
+
+abbrev MapOn (I : Type) := Field I → Field I
+
+def uses (c : I → ℕ) (a : ℕ) (P : MapOn I) :=
+  ∀ u v : Field I, (∀ i, c i = a → u i = v i) → P u = P v
+
+def sweep (c : I → ℕ) (m : ℕ) (P Q : MapOn I) (u : Field I) :=
+  join c m (P u) (Q u)
+
+variable {c} {P Q : MapOn I} {lo hi : Field I} (z : Field I)
+
+omit [Fintype I] [Nonempty I] in
+theorem two_sweeps (hm : legal a b m) (hp : uses c a P) (hq : uses c b Q)
+    (u : Field I) :
+    sweep c m P Q (sweep c m P Q u) = join c m (P (Q u)) (Q (P u)) := by
+  have h1 : P (sweep c m P Q u) = P (Q u) := by
+    apply hp
+    intro i h
+    simp [sweep, join, h, hm.2.not_ge]
+  have h2 : Q (sweep c m P Q u) = Q (P u) := by
+    apply hq
+    intro i h
+    simp [sweep, join, h, hm.1]
+  exact congrArg₂ (join c m) h1 h2
+
+def corners (z lo hi : Field I) (F : MapOn I) : Field I :=
+  fun i => max (z i - F lo i) (F hi i - z i)
+
+def errors (z lo hi : Field I) (c : I → ℕ) (P Q : MapOn I) (m : ℕ) : Set ℝ :=
+  {r | ∃ u : Field I, lo ≤ u ∧ u ≤ hi ∧ ∃ i,
+    |sweep c m P Q (sweep c m P Q u) i - z i| = r}
+
+theorem box_bound (hl : lo ≤ hi) (hm : legal a b m) (hp : uses c a P)
+    (hq : uses c b Q) (mp : Monotone P) (mq : Monotone Q) (v : ℝ) :
+    v ∈ upperBounds (errors z lo hi c P Q m) ↔
+    cost c (corners z lo hi (P ∘ Q)) (corners z lo hi (Q ∘ P)) m ≤ v := by
+  let F : MapOn I := fun u => join c m (P (Q u)) (Q (P u))
+  have mf : Monotone F := by
+    intro u w h i
+    unfold F join
+    split
+    · exact mp (mq h) i
+    · exact mq (mp h) i
+  have hj : join c m (corners z lo hi (P ∘ Q)) (corners z lo hi (Q ∘ P))
+      = corners z lo hi F := by
+    funext i
+    by_cases h : c i ≤ m <;> simp [corners, F, join, h]
+  rw [cost, hj, peak_le]
+  constructor
+  · intro hub i
+    have h : ∀ u, lo ≤ u → u ≤ hi → |F u i - z i| ≤ v := by
+      intro u hu hw
+      apply hub
+      exact ⟨u,hu,hw,i,by rw [two_sweeps hm hp hq]⟩
+    exact max_le (by linarith only [(abs_le.mp (h lo le_rfl hl)).1])
+      (by linarith only [(abs_le.mp (h hi hl le_rfl)).2])
+  · rintro h r ⟨u,hu,hw,i,rfl⟩
+    rw [two_sweeps hm hp hq]
+    change |F u i - z i| ≤ v
+    obtain ⟨h1,h2⟩ := max_le_iff.mp (h i)
+    exact abs_le.mpr ⟨by linarith only [h1,mf hu i],by linarith only [h2,mf hw i]⟩
+
+
+theorem attained (hl : lo ≤ hi) (hm : legal a b m) (hp : uses c a P)
+    (hq : uses c b Q) (mp : Monotone P) (mq : Monotone Q) :
+    IsGreatest (errors z lo hi c P Q m)
+      (cost c (corners z lo hi (P ∘ Q)) (corners z lo hi (Q ∘ P)) m) := by
+  let F := fun u => sweep c m P Q (sweep c m P Q u)
+  let C := cost c (corners z lo hi (P ∘ Q)) (corners z lo hi (Q ∘ P)) m
+  have he : C = peak (corners z lo hi F) := by
+    unfold C cost
+    congr 1
+    funext i
+    by_cases h : c i ≤ m <;> simp [corners,F,two_sweeps hm hp hq,join,h]
+  have hu : C ∈ upperBounds (errors z lo hi c P Q m) :=
+    (box_bound z hl hm hp hq mp mq _).mpr le_rfl
+  refine ⟨?_,hu⟩
+  obtain ⟨i,_,hi'⟩ := univ.exists_mem_eq_sup' univ_nonempty (corners z lo hi F)
+  have hc : C = max (z i - F lo i) (F hi i - z i) := he.trans hi'
+  rcases le_total (z i - F lo i) (F hi i - z i) with h|h
+  · have mem : |F hi i - z i| ∈ errors z lo hi c P Q m := ⟨hi,hl,le_rfl,i,rfl⟩
+    have eq : |F hi i - z i| = C :=
+      le_antisymm (hu mem) ((hc.trans (max_eq_right h)).le.trans (le_abs_self _))
+    rw [eq] at mem
+    exact mem
+  · have mem : |F lo i - z i| ∈ errors z lo hi c P Q m := ⟨lo,le_rfl,hl,i,rfl⟩
+    have eq : |F lo i - z i| = C := by
+      apply le_antisymm (hu mem)
+      rw [hc,max_eq_left h,abs_sub_comm]
+      exact le_abs_self _
+    rw [eq] at mem
+    exact mem
+
+theorem optimal_box (hl : lo ≤ hi) (hab : b < a) (hp : uses c a P)
+    (hq : uses c b Q) (mp : Monotone P) (mq : Monotone Q) :
+    let U := corners z lo hi (P ∘ Q)
+    let V := corners z lo hi (Q ∘ P)
+    let k := choose c a b U V
+    legal a b k ∧ IsLeast {v | ∃ m, legal a b m ∧ v ∈ upperBounds (errors z lo hi c P Q m)}
+      (cost c U V k) ∧ IsLUB (errors z lo hi c P Q k) (cost c U V k) := by
+  intro U V k
+  have hk : legal a b k := admissible c U V hab
+  have e := box_bound z hl hk hp hq mp mq
+  have hu : cost c U V k ∈ upperBounds (errors z lo hi c P Q k) := (e _).mpr le_rfl
+  refine ⟨hk, ⟨⟨k,hk,hu⟩, ?_⟩, hu, fun v hv => (e v).mp hv⟩
+  rintro v ⟨m,hm,hv⟩
+  exact le_trans ((minimizes c U V hab).2 ⟨m,hm,rfl⟩)
+    ((box_bound z hl hm hp hq mp mq v).mp hv)
+
+/- A comparison principle for a grounded weighted graph.
+   The rank witnesses a path to a positive diagonal leak from every node. -/
+structure Network (I : Type) where
+  w : I → I → ℝ
+  pin : Field I
+  react : I → ℝ → ℝ
+  rank : I → ℕ
+  nonneg : ∀ i j, 0 ≤ w i j
+  ground : ∀ i, 0 ≤ pin i
+  sense : ∀ i, Monotone (react i)
+  path : ∀ i, 0 < pin i ∨ ∃ j, 0 < w i j ∧ rank j < rank i
+
+def residual (G : Network I) (u : Field I) (i : I) : ℝ :=
+  G.pin i * u i + G.react i (u i) + ∑ j, G.w i j * (u i - u j)
+
+theorem compare (G : Network I) {u v : Field I}
+    (h : residual G u ≤ residual G v) : u ≤ v := by
+  intro p
+  by_contra! hp
+  let d : I → ℝ := fun i => u i - v i
+  obtain ⟨k,_,hk⟩ := univ.exists_max_image d univ_nonempty
+  let S := univ.filter fun i => d i = d k
+  have hsk : k ∈ S := mem_filter.mpr ⟨mem_univ _,rfl⟩
+  obtain ⟨i,hi,hr⟩ := S.exists_min_image G.rank ⟨k,hsk⟩
+  have eq : d i = d k := (mem_filter.mp hi).2
+  have greatest (j : I) : d j ≤ d i := (hk j (mem_univ j)).trans eq.ge
+  have hpos : v i < u i := sub_pos.mp ((sub_pos.mpr hp).trans_le (greatest p))
+  have hh : G.react i (v i) ≤ G.react i (u i) := G.sense i hpos.le
+  have he (j : I) (_ : j ∈ (univ : Finset I)) :
+      G.w i j * (v i - v j) ≤ G.w i j * (u i - u j) :=
+    mul_le_mul_of_nonneg_left (by have := greatest j; unfold d at this; linarith only [this])
+      (G.nonneg i j)
+  apply (h i).not_gt
+  unfold residual
+  rcases G.path i with hpin | ⟨j,hw,hj⟩
+  · exact add_lt_add_of_lt_of_le
+      (add_lt_add_of_lt_of_le (mul_lt_mul_of_pos_left hpos hpin) hh) (sum_le_sum he)
+  · have hstrict : d j < d i := by
+      refine lt_of_le_of_ne (greatest j) ?_
+      intro heq
+      exact hj.not_ge (hr j (mem_filter.mpr ⟨mem_univ j,heq.trans eq⟩))
+    apply add_lt_add_of_le_of_lt (add_le_add (mul_le_mul_of_nonneg_left hpos.le (G.ground i)) hh)
+    refine sum_lt_sum he ⟨j,mem_univ _,mul_lt_mul_of_pos_left ?_ hw⟩
+    unfold d at hstrict
+    linarith only [hstrict]
+
+theorem unique (G : Network I) {u v : Field I} (h : residual G u = residual G v) :
+    u = v := le_antisymm (compare G h.le) (compare G h.ge)
+
+def exactSolve (G : Network I) (load solve : MapOn I) :=
+  ∀ u, residual G (solve u) = load u
+
+theorem solve_mono {G : Network I} {load : MapOn I}
+    (he : exactSolve G load P) (hm : Monotone load) : Monotone P := by
+  intro u v huv
+  apply compare G
+  rw [he,he]
+  exact hm huv
+
+theorem solve_uses {G : Network I} {load : MapOn I}
+    (he : exactSolve G load P) (ht : uses c a load) : uses c a P := by
+  intro u v huv
+  apply unique G
+  rw [he,he]
+  exact ht u v huv
+
+
+theorem cubic_mono {γ : ℝ} (hg : 0 ≤ γ) :
+    Monotone fun t : ℝ => γ * t ^ 3 := by
+  intro u v h
+  apply mul_le_mul_of_nonneg_left _ hg
+  have hq : 0 ≤ u^2 + u*v + v^2 := by
+    linarith [sq_nonneg u,sq_nonneg v,sq_nonneg (u+v)]
+  linarith only [mul_nonneg (sub_nonneg.mpr h) hq]
+
+def loadAt (f : Field I) (W : I → I → ℝ) (u : Field I) : Field I :=
+  fun i => f i + ∑ j, W i j * u j
+
+omit [Nonempty I] in
+theorem load_properties (f : Field I) (W : I → I → ℝ)
+    (hw : ∀ i j, 0 ≤ W i j) (ht : ∀ i j, W i j ≠ 0 → c j = a) :
+    Monotone (loadAt f W) ∧ uses c a (loadAt f W) := by
+  constructor
+  · intro u v h i
+    exact add_le_add le_rfl (sum_le_sum fun j _ => mul_le_mul_of_nonneg_left (h j) (hw i j))
+  · intro u v h
+    funext i
+    unfold loadAt
+    congr 1
+    apply sum_congr rfl
+    intro j _
+    by_cases e : W i j = 0
+    · simp [e]
+    · rw [h j (ht i j e)]
+
+
+omit [Nonempty I] in
+theorem off_site (G : Network I) {u v : Field I} (h : u ≤ v)
+    (i : I) (e : u i = v i) : residual G v i ≤ residual G u i := by
+  unfold residual
+  rw [e]
+  exact add_le_add le_rfl (sum_le_sum fun j _ =>
+    mul_le_mul_of_nonneg_left (sub_le_sub_left (h j) _) (G.nonneg i j))
+
+omit [Nonempty I] in
+theorem regular (G : Network I) (hc : ∀ i, Continuous (G.react i)) (i : I) :
+    Continuous fun u => residual G u i := by
+  unfold residual
+  exact ((continuous_const.mul (continuous_apply i)).add
+    ((hc i).comp (continuous_apply i))).add (continuous_finsetSum _ fun j _ =>
+      continuous_const.mul ((continuous_apply i).sub (continuous_apply j)))
+
+theorem between (G : Network I) (hc : ∀ i, Continuous (G.react i)) (f l u : Field I)
+    (low : residual G l ≤ f) (high : f ≤ residual G u) :
+    ∃! v, residual G v = f := by
+  classical
+  let S := Set.Icc l u ∩ {v : Field I | residual G v ≤ f}
+  have compact : IsCompact S := by
+    apply isCompact_Icc.inter_right
+    exact isClosed_le (continuous_pi (regular G hc)) continuous_const
+  have mem : l ∈ S := ⟨⟨le_rfl,compare G (low.trans high)⟩,low⟩
+  have ct : Continuous fun v : Field I => ∑ i, v i :=
+    continuous_finsetSum univ fun i _ => continuous_apply i
+  obtain ⟨v,hv,hmax⟩ := compact.exists_isMaxOn ⟨l,mem⟩ ct.continuousOn
+  have eq : residual G v = f := by
+    funext i
+    have hl : residual G v ≤ f := hv.2
+    apply le_antisymm (hl i)
+    by_contra! hlt
+    have hvi : v i < u i := by
+      refine lt_of_le_of_ne (hv.1.2 i) ?_
+      intro e
+      exact hlt.not_ge ((high i).trans (off_site G hv.1.2 i e))
+    let w : ℝ → Field I := fun t => Function.update v i t
+    have hw : Continuous w := continuous_const.update i continuous_id
+    have he : ∀ᶠ t in nhdsWithin (v i) (Set.Ioi (v i)), residual G (w t) i < f i :=
+      Filter.Eventually.filter_mono nhdsWithin_le_nhds
+        (((regular G hc i).comp hw).continuousAt.eventually_lt continuousAt_const
+          (by simpa [w] using hlt))
+    have he' : ∀ᶠ t in nhdsWithin (v i) (Set.Ioi (v i)), t < u i :=
+      Filter.Eventually.filter_mono nhdsWithin_le_nhds
+        (continuousAt_id.eventually_lt continuousAt_const hvi)
+    have hi' : ∀ᶠ t in nhdsWithin (v i) (Set.Ioi (v i)), v i < t := self_mem_nhdsWithin
+    obtain ⟨t,ht,htu,htv⟩ := (he.and (he'.and hi')).exists
+    have hwt : v ≤ w t := by
+      intro j
+      by_cases e : j = i
+      · subst j; simpa [w] using htv.le
+      · simp [w,e]
+    have hn : w t ∈ S := by
+      refine ⟨⟨hv.1.1.trans hwt,?_⟩,?_⟩
+      · intro j
+        by_cases e : j = i
+        · subst j; simpa [w] using htu.le
+        · simpa [w,e] using hv.1.2 j
+      · intro j
+        by_cases e : j = i
+        · subst j; exact ht.le
+        · exact (off_site G hwt j (by simp [w,e])).trans (hl j)
+    exact (hmax hn).not_gt (sum_lt_sum (fun j _ => hwt j)
+      ⟨i,mem_univ i,by simpa [w] using htv⟩)
+  exact ⟨v,eq,fun v' hv' => unique G (hv'.trans eq.symm)⟩
+
+theorem homogeneous (G : Network I) (hc : ∀ i, Continuous (G.react i))
+    (hz : ∀ i, G.react i 0 = 0) (W : I → I → ℝ)
+    (hw : ∀ i j, 0 ≤ W i j) (fit : ∀ i, ∑ j, W i j ≤ G.pin i) :
+    ∃ P, exactSolve G (loadAt 0 W) P := by
+  have exists_one (u : Field I) : ∃ v, residual G v = loadAt 0 W u := by
+    let t := peak (fun i => |u i|)
+    have he : ∀ i, |u i| ≤ t := (peak_le _ _).mp le_rfl
+    obtain ⟨k⟩ := ‹Nonempty I›
+    have ht := (abs_nonneg _).trans (he k)
+    apply (between G hc _ (fun _ => -t) (fun _ => t) ?_ ?_).exists
+    · intro i
+      have h := G.sense i (neg_nonpos.mpr ht)
+      rw [hz] at h
+      have h1 := mul_le_mul_of_nonpos_right (fit i) (neg_nonpos.mpr ht)
+      rw [Finset.sum_mul] at h1
+      have h2 := Finset.sum_le_sum (s := univ) fun j _ =>
+        mul_le_mul_of_nonneg_left (abs_le.mp (he j)).1 (hw i j)
+      simp only [residual, loadAt, sub_self, mul_zero, sum_const_zero, Pi.zero_apply, zero_add]
+      linarith only [h,h1,h2]
+    · intro i
+      have h := G.sense i ht
+      rw [hz] at h
+      have h1 := mul_le_mul_of_nonneg_right (fit i) ht
+      rw [Finset.sum_mul] at h1
+      have h2 := Finset.sum_le_sum (s := univ) fun j _ =>
+        mul_le_mul_of_nonneg_left (abs_le.mp (he j)).2 (hw i j)
+      simp only [residual, loadAt, sub_self, mul_zero, sum_const_zero, Pi.zero_apply, zero_add]
+      linarith only [h,h1,h2]
+  exact ⟨fun u => (exists_one u).choose,fun u => (exists_one u).choose_spec⟩
+
+/- Rectangular grids. Rows and columns can carry different coefficients.
+   A local system can be extended by pinned dummy rows off its patch. -/
+abbrev Grid (x y : ℕ) := Fin x × Fin y
+def column {x y : ℕ} (i : Grid x y) : ℕ := i.1.val
+
+theorem rectangle {x y : ℕ} [NeZero x] [NeZero y]
+    (A B : Network (Grid x y)) {p q f g : MapOn (Grid x y)}
+    (ep : exactSolve A f p) (eq : exactSolve B g q)
+    (mf : Monotone f) (mg : Monotone g) (tf : uses column a f) (tg : uses column b g)
+    (ref l u : Field (Grid x y)) (hl : l ≤ u) (hab : b < a) :
+    let U := corners ref l u (p ∘ q)
+    let V := corners ref l u (q ∘ p)
+    let k := choose column a b U V
+    legal a b k ∧ IsLeast {v | ∃ m, legal a b m ∧ v ∈ upperBounds (errors ref l u column p q m)}
+      (cost column U V k) ∧ IsLUB (errors ref l u column p q k) (cost column U V k) :=
+  optimal_box ref hl hab (solve_uses ep tf) (solve_uses eq tg) (solve_mono ep mf) (solve_mono eq mg)
+
+
+/- Existence of the subdomain solution maps and optimality in the same theorem. -/
+structure DirichletData {I : Type} [Fintype I] (G : Network I)
+    (c : I → ℕ) (a : ℕ) (W : I → I → ℝ) : Prop where
+  cont : ∀ i, Continuous (G.react i)
+  zero : ∀ i, G.react i 0 = 0
+  weights : ∀ i j, 0 ≤ W i j
+  support : ∀ i j, W i j ≠ 0 → c j = a
+  mass : ∀ i, ∑ j, W i j ≤ G.pin i
+
+theorem grounded_cut {x y : ℕ} [NeZero x] [NeZero y]
+    {A B : Network (Grid x y)} {W V : Grid x y → Grid x y → ℝ}
+    (left : DirichletData A column a W) (right : DirichletData B column b V)
+    (ref l u : Field (Grid x y)) (hl : l ≤ u) (hab : b < a) :
+    ∃ p q, exactSolve A (loadAt 0 W) p ∧ exactSolve B (loadAt 0 V) q ∧
+      let U := corners ref l u (p ∘ q)
+      let R := corners ref l u (q ∘ p)
+      let k := choose column a b U R
+      legal a b k ∧ IsLeast {v | ∃ m, legal a b m ∧ v ∈ upperBounds (errors ref l u column p q m)}
+        (cost column U R k) ∧
+      ∀ m, legal a b m → IsGreatest (errors ref l u column p q m) (cost column U R m) := by
+  obtain ⟨p,pe⟩ := homogeneous A left.cont left.zero W left.weights left.mass
+  obtain ⟨q,qe⟩ := homogeneous B right.cont right.zero V right.weights right.mass
+  obtain ⟨pm,pt⟩ := load_properties 0 W left.weights left.support
+  obtain ⟨qm,qt⟩ := load_properties 0 V right.weights right.support
+  obtain ⟨leg,least,_⟩ := rectangle A B pe qe pm qm pt qt ref l u hl hab
+  exact ⟨p,q,pe,qe,leg,least, fun _ hm =>
+    attained ref hl hm (solve_uses pe pt) (solve_uses qe qt) (solve_mono pe pm) (solve_mono qe qm)⟩
+
+theorem enclose {G : Network I} {load : MapOn I} (he : exactSolve G load P)
+    (hm : Monotone load) {d e u l r : Field I} (hd : d ≤ u) (hu : u ≤ e)
+    (hl : residual G l ≤ load d) (hr : load e ≤ residual G r) :
+    l ≤ P u ∧ P u ≤ r := by
+  constructor
+  · apply compare G
+    rw [he]
+    exact hl.trans (hm hd)
+  · apply compare G
+    rw [he]
+    exact (hm hu).trans hr
+
+/- Corner propagation fails for signed couplings. -/
+theorem signed_failure :
+    let F := fun x y : ℝ => x - y
+    F (-1) (-1) = 0 ∧ F 1 1 = 0 ∧ F 1 (-1) = 2 := by
+  norm_num
+
+
+/- With no monotonicity, exact sitewise suprema replace the two corners. -/
+def samples (z lo hi : Field I) (F : MapOn I) (i : I) : Set ℝ :=
+  {v | ∃ u, lo ≤ u ∧ u ≤ hi ∧ |F u i - z i| = v}
+
+def radii (z lo hi : Field I) (F : MapOn I) : Field I :=
+  fun i => sSup (samples z lo hi F i)
+
+omit [Fintype I] [Nonempty I] in
+theorem site_bound (hl : lo ≤ hi) {F : MapOn I} {i : I}
+    (hb : BddAbove (samples z lo hi F i)) (v : ℝ) :
+    radii z lo hi F i ≤ v ↔ ∀ u, lo ≤ u → u ≤ hi → |F u i - z i| ≤ v := by
+  constructor
+  · exact fun h u h1 h2 => (le_csSup hb (show |F u i - z i| ∈ samples z lo hi F i from
+      ⟨u,h1,h2,rfl⟩)).trans h
+  · intro h
+    apply csSup_le (show (samples z lo hi F i).Nonempty from ⟨_,lo,le_rfl,hl,rfl⟩)
+    rintro v' ⟨u,h1,h2,rfl⟩
+    exact h u h1 h2
+
+theorem arbitrary_bound (hl : lo ≤ hi) (hm : legal a b m) (hp : uses c a P)
+    (hq : uses c b Q) (bp : ∀ i, BddAbove (samples z lo hi (P ∘ Q) i))
+    (bq : ∀ i, BddAbove (samples z lo hi (Q ∘ P) i)) (v : ℝ) :
+    v ∈ upperBounds (errors z lo hi c P Q m) ↔
+    cost c (radii z lo hi (P ∘ Q)) (radii z lo hi (Q ∘ P)) m ≤ v := by
+  rw [cost,peak_le]
+  constructor
+  · intro h i
+    unfold join
+    split
+    next e =>
+      apply (site_bound z hl (bp i) v).mpr
+      intro u h1 h2
+      apply h
+      exact ⟨u,h1,h2,i,by simp [two_sweeps hm hp hq,join,e]⟩
+    next e =>
+      apply (site_bound z hl (bq i) v).mpr
+      intro u h1 h2
+      apply h
+      exact ⟨u,h1,h2,i,by simp [two_sweeps hm hp hq,join,e]⟩
+  · rintro h t ⟨u,h1,h2,i,rfl⟩
+    rw [two_sweeps hm hp hq]
+    have hh := h i
+    unfold join at *
+    split
+    next e =>
+      rw [ite_eq_left e] at hh
+      exact (site_bound z hl (bp i) v).mp hh u h1 h2
+    next e =>
+      rw [ite_eq_right e] at hh
+      exact (site_bound z hl (bq i) v).mp hh u h1 h2
+
+theorem arbitrary_cut (hl : lo ≤ hi) (hab : b < a) (hp : uses c a P)
+    (hq : uses c b Q) (bp : ∀ i, BddAbove (samples z lo hi (P ∘ Q) i))
+    (bq : ∀ i, BddAbove (samples z lo hi (Q ∘ P) i)) :
+    let U := radii z lo hi (P ∘ Q)
+    let V := radii z lo hi (Q ∘ P)
+    let k := choose c a b U V
+    legal a b k ∧ IsLeast {v | ∃ m, legal a b m ∧ v ∈ upperBounds (errors z lo hi c P Q m)}
+      (cost c U V k) ∧ IsLUB (errors z lo hi c P Q k) (cost c U V k) := by
+  intro U V k
+  have hk : legal a b k := admissible c U V hab
+  have e := arbitrary_bound z hl hk hp hq bp bq
+  have hu : cost c U V k ∈ upperBounds (errors z lo hi c P Q k) := (e _).mpr le_rfl
+  refine ⟨hk, ⟨⟨k,hk,hu⟩, ?_⟩, hu, fun v hv => (e v).mp hv⟩
+  rintro v ⟨m,hm,hv⟩
+  exact le_trans ((minimizes c U V hab).2 ⟨m,hm,rfl⟩)
+    ((arbitrary_bound z hl hm hp hq bp bq v).mp hv)
+
+def lineCut {x y : ℕ} (a b : ℕ) (U V : Field (Grid x y)) (j : Fin y) :=
+  choose Fin.val a b (fun i => U (i,j)) (fun i => V (i,j))
+
+def lineJoin {x y : ℕ} (t : Fin y → ℕ) (U V : Field (Grid x y)) (p : Grid x y) :=
+  if p.1.val ≤ t p.2 then U p else V p
+
+theorem staircase {x y : ℕ} [NeZero x] [NeZero y] (hab : b < a)
+    (U V : Field (Grid x y)) :
+    let k := lineCut a b U V
+    (∀ j, legal a b (k j)) ∧
+      ∀ t : Fin y → ℕ, (∀ j, legal a b (t j)) →
+        peak (lineJoin k U V) ≤ peak (lineJoin t U V) := by
+  intro k
+  refine ⟨fun j => admissible Fin.val (fun i => U (i,j)) (fun i => V (i,j)) hab, ?_⟩
+  intro t ht
+  apply (peak_le _ _).mpr
+  rintro ⟨i,j⟩
+  have h := (peak_le (lineJoin t U V) _).mp le_rfl
+  exact transfer Fin.val (fun s => U (s,j)) (fun s => V (s,j)) (ht j) (fun s => h (s,j)) i
+
+namespace Chain
+
+/- X j is cumulative resistance from the left endpoint.
+   The index interval is finite. Outside it no monotonicity is required. -/
+variable (X : ℕ → ℝ) {N i j : ℕ}
+
+def rising (X : ℕ → ℝ) (N : ℕ) :=
+  ∀ i j, i < j → j ≤ N → X i < X j
+
+theorem sorted (h : rising X N) (hij : i ≤ j) (hj : j ≤ N) : X i ≤ X j := by
+  rcases lt_or_eq_of_le hij with hlt|rfl
+  · exact (h i j hlt hj).le
+  · exact le_rfl
+
+def flux (X u : ℕ → ℝ) (j : ℕ) := (u (j+1) - u j) / (X (j+1) - X j)
+
+theorem affine (hx : rising X N) (u : ℕ → ℝ) (s : ℝ)
+    (hu : ∀ j, j < N → flux X u j = s) (hi : i ≤ N) :
+    u i = u 0 + s * (X i - X 0) := by
+  induction i with
+  | zero => ring
+  | succ i ih =>
+    have hh := (div_eq_iff (sub_pos.mpr (hx i (i+1) (Nat.lt_succ_self _) hi)).ne').mp (hu i hi)
+    linarith [ih (by omega)]
+
+theorem realizes (hx : rising X N) (t s : ℝ) (hi : i < N) :
+    flux X (fun j => t + s * (X j - X 0)) i = s := by
+  unfold flux
+  apply (div_eq_iff (sub_pos.mpr (hx i (i+1) (Nat.lt_succ_self _) hi)).ne').mpr
+  ring
+
+
+theorem extension (hx : rising X N) (u : ℕ → ℝ) (s : ℝ)
+    (hu : ∀ j, b ≤ j → j < a → flux X u j = s)
+    (hba : b < a) (ha : a ≤ N) (hi : b ≤ i) (hj : i ≤ a) :
+    u i = u b + (X i - X b) / (X a - X b) * (u a - u b) := by
+  have line (k : ℕ) (hk : b ≤ k) (hka : k ≤ a) :
+      u k = u b + s * (X k - X b) := by
+    induction k, hk using Nat.le_induction with
+    | base => ring
+    | succ k hk ih =>
+      have hh := (div_eq_iff (sub_pos.mpr (hx k (k+1) (Nat.lt_succ_self _) (by omega))).ne').mp
+        (hu k hk hka)
+      linarith [ih (by omega)]
+  have hp := sub_pos.mpr (hx b a hba ha)
+  rw [line i hi hj, line a hba.le le_rfl]
+  field_simp
+  ring
+
+def first (X : ℕ → ℝ) (N a b m : ℕ) (u : ℕ → ℝ) (i : ℕ) :=
+  if i ≤ m then X i / X a * u a else (X N - X i) / (X N - X b) * u b
+
+def A (X : ℕ → ℝ) (N a i : ℕ) := X i * (X N - X a)
+def B (X : ℕ → ℝ) (N b i : ℕ) := (X N - X i) * X b
+def den (X : ℕ → ℝ) (N a b : ℕ) := X a * (X N - X b)
+def amp (X : ℕ → ℝ) (N a b m : ℕ) :=
+  max (A X N a m) (B X N b (m+1)) / den X N a b
+def target (X : ℕ → ℝ) (N a b : ℕ) :=
+  X b * X N / (X N - X a + X b)
+
+theorem twice (hm : legal a b m) (u : ℕ → ℝ) :
+    first X N a b m (first X N a b m u) i =
+    if i ≤ m then A X N a i / den X N a b * u b
+      else B X N b i / den X N a b * u a := by
+  unfold first A B den
+  rw [ite_eq_right hm.2.not_ge,ite_eq_left hm.1]
+  split <;> simp only [div_eq_mul_inv, mul_inv_rev] <;> ring
+
+theorem constants (hx : rising X N) (hz : X 0 = 0) (hb : 0 < b)
+    (hab : b < a) (ha : a < N) :
+    0 < X b ∧ X b < X a ∧ X a < X N ∧ 0 < den X N a b := by
+  have h1 := hx 0 b hb (by omega)
+  rw [hz] at h1
+  have h2 := hx b a hab ha.le
+  have h3 := hx a N ha le_rfl
+  exact ⟨h1,h2,h3,mul_pos (h1.trans h2) (sub_pos.mpr (h2.trans h3))⟩
+
+def values (X : ℕ → ℝ) (N a b m : ℕ) : Set ℝ :=
+  {v | ∃ u : ℕ → ℝ, (∀ j, j ≤ N → |u j| ≤ 1) ∧
+    ∃ i, i ≤ N ∧ |first X N a b m (first X N a b m u) i| = v}
+
+theorem sharp (hx : rising X N) (hz : X 0 = 0) (hb : 0 < b)
+    (ha : a < N) (hm : legal a b m) :
+    IsGreatest (values X N a b m) (amp X N a b m) := by
+  have hab := hm.1.trans_lt hm.2
+  obtain ⟨h1,_,h3,hd⟩ := constants X hx hz hb hab ha
+  have na (j : ℕ) (hj : j ≤ N) : 0 ≤ A X N a j :=
+    mul_nonneg (hz ▸ sorted X hx (Nat.zero_le j) hj : 0 ≤ X j) (sub_pos.mpr h3).le
+  have nb (j : ℕ) (hj : j ≤ N) : 0 ≤ B X N b j :=
+    mul_nonneg (sub_nonneg.mpr (sorted X hx hj le_rfl)) h1.le
+  have hm' := hm.2.trans ha
+  constructor
+  · refine ⟨fun _ => 1,fun _ _ => by simp,?_⟩
+    rcases le_total (A X N a m) (B X N b (m+1)) with h|h
+    · refine ⟨m+1,hm',?_⟩
+      rw [twice X hm,ite_eq_right (Nat.not_succ_le_self m),mul_one,
+        abs_of_nonneg (div_nonneg (nb _ hm') hd.le),amp,max_eq_right h]
+    · refine ⟨m,hm'.le,?_⟩
+      rw [twice X hm,ite_eq_left le_rfl,mul_one,
+        abs_of_nonneg (div_nonneg (na _ hm'.le) hd.le),amp,max_eq_left h]
+  · rintro v ⟨u,hu,i,hi,rfl⟩
+    rw [twice X hm]
+    unfold amp
+    split
+    next h =>
+      rw [abs_mul,abs_of_nonneg (div_nonneg (na _ hi) hd.le)]
+      apply le_trans (mul_le_of_le_one_right (div_nonneg (na _ hi) hd.le)
+        (hu b (hab.trans ha).le))
+      exact div_le_div_of_nonneg_right
+        (le_max_of_le_left (mul_le_mul_of_nonneg_right
+          (sorted X hx h hm'.le) (sub_pos.mpr h3).le)) hd.le
+    next h =>
+      rw [abs_mul,abs_of_nonneg (div_nonneg (nb _ hi) hd.le)]
+      apply le_trans (mul_le_of_le_one_right (div_nonneg (nb _ hi) hd.le) (hu a ha.le))
+      exact div_le_div_of_nonneg_right (le_max_of_le_right
+        (mul_le_mul_of_nonneg_right (sub_le_sub_left (sorted X hx (Nat.lt_of_not_ge h) hi) _) h1.le)) hd.le
+
+theorem location (hx : rising X N) (hz : X 0 = 0) (hb : 0 < b)
+    (hab : b < a) (ha : a < N) :
+    X b < target X N a b ∧ target X N a b < X a := by
+  obtain ⟨h1,h2,h3,_⟩ := constants X hx hz hb hab ha
+  have hd := add_pos (sub_pos.mpr h3) h1
+  unfold target
+  rw [lt_div_iff₀ hd,div_lt_iff₀ hd]
+  constructor
+  · linarith only [mul_pos h1 (sub_pos.mpr h2)]
+  · linarith only [mul_pos (sub_pos.mpr h3) (sub_pos.mpr h2)]
+
+theorem bracket (hx : rising X N) (hz : X 0 = 0) (hb : 0 < b)
+    (hab : b < a) (ha : a < N) :
+    ∃ k, legal a b k ∧ X k ≤ target X N a b ∧ target X N a b ≤ X (k+1) := by
+  obtain ⟨hl,hr⟩ := location X hx hz hb hab ha
+  let S := (range a).filter fun j => X j ≤ target X N a b
+  have h : b ∈ S := mem_filter.mpr ⟨mem_range.mpr hab,hl.le⟩
+  let k := S.max' ⟨b,h⟩
+  obtain ⟨hk,hk'⟩ := mem_filter.mp (S.max'_mem ⟨b,h⟩)
+  have hka : k < a := mem_range.mp hk
+  refine ⟨k,⟨le_max' _ _ h,hka⟩,hk',?_⟩
+  by_contra! hm
+  have hlk : k+1 < a := by
+    by_contra! hbad
+    exact hm.not_ge (hr.le.trans (sorted X hx hbad (by omega)))
+  have hmem : k+1 ∈ S := mem_filter.mpr ⟨mem_range.mpr hlk,hm.le⟩
+  exact (Nat.not_succ_le_self k) (le_max' S _ hmem)
+
+theorem crossing_iff (hx : rising X N) (hz : X 0 = 0) (hb : 0 < b)
+    (ha : a < N) (hm : legal a b m) :
+    (∀ n, legal a b n → amp X N a b m ≤ amp X N a b n) ↔
+    X m ≤ target X N a b ∧ target X N a b ≤ X (m+1) := by
+  obtain ⟨hp,_,hr,hd⟩ := constants X hx hz hb (hm.1.trans_lt hm.2) ha
+  have hy := add_pos (sub_pos.mpr hr) hp
+  have stepA {i j : ℕ} (h : i < j) (hj : j ≤ N) : A X N a i < A X N a j :=
+    mul_lt_mul_of_pos_right (hx i j h hj) (sub_pos.mpr hr)
+  have stepB {i j : ℕ} (h : i < j) (hj : j ≤ N) : B X N b j < B X N b i :=
+    mul_lt_mul_of_pos_right (sub_lt_sub_left (hx i j h hj) _) hp
+  have lt (i : ℕ) : X i ≤ target X N a b ↔ A X N a i ≤ B X N b i := by
+    unfold target A B
+    rw [le_div_iff₀ hy]
+    constructor <;> intro e <;> linarith only [e]
+  have gt (i : ℕ) : target X N a b ≤ X i ↔ B X N b i ≤ A X N a i := by
+    unfold target A B
+    rw [div_le_iff₀ hy]
+    constructor <;> intro e <;> linarith only [e]
+  have hm1 := hm.1
+  have hm2 := hm.2
+  rw [lt,gt]
+  constructor
+  · intro h
+    obtain ⟨hleft,hright⟩ := location X hx hz hb (hm.1.trans_lt hm.2) ha
+    constructor
+    · by_contra! large
+      have hbm : b < m := by
+        rcases hm1.eq_or_lt with e|e
+        · have hs : X m ≤ target X N a b := (congrArg X e.symm).le.trans hleft.le
+          exact False.elim (large.not_ge ((lt m).mp hs))
+        · exact e
+      have e := h (m-1) ⟨by omega,by omega⟩
+      unfold amp at e
+      rw [Nat.sub_add_cancel (by omega : 1 ≤ m)] at e
+      exact (not_lt_of_ge e) (div_lt_div_of_pos_right
+        ((max_lt (stepA (by omega : m-1 < m) (by omega)) large).trans_le
+          (le_max_left _ _)) hd)
+    · by_contra! small
+      have hma : m+1 < a := by
+        rcases (show m+1 ≤ a from hm2).eq_or_lt with e|e
+        · rw [e] at small
+          exact False.elim (small.not_ge ((gt a).mp hright.le))
+        · exact e
+      have e := h (m+1) ⟨by omega,hma⟩
+      exact (not_lt_of_ge e) (div_lt_div_of_pos_right
+        ((max_lt small (stepB (Nat.lt_succ_self (m+1)) (by omega))).trans_le
+          (le_max_right _ _)) hd)
+  · rintro ⟨l,r⟩ n hn
+    have hn2 := hn.2
+    unfold amp
+    apply div_le_div_of_nonneg_right _ hd.le
+    rcases lt_trichotomy m n with h|e|h
+    · have h1 : A X N a (m+1) ≤ A X N a n :=
+        mul_le_mul_of_nonneg_right (sorted X hx h (by omega)) (sub_pos.mpr hr).le
+      exact (max_le (stepA h (by omega)).le (r.trans h1)).trans (le_max_left _ _)
+    · rw [e]
+    · have h1 : B X N b m ≤ B X N b (n+1) :=
+        mul_le_mul_of_nonneg_right (sub_le_sub_left (sorted X hx h (by omega)) _) hp.le
+      exact (max_le (l.trans h1) (stepB (Nat.succ_lt_succ h) (by omega)).le).trans
+        (le_max_right _ _)
+
+theorem optimal (hx : rising X N) (hz : X 0 = 0) (hb : 0 < b)
+    (hab : b < a) (ha : a < N) :
+    ∃ k, legal a b k ∧ X k ≤ target X N a b ∧ target X N a b ≤ X (k+1) ∧
+      IsGreatest (values X N a b k) (amp X N a b k) ∧
+      IsLeast {v | ∃ m, legal a b m ∧ v ∈ upperBounds (values X N a b m)} (amp X N a b k) := by
+  obtain ⟨k,hk,hl,hr⟩ := bracket X hx hz hb hab ha
+  have h := sharp X hx hz hb ha hk
+  refine ⟨k,hk,hl,hr,h,⟨k,hk,h.2⟩,?_⟩
+  rintro v ⟨m,hm,hv⟩
+  exact ((crossing_iff X hx hz hb ha hk).mpr ⟨hl,hr⟩ m hm).trans
+    (hv (sharp X hx hz hb ha hm).1)
+
+end Chain
+
+end ColumnCut
+
+-- Export the real direct references, including Mathlib, for this separate check.
+open Lean Elab Command
+run_cmd do
+  let env ← getEnv
+  let names := env.constants.map₂.toList.map Prod.fst |>.filter (fun n => n.getRoot == `ColumnCut)
+  unless names.contains `ColumnCut.grounded_cut && names.contains `ColumnCut.Chain.optimal do
+    throwError "Missing companion declarations"
+  let sorted := fun (xs : Array Name) => (xs.map Name.toString).qsort (· < ·)
+  for n in names do
+    let some ci := env.find? n | throwError "Missing declaration {n}"
+    let axs ← Lean.collectAxioms n
+    for ax in axs do
+      unless #[`propext, `Classical.choice, `Quot.sound].contains ax do
+        throwError "Unexpected axiom {ax} in {n}"
+    let body := match ci with
+      | .thmInfo t => t.value.getUsedConstants
+      | .defnInfo d => d.value.getUsedConstants
+      | _ => ∅
+    let record := Json.mkObj [
+      ("id", toJson n.toString), ("axioms", toJson (sorted axs)),
+      ("typeRefs", toJson (sorted ci.type.getUsedConstants)),
+      ("bodyRefs", toJson (sorted body))]
+    IO.println ("CUT " ++ record.compress)
+
+#print axioms ColumnCut.Chain.optimal
+#print axioms ColumnCut.Chain.extension
+#print axioms ColumnCut.grounded_cut
+#print axioms ColumnCut.all_cuts
+#print axioms ColumnCut.arbitrary_cut
+#print axioms ColumnCut.staircase
+#print axioms ColumnCut.between
+#print axioms ColumnCut.enclose
