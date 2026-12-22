@@ -1,6 +1,6 @@
 # Lean-DDM figures
 
-[Download all 57 plates (PDF)](FigureBook.pdf?raw=1) · [View on GitHub](FigureBook.pdf) · [Rebuild the figure book](#rebuild-the-figure-book)
+[Download all 63 plates (PDF)](FigureBook.pdf?raw=1) · [View on GitHub](FigureBook.pdf) · [Rebuild the figure book](#rebuild-the-figure-book)
 
 The first page links to every plate. PDF bookmarks group the figures by topic. **Original figure** and **Study notes** open files at the revision used to assemble the book. Download the file for internal navigation if the browser preview does not follow PDF links.
 
@@ -14,6 +14,9 @@ The first page links to every plate. PDF bookmarks group the figures by topic. *
 | 36–42 | Which components can a nonmatching grid lose under refinement? |
 | 43–49 | When can one accept or correct a learned reaction or trace? |
 | 50–57 | What do the strip, nonlinear diffusion and tube experiments measure? |
+| 58–63 | How should two overlapping solutions be joined on a graded chain or a nonlinear grid? |
+
+[Graded chain](../References/Columns/graded.svg) · [Straight and row-dependent cuts](../References/Columns/straight.svg) · [Tolerance test](../References/Columns/limits.svg) · [Cubic reaction](../References/Columns/reacting.svg) · [Input radii](../References/Columns/amplitude.svg) · [Proof map](../References/Columns/proof.svg) · [Six-page PDF](../References/Columns/columns.pdf?raw=1)
 
 The count covers distinct static plates. Each pair of PNG and SVG editions counts once, and the desktop view represents its phone layout. The opening plate uses the static version of the [rotating graph](../assets/readme/proof-graph.svg). The two quarter-tube views use the same experiment.
 

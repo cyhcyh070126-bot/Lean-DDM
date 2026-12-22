@@ -32,9 +32,9 @@ A domain decomposition solver splits a problem into smaller ones and exchanges d
   <a href="docs/FIGURES.md">All figures</a>
 </p>
 
-**[Download the complete figure book · 57 plates (PDF)](docs/FigureBook.pdf?raw=1)**
+**[Download the complete figure book · 63 plates (PDF)](docs/FigureBook.pdf?raw=1)**
 
-Choose a title on the first page to jump to a figure. Plates 12–14 show why the first pair of updates can behave differently in the interior and at the interface. Plates 15–22 compare the global FE solution with three decompositions. Plates 43–57 follow learned reactions, predicted fields and the tube experiment. Each plate links to its source and study notes.
+Choose a title on the first page to jump to a figure. Plates 12–14 show why the first pair of updates can behave differently in the interior and at the interface. Plates 15–22 compare the global FE solution with three decompositions. Plates 43–57 follow learned reactions, predicted fields and the tube experiment. Plates 58 to 63 cover optimal cuts on graded chains and nonlinear grids. Each plate links to its source and study notes.
 
 **Explore the proofs.** In the [rotating viewer](Visualization/proof-graph.html?raw=1), choose **Browse 167 companion theorems** or select **Optimal cut** to open the minimum theorem. [Weighted Schwarz](References/WeightedSchwarz.md) asks how accurate a local solve must be. [Parallel RAS](References/TwoPass.md) distinguishes one update from two. [Probe coverage](References/ProbeCoverage.md) tests what finite samples can establish. [Robin mismatch](References/UnpairedRobin.md) shows how one parameter can amplify a mode. The [full explorer](Visualization/explorer.html?raw=1) offers [14 step-by-step proofs](docs/Foundations.md) and the underlying dependencies.
 

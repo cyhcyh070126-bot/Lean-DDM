@@ -15,7 +15,7 @@ import pymupdf as pdf
 ROOT = Path(__file__).resolve().parents[1]
 LIST = ROOT / "Visualization/plates.txt"
 TARGET = ROOT / "docs/FigureBook.pdf"
-REV = "f8734da67f1ec9d2a42727fc3e3632ebb0b8bfab"
+REV = "d5ce4dea912a9b9497d3bc0b5cc1b5871396eb2f"
 HOME = "https://github.com/cyhcyh070126-bot/Lean-DDM"
 W, M = 960, 45
 BLACK, TEAL, INK = (0, 0, 0), (0, .34, .39), (.16, .24, .29)
@@ -139,7 +139,7 @@ def contents(page, rows, groups):
             link(page, pdf.Rect(x, y-16, x+412, y+4), i+1)
         assert y < page.rect.height - 70
     rule(page, page.rect.height - 56)
-    label(page, M, page.rect.height - 29, "The first two sections cover proof structure and analytical examples. The remaining sections include numerical tests.", 15, INK)
+    label(page, M, page.rect.height - 29, "Plates 58 to 63 compare straight and row-dependent cuts, derive the resistance rule and test a cubic reaction.", 15, INK)
 
 
 def build(rows, digest):
@@ -149,7 +149,7 @@ def build(rows, digest):
                       "subject": "Proof maps, interface laws and solver experiments",
                       "keywords": digest})
     groups = list(dict.fromkeys(r.section for r in rows))
-    out.new_page(width=W, height=1056)
+    out.new_page(width=W, height=1220)
     toc = [[1, "Contents", 1]]
     for i, (r, (src, n, clip)) in enumerate(zip(rows, sources(rows), strict=True), 1):
         if i == 1 or r.section != rows[i-2].section:
