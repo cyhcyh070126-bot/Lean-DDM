@@ -1,6 +1,6 @@
-# Can a hybrid subdomain solver be trusted under mesh refinement?
+# Mesh refinement in coupled finite element and neural solvers
 
-[Repository](../../README.md) · [Previous results](../Interfaces/README.md) · [Crossed meshes](#what-goes-wrong-on-opposite-diagonals) · [Materials and iteration](#a-uniform-iteration-in-the-reference-energy) · [Three strips](#a-trained-interior-solver) · [Quarter tube](#a-three-dimensional-checkpoint-test) · [Sources](#literature-and-scope) · [Reproduction](#reproduce-this-study) · [Formal inventory](#formal-inventory)
+[Repository](../../README.md) · [Previous results](../Interfaces/README.md) · [Crossed meshes](#opposite-diagonals-on-matching-nodes) · [Materials and iteration](#a-uniform-iteration-in-the-reference-energy) · [Three strips](#a-trained-interior-solver) · [Quarter tube](#a-three-dimensional-checkpoint-test) · [Sources](#literature-and-scope) · [Reproduction](#reproduce-this-study) · [Formal inventory](#formal-inventory)
 
 The same number and locations of interface nodes can hide a loss of stability. Two continuous quadratic trace spaces on opposite diagonals illustrate the problem. On square arrays with zero end traces we prove that the smallest projected-to-original norm ratio has order $N^{-2}$, where $N$ counts cells per direction. Keeping a fraction $t$ of the nodal displacement gives a lower bound $t/2$ for the modified transfer on this grid family.
 
@@ -12,7 +12,7 @@ A second issue is how to stop an iteration that uses a learned field. We give an
 | Exact symbolic calculation | Independent element integration, rational matrix identities and a check on the closed-form cell sums. | The correspondence between the FE geometry and the abstract forms is documented below. |
 | Numerical observations | Comparisons at fixed seeds, loads, mesh sizes and solver tolerances. | New geometries, distributions, performance and discretization error require further evidence. |
 
-## What goes wrong on opposite diagonals
+## Opposite diagonals on matching nodes
 
 ![Opposite quadratic traces with the same nodes and the projected response to a vanishing-end wave under refinement](crossed.svg)
 
@@ -83,7 +83,7 @@ q^\top Bq=\frac{LN(N^2-1)(6N^2+1)}{900}.
 
 Sum the nonnegative target masses of $v-s(a_{j+1}-a_j)p$ cell by cell for arbitrary real $s$. Continuity of the shifted local test is unnecessary. This gives a nonnegative quadratic in $s$ with coefficients $v^\top Av$, $-2v^\top Cq$ and $17LN(N^2-1)/2880$. Minimize the quadratic and divide by the positive trial mass to obtain the displayed upper bound. [CrossedTrace.no_uniform](#crossedtrace-graph) rules out **every** fixed positive lower bound for all sufficiently many rows, independently of the number of columns.
 
-### What happens on a square as both directions refine
+### Uniform refinement in both directions
 
 The previous bound works for arbitrary aspect ratios of the **array**. On an $N$ by $N$ array the axial witness is more strongly attenuated than that estimate suggests. Let $v_{ij}$ be vertex test values and $h_{ij}$ the midpoint values on vertical edges. Put $\delta_j=a_{j+1}-a_j$ and $D=\sum_j\delta_j^2=N(N^2-1)/3$. When both tests and trials vanish at the two horizontal ends, [Cancellation.twice](#cancellation-graph) gives
 
@@ -178,7 +178,7 @@ Lean proves the squared pairing bound and produces the admissible test. The norm
 The `waves.py` sweep uses $N=2,4,8,12,16,24,32,48,64,79$ and $L=\max(1,\operatorname{round}(49N/79))$. At $N=79$ the witness has projection ratio 0.001699 with free tests and 0.001363 with the end constraint. Its proved upper bound is 0.011911. The separate sinusoidal probe on the tube appears [below](#the-two-interface-meshes).
 
 
-### Can the nodal share vanish under refinement?
+### Nodal weight and the pairing constant
 
 ![Mass-normalized singular values for four blends and the same curves after division by their two-scale estimate](rates.svg)
 
@@ -198,7 +198,7 @@ A fixed lower target $b>0$ therefore requires $t\ge b/4$ whenever $N^4 b^2\ge115
 
 For `spectrum.py` let $F_t=(1-t)C+tA$. Solve the symmetric generalized eigenproblem with off-diagonal blocks $F_t,F_t^\top$ and block mass $\operatorname{diag}(A,B)$. Its eigenvalues occur in opposite pairs of mass-normalized singular values. Sparse shift-invert iterations target the pair nearest zero. We check the normalized residual, the symmetry of the pair and agreement with dense singular values through $N=20$ for $t=0$. At $N=96$ the estimate for $N^2\beta_0$ is 0.56928. This value describes one resolution. The limiting constant remains open.
 
-### Does the location of the flipped cells matter?
+### Dependence on the pattern of flipped cells
 
 ![Four layouts on identical quadratic nodes and the corresponding smallest singular values as the square grid is refined](patterns.svg)
 
@@ -222,7 +222,7 @@ At $N=20$ the minimum ratios in `motifs.py` are 0.001424 for full reversal, 0.00
 
 ## A uniform iteration in the reference energy
 
-### What is normalized
+### Normalization
 
 Let $G_i$ map free interior degrees of freedom to weighted strain coordinates. Let $T_i$ map a physical master trace $x$ to the strain induced by its boundary lift, including any nonmatching transfer. Quadrature weights are absorbed by square roots. Take any finite number of subdomains and any finite sizes. Fixed offsets may be absorbed into the local laws. Interior equilibrium in this formulation has zero interior load after lifting.
 
@@ -334,7 +334,7 @@ For every admissible finite model and every continuing accepted trajectory, all 
 
 This is uniform contraction of **algebraic errors relative to each discrete solution** in the respective reference energy. Convergence to a continuum solution, a mesh-independent norm comparison with an unrelated physical norm, and a scalable approximate inverse are different questions.
 
-Can an arbitrary neural proposal reach an accepted state? Hold the trace fixed. Form $h_i=\sigma_i(d_i)$ and use the one reference factorization per subdomain to compute
+For an arbitrary neural proposal, hold the trace fixed. Form $h_i=\sigma_i(d_i)$ and use the one reference factorization per subdomain to compute
 
 ```math
 (G_i^\top G_i)w_i=G_i^\top h_i,\qquad
@@ -352,7 +352,7 @@ For a positive absolute budget $\delta$ first stop if $`\|v\|+\|g\|\le\delta`$. 
 
 For a positive radius $a$, set $P_a(z)=z$ when $`\|z\|\le a`$ and $`P_a(z)=az/\|z\|`$ otherwise. The residual $z-P_a(z)$ has nonpositive pairing with $y-P_a(z)$ for every point $y$ in the ball. Apply this normal inequality twice with the two outputs as comparison points and add. The result $`\|\Delta P_a\|^2\le\langle\Delta z,\Delta P_a\rangle`$ passes to stacks with different radii. [RadialLaw.centered_blocks](#radiallaw-graph) gives the centered estimate for $(m-r)z+2r P_a(z)$. It permits a change of branch and a change of direction in the same increment. This is a memoryless constitutive example. A path-dependent plastic return map would need an evolution law and extra state estimates.
 
-### Which accelerated steps are safe
+### Acceptance test for accelerated steps
 
 In normalized coordinates an accelerator proposes $s$ and the next point is $y'=y-s$. Fix $c/m\le\theta<1$. Two tests have different costs.
 
@@ -423,7 +423,7 @@ The numerical least-squares solve uses a relative singular cutoff of $10^{-8}$. 
 
 Neural columns aggregate **96** runs and classical harmonic transport aggregates **32**. Compare policies within a column. Rechecking rejected 10 of 606 learned trials, including terminal trials in the denominator. The prior test accepted no full extrapolations. Unguarded performance on these loads gives no convergence guarantee.
 
-### Does the network save work?
+### Cost of the neural prediction and correction
 
 The harmonic lift $H_i x$ is available from the same reference operator used for repair. Train a correction about this lift instead of the straight interpolation. At $n=32$ the median of the three held-out seed medians drops from 0.05001 to 0.03290 on smooth traces and from 2.31649 to 0.17387 on rough traces. The latter use amplitudes proportional to $k^{-0.65}$ through mode 19, clipped to $n-1$. On the original 96 runs, rechecked harmonic-lift predictions use 699 updates and 2,411 checks, just below $3\times816$ checks for the classical baseline.
 
@@ -456,7 +456,7 @@ The results separate the effect of the accelerator from that of the initializer.
 
 **Figure 6.** The section at $z=2$ samples 15,385 points in each subdomain, slightly inside the faceted walls. The first two panels share a displacement scale. The third uses the norm of the vector difference. The hybrid reconstruction combines the learned inner nodal field with an outer Dirichlet FE solve at the final iterate. No averaging across the seam is used. The lower panels follow the iterations themselves.
 
-### Which model and which solve?
+### Network and finite element models for the tube
 
 We use [Wang, Gupta, Ruan and Goswami, Sections 2 and 3.4, Case 5](https://arxiv.org/html/2606.08796) and the [published inner and outer tube meshes and DeepONet weights at a fixed revision](https://github.com/Centrum-IntelliPhysics/Time-Marching-Non-overlapping-Neural-operator-FE-Coupling/tree/c912947b9d9f2d143494ee281e9e367567b8a6fc/Non_overlapping_cylinder_3D). This part evaluates an existing checkpoint. It is independent of our six strip training runs. We implement our own numerical comparison for the static configuration. These measurements describe our discretization, input ordering, traction integration and iteration. They should not be attributed to the paper.
 
@@ -474,7 +474,7 @@ t_i=(2\mu\varepsilon+\lambda\operatorname{tr}(\varepsilon)I)n_i,
 
 Here $M_\Gamma$ integrates the nodal traction interpolant in the tied calculation. The sign sends the opposite load to the outer subdomain. At the P2 reference displacement the relative force discrepancy is 0.18751. Reversing the sign would give 1.98988. This comparison tests the assembled reaction directly.
 
-### Does the fixed point satisfy the FE equations?
+### Finite element residual at the coupled fixed point
 
 Let $T(x)$ denote the returned exterior trace. We track $`\|T(x)-x\|_2/\|x_*\|_2`$ and $`\|x-x_*\|_2/\|x_*\|_2`$, where $`x_*`$ is the tied FE reference for the given degree. This normalization deliberately uses the known reference for diagnosis. At exit, impose the same candidate $x$ on both FE subdomains, recompute their Dirichlet reactions on free components and report
 
@@ -506,7 +506,7 @@ There are 4,000 shared vertex locations and 15,741 matched P2 locations, but **n
 
 The smooth reference is almost insensitive to this choice. The deliberately oscillatory probe is highly sensitive. The transfer change does not remove the much larger hybrid force discrepancy on this load.
 
-### What the sensor ordering hides
+### Dependence on sensor ordering
 
 We checked the independent NumPy trunk derivative against centred differences and a separate PyTorch differentiation. For the latter, relative displacement and traction discrepancies are $1.70\times10^{-15}$ and $1.43\times10^{-14}$ in float64, and $8.75\times10^{-7}$ and $8.83\times10^{-6}$ in float32.
 
@@ -522,7 +522,7 @@ As an alternative use of the network, enforce the prescribed values again and ru
 
 ## Literature and scope
 
-This investigation followed the earlier [interface results](../Interfaces/README.md) into three distinct questions. Which norm makes a subdomain solver stable? Which trace information survives transfer? Which residual can be trusted after replacing a solve? The references below motivate these questions. Their original settings and the claims checked here are kept separate.
+The sources below address stability in the subdomain norm, information loss in trace transfer and residual tests for approximate solvers. Each entry specifies how the published hypotheses compare with the [interface results](../Interfaces/README.md) used here.
 
 | Topic | Reference and location | Relation to this study |
 | --- | --- | --- |

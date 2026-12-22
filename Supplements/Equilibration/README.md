@@ -1,14 +1,14 @@
 # Equilibrated forces and displacement jumps
 
-[Lean-DDM](../../README.md) · [Theory](#what-the-two-fields-certify) · [Finite elements](#three-vector-elasticity-tests) · [Convergence](#a-computable-convergence-condition) · [Replay](#reproduce-the-checks) · [Lean source](#lean-source)
+[Lean-DDM](../../README.md) · [Theory](#error-bounds-for-the-two-fields) · [Finite elements](#three-vector-elasticity-tests) · [Convergence](#a-computable-convergence-condition) · [Replay](#reproduce-the-checks) · [Lean source](#lean-source)
 
-**What can a solver check without a monolithic solve?** Compute one continuous displacement $w$ and one locally equilibrated field $z$. Their squared energy distance pays for both errors. The gap can certify a small energy error while a floating piece still sits in the wrong position. The distance to continuity measures that missing information.
+Given a continuous displacement $w$ and a locally equilibrated field $z$, their squared energy distance bounds both errors without a monolithic solve. A floating subdomain can still undergo a large rigid displacement at small energy cost.
 
 ![Horizontal displacements in monolithic and repaired layered plane strain, their signed difference and three convergence histories with energy brackets](elasticity.svg)
 
-**Reading the figure.** The two displacement panels share one scale. Dark dashed lines locate the interfaces. Panel (c) subtracts (a) from (b) on the original mesh. The bottom panels bound the energy error of the *equilibrated* field, before the nearest-point repair used in (b). Shading marks the interval between the two computable bounds at the sampled steps. The layered 2D example has a visibly wider upper bound. All six panels use exact nodal calculations rounded only when plotting. See [the experiment](#three-vector-elasticity-tests).
+The two displacement panels share one scale. Dark dashed lines locate the interfaces. Panel (c) subtracts (a) from (b) on the original mesh. The bottom panels bound the energy error of the *equilibrated* field, before the nearest-point repair used in (b). Shading marks the interval between the two computable bounds at the sampled steps. The layered 2D example has a visibly wider upper bound. All six panels use exact nodal calculations rounded only when plotting. See [the experiment](#three-vector-elasticity-tests).
 
-## What the two fields certify
+## Error bounds for the two fields
 
 Work in finite real coordinates. $K=K^T\succeq0$ acts on all broken displacement degrees of freedom, $B$ measures oriented jumps, $f$ is the broken load and $g$ prescribes the jumps. Write $Q(x)=x^TKx$ without a factor of one half. The physical discrete equilibrium satisfies
 
@@ -45,7 +45,7 @@ Choose $w$ as the nearest feasible field to $v$. Add $`\beta\|v-w\|_2^2`$ to all
 
 **Negative control.** Translate a floating strip by one unit along $x$ starting from equilibrium. This preserves its force equations and gives zero energy error. In each 2D mesh below $`\|Bv\|_2^2=3`$. Replacing $B$ by the stack of $B$ and $2B$ raises this value to $15$ while the squared nearest displacement correction stays $3/2$. In 3D the three corresponding values are $4,20,2$. The general witness is `rigid_witness`. If the structure is globally unanchored, a common rigid motion is intrinsically undetectable by this test.
 
-### What a zero projected jump means
+## Zero projected jump
 
 Project $Bz-g$ orthogonally onto $\ker C^T$, obtaining $d$. Then $`d^T(Bz-g)=\|d\|_2^2`$. Adding any local rigid mode leaves $d$ unchanged. The part removed is $Ct$, so subtract $Zt$ from $z$ to leave precisely the jump $d$. For balanced $z$ and a solution $u$,
 

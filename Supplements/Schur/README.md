@@ -1,8 +1,8 @@
 # Choosing weights for Schur residual bounds
 
-[Project overview](../../README.md) · [Original Schur model](../../Proofs.md#when-local-stiffness-matrices-are-singular) · [Shared weights](#one-set-of-trace-weights-is-enough) · [Four-piece family](#recovering-the-curvature-and-the-sharp-weight) · [Stopping test](#one-stopping-constant-from-the-stiffness) · [Replay](#reproduce-the-results)
+[Project overview](../../README.md) · [Original Schur model](../../Proofs.md#singular-subdomain-stiffness-matrices) · [Shared weights](#one-set-of-trace-weights-is-enough) · [Four-piece family](#recovering-the-curvature-and-the-sharp-weight) · [Stopping test](#one-stopping-constant-from-the-stiffness) · [Replay](#reproduce-the-results)
 
-**Question.** A subdomain solver can report small interface reactions while its internal equations remain out of balance. How do we choose weights for both residuals, and how can we tell when a local certificate is impossible?
+Small interface reactions can coexist with large interior residuals. A weighted bound must account for both, and some systems admit no choice of local weights with the required properties.
 
 The first result is a feasibility test for arbitrary finite real symmetric blocks with shared trace coordinates. The second gives a sharp stopping test for a specified family of four-piece chains. The [Lean modules](#substructures-source) prove the statements over exact arithmetic. The [independent SymPy implementation](#exact-numerical-checks) returns checkable weights or counterexamples on rational inputs.
 

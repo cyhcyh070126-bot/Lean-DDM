@@ -1,6 +1,6 @@
 # Finite termination and error bounds for displacement and stress
 
-[Lean-DDM](../../README.md) · [Finite termination](#why-the-projected-iteration-terminates) · [Output bounds](#three-tests-for-one-output) · [Overlap](#how-the-patch-solves-also-define-an-iteration) · [Replay](#replay-from-the-markdown)
+[Lean-DDM](../../README.md) · [Finite termination](#finite-termination-of-the-projected-iteration) · [Output bounds](#three-tests-for-one-output) · [Overlap](#iteration-induced-by-the-patch-solves) · [Replay](#replay-from-the-markdown)
 
 A solver can certify one requested output before it has recovered the entire discrete solution. On the layered plane strain mesh below, three tests first certify the same two outputs at steps **3, 4 and 6**. They require different auxiliary solves. The step counts alone do not measure cost.
 
@@ -8,9 +8,9 @@ A solver can certify one requested output before it has recovered the entire dis
 
 **Read the plot vertically.** Each solid, dashed or dash-dotted curve is an upper bound on the absolute error of the same candidate in that panel. The dotted curve uses the independently assembled reference. The shaded region is the absolute tolerance $0.01$. At step 6 all plotted quantities vanish exactly and cannot appear on the logarithmic axis. A point above the shaded region on an upper-bound curve is inconclusive by itself.
 
-## Why the projected iteration terminates
+## Finite termination of the projected iteration
 
-Use the [saddle system and notation from the elasticity chapter](../Equilibration/README.md#what-the-two-fields-certify). Work in exact finite real arithmetic. The broken stiffness $K$ is symmetric positive semidefinite, $B$ is rectangular and $Z$ spans $\ker K$ exactly. Assume $g\in\operatorname{im}B$ and $f\perp\ker K\cap\ker B$. The discrete reference satisfies
+Use the [saddle system and notation from the elasticity chapter](../Equilibration/README.md#error-bounds-for-the-two-fields). Work in exact finite real arithmetic. The broken stiffness $K$ is symmetric positive semidefinite, $B$ is rectangular and $Z$ spans $\ker K$ exactly. Assume $g\in\operatorname{im}B$ and $f\perp\ker K\cap\ker B$. The discrete reference satisfies
 
 ```math
 Ku+B^T\lambda=f,\qquad Bu=g,\qquad Q(x)=x^TKx .
@@ -31,7 +31,7 @@ A state contains a multiplier $\mu$, a Neumann representative $z$ with $Kz+B^T\m
 
 The response equation survives the linear combination. Old directions do no work on the current jump, so $`p^T(Bz-g)=\|d\|_2^2`$. This is positive at a nonterminal state, forcing $Q(y)>0$. Old jump pairings remain zero by conjugacy. The new one vanishes by the step formula. The energy falls by $`\|d\|_2^4/Q(y)`$ (`new_direction`, `after_step`, `strict_drop`).
 
-**What does the history buy?** At the *same* start, let $E_{\rm SD}$ and $E_{\rm CD}$ denote the next squared energy errors from the raw and orthogonalized directions. Orthogonality gives $Q(v)=Q(y)+Q(v-y)$. The checked comparison is
+For a common starting point, let $E_{\rm SD}$ and $E_{\rm CD}$ denote the next squared energy errors from the raw and orthogonalized directions. Orthogonality gives $Q(v)=Q(y)+Q(v-y)$. The checked comparison is
 
 ```math
 E_{\rm SD}-E_{\rm CD}=
@@ -303,7 +303,7 @@ For any verified $|J(u)-m|\le h$, any supplied scalar $s$ and a fixed tolerance 
 
 These implications are `bracket`, `accept`, `reject`, `certified_output` and `patch_decision`. A neural operator could supply $s$. Certification still requires the actual discrete equations and independent bounds above. The numerical experiment uses finite element fields and a deliberately biased control. It trains no model.
 
-## How the patch solves also define an iteration
+## Iteration induced by the patch solves
 
 Assume in addition $BP=0$, $C>0$ and $Q(Pi)\le LQ_M(i)$ for all patch coordinates. The last inequality follows from $LM-P^TKP\succeq0$ (`patch_upper`). The same stable decomposition gives $Q(e)\le C Q_M(i)$ (`patch_lower`). Update $w'=w+\alpha Pi$ and preserve the jump constraint. Since $e^TKPi=Q_M(i)$,
 
@@ -313,7 +313,7 @@ Q(u-w')\le\left(1-\frac{\alpha(2-L\alpha)}{C}\right)Q(u-w).
 
 For $0<\alpha(2-L\alpha)\le C$, `additive_limit` proves the geometric estimate at every step and convergence in energy. These assertions hold for any sequence satisfying the displayed local solves and update. Solvability for arbitrary singular local metrics is not assumed automatically.
 
-## What happened on the layered mesh
+## Layered mesh results
 
 Use the 2D case with Lamé coefficients $(1,50,2)$ in strip order, the [same loading and P1 mesh](../Equilibration/README.md#three-vector-elasticity-tests) and absolute tolerance $1/100$. Check two outputs.
 

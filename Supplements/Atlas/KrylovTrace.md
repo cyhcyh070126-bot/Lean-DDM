@@ -4,7 +4,7 @@
 
 Consider a one-dimensional Poisson stiffness matrix with four interior nodes, homogeneous Dirichlet boundary conditions and unit element stiffness. The calculation uses the exact discrete matrix. It starts after finite element assembly.
 
-## What restriction preserves
+## Krylov spaces under restriction
 
 Use $A$ for the **left-preconditioned** full operator, $R$ for restriction, $P$ for injection and $B=RAP$. If $RA=BR$, induction gives $RA^jr=B^jRr$. Taking finite linear spans proves
 
@@ -459,7 +459,7 @@ theorem step_limit : Tendsto (fun m => stepSize m (ratio m) / stepSize m 1)
 end DDM.KrylovTrace.Family
 ```
 
-## Does the discrepancy disappear on larger grids?
+## Persistence of the discrepancy on larger grids
 
 Keep two shared interior nodes and increase the number of unknowns to $2m$ with $m\ge 2$. Use the same tridiagonal matrix up to a common scalar stiffness factor. The patches are $1,\ldots,m+1$ and $m,\ldots,2m$. Keep the left and right halves, respectively. The transfer nodes are $m-1$ and $m+2$. Use a left-preconditioned right-hand side $r$ equal to one at those two nodes and zero elsewhere.
 

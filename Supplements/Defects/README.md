@@ -1,12 +1,12 @@
 # Reliable output bounds with unfinished local corrections
 
-The [previous counterexample](../Inexact/README.md#a-two-dimensional-counterexample) showed that one good conjugate gradient step can enlarge a particular error interval. Here we ask how to compute the interval when its auxiliary solve is also unfinished, how to refine the interval without losing earlier decisions, and how much to allow for a force error.
+A [conjugate gradient step](../Inexact/README.md#a-two-dimensional-counterexample) can reduce the energy error and widen a residual interval. With an incomplete auxiliary solve, the interval must also account for the remaining correction residual and any error in the applied force.
 
-On the layered elasticity mesh, correcting the residual for **one inner iteration** was enough to certify both outputs after two initial patch iterations. A separate test exposed a limitation. Sharing search directions preserved all earlier bounds but made too little progress. Making the directions conjugate in the quadratic form of the estimator restored finite recovery under explicit spanning conditions.
+On the layered elasticity mesh, two initial patch iterations and one residual correction certified both outputs. Sharing search directions preserved the earlier bounds but gave little further improvement. Under the stated spanning conditions, conjugacy in the estimator's quadratic form restored finite recovery.
 
-[Recursive bound](#what-to-do-with-an-unfinished-correction) · [Step selection](#how-to-choose-the-two-step-lengths) · [Finite recovery](#why-conjugacy-helps) · [Force uncertainty](#how-much-to-allow-for-a-force-error) · [Experiments](#checks-on-one-elasticity-mesh) · [Proof graph](#proof-dependencies) · [Reproduction](#replay-from-the-markdown)
+[Recursive bound](#bounds-with-an-incomplete-correction) · [Step selection](#choice-of-the-two-step-lengths) · [Finite recovery](#conjugate-search-directions) · [Force uncertainty](#allowance-for-errors-in-the-applied-force) · [Experiments](#checks-on-one-elasticity-mesh) · [Proof graph](#proof-dependencies) · [Reproduction](#replay-from-the-markdown)
 
-## What to do with an unfinished correction
+## Bounds with an incomplete correction
 
 ### Discrete problem
 
@@ -77,7 +77,7 @@ Useful consistency checks follow.
 
 **A check on omission.** Let $K=M=4$, $P=C=1$, $W=2$, terminal metric $N=1$, $p=q=4$ and $w=a=0$, with no active jump. Use $i=j=1/2$ and inner trials $h=l=1/4$. Omitting the final residual contribution produces $[0,31/8]$, which misses the true output $4$. Adding the terminal work restores $[0,49/8]$. This scalar calculation is an exact Python regression test.
 
-## How to choose the two step lengths
+## Choice of the two step lengths
 
 In this section the comparison solve is exact. Assume $0\prec W\preceq M$. For one primal and one adjoint trial maintain
 
@@ -112,7 +112,7 @@ The matrix difference has rank at most one. Thus `rank_one`, `line_interval` and
 
 One sweep uses $v=h$ for both responses, refreshes both, then takes the **new** adjoint correction as the second shared direction. Assume $M\preceq D W$ with $D\ge1$ and pick a comparison parameter $\omega$ such that $\eta=\omega(2-D\omega)>0$. Let $`e_p=A-Q_M(i_*)`$ and $`e_q=H-Q_M(j_*)`$.
 
-The first shared step is at least as good for the primal cost as the earlier [fixed damping rule](../Inexact/README.md#when-every-new-interval-fits-inside-the-last) applied with $\omega$. It cannot increase the adjoint cost. The second step reverses the roles. Hence both excesses are nonnegative and contract by a factor no larger than $1-\eta$ per sweep. Domination of the exact Gram matrix gives
+The first shared step is at least as good for the primal cost as the earlier [fixed damping rule](../Inexact/README.md#conditions-for-nested-intervals) applied with $\omega$. It cannot increase the adjoint cost. The second step reverses the roles. Hence both excesses are nonnegative and contract by a factor no larger than $1-\eta$ per sweep. Domination of the exact Gram matrix gives
 
 ```math
 (F-i_*^TMj_*)^2\le e_p e_q .
@@ -120,7 +120,7 @@ The first shared step is at least as good for the primal cost as the earlier [fi
 
 The center and radius therefore tend to the exact patch center and radius (`interval_limit`). These limits still reflect the current outer error. Neither $D$ nor $\omega$ is needed to execute the two line minimizations. This convergence theorem concerns the specified sweep, while the finite experiment below uses a separate list of directions.
 
-## Why conjugacy helps
+## Conjugate search directions
 
 A second strategy preserves earlier line minima. Put $b_v=W^{-1}Mv$ and define the symmetric bilinear form
 
@@ -132,7 +132,7 @@ T(r,v)=r^T\Delta b_v
 
 Its diagonal equals $\gamma$. The slope on an earlier direction $r$ changes by $-\alpha T(r,v)$ in the primal step. The adjoint calculation uses $\beta$ in place of $\alpha$. If $T(r,v)=0$, both old minima persist.
 
-**Finite recovery.** Assume the ordered list is pairwise conjugate for $T$ and separates vectors, meaning that $v^Tx=0$ for every listed $v$ implies $x=0$. Assume both local equations have solutions. Induction over the list gives zero final slopes on all its entries. Consequently $\Delta h=\Delta l=0$. The [cost identity](../Inexact/README.md#when-every-new-interval-fits-inside-the-last)
+**Finite recovery.** Assume the ordered list is pairwise conjugate for $T$ and separates vectors, meaning that $v^Tx=0$ for every listed $v$ implies $x=0$. Assume both local equations have solutions. Induction over the list gives zero final slopes on all its entries. Consequently $\Delta h=\Delta l=0$. The [cost identity](../Inexact/README.md#conditions-for-nested-intervals)
 
 ```math
 Q_\Delta(h)=e_p+Q_M(i+h-i_*)
@@ -140,7 +140,7 @@ Q_\Delta(h)=e_p+Q_M(i+h-i_*)
 
 forces $e_p=0$, and likewise $e_q=0$. The cross bound then recovers $F$ exactly. `ConjugateCertificate.exact_pair` proves equality of all three certificate entries. This argument tolerates singular $\Delta$. It does not imply the raw trials solve the local equations in that case. Only the example constructs a basis, with independent exact arithmetic checks for conjugacy and rank.
 
-## How much to allow for a force error
+## Allowance for errors in the applied force
 
 Let $p$ now denote the **available** primal load and $p+e$ the actual projected load. Keep $q$ exact. Suppose $G$ is valid for the available pair and
 
@@ -177,7 +177,7 @@ For an outer update require $BP=0$. Given patch increment $v$, the following is 
 
 ## Checks on one elasticity mesh
 
-The [layered plane strain mesh](../Inexact/README.md#what-the-mesh-shows) has twelve linear triangles, three material strips, two overlapping patches with 12 free coordinates each, and $C=32$. We freeze the feasible primal and matching adjoint fields at projected interface step four. The two outputs are vertical displacement at $(3,1)$ and $\sigma_{xx}$ on the triangle $(2,0),(3,0),(3,1)$. Each candidate $s_0=\ell^Tw$ has absolute tolerance $0.01$ in its own model units. Its reference error stays fixed during all tests. The figures show **upper bounds on the absolute error** of this candidate, including the distance from the interval center.
+The [layered plane strain mesh](../Inexact/README.md#results-on-the-elasticity-mesh) has twelve linear triangles, three material strips, two overlapping patches with 12 free coordinates each, and $C=32$. We freeze the feasible primal and matching adjoint fields at projected interface step four. The two outputs are vertical displacement at $(3,1)$ and $\sigma_{xx}$ on the triangle $(2,0),(3,0),(3,1)$. Each candidate $s_0=\ell^Tw$ has absolute tolerance $0.01$ in its own model units. Its reference error stays fixed during all tests. The figures show **upper bounds on the absolute error** of this candidate, including the distance from the interval center.
 
 ### Three choices of directions
 

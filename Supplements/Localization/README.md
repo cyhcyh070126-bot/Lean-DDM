@@ -1,8 +1,8 @@
 # Local changes in quadratic trace transfer
 
-[Lean-DDM](../../README.md) · [Earlier cell estimates](../Refinement/README.md#what-goes-wrong-on-opposite-diagonals) · [Numerical checks](#numerical-checks) · [Replay](#replay-and-dependencies) · [Lean sources](#formal-inventory)
+[Lean-DDM](../../README.md) · [Earlier cell estimates](../Refinement/README.md#opposite-diagonals-on-matching-nodes) · [Numerical checks](#numerical-checks) · [Replay](#replay-and-dependencies) · [Lean sources](#formal-inventory)
 
-Can an interface projection lose a mode when only a few cells change? Two calculations answer different versions of that question. A run length bound applies to an entire family of meshes. A Schur reduction gives the exact finite-dimensional answer for one chosen layout.
+A bound on the length of runs of modified cells controls trace transfer across a family of meshes. For a fixed layout, Schur reduction gives an exact test for loss of a mode.
 
 | Question | Result | Lean entry point |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ Can an interface projection lose a mode when only a few cells change? Two calcul
 | Does the computed threshold characterize the original cell inequalities? | Yes, for a covered free-node map with changes confined to the retained nodes. | [DiagonalPatch.sharp](#diagonalpatch-graph) |
 | Is the least squared gain attained, including at zero? | Yes, in positive dimension. It is the smallest real root of the Gram determinant. | [LeastMode.smallest_root](#leastmode-graph) |
 
-## Why the length of a run matters
+## Dependence on the run length
 
 Consider $l$ columns and $n$ rows of equal square cells. On the target, each square has the rising diagonal. The source either keeps it or uses the other diagonal. Continuous piecewise quadratics have the same nine nodal positions per cell in both orientations. Clamp the trace at the two horizontal ends, including the edge midpoints. The two vertical sides remain free. Common cell area factors cancel in the norm ratio.
 

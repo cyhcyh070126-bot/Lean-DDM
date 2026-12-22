@@ -1,10 +1,10 @@
-# Can a better local solve give a worse error bound?
+# Conjugate gradient steps and nonmonotone output bounds
 
-**Yes.** The first conjugate gradient step can cut the squared energy error to less than a third of its initial value while the width of a valid output interval grows by an arbitrarily large factor. This holds for a specific residual-based interval on a family of two-dimensional systems. The condition number varies across the family.
+On a family of two-dimensional systems with varying condition number, the first conjugate gradient step reduces the squared energy error to less than a third of its initial value. The width of the residual interval considered here can grow by an arbitrarily large factor in that same step.
 
-On a separate elasticity example, **three local PCG steps** suffice to accept two outputs at a fixed outer iterate. We use two safeguards. Keep the intersection of all valid intervals for one fixed target. Before committing an outer displacement update, measure its true energy decrease. Both safeguards have Lean proofs.
+In a separate elasticity example, three local PCG steps certify two outputs at a fixed outer iterate. We intersect the valid intervals for each fixed target and check the actual energy decrease before accepting an outer displacement update. Lean proofs cover both procedures.
 
-[Discrete outputs](#a-bound-with-unfinished-patch-solves) · [Local iteration](#when-every-new-interval-fits-inside-the-last) · [Counterexample](#a-two-dimensional-counterexample) · [Outer iteration](#which-outer-step-to-take) · [Experiments](#what-the-mesh-shows) · [Sources](#sources-and-scope) · [Reproduction](#replay-from-the-markdown)
+[Discrete outputs](#a-bound-with-unfinished-patch-solves) · [Local iteration](#conditions-for-nested-intervals) · [Counterexample](#a-two-dimensional-counterexample) · [Outer iteration](#choice-of-the-outer-step) · [Experiments](#results-on-the-elasticity-mesh) · [Sources](#sources-and-scope) · [Reproduction](#replay-from-the-markdown)
 
 ## A bound with unfinished patch solves
 
@@ -23,7 +23,7 @@ Bx=0\quad\Longrightarrow\quad
 \exists y,\quad Py=x,\quad Q_M(y)\le C Q_K(x).
 ```
 
-This is [the earlier patch hypothesis](../Acceleration/README.md#how-the-patch-solves-also-define-an-iteration). The output proof only needs a stable representation of the error. The outer update below also requires $BP=0$.
+This is [the earlier patch hypothesis](../Acceleration/README.md#iteration-induced-by-the-patch-solves). The output proof only needs a stable representation of the error. The outer update below also requires $BP=0$.
 
 Define the corrected output and the two **current** patch loads
 
@@ -75,7 +75,7 @@ The right side is nonnegative for every $y$, including $y=0$. The identity with 
 
 A nonnegative quadratic has nonpositive discriminant. If $H=0$, the linear coefficient must vanish. This proves the stated bound including the degenerate case. The signed cross term moves the midpoint. Setting $Mi=p$, $Mj=q$ and both corrections to zero recovers the earlier interval exactly by `exact_recovery`.
 
-## When every new interval fits inside the last
+## Conditions for nested intervals
 
 Hold the outer fields and both loads fixed. Assume $M\preceq D W$, $D\ge1$. Refine both trials with **the same** damping $\alpha$ and refresh both corrections. Set $\eta=\alpha(2-D\alpha)\ge0$.
 
@@ -103,7 +103,7 @@ Thus the full interval nests. `decision_monotone` proves that a certified accept
 
 ## A two-dimensional counterexample
 
-Does exact line minimization suffice for nested bounds? Take one patch and no active jump constraint. For $m\ge2$ put
+Exact line minimization alone need not give nested intervals. Consider one patch with no active jump constraint. For $m\ge2$ put
 
 ```math
 \begin{gathered}K=M=\operatorname{diag}(2,m^2),\quad W=P=I,\\[2pt]
@@ -146,7 +146,7 @@ U_{n+1}=\min(U_n,d_{n+1}+r_{n+1}).
 
 By induction, membership equals membership in every interval so far (`running_iff`). Each update can only tighten the endpoints (`running_tightens`). If every interval contains $x$, their intersection contains $x$. For any fixed prediction $s$, accept when $[L_n,U_n]\subseteq[s-\varepsilon,s+\varepsilon]$, reject when the closed intervals are disjoint, and otherwise continue (`running_decision`). There is no assumption of monotone raw bounds. Reset the intersection when the target changes. An empty intersection signals a failed premise or numerical error.
 
-## Which outer step to take
+## Choice of the outer step
 
 Assume $BP=0$, $Bw=g$, and $P^TKP\preceq L W$. Use $p=P^T(f-Kw)$ at the current outer state and let $v$ be **any** proposed patch increment. With $E(w)=Q_K(u-w)$, expansion and equilibrium give
 
@@ -173,9 +173,9 @@ Bw_n=g,\qquad E(w_n)\le(1-\theta)^n E(w_0),\qquad E(w_n)\longrightarrow0.
 
 These are squared energy estimates. Recovering displacement convergence requires control of the kernel on the feasible error space. Both policies require fresh true work and stiffness products. A learned proposer could supply $v$ after a feasible lift. The example uses deterministic proposals and makes no inference about training, runtime savings, or the accuracy of a neural operator.
 
-## What the mesh shows
+## Results on the elasticity mesh
 
-We reuse the [plane strain assembly](../Equilibration/README.md) and [projected interface states](../Acceleration/README.md#what-happened-on-the-layered-mesh). The strip $[0,3]\times[0,2]$ has a left clamp, right traction $(1,1/3)$ and twelve linear triangles. Across the three unit strips the Lamé pairs have $\lambda=\mu$ equal to $1,50,2$. There are 18 free assembled coordinates and 30 broken coordinates. The monitored outputs are vertical displacement at $(3,1)$ and the constant $\sigma_{xx}$ on the triangle with vertices $(2,0),(3,0),(3,1)$. Each uses a separate absolute tolerance of $0.01$ in its own model units.
+We reuse the [plane strain assembly](../Equilibration/README.md) and [projected interface states](../Acceleration/README.md#layered-mesh-results). The strip $[0,3]\times[0,2]$ has a left clamp, right traction $(1,1/3)$ and twelve linear triangles. Across the three unit strips the Lamé pairs have $\lambda=\mu$ equal to $1,50,2$. There are 18 free assembled coordinates and 30 broken coordinates. The monitored outputs are vertical displacement at $(3,1)$ and the constant $\sigma_{xx}$ on the triangle with vertices $(2,0),(3,0),(3,1)$. Each uses a separate absolute tolerance of $0.01$ in its own model units.
 
 ### Constants checked on this mesh
 

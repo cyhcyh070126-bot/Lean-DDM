@@ -1,10 +1,10 @@
-# From a predicted stress field to a reliable Schwarz step
+# Discrete stress recovery and Schwarz iteration
 
-A subdomain can return the exact discrete element stress and still send the wrong force to its neighbor. On a two-edge interface, the choice of transfer alone changes the equilibrium trace by **12.78%**. A different failure occurs with approximate fields. An iteration can have an almost vanishing update while the field remains inaccurate.
+On a two-edge interface, changing the transfer rule alone shifts the equilibrium trace by 12.78%, even with exact element stresses. With approximate fields, a further error can persist after the interface update has nearly vanished.
 
-This chapter derives a signed reaction from discrete virtual work, constructs a computable bound on the error in the reconstructed displacement and uses it to screen both a learned response and an accelerated trial. The reference is the **monolithic discrete solution on the same mesh**. All five Lean modules are included below.
+Discrete virtual work gives the signed reaction. We use a bound on the reconstructed displacement error to test learned responses and accelerated trials against the monolithic discrete solution on the same mesh. The five Lean modules appear below.
 
-[Transfer obstruction](#a-trace-mode-that-edge-averaging-misses) · [Energy identity](#a-certificate-for-the-reconstructed-field) · [Guarded iteration](#when-to-replace-a-prediction) · [IQN-ILS](#testing-an-accelerated-trace) · [Experiment](#an-elasticity-experiment-with-two-independent-assemblies) · [Proof graph](#proof-dependencies) · [Replay](#reproduce-the-results) · [Main study](../../README.md)
+[Transfer obstruction](#a-trace-mode-that-edge-averaging-misses) · [Energy identity](#a-certificate-for-the-reconstructed-field) · [Guarded iteration](#acceptance-test-for-a-predicted-reaction) · [IQN-ILS](#testing-an-accelerated-trace) · [Experiment](#an-elasticity-experiment-with-two-independent-assemblies) · [Proof graph](#proof-dependencies) · [Replay](#reproduce-the-results) · [Main study](../../README.md)
 
 ![One common mesh and scale for global FE, face transfer, a learned response and a guarded accelerated solution](fields.svg)
 
@@ -91,7 +91,7 @@ E=Q_{N+D}(e),\qquad W=E+Q_C(G(u-Hx)),\qquad E\le W\le U.
 
 $W$ measures the full displacement error squared in the discrete energy with the exterior recovered exactly. **Stopping at $U\le\varepsilon^2$ controls both errors.** Evaluation uses $N$, the right solve, finite element strain and work operations, a stress repair and the proposed fields. It does not require the exact left response at the candidate trace. A bound on pointwise stress, a continuum error estimate or a generalization result for a neural operator would require additional analysis.
 
-## When to replace a prediction
+## Acceptance test for a predicted reaction
 
 Assume a certified comparison $Q_D(y)\le\kappa Q_N(y)$ for every trace $y$. The vector $t=N^{-1}(r(p)-Dx)$ is a **proof variable**. It is unavailable during selection. Harmonicity, symmetry and the work identity give
 
@@ -150,7 +150,7 @@ The domain is $[0,4]\times[0,2]$ with both vertical ends clamped, free top and b
 
 The subdomain assembly uses affine basis coefficients and exact static condensation. An independent global assembly uses coordinate differences, global node indices and a direct solve. Its solution is computed **after** all the iteration histories. The audit checks the assembled equilibrium, energy identities, selected and rejected candidates, contraction of each guarded update and the first successful test with rational arithmetic. It also checks positive pivots and exact LDL factorizations, including $2N-D\succ0$. An attempted comparison with $\kappa=1.5$ failed the positivity test. The reported runs use $\kappa=2$, $\eta=1/3$, $\tau=1/18$, $\omega=8/27$, $K=57/8$ and $\varepsilon=10^{-6}$.
 
-### What was fitted
+## Training data and fitted model
 
 The input consists of the six trace displacements. The output contains six interior displacement components and three physical stress components on each of the eight left triangles. For each seed the script generates 1,024 independent uniform traces on $[-1,1]^6$ for training and another 512 for testing. Targets come from static left FE responses. Nine blocks use independent frozen Gaussian input weights with standard deviation 0.24, 64 tanh features per block and least-squares readouts. One block predicts displacements and eight predict stresses. The model is a fixed-mesh supervised regression with no physics penalty. The earlier [seven-output reaction model](../../Experiments/trace_operator.py) and the PI-DeepONet in the cited paper have different targets.
 
@@ -164,7 +164,7 @@ The test metric is the Frobenius norm of the batch error divided by the norm of 
 
 The initial reference is the zero state. With a moving reference, each exact fallback stores the current trace and both exact fields. Further proposals add the difference of the two network outputs to these fields, converting the stress increment to strain coordinates and projecting it to equilibrium. The fixed-reference control always uses zero. The readouts and secant solve run in floating point. Proposed field differences and noninitial secant traces are rounded to multiples of $2^{-36}$ **before** checking. All ensuing tests on those values are exact. Different linear algebra libraries can produce different proposals.
 
-### What happened at the first stop
+## Errors at the first stopping step
 
 ![Step indicator, displacement error and certificate against iteration number on a shared vertical scale](stopping.svg)
 
@@ -200,7 +200,7 @@ At the unchecked stop $\sqrt V=9.751\times10^{-7}$ while the field error exceeds
 | [Guo and Haghighat, 2020, revised 2022, §3, Definition 3.1 and Proposition 3.3](https://arxiv.org/pdf/2010.09088#page=3) | Prior energy bounds for PINN solutions of elasticity use kinematically and statically admissible fields. The discrete stress repair here enforces equilibrium only against interior FE tests. It does not establish continuum stress admissibility. |
 | [Wang, Gupta, Ruan and Goswami, 2026, v1, §2.3, pp. 8–9, equations 26–27 and Algorithm 1](https://arxiv.org/pdf/2606.08796v1#page=8), [journal record](https://doi.org/10.1016/j.cma.2026.119365) | Boundary displacement input, field prediction, stress relaxation and traction transfer motivate the question. The model, relaxation, geometry and stopping test here differ. The negative control concerns only the specified edge assembly. |
 
-### What was verified
+## Scope of the proofs
 
 The comparison, matched step and projection arguments build on the repository's [matrix energy proof](../../DDM/MatrixEnergy.lean), [substructure algebra](../Schur/README.md) and [equilibration chapter](../Equilibration/README.md). The separate [multisecant analysis](../../DDM/Multisecant.lean) studies residuals of extrapolated updates. Here we evaluate a bound on the resulting trace directly. The proofs below combine them with a field-based decision and a trial acceptance test. The path obstruction follows from an elementary incidence cancellation. The source review gives context and identifies related work. Mathematical priority remains open.
 

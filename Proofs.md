@@ -1,13 +1,13 @@
-# Domain decomposition · Derivations and proofs
+# Domain decomposition methods and error estimates
 
 [Lean-DDM](README.md) · [Figures](docs/FIGURES.md) · [Proof paths](Supplements/Atlas/Paths.md) · [Full replay](Supplements/Atlas/README.md#rebuild-the-combined-environment)
 
-The first example follows three methods on one mesh. Later sections derive error bounds, give counterexamples and include the Lean sources for five modules. Expand the code blocks in each replay section to reproduce the calculations.
+The Poisson example compares three subdomain iterations on a common mesh. The derivations that follow relate interface residuals to errors in the reconstructed field. Five Lean modules appear in the replay sections, alongside the code for the numerical examples.
 
-- **Schwarz iteration** · [Fields](#three-reconstructions-against-one-global-solve) · [Rates](#when-the-sweep-counts-change) · [Stopping](#a-stopping-rule-that-accounts-for-overlap) · [Projections](#subspace-geometry-determines-the-schwarz-rate) · [Disk and square](#schwarz-on-a-disk-and-a-square)
-- **Transmission** · [Relaxation](#dirichletneumann-relaxation-across-a-material-interface) · [Singular stiffness](#when-local-stiffness-matrices-are-singular) · [FETI](#floating-subdomains-and-the-feti-projection) · [BDDC](#bddc-and-feti-dp-at-eigenvalue-one) · [Switching Robin conditions](#when-stable-robin-steps-become-unstable)
-- **Inexact solves** · [Learned reactions](#a-learned-reaction-on-the-same-poisson-problem) · [Interior errors](#what-the-interface-test-can-miss) · [Refinement](#what-survives-mesh-refinement) · [Nonmatching meshes](#nonlinear-coupling-on-nonmatching-meshes) · [Stress](#can-we-trust-a-predicted-stress-field)
-- **Preconditioning** · [Coarse functions](#what-one-coarse-function-changes) · [Many subdomains](#why-more-subdomains-need-a-coarse-solve) · [Inexact corrections](#when-approximate-local-solves-still-contract) · [Interface weights](#how-interface-weights-affect-three-solvers)
+- **Schwarz iteration** · [Fields](#three-reconstructions-against-one-global-solve) · [Rates](#dependence-of-sweep-counts-on-the-test-problem) · [Stopping](#a-stopping-rule-that-accounts-for-overlap) · [Projections](#subspace-geometry-determines-the-schwarz-rate) · [Disk and square](#schwarz-on-a-disk-and-a-square)
+- **Transmission** · [Relaxation](#dirichletneumann-relaxation-across-a-material-interface) · [Singular stiffness](#singular-subdomain-stiffness-matrices) · [FETI](#floating-subdomains-and-the-feti-projection) · [BDDC](#bddc-and-feti-dp-at-eigenvalue-one) · [Switching Robin conditions](#instability-under-changes-of-robin-parameters)
+- **Inexact solves** · [Learned reactions](#a-learned-reaction-on-the-same-poisson-problem) · [Interior errors](#interior-errors-missed-by-the-interface-residual) · [Refinement](#stability-under-mesh-refinement) · [Nonmatching meshes](#nonlinear-coupling-on-nonmatching-meshes) · [Stress](#force-errors-from-predicted-stresses)
+- **Preconditioning** · [Coarse functions](#effect-of-one-coarse-basis-function) · [Many subdomains](#dependence-on-the-number-of-subdomains) · [Inexact corrections](#contraction-with-approximate-local-solves) · [Interface weights](#interface-weights-in-three-solvers)
 - **Lean source blocks** · [Companion](#replaying-the-additional-proofs) · [Research](#replaying-the-transmission-proofs) · [Patches](#checking-the-many-subdomain-proof) · [ClassicalDD](#replaying-the-mesh-and-inexact-proofs) · [Averaging](#replaying-the-interface-weight-proofs)
 
 ## One Poisson problem on a common mesh
@@ -146,7 +146,7 @@ for name, rate in [('Schwarz', q**2), ('DN', .5+0*m),
 
 </details>
 
-## When the sweep counts change
+## Dependence of sweep counts on the test problem
 
 Two choices affect the comparison in Figure 2. Refining a grid can shrink the physical overlap. Changing the load can excite a mode that a fixed Robin impedance damps slowly. We vary each in turn.
 
@@ -235,7 +235,7 @@ for rough in [False,True]:
 
 ## A stopping rule that accounts for overlap
 
-**Continuous theorem.** We now change to exact harmonic subdomain solves. The bound below controls the larger local error. Figures 2–6 measured an error on a reconstructed grid field.
+**Harmonic subdomains.** For exact harmonic solves the following bound controls the larger of the two local errors. Figures 2–6 report the error in a single field reconstructed on the grid.
 
 For the Laplace equation on $[0,L]\times[0,H]$, let $0<b<a<L$ and prescribe continuous exterior values that agree at the corners. Start with a continuous trace at $x=a$ compatible with those values. [The rectangle theorem](DDM/Rectangle.lean#L96) constructs the iteration. Here $n=0$ denotes the first pair of solves, while Figure 3 counts completed sweeps from one.
 
@@ -318,7 +318,7 @@ Return to the **original load and the same 4,096 triangles** of Figure 1. We kee
 
 **Figure 8.** We freeze all three methods at update 27, when the FE–FE baseline first reaches the measured field tolerance. The first two columns share a linear scale. The right column uses one logarithmic scale for absolute nodal errors, displayed with a floor of $10^{-10}$. For seed 617 the three maxima are $8.05\times10^{-9}$, $1.33\times10^{-2}$ and $1.04\times10^{-8}$, respectively. The learned model supplies interface reactions only.
 
-### How to check the field without the reference solution
+### A field error bound without a reference solve
 
 For a common trace $t$, set $r=St-g$. With the interior equations solved exactly, the error relative to the full discrete solution is harmonic in each half and its interface values are $S^{-1}r$. The [block energy identity](DDM/Schur.lean#L46) therefore yields
 
@@ -333,7 +333,7 @@ E(t)=\max_i |U_i(t)-U_{h,i}|=\|S^{-1}r\|_\infty
 \le \underbrace{\|S^{-1}\|_\infty\|r\|_\infty}_{B(t)}.
 ```
 
-Here $`\|S^{-1}\|_\infty\approx5.910154`$. We precompute it as the largest absolute row sum of the inverse of the 31 × 31 interface matrix. A stop at $B(t)\le10^{-8}$ uses the **true FE residual**, without access to $U_h$. The discrete maximum principle is specific to this stencil. A different mesh or an inexact interior solve requires a separate argument. The computed bound uses ordinary floating point. [The supplement derives the comparison principle and an inexact-field bound](#what-the-interface-test-can-miss).
+Here $`\|S^{-1}\|_\infty\approx5.910154`$. We precompute it as the largest absolute row sum of the inverse of the 31 × 31 interface matrix. A stop at $B(t)\le10^{-8}$ uses the **true FE residual**, without access to $U_h$. The discrete maximum principle is specific to this stencil. A different mesh or an inexact interior solve requires a separate argument. The computed bound uses ordinary floating point. [The supplement derives the comparison principle and an inexact-field bound](#interior-errors-missed-by-the-interface-residual).
 
 ### A small learned update can conceal a persistent residual
 
@@ -535,7 +535,7 @@ Step 3 of [Theorem 5.7.16, p. 32 (1997)](https://people.orie.cornell.edu/aslewis
 
 Our [formal check](DDM/Obstruction.lean#L144) exhibits the missing vector $3u_6+u_5$ in the standard sequence basis. A [second check](DDM/Threshold.lean#L103) shows that the preceding pairwise conditions still allow failure for any prescribed sequence of correlation thresholds below one. The [proof notes](Blueprint/Obstruction.md) spell out the disputed equality and its scope.
 
-## What the interface test can miss
+## Interior errors missed by the interface residual
 
 The current DeepONet predicts a reaction. A model that also supplies the interior field changes what we have to check. Let $`K=\begin{pmatrix}A&B\\B^\top&D\end{pmatrix}`$ be a real symmetric positive definite stiffness matrix with exact solution $(u,v)$ for load $(f,g)$. Use a conforming trial field $(U,t)$. Define
 
@@ -566,11 +566,11 @@ Suppose $A$ has nonpositive off-diagonal entries, $B\le 0$ entrywise and $A\math
 
 To see why, take the negative part $z=(-y)_+$ when $Ay\ge0$. The off-diagonal signs give $z^\top A(y+z)\le0$ since $z$ and $y+z$ have disjoint supports. Positive definiteness forces $z=0$. Apply this comparison to the upper and lower constant barriers for $U-u-A^{-1}p$, whose trace is $t-v$. The remaining terms follow by row sums. Compare [Barrenechea, John and Knobloch, Theorem 3.12](https://arxiv.org/pdf/2204.07480#page=12) on monotonicity and the discrete maximum principle. The proof here derives a sufficient matrix condition directly.
 
-For an exact lift and a fresh FE residual, choose the two error budgets $e=d=0$. This recovers the [nodal test above](#how-to-check-the-field-without-the-reference-solution). A test-set average cannot certify $d$ on a new input. If only the raw row is measured, correct it by $B^\top A^{-1}p$ first. A stress-to-force assembly is one possible $W$. No trained stress model, floating-point enclosure, or elasticity maximum principle is assumed verified.
+For an exact lift and a fresh FE residual, choose the two error budgets $e=d=0$. This recovers the [nodal test above](#a-field-error-bound-without-a-reference-solve). A test-set average cannot certify $d$ on a new input. If only the raw row is measured, correct it by $B^\top A^{-1}p$ first. A stress-to-force assembly is one possible $W$. No trained stress model, floating-point enclosure, or elasticity maximum principle is assumed verified.
 
 ## Accepting a learned field or taking an FE step
 
-Can we make a decision without a bound on the network error? On the fixed mesh, evaluate **both** blocks of the true residual $R(x)=Kx-f$ for a conforming trial field. This requires access to the full FE operator. A sparse matrix application suffices. No subdomain inverse or reference solution enters the decision.
+On a fixed mesh, the two blocks of the true residual $R(x)=Kx-f$ give a test for a conforming trial field without an estimate of the network error. Evaluating them requires one sparse application of the full FE operator. It requires neither a subdomain inverse nor a reference solution.
 
 Choose weights $w_i>0$, a damping $a>0$ and $0\le q<1$. Check once that $\sum_j|(I-aK)_{ij}|w_j\le q w_i$ for every row. Define $s(x)=\max_i |R_i(x)|/w_i$. With $0\le\theta<1$ take
 
@@ -676,11 +676,11 @@ For multiplicative Schwarz use the **orthogonal complements** of the two correct
 
 The sharp constant goes back to [Kayalar and Weinert (1988)](https://doi.org/10.1007/BF02551235). See [Bauschke, Deutsch and Hundal, §1, including Lemma 1.3](https://arxiv.org/pdf/0710.2387#page=2) for the angle criterion and [Ciaramella and Gander (2018), Part III, Theorem 2.6](https://etna.ricam.oeaw.ac.at/vol.49.2018/pp210-243.dir/pp210-243.pdf#page=11) for closed sums.
 
-## When local stiffness matrices are singular
+## Singular subdomain stiffness matrices
 
-**Can every subdomain move freely on its own while the assembled problem has a unique solution?** Yes. Three pieces of a clamped bar give a small example. The same bar shows why balanced interface forces alone can miss arbitrarily large field errors. The [sharp residual bound](#a-sharp-bound-using-the-uncondensed-residuals) tells us how to check the two sets of equilibrium equations together.
+Each of the three pieces of a clamped bar admits a free motion in isolation. Assembly removes these motions, yet balanced interface forces alone can still hide arbitrarily large field errors. The [sharp residual bound](#a-sharp-bound-using-the-uncondensed-residuals) uses both the interior and interface equilibrium equations.
 
-### From local equilibrium to one interface solve
+### Assembly of the interface equation
 
 For each piece $i$, let $R_i$ map a shared trace $x$ to local coordinates. Scatter forces by $R_i^\top$ so that their work is preserved. Interior and trace sizes may differ across pieces. Use real matrices with
 
@@ -709,7 +709,7 @@ d(p)&=\sum_i H_i^\top A_i^{-1}p_i,\qquad
 
 Thus $p=0$ and $q=0$ hold exactly when $Sy=c$ and $v_i=A_i^{-1}(f_i-H_i y)$ for every piece. The equivalence only uses $A_i\succ0$. Positivity of the full local blocks enters in the next step.
 
-### Which motions survive assembly?
+### Admissible motions after assembly
 
 Minimizing the local quadratic form over the interior gives $S_i\succeq0$. Since $z^\top S z$ is a sum of nonnegative terms, its vanishing forces **each** local energy to vanish. Define $h_i(z)=-A_i^{-1}H_i z$. Then
 
@@ -925,7 +925,7 @@ Clamp both ends of eight springs of stiffness two. Group them in pairs with phys
 
 Hence the row check certifies $s=43/100$. The negative middle entry in $w$ would preclude any positive bound if we dropped the shared energy with this scaling.
 
-**How close is this to optimal?** For every trial field let $p$ collect the four interior rows and $q$ the three raw trace rows. Lean proves the uniform bound below holds for $s>0$ exactly up to $t$.
+For a trial field, let $p$ collect the four interior rows and $q$ the three raw trace rows. The sharp range for the uniform bound below is $0<s\le t$.
 
 ```math
 E^2\le\frac{17}{4}\|p\|_2^2+\frac1s\|q\|_2^2,\qquad
@@ -1016,7 +1016,7 @@ flowchart LR
 
 ### Choosing residual weights automatically
 
-**Can a set of local row checks succeed?** Replace off-diagonal entries of each tested block $K_i$ by their negative absolute values, keeping the diagonal. Call the result $P_i$. Let $E_i$ select the private nodes of piece $i$ and copy the common trace. For any vector of target trace bounds $w$, Lean proves
+For a local test, replace off-diagonal entries of each tested block $K_i$ by their negative absolute values, keeping the diagonal. Call the result $P_i$. Let $E_i$ select the private nodes of piece $i$ and copy the common trace. For any vector of target trace bounds $w$, Lean proves
 
 ```math
 \exists\,h_i>0\ \text{passing the local row checks}
@@ -1026,7 +1026,7 @@ flowchart LR
 
 Whenever independent scalings work, one positive vector on the assembled coordinates also works by restriction. This includes singular systems. [The construction and counterexample](Supplements/Schur/README.md#one-set-of-trace-weights-is-enough) explain why comparing entries before assembly matters. For signed couplings, an impossible row check alone does not refute the underlying residual bound.
 
-**How much total residual is safe?** In the [four-piece chain](#four-pieces-and-one-curvature-measurement), replace the curvature coefficient by any $\kappa\ge0$. For the stated geometry it can be read from the direct coupling between the two outer trace nodes. For an energy tolerance $\varepsilon\ge0$, use
+In the [four-piece chain](#four-pieces-and-one-curvature-measurement), replace the curvature coefficient by any $\kappa\ge0$. For the stated geometry it can be read from the direct coupling between the two outer trace nodes. For an energy tolerance $\varepsilon\ge0$, use
 
 ```math
 \|p\|_2^2+\|q\|_2^2\le\ell\,\varepsilon^2
@@ -1037,7 +1037,7 @@ At $\kappa=1$ the best threshold lies in $[0.33369072750,0.33369072751)$. Lean p
 
 The [new chapter](Supplements/Schur/README.md) includes 51 additional Lean theorems, a proof graph, a runnable row solver, and exact checks on 3, 5, 8 and 12 heterogeneous subdomains. This is a discrete algebraic guarantee. Applying it to a neural prediction requires a conforming field and residuals computed with the actual model.
 
-## Why a floating subdomain can pass the energy test
+## Rigid motions and the energy test
 
 Translate the last free strip of a three-piece elastic body by one unit. Every strain and local force equation stays unchanged. Yet the two copies of the interface no longer meet. In the plane strain test the minimum squared displacement repair is $3/2$, even when the same constraint is encoded more than once.
 
@@ -1054,41 +1054,41 @@ For a continuous field $w$ and a locally equilibrated field $z$, the discrete re
 
 This gives a stopping test in energy. To recover consistent positions, also check the distance to the affine jump constraint. The [proof and examples](Supplements/Equilibration/README.md) derive the repair, the projected FETI stopping condition and a [convergence theorem for paired Schwarz corrections](Supplements/Equilibration/README.md#a-computable-convergence-condition). The [replay](Supplements/Equilibration/README.md#reproduce-the-checks) covers 82 named theorems in the new module. The comparisons concern discrete solver error.
 
-## When a displacement or stress is accurate enough
+## Output tolerances for displacement and stress
 
 On the same layered plane strain mesh, we check two outputs against an absolute tolerance of $0.01$. These are the vertical displacement at $(3,1)$ and the horizontal normal stress on one specified triangle. We compare three upper bounds on the error of each prediction with the error measured against a separate global solve.
 
-[![Absolute error and three certified upper bounds for discrete displacement and stress](Supplements/Acceleration/checks.svg)](Supplements/Acceleration/README.md#what-happened-on-the-layered-mesh)
+[![Absolute error and three certified upper bounds for discrete displacement and stress](Supplements/Acceleration/checks.svg)](Supplements/Acceleration/README.md#layered-mesh-results)
 
 Both outputs first pass at **step 3** with balanced direct and adjoint fields, **step 4** with overlapping patch solves, and **step 6** with a Euclidean residual estimate. The auxiliary work differs. Step 6 gives exact zeros outside the logarithmic scale. A deliberately added bias of $0.05$ provides a rejection test.
 
-The [full-history conjugate direction proof](Supplements/Acceleration/README.md#why-the-projected-iteration-terminates) bounds the number of active steps by the rank of the effective interface load space. The examples finish in 6 steps in 2D and 12 in 3D, even after duplicating the jump rows. This finite termination result assumes exact arithmetic.
+The [full-history conjugate direction proof](Supplements/Acceleration/README.md#finite-termination-of-the-projected-iteration) bounds the number of active steps by the rank of the effective interface load space. The examples finish in 6 steps in 2D and 12 in 3D, even after duplicating the jump rows. This finite termination result assumes exact arithmetic.
 
-[Three stopping tests](Supplements/Acceleration/README.md#three-tests-for-one-output) · [Overlapping Schwarz iteration](Supplements/Acceleration/README.md#how-the-patch-solves-also-define-an-iteration) · [Replay the five modules and export their graph](Supplements/Acceleration/README.md#replay-from-the-markdown)
+[Three stopping tests](Supplements/Acceleration/README.md#three-tests-for-one-output) · [Overlapping Schwarz iteration](Supplements/Acceleration/README.md#iteration-induced-by-the-patch-solves) · [Replay the five modules and export their graph](Supplements/Acceleration/README.md#replay-from-the-markdown)
 
-## How early can the local solves stop?
+## Output bounds for incomplete patch solves
 
-At outer step four on the layered mesh, the exact patch test above already accepts both outputs. Can we reach the same decision with unfinished patch solves? We keep the outer fields fixed and include the residual of every local solve in the output interval.
+At outer step four on the layered mesh, exact patch solves certify both outputs. To test the same outer fields with incomplete patch solves, we include each local residual in the output interval.
 
 [![Absolute error bounds for tip displacement and element stress under local PCG and common damping](Supplements/Inexact/stopping.svg)](Supplements/Inexact/README.md#at-fixed-outer-step-four)
 
 At tolerance $0.01$, both predictions pass after **three local PCG steps** per patch and load. Common damping takes 11 for displacement and 7 for stress. These counts concern one fixed mesh and outer state. All 182 PCG intervals in the broader test contain the global FE output, yet 23 of 168 successive pairs fail inclusion.
 
-**Can a better solve give a worse bound?** In a [two-coordinate example](Supplements/Inexact/README.md#a-two-dimensional-counterexample), the first CG step cuts the squared energy error to less than one third while the width of this particular certificate can grow by any prescribed factor. At $m=64$ the width grows roughly 455-fold. Keep the intersection of valid intervals for the same target to preserve earlier decisions.
+In a [two-coordinate example](Supplements/Inexact/README.md#a-two-dimensional-counterexample), the first CG step cuts the squared energy error to less than one third of its initial value, yet the width of the residual interval can grow by any prescribed factor. At $m=64$ the width grows roughly 455-fold. Keep the intersection of valid intervals for the same target to preserve earlier decisions.
 
-[Inexact Schwarz estimates](Supplements/Inexact/README.md#a-bound-with-unfinished-patch-solves) · [Two guarded update rules](Supplements/Inexact/README.md#which-outer-step-to-take) · [65 new theorems and replay](Supplements/Inexact/README.md#replay-from-the-markdown)
+[Inexact Schwarz estimates](Supplements/Inexact/README.md#a-bound-with-unfinished-patch-solves) · [Two guarded update rules](Supplements/Inexact/README.md#choice-of-the-outer-step) · [65 new theorems and replay](Supplements/Inexact/README.md#replay-from-the-markdown)
 
-## When a local correction is itself inexact
+## Inexact residual corrections
 
-Can we still certify an output if we also stop the residual correction early? On the [same layered mesh](Supplements/Defects/README.md#checks-on-one-elasticity-mesh), two initial patch iterations followed by one correction iteration and a diagonal solve suffice for both outputs at outer step four. The displacement bound falls from $0.02351$ to $0.00991$ and the stress bound from $0.01288$ to $0.00543$.
+On the [same layered mesh](Supplements/Defects/README.md#checks-on-one-elasticity-mesh), two initial patch iterations followed by one correction iteration and a diagonal solve suffice for both outputs at outer step four. The displacement bound falls from $0.02351$ to $0.00991$ and the stress bound from $0.01288$ to $0.00543$.
 
 [![Absolute error bounds with unfinished residual corrections and known force uncertainty](Supplements/Defects/budgets.svg)](Supplements/Defects/README.md#two-different-sources-of-uncertainty)
 
-**How reliable must a supplied load be?** In a separate test we deliberately omit a vertical tip force of $0.001$ from the estimator. Accounting for it still certifies the element stress at tolerance $0.01$. The displacement check becomes inconclusive. The [proved allowance](Supplements/Defects/README.md#how-much-to-allow-for-a-force-error) requires an independent force error budget.
+A separate test omits a vertical tip force of $0.001$ from the estimator. Accounting for it still certifies the element stress at tolerance $0.01$. The displacement check becomes inconclusive. The [proved allowance](Supplements/Defects/README.md#allowance-for-errors-in-the-applied-force) requires an independent force error budget.
 
 We also revisit the CG counterexample. [Shared search directions](Supplements/Defects/README.md#three-choices-of-directions) keep the intervals nested but can make slow progress. With conjugacy in the estimator's quadratic form and a spanning list, the final interval matches the exact patch interval. The [proof and reproduction guide](Supplements/Defects/README.md#replay-from-the-markdown) covers 67 named theorems in four modules.
 
-## Can the original trace be recovered?
+## Recovery of the original trace
 
 A work-preserving reverse projection need not recover the displacement sent to the other mesh. Let $\beta$ be the minimum single-pass gain. On a weakest input, $n$ forward and reverse projections retain exactly $\beta^{2n}$ of its amplitude. This measures the survival of data. In a Schwarz convergence estimate one usually asks how fast errors decay.
 
@@ -1098,7 +1098,7 @@ The distinction between the adjoint and a left inverse is explicit in [Kolev and
 
 [Derivation and tests](Supplements/Recovery/README.md) · [16 Lean theorems](Supplements/Recovery/README.md#formal-verification-and-reproduction) · [52 annotated works](Supplements/Recovery/Sources.md) · [Source-to-declaration records](Supplements/Recovery/sources.json) · [Kernel audit](Supplements/Recovery/audit.json)
 
-## How much can a local mesh change affect transfer?
+## Local mesh changes and trace transfer
 
 Reverse some diagonals of a rectangular P2 trace grid, keeping the same nodes and zero data at both horizontal ends. The target still uses the original diagonals. **The longest vertical run of reversals gives a stability guarantee.** If every column has at most $K$ consecutive reversed cells, with $K\ge1$, the smallest transmitted-to-input $L^2$ norm ratio of the projection satisfies
 
@@ -1112,11 +1112,11 @@ This bound survives refinement whenever $K$ stays bounded. A fixed physical patc
 
 **Local elimination.** Keep the free nodes of the reversed cells. A common Schur complement removes the other nodes from the singular value problem, preserving every nonunit singular value. The markers in (b) and (c) lie on the full calculations. For $N=48$ and a central four-by-four patch, the singular value problem shrinks from 9,215 to 81 unknowns. Forming the correction still requires an exterior solve.
 
-[Derivation and 111 Lean theorems](Supplements/Localization/README.md) · [Bounded runs](Supplements/Localization/README.md#why-the-length-of-a-run-matters) · [Full and reduced spectra](Supplements/Localization/README.md#eliminating-the-unchanged-nodes) · [Reproduce the checks](Supplements/Localization/README.md#replay-and-dependencies)
+[Derivation and 111 Lean theorems](Supplements/Localization/README.md) · [Bounded runs](Supplements/Localization/README.md#dependence-on-the-run-length) · [Full and reduced spectra](Supplements/Localization/README.md#eliminating-the-unchanged-nodes) · [Reproduce the checks](Supplements/Localization/README.md#replay-and-dependencies)
 
-## What survives mesh refinement?
+## Stability under mesh refinement
 
-**Matching every node can still lose an entire mode in the limit.** Two P2 surface meshes can share the locations of every vertex and edge midpoint while using opposite diagonals. The [cell calculation and assembled proof](Supplements/Refinement/README.md#what-goes-wrong-on-opposite-diagonals) give a two-sided estimate on an $N$ by $N$ rectangular array with zero traces at the two horizontal ends. Write $\beta_t$ for the smallest transmitted-to-original $L^2$ norm ratio when a fraction $t$ of the nodal copy is mixed with the variational projection.
+**Matching every node can still lose an entire mode in the limit.** Two P2 surface meshes can share the locations of every vertex and edge midpoint while using opposite diagonals. The [cell calculation and assembled proof](Supplements/Refinement/README.md#opposite-diagonals-on-matching-nodes) give a two-sided estimate on an $N$ by $N$ rectangular array with zero traces at the two horizontal ends. Write $\beta_t$ for the smallest transmitted-to-original $L^2$ norm ratio when a fraction $t$ of the nodal copy is mixed with the variational projection.
 
 ```math
 \frac{t}{2}+\frac{1-t}{160N^2}
@@ -1127,11 +1127,11 @@ This bound survives refinement whenever $K$ stays bounded. A fixed physical patc
 
 ![Minimum transmitted norm on opposite quadratic meshes and the same ratios divided by the two contributing scales](Supplements/Refinement/rates.svg)
 
-At $t=0$ the worst ratio has **exact order** $N^{-2}$. At $N=96$ its numerical estimate is 0.00006177. A fixed share $t=1/8$ gives 0.12504 on the same grid. [The lower bound](Supplements/Refinement/README.md#the-matching-lower-bound) holds for every trial, and [the upper bound](Supplements/Refinement/README.md#what-happens-on-a-square-as-both-directions-refine) comes from an explicit oscillatory field. These statements use the specified grid and mass norms.
+At $t=0$ the worst ratio has **exact order** $N^{-2}$. At $N=96$ its numerical estimate is 0.00006177. A fixed share $t=1/8$ gives 0.12504 on the same grid. [The lower bound](Supplements/Refinement/README.md#the-matching-lower-bound) holds for every trial, and [the upper bound](Supplements/Refinement/README.md#uniform-refinement-in-both-directions) comes from an explicit oscillatory field. These statements use the specified grid and mass norms.
 
-**Location matters.** With the target diagonal fixed, [a different theorem](Supplements/Refinement/README.md#does-the-location-of-the-flipped-cells-matter) gives a uniform lower bound of $1/160$ for pure projection if no column contains two consecutive reversed cells. At $N=20$, reversing half the cells in a checkerboard gives a minimum ratio of 0.40558. Concentrating the same number of reversals in the left half gives 0.00288.
+**Location matters.** With the target diagonal fixed, [a different theorem](Supplements/Refinement/README.md#dependence-on-the-pattern-of-flipped-cells) gives a uniform lower bound of $1/160$ for pure projection if no column contains two consecutive reversed cells. At $N=20$, reversing half the cells in a checkerboard gives a minimum ratio of 0.40558. Concentrating the same number of reversals in the left half gives 0.00288.
 
-### Can the iteration stop at the wrong field?
+### Premature termination in the three-strip test
 
 ![A global FE reference and two coupled fields with their residual and strain histories](Supplements/Refinement/strips.svg)
 
@@ -1153,13 +1153,13 @@ The factor is uniform over admissible discrete systems with the stated normaliza
 
 ![Global quadratic FE field, independent hybrid reconstruction and error on a quarter tube, with iteration histories](Supplements/Refinement/tube.svg)
 
-The [independent tube test](Supplements/Refinement/README.md#a-three-dimensional-checkpoint-test) uses published meshes and weights. Depth-eight IQN takes the P2 run from 118 updates to 24. At a relative fixed-point residual of $7.13\times10^{-8}$, the trace error is **2.094%** and the reaction imbalance recomputed with two FE solves is **23.16%** of the reference inner reaction norm. The two meshes share 15,741 quadratic node locations and no common triangular faces. [Testing the two transfers](Supplements/Refinement/README.md#the-two-interface-meshes) and [perturbing omitted sensors](Supplements/Refinement/README.md#what-the-sensor-ordering-hides) distinguish transmission, representation and iteration errors.
+The [independent tube test](Supplements/Refinement/README.md#a-three-dimensional-checkpoint-test) uses published meshes and weights. Depth-eight IQN takes the P2 run from 118 updates to 24. At a relative fixed-point residual of $7.13\times10^{-8}$, the trace error is **2.094%** and the reaction imbalance recomputed with two FE solves is **23.16%** of the reference inner reaction norm. The two meshes share 15,741 quadratic node locations and no common triangular faces. [Testing the two transfers](Supplements/Refinement/README.md#the-two-interface-meshes) and [perturbing omitted sensors](Supplements/Refinement/README.md#dependence-on-sensor-ordering) distinguish transmission, representation and iteration errors.
 
 [Read the derivations](Supplements/Refinement/README.md) · [202 named Lean theorems in 28 modules](Supplements/Refinement/README.md#formal-inventory) · [Replay the proofs, training and experiments](Supplements/Refinement/README.md#reproduce-this-study) · [Literature and limitations](Supplements/Refinement/README.md#literature-and-scope)
 
 ## Nonlinear coupling on nonmatching meshes
 
-Can two sides conserve work, reproduce affine displacements and still lose a shared degree of freedom? **Yes.** The four-node trace $(-6,7,-7,6)^T$ projects to zero on both a two-node and a three-node grid. Without another source of stiffness the interface equation cannot have a unique solution. The [proof and counterexample](Supplements/Interfaces/README.md#what-an-affine-patch-test-can-miss) identify a lower bound that rules this out.
+Conservation of work and exact transfer of affine displacements still allow loss of a shared mode. The four-node trace $(-6,7,-7,6)^T$ projects to zero on both a two-node and a three-node grid. Without another source of stiffness the interface equation cannot have a unique solution. The [proof and counterexample](Supplements/Interfaces/README.md#a-null-mode-in-the-affine-patch-test) identify a lower bound that rules this out.
 
 ![An affine patch, a lost mode and two certified solves on the three-strip system without added support](Supplements/Interfaces/visibility.svg)
 
@@ -1173,7 +1173,7 @@ When displacement travels by $P$, assembled nodal forces return by $P^T$. Using 
 
 With an added identity support, the residual alone reaches $7.43\times10^{-7}$ while the combined trace and strain error is still $0.0547$. Checking the constitutive gap and [recomputing selected subdomains](Supplements/Interfaces/README.md#selective-recomputation) gives an error of $7.57\times10^{-7}$ using 16 exact local responses. The example uses a deterministic predictor. [Reproduce the proofs, rational solves and figures](Supplements/Interfaces/README.md#reproduce-the-results).
 
-## Can we trust a predicted stress field?
+## Force errors from predicted stresses
 
 On a two-edge interface, even **exact element stresses** produce a **12.78% relative trace error** if we integrate one constant traction per edge against linear endpoint functions. Each endpoint receives half the edge force. A test displacement that alternates sign from node to node then sees zero work, even when the correct finite element reaction does work. The [missing mode proof](Supplements/Reactions/README.md#a-trace-mode-that-edge-averaging-misses) gives an error floor for every equilibrium of this transfer.
 
@@ -1183,7 +1183,7 @@ For the alternative based on **virtual work**, the learned subdomain predicts in
 
 ![Step indicator and true energy error for unchecked and screened interface iterations](Supplements/Reactions/stopping.svg)
 
-The step-only run in panel (a) stops with a field error of 0.00439 at tolerance 1e−6. Over [three training seeds](Supplements/Reactions/README.md#what-happened-at-the-first-stop) the screened runs took 9–10 updates and three exact left responses each. Their largest field error was 3.95e−7. These are counts on a small linear mesh. The [41 new Lean theorems and replay](Supplements/Reactions/README.md#reproduce-the-results) explain the guarantees and their limits. The [combined proof graph](Supplements/Reactions/README.md#follow-the-proof-into-the-library) connects this chapter to the core library and five earlier chapters.
+The step-only run in panel (a) stops with a field error of 0.00439 at tolerance 1e−6. Over [three training seeds](Supplements/Reactions/README.md#errors-at-the-first-stopping-step) the screened runs took 9–10 updates and three exact left responses each. Their largest field error was 3.95e−7. These are counts on a small linear mesh. The [41 new Lean theorems and replay](Supplements/Reactions/README.md#reproduce-the-results) explain the guarantees and their limits. The [combined proof graph](Supplements/Reactions/README.md#follow-the-proof-into-the-library) connects this chapter to the core library and five earlier chapters.
 
 ## Floating subdomains and the FETI projection
 
@@ -1205,7 +1205,7 @@ This treats the algebraic reduction in [Stefanica and Klawonn (1998), §3, start
 
 ## BDDC and FETI-DP at eigenvalue one
 
-**Which space is larger?** In the abstract setting that question decides which method can have more unit eigenvalues. Compare [Mandel and Sousedík, arXiv:0708.4031, assumptions (3)–(7)](https://arxiv.org/pdf/0708.4031#page=3), [operators (26)–(27)](https://arxiv.org/pdf/0708.4031#page=6) and [Theorem 4.2(b)](https://arxiv.org/pdf/0708.4031#page=8). The following calculation concerns the preprint's finite-dimensional hypotheses.
+In the abstract setting, the relative dimensions of the two spaces determine which method can have more unit eigenvalues. Compare [Mandel and Sousedík, arXiv:0708.4031, assumptions (3)–(7)](https://arxiv.org/pdf/0708.4031#page=3), [operators (26)–(27)](https://arxiv.org/pdf/0708.4031#page=6) and [Theorem 4.2(b)](https://arxiv.org/pdf/0708.4031#page=8). The following calculation concerns the preprint's finite-dimensional hypotheses.
 
 Write the energy on the intermediate space as a real SPD matrix $A$. Let $P$ inject $p$ assembled coordinates and let $L$ average back to them. Let $B$ compute $d$ independent jumps and $Q$ lift them. Assume $LP=I_p$, $BQ=I_d$, $PL+QB=I$. Thus $PL$ is a projection onto $\operatorname{range}P=\ker B$, and $B$ is onto. The correspondence with the paper is $P=R$, $L=E$ in assembled coordinates and $Q=B_D^\top$.
 
@@ -2650,7 +2650,7 @@ print("Edge SHA-256", hashlib.sha256(Path("arcs.txt").read_bytes()).hexdigest())
 
 ## Schwarz on a disk and a square
 
-Can two local Dirichlet solvers **construct** a global solution if we have no reference field? For this geometry the answer is yes. One full sweep reduces the maximum difference between two square iterates by at least a factor of two. The same construction gives a stopping test when the local fields only approximately solve Laplace's equation.
+On this geometry, the two local Dirichlet solvers construct a global solution without a reference field. Each full sweep at least halves the maximum difference between the two square iterates. The argument also gives a stopping test for approximate solutions of Laplace's equation.
 
 [Schwarz's 1870 paper, pp. 277–280](https://doi.org/10.3931/e-rara-119443) illustrates the alternating procedure with a disk and a square. See the [searchable transcription](https://readthemasters.org/works/schwarz-1870-grenzuebergang-alternirendes-verfahren/) and [Gander (2008), §2](https://www.unige.ch/~gander/Preprints/SchwarzHistorical.pdf#page=2). We choose the following dimensions to make the transfer constant explicit. The historical sketch does not prescribe these dimensions.
 
@@ -2721,7 +2721,7 @@ The second line follows by applying the triangle inequality at a point attaining
 
 Across sweeps use $R_{n+1}=R_n/2+\delta_n$. If $\delta_n\le b$ from iteration $N$ onward, then $R_{N+k}\le2^{-k}R_N+2b(1-2^{-k})$. For valid square iterates, vanishing budgets give uniform convergence of both approximate fields (`propagation`, `radius_tail`, `inexact_uniform`). [Li, Tang, Wu and Liao, D3M, §4, Proposition 2 and Theorem 1](https://arxiv.org/pdf/1909.12236v1#page=6) motivate the distinction between exact Schwarz convergence and local approximation. Our proof requires bounds on the fields actually returned. Training a network or observing a small sampled loss does not establish those bounds.
 
-## Which interface losses detect a wrong field?
+## Consistency of interface loss functions
 
 Start with scalar diffusion in nondimensional units. At a matched interface point let $u,v$ denote traces, $q,p$ the respective **outward** derivatives, $d=u-v$ and $j=q+p$. Perfect transmission requires $d=j=0$. [Mathew (2008), §1.3, (1.18)–(1.19), Remark 1.13 and Theorem 1.14](https://link.springer.com/book/10.1007/978-3-540-77209-5) place this condition in a broader elliptic setting. Our interval proofs use unit diffusion. A heterogeneous problem needs the physical conormal flux.
 
@@ -2813,9 +2813,9 @@ For **inexact** solves take $L=R=1$ and assume twice differentiable local extens
 
 **What samples can certify.** On each side, suppose the residual is $K$-Lipschitz, every point lies within $\delta$ of a sample on that side, and the sum of squared sample residuals is at most $M^2$, with $M,K\ge0$. Then `from_samples` gives $\eta=M+K\delta$. For $N$ samples with mean squared residual $J$, use $M=\sqrt{NJ}$. The Lipschitz and coverage hypotheses need independent evidence. A learned FE reaction alone supplies neither the interior defect nor the current true flux.
 
-## When stable Robin steps become unstable
+## Instability under changes of Robin parameters
 
-Two distinct questions govern a learned exchange. Do zero interface residuals identify the right solution? Does repeating the update approach that solution? The first can hold while the second fails, even with **exact local solves**.
+Even with exact local solves, the interface residuals can vanish only at the correct solution while the iteration fails to converge to it.
 
 ### The parallel update and its sharp switching test
 
@@ -2985,7 +2985,7 @@ plt.close(fig)
 
 </details>
 
-### What if the Robin solves are imperfect?
+### Residual bounds for inexact Robin solves
 
 For any proposed traces let both lagged equations evaluated with **true** impedances have absolute residual at most $\rho\ge0$. With weights in $[l,r]$, dividing by the two denominators bounds each additive trace error by $\rho/l$. Write $E_n=\max(|x_n|,|y_n|)$, $q=PQ$ and $C=(1+\max(P,Q))\rho/l$. Substitution and the triangle inequality give
 
@@ -5702,7 +5702,7 @@ assert digest == "97a4b3f3bcb19010f5b5ba2a9bae419d554990ebe7c8e7358b4952ebd1d1a5
 
 </details>
 
-## What one coarse function changes
+## Effect of one coarse basis function
 
 On a uniform interval mesh, a single trapezoidal basis function removes the mode responsible for slow additive Schwarz convergence. With two cells of overlap and 32 cells on either side, the best fixed relaxation cuts the worst error by only **5.7%** per step. Adding the trapezoid cuts it by **66.7%**. Both percentages refer to the energy norm.
 
@@ -5825,7 +5825,7 @@ for p in (2, 4, 8, 16, 64):
 
 For context see [Dryja and Widlund (1994) on small overlap](https://doi.org/10.1137/0915040) and [Dolean, Jolivet and Nataf, Chapter 5](https://doi.org/10.1137/1.9781611974065.ch5). The exact constants here are derived for this symmetric two-patch chain. They do not establish a many-subdomain or higher-dimensional bound.
 
-## Why more subdomains need a coarse solve
+## Dependence on the number of subdomains
 
 Keep four elements in each core interval and increase the number of subdomains. A local method can make almost no progress on a tent-shaped error after a fixed number of sweeps. For the same initial error, adding a global coarse solve removes this dependence from the convergence bound. The number of coarse unknowns grows with the number of cores.
 
@@ -6518,7 +6518,7 @@ end DDM.Patches
 
 </details>
 
-## When approximate local solves still contract
+## Contraction with approximate local solves
 
 The size of an inexact local correction matters even if every subspace is visited. We follow the variational approach of [Xu and Zikatanov (2002), Lemma 4.1 and Theorem 4.2](https://doi.org/10.1090/S0894-0347-02-00398-3). See also [Zhang, §4.3.2, Theorem 4.17 and Corollary 4.21](https://lsec.cc.ac.cn/~zhangcs/pub/course2023/mgnote.pdf#page=128). The Lean statement below specifies the local hypotheses explicitly and uses an ordered list, so repeated visits are allowed.
 
@@ -8157,7 +8157,7 @@ end DDM.InexactXZ
 
 </details>
 
-## How interface weights affect three solvers
+## Interface weights in three solvers
 
 Consider a left bar with stiffness $D=4$ and a right bar with stiffness $N=1$. Use one interface unknown. Giving each side half the weight produces a preconditioned BDDC eigenvalue of $25/16$. Using a half step in the Dirichlet–Neumann iteration multiplies the error by $-3/2$. The iteration diverges. The different outcomes follow from an exact identity between the two operators.
 
@@ -9054,7 +9054,7 @@ end DDM.Averaging
 
 </details>
 
-## From classical sources to Lean declarations
+## Correspondence between classical results and Lean declarations
 
 <p align="center">
   <img src="Visualization/Website/atlas.svg" width="720" alt="The Lean-DDM proof atlas groups 643 named declarations by module">

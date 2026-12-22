@@ -1,16 +1,16 @@
 # Nonlinear transmission across nonmatching subdomains
 
-What must a subdomain send back when its interface nodes do not coincide with its neighbor's? **Work determines the return map.** Once that map is fixed, one can bound the response of several nonlinear subdomains, prove that the assembled solution exists and decide which local predictions to recompute.
+On nonmatching trace grids, the displacement transfer fixes the force transfer through discrete virtual work. This relation enters the existence proof for the assembled nonlinear problem and the test for recomputing individual subdomain responses.
 
-This chapter connects [the linear assembly theorem](../../DDM/Assembly.lean) and the [two-body stress certificate](../Reactions/README.md) to a finite family with different trace grids and nonlinear material laws. It includes 93 named Lean theorems, two loading directions and a test where using the wrong force map changes the solution even with exact local responses.
+We extend [the linear assembly theorem](../../DDM/Assembly.lean) and the [two-body stress certificate](../Reactions/README.md) to a finite family with different trace grids and nonlinear material laws. The 93 named Lean theorems are accompanied by tests in two loading directions. An incorrect force map changes the solution even when the local responses are exact.
 
-[Transfer](#which-quantity-crosses-the-interface) · [Local equilibrium](#a-nonlinear-subdomain-with-a-unique-interior-state) · [Assembly](#from-local-work-to-a-global-contraction) · [Stopping rule](#how-to-check-an-inexact-field) · [Example](#three-subdomains-with-two-shared-interfaces) · [Without an anchor](#when-the-subdomains-must-carry-the-whole-load) · [Sources](#theory-and-sources) · [Proof paths](#proof-dependencies) · [Replay](#reproduce-the-results) · [Main study](../../README.md)
+[Transfer](#work-and-force-transfer) · [Local equilibrium](#a-nonlinear-subdomain-with-a-unique-interior-state) · [Assembly](#contraction-of-the-assembled-iteration) · [Stopping rule](#residual-tests-for-an-inexact-field) · [Example](#three-subdomains-with-two-shared-interfaces) · [Without an anchor](#load-support-by-the-subdomains) · [Sources](#theory-and-sources) · [Proof paths](#proof-dependencies) · [Replay](#reproduce-the-results) · [Main study](../../README.md)
 
 ![Three discrete spring networks with different edge nodes and the nodal errors on both interfaces for two load directions](grid.svg)
 
 **Figure 1.** Orange diamonds mark the shared trace variables, blue circles the local boundary samples, green circles the internal variables and black squares the fixed ends. The horizontal gaps separate trace representations. Vertical lines on the boundaries show the grids. Only horizontal links and the central vertical links within each strip are springs. Panels (b) and (c) use the same logarithmic scale. Each group of three values is indexed by the interface coordinate. The reference is the unreduced nonlinear system.
 
-## Which quantity crosses the interface
+## Work and force transfer
 
 Let $x$ be the vector of shared displacement coordinates and $P$ its map to a local boundary. Every matrix in the chapter is real. Write $Q_M(a)=a^TMa$. When $r$ is an integrated nodal reaction, virtual work against **every** test vector determines its unique assembled load $f_r$,
 
@@ -74,7 +74,7 @@ Assume the interior frame bounds $`m_i\|v\|^2\le\|G_i v\|^2\le M_i\|v\|^2`$, whe
 
 For a map with constants $a,b$ satisfying the two inequalities, the map $u\mapsto u-b^{-1}(F(u)-g)$ contracts squared distances by at most $1-a/b$. Lean constructs the limit using a geometric Cauchy estimate in Mathlib's finite Euclidean space. Thus each interior equilibrium exists uniquely for every imposed trace. Write it as $u_i(x)$ and denote its stress by $p_i(x)$.
 
-## From local work to a global contraction
+## Contraction of the assembled iteration
 
 Assume one joint upper bound on the trace couplings,
 
@@ -107,7 +107,7 @@ Consider the exact iteration $T_f(x)=x-\omega(x+D(x)-f)$. Its difference is $(1-
 
 `TraceAssembly.coupled` proves existence and uniqueness of the trace. `full_solve` recovers a unique full tuple of all interior states and the trace. `exact_convergence` proves decay from any initial point. For the two scalar endpoint responses $D=0$ and $D(x)=\kappa x$, the worst one-step factor is $\max(|1-\omega|,|1-(1+\kappa)\omega|)$. `endpoint_lower` and `endpoint_equal` show the stated choice minimizes that worst case. This minimax statement concerns the two endpoint responses. For a particular network the best step may differ.
 
-## How to check an inexact field
+## Residual tests for an inexact field
 
 Let $z$ be the exact trace, $`k_i^*`$ the exact strains and $`p_i^*`$ the exact stresses. A predictor supplies interior displacements $u_i$ and arbitrary stress vectors. Project each raw stress to $G_i^T p_i=0$ using the [equilibrium repair](../Equilibration/README.md). Form the compatible strain $k_i=G_i u_i+B_i x$ and compute
 
@@ -212,7 +212,7 @@ With $f$, the unchecked residual is $7.43\times10^{-7}$ at termination. Its full
 
 The incorrect force map gives relative trace errors of **2.402%** and **3.534%** for $f$ and $-f$. The relative residuals measured with the correct transfer are 2.585% and 3.392%. For the correct system $`\|z(f)+z(-f)\|/\|z(f)\|`$ is 4.847%, confirming that load reversal changes the active response.
 
-## When the subdomains must carry the whole load
+## Load support by the subdomains
 
 Remove the identity anchor from the trace balance. Now the equation is $D(z)=f$. This changes the physical system and can change uniqueness. The previous test for the anchored problem cannot be reused unchanged.
 
@@ -258,7 +258,7 @@ For an update $x^+=x-\omega v$, combine $V/(4\kappa)\le w+J$ with $\mu E/2\le w+
 
 The exact local solutions always have $J=0$. For any history satisfying the test, $\omega^2 V\le4E$ bounds $C$ by a constant times $E$. `FreeTrace.stopping` proves convergence of both quantities and the existence of a first certified index with $C\le\varepsilon^2$. This theorem assumes the accepted fields satisfy the test with the new residual. The automatic subset search in `MortarBounds` uses the anchored residual.
 
-### What an affine patch test can miss
+## A null mode in the affine patch test
 
 Suppose a nonzero shared displacement $a$ can be canceled by interior increments $b_i$, so $G_i b_i+B_i a=0$ for every $i$. Adding these increments to any recovered state leaves every strain and reaction unchanged. `hidden` proves $D(z+a)=D(z)$ for all $z$. Thus no load can have exactly one solution. In particular, when $P_i a=0$ on every affected face, choose $b_i=0$ (`lost_mode`).
 
