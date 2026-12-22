@@ -1,5 +1,22 @@
 # Lean-DDM figures
 
+[Download all 56 plates (PDF)](FigureBook.pdf?raw=1) · [View on GitHub](FigureBook.pdf) · [Rebuild the figure book](#rebuild-the-figure-book)
+
+The first page links to every plate. PDF bookmarks group the figures by topic. **Original figure** and **Study notes** open files at the revision used to assemble the book. Download the file for internal navigation if the browser preview does not follow PDF links.
+
+| Plates | Question |
+|---|---|
+| 01–04 | How do the modules and individual proofs depend on one another? |
+| 05–13 | What can an interface update tell us about the full error? |
+| 14–21 | How do three reconstructions compare with a global Poisson solve? |
+| 22–28 | How do overlap, relaxation and restriction change the iteration? |
+| 29–34 | Can unfinished local solves still bound the output error? |
+| 35–41 | Which components can a nonmatching grid lose under refinement? |
+| 42–48 | When can one accept or correct a learned reaction or trace? |
+| 49–56 | What do the strip, nonlinear diffusion and tube experiments measure? |
+
+The count covers distinct static plates. Each pair of PNG and SVG editions counts once, and the desktop view represents its phone layout. The opening plate uses the static version of the [rotating graph](../assets/readme/proof-graph.svg). The two quarter-tube views use the same experiment.
+
 [Nine pairs of analytical plots](../References/Figures/README.md) · [Trace and penalty](../References/Figures/increments.svg) · [Robin transmission](../References/Figures/transmission.svg) · [Power and directional tests](../References/Figures/sampling.svg) · [Nine-page vector PDF](../References/Figures/examples.pdf?raw=1)
 
 [One parallel update or two](../References/Figures/parallel.svg) · [Weighted Schwarz](../References/Figures/weighted.svg) · [Newton residuals](../References/Figures/newton.svg) · [Unequal spectra](../References/Figures/unpaired.svg) · [Trace and full field](../References/Figures/retained.svg) · [Choosing the cut](../References/Figures/cuts.svg) · [Weighted proof map](../References/Figures/weighted_proof.svg) · [Proof map PDF](../References/Figures/weighted_proof.pdf) · [Direct proof dependencies](../References/ProofIndex.md)
@@ -198,5 +215,21 @@ In this tube test the fixed-point residual falls below $10^{-7}$ while the relat
 | Three-dimensional tube | [Quadratic FE and DeepONet](../Supplements/Refinement/tube.svg) | [Published checkpoint test](../Supplements/Refinement/README.md#a-three-dimensional-checkpoint-test) |
 | Tube equilibrium at matched updates | [Trace defect and force imbalance](../assets/readme/tube-balance.svg) | [Data, local FE check and plotting code](TubeBalance.md) |
 | Nonlinear correction | [Fields, errors and local solves](../Supplements/Atlas/nonlinear.svg) | [Full study](../Supplements/Atlas/NonlinearLift.md) · [Trajectories](../Supplements/Atlas/nonlinear.csv) |
+
+## Rebuild the figure book
+
+The [plate list](../Visualization/plates.txt) records the display order, title, caption, source graphic, notes and any corresponding print master. The [builder](../Visualization/figure_book.py) uses those PDF pages where available and [prints the remaining SVGs](../Visualization/print_plate.cjs) in offline Chromium. The eight Poisson plates omit the running heads and captions from the print edition. Embedded field images keep their original raster resolution.
+
+From the repository root, use Python 3.13 and install PyMuPDF 1.27.2.3. The first command installs the PDF library and the second checks the saved book. Rebuilding additionally uses Node.js 24, Playwright Core 1.62.1, Chromium and Times New Roman. Set `DDM_TIMES` to the folder containing `times.ttf` and `timesbd.ttf` if they are outside the Windows Fonts folder.
+
+```sh
+python -m pip install PyMuPDF==1.27.2.3
+python Visualization/figure_book.py
+npm install --prefix Visualization --no-save --no-package-lock playwright-core@1.62.1
+npx --prefix Visualization playwright-core install chromium
+python Visualization/figure_book.py --write
+```
+
+The checks match the plate list to the tracked graphics, compare the input digest with the PDF metadata, and inspect every title, caption, bookmark destination, page link and source URL. For an update, first commit the study and graphics. Set `REV` in the builder to that source revision before assembling the PDF so that its links stay reproducible.
 
 [Rebuild the numerical figures](../Experiments/Figures/README.md) · [Rebuild the animations](../Visualization/README.md#reproduce-the-animations) · [Return to Lean-DDM](../README.md)

@@ -1,5 +1,11 @@
 # Lean-DDM research log
 
+## 2026-12-22 · Cut selection and collected figures
+
+- Derived the [two-step maximum norm and optimal cut](../References/TwoPass.md#where-to-join-the-reconstructed-fields) for the one-dimensional uniform Poisson stencil. Compared squared-update row sums from exact residual solves with all [715 cuts](../References/Figures/cuts.csv). In 60 of 220 endpoint triples the better central cut gives a larger worst-case peak than the optimum. The maximum ratio in this enumeration is 1.8. The formula has a written proof and finite checks. No new Lean theorem or originality claim accompanies it.
+- Added [two cut comparisons](../References/Figures/cuts.svg) and verified 4,210 vertices in the nine analytic figure pairs. The math checker flags a TeX row break at a Markdown line ending after a discrepancy in GitHub rendering.
+- Collected all [56 static plates](FigureBook.pdf) in eight sections, including the single-graph still, the historical import map and separate views of the same tube experiment. The book has a linked contents page and 112 source links. The [figure index](FIGURES.md) gives the reproduction steps. The rotations and movies remain separate.
+
 ## 2026-12-22 · Combined proof graph and retained fields
 
 - Integrated the 260 companion declarations and 767 eligible references. The [graph](../Visualization/README.md) now contains 215 modules with 21 roots, 5,524 declarations, 22,944 references and 2,493 source points. The 26 labels include four explicit companion examples. Six new roots have no incoming reference from a different project module. The four references to an unindexed generated equation and one recursive self-reference remain traceable in the original export.
