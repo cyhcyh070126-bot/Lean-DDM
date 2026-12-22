@@ -7,6 +7,8 @@ in catalogue.py. The rational tests determine acceptance near the threshold.
 import csv
 import json
 import math
+import subprocess
+import sys
 import re
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -298,3 +300,4 @@ if __name__=="__main__":
     audit_reactions()
     audit_signals()
     audit_history()
+    subprocess.run([sys.executable, str(ROOT / "References/Columns/matrix.py")], check=True)

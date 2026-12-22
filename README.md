@@ -193,7 +193,7 @@ m^\star=\max\left(\{b\}\cup
 \left\{c_i:c_i<a,\ R_i>\max_{c_j\le c_i} L_j\right\}\right).
 ```
 
-This [rule](References/Columns/ColumnCut.lean#L532) also works when the spatial costs are nonmonotone. Apply it within each row for the [staircase solution](References/Columns/ColumnCut.lean#L555). The [two-peak plot](References/Columns/limits.svg) shows why tolerance 0.050 admits no straight cut here.
+This [rule](References/Columns/ColumnCut.lean#L532) also works when the spatial costs are nonmonotone. Apply it within each row for the [staircase solution](References/Columns/ColumnCut.lean#L555). The [two-peak plot](References/Columns/limits.svg) shows why tolerance 0.050 admits no straight cut here. An [independent full-matrix calculation](References/Columns/matrix.py) reproduces the ten straight-cut gains and the row choices.
 
 ### What changes with a nonlinear reaction?
 

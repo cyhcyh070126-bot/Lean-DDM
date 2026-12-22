@@ -199,6 +199,20 @@ Here $s$ denotes the sweep number. The checker evaluates the lower residual with
 
 There are 12 cases, 432 local components per case counting both sweeps and both patches, and two residual tests per component. All **10,368** inequalities use exact fractions. For each straight or row-specific minimization the winning upper endpoint lies strictly below every competing lower endpoint. The [120 straight-cut intervals](gains.csv) store rational endpoints for all ten cuts at every test setting. Plotted values use the interval midpoints or their upper endpoints. Individual numerical witnesses are checked in Python. The mathematical comparison and optimization theorems are checked in Lean.
 
+## Independent full-matrix calculation
+
+For the linear case, [matrix.py](matrix.py) assembles the 135 by 135 global stiffness matrix $K$ from horizontal and vertical edge energies. It uses neither the patch stencil routine nor the Newton solver. Let $R_s$ restrict to patch $s$, and let the diagonal matrix $D_m$ select the sites assigned to the left. The two full-field error maps and the assembled update are
+
+```math
+\begin{gathered}
+E_s=I-R_s^{\mathsf{T}}(R_s K R_s^{\mathsf{T}})^{-1}R_s K,\\[4pt]
+T_m=D_m E_L+(I-D_m)E_R,\qquad
+\lVert T_m^2\rVert_\infty=\max_i\sum_j |(T_m^2)_{ij}|.
+\end{gathered}
+```
+
+With `python References/Columns/matrix.py` and NumPy, each of the ten computed norms lies inside its rational interval. Choosing the best column in each row, rebuilding the diagonal selector and squaring the resulting update gives a peak of 0.04682812218. The floating-point matrix test cross-checks the implementation. The rational inequalities determine the certified decisions.
+
 ## Proof map and reproduction
 
 ![Selected direct proof references for the interval, finite table and nonlinear graph theorems](proof.svg)
