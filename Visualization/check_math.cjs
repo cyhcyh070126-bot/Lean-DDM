@@ -40,8 +40,8 @@ function check(file, source) {
       fail(line, "put the link on nearby prose to keep this formula visible");
     }
     // GitHub can add a backslash to a TeX row break at a Markdown line ending.
-    if (body !== undefined && /\\\\[ \t]*\r?\n/.test(value)) {
-      fail(line, "place the next math row on the same line or specify row spacing");
+    if (body !== undefined && /\\[ \t]*\r?\n/.test(value)) {
+      fail(line, "avoid a trailing backslash in GitHub math or specify row spacing");
     }
     tex.reset();
     try {

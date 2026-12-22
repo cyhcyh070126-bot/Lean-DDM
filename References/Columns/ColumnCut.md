@@ -38,8 +38,7 @@ Only two entries of the input are read. The largest left coefficient occurs at $
 ```math
 G(m)=\frac{\max\{rX_m,\ p(D-X_{m+1})\}}{C},
 \qquad
-m\ \text{is optimal}\ \Longleftrightarrow\
-X_m\le Y\le X_{m+1},\qquad Y=\frac{pD}{p+r}.
+m\ \text{is optimal}\ \Longleftrightarrow\quad X_m\le Y\le X_{m+1},\qquad Y=\frac{pD}{p+r}.
 ```
 
 **Why the bracket works.** Moving the cut from $m$ to $m+1$ exchanges responsibility for exactly one node. At that node compare $rX_{m+1}$ with $p(D-X_{m+1})$. The first increases with the index, the second decreases. Below $Y$ the move strictly improves the gain. Above $Y$ it strictly worsens it. Equality gives a tie. Since $X_b<Y<X_a$, at least one legal bracket exists. See [existence](ColumnCut.lean#L697), [both directions](ColumnCut.lean#L714) and [attainment and global optimality](ColumnCut.lean#L775). Taking $X_i=i$ gives the [integer division rule](../TwoPass.md#a-direct-integer-formula).

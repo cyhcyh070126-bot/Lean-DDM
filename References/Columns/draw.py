@@ -128,6 +128,8 @@ def maps(studies, nonlinear=False):
     bar=fig.colorbar(im,cax=fig.add_axes([.254,.141,.49,.029]),orientation="horizontal",
                      ticks=np.linspace(0,cmax,4))
     bar.solids.set_rasterized(False)
+    bar.solids.set_edgecolor('face')
+    bar.solids.set_linewidth(.35)
     bar.set_label("Absolute error after two updates / input radius",labelpad=2)
     legend(fig,[Line2D([],[],color=BLUE,ls=(0,(3,2)),label="Exchange column"),
                 Line2D([],[],color="black",label="Boundary between retained fields")],2,.228)

@@ -172,8 +172,7 @@ Replace the node number by cumulative resistance $X_i=\sum_{e<i}r_e$ with $r_e>0
 ```math
 \begin{gathered}
 G(m)=\frac{\max\{(X_N-X_a)X_m,\ X_b(X_N-X_{m+1})\}}{X_a(X_N-X_b)},\\[6pt]
-m\text{ optimal}\ \Longleftrightarrow\
-X_m\le\frac{X_b X_N}{X_N-X_a+X_b}\le X_{m+1}.
+m\text{ optimal}\ \Longleftrightarrow\quad X_m\le\frac{X_b X_N}{X_N-X_a+X_b}\le X_{m+1}.
 \end{gathered}
 ```
 
