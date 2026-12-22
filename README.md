@@ -65,6 +65,8 @@ Each result below identifies what a solver can infer from a particular measureme
 
 **Can a small change in the volume fields hide a large trace error?** Yes. In the [worked example](References/FieldStop.md), two linear elements share a trace. A step from 2 to 1 halves the error, yet the sum of the two volume increments is only $2\sqrt{h/3}$. It can pass any fixed tolerance as the element length $h$ shrinks. The [Lean check](References/FieldStop.lean) shows where the mesh size, contraction factor and reconstruction error enter a sufficient bound. The example concerns a prescribed update and affine fields.
 
+**How much can a stiffness penalty improve a residual bound?** In a [four-piece spring chain](References/SchurAudit.md), increasing the penalty strictly improves the best coefficient $s$ in the inequality relating squared energy error to squared residual, $s E^2\le \lVert r\rVert_2^2$. The coefficient has a strict ceiling of $4-\sqrt{40/3}\approx 0.34852$. The proof fixes the mesh, units and stiffness family.
+
 **How the proofs connect.** At a shared cut, [force balance](DDM/Interface.lean#L26) and the [fixed-point identity](DDM/Interface.lean#L46) establish that an [exact fixed point](DDM/Interface.lean#L55) solves the interface equation. The [next proof](DDM/Interface.lean#L60) combines that result with Schur elimination to recover the original block equations. These links appear in the Lean proof terms.
 
 [Eight paths through the proofs](docs/Foundations.md) · [Assumptions and derivations](docs/Results.md#what-is-proved) · [Proof paths for reaction measurements](Supplements/Probes/Paths.md)
@@ -281,7 +283,7 @@ In [suite C](docs/Results.md#nonlinear-interior-prediction), each method runs on
 
 Lean checks the mathematical implications under their stated assumptions. The [experiment scripts](docs/Results.md#numerical-checks) test particular meshes, loads and trained models. The Python solvers and trained networks have no end-to-end Lean verification. The [literature review](docs/LiteratureSurvey.md) records the origins of the results and the [research audit](docs/ScientificReview.md) discusses their limits.
 
-The [source audit](References/ClaimAudit.md) follows two routes from classical Schwarz theory to coupled solvers and compares the stopping tests in successive FE–NO preprints. Its [declaration index](References/coverage.csv) distinguishes derivations, comparisons and gaps. The [field increment check](References/field_graph.csv) is tracked separately from the graph below.
+The [source audit](References/ClaimAudit.md) follows two routes from classical Schwarz theory to coupled solvers and compares the stopping tests in successive FE–NO preprints. Its [declaration index](References/coverage.csv) distinguishes derivations, comparisons and gaps. The [field increment check](References/field_graph.csv) and [Schur ceiling](References/schur_graph.csv) have separate dependency exports.
 
 The [joint graph](Visualization/README.md#reading-the-graph) groups **5,264 declarations** in **193 modules**. Of **22,177 direct references** between distinct declarations, those crossing module boundaries form **722 directed module pairs**. Types and proof bodies are tracked separately. The [**2,349 source locations**](Visualization/README.md#counting-the-theorem-points) marked by small dots comprise 2,335 explicit theorem declarations, 13 projections of proof fields and one instance. These counts describe the export and do not measure originality.
 
@@ -304,6 +306,8 @@ python Scripts/foundations.py
 python Scripts/check_readme.py
 python References/check_passages.py
 lake env python References/check_field.py
+python References/check_schur_notes.py
+lake env python References/check_schur.py
 ```
 
 The [kernel checks](Verification/README.md) cover the core and the supplementary modules. The audited axiom sets are contained in `propext`, `Classical.choice` and `Quot.sound`. The [CI runs](https://github.com/cyhcyh070126-bot/Lean-DDM/actions) report verification and experiment checks separately.
@@ -315,6 +319,7 @@ In a Python 3.13 virtual environment, the following commands reproduce the react
 ```sh
 python -m pip install -r Experiments/Figures/requirements.txt
 python -m pip install sympy==1.14.0 mpmath==1.3.0
+python References/check_chain.py
 python Experiments/ReactionBounds/study.py
 python Experiments/ReactionBounds/stress.py
 python Visualization/catalogue.py

@@ -4,7 +4,7 @@
 
 ## Check the literature and stopping calculation
 
-The [source audit](../References/ClaimAudit.md) matches both exports to their actual source lines. Run `python References/check_passages.py` from the root. With the pinned core built, run `lake env python References/check_field.py` to elaborate [the stopping calculation](../References/FieldStop.lean) and check its [separate direct dependencies](../References/field_graph.csv). Neither step updates the release visualization.
+The [source audit](../References/ClaimAudit.md) matches both exports to their actual source lines. Run `python References/check_passages.py` from the root. With the pinned core built, run `lake env python References/check_field.py` to elaborate [the stopping calculation](../References/FieldStop.lean) and check its [separate direct dependencies](../References/field_graph.csv). For the [Schur extension](../References/SchurAudit.md), use `python References/check_schur_notes.py` and `lake env python References/check_schur.py`. Both companions have their own dependency exports and leave the release visualization unchanged.
 
 ## Rebuild all 193 modules
 

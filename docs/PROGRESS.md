@@ -1,5 +1,13 @@
 # Lean-DDM research log
 
+## 2026-12-22 · Strict ceiling for the four-piece chain
+
+- The [Schur review](../References/SchurAudit.md) classifies 125 theorem locations into 24 disjoint groups. Eight source editions were checked locally against [the fingerprints](../References/schur_sources.csv). The groups identify relevant passages, local algebra and family-specific constructions separately.
+- [SchurCeiling](../References/SchurCeiling.lean) imports the existing `Scaling` module. For positive $s$ a finite nonnegative penalty supporting the uniform coefficient exists exactly when $s<4-\sqrt{40/3}$. The optimal root strictly increases with the penalty. These are consequences for the stated family, with no priority claim.
+- Recompiled and independently replayed `Substructures`, `Scaling` and `SchurCeiling` under Lean 4.36.0. Checked the [direct dependencies](../References/schur_graph.csv) and the axiom sets of the new companion. The main theorems use only `Classical.choice`, `propext` and `Quot.sound`. The release graph is unchanged.
+- A [separate exact SymPy check](../References/check_chain.py) verifies the penalty coefficient of the characteristic polynomial, its value at the ceiling, and the original rational bracket at unit penalty. This calculation is independent of the Lean derivation.
+- Next, assess how the argument depends on the stencil, normalization and mesh family. This fixed chain does not establish uniform estimates for a family of spatial discretizations.
+
 ## 2026-12-22 · From a source passage to a stopping guarantee
 
 - [Source review](../References/ClaimAudit.md) joins the two theorem registers and the earlier Recovery and SolverBridge comparisons. The 2,349 plotted source locations include 14 records other than explicit theorem declarations. There are 34 passage comparisons in this pass, tied to 93 declarations. Of these, 45 older supplementary statements and 11 reaction results had no individual link in the two earlier tables.

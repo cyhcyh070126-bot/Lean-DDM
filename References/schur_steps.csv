@@ -1,0 +1,126 @@
+id,source_line,group,role,reading_context,direct_theorem_inputs
+DDM.Substructure.inner_iff,219,A,block identity,G P,
+DDM.Substructure.schur_psd,228,A,block identity,G P,
+DDM.Substructure.local_split,233,A,block identity,G P,
+DDM.Substructure.local_zero,242,A,block identity,G P,DDM.Substructure.inner_iff
+DDM.Substructure.off_equilibrium,266,B,local deduction,P R,
+DDM.Substructure.scatter,281,C,linear algebra,G,
+DDM.Substructure.q_zero,285,C,linear algebra,G,
+DDM.Substructure.work_iff,288,C,linear algebra,G,DDM.Substructure.q_zero
+DDM.Substructure.definite_iff,311,C,linear algebra,G,DDM.MatrixEnergy.nonneg DDM.Substructure.q_zero
+DDM.Substructure.inverse_work,323,C,linear algebra,G,
+DDM.Substructure.square_gap,328,D,local inequality,,DDM.MatrixEnergy.expand
+DDM.Substructure.weighted_pair,337,D,local inequality,,DDM.MatrixEnergy.nonneg DDM.Substructure.square_gap
+DDM.Substructure.squared_pair,342,D,local inequality,,DDM.Substructure.weighted_pair
+DDM.Substructure.neg_pair,348,D,local inequality,,DDM.Substructure.weighted_pair
+DDM.Substructure.saturated,353,D,local inequality,,DDM.Substructure.square_gap
+DDM.Substructure.sat_sq,361,D,local inequality,,DDM.Substructure.square_gap
+DDM.Substructure.corrected,410,E,assembly,P R,DDM.Substructure.off_equilibrium
+DDM.Substructure.recover_iff,420,E,assembly,P R,DDM.Substructure.inner_iff
+DDM.Substructure.full_iff,425,E,assembly,P R,DDM.Substructure.corrected DDM.Substructure.recover_iff
+DDM.Substructure.exists_iff,433,E,assembly,P R,DDM.Substructure.full_iff
+DDM.Substructure.mode_iff,448,F,nullspace argument,G,DDM.Substructure.local_zero
+DDM.Substructure.assembled_psd,456,F,nullspace argument,G,DDM.Substructure.schur_psd
+DDM.Substructure.energy_sum,459,F,nullspace argument,G,DDM.Substructure.scatter
+DDM.Substructure.kernel_iff,466,F,nullspace argument,G,DDM.MatrixEnergy.nonneg DDM.Substructure.assembled_psd DDM.Substructure.energy_sum DDM.Substructure.q_zero DDM.Substructure.schur_psd
+DDM.Substructure.positive_iff,473,F,nullspace argument,G,DDM.Substructure.assembled_psd DDM.Substructure.definite_iff DDM.Substructure.kernel_iff
+DDM.Substructure.difference,477,F,nullspace argument,G,DDM.Substructure.kernel_iff
+DDM.Substructure.piece_work,482,F,nullspace argument,G,DDM.MatrixEnergy.cross DDM.Substructure.scatter
+DDM.Substructure.load_work,488,F,nullspace argument,G,DDM.Substructure.piece_work DDM.Substructure.scatter
+DDM.Substructure.compatible_iff,493,F,nullspace argument,G,DDM.Substructure.assembled_psd DDM.Substructure.exists_iff DDM.Substructure.kernel_iff DDM.Substructure.load_work DDM.Substructure.work_iff
+DDM.Substructure.all_solutions,501,F,nullspace argument,G,DDM.Substructure.difference DDM.Substructure.full_iff
+DDM.Substructure.unique_iff,511,F,nullspace argument,G,DDM.Substructure.difference DDM.Substructure.full_iff DDM.Substructure.positive_iff
+DDM.Substructure.interior_error,542,G,discrete error identity,R V K,DDM.Substructure.recover_iff
+DDM.Substructure.error_split,553,G,discrete error identity,R V K,DDM.Substructure.energy_sum DDM.Substructure.interior_error DDM.Substructure.inverse_work DDM.Substructure.local_split
+DDM.Substructure.residual_eq,561,G,discrete error identity,R V K,DDM.Substructure.corrected DDM.Substructure.full_iff
+DDM.Substructure.correction_work,567,G,discrete error identity,R V K,DDM.Substructure.assembled_psd DDM.Substructure.error_split DDM.Substructure.residual_eq
+DDM.Substructure.inverse_certificate,580,G,discrete error identity,R V K,DDM.Substructure.error_split DDM.Substructure.inverse_work DDM.Substructure.positive_iff DDM.Substructure.residual_eq
+DDM.Substructure.transfer_pair,603,H,local equivalence,,DDM.Substructure.scatter
+DDM.Substructure.transfer_le,610,H,local equivalence,,DDM.Substructure.neg_pair DDM.Substructure.transfer_pair
+DDM.Substructure.transfer_eq,616,H,local equivalence,,DDM.Substructure.saturated DDM.Substructure.transfer_pair
+DDM.Substructure.budget_of_test,622,H,local equivalence,,DDM.Substructure.error_split DDM.Substructure.residual_eq DDM.Substructure.squared_pair DDM.Substructure.transfer_le
+DDM.Substructure.realize,635,H,local equivalence,,DDM.Substructure.corrected DDM.Substructure.inner_iff
+DDM.Substructure.test_of_budget,652,H,local equivalence,,DDM.MatrixEnergy.diff DDM.MatrixEnergy.nonneg DDM.Substructure.error_split DDM.Substructure.realize DDM.Substructure.residual_eq DDM.Substructure.sat_sq DDM.Substructure.transfer_eq
+DDM.Substructure.sharp_budget,673,H,local equivalence,,DDM.Substructure.budget_of_test DDM.Substructure.positive_iff DDM.Substructure.test_of_budget
+DDM.Substructure.local_cost,679,I,local bound,H,DDM.Substructure.inverse_work DDM.Substructure.squared_pair
+DDM.Substructure.online_bound,689,I,local bound,H,DDM.Substructure.budget_of_test DDM.Substructure.local_cost
+DDM.Substructure.three_piece_test,701,J,worked example,,
+DDM.Substructure.hidden_error,723,J,worked example,,
+DDM.Substructure.margin_split,730,J,worked example,,
+DDM.Substructure.witness,739,J,worked example,,
+DDM.Substructure.spring_budget_iff,746,J,worked example,,DDM.Substructure.margin_split DDM.Substructure.witness
+DDM.Substructure.boundary_examples,758,J,worked example,,
+DDM.Substructure.tilt_energy,770,K,block identity,G,DDM.Substructure.scatter
+DDM.Substructure.tilt_split,780,K,block identity,G,DDM.Substructure.local_split DDM.Substructure.scatter DDM.Substructure.tilt_energy
+DDM.Substructure.sparse_iff,794,K,block identity,G,DDM.MatrixEnergy.nonneg DDM.Substructure.energy_sum DDM.Substructure.tilt_split
+DDM.Substructure.pair_floor,824,L,local sufficient condition,B Y,
+DDM.Substructure.floor_bound,836,L,local sufficient condition,B Y,DDM.Substructure.pair_floor
+DDM.Substructure.restore,864,L,local sufficient condition,B Y,DDM.Substructure.scatter
+DDM.Substructure.glue_rows,880,L,local sufficient condition,B Y,DDM.Substructure.floor_bound
+DDM.Substructure.coarse_test,896,L,local sufficient condition,B Y,DDM.Substructure.glue_rows DDM.Substructure.restore DDM.Substructure.sparse_iff
+DDM.Substructure.same_rows,910,M,obstruction,B,
+DDM.Substructure.no_rows,915,M,obstruction,B,DDM.Substructure.glue_rows DDM.Substructure.same_rows
+DDM.Substructure.strip_panel,954,N,worked example,,
+DDM.Substructure.panel_sym,961,N,worked example,,
+DDM.Substructure.bar_interior,968,N,worked example,,
+DDM.Substructure.bar_rows,973,N,worked example,,DDM.Substructure.panel_sym DDM.Substructure.strip_panel
+DDM.Substructure.curvature,989,N,worked example,,
+DDM.Substructure.bar_test,994,N,worked example,,DDM.Substructure.bar_interior DDM.Substructure.bar_rows DDM.Substructure.coarse_test DDM.Substructure.curvature
+DDM.Substructure.bar_obstruction,1003,N,worked example,,DDM.Substructure.no_rows DDM.Substructure.strip_panel
+DDM.Substructure.zero_bar,1016,N,worked example,,
+DDM.Substructure.scaled_stop,1022,N,worked example,,DDM.Substructure.bar_interior DDM.Substructure.bar_test DDM.Substructure.budget_of_test DDM.Substructure.zero_bar
+DDM.Substructure.raw_stop,1030,N,worked example,,DDM.Substructure.bar_interior DDM.Substructure.scaled_stop
+DDM.Substructure.bar_identity,1053,O,sharp example,,DDM.Substructure.strip_panel
+DDM.Substructure.bar_endpoint,1066,O,sharp example,,DDM.Substructure.bar_identity DDM.Substructure.bar_interior DDM.Substructure.sparse_iff
+DDM.Substructure.bar_sharp,1101,O,sharp example,,DDM.MatrixEnergy.nonneg DDM.Substructure.bar_endpoint DDM.Substructure.bar_interior DDM.Substructure.bar_test DDM.Substructure.budget_of_test DDM.Substructure.test_of_budget DDM.Substructure.zero_bar
+DDM.Scaling.abs_solves,1147,P,constructive argument,B Y,DDM.MatrixEnergy.nonneg DDM.Substructure.q_zero
+DDM.Scaling.zero_row,1165,P,constructive argument,B Y,
+DDM.Scaling.mask_solve,1191,P,constructive argument,B Y,DDM.Substructure.work_iff
+DDM.Scaling.cover_null,1199,P,constructive argument,B Y,
+DDM.Scaling.from_solve,1212,P,constructive argument,B Y,DDM.Scaling.abs_solves DDM.Scaling.zero_row
+DDM.Scaling.build_scale,1233,P,constructive argument,B Y,DDM.Scaling.cover_null DDM.Scaling.from_solve DDM.Scaling.mask_solve
+DDM.Scaling.cmp_sym,1247,Q,assembly,B,
+DDM.Scaling.cmp_abs,1252,Q,assembly,B,
+DDM.Scaling.charge_row,1266,Q,assembly,B,
+DDM.Scaling.pick_eq,1299,Q,assembly,B,
+DDM.Scaling.net_sym,1303,Q,assembly,B,DDM.Scaling.cmp_sym
+DDM.Scaling.net_mul,1310,Q,assembly,B,DDM.Scaling.pick_eq
+DDM.Scaling.net_energy,1316,Q,assembly,B,DDM.Scaling.net_mul DDM.Scaling.pick_eq DDM.Substructure.scatter
+DDM.Scaling.net_abs,1327,Q,assembly,B,DDM.Scaling.cmp_abs DDM.Scaling.net_energy
+DDM.Scaling.gather_inner,1334,Q,assembly,B,
+DDM.Scaling.gather_outer,1344,Q,assembly,B,
+DDM.Scaling.common_rows,1350,Q,assembly,B,DDM.Scaling.charge_row DDM.Scaling.gather_inner DDM.Scaling.gather_outer DDM.Scaling.net_mul
+DDM.Scaling.rows_psd,1368,R,local equivalence,B Y,DDM.Scaling.cmp_sym DDM.Scaling.net_energy DDM.Scaling.net_sym DDM.Substructure.glue_rows DDM.Substructure.same_rows
+DDM.Scaling.feasible,1387,R,local equivalence,B Y,DDM.Scaling.build_scale DDM.Scaling.common_rows DDM.Scaling.net_abs DDM.Scaling.rows_psd
+DDM.Scaling.synchronize,1396,R,local equivalence,B Y,DDM.Scaling.build_scale DDM.Scaling.common_rows DDM.Scaling.net_abs DDM.Scaling.rows_psd
+DDM.Scaling.sign_exact,1404,S,conditional equivalence,B,DDM.Scaling.feasible DDM.Scaling.net_energy DDM.Scaling.net_sym DDM.Substructure.glue_rows
+DDM.Scaling.tilt_sym,1435,S,conditional equivalence,B,
+DDM.Scaling.sharp_rows,1444,S,conditional equivalence,B,DDM.Scaling.feasible DDM.Scaling.sign_exact DDM.Scaling.tilt_sym DDM.Substructure.sharp_budget DDM.Substructure.sparse_iff
+DDM.Scaling.with_shared,1452,S,conditional equivalence,B,DDM.Scaling.feasible DDM.Substructure.coarse_test
+DDM.Scaling.infer_exact,1470,T,model identification,,
+DDM.Scaling.normalized_stencil,1474,T,model identification,,
+DDM.Scaling.share_total,1479,T,model identification,,
+DDM.Scaling.strip_family,1487,T,model identification,,
+DDM.Scaling.band_sym,1494,T,model identification,,
+DDM.Scaling.family_rows,1510,T,model identification,,DDM.Scaling.band_sym DDM.Scaling.strip_family
+DDM.Scaling.ratio_spec,1538,U,sharp example,,
+DDM.Scaling.ratio_unique,1554,U,sharp example,,DDM.Scaling.ratio_spec
+DDM.Scaling.restored_square,1565,U,sharp example,,
+DDM.Scaling.family_lower,1573,U,sharp example,,DDM.Scaling.family_rows DDM.Scaling.ratio_spec DDM.Scaling.restored_square DDM.Scaling.share_total DDM.Substructure.bar_interior DDM.Substructure.coarse_test
+DDM.Scaling.witness_energy,1589,U,sharp example,,DDM.Scaling.strip_family
+DDM.Scaling.family_test,1601,U,sharp example,,DDM.Scaling.family_lower DDM.Scaling.ratio_spec DDM.Scaling.witness_energy DDM.Substructure.bar_interior DDM.Substructure.sparse_iff
+DDM.Scaling.family_pd,1616,V,family equivalence,,DDM.MatrixEnergy.nonneg DDM.Scaling.family_lower DDM.Substructure.bar_interior
+DDM.Scaling.automatic_bound,1634,V,family equivalence,,DDM.Scaling.family_pd DDM.Scaling.family_test DDM.Scaling.infer_exact DDM.Substructure.bar_interior DDM.Substructure.budget_of_test DDM.Substructure.test_of_budget
+DDM.Scaling.quarter,1653,V,family equivalence,,DDM.Substructure.bar_interior
+DDM.Scaling.uniform_iff,1668,V,family equivalence,,DDM.Scaling.automatic_bound DDM.Scaling.infer_exact DDM.Scaling.quarter
+DDM.Scaling.gap_mono,1678,W,root argument,,
+DDM.Scaling.gap_cont,1695,W,root argument,,
+DDM.Scaling.rational_test,1708,W,root argument,,
+DDM.Scaling.endpoints,1714,W,root argument,,
+DDM.Scaling.unique_root,1733,W,root argument,,DDM.Scaling.endpoints DDM.Scaling.gap_cont DDM.Scaling.gap_mono
+DDM.Scaling.optimal,1746,W,root argument,,DDM.Scaling.endpoints DDM.Scaling.gap_mono DDM.Scaling.uniform_iff
+DDM.Scaling.unit_bracket,1764,X,computational certificate,,DDM.Scaling.rational_test DDM.Scaling.uniform_iff
+DDM.Scaling.old_endpoint,1772,X,computational certificate,,
+DDM.Scaling.acceptsQ_iff,1793,X,computational certificate,,
+DDM.Scaling.bracket,1801,X,computational certificate,,DDM.Scaling.acceptsQ_iff DDM.Scaling.endpoints
+DDM.Scaling.certified,1827,X,computational certificate,,DDM.Scaling.bracket DDM.Scaling.gap_mono DDM.Scaling.optimal DDM.Scaling.unique_root

@@ -1,0 +1,25 @@
+group,first,last,role,context,argument
+A,219,242,block identity,G P,"Eliminate the invertible interior, split the quadratic form and identify the zero-energy case."
+B,266,266,local deduction,P R,Retain the otherwise discarded bulk residual when computing the reaction.
+C,281,323,linear algebra,G,Move restrictions to their transpose and distinguish compatibility from positive definiteness.
+D,328,361,local inequality,,Complete a square in the weighted metric and record the equality case needed for sharpness.
+E,410,433,assembly,P R,"Sum corrected contributions, recover the private values and compare solution sets."
+F,448,511,nullspace argument,G,Use nonnegative local energies to characterize zero modes. Test work against their lifts before asserting uniqueness.
+G,542,580,discrete error identity,R V K,Split the energy of an arbitrary trial. The inverse certificate needs an anchored trace and a corrected reaction.
+H,603,673,local equivalence,,"Bound cross work, then realize prescribed residuals to prove the reverse direction of the two-weight test."
+I,679,689,local bound,H,Convert the bulk cost into a residual estimate with local weights. The comparison source uses a different stopping goal.
+J,701,758,worked example,,"Eliminate the three-piece chain, exhibit hidden interior error and check the endpoints of the admissible region."
+K,770,794,block identity,G,Complete the tilted quadratic form to recover the equivalent sparse test.
+L,824,896,local sufficient condition,B Y,"Pair off-diagonals by weighted squares, sum over pieces and restore the shared correction."
+M,910,915,obstruction,B,Comparison preserves row bounds. Failure of the comparison test alone does not rule out positivity for general signs.
+N,954,1030,worked example,,"Check panel symmetry, the four-piece stiffness and the earlier pair of sufficient residual weights."
+O,1053,1101,sharp example,,Use the extremizing trace and the energy identity to identify the endpoint for the original unit-penalty case.
+P,1147,1233,constructive argument,B Y,"Produce a strictly positive scaling by a masked solve and null vectors, allowing singular or disconnected systems."
+Q,1247,1350,assembly,B,Preserve the signed diagonal and take negative absolute values before assembly. Translate shared scaling back to row bounds.
+R,1368,1396,local equivalence,B Y,Test positivity of the assembled comparison matrix and synchronize a feasible target.
+S,1404,1452,conditional equivalence,B,Use the assumed signs before identifying the row test with the energy budget. Track shared terms separately.
+T,1470,1510,model identification,,"Identify the coefficient only for this family, normalize the three-node stencil and distribute the panel weights."
+U,1538,1601,sharp example,,"Solve the positive ratio equation, restore the shared square and attain equality in the residual test."
+V,1616,1668,family equivalence,,Prove definiteness and match the two coefficients to obtain the gap test on the interval up to two.
+W,1678,1746,root argument,,"Use monotonicity, continuity and endpoint signs for a fixed penalty. The model-specific optimum is a unique root."
+X,1764,1827,computational certificate,,Return to the original endpoint and prove rational bracketing and the bisection certificate.

@@ -6,6 +6,8 @@
 
 The [source audit](../References/ClaimAudit.md) compares specific passages against the actual statements, including counterexamples and changes of assumptions. Its [title screen](../References/screen.csv) records leads only. The [individual register](../References/coverage.csv) includes the later reaction study. The [stopping calculation](../References/FieldStop.md) works out one consequence of comparing the volume and interface tests.
 
+The [Schur review](../References/SchurAudit.md) traces the distinction between a condensed equilibrium and a local solve with residual. It compares the four-piece residual estimate with flux-based and goal-oriented error estimators, then derives the strict ceiling for this particular stiffness family.
+
 ## Recovering an interface operator
 
 The [reading notes](../Supplements/Probes/Sources.md) start from the greatest positive minorant annihilating a measured direction. They compare scalar spectral interpolation with general order bounds, distinguish information about a linear work functional from information about compliance, and relate the convergence factor to the best polynomial approximation of a reciprocal. The final section compares the measured column with data exchanged by FE and learned subdomains. The [derivation](../Supplements/Probes/README.md) states where a complete response, a fixed load or an unrestricted interval is essential.

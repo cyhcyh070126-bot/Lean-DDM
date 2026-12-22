@@ -9,21 +9,22 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def export(output):
-    records = [json.loads(line[6:]) for line in output.splitlines() if line.startswith("FIELD ")]
+def export(output, tag="FIELD", namespace="FieldStop",
+           targets=("total", "small_mass"), required="DDM.Projection.cea"):
+    records = [json.loads(line[len(tag)+1:]) for line in output.splitlines() if line.startswith(tag + " ")]
     graph = {r["id"]: r for r in records}
     if len(graph) != len(records) or not graph:
         raise ValueError("No unique field declarations found")
-    if "DDM.Projection.cea" not in graph["FieldStop.total"]["bodyRefs"]:
-        raise ValueError("Missing the Galerkin estimate")
-    if not {"FieldStop.total", "FieldStop.small_mass"} <= graph.keys():
-        raise ValueError("Missing the error bound or counterexample")
+    if required not in graph[namespace + "." + targets[0]]["bodyRefs"]:
+        raise ValueError("Missing reference to " + required)
+    if not {namespace + "." + t for t in targets} <= graph.keys():
+        raise ValueError("Missing a target declaration")
     buf = io.StringIO()
     csvout = csv.writer(buf, lineterminator="\n")
     csvout.writerow(["declaration", "axioms", "type_inputs", "body_inputs"])
     for name, r in sorted(graph.items()):
         for dep in r["typeRefs"] + r["bodyRefs"]:
-            if dep.startswith("FieldStop.") and dep not in graph:
+            if dep.startswith(namespace + ".") and dep not in graph:
                 raise ValueError("Unresolved dependency " + dep)
         csvout.writerow([name, *(" ".join(r[k]) for k in ("axioms", "typeRefs", "bodyRefs"))])
     return buf.getvalue()
