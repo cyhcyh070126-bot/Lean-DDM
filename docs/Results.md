@@ -1,5 +1,7 @@
 # Mathematical results and numerical protocols
 
+[Optimal cuts on a graded chain and a two-dimensional graph](../References/Columns/ColumnCut.md) complement the tests below. The study includes a cubic reaction, eleven input radii and a separate [interval certificate table](../References/Columns/gains.csv).
+
 [Overview](../README.md) · [Formal results](#what-is-proved) · [Stopping criterion](#when-can-schwarz-iteration-stop) · [Experiments](#numerical-experiments) · [Reproduction](#reproduce-the-results) · [Figure index](FIGURES.md)
 
 The first two sections state the mathematical assumptions and identify the Lean declarations. The numerical sections give the discretizations, control runs and error normalizations used to interpret each figure. Numerical values quoted at a particular iteration refer to that experiment only.

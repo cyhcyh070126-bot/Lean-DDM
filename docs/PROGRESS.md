@@ -1,5 +1,13 @@
 # Lean-DDM research log
 
+## 2026-12-22 · Graded chains and nonlinear column cuts
+
+- [Theory and protocol](../References/Columns/ColumnCut.md) and [sources](../References/Columns/Sources.md). The goal is the full retained field after two parallel solves per patch. The exchange columns and subdomain problems are fixed.
+- Lean 4.36.0 compiled the [new module](../References/Columns/ColumnCut.lean) with implicit variables disabled and warnings treated as errors. A fresh compilation plus independent replay used `python References/Columns/replay.py` with the pinned imports. The audit allowed only `propext`, `Classical.choice` and `Quot.sound`. The [new graph](../References/Columns/Proofs.md) has 38 named theorems with 52 direct proof references, among 128 exported declarations. The rotating overview retains its earlier 216-module scope.
+- Proved a sharp resistance-coordinate bracket, selection by finite cost tables, an optimal staircase for fixed costs, and nonlinear rectangular cuts. Under sign, rank and load hypotheses, continuous monotone reactions admit unique local solutions. Monotonicity reduces bounded-input error to the two corners. For general signed couplings the exact site suprema may be difficult to compute.
+- [Exact residual tests](../References/Columns/verify.py) check 12 cases, 120 straight-cut scores and 10,368 rational inequalities. The selected linear example improves by 15.17% with independent row cuts. The cubic cases have three distinct winning columns. The [figures](../References/Columns/columns.pdf) compare these examples. Witness validation and rendering are outside the Lean kernel.
+- Next investigate row coupling by a length penalty, signed transfer bounds, additional horizons and interval-certified transition amplitudes. No claim of academic priority.
+
 ## 2026-12-22 · Optimal cut for parallel Poisson updates
 
 - Formalized the [uniform grid result](../References/TwoPass.md#where-to-join-the-reconstructed-fields). The 23 theorems in [OptimalCut](../References/OptimalCut.lean) cover existence of local corrections, reconstruction from the residual, the cubic identity, the exact two-step operator norm and the set of minimizing integer cuts. The [proof plan](../Blueprint/OptimalCut.md) separates the model from the finite tests.

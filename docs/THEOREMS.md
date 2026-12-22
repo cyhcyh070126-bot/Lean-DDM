@@ -1,5 +1,9 @@
 # Theorem register
 
+## Optimal cuts on chains and rectangular grids
+
+The [separate proof index](../References/Columns/Proofs.md) covers 38 results, including the [resistance bracket](../References/Columns/ColumnCut.lean#L714), [bounded response theorem](../References/Columns/ColumnCut.lean#L532), [existence and optimality](../References/Columns/ColumnCut.lean#L443) and [independent row cuts](../References/Columns/ColumnCut.lean#L555). See the [mathematical scope](../References/Columns/ColumnCut.md) before applying them.
+
 ## Fixed reference iteration
 
 The [identity](../Supplements/Probes/MomentumIdentity.lean#L18) yields the [finite-step estimate](../Supplements/Probes/MomentumRun.lean#L52). The [explicit policy](../Supplements/Probes/MomentumPlan.lean#L49) initializes at opposite traces, uses a fixed reference solve and attains the adaptive energy bound. A [scalar counterexample](../Supplements/Probes/Momentum.md#testing-the-initialization) checks the importance of this start.

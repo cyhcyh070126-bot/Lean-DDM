@@ -4,7 +4,7 @@
 
 A domain decomposition solver splits a problem into smaller ones and exchanges data at their boundaries. **When the exchanged values barely change, how accurate is the solution on the whole domain?**
 
-**What we proved.** Using Lean 4 and Mathlib, we derived a stopping rule for Schwarz iteration on overlapping rectangles and constructed a counterexample that explains why the overlap width matters. For subdomains sharing an interface, we proved when the forces on that interface can bound the error and how much information a fixed number of exact force measurements can provide. For a one-dimensional Poisson grid, we also proved [where to join the two local solutions](#where-should-two-overlapping-solutions-meet) to minimize the worst error after the first two parallel updates.
+**What we proved.** Using Lean 4 and Mathlib, we derived a stopping rule for Schwarz iteration on overlapping rectangles and constructed a counterexample that explains why the overlap width matters. For subdomains sharing an interface, we proved when the forces on that interface can bound the error and how much information a fixed number of exact force measurements can provide. We proved [where to join two exact subdomain solutions](#where-should-two-overlapping-solutions-meet) to minimize the worst nodal error after two parallel updates. The results cover [graded chains](#how-does-the-cut-change-on-a-graded-grid), [two-dimensional grids](#where-should-the-boundary-run-in-two-dimensions) and [nonlinear equations](#what-changes-with-a-nonlinear-reaction) under the assumptions below.
 
 **How to use the results.** A solver that couples finite elements (FE) to a neural operator has two decisions to make. It can [check a predicted reaction force](#when-a-neural-operator-predicts-the-reaction) against an FE evaluation before using it in the next update. If the check fails, it uses the FE reaction. A separate [error bound](#learned-and-exact-reactions-on-the-same-mesh) tells the solver when it can stop.
 
@@ -22,7 +22,7 @@ A domain decomposition solver splits a problem into smaller ones and exchanges d
     </picture>
   </a>
 </p>
-<p align="center"><em>The 2,516 small points mark source locations in 216 modules. Follow the dark path from Schur elimination to the use of previous interface updates. The 28 labels move with the modules they identify.</em></p>
+<p align="center"><em>The 2,516 small points mark source locations in 216 modules. The <a href="References/Columns/proof.svg">column-cut study</a> has its own proof map. Follow the dark path from Schur elimination to the use of previous interface updates. The 28 labels move with the modules they identify.</em></p>
 
 <p align="center">
   <a href="Visualization/proof-graph.html?raw=1"><strong>Interactive graph</strong></a> &nbsp;·&nbsp;
@@ -164,6 +164,56 @@ Read the higher colored marker at each integer. In **(a)**, $24/6=4$ gives cuts 
 ![The norm estimates on the left meet the integer comparison on the right. Arrows show direct proof references.](References/Figures/cut_proof.svg)
 
 The diagram shows 16 of the 23 theorems in the OptimalCut module and 21 direct references. The [assembly proof](References/OptimalCut.lean#L287) also derives the operator from the two local residual equations. [Derivation and assumptions](References/TwoPass.md#where-to-join-the-reconstructed-fields) · [Proof diagram PDF](References/Figures/cut_proof.pdf?raw=1) · [All proof inputs](References/cut_graph.csv)
+
+### How does the cut change on a graded grid?
+
+Replace the node number by cumulative resistance $X_i=\sum_{e<i}r_e$ with $r_e>0$ and $X_0=0$. On a chain of $N$ edges the [sharp gain](References/Columns/ColumnCut.lean#L650) and [all minimizing cuts](References/Columns/ColumnCut.lean#L714) satisfy
+
+```math
+\begin{gathered}
+G(m)=\frac{\max\{(X_N-X_a)X_m,\ X_b(X_N-X_{m+1})\}}{X_a(X_N-X_b)},\\[6pt]
+m\text{ optimal}\ \Longleftrightarrow\
+X_m\le\frac{X_b X_N}{X_N-X_a+X_b}\le X_{m+1}.
+\end{gathered}
+```
+
+The target is 9.5 in the example below. It lies between nodes 4 and 5, so the unique optimum is cut 4. Reusing the uniform-grid predictions of 5 and 6 gives errors **11.1% and 33.3% higher**. [Flux derivation and exact example](References/Columns/ColumnCut.md#a-chain-with-unequal-resistances).
+
+![A graded chain with the resistance target and the six exact gains](References/Columns/graded.svg)
+
+### Where should the boundary run in two dimensions?
+
+Hold the two exchange columns and local solves fixed. The black line separates the values kept from the two solves. In a heterogeneous **15 by 9** interior grid, the best straight cut after column 9 gives a worst error of 0.05520 for unit input radius. Allowing an independent cut in each row brings this down to 0.04683, a **15.17% reduction**. This example assigns no cost to extra boundary length.
+
+![Same scale for the straight and row-dependent reconstructions, with exchange columns in blue](References/Columns/straight.svg)
+
+**How to find the cut.** At node $i$ in column $c_i$, let $L_i$ and $R_i$ be the worst absolute errors from retaining the left and right outputs after two updates. Compare each right cost with the largest left cost through the same column. The last column that passes the strict test gives one optimal cut, with $b$ as the fallback.
+
+```math
+m^\star=\max\left(\{b\}\cup
+\left\{c_i:c_i<a,\ R_i>\max_{c_j\le c_i} L_j\right\}\right).
+```
+
+This [rule](References/Columns/ColumnCut.lean#L532) also works when the spatial costs are nonmonotone. Apply it within each row for the [staircase solution](References/Columns/ColumnCut.lean#L555). The [two-peak plot](References/Columns/limits.svg) shows why tolerance 0.050 admits no straight cut here.
+
+### What changes with a nonlinear reaction?
+
+For order-preserving local solves $P,Q$ that read one fixed exchange trace each, only two input fields are needed. On an input box $\ell\le u\le h$, the [exact nodal error](References/Columns/ColumnCut.lean#L177) relative to $z$ is
+
+```math
+E_i(F)=\max\{z_i-F(\ell)_i,\ F(h)_i-z_i\},
+\qquad L_i=E_i(P\circ Q),\quad R_i=E_i(Q\circ P).
+```
+
+The [network theorem](References/Columns/ColumnCut.lean#L443) constructs the local solutions under explicit sign, grounding, continuity and boundary-weight assumptions. We tested a cubic reaction on the first six columns of the same graph. Increasing the input radius from 1 to 4 to 16 moves the unique best straight cut from **9 to 10 to 11**. The color shows absolute error divided by radius.
+
+![Normalized full-field errors and optimal cuts for three cubic-reaction cases](References/Columns/reacting.svg)
+
+![Gains for each candidate and the minimizing column for eleven sampled radii](References/Columns/amplitude.svg)
+
+Lean proves the optimization and comparison results. Python checks **10,368 rational residual inequalities** and separates the winning cut from every competitor in each example. The points in panel (b) leave the transition radii between samples open.
+
+[All six plates (PDF)](References/Columns/columns.pdf?raw=1) · [Proof map](References/Columns/proof.svg) · [Equations and experiments](References/Columns/ColumnCut.md) · [Literature comparison](References/Columns/Sources.md) · [Exact bounds](References/Columns/gains.csv)
 
 ### When do two Newton solves agree?
 
@@ -456,6 +506,8 @@ The [source audit](References/ClaimAudit.md) follows two routes from classical S
 The [companion register](References/Companions.md) tracks **167 further theorems in 23 files**. Our [comparison with the sources](References/ProofIndex.md#how-to-read-the-evidence) identifies 7 results or steps from the cited texts, 59 deductions under revised questions or hypotheses, 78 auxiliary results and 23 tests of sharpness or limitations. These classifications describe the role of each proof. They establish no claim of originality.
 
 The [theorem index](References/ProofIndex.md#modules) links all 195 direct proof references between these theorems in both directions. The opening graphic includes these theorems. Their [separate dependency table](References/companion_edges.csv) supplies 1,020 direct references between distinct declarations in the combined graph.
+
+The [column-cut study](References/Columns/ColumnCut.md) adds a separate [inventory of 38 named theorems](References/Columns/Proofs.md) with 52 direct theorem references. Its [128 declarations](References/Columns/column_graph.csv) are tracked separately from the rotating graph and the 23-file register. [Review the assumptions and literature](References/Columns/Sources.md).
 
 The [historical cross-check](References/Archive/README.md) compares two bibliography editions. Of 1,811 later records, 503 carried usable DOIs. The comparison exposed a misassigned article, two exchanged keys and 481 further identifiers outside the project index. The [eight follow-up readings](References/Archive/Reading.md) include two papers found among these leads. These leads and the [open comparisons](References/coverage.csv) show where the literature review remains incomplete.
 

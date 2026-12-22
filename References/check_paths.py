@@ -160,6 +160,9 @@ if __name__ == "__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--write",action="store_true")
     args=p.parse_args()
+    import subprocess
+    import sys
+    subprocess.run([sys.executable, str(ROOT/"Columns"/"check.py")],check=True)
     from check_stencil import verify
     assert verify() == (220, 715, 6578)
     print("Discrete trace transfer and cubic identity checked on 6,578 columns")
