@@ -41,6 +41,11 @@ dialog::backdrop{background:#22162a35}
 h2{font-size:20px;line-height:1.4;margin:16px 0;overflow-wrap:anywhere}
 pre{font:14px/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#33283f;background:#f7f6fa;padding:18px;border-left:3px solid var(--plum);border-radius:0 6px 6px 0}
 a{color:#006584}
+#companions{color:#55246c;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#proofs{border-top:1px solid var(--rule);margin-top:16px;padding-top:10px}
+#proofs button{font-size:14px;padding:4px 7px;background:#f7f5fa;color:#55246c;border:1px solid #e0d7e8;border-radius:4px;overflow-wrap:anywhere}
+#proofs h3{font-size:13px;margin:6px 0;color:#554162}
+#proofs section{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
 #query{display:block;border:1px solid #ded7e6;border-radius:6px;padding:11px;width:100%;margin:14px 0}
 #results{height:44dvh;overflow:auto}
 #results button{display:block;width:100%;border-bottom:1px solid var(--rule);text-align:left;padding:10px 2px;overflow-wrap:anywhere}
@@ -69,11 +74,11 @@ a{color:#006584}
 <button id="reset" class="group"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>Front view</button>
 </nav>
 </main>
-<footer><p>Drag to rotate. Select a label or a point to read the Lean excerpt.</p><p id="counts"></p></footer>
+<footer><p>Drag to rotate. Select a label or a point. <button id="companions">Browse 144 companion theorems</button></p><p id="counts"></p></footer>
 <dialog aria-labelledby="topic">
 <div class="row"><span id="topic"></span><button id="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <div id="search"><input type="search" id="query" autocomplete="off" placeholder="Search by module or theorem name" aria-label="Search by module or theorem name"><div id="hits"></div><div id="results"></div></div>
-<div id="detail"><h2 id="name"></h2><pre id="snippet"></pre><div class="row"><button id="more"></button><a id="source" target="_blank" rel="noopener noreferrer">Open source on GitHub ↗</a></div></div>
+<div id="detail"><h2 id="name"></h2><pre id="snippet"></pre><div class="row"><button id="more"></button><a id="source" target="_blank" rel="noopener noreferrer">Open source on GitHub ↗</a></div><div id="proofs"></div></div>
 </dialog>
 <script>
 const D=/*DATA*/;
@@ -87,7 +92,7 @@ const mobile=matchMedia('(max-width:690px)');
 const records=tips.map(t=>t.i).sort((i,j)=>D.decl[i][0].localeCompare(D.decl[j][0]));
 const ids=new Map(records.map(i=>[D.decl[i][0],i]));
 const count=n=>n.toLocaleString('en-US');
-$('counts').textContent=count(M.length)+' modules · '+count(arcs.length)+' dependencies · '+count(records.length)+' theorems';
+$('counts').textContent=count(M.length)+' modules · '+count(arcs.length)+' dependencies · '+count(records.length)+' source points';
 const targets=new Map();
 function follow(b,n){
   // The translation is relative to the hit area's own height.
@@ -146,26 +151,41 @@ function detail(j,caption){
   show(false,caption||M[m].m);
   $('name').textContent=id;
   $('snippet').textContent=D.snippets[j];
-  $('source').href='https://github.com/cyhcyh070126-bot/Lean-DDM/blob/e27eada0ec79f169729a2fe44e85de453c67caf2/'+src+(src.endsWith('.md')?'?plain=1':'')+'#L'+n;
+  $('source').href='https://github.com/cyhcyh070126-bot/Lean-DDM/blob/5e33290788043a2c0fe8f4bcb78a550e86d600a2/'+src+(src.endsWith('.md')?'?plain=1':'')+'#L'+n;
   $('more').textContent='More in '+M[m].m;
-  $('more').onclick=()=>search(m)
+  $('more').onclick=()=>search(m);
+  const area=$('proofs');
+  area.replaceChildren();
+  for(const [idx,title] of [[0,'Direct proof inputs'],[1,'Used in proofs of']]){
+    const entries=D.deps.filter(row=>row[1-idx]===j&&(row[2]&2)&&D.snippets[row[idx]]).map(row=>row[idx]);
+    if(!entries.length)continue;
+    const heading=document.createElement('h3'),group=document.createElement('section');
+    heading.textContent=title+' · source points only';
+    for(const k of entries.sort((a,b)=>D.decl[a][0].localeCompare(D.decl[b][0]))){
+      const button=document.createElement('button');button.textContent=D.decl[k][0];
+      button.onclick=()=>detail(k);group.append(button)
+    }
+    area.append(heading,group)
+  }
+  area.hidden=!area.childElementCount;dialog.scrollTop=0
 }
 let scope;
 function results(){
   const query=$('query').value.toLowerCase().trim();
   const matches=records.filter(j=>{
     const [name,m]=D.decl[j];
-    return (scope==null||m===scope)&&(name+' '+M[m].m).toLowerCase().includes(query)
+    return (scope==null||m===scope||(scope==='companions'&&M[m].m.startsWith('Ref.')))&&(name+' '+M[m].m).toLowerCase().includes(query)
   });
-  $('hits').textContent=count(matches.length)+(matches.length===1?' theorem':' theorems');
+  $('hits').textContent=count(matches.length)+(matches.length===1?' result':' results');
   $('results').replaceChildren(...matches.map(j=>{
     const b=document.createElement('button');b.textContent=D.decl[j][0];b.onclick=()=>detail(j);return b
   }));
   $('results').scrollTop=0
 }
 function search(m=null){
-  scope=m;$('query').value='';results();show(true,m==null?'Find a theorem':M[m].m)
+  scope=m;$('query').value='';results();show(true,m==null?'Find a theorem':m==='companions'?'Companion theorems':M[m].m)
 }
+$('companions').onclick=()=>search('companions');
 $('query').oninput=results;$('find').onclick=()=>search();
 $('close').onclick=()=>dialog.close();
 dialog.onclick=e=>{

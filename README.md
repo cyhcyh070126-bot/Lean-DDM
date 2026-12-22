@@ -18,19 +18,21 @@ A domain decomposition solver splits a problem into smaller ones and exchanges d
       <source media="(prefers-reduced-motion: reduce) and (max-width: 680px)" srcset="assets/readme/proof-graph-mobile.png">
       <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/proof-graph.png">
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="assets/readme/proof-graph-mobile.svg">
-      <img src="assets/readme/proof-graph.svg" width="1080" alt="A single Lean dependency graph with 22 labels. The graph rotates from a front view with the Poisson equation and Schur complement at the base, Schwarz methods in the middle and hybrid solvers at the top.">
+      <img src="assets/readme/proof-graph.svg" width="1080" alt="A single Lean dependency graph with 26 labels. The graph rotates from a front view with the Poisson equation and Schur complement at the base, Schwarz methods in the middle and hybrid solvers at the top.">
     </picture>
   </a>
 </p>
-<p align="center"><em>The proof graph connects each prerequisite module to the modules that use it. The dark path follows 17 such connections from Schur elimination to an iteration that uses previous interface updates. Small dots mark theorem records.</em></p>
+<p align="center"><em>The 2,493 small points mark source locations in 215 modules. Follow the dark path from Schur elimination to the use of previous interface updates. The 26 labels move with the modules they identify.</em></p>
 
 <p align="center">
   <a href="Visualization/proof-graph.html?raw=1"><strong>Interactive graph</strong></a> &nbsp;·&nbsp;
   <a href="assets/readme/proof-graph.pdf?raw=1">Vector PDF</a> &nbsp;·&nbsp;
   <a href="Visualization/media/proof-graph.mp4?raw=1">Film · 60 fps</a> &nbsp;·&nbsp;
-  <a href="Visualization/README.md#theory-labels">22&nbsp;theory&nbsp;labels</a> &nbsp;·&nbsp;
+  <a href="Visualization/README.md#theory-labels">26&nbsp;theory&nbsp;labels</a> &nbsp;·&nbsp;
   <a href="docs/FIGURES.md">All figures</a>
 </p>
+
+**Explore the proofs.** In the [rotating viewer](Visualization/proof-graph.html?raw=1), choose **Browse 144 companion theorems** or select one of the four new labels. [Weighted Schwarz](References/WeightedSchwarz.md) asks how accurate a local solve must be. [Parallel RAS](References/TwoPass.md) distinguishes one update from two. [Probe coverage](References/ProbeCoverage.md) tests what finite samples can establish. [Robin mismatch](References/UnpairedRobin.md) shows how one parameter can amplify a mode. The [full explorer](Visualization/explorer.html?raw=1) offers [13 step-by-step proofs](docs/Foundations.md) and the underlying dependencies.
 
 ## The model
 
@@ -49,7 +51,7 @@ The value of the solution along an interface is its **trace**. Start with a unit
 
 **(b) Dirichlet–Neumann.** The diamond at $c$ marks the relaxed value. On a rod split into two unit lengths with stiffnesses 2 and 1, the left subdomain returns a reaction. The right subdomain receives its negative. A unit displacement error becomes $-2$. Weighting the returned displacement by $1/3$ and the previous one by $2/3$ cancels the error for this scalar problem.
 
-[Schwarz’s original argument](References/Classical.md) · [Both derivations](docs/Results.md#the-model) · [Eight paths through the Lean proofs](docs/Foundations.md)
+[Schwarz’s original argument](References/Classical.md) · [Both derivations](docs/Results.md#the-model) · [Thirteen paths through the Lean proofs](docs/Foundations.md)
 
 ## What is proved
 
@@ -84,6 +86,15 @@ At equality, a [two-site example](References/SchwarzEndpoint.lean#L75) passes ev
 
 In this [three-site calculation](References/Figures/README.md#local-inaccuracy-on-overlapping-patches), patches 1–2 and 2–3 overlap at one site. The row ratio is 0.6. The two curves meet at a residual allowance of 0.4, where both updates preserve a constant error. [Follow the proof dependencies](References/ProofIndex.md#weightedrows) · [Open the vector map](References/Figures/weighted_proof.pdf?raw=1)
 
+<details>
+<summary>Follow the weighted Schwarz argument through 19 Lean theorems</summary>
+
+![The row and patch bounds lead to convergence for both sweep orders. The right branch shows a stationary error at the limiting residual.](References/Figures/weighted_proof.svg)
+
+The arrows show 21 direct uses in proof bodies. The right branch tests equality in the residual condition. [Read the hypotheses](References/WeightedSchwarz.md) · [Open the vector diagram](References/Figures/weighted_proof.pdf?raw=1)
+
+</details>
+
 ### One update or two?
 
 In parallel restricted additive Schwarz (RAS), a subdomain sends boundary data to its neighbor. The information returns after the next update. Let $P$ be the product of the norms of the two interface maps in the [block factorization](References/TwoPass.md). For the finite-dimensional iteration matrix $T$ we prove
@@ -99,6 +110,12 @@ On [four Poisson sites](References/PoissonFour.lean#L48) with two overlapping th
 ![The peak of a four-point error falls from one to one quarter to one sixteenth. The dashed curve predicts twice the actual number of error halvings.](References/Figures/parallel.svg)
 
 Five parallel updates reduce the peak by a factor of 1,024. The [four-point calculation](References/Figures/README.md#a-full-step-and-a-pair) checks the iteration unit in [Theorem 3.2 of Gander, Loisel and Szyld](https://pure.hw.ac.uk/ws/portalfiles/portal/9225249/szyld2.pdf#page=9).
+
+**Does the same factor apply at every grid point?** On a second grid with 12 intervals, the two exchanged errors fall by a factor of ten every two updates. The orange curve multiplies the later field by ten. Where it meets the blue curve, the same rule holds for that site.
+
+![The first pair scales both exchanged errors by one tenth. At site 5 it scales the error by one quarter. After the first reconstruction every site follows the one-tenth law.](References/Figures/retained.svg)
+
+In **(a)** the incoming error is one at every interior site. After two updates the error is 0.10 at sites 2 and 8 but 0.25 at site 5. In **(b)** the comparison starts one update later. Both curves now agree everywhere because the reconstructed field is determined by the two traces. For this stencil $T^3=T/10$. [Derivation](References/TwoPass.md#a-check-using-the-discrete-residual) · [Grid data](References/Figures/retained.csv) · [Independent check](References/Figures/check.py)
 
 ### When do two Newton solves agree?
 
@@ -154,15 +171,25 @@ For a **fixed** linear error map, [two estimates based on the same random probes
 \lVert A\rVert\le\frac{\max_j \lVert A x_j\rVert}{c}.
 ```
 
+![The power estimates approach 0.6. Two coordinate probes underestimate the norm most strongly near 45 degrees.](References/Figures/sampling.svg)
+
+**(a)** The norm of one update exceeds one although the asymptotic factor is 0.6. **(b)** The true norm stays at 1.2 while a change of direction alters the largest observed output.
+
 This condition is also necessary for that bound to hold for **all** such maps. In the [two-coordinate example](References/Figures/README.md#long-run-growth-and-a-finite-test), the largest measured value is 0.849 to three decimals, yet the operator norm is 1.2. The coverage factor $c=1/\sqrt{2}$ recovers the correct upper bound before rounding. No finite set of values alone gives the same guarantee for an unrestricted nonlinear operator.
 
-[All 14 panels and data](References/Figures/README.md) · [Vector PDF](References/Figures/examples.pdf?raw=1) · [Source editions](References/EditionNotes.md) · [Proof register](References/Companions.md)
+[All 16 panels and data](References/Figures/README.md) · [Vector PDF](References/Figures/examples.pdf?raw=1) · [Source editions](References/EditionNotes.md) · [Proof register](References/Companions.md)
+
+### What changes with scale?
+
+![A shrinking element hides a fixed trace error. A penalty on a fixed spring chain improves the residual bound only up to a strict ceiling.](References/Figures/increments.svg)
+
+**(a)** A boundary error of one can coexist with two volume increments whose norms sum to $2\sqrt{h/3}$. Decreasing the element length $h$ makes the sum arbitrarily small. **(b)** On the fixed eight-spring chain, increasing the penalty improves the residual estimate, but the optimal coefficient stays below $4-\sqrt{40/3}$ at every finite penalty. [Element calculation](References/FieldStop.md) · [Spring model](References/SchurAudit.md) · [Figure data](References/Figures/README.md#changes-in-scale)
 
 ### How the interface proofs connect
 
 At a shared cut, [force balance](DDM/Interface.lean#L26) and the [fixed-point identity](DDM/Interface.lean#L46) establish that an [exact fixed point](DDM/Interface.lean#L55) solves the interface equation. The [next proof](DDM/Interface.lean#L60) combines that result with Schur elimination to recover the original block equations. These links appear in the Lean proof terms.
 
-[Eight paths through the proofs](docs/Foundations.md) · [Assumptions and derivations](docs/Results.md#what-is-proved) · [Proof paths for reaction measurements](Supplements/Probes/Paths.md)
+[Thirteen paths through the proofs](docs/Foundations.md) · [Assumptions and derivations](docs/Results.md#what-is-proved) · [Proof paths for reaction measurements](Supplements/Probes/Paths.md)
 
 ## When can Schwarz iteration stop?
 
@@ -380,13 +407,13 @@ The [source audit](References/ClaimAudit.md) follows two routes from classical S
 
 The [companion register](References/Companions.md) tracks **144 further theorems in 22 files**. Our [comparison with the sources](References/ProofIndex.md#how-to-read-the-evidence) identifies 7 results or steps from the cited texts, 53 deductions under revised questions or hypotheses, 61 auxiliary results and 23 tests of sharpness or limitations. These classifications describe the role of each proof. They establish no claim of originality.
 
-The [theorem index](References/ProofIndex.md#modules) links all 152 direct proof references between these theorems in both directions. The companion files have [separate dependency exports](References/companion_edges.csv) and are excluded from the opening graphic.
+The [theorem index](References/ProofIndex.md#modules) links all 152 direct proof references between these theorems in both directions. The opening graphic includes these theorems. Their [separate dependency table](References/companion_edges.csv) supplies 767 direct references between distinct declarations in the combined graph.
 
 The [historical cross-check](References/Archive/README.md) compares two bibliography editions. Of 1,811 later records, 503 carried usable DOIs. The comparison exposed a misassigned article, two exchanged keys and 481 further identifiers outside the project index. The [eight follow-up readings](References/Archive/Reading.md) include two papers found among these leads. These leads and the [open comparisons](References/coverage.csv) show where the literature review remains incomplete.
 
-The [joint graph](Visualization/README.md#reading-the-graph) groups **5,264 declarations** in **193 modules**. Of **22,177 direct references** between distinct declarations, those crossing module boundaries form **722 directed module pairs**. Types and proof bodies are tracked separately. The [**2,349 source locations**](Visualization/README.md#counting-the-theorem-points) marked by small dots comprise 2,335 explicit theorem declarations, 13 projections of proof fields and one instance. These counts describe the export and do not measure originality.
+The [joint graph](Visualization/README.md#reading-the-graph) groups **5,524 declarations** in **215 modules**. Of **22,944 direct references** between distinct declarations, those crossing module boundaries form **752 directed module pairs**. Types and proof bodies are tracked separately. The [**2,493 source locations**](Visualization/README.md#counting-the-theorem-points) marked by small dots comprise 2,479 explicit theorem declarations, 13 projections of proof fields and one instance. These counts describe the export and do not measure originality.
 
-- [15 root modules](docs/Foundations.md#root-modules) · [90 proof paths](Supplements/Atlas/Paths.md) · [Reaction proof paths](Supplements/Probes/Paths.md)
+- [21 root modules](docs/Foundations.md#root-modules) · [90 proof paths](Supplements/Atlas/Paths.md) · [Reaction proof paths](Supplements/Probes/Paths.md)
 - [Earlier statement register](Verification/Proofs.csv) · [Reaction statements](Supplements/Probes/claims.csv) · [Proof and citation review](docs/ScientificReview.md) · [Figure checks](docs/FigureAudit.md)
 - [Scope and open questions](docs/ROADMAP.md) · [Documentation](docs/README.md)
 

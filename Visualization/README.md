@@ -4,7 +4,7 @@
 
 ## The same proofs in three dimensions
 
-The current graph combines the [Atlas export](../Supplements/Atlas/declarations.csv) with the [measured reaction chapter](../Supplements/Probes/claims.csv). Both HTML viewers, the 22-label SVGs, stills, PDF, single-graph film and matching WebP previews use all **193 modules**. [How to interpret the marks](#reading-the-graph) · [Sources for the 22 labels](#theory-labels)
+The current graph combines the [Atlas export](../Supplements/Atlas/declarations.csv) with the [measured reaction chapter](../Supplements/Probes/claims.csv) and [22 companion modules](../References/ProofIndex.md). Both HTML viewers, the 26-label SVGs, stills, PDF, single-graph film and matching WebP previews use all **215 modules**. [How to interpret the marks](#reading-the-graph) · [Sources for the 26 labels](#theory-labels)
 
 <p align="center">
   <a href="../assets/readme/proof-graph.svg?raw=1" title="Open the rotating graph">
@@ -12,7 +12,7 @@ The current graph combines the [Atlas export](../Supplements/Atlas/declarations.
       <source media="(prefers-reduced-motion: reduce) and (max-width: 680px)" srcset="../assets/readme/proof-graph-mobile.png">
       <source media="(prefers-reduced-motion: reduce)" srcset="../assets/readme/proof-graph.png">
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="../assets/readme/proof-graph-mobile.svg">
-      <img src="../assets/readme/proof-graph.svg" width="1080" alt="A single Lean dependency graph with 22 labels. The graph rotates from a front view with the Poisson equation and Schur complement at the base, Schwarz methods in the middle and hybrid solvers at the top.">
+      <img src="../assets/readme/proof-graph.svg" width="1080" alt="A single Lean dependency graph with 26 labels. The graph rotates from a front view with the Poisson equation and Schur complement at the base, Schwarz methods in the middle and hybrid solvers at the top.">
     </picture>
   </a>
 </p>
@@ -21,17 +21,17 @@ The current graph combines the [Atlas export](../Supplements/Atlas/declarations.
 
 The [desktop SVG](../assets/readme/proof-graph.svg) and [phone SVG](../assets/readme/proof-graph-mobile.svg) rotate once every 16 seconds. Zoom in to inspect individual branches. The [desktop WebP](media/proof-graph.webp) and [phone WebP](media/proof-graph-mobile.webp) retain the shorter 10-second turn at 20 fps. The phone layout wraps each label onto two lines. Browsers that request reduced motion get the [static figure](../docs/FIGURES.md#proof-graphs).
 
-The film starts from the same view as the PDF and turns once in 20 seconds at 60 fps. The 22 labels move up and down with their modules. They stay horizontal and keep their order on either side. When two labels approach each other, both shift to leave room for the text. All 2,349 theorem points remain in the scene throughout the turn. Depth helps separate branches on screen and has no mathematical meaning.
+The film starts from the same view as the PDF and turns once in 20 seconds at 60 fps. The 26 labels move up and down with their modules. They stay horizontal and keep their order on either side. When two labels approach each other, both shift to leave room for the text. All 2,493 theorem points remain in the scene throughout the turn. Depth helps separate branches on screen and has no mathematical meaning.
 
-Open the downloaded HTML file in a browser. Drag the graph or move the slider to change the viewing angle. Select a topic for a representative theorem, a small point for a specific theorem or a module for its theorem list. **Find a theorem** searches the names. The excerpts work offline. **Open source on GitHub** requires repository access. **Front view** restores the camera position of the PDF.
+Open the downloaded HTML file in a browser. Drag the graph or move the slider to change the viewing angle. Select a topic for a representative theorem, a small point for a specific theorem or a module for its theorem list. **Find a theorem** searches the names. Choose **Browse 144 companion theorems** to restrict the list to the newer proofs. In a detail panel, follow direct proof inputs or the later proofs that use the result. These links cover source points only. The full explorer also exposes types, definitions and helper declarations. The excerpts work offline. **Open source on GitHub** requires repository access. **Front view** restores the camera position of the PDF.
 
 ### Other layouts
 
-**Archive.** The comparison films and loops below preserve the [154-module edition](https://github.com/cyhcyh070126-bot/Lean-DDM/tree/2139b364042078676d3ed0d1433414b7498a4c54/Visualization). The downloadable explorer includes the subsequent reaction chapter. Select **Fibers 3D** or **Dendrite 3D** there to view the current data in either layout.
+Both layouts, the paired loops, the growth films and the close-ups use the same 215-module graph as the front page. The [154-module edition](https://github.com/cyhcyh070126-bot/Lean-DDM/tree/2139b364042078676d3ed0d1433414b7498a4c54/Visualization) remains in the repository history.
 
 [**Both layouts at 60 fps**](media/orbit.mp4) · [Desktop](media/orbit.webp) · [Phone](media/orbit-mobile.webp) · [Theory labels](#theory-labels) · [GIF](media/orbit.gif) · [**Dendrite 3D**](media/dendrite-3d.mp4) · [**Fibers 3D**](media/fibers-3d.mp4) · [Download the explorer](explorer.html?raw=1)
 
-The archived 10-second loop shows the 154-module graph at 25 fps in WebP (1120 × 560 side by side, 800 × 1120 stacked) or 20 fps in GIF (960 × 480). All four rotating films use 60 fps. Each frame projects the 3D control points at its own camera angle. The side-by-side film takes 18 seconds per revolution. In the Dendrite 3D and Fibers 3D films each layout turns once over 36 seconds. The first 30 seconds reveal the graph in dependency order. The final six seconds show all the connections. These archived films use the same [combined export](../Supplements/Atlas/README.md#how-to-audit-a-claim), including the [nonlinear field results](../Supplements/Atlas/NonlinearLift.md).
+The 10-second loop shows the 215-module graph at 25 fps in WebP (1120 × 560 side by side, 800 × 1120 stacked) or 20 fps in GIF (960 × 480). All four rotating films use 60 fps. Each frame projects the 3D control points at its own camera angle. The side-by-side film takes 18 seconds per revolution. In the Dendrite 3D and Fibers 3D films each layout turns once over 36 seconds. The first 30 seconds reveal the graph in dependency order. The final six seconds show all the connections. The [companion index](../References/ProofIndex.md) covers the added proofs of weighted convergence, the parallel rate test and the other interface calculations.
 
 The two layouts follow the presentation of the [MIT LAMM 3D atlas](https://github.com/lamm-mit/multiscale-fracture-lean/blob/6f32aaf17294dfb8ec21b880b705d37b4b0c9917/viz/3d/README.md). The tree adds depth to the paper figure. The second view distributes modules across eight folds. At each level the layout balances the folds, preferring the fold of the predecessor with the most references outside the highlighted path when possible. The colors, depth and folds are drawing choices. They carry no information about error, material properties or proof difficulty. The tree and the folds use exactly the same references between modules.
 
@@ -39,33 +39,35 @@ The two layouts follow the presentation of the [MIT LAMM 3D atlas](https://githu
 
 ## Counting the theorem points
 
-Lean classifies 4,006 records in the joint export as `theorem`. The graph draws a small point only when the export also supplies a line number. This leaves 2,349 points. The other 1,657 records remain part of the declaration data.
+The first two exports tag 4,006 records as `theorem` and give 2,349 of them a source location. The companion export adds 144 explicit theorems with verified line numbers. The other 116 companion declarations are definitions or generated helpers. The graph draws 2,493 source points in total. Unlocated declarations remain searchable in the full explorer.
 
 | Source form | Points | Where to check |
 |---|---:|---|
-| `theorem` | 2,334 | [Atlas register](../Supplements/Atlas/declarations.csv) and [reaction register](../Supplements/Probes/claims.csv) |
+| `theorem` | 2,478 | [Companions](../References/companion_theorems.csv), [Atlas register](../Supplements/Atlas/declarations.csv) and [reaction register](../Supplements/Probes/claims.csv) |
 | `private theorem` | 1 | [TraceMetric.scalar_bound](../Supplements/Atlas/TraceMetric.lean#L17) |
 | `instance` with a propositional target | 1 | [Planes.projectable](../DDM/Planes.lean#L23) |
 | Projections of proof fields in `TraceAssembly.Model` | 4 | [Model fields](../Supplements/Interfaces/README.md?plain=1#L1219) |
 | Projections of proof fields in `Game.Split` | 9 | [Split fields](../Supplements/Probes/GameSpace.lean#L42) |
 
-The 2,335 explicit declarations include the private theorem. A projection retrieves a hypothesis from a structure. It does not supply a new proof of that hypothesis. The number of points measures source coverage. It gives no count of independent mathematical results.
+The 2,479 explicit declarations include the private theorem. A projection retrieves a hypothesis from a structure. It does not supply a new proof of that hypothesis. The number of points measures source coverage. It gives no count of independent mathematical results.
 
-From the repository root, run `python Visualization/check_sources.py` to [check the classification](check_sources.py). The script adds the recorded offsets for Lean blocks embedded in Markdown, checks each source line, and resolves all 22 label targets against the resulting index.
+From the repository root, run `python Visualization/check_sources.py` to [check the classification](check_sources.py). The script adds the recorded offsets for Lean blocks embedded in Markdown, checks each source line, and resolves all 26 label targets against the resulting index.
 
 ## Theory labels
 
-The [static graph](../assets/readme/proof-graph.png) and [vector PDF](../assets/readme/proof-graph.pdf) show all 22 labels on one drawing. Each column below follows one side of the graph from top to bottom. Select a label to open a theorem in that module. Straight lines connect labels to modules. Curves between modules show dependencies. The archived comparison film uses the original 18 labels.
+The [static graph](../assets/readme/proof-graph.png) and [vector PDF](../assets/readme/proof-graph.pdf) show all 26 labels on one drawing. Each column below follows one side of the graph from top to bottom. Select a label to open a theorem in that module. Straight lines connect labels to modules. Curves between modules show dependencies. The two-layout comparison film uses 18 labels across the two views.
 
 | Left labels | Right labels |
 |---|---|
 | [Hybrid solvers](../Supplements/Refinement/README.md?plain=1#L1889) | [History search](../Supplements/SolverBridge/WindowDN.lean#L41) |
-| [Robin transmission](../DDM/Robin.lean#L105) | [Heavy ball](../Supplements/Probes/MomentumPlan.lean#L49) |
+| [Weighted Schwarz](../References/HSchwarz.lean#L42) | [Heavy ball](../Supplements/Probes/MomentumPlan.lean#L49) |
 | [Adaptive probes](../Supplements/Probes/GameOptimal.lean#L59) | [Energy recovery](../Supplements/Probes/GameEnergy.lean#L99) |
 | [Stopping criterion](../DDM/Stopping.lean#L34) | [Neural traces](../Supplements/Refinement/README.md?plain=1#L1287) |
-| [Inexact sweeps](../Supplements/Atlas/VariableSweep.lean#L54) | [Thin overlap](../DDM/Thin.lean#L89) |
-| [Nonlinear residual](../Supplements/Atlas/NonlinearLift.lean#L261) | [Dirichlet problem](../DDM/Dirichlet.lean#L85) |
-| [Reaction data](../Supplements/Probes/ReactionData.lean#L101) | [Alternating Schwarz](../DDM/Alternating.lean#L117) |
+| [Probe coverage](../References/ProbeCaps.lean#L84) | [Thin overlap](../DDM/Thin.lean#L89) |
+| [Inexact sweeps](../Supplements/Atlas/VariableSweep.lean#L54) | [Dirichlet problem](../DDM/Dirichlet.lean#L85) |
+| [Robin transmission](../DDM/Robin.lean#L105) | [Alternating Schwarz](../DDM/Alternating.lean#L117) |
+| [Nonlinear residual](../Supplements/Atlas/NonlinearLift.lean#L261) | [Parallel RAS](../References/PoissonFour.lean#L88) |
+| [Reaction data](../Supplements/Probes/ReactionData.lean#L101) | [Robin mismatch](../References/UnpairedRobin.lean#L73) |
 | [Additive Schwarz](../DDM/Stable.lean#L46) | [Xu–Zikatanov identity](../DDM/XZ.lean#L333) |
 | [Maximum principle](../DDM/Maximum.lean#L120) | [Mortar transfer](../Supplements/Interfaces/README.md?plain=1#L799) |
 | [Galerkin method](../DDM/Projection.lean#L30) | [Dirichlet–Neumann](../DDM/SharpDN.lean#L269) |
@@ -73,17 +75,17 @@ The [static graph](../assets/readme/proof-graph.png) and [vector PDF](../assets/
 
 ## Follow a proof
 
-The [eight reading paths](../docs/Foundations.md) start from local equations, boundary comparison, orthogonality, energy, transmission or block elimination. The initial path begins with the derivative of a definite integral. Use the numbered buttons to follow the calculation up to the exact geometric decay law. Every successive declaration uses the previous one in its body. The guide lists selected dependencies. **Uses** and **Used by** expose the others.
+The [thirteen reading paths](../docs/Foundations.md) cover the classical derivations and five companion arguments. Choose a path for a weighted sweep, a parallel RAS update, operator sampling, Newton drift or a Robin counterexample. The initial path begins with the derivative of a definite integral. Use the numbered buttons to follow the calculation up to the exact geometric decay law. Every successive declaration uses the previous one in its body. The guide lists selected dependencies. **Uses** and **Used by** expose the others.
 
 Choose **Film tour** to visit the original eight scenes across branches. **Replay** animates the entire module graph in dependency order. The camera motion and the order of a mathematical proof serve different purposes.
 
 ## Labeled views
 
-The first row is the current single-graph film. The remaining recordings and the growth preview preserve the 154-module edition.
+The same source data drive all eleven films. The camera and the selection of labels vary by view.
 
 [![The graph grows from Schur condensation to a history search.](media/schwarz.gif)](media/dendrite.mp4)
 
-[**Earlier graph**](media/dendrite.mp4) · [**Vector figure**](schwarz.svg) · [Eight results](#eight-results-in-the-close-ups) · [Two overlap widths](#two-overlap-widths)
+[**Graph growth**](media/dendrite.mp4) · [**Vector figure**](schwarz.svg) · [Eight results](#eight-results-in-the-close-ups) · [Two overlap widths](#two-overlap-widths)
 
 | Film | Resolution | Duration |
 |---|---|---|
@@ -103,10 +105,12 @@ The white [24-second loop](media/schwarz.gif) shows the whole chain first, then 
 
 ## Reading the graph
 
-The [Atlas](../Supplements/Atlas/) and [reaction](../Supplements/Probes/) exports together contain **5,264 declarations** and **22,177 distinct direct references** between different declarations. A reference may occur in the type, the body or both. The explorer retains those distinctions.
+The [Atlas](../Supplements/Atlas/), [reaction](../Supplements/Probes/) and [companion](../References/Companions.md) exports together contain **5,524 declarations** and **22,944 distinct direct references** between different declarations. A reference may occur in the type, the body or both. The explorer retains those distinctions.
 
-- **193 large points** represent source modules. **722 directed connections** group references across modules, from prerequisite to user. The deep purple path on white paper follows 17 of these connections across 18 modules. It is one longest path at this resolution.
-- **2,349 small tips** mark theorem records with a source position. The [source count](#counting-the-theorem-points) separates explicit declarations from generated projections and an instance. A short stem associates a theorem with its module. Intra-module dependencies remain accessible through the declaration panel.
+The companion files add 260 declarations and 767 direct references. Of the 689 internal records one is a recursive self-reference. Another 79 references use atlas declarations. Four additional uses of `DDM.Modes.reflect.eq_1` stay in the [raw table](../References/companion_edges.csv) because the atlas has no standalone row for this generated equation. The graph includes 24 new module pairs within the companions and six from the earlier atlas. Module keys beginning with `Ref.` distinguish files such as `Ref.FieldStop` from the older `FieldStop`. The Lean names are unchanged. Root modules have no incoming project reference. Sharing a topic alone does not connect them.
+
+- **215 large points** represent source modules. **752 directed connections** group references across modules, from prerequisite to user. The deep purple path on white paper follows 17 of these connections across 18 modules. It is one longest path at this resolution.
+- **2,493 small tips** mark theorem records with a source position. The [source count](#counting-the-theorem-points) separates explicit declarations from generated projections and an instance. A short stem associates a theorem with its module. Intra-module dependencies remain accessible through the declaration panel.
 - Growth follows a topological ordering of modules. Color and spatial depth help separate nearby branches. The eight close-ups visit several branches. Consecutive scenes need not depend on one another.
 
 The progressive views, borderless close-ups and full-screen camera moves follow the formats described in [MIT LAMM’s multiscale fracture visualization](https://github.com/lamm-mit/multiscale-fracture-lean/blob/6f32aaf17294dfb8ec21b880b705d37b4b0c9917/viz/animation/README.md). The layout, drawing code, camera motion and data here are specific to Lean-DDM.
@@ -151,7 +155,7 @@ python -m pip install reportlab==4.4.9 pypdf==6.21.4
 python poster_pdf.py
 ```
 
-The [PDF exporter](poster_pdf.py) reads the Bézier curves, node positions and labels directly from `node poster.cjs --paths`. It embeds Bitstream Vera Sans and checks that the single page contains no raster images and that all 22 labels can be extracted in order.
+The [PDF exporter](poster_pdf.py) reads the Bézier curves, node positions and labels directly from `node poster.cjs --paths`. It embeds Times New Roman (set `TIMES_TTF` to the regular TTF path outside Windows) and checks that the single page contains no raster images and that all 26 labels can be extracted in order.
 
 For the films, run in this directory with Python 3.13, Node.js 24, Chromium and FFmpeg 7.1 with libx264 and libwebp_anim. The renderer uses Playwright Core. Set `FFMPEG` to the executable if it is outside your search path.
 
@@ -170,7 +174,7 @@ node check_export.cjs
 node test-single.cjs
 ```
 
-The [manifest](manifest.json) lists the input digests, path and scene locators. The verifier rebuilds the graph in memory, checks the HTML, compares all 38 displayed field pairs with the stored maximum errors, trace changes and bounds, decodes all eleven movies and four GIFs plus four animated WebP files and checks the [release hashes](SHA256SUMS). The browser test covers navigation, layout switching, touch input and the camera reset. The [3D audit](audit-3d.cjs) checks the identities and activation times of all 722 connections and 2,349 theorem tips in each layout. It tests 17 labels and 2,160 camera positions in each current 3D layout. File decoding and digests are separate checks on the recordings. For all four [paired exports](pair.js), it tests the position of every label and its projected endpoint at every camera angle.
+The [manifest](manifest.json) lists the input digests, path and scene locators. The verifier rebuilds the graph in memory, checks the HTML, compares all 38 displayed field pairs with the stored maximum errors, trace changes and bounds, decodes all eleven movies and four GIFs plus four animated WebP files and checks the [release hashes](SHA256SUMS). The browser test covers navigation, layout switching, touch input and the camera reset. The [3D audit](audit-3d.cjs) checks the identities and activation times of all 752 connections and 2,493 theorem tips in each layout. It tests 17 labels and 2,160 camera positions in each current 3D layout. File decoding and digests are separate checks on the recordings. For all four [paired exports](pair.js), it tests the position of every label and its projected endpoint at every camera angle.
 
 The [SVG renderer](rotation.cjs) projects every curve, theorem point and label at 40 evenly spaced angles. The browser interpolates the coordinates between successive views, including the transition back to the first view. Text remains horizontal throughout. The SVGs contain no scripts or embedded raster images.
 
@@ -189,7 +193,7 @@ node render.cjs single export 2160 20
 node hero.cjs
 ```
 
-The remaining commands render alternative views from whichever export is checked out. To reproduce the archived recordings, use the [earlier edition](https://github.com/cyhcyh070126-bot/Lean-DDM/tree/2139b364042078676d3ed0d1433414b7498a4c54/Visualization).
+The remaining commands render the other views and the finite element sweeps. To reproduce the archived recordings, use the [earlier edition](https://github.com/cyhcyh070126-bot/Lean-DDM/tree/2139b364042078676d3ed0d1433414b7498a4c54/Visualization).
 
 ```sh
 node vector.cjs

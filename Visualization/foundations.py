@@ -71,6 +71,55 @@ ROUTES = [
          "The projected estimate controls the full error along an admissible sequence when q is below one."),
         ("NonlinearLift.nonlinear_solve", "Equilibrium and stopping", "‖R(uₙ)‖ ≤ ε  ⇒  ‖uₙ − z‖ ≤ ε",
          "For the specified rational material law, the theorem proves existence of a fallback and a unique equilibrium, and gives the first stopping index for every admissible run.")]),
+    ("Weighted Schwarz · From a row to a full sweep", [
+        ("WeightedRows.row", "Separate the diagonal", "|aᵢᵢ xᵢ| ≤ |(Ax)ᵢ| + μ |aᵢᵢ| wᵢ R",
+         "With positive weights w and weighted error at most R, bound the off-diagonal sum by the row ratio μ."),
+        ("SchwarzPatch.estimate", "Allow a local residual", "|yᵢ| ≤ (μ M + ε R) wᵢ",
+         "The updated vector has weighted size at most M. The row residual is measured relative to the incoming envelope R."),
+        ("SchwarzPatch.shrink", "Control updated sites", "|yᵢ| ≤ (μ + ε) R wᵢ",
+         "An exterior value cannot exceed the incoming bound. With μ + ε below one, an interior maximum cannot exceed it either."),
+        ("WeightedSweep.visits", "Track each visit", "R stays valid throughout",
+         "A list of patch solves preserves the envelope. A site that has been visited retains the improved bound."),
+        ("WeightedSweep.multiplicative", "Cover all sites", "q = μ + ε",
+         "Coverage gives the smaller bound at every site at the end of a multiplicative sweep."),
+        ("SchwarzRate.successive_limit", "Repeat the sweep", "q < 1  ⇒  eₙ → 0",
+         "Use fixed local maps satisfying the scaled residual condition for all incoming errors."),
+        ("HSchwarz.full", "Solve the exact patches", "ε = 0",
+         "A nonnegative inverse of the comparison matrix supplies suitable weights. The exact solves give convergence of both ordered and properly damped simultaneous updates.")]),
+    ("Parallel RAS · One update or two?", [
+        ("TwoPass.interface", "Compress an eigenmode", "CBv = λu,  DAu = λv",
+         "For an eigenvector (x,y) of the parallel update use the two traces u = Cy and v = Dx."),
+        ("TwoPass.eigen_bound", "Bound the product", "|λ|² ≤ ‖CB‖ ‖DA‖",
+         "For nonzero λ both trace norms are positive. Multiply the inequalities and cancel those norms."),
+        ("TwoPass.radius", "Count one update", "ρ(T) ≤ √P",
+         "In finite dimension take the supremum over eigenvalues with P the product of the two norms."),
+        ("PoissonFour.exact_radius", "Exhibit a sharp mode", "ρ(T) = 1/4",
+         "On four interior sites, two overlapping three-site solves produce a mode attaining the square-root bound."),
+        ("PoissonFour.one_step", "Test the rate convention", "P = 1/16 < ρ(T)",
+         "Using the product itself as a per-update bound fails for this restricted additive Schwarz iteration.")]),
+    ("Sampling · A guarantee after choosing the operator", [
+        ("ProbeCaps.direction", "Cover directions", "c ‖u‖ ≤ |⟨u,xᵢ⟩|",
+         "Normalize any nonzero vector and select a probe with sufficient absolute inner product."),
+        ("ProbeCaps.sufficient", "Use the adjoint", "c ‖A‖ ≤ maxᵢ ‖Axᵢ‖",
+         "Apply the directional bound to adjoint images and use the equality of the two operator norms."),
+        ("ProbeCaps.exact_iff", "Check necessity", "Coverage ⇔ uniform estimate",
+         "For positive c, rank-one tests give the converse when the inequality must hold for every bounded linear map."),
+        ("ProbeSets.simultaneous", "Cover a finite family of cells", "Pr(success) ≥ 1 − N(1 − q)ᵐ⁺¹",
+         "Use m + 1 independent draws with probability at least q per prescribed cell. On the event that all N cells are hit the estimate holds simultaneously for every map.")]),
+    ("Newton · How two inexact solves drift apart", [
+        ("NewtonDefect.identity", "Keep the residual signs", "B Δ = model discrepancies + Rr − s",
+         "The reduced derivative applied to the update gap contains both model discrepancies, the restricted full residual and the negative reduced residual."),
+        ("NewtonDefect.restricted_residual", "Use global agreement", "B Δ = Rr − s",
+         "Differentiating agreement of the full and reduced maps removes the two model terms."),
+        ("NewtonBudget.forcing", "Use a common tolerance", "β ‖Δ‖ ≤ 2η ‖R‖ ‖F(u)‖",
+         "Use a lower bound for the reduced derivative and apply the relative tolerance separately to each solve."),
+        ("NewtonBudget.invariant", "Control later inputs", "qₙ τ + bₙ ≤ τ",
+         "If the reduced update propagates the discrepancy with factor qₙ and the one-step allowance is bₙ, an initial discrepancy at most τ stays below or equal to τ.")]),
+    ("Robin mismatch · A limit of the default", [
+        ("UnpairedRobin.band", "Check a common mode", "r < 1  ⇔  g − f < 2p",
+         "For a single unrelaxed exchange with positive f, g and p, compare |p − g| with p + f."),
+        ("UnpairedRobin.exceeds", "Test the geometric mean", "f = 1, g = 16, p = 4",
+         "The rate is 12/5 for these two positive impedances. Sharing an eigenbasis does not force equal paired eigenvalues.")]),
 ]
 
 
@@ -78,7 +127,7 @@ def checked_routes(ids, deps, snippets):
     bodies = {(a, b) for a, b, mode in deps if mode & 2}
     result = []
     for title, items in ROUTES:
-        steps = [dict(id=ids["DDM." + name], label=label, eq=eq, read=caption)
+        steps = [dict(id=ids[name if name in ids else "DDM." + name], label=label, eq=eq, read=caption)
                  for name, label, eq, caption in items]
         assert all(s["id"] in snippets for s in steps)
         for a, b in zip(steps, steps[1:]):

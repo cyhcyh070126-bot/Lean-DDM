@@ -4,20 +4,30 @@
     "declarations.csv": "389c270aa93beb8b93eb1a5e4ebc42678a163dcd4b03bbb5abbe45922c392916",
     "dependencies.csv": "aae2ca5da96dd0d901c001ac1082e066817a7a820124dc3a76c3edddea0c83f1"
   },
+  "companion_inputs": {
+    "field_graph.csv": "1c859036c230bde4062e14f741b740fa21e681a37df9f4a0083d14071999e5c8",
+    "schur_graph.csv": "6ed76dd4e7c190a5603b6b16d83b0216df0ea1a86b308915b62c33c3fd83dffe",
+    "model_graph.csv": "ab23c2d584adcb8232d1f01950fb44472cd3a3e8a019adbb43cfd36cf739a9d3",
+    "newton_graph.csv": "add85374198e53f0d2b7d517144025d89652f44f14b856a290f15d41592f8172",
+    "parallel_graph.csv": "508b49b49aae75a38ac6b76a77ce630298df76748356c9c70a2d53ab4bdbd4c2",
+    "weighted_graph.csv": "f65c08400a42cf581f70eb0b30fbf5006ffe2d8b733f65de14d644918df43309",
+    "companion_theorems.csv": "fad80cfc8f22bcc990b1be7626b18f88f90d487ff7b9893d083bc5d554d29f70",
+    "companion_edges.csv": "ac5b7ac30115662b1bac005b95f0a9e6caf9b5d3b3e94252f37ccab506240da8"
+  },
   "probe_inputs": {
     "sources.csv": "41c85097a468cacbd4f7c8ec907207d9041e1834ac31a84ef693230ea4843af9",
     "claims.csv": "0416f0f6c3be2da9836f5627c7f9d0f10f7814877ee081b2450ac0c22b2c547e",
     "edges.csv": "6d83f643dbfd4a256fe3305c8f7d693e0603c9e0275e254845e5e9b7d2e3cf30"
   },
   "counts": {
-    "routes": 8,
-    "snippets": 2349,
-    "nodes": 193,
-    "leaves": 2349,
-    "links": 722,
+    "routes": 13,
+    "snippets": 2493,
+    "nodes": 215,
+    "leaves": 2493,
+    "links": 752,
     "stops": 8,
-    "decl": 5264,
-    "deps": 22177
+    "decl": 5524,
+    "deps": 22944
   },
   "spine": [
     "DDM.Schur",

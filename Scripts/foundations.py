@@ -26,6 +26,12 @@ TOPICS = {
     "CrossedCell": ("Transfer across opposite diagonals", "DDM.CrossedCell.corner_rule"),
     "ReactionForms": ("Positive forms for reaction measurements", "DDM.Probes.Pos.cauchy"),
     "HybridNewton": ("Local nonlinear corrections", "DDM.HybridNewton.correction"),
+    "Ref.WeightedRows": ("Positive comparison weights", "WeightedRows.scaling"),
+    "Ref.TwoPass": ("Parallel interface products", "TwoPass.radius"),
+    "Ref.UnpairedRobin": ("Mismatched scalar spectra", "UnpairedRobin.band"),
+    "Ref.RestrictedNewton": ("Restriction of a Newton update", "RestrictedNewton.newton_steps"),
+    "Ref.PowerMean": ("Growth of operator powers", "PowerMean.complex"),
+    "Ref.DenseDraws": ("Dense random probes", "DenseDraws.dense"),
 }
 
 
@@ -60,13 +66,13 @@ def generate():
     result = [
         "# Starting points in the Lean proofs", "",
         "[The model](../README.md#the-model) · [3D explorer](../Visualization/explorer.html?raw=1) · [Historical sources](../References/Classical.md) · [More proof paths](../Supplements/Atlas/Paths.md)", "",
-        "## Eight routes through the proofs", "",
+        "## Thirteen routes through the proofs", "",
         "In the downloaded explorer, choose **Follow a proof** and use the numbered steps. Each step after the first uses the preceding declaration in its Lean body. Other hypotheses and dependencies still enter at every step. The links below open the actual source lines.", ""]
     for i, (title, steps) in enumerate(ROUTES, 1):
         result += [f"### {i}. {title}", "", "| Step | Declaration | Reading |", "|---|---|---|"]
         prev = None
         for j, (key, label, formula, note) in enumerate(steps, 1):
-            name = "DDM." + key
+            name = key if key in dec else "DDM." + key
             if prev is not None:
                 assert (prev, name) in body, (prev, name)
             reading = f"**{label}.** {formula}<br>{note}".replace("|", r"\|")
@@ -82,7 +88,7 @@ def generate():
         assert dec[example]["module"] == m
         result.append(f"| `{m}` | {subject} | {link(example)} | {counts[m]} | {len(after[m])} |")
     result += ["", "## Reproduction", "",
-        "Run `python Scripts/foundations.py` from the root. The command checks every route against the [atlas references](../Supplements/Atlas/dependencies.csv) and [reaction references](../Supplements/Probes/edges.csv), recomputes the root set and verifies this index against [the guide](../Visualization/foundations.py). To regenerate it after an intentional change, add `--write`. Run `python Supplements/Atlas/paths.py` to check source hashes and positions.", ""]
+        "Run `python Scripts/foundations.py` from the root. The command checks every route against the [atlas references](../Supplements/Atlas/dependencies.csv), [reaction references](../Supplements/Probes/edges.csv) and [companion references](../References/companion_edges.csv), recomputes the root set and verifies this index against [the guide](../Visualization/foundations.py). To regenerate it after an intentional change, add `--write`. Run `python Supplements/Atlas/paths.py` to check source hashes and positions.", ""]
     return "\n".join(result)
 
 

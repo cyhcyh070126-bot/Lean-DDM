@@ -2,7 +2,7 @@
 
 [The model](../README.md#the-model) · [3D explorer](../Visualization/explorer.html?raw=1) · [Historical sources](../References/Classical.md) · [More proof paths](../Supplements/Atlas/Paths.md)
 
-## Eight routes through the proofs
+## Thirteen routes through the proofs
 
 In the downloaded explorer, choose **Follow a proof** and use the numbered steps. Each step after the first uses the preceding declaration in its Lean body. Other hypotheses and dependencies still enter at every step. The links below open the actual source lines.
 
@@ -77,9 +77,56 @@ In the downloaded explorer, choose **Follow a proof** and use the numbered steps
 | 3 | [`DDM.NonlinearLift.convergence`](../Supplements/Atlas/NonlinearLift.lean#L208) | **Convergence of the field.** ‖uₙ − z‖² → 0<br>The projected estimate controls the full error along an admissible sequence when q is below one. |
 | 4 | [`DDM.NonlinearLift.nonlinear_solve`](../Supplements/Atlas/NonlinearLift.lean#L261) | **Equilibrium and stopping.** ‖R(uₙ)‖ ≤ ε  ⇒  ‖uₙ − z‖ ≤ ε<br>For the specified rational material law, the theorem proves existence of a fallback and a unique equilibrium, and gives the first stopping index for every admissible run. |
 
+### 9. Weighted Schwarz · From a row to a full sweep
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`WeightedRows.row`](../References/WeightedRows.lean#L68) | **Separate the diagonal.** \|aᵢᵢ xᵢ\| ≤ \|(Ax)ᵢ\| + μ \|aᵢᵢ\| wᵢ R<br>With positive weights w and weighted error at most R, bound the off-diagonal sum by the row ratio μ. |
+| 2 | [`SchwarzPatch.estimate`](../References/SchwarzPatch.lean#L18) | **Allow a local residual.** \|yᵢ\| ≤ (μ M + ε R) wᵢ<br>The updated vector has weighted size at most M. The row residual is measured relative to the incoming envelope R. |
+| 3 | [`SchwarzPatch.shrink`](../References/SchwarzPatch.lean#L25) | **Control updated sites.** \|yᵢ\| ≤ (μ + ε) R wᵢ<br>An exterior value cannot exceed the incoming bound. With μ + ε below one, an interior maximum cannot exceed it either. |
+| 4 | [`WeightedSweep.visits`](../References/WeightedSweep.lean#L14) | **Track each visit.** R stays valid throughout<br>A list of patch solves preserves the envelope. A site that has been visited retains the improved bound. |
+| 5 | [`WeightedSweep.multiplicative`](../References/WeightedSweep.lean#L36) | **Cover all sites.** q = μ + ε<br>Coverage gives the smaller bound at every site at the end of a multiplicative sweep. |
+| 6 | [`SchwarzRate.successive_limit`](../References/SchwarzRate.lean#L64) | **Repeat the sweep.** q < 1  ⇒  eₙ → 0<br>Use fixed local maps satisfying the scaled residual condition for all incoming errors. |
+| 7 | [`HSchwarz.full`](../References/HSchwarz.lean#L42) | **Solve the exact patches.** ε = 0<br>A nonnegative inverse of the comparison matrix supplies suitable weights. The exact solves give convergence of both ordered and properly damped simultaneous updates. |
+
+### 10. Parallel RAS · One update or two?
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`TwoPass.interface`](../References/TwoPass.lean#L25) | **Compress an eigenmode.** CBv = λu,  DAu = λv<br>For an eigenvector (x,y) of the parallel update use the two traces u = Cy and v = Dx. |
+| 2 | [`TwoPass.eigen_bound`](../References/TwoPass.lean#L32) | **Bound the product.** \|λ\|² ≤ ‖CB‖ ‖DA‖<br>For nonzero λ both trace norms are positive. Multiply the inequalities and cancel those norms. |
+| 3 | [`TwoPass.radius`](../References/TwoPass.lean#L56) | **Count one update.** ρ(T) ≤ √P<br>In finite dimension take the supremum over eigenvalues with P the product of the two norms. |
+| 4 | [`PoissonFour.exact_radius`](../References/PoissonFour.lean#L73) | **Exhibit a sharp mode.** ρ(T) = 1/4<br>On four interior sites, two overlapping three-site solves produce a mode attaining the square-root bound. |
+| 5 | [`PoissonFour.one_step`](../References/PoissonFour.lean#L88) | **Test the rate convention.** P = 1/16 < ρ(T)<br>Using the product itself as a per-update bound fails for this restricted additive Schwarz iteration. |
+
+### 11. Sampling · A guarantee after choosing the operator
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ProbeCaps.direction`](../References/ProbeCaps.lean#L39) | **Cover directions.** c ‖u‖ ≤ \|⟨u,xᵢ⟩\|<br>Normalize any nonzero vector and select a probe with sufficient absolute inner product. |
+| 2 | [`ProbeCaps.sufficient`](../References/ProbeCaps.lean#L71) | **Use the adjoint.** c ‖A‖ ≤ maxᵢ ‖Axᵢ‖<br>Apply the directional bound to adjoint images and use the equality of the two operator norms. |
+| 3 | [`ProbeCaps.exact_iff`](../References/ProbeCaps.lean#L84) | **Check necessity.** Coverage ⇔ uniform estimate<br>For positive c, rank-one tests give the converse when the inequality must hold for every bounded linear map. |
+| 4 | [`ProbeSets.simultaneous`](../References/ProbeSets.lean#L80) | **Cover a finite family of cells.** Pr(success) ≥ 1 − N(1 − q)ᵐ⁺¹<br>Use m + 1 independent draws with probability at least q per prescribed cell. On the event that all N cells are hit the estimate holds simultaneously for every map. |
+
+### 12. Newton · How two inexact solves drift apart
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`NewtonDefect.identity`](../References/NewtonDefect.lean#L23) | **Keep the residual signs.** B Δ = model discrepancies + Rr − s<br>The reduced derivative applied to the update gap contains both model discrepancies, the restricted full residual and the negative reduced residual. |
+| 2 | [`NewtonDefect.restricted_residual`](../References/NewtonDefect.lean#L48) | **Use global agreement.** B Δ = Rr − s<br>Differentiating agreement of the full and reduced maps removes the two model terms. |
+| 3 | [`NewtonBudget.forcing`](../References/NewtonBudget.lean#L17) | **Use a common tolerance.** β ‖Δ‖ ≤ 2η ‖R‖ ‖F(u)‖<br>Use a lower bound for the reduced derivative and apply the relative tolerance separately to each solve. |
+| 4 | [`NewtonBudget.invariant`](../References/NewtonBudget.lean#L69) | **Control later inputs.** qₙ τ + bₙ ≤ τ<br>If the reduced update propagates the discrepancy with factor qₙ and the one-step allowance is bₙ, an initial discrepancy at most τ stays below or equal to τ. |
+
+### 13. Robin mismatch · A limit of the default
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`UnpairedRobin.band`](../References/UnpairedRobin.lean#L19) | **Check a common mode.** r < 1  ⇔  g − f < 2p<br>For a single unrelaxed exchange with positive f, g and p, compare \|p − g\| with p + f. |
+| 2 | [`UnpairedRobin.exceeds`](../References/UnpairedRobin.lean#L28) | **Test the geometric mean.** f = 1, g = 16, p = 4<br>The rate is 12/5 for these two positive impedances. Sharing an eigenbasis does not force equal paired eigenvalues. |
+
 ## Root modules
 
-The combined export has 15 modules with no incoming reference from a different project module. Both declaration types and proof bodies count. Imports alone do not create an edge. For example, `DDM.Maximum` imports `DDM.Poisson`, but its exported declarations do not refer to any declaration in that module.
+The combined export has 21 modules with no incoming reference from a different project module. Both declaration types and proof bodies count. Imports alone do not create an edge. For example, `DDM.Maximum` imports `DDM.Poisson`, but its exported declarations do not refer to any declaration in that module.
 
 A root may use Mathlib, Lean primitives and earlier results within the same file. An independent modern example can therefore be a root. The count in the last column is the number of distinct other modules that refer directly to this module.
 
@@ -87,7 +134,7 @@ A root may use Mathlib, Lean primitives and earlier results within the same file
 |---|---|---|---:|---:|
 | `DDM.Poisson` | Classical interval solutions | [`DDM.Poisson.primitive`](../DDM/Poisson.lean#L30) | 15 | 8 |
 | `DDM.Maximum` | Harmonic comparison on a rectangle | [`DDM.Maximum.compare_abs`](../DDM/Maximum.lean#L120) | 6 | 11 |
-| `DDM.Projection` | Weak equations and energy projections | [`DDM.Projection.weak_solution`](../DDM/Projection.lean#L20) | 9 | 10 |
+| `DDM.Projection` | Weak equations and energy projections | [`DDM.Projection.weak_solution`](../DDM/Projection.lean#L20) | 9 | 11 |
 | `DDM.Schur` | Static condensation | [`DDM.Schur.interior_pos`](../DDM/Schur.lean#L31) | 10 | 13 |
 | `DDM.Bar` | Scalar stiffness and reaction error | [`FEMNO.bar_gate`](../DDM/Bar.lean#L173) | 20 | 12 |
 | `DDM.Error` | Contraction with a changing error | [`DDM.Error.exact_limit`](../DDM/Error.lean#L30) | 4 | 16 |
@@ -100,7 +147,13 @@ A root may use Mathlib, Lean primitives and earlier results within the same file
 | `CrossedCell` | Transfer across opposite diagonals | [`DDM.CrossedCell.corner_rule`](../Supplements/Refinement/README.md?plain=1#L2414) | 7 | 15 |
 | `ReactionForms` | Positive forms for reaction measurements | [`DDM.Probes.Pos.cauchy`](../Supplements/Probes/ReactionForms.lean#L56) | 15 | 37 |
 | `HybridNewton` | Local nonlinear corrections | [`DDM.HybridNewton.correction`](../Supplements/SolverBridge/HybridNewton.lean#L29) | 8 | 0 |
+| `Ref.WeightedRows` | Positive comparison weights | [`WeightedRows.scaling`](../References/WeightedRows.lean#L38) | 4 | 5 |
+| `Ref.TwoPass` | Parallel interface products | [`TwoPass.radius`](../References/TwoPass.lean#L56) | 8 | 1 |
+| `Ref.UnpairedRobin` | Mismatched scalar spectra | [`UnpairedRobin.band`](../References/UnpairedRobin.lean#L19) | 7 | 0 |
+| `Ref.RestrictedNewton` | Restriction of a Newton update | [`RestrictedNewton.newton_steps`](../References/RestrictedNewton.lean#L82) | 7 | 2 |
+| `Ref.PowerMean` | Growth of operator powers | [`PowerMean.complex`](../References/PowerMean.lean#L49) | 7 | 2 |
+| `Ref.DenseDraws` | Dense random probes | [`DenseDraws.dense`](../References/DenseDraws.lean#L39) | 2 | 1 |
 
 ## Reproduction
 
-Run `python Scripts/foundations.py` from the root. The command checks every route against the [atlas references](../Supplements/Atlas/dependencies.csv) and [reaction references](../Supplements/Probes/edges.csv), recomputes the root set and verifies this index against [the guide](../Visualization/foundations.py). To regenerate it after an intentional change, add `--write`. Run `python Supplements/Atlas/paths.py` to check source hashes and positions.
+Run `python Scripts/foundations.py` from the root. The command checks every route against the [atlas references](../Supplements/Atlas/dependencies.csv), [reaction references](../Supplements/Probes/edges.csv) and [companion references](../References/companion_edges.csv), recomputes the root set and verifies this index against [the guide](../Visualization/foundations.py). To regenerate it after an intentional change, add `--write`. Run `python Supplements/Atlas/paths.py` to check source hashes and positions.

@@ -1,5 +1,13 @@
 # Lean-DDM research log
 
+## 2026-12-22 · Combined proof graph and retained fields
+
+- Integrated the 260 companion declarations and 767 eligible references. The [graph](../Visualization/README.md) now contains 215 modules with 21 roots, 5,524 declarations, 22,944 references and 2,493 source points. The 26 labels include four explicit companion examples. Six new roots have no incoming reference from a different project module. The four references to an unindexed generated equation and one recursive self-reference remain traceable in the original export.
+- Extended the [proof guide](Foundations.md) to 13 paths and 40 direct body references. The single-graph viewer filters the 144 companion results and links inputs and users. Both viewers link to the source revision containing the companion files.
+- Rebuilt the graph stills, SVG rotations, vector PDF, alternate views, offline pages and all 19 animations. Tested both screen layouts and checked all source positions. The P1 field animation uses the original 38 field pairs at higher display resolution.
+- The [retained field comparison](../References/Figures/README.md#from-the-exchanged-traces-to-the-whole-field) uses analytic reconstruction and independent local Green functions. The 12-interval figure illustrates the written result. The four-site assembly retains its separate Lean proof.
+- These changes affect presentation and verification. The formal statements and training data are unchanged. Extending the discrete test beyond a uniform stencil remains open.
+
 ## 2026-12-22 · Evidence for individual theorems and the unit of iteration
 
 - Assigned each of the [144 companion theorems](../References/ProofIndex.md) one role in 46 groups. Sixteen PDF editions and the four-piece Schur model provide the comparison points. The checks enforce coverage, uniqueness, page ranges and correspondence with the source module. The interpretation is a human-readable comparison, outside Lean.

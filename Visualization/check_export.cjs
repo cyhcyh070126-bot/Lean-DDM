@@ -29,7 +29,7 @@ const {pathToFileURL} = require('node:url');
         });
         const ctx=target.getContext('2d');
         const fs=Number(labels[0].parentNode.getAttribute('font-size'))/10;
-        ctx.font='500 '+fs+'px Arial';
+        ctx.font='500 '+fs+'px Times New Roman';
         const ordered=new Set(D.links.map(([u,v])=>u+'>'+v));
         must(arcs.length===ordered.size && arcs.every(a=>ordered.delete(a.a+'>'+a.b)),'wrong module pair');
         const tipsById=new Set(tips.map(t=>t.i));

@@ -59,7 +59,7 @@ const pairView = (() => {
       if(paint)views.push(volume.draw(c,key,MAX,theta,tilt,cx,cy,s));
       for(const {i,module,text,theorem,ink,y} of rows){
         const [u,v]=pr(g.points[i]),x1=cx+u*s,y1=cy+v*s;
-        c.font=size+'px Arial';
+        c.font=size+'px Times New Roman';
         const width=c.measureText(text).width;
         const box=[left?tx:tx-width,y-size*.57,width,size*1.15];
         notes.push({module,text,theorem,i,key,box,x1,y1,start,y});
@@ -69,7 +69,7 @@ const pairView = (() => {
           dot(c,[start,y],size*.099,ink);
           dot(c,[x1,y1],size*.251,'#fff');
           dot(c,[x1,y1],size*.184,ink);
-          label(c,text,tx,y+size*.34,size,ink,left?'left':'right','Arial',400)
+          label(c,text,tx,y+size*.34,size,ink,left?'left':'right','Times New Roman',400)
         }
       }
     }

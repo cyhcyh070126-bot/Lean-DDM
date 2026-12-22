@@ -20,7 +20,7 @@ const {chromium}=require('playwright-core');
         });
         const header='<svg xmlns="http://www.w3.org/2000/svg" width="'+2*w+'" height="'+2*h+'" viewBox="0 0 '+w*k+' '+h*k+'" role="img" aria-labelledby="heading description">';
         const out=[header,'<title id="heading">Domain decomposition in Lean 4</title>',
-          '<desc id="description">The 193 source modules, 722 directed inter-module connections and 2,349 theorem tips rotate together. Twenty-two topic labels follow their modules.</desc>',
+          '<desc id="description">The 215 modules, 752 directed inter-module connections and 2,493 source points rotate together. Twenty-six topic labels follow their modules.</desc>',
           '<rect width="100%" height="100%" fill="white"/>','<g fill="none" stroke-linecap="round" stroke-linejoin="round">'];
         const attr=(name,values)=>'<animate attributeName="'+name+'" dur="16s" repeatCount="indefinite" values="'+values.concat(values[0]).join(';')+'"/>';
         function draw(d,color,width,alpha,kind){
@@ -61,7 +61,7 @@ const {chromium}=require('playwright-core');
         for(const group of groups(badges,e=>tone(e.c)+Math.round(e.w))){
           dots(group.map(e=>M[e.i].p),group[0].c,Math.round(group[0].w)*1.23,'module')
         }
-        const fs=small?32:17.8;
+        const fs=small?32:18.4;
         const line=(a,b)=>'M'+a+'L'+b;
         const pos=(x,y)=>Math.round(x*k)+' '+Math.round(y*k);
         const leaders=[],text=[];
@@ -85,7 +85,7 @@ const {chromium}=require('playwright-core');
           }
         }
         leaders.forEach(f=>f());
-        out.push('</g>','<g font-family="Arial, Helvetica, sans-serif" font-size="'+fs*k+'" font-weight="500">',...text,'</g>','</svg>');
+        out.push('</g>','<g font-family="Times New Roman, Times, serif" font-size="'+fs*k+'" font-weight="500">',...text,'</g>','</svg>');
         return out.join('\n')+'\n'
       },mobile);
       const name='proof-graph'+(mobile?'-mobile':'')+'.svg';

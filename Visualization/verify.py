@@ -28,7 +28,7 @@ def verify():
                                   ('orbit-mobile.webp', (800,1120), 250, 10000),
                                   ('schwarz.gif', (980,855), 192, 24000),
                                   ('proof.gif', (832,468), 192, 24000),
-                                  ('sweeps.gif', (1024,720), 25, 14310)]:
+                                  ('sweeps.gif', (1536,1080), 25, 14310)]:
         with Image.open(HERE/'media'/name) as gif:
             assert gif.size == size and gif.n_frames == count and gif.info['loop'] == 0
             total = 0

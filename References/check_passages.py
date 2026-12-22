@@ -75,7 +75,7 @@ def main():
     assert len(index) == len(proofs)
     supp = {k for k, r in index.items() if r["source_status"] == "supplement_chapter"}
     core = index.keys() - supp
-    # Include every source point in the published joint figure, even when a
+    # This audit covers the atlas and reaction exports, even when a
     # kernel theorem is really the projection of a field from a structure.
     from importlib.util import module_from_spec, spec_from_file_location
     spec = spec_from_file_location("point_kinds", root / "Visualization/check_sources.py")
@@ -93,7 +93,17 @@ def main():
         index[name] = dict(source=source["source"], source_id="", source_status="probe_chapter",
                            line=str(int(source["offset"]) + int(item["module_line"])))
         probes.add(name)
-    assert len(index) == len(points)
+    # Require a disjoint, exhaustive partition of the rendered graph. Companion
+    # roles and source comparisons are checked separately by check_paths.py.
+    ref_rows = rows("References/companion_theorems.csv")
+    other = {r["theorem"] for r in ref_rows}
+    assert len(other) == len(ref_rows) == 144
+    assert not other.intersection(index)
+    assert set(points.values()) == set(index) | other
+    assert len(points) == len(index) + len(other)
+    for r in ref_rows:
+        loc = (root / r["source"], int(r["line"]))
+        assert points[loc] == r["theorem"] and mod.lines(loc[0])[loc[1]-1].startswith("theorem ")
     category = {}
     for name, p in index.items():
         loc = (root / p["source"], int(p["line"]))
@@ -165,7 +175,7 @@ def main():
     emit("by_file.csv", summary, args.write)
     stats = (len(index), len(core), len(supp), len(previous & supp), len((selected & supp) - previous),
              len(supp - previous - selected), len(entries), len(editions), len(selected), len(probes), len(probes & selected),
-             kinds["theorem"] + kinds["private theorem"], *titles(args.write))
+             kinds["theorem"] + kinds["private theorem"] - len(other), *titles(args.write))
     assert sum(r[-1] for r in summary[1:]) == stats[5] + stats[9] - stats[10]
     print("Register, core, supplement, previous, added, unassigned, passages, editions,"
           " selected, probes, selected probes, explicit theorems, titles, original, extra", stats)

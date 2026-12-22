@@ -197,7 +197,7 @@ function bg(c,w,h){
   g.addColorStop(0,'#0a1727');g.addColorStop(1,'#030710');
   c.fillStyle=g;c.fillRect(0,0,w,h);c.restore()
 }
-function label(c,s,x,y,size,col='#e9f3ff',align='left',family='Arial',weight=400,a=1){
+function label(c,s,x,y,size,col='#e9f3ff',align='left',family='Times New Roman',weight=400,a=1){
   c.globalAlpha=sat(a);c.font=weight+' '+size+'px '+family;c.textAlign=align;c.textBaseline='alphabetic';
   c.fillStyle=col;c.fillText(s,x,y)
 }
@@ -253,11 +253,11 @@ function render(cv,f,mode='cinema'){
         line(c,dx,Y+11,bend,Y+11,1.05,col,.59*u);
         line(c,bend,Y+11,x,y,1.1,col,.56*u);
         dot(c,[x,y],3,col,u);
-        label(c,s,dx,Y,19,'#e5eef8',side<0?'left':'right','Arial',400,u)
+        label(c,s,dx,Y,19,'#e5eef8',side<0?'left':'right','Times New Roman',400,u)
       })
     }
-    label(c,'LEAN–DDM',26,1392,23,'#bed4e5','left','Arial',600);
-    label(c,M.length+' modules    /    '+L.length.toLocaleString('en-US')+' theorems',1094,1392,22,'#b2c5d8','right');
+    label(c,'LEAN–DDM',26,1392,23,'#bed4e5','left','Times New Roman',600);
+    label(c,M.length+' modules    /    '+L.length.toLocaleString('en-US')+' source points',1094,1392,22,'#b2c5d8','right');
   }else{
     const cx=430,cy=449,scale=.89;
     view(c,p0,cx,cy,scale,()=>paint(c,project,phase,attention,item,.045,0,null,f<.033?1-.95*ease((f-.015)/.018):1));
@@ -280,22 +280,22 @@ function render(cv,f,mode='cinema'){
       label(c,curr.label,x0,626+dy,52,'#f4f7ff','left','Georgia, serif',400,uu);
       label(c,curr.eq,x0,693+dy,38,'#eef4fa','left','Cambria Math, Georgia, serif',400,uu);
       let a='',h0=749;
-      c.font='26px Arial';
+      c.font='26px Times New Roman';
       for(const word of curr.read.split(' ')){
         const s=a?a+' '+word:word;
-        if(c.measureText(s).width>634){label(c,a,x0,h0+dy,26,'#bccde1','left','Arial',400,uu);a=word;h0+=34}
+        if(c.measureText(s).width>634){label(c,a,x0,h0+dy,26,'#bccde1','left','Times New Roman',400,uu);a=word;h0+=34}
         else a=s
       }
-      label(c,a,x0,h0+dy,26,'#bccde1','left','Arial',400,uu)
+      label(c,a,x0,h0+dy,26,'#bccde1','left','Times New Roman',400,uu)
     }
     if(pull<1){
       const u=1-pull, x=X;
-      label(c,'LEAN–DDM     /     PROOF ATLAS',x,254,24,'#66e3de','left','Arial',600,u);
+      label(c,'LEAN–DDM     /     PROOF ATLAS',x,254,24,'#66e3de','left','Times New Roman',600,u);
       label(c,'Schwarz methods',x,354,76,'#f7faff','left','Georgia, serif',400,u);
       label(c,'in Lean 4',x,438,76,'#f7faff','left','Georgia, serif',400,u);
-      const ct=M.length+' modules     ·     '+L.length.toLocaleString('en-US')+' theorems';
-      label(c,ct,x,525,32,'#d0dff4','left','Arial',400,u);
-      label(c,A.length+' cross-module links',x,576,30,'#a8bcd4','left','Arial',400,u)
+      const ct=M.length+' modules     ·     '+L.length.toLocaleString('en-US')+' source points';
+      label(c,ct,x,525,32,'#d0dff4','left','Times New Roman',400,u);
+      label(c,A.length+' cross-module links',x,576,30,'#a8bcd4','left','Times New Roman',400,u)
     }
     S.forEach((q,i)=>line(c,X+i*77,843,X+i*77+64,843,3.3,stopColors[i],pull*(i<scene?.92:.25)));
     line(c,X+scene*77,843,X+scene*77+64*t,843,3.3,ink,pull)
@@ -345,7 +345,7 @@ function printFrame(cv,f,kind){
         const dx=col?w-(tall?20:25):tall?20:25,dy=col?h-37:45;
         line(c,x,y,x0,y0,tall?.83:.63,color,u*.64);
         dot(c,[x0,y0],tall?1.8:1.22,color,u);
-        label(c,s,arb?k:dx,arb?dy:k+size*.34,size,color,arb?'center':col?'right':'left','Arial',400,u)
+        label(c,s,arb?k:dx,arb?dy:k+size*.34,size,color,arb?'center':col?'right':'left','Times New Roman',400,u)
       })
     }
   }else{
@@ -378,7 +378,7 @@ function printFrame(cv,f,kind){
       c.globalAlpha=1;c.fillStyle=fade;c.fillRect(left,top,width,height)
     }
     c.restore();
-    label(c,s.label,full?62:left+16,full?848:723,42,'#26152f','left','Arial',700,landed);
+    label(c,s.label,full?62:left+16,full?848:723,42,'#26152f','left','Times New Roman',700,landed);
   }
   c.restore()
 }

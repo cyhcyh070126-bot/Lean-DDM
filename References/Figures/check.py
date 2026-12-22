@@ -122,6 +122,25 @@ def data():
         close(opt[1],q)
         close(opt[col],q)
     close(pairs[20][3],2.4)
+    # Independent elimination of the full residual on each of the two local grids.
+    from fractions import Fraction
+    retained = read("retained",13)
+    evol = [[Fraction(int(0 < i < 12)) for i in range(13)]]
+    for _ in range(3):
+        e = evol[-1]
+        f = [2*e[i]-e[i-1]-e[i+1] for i in range(1,12)]
+        def green(k, n, rhs):
+            return sum(min(k,r)*(n-max(k,r))*v/n for r,v in enumerate(rhs,1))
+        evol.append([e[i] - (green(i,8,f[:7]) if i <= 5 else green(i-2,10,f[2:]))
+                     for i in range(13)])
+    for i,(j,x,y,u,v) in enumerate(retained):
+        assert j == i
+        for observed, expected in zip((x,y,u,v),(evol[0][i],10*evol[2][i],evol[1][i],10*evol[3][i])):
+            close(observed, float(expected))
+        close(u,v)
+        if i in [2,8]:
+            close(x,y)
+    close(retained[5][2],2.5)
     return [
         ("increments", [(mass,[1,2],None,(-.03,1.23)),(stiff,[1],None,(.300,.356))]),
         ("transmission", [(robin,[1,2],(.38,8.12),(0,1.62)),(robin,[4,5],(.38,8.12),(0,1.62))]),
@@ -131,7 +150,8 @@ def data():
         ("newton",[(slopes,[1,2],(-1.25,.5),(-1.62,2.15)),
                    (gaps,[1,2,3],(-.008,.508),(-.045,1.32))]),
         ("unpaired",[(pairs,[1,2],(2.82,16.18),(-.027,1.09)),
-                     (pairs,[1,3],(2.82,16.18),(-.093,3.51))])]
+                     (pairs,[1,3],(2.82,16.18),(-.093,3.51))]),
+        ("retained",[(retained,cols,(-.38,12.38),(-.1,2.74)) for cols in ([1,2],[3,4])])]
 
 
 def marked(name, panel, ax, traces):
@@ -205,7 +225,7 @@ def vectors(plates, book):
 
 def pdf():
     with pdfplumber.open(HERE/"examples.pdf") as book:
-        assert len(book.pages)==7
+        assert len(book.pages)==8
         for i, page in enumerate(book.pages):
             assert not page.images
             colors = Counter()
@@ -226,7 +246,7 @@ def pdf():
                     assert y>38 and font.endswith("BoldMT")
                     colors["".join(f"{round(255*x):02x}" for x in shade)] += 1
             assert set(colors)==[{"006e6a"},{"006e6a","b5440d"},set(),set(),
-                                    {"006e6a"},{"006e6a"},{"006e6a","b5440d"}][i]
+                                    {"006e6a"},{"006e6a"},{"006e6a","b5440d"},set()][i]
             axes=ticks=0
             for s in page.lines:
                 length=max(s["width"],s["height"])
@@ -246,4 +266,4 @@ if __name__ == "__main__":
     with pdfplumber.open(HERE/"examples.pdf") as book:
         vectors(data(),book)
     pdf()
-    print("Checked all twelve tables, embedded fonts, panel letters and text colors")
+    print("Checked all thirteen tables, embedded fonts, panel letters and text colors")

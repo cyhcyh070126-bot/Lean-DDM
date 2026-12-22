@@ -36,14 +36,49 @@ PROBES = ATLAS.parent / 'Probes'
 EXTRA = {'locations.csv':'sources.csv', 'declarations.csv':'claims.csv', 'dependencies.csv':'edges.csv'}
 
 
+REF = HERE.parent / 'References'
+REGISTERS = [n + '_graph.csv' for n in ('field', 'schur', 'model', 'newton', 'parallel', 'weighted')]
+FILES = REGISTERS + ['companion_theorems.csv', 'companion_edges.csv']
+
+
+def read(path):
+    with path.open(encoding='utf8', newline='') as f:
+        return list(csv.DictReader(f))
+
+
+def companions(name):
+    # Keep the Lean names intact. Prefix only the module key to disambiguate FieldStop.
+    rows = read(REF / 'companion_theorems.csv')
+    ts = {r['theorem']: r for r in rows}
+    assert len(ts) == len(rows) == 144
+    modules = {r['theorem'].split('.')[0]: r['source'] for r in rows}
+    assert len(modules) == 22
+    if name == 'locations.csv':
+        return [dict(module='Ref.' + key, source=src, offset='0',
+                     source_sha256=sha(HERE.parent / src)) for key, src in sorted(modules.items())]
+    if name == 'declarations.csv':
+        records = [row for f in REGISTERS for row in read(REF / f)]
+        indexed = {r['declaration']: r for r in records}
+        assert len(indexed) == len(records) == 260
+        assert all(all(indexed[k][field] == r[field] for field in ('axioms', 'type_inputs', 'body_inputs'))
+                   for k, r in ts.items())
+        return [dict(id=k, module='Ref.' + k.split('.')[0],
+                     kind='theorem' if k in ts else 'auxiliary', module_line=ts.get(k, {}).get('line', ''),
+                     axioms=r['axioms']) for k, r in sorted(indexed.items())]
+    assert name == 'dependencies.csv'
+    entries = read(REF / 'companion_edges.csv')
+    # The equation has no declaration row in the atlas. Never redirect to the parent.
+    missing = [e for e in entries if e['origin'] == 'generated equation']
+    assert len(missing) == 4 and all(e['prerequisite'] == 'DDM.Modes.reflect.eq_1' for e in missing)
+    return [dict(prerequisite=e['prerequisite'], user=e['dependent'],
+                 in_type=e['type'], in_body=e['body']) for e in entries if e not in missing]
+
+
 def table(name):
-    def read(path):
-        with path.open(encoding='utf8', newline='') as f:
-            return list(csv.DictReader(f))
     base = read(ATLAS/name)
     new = read(PROBES/EXTRA[name])
     assert all(set(base[0]).issubset(r) for r in new)
-    return base + new
+    return base + new + companions(name)
 
 
 def sha(p):
@@ -213,6 +248,7 @@ def build():
     assert max(l[-1]+.48 for l in leaves)<=height+1.07
     output=dict(routes=checked_routes(ids,deps,snippets),snippets=snippets,nodes=nodes,leaves=leaves,links=links,stops=stops,decl=decl,deps=deps,h=height)
     manifest=dict(inputs={n:sha(ATLAS/n) for n in ('locations.csv','declarations.csv','dependencies.csv')},
+       companion_inputs={n:sha(REF/n) for n in FILES},
        probe_inputs={n:sha(PROBES/n) for n in EXTRA.values()},
        counts={k:len(v) for k,v in output.items() if k!='h'},spine=trunk,
        focus=[dict(module=s['m'],declaration=decl[r['id']][0],file=s['src'],

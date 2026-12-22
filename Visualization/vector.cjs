@@ -38,7 +38,7 @@ const fs=require('node:fs'),path=require('node:path');
         },
         fillText(s,x,y){
           const anchor=this.textAlign==='right'?'end':'start';
-          emit('<text x="'+num(x)+'" y="'+num(y)+'" font-family="Arial, Helvetica, sans-serif" font-size="'+
+          emit('<text x="'+num(x)+'" y="'+num(y)+'" font-family="Times New Roman, Times, serif" font-size="'+
             parseFloat(this.font.split(' ')[1])+'" fill="'+this.fillStyle+'" text-anchor="'+anchor+'">'+escape(s)+'</text>')
         }
       };

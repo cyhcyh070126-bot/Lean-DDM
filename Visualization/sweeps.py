@@ -47,9 +47,9 @@ def history(den):
     assert frames[-1][2]<=1e-8<frames[-2][2]
     return frames
 
-ink='#142738'
+ink='#000000'
 teal,red='#00766e','#b43d35'
-plt.rcParams.update({'font.family':'STIXGeneral','mathtext.fontset':'stix',
+plt.rcParams.update({'font.family':'Times New Roman','mathtext.fontset':'stix',
     'text.color':ink,'axes.labelcolor':ink,'xtick.color':ink,'ytick.color':ink,
     'axes.edgecolor':ink,'axes.spines.top':False,'axes.spines.right':False,
     'font.size':15,'axes.labelsize':16,'xtick.labelsize':13,'ytick.labelsize':13})
@@ -57,13 +57,13 @@ plt.rcParams.update({'font.family':'STIXGeneral','mathtext.fontset':'stix',
 def film():
     series=[history(16),history(8)]
     assert [len(t) for t in series]==[25,13]
-    fig=plt.figure(figsize=(12.8,9),dpi=135)
+    fig=plt.figure(figsize=(12.8,9),dpi=160)
     norm=colors.LogNorm(1e-9,1,clip=True)
     cmap=plt.get_cmap('magma')
     maps=[];titles=[]
     for i,(x,width,h) in enumerate(zip([.037,.535],[16,8],series)):
         fig.text(x,.944,'('+'ab'[i]+')',fontsize=20,fontweight='bold')
-        fig.text(x+.211,.944,r'Overlap width $'+('1/8' if i==0 else '1/4')+'$',ha='center',fontsize=20)
+        fig.text(x+.211,.944,r'Overlap width $'+('1/8' if i==0 else '1/4')+'$',ha='center',fontsize=20,fontweight='bold')
         titles.append(fig.text(x+.211,.9,'',fontsize=16,ha='center',color=[teal,red][i]))
         imgs=[]
         a,b=1+1/width,1-1/width
@@ -110,7 +110,7 @@ def film():
         fig.canvas.draw()
         frame=Image.fromarray(np.asarray(fig.canvas.buffer_rgba())[:,:,:3].copy())
         if n in (0,12,24) and '--frames' in sys.argv:frame.save(HERE/f'sweep{n}.png')
-        small=frame.resize((1024,720),Image.Resampling.LANCZOS)
+        small=frame.resize((1536,1080),Image.Resampling.LANCZOS)
         if n==0:palette=small.quantize(colors=256)
         full.append(small.quantize(palette=palette,dither=Image.Dither.NONE))
     plt.close(fig)

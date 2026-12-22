@@ -60,9 +60,11 @@ def check_labels():
     section = (HERE / "README.md").read_text(encoding="utf8").split(
         "## Theory labels", 1)[1].split("## Follow a proof", 1)[0]
     labels = re.findall(r"\| \[([^]]+)\]\(", section)
-    assert len(set(labels)) == len(labels) == 22
+    assert len(set(labels)) == len(labels) == 26
     with pdfplumber.open(ART / "proof-graph.pdf") as doc:
         page, = doc.pages
+        assert not page.images
+        assert all(c["fontname"].split("+")[-1] == "TimesNewRomanPSMT" for c in page.chars)
         text = clean(page)
         for label in labels:
             assert text.count(label) == 1, label
@@ -109,4 +111,4 @@ if __name__ == "__main__":
     check_labels()
     check_captions()
     check_poisson()
-    print("PDF text checked for four reaction panels, 224 material bounds, 22 graph labels, 7 solver headings and 8 Poisson captions.")
+    print("PDF text checked for four reaction panels, 224 material bounds, 26 graph labels, 7 solver headings and 8 Poisson captions.")

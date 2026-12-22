@@ -26,7 +26,7 @@ const single=(()=>{
   // Subtracting the row spacing reduces this to isotonic regression. Pool
   // adjacent conflicts so both captions yield, keeping the same reading order.
   function fitColumn(target,h,small){
-    const gap=small?98:52,pad=small?58:32,limit=h-pad-gap*(target.length-1);
+    const gap=small?85:49,pad=small?58:32,limit=h-pad-gap*(target.length-1);
     const blocks=[];
     target.forEach((y,i)=>{
       blocks.push({sum:y-i*gap,n:1});
@@ -67,7 +67,11 @@ const single=(()=>{
       ['ReactionData','Reaction data','condition_exact'],
       ['GameOptimal','Adaptive probes','adaptive_width'],
       ['GameEnergy','Energy recovery','adaptive_energy'],
-      ['MomentumPlan','Heavy ball','implements']
+      ['MomentumPlan','Heavy ball','implements'],
+      ['Ref.HSchwarz','Weighted Schwarz','full'],
+      ['Ref.PoissonFour','Parallel RAS','one_step'],
+      ['Ref.UnpairedRobin','Robin mismatch','optimal'],
+      ['Ref.ProbeCaps','Probe coverage','exact_iff']
     ].map(([module,text,lemma])=>{
       const i=M.findIndex(n=>n.m===module);
       const names=D.decl.filter(([id,m,line,kind])=>m===i&&line&&kind==='theorem'&&id.endsWith('.'+lemma));
@@ -75,16 +79,16 @@ const single=(()=>{
       return {module,text,i,theorem:names[0][0]}
     });
     const index=[...pairView.entries.flat(),...additional];
-    const left=new Set(['GameOptimal','ReactionData','HybridSolve','DDM.Stopping','DDM.Robin','VariableSweep','NonlinearLift',
+    const left=new Set(['Ref.HSchwarz','Ref.ProbeCaps','GameOptimal','ReactionData','HybridSolve','DDM.Stopping','DDM.Robin','VariableSweep','NonlinearLift',
       'DDM.Maximum','DDM.Stable','DDM.Projection','DDM.Poisson']);
-    const fs=small?32:17.1,pad=small?21:23,elbow=small?280:211;
+    const fs=small?32:18.4,pad=small?21:23,elbow=small?280:211;
     const lines=text=>!small?[text]:text==='Dirichlet–Neumann'?['Dirichlet–','Neumann']:text.split(' ');
     const labels=[];
     for(const isLeft of [true,false]){
       const side=index.filter(e=>left.has(e.module)===isLeft).map(e=>{
         const y=front(M[e.i].p)[1];return {...e,y}
       }).sort((a,b)=>a.y-b.y);
-      const shift=small?67:41,gap=small?101:61;
+      const shift=small?67:41,gap=small?89:55;
       const yy=side.map((n,j)=>Math.max(shift,Math.min(h-shift,
         .44*n.y+.56*(shift+j*(h-2*shift)/(side.length-1)))));
       for(let j=1;j<yy.length;j++)yy[j]=Math.max(yy[j],yy[j-1]+gap);
@@ -99,7 +103,7 @@ const single=(()=>{
         const color=nodeColor[e.i],x0=isLeft?elbow:w-elbow,y0=heights[k];
         const tx=isLeft?pad:w-pad;
         const text=lines(e.text);
-        c.font=fs+'px Arial';
+        c.font=fs+'px Times New Roman';
         const width=Math.max(...text.map(l=>c.measureText(l).width));
         check(text.length<3 && text.join(' ').replace('– ','–')===e.text,'label wrapping');
         check(width<elbow-pad-6,e.text+' exceeds text band, '+width);
@@ -110,7 +114,7 @@ const single=(()=>{
           line(c,x0,y0,e.x,e.y,fs*.054,color,.77);
           dot(c,[x0,y0],fs*.089,color);
           text.forEach((l,j)=>label(c,l,tx,y0+(.34+1.10*(j-(text.length-1)/2))*fs,fs,color,
-              isLeft?'left':'right','Arial'));
+              isLeft?'left':'right','Times New Roman'));
         }
         labels.push({...e,color,isLeft,x0,y0})
       })

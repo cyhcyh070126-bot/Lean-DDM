@@ -133,13 +133,13 @@ const volume = (() => {
         const yy=h*.5+step*(j-(nodes.length-1)*.5),xx=left?len:w-len;
         const op=ease((phase-M[i].t)/.27);
         if(!op)return;
-        c.font=fs+'px Arial';
+        c.font=fs+'px Times New Roman';
         const size=Math.min(fs,fs*(len-base-9)/c.measureText(s).width);
         const tx=left?base:w-base;
         line(c,xx,yy,x,y,.049*fs,ink[i],.50*op);
         dot(c,[xx,yy],.092*fs,ink[i],op);
         dot(c,[x,y],.14*fs,ink[i],op);
-        label(c,s,tx,yy+.34*size,size,ink[i],left?'left':'right','Arial',400,op);
+        label(c,s,tx,yy+.34*size,size,ink[i],left?'left':'right','Times New Roman',400,op);
         const a=c.measureText(s).width;
         box.push([left?tx:tx-a,yy-size*.58,a,size*1.2])
       })

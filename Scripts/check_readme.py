@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ATLAS = ROOT / "Supplements/Atlas"
 MOTION = ROOT / "Visualization"
 sys.path.insert(0, str(MOTION))
-from build import build, table
+from build import build, table, companions
 from single import bundle
 
 
@@ -67,9 +67,9 @@ def check_rotation(path, counts, mobile):
     assert kinds["edge"] + kinds["spine"] == counts["links"]
     assert kinds["theorem"] == kinds["tip"] == counts["leaves"]
     assert kinds["module"] == counts["nodes"]
-    assert kinds["leader"] == kinds["focus"] == 22
+    assert kinds["leader"] == kinds["focus"] == 26
     labels = list(svg.iter(ns + "text"))
-    assert len(labels) == (44 if mobile else 22)
+    assert len(labels) == (52 if mobile else 26)
     for node in list(svg.iter(ns + "path")) + labels:
         anim = node.find(ns + "animate")
         assert anim is not None and anim.attrib["repeatCount"] == "indefinite"
@@ -88,7 +88,7 @@ def check():
     files = ["README.md", "docs/README.md", "docs/Foundations.md", "docs/FIGURES.md", "Proofs.md", "Visualization/README.md", "Supplements/Atlas/Paths.md"]
     targets = [ref for name in files for ref in links(ROOT / name)]
     gallery = set(links(ROOT / "docs/FIGURES.md"))
-    for folder in ["assets/readme", "Experiments", "Supplements", "Visualization/Website"]:
+    for folder in ["References/Figures", "assets/readme", "Experiments", "Supplements", "Visualization/Website"]:
         for path in (ROOT / folder).rglob("*"):
             if path.suffix in {".svg", ".png"}:
                 assert path in gallery, path
@@ -118,9 +118,20 @@ def check():
         assert counts[key] == value and f"{value:,}" in main, (key, value)
     extra = ATLAS.parent / "Probes"
     merged = json.loads(read(extra / "counts.json"))
+    ref = companions("declarations.csv")
+    ext = {r["id"] for r in ref}
+    added = dict(nodes=len({r["module"] for r in ref}), decl=len(ext),
+                 deps=sum(v in ext for u,v in edges), leaves=sum(bool(r["module_line"]) for r in ref))
+    assert added == dict(nodes=22, decl=260, deps=767, leaves=144)
+    assert {graph["decl"][i][0] for i in graph["snippets"]} & ext == {
+        r["id"] for r in ref if r["module_line"]}
+    assert sum(a.startswith("Ref.") for a,b in module_edges) == 24
+    assert sum(b.startswith("Ref.") for a,b in module_edges) == 30
+    for name, digest in manifest["companion_inputs"].items():
+        assert sha256((ROOT / "References" / name).read_bytes()).hexdigest() == digest, name
     for key, group in [("nodes", "modules"), ("decl", "declarations"),
                        ("deps", "dependencies"), ("leaves", "located_theorems")]:
-        assert totals[key] == merged["total_" + group], group
+        assert totals[key] == merged["total_" + group] + added[key], group
     for name, digest in manifest["probe_inputs"].items():
         assert sha256((extra / name).read_bytes()).hexdigest() == digest, name
     # Serve one rotating graph by default and a still on reduced-motion devices.
@@ -155,7 +166,7 @@ def check():
     assert 'Visualization/media/orbit.mp4' in read(ROOT / 'docs/FIGURES.md')
     paths = sum(s.startswith("- ") for s in read(ATLAS / "Paths.md").splitlines())
     assert f"{paths} proof paths" in main
-    assert "22&nbsp;theory&nbsp;labels" in main
+    assert "26&nbsp;theory&nbsp;labels" in main
     for name, digest in json.loads(read(MOTION / "manifest.json"))["inputs"].items():
         assert sha256((ATLAS / name).read_bytes()).hexdigest() == digest, name
     published = set(links(MOTION / "README.md")) | gallery

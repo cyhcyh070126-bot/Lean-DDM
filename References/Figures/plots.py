@@ -14,7 +14,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 BLUE, RED, TEAL, VIOLET = "#164972", "#b5440d", "#006e6a", "#714185"
 GRAY = "#596875"
-NAMES = ("increments", "transmission", "sampling", "parallel", "weighted", "newton", "unpaired")
+NAMES = ("increments", "transmission", "sampling", "parallel", "weighted", "newton", "unpaired", "retained")
 PT = 13.5
 
 
@@ -294,6 +294,37 @@ def unpaired():
     return fig
 
 
+def retained():
+    """One pair of updates before and after the first reconstruction, with the same axes."""
+    fig, axes = plate(["First pair of parallel updates", "Pair after one reconstruction"])
+    j = np.arange(13)
+    steps = [np.r_[0.,np.ones(11),0.]]
+    for _ in range(3):
+        e = steps[-1]
+        steps.append(np.where(j <= 5, j*e[8]/8, (12-j)*e[2]/10))
+    for i, ax in enumerate(axes):
+        for t in [2,8]:
+            ax.axvline(t,lw=1.05,ls=(0,(3,3)),color=GRAY,zorder=1)
+        ax.plot(j, steps[i], marker="o", color=BLUE, markersize=7.4,
+                markerfacecolor="white", markeredgewidth=1.35, label="Error before the pair")
+        ax.plot(j, 10*steps[i+2], marker="s", color=RED, markersize=3.4,
+                ls=(0,(3,2)), lw=1.7, label="10 × error after the pair")
+        ax.set(xlim=(-.38,12.38),ylim=(-.10,2.74),xlabel="Grid site",ylabel="Nodal error",
+               xticks=range(0,13,2),yticks=np.arange(0,2.6,.5))
+    axes[0].annotate("2.5 at site 5",(5,2.5),xytext=(-12,0),ha="right",va="center",
+                     textcoords="offset points",fontsize=12.5,
+                     arrowprops=dict(arrowstyle="-",color="black",lw=.8))
+    axes[1].text(5,1.43,"Both profiles coincide",ha="center",va="center",
+                 bbox=dict(facecolor="white",edgecolor="none",pad=1.5))
+    from matplotlib.lines import Line2D
+    handles, labels = axes[0].get_legend_handles_labels()
+    handles.append(Line2D([0],[0],color=GRAY,lw=1.05,ls=(0,(3,3))))
+    fig.legend(handles,labels+["Exchanged sites"],ncol=3,loc="center",
+               bbox_to_anchor=(.5,.054),frameon=False,handlelength=2.7,columnspacing=2.4)
+    data("retained", "site e0 scaled_e2 e1 scaled_e3", (j,steps[0],10*steps[2],steps[1],10*steps[3]))
+    return fig
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--preview",type=Path,help="Optional directory for raster review copies")
@@ -301,7 +332,7 @@ def main():
     configure()
     with PdfPages(HERE / "examples.pdf", metadata={"CreationDate":None, "ModDate":None,
                                                  "Title":"Domain decomposition: exact and approximate interface solves"}) as pdf:
-        for name, render in zip(NAMES, (increments,transmission,sampling,parallel,weighted,newton,unpaired), strict=True):
+        for name, render in zip(NAMES, (increments,transmission,sampling,parallel,weighted,newton,unpaired,retained), strict=True):
             fig=render()
             fig.savefig(HERE / (name+".svg"),metadata={"Date":None})
             svg=HERE / (name+".svg")

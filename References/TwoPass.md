@@ -70,6 +70,10 @@ T^3=KJ^2R=\alpha\beta T.
 
 This last discrete argument is a written derivation. [Exact rational elimination](check_stencil.py) independently solves both tridiagonal systems on every coordinate vector for $3\le L\le12$ and every admissible $a,b,m$. It checks the transfer formula and cubic identity across 220 endpoint triples, 715 choices including the cut and 6,578 matrix columns. Run `python References/check_stencil.py`. The [Lean assembly check](PoissonFour.lean#L48) below covers the specific case $(L,a,b,m)=(5,4,1,2)$.
 
+The [twelve-interval example](Figures/README.md#from-the-exchanged-traces-to-the-whole-field) shows the distinction point by point.
+
+![The interface factor describes the field after one reconstruction.](Figures/retained.svg)
+
 ## Four interior points with homogeneous end values
 
 Let $H$ be the tridiagonal matrix with diagonal 2 and adjacent entries $-1$ on four interior unknowns. Use the overlapping triples $(1,2,3)$ and $(2,3,4)$ in (2.5), keep entries $(1,2)$ and $(3,4)$ as in (2.9), and take $D_1=D_2=0$. The local matrix $J$ has the same stencil on three sites. Its inverse has columns
