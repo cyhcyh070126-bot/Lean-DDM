@@ -257,6 +257,8 @@ def check():
     assert "30&nbsp;theory&nbsp;labels" in main
     for name, digest in json.loads(read(MOTION / "manifest.json"))["inputs"].items():
         assert sha256((ATLAS / name).read_bytes()).hexdigest() == digest, name
+    # Check the generated reading index against its source before verifying the figures.
+    subprocess.run([sys.executable, "Scripts/site.py", "--check"], cwd=ROOT, check=True)
     refresh.check()
     refresh.verify_book()
     published = set(links(MOTION / "README.md")) | gallery
