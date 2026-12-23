@@ -16,7 +16,7 @@ import pymupdf as pdf
 ROOT = Path(__file__).resolve().parents[1]
 LIST = ROOT / "Visualization/plates.txt"
 TARGET = ROOT / "docs/FigureBook.pdf"
-REV = "b792d6ca286f1efd8a5d33a63ec4b6fa309f7767"
+REV = "d143439655080649a6915e619c33c0a0ee8a0d3f"
 HOME = "https://github.com/cyhcyh070126-bot/Lean-DDM"
 W, M = 960, 45
 BLACK, TEAL, INK = (0, 0, 0), (0, .34, .39), (.16, .24, .29)
@@ -131,7 +131,11 @@ def contents(page, rows, groups):
     rule(page, 54, TEAL)
     label(page, M, 105, "Convergence and error in domain decomposition", 35, bold=True)
     label(page, M, 137, "Choose a title to open a plate. Each plate links to its original figure and the accompanying study.", 17, INK)
-    split = next(i for i, r in enumerate(rows) if r.section == groups[len(groups)//2])
+    # Keep each topic together and balance columns by their actual line heights.
+    def used(part):
+        return 21*len(part) + 47*len({r.section for r in part})
+    split = min((i for i in range(1,len(rows)) if rows[i].section != rows[i-1].section),
+                key=lambda i: max(used(rows[:i]), used(rows[i:])))
     for col, (start, end) in enumerate(((0, split), (split, len(rows)))):
         x = M + col * 452
         y = 151
@@ -147,7 +151,7 @@ def contents(page, rows, groups):
             link(page, pdf.Rect(x, y-16, x+412, y+4), i+1)
         assert y < page.rect.height - 70
     rule(page, page.rect.height - 56)
-    label(page, M, page.rect.height - 29, "Plates 58 to 64 compare straight and graded cuts and measure how far the boundary must move between rows.", 15, INK)
+    label(page, M, page.rect.height - 29, "Plates 65 and 66 examine paths to a pinned vertex and the spectra of paired interface operators.", 15, INK)
 
 
 def build(rows, digest):
@@ -157,7 +161,7 @@ def build(rows, digest):
                       "subject": "Proof maps, interface laws and solver experiments",
                       "keywords": digest})
     groups = list(dict.fromkeys(r.section for r in rows))
-    out.new_page(width=W, height=1220)
+    out.new_page(width=W, height=1300)
     toc = [[1, "Contents", 1]]
     for i, (r, (src, n, clip)) in enumerate(zip(rows, sources(rows), strict=True), 1):
         if i == 1 or r.section != rows[i-2].section:
