@@ -1,8 +1,6 @@
 # Lean-DDM research log
 
-## 2026-12-23 · Axis titles and scale conventions
-
-The [figure style](FIGURES.md#numerical-figure-typography) now puts the quantity name on the axis and the symbol, unit or normalization in the caption. This applies to color bars, mobile figures and the sweep animation as well. The [axis check](../Visualization/axis_labels.py) runs as part of the typography check.
+## 2026-12-23 · Figure verification
 
 Across 27 revised SVGs, 85 axis or color bar titles changed. The 869 tick strings and 4,579 plotted path, marker and image records matched the previous exports. The [trace and penalty plates](../References/Figures/README.md#changes-in-scale) retain their original data. No Lean declaration or numerical data table changed.
 
@@ -484,7 +482,7 @@ lake exe cache get Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalcul
 
 The mathematical sources remain at `b3fff22`. Revision `db4cac9` updated the explorer, declaration titles, source notes and generated indexes in English. [Linux verification](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49517283443) passed both jobs. Revision `9500529` updated the introduction, derivations, experiment guide and literature notes. The [verification run for those guides](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49519255151) passed both jobs on the same mathematical sources, including all 39 module replays. The remaining changes cover the project instructions, roadmap, research log, graph conventions, bibliography, theorem register, conjectures and verification guide.
 
-Compared the English edition with `2fe2795`. All 493 named declarations retained their identifiers, Lean statements and source, axiom closures, source associations and formal neighbors. The graph retained all classified edges, recursive references, topological order and source revision. The offline tests exercised all eight views at desktop and phone widths. Checked 540 local Markdown links across 24 documents, reran the two embedded Python examples and checked all 117 tracked files for language consistency. The earlier Git history is preserved. The [working language](../AGENTS.md) now applies to future documentation, graph labels and commit messages.
+Compared the English edition with `2fe2795`. All 493 named declarations retained their identifiers, Lean statements and source, axiom closures, source associations and formal neighbors. The graph retained all classified edges, recursive references, topological order and source revision. The offline tests exercised all eight views at desktop and phone widths. Checked 540 local Markdown links across 24 documents, reran the two embedded Python examples and checked all 117 tracked files for language consistency. The earlier Git history is preserved.
 
 ## 11. Classical convergence, quantitative rates and a proof correction · 2026-12-15
 

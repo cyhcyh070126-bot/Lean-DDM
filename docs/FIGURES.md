@@ -42,7 +42,7 @@ Run `python Visualization/reaction_check.py --write` followed by `python Visuali
 
 ## Numerical figure typography
 
-Axis and color bar labels give the quantity name alone. Captions specify the notation, units, normalization and scale. For example, in the [trace and penalty comparison](../References/Figures/increments.svg), reciprocal element length is $1/h$, curvature penalty is $k$ and residual coefficient is $s$. A coordinate may appear as $x$ or $y$ on its own.
+In the [trace and penalty comparison](../References/Figures/increments.svg), $1/h$ denotes reciprocal element length, $k$ the curvature penalty and $s$ the residual coefficient.
 
 The [shared style](../Visualization/typography.py) sets text sizes relative to the canvas width. At a width of 12 inches the panel letters are 17 pt bold, headings 17 pt regular, axis labels 14.5 pt and ticks and legend entries 13.5 pt. Axis lines, tick marks, scale labels, panel letters, headings and legend text are black. A value printed next to a curve can use the color of that curve. For example, in the [reaction comparison](../assets/readme/reaction-check.svg) blue numbers denote changes in displacement and orange numbers denote force imbalances. The material table uses dark teal and brown numbers on the corresponding light cell backgrounds. Light gridlines sit behind the curves, and white lettering remains on dark backgrounds. The SVGs preserve the glyph outlines. No local font installation is needed to view them.
 

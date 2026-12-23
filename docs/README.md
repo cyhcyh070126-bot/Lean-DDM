@@ -30,4 +30,4 @@ In the [interval problem](Foundations.md#1-interval--poisson-to-schwarz), overla
 
 ## Project history
 
-[Research log](PROGRESS.md) · [Roadmap](ROADMAP.md) · [Discovery notes](DISCOVERY.md) · [Project instructions](../AGENTS.md)
+[Research log](PROGRESS.md) · [Roadmap](ROADMAP.md) · [Discovery notes](DISCOVERY.md)
