@@ -279,13 +279,19 @@ def pdf():
         for i, page in enumerate(book.pages):
             assert not page.images
             colors = Counter()
+            letters = [[], []]
             for ch in page.chars:
                 font = ch["fontname"].split("+")[-1]
                 assert font in ("TimesNewRomanPSMT","TimesNewRomanPS-BoldMT")
                 x,y = ch["x0"],ch["top"]
                 assert 0 <= x <= ch["x1"] <= page.width and 0 <= y <= ch["bottom"] <= page.height
                 if y < 38:
-                    assert font.endswith("BoldMT")
+                    col = int(x >= page.width/2)
+                    if x < page.width*(.086 + .502*col):
+                        assert font == "TimesNewRomanPS-BoldMT"
+                        letters[col].append(ch["text"])
+                    else:
+                        assert font == "TimesNewRomanPSMT"
                     close(ch["size"],17)
                 elif ch["upright"]:
                     assert round(ch["size"],1) in {12.5,13.5,14.5,16.0}
@@ -297,6 +303,7 @@ def pdf():
                     colors["".join(f"{round(255*x):02x}" for x in shade)] += 1
             assert set(colors)==[{"006e6a"},{"006e6a","b5440d"},set(),set(),
                                     {"006e6a"},{"006e6a"},{"006e6a","b5440d"},set(),set()][i]
+            assert ["".join(chars) for chars in letters] == ["(a)", "(b)"]
             axes=ticks=0
             for s in page.lines:
                 length=max(s["width"],s["height"])

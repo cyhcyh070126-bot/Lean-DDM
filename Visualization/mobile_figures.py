@@ -48,6 +48,53 @@ LAYOUT = {
 }
 
 
+# Data panels keep their axes, annotations and legends at the source scale.
+# Shared keys sit below the last panel. Split long keys only in the blank
+# space between entries, so that a marker always stays with its label.
+def two(folder, name, height, end=None, keys=()):
+    path = ROOT / "References" / folder / (name + ".svg")
+    stop = end or height
+    frames = [(0, 0, 432, stop, 0, 0, 1), (432, 0, 432, stop, 0, stop+6, 1)]
+    bottom = 2*stop + 6
+    for x, y, width, depth, scale in keys:
+        frames.append((x, y, width, depth, (432-width*scale)/2, bottom, scale))
+        bottom += depth*scale
+    LAYOUT[path] = ((864, height), (432, round(bottom+7, 4)), frames)
+
+
+for stem in ("increments", "parallel", "newton", "sampling", "unpaired"):
+    two("Figures", stem, 357.12)
+for stem, height in (("refinement", 452.16), ("correction", 421.2), ("weight_detail", 428.4)):
+    two("Interfaces", stem, height)
+for stem, left, split, right in (("weighted", 138, 505, 761),
+                                  ("retained", 139, 548, 727),
+                                  ("cuts", 104, 373, 760),
+                                  ("transmission", 120, 405, 748)):
+    two("Figures", stem, 357.12, 313,
+        [(left, 322, split-left, 34, 1), (split, 322, right-split, 34, 1)])
+two("Interfaces", "grounding", 416.16, 361, [(226, 363, 412, 52, 1)])
+two("Interfaces", "assembly", 374.4, 305, [(200, 328, 464, 44, .9)])
+two("Interfaces", "coarse", 399.6, 295, [(189, 303, 518, 88, .81)])
+two("Interfaces", "spectra", 380.16, 339,
+    [(135, 342, 400, 35, 1), (535, 342, 194, 35, 1)])
+two("Columns", "straight", 391.68, 291, [(198, 292, 468, 97, .9)])
+two("Columns", "movement", 370.8, 331, [(230, 333, 416, 37, 1)])
+two("Columns", "graded", 370.8, 331, [(194, 333, 476, 37, .88)])
+two("Columns", "amplitude", 370.8, 331,
+    [(181, 335, 243, 33, 1), (424, 335, 260, 33, 1)])
+LAYOUT[ROOT / "References/Columns/reacting.svg"] = (
+    (864, 334.8), (432, 1096), [
+        (i*288, 0, 288, 255, 36, 321*i, 1.25) for i in range(3)
+    ] + [(192, 255, 480, 78, 12, 986, .85)])
+
+
+two("Columns", "limits", 370.8, 331,
+    [(165, 335, 257, 33, 1), (422, 335, 278, 33, 1)])
+LAYOUT[ROOT / "References/Columns/proof.svg"] = (
+    (864, 464.4), (300, 1396),
+    [(i*288+2, 0, 284, 460, 8, 465*i, 1) for i in range(3)])
+
+
 def stack(path, size, canvas, windows):
     source = path.read_text(encoding="utf8")
     w, h = canvas
@@ -70,15 +117,99 @@ def stack(path, size, canvas, windows):
     return output
 
 
+# Reuse the outlined labels from the print artwork. Each path below is one
+# direct reference from the same verified edge set as the landscape plate.
+def proof_view(stem):
+    import re
+    import sys
+    sys.path.insert(0, str(ROOT / "References/Figures"))
+    import branch
+
+    if stem == "weighted_proof":
+        layout, links, height = branch.LAYOUT, branch.LINKS, 838
+        rows = [
+            ("row", "maximum"), ("estimate", "shrink"), ("rows", "unique"),
+            ("stationary", "exact_patch"), ("obstruction", "split"), ("sharp", "scaling"),
+            ("visits", "additive"), ("multiplicative", "limit"),
+            ("successive_limit", "parallel_limit"),
+        ]
+        pos = {key: (108 + 216*i, 24 + 84*j)
+               for j, row in enumerate(rows) for i, key in enumerate(row)}
+        pos["full"] = (216, 790)
+        routes = {
+            ("shrink","visits"): [(306,139),(212,160),(212,489),(115,522)],
+            ("shrink","additive"): [(334,108),(408,108),(408,492),(332,522)],
+            ("exact_patch","full"): [(334,276),(391,276),(391,763),(227,788)],
+            ("scaling","full"): [(306,475),(237,498),(237,739),(217,780)],
+            ("additive","parallel_limit"): [(334,528),(406,528),(406,675),(334,696)],
+        }
+    else:
+        layout, links, height = branch.CUT_LAYOUT, branch.CUT_LINKS, 824
+        rows = [("step_left","step_right"), ("pair_left","pair_right"),
+                ("gain_upper","gain_lower"), ("right_dominates","left_dominates"),
+                ("before","after")]
+        pos = {key: (121 + 190*i, 24 + 80*j + (80 if j>=3 else 0))
+               for j,row in enumerate(rows) for i,key in enumerate(row)}
+        pos.update(exact_gain=(216,264), admissible=(320,494),
+                   strict_outside=(121,574), neighbors=(320,574),
+                   minimizers=(142,672), optimal=(281,775))
+        routes = {
+            ("exact_gain","optimal"): [(226,264),(412,264),(412,738),(290,772)],
+            ("exact_gain","minimizers"): [(206,264),(20,264),(20,641),(133,669)],
+            ("admissible","strict_outside"): [(307,525),(133,573)],
+            ("strict_outside","minimizers"): [(121,604),(139,663)],
+            ("after","strict_outside"): [(295,454),(178,492),(126,564)],
+            ("strict_outside","optimal"): [(135,605),(270,665),(277,766)],
+        }
+    names = branch.select(layout, links, stem)
+    assert set(pos) == set(names) and routes.keys() <= set(links)
+    source = (branch.HERE / (stem+".svg")).read_text(encoding="utf8")
+    assert re.findall(r"<!-- (.*?) -->", source) == [item[3] for item in layout]
+    inner = source.split("<svg ", 1)[1].split(">", 1)[1].rsplit("</svg>", 1)[0]
+    colors = {key:branch.COLORS[tint] for key,_,_,_,tint in layout}
+    art = [f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+           f'width="432pt" height="{height}pt" viewBox="0 0 432 {height}">',
+           f'<defs>{inner}']
+    for key, color in sorted(branch.COLORS.items()):
+        art.append(f'<marker id="tip-{key}" markerWidth="7" markerHeight="7" refX="6" '
+                   f'refY="3.5" orient="auto"><path d="M0 0L6 3.5L0 7Z" fill="{color}"/></marker>')
+    art.append('</defs><rect width="100%" height="100%" fill="white"/>')
+    for a,b in links:
+        x,y = pos[a]
+        t,u = pos[b]
+        sign = (t>x)-(t<x)
+        default = ([(x+9*sign,y),(t-9*sign,u)] if y == u else
+                   [(x+13*sign,y+31),(t-8*sign,u-8)])
+        points = " ".join(f"{i},{j}" for i,j in routes.get((a,b), default))
+        color = colors[a if b == "full" else b]
+        tip = next(c for c,v in branch.COLORS.items() if v == color)
+        art.append(f'<polyline data-from="{names[a]}" data-to="{names[b]}" points="{points}" '
+                   f'fill="none" stroke="{color}" stroke-width="1.4" stroke-linejoin="round" '
+                   f'marker-end="url(#tip-{tip})"/>')
+    for num,(key,x,y,label,tint) in enumerate(layout,1):
+        u,v = pos[key]
+        art.append(f'<circle cx="{u}" cy="{v}" r="{5 if tint=="result" else 4}" fill="{colors[key]}"/>')
+        art.append(f'<use xlink:href="#text_{num}" transform="translate({u-x} {v-y})"/>')
+    art.append("</svg>\n")
+    svg = "\n".join(art)
+    ET.fromstring(svg)
+    return svg
+
+
+def output(path, result, write):
+    target = ART / (path.stem.replace("_", "-")+"-mobile.svg")
+    if write:
+        target.write_bytes(result.encode("utf8"))
+    if target.read_text(encoding="utf8") != result:
+        raise ValueError(f"Stale mobile figure for {path.name}")
+    print(target.name, "OK")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
     for path, settings in LAYOUT.items():
-        result = stack(path, *settings)
-        target = ART / (path.stem.replace("_", "-")+"-mobile.svg")
-        if args.write:
-            target.write_bytes(result.encode("utf8"))
-        if target.read_text(encoding="utf8") != result:
-            raise ValueError(f"Stale mobile figure for {path.name}")
-        print(target.name, "OK")
+        output(path, stack(path, *settings), args.write)
+    for stem in ("weighted_proof", "cut_proof"):
+        output(Path(stem), proof_view(stem), args.write)

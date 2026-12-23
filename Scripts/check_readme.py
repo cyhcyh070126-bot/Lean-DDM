@@ -125,7 +125,7 @@ def check_vertex_data():
     from itertools import product
 
     base = ROOT / "References/Interfaces"
-    names = {"assembly.svg", "coarse.svg", "refinement.svg", "correction.svg",
+    names = {"weight_detail.svg", "assembly.svg", "coarse.svg", "refinement.svg", "correction.svg",
              "correction.csv", "refinement.csv", "draw_mesh.py", "mesh.py", "mesh.pdf"}
     saved = read(base / "mesh.sha256").splitlines()
     assert {line.split()[1] for line in saved} == names
@@ -152,6 +152,11 @@ def check_vertex_data():
         for col in ("measured_max", "measured_ratio", "formula"):
             assert abs(k-Q(r[col])) <= Q(1, 10**8)
     assert not cases and not sweep
+    scan = [(Q(row["measured_ratio"]), Q(row["left_weight"])) for row in rows
+            if row["rule"] == "sweep"]
+    assert min(scan) == (1 + Q(9, 6400), Q(1, 20))
+    assert sum(v == min(scan)[0] for v, t in scan) == 1
+    assert sum(Q(32,1000) <= t <= Q(87,1000) for v,t in scan) == 2
     data = list(DictReader(read(base / "correction.csv").splitlines()))
     assert len(data) == 17
     for i, r in enumerate(data):
@@ -160,6 +165,9 @@ def check_vertex_data():
         assert abs(Q(r["reference"])-c-d) < Q(2, 10**10)
         assert abs(Q(r["equal_average"])-c-Q(289, 64)*d) < Q(4, 10**10)
         assert abs(Q(r["coefficient_average"])-c-d) < Q(2, 10**10)
+    errors = [Q(r["equal_average"])-Q(r["reference"]) for r in data]
+    assert max(errors) == errors[4] == Q(495,256)
+    assert min(errors) == errors[12] == -Q(495,256)
     print("Vertex BDDC checked on 101 spectral rows and 17 trace nodes.")
 
 
@@ -179,6 +187,8 @@ def check():
     print(len(targets), "local links and embeds checked across", len(files), "documents")
 
     main = read(ROOT / "README.md")
+    for block in re.findall(r"<picture>(.*?)</picture>", main, flags=re.S):
+        assert "max-width:" in block and "-mobile." in block, block[:120]
     graph, manifest = build()
     assert manifest == json.loads(read(MOTION / "manifest.json"))
     counts = manifest["counts"]

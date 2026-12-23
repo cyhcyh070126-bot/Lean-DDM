@@ -1,6 +1,6 @@
 # Lean-DDM figures
 
-[Download all 70 plates (PDF)](FigureBook.pdf?raw=1) · [View on GitHub](FigureBook.pdf) · [Rebuild the figure book](#rebuild-the-figure-book)
+[Download all 71 plates (PDF)](FigureBook.pdf?raw=1) · [View on GitHub](FigureBook.pdf) · [Rebuild the figure book](#rebuild-the-figure-book)
 
 The PDF contents and bookmarks link to individual plates. Each plate cites the figure file and study notes at the revision used to assemble the book. Some browser previews require a local copy for internal navigation.
 
@@ -16,9 +16,9 @@ The PDF contents and bookmarks link to individual plates. Each plate cites the f
 | 50–57 | Strip problems, nonlinear diffusion and tube elasticity |
 | 58–64 | Optimal cuts on graded chains and nonlinear grids |
 | 65–66 | Grounded vertices and primal–dual spectra |
-| 67–70 | Vertex BDDC on two reflected P1 meshes |
+| 67–71 | Vertex BDDC on two reflected P1 meshes |
 
-[Edge assembly](../References/Interfaces/assembly.svg) · [Vertex functions](../References/Interfaces/coarse.svg) · [Refinement and weights](../References/Interfaces/refinement.svg) · [Trace components](../References/Interfaces/correction.svg) · [Four-page PDF](../References/Interfaces/mesh.pdf?raw=1)
+[Edge assembly](../References/Interfaces/assembly.svg) · [Vertex functions](../References/Interfaces/coarse.svg) · [Refinement and weights](../References/Interfaces/refinement.svg) · [Trace components](../References/Interfaces/correction.svg) · [Signed error](../References/Interfaces/weight_detail.svg) · [Five-page PDF](../References/Interfaces/mesh.pdf?raw=1)
 
 The [two-square example](../References/Interfaces/Mesh.md) uses a common edge with two primal values. The six grids have 2 to 64 intervals per side. At contrast 16 the equal average amplifies the corner-free component by 4.515625. The coefficient average reproduces the prescribed trace.
 
@@ -60,11 +60,21 @@ The [shared style](../Visualization/typography.py) sets text sizes relative to t
 
 To regenerate these figures, install the regular, italic, bold and bold italic faces of Times New Roman. The repository contains no font files. On machines without this family the in-memory numerical checks may use Liberation Serif or STIX General. The [checks on the published artwork](FigureAudit.md#numerical-figure-typography) inspect the actual SVG and PDF files.
 
-At viewport widths up to 620 pixels the README rearranges six figures for narrow screens. The [Poisson comparison](../assets/readme/comparison-mobile.png) pairs the global and reconstructed fields above each error plot. The [Poisson script](../Visualization/poisson_figures.py) draws both layouts from the same snapshots.
+The README serves stacked panels for narrow screens. The table lists the theory figures that switch at 680 pixels. Selecting a figure opens its landscape original.
+
+| Study | Narrow layouts |
+|---|---|
+| Schwarz iteration | [Sweep estimates](../assets/readme/weighted-mobile.svg) · [Proof paths](../assets/readme/weighted-proof-mobile.svg) · [Update size](../assets/readme/increments-mobile.svg) · [Connectivity](../assets/readme/grounding-mobile.svg) |
+| Vertex constraints | [Assembly](../assets/readme/assembly-mobile.svg) · [Vertex basis](../assets/readme/coarse-mobile.svg) · [Weights](../assets/readme/refinement-mobile.svg) · [Trace](../assets/readme/correction-mobile.svg) · [Signed error](../assets/readme/weight-detail-mobile.svg) · [Dual spectra](../assets/readme/spectra-mobile.svg) |
+| Two parallel updates | [Poisson](../assets/readme/parallel-mobile.svg) · [Retention](../assets/readme/retained-mobile.svg) · [Optimal cut](../assets/readme/cuts-mobile.svg) · [Proof paths](../assets/readme/cut-proof-mobile.svg) |
+| Graded and nonlinear grids | [Resistances](../assets/readme/graded-mobile.svg) · [Cut geometry](../assets/readme/straight-mobile.svg) · [Movement](../assets/readme/movement-mobile.svg) · [Cubic reaction](../assets/readme/reacting-mobile.svg) · [Radius](../assets/readme/amplitude-mobile.svg) · [Tolerances](../assets/readme/limits-mobile.svg) · [Dependencies](../assets/readme/proof-mobile.svg) |
+| Nonlinear and Robin problems | [Newton](../assets/readme/newton-mobile.svg) · [Robin](../assets/readme/transmission-mobile.svg) · [Unpaired modes](../assets/readme/unpaired-mobile.svg) · [Sampling](../assets/readme/sampling-mobile.svg) |
+
+The experimental comparisons below switch at 620 pixels. The [Poisson comparison](../assets/readme/comparison-mobile.png) pairs the global and reconstructed fields above each error plot. The [Poisson script](../Visualization/poisson_figures.py) draws both layouts from the same snapshots.
 
 [Prediction and fallback](../assets/readme/reaction-check-mobile.svg) · [First exchange](../assets/readme/first-exchange-mobile.svg) · [Reaction bounds](../assets/readme/reaction-bounds-mobile.svg) · [Material comparison](../assets/readme/material-catalogue-mobile.svg) · [Tube section](../assets/readme/tube-section-mobile.svg)
 
-The [layout script](../Visualization/mobile_figures.py) reuses the original SVG paths for these five figures. It repeats the material column beside both halves of the table. Run `python Visualization/mobile_figures.py --write` after updating those five SVGs and omit `--write` to check the saved layouts.
+The [layout script](../Visualization/mobile_figures.py) retains the original plotted data and outlined labels. It wraps long legends, keeps a single scale below comparable fields and repeats the material column beside both halves of the table. The two proof diagrams use the same verified direct references as the landscape figures. Run `python Visualization/mobile_figures.py --write` after changing a source SVG. Omit `--write` to check the saved layouts.
 
 ## Common-mesh comparisons
 

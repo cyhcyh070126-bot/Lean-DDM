@@ -19,6 +19,8 @@ const tex = new TeX({
   formatError: (_jax, e) => { throw Error(e.message); },
 });
 const doc = mathjax.document("", {InputJax: tex, OutputJax: new SVG({fontCache:"none"})});
+// Keep display equations within the narrow reading column at the default type size.
+const narrow = new Set(["README.md", "References/Interfaces/README.md", "References/Interfaces/Mesh.md"]);
 const counts = {files: 0, inline: 0, display: 0};
 
 function check(file, source) {
@@ -51,6 +53,12 @@ function check(file, source) {
     tex.reset();
     try {
       const svg = adaptor.outerHTML(doc.convert(value, {display: mode==="display"}));
+      if (narrow.has(file) && mode === "display") {
+        const width = svg.match(/<svg\b[^>]*\bwidth="([\d.]+)ex"/);
+        if (!width || Number(width[1]) > 37) {
+          fail(line, "display exceeds the 37 ex reading column, split it at a mathematical relation");
+        }
+      }
       if (/merror|mjx-error|mjx-utext|<text\b|\ufffd|NaN/.test(svg) || !svg.includes("<svg")) {
         fail(line, "missing glyph or invalid SVG");
       }

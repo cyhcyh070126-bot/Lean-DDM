@@ -134,14 +134,17 @@ def numerical():
     assert set(counts) == {"0.03", "0.65", "3.5"}
     totals = Counter()
     table = main.replace("**", "").splitlines()
-    assert "| Load amplitude | Two Picard steps | Network + Picard | Constrained network + Picard |" in table
+    assert "| Load | Picard | With term | Without term |" in table
+    assert "The baseline takes two Picard steps." in main
+    assert "The two readouts differ in whether they include a linear term." in main
+    assert f"Each total covers {len(pairs)} runs." in main
     for amp, a, h, b in [("0.03",28,96,88), ("0.65",484,234,236), ("3.5",440,237,238)]:
         assert sum(key[3] == amp for key in pairs) == 96
         assert counts[amp] == dict(zip(policies, (a,h,b)))
         assert f"| {amp} | {a} | {h} | {b} |" in table
         totals.update(counts[amp])
     assert [totals[p] for p in policies] == [952, 567, 562]
-    assert "| All 288 runs per method | 952 | 567 | 562 |" in table
+    assert "| Total | 952 | 567 | 562 |" in table
     assert sum(seed_savings.values()) == 390
     print("Additional Newton calls avoided by fit", sorted(seed_savings.items()))
     print("Checked 714 Poisson sweeps, 504 reaction records, 40 stopping cases, 144 tube rows,")

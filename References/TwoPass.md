@@ -72,7 +72,14 @@ The [assembly](OptimalCut.lean#L287) and [cubic identity](OptimalCut.lean#L306) 
 
 The [twelve-interval example](Figures/README.md#from-the-exchanged-traces-to-the-whole-field) shows the distinction point by point.
 
-![The interface factor describes the field after one reconstruction.](Figures/retained.svg)
+<p align="center">
+  <a href="Figures/retained.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../assets/readme/retained-mobile.svg">
+      <img src="Figures/retained.svg" alt="The interface factor describes the field after one reconstruction.">
+    </picture>
+  </a>
+</p>
 
 ## Where to join the reconstructed fields
 

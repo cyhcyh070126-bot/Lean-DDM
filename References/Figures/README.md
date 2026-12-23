@@ -6,7 +6,14 @@ The panels use prescribed mathematical examples. They contain no fitted network,
 
 ## Changes in scale
 
-![The trace error stays at one as field increments shrink. The residual coefficient approaches a ceiling as the curvature penalty grows.](increments.svg)
+<p align="center">
+  <a href="increments.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/increments-mobile.svg">
+      <img src="increments.svg" alt="The trace error stays at one as field increments shrink. The residual coefficient approaches a ceiling as the curvature penalty grows.">
+    </picture>
+  </a>
+</p>
 
 **(a)** The horizontal axis gives the reciprocal element length $1/h$. The interface moves from 2 to 1 with target zero. On each side the increment decays linearly to zero over a length $h$. The sum of the two volume norms is $2\sqrt{h/3}$, while the new trace error is one. [Trace data](trace.csv) · [Mass polynomial and proof](../FieldStop.md)
 
@@ -14,7 +21,14 @@ The panels use prescribed mathematical examples. They contain no fitted network,
 
 ## A common parameter for two reflections
 
-![With exact reflections the two curves meet at the minimum at four. With a defect budget on the first mode the minimum moves to two, and four can amplify an error.](transmission.svg)
+<p align="center">
+  <a href="transmission.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/transmission-mobile.svg">
+      <img src="transmission.svg" alt="With exact reflections the two curves meet at the minimum at four. With a defect budget on the first mode the minimum moves to two, and four can amplify an error.">
+    </picture>
+  </a>
+</p>
 
 The blue and orange curves give the individual worst return factors. The **larger** ordinate is the guarantee at a given $p$. The green marker minimizes that larger value.
 
@@ -26,7 +40,14 @@ Q_i(p)=\left(\left|\frac{p-t_i}{p+t_i}\right|+\varepsilon_i\right)^2,\qquad (t_1
 
 ## Long-run growth and a finite test
 
-![Power estimates approach 0.6 despite transient growth. Two coordinate probes can report less than one for a rank-one operator whose true norm is 1.2.](sampling.svg)
+<p align="center">
+  <a href="sampling.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/sampling-mobile.svg">
+      <img src="sampling.svg" alt="Power estimates approach 0.6 despite transient growth. Two coordinate probes can report less than one for a rank-one operator whose true norm is 1.2.">
+    </picture>
+  </a>
+</p>
 
 **(a)** For the fixed upper triangular matrix below, the first power root exceeds one. Both sequences tend to 0.6. We use the exact matrix norms numerically, before any random sampling.
 
@@ -42,7 +63,14 @@ The series labeled *Weighted mean* uses weights proportional to $\exp(a_k)$ for 
 
 ## A full step and a pair
 
-![Starting from a symmetric mode, each parallel update halves the error twice. Counting a pair as a single update would predict four halvings.](parallel.svg)
+<p align="center">
+  <a href="parallel.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/parallel-mobile.svg">
+      <img src="parallel.svg" alt="Starting from a symmetric mode, each parallel update halves the error twice. Counting a pair as a single update would predict four halvings.">
+    </picture>
+  </a>
+</p>
 
 **(a)** The endpoints at sites 0 and 5 are fixed. The four interior unknowns solve a unit tridiagonal Poisson stencil with diagonal 2 and adjacent entries $-1$. Two three-site solves use the same old residual. They retain sites 1–2 and 3–4 respectively. The initial error is the eigenvector $(1,2,2,1)$ divided by two. After each update the peak is a quarter of its previous value. Lines connect the nodes for readability. [Site errors](sites.csv)
 
@@ -50,7 +78,14 @@ The series labeled *Weighted mean* uses weights proportional to $\exp(a_k)$ for 
 
 ## Local inaccuracy on overlapping patches
 
-![Both computed norms reach one at a residual allowance of 0.4. The row estimates bound the computed curves below that endpoint.](weighted.svg)
+<p align="center">
+  <a href="weighted.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/weighted-mobile.svg">
+      <img src="weighted.svg" alt="Both computed norms reach one at a residual allowance of 0.4. The row estimates bound the computed curves below that endpoint.">
+    </picture>
+  </a>
+</p>
 
 This numerical example uses **three sites**, to allow two distinct proper overlapping patches. The separate two-site Lean witness establishes the limiting case analytically. In this example the diagonal of $A$ is one, all other entries are $-0.3$, the weights are one and the ratio $\mu$ is 0.6. The two row selectors pick sites 1–2 and 2–3. The patch update with selector $J$ is
 
@@ -64,7 +99,14 @@ The updated rows satisfy $(Ay)_i=\epsilon x_i$ for $y=L_J x$. Each computed fact
 
 ## Starting at the same trace
 
-![Two linear residuals cross at zero state and have different roots. Oppositely signed linear residuals separate the next states even with equal derivatives.](newton.svg)
+<p align="center">
+  <a href="newton.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/newton-mobile.svg">
+      <img src="newton.svg" alt="Two linear residuals cross at zero state and have different roots. Oppositely signed linear residuals separate the next states even with equal derivatives.">
+    </picture>
+  </a>
+</p>
 
 **(a)** At the starting state zero, $F(x)=1+x$ and $G(x)=1+2x$ both have value one. Their exact corrections are 1 and 1/2. The intersection of the residual curves marks the starting value. The two roots mark the new states. [Residuals](slopes.csv)
 
@@ -72,7 +114,14 @@ The updated rows satisfy $(Ay)_i=\epsilon x_i$ for $y=L_J x$. Each computed fact
 
 ## Unequal spectra in one exchange
 
-![The best common impedance for the two aligned modes is four. Substituting the pair one and sixteen moves the optimum to 8.5 and gives a factor of 2.4 at four.](unpaired.svg)
+<p align="center">
+  <a href="unpaired.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/unpaired-mobile.svg">
+      <img src="unpaired.svg" alt="The best common impedance for the two aligned modes is four. Substituting the pair one and sixteen moves the optimum to 8.5 and gives a factor of 2.4 at four.">
+    </picture>
+  </a>
+</p>
 
 The pair $(f,g)$ denotes the two eigenvalues **on the same mode**. Each curve shows $`|p-g|/(p+f)`$ for one unrelaxed Robin–Neumann update. The upper of the two curves gives the worst rate. The vertical scales differ so that the increase above one remains visible.
 
@@ -80,7 +129,14 @@ The pair $(f,g)$ denotes the two eigenvalues **on the same mode**. Each curve sh
 
 ## From the exchanged traces to the whole field
 
-![The first pair of updates agrees with the trace factor only at selected sites. After one reconstruction the scaled and unscaled profiles coincide.](retained.svg)
+<p align="center">
+  <a href="retained.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/retained-mobile.svg">
+      <img src="retained.svg" alt="The first pair of updates agrees with the trace factor only at selected sites. After one reconstruction the scaled and unscaled profiles coincide.">
+    </picture>
+  </a>
+</p>
 
 Take the unit-spaced grid from 0 to 12 with zero endpoint error. The left patch ends at 8, the right starts at 2, and the left patch keeps sites through 5. Start with error one on all interior sites. The [transfer calculation](../TwoPass.md#a-check-using-the-discrete-residual) gives
 
@@ -96,7 +152,14 @@ The vertical guides mark the exchanged sites. **(a)** compares the initial error
 
 ## Moving the cut inside the overlap
 
-![Left peaks rise and right peaks fall. Rings mark cuts 3 and 4 in the first example and 1 and 2 in the second.](cuts.svg)
+<p align="center">
+  <a href="cuts.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/cuts-mobile.svg">
+      <img src="cuts.svg" alt="Left peaks rise and right peaks fall. Rings mark cuts 3 and 4 in the first example and 1 and 2 in the second.">
+    </picture>
+  </a>
+</p>
 
 The grid has 12 intervals in each panel. The horizontal coordinate is the last site retained from the left solve. For each integer cut, take the **higher** of the two colored markers. The vertical dashed line marks the crossing $x$. The rings mark the minimum over integer cuts, and the horizontal dotted line gives the trace factor. Lines between integer sites guide the eye.
 
@@ -114,7 +177,7 @@ The [weighted Schwarz map](weighted_proof.svg) draws 21 direct proof references 
 
 ## Reproduction
 
-Run the following from the project root. Rendering uses NumPy 2.3.5, Matplotlib 3.10.6 and a local installation of Times New Roman. The check uses pdfplumber 0.11.9 and does not need a system font. SVG uses outlines and PDF embeds the fonts. Every pair shares the same 12-inch width, 17-point bold headings and panel letters, 16-point axis labels and 14.5-point tick labels and legends. Axis lines are 1.2 points wide and major ticks are 1.1 points wide. Data curves differ in markers or line patterns as well as color. Shared legends for the transmission, weighted Schwarz, reconstruction and cut comparisons appear below both axes.
+Run the following from the project root. Rendering uses NumPy 2.3.5, Matplotlib 3.10.6 and a local installation of Times New Roman. The check uses pdfplumber 0.11.9 and does not need a system font. SVG uses outlines and PDF embeds the fonts. Every pair shares the same 12-inch width, 17-point regular headings and bold panel letters, 16-point axis labels and 14.5-point tick labels and legends. Axis lines are 1.2 points wide and major ticks are 1.1 points wide. Data curves differ in markers or line patterns as well as color. Shared legends for the transmission, weighted Schwarz, reconstruction and cut comparisons appear below both axes.
 
 ```sh
 python References/check_paths.py

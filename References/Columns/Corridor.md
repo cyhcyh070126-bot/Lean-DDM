@@ -73,7 +73,14 @@ See [the perturbation theorem](ColumnCut.lean#L1148) and [the sharp example](Col
 
 ## Required movement on the test grid
 
-![Three linear gains and eleven minimum movement budgets](movement.svg)
+<p align="center">
+  <a href="movement.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/movement-mobile.svg">
+      <img src="movement.svg" alt="Three linear gains and eleven minimum movement budgets">
+    </picture>
+  </a>
+</p>
 
 The [original grid and residual enclosures](ColumnCut.md#discretization-and-independent-checks) supply two-sided rational bounds on each retained value. The test uses two updates, zero reference and input radius $r$. Gains are errors divided by $r$. The allowance $s$ is the largest permitted change in the last retained column between adjacent rows.
 

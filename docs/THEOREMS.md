@@ -2,7 +2,7 @@
 
 ## A vertex preconditioner on reflected grids
 
-The [assembled form](../References/Interfaces/DualPrimal.lean#L814) uses two scalar multiples of one Schur form. The [minimum-energy lift](../References/Interfaces/DualPrimal.lean#L838) defines the coarse basis. The [partial solve](../References/Interfaces/DualPrimal.lean#L593) and [spectral identity](../References/Interfaces/DualPrimal.lean#L862) give the [refinement result](../References/Interfaces/DualPrimal.lean#L868) for every pair of resolutions with at least two intervals on each edge. See the [four figures and numerical checks](../References/Interfaces/Mesh.md).
+The [assembled form](../References/Interfaces/DualPrimal.lean#L814) uses two scalar multiples of one Schur form. The [minimum-energy lift](../References/Interfaces/DualPrimal.lean#L838) defines the coarse basis. The [partial solve](../References/Interfaces/DualPrimal.lean#L593) and [spectral identity](../References/Interfaces/DualPrimal.lean#L862) give the [refinement result](../References/Interfaces/DualPrimal.lean#L868) for every pair of resolutions with at least two intervals on each edge. See the [five figures and numerical checks](../References/Interfaces/Mesh.md).
 
 ## Comparison and interface spectra
 

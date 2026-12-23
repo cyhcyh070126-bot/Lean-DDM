@@ -20,8 +20,8 @@ def pair(titles, height):
     for i, title in enumerate(titles):
         ax = fig.add_axes([.084+.501*i,.255,.385,.60])
         bounds = ax.get_position()
-        style = dict(fontweight="bold", fontsize=17, color="black", va="center")
-        fig.text(bounds.x0-.013,.938,f"({'ab'[i]})",ha="right",**style)
+        style = dict(fontsize=17, color="black", va="center")
+        fig.text(bounds.x0-.013,.938,f"({'ab'[i]})",ha="right",fontweight="bold",**style)
         fig.text((bounds.x0+bounds.x1)/2,.938,title,ha="center",**style)
         axes.append(ax)
     return fig, axes

@@ -22,8 +22,8 @@ WHITE = [patheffects.withStroke(linewidth=4.6,foreground="white")]
 
 
 def title(fig, left, width, y, tag, name, size=17):
-    style = dict(fontweight="bold", fontsize=size, va="center", color="black")
-    fig.text(left-.012, y, f"({tag})", ha="right", **style)
+    style = dict(fontsize=size, va="center", color="black")
+    fig.text(left-.012, y, f"({tag})", ha="right", fontweight="bold", **style)
     fig.text(left + width/2, y, name, ha="center", **style)
 
 
@@ -117,7 +117,7 @@ def maps(studies, nonlinear=False):
     for i,((case,ks),label) in enumerate(zip(pairs,titles,strict=True)):
         left=(.067 if nonlinear else .082)+i/n
         width=.256 if nonlinear else .395
-        title(fig,left,width,.927,"abc"[i],label,15.7 if nonlinear else 17)
+        title(fig,left,width,.927,"abc"[i],label)
         ax=fig.add_axes([left,.366,width,.457 if nonlinear else .47])
         im=heat(ax,case,ks,cmax)
         if nonlinear:
@@ -226,8 +226,8 @@ def diagram():
             ("grounded_cut","Network optimum",10.04,.62)])]
     painted=0
     for j,(header,col,items) in enumerate(blocks):
-        style = dict(fontsize=16.2, fontweight="bold", va="center")
-        fig.text(j/3+.016, .934, f"({'abc'[j]})", ha="left", **style)
+        style = dict(fontsize=17, va="center", color="black")
+        fig.text(j/3+.016, .934, f"({'abc'[j]})", ha="left", fontweight="bold", **style)
         fig.text((j+.5)/3, .934, header, ha="center", **style)
         if j:
             ax.plot([4*j]*2,[.24,6.24],color="#ced9df",lw=.75)
@@ -289,7 +289,9 @@ def main():
             pdf.savefig(fig)
             path=HERE/(name+".svg")
             fig.savefig(path,metadata={"Date":None})
-            path.write_bytes(path.read_bytes().replace(b"\r\n",b"\n"))
+            art = path.read_bytes().replace(b"\r\n",b"\n")
+            # Rectangular cells and color strips must meet without hairline gaps.
+            path.write_bytes(re.sub(rb'<g id="(QuadMesh_\d+)">', rb'<g id="\1" shape-rendering="crispEdges">', art))
             if args.preview:
                 args.preview.mkdir(exist_ok=True,parents=True)
                 fig.savefig(args.preview/(name+".png"),dpi=92)

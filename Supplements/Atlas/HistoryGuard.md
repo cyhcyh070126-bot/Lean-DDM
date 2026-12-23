@@ -91,7 +91,7 @@ The offline bounds use known matrices. Rational pivots check inequalities on the
 - [Binev et al., Theorem 2.8 (2015 preprint)](https://arxiv.org/pdf/1506.04770#page=9) identify a smallest enclosing ball for states compatible with measurements and a subspace error bound. Our samples fix a linear operator on their input span. We do not infer minimax optimality of the chosen projection or of the stopping rule.
 - [Delaissé et al., Eq. (69) (2023)](https://link.springer.com/article/10.1007/s11831-023-09907-y) describe IQN-ILS using differences of interface data to approximate an inverse Jacobian. Here the coefficients combine paired values of one fixed forward action. The outer update remains a relaxed correction.
 
-These are related constructions. The exact formulas checked here follow from the definitions of the two tests. Priority has not been established.
+These are related constructions. The exact formulas checked here follow from the definitions of the two tests. The comparison makes no claim of priority.
 
 ## Reproduce
 

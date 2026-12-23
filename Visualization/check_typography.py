@@ -94,6 +94,42 @@ DATA_INK = {
 }
 
 
+def check_theory_panels():
+    """Check letter, heading and ink independently in each theory comparison."""
+    n = 0
+    for folder in ["Columns", "Figures", "Interfaces"]:
+        for path in sorted((ROOT / "References" / folder).glob("*.svg")):
+            if path.name in ("weighted_proof.svg", "cut_proof.svg"):
+                continue
+            expected = 3 if path.name in ("reacting.svg", "proof.svg") else 2
+            check_svg(path, expected)
+            parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))
+            root = ET.parse(path, parser=parser).getroot()
+            top = []
+            for group in root.iter():
+                if len(group) != 2 or group[0].tag is not ET.Comment:
+                    continue
+                trans = group[1].get("transform", "")
+                match = re.search(r"translate\(([\d.]+) ([\d.]+)\) scale\(([\d.]+)", trans)
+                if not match or float(match[2]) > 40:
+                    continue
+                x, y, scale = map(float, match.groups())
+                title = group[0].text.strip()
+                letter = bool(re.fullmatch(r"\([a-z]\)", title))
+                font = "TimesNewRomanPS-BoldMT" if letter else "TimesNewRomanPSMT"
+                assert abs(scale-.17) < 1e-5, (path, title, scale)
+                assert group[1].get("style", "") in ("", "fill: #000000"), (path, title)
+                glyphs = group[1].findall(".//{*}use")
+                assert glyphs and all(g.get(HREF).startswith("#"+font+"-") for g in glyphs), (path, title)
+                top.append((x, y, letter))
+            assert len(top) == 2*expected, (path, top)
+            top.sort()
+            for (x, y, letter), (u, v, heading) in zip(top[::2], top[1::2]):
+                assert letter and not heading and u-x > 24 and abs(y-v) < 1, (path, top)
+            n += expected
+    print("Verified separate bold letters and regular headings on", n, "theory panels.")
+
+
 def check_axis_sizes():
     """Measure actual glyph outlines in every full-width Matplotlib SVG."""
     counts = Counter()
@@ -233,6 +269,7 @@ if __name__ == "__main__":
         raise RuntimeError("Enable Python assertions")
     check_project()
     check_axis_sizes()
+    check_theory_panels()
     check_palette()
     for path, count in PLATES.items():
         check_svg(path, count)

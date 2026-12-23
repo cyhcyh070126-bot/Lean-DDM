@@ -75,6 +75,8 @@ npm install --prefix build/math --no-save --no-package-lock --ignore-scripts mat
 NODE_PATH="$PWD/build/math/node_modules" node Visualization/check_math.cjs
 ```
 
+The front page and the [projection](../References/Interfaces/README.md) and [mesh](../References/Interfaces/Mesh.md) chapters use a display width limit of 37 ex in the MathJax SVG check. This limit leaves room for surrounding margins at the reference phone size. Browser font settings can change the available width. The [typography test](../Visualization/check_typography.py) inspects the outlined glyphs of the theory panels, including the separate bold letters and regular headings.
+
 The [formula check](../Visualization/check_math.cjs) typesets the mathematics in tracked Markdown files as SVG with MathJax. It skips fenced source code and checks for unmatched delimiters, missing glyphs and formulas in link text. The [page check](../Scripts/check_readme.py) flags display equations inside collapsible sections and checks that single-line Lean citations on the front page start at declarations. A reader must still compare the hypotheses in each statement with those in the text.
 
 GitHub can recognize a formula in the Markdown and still reject a command when the browser renders it. In the integer and graded cut criteria, Chrome displayed raw TeX with an error naming `operatorname`. The check now rejects both forms of this command. The [cut formulas](../README.md#optimal-reconstruction-after-two-parallel-updates) use a named set of minimizers. For a release review, inspect the rendered page as well as the local SVG output. The two cases of the integer formula and both inequalities in the resistance criterion should be visible.
@@ -93,7 +95,7 @@ Lean checks formal statements under their hypotheses. Plot reproduction, formula
 
 ## Reflected triangular meshes
 
-The [four pairs of panels](../References/Interfaces/mesh.pdf?raw=1) use the [assembled mesh data](../References/Interfaces/mesh.py). The grid and nodal comparison use 4 and 16 intervals, respectively. The two coarse functions use 12 intervals and one common scale. The [weight plot](../References/Interfaces/refinement.svg) distinguishes the analytical line from the matrix eigenvalues. For the trace comparison the reference and weighted values coincide to plotting precision. Hollow markers preserve the underlying reference line.
+The [five pairs of panels](../References/Interfaces/mesh.pdf?raw=1) use the [assembled mesh data](../References/Interfaces/mesh.py). The grid and nodal comparison use 4 and 16 intervals, respectively. The two coarse functions use 12 intervals and one common scale. The [weight plot](../References/Interfaces/refinement.svg) distinguishes the analytical line from the matrix eigenvalues. For the trace comparison the reference and weighted values coincide to plotting precision. Hollow markers preserve the underlying reference line. The [detail](../References/Interfaces/weight_detail.svg) enlarges the interval from 0.032 to 0.087. The two sample markers are entries from the original sweep. Signed errors are computed from the two response columns minus the reference column. The check uses the full 17-node sine profile, including both extrema.
 
 ```sh
 python References/Interfaces/mesh.py

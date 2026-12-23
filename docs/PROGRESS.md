@@ -4,7 +4,7 @@
 
 The [two-square calculation](../References/Interfaces/Mesh.md) gives the local stiffness form, the energy-minimizing trace lift and the two endpoint functions. The [preconditioned operator](../References/Interfaces/DualPrimal.lean#L862) preserves their span pointwise. Its action on the complementary space is scalar and independent of the number of intervals along the interface.
 
-The interface chapter adds 38 named results. Its 70 theorem statements passed independent kernel replay. The full graph contains 6,017 declarations and 24,774 direct references in 218 modules. The [matrix study](../References/Interfaces/mesh.py) compares 101 spectral calculations with the formula and follows a prescribed trace through one application. [Figures 67–70](../References/Interfaces/mesh.pdf?raw=1) display the mesh, basis functions, spectra and reconstructed trace.
+The interface chapter adds 38 named results. Its 70 theorem statements passed independent kernel replay. The full graph contains 6,017 declarations and 24,774 direct references in 218 modules. The [matrix study](../References/Interfaces/mesh.py) compares 101 spectral calculations with the formula and follows a prescribed trace through one application. [Figures 67–71](../References/Interfaces/mesh.pdf?raw=1) show the mesh, basis functions, spectrum, reconstructed trace and signed error. The [weight comparison](../References/Interfaces/Mesh.md#weight-resolution-and-nodal-error) separates the minimum over 41 samples from the exact minimum. It uses the same 101 spectral rows and 17 trace values.
 
 ## 2026-12-23 · Grounded patches and complementary projections
 
@@ -268,7 +268,7 @@ The 550 registered DOIs matched the recorded metadata. A separate comparison cov
 - [Bibliographic verification](../References/doi_registry.csv) reconciles 513 historical records with explicit resolver links, including a corrigendum and an addendum. Added the original Xu article fingerprint. Corrected the Schur identity locator, section markers and three broken source links. The [37 Mathlib locators](../References/mathlib.csv) pin the dependency revision.
 - [The matched study](../Experiments/TraceAudit/README.md) compares a linear fit and five network fits, repeats all 504 historical rows, and examines twelve loads. The former statement about update 27 needed a norm. It holds in the maximum norm. The absolute Euclidean step first meets the tolerance at update 29.
 - Recomputed 714 Poisson rows, 15 plane-strain runs, eight spring-network cases and the P2 reference and histories using the public mesh and checkpoint revision. The nonlinear analysis pairs outcomes across shared fits and reports losses. New checks distinguish the measured tube imbalance from the displacement test in the original paper.
-- Remaining tasks include tracing individual supplementary sources, deriving mesh-uniform constants for defined families, and measuring the cost of residual checks across independent problems. Neither priority nor generalization follows from these checks.
+- Each estimate uses the mesh family, solver assumptions and cost model stated in its source chapter. Verification of the discrete calculation carries no claim of priority or of generalization to other problem families.
 
 ## 2026-12-21 · Vector animation and repository layout
 

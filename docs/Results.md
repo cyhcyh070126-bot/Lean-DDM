@@ -173,7 +173,7 @@ For boundary data $xy$ on the rectangle $[0,2]\times[0,1]$, the nodal reference 
 
 The [mesh theorem](../References/Interfaces/DualPrimal.lean#L862) gives an exact spectral condition number for proportional local Schur forms on reflected square grids. With $a=1$ and $b=16$ the unweighted mean gives $289/64$. The left weight $1/17$ gives unity. The [matrix calculation](../References/Interfaces/mesh.py) compares the Schur complement assembled before elimination with the sum of local complements and checks a second inverse application in a coarse basis.
 
-[Assembly and proof](../References/Interfaces/Mesh.md) · [101 spectral comparisons](../References/Interfaces/refinement.csv) · [17 trace values](../References/Interfaces/correction.csv) · [Vector figures](../References/Interfaces/mesh.pdf?raw=1)
+[Assembly and proof](../References/Interfaces/Mesh.md) · [101 spectral comparisons](../References/Interfaces/refinement.csv) · [17 trace values](../References/Interfaces/correction.csv) · [Weight resolution and signed error](../References/Interfaces/Mesh.md#weight-resolution-and-nodal-error) · [Vector figures](../References/Interfaces/mesh.pdf?raw=1)
 
 [Download seven numerical figures with captions (PDF)](../assets/readme/solver-figures.pdf?raw=1) · [Data and plotting code](FIGURES.md#reproduce-the-numerical-figures)
 

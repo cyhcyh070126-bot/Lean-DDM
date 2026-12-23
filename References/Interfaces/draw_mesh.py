@@ -4,7 +4,7 @@ from hashlib import sha256
 import argparse
 import csv
 import numpy as np
-from mesh import HERE, square, corner_basis, table
+from mesh import HERE, square, corner_basis, table, correction
 from draw import configure, pair, plt, PdfPages, BLUE, TEAL, RED, Line2D
 from matplotlib.colors import LinearSegmentedColormap, Normalize
 from matplotlib.cm import ScalarMappable
@@ -69,7 +69,11 @@ def functions():
             phi = np.r_[ext@corner_basis(S)[:,j],np.zeros(n+1)]
             assert min(phi)>-1e-13 and max(phi)<=1+1e-13
             xx, yy = xy.T
-            ax.tricontourf(xx,yy,tri,phi,levels=levels,cmap=cm,norm=scale)
+            fill = ax.tricontourf(xx,yy,tri,phi,levels=levels,cmap=cm,norm=scale)
+            # Adjacent vector faces share an edge. Cover antialiasing seams
+            # with the face color before drawing the mesh and white contours.
+            fill.set_edgecolor("face")
+            fill.set_linewidth(.36)
             ax.triplot(xx,yy,tri,color="#23485f",lw=.38,alpha=.35)
             ax.tricontour(xx,yy,tri,phi,levels=[.1,.25,.5,.75],colors=["white"],linewidths=.79)
         ax.plot([0,0],[0,1],color="black",lw=.9,ls="--")
@@ -78,6 +82,8 @@ def functions():
                      orientation="horizontal",ticks=np.linspace(0,1,6))
     bar.set_label("Coarse basis value")
     bar.solids.set_rasterized(False)
+    bar.solids.set_edgecolor("face")
+    bar.solids.set_linewidth(.38)
     return fig
 
 
@@ -141,21 +147,66 @@ def trace():
     return fig
 
 
+def weight_detail():
+    """A local view of the 41-point sweep and the signed discrepancy on the same load."""
+    fig, (ax, bx) = pair(["Near the minimum", "Error after one application"], 5.95)
+    with (HERE / "refinement.csv").open(encoding="utf8", newline="") as src:
+        rows = [r for r in csv.DictReader(src) if r["rule"] == "sweep"]
+    t, k = np.array([(float(r["left_weight"]), float(r["measured_ratio"])) for r in rows]).T
+    np.testing.assert_allclose(t, np.arange(41) / 40)
+    assert np.argmin(k) == 2
+    np.testing.assert_allclose(k[2], 1 + 9 / 6400, atol=5e-9, rtol=0)
+    grid = np.linspace(.032, .087, 801)
+    ax.plot(grid, 1 + (17*grid - 1)**2 / 16, color=BLUE, lw=2.1, label="Formula")
+    inside = (.032 <= t) & (t <= .087)
+    ax.plot(t[inside], k[inside], "o", color=RED, mfc="white", ms=7, mew=1.8, label="Sample")
+    ax.plot(1/17, 1, "D", color=TEAL, ms=6, label="Minimum")
+    ax.set(xlim=(.032, .087), ylim=(.998, 1.016), xticks=[.04,.05,.06,.07,.08],
+           yticks=[1,1.005,1.010,1.015], xlabel="Weight on the left trace",
+           ylabel="Spectral condition number")
+    ax.ticklabel_format(axis="y", useOffset=False)
+    for x,y,pos,label,color in [(.05,k[2],(.0475,1.0077),"0.05",RED),
+                               (1/17,1,(.065,1.0030),"1/17",TEAL)]:
+        ax.annotate(label, (x,y), pos, color=color, ha="center", va="center",
+                    arrowprops=dict(arrowstyle="-", lw=1.1, color=color, shrinkB=6))
+    with (HERE / "correction.csv").open(encoding="utf8", newline="") as src:
+        nodes = list(csv.DictReader(src))
+    x,u,eq,wt = np.array([[float(row[key]) for key in
+                          ("height","reference","equal_average","coefficient_average")]
+                         for row in nodes]).T
+    err = eq-u
+    np.testing.assert_allclose(err, (495/256)*np.sin(2*np.pi*x), atol=1.1e-10, rtol=0)
+    np.testing.assert_allclose(wt, u, atol=1.1e-10, rtol=0)
+    bx.plot(x, err, "--s", color=RED, lw=1.8, ms=5, mfc="white", mew=1.4, label="Equal")
+    bx.plot(x, wt-u, "-o", color=TEAL, lw=1.7, ms=5, mfc="white", mew=1.4, label="Weighted")
+    bx.set(xlim=(-.025,1.025), ylim=(-2.37,2.37), xticks=[0,.25,.5,.75,1],
+           yticks=[-2,-1,0,1,2], xlabel="Interface height", ylabel="Signed trace error")
+    for axis,num in [(ax,3),(bx,2)]:
+        axis.legend(loc="upper center", bbox_to_anchor=(.5,-.205), ncol=num, frameon=False,
+                    handlelength=1.5, handletextpad=.45, columnspacing=1.2)
+    return fig
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--preview",type=Path)
     opt=p.parse_args()
     if (HERE/"refinement.csv").read_text("utf8")!=table():
         raise ValueError("The refinement table differs from the matrix experiment")
+    if (HERE/"correction.csv").read_text("utf8") != correction():
+        raise ValueError("The trace table differs from the matrix experiment")
     configure()
     files=["correction.csv","mesh.py","draw_mesh.py","refinement.csv","mesh.pdf"]
     with PdfPages(HERE/"mesh.pdf",metadata={"CreationDate":None,"ModDate":None,
                   "Title":"Vertex BDDC on two reflected P1 meshes"}) as book:
-        for name,fig in [("assembly",grid()),("coarse",functions()),("refinement",ratios()),("correction",trace())]:
+        for name,fig in [("assembly",grid()),("coarse",functions()),("refinement",ratios()),("correction",trace()),
+                         ("weight_detail",weight_detail())]:
             book.savefig(fig)
             dest = HERE/(name+".svg")
             fig.savefig(dest,metadata={"Date":None})
-            dest.write_bytes(dest.read_bytes().replace(b"\r\n",b"\n"))
+            art = dest.read_bytes().replace(b"\r\n",b"\n")
+            art = art.replace(b'<g id="QuadMesh_1">', b'<g id="QuadMesh_1" shape-rendering="crispEdges">')
+            dest.write_bytes(art)
             files.append(dest.name)
             if opt.preview:
                 opt.preview.mkdir(exist_ok=True,parents=True)

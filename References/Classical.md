@@ -44,7 +44,7 @@ Follow [Babuška’s account on p. 329](https://dml.cz/bitstream/handle/10338.dm
 
 | Date | Evidence | Scope of the reading |
 |---|---|---|
-| 1933 / 1950 | [Netyanun and Solmon (2006), p. 644 and reference 13](https://www.math.utoronto.ca/almut/MAT1000/P1P2-2006.pdf#page=2) | Secondary account of von Neumann’s lecture notes and later publication. The original notes have not been checked. |
+| 1933 / 1950 | [Netyanun and Solmon (2006), p. 644 and reference 13](https://www.math.utoronto.ca/almut/MAT1000/P1P2-2006.pdf#page=2) | The dates of von Neumann’s lecture notes and later publication follow this secondary account. |
 | 1936 | Sobolev on elasticity, Babuška [2] and [Gander–Wanner, item 19](https://www.unige.ch/~gander/Preprints/gander_mini_11.pdf#page=8) | The [institute bibliography](EditionNotes.md#elasticity-and-the-variational-method) pairs pp. 235–238 in Russian with pp. 243–246 in French. Babuška gives 236 as the first Russian page. |
 | 1951 | Mikhlin, Doklady 77, 569–571, via Babuška [4] | Variational approach. The original boundary hypotheses need checking. |
 | 1955–1957 | [Wiener](https://doi.org/10.1007/BF02564273), [Morgenstern](https://doi.org/10.1002/zamm.19560360711), [Babuška’s short paper](https://doi.org/10.1002/zamm.19570370704) | Traced via the footnote on p. 330 and bibliography entries 11, 6 and 8. |
