@@ -71,9 +71,9 @@ def audit_loads():
         for k in (1,3):
             ax.axhspan(3*k-.5,3*k+2.5,color="#f2f6f9",zorder=-3,lw=0)
         ax.tick_params(axis="x", length=3, pad=4)
-    a.set(xscale="log", xlim=(.00072, 3.65), xlabel=r"Maximum nodal error  $E_k$")
+    a.set(xscale="log", xlim=(.00072, 3.65), xlabel=r"Maximum nodal error")
     a.set_xticks([1e-3,1e-2,1e-1,1])
-    b.set(xscale="log", xlim=(.32,258), xlabel=r"Relative force imbalance  (%)")
+    b.set(xscale="log", xlim=(.32,258), xlabel=r"Relative force imbalance")
     b.set_xticks([.5,2,10,50,200], ["0.5","2","10","50","200"])
     for ax in (a, b):
         ax.xaxis.set_minor_locator(NullLocator())
@@ -212,7 +212,7 @@ def fields():
     title(ax,"b","Absolute trace error at update 27")
     ax.set_yscale("log")
     ax.set(xlim=(-.01,1.01), ylim=(1e-12, .15), xticks=[0,.25,.5,.75,1],
-           yticks=10.**np.arange(-12,-1,3), xlabel=r"Interface coordinate  $y$  at  $x=1$")
+           yticks=10.**np.arange(-12,-1,3), xlabel=r"Interface coordinate")
     ax.set_xticklabels(["0","0.25","0.5","0.75","1"])
     ax.yaxis.set_minor_locator(NullLocator())
     ax.spines[["top","right"]].set_visible(False)
@@ -232,7 +232,7 @@ def fields():
         field([x0,.125,.277,.1585],"fgh"[i],
               r"Max. error  $"+peak+r"\times10^{"+str(int(exponent))+"}$",e,True)
     for y, cmap, norm, ticks, name in (
-            (.361, "viridis", field_scale, [0,.3,.6,.9,1.2], r"Field value  $u_h$"),
+            (.361, "viridis", field_scale, [0,.3,.6,.9,1.2], r"Field value"),
             (.055, "magma", error_scale, [1e-10,1e-7,1e-4,1e-1], "Absolute error")):
         cb = fig.colorbar(mpl.cm.ScalarMappable(norm,cmap),
                           cax=fig.add_axes([.276,y,.58,.014]),orientation="horizontal",ticks=ticks)
@@ -284,8 +284,8 @@ def tube_section(path):
             cb = fig.colorbar(mpl.cm.ScalarMappable(norm, cmap),cax=fig.add_axes(rect),
                               orientation="horizontal",ticks=[0,6,12,18,24] if i==1 else [0,.06,.12,.18])
             cb.ax.tick_params(length=2.6)
-            cb.set_label(r"Displacement  $10^3\,\Vert u\Vert_2$" if i==1 else
-                         r"$10^3\,\Vert u-u_{\mathrm{FE}}\Vert_2$",labelpad=2)
+            cb.set_label(r"Displacement magnitude" if i==1 else
+                         r"Difference magnitude",labelpad=2)
     a = fig.add_axes([.092,.152,.365,.226])
     b = fig.add_axes([.604,.152,.367,.226])
     title(a,"d","Fixed-point residual")
@@ -296,10 +296,10 @@ def tube_section(path):
         ax.yaxis.set_minor_locator(NullLocator())
         ax.grid(axis="y",color=GRID,lw=.67)
     a.set(ylim=(1.35e-8,15),yticks=[1e-7,1e-5,1e-3,1e-1,10],
-          ylabel=r"$\Vert T(x)-x\Vert_2\,/\,\Vert x_{\mathrm{FE}}\Vert_2$")
+          ylabel=r"Relative residual")
     a.axhline(1.e-7,color="#526882",ls=":",lw=1.3)
     b.set(ylim=(.009,1.5),yticks=[.01,.03,.1,.3,1],yticklabels=["1%","3%","10%","30%","100%"],
-          ylabel=r"$\Vert x-x_{\mathrm{FE}}\Vert_2\,/\,\Vert x_{\mathrm{FE}}\Vert_2$")
+          ylabel=r"Relative trace error")
     rows = records("assets/readme/tube_p2.csv")
     assert len(rows) == 144
     for policy, stop, label, color, ls, mark in (

@@ -335,8 +335,8 @@ z
      </g>
     </g>
     <g id="text_8">
-     <!-- Reciprocal element length, 1/h -->
-     <g transform="translate(157.344188 292.211098) scale(0.135 -0.135)">
+     <!-- Reciprocal element length -->
+     <g transform="translate(169.344422 292.211098) scale(0.135 -0.135)">
       <defs>
        <path id="TimesNewRomanPSMT-52" d="M 4325 0 
 L 3194 0 
@@ -860,31 +860,6 @@ L 897 4444
 L 1041 4444 
 z
 " transform="scale(0.015625)"/>
-       <path id="TimesNewRomanPSMT-2c" d="M 344 -1066 
-L 344 -928 
-Q 666 -822 842 -598 
-Q 1019 -375 1019 -125 
-Q 1019 -66 991 -25 
-Q 969 3 947 3 
-Q 913 3 797 -59 
-Q 741 -88 678 -88 
-Q 525 -88 434 3 
-Q 344 94 344 253 
-Q 344 406 461 515 
-Q 578 625 747 625 
-Q 953 625 1114 445 
-Q 1275 266 1275 -31 
-Q 1275 -353 1051 -629 
-Q 828 -906 344 -1066 
-z
-" transform="scale(0.015625)"/>
-       <path id="TimesNewRomanPSMT-2f" d="M 1794 4444 
-L 259 -88 
-L 9 -88 
-L 1544 4444 
-L 1794 4444 
-z
-" transform="scale(0.015625)"/>
       </defs>
       <use xlink:href="#TimesNewRomanPSMT-52"/>
       <use xlink:href="#TimesNewRomanPSMT-65" transform="translate(66.699219 0)"/>
@@ -911,11 +886,6 @@ z
       <use xlink:href="#TimesNewRomanPSMT-67" transform="translate(921.777344 0)"/>
       <use xlink:href="#TimesNewRomanPSMT-74" transform="translate(971.777344 0)"/>
       <use xlink:href="#TimesNewRomanPSMT-68" transform="translate(999.560547 0)"/>
-      <use xlink:href="#TimesNewRomanPSMT-2c" transform="translate(1049.560547 0)"/>
-      <use xlink:href="#TimesNewRomanPSMT-20" transform="translate(1074.560547 0)"/>
-      <use xlink:href="#TimesNewRomanPSMT-31" transform="translate(1099.560547 0)"/>
-      <use xlink:href="#TimesNewRomanPSMT-2f" transform="translate(1149.560547 0)"/>
-      <use xlink:href="#TimesNewRomanPSMT-68" transform="translate(1177.34375 0)"/>
      </g>
     </g>
    </g>
@@ -1625,8 +1595,8 @@ z
      </g>
     </g>
     <g id="text_24">
-     <!-- Curvature penalty, k -->
-     <g transform="translate(619.062539 292.211098) scale(0.135 -0.135)">
+     <!-- Curvature penalty -->
+     <g transform="translate(625.373789 292.211098) scale(0.135 -0.135)">
       <defs>
        <path id="TimesNewRomanPSMT-43" d="M 3853 4334 
 L 3950 2894 
@@ -1721,50 +1691,6 @@ Q 197 2709 38 2747
 L 38 2863 
 z
 " transform="scale(0.015625)"/>
-       <path id="TimesNewRomanPSMT-6b" d="M 1047 4444 
-L 1047 1597 
-L 1775 2259 
-Q 2006 2472 2044 2528 
-Q 2069 2566 2069 2603 
-Q 2069 2666 2017 2711 
-Q 1966 2756 1847 2763 
-L 1847 2863 
-L 3091 2863 
-L 3091 2763 
-Q 2834 2756 2664 2684 
-Q 2494 2613 2291 2428 
-L 1556 1750 
-L 2291 822 
-Q 2597 438 2703 334 
-Q 2853 188 2966 144 
-Q 3044 113 3238 113 
-L 3238 0 
-L 1847 0 
-L 1847 113 
-Q 1966 116 2008 148 
-Q 2050 181 2050 241 
-Q 2050 313 1925 472 
-L 1047 1594 
-L 1047 644 
-Q 1047 366 1086 278 
-Q 1125 191 1197 153 
-Q 1269 116 1509 113 
-L 1509 0 
-L 53 0 
-L 53 113 
-Q 272 113 381 166 
-Q 447 200 481 272 
-Q 528 375 528 628 
-L 528 3234 
-Q 528 3731 506 3842 
-Q 484 3953 434 3995 
-Q 384 4038 303 4038 
-Q 238 4038 106 3984 
-L 53 4094 
-L 903 4444 
-L 1047 4444 
-z
-" transform="scale(0.015625)"/>
       </defs>
       <use xlink:href="#TimesNewRomanPSMT-43"/>
       <use xlink:href="#TimesNewRomanPSMT-75" transform="translate(66.699219 0)"/>
@@ -1783,9 +1709,6 @@ z
       <use xlink:href="#TimesNewRomanPSMT-6c" transform="translate(613.623047 0)"/>
       <use xlink:href="#TimesNewRomanPSMT-74" transform="translate(641.40625 0)"/>
       <use xlink:href="#TimesNewRomanPSMT-79" transform="translate(669.189453 0)"/>
-      <use xlink:href="#TimesNewRomanPSMT-2c" transform="translate(712.689453 0)"/>
-      <use xlink:href="#TimesNewRomanPSMT-20" transform="translate(737.689453 0)"/>
-      <use xlink:href="#TimesNewRomanPSMT-6b" transform="translate(762.689453 0)"/>
      </g>
     </g>
    </g>
@@ -1917,8 +1840,8 @@ L 839.808 75.734949
      </g>
     </g>
     <g id="text_31">
-     <!-- Residual coefficient, s -->
-     <g transform="translate(469.269266 215.755062) rotate(-90) scale(0.135 -0.135)">
+     <!-- Residual coefficient -->
+     <g transform="translate(469.269266 209.752836) rotate(-90) scale(0.135 -0.135)">
       <use xlink:href="#TimesNewRomanPSMT-52"/>
       <use xlink:href="#TimesNewRomanPSMT-65" transform="translate(66.699219 0)"/>
       <use xlink:href="#TimesNewRomanPSMT-73" transform="translate(111.083984 0)"/>
@@ -1939,9 +1862,6 @@ L 839.808 75.734949
       <use xlink:href="#TimesNewRomanPSMT-65" transform="translate(678.523438 0)"/>
       <use xlink:href="#TimesNewRomanPSMT-6e" transform="translate(722.908203 0)"/>
       <use xlink:href="#TimesNewRomanPSMT-74" transform="translate(772.908203 0)"/>
-      <use xlink:href="#TimesNewRomanPSMT-2c" transform="translate(800.691406 0)"/>
-      <use xlink:href="#TimesNewRomanPSMT-20" transform="translate(825.691406 0)"/>
-      <use xlink:href="#TimesNewRomanPSMT-73" transform="translate(850.691406 0)"/>
      </g>
     </g>
    </g>

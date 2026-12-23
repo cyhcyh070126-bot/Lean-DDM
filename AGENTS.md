@@ -18,6 +18,12 @@ Use English for the repository, including documentation, code comments, theorem 
 8. For candidate discoveries, test counterexamples, prove the precise claim and review priority independently. A restatement of a classical result is not a new mathematical discovery.
 9. Do not publish the repository, purchase services or transmit private data without authorization. Report execution commands, results, open questions and autonomous choices.
 
+## Figure labels
+
+Use the quantity name alone on every axis and color bar. A spatial coordinate such as x or y can stand alone. Never append a variable, formula, unit, scale factor or parenthetical explanation, with or without a comma. Give the symbols, units, normalization and display scale in the adjacent caption or text. Preserve tick values, data annotations and legends when revising labels.
+
+Apply this rule to all new and revised plots, including examples embedded in Markdown, mobile layouts, animations and print editions. Update the plotting source and regenerate the affected assets together. Run `python Visualization/axis_labels.py` and inspect the exported figures before publication.
+
 ## After every verified Lean change
 
 - Replay the affected Lean sources and compare the axiom and dependency exports. Update the source inventories, proof routes, README claims, equations, examples, captions and research log together. Regenerate affected numerical figures from their data. Recheck unchanged experiments without attributing new results to them.

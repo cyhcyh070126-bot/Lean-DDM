@@ -2938,8 +2938,8 @@ z
      </g>
     </g>
     <g id="text_22">
-     <!-- Displacement  $u$ -->
-     <g transform="translate(224.121625 219.730722) scale(0.126875 -0.126875)">
+     <!-- Displacement -->
+     <g transform="translate(230.476278 219.659355) scale(0.126875 -0.126875)">
       <defs>
        <path id="TimesNewRomanPSMT-44" d="M 109 0 
 L 109 116 
@@ -3101,65 +3101,19 @@ L 1050 2947
 L 1050 2338 
 z
 " transform="scale(0.015625)"/>
-       <path id="TimesNewRomanPS-ItalicMT-75" d="M 3013 2753 
-L 2469 891 
-Q 2347 475 2347 366 
-Q 2347 309 2367 282 
-Q 2388 256 2422 256 
-Q 2475 256 2539 304 
-Q 2603 353 2863 691 
-L 2956 619 
-Q 2709 228 2450 44 
-Q 2278 -75 2119 -75 
-Q 1997 -75 1928 -6 
-Q 1859 63 1859 172 
-Q 1859 278 1900 453 
-Q 1950 684 2184 1459 
-Q 1653 588 1295 256 
-Q 938 -75 631 -75 
-Q 488 -75 388 25 
-Q 288 125 288 278 
-Q 288 513 425 997 
-L 697 1963 
-Q 797 2309 797 2394 
-Q 797 2431 770 2457 
-Q 744 2484 713 2484 
-Q 647 2484 581 2437 
-Q 516 2391 284 2091 
-L 188 2159 
-Q 422 2522 684 2694 
-Q 884 2828 1053 2828 
-Q 1169 2828 1242 2754 
-Q 1316 2681 1316 2566 
-Q 1316 2397 1191 1963 
-L 897 953 
-Q 775 541 775 431 
-Q 775 372 814 336 
-Q 853 300 919 300 
-Q 1022 300 1187 403 
-Q 1353 506 1629 861 
-Q 1906 1216 2086 1527 
-Q 2266 1838 2469 2516 
-L 2538 2753 
-L 3013 2753 
-z
-" transform="scale(0.015625)"/>
       </defs>
-      <use xlink:href="#TimesNewRomanPSMT-44" transform="translate(0 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPSMT-69" transform="translate(72.216797 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPSMT-73" transform="translate(100 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPSMT-70" transform="translate(138.916016 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPSMT-6c" transform="translate(188.916016 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPSMT-61" transform="translate(216.699219 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPSMT-63" transform="translate(261.083984 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPSMT-65" transform="translate(305.46875 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPSMT-6d" transform="translate(349.853516 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPSMT-65" transform="translate(427.636719 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPSMT-6e" transform="translate(472.021484 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPSMT-74" transform="translate(522.021484 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPSMT-20" transform="translate(549.804688 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPSMT-20" transform="translate(574.804688 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPS-ItalicMT-75" transform="translate(599.804688 0.5625)"/>
+      <use xlink:href="#TimesNewRomanPSMT-44"/>
+      <use xlink:href="#TimesNewRomanPSMT-69" transform="translate(72.216797 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-73" transform="translate(100 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-70" transform="translate(138.916016 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-6c" transform="translate(188.916016 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-61" transform="translate(216.699219 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-63" transform="translate(261.083984 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-65" transform="translate(305.46875 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-6d" transform="translate(349.853516 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-65" transform="translate(427.636719 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-6e" transform="translate(472.021484 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-74" transform="translate(522.021484 0)"/>
      </g>
     </g>
    </g>
@@ -4327,134 +4281,22 @@ z
      </g>
     </g>
     <g id="text_35">
-     <!-- $|u-u_\star|$  $(\times\,10^{-8})$ -->
-     <g transform="translate(588.3815 224.298222) scale(0.126875 -0.126875)">
-      <defs>
-       <path id="TimesNewRomanPSMT-7c" d="M 763 4444 
-L 763 -1381 
-L 503 -1381 
-L 503 4444 
-L 763 4444 
-z
-" transform="scale(0.015625)"/>
-       <path id="STIXGeneral-Regular-22c6" d="M 4256 2336 
-L 2810 1459 
-L 3494 -83 
-L 2240 1062 
-L 986 -83 
-L 1670 1459 
-L 224 2336 
-L 1901 2144 
-L 2240 3821 
-L 2579 2144 
-L 4256 2336 
-z
-" transform="scale(0.015625)"/>
-       <path id="TimesNewRomanPSMT-28" d="M 1988 -1253 
-L 1988 -1369 
-Q 1516 -1131 1200 -813 
-Q 750 -359 506 256 
-Q 263 872 263 1534 
-Q 263 2503 741 3301 
-Q 1219 4100 1988 4444 
-L 1988 4313 
-Q 1603 4100 1356 3731 
-Q 1109 3363 987 2797 
-Q 866 2231 866 1616 
-Q 866 947 969 400 
-Q 1050 -31 1165 -292 
-Q 1281 -553 1476 -793 
-Q 1672 -1034 1988 -1253 
-z
-" transform="scale(0.015625)"/>
-       <path id="TimesNewRomanPSMT-d7" d="M 516 1025 
-L 1619 2128 
-L 519 3228 
-L 700 3409 
-L 1800 2309 
-L 2900 3409 
-L 3075 3231 
-L 1975 2131 
-L 3081 1025 
-L 2903 844 
-L 1797 1950 
-L 694 847 
-L 516 1025 
-z
-" transform="scale(0.015625)"/>
-       <path id="TimesNewRomanPSMT-38" d="M 1228 2134 
-Q 725 2547 579 2797 
-Q 434 3047 434 3316 
-Q 434 3728 753 4026 
-Q 1072 4325 1600 4325 
-Q 2113 4325 2425 4047 
-Q 2738 3769 2738 3413 
-Q 2738 3175 2569 2928 
-Q 2400 2681 1866 2347 
-Q 2416 1922 2594 1678 
-Q 2831 1359 2831 1006 
-Q 2831 559 2490 242 
-Q 2150 -75 1597 -75 
-Q 994 -75 656 303 
-Q 388 606 388 966 
-Q 388 1247 577 1523 
-Q 766 1800 1228 2134 
-z
-M 1719 2469 
-Q 2094 2806 2194 3001 
-Q 2294 3197 2294 3444 
-Q 2294 3772 2109 3958 
-Q 1925 4144 1606 4144 
-Q 1288 4144 1088 3959 
-Q 888 3775 888 3528 
-Q 888 3366 970 3203 
-Q 1053 3041 1206 2894 
-L 1719 2469 
-z
-M 1375 2016 
-Q 1116 1797 991 1539 
-Q 866 1281 866 981 
-Q 866 578 1086 336 
-Q 1306 94 1647 94 
-Q 1984 94 2187 284 
-Q 2391 475 2391 747 
-Q 2391 972 2272 1150 
-Q 2050 1481 1375 2016 
-z
-" transform="scale(0.015625)"/>
-       <path id="TimesNewRomanPSMT-29" d="M 144 4313 
-L 144 4444 
-Q 619 4209 934 3891 
-Q 1381 3434 1625 2820 
-Q 1869 2206 1869 1541 
-Q 1869 572 1392 -226 
-Q 916 -1025 144 -1369 
-L 144 -1253 
-Q 528 -1038 776 -670 
-Q 1025 -303 1145 264 
-Q 1266 831 1266 1447 
-Q 1266 2113 1163 2663 
-Q 1084 3094 967 3353 
-Q 850 3613 656 3853 
-Q 463 4094 144 4313 
-z
-" transform="scale(0.015625)"/>
-      </defs>
-      <use xlink:href="#TimesNewRomanPSMT-7c" transform="translate(0 0.879688)"/>
-      <use xlink:href="#TimesNewRomanPS-ItalicMT-75" transform="translate(20.019531 0.879688)"/>
-      <use xlink:href="#TimesNewRomanPSMT-2212" transform="translate(84.462891 0.879688)"/>
-      <use xlink:href="#TimesNewRomanPS-ItalicMT-75" transform="translate(155.302734 0.879688)"/>
-      <use xlink:href="#STIXGeneral-Regular-22c6" transform="translate(215.413086 -23.898438) scale(0.7)"/>
-      <use xlink:href="#TimesNewRomanPSMT-7c" transform="translate(278.653114 0.879688)"/>
-      <use xlink:href="#TimesNewRomanPSMT-20" transform="translate(298.672646 0.879688)"/>
-      <use xlink:href="#TimesNewRomanPSMT-20" transform="translate(323.672646 0.879688)"/>
-      <use xlink:href="#TimesNewRomanPSMT-28" transform="translate(348.672646 0.879688)"/>
-      <use xlink:href="#TimesNewRomanPSMT-d7" transform="translate(381.973427 0.879688)"/>
-      <use xlink:href="#TimesNewRomanPSMT-31" transform="translate(450.406285 0.879688)"/>
-      <use xlink:href="#TimesNewRomanPSMT-30" transform="translate(500.406285 0.879688)"/>
-      <use xlink:href="#TimesNewRomanPSMT-2212" transform="translate(551.851675 58.695312) scale(0.7)"/>
-      <use xlink:href="#TimesNewRomanPSMT-38" transform="translate(591.329214 58.695312) scale(0.7)"/>
-      <use xlink:href="#TimesNewRomanPSMT-29" transform="translate(630.458902 0.879688)"/>
+     <!-- Absolute error -->
+     <g transform="translate(593.686461 219.659355) scale(0.126875 -0.126875)">
+      <use xlink:href="#TimesNewRomanPSMT-41"/>
+      <use xlink:href="#TimesNewRomanPSMT-62" transform="translate(72.216797 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-73" transform="translate(122.216797 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-6f" transform="translate(161.132812 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-6c" transform="translate(211.132812 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-75" transform="translate(238.916016 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-74" transform="translate(288.916016 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-65" transform="translate(316.699219 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-20" transform="translate(361.083984 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-65" transform="translate(386.083984 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-72" transform="translate(430.46875 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-72" transform="translate(463.769531 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-6f" transform="translate(497.070312 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-72" transform="translate(547.070312 0)"/>
      </g>
     </g>
    </g>
@@ -4548,6 +4390,48 @@ L 0 3
      <g id="text_40">
       <!-- 8 -->
       <g transform="translate(267.862875 446.604705) scale(0.118125 -0.118125)">
+       <defs>
+        <path id="TimesNewRomanPSMT-38" d="M 1228 2134 
+Q 725 2547 579 2797 
+Q 434 3047 434 3316 
+Q 434 3728 753 4026 
+Q 1072 4325 1600 4325 
+Q 2113 4325 2425 4047 
+Q 2738 3769 2738 3413 
+Q 2738 3175 2569 2928 
+Q 2400 2681 1866 2347 
+Q 2416 1922 2594 1678 
+Q 2831 1359 2831 1006 
+Q 2831 559 2490 242 
+Q 2150 -75 1597 -75 
+Q 994 -75 656 303 
+Q 388 606 388 966 
+Q 388 1247 577 1523 
+Q 766 1800 1228 2134 
+z
+M 1719 2469 
+Q 2094 2806 2194 3001 
+Q 2294 3197 2294 3444 
+Q 2294 3772 2109 3958 
+Q 1925 4144 1606 4144 
+Q 1288 4144 1088 3959 
+Q 888 3775 888 3528 
+Q 888 3366 970 3203 
+Q 1053 3041 1206 2894 
+L 1719 2469 
+z
+M 1375 2016 
+Q 1116 1797 991 1539 
+Q 866 1281 866 981 
+Q 866 578 1086 336 
+Q 1306 94 1647 94 
+Q 1984 94 2187 284 
+Q 2391 475 2391 747 
+Q 2391 972 2272 1150 
+Q 2050 1481 1375 2016 
+z
+" transform="scale(0.015625)"/>
+       </defs>
        <use xlink:href="#TimesNewRomanPSMT-38"/>
       </g>
      </g>
@@ -5255,8 +5139,8 @@ z
      </g>
     </g>
     <g id="text_56">
-     <!-- Load amplitude  $\Vert f\Vert$ -->
-     <g transform="translate(529.432312 462.012722) scale(0.126875 -0.126875)">
+     <!-- Load amplitude -->
+     <g transform="translate(537.972586 461.941355) scale(0.126875 -0.126875)">
       <defs>
        <path id="TimesNewRomanPSMT-4c" d="M 3669 1172 
 L 3772 1150 
@@ -5286,85 +5170,21 @@ Q 3181 413 3343 595
 Q 3506 778 3669 1172 
 z
 " transform="scale(0.015625)"/>
-       <path id="TimesNewRomanPSMT-2016" d="M 1294 0 
-L 1034 0 
-L 1034 4444 
-L 1294 4444 
-L 1294 0 
-z
-M 763 0 
-L 503 0 
-L 503 4444 
-L 763 4444 
-L 763 0 
-z
-" transform="scale(0.015625)"/>
-       <path id="TimesNewRomanPS-ItalicMT-66" d="M 1897 2753 
-L 1841 2547 
-L 1384 2547 
-L 1041 1181 
-Q 813 278 581 -216 
-Q 253 -913 -125 -1178 
-Q -413 -1381 -700 -1381 
-Q -888 -1381 -1019 -1269 
-Q -1116 -1191 -1116 -1066 
-Q -1116 -966 -1036 -892 
-Q -956 -819 -841 -819 
-Q -756 -819 -698 -872 
-Q -641 -925 -641 -994 
-Q -641 -1063 -706 -1122 
-Q -756 -1166 -756 -1188 
-Q -756 -1216 -734 -1231 
-Q -706 -1253 -647 -1253 
-Q -513 -1253 -364 -1168 
-Q -216 -1084 -100 -917 
-Q 16 -750 119 -434 
-Q 163 -303 353 431 
-L 897 2547 
-L 353 2547 
-L 397 2753 
-Q 656 2753 759 2789 
-Q 863 2825 948 2926 
-Q 1034 3028 1172 3306 
-Q 1356 3681 1525 3888 
-Q 1756 4166 2011 4305 
-Q 2266 4444 2491 4444 
-Q 2728 4444 2872 4323 
-Q 3016 4203 3016 4063 
-Q 3016 3953 2944 3878 
-Q 2872 3803 2759 3803 
-Q 2663 3803 2602 3859 
-Q 2541 3916 2541 3994 
-Q 2541 4044 2581 4117 
-Q 2622 4191 2622 4216 
-Q 2622 4259 2594 4281 
-Q 2553 4313 2475 4313 
-Q 2278 4313 2122 4188 
-Q 1913 4022 1747 3669 
-Q 1663 3484 1438 2753 
-L 1897 2753 
-z
-" transform="scale(0.015625)"/>
       </defs>
-      <use xlink:href="#TimesNewRomanPSMT-4c" transform="translate(0 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPSMT-6f" transform="translate(61.083984 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPSMT-61" transform="translate(111.083984 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPSMT-64" transform="translate(155.46875 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPSMT-20" transform="translate(205.46875 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPSMT-61" transform="translate(230.46875 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPSMT-6d" transform="translate(274.853516 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPSMT-70" transform="translate(352.636719 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPSMT-6c" transform="translate(402.636719 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPSMT-69" transform="translate(430.419922 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPSMT-74" transform="translate(458.203125 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPSMT-75" transform="translate(485.986328 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPSMT-64" transform="translate(535.986328 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPSMT-65" transform="translate(585.986328 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPSMT-20" transform="translate(630.371094 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPSMT-20" transform="translate(655.371094 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPSMT-2016" transform="translate(680.371094 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPS-ItalicMT-66" transform="translate(708.447266 0.5625)"/>
-      <use xlink:href="#TimesNewRomanPSMT-2016" transform="translate(736.230469 0.5625)"/>
+      <use xlink:href="#TimesNewRomanPSMT-4c"/>
+      <use xlink:href="#TimesNewRomanPSMT-6f" transform="translate(61.083984 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-61" transform="translate(111.083984 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-64" transform="translate(155.46875 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-20" transform="translate(205.46875 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-61" transform="translate(230.46875 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-6d" transform="translate(274.853516 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-70" transform="translate(352.636719 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-6c" transform="translate(402.636719 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-69" transform="translate(430.419922 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-74" transform="translate(458.203125 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-75" transform="translate(485.986328 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-64" transform="translate(535.986328 0)"/>
+      <use xlink:href="#TimesNewRomanPSMT-65" transform="translate(585.986328 0)"/>
      </g>
     </g>
    </g>

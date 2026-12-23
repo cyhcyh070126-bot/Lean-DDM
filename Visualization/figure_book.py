@@ -5,6 +5,7 @@ import base64
 import hashlib
 import json
 import os
+from itertools import groupby
 from pathlib import Path
 import subprocess
 from dataclasses import dataclass
@@ -102,7 +103,14 @@ def label(page, x, y, text, size, color=BLACK, bold=False, right=False, limit=W-
     if right:
         x -= length
     assert length <= limit and x >= M - .01 and x + length <= W - M + .01, (text, length)
-    page.insert_text((x, y), text, fontsize=size, fontname=family, fontfile=path, color=color, set_simple=True)
+    # Keep ASCII spaces and hyphens searchable. Superscript exponents need a
+    # Unicode font resource, since the simple encoding would print dots.
+    cursor = x
+    for simple, chars in groupby(text, str.isascii):
+        run = "".join(chars)
+        page.insert_text((cursor, y), run, fontsize=size, fontname=family if simple else family+"U",
+                         fontfile=path, color=color, set_simple=simple)
+        cursor += ft.text_length(run, fontsize=size)
     return pdf.Rect(x, y - size, x + length, y + .28 * size)
 
 

@@ -91,15 +91,15 @@ to absolute tolerance $3\times10^{-12}$. The maximum error over both **nodal** f
 
 ## 2. Explicit harmonic trajectories
 
-Here the height is $\pi$. For mode $m$ we evaluate $\log r_m=-2\mathrm{artanh}(s)$ with $s=\tanh(md)/\tanh(m)$ and use `expm1` for $1-r_m^2$. Panel (a) takes $m=1$ and $n=5$. Panel (b) uses $j=2,\ldots,11$ and $d_j=4^{-j}$. The products $n_jd_j$ tend to zero, stay at $1/4$, or diverge. In the middle case the first-mode error tends to $\exp(-\coth 1)$ because $(\log r_1)'(0)=-2\coth 1$. Panels (c) and (d) use $m=6$ and $d=10^{-5}$. The horizontal axis follows the physical coordinate $y$ along the interface.
+Here the height is $\pi$. For mode $m$ we evaluate $\log r_m=-2\mathrm{artanh}(s)$ with $s=\tanh(md)/\tanh(m)$ and use `expm1` for $1-r_m^2$. Panel (a) takes $m=1$ and $n=5$. Panel (b) uses $j=2,\ldots,11$ and $d_j=4^{-j}$. The products $n_jd_j$ tend to zero, stay at $1/4$, or diverge. In the middle case the first-mode error tends to $\exp(-\coth 1)$ because $(\log r_1)'(0)=-2\coth 1$. Panels (c) and (d) use $m=6$ and $d=10^{-5}$. The horizontal coordinate in (c) and (d) is $y/\pi$. The vertical coordinate in (c) is $x/a$. Panel (d) shows the incoming trace $U_5(a,y)$.
 
 ## 3. Two kinds of relaxation
 
-For stiffness ratio 3 the signed error factor is $1-4\omega$. The script checks the half and quarter weights against the rational rod records. The eighth-weight curve follows the recurrence. The gray envelope in (b) is the maximum of $|1-2\omega|$ and $|1-4\omega|$. In (c) and (d) the matrix iteration starts at $e_0=(1,0)$ and applies $I-N^{-1}(N+D)/3$ eight times. The two contours are $e^\top Ne=2$ and $e^\top e=1$.
+Panel (a) plots the signed ratio $e_n/e_0$ after $n$ updates. For stiffness ratio 3 the signed error factor is $1-4\omega$. The script checks the half and quarter weights against the rational rod records. The eighth-weight curve follows the recurrence. The gray envelope in (b) is the maximum of $|1-2\omega|$ and $|1-4\omega|$. In (c) and (d) the matrix iteration starts at $e_0=(1,0)$ and applies $I-N^{-1}(N+D)/3$ eight times. The two contours are $e^\top Ne=2$ and $e^\top e=1$.
 
 ## 4. Exact planar projections and finite truncations
 
-Set $T=(I-P_W)(I-P_U)$ and $t_k=k/\sqrt{1+k^2}$. Projecting directly gives $`\|T^n f_k\|=t_k^{2n-1}`$ for $n\ge1$. The renderer checks powers of the two-by-two matrices. For $x_K$ proportional to $\sum_{k=1}^K f_k/k$ and normalized to unit length, orthogonality gives
+The horizontal and vertical axes in (a) follow $e_2$ and $f_2$, respectively. Panel (c) measures the loss $1-\lVert Tf_k\rVert^2$ at plane index $k$. Set $T=(I-P_W)(I-P_U)$ and $t_k=k/\sqrt{1+k^2}$. Projecting directly gives $`\|T^n f_k\|=t_k^{2n-1}`$ for $n\ge1$. The renderer checks powers of the two-by-two matrices. For $x_K$ proportional to $\sum_{k=1}^K f_k/k$ and normalized to unit length, orthogonality gives
 
 ```math
 \|T^n x_K\|^2=\frac{\sum_{k=1}^K k^{-2} t_k^{4n-2}}{\sum_{k=1}^K k^{-2}},\qquad n\ge1.
@@ -117,7 +117,7 @@ The renderer reuses the [experiment code](../trace_operator.py) to assemble the 
 
 [Derivation](../../Supplements/Atlas/Transfer.md#3-an-arbitrary-overlap-on-a-one-dimensional-grid) · [Vector figure](transfer.svg) · [600 dpi](transfer.png) · [Renderer](transfer.py) · [Exact arithmetic](../../Supplements/Atlas/overlap.py)
 
-Each schematic uses 16 interior nodes. Each row shows one patch. The shaded nodes belong to both patch interiors. Each open diamond on one patch supplies a Dirichlet value to the other patch, marked by the vertically aligned diamond. The plotted input pair gives the two entries of the preconditioned residual. All other entries vanish.
+The plots use $2m$ interior nodes as the abscissa and the step ratio $a_F/a_R$ as the ordinate. Each schematic uses 16 interior nodes. Each row shows one patch. The shaded nodes belong to both patch interiors. Each open diamond on one patch supplies a Dirichlet value to the other patch, marked by the vertically aligned diamond. The plotted input pair gives the two entries of the preconditioned residual. All other entries vanish.
 
 Panel (a) uses $k=m-1$, so the overlap contains two nodes for every mesh. Panel (b) uses $k=m/2$, so half the interior nodes are shared. The panels have different logarithmic vertical ranges. In (a), the symmetric curve drops fastest because $L-k=3$ stays fixed under refinement. In (b), $L-k=m+1$ grows with the grid. The antisymmetric numerator $(L+k)^2$ is the same for both schedules.
 

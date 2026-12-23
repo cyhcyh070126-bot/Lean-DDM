@@ -91,8 +91,8 @@ def draw():
         ax.yaxis.set_minor_locator(NullLocator())
         ax.grid(axis="y",lw=.68,color=GRID)
         ax.tick_params(pad=5,length=3)
-        ax.set_xlabel(r"Interior nodes, $2m$",labelpad=6,fontsize=14)
-        ax.set_ylabel(r"Step ratio, $a_F/a_R$",labelpad=7,fontsize=14)
+        ax.set_xlabel(r"Interior nodes",labelpad=6,fontsize=14)
+        ax.set_ylabel(r"Step ratio",labelpad=7,fontsize=14)
         sizes=[2**j for j in range(2,10)]
         dense=list(range(4,513,2))
         for b,c,mark,ls,label in LOADS:

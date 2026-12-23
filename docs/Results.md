@@ -183,7 +183,7 @@ We solve $-\Delta u=f$ on $[0,2]\times[0,1]$ with zero boundary values and a [ma
 
 [![The three rows compare Schwarz, Dirichlet–Neumann and Robin–Robin. Each shows the full FE field, reconstructed solution and absolute nodal error.](../assets/readme/comparison.png)](../Proofs.md#three-reconstructions-against-one-global-solve)
 
-Each row starts from zero interface data and ends at the first completed sweep with maximum nodal error at most $10^{-8}$. The right column uses one color scale across methods. The largest errors lie near the internal cuts.
+Each row starts from zero interface data and ends at the first completed sweep with maximum nodal error at most $10^{-8}$. The right column shows absolute errors in units of $10^{-9}$ on one color scale across methods. The largest errors lie near the internal cuts.
 
 We use overlap width 1/8 for Schwarz, weight 1/4 for Dirichlet–Neumann (D–N) and impedance 2.5 for Robin–Robin. The error column gives the final nodal error for the original load.
 
@@ -254,7 +254,7 @@ This homogeneous FE reaction is exactly linear. In all five full-rank designs a 
 
 [![The first small step leaves large errors in 50 cases. Ten cases never cross the threshold. The bar labels give the number of FE fallbacks out of all guarded updates.](../assets/readme/trace-loads.svg)](../Experiments/TraceAudit/README.md#load-and-frequency-tests)
 
-Each row uses the same five fits. Panel (a) samples the maximum nodal error at the first small step. Panel (b) measures the true relative FE residual at update 64, even if a step was small earlier. Panel (c) shows the number of FE fallbacks divided by the number of guarded updates, pooled over the five fits. The two missing groups in (a) are the largest loads in modes 15 and 31.
+Each row uses the same five fits. Panel (a) samples the maximum nodal error at the first small step. Panel (b) reports the true relative FE residual at update 64 as a percentage, even if a step was small earlier. Panel (c) shows the number of FE fallbacks divided by the number of guarded updates, pooled over the five fits. The two missing groups in (a) are the largest loads in modes 15 and 31.
 
 <details>
 <summary>Seven-node diffusion comparison</summary>
@@ -302,7 +302,7 @@ On two unit squares with 105 free nodal values, the left flux is $\sigma(e)=a(e+
 
 [![Global and hybrid fields, their nodal difference, cumulative local Newton calls and totals for the three methods at each load amplitude.](../Supplements/Atlas/nonlinear.svg)](../Supplements/Atlas/NonlinearLift.md)
 
-Panels (a)–(d) show one run at amplitude 0.65. Its maximum nodal error against an independent global Newton solve is 5.82e−8. In panel (d) the two hybrid histories coincide at all updates. The concentric circles mark both. Panel (e) and the table give **total local Newton calls** in suite C, with $c=0.45$ and 96 paired runs per amplitude.
+Panels (a)–(d) show one run at amplitude 0.65. The color scale in (c) gives the absolute error in units of $10^{-8}$. The maximum nodal error against an independent global Newton solve is 5.82e−8. In panel (d) the two hybrid histories coincide at all updates. The concentric circles mark both. Panel (e) and the table give **total local Newton calls** in suite C, with $c=0.45$ and 96 paired runs per amplitude.
 
 | Load amplitude | Two Picard steps | Network + Picard | Constrained network + Picard |
 |---|---:|---:|---:|
@@ -325,7 +325,7 @@ We evaluated the [published DeepONet checkpoint and meshes](../Supplements/Refin
 
 [![At mid-height the tied FE and hybrid tube fields appear similar. IQN-ILS reduces the fixed-point residual faster, while both trace errors level off near two percent.](../assets/readme/tube-section.svg)](../Supplements/Refinement/README.md#a-three-dimensional-checkpoint-test)
 
-Panels (a)–(c) show the section at $z=2$. The hybrid field combines the inner prediction and the outer FE solution recovered with the final accelerated trace imposed. We sample the two meshes independently on either side of the dashed arc. In (d) both methods reach a relative fixed-point residual below $10^{-7}$. In (e) both retain about **2.09% displacement error** on the interface.
+Panels (a)–(c) show the section at $z=2$. The color bars give displacement magnitudes and the norm of the displacement difference in units of $10^{-3}$. The hybrid field combines the inner prediction and the outer FE solution recovered with the final accelerated trace imposed. We sample the two meshes independently on either side of the dashed arc. In (d) both methods reach a relative fixed-point residual below $10^{-7}$. In (e) both retain about **2.09% displacement error** on the interface.
 
 | P2 measurement | Relaxation 0.1 | IQN-ILS, depth 8 |
 |---|---:|---:|

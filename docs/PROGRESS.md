@@ -1,5 +1,11 @@
 # Lean-DDM research log
 
+## 2026-12-23 · Axis titles and scale conventions
+
+The [figure style](FIGURES.md#numerical-figure-typography) now puts the quantity name on the axis and the symbol, unit or normalization in the caption. This applies to color bars, mobile figures and the sweep animation as well. The [axis check](../Visualization/axis_labels.py) runs as part of the typography check.
+
+Across 27 revised SVGs, 85 axis or color bar titles changed. The 869 tick strings and 4,579 plotted path, marker and image records matched the previous exports. The [trace and penalty plates](../References/Figures/README.md#changes-in-scale) retain their original data. No Lean declaration or numerical data table changed.
+
 ## 2026-12-23 · Display of the optimal cut criteria
 
 On the GitHub repository page, Chrome showed the TeX source of both optimal cut criteria. GitHub had recognized the formulas but rejected the operator command during rendering. The [uniform and graded formulas](../README.md#optimal-reconstruction-after-two-parallel-updates) now use the same notation for the set of minimizing cuts. After the change, Chrome exposed both cases and the two inequalities as typeset mathematics. The [integer derivation](../References/TwoPass.md#a-direct-integer-formula) specifies the quotient and remainder directly.

@@ -33,6 +33,7 @@ python Visualization/catalogue.py
 python Visualization/reaction_check.py
 python Visualization/check_points.py
 python Visualization/check_pdf.py
+python Visualization/axis_labels.py
 python Visualization/check_typography.py
 python Visualization/check_sources.py
 python Visualization/poisson_figures.py
@@ -58,6 +59,8 @@ The first test compares both exported animations with the 3D projection at 40 ke
 ## Numerical figure typography
 
 The palette check reads the published files. Across 34 Matplotlib figures it checks label fills, tick strokes and axis spines. Ticks, axis labels, panel letters and headings stay black. Series annotations and material cell values have separate identifiers. The check verifies their colors and counts so that an export that loses those distinctions also fails. White lettering is reserved for dark material cells, load bars and subdomain labels. The separately drawn [iteration history](../Experiments/traces.svg) has its own checks for black text and axes. These checks leave the data colors and light gridlines independent of the lettering. The PDF check also reads the fill color of each character in the five numerical volumes.
+
+The [axis label check](../Visualization/axis_labels.py) reads axis and color bar titles from the SVGs. It distinguishes the titles from the tick labels, legend entries and panel headings. It also checks literal axis titles in Python and tests the original trace and penalty labels as regression cases. The shared plotting style checks the labels of each live axis before export, including the raster Poisson comparisons. For each scale factor removed from a label, check the caption in the corresponding print edition.
 
 [The export check](../Visualization/check_typography.py) reads the glyph references in 16 SVGs, verifies the lettering and relative size of 57 panel labels, and samples the heading, axis, tick and legend sizes on the reaction and material figures. It checks the font names in the text layers of 18 pages across five numerical PDFs. In the solver volume the plotted text consists of paths. The PDF check there covers the surrounding text.
 

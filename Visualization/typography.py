@@ -5,6 +5,11 @@ import warnings
 import matplotlib as mpl
 from matplotlib import font_manager as fm
 
+if __package__:
+    from .axis_labels import check_label
+else:
+    from axis_labels import check_label
+
 FAMILY = "Times New Roman"
 AVAILABLE = FAMILY in fm.get_font_names()
 # CI also exercises the data on Linux, without distributing proprietary fonts.
@@ -65,6 +70,7 @@ def finish(fig, *, data_colors=()):
             spine.set_edgecolor(INK)
             spine.set_linewidth(max(spine.get_linewidth(), size(fig, .9)))
         for axis in (ax.xaxis, ax.yaxis):
+            check_label(axis.get_label_text(), f"{axis.axis_name} axis")
             axis.label.set_color(INK)
             axis.get_offset_text().set_color(INK)
             axis.label.set_fontsize(size(fig,LABEL))

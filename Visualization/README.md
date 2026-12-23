@@ -138,7 +138,7 @@ The white films show the concept headings. The explorer and the dark film includ
 
 ![Two pairs of overlapping finite element solves share a log scale. The wider overlap reaches the error tolerance first.](media/sweeps.gif)
 
-On $[0,2]\times[0,1]$, use continuous piecewise linear elements on the same triangular grid with $h=1/64$. The harmonic solution $u(x,y)=xy$ supplies the reference nodal values. Each column shows two separate local fields. A white dashed line marks the trace sampled by the other subdomain. The common color scale clips absolute errors below $10^{-9}$.
+On $[0,2]\times[0,1]$, use continuous piecewise linear elements on the same triangular grid with $h=1/64$. The harmonic solution $u(x,y)=xy$ supplies the reference nodal values. The lower plot gives the maximum nodal error $E_n$ after sweep $n$. Each column shows two separate local fields. A white dashed line marks the trace sampled by the other subdomain. The common color scale clips absolute errors below $10^{-9}$.
 
 The left solve takes the current trace, the right solve takes its return value, then the next sweep starts. Index $n=0$ denotes the first computed pair. The first index with maximum nodal error $E_n\le 10^{-8}$ is **24** at width $1/8$ and **12** at width $1/4$. The faster case holds its last frame. These are measured results for this grid and loading. The one-dimensional formula in scene 2 has different hypotheses.
 

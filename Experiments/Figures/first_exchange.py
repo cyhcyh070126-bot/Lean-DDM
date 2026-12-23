@@ -46,7 +46,7 @@ def plot():
         ax.set_xlim(-.03, 2.03)
         ax.set_ylim(*[(-.045, 1.15), (-2.22, 1.3)][i])
         ax.set_ylabel("Signed error", labelpad=6)
-        ax.set_xlabel("Position, $x$", labelpad=3)
+        ax.set_xlabel("Position", labelpad=3)
         ax.spines[["right", "top"]].set_visible(False)
         ax.yaxis.set_major_locator(FixedLocator(([0, .5, 1], [-2, -1, 0, 1])[i]))
         ax.tick_params(labelsize=14, length=3)

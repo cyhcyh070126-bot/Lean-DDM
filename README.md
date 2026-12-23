@@ -86,7 +86,7 @@ The [19 weighted Schwarz theorems](References/ProofIndex.md#weightedrows) have 2
 
 ![A shrinking element hides a fixed trace error. A penalty on a fixed spring chain improves the residual bound only up to a strict ceiling.](References/Figures/increments.svg)
 
-In (a), the sum of two volume increments is $2\sqrt{h/3}$ for a unit trace error. A [fixed volume tolerance](References/FieldStop.md) therefore loses control as the element size $h$ decreases. In (b), increasing a penalty in a [four-piece spring chain](References/SchurAudit.md) improves the coefficient in $sE^2\le\lVert r\rVert_2^2$. For this fixed family the sharp coefficient stays strictly below $4-\sqrt{40/3}$.
+Panel (a) compares two quantities as the reciprocal element length $1/h$ increases. The trace error remains one while the sum of the two $L^2$ norms of the displacement increments decreases as $2\sqrt{h/3}$. A [fixed volume tolerance](References/FieldStop.md) therefore loses control as the element size $h$ decreases. In (b), increasing the curvature penalty $k$ in a [four-piece spring chain](References/SchurAudit.md) improves the coefficient $s$ in $sE^2\le\lVert r\rVert_2^2$. For this fixed family the sharp coefficient stays strictly below $4-\sqrt{40/3}$.
 
 ## Optimal reconstruction after two parallel updates
 
@@ -239,7 +239,7 @@ For a fixed linear error map, [estimates based on repeated random probes](Refere
 
 ![The power estimates approach 0.6. Two coordinate probes underestimate the norm most strongly near 45 degrees.](References/Figures/sampling.svg)
 
-The first panel shows transient amplification with an asymptotic factor of 0.6. In the [second panel](References/Figures/README.md#long-run-growth-and-a-finite-test) the largest measured value is 0.849 to three decimals. The coverage factor $c=1/\sqrt{2}$ recovers the norm 1.2 before rounding. The uniform inequality also implies the coverage condition.
+Panel (a) shows transient amplification as the power horizon $K$ increases. The asymptotic factor is 0.6. In the [second panel](References/Figures/README.md#long-run-growth-and-a-finite-test) the angle is in degrees. At 45 degrees the larger of the two measured gains is 0.849 to three decimals. The coverage factor $c=1/\sqrt{2}$ recovers the norm 1.2 before rounding. The uniform inequality also implies the coverage condition.
 
 [All 18 panels and data](References/Figures/README.md) · [Vector PDF](References/Figures/examples.pdf?raw=1) · [Source editions](References/EditionNotes.md) · [Proof register](References/Companions.md)
 
@@ -353,7 +353,7 @@ The three-dimensional test uses the [quarter-tube model of Wang, Gupta, Ruan and
 
 [![Tube cross sections, displacement differences and convergence histories for relaxation and IQN-ILS.](assets/readme/tube-section.svg)](docs/Results.md#a-three-dimensional-tube)
 
-At $z=2$, panels (a) and (b) share a displacement scale. Panel (c) shows the norm of the displacement difference. IQN-ILS reduces the iteration count from 118 to 24. Both runs retain a relative trace error of 2.094% and an FE force imbalance of 23.16% at termination.
+At $z=2$, panels (a) and (b) show $10^3\lVert u\rVert_2$ on a common scale. Panel (c) shows $10^3\lVert u-u_{\mathrm{FE}}\rVert_2$. IQN-ILS reduces the iteration count from 118 to 24. Both runs retain a relative trace error of 2.094% and an FE force imbalance of 23.16% at termination.
 
 | P2 measurement | Relaxation 0.1 | IQN-ILS, depth 8 |
 |---|---:|---:|

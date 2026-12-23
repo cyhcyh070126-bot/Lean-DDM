@@ -6,6 +6,11 @@ from xml.etree import ElementTree as ET
 
 import pdfplumber
 
+if __package__:
+    from .axis_labels import check_project
+else:
+    from axis_labels import check_project
+
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "assets/readme"
 FIG = ROOT / "Experiments/Figures"
@@ -197,6 +202,7 @@ def check_books():
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable Python assertions")
+    check_project()
     check_palette()
     for path, count in PLATES.items():
         check_svg(path, count)

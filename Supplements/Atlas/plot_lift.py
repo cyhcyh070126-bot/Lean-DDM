@@ -111,7 +111,7 @@ def draw():
             ticks = [-.32, -.16, 0, .16, .32] if i == 1 else [0, 2, 4, 6]
             cb = fig.colorbar(scale, cax=fig.add_axes(rect), orientation="horizontal", ticks=ticks)
             cb.ax.tick_params(length=2.6)
-            cb.set_label(r"Displacement  $u$" if i == 1 else r"$|u-u_\star|$  $(\times\,10^{-8})$", labelpad=2)
+            cb.set_label(r"Displacement" if i == 1 else r"Absolute error", labelpad=2)
 
     ax = fig.add_axes([.072,.162,.368,.303])
     bx = fig.add_axes([.551,.162,.427,.303])
@@ -135,7 +135,7 @@ def draw():
            yticks=range(6), ylim=(-.28,5.54), xlim=(-.4,10.4))
     ax.annotate("Both hybrids", (8.55,2), xytext=(7.95,.36), ha="center", fontsize=13,
                 arrowprops={"arrowstyle":"-", "color":INK, "lw":.9, "shrinkB":6})
-    bx.set(xlabel=r"Load amplitude  $\Vert f\Vert$", ylabel="Total Newton calls", xticks=range(3),
+    bx.set(xlabel=r"Load amplitude", ylabel="Total Newton calls", xticks=range(3),
            xticklabels=["0.03","0.65","3.5"], yticks=range(0,501,100), ylim=(0,552))
     bx.set_xlim(-.49, 2.49)
     legend = fig.legend(*bx.get_legend_handles_labels(), loc="lower center",

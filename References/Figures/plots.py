@@ -78,7 +78,7 @@ def increments():
            markerfacecolor="white", label="Trace error")
     a.plot(n, 2*mass, color=RED, marker="o", markersize=5.1, label="Sum of field increments")
     logx(a, 2, [1, 4, 16, 64, 256, 1024, 4096])
-    a.set(xlabel="Reciprocal element length, 1/h", ylabel="Magnitude", ylim=(-.03, 1.23))
+    a.set(xlabel="Reciprocal element length", ylabel="Magnitude", ylim=(-.03, 1.23))
     a.set_yticks(np.arange(0, 1.21, .3))
     key(a, 2)
     inc = np.diff(np.eye(9), axis=0)[:, 1:-1]
@@ -92,7 +92,7 @@ def increments():
     b.annotate("0.3337", (1,lam[90]), xytext=(18,-23), textcoords="offset points",
                color=TEAL, weight="bold", arrowprops=dict(arrowstyle="-", color=TEAL, lw=.9))
     logx(b, 10, [.001, .01, .1, 1, 10, 100, 1000])
-    b.set(xlabel="Curvature penalty, k", ylabel="Residual coefficient, s", ylim=(.300, .356))
+    b.set(xlabel="Curvature penalty", ylabel="Residual coefficient", ylim=(.300, .356))
     b.set_yticks([.30,.31,.32,.33,.34,.35])
     key(b, 2)
     data("trace", "reciprocal_h trace_error sum_increment", (n, np.ones_like(n),2*mass))
@@ -125,7 +125,7 @@ def transmission():
             ax.annotate("1.091 at p = 4", (4,val), xytext=(-9,18), ha="right",
                         color=RED, weight="bold", textcoords="offset points",
                         arrowprops=dict(arrowstyle="-", color=RED, lw=.85))
-        ax.set(xlabel="Robin parameter, p", ylabel="Worst return factor", xlim=(.38,8.12),
+        ax.set(xlabel="Robin parameter", ylabel="Worst return factor", xlim=(.38,8.12),
                ylim=(0,1.62), xticks=[1,2,3,4,5,6,7,8], yticks=[0,.25,.50,.75,1,1.25,1.5])
     fig.legend(*axes[0].get_legend_handles_labels(), loc="center", ncol=4,
                bbox_to_anchor=(.5,.05), frameon=False, handlelength=2, handletextpad=.55,
@@ -144,7 +144,7 @@ def sampling():
     a.plot(n, z, color=BLUE, label="Power root")
     a.plot(n, w, color=RED, ls=(0,(5,2.7)), label="Weighted mean")
     a.axhline(.6,color=TEAL,ls=(0,(1.4,2.4)),lw=1.8,label="Limit")
-    a.set(xlabel="Power horizon, K",ylabel="Growth estimate",ylim=(.52,1.56))
+    a.set(xlabel="Power horizon",ylabel="Growth estimate",ylim=(.52,1.56))
     a.set_yticks([.6,.8,1,1.2,1.4])
     logx(a,2,[1,2,4,8,16,32,64,128])
     key(a,3)
@@ -158,7 +158,7 @@ def sampling():
     b.axhline(1, color=GRAY, lw=.95)
     b.text(2, .985, "Unit factor", va="top", fontsize=12.5)
     b.scatter([45],[two[90]],c=RED,s=44,zorder=5,edgecolor="white")
-    b.set(xlabel="Direction of the projection (degrees)",ylabel="Amplification",ylim=(.72,1.78),
+    b.set(xlabel="Projection angle",ylabel="Amplification",ylim=(.72,1.78),
           xlim=(-1,91),xticks=[0,15,30,45,60,75,90],yticks=[.8,1,1.2,1.4,1.6])
     key(b,3)
     data("powers","K root weighted limit",(n,z,w,np.full_like(z,.6)))
@@ -184,7 +184,7 @@ def parallel():
                                             (BLUE, RED, TEAL), ("o","s","^"), strict=True):
         a.plot(sites, values, label=name, c=color, marker=marker, markersize=5.8,
                markeredgewidth=.65, markeredgecolor="white")
-    a.set(xlabel="Site index (fixed ends at 0 and 5)", ylabel="Error", xticks=sites,
+    a.set(xlabel="Site index", ylabel="Error", xticks=sites,
           xlim=(-.12,5.12), ylim=(-.055,1.07), yticks=np.arange(0,1.01,.25))
     key(a,3)
     n = np.arange(6)

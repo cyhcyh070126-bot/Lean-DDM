@@ -117,7 +117,7 @@ def overlap(data):
         ax.set_xticks(ticks, [f"{v:g}" for v in ticks])
         header(ax, name + r" subdomain error,  $n=0$")
         ax.set_aspect("equal")
-    scale(fig, right, z, [0, .3, .6, .9], r"$|u_h-xy|$")
+    scale(fig, right, z, [0, .3, .6, .9], "Absolute nodal error")
     for i, den in enumerate(WIDTHS):
         rows = data[64, den][0]
         curve(rates, [r["n"]+1 for r in rows], [r["error"] for r in rows], i,
@@ -131,7 +131,7 @@ def overlap(data):
     rates.axhline(1e-8, lw=1, ls="--", color=GREY)
     rates.set(yscale="log", xlim=(0, 50), ylim=(1e-9, 2))
     rates.set_yticks(10.**np.arange(-8, 1, 2))
-    label(rates, "Effect of overlap", "Completed sweeps  $n+1$", "Maximum nodal error")
+    label(rates, "Effect of overlap", "Completed sweeps", "Maximum nodal error")
     shared_key(fig, (rates, refinement), "2d=1/", [den//2 for den in WIDTHS])
     refinement.set(xscale="log", yscale="log", xlim=(1/144, 1/28), ylim=(4e-6, 6e-4))
     refinement.set_xticks([1/128, 1/64, 1/32], ["1/128", "1/64", "1/32"])
@@ -139,8 +139,8 @@ def overlap(data):
     h = np.array([.008, .015])
     refinement.plot(h, h*h*1.35, color=GREY, ls="--", lw=1.2)
     refinement.text(.0128, .00032, r"$h^2$", color=GREY)
-    label(refinement, "First-mode factor error", "Mesh spacing  $h$",
-          r"$|\rho_{1,h}-\rho_1|$")
+    label(refinement, "First-mode factor error", "Mesh spacing",
+          r"Absolute factor error")
     return fig
 
 
@@ -167,7 +167,7 @@ def stopping():
     ax.text(1.7e-7, 1.6e-4, r"$\tau=10^{-4}$", color=GREY)
     ax.set(xlim=(1e-7, .1), ylim=(1e-7, 2))
     ax.set_xticks(10.**np.arange(-7, 0, 2))
-    label(ax, "A premature stop", "Half-overlap  $d$", "Maximum magnitude")
+    label(ax, "A premature stop", "Half-overlap", "Maximum magnitude")
     j = np.arange(2, 12)
     d = 4.**(-j)
     for i, (n, name) in enumerate(((2**j, "2^j"), (4**(j-1), "4^{j-1}"),
@@ -175,8 +175,8 @@ def stopping():
         curve(budget, j, np.exp(2*n*log_r(d)), (0, 3, 2)[i], "$n="+name+"$")
     budget.set(yscale="log", xticks=[2, 4, 6, 8, 10], ylim=(1e-7, 2.1))
     budget.axhline(np.exp(-1/np.tanh(1)), ls=":", lw=1, color=GREY, zorder=0)
-    label(budget, "Three sweep budgets", r"Geometry index  $j$,  $d=4^{-j}$",
-          r"First-mode error  $E_n$")
+    label(budget, "Three sweep budgets", r"Geometry index",
+          r"First-mode error")
     budget.legend(loc="lower left")
 
     ax = sample
@@ -192,9 +192,9 @@ def stopping():
     z = field.contourf(y/np.pi, x/(1+d), u, np.linspace(-1, 1, 51), cmap="RdBu_r",
                        antialiased=False, zorder=-1)
     field.contour(y/np.pi, x/(1+d), u, [-.5, -.1, .1, .5], colors=INK, linewidths=.5)
-    scale(fig, field, z, [-1, -.5, 0, .5, 1], "$U_5$")
+    scale(fig, field, z, [-1, -.5, 0, .5, 1], "Field value")
     header(field, "Harmonic field  $U_5$")
-    field.set(xlabel=r"$y/\pi$", ylabel=r"$x/a$", yticks=[0, .5, 1])
+    field.set(xlabel="Normalized height", ylabel="Normalized position", yticks=[0, .5, 1])
     field.tick_params(axis='y', pad=6)
     field.plot(grid, np.ones_like(grid), "o", mfc="white", mec=INK, ms=6, clip_on=False)
     ax.tick_params(axis='y', pad=6)
@@ -202,7 +202,7 @@ def stopping():
     ax.axhline(0, color=paper.INK, lw=1, ls="--")
     ax.plot(grid, trace[::100], "o", mfc="white", mec=INK, ms=6, clip_on=False)
     ax.set(ylim=(-1.16, 1.16), xlim=(0, 1), yticks=[-1, -.5, 0, .5, 1])
-    label(ax, "Seven zero readings", r"$y/\pi$", r"Incoming trace  $U_5(a,y)$")
+    label(ax, "Seven zero readings", "Normalized height", r"Incoming trace")
     for a in (field, ax):
         a.set_xticks(grid, ["0", "1/6", "1/3", "1/2", "2/3", "5/6", "1"])
     return fig
@@ -222,7 +222,7 @@ def relaxation():
             assert values == ref
         curve(ax, n, values, i, rf"$\omega=1/{w}$")
     ax.set(xticks=n, ylim=(-1.17, 1.16), yticks=[-1, -.5, 0, .5, 1])
-    label(ax, r"Two rods,  $\mu=3$", "Interface updates  $n$", r"Signed error  $e_n/e_0$")
+    label(ax, r"Two rods,  $\mu=3$", "Interface updates", r"Normalized signed error")
     ax.legend(loc="upper center", ncol=3, columnspacing=.9, bbox_to_anchor=(.5, -.235))
     w = np.linspace(0, .6, 361)
     low, high = abs(1-2*w), abs(1-4*w)
@@ -236,7 +236,7 @@ def relaxation():
                       arrowprops=dict(arrowstyle="->", color=GOLD), color=GOLD)
     envelope.set(xlim=(0, .6), ylim=(0, 1.46))
     label(envelope, r"Uncertain contrast",
-          r"Relaxation weight  $\omega$", "Absolute error factor")
+          r"Relaxation weight", "Absolute error factor")
     envelope.legend(loc="upper center", ncol=3, columnspacing=.9, bbox_to_anchor=(.5, -.235))
 
     ax = geometry
@@ -271,7 +271,7 @@ def relaxation():
     curve(norms, n, euclidean, 0, r"Euclidean  $\|e_n\|_2^2$", ls="--")
     curve(norms, n, energy, 2, r"Energy  $e_n^\top N e_n$")
     norms.set(yscale="log", xticks=n, ylim=(.001, 4))
-    label(norms, "Energy and Euclidean error", "Interface updates  $n$", "Squared norm")
+    label(norms, "Energy and Euclidean error", "Interface updates", "Squared norm")
     norms.legend(loc="upper right")
     return fig
 
@@ -294,8 +294,8 @@ def projections():
     plane.text(-.62, .82, r"$Tf_2$", color=TEAL)
     plane.set(xlim=(-.79, 1.08), ylim=(-.45, 1.12), aspect="equal",
               xticks=[-.5, 0, .5, 1], yticks=[0, .5, 1])
-    plane.set_xlabel(r"$e_2$ coordinate")
-    plane.set_ylabel(r"$f_2$ coordinate")
+    plane.set_xlabel("First coordinate")
+    plane.set_ylabel("Second coordinate")
     header(plane, "Projection for $k=2$")
     k = np.logspace(0, 2, 201)
     ax.loglog(k, 1/(1+k*k), color=GREY, lw=1.2)
@@ -311,8 +311,8 @@ def projections():
         y = t**(2*n-1)
         curve(decay, n, y, i, f"$k={mode}$", markevery=[int(np.argmin(abs(y-.65)))])
     ax.text(1.65, 1.7e-3, r"$1/(1+k^2)$", color=INK, fontsize=16)
-    label(ax, "Loss in the first sweep", "Plane index  $k$", r"$1-\|Tf_k\|^2$")
-    label(decay, "Repeated projections", "Completed sweeps  $n$", r"Error norm  $\|T^n f_k\|$")
+    label(ax, "Loss in the first sweep", "Plane index", r"Squared norm loss")
+    label(decay, "Repeated projections", "Completed sweeps", r"Error norm")
     decay.set(xscale="log", xlim=(1, 1e5), ylim=(-.03, 1.05))
     shared_key(fig, (ax, decay), "k=", (1, 4, 16, 64))
     # Orthonormal plane coordinates allow a direct finite sum of squared norms.
@@ -324,8 +324,8 @@ def projections():
         mix.plot(n, y, ls=("-", "--", "-.", ":")[i], lw=2.15,
                  color=("#182c47", "#54468d", "#097880", "#b46711")[i], label=f"$K={K}$")
     mix.set(xscale="log", yscale="log", xlim=(1, 1e5), ylim=(1.e-3, 1))
-    label(mix, "Mixtures of the first $K$ planes", "Completed sweeps  $n$",
-          r"Error norm  $\|T^n x_K\|$")
+    label(mix, "Mixtures of the first $K$ planes", "Completed sweeps",
+          r"Error norm")
     mix.legend(loc="upper right", ncol=1)
     return fig
 
@@ -366,15 +366,15 @@ def learned():
     header(field, "Finite element reference field")
     field.set(xlabel="$x$", ylabel="$y$", xticks=[0, .5, 1, 1.5, 2], yticks=[0, .5, 1],
               aspect="equal", xlim=(0, 2), ylim=(0, 1))
-    scale(fig, field, colors, [0, .3, .6, .9, 1.2], r"$u_h$")
+    scale(fig, field, colors, [0, .3, .6, .9, 1.2], "Field value")
     defect = (fe.forward(P, z, F) - D@z) / np.linalg.norm(D@z)
     fe.compare(float(np.linalg.norm(defect)), reference["operator_error_at_root"])
     reaction.bar(np.arange(1, m), 100*defect, width=.64,
                  color=[TEAL if v >= 0 else PLUM for v in defect])
     reaction.axhline(0, color=paper.INK, lw=.85)
     reaction.set_xticks(np.arange(1, m))
-    label(reaction, "Nodal reaction error", "Free interface node  $i$",
-          r"$100\,(\hat r_i-r_i)/\|r\|_2$  (%)")
+    label(reaction, "Nodal reaction error", "Free interface node",
+          r"Normalized reaction error")
     for key, name, i in (("FE-FE", "FE–FE", 1), ("FE-NO", "Direct FE–NO", 3),
                          ("guarded", "Guarded", 2), ("cached", "Cached", 0)):
         rows = traces[key]
@@ -392,8 +392,8 @@ def learned():
         a.axhline(1e-10, color=GREY, ls="--", lw=.95)
     ax.set(ylim=(1e-11, 2.5), yticks=10.**np.arange(-10, 1, 2))
     direct.set(ylim=(1e-17, 3), yticks=10.**np.arange(-16, 1, 4))
-    label(ax, "Four coupling rules", "Interface updates  $k$", "True relative residual")
-    label(direct, "Direct FE–NO", "Interface updates  $k$", "Normalized magnitude")
+    label(ax, "Four coupling rules", "Interface updates", "True relative residual")
+    label(direct, "Direct FE–NO", "Interface updates", "Normalized magnitude")
     ax.legend(loc="center right", bbox_to_anchor=(1, .45))
     direct.legend(loc="lower left")
     return fig

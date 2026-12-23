@@ -243,8 +243,8 @@ def reference(mesh,ref):
     assert min(flux)>=0 and max(flux)<5
     scale = Normalize(0,5)
     d.tripcolor(mesh,facecolors=flux,cmap="magma",norm=scale,shading="flat",rasterized=True)
-    bar(fig,[.094,.114,.35,.017],FIELD,r"Field value $U_h$",[0,.3,.6,.9,1.2])
-    bar(fig,[.60,.114,.35,.017],scale,r"Flux magnitude $|\nabla U_h|$",range(6),"magma")
+    bar(fig,[.094,.114,.35,.017],FIELD,r"Field value",[0,.3,.6,.9,1.2])
+    bar(fig,[.60,.114,.35,.017],scale,r"Flux magnitude",range(6),"magma")
     return fig
 
 
@@ -271,7 +271,7 @@ def comparison(mesh,ref,arrays,neural=False):
                 surface(ax,mesh,delta if neural else delta*1e9,err,"magma")
     bar(fig,[.168,.10,.422,.017],FIELD,"Field value",[0,.3,.6,.9,1.2])
     ticks = [1e-10,1e-7,1e-4,.1] if neural else range(0,11,2)
-    desc = "Absolute error" if neural else r"Absolute error ($\times 10^{-9}$)"
+    desc = "Absolute error"
     bar(fig,[.746,.10,.211,.017],err,desc,ticks,"magma")
     return fig
 
@@ -333,10 +333,10 @@ def transmission(mesh,D,g,fields,traces):
         label(ax,i,"After 1 update" if k==1 else "After 27 updates")
         ax.axvline(1,color="white",ls="--",lw=1.15)
     bar(fig,[.34,.578,.375,.013],FIELD,"Field value",[0,.3,.6,.9,1.2])
-    for i,(ax,t,y) in enumerate([(c,"Interface trace",r"$\lambda_k(y)$"),
-                                  (d,"Reaction imbalance",r"$(g-S\lambda_k)/h$")]):
+    for i,(ax,t,y) in enumerate([(c,"Interface trace","Trace value"),
+                                  (d,"Reaction imbalance","Scaled imbalance")]):
         label(ax,i+2,t)
-        style(ax,"Interface coordinate  $y$",y)
+        style(ax,"Interface coordinate",y)
         for j,k in enumerate([0,1,4,27]):
             tr = traces[1][k]
             yy = np.r_[0,tr,0] if ax is c else (g-2*D@tr)*M
@@ -358,7 +358,7 @@ def rates(groups,predicted,measured):
     for k,(ax,t,v) in enumerate([(a,"Modal prediction and data","Relative trace error"),
                                   (b,"Reconstructed field","Maximum nodal error")]):
         label(ax,k,t)
-        style(ax,"Completed sweeps  $k$",v,True)
+        style(ax,"Completed sweeps",v,True)
         ax.set(xticks=range(0,28,5),xlim=(0,28),ylim=(1e-9,1.2),
                yticks=10.**np.arange(-8,1,2))
     for i in range(3):
@@ -377,9 +377,9 @@ def stress(groups):
     fig.subplots_adjust(.093,.155,.977,.927,wspace=.30,hspace=.57)
     a,b,c,d = grid.flat
     for j,(ax,t,x,y) in enumerate([
-        (a,"Two sources of error","Cells per unit length  $M$","Maximum nodal error"),
-        (b,"Cost of shrinking overlap","Cells per unit length  $M$","Schwarz sweeps"),
-        (c,"Which modes survive?","Vertical mode  $m$","Error factor per sweep"),
+        (a,"Two sources of error","Cells per unit length","Maximum nodal error"),
+        (b,"Cost of shrinking overlap","Cells per unit length","Schwarz sweeps"),
+        (c,"Which modes survive?","Vertical mode","Error factor per sweep"),
         (d,"Adding the fifteenth mode","Completed sweeps","Maximum nodal error")]):
         label(ax,j,t)
         style(ax,x,y,j in [0,3])
@@ -423,8 +423,8 @@ def guards(sample,ratio):
     a,b,c,d = grid.flat
     for i,(ax,t,y) in enumerate([(a,"Direct coupling","Relative magnitude"),
                                  (b,"Guard decisions","Defect / proposed residual"),
-                                 (c,"Measured field error","$E_k$"),
-                                 (d,"Residual upper bound","$B_k$")]):
+                                 (c,"Measured field error","Maximum nodal error"),
+                                 (d,"Residual upper bound","Error bound")]):
         label(ax,i,t)
         style(ax,"Proposed update" if i==1 else "Completed updates",y,True)
     for i,(key,color,txt) in enumerate([("relative_increment",tf.BLUE,"Update"),

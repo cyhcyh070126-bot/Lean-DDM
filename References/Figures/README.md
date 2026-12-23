@@ -8,9 +8,9 @@ The panels use prescribed mathematical examples. They contain no fitted network,
 
 ![The trace error stays at one as field increments shrink. The residual coefficient approaches a ceiling as the curvature penalty grows.](increments.svg)
 
-**(a)** The interface moves from 2 to 1 with target zero. On each side the increment decays linearly to zero over a length $h$. The sum of the two volume norms is $2\sqrt{h/3}$, while the new trace error is one. [Trace data](trace.csv) · [Mass polynomial and proof](../FieldStop.md)
+**(a)** The horizontal axis gives the reciprocal element length $1/h$. The interface moves from 2 to 1 with target zero. On each side the increment decays linearly to zero over a length $h$. The sum of the two volume norms is $2\sqrt{h/3}$, while the new trace error is one. [Trace data](trace.csv) · [Mass polynomial and proof](../FieldStop.md)
 
-**(b)** The seven free displacements of the fixed-end chain give a stiffness matrix $K_k=2A^\top A+kvv^\top$ with the incidence matrix $A$ and $v=(0,1,0,-2,0,1,0)^\top$. The lowest eigenvalue is the largest $s$ for which $s u^\top K_k u\le\lVert K_k u\rVert^2$ for all displacements. At $k=1$ it rounds to 0.3337. It remains strictly below $4-\sqrt{40/3}$ for any finite nonnegative $k$. The difference becomes smaller than a line width. [Eigenvalues](penalty.csv) · [Proof and normalization](../SchurAudit.md)
+**(b)** The horizontal axis gives the curvature penalty $k$. The seven free displacements of the fixed-end chain give a stiffness matrix $K_k=2A^\top A+kvv^\top$ with the incidence matrix $A$ and $v=(0,1,0,-2,0,1,0)^\top$. The lowest eigenvalue is the largest $s$ for which $s u^\top K_k u\le\lVert K_k u\rVert^2$ for all displacements. At $k=1$ it rounds to 0.3337. It remains strictly below $4-\sqrt{40/3}$ for any finite nonnegative $k$. The difference becomes smaller than a line width. [Eigenvalues](penalty.csv) · [Proof and normalization](../SchurAudit.md)
 
 ## A common parameter for two reflections
 
@@ -38,13 +38,13 @@ a_K=\lVert T^K\rVert_2^{1/K}
 
 The series labeled *Weighted mean* uses weights proportional to $\exp(a_k)$ for $1\le k\le K$. The checker uses the closed form independently of the plotter's matrix powers. [Power data](powers.csv) · [Limit argument](../PowerTests.md)
 
-**(b)** Vary $u=(\cos\theta,\sin\theta)$ in $A=1.2uu^\top$ and probe the two coordinate vectors. The measured maximum is $`M=1.2\max(|\cos\theta|,|\sin\theta|)`$. At 45 degrees it is about 0.849, even though $\lVert A\rVert=1.2$. Since the largest coordinate of a unit vector has magnitude at least $1/\sqrt{2}$, the certified upper bound is $\sqrt{2}M$. The example uses no probabilistic assumptions. [Directions](directions.csv) · [Coverage theorem](../ProbeCoverage.md)
+**(b)** Vary $u=(\cos\theta,\sin\theta)$ in $A=1.2uu^\top$ and probe the two coordinate vectors. The horizontal axis gives $\theta$ in degrees. The measured maximum is $`M=1.2\max(|\cos\theta|,|\sin\theta|)`$. At 45 degrees it is about 0.849, even though $\lVert A\rVert=1.2$. Since the largest coordinate of a unit vector has magnitude at least $1/\sqrt{2}$, the certified upper bound is $\sqrt{2}M$. The example uses no probabilistic assumptions. [Directions](directions.csv) · [Coverage theorem](../ProbeCoverage.md)
 
 ## A full step and a pair
 
 ![Starting from a symmetric mode, each parallel update halves the error twice. Counting a pair as a single update would predict four halvings.](parallel.svg)
 
-**(a)** The four unknowns solve a unit tridiagonal Poisson stencil with diagonal 2 and adjacent entries $-1$. Two three-site solves use the same old residual. They retain sites 1–2 and 3–4 respectively. The initial error is the eigenvector $(1,2,2,1)$ divided by two. After each update the peak is a quarter of its previous value. Lines connect the nodes for readability. [Site errors](sites.csv)
+**(a)** The endpoints at sites 0 and 5 are fixed. The four interior unknowns solve a unit tridiagonal Poisson stencil with diagonal 2 and adjacent entries $-1$. Two three-site solves use the same old residual. They retain sites 1–2 and 3–4 respectively. The initial error is the eigenvector $(1,2,2,1)$ divided by two. After each update the peak is a quarter of its previous value. Lines connect the nodes for readability. [Site errors](sites.csv)
 
 **(b)** The blue points plot the base-two logarithm of the ratio of initial to current peak. Five parallel steps reduce the error by a factor of 1,024. Applying the two-step rate five times would predict a factor of 1,048,576. The orange line displays this counting error. [Halvings](halvings.csv) · [Spectral argument](../TwoPass.md)
 
