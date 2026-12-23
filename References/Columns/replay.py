@@ -26,9 +26,14 @@ def inventory(code, graph):
             name = prefix + text.split()[1]
             named[name] = line
     records = {r["declaration"]: r for r in csv.DictReader(io.StringIO(graph))}
-    assert len(named) == 60 and named.keys() <= records.keys()
+    assert len(named) == 71 and named.keys() <= records.keys()
     edges = {k: set(records[k]["body_inputs"].split()) & named.keys() for k in named}
     for target, required in {
+        "patch_schedule": ("attained_schedule", "patch_response"),
+        "patch_response": ("homogeneous", "solve_mono", "solve_uses"),
+        "pinned_iff": ("pinned_injective", "positive_rhs_reaches"),
+        "comparison_iff": ("linear_compare", "pinned_iff"),
+        "rank_iff": ("depth_step", "depth_bound"),
         "attained_schedule": ("optimal_schedule", "corner_greatest", "response_order"),
         "optimal_schedule": ("terminal_iff", "corridor_optimal"),
         "terminal_iff": ("alternating_fields", "site_bound"),

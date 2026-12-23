@@ -64,3 +64,14 @@ Each row links to its Lean statement. Inputs are direct uses of other named theo
 | [`feasible_iff`](ColumnCut.lean#L1170) | [`obstruction_lower`](ColumnCut.lean#L848) · [`obstruction_test`](ColumnCut.lean#L880) |
 | [`relax_budget`](ColumnCut.lean#L1179) | [`obstruction_lower`](ColumnCut.lean#L848) · [`corridor_optimal`](ColumnCut.lean#L921) |
 | [`two_unit_loss`](ColumnCut.lean#L1189) | — |
+| [`depth_step`](ColumnCut.lean#L1219) | — |
+| [`depth_bound`](ColumnCut.lean#L1230) | — |
+| [`rank_iff`](ColumnCut.lean#L1248) | [`depth_step`](ColumnCut.lean#L1219) · [`depth_bound`](ColumnCut.lean#L1230) |
+| [`least_rank`](ColumnCut.lean#L1255) | [`depth_bound`](ColumnCut.lean#L1230) |
+| [`linear_compare`](ColumnCut.lean#L1279) | [`compare`](ColumnCut.lean#L238) |
+| [`pinned_injective`](ColumnCut.lean#L1286) | [`linear_compare`](ColumnCut.lean#L1279) |
+| [`positive_rhs_reaches`](ColumnCut.lean#L1292) | — |
+| [`pinned_iff`](ColumnCut.lean#L1315) | [`pinned_injective`](ColumnCut.lean#L1286) · [`positive_rhs_reaches`](ColumnCut.lean#L1292) |
+| [`comparison_iff`](ColumnCut.lean#L1325) | [`linear_compare`](ColumnCut.lean#L1279) · [`pinned_iff`](ColumnCut.lean#L1315) |
+| [`patch_response`](ColumnCut.lean#L1356) | [`solve_mono`](ColumnCut.lean#L275) · [`solve_uses`](ColumnCut.lean#L282) · [`load_properties`](ColumnCut.lean#L302) · [`homogeneous`](ColumnCut.lean#L386) |
+| [`patch_schedule`](ColumnCut.lean#L1364) | [`attained_schedule`](ColumnCut.lean#L1099) · [`patch_response`](ColumnCut.lean#L1356) |

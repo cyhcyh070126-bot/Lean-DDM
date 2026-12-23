@@ -5,7 +5,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import Mathlib.Data.Finset.Max
-
+import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 /- Componentwise finite-horizon minimax reconstruction.
    See ColumnCut.md for the discretization and the source comparison. -/
 set_option autoImplicit false
@@ -1198,6 +1198,188 @@ theorem two_unit_loss :
 
 end Limits
 
+section Grounding
+
+/-- A directed walk of exactly n edges to a strictly grounded equation. -/
+def toPin (w : I → I → ℝ) (p : Field I) : ℕ → I → Prop
+  | 0, i => 0 < p i
+  | n+1, i => ∃ j, 0 < w i j ∧ toPin w p n j
+
+def accessible (w : I → I → ℝ) (p : Field I) : Prop :=
+  ∀ i, ∃ n, toPin w p n i
+
+def descends (w : I → I → ℝ) (p : Field I) (r : I → ℕ) : Prop :=
+  ∀ i, 0 < p i ∨ ∃ j, 0 < w i j ∧ r j < r i
+
+variable {w : I → I → ℝ} {p : Field I}
+
+def depth (h : accessible w p) (i : I) : ℕ := Nat.find (h i)
+
+omit [Fintype I] [Nonempty I] in
+theorem depth_step (h : accessible w p) : descends w p (depth h) := by
+  intro i
+  have ht : toPin w p (depth h i) i := Nat.find_spec (h i)
+  cases he : depth h i with
+  | zero => exact Or.inl (by simpa [he,toPin] using ht)
+  | succ n =>
+    rw [he,toPin] at ht
+    obtain ⟨j,hj,hpath⟩ := ht
+    exact Or.inr ⟨j,hj,Nat.lt_succ_of_le (Nat.find_min' (h j) hpath)⟩
+
+omit [Fintype I] [Nonempty I] in
+theorem depth_bound {r : I → ℕ} (h : descends w p r) (i : I) :
+    ∃ n, n ≤ r i ∧ toPin w p n i := by
+  suffices ∀ k, ∀ j, r j ≤ k → ∃ n, n ≤ r j ∧ toPin w p n j from this (r i) i le_rfl
+  intro k
+  induction k with
+  | zero =>
+    intro j hj
+    rcases h j with hp | ⟨l,_,hl⟩
+    · exact ⟨0,Nat.zero_le _,hp⟩
+    · omega
+  | succ k ih =>
+    intro j hj
+    rcases h j with hp | ⟨l,hw,hl⟩
+    · exact ⟨0,Nat.zero_le _,hp⟩
+    · obtain ⟨n,hn,hp⟩ := ih l (by omega)
+      exact ⟨n+1,by omega,⟨l,hw,hp⟩⟩
+
+omit [Fintype I] [Nonempty I] in
+theorem rank_iff : accessible w p ↔ ∃ r, descends w p r := by
+  refine ⟨fun h => ⟨_,depth_step h⟩, ?_⟩
+  rintro ⟨r,h⟩ i
+  obtain ⟨n,_,hn⟩ := depth_bound h i
+  exact ⟨n,hn⟩
+
+omit [Fintype I] [Nonempty I] in
+theorem least_rank (h : accessible w p) {r : I → ℕ} (hr : descends w p r) :
+    depth h ≤ r := by
+  intro i
+  obtain ⟨n,hn,hpath⟩ := depth_bound hr i
+  exact (Nat.find_min' (h i) hpath).trans hn
+
+def groundedNetwork (hw : ∀ i j, 0 ≤ w i j) (hp : ∀ i, 0 ≤ p i)
+    (h : accessible w p) (f : I → ℝ → ℝ) (hf : ∀ i, Monotone (f i)) : Network I :=
+  ⟨w,p,f,depth h,hw,hp,hf,depth_step h⟩
+
+def laplace (w : I → I → ℝ) (p : Field I) : Field I →ₗ[ℝ] Field I where
+  toFun x i := p i * x i + ∑ j, w i j * (x i - x j)
+  map_add' x y := by
+    funext i
+    simp only [Pi.add_apply, add_sub_add_comm, mul_add, sum_add_distrib]
+    ring
+  map_smul' a x := by
+    funext i
+    simp only [Pi.smul_apply, RingHom.id_apply, smul_eq_mul, ← mul_sub, mul_add, mul_sum]
+    simp only [mul_left_comm a]
+
+variable (hw : ∀ i j, 0 ≤ w i j) (hp : ∀ i, 0 ≤ p i)
+
+include hw hp in
+theorem linear_compare (ha : accessible w p) {x y : Field I}
+    (h : laplace w p x ≤ laplace w p y) : x ≤ y := by
+  apply compare (groundedNetwork hw hp ha (fun _ _ => 0) (fun _ => monotone_const))
+  intro i
+  simpa [residual,groundedNetwork,laplace] using h i
+
+include hw hp in
+theorem pinned_injective (ha : accessible w p) : Function.Injective (laplace w p) := by
+  intro x y h
+  exact le_antisymm (linear_compare hw hp ha h.le) (linear_compare hw hp ha h.ge)
+
+omit [Nonempty I] in
+include hw hp in
+theorem positive_rhs_reaches {x : Field I} (hx : ∀ i, 0 < laplace w p x i) :
+    accessible w p := by
+  let S := univ.filter fun i => ¬ ∃ n, toPin w p n i
+  intro k
+  by_contra hk
+  obtain ⟨i,hi,hm⟩ := S.exists_min_image x ⟨k,mem_filter.mpr ⟨mem_univ _,hk⟩⟩
+  have hbad := (mem_filter.mp hi).2
+  have hz : p i = 0 := le_antisymm (not_lt.mp fun h => hbad ⟨0,h⟩) (hp i)
+  apply (hx i).not_ge
+  change p i * x i + ∑ j, w i j * (x i - x j) ≤ 0
+  rw [hz,zero_mul,zero_add]
+  apply sum_nonpos
+  intro j _
+  rcases (hw i j).eq_or_lt with h | h
+  · rw [← h,zero_mul]
+  apply mul_nonpos_of_nonneg_of_nonpos h.le
+  apply sub_nonpos.mpr
+  apply hm j
+  refine mem_filter.mpr ⟨mem_univ _,?_⟩
+  rintro ⟨n,hn⟩
+  exact hbad ⟨n+1,⟨j,h,hn⟩⟩
+
+include hw hp in
+theorem pinned_iff : accessible w p ↔ Function.Bijective (laplace w p) := by
+  constructor
+  · intro h
+    have hi := pinned_injective hw hp h
+    exact ⟨hi,(LinearMap.injective_iff_surjective).mp hi⟩
+  · intro h
+    obtain ⟨x,hx⟩ := h.2 (fun _ => 1)
+    exact positive_rhs_reaches hw hp (x := x) fun i => by rw [hx]; exact zero_lt_one
+
+include hw hp in
+theorem comparison_iff : accessible w p ↔
+    ∀ x y, laplace w p x ≤ laplace w p y → x ≤ y := by
+  refine ⟨fun h _ _ => linear_compare hw hp h, fun h => ?_⟩
+  have hi : Function.Injective (laplace w p) :=
+    fun x y e => le_antisymm (h x y e.le) (h y x e.ge)
+  exact (pinned_iff hw hp).mpr ⟨hi,LinearMap.injective_iff_surjective.mp hi⟩
+
+end Grounding
+
+section Patch
+
+/-- Unassembled stencil data. The proof of grounding is given by paths,
+    without a prescribed ordering of the unknowns. -/
+structure Patch (I : Type) [Fintype I] (c : I → ℕ) (a : ℕ) where
+  w : I → I → ℝ
+  pin : Field I
+  load : I → I → ℝ
+  react : I → ℝ → ℝ
+  weights : ∀ i j, 0 ≤ w i j
+  ground : ∀ i, 0 ≤ pin i
+  access : accessible w pin
+  sense : ∀ i, Monotone (react i)
+  cont : ∀ i, Continuous (react i)
+  zero : ∀ i, react i 0 = 0
+  coupling : ∀ i j, 0 ≤ load i j
+  support : ∀ i j, load i j ≠ 0 → c j = a
+  mass : ∀ i, ∑ j, load i j ≤ pin i
+
+def asNetwork (A : Patch I c a) :=
+  groundedNetwork A.weights A.ground A.access A.react A.sense
+
+theorem patch_response (A : Patch I c a) :
+    ∃ P, exactSolve (asNetwork A) (loadAt 0 A.load) P ∧ uses c a P ∧ Monotone P := by
+  obtain ⟨P,hP⟩ := homogeneous (asNetwork A) A.cont A.zero A.load A.coupling A.mass
+  obtain ⟨hm,ht⟩ := load_properties 0 A.load A.coupling A.support
+  exact ⟨P,hP,solve_uses hP ht,solve_mono hP hm⟩
+
+variable {J : Type} (row : I → J) (d : J → J → ℕ)
+
+theorem patch_schedule (A : Patch I c a) (B : Patch I c b) (hab : b < a)
+    (diag : ∀ p, d p p = 0) (tri : ∀ p q s, d p s ≤ d p q + d q s)
+    (hl : lo ≤ hi) :
+    ∃ P Q, exactSolve (asNetwork A) (loadAt 0 A.load) P ∧
+      exactSolve (asNetwork B) (loadAt 0 B.load) Q ∧ ∀ k : ℕ,
+      let U := corners z lo hi (responses P Q (k+1)).1
+      let V := corners z lo hi (responses P Q (k+1)).2
+      let opt := obstruction c row d a b U V
+      let cut := envelope c row d b V opt
+      fits a b d cut ∧
+        IsGreatest (terminalErrors z lo hi c row P Q (fun _ => cut) k) opt ∧
+        IsLeast {v | ∃ s, (∀ n, fits a b d (s n)) ∧
+          v ∈ upperBounds (terminalErrors z lo hi c row P Q s k)} opt := by
+  obtain ⟨P,hP,pt,pm⟩ := patch_response A
+  obtain ⟨Q,hQ,qt,qm⟩ := patch_response B
+  exact ⟨P,Q,hP,hQ,fun k => attained_schedule z row d hab diag tri hl pt qt pm qm k⟩
+
+end Patch
+
 end ColumnCut
 
 -- Export the real direct references, including Mathlib, for this separate check.
@@ -1242,3 +1424,7 @@ run_cmd do
 #print axioms ColumnCut.feasible_iff
 #print axioms ColumnCut.relax_budget
 #print axioms ColumnCut.two_unit_loss
+
+#print axioms ColumnCut.pinned_iff
+#print axioms ColumnCut.comparison_iff
+#print axioms ColumnCut.patch_schedule

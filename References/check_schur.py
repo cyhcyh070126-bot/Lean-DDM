@@ -46,6 +46,8 @@ def main():
         path.write_text(graph, encoding="utf-8", newline="\n")
     if graph != path.read_text(encoding="utf-8"):
         raise SystemExit("The direct Schur proof references changed")
+    cmd = [sys.executable, str(ROOT/"References/Interfaces/replay.py")]
+    subprocess.run(cmd + (["--write"] if args.write else []), check=True)
     print("Schur ceiling, strict improvement, axioms and direct references checked")
 
 
