@@ -636,7 +636,7 @@ Page counts use the downloaded PDF and PostScript editions. Printed and author p
   - Theorem 1.25, PDF p. 21. Read with the preceding standing harmonicity hypothesis. Mean value argument for locally uniform limits.
   - SHA-256 `ed2cf8e1b93b342b7cf980a8caa35d243c05e87cef550810730874a472d587de`
 - 2006 · [A. Netyanun, D. C. Solmon · Iterated Products of Projections in Hilbert Space](<https://www.math.utoronto.ca/almut/MAT1000/P1P2-2006.pdf>) · 6 pages
-  - p. 644, historical introduction and Theorem 1, final reference [13]. The general finite-family result remains to be reproduced.
+  - p. 644, historical introduction and Theorem 1, final reference [13]. The finite-family extension is a literature reference.
   - SHA-256 `81a7de5fadda6847b76847e97b34de6b94e902e819aa27aa98a2ca65739d07b6`
 - 2007 · [H. H. Bauschke, F. Deutsch & H. Hundal · Characterizing arbitrarily slow convergence in the method of alternating projections](<https://arxiv.org/abs/0710.2387>) · 15 pages
   - Preprint, Theorem 1.4, printed p. 2. Section 4, printed pp. 10–12 (PDF pp. 12–14), especially (4.7) and (4.13). The failure concerns an intermediate decomposition. The theorem is retained.

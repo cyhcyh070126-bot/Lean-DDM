@@ -21,9 +21,9 @@ The current graph combines the [Atlas export](../Supplements/Atlas/declarations.
 
 The [desktop SVG](../assets/readme/proof-graph.svg) and [phone SVG](../assets/readme/proof-graph-mobile.svg) rotate once every 16 seconds. Zoom in to inspect individual branches. The [desktop WebP](media/proof-graph.webp) and [phone WebP](media/proof-graph-mobile.webp) retain the shorter 10-second turn at 20 fps. The phone layout wraps each label onto two lines. Browsers that request reduced motion get the [static figure](../docs/FIGURES.md#proof-graphs).
 
-The film starts from the same view as the PDF and turns once in 20 seconds at 60 fps. The 30 labels move up and down with their modules. They stay horizontal and keep their order on either side. When two labels approach each other, both shift to leave room for the text. All 2,619 theorem points remain in the scene throughout the turn. Depth helps separate branches on screen and has no mathematical meaning.
+The film starts from the same view as the PDF and turns once in 20 seconds at 60 fps. The 30 labels move up and down with their modules. They stay horizontal and keep their order on either side. When two labels approach each other, both shift to leave room for the text. All 2,657 theorem points remain in the scene throughout the turn. Depth helps separate branches on screen and has no mathematical meaning.
 
-Open the downloaded HTML file in a browser. Drag the graph or move the slider to change the viewing angle. Select a topic for a representative theorem, a small point for a specific theorem or a module for its theorem list. **Find a theorem** searches the names. Choose **Browse companion theorems** to restrict the list to 270 proofs. Search `ColumnCut.` for the 71 grid results or `DualPrimal.` for the 32 spectral results. In a detail panel, follow direct proof inputs or the later proofs that use the result. These links cover source points only. The full explorer also exposes types, definitions and helper declarations. The excerpts work offline. Every explicit theorem includes the conclusion through the proof delimiter. A projection shows just its own structure field. **Open source on GitHub** requires repository access. **Front view** restores the camera position of the PDF.
+Open the downloaded HTML file in a browser. Drag the graph or move the slider to change the viewing angle. Select a topic for a representative theorem, a small point for a specific theorem or a module for its theorem list. **Find a theorem** searches the names. Choose **Browse companion theorems** to restrict the list to 308 proofs. Search `ColumnCut.` for the 71 grid results or `DualPrimal.` for the 70 results on projections and mesh refinement. In a detail panel, follow direct proof inputs or the later proofs that use the result. These links cover source points only. The full explorer also exposes types, definitions and helper declarations. The excerpts work offline. Every explicit theorem includes the conclusion through the proof delimiter. A projection shows just its own structure field. **Open source on GitHub** requires repository access. **Front view** restores the camera position of the PDF.
 
 ### Other layouts
 
@@ -39,17 +39,17 @@ The two layouts follow the presentation of the [MIT LAMM 3D atlas](https://githu
 
 ## Counting the theorem points
 
-The first two exports tag 4,006 records as `theorem` and give 2,349 of them a source location. The companion export adds 167 explicit theorems with verified line numbers. The other 170 companion declarations are definitions or generated helpers. The [column-cut export](../References/Columns/column_graph.csv) contributes 71 explicit theorems and 177 other declarations. The [projection export](../References/Interfaces/spectral_graph.csv) adds 32 explicit theorems and 39 other declarations. The graph draws 2,619 source points in total. Unlocated declarations remain searchable in the full explorer.
+The first two exports tag 4,006 records as `theorem` and give 2,349 of them a source location. The companion export adds 167 explicit theorems with verified line numbers. The other 170 companion declarations are definitions or generated helpers. The [column-cut export](../References/Columns/column_graph.csv) contributes 71 explicit theorems and 177 other declarations. The [projection export](../References/Interfaces/spectral_graph.csv) adds 70 explicit theorems and 98 other declarations. The graph draws 2,657 source points in total. Unlocated declarations remain searchable in the full explorer.
 
 | Source form | Points | Where to check |
 |---|---:|---|
-| `theorem` | 2,604 | [Interface spectra](../References/Interfaces/spectral_graph.csv), [Column cuts](../References/Columns/column_graph.csv), [Companions](../References/companion_theorems.csv), [Atlas register](../Supplements/Atlas/declarations.csv) and [reaction register](../Supplements/Probes/claims.csv) |
+| `theorem` | 2,642 | [Interface spectra](../References/Interfaces/spectral_graph.csv), [Column cuts](../References/Columns/column_graph.csv), [Companions](../References/companion_theorems.csv), [Atlas register](../Supplements/Atlas/declarations.csv) and [reaction register](../Supplements/Probes/claims.csv) |
 | `private theorem` | 1 | [TraceMetric.scalar_bound](../Supplements/Atlas/TraceMetric.lean#L17) |
 | `instance` with a propositional target | 1 | [Planes.projectable](../DDM/Planes.lean#L23) |
 | Projections of proof fields in `TraceAssembly.Model` | 4 | [Model fields](../Supplements/Interfaces/README.md?plain=1#L1219) |
 | Projections of proof fields in `Game.Split` | 9 | [Split fields](../Supplements/Probes/GameSpace.lean#L41-L50) |
 
-The 2,605 explicit declarations include the private theorem. A projection retrieves a hypothesis from a structure. It does not supply a new proof of that hypothesis. The number of points measures source coverage. It gives no count of independent mathematical results.
+The 2,643 explicit declarations include the private theorem. A projection retrieves a hypothesis from a structure. It does not supply a new proof of that hypothesis. The number of points measures source coverage. It gives no count of independent mathematical results.
 
 From the repository root, run `python Visualization/check_sources.py` to [check the classification](check_sources.py). The script adds the recorded offsets for Lean blocks embedded in Markdown, checks each source line, and resolves all 30 label targets against the resulting index.
 
@@ -70,14 +70,14 @@ The [static graph](../assets/readme/proof-graph.png) and [vector PDF](../assets/
 | [Probe coverage](../References/ProbeCaps.lean#L84) | [Parallel RAS](../References/PoissonFour.lean#L88) |
 | [Reaction data](../Supplements/Probes/ReactionData.lean#L101) | [Alternating Schwarz](../DDM/Alternating.lean#L117) |
 | [Additive Schwarz](../DDM/Stable.lean#L46) | [Xu–Zikatanov identity](../DDM/XZ.lean#L333) |
-| [BDDC spectra](../References/Interfaces/DualPrimal.lean#L311) | [Mortar transfer](../Supplements/Interfaces/README.md?plain=1#L799) |
+| [Vertex BDDC](../References/Interfaces/DualPrimal.lean#L862) | [Mortar transfer](../Supplements/Interfaces/README.md?plain=1#L799) |
 | [Maximum principle](../DDM/Maximum.lean#L120) | [Dirichlet–Neumann](../DDM/SharpDN.lean#L269) |
 | [Galerkin method](../DDM/Projection.lean#L30) | [Nonlinear cuts](../References/Columns/ColumnCut.lean#L443) |
 | [Poisson equation](../DDM/Poisson.lean#L52) | [Schur complement](../DDM/Schur.lean#L101) |
 
 ## Follow a proof
 
-The [eighteen reading paths](../docs/Foundations.md) cover the classical derivations, six companion arguments and four routes through grid cuts. Choose a path for a weighted sweep, a parallel RAS update, the optimal cut, operator sampling, Newton drift or a Robin counterexample. The initial path begins with the derivative of a definite integral. Use the numbered buttons to follow the calculation up to the exact geometric decay law. Every successive declaration uses the previous one in its body. The guide lists selected dependencies. **Uses** and **Used by** expose the others.
+The [22 reading paths](../docs/Foundations.md) include two derivations for vertex BDDC. One follows the constrained solve to the averaged operator. The other connects the squared excess of the fine-mode factor to invariance under mesh refinement. Choose a path for a weighted sweep, a parallel RAS update, the optimal cut, operator sampling, Newton drift or a Robin counterexample. The initial path begins with the derivative of a definite integral. Use the numbered buttons to follow the calculation up to the exact geometric decay law. Every successive declaration uses the previous one in its body. The guide lists selected dependencies. **Uses** and **Used by** expose the others.
 
 Choose **Film tour** to visit the original eight scenes across branches. **Replay** animates the entire module graph in dependency order. The camera motion and the order of a mathematical proof serve different purposes.
 
@@ -107,14 +107,14 @@ The white [24-second loop](media/schwarz.gif) shows the whole chain first, then 
 
 ## Reading the graph
 
-The [Atlas](../Supplements/Atlas/), [reaction](../Supplements/Probes/) and [companion](../References/Companions.md) exports, including [column cuts](../References/Columns/ColumnCut.md) and [interface spectra](../References/Interfaces/README.md), together contain **5,920 declarations** and **24,390 distinct direct references** between different declarations. A reference may occur in the type, the body or both. The explorer retains those distinctions.
+The [Atlas](../Supplements/Atlas/), [reaction](../Supplements/Probes/) and [companion](../References/Companions.md) exports, including [column cuts](../References/Columns/ColumnCut.md) and [interface spectra](../References/Interfaces/README.md), together contain **6,017 declarations** and **24,774 distinct direct references** between different declarations. A reference may occur in the type, the body or both. The explorer retains those distinctions.
 
 The original 23 companion files add 337 declarations and 1,020 direct references. Of the 942 internal records one is a recursive self-reference. Another 79 references use atlas declarations. Four additional uses of `DDM.Modes.reflect.eq_1` stay in the [raw table](../References/companion_edges.csv) because the atlas has no standalone row for this generated equation. The graph includes 24 new module pairs within the companions and six from the earlier atlas. Module keys beginning with `Ref.` distinguish files such as `Ref.FieldStop` from the older `FieldStop`. The Lean names are unchanged. Root modules have no incoming project reference. Sharing a topic alone does not connect them.
 
-**Nonlinear cuts** and **BDDC spectra** mark two roots. The [patch module](../References/Columns/Proofs.md) contains 248 declarations with 928 internal references. The [projection module](../References/Interfaces/Proofs.md) contains 71 declarations with 265 internal references. The two chapters add 139 direct uses of named theorems by other named theorems. A use through a definition or a generated field proof remains a path through that declaration.
+**Nonlinear cuts** and **Vertex BDDC** mark two roots. The [patch module](../References/Columns/Proofs.md) contains 248 declarations with 928 internal references. The [projection module](../References/Interfaces/Proofs.md) contains 168 declarations with 649 internal references. The two chapters add 175 direct uses of named theorems by other named theorems. A use through a definition or a generated field proof remains a path through that declaration.
 
 - **218 large points** represent source modules. **752 directed connections** group references across modules, from prerequisite to user. The deep purple path on white paper follows 17 of these connections across 18 modules. It is one longest path at this resolution.
-- **2,619 small tips** mark theorem records with a source position. The [source count](#counting-the-theorem-points) separates explicit declarations from generated projections and an instance. A short stem associates a theorem with its module. Intra-module dependencies remain accessible through the declaration panel.
+- **2,657 small tips** mark theorem records with a source position. The [source count](#counting-the-theorem-points) separates explicit declarations from generated projections and an instance. A short stem associates a theorem with its module. Intra-module dependencies remain accessible through the declaration panel.
 - Growth follows a topological ordering of modules. Color and spatial depth help separate nearby branches. The eight close-ups visit several branches. Consecutive scenes need not depend on one another.
 
 The progressive views, borderless close-ups and full-screen camera moves follow the formats described in [MIT LAMM’s multiscale fracture visualization](https://github.com/lamm-mit/multiscale-fracture-lean/blob/6f32aaf17294dfb8ec21b880b705d37b4b0c9917/viz/animation/README.md). The layout, drawing code, camera motion and data here are specific to Lean-DDM.
@@ -201,7 +201,7 @@ node check_export.cjs
 node test-single.cjs
 ```
 
-The [manifest](manifest.json) lists the input digests, path and scene locators. The verifier rebuilds the graph in memory, checks the HTML, compares all 38 displayed field pairs with the stored maximum errors, trace changes and bounds, decodes all eleven movies and four GIFs plus four animated WebP files and checks the [release hashes](SHA256SUMS). The browser test covers navigation, layout switching, touch input and the camera reset. The [3D audit](audit-3d.cjs) checks the identities and activation times of all 752 connections and 2,619 theorem tips in each layout. It tests 17 labels and 2,160 camera positions in each current 3D layout. File decoding and digests are separate checks on the recordings. For all four [paired exports](pair.js), it tests the position of every label and its projected endpoint at every camera angle.
+The [manifest](manifest.json) lists the input digests, path and scene locators. The verifier rebuilds the graph in memory, checks the HTML, compares all 38 displayed field pairs with the stored maximum errors, trace changes and bounds, decodes all eleven movies and four GIFs plus four animated WebP files and checks the [release hashes](SHA256SUMS). The browser test covers navigation, layout switching, touch input and the camera reset. The [3D audit](audit-3d.cjs) checks the identities and activation times of all 752 connections and 2,657 theorem tips in each layout. It tests 17 labels and 2,160 camera positions in each current 3D layout. File decoding and digests are separate checks on the recordings. For all four [paired exports](pair.js), it tests the position of every label and its projected endpoint at every camera angle.
 
 The [SVG renderer](rotation.cjs) projects every curve, theorem point and label at 40 evenly spaced angles. The browser interpolates the coordinates between successive views, including the transition back to the first view. Text remains horizontal throughout. The SVGs contain no scripts or embedded raster images.
 

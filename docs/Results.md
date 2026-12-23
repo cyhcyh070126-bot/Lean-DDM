@@ -169,6 +169,12 @@ For boundary data $xy$ on the rectangle $[0,2]\times[0,1]$, the nodal reference 
 
 ## Numerical experiments
 
+### Vertex constraints on reflected squares
+
+The [mesh theorem](../References/Interfaces/DualPrimal.lean#L862) gives an exact spectral condition number for proportional local Schur forms on reflected square grids. With $a=1$ and $b=16$ the unweighted mean gives $289/64$. The left weight $1/17$ gives unity. The [matrix calculation](../References/Interfaces/mesh.py) compares the Schur complement assembled before elimination with the sum of local complements and checks a second inverse application in a coarse basis.
+
+[Assembly and proof](../References/Interfaces/Mesh.md) · [101 spectral comparisons](../References/Interfaces/refinement.csv) · [17 trace values](../References/Interfaces/correction.csv) · [Vector figures](../References/Interfaces/mesh.pdf?raw=1)
+
 [Download seven numerical figures with captions (PDF)](../assets/readme/solver-figures.pdf?raw=1) · [Data and plotting code](FIGURES.md#reproduce-the-numerical-figures)
 
 We use the global discrete solution on each mesh as the reference. In the learned coupling tests we also evaluate the original FE equations at the returned interface displacement. These numerical tests use the loads, tolerances and initial data below. The [Lean theorems](#what-is-proved) state the assumptions under which an error estimate holds.
@@ -374,7 +380,7 @@ Across [16 material patterns and seven starts](ReactionReuse.md#finite-catalogue
 
 The Lean kernel checks the formal statements and proofs. Mesh assembly, model fitting, numerical trajectories and plots use separate computational checks. The [mathematical guide](../Supplements/Atlas/README.md) connects classical results with [field recovery](../Supplements/Atlas/Reconstruction.md), [reuse of stored reactions](../Supplements/Atlas/HistoryGuard.md) and [nonlinear field predictions](../Supplements/Atlas/NonlinearLift.md). The projection and interface estimates require the stated coercivity, stability or residual assumptions. The discretization and training experiments test particular meshes and loads.
 
-The combined graph contains 218 modules, 5,920 declarations, [2,619 source locations](../Visualization/README.md#counting-the-theorem-points) and 24,390 direct dependencies excluding self-references. The [reaction supplement](../Supplements/Probes/README.md) adds 236 explicit theorems and nine source-located projections of proof fields. Its [statements](../Supplements/Probes/claims.csv) and [direct references](../Supplements/Probes/edges.csv) extend the archived graph. The [companion index](../References/ProofIndex.md) adds 167 explicit theorems in 23 files. The [column-cut export](../References/Columns/Proofs.md) contributes 60 more in one module. The [verification guide](../Verification/README.md) gives the commands for the exports, which now appear together in the animations and both HTML viewers.
+The combined graph contains 218 modules, 6,017 declarations, [2,657 source locations](../Visualization/README.md#counting-the-theorem-points) and 24,774 direct dependencies excluding self-references. The [reaction supplement](../Supplements/Probes/README.md) adds 236 explicit theorems and nine source-located projections of proof fields. Its [statements](../Supplements/Probes/claims.csv) and [direct references](../Supplements/Probes/edges.csv) extend the archived graph. The [companion index](../References/ProofIndex.md) adds 167 explicit theorems in 23 files. The [column-cut export](../References/Columns/Proofs.md) contributes 60 more in one module. The [verification guide](../Verification/README.md) gives the commands for the exports, which now appear together in the animations and both HTML viewers.
 
 The [earlier 154-module export](../Supplements/Atlas/README.md#how-to-audit-a-claim) contains **4,606 declarations** and **18,654 distinct direct dependencies** between different declarations. The [edge table](../Supplements/Atlas/dependencies.csv) distinguishes references in types from references in bodies. The [statement register](../Verification/Proofs.csv) lists its 2,104 source-located theorems. Each of the 457 core theorems has [a formula, hypotheses and proof notes](../Verification/TheoremInventory.json). The register gives specific source relationships for 381. A [companion for the remaining 76](../Blueprint/Origins.md) distinguishes seven comparisons with published formulas, 56 local derivations and 13 statements about examples. The 1,647 supplementary theorems are indexed by chapter. [Source guide and limits](ScientificReview.md) · [Historical citations](../References/Classical.md)
 
@@ -421,6 +427,6 @@ lake env python Scripts/recheck_atlas.py
 
 The [chapter-by-chapter route](../Supplements/Atlas/README.md#rebuild-the-combined-environment) documents the earlier incremental build. The [audit](../Supplements/Atlas/verification.txt) found only `propext`, `Classical.choice` and `Quot.sound` among the transitive axioms.
 
-[Verification logs](../Verification/README.md) · [CI](https://github.com/cyhcyh070126-bot/Lean-DDM/actions) · [Figure scripts](../Experiments/Figures/README.md) · [Animation scripts](../Visualization/README.md#reproduce-the-animations) · [Open problems](ROADMAP.md)
+[Verification logs](../Verification/README.md) · [CI](https://github.com/cyhcyh070126-bot/Lean-DDM/actions) · [Figure scripts](../Experiments/Figures/README.md) · [Animation scripts](../Visualization/README.md#reproduce-the-animations) · [Theory guide](ROADMAP.md)
 
 The [MIT LAMM project](https://github.com/lamm-mit/multiscale-fracture-lean) inspired the graph layouts and the organization by model and theorem. See the [visualization notice](../Scripts/ThirdParty/LAMM/NOTICE). [Lean-PF](https://github.com/dazhizhao/Lean-PF) inspired the presentation of formulas alongside figures. The proof data and numerical comparisons come from Lean-DDM.

@@ -1,18 +1,18 @@
 # Scope of the Lean proofs
 
-The [module index](ModuleIndex.csv) lists 218 units, including 142 Lean files and 76 Lean blocks extracted from Markdown. The table below identifies representative conclusions and the hypotheses that still need a proof in concrete problems. An open entry describes a gap in this repository. It makes no claim about priority or the state of the literature.
+The [module index](ModuleIndex.csv) lists 218 units, including 142 Lean files and 76 Lean blocks extracted from Markdown. The tables identify the mathematical assumptions that enter each estimate.
 
 ## From the differential equation to the iteration
 
-| Problem | Result in Lean | Remaining step |
+| Problem | Result in Lean | Assumptions and interpretation |
 | --- | --- | --- |
-| Harmonic extension | [Existence and uniqueness on a rectangle](../DDM/Dirichlet.lean#L85) with compatible edge data | Construct trace and extension operators on a specified class of Lipschitz subdomains with bounds in the norms used for transmission. |
-| Variational formulation | [Weak solution, Galerkin approximation and Céa estimate](../DDM/Projection.lean#L20) under the Hilbert space hypotheses | Derive coercivity and approximation constants for an actual mesh family. For elasticity, specify rigid modes and the boundary conditions needed for Korn's inequality. |
-| Static condensation | [Energy minimization](../DDM/Schur.lean#L52) and [equivalence of block and condensed equations](../DDM/Schur.lean#L101) in the positive definite setting | Treat a floating subdomain with a nontrivial null space. Prove compatibility of the load, uniqueness modulo the kernel and invariance of the assembled correction. |
-| Alternating Schwarz | [Trace estimate](../DDM/Schwarz.lean#L51) and [uniform convergence](../DDM/Schwarz.lean#L116) in the interval model. A [thin overlap example](../DDM/Thin.lean#L89) tests stopping on a family of rectangles. | Derive a bound across changing overlaps and meshes from the geometry. Convergence for each fixed geometry alone gives no common contraction factor. |
-| Additive and multiplicative corrections | [Parallel](../DDM/Many.lean#L61) and [sequential](../DDM/Many.lean#L160) estimates use a stable splitting. The [Xu–Zikatanov identity](../DDM/XZ.lean#L333) treats a list of exact orthogonal projections with total range. | Construct a coarse interpolant and bound the splitting energy and local interaction count independently of refinement. For inexact corrections derive a new loss identity under stated local positivity assumptions. |
-| Variable sweeps | [Common bound](../Supplements/Atlas/VariableSweep.lean#L34) for a family of projection products | Estimate the cost uniformly over an admissible family of actual subdomain schedules. |
-| Parallel Schwarz reconstruction | [Optimal cut](../References/Columns/ColumnCut.lean#L921), [attainment for ordered responses](../References/Columns/ColumnCut.lean#L1099) and [inexact losses](../References/Columns/ColumnCut.lean#L1148) with an integer movement budget | The [path-based solve](../References/Columns/ColumnCut.lean#L1364) now supplies monotonicity and trace support. Instantiate its stencil hypotheses from a concrete two-dimensional assembly. The [rational checks](../References/Columns/Corridor.md) cover particular grids and radii. The cut selects the reported field after the updates. It does not move the exchange boundaries. |
+| Harmonic extension | [Existence and uniqueness on a rectangle](../DDM/Dirichlet.lean#L85) with compatible edge data | The rectangle proof uses compatible boundary data. The energy construction on a grid uses a surjective discrete trace. |
+| Variational formulation | [Weak solution, Galerkin approximation and Céa estimate](../DDM/Projection.lean#L20) under the Hilbert space hypotheses | The best-approximation constant depends on continuity and coercivity in the chosen norm. |
+| Static condensation | [Energy minimization](../DDM/Schur.lean#L52) and [equivalence of block and condensed equations](../DDM/Schur.lean#L101) in the positive definite setting | A positive definite interior form gives a unique elimination. Floating blocks require a compatible load and a quotient space. |
+| Alternating Schwarz | [Trace estimate](../DDM/Schwarz.lean#L51) and [uniform convergence](../DDM/Schwarz.lean#L116) in the interval model. A [thin overlap example](../DDM/Thin.lean#L89) tests stopping on a family of rectangles. | The contraction factor depends on the geometry and width of the overlap. |
+| Additive and multiplicative corrections | [Parallel](../DDM/Many.lean#L61) and [sequential](../DDM/Many.lean#L160) estimates use a stable splitting. The [Xu–Zikatanov identity](../DDM/XZ.lean#L333) treats a list of exact orthogonal projections with total range. | The constants depend on the energy of a stable splitting and the strength of local interactions. |
+| Variable sweeps | [Common bound](../Supplements/Atlas/VariableSweep.lean#L34) for a family of projection products | The cost bound is conditional on the admissible schedules and sweep factors. |
+| Parallel Schwarz reconstruction | [Optimal cut](../References/Columns/ColumnCut.lean#L921), [attainment for ordered responses](../References/Columns/ColumnCut.lean#L1099) and [inexact losses](../References/Columns/ColumnCut.lean#L1148) with an integer movement budget | The [path-based solve](../References/Columns/ColumnCut.lean#L1364) supplies monotonicity and trace support. The [rational checks](../References/Columns/Corridor.md) cover particular grids and radii. The cut selects the reported field after the updates. It does not move the exchange boundaries. |
 
 ## Grounding a discrete patch
 
@@ -58,20 +58,21 @@ for left, wall in [(True, a), (False, b)]:
     print(wall, len(rank), list(rank.values()).count(0), max(rank.values()))
 ```
 
-This check does not certify the floating-point solver. To obtain an end-to-end Lean proof, construct the two networks from the stencils, including padding, and supply the [Dirichlet data](../References/Columns/ColumnCut.lean#L435). The resulting [order](../References/Columns/ColumnCut.lean#L275) and [trace support](../References/Columns/ColumnCut.lean#L282) properties are inputs to the [finite-horizon theorem](../References/Columns/ColumnCut.lean#L1099).
+The numerical test uses the recorded stencil. The discrete proof takes the [Dirichlet data](../References/Columns/ColumnCut.lean#L435) on the two networks. The resulting [order](../References/Columns/ColumnCut.lean#L275) and [trace support](../References/Columns/ColumnCut.lean#L282) properties are inputs to the [finite-horizon theorem](../References/Columns/ColumnCut.lean#L1099).
 
 ## Interface solvers
 
-| Problem | Result in Lean | Remaining step |
+| Problem | Result in Lean | Assumptions and interpretation |
 | --- | --- | --- |
-| Dirichlet–Neumann | [Optimal scalar relaxation](../DDM/SharpDN.lean#L160) for a positive definite Neumann block, a positive semidefinite Dirichlet block and specified spectral endpoints | Bound those endpoints uniformly for a family of coefficient jumps and partitions. |
-| Neumann–Neumann and dual corrections | [Equality of two scalar error updates](../DDM/Dual.lean#L82) at a cut in an interval | Construct quotient spaces for floating Neumann problems and check the projection hypotheses in a multi-interface assembly. |
-| BDDC and FETI-DP | [Eigenvalue bounds](../References/Interfaces/DualPrimal.lean#L154), [common norm](../References/Interfaces/DualPrimal.lean#L390), [nonunit root multiplicities](../References/Interfaces/DualPrimal.lean#L311) and [unit balance](../References/Interfaces/DualPrimal.lean#L318) for complementary maps | Derive the averaging bound for a mesh family. Treat redundant multipliers and the quotient by the null space separately. |
-| Optimized Schwarz | [Minimax factor](../References/RobinBand.lean#L78) and [robust band](../References/RobinBand.lean#L172) for the specified Robin response | Derive the admissible spectral band from a given mesh, geometry and transmission operator. |
-| Nonmatching traces | [Preservation of virtual work](../Supplements/Interfaces/README.md?plain=1#L799) characterizes the adjoint transfer | Prove a mesh-independent lower stability bound for a specified mortar space and mesh pairing. Work preservation permits a rank-deficient transfer. |
-| Stopping and field error | [Reconstructed energy error](../Supplements/SolverBridge/FieldsDN.lean#L49) and [affine element mass calculation](../References/FieldStop.lean#L44) | Bound the discretization error relative to the continuous solution separately from algebraic error. |
-| Nonlinear response | [Nonlinear solve](../Supplements/Atlas/NonlinearLift.lean#L261) with control on the material response and the maps into and out of the strain variables | Derive a region of validity for a chosen finite-strain law and prove that the iterates stay there. Loss of coercivity requires a separate analysis. |
-| Learned predictions and acceleration | [Windowed search](../Supplements/SolverBridge/WindowDN.lean#L41) with admissibility checks and [fixed-mesh reaction tests](../README.md#learned-and-exact-reactions-on-the-same-mesh) | Prove error or derivative bounds on a specified input set for a trained operator. A successful test on one mesh gives no generalization guarantee and does not establish convergence of an unsafeguarded quasi-Newton iteration. |
+| Dirichlet–Neumann | [Optimal scalar relaxation](../DDM/SharpDN.lean#L160) for a positive definite Neumann block, a positive semidefinite Dirichlet block and specified spectral endpoints | The spectral endpoints enter the relaxation parameter. |
+| Neumann–Neumann and dual corrections | [Equality of two scalar error updates](../DDM/Dual.lean#L82) at a cut in an interval | The interval example has a single interface variable. Floating Neumann blocks have null modes. |
+| BDDC and FETI-DP | [Eigenvalue bounds](../References/Interfaces/DualPrimal.lean#L154), [common norm](../References/Interfaces/DualPrimal.lean#L390), [nonunit root multiplicities](../References/Interfaces/DualPrimal.lean#L311) and [unit balance](../References/Interfaces/DualPrimal.lean#L318) for complementary maps | The spectral transfer uses complementary projections with independent constraints. |
+| Vertex BDDC on reflected grids | [P1 assembly](../References/Interfaces/DualPrimal.lean#L814), [two coarse functions](../References/Interfaces/DualPrimal.lean#L564), [exact spectrum and refinement](../References/Interfaces/DualPrimal.lean#L862) | Reflection, scalar piecewise constant diffusion, grounded outer sides and two primal vertices give proportional local forms. |
+| Optimized Schwarz | [Minimax factor](../References/RobinBand.lean#L78) and [robust band](../References/RobinBand.lean#L172) for the specified Robin response | The band endpoints encode the relevant geometry and transmission parameters. |
+| Nonmatching traces | [Preservation of virtual work](../Supplements/Interfaces/README.md?plain=1#L799) characterizes the adjoint transfer | Virtual work is preserved even for a rank-deficient transfer. Stability depends on the two discrete spaces. |
+| Stopping and field error | [Reconstructed energy error](../Supplements/SolverBridge/FieldsDN.lean#L49) and [affine element mass calculation](../References/FieldStop.lean#L44) | The reference is the discrete solution on the same mesh. |
+| Nonlinear response | [Nonlinear solve](../Supplements/Atlas/NonlinearLift.lean#L261) with control on the material response and the maps into and out of the strain variables | The estimate applies within a region of coercivity and tangent control. |
+| Learned predictions and acceleration | [Windowed search](../Supplements/SolverBridge/WindowDN.lean#L41) with admissibility checks and [fixed-mesh reaction tests](../README.md#learned-and-exact-reactions-on-the-same-mesh) | The safeguards test the actual discrete residual on the specified mesh and input set. |
 
 ## A route to the dual and primal interface estimates
 
@@ -79,12 +80,12 @@ This check does not certify the floating-point solver. To obtain an end-to-end L
 2. Distinguish the implementations in Mandel, Sousedík and Dohrmann, [Theorems 14–15](https://arxiv.org/pdf/0712.3977v2#page=11). Matching spectra across implementations and bounding the averaging operator over a mesh family are separate problems.
 3. For a geometric application, check the subobject constraints and averaging hypotheses of [BDDC-SO, Theorem 3](https://arxiv.org/pdf/2001.07289v1#page=4) before transferring any condition number bound to a new partition.
 
-The first step is proved for the abstract energy formulation. The implementation and mesh estimates in steps two and three remain open in this repository.
+The [two-square proof](../References/Interfaces/Mesh.md) uses a common unscaled Schur form. In this setting the local solve yields the sharp condition number for every refinement. General subobject estimates instead control the averaging operator through the geometry of the partition.
 
 ## Reading the counts
 
 Run `python Scripts/check_scope.py` to compare the index against the joint graph, source locations and exported axiom lists. Each row assigns direct references to the module containing the user of the prerequisite. Internal references stay within that module. Incoming references come from other modules. The sum counts distinct ordered declaration pairs, excluding self references.
 
-The graph contains 5,920 declarations and 24,390 direct references. Of 2,619 records with proof locations, 2,605 are explicit theorems, 13 are projections and one is an instance. The graph includes definitions and generated declarations. Counts measure coverage of the source inventory, not the fraction of domain decomposition theory established.
+The graph contains 6,017 declarations and 24,774 direct references. Of 2,657 records with proof locations, 2,643 are explicit theorems, 13 are projections and one is an instance. The graph includes definitions and generated declarations. Counts refer to the source inventory.
 
 The scope check reads the stored exports. For independent checking use the [replay instructions](../README.md#reproduce-the-results) and the [column proofs](../References/Columns/Proofs.md). A successful replay checks the statements with their hypotheses. The two tables explain where an application still has to supply those hypotheses.

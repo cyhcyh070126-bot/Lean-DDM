@@ -2,7 +2,7 @@
 
 [The model](../README.md#the-model) · [3D explorer](../Visualization/explorer.html?raw=1) · [Historical sources](../References/Classical.md) · [More proof paths](../Supplements/Atlas/Paths.md)
 
-## 20 routes through the proofs
+## 22 routes through the proofs
 
 In the downloaded explorer, choose **Follow a proof** and use the numbered steps. Each step after the first uses the preceding declaration in its Lean body. Other hypotheses and dependencies still enter at every step. The links below open the actual source lines.
 
@@ -187,6 +187,26 @@ In the downloaded explorer, choose **Follow a proof** and use the numbered steps
 | 4 | [`DualPrimal.algebraic_multiplicity`](../References/Interfaces/DualPrimal.lean#L244) | **Count roots.** λ ≠ 1<br>The transfer between complementary projections identifies eigenspaces. Semisimplicity gives the algebraic multiplicities. |
 | 5 | [`DualPrimal.primal_dual`](../References/Interfaces/DualPrimal.lean#L311) | **Reverse the dual factors.** Kᴅ = S*SM M*<br>Taking the adjoint reverses the factors and preserves multiplicities. The nonunit roots agree. |
 
+### 21. Vertex BDDC · Partial assembly
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.partial_solve`](../References/Interfaces/DualPrimal.lean#L593) | **Solve on the two squares.** x − y ∈ D<br>The copies of the edge share both endpoint values. The other trace nodes remain local. |
+| 2 | [`DualPrimal.average_solution`](../References/Interfaces/DualPrimal.lean#L653) | **Average the two traces.** t x + (1 − t)y<br>The average is the identity on coarse functions and a scalar on the corner-free space. |
+| 3 | [`DualPrimal.solve_and_average`](../References/Interfaces/DualPrimal.lean#L855) | **Identify the operator.** K = E Ã⁻¹ E* A<br>Positive local coefficients give a unique constrained solve for every assembled input. |
+| 4 | [`DualPrimal.mirror_bddc`](../References/Interfaces/DualPrimal.lean#L862) | **Obtain the spectrum.** dim D = n − 1<br>On reflected meshes with at least two intervals both endpoint and edge modes exist. |
+
+### 22. Vertex BDDC · Refinement
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.gain_excess`](../References/Interfaces/DualPrimal.lean#L634) | **Complete the square.** γ − 1 = ((a+b)t−a)²/(ab)<br>The excess is zero at the coefficient weight t = a/(a+b). |
+| 2 | [`DualPrimal.gain_ge`](../References/Interfaces/DualPrimal.lean#L640) | **Order the two factors.** γ ≥ 1<br>Both diffusion coefficients are positive. |
+| 3 | [`DualPrimal.attained`](../References/Interfaces/DualPrimal.lean#L736) | **Attain both extremes.** κ = γ<br>The complementary spaces provide eigenvectors at both endpoints. The two endpoints may coincide. |
+| 4 | [`DualPrimal.mesh_ratio`](../References/Interfaces/DualPrimal.lean#L769) | **Count the modes.** 2 + (n − 1) = n + 1<br>The edge of a reflected P1 square has two corners and n − 1 interior nodes. |
+| 5 | [`DualPrimal.mirror_bddc`](../References/Interfaces/DualPrimal.lean#L862) | **Check the realization.** K = E Ã⁻¹ E* A<br>The spectral ratio belongs to the solution of the partially assembled equations. |
+| 6 | [`DualPrimal.refinement_invariant`](../References/Interfaces/DualPrimal.lean#L868) | **Refine the mesh.** κₘ = κₙ<br>Fix the contrast and averaging weight and vary the number of intervals from two upwards. |
+
 ## Root modules
 
 The combined export has 24 modules with no incoming reference from a different project module. Both declaration types and proof bodies count. Imports alone do not create an edge. For example, `DDM.Maximum` imports `DDM.Poisson`, but its exported declarations do not refer to any declaration in that module.
@@ -211,7 +231,7 @@ A root may use Mathlib, Lean primitives and earlier results within the same file
 | `ReactionForms` | Positive forms for reaction measurements | [`DDM.Probes.Pos.cauchy`](../Supplements/Probes/ReactionForms.lean#L56) | 15 | 37 |
 | `HybridNewton` | Local nonlinear corrections | [`DDM.HybridNewton.correction`](../Supplements/SolverBridge/HybridNewton.lean#L29) | 8 | 0 |
 | `Ref.WeightedRows` | Positive comparison weights | [`WeightedRows.scaling`](../References/WeightedRows.lean#L38) | 4 | 5 |
-| `Ref.DualPrimal` | Complementary energy projections | [`DualPrimal.primal_dual`](../References/Interfaces/DualPrimal.lean#L311) | 32 | 0 |
+| `Ref.DualPrimal` | Complementary energy projections | [`DualPrimal.primal_dual`](../References/Interfaces/DualPrimal.lean#L311) | 70 | 0 |
 | `Ref.ColumnCut` | Optimal cuts on nonlinear grids | [`ColumnCut.grounded_cut`](../References/Columns/ColumnCut.lean#L443) | 71 | 0 |
 | `Ref.OptimalCut` | Optimal cut for a pair of parallel updates | [`OptimalCut.optimal`](../References/OptimalCut.lean#L212) | 23 | 0 |
 | `Ref.TwoPass` | Parallel interface products | [`TwoPass.radius`](../References/TwoPass.lean#L56) | 8 | 1 |

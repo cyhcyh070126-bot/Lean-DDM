@@ -27,7 +27,7 @@ The 13 tags in [check.py](check.py) come from overlapping title searches. For ex
 - **Cai.** `Cai:1996:ODD` carries the DOI of [Cai and Lai, pages 205–220](https://onlinelibrary.wiley.com/doi/abs/10.1002/%28SICI%291099-1506%28199605/06%293%3A3%3C205%3A%3AAID-NLA79%3E3.0.CO%3B2-K). For the overlapping method the reference is [Cai and Saad, pages 221–237](https://onlinelibrary.wiley.com/doi/abs/10.1002/%28SICI%291099-1506%28199605/06%293%3A3%3C221%3A%3AAID-NLA80%3E3.0.CO%3B2-7). The project index already has the latter DOI. We retain the conflict in the comparison and reject the incorrect association.
 - **Bramble et al.** `Bramble:1988:CPE` uses [JSTOR 2008756](https://www.jstor.org/stable/2008756). The project uses the AMS identifier ending in `0935071-x` for part III. Both start on page 415. The two identifiers remain visible.
 - **Morgenstern.** In `Morgenstern:1956:BAV`, 7–8 belongs to the issue field. The [journal record](https://onlinelibrary.wiley.com/doi/10.1002/zamm.19560360711) gives pages 255–256. A title hit would miss the page error.
-- **Bank et al.** The bibliography lists 1818–1842, the [SIAM article's](https://epubs.siam.org/doi/10.1137/S1064827501361425) registry record lists 1817–1841. We preserve both readings pending an issue-page check.
+- **Bank et al.** The bibliography lists 1818–1842, the [SIAM article's](https://epubs.siam.org/doi/10.1137/S1064827501361425) registry record lists 1817–1841. The catalogue retains both readings as source-specific metadata.
 
 ## What the registry can establish
 

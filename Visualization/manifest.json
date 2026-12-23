@@ -15,7 +15,7 @@
     "companion_theorems.csv": "b59ebee8465c7812981cf1a3ab0fc8c204689344f1a142eb71659164c2be6b23",
     "companion_edges.csv": "232a4aea1b3cd7c87ebbaafa06caee802b1d6f0277ec61d9a1027759e662a649",
     "Columns/column_graph.csv": "8369cd32845989192eaa03c93ce3baef8d786c039205150b7cc8be9a230c0984",
-    "Interfaces/spectral_graph.csv": "0b10237d38ced6f76a3fd487e27e1e9fba14f6084a01f13e0b05595ae8142eba"
+    "Interfaces/spectral_graph.csv": "4471a0728d6fb579de79f12764dcc2403bba20ff61efdec26e6d7f8de4f93c3b"
   },
   "source_inputs": {
     "DDM.lean": "b7fbc49f83211d8af45b31d7b399103de748371dc60ce2174b15c90026f96435",
@@ -70,12 +70,12 @@
     "DDM/Vector.lean": "6fe45e76f539f1a85f7511ead9a32dcf87f7e38845ac3a285253f59798c715af",
     "DDM/VonNeumann.lean": "14ab3c03916eaac94945debf051e97dd421bc634e3fc20db7126f65b7b6bf97e",
     "DDM/XZ.lean": "43ccb1c0e77ec93e7914608ce50aa9069292f8a1e46ac2ea90e838f955384fe8",
-    "Proofs.md": "ce3b17a2837c122644cd40a1e7324929813f1affc7e69e31ffece77e37f7fa78",
+    "Proofs.md": "8bb9e263845a86ed8db0af89948d38463680f4bcce6cfb42e54fcb1354c4592d",
     "References/Columns/ColumnCut.lean": "9a89baa9a076e01e994aeaa21af55c624105db19f07c68b9794c0e9ee223f87b",
     "References/DenseDraws.lean": "52bc628ae8e96233c0e1d7f6aae494bbcd69ba9b5cc36c15bf7cc84da1afcaef",
     "References/FieldStop.lean": "b1e076118711c7bd7e7c9192f7825e998369dc881c52be54f3a0c47929bc097f",
     "References/HSchwarz.lean": "9a2afd4156ee86f102ffaad757360b57cd5844a2ce3fb3f33f9fb9a5665af2aa",
-    "References/Interfaces/DualPrimal.lean": "30ec48a84229e081d6af97864d043be4cd2920addc5abbcc11667efaba13a39a",
+    "References/Interfaces/DualPrimal.lean": "885cd0fd4a8644b4889112ce4459a78786addfd8dc6ea3672941befbb9776ff0",
     "References/ModeBudget.lean": "5722127538153b3e3d9754c65d410f6c2680a810e7eef0c527f559c53c0c1300",
     "References/NewtonBudget.lean": "fdb817b2f810fa8629596938fd13779ef2c87453e487ad88736218c6b246c466",
     "References/NewtonDefect.lean": "86a0b81295c87492fd2e6d1ac49c933f1fe6d54d80488a1fbdca6deeade1d89d",
@@ -111,8 +111,8 @@
     "Supplements/Atlas/TraceRecovery.lean": "103ba711ee1d87cb1c8c595b62491f756e95b1c5c7fb94f698959aa292673e63",
     "Supplements/Atlas/VariableSweep.lean": "17a02573f7a9744a3d6c5d85c4bee665b2b5e0bbd7fd143213774bbcc3c32025",
     "Supplements/Defects/README.md": "c464899e7c9a426a32fe8332fab0b3c25030cfeba525e1eda70bba45a9b582c6",
-    "Supplements/Equilibration/README.md": "a62a4423bb1c8729c202e9414703fde4f8ed0854b6f7eb49ad2b5a78709e69bd",
-    "Supplements/Inexact/README.md": "340f8ff6e3d9a177f5287572325d27634a4608bf45ae4d6ac3c85ab3126e7f46",
+    "Supplements/Equilibration/README.md": "c4519b19a8e602e2005fc46ae2f6e13a9e1da065060bb7e4746366f2dc3934f5",
+    "Supplements/Inexact/README.md": "9f6dd30dc0e4a79b32e14603dcdb8c3bcf5901689d98fbd667ab280cf8db78f2",
     "Supplements/Interfaces/README.md": "84bf60813094c5553eb48cd7af6c67a7a68a1f45c3fab20dc794eba384b0c43a",
     "Supplements/Localization/README.md": "114d27256ab18fc5b7a4ebe812ac127f4e99b77fedc9dd752bc08d116eeecb7e",
     "Supplements/Probes/CenterRun.lean": "8eda6d4dcc9e5837f201ab63428595d79e8c07e1efbb990319bf1ade1af8bab2",
@@ -154,11 +154,11 @@
     "Supplements/Probes/TrialBound.lean": "659ac34e12490a87225d568e54f4b58cfe1493a917b845ad507448875ca34146",
     "Supplements/Probes/TrialEnergy.lean": "544009ae20750cf9afeefe92a9722e3f108800750364cf2a67cbb1e554ec4879",
     "Supplements/Probes/WorkRadius.lean": "bbffb63885d5ea2797ee7bd2e742656c60c24b6a1b6a9bc64f674f17ab7a5422",
-    "Supplements/Reactions/README.md": "5422ad578a0b033b83dcb392c142749d53a718de469f34eca5fe6076bc55bd35",
+    "Supplements/Reactions/README.md": "b1c8e9a62f36d47be048851f5428a5e86e81f693e23d34be785f907cb6383152",
     "Supplements/Recovery/NoisyTrace.lean": "90f1e019dc16054b08d24deeb28407a1ac391274c18a307d161c0a000c4230d1",
     "Supplements/Recovery/TraceReturn.lean": "bec4db3696e9bef50a539b4afb0668c73f3f7c3a1b353701fa2cd97e915b8e61",
-    "Supplements/Refinement/README.md": "5ff0b7314dd8fc4be0f3eeae8155f09447974837788a976f81f3c23482ec5af7",
-    "Supplements/Schur/README.md": "c98c630fd913187220ed7c0ccef75aa2ea4eafbbd5f2b963f657eb7494a07cb9",
+    "Supplements/Refinement/README.md": "3ad986ad0e215ef7c455eb9f5dc3a24c2c8e613979a30e056948f43724b3cc34",
+    "Supplements/Schur/README.md": "d70d6300f4aca086106014372a9d22269af06001c31b5dd59622f2d4f1e1aac4",
     "Supplements/SolverBridge/CoupledSearch.lean": "abd436cfe53bd624c10b992287755d03d70a806cff13803fb19fef3a940ae6db",
     "Supplements/SolverBridge/FieldsDN.lean": "c77bb54d51c6e92efbc5e0567452727dfaa56cb4a28e2d9e4b5fb8d9f4b574da",
     "Supplements/SolverBridge/HybridNewton.lean": "c18e425019b1a16251f23358efd600535d78d7094d8cb74cf3e081e832764288",
@@ -182,14 +182,14 @@
     "edges.csv": "6d83f643dbfd4a256fe3305c8f7d693e0603c9e0275e254845e5e9b7d2e3cf30"
   },
   "counts": {
-    "routes": 20,
-    "snippets": 2619,
+    "routes": 22,
+    "snippets": 2657,
     "nodes": 218,
-    "leaves": 2619,
+    "leaves": 2657,
     "links": 752,
     "stops": 8,
-    "decl": 5920,
-    "deps": 24390
+    "decl": 6017,
+    "deps": 24774
   },
   "spine": [
     "DDM.Schur",
@@ -269,5 +269,5 @@
       "level": 17
     }
   ],
-  "source_revision": "4a93233eb83fe6ebffdfeabeb323d30075e627eb"
+  "source_revision": "a9b8dac00b2a1a8dc9fd0d72c67f980f64cd9595"
 }

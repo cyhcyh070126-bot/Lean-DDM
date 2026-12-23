@@ -74,3 +74,8 @@ References/Columns/movement.svg|Movement between adjacent rows|The linear gain f
 # Interface spectra and grounding
 References/Interfaces/grounding.svg|Paths to a pinned vertex|A four-edge path reaches the boundary. The isolated block on the right supports a nonzero null vector.|References/Interfaces/README.md#grounding-on-a-patch|References/Interfaces/interfaces.pdf@1
 References/Interfaces/spectra.svg|Spectra of complementary projections|The nonunit roots agree at the matched lift. Varying only the dual lift changes the two dual eigenvalues.|References/Interfaces/README.md#a-pair-of-local-interface-matrices|References/Interfaces/interfaces.pdf@2
+# Vertex BDDC on reflected meshes
+References/Interfaces/assembly.svg|Assembly of the shared edge|Two shared corners and six local values define the partially assembled trace on a four-interval edge.|References/Interfaces/Mesh.md#assembly-of-the-common-edge|References/Interfaces/mesh.pdf@1
+References/Interfaces/coarse.svg|Minimum-energy vertex functions|Each basis function has a unit value at the marked corner. The two fields use the same color scale.|References/Interfaces/Mesh.md#energy-minimizing-vertex-functions|References/Interfaces/mesh.pdf@2
+References/Interfaces/refinement.svg|Refinement and averaging weights|At contrast 16 the condition number is 4.515625 for equal weights and one for coefficient weights.|References/Interfaces/Mesh.md#spectrum-and-refinement|References/Interfaces/mesh.pdf@3
+References/Interfaces/correction.svg|Action on a prescribed trace|Both choices preserve the corner values. Only the coefficient weight reproduces the entire test trace.|References/Interfaces/Mesh.md#the-constrained-solve|References/Interfaces/mesh.pdf@4

@@ -117,7 +117,54 @@ def check_collapsed_math(path, source):
             raise AssertionError(f"{path}:{line}: move the display formula outside <details>")
 
 
+
+def check_vertex_data():
+    """Compare the printed columns with rational predictions independently of SciPy."""
+    from csv import DictReader
+    from fractions import Fraction as Q
+    from itertools import product
+
+    base = ROOT / "References/Interfaces"
+    names = {"assembly.svg", "coarse.svg", "refinement.svg", "correction.svg",
+             "correction.csv", "refinement.csv", "draw_mesh.py", "mesh.py", "mesh.pdf"}
+    saved = read(base / "mesh.sha256").splitlines()
+    assert {line.split()[1] for line in saved} == names
+    for line in saved:
+        digest, path = line.split()
+        assert sha256((base / path).read_bytes()).hexdigest() == digest, path
+    rows = list(DictReader(read(base / "refinement.csv").splitlines()))
+    cases = set(product((2, 4, 8, 16, 32, 64), (1, 4, 16, 64, 256), ("equal", "coefficient")))
+    sweep = {Q(i, 40) for i in range(41)}
+    assert len(rows) == len(cases) + len(sweep)
+    for r in rows:
+        n, b, rule = int(r["n"]), int(r["contrast"]), r["rule"]
+        if rule == "sweep":
+            assert (n, b) == (16, 16)
+            t = Q(r["left_weight"])
+            sweep.remove(t)
+        else:
+            cases.remove((n, b, rule))
+            t = Q(1, 2) if rule == "equal" else Q(1, 1+b)
+        assert abs(t-Q(r["left_weight"])) < Q(1, 10**13)
+        assert (int(r["coarse_dofs"]), int(r["fine_dofs"])) == (2, n-1)
+        k = (1+b)*(t*t + (1-t)**2/b)
+        assert Q(r["measured_min"]) == 1
+        for col in ("measured_max", "measured_ratio", "formula"):
+            assert abs(k-Q(r[col])) <= Q(1, 10**8)
+    assert not cases and not sweep
+    data = list(DictReader(read(base / "correction.csv").splitlines()))
+    assert len(data) == 17
+    for i, r in enumerate(data):
+        assert Q(r["height"]) == Q(i, 16)
+        c, d = Q(r["corner_part"]), Q(r["fine_part"])
+        assert abs(Q(r["reference"])-c-d) < Q(2, 10**10)
+        assert abs(Q(r["equal_average"])-c-Q(289, 64)*d) < Q(4, 10**10)
+        assert abs(Q(r["coefficient_average"])-c-d) < Q(2, 10**10)
+    print("Vertex BDDC checked on 101 spectral rows and 17 trace nodes.")
+
+
 def check():
+    check_vertex_data()
     if not __debug__:
         raise RuntimeError("Enable Python assertions.")
     files = markdown_files()
@@ -159,11 +206,11 @@ def check():
     ext = {r["id"] for r in ref}
     added = dict(nodes=len({r["module"] for r in ref}), decl=len(ext),
                  deps=sum(v in ext for u,v in edges), leaves=sum(bool(r["module_line"]) for r in ref))
-    assert added == dict(nodes=25, decl=656, deps=2213, leaves=270)
+    assert added == dict(nodes=25, decl=753, deps=2597, leaves=308)
     assert f"{added['leaves']} entries" in main
     assert f"{counts['routes']} step-by-step proofs" in main
     assert len({r['id'] for r in ref if r['module_line'] and r['module'] == 'Ref.ColumnCut'}) == 71
-    assert len({r['id'] for r in ref if r['module_line'] and r['module'] == 'Ref.DualPrimal'}) == 32
+    assert len({r['id'] for r in ref if r['module_line'] and r['module'] == 'Ref.DualPrimal'}) == 70
     assert {graph["decl"][i][0] for i in graph["snippets"]} & ext == {
         r["id"] for r in ref if r["module_line"]}
     assert sum(a.startswith("Ref.") for a,b in module_edges) == 24

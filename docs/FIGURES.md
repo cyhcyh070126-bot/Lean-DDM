@@ -1,6 +1,6 @@
 # Lean-DDM figures
 
-[Download all 66 plates (PDF)](FigureBook.pdf?raw=1) · [View on GitHub](FigureBook.pdf) · [Rebuild the figure book](#rebuild-the-figure-book)
+[Download all 70 plates (PDF)](FigureBook.pdf?raw=1) · [View on GitHub](FigureBook.pdf) · [Rebuild the figure book](#rebuild-the-figure-book)
 
 The PDF contents and bookmarks link to individual plates. Each plate cites the figure file and study notes at the revision used to assemble the book. Some browser previews require a local copy for internal navigation.
 
@@ -16,6 +16,11 @@ The PDF contents and bookmarks link to individual plates. Each plate cites the f
 | 50–57 | Strip problems, nonlinear diffusion and tube elasticity |
 | 58–64 | Optimal cuts on graded chains and nonlinear grids |
 | 65–66 | Grounded vertices and primal–dual spectra |
+| 67–70 | Vertex BDDC on two reflected P1 meshes |
+
+[Edge assembly](../References/Interfaces/assembly.svg) · [Vertex functions](../References/Interfaces/coarse.svg) · [Refinement and weights](../References/Interfaces/refinement.svg) · [Trace components](../References/Interfaces/correction.svg) · [Four-page PDF](../References/Interfaces/mesh.pdf?raw=1)
+
+The [two-square example](../References/Interfaces/Mesh.md) uses a common edge with two primal values. The six grids have 2 to 64 intervals per side. At contrast 16 the equal average amplifies the corner-free component by 4.515625. The coefficient average reproduces the prescribed trace.
 
 [Graded chain](../References/Columns/graded.svg) · [Straight and row-dependent cuts](../References/Columns/straight.svg) · [Tolerance test](../References/Columns/limits.svg) · [Cubic reaction](../References/Columns/reacting.svg) · [Input radii](../References/Columns/amplitude.svg) · [Proof map](../References/Columns/proof.svg) · [Movement between rows](../References/Columns/movement.svg) · [Seven-page PDF](../References/Columns/columns.pdf?raw=1)
 
@@ -171,7 +176,7 @@ For Acceleration, Defects, Equilibration, Inexact and Interfaces, substitute the
   </a>
 </p>
 
-**Read from bottom to top.** The still, rotating SVGs, PDF, two HTML viewers and single-graph film include all 218 modules. The 752 inter-module links aggregate a subset of the 24,390 direct references. The graph has 2,619 theorem tips with source locations. The highlighted chain crosses 18 modules. Each connection groups references between two modules. The short branches ending in dots attach individual theorem records to the module that contains them. To inspect an actual sequence of proof steps, follow a [path through proof terms](../Supplements/Atlas/Paths.md).
+**Read from bottom to top.** The still, rotating SVGs, PDF, two HTML viewers and single-graph film include all 218 modules. The 752 inter-module links aggregate a subset of the 24,774 direct references. The graph has 2,657 theorem tips with source locations. The highlighted chain crosses 18 modules. Each connection groups references between two modules. The short branches ending in dots attach individual theorem records to the module that contains them. To inspect an actual sequence of proof steps, follow a [path through proof terms](../Supplements/Atlas/Paths.md).
 
 | View | Open | What it shows |
 |---|---|---|

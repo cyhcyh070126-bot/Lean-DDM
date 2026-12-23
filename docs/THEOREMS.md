@@ -1,5 +1,9 @@
 # Theorem register
 
+## A vertex preconditioner on reflected grids
+
+The [assembled form](../References/Interfaces/DualPrimal.lean#L814) uses two scalar multiples of one Schur form. The [minimum-energy lift](../References/Interfaces/DualPrimal.lean#L838) defines the coarse basis. The [partial solve](../References/Interfaces/DualPrimal.lean#L593) and [spectral identity](../References/Interfaces/DualPrimal.lean#L862) give the [refinement result](../References/Interfaces/DualPrimal.lean#L868) for every pair of resolutions with at least two intervals on each edge. See the [four figures and numerical checks](../References/Interfaces/Mesh.md).
+
 ## Comparison and interface spectra
 
 For nonnegative directed stencils, the [least path rank](../References/Columns/ColumnCut.lean#L1255) gives a comparison proof and [a criterion for bijectivity](../References/Columns/ColumnCut.lean#L1315). The [projection index](../References/Interfaces/Proofs.md) links the energy bounds, transfer, exclusion of Jordan chains and unit multiplicity identity. The [source comparison](../References/Interfaces/README.md#source-comparison) records the assumptions on the multiplier space.
@@ -8,7 +12,7 @@ For nonnegative directed stencils, the [least path rank](../References/Columns/C
 
 The [separate proof index](../References/Columns/Proofs.md) covers 71 results, including the [resistance bracket](../References/Columns/ColumnCut.lean#L714), [bounded response theorem](../References/Columns/ColumnCut.lean#L532), [existence and optimality](../References/Columns/ColumnCut.lean#L443) and [independent row cuts](../References/Columns/ColumnCut.lean#L555). See the [mathematical scope](../References/Columns/ColumnCut.md) before applying them.
 
-The [directed budget theorem](../References/Columns/ColumnCut.lean#L921) gives the least minimizing boundary. Its [finite-horizon version](../References/Columns/ColumnCut.lean#L1047) allows a different admissible cut at every step. [Order preservation](../References/Columns/ColumnCut.lean#L1099) gives attainment, and the [perturbation estimate](../References/Columns/ColumnCut.lean#L1148) separates overestimation and underestimation. The [scope review](Coverage.md) records outstanding implications by theory.
+The [directed budget theorem](../References/Columns/ColumnCut.lean#L921) gives the least minimizing boundary. Its [finite-horizon version](../References/Columns/ColumnCut.lean#L1047) allows a different admissible cut at every step. [Order preservation](../References/Columns/ColumnCut.lean#L1099) gives attainment, and the [perturbation estimate](../References/Columns/ColumnCut.lean#L1148) separates overestimation and underestimation. The [scope review](Coverage.md) groups each theorem by its assumptions and conclusion.
 
 ## Fixed reference iteration
 
@@ -69,7 +73,7 @@ The [residual-transfer chapter](../Supplements/Atlas/Transfer.md) checks a restr
 
 [From Schwarz to learned solvers](../Supplements/Atlas/README.md) covers the core and supplemental proofs. See [Changing the order of local solves](../Supplements/Atlas/VariableSweep.md) for a convergence criterion and [Why full and reduced GMRES disagree](../Supplements/Atlas/KrylovTrace.md) for the scope of a restriction identity. The earlier register below concerns the original core.
 
-This register preserves the original scope of the project. A family can contain both verified results and open tasks. Use the [declaration inventory](../Verification/TheoremInventory.json) to check a particular result and the [research log](PROGRESS.md) for its history. Give each individual claim a statement, hypotheses, sources and dependencies before attempting its proof.
+This register preserves the original scope of the project. The formal statements specify which members of each family are covered. Use the [declaration inventory](../Verification/TheoremInventory.json) to check a particular result and the [research log](PROGRESS.md) for its history. Give each individual claim a statement, hypotheses, sources and dependencies before attempting its proof.
 
 | Prefix | Family and targets |
 |---|---|
@@ -80,7 +84,7 @@ This register preserves the original scope of the project. A family can contain 
 | FE | Galerkin orthogonality, Céa's lemma, discrete well-posedness, SPD stiffness, static condensation, discrete harmonic extension and the DtN energy identity |
 | AS | Stable decompositions, energy projections, subspace correction error propagation, multiplicative contraction, Xu–Zikatanov identity, additive spectral bounds, condition numbers and PCG convergence |
 | OV | Classical alternating Schwarz convergence, overlap estimates, restricted additive Schwarz, coarse corrections and two-level and multilevel estimates |
-| NODD | Interface equivalence, DtN and NtD properties, floating nullspaces, D–N error matrix, admissible and optimal weights, N–N, Robin–Robin, dual FETI system and BDDC spectral bounds |
+| NODD | Interface equivalence, DtN and NtD properties, floating nullspaces, D–N error matrix, admissible and optimal weights, N–N, Robin–Robin, dual FETI system and Vertex BDDCl bounds |
 | OS | Robin transmission, modal factors, parameter optimization and multiple subdomains |
 | IE | Perturbed inverses, inexact recurrences, asymptotic bounds, summable and vanishing errors, contraction of approximate maps, fixed point bias and inexact local corrections |
 | ML | Traction bounds, interface Jacobian perturbations, hybrid convergence, multisubdomain error propagation, relaxation, consistency across grids, energy consistency and training losses with verifiable conditions |
@@ -129,7 +133,7 @@ q+\omega\|S_o^{-1}\|L_E<1.
 
 Verify invariance and completeness separately. Derivative estimates require precise domain, convexity, differentiability and norm assumptions. These perturbation arguments are research targets. Their inclusion here makes no claim about priority or formal completion.
 
-## Classical results and next statements
+## Classical results and their discrete forms
 
 The [source and code index](../References/ClassicIndex.md) lists 74 verified groups. Two complete derivations are particularly useful.
 

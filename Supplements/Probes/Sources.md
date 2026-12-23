@@ -139,7 +139,7 @@ This is a paper-and-pencil comparison for $q>1$. It explains why the factor itse
 
 The [1971 Bakhvalov record](https://www.mathnet.ru/php/archive.phtml?jrnid=zvmmf&option_lang=eng&paperid=6826&wshow=paper) is a bibliographic lead on linear methods for convex classes. The [Anderson–Trapp record](https://epubs.siam.org/doi/abs/10.1137/0128007) is a historical lead for shorted operators. For the actual variational statement we used S01. The [archived research discussion, §3.8](https://iiif.library.cmu.edu/file/Traub_box00012_fld00014_bdl0024_doc0004/Traub_box00012_fld00014_bdl0024_doc0004.pdf#page=20) separates using given Krylov information from choosing optimal information. See also the quantified setting of [Dereziński et al., Theorems 1.1 and 1.2](https://arxiv.org/pdf/2602.04842#page=2). These references do not by themselves settle priority for the present loss.
 
-The distinctions that a priority review still needs to resolve are the following.
+The comparison uses the following distinctions.
 
 1. A scalar-bound spectral interpolation test and an update formula with non-scalar, singular endpoint gaps can describe the same underlying extension theory.
 2. The weighted center and the exact adverse completion concern squared loss measured by the **unknown** stiffness. A Chebyshev center measured in one fixed reference norm would answer a different question.

@@ -21,4 +21,4 @@ Q(p)=\frac{\max(p-a,b-p)}{p+m},\qquad
 p_*=\frac{a+b}{2},\qquad Q(p_*)=\frac{b-a}{2m+a+b}.
 ```
 
-Left of the midpoint the second branch strictly decreases. To the right the first strictly increases. This is a unique minimizer for the entire rectangle of possible scalar pairs. The optimum for a fixed list of realized pairs can be different. The model still requires simultaneous diagonalization for an interpretation in terms of common modes. No assertion is made about an operator norm in an ill-conditioned basis.
+Left of the midpoint the second branch strictly decreases. To the right the first strictly increases. This is a unique minimizer for the entire rectangle of possible scalar pairs. The optimum for a fixed list of realized pairs can be different. The model assumes simultaneous diagonalization for an interpretation in terms of common modes. No assertion is made about an operator norm in an ill-conditioned basis.

@@ -1,6 +1,6 @@
 # Complementary projections in BDDC and FETI-DP
 
-[Lean statements](DualPrimal.lean) · [Proof dependencies](Proofs.md) · [Plate pair](interfaces.pdf?raw=1) · [Exact calculations](check.py) · [Source comparison](#source-comparison)
+[Vertex BDDC on reflected meshes](Mesh.md) · [Lean statements](DualPrimal.lean) · [Proof dependencies](Proofs.md) · [Plate pair](interfaces.pdf?raw=1) · [Exact calculations](check.py) · [Source comparison](#source-comparison)
 
 The two preconditioned operators act on different spaces. For complementary projections, every real root other than one has the same algebraic multiplicity in both characteristic polynomials. At one the difference of the algebraic multiplicities is exactly the difference of the dimensions. This last equality determines which space can have the larger unit eigenspace.
 
@@ -106,7 +106,7 @@ In the [linear comparison criterion](../Columns/ColumnCut.lean#L1325), a positiv
 | [Azimzadeh and Forsyth, Theorem 3.5](https://arxiv.org/pdf/1510.03928v4#page=6) and [Azimzadeh, Theorem 2.24](https://arxiv.org/pdf/1701.06951v4#page=10) | Weakly chained diagonal dominance. The Lean proof uses nonnegative weights and diagonal leakage and constructs the rank from a shortest walk. The linear equivalence does not imply necessity for increasing nonlinear reactions. |
 | [Mandel and Sousedík, Lemmas 4.1–4.2 and Theorems 4.1–4.2](https://arxiv.org/pdf/0708.4031v1#page=8) | The algebraic bounds and nonunit spectral correspondence are the targets. Part (b) of Theorem 4.2 also orders the unit multiplicities. The dimension balance states the precise condition for that ordering in the abstract model. |
 | [Sousedík and Mandel, Theorem 6.7](https://arxiv.org/pdf/0802.4328v3#page=17) | This comparison concerns BDD and FETI-1. It also excludes zero on the dual side. Those methods require a separate proof. |
-| [Mandel, Sousedík and Dohrmann, Theorems 14–15](https://arxiv.org/pdf/0712.3977v2#page=11) | Equivalence of implementations and bounds in terms of mesh parameters require additional structure. No mesh-independent estimate follows from this finite-dimensional proof alone. |
+| [Mandel, Sousedík and Dohrmann, Theorems 14–15](https://arxiv.org/pdf/0712.3977v2#page=11) | Equivalence of implementations and bounds in terms of mesh parameters require additional structure. The [reflected mesh calculation](Mesh.md#spectrum-and-refinement) uses proportional Schur forms to obtain an exact estimate. |
 
 ## Reproduction
 

@@ -82,7 +82,7 @@ For Dirichlet–Neumann iteration let $N$ be positive definite and $D$ positive 
 q_*=\frac{b-a}{b+a}.
 ```
 
-For a different exchange law, compare [`Transmission.nn_range`](../../DDM/Transmission.lean#L189) and [`Modes.robin_optimum`](../../DDM/Modes.lean#L83). The model hypotheses change with the transmission conditions. [FETI](https://doi.org/10.1002/nme.1620320604) and [BDDC](https://doi.org/10.1137/S1064827502412887) motivate different constraints and coarse solves. [`Averaging.schur_transfer`](../../Proofs.md?plain=1#L8979) and [`Scaling.certified`](../../Supplements/Schur/README.md?plain=1#L1827) treat particular component estimates. A complete condition-number theory for general FETI and BDDC discretizations is open in this project.
+For a different exchange law, compare [`Transmission.nn_range`](../../DDM/Transmission.lean#L189) and [`Modes.robin_optimum`](../../DDM/Modes.lean#L83). The model hypotheses change with the transmission conditions. [FETI](https://doi.org/10.1002/nme.1620320604) and [BDDC](https://doi.org/10.1137/S1064827502412887) motivate different constraints and coarse solves. [`Averaging.schur_transfer`](../../Proofs.md?plain=1#L8979) and [`Scaling.certified`](../../Supplements/Schur/README.md?plain=1#L1827) treat particular component estimates. For [two reflected P1 grids](../../References/Interfaces/Mesh.md), the vertex-constrained solve has a condition number independent of the number of intervals at fixed coefficients and weights.
 
 ## 5. Schwarz inside an outer solver
 

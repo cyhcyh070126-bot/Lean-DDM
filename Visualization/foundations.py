@@ -183,6 +183,28 @@ ROUTES = [
          "The transfer between complementary projections identifies eigenspaces. Semisimplicity gives the algebraic multiplicities."),
         ("DualPrimal.primal_dual", "Reverse the dual factors", "Kᴅ = S*SM M*",
          "Taking the adjoint reverses the factors and preserves multiplicities. The nonunit roots agree.")]),
+    ("Vertex BDDC · Partial assembly", [
+        ("DualPrimal.partial_solve", "Solve on the two squares", "x − y ∈ D",
+         "The copies of the edge share both endpoint values. The other trace nodes remain local."),
+        ("DualPrimal.average_solution", "Average the two traces", "t x + (1 − t)y",
+         "The average is the identity on coarse functions and a scalar on the corner-free space."),
+        ("DualPrimal.solve_and_average", "Identify the operator", "K = E Ã⁻¹ E* A",
+         "Positive local coefficients give a unique constrained solve for every assembled input."),
+        ("DualPrimal.mirror_bddc", "Obtain the spectrum", "dim D = n − 1",
+         "On reflected meshes with at least two intervals both endpoint and edge modes exist.")]),
+    ("Vertex BDDC · Refinement", [
+        ("DualPrimal.gain_excess", "Complete the square", "γ − 1 = ((a+b)t−a)²/(ab)",
+         "The excess is zero at the coefficient weight t = a/(a+b)."),
+        ("DualPrimal.gain_ge", "Order the two factors", "γ ≥ 1",
+         "Both diffusion coefficients are positive."),
+        ("DualPrimal.attained", "Attain both extremes", "κ = γ",
+         "The complementary spaces provide eigenvectors at both endpoints. The two endpoints may coincide."),
+        ("DualPrimal.mesh_ratio", "Count the modes", "2 + (n − 1) = n + 1",
+         "The edge of a reflected P1 square has two corners and n − 1 interior nodes."),
+        ("DualPrimal.mirror_bddc", "Check the realization", "K = E Ã⁻¹ E* A",
+         "The spectral ratio belongs to the solution of the partially assembled equations."),
+        ("DualPrimal.refinement_invariant", "Refine the mesh", "κₘ = κₙ",
+         "Fix the contrast and averaging weight and vary the number of intervals from two upwards.")]),
 ]
 
 

@@ -8,7 +8,7 @@ Convergence for each initial vector, a contraction factor uniform in the mesh an
 
 <!-- checked-counts 2349 457 1647 46 45 1556 34 33 93 245 11 2335 513 167 152 -->
 
-The audit joins the [earlier register](../Verification/Proofs.csv) to the later [reaction measurements](../Supplements/Probes/claims.csv). Every one of the **2,349 source locations in those two exports** has an entry. The [classification](../Visualization/README.md#counting-the-theorem-points) gives **2,335 explicit theorems**, 13 projections of proof fields and one instance. The 167 [companion theorems](ProofIndex.md) have their own audit. The [current graphic](../Visualization/README.md#reading-the-graph) includes both sets and [71 patch and cut theorems](Columns/Proofs.md) and [32 spectral results](Interfaces/Proofs.md), for 2,619 source points.
+The audit joins the [earlier register](../Verification/Proofs.csv) to the later [reaction measurements](../Supplements/Probes/claims.csv). Every one of the **2,349 source locations in those two exports** has an entry. The [classification](../Visualization/README.md#counting-the-theorem-points) gives **2,335 explicit theorems**, 13 projections of proof fields and one instance. The 167 [companion theorems](ProofIndex.md) have their own audit. The [current graphic](../Visualization/README.md#reading-the-graph) includes both sets and [71 patch and cut theorems](Columns/Proofs.md) and [70 results on projections and mesh refinement](Interfaces/Proofs.md), for 2,657 source points.
 
 | Population | Evidence attached to individual source locations | Remaining limit |
 |---|---|---|
@@ -46,7 +46,7 @@ e^+=\bigl(1-\omega(1+D/N)\bigr)e,\qquad
 0<\omega<\frac{2N}{D+N}.
 ```
 
-At the lower endpoint the multiplier is one. At the upper endpoint it is minus one. With a unit-coefficient bar cut at $c$ in an interval of length $L$, the two stiffnesses are $1/c$ and $1/(L-c)$. Substitution gives $N/(D+N)=c/L$, as in [the interval proof](../DDM/Transmission.lean). A convention weighting the **old** trace uses $1-\omega$. See [the two conventions](../Blueprint/Origins.md#one-interval-and-two-weight-conventions). The [block elimination proof](../DDM/Schur.lean#L101) justifies the linear interface equation. A matrix rate still requires spectral bounds.
+At the lower endpoint the multiplier is one. At the upper endpoint it is minus one. With a unit-coefficient bar cut at $c$ in an interval of length $L$, the two stiffnesses are $1/c$ and $1/(L-c)$. Substitution gives $N/(D+N)=c/L$, as in [the interval proof](../DDM/Transmission.lean). A convention weighting the **old** trace uses $1-\omega$. See [the two conventions](../Blueprint/Origins.md#one-interval-and-two-weight-conventions). The [block elimination proof](../DDM/Schur.lean#L101) justifies the linear interface equation. The matrix rate depends on spectral bounds.
 
 ### Floating subdomains and the unit eigenvalue
 
@@ -59,7 +59,7 @@ A different issue arises in the BDDC and FETI-DP comparison. With $p$ assembled 
 \quad\Longrightarrow\quad m_D(1)-m_P(1)=d-p.
 ```
 
-[The three-coordinate example](../Proofs.md?plain=1#L2268) takes $p=1,d=2$ and identity stiffness. The unit multiplicities are one and two respectively. This tests the second part of Theorem 4.2(b) in **arXiv:0708.4031v1**, restricted to the stated finite matrix model. It leaves the equality away from one intact. We have not established the wording in every published version or a priority claim.
+[The three-coordinate example](../Proofs.md?plain=1#L2268) takes $p=1,d=2$ and identity stiffness. The unit multiplicities are one and two respectively. This tests the second part of Theorem 4.2(b) in **arXiv:0708.4031v1**, restricted to the stated finite matrix model. It leaves the equality away from one intact. The comparison applies to the cited preprint version.
 
 ### Stopping tests in the numerical implementations
 

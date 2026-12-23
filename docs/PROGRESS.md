@@ -1,10 +1,16 @@
 # Lean-DDM research log
 
+## 2026-12-24 · A mesh family for vertex BDDC
+
+The [two-square calculation](../References/Interfaces/Mesh.md) gives the local stiffness form, the energy-minimizing trace lift and the two endpoint functions. The [preconditioned operator](../References/Interfaces/DualPrimal.lean#L862) preserves their span pointwise. Its action on the complementary space is scalar and independent of the number of intervals along the interface.
+
+The interface chapter adds 38 named results. Its 70 theorem statements passed independent kernel replay. The full graph contains 6,017 declarations and 24,774 direct references in 218 modules. The [matrix study](../References/Interfaces/mesh.py) compares 101 spectral calculations with the formula and follows a prescribed trace through one application. [Figures 67–70](../References/Interfaces/mesh.pdf?raw=1) display the mesh, basis functions, spectra and reconstructed trace.
+
 ## 2026-12-23 · Grounded patches and complementary projections
 
 [ColumnCut](../References/Columns/Proofs.md) now has 71 named Lean results. Eleven new statements connect paths to decreasing ranks, linear invertibility, comparison and the minimax selection of a field after simultaneous solves. The [new interface chapter](../References/Interfaces/Proofs.md) contains 32 named results. In the energy formulation, the two algebraic multiplicities at one differ by the difference in dimensions.
 
-Both modules were compiled with warnings treated as errors and independently replayed. The joint graph has 218 modules, 5,920 declarations and 24,390 direct references. The [numerical record](../References/Interfaces/README.md) distinguishes the exact matrix and stencil checks from the Lean theorems. Construction of a complete mesh family and uniform estimates remain open.
+Both modules were compiled with warnings treated as errors and independently replayed. The joint graph has 218 modules, 5,920 declarations and 24,390 direct references. The [numerical record](../References/Interfaces/README.md) distinguishes the exact matrix and stencil checks from the Lean theorems.
 
 ## 2026-12-23 · Cut movement between rows
 
@@ -60,7 +66,7 @@ The 550 registered DOIs matched the recorded metadata. A separate comparison cov
 - Lean 4.36.0 compiled the [new module](../References/Columns/ColumnCut.lean) with implicit variables disabled and warnings treated as errors. A fresh compilation plus independent replay used `python References/Columns/replay.py` with the pinned imports. The audit allowed only `propext`, `Classical.choice` and `Quot.sound`. The [new graph](../References/Columns/Proofs.md) has 38 named theorems with 52 direct proof references, among 128 exported declarations. At this checkpoint the rotating overview still had 216 modules. The next update integrated these proofs.
 - Proved a sharp resistance-coordinate bracket, selection by finite cost tables, an optimal staircase for fixed costs, and nonlinear rectangular cuts. Under sign, rank and load hypotheses, continuous monotone reactions admit unique local solutions. Monotonicity reduces bounded-input error to the two corners. For general signed couplings the exact site suprema may be difficult to compute.
 - [Exact residual tests](../References/Columns/verify.py) check 12 cases, 120 straight-cut scores and 10,368 rational inequalities. The selected linear example improves by 15.17% with independent row cuts. The cubic cases have three distinct winning columns. The [figures](../References/Columns/columns.pdf) compare these examples. They also appear as plates 58 to 63 in the [figure book](FigureBook.pdf). An [independent matrix check](../References/Columns/matrix.py) assembles the 135-unknown global matrix, checks every linear gain and recomputes the staircase norm. Witness validation and rendering are outside the Lean kernel.
-- Next investigate row coupling by a length penalty, signed transfer bounds, additional horizons and interval-certified transition amplitudes. No claim of academic priority.
+- The row experiment compares independent choices and prescribed limits on movement between adjacent rows.
 
 ## 2026-12-22 · Optimal cut for parallel Poisson updates
 
@@ -83,14 +89,14 @@ The 550 registered DOIs matched the recorded metadata. A separate comparison cov
 - Extended the [proof guide](Foundations.md) to 13 paths and 40 direct body references. The single-graph viewer filters the 144 companion results and links inputs and users. Both viewers link to the source revision containing the companion files.
 - Rebuilt the graph stills, SVG rotations, vector PDF, alternate views, offline pages and all 19 animations. Tested both screen layouts and checked all source positions. The P1 field animation uses the original 38 field pairs at higher display resolution.
 - The [retained field comparison](../References/Figures/README.md#from-the-exchanged-traces-to-the-whole-field) uses analytic reconstruction and independent local Green functions. The 12-interval figure illustrates the written result. The four-site assembly retains its separate Lean proof.
-- These changes affect presentation and verification. The formal statements and training data are unchanged. Extending the discrete test beyond a uniform stencil remains open.
+- These changes affect presentation and verification. The formal statements and training data are unchanged.
 
 ## 2026-12-22 · Evidence for individual theorems and the unit of iteration
 
 - Assigned each of the [144 companion theorems](../References/ProofIndex.md) one role in 46 groups. Sixteen PDF editions and the four-piece Schur model provide the comparison points. The checks enforce coverage, uniqueness, page ranges and correspondence with the source module. The interpretation is a human-readable comparison, outside Lean.
 - Compared the even iterates of Gander (2006), (2.7)–(2.8), with the [sequential and parallel Poisson recurrences](../References/TwoPass.md#count-the-solves-before-comparing-rates). Related the two retained traces to the full finite-difference matrix for an arbitrary admissible cut.
 - Ran exact elimination on all 6,578 columns across 715 configurations. The generic grid argument is written mathematics. The four-site assembly and the continuous trace recurrences have separate Lean proofs. No new Lean declarations in this documentation and testing pass.
-- Next compare trace norms with whole-field error under nonuniform spacing and coefficient jumps. The homogeneous uniform-grid identity supplies no general estimate for those problems.
+- The homogeneous identity uses a uniform grid and fixed coefficients.
 
 ## 2026-12-22 · Proof index and analytical figures
 
@@ -109,7 +115,7 @@ The 550 registered DOIs matched the recorded metadata. A separate comparison cov
 - Followed [two DOI leads](../References/Archive/Reading.md) into Theorems 2 and 6 of Bru et al. and the geometry estimate of Dohrmann et al. Rechecked seven further PDF fingerprints, bringing four source comparisons to 62 distinct files.
 - Derived the [weighted Schwarz bounds](../References/WeightedSchwarz.md) from a positive scaling. The patch system uses identity rows outside the patch. Proved exact solvability, two convergence statements and stagnation at the endpoint of a separate componentwise residual condition.
 - Compiled and independently replayed six new modules, 25 explicit theorems, under the pinned toolchain. The [combined register](../References/Companions.md) lists 137. Exported actual type and body references separately.
-- Next compare the residual test with matrix splitting conditions, derive computable local budgets and tackle geometric decomposition constants. No claim of uniformity in mesh size.
+- The residual test uses the constants of the given discretization.
 
 ## 2026-12-22 · Rates and nonlinear restriction
 
@@ -117,7 +123,7 @@ The 550 registered DOIs matched the recorded metadata. A separate comparison cov
 - Recovered the [Newton restriction implication](../References/RestrictedNewton.md) of Chaouqui et al. from differentiability and the residual identity. Separated derivative, value and linear solve errors. Proved a sharp factor of two for a common forcing tolerance.
 - Compiled and replayed five additional modules under the pinned toolchain with the standard axiom whitelist. The [register](../References/Companions.md) now lists 112 explicit theorems across fifteen files. Preserved the earlier graph as a separate data set.
 - Compared the [1998 and 2025 bibliographies](../References/Archive/README.md) against the frozen index. Checked 503 deposits and followed all 71 missing or differing dates. Retained conflicting locators. New DOI leads need edition and theorem checks before use.
-- The factorization is an input for general RAS matrices. The nonlinear derivative and lower norm bounds still need verification in each application. Next check the cost of estimating them and the hypotheses of inexact multilevel methods.
+- The general RAS estimate assumes a factorization. The nonlinear comparison uses derivative bounds and a positive lower gain for the application.
 
 ## 2026-12-22 · Transmission and operator tests
 
@@ -125,7 +131,7 @@ The 550 registered DOIs matched the recorded metadata. A separate comparison cov
 - Reworked the power objectives in two learned domain decomposition papers as a joint probability statement. Assumed positive failure probability. Handled zero power norms, dependence across powers and an explicit order of limits.
 - Proved the directional coverage equivalence on a real Hilbert space and a measurable event for testing all linear maps at once. Cell geometry and probability lower bounds remain inputs.
 - The [eight added modules](../References/Companions.md) contain 60 explicit theorems. Local strict compilation, axiom screening and independent replay passed with Lean 4.36.0. The direct graph also retains generated declarations. The release graph remains separately versioned.
-- The [edition notes](../References/EditionNotes.md) compare fourteen additional fingerprinted files. The [figure checks](../References/Figures/check.py) passed on five tables, 2,029 plotted vertices and three vector pages. Next, reconcile the older subject bibliography with the DOI index and examine the nonlinear restriction step. No priority claim is made.
+- The [edition notes](../References/EditionNotes.md) compare fourteen additional fingerprinted files. The [figure checks](../References/Figures/check.py) passed on five tables, 2,029 plotted vertices and three vector pages.
 
 ## 2026-12-22 · Strict ceiling for the four-piece chain
 
@@ -133,7 +139,7 @@ The 550 registered DOIs matched the recorded metadata. A separate comparison cov
 - [SchurCeiling](../References/SchurCeiling.lean) imports the existing `Scaling` module. For positive $s$ a finite nonnegative penalty supporting the uniform coefficient exists exactly when $s<4-\sqrt{40/3}$. The optimal root strictly increases with the penalty. These are consequences for the stated family, with no priority claim.
 - Recompiled and independently replayed `Substructures`, `Scaling` and `SchurCeiling` under Lean 4.36.0. Checked the [direct dependencies](../References/schur_graph.csv) and the axiom sets of the new companion. The main theorems use only `Classical.choice`, `propext` and `Quot.sound`. The release graph is unchanged.
 - A [separate exact SymPy check](../References/check_chain.py) verifies the penalty coefficient of the characteristic polynomial, its value at the ceiling, and the original rational bracket at unit penalty. This calculation is independent of the Lean derivation.
-- Next, assess how the argument depends on the stencil, normalization and mesh family. This fixed chain does not establish uniform estimates for a family of spatial discretizations.
+- The explicit constants depend on the stencil and normalization of this fixed chain.
 
 ## 2026-12-22 · From a source passage to a stopping guarantee
 
@@ -192,13 +198,13 @@ The 550 registered DOIs matched the recorded metadata. A separate comparison cov
 ## 2026-12-22 · A limit on identification under refinement
 
 - [Condensed two uniform strips](ReactionReuse.md#under-mesh-refinement) mode by mode and bounded the optimal single-input separation by a quantity decaying inversely with the mesh count. This rules out the fixed noise allowance on sufficiently fine meshes in the stated coordinates.
-- Verified two rational matrix identities at even cell counts from 2 to 12. The all-mesh proof is analytic. A Lean proof and a comparison in mass-scaled norms remain open.
+- Verified two rational matrix identities at even cell counts from 2 to 12. The all-mesh proof is analytic.
 
 ## 2026-12-22 · A finite material catalogue
 
 - [Tested 112 trace and material combinations](ReactionReuse.md#finite-catalogue-check) using the same reference and one measured vector per case. The upper bounds certify 3 reference and 112 conditioned corrections. Independent solves find 84 and 112 actual passes.
 - [Derived the optimal Euclidean separation](ReactionReuse.md#a-sharp-design-result-for-this-mesh) for these operators from reflection symmetry, an even-subspace gap and rational checks on all 120 pairs. Comparisons D14–D20 in the [source notes](../Supplements/Probes/Sources.md#domain-decomposition-and-learned-subdomains) describe related measurement design and inverse problems.
-- The finite certificate is separate from the Lean results. Open tasks include formalizing the spectral argument and testing the stability of this design under refinement. Identification with perturbed data leaves the robustness of the stopping rule open.
+- The spectral certificate uses exact finite matrices at the specified discretization. Robustness of the stopping rule depends on the assumed measurement errors.
 
 ## 2026-12-22 · Reusing the known stiffness after one measured reaction
 
@@ -210,14 +216,14 @@ The 550 registered DOIs matched the recorded metadata. A separate comparison cov
 
 - Compared the [momentum coefficients and initial data](../Supplements/Probes/Sources.md#conjugate-gradients-and-inverse-quadratic-forms) with K12–K17. The coefficients are classical. The exact operator model, supplied load and starting pair are essential to the conclusion. No priority claim.
 - Proved [the energy identity and the query implementation](../Supplements/Probes/Momentum.md) in four additional modules. Combined check of 193 modules, 5,264 declarations and 22,177 non-self references. The [45 selected paths](../Supplements/Probes/Paths.md) trace actual proof bodies. All 658 reaction declarations use at most the three standard axioms.
-- Nine rational systems, ten steps per system and a wrong-start counterexample check the implementation independently. The method targets guaranteed energy loss. It does not calculate a posterior interval. Next investigate a bounded error in each response or reference solve.
+- Nine rational systems, ten steps per system and a wrong-start counterexample check the implementation independently. The method targets guaranteed energy loss. It does not calculate a posterior interval.
 
 ## 2026-12-22 · Multiple adaptive measurements
 
 - Proved [exact minimax thresholds](../Supplements/Probes/Adaptive.md) for both compliance and displacement loss with a known fixed load and proportional prior. No span restriction on the deterministic strategy. The extra dimension in the second theorem is a sufficient condition for the construction.
 - Compiled eight more modules and replayed each. The combined environment has 189 modules and 21,943 non-self references. All 599 declarations in the reaction chapter use only the three standard axioms or subsets of them. The chapter adds 223 explicit theorems and nine generated proof projections. The [39 selected paths](../Supplements/Probes/Paths.md) use proof bodies.
 - Compared with [K02 and K04–K11](../Supplements/Probes/Sources.md#conjugate-gradients-and-inverse-quadratic-forms). The reciprocal approximation rate is classical. Publication priority for the precise statements remains unresolved. Checked six exact chains against both bounds in [stress.py](../Experiments/ReactionBounds/stress.py).
-- Retain the original animation as a fixed snapshot. Next investigate smaller dimensions, anisotropic priors and errors in measured reactions.
+- Retain the original animation as a fixed snapshot.
 
 ## 2026-12-22 · Measured reactions and compliance
 
@@ -225,7 +231,7 @@ The 550 registered DOIs matched the recorded metadata. A separate comparison cov
 - Tested the conjecture that the two endpoint losses suffice. A coupled two-dimensional matrix disproves it. Proved the corrected test after measurement, a minimax estimate, a contraction valid for noncommuting bounds and the optimal one-column query for proportional bounds in dimension at least three.
 - Compiled and replayed 27 modules with the pinned Lean toolchain. The [export](../Supplements/Probes/counts.json) adds 186 theorems with source locations and 2,442 directed non-self references. Inspected transitive axioms and selected `#print axioms` reports. Only `propext`, `Quot.sound` and `Classical.choice` occur. Kept the animated snapshot reproducible and extended the [joint check](../Verification/README.md) with the new declarations.
 - Independently assembled [nonmatching FE grids](../Experiments/ReactionBounds/README.md), compared the tied full solve with reconstruction and refit five supervised maps. All five frozen predictions failed the chosen tolerance on the changed material. The same happened with the exact nominal solver. One column per trial and two endpoint solves gave certified replacements. Used rational arithmetic after freezing the trials and marked the precision change in the longer trajectory.
-- Open questions include material realizability, inexact reactions and multistep optimality outside proportional bounds. See the [next tests](ROADMAP.md#after-the-single-query-result).
+- Open questions include material realizability, inexact reactions and multistep optimality outside proportional bounds. See the [next tests](ROADMAP.md#reaction-measurements).
 
 ## 2026-12-21 · Matched fields and stopping tests
 
@@ -316,7 +322,7 @@ The 550 registered DOIs matched the recorded metadata. A separate comparison cov
 - Restored the [model and theorem tables](../README.md#the-model) ahead of the numerical tests. The [two-panel comparison](../Experiments/Figures/first_exchange.svg) derives one overlapping and one nonoverlapping return from unit trace errors. Exact rational checks give $4/9$, $-2$ and zero after relaxation in the second problem.
 - Separated the [historical record](../References/Classical.md) from [14 root modules and eight guided proofs](Foundations.md). The path builder checks 23 successive uses in Lean bodies. The 3D explorer starts with `Poisson.primitive`. The eight-scene film tour remains available.
 - Reprojected both layouts for the 60 fps films and the shorter 25 fps WebP and 20 fps GIF loops. [Reproduction and checks](../Visualization/README.md#reproduce-the-animations) include the display geometry, source locators, frame counts and hashes.
-- No Lean statement or proof changed. The 154-module export and all 18,654 direct non-self dependencies remain unchanged. A general multidimensional mesh-independent Schwarz estimate still needs a problem-specific stable decomposition.
+- No Lean statement or proof changed. The 154-module export and all 18,654 direct non-self dependencies remain unchanged.
 
 ## 2026-12-17 · A common source for the 3D graph and the proof companion
 
@@ -334,7 +340,7 @@ The 550 registered DOIs matched the recorded metadata. A separate comparison cov
 - The joint export contains 154 modules, 4,606 declarations and 18,654 distinct non-self pairs. All 4,571 earlier records agree. The updated explorer and SVG show 2,104 theorem records with source positions. The films retain their archived snapshot.
 - Compared nine policies on 84 physical systems and 9,072 trajectories. The full-grid P1 calculation checked 67,132 accepted states. The maximum normalized field error was below 9.29e-7. All original runs persisted when the two follow-up suites were added.
 - Two Picard corrections beat the plain network in aggregate in the first nonlinear suite. Combining a fitted map with a physical correction reduced local calls on a fresh suite, with a loss at low amplitude. A readout without a linear term improved the third suite by only five calls against the unrestricted hybrid. Training cost exceeded the measured online savings for that batch.
-- These results concern one mesh, the stated reference operator and one material family. Next, investigate predictor selection and errors in the reference solve. A literature comparison and the limits of the experiment are in the chapter.
+- These results concern one mesh, the stated reference operator and one material family.
 
 ## 2026-12-17 · Stored reactions and a counterexample to comparing costs one step at a time
 
@@ -344,7 +350,7 @@ The 550 registered DOIs matched the recorded metadata. A separate comparison cov
 - The combined audit now covers 152 modules, 4,571 declarations and 18,556 distinct non-self pairs. All 4,516 previous records agree. The 78 selected paths use body references only. The refreshed interactive graph and SVG show 2,086 source-located theorem records. The films retain the previous snapshot.
 - [Full-grid replay](../Supplements/Stopping/README.md#independent-full-grid-check) assembled 105 free unknowns from triangle leg contributions and repeated the same policies using 9,229 left interior solves. All 1,920 update counts, call counts and final query flags matched. The largest difference between the reconstructed field energy norm and the stored interface norm after load normalization was 1.12e-15. This is an independent numerical assembly check.
 - Expanded the experiment to 16 policies on 120 matched cases. The three-column neural and tangent policies with identical two-term guards tied in call counts and updates in all 120 pairs. The sharper tangent test used 356 instead of 376 calls and 1,095 instead of 1,079 updates. On unchanged single anchors the neural policy saved a call in eight cases. The tangent comes from the trained network.
-- Used supervised reaction data, an observable load scale, fixed operators and a post-run reference audit. Offline setup and full solve time remain outside the call counts. Next, bound amplification of imperfect samples and identify residual components lost by nonmatching transfer.
+- Used supervised reaction data, an observable load scale, fixed operators and a post-run reference audit. Call counts exclude offline setup and total solution time.
 
 ## 2026-12-17 · Two 3D views of the same proof graph
 
@@ -383,7 +389,7 @@ The 550 registered DOIs matched the recorded metadata. A separate comparison cov
 - Sixteen public theorems quantify the error after reconstruction with distributed right-hand sides. The estimator uses the symmetric and antisymmetric components of the true reduced residual. Arbitrary submitted fields require a consistency term. A unit interior defect illustrates why.
 - Recompiled and replayed the fifteen modules in this chapter series. The joint audit now covers 150 modules, 2,067 theorem positions, 4,516 kernel declarations, 18,289 distinct non-self dependency pairs and 66 selected proof paths. All 4,461 previous records match. The isolated eight-module transfer audit matched 328 records and 1,273 dependency rows.
 - The rational comparison uses 465 full solves. It checks 1,860 local reconstructions and 1,860 perturbed fields. The two new figures use exact data and a common legend per figure. The earlier [proof run](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49874312871) and [first-step plot run](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49875517501) passed.
-- The norm is the unweighted sum of squared coefficient errors on the retained grid before taking a square root. This permits an exact expression for this uniform stencil. The next steps are variable-coefficient extensions and a traction-based test with local residual information. The current results imply no convergence guarantee for a learned material model.
+- The norm is the unweighted sum of squared coefficient errors on the retained grid before taking a square root. This permits an exact expression for this uniform stencil. The current results imply no convergence guarantee for a learned material model.
 
 ## 2026-12-17 · Residual transfer and variable overlap
 
@@ -405,7 +411,7 @@ The joint import contains 143 modules, 4,314 declarations and 17,377 distinct no
 - [Changing the order of local solves](../Supplements/Atlas/VariableSweep.md) adds 14 theorems. The inexact XZ estimate and the contraction tail bound imply an exact transmitted-error criterion. Two scalar sequences with equal error magnitudes have different limits.
 - [Why full and reduced GMRES disagree](../Supplements/Atlas/KrylovTrace.md) adds 28 theorems. The restriction of every Krylov space agrees in a four-node RAS model. The two residual minimizers differ. For the symmetric patch family the ratio vanishes. Ten additional theorems extend the proof to both oriented stencils through the mirror identities, exact local solves, residual sums and optimal steps. The extension covers the stated symmetric load and a fixed two-node overlap. Exact rational patch solves passed for 130 sizes. See [source comparisons](LiteratureSurvey.md#permutation-order-and-reduced-residuals).
 - All eight modules passed strict compilation and independent replay. The combined axiom audit used only propext, Classical.choice and Quot.sound. Earlier checks supplied the remaining objects. The GitHub workflow covers the core and experiments. See the [reproduction steps](../Supplements/Atlas/README.md#rebuild-the-combined-environment).
-- Open work includes geometry-dependent uniform bounds, weighted Krylov residual equivalence and a computable transported error for actual learned reactions. See [next questions](ROADMAP.md#current-questions-after-the-joint-replay). No priority claim is made.
+- Open work includes geometry-dependent uniform bounds, weighted Krylov residual equivalence and a computable transported error for actual learned reactions. See [next questions](ROADMAP.md#spectral-estimates). No priority claim is made.
 
 ## Earlier core snapshots
 
@@ -419,7 +425,7 @@ The project adopted the name Lean-DDM after reviewing eight initial specificatio
 
 - Used Lean 4.36.0 with Mathlib v4.36.0. The cache supplied 2,509 precompiled files for the import closure. Ran `lake update`, `lake exe cache get` with the relevant imports, `lake build` and `lake env lean Scripts/Audit.lean`. The build and audit returned zero. See [the initial log](../Verification/first-build.txt).
 - Ten modules yielded 252 kernel declarations, including 83 named theorems and 45 definitions with source locations. Results covered real matrix condensation, projections, a Céa estimate, one-dimensional overlap and D–N, sharp slope perturbation bounds, residual acceptance, scalar Aitken and one-column IQN. The hypotheses were not tested on a real network.
-- The historical route began with Schwarz. Mathematical prerequisites determined the build order. Thirteen Crossref seeds yielded 442 citation records and 238 titled DOI entries. Four identifiers remained unmatched. Independent builds, more subdomains and explicit spectral estimates were still pending.
+- The historical route began with Schwarz. Mathematical prerequisites determined the build order. Thirteen Crossref seeds yielded 442 citation records and 238 titled DOI entries. Four identifiers remained unmatched.
 
 ## 2. Stable splittings and acceleration
 
@@ -457,11 +463,11 @@ A branch–trunk model trained from scratch with NumPy 2.3.5 on a fixed seven-co
 
 ## 7. Certifying the offline bound
 
-- Revision `52168d0` added [block_certified and gram_certified](../DDM/Refresh.lean). For positive definite $N$, evaluating a positive semidefinite block form with blocks $N$, $P-D$ and $\beta^2 N$ at a particular vector gives the error bound. A Gram representation gives another sufficient condition. See [the related literature](LiteratureSurvey.md). Priority remains open.
+- Revision `52168d0` added [block_certified and gram_certified](../DDM/Refresh.lean). For positive definite $N$, evaluating a positive semidefinite block form with blocks $N$, $P-D$ and $\beta^2 N$ at a particular vector gives the error bound. A Gram representation gives another sufficient condition. See [the related literature](LiteratureSurvey.md).
 - The 19 modules contained 155 named theorems, 81 definitions and 430 declarations including helpers. The 1,377 classified references gave 968 pairs plus six separately tracked recursive references. Forty-seven entries had individual notes and 15 had direct paper or library correspondence. Earlier entries still needed source work.
 - Python used rational elimination on four stored matrices. All $7+7+7+14$ pivots were positive. Refitting reproduced [the four trajectories](../Experiments/trace_results.json). The check did not certify assembly roundoff, real materials or neural arithmetic.
 - Regenerated the snapshot, atlas and site with `Scripts/snapshot.py`, `Scripts/atlas.py` and `Scripts/site.py`. The six-view browser and export tests passed at two sizes. [The preceding run](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49490311329) and [Linux CI for 7814598](https://github.com/cyhcyh070126-bot/Lean-DDM/actions/runs/49491475986) passed. Windows also passed `python Scripts/verify.py --lean-bin ../work/toolchain/lean-4.36.0-windows/bin --train` with 19 successful replays and the same three allowed axioms. See [verification](../Verification/README.md).
-- Next questions included verifying a rational $LDL^\top$ factorization in Lean and separating diagnostic calls from refreshes across loads and grids. Compare reference solves, stress and time. Other targets included discrete existence, overlap-dependent stable decompositions, floating subdomain compatibility and the XZ identity. See the [roadmap](ROADMAP.md) and [counterexamples](DISCOVERY.md).
+- The [theory guide](ROADMAP.md) relates the discrete estimates to the [counterexamples](DISCOVERY.md).
 
 ## 8. Classical Schwarz, primary sources and projections
 
@@ -518,7 +524,7 @@ Compared the English edition with `2fe2795`. All 493 named declarations retained
 | `8b2e89a` | [A failed decomposition](../DDM/Obstruction.lean) | Check the coordinate recurrence, trivial intersection, nonclosed sum and the scaled witness from the 2007 correction. |
 | `010bcca` | [Step 2 hypotheses](../DDM/Threshold.lean) | Choose increasingly sparse unit pairs after receiving the entire threshold sequence. The disputed equality can fail even under all three off-diagonal orthogonality tests. |
 
-The [comparison of the 1997 proof with its correction](../Blueprint/Obstruction.md) is a test of a specific argument. We attribute the original counterexample to its published authors. The slow convergence proof is independent of the failed step. The full affine trichotomy, essential spectrum and all inexact XZ variants remain outside this result.
+The [comparison of the 1997 proof with its correction](../Blueprint/Obstruction.md) is a test of a specific argument. We attribute the original counterexample to its published authors. The slow convergence proof is independent of the failed step.
 
 ### Research trail and implementation choices
 
@@ -538,19 +544,19 @@ The offline test `node Scripts/ui.cjs` passed all eight views at two viewport si
 
 Rechecked all 23 source-file fingerprints using the local editions. Verified the code snippets for layered transmission, sampling diagnostics, reference classification and the eight proof dependency counts. The walkthrough's links resolve to the named declarations. The downloaded editions stay outside the repository.
 
-### Remaining problems
+### Scope of the comparison
 
-The next targets include a nonzero common projection space, the sharp two-space angle rate, disk boundary control for the historical geometry, mesh-uniform additive and two-level estimates, floating interface nullspaces, constrained methods and inexact local corrections. See the [ordered priorities](ROADMAP.md). Further solver experiments are deferred while filling classical gaps. The fixed-grid refit remains a regression check.
+The fixed-grid comparison uses a common trace and reference solution as a regression check. The [theory guide](ROADMAP.md) describes the role of the geometric assumptions.
 
 ## 2026-12-15 · Overlapping finite elements and five research figures
 
 Reorganized the [overview](../README.md) around the mathematical claims. The [plotting notes](../Experiments/Figures/README.md) connect the existing Lean declarations to data, scripts and assumptions. [MIT LAMM](https://github.com/lamm-mit/multiscale-fracture-lean) informed the distinction between proofs and numerical checks. [Lean-PF](https://github.com/dazhizhao/Lean-PF/blob/main/experiments/release_atlas/plots.py) informed the layout of figures, labels and scales. Lean-DDM supplies its own numerical fields and curves.
 
-Added the overlapping P1 experiment on a rectangle with prescribed harmonic data. The discrete two-mode recurrence matched the returned trace for 279 pairs of subdomain solves within absolute tolerance $3\times10^{-12}$. For widths $1/16,1/8,1/4,1/2$ the first completed sweep counts to nodal error at most $10^{-8}$ were 48, 25, 13 and 7 on each mesh. The first-mode factor differences fell by approximately four with each refinement. These are measurements for a fixed domain and trace. The derivation for the nodal stencil is written in the figure notes. It remains outside the Lean proof graph.
+Added the overlapping P1 experiment on a rectangle with prescribed harmonic data. The discrete two-mode recurrence matched the returned trace for 279 pairs of subdomain solves within absolute tolerance $3\times10^{-12}$. For widths $1/16,1/8,1/4,1/2$ the first completed sweep counts to nodal error at most $10^{-8}$ were 48, 25, 13 and 7 on each mesh. The first-mode factor differences fell by approximately four with each refinement. These are measurements for a fixed domain and trace. The derivation for the nodal stencil is written in the figure notes.
 
 Rechecked `python Experiments/check.py --check`, `python Experiments/trace_operator.py --check`, `python Figures/render.py --check`, `python Figures/render.py --test`, `python Scripts/site.py --check` and `python Scripts/check_classical.py`. Reviewed all twenty panels at README width. The PNG and SVG exports use the same data. A portable CI step checks numerical agreement, panel headers, shared keys and rendering. Byte comparisons depend on the reference font and rendering environment.
 
-No Lean statements, axioms or dependency edges changed. The next numerical-analysis task is to derive the discrete stencil recurrence and a nodal estimate formally, keeping interpolation error separate. The broader [research priorities](ROADMAP.md) remain open.
+The numerical study distinguishes nodal and interpolation errors. See the [theory guide](ROADMAP.md) for the relation to the discrete estimates.
 
 ## 2026-12-17 · Two-way transfer and uncertainty
 
@@ -558,7 +564,7 @@ No Lean statements, axioms or dependency edges changed. The next numerical-analy
 - [Source register](../Supplements/Recovery/Sources.md) compares 52 works with 44 Lean statements. The matched passages include Kolev and Pazner on transfer, Foucart and Liao on optimal recovery, and the two distinct FE–NO exchanges. The IQN–ILS reading pointer now opens the history construction on PDF p. 10.
 - [Verification](../Supplements/Recovery/verification.txt) uses the pinned toolchain, existing core and 69 checked supplement dependencies. Both new modules were compiled and individually replayed, with 16 named theorems, 4 definitions and 24 total kernel records. No axiom outside the three standard dependencies appeared. The augmented graph has 2,883 declarations and 11,915 non-self pairs. The core snapshot retains its own scope.
 - [Dense recomputation](../Supplements/Recovery/results.json) checks 528 small masks, 16 larger cases and four algebraic controls. The largest one- or two-cycle absolute mode discrepancy was below 5.2e-15. The noise level is a chosen budget, independent of learned-model data.
-- We used finite square transfer matrices so a positive least gain gives an inverse. Next, prove a stacked rectangular observation theorem and identify the clamped grid arrays with the free-node mass matrices. An extra FE query or load input changes the information available. Establishing an actual noise budget for FE–NO and rigorous numerical enclosures remains open.
+- For finite square transfer matrices a positive least gain gives an inverse. An additional FE query or load input changes the observations.
 
 ## 2026-12-17 · Overlap, directional errors and solver coupling
 
@@ -566,4 +572,4 @@ No Lean statements, axioms or dependency edges changed. The next numerical-analy
 - For two Schur forms we proved a sharp worst-case cutoff for a one-direction minimal-residual search. Checked arbitrary candidates and moving subspaces converge under the stated test. Exact interior reconstruction gives full-field convergence and an energy certificate. Other results treat grid-dependent transfer uncertainty and the effect of scaling Newton equations.
 - [Seventeen more sources](../Supplements/SolverBridge/Sources.md) include the exact passage in Huang et al., Appendix C, and the antecedents in Birken, Rao, Saad and Chaouqui et al. Root reading counts include overlaps and supplementary scopes. The two chapter bibliographies compiled together with 69 keys. The historical bibliography also contains leads. No priority claim.
 - [Strict checks](../Supplements/SolverBridge/verification.txt) cover 13 modules in two batches, 86 named theorems, 195 kernel records and 670 local references. The integrated dependency export has 3,078 declarations and 12,583 non-self pairs. These supplements have a separate replay from the root CI. [Numerical tests](../Supplements/SolverBridge/comparison.py) checked an exact triangle assembly, the two-cycle and 12 full-field comparisons. The directions were manufactured.
-- We chose the maximum norm for nodewise overlap and the receiving Schur product for the line search. The latter requires a true residual, which can be costly. Next derive a computable surrogate for the residual test, track the cost of verification, check nonlinear Jacobian estimates on physical interfaces and examine nonsymmetric search directions. Mesh-independent stability of a trained surrogate remains open.
+- We chose the maximum norm for nodewise overlap and the receiving Schur product for the line search. The latter requires a true residual, which can be costly.

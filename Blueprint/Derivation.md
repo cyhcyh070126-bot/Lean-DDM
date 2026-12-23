@@ -84,4 +84,4 @@ With a nonzero residual difference, scalar one-column IQN equals the residual se
 
 ## Applying the checks
 
-At a fixed mesh and load, assemble both outward reactions in common trace coordinates. Integrate predicted stresses against interface shape functions before comparing with nodal forces. Record true imbalance, accepted corrections, refreshes and wall time separately. An extrapolated Aitken or IQN candidate still needs its own acceptance check. These estimates do not bound pointwise peak stresses or cover general nonlinear, moving or nonmatching interfaces.
+At a fixed mesh and load, assemble both outward reactions in common trace coordinates. Integrate predicted stresses against interface shape functions before comparing with nodal forces. Record true imbalance, accepted corrections, refreshes and wall time separately. The acceptance test applies separately to each extrapolated Aitken or IQN candidate. These estimates do not bound pointwise peak stresses or cover general nonlinear, moving or nonmatching interfaces.

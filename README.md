@@ -1,14 +1,14 @@
 <h1 align="center">Lean-DDM</h1>
 
-<p align="center"><strong>Domain decomposition in Lean 4</strong><br>Convergence, interface residuals and reconstruction error</p>
+<p align="center"><strong>Domain decomposition in Lean 4</strong><br>Schwarz iteration, interface preconditioning and field reconstruction</p>
 
-A Schwarz iteration can produce a small change in displacement while the interface forces remain far from balance. In a [Poisson test](#learned-and-exact-reactions-on-the-same-mesh) with a learned subdomain reaction, two runs reached relative displacement increments below $10^{-8}$ at step 27. The relative force imbalance was **5.45%** when the solver used every prediction. Checking each prediction against a finite element (FE) reaction reduced it to $1.40\times10^{-8}$.
+Lean-DDM studies how interface data determine the accuracy and conditioning of domain decomposition methods. The [proofs](Proofs.md) cover Schwarz iteration, discrete interface operators and error bounds for fields reconstructed from subdomain solves. The [numerical studies](#numerical-experiments) compare the reconstructed fields with global finite element (FE) solutions.
 
-Lean-DDM studies when an interface measurement bounds the error in the reconstructed field. The [Lean proofs](Proofs.md) give stopping criteria for alternating Schwarz iteration and error bounds for exact and inexact interface solves. For overlapping subdomains, we determine [where to join the two local solutions](#optimal-reconstruction-after-two-parallel-updates) to minimize the maximum nodal error after two parallel updates.
+For nonoverlapping subdomains, the [vertex BDDC calculation](#vertex-bddc-under-mesh-refinement) gives an exact condition number on two reflected triangular meshes. With a coefficient ratio of 16, the condition number is **4.515625** under equal averaging and **1** under coefficient weighting at every resolution with at least two intervals per edge. A [separate spectral argument](#spectra-of-bddc-and-feti-dp) relates BDDC and FETI-DP through complementary projections.
 
-For nonoverlapping subdomains, the [primal and dual interface operators](#spectra-of-bddc-and-feti-dp) share their nonunit eigenvalues under complementary projections. The dimension of each space determines the difference in multiplicity at one.
+For overlapping subdomains, the [reconstruction criterion](#optimal-reconstruction-after-two-parallel-updates) determines where to join the local fields after two parallel exchanges. On a heterogeneous grid, allowing the cut to vary by row reduces the worst normalized error by **15.17%** relative to the best straight cut.
 
-The [numerical experiments](#numerical-experiments) compare each reconstruction with a global FE solution and measure how a neural operator's prediction of the subdomain reaction affects equilibrium.
+In a [Poisson test](#learned-and-exact-reactions-on-the-same-mesh) with a learned subdomain reaction, two runs reached relative displacement increments below $10^{-8}$ at step 27. The relative force imbalance was **5.45%** when the solver used every prediction. Checking each prediction against a finite element reaction reduced it to $1.40\times10^{-8}$.
 
 [Proof index](docs/Foundations.md) · [Numerical results](docs/Results.md) · [Figures](docs/FIGURES.md) · [Literature](docs/LiteratureSurvey.md) · [Reproduction](#reproduce-the-results)
 
@@ -22,7 +22,7 @@ The [numerical experiments](#numerical-experiments) compare each reconstruction 
     </picture>
   </a>
 </p>
-<p align="center"><em>Dependencies among 218 Lean modules. The dark path runs from Schur elimination to acceleration with previous interface updates. The 2,619 small points mark declarations with known source locations.</em></p>
+<p align="center"><em>Dependencies among 218 Lean modules. The dark path runs from Schur elimination to acceleration with previous interface updates. The 2,657 small points mark declarations with known source locations.</em></p>
 
 <p align="center">
   <a href="Visualization/proof-graph.html?raw=1"><strong>Interactive graph</strong></a> &nbsp;·&nbsp;
@@ -32,7 +32,7 @@ The [numerical experiments](#numerical-experiments) compare each reconstruction 
   <a href="docs/FIGURES.md">All figures</a>
 </p>
 
-The [figure book](docs/FigureBook.pdf?raw=1) contains 66 plates with links to the underlying calculations. Plates 12–14 compare trace and field errors, plates 15–22 compare FE reconstructions, and plates 58–64 show optimal cuts on graded chains and nonlinear grids. Plates 65–66 test graph connectivity and interface spectra.
+The [figure book](docs/FigureBook.pdf?raw=1) contains 70 plates with links to the underlying calculations. Plates 12–14 compare trace and field errors, plates 15–22 compare FE reconstructions, and plates 58–64 show optimal cuts on graded chains and nonlinear grids. Plates 65–66 test graph connectivity and interface spectra. Plates 67–70 follow vertex BDDC from the triangle mesh to the action of the preconditioned operator.
 
 <a id="the-model"></a>
 <a id="what-is-proved"></a>
@@ -133,6 +133,49 @@ On a finite patch, [invertibility](References/Columns/ColumnCut.lean#L1315) and 
 
 **Grounded and disconnected patches.** Each square represents an unknown. A path of four edges connects the marked interior site to the boundary in (a). Removing all edges around the orange block in (b) leaves a nonzero field with zero residual. Set the field to one on those 12 sites and zero elsewhere. The [exact stencil calculation](References/Interfaces/README.md#grounding-on-a-patch) checks every row. For continuous nondecreasing local reactions vanishing at zero, [the patch theorem](References/Columns/ColumnCut.lean#L1364) uses reachability as a sufficient condition together with nonnegative, trace-supported loads bounded by the pinned weights.
 
+## Vertex BDDC under mesh refinement
+
+How much of the conditioning comes from the mesh, and how much comes from averaging the two subdomain solutions? Two reflected squares give a case in which the effects can be separated exactly.
+
+Consider scalar diffusion with positive constants $a$ on the left and $b$ on the right. The outer vertical sides have zero Dirichlet data. The horizontal sides have zero flux. Each half has a reflected mesh of linear triangles with $n$ intervals per side. Balancing domain decomposition by constraints (BDDC) identifies the two endpoint values and keeps the interior trace nodes local during the auxiliary solve.
+
+![Reflected grids and the two shared corners of a partially assembled interface](References/Interfaces/assembly.svg)
+
+**Assembly for four intervals.** Five values describe the continuous edge. The two local copies have ten values before assembly. Identifying the two corners gives eight unknowns. Condensing the interior nodes on each square gives the [assembled Schur form](References/Interfaces/DualPrimal.lean#L814)
+
+```math
+S_\Gamma=aS+bS=(a+b)S,
+```
+
+where $S$ is the unit-coefficient form on either square. Reflection makes the two unscaled forms identical.
+
+![Lower and upper minimum-energy vertex functions](References/Interfaces/coarse.svg)
+
+**The two vertex functions.** Prescribing a unit value at one corner and zero at the other determines a unique [minimum-energy extension](References/Interfaces/DualPrimal.lean#L838). The square markers identify the unit values. The [coarse space](References/Interfaces/DualPrimal.lean#L564) has dimension two for every resolution. The [complementary space](References/Interfaces/DualPrimal.lean#L567) of traces vanishing at both corners has dimension $n-1$.
+
+Write a trace as $u=c+d$ with coarse component $c$ and corner-free component $d$. Let $t$ denote the weight on the left trace and $1-t$ the weight on the right. The [constrained equations](References/Interfaces/Mesh.md#the-constrained-solve) determine the action of the preconditioned operator $K_t$.
+
+```math
+K_tu=c+\gamma d,\qquad
+\gamma=(a+b)\left(\frac{t^2}{a}+\frac{(1-t)^2}{b}\right).
+```
+
+Both components occur when $n\ge 2$. The [exact spectral condition number](References/Interfaces/DualPrimal.lean#L862) follows from the two attained eigenvalues.
+
+```math
+\kappa(K_t)=1+\frac{((a+b)t-a)^2}{ab}.
+```
+
+![Spectral conditioning for six mesh sizes and a sweep of averaging weights](References/Interfaces/refinement.svg)
+
+**Refinement and coefficient contrast.** In (a), the number of intervals increases from 2 to 64. The [refinement theorem](References/Interfaces/DualPrimal.lean#L868) explains the horizontal lines. At fixed coefficients and weight, the ratio is independent of $n$. In (b), the coefficient ratio is 16 and the mesh has 16 intervals per side. The 41 circles come from independently assembled matrices. Across [101 comparisons](References/Interfaces/refinement.csv), the largest absolute eigenvalue discrepancy was $3.70\times10^{-13}$.
+
+![Separate coarse and fine trace components and the result of applying two averaging rules](References/Interfaces/correction.svg)
+
+**One application to a known trace.** With $a=1$ and $b=16$, equal weights preserve $c$ and multiply $d$ by $289/64=4.515625$. The [coefficient weight](References/Interfaces/DualPrimal.lean#L644) $t=1/17$ gives $K_tu=u$. Green circles coincide with the reference trace at all 17 nodes. This exact cancellation uses proportional local Schur forms. For general partitions the analysis depends on the energy of the averaging projection.
+
+[Derivation and sources](References/Interfaces/Mesh.md) · [Matrix calculations](References/Interfaces/mesh.py) · [Nodal values](References/Interfaces/correction.csv) · [Four vector figures](References/Interfaces/mesh.pdf?raw=1)
+
 ## Spectra of BDDC and FETI-DP
 
 Let $T$ map assembled traces into the energy space and let $L$ average local copies. Let $M$ measure jumps and $S$ lift them. Suppose $LT=I$, $MS=I$ and $TL+SM=I$. In the [finite-dimensional formulation](References/Interfaces/README.md#setting), adjoints use the energy inner product on the local space. The two preconditioned operators are
@@ -156,7 +199,7 @@ where $U$ is the assembled space and $W$ the multiplier space. In particular, th
 
 ![Shared roots at matched projections and the effect of changing the dual weight](References/Interfaces/spectra.svg)
 
-**Effect of the dual lift.** In (a), the two nonunit eigenvalues coincide for every one of the 32 stiffness ratios tested. The dashed line records the extra primal root at one. In (b), the stiffness ratio is eight. The dual lift varies while the primal averaging map stays fixed. Only the midpoint preserves complementarity. The [polynomial test](References/Interfaces/README.md#a-pair-of-local-interface-matrices) compares coefficients in exact arithmetic. A uniform estimate under mesh refinement still requires a bound on the energy norm of the projection.
+**Effect of the dual lift.** In (a), the two nonunit eigenvalues coincide for every one of the 32 stiffness ratios tested. The dashed line records the extra primal root at one. In (b), the stiffness ratio is eight. The dual lift varies while the primal averaging map stays fixed. Only the midpoint preserves complementarity. The [polynomial test](References/Interfaces/README.md#a-pair-of-local-interface-matrices) compares coefficients in exact arithmetic. For a family of general partitions, the projection estimate bounds the spectrum through the energy norm of the averaging map.
 
 ## Optimal reconstruction after two parallel updates
 
@@ -617,13 +660,13 @@ The [classical theory](References/Classical.md) begins with [Schwarz's alternati
 
 The [literature survey](docs/LiteratureSurvey.md) and [passage comparisons](References/ClaimAudit.md) distinguish the hypotheses in each source from those used in Lean.
 
-The [joint graph](Visualization/README.md#reading-the-graph) contains 5,920 declarations in 218 modules, including [24 root modules](docs/Foundations.md#root-modules). Its 24,390 direct references between distinct declarations give 752 directed pairs of distinct modules. Of the [2,619 source locations](Visualization/README.md#counting-the-theorem-points), 2,605 are explicit theorem declarations, 13 are projections of proof fields and one is an instance.
+The [joint graph](Visualization/README.md#reading-the-graph) contains 6,017 declarations in 218 modules, including [24 root modules](docs/Foundations.md#root-modules). Its 24,774 direct references between distinct declarations give 752 directed pairs of distinct modules. Of the [2,657 source locations](Visualization/README.md#counting-the-theorem-points), 2,643 are explicit theorem declarations, 13 are projections of proof fields and one is an instance.
 
-The [full explorer](Visualization/explorer.html?raw=1) distinguishes references in types from references in proofs. The [20 step-by-step proofs](docs/Foundations.md) and [90 proof paths](Supplements/Atlas/Paths.md) give shorter routes through the graph.
+The [full explorer](Visualization/explorer.html?raw=1) distinguishes references in types from references in proofs. The [22 step-by-step proofs](docs/Foundations.md) and [90 proof paths](Supplements/Atlas/Paths.md) give shorter routes through the graph.
 
-The [companion index](References/ProofIndex.md#how-to-read-the-evidence) classifies 167 theorems by their relation to the literature. Together with [71 results on grounded patches and column cuts](References/Columns/Proofs.md) and [32 on complementary projections](References/Interfaces/Proofs.md), these give 270 entries in the companion search.
+The [companion index](References/ProofIndex.md#how-to-read-the-evidence) classifies 167 theorems by their relation to the literature. Together with [71 results on grounded patches and column cuts](References/Columns/Proofs.md) and [70 on projections and vertex BDDC](References/Interfaces/Proofs.md), these give 308 entries in the companion search.
 
-The [edition notes](docs/LiteratureSurvey.md#editions-and-online-access) document source versions and access limits. The [historical cross-check](References/Archive/README.md) records gaps in the bibliography. The [research plan](docs/ROADMAP.md) lists open problems. We make no claim of priority for the formalized results.
+The [edition notes](docs/LiteratureSurvey.md#editions-and-online-access) document source versions and access limits. The [historical cross-check](References/Archive/README.md) records gaps in the bibliography. The [theory guide](docs/ROADMAP.md) identifies the geometric and algebraic assumptions for each application.
 
 The [numerical records](docs/Results.md), [proof review](docs/ScientificReview.md) and [figure checks](docs/FigureAudit.md) describe how we tested the computations against the mathematical results. The scope of the Lean proofs excludes the Python implementations, floating-point arithmetic and trained networks.
 
@@ -656,13 +699,14 @@ The [kernel checks](Verification/README.md) cover the core and the supplementary
 
 <a id="numerical-checks"></a>
 
-In a Python 3.13 virtual environment, the following commands check the exact matrix identities, reproduce the reaction study and compare the catalogue with its table and SVG.
+In a Python 3.13 virtual environment, the following commands check the exact matrix identities and reflected meshes, reproduce the reaction study and compare the catalogue with its table and SVG.
 
 ```sh
 python -m pip install -r Experiments/Figures/requirements.txt
 python -m pip install sympy==1.14.0 mpmath==1.3.0
 python References/check_chain.py
 python References/Interfaces/check.py
+python References/Interfaces/mesh.py
 python Experiments/ReactionBounds/study.py
 python Experiments/ReactionBounds/stress.py
 python Visualization/catalogue.py

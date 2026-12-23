@@ -90,3 +90,12 @@ The [common-mesh comparisons](FIGURES.md#common-mesh-comparisons) have a dedicat
 The [films and loops](FIGURES.md#proof-graphs), the stills and both HTML viewers use 218 modules. The finite element sweep animation shows solution fields on the original grid. The original [core atlas](../Visualization/Website/index.html) has a separate scope.
 
 Lean checks formal statements under their hypotheses. Plot reproduction, formula rendering and agreement with recorded runs are separate checks. None of these checks establishes research priority.
+
+## Reflected triangular meshes
+
+The [four pairs of panels](../References/Interfaces/mesh.pdf?raw=1) use the [assembled mesh data](../References/Interfaces/mesh.py). The grid and nodal comparison use 4 and 16 intervals, respectively. The two coarse functions use 12 intervals and one common scale. The [weight plot](../References/Interfaces/refinement.svg) distinguishes the analytical line from the matrix eigenvalues. For the trace comparison the reference and weighted values coincide to plotting precision. Hollow markers preserve the underlying reference line.
+
+```sh
+python References/Interfaces/mesh.py
+python References/Interfaces/draw_mesh.py
+```
