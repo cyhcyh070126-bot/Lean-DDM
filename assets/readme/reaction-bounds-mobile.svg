@@ -2499,7 +2499,7 @@ L 409.536 216.72
    </g>
    <g id="text_11">
     <!-- (a) -->
-    <g transform="translate(55.667063 33.696) scale(0.17 -0.17)">
+    <g transform="translate(55.667063 27.696) scale(0.17 -0.17)">
      <defs>
       <path id="TimesNewRomanPS-BoldMT-28" d="M 2056 4334 
 L 2056 4191 
@@ -2583,7 +2583,7 @@ z
    </g>
    <g id="text_12">
     <!-- Diffusivity on nonmatching P1 grids -->
-    <g transform="translate(120.000281 33.696) scale(0.17 -0.17)">
+    <g transform="translate(120.000281 27.696) scale(0.17 -0.17)">
      <defs>
       <path id="TimesNewRomanPSMT-44" d="M 109 0 
 L 109 116 
@@ -3448,7 +3448,7 @@ L 838.944 216.72
    </g>
    <g id="text_29">
     <!-- (b) -->
-    <g transform="translate(484.121469 33.696) scale(0.17 -0.17)">
+    <g transform="translate(484.121469 27.696) scale(0.17 -0.17)">
      <defs>
       <path id="TimesNewRomanPS-BoldMT-62" d="M 1347 4238 
 L 1347 2628 
@@ -3491,7 +3491,7 @@ z
    </g>
    <g id="text_30">
     <!-- Trace correction for seed 617 -->
-    <g transform="translate(574.157891 33.696) scale(0.17 -0.17)">
+    <g transform="translate(574.157891 27.696) scale(0.17 -0.17)">
      <defs>
       <path id="TimesNewRomanPSMT-36" d="M 2869 4325 
 L 2869 4209 
@@ -4281,7 +4281,7 @@ L 409.536 532.98
    </g>
    <g id="text_47">
     <!-- (c) -->
-    <g transform="translate(56.620656 349.956) scale(0.17 -0.17)">
+    <g transform="translate(56.620656 343.956) scale(0.17 -0.17)">
      <defs>
       <path id="TimesNewRomanPS-BoldMT-63" d="M 2600 753 
 L 2697 678 
@@ -4316,7 +4316,7 @@ z
    </g>
    <g id="text_48">
     <!-- Error bounds for five trials -->
-    <g transform="translate(153.399969 349.956) scale(0.17 -0.17)">
+    <g transform="translate(153.399969 343.956) scale(0.17 -0.17)">
      <defs>
       <path id="TimesNewRomanPSMT-62" d="M 984 2369 
 Q 1400 2947 1881 2947 
@@ -5018,7 +5018,7 @@ L 838.944 532.98
    </g>
    <g id="text_67">
     <!-- (d) -->
-    <g transform="translate(484.121469 349.956) scale(0.17 -0.17)">
+    <g transform="translate(484.121469 343.956) scale(0.17 -0.17)">
      <defs>
       <path id="TimesNewRomanPS-BoldMT-64" d="M 3056 4238 
 L 3056 875 
@@ -5064,7 +5064,7 @@ z
    </g>
    <g id="text_68">
     <!-- Repeated queries at updated centers -->
-    <g transform="translate(552.137578 349.956) scale(0.17 -0.17)">
+    <g transform="translate(552.137578 343.956) scale(0.17 -0.17)">
      <defs>
       <path id="TimesNewRomanPSMT-52" d="M 4325 0 
 L 3194 0 

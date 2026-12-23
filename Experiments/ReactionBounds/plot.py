@@ -128,7 +128,7 @@ def render(dest, preview=None):
     for ax, letter, name in zip(axs, "abcd", [
             "Diffusivity on nonmatching P1 grids", "Trace correction for seed 617",
             "Error bounds for five trials", "Repeated queries at updated centers"]):
-        paper.header(ax, letter, name, pad=18)
+        paper.header(ax, letter, name, pad=24)
     paper.finish(fig)
     renderer = fig.canvas.get_renderer()
     boxes = [ax.get_tightbbox(renderer) for ax in axs]

@@ -205,11 +205,11 @@ def fields():
         ax.set_yticklabels(["0","0.5","1"])
         ax.set_xticklabels(["0","0.5","1","1.5","2"])
         ax.tick_params(length=2.7, pad=2.8)
-        title(ax,letter,label)
+        title(ax,letter,label, 18)
 
     field([.065,.715,.398,.228],"a","Global FE solution",ref)
     ax = fig.add_axes([.566,.715,.405,.228])
-    title(ax,"b","Absolute trace error at update 27")
+    title(ax,"b","Absolute trace error at update 27", 18)
     ax.set_yscale("log")
     ax.set(xlim=(-.01,1.01), ylim=(1e-12, .15), xticks=[0,.25,.5,.75,1],
            yticks=10.**np.arange(-12,-1,3), xlabel=r"Interface coordinate")
@@ -227,12 +227,12 @@ def fields():
               facecolor="white",framealpha=1,edgecolor="none")
     for i, (v, e, label) in enumerate(zip(fields, errors, METHODS)):
         x0 = .051+i*.324
-        field([x0,.427,.277,.1585],"cde"[i],label,v)
+        field([x0,.434,.277,.1585],"cde"[i],label,v)
         peak, exponent = f"{e.max():.2e}".split("e")
         field([x0,.125,.277,.1585],"fgh"[i],
               r"Max. error  $"+peak+r"\times10^{"+str(int(exponent))+"}$",e,True)
     for y, cmap, norm, ticks, name in (
-            (.361, "viridis", field_scale, [0,.3,.6,.9,1.2], r"Field value"),
+            (.369, "viridis", field_scale, [0,.3,.6,.9,1.2], r"Field value"),
             (.055, "magma", error_scale, [1e-10,1e-7,1e-4,1e-1], "Absolute error")):
         cb = fig.colorbar(mpl.cm.ScalarMappable(norm,cmap),
                           cax=fig.add_axes([.276,y,.58,.014]),orientation="horizontal",ticks=ticks)
@@ -259,11 +259,11 @@ def tube_section(path):
     fig = plt.figure(figsize=(10.9, 8.45))
     headings = ("Tied FE reference", "FE–DeepONet", "Pointwise error")
     for i in range(3):
-        ax = fig.add_axes([.064+.325*i,.628,.248,.32])
+        ax = fig.add_axes([.064+.325*i,.621,.248,.32])
         ax.set(aspect="equal", xlim=(0,4.06), ylim=(0,4.06), xticks=range(5), yticks=range(5))
         ax.spines[["right","top"]].set_visible(False)
         ax.tick_params(pad=3, length=3)
-        title(ax, "abc"[i], headings[i])
+        title(ax, "abc"[i], headings[i], 16)
         ax.set_rasterization_zorder(0)
         cmap = "viridis" if i < 2 else "magma_r"
         norm = Normalize(0, 24 if i<2 else .18)
@@ -288,8 +288,8 @@ def tube_section(path):
                          r"Difference magnitude",labelpad=2)
     a = fig.add_axes([.092,.152,.365,.226])
     b = fig.add_axes([.604,.152,.367,.226])
-    title(a,"d","Fixed-point residual", 15)
-    title(b,"e","Interface displacement error", 15)
+    title(a,"d","Fixed-point residual", 20)
+    title(b,"e","Interface displacement error", 20)
     for ax in (a,b):
         ax.set(xlim=(-3,124), yscale="log", xticks=range(0,121,20), xlabel="Interface updates")
         ax.spines[["right","top"]].set_visible(False)

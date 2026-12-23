@@ -48,7 +48,11 @@ The [shared style](../Visualization/typography.py) sets text sizes relative to t
 
 To regenerate these figures, install the regular, italic, bold and bold italic faces of Times New Roman. The repository contains no font files. On machines without this family the in-memory numerical checks may use Liberation Serif or STIX General. The [checks on the published artwork](FigureAudit.md#numerical-figure-typography) inspect the actual SVG and PDF files.
 
-At viewport widths up to 620 pixels the README stacks panels vertically in four figures. [Prediction and fallback](../assets/readme/reaction-check-mobile.svg) · [First exchange](../assets/readme/first-exchange-mobile.svg) · [Reaction bounds](../assets/readme/reaction-bounds-mobile.svg) · [Material comparison](../assets/readme/material-catalogue-mobile.svg). The [layout script](../Visualization/mobile_figures.py) reuses the original SVG paths. It repeats the material column beside both halves of the table. Run `python Visualization/mobile_figures.py --write` after updating those figures and omit `--write` to check the saved layouts.
+At viewport widths up to 620 pixels the README rearranges six figures for narrow screens. The [Poisson comparison](../assets/readme/comparison-mobile.png) pairs the global and reconstructed fields above each error plot. The [Poisson script](../Visualization/poisson_figures.py) draws both layouts from the same snapshots.
+
+[Prediction and fallback](../assets/readme/reaction-check-mobile.svg) · [First exchange](../assets/readme/first-exchange-mobile.svg) · [Reaction bounds](../assets/readme/reaction-bounds-mobile.svg) · [Material comparison](../assets/readme/material-catalogue-mobile.svg) · [Tube section](../assets/readme/tube-section-mobile.svg)
+
+The [layout script](../Visualization/mobile_figures.py) reuses the original SVG paths for these five figures. It repeats the material column beside both halves of the table. Run `python Visualization/mobile_figures.py --write` after updating those five SVGs and omit `--write` to check the saved layouts.
 
 ## Common-mesh comparisons
 
@@ -70,7 +74,7 @@ python Visualization/poisson_figures.py
 python Visualization/poisson_figures.py --out build/poisson --pdf
 ```
 
-The first command runs the numerical and layout checks. The second exports eight 600 dpi PNGs and a print edition with searchable captions. The PDF uses raster layers for the dense mesh and shaded fields. The line plots and labels retain vector geometry. Use `--check-pixels` for an exact comparison with the stored PNGs on a matching rendering stack. Differences in fonts or rendering libraries can affect pixels.
+The first command runs the numerical and layout checks. The second exports eight 600 dpi PNGs, a 300 dpi phone layout for the three-method comparison and an eight-page print edition with searchable captions. The PDF uses raster layers for the dense mesh and shaded fields. The line plots and labels retain vector geometry. Use `--check-pixels` for an exact comparison with the stored PNGs on a matching rendering stack. Differences in fonts or rendering libraries can affect pixels.
 
 ## Material catalogue
 

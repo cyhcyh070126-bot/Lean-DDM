@@ -190,7 +190,7 @@ def decisions():
     return sample,np.asarray(ratio)
 
 def label(ax,i,name=""):
-    tf.title(ax,chr(97+i),name,height=15)
+    tf.title(ax,chr(97+i),name,height=20)
 
 
 def surface(ax,mesh,data,scale=FIELD,cmap="viridis",detail=False):
@@ -248,9 +248,13 @@ def reference(mesh,ref):
     return fig
 
 
+METHODS = ("Schwarz", "Dirichlet–Neumann", "Robin–Robin")
+SWEEPS = (24, 27, 11)
+
+
 def grid9():
-    fig,grid = plt.subplots(3,3,figsize=(12.3,8.65))
-    fig.subplots_adjust(.094,.193,.985,.932,wspace=.28,hspace=.53)
+    fig,grid = plt.subplots(3,3,figsize=(12.3,9.08))
+    fig.subplots_adjust(.094,.193,.985,.927,wspace=.28,hspace=.63)
     return fig,grid
 
 
@@ -258,9 +262,9 @@ def comparison(mesh,ref,arrays,neural=False):
     fig,grid = grid9()
     err = LogNorm(1e-10,.1) if neural else Normalize(0,10)
     for i,values in enumerate(arrays):
-        row_label = tf.METHODS[i] if neural else ["Schwarz","D–N","Robin–Robin"][i]
+        row_label = tf.METHODS[i] if neural else ("Schwarz", "D–N", "Robin–Robin")[i]
         grid[i,0].set_ylabel(row_label,labelpad=8)
-        k = 27 if neural else [24,27,11][i]
+        k = 27 if neural else SWEEPS[i]
         delta = abs(values-ref)
         titles = ["Global FE",f"After {k} updates" if neural else f"After {k} sweeps","Absolute error"]
         for j,ax in enumerate(grid[i]):
@@ -273,6 +277,34 @@ def comparison(mesh,ref,arrays,neural=False):
     ticks = [1e-10,1e-7,1e-4,.1] if neural else range(0,11,2)
     desc = "Absolute error"
     bar(fig,[.746,.10,.211,.017],err,desc,ticks,"magma")
+    return fig
+
+
+def narrow_comparison(mesh, ref, arrays):
+    """Pair the two fields on phones and place the error below them, next to both scales."""
+    width, step = 7.2, 5.55
+    height = step*len(METHODS)
+    fig = plt.figure(figsize=(width, height))
+    err = Normalize(0, 10)
+    for i, (method, k, values) in enumerate(zip(METHODS, SWEEPS, arrays, strict=True)):
+        top = step*i
+        fig.text(.5, 1-(top+.26)/height, method, ha="center", va="center",
+                 fontsize=18, weight="bold")
+        for j, (x, offset, title, data) in enumerate([
+                (.093, 1.11, "Global FE", ref),
+                (.595, 1.11, f"After {k} sweeps", values),
+                (.093, 3.55, "Absolute error", abs(values-ref)*1e9)]):
+            h = .365*width/2
+            ax = fig.add_axes([x, 1-(top+offset+h)/height, .365, h/height])
+            label(ax, 3*i+j, title)
+            if j == 2:
+                surface(ax, mesh, data, err, "magma")
+            else:
+                surface(ax, mesh, data)
+        bar(fig, [.595, 1-(top+3.33)/height, .365, .10/height],
+            FIELD, "Field value", [0, .3, .6, .9, 1.2])
+        bar(fig, [.595, 1-(top+4.58)/height, .365, .10/height],
+            err, "Absolute error", range(0, 11, 2), "magma")
     return fig
 
 
@@ -456,13 +488,16 @@ def guards(sample,ratio):
     return fig
 
 
-def figures():
+def figures(*, with_mobile=False):
     groups = check_modes()
     mesh,ref,learned,D,g,fields,pairs,traces,pred,meas = solve_mesh(groups)
     sample,ratio = decisions()
     print("714 Poisson sweeps, 62 assembled reconstructions, 504 reaction records and 29 decisions checked.")
     yield "reference", reference(mesh,ref)
-    yield "comparison", comparison(mesh,ref,[fields[i,k] for i,k in enumerate([24,27,11])])
+    snapshots = [fields[i,k] for i,k in enumerate(SWEEPS)]
+    yield "comparison", comparison(mesh,ref,snapshots)
+    if with_mobile:
+        yield "comparison-mobile", narrow_comparison(mesh, ref, snapshots)
     yield "schwarz", schwarz(mesh,pairs,fields)
     yield "transmission", transmission(mesh,D,g,fields,traces)
     yield "rates", rates(groups,pred,meas)
@@ -479,7 +514,18 @@ def check_layout(fig,name):
         if hasattr(ax,"header"):
             h,t = [v.get_window_extent(renderer) for v in ax.header]
             assert not h.overlaps(t),(name,ax.header[1].get_text())
+            # Measure the gap to visible y ticks at the same scale as check_panels.cjs.
+            lo, hi = sorted(ax.get_ylim())
+            labels = [tick.label1 for tick in ax.yaxis.get_major_ticks() if lo <= tick.get_loc() <= hi]
+            for label_artist in [ax.yaxis.label, *labels]:
+                if not label_artist.get_visible() or not label_artist.get_text():
+                    continue
+                b = label_artist.get_window_extent(renderer)
+                gap = max(h.x0-b.x1, b.x0-h.x1, h.y0-b.y1, b.y0-h.y1)
+                assert gap*1080/fig.bbox.width >= 12, (name, ax.header[0].get_text(), gap)
         boxes.append(box)
+    if name == "comparison-mobile":
+        boxes.extend(t.get_window_extent(renderer) for t in fig.texts)
     boxes.extend(lg.get_window_extent(renderer) for lg in fig.legends)
     for i,box in enumerate(boxes):
         assert box.x0>0 and box.y0>0 and box.x1<fig.bbox.width and box.y1<fig.bbox.height, (name,i,box)
@@ -601,14 +647,16 @@ def main():
 
 
 def output(args,book):
-    for name,fig in figures():
-        tf.paper.finish(fig, data_colors=(tf.BLUE, tf.RUST, tf.GREEN, COL[0]))
+    for name,fig in figures(with_mobile=True):
+        mobile = name.endswith("-mobile")
+        tf.paper.finish(fig, data_colors=(tf.BLUE, tf.RUST, tf.GREEN, COL[0]),
+                        nominal_width=fig.get_figwidth() if mobile else 12)
         check_layout(fig,name)
         if args.out or args.check_pixels:
             from PIL import Image
             target = name+".png"
             data = io.BytesIO()
-            fig.savefig(data,format="png",dpi=600)
+            fig.savefig(data,format="png",dpi=300 if mobile else 600)
             if args.check_pixels:
                 data.seek(0)
                 with Image.open(data) as a, Image.open(tf.ROOT/"assets/readme"/target) as b:
@@ -618,7 +666,7 @@ def output(args,book):
                         assert a.crop(rect).tobytes()==b.crop(rect).tobytes(), (name,rect)
             if args.out:
                 (args.out/target).write_bytes(data.getvalue())
-            if args.pdf:
+            if args.pdf and not mobile:
                 print_page(book,fig,name)
         plt.close(fig)
         print(name,"OK",flush=True)

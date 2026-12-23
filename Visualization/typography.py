@@ -47,9 +47,9 @@ def configure(*, export=False):
     })
 
 
-def size(fig, points):
-    """Point size at a common nominal width of 12 inches."""
-    return points*fig.get_figwidth()/12
+def size(fig, points, nominal_width=12):
+    """Scale the type to the intended display width of the plate."""
+    return points*fig.get_figwidth()/nominal_width
 
 
 def header(ax, letter, text, pad=11):
@@ -63,35 +63,38 @@ def header(ax, letter, text, pad=11):
     ax.header = tag, name
 
 
-def style_axes(fig):
+def style_axes(fig, nominal_width=12):
     """Normalize typographic roles after adding all axes and colorbars."""
+    def scaled(points):
+        return size(fig, points, nominal_width)
+
     # Apply after plot-specific styles. Never recolor the data artists or grid.
     for ax in fig.axes:
         ax.tick_params(axis="both", which="both", colors=INK)
-        ax.tick_params(axis="both", which="major", width=size(fig, 1.1))
+        ax.tick_params(axis="both", which="major", width=scaled(1.1))
         for spine in ax.spines.values():
             spine.set_edgecolor(INK)
-            spine.set_linewidth(max(spine.get_linewidth(), size(fig, 1.2)))
+            spine.set_linewidth(max(spine.get_linewidth(), scaled(1.2)))
         for axis in (ax.xaxis, ax.yaxis):
             check_label(axis.get_label_text(), f"{axis.axis_name} axis")
             axis.label.set_color(INK)
             axis.get_offset_text().set_color(INK)
-            axis.label.set_fontsize(size(fig,LABEL))
-            axis.get_offset_text().set_fontsize(size(fig,TICK))
+            axis.label.set_fontsize(scaled(LABEL))
+            axis.get_offset_text().set_fontsize(scaled(TICK))
             for tick in axis.get_ticklabels():
-                tick.set_fontsize(size(fig,TICK))
+                tick.set_fontsize(scaled(TICK))
         if hasattr(ax,"header"):
             for text in ax.header:
-                text.set_fontsize(size(fig,HEADING))
+                text.set_fontsize(scaled(HEADING))
     legends = [*fig.legends, *(ax.get_legend() for ax in fig.axes if ax.get_legend())]
     for leg in legends:
         for text in leg.get_texts():
-            text.set_fontsize(size(fig,KEY))
+            text.set_fontsize(scaled(KEY))
 
 
-def finish(fig, *, data_colors=()):
+def finish(fig, *, data_colors=(), nominal_width=12):
     """Style the axes and distinguish series annotations from structural text."""
-    style_axes(fig)
+    style_axes(fig, nominal_width)
     # Only in-panel data labels can inherit a series color. A tick or heading
     # stays black even when its text is the same number as a plotted value.
     palette = {mpl.colors.to_hex(c) for c in data_colors}

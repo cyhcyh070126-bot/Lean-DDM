@@ -43,6 +43,7 @@ function center(file, i, tag, axes) {
 }
 
 async function main() {
+  const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
   const files = fs.readFileSync(path.join(__dirname, "plates.txt"), "utf8")
     .split(/\r?\n/).map(line => line.split("|")[0]).filter(name => name.endsWith(".svg"));
   const browser = await chromium.launch({headless: true});
@@ -68,6 +69,12 @@ async function main() {
           assert(item.left >= 0 && item.right <= frame.right && item.top >= 0, context);
           for (const other of text) {
             if (other === item) continue;
+            if (item === tag && readme.includes(file)) {
+              // Leave a gutter even when the top tick technically clears the label.
+              const gap = Math.max(item.left-other.right, other.left-item.right,
+                                   item.top-other.bottom, other.top-item.bottom);
+              assert(gap >= 12, context + " too close to " + other.value + " at 1080 px");
+            }
             assert(item.left >= other.right || item.right <= other.left ||
                    item.top >= other.bottom || item.bottom <= other.top,
                    context + " overlaps " + other.value);

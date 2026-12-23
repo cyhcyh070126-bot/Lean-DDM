@@ -392,9 +392,16 @@ The squared energy error of $y$ is $(y-A^{-1}f)^\top A(y-A^{-1}f)$. The guarante
 
 The first comparison uses a [Poisson problem](Proofs.md#one-poisson-problem-on-a-common-mesh) on 4,096 linear triangles. Each method starts from zero interface data. We report the first sweep at which the maximum absolute nodal error relative to a global FE solution is at most $10^{-8}$.
 
-[![Global FE solution, reconstructed solution and absolute error for overlapping Schwarz, Dirichlet–Neumann and Robin–Robin on the same mesh.](assets/readme/comparison.png)](assets/readme/poisson-figures.pdf?raw=1)
+<p align="center">
+  <a href="assets/readme/poisson-figures.pdf?raw=1">
+    <picture>
+      <source media="(max-width: 620px)" type="image/png" srcset="assets/readme/comparison-mobile.png">
+      <img src="assets/readme/comparison.png" alt="Global FE solution, reconstructed solution and absolute error for overlapping Schwarz, Dirichlet–Neumann and Robin–Robin on the same mesh.">
+    </picture>
+  </a>
+</p>
 
-**Poisson solutions on a common mesh.** The first two columns share a color scale. The last column interpolates absolute nodal errors in units of $10^{-9}$. Schwarz, Dirichlet–Neumann and Robin–Robin require 24, 27 and 11 sweeps, respectively.
+**Poisson solutions on a common mesh.** The global and reconstructed fields share a color scale. Panels (c), (f) and (i) show interpolated absolute nodal errors in units of $10^{-9}$. Schwarz, Dirichlet–Neumann and Robin–Robin require 24, 27 and 11 sweeps, respectively.
 
 Adding [vertical mode 15](Proofs.md#dependence-of-sweep-counts-on-the-test-problem) increases the Robin count to 61 at the same impedance. The other two counts remain unchanged. Work per sweep differs across methods.
 
@@ -492,7 +499,14 @@ Independent FE solves confirmed that 84 of the 112 reference corrections met the
 
 The three-dimensional test uses the [quarter-tube model of Wang, Gupta, Ruan and Goswami (2026), Section 3.4](https://arxiv.org/html/2606.08796v2#S3.SS4). The [published DeepONet checkpoint](Supplements/Refinement/README.md#network-and-finite-element-models-for-the-tube) predicts the inner displacement field. Differentiation gives the strain, and the elastic law gives the stress. The outer FE solver receives the opposite integrated traction.
 
-[![Tube cross sections, displacement differences and convergence histories for relaxation and IQN-ILS.](assets/readme/tube-section.svg)](docs/Results.md#a-three-dimensional-tube)
+<p align="center">
+  <a href="docs/Results.md#a-three-dimensional-tube">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="assets/readme/tube-section-mobile.svg">
+      <img src="assets/readme/tube-section.svg" alt="Tube cross sections, displacement differences and convergence histories for relaxation and IQN-ILS.">
+    </picture>
+  </a>
+</p>
 
 **Displacement and convergence.** At $z=2$, panels (a) and (b) show $10^3\lVert u\rVert_2$ on a common scale. Panel (c) shows $10^3\lVert u-u_{\mathrm{FE}}\rVert_2$. IQN-ILS reduces the iteration count from 118 to 24. Both runs retain a relative trace error of 2.094% and an FE force imbalance of 23.16% at termination.
 
