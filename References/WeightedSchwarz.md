@@ -30,7 +30,7 @@ With $\epsilon=0$ the estimates recover convergence for the exact coordinate blo
 
 ## Failure of contraction at equality
 
-If the upper row ratio is attained in every row with the same sign pattern, take $`Aw=(1-\mu)\operatorname{diag}(|a_{ii}|)w`$. On a patch solve for the new error with right side $`(1-\mu)|a_{ii}|x_i`$ on selected rows and prescribed old values elsewhere. This fixed local rule meets the residual allowance for every envelope at $\epsilon=1-\mu$. By uniqueness it fixes $w$ on every patch, so every additive blend and every successive traversal fixes $w$ too.
+If the upper row ratio is attained in every row with the same sign pattern, take $`Aw=(1-\mu)\mathrm{diag}(|a_{ii}|)w`$. On a patch solve for the new error with right side $`(1-\mu)|a_{ii}|x_i`$ on selected rows and prescribed old values elsewhere. This fixed local rule meets the residual allowance for every envelope at $\epsilon=1-\mu$. By uniqueness it fixes $w$ on every patch, so every additive blend and every successive traversal fixes $w$ too.
 
 A two-site example has unit diagonal and off-diagonal entries $-\mu$, with $0\le\mu<1$ and $w=(1,1)$. This is an obstruction at the endpoint for this class of residual tests. A nonzero allowance at the endpoint need not obstruct a particular solver.
 
@@ -63,7 +63,7 @@ The Lean definition `blend` starts at the expanded formula. The componentwise re
 | Sweep | [multiplicative](WeightedSweep.lean#L36) permits repeated visits. [additive](WeightedSweep.lean#L46) checks damping at each site. |
 | Limit | [powers and limit](SchwarzRate.lean#L15) propagate a geometric bound and prove convergence to zero. The next two theorems apply them to fixed admissible patch maps. |
 | H-matrix conclusion | [full](HSchwarz.lean#L42) constructs exact patch maps, proves global and patch bijectivity, and obtains both limits for every initial error. Each site has a finite nonempty set of incident patches. The sequential list covers all sites. |
-| Endpoint | [obstruction](SchwarzEndpoint.lean#L63) supplies a stationary positive mode. [sharp](SchwarzEndpoint.lean#L75) constructs a two-site witness for every allowed row ratio. |
+| Endpoint | [obstruction](SchwarzEndpoint.lean#L62) supplies a stationary positive mode. [sharp](SchwarzEndpoint.lean#L74) constructs a two-site witness for every allowed row ratio. |
 
 The two-site residual allowance uses $w=(1,1)$, a valid weight vector rather than the particular normalization obtained by applying the inverse comparison matrix to the ones vector. The endpoint rule prescribes a right side using the incoming error. It is a mathematical test of the estimate. Computing that right side in a solver would require additional information.
 

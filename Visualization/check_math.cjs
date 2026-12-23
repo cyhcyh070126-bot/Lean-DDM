@@ -43,6 +43,11 @@ function check(file, source) {
     if (body !== undefined && /\\[ \t]*\r?\n/.test(value)) {
       fail(line, "avoid a trailing backslash in GitHub math or specify row spacing");
     }
+    // GitHub can emit <math-renderer> and then reject the command in the client.
+    // Local MathJax accepts both the ordinary and starred forms.
+    if (/\\operatorname(?![A-Za-z])/.test(value)) {
+      fail(line, "GitHub rejects operatorname. Use upright notation or define the optimizer explicitly.");
+    }
     tex.reset();
     try {
       const svg = adaptor.outerHTML(doc.convert(value, {display: mode==="display"}));

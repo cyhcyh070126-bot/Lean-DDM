@@ -90,7 +90,7 @@ $$
 
 The second bound follows by applying $Q_N(y)\le 2Q_N(x)+2Q_N(x-y)$ twice. The trial $t=m/32$ yields $`q_*=1-m^2/64`$. This conservative factor establishes strict progress. Only the cutoff is sharp. The [line minimizer](LineFit.lean) is at least as good and also handles zero search images.
 
-**Necessity.** Take $N=I$, $D=\operatorname{diag}(a-1,b-1)$, $r=(\sqrt b,\sqrt a)$ and $p=\rho(\sqrt b,-\sqrt a)$. The defect attains the cutoff and $Bp$ is orthogonal to $r$. Every step has residual norm at least the initial one. This includes $a=b$, when $p=0$. See [LineBarrier.obstruction](LineBarrier.lean).
+**Necessity.** Take $N=I$, $D=\mathrm{diag}(a-1,b-1)$, $r=(\sqrt b,\sqrt a)$ and $p=\rho(\sqrt b,-\sqrt a)$. The defect attains the cutoff and $Bp$ is orthogonal to $r$. Every step has residual norm at least the initial one. This includes $a=b$, when $p=0$. See [LineBarrier.obstruction](LineBarrier.lean).
 
 ## Changing spaces, history and full-field reconstruction
 
@@ -120,7 +120,7 @@ Q_A(Pr-y)\le\beta^2 d\,Q_N(r).
 
 [Recompute the examples](comparison.py) · [All twelve runs](comparison.csv)
 
-The exact-arithmetic checks assemble P1 triangles, evaluate 64 pairs of steps at each of three scales, and test the endpoint obstruction at $a=1,b=9$. Here $r=(3,1)$ and $p=(12/5,-4/5)$. The defect has relative norm $3/5$ and $\operatorname{diag}(1,9)p$ is perpendicular to $r$.
+The exact-arithmetic checks assemble P1 triangles, evaluate 64 pairs of steps at each of three scales, and test the endpoint obstruction at $a=1,b=9$. Here $r=(3,1)$ and $p=(12/5,-4/5)$. The defect has relative norm $3/5$ and $\mathrm{diag}(1,9)p$ is perpendicular to $r$.
 
 A second experiment solves a homogeneous Dirichlet diffusion problem with a nonzero load on a $(2m+1)\times m$ interior grid. The left conductivity is one. On the right it jumps from 1 to 16 at half height. Normal edge conductances use layer values, vertical jumps use harmonic averages, and vertical interface edges are shared equally. We assemble a monolithic sparse reference and condense the two subdomains separately. The interface right-hand side includes each load once.
 

@@ -61,7 +61,7 @@ The assembled interior stencil has central coefficient four and neighbor coeffic
 
 ```math
 v_{i+1}-2\cosh(\gamma_m)v_i+v_{i-1}=0,\qquad
-\gamma_m=2\operatorname{arsinh}\!\left(\sin\frac{m\pi}{2M}\right).
+\gamma_m=2\mathrm{arsinh}\!\left(\sin\frac{m\pi}{2M}\right).
 ```
 
 Zero error at the exterior end gives the solution proportional to $\sinh(i\gamma_m)$. A full sweep multiplies the mode by
@@ -91,7 +91,7 @@ to absolute tolerance $3\times10^{-12}$. The maximum error over both **nodal** f
 
 ## 2. Explicit harmonic trajectories
 
-Here the height is $\pi$. For mode $m$ we evaluate $\log r_m=-2\operatorname{artanh}(s)$ with $s=\tanh(md)/\tanh(m)$ and use `expm1` for $1-r_m^2$. Panel (a) takes $m=1$ and $n=5$. Panel (b) uses $j=2,\ldots,11$ and $d_j=4^{-j}$. The products $n_jd_j$ tend to zero, stay at $1/4$, or diverge. In the middle case the first-mode error tends to $\exp(-\coth 1)$ because $(\log r_1)'(0)=-2\coth 1$. Panels (c) and (d) use $m=6$ and $d=10^{-5}$. The horizontal axis follows the physical coordinate $y$ along the interface.
+Here the height is $\pi$. For mode $m$ we evaluate $\log r_m=-2\mathrm{artanh}(s)$ with $s=\tanh(md)/\tanh(m)$ and use `expm1` for $1-r_m^2$. Panel (a) takes $m=1$ and $n=5$. Panel (b) uses $j=2,\ldots,11$ and $d_j=4^{-j}$. The products $n_jd_j$ tend to zero, stay at $1/4$, or diverge. In the middle case the first-mode error tends to $\exp(-\coth 1)$ because $(\log r_1)'(0)=-2\coth 1$. Panels (c) and (d) use $m=6$ and $d=10^{-5}$. The horizontal axis follows the physical coordinate $y$ along the interface.
 
 ## 3. Two kinds of relaxation
 

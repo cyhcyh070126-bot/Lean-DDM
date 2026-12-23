@@ -24,7 +24,7 @@ The derivative is taken with respect to $z$ on a fixed mesh before evaluating al
 
 [Dirichlet.well_posed](../DDM/Dirichlet.lean#L85) constructs a unique solution for four compatible continuous traces by analysis, approximation and comparison. [Rectangle.end_to_end](../DDM/Rectangle.lean#L96) takes only geometry, exterior values and an admissible starting trace. It proves that an orbit exists and that every admissible orbit converges to the unique global solution. The construction uses mathematical choice. It supplies no executable PDE solver.
 
-[Dirichlet.uniform_limit](../DDM/Dirichlet.lean#L102) separately solves for the limiting traces. Boundary stability identifies that solution with the limit. [Rectangle.harmonic_glue](../DDM/Rectangle.lean#L124) applies this to H2. Our [definition](../DDM/Maximum.lean#L12-L21) uses continuity on the closed box and opposite pure second derivatives along the axes at each interior point. Boundary second derivatives are unnecessary.
+[Dirichlet.uniform_limit](../DDM/Dirichlet.lean#L102) separately solves for the limiting traces. Boundary stability identifies that solution with the limit. [Rectangle.harmonic_glue](../DDM/Rectangle.lean#L124) applies this to H2. Our [definition](../DDM/Maximum.lean#L13-L21) uses continuity on the closed box and opposite pure second derivatives along the axes at each interior point. Boundary second derivatives are unnecessary.
 
 ## Reproducing a false stop
 

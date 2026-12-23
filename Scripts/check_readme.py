@@ -62,7 +62,15 @@ def links(page):
         assert target.is_relative_to(ROOT) and target.exists(), (page, ref)
         tag = unquote(url.fragment)
         if re.fullmatch(r"L\d+", tag):
-            assert 0 < int(tag[1:]) <= len(read(target).splitlines()), (page, ref)
+            lines = read(target).splitlines()
+            number = int(tag[1:])
+            assert 0 < number <= len(lines), (page, ref)
+            if page == ROOT / "README.md" and target.suffix == ".lean":
+                # A line number can survive an edit and land inside a proof.
+                line = lines[number - 1]
+                assert re.match(r"\s*(?:(?:private|protected|noncomputable)\s+)*"
+                                r"(?:theorem|lemma|def|abbrev|structure|inductive|class|instance)\b",
+                                line), ("Expected a Lean declaration", ref, line)
         elif re.fullmatch(r"L\d+-L\d+", tag):
             lo, hi = map(int, tag[1:].split("-L"))
             assert 1 <= lo <= hi <= len(read(target).splitlines()), (page, ref)

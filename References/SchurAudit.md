@@ -6,15 +6,13 @@
 
 The [four-piece result](../Supplements/Schur/README.md?plain=1#L1746) characterizes the optimal constant for a **fixed** nonnegative curvature penalty $k$. Can an arbitrarily large penalty make the residual bound arbitrarily strong?
 
-Keep the original eight springs of stiffness two, two fixed ends and the energy term $k(a-2b+c)^2$ on three equally spaced trace coordinates. Use the actual unscaled equilibrium rows $p,q$ and the quadratic energy error $E^2$. For every $s>0$, [`feasible_iff`](SchurCeiling.lean#L69) proves
+Keep the original eight springs of stiffness two, two fixed ends and the energy term $k(a-2b+c)^2$ on three equally spaced trace coordinates. Let $p,q$ be the unscaled equilibrium residuals and $E^2$ the quadratic energy error. Write $U(k,s)$ for the assertion that all trials at stiffness $k$ satisfy $s E^2\le \lVert p\rVert_2^2+\lVert q\rVert_2^2$. For every $s>0$, [`feasible_iff`](SchurCeiling.lean#L69) gives
 
 ```math
-\left(\exists k\ge 0,\quad s E^2\le \|p\|_2^2+\|q\|_2^2
-\quad\text{for every trial in the family at }k\right)
-\iff s<4-\sqrt{40/3}.
+\bigl(\exists k\ge 0,\ U(k,s)\bigr)\iff s<4-\sqrt{40/3}.
 ```
 
-The ceiling is approximately 0.3485162833. The order of quantifiers matters. One stiffness is chosen for all trials. The claim makes no assertion about a different mesh, a change of units or grading of the springs. It is a deduction from the specific family calculation. We make no priority claim.
+The ceiling is approximately 0.3485162833. Each admissible coefficient must work with a single stiffness for all trials. The numerical value depends on the chosen mesh, spring stiffnesses and units.
 
 ### Derivation
 

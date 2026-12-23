@@ -63,7 +63,7 @@ The [a posteriori estimate](DDM/Stopping.lean#L34) gives, for every integer $k\g
 E_{n+k}\le \frac{\rho^k}{1-\rho}\,D_n.
 ```
 
-If $D_n\le (1-\rho)\tau$, then $E_n\le\tau$. Evaluating this criterion requires the trace from sweep $n+1$ along the entire exchange boundary. With finitely many sensors, one also needs a bound on the variation between sensors. As the overlap shrinks to an interior point, $\rho$ tends to one. In the [thin-overlap example](DDM/Thin.lean#L89), the trace change tends to zero while a pointwise error remains close to one.
+If $D_n\le(1-\rho)\tau$, then $E_n\le\tau$. This criterion uses the trace from sweep $n+1$ along the entire exchange boundary. Measurements at finitely many points also require a bound on the variation between sensors. The factor $\rho$ tends to one as the overlap shrinks to an interior point. For any fixed sweep $n$ and any $\varepsilon>0$, the [thin-overlap example](DDM/Thin.lean#L89) admits a positive overlap for which $D_n<\varepsilon$ while the pointwise error at the midpoint of the exchange boundary exceeds $1-\varepsilon$.
 
 For a nonoverlapping partition, [Schur elimination](DDM/Schur.lean#L101) reduces the FE system to an equation for the trace. Let $N\succ 0$ and $D\succeq 0$ denote the two interface stiffness matrices on a nonempty finite interface. If $\beta$ is the largest generalized eigenvalue of $(N+D,N)$, the [relaxed Dirichlet–Neumann iteration](DDM/SharpDN.lean#L269) converges from every initial trace precisely for $0<\omega<2/\beta$. The [assembly proof](DDM/Interface.lean#L60) recovers the original block equations from the interface fixed point.
 
@@ -76,7 +76,7 @@ q_{\mathrm{add}}\le 1-\theta(1-\mu-\varepsilon),
 \qquad q_{\mathrm{succ}}\le\mu+\varepsilon.
 ```
 
-At $\mu+\varepsilon=1$, the [two-site construction](References/SchwarzEndpoint.lean#L75) satisfies every local test and preserves a nonzero error. The three-site example below has $\mu=0.6$ and two patches overlapping at the middle site. Both curves reach one at $\varepsilon=0.4$.
+At $\mu+\varepsilon=1$, the [two-site construction](References/SchwarzEndpoint.lean#L74) satisfies every local test and preserves a nonzero error. The three-site example below has $\mu=0.6$ and two patches overlapping at the middle site. Both curves reach one at $\varepsilon=0.4$.
 
 ![Both the additive and multiplicative three-site examples preserve a constant error when the relative row allowance reaches 0.4.](References/Figures/weighted.svg)
 
@@ -150,7 +150,7 @@ m\in\mathcal M
 
 In this [graded chain](References/Columns/ColumnCut.md#a-chain-with-unequal-resistances) the target resistance is $19/2$, between $X_4=8$ and $X_5=10$. The unique minimizer is cut 4. The uniform-grid rule would select 5 or 6, increasing the error by 11.1% or 33.3%, respectively.
 
-On a finite grid, keep the two exchange columns $b<a$ and the local solution maps fixed. Each map reads only its prescribed exchange trace. For node $i$ in column $c_i$, let $L_i$ and $R_i$ be the finite suprema of the absolute errors after two updates when the left or right value is retained. Take both suprema over the same nonempty input set. One [optimal straight cut](References/Columns/ColumnCut.lean#L532) is
+On a finite nonempty grid, let the left solution map $P$ read only column $a$ and the right map $Q$ only column $b$, with $b<a$. Fix a reference field $z$ and a nonempty box of initial fields $\ell\le u\le h$, ordered componentwise. At node $i$ in column $c_i$, let $L_i$ and $R_i$ denote the suprema over this box of the absolute errors of $P\circ Q$ and $Q\circ P$, respectively. Assume both suprema are finite at every node. Among cuts $b\le m<a$, the following [straight cut](References/Columns/ColumnCut.lean#L532) minimizes the worst nodal error after two updates.
 
 ```math
 m^\star=\max\left(\{b\}\cup
@@ -161,7 +161,7 @@ m^\star=\max\left(\{b\}\cup
 
 On the heterogeneous $15\times9$ interior grid, the best straight cut lies after column 9. At unit input radius the peak error is 0.05520. Allowing [a different cut in each row](References/Columns/ColumnCut.lean#L555) reduces it to 0.04683, a decrease of 15.17%. This comparison assigns no cost to additional boundary length. An [independent matrix calculation](References/Columns/matrix.py) reproduces the row choices and the [ten straight-cut gains](References/Columns/limits.svg).
 
-For order-preserving local maps $P$ and $Q$, the [absolute error at a node](References/Columns/ColumnCut.lean#L177) relative to a reference field $z$ attains its maximum at one of the two endpoints of the input box. For either composition $F$,
+If $P$ and $Q$ preserve the componentwise order, the [maximum error](References/Columns/ColumnCut.lean#L177) can be computed from the two opposite corners $\ell$ and $h$ of the box. For either composition $F$,
 
 ```math
 \begin{aligned}
@@ -199,11 +199,11 @@ The [fixed-point identity](DDM/Interface.lean#L46) explains why a vanishing upda
 \qquad \|v\|_{N^{-1}}^2=v^\top N^{-1}v.
 ```
 
-If the test fails, the solver uses the FE reaction. Let $D$ be the stiffness of the approximated subdomain. The [energy convergence theorem](DDM/MatrixEnergy.lean#L166) requires $D\succeq0$, $N+D\preceq\Lambda N$, $\Lambda\ge1$, $\eta\ge0$ and $0<\omega\Lambda<2(1-\eta)$. The test controls the step. Stopping requires a bound on the error of the current iterate. Both decisions in the [Poisson experiment](#learned-and-exact-reactions-on-the-same-mesh) use a reference FE evaluation.
+If the prediction fails the test, the solver uses the FE reaction. Let $D$ be the stiffness of the subdomain whose reaction we approximate. Assume $D\succeq0$, $N+D\preceq\Lambda N$, $\Lambda\ge1$, $\eta\ge0$ and $0<\omega\Lambda<2(1-\eta)$. Under these conditions the [iteration converges in energy](DDM/MatrixEnergy.lean#L199) to the unique equilibrium for any sequence of predictions. The acceptance test bounds the error in the proposed reaction. To decide when to stop, we use a separate [bound on the nodal error](#learned-and-exact-reactions-on-the-same-mesh). In the Poisson experiment both tests require an FE evaluation.
 
-In a nonlinear solve, a Newton correction on the full system and one on the reduced system can agree at the interface. Let $R$ restrict a full state to its interface. Suppose the differentiable residuals $F$ and $G$ satisfy $R\circ F=G\circ R$. Differentiation gives $RF'(u)=G'(Ru)R$. If the initial states agree under restriction, the corrections solve their linear equations exactly and the reduced derivative is injective at each iterate, the [Newton iterates have identical traces](References/RestrictedNewton.lean#L82).
+Let $R$ be a bounded linear restriction to the interface. Suppose the differentiable full and reduced residuals $F$ and $G$ satisfy $R\circ F=G\circ R$ for every full state. The [chain rule](References/RestrictedNewton.lean#L39) gives $RF'(u)=G'(Ru)R$. If the initial traces agree, both Newton equations are solved exactly at each step and the reduced derivative is injective at each iterate, then the [traces agree at every step](References/RestrictedNewton.lean#L56).
 
-An equal tolerance on both linear solves gives a weaker result. Starting from $v=Ru$, suppose each linear residual is at most $\eta$ times its own nonlinear residual in norm. If the reduced derivative has lower bound $`\beta>0`$, the [next traces](References/RestrictedNewton.md) obey
+For inexact Newton solves, start from $v=Ru$ and choose a relative tolerance $\eta\ge0$. Each linear residual must have norm at most $\eta$ times the norm of the corresponding nonlinear residual. Assume $\lVert G'(v)w\rVert\ge\beta\lVert w\rVert$ for every $w$, with $`\beta>0`$. Then the [trace discrepancy after one step](References/NewtonBudget.lean#L17) satisfies
 
 ```math
 \lVert v^+-Ru^+\rVert
@@ -214,9 +214,9 @@ The [factor two is sharp](References/NewtonBudget.lean#L40). If a learned respon
 
 ![Two residuals equal one at zero but have distinct roots. Equal relative solver tolerances also permit different updates.](References/Figures/newton.svg)
 
-For $F(x)=1+x$ and $G(x)=1+2x$, the exact next states from zero differ by 1/2. The [right panel](References/Figures/README.md#starting-at-the-same-trace) varies the linear solve tolerance with opposite signed residuals, then compares this with matching signed residuals.
+In panel (a), $F(x)=1+x$ and $G(x)=1+2x$ agree at zero but have different derivatives. One exact Newton step from zero gives $-1$ and $-1/2$, respectively. [Panel (b)](References/Figures/README.md#starting-at-the-same-trace) shows how the gap depends on the signs of the linear residuals. When both slopes equal one, residuals of opposite sign at the tolerance limit attain the bound. Equal signed residuals give zero gap.
 
-For Robin transmission, consider two uncoupled modes with impedances $t_1=1$ and $t_2=16$. Suppose the perturbation of each scalar reflection has Lipschitz constant at most $\varepsilon_i$ on mode $i$. The sharp worst-case factor for a return across the interface is
+For Robin transmission, consider two uncoupled modes with impedances $t_1=1$ and $t_2=16$. On each pass, use the same positive parameter $p$ and allow an additive perturbation with Lipschitz constant at most $\varepsilon_i\ge0$ on mode $i$. The sharp worst-case Lipschitz constant for a round trip is
 
 ```math
 Q(p)=\max_{i=1,2}
@@ -368,7 +368,7 @@ At $z=2$, panels (a) and (b) share a displacement scale. Panel (c) shows the nor
 \frac{\lVert T(x)-x\rVert_2}{\lVert x_{\mathrm{FE}}\rVert_2}.
 ```
 
-The last row imposes the final displacement on **both FE subdomains** and divides the norm of the summed reactions by the inner reaction norm at the reference solution. The [separate balance test](docs/TubeBalance.md) uses a different denominator and requires no reference solution.
+To measure the force imbalance in the last row, we prescribed the final interface displacement on both FE subdomains. We divided the norm of the sum of their outward reactions by the norm of the inner reaction at the reference solution. The [separate balance test](docs/TubeBalance.md) divides by the sum of the two reaction norms at the current iterate and thus requires no reference solution.
 
 <details>
 <summary>Additional tests with nonmatching meshes and nonlinear local solves</summary>

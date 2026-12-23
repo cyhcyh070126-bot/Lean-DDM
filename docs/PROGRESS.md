@@ -1,5 +1,13 @@
 # Lean-DDM research log
 
+## 2026-12-23 · Display of the optimal cut criteria
+
+On the GitHub repository page, Chrome showed the TeX source of both optimal cut criteria. GitHub had recognized the formulas but rejected the operator command during rendering. The [uniform and graded formulas](../README.md#optimal-reconstruction-after-two-parallel-updates) now use the same notation for the set of minimizing cuts. After the change, Chrome exposed both cases and the two inequalities as typeset mathematics. The [integer derivation](../References/TwoPass.md#a-direct-integer-formula) specifies the quotient and remainder directly.
+
+The same command occurred in 38 further formulas. The revised chapters use upright function names and characterize least-squares solutions by the attained minimum, which also covers nonunique coefficients. The changes preserve the embedded source code and its line numbers. The [formula check](../Visualization/check_math.cjs) now rejects the command before typesetting. A local MathJax pass and a count of HTML elements alone cannot establish how a browser will display a formula.
+
+The [Newton comparison](../README.md#inexact-interface-solves-and-learned-reactions) now cites [iterates](../References/RestrictedNewton.lean#L56) for the injectivity hypothesis. The specialization [newton_steps](../References/RestrictedNewton.lean#L82) assumes that both derivatives are invertible. The inexact comparison links to the [one-step estimate](../References/NewtonBudget.lean#L17), with the lower bound on the reduced derivative stated explicitly.
+
 ## 2026-12-23 · Interface estimates and cited editions
 
 The overview now separates the first pair of parallel updates from later Schwarz sweeps. The numerical section specifies the reference trace, the measured residual and the stopping test for each comparison. The eleven chapters that contain Lean source retain their code and line numbers. Both graph viewers resolve all 2,554 source locations against the [same revision](../Visualization/source-revision.json). The numerical data and formal statements are unchanged.

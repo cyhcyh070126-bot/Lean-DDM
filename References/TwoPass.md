@@ -144,9 +144,9 @@ Let $D=L-a+b$ and $y=bL/D$. The complete set of optimal cuts is
 \{m\in\mathbb N:m\le y\le m+1\}.
 ```
 
-Compute $(k,r)=\operatorname{divmod}(bL,D)$ once. Use $k$ if $r>0$. If $r=0$, both $k-1$ and $k$ minimize the error, and there are no other minimizers. The shift from $x=b(L-1)/D$ to $y$ matters. The two branches agree at the **same** point for $x$, whereas the discrete choice compares one branch at $m$ with the other at $m+1$.
+Write $bL=kD+r$ with integers $k,r$ and $0\le r<D$. If $r>0$, the unique minimizer is $k$. If $r=0$, the two minimizers are $k-1$ and $k$. The continuous crossing $x=b(L-1)/D$ equates the two branches at one point. The integer criterion instead compares the increasing branch at $m$ with the decreasing branch at $m+1$, which gives the threshold $y$.
 
-**Proof.** Write $A_i=i/b$ and $B_i=(L-1-i)/(L-a)$. Since $b<y<a$, every integer satisfying $m\le y\le m+1$ is legal. For a competitor $n<m$, the inequality $mD\le bL$ gives $A_m\le B_{m-1}\le B_n$ and also $B_m<B_n$. For $n>m$, the inequality $bL\le(m+1)D$ gives $B_m\le A_{m+1}\le A_n$ and $A_m<A_n$. In either case $G(m)\le G(n)$. In particular $k=\lfloor y\rfloor$ is optimal.
+**Proof.** Write $A_i=i/b$ and $B_i=(L-1-i)/(L-a)$. Since $b<y<a$, every integer satisfying $m\le y\le m+1$ is an admissible cut. For a competitor $n<m$, the inequality $mD\le bL$ gives $A_m\le B_{m-1}\le B_n$ and also $B_m<B_n$. For $n>m$, the inequality $bL\le(m+1)D$ gives $B_m\le A_{m+1}\le A_n$ and $A_m<A_n$. In either case $G(m)\le G(n)$. In particular $k=\lfloor y\rfloor$ is optimal.
 
 Conversely, if $m>y$, then $A_m$ exceeds both $A_k$ and $B_k$ since $k\le y\le k+1$. If $m+1<y$, then $B_m$ exceeds both $A_k$ and $B_k$. Each excluded cut therefore gives strictly larger error than $k$.
 

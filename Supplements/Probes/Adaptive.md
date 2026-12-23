@@ -19,7 +19,7 @@ At each node, a [deterministic plan](GameTree.lean#L12) chooses any vector $w$ a
 | Diameter of compliance on systems with identical responses | $2n+1$ | $t^{2n}\Delta_0$ |
 | Squared energy error of a trace computed from the responses | $2n+2$ | $t^{2n+1}\Delta_0$ |
 
-For the first row, a plan must bound the difference $f(G^{-1}f)-f(H^{-1}f)$ for every pair in the prior producing the same responses. Both orders of the pair occur. This is the full width. For the second row, a plan and a reconstruction $F$ must bound the loss $A[F(\mathrm{record}(A))-A^{-1}f]$ for every admissible $A$. The reconstruction takes only the [list of observed reactions](GameEnergy.lean#L12). The Lean statements are equivalences for every real tolerance. Each row describes a separate optimization. The center strategy attains both guarantees.
+For the first row, a plan must bound the difference $f(G^{-1}f)-f(H^{-1}f)$ for every pair in the prior producing the same responses. Both orders of the pair occur. This is the full width. For the second row, a plan and a reconstruction $F$ must bound the loss $A[F(\mathrm{record}(A))-A^{-1}f]$ for every admissible $A$. The reconstruction takes only the [list of observed reactions](GameEnergy.lean#L13). The Lean statements are equivalences for every real tolerance. Each row describes a separate optimization. The center strategy attains both guarantees.
 
 These are sufficient dimensions for the proofs. We make no necessity claim about the cutoffs. The conclusions include zero queries and zero load. They do not address statistical risk or a smaller set of realizable materials.
 

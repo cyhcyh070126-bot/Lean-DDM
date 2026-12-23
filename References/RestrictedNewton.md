@@ -21,8 +21,10 @@ Use subtractive corrections $u^+=u-s$ and $v^+=v-t$ starting from $v=Ru$. If $As
 For arbitrary linearizations and states with the same initial trace, define the true solve residuals and the two model discrepancies by
 
 ```math
-r_F=As-F(u),\quad r_G=Bt-G(Ru),\quad
-d_0=RF(u)-G(Ru),\quad D=BR-RA.
+\begin{aligned}
+r_F&=As-F(u), & r_G&=Bt-G(Ru),\\[4pt]
+d_0&=RF(u)-G(Ru), & D&=BR-RA.
+\end{aligned}
 ```
 
 The mismatch has the exact signed decomposition

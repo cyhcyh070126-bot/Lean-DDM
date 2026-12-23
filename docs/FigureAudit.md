@@ -72,7 +72,9 @@ npm install --prefix build/math --no-save --no-package-lock --ignore-scripts mat
 NODE_PATH="$PWD/build/math/node_modules" node Visualization/check_math.cjs
 ```
 
-The check reads tracked Markdown files, skips fenced source code and typesets the inline and displayed mathematics as SVG. It flags missing glyphs, unmatched delimiters and certain combinations of formulas, references and links that GitHub Markdown can misinterpret. Missing characters in the caption font also stop the Poisson print export.
+The [formula check](../Visualization/check_math.cjs) typesets the mathematics in tracked Markdown files as SVG with MathJax. It skips fenced source code and checks for unmatched delimiters, missing glyphs and formulas in link text. The [page check](../Scripts/check_readme.py) flags display equations inside collapsible sections and checks that single-line Lean citations on the front page start at declarations. A reader must still compare the hypotheses in each statement with those in the text.
+
+GitHub can recognize a formula in the Markdown and still reject a command when the browser renders it. In the integer and graded cut criteria, Chrome displayed raw TeX with an error naming `operatorname`. The check now rejects both forms of this command. The [cut formulas](../README.md#optimal-reconstruction-after-two-parallel-updates) use a named set of minimizers. For a release review, inspect the rendered page as well as the local SVG output. The two cases of the integer formula and both inequalities in the resistance criterion should be visible.
 
 The release review additionally compared the TeX source with the formula elements returned by GitHub. This separate comparison can catch a formula that disappears during Markdown processing. For example, placing the link on the name of a quantity leaves its formula available for typesetting. The local script cannot check future changes in GitHub’s renderer.
 

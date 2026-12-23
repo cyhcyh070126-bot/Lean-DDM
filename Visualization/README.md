@@ -47,7 +47,7 @@ The first two exports tag 4,006 records as `theorem` and give 2,349 of them a so
 | `private theorem` | 1 | [TraceMetric.scalar_bound](../Supplements/Atlas/TraceMetric.lean#L17) |
 | `instance` with a propositional target | 1 | [Planes.projectable](../DDM/Planes.lean#L23) |
 | Projections of proof fields in `TraceAssembly.Model` | 4 | [Model fields](../Supplements/Interfaces/README.md?plain=1#L1219) |
-| Projections of proof fields in `Game.Split` | 9 | [Split fields](../Supplements/Probes/GameSpace.lean#L42) |
+| Projections of proof fields in `Game.Split` | 9 | [Split fields](../Supplements/Probes/GameSpace.lean#L41-L50) |
 
 The 2,540 explicit declarations include the private theorem. A projection retrieves a hypothesis from a structure. It does not supply a new proof of that hypothesis. The number of points measures source coverage. It gives no count of independent mathematical results.
 

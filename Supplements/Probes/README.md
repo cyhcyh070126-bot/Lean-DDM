@@ -105,7 +105,7 @@ Let $A=L+R_s(Ds)$. Then $(A-L)p=0$ and $(U-A)s=0$. The two equalities give $A(y_
 
 ### Why two endpoint tests fail
 
-With $L=I$, $U=\operatorname{diag}(3,9)$ and $f=e_1$, the center is $c=(1/2,0)$. The endpoint losses are $1/4$ and $1/12$. An admissible coupled stiffness and its equilibrium are
+With $L=I$, $U=\mathrm{diag}(3,9)$ and $f=e_1$, the center is $c=(1/2,0)$. The endpoint losses are $1/4$ and $1/12$. An admissible coupled stiffness and its equilibrium are
 
 ```math
 A=\begin{pmatrix}2&-2\\-2&5\end{pmatrix},
@@ -223,7 +223,7 @@ Fix $B\succ0$, $f=Ba$, $q>1$, and the entire prior $[B,q^2B]$ in real finite dim
 \exists w\ \text{resolving }\delta
 &\iff t^2(1-q^{-2})f(a)\le\delta,\\[2pt]
 w\ \text{resolves }t^2(1-q^{-2})f(a)
-&\iff a\in\operatorname{span}\{w\}.
+&\iff a\in\mathrm{span}\{w\}.
 \end{aligned}
 ```
 

@@ -20,7 +20,7 @@ The target inequality for every split is
 2\langle x,u\rangle\le D(x)+\|u\|^2+d(v).
 ```
 
-Write $P=P_1$ and $Q=I-P$. The induction on the tail uses $Qx,w$. The new gap in the inequality is $`\|Px-Pu\|^2`$, since $Qw=Qu$. Define the loss operator $M$ recursively by $M_\varnothing=0$ and $M=P+Q M_{\rm tail} Q$. Then $\langle Mx,x\rangle=D(x)$. For $u=Mx$, take $w=M_{\rm tail}Qx$. The first component $u-w=P(x-w)$ is admissible. The gap vanishes at every stage. Thus this constructed split costs exactly $`D(x)-\|Mx\|^2`$.
+Write $P=P_1$ and $Q=I-P$. The induction on the tail uses $Qx,w$. The new gap in the inequality is $`\|Px-Pu\|^2`$, since $Qw=Qu$. Define the loss operator $M$ recursively by $M_\varnothing=0$ and $M=P+Q M_{\mathrm{tail}} Q$. Then $\langle Mx,x\rangle=D(x)$. For $u=Mx$, take $w=M_{\mathrm{tail}}Qx$. The first component $u-w=P(x-w)$ is admissible. The gap vanishes at every stage. Thus this constructed split costs exactly $`D(x)-\|Mx\|^2`$.
 
 ## From pointwise to uniform control
 

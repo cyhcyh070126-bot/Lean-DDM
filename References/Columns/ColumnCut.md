@@ -20,25 +20,28 @@ u_i=u_l+\frac{X_i-X_l}{X_h-X_l}(u_h-u_l),
 [Extension](ColumnCut.lean#L601) proves the implication by summation. [Realization](ColumnCut.lean#L594) checks the flux of the affine candidate. With fixed exterior values, keep the left output through $m$ and the right output starting at $m+1$. Put $D=X_N$, $p=X_b$, $r=D-X_a$ and $C=X_a(D-p)$. For $b\le m<a$,
 
 ```math
-(T_m u)_i =
+\begin{aligned}
+(T_m u)_i &=
 \begin{cases}
 (X_i/X_a)u_a & i\le m,\\[3pt]
 ((D-X_i)/(D-p))u_b & i>m,
-\end{cases}
-\qquad
-(T_m^2 u)_i =
+\end{cases}\\[7pt]
+(T_m^2 u)_i &=
 \begin{cases}
 rX_i u_b/C & i\le m,\\[3pt]
 p(D-X_i)u_a/C & i>m.
 \end{cases}
+\end{aligned}
 ```
 
 Only two entries of the input are read. The largest left coefficient occurs at $m$, the largest right coefficient at $m+1$. Setting both input traces to one attains the larger value. The Lean [two-step identity](ColumnCut.lean#L629) and [sharp bound](ColumnCut.lean#L650) quantify over all inputs bounded by one on the grid. One may take zero endpoint inputs since neither endpoint is read.
 
 ```math
+\begin{gathered}
 G(m)=\frac{\max\{rX_m,\ p(D-X_{m+1})\}}{C},
-\qquad
-m\ \text{is optimal}\ \Longleftrightarrow\quad X_m\le Y\le X_{m+1},\qquad Y=\frac{pD}{p+r}.
+\qquad Y=\frac{pD}{p+r},\\[5pt]
+m\ \text{is optimal}\ \Longleftrightarrow\ X_m\le Y\le X_{m+1}.
+\end{gathered}
 ```
 
 Moving the cut from $m$ to $m+1$ exchanges responsibility for exactly one node. At that node compare $rX_{m+1}$ with $p(D-X_{m+1})$. The first increases with the index, the second decreases. Below $Y$ the move strictly improves the gain. Above $Y$ it strictly worsens it. Equality gives a tie. Since $X_b<Y<X_a$, at least one legal bracket exists. See [existence](ColumnCut.lean#L697), [both directions](ColumnCut.lean#L714) and [attainment and global optimality](ColumnCut.lean#L775). Taking $X_i=i$ gives the [integer division rule](../TwoPass.md#a-direct-integer-formula).
