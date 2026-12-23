@@ -46,7 +46,7 @@ const single=(()=>{
   function paintScene(c,small,turn,draw=true){
     turn%=1;
     const w=1080,h=small?1240:864;
-    const sx=small ? .825 : .974,sy=small?1.185:.828;
+    const sx=small ? .797 : .948,sy=small?1.185:.828;
     const front=([x,y])=>[w/2+(x-492)*sx,h/2+(y-503)*sy];
     const theta=turn*TAU,ca=cos(theta),sa=sin(theta),tilt=.16*sin(theta*2)+.055*(1-ca);
     const ct=cos(tilt),st=sin(tilt);
@@ -69,6 +69,7 @@ const single=(()=>{
       ['GameEnergy','Energy recovery','adaptive_energy'],
       ['MomentumPlan','Heavy ball','implements'],
       ['Ref.OptimalCut','Optimal cut','optimal'],
+      ['Ref.DualPrimal','BDDC spectra','primal_dual'],
       ['Ref.ColumnCut','Nonlinear cuts','grounded_cut'],
       ['Ref.RestrictedNewton','Newton step','newton_steps'],
       ['Ref.HSchwarz','Weighted Schwarz','full'],
@@ -82,7 +83,7 @@ const single=(()=>{
       return {module,text,i,theorem:names[0][0]}
     });
     const index=[...pairView.entries.flat(),...additional];
-    const left=new Set(['Ref.OptimalCut','Ref.HSchwarz','Ref.ProbeCaps','GameOptimal','ReactionData','HybridSolve','DDM.Stopping','DDM.Robin','VariableSweep','NonlinearLift',
+    const left=new Set(['Ref.DualPrimal','Ref.OptimalCut','Ref.HSchwarz','Ref.ProbeCaps','GameOptimal','ReactionData','HybridSolve','DDM.Stopping','DDM.Robin','VariableSweep','NonlinearLift',
       'DDM.Maximum','DDM.Stable','DDM.Projection','DDM.Poisson']);
     const fs=small?32:18.4,pad=small?21:23,elbow=small?280:211;
     const lines=text=>!small?[text]:text==='Dirichlet–Neumann'?['Dirichlet–','Neumann']:text.split(' ');

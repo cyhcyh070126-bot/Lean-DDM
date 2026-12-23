@@ -2,7 +2,7 @@
 
 The question is which copy of each overlapping unknown to keep. Both patch solves, their exchange surfaces and the input set stay fixed. We measure the maximum nodal error after **two synchronous updates**. The cut changes which values enter the reconstructed field.
 
-[Lean module](ColumnCut.lean) · [60 named theorems](Proofs.md) · [Proof structure](../../Blueprint/ColumnCut.md) · [Seven vector plates](columns.pdf) · [Source notes](Sources.md)
+[Lean module](ColumnCut.lean) · [71 named theorems](Proofs.md) · [Proof structure](../../Blueprint/ColumnCut.md) · [Seven vector plates](columns.pdf) · [Source notes](Sources.md)
 
 ## A chain with unequal resistances
 
@@ -144,6 +144,8 @@ The sufficient conditions used in Lean are explicit.
 - Each nonzero input weight reads the required exchange column. The [load lemma](ColumnCut.lean#L302) permits a fixed source $f$. Local solves must use the same source for each input.
 - [Existence between barriers](ColumnCut.lean#L335) requires a subsolution and supersolution. The [homogeneous construction](ColumnCut.lean#L386) supplies them for every input if $f=0$, $\rho_i(0)=0$, and $\sum_j W_{ij}\le d_i$. In this case the constant barriers are $\pm\max_j|u_j|$.
 
+The [grounding criterion](../../docs/Coverage.md#grounding-a-discrete-patch) derives a least rank from directed paths. For the linear stencil it is equivalent to both comparison and bijectivity. The [patch theorem](ColumnCut.lean#L1364) supplies the subdomain responses for the constrained cut.
+
 **Comparison and existence.** If $\mathcal A(v)\le\mathcal A(w)$ and $v-w$ has positive maximum, choose a maximizer of smallest rank. The diagonal contribution is strictly positive or one positive edge reaches a smaller difference. The remaining contributions are nonnegative. This contradicts the residual inequality. [Comparison](ColumnCut.lean#L238) gives [uniqueness](ColumnCut.lean#L269). For existence, maximize the sum of coordinates over the compact set of subsolutions between the two barriers. A slack coordinate could be raised slightly by continuity. The upper barrier rules out slack at a coordinate already on the barrier. Increasing one component cannot increase any other residual. This gives a contradiction to maximality.
 
 Comparison makes each solution map order preserving. For either $F=P\circ Q$ or $F=Q\circ P$, evaluation at the two corners bounds every admissible output.
@@ -253,7 +255,7 @@ With `python References/Columns/matrix.py` and NumPy, each of the ten computed n
 
 ![Selected direct proof references for the interval, finite table and nonlinear graph theorems](proof.svg)
 
-The three panels show 31 direct proof references within the indicated groups. The [source-linked inventory](Proofs.md) includes all 85 direct references between 60 named theorems. [The full export](column_graph.csv) also records definitions, type inputs and imported constants. In the [rotating overview](../../Visualization/proof-graph.html?raw=1), select **Nonlinear cuts** to open `ColumnCut.grounded_cut` or search `ColumnCut.` for all 60 named theorems. The module contributes 186 declarations and 702 direct references between distinct declarations.
+The three panels show 31 direct proof references within the indicated groups. The [source-linked inventory](Proofs.md) includes all 100 direct references between 71 named theorems. [The full export](column_graph.csv) also records definitions, type inputs and imported constants. In the [rotating overview](../../Visualization/proof-graph.html?raw=1), select **Nonlinear cuts** to open `ColumnCut.grounded_cut` or search `ColumnCut.` for all 71 named theorems. The module contributes 248 declarations and 928 direct references between distinct declarations.
 
 From the repository root with the [pinned environment](../../README.md#reproduce-the-results), run
 

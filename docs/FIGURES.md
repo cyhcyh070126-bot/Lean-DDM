@@ -1,6 +1,6 @@
 # Lean-DDM figures
 
-[Download all 64 plates (PDF)](FigureBook.pdf?raw=1) · [View on GitHub](FigureBook.pdf) · [Rebuild the figure book](#rebuild-the-figure-book)
+[Download all 66 plates (PDF)](FigureBook.pdf?raw=1) · [View on GitHub](FigureBook.pdf) · [Rebuild the figure book](#rebuild-the-figure-book)
 
 The PDF contents and bookmarks link to individual plates. Each plate cites the figure file and study notes at the revision used to assemble the book. Some browser previews require a local copy for internal navigation.
 
@@ -15,6 +15,7 @@ The PDF contents and bookmarks link to individual plates. Each plate cites the f
 | 43–49 | Acceptance and correction of learned reactions |
 | 50–57 | Strip problems, nonlinear diffusion and tube elasticity |
 | 58–64 | Optimal cuts on graded chains and nonlinear grids |
+| 65–66 | Grounded vertices and primal–dual spectra |
 
 [Graded chain](../References/Columns/graded.svg) · [Straight and row-dependent cuts](../References/Columns/straight.svg) · [Tolerance test](../References/Columns/limits.svg) · [Cubic reaction](../References/Columns/reacting.svg) · [Input radii](../References/Columns/amplitude.svg) · [Proof map](../References/Columns/proof.svg) · [Movement between rows](../References/Columns/movement.svg) · [Seven-page PDF](../References/Columns/columns.pdf?raw=1)
 
@@ -31,6 +32,12 @@ The count covers distinct static plates. Each pair of PNG and SVG editions count
 The [nonmatching reaction test](../assets/readme/reaction-bounds.svg) asks whether one exact reaction can rule out a learned trace and certify a correction. In panel (c) compare both ends of each interval and the triangular upper bound with the vertical tolerance line. Panel (d) studies a separate sequence of weighted centers. [Numerical protocol](../Experiments/ReactionBounds/README.md) · [Lean proof](../Supplements/Probes/README.md)
 
 Choose a figure to open it at full resolution. The last column links to the model, proof or computation that gives the figure its meaning. All numerical comparisons depend on the stated mesh, load and stopping criterion.
+
+## Grounding and interface spectra
+
+[Distances and a null vector](../References/Interfaces/grounding.svg) · [Complementary lifts](../References/Interfaces/spectra.svg) · [Both plates in vector format](../References/Interfaces/interfaces.pdf?raw=1) · [Exact checks](../References/Interfaces/README.md)
+
+The first plate shows why the shortest path to a pinned vertex matters. The second separates changes in stiffness from a mismatch in the dual lifting operator. The two experiments use different matrices.
 
 ## Displacement updates and force balance
 
@@ -159,27 +166,27 @@ For Acceleration, Defects, Equilibration, Inexact and Interfaces, substitute the
   <a href="../assets/readme/proof-graph.pdf" title="Open the vector PDF">
     <picture>
       <source media="(max-width: 680px)" srcset="../assets/readme/proof-graph-mobile.png">
-      <img src="../assets/readme/proof-graph.png" width="900" alt="A single Lean dependency graph with 29 labels. The Poisson equation and Schur complement appear at the base, Schwarz methods in the middle and hybrid solvers at the top.">
+      <img src="../assets/readme/proof-graph.png" width="900" alt="A single Lean dependency graph with 30 labels. The Poisson equation and Schur complement appear at the base, Schwarz methods in the middle and hybrid solvers at the top.">
     </picture>
   </a>
 </p>
 
-**Read from bottom to top.** The still, rotating SVGs, PDF, two HTML viewers and single-graph film include all 217 modules. The 752 inter-module links aggregate a subset of the 23,899 direct references. The graph has 2,576 theorem tips with source locations. The highlighted chain crosses 18 modules. Each connection groups references between two modules. The short branches ending in dots attach individual theorem records to the module that contains them. To inspect an actual sequence of proof steps, follow a [path through proof terms](../Supplements/Atlas/Paths.md).
+**Read from bottom to top.** The still, rotating SVGs, PDF, two HTML viewers and single-graph film include all 218 modules. The 752 inter-module links aggregate a subset of the 24,390 direct references. The graph has 2,619 theorem tips with source locations. The highlighted chain crosses 18 modules. Each connection groups references between two modules. The short branches ending in dots attach individual theorem records to the module that contains them. To inspect an actual sequence of proof steps, follow a [path through proof terms](../Supplements/Atlas/Paths.md).
 
 | View | Open | What it shows |
 |---|---|---|
-| Static proof graph | [**Vector PDF**](../assets/readme/proof-graph.pdf?raw=1) · [Desktop](../assets/readme/proof-graph.png) · [Phone](../assets/readme/proof-graph-mobile.png) | [29 theory labels and their Lean sources](../Visualization/README.md#theory-labels) |
-| Animated vector graph | [Desktop](../assets/readme/proof-graph.svg) · [Phone](../assets/readme/proof-graph-mobile.svg) | The graph turns once every 16 seconds. Its 29 labels follow the highlighted modules. |
+| Static proof graph | [**Vector PDF**](../assets/readme/proof-graph.pdf?raw=1) · [Desktop](../assets/readme/proof-graph.png) · [Phone](../assets/readme/proof-graph-mobile.png) | [30 theory labels and their Lean sources](../Visualization/README.md#theory-labels) |
+| Animated vector graph | [Desktop](../assets/readme/proof-graph.svg) · [Phone](../assets/readme/proof-graph-mobile.svg) | The graph turns once every 16 seconds. Its 30 labels follow the highlighted modules. |
 | WebP previews | [Desktop](../Visualization/media/proof-graph.webp) · [Phone](../Visualization/media/proof-graph-mobile.webp) | One 10-second turn at 20 fps. The graph above shows the front view. |
-| Single rotating graph | [60 fps film](../Visualization/media/proof-graph.mp4?raw=1) · [Interactive HTML](../Visualization/proof-graph.html?raw=1) | All 29 labels follow their modules vertically as the graph turns. Open the downloaded HTML file and select a label or a point to read the Lean excerpt. |
-| Two layouts | [Desktop](../Visualization/media/orbit.webp) · [Phone](../Visualization/media/orbit-mobile.webp) · [GIF](../Visualization/media/orbit.gif) · [60 fps film](../Visualization/media/orbit.mp4) | 217 modules in both layouts |
+| Single rotating graph | [60 fps film](../Visualization/media/proof-graph.mp4?raw=1) · [Interactive HTML](../Visualization/proof-graph.html?raw=1) | All 30 labels follow their modules vertically as the graph turns. Open the downloaded HTML file and select a label or a point to read the Lean excerpt. |
+| Two layouts | [Desktop](../Visualization/media/orbit.webp) · [Phone](../Visualization/media/orbit-mobile.webp) · [GIF](../Visualization/media/orbit.gif) · [60 fps film](../Visualization/media/orbit.mp4) | 218 modules in both layouts |
 | Other 3D views | [Tree](../Visualization/media/dendrite-3d.mp4) · [Fibers](../Visualization/media/fibers-3d.mp4) | [Growth in dependency order](../Visualization/README.md#the-same-proofs-in-three-dimensions) |
 | Paper figure | [SVG](../Visualization/schwarz.svg) · [Film](../Visualization/media/dendrite.mp4) | [Module dependencies and theorem tips](../Visualization/README.md#reading-the-graph) |
 | Guided tour | [Overview](../Visualization/media/detail.mp4) · [Close-ups](../Visualization/media/travel.mp4) · [Formulas](../Visualization/media/cinema.mp4) | [Eight Lean declarations](../Visualization/README.md#eight-results-in-the-close-ups) |
 | Interactive 3D | [Save the explorer](../Visualization/explorer.html?raw=1) | [Search by name, then follow definitions and proofs](../Supplements/Atlas/README.md#how-to-audit-a-claim) |
 | Original core | [Module tree](../Visualization/Website/atlas.svg) · [Core explorer](../Visualization/Website/index.html?raw=1) | [Imports in the original 51 modules](GRAPH_SPEC.md) |
 
-The [vector PDF](../assets/readme/proof-graph.pdf) preserves the curves and embeds all 29 labels as searchable text. To reproduce the figure, follow the [setup instructions](../Visualization/README.md#reproduce-the-animations) in `Visualization`. Run `node poster.cjs` for the PNGs or `python poster_pdf.py` for the PDF. Both use the same [graph and layout checks](../Visualization/poster.cjs).
+The [vector PDF](../assets/readme/proof-graph.pdf) preserves the curves and embeds all 30 labels as searchable text. To reproduce the figure, follow the [setup instructions](../Visualization/README.md#reproduce-the-animations) in `Visualization`. Run `node poster.cjs` for the PNGs or `python poster_pdf.py` for the PDF. Both use the same [graph and layout checks](../Visualization/poster.cjs).
 
 ## The first exchange
 

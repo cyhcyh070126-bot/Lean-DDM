@@ -1,9 +1,10 @@
 arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versions,unversioned_links,versioned_links,checked_local_date
 0705.1023,https://arxiv.org/abs/0705.1023,2007-05-08,Angles Between Infinite Dimensional Subspaces with Applications to the Rayleigh-Ritz and Alternating Projectors Methods,"Knyazev, Andrew | Jujunashvili, Abram | Argentati, Merico",v1 v2,v2,0,3,2026-12-23
-0708.4031,https://arxiv.org/abs/0708.4031,2007-08-29,BDDC and FETI-DP under Minimalist Assumptions,"Mandel, Jan | Sousedík, Bedřich",v1,v1,5,4,2026-12-23
+0708.4031,https://arxiv.org/abs/0708.4031,2007-08-29,BDDC and FETI-DP under Minimalist Assumptions,"Mandel, Jan | Sousedík, Bedřich",v1,v1,5,7,2026-12-23
 0710.2387,https://arxiv.org/abs/0710.2387,2007-10-12,Characterizing arbitrarily slow convergence in the method of alternating projections,"Bauschke, H. H. | Deutsch, F. | Hundal, H.",v1,v1,15,1,2026-12-23
 0712.2816,https://arxiv.org/abs/0712.2816,2007-12-17,Coverage processes on spheres and condition numbers for linear programming,"Bürgisser, Peter | Cucker, Felipe | Lotz, Martin",v1 v2 v3,v3,0,2,2026-12-23
-0712.3977,https://arxiv.org/abs/0712.3977,2007-12-24,Multispace and Multilevel BDDC,"Mandel, Jan | Sousedík, Bedřich | Dohrmann, Clark R.",v1 v2,v2,0,2,2026-12-23
+0712.3977,https://arxiv.org/abs/0712.3977,2007-12-24,Multispace and Multilevel BDDC,"Mandel, Jan | Sousedík, Bedřich | Dohrmann, Clark R.",v1 v2,v2,0,3,2026-12-23
+0802.4328,https://arxiv.org/abs/0802.4328,2008-02-29,On the Equivalence of Primal and Dual Substructuring Preconditioners,"Sousedík, Bedřich | Mandel, Jan",v1 v2 v3,v3,0,1,2026-12-23
 0909.4061,https://arxiv.org/abs/0909.4061,2009-09-22,Finding structure with randomness: Probabilistic algorithms for constructing approximate matrix decompositions,"Halko, Nathan | Martinsson, Per-Gunnar | Tropp, Joel A.",v1 v2,v2,0,1,2026-12-23
 1002.1859,https://arxiv.org/abs/1002.1859,2010-02-09,Polynomial of best uniform approximation to $x^{-1}$ and smoothing in two-level methods,"Kraus, Johannes K. | Vassilevski, Panayot S. | Zikatanov, Ludmil T.",v1 v2 v3,,1,0,2026-12-23
 1006.2047,https://arxiv.org/abs/1006.2047,2010-06-10,The rate of convergence in the method of alternating projections,"Badea, Catalin | Grivaux, Sophie | Muller, Vladimir",v1,,7,0,2026-12-23
@@ -26,6 +27,7 @@ arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versio
 1502.02887,https://arxiv.org/abs/1502.02887,2015-02-10,Strict bounding of quantities of interest in computations based on domain decomposition,"Rey, Valentine | Gosselet, Pierre | Rey, Christian",v1,,5,0,2026-12-23
 1503.03467,https://arxiv.org/abs/1503.03467,2015-03-11,Multigrid with rough coefficients and Multiresolution operator decomposition from Hierarchical Information Games,"Owhadi, Houman",v1 v2 v3 v4 v5,,1,0,2026-12-23
 1506.04770,https://arxiv.org/abs/1506.04770,2015-06-15,Data Assimilation in Reduced Modeling,"Binev, Peter | Cohen, Albert | Dahmen, Wolfgang | DeVore, Ronald | Petrova, Guergana | Wojtaszczyk, Przemyslaw",v1,,1,0,2026-12-23
+1510.03928,https://arxiv.org/abs/1510.03928,2015-10-13,"Weakly chained matrices, policy iteration, and impulse control","Azimzadeh, Parsiad | Forsyth, Peter A.",v1 v2 v3 v4,v4,0,1,2026-12-23
 1510.04560,https://arxiv.org/abs/1510.04560,2015-10-15,Ritt operators and convergence in the method of alternating projections,"Badea, Catalin | Seifert, David",v1 v2,,2,0,2026-12-23
 1605.04419,https://arxiv.org/abs/1605.04419,2016-05-14,Nonlinear Preconditioning: How to use a Nonlinear Schwarz Method to Precondition Newton's Method,"Dolean, V. | Gander, M. J. | Kwok, F. | Masson, R. | Kheriji, W.",v1,v1,1,6,2026-12-23
 1606.06310,https://arxiv.org/abs/1606.06310,2016-06-15,Substructured formulations of nonlinear structure problems - influence of the interface condition,"Negrello, Camille | Gosselet, Pierre | Rey, Christian | Pebrel, Julien",v1,v1,1,2,2026-12-23
@@ -34,6 +36,7 @@ arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versio
 1611.05212,https://arxiv.org/abs/1611.05212,2016-11-16,Rate optimal adaptive FEM with inexact solver for nonlinear operators,"Gantner, Gregor | Haberl, Alexander | Praetorius, Dirk | Stiftner, Bernhard",v1 v2,v2,1,1,2026-12-23
 1611.08967,https://arxiv.org/abs/1611.08967,2016-11-28,A Discretization-Accurate Stopping Criterion for Iterative Solvers for Finite Element Approximation,"Cai, Zhiqiang | Cao, Shuhao | Falgout, Robert D.",v1 v2 v3,v3,0,1,2026-12-23
 1612.00593,https://arxiv.org/abs/1612.00593,2016-12-02,PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation,"Qi, Charles R. | Su, Hao | Mo, Kaichun | Guibas, Leonidas J.",v1 v2,,1,0,2026-12-23
+1701.06951,https://arxiv.org/abs/1701.06951,2017-01-24,A fast and stable test to check if a weakly diagonally dominant matrix is a nonsingular M-matrix,"Azimzadeh, Parsiad",v1 v2 v3 v4,v4,0,2,2026-12-23
 1706.09179,https://arxiv.org/abs/1706.09179,2017-06-28,Randomized Local Model Order Reduction,"Buhr, Andreas | Smetana, Kathrin",v1 v2 v3,,1,0,2026-12-23
 1802.01973,https://arxiv.org/abs/1802.01973,2018-02-06,Shorted operators and minus order,"Contino, Maximiliano | Giribet, Juan Ignacio | Maestripieri, Alejandra",v1,v1,1,1,2026-12-23
 1803.04224,https://arxiv.org/abs/1803.04224,2018-03-12,Calder\'on's Inverse Problem with a Finite Number of Measurements,"Alberti, Giovanni S. | Santacesaria, Matteo",v1,v1,0,1,2026-12-23

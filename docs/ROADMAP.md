@@ -4,8 +4,9 @@
 
 The [coverage review](Coverage.md) links the proof obligations to the current Lean statements. The [movement criterion](../References/Columns/Corridor.md) settles the minimax choice for prescribed site losses. Two questions remain.
 
-1. Formalize the [reachability criterion](Coverage.md#grounding-a-discrete-patch) for a linear stencil and construct a decreasing rank from shortest paths. Instantiate the existing [comparison theorem](../References/Columns/ColumnCut.lean#L238) on the padded patches and derive the inputs to the [scheduled reconstruction theorem](../References/Columns/ColumnCut.lean#L1099).
-2. Starting from a left inverse on finite-dimensional spaces, prove the lower spectral bound in [Mandel and Sousedík, Lemma 4.1](https://arxiv.org/pdf/0708.4031v1#page=6). Obtain the upper bound from the energy norm of the resulting projection before specializing to the two interface preconditioners.
+1. Assemble the two [grounded patch networks](Coverage.md#grounding-a-discrete-patch) from the concrete rectangular grid, including padded rows. Supply the hypotheses of [the finite-horizon theorem](../References/Columns/ColumnCut.lean#L1364) for the cubic stencil.
+2. The abstract [left-inverse estimate](../References/Interfaces/DualPrimal.lean#L154) and [multiplicity comparison](../References/Interfaces/README.md) address the algebra in [Mandel and Sousedík, Lemmas 4.1–4.2](https://arxiv.org/pdf/0708.4031v1#page=6). Next construct the averaging and jump maps from a partition and coarse constraints. Establish when the spaces have the dimension ordering required at one.
+3. Derive a bound on the averaging projection for a mesh family with fixed shape regularity. Isolate every dependence on the subdomain diameter, element size and coefficient contrast.
 
 ## After the single query result
 

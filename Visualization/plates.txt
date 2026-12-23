@@ -1,5 +1,5 @@
 # Proof maps
-assets/readme/proof-graph.png|The path from Schur elimination to history search|The dark path follows one chain across the 217 modules. The 2,554 fine points mark source locations.|Visualization/README.md#reading-the-graph|assets/readme/proof-graph.pdf
+assets/readme/proof-graph.png|The path from Schur elimination to history search|The dark path follows one chain across the 218 modules. The 2,619 fine points mark source locations.|Visualization/README.md#reading-the-graph|assets/readme/proof-graph.pdf
 Visualization/schwarz.svg|Schwarz methods and their dependencies|Large points represent modules. The fine branches group theorem locations by the module that contains them.|Visualization/README.md#counting-the-theorem-points
 Visualization/Website/atlas.svg|Imports in the original core|Each link records an import among the original 51 modules. This view gives the structure of that smaller library.|docs/GRAPH_SPEC.md
 References/Figures/weighted_proof.svg|Weighted Schwarz proof dependencies|The 19 theorems share 21 direct references. Each arrow points from a prerequisite to a proof that uses it.|References/Figures/README.md#a-route-through-the-proofs|References/Figures/weighted_proof.pdf
@@ -71,3 +71,6 @@ References/Columns/reacting.svg|Cubic reaction on the same grid|The color scale 
 References/Columns/amplitude.svg|Dependence of the optimal cut on amplitude|The left panel compares all legal cuts at three radii. The right panel marks eleven samples. Transition radii remain open.|References/Columns/ColumnCut.md#a-nonlinear-change-of-optimal-column|References/Columns/columns.pdf@5
 References/Columns/proof.svg|Comparison principles and cut selection|Arrows show selected direct Lean references. The middle panel treats finite error tables and the right panel constructs the solves.|References/Columns/ColumnCut.md#proof-map-and-reproduction|References/Columns/columns.pdf@6
 References/Columns/movement.svg|Movement between adjacent rows|The linear gain falls to 0.04683 at a step limit of two. Each point on the right gives the smallest limit attaining the free-row optimum.|References/Columns/Corridor.md|References/Columns/columns.pdf@7
+# Interface spectra and grounding
+References/Interfaces/grounding.svg|Paths to a pinned vertex|A four-edge path reaches the boundary. The isolated block on the right supports a nonzero null vector.|References/Interfaces/README.md#grounding-on-a-patch|References/Interfaces/interfaces.pdf@1
+References/Interfaces/spectra.svg|Spectra of complementary projections|The nonunit roots agree at the matched lift. Varying only the dual lift changes the two dual eigenvalues.|References/Interfaces/README.md#a-pair-of-local-interface-matrices|References/Interfaces/interfaces.pdf@2

@@ -1,5 +1,11 @@
 # Lean-DDM research log
 
+## 2026-12-23 · Grounded patches and complementary projections
+
+[ColumnCut](../References/Columns/Proofs.md) now has 71 named Lean results. Eleven new statements connect paths to decreasing ranks, linear invertibility, comparison and the minimax selection of a field after simultaneous solves. The [new interface chapter](../References/Interfaces/Proofs.md) contains 32 named results. In the energy formulation, the two algebraic multiplicities at one differ by the difference in dimensions.
+
+Both modules were compiled with warnings treated as errors and independently replayed. The joint graph has 218 modules, 5,920 declarations and 24,390 direct references. The [numerical record](../References/Interfaces/README.md) distinguishes the exact matrix and stencil checks from the Lean theorems. Construction of a complete mesh family and uniform estimates remain open.
+
 ## 2026-12-23 · Cut movement between rows
 
 The [reconstruction theorem](../References/Columns/Corridor.md) treats integer cut positions with directed bounds on their differences. It gives the exact minimum, the least minimizing cut, a finite-horizon application to simultaneous updates and a sharp uniform loss bound for inaccurate scores. The [proof index](../References/Columns/Proofs.md) grew from 38 to 60 named results. The independent Lean replay reproduced 186 declarations with 702 distinct direct references in this unit.

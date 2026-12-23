@@ -1,11 +1,11 @@
 {
-  "graph_and_renderers": "133e2417cb369f20cda6bab6a05d83f334469813c656c27816a2a357a042977e",
-  "media_list": "643a682d0e61821abf30de1eb583c29af55b1996d22bb193779f972f1daeacd9",
+  "graph_and_renderers": "9fda55736701a359dbbdfb575eb856678f999e7a7368af99403660aafc07ae5d",
+  "media_list": "1e56d62c72c8356c37ff37142133347183c1e54295bbf33ef5af41018bb73ada",
   "posters": {
-    "proof-graph.pdf": "b3e614c69dac9ba9348d6e6f740033e4fd44e46ab5e74edb36cafda195824032",
-    "proof-graph.svg": "bc68f13b8973bfe2147fe5f9f7e871f5a2bd52a586b4e78869969715d96fe6ac",
-    "proof-graph.png": "6bda5a7ac7146593bb9570b6ce884fa452d434c620806fe7503678106045b4d9",
-    "proof-graph-mobile.svg": "bae204c2190187e10ed30366903b081d72efaf24866dec6fd9a4de54639c529d",
-    "proof-graph-mobile.png": "fabc05a2c7e3d5c735889328a28bb89a6c43f72fe532d516bf8c66831c232623"
+    "proof-graph.pdf": "73a137ab35b1ac8d108daf8b86a420752e9e27f281e8348f5428b92e73a67df7",
+    "proof-graph.svg": "b1bb376f44cfb92792601157cff22650b6852237a5f6d37b9e1b0d56c16cd646",
+    "proof-graph.png": "08eb5555e8ad7fc8a6e5749ee50c88f7d0474e88f0c0c0399cd4f6a30af7e49f",
+    "proof-graph-mobile.svg": "eb6523e55deaac0a31c4882c52c5ff3c6a5a2c2c0736b66edcee1c39603f5d17",
+    "proof-graph-mobile.png": "e5d0a526377c729aad069bfef28324bb1c6f92d0c09ca336446d265f2d9818d5"
   }
 }

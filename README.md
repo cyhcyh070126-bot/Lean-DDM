@@ -6,6 +6,8 @@ A Schwarz iteration can produce a small change in displacement while the interfa
 
 Lean-DDM studies when an interface measurement bounds the error in the reconstructed field. The [Lean proofs](Proofs.md) give stopping criteria for alternating Schwarz iteration and error bounds for exact and inexact interface solves. For overlapping subdomains, we determine [where to join the two local solutions](#optimal-reconstruction-after-two-parallel-updates) to minimize the maximum nodal error after two parallel updates.
 
+For nonoverlapping subdomains, the [primal and dual interface operators](#spectra-of-bddc-and-feti-dp) share their nonunit eigenvalues under complementary projections. The dimension of each space determines the difference in multiplicity at one.
+
 The [numerical experiments](#numerical-experiments) compare each reconstruction with a global FE solution and measure how a neural operator's prediction of the subdomain reaction affects equilibrium.
 
 [Proof index](docs/Foundations.md) · [Numerical results](docs/Results.md) · [Figures](docs/FIGURES.md) · [Literature](docs/LiteratureSurvey.md) · [Reproduction](#reproduce-the-results)
@@ -16,21 +18,21 @@ The [numerical experiments](#numerical-experiments) compare each reconstruction 
       <source media="(prefers-reduced-motion: reduce) and (max-width: 680px)" srcset="assets/readme/proof-graph-mobile.png">
       <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/proof-graph.png">
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="assets/readme/proof-graph-mobile.svg">
-      <img src="assets/readme/proof-graph.svg" width="1080" alt="A single Lean dependency graph with 29 labels. The graph rotates from a front view with the Poisson equation and Schur complement at the base, Schwarz methods in the middle and hybrid solvers at the top.">
+      <img src="assets/readme/proof-graph.svg" width="1080" alt="A single Lean dependency graph with 30 labels. The graph rotates from a front view with the Poisson equation and Schur complement at the base, Schwarz methods in the middle and hybrid solvers at the top.">
     </picture>
   </a>
 </p>
-<p align="center"><em>Dependencies among 217 Lean modules. The dark path runs from Schur elimination to acceleration with previous interface updates. The 2,576 small points mark declarations with known source locations.</em></p>
+<p align="center"><em>Dependencies among 218 Lean modules. The dark path runs from Schur elimination to acceleration with previous interface updates. The 2,619 small points mark declarations with known source locations.</em></p>
 
 <p align="center">
   <a href="Visualization/proof-graph.html?raw=1"><strong>Interactive graph</strong></a> &nbsp;·&nbsp;
   <a href="assets/readme/proof-graph.pdf?raw=1">Vector PDF</a> &nbsp;·&nbsp;
   <a href="Visualization/media/proof-graph.mp4?raw=1">Film · 60 fps</a> &nbsp;·&nbsp;
-  <a href="Visualization/README.md#theory-labels">29&nbsp;theory&nbsp;labels</a> &nbsp;·&nbsp;
+  <a href="Visualization/README.md#theory-labels">30&nbsp;theory&nbsp;labels</a> &nbsp;·&nbsp;
   <a href="docs/FIGURES.md">All figures</a>
 </p>
 
-The [figure book](docs/FigureBook.pdf?raw=1) contains 64 plates with links to the underlying calculations. Plates 12–14 compare trace and field errors, plates 15–22 compare FE reconstructions, and plates 58–64 show the optimal cuts on graded chains and nonlinear grids.
+The [figure book](docs/FigureBook.pdf?raw=1) contains 66 plates with links to the underlying calculations. Plates 12–14 compare trace and field errors, plates 15–22 compare FE reconstructions, and plates 58–64 show optimal cuts on graded chains and nonlinear grids. Plates 65–66 test graph connectivity and interface spectra.
 
 <a id="the-model"></a>
 <a id="what-is-proved"></a>
@@ -116,6 +118,45 @@ The next two tests illustrate how mesh size and stiffness affect the interpretat
 **Mesh refinement (a).** As the reciprocal element length $1/h$ increases, the trace error stays at one. The sum of the two displacement increments measured in $L^2$ decreases as $2\sqrt{h/3}$. A [fixed volume tolerance](References/FieldStop.md) therefore loses control of the trace error.
 
 **Interface stiffness (b).** Increasing the curvature penalty $k$ in a [four-piece spring chain](References/SchurAudit.md) improves the coefficient $s$ in the residual bound $sE^2\le\lVert r\rVert_2^2$. For this family the sharp coefficient remains strictly below $4-\sqrt{40/3}$.
+
+### When does a patch have a unique solution?
+
+A patch can lose uniqueness before an interface iteration even starts. Let $w_{ij}\ge0$ be the weight of a directed edge from site $i$ to site $j$. The diagonal term $d_i\ge0$ accounts for coupling to prescribed data. A site with $d_i>0$ is pinned.
+
+```math
+(Au)_i=d_i u_i+\sum_j w_{ij}(u_i-u_j).
+```
+
+On a finite patch, [invertibility](References/Columns/ColumnCut.lean#L1315) and the [comparison principle](References/Columns/ColumnCut.lean#L1325) are each equivalent to a path from every site to a pin along positive edges. The shortest distance supplies the [least decreasing rank](References/Columns/ColumnCut.lean#L1255) used in the proof.
+
+![Paths to the boundary on a grounded patch and a twelve-site component with no path to a pin](References/Interfaces/grounding.svg)
+
+**Grounded and disconnected patches.** Each square represents an unknown. A path of four edges connects the marked interior site to the boundary in (a). Removing all edges around the orange block in (b) leaves a nonzero field with zero residual. Set the field to one on those 12 sites and zero elsewhere. The [exact stencil calculation](References/Interfaces/README.md#grounding-on-a-patch) checks every row. For continuous nondecreasing local reactions vanishing at zero, [the patch theorem](References/Columns/ColumnCut.lean#L1364) uses reachability as a sufficient condition together with nonnegative, trace-supported loads bounded by the pinned weights.
+
+## Spectra of BDDC and FETI-DP
+
+Let $T$ map assembled traces into the energy space and let $L$ average local copies. Let $M$ measure jumps and $S$ lift them. Suppose $LT=I$, $MS=I$ and $TL+SM=I$. In the [finite-dimensional formulation](References/Interfaces/README.md#setting), adjoints use the energy inner product on the local space. The two preconditioned operators are
+
+```math
+K_p=LL^{\ast}T^{\ast}T,\qquad
+K_d=S^{\ast}SMM^{\ast}.
+```
+
+Write $m_p(\lambda)$ and $m_d(\lambda)$ for the algebraic multiplicities of a real root. The [nonunit spectrum](References/Interfaces/DualPrimal.lean#L311) and the [exception at one](References/Interfaces/DualPrimal.lean#L318) obey
+
+```math
+m_p(\lambda)=m_d(\lambda)\qquad(\lambda\ne1).
+```
+
+```math
+m_p(1)-m_d(1)=\dim U-\dim W,
+```
+
+where $U$ is the assembled space and $W$ the multiplier space. In particular, the ordering at one depends on the dimensions. With [three copies of one scalar](References/Interfaces/README.md#three-copies-of-a-shared-scalar) and two independent jumps, the unit multiplicities are one and two.
+
+![Shared roots at matched projections and the effect of changing the dual weight](References/Interfaces/spectra.svg)
+
+**Effect of the dual lift.** In (a), the two nonunit eigenvalues coincide for every one of the 32 stiffness ratios tested. The dashed line records the extra primal root at one. In (b), the stiffness ratio is eight. The dual lift varies while the primal averaging map stays fixed. Only the midpoint preserves complementarity. The [polynomial test](References/Interfaces/README.md#a-pair-of-local-interface-matrices) compares coefficients in exact arithmetic. A uniform estimate under mesh refinement still requires a bound on the energy norm of the projection.
 
 ## Optimal reconstruction after two parallel updates
 
@@ -576,11 +617,11 @@ The [classical theory](References/Classical.md) begins with [Schwarz's alternati
 
 The [literature survey](docs/LiteratureSurvey.md) and [passage comparisons](References/ClaimAudit.md) distinguish the hypotheses in each source from those used in Lean.
 
-The [joint graph](Visualization/README.md#reading-the-graph) contains 5,787 declarations in 217 modules, including [23 root modules](docs/Foundations.md#root-modules). Its 23,899 direct references between distinct declarations give 752 directed pairs of distinct modules. Of the [2,576 source locations](Visualization/README.md#counting-the-theorem-points), 2,562 are explicit theorem declarations, 13 are projections of proof fields and one is an instance.
+The [joint graph](Visualization/README.md#reading-the-graph) contains 5,920 declarations in 218 modules, including [24 root modules](docs/Foundations.md#root-modules). Its 24,390 direct references between distinct declarations give 752 directed pairs of distinct modules. Of the [2,619 source locations](Visualization/README.md#counting-the-theorem-points), 2,605 are explicit theorem declarations, 13 are projections of proof fields and one is an instance.
 
-The [full explorer](Visualization/explorer.html?raw=1) distinguishes references in types from references in proofs. The [18 step-by-step proofs](docs/Foundations.md) and [90 proof paths](Supplements/Atlas/Paths.md) give shorter routes through the graph.
+The [full explorer](Visualization/explorer.html?raw=1) distinguishes references in types from references in proofs. The [20 step-by-step proofs](docs/Foundations.md) and [90 proof paths](Supplements/Atlas/Paths.md) give shorter routes through the graph.
 
-The [companion index](References/ProofIndex.md#how-to-read-the-evidence) classifies 167 theorems by their relation to the literature. Together with the [60 theorems on column cuts](References/Columns/Proofs.md), these give 227 entries in the companion search.
+The [companion index](References/ProofIndex.md#how-to-read-the-evidence) classifies 167 theorems by their relation to the literature. Together with [71 results on grounded patches and column cuts](References/Columns/Proofs.md) and [32 on complementary projections](References/Interfaces/Proofs.md), these give 270 entries in the companion search.
 
 The [edition notes](docs/LiteratureSurvey.md#editions-and-online-access) document source versions and access limits. The [historical cross-check](References/Archive/README.md) records gaps in the bibliography. The [research plan](docs/ROADMAP.md) lists open problems. We make no claim of priority for the formalized results.
 
@@ -611,16 +652,17 @@ lake env python References/check_newton.py
 python References/Archive/check.py
 ```
 
-The [kernel checks](Verification/README.md) cover the core and the supplementary modules. The audited axiom sets are contained in `propext`, `Classical.choice` and `Quot.sound`. The [CI runs](https://github.com/cyhcyh070126-bot/Lean-DDM/actions) report verification and experiment checks separately.
+The [kernel checks](Verification/README.md) cover the core and the supplementary modules. The parallel Schwarz check replays the [column-cut proofs](References/Columns/Proofs.md). The Schur check replays the [interface spectra](References/Interfaces/Proofs.md). The audited axiom sets are contained in `propext`, `Classical.choice` and `Quot.sound`. The [CI runs](https://github.com/cyhcyh070126-bot/Lean-DDM/actions) report verification and experiment checks separately.
 
 <a id="numerical-checks"></a>
 
-In a Python 3.13 virtual environment, the following commands reproduce the reaction study and check the catalogue against its table and SVG.
+In a Python 3.13 virtual environment, the following commands check the exact matrix identities, reproduce the reaction study and compare the catalogue with its table and SVG.
 
 ```sh
 python -m pip install -r Experiments/Figures/requirements.txt
 python -m pip install sympy==1.14.0 mpmath==1.3.0
 python References/check_chain.py
+python References/Interfaces/check.py
 python Experiments/ReactionBounds/study.py
 python Experiments/ReactionBounds/stress.py
 python Visualization/catalogue.py

@@ -93,9 +93,9 @@ def check_rotation(path, counts, mobile):
     assert kinds["edge"] + kinds["spine"] == counts["links"]
     assert kinds["theorem"] == kinds["tip"] == counts["leaves"]
     assert kinds["module"] == counts["nodes"]
-    assert kinds["leader"] == kinds["focus"] == 29
+    assert kinds["leader"] == kinds["focus"] == 30
     labels = list(svg.iter(ns + "text"))
-    assert len(labels) == (58 if mobile else 29)
+    assert len(labels) == (60 if mobile else 30)
     for node in list(svg.iter(ns + "path")) + labels:
         anim = node.find(ns + "animate")
         assert anim is not None and anim.attrib["repeatCount"] == "indefinite"
@@ -159,10 +159,11 @@ def check():
     ext = {r["id"] for r in ref}
     added = dict(nodes=len({r["module"] for r in ref}), decl=len(ext),
                  deps=sum(v in ext for u,v in edges), leaves=sum(bool(r["module_line"]) for r in ref))
-    assert added == dict(nodes=24, decl=523, deps=1722, leaves=227)
+    assert added == dict(nodes=25, decl=656, deps=2213, leaves=270)
     assert f"{added['leaves']} entries" in main
     assert f"{counts['routes']} step-by-step proofs" in main
-    assert len({r['id'] for r in ref if r['module_line'] and r['module'] == 'Ref.ColumnCut'}) == 60
+    assert len({r['id'] for r in ref if r['module_line'] and r['module'] == 'Ref.ColumnCut'}) == 71
+    assert len({r['id'] for r in ref if r['module_line'] and r['module'] == 'Ref.DualPrimal'}) == 32
     assert {graph["decl"][i][0] for i in graph["snippets"]} & ext == {
         r["id"] for r in ref if r["module_line"]}
     assert sum(a.startswith("Ref.") for a,b in module_edges) == 24
@@ -206,7 +207,7 @@ def check():
     assert 'Visualization/media/orbit.mp4' in read(ROOT / 'docs/FIGURES.md')
     paths = sum(s.startswith("- ") for s in read(ATLAS / "Paths.md").splitlines())
     assert f"{paths} proof paths" in main
-    assert "29&nbsp;theory&nbsp;labels" in main
+    assert "30&nbsp;theory&nbsp;labels" in main
     for name, digest in json.loads(read(MOTION / "manifest.json"))["inputs"].items():
         assert sha256((ATLAS / name).read_bytes()).hexdigest() == digest, name
     refresh.check()

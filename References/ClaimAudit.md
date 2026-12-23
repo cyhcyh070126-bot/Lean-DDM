@@ -8,7 +8,7 @@ Convergence for each initial vector, a contraction factor uniform in the mesh an
 
 <!-- checked-counts 2349 457 1647 46 45 1556 34 33 93 245 11 2335 513 167 152 -->
 
-The audit joins the [earlier register](../Verification/Proofs.csv) to the later [reaction measurements](../Supplements/Probes/claims.csv). Every one of the **2,349 source locations in those two exports** has an entry. The [classification](../Visualization/README.md#counting-the-theorem-points) gives **2,335 explicit theorems**, 13 projections of proof fields and one instance. The 167 [companion theorems](ProofIndex.md) have their own audit. The [current graphic](../Visualization/README.md#reading-the-graph) includes both sets and [60 column-cut theorems](Columns/Proofs.md), for 2,576 source points.
+The audit joins the [earlier register](../Verification/Proofs.csv) to the later [reaction measurements](../Supplements/Probes/claims.csv). Every one of the **2,349 source locations in those two exports** has an entry. The [classification](../Visualization/README.md#counting-the-theorem-points) gives **2,335 explicit theorems**, 13 projections of proof fields and one instance. The 167 [companion theorems](ProofIndex.md) have their own audit. The [current graphic](../Visualization/README.md#reading-the-graph) includes both sets and [71 patch and cut theorems](Columns/Proofs.md) and [32 spectral results](Interfaces/Proofs.md), for 2,619 source points.
 
 | Population | Evidence attached to individual source locations | Remaining limit |
 |---|---|---|

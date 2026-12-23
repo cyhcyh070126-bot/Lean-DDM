@@ -14,7 +14,8 @@
     "cut_graph.csv": "70a8debca01065c1e77a6c2577552551468846d7c1bb65fdb8ada115177ea0b8",
     "companion_theorems.csv": "b59ebee8465c7812981cf1a3ab0fc8c204689344f1a142eb71659164c2be6b23",
     "companion_edges.csv": "232a4aea1b3cd7c87ebbaafa06caee802b1d6f0277ec61d9a1027759e662a649",
-    "Columns/column_graph.csv": "d0d3ad82e72d99f5c1b5c88ee5f3513ddf9221c4825a07b5e485e4d7485e9c52"
+    "Columns/column_graph.csv": "8369cd32845989192eaa03c93ce3baef8d786c039205150b7cc8be9a230c0984",
+    "Interfaces/spectral_graph.csv": "0b10237d38ced6f76a3fd487e27e1e9fba14f6084a01f13e0b05595ae8142eba"
   },
   "source_inputs": {
     "DDM.lean": "b7fbc49f83211d8af45b31d7b399103de748371dc60ce2174b15c90026f96435",
@@ -70,10 +71,11 @@
     "DDM/VonNeumann.lean": "14ab3c03916eaac94945debf051e97dd421bc634e3fc20db7126f65b7b6bf97e",
     "DDM/XZ.lean": "43ccb1c0e77ec93e7914608ce50aa9069292f8a1e46ac2ea90e838f955384fe8",
     "Proofs.md": "ce3b17a2837c122644cd40a1e7324929813f1affc7e69e31ffece77e37f7fa78",
-    "References/Columns/ColumnCut.lean": "324302d0eb210c6eae921a7c7900bbc4cee59aaa97de32b8c251d5eba0309f30",
+    "References/Columns/ColumnCut.lean": "9a89baa9a076e01e994aeaa21af55c624105db19f07c68b9794c0e9ee223f87b",
     "References/DenseDraws.lean": "52bc628ae8e96233c0e1d7f6aae494bbcd69ba9b5cc36c15bf7cc84da1afcaef",
     "References/FieldStop.lean": "b1e076118711c7bd7e7c9192f7825e998369dc881c52be54f3a0c47929bc097f",
     "References/HSchwarz.lean": "9a2afd4156ee86f102ffaad757360b57cd5844a2ce3fb3f33f9fb9a5665af2aa",
+    "References/Interfaces/DualPrimal.lean": "30ec48a84229e081d6af97864d043be4cd2920addc5abbcc11667efaba13a39a",
     "References/ModeBudget.lean": "5722127538153b3e3d9754c65d410f6c2680a810e7eef0c527f559c53c0c1300",
     "References/NewtonBudget.lean": "fdb817b2f810fa8629596938fd13779ef2c87453e487ad88736218c6b246c466",
     "References/NewtonDefect.lean": "86a0b81295c87492fd2e6d1ac49c933f1fe6d54d80488a1fbdca6deeade1d89d",
@@ -180,14 +182,14 @@
     "edges.csv": "6d83f643dbfd4a256fe3305c8f7d693e0603c9e0275e254845e5e9b7d2e3cf30"
   },
   "counts": {
-    "routes": 18,
-    "snippets": 2576,
-    "nodes": 217,
-    "leaves": 2576,
+    "routes": 20,
+    "snippets": 2619,
+    "nodes": 218,
+    "leaves": 2619,
     "links": 752,
     "stops": 8,
-    "decl": 5787,
-    "deps": 23899
+    "decl": 5920,
+    "deps": 24390
   },
   "spine": [
     "DDM.Schur",
@@ -267,5 +269,5 @@
       "level": 17
     }
   ],
-  "source_revision": "91ab83625f9b7756b3f986524095e1bb7e971461"
+  "source_revision": "4a93233eb83fe6ebffdfeabeb323d30075e627eb"
 }

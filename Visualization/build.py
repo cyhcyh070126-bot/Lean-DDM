@@ -294,6 +294,8 @@ def build():
         n=len(groups[i])
         orient=math.atan2(-.48+rng.uniform(-.42,.45),side)
         phase=levels[m]+rng.uniform(0,.34)
+        # Reserve the final 0.32 for the last point and 0.48 for its fade.
+        phase=min(phase,height+.26)
         if m in trunk: phase=levels[m]+.05
         nodes.append(dict(m=m,p=[round(v,3) for v in xyz[m]],d=levels[m],
                           t=round(phase,4),n=n,src=src[m]['source'],s=side))

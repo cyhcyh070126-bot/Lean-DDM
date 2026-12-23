@@ -151,8 +151,9 @@ RawMesh,Supplements/Refinement/README.md,1925,7,5,9,28
 ReactionData,Supplements/Probes/ReactionData.lean,1,38,12,118,124
 ReactionForms,Supplements/Probes/ReactionForms.lean,1,38,15,115,0
 ReactionGuard,Supplements/Reactions/README.md,775,25,9,50,72
-Ref.ColumnCut,References/Columns/ColumnCut.lean,1,186,60,702,0
+Ref.ColumnCut,References/Columns/ColumnCut.lean,1,248,71,928,0
 Ref.DenseDraws,References/DenseDraws.lean,1,2,2,1,0
+Ref.DualPrimal,References/Interfaces/DualPrimal.lean,1,71,32,265,0
 Ref.FieldStop,References/FieldStop.lean,1,8,6,13,1
 Ref.HSchwarz,References/HSchwarz.lean,1,5,4,3,20
 Ref.ModeBudget,References/ModeBudget.lean,1,25,10,73,19

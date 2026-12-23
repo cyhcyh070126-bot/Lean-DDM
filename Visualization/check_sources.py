@@ -112,9 +112,9 @@ def check_labels(points):
     table = (HERE / "README.md").read_text(encoding="utf8").split(
         "## Theory labels", 1)[1].split("## Follow a proof", 1)[0]
     entries = re.findall(r"\| \[([^]]+)\]\(([^?#]+)(?:\?plain=1)?#L(\d+)\)", table)
-    assert len({label for label, _, _ in entries}) == len(entries) == 29
+    assert len({label for label, _, _ in entries}) == len(entries) == 30
     ids = [points[(HERE/path).resolve(), int(number)] for _, path, number in entries]
-    assert len(set(ids)) == 29
+    assert len(set(ids)) == 30
 
 
 if __name__ == "__main__":
@@ -123,4 +123,4 @@ if __name__ == "__main__":
     points, counts = classify()
     check_labels(points)
     print('Checked all excerpts against source files pinned at', check_excerpts(points))
-    print(len(points), "source positions and 29 label targets checked", counts)
+    print(len(points), "source positions and 30 label targets checked", counts)

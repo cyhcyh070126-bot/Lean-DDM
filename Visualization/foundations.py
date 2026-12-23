@@ -165,6 +165,24 @@ ROUTES = [
          "A feasible threshold for one legal cut also bounds the selected cut."),
         ("ColumnCut.staircase", "Choose each row independently", "minₖ maxᵢ eᵢ(k)",
          "Apply the bound row by row. This comparison imposes no smoothness or slope constraint between rows.")]),
+    ("Graph Laplacian · Reachability and comparison", [
+        ("ColumnCut.positive_rhs_reaches", "Trace a path to a pin", "Ax > 0",
+         "Minimize x on the vertices that cannot reach a pin. No positive edge leaves this set. A positive load at its minimum is impossible."),
+        ("ColumnCut.pinned_iff", "Test invertibility", "Ax = 1",
+         "A bijective operator solves the unit load. Conversely, reachability gives comparison, hence injectivity and then surjectivity."),
+        ("ColumnCut.comparison_iff", "Recover the order", "Au ≤ Av ⇒ u ≤ v",
+         "Comparison implies injectivity. For the linear patch with nonnegative edge weights and leakage it is equivalent to reachability.")]),
+    ("Interface spectra · BDDC and FETI-DP", [
+        ("DualPrimal.shifted_symmetry", "Pull back the energy", "D = K − λI",
+         "Lifting by T makes the shifted operator symmetric in the energy product."),
+        ("DualPrimal.no_chain", "Exclude Jordan chains", "D²u = 0 ⇒ Du = 0",
+         "Move one factor across the inner product. Injectivity of the lift forces Du to vanish."),
+        ("DualPrimal.semisimple", "Identify the eigenspace", "ker Dⁿ ⊆ ker D",
+         "Every generalized eigenvector already lies in the ordinary eigenspace."),
+        ("DualPrimal.algebraic_multiplicity", "Count roots", "λ ≠ 1",
+         "The transfer between complementary projections identifies eigenspaces. Semisimplicity gives the algebraic multiplicities."),
+        ("DualPrimal.primal_dual", "Reverse the dual factors", "Kᴅ = S*SM M*",
+         "Taking the adjoint reverses the factors and preserves multiplicities. The nonunit roots agree.")]),
 ]
 
 

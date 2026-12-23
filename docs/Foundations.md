@@ -2,7 +2,7 @@
 
 [The model](../README.md#the-model) · [3D explorer](../Visualization/explorer.html?raw=1) · [Historical sources](../References/Classical.md) · [More proof paths](../Supplements/Atlas/Paths.md)
 
-## 18 routes through the proofs
+## 20 routes through the proofs
 
 In the downloaded explorer, choose **Follow a proof** and use the numbered steps. Each step after the first uses the preceding declaration in its Lean body. Other hypotheses and dependencies still enter at every step. The links below open the actual source lines.
 
@@ -169,9 +169,27 @@ In the downloaded explorer, choose **Follow a proof** and use the numbered steps
 | 1 | [`ColumnCut.transfer`](../References/Columns/ColumnCut.lean#L42) | **Preserve a peak bound.** maxᵢ eᵢ ≤ v<br>A feasible threshold for one legal cut also bounds the selected cut. |
 | 2 | [`ColumnCut.staircase`](../References/Columns/ColumnCut.lean#L555) | **Choose each row independently.** minₖ maxᵢ eᵢ(k)<br>Apply the bound row by row. This comparison imposes no smoothness or slope constraint between rows. |
 
+### 19. Graph Laplacian · Reachability and comparison
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ColumnCut.positive_rhs_reaches`](../References/Columns/ColumnCut.lean#L1292) | **Trace a path to a pin.** Ax > 0<br>Minimize x on the vertices that cannot reach a pin. No positive edge leaves this set. A positive load at its minimum is impossible. |
+| 2 | [`ColumnCut.pinned_iff`](../References/Columns/ColumnCut.lean#L1315) | **Test invertibility.** Ax = 1<br>A bijective operator solves the unit load. Conversely, reachability gives comparison, hence injectivity and then surjectivity. |
+| 3 | [`ColumnCut.comparison_iff`](../References/Columns/ColumnCut.lean#L1325) | **Recover the order.** Au ≤ Av ⇒ u ≤ v<br>Comparison implies injectivity. For the linear patch with nonnegative edge weights and leakage it is equivalent to reachability. |
+
+### 20. Interface spectra · BDDC and FETI-DP
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.shifted_symmetry`](../References/Interfaces/DualPrimal.lean#L207) | **Pull back the energy.** D = K − λI<br>Lifting by T makes the shifted operator symmetric in the energy product. |
+| 2 | [`DualPrimal.no_chain`](../References/Interfaces/DualPrimal.lean#L217) | **Exclude Jordan chains.** D²u = 0 ⇒ Du = 0<br>Move one factor across the inner product. Injectivity of the lift forces Du to vanish. |
+| 3 | [`DualPrimal.semisimple`](../References/Interfaces/DualPrimal.lean#L236) | **Identify the eigenspace.** ker Dⁿ ⊆ ker D<br>Every generalized eigenvector already lies in the ordinary eigenspace. |
+| 4 | [`DualPrimal.algebraic_multiplicity`](../References/Interfaces/DualPrimal.lean#L244) | **Count roots.** λ ≠ 1<br>The transfer between complementary projections identifies eigenspaces. Semisimplicity gives the algebraic multiplicities. |
+| 5 | [`DualPrimal.primal_dual`](../References/Interfaces/DualPrimal.lean#L311) | **Reverse the dual factors.** Kᴅ = S*SM M*<br>Taking the adjoint reverses the factors and preserves multiplicities. The nonunit roots agree. |
+
 ## Root modules
 
-The combined export has 23 modules with no incoming reference from a different project module. Both declaration types and proof bodies count. Imports alone do not create an edge. For example, `DDM.Maximum` imports `DDM.Poisson`, but its exported declarations do not refer to any declaration in that module.
+The combined export has 24 modules with no incoming reference from a different project module. Both declaration types and proof bodies count. Imports alone do not create an edge. For example, `DDM.Maximum` imports `DDM.Poisson`, but its exported declarations do not refer to any declaration in that module.
 
 A root may use Mathlib, Lean primitives and earlier results within the same file. An independent modern example can therefore be a root. The count in the last column is the number of distinct other modules that refer directly to this module.
 
@@ -193,7 +211,8 @@ A root may use Mathlib, Lean primitives and earlier results within the same file
 | `ReactionForms` | Positive forms for reaction measurements | [`DDM.Probes.Pos.cauchy`](../Supplements/Probes/ReactionForms.lean#L56) | 15 | 37 |
 | `HybridNewton` | Local nonlinear corrections | [`DDM.HybridNewton.correction`](../Supplements/SolverBridge/HybridNewton.lean#L29) | 8 | 0 |
 | `Ref.WeightedRows` | Positive comparison weights | [`WeightedRows.scaling`](../References/WeightedRows.lean#L38) | 4 | 5 |
-| `Ref.ColumnCut` | Optimal cuts on nonlinear grids | [`ColumnCut.grounded_cut`](../References/Columns/ColumnCut.lean#L443) | 60 | 0 |
+| `Ref.DualPrimal` | Complementary energy projections | [`DualPrimal.primal_dual`](../References/Interfaces/DualPrimal.lean#L311) | 32 | 0 |
+| `Ref.ColumnCut` | Optimal cuts on nonlinear grids | [`ColumnCut.grounded_cut`](../References/Columns/ColumnCut.lean#L443) | 71 | 0 |
 | `Ref.OptimalCut` | Optimal cut for a pair of parallel updates | [`OptimalCut.optimal`](../References/OptimalCut.lean#L212) | 23 | 0 |
 | `Ref.TwoPass` | Parallel interface products | [`TwoPass.radius`](../References/TwoPass.lean#L56) | 8 | 1 |
 | `Ref.UnpairedRobin` | Mismatched scalar spectra | [`UnpairedRobin.band`](../References/UnpairedRobin.lean#L19) | 7 | 0 |

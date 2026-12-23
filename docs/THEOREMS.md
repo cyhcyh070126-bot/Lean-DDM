@@ -1,8 +1,12 @@
 # Theorem register
 
+## Comparison and interface spectra
+
+For nonnegative directed stencils, the [least path rank](../References/Columns/ColumnCut.lean#L1255) gives a comparison proof and [a criterion for bijectivity](../References/Columns/ColumnCut.lean#L1315). The [projection index](../References/Interfaces/Proofs.md) links the energy bounds, transfer, exclusion of Jordan chains and unit multiplicity identity. The [source comparison](../References/Interfaces/README.md#source-comparison) records the assumptions on the multiplier space.
+
 ## Optimal cuts on chains and rectangular grids
 
-The [separate proof index](../References/Columns/Proofs.md) covers 60 results, including the [resistance bracket](../References/Columns/ColumnCut.lean#L714), [bounded response theorem](../References/Columns/ColumnCut.lean#L532), [existence and optimality](../References/Columns/ColumnCut.lean#L443) and [independent row cuts](../References/Columns/ColumnCut.lean#L555). See the [mathematical scope](../References/Columns/ColumnCut.md) before applying them.
+The [separate proof index](../References/Columns/Proofs.md) covers 71 results, including the [resistance bracket](../References/Columns/ColumnCut.lean#L714), [bounded response theorem](../References/Columns/ColumnCut.lean#L532), [existence and optimality](../References/Columns/ColumnCut.lean#L443) and [independent row cuts](../References/Columns/ColumnCut.lean#L555). See the [mathematical scope](../References/Columns/ColumnCut.md) before applying them.
 
 The [directed budget theorem](../References/Columns/ColumnCut.lean#L921) gives the least minimizing boundary. Its [finite-horizon version](../References/Columns/ColumnCut.lean#L1047) allows a different admissible cut at every step. [Order preservation](../References/Columns/ColumnCut.lean#L1099) gives attainment, and the [perturbation estimate](../References/Columns/ColumnCut.lean#L1148) separates overestimation and underestimation. The [scope review](Coverage.md) records outstanding implications by theory.
 

@@ -12,7 +12,7 @@ The [source audit](../References/ClaimAudit.md) matches both exports to their ac
 
 ## Rebuild the 193 Atlas and reaction modules
 
-These two layers account for 193 of the 217 modules in the graph. The other 24 come from 23 companion files and the [column-cut chapter](../References/Columns/Proofs.md). Run the [complete sequence](../README.md#lean-and-the-proof-graph) to cover all four groups. In a full Git checkout, `python Visualization/source_revision.py` checks the two offline viewers against the actual files at the linked commit.
+These two layers account for 193 of the 218 modules in the graph. The other 25 come from 23 companion files and the chapters on [column cuts](../References/Columns/Proofs.md) and [interface spectra](../References/Interfaces/Proofs.md). Run the [complete sequence](../README.md#lean-and-the-proof-graph) to cover all five groups. In a full Git checkout, `python Visualization/source_revision.py` checks the two offline viewers against the actual files at the linked commit.
 
 [Scientific review](../docs/ScientificReview.md) · [Statement register](Proofs.csv) · [Check the 76 derivation records](../Blueprint/Origins.md#check-the-tables) · [Direct dependencies](../Supplements/Atlas/dependencies.csv)
 
