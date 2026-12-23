@@ -202,7 +202,7 @@ At the unchecked stop $\sqrt V=9.751\times10^{-7}$ while the field error exceeds
 
 ## Scope of the proofs
 
-The comparison, matched step and projection arguments build on the repository's [matrix energy proof](../../DDM/MatrixEnergy.lean), [substructure algebra](../Schur/README.md) and [equilibration chapter](../Equilibration/README.md). The separate [multisecant analysis](../../DDM/Multisecant.lean) studies residuals of extrapolated updates. Here we evaluate a bound on the resulting trace directly. The proofs below combine them with a field-based decision and a trial acceptance test. The path obstruction follows from an elementary incidence cancellation. The source review gives context and identifies related work. Mathematical priority remains open.
+The comparison, matched step and projection arguments build on the repository's [matrix energy proof](../../DDM/MatrixEnergy.lean), [substructure algebra](../Schur/README.md) and [equilibration chapter](../Equilibration/README.md). The separate [multisecant analysis](../../DDM/Multisecant.lean) studies residuals of extrapolated updates. Here we evaluate a bound on the resulting trace directly. The proofs below combine them with a field-based decision and a trial acceptance test. The path obstruction follows from an elementary incidence cancellation. The source review gives context and identifies related work. The comparison concerns the mathematical hypotheses and conclusions.
 
 | Module | Named theorems | Named declarations | Kernel declarations | Direct project edges | Main conclusions |
 |---|---:|---:|---:|---:|---|

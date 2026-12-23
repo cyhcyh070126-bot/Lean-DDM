@@ -154,7 +154,7 @@ The experiment checks the gap identity, each gain, both bounds, the reconstructi
 | [Xu, 1992, §§3–4](https://doi.org/10.1137/1034116) and [Griebel and Oswald, 2012](https://doi.org/10.1016/j.laa.2012.04.052) | Stable space decompositions and greedy Schwarz selection. The finite paired estimate above is derived here with its own hypotheses. |
 | [Parret-Fréaud et al., Eq. (3) and the following hypercircle discussion](https://arxiv.org/pdf/1208.6385#page=5) and [Rey, Rey and Gosselet, Theorem 1 and Lemmas 1–2](https://arxiv.org/pdf/1312.4505#page=10) | Admissibility and error separation in domain decomposition. Their continuum estimators require further reconstruction. These proofs compare iterates to a fixed discrete solution only. |
 
-The names in the text refer to project declarations. No numbered theorem above is claimed as an exact transcription of an article, and no priority claim is made. The open tasks include local inexact equilibrium, a sharper splitting estimate, sparse evaluation and controlled roundoff. This chapter does not certify continuum discretization error, pointwise stress or an untested neural operator.
+The named declarations give discrete output bounds under local equilibrium and the stated splitting estimates. Applying them to a learned response requires the same equilibrium checks and an independent bound on arithmetic error. The cited articles provide context for the estimates.
 
 ## Proof dependencies
 

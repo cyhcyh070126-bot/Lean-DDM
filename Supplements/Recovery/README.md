@@ -94,7 +94,7 @@ The [independent assembly](recovery_test.py) checks all 528 patterns for $N=2,3$
 
 In [overlapping FE–NO](Sources.md#ov), a subdomain solution carries displacement to another cut. In [nonoverlapping FE–NO](Sources.md#p2), the model accepts a displacement and returns stress, which is relaxed and used to compute traction. Neither complete iteration equals $RT$. A decoder with extra information such as a load, boundary history, a second sensor or an FE residual has a larger observation set. Such information may distinguish the opposite inputs. Even exact displacement recovery alone leaves the reaction law and global convergence to be established.
 
-For an accuracy target $0<\tau<1$, Proposition 2 requires $\delta\le\tau\beta$ and $\beta>0$ for uniform recovery from this one observation. Checking this inequality needs a validated lower bound on the gain and a bound on data error. A numerical singular value gives a diagnostic. Rigorous floating-point enclosures are still open here.
+For an accuracy target $0<\tau<1$, Proposition 2 requires $\delta\le\tau\beta$ and $\beta>0$ for uniform recovery from this one observation. Checking this inequality needs a validated lower bound on the gain and a bound on data error. A computed singular value serves as a diagnostic. A rigorous lower bound also accounts for rounding error.
 
 ## Formal verification and reproduction
 

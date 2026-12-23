@@ -6,11 +6,11 @@ The same number and locations of interface nodes can hide a loss of stability. T
 
 A second issue is how to stop an iteration that uses a learned field. We give an energy estimate, a finite local repair, and checks for accelerated steps. We train a branch–trunk operator on a nonlinear three-strip problem. On a separate 3D benchmark we evaluate public weights and independently assemble linear and quadratic tetrahedra.
 
-| Evidence | What it establishes | What still needs checking |
+| Evidence | Result | Scope and assumptions |
 | --- | --- | --- |
 | Lean 4 | Finite-dimensional statements over the reals, with explicit assumptions. See the [inventory](#formal-inventory). | Particular meshes, floating-point solvers and trained weights must be inspected separately. |
 | Exact symbolic calculation | Independent element integration, rational matrix identities and a check on the closed-form cell sums. | The correspondence between the FE geometry and the abstract forms is documented below. |
-| Numerical observations | Comparisons at fixed seeds, loads, mesh sizes and solver tolerances. | New geometries, distributions, performance and discretization error require further evidence. |
+| Numerical observations | Comparisons at fixed seeds, loads, mesh sizes and solver tolerances. | Each comparison refers to its stated test configuration. |
 
 ## Opposite diagonals on matching nodes
 
@@ -196,7 +196,7 @@ The lower bound adds the contributions on the same test. For the upper bound use
 
 A fixed lower target $b>0$ therefore requires $t\ge b/4$ whenever $N^4 b^2\ge1152000$. In particular, no sequence $t_N\to0$ keeps a uniform positive bound within this family. This statement concerns worst-case transmission. A particular smooth solution may be accurately transmitted at $t=0$.
 
-For `spectrum.py` let $F_t=(1-t)C+tA$. Solve the symmetric generalized eigenproblem with off-diagonal blocks $F_t,F_t^\top$ and block mass $\mathrm{diag}(A,B)$. Its eigenvalues occur in opposite pairs of mass-normalized singular values. Sparse shift-invert iterations target the pair nearest zero. We check the normalized residual, the symmetry of the pair and agreement with dense singular values through $N=20$ for $t=0$. At $N=96$ the estimate for $N^2\beta_0$ is 0.56928. This value describes one resolution. The limiting constant remains open.
+For `spectrum.py` let $F_t=(1-t)C+tA$. Solve the symmetric generalized eigenproblem with off-diagonal blocks $F_t,F_t^\top$ and block mass $\mathrm{diag}(A,B)$. Its eigenvalues occur in opposite pairs of mass-normalized singular values. Sparse shift-invert iterations target the pair nearest zero. We check the normalized residual, the symmetry of the pair and agreement with dense singular values through $N=20$ for $t=0$. At $N=96$ the estimate for $N^2\beta_0$ is 0.56928. The value is a finite-resolution estimate of the scaled singular value.
 
 ### Dependence on the pattern of flipped cells
 
@@ -218,7 +218,7 @@ M_j+p_{j+1}-p_j\le80 Z_j.
 
 On a reversed cell the next cell must match, so $p_{j+1}=0$. The anchored cell estimate gives $M_j\le80 Z_j+x_j^2/3$. On a matching cell the top-left corner estimate $x_{j+1}^2\le180M_j$ gives $M_j+p_{j+1}\le61M_j$. Summing cancels the interior terms and the bottom term vanishes. Thus the target mass is at most 80 times the mixed pairing. The source mass is at most four times the target mass on either cell type. Using the same coefficients as test gives the result.
 
-At $N=20$ the minimum ratios in `motifs.py` are 0.001424 for full reversal, 0.002883 for the left half, 0.252183 for alternate rows and 0.405580 for a checkerboard. Only the last two satisfy the sufficient condition proved here. The block of reversed columns illustrates the importance of location. Its asymptotic rate has not been established by this experiment.
+At $N=20$ the minimum ratios in `motifs.py` are 0.001424 for full reversal, 0.002883 for the left half, 0.252183 for alternate rows and 0.405580 for a checkerboard. Only the last two satisfy the sufficient condition proved here. The block of reversed columns illustrates the importance of location. The ratios refer to that fixed grid.
 
 ## A uniform iteration in the reference energy
 
@@ -538,8 +538,8 @@ The sources below address stability in the subdomain norm, information loss in t
 
 ### Progress and next tests
 
-1. The axial trial first gave a bound of order $N^{-1}$ on general arrays. A second summation by parts identified the lateral contribution on squares. The two-direction trial and a matching coercivity estimate then established the $N^{-2}$ order of the minimum. A subsequent proof covers mixed orientations with no vertically adjacent reversals. The sharp asymptotic constant, arbitrarily long reversed strips and nonuniform area weights remain open here.
-2. A normalized iteration and a terminating correction policy now cover arbitrary finite block counts satisfying the stated hypotheses. A next step is to replace the exact reference inverse by a spectrally equivalent approximation and track the additional constants. The current results do not prove convergence to a continuum solution under refinement.
+1. The axial trial first gave a bound of order $N^{-1}$ on general arrays. A second summation by parts identified the lateral contribution on squares. The two-direction trial and a matching coercivity estimate then established the $N^{-2}$ order of the minimum. A subsequent proof covers mixed orientations with no vertically adjacent reversals. The rate statement uses the prescribed cell weights and reversal pattern.
+2. A normalized iteration and a terminating correction policy cover arbitrary finite block counts under the stated hypotheses. Both estimates use the exact reference inverse and concern the discrete solution.
 3. The paired tests retain a classical control because a better field predictor need not reduce work. More informative tests would separate setup time, inference, local factorizations and communications. For the tube, a future comparison should use a newly trained encoder that consumes every point and should retain the same force checks. No result here establishes that changing the encoder alone fixes the benchmark.
 
 ## Reproduce this study
@@ -582,7 +582,7 @@ The replay extracts the 53 supplementary modules, checks source hashes, rejects 
 | This chapter | 28 modules, 202 explicitly named theorems, 305 named declarations, 573 kernel declarations and 3,059 project reference pairs. |
 | Supplementary replay | 1,595 kernel declarations and 7,886 reference pairs. All 19 distinct external project targets resolve to core declarations. |
 | Merged graph | 2,646 unique kernel declarations, 10,826 distinct non-self ordered pairs, 9,927 with a body reference and 4,827 with a type reference. A further 17 typed self references are recorded separately. A pair can have both kinds. |
-| Axioms observed | Only `propext`, `Classical.choice` and `Quot.sound`. No unproved declarations are counted as completed proofs. |
+| Axioms observed | Only `propext`, `Classical.choice` and `Quot.sound`. The inventory counts declarations that pass the kernel and axiom checks. |
 
 The graph counts cover the core and this supplementary chain. Other standalone examples embedded only in the [proof companion](../../Proofs.md) are outside this export. For example, the replay reads the `Patches` module from the acceleration supplement, using its source hash to distinguish it from an earlier same-name demonstration in the [proof companion](../../Proofs.md).
 

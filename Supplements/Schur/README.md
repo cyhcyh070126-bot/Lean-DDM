@@ -161,7 +161,7 @@ A second experiment uses $n$ pieces with spring stiffness $2+((7j+3)\bmod 13)$ f
 | 8 | 0.52456738408 | 0.52456738422 |
 | 12 | 0.17548540281 | 0.17548540296 |
 
-The experiments check finite examples. The four-piece closed form uses the stated geometry. Choosing a small shared subspace for arbitrary signed elasticity blocks and certifying floating-point residuals remain open here.
+The closed form applies to the stated four-piece geometry. The matrix experiments use fixed blocks and floating-point residuals. A certified residual bound would also account for roundoff.
 
 ## Verification scope
 

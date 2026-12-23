@@ -471,7 +471,7 @@ for seed in range(617,622):
 | Guarded prediction | 15 | 5.57e−11 | 13 exact fallbacks |
 | Cached increments | 16 | 2.74e−11 | 8 exact refreshes |
 
-The [training protocol and histories](Experiments/README.md) cover one mesh, load, distribution and seed. The Lean results on [energy decrease](DDM/MatrixEnergy.lean) and [cached corrections](DDM/Refresh.lean) require explicit hypotheses. The trained weights, floating-point implementation and any speedup remain uncertified.
+The [training protocol and histories](Experiments/README.md) cover one mesh, load, distribution and seed. The Lean results on [energy decrease](DDM/MatrixEnergy.lean) and [cached corrections](DDM/Refresh.lean) require explicit hypotheses. Training, roundoff and execution time are properties of the numerical implementation.
 
 </details>
 
@@ -5823,7 +5823,7 @@ for p in (2, 4, 8, 16, 64):
 
 </details>
 
-For context see [Dryja and Widlund (1994) on small overlap](https://doi.org/10.1137/0915040) and [Dolean, Jolivet and Nataf, Chapter 5](https://doi.org/10.1137/1.9781611974065.ch5). The exact constants here are derived for this symmetric two-patch chain. They do not establish a many-subdomain or higher-dimensional bound.
+For context see [Dryja and Widlund (1994) on small overlap](https://doi.org/10.1137/0915040) and [Dolean, Jolivet and Nataf, Chapter 5](https://doi.org/10.1137/1.9781611974065.ch5). The exact constants apply to this symmetric two-patch chain.
 
 ## Dependence on the number of subdomains
 
@@ -9092,8 +9092,8 @@ python Experiments/Figures/render.py --check
 
 [Figure formulas and data checks](Experiments/Figures/README.md) · [Build log](Verification/build.txt) · [Module replay](Verification/replay.txt) · [CI](https://github.com/cyhcyh070126-bot/Lean-DDM/actions) · [Research log](docs/PROGRESS.md)
 
-## Geometries and algorithms still open in Lean-DDM
+## Geometry and operator assumptions
 
-The continuous geometric proofs cover intervals, rectangles and a centered disk intersecting a square. For the last geometry the proof uses reflection in a diameter. Moving that cut calls for a different harmonic measure bound. Further work includes trace spaces on general domains, scalable coarse decompositions on multidimensional meshes with many subdomains and switching tests for coupled matrix-valued interface maps. For FETI and BDDC, the reference-energy estimate covers full-rank SPD systems. We still need mesh bounds for local face and edge averaging, singular subdomain energies with primal constraints and a projected Krylov iteration. For learned fields, the full residual test requires FE access. A cheaper certified decision using only partial measurements is still open here. See the [core roadmap](docs/ROADMAP.md). The repository makes no claim of mathematical priority.
+The continuous estimates cover intervals, rectangles and a centered disk intersecting a square. The disk calculation uses reflection in a diameter. The algebraic interface estimates assume positive definite energy on the selected space. For [two reflected triangulations](References/Interfaces/Mesh.md), the common unscaled form gives an exact condition number with two shared endpoints. The learned-field residual test evaluates the finite element equations. The [guide to the results](docs/ROADMAP.md) separates geometry, algebra and numerical evidence.
 
 The [MIT LAMM project](https://github.com/lamm-mit/multiscale-fracture-lean) inspired the module tree and the separation of mathematical statements from numerical checks. See the [visualization notice](Scripts/ThirdParty/LAMM/NOTICE). [Lean-PF](https://github.com/dazhizhao/Lean-PF) inspired the pairing of each result with its formula and figure. The scientific figures use Lean-DDM's own models and computations.
