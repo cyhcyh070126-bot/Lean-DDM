@@ -56,7 +56,7 @@ def panels(top=2.75, gap=1.48, row_gap=1.55, shared=False):
 
 
 def header(ax, title):
-    paper.header(ax, ax.panel_letter, title, pad=13)
+    paper.header(ax, ax.panel_letter, title, pad=20)
 
 
 def scale(fig, ax, values, ticks, title):

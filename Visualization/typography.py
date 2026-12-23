@@ -52,12 +52,14 @@ def size(fig, points):
     return points*fig.get_figwidth()/12
 
 
-def header(ax, letter, text, pad=11, center=.55):
+def header(ax, letter, text, pad=11):
+    """Keep the title on the axes centreline and reserve the left gutter for the letter."""
     font = size(ax.figure, HEADING)
     common = dict(xycoords="axes fraction", textcoords="offset points", va="baseline",
                   fontsize=font, color=INK)
-    tag = ax.annotate(f"({letter})", (0,1), (0,pad), weight="bold", **common)
-    name = ax.annotate(text, (center,1), (0,pad), ha="center", **common)
+    tag = ax.annotate(f"({letter})", (0,1), (-size(ax.figure, 4),pad), ha="right",
+                      weight="bold", **common)
+    name = ax.annotate(text, (.5,1), (0,pad), ha="center", **common)
     ax.header = tag, name
 
 
@@ -110,5 +112,8 @@ def finish(fig, *, data_colors=()):
     for ax in fig.axes:
         if hasattr(ax,"header"):
             a,b = [label.get_window_extent(renderer) for label in ax.header]
+            if ax.header[1].get_text():
+                assert abs((b.x0+b.x1)/2 - (ax.bbox.x0+ax.bbox.x1)/2) < .1
+                assert a.x1 < ax.bbox.x0
             if a.overlaps(b):
                 raise ValueError("Overlapping panel heading "+ax.header[1].get_text())

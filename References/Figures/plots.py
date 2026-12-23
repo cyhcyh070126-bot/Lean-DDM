@@ -41,9 +41,10 @@ def plate(titles):
         left = .086 + i*.502
         ax = fig.add_axes([left, .279, .384, .57])
         axes.append(ax)
-        for x, label in [(left-.064, "ab"[i]), (left, title)]:
-            fig.text(x, .937, f"({label})" if len(label) == 1 else label, fontsize=17,
-                     fontweight="bold", va="center", ha="left", color="black")
+        box = ax.get_position()
+        style = dict(fontsize=17, fontweight="bold", va="center", color="black")
+        fig.text(box.x0-.012, .937, f"({'ab'[i]})", ha="right", **style)
+        fig.text((box.x0+box.x1)/2, .937, title, ha="center", **style)
         ax.set_axisbelow(True)
         ax.yaxis.grid(True, color="#dde5ec", linewidth=.65)
         ax.tick_params(length=4, pad=4)

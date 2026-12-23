@@ -63,9 +63,10 @@ def film():
     cmap=plt.get_cmap('magma')
     maps=[];titles=[]
     for i,(x,width,h) in enumerate(zip([.037,.535],[16,8],series)):
+        center = x + (.22 + .204)/2
         fig.text(x,.944,'('+'ab'[i]+')',fontsize=20,fontweight='bold')
-        fig.text(x+.211,.944,r'Overlap width $'+('1/8' if i==0 else '1/4')+'$',ha='center',fontsize=20,fontweight='bold')
-        titles.append(fig.text(x+.211,.9,'',fontsize=16,ha='center',color=[teal,red][i]))
+        fig.text(center,.944,r'Overlap width $'+('1/8' if i==0 else '1/4')+'$',ha='center',fontsize=20,fontweight='bold')
+        titles.append(fig.text(center,.9,'',fontsize=16,ha='center',color=[teal,red][i]))
         imgs=[]
         a,b=1+1/width,1-1/width
         for k in [0,1]:

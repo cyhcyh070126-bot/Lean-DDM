@@ -71,7 +71,7 @@ def check_svg(path, count):
                                     "Target FE", "90 digits"], 14.5))
     if path.stem == "material-catalogue":
         sizes.update({"Reference correction": 17, "Conditioned correction": 17,
-                      "Material": 13.5, "Pass, certified": 13.5})
+                      "Material": 13.5, "Pass, certified": 14.5})
     for name, expected in sizes.items():
         value, = groups[name]
         assert abs(value-expected) < .002, (path, name, value)

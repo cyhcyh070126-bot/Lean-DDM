@@ -21,9 +21,10 @@ RING = dict(s=145,facecolors="none",edgecolors=TEAL,linewidths=1.9,zorder=6)
 WHITE = [patheffects.withStroke(linewidth=4.6,foreground="white")]
 
 
-def title(fig, x, y, tag, name, size=17):
-    fig.text(x,y,f"({tag})",fontweight="bold",fontsize=size,ha="left",va="center")
-    fig.text(x+.049,y,name,fontweight="bold",fontsize=size,ha="left",va="center")
+def title(fig, left, width, y, tag, name, size=17):
+    style = dict(fontweight="bold", fontsize=size, va="center", color="black")
+    fig.text(left-.012, y, f"({tag})", ha="right", **style)
+    fig.text(left + width/2, y, name, ha="center", **style)
 
 
 def pair(titles):
@@ -32,7 +33,7 @@ def pair(titles):
     for i,label in enumerate(titles):
         left = .086+i*.501
         ax=fig.add_axes([left,.255,.385,.60])
-        title(fig,left-.064,.935,"ab"[i],label)
+        title(fig,left,ax.get_position().width,.935,"ab"[i],label)
         ax.set_axisbelow(True)
         ax.yaxis.grid(True,color="#dce4e8",linewidth=.7)
         axes.append(ax)
@@ -116,7 +117,7 @@ def maps(studies, nonlinear=False):
     for i,((case,ks),label) in enumerate(zip(pairs,titles,strict=True)):
         left=(.067 if nonlinear else .082)+i/n
         width=.256 if nonlinear else .395
-        title(fig,left-.059,.927,"abc"[i],label,15.7 if nonlinear else 17)
+        title(fig,left,width,.927,"abc"[i],label,15.7 if nonlinear else 17)
         ax=fig.add_axes([left,.366,width,.457 if nonlinear else .47])
         im=heat(ax,case,ks,cmax)
         if nonlinear:
@@ -225,7 +226,9 @@ def diagram():
             ("grounded_cut","Network optimum",10.04,.62)])]
     painted=0
     for j,(header,col,items) in enumerate(blocks):
-        title(fig, .019+j/3,.934,"abc"[j],header,16.2)
+        style = dict(fontsize=16.2, fontweight="bold", va="center")
+        fig.text(j/3+.016, .934, f"({'abc'[j]})", ha="left", **style)
+        fig.text((j+.5)/3, .934, header, ha="center", **style)
         if j:
             ax.plot([4*j]*2,[.24,6.24],color="#ced9df",lw=.75)
         for name,label,x,y in items:

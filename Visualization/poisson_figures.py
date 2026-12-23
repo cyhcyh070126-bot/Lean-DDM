@@ -190,7 +190,7 @@ def decisions():
     return sample,np.asarray(ratio)
 
 def label(ax,i,name=""):
-    tf.title(ax,chr(97+i),name,height=9)
+    tf.title(ax,chr(97+i),name,height=15)
 
 
 def surface(ax,mesh,data,scale=FIELD,cmap="viridis",detail=False):

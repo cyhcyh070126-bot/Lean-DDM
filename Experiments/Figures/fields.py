@@ -48,8 +48,8 @@ def draw():
     for i, (x, z, w1, y) in enumerate(data()):
         x0 = [.071, .56][i]
         title = ("Inexact" if i == 0 else "Exact") + r" trace,  $y=(" + str(y[0]) + "," + str(y[1]) + ")$"
-        fig.text(x0-.018, .906, "("+("ab"[i])+")", size=paper.size(fig, paper.HEADING), weight="bold")
-        fig.text(x0+.205, .906, title, size=paper.size(fig, paper.HEADING), ha="center")
+        fig.text(x0-.032, .906, "("+("ab"[i])+")", size=paper.size(fig, paper.HEADING), weight="bold")
+        fig.text(x0+.409/2, .906, title, size=paper.size(fig, paper.HEADING), ha="center")
         ax = fig.add_axes([x0, .277, .409, .567])
         ax.set(xlim=(-.2, 9.2), ylim=(-.17, 7.5), xticks=range(10), yticks=range(8))
         ax.tick_params(pad=4, length=3)

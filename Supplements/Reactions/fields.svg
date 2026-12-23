@@ -220,7 +220,7 @@ z
    </g>
    <g id="text_2">
     <!-- Monolithic FE -->
-    <g transform="translate(108.954563 24.91632) scale(0.106 -0.106)">
+    <g transform="translate(102.660975 24.91632) scale(0.106 -0.106)">
      <defs>
       <path id="TimesNewRomanPSMT-4d" d="M 2619 0 
 L 981 3566 
@@ -867,7 +867,7 @@ z
    </g>
    <g id="text_5">
     <!-- Exact stress, face transfer -->
-    <g transform="translate(363.104094 24.91632) scale(0.106 -0.106)">
+    <g transform="translate(356.810506 24.91632) scale(0.106 -0.106)">
      <defs>
       <path id="TimesNewRomanPSMT-78" d="M 84 2863 
 L 1431 2863 
@@ -1454,7 +1454,7 @@ z
    </g>
    <g id="text_8">
     <!-- Learned, step test -->
-    <g transform="translate(102.785859 201.59568) scale(0.106 -0.106)">
+    <g transform="translate(96.492272 201.59568) scale(0.106 -0.106)">
      <defs>
       <path id="TimesNewRomanPSMT-4c" d="M 3669 1172 
 L 3772 1150 
@@ -1795,7 +1795,7 @@ z
    </g>
    <g id="text_11">
     <!-- Guarded IQN-ILS -->
-    <g transform="translate(378.548625 201.59568) scale(0.106 -0.106)">
+    <g transform="translate(372.255037 201.59568) scale(0.106 -0.106)">
      <defs>
       <path id="TimesNewRomanPSMT-47" d="M 3928 4334 
 L 4038 2997 

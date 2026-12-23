@@ -4635,7 +4635,7 @@ z
    </g>
    <g id="text_18">
     <!-- Reference correction -->
-    <g transform="translate(206.175859 22.803984) scale(0.17 -0.17)">
+    <g transform="translate(204.015859 22.803984) scale(0.17 -0.17)">
      <defs>
       <path id="TimesNewRomanPSMT-52" d="M 4325 0 
 L 3194 0 
@@ -4944,7 +4944,7 @@ z
    </g>
    <g id="text_19">
     <!-- 84 of 112 within tolerance    ·    3 certified -->
-    <g transform="translate(162.926719 42.123164) scale(0.135 -0.135)">
+    <g transform="translate(152.302031 42.363398) scale(0.145 -0.145)">
      <defs>
       <path id="TimesNewRomanPSMT-77" d="M 41 2863 
 L 1241 2863 
@@ -5690,7 +5690,7 @@ z
    </g>
    <g id="text_28">
     <!-- Conditioned correction -->
-    <g transform="translate(590.994922 22.803984) scale(0.17 -0.17)">
+    <g transform="translate(588.834922 22.803984) scale(0.17 -0.17)">
      <defs>
       <path id="TimesNewRomanPSMT-43" d="M 3853 4334 
 L 3950 2894 
@@ -5747,7 +5747,7 @@ z
    </g>
    <g id="text_29">
     <!-- 112 of 112 within tolerance    ·    112 certified -->
-    <g transform="translate(545.707969 42.123164) scale(0.135 -0.135)">
+    <g transform="translate(534.370781 42.363398) scale(0.145 -0.145)">
      <use xlink:href="#TimesNewRomanPSMT-31"/>
      <use xlink:href="#TimesNewRomanPSMT-31" transform="translate(46.25 0)"/>
      <use xlink:href="#TimesNewRomanPSMT-32" transform="translate(96.25 0)"/>
@@ -6015,7 +6015,7 @@ z
    </g>
    <g id="text_38">
     <!-- Upper bounds on squared energy error in units of 10⁻⁶, rounded up     ·     Tolerance  1,000 -->
-    <g transform="translate(170.218359 486.589805) scale(0.145 -0.145)">
+    <g transform="translate(143.1375 486.94875) scale(0.16 -0.16)">
      <defs>
       <path id="TimesNewRomanPSMT-55" d="M 3053 4122 
 L 3053 4238 
@@ -6524,16 +6524,16 @@ z
   </g>
   <g id="legend_1">
    <g id="patch_66">
-    <path d="M 169.068516 516.616566 
-L 189.993516 516.616566 
-L 189.993516 504.534066 
-L 169.068516 504.534066 
+    <path d="M 149.592109 515.607659 
+L 172.067109 515.607659 
+L 172.067109 502.630159 
+L 149.592109 502.630159 
 z
 " style="fill: #d3ede8"/>
    </g>
    <g id="text_39">
     <!-- Pass, certified -->
-    <g transform="translate(200.793516 515.199066) scale(0.135 -0.135)">
+    <g transform="translate(183.667109 514.085159) scale(0.145 -0.145)">
      <defs>
       <path id="TimesNewRomanPSMT-50" d="M 1313 1984 
 L 1313 750 
@@ -6591,16 +6591,16 @@ z
     </g>
    </g>
    <g id="patch_67">
-    <path d="M 308.922188 516.616566 
-L 329.847188 516.616566 
-L 329.847188 504.534066 
-L 308.922188 504.534066 
+    <path d="M 299.805313 515.607659 
+L 322.280313 515.607659 
+L 322.280313 502.630159 
+L 299.805313 502.630159 
 z
 " style="fill: #ffe8b7"/>
    </g>
    <g id="text_40">
     <!-- Pass, bound inconclusive -->
-    <g transform="translate(340.647188 515.199066) scale(0.135 -0.135)">
+    <g transform="translate(333.880313 514.085159) scale(0.145 -0.145)">
      <defs>
       <path id="TimesNewRomanPSMT-76" d="M 53 2863 
 L 1400 2863 
@@ -6657,16 +6657,16 @@ z
     </g>
    </g>
    <g id="patch_68">
-    <path d="M 509.165156 516.616566 
-L 530.090156 516.616566 
-L 530.090156 504.534066 
-L 509.165156 504.534066 
+    <path d="M 514.881094 515.607659 
+L 537.356094 515.607659 
+L 537.356094 502.630159 
+L 514.881094 502.630159 
 z
 " style="fill: #754565"/>
    </g>
    <g id="text_41">
     <!-- Actual error above tolerance -->
-    <g transform="translate(540.890156 515.199066) scale(0.135 -0.135)">
+    <g transform="translate(548.956094 514.085159) scale(0.145 -0.145)">
      <defs>
       <path id="TimesNewRomanPSMT-41" d="M 2928 1419 
 L 1288 1419 
@@ -6741,5 +6741,5 @@ z
 <svg x="0" y="0" width="472" height="465" viewBox="0 0 472 465" overflow="hidden"><use xlink:href="#figure_1"/></svg>
 <svg x="0" y="472" width="81" height="465" viewBox="0 0 81 465" overflow="hidden"><use xlink:href="#figure_1"/></svg>
 <svg x="81" y="472" width="390.6" height="465" viewBox="473.4 0 390.6 465" overflow="hidden"><use xlink:href="#figure_1"/></svg>
-<svg x="2" y="939" width="468.12" height="68.06" viewBox="150 465 564 82" overflow="hidden"><use xlink:href="#figure_1"/></svg>
+<svg x="2" y="939" width="468.1" height="63.55" viewBox="130 465 604 82" overflow="hidden"><use xlink:href="#figure_1"/></svg>
 </svg>

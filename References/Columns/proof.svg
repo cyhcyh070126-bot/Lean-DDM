@@ -2680,7 +2680,7 @@ z
   </g>
   <g id="text_24">
    <!-- (a) -->
-   <g transform="translate(16.416 34.291603) scale(0.162 -0.162)">
+   <g transform="translate(13.824 34.291603) scale(0.162 -0.162)">
     <defs>
      <path id="TimesNewRomanPS-BoldMT-28" d="M 2056 4334 
 L 2056 4191 
@@ -2720,7 +2720,7 @@ z
   </g>
   <g id="text_25">
    <!-- Graded chain -->
-   <g transform="translate(58.752 34.281478) scale(0.162 -0.162)">
+   <g transform="translate(96.520078 34.281478) scale(0.162 -0.162)">
     <defs>
      <path id="TimesNewRomanPS-BoldMT-47" d="M 4416 4334 
 L 4416 2841 
@@ -2852,7 +2852,7 @@ z
   </g>
   <g id="text_26">
    <!-- (b) -->
-   <g transform="translate(304.416 34.291603) scale(0.162 -0.162)">
+   <g transform="translate(301.824 34.291603) scale(0.162 -0.162)">
     <defs>
      <path id="TimesNewRomanPS-BoldMT-62" d="M 1347 4238 
 L 1347 2628 
@@ -2895,7 +2895,7 @@ z
   </g>
   <g id="text_27">
    <!-- Finite error tables -->
-   <g transform="translate(346.752 34.281478) scale(0.162 -0.162)">
+   <g transform="translate(369.306 34.281478) scale(0.162 -0.162)">
     <defs>
      <path id="TimesNewRomanPS-BoldMT-46" d="M 1759 3994 
 L 1759 2253 
@@ -2997,7 +2997,7 @@ z
   </g>
   <g id="text_28">
    <!-- (c) -->
-   <g transform="translate(592.416 34.291603) scale(0.162 -0.162)">
+   <g transform="translate(589.824 34.291603) scale(0.162 -0.162)">
     <use xlink:href="#TimesNewRomanPS-BoldMT-28"/>
     <use xlink:href="#TimesNewRomanPS-BoldMT-63" transform="translate(33.300781 0)"/>
     <use xlink:href="#TimesNewRomanPS-BoldMT-29" transform="translate(77.685547 0)"/>
@@ -3005,7 +3005,7 @@ z
   </g>
   <g id="text_29">
    <!-- Nonlinear solves -->
-   <g transform="translate(634.752 34.281478) scale(0.162 -0.162)">
+   <g transform="translate(663.215203 34.281478) scale(0.162 -0.162)">
     <use xlink:href="#TimesNewRomanPS-BoldMT-4e"/>
     <use xlink:href="#TimesNewRomanPS-BoldMT-6f" transform="translate(72.216797 0)"/>
     <use xlink:href="#TimesNewRomanPS-BoldMT-6e" transform="translate(122.216797 0)"/>

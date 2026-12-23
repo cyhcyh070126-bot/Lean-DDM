@@ -151,12 +151,13 @@ def plate():
     assert stats == [Counter(certified=3, inconclusive=81, failed=28), Counter(certified=112)]
     for h, title in enumerate(["(a)  Reference correction", "(b)  Conditioned correction"]):
         x0 = 125+545*h
+        center = x0 + (6*73+6+70)/2
         tag, heading = title.split("  ", 1)
         label(x0, 26, tag, paper.HEADING, bold=True, align="left")
-        label(x0+260, 26, heading, paper.HEADING)
+        label(center, 26, heading, paper.HEADING)
         c = stats[h]["certified"]
         p = c+stats[h]["inconclusive"]
-        label(x0+260, 54, f"{p} of 112 within tolerance    ·    {c} certified", paper.KEY, "#41576c")
+        label(center, 54, f"{p} of 112 within tolerance    ·    {c} certified", paper.KEY, "#41576c")
         for j, name in enumerate(["617", "618", "619", "620", "621", "FE", "Ref."]):
             label(x0+35+j*73+(6 if j>=5 else 0), 80, name, 13.5, bold=True)
     label(68, 80, "Material", 13.5, bold=True)

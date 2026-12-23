@@ -77,9 +77,9 @@ def draw():
     handles=[]
     for i,x0 in enumerate([.092,.589]):
         w=.381
-        fig.text(x0-.017,.937,"("+("ab"[i])+")",weight="bold",size=paper.size(fig, paper.HEADING))
-        fig.text(x0+.19,.937,["Two shared nodes","Half of the nodes shared"][i],ha="center",size=paper.size(fig, paper.HEADING))
-        geometry(fig.add_axes([x0-.019,.753,w+.04,.144]),i)
+        fig.text(x0-.032,.937,"("+("ab"[i])+")",weight="bold",size=paper.size(fig, paper.HEADING))
+        fig.text(x0+w/2,.937,["Two shared nodes","Half of the nodes shared"][i],ha="center",size=paper.size(fig, paper.HEADING))
+        geometry(fig.add_axes([x0-.020,.753,w+.04,.144]),i)
         ax=fig.add_axes([x0,.226,w,.474])
         ax.set_xscale("log",base=2)
         ax.set_yscale("log")

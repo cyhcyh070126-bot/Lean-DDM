@@ -48,7 +48,7 @@ def records(path):
 
 
 def title(ax, letter, text, height=12):
-    paper.header(ax, letter, text, pad=height, center=.56)
+    paper.header(ax, letter, text, pad=height)
 
 
 def audit_loads():
@@ -79,15 +79,15 @@ def audit_loads():
         ax.xaxis.set_minor_locator(NullLocator())
     c.set(xlim=(0,180), xlabel="Updates across five fits", xticks=[0, 45, 90, 135, 180])
     tr = a.get_yaxis_transform()
-    for x, label in ((-.49,"Load"),(-.16,"Scale")):
+    for x, label in ((-.497,"Load"),(-.247,"Scale")):
         a.annotate(label, (x,1), (0,17), xycoords="axes fraction",
                    textcoords="offset points", ha="center", fontsize=14.5)
     seen = passed = fallen = taken = 0
     for group, (probe, label) in enumerate(zip(PROBES, ("Smooth", "Mode 1", "Mode 15", "Mode 31"))):
-        a.text(-.49, group*3+1, label, transform=tr, ha="center", va="center", fontsize=14.2)
+        a.text(-.497, group*3+1, label, transform=tr, ha="center", va="center", fontsize=14.2)
         for j, scale in enumerate((.01,1.,10.)):
             pos = group*3+j
-            a.text(-.16, pos, f"{scale:g}", transform=tr, ha="center", va="center", fontsize=13.6)
+            a.text(-.247, pos, f"{scale:g}", transform=tr, ha="center", va="center", fontsize=13.6)
             baseline = index[probe,scale,"FE-FE",""]
             assert float(baseline["final_bound"]) <= fe.TOL
             hits, ratios = [], []
@@ -288,8 +288,8 @@ def tube_section(path):
                          r"Difference magnitude",labelpad=2)
     a = fig.add_axes([.092,.152,.365,.226])
     b = fig.add_axes([.604,.152,.367,.226])
-    title(a,"d","Fixed-point residual")
-    title(b,"e","Interface displacement error")
+    title(a,"d","Fixed-point residual", 15)
+    title(b,"e","Interface displacement error", 15)
     for ax in (a,b):
         ax.set(xlim=(-3,124), yscale="log", xticks=range(0,121,20), xlabel="Interface updates")
         ax.spines[["right","top"]].set_visible(False)

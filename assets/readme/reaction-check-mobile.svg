@@ -1432,7 +1432,7 @@ L 407.808 263.52
    </g>
    <g id="text_18">
     <!-- (a) -->
-    <g transform="translate(79.488 32.8) scale(0.17 -0.17)">
+    <g transform="translate(55.667063 32.8) scale(0.17 -0.17)">
      <defs>
       <path id="TimesNewRomanPS-BoldMT-28" d="M 2056 4334 
 L 2056 4191 
@@ -1516,7 +1516,7 @@ z
    </g>
    <g id="text_19">
     <!-- Direct prediction -->
-    <g transform="translate(202.240094 32.8) scale(0.17 -0.17)">
+    <g transform="translate(185.824094 32.8) scale(0.17 -0.17)">
      <defs>
       <path id="TimesNewRomanPSMT-44" d="M 109 0 
 L 109 116 
@@ -2084,7 +2084,7 @@ L 839.808 263.52
    </g>
    <g id="text_37">
     <!-- (b) -->
-    <g transform="translate(511.488 32.8) scale(0.17 -0.17)">
+    <g transform="translate(486.713469 32.8) scale(0.17 -0.17)">
      <defs>
       <path id="TimesNewRomanPS-BoldMT-62" d="M 1347 4238 
 L 1347 2628 
@@ -2127,7 +2127,7 @@ z
    </g>
    <g id="text_38">
     <!-- Prediction with FE fallback -->
-    <g transform="translate(598.348844 32.8) scale(0.17 -0.17)">
+    <g transform="translate(581.932844 32.8) scale(0.17 -0.17)">
      <defs>
       <path id="TimesNewRomanPSMT-50" d="M 1313 1984 
 L 1313 750 

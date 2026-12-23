@@ -584,7 +584,7 @@ L 244.8576 226.296
    </g>
    <g id="text_13">
     <!-- (a) -->
-    <g transform="translate(50.2272 19.6656) scale(0.154417 -0.154417)">
+    <g transform="translate(28.589848 19.6656) scale(0.154417 -0.154417)">
      <defs>
       <path id="TimesNewRomanPS-BoldMT-28" d="M 2056 4334 
 L 2056 4191 
@@ -668,7 +668,7 @@ z
    </g>
    <g id="text_14">
     <!-- Tied FE reference -->
-    <g transform="translate(103.762926 19.6656) scale(0.154417 -0.154417)">
+    <g transform="translate(92.085102 19.6656) scale(0.154417 -0.154417)">
      <defs>
       <path id="TimesNewRomanPSMT-54" d="M 3703 4238 
 L 3750 3244 
@@ -1393,7 +1393,7 @@ L 499.9176 226.296
    </g>
    <g id="text_28">
     <!-- (b) -->
-    <g transform="translate(305.2872 19.6656) scale(0.154417 -0.154417)">
+    <g transform="translate(282.783667 19.6656) scale(0.154417 -0.154417)">
      <defs>
       <path id="TimesNewRomanPS-BoldMT-62" d="M 1347 4238 
 L 1347 2628 
@@ -1436,7 +1436,7 @@ z
    </g>
    <g id="text_29">
     <!-- FE–DeepONet -->
-    <g transform="translate(368.395553 19.6656) scale(0.154417 -0.154417)">
+    <g transform="translate(356.717729 19.6656) scale(0.154417 -0.154417)">
      <defs>
       <path id="TimesNewRomanPSMT-2013" d="M 3253 1416 
 L -56 1416 
@@ -2405,7 +2405,7 @@ L 754.9776 226.296
    </g>
    <g id="text_49">
     <!-- (c) -->
-    <g transform="translate(560.3472 19.6656) scale(0.154417 -0.154417)">
+    <g transform="translate(539.576029 19.6656) scale(0.154417 -0.154417)">
      <defs>
       <path id="TimesNewRomanPS-BoldMT-63" d="M 2600 753 
 L 2697 678 
@@ -2440,7 +2440,7 @@ z
    </g>
    <g id="text_50">
     <!-- Pointwise error -->
-    <g transform="translate(621.952403 19.6656) scale(0.154417 -0.154417)">
+    <g transform="translate(610.274579 19.6656) scale(0.154417 -0.154417)">
      <defs>
       <path id="TimesNewRomanPSMT-50" d="M 1313 1984 
 L 1313 750 
@@ -3309,7 +3309,7 @@ L 358.6536 515.9232
    </g>
    <g id="text_71">
     <!-- (d) -->
-    <g transform="translate(72.2016 366.4248) scale(0.154417 -0.154417)">
+    <g transform="translate(49.698067 363.4248) scale(0.154417 -0.154417)">
      <defs>
       <path id="TimesNewRomanPS-BoldMT-64" d="M 3056 4238 
 L 3056 875 
@@ -3355,7 +3355,7 @@ z
    </g>
    <g id="text_72">
     <!-- Fixed-point residual -->
-    <g transform="translate(170.214704 366.4248) scale(0.154417 -0.154417)">
+    <g transform="translate(153.027584 363.4248) scale(0.154417 -0.154417)">
      <defs>
       <path id="TimesNewRomanPSMT-78" d="M 84 2863 
 L 1431 2863 
@@ -3928,7 +3928,7 @@ L 762.0408 515.9232
    </g>
    <g id="text_87">
     <!-- (e) -->
-    <g transform="translate(474.0192 366.4248) scale(0.154417 -0.154417)">
+    <g transform="translate(453.248029 363.4248) scale(0.154417 -0.154417)">
      <defs>
       <path id="TimesNewRomanPS-BoldMT-65" d="M 2691 1566 
 L 1088 1566 
@@ -3964,7 +3964,7 @@ z
    </g>
    <g id="text_88">
     <!-- Interface displacement error -->
-    <g transform="translate(548.287853 366.4248) scale(0.154417 -0.154417)">
+    <g transform="translate(531.006557 363.4248) scale(0.154417 -0.154417)">
      <use xlink:href="#TimesNewRomanPSMT-49"/>
      <use xlink:href="#TimesNewRomanPSMT-6e" transform="translate(33.300781 0)"/>
      <use xlink:href="#TimesNewRomanPSMT-74" transform="translate(83.300781 0)"/>

@@ -1084,7 +1084,7 @@ L 249.48 37.7892
    </g>
    <g id="text_7">
     <!-- (a) -->
-    <g transform="translate(37.8 25.7892) scale(0.14875 -0.14875)">
+    <g transform="translate(16.95668 25.7892) scale(0.14875 -0.14875)">
      <defs>
       <path id="TimesNewRomanPS-BoldMT-28" d="M 2056 4334 
 L 2056 4191 
@@ -1168,7 +1168,7 @@ z
    </g>
    <g id="text_8">
     <!-- Global FE -->
-    <g transform="translate(123.443209 25.7892) scale(0.14875 -0.14875)">
+    <g transform="translate(112.859209 25.7892) scale(0.14875 -0.14875)">
      <defs>
       <path id="TimesNewRomanPSMT-47" d="M 3928 4334 
 L 4038 2997 
@@ -2361,7 +2361,7 @@ L 492.912 37.7892
    </g>
    <g id="text_15">
     <!-- (b) -->
-    <g transform="translate(281.232 25.7892) scale(0.14875 -0.14875)">
+    <g transform="translate(259.554285 25.7892) scale(0.14875 -0.14875)">
      <defs>
       <path id="TimesNewRomanPS-BoldMT-62" d="M 1347 4238 
 L 1347 2628 
@@ -2404,7 +2404,7 @@ z
    </g>
    <g id="text_16">
     <!-- Constrained hybrid -->
-    <g transform="translate(340.436059 25.7892) scale(0.14875 -0.14875)">
+    <g transform="translate(329.852059 25.7892) scale(0.14875 -0.14875)">
      <defs>
       <path id="TimesNewRomanPSMT-43" d="M 3853 4334 
 L 3950 2894 
@@ -4071,7 +4071,7 @@ L 736.344 37.7892
    </g>
    <g id="text_29">
     <!-- (c) -->
-    <g transform="translate(524.664 25.7892) scale(0.14875 -0.14875)">
+    <g transform="translate(504.655074 25.7892) scale(0.14875 -0.14875)">
      <defs>
       <path id="TimesNewRomanPS-BoldMT-63" d="M 2600 753 
 L 2697 678 
@@ -4106,7 +4106,7 @@ z
    </g>
    <g id="text_30">
     <!-- Absolute nodal error -->
-    <g transform="translate(579.539201 25.7892) scale(0.14875 -0.14875)">
+    <g transform="translate(568.955201 25.7892) scale(0.14875 -0.14875)">
      <defs>
       <path id="TimesNewRomanPSMT-41" d="M 2928 1419 
 L 1288 1419 
@@ -4896,7 +4896,7 @@ L 332.64 431.4024
    </g>
    <g id="text_50">
     <!-- (d) -->
-    <g transform="translate(54.432 263.418) scale(0.14875 -0.14875)">
+    <g transform="translate(32.754285 263.418) scale(0.14875 -0.14875)">
      <defs>
       <path id="TimesNewRomanPS-BoldMT-64" d="M 3056 4238 
 L 3056 875 
@@ -4942,7 +4942,7 @@ z
    </g>
    <g id="text_51">
     <!-- One load, amplitude 0.65 -->
-    <g transform="translate(132.053392 263.418) scale(0.14875 -0.14875)">
+    <g transform="translate(118.142992 263.418) scale(0.14875 -0.14875)">
      <defs>
       <path id="TimesNewRomanPSMT-4f" d="M 2341 4334 
 Q 3166 4334 3770 3707 
@@ -5415,7 +5415,7 @@ L 739.368 431.4024
    </g>
    <g id="text_64">
     <!-- (e) -->
-    <g transform="translate(416.556 263.418) scale(0.14875 -0.14875)">
+    <g transform="translate(396.547074 263.418) scale(0.14875 -0.14875)">
      <defs>
       <path id="TimesNewRomanPS-BoldMT-65" d="M 2691 1566 
 L 1088 1566 
@@ -5451,7 +5451,7 @@ z
    </g>
    <g id="text_65">
     <!-- 96 runs per load amplitude -->
-    <g transform="translate(514.373762 263.418) scale(0.14875 -0.14875)">
+    <g transform="translate(498.233162 263.418) scale(0.14875 -0.14875)">
      <defs>
       <path id="TimesNewRomanPSMT-39" d="M 338 -88 
 L 338 28 
