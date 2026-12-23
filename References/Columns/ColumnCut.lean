@@ -786,6 +786,418 @@ theorem optimal (hx : rising X N) (hz : X 0 = 0) (hb : 0 < b)
 
 end Chain
 
+/- Directed row constraints. A forced left site imposes lower bounds on all rows.
+   These are constraints on the last reconstruction, not on the local solves. -/
+section Corridors
+variable {J : Type} (c) (row : I → J) (d : J → J → ℕ)
+
+def fits (a b : ℕ) (d : J → J → ℕ) (t : J → ℕ) : Prop :=
+  (∀ p, legal a b (t p)) ∧ ∀ p q, t p ≤ t q + d p q
+
+def retain (c : I → ℕ) (row : I → J) (t : J → ℕ) (U V : Field I) : Field I :=
+  fun i => if c i ≤ t (row i) then U i else V i
+
+def envelope (c : I → ℕ) (row : I → J) (d : J → J → ℕ)
+    (b : ℕ) (R : Field I) (v : ℝ) (q : J) : ℕ :=
+  max b ((univ.filter fun i => v < R i).sup fun i => c i - d (row i) q)
+
+omit [Nonempty I] in
+theorem envelope_le (q : J) (k : ℕ) (v : ℝ) :
+    envelope c row d b R v q ≤ k ↔
+    b ≤ k ∧ ∀ i, v < R i → c i ≤ k + d (row i) q := by
+  simp [envelope, max_le_iff, Finset.sup_le_iff]
+
+omit [Nonempty I] in
+theorem forced_reach (q : J) {v : ℝ} {i : I} (hi : v < R i) :
+    c i ≤ envelope c row d b R v q + d (row i) q :=
+  ((envelope_le c R row d q _ v).mp le_rfl).2 i hi
+
+omit [Nonempty I] in
+theorem envelope_triangle (tri : ∀ p q s, d p s ≤ d p q + d q s) (v : ℝ) (p q : J) :
+    envelope c row d b R v p ≤ envelope c row d b R v q + d p q := by
+  apply (envelope_le c R row d p _ v).mpr
+  refine ⟨(le_max_left _ _).trans (Nat.le_add_right _ _), ?_⟩
+  intro i hi
+  have hh := forced_reach c R row d (b := b) q hi
+  have ht := tri (row i) p q
+  omega
+
+variable {t : J → ℕ} {v : ℝ}
+
+theorem least_envelope (ht : fits a b d t) (hv : peak (retain c row t L R) ≤ v) :
+    ∀ q, envelope c row d b R v q ≤ t q := by
+  intro q
+  apply (envelope_le c R row d q _ v).mpr
+  refine ⟨(ht.1 q).1, ?_⟩
+  intro i hi
+  have hc : c i ≤ t (row i) := by
+    by_contra hn
+    exact hi.not_ge (by simpa [retain, hn] using (peak_le _ _).mp hv i)
+  exact hc.trans (ht.2 _ _)
+
+/-- Each term is a compulsory endpoint cost or the cheaper of two
+    incompatible selections. Diagonal terms keep both maxima nonempty. -/
+def obstruction (c : I → ℕ) (row : I → J) (d : J → J → ℕ)
+    (a b : ℕ) (L R : Field I) : ℝ :=
+  peak fun i => peak fun j =>
+    if a ≤ c i then R i
+    else if c j ≤ b then L j
+    else if c j + d (row i) (row j) ≤ c i then min (R i) (L j)
+    else min (R i) (L i)
+
+theorem obstruction_lower (ht : fits a b d t) :
+    obstruction c row d a b L R ≤ peak (retain c row t L R) := by
+  let z := peak (retain c row t L R)
+  have h : ∀ i, retain c row t L R i ≤ z := (peak_le _ _).mp le_rfl
+  apply (peak_le _ _).mpr
+  intro i
+  apply (peak_le _ _).mpr
+  intro j
+  have hi := h i
+  have hj := h j
+  unfold retain at hi hj
+  by_cases hc : c i ≤ t (row i)
+  · rw [ite_eq_left hc] at hi
+    rw [ite_eq_right (hc.trans_lt (ht.1 (row i)).2).not_ge]
+    by_cases hb : c j ≤ b
+    · rw [ite_eq_left hb]
+      rwa [ite_eq_left (hb.trans (ht.1 _).1)] at hj
+    rw [ite_eq_right hb]
+    split
+    next hp =>
+      have hk := ht.2 (row i) (row j)
+      rw [ite_eq_left (show c j ≤ t (row j) by omega)] at hj
+      exact (min_le_right _ _).trans hj
+    · exact (min_le_right _ _).trans hi
+  · rw [ite_eq_right hc] at hi
+    split
+    · exact hi
+    split
+    next hb =>
+      rwa [ite_eq_left (hb.trans (ht.1 _).1)] at hj
+    split <;> exact (min_le_left _ _).trans hi
+
+theorem obstruction_test (hab : b < a) (diag : ∀ p, d p p = 0)
+    (tri : ∀ p q s, d p s ≤ d p q + d q s)
+    (hv : obstruction c row d a b L R ≤ v) :
+    let k := envelope c row d b R v
+    fits a b d k ∧ peak (retain c row k L R) ≤ v := by
+  intro k
+  have rule := fun i j => (peak_le _ _).mp ((peak_le _ _).mp hv i) j
+  have below : ∀ i, v < R i → c i < a := by
+    intro i hi
+    by_contra! ha
+    exact hi.not_ge (by simpa [ha] using rule i i)
+  refine ⟨⟨?_, envelope_triangle c R row d tri v⟩, (peak_le _ _).mpr ?_⟩
+  · intro p
+    refine ⟨le_max_left _ _, ?_⟩
+    have ht : k p ≤ a - 1 := by
+      apply (envelope_le c R row d p _ v).mpr
+      exact ⟨by omega, fun i h => (Nat.le_sub_one_of_lt (below i h)).trans (Nat.le_add_right _ _)⟩
+    omega
+  · intro j
+    unfold retain
+    split
+    next hj =>
+      by_contra! hL
+      have hbj : b < c j := by
+        by_contra! hb
+        have ha := (hb.trans_lt hab).not_ge
+        exact hL.not_ge (by simpa [ha, hb] using rule j j)
+      have hs : k (row j) ≤ c j - 1 := by
+        apply (envelope_le c R row d _ _ v).mpr
+        refine ⟨by omega, ?_⟩
+        intro i hi
+        by_contra! he
+        have hp : c j + d (row i) (row j) ≤ c i := by omega
+        have hmin : min (R i) (L j) ≤ v := by
+          simpa [(below i hi).not_ge, hbj.not_ge, hp] using rule i j
+        exact (lt_min hi hL).not_ge hmin
+      omega
+    next hj =>
+      by_contra! hR
+      exact hj (by simpa [diag, k] using forced_reach c R row d (b := b) (row j) hR)
+
+theorem corridor_optimal (hab : b < a) (diag : ∀ p, d p p = 0)
+    (tri : ∀ p q s, d p s ≤ d p q + d q s) :
+    let w := obstruction c row d a b L R
+    let k := envelope c row d b R w
+    fits a b d k ∧ peak (retain c row k L R) = w ∧
+      ∀ s, fits a b d s → w ≤ peak (retain c row s L R) ∧
+        (peak (retain c row s L R) ≤ w → ∀ p, k p ≤ s p) := by
+  intro w k
+  obtain ⟨hk,hw⟩ := obstruction_test c L R row d hab diag tri (v := w) le_rfl
+  exact ⟨hk,le_antisymm hw (obstruction_lower c L R row d hk),
+    fun s hs => ⟨obstruction_lower c L R row d hs, least_envelope c L R row d hs⟩⟩
+
+end Corridors
+
+
+section Horizons
+variable {J : Type} (c) (row : I → J) (d : J → J → ℕ)
+
+/-- A graded row coordinate allows zero budgets and repeated coordinates. -/
+def drift (x : J → ℕ) (s : ℕ) (p q : J) := s * ((x p - x q) + (x q - x p))
+
+theorem drift_diagonal (x : J → ℕ) (s : ℕ) (p : J) : drift x s p p = 0 := by
+  simp [drift]
+
+theorem drift_triangle (x : J → ℕ) (s : ℕ) (p q w : J) :
+    drift x s p w ≤ drift x s p q + drift x s q w := by
+  unfold drift
+  rw [← Nat.mul_add]
+  exact Nat.mul_le_mul_left _ (by omega)
+
+/-- The two candidate outputs before choosing which sites to retain. -/
+def responses (P Q : MapOn I) : ℕ → MapOn I × MapOn I
+  | 0 => (id, id)
+  | n+1 => (P ∘ (responses P Q n).2, Q ∘ (responses P Q n).1)
+
+def iterateCuts (c : I → ℕ) (row : I → J) (P Q : MapOn I) (t : ℕ → J → ℕ)
+    (u : Field I) : ℕ → Field I
+  | 0 => u
+  | n+1 => let w := iterateCuts c row P Q t u n
+           retain c row (t n) (P w) (Q w)
+
+variable {c} {t : ℕ → J → ℕ}
+
+omit [Fintype I] [Nonempty I] in
+theorem alternating_fields (hp : uses c a P) (hq : uses c b Q)
+    (ht : ∀ k p, legal a b (t k p)) (u : Field I) (k : ℕ) :
+    iterateCuts c row P Q t u (k+1) =
+      retain c row (t k) ((responses P Q (k+1)).1 u) ((responses P Q (k+1)).2 u) := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    have hP : P (iterateCuts c row P Q t u (k+1)) = P ((responses P Q (k+1)).2 u) := by
+      apply hp
+      intro i e
+      rw [ih]
+      simp only [retain, e, ite_eq_right (ht k (row i)).2.not_ge]
+    have hQ : Q (iterateCuts c row P Q t u (k+1)) = Q ((responses P Q (k+1)).1 u) := by
+      apply hq
+      intro i e
+      rw [ih]
+      simp only [retain, e, ite_eq_left (ht k (row i)).1]
+    rw [iterateCuts, hP, hQ]
+    rfl
+
+omit [Fintype I] [Nonempty I] in
+theorem response_order (mp : Monotone P) (mq : Monotone Q) (k : ℕ) :
+    Monotone (responses P Q k).1 ∧ Monotone (responses P Q k).2 := by
+  induction k with
+  | zero => exact ⟨monotone_id, monotone_id⟩
+  | succ k ih => exact ⟨mp.comp ih.2, mq.comp ih.1⟩
+
+omit [Fintype I] [Nonempty I] in
+theorem corner_greatest (hl : lo ≤ hi) {F : MapOn I} (mf : Monotone F) (i : I) :
+    IsGreatest (samples z lo hi F i) (corners z lo hi F i) := by
+  have h : corners z lo hi F i ∈ upperBounds (samples z lo hi F i) := by
+    rintro _ ⟨u,h1,h2,rfl⟩
+    unfold corners
+    have ha := mf h1 i
+    have hb := mf h2 i
+    exact abs_le.mpr ⟨by linarith [le_max_left (z i - F lo i) (F hi i - z i)],
+      by linarith [le_max_right (z i - F lo i) (F hi i - z i)]⟩
+  refine ⟨?_, h⟩
+  rcases le_total (z i - F lo i) (F hi i - z i) with hle|hle
+  · refine ⟨hi,hl,le_rfl,le_antisymm (h ⟨hi,hl,le_rfl,rfl⟩) ?_⟩
+    rw [corners, max_eq_right hle]
+    exact le_abs_self _
+  · refine ⟨lo,le_rfl,hl,le_antisymm (h ⟨lo,le_rfl,hl,rfl⟩) ?_⟩
+    rw [corners, max_eq_left hle, abs_sub_comm]
+    exact le_abs_self _
+
+def terminalErrors (z lo hi : Field I) (c : I → ℕ) (row : I → J) (P Q : MapOn I)
+    (t : ℕ → J → ℕ) (k : ℕ) : Set ℝ :=
+  {v | ∃ u, lo ≤ u ∧ u ≤ hi ∧ ∃ i, |iterateCuts c row P Q t u (k+1) i - z i| = v}
+
+theorem terminal_iff (hl : lo ≤ hi) (hp : uses c a P) (hq : uses c b Q)
+    (ht : ∀ n p, legal a b (t n p)) (k : ℕ)
+    (bp : ∀ i, BddAbove (samples z lo hi (responses P Q (k+1)).1 i))
+    (bq : ∀ i, BddAbove (samples z lo hi (responses P Q (k+1)).2 i)) (v : ℝ) :
+    v ∈ upperBounds (terminalErrors z lo hi c row P Q t k) ↔
+    peak (retain c row (t k) (radii z lo hi (responses P Q (k+1)).1)
+      (radii z lo hi (responses P Q (k+1)).2)) ≤ v := by
+  rw [peak_le]
+  constructor
+  · intro h i
+    unfold retain
+    split
+    next e =>
+      apply (site_bound z hl (bp i) v).mpr
+      intro u h1 h2
+      exact h ⟨u,h1,h2,i,by rw [alternating_fields row hp hq ht,retain,ite_eq_left e]⟩
+    next e =>
+      apply (site_bound z hl (bq i) v).mpr
+      intro u h1 h2
+      exact h ⟨u,h1,h2,i,by rw [alternating_fields row hp hq ht,retain,ite_eq_right e]⟩
+  · rintro h _ ⟨u,h1,h2,i,rfl⟩
+    rw [alternating_fields row hp hq ht]
+    have hh := h i
+    unfold retain at *
+    split
+    next e =>
+      rw [ite_eq_left e] at hh
+      exact (site_bound z hl (bp i) v).mp hh u h1 h2
+    next e =>
+      rw [ite_eq_right e] at hh
+      exact (site_bound z hl (bq i) v).mp hh u h1 h2
+
+theorem optimal_schedule (hab : b < a) (diag : ∀ p, d p p = 0)
+    (tri : ∀ p q s, d p s ≤ d p q + d q s)
+    (hl : lo ≤ hi) (hp : uses c a P) (hq : uses c b Q) (k : ℕ)
+    (bp : ∀ i, BddAbove (samples z lo hi (responses P Q (k+1)).1 i))
+    (bq : ∀ i, BddAbove (samples z lo hi (responses P Q (k+1)).2 i)) :
+    let U := radii z lo hi (responses P Q (k+1)).1
+    let V := radii z lo hi (responses P Q (k+1)).2
+    let w := obstruction c row d a b U V
+    let cut := envelope c row d b V w
+    fits a b d cut ∧
+      IsLUB (terminalErrors z lo hi c row P Q (fun _ => cut) k) w ∧
+      IsLeast {v | ∃ s, (∀ n, fits a b d (s n)) ∧
+        v ∈ upperBounds (terminalErrors z lo hi c row P Q s k)} w := by
+  intro U V w cut
+  obtain ⟨hc,he,hlow⟩ := corridor_optimal c U V row d hab diag tri
+  have eq := terminal_iff z row hl hp hq (t := fun _ => cut) (fun _ => hc.1) k bp bq
+  have hu := (eq w).mpr he.le
+  refine ⟨hc,⟨hu,fun v hv => he.ge.trans ((eq v).mp hv)⟩,
+    ⟨fun _ => cut,fun _ => hc,hu⟩,?_⟩
+  rintro v ⟨s,hs,hv⟩
+  exact (hlow (s k) (hs k)).1.trans
+    ((terminal_iff z row hl hp hq (t := s) (fun n => (hs n).1) k bp bq v).mp hv)
+
+end Horizons
+
+
+section Stability
+variable {J : Type} (c) (row : I → J) (d : J → J → ℕ)
+
+theorem adjacent_drift {s : ℕ} {t : ℕ → ℕ}
+    (step : ∀ i, t i ≤ t (i+1) + s ∧ t (i+1) ≤ t i + s) (p q : ℕ) :
+    t p ≤ t q + drift id s p q := by
+  have aux : ∀ i j : ℕ, i ≤ j →
+      t i ≤ t j + s*(j-i) ∧ t j ≤ t i + s*(j-i) := by
+    intro i j h
+    induction j, h using Nat.le_induction with
+    | base => simp
+    | succ j hj ih =>
+      have stepj := step j
+      rw [show j+1-i = (j-i)+1 by omega, Nat.mul_succ]
+      omega
+  rcases le_total p q with e|e
+  · simpa [drift, Nat.sub_eq_zero_of_le e] using (aux p q e).1
+  · simpa [drift, Nat.sub_eq_zero_of_le e] using (aux q p e).2
+
+omit [Fintype I] [Nonempty I] in
+theorem radius_at_corner (hl : lo ≤ hi) {F : MapOn I} (mf : Monotone F) :
+    radii z lo hi F = corners z lo hi F := by
+  funext i
+  exact (corner_greatest z hl mf i).csSup_eq
+
+variable {c} in
+theorem attained_schedule (hab : b < a) (diag : ∀ p, d p p = 0)
+    (tri : ∀ p q s, d p s ≤ d p q + d q s)
+    (hl : lo ≤ hi) (hp : uses c a P) (hq : uses c b Q)
+    (mp : Monotone P) (mq : Monotone Q) (k : ℕ) :
+    let U := corners z lo hi (responses P Q (k+1)).1
+    let V := corners z lo hi (responses P Q (k+1)).2
+    let w := obstruction c row d a b U V
+    let cut := envelope c row d b V w
+    fits a b d cut ∧
+      IsGreatest (terminalErrors z lo hi c row P Q (fun _ => cut) k) w ∧
+      IsLeast {v | ∃ s, (∀ n, fits a b d (s n)) ∧
+        v ∈ upperBounds (terminalErrors z lo hi c row P Q s k)} w := by
+  intro U V w cut
+  obtain ⟨hP,hQ⟩ := response_order mp mq (k+1)
+  have u := corner_greatest z hl hP
+  have v := corner_greatest z hl hQ
+  have opt := optimal_schedule z row d hab diag tri hl hp hq k
+    (fun i => ⟨_, (u i).2⟩) (fun i => ⟨_, (v i).2⟩)
+  rw [radius_at_corner z hl hP, radius_at_corner z hl hQ] at opt
+  obtain ⟨hc,hb,hm⟩ := opt
+  refine ⟨hc,⟨?_,hb.1⟩,hm⟩
+  have ee : peak (retain c row cut U V) = w := (corridor_optimal c U V row d hab diag tri).2.1
+  obtain ⟨i,_,he⟩ := univ.exists_mem_eq_sup' univ_nonempty (retain c row cut U V)
+  have h : w = retain c row cut U V i := ee.symm.trans he
+  unfold retain at h
+  split at h
+  next e =>
+    obtain ⟨f,h1,h2,h3⟩ := (u i).1
+    refine ⟨f,h1,h2,i,?_⟩
+    rw [alternating_fields row hp hq (fun _ => hc.1), retain, ite_eq_left e]
+    exact h3.trans h.symm
+  next e =>
+    obtain ⟨f,h1,h2,h3⟩ := (v i).1
+    refine ⟨f,h1,h2,i,?_⟩
+    rw [alternating_fields row hp hq (fun _ => hc.1), retain, ite_eq_right e]
+    exact h3.trans h.symm
+
+theorem retained_perturbation {U V : Field I} {e : ℝ}
+    (hL : ∀ i, L i ≤ U i + e) (hR : ∀ i, R i ≤ V i + e) (t : J → ℕ) :
+    peak (retain c row t L R) ≤ peak (retain c row t U V) + e := by
+  apply (peak_le _ _).mpr
+  intro i
+  have h := (peak_le (retain c row t U V) _).mp le_rfl i
+  apply le_trans _ (add_le_add_left h e)
+  unfold retain
+  split
+  · exact hL i
+  · exact hR i
+
+theorem inexact_cut (hab : b < a) (diag : ∀ p, d p p = 0)
+    (tri : ∀ p q s, d p s ≤ d p q + d q s)
+    (U V : Field I) {u v : ℝ}
+    (hL : ∀ i, L i ≤ U i + v) (hR : ∀ i, R i ≤ V i + v)
+    (hU : ∀ i, U i ≤ L i + u) (hV : ∀ i, V i ≤ R i + u) :
+    let t := envelope c row d b V (obstruction c row d a b U V)
+    fits a b d t ∧ peak (retain c row t L R) ≤ obstruction c row d a b L R + u + v := by
+  intro t
+  obtain ⟨ht,eq,_⟩ := corridor_optimal c U V row d hab diag tri
+  obtain ⟨hk,he,_⟩ := corridor_optimal c L R row d hab diag tri
+  refine ⟨ht, (retained_perturbation c L R row hL hR t).trans ?_⟩
+  have hu := (obstruction_lower c U V row d hk).trans
+    (retained_perturbation c U V row hU hV _)
+  rw [he] at hu
+  exact add_le_add_left (eq.le.trans hu) v
+
+end Stability
+
+
+section Limits
+variable {J : Type} (c) (row : I → J) (d : J → J → ℕ)
+
+theorem feasible_iff (hab : b < a) (diag : ∀ p, d p p = 0)
+    (tri : ∀ p q s, d p s ≤ d p q + d q s) (v : ℝ) :
+    (∃ t, fits a b d t ∧ peak (retain c row t L R) ≤ v) ↔
+    obstruction c row d a b L R ≤ v := by
+  constructor
+  · rintro ⟨t,ht,hv⟩
+    exact (obstruction_lower c L R row d ht).trans hv
+  · exact fun hv => ⟨_, obstruction_test c L R row d hab diag tri hv⟩
+
+theorem relax_budget (hab : b < a) (diag : ∀ p, d p p = 0)
+    (tri : ∀ p q s, d p s ≤ d p q + d q s)
+    (D : J → J → ℕ) (h : ∀ p q, d p q ≤ D p q) :
+    obstruction c row D a b L R ≤ obstruction c row d a b L R := by
+  obtain ⟨hk,he,_⟩ := corridor_optimal c L R row d hab diag tri
+  rw [← he]
+  apply obstruction_lower c L R row D
+  exact ⟨hk.1,fun p q => (hk.2 p q).trans (Nat.add_le_add_left (h p q) _)⟩
+
+/-- The least estimated minimizer can lose two units when each score is off by one. -/
+theorem two_unit_loss :
+    let col : Unit → ℕ := fun _ => 1
+    let D : Unit → Unit → ℕ := fun _ _ => 0
+    let estimate : Field Unit := fun _ => 1
+    let w := obstruction col id D 2 0 estimate estimate
+    let cut := envelope col id D 0 estimate w
+    fits 2 0 D cut ∧ peak (retain col id cut (fun _ => 0) (fun _ => 2)) =
+      obstruction col id D 2 0 (fun _ => 0) (fun _ => 2) + 2 := by
+  simp [fits, legal, retain, envelope, obstruction, peak, Finset.univ_unique]
+
+end Limits
+
 end ColumnCut
 
 -- Export the real direct references, including Mathlib, for this separate check.
@@ -793,7 +1205,8 @@ open Lean Elab Command
 run_cmd do
   let env ← getEnv
   let names := env.constants.map₂.toList.map Prod.fst |>.filter (fun n => n.getRoot == `ColumnCut)
-  unless names.contains `ColumnCut.grounded_cut && names.contains `ColumnCut.Chain.optimal do
+  unless names.contains `ColumnCut.grounded_cut && names.contains `ColumnCut.Chain.optimal &&
+      names.contains `ColumnCut.attained_schedule && names.contains `ColumnCut.inexact_cut do
     throwError "Missing companion declarations"
   let sorted := fun (xs : Array Name) => (xs.map Name.toString).qsort (· < ·)
   for n in names do
@@ -820,3 +1233,12 @@ run_cmd do
 #print axioms ColumnCut.staircase
 #print axioms ColumnCut.between
 #print axioms ColumnCut.enclose
+#print axioms ColumnCut.corridor_optimal
+#print axioms ColumnCut.alternating_fields
+#print axioms ColumnCut.optimal_schedule
+#print axioms ColumnCut.attained_schedule
+#print axioms ColumnCut.adjacent_drift
+#print axioms ColumnCut.inexact_cut
+#print axioms ColumnCut.feasible_iff
+#print axioms ColumnCut.relax_budget
+#print axioms ColumnCut.two_unit_loss

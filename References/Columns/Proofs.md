@@ -42,3 +42,25 @@ Each row links to its Lean statement. Inputs are direct uses of other named theo
 | [`Chain.bracket`](ColumnCut.lean#L697) | [`Chain.sorted`](ColumnCut.lean#L578) · [`Chain.location`](ColumnCut.lean#L686) |
 | [`Chain.crossing_iff`](ColumnCut.lean#L714) | [`Chain.sorted`](ColumnCut.lean#L578) · [`Chain.constants`](ColumnCut.lean#L637) · [`Chain.location`](ColumnCut.lean#L686) |
 | [`Chain.optimal`](ColumnCut.lean#L775) | [`Chain.sharp`](ColumnCut.lean#L650) · [`Chain.bracket`](ColumnCut.lean#L697) · [`Chain.crossing_iff`](ColumnCut.lean#L714) |
+| [`envelope_le`](ColumnCut.lean#L805) | — |
+| [`forced_reach`](ColumnCut.lean#L811) | [`envelope_le`](ColumnCut.lean#L805) |
+| [`envelope_triangle`](ColumnCut.lean#L816) | [`envelope_le`](ColumnCut.lean#L805) · [`forced_reach`](ColumnCut.lean#L811) |
+| [`least_envelope`](ColumnCut.lean#L827) | [`peak_le`](ColumnCut.lean#L79) · [`envelope_le`](ColumnCut.lean#L805) |
+| [`obstruction_lower`](ColumnCut.lean#L848) | [`peak_le`](ColumnCut.lean#L79) |
+| [`obstruction_test`](ColumnCut.lean#L880) | [`peak_le`](ColumnCut.lean#L79) · [`envelope_le`](ColumnCut.lean#L805) · [`forced_reach`](ColumnCut.lean#L811) · [`envelope_triangle`](ColumnCut.lean#L816) |
+| [`corridor_optimal`](ColumnCut.lean#L921) | [`least_envelope`](ColumnCut.lean#L827) · [`obstruction_lower`](ColumnCut.lean#L848) · [`obstruction_test`](ColumnCut.lean#L880) |
+| [`drift_diagonal`](ColumnCut.lean#L942) | — |
+| [`drift_triangle`](ColumnCut.lean#L945) | — |
+| [`alternating_fields`](ColumnCut.lean#L965) | — |
+| [`response_order`](ColumnCut.lean#L986) | — |
+| [`corner_greatest`](ColumnCut.lean#L993) | — |
+| [`terminal_iff`](ColumnCut.lean#L1015) | [`peak_le`](ColumnCut.lean#L79) · [`site_bound`](ColumnCut.lean#L489) · [`alternating_fields`](ColumnCut.lean#L965) |
+| [`optimal_schedule`](ColumnCut.lean#L1047) | [`corridor_optimal`](ColumnCut.lean#L921) · [`terminal_iff`](ColumnCut.lean#L1015) |
+| [`adjacent_drift`](ColumnCut.lean#L1076) | — |
+| [`radius_at_corner`](ColumnCut.lean#L1093) | [`corner_greatest`](ColumnCut.lean#L993) |
+| [`attained_schedule`](ColumnCut.lean#L1099) | [`corridor_optimal`](ColumnCut.lean#L921) · [`alternating_fields`](ColumnCut.lean#L965) · [`response_order`](ColumnCut.lean#L986) · [`corner_greatest`](ColumnCut.lean#L993) · [`optimal_schedule`](ColumnCut.lean#L1047) · [`radius_at_corner`](ColumnCut.lean#L1093) |
+| [`retained_perturbation`](ColumnCut.lean#L1136) | [`peak_le`](ColumnCut.lean#L79) |
+| [`inexact_cut`](ColumnCut.lean#L1148) | [`obstruction_lower`](ColumnCut.lean#L848) · [`corridor_optimal`](ColumnCut.lean#L921) · [`retained_perturbation`](ColumnCut.lean#L1136) |
+| [`feasible_iff`](ColumnCut.lean#L1170) | [`obstruction_lower`](ColumnCut.lean#L848) · [`obstruction_test`](ColumnCut.lean#L880) |
+| [`relax_budget`](ColumnCut.lean#L1179) | [`obstruction_lower`](ColumnCut.lean#L848) · [`corridor_optimal`](ColumnCut.lean#L921) |
+| [`two_unit_loss`](ColumnCut.lean#L1189) | — |

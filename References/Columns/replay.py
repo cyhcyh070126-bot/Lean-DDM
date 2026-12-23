@@ -20,12 +20,22 @@ def inventory(code, graph):
     for line, text in enumerate(code.splitlines(), 1):
         if text == "namespace Chain":
             prefix += "Chain."
+        if text == "end Chain":
+            prefix = "ColumnCut."
         if text.startswith("theorem "):
             name = prefix + text.split()[1]
             named[name] = line
     records = {r["declaration"]: r for r in csv.DictReader(io.StringIO(graph))}
-    assert len(named) == 38 and named.keys() <= records.keys()
+    assert len(named) == 60 and named.keys() <= records.keys()
     edges = {k: set(records[k]["body_inputs"].split()) & named.keys() for k in named}
+    for target, required in {
+        "attained_schedule": ("optimal_schedule", "corner_greatest", "response_order"),
+        "optimal_schedule": ("terminal_iff", "corridor_optimal"),
+        "terminal_iff": ("alternating_fields", "site_bound"),
+        "inexact_cut": ("retained_perturbation", "corridor_optimal"),
+        "corridor_optimal": ("least_envelope", "obstruction_lower", "obstruction_test"),
+    }.items():
+        assert {"ColumnCut."+r for r in required} <= edges["ColumnCut."+target], target
     order = list(TopologicalSorter(edges).static_order())
     assert len(order) == len(named)
     text = ["# Direct proof references for the column cut", "",
