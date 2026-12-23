@@ -14,6 +14,52 @@ The [module index](ModuleIndex.csv) lists 217 units, including 141 Lean files an
 | Variable sweeps | [Common bound](../Supplements/Atlas/VariableSweep.lean#L34) for a family of projection products | Estimate the cost uniformly over an admissible family of actual subdomain schedules. |
 | Parallel Schwarz reconstruction | [Optimal cut](../References/Columns/ColumnCut.lean#L921), [attainment for ordered responses](../References/Columns/ColumnCut.lean#L1099) and [inexact losses](../References/Columns/ColumnCut.lean#L1148) with an integer movement budget | Prove the response assumptions directly from an assembled two-dimensional discretization. The [rational checks](../References/Columns/Corridor.md) cover particular grids and radii. The cut selects the reported field after the updates. It does not move the exchange boundaries. |
 
+## Grounding a discrete patch
+
+[Comparison](../References/Columns/ColumnCut.lean#L238) already holds for a [network](../References/Columns/ColumnCut.lean#L225) with a rank certificate. [Solvability](../References/Columns/ColumnCut.lean#L386) also uses the continuity, zero reaction at zero and load bounds in its statement. The following argument explains how to construct the certificate from a stencil. The reachability equivalence and the concrete stencil check below are separate from the Lean export.
+
+Consider a finite directed graph with $w_{ij}\ge 0$ and $d_i\ge 0$. For the linear operator
+
+```math
+(Au)_i=d_i u_i+\sum_j w_{ij}(u_i-u_j),
+```
+
+the following conditions are equivalent.
+
+1. Each vertex can reach a vertex with $d_i>0$ along directed edges of positive weight. A path of length zero is allowed.
+2. Every vertex admits a natural number rank such that a vertex with $d_i=0$ has a positive outgoing edge to a vertex of strictly smaller rank.
+3. For all fields $u,v$, the inequality $Au\le Av$ implies $u\le v$ componentwise.
+
+For the first implication, use the shortest path length to the set of pinned vertices. Any first edge of a shortest nonempty path decreases this length by one. For the second, suppose $Au\le Av$ but $u-v$ has a positive maximum. Choose a maximizer of smallest rank. Either its diagonal term is positive or a positive outgoing edge has strictly positive difference. The other terms are nonnegative. This contradicts $Au\le Av$.
+
+Conversely, let $U$ be the set of vertices that cannot reach a pin. No positive edge leaves $U$. The indicator of $U$ has zero residual on $U$ and nonpositive residual outside it. Comparison with zero forces $U$ to be empty. This last implication concerns the linear operator. A strictly increasing local reaction can restore comparison even without a pin.
+
+**Grid check.** For each of the two [patch stencils](../References/Columns/verify.py#L26), 38 of 108 active vertices have positive pin weight. The largest distance to this set is four. The remaining 27 sites of the common grid have independent unit diagonal equations in the padded representation. The following code reproduces the active counts and verifies the exchange mass bound with rational weights. Run it from the repository root.
+
+```python
+from References.Columns.verify import sites, stencil, a, b
+
+for left, wall in [(True, a), (False, b)]:
+    nodes = set(sites(left))
+    edges = {i: dict(stencil(*i)) for i in nodes}
+    rank = {}
+    for i, row in edges.items():
+        assert all(w > 0 for w in row.values())
+        pin = sum(w for j, w in row.items() if j not in nodes)
+        load = sum(w for j, w in row.items() if j[0] == wall)
+        assert 0 <= load <= pin
+        if pin > 0:
+            rank[i] = 0
+    while len(rank) < len(nodes):
+        step = {i: 1 + min(rank[j] for j in edges[i] if j in rank)
+                for i in nodes - rank.keys() if rank.keys() & edges[i].keys()}
+        assert step
+        rank.update(step)
+    print(wall, len(rank), list(rank.values()).count(0), max(rank.values()))
+```
+
+This check does not certify the floating-point solver. To obtain an end-to-end Lean proof, construct the two networks from the stencils, including padding, and supply the [Dirichlet data](../References/Columns/ColumnCut.lean#L435). The resulting [order](../References/Columns/ColumnCut.lean#L275) and [trace support](../References/Columns/ColumnCut.lean#L282) properties are inputs to the [finite-horizon theorem](../References/Columns/ColumnCut.lean#L1099).
+
 ## Interface solvers
 
 | Problem | Result in Lean | Remaining step |
