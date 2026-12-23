@@ -1,5 +1,15 @@
 # Lean-DDM research log
 
+## 2026-12-23 · Cut movement between rows
+
+The [reconstruction theorem](../References/Columns/Corridor.md) treats integer cut positions with directed bounds on their differences. It gives the exact minimum, the least minimizing cut, a finite-horizon application to simultaneous updates and a sharp uniform loss bound for inaccurate scores. The [proof index](../References/Columns/Proofs.md) grew from 38 to 60 named results. The independent Lean replay reproduced 186 declarations with 702 distinct direct references in this unit.
+
+The [grid calculation](../References/Columns/movement.csv) compares 120 enclosures against an independent path recurrence at both endpoints. A step of two columns attains the independent-row optimum in the linear example. For the eleven cubic samples the smallest sufficient step ranges from zero to two. These calculations use rational arithmetic outside Lean.
+
+The [source inventory](ModuleIndex.csv) links 217 modules to 5,787 declarations. All 51 core modules were rebuilt, the kernel export matched, and each module passed independent replay. The [coverage review](Coverage.md) records the remaining assumptions. The source inventory uses the stored reports for supplementary units. Counting the records does not constitute a new kernel replay of every supplement.
+
+The [proof graph](../Visualization/README.md) includes the revised references. The [figure index](FIGURES.md) includes the step allowance experiment.
+
 ## 2026-12-23 · Figure verification
 
 Across 27 revised SVGs, 85 axis or color bar titles changed. The 869 tick strings and 4,579 plotted path, marker and image records matched the previous exports. The [trace and penalty plates](../References/Figures/README.md#changes-in-scale) retain their original data. No Lean declaration or numerical data table changed.

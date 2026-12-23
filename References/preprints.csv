@@ -1,9 +1,9 @@
 arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versions,unversioned_links,versioned_links,checked_local_date
 0705.1023,https://arxiv.org/abs/0705.1023,2007-05-08,Angles Between Infinite Dimensional Subspaces with Applications to the Rayleigh-Ritz and Alternating Projectors Methods,"Knyazev, Andrew | Jujunashvili, Abram | Argentati, Merico",v1 v2,v2,0,3,2026-12-23
-0708.4031,https://arxiv.org/abs/0708.4031,2007-08-29,BDDC and FETI-DP under Minimalist Assumptions,"Mandel, Jan | Sousedík, Bedřich",v1,v1,5,2,2026-12-23
+0708.4031,https://arxiv.org/abs/0708.4031,2007-08-29,BDDC and FETI-DP under Minimalist Assumptions,"Mandel, Jan | Sousedík, Bedřich",v1,v1,5,4,2026-12-23
 0710.2387,https://arxiv.org/abs/0710.2387,2007-10-12,Characterizing arbitrarily slow convergence in the method of alternating projections,"Bauschke, H. H. | Deutsch, F. | Hundal, H.",v1,v1,15,1,2026-12-23
 0712.2816,https://arxiv.org/abs/0712.2816,2007-12-17,Coverage processes on spheres and condition numbers for linear programming,"Bürgisser, Peter | Cucker, Felipe | Lotz, Martin",v1 v2 v3,v3,0,2,2026-12-23
-0712.3977,https://arxiv.org/abs/0712.3977,2007-12-24,Multispace and Multilevel BDDC,"Mandel, Jan | Sousedík, Bedřich | Dohrmann, Clark R.",v1 v2,v2,0,1,2026-12-23
+0712.3977,https://arxiv.org/abs/0712.3977,2007-12-24,Multispace and Multilevel BDDC,"Mandel, Jan | Sousedík, Bedřich | Dohrmann, Clark R.",v1 v2,v2,0,2,2026-12-23
 0909.4061,https://arxiv.org/abs/0909.4061,2009-09-22,Finding structure with randomness: Probabilistic algorithms for constructing approximate matrix decompositions,"Halko, Nathan | Martinsson, Per-Gunnar | Tropp, Joel A.",v1 v2,v2,0,1,2026-12-23
 1002.1859,https://arxiv.org/abs/1002.1859,2010-02-09,Polynomial of best uniform approximation to $x^{-1}$ and smoothing in two-level methods,"Kraus, Johannes K. | Vassilevski, Panayot S. | Zikatanov, Ludmil T.",v1 v2 v3,,1,0,2026-12-23
 1006.2047,https://arxiv.org/abs/1006.2047,2010-06-10,The rate of convergence in the method of alternating projections,"Badea, Catalin | Grivaux, Sophie | Muller, Vladimir",v1,,7,0,2026-12-23
@@ -49,6 +49,7 @@ arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versio
 1910.03193,https://arxiv.org/abs/1910.03193,2019-10-08,DeepONet: Learning nonlinear operators for identifying differential equations based on the universal approximation theorem of operators,"Lu, Lu | Jin, Pengzhan | Karniadakis, George Em",v1 v2 v3,,2,0,2026-12-23
 1912.10971,https://arxiv.org/abs/1912.10971,2019-12-23,On the Scalability of the Parallel Schwarz Method in One-Dimension,"Ciaramella, Gabriele | Hassan, Muhammad | Stamm, Benjamin",v1,,1,0,2026-12-23
 2001.01929,https://arxiv.org/abs/2001.01929,2020-01-07,On efficient numerical solution of linear algebraic systems arising in goal-oriented error estimates,"Dolejší, Vít | Tichý, Petr",v1,,2,0,2026-12-23
+2001.07289,https://arxiv.org/abs/2001.07289,2020-01-21,Balancing domain decomposition by constraints associated with subobjects,"Badia, Santiago | Martín, Alberto F. | Nguyen, Hieu",v1,v1,0,1,2026-12-23
 2001.10485,https://arxiv.org/abs/2001.10485,2020-01-28,Graph Metric Learning via Gershgorin Disc Alignment,"Yang, Cheng | Cheung, Gene | Hu, Wei",v1 v2 v3 v4,v4,1,1,2026-12-23
 2001.10950,https://arxiv.org/abs/2001.10950,2020-01-29,Calder\'on's Inverse Problem with a Finite Number of Measurements II: Independent Data,"Alberti, Giovanni S. | Santacesaria, Matteo",v1 v2,v2,0,1,2026-12-23
 2002.00657,https://arxiv.org/abs/2002.00657,2020-02-03,Greedy Quasi-Newton Methods with Explicit Superlinear Convergence,"Rodomanov, Anton | Nesterov, Yurii",v1 v2 v3,,1,0,2026-12-23
@@ -67,7 +68,7 @@ arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versio
 2103.05283,https://arxiv.org/abs/2103.05283,2021-03-09,Conservative and accurate solution transfer between high-order and low-order refined finite element spaces,"Kolev, Tzanio | Pazner, Will",v1 v2,v2,0,2,2026-12-23
 2103.10823,https://arxiv.org/abs/2103.10823,2021-03-19,Data-driven control of switched linear systems with probabilistic stability guarantees,"Wang, Zheming | Berger, Guillaume O. | Jungers, Raphaël M.",v1 v2,v2,0,5,2026-12-23
 2103.12203,https://arxiv.org/abs/2103.12203,2021-03-22,On the nonlinear Dirichlet-Neumann method and preconditioner for Newton's method,"Chaouqui, Faycal | Gander, Martin J. | Kumbhar, Pratik M. | Vanzan, Tommaso",v1 v2 v3,v3,0,3,2026-12-23
-2103.16999,https://arxiv.org/abs/2103.16999,2021-03-31,Linear and nonlinear substructured Restricted Additive Schwarz iterations and preconditioning,"Chaouqui, Faycal | Gander, Martin J. | Kumbhar, Pratik M. | Vanzan, Tommaso",v1,v1,5,20,2026-12-23
+2103.16999,https://arxiv.org/abs/2103.16999,2021-03-31,Linear and nonlinear substructured Restricted Additive Schwarz iterations and preconditioning,"Chaouqui, Faycal | Gander, Martin J. | Kumbhar, Pratik M. | Vanzan, Tommaso",v1,v1,5,21,2026-12-23
 2106.09806,https://arxiv.org/abs/2106.09806,2021-06-17,Error bounds for Lanczos-based matrix function approximation,"Chen, Tyler | Greenbaum, Anne | Musco, Cameron | Musco, Christopher",v1 v2,,1,0,2026-12-23
 2108.08481,https://arxiv.org/abs/2108.08481,2021-08-19,Neural Operator: Learning Maps Between Function Spaces,"Kovachki, Nikola | Li, Zongyi | Liu, Burigede | Azizzadenesheli, Kamyar | Bhattacharya, Kaushik | Stuart, Andrew | Anandkumar, Anima",v1 v2 v3 v4 v5 v6,v6,0,2,2026-12-23
 2111.02601,https://arxiv.org/abs/2111.02601,2021-11-04,"Optimal Recovery from Inaccurate Data in Hilbert Spaces: Regularize, but what of the Parameter?","Foucart, Simon | Liao, Chunyang",v1,v1,1,2,2026-12-23

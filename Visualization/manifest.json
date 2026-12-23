@@ -14,7 +14,7 @@
     "cut_graph.csv": "70a8debca01065c1e77a6c2577552551468846d7c1bb65fdb8ada115177ea0b8",
     "companion_theorems.csv": "b59ebee8465c7812981cf1a3ab0fc8c204689344f1a142eb71659164c2be6b23",
     "companion_edges.csv": "232a4aea1b3cd7c87ebbaafa06caee802b1d6f0277ec61d9a1027759e662a649",
-    "Columns/column_graph.csv": "c079334779b5dc8e6df2b5019e65a565c474b9fdc655e949ea1f81891406aa18"
+    "Columns/column_graph.csv": "d0d3ad82e72d99f5c1b5c88ee5f3513ddf9221c4825a07b5e485e4d7485e9c52"
   },
   "source_inputs": {
     "DDM.lean": "b7fbc49f83211d8af45b31d7b399103de748371dc60ce2174b15c90026f96435",
@@ -70,7 +70,7 @@
     "DDM/VonNeumann.lean": "14ab3c03916eaac94945debf051e97dd421bc634e3fc20db7126f65b7b6bf97e",
     "DDM/XZ.lean": "43ccb1c0e77ec93e7914608ce50aa9069292f8a1e46ac2ea90e838f955384fe8",
     "Proofs.md": "ce3b17a2837c122644cd40a1e7324929813f1affc7e69e31ffece77e37f7fa78",
-    "References/Columns/ColumnCut.lean": "1a8556588112a5bde8b85dd1eeb126dd3d321c3d268ef026bc679170e2fd0b42",
+    "References/Columns/ColumnCut.lean": "324302d0eb210c6eae921a7c7900bbc4cee59aaa97de32b8c251d5eba0309f30",
     "References/DenseDraws.lean": "52bc628ae8e96233c0e1d7f6aae494bbcd69ba9b5cc36c15bf7cc84da1afcaef",
     "References/FieldStop.lean": "b1e076118711c7bd7e7c9192f7825e998369dc881c52be54f3a0c47929bc097f",
     "References/HSchwarz.lean": "9a2afd4156ee86f102ffaad757360b57cd5844a2ce3fb3f33f9fb9a5665af2aa",
@@ -181,13 +181,13 @@
   },
   "counts": {
     "routes": 18,
-    "snippets": 2554,
+    "snippets": 2576,
     "nodes": 217,
-    "leaves": 2554,
+    "leaves": 2576,
     "links": 752,
     "stops": 8,
-    "decl": 5729,
-    "deps": 23664
+    "decl": 5787,
+    "deps": 23899
   },
   "spine": [
     "DDM.Schur",
@@ -267,5 +267,5 @@
       "level": 17
     }
   ],
-  "source_revision": "3b66d5a72c4476fbedc60f2c432261e1f9b57a07"
+  "source_revision": "91ab83625f9b7756b3f986524095e1bb7e971461"
 }

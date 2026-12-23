@@ -41,9 +41,15 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       }
       ok.equal(moved.size,labels.length);
       await p.locator('#companions').click();
-      ok.equal(await p.locator('#results button').count(),205);
+      ok.equal(await p.locator('#results button').count(),227);
       await p.locator('#query').fill('ColumnCut.');
-      ok.equal(await p.locator('#results button').count(),38);
+      ok.equal(await p.locator('#results button').count(),60);
+      await p.locator('#query').fill('ColumnCut.attained_schedule');
+      await p.locator('#results button').click();
+      ok((await p.locator('#source').getAttribute('href')).endsWith('/References/Columns/ColumnCut.lean#L1099'));
+      ok((await p.locator('#snippet').textContent()).includes('terminalErrors'));
+      await p.locator('#close').click();
+      await p.locator('#companions').click();
       await p.locator('#query').fill('ColumnCut.grounded_cut');
       await p.locator('#results button').click();
       ok.equal(await p.locator('#source').getAttribute('href'),'https://github.com/cyhcyh070126-bot/Lean-DDM/blob/'+expected+'/References/Columns/ColumnCut.lean#L443');
@@ -60,7 +66,7 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       await p.locator('#close').click();
       await p.locator('#reset').click();
       ok.deepEqual(await inspect(),front);
-      await p.locator('#find').click();ok.equal(await p.locator('#results button').count(),2554);
+      await p.locator('#find').click();ok.equal(await p.locator('#results button').count(),2576);
       await p.locator('#query').fill('DDM.Schur.condensation');
       await p.getByText('DDM.Schur.condensation',{exact:true}).first().click();
       await p.locator('#more').click();ok((await p.locator('#results button').count())>1);
@@ -80,7 +86,7 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       ok(await p.locator('dialog').isVisible());ok.equal(errors.length,0);
       const tested=await p.evaluate(()=>records.every(j=>D.snippets[j]&&D.decl[j][2]>0));
       ok(tested);
-      console.log(width,'passed rotation, 29 moving captions and their hit areas, search, filter, drag, tip and all 2554 excerpts.');
+      console.log(width,'passed rotation, 29 moving captions and their hit areas, search, filter, drag, tip and all 2576 excerpts.');
       await p.close();
     }
   }finally{await b.close()}

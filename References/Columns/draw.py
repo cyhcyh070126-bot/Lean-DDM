@@ -247,6 +247,32 @@ def diagram():
     return fig
 
 
+def movement(studies):
+    from movement import evaluate
+    records = evaluate(studies)
+    fig,(p,q) = pair(["Linear diffusion", "Cubic reaction"])
+    radii = [t for g,t,s,*_ in records if g and not s]
+    handles = []
+    for s,color,marker in zip((0,1,2),(BLUE,RED,TEAL),("o","s","^"),strict=True):
+        _,_,_,lo,hi,_,_,_ = records[s]
+        y = float((lo+hi)/2)
+        assert f"{float(lo):.5f}" == f"{float(hi):.5f}"
+        mark, = p.plot(s,y,marker=marker,color=color,ls="none",ms=9,
+                       label=("Straight cut","One column","Two columns")[s])
+        handles.append(mark)
+        p.annotate(f"{y:.5f}",(s,y),xytext=(0,13),textcoords="offset points",
+                   ha="center",color=color,weight="bold",fontsize=14.5)
+        pos = [radii.index(r) for g,r,step,*_,budget in records if g and step==0 and budget==s]
+        q.scatter(pos,[s]*len(pos),color=color,marker=marker,s=83,zorder=5)
+    p.set(xlabel="Step allowance",ylabel="Worst two-step gain",xticks=[0,1,2],
+          xlim=(-.40,2.4),yticks=[.046,.048,.050,.052,.054,.056],ylim=(.045,.0576))
+    q.set(xlabel="Input radius",ylabel="Minimum step allowance",
+          xlim=(-.60,len(radii)-.40),ylim=(-.2,2.2),yticks=[0,1,2])
+    q.set_xticks(range(len(radii)),[str(t) for t in radii])
+    legend(fig,handles,3)
+    return fig
+
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--preview",type=Path)
@@ -255,8 +281,8 @@ def main():
     csvtext,studies=audit((HERE/"witnesses.json").read_bytes())
     assert csvtext==(HERE/"gains.csv").read_text(encoding="utf8")
     configure()
-    names=("graded","straight","limits","reacting","amplitude","proof")
-    plates=(graded(),maps(studies),linear(studies),maps(studies,True),increments(studies),diagram())
+    names=("graded","straight","limits","reacting","amplitude","proof","movement")
+    plates=(graded(),maps(studies),linear(studies),maps(studies,True),increments(studies),diagram(),movement(studies))
     with PdfPages(HERE/"columns.pdf",metadata={"CreationDate":None,"ModDate":None,
                   "Title":"Optimal retained columns after two parallel updates"}) as pdf:
         for name,fig in zip(names,plates,strict=True):
@@ -269,7 +295,7 @@ def main():
                 fig.savefig(args.preview/(name+".png"),dpi=92)
             plt.close(fig)
     files = [HERE/(n+".svg") for n in names]+[HERE/x for x in (
-        "columns.pdf","draw.py","solve.py","verify.py","column_graph.csv","witnesses.json","gains.csv")]
+        "columns.pdf","draw.py","movement.py","movement.csv","solve.py","verify.py","column_graph.csv","witnesses.json","gains.csv")]
     (HERE/"SHA256SUMS").write_bytes("".join(
         f"{sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in files).encode())
 

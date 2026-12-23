@@ -8,7 +8,7 @@ from xml.etree import ElementTree as ET
 from check_selector import check_selectors
 from verify import HERE, audit, chain, profiles_by_cut, CUTS, b
 
-NAMES = ("graded","straight","limits","reacting","amplitude","proof")
+NAMES = ("graded","straight","limits","reacting","amplitude","proof","movement")
 THRESHOLDS = ("0.050","0.056","0.061","0.070","0.100","0.160")
 
 
@@ -17,6 +17,8 @@ def run():
         raise SystemExit("Enable assertions")
     check_selectors()
     csvtext, studies = audit((HERE/"witnesses.json").read_bytes())
+    from movement import table
+    assert table(studies) == (HERE/"movement.csv").read_text(encoding="utf8")
     assert csvtext == (HERE/"gains.csv").read_text(encoding="utf8")
     assert len(csvtext.splitlines()) == 121
     expected = {(0,1):(9, "0.0552041200","0.0552041299"),
@@ -53,8 +55,8 @@ def run():
         assert n+".svg" in files
         root = ET.parse(HERE/(n+".svg")).getroot()
         assert not any(el.tag.split("}")[-1] in ("image","script","foreignObject") for el in root.iter())
-    assert {"draw.py","solve.py","verify.py","column_graph.csv","witnesses.json","gains.csv","columns.pdf"} <= files
-    print("Six vector plates, 120 gain intervals, four displayed bounds and six tolerance levels checked")
+    assert {"draw.py","movement.py","movement.csv","solve.py","verify.py","column_graph.csv","witnesses.json","gains.csv","columns.pdf"} <= files
+    print("Seven vector plates, 120 straight and 120 constrained gain intervals, four displayed bounds and six tolerance levels checked")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,12 @@
 # Research roadmap
 
+## From constrained reconstruction to mesh estimates
+
+The [coverage review](Coverage.md) links the proof obligations to the current Lean statements. The [movement criterion](../References/Columns/Corridor.md) settles the minimax choice for prescribed site losses. Two questions remain.
+
+1. Starting from a positive weighted graph Laplacian with a grounded boundary, prove a discrete comparison principle for the subdomain solve. Use it to discharge the order assumptions of [the scheduled reconstruction theorem](../References/Columns/ColumnCut.lean#L1099). Test the necessity of grounding on a disconnected component.
+2. Starting from a left inverse on finite-dimensional spaces, prove the lower spectral bound in [Mandel and Sousedík, Lemma 4.1](https://arxiv.org/pdf/0708.4031v1#page=6). Obtain the upper bound from the energy norm of the resulting projection before specializing to the two interface preconditioners.
+
 ## After the single query result
 
 1. Determine whether the [auxiliary equation](../Supplements/Probes/README.md#one-auxiliary-solve) attains its bound for every fixed trial and every strictly ordered pair of finite matrices, including a singular pencil at a spectral endpoint.

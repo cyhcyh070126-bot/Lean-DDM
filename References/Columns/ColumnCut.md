@@ -2,7 +2,7 @@
 
 The question is which copy of each overlapping unknown to keep. Both patch solves, their exchange surfaces and the input set stay fixed. We measure the maximum nodal error after **two synchronous updates**. The cut changes which values enter the reconstructed field.
 
-[Lean module](ColumnCut.lean) · [38 named theorems](Proofs.md) · [Proof structure](../../Blueprint/ColumnCut.md) · [Six vector plates](columns.pdf) · [Source notes](Sources.md)
+[Lean module](ColumnCut.lean) · [60 named theorems](Proofs.md) · [Proof structure](../../Blueprint/ColumnCut.md) · [Seven vector plates](columns.pdf) · [Source notes](Sources.md)
 
 ## A chain with unequal resistances
 
@@ -164,6 +164,8 @@ The corner shortcut can fail with signed couplings. For $F(x,y)=x-y$ both equal-
 
 ## Straight and row-dependent cuts
 
+The [constrained version](Corridor.md) bounds movement across rows, handles any positive number of simultaneous updates and quantifies the effect of errors in the two score tables.
+
 We tested an interior grid of 15 columns and 9 rows. The outside boundary is zero. Exchange columns remain at 3 and 13. A straight cut is an integer from 3 through 12. For row $j$ let $G_j(m)$ be the maximum retained cost in that row. Without a penalty or constraint coupling adjacent cuts, choosing each row independently gives
 
 ```math
@@ -251,7 +253,7 @@ With `python References/Columns/matrix.py` and NumPy, each of the ten computed n
 
 ![Selected direct proof references for the interval, finite table and nonlinear graph theorems](proof.svg)
 
-The three panels show 31 direct proof references within the indicated groups. The [source-linked inventory](Proofs.md) includes all 52 direct references between 38 named theorems. [The full export](column_graph.csv) also records definitions, type inputs and imported constants. In the [rotating overview](../../Visualization/proof-graph.html?raw=1), select **Nonlinear cuts** to open `ColumnCut.grounded_cut` or search `ColumnCut.` for all 38 named theorems. The module contributes 128 declarations and 467 direct references between distinct declarations.
+The three panels show 31 direct proof references within the indicated groups. The [source-linked inventory](Proofs.md) includes all 85 direct references between 60 named theorems. [The full export](column_graph.csv) also records definitions, type inputs and imported constants. In the [rotating overview](../../Visualization/proof-graph.html?raw=1), select **Nonlinear cuts** to open `ColumnCut.grounded_cut` or search `ColumnCut.` for all 60 named theorems. The module contributes 186 declarations and 702 direct references between distinct declarations.
 
 From the repository root with the [pinned environment](../../README.md#reproduce-the-results), run
 
@@ -265,6 +267,7 @@ The first command compiles a fresh source copy, rejects extra axioms, runs `lean
 ```sh
 python References/Columns/solve.py
 python References/Columns/verify.py --write
+python References/Columns/movement.py --write
 python References/Columns/draw.py
 ```
 

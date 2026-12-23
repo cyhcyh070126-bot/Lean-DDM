@@ -1,6 +1,6 @@
 # Lean-DDM figures
 
-[Download all 63 plates (PDF)](FigureBook.pdf?raw=1) · [View on GitHub](FigureBook.pdf) · [Rebuild the figure book](#rebuild-the-figure-book)
+[Download all 64 plates (PDF)](FigureBook.pdf?raw=1) · [View on GitHub](FigureBook.pdf) · [Rebuild the figure book](#rebuild-the-figure-book)
 
 The PDF contents and bookmarks link to individual plates. Each plate cites the figure file and study notes at the revision used to assemble the book. Some browser previews require a local copy for internal navigation.
 
@@ -14,9 +14,9 @@ The PDF contents and bookmarks link to individual plates. Each plate cites the f
 | 36–42 | Loss of trace modes on nonmatching grids |
 | 43–49 | Acceptance and correction of learned reactions |
 | 50–57 | Strip problems, nonlinear diffusion and tube elasticity |
-| 58–63 | Optimal cuts on graded chains and nonlinear grids |
+| 58–64 | Optimal cuts on graded chains and nonlinear grids |
 
-[Graded chain](../References/Columns/graded.svg) · [Straight and row-dependent cuts](../References/Columns/straight.svg) · [Tolerance test](../References/Columns/limits.svg) · [Cubic reaction](../References/Columns/reacting.svg) · [Input radii](../References/Columns/amplitude.svg) · [Proof map](../References/Columns/proof.svg) · [Six-page PDF](../References/Columns/columns.pdf?raw=1)
+[Graded chain](../References/Columns/graded.svg) · [Straight and row-dependent cuts](../References/Columns/straight.svg) · [Tolerance test](../References/Columns/limits.svg) · [Cubic reaction](../References/Columns/reacting.svg) · [Input radii](../References/Columns/amplitude.svg) · [Proof map](../References/Columns/proof.svg) · [Movement between rows](../References/Columns/movement.svg) · [Seven-page PDF](../References/Columns/columns.pdf?raw=1)
 
 The count covers distinct static plates. Each pair of PNG and SVG editions counts once, and the desktop view represents its phone layout. The opening plate uses the static version of the [rotating graph](../assets/readme/proof-graph.svg). The two quarter-tube views use the same experiment.
 
@@ -164,7 +164,7 @@ For Acceleration, Defects, Equilibration, Inexact and Interfaces, substitute the
   </a>
 </p>
 
-**Read from bottom to top.** The still, rotating SVGs, PDF, two HTML viewers and single-graph film include all 217 modules. The 752 inter-module links aggregate a subset of the 23,664 direct references. The graph has 2,554 theorem tips with source locations. The highlighted chain crosses 18 modules. Each connection groups references between two modules. The short branches ending in dots attach individual theorem records to the module that contains them. To inspect an actual sequence of proof steps, follow a [path through proof terms](../Supplements/Atlas/Paths.md).
+**Read from bottom to top.** The still, rotating SVGs, PDF, two HTML viewers and single-graph film include all 217 modules. The 752 inter-module links aggregate a subset of the 23,899 direct references. The graph has 2,576 theorem tips with source locations. The highlighted chain crosses 18 modules. Each connection groups references between two modules. The short branches ending in dots attach individual theorem records to the module that contains them. To inspect an actual sequence of proof steps, follow a [path through proof terms](../Supplements/Atlas/Paths.md).
 
 | View | Open | What it shows |
 |---|---|---|

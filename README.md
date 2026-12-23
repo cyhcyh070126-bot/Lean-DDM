@@ -20,7 +20,7 @@ The [numerical experiments](#numerical-experiments) compare each reconstruction 
     </picture>
   </a>
 </p>
-<p align="center"><em>Dependencies among 217 Lean modules. The dark path runs from Schur elimination to acceleration with previous interface updates. The 2,554 small points mark declarations with known source locations.</em></p>
+<p align="center"><em>Dependencies among 217 Lean modules. The dark path runs from Schur elimination to acceleration with previous interface updates. The 2,576 small points mark declarations with known source locations.</em></p>
 
 <p align="center">
   <a href="Visualization/proof-graph.html?raw=1"><strong>Interactive graph</strong></a> &nbsp;·&nbsp;
@@ -30,7 +30,7 @@ The [numerical experiments](#numerical-experiments) compare each reconstruction 
   <a href="docs/FIGURES.md">All figures</a>
 </p>
 
-The [figure book](docs/FigureBook.pdf?raw=1) contains 63 plates with links to the underlying calculations. Plates 12–14 compare trace and field errors, plates 15–22 compare FE reconstructions, and plates 58–63 show the optimal cuts on graded chains and nonlinear grids.
+The [figure book](docs/FigureBook.pdf?raw=1) contains 64 plates with links to the underlying calculations. Plates 12–14 compare trace and field errors, plates 15–22 compare FE reconstructions, and plates 58–64 show the optimal cuts on graded chains and nonlinear grids.
 
 <a id="the-model"></a>
 <a id="what-is-proved"></a>
@@ -251,6 +251,23 @@ The rule always gives a legal cut. If no marked column lies to the right of $b$,
 ![Same scale for the straight and row-dependent reconstructions, with exchange columns in blue](References/Columns/straight.svg)
 
 **Straight and row-dependent cuts.** On the heterogeneous $15\times9$ interior grid, the best straight cut lies after column 9. At unit input radius the peak error is 0.05520. Allowing [a different cut in each row](References/Columns/ColumnCut.lean#L555) reduces it to 0.04683, a decrease of 15.17%. The comparison assigns no cost to additional boundary length. An [independent matrix calculation](References/Columns/matrix.py) reproduces the row choices and the [ten straight-cut gains](References/Columns/limits.svg).
+
+### How far must the cut move between rows?
+
+On the same grid, a straight cut gives a worst two-step gain of 0.05520. Allowing one column of movement between adjacent rows reduces the minimum to 0.05322. Two columns suffice to attain the unrestricted minimum of 0.04683.
+
+![Minimum linear gain for three step allowances and smallest allowance attaining the independent-row optimum at eleven input radii](References/Columns/movement.svg)
+
+**Movement between rows.** In (a) the horizontal axis bounds the change in the cut between adjacent rows. In (b) the vertical axis gives the smallest such bound that preserves the unrestricted optimum for the cubic reaction described below. Only the sampled radii are classified. The [rational interval checks](References/Columns/movement.py) compare a direct formula with a separate path calculation at both ends of [120 gain intervals](References/Columns/movement.csv).
+
+Let $t_p$ be the last column retained on the left in row $p$. For a step allowance $s$, require $b\le t_p<a$ and $|t_p-t_q|\le s|p-q|$. If choosing the right value at site $i$ would exceed a proposed error limit $v$, the cut in row $r_i$ must reach column $c_i$. In row $q$ the [least candidate cut](References/Columns/ColumnCut.lean#L827) is therefore
+
+```math
+t_q(v)=\max\left(\{b\}\cup
+\{c_i-s|r_i-q|:R_i>v\}\right).
+```
+
+If this cut violates the upper boundary or the error limit, no admissible cut can meet the limit. The [exact optimum](References/Columns/Corridor.md) follows by checking incompatible pairs of sites. It applies at any fixed positive number of simultaneous updates when each local solve reads only its designated exchange column. Each schedule is fixed before choosing the initial field. For [inexact site scores](References/Columns/ColumnCut.lean#L1148) with absolute errors at most $\varepsilon$, the chosen cut costs at most $2\varepsilon$ more than the best exact cut. The factor two is [sharp for general score tables](References/Columns/ColumnCut.lean#L1189).
 
 ### Evaluating the error at the corners of the box
 
@@ -553,15 +570,17 @@ In [suite C](docs/Results.md#nonlinear-interior-prediction), each method runs on
 
 ## Proofs and sources
 
+The [coverage review](docs/Coverage.md) separates the statements checked in Lean from the geometric, material and discretization estimates still needed for specific applications.
+
 The [classical theory](References/Classical.md) begins with [Schwarz's alternating construction (1870)](https://www.e-rara.ch/download/pdf/29398852.pdf#page=11). [Lions (1988)](https://www.ddm.org/DD01/On_the_Schwarz_Alternating_Method._I.pdf#page=5) relates boundary exchange to orthogonal projections. The subspace proofs draw on [Xu (1992)](https://www.cs.jhu.edu/~misha/ReadingSeminar/Papers/Xu1992.pdf#page=7) and [Xu and Zikatanov (2002)](https://geodesic.mathdoc.fr/articles/10.1090/S0894-0347-02-00398-3/). The interface formulation follows the block elimination approach in [Toselli and Widlund (2005)](https://link.springer.com/book/10.1007/b137868).
 
 The [literature survey](docs/LiteratureSurvey.md) and [passage comparisons](References/ClaimAudit.md) distinguish the hypotheses in each source from those used in Lean.
 
-The [joint graph](Visualization/README.md#reading-the-graph) contains 5,729 declarations in 217 modules, including [23 root modules](docs/Foundations.md#root-modules). Its 23,664 direct references between distinct declarations give 752 directed pairs of distinct modules. Of the [2,554 source locations](Visualization/README.md#counting-the-theorem-points), 2,540 are explicit theorem declarations, 13 are projections of proof fields and one is an instance.
+The [joint graph](Visualization/README.md#reading-the-graph) contains 5,787 declarations in 217 modules, including [23 root modules](docs/Foundations.md#root-modules). Its 23,899 direct references between distinct declarations give 752 directed pairs of distinct modules. Of the [2,576 source locations](Visualization/README.md#counting-the-theorem-points), 2,562 are explicit theorem declarations, 13 are projections of proof fields and one is an instance.
 
 The [full explorer](Visualization/explorer.html?raw=1) distinguishes references in types from references in proofs. The [18 step-by-step proofs](docs/Foundations.md) and [90 proof paths](Supplements/Atlas/Paths.md) give shorter routes through the graph.
 
-The [companion index](References/ProofIndex.md#how-to-read-the-evidence) classifies 167 theorems by their relation to the literature. Together with the [38 theorems on column cuts](References/Columns/Proofs.md), these give 205 entries in the companion search.
+The [companion index](References/ProofIndex.md#how-to-read-the-evidence) classifies 167 theorems by their relation to the literature. Together with the [60 theorems on column cuts](References/Columns/Proofs.md), these give 227 entries in the companion search.
 
 The [edition notes](docs/LiteratureSurvey.md#editions-and-online-access) document source versions and access limits. The [historical cross-check](References/Archive/README.md) records gaps in the bibliography. The [research plan](docs/ROADMAP.md) lists open problems. We make no claim of priority for the formalized results.
 
@@ -577,6 +596,7 @@ The repository pins [Lean 4.36.0](lean-toolchain) and [Mathlib fc4f59e](lake-man
 python Scripts/verify.py --cache
 lake env python Scripts/recheck_atlas.py
 python Scripts/foundations.py
+python Scripts/check_scope.py
 python Scripts/check_readme.py
 python References/check_passages.py
 lake env python References/check_field.py
