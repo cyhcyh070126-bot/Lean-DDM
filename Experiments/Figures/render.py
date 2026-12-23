@@ -400,6 +400,9 @@ def learned():
 
 
 def export(fig, slug, mode):
+    for ax in fig.axes:
+        if ax.get_xscale() == "log" and ax.get_yscale() == "log":
+            ax.tick_params(axis="x", which="major", pad=9)
     paper.finish(fig, data_colors=COLORS)
     for ax, letter in zip(fig.axes[:4], "abcd", strict=True):
         tag, title = [obj for obj in ax.texts if isinstance(obj, mpl.text.Annotation)

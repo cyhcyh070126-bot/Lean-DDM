@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 BLUE, RED, TEAL, VIOLET = "#164972", "#b5440d", "#006e6a", "#714185"
 GRAY = "#596875"
 NAMES = ("increments", "transmission", "sampling", "parallel", "weighted", "newton", "unpaired", "retained", "cuts")
-PT = 13.5
+PT = 16.0
 
 
 def configure():
@@ -23,11 +23,11 @@ def configure():
         font_manager.findfont(font_manager.FontProperties(family="Times New Roman", weight=wt),
                               fallback_to_default=False)
     mpl.rcParams.update({
-        "font.family": "Times New Roman", "font.size": 12.5, "legend.fontsize": 12.5,
-        "axes.labelsize": PT, "axes.labelpad": 6, "axes.linewidth": 1,
+        "font.family": "Times New Roman", "font.size": 14.5, "legend.fontsize": 14.5,
+        "axes.labelsize": PT, "axes.labelpad": 6, "axes.linewidth": 1.2,
         "axes.edgecolor": "black", "axes.labelcolor": "black", "text.color": "black",
-        "xtick.color": "black", "ytick.color": "black", "xtick.major.width": 1,
-        "ytick.major.width": 1, "axes.spines.right": False, "axes.spines.top": False,
+        "xtick.color": "black", "ytick.color": "black", "xtick.major.width": 1.1,
+        "ytick.major.width": 1.1, "axes.spines.right": False, "axes.spines.top": False,
         "lines.linewidth": 2.1, "lines.solid_capstyle": "round",
         "pdf.fonttype": 42, "svg.fonttype": "path", "svg.hashsalt": "ddm-probes-v1",
         "path.simplify": False, "savefig.facecolor": "white",
@@ -57,8 +57,8 @@ def logx(ax, base, ticks):
     ax.xaxis.set_minor_formatter(NullFormatter())
 
 
-def key(ax, n, y=.046):
-    ax.legend(ncol=n, loc="center", bbox_to_anchor=(ax.get_position().x0+.192, y),
+def key(ax, n, y=.046, shift=0):
+    ax.legend(ncol=n, loc="center", bbox_to_anchor=(ax.get_position().x0+.192+shift, y),
               bbox_transform=ax.figure.transFigure, frameon=False, handlelength=1.72,
               handletextpad=.47, columnspacing=1.25, labelspacing=.46, borderpad=0)
 
@@ -160,7 +160,7 @@ def sampling():
     b.scatter([45],[two[90]],c=RED,s=44,zorder=5,edgecolor="white")
     b.set(xlabel="Projection angle",ylabel="Amplification",ylim=(.72,1.78),
           xlim=(-1,91),xticks=[0,15,30,45,60,75,90],yticks=[.8,1,1.2,1.4,1.6])
-    key(b,3)
+    key(b,3,shift=-.028)
     data("powers","K root weighted limit",(n,z,w,np.full_like(z,.6)))
     data("directions","angle two_probes certified norm",(phi,two,upper,np.full_like(two,1.2)))
     return fig

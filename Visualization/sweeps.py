@@ -52,7 +52,8 @@ teal,red='#00766e','#b43d35'
 plt.rcParams.update({'font.family':'Times New Roman','mathtext.fontset':'stix',
     'text.color':ink,'axes.labelcolor':ink,'xtick.color':ink,'ytick.color':ink,
     'axes.edgecolor':ink,'axes.spines.top':False,'axes.spines.right':False,
-    'font.size':15,'axes.labelsize':16,'xtick.labelsize':13,'ytick.labelsize':13})
+    'axes.linewidth':1.28,'xtick.major.width':1.17,'ytick.major.width':1.17,
+    'font.size':15.5,'axes.labelsize':17,'xtick.labelsize':15.5,'ytick.labelsize':15.5})
 
 def film():
     series=[history(16),history(8)]
@@ -75,7 +76,7 @@ def film():
             ax.set_xticks([]);ax.set_yticks([])
             for spine in ax.spines.values():spine.set_visible(False)
             ax.axvline(a if k else b,c='#fff',lw=1.4,linestyle=(0,(3,2)))
-            ax.set_xlabel(['Left solve','Right solve'][k],labelpad=5,fontsize=15)
+            ax.set_xlabel(['Left solve','Right solve'][k],labelpad=5,fontsize=17)
             imgs.append(im)
         maps.append(imgs)
     bar=fig.add_axes([.207,.526,.586,.016])

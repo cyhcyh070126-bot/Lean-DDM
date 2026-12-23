@@ -86,7 +86,7 @@ def intervals(ax, data):
     ax.set_xticks([.0006, .001, .002, .004, .006],
                   labels=["0.0006", "0.001", "0.002", "0.004", "0.006"])
     ax.xaxis.set_minor_locator(mpl.ticker.NullLocator())
-    ax.legend(ncols=3, loc="upper center", bbox_to_anchor=(.5, -.26),
+    ax.legend(ncols=3, loc="upper center", bbox_to_anchor=(.43, -.26),
               columnspacing=.75, handletextpad=.36, handlelength=1.6)
 
 
@@ -136,6 +136,9 @@ def render(dest, preview=None):
         assert 0 < box.x0 < box.x1 < fig.bbox.width and 0 < box.y0 < box.y1 < fig.bbox.height
         assert not any(box.overlaps(other) for other in boxes[:i])
         legend = axs[i].get_legend().get_window_extent(renderer)
+        # The mobile layout crops at the midpoint of the original canvas.
+        split = fig.bbox.width / 2
+        assert (i % 2) * split + 5 < legend.x0 < legend.x1 < (i % 2 + 1) * split - 5
         assert legend.y1+3 < axs[i].xaxis.label.get_window_extent(renderer).y0
     fig.savefig(dest, format="svg", metadata={"Date": None, "Creator": "Lean-DDM"})
     dest.write_bytes(dest.read_bytes().replace(b"\r\n", b"\n"))

@@ -44,7 +44,7 @@ Run `python Visualization/reaction_check.py --write` followed by `python Visuali
 
 In the [trace and penalty comparison](../References/Figures/increments.svg), $1/h$ denotes reciprocal element length, $k$ the curvature penalty and $s$ the residual coefficient.
 
-The [shared style](../Visualization/typography.py) sets text sizes relative to the canvas width. At a width of 12 inches the panel letters are 17 pt bold, headings 17 pt regular, axis labels 14.5 pt and ticks and legend entries 13.5 pt. Axis lines, tick marks, scale labels, panel letters, headings and legend text are black. A value printed next to a curve can use the color of that curve. For example, in the [reaction comparison](../assets/readme/reaction-check.svg) blue numbers denote changes in displacement and orange numbers denote force imbalances. The material table uses dark teal and brown numbers on the corresponding light cell backgrounds. Light gridlines sit behind the curves, and white lettering remains on dark backgrounds. The SVGs preserve the glyph outlines. No local font installation is needed to view them.
+The [shared style](../Visualization/typography.py) sets text sizes relative to the canvas width. At a width of 12 inches the panel letters are 17 pt bold, headings 17 pt regular, axis labels 16 pt and ticks and legend entries 14.5 pt. The minimum axis width is 1.2 pt. Major tick marks are 1.1 pt wide. Axis lines, tick marks, scale labels, panel letters, headings and legend text are black. A value printed next to a curve can use the color of that curve. For example, in the [reaction comparison](../assets/readme/reaction-check.svg) blue numbers denote changes in displacement and orange numbers denote force imbalances. The material table uses dark teal and brown numbers on the corresponding light cell backgrounds. Light gridlines sit behind the curves, and white lettering remains on dark backgrounds. The SVGs preserve the glyph outlines. No local font installation is needed to view them.
 
 To regenerate these figures, install the regular, italic, bold and bold italic faces of Times New Roman. The repository contains no font files. On machines without this family the in-memory numerical checks may use Liberation Serif or STIX General. The [checks on the published artwork](FigureAudit.md#numerical-figure-typography) inspect the actual SVG and PDF files.
 
@@ -124,13 +124,28 @@ python Visualization/trace_figures.py --write
 
 For page 6, follow the [P2 instructions](../Supplements/Refinement/README.md#reproduce-this-study) through `tube2.py`, then run the chapter's `section.py` beside `fields2.npz`. Pass `--section path/to/section.npz` to the trace renderer. Omit `--write` for an in-memory check or use `--out DIR` in its place to export SVG, PDF and 600 dpi PNG files separately for these plots. The [original sectional plot](../Supplements/Refinement/tube.svg) remains in the chapter.
 
-To regenerate page 1 alone without changing any records, run the following from `Experiments/Figures`. For page 4 use the embedded `panels.py`. For page 5 run `python Supplements/Atlas/plot_lift.py --write` at the repository root. Page 7 uses the plotting block in [the balance note](TubeBalance.md).
+To regenerate page 1 alone without changing any records, run the following from `Experiments/Figures`. For page 4 use the print version of `panels.py` described below. For page 5 run `python Supplements/Atlas/plot_lift.py --write` at the repository root. Page 7 uses the plotting block in [the balance note](TubeBalance.md).
 
 ```sh
 python -c "import render as r; r.export(r.overlap(r.experiment(True)), 'overlap', 'render')"
 ```
 
 The [PDF builder](../Visualization/solver_figures.cjs) reads only the checked-in SVGs. It was tested with Node 24.14.1, Playwright 1.62.1 and pdf-lib 1.17.1, with Chromium installed for Playwright. Run `node Visualization/solver_figures.cjs --write` from the root. Without `--write` it validates the page count in memory. The output has a common page width and a height fitted to each figure. Browser and font versions may change line breaks.
+
+## Supplementary plots
+
+The numerical chapters include the original plotting scripts alongside each experiment. The [print script](../Visualization/supplement_style.py) extracts a copy with the same axis and legend sizes as the main figures. It inserts a call to `style_axes(fig)` before export. It leaves the data, curves and annotations intact.
+
+For example, to reproduce the two reaction plots, run these commands from the project root in a POSIX shell with Times New Roman installed. Use an empty output directory and supply `results.json` from the [reaction study](../Supplements/Reactions/README.md).
+
+```sh
+python Visualization/supplement_style.py Reactions build/reactions
+export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
+cd build/reactions
+python panels.py
+```
+
+For Acceleration, Defects, Equilibration, Inexact and Interfaces, substitute the chapter name and run its plotting script with the inputs specified in that chapter. For Refinement and Localization, extract `Refinement` and use the resulting `style.py` with the chapter's plotting scripts. The extractor writes new files only.
 
 ## Proof graphs
 

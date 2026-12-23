@@ -41,7 +41,7 @@ def pair(titles):
 
 def legend(fig,handles,n,at=.046):
     fig.legend(handles=handles,loc="center",ncol=n,frameon=False,bbox_to_anchor=(.5,at),
-               handlelength=2.25,columnspacing=2.0,handletextpad=.6,fontsize=13)
+               handlelength=2.25,columnspacing=2.0,handletextpad=.6,fontsize=14.5)
 
 
 def ringkey(text):
@@ -60,11 +60,11 @@ def graded():
         p.plot(X[k:k+2],[height,height],lw=6.5,color=color,zorder=1)
         p.scatter(X[k:k+2],[height,height],s=45,c=color,zorder=4)
         for j,x in enumerate(X):
-            p.text(x,height-.18,str(j),fontsize=11.5,va="top",ha="center")
+            p.text(x,height-.18,str(j),fontsize=13,va="top",ha="center")
         p.text(0,height+.29,lab,color=color,fontsize=14,weight="bold")
     p.axvline(float(y),ymin=.158,color="black",ls=(0,(3,3)),lw=1.15)
     p.text(float(y)+.35,1.82,"Target 9.5",fontsize=13,va="center")
-    p.text(0,.14,"Numbers below the nodes are indices.",fontsize=12)
+    p.text(0,.14,"Numbers below the nodes are indices.",fontsize=13.5)
     m=np.array(list(values))
     peak=np.array(list(values.values()),float)
     q.set(xlabel="Last node retained on the left",ylabel="Worst two-step gain",xticks=m,
@@ -120,7 +120,7 @@ def maps(studies, nonlinear=False):
         ax=fig.add_axes([left,.366,width,.457 if nonlinear else .47])
         im=heat(ax,case,ks,cmax)
         if nonlinear:
-            ax.tick_params(labelsize=11.5)
+            ax.tick_params(labelsize=14.5)
         _,t,L,R,_,_,_=case
         val=max(max(x) for x in profiles_by_cut(mid(L),mid(R),ks))/t
         ax.text(.5,1.04,f"Peak gain  {float(val):.5f}",ha="center",va="bottom",
@@ -132,7 +132,7 @@ def maps(studies, nonlinear=False):
     bar.solids.set_linewidth(.35)
     bar.set_label("Absolute error after two updates / input radius",labelpad=2)
     legend(fig,[Line2D([],[],color=BLUE,ls=(0,(3,2)),label="Exchange column"),
-                Line2D([],[],color="black",label="Boundary between retained fields")],2,.228)
+                Line2D([],[],color="black",label="Boundary between retained fields")],2,.211 if nonlinear else .228)
     return fig
 
 def increments(studies):
@@ -156,7 +156,7 @@ def increments(studies):
     q.set(ylim=(8.56,11.62),xlim=(-4.5,6.5),yticks=[9,10,11],xlabel="Input radius",
           ylabel="Optimal column")
     q.set_xticks(x,["1/16","1/8","1/4","1/2","1","2","4","8","16","32","64"])
-    q.tick_params(axis="x",labelsize=11.6)
+    q.tick_params(axis="x",labelsize=14.5)
     q.text(.04,.92,"Dots denote certified samples.",transform=q.transAxes,fontsize=12.3)
     legend(fig,[*handles,ringkey("Minimizer")],4)
     return fig

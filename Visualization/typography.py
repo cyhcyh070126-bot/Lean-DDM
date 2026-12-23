@@ -15,7 +15,7 @@ AVAILABLE = FAMILY in fm.get_font_names()
 # CI also exercises the data on Linux, without distributing proprietary fonts.
 FACE = FAMILY if AVAILABLE else (
     "Liberation Serif" if "Liberation Serif" in fm.get_font_names() else "STIXGeneral")
-HEADING, LABEL, TICK, KEY = 17.0, 14.5, 13.5, 13.5
+HEADING, LABEL, TICK, KEY = 17.0, 16.0, 14.5, 14.5
 INK = "#000000"
 
 
@@ -61,14 +61,15 @@ def header(ax, letter, text, pad=11, center=.55):
     ax.header = tag, name
 
 
-def finish(fig, *, data_colors=()):
+def style_axes(fig):
     """Normalize typographic roles after adding all axes and colorbars."""
     # Apply after plot-specific styles. Never recolor the data artists or grid.
     for ax in fig.axes:
         ax.tick_params(axis="both", which="both", colors=INK)
+        ax.tick_params(axis="both", which="major", width=size(fig, 1.1))
         for spine in ax.spines.values():
             spine.set_edgecolor(INK)
-            spine.set_linewidth(max(spine.get_linewidth(), size(fig, .9)))
+            spine.set_linewidth(max(spine.get_linewidth(), size(fig, 1.2)))
         for axis in (ax.xaxis, ax.yaxis):
             check_label(axis.get_label_text(), f"{axis.axis_name} axis")
             axis.label.set_color(INK)
@@ -84,6 +85,11 @@ def finish(fig, *, data_colors=()):
     for leg in legends:
         for text in leg.get_texts():
             text.set_fontsize(size(fig,KEY))
+
+
+def finish(fig, *, data_colors=()):
+    """Style the axes and distinguish series annotations from structural text."""
+    style_axes(fig)
     # Only in-panel data labels can inherit a series color. A tick or heading
     # stays black even when its text is the same number as a plotted value.
     palette = {mpl.colors.to_hex(c) for c in data_colors}

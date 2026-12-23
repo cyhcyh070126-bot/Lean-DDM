@@ -34,17 +34,17 @@ iVBORw0KGgoAAAANSUhEUgAABNsAAATcCAYAAAC9EINpAAEAAElEQVR4nOz9364lS5KfB9rOk69BQiSE
     <g id="xtick_1">
      <g id="line2d_1">
       <defs>
-       <path id="md2e0e92980" d="M 0 0 
+       <path id="m820e8478fc" d="M 0 0 
 L 0 3 
-" style="stroke: #000000; stroke-width: 0.8"/>
+" style="stroke: #000000; stroke-width: 0.999167"/>
       </defs>
       <g>
-       <use xlink:href="#md2e0e92980" x="50.2272" y="226.296" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m820e8478fc" x="50.2272" y="226.296" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_1">
       <!-- 0 -->
-      <g transform="translate(47.161575 240.810773) scale(0.122625 -0.122625)">
+      <g transform="translate(46.934492 241.441497) scale(0.131708 -0.131708)">
        <defs>
         <path id="TimesNewRomanPSMT-30" d="M 231 2094 
 Q 231 2819 450 3342 
@@ -80,12 +80,12 @@ z
     <g id="xtick_2">
      <g id="line2d_2">
       <g>
-       <use xlink:href="#md2e0e92980" x="98.165722" y="226.296" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m820e8478fc" x="98.165722" y="226.296" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_2">
       <!-- 1 -->
-      <g transform="translate(95.100097 240.810773) scale(0.122625 -0.122625)">
+      <g transform="translate(94.873014 241.441497) scale(0.131708 -0.131708)">
        <defs>
         <path id="TimesNewRomanPSMT-31" d="M 750 3822 
 L 1781 4325 
@@ -116,12 +116,12 @@ z
     <g id="xtick_3">
      <g id="line2d_3">
       <g>
-       <use xlink:href="#md2e0e92980" x="146.104244" y="226.296" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m820e8478fc" x="146.104244" y="226.296" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_3">
       <!-- 2 -->
-      <g transform="translate(143.038619 240.810773) scale(0.122625 -0.122625)">
+      <g transform="translate(142.811536 241.441497) scale(0.131708 -0.131708)">
        <defs>
         <path id="TimesNewRomanPSMT-32" d="M 2934 816 
 L 2638 0 
@@ -156,12 +156,12 @@ z
     <g id="xtick_4">
      <g id="line2d_4">
       <g>
-       <use xlink:href="#md2e0e92980" x="194.042767" y="226.296" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m820e8478fc" x="194.042767" y="226.296" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_4">
       <!-- 3 -->
-      <g transform="translate(190.977142 240.810773) scale(0.122625 -0.122625)">
+      <g transform="translate(190.750058 241.441497) scale(0.131708 -0.131708)">
        <defs>
         <path id="TimesNewRomanPSMT-33" d="M 325 3431 
 Q 506 3859 782 4092 
@@ -206,12 +206,12 @@ z
     <g id="xtick_5">
      <g id="line2d_5">
       <g>
-       <use xlink:href="#md2e0e92980" x="241.981289" y="226.296" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m820e8478fc" x="241.981289" y="226.296" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_5">
       <!-- 4 -->
-      <g transform="translate(238.915664 240.810773) scale(0.122625 -0.122625)">
+      <g transform="translate(238.68858 241.441497) scale(0.131708 -0.131708)">
        <defs>
         <path id="TimesNewRomanPSMT-34" d="M 2978 1563 
 L 2978 1119 
@@ -239,7 +239,7 @@ z
     </g>
     <g id="text_6">
      <!-- $x$ -->
-     <g transform="translate(144.578963 254.579296) scale(0.131708 -0.131708)">
+     <g transform="translate(144.2724 256.350404) scale(0.145333 -0.145333)">
       <defs>
        <path id="TimesNewRomanPS-ItalicMT-78" d="M 1109 2828 
 Q 1263 2666 1341 2503 
@@ -294,17 +294,17 @@ z
     <g id="ytick_1">
      <g id="line2d_6">
       <defs>
-       <path id="m1f920b595c" d="M 0 0 
+       <path id="m9e9104edcb" d="M 0 0 
 L -3 0 
-" style="stroke: #000000; stroke-width: 0.8"/>
+" style="stroke: #000000; stroke-width: 0.999167"/>
       </defs>
       <g>
-       <use xlink:href="#m1f920b595c" x="50.2272" y="226.296" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m9e9104edcb" x="50.2272" y="226.296" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_7">
       <!-- 0 -->
-      <g transform="translate(38.09595 230.553387) scale(0.122625 -0.122625)">
+      <g transform="translate(37.641783 230.868749) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-30"/>
       </g>
      </g>
@@ -312,12 +312,12 @@ L -3 0
     <g id="ytick_2">
      <g id="line2d_7">
       <g>
-       <use xlink:href="#m1f920b595c" x="50.2272" y="178.357478" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m9e9104edcb" x="50.2272" y="178.357478" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_8">
       <!-- 1 -->
-      <g transform="translate(38.09595 182.614865) scale(0.122625 -0.122625)">
+      <g transform="translate(37.641783 182.930227) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-31"/>
       </g>
      </g>
@@ -325,12 +325,12 @@ L -3 0
     <g id="ytick_3">
      <g id="line2d_8">
       <g>
-       <use xlink:href="#m1f920b595c" x="50.2272" y="130.418956" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m9e9104edcb" x="50.2272" y="130.418956" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_9">
       <!-- 2 -->
-      <g transform="translate(38.09595 134.676342) scale(0.122625 -0.122625)">
+      <g transform="translate(37.641783 134.991704) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-32"/>
       </g>
      </g>
@@ -338,12 +338,12 @@ L -3 0
     <g id="ytick_4">
      <g id="line2d_9">
       <g>
-       <use xlink:href="#m1f920b595c" x="50.2272" y="82.480433" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m9e9104edcb" x="50.2272" y="82.480433" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_10">
       <!-- 3 -->
-      <g transform="translate(38.09595 86.73782) scale(0.122625 -0.122625)">
+      <g transform="translate(37.641783 87.053182) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-33"/>
       </g>
      </g>
@@ -351,19 +351,19 @@ L -3 0
     <g id="ytick_5">
      <g id="line2d_10">
       <g>
-       <use xlink:href="#m1f920b595c" x="50.2272" y="34.541911" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m9e9104edcb" x="50.2272" y="34.541911" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_11">
       <!-- 4 -->
-      <g transform="translate(38.09595 38.799298) scale(0.122625 -0.122625)">
+      <g transform="translate(37.641783 39.11466) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-34"/>
       </g>
      </g>
     </g>
     <g id="text_12">
      <!-- $y$ -->
-     <g transform="translate(22.132513 132.064627) scale(0.131708 -0.131708)">
+     <g transform="translate(21.371783 132.383644) scale(0.145333 -0.145333)">
       <defs>
        <path id="TimesNewRomanPS-ItalicMT-79" d="M 1022 2828 
 Q 1128 2647 1168 2489 
@@ -575,12 +575,12 @@ L 50.2272 34.541911
    <g id="patch_2">
     <path d="M 50.2272 226.296 
 L 50.2272 31.6656 
-" style="fill: none; stroke: #000000; stroke-width: 0.82; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 1.09; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_3">
     <path d="M 50.2272 226.296 
 L 244.8576 226.296 
-" style="fill: none; stroke: #000000; stroke-width: 0.82; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 1.09; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_13">
     <!-- (a) -->
@@ -1077,12 +1077,12 @@ iVBORw0KGgoAAAANSUhEUgAABNwAAATcCAYAAABfzJgQAAEAAElEQVR4nOz9X8ttT5LficVz6nkbEjOD
     <g id="xtick_6">
      <g id="line2d_15">
       <g>
-       <use xlink:href="#md2e0e92980" x="305.2872" y="226.296" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m820e8478fc" x="305.2872" y="226.296" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_16">
       <!-- 0 -->
-      <g transform="translate(302.221575 240.810773) scale(0.122625 -0.122625)">
+      <g transform="translate(301.994492 241.441497) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-30"/>
       </g>
      </g>
@@ -1090,12 +1090,12 @@ iVBORw0KGgoAAAANSUhEUgAABNwAAATcCAYAAABfzJgQAAEAAElEQVR4nOz9X8ttT5LficVz6nkbEjOD
     <g id="xtick_7">
      <g id="line2d_16">
       <g>
-       <use xlink:href="#md2e0e92980" x="353.225722" y="226.296" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m820e8478fc" x="353.225722" y="226.296" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_17">
       <!-- 1 -->
-      <g transform="translate(350.160097 240.810773) scale(0.122625 -0.122625)">
+      <g transform="translate(349.933014 241.441497) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-31"/>
       </g>
      </g>
@@ -1103,12 +1103,12 @@ iVBORw0KGgoAAAANSUhEUgAABNwAAATcCAYAAABfzJgQAAEAAElEQVR4nOz9X8ttT5LficVz6nkbEjOD
     <g id="xtick_8">
      <g id="line2d_17">
       <g>
-       <use xlink:href="#md2e0e92980" x="401.164244" y="226.296" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m820e8478fc" x="401.164244" y="226.296" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_18">
       <!-- 2 -->
-      <g transform="translate(398.098619 240.810773) scale(0.122625 -0.122625)">
+      <g transform="translate(397.871536 241.441497) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-32"/>
       </g>
      </g>
@@ -1116,12 +1116,12 @@ iVBORw0KGgoAAAANSUhEUgAABNwAAATcCAYAAABfzJgQAAEAAElEQVR4nOz9X8ttT5LficVz6nkbEjOD
     <g id="xtick_9">
      <g id="line2d_18">
       <g>
-       <use xlink:href="#md2e0e92980" x="449.102767" y="226.296" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m820e8478fc" x="449.102767" y="226.296" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_19">
       <!-- 3 -->
-      <g transform="translate(446.037142 240.810773) scale(0.122625 -0.122625)">
+      <g transform="translate(445.810058 241.441497) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-33"/>
       </g>
      </g>
@@ -1129,19 +1129,19 @@ iVBORw0KGgoAAAANSUhEUgAABNwAAATcCAYAAABfzJgQAAEAAElEQVR4nOz9X8ttT5LficVz6nkbEjOD
     <g id="xtick_10">
      <g id="line2d_19">
       <g>
-       <use xlink:href="#md2e0e92980" x="497.041289" y="226.296" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m820e8478fc" x="497.041289" y="226.296" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_20">
       <!-- 4 -->
-      <g transform="translate(493.975664 240.810773) scale(0.122625 -0.122625)">
+      <g transform="translate(493.74858 241.441497) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-34"/>
       </g>
      </g>
     </g>
     <g id="text_21">
      <!-- $x$ -->
-     <g transform="translate(399.638963 254.579296) scale(0.131708 -0.131708)">
+     <g transform="translate(399.3324 256.350404) scale(0.145333 -0.145333)">
       <use xlink:href="#TimesNewRomanPS-ItalicMT-78" transform="translate(0 0.8125)"/>
      </g>
     </g>
@@ -1150,12 +1150,12 @@ iVBORw0KGgoAAAANSUhEUgAABNwAAATcCAYAAABfzJgQAAEAAElEQVR4nOz9X8ttT5LficVz6nkbEjOD
     <g id="ytick_6">
      <g id="line2d_20">
       <g>
-       <use xlink:href="#m1f920b595c" x="305.2872" y="226.296" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m9e9104edcb" x="305.2872" y="226.296" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_22">
       <!-- 0 -->
-      <g transform="translate(293.15595 230.553387) scale(0.122625 -0.122625)">
+      <g transform="translate(292.701783 230.868749) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-30"/>
       </g>
      </g>
@@ -1163,12 +1163,12 @@ iVBORw0KGgoAAAANSUhEUgAABNwAAATcCAYAAABfzJgQAAEAAElEQVR4nOz9X8ttT5LficVz6nkbEjOD
     <g id="ytick_7">
      <g id="line2d_21">
       <g>
-       <use xlink:href="#m1f920b595c" x="305.2872" y="178.357478" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m9e9104edcb" x="305.2872" y="178.357478" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_23">
       <!-- 1 -->
-      <g transform="translate(293.15595 182.614865) scale(0.122625 -0.122625)">
+      <g transform="translate(292.701783 182.930227) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-31"/>
       </g>
      </g>
@@ -1176,12 +1176,12 @@ iVBORw0KGgoAAAANSUhEUgAABNwAAATcCAYAAABfzJgQAAEAAElEQVR4nOz9X8ttT5LficVz6nkbEjOD
     <g id="ytick_8">
      <g id="line2d_22">
       <g>
-       <use xlink:href="#m1f920b595c" x="305.2872" y="130.418956" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m9e9104edcb" x="305.2872" y="130.418956" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_24">
       <!-- 2 -->
-      <g transform="translate(293.15595 134.676342) scale(0.122625 -0.122625)">
+      <g transform="translate(292.701783 134.991704) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-32"/>
       </g>
      </g>
@@ -1189,12 +1189,12 @@ iVBORw0KGgoAAAANSUhEUgAABNwAAATcCAYAAABfzJgQAAEAAElEQVR4nOz9X8ttT5LficVz6nkbEjOD
     <g id="ytick_9">
      <g id="line2d_23">
       <g>
-       <use xlink:href="#m1f920b595c" x="305.2872" y="82.480433" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m9e9104edcb" x="305.2872" y="82.480433" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_25">
       <!-- 3 -->
-      <g transform="translate(293.15595 86.73782) scale(0.122625 -0.122625)">
+      <g transform="translate(292.701783 87.053182) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-33"/>
       </g>
      </g>
@@ -1202,19 +1202,19 @@ iVBORw0KGgoAAAANSUhEUgAABNwAAATcCAYAAABfzJgQAAEAAElEQVR4nOz9X8ttT5LficVz6nkbEjOD
     <g id="ytick_10">
      <g id="line2d_24">
       <g>
-       <use xlink:href="#m1f920b595c" x="305.2872" y="34.541911" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m9e9104edcb" x="305.2872" y="34.541911" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_26">
       <!-- 4 -->
-      <g transform="translate(293.15595 38.799298) scale(0.122625 -0.122625)">
+      <g transform="translate(292.701783 39.11466) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-34"/>
       </g>
      </g>
     </g>
     <g id="text_27">
      <!-- $y$ -->
-     <g transform="translate(277.192513 132.064627) scale(0.131708 -0.131708)">
+     <g transform="translate(276.431783 132.383644) scale(0.145333 -0.145333)">
       <use xlink:href="#TimesNewRomanPS-ItalicMT-79" transform="translate(0 0.8125)"/>
      </g>
     </g>
@@ -1384,12 +1384,12 @@ L 305.2872 34.541911
    <g id="patch_4">
     <path d="M 305.2872 226.296 
 L 305.2872 31.6656 
-" style="fill: none; stroke: #000000; stroke-width: 0.82; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 1.09; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_5">
     <path d="M 305.2872 226.296 
 L 499.9176 226.296 
-" style="fill: none; stroke: #000000; stroke-width: 0.82; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 1.09; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_28">
     <!-- (b) -->
@@ -1633,17 +1633,17 @@ iVBORw0KGgoAAAANSUhEUgAACTQAAABCCAYAAABjTsuyAAAEp0lEQVR4nO3awXHbQBAEwAOYmkJQ/qFY
     <g id="xtick_11">
      <g id="line2d_29">
       <defs>
-       <path id="mbad9d0d6bb" d="M 0 0 
+       <path id="m94246e55f7" d="M 0 0 
 L 0 2.6 
-" style="stroke: #000000; stroke-width: 0.8"/>
+" style="stroke: #000000; stroke-width: 0.999167"/>
       </defs>
       <g>
-       <use xlink:href="#mbad9d0d6bb" x="87.8976" y="292.6404" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m94246e55f7" x="87.8976" y="292.6404" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_31">
       <!-- 0 -->
-      <g transform="translate(84.831975 307.255173) scale(0.122625 -0.122625)">
+      <g transform="translate(84.604892 307.885897) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-30"/>
       </g>
      </g>
@@ -1651,12 +1651,12 @@ L 0 2.6
     <g id="xtick_12">
      <g id="line2d_30">
       <g>
-       <use xlink:href="#mbad9d0d6bb" x="180.1116" y="292.6404" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m94246e55f7" x="180.1116" y="292.6404" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_32">
       <!-- 6 -->
-      <g transform="translate(177.045975 307.255173) scale(0.122625 -0.122625)">
+      <g transform="translate(176.818892 307.885897) scale(0.131708 -0.131708)">
        <defs>
         <path id="TimesNewRomanPSMT-36" d="M 2869 4325 
 L 2869 4209 
@@ -1698,12 +1698,12 @@ z
     <g id="xtick_13">
      <g id="line2d_31">
       <g>
-       <use xlink:href="#mbad9d0d6bb" x="272.3256" y="292.6404" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m94246e55f7" x="272.3256" y="292.6404" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_33">
       <!-- 12 -->
-      <g transform="translate(266.19435 307.255173) scale(0.122625 -0.122625)">
+      <g transform="translate(265.740183 307.885897) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-31"/>
        <use xlink:href="#TimesNewRomanPSMT-32" transform="translate(50 0)"/>
       </g>
@@ -1712,12 +1712,12 @@ z
     <g id="xtick_14">
      <g id="line2d_32">
       <g>
-       <use xlink:href="#mbad9d0d6bb" x="364.5396" y="292.6404" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m94246e55f7" x="364.5396" y="292.6404" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_34">
       <!-- 18 -->
-      <g transform="translate(358.40835 307.255173) scale(0.122625 -0.122625)">
+      <g transform="translate(357.954183 307.885897) scale(0.131708 -0.131708)">
        <defs>
         <path id="TimesNewRomanPSMT-38" d="M 1228 2134 
 Q 725 2547 579 2797 
@@ -1768,12 +1768,12 @@ z
     <g id="xtick_15">
      <g id="line2d_33">
       <g>
-       <use xlink:href="#mbad9d0d6bb" x="456.7536" y="292.6404" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m94246e55f7" x="456.7536" y="292.6404" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_35">
       <!-- 24 -->
-      <g transform="translate(450.62235 307.255173) scale(0.122625 -0.122625)">
+      <g transform="translate(450.168183 307.885897) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-32"/>
        <use xlink:href="#TimesNewRomanPSMT-34" transform="translate(50 0)"/>
       </g>
@@ -1781,7 +1781,7 @@ z
     </g>
     <g id="text_36">
      <!-- Displacement magnitude -->
-     <g transform="translate(206.672083 321.023696) scale(0.131708 -0.131708)">
+     <g transform="translate(199.88034 322.794804) scale(0.145333 -0.145333)">
       <defs>
        <path id="TimesNewRomanPSMT-73" d="M 2050 2947 
 L 2050 1972 
@@ -2079,7 +2079,7 @@ L 456.7536 287.469
 L 456.7536 292.6404 
 L 87.8976 292.6404 
 z
-" style="fill: none; stroke: #000000; stroke-width: 0.82; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 1.09; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
   </g>
   <g id="axes_4">
@@ -2089,12 +2089,12 @@ iVBORw0KGgoAAAANSUhEUgAABNsAAATcCAYAAAC9EINpAAEAAElEQVR4nOz9+889X3bXia06z6f5Lf9B
     <g id="xtick_16">
      <g id="line2d_34">
       <g>
-       <use xlink:href="#md2e0e92980" x="560.3472" y="226.296" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m820e8478fc" x="560.3472" y="226.296" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_37">
       <!-- 0 -->
-      <g transform="translate(557.281575 240.810773) scale(0.122625 -0.122625)">
+      <g transform="translate(557.054492 241.441497) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-30"/>
       </g>
      </g>
@@ -2102,12 +2102,12 @@ iVBORw0KGgoAAAANSUhEUgAABNsAAATcCAYAAAC9EINpAAEAAElEQVR4nOz9+889X3bXia06z6f5Lf9B
     <g id="xtick_17">
      <g id="line2d_35">
       <g>
-       <use xlink:href="#md2e0e92980" x="608.285722" y="226.296" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m820e8478fc" x="608.285722" y="226.296" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_38">
       <!-- 1 -->
-      <g transform="translate(605.220097 240.810773) scale(0.122625 -0.122625)">
+      <g transform="translate(604.993014 241.441497) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-31"/>
       </g>
      </g>
@@ -2115,12 +2115,12 @@ iVBORw0KGgoAAAANSUhEUgAABNsAAATcCAYAAAC9EINpAAEAAElEQVR4nOz9+889X3bXia06z6f5Lf9B
     <g id="xtick_18">
      <g id="line2d_36">
       <g>
-       <use xlink:href="#md2e0e92980" x="656.224244" y="226.296" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m820e8478fc" x="656.224244" y="226.296" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_39">
       <!-- 2 -->
-      <g transform="translate(653.158619 240.810773) scale(0.122625 -0.122625)">
+      <g transform="translate(652.931536 241.441497) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-32"/>
       </g>
      </g>
@@ -2128,12 +2128,12 @@ iVBORw0KGgoAAAANSUhEUgAABNsAAATcCAYAAAC9EINpAAEAAElEQVR4nOz9+889X3bXia06z6f5Lf9B
     <g id="xtick_19">
      <g id="line2d_37">
       <g>
-       <use xlink:href="#md2e0e92980" x="704.162767" y="226.296" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m820e8478fc" x="704.162767" y="226.296" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_40">
       <!-- 3 -->
-      <g transform="translate(701.097142 240.810773) scale(0.122625 -0.122625)">
+      <g transform="translate(700.870058 241.441497) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-33"/>
       </g>
      </g>
@@ -2141,19 +2141,19 @@ iVBORw0KGgoAAAANSUhEUgAABNsAAATcCAYAAAC9EINpAAEAAElEQVR4nOz9+889X3bXia06z6f5Lf9B
     <g id="xtick_20">
      <g id="line2d_38">
       <g>
-       <use xlink:href="#md2e0e92980" x="752.101289" y="226.296" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m820e8478fc" x="752.101289" y="226.296" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_41">
       <!-- 4 -->
-      <g transform="translate(749.035664 240.810773) scale(0.122625 -0.122625)">
+      <g transform="translate(748.80858 241.441497) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-34"/>
       </g>
      </g>
     </g>
     <g id="text_42">
      <!-- $x$ -->
-     <g transform="translate(654.698962 254.579296) scale(0.131708 -0.131708)">
+     <g transform="translate(654.3924 256.350404) scale(0.145333 -0.145333)">
       <use xlink:href="#TimesNewRomanPS-ItalicMT-78" transform="translate(0 0.8125)"/>
      </g>
     </g>
@@ -2162,12 +2162,12 @@ iVBORw0KGgoAAAANSUhEUgAABNsAAATcCAYAAAC9EINpAAEAAElEQVR4nOz9+889X3bXia06z6f5Lf9B
     <g id="ytick_11">
      <g id="line2d_39">
       <g>
-       <use xlink:href="#m1f920b595c" x="560.3472" y="226.296" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m9e9104edcb" x="560.3472" y="226.296" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_43">
       <!-- 0 -->
-      <g transform="translate(548.21595 230.553387) scale(0.122625 -0.122625)">
+      <g transform="translate(547.761783 230.868749) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-30"/>
       </g>
      </g>
@@ -2175,12 +2175,12 @@ iVBORw0KGgoAAAANSUhEUgAABNsAAATcCAYAAAC9EINpAAEAAElEQVR4nOz9+889X3bXia06z6f5Lf9B
     <g id="ytick_12">
      <g id="line2d_40">
       <g>
-       <use xlink:href="#m1f920b595c" x="560.3472" y="178.357478" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m9e9104edcb" x="560.3472" y="178.357478" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_44">
       <!-- 1 -->
-      <g transform="translate(548.21595 182.614865) scale(0.122625 -0.122625)">
+      <g transform="translate(547.761783 182.930227) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-31"/>
       </g>
      </g>
@@ -2188,12 +2188,12 @@ iVBORw0KGgoAAAANSUhEUgAABNsAAATcCAYAAAC9EINpAAEAAElEQVR4nOz9+889X3bXia06z6f5Lf9B
     <g id="ytick_13">
      <g id="line2d_41">
       <g>
-       <use xlink:href="#m1f920b595c" x="560.3472" y="130.418956" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m9e9104edcb" x="560.3472" y="130.418956" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_45">
       <!-- 2 -->
-      <g transform="translate(548.21595 134.676342) scale(0.122625 -0.122625)">
+      <g transform="translate(547.761783 134.991704) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-32"/>
       </g>
      </g>
@@ -2201,12 +2201,12 @@ iVBORw0KGgoAAAANSUhEUgAABNsAAATcCAYAAAC9EINpAAEAAElEQVR4nOz9+889X3bXia06z6f5Lf9B
     <g id="ytick_14">
      <g id="line2d_42">
       <g>
-       <use xlink:href="#m1f920b595c" x="560.3472" y="82.480433" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m9e9104edcb" x="560.3472" y="82.480433" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_46">
       <!-- 3 -->
-      <g transform="translate(548.21595 86.73782) scale(0.122625 -0.122625)">
+      <g transform="translate(547.761783 87.053182) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-33"/>
       </g>
      </g>
@@ -2214,19 +2214,19 @@ iVBORw0KGgoAAAANSUhEUgAABNsAAATcCAYAAAC9EINpAAEAAElEQVR4nOz9+889X3bXia06z6f5Lf9B
     <g id="ytick_15">
      <g id="line2d_43">
       <g>
-       <use xlink:href="#m1f920b595c" x="560.3472" y="34.541911" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m9e9104edcb" x="560.3472" y="34.541911" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_47">
       <!-- 4 -->
-      <g transform="translate(548.21595 38.799298) scale(0.122625 -0.122625)">
+      <g transform="translate(547.761783 39.11466) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-34"/>
       </g>
      </g>
     </g>
     <g id="text_48">
      <!-- $y$ -->
-     <g transform="translate(532.252512 132.064627) scale(0.131708 -0.131708)">
+     <g transform="translate(531.491783 132.383644) scale(0.145333 -0.145333)">
       <use xlink:href="#TimesNewRomanPS-ItalicMT-79" transform="translate(0 0.8125)"/>
      </g>
     </g>
@@ -2396,12 +2396,12 @@ L 560.3472 34.541911
    <g id="patch_8">
     <path d="M 560.3472 226.296 
 L 560.3472 31.6656 
-" style="fill: none; stroke: #000000; stroke-width: 0.82; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 1.09; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_9">
     <path d="M 560.3472 226.296 
 L 754.9776 226.296 
-" style="fill: none; stroke: #000000; stroke-width: 0.82; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 1.09; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_49">
     <!-- (c) -->
@@ -2582,12 +2582,12 @@ iVBORw0KGgoAAAANSUhEUgAABNsAAABCCAYAAABuM9BJAAADW0lEQVR4nO3YTc7UQAwE0Az3vxMX40uz
     <g id="xtick_21">
      <g id="line2d_48">
       <g>
-       <use xlink:href="#mbad9d0d6bb" x="560.3472" y="292.6404" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m94246e55f7" x="560.3472" y="292.6404" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_52">
       <!-- 0.00 -->
-      <g transform="translate(549.617513 307.255173) scale(0.122625 -0.122625)">
+      <g transform="translate(548.822721 307.885897) scale(0.131708 -0.131708)">
        <defs>
         <path id="TimesNewRomanPSMT-2e" d="M 800 606 
 Q 947 606 1047 504 
@@ -2611,12 +2611,12 @@ z
     <g id="xtick_22">
      <g id="line2d_49">
       <g>
-       <use xlink:href="#mbad9d0d6bb" x="625.224" y="292.6404" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m94246e55f7" x="625.224" y="292.6404" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_53">
       <!-- 0.06 -->
-      <g transform="translate(614.494313 307.255173) scale(0.122625 -0.122625)">
+      <g transform="translate(613.699521 307.885897) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-30"/>
        <use xlink:href="#TimesNewRomanPSMT-2e" transform="translate(50 0)"/>
        <use xlink:href="#TimesNewRomanPSMT-30" transform="translate(75 0)"/>
@@ -2627,12 +2627,12 @@ z
     <g id="xtick_23">
      <g id="line2d_50">
       <g>
-       <use xlink:href="#mbad9d0d6bb" x="690.1008" y="292.6404" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m94246e55f7" x="690.1008" y="292.6404" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_54">
       <!-- 0.12 -->
-      <g transform="translate(679.371113 307.255173) scale(0.122625 -0.122625)">
+      <g transform="translate(678.576321 307.885897) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-30"/>
        <use xlink:href="#TimesNewRomanPSMT-2e" transform="translate(50 0)"/>
        <use xlink:href="#TimesNewRomanPSMT-31" transform="translate(75 0)"/>
@@ -2643,12 +2643,12 @@ z
     <g id="xtick_24">
      <g id="line2d_51">
       <g>
-       <use xlink:href="#mbad9d0d6bb" x="754.9776" y="292.6404" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m94246e55f7" x="754.9776" y="292.6404" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_55">
       <!-- 0.18 -->
-      <g transform="translate(744.247913 307.255173) scale(0.122625 -0.122625)">
+      <g transform="translate(743.453121 307.885897) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-30"/>
        <use xlink:href="#TimesNewRomanPSMT-2e" transform="translate(50 0)"/>
        <use xlink:href="#TimesNewRomanPSMT-31" transform="translate(75 0)"/>
@@ -2658,7 +2658,7 @@ z
     </g>
     <g id="text_56">
      <!-- Difference magnitude -->
-     <g transform="translate(600.183031 321.023696) scale(0.131708 -0.131708)">
+     <g transform="translate(594.23689 322.794804) scale(0.145333 -0.145333)">
       <use xlink:href="#TimesNewRomanPSMT-44"/>
       <use xlink:href="#TimesNewRomanPSMT-69" transform="translate(72.216797 0)"/>
       <use xlink:href="#TimesNewRomanPSMT-66" transform="translate(100 0)"/>
@@ -2693,7 +2693,7 @@ L 754.9776 287.469
 L 754.9776 292.6404 
 L 560.3472 292.6404 
 z
-" style="fill: none; stroke: #000000; stroke-width: 0.82; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 1.09; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
   </g>
   <g id="axes_6">
@@ -2709,17 +2709,17 @@ z
     <g id="xtick_25">
      <g id="line2d_52">
       <defs>
-       <path id="m0b60846e03" d="M 0 0 
+       <path id="ma12403d7ee" d="M 0 0 
 L 0 3.5 
-" style="stroke: #000000; stroke-width: 0.8"/>
+" style="stroke: #000000; stroke-width: 0.999167"/>
       </defs>
       <g>
-       <use xlink:href="#m0b60846e03" x="78.968183" y="515.9232" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#ma12403d7ee" x="78.968183" y="515.9232" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_57">
       <!-- 0 -->
-      <g transform="translate(75.902558 531.437973) scale(0.122625 -0.122625)">
+      <g transform="translate(75.675474 532.068697) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-30"/>
       </g>
      </g>
@@ -2727,12 +2727,12 @@ L 0 3.5
     <g id="xtick_26">
      <g id="line2d_53">
       <g>
-       <use xlink:href="#m0b60846e03" x="124.078734" y="515.9232" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#ma12403d7ee" x="124.078734" y="515.9232" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_58">
       <!-- 20 -->
-      <g transform="translate(117.947484 531.437973) scale(0.122625 -0.122625)">
+      <g transform="translate(117.493317 532.068697) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-32"/>
        <use xlink:href="#TimesNewRomanPSMT-30" transform="translate(50 0)"/>
       </g>
@@ -2741,12 +2741,12 @@ L 0 3.5
     <g id="xtick_27">
      <g id="line2d_54">
       <g>
-       <use xlink:href="#m0b60846e03" x="169.189285" y="515.9232" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#ma12403d7ee" x="169.189285" y="515.9232" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_59">
       <!-- 40 -->
-      <g transform="translate(163.058035 531.437973) scale(0.122625 -0.122625)">
+      <g transform="translate(162.603868 532.068697) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-34"/>
        <use xlink:href="#TimesNewRomanPSMT-30" transform="translate(50 0)"/>
       </g>
@@ -2755,12 +2755,12 @@ L 0 3.5
     <g id="xtick_28">
      <g id="line2d_55">
       <g>
-       <use xlink:href="#m0b60846e03" x="214.299836" y="515.9232" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#ma12403d7ee" x="214.299836" y="515.9232" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_60">
       <!-- 60 -->
-      <g transform="translate(208.168586 531.437973) scale(0.122625 -0.122625)">
+      <g transform="translate(207.71442 532.068697) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-36"/>
        <use xlink:href="#TimesNewRomanPSMT-30" transform="translate(50 0)"/>
       </g>
@@ -2769,12 +2769,12 @@ L 0 3.5
     <g id="xtick_29">
      <g id="line2d_56">
       <g>
-       <use xlink:href="#m0b60846e03" x="259.410387" y="515.9232" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#ma12403d7ee" x="259.410387" y="515.9232" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_61">
       <!-- 80 -->
-      <g transform="translate(253.279137 531.437973) scale(0.122625 -0.122625)">
+      <g transform="translate(252.824971 532.068697) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-38"/>
        <use xlink:href="#TimesNewRomanPSMT-30" transform="translate(50 0)"/>
       </g>
@@ -2783,12 +2783,12 @@ L 0 3.5
     <g id="xtick_30">
      <g id="line2d_57">
       <g>
-       <use xlink:href="#m0b60846e03" x="304.520939" y="515.9232" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#ma12403d7ee" x="304.520939" y="515.9232" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_62">
       <!-- 100 -->
-      <g transform="translate(295.324064 531.437973) scale(0.122625 -0.122625)">
+      <g transform="translate(294.642814 532.068697) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-31"/>
        <use xlink:href="#TimesNewRomanPSMT-30" transform="translate(50 0)"/>
        <use xlink:href="#TimesNewRomanPSMT-30" transform="translate(100 0)"/>
@@ -2798,12 +2798,12 @@ L 0 3.5
     <g id="xtick_31">
      <g id="line2d_58">
       <g>
-       <use xlink:href="#m0b60846e03" x="349.63149" y="515.9232" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#ma12403d7ee" x="349.63149" y="515.9232" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_63">
       <!-- 120 -->
-      <g transform="translate(340.434615 531.437973) scale(0.122625 -0.122625)">
+      <g transform="translate(339.753365 532.068697) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-31"/>
        <use xlink:href="#TimesNewRomanPSMT-32" transform="translate(50 0)"/>
        <use xlink:href="#TimesNewRomanPSMT-30" transform="translate(100 0)"/>
@@ -2812,7 +2812,7 @@ L 0 3.5
     </g>
     <g id="text_64">
      <!-- Interface updates -->
-     <g transform="translate(170.270163 547.206496) scale(0.131708 -0.131708)">
+     <g transform="translate(165.598704 548.977604) scale(0.145333 -0.145333)">
       <defs>
        <path id="TimesNewRomanPSMT-49" d="M 1975 116 
 L 1975 0 
@@ -2869,17 +2869,17 @@ L 358.6536 502.703996
      </g>
      <g id="line2d_60">
       <defs>
-       <path id="m118cbcb8e6" d="M 0 0 
+       <path id="mf2bef53bb1" d="M 0 0 
 L -3.5 0 
-" style="stroke: #000000; stroke-width: 0.8"/>
+" style="stroke: #000000; stroke-width: 0.999167"/>
       </defs>
       <g>
-       <use xlink:href="#m118cbcb8e6" x="72.2016" y="502.703996" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#mf2bef53bb1" x="72.2016" y="502.703996" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_65">
       <!-- $\mathdefault{10^{-7}}$ -->
-      <g transform="translate(43.006475 508.075546) scale(0.122625 -0.122625)">
+      <g transform="translate(41.362392 508.473438) scale(0.131708 -0.131708)">
        <defs>
         <path id="TimesNewRomanPSMT-2212" d="M 3484 2000 
 L 116 2000 
@@ -2917,12 +2917,12 @@ L 358.6536 472.303358
      </g>
      <g id="line2d_62">
       <g>
-       <use xlink:href="#m118cbcb8e6" x="72.2016" y="472.303358" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#mf2bef53bb1" x="72.2016" y="472.303358" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_66">
       <!-- $\mathdefault{10^{-5}}$ -->
-      <g transform="translate(43.006475 477.674907) scale(0.122625 -0.122625)">
+      <g transform="translate(41.362392 478.0728) scale(0.131708 -0.131708)">
        <defs>
         <path id="TimesNewRomanPSMT-35" d="M 2778 4238 
 L 2534 3706 
@@ -2966,12 +2966,12 @@ L 358.6536 441.90272
      </g>
      <g id="line2d_64">
       <g>
-       <use xlink:href="#m118cbcb8e6" x="72.2016" y="441.90272" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#mf2bef53bb1" x="72.2016" y="441.90272" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_67">
       <!-- $\mathdefault{10^{-3}}$ -->
-      <g transform="translate(43.006475 447.335582) scale(0.122625 -0.122625)">
+      <g transform="translate(41.362392 447.738016) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-31" transform="translate(0 0.582813)"/>
        <use xlink:href="#TimesNewRomanPSMT-30" transform="translate(50 0.582813)"/>
        <use xlink:href="#TimesNewRomanPSMT-2212" transform="translate(101.502813 60.695312) scale(0.7)"/>
@@ -2987,12 +2987,12 @@ L 358.6536 411.502081
      </g>
      <g id="line2d_66">
       <g>
-       <use xlink:href="#m118cbcb8e6" x="72.2016" y="411.502081" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#mf2bef53bb1" x="72.2016" y="411.502081" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_68">
       <!-- $\mathdefault{10^{-1}}$ -->
-      <g transform="translate(43.006475 416.934944) scale(0.122625 -0.122625)">
+      <g transform="translate(41.362392 417.337378) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-31" transform="translate(0 0.582813)"/>
        <use xlink:href="#TimesNewRomanPSMT-30" transform="translate(50 0.582813)"/>
        <use xlink:href="#TimesNewRomanPSMT-2212" transform="translate(101.502813 60.695312) scale(0.7)"/>
@@ -3008,12 +3008,12 @@ L 358.6536 381.101443
      </g>
      <g id="line2d_68">
       <g>
-       <use xlink:href="#m118cbcb8e6" x="72.2016" y="381.101443" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#mf2bef53bb1" x="72.2016" y="381.101443" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_69">
       <!-- $\mathdefault{10^{1}}$ -->
-      <g transform="translate(47.911475 386.534306) scale(0.122625 -0.122625)">
+      <g transform="translate(46.630725 386.93674) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-31" transform="translate(0 0.582813)"/>
        <use xlink:href="#TimesNewRomanPSMT-30" transform="translate(50 0.582813)"/>
        <use xlink:href="#TimesNewRomanPSMT-31" transform="translate(101.502813 60.695312) scale(0.7)"/>
@@ -3022,7 +3022,7 @@ L 358.6536 381.101443
     </g>
     <g id="text_70">
      <!-- Relative residual -->
-     <g transform="translate(36.189151 491.611157) rotate(-90) scale(0.131708 -0.131708)">
+     <g transform="translate(34.253621 496.208104) rotate(-90) scale(0.145333 -0.145333)">
       <defs>
        <path id="TimesNewRomanPSMT-52" d="M 4325 0 
 L 3194 0 
@@ -3300,12 +3300,12 @@ z
    <g id="patch_13">
     <path d="M 72.2016 515.9232 
 L 72.2016 378.4248 
-" style="fill: none; stroke: #000000; stroke-width: 0.82; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 1.09; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_14">
     <path d="M 72.2016 515.9232 
 L 358.6536 515.9232 
-" style="fill: none; stroke: #000000; stroke-width: 0.82; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 1.09; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_71">
     <!-- (d) -->
@@ -3460,12 +3460,12 @@ z
     <g id="xtick_32">
      <g id="line2d_72">
       <g>
-       <use xlink:href="#m0b60846e03" x="480.82286" y="515.9232" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#ma12403d7ee" x="480.82286" y="515.9232" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_73">
       <!-- 0 -->
-      <g transform="translate(477.757235 531.437973) scale(0.122625 -0.122625)">
+      <g transform="translate(477.530152 532.068697) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-30"/>
       </g>
      </g>
@@ -3473,12 +3473,12 @@ z
     <g id="xtick_33">
      <g id="line2d_73">
       <g>
-       <use xlink:href="#m0b60846e03" x="526.180592" y="515.9232" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#ma12403d7ee" x="526.180592" y="515.9232" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_74">
       <!-- 20 -->
-      <g transform="translate(520.049342 531.437973) scale(0.122625 -0.122625)">
+      <g transform="translate(519.595175 532.068697) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-32"/>
        <use xlink:href="#TimesNewRomanPSMT-30" transform="translate(50 0)"/>
       </g>
@@ -3487,12 +3487,12 @@ z
     <g id="xtick_34">
      <g id="line2d_74">
       <g>
-       <use xlink:href="#m0b60846e03" x="571.538324" y="515.9232" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#ma12403d7ee" x="571.538324" y="515.9232" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_75">
       <!-- 40 -->
-      <g transform="translate(565.407074 531.437973) scale(0.122625 -0.122625)">
+      <g transform="translate(564.952908 532.068697) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-34"/>
        <use xlink:href="#TimesNewRomanPSMT-30" transform="translate(50 0)"/>
       </g>
@@ -3501,12 +3501,12 @@ z
     <g id="xtick_35">
      <g id="line2d_75">
       <g>
-       <use xlink:href="#m0b60846e03" x="616.896057" y="515.9232" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#ma12403d7ee" x="616.896057" y="515.9232" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_76">
       <!-- 60 -->
-      <g transform="translate(610.764807 531.437973) scale(0.122625 -0.122625)">
+      <g transform="translate(610.31064 532.068697) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-36"/>
        <use xlink:href="#TimesNewRomanPSMT-30" transform="translate(50 0)"/>
       </g>
@@ -3515,12 +3515,12 @@ z
     <g id="xtick_36">
      <g id="line2d_76">
       <g>
-       <use xlink:href="#m0b60846e03" x="662.253789" y="515.9232" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#ma12403d7ee" x="662.253789" y="515.9232" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_77">
       <!-- 80 -->
-      <g transform="translate(656.122539 531.437973) scale(0.122625 -0.122625)">
+      <g transform="translate(655.668372 532.068697) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-38"/>
        <use xlink:href="#TimesNewRomanPSMT-30" transform="translate(50 0)"/>
       </g>
@@ -3529,12 +3529,12 @@ z
     <g id="xtick_37">
      <g id="line2d_77">
       <g>
-       <use xlink:href="#m0b60846e03" x="707.611521" y="515.9232" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#ma12403d7ee" x="707.611521" y="515.9232" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_78">
       <!-- 100 -->
-      <g transform="translate(698.414646 531.437973) scale(0.122625 -0.122625)">
+      <g transform="translate(697.733396 532.068697) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-31"/>
        <use xlink:href="#TimesNewRomanPSMT-30" transform="translate(50 0)"/>
        <use xlink:href="#TimesNewRomanPSMT-30" transform="translate(100 0)"/>
@@ -3544,12 +3544,12 @@ z
     <g id="xtick_38">
      <g id="line2d_78">
       <g>
-       <use xlink:href="#m0b60846e03" x="752.969254" y="515.9232" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#ma12403d7ee" x="752.969254" y="515.9232" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_79">
       <!-- 120 -->
-      <g transform="translate(743.772379 531.437973) scale(0.122625 -0.122625)">
+      <g transform="translate(743.091129 532.068697) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-31"/>
        <use xlink:href="#TimesNewRomanPSMT-32" transform="translate(50 0)"/>
        <use xlink:href="#TimesNewRomanPSMT-30" transform="translate(100 0)"/>
@@ -3558,7 +3558,7 @@ z
     </g>
     <g id="text_80">
      <!-- Interface updates -->
-     <g transform="translate(572.872563 547.206496) scale(0.131708 -0.131708)">
+     <g transform="translate(568.201104 548.977604) scale(0.145333 -0.145333)">
       <use xlink:href="#TimesNewRomanPSMT-49"/>
       <use xlink:href="#TimesNewRomanPSMT-6e" transform="translate(33.300781 0)"/>
       <use xlink:href="#TimesNewRomanPSMT-74" transform="translate(83.300781 0)"/>
@@ -3588,12 +3588,12 @@ L 762.0408 513.091512
      </g>
      <g id="line2d_80">
       <g>
-       <use xlink:href="#m118cbcb8e6" x="474.0192" y="513.091512" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#mf2bef53bb1" x="474.0192" y="513.091512" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_81">
       <!-- 1% -->
-      <g transform="translate(450.673671 517.348899) scale(0.122625 -0.122625)">
+      <g transform="translate(449.462891 517.664261) scale(0.131708 -0.131708)">
        <defs>
         <path id="TimesNewRomanPSMT-25" d="M 4350 4334 
 L 1263 -175 
@@ -3662,12 +3662,12 @@ L 762.0408 483.565016
      </g>
      <g id="line2d_82">
       <g>
-       <use xlink:href="#m118cbcb8e6" x="474.0192" y="483.565016" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#mf2bef53bb1" x="474.0192" y="483.565016" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_82">
       <!-- 3% -->
-      <g transform="translate(450.673671 487.822403) scale(0.122625 -0.122625)">
+      <g transform="translate(449.462891 488.137765) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-33"/>
        <use xlink:href="#TimesNewRomanPSMT-25" transform="translate(50 0)"/>
       </g>
@@ -3681,12 +3681,12 @@ L 762.0408 451.206832
      </g>
      <g id="line2d_84">
       <g>
-       <use xlink:href="#m118cbcb8e6" x="474.0192" y="451.206832" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#mf2bef53bb1" x="474.0192" y="451.206832" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_83">
       <!-- 10% -->
-      <g transform="translate(444.542421 455.464219) scale(0.122625 -0.122625)">
+      <g transform="translate(442.877474 455.779581) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-31"/>
        <use xlink:href="#TimesNewRomanPSMT-30" transform="translate(50 0)"/>
        <use xlink:href="#TimesNewRomanPSMT-25" transform="translate(100 0)"/>
@@ -3701,12 +3701,12 @@ L 762.0408 421.680335
      </g>
      <g id="line2d_86">
       <g>
-       <use xlink:href="#m118cbcb8e6" x="474.0192" y="421.680335" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#mf2bef53bb1" x="474.0192" y="421.680335" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_84">
       <!-- 30% -->
-      <g transform="translate(444.542421 425.937722) scale(0.122625 -0.122625)">
+      <g transform="translate(442.877474 426.253084) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-33"/>
        <use xlink:href="#TimesNewRomanPSMT-30" transform="translate(50 0)"/>
        <use xlink:href="#TimesNewRomanPSMT-25" transform="translate(100 0)"/>
@@ -3721,12 +3721,12 @@ L 762.0408 389.322151
      </g>
      <g id="line2d_88">
       <g>
-       <use xlink:href="#m118cbcb8e6" x="474.0192" y="389.322151" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#mf2bef53bb1" x="474.0192" y="389.322151" style="stroke: #000000; stroke-width: 0.999167"/>
       </g>
      </g>
      <g id="text_85">
       <!-- 100% -->
-      <g transform="translate(438.411171 393.579538) scale(0.122625 -0.122625)">
+      <g transform="translate(436.292057 393.8949) scale(0.131708 -0.131708)">
        <use xlink:href="#TimesNewRomanPSMT-31"/>
        <use xlink:href="#TimesNewRomanPSMT-30" transform="translate(50 0)"/>
        <use xlink:href="#TimesNewRomanPSMT-30" transform="translate(100 0)"/>
@@ -3736,7 +3736,7 @@ L 762.0408 389.322151
     </g>
     <g id="text_86">
      <!-- Relative trace error -->
-     <g transform="translate(431.593847 497.996953) rotate(-90) scale(0.131708 -0.131708)">
+     <g transform="translate(429.183287 503.2545) rotate(-90) scale(0.145333 -0.145333)">
       <use xlink:href="#TimesNewRomanPSMT-52"/>
       <use xlink:href="#TimesNewRomanPSMT-65" transform="translate(66.699219 0)"/>
       <use xlink:href="#TimesNewRomanPSMT-6c" transform="translate(111.083984 0)"/>
@@ -3919,12 +3919,12 @@ L 535.252139 493.233872
    <g id="patch_16">
     <path d="M 474.0192 515.9232 
 L 474.0192 378.4248 
-" style="fill: none; stroke: #000000; stroke-width: 0.82; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 1.09; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_17">
     <path d="M 474.0192 515.9232 
 L 762.0408 515.9232 
-" style="fill: none; stroke: #000000; stroke-width: 0.82; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 1.09; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_87">
     <!-- (e) -->
@@ -4055,17 +4055,17 @@ z
   </g>
   <g id="legend_1">
    <g id="line2d_91">
-    <path d="M 250.835625 586.468375 
-L 268.385625 586.468375 
-L 285.935625 586.468375 
+    <path d="M 239.768042 585.024076 
+L 258.618042 585.024076 
+L 277.468042 585.024076 
 " style="fill: none; stroke: #255a9b; stroke-width: 2; stroke-linecap: square"/>
     <g>
-     <use xlink:href="#m947417fd5d" x="268.385625" y="586.468375" style="fill: #ffffff; stroke: #255a9b; stroke-width: 1.5; stroke-linejoin: miter"/>
+     <use xlink:href="#m947417fd5d" x="258.618042" y="585.024076" style="fill: #ffffff; stroke: #255a9b; stroke-width: 1.5; stroke-linejoin: miter"/>
     </g>
    </g>
    <g id="text_90">
     <!-- Relaxation (0.1) -->
-    <g transform="translate(296.735625 591.193375) scale(0.122625 -0.122625)">
+    <g transform="translate(289.068042 590.099076) scale(0.131708 -0.131708)">
      <defs>
       <path id="TimesNewRomanPSMT-28" d="M 1988 -1253 
 L 1988 -1369 
@@ -4121,17 +4121,17 @@ z
     </g>
    </g>
    <g id="line2d_92">
-    <path d="M 416.918883 586.468375 
-L 434.468883 586.468375 
-L 452.018883 586.468375 
+    <path d="M 418.153763 585.024076 
+L 437.003763 585.024076 
+L 455.853763 585.024076 
 " style="fill: none; stroke-dasharray: 7.4,3.2; stroke-dashoffset: 0; stroke: #b54611; stroke-width: 2"/>
     <g>
-     <use xlink:href="#mee3a29f4c2" x="434.468883" y="586.468375" style="fill: #ffffff; stroke: #b54611; stroke-width: 1.5"/>
+     <use xlink:href="#mee3a29f4c2" x="437.003763" y="585.024076" style="fill: #ffffff; stroke: #b54611; stroke-width: 1.5"/>
     </g>
    </g>
    <g id="text_91">
     <!-- IQN-ILS, depth 8 -->
-    <g transform="translate(462.818883 591.193375) scale(0.122625 -0.122625)">
+    <g transform="translate(467.453763 590.099076) scale(0.131708 -0.131708)">
      <defs>
       <path id="TimesNewRomanPSMT-51" d="M 2819 -47 
 Q 3138 -597 3508 -856 

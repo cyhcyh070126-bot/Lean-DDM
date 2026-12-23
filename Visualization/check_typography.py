@@ -60,15 +60,15 @@ def check_svg(path, count):
     sizes = {letter: 17 for letter in letters}
     if path.stem == "reaction-check":
         sizes.update({"Direct prediction": 17, "Prediction with FE fallback": 17,
-                      "Displacement update": 13.5, "FE force imbalance": 13.5,
-                      "First FE correction": 13.5, "5.45%": 14.5})
+                      "Displacement update": 14.5, "FE force imbalance": 14.5,
+                      "First FE correction": 14.5, "5.45%": 16})
     if path.stem == "reaction-bounds":
         sizes.update(dict.fromkeys(["Diffusivity on nonmatching P1 grids", "Trace correction for seed 617",
                                     "Error bounds for five trials", "Repeated queries at updated centers"], 17))
         sizes.update(dict.fromkeys(["Horizontal coordinate", "Trace value", "Squared energy error",
-                                    "Compliance width"], 14.5))
+                                    "Compliance width"], 16))
         sizes.update(dict.fromkeys(["617", "0.001", "Trial interval", "Corrected upper bound",
-                                    "Target FE", "90 digits"], 13.5))
+                                    "Target FE", "90 digits"], 14.5))
     if path.stem == "material-catalogue":
         sizes.update({"Reference correction": 17, "Conditioned correction": 17,
                       "Material": 13.5, "Pass, certified": 13.5})
@@ -92,6 +92,35 @@ DATA_INK = {
     ART / "tube-section.svg": {"#255a9b": 1, "#b54611": 1},
     ART / "material-catalogue.svg": {"#084f50": 115, "#623a0c": 81},
 }
+
+
+def check_axis_sizes():
+    """Measure actual glyph outlines in every full-width Matplotlib SVG."""
+    counts = Counter()
+    plates = 0
+    roles = {"matplotlib.axis_": 16.0, "xtick_": 14.5, "ytick_": 14.5, "legend_": 14.5}
+    for directory in ("References", "Experiments", "Supplements", "assets/readme"):
+        for path in sorted((ROOT / directory).rglob("*.svg")):
+            # The mobile SVGs reuse the same glyphs through clipped viewports.
+            if path.name.endswith("-mobile.svg") or b"matplotlib.axis_" not in path.read_bytes():
+                continue
+            root = ET.parse(path).getroot()
+            width = float(root.get("viewBox").split()[2])
+            plates += 1
+            for parent in root.iter():
+                role = next((r for r in roles if parent.get("id", "").startswith(r)), None)
+                if not role:
+                    continue
+                for group in parent:
+                    if not group.get("id", "").startswith("text_"):
+                        continue
+                    scale = re.search(r"scale\(([\d.]+)", group[-1].get("transform", ""))
+                    assert scale, (path, group.get("id"))
+                    points = float(scale[1])*100*864/width
+                    assert abs(points-roles[role]) < .002, (path, group.get("id"), points)
+                    counts[role] += 1
+    assert plates >= 47 and counts["matplotlib.axis_"] >= 225 and all(counts[r] for r in roles)
+    print(f"Checked type sizes in {plates} plates and {sum(counts.values())} labels.")
 
 
 def check_ink(path):
@@ -203,6 +232,7 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable Python assertions")
     check_project()
+    check_axis_sizes()
     check_palette()
     for path, count in PLATES.items():
         check_svg(path, count)

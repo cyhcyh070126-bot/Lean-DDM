@@ -288,7 +288,7 @@ def pdf():
                     assert font.endswith("BoldMT")
                     close(ch["size"],17)
                 elif ch["upright"]:
-                    assert round(ch["size"],1) in {12.5,13.5}
+                    assert round(ch["size"],1) in {12.5,13.5,14.5,16.0}
                 shade = ch["non_stroking_color"]
                 if isinstance(shade,(int,float)):
                     shade=(shade,)
@@ -300,7 +300,8 @@ def pdf():
             axes=ticks=0
             for s in page.lines:
                 length=max(s["width"],s["height"])
-                if s["linewidth"]==1 and (length>200 or abs(length-4)<1e-6):
+                if ((s["linewidth"]==1.2 and length>200) or
+                    (s["linewidth"]==1.1 and abs(length-4)<1e-6)):
                     axes+=int(length>200)
                     ticks+=int(length<10)
                     assert s["stroking_color"] in (0.0,(0.0,0.0,0.0))

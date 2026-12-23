@@ -114,7 +114,7 @@ The [weighted Schwarz map](weighted_proof.svg) draws 21 direct proof references 
 
 ## Reproduction
 
-Run the following from the project root. Rendering uses NumPy 2.3.5, Matplotlib 3.10.6 and a local installation of Times New Roman. The check uses pdfplumber 0.11.9 and does not need a system font. SVG uses outlines and PDF embeds the fonts. Every pair shares the same 12-inch width, 17-point bold headings and panel letters, 13.5-point axis labels and 12.5-point ticks. Data curves differ in markers or line patterns as well as color. Shared legends for the transmission, weighted Schwarz, reconstruction and cut comparisons appear below both axes.
+Run the following from the project root. Rendering uses NumPy 2.3.5, Matplotlib 3.10.6 and a local installation of Times New Roman. The check uses pdfplumber 0.11.9 and does not need a system font. SVG uses outlines and PDF embeds the fonts. Every pair shares the same 12-inch width, 17-point bold headings and panel letters, 16-point axis labels and 14.5-point tick labels and legends. Axis lines are 1.2 points wide and major ticks are 1.1 points wide. Data curves differ in markers or line patterns as well as color. Shared legends for the transmission, weighted Schwarz, reconstruction and cut comparisons appear below both axes.
 
 ```sh
 python References/check_paths.py

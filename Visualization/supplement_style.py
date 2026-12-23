@@ -1,0 +1,40 @@
+"""Extract print versions of the embedded Matplotlib scripts. No code is executed."""
+import argparse
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+# The localization chapter uses the refinement chapter's style module.
+SCRIPTS = {
+    "Acceleration": ["charts.py"],
+    "Defects": ["plots.py"],
+    "Equilibration": ["fields.py"],
+    "Inexact": ["figures.py"],
+    "Interfaces": ["figures.py"],
+    "Reactions": ["panels.py"],
+    "Refinement": ["style.py"],
+}
+
+
+def extract(chapter, output):
+    source = (ROOT / "Supplements" / chapter / "README.md").read_text(encoding="utf8")
+    for filename in SCRIPTS[chapter]:
+        code, = re.findall(r"^```python " + re.escape(filename) + r"\n(.*?)^```$",
+                           source, re.MULTILINE | re.DOTALL)
+        # Keep the experiment, annotation colors and original export settings.
+        marker = "    fig.savefig("
+        first = code.index(marker)
+        code = (code[:first] + "    from Visualization.typography import style_axes\n"
+                "    style_axes(fig)\n" + code[first:])
+        compile(code, filename, "exec")
+        output.mkdir(exist_ok=True, parents=True)
+        with (output / filename).open("x", encoding="utf8", newline="\n") as stream:
+            stream.write(code)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("chapter", choices=sorted(SCRIPTS))
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    extract(args.chapter, args.output)
