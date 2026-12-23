@@ -81,15 +81,15 @@ def film():
     bar=fig.add_axes([.207,.526,.586,.016])
     cb=fig.colorbar(im,cax=bar,orientation='horizontal',ticks=[10.**j for j in range(-9,1)])
     cb.ax.minorticks_off()
-    cb.set_label(r'Absolute nodal error against $u(x,y)=xy$',labelpad=2)
+    cb.set_label(r'Absolute nodal error',labelpad=2)
     ax=fig.add_axes([.107,.157,.832,.247])
     ax.set_yscale('log')
     ax.set_xlim(-.35,24.35);ax.set_ylim(1.1e-9,1.7)
     ax.set_xticks(np.arange(0,25,2))
     ax.set_yticks([10.**(-i) for i in range(0,9,2)])
     ax.grid(axis='y',lw=.65,color='#c5d1d8');ax.set_axisbelow(True)
-    ax.set_xlabel(r'Sweep index, $n$',labelpad=4)
-    ax.set_ylabel(r'Maximum error, $E_n$',labelpad=7)
+    ax.set_xlabel(r'Sweep index',labelpad=4)
+    ax.set_ylabel(r'Maximum error',labelpad=7)
     ax.axhline(1e-8,c='#607382',lw=1.1,ls=(0,(3,3)))
     bars=[ax.plot([],[],ls=ls,lw=2,marker=mk,mew=1.5,ms=5.7,mfc='white',color=color,
                   label='Overlap '+name)[0] for name,mk,ls,color in [('1/8','o','-',teal),('1/4','s','--',red)]]

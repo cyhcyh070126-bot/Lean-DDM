@@ -6,7 +6,7 @@ A solver can certify one requested output before it has recovered the entire dis
 
 ![Absolute error and three upper bounds at the first six iterates for vertical tip displacement and one element stress](checks.svg)
 
-**Read the plot vertically.** Each solid, dashed or dash-dotted curve is an upper bound on the absolute error of the same candidate in that panel. The dotted curve uses the independently assembled reference. The shaded region is the absolute tolerance $0.01$. At step 6 all plotted quantities vanish exactly and cannot appear on the logarithmic axis. A point above the shaded region on an upper-bound curve is inconclusive by itself.
+At each conjugate direction step $k$, each solid, dashed or dash-dotted curve is an upper bound on the absolute error of the same candidate in that panel. The dotted curve uses the independently assembled reference. The shaded region is the absolute tolerance $0.01$. At step 6 all plotted quantities vanish exactly and cannot appear on the logarithmic axis. A point above the shaded region on an upper-bound curve is inconclusive by itself.
 
 ## Finite termination of the projected iteration
 
@@ -1626,7 +1626,7 @@ def draw(curves):
                     mfc=col if j==0 else "white",label=title2,lw=1.07)
         ax.set_yscale("log")
         ax.set(xlim=(-.2,5.2),ylim=(5e-7,1e5),xticks=range(6),
-               yticks=[1e-6,1e-4,.01,1,100,1e4],xlabel="Conjugate direction step $k$")
+               yticks=[1e-6,1e-4,.01,1,100,1e4],xlabel="Conjugate direction step")
         ax.yaxis.set_major_formatter(LogFormatterMathtext())
         ax.set_title(title,loc="left",pad=8)
         ax.set_axisbelow(True)

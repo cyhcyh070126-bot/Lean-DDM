@@ -1590,7 +1590,7 @@ def draw(plot):
     m,e,a = np.array(plot["ratios"]).T
     ax.set_xscale("log",base=2)
     ax.set(xticks=m,xlim=(1.75,73),ylim=(.04,1200),yticks=[.1,1,10,100,1000],
-           xlabel="Diagonal parameter $m$",ylabel="Ratio to the initial value")
+           xlabel="Diagonal parameter",ylabel="Ratio to the initial value")
     ax.set_xticklabels([str(int(v)) for v in m])
     ax.axhline(1,color=ink,lw=.65)
     ax.plot(m,a,marker="s",ms=4,color=rust,mfc="white",lw=1.15,label="Interval width")

@@ -6,7 +6,7 @@ Given a continuous displacement $w$ and a locally equilibrated field $z$, their 
 
 ![Horizontal displacements in monolithic and repaired layered plane strain, their signed difference and three convergence histories with energy brackets](elasticity.svg)
 
-The two displacement panels share one scale. Dark dashed lines locate the interfaces. Panel (c) subtracts (a) from (b) on the original mesh. The bottom panels bound the energy error of the *equilibrated* field, before the nearest-point repair used in (b). Shading marks the interval between the two computable bounds at the sampled steps. The layered 2D example has a visibly wider upper bound. All six panels use exact nodal calculations rounded only when plotting. See [the experiment](#three-vector-elasticity-tests).
+The two displacement panels share one scale. Dark dashed lines locate the interfaces. Panel (c) subtracts (a) from (b) on the original mesh. At dual step $k$, the bottom panels bound the energy error of the *equilibrated* field, before the nearest-point repair used in (b). Shading marks the interval between the two computable bounds at the sampled steps. The layered 2D example has a visibly wider upper bound. All six panels use exact nodal calculations rounded only when plotting. See [the experiment](#three-vector-elasticity-tests).
 
 ## Error bounds for the two fields
 
@@ -1302,7 +1302,7 @@ def draw(cases):
 
     for index,start,span,ticks,label in (
             (0,.131,.47,[-.2,0,.2,.4,.6,.8,1.1],"Horizontal displacement"),
-            (2,.727,width,[-.025,0,.025],"$w_x-u_x$")):
+            (2,.727,width,[-.025,0,.025],"Signed difference")):
         cb = fig.colorbar(maps[index],cax=fig.add_axes([start,.566,span,.017]),
                           orientation="horizontal",ticks=ticks)
         cb.ax.tick_params(pad=2,length=2)
@@ -1324,7 +1324,7 @@ def draw(cases):
         ax.set(xlim=(-.2,6.2),ylim=(5e-7,8),xticks=range(7),yticks=[1,1e-2,1e-4,1e-6])
         ax.yaxis.set_major_formatter(LogFormatterMathtext())
         ax.set_title(names[i],loc="left",pad=7)
-        ax.set_xlabel("Dual step $k$")
+        ax.set_xlabel("Dual step")
         if i==0:
             ax.set_ylabel("Relative energy")
         ax.minorticks_off()

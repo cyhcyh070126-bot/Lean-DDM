@@ -8,7 +8,7 @@ Discrete virtual work gives the signed reaction. We use a bound on the reconstru
 
 ![One common mesh and scale for global FE, face transfer, a learned response and a guarded accelerated solution](fields.svg)
 
-**Figure 1.** The dashed rectangle is the original domain. Orange marks the interface in the decomposed solves. Colors show interpolated nodal displacement magnitudes on the deformed triangles. The numbers beneath the panels measure the energy norm of the displacement error using the global stiffness $A$. Panels (b) and (c) isolate two different failure mechanisms. All learned panels use seed 17.
+**Figure 1.** The dashed rectangle is the original domain. Orange marks the interface in the decomposed solves. The displayed coordinates are $X+0.65u_h$. Colors interpolate the nodal displacement magnitudes $\lvert u_h\rvert$ on the deformed triangles. The numbers beneath the panels measure the energy norm of the displacement error using the global stiffness $A$. Panels (b) and (c) isolate two different failure mechanisms. All learned panels use seed 17.
 
 ## Mechanical model and sign convention
 
@@ -1661,7 +1661,7 @@ def draw(data):
     cb=fig.colorbar(mpl.cm.ScalarMappable(norm=norm,cmap=cm),
         cax=fig.add_axes([.196,.093,.608,.022]),orientation="horizontal",ticks=np.arange(0,.81,.2))
     cb.solids.set_rasterized(True)
-    cb.set_label(r"Nodal displacement magnitude $|u_h|$   ·   geometry shown as $X+0.65u_h$",labelpad=2)
+    cb.set_label(r"Nodal displacement magnitude",labelpad=2)
     cb.ax.tick_params(length=2.4,width=.55,pad=1.7)
     save(fig,"fields")
     fig=plt.figure(figsize=(7.55,3.64),facecolor="white")

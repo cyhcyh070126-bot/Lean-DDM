@@ -2941,9 +2941,9 @@ for i,((p,r),(ls,m),c) in enumerate(zip(params,styles,colors)):
     axes[0].plot(x,z[1]*(x+1),markevery=2,**kw)
     axes[1].plot(range(0,9,2),abs(z),label=labels[i],**kw)
 axes[0].set(xlim=(-1.03,.04),ylim=(-4.1,1.18),xticks=[-1,-.75,-.5,-.25,0],
-            xlabel=r"Position $\xi$", ylabel=r"Solution $u_2(\xi)$")
+            xlabel=r"Position", ylabel=r"Solution")
 axes[1].set(yscale="log",xticks=range(0,9,2),ylim=(6e-7,7e2),
-            xlabel=r"Parallel step $n$",ylabel=r"Left trace error $|x_n|$")
+            xlabel=r"Parallel step",ylabel=r"Absolute trace error")
 axes[1].yaxis.set_major_locator(FixedLocator(10.**np.arange(-6,3,2)))
 axes[1].yaxis.set_major_formatter(LogFormatterMathtext())
 p = axes[2]
@@ -2962,7 +2962,7 @@ p.annotate(r"$e_* \approx 0.2631$",xy=(cut,1),xytext=(.278,2.16),fontsize=7.5,
            arrowprops=dict(arrowstyle="-",lw=.6,color="#485660"))
 p.text(.379,4.56,"All schedules\nconverge",color="#006854",ha="center",va="center",fontsize=7.5)
 p.set(xlim=(.05,.5),ylim=(-.08,6.17),xticks=[.1,.2,.3,.4,.5],
-      xlabel=r"Margin $e$",ylabel=r"Two-step bound $P Q$")
+      xlabel=r"Margin",ylabel=r"Two-step bound")
 titles = ["Field at step 2", "Trace error", "Stability threshold"]
 headers = []
 for tag, ax, title in zip("abc", axes, titles):
@@ -5953,17 +5953,17 @@ target, = a.plot(x,u,lw=1.85,color=grey,label="Global FEM")
 a.plot(x,fields[0,5],markevery=32,**one)
 a.plot(x,fields[1,5],markevery=32,**two)
 a.set(xlim=(-.016,1.016),ylim=(-.04,1.08),xticks=np.arange(0,1.1,.25),
-      xlabel=r"Position $x$",ylabel=r"Displacement $u_h$")
+      xlabel=r"Position",ylabel=r"Displacement")
 j = np.arange(11)
 line1, = b.semilogy(j,energy[0],label="One level",**one)
 line2, = b.semilogy(j,energy[1],label="Two levels",**two)
 b.set(xlim=(-.3,10.3),ylim=(1e-5,2.5),yticks=10.**np.arange(-5,1,1),
-      xticks=np.arange(0,11,2),xlabel=r"Sweep $j$",ylabel=r"Relative energy $E_j/E_0$")
+      xticks=np.arange(0,11,2),xlabel=r"Sweep",ylabel=r"Relative energy")
 c.set_xscale("log",base=2)
 c.plot(sizes,slow,**one)
 lower, = c.plot(sizes,1-20/sizes,"--",color=plain,lw=.95,label="One-level lower bound")
-c.set(xticks=sizes, xlim=(28,590),ylim=(.31,1.05),xlabel=r"Number of subdomains $B$",
-      ylabel=r"Relative energy $E_5/E_0$")
+c.set(xticks=sizes, xlim=(28,590),ylim=(.31,1.05),xlabel=r"Number of subdomains",
+      ylabel=r"Relative energy")
 c.xaxis.set_major_formatter(ScalarFormatter())
 titles = ["Field at sweep 5", "Error decay", "One level at sweep 5"]
 headers = []

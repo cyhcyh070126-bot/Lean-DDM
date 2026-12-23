@@ -127,7 +127,7 @@ The two proofs use different representations. The run estimate uses indexed rect
 
 ![A central four by four patch and two full versus reduced minimum-gain plots](locality.svg)
 
-**Figure 1.** (a) The tinted cells reverse the source diagonal. Dots mark all 81 retained nodes, including those on the patch boundary. Dark horizontal edges are clamped. (b,c) A centered square and a centered vertical strip of width $k$ share the same target. Lines join dense reference values. Hollow symbols show the Schur calculation. The diamond marks the common fully reversed endpoint. Here $k$ is a width, while $K$ counts consecutive changes vertically.
+**Figure 1.** (a) The tinted cells reverse the source diagonal. Dots mark all 81 retained nodes, including those on the patch boundary. Dark horizontal edges are clamped. (b,c) A centered square and a centered vertical strip of width $k$ share the same target. Lines join dense reference values. Hollow symbols show the Schur calculation. The diamond marks the common fully reversed endpoint. The abscissa gives the width $k$ in cells and the ordinate gives the minimum gain $\beta$. The vertical count of consecutive changes is $K$.
 
 | Test | Comparisons | Largest absolute discrepancy |
 | --- | ---: | ---: |
@@ -2616,7 +2616,7 @@ for tag, n, box in [("b",12,[.35,.307,.251,.60]), ("c",20,[.727,.307,.251,.60])]
                color=color, ms=4.6, mfc="white", mew=1.05)
     a.scatter(n,group[-1]["full"],marker="D",color=ink,s=14,zorder=5)
     a.set(xlim=(1,n+1), xticks=widths if n==12 else [2,6,10,14,18,20],
-          ylim=(.00094,.23), xlabel=r"Width in cells, $k$", ylabel=r"Minimum gain, $\beta$")
+          ylim=(.00094,.23), xlabel=r"Patch width", ylabel=r"Minimum gain")
     a.set_yticks([.001,.01,.1])
     a.set_yticklabels([r"$10^{-3}$",r"$10^{-2}$",r"$10^{-1}$"])
 handles = []

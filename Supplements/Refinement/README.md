@@ -16,7 +16,7 @@ A second issue is how to stop an iteration that uses a learned field. We give an
 
 ![Opposite quadratic traces with the same nodes and the projected response to a vanishing-end wave under refinement](crossed.svg)
 
-**Figure 1.** Panels (a) and (b) interpolate the same nine scalar values. Orange and teal denote opposite signs. Each diagonal joins two vertices through the centre. The traces differ between nodes. Panel (c) shows one specific polynomially modulated wave and its proved upper bound. Panel (d) tests the same wave with both ends fixed. The lower bound applies to every admissible trial, while the curves sample one trial per grid.
+**Figure 1.** Panels (a) and (b) interpolate the same nine scalar values. Orange and teal denote opposite signs. Each diagonal joins two vertices through the centre. The traces differ between nodes. For $N$ axial cells, the ratios in (c) and (d) use the original norm as the denominator. Panel (c) shows one specific polynomially modulated wave and its proved upper bound. Panel (d) tests the same wave with both ends fixed. The lower bound applies to every admissible trial, while the curves sample one trial per grid.
 
 ### A precise counterexample
 
@@ -369,7 +369,7 @@ In normalized coordinates an accelerator proposes $s$ and the next point is $y'=
 
 ![The global P1 solution and two hybrid reconstructions, with force residuals and strain errors for the same trial](strips.svg)
 
-**Figure 4.** Three antiplane strips, $n=32$, first load, seed 617. The fields use one color scale. Almost identical displacement plots conceal different errors. At exit the residual-only run has normalized residual $7.20\times10^{-7}$ and strain error 0.0395. The guarded run has strain error $7.33\times10^{-7}$.
+**Figure 4.** Three antiplane strips, $n=32$, first load, seed 617. The fields use one color scale for the displacement $u$. The ordinates in (d) and (e) are $\lVert v\rVert$ and $\lVert d\rVert$, each divided by $\lVert R^\mathsf{T} f\rVert$. Almost identical displacement plots conceal different errors. At exit the residual-only run has normalized residual $7.20\times10^{-7}$ and strain error 0.0395. The guarded run has strain error $7.33\times10^{-7}$.
 
 ### From a boundary trace to an assembled force
 
@@ -400,7 +400,7 @@ A separate diagnostic uses opposite unresolved traces at $n=32$. Their 30 sensor
 
 ![Held-out field accuracy by spectrum and mesh, and cumulative outer updates and local checks under five policies](effort.svg)
 
-**Figure 5.** Panel (a) uses the first lift and 128 held-out traces per grid and spectrum. The bands span three seed medians. Panel (b) counts work in the original 96 learned runs with local repair. Each check includes one reference backsolve. A rejected trial is charged. These counts omit model evaluation, setup, linear algebra outside the checks and wall-clock costs.
+**Figure 5.** Panel (a) uses the first lift and 128 held-out traces per grid and spectrum. The horizontal coordinate counts the $n$ intervals in the middle strip. The bands span three seed medians. Panel (b) counts work in the original 96 learned runs with local repair. Each check includes one reference backsolve. A rejected trial is charged. These counts omit model evaluation, setup, linear algebra outside the checks and wall-clock costs.
 
 Use the preceding repaired field plus either the difference of two predictions or the harmonic lift of the trace increment. Starting from this guess, `repair.py` iterates the local correction to the absolute or relative threshold. It never needs a new nonlinear factorization. In `robust.py` we vary $`\eta=\|g\|_{\mathrm{allowed}}/\|v\|`$ across $1/32,1/16,1/8,3/16,15/64$, using the equivalent product inequality even at zero. There are 96 new load cases, three predictors and five thresholds. All 1,440 runs meet the target, with maximum error $9.68\times10^{-7}$ rounded upward.
 
@@ -454,7 +454,7 @@ The results separate the effect of the accelerator from that of the initializer.
 
 ![Quarter-tube cross sections from the full quadratic solve and the learned coupling with their difference, the coupling residual and interface error](tube.svg)
 
-**Figure 6.** The section at $z=2$ samples 15,385 points in each subdomain, slightly inside the faceted walls. The first two panels share a displacement scale. The third uses the norm of the vector difference. The hybrid reconstruction combines the learned inner nodal field with an outer Dirichlet FE solve at the final iterate. No averaging across the seam is used. The lower panels follow the iterations themselves.
+**Figure 6.** The section at $z=2$ samples 15,385 points in each subdomain, slightly inside the faceted walls. The first two panels show $10^3\lVert u\rVert_2$ on a common scale. The third shows $10^3\lVert u-u_{\mathrm{FE}}\rVert_2$. The hybrid reconstruction combines the learned inner nodal field with an outer Dirichlet FE solve at the final iterate. No averaging across the seam is used. The residual and trace error are normalized by the Euclidean norm of the reference trace.
 
 ### Network and finite element models for the tube
 
@@ -6570,7 +6570,7 @@ def fields():
             a.tricontourf(triangulation(w),val.ravel(),levels=cuts,cmap=cmap)
         for cut in [1,2]:
             a.axvline(cut,color=ink,ls="--",lw=.65)
-    scale(fig,[.077,.095,.379,.015],cmap,cuts,[-.16,-.08,0,.08,.16],r"Anti-plane displacement $u$")
+    scale(fig,[.077,.095,.379,.015],cmap,cuts,[-.16,-.08,0,.08,.16],r"Antiplane displacement")
     a=ax(fig,[.601,.67,.358,.25],"d","Equilibrated force residual",True)
     b=ax(fig,[.601,.268,.358,.25],"e","Full strain error",True)
     handles=[]
@@ -6587,8 +6587,8 @@ def fields():
         g.axhline(1e-6,color=gray,lw=.8,ls=":",zorder=0)
         g.set_xlabel("Interface updates",labelpad=1.4)
     b.text(14,.088,"0.0395",ha="center",color=rust,size=8.4,gid="data-label-strain")
-    a.set_ylabel(r"$\|v\| \,/\, \|R^\mathsf{T} f\|$",labelpad=2)
-    b.set_ylabel(r"$\|d\| \,/\, \|R^\mathsf{T} f\|$",labelpad=2)
+    a.set_ylabel(r"Relative residual",labelpad=2)
+    b.set_ylabel(r"Relative strain error",labelpad=2)
     key(fig,handles,.117,2,.779,8.6,1.05)
     finish(fig,"strips")
 
@@ -6603,7 +6603,7 @@ def cost():
         a.fill_between(n,scores.min(0),scores.max(0),color=c,alpha=.2,lw=0)
         h,=a.plot(n,np.median(scores,axis=0),lw=1.25,c=c,marker=m,ms=4,mfc="white",label=label)
         handles.append(h)
-    a.set(xticks=n,ylim=(.013,4.2),xlabel="Middle strip intervals, $n$")
+    a.set(xticks=n,ylim=(.013,4.2),xlabel="Middle strip intervals")
     a.set_yticks([.02,.05,.1,.25,.5,1,2],["2%","5%","10%","25%","50%","100%","200%"])
     a.set_ylabel("Median relative strain error",labelpad=3)
     a.axhline(1,ls=":",lw=.86,color=gray)
@@ -6685,7 +6685,7 @@ def mode_figure():
     for k,c,m,lab in [("allTests",blue,"o","Unrestricted tests"),("clamped",rust,"s","Zero end traces")]:
         p,=a.plot(n,[j[k][0] for j in rows],lw=1.35,c=c,marker=m,ms=3.5,mec=c,mfc="white",label=lab)
         handles.append(p)
-    a.set(xlabel="Axial cells, $N$",ylabel="Projected / original norm",ylim=(7e-4,1.1))
+    a.set(xlabel="Axial cells",ylabel="Projection norm ratio",ylim=(7e-4,1.1))
     a.set_xticks([2,4,8,16,32,64],["2","4","8","16","32","64"])
     a.set_yticks([1e-3,1e-2,1e-1,1])
     key(fig,handles,.035,2,.277,8.2,1.15)
@@ -6695,7 +6695,7 @@ def mode_figure():
         handles.append(p)
     b.axhline(1/16,lw=.95,c=gray,ls="--")
     b.text(39,.035,r"Lower bound for $t=1/8$",ha="center",color=gray,size=8.2)
-    b.set(xlabel="Axial cells, $N$",ylabel="Transferred / original norm",ylim=(7e-4,1.1))
+    b.set(xlabel="Axial cells",ylabel="Transfer norm ratio",ylim=(7e-4,1.1))
     b.set_yticks([1e-3,1e-2,1e-1,1])
     b.set(xticks=[2,16,32,48,64,79])
     key(fig,handles,.035,2,.771,8.2,1.0)
@@ -6737,8 +6737,8 @@ def tube_figure():
             a.plot(radius*np.cos(t),radius*np.sin(t),lw=.65,ls="--" if radius==2 else "-",
                    color="white" if radius==2 else ink)
         a.text(.40,.22,r"$z=2$",ha="center",fontsize=7.3,color=gray)
-    scale(fig,[.111,.537,.475,.016],C,levels,[0,6,12,18,24],r"Displacement magnitude   $10^3\,\|u\|_2$")
-    scale(fig,[.726,.537,.22,.016],D,err,[0,.06,.12,.18],r"$10^3\,\|u-u_\mathrm{FE}\|_2$")
+    scale(fig,[.111,.537,.475,.016],C,levels,[0,6,12,18,24],r"Displacement magnitude")
+    scale(fig,[.726,.537,.22,.016],D,err,[0,.06,.12,.18],r"Difference magnitude")
     ref=load("quad_results")["runs"]
     a=ax(fig,[.097,.166,.355,.214],"d","Fixed-point residual",True,y=1.088)
     b=ax(fig,[.598,.166,.355,.214],"e","Interface displacement error",True,y=1.088)
@@ -6753,11 +6753,11 @@ def tube_figure():
         g.set(xlim=(-2,123),xticks=np.arange(0,121,20))
         g.set_xlabel("Interface updates",labelpad=1.7)
     a.set(ylim=(2e-8,8),yticks=[1e-7,1e-5,1e-3,1e-1,1e1])
-    a.set_ylabel(r"$\|T(x)-x\|_2\,/\,\|x_*\|_2$",labelpad=1.7)
+    a.set_ylabel(r"Relative residual",labelpad=1.7)
     a.axhline(1.e-7,color=gray,lw=.75,ls=":",zorder=0)
     b.set(ylim=(.009,1.65),yticks=[.01,.03,.1,.3,1])
     b.set_yticklabels(["1%","3%","10%","30%","100%"])
-    b.set_ylabel(r"$\|x-x_*\|_2\,/\,\|x_*\|_2$",labelpad=1.7)
+    b.set_ylabel(r"Relative trace error",labelpad=1.7)
     b.text(76,.034,"2.09% at both exits",ha="center",size=8.3,color=ink)
     key(fig,handles,.037,2)
     finish(fig,"tube")
@@ -7109,11 +7109,11 @@ for law,c,m,label in [("none",rust,"s",r"$t=0$"),("quadratic",gold,"D",r"$t=1/N^
     handles.append(line)
 for g in [a,b]:
     g.set_xscale("log",base=2)
-    g.set(xlabel="Cells per direction, $N$",xlim=(3.5,109))
+    g.set(xlabel="Cells per direction",xlim=(3.5,109))
     g.set_xticks([4,8,16,32,64,96],["4","8","16","32","64","96"])
-a.set(ylabel=r"Minimum norm ratio, $\beta_t$",ylim=(4e-5,.6))
+a.set(ylabel=r"Minimum norm ratio",ylim=(4e-5,.6))
 a.set_yticks([1e-4,1e-3,1e-2,1e-1])
-b.set(ylabel=r"$\beta_t\,/\,[t+(1-t)/N^2]$",ylim=(.51,1.055),yticks=[.55,.65,.75,.85,.95,1.05])
+b.set(ylabel=r"Scaled norm ratio",ylim=(.51,1.055),yticks=[.55,.65,.75,.85,.95,1.05])
 key(fig,handles,.06,4,sz=9.3,space=2.15)
 finish(fig,"rates")
 ```
@@ -7609,7 +7609,7 @@ for p,(tag,label,c,m) in enumerate([("cross","All cells",rust,"s"),("half","Left
     k,=curve.plot([r["n"] for r in rows],[r["beta"] for r in rows],
                   lw=1.3,c=c,marker=m,mec=c,mfc="white",ms=4.6,label=label)
     guide.append(k)
-curve.set(ylim=(.00085,.83),xticks=[4,8,12,16,20],xlabel="Cells per direction, $N$",ylabel=r"Minimum ratio, $\beta$")
+curve.set(ylim=(.00085,.83),xticks=[4,8,12,16,20],xlabel="Cells per direction",ylabel=r"Minimum ratio")
 curve.set_yticks([1.e-3,.01,.1])
 key(fig,guide,.038,4,sz=8.75,space=1.85)
 finish(fig,"patterns")
