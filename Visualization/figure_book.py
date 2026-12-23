@@ -16,7 +16,7 @@ import pymupdf as pdf
 ROOT = Path(__file__).resolve().parents[1]
 LIST = ROOT / "Visualization/plates.txt"
 TARGET = ROOT / "docs/FigureBook.pdf"
-REV = "f439fa721991335fe57ef109201ada2f8a027197"
+REV = "b792d6ca286f1efd8a5d33a63ec4b6fa309f7767"
 HOME = "https://github.com/cyhcyh070126-bot/Lean-DDM"
 W, M = 960, 45
 BLACK, TEAL, INK = (0, 0, 0), (0, .34, .39), (.16, .24, .29)
@@ -141,13 +141,13 @@ def contents(page, rows, groups):
                 y += 41
                 label(page, x, y, r.section, 20, TEAL, True, limit=412)
                 y += 6
-            y += 22
+            y += 21
             label(page, x, y, f"{i+1:02}", 13.5, TEAL)
             label(page, x + 30, y, r.title, 15.6, limit=384)
             link(page, pdf.Rect(x, y-16, x+412, y+4), i+1)
         assert y < page.rect.height - 70
     rule(page, page.rect.height - 56)
-    label(page, M, page.rect.height - 29, "Plates 58 to 63 compare straight and row-dependent cuts, derive the resistance rule and test a cubic reaction.", 15, INK)
+    label(page, M, page.rect.height - 29, "Plates 58 to 64 compare straight and graded cuts and measure how far the boundary must move between rows.", 15, INK)
 
 
 def build(rows, digest):
