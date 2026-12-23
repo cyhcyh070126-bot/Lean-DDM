@@ -107,7 +107,7 @@ These are energy limits. The dual representatives still require the rigid adjust
 
 ```math
 \begin{gathered}K=\sum_i\left[(Kx_i)(Ka_i^\star)^T+(Ky_i)(Kb_i^\star)^T\right],
-\\[2pt]
+\\[0.95em]
 C_s=\max\left\{1,\sum_i[Q(a_i^\star)Q(x_i)+Q(b_i^\star)Q(y_i)]\right\}.\end{gathered}
 ```
 

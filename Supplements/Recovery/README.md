@@ -46,7 +46,7 @@ Suppose the only observation is $y=Tx+e$, with $`\|x\|_B\le1`$ and $`\|e\|_A\le\
 \min_D\ \sup_{\|x\|_B\le1,\ \|e\|_A\le\delta}
   \|D(Tx+e)-x\|_B
 =\begin{cases}
-1 & \beta\le\delta,\\[0pt]
+1 & \beta\le\delta,\\[0.55em]
 \delta/\beta & \beta>\delta.
 \end{cases}
 ```

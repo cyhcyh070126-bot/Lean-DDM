@@ -113,7 +113,7 @@ Let $z$ be the exact trace, $`k_i^*`$ the exact strains and $`p_i^*`$ the exact 
 
 ```math
 \begin{gathered}g_i=\sigma_i(k_i)-p_i,\qquad
-v=x+\sum_i B_i^Tp_i-f,\\[2pt]
+v=x+\sum_i B_i^Tp_i-f,\\[0.95em]
 J=\sum_i\frac{\|g_i\|^2}{\alpha_i},\quad V=\|v\|^2,\quad U=V+J.\end{gathered}
 ```
 
@@ -234,7 +234,7 @@ G_i^T r_i=0,\qquad \sum_i B_i^T r_i=\mu e,\qquad
 Indeed, $`2\mu\|e\|^2=2\sum_i (G_i b_i+B_i e)^T r_i`$ and this sum is at most $`H(e,b)+\mu\|e\|^2`$. This proves the lower bound (`lift_visible`). The test requires no nonlinear reference solve. For the exact equilibrium response, the work identity and strong monotonicity now give
 
 ```math
-\begin{gathered}\mu\|x-z\|^2\le (x-z)^T(D(x)-D(z)),\\[2pt]
+\begin{gathered}\mu\|x-z\|^2\le (x-z)^T(D(x)-D(z)),\\[0.7em]
 \|D(x)-D(z)\|^2\le\kappa (x-z)^T(D(x)-D(z)).\end{gathered}
 ```
 

@@ -42,7 +42,7 @@ For any $\delta\geq 0$, `TraceMetric.transfer` gives the equivalence
 ```math
 \begin{aligned}
 \|Re\|^2 &\leq \|Rr-Bz\|^2+\delta^2
-\quad\text{for every } z\in\mathcal K_j(B,Rr)\\[0pt]
+\quad\text{for every } z\in\mathcal K_j(B,Rr)\\[0.7em]
 &\Longleftrightarrow\quad
 |\langle Ce,Cw\rangle|\leq\delta\|Rw\|
 \quad\text{for every }w\in W.
@@ -72,12 +72,12 @@ The Lean fields use two sequences indexed from the two exterior boundaries. The 
 
 Choose any nonzero pair $b=(u,v)$ and put $r=Pb$. The load restriction applies to $r$ rather than the original physical force vector. Write the trial step as $a=Lt$ and define
 
-$$
+```math
 \begin{aligned}
-S&=u^2+v^2,& H&=\sum_{j=1}^{m}j^2-k^2,\\
+S&=u^2+v^2,& H&=\sum_{j=1}^{m}j^2-k^2,\\[0.95em]
 G&=LS-2kuv,& D&=(Lu-kv)^2+(Lv-ku)^2.
 \end{aligned}
-$$
+```
 
 The two trace entries contribute $S-2Gt+Dt^2$. Each retained off-trace row contributes a term $j^2 S t^2$ for its pair of orientations. The resulting objectives and minimizers are
 

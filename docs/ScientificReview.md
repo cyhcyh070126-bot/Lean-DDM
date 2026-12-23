@@ -52,8 +52,8 @@ Let $D\succeq 0$, $A\preceq\Lambda N$, $\Lambda\ge1$, $\eta\ge0$ and $\omega>0$.
 ```math
 \begin{aligned}
 Q_A(e-\omega v)
- &=Q_A(e)-2\omega v^\top N(v-t)+\omega^2 Q_A(v)\\[0pt]
- &\le Q_A(e)-\omega[2(1-\eta)-\omega\Lambda]Q_N(v),\\[0pt]
+ &=Q_A(e)-2\omega v^\top N(v-t)+\omega^2 Q_A(v)\\[0.7em]
+ &\le Q_A(e)-\omega[2(1-\eta)-\omega\Lambda]Q_N(v),\\[0.7em]
 Q_A(e)&\le Q_N(v-t)\le(1+\eta)^2Q_N(v).
 \end{aligned}
 ```

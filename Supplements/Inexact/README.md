@@ -45,8 +45,8 @@ Compute three scalars
 
 ```math
 \begin{aligned}
-A &=2i^Tp-Q_M(i)+Q_W(h),\\[0pt]
-H &=2j^Tq-Q_M(j)+Q_W(l),\\[0pt]
+A &=2i^Tp-Q_M(i)+Q_W(h),\\[0.7em]
+H &=2j^Tq-Q_M(j)+Q_W(l),\\[0.7em]
 F &=i^Tq+j^Tp-i^TMj+h^TWl.
 \end{aligned}
 ```
@@ -106,8 +106,8 @@ Thus the full interval nests. `decision_monotone` proves that a certified accept
 Exact line minimization alone need not give nested intervals. Consider one patch with no active jump constraint. For $m\ge2$ put
 
 ```math
-\begin{gathered}K=M=\mathrm{diag}(2,m^2),\quad W=P=I,\\[2pt]
-B=0,\quad g=0,\quad C=1,\\[2pt]
+\begin{gathered}K=M=\mathrm{diag}(2,m^2),\quad W=P=I,\\[0.7em]
+B=0,\quad g=0,\quad C=1,\\[0.7em]
 p=q=f=\ell=(m,1)^T,\quad w=a=0.\end{gathered}
 ```
 
@@ -183,7 +183,7 @@ Let $R$ copy shared coordinates and $K_g=R^TKR$. The columns of $U,V$ select glo
 
 ```math
 \begin{gathered}S^TMS\preceq 32K_g,\quad W=\frac{\mathrm{diag}(M)}{256},
-\\ W\preceq M\preceq 1024W,\quad P^TKP\preceq2M\preceq2048W.\end{gathered}
+\\[0.95em] W\preceq M\preceq 1024W,\quad P^TKP\preceq2M\preceq2048W.\end{gathered}
 ```
 
 Here $\mathrm{diag}(M)$ retains only the diagonal. Flipping the second block's sign transforms $P^TKP$ into $2M-P^TKP$. The element strain formula with positive moduli gives $K\succeq0$. The chosen constants are sufficient. This small dense verification uses a global comparison and makes no assertion about affordable bounds on other meshes.

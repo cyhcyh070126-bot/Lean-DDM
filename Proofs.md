@@ -15,10 +15,10 @@ The Poisson example compares three subdomain iterations on a common mesh. The de
 Solve $-\Delta u=f$ on $[0,2]\times[0,1]$ with zero Dirichlet data on every side. We choose $f=-\Delta u_{\mathrm{ex}}$ from the smooth solution
 
 ```math
-u_{\mathrm{ex}}(x,y)=
-\sin(\pi x/2)\big[\sin(\pi y)+0.22\sin(2\pi y)\big]
-+0.16\sin(\pi x)\sin(\pi y).
+u_{\mathrm{ex}}(x,y)=\sin(\pi x/2)\big[\sin(\pi y)+0.22\sin(2\pi y)\big]+0.16\sin(\pi x)\sin(\pi y).
 ```
+
+The same mesh and load serve as the reference for all three decompositions.
 
 ![Geometry, full P1 mesh, global FEM solution and elementwise flux magnitude](assets/readme/reference.png)
 
@@ -57,15 +57,15 @@ Outside the overlap we use the available field. Inside it the local solutions ca
 
 ### Dirichlet–Neumann reduces the interface imbalance
 
-Cut at $x=1$. Each side receives half the interface load. After eliminating the interior nodes, write the two outward reactions as $D\lambda-g_L$ and $N\lambda-g_R$. Put $S=D+N$ and $g=g_L+g_R$. Balancing the reactions gives $S\lambda=g$.
+Cut at $x=1$. Each side receives half the interface load. After eliminating the interior nodes, write the two outward reactions as $D\lambda-g_L$ and $N\lambda-g_R$. Put $S=D+N$ and $g=g_L+g_R$. Balancing the reactions gives $S\lambda=g$. The relaxed update is
 
 ```math
 \lambda_{k+1}=\lambda_k+\omega N^{-1}(g-S\lambda_k).
 ```
 
-![Reconstructed fields at two updates, the common trace and the signed residual at the interface nodes](assets/readme/transmission.png)
+**Figure 4.** Both subdomains use the same updated trace to recover a continuous field in (a) and (b). In (c) and (d), the trace approaches its limit as the signed nodal reaction residual per unit mesh spacing tends to zero.
 
-**Figure 4.** (a, b) Both subdomains are solved at the same updated trace to recover one continuous finite element field. (c, d) The interface trace approaches its limit as the imbalance per unit mesh spacing tends to zero. The quantity in (d) is a scaled nodal reaction residual.
+![Reconstructed fields at two updates, the common trace and the signed residual at the interface nodes](assets/readme/transmission.png)
 
 For both nonoverlapping methods we recover interior values with the original load. The difference of two such solutions with identical interior loads is a discrete harmonic extension. With $K$ the global free-node stiffness and $`\lambda_*`$ the reference trace, [Schur energy splitting](DDM/Schur.lean#L38) and [harmonic extension](DDM/Schur.lean#L46) give
 
@@ -79,11 +79,11 @@ For both nonoverlapping methods we recover interior values with the original loa
 For sequential Robin exchange set $\tau=ph$. From the current right trace we solve first for a left trace $\ell$, then for the next right trace. We reconstruct both interiors at $\lambda_{k+1}$ for the comparison.
 
 ```math
-\begin{aligned}
-(D+\tau I)\ell &=g+(\tau I-N)\lambda_k,\\[0pt]
-(N+\tau I)\lambda_{k+1} &=g+(\tau I-D)\ell.
-\end{aligned}
+\begin{aligned} (D+\tau I)\ell &=g+(\tau I-N)\lambda_k,\\[0.7em]
+(N+\tau I)\lambda_{k+1} &=g+(\tau I-D)\ell. \end{aligned}
 ```
+
+The modal predictions describe the trace. We compare them with the maximum error over the full mesh.
 
 ![Modal trace predictions against measured traces, and maximum error in each reconstructed field](assets/readme/rates.png)
 
@@ -254,8 +254,8 @@ Take $L=2$, $H=\pi$, $a=1+d$, $b=1-d$ and zero exterior values. With initial tra
 
 ```math
 \begin{aligned}
-r_m&=\frac{\sinh(m(1-d))}{\sinh(m(1+d))},\\[0pt]
-U_n(x,y)&=r_m^{2n}\frac{\sinh(mx)}{\sinh(ma)}\sin(my),\\[0pt]
+r_m&=\frac{\sinh(m(1-d))}{\sinh(m(1+d))},\\[0.95em]
+U_n(x,y)&=r_m^{2n}\frac{\sinh(mx)}{\sinh(ma)}\sin(my),\\[0.95em]
 V_n(x,y)&=r_m^{2n+1}\frac{\sinh(m(2-x))}{\sinh(ma)}\sin(my).
 \end{aligned}
 ```
@@ -541,7 +541,7 @@ The current DeepONet predicts a reaction. A model that also supplies the interio
 
 ```math
 \begin{aligned}
-S&=D-B^\top A^{-1}B, & p&=AU+Bt-f,\\[0pt]
+S&=D-B^\top A^{-1}B, & p&=AU+Bt-f,\\[0.7em]
 q&=B^\top U+Dt-g, & r&=q-B^\top A^{-1}p=St-(g-B^\top A^{-1}f).
 \end{aligned}
 ```
@@ -576,7 +576,7 @@ Choose weights $w_i>0$, a damping $a>0$ and $0\le q<1$. Check once that $\sum_j|
 
 ```math
 x_{n+1}=\begin{cases}
-y_n & s(y_n)\le\theta s(x_n),\\[0pt]
+y_n & s(y_n)\le\theta s(x_n),\\[0.55em]
 x_n-aR(x_n) & \text{otherwise}.
 \end{cases}
 ```
@@ -686,7 +686,7 @@ For each piece $i$, let $R_i$ map a shared trace $x$ to local coordinates. Scatt
 
 ```math
 \begin{gathered}K_i=\begin{pmatrix}A_i&B_i\\B_i^\top&D_i\end{pmatrix},
-\quad A_i\succ0,\quad K_i\succeq0,\\[2pt]
+\quad A_i\succ0,\quad K_i\succeq0,\\[0.95em]
 S_i=D_i-B_i^\top A_i^{-1}B_i,\quad c_i=g_i-B_i^\top A_i^{-1}f_i .\end{gathered}
 ```
 
@@ -701,7 +701,7 @@ Solve the first row for $v_i$ while retaining $p_i$. Substitution into the secon
 
 ```math
 \begin{aligned}
-S&=\sum_i R_i^\top S_i R_i,\quad c=\sum_i R_i^\top c_i,\quad H_i=B_iR_i,\\[0pt]
+S&=\sum_i R_i^\top S_i R_i,\quad c=\sum_i R_i^\top c_i,\quad H_i=B_iR_i,\\[0.95em]
 d(p)&=\sum_i H_i^\top A_i^{-1}p_i,\qquad
 \boxed{q-d(p)=Sy-c.}
 \end{aligned}
@@ -725,9 +725,9 @@ Sz=0\ \Longleftrightarrow\ \forall i,\ S_iR_i z=0
 With $Q_M(w)=w^\top M w$, define $E^2$ as the sum of the local $K_i$ quadratic forms on $(v_i-u_i,R_i(y-x))$. Completing each square gives
 
 ```math
-\begin{gathered}a(p)=\sum_i Q_{A_i^{-1}}(p_i),\\[2pt]
+\begin{gathered}a(p)=\sum_i Q_{A_i^{-1}}(p_i),\\[0.95em]
 \boxed{E^2=a(p)+Q_S(y-x)=a(p)+w^\top(q-d(p))}
-\\\text{for any }w\text{ satisfying }Sw=q-d(p).\end{gathered}
+\\[0.95em]\text{for any }w\text{ satisfying }Sw=q-d(p).\end{gathered}
 ```
 
 The last equality uses symmetry and $S(y-x)=q-d(p)$. It is independent of the chosen correction even for singular $S$. In that case the energy cannot detect a surviving mode. For $S\succ0$, the interface term is $Q_{S^{-1}}(q-d(p))$. Evaluating this identity directly can cost another interface solve.
@@ -738,7 +738,7 @@ For $S\succ0$, fix any equilibrium and positive numbers $r,s$. Put $C=\sum_i H_i
 
 ```math
 \begin{aligned}
-&\text{Before solving} && S-rC-sI\succeq0,\\[0pt]
+&\text{Before solving} && S-rC-sI\succeq0,\\[0.7em]
 &\text{For every trial field} && E^2\le (1+1/r)\,a(p)+\|q\|_2^2/s.
 \end{aligned}
 ```
@@ -748,7 +748,7 @@ For $S\succ0$, fix any equilibrium and positive numbers $r,s$. Put $C=\sum_i H_i
 ```math
 \begin{aligned}
 (1+1/r)a(p)+\|q\|_2^2/s-E^2
-&=\frac{1}{r}\sum_i Q_{A_i^{-1}}(p_i+rH_i e)\\[0pt]
+&=\frac{1}{r}\sum_i Q_{A_i^{-1}}(p_i+rH_i e)\\[0.95em]
 &\quad+\frac{1}{s}\|q-se\|_2^2+Q_{S-rC-sI}(e).
 \end{aligned}
 ```
@@ -769,7 +769,7 @@ Clamp both ends of six springs of stiffness two. Group consecutive pairs into th
 
 ```math
 \begin{gathered}K_i=\begin{pmatrix}4&-2&-2\\-2&2&0\\-2&0&2\end{pmatrix},
-\\ R_1z=(0,a),\ R_2z=(a,b),\ R_3z=(b,0),\quad z=(a,b).\end{gathered}
+\\[0.95em] R_1z=(0,a),\ R_2z=(a,b),\ R_3z=(b,0),\quad z=(a,b).\end{gathered}
 ```
 
 Every $K_i$ admits a translation. All three contributions to $S$ have rank one. Their sum has eigenvalues 1 and 3.
@@ -883,7 +883,7 @@ For $r>0$ set $F_i=R_i^\top D_i R_i$. Work with the uncondensed blocks
 
 ```math
 \begin{gathered}
-G_i=\begin{pmatrix}(1+r)A_i&(1+r)H_i\\(1+r)H_i^\top&F_i\end{pmatrix},\\[0pt]
+G_i=\begin{pmatrix}(1+r)A_i&(1+r)H_i\\(1+r)H_i^\top&F_i\end{pmatrix},\\[0.95em]
 S-rC\succeq sI\quad\Longleftrightarrow\quad
 \sum_i Q_{G_i}\left(\binom{u_i}{z}\right)\ge s\|z\|_2^2\quad\forall u,z .
 \end{gathered}
@@ -1119,11 +1119,11 @@ This bound survives refinement whenever $K$ stays bounded. A fixed physical patc
 **Matching every node can still lose an entire mode in the limit.** Two P2 surface meshes can share the locations of every vertex and edge midpoint while using opposite diagonals. The [cell calculation and assembled proof](Supplements/Refinement/README.md#opposite-diagonals-on-matching-nodes) give a two-sided estimate on an $N$ by $N$ rectangular array with zero traces at the two horizontal ends. Write $\beta_t$ for the smallest transmitted-to-original $L^2$ norm ratio when a fraction $t$ of the nodal copy is mixed with the variational projection.
 
 ```math
-\frac{t}{2}+\frac{1-t}{160N^2}
-\;\le\;\beta_t\;\le\;
-\sqrt{8t^2+\frac{576000(1-t)^2}{N^4}},
-\qquad N\ge3,\quad 0\le t\le1.
+\frac{t}{2}+\frac{1-t}{160N^2}\;\le\;\beta_t\;\le\;
+\sqrt{8t^2+\frac{576000(1-t)^2}{N^4}},\qquad N\ge3,\quad 0\le t\le1.
 ```
+
+The two contributions have different scales. The following comparison separates the effect of refinement from that of the fixed share.
 
 ![Minimum transmitted norm on opposite quadratic meshes and the same ratios divided by the two contributing scales](Supplements/Refinement/rates.svg)
 
@@ -1141,7 +1141,7 @@ For [centered material increments](Supplements/Refinement/README.md#constitutive
 
 ```math
 \begin{gathered}\|e_{\mathrm{trace}}\|\le \|e_{\mathrm{strain}}\|\le \frac{\|v\|+\|g\|}{m-r},
-\\[2pt]
+\\[0.95em]
 (m+c)\|g\|\le(c-r)\|v\|
 \ \Longrightarrow\enspace
 \|e_{\mathrm{trace}}^{+}\|\le \frac{c}{m}\|e_{\mathrm{trace}}\|.\end{gathered}
@@ -1211,7 +1211,7 @@ Write the energy on the intermediate space as a real SPD matrix $A$. Let $P$ inj
 
 ```math
 \begin{aligned}
-M_P&=(LA^{-1}L^\top)(P^\top A P),\\[0pt]
+M_P&=(LA^{-1}L^\top)(P^\top A P),\\[0.7em]
 M_D&=(Q^\top A Q)(B A^{-1}B^\top).
 \end{aligned}
 ```
@@ -2708,10 +2708,10 @@ With $\delta=d_D+d_Q$, `inexact_step` and `inexact_stop` imply
 
 ```math
 \begin{aligned}
-\|W-U_*\|_\infty &\le \tfrac12\|U-U_*\|_\infty+\delta,\\[0pt]
+\|W-U_*\|_\infty &\le \tfrac12\|U-U_*\|_\infty+\delta,\\[0.95em]
 \|U-W\|_\infty\le\tau\quad &\Longrightarrow\quad
 \begin{cases}
-\|W-U_*\|_\infty\le \tau+2\delta,\\[0pt]
+\|W-U_*\|_\infty\le \tau+2\delta,\\[0.75em]
 \|T-D_*\|_\infty\le d_D+2(\tau+\delta).
 \end{cases}
 \end{aligned}
@@ -5716,7 +5716,7 @@ Local functions on a patch $F$ correspond to increments supported on $F$ with su
 
 ```math
 (P_F x)_i = \begin{cases}
-x_i - |F|^{-1}\sum_{j\in F}x_j & i\in F,\\[0pt]
+x_i - |F|^{-1}\sum_{j\in F}x_j & i\in F,\\[0.75em]
 0 & i\notin F.
 \end{cases}
 ```
@@ -5729,8 +5729,8 @@ Set $S=P_{A\cup O}+P_{O\cup B}$, $L=\sum_A x_i$ and $R=\sum_B x_i$. Subtracting 
 
 ```math
 \begin{aligned}
-\langle x,Sx\rangle &= E(x)+E_O(x)-\frac{L^2+R^2}{p+k},\\[0pt]
-S_2x &= Sx+\frac{L-R}{2p}\,w,\\[0pt]
+\langle x,Sx\rangle &= E(x)+E_O(x)-\frac{L^2+R^2}{p+k},\\[0.95em]
+S_2x &= Sx+\frac{L-R}{2p}\,w,\\[0.95em]
 \langle x,S_2x\rangle &= \langle x,Sx\rangle+\frac{(L-R)^2}{2p}.
 \end{aligned}
 ```
@@ -5854,7 +5854,7 @@ The coarse correction replaces the increments in each core by their mean. On int
 Enlargement increases the projected energy because the local space grows. Summing the element energies on the enlarged patches counts each element at most $m$ times. This yields
 
 ```math
-\begin{gathered}E(x)\le\langle x,Tx\rangle\le(1+m)E(x),\\[2pt]
+\begin{gathered}E(x)\le\langle x,Tx\rangle\le(1+m)E(x),\\[0.95em]
 E\left(\left(I-\frac2{m+2}T\right)^j x\right)
 \le\left(\frac{m}{m+2}\right)^{2j}E(x).\end{gathered}
 ```
@@ -8207,7 +8207,7 @@ Take $A=\mathrm{diag}(D,N)$ with $D,N>0$, $P=(1,1)^\top$, $B=(1,-1)$, $L=(t,1-t)
 
 ```math
 \begin{aligned}
-m &= 1-(1-t)(D+N)/N,\\[0pt]
+m &= 1-(1-t)(D+N)/N,\\[0.95em]
 \lambda_P=\lambda_D
  &= 1+\frac{((D+N)t-D)^2}{DN}
   = 1+\frac ND m^2.

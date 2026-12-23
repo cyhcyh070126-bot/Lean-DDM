@@ -14,8 +14,8 @@ On an interval $[\ell,r]$ with $\ell<r$, prescribe a continuous source $f:\mathb
 
 ```math
 \begin{aligned}
-G(x)&=\int_0^x\int_0^s f(t)\,dt\,ds,\\[4pt]
-m&=\frac{g_r-G(r)-g_\ell+G(\ell)}{r-\ell},\\[4pt]
+G(x)&=\int_0^x\int_0^s f(t)\,dt\,ds,\\[0.95em]
+m&=\frac{g_r-G(r)-g_\ell+G(\ell)}{r-\ell},\\[0.95em]
 u(x)&=G(x)+g_\ell-G(\ell)+(x-\ell)m.
 \end{aligned}
 ```
@@ -28,7 +28,7 @@ Subtract two solutions with the same source. Their difference is affine. If only
 
 ```math
 \begin{gathered}
-q=\frac{b(L-a)}{a(L-b)},\\[4pt]
+q=\frac{b(L-a)}{a(L-b)},\\[0.95em]
 e_{n+1}=q e_n,\qquad e_n=q^n e_0.
 \end{gathered}
 ```
@@ -37,7 +37,7 @@ e_{n+1}=q e_n,\qquad e_n=q^n e_0.
 
 ```math
 \begin{gathered}
-e_{n+1}=[1-\omega(1+\rho)]e_n,\\[4pt]
+e_{n+1}=[1-\omega(1+\rho)]e_n,\\[0.95em]
 \lvert 1-\omega(1+\rho)\rvert<1
 \iff 0<\omega<\frac{2}{1+\rho}.
 \end{gathered}
@@ -69,7 +69,7 @@ For a bounded coercive bilinear form $a$, the Galerkin error is orthogonal to th
 
 ```math
 \begin{gathered}
-\|e\|^2=\|P_i e\|^2+\|(I-P_i)e\|^2,\\[4pt]
+\|e\|^2=\|P_i e\|^2+\|(I-P_i)e\|^2,\\[0.7em]
 S=(I-P_m)\cdots(I-P_1).
 \end{gathered}
 ```
@@ -93,10 +93,10 @@ Let $K$ be a real symmetric positive definite stiffness matrix. Write $u$ for th
 \begin{gathered}
 \begin{pmatrix}A&B\\ B^\top&D\end{pmatrix}
 \begin{pmatrix}u\\ \lambda\end{pmatrix}
-=\begin{pmatrix}f\\ g\end{pmatrix}\\[3pt]
-\Updownarrow\\[3pt]
+=\begin{pmatrix}f\\ g\end{pmatrix}\\[0.95em]
+\Updownarrow\\[0.95em]
 \begin{cases}
-u=A^{-1}(f-B\lambda),\\[2pt]
+u=A^{-1}(f-B\lambda),\\[0.55em]
 (D-B^\top A^{-1}B)\lambda=g-B^\top A^{-1}f.
 \end{cases}
 \end{gathered}
@@ -139,7 +139,7 @@ For the Laplace equation on $[0,L]\times[0,H]$, split the rectangle into two str
 
 ```math
 \begin{gathered}
-q=\frac{b(L-a)}{a(L-b)},\\[4pt]
+q=\frac{b(L-a)}{a(L-b)},\\[0.95em]
 E_{n+k}\leq\frac{q^k}{1-q}D_n,\quad k\geq 0.
 \end{gathered}
 ```

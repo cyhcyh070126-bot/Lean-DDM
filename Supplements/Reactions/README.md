@@ -73,7 +73,7 @@ p=\left[I-B_s^T(B_sB_s^T)^{-1}B_s\right]p_{\mathrm{raw}}.
 The displacement prediction $u$ need not be harmonic. With the current trace imposed by construction, compute
 
 ```math
-\begin{gathered}Nv=Nx+r(p)-f,\quad g=Gu+Tx-p,\\ V=Q_N(v),\quad J=Q_C(g),\quad U=V+J.\end{gathered}
+\begin{gathered}Nv=Nx+r(p)-f,\quad g=Gu+Tx-p,\\[0.7em] V=Q_N(v),\quad J=Q_C(g),\quad U=V+J.\end{gathered}
 ```
 
 Let $e=x-z$, $a=Gu+Tx-Lz$ and $d=p-Lz$. Both stresses are equilibrated. Subtract the two balance equations to obtain $N(v-e)=r(d)$. Virtual work therefore gives $a^TCd=e^TN(v-e)$. Expand $Q_C(a-d)$ and $Q_N(e+(v-e))$. The two cross terms cancel, giving the exact identity

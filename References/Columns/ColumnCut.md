@@ -17,31 +17,46 @@ u_i=u_l+\frac{X_i-X_l}{X_h-X_l}(u_h-u_l),
 \qquad l\le i\le h.
 ```
 
-[Extension](ColumnCut.lean#L601) proves the implication by summation. [Realization](ColumnCut.lean#L594) checks the flux of the affine candidate. With fixed exterior values, keep the left output through $m$ and the right output starting at $m+1$. Put $D=X_N$, $p=X_b$, $r=D-X_a$ and $C=X_a(D-p)$. For $b\le m<a$,
+[Extension](ColumnCut.lean#L601) proves the implication by summation. [Realization](ColumnCut.lean#L594) checks the flux of the affine candidate. With fixed exterior values, keep the left output through node $m$ and the right output from $m+1$ onward. Write $D=X_N$, $p=X_b$, $r=D-X_a$ and $C=X_a(D-p)$. For $b\le m<a$, one parallel update gives
 
 ```math
-\begin{aligned}
-(T_m u)_i &=
+(T_m u)_i =
 \begin{cases}
-(X_i/X_a)u_a & i\le m,\\[3pt]
-((D-X_i)/(D-p))u_b & i>m,
-\end{cases}\\[7pt]
-(T_m^2 u)_i &=
-\begin{cases}
-rX_i u_b/C & i\le m,\\[3pt]
-p(D-X_i)u_a/C & i>m.
+(X_i/X_a)u_a & i\le m,\\[0.6em]
+((D-X_i)/(D-p))u_b & i>m.
 \end{cases}
-\end{aligned}
 ```
 
-Only two entries of the input are read. The largest left coefficient occurs at $m$, the largest right coefficient at $m+1$. Setting both input traces to one attains the larger value. The Lean [two-step identity](ColumnCut.lean#L629) and [sharp bound](ColumnCut.lean#L650) quantify over all inputs bounded by one on the grid. One may take zero endpoint inputs since neither endpoint is read.
+At the second update, each subdomain uses the trace returned by the other. Substituting the values at $a$ and $b$ gives the [two-step identity](ColumnCut.lean#L629)
 
 ```math
-\begin{gathered}
-G(m)=\frac{\max\{rX_m,\ p(D-X_{m+1})\}}{C},
-\qquad Y=\frac{pD}{p+r},\\[5pt]
-m\ \text{is optimal}\ \Longleftrightarrow\ X_m\le Y\le X_{m+1}.
-\end{gathered}
+(T_m^2 u)_i =
+\begin{cases}
+rX_i u_b/C & i\le m,\\[0.6em]
+p(D-X_i)u_a/C & i>m.
+\end{cases}
+```
+
+The largest coefficient on the left occurs at $m$ and the largest on the right at $m+1$. Only the two input traces enter the result. Setting both to one attains the larger coefficient. The exterior endpoint inputs can be zero since neither is read.
+
+For inputs bounded by one on the grid, the [sharp bound](ColumnCut.lean#L650) gives the induced maximum norm after two updates.
+
+```math
+G(m)=\frac{\max\{rX_m,\;p(D-X_{m+1})\}}{C}.
+```
+
+Let $Y$ denote the resistance at which the two contributions balance. Then
+
+```math
+Y=\frac{pD}{p+r}.
+```
+
+The minimizing cuts are precisely the intervals that contain $Y$, including their endpoints.
+
+```math
+m\ \text{is optimal}
+\quad\Longleftrightarrow\quad
+X_m\le Y\le X_{m+1}.
 ```
 
 Moving the cut from $m$ to $m+1$ exchanges responsibility for exactly one node. At that node compare $rX_{m+1}$ with $p(D-X_{m+1})$. The first increases with the index, the second decreases. Below $Y$ the move strictly improves the gain. Above $Y$ it strictly worsens it. Equality gives a tie. Since $X_b<Y<X_a$, at least one legal bracket exists. See [existence](ColumnCut.lean#L697), [both directions](ColumnCut.lean#L714) and [attainment and global optimality](ColumnCut.lean#L775). Taking $X_i=i$ gives the [integer division rule](../TwoPass.md#a-direct-integer-formula).
@@ -52,28 +67,36 @@ Here $N=12$, $b=3$, $a=9$ and $X=(0,1,2,3,8,10,12,14,15,16,17,18,19)$. The targe
 
 ## A general column rule
 
-Let $I$ be a finite nonempty set of nodes with integer column labels $c_i$. A straight cut assigns each node to one patch. Let $P$ read only the trace in column $a$ and $Q$ read only the trace in column $b$. Neither local map depends on the cut. No linearity is needed. The verified [two-sweep identity](ColumnCut.lean#L126) is
+Let $I$ be a finite nonempty set of nodes with integer column labels $c_i$. A straight cut assigns each node to one patch. Let $P$ read only the trace in column $a$ and $Q$ read only the trace in column $b$. Neither local map depends on the cut. No linearity is needed. The first sweep selects the solution on each side of the cut.
 
 ```math
 (S_m u)_i=
 \begin{cases}
-P(u)_i & c_i\le m,\\[3pt]
-Q(u)_i & c_i>m,
+P(u)_i & c_i\le m,\\[0.6em]
+Q(u)_i & c_i>m.
 \end{cases}
-\qquad
+```
+
+Column $a$ always comes from the right and column $b$ from the left. The [two-sweep identity](ColumnCut.lean#L126) therefore has the form
+
+```math
 (S_m^2 u)_i=
 \begin{cases}
-P(Q(u))_i & c_i\le m,\\[3pt]
+P(Q(u))_i & c_i\le m,\\[0.6em]
 Q(P(u))_i & c_i>m.
 \end{cases}
 ```
 
-Indeed column $a$ always comes from the right and column $b$ from the left. Fix a reference field $z$ and a nonempty box $\ell\le u\le h$. Suppose both sets of absolute output errors are bounded at every site. Define
+Fix a reference field $z$ and a nonempty box $\ell\le u\le h$. For either composition $F$, write $F_i(u)$ for the output at node $i$. Suppose the following supremum is finite for each node and each order of composition.
 
 ```math
-L_i=\sup_{\ell\le u\le h}|P(Q(u))_i-z_i|,
-\qquad
-R_i=\sup_{\ell\le u\le h}|Q(P(u))_i-z_i|.
+E_i(F)=\sup_{\ell\le u\le h}\bigl|F_i(u)-z_i\bigr|.
+```
+
+The two terms in the sweep identity give the costs of retaining the left or the right solution at node $i$.
+
+```math
+L_i=E_i(P\circ Q),\quad R_i=E_i(Q\circ P).
 ```
 
 The [upper-bound equivalence](ColumnCut.lean#L500) shows that the worst full-field error is the maximum of the retained site costs. For each legal cut the two exchange columns guarantee nonempty sides on the rectangular grids used here. The Lean definition takes a single maximum of the joined vector and also covers empty sides.
@@ -123,10 +146,16 @@ The sufficient conditions used in Lean are explicit.
 
 **Comparison and existence.** If $\mathcal A(v)\le\mathcal A(w)$ and $v-w$ has positive maximum, choose a maximizer of smallest rank. The diagonal contribution is strictly positive or one positive edge reaches a smaller difference. The remaining contributions are nonnegative. This contradicts the residual inequality. [Comparison](ColumnCut.lean#L238) gives [uniqueness](ColumnCut.lean#L269). For existence, maximize the sum of coordinates over the compact set of subsolutions between the two barriers. A slack coordinate could be raised slightly by continuity. The upper barrier rules out slack at a coordinate already on the barrier. Increasing one component cannot increase any other residual. This gives a contradiction to maximality.
 
-Comparison makes each solution map order preserving. Each output lies between its values at the two corners, so for $F=P\circ Q$ or $Q\circ P$ its exact cost is
+Comparison makes each solution map order preserving. For either $F=P\circ Q$ or $F=Q\circ P$, evaluation at the two corners bounds every admissible output.
 
 ```math
-E_i(F)=\max\{z_i-F(\ell)_i,\ F(h)_i-z_i\}.
+F_i(\ell)\le F_i(u)\le F_i(h).
+```
+
+Since the box contains both corners, the larger endpoint deviation gives the exact nodal cost.
+
+```math
+E_i(F)=\max\!\{z_i-F_i(\ell),F_i(h)-z_i\}.
 ```
 
 [The bound](ColumnCut.lean#L146) and [attainment](ColumnCut.lean#L177) give an actual maximum. [The rectangular theorem](ColumnCut.lean#L421) accepts exact local maps and monotone trace loads. [The combined theorem](ColumnCut.lean#L443) constructs the maps under the homogeneous assumptions and proves the minimum over all legal straight cuts. Both dimensions are arbitrary positive integers. The theorem includes unequal edge weights.

@@ -22,7 +22,7 @@ For arbitrary linearizations and states with the same initial trace, define the 
 
 ```math
 \begin{aligned}
-r_F&=As-F(u), & r_G&=Bt-G(Ru),\\[4pt]
+r_F&=As-F(u), & r_G&=Bt-G(Ru),\\[0.7em]
 d_0&=RF(u)-G(Ru), & D&=BR-RA.
 \end{aligned}
 ```

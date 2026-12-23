@@ -14,8 +14,8 @@ The first question has a negative answer with only a uniform absolute error boun
 
 ```math
 \begin{gathered}K=\begin{pmatrix}4&-1&0\\-1&4&-1\\0&-1&4\end{pmatrix},
-\\ 4u_1-u_2=0,\quad 4u_2-u_1=t,
-\\ S(t)=(t/15,4t/15).\end{gathered}
+\\[0.95em] 4u_1-u_2=0,\quad 4u_2-u_1=t,
+\\[0.95em] S(t)=(t/15,4t/15).\end{gathered}
 ```
 
 [OverlapStencil](OverlapStencil.lean) proves positive definiteness and derives these two local systems from the rows of $K$. An independent [rational P1 assembly](comparison.py) checks the matrix and both local rows directly from the triangles. Geometry and element integration are outside the Lean statement.

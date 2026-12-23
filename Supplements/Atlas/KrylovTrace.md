@@ -37,7 +37,7 @@ Transfer nodes 1 and 4 carry the data needed from outside each patch. With $Rx=(
 \begin{aligned}
 F(a)&=\|r-A(ar)\|_2^2
 =2(1-3a/4)^2+2(a/2)^2
-=\frac8{13}+\frac{13}8(a-12/13)^2,\\[0pt]
+=\frac8{13}+\frac{13}8(a-12/13)^2,\\[0.95em]
 G(a)&=\|Rr-B(aRr)\|_2^2
 =2(1-3a/4)^2
 =\frac98(a-4/3)^2.

@@ -8,7 +8,7 @@ Suppose $x=u+v$, with $u,v$ in the ranges of orthogonal projections $P,Q$ and $`
 
 Let $r(y)=Ay-b$, $\hat r=r(y)+\delta$, and let $U,V$ hold input and observed residual differences. Output differences form $W=U+V$. Set $\ell=\hat r+Vc$ and $d=Vc-A(Uc)$. Substitution into $y^+=y+\hat r+Wc$ gives
 ```math
-\begin{gathered}r(y^+)=\ell+A\ell-\delta-d,\\[2pt]
+\begin{gathered}r(y^+)=\ell+A\ell-\delta-d,\\[0.7em]
 \|r(y^+)\|\le(1+M)\|\ell\|+\|\delta\|+\|d\|,\quad\|Av\|\le M\|v\|.\end{gathered}
 ```
 No column independence is required. When zero remainder is attainable every least-squares minimizer attains it. In that case exact balance holds iff $\delta+d=0$. See [Multisecant.lean](../DDM/Multisecant.lean).

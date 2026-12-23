@@ -9,8 +9,8 @@ $$Q_N(N^{-1}(P-D)y)\le\beta^2 Q_N(y)\quad\text{for all }y.$$
 Define
 
 ```math
-\begin{gathered}v=N^{-1}(Nx-b+r_D(a)+h),\\[2pt]
-s=N^{-1}[h-P(x-a)],\\[2pt]
+\begin{gathered}v=N^{-1}(Nx-b+r_D(a)+h),\\[0.7em]
+s=N^{-1}[h-P(x-a)],\\[0.7em]
 B=2[Q_N(s)+\beta^2Q_N(x-a)].\end{gathered}
 ```
 

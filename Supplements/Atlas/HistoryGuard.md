@@ -37,7 +37,7 @@ The estimate concerns the fixed discrete interface energy. Changing the material
 At a fixed trace and fixed sample combination, put $r=N^{-1}(Nx-b+h_0)$ with $h_0=Da-c+P(x-a)$, $u=N^{-1}(h-P(x-a))$, $B_0=\beta^2 Q_N(x-a)$ and $t=\eta^2<2$. Now $v=r+u$. Completing the square gives
 
 ```math
-\begin{gathered}(2-t)\big[2(Q_N(u)+B_0)-t Q_N(r+u)\big]\\[2pt]
+\begin{gathered}(2-t)\big[2(Q_N(u)+B_0)-t Q_N(r+u)\big]\\[0.7em]
 =Q_N((2-t)u-tr)+2(2-t)B_0-2tQ_N(r).\end{gathered}
 ```
 

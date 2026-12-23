@@ -68,8 +68,8 @@ For the local mass matrices $A_0,B_0,C_0$, [the cell split](#crossedcell-graph) 
 ```math
 \begin{aligned}
 v^\top C_0 w &= \frac{y(v_d-v_c)-x(v_a-v_b)}{60}
-             +(y-x)v^\top A_0 p,\\[0pt]
-p^\top A_0 p &=17/960,\\[0pt]
+             +(y-x)v^\top A_0 p,\\[0.95em]
+p^\top A_0 p &=17/960,\\[0.95em]
 w^\top B_0 w &=x^2/12+xy/30+y^2/12 .
 \end{aligned}
 ```
@@ -112,7 +112,7 @@ For any continuous test, including free-end tests, [Taper](#taper-graph) expands
 
 ```math
 \begin{aligned}
-720v^\top CQ&=\sum_{ij}\left[6w_i k_j v_b+6k_i w_j v_d+d_i d_j Z(v)\right],\\[0pt]
+720v^\top CQ&=\sum_{ij}\left[6w_i k_j v_b+6k_i w_j v_d+d_i d_j Z(v)\right],\\[0.95em]
 Z(v)&=3v_a-7v_b+15v_c-7v_d+4(v_e+v_f+v_g+v_h+v_o).
 \end{aligned}
 ```
@@ -237,7 +237,7 @@ The second assumption rules out a free zero-strain trace. It is a joint conditio
 ```math
 \begin{aligned}
 H_i&=-(G_i^\top G_i)^{-1}G_i^\top T_i,&
-D_i&=G_i H_i+T_i,\\[0pt]
+D_i&=G_i H_i+T_i,\\[0.95em]
 K_0&=\sum_i D_i^\top D_i,&
 R^\top K_0 R&=I,\qquad B_i=D_iR.
 \end{aligned}
@@ -280,7 +280,7 @@ An exact local displacement solves $G_i^\top \sigma_i(d_i)=0$. Let $`y_*`$ denot
 
 ```math
 \begin{aligned}
-e &= y-y_*, & v&=\sum_i B_i^\top p_i-f_0,\\[0pt]
+e &= y-y_*, & v&=\sum_i B_i^\top p_i-f_0,\\[0.95em]
 d &= (d_i(y,u_i)-d_i^*)_i, &
 g&=(\sigma_i(d_i(y,u_i))-p_i)_i,\qquad s=(p_i-\sigma_i(d_i^*))_i .
 \end{aligned}
@@ -313,8 +313,8 @@ For $r\le c<m$, accept a continuing step when
 Indeed $`\|v\|\le(m+r)\|d\|+\|g\|`$ gives $`\|g\|\le(c-r)\|d\|`$. This enlarges the centered radius to $c$ before the projection to the interface. Thus
 
 ```math
-\begin{gathered}(m-c)\|d\|\le\|v\|\le(m+c)\|e\|,\\[2pt]
-\|v-me\|\le c\|e\|,\\[2pt]
+\begin{gathered}(m-c)\|d\|\le\|v\|\le(m+c)\|e\|,\\[0.7em]
+\|v-me\|\le c\|e\|,\\[0.7em]
 \|e-v/m\|\le(c/m)\|e\|.\end{gathered}
 ```
 

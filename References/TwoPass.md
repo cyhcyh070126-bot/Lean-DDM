@@ -11,7 +11,7 @@ Let $E,F$ be the two spaces of retained unknowns, $U,V$ the two interface spaces
 ```math
 \begin{aligned}
 A&=\widetilde B_3^{(1)},&
-C&=(I+D_1 B_{33})^{-1}[D_1,\,-A_{34}],\\ B&=\widetilde B_1^{(2)},&
+C&=(I+D_1 B_{33})^{-1}[D_1,\,-A_{34}],\\[0.7em] B&=\widetilde B_1^{(2)},&
 D&=(I+D_2 B_{11})^{-1}[-A_{21},\,D_2].
 \end{aligned}
 ```
@@ -58,7 +58,7 @@ Take integer endpoints and unit spacing. Let $H$ have diagonal 2 and adjacent en
 ```math
 (Te)_j=
 \begin{cases}
-\dfrac{j}{a}e_a & 1\le j\le m,\\[4pt] \dfrac{L-j}{L-b}e_b & m<j<L.
+\dfrac{j}{a}e_a & 1\le j\le m,\\[0.75em] \dfrac{L-j}{L-b}e_b & m<j<L.
 \end{cases}
 ```
 
@@ -97,7 +97,7 @@ x=\frac{b(L-1)}{L-a+b},\qquad
 ```math
 (T_m^2 e)_j =
 \begin{cases}
-q\dfrac{j}{b} e_b & 1\le j\le m,\\[4pt] q\dfrac{L-j}{L-a} e_a & m<j<L.
+q\dfrac{j}{b} e_b & 1\le j\le m,\\[0.75em] q\dfrac{L-j}{L-a} e_a & m<j<L.
 \end{cases}
 ```
 

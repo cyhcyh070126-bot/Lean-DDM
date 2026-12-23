@@ -221,7 +221,7 @@ Fix $B\succ0$, $f=Ba$, $q>1$, and the entire prior $[B,q^2B]$ in real finite dim
 ```math
 \begin{aligned}
 \exists w\ \text{resolving }\delta
-&\iff t^2(1-q^{-2})f(a)\le\delta,\\[2pt]
+&\iff t^2(1-q^{-2})f(a)\le\delta,\\[0.7em]
 w\ \text{resolves }t^2(1-q^{-2})f(a)
 &\iff a\in\mathrm{span}\{w\}.
 \end{aligned}

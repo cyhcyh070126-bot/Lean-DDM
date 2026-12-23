@@ -73,8 +73,8 @@ Let $p,q$ be the interior and assembled trace residuals evaluated with the actua
 
 ```math
 \begin{aligned}
-\gamma&=1+r,\qquad \delta=2(1-r),\qquad B=\gamma+2\kappa,\\[0pt]
-t&=\frac{\sqrt{\kappa^2+2B^2}-\kappa}{B},\\[0pt]
+\gamma&=1+r,\qquad \delta=2(1-r),\qquad B=\gamma+2\kappa,\\[0.95em]
+t&=\frac{\sqrt{\kappa^2+2B^2}-\kappa}{B},\\[0.95em]
 \lambda(r,\kappa)&=\delta+3\kappa-\sqrt{\kappa^2+2B^2}.
 \end{aligned}
 ```
