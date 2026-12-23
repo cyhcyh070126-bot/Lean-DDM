@@ -1,4 +1,4 @@
-"""Run the complementary projection calculation with the same imports as the core."""
+"""Run the projection and reflected P1 calculations with the same imports as the core."""
 from pathlib import Path
 import argparse
 import csv
@@ -22,9 +22,14 @@ def inventory(code, graph):
             name = prefix + text.split()[1]
             named[name] = line
     records = {r["declaration"]: r for r in csv.DictReader(io.StringIO(graph))}
-    assert len(named) == 32 and named.keys() <= records.keys()
+    assert len(named) == 70 and named.keys() <= records.keys()
     edges = {k: set(records[k]["body_inputs"].split()) & named.keys() for k in named}
     for target, required in {
+        "stiffness_eq": ("leg_sum","right_triangle"),
+        "mirror_bddc": ("solve_and_average","mesh_ratio"),
+        "refinement_invariant": ("mirror_bddc","ratio_unique"),
+        "mesh_ratio": ("attained","fine_dimension","coarse_dimension"),
+        "average_solution": ("partial_unique","partial_solve"),
         "primal_dual": ("algebraic_multiplicity","dual_adjoint","adjoint_dimension"),
         "equal_multiplicity": ("zero_space","nonzero_multiplicity"),
         "unit_exception": ("unit_balance","semisimple"),
@@ -35,7 +40,7 @@ def inventory(code, graph):
         assert {"DualPrimal."+r for r in required} <= edges["DualPrimal."+target], target
     order = list(TopologicalSorter(edges).static_order())
     assert len(order) == len(named)
-    text = ["# Direct proof references for complementary projections", "",
+    text = ["# Direct proof references for complementary projections and vertex constraints", "",
             "Each row links to its Lean statement. Inputs are direct uses of other named theorems in the same file, extracted from proof terms. The [declaration table](spectral_graph.csv) also lists type references, definitions and imported names.", "",
             "| Lean theorem | Direct inputs |", "|---|---|"]
     def link(k):

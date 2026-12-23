@@ -398,6 +398,482 @@ theorem equal_norms [Nontrivial U] [Nontrivial W] (h : Function.LeftInverse L T)
     (complementary_bound (projection g) ((add_comm _ _).trans hc)
       ⟨T u,fun e => hu (h.injective (e.trans (map_zero T).symm)),congrArg T (h u)⟩)
 
+
+section P1
+
+/-- On either reflected square column zero is the interface. Column n is grounded. -/
+abbrev Grid (n : ℕ) := Fin n → Fin (n+1) → ℝ
+abbrev Edge (n : ℕ) := Fin (n+1) → ℝ
+abbrev Legs (n : ℕ) := Fin n × Fin n × Bool × Bool
+
+variable {n : ℕ}
+
+def nodal (u : Grid n) (i j : Fin (n+1)) : ℝ :=
+  if h : i.val < n then u ⟨i.val,h⟩ j else 0
+
+/-- For each square take bottom and top horizontal, then left and right vertical
+differences. The right angles are at the southwest and northeast vertices. -/
+def ends (k : Legs n) : (Fin (n+1) × Fin (n+1)) × (Fin (n+1) × Fin (n+1)) :=
+  let (i,j,vertical,high) := k
+  if vertical then
+    let x := if high then i.succ else i.castSucc
+    ((x,j.succ),(x,j.castSucc))
+  else
+    let y := if high then j.succ else j.castSucc
+    ((i.succ,y),(i.castSucc,y))
+
+def legs (n : ℕ) : Grid n →ₗ[ℝ] EuclideanSpace ℝ (Legs n) where
+  toFun u := WithLp.toLp 2 fun k =>
+    nodal u (ends k).1.1 (ends k).1.2 - nodal u (ends k).2.1 (ends k).2.2
+  map_add' u v := by
+    apply PiLp.ext
+    intro k
+    simp [nodal]
+    split_ifs <;> ring
+  map_smul' r u := by
+    apply PiLp.ext
+    intro k
+    simp [nodal]
+    split_ifs <;> ring
+
+/-- Element assembly in the doubled energy convention. -/
+theorem leg_sum (u v : Grid n) :
+    ⟪legs n u, legs n v⟫ = ∑ k, (legs n u) k * (legs n v) k := by
+  simp only [PiLp.inner_apply, Real.inner_apply]
+
+theorem right_triangle {h : ℝ} (hh : 0 < h) (dx dy ex ey : ℝ) :
+    (h^2/2) * ((dx/h)*(ex/h) + (dy/h)*(ey/h)) = (dx*ex + dy*ey)/2 := by
+  field_simp
+
+theorem legs_injective (n : ℕ) : Function.Injective (legs n) := by
+  apply LinearMap.ker_eq_bot.mp
+  apply LinearMap.ker_eq_bot'.mpr
+  intro u hu
+  funext r y
+  have step (i : Fin n) (j : Fin (n+1)) : nodal u i.succ j = nodal u i.castSucc j := by
+    have eq (s : Fin n) (b : Bool) := congrArg
+      (fun z : EuclideanSpace ℝ (Legs n) => z (i,s,false,b)) hu
+    induction j using Fin.lastCases with
+    | cast j => exact sub_eq_zero.mp (eq j false)
+    | last =>
+      have hn := i.isLt
+      let j : Fin n := ⟨n-1,by omega⟩
+      have hj : Fin.last n = j.succ := by apply Fin.ext; simp [j]; omega
+      rw [hj]
+      exact sub_eq_zero.mp (eq j true)
+  have const (i : Fin (n+1)) : nodal u i y = nodal u 0 y := by
+    induction i using Fin.induction with
+    | zero => rfl
+    | succ i ih => exact (step i y).trans ih
+  have h := (const r.castSucc).trans (const (Fin.last n)).symm
+  simpa [nodal, r.isLt] using h
+
+abbrev Cell (n : ℕ) := LinearMap.range (legs n)
+def gridEnergy (n : ℕ) : Grid n ≃ₗ[ℝ] Cell n := LinearEquiv.ofInjective (legs n) (legs_injective n)
+
+def side (n : ℕ) [NeZero n] : Cell n →ₗ[ℝ] Edge n :=
+  (LinearMap.proj (0 : Fin n)) ∘ₗ (gridEnergy n).symm.toLinearMap
+
+theorem side_onto (n : ℕ) [NeZero n] : Function.Surjective (side n) := by
+  intro z
+  refine ⟨gridEnergy n (fun _ => z), ?_⟩
+  simp [side]
+
+section
+variable {E Z : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [AddCommGroup Z] [Module ℝ Z]
+
+/-- The minimum-energy extension, constructed by eliminating the zero-trace space. -/
+def freeTrace (B : E →ₗ[ℝ] Z) (onto : Function.Surjective B) :
+    (LinearMap.ker B)ᗮ ≃ₗ[ℝ] Z := by
+  let K := LinearMap.ker B
+  apply LinearEquiv.ofBijective (B.domRestrict Kᗮ)
+  constructor
+  · apply LinearMap.ker_eq_bot.mp
+    apply LinearMap.ker_eq_bot'.mpr
+    intro x hx
+    have hz : (x : E) ∈ K ⊓ Kᗮ := ⟨hx,x.property⟩
+    rw [Submodule.inf_orthogonal_eq_bot] at hz
+    apply Subtype.ext
+    simpa using hz
+  · intro z
+    obtain ⟨x,hx⟩ := onto z
+    refine ⟨⟨x - K.starProjection x,Submodule.sub_starProjection_mem_orthogonal x⟩,?_⟩
+    change B (x - K.starProjection x) = z
+    have hz : B (K.starProjection x) = 0 := (K.orthogonalProjectionOnto x).property
+    rw [map_sub,hz,sub_zero,hx]
+
+theorem lifting_energy (B : E →ₗ[ℝ] Z) (onto : Function.Surjective B)
+    (z : Z) (x : E) (hx : B x = z) :
+    let u : E := (freeTrace B onto).symm z
+    ⟪x,x⟫ = ⟪u,u⟫ + ⟪x-u,x-u⟫ := by
+  let u : E := (freeTrace B onto).symm z
+  have hu : B u = z := (freeTrace B onto).apply_symm_apply z
+  have hz : x-u ∈ LinearMap.ker B := by rw [LinearMap.mem_ker,map_sub,hx,hu,sub_self]
+  have e := (Submodule.mem_orthogonal (LinearMap.ker B) u).mp
+    ((freeTrace B onto).symm z).property (x-u) hz
+  change ⟪x,x⟫ = ⟪u,u⟫ + ⟪x-u,x-u⟫
+  rw [inner_sub_left] at e
+  rw [inner_sub_left, inner_sub_right, inner_sub_right,real_inner_comm x u]
+  linarith
+
+end
+
+abbrev Harmonic (n : ℕ) [NeZero n] : Type := ↥((LinearMap.ker (side n))ᗮ)
+def traceIso (n : ℕ) [NeZero n] : Harmonic n ≃ₗ[ℝ] Edge n :=
+  freeTrace (side n) (side_onto n)
+
+theorem harmonic_dimension (n : ℕ) [NeZero n] : finrank ℝ (Harmonic n) = n+1 := by
+  rw [(traceIso n).finrank_eq,finrank_pi,Fintype.card_fin]
+
+def corners (n : ℕ) [NeZero n] : Harmonic n →ₗ[ℝ] (Bool → ℝ) where
+  toFun u b := traceIso n u (if b then Fin.last n else 0)
+  map_add' x y := by ext; simp
+  map_smul' r x := by ext; simp
+
+theorem corners_onto (n : ℕ) [NeZero n] : Function.Surjective (corners n) := by
+  intro z
+  refine ⟨(traceIso n).symm (fun i => z (decide (i = Fin.last n))),?_⟩
+  have nz : (0 : Fin (n+1)) ≠ Fin.last n := by
+    intro eq
+    exact NeZero.ne n (by simpa using (congrArg Fin.val eq).symm)
+  funext i
+  cases i <;> simp [corners,nz]
+
+abbrev Fine (n : ℕ) [NeZero n] :=
+  (corners n).ker
+
+abbrev perpSpace (F : Type) [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : Submodule ℝ F) : Submodule ℝ F := Dᗮ
+
+abbrev Primal (n : ℕ) [NeZero n] := perpSpace (Harmonic n) (Fine n)
+
+theorem splits_dim (F : Type) [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    [FiniteDimensional ℝ F] (D : Submodule ℝ F) :
+    finrank ℝ D + finrank ℝ (perpSpace F D) = finrank ℝ F :=
+  D.finrank_add_finrank_orthogonal
+
+def makePrimal (F : Type) [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    [FiniteDimensional ℝ F] (B : F →ₗ[ℝ] (Bool → ℝ)) (h : Function.Surjective B) :
+    (perpSpace F B.ker) ≃ₗ[ℝ] (Bool → ℝ) := freeTrace B h
+
+set_option maxHeartbeats 800000 in
+def coarseIso (n : ℕ) [NeZero n] : Primal n ≃ₗ[ℝ] (Bool → ℝ) :=
+  makePrimal (Harmonic n) (corners n) (corners_onto n)
+
+theorem coarse_dimension (n : ℕ) [NeZero n] : finrank ℝ (Primal n) = 2 := by
+  rw [(coarseIso n).finrank_eq,finrank_pi,Fintype.card_bool]
+
+theorem fine_dimension (n : ℕ) [NeZero n] : finrank ℝ (Fine n) + 1 = n := by
+  have eq := splits_dim (Harmonic n) (Fine n)
+  change finrank ℝ (Fine n) + finrank ℝ (Primal n) = _ at eq
+  rw [coarse_dimension,harmonic_dimension] at eq
+  omega
+
+end P1
+
+section BDDC
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E]
+
+/-- The partially assembled pair has only constraint values in common.
+The data are the assembled Schur operator applied to u and tested against
+weighted averaging. Both component products use the same unscaled form. -/
+def PartialSolve (D : Submodule ℝ E) (a b t : ℝ) (u x y : E) : Prop :=
+  x-y ∈ D ∧ ∀ v w : E, v-w ∈ D →
+    a * ⟪x,v⟫ + b * ⟪y,w⟫ = (a+b) * ⟪u,t • v + (1-t) • w⟫
+
+def localAnswer (D : Submodule ℝ E) (r : ℝ) (u : E) : E :=
+  (u - D.starProjection u) + r • D.starProjection u
+
+theorem star_mem (D : Submodule ℝ E) (u : E) : D.starProjection u ∈ D :=
+  (D.orthogonalProjectionOnto u).property
+
+theorem partial_solve (D : Submodule ℝ E) {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
+    (t : ℝ) (u : E) : PartialSolve D a b t u
+    (localAnswer D ((a+b)*t/a) u) (localAnswer D ((a+b)*(1-t)/b) u) := by
+  constructor
+  · unfold localAnswer
+    rw [add_sub_add_left_eq_sub]
+    exact D.sub_mem (D.smul_mem _ (star_mem D u)) (D.smul_mem _ (star_mem D u))
+  intro v w h
+  have hz := (Submodule.mem_orthogonal D _).mp
+    (Submodule.sub_starProjection_mem_orthogonal u) (v-w) h
+  rw [real_inner_comm, inner_sub_right, inner_sub_left, inner_sub_left] at hz
+  have e : ⟪u,v⟫ = ⟪D.starProjection u,v⟫ + (⟪u,w⟫ - ⟪D.starProjection u,w⟫) := by linarith
+  simp only [localAnswer,inner_add_left,inner_sub_left,real_inner_smul_left,
+    inner_add_right,real_inner_smul_right,e]
+  field_simp
+  ring
+
+omit [FiniteDimensional ℝ E] in
+theorem partial_unique {D : Submodule ℝ E} {a b t : ℝ}
+    (ha : 0 < a) (hb : 0 < b) {u x y x' y' : E}
+    (p : PartialSolve D a b t u x y) (q : PartialSolve D a b t u x' y') :
+    x = x' ∧ y = y' := by
+  have hz : x-x'-(y-y') ∈ D := by
+    rw [sub_sub_sub_comm]
+    exact D.sub_mem p.1 q.1
+  have e := (p.2 _ _ hz).trans (q.2 _ _ hz).symm
+  have z : a * ⟪x-x',x-x'⟫ + b * ⟪y-y',y-y'⟫ = 0 := by
+    rw [inner_sub_left,inner_sub_left (x := y)]
+    linarith
+  have hx := mul_nonneg ha.le (real_inner_self_nonneg (x := x-x'))
+  have hy := mul_nonneg hb.le (real_inner_self_nonneg (x := y-y'))
+  constructor
+  · by_contra h
+    have hpos := mul_pos ha (real_inner_self_pos.mpr (sub_ne_zero.mpr h))
+    linarith
+  · by_contra h
+    have hpos := mul_pos hb (real_inner_self_pos.mpr (sub_ne_zero.mpr h))
+    linarith
+
+def gain (a b t : ℝ) := (a+b) * (t^2/a + (1-t)^2/b)
+
+theorem gain_excess {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (t : ℝ) :
+    gain a b t = 1 + ((a+b)*t-a)^2/(a*b) := by
+  unfold gain
+  field_simp
+  ring
+
+theorem gain_ge {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (t : ℝ) : 1 ≤ gain a b t := by
+  rw [gain_excess ha hb]
+  exact le_add_of_nonneg_right (div_nonneg (sq_nonneg _) (mul_pos ha hb).le)
+
+theorem exact_weight {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (t : ℝ) :
+    gain a b t = 1 ↔ t = a/(a+b) := by
+  rw [gain_excess ha hb, add_eq_left, div_eq_zero_iff]
+  simp only [(mul_pos ha hb).ne',or_false,sq_eq_zero_iff,sub_eq_zero]
+  rw [eq_div_iff (add_pos ha hb).ne',mul_comm]
+
+def corrected (D : Submodule ℝ E) (a b t : ℝ) : E →ₗ[ℝ] E :=
+  LinearMap.id + (gain a b t - 1) • D.starProjection.toLinearMap
+
+theorem average_solution {D : Submodule ℝ E} {a b t : ℝ} (ha : 0 < a) (hb : 0 < b)
+    {u x y : E} (p : PartialSolve D a b t u x y) :
+    t • x + (1-t) • y = corrected D a b t u := by
+  obtain ⟨rflx,rfly⟩ := partial_unique ha hb p (partial_solve D ha hb t u)
+  rw [rflx,rfly]
+  change _ = u + (gain a b t - 1) • D.starProjection u
+  unfold localAnswer
+  rw [smul_add,smul_add,add_add_add_comm,← add_smul,add_sub_cancel,
+    one_smul,smul_smul,smul_smul,← add_smul]
+  have e : t * ((a+b)*t/a) + (1-t) * ((a+b)*(1-t)/b) = gain a b t := by
+    unfold gain
+    ring
+  rw [e,sub_smul,one_smul]
+  abel
+
+theorem exact_correction (D : Submodule ℝ E) {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
+    corrected D a b (a/(a+b)) = LinearMap.id := by
+  rw [corrected,(exact_weight ha hb _).mpr rfl,sub_self,zero_smul,add_zero]
+
+theorem corner_mode {D : Submodule ℝ E} {u : E} (h : u ∈ Dᗮ) (a b t : ℝ) :
+    corrected D a b t u = u := by
+  change u + (gain a b t - 1) • D.starProjection u = u
+  rw [(D.starProjection_apply_eq_zero_iff).mpr h,smul_zero,add_zero]
+
+theorem edge_mode {D : Submodule ℝ E} {u : E} (h : u ∈ D) (a b t : ℝ) :
+    corrected D a b t u = gain a b t • u := by
+  change u + (gain a b t - 1) • D.starProjection u = _
+  rw [Submodule.starProjection_eq_self_iff.mpr h,sub_smul,one_smul,add_sub_cancel]
+
+end BDDC
+
+section MeshEstimate
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E]
+
+/-- The positive spectral condition number. Both endpoints must be attained. -/
+def SpectralRatio (A : E →ₗ[ℝ] E) (k : ℝ) : Prop :=
+  ∃ l r : ℝ, 0 < l ∧ End.HasEigenvalue A l ∧ End.HasEigenvalue A r ∧
+    (∀ μ, End.HasEigenvalue A μ → l ≤ μ ∧ μ ≤ r) ∧ k = r / l
+
+omit [FiniteDimensional ℝ E] in
+theorem ratio_unique {A : E →ₗ[ℝ] E} {k j : ℝ} (p : SpectralRatio A k)
+    (q : SpectralRatio A j) : k = j := by
+  obtain ⟨l,r,_,hl,hr,h,rfl⟩ := p
+  obtain ⟨m,s,_,hm,hs,g,rfl⟩ := q
+  rw [le_antisymm (h m hm).1 (g l hl).1,le_antisymm (g r hr).2 (h s hs).2]
+
+theorem project_pair (D : Submodule ℝ E) (u v : E) :
+    ⟪D.starProjection u,v⟫ = ⟪D.starProjection u,D.starProjection v⟫ := by
+  have h := (Submodule.mem_orthogonal D _).mp
+    (Submodule.sub_starProjection_mem_orthogonal v) _ (star_mem D u)
+  rwa [inner_sub_right,sub_eq_zero] at h
+
+theorem correction_symmetric (D : Submodule ℝ E) (a b t : ℝ) (u v : E) :
+    ⟪corrected D a b t u,v⟫ = ⟪u,corrected D a b t v⟫ := by
+  change ⟪u + (gain a b t - 1) • D.starProjection u,v⟫ =
+    ⟪u,v + (gain a b t - 1) • D.starProjection v⟫
+  rw [inner_add_left,inner_add_right,real_inner_smul_left,real_inner_smul_right,
+    project_pair D u v,real_inner_comm (D.starProjection v) u,project_pair D v u,real_inner_comm (D.starProjection u) (D.starProjection v)]
+
+theorem correction_positive (D : Submodule ℝ E) {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
+    (t : ℝ) {u : E} (hu : u ≠ 0) : 0 < ⟪corrected D a b t u,u⟫ := by
+  change 0 < ⟪u + (gain a b t - 1) • D.starProjection u,u⟫
+  rw [inner_add_left,real_inner_smul_left,project_pair]
+  exact add_pos_of_pos_of_nonneg (real_inner_self_pos.mpr hu)
+    (mul_nonneg (sub_nonneg.mpr (gain_ge ha hb t)) real_inner_self_nonneg)
+
+theorem two_modes (D : Submodule ℝ E) {a b t μ : ℝ}
+    (h : End.HasEigenvalue (corrected D a b t) μ) : μ = 1 ∨ μ = gain a b t := by
+  obtain ⟨u,hu,hne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot h
+  have eq := End.mem_eigenspace_iff.mp hu
+  change u + (gain a b t - 1) • D.starProjection u = μ • u at eq
+  by_cases hd : D.starProjection u = 0
+  · rw [hd,smul_zero,add_zero] at eq
+    left
+    exact smul_left_injective ℝ hne (eq.symm.trans (one_smul ℝ u).symm)
+  · right
+    have e := congrArg D.starProjection eq
+    rw [map_add,map_smul,map_smul,
+      Submodule.starProjection_eq_self_iff.mpr (star_mem D u),sub_smul,one_smul,add_sub_cancel] at e
+    exact smul_left_injective ℝ hd e.symm
+
+theorem attained (D : Submodule ℝ E) (hf : 0 < finrank ℝ D)
+    (hc : 0 < finrank ℝ (perpSpace E D)) {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
+    (t : ℝ) : SpectralRatio (corrected D a b t) (gain a b t) := by
+  have nd : D ≠ ⊥ := by intro h; rw [h] at hf; simp at hf
+  have nc : Dᗮ ≠ ⊥ := by
+    change 0 < finrank ℝ Dᗮ at hc
+    intro h
+    rw [h] at hc
+    simp at hc
+  obtain ⟨x,hx,hne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot nc
+  obtain ⟨y,hy,hyne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot nd
+  refine ⟨1,gain a b t,one_pos,?_,?_,?_,(div_one _).symm⟩
+  · intro h
+    change End.eigenspace (corrected D a b t) 1 = ⊥ at h
+    have m : x ∈ End.eigenspace (corrected D a b t) 1 :=
+      End.mem_eigenspace_iff.mpr ((corner_mode hx a b t).trans (one_smul ℝ x).symm)
+    rw [h] at m
+    exact hne (by simpa using m)
+  · intro h
+    change End.eigenspace (corrected D a b t) (gain a b t) = ⊥ at h
+    have m := End.mem_eigenspace_iff.mpr (edge_mode hy a b t)
+    rw [h] at m
+    exact hyne (by simpa using m)
+  · intro μ hm
+    rcases two_modes D hm with rfl | rfl
+    · exact ⟨le_rfl,gain_ge ha hb t⟩
+    · exact ⟨gain_ge ha hb t,le_rfl⟩
+
+set_option maxHeartbeats 850000 in
+def meshOperator (n : ℕ) [NeZero n] (a b t : ℝ) : Harmonic n →ₗ[ℝ] Harmonic n :=
+  corrected (E := Harmonic n) (Fine n) a b t
+
+set_option maxHeartbeats 850000 in
+theorem mesh_ratio (n : ℕ) [NeZero n] (hn : 2 ≤ n)
+    {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (t : ℝ) :
+    SpectralRatio (E := Harmonic n) (meshOperator n a b t) (1 + ((a+b)*t-a)^2/(a*b)) := by
+  rw [← gain_excess ha hb]
+  apply attained (E := Harmonic n) (Fine n) _ _ ha hb t
+  · have hf := fine_dimension n
+    omega
+  · change 0 < finrank ℝ (Primal n)
+    rw [coarse_dimension]
+    decide
+
+end MeshEstimate
+
+section P1Assembly
+
+variable {n : ℕ}
+
+/-- The four legs of each square carry the two affine gradient products.
+Area is h²/2. One copy of each component is used per triangle. -/
+def stiffness (h : ℝ) (u v : Grid n) : ℝ :=
+  ∑ k, (h^2/2) * (((legs n u) k/h)*((legs n v) k/h))
+
+theorem stiffness_eq {h : ℝ} (hh : 0 < h) (u v : Grid n) :
+    stiffness h u v = ⟪legs n u,legs n v⟫ / 2 := by
+  rw [leg_sum,Finset.sum_div]
+  apply Finset.sum_congr rfl
+  intro i _
+  simpa using right_triangle hh (legs n u i) 0 (legs n v i) 0
+
+variable [NeZero n]
+
+def harmonicGrid (n : ℕ) [NeZero n] (z : Edge n) : Grid n :=
+  (gridEnergy n).symm ((traceIso n).symm z).val
+
+theorem trace_grid (z : Edge n) : harmonicGrid n z 0 = z :=
+  (traceIso n).apply_symm_apply z
+
+theorem harmonic_form {h : ℝ} (hh : 0 < h) (z w : Edge n) :
+    stiffness h (harmonicGrid n z) (harmonicGrid n w) =
+      ⟪(traceIso n).symm z,(traceIso n).symm w⟫ / 2 := by
+  have rep (r : Edge n) : legs n (harmonicGrid n r) = ((traceIso n).symm r).val.val :=
+    congrArg Subtype.val ((gridEnergy n).apply_symm_apply ((traceIso n).symm r).val)
+  rw [stiffness_eq hh,rep,rep]
+  rfl
+
+theorem assembled_form {h : ℝ} (hh : 0 < h) (a b : ℝ) (z w : Edge n) :
+    a * stiffness h (harmonicGrid n z) (harmonicGrid n w) +
+    b * stiffness h (harmonicGrid n z) (harmonicGrid n w) =
+    (a+b) * ⟪(traceIso n).symm z,(traceIso n).symm w⟫ / 2 := by
+  rw [harmonic_form hh]
+  ring
+
+theorem endpoint_match (x y : Harmonic n) :
+    x-y ∈ Fine n ↔ corners n x = corners n y := by
+  change corners n (x-y) = 0 ↔ _
+  rw [map_sub,sub_eq_zero]
+
+theorem coarse_values (n : ℕ) [NeZero n] (z : Bool → ℝ) :
+    corners n ((coarseIso n).symm z).val = z :=
+  (coarseIso n).apply_symm_apply z
+
+theorem minimum_trace (x : Cell n) (z : Edge n) (hz : side n x = z) :
+    let y := ((traceIso n).symm z).val
+    ⟪x,x⟫ = ⟪y,y⟫ + ⟪x-y,x-y⟫ :=
+  lifting_energy (side n) (side_onto n) z x hz
+
+end P1Assembly
+
+/-- Specialize B to corners n to obtain the two minimizing vertex columns. -/
+theorem minimum_corners (F : Type) [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    [FiniteDimensional ℝ F] (B : F →ₗ[ℝ] (Bool → ℝ)) (onto : Function.Surjective B)
+    (x : F) (z : Bool → ℝ) (hz : B x = z) :
+    let y := ((makePrimal F B onto).symm z).val
+    ⟪x,x⟫ = ⟪y,y⟫ + ⟪x-y,x-y⟫ :=
+  lifting_energy B onto z x hz
+
+section Certificate
+
+/-- A statement about the operator realized by solving the constrained equations,
+including existence, uniqueness and identification after weighted averaging. -/
+def Realizes (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (D : Submodule ℝ E) (a b t : ℝ) (A : E →ₗ[ℝ] E) : Prop :=
+  ∀ u : E, ∃ x y : E, PartialSolve D a b t u x y ∧
+    t • x + (1-t) • y = A u ∧
+    ∀ v w : E, PartialSolve D a b t u v w → v = x ∧ w = y
+
+theorem solve_and_average (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] (D : Submodule ℝ E) {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
+    (t : ℝ) : Realizes E D a b t (corrected D a b t) := by
+  intro u
+  have h := partial_solve D ha hb t u
+  exact ⟨_,_,h,average_solution ha hb h,fun _ _ p => partial_unique ha hb p h⟩
+
+theorem mirror_bddc (n : ℕ) [NeZero n] (hn : 2 ≤ n)
+    {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (t : ℝ) :
+    Realizes (Harmonic n) (Fine n) a b t (meshOperator n a b t) ∧
+    SpectralRatio (E := Harmonic n) (meshOperator n a b t) (1 + ((a+b)*t-a)^2/(a*b)) :=
+  ⟨solve_and_average (Harmonic n) (Fine n) ha hb t, mesh_ratio n hn ha hb t⟩
+
+theorem refinement_invariant (m n : ℕ) [NeZero m] [NeZero n] (hm : 2 ≤ m)
+    (hn : 2 ≤ n) {a b t k j : ℝ} (ha : 0 < a) (hb : 0 < b)
+    (p : SpectralRatio (E := Harmonic m) (meshOperator m a b t) k)
+    (q : SpectralRatio (E := Harmonic n) (meshOperator n a b t) j) : k = j :=
+  (ratio_unique (E := Harmonic m) p (mirror_bddc m hm ha hb t).2).trans
+    (ratio_unique (E := Harmonic n) q (mirror_bddc n hn ha hb t).2).symm
+
+end Certificate
+
 end DualPrimal
 
 open Lean Elab Command
@@ -430,3 +906,14 @@ run_cmd do
 #print axioms DualPrimal.primal_dual
 #print axioms DualPrimal.unit_exception
 #print axioms DualPrimal.equal_norms
+
+#print axioms DualPrimal.assembled_form
+#print axioms DualPrimal.minimum_trace
+#print axioms DualPrimal.minimum_corners
+#print axioms DualPrimal.fine_dimension
+#print axioms DualPrimal.correction_symmetric
+#print axioms DualPrimal.correction_positive
+#print axioms DualPrimal.exact_weight
+#print axioms DualPrimal.exact_correction
+#print axioms DualPrimal.mirror_bddc
+#print axioms DualPrimal.refinement_invariant
