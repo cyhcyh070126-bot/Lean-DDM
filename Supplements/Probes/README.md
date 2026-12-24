@@ -251,10 +251,10 @@ This argument concerns one query, a fixed load and proportional endpoints. The g
 From the repository root with the [pinned toolchain](../../lean-toolchain), run
 
 ```sh
-python Scripts/cache.py
+python Verification/Scripts/cache.py
 lake build
-lake env python Scripts/recheck_atlas.py --probes
-lake env python Scripts/recheck_atlas.py
+lake env python Verification/Scripts/recheck_atlas.py --probes
+lake env python Verification/Scripts/recheck_atlas.py
 ```
 
-The focused command recompiles the 39 modules against the built core. The last command also replays the earlier supplements and compares their archived exports. [The checker](../../Scripts/probes.py) compares source hashes, Lean types, axiom sets and direct type and term references. The full run writes joint tables in its printed audit directory. See [counts](counts.json), [sources](sources.csv), [claims](claims.csv), [edges](edges.csv) and [paths](Paths.md). A source location can also refer to generated declarations. Among the 245 source-located theorem declarations in this chapter, 236 are explicit theorems and nine are Lean projections for fields of [Split](GameSpace.lean#L41). Counts are not measures of originality. The [experiment](../../Experiments/ReactionBounds/README.md) has a separate numerical check.
+The focused command recompiles the 39 modules against the built core. The last command also replays the earlier supplements and compares their archived exports. [The checker](../../Verification/Scripts/probes.py) compares source hashes, Lean types, axiom sets and direct type and term references. The full run writes joint tables in its printed audit directory. See [counts](counts.json), [sources](sources.csv), [claims](claims.csv), [edges](edges.csv) and [paths](Paths.md). A source location can also refer to generated declarations. Among the 245 source-located theorem declarations in this chapter, 236 are explicit theorems and nine are Lean projections for fields of [Split](GameSpace.lean#L41). Counts are not measures of originality. The [experiment](../../Experiments/ReactionBounds/README.md) has a separate numerical check.

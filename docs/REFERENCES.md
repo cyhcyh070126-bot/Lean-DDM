@@ -1,6 +1,6 @@
 # Starting points for the bibliography
 
-Start with the [passage audit](../References/ClaimAudit.md) and [source-location index](../References/coverage.csv). See the [survey](LiteratureSurvey.md), [primary-source guide](../References/Classical.md) and [declaration correspondences](../Blueprint/sources.json) for passages and theorem hypotheses.
+Start with the [passage audit](../References/ClaimAudit.md) and [source-location index](../References/coverage.csv). See the [survey](LiteratureSurvey.md), [primary-source guide](../References/Classical.md) and [declaration correspondences](Blueprint/sources.json) for passages and theorem hypotheses.
 
 The [identifier audit](../References/Identifiers.md) reconciles old reference strings and the [worklist](../References/Unlinked.md) tracks positions requiring source comparison.
 

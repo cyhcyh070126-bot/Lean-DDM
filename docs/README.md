@@ -1,8 +1,18 @@
-# Domain decomposition theory and computational experiments
+# Guide to Lean-DDM
 
-[Detailed mathematical results](Results.md#what-is-proved) · [Experimental protocols](Results.md#numerical-experiments) · [Reproduction commands](Results.md#reproduce-the-results)
+[Project overview](../README.md) · [Results](Results.md#what-is-proved) · [Experimental protocols](Results.md#numerical-experiments) · [Reproduction commands](Results.md#reproduce-the-results)
 
-[Home](../README.md) · [Scientific review](ScientificReview.md) · [Derivations and sources](../Blueprint/Origins.md) · [Tube equilibrium check](TubeBalance.md) · [Theorem statements](../Verification/Proofs.csv) · [Proof companion](../Proofs.md) · [Figures and data](FIGURES.md) · [Figure checks](FigureAudit.md) · [Interactive graph](../Visualization/README.md)
+| Directory | Contents | Starting point |
+| --- | --- | --- |
+| [DDM](../DDM/) | Core Lean modules | [Library imports](../DDM.lean) and [proof routes](Foundations.md) |
+| [docs](./) | Mathematical arguments, figures and results | [Proof companion](Proofs.md), [derivations](Blueprint/) and [figure index](FIGURES.md) |
+| [References](../References/) | Source passages and their formal counterparts | [Classical theory](../References/Classical.md) and [claim comparisons](../References/ClaimAudit.md) |
+| [Supplements](../Supplements/) | Extended proofs and examples | [Proof paths](../Supplements/Atlas/Paths.md) |
+| [Experiments](../Experiments/) | Numerical tests and data | [Protocols](../Experiments/README.md) and [tube equilibrium](TubeBalance.md) |
+| [Verification](../Verification/) | Replay scripts, theorem statements and dependency records | [Checks](../Verification/README.md), [scripts](../Verification/Scripts/) and [statement table](../Verification/Proofs.csv) |
+| [Visualization](../Visualization/) | Proof graphs, animations and print editions | [Interactive graph](../Visualization/README.md) and [figure checks](FigureAudit.md) |
+
+The [scientific review](ScientificReview.md) describes the scope of the results. The [historical notes](Blueprint/Origins.md) trace the arguments to their sources. The [figure files](figures/) include the illustrations and data used on the front page.
 
 ## Measured reactions
 
@@ -16,7 +26,7 @@ In the [interval problem](Foundations.md#1-interval--poisson-to-schwarz), overla
 
 | Topic | Reference |
 | --- | --- |
-| Theorem hypotheses | [Theorem guide](THEOREMS.md), [mathematical derivations](../Blueprint/) and [Lean modules](../DDM/) |
+| Theorem hypotheses | [Theorem guide](THEOREMS.md), [mathematical derivations](Blueprint/) and [Lean modules](../DDM/) |
 | Field error from a trace update | [Stopping criteria](../README.md#when-can-schwarz-iteration-stop) and [numerical comparisons](FIGURES.md#convergence-and-stopping) |
 | Inexact subdomain solves | [Experiments](../README.md#numerical-experiments), [learned fields and reactions](FIGURES.md#learned-fields-and-reactions) and [supplementary studies](../Supplements/) |
 | Proof dependencies | [Root modules](Foundations.md#root-modules), [proof paths](../Supplements/Atlas/Paths.md) and [declaration dependencies](../Supplements/Atlas/dependencies.csv) |

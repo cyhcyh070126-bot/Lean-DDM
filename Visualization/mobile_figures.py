@@ -4,7 +4,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-ART = ROOT / "assets/readme"
+ART = ROOT / "docs/figures"
 
 # Each window consists of an input rectangle, destination origin and uniform scale.
 # Coordinates are in the original SVG user units. Repeat the material column for

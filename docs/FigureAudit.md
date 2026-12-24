@@ -10,14 +10,14 @@ The [nine paired plates](../References/Figures/README.md) use fourteen CSV table
 
 | Figure | Source of the plotted quantities | How to check the interpretation |
 |---|---|---|
-| [Proof graph](../assets/readme/proof-graph.pdf) | The [Atlas](../Supplements/Atlas/declarations.csv), [Probes](../Supplements/Probes/claims.csv) and [companion](../References/companion_theorems.csv) exports | Follow an edge from a prerequisite to its user. A short stem attaches a theorem to its module. Only the directed module connections represent dependencies. [Graph conventions](../Visualization/README.md#reading-the-graph) |
-| [Displacement and force](../assets/readme/reaction-check.svg) | [Seed 617, direct and guarded iterations](../assets/readme/matched.csv) | Compare the force imbalances at update 27. The coordinate check maps all 110 line vertices to the iteration indices and log-scaled values in the CSV. The field bound first meets the tolerance at update 29 in the guarded run, beyond the plotted interval. |
+| [Proof graph](figures/proof-graph.pdf) | The [Atlas](../Supplements/Atlas/declarations.csv), [Probes](../Supplements/Probes/claims.csv) and [companion](../References/companion_theorems.csv) exports | Follow an edge from a prerequisite to its user. A short stem attaches a theorem to its module. Only the directed module connections represent dependencies. [Graph conventions](../Visualization/README.md#reading-the-graph) |
+| [Displacement and force](figures/reaction-check.svg) | [Seed 617, direct and guarded iterations](figures/matched.csv) | Compare the force imbalances at update 27. The coordinate check maps all 110 line vertices to the iteration indices and log-scaled values in the CSV. The field bound first meets the tolerance at update 29 in the guarded run, beyond the plotted interval. |
 | [First exchange](../Experiments/Figures/first_exchange.svg) | [Two scalar problems](Results.md#the-model) | On the overlapping intervals multiply the two trace ratios. On the split rod apply the negative left reaction to the right half before mixing the new displacement with the old one. |
 | [Seven-node histories](../Experiments/traces.svg) | [Individual updates](../Experiments/trace_results.json) and the [assembled matrix](../Experiments/trace_operator.py) | Each of the 82 samples uses the FE residual at that iterate. A hollow marker identifies a fallback or refresh for the next update. |
-| [Reaction bounds](../assets/readme/reaction-bounds.svg) | [Five fitted traces](../Experiments/ReactionBounds/results.json) on [nonmatching meshes](../Experiments/ReactionBounds/README.md) | The original error interval and the upper bound after correction refer to different displacements. The compliance experiment in panel (d) has its own sequence of measurements. |
-| [Material catalogue](../assets/readme/material-catalogue.pdf) | [112 trials](../Visualization/catalogue.csv) and [the correction formulas](ReactionReuse.md#finite-catalogue-check) | Each number is an upper bound rounded upward in millionths. The independent solution supplies the actual error. An inconclusive upper bound can occur even when the error meets tolerance. |
-| [Tube section](../assets/readme/tube-section.svg) | [144 iterates](../assets/readme/tube_p2.csv) and the [section protocol](../Supplements/Refinement/README.md#reproduce-this-study) | Compare the unaccelerated map defect and the error against the tied FE solution. The [force check](TubeBalance.md) requires two additional FE solves at each sampled trace and uses a different normalization. |
-| [Seven solver figures](../assets/readme/solver-figures.pdf) | [Page-by-page inputs and reproduction steps](FIGURES.md#reproduce-the-numerical-figures) | Each caption identifies its mesh or loading protocol. A count of local Newton calls omits costs such as training and residual evaluation. |
+| [Reaction bounds](figures/reaction-bounds.svg) | [Five fitted traces](../Experiments/ReactionBounds/results.json) on [nonmatching meshes](../Experiments/ReactionBounds/README.md) | The original error interval and the upper bound after correction refer to different displacements. The compliance experiment in panel (d) has its own sequence of measurements. |
+| [Material catalogue](figures/material-catalogue.pdf) | [112 trials](../Visualization/catalogue.csv) and [the correction formulas](ReactionReuse.md#finite-catalogue-check) | Each number is an upper bound rounded upward in millionths. The independent solution supplies the actual error. An inconclusive upper bound can occur even when the error meets tolerance. |
+| [Tube section](figures/tube-section.svg) | [144 iterates](figures/tube_p2.csv) and the [section protocol](../Supplements/Refinement/README.md#reproduce-this-study) | Compare the unaccelerated map defect and the error against the tied FE solution. The [force check](TubeBalance.md) requires two additional FE solves at each sampled trace and uses a different normalization. |
+| [Seven solver figures](figures/solver-figures.pdf) | [Page-by-page inputs and reproduction steps](FIGURES.md#reproduce-the-numerical-figures) | Each caption identifies its mesh or loading protocol. A count of local Newton calls omits costs such as training and residual evaluation. |
 
 ## Reproduction checks
 
@@ -28,7 +28,7 @@ python -m pip install -r Experiments/Figures/requirements.txt
 python -m pip install sympy==1.14.0 mpmath==1.3.0 pdfplumber==0.11.9
 python Verification/check_evidence.py
 python Verification/check_results.py
-python Scripts/check_readme.py
+python Verification/Scripts/check_readme.py
 python Visualization/catalogue.py
 python Visualization/reaction_check.py
 python Visualization/check_points.py
@@ -45,7 +45,7 @@ The [independent check](../Visualization/check_points.py) assembles element grad
 
 The reaction plot check compares the exported SVG coordinates with the input data transformed to the display scale. It checks 185 cell polygons and colors, 17 offset interface markers, three traces including both endpoints, the tolerance line, five error intervals, measured trial errors and corrected upper bounds. It also checks the seven widths and the dashed upper bound in the separate center experiment. The coordinate tolerance is `2e-6` print points. These checks verify the mapping from archived numbers to the graphic.
 
-The same script checks the positions, fills and printed integers in all 224 SVG cells. It checks the four line paths, sample coordinates, marker types and tooltips of the seven-node histories. The [PDF check](../Visualization/check_pdf.py) checks the reaction panel headings and legend text, reads the printed integers at their expected row and column positions, checks all 28 proof graph labels, and checks the seven solver page titles and page numbers. It also checks all eight titles, captions and source lines in the [Poisson print edition](../assets/readme/poisson-figures.pdf). The PDF text check does not recover contour values from rendered images.
+The same script checks the positions, fills and printed integers in all 224 SVG cells. It checks the four line paths, sample coordinates, marker types and tooltips of the seven-node histories. The [PDF check](../Visualization/check_pdf.py) checks the reaction panel headings and legend text, reads the printed integers at their expected row and column positions, checks all 28 proof graph labels, and checks the seven solver page titles and page numbers. It also checks all eight titles, captions and source lines in the [Poisson print edition](figures/poisson-figures.pdf). The PDF text check does not recover contour values from rendered images.
 
 For the animated graph, follow the [browser setup](../Visualization/README.md#reproduce-the-animations) and run these commands in `Visualization`.
 
@@ -77,7 +77,7 @@ NODE_PATH="$PWD/build/math/node_modules" node Visualization/check_math.cjs
 
 The front page and the [projection](../References/Interfaces/README.md) and [mesh](../References/Interfaces/Mesh.md) chapters use a display width limit of 37 ex in the MathJax SVG check. This limit leaves room for surrounding margins at the reference phone size. Browser font settings can change the available width. The [typography test](../Visualization/check_typography.py) inspects the outlined glyphs of the theory panels, including the separate bold letters and regular headings.
 
-The [formula check](../Visualization/check_math.cjs) typesets the mathematics in tracked Markdown files as SVG with MathJax. It skips fenced source code and checks for unmatched delimiters, missing glyphs and formulas in link text. The [page check](../Scripts/check_readme.py) flags display equations inside collapsible sections and checks that single-line Lean citations on the front page start at declarations. A reader must still compare the hypotheses in each statement with those in the text.
+The [formula check](../Visualization/check_math.cjs) typesets the mathematics in tracked Markdown files as SVG with MathJax. It skips fenced source code and checks for unmatched delimiters, missing glyphs and formulas in link text. The [page check](../Verification/Scripts/check_readme.py) flags display equations inside collapsible sections and checks that single-line Lean citations on the front page start at declarations. A reader must still compare the hypotheses in each statement with those in the text.
 
 GitHub can recognize a formula in the Markdown and still reject a command when the browser renders it. In the integer and graded cut criteria, Chrome displayed raw TeX with an error naming `operatorname`. The check now rejects both forms of this command. The [cut formulas](../README.md#optimal-reconstruction-after-two-parallel-updates) use a named set of minimizers. For a release review, inspect the rendered page as well as the local SVG output. The two cases of the integer formula and both inequalities in the resistance criterion should be visible.
 
@@ -85,7 +85,7 @@ The release review additionally compared the TeX source with the formula element
 
 ## Coverage of the figure review
 
-The first set of numerical plots covered 15 files in [Experiments/Figures](../Experiments/Figures/), 19 supplementary SVGs and five plots in [assets/readme](../assets/readme/) (`reaction-bounds`, `trace-fields`, `trace-loads`, `tube-balance` and `tube-section`). Reproducing a plot from archived fields or training records checks the rendering step. Repeating a fit or solving a new volume problem requires the corresponding experiment and its inputs.
+The first set of numerical plots covered 15 files in [Experiments/Figures](../Experiments/Figures/), 19 supplementary SVGs and five plots in [the figure directory](figures/) (`reaction-bounds`, `trace-fields`, `trace-loads`, `tube-balance` and `tube-section`). Reproducing a plot from archived fields or training records checks the rendering step. Repeating a fit or solving a new volume problem requires the corresponding experiment and its inputs.
 
 The [common-mesh comparisons](FIGURES.md#common-mesh-comparisons) have a dedicated generator. The current eight PNGs replaced earlier renders. All eight matched a second export pixel for pixel in the review environment. The counts refer to individual files, including multiple formats of the same plot.
 

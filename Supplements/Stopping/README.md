@@ -34,7 +34,7 @@ $$
 
 A small update measures a scaled, preconditioned balance in the learned equation. Estimating the true balance also requires control of the reaction defect. At the first crossing of seed 617, $`\|\widehat p\|_2/\|f\|_2=6.13\times10^{-8}`$ and $`\|p\|_2/\|f\|_2=0.0144065`$. The relative reaction defect is $0.0144065$ to the same precision. Step 32 changes the learned balance to roundoff scale while the true imbalance persists.
 
-For a quantitative cross-check, recover both interior fields using the **exact FE harmonic extensions** at $x$. Let these fields, with the common trace included, be $u_i(x)$ and write $K_i$ for each stiffness matrix. With symmetric positive definite blocks as in [`DDM.FieldsDN.full_error`](../../Supplements/SolverBridge/FieldsDN.lean#L49), the two energy contributions obey
+For a quantitative cross-check, recover both interior fields using the **exact FE harmonic extensions** at $x$. Let these fields, with the common trace included, be $u_i(x)$ and write $K_i$ for each stiffness matrix. With symmetric positive definite blocks as in [`DDM.FieldsDN.full_error`](../SolverBridge/FieldsDN.lean#L49), the two energy contributions obey
 
 ```math
 \sum_i \|u_i(x)-u_i(z)\|_{K_i}^2
@@ -48,12 +48,12 @@ For a quantitative cross-check, recover both interior fields using the **exact F
 | Measurement | Additional structure | Conclusion |
 | --- | --- | --- |
 | Boundary increment in a rectangular Schwarz sweep | Exact harmonic solves, geometric contraction $q<1$ in the stated supremum norm | [`DDM.Stopping.certificate`](../../DDM/Stopping.lean#L34) includes $1/(1-q)$. [`DDM.Thin.false_stop`](../../DDM/Thin.lean#L89) makes an arbitrarily small update compatible with order-one error at a prescribed round as the overlap shrinks. |
-| Restricted Krylov residual | Intertwining and an orthogonal split into observed and omitted rows | [`DDM.TraceMetric.transfer`](../../Supplements/Atlas/TraceMetric.lean#L99) tests whether a full minimizer also gives near-minimal reduced residual. This is a comparison of objectives. |
-| Two displacement mismatches | One-dimensional constant stencil and affine patch reconstruction | [`DDM.TraceRecovery.exact_error`](../../Supplements/Atlas/TraceRecovery.lean#L113) gives exact squared nodal error, even with distributed forcing. |
-| The same check on an independently supplied field | An extra measurement of the interior inconsistency | [`DDM.TraceRecovery.field_bound`](../../Supplements/Atlas/TraceRecovery.lean#L152) bounds the field. [`DDM.TraceRecovery.invisible`](../../Supplements/Atlas/TraceRecovery.lean#L165) gives a unit error with zero restricted residual. |
-| Accumulated error over a sequence of local solves | A uniform bound on the inexact ordered decomposition cost | [`DDM.VariableSweep.limit_iff`](../../Supplements/Atlas/VariableSweep.lean#L54) requires the transported per-sweep defect to vanish for convergence to zero. |
-| Local accuracy of a learned update | A uniform local accuracy bound alone permits oscillation | [`DDM.LearnedCycle.witness`](../../Supplements/SolverBridge/LearnedCycle.lean#L100) constructs a continuous approximation with a bounded non-Cauchy trajectory. |
-| Interface update plus constitutive inconsistency | Finite-dimensional harmonic model, positivity, admissibility, relative defect and relaxation hypotheses | [`DDM.ReactionGuard.reliable`](../../Supplements/Reactions/README.md?plain=1#L814) and [`DDM.FieldStop.closed_loop`](../../Supplements/Reactions/README.md?plain=1#L1011) give a different certificate with a stopping guarantee. |
+| Restricted Krylov residual | Intertwining and an orthogonal split into observed and omitted rows | [`DDM.TraceMetric.transfer`](../Atlas/TraceMetric.lean#L99) tests whether a full minimizer also gives near-minimal reduced residual. This is a comparison of objectives. |
+| Two displacement mismatches | One-dimensional constant stencil and affine patch reconstruction | [`DDM.TraceRecovery.exact_error`](../Atlas/TraceRecovery.lean#L113) gives exact squared nodal error, even with distributed forcing. |
+| The same check on an independently supplied field | An extra measurement of the interior inconsistency | [`DDM.TraceRecovery.field_bound`](../Atlas/TraceRecovery.lean#L152) bounds the field. [`DDM.TraceRecovery.invisible`](../Atlas/TraceRecovery.lean#L165) gives a unit error with zero restricted residual. |
+| Accumulated error over a sequence of local solves | A uniform bound on the inexact ordered decomposition cost | [`DDM.VariableSweep.limit_iff`](../Atlas/VariableSweep.lean#L54) requires the transported per-sweep defect to vanish for convergence to zero. |
+| Local accuracy of a learned update | A uniform local accuracy bound alone permits oscillation | [`DDM.LearnedCycle.witness`](../SolverBridge/LearnedCycle.lean#L100) constructs a continuous approximation with a bounded non-Cauchy trajectory. |
+| Interface update plus constitutive inconsistency | Finite-dimensional harmonic model, positivity, admissibility, relative defect and relaxation hypotheses | [`DDM.ReactionGuard.reliable`](../Reactions/README.md?plain=1#L814) and [`DDM.FieldStop.closed_loop`](../Reactions/README.md?plain=1#L1011) give a different certificate with a stopping guarantee. |
 
 ### Direct proof dependencies of the reconstruction result
 

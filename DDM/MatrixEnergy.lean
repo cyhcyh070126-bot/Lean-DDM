@@ -7,7 +7,7 @@ public import Mathlib.Tactic.FieldSimp
 
 @[expose] public section
 /-! Finite-dimensional D-N with a relative perturbation measured against
-the proposed correction. See Blueprint/MatrixEnergy.md for the derivation. -/
+the proposed correction. See docs/Blueprint/MatrixEnergy.md for the derivation. -/
 open Matrix Filter Topology
 noncomputable section
 namespace DDM.MatrixEnergy

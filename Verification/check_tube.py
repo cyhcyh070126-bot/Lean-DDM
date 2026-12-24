@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def check(data):
-    with (ROOT / "assets/readme/tube_p2.csv").open(encoding="utf8", newline="") as f:
+    with (ROOT / "docs/figures/tube_p2.csv").open(encoding="utf8", newline="") as f:
         records = list(csv.DictReader(f))
     assert len(records) == 144
     assert 0 <= data["residual"] < 1e-10 and 0 <= data["trueBalance"] < 3e-9

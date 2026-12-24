@@ -1,15 +1,15 @@
 module,source,first_source_line,declarations,located_proof_records,internal_references,incoming_references
 Alternating,Supplements/Refinement/README.md,3940,16,6,41,65
 Anchored,Supplements/Refinement/README.md,3687,65,9,224,114
-Averaging,Proofs.md,8414,105,56,285,76
+Averaging,docs/Proofs.md,8414,105,56,285,76
 AxialWave,Supplements/Refinement/README.md,2439,41,7,103,9
 BlendRate,Supplements/Refinement/README.md,3823,13,6,15,77
 Cancellation,Supplements/Refinement/README.md,3017,27,12,50,145
 CellTransfer,Supplements/Localization/README.md,1233,14,7,24,9
 CenterRun,Supplements/Probes/CenterRun.lean,1,3,3,2,27
-ClassicalDD,Proofs.md,6668,284,159,1252,40
+ClassicalDD,docs/Proofs.md,6668,284,159,1252,40
 CommonBlock,Supplements/Localization/README.md,490,18,11,35,21
-Companion,Proofs.md,1379,123,83,237,61
+Companion,docs/Proofs.md,1379,123,83,237,61
 Compression,Supplements/Probes/Compression.lean,1,13,8,22,34
 ConjugateCertificate,Supplements/Defects/README.md,1024,27,13,48,82
 Contraction,Supplements/Probes/Contraction.lean,1,3,3,2,48
@@ -94,7 +94,7 @@ GameSpace,Supplements/Probes/GameSpace.lean,1,42,18,76,72
 GameStep,Supplements/Probes/GameStep.lean,1,11,3,24,4
 GameTree,Supplements/Probes/GameTree.lean,1,48,2,161,69
 GapCone,Supplements/Refinement/README.md,1074,10,9,11,37
-GridPatches,Proofs.md,6077,79,38,223,148
+GridPatches,docs/Proofs.md,6077,79,38,223,148
 GuardedSchwarz,Supplements/Inexact/README.md,807,23,15,53,60
 HarmonicBasis,Supplements/Refinement/README.md,1334,13,7,14,40
 HiddenPair,Supplements/Probes/HiddenPair.lean,1,15,5,36,108
@@ -176,7 +176,7 @@ Ref.TwoPass,References/TwoPass.lean,1,11,8,13,0
 Ref.UnpairedRobin,References/UnpairedRobin.lean,1,13,7,26,0
 Ref.WeightedRows,References/WeightedRows.lean,1,11,4,16,0
 Ref.WeightedSweep,References/WeightedSweep.lean,1,4,3,2,12
-Research,Proofs.md,3365,366,203,1300,116
+Research,docs/Proofs.md,3365,366,203,1300,116
 RestrictedBasis,Supplements/Atlas/RestrictedBasis.lean,1,13,6,26,48
 RunLength,Supplements/Localization/README.md,1713,15,7,30,14
 RunOrder,Supplements/Localization/README.md,1888,6,3,7,22

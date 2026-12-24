@@ -89,7 +89,7 @@ const {chromium}=require('playwright-core');
         return out.join('\n')+'\n'
       },mobile);
       const name='proof-graph'+(mobile?'-mobile':'')+'.svg';
-      fs.writeFileSync(path.resolve('../assets/readme',name),result);
+      fs.writeFileSync(path.resolve('../docs/figures',name),result);
       console.log(name,Buffer.byteLength(result))
     }
   }finally{await browser.close()}

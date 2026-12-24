@@ -141,7 +141,7 @@ def recover():
     g, z = cases["original"]
     predict, _, _, _ = fe.fit(617, modal, F)
     saved = {(r["method"], r["seed"], int(r["update"])):r
-             for r in records("assets/readme/matched.csv") if r["seed"] in ("", "617")}
+             for r in records("docs/figures/matched.csv") if r["seed"] in ("", "617")}
     K, ids = fe.assemble(2*m)
     x, y = np.meshgrid(np.arange(2*m+1)/m, np.arange(m+1)/m, indexing="ij")
     f = np.zeros_like(x)
@@ -300,7 +300,7 @@ def tube_section(path):
     a.axhline(1.e-7,color="#526882",ls=":",lw=1.3)
     b.set(ylim=(.009,1.5),yticks=[.01,.03,.1,.3,1],yticklabels=["1%","3%","10%","30%","100%"],
           ylabel=r"Relative trace error")
-    rows = records("assets/readme/tube_p2.csv")
+    rows = records("docs/figures/tube_p2.csv")
     assert len(rows) == 144
     for policy, stop, label, color, ls, mark in (
         ("relaxation",118,"Relaxation (0.1)",BLUE,"-","s"),
@@ -362,7 +362,7 @@ if __name__ == "__main__":
         raise RuntimeError("Assertions are required")
     if args.out:
         args.out.mkdir(parents=True, exist_ok=True)
-    directory = ROOT/"assets/readme" if args.write else args.out
+    directory = ROOT/"docs/figures" if args.write else args.out
     export(audit_loads(), "trace-loads", directory, bool(args.out))
     export(fields(), "trace-fields", directory, bool(args.out))
     if args.section:

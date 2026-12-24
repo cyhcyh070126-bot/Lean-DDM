@@ -79,7 +79,7 @@ async function render(){
         process.stdout.write(JSON.stringify(result));
         return
       }
-      const output=path.resolve('../assets/readme',mobile?'proof-graph-mobile.png':'proof-graph.png');
+      const output=path.resolve('../docs/figures',mobile?'proof-graph-mobile.png':'proof-graph.png');
       // A fixed-size palette keeps the static images small enough for a repository page.
       await sharp(Buffer.from(result.data,'base64')).removeAlpha()
         .png({palette:true,dither:0,compressionLevel:9,effort:5}).toFile(output);

@@ -123,7 +123,7 @@ The reproduced geometry and the original citation identify the two local regions
 
 For closed subspace sum, the error relative to the intersection is bounded by a power of the inclination. The correction-space interpretation starts from the local PDE.
 
-[`DDM.TraceReturn.repeated`](../Recovery/TraceReturn.lean#L90) — This rate uses the largest relevant cosine. A trace may lose one direction even if another survives exactly.
+[`DDM.TraceReturn.repeated`](TraceReturn.lean#L90) — This rate uses the largest relevant cosine. A trace may lose one direction even if another survives exactly.
 
 
 <a id="part-2"></a>
@@ -154,7 +154,7 @@ The error analysis separates the best approximation term from a consistency term
 
 A variational adjoint transfers coarse residuals. The variable V-cycle has a uniform bound assuming (A.1) and (A.2).
 
-[`DDM.TraceReturn.work`](../Recovery/TraceReturn.lean#L16) — This supplies a model for adjoint transfer. Uniform multigrid bounds also require approximation and smoothing estimates.
+[`DDM.TraceReturn.work`](TraceReturn.lean#L16) — This supplies a model for adjoint transfer. Uniform multigrid bounds also require approximation and smoothing estimates.
 
 <a id="w"></a>
 ### B. I. Wohlmuth (2002)
@@ -217,7 +217,7 @@ The polylogarithmic conditioning result relies on coefficient ordering and geome
 
 The paper relates the two self-adjoint projection sandwiches. Its domain decomposition discussion iterates the product on the first subspace and separates any common part.
 
-[`DDM.TraceReturn.minimum`](../Recovery/TraceReturn.lean#L42) — This supplies the geometric reading of our mass-adjoint product. For general positive masses and an arbitrary mixed matrix, a contraction is an additional condition.
+[`DDM.TraceReturn.minimum`](TraceReturn.lean#L42) — This supplies the geometric reading of our mass-adjoint product. For general positive masses and an arbitrary mixed matrix, a contraction is an additional condition.
 
 <a id="zk"></a>
 ### P. Zhu and A. V. Knyazev (2013)
@@ -262,7 +262,7 @@ The weighted gradient estimate imposes a grading inequality on the weight and tr
 
 Trivial intersection with the orthogonal complement of the observation space gives injectivity. A mass-weighted left inverse recovers the original field. Remark 5 treats reverse projection separately.
 
-[`DDM.NoisyTrace.invertible`](../Recovery/NoisyTrace.lean#L77) — The uniform lower estimate in Lemma 3 uses affine tensor elements and a specified refinement. It cannot be transplanted to the diagonal reversals. Our inverse branch uses equal dimensions.
+[`DDM.NoisyTrace.invertible`](NoisyTrace.lean#L77) — The uniform lower estimate in Lemma 3 uses affine tensor elements and a specified refinement. It cannot be transplanted to the diagonal reversals. Our inverse branch uses equal dimensions.
 
 
 <a id="part-3"></a>
@@ -387,7 +387,7 @@ The three-dimensional projected kernel bound uses odd truncation degree at least
 
 The finite reconstruction solves a normal equation with independent sample and reconstruction dimensions. The square case reduces to their earlier consistency scheme.
 
-[`DDM.NoisyTrace.invertible`](../Recovery/NoisyTrace.lean#L77) — Oversampling is a way to change the observation map. Our proof of an inverse uses a square matrix.
+[`DDM.NoisyTrace.invertible`](NoisyTrace.lean#L77) — Oversampling is a way to change the observation map. Our proof of an inverse uses a square matrix.
 
 <a id="ahp"></a>
 ### B. Adcock, A. C. Hansen and C. Poon (2013)
@@ -396,7 +396,7 @@ The finite reconstruction solves a normal equation with independent sample and r
 
 Generalized sampling distinguishes the quasi-optimality constant determined by an angle from the absolute condition number defined through the sample norm.
 
-[`DDM.NoisyTrace.stable`](../Recovery/NoisyTrace.lean#L72) — With mass-normalized orthonormal coordinates the inverse amplifies a weakest measurement by the reciprocal of the gain. A general frame need not be normalized this way.
+[`DDM.NoisyTrace.stable`](NoisyTrace.lean#L72) — With mass-normalized orthonormal coordinates the inverse amplifies a weakest measurement by the reciprocal of the gain. A general frame need not be normalized this way.
 
 <a id="flw"></a>
 ### S. Foucart, C. Liao, S. Shahrampour and Y. Wang (2020)
@@ -405,7 +405,7 @@ Generalized sampling distinguishes the quasi-optimality constant determined by a
 
 The feasible set fixes the data and bounds the distance to an approximating subspace. Local worst-case error is optimized at that observation.
 
-[`DDM.NoisyTrace.opposite`](../Recovery/NoisyTrace.lean#L22) — Our lower bound chooses the specific datum zero, then bounds a global guarantee required at every datum.
+[`DDM.NoisyTrace.opposite`](NoisyTrace.lean#L22) — Our lower bound chooses the specific datum zero, then bounds a global guarantee required at every datum.
 
 <a id="fl"></a>
 ### S. Foucart and C. Liao (2021)
@@ -414,7 +414,7 @@ The feasible set fixes the data and bounds the distance to an approximating subs
 
 The proof of the lower bound pairs opposite feasible states with errors that cancel their observations. Theorem 10 treats a regularization choice for global worst-case error.
 
-[`DDM.NoisyTrace.opposite`](../Recovery/NoisyTrace.lean#L22) — Take the approximation space to be zero and use mass coordinates. We rely on the antipodal argument, with a direct proof also for singular matrices.
+[`DDM.NoisyTrace.opposite`](NoisyTrace.lean#L22) — Take the approximation space to be zero and use mass coordinates. We rely on the antipodal argument, with a direct proof also for singular matrices.
 
 <a id="fl2"></a>
 ### S. Foucart and C. Liao (2024)
@@ -423,7 +423,7 @@ The proof of the lower bound pairs opposite feasible states with errors that can
 
 For hyperellipsoidal model and noise sets the squared information radius follows from a two-variable quadratic domination problem.
 
-[`DDM.NoisyTrace.minimax`](../Recovery/NoisyTrace.lean#L104) — For identity output, Euclidean mass coordinates and a unit model ball, the constraint reduces to a half-plane. The closed form below is a specialization. The zero-noise endpoint has a direct proof.
+[`DDM.NoisyTrace.minimax`](NoisyTrace.lean#L104) — For identity output, Euclidean mass coordinates and a unit model ball, the constraint reduces to a half-plane. The closed form below is a specialization. The zero-noise endpoint has a direct proof.
 
 <a id="fh"></a>
 ### S. Foucart and N. Hengartner (2024)
@@ -432,7 +432,7 @@ For hyperellipsoidal model and noise sets the squared information radius follows
 
 The theorem gives a linear optimum for a scalar linear functional under symmetric convex model sets across several fidelities.
 
-[`DDM.NoisyTrace.lower`](../Recovery/NoisyTrace.lean#L64) — The whole trace is vector-valued. Additional independent observations change the feasible set in our lower bound.
+[`DDM.NoisyTrace.lower`](NoisyTrace.lean#L64) — The whole trace is vector-valued. Additional independent observations change the feasible set in our lower bound.
 
 
 <a id="part-5"></a>
@@ -481,7 +481,7 @@ The derivation treats general nondegenerate simplices before specializing to the
 
 The FE and learned models exchange displacements on two different interfaces in an overlap. Relaxation acts on displacement.
 
-[`DDM.TraceReturn.repeated`](../Recovery/TraceReturn.lean#L90) — A cycle across two different cuts includes subdomain solution operators. The adjoint cycle here uses one geometric interface.
+[`DDM.TraceReturn.repeated`](TraceReturn.lean#L90) — A cycle across two different cuts includes subdomain solution operators. The adjoint cycle here uses one geometric interface.
 
 <a id="cf"></a>
 ### S. Boldo, F. Clément, V. Martin, M. Mayero and H. Mouhcine (2026)

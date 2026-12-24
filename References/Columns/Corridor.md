@@ -76,7 +76,7 @@ See [the perturbation theorem](ColumnCut.lean#L1148) and [the sharp example](Col
 <p align="center">
   <a href="movement.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/movement-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/movement-mobile.svg">
       <img src="movement.svg" alt="Three linear gains and eleven minimum movement budgets">
     </picture>
   </a>

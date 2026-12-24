@@ -21,15 +21,15 @@ on:
       - 'References/field_graph.csv'
       - 'Supplements/Atlas/**'
       - 'Supplements/*/README.md'
-      - 'Proofs.md'
+      - 'docs/Proofs.md'
       - 'lean-toolchain'
       - 'lake*'
       - '**.json'
-      - 'Scripts/**'
+      - 'Verification/Scripts/**'
       - 'Experiments/**'
       - 'Verification/*.py'
       - 'Verification/Proofs.csv'
-      - 'assets/readme/*.csv'
+      - 'docs/figures/*.csv'
       - 'Supplements/*/*.csv'
       - 'Visualization/Website/**'
       - '.github/workflows/check.yml'
@@ -99,7 +99,7 @@ jobs:
       - name: Install the pinned closure and compile
         run: |
           lean --version
-          python3 Scripts/cache.py
+          python3 Verification/Scripts/cache.py
           lake build
       - name: Check the volume stopping example and its proof references
         run: lake env python3 References/check_field.py
@@ -115,19 +115,19 @@ jobs:
         run: lake env python3 References/check_weighted.py
       - name: Audit the kernel and independently replay each module
         run: |
-          lake env lean Scripts/Audit.lean
-          python3 Scripts/replay.py
+          lake env lean Verification/Scripts/Audit.lean
+          python3 Verification/Scripts/replay.py
       - name: Cross-check declaration inventory and offline site
         run: |
-          python3 Scripts/snapshot.py
-          python3 Scripts/site.py --check
-          python3 Scripts/check_classical.py
+          python3 Verification/Scripts/snapshot.py
+          python3 Verification/Scripts/site.py --check
+          python3 Verification/Scripts/check_classical.py
           python3 Verification/check_evidence.py --mathlib .lake/packages/mathlib
           python3 Experiments/check.py --check
           git diff --exit-code --stat -- lake-manifest.json Verification/kernel.json Verification/snapshot.json
       - name: Recompile supplementary Lean modules and compare the full graph
         run: |
-          lake env python3 Scripts/recheck_atlas.py
+          lake env python3 Verification/Scripts/recheck_atlas.py
           python3 Supplements/Atlas/paths.py
           python3 Supplements/Atlas/overlap.py
           python3 Supplements/Atlas/reconstruction.py

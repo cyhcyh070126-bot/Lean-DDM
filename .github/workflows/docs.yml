@@ -8,16 +8,16 @@ on:
       - '**.csv'
       - 'Verification/check*.py'
       - 'References/**'
-      - 'Blueprint/**'
+      - 'docs/Blueprint/**'
       - 'Visualization/**'
-      - 'assets/readme/**'
+      - 'docs/figures/**'
       - '**.svg'
       - '**.png'
       - '**.pdf'
       - 'lean-toolchain'
       - 'lake*'
-      - 'Scripts/check_readme.py'
-      - 'Scripts/foundations.py'
+      - 'Verification/Scripts/check_readme.py'
+      - 'Verification/Scripts/foundations.py'
       - 'Supplements/Atlas/paths.py'
       - '.github/workflows/docs.yml'
   pull_request:
@@ -37,8 +37,8 @@ jobs:
       - name: Check source hashes, proof paths, links and media
         run: |
           python3 Supplements/Atlas/paths.py
-          python3 Scripts/foundations.py
-          python3 Scripts/check_readme.py
+          python3 Verification/Scripts/foundations.py
+          python3 Verification/Scripts/check_readme.py
           python3 Visualization/check_sources.py
           python3 Visualization/mobile_figures.py
           python3 Verification/check_evidence.py

@@ -3,7 +3,7 @@ module
 public import DDM.XZ
 
 @[expose] public section
-/-! A single arbitrarily slow orbit. See Blueprint/Slow.md. -/
+/-! A single arbitrarily slow orbit. See docs/Blueprint/Slow.md. -/
 open Filter Topology DDM.Many DDM.XZ DDM.Cyclic
 noncomputable section
 namespace DDM.Slow

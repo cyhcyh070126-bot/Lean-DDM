@@ -2,7 +2,7 @@
 
 <p align="center"><strong>Domain decomposition in Lean 4</strong><br>Schwarz iteration, interface preconditioning and field reconstruction</p>
 
-Lean-DDM studies how interface data determine the accuracy and conditioning of domain decomposition methods. The [proofs](Proofs.md) cover Schwarz iteration, discrete interface operators and error bounds for fields reconstructed from subdomain solves. The [numerical studies](#numerical-experiments) compare the reconstructed fields with global finite element (FE) solutions.
+Lean-DDM studies how interface data determine the accuracy and conditioning of domain decomposition methods. The [proofs](docs/Proofs.md) cover Schwarz iteration, discrete interface operators and error bounds for fields reconstructed from subdomain solves. The [numerical studies](#numerical-experiments) compare the reconstructed fields with global finite element (FE) solutions.
 
 For nonoverlapping subdomains, the [vertex BDDC calculation](#vertex-bddc-under-mesh-refinement) gives an exact condition number on two reflected triangular meshes. With a coefficient ratio of 16, the condition number is **4.515625** under equal averaging and **1** under coefficient weighting at every resolution with at least two intervals per edge. A [separate spectral argument](#spectra-of-bddc-and-feti-dp) relates BDDC and FETI-DP through complementary projections.
 
@@ -10,15 +10,15 @@ For overlapping subdomains, the [reconstruction criterion](#optimal-reconstructi
 
 In a [Poisson test](#learned-and-exact-reactions-on-the-same-mesh) with a learned subdomain reaction, two runs reached relative displacement increments below $10^{-8}$ at step 27. The relative force imbalance was **5.45%** when the solver used every prediction. Checking each prediction against a finite element reaction reduced it to $1.40\times10^{-8}$.
 
-[Proof index](docs/Foundations.md) · [Numerical results](docs/Results.md) · [Figures](docs/FIGURES.md) · [Literature](docs/LiteratureSurvey.md) · [Reproduction](#reproduce-the-results)
+[Repository guide](docs/README.md) · [Proof index](docs/Foundations.md) · [Numerical results](docs/Results.md) · [Figures](docs/FIGURES.md) · [Literature](docs/LiteratureSurvey.md) · [Reproduction](#reproduce-the-results)
 
 <p align="center">
-  <a href="assets/readme/proof-graph.svg?raw=1" title="Open the rotating graph">
+  <a href="docs/figures/proof-graph.svg?raw=1" title="Open the rotating graph">
     <picture>
-      <source media="(prefers-reduced-motion: reduce) and (max-width: 680px)" srcset="assets/readme/proof-graph-mobile.png">
-      <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/proof-graph.png">
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="assets/readme/proof-graph-mobile.svg">
-      <img src="assets/readme/proof-graph.svg" width="1080" alt="A single Lean dependency graph with 30 labels. The graph rotates from a front view with the Poisson equation and Schur complement at the base, Schwarz methods in the middle and hybrid solvers at the top.">
+      <source media="(prefers-reduced-motion: reduce) and (max-width: 680px)" srcset="docs/figures/proof-graph-mobile.png">
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/figures/proof-graph.png">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/proof-graph-mobile.svg">
+      <img src="docs/figures/proof-graph.svg" width="1080" alt="A single Lean dependency graph with 30 labels. The graph rotates from a front view with the Poisson equation and Schur complement at the base, Schwarz methods in the middle and hybrid solvers at the top.">
     </picture>
   </a>
 </p>
@@ -26,7 +26,7 @@ In a [Poisson test](#learned-and-exact-reactions-on-the-same-mesh) with a learne
 
 <p align="center">
   <a href="Visualization/proof-graph.html?raw=1"><strong>Interactive graph</strong></a> &nbsp;·&nbsp;
-  <a href="assets/readme/proof-graph.pdf?raw=1">Vector PDF</a> &nbsp;·&nbsp;
+  <a href="docs/figures/proof-graph.pdf?raw=1">Vector PDF</a> &nbsp;·&nbsp;
   <a href="Visualization/media/proof-graph.mp4?raw=1">Film · 60 fps</a> &nbsp;·&nbsp;
   <a href="Visualization/README.md#theory-labels">30&nbsp;theory&nbsp;labels</a> &nbsp;·&nbsp;
   <a href="docs/FIGURES.md">All figures</a>
@@ -45,7 +45,7 @@ On overlapping subdomains, each Dirichlet solve supplies the boundary values for
 <p align="center">
   <a href="docs/Results.md#the-model">
     <picture>
-      <source media="(max-width: 620px)" type="image/svg+xml" srcset="assets/readme/first-exchange-mobile.svg">
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="docs/figures/first-exchange-mobile.svg">
       <img src="Experiments/Figures/first_exchange.svg" alt="A unit trace error falls to four ninths after two overlapping solves. On a split rod the raw update reverses the sign and doubles the error.">
     </picture>
   </a>
@@ -84,7 +84,7 @@ If $\beta$ is the largest generalized eigenvalue of $(N+D,N)$, the [relaxed Diri
 
 The [assembly proof](DDM/Interface.lean#L60) recovers the original block equations from the interface fixed point.
 
-The [subspace correction framework](https://www.cs.jhu.edu/~misha/ReadingSeminar/Papers/Xu1992.pdf#page=7) treats a local solve as a correction in a subspace. For a sweep of orthogonal projections, the [Xu–Zikatanov identity](Blueprint/XZ.md) relates the norm of the error operator to the cost of decomposing a vector into subspace components.
+The [subspace correction framework](https://www.cs.jhu.edu/~misha/ReadingSeminar/Papers/Xu1992.pdf#page=7) treats a local solve as a correction in a subspace. For a sweep of orthogonal projections, the [Xu–Zikatanov identity](docs/Blueprint/XZ.md) relates the norm of the error operator to the cost of decomposing a vector into subspace components.
 
 For a real H-matrix, choose positive weights $w_i$ so that the largest weighted off-diagonal row ratio is $\mu<1$. Let $R$ bound the incoming weighted maximum error. On each selected row, require the output error $y$ of the [inexact local solve](References/WeightedSchwarz.md) to satisfy
 
@@ -106,7 +106,7 @@ The condition is sharp. At $\mu+\varepsilon=1$, the [two-site construction](Refe
 <p align="center">
   <a href="References/Figures/weighted.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="assets/readme/weighted-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/weighted-mobile.svg">
       <img src="References/Figures/weighted.svg" alt="Both the additive and multiplicative three-site examples preserve a constant error when the relative row allowance reaches 0.4.">
     </picture>
   </a>
@@ -117,7 +117,7 @@ The condition is sharp. At $\mu+\varepsilon=1$, the [two-site construction](Refe
 <p align="center">
   <a href="References/Figures/weighted_proof.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="assets/readme/weighted-proof-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/weighted-proof-mobile.svg">
       <img src="References/Figures/weighted_proof.svg" alt="The row and patch bounds lead to convergence for both sweep orders. The right branch shows a stationary error at the limiting residual.">
     </picture>
   </a>
@@ -130,7 +130,7 @@ The next two tests illustrate how mesh size and stiffness affect the interpretat
 <p align="center">
   <a href="References/Figures/increments.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="assets/readme/increments-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/increments-mobile.svg">
       <img src="References/Figures/increments.svg" alt="A shrinking element hides a fixed trace error. A penalty on a fixed spring chain improves the residual bound only up to a strict ceiling.">
     </picture>
   </a>
@@ -153,7 +153,7 @@ On a finite patch, [invertibility](References/Columns/ColumnCut.lean#L1315) and 
 <p align="center">
   <a href="References/Interfaces/grounding.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="assets/readme/grounding-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/grounding-mobile.svg">
       <img src="References/Interfaces/grounding.svg" alt="Paths to the boundary on a grounded patch and a twelve-site component with no path to a pin">
     </picture>
   </a>
@@ -170,7 +170,7 @@ Consider scalar diffusion with positive constants $a$ on the left and $b$ on the
 <p align="center">
   <a href="References/Interfaces/assembly.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="assets/readme/assembly-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/assembly-mobile.svg">
       <img src="References/Interfaces/assembly.svg" alt="Reflected grids and the two shared corners of a partially assembled interface">
     </picture>
   </a>
@@ -187,7 +187,7 @@ where $S$ is the unit-coefficient form on either square. Reflection makes the tw
 <p align="center">
   <a href="References/Interfaces/coarse.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="assets/readme/coarse-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/coarse-mobile.svg">
       <img src="References/Interfaces/coarse.svg" alt="Lower and upper minimum-energy vertex functions">
     </picture>
   </a>
@@ -216,7 +216,7 @@ Both subspaces have positive dimension when $n\ge 2$. The [exact spectral condit
 <p align="center">
   <a href="References/Interfaces/refinement.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="assets/readme/refinement-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/refinement-mobile.svg">
       <img src="References/Interfaces/refinement.svg" alt="Spectral conditioning for six mesh sizes and a sweep of averaging weights">
     </picture>
   </a>
@@ -227,7 +227,7 @@ Both subspaces have positive dimension when $n\ge 2$. The [exact spectral condit
 <p align="center">
   <a href="References/Interfaces/correction.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="assets/readme/correction-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/correction-mobile.svg">
       <img src="References/Interfaces/correction.svg" alt="Separate coarse and fine trace components and the result of applying two averaging rules">
     </picture>
   </a>
@@ -238,7 +238,7 @@ Both subspaces have positive dimension when $n\ge 2$. The [exact spectral condit
 <p align="center">
   <a href="References/Interfaces/weight_detail.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="assets/readme/weight-detail-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/weight-detail-mobile.svg">
       <img src="References/Interfaces/weight_detail.svg" alt="The two sampled weights nearest the minimum and the signed error along the interface">
     </picture>
   </a>
@@ -282,7 +282,7 @@ where $U$ is the assembled space and $W$ the multiplier space. In particular, th
 <p align="center">
   <a href="References/Interfaces/spectra.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="assets/readme/spectra-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/spectra-mobile.svg">
       <img src="References/Interfaces/spectra.svg" alt="Shared roots at matched projections and the effect of changing the dual weight">
     </picture>
   </a>
@@ -303,7 +303,7 @@ In a two-subdomain parallel restricted additive Schwarz (RAS) iteration, the err
 <p align="center">
   <a href="References/Figures/parallel.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="assets/readme/parallel-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/parallel-mobile.svg">
       <img src="References/Figures/parallel.svg" alt="The peak of a four-point error falls from one to one quarter to one sixteenth. The dashed curve predicts twice the actual number of error halvings.">
     </picture>
   </a>
@@ -316,7 +316,7 @@ The first pair can reduce the trace error faster than the error in the interior.
 <p align="center">
   <a href="References/Figures/retained.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="assets/readme/retained-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/retained-mobile.svg">
       <img src="References/Figures/retained.svg" alt="The first pair scales both exchanged errors by one tenth. At site 5 it scales the error by one quarter. After the first reconstruction every site follows the one-tenth law.">
     </picture>
   </a>
@@ -351,7 +351,7 @@ A nonzero remainder selects a single cut. When the division is exact, the minimu
 <p align="center">
   <a href="References/Figures/cuts.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="assets/readme/cuts-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/cuts-mobile.svg">
       <img src="References/Figures/cuts.svg" alt="The dashed line marks the crossing. Rings mark the optimal integer cuts at 3 and 4 in (a) and at 1 and 2 in (b).">
     </picture>
   </a>
@@ -369,7 +369,7 @@ The [cubic identity](References/OptimalCut.lean#L306) shows that all cuts have t
 <p align="center">
   <a href="References/Figures/cut_proof.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="assets/readme/cut-proof-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/cut-proof-mobile.svg">
       <img src="References/Figures/cut_proof.svg" alt="The norm estimates and the integer comparison determine the optimal cuts. Arrows show direct proof references.">
     </picture>
   </a>
@@ -416,7 +416,7 @@ A target strictly between consecutive nodes gives a unique cut. At a node, the t
 <p align="center">
   <a href="References/Columns/graded.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="assets/readme/graded-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/graded-mobile.svg">
       <img src="References/Columns/graded.svg" alt="A graded chain with the resistance target and the six exact gains">
     </picture>
   </a>
@@ -462,7 +462,7 @@ The rule always gives a legal cut. If no marked column lies to the right of $b$,
 <p align="center">
   <a href="References/Columns/straight.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="assets/readme/straight-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/straight-mobile.svg">
       <img src="References/Columns/straight.svg" alt="Same scale for the straight and row-dependent reconstructions, with exchange columns in blue">
     </picture>
   </a>
@@ -477,7 +477,7 @@ On the same grid, a straight cut gives a worst two-step gain of 0.05520. Allowin
 <p align="center">
   <a href="References/Columns/movement.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="assets/readme/movement-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/movement-mobile.svg">
       <img src="References/Columns/movement.svg" alt="Minimum linear gain for three step allowances and smallest allowance attaining the independent-row optimum at eleven input radii">
     </picture>
   </a>
@@ -520,7 +520,7 @@ In the nonlinear example, a cubic reaction acts on the first six columns. Increa
 <p align="center">
   <a href="References/Columns/reacting.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="assets/readme/reacting-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/reacting-mobile.svg">
       <img src="References/Columns/reacting.svg" alt="Normalized full-field errors and optimal cuts for three cubic-reaction cases">
     </picture>
   </a>
@@ -531,7 +531,7 @@ In the nonlinear example, a cubic reaction acts on the first six columns. Increa
 <p align="center">
   <a href="References/Columns/amplitude.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="assets/readme/amplitude-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/amplitude-mobile.svg">
       <img src="References/Columns/amplitude.svg" alt="Gains for each candidate and the minimizing column for eleven sampled radii">
     </picture>
   </a>
@@ -592,7 +592,7 @@ The [factor two is sharp](References/NewtonBudget.lean#L40). If a learned respon
 <p align="center">
   <a href="References/Figures/newton.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="assets/readme/newton-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/newton-mobile.svg">
       <img src="References/Figures/newton.svg" alt="Two residuals equal one at zero but have distinct roots. Equal relative solver tolerances also permit different updates.">
     </picture>
   </a>
@@ -614,7 +614,7 @@ The larger of the two modal factors determines the worst case. A perturbation in
 <p align="center">
   <a href="References/Figures/transmission.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="assets/readme/transmission-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/transmission-mobile.svg">
       <img src="References/Figures/transmission.svg" alt="Exact reflection curves have their best common parameter at four. With a defect on impedance one the optimum is two and the original choice can amplify errors.">
     </picture>
   </a>
@@ -625,7 +625,7 @@ The larger of the two modal factors determines the worst case. A perturbation in
 <p align="center">
   <a href="References/Figures/unpaired.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="assets/readme/unpaired-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/unpaired-mobile.svg">
       <img src="References/Figures/unpaired.svg" alt="Aligned modes give the best parameter at four. Replacing the second pair by one and sixteen moves the minimum to 8.5 and makes four unstable.">
     </picture>
   </a>
@@ -644,7 +644,7 @@ The example below compares the information obtained from long iterations with th
 <p align="center">
   <a href="References/Figures/sampling.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="assets/readme/sampling-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/sampling-mobile.svg">
       <img src="References/Figures/sampling.svg" alt="The power estimates approach 0.6. Two coordinate probes underestimate the norm most strongly near 45 degrees.">
     </picture>
   </a>
@@ -679,22 +679,22 @@ The squared energy error of a reconstructed displacement $y$ is $(y-A^{-1}f)^\to
 
 ## Numerical experiments
 
-The first comparison uses a [Poisson problem](Proofs.md#one-poisson-problem-on-a-common-mesh) on 4,096 linear triangles. Each method starts from zero interface data. We report the first sweep at which the maximum absolute nodal error relative to a global FE solution is at most $10^{-8}$.
+The first comparison uses a [Poisson problem](docs/Proofs.md#one-poisson-problem-on-a-common-mesh) on 4,096 linear triangles. Each method starts from zero interface data. We report the first sweep at which the maximum absolute nodal error relative to a global FE solution is at most $10^{-8}$.
 
 <p align="center">
-  <a href="assets/readme/poisson-figures.pdf?raw=1">
+  <a href="docs/figures/poisson-figures.pdf?raw=1">
     <picture>
-      <source media="(max-width: 620px)" type="image/png" srcset="assets/readme/comparison-mobile.png">
-      <img src="assets/readme/comparison.png" alt="Global FE solution, reconstructed solution and absolute error for overlapping Schwarz, Dirichlet–Neumann and Robin–Robin on the same mesh.">
+      <source media="(max-width: 620px)" type="image/png" srcset="docs/figures/comparison-mobile.png">
+      <img src="docs/figures/comparison.png" alt="Global FE solution, reconstructed solution and absolute error for overlapping Schwarz, Dirichlet–Neumann and Robin–Robin on the same mesh.">
     </picture>
   </a>
 </p>
 
 **Poisson solutions on a common mesh.** The global and reconstructed fields share a color scale. Panels (c), (f) and (i) show interpolated absolute nodal errors in units of $10^{-9}$. Schwarz, Dirichlet–Neumann and Robin–Robin require 24, 27 and 11 sweeps, respectively.
 
-Adding [vertical mode 15](Proofs.md#dependence-of-sweep-counts-on-the-test-problem) increases the Robin count to 61 at the same impedance. The other two counts remain unchanged. Work per sweep differs across methods.
+Adding [vertical mode 15](docs/Proofs.md#dependence-of-sweep-counts-on-the-test-problem) increases the Robin count to 61 at the same impedance. The other two counts remain unchanged. Work per sweep differs across methods.
 
-[Eight figures with captions](assets/readme/poisson-figures.pdf?raw=1) · [Local fields and reconstruction](assets/readme/schwarz.png) · [Convergence histories](assets/readme/rates.png) · [Sweep records](assets/readme/poisson.csv)
+[Eight figures with captions](docs/figures/poisson-figures.pdf?raw=1) · [Local fields and reconstruction](docs/figures/schwarz.png) · [Convergence histories](docs/figures/rates.png) · [Sweep records](docs/figures/poisson.csv)
 
 <a id="learned-and-exact-reactions-on-the-same-mesh"></a>
 
@@ -705,10 +705,10 @@ To isolate the effect of the reaction model, we fixed the mesh, load, relaxation
 Panel (a) uses every prediction. Panel (b) applies the [reaction test](#inexact-interface-solves-and-learned-reactions) with $\eta=1/4$.
 
 <p align="center">
-  <a href="assets/readme/reaction-check.pdf?raw=1">
+  <a href="docs/figures/reaction-check.pdf?raw=1">
     <picture>
-      <source media="(max-width: 620px)" type="image/svg+xml" srcset="assets/readme/reaction-check-mobile.svg">
-      <img src="assets/readme/reaction-check.svg" alt="Direct prediction leaves a 5.45% force imbalance at update 27 despite a tiny displacement change. With FE fallback from update 6 the relative force imbalance falls to 1.40 times ten to the minus eight.">
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="docs/figures/reaction-check-mobile.svg">
+      <img src="docs/figures/reaction-check.svg" alt="Direct prediction leaves a 5.45% force imbalance at update 27 despite a tiny displacement change. With FE fallback from update 6 the relative force imbalance falls to 1.40 times ten to the minus eight.">
     </picture>
   </a>
 </p>
@@ -723,7 +723,7 @@ The table compares the exact left reaction, a direct prediction and a prediction
 | Direct | $1.33\times10^{-2}$ | $5.45\times10^{-2}$ |
 | Fallback | $1.04\times10^{-8}$ | $1.40\times10^{-8}$ |
 
-On this mesh, let $S$ be the assembled interface stiffness, $g$ the condensed load and $r_k=Sx_k-g$. With exact interior recovery, the [discrete maximum principle](Proofs.md#a-field-error-bound-without-a-reference-solve) identifies the maximum absolute nodal error $E_k$ with the maximum trace error.
+On this mesh, let $S$ be the assembled interface stiffness, $g$ the condensed load and $r_k=Sx_k-g$. With exact interior recovery, the [discrete maximum principle](docs/Proofs.md#a-field-error-bound-without-a-reference-solve) identifies the maximum absolute nodal error $E_k$ with the maximum trace error.
 
 ```math
 E_k=\lVert S^{-1}r_k\rVert_\infty.
@@ -739,7 +739,7 @@ The bound first fell below the tolerance $10^{-8}$ at **step 29**, after five ac
 
 The run that accepted every prediction still had a 5.45% force imbalance at step 64.
 
-[Vector PDF](assets/readme/reaction-check.pdf?raw=1) · [Full fields](assets/readme/trace-fields.svg) · [Decision history](assets/readme/decisions.png) · [All updates](assets/readme/matched.csv) · [Training and linear control](docs/Results.md#learned-reactions-on-the-poisson-mesh)
+[Vector PDF](docs/figures/reaction-check.pdf?raw=1) · [Full fields](docs/figures/trace-fields.svg) · [Decision history](docs/figures/decisions.png) · [All updates](docs/figures/matched.csv) · [Training and linear control](docs/Results.md#learned-reactions-on-the-poisson-mesh)
 
 <details>
 <summary>Nonmatching trace grids and a change in diffusivity</summary>
@@ -749,10 +749,10 @@ We trained five DeepONets to predict the left subdomain’s nodal reactions from
 Each nominal run reached an update below $10^{-11}$. After a material change, all five frozen traces exceeded the squared energy tolerance $10^{-3}$. One exact reaction at each trace certified the failure and supplied the data for a correction.
 
 <p align="center">
-  <a href="assets/readme/reaction-bounds.pdf?raw=1">
+  <a href="docs/figures/reaction-bounds.pdf?raw=1">
     <picture>
-      <source media="(max-width: 620px)" type="image/svg+xml" srcset="assets/readme/reaction-bounds-mobile.svg">
-      <img src="assets/readme/reaction-bounds.svg" alt="For all five seeds the original error interval lies above tolerance and the corrected upper bound lies below it. A separate experiment tracks the compliance interval.">
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="docs/figures/reaction-bounds-mobile.svg">
+      <img src="docs/figures/reaction-bounds.svg" alt="For all five seeds the original error interval lies above tolerance and the corrected upper bound lies below it. A separate experiment tracks the compliance interval.">
     </picture>
   </a>
 </p>
@@ -761,15 +761,15 @@ Each nominal run reached an update below $10^{-11}$. After a material change, al
 
 **Compliance bounds.** Panel (d) concerns a separate experiment without a learned starting trace. Each query uses the current weighted center. The solid curve is the compliance interval width, with upper bound $\Delta_0/9^k$ after $k$ queries. Filled and open circles denote rational arithmetic and arithmetic at 90 decimal digits, respectively.
 
-[Vector PDF](assets/readme/reaction-bounds.pdf?raw=1) · [Problem, training and checks](Experiments/ReactionBounds/README.md) · [Numerical values](Experiments/ReactionBounds/results.json)
+[Vector PDF](docs/figures/reaction-bounds.pdf?raw=1) · [Problem, training and checks](Experiments/ReactionBounds/README.md) · [Numerical values](Experiments/ReactionBounds/results.json)
 
 The second test pairs 16 material configurations with seven initial traces. Both corrections use the same measured response and one additional reference solve after a shared load solve. The conditioned correction uses the measurement to tighten the stiffness bounds.
 
 <p align="center">
-  <a href="assets/readme/material-catalogue.pdf?raw=1">
+  <a href="docs/figures/material-catalogue.pdf?raw=1">
     <picture>
-      <source media="(max-width: 620px)" type="image/svg+xml" srcset="assets/readme/material-catalogue-mobile.svg">
-      <img src="assets/readme/material-catalogue.svg" alt="Seven starts on sixteen materials. The reference bound certifies three corrections. The conditioned bound certifies all 112.">
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="docs/figures/material-catalogue-mobile.svg">
+      <img src="docs/figures/material-catalogue.svg" alt="Seven starts on sixteen materials. The reference bound certifies three corrections. The conditioned bound certifies all 112.">
     </picture>
   </a>
 </p>
@@ -793,8 +793,8 @@ The three-dimensional test uses the [quarter-tube model of Wang, Gupta, Ruan and
 <p align="center">
   <a href="docs/Results.md#a-three-dimensional-tube">
     <picture>
-      <source media="(max-width: 620px)" type="image/svg+xml" srcset="assets/readme/tube-section-mobile.svg">
-      <img src="assets/readme/tube-section.svg" alt="Tube cross sections, displacement differences and convergence histories for relaxation and IQN-ILS.">
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="docs/figures/tube-section-mobile.svg">
+      <img src="docs/figures/tube-section.svg" alt="Tube cross sections, displacement differences and convergence histories for relaxation and IQN-ILS.">
     </picture>
   </a>
 </p>
@@ -840,7 +840,7 @@ The baseline takes two Picard steps. Each network supplies the initial predictio
 | 3.5 | 440 | **237** | 238 |
 | Total | 952 | 567 | **562** |
 
-[Detailed results and figures](docs/Results.md#numerical-experiments) · [Numerical records](docs/FIGURES.md#numerical-records) · [Seven solver figures](assets/readme/solver-figures.pdf?raw=1)
+[Detailed results and figures](docs/Results.md#numerical-experiments) · [Numerical records](docs/FIGURES.md#numerical-records) · [Seven solver figures](docs/figures/solver-figures.pdf?raw=1)
 
 </details>
 
@@ -871,11 +871,11 @@ The [numerical records](docs/Results.md), [proof review](docs/ScientificReview.m
 The repository pins [Lean 4.36.0](lean-toolchain) and [Mathlib fc4f59e](lake-manifest.json). With [elan](https://github.com/leanprover/elan) and Python 3.13 installed, run the following commands from the repository root.
 
 ```sh
-python Scripts/verify.py --cache
-lake env python Scripts/recheck_atlas.py
-python Scripts/foundations.py
-python Scripts/check_scope.py
-python Scripts/check_readme.py
+python Verification/Scripts/verify.py --cache
+lake env python Verification/Scripts/recheck_atlas.py
+python Verification/Scripts/foundations.py
+python Verification/Scripts/check_scope.py
+python Verification/Scripts/check_readme.py
 python References/check_passages.py
 lake env python References/check_field.py
 python References/check_schur_notes.py

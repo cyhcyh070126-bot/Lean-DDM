@@ -66,7 +66,7 @@ def probes():
 def numerical():
     main = read("README.md")
     assert probes() in read("Experiments/TraceAudit/README.md")
-    matched = rows("assets/readme/matched.csv")
+    matched = rows("docs/figures/matched.csv")
     assert len(matched) == 504
     for (method, seed), run in group(matched, "method", "seed").items():
         assert [int(r["update"]) for r in run] == list(range(len(run)))
@@ -76,7 +76,7 @@ def numerical():
             assert Counter(x["next_reaction"] for x in run) == {"network":5, "fallback":24, "":1}
         if method == "direct" and seed == "617":
             assert len(run) == 65 and f"{float(run[-1]['relative_FE_residual']):.2%}" in main
-    sweeps = rows("assets/readme/poisson.csv")
+    sweeps = rows("docs/figures/poisson.csv")
     assert len(sweeps) == 714
     expected = {"Schwarz":24, "DN":27, "Robin":11}
     sizes = {16:24, 32:48, 64:94, 128:188}
@@ -94,7 +94,7 @@ def numerical():
     vals = [float(x["true_residual"]) for x in seven if x["method"] == "FE-NO"]
     assert len(vals) == 10 and f"{min(vals):.2%}–{max(vals):.2%}" in main
     assert max(float(x["true_residual"]) for x in seven if x["method"] in ("guarded","cached")) < 2e-7
-    tube = rows("assets/readme/tube_p2.csv")
+    tube = rows("docs/figures/tube_p2.csv")
     assert len(tube) == 144
     for (method,), series in group(tube, "method").items():
         last = {"IQN-ILS":24, "relaxation":118}[method]

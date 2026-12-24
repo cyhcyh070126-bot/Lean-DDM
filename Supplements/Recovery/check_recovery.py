@@ -10,7 +10,7 @@ if len(sys.argv)<2:
 deps=[Path(p).resolve() for p in sys.argv[1:]]
 assert all(p.is_dir() for p in deps)
 prev=json.loads((deps[0]/"dependency_graph.json").read_bytes())
-base=(root/"Scripts/Audit.lean").read_text(encoding="utf8").split("#print axioms")[0]
+base=(root/"Verification/Scripts/Audit.lean").read_text(encoding="utf8").split("#print axioms")[0]
 out=Path(tempfile.mkdtemp(prefix="ddm-recovery-"))
 print("Artifacts",out,flush=True)
 paths=[str(Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p]

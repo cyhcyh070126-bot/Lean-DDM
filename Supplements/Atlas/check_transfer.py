@@ -66,7 +66,7 @@ for m in mods:
     run("lean","-DautoImplicit=false","-DwarningAsError=true","-o",m+".olean",m+".lean")
     run("leanchecker","-v",m)
 
-audit=(root/"Scripts/Audit.lean").read_text(encoding="utf8").split("#print axioms")[0]
+audit=(root/"Verification/Scripts/Audit.lean").read_text(encoding="utf8").split("#print axioms")[0]
 audit=audit.replace("import DDM\n","".join("import "+m+"\n" for m in mods))
 condition="mod == "+chr(96)+"DDM || mod.getRoot == "+chr(96)+"DDM"
 assert condition in audit

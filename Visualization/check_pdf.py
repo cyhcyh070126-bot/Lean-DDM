@@ -7,7 +7,7 @@ import re
 import pdfplumber
 
 HERE = Path(__file__).resolve().parent
-ART = HERE.parent / "assets" / "readme"
+ART = HERE.parent / "docs" / "figures"
 
 
 def clean(page):

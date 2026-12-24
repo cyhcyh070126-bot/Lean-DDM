@@ -328,13 +328,13 @@ python elasticity.py
 python panels.py
 ```
 
-The replay extracts one unambiguous source block per module into a fresh directory. It checks SHA-256 hashes for sources and edge lists, compiles with `-DautoImplicit=false -DwarningAsError=true`, runs `leanchecker -v` on each module and invokes [the Lean environment audit](../../Scripts/Audit.lean). The audit checks axiom closures of all declarations, including generated helpers. The replay also prints axioms for each named declaration. The observed union is `propext`, `Classical.choice` and `Quot.sound`. No admitted proofs or additional axioms were required. Both the proof paths in this chapter and the displayed dependency arrows are checked against body constants.
+The replay extracts one unambiguous source block per module into a fresh directory. It checks SHA-256 hashes for sources and edge lists, compiles with `-DautoImplicit=false -DwarningAsError=true`, runs `leanchecker -v` on each module and invokes [the Lean environment audit](../../Verification/Scripts/Audit.lean). The audit checks axiom closures of all declarations, including generated helpers. The replay also prints axioms for each named declaration. The observed union is `propext`, `Classical.choice` and `Quot.sound`. No admitted proofs or additional axioms were required. Both the proof paths in this chapter and the displayed dependency arrows are checked against body constants.
 
 The proof replay writes `dependency_graph.json`, per-module JSON records, exact edge lists and all Lean files. The optional merge adds `combined.json` and `combined.graphml`. An incomplete query name searches by substring. The experiment writes `results.json` and the figure script emits SVG and 600 dpi PNG files. The scripts prefer Times New Roman and fall back to Liberation Serif or DejaVu Serif.
 
 ### Verification record
 
-The independent run reproduced the 17 modules from their Markdown blocks. The core audit matched the checked-in JSON byte for byte. On Windows a single check of the full DDM namespace exited abnormally. Replaying each of the 51 mathematical core modules separately, as in [the core replay script](../../Scripts/replay.py), succeeded for every module. The extracted replay and graph commands ran in separate temporary directories. An independent numerical replay reproduced the results, SVG files and high-resolution PNG files byte for byte on the recorded environment. Each numerical run checks active hypotheses with exact rational comparisons on the example. Results refer to this fixed snapshot. The core workflow and chapter replay are distinct checks.
+The independent run reproduced the 17 modules from their Markdown blocks. The core audit matched the checked-in JSON byte for byte. On Windows a single check of the full DDM namespace exited abnormally. Replaying each of the 51 mathematical core modules separately, as in [the core replay script](../../Verification/Scripts/replay.py), succeeded for every module. The extracted replay and graph commands ran in separate temporary directories. An independent numerical replay reproduced the results, SVG files and high-resolution PNG files byte for byte on the recorded environment. Each numerical run checks active hypotheses with exact rational comparisons on the example. Results refer to this fixed snapshot. The core workflow and chapter replay are distinct checks.
 
 <details>
 <summary>Replay and extract the seventeen proof graphs</summary>
@@ -346,7 +346,7 @@ import hashlib, json, os, re, subprocess, tempfile
 if not __debug__:
     raise SystemExit("Use Python without -O")
 root = Path.cwd()
-main = (root/"Proofs.md").read_text(encoding="utf8")
+main = (root/"docs/Proofs.md").read_text(encoding="utf8")
 chapter = (root/"Supplements/Equilibration/README.md").read_text(encoding="utf8")
 extra = (root/"Supplements/Acceleration/README.md").read_text(encoding="utf8")
 addition = (root/"Supplements/Inexact/README.md").read_text(encoding="utf8")
@@ -358,7 +358,7 @@ print("Artifacts", out, flush=True)
 paths = [str(Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p]
 os.environ["LEAN_PATH"] = os.pathsep.join([str(out)]+paths)
 os.chdir(out)
-template = (root/"Scripts/Audit.lean").read_text(encoding="utf8").split("#print axioms")[0]
+template = (root/"Verification/Scripts/Audit.lean").read_text(encoding="utf8").split("#print axioms")[0]
 def run(*args):
     subprocess.run(args,check=True)
 graph = {}

@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mt
 import typography as paper
 
-ART = Path(__file__).resolve().parents[1] / "assets/readme"
+ART = Path(__file__).resolve().parents[1] / "docs/figures"
 BLUE, RUST = "#17668b", "#ab4216"
 END = 27
 

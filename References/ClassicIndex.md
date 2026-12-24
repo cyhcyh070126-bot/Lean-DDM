@@ -1,6 +1,6 @@
 # Classical domain decomposition · theorem index
 
-[Reading guide](Classical.md) · [Derivations](../Blueprint/Classic.md) · [Home](../README.md)
+[Reading guide](Classical.md) · [Derivations](../docs/Blueprint/Classic.md) · [Home](../README.md)
 
 Each group lists the source passage, the hypotheses used in Lean and the declarations that depend on them. Group identifiers belong to this index. The [edition notes](../docs/LiteratureSurvey.md#editions-and-online-access) distinguish manuscript pagination from published pages.
 

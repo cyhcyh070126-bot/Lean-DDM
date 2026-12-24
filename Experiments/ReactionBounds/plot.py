@@ -150,6 +150,6 @@ def render(dest, preview=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--preview", type=Path)
-    parser.add_argument("--output", type=Path, default=ROOT / "assets/readme/reaction-bounds.svg")
+    parser.add_argument("--output", type=Path, default=ROOT / "docs/figures/reaction-bounds.svg")
     args = parser.parse_args()
     render(args.output, args.preview)

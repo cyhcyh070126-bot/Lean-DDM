@@ -12,7 +12,7 @@ else:
     from axis_labels import check_project
 
 ROOT = Path(__file__).resolve().parents[1]
-ART = ROOT / "assets/readme"
+ART = ROOT / "docs/figures"
 FIG = ROOT / "Experiments/Figures"
 HREF = "{http://www.w3.org/1999/xlink}href"
 FONTS = {"TimesNewRomanPSMT", "TimesNewRomanPS-BoldMT",
@@ -135,7 +135,7 @@ def check_axis_sizes():
     counts = Counter()
     plates = 0
     roles = {"matplotlib.axis_": 16.0, "xtick_": 14.5, "ytick_": 14.5, "legend_": 14.5}
-    for directory in ("References", "Experiments", "Supplements", "assets/readme"):
+    for directory in ("References", "Experiments", "Supplements", "docs/figures"):
         for path in sorted((ROOT / directory).rglob("*.svg")):
             # The mobile SVGs reuse the same glyphs through clipped viewports.
             if path.name.endswith("-mobile.svg") or b"matplotlib.axis_" not in path.read_bytes():

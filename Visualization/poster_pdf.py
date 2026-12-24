@@ -12,7 +12,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
 HERE = Path(__file__).resolve().parent
-OUTPUT = HERE.parent / "assets/readme/proof-graph.pdf"
+OUTPUT = HERE.parent / "docs/figures/proof-graph.pdf"
 
 
 def render(scene):

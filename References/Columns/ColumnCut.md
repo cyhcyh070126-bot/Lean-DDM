@@ -2,7 +2,7 @@
 
 The question is which copy of each overlapping unknown to keep. Both patch solves, their exchange surfaces and the input set stay fixed. We measure the maximum nodal error after **two synchronous updates**. The cut changes which values enter the reconstructed field.
 
-[Lean module](ColumnCut.lean) · [71 named theorems](Proofs.md) · [Proof structure](../../Blueprint/ColumnCut.md) · [Seven vector plates](columns.pdf) · [Source notes](Sources.md)
+[Lean module](ColumnCut.lean) · [71 named theorems](Proofs.md) · [Proof structure](../../docs/Blueprint/ColumnCut.md) · [Seven vector plates](columns.pdf) · [Source notes](Sources.md)
 
 ## A chain with unequal resistances
 
@@ -64,7 +64,7 @@ Moving the cut from $m$ to $m+1$ exchanges responsibility for exactly one node. 
 <p align="center">
   <a href="graded.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/graded-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/graded-mobile.svg">
       <img src="graded.svg" alt="Graded chain and gains at every legal cut">
     </picture>
   </a>
@@ -188,7 +188,7 @@ Every assignment has cost at least the middle expression. Independent row minimi
 <p align="center">
   <a href="straight.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/straight-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/straight-mobile.svg">
       <img src="straight.svg" alt="Worst nodal errors with one common scale and a black boundary between the two retained fields">
     </picture>
   </a>
@@ -206,7 +206,7 @@ The reduction lies between **15.17% and 15.18%**. This is a selected heterogeneo
 <p align="center">
   <a href="limits.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/limits-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/limits-mobile.svg">
       <img src="limits.svg" alt="Left and right maxima and the straight cuts satisfying six tolerances">
     </picture>
   </a>
@@ -229,7 +229,7 @@ The positive scaling by $1/t$ leaves the minimizers unchanged at fixed $t$. With
 <p align="center">
   <a href="reacting.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/reacting-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/reacting-mobile.svg">
       <img src="reacting.svg" alt="Three normalized nonlinear error fields on the same color scale">
     </picture>
   </a>
@@ -244,7 +244,7 @@ The positive scaling by $1/t$ leaves the minimizers unchanged at fixed $t$. With
 <p align="center">
   <a href="amplitude.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/amplitude-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/amplitude-mobile.svg">
       <img src="amplitude.svg" alt="Normalized gains and exact decisions for eleven separate input radii">
     </picture>
   </a>
@@ -291,7 +291,7 @@ With `python References/Columns/matrix.py` and NumPy, each of the ten computed n
 <p align="center">
   <a href="proof.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/proof-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/proof-mobile.svg">
       <img src="proof.svg" alt="Selected direct proof references for the interval, finite table and nonlinear graph theorems">
     </picture>
   </a>

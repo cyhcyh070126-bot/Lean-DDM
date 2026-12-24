@@ -75,7 +75,7 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable Python assertions")
     histories = defaultdict(list)
-    with (ROOT / "assets/readme/poisson.csv").open(encoding="utf8", newline="") as f:
+    with (ROOT / "docs/figures/poisson.csv").open(encoding="utf8", newline="") as f:
         for item in csv.DictReader(f):
             histories[tuple(item[k] for k in ("cells_per_unit", "solution", "method", "overlap_rule"))].append(item)
     assert len(histories) == 19 and sum(map(len, histories.values())) == 714

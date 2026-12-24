@@ -75,7 +75,7 @@ The [twelve-interval example](Figures/README.md#from-the-exchanged-traces-to-the
 <p align="center">
   <a href="Figures/retained.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../assets/readme/retained-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../docs/figures/retained-mobile.svg">
       <img src="Figures/retained.svg" alt="The interface factor describes the field after one reconstruction.">
     </picture>
   </a>
@@ -139,7 +139,7 @@ The formalization uses real fields on the finite set of interior sites with Math
 | [Minimum](OptimalCut.lean#L212) · [All minimizers](OptimalCut.lean#L230) | `IsLeast` gives attainment and a bound on every competitor. The equivalence handles one feasible cut, an integral crossing and a tie between two distinct cuts. |
 | [Cubic identity](OptimalCut.lean#L306) | The third update is the first multiplied by $q$ on every field. |
 
-[Proof diagram](Figures/cut_proof.svg) · [Blueprint](../Blueprint/OptimalCut.md) · [Direct declaration references](cut_graph.csv)
+[Proof diagram](Figures/cut_proof.svg) · [Blueprint](../docs/Blueprint/OptimalCut.md) · [Direct declaration references](cut_graph.csv)
 
 After the [pinned build](../README.md#reproduce-the-results), run `lake env python References/check_parallel.py`. This compiles the source, checks each declaration's axiom dependencies, runs `leanchecker` and compares the exported type and proof references with the committed tables.
 

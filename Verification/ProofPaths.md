@@ -17,15 +17,15 @@ The mathematical snapshot is `010bcca`. Start at a result and follow constants i
 | [Cyclic.halperin](../DDM/Cyclic.lean#L203) | 32 | 21 | 3 | A repeated finite product converges strongly to the intersection projection. |
 | [ClosedSum.convergence](../DDM/ClosedSum.lean#L120) | 22 | 19 | 4 | Full algebraic sum yields a quantitative splitting and two convergence results. |
 
-The rows overlap. Adding them would count shared work several times. The [continuous checks](../Scripts/check_classical.py) guard specific paths. This page records the counts for this revision only.
+The rows overlap. Adding them would count shared work several times. The [continuous checks](Scripts/check_classical.py) guard specific paths. This page records the counts for this revision only.
 
 ## Three tests of mathematical meaning
 
-`Threshold.step_two_insufficient` tests the hypotheses of a disputed step in the published proof. `Planes.example_slow` constructs a slow orbit by an independent argument. [Source comparison](../Blueprint/Obstruction.md).
+`Threshold.step_two_insufficient` tests the hypotheses of a disputed step in the published proof. `Planes.example_slow` constructs a slow orbit by an independent argument. [Source comparison](../docs/Blueprint/Obstruction.md).
 
 `XZ.strong_iff` and `XZ.strict_iff` distinguish strong convergence from uniform contraction. Density and equality of the algebraic sum are distinct in infinite dimension. The fixed pair in [Planes](../DDM/Planes.lean) supplies an example where they separate.
 
-`SharpDN.optimal` minimizes the uniform bound in `SharpDN.Uniform` in the norm induced by the receiving quadratic form. The two strict inequalities in `MetricExample.transient` illustrate the dependence on that choice of norm. [Matrix calculation](../Blueprint/SharpDN.md).
+`SharpDN.optimal` minimizes the uniform bound in `SharpDN.Uniform` in the norm induced by the receiving quadratic form. The two strict inequalities in `MetricExample.transient` illustrate the dependence on that choice of norm. [Matrix calculation](../docs/Blueprint/SharpDN.md).
 
 ## Reproduce these counts
 

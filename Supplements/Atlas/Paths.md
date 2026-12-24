@@ -2,7 +2,7 @@
 
 [Mathematical guide](README.md) · [Variable sweeps](VariableSweep.md) · [Krylov transfer](Transfer.md) · [Dependency table](dependencies.csv)
 
-Read left to right, from prerequisite to result. Each arrow records a constant used in the next declaration's body. Breadth-first search selects one shortest path per query. For generated constants without a source range, the link in parentheses opens the enclosing declaration when identifiable or the module start. The `GridPatches` links open the original `Patches` block in [the proof companion](../../Proofs.md).
+Read left to right, from prerequisite to result. Each arrow records a constant used in the next declaration's body. Breadth-first search selects one shortest path per query. For generated constants without a source range, the link in parentheses opens the enclosing declaration when identifiable or the module start. The `GridPatches` links open the original `Patches` block in [the proof companion](../../docs/Proofs.md).
 
 ## Departure from the reference field at small loads
 
@@ -44,26 +44,26 @@ Read left to right, from prerequisite to result. Each arrow records a constant u
 
 - [`Dirichlet.well_posed`](../../DDM/Dirichlet.lean#L85) → [`Rectangle.end_to_end`](../../DDM/Rectangle.lean#L96)
 - [`Maximum.compare_abs`](../../DDM/Maximum.lean#L120) → [`Strips.from_right`](../../DDM/Strips.lean#L22) → [`Strips.both`](../../DDM/Strips.lean#L83) → [`Rectangle.end_to_end`](../../DDM/Rectangle.lean#L96)
-- [`Disk.analytic`](../../Proofs.md?plain=1#L3442) → [`DiskSquare.representation`](../../Proofs.md?plain=1#L4327) → [`DiskSquare.regularity`](../../Proofs.md?plain=1#L4382) → [`DiskSquare.classical`](../../Proofs.md?plain=1#L4411)
-- [`DiskSquare.contraction`](../../Proofs.md?plain=1#L3770) → [`DiskSquare.exists_fixed`](../../Proofs.md?plain=1#L3825) → [`DiskSquare.build`](../../Proofs.md?plain=1#L4217) → [`DiskSquare.dirichlet`](../../Proofs.md?plain=1#L4234) → [`DiskSquare.classical`](../../Proofs.md?plain=1#L4411)
-- [`Error.tube`](../../DDM/Error.lean#L19) → [`DiskSquare.radius_tail`](../../Proofs.md?plain=1#L4640) → [`DiskSquare.radius_limit`](../../Proofs.md?plain=1#L4650) → [`DiskSquare.inexact_uniform`](../../Proofs.md?plain=1#L4691)
-- [`Chain.decompose`](../../Proofs.md?plain=1#L6840) → [`Chain.sums`](../../Proofs.md?plain=1#L6865) → [`Chain.first_trace`](../../Proofs.md?plain=1#L7359) → [`Chain.sweep_values`](../../Proofs.md?plain=1#L7371) → [`Chain.sweep_energy`](../../Proofs.md?plain=1#L7387) → [`Chain.worst_orbit`](../../Proofs.md?plain=1#L7459)
-- [`Chain.positive`](../../Proofs.md?plain=1#L6738) → [`GridPatches.limit`](../../Proofs.md?plain=1#L6301)
+- [`Disk.analytic`](../../docs/Proofs.md?plain=1#L3442) → [`DiskSquare.representation`](../../docs/Proofs.md?plain=1#L4327) → [`DiskSquare.regularity`](../../docs/Proofs.md?plain=1#L4382) → [`DiskSquare.classical`](../../docs/Proofs.md?plain=1#L4411)
+- [`DiskSquare.contraction`](../../docs/Proofs.md?plain=1#L3770) → [`DiskSquare.exists_fixed`](../../docs/Proofs.md?plain=1#L3825) → [`DiskSquare.build`](../../docs/Proofs.md?plain=1#L4217) → [`DiskSquare.dirichlet`](../../docs/Proofs.md?plain=1#L4234) → [`DiskSquare.classical`](../../docs/Proofs.md?plain=1#L4411)
+- [`Error.tube`](../../DDM/Error.lean#L19) → [`DiskSquare.radius_tail`](../../docs/Proofs.md?plain=1#L4640) → [`DiskSquare.radius_limit`](../../docs/Proofs.md?plain=1#L4650) → [`DiskSquare.inexact_uniform`](../../docs/Proofs.md?plain=1#L4691)
+- [`Chain.decompose`](../../docs/Proofs.md?plain=1#L6840) → [`Chain.sums`](../../docs/Proofs.md?plain=1#L6865) → [`Chain.first_trace`](../../docs/Proofs.md?plain=1#L7359) → [`Chain.sweep_values`](../../docs/Proofs.md?plain=1#L7371) → [`Chain.sweep_energy`](../../docs/Proofs.md?plain=1#L7387) → [`Chain.worst_orbit`](../../docs/Proofs.md?plain=1#L7459)
+- [`Chain.positive`](../../docs/Proofs.md?plain=1#L6738) → [`GridPatches.limit`](../../docs/Proofs.md?plain=1#L6301)
 
 ## Products of projections and variable local solvers
 
 - [`Projection.energy`](../../DDM/Projection.lean#L64) → [`Many.split_drop`](../../DDM/Many.lean#L78) → [`Many.one_projection`](../../DDM/Many.lean#L97) → [`Cyclic.complement`](../../DDM/Cyclic.lean#L78) → [`Cyclic.halperin`](../../DDM/Cyclic.lean#L203)
 - [`Projection.energy`](../../DDM/Projection.lean#L64) → [`Many.split_drop`](../../DDM/Many.lean#L78) → [`XZ.attain`](../../DDM/XZ.lean#L89) → [`XZ.threshold`](../../DDM/XZ.lean#L160) → [`XZ.norm_iff`](../../DDM/XZ.lean#L276) → [`XZ.identity`](../../DDM/XZ.lean#L333)
-- [`Projection.weak_solution`](../../DDM/Projection.lean#L20) → [`InexactXZ.onto`](../../Proofs.md?plain=1#L7703) → [`InexactXZ.solve`](../../Proofs.md?plain=1#L7906) → [`InexactXZ.threshold`](../../Proofs.md?plain=1#L7914) → [`InexactXZ.norm_iff`](../../Proofs.md?plain=1#L7926) → [`InexactXZ.identity`](../../Proofs.md?plain=1#L8045)
-- [`InexactXZ.exact_budget`](../../Proofs.md?plain=1#L8142) → [`VariableSweep.projection_iff`](../../Supplements/Atlas/VariableSweep.lean#L81)
-- [`Projection.energy`](../../DDM/Projection.lean#L64) → [`InexactXZ.loss_formula`](../../Proofs.md?plain=1#L7616) → [`InexactXZ.dissipation`](../../Proofs.md?plain=1#L7627) → [`InexactXZ.change_nonneg`](../../Proofs.md?plain=1#L7634) → [`InexactXZ.bound`](../../Proofs.md?plain=1#L7814) → [`InexactXZ.necessary`](../../Proofs.md?plain=1#L7896) → [`InexactXZ.threshold`](../../Proofs.md?plain=1#L7914) → [`InexactXZ.norm_iff`](../../Proofs.md?plain=1#L7926) → [`VariableSweep.common_bound`](../../Supplements/Atlas/VariableSweep.lean#L34) → [`VariableSweep.limit_iff`](../../Supplements/Atlas/VariableSweep.lean#L54)
+- [`Projection.weak_solution`](../../DDM/Projection.lean#L20) → [`InexactXZ.onto`](../../docs/Proofs.md?plain=1#L7703) → [`InexactXZ.solve`](../../docs/Proofs.md?plain=1#L7906) → [`InexactXZ.threshold`](../../docs/Proofs.md?plain=1#L7914) → [`InexactXZ.norm_iff`](../../docs/Proofs.md?plain=1#L7926) → [`InexactXZ.identity`](../../docs/Proofs.md?plain=1#L8045)
+- [`InexactXZ.exact_budget`](../../docs/Proofs.md?plain=1#L8142) → [`VariableSweep.projection_iff`](../../Supplements/Atlas/VariableSweep.lean#L81)
+- [`Projection.energy`](../../DDM/Projection.lean#L64) → [`InexactXZ.loss_formula`](../../docs/Proofs.md?plain=1#L7616) → [`InexactXZ.dissipation`](../../docs/Proofs.md?plain=1#L7627) → [`InexactXZ.change_nonneg`](../../docs/Proofs.md?plain=1#L7634) → [`InexactXZ.bound`](../../docs/Proofs.md?plain=1#L7814) → [`InexactXZ.necessary`](../../docs/Proofs.md?plain=1#L7896) → [`InexactXZ.threshold`](../../docs/Proofs.md?plain=1#L7914) → [`InexactXZ.norm_iff`](../../docs/Proofs.md?plain=1#L7926) → [`VariableSweep.common_bound`](../../Supplements/Atlas/VariableSweep.lean#L34) → [`VariableSweep.limit_iff`](../../Supplements/Atlas/VariableSweep.lean#L54)
 - [`Error.tube`](../../DDM/Error.lean#L19) → [`VanishingDefect.tail_zero`](../../Supplements/SolverBridge/VanishingDefect.lean#L11) → [`VariableSweep.limit_iff`](../../Supplements/Atlas/VariableSweep.lean#L54)
-- [`InexactXZ.norm_iff`](../../Proofs.md?plain=1#L7926) → [`VariableSweep.common_bound`](../../Supplements/Atlas/VariableSweep.lean#L34) → [`VariableSweep.limit_iff`](../../Supplements/Atlas/VariableSweep.lean#L54) → [`VariableSweep.no_common_cost`](../../Supplements/Atlas/VariableSweep.lean#L120)
+- [`InexactXZ.norm_iff`](../../docs/Proofs.md?plain=1#L7926) → [`VariableSweep.common_bound`](../../Supplements/Atlas/VariableSweep.lean#L34) → [`VariableSweep.limit_iff`](../../Supplements/Atlas/VariableSweep.lean#L54) → [`VariableSweep.no_common_cost`](../../Supplements/Atlas/VariableSweep.lean#L120)
 - [`VariableSweep.scalar_balance`](../../Supplements/Atlas/VariableSweep.lean#L128) → [`VariableSweep.scalar_test`](../../Supplements/Atlas/VariableSweep.lean#L142) → [`VariableSweep.same_size`](../../Supplements/Atlas/VariableSweep.lean#L173)
 
 ## Condensation, coupling and residual search
 
-- [`Schur.minimum`](../../DDM/Schur.lean#L52) → [`Averaging.schur_transfer`](../../Proofs.md?plain=1#L8979)
+- [`Schur.minimum`](../../DDM/Schur.lean#L52) → [`Averaging.schur_transfer`](../../docs/Proofs.md?plain=1#L8979)
 - [`Interface.balance_iff`](../../DDM/Interface.lean#L26) → [`SharpDN.dirichlet_neumann`](../../DDM/SharpDN.lean#L269)
 - [`Poisson.equation`](../../DDM/Poisson.lean#L52) → [`Transmission.left_flux`](../../DDM/Transmission.lean#L40) → [`Transmission.jump_error`](../../DDM/Transmission.lean#L144) → [`Transmission.nn_error`](../../DDM/Transmission.lean#L181) → [`Transmission.nn_range`](../../DDM/Transmission.lean#L189)
 - [`Schur.energy_split`](../../DDM/Schur.lean#L38) → [`Schur.harmonic_value`](../../DDM/Schur.lean#L46) → [`FieldsDN.field_energy`](../../Supplements/SolverBridge/FieldsDN.lean#L18) → [`FieldsDN.full_error`](../../Supplements/SolverBridge/FieldsDN.lean#L49)

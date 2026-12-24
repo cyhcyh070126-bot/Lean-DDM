@@ -72,7 +72,7 @@ def check_project():
         check_label(name, "test")
     counts = {}
     literals = 0
-    for folder in ("Experiments", "References", "Supplements", "Visualization", "assets/readme"):
+    for folder in ("Experiments", "References", "Supplements", "Visualization", "docs/figures"):
         for path in (ROOT / folder).rglob("*.svg"):
             if "node_modules" not in path.parts:
                 counts[path] = check_svg(path)

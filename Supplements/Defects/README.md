@@ -306,7 +306,7 @@ lake build DDM.Assembly
 lake env python check21_full.py
 ```
 
-The replay creates an empty temporary directory, extracts the supplemental sources from five chapters and compiles them with `-DautoImplicit=false -DwarningAsError=true`. It runs `leanchecker -v`, the adapted [project audit](../../Scripts/Audit.lean) and `#print axioms` on each named declaration. The audit allows only `propext`, `Classical.choice` and `Quot.sound`. A default library build alone does not check these supplemental modules.
+The replay creates an empty temporary directory, extracts the supplemental sources from five chapters and compiles them with `-DautoImplicit=false -DwarningAsError=true`. It runs `leanchecker -v`, the adapted [project audit](../../Verification/Scripts/Audit.lean) and `#print axioms` on each named declaration. The audit allows only `propext`, `Classical.choice` and `Quot.sound`. A default library build alone does not check these supplemental modules.
 
 | Module group | Named theorems | Named declarations | With generated declarations | Direct project edges |
 |---|---:|---:|---:|---:|
@@ -331,7 +331,7 @@ import hashlib, json, os, re, subprocess, tempfile
 if not __debug__:
     raise SystemExit("Use Python without -O")
 root = Path.cwd()
-main = (root/"Proofs.md").read_text(encoding="utf8")
+main = (root/"docs/Proofs.md").read_text(encoding="utf8")
 chapter = (root/"Supplements/Equilibration/README.md").read_text(encoding="utf8")
 extra = (root/"Supplements/Acceleration/README.md").read_text(encoding="utf8")
 addition = (root/"Supplements/Inexact/README.md").read_text(encoding="utf8")
@@ -342,7 +342,7 @@ print("Artifacts", out, flush=True)
 paths = [str(Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p]
 os.environ["LEAN_PATH"] = os.pathsep.join([str(out)]+paths)
 os.chdir(out)
-template = (root/"Scripts/Audit.lean").read_text(encoding="utf8").split("#print axioms")[0]
+template = (root/"Verification/Scripts/Audit.lean").read_text(encoding="utf8").split("#print axioms")[0]
 def run(*args):
     subprocess.run(args,check=True)
 graph = {}

@@ -40,7 +40,7 @@ def factors(m, w, modes):
 def check_modes():
     """Recompute each recorded extremum independently of the sparse solves."""
     groups = defaultdict(list)
-    for row in tf.records("assets/readme/poisson.csv"):
+    for row in tf.records("docs/figures/poisson.csv"):
         m = int(row["cells_per_unit"])
         key = (m, row["solution"], row["method"], row["overlap_rule"])
         groups[key].append(row)
@@ -160,7 +160,7 @@ def solve_mesh(records):
 def decisions():
     """Refit all five predictors, check 504 rows and recover seed 617 decisions."""
     saved = {(r["method"], r["seed"], int(r["update"])):r
-             for r in tf.records("assets/readme/matched.csv")}
+             for r in tf.records("docs/figures/matched.csv")}
     assert len(saved)==504
     sample = {m:[r for (name, seed, _),r in saved.items() if m==name and seed in ("","617")]
               for m in ("FE-FE","direct","guarded")}
@@ -541,7 +541,7 @@ PAGES = {
     "comparison": ("Three reconstructions of the same finite element solution",
         "Each row stops at the first maximum nodal error below the tolerance of 10⁻⁸. The last column shows "
         "absolute nodal differences interpolated on the mesh. The largest errors are 9.27, 8.05 and 2.11 "
-        "in units of 10⁻⁹, from top to bottom.", "Proofs.md  ·  Figure 2     /     assets/readme/poisson.csv"),
+        "in units of 10⁻⁹, from top to bottom.", "Proofs.md  ·  Figure 2     /     docs/figures/poisson.csv"),
     "schwarz": ("Schwarz iteration with overlapping subdomains",
         "Each column shows the two local solutions and their weighted reconstruction. The dashed lines mark "
         "the outgoing traces. A linear weight blends the two fields across the overlap. After 24 sweeps the "
@@ -554,20 +554,20 @@ PAGES = {
         "In (a) the lines give two-mode predictions and the symbols sample the trace errors from local solves. "
         "In (b) the dashed line marks the tolerance for the reconstructed field. With the original load, "
         "Schwarz, Dirichlet–Neumann and Robin–Robin take 24, 27 and 11 sweeps.",
-        "Proofs.md  ·  Figure 5     /     assets/readme/poisson.csv"),
+        "Proofs.md  ·  Figure 5     /     docs/figures/poisson.csv"),
     "stress": ("Sensitivity to mesh spacing, overlap and loading",
         "At fixed physical overlap the count stays at 24. A two-cell overlap requires 188 sweeps on the finest "
         "mesh. At 32 cells per unit length, adding vertical mode 15 raises the Robin count to 61 at fixed "
-        "impedance. The two other counts remain 24 and 27.", "Proofs.md  ·  Figure 6     /     assets/readme/poisson.csv"),
+        "impedance. The two other counts remain 24 and 27.", "Proofs.md  ·  Figure 6     /     docs/figures/poisson.csv"),
     "matched": ("Reconstruction at update 27 with a learned reaction",
         "All three runs use the same load and mesh. The network supplies the interface reaction only. "
         "The error scale has a display floor of 10⁻¹⁰. The unmodified maximum errors are 8.05 × 10⁻⁹, "
-        "1.33 × 10⁻² and 1.04 × 10⁻⁸ from top to bottom.", "Proofs.md  ·  Figure 8     /     assets/readme/matched.csv  ·  fit 617"),
+        "1.33 × 10⁻² and 1.04 × 10⁻⁸ from top to bottom.", "Proofs.md  ·  Figure 8     /     docs/figures/matched.csv  ·  fit 617"),
     "decisions": ("A small update and a persistent force imbalance",
         "After 64 direct updates the relative FE residual is 5.45%. The guard accepts five proposals and "
         "uses exact reactions for the next 24 updates. The bottom panels stop at update 29 and use the same "
         "vertical limits for the measured field error and its upper bound.",
-        "Proofs.md  ·  Figure 9     /     assets/readme/matched.csv  ·  fit 617"),
+        "Proofs.md  ·  Figure 9     /     docs/figures/matched.csv  ·  fit 617"),
 }
 
 
@@ -659,7 +659,7 @@ def output(args,book):
             fig.savefig(data,format="png",dpi=300 if mobile else 600)
             if args.check_pixels:
                 data.seek(0)
-                with Image.open(data) as a, Image.open(tf.ROOT/"assets/readme"/target) as b:
+                with Image.open(data) as a, Image.open(tf.ROOT/"docs/figures"/target) as b:
                     assert a.size==b.size and a.mode==b.mode, name
                     for y in range(0,b.height,256):
                         rect = (0,y,b.width,min(y+256,b.height))

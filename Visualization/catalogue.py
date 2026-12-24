@@ -196,7 +196,7 @@ if __name__ == "__main__":
         image=io.BytesIO()
         meta={"Date":None} if fmt=="svg" else {"CreationDate":None, "ModDate":None}
         fig.savefig(image,format=fmt,metadata=meta)
-        file=ROOT / "assets" / "readme" / ("material-catalogue."+fmt)
+        file=ROOT / "docs" / "figures" / ("material-catalogue."+fmt)
         output=image.getvalue()
         if fmt=="svg":
             output=output.replace(b"\r\n", b"\n")

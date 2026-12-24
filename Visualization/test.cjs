@@ -43,7 +43,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
   }
   await p.fill('#search','DiskSquare.classical');await p.press('#search','Enter');
   assert.equal(await p.innerText('#key'),'DDM.DiskSquare.classical');
-  assert.ok((await p.getAttribute('#location a','href')).endsWith('/Proofs.md?plain=1#L4411'));
+  assert.ok((await p.getAttribute('#location a','href')).endsWith('/docs/Proofs.md?plain=1#L4411'));
   await p.fill('#search','TraceRecovery.exact_error');await p.press('#search','Enter');
   assert.equal(await p.innerText('#key'),'DDM.TraceRecovery.exact_error');
   assert.match(await p.innerText('#source'),/^theorem exact_error/);

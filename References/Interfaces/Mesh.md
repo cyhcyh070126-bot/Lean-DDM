@@ -17,7 +17,7 @@ Consider scalar diffusion on $[-1,1]\times[0,1]$. Prescribe zero values at the t
 <p align="center">
   <a href="assembly.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/assembly-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/assembly-mobile.svg">
       <img src="assembly.svg" alt="Two matching reflected grids and the partial assembly of the five interface nodes">
     </picture>
   </a>
@@ -67,7 +67,7 @@ The inverse of the [restricted corner map](DualPrimal.lean#L561) applied to $(1,
 <p align="center">
   <a href="coarse.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/coarse-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/coarse-mobile.svg">
       <img src="coarse.svg" alt="Lower and upper coarse functions on two twelve by twelve grids with a shared scale">
     </picture>
   </a>
@@ -112,7 +112,7 @@ For example, on a 16-interval edge take $a=1$, $b=16$, $c=\Phi(0.2,0.8)^{\mathsf
 <p align="center">
   <a href="correction.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/correction-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/correction-mobile.svg">
       <img src="correction.svg" alt="The reference trace split into two components and its two averaged corrections">
     </picture>
   </a>
@@ -133,7 +133,7 @@ The [condition number](DualPrimal.lean#L769) is the ratio of the largest to the 
 <p align="center">
   <a href="refinement.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/refinement-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/refinement-mobile.svg">
       <img src="refinement.svg" alt="Spectral condition number under refinement and dependence on the left weight">
     </picture>
   </a>
@@ -166,7 +166,7 @@ The [weight sweep](refinement.csv) tests $t=j/40$ for $0\le j\le 40$. The neares
 <p align="center">
   <a href="weight_detail.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/weight-detail-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/weight-detail-mobile.svg">
       <img src="weight_detail.svg" alt="Two samples near the minimum and signed trace errors for the equal and coefficient rules">
     </picture>
   </a>

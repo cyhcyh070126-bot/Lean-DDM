@@ -1,6 +1,6 @@
 # Displacement increments and force imbalance at termination
 
-[Study](study.py) · [All 192 trajectories](runs.csv) · [Original 504 records](../../assets/readme/matched.csv) · [Proof and training protocol](../../Proofs.md#five-training-runs-and-two-stopping-decisions)
+[Study](study.py) · [All 192 trajectories](runs.csv) · [Original 504 records](../../docs/figures/matched.csv) · [Proof and training protocol](../../docs/Proofs.md#five-training-runs-and-two-stopping-decisions)
 
 The homogeneous reaction on this mesh is linear. We therefore use a linear predictor as a control for the trained network and compare both with the FE–FE iteration under the same loads and update rule.
 

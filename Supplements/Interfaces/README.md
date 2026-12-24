@@ -479,7 +479,7 @@ python network.py
 python figures.py
 ```
 
-`check30_full.py` extracts one source block per module into a fresh directory. It checks SHA-256 hashes of sources and edge lists, compiles with `-DautoImplicit=false -DwarningAsError=true`, runs `leanchecker -v` on each module and invokes the [Lean environment audit](../../Scripts/Audit.lean). It checks the axiom closures of all declarations including generated helpers and prints the axioms of every named declaration. It tests every displayed diagram arrow against proof-body constants.
+`check30_full.py` extracts one source block per module into a fresh directory. It checks SHA-256 hashes of sources and edge lists, compiles with `-DautoImplicit=false -DwarningAsError=true`, runs `leanchecker -v` on each module and invokes the [Lean environment audit](../../Verification/Scripts/Audit.lean). It checks the axiom closures of all declarations including generated helpers and prints the axioms of every named declaration. It tests every displayed diagram arrow against proof-body constants.
 
 The replay produces `dependency_graph.json`, per-module JSON records, exact edge lists and the Lean files. The merge adds `combined.json` and `combined.graphml`. An incomplete query name searches by substring. The experiment writes `network.json` in the working directory. The plotting script writes SVG and 600 dpi PNG files for `grid`, `traces` and `visibility`. It prefers Times New Roman with Liberation Serif and DejaVu Serif as fallbacks. Font availability can affect image bytes.
 
@@ -497,7 +497,7 @@ import hashlib, json, os, re, subprocess, tempfile
 if not __debug__:
     raise SystemExit("Use Python without -O")
 root = Path.cwd()
-main = (root/"Proofs.md").read_text(encoding="utf8")
+main = (root/"docs/Proofs.md").read_text(encoding="utf8")
 chapter = (root/"Supplements/Equilibration/README.md").read_text(encoding="utf8")
 extra = (root/"Supplements/Acceleration/README.md").read_text(encoding="utf8")
 addition = (root/"Supplements/Inexact/README.md").read_text(encoding="utf8")
@@ -510,7 +510,7 @@ print("Artifacts", out, flush=True)
 paths = [str(Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p]
 os.environ["LEAN_PATH"] = os.pathsep.join([str(out)]+paths)
 os.chdir(out)
-template = (root/"Scripts/Audit.lean").read_text(encoding="utf8").split("#print axioms")[0]
+template = (root/"Verification/Scripts/Audit.lean").read_text(encoding="utf8").split("#print axioms")[0]
 def run(*args):
     subprocess.run(args,check=True)
 graph = {}

@@ -32,62 +32,62 @@ DDM.Anchored.same_test,theorem,Supplements/Refinement/README.md,3774,supplement_
 DDM.Anchored.vertical,theorem,Supplements/Refinement/README.md,3721,supplement_chapter,,,DDM.SideEstimate.sum_square
 DDM.Assembly.assembled_limit,theorem,DDM/Assembly.lean,28,core_background,,,DDM.Assembly.reactions DDM.MatrixEnergy.closed_loop
 DDM.Assembly.reactions,theorem,DDM/Assembly.lean,15,core_background,,,
-DDM.Averaging.algebra,theorem,Proofs.md,8444,supplement_chapter,,,DDM.Averaging.expansion
-DDM.Averaging.assembly,theorem,Proofs.md,9041,supplement_chapter,,,
-DDM.Averaging.attained,theorem,Proofs.md,8669,supplement_chapter,,,DDM.Averaging.dual_value DDM.Averaging.equal_average DDM.Averaging.equal_value DDM.Averaging.pair_comparison DDM.Averaging.primal_value
-DDM.Averaging.average_normal,theorem,Proofs.md,8522,supplement_chapter,,,DDM.Averaging.equations DDM.Averaging.normal_of_eq
-DDM.Averaging.balanced,theorem,Proofs.md,8867,supplement_chapter,,,DDM.Averaging.best DDM.Averaging.stiffness_pos FEMNO.equilibrium FEMNO.one_step
-DDM.Averaging.best,theorem,Proofs.md,8625,supplement_chapter,,,
-DDM.Averaging.both,theorem,Proofs.md,8827,supplement_chapter,,,DDM.Averaging.pair_energy DDM.Averaging.pair_pos
-DDM.Averaging.complement,theorem,Proofs.md,8540,supplement_chapter,,,DDM.Averaging.inject DDM.Averaging.left_inverse
-DDM.Averaging.compliance_pos,theorem,Proofs.md,8701,supplement_chapter,,,
-DDM.Averaging.condensed,theorem,Proofs.md,8723,supplement_chapter,,,DDM.Averaging.drop DDM.Averaging.work
-DDM.Averaging.contrast,theorem,Proofs.md,8964,supplement_chapter,,,DDM.Averaging.corner_test
-DDM.Averaging.corner_test,theorem,Proofs.md,8924,supplement_chapter,,,DDM.Averaging.endpoints DDM.Averaging.factor_write
-DDM.Averaging.drop,theorem,Proofs.md,8707,supplement_chapter,,,DDM.Averaging.compliance_pos
-DDM.Averaging.dual_bound,theorem,Proofs.md,8555,supplement_chapter,,,DDM.Averaging.average_normal DDM.Averaging.complement DDM.Averaging.estimates DDM.Averaging.inject DDM.Averaging.lift_right DDM.Averaging.other DDM.Complement.dual_interval
-DDM.Averaging.dual_value,theorem,Proofs.md,8609,supplement_chapter,,,DDM.Averaging.pair_inverse
-DDM.Averaging.endpoints,theorem,Proofs.md,8903,supplement_chapter,,,
-DDM.Averaging.energy_nonneg,theorem,Proofs.md,8752,supplement_chapter,,,
-DDM.Averaging.equal_average,theorem,Proofs.md,8658,supplement_chapter,,,DDM.Averaging.equal_equations DDM.Averaging.gram DDM.Averaging.inject DDM.Averaging.relations
-DDM.Averaging.equal_equations,theorem,Proofs.md,8651,supplement_chapter,,,
-DDM.Averaging.equal_value,theorem,Proofs.md,8619,supplement_chapter,,,
-DDM.Averaging.equations,theorem,Proofs.md,8508,supplement_chapter,,,DDM.Averaging.gram
-DDM.Averaging.estimate,theorem,Proofs.md,8454,supplement_chapter,,,DDM.Averaging.algebra DDM.MatrixEnergy.diff DDM.MatrixEnergy.nonneg
-DDM.Averaging.estimates,theorem,Proofs.md,8473,supplement_chapter,,,DDM.Averaging.estimate
-DDM.Averaging.expansion,theorem,Proofs.md,8437,supplement_chapter,,,DDM.MatrixEnergy.expand
-DDM.Averaging.factor_write,theorem,Proofs.md,8921,supplement_chapter,,,
-DDM.Averaging.force,theorem,Proofs.md,8713,supplement_chapter,,,
-DDM.Averaging.from_elements,theorem,Proofs.md,8854,supplement_chapter,,,DDM.Averaging.dual_value DDM.Averaging.primal_value DDM.Averaging.stiffness_pos DDM.Averaging.transfer DDM.Averaging.value_bound
-DDM.Averaging.gram,theorem,Proofs.md,8494,supplement_chapter,,,
-DDM.Averaging.inject,theorem,Proofs.md,8526,supplement_chapter,,,
-DDM.Averaging.left_inverse,theorem,Proofs.md,8502,supplement_chapter,,,DDM.Averaging.gram
-DDM.Averaging.lift_right,theorem,Proofs.md,8534,supplement_chapter,,,
-DDM.Averaging.link,theorem,Proofs.md,8891,supplement_chapter,,,
-DDM.Averaging.many_steps,theorem,Proofs.md,9030,supplement_chapter,,,DDM.Averaging.matrix_step
-DDM.Averaging.matrix_step,theorem,Proofs.md,9003,supplement_chapter,,,DDM.Averaging.factor_write DDM.Averaging.minimax DDM.Averaging.ordered DDM.SharpDN.positive DDM.SharpDN.uniform_iff
-DDM.Averaging.minimax,theorem,Proofs.md,8948,supplement_chapter,,,DDM.Averaging.corner_test DDM.Averaging.ordered DDM.Modes.optimum
-DDM.Averaging.minimize,theorem,Proofs.md,8755,supplement_chapter,,,DDM.Averaging.energy_nonneg DDM.Averaging.split
-DDM.Averaging.model,theorem,Proofs.md,8816,supplement_chapter,,,DDM.Averaging.normal_of_eq
-DDM.Averaging.nodal_min,theorem,Proofs.md,8772,supplement_chapter,,,DDM.Averaging.condensed DDM.Averaging.drop DDM.Averaging.minimize DDM.Chain.grounded DDM.Chain.invert DDM.Chain.telescope
-DDM.Averaging.normal_of_eq,theorem,Proofs.md,8514,supplement_chapter,,,
-DDM.Averaging.ordered,theorem,Proofs.md,8911,supplement_chapter,,,DDM.Averaging.endpoints
-DDM.Averaging.other,theorem,Proofs.md,8476,supplement_chapter,,,DDM.MatrixEnergy.diff
-DDM.Averaging.pair_comparison,theorem,Proofs.md,8641,supplement_chapter,,,DDM.Averaging.pair_energy DDM.Averaging.pair_pos
-DDM.Averaging.pair_energy,theorem,Proofs.md,8636,supplement_chapter,,,
-DDM.Averaging.pair_inverse,theorem,Proofs.md,8592,supplement_chapter,,,
-DDM.Averaging.pair_pos,theorem,Proofs.md,8583,supplement_chapter,,,
-DDM.Averaging.primal_bound,theorem,Proofs.md,8549,supplement_chapter,,,DDM.Averaging.average_normal DDM.Averaging.estimates DDM.Averaging.left_inverse DDM.Complement.primal_interval
-DDM.Averaging.primal_value,theorem,Proofs.md,8599,supplement_chapter,,,DDM.Averaging.pair_inverse
-DDM.Averaging.relations,theorem,Proofs.md,8577,supplement_chapter,,,
-DDM.Averaging.schur_transfer,theorem,Proofs.md,8979,supplement_chapter,,,DDM.Schur.minimum DDM.Schur.positive
-DDM.Averaging.split,theorem,Proofs.md,8727,supplement_chapter,,,DDM.Averaging.condensed DDM.Averaging.work
-DDM.Averaging.stiffness_pos,theorem,Proofs.md,8704,supplement_chapter,,,DDM.Averaging.compliance_pos
-DDM.Averaging.transfer,theorem,Proofs.md,8799,supplement_chapter,,,DDM.Averaging.transfer_lower
-DDM.Averaging.transfer_lower,theorem,Proofs.md,8784,supplement_chapter,,,DDM.Averaging.condensed DDM.Averaging.drop DDM.Averaging.minimize
-DDM.Averaging.unique,theorem,Proofs.md,8760,supplement_chapter,,,DDM.Averaging.split
-DDM.Averaging.value_bound,theorem,Proofs.md,8838,supplement_chapter,,,DDM.Averaging.both DDM.Averaging.estimates DDM.Averaging.model DDM.Averaging.primal_value DDM.Averaging.relations DDM.Complement.primal_interval
-DDM.Averaging.work,theorem,Proofs.md,8718,supplement_chapter,,,DDM.Averaging.force
+DDM.Averaging.algebra,theorem,docs/Proofs.md,8444,supplement_chapter,,,DDM.Averaging.expansion
+DDM.Averaging.assembly,theorem,docs/Proofs.md,9041,supplement_chapter,,,
+DDM.Averaging.attained,theorem,docs/Proofs.md,8669,supplement_chapter,,,DDM.Averaging.dual_value DDM.Averaging.equal_average DDM.Averaging.equal_value DDM.Averaging.pair_comparison DDM.Averaging.primal_value
+DDM.Averaging.average_normal,theorem,docs/Proofs.md,8522,supplement_chapter,,,DDM.Averaging.equations DDM.Averaging.normal_of_eq
+DDM.Averaging.balanced,theorem,docs/Proofs.md,8867,supplement_chapter,,,DDM.Averaging.best DDM.Averaging.stiffness_pos FEMNO.equilibrium FEMNO.one_step
+DDM.Averaging.best,theorem,docs/Proofs.md,8625,supplement_chapter,,,
+DDM.Averaging.both,theorem,docs/Proofs.md,8827,supplement_chapter,,,DDM.Averaging.pair_energy DDM.Averaging.pair_pos
+DDM.Averaging.complement,theorem,docs/Proofs.md,8540,supplement_chapter,,,DDM.Averaging.inject DDM.Averaging.left_inverse
+DDM.Averaging.compliance_pos,theorem,docs/Proofs.md,8701,supplement_chapter,,,
+DDM.Averaging.condensed,theorem,docs/Proofs.md,8723,supplement_chapter,,,DDM.Averaging.drop DDM.Averaging.work
+DDM.Averaging.contrast,theorem,docs/Proofs.md,8964,supplement_chapter,,,DDM.Averaging.corner_test
+DDM.Averaging.corner_test,theorem,docs/Proofs.md,8924,supplement_chapter,,,DDM.Averaging.endpoints DDM.Averaging.factor_write
+DDM.Averaging.drop,theorem,docs/Proofs.md,8707,supplement_chapter,,,DDM.Averaging.compliance_pos
+DDM.Averaging.dual_bound,theorem,docs/Proofs.md,8555,supplement_chapter,,,DDM.Averaging.average_normal DDM.Averaging.complement DDM.Averaging.estimates DDM.Averaging.inject DDM.Averaging.lift_right DDM.Averaging.other DDM.Complement.dual_interval
+DDM.Averaging.dual_value,theorem,docs/Proofs.md,8609,supplement_chapter,,,DDM.Averaging.pair_inverse
+DDM.Averaging.endpoints,theorem,docs/Proofs.md,8903,supplement_chapter,,,
+DDM.Averaging.energy_nonneg,theorem,docs/Proofs.md,8752,supplement_chapter,,,
+DDM.Averaging.equal_average,theorem,docs/Proofs.md,8658,supplement_chapter,,,DDM.Averaging.equal_equations DDM.Averaging.gram DDM.Averaging.inject DDM.Averaging.relations
+DDM.Averaging.equal_equations,theorem,docs/Proofs.md,8651,supplement_chapter,,,
+DDM.Averaging.equal_value,theorem,docs/Proofs.md,8619,supplement_chapter,,,
+DDM.Averaging.equations,theorem,docs/Proofs.md,8508,supplement_chapter,,,DDM.Averaging.gram
+DDM.Averaging.estimate,theorem,docs/Proofs.md,8454,supplement_chapter,,,DDM.Averaging.algebra DDM.MatrixEnergy.diff DDM.MatrixEnergy.nonneg
+DDM.Averaging.estimates,theorem,docs/Proofs.md,8473,supplement_chapter,,,DDM.Averaging.estimate
+DDM.Averaging.expansion,theorem,docs/Proofs.md,8437,supplement_chapter,,,DDM.MatrixEnergy.expand
+DDM.Averaging.factor_write,theorem,docs/Proofs.md,8921,supplement_chapter,,,
+DDM.Averaging.force,theorem,docs/Proofs.md,8713,supplement_chapter,,,
+DDM.Averaging.from_elements,theorem,docs/Proofs.md,8854,supplement_chapter,,,DDM.Averaging.dual_value DDM.Averaging.primal_value DDM.Averaging.stiffness_pos DDM.Averaging.transfer DDM.Averaging.value_bound
+DDM.Averaging.gram,theorem,docs/Proofs.md,8494,supplement_chapter,,,
+DDM.Averaging.inject,theorem,docs/Proofs.md,8526,supplement_chapter,,,
+DDM.Averaging.left_inverse,theorem,docs/Proofs.md,8502,supplement_chapter,,,DDM.Averaging.gram
+DDM.Averaging.lift_right,theorem,docs/Proofs.md,8534,supplement_chapter,,,
+DDM.Averaging.link,theorem,docs/Proofs.md,8891,supplement_chapter,,,
+DDM.Averaging.many_steps,theorem,docs/Proofs.md,9030,supplement_chapter,,,DDM.Averaging.matrix_step
+DDM.Averaging.matrix_step,theorem,docs/Proofs.md,9003,supplement_chapter,,,DDM.Averaging.factor_write DDM.Averaging.minimax DDM.Averaging.ordered DDM.SharpDN.positive DDM.SharpDN.uniform_iff
+DDM.Averaging.minimax,theorem,docs/Proofs.md,8948,supplement_chapter,,,DDM.Averaging.corner_test DDM.Averaging.ordered DDM.Modes.optimum
+DDM.Averaging.minimize,theorem,docs/Proofs.md,8755,supplement_chapter,,,DDM.Averaging.energy_nonneg DDM.Averaging.split
+DDM.Averaging.model,theorem,docs/Proofs.md,8816,supplement_chapter,,,DDM.Averaging.normal_of_eq
+DDM.Averaging.nodal_min,theorem,docs/Proofs.md,8772,supplement_chapter,,,DDM.Averaging.condensed DDM.Averaging.drop DDM.Averaging.minimize DDM.Chain.grounded DDM.Chain.invert DDM.Chain.telescope
+DDM.Averaging.normal_of_eq,theorem,docs/Proofs.md,8514,supplement_chapter,,,
+DDM.Averaging.ordered,theorem,docs/Proofs.md,8911,supplement_chapter,,,DDM.Averaging.endpoints
+DDM.Averaging.other,theorem,docs/Proofs.md,8476,supplement_chapter,,,DDM.MatrixEnergy.diff
+DDM.Averaging.pair_comparison,theorem,docs/Proofs.md,8641,supplement_chapter,,,DDM.Averaging.pair_energy DDM.Averaging.pair_pos
+DDM.Averaging.pair_energy,theorem,docs/Proofs.md,8636,supplement_chapter,,,
+DDM.Averaging.pair_inverse,theorem,docs/Proofs.md,8592,supplement_chapter,,,
+DDM.Averaging.pair_pos,theorem,docs/Proofs.md,8583,supplement_chapter,,,
+DDM.Averaging.primal_bound,theorem,docs/Proofs.md,8549,supplement_chapter,,,DDM.Averaging.average_normal DDM.Averaging.estimates DDM.Averaging.left_inverse DDM.Complement.primal_interval
+DDM.Averaging.primal_value,theorem,docs/Proofs.md,8599,supplement_chapter,,,DDM.Averaging.pair_inverse
+DDM.Averaging.relations,theorem,docs/Proofs.md,8577,supplement_chapter,,,
+DDM.Averaging.schur_transfer,theorem,docs/Proofs.md,8979,supplement_chapter,,,DDM.Schur.minimum DDM.Schur.positive
+DDM.Averaging.split,theorem,docs/Proofs.md,8727,supplement_chapter,,,DDM.Averaging.condensed DDM.Averaging.work
+DDM.Averaging.stiffness_pos,theorem,docs/Proofs.md,8704,supplement_chapter,,,DDM.Averaging.compliance_pos
+DDM.Averaging.transfer,theorem,docs/Proofs.md,8799,supplement_chapter,,,DDM.Averaging.transfer_lower
+DDM.Averaging.transfer_lower,theorem,docs/Proofs.md,8784,supplement_chapter,,,DDM.Averaging.condensed DDM.Averaging.drop DDM.Averaging.minimize
+DDM.Averaging.unique,theorem,docs/Proofs.md,8760,supplement_chapter,,,DDM.Averaging.split
+DDM.Averaging.value_bound,theorem,docs/Proofs.md,8838,supplement_chapter,,,DDM.Averaging.both DDM.Averaging.estimates DDM.Averaging.model DDM.Averaging.primal_value DDM.Averaging.relations DDM.Complement.primal_interval
+DDM.Averaging.work,theorem,docs/Proofs.md,8718,supplement_chapter,,,DDM.Averaging.force
 DDM.AxialWave.budget_eq,theorem,Supplements/Refinement/README.md,2495,supplement_chapter,,,DDM.AxialWave.sum_delta
 DDM.AxialWave.positive_mass,theorem,Supplements/Refinement/README.md,2500,supplement_chapter,,,
 DDM.AxialWave.ratio_decay,theorem,Supplements/Refinement/README.md,2513,supplement_chapter,,,
@@ -130,122 +130,122 @@ DDM.CellTransfer.fixed_node,theorem,Supplements/Localization/README.md,1254,supp
 DDM.CellTransfer.on_cell,theorem,Supplements/Localization/README.md,1299,supplement_chapter,,,
 DDM.CellTransfer.read_node,theorem,Supplements/Localization/README.md,1250,supplement_chapter,,,
 DDM.CellTransfer.support,theorem,Supplements/Localization/README.md,1309,supplement_chapter,,,DDM.CellTransfer.on_cell DDM.PatchSupport.assembled
-DDM.Chain.Hpos,theorem,Proofs.md,6819,supplement_chapter,,,DDM.Chain.counts
-DDM.Chain.add_left,theorem,Proofs.md,7166,supplement_chapter,,,DDM.Chain.add_right DDM.Chain.sym
-DDM.Chain.add_right,theorem,Proofs.md,6725,supplement_chapter,,,
-DDM.Chain.away,theorem,Proofs.md,7072,supplement_chapter,,,
-DDM.Chain.bubble,theorem,Proofs.md,7087,supplement_chapter,,,DDM.Chain.positive DDM.Chain.vanish
-DDM.Chain.cardinal,theorem,Proofs.md,6826,supplement_chapter,,,
-DDM.Chain.cauchy,theorem,Proofs.md,6747,supplement_chapter,,,
-DDM.Chain.clamped,theorem,Proofs.md,6694,supplement_chapter,,,DDM.Chain.grounded DDM.Chain.invert
-DDM.Chain.coarse_variational,theorem,Proofs.md,6968,supplement_chapter,,,DDM.Chain.counts DDM.Chain.moment DDM.Chain.scale DDM.Chain.slow_live DDM.Chain.sub_right DDM.Chain.sym
-DDM.Chain.conservative,theorem,Proofs.md,6776,supplement_chapter,,,
-DDM.Chain.constant_energy,theorem,Proofs.md,7354,supplement_chapter,,,
-DDM.Chain.constant_sum,theorem,Proofs.md,7351,supplement_chapter,,,
-DDM.Chain.converge,theorem,Proofs.md,7250,supplement_chapter,,,DDM.Chain.factor_range DDM.Chain.iterate_rate DDM.Chain.positive
-DDM.Chain.corrected,theorem,Proofs.md,7315,supplement_chapter,,,DDM.Chain.factor_two DDM.Chain.iterate_rate DDM.Chain.two_bounds
-DDM.Chain.counts,theorem,Proofs.md,6816,supplement_chapter,,,DDM.Chain.width_pos
-DDM.Chain.decompose,theorem,Proofs.md,6840,supplement_chapter,,,DDM.Chain.mass_union DDM.Chain.outer
-DDM.Chain.divide,theorem,Proofs.md,7550,supplement_chapter,,,DDM.Chain.decompose DDM.Chain.half_local
-DDM.Chain.dot_union,theorem,Proofs.md,6718,supplement_chapter,,,
-DDM.Chain.endpoint,theorem,Proofs.md,7269,supplement_chapter,,,DDM.Chain.homogeneous
-DDM.Chain.energy_rate,theorem,Proofs.md,7233,supplement_chapter,,,DDM.Chain.factor_range DDM.Chain.rayleigh DDM.Chain.step_live DDM.Chain.step_sym DDM.Chain.transfer
-DDM.Chain.enlarge,theorem,Proofs.md,6771,supplement_chapter,,,
-DDM.Chain.exact_powers,theorem,Proofs.md,7412,supplement_chapter,,,DDM.Chain.sweep_mass DDM.Chain.sweep_trace
-DDM.Chain.exact_tail,theorem,Proofs.md,7421,supplement_chapter,,,DDM.Chain.exact_powers DDM.Chain.sweep_energy
-DDM.Chain.exterior_eigen,theorem,Proofs.md,7110,supplement_chapter,,,DDM.Chain.away DDM.Chain.fixed DDM.Chain.invisible DDM.Chain.subspace
-DDM.Chain.factor_range,theorem,Proofs.md,7221,supplement_chapter,,,
-DDM.Chain.factor_two,theorem,Proofs.md,7313,supplement_chapter,,,
-DDM.Chain.first_trace,theorem,Proofs.md,7359,supplement_chapter,,,DDM.Chain.cardinal DDM.Chain.sums
-DDM.Chain.fixed,theorem,Proofs.md,7075,supplement_chapter,,,
-DDM.Chain.formula,theorem,Proofs.md,6780,supplement_chapter,,,DDM.Chain.enlarge DDM.Chain.inside
-DDM.Chain.fractions,theorem,Proofs.md,6821,supplement_chapter,,,DDM.Chain.Hpos DDM.Chain.counts
-DDM.Chain.gap_one,theorem,Proofs.md,7322,supplement_chapter,,,DDM.Chain.mesh_size
-DDM.Chain.grounded,theorem,Proofs.md,6688,supplement_chapter,,,
-DDM.Chain.half_local,theorem,Proofs.md,7517,supplement_chapter,,,DDM.Chain.half_mass
-DDM.Chain.half_mass,theorem,Proofs.md,7506,supplement_chapter,,,DDM.Chain.mass_union
-DDM.Chain.homogeneous,theorem,Proofs.md,7177,supplement_chapter,,,DDM.Chain.scale DDM.Chain.scale_left
-DDM.Chain.in_left,theorem,Proofs.md,6831,supplement_chapter,,,
-DDM.Chain.in_right,theorem,Proofs.md,6833,supplement_chapter,,,
-DDM.Chain.inside,theorem,Proofs.md,6759,supplement_chapter,,,
-DDM.Chain.invert,theorem,Proofs.md,6690,supplement_chapter,,,
-DDM.Chain.invisible,theorem,Proofs.md,7081,supplement_chapter,,,DDM.Chain.away
-DDM.Chain.iterate_rate,theorem,Proofs.md,7239,supplement_chapter,,,DDM.Chain.energy_rate DDM.Chain.step_live
-DDM.Chain.local_lift,theorem,Proofs.md,7058,supplement_chapter,,,DDM.Chain.conservative
-DDM.Chain.mark_off,theorem,Proofs.md,6910,supplement_chapter,,,
-DDM.Chain.mark_on,theorem,Proofs.md,6905,supplement_chapter,,,
-DDM.Chain.mass_add,theorem,Proofs.md,6706,supplement_chapter,,,
-DDM.Chain.mass_smul,theorem,Proofs.md,6712,supplement_chapter,,,
-DDM.Chain.mass_sub,theorem,Proofs.md,6709,supplement_chapter,,,
-DDM.Chain.mass_union,theorem,Proofs.md,6715,supplement_chapter,,,
-DDM.Chain.mesh,theorem,Proofs.md,7031,supplement_chapter,,,
-DDM.Chain.mesh_edges,theorem,Proofs.md,7042,supplement_chapter,,,
-DDM.Chain.mesh_size,theorem,Proofs.md,7050,supplement_chapter,,,
-DDM.Chain.minimum,theorem,Proofs.md,6790,supplement_chapter,,,DDM.Chain.inside DDM.Chain.sub_right DDM.Chain.sym DDM.Chain.variational
-DDM.Chain.moment,theorem,Proofs.md,6922,supplement_chapter,,,DDM.Chain.in_left DDM.Chain.sample DDM.Chain.sub_right
-DDM.Chain.nodal_error,theorem,Proofs.md,7482,supplement_chapter,,,DDM.Chain.cauchy
-DDM.Chain.nodal_two,theorem,Proofs.md,7490,supplement_chapter,,,DDM.Chain.corrected DDM.Chain.mesh DDM.Chain.mesh_edges DDM.Chain.nodal_error
-DDM.Chain.one_bound,theorem,Proofs.md,6880,supplement_chapter,,,DDM.Chain.Hpos DDM.Chain.cauchy DDM.Chain.counts DDM.Chain.partition DDM.Chain.positive DDM.Chain.quadratic
-DDM.Chain.one_bounds,theorem,Proofs.md,7156,supplement_chapter,,,DDM.Chain.one_bound DDM.Chain.sum_balanced DDM.Chain.sum_sym
-DDM.Chain.optimal_one,theorem,Proofs.md,7304,supplement_chapter,,,DDM.Chain.fractions DDM.Chain.one_bounds DDM.Chain.sharp DDM.Chain.sharp_low DDM.Chain.sharp_top
-DDM.Chain.optimal_two,theorem,Proofs.md,7309,supplement_chapter,,,DDM.Chain.sharp DDM.Chain.sharp_top DDM.Chain.sharp_two DDM.Chain.two_bounds
-DDM.Chain.optimality,theorem,Proofs.md,7279,supplement_chapter,,,DDM.Chain.endpoint
-DDM.Chain.outer,theorem,Proofs.md,6837,supplement_chapter,,,
-DDM.Chain.outside_slow,theorem,Proofs.md,7524,supplement_chapter,,,DDM.Chain.in_left
-DDM.Chain.overlap_eigen,theorem,Proofs.md,7101,supplement_chapter,,,DDM.Chain.away DDM.Chain.fixed DDM.Chain.subspace
-DDM.Chain.parallelogram,theorem,Proofs.md,7186,supplement_chapter,,,DDM.Chain.add_left DDM.Chain.add_right DDM.Chain.sub_left DDM.Chain.sub_right
-DDM.Chain.partition,theorem,Proofs.md,6844,supplement_chapter,,,DDM.Chain.dot_union DDM.Chain.outer
-DDM.Chain.physical_ratio,theorem,Proofs.md,7054,supplement_chapter,,,DDM.Chain.mesh_size
-DDM.Chain.polar,theorem,Proofs.md,7180,supplement_chapter,,,DDM.Chain.add_left DDM.Chain.sub_left
-DDM.Chain.positive,theorem,Proofs.md,6738,supplement_chapter,,,
-DDM.Chain.quadratic,theorem,Proofs.md,6871,supplement_chapter,,,DDM.Chain.add_right DDM.Chain.cardinal DDM.Chain.dot_union DDM.Chain.formula DDM.Chain.in_left DDM.Chain.in_right DDM.Chain.partition DDM.Chain.sums
-DDM.Chain.rayleigh,theorem,Proofs.md,7226,supplement_chapter,,,DDM.Chain.scale DDM.Chain.sub_right
-DDM.Chain.remainder,theorem,Proofs.md,7530,supplement_chapter,,,DDM.Chain.coarse_variational DDM.Chain.mass_smul DDM.Chain.mass_sub DDM.Chain.moment DDM.Chain.outside_slow DDM.Chain.slow_live DDM.Chain.sub_left DDM.Chain.sub_right DDM.Chain.sym
-DDM.Chain.sample,theorem,Proofs.md,6915,supplement_chapter,,,
-DDM.Chain.scale,theorem,Proofs.md,6731,supplement_chapter,,,
-DDM.Chain.scale_left,theorem,Proofs.md,7174,supplement_chapter,,,DDM.Chain.scale DDM.Chain.sym
-DDM.Chain.second_trace,theorem,Proofs.md,7363,supplement_chapter,,,DDM.Chain.cardinal DDM.Chain.constant_sum DDM.Chain.first_trace DDM.Chain.in_left DDM.Chain.solve_const DDM.Chain.solve_mass DDM.Chain.sums
-DDM.Chain.self_adjoint,theorem,Proofs.md,6856,supplement_chapter,,,DDM.Chain.formula DDM.Chain.sym
-DDM.Chain.sharp,theorem,Proofs.md,7300,supplement_chapter,,,DDM.Chain.energy_rate DDM.Chain.optimality
-DDM.Chain.sharp_low,theorem,Proofs.md,7120,supplement_chapter,,,DDM.Chain.counts DDM.Chain.slow_eigen DDM.Chain.slow_live
-DDM.Chain.sharp_top,theorem,Proofs.md,7134,supplement_chapter,,,DDM.Chain.bubble DDM.Chain.conservative DDM.Chain.enlarge DDM.Chain.in_left DDM.Chain.overlap_eigen
-DDM.Chain.sharp_two,theorem,Proofs.md,7126,supplement_chapter,,,DDM.Chain.bubble DDM.Chain.conservative DDM.Chain.enlarge DDM.Chain.exterior_eigen DDM.Chain.in_left
-DDM.Chain.slow_eigen,theorem,Proofs.md,6940,supplement_chapter,,,DDM.Chain.cardinal DDM.Chain.fractions DDM.Chain.slow_live DDM.Chain.slow_mass DDM.Chain.sums
-DDM.Chain.slow_live,theorem,Proofs.md,6934,supplement_chapter,,,DDM.Chain.decompose DDM.Chain.moment DDM.Chain.slow_mass
-DDM.Chain.slow_mass,theorem,Proofs.md,6928,supplement_chapter,,,DDM.Chain.counts DDM.Chain.mark_off DDM.Chain.mark_on DDM.Chain.mass_sub
-DDM.Chain.solve_const,theorem,Proofs.md,7338,supplement_chapter,,,
-DDM.Chain.solve_mass,theorem,Proofs.md,7344,supplement_chapter,,,DDM.Chain.conservative DDM.Chain.inside DDM.Chain.mass_sub
-DDM.Chain.solve_out,theorem,Proofs.md,7341,supplement_chapter,,,
-DDM.Chain.stable,theorem,Proofs.md,7580,supplement_chapter,,,DDM.Chain.divide DDM.Chain.remainder
-DDM.Chain.step_live,theorem,Proofs.md,7216,supplement_chapter,,,DDM.Chain.mass_smul DDM.Chain.mass_sub
-DDM.Chain.step_sym,theorem,Proofs.md,7212,supplement_chapter,,,DDM.Chain.scale DDM.Chain.sub_right DDM.Chain.sym
-DDM.Chain.stiffness,theorem,Proofs.md,6697,supplement_chapter,,,
-DDM.Chain.sub_left,theorem,Proofs.md,7170,supplement_chapter,,,DDM.Chain.sub_right DDM.Chain.sym
-DDM.Chain.sub_right,theorem,Proofs.md,6728,supplement_chapter,,,
-DDM.Chain.subspace,theorem,Proofs.md,7069,supplement_chapter,,,DDM.Chain.conservative
-DDM.Chain.sum_balanced,theorem,Proofs.md,6851,supplement_chapter,,,DDM.Chain.conservative DDM.Chain.in_left DDM.Chain.in_right DDM.Chain.inside DDM.Chain.mass_add
-DDM.Chain.sum_sym,theorem,Proofs.md,6861,supplement_chapter,,,DDM.Chain.add_right DDM.Chain.in_left DDM.Chain.in_right DDM.Chain.self_adjoint
-DDM.Chain.sums,theorem,Proofs.md,6865,supplement_chapter,,,DDM.Chain.decompose DDM.Chain.mass_union
-DDM.Chain.sweep_bound,theorem,Proofs.md,7399,supplement_chapter,,,DDM.Chain.Hpos DDM.Chain.cardinal DDM.Chain.cauchy DDM.Chain.counts DDM.Chain.dot_union DDM.Chain.outer DDM.Chain.sums DDM.Chain.sweep_energy
-DDM.Chain.sweep_energy,theorem,Proofs.md,7387,supplement_chapter,,,DDM.Chain.cardinal DDM.Chain.constant_energy DDM.Chain.dot_union DDM.Chain.sweep_values
-DDM.Chain.sweep_limit,theorem,Proofs.md,7472,supplement_chapter,,,DDM.Chain.exact_tail DDM.Chain.fractions
-DDM.Chain.sweep_mass,theorem,Proofs.md,7347,supplement_chapter,,,DDM.Chain.in_left DDM.Chain.in_right DDM.Chain.solve_mass
-DDM.Chain.sweep_rate,theorem,Proofs.md,7428,supplement_chapter,,,DDM.Chain.exact_tail DDM.Chain.sweep_bound
-DDM.Chain.sweep_trace,theorem,Proofs.md,7381,supplement_chapter,,,DDM.Chain.constant_sum DDM.Chain.counts DDM.Chain.sweep_values
-DDM.Chain.sweep_values,theorem,Proofs.md,7371,supplement_chapter,,,DDM.Chain.first_trace DDM.Chain.second_trace DDM.Chain.solve_const DDM.Chain.solve_out
-DDM.Chain.sym,theorem,Proofs.md,6721,supplement_chapter,,,
-DDM.Chain.telescope,theorem,Proofs.md,6685,supplement_chapter,,,
-DDM.Chain.transfer,theorem,Proofs.md,7192,supplement_chapter,,,DDM.Chain.homogeneous DDM.Chain.mass_add DDM.Chain.mass_smul DDM.Chain.mass_sub DDM.Chain.parallelogram DDM.Chain.polar DDM.Chain.scale_left
-DDM.Chain.two_balanced,theorem,Proofs.md,6975,supplement_chapter,,,DDM.Chain.mass_add DDM.Chain.mass_smul DDM.Chain.slow_live DDM.Chain.sum_balanced
-DDM.Chain.two_bound,theorem,Proofs.md,6991,supplement_chapter,,,DDM.Chain.Hpos DDM.Chain.cauchy DDM.Chain.counts DDM.Chain.decompose DDM.Chain.partition DDM.Chain.positive DDM.Chain.two_quadratic
-DDM.Chain.two_bounds,theorem,Proofs.md,7160,supplement_chapter,,,DDM.Chain.two_balanced DDM.Chain.two_bound DDM.Chain.two_sym
-DDM.Chain.two_quadratic,theorem,Proofs.md,6984,supplement_chapter,,,DDM.Chain.add_right DDM.Chain.moment DDM.Chain.quadratic DDM.Chain.scale
-DDM.Chain.two_sym,theorem,Proofs.md,6979,supplement_chapter,,,DDM.Chain.add_right DDM.Chain.moment DDM.Chain.scale DDM.Chain.sum_sym
-DDM.Chain.vanish,theorem,Proofs.md,6741,supplement_chapter,,,
-DDM.Chain.variational,theorem,Proofs.md,6786,supplement_chapter,,,DDM.Chain.enlarge DDM.Chain.formula DDM.Chain.sub_right DDM.Chain.sym
-DDM.Chain.width_pos,theorem,Proofs.md,6812,supplement_chapter,,,
-DDM.Chain.worst_data,theorem,Proofs.md,7441,supplement_chapter,,,DDM.Chain.Hpos DDM.Chain.cardinal DDM.Chain.constant_energy DDM.Chain.constant_sum DDM.Chain.counts DDM.Chain.dot_union DDM.Chain.mass_union DDM.Chain.outer
-DDM.Chain.worst_orbit,theorem,Proofs.md,7459,supplement_chapter,,,DDM.Chain.Hpos DDM.Chain.counts DDM.Chain.exact_tail DDM.Chain.sweep_energy DDM.Chain.worst_data
+DDM.Chain.Hpos,theorem,docs/Proofs.md,6819,supplement_chapter,,,DDM.Chain.counts
+DDM.Chain.add_left,theorem,docs/Proofs.md,7166,supplement_chapter,,,DDM.Chain.add_right DDM.Chain.sym
+DDM.Chain.add_right,theorem,docs/Proofs.md,6725,supplement_chapter,,,
+DDM.Chain.away,theorem,docs/Proofs.md,7072,supplement_chapter,,,
+DDM.Chain.bubble,theorem,docs/Proofs.md,7087,supplement_chapter,,,DDM.Chain.positive DDM.Chain.vanish
+DDM.Chain.cardinal,theorem,docs/Proofs.md,6826,supplement_chapter,,,
+DDM.Chain.cauchy,theorem,docs/Proofs.md,6747,supplement_chapter,,,
+DDM.Chain.clamped,theorem,docs/Proofs.md,6694,supplement_chapter,,,DDM.Chain.grounded DDM.Chain.invert
+DDM.Chain.coarse_variational,theorem,docs/Proofs.md,6968,supplement_chapter,,,DDM.Chain.counts DDM.Chain.moment DDM.Chain.scale DDM.Chain.slow_live DDM.Chain.sub_right DDM.Chain.sym
+DDM.Chain.conservative,theorem,docs/Proofs.md,6776,supplement_chapter,,,
+DDM.Chain.constant_energy,theorem,docs/Proofs.md,7354,supplement_chapter,,,
+DDM.Chain.constant_sum,theorem,docs/Proofs.md,7351,supplement_chapter,,,
+DDM.Chain.converge,theorem,docs/Proofs.md,7250,supplement_chapter,,,DDM.Chain.factor_range DDM.Chain.iterate_rate DDM.Chain.positive
+DDM.Chain.corrected,theorem,docs/Proofs.md,7315,supplement_chapter,,,DDM.Chain.factor_two DDM.Chain.iterate_rate DDM.Chain.two_bounds
+DDM.Chain.counts,theorem,docs/Proofs.md,6816,supplement_chapter,,,DDM.Chain.width_pos
+DDM.Chain.decompose,theorem,docs/Proofs.md,6840,supplement_chapter,,,DDM.Chain.mass_union DDM.Chain.outer
+DDM.Chain.divide,theorem,docs/Proofs.md,7550,supplement_chapter,,,DDM.Chain.decompose DDM.Chain.half_local
+DDM.Chain.dot_union,theorem,docs/Proofs.md,6718,supplement_chapter,,,
+DDM.Chain.endpoint,theorem,docs/Proofs.md,7269,supplement_chapter,,,DDM.Chain.homogeneous
+DDM.Chain.energy_rate,theorem,docs/Proofs.md,7233,supplement_chapter,,,DDM.Chain.factor_range DDM.Chain.rayleigh DDM.Chain.step_live DDM.Chain.step_sym DDM.Chain.transfer
+DDM.Chain.enlarge,theorem,docs/Proofs.md,6771,supplement_chapter,,,
+DDM.Chain.exact_powers,theorem,docs/Proofs.md,7412,supplement_chapter,,,DDM.Chain.sweep_mass DDM.Chain.sweep_trace
+DDM.Chain.exact_tail,theorem,docs/Proofs.md,7421,supplement_chapter,,,DDM.Chain.exact_powers DDM.Chain.sweep_energy
+DDM.Chain.exterior_eigen,theorem,docs/Proofs.md,7110,supplement_chapter,,,DDM.Chain.away DDM.Chain.fixed DDM.Chain.invisible DDM.Chain.subspace
+DDM.Chain.factor_range,theorem,docs/Proofs.md,7221,supplement_chapter,,,
+DDM.Chain.factor_two,theorem,docs/Proofs.md,7313,supplement_chapter,,,
+DDM.Chain.first_trace,theorem,docs/Proofs.md,7359,supplement_chapter,,,DDM.Chain.cardinal DDM.Chain.sums
+DDM.Chain.fixed,theorem,docs/Proofs.md,7075,supplement_chapter,,,
+DDM.Chain.formula,theorem,docs/Proofs.md,6780,supplement_chapter,,,DDM.Chain.enlarge DDM.Chain.inside
+DDM.Chain.fractions,theorem,docs/Proofs.md,6821,supplement_chapter,,,DDM.Chain.Hpos DDM.Chain.counts
+DDM.Chain.gap_one,theorem,docs/Proofs.md,7322,supplement_chapter,,,DDM.Chain.mesh_size
+DDM.Chain.grounded,theorem,docs/Proofs.md,6688,supplement_chapter,,,
+DDM.Chain.half_local,theorem,docs/Proofs.md,7517,supplement_chapter,,,DDM.Chain.half_mass
+DDM.Chain.half_mass,theorem,docs/Proofs.md,7506,supplement_chapter,,,DDM.Chain.mass_union
+DDM.Chain.homogeneous,theorem,docs/Proofs.md,7177,supplement_chapter,,,DDM.Chain.scale DDM.Chain.scale_left
+DDM.Chain.in_left,theorem,docs/Proofs.md,6831,supplement_chapter,,,
+DDM.Chain.in_right,theorem,docs/Proofs.md,6833,supplement_chapter,,,
+DDM.Chain.inside,theorem,docs/Proofs.md,6759,supplement_chapter,,,
+DDM.Chain.invert,theorem,docs/Proofs.md,6690,supplement_chapter,,,
+DDM.Chain.invisible,theorem,docs/Proofs.md,7081,supplement_chapter,,,DDM.Chain.away
+DDM.Chain.iterate_rate,theorem,docs/Proofs.md,7239,supplement_chapter,,,DDM.Chain.energy_rate DDM.Chain.step_live
+DDM.Chain.local_lift,theorem,docs/Proofs.md,7058,supplement_chapter,,,DDM.Chain.conservative
+DDM.Chain.mark_off,theorem,docs/Proofs.md,6910,supplement_chapter,,,
+DDM.Chain.mark_on,theorem,docs/Proofs.md,6905,supplement_chapter,,,
+DDM.Chain.mass_add,theorem,docs/Proofs.md,6706,supplement_chapter,,,
+DDM.Chain.mass_smul,theorem,docs/Proofs.md,6712,supplement_chapter,,,
+DDM.Chain.mass_sub,theorem,docs/Proofs.md,6709,supplement_chapter,,,
+DDM.Chain.mass_union,theorem,docs/Proofs.md,6715,supplement_chapter,,,
+DDM.Chain.mesh,theorem,docs/Proofs.md,7031,supplement_chapter,,,
+DDM.Chain.mesh_edges,theorem,docs/Proofs.md,7042,supplement_chapter,,,
+DDM.Chain.mesh_size,theorem,docs/Proofs.md,7050,supplement_chapter,,,
+DDM.Chain.minimum,theorem,docs/Proofs.md,6790,supplement_chapter,,,DDM.Chain.inside DDM.Chain.sub_right DDM.Chain.sym DDM.Chain.variational
+DDM.Chain.moment,theorem,docs/Proofs.md,6922,supplement_chapter,,,DDM.Chain.in_left DDM.Chain.sample DDM.Chain.sub_right
+DDM.Chain.nodal_error,theorem,docs/Proofs.md,7482,supplement_chapter,,,DDM.Chain.cauchy
+DDM.Chain.nodal_two,theorem,docs/Proofs.md,7490,supplement_chapter,,,DDM.Chain.corrected DDM.Chain.mesh DDM.Chain.mesh_edges DDM.Chain.nodal_error
+DDM.Chain.one_bound,theorem,docs/Proofs.md,6880,supplement_chapter,,,DDM.Chain.Hpos DDM.Chain.cauchy DDM.Chain.counts DDM.Chain.partition DDM.Chain.positive DDM.Chain.quadratic
+DDM.Chain.one_bounds,theorem,docs/Proofs.md,7156,supplement_chapter,,,DDM.Chain.one_bound DDM.Chain.sum_balanced DDM.Chain.sum_sym
+DDM.Chain.optimal_one,theorem,docs/Proofs.md,7304,supplement_chapter,,,DDM.Chain.fractions DDM.Chain.one_bounds DDM.Chain.sharp DDM.Chain.sharp_low DDM.Chain.sharp_top
+DDM.Chain.optimal_two,theorem,docs/Proofs.md,7309,supplement_chapter,,,DDM.Chain.sharp DDM.Chain.sharp_top DDM.Chain.sharp_two DDM.Chain.two_bounds
+DDM.Chain.optimality,theorem,docs/Proofs.md,7279,supplement_chapter,,,DDM.Chain.endpoint
+DDM.Chain.outer,theorem,docs/Proofs.md,6837,supplement_chapter,,,
+DDM.Chain.outside_slow,theorem,docs/Proofs.md,7524,supplement_chapter,,,DDM.Chain.in_left
+DDM.Chain.overlap_eigen,theorem,docs/Proofs.md,7101,supplement_chapter,,,DDM.Chain.away DDM.Chain.fixed DDM.Chain.subspace
+DDM.Chain.parallelogram,theorem,docs/Proofs.md,7186,supplement_chapter,,,DDM.Chain.add_left DDM.Chain.add_right DDM.Chain.sub_left DDM.Chain.sub_right
+DDM.Chain.partition,theorem,docs/Proofs.md,6844,supplement_chapter,,,DDM.Chain.dot_union DDM.Chain.outer
+DDM.Chain.physical_ratio,theorem,docs/Proofs.md,7054,supplement_chapter,,,DDM.Chain.mesh_size
+DDM.Chain.polar,theorem,docs/Proofs.md,7180,supplement_chapter,,,DDM.Chain.add_left DDM.Chain.sub_left
+DDM.Chain.positive,theorem,docs/Proofs.md,6738,supplement_chapter,,,
+DDM.Chain.quadratic,theorem,docs/Proofs.md,6871,supplement_chapter,,,DDM.Chain.add_right DDM.Chain.cardinal DDM.Chain.dot_union DDM.Chain.formula DDM.Chain.in_left DDM.Chain.in_right DDM.Chain.partition DDM.Chain.sums
+DDM.Chain.rayleigh,theorem,docs/Proofs.md,7226,supplement_chapter,,,DDM.Chain.scale DDM.Chain.sub_right
+DDM.Chain.remainder,theorem,docs/Proofs.md,7530,supplement_chapter,,,DDM.Chain.coarse_variational DDM.Chain.mass_smul DDM.Chain.mass_sub DDM.Chain.moment DDM.Chain.outside_slow DDM.Chain.slow_live DDM.Chain.sub_left DDM.Chain.sub_right DDM.Chain.sym
+DDM.Chain.sample,theorem,docs/Proofs.md,6915,supplement_chapter,,,
+DDM.Chain.scale,theorem,docs/Proofs.md,6731,supplement_chapter,,,
+DDM.Chain.scale_left,theorem,docs/Proofs.md,7174,supplement_chapter,,,DDM.Chain.scale DDM.Chain.sym
+DDM.Chain.second_trace,theorem,docs/Proofs.md,7363,supplement_chapter,,,DDM.Chain.cardinal DDM.Chain.constant_sum DDM.Chain.first_trace DDM.Chain.in_left DDM.Chain.solve_const DDM.Chain.solve_mass DDM.Chain.sums
+DDM.Chain.self_adjoint,theorem,docs/Proofs.md,6856,supplement_chapter,,,DDM.Chain.formula DDM.Chain.sym
+DDM.Chain.sharp,theorem,docs/Proofs.md,7300,supplement_chapter,,,DDM.Chain.energy_rate DDM.Chain.optimality
+DDM.Chain.sharp_low,theorem,docs/Proofs.md,7120,supplement_chapter,,,DDM.Chain.counts DDM.Chain.slow_eigen DDM.Chain.slow_live
+DDM.Chain.sharp_top,theorem,docs/Proofs.md,7134,supplement_chapter,,,DDM.Chain.bubble DDM.Chain.conservative DDM.Chain.enlarge DDM.Chain.in_left DDM.Chain.overlap_eigen
+DDM.Chain.sharp_two,theorem,docs/Proofs.md,7126,supplement_chapter,,,DDM.Chain.bubble DDM.Chain.conservative DDM.Chain.enlarge DDM.Chain.exterior_eigen DDM.Chain.in_left
+DDM.Chain.slow_eigen,theorem,docs/Proofs.md,6940,supplement_chapter,,,DDM.Chain.cardinal DDM.Chain.fractions DDM.Chain.slow_live DDM.Chain.slow_mass DDM.Chain.sums
+DDM.Chain.slow_live,theorem,docs/Proofs.md,6934,supplement_chapter,,,DDM.Chain.decompose DDM.Chain.moment DDM.Chain.slow_mass
+DDM.Chain.slow_mass,theorem,docs/Proofs.md,6928,supplement_chapter,,,DDM.Chain.counts DDM.Chain.mark_off DDM.Chain.mark_on DDM.Chain.mass_sub
+DDM.Chain.solve_const,theorem,docs/Proofs.md,7338,supplement_chapter,,,
+DDM.Chain.solve_mass,theorem,docs/Proofs.md,7344,supplement_chapter,,,DDM.Chain.conservative DDM.Chain.inside DDM.Chain.mass_sub
+DDM.Chain.solve_out,theorem,docs/Proofs.md,7341,supplement_chapter,,,
+DDM.Chain.stable,theorem,docs/Proofs.md,7580,supplement_chapter,,,DDM.Chain.divide DDM.Chain.remainder
+DDM.Chain.step_live,theorem,docs/Proofs.md,7216,supplement_chapter,,,DDM.Chain.mass_smul DDM.Chain.mass_sub
+DDM.Chain.step_sym,theorem,docs/Proofs.md,7212,supplement_chapter,,,DDM.Chain.scale DDM.Chain.sub_right DDM.Chain.sym
+DDM.Chain.stiffness,theorem,docs/Proofs.md,6697,supplement_chapter,,,
+DDM.Chain.sub_left,theorem,docs/Proofs.md,7170,supplement_chapter,,,DDM.Chain.sub_right DDM.Chain.sym
+DDM.Chain.sub_right,theorem,docs/Proofs.md,6728,supplement_chapter,,,
+DDM.Chain.subspace,theorem,docs/Proofs.md,7069,supplement_chapter,,,DDM.Chain.conservative
+DDM.Chain.sum_balanced,theorem,docs/Proofs.md,6851,supplement_chapter,,,DDM.Chain.conservative DDM.Chain.in_left DDM.Chain.in_right DDM.Chain.inside DDM.Chain.mass_add
+DDM.Chain.sum_sym,theorem,docs/Proofs.md,6861,supplement_chapter,,,DDM.Chain.add_right DDM.Chain.in_left DDM.Chain.in_right DDM.Chain.self_adjoint
+DDM.Chain.sums,theorem,docs/Proofs.md,6865,supplement_chapter,,,DDM.Chain.decompose DDM.Chain.mass_union
+DDM.Chain.sweep_bound,theorem,docs/Proofs.md,7399,supplement_chapter,,,DDM.Chain.Hpos DDM.Chain.cardinal DDM.Chain.cauchy DDM.Chain.counts DDM.Chain.dot_union DDM.Chain.outer DDM.Chain.sums DDM.Chain.sweep_energy
+DDM.Chain.sweep_energy,theorem,docs/Proofs.md,7387,supplement_chapter,,,DDM.Chain.cardinal DDM.Chain.constant_energy DDM.Chain.dot_union DDM.Chain.sweep_values
+DDM.Chain.sweep_limit,theorem,docs/Proofs.md,7472,supplement_chapter,,,DDM.Chain.exact_tail DDM.Chain.fractions
+DDM.Chain.sweep_mass,theorem,docs/Proofs.md,7347,supplement_chapter,,,DDM.Chain.in_left DDM.Chain.in_right DDM.Chain.solve_mass
+DDM.Chain.sweep_rate,theorem,docs/Proofs.md,7428,supplement_chapter,,,DDM.Chain.exact_tail DDM.Chain.sweep_bound
+DDM.Chain.sweep_trace,theorem,docs/Proofs.md,7381,supplement_chapter,,,DDM.Chain.constant_sum DDM.Chain.counts DDM.Chain.sweep_values
+DDM.Chain.sweep_values,theorem,docs/Proofs.md,7371,supplement_chapter,,,DDM.Chain.first_trace DDM.Chain.second_trace DDM.Chain.solve_const DDM.Chain.solve_out
+DDM.Chain.sym,theorem,docs/Proofs.md,6721,supplement_chapter,,,
+DDM.Chain.telescope,theorem,docs/Proofs.md,6685,supplement_chapter,,,
+DDM.Chain.transfer,theorem,docs/Proofs.md,7192,supplement_chapter,,,DDM.Chain.homogeneous DDM.Chain.mass_add DDM.Chain.mass_smul DDM.Chain.mass_sub DDM.Chain.parallelogram DDM.Chain.polar DDM.Chain.scale_left
+DDM.Chain.two_balanced,theorem,docs/Proofs.md,6975,supplement_chapter,,,DDM.Chain.mass_add DDM.Chain.mass_smul DDM.Chain.slow_live DDM.Chain.sum_balanced
+DDM.Chain.two_bound,theorem,docs/Proofs.md,6991,supplement_chapter,,,DDM.Chain.Hpos DDM.Chain.cauchy DDM.Chain.counts DDM.Chain.decompose DDM.Chain.partition DDM.Chain.positive DDM.Chain.two_quadratic
+DDM.Chain.two_bounds,theorem,docs/Proofs.md,7160,supplement_chapter,,,DDM.Chain.two_balanced DDM.Chain.two_bound DDM.Chain.two_sym
+DDM.Chain.two_quadratic,theorem,docs/Proofs.md,6984,supplement_chapter,,,DDM.Chain.add_right DDM.Chain.moment DDM.Chain.quadratic DDM.Chain.scale
+DDM.Chain.two_sym,theorem,docs/Proofs.md,6979,supplement_chapter,,,DDM.Chain.add_right DDM.Chain.moment DDM.Chain.scale DDM.Chain.sum_sym
+DDM.Chain.vanish,theorem,docs/Proofs.md,6741,supplement_chapter,,,
+DDM.Chain.variational,theorem,docs/Proofs.md,6786,supplement_chapter,,,DDM.Chain.enlarge DDM.Chain.formula DDM.Chain.sub_right DDM.Chain.sym
+DDM.Chain.width_pos,theorem,docs/Proofs.md,6812,supplement_chapter,,,
+DDM.Chain.worst_data,theorem,docs/Proofs.md,7441,supplement_chapter,,,DDM.Chain.Hpos DDM.Chain.cardinal DDM.Chain.constant_energy DDM.Chain.constant_sum DDM.Chain.counts DDM.Chain.dot_union DDM.Chain.mass_union DDM.Chain.outer
+DDM.Chain.worst_orbit,theorem,docs/Proofs.md,7459,supplement_chapter,,,DDM.Chain.Hpos DDM.Chain.counts DDM.Chain.exact_tail DDM.Chain.sweep_energy DDM.Chain.worst_data
 DDM.ClosedSum.closed_iff,theorem,DDM/ClosedSum.lean,68,independent_derivation,chain,Recovery/BD Passage/G,DDM.ClosedSum.lift DDM.ClosedSum.reduced
 DDM.ClosedSum.convergence,theorem,DDM/ClosedSum.lean,120,independent_derivation,chain,,DDM.ClosedSum.stable_of_top DDM.Projection.additive_converge DDM.Projection.sweep_converge
 DDM.ClosedSum.dual_closed,theorem,DDM/ClosedSum.lean,84,independent_derivation,chain,Passage/G,DDM.ClosedSum.lift DDM.ClosedSum.reduced
@@ -264,19 +264,19 @@ DDM.CommonBlock.shear_det,theorem,Supplements/Localization/README.md,510,supplem
 DDM.CommonBlock.shear_unit,theorem,Supplements/Localization/README.md,513,supplement_chapter,,,DDM.CommonBlock.shear_det
 DDM.CommonBlock.simultaneous,theorem,Supplements/Localization/README.md,532,supplement_chapter,,,DDM.CommonBlock.right_eliminate
 DDM.CommonBlock.split_gram,theorem,Supplements/Localization/README.md,559,supplement_chapter,,,DDM.CommonBlock.block_pos DDM.CommonBlock.diagonal_gram DDM.CommonBlock.diagonal_pos DDM.CommonBlock.reduced_pos DDM.CommonBlock.shear_unit DDM.CommonBlock.simultaneous DDM.TraceChange.gram_change
-DDM.Complement.at_least_one,theorem,Proofs.md,2364,supplement_chapter,,Passage/M,
-DDM.Complement.away,theorem,Proofs.md,2225,supplement_chapter,,Passage/M,DDM.Complement.balance
-DDM.Complement.balance,theorem,Proofs.md,2206,supplement_chapter,,Passage/M,DDM.Complement.polynomial_identity
-DDM.Complement.dual_interval,theorem,Proofs.md,2339,supplement_chapter,,,DDM.Complement.primal_interval
-DDM.Complement.identical_bounds,theorem,Proofs.md,2418,supplement_chapter,,,DDM.Complement.at_least_one DDM.Complement.projection_data DDM.Complement.transfer
-DDM.Complement.polynomial_identity,theorem,Proofs.md,2196,supplement_chapter,,Passage/M,DDM.Complement.shift_char DDM.Complement.shifted
-DDM.Complement.primal_interval,theorem,Proofs.md,2301,supplement_chapter,,,DDM.MatrixEnergy.diff DDM.MatrixEnergy.nonneg
-DDM.Complement.projection_data,theorem,Proofs.md,2238,supplement_chapter,,,
-DDM.Complement.shift_char,theorem,Proofs.md,2191,supplement_chapter,,,
-DDM.Complement.shifted,theorem,Proofs.md,2168,supplement_chapter,,Passage/M,
-DDM.Complement.three_coordinates,theorem,Proofs.md,2268,supplement_chapter,,Passage/MU,
-DDM.Complement.transfer,theorem,Proofs.md,2378,supplement_chapter,,Passage/M,DDM.MatrixEnergy.expand DDM.MatrixEnergy.nonneg
-DDM.Complement.unit_iff,theorem,Proofs.md,2230,supplement_chapter,,Passage/MU,DDM.Complement.balance
+DDM.Complement.at_least_one,theorem,docs/Proofs.md,2364,supplement_chapter,,Passage/M,
+DDM.Complement.away,theorem,docs/Proofs.md,2225,supplement_chapter,,Passage/M,DDM.Complement.balance
+DDM.Complement.balance,theorem,docs/Proofs.md,2206,supplement_chapter,,Passage/M,DDM.Complement.polynomial_identity
+DDM.Complement.dual_interval,theorem,docs/Proofs.md,2339,supplement_chapter,,,DDM.Complement.primal_interval
+DDM.Complement.identical_bounds,theorem,docs/Proofs.md,2418,supplement_chapter,,,DDM.Complement.at_least_one DDM.Complement.projection_data DDM.Complement.transfer
+DDM.Complement.polynomial_identity,theorem,docs/Proofs.md,2196,supplement_chapter,,Passage/M,DDM.Complement.shift_char DDM.Complement.shifted
+DDM.Complement.primal_interval,theorem,docs/Proofs.md,2301,supplement_chapter,,,DDM.MatrixEnergy.diff DDM.MatrixEnergy.nonneg
+DDM.Complement.projection_data,theorem,docs/Proofs.md,2238,supplement_chapter,,,
+DDM.Complement.shift_char,theorem,docs/Proofs.md,2191,supplement_chapter,,,
+DDM.Complement.shifted,theorem,docs/Proofs.md,2168,supplement_chapter,,Passage/M,
+DDM.Complement.three_coordinates,theorem,docs/Proofs.md,2268,supplement_chapter,,Passage/MU,
+DDM.Complement.transfer,theorem,docs/Proofs.md,2378,supplement_chapter,,Passage/M,DDM.MatrixEnergy.expand DDM.MatrixEnergy.nonneg
+DDM.Complement.unit_iff,theorem,docs/Proofs.md,2230,supplement_chapter,,Passage/MU,DDM.Complement.balance
 DDM.ConjugateCertificate.all_zero,theorem,Supplements/Defects/README.md,1103,supplement_chapter,,,DDM.ConjugateCertificate.keep DDM.ConjugateCertificate.solve_reply DDM.SharedLine.stationary
 DDM.ConjugateCertificate.diagonal,theorem,Supplements/Defects/README.md,1082,supplement_chapter,,,DDM.ConjugateCertificate.formula
 DDM.ConjugateCertificate.exact_diagonal,theorem,Supplements/Defects/README.md,1129,supplement_chapter,,,DDM.ConjugateCertificate.ran DDM.ConjugateCertificate.vanish DDM.InexactPatch.exact_lower DDM.InexactPatch.excess_split DDM.MatrixEnergy.nonneg
@@ -446,127 +446,127 @@ DDM.Dirichlet.trace,theorem,DDM/Dirichlet.lean,91,rectangular_variant,schwarz,,
 DDM.Dirichlet.uniform_limit,theorem,DDM/Dirichlet.lean,102,rectangular_variant,schwarz,,DDM.Dirichlet.data_of_continuous DDM.Dirichlet.exists_solution DDM.Dirichlet.stability
 DDM.Dirichlet.unique,theorem,DDM/Dirichlet.lean,34,construction,chas,,DDM.Dirichlet.stability
 DDM.Dirichlet.well_posed,theorem,DDM/Dirichlet.lean,85,construction,chas,,DDM.Dirichlet.exists_solution DDM.Dirichlet.unique
-DDM.Disk.analytic,theorem,Proofs.md,3442,supplement_chapter,,,DDM.Disk.off
-DDM.Disk.boundary,theorem,Proofs.md,3393,supplement_chapter,,,
-DDM.Disk.bounded,theorem,Proofs.md,3576,supplement_chapter,,,DDM.Disk.sandwich
-DDM.Disk.compare,theorem,Proofs.md,3465,supplement_chapter,,,DDM.Disk.fixed DDM.Disk.order
-DDM.Disk.diameter,theorem,Proofs.md,3633,supplement_chapter,,,DDM.Disk.difference DDM.Disk.half
-DDM.Disk.difference,theorem,Proofs.md,3569,supplement_chapter,,,DDM.Disk.boundary DDM.Disk.interior DDM.Disk.regular DDM.Disk.unique
-DDM.Disk.dirichlet,theorem,Proofs.md,3563,supplement_chapter,,,DDM.Disk.boundary DDM.Disk.regular DDM.Disk.unique
-DDM.Disk.fixed,theorem,Proofs.md,3459,supplement_chapter,,,DDM.Disk.boundary DDM.Disk.inner_value DDM.Disk.reproduce
-DDM.Disk.half,theorem,Proofs.md,3610,supplement_chapter,,,DDM.Disk.boundary DDM.Disk.bounded DDM.Disk.inner_value DDM.Disk.integrable DDM.Disk.mirror DDM.Disk.reflected DDM.Disk.symmetry
-DDM.Disk.inner_value,theorem,Proofs.md,3388,supplement_chapter,,,
-DDM.Disk.integrable,theorem,Proofs.md,3420,supplement_chapter,,,DDM.Disk.off
-DDM.Disk.interior,theorem,Proofs.md,3453,supplement_chapter,,,DDM.Disk.analytic DDM.Disk.real_part
-DDM.Disk.mass,theorem,Proofs.md,3412,supplement_chapter,,,DDM.Disk.reproduce
-DDM.Disk.mirror,theorem,Proofs.md,3589,supplement_chapter,,,
-DDM.Disk.modulus,theorem,Proofs.md,3503,supplement_chapter,,,DDM.Disk.peak_boundary DDM.Disk.peak_harmonic DDM.Disk.sandwich
-DDM.Disk.off,theorem,Proofs.md,3397,supplement_chapter,,,
-DDM.Disk.order,theorem,Proofs.md,3426,supplement_chapter,,,DDM.Disk.boundary DDM.Disk.inner_value DDM.Disk.integrable DDM.Disk.positive
-DDM.Disk.peak_boundary,theorem,Proofs.md,3488,supplement_chapter,,,
-DDM.Disk.peak_harmonic,theorem,Proofs.md,3496,supplement_chapter,,,
-DDM.Disk.positive,theorem,Proofs.md,3400,supplement_chapter,,,
-DDM.Disk.real_part,theorem,Proofs.md,3447,supplement_chapter,,,DDM.Disk.inner_value DDM.Disk.off
-DDM.Disk.reflected,theorem,Proofs.md,3592,supplement_chapter,,,DDM.Disk.mirror
-DDM.Disk.regular,theorem,Proofs.md,3542,supplement_chapter,,,DDM.Disk.interior DDM.Disk.rim
-DDM.Disk.reproduce,theorem,Proofs.md,3409,supplement_chapter,,,
-DDM.Disk.rim,theorem,Proofs.md,3527,supplement_chapter,,,DDM.Disk.boundary DDM.Disk.modulus DDM.Disk.peak_boundary
-DDM.Disk.sandwich,theorem,Proofs.md,3471,supplement_chapter,,,DDM.Disk.compare DDM.Disk.fixed DDM.Disk.order
-DDM.Disk.stable,theorem,Proofs.md,3581,supplement_chapter,,,DDM.Disk.bounded DDM.Disk.difference
-DDM.Disk.symmetry,theorem,Proofs.md,3596,supplement_chapter,,,
-DDM.Disk.unique,theorem,Proofs.md,3550,supplement_chapter,,,DDM.Disk.boundary DDM.Disk.inner_value
-DDM.DiskSquare.agreement,theorem,Proofs.md,4046,supplement_chapter,,Passage/S,DDM.Disk.boundary DDM.DiskSquare.arc_trace DDM.DiskSquare.arc_upper DDM.DiskSquare.cap_compact DDM.DiskSquare.coord_floor DDM.DiskSquare.coord_im DDM.DiskSquare.disk_cont DDM.DiskSquare.disk_curved DDM.DiskSquare.inside_box DDM.DiskSquare.inside_cap DDM.DiskSquare.inside_open DDM.DiskSquare.next_valid DDM.DiskSquare.point_coord DDM.DiskSquare.uniqueness
-DDM.DiskSquare.arc_bound,theorem,Proofs.md,3700,supplement_chapter,,,DDM.DiskSquare.arc_lower DDM.DiskSquare.arc_upper DDM.DiskSquare.in_square
-DDM.DiskSquare.arc_lower,theorem,Proofs.md,3678,supplement_chapter,,,
-DDM.DiskSquare.arc_trace,theorem,Proofs.md,3688,supplement_chapter,,,DDM.DiskSquare.in_square DDM.DiskSquare.point_cont
-DDM.DiskSquare.arc_upper,theorem,Proofs.md,3681,supplement_chapter,,,
-DDM.DiskSquare.attained,theorem,Proofs.md,4606,supplement_chapter,,,
-DDM.DiskSquare.barrier_sub,theorem,Proofs.md,4444,supplement_chapter,,,DDM.Maximum.perturb
-DDM.DiskSquare.bottom_bound,theorem,Proofs.md,3739,supplement_chapter,,,DDM.Disk.diameter DDM.DiskSquare.arc_bound DDM.DiskSquare.arc_lower DDM.DiskSquare.arc_trace DDM.DiskSquare.on_cut
-DDM.DiskSquare.bottom_cont,theorem,Proofs.md,3723,supplement_chapter,,,DDM.Disk.regular DDM.DiskSquare.arc_trace DDM.DiskSquare.contact DDM.DiskSquare.on_cut
-DDM.DiskSquare.box_closed,theorem,Proofs.md,3926,supplement_chapter,,,
-DDM.DiskSquare.build,theorem,Proofs.md,4217,supplement_chapter,,,DDM.DiskSquare.exists_fixed DDM.DiskSquare.induced DDM.DiskSquare.solve_union DDM.DiskSquare.uniform
-DDM.DiskSquare.cap_compact,theorem,Proofs.md,3928,supplement_chapter,,,DDM.DiskSquare.disk_closed
-DDM.DiskSquare.classical,theorem,Proofs.md,4411,supplement_chapter,,,DDM.DiskSquare.coord_cont DDM.DiskSquare.coord_frontier DDM.DiskSquare.coord_point DDM.DiskSquare.dirichlet DDM.DiskSquare.domain_closure DDM.DiskSquare.domain_frontier DDM.DiskSquare.of_harmonic DDM.DiskSquare.regularity
-DDM.DiskSquare.combine_cont,theorem,Proofs.md,4142,supplement_chapter,,,DDM.DiskSquare.box_closed DDM.DiskSquare.disk_closed DDM.DiskSquare.disk_cont DDM.DiskSquare.next_valid DDM.DiskSquare.on_disk DDM.DiskSquare.on_square
-DDM.DiskSquare.combine_curved,theorem,Proofs.md,4147,supplement_chapter,,,DDM.DiskSquare.arc_trace DDM.DiskSquare.coord_cont DDM.DiskSquare.curved_congr DDM.DiskSquare.disk_curved DDM.DiskSquare.next_valid DDM.DiskSquare.on_disk DDM.DiskSquare.on_square
-DDM.DiskSquare.comparison,theorem,Proofs.md,4021,supplement_chapter,,,DDM.DiskSquare.subcomparison
-DDM.DiskSquare.contact,theorem,Proofs.md,3718,supplement_chapter,,,DDM.Disk.boundary DDM.DiskSquare.arc_lower DDM.DiskSquare.on_rim
-DDM.DiskSquare.contraction,theorem,Proofs.md,3770,supplement_chapter,,Passage/S,DDM.Dirichlet.stability DDM.DiskSquare.bottom_bound
-DDM.DiskSquare.coord_cont,theorem,Proofs.md,3652,supplement_chapter,,,DDM.Interior.pt_continuous
-DDM.DiskSquare.coord_floor,theorem,Proofs.md,3660,supplement_chapter,,,
-DDM.DiskSquare.coord_frontier,theorem,Proofs.md,4273,supplement_chapter,,,DDM.DiskSquare.domain_frontier DDM.DiskSquare.point_coord
-DDM.DiskSquare.coord_im,theorem,Proofs.md,3923,supplement_chapter,,,
-DDM.DiskSquare.coord_point,theorem,Proofs.md,3657,supplement_chapter,,,
-DDM.DiskSquare.coord_re,theorem,Proofs.md,3924,supplement_chapter,,,
-DDM.DiskSquare.curved_congr,theorem,Proofs.md,4116,supplement_chapter,,,DDM.DiskSquare.curves_congr
-DDM.DiskSquare.curved_sub,theorem,Proofs.md,3965,supplement_chapter,,,DDM.Alternating.curvature_sub
-DDM.DiskSquare.curves_congr,theorem,Proofs.md,4109,supplement_chapter,,,
-DDM.DiskSquare.dirichlet,theorem,Proofs.md,4234,supplement_chapter,,,DDM.DiskSquare.build DDM.DiskSquare.solution_unique
-DDM.DiskSquare.disk_closed,theorem,Proofs.md,3927,supplement_chapter,,,DDM.DiskSquare.coord_cont
-DDM.DiskSquare.disk_cont,theorem,Proofs.md,4041,supplement_chapter,,,DDM.Disk.regular DDM.DiskSquare.arc_trace DDM.DiskSquare.coord_cont
-DDM.DiskSquare.disk_curved,theorem,Proofs.md,3950,supplement_chapter,,,DDM.Disk.analytic DDM.Disk.real_part DDM.DiskSquare.coord_cont DDM.Interior.chart
-DDM.DiskSquare.disk_defect,theorem,Proofs.md,4529,supplement_chapter,,,DDM.Disk.boundary DDM.DiskSquare.arc_trace DDM.DiskSquare.coord_cont DDM.DiskSquare.disk_cont DDM.DiskSquare.disk_curved DDM.DiskSquare.disk_radius DDM.DiskSquare.image_disk DDM.DiskSquare.local_error DDM.DiskSquare.point_cont
-DDM.DiskSquare.disk_global,theorem,Proofs.md,4597,supplement_chapter,,,DDM.Disk.stable DDM.DiskSquare.arc_bound DDM.DiskSquare.arc_trace DDM.DiskSquare.disk_defect
-DDM.DiskSquare.disk_radius,theorem,Proofs.md,4502,supplement_chapter,,,DDM.DiskSquare.coord_im DDM.DiskSquare.coord_re
-DDM.DiskSquare.distance_bound,theorem,Proofs.md,3799,supplement_chapter,,,
-DDM.DiskSquare.domain_closure,theorem,Proofs.md,4249,supplement_chapter,,,DDM.DiskSquare.coord_cont DDM.DiskSquare.coord_point DDM.DiskSquare.point_cont DDM.DiskSquare.point_coord DDM.DiskSquare.region_compact DDM.DiskSquare.room_closure
-DDM.DiskSquare.domain_frontier,theorem,Proofs.md,4269,supplement_chapter,,,DDM.DiskSquare.domain_closure DDM.DiskSquare.domain_open DDM.DiskSquare.room_skin
-DDM.DiskSquare.domain_open,theorem,Proofs.md,4247,supplement_chapter,,,DDM.DiskSquare.point_cont DDM.DiskSquare.room_open
-DDM.DiskSquare.exchange_bound,theorem,Proofs.md,4561,supplement_chapter,,,DDM.Disk.diameter DDM.DiskSquare.arc_bound DDM.DiskSquare.arc_lower DDM.DiskSquare.arc_trace DDM.DiskSquare.coord_floor DDM.DiskSquare.coord_im DDM.DiskSquare.disk_defect DDM.DiskSquare.on_cut
-DDM.DiskSquare.exchange_exact,theorem,Proofs.md,4544,supplement_chapter,,,DDM.DiskSquare.coord_floor
-DDM.DiskSquare.exists_fixed,theorem,Proofs.md,3825,supplement_chapter,,Passage/S,DDM.DiskSquare.bottom_bound DDM.DiskSquare.contraction DDM.DiskSquare.in_square DDM.DiskSquare.next_valid DDM.DiskSquare.possible DDM.DiskSquare.run DDM.DiskSquare.trajectory
-DDM.DiskSquare.expand_sphere,theorem,Proofs.md,4298,supplement_chapter,,,
-DDM.DiskSquare.fixed_unique,theorem,Proofs.md,3877,supplement_chapter,,,DDM.DiskSquare.contraction DDM.DiskSquare.distance_bound DDM.DiskSquare.next_valid
-DDM.DiskSquare.image_disk,theorem,Proofs.md,4082,supplement_chapter,,,DDM.DiskSquare.coord_point DDM.DiskSquare.point_coord
-DDM.DiskSquare.in_square,theorem,Proofs.md,3663,supplement_chapter,,,
-DDM.DiskSquare.increments,theorem,Proofs.md,3806,supplement_chapter,,,DDM.DiskSquare.contraction DDM.DiskSquare.run
-DDM.DiskSquare.induced,theorem,Proofs.md,4157,supplement_chapter,,,DDM.DiskSquare.point_cont
-DDM.DiskSquare.inexact_step,theorem,Proofs.md,4583,supplement_chapter,,Passage/OV4,DDM.DiskSquare.exchange_bound DDM.DiskSquare.exchange_exact DDM.DiskSquare.local_error DDM.DiskSquare.next_valid DDM.DiskSquare.square_radius
-DDM.DiskSquare.inexact_stop,theorem,Proofs.md,4612,supplement_chapter,,Passage/OV4,DDM.DiskSquare.attained DDM.DiskSquare.disk_global DDM.DiskSquare.inexact_step DDM.DiskSquare.next_valid
-DDM.DiskSquare.inexact_uniform,theorem,Proofs.md,4691,supplement_chapter,,,DDM.DiskSquare.distance_bound DDM.DiskSquare.next_valid DDM.DiskSquare.propagation DDM.DiskSquare.radius_limit
-DDM.DiskSquare.inside_box,theorem,Proofs.md,3941,supplement_chapter,,,DDM.DiskSquare.coord_im DDM.DiskSquare.coord_re
-DDM.DiskSquare.inside_cap,theorem,Proofs.md,3934,supplement_chapter,,,DDM.DiskSquare.coord_im DDM.DiskSquare.in_square DDM.DiskSquare.point_coord
-DDM.DiskSquare.inside_open,theorem,Proofs.md,3931,supplement_chapter,,,DDM.DiskSquare.coord_cont
-DDM.DiskSquare.inverse_scale,theorem,Proofs.md,4304,supplement_chapter,,,
-DDM.DiskSquare.lift_chart,theorem,Proofs.md,4312,supplement_chapter,,,DDM.Interior.chart
-DDM.DiskSquare.local_error,theorem,Proofs.md,4477,supplement_chapter,,,DDM.Alternating.curvature_sub DDM.DiskSquare.one_sided
-DDM.DiskSquare.next_valid,theorem,Proofs.md,3759,supplement_chapter,,,DDM.Disk.boundary DDM.DiskSquare.arc_lower DDM.DiskSquare.in_square
-DDM.DiskSquare.of_harmonic,theorem,Proofs.md,4395,supplement_chapter,,,DDM.DiskSquare.coord_cont DDM.DiskSquare.coord_frontier DDM.DiskSquare.domain_closure DDM.DiskSquare.lift_chart DDM.DiskSquare.point_coord DDM.DiskSquare.small_ball
-DDM.DiskSquare.on_cut,theorem,Proofs.md,3715,supplement_chapter,,,
-DDM.DiskSquare.on_disk,theorem,Proofs.md,4129,supplement_chapter,,,
-DDM.DiskSquare.on_rim,theorem,Proofs.md,3712,supplement_chapter,,,
-DDM.DiskSquare.on_square,theorem,Proofs.md,4134,supplement_chapter,,,DDM.DiskSquare.agreement
-DDM.DiskSquare.one_sided,theorem,Proofs.md,4459,supplement_chapter,,,DDM.DiskSquare.barrier_sub DDM.DiskSquare.subcomparison
-DDM.DiskSquare.point_cont,theorem,Proofs.md,3651,supplement_chapter,,,
-DDM.DiskSquare.point_coord,theorem,Proofs.md,3654,supplement_chapter,,,
-DDM.DiskSquare.possible,theorem,Proofs.md,3753,supplement_chapter,,,DDM.Dirichlet.data_of_continuous DDM.Dirichlet.exists_solution DDM.DiskSquare.bottom_cont
-DDM.DiskSquare.propagation,theorem,Proofs.md,4671,supplement_chapter,,,DDM.DiskSquare.disk_global DDM.DiskSquare.inexact_step DDM.DiskSquare.next_valid DDM.DiskSquare.radius_nonneg
-DDM.DiskSquare.radius_limit,theorem,Proofs.md,4650,supplement_chapter,,,DDM.DiskSquare.radius_nonneg DDM.DiskSquare.radius_tail
-DDM.DiskSquare.radius_nonneg,theorem,Proofs.md,4635,supplement_chapter,,,
-DDM.DiskSquare.radius_tail,theorem,Proofs.md,4640,supplement_chapter,,,DDM.Error.tube
-DDM.DiskSquare.rate,theorem,Proofs.md,3858,supplement_chapter,,,DDM.Disk.stable DDM.DiskSquare.arc_bound DDM.DiskSquare.arc_trace DDM.DiskSquare.contraction DDM.DiskSquare.next_valid DDM.DiskSquare.run
-DDM.DiskSquare.region_compact,theorem,Proofs.md,4090,supplement_chapter,,,DDM.DiskSquare.image_disk DDM.DiskSquare.point_cont
-DDM.DiskSquare.regularity,theorem,Proofs.md,4382,supplement_chapter,,,DDM.DiskSquare.domain_closure DDM.DiskSquare.point_cont DDM.DiskSquare.representation DDM.DiskSquare.small_ball
-DDM.DiskSquare.representation,theorem,Proofs.md,4327,supplement_chapter,,,DDM.Disk.analytic DDM.Disk.boundary DDM.Disk.real_part DDM.Disk.regular DDM.DiskSquare.coord_cont DDM.DiskSquare.coord_point DDM.DiskSquare.expand_sphere DDM.DiskSquare.image_disk DDM.DiskSquare.inverse_scale DDM.DiskSquare.lift_chart DDM.DiskSquare.point_cont DDM.DiskSquare.point_coord DDM.DiskSquare.room_closure DDM.DiskSquare.shrink_analytic DDM.DiskSquare.shrink_closed DDM.DiskSquare.shrink_inside DDM.DiskSquare.shrink_sphere DDM.DiskSquare.uniqueness
-DDM.DiskSquare.room_closure,theorem,Proofs.md,4096,supplement_chapter,,,DDM.DiskSquare.disk_closed DDM.DiskSquare.image_disk DDM.DiskSquare.point_cont
-DDM.DiskSquare.room_open,theorem,Proofs.md,4079,supplement_chapter,,,DDM.DiskSquare.coord_cont
-DDM.DiskSquare.room_skin,theorem,Proofs.md,4106,supplement_chapter,,,DDM.DiskSquare.room_closure DDM.DiskSquare.room_open
-DDM.DiskSquare.run,theorem,Proofs.md,3788,supplement_chapter,,,DDM.DiskSquare.next_valid DDM.DiskSquare.possible
-DDM.DiskSquare.shrink_analytic,theorem,Proofs.md,4308,supplement_chapter,,,
-DDM.DiskSquare.shrink_closed,theorem,Proofs.md,4289,supplement_chapter,,,DDM.DiskSquare.shrink_norm
-DDM.DiskSquare.shrink_inside,theorem,Proofs.md,4285,supplement_chapter,,,DDM.DiskSquare.shrink_norm
-DDM.DiskSquare.shrink_norm,theorem,Proofs.md,4282,supplement_chapter,,,
-DDM.DiskSquare.shrink_sphere,theorem,Proofs.md,4294,supplement_chapter,,,DDM.DiskSquare.shrink_norm
-DDM.DiskSquare.skin_values,theorem,Proofs.md,4160,supplement_chapter,,,DDM.Disk.boundary DDM.DiskSquare.arc_lower DDM.DiskSquare.coord_floor DDM.DiskSquare.coord_im DDM.DiskSquare.coord_re DDM.DiskSquare.induced DDM.DiskSquare.on_cut DDM.DiskSquare.on_disk DDM.DiskSquare.on_square DDM.DiskSquare.point_coord DDM.DiskSquare.room_skin
-DDM.DiskSquare.small_ball,theorem,Proofs.md,4322,supplement_chapter,,,DDM.DiskSquare.domain_open
-DDM.DiskSquare.solution_unique,theorem,Proofs.md,4205,supplement_chapter,,Passage/S,DDM.DiskSquare.region_compact DDM.DiskSquare.room_closure DDM.DiskSquare.room_open DDM.DiskSquare.room_skin DDM.DiskSquare.uniqueness
-DDM.DiskSquare.solve_union,theorem,Proofs.md,4213,supplement_chapter,,Passage/S,DDM.DiskSquare.combine_cont DDM.DiskSquare.combine_curved DDM.DiskSquare.induced DDM.DiskSquare.skin_values
-DDM.DiskSquare.square_radius,theorem,Proofs.md,4509,supplement_chapter,,,
-DDM.DiskSquare.subcomparison,theorem,Proofs.md,3977,supplement_chapter,,,DDM.Maximum.at_peak DDM.Maximum.perturb
-DDM.DiskSquare.trajectory,theorem,Proofs.md,3818,supplement_chapter,,,DDM.Alternating.series DDM.DiskSquare.distance_bound DDM.DiskSquare.increments DDM.DiskSquare.run
-DDM.DiskSquare.uniform,theorem,Proofs.md,3892,supplement_chapter,,,DDM.DiskSquare.distance_bound DDM.DiskSquare.next_valid DDM.DiskSquare.rate
-DDM.DiskSquare.uniqueness,theorem,Proofs.md,4029,supplement_chapter,,,DDM.DiskSquare.comparison DDM.DiskSquare.curved_sub
+DDM.Disk.analytic,theorem,docs/Proofs.md,3442,supplement_chapter,,,DDM.Disk.off
+DDM.Disk.boundary,theorem,docs/Proofs.md,3393,supplement_chapter,,,
+DDM.Disk.bounded,theorem,docs/Proofs.md,3576,supplement_chapter,,,DDM.Disk.sandwich
+DDM.Disk.compare,theorem,docs/Proofs.md,3465,supplement_chapter,,,DDM.Disk.fixed DDM.Disk.order
+DDM.Disk.diameter,theorem,docs/Proofs.md,3633,supplement_chapter,,,DDM.Disk.difference DDM.Disk.half
+DDM.Disk.difference,theorem,docs/Proofs.md,3569,supplement_chapter,,,DDM.Disk.boundary DDM.Disk.interior DDM.Disk.regular DDM.Disk.unique
+DDM.Disk.dirichlet,theorem,docs/Proofs.md,3563,supplement_chapter,,,DDM.Disk.boundary DDM.Disk.regular DDM.Disk.unique
+DDM.Disk.fixed,theorem,docs/Proofs.md,3459,supplement_chapter,,,DDM.Disk.boundary DDM.Disk.inner_value DDM.Disk.reproduce
+DDM.Disk.half,theorem,docs/Proofs.md,3610,supplement_chapter,,,DDM.Disk.boundary DDM.Disk.bounded DDM.Disk.inner_value DDM.Disk.integrable DDM.Disk.mirror DDM.Disk.reflected DDM.Disk.symmetry
+DDM.Disk.inner_value,theorem,docs/Proofs.md,3388,supplement_chapter,,,
+DDM.Disk.integrable,theorem,docs/Proofs.md,3420,supplement_chapter,,,DDM.Disk.off
+DDM.Disk.interior,theorem,docs/Proofs.md,3453,supplement_chapter,,,DDM.Disk.analytic DDM.Disk.real_part
+DDM.Disk.mass,theorem,docs/Proofs.md,3412,supplement_chapter,,,DDM.Disk.reproduce
+DDM.Disk.mirror,theorem,docs/Proofs.md,3589,supplement_chapter,,,
+DDM.Disk.modulus,theorem,docs/Proofs.md,3503,supplement_chapter,,,DDM.Disk.peak_boundary DDM.Disk.peak_harmonic DDM.Disk.sandwich
+DDM.Disk.off,theorem,docs/Proofs.md,3397,supplement_chapter,,,
+DDM.Disk.order,theorem,docs/Proofs.md,3426,supplement_chapter,,,DDM.Disk.boundary DDM.Disk.inner_value DDM.Disk.integrable DDM.Disk.positive
+DDM.Disk.peak_boundary,theorem,docs/Proofs.md,3488,supplement_chapter,,,
+DDM.Disk.peak_harmonic,theorem,docs/Proofs.md,3496,supplement_chapter,,,
+DDM.Disk.positive,theorem,docs/Proofs.md,3400,supplement_chapter,,,
+DDM.Disk.real_part,theorem,docs/Proofs.md,3447,supplement_chapter,,,DDM.Disk.inner_value DDM.Disk.off
+DDM.Disk.reflected,theorem,docs/Proofs.md,3592,supplement_chapter,,,DDM.Disk.mirror
+DDM.Disk.regular,theorem,docs/Proofs.md,3542,supplement_chapter,,,DDM.Disk.interior DDM.Disk.rim
+DDM.Disk.reproduce,theorem,docs/Proofs.md,3409,supplement_chapter,,,
+DDM.Disk.rim,theorem,docs/Proofs.md,3527,supplement_chapter,,,DDM.Disk.boundary DDM.Disk.modulus DDM.Disk.peak_boundary
+DDM.Disk.sandwich,theorem,docs/Proofs.md,3471,supplement_chapter,,,DDM.Disk.compare DDM.Disk.fixed DDM.Disk.order
+DDM.Disk.stable,theorem,docs/Proofs.md,3581,supplement_chapter,,,DDM.Disk.bounded DDM.Disk.difference
+DDM.Disk.symmetry,theorem,docs/Proofs.md,3596,supplement_chapter,,,
+DDM.Disk.unique,theorem,docs/Proofs.md,3550,supplement_chapter,,,DDM.Disk.boundary DDM.Disk.inner_value
+DDM.DiskSquare.agreement,theorem,docs/Proofs.md,4046,supplement_chapter,,Passage/S,DDM.Disk.boundary DDM.DiskSquare.arc_trace DDM.DiskSquare.arc_upper DDM.DiskSquare.cap_compact DDM.DiskSquare.coord_floor DDM.DiskSquare.coord_im DDM.DiskSquare.disk_cont DDM.DiskSquare.disk_curved DDM.DiskSquare.inside_box DDM.DiskSquare.inside_cap DDM.DiskSquare.inside_open DDM.DiskSquare.next_valid DDM.DiskSquare.point_coord DDM.DiskSquare.uniqueness
+DDM.DiskSquare.arc_bound,theorem,docs/Proofs.md,3700,supplement_chapter,,,DDM.DiskSquare.arc_lower DDM.DiskSquare.arc_upper DDM.DiskSquare.in_square
+DDM.DiskSquare.arc_lower,theorem,docs/Proofs.md,3678,supplement_chapter,,,
+DDM.DiskSquare.arc_trace,theorem,docs/Proofs.md,3688,supplement_chapter,,,DDM.DiskSquare.in_square DDM.DiskSquare.point_cont
+DDM.DiskSquare.arc_upper,theorem,docs/Proofs.md,3681,supplement_chapter,,,
+DDM.DiskSquare.attained,theorem,docs/Proofs.md,4606,supplement_chapter,,,
+DDM.DiskSquare.barrier_sub,theorem,docs/Proofs.md,4444,supplement_chapter,,,DDM.Maximum.perturb
+DDM.DiskSquare.bottom_bound,theorem,docs/Proofs.md,3739,supplement_chapter,,,DDM.Disk.diameter DDM.DiskSquare.arc_bound DDM.DiskSquare.arc_lower DDM.DiskSquare.arc_trace DDM.DiskSquare.on_cut
+DDM.DiskSquare.bottom_cont,theorem,docs/Proofs.md,3723,supplement_chapter,,,DDM.Disk.regular DDM.DiskSquare.arc_trace DDM.DiskSquare.contact DDM.DiskSquare.on_cut
+DDM.DiskSquare.box_closed,theorem,docs/Proofs.md,3926,supplement_chapter,,,
+DDM.DiskSquare.build,theorem,docs/Proofs.md,4217,supplement_chapter,,,DDM.DiskSquare.exists_fixed DDM.DiskSquare.induced DDM.DiskSquare.solve_union DDM.DiskSquare.uniform
+DDM.DiskSquare.cap_compact,theorem,docs/Proofs.md,3928,supplement_chapter,,,DDM.DiskSquare.disk_closed
+DDM.DiskSquare.classical,theorem,docs/Proofs.md,4411,supplement_chapter,,,DDM.DiskSquare.coord_cont DDM.DiskSquare.coord_frontier DDM.DiskSquare.coord_point DDM.DiskSquare.dirichlet DDM.DiskSquare.domain_closure DDM.DiskSquare.domain_frontier DDM.DiskSquare.of_harmonic DDM.DiskSquare.regularity
+DDM.DiskSquare.combine_cont,theorem,docs/Proofs.md,4142,supplement_chapter,,,DDM.DiskSquare.box_closed DDM.DiskSquare.disk_closed DDM.DiskSquare.disk_cont DDM.DiskSquare.next_valid DDM.DiskSquare.on_disk DDM.DiskSquare.on_square
+DDM.DiskSquare.combine_curved,theorem,docs/Proofs.md,4147,supplement_chapter,,,DDM.DiskSquare.arc_trace DDM.DiskSquare.coord_cont DDM.DiskSquare.curved_congr DDM.DiskSquare.disk_curved DDM.DiskSquare.next_valid DDM.DiskSquare.on_disk DDM.DiskSquare.on_square
+DDM.DiskSquare.comparison,theorem,docs/Proofs.md,4021,supplement_chapter,,,DDM.DiskSquare.subcomparison
+DDM.DiskSquare.contact,theorem,docs/Proofs.md,3718,supplement_chapter,,,DDM.Disk.boundary DDM.DiskSquare.arc_lower DDM.DiskSquare.on_rim
+DDM.DiskSquare.contraction,theorem,docs/Proofs.md,3770,supplement_chapter,,Passage/S,DDM.Dirichlet.stability DDM.DiskSquare.bottom_bound
+DDM.DiskSquare.coord_cont,theorem,docs/Proofs.md,3652,supplement_chapter,,,DDM.Interior.pt_continuous
+DDM.DiskSquare.coord_floor,theorem,docs/Proofs.md,3660,supplement_chapter,,,
+DDM.DiskSquare.coord_frontier,theorem,docs/Proofs.md,4273,supplement_chapter,,,DDM.DiskSquare.domain_frontier DDM.DiskSquare.point_coord
+DDM.DiskSquare.coord_im,theorem,docs/Proofs.md,3923,supplement_chapter,,,
+DDM.DiskSquare.coord_point,theorem,docs/Proofs.md,3657,supplement_chapter,,,
+DDM.DiskSquare.coord_re,theorem,docs/Proofs.md,3924,supplement_chapter,,,
+DDM.DiskSquare.curved_congr,theorem,docs/Proofs.md,4116,supplement_chapter,,,DDM.DiskSquare.curves_congr
+DDM.DiskSquare.curved_sub,theorem,docs/Proofs.md,3965,supplement_chapter,,,DDM.Alternating.curvature_sub
+DDM.DiskSquare.curves_congr,theorem,docs/Proofs.md,4109,supplement_chapter,,,
+DDM.DiskSquare.dirichlet,theorem,docs/Proofs.md,4234,supplement_chapter,,,DDM.DiskSquare.build DDM.DiskSquare.solution_unique
+DDM.DiskSquare.disk_closed,theorem,docs/Proofs.md,3927,supplement_chapter,,,DDM.DiskSquare.coord_cont
+DDM.DiskSquare.disk_cont,theorem,docs/Proofs.md,4041,supplement_chapter,,,DDM.Disk.regular DDM.DiskSquare.arc_trace DDM.DiskSquare.coord_cont
+DDM.DiskSquare.disk_curved,theorem,docs/Proofs.md,3950,supplement_chapter,,,DDM.Disk.analytic DDM.Disk.real_part DDM.DiskSquare.coord_cont DDM.Interior.chart
+DDM.DiskSquare.disk_defect,theorem,docs/Proofs.md,4529,supplement_chapter,,,DDM.Disk.boundary DDM.DiskSquare.arc_trace DDM.DiskSquare.coord_cont DDM.DiskSquare.disk_cont DDM.DiskSquare.disk_curved DDM.DiskSquare.disk_radius DDM.DiskSquare.image_disk DDM.DiskSquare.local_error DDM.DiskSquare.point_cont
+DDM.DiskSquare.disk_global,theorem,docs/Proofs.md,4597,supplement_chapter,,,DDM.Disk.stable DDM.DiskSquare.arc_bound DDM.DiskSquare.arc_trace DDM.DiskSquare.disk_defect
+DDM.DiskSquare.disk_radius,theorem,docs/Proofs.md,4502,supplement_chapter,,,DDM.DiskSquare.coord_im DDM.DiskSquare.coord_re
+DDM.DiskSquare.distance_bound,theorem,docs/Proofs.md,3799,supplement_chapter,,,
+DDM.DiskSquare.domain_closure,theorem,docs/Proofs.md,4249,supplement_chapter,,,DDM.DiskSquare.coord_cont DDM.DiskSquare.coord_point DDM.DiskSquare.point_cont DDM.DiskSquare.point_coord DDM.DiskSquare.region_compact DDM.DiskSquare.room_closure
+DDM.DiskSquare.domain_frontier,theorem,docs/Proofs.md,4269,supplement_chapter,,,DDM.DiskSquare.domain_closure DDM.DiskSquare.domain_open DDM.DiskSquare.room_skin
+DDM.DiskSquare.domain_open,theorem,docs/Proofs.md,4247,supplement_chapter,,,DDM.DiskSquare.point_cont DDM.DiskSquare.room_open
+DDM.DiskSquare.exchange_bound,theorem,docs/Proofs.md,4561,supplement_chapter,,,DDM.Disk.diameter DDM.DiskSquare.arc_bound DDM.DiskSquare.arc_lower DDM.DiskSquare.arc_trace DDM.DiskSquare.coord_floor DDM.DiskSquare.coord_im DDM.DiskSquare.disk_defect DDM.DiskSquare.on_cut
+DDM.DiskSquare.exchange_exact,theorem,docs/Proofs.md,4544,supplement_chapter,,,DDM.DiskSquare.coord_floor
+DDM.DiskSquare.exists_fixed,theorem,docs/Proofs.md,3825,supplement_chapter,,Passage/S,DDM.DiskSquare.bottom_bound DDM.DiskSquare.contraction DDM.DiskSquare.in_square DDM.DiskSquare.next_valid DDM.DiskSquare.possible DDM.DiskSquare.run DDM.DiskSquare.trajectory
+DDM.DiskSquare.expand_sphere,theorem,docs/Proofs.md,4298,supplement_chapter,,,
+DDM.DiskSquare.fixed_unique,theorem,docs/Proofs.md,3877,supplement_chapter,,,DDM.DiskSquare.contraction DDM.DiskSquare.distance_bound DDM.DiskSquare.next_valid
+DDM.DiskSquare.image_disk,theorem,docs/Proofs.md,4082,supplement_chapter,,,DDM.DiskSquare.coord_point DDM.DiskSquare.point_coord
+DDM.DiskSquare.in_square,theorem,docs/Proofs.md,3663,supplement_chapter,,,
+DDM.DiskSquare.increments,theorem,docs/Proofs.md,3806,supplement_chapter,,,DDM.DiskSquare.contraction DDM.DiskSquare.run
+DDM.DiskSquare.induced,theorem,docs/Proofs.md,4157,supplement_chapter,,,DDM.DiskSquare.point_cont
+DDM.DiskSquare.inexact_step,theorem,docs/Proofs.md,4583,supplement_chapter,,Passage/OV4,DDM.DiskSquare.exchange_bound DDM.DiskSquare.exchange_exact DDM.DiskSquare.local_error DDM.DiskSquare.next_valid DDM.DiskSquare.square_radius
+DDM.DiskSquare.inexact_stop,theorem,docs/Proofs.md,4612,supplement_chapter,,Passage/OV4,DDM.DiskSquare.attained DDM.DiskSquare.disk_global DDM.DiskSquare.inexact_step DDM.DiskSquare.next_valid
+DDM.DiskSquare.inexact_uniform,theorem,docs/Proofs.md,4691,supplement_chapter,,,DDM.DiskSquare.distance_bound DDM.DiskSquare.next_valid DDM.DiskSquare.propagation DDM.DiskSquare.radius_limit
+DDM.DiskSquare.inside_box,theorem,docs/Proofs.md,3941,supplement_chapter,,,DDM.DiskSquare.coord_im DDM.DiskSquare.coord_re
+DDM.DiskSquare.inside_cap,theorem,docs/Proofs.md,3934,supplement_chapter,,,DDM.DiskSquare.coord_im DDM.DiskSquare.in_square DDM.DiskSquare.point_coord
+DDM.DiskSquare.inside_open,theorem,docs/Proofs.md,3931,supplement_chapter,,,DDM.DiskSquare.coord_cont
+DDM.DiskSquare.inverse_scale,theorem,docs/Proofs.md,4304,supplement_chapter,,,
+DDM.DiskSquare.lift_chart,theorem,docs/Proofs.md,4312,supplement_chapter,,,DDM.Interior.chart
+DDM.DiskSquare.local_error,theorem,docs/Proofs.md,4477,supplement_chapter,,,DDM.Alternating.curvature_sub DDM.DiskSquare.one_sided
+DDM.DiskSquare.next_valid,theorem,docs/Proofs.md,3759,supplement_chapter,,,DDM.Disk.boundary DDM.DiskSquare.arc_lower DDM.DiskSquare.in_square
+DDM.DiskSquare.of_harmonic,theorem,docs/Proofs.md,4395,supplement_chapter,,,DDM.DiskSquare.coord_cont DDM.DiskSquare.coord_frontier DDM.DiskSquare.domain_closure DDM.DiskSquare.lift_chart DDM.DiskSquare.point_coord DDM.DiskSquare.small_ball
+DDM.DiskSquare.on_cut,theorem,docs/Proofs.md,3715,supplement_chapter,,,
+DDM.DiskSquare.on_disk,theorem,docs/Proofs.md,4129,supplement_chapter,,,
+DDM.DiskSquare.on_rim,theorem,docs/Proofs.md,3712,supplement_chapter,,,
+DDM.DiskSquare.on_square,theorem,docs/Proofs.md,4134,supplement_chapter,,,DDM.DiskSquare.agreement
+DDM.DiskSquare.one_sided,theorem,docs/Proofs.md,4459,supplement_chapter,,,DDM.DiskSquare.barrier_sub DDM.DiskSquare.subcomparison
+DDM.DiskSquare.point_cont,theorem,docs/Proofs.md,3651,supplement_chapter,,,
+DDM.DiskSquare.point_coord,theorem,docs/Proofs.md,3654,supplement_chapter,,,
+DDM.DiskSquare.possible,theorem,docs/Proofs.md,3753,supplement_chapter,,,DDM.Dirichlet.data_of_continuous DDM.Dirichlet.exists_solution DDM.DiskSquare.bottom_cont
+DDM.DiskSquare.propagation,theorem,docs/Proofs.md,4671,supplement_chapter,,,DDM.DiskSquare.disk_global DDM.DiskSquare.inexact_step DDM.DiskSquare.next_valid DDM.DiskSquare.radius_nonneg
+DDM.DiskSquare.radius_limit,theorem,docs/Proofs.md,4650,supplement_chapter,,,DDM.DiskSquare.radius_nonneg DDM.DiskSquare.radius_tail
+DDM.DiskSquare.radius_nonneg,theorem,docs/Proofs.md,4635,supplement_chapter,,,
+DDM.DiskSquare.radius_tail,theorem,docs/Proofs.md,4640,supplement_chapter,,,DDM.Error.tube
+DDM.DiskSquare.rate,theorem,docs/Proofs.md,3858,supplement_chapter,,,DDM.Disk.stable DDM.DiskSquare.arc_bound DDM.DiskSquare.arc_trace DDM.DiskSquare.contraction DDM.DiskSquare.next_valid DDM.DiskSquare.run
+DDM.DiskSquare.region_compact,theorem,docs/Proofs.md,4090,supplement_chapter,,,DDM.DiskSquare.image_disk DDM.DiskSquare.point_cont
+DDM.DiskSquare.regularity,theorem,docs/Proofs.md,4382,supplement_chapter,,,DDM.DiskSquare.domain_closure DDM.DiskSquare.point_cont DDM.DiskSquare.representation DDM.DiskSquare.small_ball
+DDM.DiskSquare.representation,theorem,docs/Proofs.md,4327,supplement_chapter,,,DDM.Disk.analytic DDM.Disk.boundary DDM.Disk.real_part DDM.Disk.regular DDM.DiskSquare.coord_cont DDM.DiskSquare.coord_point DDM.DiskSquare.expand_sphere DDM.DiskSquare.image_disk DDM.DiskSquare.inverse_scale DDM.DiskSquare.lift_chart DDM.DiskSquare.point_cont DDM.DiskSquare.point_coord DDM.DiskSquare.room_closure DDM.DiskSquare.shrink_analytic DDM.DiskSquare.shrink_closed DDM.DiskSquare.shrink_inside DDM.DiskSquare.shrink_sphere DDM.DiskSquare.uniqueness
+DDM.DiskSquare.room_closure,theorem,docs/Proofs.md,4096,supplement_chapter,,,DDM.DiskSquare.disk_closed DDM.DiskSquare.image_disk DDM.DiskSquare.point_cont
+DDM.DiskSquare.room_open,theorem,docs/Proofs.md,4079,supplement_chapter,,,DDM.DiskSquare.coord_cont
+DDM.DiskSquare.room_skin,theorem,docs/Proofs.md,4106,supplement_chapter,,,DDM.DiskSquare.room_closure DDM.DiskSquare.room_open
+DDM.DiskSquare.run,theorem,docs/Proofs.md,3788,supplement_chapter,,,DDM.DiskSquare.next_valid DDM.DiskSquare.possible
+DDM.DiskSquare.shrink_analytic,theorem,docs/Proofs.md,4308,supplement_chapter,,,
+DDM.DiskSquare.shrink_closed,theorem,docs/Proofs.md,4289,supplement_chapter,,,DDM.DiskSquare.shrink_norm
+DDM.DiskSquare.shrink_inside,theorem,docs/Proofs.md,4285,supplement_chapter,,,DDM.DiskSquare.shrink_norm
+DDM.DiskSquare.shrink_norm,theorem,docs/Proofs.md,4282,supplement_chapter,,,
+DDM.DiskSquare.shrink_sphere,theorem,docs/Proofs.md,4294,supplement_chapter,,,DDM.DiskSquare.shrink_norm
+DDM.DiskSquare.skin_values,theorem,docs/Proofs.md,4160,supplement_chapter,,,DDM.Disk.boundary DDM.DiskSquare.arc_lower DDM.DiskSquare.coord_floor DDM.DiskSquare.coord_im DDM.DiskSquare.coord_re DDM.DiskSquare.induced DDM.DiskSquare.on_cut DDM.DiskSquare.on_disk DDM.DiskSquare.on_square DDM.DiskSquare.point_coord DDM.DiskSquare.room_skin
+DDM.DiskSquare.small_ball,theorem,docs/Proofs.md,4322,supplement_chapter,,,DDM.DiskSquare.domain_open
+DDM.DiskSquare.solution_unique,theorem,docs/Proofs.md,4205,supplement_chapter,,Passage/S,DDM.DiskSquare.region_compact DDM.DiskSquare.room_closure DDM.DiskSquare.room_open DDM.DiskSquare.room_skin DDM.DiskSquare.uniqueness
+DDM.DiskSquare.solve_union,theorem,docs/Proofs.md,4213,supplement_chapter,,Passage/S,DDM.DiskSquare.combine_cont DDM.DiskSquare.combine_curved DDM.DiskSquare.induced DDM.DiskSquare.skin_values
+DDM.DiskSquare.square_radius,theorem,docs/Proofs.md,4509,supplement_chapter,,,
+DDM.DiskSquare.subcomparison,theorem,docs/Proofs.md,3977,supplement_chapter,,,DDM.Maximum.at_peak DDM.Maximum.perturb
+DDM.DiskSquare.trajectory,theorem,docs/Proofs.md,3818,supplement_chapter,,,DDM.Alternating.series DDM.DiskSquare.distance_bound DDM.DiskSquare.increments DDM.DiskSquare.run
+DDM.DiskSquare.uniform,theorem,docs/Proofs.md,3892,supplement_chapter,,,DDM.DiskSquare.distance_bound DDM.DiskSquare.next_valid DDM.DiskSquare.rate
+DDM.DiskSquare.uniqueness,theorem,docs/Proofs.md,4029,supplement_chapter,,,DDM.DiskSquare.comparison DDM.DiskSquare.curved_sub
 DDM.Dual.adjustment,theorem,DDM/Dual.lean,61,scaled_model,g7,,DDM.Transmission.correction_data
 DDM.Dual.data_left,theorem,DDM/Dual.lean,16,scaled_model,g7,,DDM.Poisson.shifted DDM.Poisson.shifted_deriv
 DDM.Dual.dirichlet_corrections,theorem,DDM/Dual.lean,53,scaled_model,g7,,DDM.Transmission.correction_data
@@ -697,14 +697,14 @@ DDM.FaceObstruction.manufactured,theorem,Supplements/Reactions/README.md,1217,su
 DDM.FaceObstruction.missing_work,theorem,Supplements/Reactions/README.md,1193,supplement_chapter,,,DDM.FaceObstruction.invisible
 DDM.FaceObstruction.one_step,theorem,Supplements/Reactions/README.md,1225,supplement_chapter,,,DDM.FaceObstruction.missing_work
 DDM.FaceObstruction.path,theorem,Supplements/Reactions/README.md,1175,supplement_chapter,,,
-DDM.FieldError.correction,theorem,Proofs.md,1412,supplement_chapter,,,DDM.FieldError.undo DDM.Schur.interior_pos
-DDM.FieldError.dual,theorem,Proofs.md,1402,supplement_chapter,,,DDM.FieldError.undo
-DDM.FieldError.exact_lift,theorem,Proofs.md,1438,supplement_chapter,,,DDM.FieldError.correction DDM.FieldError.full_energy
-DDM.FieldError.full_energy,theorem,Proofs.md,1431,supplement_chapter,,Passage/A,DDM.FieldError.dual DDM.FieldError.interior_error DDM.FieldError.trace_error DDM.Schur.energy_split DDM.Schur.interior_pos DDM.Schur.interior_unit DDM.Schur.positive
-DDM.FieldError.interior_error,theorem,Proofs.md,1420,supplement_chapter,,Passage/A,DDM.FieldError.undo DDM.Schur.condensation DDM.Schur.interior_pos
-DDM.FieldError.invisible,theorem,Proofs.md,1446,supplement_chapter,,Passage/A,DDM.Schur.condensation
-DDM.FieldError.trace_error,theorem,Proofs.md,1427,supplement_chapter,,Passage/A,DDM.Schur.condensation
-DDM.FieldError.undo,theorem,Proofs.md,1398,supplement_chapter,,,
+DDM.FieldError.correction,theorem,docs/Proofs.md,1412,supplement_chapter,,,DDM.FieldError.undo DDM.Schur.interior_pos
+DDM.FieldError.dual,theorem,docs/Proofs.md,1402,supplement_chapter,,,DDM.FieldError.undo
+DDM.FieldError.exact_lift,theorem,docs/Proofs.md,1438,supplement_chapter,,,DDM.FieldError.correction DDM.FieldError.full_energy
+DDM.FieldError.full_energy,theorem,docs/Proofs.md,1431,supplement_chapter,,Passage/A,DDM.FieldError.dual DDM.FieldError.interior_error DDM.FieldError.trace_error DDM.Schur.energy_split DDM.Schur.interior_pos DDM.Schur.interior_unit DDM.Schur.positive
+DDM.FieldError.interior_error,theorem,docs/Proofs.md,1420,supplement_chapter,,Passage/A,DDM.FieldError.undo DDM.Schur.condensation DDM.Schur.interior_pos
+DDM.FieldError.invisible,theorem,docs/Proofs.md,1446,supplement_chapter,,Passage/A,DDM.Schur.condensation
+DDM.FieldError.trace_error,theorem,docs/Proofs.md,1427,supplement_chapter,,Passage/A,DDM.Schur.condensation
+DDM.FieldError.undo,theorem,docs/Proofs.md,1398,supplement_chapter,,,
 DDM.FieldStop.closed_loop,theorem,Supplements/Reactions/README.md,1011,supplement_chapter,,Recovery/P2,DDM.FieldStop.geometric_stop DDM.Interface.balance_iff DDM.Interface.wellposed DDM.MatrixEnergy.nonneg DDM.ReactionGuard.guarded_step DDM.ReactionGuard.reliable DDM.ReactionGuard.selected DDM.WeakReaction.positive
 DDM.FieldStop.geometric_stop,theorem,Supplements/Reactions/README.md,983,supplement_chapter,,Passage/O,DDM.Error.exact_limit
 DDM.FieldsDN.continuous_field,theorem,Supplements/SolverBridge/FieldsDN.lean,60,supplement_chapter,,,
@@ -719,25 +719,25 @@ DDM.FiniteExit.finite_outer,theorem,Supplements/Refinement/README.md,1773,supple
 DDM.FiniteExit.limit_index,theorem,Supplements/Refinement/README.md,1802,supplement_chapter,,,DDM.FiniteExit.small_power
 DDM.FiniteExit.local_rate,theorem,Supplements/Refinement/README.md,1724,supplement_chapter,,,DDM.LocalRepair.contraction
 DDM.FiniteExit.small_power,theorem,Supplements/Refinement/README.md,1694,supplement_chapter,,,
-DDM.Floating.ambiguity,theorem,Proofs.md,2071,supplement_chapter,,,DDM.Floating.zero_energy
-DDM.Floating.compatible,theorem,Proofs.md,1970,supplement_chapter,,Passage/F,DDM.Floating.orthogonal_range
-DDM.Floating.dual_energy,theorem,Proofs.md,2112,supplement_chapter,,Passage/F,DDM.Floating.solve DDM.Floating.variations DDM.Floating.zero_energy
-DDM.Floating.dual_independent,theorem,Proofs.md,2131,supplement_chapter,,Passage/F,DDM.Floating.solve
-DDM.Floating.dual_reduction,theorem,Proofs.md,2088,supplement_chapter,,Passage/F,DDM.Floating.compatible DDM.Floating.solve
-DDM.Floating.dual_symmetry,theorem,Proofs.md,2121,supplement_chapter,,,DDM.Floating.solve DDM.Floating.variations
-DDM.Floating.inverse_exists,theorem,Proofs.md,1948,supplement_chapter,,,
-DDM.Floating.orthogonal_range,theorem,Proofs.md,1959,supplement_chapter,,,
-DDM.Floating.pairing_linear,theorem,Proofs.md,2006,supplement_chapter,,,
-DDM.Floating.pairing_positive,theorem,Proofs.md,2014,supplement_chapter,,,DDM.Floating.zero_energy
-DDM.Floating.pairing_symm,theorem,Proofs.md,1999,supplement_chapter,,,
-DDM.Floating.projected,theorem,Proofs.md,2103,supplement_chapter,,Passage/F,DDM.Floating.dual_reduction
-DDM.Floating.saddle_range,theorem,Proofs.md,2043,supplement_chapter,,Passage/F,DDM.Floating.zero_energy
-DDM.Floating.same_class,theorem,Proofs.md,2022,supplement_chapter,,,
-DDM.Floating.solvable,theorem,Proofs.md,2061,supplement_chapter,,Passage/F,DDM.Floating.saddle_range
-DDM.Floating.solve,theorem,Proofs.md,2083,supplement_chapter,,,DDM.Floating.compatible
-DDM.Floating.unique_saddle,theorem,Proofs.md,2140,supplement_chapter,,Passage/F,DDM.Floating.ambiguity DDM.Floating.solvable
-DDM.Floating.variations,theorem,Proofs.md,2032,supplement_chapter,,,
-DDM.Floating.zero_energy,theorem,Proofs.md,1975,supplement_chapter,,,
+DDM.Floating.ambiguity,theorem,docs/Proofs.md,2071,supplement_chapter,,,DDM.Floating.zero_energy
+DDM.Floating.compatible,theorem,docs/Proofs.md,1970,supplement_chapter,,Passage/F,DDM.Floating.orthogonal_range
+DDM.Floating.dual_energy,theorem,docs/Proofs.md,2112,supplement_chapter,,Passage/F,DDM.Floating.solve DDM.Floating.variations DDM.Floating.zero_energy
+DDM.Floating.dual_independent,theorem,docs/Proofs.md,2131,supplement_chapter,,Passage/F,DDM.Floating.solve
+DDM.Floating.dual_reduction,theorem,docs/Proofs.md,2088,supplement_chapter,,Passage/F,DDM.Floating.compatible DDM.Floating.solve
+DDM.Floating.dual_symmetry,theorem,docs/Proofs.md,2121,supplement_chapter,,,DDM.Floating.solve DDM.Floating.variations
+DDM.Floating.inverse_exists,theorem,docs/Proofs.md,1948,supplement_chapter,,,
+DDM.Floating.orthogonal_range,theorem,docs/Proofs.md,1959,supplement_chapter,,,
+DDM.Floating.pairing_linear,theorem,docs/Proofs.md,2006,supplement_chapter,,,
+DDM.Floating.pairing_positive,theorem,docs/Proofs.md,2014,supplement_chapter,,,DDM.Floating.zero_energy
+DDM.Floating.pairing_symm,theorem,docs/Proofs.md,1999,supplement_chapter,,,
+DDM.Floating.projected,theorem,docs/Proofs.md,2103,supplement_chapter,,Passage/F,DDM.Floating.dual_reduction
+DDM.Floating.saddle_range,theorem,docs/Proofs.md,2043,supplement_chapter,,Passage/F,DDM.Floating.zero_energy
+DDM.Floating.same_class,theorem,docs/Proofs.md,2022,supplement_chapter,,,
+DDM.Floating.solvable,theorem,docs/Proofs.md,2061,supplement_chapter,,Passage/F,DDM.Floating.saddle_range
+DDM.Floating.solve,theorem,docs/Proofs.md,2083,supplement_chapter,,,DDM.Floating.compatible
+DDM.Floating.unique_saddle,theorem,docs/Proofs.md,2140,supplement_chapter,,Passage/F,DDM.Floating.ambiguity DDM.Floating.solvable
+DDM.Floating.variations,theorem,docs/Proofs.md,2032,supplement_chapter,,,
+DDM.Floating.zero_energy,theorem,docs/Proofs.md,1975,supplement_chapter,,,
 DDM.FreeTrace.exact_step,theorem,Supplements/Interfaces/README.md,1945,supplement_chapter,,,DDM.FreeTrace.strong DDM.SecantLaw.step_square DDM.TraceAssembly.Model.pos DDM.TraceAssembly.sector
 DDM.FreeTrace.free_law,theorem,Supplements/Interfaces/README.md,1875,supplement_chapter,,,DDM.FreeTrace.strong DDM.TraceAssembly.sector
 DDM.FreeTrace.hidden,theorem,Supplements/Interfaces/README.md,1895,supplement_chapter,,,DDM.TraceAssembly.balanced DDM.TraceAssembly.exact_iff
@@ -750,16 +750,16 @@ DDM.FreeTrace.solve,theorem,Supplements/Interfaces/README.md,1879,supplement_cha
 DDM.FreeTrace.solve_all,theorem,Supplements/Interfaces/README.md,1883,supplement_chapter,,,DDM.FreeTrace.solve DDM.TraceAssembly.balanced DDM.TraceAssembly.exact_iff
 DDM.FreeTrace.stopping,theorem,Supplements/Interfaces/README.md,1977,supplement_chapter,,,DDM.Equilibration.l2_nn DDM.FieldStop.geometric_stop DDM.FreeTrace.inexact_step DDM.FreeTrace.reliable_free DDM.NonlinearPorts.twice_sum DDM.TraceAssembly.Model.pos
 DDM.FreeTrace.strong,theorem,Supplements/Interfaces/README.md,1868,supplement_chapter,,,DDM.TraceAssembly.Model.law DDM.TraceAssembly.assemble_work DDM.TraceAssembly.balanced
-DDM.FullGuard.barrier,theorem,Proofs.md,2471,supplement_chapter,,,
-DDM.FullGuard.component,theorem,Proofs.md,2437,supplement_chapter,,,
-DDM.FullGuard.contracts,theorem,Proofs.md,2443,supplement_chapter,,,DDM.FullGuard.component
-DDM.FullGuard.convergence,theorem,Proofs.md,2538,supplement_chapter,,,DDM.Error.exact_limit DDM.FullGuard.component DDM.FullGuard.posterior DDM.FullGuard.step
-DDM.FullGuard.geometric,theorem,Proofs.md,2527,supplement_chapter,,,DDM.FullGuard.step
-DDM.FullGuard.posterior,theorem,Proofs.md,2503,supplement_chapter,,,DDM.FullGuard.contracts
-DDM.FullGuard.step,theorem,Proofs.md,2488,supplement_chapter,,,DDM.FullGuard.contracts
-DDM.FullGuard.stop,theorem,Proofs.md,2518,supplement_chapter,,,DDM.FullGuard.component DDM.FullGuard.posterior
-DDM.FullGuard.uniform_stop,theorem,Proofs.md,2573,supplement_chapter,,,DDM.FullGuard.upper
-DDM.FullGuard.upper,theorem,Proofs.md,2563,supplement_chapter,,,DDM.Nodal.comparison
+DDM.FullGuard.barrier,theorem,docs/Proofs.md,2471,supplement_chapter,,,
+DDM.FullGuard.component,theorem,docs/Proofs.md,2437,supplement_chapter,,,
+DDM.FullGuard.contracts,theorem,docs/Proofs.md,2443,supplement_chapter,,,DDM.FullGuard.component
+DDM.FullGuard.convergence,theorem,docs/Proofs.md,2538,supplement_chapter,,,DDM.Error.exact_limit DDM.FullGuard.component DDM.FullGuard.posterior DDM.FullGuard.step
+DDM.FullGuard.geometric,theorem,docs/Proofs.md,2527,supplement_chapter,,,DDM.FullGuard.step
+DDM.FullGuard.posterior,theorem,docs/Proofs.md,2503,supplement_chapter,,,DDM.FullGuard.contracts
+DDM.FullGuard.step,theorem,docs/Proofs.md,2488,supplement_chapter,,,DDM.FullGuard.contracts
+DDM.FullGuard.stop,theorem,docs/Proofs.md,2518,supplement_chapter,,,DDM.FullGuard.component DDM.FullGuard.posterior
+DDM.FullGuard.uniform_stop,theorem,docs/Proofs.md,2573,supplement_chapter,,,DDM.FullGuard.upper
+DDM.FullGuard.upper,theorem,docs/Proofs.md,2563,supplement_chapter,,,DDM.Nodal.comparison
 DDM.GapCone.absolute,theorem,Supplements/Refinement/README.md,1155,supplement_chapter,,,DDM.GapCone.control DDM.GapCone.shifted_error
 DDM.GapCone.bounds,theorem,Supplements/Refinement/README.md,1175,supplement_chapter,,,DDM.EnergyTrace.project_estimate DDM.GapCone.control DDM.GapCone.size_mul DDM.GapCone.upper_size DDM.StressBall.dilation
 DDM.GapCone.control,theorem,Supplements/Refinement/README.md,1130,supplement_chapter,,,DDM.GapCone.dot_size DDM.StressBall.size_nn DDM.StressBall.size_sq DDM.StressBall.square_iff
@@ -769,44 +769,44 @@ DDM.GapCone.lower_size,theorem,Supplements/Refinement/README.md,1086,supplement_
 DDM.GapCone.shifted_error,theorem,Supplements/Refinement/README.md,1147,supplement_chapter,,,DDM.GapCone.size_mul DDM.StressBall.triangle
 DDM.GapCone.size_mul,theorem,Supplements/Refinement/README.md,1102,supplement_chapter,,,DDM.StressBall.size_iff DDM.StressBall.size_nn DDM.StressBall.size_sq
 DDM.GapCone.upper_size,theorem,Supplements/Refinement/README.md,1097,supplement_chapter,,,DDM.StressBall.dilation DDM.StressBall.triangle
-DDM.GridPatches.cap,theorem,Proofs.md,6216,supplement_chapter,,,DDM.GridPatches.counting DDM.GridPatches.local_le DDM.GridPatches.sum_dot
-DDM.GridPatches.cells,theorem,Proofs.md,6324,supplement_chapter,,,
-DDM.GridPatches.conserve,theorem,Proofs.md,6241,supplement_chapter,,,DDM.Chain.mass_add DDM.Chain.mass_sub DDM.GridPatches.sum_mass
-DDM.GridPatches.constants,theorem,Proofs.md,6258,supplement_chapter,,,
-DDM.GridPatches.contiguous,theorem,Proofs.md,6331,supplement_chapter,,,
-DDM.GridPatches.counting,theorem,Proofs.md,6204,supplement_chapter,,,
-DDM.GridPatches.direct,theorem,Proofs.md,6245,supplement_chapter,,,
-DDM.GridPatches.interpolate,theorem,Proofs.md,6374,supplement_chapter,,,DDM.Chain.inside DDM.Chain.local_lift DDM.Chain.mass_sub DDM.GridPatches.contiguous
-DDM.GridPatches.interval,theorem,Proofs.md,6225,supplement_chapter,,,DDM.Chain.add_right DDM.Chain.positive DDM.Chain.sub_right DDM.GridPatches.cap DDM.GridPatches.local_energy DDM.GridPatches.monotone DDM.GridPatches.sum_dot
-DDM.GridPatches.iterations,theorem,Proofs.md,6290,supplement_chapter,,,DDM.GridPatches.preserves DDM.GridPatches.rate
-DDM.GridPatches.limit,theorem,Proofs.md,6301,supplement_chapter,,,DDM.Chain.positive DDM.GridPatches.constants DDM.GridPatches.iterations
-DDM.GridPatches.local_energy,theorem,Proofs.md,6098,supplement_chapter,,,DDM.Chain.inside DDM.Chain.sub_right DDM.Chain.sym DDM.Chain.variational
-DDM.GridPatches.local_le,theorem,Proofs.md,6104,supplement_chapter,,,DDM.Chain.formula
-DDM.GridPatches.local_total,theorem,Proofs.md,6146,supplement_chapter,,,DDM.Chain.inside
-DDM.GridPatches.mean,theorem,Proofs.md,6155,supplement_chapter,,,DDM.GridPatches.local_total
-DDM.GridPatches.monotone,theorem,Proofs.md,6111,supplement_chapter,,,DDM.Chain.inside DDM.Chain.positive DDM.Chain.sub_left DDM.Chain.sub_right DDM.Chain.subspace DDM.Chain.sym DDM.Chain.variational DDM.GridPatches.local_energy
-DDM.GridPatches.no_change,theorem,Proofs.md,6433,supplement_chapter,,,
-DDM.GridPatches.no_uniform,theorem,Proofs.md,6503,supplement_chapter,,,DDM.GridPatches.obstruction DDM.GridPatches.tent_data
-DDM.GridPatches.nodal,theorem,Proofs.md,6160,supplement_chapter,,,DDM.Chain.inside DDM.Chain.mass_sub DDM.GridPatches.local_total
-DDM.GridPatches.nodal_rate,theorem,Proofs.md,6397,supplement_chapter,,,DDM.Chain.nodal_error DDM.GridPatches.uniform
-DDM.GridPatches.obstruction,theorem,Proofs.md,6472,supplement_chapter,,,DDM.Chain.dot_union DDM.GridPatches.untouched
-DDM.GridPatches.orthogonal,theorem,Proofs.md,6166,supplement_chapter,,,DDM.Chain.enlarge DDM.Chain.sym DDM.GridPatches.mean
-DDM.GridPatches.preserves,theorem,Proofs.md,6281,supplement_chapter,,,DDM.Chain.mass_smul DDM.Chain.mass_sub DDM.GridPatches.conserve
-DDM.GridPatches.projecting,theorem,Proofs.md,6174,supplement_chapter,,,DDM.GridPatches.mean DDM.GridPatches.nodal
-DDM.GridPatches.propagation,theorem,Proofs.md,6441,supplement_chapter,,,DDM.Chain.inside DDM.GridPatches.no_change
-DDM.GridPatches.rate,theorem,Proofs.md,6285,supplement_chapter,,,DDM.Chain.step_sym DDM.Chain.transfer DDM.GridPatches.constants DDM.GridPatches.preserves DDM.GridPatches.relaxed DDM.GridPatches.symmetric
-DDM.GridPatches.relaxed,theorem,Proofs.md,6262,supplement_chapter,,,DDM.Chain.scale DDM.Chain.sub_right DDM.GridPatches.constants DDM.GridPatches.interval
-DDM.GridPatches.stable,theorem,Proofs.md,6183,supplement_chapter,,,DDM.Chain.inside DDM.Chain.sub_right DDM.Chain.sym DDM.GridPatches.local_energy DDM.GridPatches.orthogonal DDM.GridPatches.sum_dot
-DDM.GridPatches.strip,theorem,Proofs.md,6369,supplement_chapter,,,DDM.GridPatches.cells DDM.GridPatches.subband DDM.GridPatches.three
-DDM.GridPatches.subband,theorem,Proofs.md,6344,supplement_chapter,,,
-DDM.GridPatches.sum_dot,theorem,Proofs.md,6122,supplement_chapter,,,
-DDM.GridPatches.sum_mass,theorem,Proofs.md,6127,supplement_chapter,,,DDM.Chain.conservative DDM.Chain.inside
-DDM.GridPatches.sum_symm,theorem,Proofs.md,6134,supplement_chapter,,,DDM.Chain.self_adjoint DDM.GridPatches.sum_dot
-DDM.GridPatches.symmetric,theorem,Proofs.md,6236,supplement_chapter,,,DDM.Chain.add_right DDM.Chain.sub_right DDM.Chain.sym DDM.GridPatches.sum_symm
-DDM.GridPatches.tent_data,theorem,Proofs.md,6418,supplement_chapter,,,
-DDM.GridPatches.three,theorem,Proofs.md,6349,supplement_chapter,,,
-DDM.GridPatches.uniform,theorem,Proofs.md,6389,supplement_chapter,,,DDM.GridPatches.iterations DDM.GridPatches.strip
-DDM.GridPatches.untouched,theorem,Proofs.md,6462,supplement_chapter,,,DDM.GridPatches.propagation
+DDM.GridPatches.cap,theorem,docs/Proofs.md,6216,supplement_chapter,,,DDM.GridPatches.counting DDM.GridPatches.local_le DDM.GridPatches.sum_dot
+DDM.GridPatches.cells,theorem,docs/Proofs.md,6324,supplement_chapter,,,
+DDM.GridPatches.conserve,theorem,docs/Proofs.md,6241,supplement_chapter,,,DDM.Chain.mass_add DDM.Chain.mass_sub DDM.GridPatches.sum_mass
+DDM.GridPatches.constants,theorem,docs/Proofs.md,6258,supplement_chapter,,,
+DDM.GridPatches.contiguous,theorem,docs/Proofs.md,6331,supplement_chapter,,,
+DDM.GridPatches.counting,theorem,docs/Proofs.md,6204,supplement_chapter,,,
+DDM.GridPatches.direct,theorem,docs/Proofs.md,6245,supplement_chapter,,,
+DDM.GridPatches.interpolate,theorem,docs/Proofs.md,6374,supplement_chapter,,,DDM.Chain.inside DDM.Chain.local_lift DDM.Chain.mass_sub DDM.GridPatches.contiguous
+DDM.GridPatches.interval,theorem,docs/Proofs.md,6225,supplement_chapter,,,DDM.Chain.add_right DDM.Chain.positive DDM.Chain.sub_right DDM.GridPatches.cap DDM.GridPatches.local_energy DDM.GridPatches.monotone DDM.GridPatches.sum_dot
+DDM.GridPatches.iterations,theorem,docs/Proofs.md,6290,supplement_chapter,,,DDM.GridPatches.preserves DDM.GridPatches.rate
+DDM.GridPatches.limit,theorem,docs/Proofs.md,6301,supplement_chapter,,,DDM.Chain.positive DDM.GridPatches.constants DDM.GridPatches.iterations
+DDM.GridPatches.local_energy,theorem,docs/Proofs.md,6098,supplement_chapter,,,DDM.Chain.inside DDM.Chain.sub_right DDM.Chain.sym DDM.Chain.variational
+DDM.GridPatches.local_le,theorem,docs/Proofs.md,6104,supplement_chapter,,,DDM.Chain.formula
+DDM.GridPatches.local_total,theorem,docs/Proofs.md,6146,supplement_chapter,,,DDM.Chain.inside
+DDM.GridPatches.mean,theorem,docs/Proofs.md,6155,supplement_chapter,,,DDM.GridPatches.local_total
+DDM.GridPatches.monotone,theorem,docs/Proofs.md,6111,supplement_chapter,,,DDM.Chain.inside DDM.Chain.positive DDM.Chain.sub_left DDM.Chain.sub_right DDM.Chain.subspace DDM.Chain.sym DDM.Chain.variational DDM.GridPatches.local_energy
+DDM.GridPatches.no_change,theorem,docs/Proofs.md,6433,supplement_chapter,,,
+DDM.GridPatches.no_uniform,theorem,docs/Proofs.md,6503,supplement_chapter,,,DDM.GridPatches.obstruction DDM.GridPatches.tent_data
+DDM.GridPatches.nodal,theorem,docs/Proofs.md,6160,supplement_chapter,,,DDM.Chain.inside DDM.Chain.mass_sub DDM.GridPatches.local_total
+DDM.GridPatches.nodal_rate,theorem,docs/Proofs.md,6397,supplement_chapter,,,DDM.Chain.nodal_error DDM.GridPatches.uniform
+DDM.GridPatches.obstruction,theorem,docs/Proofs.md,6472,supplement_chapter,,,DDM.Chain.dot_union DDM.GridPatches.untouched
+DDM.GridPatches.orthogonal,theorem,docs/Proofs.md,6166,supplement_chapter,,,DDM.Chain.enlarge DDM.Chain.sym DDM.GridPatches.mean
+DDM.GridPatches.preserves,theorem,docs/Proofs.md,6281,supplement_chapter,,,DDM.Chain.mass_smul DDM.Chain.mass_sub DDM.GridPatches.conserve
+DDM.GridPatches.projecting,theorem,docs/Proofs.md,6174,supplement_chapter,,,DDM.GridPatches.mean DDM.GridPatches.nodal
+DDM.GridPatches.propagation,theorem,docs/Proofs.md,6441,supplement_chapter,,,DDM.Chain.inside DDM.GridPatches.no_change
+DDM.GridPatches.rate,theorem,docs/Proofs.md,6285,supplement_chapter,,,DDM.Chain.step_sym DDM.Chain.transfer DDM.GridPatches.constants DDM.GridPatches.preserves DDM.GridPatches.relaxed DDM.GridPatches.symmetric
+DDM.GridPatches.relaxed,theorem,docs/Proofs.md,6262,supplement_chapter,,,DDM.Chain.scale DDM.Chain.sub_right DDM.GridPatches.constants DDM.GridPatches.interval
+DDM.GridPatches.stable,theorem,docs/Proofs.md,6183,supplement_chapter,,,DDM.Chain.inside DDM.Chain.sub_right DDM.Chain.sym DDM.GridPatches.local_energy DDM.GridPatches.orthogonal DDM.GridPatches.sum_dot
+DDM.GridPatches.strip,theorem,docs/Proofs.md,6369,supplement_chapter,,,DDM.GridPatches.cells DDM.GridPatches.subband DDM.GridPatches.three
+DDM.GridPatches.subband,theorem,docs/Proofs.md,6344,supplement_chapter,,,
+DDM.GridPatches.sum_dot,theorem,docs/Proofs.md,6122,supplement_chapter,,,
+DDM.GridPatches.sum_mass,theorem,docs/Proofs.md,6127,supplement_chapter,,,DDM.Chain.conservative DDM.Chain.inside
+DDM.GridPatches.sum_symm,theorem,docs/Proofs.md,6134,supplement_chapter,,,DDM.Chain.self_adjoint DDM.GridPatches.sum_dot
+DDM.GridPatches.symmetric,theorem,docs/Proofs.md,6236,supplement_chapter,,,DDM.Chain.add_right DDM.Chain.sub_right DDM.Chain.sym DDM.GridPatches.sum_symm
+DDM.GridPatches.tent_data,theorem,docs/Proofs.md,6418,supplement_chapter,,,
+DDM.GridPatches.three,theorem,docs/Proofs.md,6349,supplement_chapter,,,
+DDM.GridPatches.uniform,theorem,docs/Proofs.md,6389,supplement_chapter,,,DDM.GridPatches.iterations DDM.GridPatches.strip
+DDM.GridPatches.untouched,theorem,docs/Proofs.md,6462,supplement_chapter,,,DDM.GridPatches.propagation
 DDM.GuardedSchwarz.backup_bound,theorem,Supplements/Inexact/README.md,860,supplement_chapter,,,DDM.InexactPatch.energy_bound
 DDM.GuardedSchwarz.backup_progress,theorem,Supplements/Inexact/README.md,869,supplement_chapter,,,DDM.Equilibration.q_smul DDM.Patches.patch_upper
 DDM.GuardedSchwarz.best_line,theorem,Supplements/Inexact/README.md,960,supplement_chapter,,,DDM.Equilibration.q_smul DDM.GuardedSchwarz.drop_minorant DDM.MatrixEnergy.nonneg
@@ -891,62 +891,62 @@ DDM.InexactPatch.scalar_bound,theorem,Supplements/Inexact/README.md,519,suppleme
 DDM.InexactPatch.stability_work,theorem,Supplements/Inexact/README.md,559,supplement_chapter,,,DDM.Equilibration.tested DDM.Substructure.scatter
 DDM.InexactPatch.stable_upper,theorem,Supplements/Inexact/README.md,551,supplement_chapter,,,DDM.InexactPatch.majorize
 DDM.InexactPatch.surplus,theorem,Supplements/Inexact/README.md,468,supplement_chapter,,,DDM.Equilibration.q_smul DDM.Equilibration.q_sub DDM.InexactPatch.difference
-DDM.InexactXZ.bound,theorem,Proofs.md,7814,supplement_chapter,,,DDM.InexactXZ.change_nonneg DDM.InexactXZ.cross DDM.InexactXZ.telescope
-DDM.InexactXZ.change_nonneg,theorem,Proofs.md,7634,supplement_chapter,,,DDM.InexactXZ.dissipation
-DDM.InexactXZ.charge,theorem,Proofs.md,8093,supplement_chapter,,,DDM.Projection.energy
-DDM.InexactXZ.coercive,theorem,Proofs.md,7935,supplement_chapter,,,DDM.InexactXZ.bound DDM.InexactXZ.dominates DDM.InexactXZ.positive DDM.InexactXZ.represent DDM.InexactXZ.scale DDM.InexactXZ.threshold
-DDM.InexactXZ.complement_fixed,theorem,Proofs.md,7638,supplement_chapter,,,
-DDM.InexactXZ.cross,theorem,Proofs.md,7752,supplement_chapter,,,DDM.InexactXZ.pairing
-DDM.InexactXZ.damped,theorem,Proofs.md,7682,supplement_chapter,,,
-DDM.InexactXZ.defect_apply,theorem,Proofs.md,7612,supplement_chapter,,,DDM.InexactXZ.pairing
-DDM.InexactXZ.dissipation,theorem,Proofs.md,7627,supplement_chapter,,Passage/XZ,DDM.InexactXZ.loss_formula
-DDM.InexactXZ.dominates,theorem,Proofs.md,7890,supplement_chapter,,,DDM.InexactXZ.bound
-DDM.InexactXZ.exact_budget,theorem,Proofs.md,8142,supplement_chapter,,Passage/XZ,DDM.InexactXZ.exact_cost
-DDM.InexactXZ.exact_cost,theorem,Proofs.md,8117,supplement_chapter,,Passage/XZ,DDM.InexactXZ.charge DDM.InexactXZ.exact_head DDM.InexactXZ.exact_step DDM.InexactXZ.join_local
-DDM.InexactXZ.exact_head,theorem,Proofs.md,8113,supplement_chapter,,,DDM.InexactXZ.local_weight
-DDM.InexactXZ.exact_product,theorem,Proofs.md,8106,supplement_chapter,,Passage/XZ,DDM.InexactXZ.exact_step
-DDM.InexactXZ.exact_step,theorem,Proofs.md,8085,supplement_chapter,,,DDM.InexactXZ.relax_apply
-DDM.InexactXZ.exact_valid,theorem,Proofs.md,8103,supplement_chapter,,,DDM.InexactXZ.damped
-DDM.InexactXZ.identity,theorem,Proofs.md,8045,supplement_chapter,,Passage/XZ,DDM.InexactXZ.norm_iff DDM.InexactXZ.sharp DDM.InexactXZ.strict_iff
-DDM.InexactXZ.inverse_local,theorem,Proofs.md,7719,supplement_chapter,,,DDM.InexactXZ.defect_apply DDM.InexactXZ.dissipation DDM.InexactXZ.local_kernel DDM.InexactXZ.onto DDM.InexactXZ.range_local DDM.Projection.energy
-DDM.InexactXZ.join_local,theorem,Proofs.md,8088,supplement_chapter,,,
-DDM.InexactXZ.local_kernel,theorem,Proofs.md,7671,supplement_chapter,,,DDM.InexactXZ.defect_apply DDM.InexactXZ.dissipation
-DDM.InexactXZ.local_weight,theorem,Proofs.md,8075,supplement_chapter,,,DDM.InexactXZ.on_local
-DDM.InexactXZ.loss_formula,theorem,Proofs.md,7616,supplement_chapter,,,DDM.Projection.energy
-DDM.InexactXZ.minimum,theorem,Proofs.md,7987,supplement_chapter,,,DDM.InexactXZ.bound DDM.InexactXZ.necessary DDM.InexactXZ.quadratic DDM.InexactXZ.realize DDM.InexactXZ.solve
-DDM.InexactXZ.necessary,theorem,Proofs.md,7896,supplement_chapter,,,DDM.InexactXZ.bound DDM.InexactXZ.scale
-DDM.InexactXZ.norm_iff,theorem,Proofs.md,7926,supplement_chapter,,,DDM.InexactXZ.threshold DDM.XZ.op_sq
-DDM.InexactXZ.on_local,theorem,Proofs.md,8072,supplement_chapter,,,DDM.InexactXZ.relax_apply
-DDM.InexactXZ.onto,theorem,Proofs.md,7703,supplement_chapter,,,DDM.Projection.weak_solution
-DDM.InexactXZ.pairing,theorem,Proofs.md,7607,supplement_chapter,,,
-DDM.InexactXZ.payment,theorem,Proofs.md,7757,supplement_chapter,,,DDM.InexactXZ.defect_apply DDM.InexactXZ.pairing DDM.InexactXZ.range_local
-DDM.InexactXZ.positive,theorem,Proofs.md,7799,supplement_chapter,,,DDM.InexactXZ.change_nonneg DDM.InexactXZ.telescope
-DDM.InexactXZ.quadratic,theorem,Proofs.md,7804,supplement_chapter,,,DDM.InexactXZ.defect_apply DDM.InexactXZ.telescope
-DDM.InexactXZ.range_local,theorem,Proofs.md,7665,supplement_chapter,,,DDM.InexactXZ.reverse_local
-DDM.InexactXZ.realize,theorem,Proofs.md,7829,supplement_chapter,,,DDM.InexactXZ.payment DDM.InexactXZ.telescope
-DDM.InexactXZ.relax_apply,theorem,Proofs.md,8069,supplement_chapter,,,
-DDM.InexactXZ.represent,theorem,Proofs.md,7840,supplement_chapter,,,DDM.InexactXZ.inverse_local DDM.InexactXZ.range_local DDM.InexactXZ.reverse_local
-DDM.InexactXZ.rescale,theorem,Proofs.md,7872,supplement_chapter,,,
-DDM.InexactXZ.reverse_local,theorem,Proofs.md,7649,supplement_chapter,,,DDM.InexactXZ.complement_fixed
-DDM.InexactXZ.scale,theorem,Proofs.md,7886,supplement_chapter,,,
-DDM.InexactXZ.sharp,theorem,Proofs.md,8017,supplement_chapter,,,DDM.InexactXZ.coercive DDM.InexactXZ.dominates DDM.InexactXZ.minimum DDM.InexactXZ.rescale
-DDM.InexactXZ.solve,theorem,Proofs.md,7906,supplement_chapter,,,DDM.InexactXZ.onto DDM.InexactXZ.quadratic
-DDM.InexactXZ.strict_iff,theorem,Proofs.md,7998,supplement_chapter,,,DDM.InexactXZ.coercive DDM.InexactXZ.norm_iff DDM.InexactXZ.represent
-DDM.InexactXZ.telescope,theorem,Proofs.md,7794,supplement_chapter,,,
-DDM.InexactXZ.threshold,theorem,Proofs.md,7914,supplement_chapter,,,DDM.InexactXZ.necessary DDM.InexactXZ.quadratic DDM.InexactXZ.realize DDM.InexactXZ.solve
+DDM.InexactXZ.bound,theorem,docs/Proofs.md,7814,supplement_chapter,,,DDM.InexactXZ.change_nonneg DDM.InexactXZ.cross DDM.InexactXZ.telescope
+DDM.InexactXZ.change_nonneg,theorem,docs/Proofs.md,7634,supplement_chapter,,,DDM.InexactXZ.dissipation
+DDM.InexactXZ.charge,theorem,docs/Proofs.md,8093,supplement_chapter,,,DDM.Projection.energy
+DDM.InexactXZ.coercive,theorem,docs/Proofs.md,7935,supplement_chapter,,,DDM.InexactXZ.bound DDM.InexactXZ.dominates DDM.InexactXZ.positive DDM.InexactXZ.represent DDM.InexactXZ.scale DDM.InexactXZ.threshold
+DDM.InexactXZ.complement_fixed,theorem,docs/Proofs.md,7638,supplement_chapter,,,
+DDM.InexactXZ.cross,theorem,docs/Proofs.md,7752,supplement_chapter,,,DDM.InexactXZ.pairing
+DDM.InexactXZ.damped,theorem,docs/Proofs.md,7682,supplement_chapter,,,
+DDM.InexactXZ.defect_apply,theorem,docs/Proofs.md,7612,supplement_chapter,,,DDM.InexactXZ.pairing
+DDM.InexactXZ.dissipation,theorem,docs/Proofs.md,7627,supplement_chapter,,Passage/XZ,DDM.InexactXZ.loss_formula
+DDM.InexactXZ.dominates,theorem,docs/Proofs.md,7890,supplement_chapter,,,DDM.InexactXZ.bound
+DDM.InexactXZ.exact_budget,theorem,docs/Proofs.md,8142,supplement_chapter,,Passage/XZ,DDM.InexactXZ.exact_cost
+DDM.InexactXZ.exact_cost,theorem,docs/Proofs.md,8117,supplement_chapter,,Passage/XZ,DDM.InexactXZ.charge DDM.InexactXZ.exact_head DDM.InexactXZ.exact_step DDM.InexactXZ.join_local
+DDM.InexactXZ.exact_head,theorem,docs/Proofs.md,8113,supplement_chapter,,,DDM.InexactXZ.local_weight
+DDM.InexactXZ.exact_product,theorem,docs/Proofs.md,8106,supplement_chapter,,Passage/XZ,DDM.InexactXZ.exact_step
+DDM.InexactXZ.exact_step,theorem,docs/Proofs.md,8085,supplement_chapter,,,DDM.InexactXZ.relax_apply
+DDM.InexactXZ.exact_valid,theorem,docs/Proofs.md,8103,supplement_chapter,,,DDM.InexactXZ.damped
+DDM.InexactXZ.identity,theorem,docs/Proofs.md,8045,supplement_chapter,,Passage/XZ,DDM.InexactXZ.norm_iff DDM.InexactXZ.sharp DDM.InexactXZ.strict_iff
+DDM.InexactXZ.inverse_local,theorem,docs/Proofs.md,7719,supplement_chapter,,,DDM.InexactXZ.defect_apply DDM.InexactXZ.dissipation DDM.InexactXZ.local_kernel DDM.InexactXZ.onto DDM.InexactXZ.range_local DDM.Projection.energy
+DDM.InexactXZ.join_local,theorem,docs/Proofs.md,8088,supplement_chapter,,,
+DDM.InexactXZ.local_kernel,theorem,docs/Proofs.md,7671,supplement_chapter,,,DDM.InexactXZ.defect_apply DDM.InexactXZ.dissipation
+DDM.InexactXZ.local_weight,theorem,docs/Proofs.md,8075,supplement_chapter,,,DDM.InexactXZ.on_local
+DDM.InexactXZ.loss_formula,theorem,docs/Proofs.md,7616,supplement_chapter,,,DDM.Projection.energy
+DDM.InexactXZ.minimum,theorem,docs/Proofs.md,7987,supplement_chapter,,,DDM.InexactXZ.bound DDM.InexactXZ.necessary DDM.InexactXZ.quadratic DDM.InexactXZ.realize DDM.InexactXZ.solve
+DDM.InexactXZ.necessary,theorem,docs/Proofs.md,7896,supplement_chapter,,,DDM.InexactXZ.bound DDM.InexactXZ.scale
+DDM.InexactXZ.norm_iff,theorem,docs/Proofs.md,7926,supplement_chapter,,,DDM.InexactXZ.threshold DDM.XZ.op_sq
+DDM.InexactXZ.on_local,theorem,docs/Proofs.md,8072,supplement_chapter,,,DDM.InexactXZ.relax_apply
+DDM.InexactXZ.onto,theorem,docs/Proofs.md,7703,supplement_chapter,,,DDM.Projection.weak_solution
+DDM.InexactXZ.pairing,theorem,docs/Proofs.md,7607,supplement_chapter,,,
+DDM.InexactXZ.payment,theorem,docs/Proofs.md,7757,supplement_chapter,,,DDM.InexactXZ.defect_apply DDM.InexactXZ.pairing DDM.InexactXZ.range_local
+DDM.InexactXZ.positive,theorem,docs/Proofs.md,7799,supplement_chapter,,,DDM.InexactXZ.change_nonneg DDM.InexactXZ.telescope
+DDM.InexactXZ.quadratic,theorem,docs/Proofs.md,7804,supplement_chapter,,,DDM.InexactXZ.defect_apply DDM.InexactXZ.telescope
+DDM.InexactXZ.range_local,theorem,docs/Proofs.md,7665,supplement_chapter,,,DDM.InexactXZ.reverse_local
+DDM.InexactXZ.realize,theorem,docs/Proofs.md,7829,supplement_chapter,,,DDM.InexactXZ.payment DDM.InexactXZ.telescope
+DDM.InexactXZ.relax_apply,theorem,docs/Proofs.md,8069,supplement_chapter,,,
+DDM.InexactXZ.represent,theorem,docs/Proofs.md,7840,supplement_chapter,,,DDM.InexactXZ.inverse_local DDM.InexactXZ.range_local DDM.InexactXZ.reverse_local
+DDM.InexactXZ.rescale,theorem,docs/Proofs.md,7872,supplement_chapter,,,
+DDM.InexactXZ.reverse_local,theorem,docs/Proofs.md,7649,supplement_chapter,,,DDM.InexactXZ.complement_fixed
+DDM.InexactXZ.scale,theorem,docs/Proofs.md,7886,supplement_chapter,,,
+DDM.InexactXZ.sharp,theorem,docs/Proofs.md,8017,supplement_chapter,,,DDM.InexactXZ.coercive DDM.InexactXZ.dominates DDM.InexactXZ.minimum DDM.InexactXZ.rescale
+DDM.InexactXZ.solve,theorem,docs/Proofs.md,7906,supplement_chapter,,,DDM.InexactXZ.onto DDM.InexactXZ.quadratic
+DDM.InexactXZ.strict_iff,theorem,docs/Proofs.md,7998,supplement_chapter,,,DDM.InexactXZ.coercive DDM.InexactXZ.norm_iff DDM.InexactXZ.represent
+DDM.InexactXZ.telescope,theorem,docs/Proofs.md,7794,supplement_chapter,,,
+DDM.InexactXZ.threshold,theorem,docs/Proofs.md,7914,supplement_chapter,,,DDM.InexactXZ.necessary DDM.InexactXZ.quadratic DDM.InexactXZ.realize DDM.InexactXZ.solve
 DDM.Interface.balance_iff,theorem,DDM/Interface.lean,26,direct_library_use,mathmul,,
 DDM.Interface.fixed_iff,theorem,DDM/Interface.lean,46,direct_library_use,mathpd,,
 DDM.Interface.physical_fixed,theorem,DDM/Interface.lean,55,consequence,mathpd,,DDM.Interface.balance_iff DDM.Interface.fixed_iff
 DDM.Interface.recovered_reaction,theorem,DDM/Interface.lean,16,direct_library_use,mathmul,,DDM.Schur.inner_row
 DDM.Interface.schur_fixed,theorem,DDM/Interface.lean,60,direct_library_use,mathmul,,DDM.Interface.physical_fixed DDM.Schur.condensation DDM.Schur.positive
 DDM.Interface.wellposed,theorem,DDM/Interface.lean,32,direct_library_use,mathpd,,DDM.Interface.balance_iff
-DDM.InterfaceCheck.full_field,theorem,Proofs.md,4959,supplement_chapter,,,DDM.InterfaceCheck.recover DDM.Poisson.interpolation DDM.Poisson.restrict
-DDM.InterfaceCheck.linear_deriv,theorem,Proofs.md,4909,supplement_chapter,,,
-DDM.InterfaceCheck.linear_solve,theorem,Proofs.md,4915,supplement_chapter,,,DDM.InterfaceCheck.linear_deriv
-DDM.InterfaceCheck.recover,theorem,Proofs.md,4952,supplement_chapter,,,DDM.InterfaceCheck.slopes
-DDM.InterfaceCheck.slopes,theorem,Proofs.md,4941,supplement_chapter,,,DDM.Poisson.restrict DDM.Poisson.slope_gap
-DDM.InterfaceCheck.stop,theorem,Proofs.md,4988,supplement_chapter,,,DDM.InterfaceCheck.full_field DDM.LearnedRobin.lagged_bound
-DDM.InterfaceCheck.tent,theorem,Proofs.md,4926,supplement_chapter,,,DDM.InterfaceCheck.linear_deriv DDM.InterfaceCheck.linear_solve
+DDM.InterfaceCheck.full_field,theorem,docs/Proofs.md,4959,supplement_chapter,,,DDM.InterfaceCheck.recover DDM.Poisson.interpolation DDM.Poisson.restrict
+DDM.InterfaceCheck.linear_deriv,theorem,docs/Proofs.md,4909,supplement_chapter,,,
+DDM.InterfaceCheck.linear_solve,theorem,docs/Proofs.md,4915,supplement_chapter,,,DDM.InterfaceCheck.linear_deriv
+DDM.InterfaceCheck.recover,theorem,docs/Proofs.md,4952,supplement_chapter,,,DDM.InterfaceCheck.slopes
+DDM.InterfaceCheck.slopes,theorem,docs/Proofs.md,4941,supplement_chapter,,,DDM.Poisson.restrict DDM.Poisson.slope_gap
+DDM.InterfaceCheck.stop,theorem,docs/Proofs.md,4988,supplement_chapter,,,DDM.InterfaceCheck.full_field DDM.LearnedRobin.lagged_bound
+DDM.InterfaceCheck.tent,theorem,docs/Proofs.md,4926,supplement_chapter,,,DDM.InterfaceCheck.linear_deriv DDM.InterfaceCheck.linear_solve
 DDM.Interior.along,theorem,DDM/Interior.lean,28,direct_library_use,calculus,,
 DDM.Interior.chart,theorem,DDM/Interior.lean,47,library_route,calculus,,DDM.Interior.along
 DDM.Interior.complete_on,theorem,DDM/Interior.lean,21,library_route,borel,,
@@ -1028,27 +1028,27 @@ DDM.LearnedCycle.step,theorem,Supplements/SolverBridge/LearnedCycle.lean,45,supp
 DDM.LearnedCycle.uniform,theorem,Supplements/SolverBridge/LearnedCycle.lean,36,supplement_chapter,,,
 DDM.LearnedCycle.witness,theorem,Supplements/SolverBridge/LearnedCycle.lean,100,supplement_chapter,,SolverBridge/v258 Passage/P,DDM.LearnedCycle.bounded DDM.LearnedCycle.midpoint DDM.LearnedCycle.not_cauchy DDM.LearnedCycle.regular DDM.LearnedCycle.uniform DDM.OverlapStencil.assembled_error DDM.OverlapStencil.contraction DDM.OverlapStencil.stiffness
 DDM.LearnedCycle.zero_state,theorem,Supplements/SolverBridge/LearnedCycle.lean,62,supplement_chapter,,,
-DDM.LearnedRobin.cancellation,theorem,Proofs.md,4724,supplement_chapter,,,
-DDM.LearnedRobin.collapse,theorem,Proofs.md,4887,supplement_chapter,,,
-DDM.LearnedRobin.completion,theorem,Proofs.md,4863,supplement_chapter,,,
-DDM.LearnedRobin.correct,theorem,Proofs.md,4834,supplement_chapter,,,
-DDM.LearnedRobin.correct_bound,theorem,Proofs.md,4839,supplement_chapter,,,DDM.LearnedRobin.correct
-DDM.LearnedRobin.cross,theorem,Proofs.md,4719,supplement_chapter,,,
-DDM.LearnedRobin.det_margin,theorem,Proofs.md,4750,supplement_chapter,,,
-DDM.LearnedRobin.flux_bound,theorem,Proofs.md,4807,supplement_chapter,,,DDM.LearnedRobin.invertible DDM.LearnedRobin.recover_flux
-DDM.LearnedRobin.invertible,theorem,Proofs.md,4756,supplement_chapter,,,DDM.LearnedRobin.det_margin
-DDM.LearnedRobin.lagged_bound,theorem,Proofs.md,4845,supplement_chapter,,,DDM.LearnedRobin.correct_bound DDM.LearnedRobin.flux_bound DDM.LearnedRobin.trace_bound
-DDM.LearnedRobin.minimizer,theorem,Proofs.md,4868,supplement_chapter,,,DDM.LearnedRobin.completion
-DDM.LearnedRobin.pair_gap,theorem,Proofs.md,4728,supplement_chapter,,,DDM.LearnedRobin.cross
-DDM.LearnedRobin.pair_iff,theorem,Proofs.md,4733,supplement_chapter,,,DDM.LearnedRobin.pair_gap
-DDM.LearnedRobin.positive_singular,theorem,Proofs.md,4782,supplement_chapter,,,
-DDM.LearnedRobin.recover_flux,theorem,Proofs.md,4765,supplement_chapter,,,
-DDM.LearnedRobin.recover_trace,theorem,Proofs.md,4760,supplement_chapter,,,
-DDM.LearnedRobin.sharp_trace,theorem,Proofs.md,4827,supplement_chapter,,,
-DDM.LearnedRobin.split_margin,theorem,Proofs.md,4893,supplement_chapter,,,
-DDM.LearnedRobin.stale_zero,theorem,Proofs.md,4856,supplement_chapter,,,
-DDM.LearnedRobin.trace_bound,theorem,Proofs.md,4786,supplement_chapter,,,DDM.LearnedRobin.invertible DDM.LearnedRobin.recover_trace
-DDM.LearnedRobin.zero_iff,theorem,Proofs.md,4770,supplement_chapter,,,DDM.LearnedRobin.recover_flux DDM.LearnedRobin.recover_trace
+DDM.LearnedRobin.cancellation,theorem,docs/Proofs.md,4724,supplement_chapter,,,
+DDM.LearnedRobin.collapse,theorem,docs/Proofs.md,4887,supplement_chapter,,,
+DDM.LearnedRobin.completion,theorem,docs/Proofs.md,4863,supplement_chapter,,,
+DDM.LearnedRobin.correct,theorem,docs/Proofs.md,4834,supplement_chapter,,,
+DDM.LearnedRobin.correct_bound,theorem,docs/Proofs.md,4839,supplement_chapter,,,DDM.LearnedRobin.correct
+DDM.LearnedRobin.cross,theorem,docs/Proofs.md,4719,supplement_chapter,,,
+DDM.LearnedRobin.det_margin,theorem,docs/Proofs.md,4750,supplement_chapter,,,
+DDM.LearnedRobin.flux_bound,theorem,docs/Proofs.md,4807,supplement_chapter,,,DDM.LearnedRobin.invertible DDM.LearnedRobin.recover_flux
+DDM.LearnedRobin.invertible,theorem,docs/Proofs.md,4756,supplement_chapter,,,DDM.LearnedRobin.det_margin
+DDM.LearnedRobin.lagged_bound,theorem,docs/Proofs.md,4845,supplement_chapter,,,DDM.LearnedRobin.correct_bound DDM.LearnedRobin.flux_bound DDM.LearnedRobin.trace_bound
+DDM.LearnedRobin.minimizer,theorem,docs/Proofs.md,4868,supplement_chapter,,,DDM.LearnedRobin.completion
+DDM.LearnedRobin.pair_gap,theorem,docs/Proofs.md,4728,supplement_chapter,,,DDM.LearnedRobin.cross
+DDM.LearnedRobin.pair_iff,theorem,docs/Proofs.md,4733,supplement_chapter,,,DDM.LearnedRobin.pair_gap
+DDM.LearnedRobin.positive_singular,theorem,docs/Proofs.md,4782,supplement_chapter,,,
+DDM.LearnedRobin.recover_flux,theorem,docs/Proofs.md,4765,supplement_chapter,,,
+DDM.LearnedRobin.recover_trace,theorem,docs/Proofs.md,4760,supplement_chapter,,,
+DDM.LearnedRobin.sharp_trace,theorem,docs/Proofs.md,4827,supplement_chapter,,,
+DDM.LearnedRobin.split_margin,theorem,docs/Proofs.md,4893,supplement_chapter,,,
+DDM.LearnedRobin.stale_zero,theorem,docs/Proofs.md,4856,supplement_chapter,,,
+DDM.LearnedRobin.trace_bound,theorem,docs/Proofs.md,4786,supplement_chapter,,,DDM.LearnedRobin.invertible DDM.LearnedRobin.recover_trace
+DDM.LearnedRobin.zero_iff,theorem,docs/Proofs.md,4770,supplement_chapter,,,DDM.LearnedRobin.recover_flux DDM.LearnedRobin.recover_trace
 DDM.LeastMode.attained,theorem,Supplements/Localization/README.md,1122,supplement_chapter,,,DDM.PatchSpectrum.gram_one DDM.SharpDN.extrema DDM.TraceRatio.exact_threshold DDM.TraceRatio.pairing_iff DDM.TraceRatio.pos
 DDM.LeastMode.kernel_iff,theorem,Supplements/Localization/README.md,1148,supplement_chapter,,,
 DDM.LeastMode.localized_root,theorem,Supplements/Localization/README.md,1201,supplement_chapter,,,DDM.LeastMode.smallest_root DDM.PatchSpectrum.gain_formula DDM.PatchSupport.localized
@@ -1190,15 +1190,15 @@ DDM.NeuralTrace.gap_identity,theorem,Supplements/Refinement/README.md,1265,suppl
 DDM.NeuralTrace.guarded,theorem,Supplements/Refinement/README.md,1297,supplement_chapter,,,DDM.GapCone.bounds DDM.GapCone.guard DDM.NeuralTrace.gap_identity DDM.NeuralTrace.transfer
 DDM.NeuralTrace.transfer,theorem,Supplements/Refinement/README.md,1277,supplement_chapter,,,DDM.EnergyTrace.dominates DDM.EnergyTrace.dual DDM.EnergyTrace.work DDM.TraceAssembly.balanced DDM.TraceAssembly.force_sub
 DDM.NeuralTrace.unique,theorem,Supplements/Refinement/README.md,1252,supplement_chapter,,,DDM.NeuralTrace.exact_ball DDM.SecantLaw.law_solve DDM.StressBall.law_of_centered
-DDM.Nodal.assembly,theorem,Proofs.md,1538,supplement_chapter,,,DDM.Nodal.row_bound
-DDM.Nodal.certificate,theorem,Proofs.md,1583,supplement_chapter,,,DDM.Nodal.assembly DDM.Nodal.interface_budget DDM.Nodal.lifted
-DDM.Nodal.comparison,theorem,Proofs.md,1476,supplement_chapter,,,
-DDM.Nodal.interface_budget,theorem,Proofs.md,1552,supplement_chapter,,,DDM.FieldError.trace_error DDM.FieldError.undo DDM.Nodal.row_bound DDM.Schur.positive
-DDM.Nodal.lifted,theorem,Proofs.md,1561,supplement_chapter,,,DDM.Nodal.maximum DDM.Nodal.row_bound DDM.Schur.condensation DDM.Schur.inner_row DDM.Schur.interior_pos DDM.Schur.interior_unit
-DDM.Nodal.maximum,theorem,Proofs.md,1527,supplement_chapter,,,DDM.Nodal.one_side
-DDM.Nodal.negative_rows,theorem,Proofs.md,1508,supplement_chapter,,,
-DDM.Nodal.one_side,theorem,Proofs.md,1512,supplement_chapter,,,DDM.Nodal.comparison DDM.Nodal.negative_rows
-DDM.Nodal.row_bound,theorem,Proofs.md,1464,supplement_chapter,,,
+DDM.Nodal.assembly,theorem,docs/Proofs.md,1538,supplement_chapter,,,DDM.Nodal.row_bound
+DDM.Nodal.certificate,theorem,docs/Proofs.md,1583,supplement_chapter,,,DDM.Nodal.assembly DDM.Nodal.interface_budget DDM.Nodal.lifted
+DDM.Nodal.comparison,theorem,docs/Proofs.md,1476,supplement_chapter,,,
+DDM.Nodal.interface_budget,theorem,docs/Proofs.md,1552,supplement_chapter,,,DDM.FieldError.trace_error DDM.FieldError.undo DDM.Nodal.row_bound DDM.Schur.positive
+DDM.Nodal.lifted,theorem,docs/Proofs.md,1561,supplement_chapter,,,DDM.Nodal.maximum DDM.Nodal.row_bound DDM.Schur.condensation DDM.Schur.inner_row DDM.Schur.interior_pos DDM.Schur.interior_unit
+DDM.Nodal.maximum,theorem,docs/Proofs.md,1527,supplement_chapter,,,DDM.Nodal.one_side
+DDM.Nodal.negative_rows,theorem,docs/Proofs.md,1508,supplement_chapter,,,
+DDM.Nodal.one_side,theorem,docs/Proofs.md,1512,supplement_chapter,,,DDM.Nodal.comparison DDM.Nodal.negative_rows
+DDM.Nodal.row_bound,theorem,docs/Proofs.md,1464,supplement_chapter,,,
 DDM.NoisyTrace.budget,theorem,Supplements/Recovery/NoisyTrace.lean,34,supplement_chapter,,,
 DDM.NoisyTrace.invertible,theorem,Supplements/Recovery/NoisyTrace.lean,77,supplement_chapter,,Recovery/KP Recovery/ah,DDM.NoisyTrace.stable DDM.TraceRatio.pos
 DDM.NoisyTrace.localized_minimax,theorem,Supplements/Recovery/NoisyTrace.lean,110,supplement_chapter,,,DDM.DiagonalPatch.masses DDM.DiagonalPatch.support_pair DDM.NoisyTrace.minimax DDM.PatchSupport.reduction_exists
@@ -1301,49 +1301,49 @@ DDM.Parallel.subsequences,theorem,DDM/Parallel.lean,43,consequence,g7,,
 DDM.Parallel.swap,theorem,DDM/Parallel.lean,35,scaled_model,g7,,DDM.Poisson.at_left DDM.Poisson.at_right
 DDM.Parallel.two_rounds,theorem,DDM/Parallel.lean,26,scaled_model,g7,,DDM.Parallel.exchange
 DDM.Parallel.two_step_limit,theorem,DDM/Parallel.lean,50,consequence,g7,,DDM.Parallel.subsequences
-DDM.ParallelRobin.admissible,theorem,Proofs.md,5241,supplement_chapter,,,
-DDM.ParallelRobin.ceiling,theorem,Proofs.md,5400,supplement_chapter,,,DDM.ParallelRobin.contained DDM.ParallelRobin.ordered
-DDM.ParallelRobin.common,theorem,Proofs.md,5233,supplement_chapter,,,DDM.ParallelRobin.own_ratio
-DDM.ParallelRobin.contained,theorem,Proofs.md,5391,supplement_chapter,,,
-DDM.ParallelRobin.convergence,theorem,Proofs.md,5298,supplement_chapter,,,DDM.ParallelRobin.size_nonneg DDM.ParallelRobin.uniform_stride
-DDM.ParallelRobin.criterion,theorem,Proofs.md,5335,supplement_chapter,,,DDM.ParallelRobin.convergence DDM.ParallelRobin.law
-DDM.ParallelRobin.den_pos,theorem,Proofs.md,5218,supplement_chapter,,,
-DDM.ParallelRobin.divergent_fields,theorem,Proofs.md,5563,supplement_chapter,,,DDM.ParallelRobin.healthy DDM.ParallelRobin.lift_orbit DDM.ParallelRobin.switching
-DDM.ParallelRobin.exact_exchange,theorem,Proofs.md,5261,supplement_chapter,,,DDM.ParallelRobin.update_iff
-DDM.ParallelRobin.first_peak,theorem,Proofs.md,5459,supplement_chapter,,,
-DDM.ParallelRobin.frozen,theorem,Proofs.md,5321,supplement_chapter,,,DDM.ParallelRobin.common DDM.ParallelRobin.convergence
-DDM.ParallelRobin.grows,theorem,Proofs.md,5368,supplement_chapter,,,DDM.ParallelRobin.law
-DDM.ParallelRobin.healthy,theorem,Proofs.md,5355,supplement_chapter,,,
-DDM.ParallelRobin.identify,theorem,Proofs.md,5526,supplement_chapter,,,DDM.ParallelRobin.left_data DDM.ParallelRobin.right_data DDM.Poisson.slope_gap DDM.Poisson.unique
-DDM.ParallelRobin.independent_iff,theorem,Proofs.md,5455,supplement_chapter,,,DDM.ParallelRobin.necessary DDM.ParallelRobin.sufficient
-DDM.ParallelRobin.law,theorem,Proofs.md,5327,supplement_chapter,,,DDM.ParallelRobin.stride
-DDM.ParallelRobin.left_data,theorem,Proofs.md,5509,supplement_chapter,,,DDM.InterfaceCheck.linear_deriv DDM.InterfaceCheck.linear_solve
-DDM.ParallelRobin.lift_orbit,theorem,Proofs.md,5550,supplement_chapter,,,DDM.ParallelRobin.exact_exchange DDM.ParallelRobin.left_data DDM.ParallelRobin.right_data
-DDM.ParallelRobin.maximizer,theorem,Proofs.md,5408,supplement_chapter,,,
-DDM.ParallelRobin.necessary,theorem,Proofs.md,5436,supplement_chapter,,,DDM.ParallelRobin.law DDM.ParallelRobin.maximizer
-DDM.ParallelRobin.noisy_rate,theorem,Proofs.md,5621,supplement_chapter,,,DDM.Error.tube DDM.ParallelRobin.perturbed_stride
-DDM.ParallelRobin.ordered,theorem,Proofs.md,5394,supplement_chapter,,,DDM.ParallelRobin.den_pos
-DDM.ParallelRobin.own_ratio,theorem,Proofs.md,5227,supplement_chapter,,,DDM.ParallelRobin.den_pos
-DDM.ParallelRobin.perturbed_leg,theorem,Proofs.md,5584,supplement_chapter,,,
-DDM.ParallelRobin.perturbed_stride,theorem,Proofs.md,5602,supplement_chapter,,,DDM.ParallelRobin.ceiling DDM.ParallelRobin.perturbed_leg DDM.ParallelRobin.physical_error
-DDM.ParallelRobin.physical_error,theorem,Proofs.md,5569,supplement_chapter,,,DDM.ParallelRobin.contained DDM.ParallelRobin.den_pos
-DDM.ParallelRobin.resonance,theorem,Proofs.md,5364,supplement_chapter,,,
-DDM.ParallelRobin.right_data,theorem,Proofs.md,5517,supplement_chapter,,,DDM.InterfaceCheck.linear_deriv DDM.InterfaceCheck.linear_solve
-DDM.ParallelRobin.safe_cap,theorem,Proofs.md,5493,supplement_chapter,,,DDM.ParallelRobin.threshold
-DDM.ParallelRobin.scale,theorem,Proofs.md,5278,supplement_chapter,,,
-DDM.ParallelRobin.second_peak,theorem,Proofs.md,5469,supplement_chapter,,,
-DDM.ParallelRobin.shared_iff,theorem,Proofs.md,5451,supplement_chapter,,,DDM.ParallelRobin.necessary DDM.ParallelRobin.sufficient
-DDM.ParallelRobin.size_nonneg,theorem,Proofs.md,5295,supplement_chapter,,,
-DDM.ParallelRobin.stable_when_frozen,theorem,Proofs.md,5359,supplement_chapter,,,DDM.ParallelRobin.frozen DDM.ParallelRobin.healthy
-DDM.ParallelRobin.stride,theorem,Proofs.md,5270,supplement_chapter,,,
-DDM.ParallelRobin.sufficient,theorem,Proofs.md,5422,supplement_chapter,,,DDM.ParallelRobin.ceiling DDM.ParallelRobin.convergence
-DDM.ParallelRobin.switching,theorem,Proofs.md,5378,supplement_chapter,,,DDM.ParallelRobin.grows DDM.ParallelRobin.resonance
-DDM.ParallelRobin.threshold,theorem,Proofs.md,5484,supplement_chapter,,,DDM.ParallelRobin.first_peak DDM.ParallelRobin.independent_iff DDM.ParallelRobin.second_peak DDM.ParallelRobin.shared_iff
-DDM.ParallelRobin.transparent,theorem,Proofs.md,5244,supplement_chapter,,,
-DDM.ParallelRobin.uniform_stride,theorem,Proofs.md,5285,supplement_chapter,,,DDM.ParallelRobin.scale DDM.ParallelRobin.stride
-DDM.ParallelRobin.unsafe_cap,theorem,Proofs.md,5496,supplement_chapter,,,DDM.ParallelRobin.threshold
-DDM.ParallelRobin.unstable,theorem,Proofs.md,5373,supplement_chapter,,,DDM.ParallelRobin.grows
-DDM.ParallelRobin.update_iff,theorem,Proofs.md,5221,supplement_chapter,,,DDM.ParallelRobin.den_pos
+DDM.ParallelRobin.admissible,theorem,docs/Proofs.md,5241,supplement_chapter,,,
+DDM.ParallelRobin.ceiling,theorem,docs/Proofs.md,5400,supplement_chapter,,,DDM.ParallelRobin.contained DDM.ParallelRobin.ordered
+DDM.ParallelRobin.common,theorem,docs/Proofs.md,5233,supplement_chapter,,,DDM.ParallelRobin.own_ratio
+DDM.ParallelRobin.contained,theorem,docs/Proofs.md,5391,supplement_chapter,,,
+DDM.ParallelRobin.convergence,theorem,docs/Proofs.md,5298,supplement_chapter,,,DDM.ParallelRobin.size_nonneg DDM.ParallelRobin.uniform_stride
+DDM.ParallelRobin.criterion,theorem,docs/Proofs.md,5335,supplement_chapter,,,DDM.ParallelRobin.convergence DDM.ParallelRobin.law
+DDM.ParallelRobin.den_pos,theorem,docs/Proofs.md,5218,supplement_chapter,,,
+DDM.ParallelRobin.divergent_fields,theorem,docs/Proofs.md,5563,supplement_chapter,,,DDM.ParallelRobin.healthy DDM.ParallelRobin.lift_orbit DDM.ParallelRobin.switching
+DDM.ParallelRobin.exact_exchange,theorem,docs/Proofs.md,5261,supplement_chapter,,,DDM.ParallelRobin.update_iff
+DDM.ParallelRobin.first_peak,theorem,docs/Proofs.md,5459,supplement_chapter,,,
+DDM.ParallelRobin.frozen,theorem,docs/Proofs.md,5321,supplement_chapter,,,DDM.ParallelRobin.common DDM.ParallelRobin.convergence
+DDM.ParallelRobin.grows,theorem,docs/Proofs.md,5368,supplement_chapter,,,DDM.ParallelRobin.law
+DDM.ParallelRobin.healthy,theorem,docs/Proofs.md,5355,supplement_chapter,,,
+DDM.ParallelRobin.identify,theorem,docs/Proofs.md,5526,supplement_chapter,,,DDM.ParallelRobin.left_data DDM.ParallelRobin.right_data DDM.Poisson.slope_gap DDM.Poisson.unique
+DDM.ParallelRobin.independent_iff,theorem,docs/Proofs.md,5455,supplement_chapter,,,DDM.ParallelRobin.necessary DDM.ParallelRobin.sufficient
+DDM.ParallelRobin.law,theorem,docs/Proofs.md,5327,supplement_chapter,,,DDM.ParallelRobin.stride
+DDM.ParallelRobin.left_data,theorem,docs/Proofs.md,5509,supplement_chapter,,,DDM.InterfaceCheck.linear_deriv DDM.InterfaceCheck.linear_solve
+DDM.ParallelRobin.lift_orbit,theorem,docs/Proofs.md,5550,supplement_chapter,,,DDM.ParallelRobin.exact_exchange DDM.ParallelRobin.left_data DDM.ParallelRobin.right_data
+DDM.ParallelRobin.maximizer,theorem,docs/Proofs.md,5408,supplement_chapter,,,
+DDM.ParallelRobin.necessary,theorem,docs/Proofs.md,5436,supplement_chapter,,,DDM.ParallelRobin.law DDM.ParallelRobin.maximizer
+DDM.ParallelRobin.noisy_rate,theorem,docs/Proofs.md,5621,supplement_chapter,,,DDM.Error.tube DDM.ParallelRobin.perturbed_stride
+DDM.ParallelRobin.ordered,theorem,docs/Proofs.md,5394,supplement_chapter,,,DDM.ParallelRobin.den_pos
+DDM.ParallelRobin.own_ratio,theorem,docs/Proofs.md,5227,supplement_chapter,,,DDM.ParallelRobin.den_pos
+DDM.ParallelRobin.perturbed_leg,theorem,docs/Proofs.md,5584,supplement_chapter,,,
+DDM.ParallelRobin.perturbed_stride,theorem,docs/Proofs.md,5602,supplement_chapter,,,DDM.ParallelRobin.ceiling DDM.ParallelRobin.perturbed_leg DDM.ParallelRobin.physical_error
+DDM.ParallelRobin.physical_error,theorem,docs/Proofs.md,5569,supplement_chapter,,,DDM.ParallelRobin.contained DDM.ParallelRobin.den_pos
+DDM.ParallelRobin.resonance,theorem,docs/Proofs.md,5364,supplement_chapter,,,
+DDM.ParallelRobin.right_data,theorem,docs/Proofs.md,5517,supplement_chapter,,,DDM.InterfaceCheck.linear_deriv DDM.InterfaceCheck.linear_solve
+DDM.ParallelRobin.safe_cap,theorem,docs/Proofs.md,5493,supplement_chapter,,,DDM.ParallelRobin.threshold
+DDM.ParallelRobin.scale,theorem,docs/Proofs.md,5278,supplement_chapter,,,
+DDM.ParallelRobin.second_peak,theorem,docs/Proofs.md,5469,supplement_chapter,,,
+DDM.ParallelRobin.shared_iff,theorem,docs/Proofs.md,5451,supplement_chapter,,,DDM.ParallelRobin.necessary DDM.ParallelRobin.sufficient
+DDM.ParallelRobin.size_nonneg,theorem,docs/Proofs.md,5295,supplement_chapter,,,
+DDM.ParallelRobin.stable_when_frozen,theorem,docs/Proofs.md,5359,supplement_chapter,,,DDM.ParallelRobin.frozen DDM.ParallelRobin.healthy
+DDM.ParallelRobin.stride,theorem,docs/Proofs.md,5270,supplement_chapter,,,
+DDM.ParallelRobin.sufficient,theorem,docs/Proofs.md,5422,supplement_chapter,,,DDM.ParallelRobin.ceiling DDM.ParallelRobin.convergence
+DDM.ParallelRobin.switching,theorem,docs/Proofs.md,5378,supplement_chapter,,,DDM.ParallelRobin.grows DDM.ParallelRobin.resonance
+DDM.ParallelRobin.threshold,theorem,docs/Proofs.md,5484,supplement_chapter,,,DDM.ParallelRobin.first_peak DDM.ParallelRobin.independent_iff DDM.ParallelRobin.second_peak DDM.ParallelRobin.shared_iff
+DDM.ParallelRobin.transparent,theorem,docs/Proofs.md,5244,supplement_chapter,,,
+DDM.ParallelRobin.uniform_stride,theorem,docs/Proofs.md,5285,supplement_chapter,,,DDM.ParallelRobin.scale DDM.ParallelRobin.stride
+DDM.ParallelRobin.unsafe_cap,theorem,docs/Proofs.md,5496,supplement_chapter,,,DDM.ParallelRobin.threshold
+DDM.ParallelRobin.unstable,theorem,docs/Proofs.md,5373,supplement_chapter,,,DDM.ParallelRobin.grows
+DDM.ParallelRobin.update_iff,theorem,docs/Proofs.md,5221,supplement_chapter,,,DDM.ParallelRobin.den_pos
 DDM.PatchLoss.affine,theorem,Supplements/Interfaces/README.md,2090,supplement_chapter,,,
 DDM.PatchLoss.failure,theorem,Supplements/Interfaces/README.md,2114,supplement_chapter,,,DDM.FreeTrace.nonunique DDM.PatchLoss.patch_failure DDM.PatchLoss.projection₂ DDM.PatchLoss.projection₃
 DDM.PatchLoss.invisible,theorem,Supplements/Interfaces/README.md,2097,supplement_chapter,,,
@@ -1417,17 +1417,17 @@ DDM.Poisson.shifted,theorem,DDM/Poisson.lean,44,library_argument,ftc,,DDM.Poisso
 DDM.Poisson.shifted_deriv,theorem,DDM/Poisson.lean,38,library_argument,ftc,,DDM.Poisson.base_deriv
 DDM.Poisson.slope_gap,theorem,DDM/Poisson.lean,93,library_argument,mvt,,DDM.Poisson.affine_gap DDM.Poisson.gradient_gap
 DDM.Poisson.unique,theorem,DDM/Poisson.lean,109,construction,g7,,DDM.Poisson.interpolation
-DDM.PoissonCertificate.cap_support,theorem,Proofs.md,5060,supplement_chapter,,,DDM.PoissonCertificate.support
-DDM.PoissonCertificate.certificate,theorem,Proofs.md,5135,supplement_chapter,,,DDM.LearnedRobin.lagged_bound DDM.PoissonCertificate.pointwise
-DDM.PoissonCertificate.endpoints,theorem,Proofs.md,5043,supplement_chapter,,,
-DDM.PoissonCertificate.from_samples,theorem,Proofs.md,5193,supplement_chapter,,,
-DDM.PoissonCertificate.increasing,theorem,Proofs.md,5018,supplement_chapter,,,DDM.PoissonCertificate.secant
-DDM.PoissonCertificate.parabola_deriv,theorem,Proofs.md,5154,supplement_chapter,,,
-DDM.PoissonCertificate.pointwise,theorem,Proofs.md,5124,supplement_chapter,,,DDM.PoissonCertificate.signed
-DDM.PoissonCertificate.saturates,theorem,Proofs.md,5160,supplement_chapter,,,DDM.PoissonCertificate.parabola_deriv
-DDM.PoissonCertificate.secant,theorem,Proofs.md,5008,supplement_chapter,,,
-DDM.PoissonCertificate.signed,theorem,Proofs.md,5088,supplement_chapter,,,DDM.Poisson.restrict DDM.PoissonCertificate.cap_support DDM.PoissonCertificate.endpoints
-DDM.PoissonCertificate.support,theorem,Proofs.md,5028,supplement_chapter,,,DDM.PoissonCertificate.increasing DDM.PoissonCertificate.secant
+DDM.PoissonCertificate.cap_support,theorem,docs/Proofs.md,5060,supplement_chapter,,,DDM.PoissonCertificate.support
+DDM.PoissonCertificate.certificate,theorem,docs/Proofs.md,5135,supplement_chapter,,,DDM.LearnedRobin.lagged_bound DDM.PoissonCertificate.pointwise
+DDM.PoissonCertificate.endpoints,theorem,docs/Proofs.md,5043,supplement_chapter,,,
+DDM.PoissonCertificate.from_samples,theorem,docs/Proofs.md,5193,supplement_chapter,,,
+DDM.PoissonCertificate.increasing,theorem,docs/Proofs.md,5018,supplement_chapter,,,DDM.PoissonCertificate.secant
+DDM.PoissonCertificate.parabola_deriv,theorem,docs/Proofs.md,5154,supplement_chapter,,,
+DDM.PoissonCertificate.pointwise,theorem,docs/Proofs.md,5124,supplement_chapter,,,DDM.PoissonCertificate.signed
+DDM.PoissonCertificate.saturates,theorem,docs/Proofs.md,5160,supplement_chapter,,,DDM.PoissonCertificate.parabola_deriv
+DDM.PoissonCertificate.secant,theorem,docs/Proofs.md,5008,supplement_chapter,,,
+DDM.PoissonCertificate.signed,theorem,docs/Proofs.md,5088,supplement_chapter,,,DDM.Poisson.restrict DDM.PoissonCertificate.cap_support DDM.PoissonCertificate.endpoints
+DDM.PoissonCertificate.support,theorem,docs/Proofs.md,5028,supplement_chapter,,,DDM.PoissonCertificate.increasing DDM.PoissonCertificate.secant
 DDM.Probes.Condenses.definite,theorem,Supplements/Probes/TraceInterval.lean,20,probe_chapter,,,
 DDM.Probes.Fits.after_le,theorem,Supplements/Probes/ProbeGain.lean,47,probe_chapter,,,DDM.Probes.Pos.short_below DDM.Probes.Pos.short_kills DDM.Probes.Pos.sum DDM.Probes.short_greatest DDM.Probes.split_gap
 DDM.Probes.Fits.fixed,theorem,Supplements/Probes/ReactionData.lean,59,probe_chapter,,,DDM.Probes.Pos.bounds DDM.Probes.Pos.zero_action
@@ -1921,30 +1921,30 @@ DDM.SharedLine.sweep_contract,theorem,Supplements/Defects/README.md,916,suppleme
 DDM.SharedLine.sweep_limit,theorem,Supplements/Defects/README.md,957,supplement_chapter,,,DDM.Error.exact_limit DDM.InexactPatch.exact_lower DDM.SharedLine.cross_excess DDM.SharedLine.history_live DDM.SharedLine.sweep_contract
 DDM.SharedLine.sweep_live,theorem,Supplements/Defects/README.md,911,supplement_chapter,,,DDM.SharedLine.move_live
 DDM.SharedLine.update,theorem,Supplements/Defects/README.md,727,supplement_chapter,,,
-DDM.Sharp.Pair.bound,theorem,Proofs.md,1634,supplement_chapter,,,DDM.Sharp.cancel_norm
-DDM.Sharp.Pair.exact_power,theorem,Proofs.md,1662,supplement_chapter,,,DDM.Sharp.Pair.power DDM.Sharp.Pair.square
-DDM.Sharp.Pair.flip,theorem,Proofs.md,1608,supplement_chapter,,,
-DDM.Sharp.Pair.power,theorem,Proofs.md,1617,supplement_chapter,,,DDM.Sharp.Pair.prod
-DDM.Sharp.Pair.prod,theorem,Proofs.md,1612,supplement_chapter,,,
-DDM.Sharp.Pair.square,theorem,Proofs.md,1643,supplement_chapter,,,DDM.Sharp.Pair.bound DDM.Sharp.Pair.flip
-DDM.Sharp.absorb,theorem,Proofs.md,1700,supplement_chapter,,,
-DDM.Sharp.cancel_norm,theorem,Proofs.md,1627,supplement_chapter,,,
-DDM.Sharp.fix_reduced,theorem,Proofs.md,1768,supplement_chapter,,,
-DDM.Sharp.friedrichs,theorem,Proofs.md,1813,supplement_chapter,,Passage/K,DDM.Sharp.least DDM.Sharp.rate DDM.VonNeumann.projectable
-DDM.Sharp.geometric_iff,theorem,Proofs.md,1856,supplement_chapter,,Passage/K,DDM.ClosedSum.lift DDM.ClosedSum.reduced DDM.Sharp.nonexpansive DDM.Sharp.range_reduced DDM.Sharp.reduce DDM.VonNeumann.projectable
-DDM.Sharp.idempotent,theorem,Proofs.md,1719,supplement_chapter,,,DDM.Sharp.absorb DDM.Sharp.reduce
-DDM.Sharp.least,theorem,Proofs.md,1787,supplement_chapter,,,DDM.Sharp.cancel_norm DDM.Sharp.fix_reduced DDM.Sharp.nonexpansive DDM.Sharp.pythagoras DDM.Sharp.range_reduced DDM.Sharp.reduce DDM.Sharp.reduced_pair
-DDM.Sharp.nonexpansive,theorem,Proofs.md,1778,supplement_chapter,,,DDM.Sharp.cancel_norm DDM.Sharp.pythagoras
-DDM.Sharp.odd_power,theorem,Proofs.md,1682,supplement_chapter,,,DDM.Sharp.Pair.exact_power DDM.Sharp.Pair.flip DDM.Sharp.Pair.power DDM.Sharp.Pair.prod DDM.Sharp.Pair.square
-DDM.Sharp.pythagoras,theorem,Proofs.md,1773,supplement_chapter,,,DDM.Sharp.fix_reduced DDM.Sharp.range_reduced DDM.Sharp.reduced_pair
-DDM.Sharp.range_reduced,theorem,Proofs.md,1758,supplement_chapter,,,DDM.Sharp.absorb
-DDM.Sharp.rate,theorem,Proofs.md,1744,supplement_chapter,,,DDM.Sharp.Pair.prod DDM.Sharp.idempotent DDM.Sharp.odd_power DDM.Sharp.reduce DDM.Sharp.reduced_pair DDM.Sharp.remove_power
-DDM.Sharp.reduce,theorem,Proofs.md,1705,supplement_chapter,,,DDM.Sharp.absorb
-DDM.Sharp.reduced_pair,theorem,Proofs.md,1712,supplement_chapter,,,
-DDM.Sharp.remove_power,theorem,Proofs.md,1724,supplement_chapter,,,DDM.Sharp.absorb
-DDM.Sharp.schwarz,theorem,Proofs.md,1825,supplement_chapter,,,DDM.Sharp.friedrichs DDM.VonNeumann.projectable
-DDM.Sharp.schwarz_uniform_iff,theorem,Proofs.md,1927,supplement_chapter,,Passage/K,DDM.ClosedSum.orthogonal_iff DDM.Sharp.geometric_iff DDM.Sharp.least DDM.Sharp.uniform_iff DDM.VonNeumann.projectable
-DDM.Sharp.uniform_iff,theorem,Proofs.md,1836,supplement_chapter,,Passage/K,DDM.Sharp.friedrichs DDM.VonNeumann.projectable
+DDM.Sharp.Pair.bound,theorem,docs/Proofs.md,1634,supplement_chapter,,,DDM.Sharp.cancel_norm
+DDM.Sharp.Pair.exact_power,theorem,docs/Proofs.md,1662,supplement_chapter,,,DDM.Sharp.Pair.power DDM.Sharp.Pair.square
+DDM.Sharp.Pair.flip,theorem,docs/Proofs.md,1608,supplement_chapter,,,
+DDM.Sharp.Pair.power,theorem,docs/Proofs.md,1617,supplement_chapter,,,DDM.Sharp.Pair.prod
+DDM.Sharp.Pair.prod,theorem,docs/Proofs.md,1612,supplement_chapter,,,
+DDM.Sharp.Pair.square,theorem,docs/Proofs.md,1643,supplement_chapter,,,DDM.Sharp.Pair.bound DDM.Sharp.Pair.flip
+DDM.Sharp.absorb,theorem,docs/Proofs.md,1700,supplement_chapter,,,
+DDM.Sharp.cancel_norm,theorem,docs/Proofs.md,1627,supplement_chapter,,,
+DDM.Sharp.fix_reduced,theorem,docs/Proofs.md,1768,supplement_chapter,,,
+DDM.Sharp.friedrichs,theorem,docs/Proofs.md,1813,supplement_chapter,,Passage/K,DDM.Sharp.least DDM.Sharp.rate DDM.VonNeumann.projectable
+DDM.Sharp.geometric_iff,theorem,docs/Proofs.md,1856,supplement_chapter,,Passage/K,DDM.ClosedSum.lift DDM.ClosedSum.reduced DDM.Sharp.nonexpansive DDM.Sharp.range_reduced DDM.Sharp.reduce DDM.VonNeumann.projectable
+DDM.Sharp.idempotent,theorem,docs/Proofs.md,1719,supplement_chapter,,,DDM.Sharp.absorb DDM.Sharp.reduce
+DDM.Sharp.least,theorem,docs/Proofs.md,1787,supplement_chapter,,,DDM.Sharp.cancel_norm DDM.Sharp.fix_reduced DDM.Sharp.nonexpansive DDM.Sharp.pythagoras DDM.Sharp.range_reduced DDM.Sharp.reduce DDM.Sharp.reduced_pair
+DDM.Sharp.nonexpansive,theorem,docs/Proofs.md,1778,supplement_chapter,,,DDM.Sharp.cancel_norm DDM.Sharp.pythagoras
+DDM.Sharp.odd_power,theorem,docs/Proofs.md,1682,supplement_chapter,,,DDM.Sharp.Pair.exact_power DDM.Sharp.Pair.flip DDM.Sharp.Pair.power DDM.Sharp.Pair.prod DDM.Sharp.Pair.square
+DDM.Sharp.pythagoras,theorem,docs/Proofs.md,1773,supplement_chapter,,,DDM.Sharp.fix_reduced DDM.Sharp.range_reduced DDM.Sharp.reduced_pair
+DDM.Sharp.range_reduced,theorem,docs/Proofs.md,1758,supplement_chapter,,,DDM.Sharp.absorb
+DDM.Sharp.rate,theorem,docs/Proofs.md,1744,supplement_chapter,,,DDM.Sharp.Pair.prod DDM.Sharp.idempotent DDM.Sharp.odd_power DDM.Sharp.reduce DDM.Sharp.reduced_pair DDM.Sharp.remove_power
+DDM.Sharp.reduce,theorem,docs/Proofs.md,1705,supplement_chapter,,,DDM.Sharp.absorb
+DDM.Sharp.reduced_pair,theorem,docs/Proofs.md,1712,supplement_chapter,,,
+DDM.Sharp.remove_power,theorem,docs/Proofs.md,1724,supplement_chapter,,,DDM.Sharp.absorb
+DDM.Sharp.schwarz,theorem,docs/Proofs.md,1825,supplement_chapter,,,DDM.Sharp.friedrichs DDM.VonNeumann.projectable
+DDM.Sharp.schwarz_uniform_iff,theorem,docs/Proofs.md,1927,supplement_chapter,,Passage/K,DDM.ClosedSum.orthogonal_iff DDM.Sharp.geometric_iff DDM.Sharp.least DDM.Sharp.uniform_iff DDM.VonNeumann.projectable
+DDM.Sharp.uniform_iff,theorem,docs/Proofs.md,1836,supplement_chapter,,Passage/K,DDM.Sharp.friedrichs DDM.VonNeumann.projectable
 DDM.SharpDN.continuous_Q,theorem,DDM/SharpDN.lean,29,independent_derivation,quarteroni,,
 DDM.SharpDN.convergence_iff,theorem,DDM/SharpDN.lean,198,independent_derivation,quarteroni,,DDM.Error.exact_limit DDM.MatrixEnergy.nonneg DDM.SharpDN.endpoints DDM.SharpDN.mode_run DDM.SharpDN.positive DDM.SharpDN.scale DDM.SharpDN.uniform_iff DDM.SharpDN.upper_mode
 DDM.SharpDN.dirichlet_neumann,theorem,DDM/SharpDN.lean,269,independent_derivation,quarteroni,,DDM.Interface.balance_iff DDM.Interface.wellposed DDM.SharpDN.convergence_iff DDM.SharpDN.energy_topology DDM.SharpDN.extrema DDM.SharpDN.optimal

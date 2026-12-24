@@ -4,7 +4,7 @@ public import DDM.Obstruction
 
 @[expose] public section
 /-! The Step 3 obstruction survives every sequence of Step 2 thresholds.
-See Blueprint/Obstruction.md for indexing and scope. -/
+See docs/Blueprint/Obstruction.md for indexing and scope. -/
 noncomputable section
 namespace DDM.Threshold
 open DDM.Obstruction

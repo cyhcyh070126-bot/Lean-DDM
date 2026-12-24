@@ -32,14 +32,14 @@ Compare FEM–FEM and FEM–neural operator runs. Record interface residuals, en
 
 The last two statements are candidate strengthenings. These examples do not identify errors in the cited papers.
 
-Lean verifies the model results. The [research audit](../Blueprint/ResearchAudit.md) records their scope and available literature. Mathematical priority remains unconfirmed.
+Lean verifies the model results. The [research audit](Blueprint/ResearchAudit.md) records their scope and available literature. Mathematical priority remains unconfirmed.
 
 ## A historical correction
 
-[Theorem 5.7.16, Step 3](https://people.orie.cornell.edu/aslewis/publications/97-method.ps) contains the decomposition criticized in [Bauschke, Deutsch and Hundal, §4](https://arxiv.org/pdf/0710.2387#page=12). The [local checks](../Blueprint/Obstruction.md) verify their scaled witness and allow an arbitrary prescribed sequence of lower correlations in Step 2. The [slow-orbit argument](../Blueprint/Slow.md) proves the norm conclusion for zero common fixed space independently. The published correction establishes precedence for the failed equality. No novelty claim is made for the choice of subsequence or the alternative proof.
+[Theorem 5.7.16, Step 3](https://people.orie.cornell.edu/aslewis/publications/97-method.ps) contains the decomposition criticized in [Bauschke, Deutsch and Hundal, §4](https://arxiv.org/pdf/0710.2387#page=12). The [local checks](Blueprint/Obstruction.md) verify their scaled witness and allow an arbitrary prescribed sequence of lower correlations in Step 2. The [slow-orbit argument](Blueprint/Slow.md) proves the norm conclusion for zero common fixed space independently. The published correction establishes precedence for the failed equality. No novelty claim is made for the choice of subsequence or the alternative proof.
 
 ## Checking the linear approximation bound
 
-The [block matrix and Gram factorizations](../DDM/Refresh.lean) give two sufficient conditions. Set $E=P-D$. For positive definite $N$, evaluate the block quadratic form at $(-N^{-1}Ey,y)$ to recover the required bound for every increment $y$. The surrogate $P$ may be nonsymmetric. See [the real-arithmetic derivation](../Blueprint/Refresh.md).
+The [block matrix and Gram factorizations](../DDM/Refresh.lean) give two sufficient conditions. Set $E=P-D$. For positive definite $N$, evaluate the block quadratic form at $(-N^{-1}Ey,y)$ to recover the required bound for every increment $y$. The surrogate $P$ may be nonsymmetric. See [the real-arithmetic derivation](Blueprint/Refresh.md).
 
 In the [two-dimensional example](../Experiments/README.md), Python checks the stored matrix entries in exact rational arithmetic. The next step is to import a concrete rational $LDL^\top$ factorization into Lean, prove the identity and verify that the diagonal entries are nonnegative. Test zero modes and singular positive semidefinite cases. Account separately for the discrepancy between finite element assembly and the stored values.

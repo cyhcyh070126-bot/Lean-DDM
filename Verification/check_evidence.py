@@ -13,7 +13,7 @@ import sys
 import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "Scripts"))
+sys.path.insert(0, str(ROOT / "Verification/Scripts"))
 from check_readme import LINK_PATTERN, anchors, markdown_files, prose, read
 from bibliography import publication_fields
 
@@ -142,7 +142,7 @@ def core(mathlib=None):
             assert sha256(content.encode()).hexdigest() == x["sha256_lf"], path
             assert x["declaration"].split(".")[-1] in content.splitlines()[int(x["line"])-1], x
     direct = {(x["source_id"], x["declaration"]) for x in library}
-    notes, mappings = data("Blueprint/review.json"), data("Blueprint/sources.json")
+    notes, mappings = data("docs/Blueprint/review.json"), data("docs/Blueprint/sources.json")
     kernel = {v["id"]:v for v in data("Verification/kernel.json")}
     types = {x["id"]:x for x in table("Verification/Proofs.csv")}
     counts = Counter()

@@ -42,7 +42,7 @@ function detail(id){
   '<details><summary>Axioms and external constants</summary><p class="muted">Axioms · '+esc(n.axioms.join(', ')||'None')+'</p><pre>'+esc(n.external.join('\n')||'No external references')+'</pre></details>'+
   '<details><summary>Module references · '+m.refs.length+'</summary><small>These sources cover the module. See the correspondence above for statement-specific qualifications.</small>'+join(m.refs.map(key=>sourceCard(refs[key])))+'</details>'+
   '<details><summary>Named declarations in this module</summary>'+rn(ofModule(n.module).map(v=>v.id))+'</details>'+
-  '<hr><div class="muted">Lean 4.36.0 · '+esc(commit.slice(0,7))+' · '+link(home+'Scripts/Audit.lean','Audit script')+'</div>';
+  '<hr><div class="muted">Lean 4.36.0 · '+esc(commit.slice(0,7))+' · '+link(home+'Verification/Scripts/Audit.lean','Audit script')+'</div>';
  panel.scrollTop=0;
 }
 function related(id){

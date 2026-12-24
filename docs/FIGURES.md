@@ -24,17 +24,17 @@ The [two-square example](../References/Interfaces/Mesh.md) uses a common edge wi
 
 [Graded chain](../References/Columns/graded.svg) · [Straight and row-dependent cuts](../References/Columns/straight.svg) · [Tolerance test](../References/Columns/limits.svg) · [Cubic reaction](../References/Columns/reacting.svg) · [Input radii](../References/Columns/amplitude.svg) · [Proof map](../References/Columns/proof.svg) · [Movement between rows](../References/Columns/movement.svg) · [Seven-page PDF](../References/Columns/columns.pdf?raw=1)
 
-The count covers distinct static plates. Each pair of PNG and SVG editions counts once, and the desktop view represents its phone layout. The opening plate uses the static version of the [rotating graph](../assets/readme/proof-graph.svg). The two quarter-tube views use the same experiment.
+The count covers distinct static plates. Each pair of PNG and SVG editions counts once, and the desktop view represents its phone layout. The opening plate uses the static version of the [rotating graph](figures/proof-graph.svg). The two quarter-tube views use the same experiment.
 
 [Nine pairs of analytical plots](../References/Figures/README.md) · [Trace and penalty](../References/Figures/increments.svg) · [Robin transmission](../References/Figures/transmission.svg) · [Power and directional tests](../References/Figures/sampling.svg) · [Nine-page vector PDF](../References/Figures/examples.pdf?raw=1)
 
 [One parallel update or two](../References/Figures/parallel.svg) · [Weighted Schwarz](../References/Figures/weighted.svg) · [Newton residuals](../References/Figures/newton.svg) · [Unequal spectra](../References/Figures/unpaired.svg) · [Trace and full field](../References/Figures/retained.svg) · [Choosing the cut](../References/Figures/cuts.svg) · [Optimal cut proof](../References/Figures/cut_proof.svg) · [Cut proof PDF](../References/Figures/cut_proof.pdf) · [Weighted proof map](../References/Figures/weighted_proof.svg) · [Proof map PDF](../References/Figures/weighted_proof.pdf) · [Direct proof dependencies](../References/ProofIndex.md)
 
-[Eight Poisson comparisons (PDF)](../assets/readme/poisson-figures.pdf?raw=1) · [Seven solver figures (PDF)](../assets/readme/solver-figures.pdf?raw=1) · [Figure checks](FigureAudit.md) · [Reproduction](#reproduce-the-numerical-figures) · [Home](../README.md) · [Proofs and derivations](../Proofs.md) · [3D films](../Visualization/README.md) · [Figure scripts](../Experiments/Figures/README.md)
+[Eight Poisson comparisons (PDF)](figures/poisson-figures.pdf?raw=1) · [Seven solver figures (PDF)](figures/solver-figures.pdf?raw=1) · [Figure checks](FigureAudit.md) · [Reproduction](#reproduce-the-numerical-figures) · [Home](../README.md) · [Proofs and derivations](Proofs.md) · [3D films](../Visualization/README.md) · [Figure scripts](../Experiments/Figures/README.md)
 
-[Nonmatching grids and reaction bounds (PDF)](../assets/readme/reaction-bounds.pdf?raw=1) · [Material comparison (PDF)](../assets/readme/material-catalogue.pdf?raw=1)
+[Nonmatching grids and reaction bounds (PDF)](figures/reaction-bounds.pdf?raw=1) · [Material comparison (PDF)](figures/material-catalogue.pdf?raw=1)
 
-The [nonmatching reaction test](../assets/readme/reaction-bounds.svg) asks whether one exact reaction can rule out a learned trace and certify a correction. In panel (c) compare both ends of each interval and the triangular upper bound with the vertical tolerance line. Panel (d) studies a separate sequence of weighted centers. [Numerical protocol](../Experiments/ReactionBounds/README.md) · [Lean proof](../Supplements/Probes/README.md)
+The [nonmatching reaction test](figures/reaction-bounds.svg) asks whether one exact reaction can rule out a learned trace and certify a correction. In panel (c) compare both ends of each interval and the triangular upper bound with the vertical tolerance line. Panel (d) studies a separate sequence of weighted centers. [Numerical protocol](../Experiments/ReactionBounds/README.md) · [Lean proof](../Supplements/Probes/README.md)
 
 Choose a figure to open it at full resolution. The last column links to the model, proof or computation that gives the figure its meaning. All numerical comparisons depend on the stated mesh, load and stopping criterion.
 
@@ -46,7 +46,7 @@ The first plate shows why the shortest path to a pinned vertex matters. The seco
 
 ## Displacement updates and force balance
 
-[View the comparison](../assets/readme/reaction-check.svg) · [Vector PDF](../assets/readme/reaction-check.pdf?raw=1) · [Iteration data](../assets/readme/matched.csv) · [Plotting script](../Visualization/reaction_check.py)
+[View the comparison](figures/reaction-check.svg) · [Vector PDF](figures/reaction-check.pdf?raw=1) · [Iteration data](figures/matched.csv) · [Plotting script](../Visualization/reaction_check.py)
 
 Both panels use the same Poisson problem and the same learned reaction map (training seed 617). Circles track the displacement change relative to the exact FE trace norm. Squares track the force imbalance relative to the condensed load norm. The displacement change first exists after one update. In panel (b), the first five predictions pass the check. The first FE correction occurs at update 6. Compare the squares at update 27, then see [the field error and the stopping bound](../README.md#learned-and-exact-reactions-on-the-same-mesh).
 
@@ -56,7 +56,7 @@ Run `python Visualization/reaction_check.py --write` followed by `python Visuali
 
 In the [trace and penalty comparison](../References/Figures/increments.svg), $1/h$ denotes reciprocal element length, $k$ the curvature penalty and $s$ the residual coefficient.
 
-The [shared style](../Visualization/typography.py) sets text sizes relative to the canvas width. At a width of 12 inches the panel letters are 17 pt bold, headings 17 pt regular, axis labels 16 pt and ticks and legend entries 14.5 pt. Each title is centered on its own plotting area. The bold lowercase panel letter sits separately at the upper left. The minimum axis width is 1.2 pt. Major tick marks are 1.1 pt wide. Axis lines, tick marks, scale labels, panel letters, headings and legend text are black. A value printed next to a curve can use the color of that curve. For example, in the [reaction comparison](../assets/readme/reaction-check.svg) blue numbers denote changes in displacement and orange numbers denote force imbalances. The material table uses dark teal and brown numbers on the corresponding light cell backgrounds. Light gridlines sit behind the curves, and white lettering remains on dark backgrounds. The SVGs preserve the glyph outlines. No local font installation is needed to view them.
+The [shared style](../Visualization/typography.py) sets text sizes relative to the canvas width. At a width of 12 inches the panel letters are 17 pt bold, headings 17 pt regular, axis labels 16 pt and ticks and legend entries 14.5 pt. Each title is centered on its own plotting area. The bold lowercase panel letter sits separately at the upper left. The minimum axis width is 1.2 pt. Major tick marks are 1.1 pt wide. Axis lines, tick marks, scale labels, panel letters, headings and legend text are black. A value printed next to a curve can use the color of that curve. For example, in the [reaction comparison](figures/reaction-check.svg) blue numbers denote changes in displacement and orange numbers denote force imbalances. The material table uses dark teal and brown numbers on the corresponding light cell backgrounds. Light gridlines sit behind the curves, and white lettering remains on dark backgrounds. The SVGs preserve the glyph outlines. No local font installation is needed to view them.
 
 To regenerate these figures, install the regular, italic, bold and bold italic faces of Times New Roman. The repository contains no font files. On machines without this family the in-memory numerical checks may use Liberation Serif or STIX General. The [checks on the published artwork](FigureAudit.md#numerical-figure-typography) inspect the actual SVG and PDF files.
 
@@ -64,28 +64,28 @@ The README serves stacked panels for narrow screens. The table lists the theory 
 
 | Study | Narrow layouts |
 |---|---|
-| Schwarz iteration | [Sweep estimates](../assets/readme/weighted-mobile.svg) · [Proof paths](../assets/readme/weighted-proof-mobile.svg) · [Update size](../assets/readme/increments-mobile.svg) · [Connectivity](../assets/readme/grounding-mobile.svg) |
-| Vertex constraints | [Assembly](../assets/readme/assembly-mobile.svg) · [Vertex basis](../assets/readme/coarse-mobile.svg) · [Weights](../assets/readme/refinement-mobile.svg) · [Trace](../assets/readme/correction-mobile.svg) · [Signed error](../assets/readme/weight-detail-mobile.svg) · [Dual spectra](../assets/readme/spectra-mobile.svg) |
-| Two parallel updates | [Poisson](../assets/readme/parallel-mobile.svg) · [Retention](../assets/readme/retained-mobile.svg) · [Optimal cut](../assets/readme/cuts-mobile.svg) · [Proof paths](../assets/readme/cut-proof-mobile.svg) |
-| Graded and nonlinear grids | [Resistances](../assets/readme/graded-mobile.svg) · [Cut geometry](../assets/readme/straight-mobile.svg) · [Movement](../assets/readme/movement-mobile.svg) · [Cubic reaction](../assets/readme/reacting-mobile.svg) · [Radius](../assets/readme/amplitude-mobile.svg) · [Tolerances](../assets/readme/limits-mobile.svg) · [Dependencies](../assets/readme/proof-mobile.svg) |
-| Nonlinear and Robin problems | [Newton](../assets/readme/newton-mobile.svg) · [Robin](../assets/readme/transmission-mobile.svg) · [Unpaired modes](../assets/readme/unpaired-mobile.svg) · [Sampling](../assets/readme/sampling-mobile.svg) |
+| Schwarz iteration | [Sweep estimates](figures/weighted-mobile.svg) · [Proof paths](figures/weighted-proof-mobile.svg) · [Update size](figures/increments-mobile.svg) · [Connectivity](figures/grounding-mobile.svg) |
+| Vertex constraints | [Assembly](figures/assembly-mobile.svg) · [Vertex basis](figures/coarse-mobile.svg) · [Weights](figures/refinement-mobile.svg) · [Trace](figures/correction-mobile.svg) · [Signed error](figures/weight-detail-mobile.svg) · [Dual spectra](figures/spectra-mobile.svg) |
+| Two parallel updates | [Poisson](figures/parallel-mobile.svg) · [Retention](figures/retained-mobile.svg) · [Optimal cut](figures/cuts-mobile.svg) · [Proof paths](figures/cut-proof-mobile.svg) |
+| Graded and nonlinear grids | [Resistances](figures/graded-mobile.svg) · [Cut geometry](figures/straight-mobile.svg) · [Movement](figures/movement-mobile.svg) · [Cubic reaction](figures/reacting-mobile.svg) · [Radius](figures/amplitude-mobile.svg) · [Tolerances](figures/limits-mobile.svg) · [Dependencies](figures/proof-mobile.svg) |
+| Nonlinear and Robin problems | [Newton](figures/newton-mobile.svg) · [Robin](figures/transmission-mobile.svg) · [Unpaired modes](figures/unpaired-mobile.svg) · [Sampling](figures/sampling-mobile.svg) |
 
-The experimental comparisons below switch at 620 pixels. The [Poisson comparison](../assets/readme/comparison-mobile.png) pairs the global and reconstructed fields above each error plot. The [Poisson script](../Visualization/poisson_figures.py) draws both layouts from the same snapshots.
+The experimental comparisons below switch at 620 pixels. The [Poisson comparison](figures/comparison-mobile.png) pairs the global and reconstructed fields above each error plot. The [Poisson script](../Visualization/poisson_figures.py) draws both layouts from the same snapshots.
 
-[Prediction and fallback](../assets/readme/reaction-check-mobile.svg) · [First exchange](../assets/readme/first-exchange-mobile.svg) · [Reaction bounds](../assets/readme/reaction-bounds-mobile.svg) · [Material comparison](../assets/readme/material-catalogue-mobile.svg) · [Tube section](../assets/readme/tube-section-mobile.svg)
+[Prediction and fallback](figures/reaction-check-mobile.svg) · [First exchange](figures/first-exchange-mobile.svg) · [Reaction bounds](figures/reaction-bounds-mobile.svg) · [Material comparison](figures/material-catalogue-mobile.svg) · [Tube section](figures/tube-section-mobile.svg)
 
 The [layout script](../Visualization/mobile_figures.py) retains the original plotted data and outlined labels. It wraps long legends, keeps a single scale below comparable fields and repeats the material column beside both halves of the table. The two proof diagrams use the same verified direct references as the landscape figures. Run `python Visualization/mobile_figures.py --write` after changing a source SVG. Omit `--write` to check the saved layouts.
 
 ## Common-mesh comparisons
 
-The absolute error scale in the [three-method comparison](../assets/readme/comparison.png) is in units of $10^{-9}$. The [eight-page PDF](../assets/readme/poisson-figures.pdf?raw=1) follows Figures 1–6, 8 and 9 in the [proof companion](../Proofs.md). Figure 7 concerns a different problem, the [thin-overlap stopping test](../Experiments/Figures/stopping.svg).
+The absolute error scale in the [three-method comparison](figures/comparison.png) is in units of $10^{-9}$. The [eight-page PDF](figures/poisson-figures.pdf?raw=1) follows Figures 1–6, 8 and 9 in the [proof companion](Proofs.md). Figure 7 concerns a different problem, the [thin-overlap stopping test](../Experiments/Figures/stopping.svg).
 
 | Pages | Topic | Evidence |
 |---|---|---|
-| 1–2 | Global and reconstructed fields | [Global mesh and flux](../assets/readme/reference.png) · [Three methods](../assets/readme/comparison.png) |
-| 3–4 | Transmission data on artificial boundaries | [Overlapping fields](../assets/readme/schwarz.png) · [Trace and reaction](../assets/readme/transmission.png) |
-| 5–6 | Convergence rates under changes in overlap and loading | [Predicted and observed decay](../assets/readme/rates.png) · [Refinement and mode 15](../assets/readme/stress.png) |
-| 7–8 | Learned and exact subdomain reactions | [Matched fields](../assets/readme/matched.png) · [Guard decisions](../assets/readme/decisions.png) |
+| 1–2 | Global and reconstructed fields | [Global mesh and flux](figures/reference.png) · [Three methods](figures/comparison.png) |
+| 3–4 | Transmission data on artificial boundaries | [Overlapping fields](figures/schwarz.png) · [Trace and reaction](figures/transmission.png) |
+| 5–6 | Convergence rates under changes in overlap and loading | [Predicted and observed decay](figures/rates.png) · [Refinement and mode 15](figures/stress.png) |
+| 7–8 | Learned and exact subdomain reactions | [Matched fields](figures/matched.png) · [Guard decisions](figures/decisions.png) |
 
 The [generator](../Visualization/poisson_figures.py) computes the modal errors for all 714 recorded sweeps. At 32 cells per unit length it also assembles the 4,096 triangles and recovers all 62 fields for the original load. It checks the trace predictions against the computed traces. It refits seeds 617–621 and checks the 504 reaction records. For seed 617 it evaluates the guard ratio at each of the 29 proposals.
 
@@ -100,11 +100,11 @@ The first command runs the numerical and layout checks. The second exports eight
 
 ## Material catalogue
 
-[![Upper bounds for the reference and conditioned corrections for each of 16 materials and seven starts.](../assets/readme/material-catalogue.svg)](../assets/readme/material-catalogue.pdf?raw=1)
+[![Upper bounds for the reference and conditioned corrections for each of 16 materials and seven starts.](figures/material-catalogue.svg)](figures/material-catalogue.pdf?raw=1)
 
 **Read one cell.** For material `0001` and start 617, the reference correction passes the independent error check, but its upper bound rounds up to 1,340 in units of one millionth. The conditioned correction has a certified upper bound of 784 in the same units. The tolerance is 1,000. The [comparison](ReactionReuse.md#finite-catalogue-check) gives the assumptions and definitions. Dark squares denote conductivity 2 and white squares denote 1/2. Read the bottom row from left to right, then the top row. The interface lies on the right.
 
-[Vector PDF](../assets/readme/material-catalogue.pdf?raw=1) · [SVG](../assets/readme/material-catalogue.svg) · [112 records](../Visualization/catalogue.csv) · [Generator](../Visualization/catalogue.py) · [Independent check](../Visualization/check_points.py)
+[Vector PDF](figures/material-catalogue.pdf?raw=1) · [SVG](figures/material-catalogue.svg) · [112 records](../Visualization/catalogue.csv) · [Generator](../Visualization/catalogue.py) · [Independent check](../Visualization/check_points.py)
 
 Run `python Visualization/check_points.py` from the repository root with NumPy installed. It assembles each triangle from its coordinates and imposes the trace ties during assembly. It compares solutions of the resulting 156-variable systems with the rational catalogue, then checks positions, colors and numeric glyphs for all 224 bound cells. This second calculation uses floating point. The rational comparison determines the classifications. It also checks all 82 markers and four line paths in the [seven-node trace plot](../Experiments/traces.svg) against the iteration records.
 
@@ -116,30 +116,30 @@ The following CSV files contain numerical histories for the figures. Errors are 
 
 | Data | Rows | How to read the records |
 |---|---:|---|
-| [Poisson sweeps](../assets/readme/poisson.csv) | 714 | One row per completed sweep. Group by cells per unit length, solution, method and overlap rule. The last row of each run is the first with maximum iteration error at most 1e−8. |
-| [Fixed-grid DeepONet](../assets/readme/matched.csv) | 504 | One FE–FE baseline and five pairs of direct and guarded runs, including update zero. The baseline has no seed. `next_reaction` gives the choice for the next update. |
-| [Quarter tube, P2](../assets/readme/tube_p2.csv) | 144 | The two converged runs in the figure, both starting at update zero. The FE imbalance is measured only at exit. The [relaxation 0.2 excursion](../Supplements/Refinement/README.md#finite-element-residual-at-the-coupled-fixed-point) is a separate run. |
+| [Poisson sweeps](figures/poisson.csv) | 714 | One row per completed sweep. Group by cells per unit length, solution, method and overlap rule. The last row of each run is the first with maximum iteration error at most 1e−8. |
+| [Fixed-grid DeepONet](figures/matched.csv) | 504 | One FE–FE baseline and five pairs of direct and guarded runs, including update zero. The baseline has no seed. `next_reaction` gives the choice for the next update. |
+| [Quarter tube, P2](figures/tube_p2.csv) | 144 | The two converged runs in the figure, both starting at update zero. The FE imbalance is measured only at exit. The [relaxation 0.2 excursion](../Supplements/Refinement/README.md#finite-element-residual-at-the-coupled-fixed-point) is a separate run. |
 | [Tube without a reference solution](TubeBalance.md#measured-values) | 12 | Five IQN-ILS and seven relaxation samples. Imbalance uses the sum of the current reaction norms. |
 
-**Poisson.** The [discrete sine expansion](../Proofs.md#dependence-of-sweep-counts-on-the-test-problem) gives the error history. `max_discretization_error` compares the full FE solution with the analytical solution at mesh nodes. `max_iteration_error` compares the reconstruction with the full FE solution. The overlap rule is blank for the two methods with a single interface. [Field comparison](../assets/readme/comparison.png) · [Mesh and frequency tests](../assets/readme/stress.png)
+**Poisson.** The [discrete sine expansion](Proofs.md#dependence-of-sweep-counts-on-the-test-problem) gives the error history. `max_discretization_error` compares the full FE solution with the analytical solution at mesh nodes. `max_iteration_error` compares the reconstruction with the full FE solution. The overlap rule is blank for the two methods with a single interface. [Field comparison](figures/comparison.png) · [Mesh and frequency tests](figures/stress.png)
 
-**Learned reactions.** The [five-fit experiment](../Proofs.md#five-training-runs-and-two-stopping-decisions) uses the original Poisson mesh and load. `residual_bound` is the product of the infinity norms of the inverse interface matrix and the FE residual. The relative FE residual and increment use Euclidean norms, normalized by the interface load and reference trace respectively. The increment starts at update one. [Fields and profiles](../assets/readme/trace-fields.svg) · [Twelve loads](../assets/readme/trace-loads.svg) · [Original grid](../assets/readme/matched.png) · [Decisions](../assets/readme/decisions.png)
+**Learned reactions.** The [five-fit experiment](Proofs.md#five-training-runs-and-two-stopping-decisions) uses the original Poisson mesh and load. `residual_bound` is the product of the infinity norms of the inverse interface matrix and the FE residual. The relative FE residual and increment use Euclidean norms, normalized by the interface load and reference trace respectively. The increment starts at update one. [Fields and profiles](figures/trace-fields.svg) · [Twelve loads](figures/trace-loads.svg) · [Original grid](figures/matched.png) · [Decisions](figures/decisions.png)
 
 **Tube.** The [P2 comparison](../Supplements/Refinement/README.md#a-three-dimensional-checkpoint-test) uses a published checkpoint. Both the fixed-point residual and trace error use the norm of the tied FE trace as denominator. The last column divides the norm of the sum of the FE reactions by the norm of the reference inner reaction. The CSV contains measurements from Lean-DDM. The original model and meshes remain with their authors. [Tube sections and curves](../Supplements/Refinement/tube.svg) · [Numerical replay](../Supplements/Refinement/README.md#numerical-replay)
 
 ## Reproduce the numerical figures
 
-The [seven-page PDF](../assets/readme/solver-figures.pdf) uses the SVG files linked below. Vector text outlines, mesh edges, axes and line plots stay sharp when enlarged. The shaded fields use high-resolution raster layers. Compositing each set of filled contours once prevents browsers from drawing white seams at the boundaries between adjacent colors.
+The [seven-page PDF](figures/solver-figures.pdf) uses the SVG files linked below. Vector text outlines, mesh edges, axes and line plots stay sharp when enlarged. The shaded fields use high-resolution raster layers. Compositing each set of filled contours once prevents browsers from drawing white seams at the boundaries between adjacent colors.
 
 | Page | Plotted quantity | Inputs and procedure |
 | --- | --- | --- |
 | 1 | [Overlapping Schwarz](../Experiments/Figures/overlap.svg) | [279 pairs](../Experiments/Figures/overlap.csv) and the [sparse element solves](../Experiments/Figures/README.md#1-a-discrete-solution-independent-of-the-sparse-solver). The transfer lines mark the neighbor's boundary. |
-| 2 | [Global solve, traces and fields](../assets/readme/trace-fields.svg) | [Seed 617 and FE baseline](../assets/readme/matched.csv). Assemble a global system and recover both subdomain interiors independently at update 27. Compare the nodal maxima and the interface residual before rendering. |
-| 3 | [Direct and guarded reactions](../assets/readme/trace-loads.svg) | [All 192 trajectories](../Experiments/TraceAudit/runs.csv). Within each load row, vertical offsets order the fits from 617 to 621. Panel (a) shows the first strict absolute Euclidean step below $10^{-8}$, plotting the error then. Panel (b) reports the terminal force norm as a percentage of the interface load norm. Panel (c) prints fallback counts over total updates. |
+| 2 | [Global solve, traces and fields](figures/trace-fields.svg) | [Seed 617 and FE baseline](figures/matched.csv). Assemble a global system and recover both subdomain interiors independently at update 27. Compare the nodal maxima and the interface residual before rendering. |
+| 3 | [Direct and guarded reactions](figures/trace-loads.svg) | [All 192 trajectories](../Experiments/TraceAudit/runs.csv). Within each load row, vertical offsets order the fits from 617 to 621. Panel (a) shows the first strict absolute Euclidean step below $10^{-8}$, plotting the error then. Panel (b) reports the terminal force norm as a percentage of the interface load norm. Panel (c) prints fallback counts over total updates. |
 | 4 | [Plane strain](../Supplements/Reactions/fields.svg) | [Elasticity and rendering scripts](../Supplements/Reactions/README.md#reproduce-the-results). The 15 markers denote physical vertices. Colors interpolate the nodal magnitudes on the 16 triangles at $X+0.65u_h$. |
 | 5 | [Nonlinear subdomain solves](../Supplements/Atlas/nonlinear.svg) | [Recompute the representative case](../Supplements/Atlas/plot_lift.py) and sum the paired [suite C counts](../Supplements/Atlas/nonlinear.csv). The error scale in (c) is in units of $10^{-8}$. Concentric marks denote coincidence of the two hybrid call histories. |
-| 6 | [P2 tube section and histories](../assets/readme/tube-section.svg) | [Section procedure](../Supplements/Refinement/README.md#reproduce-this-study) and [144 records](../assets/readme/tube_p2.csv). Both color bars use units of $10^{-3}$. The inner prediction and recovered outer field are evaluated at 15,385 points per side. No interpolation crosses the interface. The denominator in both histories is the reference trace norm. |
-| 7 | [Force equilibrium](../assets/readme/tube-balance.svg) | [Four common samples from a separate experiment](TubeBalance.md). The defect uses the current trace norm. The force ratio uses the sum of the two current reaction norms. Lines between samples are visual guides. |
+| 6 | [P2 tube section and histories](figures/tube-section.svg) | [Section procedure](../Supplements/Refinement/README.md#reproduce-this-study) and [144 records](figures/tube_p2.csv). Both color bars use units of $10^{-3}$. The inner prediction and recovered outer field are evaluated at 15,385 points per side. No interpolation crosses the interface. The denominator in both histories is the reference trace norm. |
+| 7 | [Force equilibrium](figures/tube-balance.svg) | [Four common samples from a separate experiment](TubeBalance.md). The defect uses the current trace norm. The force ratio uses the sum of the two current reaction norms. Lines between samples are visual guides. |
 
 From the root, with Python assertions enabled, the [trace renderer](../Visualization/trace_figures.py) checks the reaction histories against the saved records, then writes pages 2 and 3 as SVG. It leaves all solver tables intact.
 
@@ -178,10 +178,10 @@ For Acceleration, Defects, Equilibration, Inexact and Interfaces, substitute the
 ## Proof graphs
 
 <p align="center">
-  <a href="../assets/readme/proof-graph.pdf" title="Open the vector PDF">
+  <a href="figures/proof-graph.pdf" title="Open the vector PDF">
     <picture>
-      <source media="(max-width: 680px)" srcset="../assets/readme/proof-graph-mobile.png">
-      <img src="../assets/readme/proof-graph.png" width="900" alt="A single Lean dependency graph with 30 labels. The Poisson equation and Schur complement appear at the base, Schwarz methods in the middle and hybrid solvers at the top.">
+      <source media="(max-width: 680px)" srcset="../docs/figures/proof-graph-mobile.png">
+      <img src="figures/proof-graph.png" width="900" alt="A single Lean dependency graph with 30 labels. The Poisson equation and Schur complement appear at the base, Schwarz methods in the middle and hybrid solvers at the top.">
     </picture>
   </a>
 </p>
@@ -190,8 +190,8 @@ For Acceleration, Defects, Equilibration, Inexact and Interfaces, substitute the
 
 | View | Open | What it shows |
 |---|---|---|
-| Static proof graph | [**Vector PDF**](../assets/readme/proof-graph.pdf?raw=1) · [Desktop](../assets/readme/proof-graph.png) · [Phone](../assets/readme/proof-graph-mobile.png) | [30 theory labels and their Lean sources](../Visualization/README.md#theory-labels) |
-| Animated vector graph | [Desktop](../assets/readme/proof-graph.svg) · [Phone](../assets/readme/proof-graph-mobile.svg) | The graph turns once every 16 seconds. Its 30 labels follow the highlighted modules. |
+| Static proof graph | [**Vector PDF**](figures/proof-graph.pdf?raw=1) · [Desktop](figures/proof-graph.png) · [Phone](figures/proof-graph-mobile.png) | [30 theory labels and their Lean sources](../Visualization/README.md#theory-labels) |
+| Animated vector graph | [Desktop](figures/proof-graph.svg) · [Phone](figures/proof-graph-mobile.svg) | The graph turns once every 16 seconds. Its 30 labels follow the highlighted modules. |
 | WebP previews | [Desktop](../Visualization/media/proof-graph.webp) · [Phone](../Visualization/media/proof-graph-mobile.webp) | One 10-second turn at 20 fps. The graph above shows the front view. |
 | Single rotating graph | [60 fps film](../Visualization/media/proof-graph.mp4?raw=1) · [Interactive HTML](../Visualization/proof-graph.html?raw=1) | All 30 labels follow their modules vertically as the graph turns. Open the downloaded HTML file and select a label or a point to read the Lean excerpt. |
 | Two layouts | [Desktop](../Visualization/media/orbit.webp) · [Phone](../Visualization/media/orbit-mobile.webp) · [GIF](../Visualization/media/orbit.gif) · [60 fps film](../Visualization/media/orbit.mp4) | 218 modules in both layouts |
@@ -201,7 +201,7 @@ For Acceleration, Defects, Equilibration, Inexact and Interfaces, substitute the
 | Interactive 3D | [Save the explorer](../Visualization/explorer.html?raw=1) | [Search by name, then follow definitions and proofs](../Supplements/Atlas/README.md#how-to-audit-a-claim) |
 | Original core | [Module tree](../Visualization/Website/atlas.svg) · [Core explorer](../Visualization/Website/index.html?raw=1) | [Imports in the original 51 modules](GRAPH_SPEC.md) |
 
-The [vector PDF](../assets/readme/proof-graph.pdf) preserves the curves and embeds all 30 labels as searchable text. To reproduce the figure, follow the [setup instructions](../Visualization/README.md#reproduce-the-animations) in `Visualization`. Run `node poster.cjs` for the PNGs or `python poster_pdf.py` for the PDF. Both use the same [graph and layout checks](../Visualization/poster.cjs).
+The [vector PDF](figures/proof-graph.pdf) preserves the curves and embeds all 30 labels as searchable text. To reproduce the figure, follow the [setup instructions](../Visualization/README.md#reproduce-the-animations) in `Visualization`. Run `node poster.cjs` for the PNGs or `python poster_pdf.py` for the PDF. Both use the same [graph and layout checks](../Visualization/poster.cjs).
 
 ## The first exchange
 
@@ -211,17 +211,17 @@ Start with a unit trace error. In (a) evaluate the solid line at $b$, then the d
 
 ## One global solution and three decompositions
 
-[![The left and right subdomain solutions and the blended field after 1, 4 and 24 sweeps.](../assets/readme/schwarz.png)](../Proofs.md#overlapping-schwarz-transfers-two-dirichlet-traces)
+[![The left and right subdomain solutions and the blended field after 1, 4 and 24 sweeps.](figures/schwarz.png)](Proofs.md#overlapping-schwarz-transfers-two-dirichlet-traces)
 
 The vertical lines in the local fields mark where a neighbor samples the trace. The two lines in the last row enclose the blending region.
 
 | Topic | Figures | Derivation or data |
 |---|---|---|
-| Reference problem | [Mesh, load response and flux](../assets/readme/reference.png) | [Poisson equation and quadrature](../Proofs.md#one-poisson-problem-on-a-common-mesh) |
-| Error relative to the monolithic solution | [Fields and errors](../assets/readme/comparison.png) | [Global comparison](../Proofs.md#three-reconstructions-against-one-global-solve) |
-| Interface data | [Overlapping fields](../assets/readme/schwarz.png) · [Trace and reaction](../assets/readme/transmission.png) | [Schur equation](../Proofs.md#dirichletneumann-reduces-the-interface-imbalance) |
-| Dependence of sweep counts on the load | [Mode decay](../assets/readme/rates.png) · [Resolution and loading](../assets/readme/stress.png) | [Frequency test](../Proofs.md#a-small-change-in-the-solution-reverses-the-ranking) |
-| Prediction of the left reaction | [Fields at update 27](../assets/readme/matched.png) · [Acceptance decisions](../assets/readme/decisions.png) | [Fixed-grid DeepONet](../Proofs.md#a-learned-reaction-on-the-same-poisson-problem) |
+| Reference problem | [Mesh, load response and flux](figures/reference.png) | [Poisson equation and quadrature](Proofs.md#one-poisson-problem-on-a-common-mesh) |
+| Error relative to the monolithic solution | [Fields and errors](figures/comparison.png) | [Global comparison](Proofs.md#three-reconstructions-against-one-global-solve) |
+| Interface data | [Overlapping fields](figures/schwarz.png) · [Trace and reaction](figures/transmission.png) | [Schur equation](Proofs.md#dirichletneumann-reduces-the-interface-imbalance) |
+| Dependence of sweep counts on the load | [Mode decay](figures/rates.png) · [Resolution and loading](figures/stress.png) | [Frequency test](Proofs.md#a-small-change-in-the-solution-reverses-the-ranking) |
+| Prediction of the left reaction | [Fields at update 27](figures/matched.png) · [Acceptance decisions](figures/decisions.png) | [Fixed-grid DeepONet](Proofs.md#a-learned-reaction-on-the-same-poisson-problem) |
 
 ## Convergence and stopping
 
@@ -232,9 +232,9 @@ In this harmonic benchmark the two runs use the same grid and different overlaps
 | Topic | Figures | Derivation or data |
 |---|---|---|
 | Overlap and error reduction | [Four widths](../Experiments/Figures/overlap.svg) · [PNG](../Experiments/Figures/overlap.png) · [Two in motion](../Visualization/media/sweeps.gif) | [279 pairs of local solves](../Experiments/Figures/overlap.csv) |
-| Premature stopping based on trace increments | [Stopping and undersampling](../Experiments/Figures/stopping.svg) · [PNG](../Experiments/Figures/stopping.png) | [Harmonic construction](../Proofs.md#the-first-harmonic-mode-exposes-premature-stopping) |
+| Premature stopping based on trace increments | [Stopping and undersampling](../Experiments/Figures/stopping.svg) · [PNG](../Experiments/Figures/stopping.png) | [Harmonic construction](Proofs.md#the-first-harmonic-mode-exposes-premature-stopping) |
 | Optimal relaxation parameters | [Two rods and a change of norm](../Experiments/Figures/relaxation.svg) · [PNG](../Experiments/Figures/relaxation.png) | [Exact examples](../Experiments/Figures/README.md#3-two-kinds-of-relaxation) |
-| Arbitrarily slow convergence for two fixed spaces | [Projection rates](../Experiments/Figures/projections.svg) · [PNG](../Experiments/Figures/projections.png) | [Plane mixtures](../Proofs.md#two-fixed-spaces-admit-arbitrarily-slow-orbits) |
+| Arbitrarily slow convergence for two fixed spaces | [Projection rates](../Experiments/Figures/projections.svg) · [PNG](../Experiments/Figures/projections.png) | [Plane mixtures](Proofs.md#two-fixed-spaces-admit-arbitrarily-slow-orbits) |
 | Full and restricted GMRES steps | [Step ratios](../Experiments/Figures/transfer.svg) · [PNG](../Experiments/Figures/transfer.png) | [775 rational comparisons](../Supplements/Atlas/overlap.csv) |
 | Interior recovery from an exact trace | [Two reconstructions](../Experiments/Figures/fields.svg) · [PNG](../Experiments/Figures/fields.png) | [Recovery and perturbation](../Supplements/Atlas/Reconstruction.md) |
 
@@ -251,7 +251,7 @@ In this harmonic benchmark the two runs use the same grid and different overlaps
 
 ## Learned fields and reactions
 
-[![Reference displacement, coupled field, pointwise error and convergence histories for a three-dimensional tube.](../assets/readme/tube-section.svg)](../Supplements/Refinement/README.md#a-three-dimensional-checkpoint-test)
+[![Reference displacement, coupled field, pointwise error and convergence histories for a three-dimensional tube.](figures/tube-section.svg)](../Supplements/Refinement/README.md#a-three-dimensional-checkpoint-test)
 
 In this tube test the fixed-point residual falls below $10^{-7}$ while the relative trace error remains above 2%. The finite element reference supplies a separate accuracy check.
 
@@ -261,7 +261,7 @@ In this tube test the fixed-point residual falls below $10^{-7}$ while the relat
 | Stress and traction | [Displacement fields](../Supplements/Reactions/fields.svg) · [Stopping tests](../Supplements/Reactions/stopping.svg) | [Assembly and residual bounds](../Supplements/Reactions/README.md) |
 | Interior displacement | [Strip fields](../Supplements/Refinement/strips.svg) · [Solver effort](../Supplements/Refinement/effort.svg) | [Training and reference checks](../Supplements/Refinement/README.md#a-trained-interior-solver) |
 | Three-dimensional tube | [Quadratic FE and DeepONet](../Supplements/Refinement/tube.svg) | [Published checkpoint test](../Supplements/Refinement/README.md#a-three-dimensional-checkpoint-test) |
-| Tube equilibrium at matched updates | [Trace defect and force imbalance](../assets/readme/tube-balance.svg) | [Data, local FE check and plotting code](TubeBalance.md) |
+| Tube equilibrium at matched updates | [Trace defect and force imbalance](figures/tube-balance.svg) | [Data, local FE check and plotting code](TubeBalance.md) |
 | Nonlinear correction | [Fields, errors and local solves](../Supplements/Atlas/nonlinear.svg) | [Full study](../Supplements/Atlas/NonlinearLift.md) · [Trajectories](../Supplements/Atlas/nonlinear.csv) |
 
 ## Rebuild the figure book

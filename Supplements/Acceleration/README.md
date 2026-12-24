@@ -413,7 +413,7 @@ The script creates a new temporary directory, extracts the exact sources and che
 | Outputs | 18 | 22 | 26 | 111 |
 | Patches | 16 | 20 | 25 | 108 |
 
-Each module compiles with `-DautoImplicit=false -DwarningAsError=true`, passes `leanchecker` and the adapted [project audit](../../Scripts/Audit.lean), and prints axiom dependencies for every named declaration. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. Source and direct-edge SHA-256 checksums are embedded in the replay. Its `dependency_graph.json` contains **458 declarations and 2,198 direct project edges** from these five modules, with 14 targets outside the five. The edges come from declaration types and proof bodies. The replay checks the diagrams against proof bodies and checks representative cross-module edges.
+Each module compiles with `-DautoImplicit=false -DwarningAsError=true`, passes `leanchecker` and the adapted [project audit](../../Verification/Scripts/Audit.lean), and prints axiom dependencies for every named declaration. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. Source and direct-edge SHA-256 checksums are embedded in the replay. Its `dependency_graph.json` contains **458 declarations and 2,198 direct project edges** from these five modules, with 14 targets outside the five. The edges come from declaration types and proof bodies. The replay checks the diagrams against proof bodies and checks representative cross-module edges.
 
 In the printed artifacts directory run `python directions.py` and `python charts.py`. The second command runs `goals.py` and writes the SVG and a 600 dpi PNG using Matplotlib 3.10.6, NumPy and regular 9 pt serif panel titles. The tests use SymPy 1.14.0. `goals.py` prints four decision codes for the original candidate followed by four for the biased one. Within each group the tests are balanced, Euclidean, unshifted patches and shifted patches. `A` means accepted, `R` means rejected and `?` means undecided. The numerical programs check representative inputs and remain separate from the Lean proofs.
 
@@ -427,7 +427,7 @@ import hashlib, json, os, re, subprocess, tempfile
 if not __debug__:
     raise SystemExit("Use Python without -O")
 root = Path.cwd()
-main = (root/"Proofs.md").read_text(encoding="utf8")
+main = (root/"docs/Proofs.md").read_text(encoding="utf8")
 chapter = (root/"Supplements/Equilibration/README.md").read_text(encoding="utf8")
 extra = (root/"Supplements/Acceleration/README.md").read_text(encoding="utf8")
 parent = (root/"Supplements/Schur/README.md").read_text(encoding="utf8")
@@ -436,7 +436,7 @@ print("Artifacts", out, flush=True)
 paths = [str(Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p]
 os.environ["LEAN_PATH"] = os.pathsep.join([str(out)]+paths)
 os.chdir(out)
-template = (root/"Scripts/Audit.lean").read_text(encoding="utf8").split("#print axioms")[0]
+template = (root/"Verification/Scripts/Audit.lean").read_text(encoding="utf8").split("#print axioms")[0]
 def run(*args):
     subprocess.run(args,check=True)
 graph = {}

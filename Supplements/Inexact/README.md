@@ -294,7 +294,7 @@ lake build DDM.Assembly
 lake env python check18_full.py
 ```
 
-The script extracts sources from four chapters into a fresh temporary directory, preserving code as UTF-8 with LF endings. This is an explicit supplemental check. The standard library build alone leaves these Markdown modules unchecked. For each module the replay compiles with `-DautoImplicit=false -DwarningAsError=true`, runs `leanchecker -v`, adapts [the project audit](../../Scripts/Audit.lean) and runs `#print axioms` on every named declaration. The audit permits only `propext`, `Classical.choice` and `Quot.sound`. The source and sorted edge SHA-256 digests below fix the checked versions.
+The script extracts sources from four chapters into a fresh temporary directory, preserving code as UTF-8 with LF endings. This is an explicit supplemental check. The standard library build alone leaves these Markdown modules unchecked. For each module the replay compiles with `-DautoImplicit=false -DwarningAsError=true`, runs `leanchecker -v`, adapts [the project audit](../../Verification/Scripts/Audit.lean) and runs `#print axioms` on every named declaration. The audit permits only `propext`, `Classical.choice` and `Quot.sound`. The source and sorted edge SHA-256 digests below fix the checked versions.
 
 | Module | Named theorems | Named declarations | With generated declarations | Direct project edges |
 |---|---:|---:|---:|---:|
@@ -322,7 +322,7 @@ import hashlib, json, os, re, subprocess, tempfile
 if not __debug__:
     raise SystemExit("Use Python without -O")
 root = Path.cwd()
-main = (root/"Proofs.md").read_text(encoding="utf8")
+main = (root/"docs/Proofs.md").read_text(encoding="utf8")
 chapter = (root/"Supplements/Equilibration/README.md").read_text(encoding="utf8")
 extra = (root/"Supplements/Acceleration/README.md").read_text(encoding="utf8")
 addition = (root/"Supplements/Inexact/README.md").read_text(encoding="utf8")
@@ -332,7 +332,7 @@ print("Artifacts", out, flush=True)
 paths = [str(Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p]
 os.environ["LEAN_PATH"] = os.pathsep.join([str(out)]+paths)
 os.chdir(out)
-template = (root/"Scripts/Audit.lean").read_text(encoding="utf8").split("#print axioms")[0]
+template = (root/"Verification/Scripts/Audit.lean").read_text(encoding="utf8").split("#print axioms")[0]
 def run(*args):
     subprocess.run(args,check=True)
 graph = {}

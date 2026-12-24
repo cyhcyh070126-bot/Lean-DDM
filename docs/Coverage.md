@@ -84,7 +84,7 @@ The [two-square proof](../References/Interfaces/Mesh.md) uses a common unscaled 
 
 ## Reading the counts
 
-Run `python Scripts/check_scope.py` to compare the index against the joint graph, source locations and exported axiom lists. Each row assigns direct references to the module containing the user of the prerequisite. Internal references stay within that module. Incoming references come from other modules. The sum counts distinct ordered declaration pairs, excluding self references.
+Run `python Verification/Scripts/check_scope.py` to compare the index against the joint graph, source locations and exported axiom lists. Each row assigns direct references to the module containing the user of the prerequisite. Internal references stay within that module. Incoming references come from other modules. The sum counts distinct ordered declaration pairs, excluding self references.
 
 The graph contains 6,017 declarations and 24,774 direct references. Of 2,657 records with proof locations, 2,643 are explicit theorems, 13 are projections and one is an instance. The graph includes definitions and generated declarations. Counts refer to the source inventory.
 

@@ -8,7 +8,7 @@ import tempfile
 
 from check_field import ROOT, export
 
-sys.path.insert(0, str(ROOT / "Scripts"))
+sys.path.insert(0, str(ROOT / "Verification/Scripts"))
 import recheck_atlas
 
 

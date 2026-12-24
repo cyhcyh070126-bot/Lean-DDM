@@ -24,11 +24,11 @@ Resolving an identifier is bibliographic work. It does not establish that an est
 
 ## Reproduction
 
-The [indexer](../Scripts/index.py) uses the frozen mapping at build time. The [offline check](../Scripts/check_classical.py) recovers the original DOI, citing paper and position for every edge and compares the complete multiset with the raw input. A future refresh can change a DOI response or remove a deposited citation. Review those changes before replacing the records.
+The [indexer](../Verification/Scripts/index.py) uses the frozen mapping at build time. The [offline check](../Verification/Scripts/check_classical.py) recovers the original DOI, citing paper and position for every edge and compares the complete multiset with the raw input. A future refresh can change a DOI response or remove a deposited citation. Review those changes before replacing the records.
 
 ```sh
-python Scripts/site.py --check
-python Scripts/check_classical.py
+python Verification/Scripts/site.py --check
+python Verification/Scripts/check_classical.py
 ```
 
 A separate [worklist](Unlinked.md) preserves positions for all fields without a deposited DOI. We infer no DOI from a loose title match.

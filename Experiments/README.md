@@ -37,7 +37,7 @@ Use a 32-unit branch, 12 trunk channels, manual backpropagation and 3,000 Adam s
 
 Factor $N=CC^\top$. Take the largest numerical eigenvalue of $C^{-1}(N+D)C^{-\top}$ plus $10^{-8}$ for $\Lambda$, set $\eta=1/4$ and $\omega=(1-\eta^2)/\Lambda$. The cache uses $P=J_{\widehat r}(0)$ and an estimate of $`\|C^{-1}(P-D)C^{-\top}\|_2`$ plus $10^{-8}$ for $\beta$.
 
-After selecting these empirical margins, convert the stored binary64 values of symmetrized $D,N$ and of $P,\beta,\Lambda$ to exact rationals. Rational elimination checks 35 positive pivots across $D$, $N$, $\Lambda N-(N+D)$ and the [block certificate](../Blueprint/Refresh.md). This checks bounds for the stored matrices. Assembly, online rounding and discretization errors remain outside that check.
+After selecting these empirical margins, convert the stored binary64 values of symmetrized $D,N$ and of $P,\beta,\Lambda$ to exact rationals. Rational elimination checks 35 positive pivots across $D$, $N$, $\Lambda N-(N+D)$ and the [block certificate](../docs/Blueprint/Refresh.md). This checks bounds for the stored matrices. Assembly, online rounding and discretization errors remain outside that check.
 
 We record the true relative residual $`\|(N+D)x_k-f\|_2/\|f\|_2`$, normalized increment $`\|x_k-x_{k-1}\|_2/\|z\|_2`$, relative trace error $`\|x_k-z\|_2/\|z\|_2`$ and squared energy ratio $`Q_{N+D}(x_k-z)/Q_{N+D}(z)`$. Stop below residual $10^{-10}$ or after 32 steps.
 

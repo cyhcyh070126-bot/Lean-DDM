@@ -47,7 +47,7 @@ def source_key():
 def record(key):
     assert key == source_key(), "Graph inputs changed during rendering"
     return {"graph_and_renderers": key, "media_list": sha(LIST),
-            "posters": {name: sha(ROOT / "assets/readme" / name) for name in STILLS}}
+            "posters": {name: sha(ROOT / "docs/figures" / name) for name in STILLS}}
 
 
 def check():
@@ -77,7 +77,7 @@ def render():
     pin_head(sources({r["module"]: r for r in table("locations.csv")}))
     run(py, "build.py")
     run(py, "single.py")
-    run(py, "../Scripts/foundations.py", "--write")
+    run(py, "../Verification/Scripts/foundations.py", "--write")
     run(py, "check_sources.py")
     key = source_key()
     for job in ("poster", "rotation", "vector", "audit-3d", "audit-single",
@@ -118,7 +118,7 @@ def book(revision):
     assert n == 1
     script.write_bytes(src.encode())
     run(sys.executable, "Visualization/figure_book.py", "--write", cwd=ROOT)
-    run(sys.executable, "Scripts/check_readme.py", cwd=ROOT)
+    run(sys.executable, "Verification/Scripts/check_readme.py", cwd=ROOT)
 
 
 if __name__ == "__main__":

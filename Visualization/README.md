@@ -7,19 +7,19 @@
 The current graph combines the [Atlas export](../Supplements/Atlas/declarations.csv) with the [measured reaction chapter](../Supplements/Probes/claims.csv), [23 companion modules](../References/ProofIndex.md) and the chapters on [column cuts](../References/Columns/Proofs.md) and [interface spectra](../References/Interfaces/Proofs.md). Both HTML viewers, the 30-label SVGs, stills, PDF, single-graph film and matching WebP previews use all **218 modules**. [How to interpret the marks](#reading-the-graph) · [Sources for the 30 labels](#theory-labels)
 
 <p align="center">
-  <a href="../assets/readme/proof-graph.svg?raw=1" title="Open the rotating graph">
+  <a href="../docs/figures/proof-graph.svg?raw=1" title="Open the rotating graph">
     <picture>
-      <source media="(prefers-reduced-motion: reduce) and (max-width: 680px)" srcset="../assets/readme/proof-graph-mobile.png">
-      <source media="(prefers-reduced-motion: reduce)" srcset="../assets/readme/proof-graph.png">
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../assets/readme/proof-graph-mobile.svg">
-      <img src="../assets/readme/proof-graph.svg" width="1080" alt="A single Lean dependency graph with 30 labels. The graph rotates from a front view with the Poisson equation and Schur complement at the base, Schwarz methods in the middle and hybrid solvers at the top.">
+      <source media="(prefers-reduced-motion: reduce) and (max-width: 680px)" srcset="../docs/figures/proof-graph-mobile.png">
+      <source media="(prefers-reduced-motion: reduce)" srcset="../docs/figures/proof-graph.png">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../docs/figures/proof-graph-mobile.svg">
+      <img src="../docs/figures/proof-graph.svg" width="1080" alt="A single Lean dependency graph with 30 labels. The graph rotates from a front view with the Poisson equation and Schur complement at the base, Schwarz methods in the middle and hybrid solvers at the top.">
     </picture>
   </a>
 </p>
 
-[**Watch one turn**](media/proof-graph.mp4?raw=1) · [**Download the interactive graph**](proof-graph.html?raw=1) · [Vector PDF](../assets/readme/proof-graph.pdf) · [Theory labels](#theory-labels)
+[**Watch one turn**](media/proof-graph.mp4?raw=1) · [**Download the interactive graph**](proof-graph.html?raw=1) · [Vector PDF](../docs/figures/proof-graph.pdf) · [Theory labels](#theory-labels)
 
-The [desktop SVG](../assets/readme/proof-graph.svg) and [phone SVG](../assets/readme/proof-graph-mobile.svg) rotate once every 16 seconds. Zoom in to inspect individual branches. The [desktop WebP](media/proof-graph.webp) and [phone WebP](media/proof-graph-mobile.webp) retain the shorter 10-second turn at 20 fps. The phone layout wraps each label onto two lines. Browsers that request reduced motion get the [static figure](../docs/FIGURES.md#proof-graphs).
+The [desktop SVG](../docs/figures/proof-graph.svg) and [phone SVG](../docs/figures/proof-graph-mobile.svg) rotate once every 16 seconds. Zoom in to inspect individual branches. The [desktop WebP](media/proof-graph.webp) and [phone WebP](media/proof-graph-mobile.webp) retain the shorter 10-second turn at 20 fps. The phone layout wraps each label onto two lines. Browsers that request reduced motion get the [static figure](../docs/FIGURES.md#proof-graphs).
 
 The film starts from the same view as the PDF and turns once in 20 seconds at 60 fps. The 30 labels move up and down with their modules. They stay horizontal and keep their order on either side. When two labels approach each other, both shift to leave room for the text. All 2,657 theorem points remain in the scene throughout the turn. Depth helps separate branches on screen and has no mathematical meaning.
 
@@ -55,7 +55,7 @@ From the repository root, run `python Visualization/check_sources.py` to [check 
 
 ## Theory labels
 
-The [static graph](../assets/readme/proof-graph.png) and [vector PDF](../assets/readme/proof-graph.pdf) show all 30 labels on one drawing. Each column below follows one side of the graph from top to bottom. Select a label to open a theorem in that module. Straight lines connect labels to modules. Curves between modules show dependencies. The two-layout comparison film uses 18 labels across the two views.
+The [static graph](../docs/figures/proof-graph.png) and [vector PDF](../docs/figures/proof-graph.pdf) show all 30 labels on one drawing. Each column below follows one side of the graph from top to bottom. Select a label to open a theorem in that module. Straight lines connect labels to modules. Curves between modules show dependencies. The two-layout comparison film uses 18 labels across the two views.
 
 | Left labels | Right labels |
 |---|---|
@@ -163,13 +163,13 @@ python Visualization/refresh.py book "$(git rev-parse HEAD)"
 python Visualization/refresh.py check
 ```
 
-Commit the rebuilt book and its revision pin, then push the two commits together. The [Git check](source_revision.py) verifies the source pin in the full-history Lean job. The figure job compares the table of contents, plate titles, captions and links against the [book inventory](plates.txt). The [documentation check](../Scripts/check_readme.py) rebuilds the graph in memory and compares the Lean inputs, render records, poster and media digests and the figure book's plate fingerprint. It runs on changes to Lean files. These checks detect stale tracked files. They do not establish the correctness of a proof or rerender video on CI.
+Commit the rebuilt book and its revision pin, then push the two commits together. The [Git check](source_revision.py) verifies the source pin in the full-history Lean job. The figure job compares the table of contents, plate titles, captions and links against the [book inventory](plates.txt). The [documentation check](../Verification/Scripts/check_readme.py) rebuilds the graph in memory and compares the Lean inputs, render records, poster and media digests and the figure book's plate fingerprint. It runs on changes to Lean files. These checks detect stale tracked files. They do not establish the correctness of a proof or rerender video on CI.
 
 Chapter exports under `References/` use `*_graph.csv` and a Lean file named for the root namespace in the same folder. Each explicit theorem must have a unique local name in the export. The source check fails on missing or ambiguous matches. Extend the reader for a different naming scheme. Changes to topic labels, reviewed totals or root modules also require updating the corresponding tests and text.
 
 ## Reproduce the animations
 
-To rebuild the animated SVGs and the static graph, run these commands in `Visualization` with Node.js 24 and Python 3.12. The [renderer](poster.cjs) uses the same module and theorem coordinates for both PNGs and the [vector PDF](../assets/readme/proof-graph.pdf). The phone layout adjusts the scale and wraps the labels.
+To rebuild the animated SVGs and the static graph, run these commands in `Visualization` with Node.js 24 and Python 3.12. The [renderer](poster.cjs) uses the same module and theorem coordinates for both PNGs and the [vector PDF](../docs/figures/proof-graph.pdf). The phone layout adjusts the scale and wraps the labels.
 
 ```sh
 npm install --no-save --no-package-lock playwright-core@1.62.1 sharp@0.35.5
@@ -190,7 +190,7 @@ For the films, run in this directory with Python 3.13, Node.js 24, Chromium and 
 python -m pip install -r ../Experiments/Figures/requirements.txt Pillow==12.0.0
 npm install --no-save --no-package-lock playwright-core@1.62.1
 npx playwright-core install chromium
-python ../Scripts/foundations.py
+python ../Verification/Scripts/foundations.py
 python ../Supplements/Atlas/paths.py
 python ../Experiments/Figures/overlap.py --check
 python verify.py

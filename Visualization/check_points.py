@@ -16,7 +16,7 @@ from xml.etree import ElementTree as ET
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-ART = ROOT / "assets" / "readme"
+ART = ROOT / "docs" / "figures"
 X = "{http://www.w3.org/1999/xlink}href"
 TOL = .001
 PALETTE = {"certified": "#d3ede8", "inconclusive": "#ffe8b7", "failed": "#754565"}

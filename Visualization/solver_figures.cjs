@@ -11,11 +11,11 @@ const plates = [
    'How overlap changes the number of sweeps',
    'The top panels show the local nodal errors after the first pair of solves with boundary data xy, mesh spacing 1/64 and overlap 1/4. The dashed cuts mark the transfer locations. Widths of 1/16, 1/8, 1/4 and 1/2 take 48, 25, 13 and 7 pairs to reach a maximum nodal error of 10⁻⁸ on each tested mesh. The lower right panel compares the discrete and continuous first-mode factors.',
    'Experiments/Figures/overlap.csv'],
-  ['assets/readme/trace-fields.svg', 'Interface reactions',
+  ['docs/figures/trace-fields.svg', 'Interface reactions',
    'Three reconstructions at the same interface update',
    'A global P1 solve on 4,096 triangles supplies the reference. The dashed vertical line marks the cut at x = 1. Each method recovers both interiors by finite elements after 27 updates. In panel (g), directly substituting the learned reaction leaves a maximum error of 0.0133. The guarded run reaches 1.04 × 10⁻⁸. The lower color scale has a display floor of 10⁻¹⁰. The profiles and reported maxima use the original values.',
-   'assets/readme/matched.csv   ·   fit 617'],
-  ['assets/readme/trace-loads.svg', 'Stopping tests',
+   'docs/figures/matched.csv   ·   fit 617'],
+  ['docs/figures/trace-loads.svg', 'Stopping tests',
    'A small trace step can leave a large field error',
    'Each row uses five fits on a fixed mesh. The first panel samples the maximum nodal error when the absolute Euclidean step first falls below 10⁻⁸. All 50 hits exceed 10⁻³ in error. The second panel gives the final FE residual as a percentage of the interface load norm. In the last panel each fraction counts FE fallbacks among all guarded updates. All guarded runs reach the residual bound, with 1,566 fallbacks in 1,739 updates.',
    'Experiments/TraceAudit/runs.csv   ·   fits 617–621'],
@@ -27,11 +27,11 @@ const plates = [
    'Local Newton calls with matched Picard corrections',
    'The fields and histories use one load at amplitude 0.65, fit 625 and tolerance parameter 0.075. Panel (c) gives errors in units of 10⁻⁸. Concentric markers show coincident histories. The bars total 96 runs per method and amplitude. Across all 288 cases, the constrained network saves 390 calls against two Picard steps and five against the unconstrained network with one Picard step. These counts exclude training and residual evaluation.',
    'Supplements/Atlas/nonlinear.csv   ·   suite C'],
-  ['assets/readme/tube-section.svg', 'Static quarter tube',
+  ['docs/figures/tube-section.svg', 'Static quarter tube',
    'Faster convergence of the learned interface map',
    'The reference ties both quadratic FE meshes at 15,741 interface locations. At z = 2 we compare the reference with the predicted inner field and the outer FE field recovered at the accelerated trace. The dashed arc marks the interface. Both color bars use units of 10⁻³. IQN-ILS reaches the prescribed defect tolerance in 24 updates, compared with 118 for fixed relaxation. At both exits the relative interface displacement error is approximately 2.09%. Each history uses the reference trace norm for normalization.',
-   'Supplements/Refinement/README.md   ·   assets/readme/tube_p2.csv'],
-  ['assets/readme/tube-balance.svg', 'Static quarter tube',
+   'Supplements/Refinement/README.md   ·   docs/figures/tube_p2.csv'],
+  ['docs/figures/tube-balance.svg', 'Static quarter tube',
    'Checking force balance without a global solution',
    'Here the trace defect uses the current trace norm. Two additional local Dirichlet solves supply the reactions at each sample. The imbalance is the norm of their sum divided by the sum of their norms. Between IQN-ILS updates 6 and 24, the trace defect drops by a factor of about 91,300 while the imbalance rises from 9.73% to 11.47%. The connecting segments join measured checkpoints.',
    'docs/TubeBalance.md   ·   four shared checkpoints'],
@@ -81,7 +81,7 @@ async function print() {
   }
   book.setTitle('Lean-DDM | Domain decomposition and interface solvers');
   book.setAuthor('Lean-DDM');
-  const target = path.join(root,'assets/readme/solver-figures.pdf');
+  const target = path.join(root,'docs/figures/solver-figures.pdf');
   const result = await book.save();
   if(process.argv.includes('--write')) fs.writeFileSync(target, result);
   console.log(book.getPageCount(),'pages,',result.length,'bytes');

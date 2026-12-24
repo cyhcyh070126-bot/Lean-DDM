@@ -136,9 +136,9 @@ for name, x in trials.items():
 
 ## Finite catalogue check
 
-[![The two correction bounds for all material and starting-trace combinations.](../assets/readme/material-catalogue.svg)](../assets/readme/material-catalogue.pdf?raw=1)
+[![The two correction bounds for all material and starting-trace combinations.](figures/material-catalogue.svg)](figures/material-catalogue.pdf?raw=1)
 
-[Cell-by-cell record](../Visualization/catalogue.csv) · [Vector drawing](../assets/readme/material-catalogue.pdf?raw=1) · [Exact calculations and plot](../Visualization/catalogue.py)
+[Cell-by-cell record](../Visualization/catalogue.csv) · [Vector drawing](figures/material-catalogue.pdf?raw=1) · [Exact calculations and plot](../Visualization/catalogue.py)
 
 The colors distinguish success established by the bound, success found only by evaluating the actual error, and failure of the actual error test. The numbers are upper bounds in units of $10^{-6}$ rounded up. FE starts at the nominal FE solution and Ref. starts at $a/q$. The CSV gives decimal approximations to 18 significant digits. Decisions and integer ceilings use exact fractions before conversion. Run `python Visualization/catalogue.py` from the root in the [experiment environment](../Experiments/ReactionBounds/README.md#reproduction). The script recalculates both endpoint solutions, checks the table and compares the SVG with a fresh render. The graphics comparison requires matching fonts and Matplotlib versions.
 

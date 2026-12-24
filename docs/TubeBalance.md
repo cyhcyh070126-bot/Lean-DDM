@@ -4,7 +4,7 @@
 
 In the static P2 test, a small displacement increment coexists with a large force imbalance. From update 6 to 24 with IQN-ILS, the relative trace defect decreased by a factor of about 91,300. Over the same interval the measured force imbalance **increased** from 9.73% to 11.47%. The norm of the unscaled imbalance increased too, from $8.44\times10^{-8}$ to $9.99\times10^{-8}$ in the model's force units.
 
-![Relative trace defect and force imbalance at the same four updates. The orange IQN trace defect drops from 0.00654 to 7.16e−8 while its force imbalance rises from 9.73 to 11.47 percent.](../assets/readme/tube-balance.svg)
+![Relative trace defect and force imbalance at the same four updates. The orange IQN trace defect drops from 0.00654 to 7.16e−8 while its force imbalance rises from 9.73 to 11.47 percent.](figures/tube-balance.svg)
 
 The aligned panels compare the same updates after the initial transient. The vertical axis in (a) is logarithmic. Panel (b) uses a linear percentage scale. Markers denote evaluations. The lines between evaluations guide the eye. The table includes the first update and the two later relaxation samples.
 
@@ -210,7 +210,7 @@ axes[0].annotate(r"$7.16\times10^{-8}$", (24, samples[8, 24][0]),
 fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", frameon=False,
            bbox_to_anchor=(.52, .014), ncol=2, columnspacing=3, handlelength=3.1)
 paper.finish(fig, data_colors=colors)
-out = Path("assets/readme/tube-balance.svg")
+out = Path("docs/figures/tube-balance.svg")
 fig.savefig(out, metadata={"Date": None})
 out.write_bytes(out.read_text(encoding="utf8").encode("utf8"))
 plt.close(fig)

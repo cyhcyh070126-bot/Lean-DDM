@@ -50,7 +50,6 @@ DDM/Transmission.lean,18,18,0,3,0
 DDM/Vector.lean,4,4,0,0,0
 DDM/VonNeumann.lean,19,19,2,3,0
 DDM/XZ.lean,22,22,1,1,0
-Proofs.md,539,0,0,36,503
 Supplements/Acceleration/README.md,74,0,0,0,74
 Supplements/Atlas/HistoryGuard.lean,7,0,0,0,7
 Supplements/Atlas/IncrementTest.lean,12,0,0,0,12
@@ -127,3 +126,4 @@ Supplements/SolverBridge/SearchSpace.lean,6,0,4,0,2
 Supplements/SolverBridge/VanishingDefect.lean,5,0,1,0,4
 Supplements/SolverBridge/VaryingTrace.lean,6,0,1,1,5
 Supplements/SolverBridge/WindowDN.lean,2,0,2,0,0
+docs/Proofs.md,539,0,0,36,503

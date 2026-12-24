@@ -11,7 +11,7 @@ import re
 import sys
 
 root = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(root / "Scripts"))
+sys.path.insert(0, str(root / "Verification/Scripts"))
 from bibliography import pattern, publication_fields
 from check_readme import markdown_files, read
 

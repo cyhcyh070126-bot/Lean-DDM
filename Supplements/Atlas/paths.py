@@ -28,7 +28,7 @@ def location(k):
     src = modules[d["module"]]
     pos = int(src["offset"])
     if d["module"] == "GridPatches":
-        assert src["source"] == "Proofs.md"
+        assert src["source"] == "docs/Proofs.md"
     line = int(d["module_line"] or 1) + pos
     return src["source"] + "#L" + str(line)
 
@@ -174,7 +174,7 @@ def rendered():
              "[Mathematical guide](README.md) · [Variable sweeps](VariableSweep.md) · [Krylov transfer](Transfer.md) · [Dependency table](dependencies.csv)", "",
              "Read left to right, from prerequisite to result. Each arrow records a constant used in the next declaration's body. "
              "Breadth-first search selects one shortest path per query. For generated constants without a source range, the link in parentheses opens the enclosing declaration when identifiable or the module start. "
-             "The `GridPatches` links open the original `Patches` block in [the proof companion](../../Proofs.md).", ""]
+             "The `GridPatches` links open the original `Patches` block in [the proof companion](../../docs/Proofs.md).", ""]
     for title, cases in queries.items():
         lines.extend(["## "+title,""])
         for target, start in cases:

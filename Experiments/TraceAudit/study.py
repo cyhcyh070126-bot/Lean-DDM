@@ -158,7 +158,7 @@ def check_original(method, seed, hist, saved):
 
 def table():
     D, modal, F, cases = reference()
-    with (HERE.parents[1] / "assets/readme/matched.csv").open(encoding="utf8", newline="") as f:
+    with (HERE.parents[1] / "docs/figures/matched.csv").open(encoding="utf8", newline="") as f:
         records = list(csv.DictReader(f))
     saved = {(r["method"], r["seed"], int(r["update"])): r for r in records}
     assert len(records) == len(saved) == 504

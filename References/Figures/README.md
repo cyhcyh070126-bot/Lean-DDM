@@ -9,7 +9,7 @@ The panels use prescribed mathematical examples. They contain no fitted network,
 <p align="center">
   <a href="increments.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/increments-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/increments-mobile.svg">
       <img src="increments.svg" alt="The trace error stays at one as field increments shrink. The residual coefficient approaches a ceiling as the curvature penalty grows.">
     </picture>
   </a>
@@ -24,7 +24,7 @@ The panels use prescribed mathematical examples. They contain no fitted network,
 <p align="center">
   <a href="transmission.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/transmission-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/transmission-mobile.svg">
       <img src="transmission.svg" alt="With exact reflections the two curves meet at the minimum at four. With a defect budget on the first mode the minimum moves to two, and four can amplify an error.">
     </picture>
   </a>
@@ -43,7 +43,7 @@ Q_i(p)=\left(\left|\frac{p-t_i}{p+t_i}\right|+\varepsilon_i\right)^2,\qquad (t_1
 <p align="center">
   <a href="sampling.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/sampling-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/sampling-mobile.svg">
       <img src="sampling.svg" alt="Power estimates approach 0.6 despite transient growth. Two coordinate probes can report less than one for a rank-one operator whose true norm is 1.2.">
     </picture>
   </a>
@@ -66,7 +66,7 @@ The series labeled *Weighted mean* uses weights proportional to $\exp(a_k)$ for 
 <p align="center">
   <a href="parallel.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/parallel-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/parallel-mobile.svg">
       <img src="parallel.svg" alt="Starting from a symmetric mode, each parallel update halves the error twice. Counting a pair as a single update would predict four halvings.">
     </picture>
   </a>
@@ -81,7 +81,7 @@ The series labeled *Weighted mean* uses weights proportional to $\exp(a_k)$ for 
 <p align="center">
   <a href="weighted.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/weighted-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/weighted-mobile.svg">
       <img src="weighted.svg" alt="Both computed norms reach one at a residual allowance of 0.4. The row estimates bound the computed curves below that endpoint.">
     </picture>
   </a>
@@ -102,7 +102,7 @@ The updated rows satisfy $(Ay)_i=\epsilon x_i$ for $y=L_J x$. Each computed fact
 <p align="center">
   <a href="newton.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/newton-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/newton-mobile.svg">
       <img src="newton.svg" alt="Two linear residuals cross at zero state and have different roots. Oppositely signed linear residuals separate the next states even with equal derivatives.">
     </picture>
   </a>
@@ -117,7 +117,7 @@ The updated rows satisfy $(Ay)_i=\epsilon x_i$ for $y=L_J x$. Each computed fact
 <p align="center">
   <a href="unpaired.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/unpaired-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/unpaired-mobile.svg">
       <img src="unpaired.svg" alt="The best common impedance for the two aligned modes is four. Substituting the pair one and sixteen moves the optimum to 8.5 and gives a factor of 2.4 at four.">
     </picture>
   </a>
@@ -132,7 +132,7 @@ The pair $(f,g)$ denotes the two eigenvalues **on the same mode**. Each curve sh
 <p align="center">
   <a href="retained.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/retained-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/retained-mobile.svg">
       <img src="retained.svg" alt="The first pair of updates agrees with the trace factor only at selected sites. After one reconstruction the scaled and unscaled profiles coincide.">
     </picture>
   </a>
@@ -155,7 +155,7 @@ The vertical guides mark the exchanged sites. **(a)** compares the initial error
 <p align="center">
   <a href="cuts.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/cuts-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/cuts-mobile.svg">
       <img src="cuts.svg" alt="Left peaks rise and right peaks fall. Rings mark cuts 3 and 4 in the first example and 1 and 2 in the second.">
     </picture>
   </a>

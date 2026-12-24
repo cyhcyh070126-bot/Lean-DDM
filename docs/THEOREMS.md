@@ -137,8 +137,8 @@ Verify invariance and completeness separately. Derivative estimates require prec
 
 The [source and code index](../References/ClassicIndex.md) lists 74 verified groups. Two complete derivations are particularly useful.
 
-- **OV-Rectangle**. [Boundary data and alternating solves](../Blueprint/Rectangle.md) construct the iteration and prove uniform convergence for continuous, corner-compatible boundary data and a compatible initial trace. An exact mode exhibits premature stopping and supplies the necessary direction as the overlap shrinks. An estimate for arbitrary admissible data proves sufficiency.
-- **NO-Flux**. [Two-material transmission](../Blueprint/Layers.md) derives $1-\omega(1+k_L(L-c)/(k_R c))$ from continuous subproblems and weighted flux. The proof includes uniqueness of the solution pair, the exact relaxation interval, convergence of both fields and a counterexample to half relaxation.
+- **OV-Rectangle**. [Boundary data and alternating solves](Blueprint/Rectangle.md) construct the iteration and prove uniform convergence for continuous, corner-compatible boundary data and a compatible initial trace. An exact mode exhibits premature stopping and supplies the necessary direction as the overlap shrinks. An estimate for arbitrary admissible data proves sufficiency.
+- **NO-Flux**. [Two-material transmission](Blueprint/Layers.md) derives $1-\omega(1+k_L(L-c)/(k_R c))$ from continuous subproblems and weighted flux. The proof includes uniqueness of the solution pair, the exact relaxation interval, convergence of both fields and a counterexample to half relaxation.
 
 ### Extensions of the classical proofs
 

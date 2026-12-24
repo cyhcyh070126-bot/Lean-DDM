@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Real.Sqrt
 
 @[expose] public section
 /-! Exact Xu–Zikatanov identity via a recursive splitting cost.
-See Blueprint/XZ.md. The order in a list is the order of correction. -/
+See docs/Blueprint/XZ.md. The order in a list is the order of correction. -/
 open DDM.Projection DDM.Many DDM.Cyclic
 noncomputable section
 namespace DDM.XZ

@@ -101,7 +101,7 @@ Then $LT=1$, $MS=I_2$, and $TL+SM=I_3$. The constraints are independent. The pri
 <p align="center">
   <a href="spectra.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/spectra-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/spectra-mobile.svg">
       <img src="spectra.svg" alt="Eigenvalues as the stiffness ratio varies and as the dual lift departs from complementarity">
     </picture>
   </a>
@@ -125,7 +125,7 @@ In (a), at each integer stiffness ratio from 1 through 32 the primal characteris
 <p align="center">
   <a href="grounding.svg">
     <picture>
-      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../assets/readme/grounding-mobile.svg">
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/grounding-mobile.svg">
       <img src="grounding.svg" alt="Graph distance to pinned vertices on a grounded patch and with a disconnected twelve-site block">
     </picture>
   </a>

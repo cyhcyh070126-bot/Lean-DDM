@@ -12,7 +12,7 @@ const {pathToFileURL} = require('node:url');
     await p.goto(pathToFileURL(path.resolve('proof-graph.html')).href);
     for (const small of [false, true]) {
       const name = 'proof-graph'+(small?'-mobile':'')+'.svg';
-      const svg = fs.readFileSync(path.resolve('../assets/readme',name),'utf8');
+      const svg = fs.readFileSync(path.resolve('../docs/figures',name),'utf8');
       const summary = await p.evaluate(({small,svg}) => {
         const must = (ok,msg) => { if(!ok) throw Error(msg) };
         const doc = new DOMParser().parseFromString(svg,'image/svg+xml');
