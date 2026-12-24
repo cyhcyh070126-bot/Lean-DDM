@@ -63,6 +63,10 @@ def verify_book():
     # CI needs no PDF package to notice a stale printed plate or a changed book.
     rows = (HERE / "plates.txt").read_text(encoding="utf8").splitlines()
     plates = [line.split("|") for line in rows if line and not line.startswith("#")]
+    counts = json.loads((HERE / "manifest.json").read_bytes())["counts"]
+    caption = next(row[2] for row in plates if row[0] == "docs/figures/proof-graph.png")
+    for field, label in (("nodes", "modules"), ("snippets", "source locations")):
+        assert f"{counts[field]:,} {label}" in caption, f"Stale graph caption for {label}"
     paths = {row[0] for row in plates} | {row[4].split("@")[0] for row in plates if len(row) > 4 and row[4]}
     digest = hashlib.sha256((HERE / "plates.txt").read_bytes().replace(b"\r\n", b"\n"))
     for path in sorted(paths):

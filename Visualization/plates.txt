@@ -1,5 +1,5 @@
 # Proof maps
-docs/figures/proof-graph.png|The path from Schur elimination to history search|The dark path follows one chain across the 218 modules. The 2,619 fine points mark source locations.|Visualization/README.md#reading-the-graph|docs/figures/proof-graph.pdf
+docs/figures/proof-graph.png|The path from Schur elimination to history search|The graph contains 218 modules and 2,657 source locations. The dark path traces one chain of dependencies.|Visualization/README.md#reading-the-graph|docs/figures/proof-graph.pdf
 Visualization/schwarz.svg|Schwarz methods and their dependencies|Large points represent modules. The fine branches group theorem locations by the module that contains them.|Visualization/README.md#counting-the-theorem-points
 Visualization/Website/atlas.svg|Imports in the original core|Each link records an import among the original 51 modules. This view gives the structure of that smaller library.|docs/GRAPH_SPEC.md
 References/Figures/weighted_proof.svg|Weighted Schwarz proof dependencies|The 19 theorems share 21 direct references. Each arrow points from a prerequisite to a proof that uses it.|References/Figures/README.md#a-route-through-the-proofs|References/Figures/weighted_proof.pdf

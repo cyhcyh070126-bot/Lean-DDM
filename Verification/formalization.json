@@ -1,7 +1,7 @@
 {
   "project": "Lean-DDM",
   "scope": "classical track",
-  "commit": "010bcca1b74e1dcb2d54e64a4f1cbbd77e313d0d",
+  "commit": "05b5aeea32e25113237e010a1a7c97e9f6b8984f",
   "sources": "../References/reading.json",
   "mapping": [
     {
