@@ -16,7 +16,7 @@ import pymupdf as pdf
 ROOT = Path(__file__).resolve().parents[1]
 LIST = ROOT / "Visualization/plates.txt"
 TARGET = ROOT / "docs/FigureBook.pdf"
-REV = "85a0328cbb8545d8cc4cde7fdc9b37c35961096a"
+REV = "a157983b7c230c6d176c6673d0279c1e74d1cff8"
 HOME = "https://github.com/cyhcyh070126-bot/Lean-DDM"
 W, M = 960, 45
 BLACK, TEAL, INK = (0, 0, 0), (0, .34, .39), (.16, .24, .29)
@@ -151,7 +151,7 @@ def contents(page, rows, groups):
             link(page, pdf.Rect(x, y-16, x+412, y+4), i+1)
         assert y < page.rect.height - 70
     rule(page, page.rect.height - 56)
-    label(page, M, page.rect.height - 29, "Plates 67–90 cover vertex constraints, trace recovery, spectral bounds and optimal averaging weights.", 15, INK)
+    label(page, M, page.rect.height - 29, "Plates 67–92 cover vertex constraints, trace recovery, BDDC weights and simultaneous matrix tests.", 15, INK)
 
 
 def build(rows, digest):
