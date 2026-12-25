@@ -145,7 +145,7 @@ At $w=0$ the optimum is $2/3$ with condition number $10/9$. At $w=4$ it is $1/2$
   <a href="conductance.svg">
     <picture>
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/conductance-mobile.svg">
-      <img src="conductance.svg" width="1080" alt="The best scalar changes with the hidden conductance. One common weight loses at most 6.58 percent in this family.">
+      <img src="conductance.svg" width="1080" alt="The best scalar changes with the hidden conductance. The best common weight has a worst loss of approximately 6.58 percent.">
     </picture>
   </a>
 </p>
