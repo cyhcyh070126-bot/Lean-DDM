@@ -5938,6 +5938,290 @@ theorem fixed_active_iff {h x y : ℝ} (hn : x ≠ 0 ∨ y ≠ 0) :
       rw [eq]
       linarith only [he]
 
+/-! Location of the peak at finite width. The parameter k is 1/(4h). -/
+
+def peakNumerator (k t : ℝ) := t*(1-t)^2*(8-17*(k*t))
+def profileSlopeCost (r : ℝ) := 225+272*r-289*r^2
+def profileStationary (k t : ℝ) :=
+  (1-3*t)*(8-17*(k*t))*faceDen 1 (k*t) - k*t*(1-t)*profileSlopeCost (k*t)
+
+theorem small_ratio_bounds {r : ℝ} (hr : r ∈ Set.Icc (0:ℝ) (1/4)) :
+    3 ≤ 8-17*r ∧ 16 ≤ faceDen 1 r ∧ 0 < profileSlopeCost r ∧ profileSlopeCost r ≤ 293 := by
+  unfold faceDen profileSlopeCost
+  have h := mul_nonneg hr.1 (sub_nonneg.mpr hr.2)
+  refine ⟨by linarith [hr.2],by nlinarith [sq_nonneg (17*r-4)],?_,?_⟩
+  · nlinarith [hr.1]
+  · nlinarith [hr.2]
+
+theorem scaled_range {k t : ℝ} (hk : k ∈ Set.Ioc (0:ℝ) (1/4))
+    (ht : t ∈ Set.Icc (0:ℝ) 1) : k*t ∈ Set.Icc (0:ℝ) (1/4) :=
+  ⟨mul_nonneg hk.1.le ht.1,(mul_le_of_le_one_right hk.1.le ht.2).trans hk.2⟩
+
+theorem finite_peak_root {k : ℝ} (hk : k ∈ Set.Ioc (0:ℝ) (1/4)) :
+    ∃ u ∈ Set.Ioo (0:ℝ) (1/3), profileStationary k u = 0 := by
+  have lo : 0 < profileStationary k 0 := by
+    norm_num [profileStationary,faceDen]
+  have hi : profileStationary k (1/3) < 0 := by
+    have hp := (small_ratio_bounds (scaled_range hk
+      (show (1:ℝ)/3 ∈ Set.Icc (0:ℝ) 1 from ⟨by norm_num,by norm_num⟩))).2.2.1
+    have hz := hk.1
+    rw [profileStationary,show (1:ℝ)-3*(1/3)=0 by norm_num,zero_mul,zero_mul,zero_sub]
+    exact neg_neg_of_pos (mul_pos (mul_pos (by positivity) (by norm_num)) hp)
+  have hc : Continuous (profileStationary k) := by
+    unfold profileStationary profileSlopeCost faceDen
+    fun_prop
+  obtain ⟨u,hu,he⟩ := intermediate_value_Icc' (by norm_num : (0:ℝ) ≤ 1/3)
+    hc.continuousOn (Set.mem_Icc.mpr ⟨hi.le,lo.le⟩)
+  refine ⟨u,⟨hu.1.lt_of_ne ?_,hu.2.lt_of_ne ?_⟩,he⟩
+  · rintro rfl
+    exact lo.ne he.symm
+  · intro eq
+    exact hi.ne (eq ▸ he)
+
+def peakSlack (k u t : ℝ) :=
+  17*k^2*peakNumerator k u + faceDen 1 (k*u) *
+    (16-8*(t+2*u)+17*k*((t+u-1)^2+2*u^2-2*u))
+
+theorem peak_cross (k u t : ℝ) :
+    peakNumerator k u * faceDen 1 (k*t) - peakNumerator k t * faceDen 1 (k*u) =
+    (t-u)^2 * peakSlack k u t - (t-u)*(1-u)*profileStationary k u := by
+  unfold peakSlack peakNumerator profileStationary profileSlopeCost faceDen
+  ring
+
+theorem peak_slack_pos {k u t : ℝ} (hk : k ∈ Set.Ioc (0:ℝ) (1/4))
+    (hu : u ∈ Set.Ioo (0:ℝ) (1/3)) (ht : t ≤ 1) : 0 < peakSlack k u t := by
+  have hf := (small_ratio_bounds (scaled_range hk
+    (show u ∈ Set.Icc (0:ℝ) 1 from ⟨hu.1.le,by linarith [hu.2]⟩))).1
+  have hn : 0 ≤ peakNumerator k u :=
+    mul_nonneg (mul_nonneg hu.1.le (sq_nonneg _)) (by linarith)
+  have he : 0 ≤ (t+u-1)^2+2*u^2-2*u+1/2 := by
+    nlinarith [sq_nonneg (t+u-1),sq_nonneg (u-1/2)]
+  unfold peakSlack
+  apply add_pos_of_nonneg_of_pos (mul_nonneg (by positivity) hn)
+  apply mul_pos (faceDen_positive _)
+  linarith only [mul_nonneg hk.1.le he,hk.2,ht,hu.2]
+
+theorem inverse_width {h : ℝ} (hh : 1 ≤ h) :
+    1/(4*h) ∈ Set.Ioc (0:ℝ) (1/4) := by
+  have hp : 0 < 4*h := by linarith
+  exact ⟨div_pos zero_lt_one hp,(div_le_iff₀ hp).mpr (by linarith)⟩
+
+theorem finite_profile_eq {h t : ℝ} (hh : 1 ≤ h) (ht : t ∈ Set.Icc (0:ℝ) 1) :
+    scaledDifference h t * (68*faceDen 1 (1/(4*h)*t)) = 7*peakNumerator (1/(4*h)) t := by
+  have e := profile_all (show 1/4 ≤ h by linarith) ht
+  rw [show t/(4*h) = 1/(4*h)*t by ring] at e
+  unfold peakNumerator
+  linarith only [e]
+
+theorem finite_strict_peak {h u : ℝ} (hh : 1 ≤ h) (hu : u ∈ Set.Ioo (0:ℝ) (1/3))
+    (he : profileStationary (1/(4*h)) u = 0)
+    {t : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1) (hne : t ≠ u) :
+    scaledDifference h t < scaledDifference h u := by
+  let k := 1/(4*h)
+  have hp := peak_cross k u t
+  rw [show profileStationary k u = 0 from he,mul_zero,sub_zero] at hp
+  have hr := mul_pos (sq_pos_of_ne_zero (sub_ne_zero.mpr hne))
+    (peak_slack_pos (inverse_width hh) hu ht.2)
+  have hv := finite_profile_eq hh (show u ∈ Set.Icc (0:ℝ) 1 from ⟨hu.1.le,by linarith [hu.2]⟩)
+  have hw := finite_profile_eq hh ht
+  apply lt_of_mul_lt_mul_right _ (mul_pos (faceDen_positive (k*t)) (faceDen_positive (k*u))).le
+  dsimp [k] at hp ⊢
+  linarith only [hp,hr,congrArg (fun x => x*faceDen 1 (1/(4*h)*t)) hv,
+    congrArg (fun x => x*faceDen 1 (1/(4*h)*u)) hw]
+
+def profileMaximizer (h u : ℝ) : Prop :=
+  u ∈ Set.Icc (0:ℝ) 1 ∧ ∀ t ∈ Set.Icc (0:ℝ) 1, scaledDifference h t ≤ scaledDifference h u
+
+theorem finite_peak_characterization {h : ℝ} (hh : 1 ≤ h) :
+    (∃! u, profileMaximizer h u) ∧
+    ∀ u, profileMaximizer h u ↔
+      u ∈ Set.Ioo (0:ℝ) (1/3) ∧ profileStationary (1/(4*h)) u = 0 := by
+  obtain ⟨u,hu,he⟩ := finite_peak_root (inverse_width hh)
+  have hm : profileMaximizer h u := by
+    refine ⟨⟨hu.1.le,by linarith [hu.2]⟩,?_⟩
+    intro t ht
+    rcases eq_or_ne t u with rfl|hne
+    · exact le_rfl
+    · exact (finite_strict_peak hh hu he ht hne).le
+  have unique : ∀ t, profileMaximizer h t → t = u := by
+    intro t ht
+    exact Classical.byContradiction fun hn => (finite_strict_peak hh hu he ht.1 hn).not_ge (ht.2 _ hm.1)
+  refine ⟨⟨u,hm,unique⟩,?_⟩
+  intro t
+  constructor
+  · intro ht
+    rw [unique t ht]
+    exact ⟨hu,he⟩
+  · rintro ⟨ht,et⟩
+    by_cases eq : u = t
+    · exact eq ▸ hm
+    exact False.elim ((finite_strict_peak hh ht et hm.1 eq).not_ge
+      (hm.2 t ⟨ht.1.le,by linarith [ht.2]⟩))
+
+def displacementLaw (u r : ℝ) :=
+  u*(1-u)*profileSlopeCost r / (12*(8-17*r)*faceDen 1 r)
+
+theorem peak_displacement {h u : ℝ} (hh : 1 ≤ h) (hm : profileMaximizer h u) :
+    h*(1/3-u) = displacementLaw u (1/(4*h)*u) ∧
+    0 < 1/3-u ∧ 1/3-u ≤ 1/h := by
+  obtain ⟨hu,he⟩ := ((finite_peak_characterization hh).2 u).mp hm
+  let r := 1/(4*h)*u
+  obtain ⟨ha,hb,_,hc⟩ := small_ratio_bounds (scaled_range (inverse_width hh) hm.1)
+  have hp : 0 < h := by linarith
+  have hr : 4*h*r = u := by unfold r; field_simp
+  have hd : 576 ≤ 12*(8-17*r)*faceDen 1 r := by
+    dsimp [r]
+    nlinarith [mul_nonneg (sub_nonneg.mpr ha) (sub_nonneg.mpr hb)]
+  have heq : h*(1/3-u) = displacementLaw u r := by
+    unfold displacementLaw
+    apply (eq_div_iff (show 12*(8-17*r)*faceDen 1 r ≠ 0 by linarith)).mpr
+    change (1-3*u)*(8-17*r)*faceDen 1 r - r*(1-u)*profileSlopeCost r = 0 at he
+    linear_combination 4*h*he + (1-u)*profileSlopeCost r*hr
+  refine ⟨heq,sub_pos.mpr hu.2,?_⟩
+  rw [le_div_iff₀ hp,mul_comm,heq,displacementLaw]
+  apply (div_le_iff₀ (by linarith : 0 < 12*(8-17*r)*faceDen 1 r)).mpr
+  have hl : 0 ≤ u*(1-u) := mul_nonneg hu.1.le (sub_nonneg.mpr hm.1.2)
+  have ht : u*(1-u) ≤ 1 := by nlinarith [sq_nonneg (u-1/2)]
+  have hv := mul_le_mul_of_nonneg_left hc hl
+  dsimp [r] at hd ⊢
+  linarith only [hd,ht,hv]
+
+open Filter Topology in
+theorem finite_peak_limit (u : ℝ → ℝ) (hu : ∀ h ≥ 1, profileMaximizer h (u h)) :
+    Tendsto u atTop (𝓝 (1/3)) ∧
+    Tendsto (fun h => h*(1/3-u h)) atTop (𝓝 (25/816)) := by
+  have hz : Tendsto (fun h : ℝ => 1/h) atTop (𝓝 0) := by
+    simpa [one_div] using (tendsto_inv_atTop_zero : Tendsto (fun h : ℝ => h⁻¹) atTop (𝓝 0))
+  have hd : Tendsto (fun h : ℝ => (1:ℝ)/3 - 1/h) atTop (𝓝 (1/3)) := by
+    simpa using (tendsto_const_nhds (x := (1:ℝ)/3)).sub hz
+  have hm : Tendsto u atTop (𝓝 (1/3)) := by
+    apply tendsto_of_tendsto_of_tendsto_of_le_of_le' hd tendsto_const_nhds
+    · filter_upwards [eventually_ge_atTop 1] with h hh
+      linarith only [(peak_displacement hh (hu h hh)).2.2]
+    · filter_upwards [eventually_ge_atTop 1] with h hh
+      linarith only [(peak_displacement hh (hu h hh)).2.1]
+  have hr : Tendsto (fun h : ℝ => 1/(4*h)*u h) atTop (𝓝 0) := by
+    simpa [one_div,mul_inv_rev,mul_comm,mul_left_comm,mul_assoc] using
+      ((hz.mul_const ((4:ℝ)⁻¹)).mul hm)
+  have hc : Tendsto (fun h => displacementLaw (u h) (1/(4*h)*u h)) atTop
+      (𝓝 (displacementLaw (1/3) 0)) := by
+    have c (x : ℝ) := tendsto_const_nhds (x := x) (f := (atTop : Filter ℝ))
+    have hn := (hm.mul ((c 1).sub hm)).mul
+      (((c 225).add ((c 272).mul hr)).sub ((c 289).mul (hr.pow 2)))
+    have hd' := ((c 12).mul ((c 8).sub ((c 17).mul hr))).mul
+      (((c 17).mul (((c 1).pow 2).add (hr.pow 2))).sub (((c 8).mul (c 1)).mul hr))
+    exact hn.div hd' (by norm_num [faceDen])
+  have hv : displacementLaw (1/3) 0 = 25/816 := by
+    norm_num [displacementLaw,profileSlopeCost,faceDen]
+  refine ⟨hm,?_⟩
+  rw [← hv]
+  apply hc.congr'
+  filter_upwards [eventually_ge_atTop 1] with h hh
+  exact (peak_displacement hh (hu h hh)).1.symm
+
+def peakFactor (r : ℝ) := (8-17*r)*faceDen 1 r
+
+theorem factor_order {r s : ℝ} (hr : 0 ≤ r) (hs : s ≤ 1/4) (he : r < s) :
+    peakFactor s < peakFactor r ∧ profileSlopeCost r < profileSlopeCost s := by
+  have hs0 : 0 ≤ s := hr.trans he.le
+  have e : peakFactor r - peakFactor s =
+      (s-r)*(353-272*(s+r)+289*(r^2+r*s+s^2)) := by
+    unfold peakFactor faceDen
+    ring
+  have f : profileSlopeCost s - profileSlopeCost r = (s-r)*(272-289*(s+r)) := by
+    unfold profileSlopeCost
+    ring
+  rw [← sub_pos,← sub_pos (b := profileSlopeCost r),e,f]
+  exact ⟨mul_pos (sub_pos.mpr he) (by nlinarith [mul_nonneg hr hs0]),
+    mul_pos (sub_pos.mpr he) (by linarith)⟩
+
+theorem finite_peak_moves {h j u v : ℝ} (hh : 1 ≤ h) (hj : h < j)
+    (hu : profileMaximizer h u) (hv : profileMaximizer j v) :
+    u < v := by
+  obtain ⟨ht,et⟩ := ((finite_peak_characterization hh).2 _).mp hu
+  obtain ⟨hw,ew⟩ := ((finite_peak_characterization (hh.trans hj.le)).2 _).mp hv
+  by_contra! hle
+  let r := 1/(4*j)*v
+  let s := 1/(4*h)*u
+  have hr : 0 < r := mul_pos (inverse_width (hh.trans hj.le)).1 hw.1
+  have hs := scaled_range (inverse_width hh) hu.1
+  have hq : r < s := by
+    exact (mul_lt_mul_of_pos_right (one_div_lt_one_div_of_lt
+      (show 0 < 4*h by linarith) (show 4*h < 4*j by linarith)) hw.1).trans_le
+      (mul_le_mul_of_nonneg_left hle (inverse_width hh).1.le)
+  obtain ⟨hA,hK⟩ := factor_order hr.le hs.2 hq
+  obtain ⟨ha,hb,_,_⟩ := small_ratio_bounds hs
+  have hp : 0 < peakFactor s := mul_pos (by dsimp [s]; linarith) (faceDen_positive _)
+  have hn := (small_ratio_bounds ⟨hr.le,hq.le.trans hs.2⟩).2.2.1
+  have lhs : (1-3*u)*peakFactor s < (1-3*v)*peakFactor r :=
+    (mul_le_mul_of_nonneg_right (by linarith : 1-3*u ≤ 1-3*v) hp.le).trans_lt
+      (mul_lt_mul_of_pos_left hA (by linarith [hw.2]))
+  have rhs : r*(1-v)*profileSlopeCost r < s*(1-u)*profileSlopeCost s := by
+    have e : r*(1-v) ≤ s*(1-u) := by
+      have p : v*(1-v) ≤ u*(1-u) := by
+        nlinarith [mul_nonneg (sub_nonneg.mpr hle) (show 0 ≤ 1-u-v by linarith [ht.2,hw.2])]
+      dsimp [r,s]
+      rw [mul_assoc,mul_assoc]
+      exact mul_le_mul (one_div_le_one_div_of_le (by linarith) (by linarith))
+        p (mul_nonneg hw.1.le (by linarith [hw.2])) (inverse_width hh).1.le
+    exact (mul_le_mul_of_nonneg_right e hn.le).trans_lt
+      (mul_lt_mul_of_pos_left hK (mul_pos (hr.trans hq) (by linarith [ht.2])))
+  change (1-3*u)*(8-17*s)*faceDen 1 s - s*(1-u)*profileSlopeCost s = 0 at et
+  change (1-3*v)*(8-17*r)*faceDen 1 r - r*(1-v)*profileSlopeCost r = 0 at ew
+  unfold peakFactor at lhs
+  linarith only [et,ew,lhs,rhs]
+
+/-- Exact remainder after the first displacement term. -/
+theorem displacement_remainder {h u : ℝ} (hh : 1 ≤ h) (hm : profileMaximizer h u) :
+    3264*h*(h*(1/3-u)-25/816) =
+    4*(h*(1/3-u))*(642*u-75) + u^3*(272-289*(1/(4*h)*u)) := by
+  have he := (((finite_peak_characterization hh).2 u).mp hm).2
+  have hp : 0 < h := by linarith
+  unfold profileStationary profileSlopeCost faceDen at he
+  linear_combination (norm := (field_simp; ring)) 8*h^2*he
+
+theorem scaled_shift_above {h u : ℝ} (hh : 1 ≤ h) (hm : profileMaximizer h u) :
+    25/816 < h*(1/3-u) := by
+  obtain ⟨e,hp,_⟩ := peak_displacement hh hm
+  obtain ⟨ha,hb,_,hc⟩ := small_ratio_bounds (scaled_range (inverse_width hh) hm.1)
+  have hd : 576 ≤ 12*(8-17*(1/(4*h)*u))*faceDen 1 (1/(4*h)*u) := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr ha) (sub_nonneg.mpr hb)]
+  have hi : 0 < h := by linarith
+  have hu := (((finite_peak_characterization hh).2 u).mp hm).1.1
+  have hs : h*(1/3-u) ≤ 1/6 := by
+    rw [e,displacementLaw]
+    apply (div_le_iff₀ (by linarith)).mpr
+    have hx : u*(1-u) ≤ 1/4 := by nlinarith [sq_nonneg (u-1/2)]
+    have hy := mul_le_mul_of_nonneg_left hc
+      (mul_nonneg hu.le (sub_nonneg.mpr hm.1.2))
+    linarith only [hx,hy,hd]
+  have hv : 0 < 642*u-75 := by nlinarith [mul_le_mul_of_nonneg_right hh hp.le]
+  have ht := (scaled_range (inverse_width hh) hm.1).2
+  apply sub_pos.mp
+  apply pos_of_mul_pos_right _ (show 0 ≤ 3264*h by positivity)
+  rw [displacement_remainder hh hm]
+  exact add_pos (mul_pos (by positivity) hv)
+    (mul_pos (pow_pos hu _) (by linarith only [ht]))
+
+open Filter Topology in
+theorem second_shift_limit (u : ℝ → ℝ) (hu : ∀ h ≥ 1, profileMaximizer h (u h)) :
+    Tendsto (fun h => h*(h*(1/3-u h)-25/816)) atTop (𝓝 (49771/5992704)) := by
+  obtain ⟨hm,hs⟩ := finite_peak_limit u hu
+  have hz : Tendsto (fun h : ℝ => 1/h) atTop (𝓝 0) := by
+    simpa [one_div] using (tendsto_inv_atTop_zero : Tendsto (fun h : ℝ => h⁻¹) atTop (𝓝 0))
+  have hr : Tendsto (fun h : ℝ => 1/(4*h)*u h) atTop (𝓝 0) := by
+    simpa [one_div,mul_inv_rev,mul_comm,mul_left_comm,mul_assoc] using
+      ((hz.mul_const ((4:ℝ)⁻¹)).mul hm)
+  have c (x : ℝ) := tendsto_const_nhds (x := x) (f := (atTop : Filter ℝ))
+  have a := ((c 4).mul hs).mul (((c 642).mul hm).sub (c 75))
+  have b := (hm.pow 3).mul ((c 272).sub ((c 289).mul hr))
+  have v := (a.add b).div_const 3264
+  rw [show (49771:ℝ)/5992704 =
+    (4*(25/816)*(642*(1/3)-75)+(1/3)^3*(272-289*0))/3264 by norm_num]
+  apply v.congr'
+  filter_upwards [eventually_ge_atTop 1] with h hh
+  linarith only [displacement_remainder hh (hu h hh)]
+
 end TwoWeights
 
 end DualPrimal
@@ -6168,3 +6452,20 @@ run_cmd do
 #print axioms DualPrimal.soft_residual
 #print axioms DualPrimal.filter_identity
 #print axioms DualPrimal.fixed_active_iff
+
+#print axioms DualPrimal.small_ratio_bounds
+#print axioms DualPrimal.scaled_range
+#print axioms DualPrimal.finite_peak_root
+#print axioms DualPrimal.peak_cross
+#print axioms DualPrimal.peak_slack_pos
+#print axioms DualPrimal.inverse_width
+#print axioms DualPrimal.finite_profile_eq
+#print axioms DualPrimal.finite_strict_peak
+#print axioms DualPrimal.finite_peak_characterization
+#print axioms DualPrimal.peak_displacement
+#print axioms DualPrimal.finite_peak_limit
+#print axioms DualPrimal.factor_order
+#print axioms DualPrimal.finite_peak_moves
+#print axioms DualPrimal.displacement_remainder
+#print axioms DualPrimal.scaled_shift_above
+#print axioms DualPrimal.second_shift_limit
