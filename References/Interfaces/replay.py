@@ -22,9 +22,20 @@ def inventory(code, graph):
             name = prefix + text.split()[1]
             named[name] = line
     records = {r["declaration"]: r for r in csv.DictReader(io.StringIO(graph))}
-    assert len(named) == 220 and named.keys() <= records.keys()
+    assert len(named) == 248 and named.keys() <= records.keys()
     edges = {k: set(records[k]["body_inputs"].split()) & named.keys() for k in named}
     for target, required in {
+        "twin_common_deluxe": ("same_blocks",),
+        "twin_deluxe": ("optimal_twin_value","deluxe_minimum","twin_equal_value","half_against_matrix"),
+        "minimax_matrices": ("half_against_matrix","minimax_completions","against_scalars"),
+        "half_against_matrix": ("price_envelope","scalar_to_matrix_ratio"),
+        "scalar_to_matrix_ratio": ("face_top_stable","scalar_from_matrix","mode_bounds"),
+        "deluxe_minimum": ("face_peak","face_top_stable","deluxe_stable"),
+        "face_peak": ("stable_peak","face_unit"),
+        "deluxe_stable": ("faceAverage_criterion","deluxe_identity"),
+        "deluxe_identity": ("parallel_identity",),
+        "minimax_completions": ("half_spectrum","guarantee_on_twins","price_lower"),
+        "half_spectrum": ("spectrum_iff_jumps","half_bound"),
         "spectral_obstruction": ("unbounded_price","twin_spectrum","optimal_twin_value","same_blocks"),
         "unbounded_price": ("common_factor","same_blocks","price_lower","informed_optimum"),
         "price_lower": ("price_identity",),

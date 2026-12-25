@@ -224,3 +224,31 @@ Each row links to its Lean statement. Inputs are direct uses of other named theo
 | [`unbounded_price`](DualPrimal.lean#L2902) | [`ratio_pos`](DualPrimal.lean#L2590) · [`same_blocks`](DualPrimal.lean#L2737) · [`informed_optimum`](DualPrimal.lean#L2816) · [`common_factor`](DualPrimal.lean#L2842) · [`price_pos`](DualPrimal.lean#L2869) · [`price_lower`](DualPrimal.lean#L2874) |
 | [`optimal_twin_value`](DualPrimal.lean#L2926) | [`twin_spectrum`](DualPrimal.lean#L2796) · [`informed_optimum`](DualPrimal.lean#L2816) |
 | [`spectral_obstruction`](DualPrimal.lean#L2934) | [`same_blocks`](DualPrimal.lean#L2737) · [`twin_spectrum`](DualPrimal.lean#L2796) · [`unbounded_price`](DualPrimal.lean#L2902) · [`optimal_twin_value`](DualPrimal.lean#L2926) |
+| [`half_cost`](DualPrimal.lean#L2954) | [`direction_square`](DualPrimal.lean#L2084) · [`ratio_pos`](DualPrimal.lean#L2590) |
+| [`half_bound`](DualPrimal.lean#L2977) | [`price_pos`](DualPrimal.lean#L2869) · [`half_cost`](DualPrimal.lean#L2954) |
+| [`half_spectrum`](DualPrimal.lean#L2985) | [`spectrum_iff_jumps`](DualPrimal.lean#L2254) · [`half_bound`](DualPrimal.lean#L2977) |
+| [`twin_comparable`](DualPrimal.lean#L2992) | — |
+| [`guarantee_on_twins`](DualPrimal.lean#L3011) | [`same_blocks`](DualPrimal.lean#L2737) · [`twin_spectrum`](DualPrimal.lean#L2796) · [`optimal_twin_value`](DualPrimal.lean#L2926) · [`twin_comparable`](DualPrimal.lean#L2992) |
+| [`forced_half`](DualPrimal.lean#L3019) | [`sharp_block_price`](DualPrimal.lean#L2880) · [`guarantee_on_twins`](DualPrimal.lean#L3011) |
+| [`minimax_completions`](DualPrimal.lean#L3024) | [`twin_active`](DualPrimal.lean#L2723) · [`twin_proper`](DualPrimal.lean#L2728) · [`common_factor`](DualPrimal.lean#L2842) · [`price_pos`](DualPrimal.lean#L2869) · [`price_lower`](DualPrimal.lean#L2874) · [`half_spectrum`](DualPrimal.lean#L2985) · [`guarantee_on_twins`](DualPrimal.lean#L3011) |
+| [`faceAverage_joint`](DualPrimal.lean#L3051) | — |
+| [`residual_face`](DualPrimal.lean#L3061) | — |
+| [`faceAverage_criterion`](DualPrimal.lean#L3078) | [`complementary_energy`](DualPrimal.lean#L1586) · [`faceAverage_joint`](DualPrimal.lean#L3051) · [`residual_face`](DualPrimal.lean#L3061) |
+| [`compare_face_cost`](DualPrimal.lean#L3099) | [`envelope_ge`](DualPrimal.lean#L1012) · [`mean_stable`](DualPrimal.lean#L1251) · [`jump_criterion`](DualPrimal.lean#L1621) |
+| [`scalar_from_matrix`](DualPrimal.lean#L3109) | [`envelope_ge`](DualPrimal.lean#L1012) · [`jump_criterion`](DualPrimal.lean#L1621) · [`faceAverage_criterion`](DualPrimal.lean#L3078) · [`compare_face_cost`](DualPrimal.lean#L3099) |
+| [`deluxe_identity`](DualPrimal.lean#L3128) | [`parallel_identity`](DualPrimal.lean#L1661) |
+| [`deluxe_stable`](DualPrimal.lean#L3136) | [`form_nonneg`](DualPrimal.lean#L891) · [`faceAverage_criterion`](DualPrimal.lean#L3078) · [`deluxe_identity`](DualPrimal.lean#L3128) |
+| [`stable_peak`](DualPrimal.lean#L3154) | [`sharp_mode`](DualPrimal.lean#L1163) · [`chart_energy`](DualPrimal.lean#L1861) |
+| [`face_unit`](DualPrimal.lean#L3206) | [`form_unique`](DualPrimal.lean#L903) · [`mode_of_eq`](DualPrimal.lean#L1106) · [`aux_test`](DualPrimal.lean#L1122) · [`joint_of_no_jump`](DualPrimal.lean#L1225) · [`joint_energy`](DualPrimal.lean#L1248) · [`jump_kernel`](DualPrimal.lean#L1267) · [`faceAverage_joint`](DualPrimal.lean#L3051) |
+| [`face_peak`](DualPrimal.lean#L3223) | [`form_nonneg`](DualPrimal.lean#L891) · [`mode_bounds`](DualPrimal.lean#L1181) · [`joint_energy`](DualPrimal.lean#L1248) · [`faceAverage_joint`](DualPrimal.lean#L3051) · [`stable_peak`](DualPrimal.lean#L3154) · [`face_unit`](DualPrimal.lean#L3206) |
+| [`face_top_stable`](DualPrimal.lean#L3237) | [`face_peak`](DualPrimal.lean#L3223) |
+| [`deluxe_minimum`](DualPrimal.lean#L3242) | [`mode_bounds`](DualPrimal.lean#L1181) · [`joint_energy`](DualPrimal.lean#L1248) · [`faceAverage_joint`](DualPrimal.lean#L3051) · [`deluxe_stable`](DualPrimal.lean#L3136) · [`face_peak`](DualPrimal.lean#L3223) · [`face_top_stable`](DualPrimal.lean#L3237) |
+| [`scalar_to_matrix_ratio`](DualPrimal.lean#L3252) | [`envelope_ge`](DualPrimal.lean#L1012) · [`mode_bounds`](DualPrimal.lean#L1181) · [`joint_mean`](DualPrimal.lean#L1220) · [`joint_energy`](DualPrimal.lean#L1248) · [`scalar_from_matrix`](DualPrimal.lean#L3109) · [`face_top_stable`](DualPrimal.lean#L3237) |
+| [`scalar_as_face`](DualPrimal.lean#L3268) | — |
+| [`price_envelope`](DualPrimal.lean#L3276) | [`ratio_pos`](DualPrimal.lean#L2590) |
+| [`half_against_matrix`](DualPrimal.lean#L3286) | [`ratio_pos`](DualPrimal.lean#L2590) · [`scalar_to_matrix_ratio`](DualPrimal.lean#L3252) · [`price_envelope`](DualPrimal.lean#L3276) |
+| [`against_scalars`](DualPrimal.lean#L3305) | [`scalar_as_face`](DualPrimal.lean#L3268) |
+| [`minimax_matrices`](DualPrimal.lean#L3314) | [`twin_active`](DualPrimal.lean#L2723) · [`twin_proper`](DualPrimal.lean#L2728) · [`minimax_completions`](DualPrimal.lean#L3024) · [`half_against_matrix`](DualPrimal.lean#L3286) · [`against_scalars`](DualPrimal.lean#L3305) |
+| [`twin_equal_value`](DualPrimal.lean#L3328) | [`ratio_pos`](DualPrimal.lean#L2590) · [`price_identity`](DualPrimal.lean#L2862) · [`price_pos`](DualPrimal.lean#L2869) |
+| [`twin_deluxe`](DualPrimal.lean#L3341) | [`twin_active`](DualPrimal.lean#L2723) · [`twin_proper`](DualPrimal.lean#L2728) · [`twin_spectrum`](DualPrimal.lean#L2796) · [`price_pos`](DualPrimal.lean#L2869) · [`optimal_twin_value`](DualPrimal.lean#L2926) · [`twin_comparable`](DualPrimal.lean#L2992) · [`deluxe_minimum`](DualPrimal.lean#L3242) · [`scalar_as_face`](DualPrimal.lean#L3268) · [`half_against_matrix`](DualPrimal.lean#L3286) · [`twin_equal_value`](DualPrimal.lean#L3328) |
+| [`twin_common_deluxe`](DualPrimal.lean#L3356) | [`same_blocks`](DualPrimal.lean#L2737) |

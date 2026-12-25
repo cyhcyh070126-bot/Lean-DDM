@@ -2943,6 +2943,442 @@ theorem spectral_obstruction (rule : BlockData × BlockData → ℝ) (K : ℝ) :
 
 end BlockInformation
 
+section Completion
+
+variable {X : Type} [AddCommGroup X] [Module ℝ X]
+
+/-- The comparison is imposed only on jumps. Couplings with other traces are unrestricted. -/
+def ComparableOn (a : ContrastRatio) (D : Submodule ℝ X) (A B : Energy X) : Prop :=
+  ∀ d ∈ D, B.form d d ≤ a.p*A.form d d ∧ A.form d d ≤ a.p*B.form d d
+
+theorem half_cost (a : ContrastRatio) (A B : Energy X) (s : ℝ) {d : X}
+    (h : B.form d d ≤ a.p*A.form d d ∧ A.form d d ≤ a.p*B.form d d) :
+    jumpCost A B d (1/2) ≤ price a * jumpCost A B d s := by
+  by_cases hz : d = 0
+  · simp [hz,jumpCost]
+  have hs := add_pos (A.pos d hz) (B.pos d hz)
+  have hv := mul_nonneg (sub_nonneg.mpr h.1) (sub_nonneg.mpr h.2)
+  have hw : A.form d d * B.form d d ≤
+      (A.form d d+B.form d d) * jumpCost A B d s := by
+    rw [direction_square]
+    exact le_add_of_nonneg_right (sq_nonneg _)
+  have hu := mul_le_mul_of_nonneg_left hw (sq_nonneg (a.p+1))
+  have he : jumpCost A B d (1/2) = (A.form d d+B.form d d)/4 := by
+    unfold jumpCost
+    ring
+  rw [he,price,div_mul_eq_mul_div]
+  apply (le_div_iff₀ (mul_pos (by norm_num : (0:ℝ) < 4) (ratio_pos a))).mpr
+  apply le_of_mul_le_mul_left _ hs
+  linarith only [hv,hu]
+
+variable [FiniteDimensional ℝ X]
+  {a : ContrastRatio} {D : Submodule ℝ X} {A B : Energy X} {s c : ℝ}
+
+theorem half_bound (h : ComparableOn a D A B) (hb : JumpBound D A B s c) :
+    JumpBound D A B (1/2) (price a*c) := by
+  intro d hd
+  rw [mul_assoc]
+  exact (half_cost a A B s (h d hd)).trans
+    (mul_le_mul_of_nonneg_left (hb d hd) (price_pos a).le)
+
+/-- A relative bound in any finite dimension, against every informed scalar choice. -/
+theorem half_spectrum (hd : D ≠ ⊥) (hp : D ≠ ⊤)
+    (h : ComparableOn a D A B) (hc : TopMode D A B s c) :
+    ∀ μ, End.HasEigenvalue (bddc D A B (1/2)) μ → μ ≤ price a*c := by
+  apply (spectrum_iff_jumps hd hp).mpr
+  apply half_bound h (s := s)
+  exact (spectrum_iff_jumps hd hp).mp (fun _ he => hc.2 he)
+
+theorem twin_comparable (a : ContrastRatio) (i : Bool) :
+    ComparableOn a twinJump (leftTwin a i) (rightTwin a i) := by
+  rintro ⟨⟨x,z⟩,⟨y,w⟩⟩ ⟨hz,hw⟩
+  change z = 0 at hz
+  change w = 0 at hw
+  subst z
+  subst w
+  have h2 := mul_self_le_mul_self (by norm_num : (0:ℝ) ≤ 1) a.one
+  have hx := mul_le_mul_of_nonneg_right h2 (sq_nonneg x)
+  have hy := mul_le_mul_of_nonneg_right h2 (sq_nonneg y)
+  simp [leftTwin,rightTwin,directPair,stiff,soft]
+  constructor <;> linarith only [hx,hy]
+
+/-- One rule must compete with each informed weight on every admissible completion. -/
+def Guarantees (a : ContrastRatio) (rule : BlockData × BlockData → ℝ) (k : ℝ) : Prop :=
+  ∀ A B : Energy Twin, ComparableOn a twinJump A B →
+    ∀ s c, TopMode twinJump A B s c →
+      ∀ μ, End.HasEigenvalue (bddc twinJump A B (rule (blocks A,blocks B))) μ → μ ≤ k*c
+
+theorem guarantee_on_twins {rule : BlockData × BlockData → ℝ} {k : ℝ}
+    (h : Guarantees a rule k) :
+    ∀ i : Bool, twinPeak a i (rule (observed a true)) ≤ k*(a.p+1) := by
+  intro i
+  obtain ⟨s,hs⟩ := (optimal_twin_value a i).1
+  rw [show observed a true = observed a i from same_blocks a true i]
+  exact h _ _ (twin_comparable a i) s _ hs _ (twin_spectrum a i _).2.1
+
+theorem forced_half {rule : BlockData × BlockData → ℝ}
+    (h : Guarantees a rule (price a)) : rule (observed a true) = 1/2 :=
+  (sharp_block_price a _).mp (guarantee_on_twins h)
+
+/-- Exact minimax factor, with an explicit attaining rule and a matching pair. -/
+theorem minimax_completions (a : ContrastRatio) :
+    Guarantees a (fun _ => 1/2) (price a) ∧
+    IsLeast {k | ∃ rule, Guarantees a rule k} (price a) := by
+  have hu : Guarantees a (fun _ => 1/2) (price a) := by
+    intro A B h s c hc
+    exact half_spectrum twin_active twin_proper h hc
+  refine ⟨hu,⟨_,hu⟩,?_⟩
+  rintro k ⟨rule,h⟩
+  have hl := (common_factor a _ k).mp (guarantee_on_twins h)
+  exact (le_mul_of_one_le_right (price_pos a).le
+    (le_add_of_nonneg_right (sq_nonneg _))).trans ((price_lower a _).trans hl)
+
+end Completion
+
+section MatrixAverage
+
+variable {X : Type} [AddCommGroup X] [Module ℝ X]
+
+def onJump (D : Submodule ℝ X) (A : Energy X) : Energy D :=
+  pullEnergy A D.subtype D.subtype_injective
+
+def jumpVector (D : Submodule ℝ X) : paired D →ₗ[ℝ] D :=
+  (jumpMap D).codRestrict D (jump_in D)
+
+def faceAverage (D : Submodule ℝ X) (W : D →ₗ[ℝ] D) : paired D →ₗ[ℝ] X :=
+  firstTrace D - D.subtype ∘ₗ W ∘ₗ jumpVector D
+
+theorem faceAverage_joint (D : Submodule ℝ X) (W : D →ₗ[ℝ] D) :
+    Function.LeftInverse (faceAverage D W) (joint D) := by
+  intro z
+  have h : jumpVector D (joint D z) = 0 := Subtype.ext (sub_self z)
+  change z - D.subtype (W (jumpVector D (joint D z))) = z
+  rw [h,map_zero,map_zero,sub_zero]
+
+def faceCost (D : Submodule ℝ X) (A B : Energy X) (W : D →ₗ[ℝ] D) (d : D) :=
+  (onJump D A).form (W d) (W d) + (onJump D B).form (W d - d) (W d - d)
+
+theorem residual_face (D : Submodule ℝ X) (A B : Energy X) (W : D →ₗ[ℝ] D)
+    (v : paired D) :
+    let q := v - joint D (faceAverage D W v)
+    (partialEnergy D A B).form q q = faceCost D A B W (jumpVector D v) := by
+  let d := jumpVector D v
+  let q := v - joint D (faceAverage D W v)
+  have e : firstTrace D q = D.subtype (W d) := sub_sub_cancel _ _
+  have f : secondTrace D q = D.subtype (W d - d) := by
+    rw [map_sub]
+    change v.val.2 - (v.val.1 - D.subtype (W d)) =
+      D.subtype (W d) - (v.val.1 - v.val.2)
+    abel
+  change A.form (firstTrace D q) (firstTrace D q) +
+    B.form (secondTrace D q) (secondTrace D q) = _
+  rw [e,f]
+  rfl
+
+theorem faceAverage_criterion (D : Submodule ℝ X) (A B : Energy X) (W : D →ₗ[ℝ] D)
+    {c : ℝ} (hc : 1 ≤ c) :
+    Stable (combined A B) (partialEnergy D A B) (faceAverage D W) c ↔
+    ∀ v : paired D, faceCost D A B W (jumpVector D v) ≤ c * (partialEnergy D A B).form v v := by
+  let P := joint D ∘ₗ faceAverage D W
+  have equiv := complementary_energy (partialEnergy D A B) P hc (by
+    apply LinearMap.ext
+    intro x
+    change joint D (faceAverage D W (joint D (faceAverage D W x))) = joint D (faceAverage D W x)
+    rw [faceAverage_joint D W (faceAverage D W x)])
+  constructor
+  · intro h v
+    rw [← residual_face]
+    exact equiv.mp (fun p => h p) v
+  · intro h v
+    apply equiv.mpr _ v
+    intro p
+    have hp := h p
+    rw [← residual_face] at hp
+    exact hp
+
+theorem compare_face_cost (D : Submodule ℝ X) (A B : Energy X) (W : D →ₗ[ℝ] D)
+    {l u : ℝ} (hl : 0 < l) (hu : l ≤ u)
+    (cmp : Compared (onJump D A) (onJump D B) l u) (t : ℝ) (d : D) :
+    jumpCost A B d.val t ≤ envelope l u t * faceCost D A B W d := by
+  let v : paired (⊤ : Submodule ℝ D) := pairOf (W d) (W d-d) Submodule.mem_top
+  have h := (jump_criterion ⊤ (onJump D A) (onJump D B) t (envelope_ge hl u t)).mp
+    (mean_stable ⊤ _ _ hl hu cmp t) v
+  rw [show jumpMap ⊤ v = d from sub_sub_cancel _ _] at h
+  exact h
+
+theorem scalar_from_matrix (D : Submodule ℝ X) (A B : Energy X) (W : D →ₗ[ℝ] D)
+    {l u c : ℝ} (hl : 0 < l) (hu : l ≤ u)
+    (cmp : Compared (onJump D A) (onJump D B) l u) (t : ℝ) (hc : 1 ≤ c)
+    (h : Stable (combined A B) (partialEnergy D A B) (faceAverage D W) c) :
+    Stable (combined A B) (partialEnergy D A B) (meanMap D t) (envelope l u t * c) := by
+  have he := envelope_ge hl u t
+  apply (jump_criterion D A B t (one_le_mul_of_one_le_of_one_le he hc)).mpr
+  intro v
+  rw [mul_assoc]
+  exact (compare_face_cost D A B W hl hu cmp t (jumpVector D v)).trans
+    (mul_le_mul_of_nonneg_left ((faceAverage_criterion D A B W hc).mp h v)
+      (zero_le_one.trans he))
+
+variable [FiniteDimensional ℝ X]
+
+/-- Correction on the first trace. This convention returns x - W (x-y). -/
+def deluxe (D : Submodule ℝ X) (A B : Energy X) : D →ₗ[ℝ] D :=
+  solveEnergy (combined (onJump D A) (onJump D B)) ∘ₗ (onJump D B).form
+
+theorem deluxe_identity (D : Submodule ℝ X) (A B : Energy X) (W : D →ₗ[ℝ] D) (d : D) :
+    let H := combined (onJump D A) (onJump D B)
+    let z := W d - deluxe D A B d
+    faceCost D A B W d = faceCost D A B (deluxe D A B) d + H.form z z := by
+  have e := parallel_identity (onJump D A) (onJump D B) (W d) (W d-d)
+  rw [sub_sub_cancel] at e
+  exact e
+
+theorem deluxe_stable (D : Submodule ℝ X) (A B : Energy X) (W : D →ₗ[ℝ] D)
+    {c : ℝ} (hc : 1 ≤ c)
+    (h : Stable (combined A B) (partialEnergy D A B) (faceAverage D W) c) :
+    Stable (combined A B) (partialEnergy D A B) (faceAverage D (deluxe D A B)) c := by
+  apply (faceAverage_criterion D A B _ hc).mpr
+  intro v
+  have e := (faceAverage_criterion D A B W hc).mp h v
+  rw [deluxe_identity] at e
+  exact (le_add_of_nonneg_right (form_nonneg _ _)).trans e
+
+end MatrixAverage
+
+section MatrixSpectrum
+
+variable {X Y : Type} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
+  [AddCommGroup Y] [Module ℝ Y] [FiniteDimensional ℝ Y]
+
+omit [FiniteDimensional ℝ X] in
+theorem stable_peak (S : Energy X) (H : Energy Y) (L : Y →ₗ[ℝ] X)
+    {v : Y} (hv : L v ≠ 0) :
+    ∃ c, End.HasEigenvalue (action S H L) c ∧ Stable S H L c := by
+  let Z := Fin (finrank ℝ Y) → ℝ
+  let e : Z ≃ₗ[ℝ] Y := (finBasis ℝ Y).equivFun.symm
+  let T := e.toLinearMap
+  let K := Metric.sphere (0:Z) 1
+  let f := fun z => S.form (L (T z)) (L (T z)) / H.form (T z) (T z)
+  have nz : ∀ z ∈ K, T z ≠ 0 := by
+    intro z hz he
+    have hez := e.map_eq_zero_iff.mp he
+    simp [hez,K] at hz
+  have hf : ContinuousOn f K :=
+    (chart_energy S (L ∘ₗ T)).continuousOn.div (chart_energy H T).continuousOn
+      (fun z hz => (H.pos _ (nz z hz)).ne')
+  have normed (x : Y) (hn : x ≠ 0) : ∃ z ∈ K, ∃ a : ℝ, a ≠ 0 ∧ T z = a • x := by
+    obtain ⟨z,hz⟩ := e.surjective x
+    have he : T z = x := hz
+    have hp : 0 < ‖z‖ := norm_pos_iff.mpr (by intro hez; apply hn; rw [← he,hez,map_zero])
+    refine ⟨‖z‖⁻¹ • z,?_,‖z‖⁻¹, (inv_pos.mpr hp).ne',by rw [map_smul, he]⟩
+    unfold K
+    rw [Metric.mem_sphere,dist_zero_right,norm_smul,Real.norm_eq_abs,
+      abs_of_pos (inv_pos.mpr hp),inv_mul_cancel₀ hp.ne']
+  have vn : v ≠ 0 := by rintro rfl; exact hv (map_zero _)
+  obtain ⟨z,hz,_⟩ := normed v vn
+  obtain ⟨y,hy,hmax⟩ := (isCompact_sphere (0:Z) 1).exists_isMaxOn ⟨z,hz⟩ hf
+  have hs : Stable S H L (f y) := by
+    intro x
+    by_cases hn : x = 0
+    · simp [hn]
+    obtain ⟨u,hu,a,ha,he⟩ := normed x hn
+    have g := (div_le_iff₀ (H.pos _ (nz u hu))).mp (hmax hu)
+    rw [he,map_smul,map_smul,map_smul,LinearMap.smul_apply,smul_eq_mul,smul_eq_mul,
+      map_smul,map_smul,LinearMap.smul_apply,smul_eq_mul,smul_eq_mul] at g
+    apply le_of_mul_le_mul_left _ (sq_pos_of_ne_zero ha)
+    linarith only [g]
+  have hc : 0 < f y := pos_of_mul_pos_left ((S.pos _ hv).trans_le (hs v)) (H.pos v vn).le
+  have he : S.form (L (T y)) (L (T y)) = f y * H.form (T y) (T y) :=
+    (div_eq_iff (H.pos _ (nz y hy)).ne').mp rfl
+  have hn : L (T y) ≠ 0 := by
+    have h := mul_pos hc (H.pos _ (nz y hy))
+    rw [← he] at h
+    intro hz'
+    simp [hz'] at h
+  exact ⟨_,sharp_mode S H L hc hs hn he,hs⟩
+
+def faceAction (D : Submodule ℝ X) (A B : Energy X) (W : D →ₗ[ℝ] D) :=
+  action (combined A B) (partialEnergy D A B) (faceAverage D W)
+
+def FaceTop (D : Submodule ℝ X) (A B : Energy X) (W : D →ₗ[ℝ] D) (c : ℝ) : Prop :=
+  IsGreatest {μ | End.HasEigenvalue (faceAction D A B W) μ} c
+
+theorem face_unit (D : Submodule ℝ X) (hp : D ≠ ⊤)
+    (A B : Energy X) (W : D →ₗ[ℝ] D) : End.HasEigenvalue (faceAction D A B W) 1 := by
+  let P := auxiliary (combined A B) (partialEnergy D A B) (faceAverage D W)
+  obtain ⟨z,hn,hj⟩ := jump_kernel D hp P
+  have h := joint_of_no_jump D (P z) hj
+  have eq : firstTrace D (P z) = z := by
+    apply form_unique (combined A B)
+    intro v
+    rw [← joint_energy D A B, ← h]
+    exact (aux_test (combined A B) (partialEnergy D A B) (faceAverage D W) z (joint D v)).trans
+      (congrArg ((combined A B).form z) (faceAverage_joint D W v))
+  apply mode_of_eq _ hn
+  change faceAverage D W (P z) = (1:ℝ) • z
+  rw [one_smul,h,faceAverage_joint D W,eq]
+
+variable {D : Submodule ℝ X} {A B : Energy X} {W : D →ₗ[ℝ] D} {c : ℝ}
+
+theorem face_peak (hd : D ≠ ⊥) (hp : D ≠ ⊤) (A B : Energy X) (W : D →ₗ[ℝ] D) :
+    IsLeast {μ | End.HasEigenvalue (faceAction D A B W) μ} 1 ∧
+    ∃ c, FaceTop D A B W c ∧ Stable (combined A B) (partialEnergy D A B) (faceAverage D W) c := by
+  obtain ⟨d,_,hn⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hd
+  have hv : faceAverage D W (joint D d) ≠ 0 := by rw [faceAverage_joint D W]; exact hn
+  obtain ⟨c,he,hs⟩ := stable_peak (combined A B) (partialEnergy D A B) _ hv
+  have hk := hs (joint D d)
+  rw [faceAverage_joint D W,joint_energy] at hk
+  have hc : 0 < c := pos_of_mul_pos_left (((combined A B).pos d hn).trans_le hk)
+    (form_nonneg _ _)
+  have h := fun {μ} (hμ : End.HasEigenvalue (faceAction D A B W) μ) =>
+    mode_bounds _ _ _ (joint D) (faceAverage_joint D W) (fun z => joint_energy D A B z z) hc hs hμ
+  exact ⟨⟨face_unit D hp A B W,fun _ hm => (h hm).1⟩,c,⟨he,fun _ hm => (h hm).2⟩,hs⟩
+
+theorem face_top_stable (hd : D ≠ ⊥) (hp : D ≠ ⊤) (h : FaceTop D A B W c) :
+    1 ≤ c ∧ Stable (combined A B) (partialEnergy D A B) (faceAverage D W) c := by
+  obtain ⟨lo,_,hi,hs⟩ := face_peak hd hp A B W
+  exact ⟨lo.2 h.1,hi.unique h ▸ hs⟩
+
+theorem deluxe_minimum (hd : D ≠ ⊥) (hp : D ≠ ⊤) (A B : Energy X) :
+    ∃ c, FaceTop D A B (deluxe D A B) c ∧
+      IsLeast {r | ∃ W, FaceTop D A B W r} c := by
+  obtain ⟨_,c,hc,_⟩ := face_peak hd hp A B (deluxe D A B)
+  refine ⟨c,hc,⟨_,hc⟩,?_⟩
+  rintro r ⟨W,hW⟩
+  obtain ⟨hr,hs⟩ := face_top_stable hd hp hW
+  exact (mode_bounds _ _ _ (joint D) (faceAverage_joint D (deluxe D A B))
+    (fun z => joint_energy D A B z z) (zero_lt_one.trans_le hr) (deluxe_stable D A B W hr hs) hc.1).2
+
+theorem scalar_to_matrix_ratio (hd : D ≠ ⊥) (hp : D ≠ ⊤)
+    {l u : ℝ} (hl : 0 < l) (hu : l ≤ u)
+    (cmp : Compared (onJump D A) (onJump D B) l u) (t : ℝ) (h : FaceTop D A B W c) :
+    ∀ μ, End.HasEigenvalue (bddc D A B t) μ → μ ≤ envelope l u t*c := by
+  obtain ⟨hc,hs⟩ := face_top_stable hd hp h
+  have he := zero_lt_one.trans_le (envelope_ge hl u t)
+  intro μ hμ
+  exact (mode_bounds _ _ _ (joint D) (joint_mean D t) (fun z => joint_energy D A B z z)
+    (mul_pos he (zero_lt_one.trans_le hc)) (scalar_from_matrix D A B W hl hu cmp t hc hs) hμ).2
+
+end MatrixSpectrum
+
+section MatrixBenchmark
+
+variable {X : Type} [AddCommGroup X] [Module ℝ X]
+
+theorem scalar_as_face (D : Submodule ℝ X) (s : ℝ) :
+    faceAverage D ((1-s) • LinearMap.id) = meanMap D s := by
+  ext v
+  change v.val.1 - (1-s) • (v.val.1 - v.val.2) =
+    s • v.val.1 + (1-s) • v.val.2
+  rw [smul_sub,sub_smul,one_smul]
+  abel
+
+theorem price_envelope (a : ContrastRatio) :
+    envelope (1/a.p) a.p (1/2) = price a := by
+  have hp := ratio_pos a
+  have f : gain (1/a.p) 1 (1/2) = price a := by unfold gain price; field_simp; ring
+  have g : gain a.p 1 (1/2) = price a := by unfold gain price; field_simp; ring
+  rw [envelope,f,g,max_self]
+
+variable [FiniteDimensional ℝ X] {D : Submodule ℝ X} {A B : Energy X} {W : D →ₗ[ℝ] D}
+  {a : ContrastRatio} {c : ℝ}
+
+theorem half_against_matrix (hd : D ≠ ⊥) (hp : D ≠ ⊤)
+    (h : ComparableOn a D A B) (hc : FaceTop D A B W c) :
+    ∀ μ, End.HasEigenvalue (bddc D A B (1/2)) μ → μ ≤ price a*c := by
+  have h1 : 1/a.p ≤ a.p :=
+    ((div_le_self zero_le_one a.one).trans a.one)
+  have cmp : Compared (onJump D A) (onJump D B) (1/a.p) a.p := by
+    intro d
+    obtain ⟨h2,h3⟩ := h d d.property
+    refine ⟨?_,h3⟩
+    rw [one_div,inv_mul_le_iff₀ (ratio_pos a)]
+    exact h2
+  rw [← price_envelope]
+  exact scalar_to_matrix_ratio hd hp (one_div_pos.mpr (ratio_pos a)) h1 cmp _ hc
+
+def AgainstMatrices (a : ContrastRatio) (rule : BlockData × BlockData → ℝ) (k : ℝ) : Prop :=
+  ∀ A B : Energy Twin, ComparableOn a twinJump A B →
+    ∀ W c, FaceTop twinJump A B W c →
+      ∀ μ, End.HasEigenvalue (bddc twinJump A B (rule (blocks A,blocks B))) μ → μ ≤ k*c
+
+theorem against_scalars {rule : BlockData × BlockData → ℝ} {k : ℝ}
+    (h : AgainstMatrices a rule k) : Guarantees a rule k := by
+  intro A B cmp s c hc
+  apply h A B cmp ((1-s) • LinearMap.id) c
+  rw [FaceTop,faceAction,scalar_as_face]
+  exact hc
+
+/-- The same exact worst-case price even when the informed competitor can use
+an arbitrary linear matrix correction preserving the primal values. -/
+theorem minimax_matrices (a : ContrastRatio) :
+    AgainstMatrices a (fun _ => 1/2) (price a) ∧
+    IsLeast {k | ∃ rule, AgainstMatrices a rule k} (price a) := by
+  have hu : AgainstMatrices a (fun _ => 1/2) (price a) := by
+    intro A B h W c hc
+    exact half_against_matrix twin_active twin_proper h hc
+  refine ⟨hu,⟨_,hu⟩,?_⟩
+  rintro k ⟨rule,h⟩
+  exact (minimax_completions a).2.2 ⟨rule,against_scalars h⟩
+
+end MatrixBenchmark
+
+section TwinDeluxe
+
+theorem twin_equal_value (a : ContrastRatio) (i : Bool) :
+    twinPeak a i (1/2) = price a * (a.p+1) := by
+  have h := price_identity a (1/2)
+  rw [show (1:ℝ)-1/2 = 1/2 by norm_num] at h
+  have e : gain a.p 1 (1/2) = price a := by linarith only [h]
+  have g : price a ≤ (a.p+1)*price a :=
+    le_mul_of_one_le_left (price_pos a).le (le_add_of_nonneg_left (ratio_pos a).le)
+  rw [mul_comm]
+  cases i <;> simp only [twinPeak,branchGain,Bool.false_eq_true, ↓reduceIte,
+    Bool.not_false,Bool.not_true,show (1:ℝ)-1/2 = 1/2 by norm_num,e,one_mul]
+  · exact max_eq_right g
+  · exact max_eq_left g
+
+theorem twin_deluxe (a : ContrastRatio) (i : Bool) :
+    FaceTop twinJump (leftTwin a i) (rightTwin a i)
+      (deluxe twinJump (leftTwin a i) (rightTwin a i)) (a.p+1) := by
+  obtain ⟨c,hc,least⟩ := deluxe_minimum twin_active twin_proper (leftTwin a i) (rightTwin a i)
+  have hl := half_against_matrix twin_active twin_proper (twin_comparable a i) hc _
+    (twin_spectrum a i (1/2)).2.1
+  rw [twin_equal_value] at hl
+  have hu : c ≤ a.p+1 := by
+    obtain ⟨s,hs⟩ := (optimal_twin_value a i).1
+    apply least.2
+    refine ⟨(1-s) • LinearMap.id,?_⟩
+    rw [FaceTop,faceAction,scalar_as_face]
+    exact hs
+  exact (le_antisymm hu (le_of_mul_le_mul_left hl (price_pos a))) ▸ hc
+
+theorem twin_common_deluxe (a : ContrastRatio) (i j : Bool) :
+    deluxe twinJump (leftTwin a i) (rightTwin a i) =
+    deluxe twinJump (leftTwin a j) (rightTwin a j) := by
+  have eq (A B : Energy Twin) (e : (blocks A).1 = (blocks B).1) :
+      onJump twinJump A = onJump twinJump B := by
+    have ef : (onJump twinJump A).form = (onJump twinJump B).form := by
+      apply LinearMap.ext
+      rintro ⟨⟨⟨x,z⟩,⟨y,w⟩⟩,hz,hw⟩
+      apply LinearMap.ext
+      rintro ⟨⟨⟨u,r⟩,⟨v,s⟩⟩,hr,hs⟩
+      change z = 0 at hz
+      change w = 0 at hw
+      change r = 0 at hr
+      change s = 0 at hs
+      subst z w r s
+      exact congrFun (congrFun (congrFun (congrFun e x) y) u) v
+    exact (show ∀ C F : Energy twinJump, C.form = F.form → C = F from by
+      rintro ⟨_,_,_⟩ ⟨_,_,_⟩ h
+      cases h
+      rfl) _ _ ef
+  have e := same_blocks a i j
+  unfold deluxe
+  rw [eq _ _ (congrArg (fun x => x.1.1) e),eq _ _ (congrArg (fun x => x.2.1) e)]
+
+end TwinDeluxe
+
 end DualPrimal
 
 open Lean Elab Command
@@ -3007,3 +3443,13 @@ run_cmd do
 #print axioms DualPrimal.twin_spectrum
 #print axioms DualPrimal.sharp_block_price
 #print axioms DualPrimal.spectral_obstruction
+
+#print axioms DualPrimal.minimax_completions
+#print axioms DualPrimal.deluxe_identity
+#print axioms DualPrimal.stable_peak
+#print axioms DualPrimal.deluxe_minimum
+#print axioms DualPrimal.scalar_to_matrix_ratio
+#print axioms DualPrimal.half_against_matrix
+#print axioms DualPrimal.minimax_matrices
+#print axioms DualPrimal.twin_deluxe
+#print axioms DualPrimal.twin_common_deluxe

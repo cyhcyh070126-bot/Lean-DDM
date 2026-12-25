@@ -2,15 +2,15 @@
 
 The local Schur forms $A,B$ act on the same real trace space. Both are positive definite. Assume
 
-$$
+```math
 0 < l \le u,\qquad l B[z]\le A[z]\le u B[z]
-$$
+```
 
 for every trace $z$, with $B[z]=B(z,z)$. Identify two endpoint values before solving. Let $Jz=(z,z)$ and $E_t(x,y)=t x+(1-t)y$ on this partially assembled space. For the sum $S=A+B$ and the restricted block form $H$, define the auxiliary solution $p$ and the preconditioned operator by
 
-$$
+```math
 H(p,v)=S(z,E_t v),\qquad M_t z=E_t p.
-$$
+```
 
 The starting point is [Mandel and Sousedík, Lemma 4.1](https://arxiv.org/pdf/0708.4031v1#page=6). The proof here keeps the variational solve explicit.
 
@@ -18,15 +18,15 @@ The starting point is [Mandel and Sousedík, Lemma 4.1](https://arxiv.org/pdf/07
 
 For a positive semidefinite real form $D$ and $r>0$, set
 
-$$
+```math
 g(r,t)=(1+r)\left(\frac{t^2}{r}+(1-t)^2\right).
-$$
+```
 
 The difference between $g(r,t)(rD[x]+D[y])$ and $(1+r)D[E_t(x,y)]$ is
 
-$$
+```math
 \frac{1+r}{r}D[r(1-t)x-ty].
-$$
+```
 
 Apply the identity to $A-lB$ at $r=u$ and $uB-A$ at $r=l$. Add the two inequalities and divide by $u-l$. For $u=l$ use the original identity with $D=B$. This proves the averaging estimate with $C=\max\{g(l,t),g(u,t)\}$ without assuming simultaneous diagonalization.
 
@@ -44,9 +44,9 @@ Let $D$ be the jump space, $A,B$ the actual Schur forms, $S=A+B$. Minimize $A[x]
 
 The complementary projection maps any pair of jump $d$ to $((1-t)d,-td)$. Its energy is
 
-$$
+```math
 q_d(t)=(1-t)^2 A[d]+t^2B[d].
-$$
+```
 
 To exchange a projection and its complement, split $v=p+q$ into their ranges. Test the projection bound on $H[q]p+H[p]q$. The two energies cancel unless a component is zero, which can be handled directly. The bound for the preconditioned energy is therefore equivalent, for $c\ge1$, to $q_d(t)\le c J_d$ for every $d\in D$.
 
@@ -60,10 +60,12 @@ For a fixed real pair and a nonzero linear space of allowed jumps, minimize the 
 
 The difference $cJ_d-q_d(t)$ is a nonnegative quadratic form. Its zero directions form a subspace, as follows from the parallelogram identity. Join the two active directions inside that subspace and apply the intermediate value theorem to the slope. A strict sign change excludes a path passing through zero. The resulting nonzero jump has
 
-$$
-t=\frac{A[d]}{A[d]+B[d]},\qquad
-c=\frac{A[d]B[d]}{(A[d]+B[d])J_d}.
-$$
+```math
+\begin{aligned}
+t&=\frac{A[d]}{A[d]+B[d]},\\[7pt]
+c&=\frac{A[d]B[d]}{(A[d]+B[d])J_d}.
+\end{aligned}
+```
 
 This identifies the minimax value with the largest directional minimum. The single parameter is essential to the sign argument. Compare the finite-dimensional operator orthogonality criterion of Bhatia and Šemrl. No priority claim follows from the reduction.
 
@@ -73,15 +75,15 @@ For a nonzero proper jump space normalize jumps on a coordinate sphere. At each 
 
 Write $t_*,c_*$ for the saddle weight and ceiling. Along its stationary active jump,
 
-$$
+```math
 q_d(s)=\left[t_*(1-t_*)+(s-t_*)^2\right] S[d].
-$$
+```
 
 Consequently every competing ceiling $r$ obeys
 
-$$
+```math
 r \ge c_*\left(1+\frac{(s-t_*)^2}{t_*(1-t_*)}\right).
-$$
+```
 
 This is stronger than the uniform additive estimate. Equality for proportional forms tests the factor. A kink in the upper envelope can give strict inequality.
 
@@ -89,19 +91,23 @@ This is stronger than the uniform additive estimate. Equality for proportional f
 
 Take $D=\{(x,y,0)\}$ and a grounded network with
 
-$$
-A_w=\begin{pmatrix}4&0&-w\\0&4&0\\-w&0&5\end{pmatrix},
-\qquad B=\operatorname{diag}(4,1,1),
-\qquad 0\le w\le4 .
-$$
+```math
+\begin{aligned}
+A_w&=\begin{pmatrix}4&0&-w\\[2pt]0&4&0\\[2pt]-w&0&5\end{pmatrix},\\[7pt]
+B&=\mathrm{diag}(4,1,1),\quad 0\le w\le 4.
+\end{aligned}
+```
 
 Both restrictions to $D$ are independent of $w$. The minimizing split has first coordinate $24x/(48-w^2)$, second coordinate $y/5$ and last coordinate $4wx/(48-w^2)$. Consequently the coefficient of $x^2$ in $J_d$ is $4(24-w^2)/(48-w^2)$ and the coefficient of $y^2$ is $4/5$. The endpoints give $2$ and $1$ for the first coefficient. Test the two coordinate jumps. At zero coupling their quotient curves cross at $2/3$ with opposite slopes. At coupling four the first curve alone is active at its minimum $1/2$. Prove strict optimality in each case, then use equality of the two restrictions to exclude any selector that uses only those two forms. This tests an information restriction, not a published assertion.
 
 A stronger question asks for the least worst relative loss among all rules that cannot see the coupling. For a common weight $s$, the two extremal networks force a factor of at least
 
-$$
-\max\{2(s^2+(1-s)^2),\;\tfrac98 s^2+\tfrac92 (1-s)^2\}.
-$$
+```math
+\begin{aligned}
+R(s)&=\max\{g(1,s),\,0.9\,g(4,s)\},\\[6pt]
+g(r,s)&=(1+r)\left(\frac{s^2}{r}+(1-s)^2\right).
+\end{aligned}
+```
 
 Indeed, divide each coordinate quotient by the optimum of the network that emphasizes it. For intermediate couplings the optimum is bounded below by both $10/9$ and half the first quotient coefficient. This gives the same upper factor for every network. Balance the two terms at $s=\sqrt{20}/(\sqrt{20}+\sqrt7)$ and prove strict increase in one term on each side. The target is the exact competitive ratio, restricted to this family.
 
@@ -109,16 +115,55 @@ Indeed, divide each coordinate quotient by the optimum of the network that empha
 
 Keep *both* diagonal blocks of each subdomain fixed, including the primal block. For $p\ge1$ put $\delta=1/(2(p+1))$. On a branch with dual variable $x$ and primal variable $z$ write
 
-$$
-H_0=p x^2+(p+\delta)z^2,\qquad
-H_1=p(x-z)^2+\delta z^2,\qquad
-L=x^2+\delta z^2.
-$$
+```math
+\begin{aligned}
+H_0&=p x^2+(p+\delta)z^2,\\[7pt]
+H_1&=p(x-z)^2+\delta z^2,\\[7pt]
+L&=x^2+\delta z^2.
+\end{aligned}
+```
 
 Use $A=H_i\oplus L$ and $B=L\oplus H_{1-i}$, identifying the two primal variables across the interface. Swapping the hidden coupling changes no dual or primal diagonal block. On a jump $(x,0)$ the parallel values for $(H_0,L)$ and $(H_1,L)$ are $p x^2/(p+1)$ and $p x^2/(p+1)^2$. Check them by testing the minimizing split. Define
 
-$$
+```math
 f_p(t)=\frac{p+1}{p}\big[p(1-t)^2+t^2\big].
-$$
+```
 
 On system one the top eigenvalue is the maximum of $(p+1) f_p(t)$ and $f_p(1-t)$. On system zero the top eigenvalue is obtained by reflecting $t$ about $1/2$. Each informed optimum has value $p+1$. For a common weight the worst ratio is $\max\{f_p(t),f_p(1-t)\}$. Symmetry gives the optimum $1/2$ and the exact loss $(p+1)^2/(4p)$. This diverges with contrast even for four real trace variables. Only the class of common scalar rules using diagonal blocks is tested here.
+
+## Sharp guarantee over positive definite completions
+
+Suppose $p\ge 1$ and $B[d]\le pA[d]$, $A[d]\le pB[d]$ only for $d\in D$. For a nonzero jump let $a=A[d]$, $b=B[d]$ and $q_s=a(1-s)^2+bs^2$. Factor the two gaps as
+
+```math
+\begin{aligned}
+(p+1)^2 ab-p(a+b)^2 &=(pa-b)(pb-a),\\[7pt]
+(a+b)q_s-ab &= ((a+b)s-a)^2.
+\end{aligned}
+```
+
+Both are nonnegative. Since $q_{1/2}=(a+b)/4$, equal averaging costs at most $(p+1)^2/(4p)$ times the cost of any scalar choice for the same jump. The denominator retains the full coupling and cancels in the comparison. Pass from jump bounds to eigenvalues and then test the two four-coordinate systems above. They attain the guarantee on one common observation. This yields a sharp worst-case factor for every fixed $p$ over all positive definite completions satisfying the comparison. The argument neither bounds the absolute condition number by this factor nor identifies a unique decision rule on other observations.
+
+## Matrix weights on the same data
+
+Fix the primal coordinates. Write $A_D,B_D$ for the restrictions to $D$. For a pair of local traces $x,y$ with $d=x-y\in D$, use a linear correction $W:D\to D$ and return $x-Wd$. The complementary projection has energy
+
+```math
+\begin{aligned}
+m_W(d)&=A_D[Wd]+B_D[Wd-d],\\[7pt]
+W_0&=(A_D+B_D)^{-1}B_D,\\[7pt]
+m_W(d)&=m_{W_0}(d)+(A_D+B_D)[(W-W_0)d].
+\end{aligned}
+```
+
+This is the face minimizer in Pechstein and Dohrmann, Lemma 6.4, with $W$ the correction on the first side. The last line follows by completing the square before taking a maximum. Apply complementary projection stability to transfer the pointwise comparison to the top eigenvalue. Compactness of a coordinate sphere for the partially assembled space supplies an attaining vector. A common trace gives an energy ratio of one, and a dimension argument supplies the unit eigenvalue.
+
+For $lB_D\le A_D\le uB_D$ use the two-sided averaging bound on the **restricted** space with no primal constraint. Its complementary bound on $(Wd,Wd-d)$ gives
+
+```math
+q_t(d)\le \max\{g(l,t),g(u,t)\}\,m_W(d).
+```
+
+Thus the scalar guarantee holds even against a matrix benchmark. At $l=1/p$, $u=p$, take $t=1/2$. Scalar maps $W=(1-s)I$ are admissible competitors. The preceding two-system lower bound still applies. This identifies the same sharp factor with the larger comparator class. No commutation of the two restrictions is assumed.
+
+On both four-coordinate systems, the two restricted forms coincide across the hidden alternatives. Thus $W_0$ is the same on both. Equal averaging has condition number $K(p)(p+1)$ on **each** system, with $K(p)=(p+1)^2/(4p)$. The comparison forces the matrix optimum to be at least $p+1$ and a scalar attains that value on each system separately. Consequently this single matrix attains both informed optima.
