@@ -6222,6 +6222,2901 @@ theorem second_shift_limit (u : ℝ → ℝ) (hu : ∀ h ≥ 1, profileMaximizer
   filter_upwards [eventually_ge_atTop 1] with h hh
   linarith only [displacement_remainder hh (hu h hh)]
 
+def phaseEnergy (s t x y : ℝ) := 3*(x^2+y^2)+(s*x-y)^2+(t*y-x)^2
+def phaseDen (b x y : ℝ) := x^2+y^2-2*b*x*y
+def phaseBound (b s t c : ℝ) : Prop := ∀ x y, phaseEnergy s t x y ≤ c * phaseDen b x y
+
+/-! Joint variation of the coupling and the admissible weight interval. -/
+
+def phaseSwitch (b u : ℝ) := b*(4+u^2)-2*u
+
+def firstScale (b : ℝ) :=
+  if b < 2/5 then 4*b/(1+Real.sqrt (1-4*b^2)) else 1
+
+def lastScale (b : ℝ) := min (4*b) 1
+def phaseChoice (b a : ℝ) := min a (firstScale b)
+def equalValue (b u : ℝ) := (3+(1-u)^2)/(1-b)
+def phaseFixed (b a : ℝ) := equalValue b (phaseChoice b a)
+def phaseLimit (b : ℝ) := max 4 (3/(1-b))
+def phaseAdmissible (a s t : ℝ) : Prop := |s| ≤ a ∧ |t| ≤ a
+
+theorem phase_den_pos {b x y : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1) (hn : x ≠ 0 ∨ y ≠ 0) :
+    0 < phaseDen b x y := by
+  have he : 0 < x^2+y^2 := by
+    rcases hn with h|h
+    · exact add_pos_of_pos_of_nonneg (sq_pos_of_ne_zero h) (sq_nonneg _)
+    · exact add_pos_of_nonneg_of_pos (sq_nonneg _) (sq_pos_of_ne_zero h)
+  unfold phaseDen
+  linarith only [mul_pos (sub_pos.mpr hb.2) he, mul_nonneg hb.1 (sq_nonneg (x-y))]
+
+theorem switch_strict {b x y : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1)
+    (hy : y ≤ 1) (hxy : x < y) : phaseSwitch b y < phaseSwitch b x := by
+  have h : 0 < 2-b*(x+y) := by
+    nlinarith [hb.2,mul_nonneg hb.1 (show 0 ≤ 2-(x+y) by linarith)]
+  unfold phaseSwitch
+  linarith only [mul_pos (sub_pos.mpr hxy) h]
+
+theorem first_small {b : ℝ} (hb : 0 ≤ b) (hu : b < 2/5) :
+    0 ≤ firstScale b ∧ firstScale b < 1 ∧ phaseSwitch b (firstScale b) = 0 := by
+  have hh : 9/25 < 1-4*b^2 := by nlinarith
+  have he := Real.sq_sqrt (show 0 ≤ 1-4*b^2 by linarith)
+  have hp : (3:ℝ)/5 < Real.sqrt (1-4*b^2) := by
+    nlinarith [Real.sqrt_nonneg (1-4*b^2)]
+  have ht : 0 < 1+Real.sqrt (1-4*b^2) := by linarith
+  rw [firstScale,ite_eq_left hu]
+  refine ⟨div_nonneg (by linarith) ht.le,(div_lt_iff₀ ht).mpr (by linarith),?_⟩
+  unfold phaseSwitch
+  field_simp
+  rw [show b^2*4 = 4*b^2 by ring]
+  linear_combination 4*b*he
+
+theorem switch_data {b : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1) :
+    firstScale b ∈ Set.Icc (0:ℝ) 1 ∧ 0 ≤ phaseSwitch b (firstScale b) ∧
+      (firstScale b = 1 ∨ phaseSwitch b (firstScale b) = 0) := by
+  rcases lt_or_ge b (2/5) with h|h
+  · obtain ⟨lo,hi,he⟩ := first_small hb.1 h
+    exact ⟨⟨lo,hi.le⟩,he.ge,Or.inr he⟩
+  rw [firstScale,ite_eq_right h.not_gt,phaseSwitch]
+  exact ⟨⟨zero_le_one,le_rfl⟩,by linarith,Or.inl rfl⟩
+
+theorem choice_data {b a : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1) (ha : 0 ≤ a) :
+    phaseChoice b a ∈ Set.Icc (0:ℝ) 1 ∧ phaseChoice b a ≤ a ∧
+    0 ≤ phaseSwitch b (phaseChoice b a) ∧
+    (phaseChoice b a = a ∨ phaseChoice b a = 1 ∨ phaseSwitch b (phaseChoice b a) = 0) := by
+  obtain ⟨⟨hl,hu⟩,hf,he⟩ := switch_data hb
+  unfold phaseChoice
+  rcases lt_or_ge a (firstScale b) with h|h
+  · rw [min_eq_left h.le]
+    exact ⟨⟨ha,h.le.trans hu⟩,le_rfl,hf.trans (switch_strict hb hu h).le,Or.inl rfl⟩
+  rw [min_eq_right h]
+  exact ⟨⟨hl,hu⟩,h,hf,Or.inr he⟩
+
+theorem phase_slack {b : ℝ} (hb : b < 1) (u x y : ℝ) :
+    equalValue b u * phaseDen b x y - phaseEnergy u u x y =
+    phaseSwitch b u / (1-b) * (x-y)^2 := by
+  unfold equalValue phaseDen phaseEnergy phaseSwitch
+  have hh : 0 < 1-b := by linarith
+  field_simp
+  ring
+
+theorem phase_bound_best {b a : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1) (ha : 0 ≤ a) :
+    phaseBound b (phaseChoice b a) (phaseChoice b a) (phaseFixed b a) := by
+  intro x y
+  rw [← sub_nonneg,phaseFixed,phase_slack hb.2]
+  exact mul_nonneg (div_nonneg (choice_data hb ha).2.2.1 (sub_nonneg.mpr hb.2.le)) (sq_nonneg _)
+
+theorem phase_fixed_unique {b a s t : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1) (ha : 0 ≤ a)
+    (hp : phaseAdmissible a s t) (hc : phaseBound b s t (phaseFixed b a)) :
+    s = phaseChoice b a ∧ t = phaseChoice b a := by
+  obtain ⟨⟨hl,hu⟩,_,_,he⟩ := choice_data hb ha
+  set u := phaseChoice b a
+  have h1 := hc 1 1
+  have h2 := hc 1 (-1)
+  unfold phaseFixed at h1 h2
+  change phaseEnergy s t 1 1 ≤ equalValue b u * phaseDen b 1 1 at h1
+  change phaseEnergy s t 1 (-1) ≤ equalValue b u * phaseDen b 1 (-1) at h2
+  have h3 := phase_slack hb.2 u 1 1
+  have h4 := phase_slack hb.2 u 1 (-1)
+  have hz : (s-u)^2 + (t-u)^2 ≤ 0 := by
+    rcases he with h|h|h
+    · have hs := mul_nonneg_of_nonpos_of_nonpos
+        (show s-u ≤ 0 by linarith [le_abs_self s,hp.1]) (sub_nonpos.mpr hu)
+      have ht := mul_nonneg_of_nonpos_of_nonpos
+        (show t-u ≤ 0 by linarith [le_abs_self t,hp.2]) (sub_nonpos.mpr hu)
+      unfold phaseEnergy at h1 h3
+      linarith only [hs,ht,h1,h3]
+    · rw [h] at h3 h1 ⊢
+      unfold phaseEnergy at h1 h3
+      linarith only [h1,h3]
+    · rw [h,zero_div,zero_mul] at h4
+      unfold phaseEnergy at h1 h2 h3 h4
+      linarith only [mul_le_mul_of_nonneg_left (show 3*(1^2+(1:ℝ)^2)+(s*1-1)^2+(t*1-1)^2 ≤
+        3*(1^2+(1:ℝ)^2)+(u*1-1)^2+(u*1-1)^2 by linarith only [h1,h3])
+          (show 0 ≤ 1+u by linarith),
+        mul_le_mul_of_nonneg_left (show 3*(1^2+(-1:ℝ)^2)+(s*1- -1)^2+(t*(-1)-1)^2 ≤
+        3*(1^2+(-1:ℝ)^2)+(u*1- -1)^2+(u*(-1)-1)^2 by linarith only [h2,h4])
+          (show 0 ≤ 1-u by linarith)]
+  constructor <;> nlinarith [sq_nonneg (s-u),sq_nonneg (t-u)]
+
+theorem phase_fixed_least {b a : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1) (ha : 0 ≤ a) :
+    IsLeast {c | ∃ s t, phaseAdmissible a s t ∧ phaseBound b s t c} (phaseFixed b a) := by
+  obtain ⟨⟨hl,_⟩,hu,_,_⟩ := choice_data hb ha
+  have hp : |phaseChoice b a| ≤ a := by rwa [abs_of_nonneg hl]
+  refine ⟨⟨_,_,⟨hp,hp⟩,phase_bound_best hb ha⟩,?_⟩
+  rintro c ⟨s,t,hs,hc⟩
+  by_contra! h
+  have h' : phaseBound b s t (phaseFixed b a) := by
+    intro x y
+    by_cases hn : x ≠ 0 ∨ y ≠ 0
+    · exact (hc x y).trans (mul_le_mul_of_nonneg_right h.le (phase_den_pos hb hn).le)
+    push Not at hn
+    simp [hn.1,hn.2,phaseEnergy,phaseDen]
+  obtain ⟨rfl,rfl⟩ := phase_fixed_unique hb ha hs h'
+  have hd := mul_lt_mul_of_pos_right h (phase_den_pos (x:=1) (y:=1) hb (Or.inl one_ne_zero))
+  unfold phaseFixed at hd
+  linarith only [hd,hc 1 1,phase_slack hb.2 (phaseChoice b a) 1 1]
+
+def phaseRay (a r : ℝ) := fitEnergy a 1 r / 7
+
+def phasePeak (b a v : ℝ) : Prop :=
+  (∀ r ∈ Set.Icc (0:ℝ) 1, phaseRay a r ≤ v * phaseDen b 1 r) ∧
+  ∃ r ∈ Set.Icc (0:ℝ) 1, phaseRay a r = v * phaseDen b 1 r
+
+theorem phase_axis {a : ℝ} (ha : 0 ≤ a) : phaseRay a 0 = 4 := by
+  simp [phaseRay,fitEnergy,clipped,max_eq_left (neg_nonpos.mpr ha)]
+  norm_num
+
+theorem phase_equal (a : ℝ) : phaseRay a 1 = 2*(3+(max 0 (1-a))^2) := by
+  unfold phaseRay fitEnergy clipped
+  rw [mul_one]
+  ring
+
+theorem phase_one_pos {b : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1) (r : ℝ) :
+    0 < phaseDen b 1 r := phase_den_pos hb (Or.inl one_ne_zero)
+
+theorem phase_peak_exists {b : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1) (a : ℝ) :
+    ∃ v, phasePeak b a v := by
+  have hf : Continuous (fun r => phaseRay a r) := by unfold phaseRay fitEnergy clipped; fun_prop
+  have hg : Continuous (fun r => phaseDen b 1 r) := by unfold phaseDen; fun_prop
+  obtain ⟨x,hx,hm⟩ := isCompact_Icc.exists_isMaxOn (Set.nonempty_Icc.mpr zero_le_one)
+    (hf.continuousOn.div hg.continuousOn (fun r _ => (phase_one_pos hb r).ne'))
+  refine ⟨phaseRay a x / phaseDen b 1 x,?_,x,hx,?_⟩
+  · exact fun r hr => (div_le_iff₀ (phase_one_pos hb r)).mp (hm hr)
+  · rw [div_mul_cancel₀ _ (phase_one_pos hb x).ne']
+
+theorem phase_floor {b a v : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1) (ha : 0 ≤ a)
+    (hv : phasePeak b a v) : phaseLimit b ≤ v := by
+  have h := hv.1 0 ⟨le_rfl,zero_le_one⟩
+  have e := hv.1 1 ⟨zero_le_one,le_rfl⟩
+  rw [phase_equal,phaseDen] at e
+  rw [phase_axis ha,phaseDen] at h
+  exact max_le (by linarith) ((div_le_iff₀ (sub_pos.mpr hb.2)).mpr
+    (by linarith [sq_nonneg (max (0:ℝ) (1-a))]))
+
+theorem phase_peak_unique {b a v w : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1)
+    (hv : phasePeak b a v) (hw : phasePeak b a w) : v = w := by
+  obtain ⟨r,hr,he⟩ := hv.2
+  obtain ⟨s,hs,hf⟩ := hw.2
+  exact le_antisymm (le_of_mul_le_mul_right (he.ge.trans (hw.1 r hr)) (phase_one_pos hb r))
+    (le_of_mul_le_mul_right (hf.ge.trans (hv.1 s hs)) (phase_one_pos hb s))
+
+theorem phase_fold {x y : ℝ} (hn : x ≠ 0 ∨ y ≠ 0) (b : ℝ) :
+    phaseDen b x y = (max |x| |y|)^2 * phaseDen b 1 (jumpRatio x y) + 2*b*(|x*y|-x*y) := by
+  have e : max |x| |y| * jumpRatio x y = min |x| |y| :=
+    mul_div_cancel₀ _ (jump_scale hn).ne'
+  have he : (max |x| |y|)^2 * phaseDen b 1 (jumpRatio x y) =
+      phaseDen b (max |x| |y|) (min |x| |y|) := by
+    conv => rhs; rw [← e]
+    unfold phaseDen
+    ring
+  rw [he,abs_mul]
+  rcases le_total |x| |y| with h|h
+  · rw [max_eq_right h,min_eq_left h]
+    simp only [phaseDen,sq_abs]
+    ring
+  rw [max_eq_left h,min_eq_right h]
+  simp only [phaseDen,sq_abs]
+  ring
+
+def phaseTests (b a : ℝ) : Set ℝ :=
+  {z | ∃ x y : ℝ, (x ≠ 0 ∨ y ≠ 0) ∧ ∀ s t : ℝ, phaseAdmissible a s t →
+      z * phaseDen b x y ≤ phaseEnergy s t x y}
+
+theorem phase_peak_greatest {b a v : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1) (ha : 0 ≤ a)
+    (hv : phasePeak b a v) : IsGreatest (phaseTests b a) v := by
+  constructor
+  · obtain ⟨r,hr,he⟩ := hv.2
+    refine ⟨1,r,Or.inl one_ne_zero,?_⟩
+    rintro s t ⟨hs,ht⟩
+    have e := clip_lower hs 1 r
+    have f := clip_lower ht r 1
+    rw [abs_one,abs_of_nonneg hr.1] at e f
+    unfold phaseRay fitEnergy at he
+    unfold phaseEnergy
+    linarith only [e,f,he]
+  rintro w ⟨x,y,hn,hw⟩
+  obtain ⟨s,hs,es⟩ := clip_attained ha x y
+  obtain ⟨t,ht,et⟩ := clip_attained ha y x
+  have hz := hw s t ⟨hs,ht⟩
+  unfold phaseEnergy at hz
+  rw [es,et] at hz
+  have h₀ : w * phaseDen b x y ≤ fitEnergy a |x| |y| / 7 := by
+    simp only [fitEnergy,sq_abs]
+    linarith only [hz]
+  apply le_of_mul_le_mul_right _ (phase_den_pos hb hn)
+  refine h₀.trans ?_
+  rw [(jump_fold hn a).1]
+  conv => rhs; rw [phase_fold hn b]
+  have h₁ := mul_le_mul_of_nonneg_left (hv.1 _ (jump_range hn)) (sq_nonneg (max |x| |y|))
+  unfold phaseRay at h₁
+  have hp : 0 ≤ v := le_trans (by norm_num : (0:ℝ) ≤ 4)
+    ((le_max_left _ _).trans (phase_floor hb ha hv))
+  linarith only [h₁,mul_nonneg (mul_nonneg hp hb.1) (sub_nonneg.mpr (le_abs_self (x*y)))]
+
+theorem phase_minimax {b a v : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1) (ha : 0 ≤ a)
+    (hv : phasePeak b a v) : v ≤ phaseFixed b a := by
+  obtain ⟨x,y,hn,h⟩ := (phase_peak_greatest hb ha hv).1
+  obtain ⟨s,t,hs,ht⟩ := (phase_fixed_least hb ha).1
+  exact le_of_mul_le_mul_right ((h s t hs).trans (ht x y)) (phase_den_pos hb hn)
+
+theorem phase_no_gain {b a v : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1) (ha : 0 ≤ a)
+    (hv : phasePeak b a v) (h : a ≤ firstScale b ∨ 2/5 ≤ b) :
+    v = phaseFixed b a := by
+  refine (phase_minimax hb ha hv).antisymm ?_
+  have he := hv.1 1 ⟨zero_le_one,le_rfl⟩
+  rw [phase_equal,phaseDen] at he
+  unfold phaseFixed equalValue
+  apply (div_le_iff₀ (sub_pos.mpr hb.2)).mpr
+  have hu : 1-phaseChoice b a = max 0 (1-a) := by
+    unfold phaseChoice
+    rcases h with h|h
+    · rw [min_eq_left h,max_eq_right (sub_nonneg.mpr (h.trans (switch_data hb).1.2))]
+    rw [firstScale,ite_eq_right h.not_gt]
+    rcases le_total a 1 with hu|hu
+    · rw [min_eq_left hu,max_eq_right (sub_nonneg.mpr hu)]
+    rw [min_eq_right hu,max_eq_left (sub_nonpos.mpr hu),sub_self]
+  rw [hu]
+  linarith only [he]
+
+theorem phase_arcs {a r : ℝ} (ha : a ≤ 1) (hr : r ∈ Set.Icc (0:ℝ) 1) :
+    (r ≤ a → phaseRay a r = 4-2*a*r+(3+a^2)*r^2) ∧
+    (a ≤ r → phaseRay a r = 4-2*a*r+(3+a^2)*r^2+(r-a)^2) := by
+  obtain ⟨hl,hu⟩ := fit_two_arcs ha hr
+  unfold phaseRay
+  constructor
+  · intro h
+    rw [hl h,innerArc]
+    ring
+  intro h
+  rw [hu h,outerArc,innerArc]
+  ring
+
+theorem phase_lim_small {b : ℝ} (h : b ≤ 1/4) :
+    lastScale b = 4*b ∧ phaseLimit b = 4 :=
+  ⟨min_eq_left (by linarith),max_eq_left ((div_le_iff₀ (by linarith : 0 < 1-b)).mpr (by linarith))⟩
+
+theorem phase_lim_large {b : ℝ} (hu : b < 1) (h : 1/4 ≤ b) :
+    lastScale b = 1 ∧ phaseLimit b = 3/(1-b) :=
+  ⟨min_eq_right (by linarith),max_eq_right ((le_div_iff₀ (sub_pos.mpr hu)).mpr (by linarith))⟩
+
+theorem phase_saturation_upper {b r : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1)
+    (hr : r ∈ Set.Icc (0:ℝ) 1) : phaseRay (lastScale b) r ≤ phaseLimit b * phaseDen b 1 r := by
+  rcases le_total b (1/4) with h|h
+  · obtain ⟨e,f⟩ := phase_lim_small h
+    rw [e,f,phaseDen]
+    obtain ⟨hl,hu⟩ := phase_arcs (show 4*b ≤ 1 by linarith) hr
+    rcases le_total r (4*b) with hr'|hr'
+    · rw [hl hr']
+      have hp : 0 ≤ 1-(4*b)^2 := by nlinarith [hb.1]
+      linarith only [mul_nonneg hp (sq_nonneg r)]
+    rw [hu hr']
+    have hp : 0 ≤ 1-4*b*r := by nlinarith [hr.1,hr.2]
+    linarith only [mul_nonneg hb.1 (add_nonneg (sub_nonneg.mpr hr') (mul_nonneg hr.1 hp))]
+  obtain ⟨e,f⟩ := phase_lim_large hb.2 h
+  rw [e,f,(phase_arcs le_rfl hr).1 hr.2,phaseDen,div_mul_eq_mul_div,
+    le_div_iff₀ (sub_pos.mpr hb.2)]
+  linarith only [mul_nonneg (show 0 ≤ 4*b-1 by linarith) (sq_nonneg (1-r))]
+
+theorem phase_saturation_iff {b a v : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1) (ha : 0 ≤ a)
+    (hv : phasePeak b a v) : v = phaseLimit b ↔ lastScale b ≤ a := by
+  constructor
+  · intro he
+    by_contra! h
+    have ha' : a < 1 := h.trans_le (min_le_right _ _)
+    rcases le_total b (1/4) with hl|hl
+    · obtain ⟨e,f⟩ := phase_lim_small hl
+      rw [e] at h
+      let r := 4*b-a
+      have hp : 0 < r := sub_pos.mpr h
+      have hr : r ∈ Set.Icc (0:ℝ) 1 := ⟨hp.le,by unfold r; linarith⟩
+      have hk := hv.1 r hr
+      rw [he,f,phaseDen] at hk
+      have hr' : 4-2*a*r+(3+a^2)*r^2 ≤ phaseRay a r := by
+        obtain ⟨hi,ho⟩ := phase_arcs ha'.le hr
+        rcases le_total r a with hm|hm
+        · exact (hi hm).ge
+        rw [ho hm]
+        exact le_add_of_nonneg_right (sq_nonneg _)
+      have hq : 4*b-a = r := rfl
+      linarith only [hk,hr',sq_pos_of_pos hp,sq_nonneg (a*r),congrArg (fun x => x*r) hq]
+    have h₁ := hv.1 1 ⟨zero_le_one,le_rfl⟩
+    rw [he,(phase_lim_large hb.2 hl).2,phase_equal,max_eq_right (sub_pos.mpr ha').le,
+      phaseDen,div_mul_eq_mul_div,le_div_iff₀ (sub_pos.mpr hb.2)] at h₁
+    linarith only [h₁,mul_pos (sub_pos.mpr hb.2) (sq_pos_of_pos (sub_pos.mpr ha'))]
+  intro h
+  obtain ⟨r,hr,he⟩ := hv.2
+  refine le_antisymm (le_of_mul_le_mul_right ?_ (phase_one_pos hb r)) (phase_floor hb ha hv)
+  rw [← he]
+  exact le_trans (div_le_div_of_nonneg_right (fit_antitone h zero_le_one hr.1)
+    (by norm_num : (0:ℝ) ≤ 7)) (phase_saturation_upper hb hr)
+
+theorem phase_balanced {b u : ℝ} (hb : b < 1) (he : phaseSwitch b u = 0) :
+    equalValue b u = 4+u^2 := by
+  unfold phaseSwitch at he
+  rw [equalValue,div_eq_iff (sub_pos.mpr hb).ne']
+  linarith only [he]
+
+theorem phase_open_data {b a : ℝ} (hb : 0 < b) (hu : b < 2/5) (ha : firstScale b < a) :
+    firstScale b ∈ Set.Ioo (0:ℝ) 1 ∧ phaseSwitch b (firstScale b) = 0 ∧
+    phaseFixed b a = 4+(firstScale b)^2 := by
+  obtain ⟨_,hl,he⟩ := first_small hb.le hu
+  have hp : 0 < firstScale b := by
+    unfold phaseSwitch at he
+    linarith only [he,mul_pos hb (show 0 < 4+(firstScale b)^2 by positivity)]
+  rw [phaseFixed,phaseChoice,min_eq_right ha.le]
+  exact ⟨⟨hp,hl⟩,he,phase_balanced (by linarith) he⟩
+
+theorem phase_open_iff {b a v : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1) (ha : 0 ≤ a)
+    (hv : phasePeak b a v) :
+    v < phaseFixed b a ↔ 0 < b ∧ b < 2/5 ∧ firstScale b < a := by
+  constructor
+  · intro h
+    have hh : ¬(a ≤ firstScale b ∨ 2/5 ≤ b) :=
+      fun hc => h.ne (phase_no_gain hb ha hv hc)
+    push Not at hh
+    refine ⟨?_,hh.2,hh.1⟩
+    by_contra! hg
+    have h0 := hb.1.antisymm hg
+    have he : firstScale b = 0 := by simp [← h0,firstScale]
+    have hd := (le_max_left _ _).trans (phase_floor hb ha hv)
+    rw [phaseFixed,phaseChoice,min_eq_right hh.1.le,he,equalValue,← h0] at h
+    linarith
+  rintro ⟨hp,hu,ho⟩
+  obtain ⟨⟨hl,hm⟩,hf,hc⟩ := phase_open_data hp hu ho
+  obtain ⟨r,hr,he⟩ := hv.2
+  rcases hr.1.eq_or_lt with h|h
+  · rw [← h,phase_axis ha,phaseDen] at he
+    rw [hc]
+    nlinarith [sq_pos_of_pos hl]
+  let u := firstScale b
+  let t := min a 1
+  have ht : u < t := lt_min ho hm
+  have ht' : t ≤ 1 := min_le_right _ _
+  have e := clip_lower (show |u| ≤ a by rw [abs_of_pos hl]; exact ho.le) 1 r
+  have f := clip_lower (show |t| ≤ a by rw [abs_of_pos (hl.trans ht)]; exact min_le_left _ _) r 1
+  rw [abs_one,abs_of_nonneg hr.1] at e f
+  have hh : (t*r-1)^2 < (u*r-1)^2 := by
+    have hi := mul_lt_mul_of_pos_right ht h
+    have hg : t*r ≤ 1 := by nlinarith [hr.2]
+    nlinarith
+  have ht₀ := phase_slack hb.2 (firstScale b) 1 r
+  rw [hf,zero_div,zero_mul] at ht₀
+  rw [phaseFixed,phaseChoice,min_eq_right ho.le]
+  apply lt_of_mul_lt_mul_right _ (phase_one_pos hb r).le
+  unfold phaseEnergy at ht₀
+  unfold phaseRay fitEnergy at he
+  linarith only [e,f,hh,he,ht₀]
+
+def phaseH (b a r : ℝ) := 4*b-a-(1-a^2)*r+(a-b*(3+a^2))*r^2
+
+theorem phase_middle_root {b a : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1)
+    (ho : firstScale b < a) (hs : a < lastScale b) :
+    ∃ x ∈ Set.Ioo (0:ℝ) a, phaseH b a x = 0 := by
+  have ha := (switch_data hb).1.1.trans_lt ho
+  have hu : a < 1 := hs.trans_le (min_le_right _ _)
+  have he : phaseSwitch b (firstScale b) = 0 :=
+    (switch_data hb).2.2.resolve_left (ne_of_lt (ho.trans hu))
+  have hn : phaseSwitch b a < 0 := (switch_strict hb hu.le ho).trans_eq he
+  have h₀ : 0 < phaseH b a 0 := by simpa [phaseH] using sub_pos.mpr (show a < 4*b from hs.trans_le (min_le_left _ _))
+  have h₁ : phaseH b a a < 0 := by
+    have hi := mul_neg_of_neg_of_pos hn (show 0 < 1-a^2 by nlinarith)
+    unfold phaseH
+    unfold phaseSwitch at hi
+    linarith only [hi]
+  have hf : Continuous (phaseH b a) := by unfold phaseH; fun_prop
+  obtain ⟨x,hx,he'⟩ := intermediate_value_Icc' ha.le hf.continuousOn
+    (show 0 ∈ Set.Icc (phaseH b a a) (phaseH b a 0) from ⟨h₁.le,h₀.le⟩)
+  refine ⟨x,⟨hx.1.lt_of_ne ?_,hx.2.lt_of_ne ?_⟩,he'⟩
+  · rintro rfl
+    exact h₀.ne he'.symm
+  rintro rfl
+  exact h₁.ne he'
+
+theorem phase_contact {a b x : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1)
+    (hu : a < 1) (hx : x ∈ Set.Ioo (0:ℝ) a) (hf : phaseSwitch b a < 0)
+    (hh : phaseH b a x = 0) :
+    ∃ z, phasePeak b a z ∧
+      (∀ r ∈ Set.Icc (0:ℝ) 1, phaseRay a r = z * phaseDen b 1 r ↔ r = x) ∧
+      (1-b^2)*z^2-(7+a^2-2*a*b)*z+3*(4+a^2) = 0 ∧
+      0 < 2*(1-b^2)*z-(7+a^2-2*a*b) := by
+  have ha := hx.1.trans hx.2
+  have hl := hx.2.trans hu
+  have hxa : x ∈ Set.Icc (0:ℝ) 1 := ⟨hx.1.le,hl.le⟩
+  let z := phaseRay a x / phaseDen b 1 x
+  let K := z-3-a^2
+  have hq : phaseRay a x = z * phaseDen b 1 x :=
+    (div_mul_cancel₀ _ (phase_one_pos hb x).ne').symm
+  have he := hq
+  rw [(phase_arcs hu.le hxa).1 hx.2.le,phaseDen] at he
+  have hd : K*x = b*z-a := by
+    apply mul_left_cancel₀ (phase_one_pos hb x).ne'
+    unfold phaseDen K
+    unfold phaseH at hh
+    linear_combination (b-x)*he - hh
+  have hz : z-4 = K*x^2 := by
+    unfold K at hd ⊢
+    linear_combination -he - 2*x*hd
+  have hk : 0 < K := by
+    have hK : K*(1-x^2) = 1-a^2 := by unfold K at hz ⊢; linarith only [hz]
+    exact pos_of_mul_pos_left (hK.symm ▸ (show 0 < 1-a^2 by nlinarith))
+      (by nlinarith [hx.1] : 0 ≤ 1-x^2)
+  have hi (r : ℝ) (hr : r ∈ Set.Icc (0:ℝ) 1) (hr' : r ≤ a) :
+      z * phaseDen b 1 r - phaseRay a r = K*(r-x)^2 := by
+    rw [(phase_arcs hu.le hr).1 hr',phaseDen]
+    unfold K at hd hz ⊢
+    linear_combination hz + 2*r*hd
+  have hn (r : ℝ) (hr : r ∈ Set.Icc (0:ℝ) 1) (hne : r ≠ x) :
+      phaseRay a r < z * phaseDen b 1 r := by
+    rcases le_or_gt r a with h|h
+    · exact sub_pos.mp ((hi r hr h).symm ▸ mul_pos hk (sq_pos_of_ne_zero (sub_ne_zero.mpr hne)))
+    have haa : a ∈ Set.Icc (0:ℝ) 1 := ⟨ha.le,hu.le⟩
+    have ht : phaseRay a a < z * phaseDen b 1 a := by
+      have hs := hi a haa le_rfl
+      linarith only [hs,mul_pos hk (sq_pos_of_pos (sub_pos.mpr hx.2))]
+    have hv : phaseRay a r * phaseDen b 1 a < phaseRay a a * phaseDen b 1 r := by
+      rw [(phase_arcs hu.le hr).2 h.le,(phase_arcs hu.le haa).1 le_rfl,phaseDen,phaseDen]
+      have hp := mul_neg_of_neg_of_pos hf (mul_pos (sub_pos.mpr h)
+        (show 0 < 1-a*r by nlinarith [hr.2]))
+      unfold phaseSwitch at hp
+      linarith only [hp]
+    apply lt_of_mul_lt_mul_right _ (phase_one_pos hb a).le
+    exact hv.trans (by simpa only [mul_assoc,mul_left_comm,mul_comm] using
+      mul_lt_mul_of_pos_right ht (phase_one_pos hb r))
+  refine ⟨z,⟨?_,x,hxa,hq⟩,?_,?_,?_⟩
+  · intro r hr
+    by_cases h : r = x
+    · exact h.symm ▸ hq.le
+    exact (hn r hr h).le
+  · intro r hr
+    exact ⟨fun h => Classical.byContradiction fun hne => (hn r hr hne).ne h,fun h => h.symm ▸ hq⟩
+  · unfold K at hd hz
+    linear_combination (z-3-a^2)*hz + ((z-3-a^2)*x+(b*z-a))*hd
+  · have hp := mul_pos hk (phase_one_pos hb x)
+    unfold phaseDen K at hp
+    unfold K at hd hz
+    linarith only [hp,hz,congrArg (fun t => b*t) hd]
+
+theorem phase_mid_solution {a b v : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1)
+    (ho : firstScale b < a) (hs : a < lastScale b) (hv : phasePeak b a v) :
+    (∃ x ∈ Set.Ioo (0:ℝ) a, phaseH b a x = 0 ∧
+      ∀ r ∈ Set.Icc (0:ℝ) 1, phaseRay a r = v * phaseDen b 1 r ↔ r = x) ∧
+      (1-b^2)*v^2-(7+a^2-2*a*b)*v+3*(4+a^2) = 0 ∧
+      0 < 2*(1-b^2)*v-(7+a^2-2*a*b) := by
+  obtain ⟨x,hx,hh⟩ := phase_middle_root hb ho hs
+  have hu : a < 1 := hs.trans_le (min_le_right _ _)
+  have he : phaseSwitch b (firstScale b) = 0 :=
+    (switch_data hb).2.2.resolve_left (ne_of_lt (ho.trans hu))
+  have hn := (switch_strict hb hu.le ho).trans_eq he
+  obtain ⟨z,hz,hq,hc⟩ := phase_contact hb hu hx hn hh
+  rw [phase_peak_unique hb hv hz]
+  exact ⟨⟨x,hx,hh,hq⟩,hc⟩
+
+theorem phase_tied (r : ℝ) (hr : r ∈ Set.Icc (0:ℝ) 1) :
+    phaseRay 1 r = 4 * phaseDen (1/4) 1 r := by
+  rw [(phase_arcs le_rfl hr).1 hr.2,phaseDen]
+  ring
+
+theorem phase_after_tie {a r : ℝ} (ha : 1 < a) (hr : r ∈ Set.Icc (0:ℝ) 1) :
+    phaseRay a r = 4 * phaseDen (1/4) 1 r ↔ r = 0 ∨ r = 1 := by
+  have hh := zero_lt_one.trans ha
+  constructor
+  · intro h
+    by_contra! hn
+    have hp : 0 < r := hr.1.lt_of_ne hn.1.symm
+    have hu : r < 1 := hr.2.lt_of_ne hn.2
+    have ht : max 0 (1-a*r) < 1-r := max_lt (by linarith) (by nlinarith)
+    have he := sq_lt_sq' (show -(1-r) < max 0 (1-a*r) from
+      lt_of_lt_of_le (by linarith) (le_max_left _ _)) ht
+    unfold phaseRay fitEnergy clipped phaseDen at h
+    rw [mul_one,max_eq_left (sub_nonpos.mpr (hu.trans ha).le)] at h
+    linarith only [h,he]
+  rintro (rfl|rfl)
+  · rw [phase_axis hh.le,phaseDen]; norm_num
+  rw [phase_equal,max_eq_left (sub_nonpos.mpr ha.le),phaseDen]
+  norm_num
+
+theorem phase_scale_criterion {b z : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1) (hu : b < 2/5)
+    (hz : z ∈ Set.Icc (0:ℝ) 1) (he : phaseSwitch b z = 0) :
+    firstScale b = z := by
+  have hh := (first_small hb.1 hu).2
+  rcases lt_trichotomy (firstScale b) z with h|h|h
+  · exact False.elim ((switch_strict hb hz.2 h).ne (he.trans hh.2.symm))
+  · exact h
+  exact False.elim ((switch_strict hb hh.1.le h).ne (hh.2.trans he.symm))
+
+theorem phase_reference :
+    firstScale (4/17)/4 = 1/8 ∧ lastScale (4/17)/4 = 4/17 := by
+  have he := phase_scale_criterion (b:=4/17) (z:=1/2) (by constructor <;> norm_num)
+    (by norm_num) (by constructor <;> norm_num) (by norm_num [phaseSwitch])
+  norm_num [he,lastScale]
+
+theorem phase_quarter : firstScale (1/4) = 4-2*Real.sqrt 3 ∧
+    0 < 4-2*Real.sqrt 3 ∧ 4-2*Real.sqrt 3 < 1 := by
+  have hh := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 3)
+  have hl : 0 < 4-2*Real.sqrt 3 := by nlinarith
+  have hu : 4-2*Real.sqrt 3 < 1 := by nlinarith [Real.sqrt_nonneg 3]
+  exact ⟨phase_scale_criterion (by constructor <;> norm_num) (by norm_num) ⟨hl.le,hu.le⟩
+    (by unfold phaseSwitch; linarith only [hh]),hl,hu⟩
+
+/-! A partially assembled family. The entries of the shared primal variable
+are τ/2, and s,t are scaled offsets from the midpoint of the weight interval. -/
+
+def primalCoupling (τ : ℝ) := 16/(3*τ-16)
+
+theorem primalCoupling_range {τ : ℝ} (hτ : 16 < τ) :
+    0 < primalCoupling τ ∧ primalCoupling τ < 1/2 := by
+  have hd : 0 < 3*τ-16 := by linarith
+  exact ⟨div_pos (by norm_num) hd,(div_lt_iff₀ hd).mpr (by linarith)⟩
+
+theorem primalCoupling_inverse {b : ℝ} (hb : 0 < b) (hu : b < 1/2) :
+    16 < 16*(1+b)/(3*b) ∧ primalCoupling (16*(1+b)/(3*b)) = b := by
+  have h : 16 < 16*(1+b)/(3*b) :=
+    (lt_div_iff₀ (mul_pos (by norm_num) hb)).mpr (by linarith)
+  refine ⟨h,(div_eq_iff (by linarith : 3*(16*(1+b)/(3*b))-16 ≠ 0)).mpr ?_⟩
+  field_simp
+  ring
+
+theorem primalCoupling_anchors :
+    primalCoupling 28 = 4/17 ∧ primalCoupling (80/3) = 1/4 := by
+  norm_num [primalCoupling]
+
+def primalLeft (τ x y z : ℝ) := (x^2+y^2-x*y)/2 - 2*z*(x+y) + τ*z^2/2
+def primalRight (τ x y z : ℝ) := (x^2+y^2+x*y)/2 + 2*z*(x+y) + τ*z^2/2
+
+theorem primal_squares (τ x y z : ℝ) :
+    primalLeft τ x y z = (x+y-8*z)^2/8 + 3*(x-y)^2/8 + (τ-16)*z^2/2 ∧
+    primalRight τ x y z = (x+y+8*z)^2/8 + (x-y)^2/8 + (x+y)^2/4 + (τ-16)*z^2/2 := by
+  unfold primalLeft primalRight
+  constructor <;> ring
+
+theorem primal_positive {τ : ℝ} (hτ : 16 < τ) (x y z : ℝ) (hn : x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) :
+    0 < primalLeft τ x y z ∧ 0 < primalRight τ x y z := by
+  rw [(primal_squares τ x y z).1,(primal_squares τ x y z).2]
+  by_cases hz : z = 0
+  · subst z
+    have hp : 0 < x^2+y^2 := by
+      rcases hn with hx|hy|hz
+      · exact add_pos_of_pos_of_nonneg (sq_pos_of_ne_zero hx) (sq_nonneg _)
+      · exact add_pos_of_nonneg_of_pos (sq_nonneg _) (sq_pos_of_ne_zero hy)
+      · exact (hz rfl).elim
+    constructor <;> linarith only [hp,sq_nonneg (x-y),sq_nonneg (x+y)]
+  have hw := mul_pos (sub_pos.mpr hτ) (sq_pos_of_ne_zero hz)
+  constructor <;> linarith only [hw,sq_nonneg (x-y),sq_nonneg (x+y),
+    sq_nonneg (x+y-8*z),sq_nonneg (x+y+8*z)]
+
+theorem primal_positive_iff (τ : ℝ) :
+    (∀ x y z : ℝ, (x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) →
+      0 < primalLeft τ x y z ∧ 0 < primalRight τ x y z) ↔ 16 < τ := by
+  refine ⟨fun h => ?_,fun h => primal_positive h⟩
+  have he := (h 4 4 1 (Or.inr (Or.inr one_ne_zero))).1
+  unfold primalLeft at he
+  linarith only [he]
+
+def primalMinimum (τ x y : ℝ) := 3*(x^2+y^2)/16 - (x+y)^2/τ
+
+theorem primal_split {τ : ℝ} (hτ : 16 < τ) (x y u v z : ℝ) :
+    primalLeft τ u v z + primalRight τ (u-x) (v-y) z = primalMinimum τ x y +
+      (u-x/2-y/4)^2 + (v-y/2-x/4)^2 + τ*(z-(x+y)/τ)^2 := by
+  have ht : τ ≠ 0 := by linarith
+  unfold primalLeft primalRight primalMinimum
+  field_simp
+  ring
+
+theorem primal_minimum {τ : ℝ} (hτ : 16 < τ) (x y : ℝ) :
+    IsLeast {c | ∃ u v z, primalLeft τ u v z + primalRight τ (u-x) (v-y) z = c}
+      (primalMinimum τ x y) := by
+  constructor
+  · refine ⟨x/2+y/4,y/2+x/4,(x+y)/τ,?_⟩
+    rw [primal_split hτ]
+    ring
+  · rintro c ⟨u,v,z,rfl⟩
+    rw [primal_split hτ]
+    linarith only [sq_nonneg (u-x/2-y/4),sq_nonneg (v-y/2-x/4),
+      mul_nonneg (show 0 ≤ τ by linarith) (sq_nonneg (z-(x+y)/τ))]
+
+theorem primal_normalization {τ : ℝ} (hτ : 16 < τ) (x y : ℝ) :
+    16*(1+primalCoupling τ)*primalMinimum τ x y =
+      3*phaseDen (primalCoupling τ) x y := by
+  have hd : 3*τ-16 ≠ 0 := by linarith
+  have ht : τ ≠ 0 := by linarith
+  unfold primalMinimum primalCoupling phaseDen
+  field_simp
+  ring
+
+theorem primal_family_anchor (x y z : ℝ) :
+    primalLeft 28 x y z = partA x y z ∧ primalRight 28 x y z = partB x y z ∧
+    primalMinimum 28 x y = jointMin x y := by
+  unfold primalLeft primalRight primalMinimum partA partB jointMin
+  refine ⟨?_,?_,?_⟩ <;> ring
+
+def phaseLeftForm {τ : ℝ} (hτ : 16 < τ) : Energy Node where
+  form := LinearMap.mk₂ ℝ (fun a b =>
+    (a.1*b.1+a.2.1*b.2.1)/2 - (a.1*b.2.1+a.2.1*b.1)/4 -
+    a.2.2*(b.1+b.2.1) - (a.1+a.2.1)*b.2.2 + τ*a.2.2*b.2.2/2)
+    (by intros; simp; ring) (by intros; simp; ring)
+    (by intros; simp; ring) (by intros; simp; ring)
+  sym := by intros; simp; ring
+  pos := by
+    rintro ⟨x,y,z⟩ hn
+    have e := (primal_positive hτ x y z (by
+      by_contra! h
+      exact hn (by rw [h.1,h.2.1,h.2.2]; rfl))).1
+    simp only [LinearMap.mk₂_apply]
+    unfold primalLeft at e
+    linarith only [e]
+
+def phaseRightForm {τ : ℝ} (hτ : 16 < τ) : Energy Node where
+  form := LinearMap.mk₂ ℝ (fun a b =>
+    (a.1*b.1+a.2.1*b.2.1)/2 + (a.1*b.2.1+a.2.1*b.1)/4 +
+    a.2.2*(b.1+b.2.1) + (a.1+a.2.1)*b.2.2 + τ*a.2.2*b.2.2/2)
+    (by intros; simp; ring) (by intros; simp; ring)
+    (by intros; simp; ring) (by intros; simp; ring)
+  sym := by intros; simp; ring
+  pos := by
+    rintro ⟨x,y,z⟩ hn
+    have e := (primal_positive hτ x y z (by
+      by_contra! h
+      exact hn (by rw [h.1,h.2.1,h.2.2]; rfl))).2
+    simp only [LinearMap.mk₂_apply]
+    unfold primalRight at e
+    linarith only [e]
+
+theorem phase_forms {τ : ℝ} (hτ : 16 < τ) (x y z : ℝ) :
+    (phaseLeftForm hτ).form (x,y,z) (x,y,z) = primalLeft τ x y z ∧
+    (phaseRightForm hτ).form (x,y,z) (x,y,z) = primalRight τ x y z := by
+  simp only [phaseLeftForm,phaseRightForm,LinearMap.mk₂_apply,primalLeft,primalRight]
+  constructor <;> ring
+
+def phaseCorrection (s t : ℝ) := diagonalMap ((s+2)/4) ((t+2)/4)
+
+theorem phase_input {τ : ℝ} (hτ : 16 < τ) (x y u v z : ℝ) :
+    (partialEnergy freePair (phaseLeftForm hτ) (phaseRightForm hτ)).form
+      (windowPair x y u v z) (windowPair x y u v z) =
+    primalLeft τ u v z + primalRight τ (u-x) (v-y) z :=
+  congrArg₂ (· + ·) (phase_forms hτ u v z).1 (phase_forms hτ (u-x) (v-y) z).2
+
+theorem phase_output {τ : ℝ} (hτ : 16 < τ) (s t x y u v z : ℝ) :
+    faceCost freePair (phaseLeftForm hτ) (phaseRightForm hτ) (phaseCorrection s t)
+      (jumpVector freePair (windowPair x y u v z)) = phaseEnergy s t x y / 16 := by
+  have hv : jumpVector freePair (windowPair x y u v z) =
+      (⟨(x,y,0),in_free x y⟩ : freePair) := by
+    apply Subtype.ext
+    change (u-(u-x),v-(v-y),z-z) = (x,y,0)
+    simp
+  rw [hv]
+  let w := (s+2)/4
+  let q := (t+2)/4
+  change (phaseLeftForm hτ).form (w*x,q*y,0) (w*x,q*y,0) +
+    (phaseRightForm hτ).form (w*x-x,q*y-y,0-0) (w*x-x,q*y-y,0-0) = _
+  rw [sub_zero,(phase_forms hτ _ _ _).1,(phase_forms hτ _ _ _).2]
+  unfold primalLeft primalRight phaseEnergy w q
+  ring
+
+theorem phase_cost_unit {τ : ℝ} (hτ : 16 < τ) (c x y : ℝ) :
+    (1+primalCoupling τ)/3*c*primalMinimum τ x y =
+      c*phaseDen (primalCoupling τ) x y/16 := by
+  have he := congrArg (c * ·) (primal_normalization hτ x y)
+  linarith only [he]
+
+theorem primal_scale_positive {τ : ℝ} (hτ : 16 < τ) :
+    0 < (1+primalCoupling τ)/3 :=
+  div_pos (add_pos zero_lt_one (primalCoupling_range hτ).1) (by norm_num)
+
+/-- Quantification over the full partially assembled space includes
+every minimizing split. -/
+theorem phase_assembled_criterion {τ : ℝ} (hτ : 16 < τ) (s t c : ℝ) :
+    phaseBound (primalCoupling τ) s t c ↔
+    ∀ p : paired freePair, faceCost freePair (phaseLeftForm hτ) (phaseRightForm hτ)
+      (phaseCorrection s t) (jumpVector freePair p) ≤
+      (1+primalCoupling τ)/3*c*(partialEnergy freePair (phaseLeftForm hτ)
+        (phaseRightForm hτ)).form p p := by
+  constructor
+  · intro hu p
+    have hc : 0 ≤ c := by
+      have ht := hu 1 0
+      unfold phaseEnergy phaseDen at ht
+      linarith only [ht,sq_nonneg s]
+    obtain ⟨x,y,u,v,z,rfl⟩ := window_pair_surjective p
+    rw [phase_input,phase_output]
+    have he := mul_le_mul_of_nonneg_left
+      ((primal_minimum hτ x y).2 ⟨u,v,z,rfl⟩) (mul_nonneg (primal_scale_positive hτ).le hc)
+    rw [phase_cost_unit hτ] at he
+    exact le_trans (div_le_div_of_nonneg_right (hu x y) (by norm_num)) he
+  · intro hu x y
+    obtain ⟨u,v,z,hz⟩ := (primal_minimum hτ x y).1
+    have he := hu (windowPair x y u v z)
+    rw [phase_input,phase_output,hz,phase_cost_unit hτ] at he
+    linarith only [he]
+
+def phaseSpectrum {τ : ℝ} (hτ : 16 < τ) (s t : ℝ) : Set ℝ :=
+  {c | End.HasEigenvalue (faceAction freePair (phaseLeftForm hτ) (phaseRightForm hτ)
+    (phaseCorrection s t)) c}
+
+theorem phase_spectrum {τ : ℝ} (hτ : 16 < τ) (s t : ℝ) :
+    IsLeast (phaseSpectrum hτ s t) 1 ∧
+      ∃ c, IsGreatest (phaseSpectrum hτ s t) ((1+primalCoupling τ)/3*c) ∧
+        IsLeast {d | phaseBound (primalCoupling τ) s t d} c := by
+  obtain ⟨hl,z,hz,_⟩ := face_peak free_active free_proper (phaseLeftForm hτ)
+    (phaseRightForm hτ) (phaseCorrection s t)
+  have hr := residual_minimum free_active free_proper hz
+  let w := (1+primalCoupling τ)/3
+  have hw : 0 < w := primal_scale_positive hτ
+  have e : w*(z/w) = z := mul_div_cancel₀ _ hw.ne'
+  refine ⟨hl,z/w,?_,(phase_assembled_criterion hτ s t _).mpr ?_,?_⟩
+  · rw [show (1+primalCoupling τ)/3*(z/w) = z from e]
+    exact hz
+  · rw [show (1+primalCoupling τ)/3*(z/w) = z from e]
+    exact hr.1
+  · intro d hd
+    apply le_of_mul_le_mul_left _ hw
+    rw [e]
+    exact hr.2 ((phase_assembled_criterion hτ s t d).mp hd)
+
+theorem phase_spectrum_iff {τ : ℝ} (hτ : 16 < τ) (s t c : ℝ) :
+    IsGreatest (phaseSpectrum hτ s t) ((1+primalCoupling τ)/3*c) ↔
+      IsLeast {d | phaseBound (primalCoupling τ) s t d} c := by
+  obtain ⟨_,d,ht,hl⟩ := phase_spectrum hτ s t
+  refine ⟨fun he => ?_,fun he => ?_⟩
+  · exact mul_left_cancel₀ (primal_scale_positive hτ).ne' (ht.unique he) ▸ hl
+  · exact hl.unique he ▸ ht
+
+theorem primalCoupling_quarter {τ : ℝ} (hτ : 16 < τ) :
+    (primalCoupling τ < 1/4 ↔ 80/3 < τ) ∧
+    (primalCoupling τ = 1/4 ↔ τ = 80/3) ∧
+    (1/4 < primalCoupling τ ↔ τ < 80/3) := by
+  have hd : 0 < 3*τ-16 := by linarith
+  rw [primalCoupling,div_lt_iff₀ hd,div_eq_iff hd.ne',lt_div_iff₀ hd]
+  refine ⟨?_,?_,?_⟩ <;> constructor <;> intro h <;> linarith only [h]
+
+theorem primalCoupling_two_fifths {τ : ℝ} (hτ : 16 < τ) :
+    (primalCoupling τ < 2/5 ↔ 56/3 < τ) ∧
+    (primalCoupling τ = 2/5 ↔ τ = 56/3) ∧
+    (2/5 < primalCoupling τ ↔ τ < 56/3) := by
+  have hd : 0 < 3*τ-16 := by linarith
+  rw [primalCoupling,div_lt_iff₀ hd,div_eq_iff hd.ne',lt_div_iff₀ hd]
+  refine ⟨?_,?_,?_⟩ <;> constructor <;> intro h <;> linarith only [h]
+
+theorem phase_forms_anchor (h : (16:ℝ) < 28) :
+    phaseLeftForm h = windowA ∧ phaseRightForm h = windowB := by
+  have lift {A B : Energy Node} (he : A.form = B.form) : A = B := by
+    cases A
+    cases B
+    congr
+  constructor
+  · apply lift
+    apply LinearMap.ext
+    intro x
+    apply LinearMap.ext
+    intro y
+    simp only [phaseLeftForm,windowA,LinearMap.mk₂_apply]
+    ring
+  · apply lift
+    apply LinearMap.ext
+    intro x
+    apply LinearMap.ext
+    intro y
+    simp only [phaseRightForm,windowB,LinearMap.mk₂_apply]
+    ring
+
+theorem phase_spectrum_anchor (s t : ℝ) :
+    phaseSpectrum (τ := 28) (by norm_num) (4*s-2) (4*t-2) = cornerSpectrum s t := by
+  obtain ⟨ha,hb⟩ := phase_forms_anchor (by norm_num)
+  unfold phaseSpectrum phaseCorrection
+  rw [ha,hb,show (4*s-2+2)/4 = s by ring,show (4*t-2+2)/4 = t by ring]
+  rfl
+
+/-! A scalar comparison. The two competing estimates are hypotheses,
+so the normalization p need not arise from a trace problem. -/
+
+def relativeCenter (p : ℝ) := Real.sqrt (p+1)/(Real.sqrt (p+1)+Real.sqrt p)
+def relativeFactor (p : ℝ) := 1+1/(Real.sqrt (p+1)+Real.sqrt p)^2
+
+theorem phase_relative_contact {p : ℝ} (hp : 0 < p) :
+    relativeCenter p ∈ Set.Ioo (0:ℝ) 1 ∧
+    1+(relativeCenter p)^2/(p+1) = relativeFactor p ∧
+    1+(1-relativeCenter p)^2/p = relativeFactor p ∧
+    relativeFactor p < 2 := by
+  have hc := add_pos hp zero_lt_one
+  have hu := Real.sqrt_pos.2 hc
+  have hv := Real.sqrt_pos.2 hp
+  have hs := add_pos hu hv
+  have h1 := Real.sq_sqrt hc.le
+  have h2 := Real.sq_sqrt hp.le
+  have he : 1-relativeCenter p = Real.sqrt p/(Real.sqrt (p+1)+Real.sqrt p) := by
+    unfold relativeCenter
+    field_simp
+    ring
+  refine ⟨⟨div_pos hu hs,(div_lt_one hs).mpr (by linarith only [hv])⟩,?_,?_,?_⟩
+  · unfold relativeCenter relativeFactor
+    rw [div_pow,h1]
+    field_simp
+  · rw [he,div_pow,h2,relativeFactor]
+    field_simp
+  · have hk : 1 < (Real.sqrt (p+1)+Real.sqrt p)^2 := by
+      linarith only [h1,h2,hp,mul_pos hu hv]
+    unfold relativeFactor
+    linarith only [(div_lt_one (zero_lt_one.trans hk)).mpr hk]
+
+theorem phase_relative {p C V z : ℝ} (hp : 0 < p) (hv : 0 < V)
+    (hz : z ∈ Set.Icc (0:ℝ) 1) (h1 : C ≤ V*(1+z^2/(p+1)))
+    (h2 : C ≤ V*(1+(1-z)^2/p)) :
+    C/V ≤ relativeFactor p ∧ relativeFactor p < 2 ∧
+      (C/V = relativeFactor p ↔ z = relativeCenter p ∧ C = V*(1+z^2/(p+1))) := by
+  obtain ⟨⟨hu,hw⟩,he,hf,hg⟩ := phase_relative_contact hp
+  have ha := (div_le_iff₀ hv).mpr (h1.trans_eq (mul_comm _ _))
+  have hb := (div_le_iff₀ hv).mpr (h2.trans_eq (mul_comm _ _))
+  have strict (hne : z ≠ relativeCenter p) : C/V < relativeFactor p := by
+    rcases lt_or_gt_of_ne hne with hl|hl
+    · rw [← he]
+      have hsq : z^2 < (relativeCenter p)^2 := by
+        linarith only [mul_pos (sub_pos.mpr hl) (add_pos_of_pos_of_nonneg hu hz.1)]
+      exact ha.trans_lt (add_lt_add_right
+        (div_lt_div_of_pos_right hsq (add_pos hp zero_lt_one)) 1)
+    · rw [← hf]
+      have hsq : (1-z)^2 < (1-relativeCenter p)^2 := by
+        linarith only [mul_pos (sub_pos.mpr hl)
+          (add_pos_of_pos_of_nonneg (sub_pos.mpr hw) (sub_nonneg.mpr hz.2))]
+      exact hb.trans_lt (add_lt_add_right (div_lt_div_of_pos_right hsq hp) 1)
+  refine ⟨?_,hg,?_⟩
+  · by_cases h : z = relativeCenter p
+    · rw [← he,← h]
+      exact ha
+    · exact (strict h).le
+  · constructor
+    · intro e
+      have h : z = relativeCenter p := by
+        by_contra hn
+        exact (strict hn).ne e
+      refine ⟨h,?_⟩
+      rw [h,he,mul_comm]
+      exact (div_eq_iff hv.ne').mp e
+    · rintro ⟨rfl,h⟩
+      rw [h,he,mul_comm]
+      exact mul_div_cancel_right₀ _ hv.ne'
+
+theorem relative_radicals_three :
+    relativeCenter 3 = 4-2*Real.sqrt 3 ∧ relativeFactor 3 = 8-4*Real.sqrt 3 := by
+  have hu : Real.sqrt (3+1) = 2 := by
+    rw [Real.sqrt_eq_iff_eq_sq (by norm_num) (by norm_num)]
+    norm_num
+  have hv := Real.sq_sqrt (show (0:ℝ) ≤ 3 by norm_num)
+  have hs : 0 < 2+Real.sqrt 3 := add_pos (by norm_num) (Real.sqrt_pos.2 (by norm_num))
+  unfold relativeCenter relativeFactor
+  rw [hu]
+  constructor
+  · apply (div_eq_iff hs.ne').mpr
+    linarith only [hv]
+  · rw [show 8-4*Real.sqrt 3 = 1+(7-4*Real.sqrt 3) by ring]
+    congr 1
+    apply (div_eq_iff (sq_pos_of_pos hs).ne').mpr
+    linarith only [hv,congrArg (Real.sqrt 3 * ·) hv]
+
+theorem phase_relative_three {C V z : ℝ} (hv : 0 < V)
+    (hz : z ∈ Set.Icc (0:ℝ) 1) (h1 : C ≤ V*(1+z^2/4))
+    (h2 : C ≤ V*(1+(1-z)^2/3)) :
+    C/V ≤ 8-4*Real.sqrt 3 ∧
+      (C/V = 8-4*Real.sqrt 3 ↔ z = 4-2*Real.sqrt 3 ∧ C = V*(1+z^2/4)) := by
+  have he := phase_relative (p := 3) (by norm_num) hv hz
+    (by norm_num; exact h1) h2
+  rw [relative_radicals_three.1,relative_radicals_three.2] at he
+  exact ⟨he.1,by norm_num at he; exact he.2.2⟩
+
+theorem phase_relative_sharp {p : ℝ} (hp : 0 < p) :
+    IsGreatest {q | ∃ C V z : ℝ, 0 < V ∧ z ∈ Set.Icc (0:ℝ) 1 ∧
+      C ≤ V*(1+z^2/(p+1)) ∧ C ≤ V*(1+(1-z)^2/p) ∧ C/V = q} (relativeFactor p) := by
+  constructor
+  · obtain ⟨⟨hu,hw⟩,he,hf,_⟩ := phase_relative_contact hp
+    refine ⟨relativeFactor p,1,relativeCenter p,zero_lt_one,⟨hu.le,hw.le⟩,?_,?_,div_one _⟩
+    · rw [one_mul,he]
+    · rw [one_mul,hf]
+  · rintro q ⟨C,V,z,hv,hz,h1,h2,rfl⟩
+    exact (phase_relative hp hv hz h1 h2).1
+
+/-! Physical differences. The common conversion from normalized
+quotients to spectral values varies with the coupling. -/
+
+def physicalParameter (z : ℝ) := 2*z/(4+z^2)
+def physicalLeft (z : ℝ) := (1+physicalParameter z)/3*z^2
+def physicalRight (y : ℝ) := y/(3+y^2)*(y*(7-4*y+y^2))/3
+
+theorem physical_parameter_strict :
+    StrictMonoOn physicalParameter (Set.Icc (0:ℝ) 1) := by
+  intro s hs t ht h
+  have hp : 0 < 4-s*t := by
+    linarith only [mul_le_of_le_one_right hs.1 ht.2,hs.2]
+  unfold physicalParameter
+  apply (div_lt_div_iff₀ (by linarith [sq_nonneg s]) (by linarith [sq_nonneg t])).mpr
+  linarith only [mul_pos (sub_pos.mpr h) hp]
+
+theorem physical_left_strict :
+    StrictMonoOn physicalLeft (Set.Icc (0:ℝ) 1) := by
+  intro s hs t ht h
+  have hp : 0 < 1+physicalParameter t :=
+    add_pos_of_pos_of_nonneg zero_lt_one (div_nonneg
+      (mul_nonneg (by norm_num) ht.1) (by linarith [sq_nonneg t]))
+  have hsq : s^2 < t^2 := by
+    linarith only [mul_pos (sub_pos.mpr h)
+      (add_pos_of_pos_of_nonneg (hs.1.trans_lt h) hs.1)]
+  unfold physicalLeft
+  have hb := physical_parameter_strict hs ht h
+  linarith only [mul_nonneg (sub_nonneg.mpr hb.le) (sq_nonneg s),
+    mul_pos hp (sub_pos.mpr hsq)]
+
+theorem physical_right_strict :
+    StrictMonoOn physicalRight (Set.Icc (0:ℝ) 1) := by
+  intro s hs t ht h
+  have hf : s/(3+s^2) < t/(3+t^2) := by
+    have hp : 0 < 3-s*t := by
+      linarith only [mul_le_of_le_one_right hs.1 ht.2,hs.2]
+    apply (div_lt_div_iff₀ (by linarith [sq_nonneg s]) (by linarith [sq_nonneg t])).mpr
+    linarith only [mul_pos (sub_pos.mpr h) hp]
+  have hg : s*(7-4*s+s^2) < t*(7-4*t+t^2) := by
+    have hp : 0 < 1+(1-s)*(3-s)+(1-t)*(3-t)+s*t := by
+      linarith only [mul_nonneg (sub_nonneg.mpr hs.2) (show 0 ≤ 3-s by linarith [hs.2]),
+        mul_nonneg (sub_nonneg.mpr ht.2) (show 0 ≤ 3-t by linarith [ht.2]),
+        mul_nonneg hs.1 ht.1]
+    linarith only [mul_pos (sub_pos.mpr h) hp]
+  have hn : 0 ≤ s*(7-4*s+s^2) :=
+    mul_nonneg hs.1 (by linarith [hs.2,sq_nonneg s])
+  have hm : 0 < t/(3+t^2) :=
+    div_pos (hs.1.trans_lt h) (by linarith [sq_nonneg t])
+  unfold physicalRight
+  exact div_lt_div_of_pos_right ((mul_le_mul_of_nonneg_right hf.le hn).trans_lt
+    (mul_lt_mul_of_pos_left hg hm)) (by norm_num)
+
+theorem physical_right_transform {b z : ℝ} (hb : b < 1) (he : b*(4+z^2) = 2*z) :
+    (1+b)/3*(4+z^2-3/(1-b)) = physicalRight (1-z) := by
+  have h1 : 3+(1-z)^2 = (1-b)*(4+z^2) := by linarith only [he]
+  have h2 : 7-4*(1-z)+(1-z)^2 = (1+b)*(4+z^2) := by linarith only [he]
+  have hn := (sub_pos.mpr hb).ne'
+  have hp : 4+z^2 ≠ 0 := by linarith [sq_nonneg z]
+  rw [physicalRight,h1,h2]
+  field_simp
+  linarith only [he,congrArg (b * ·) he]
+
+theorem physical_gap_contact :
+    4-2*Real.sqrt 3 ∈ Set.Icc (0:ℝ) 1 ∧
+    physicalParameter (4-2*Real.sqrt 3) = 1/4 ∧
+    physicalLeft (4-2*Real.sqrt 3) = 5*(4-2*Real.sqrt 3)^2/12 ∧
+    physicalRight (1-(4-2*Real.sqrt 3)) = 5*(4-2*Real.sqrt 3)^2/12 := by
+  have hr := Real.sq_sqrt (show (0:ℝ) ≤ 3 by norm_num)
+  have hp := Real.sqrt_pos.2 (show (0:ℝ) < 3 by norm_num)
+  let w := 4-2*Real.sqrt 3
+  have hw : w ∈ Set.Icc (0:ℝ) 1 := by
+    unfold w
+    constructor <;> nlinarith
+  have he : 1/4*(4+w^2) = 2*w := by
+    unfold w
+    linarith only [hr]
+  have hb : physicalParameter w = 1/4 :=
+    (div_eq_iff (by linarith [sq_nonneg w] : 4+w^2 ≠ 0)).mpr he.symm
+  refine ⟨hw,hb,?_,?_⟩
+  · rw [physicalLeft,hb]
+    ring
+  · rw [← physical_right_transform (by norm_num) he]
+    ring
+
+theorem physical_two_bounds {b z v : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1)
+    (he : b*(4+z^2) = 2*z) (hv : 4 ≤ v) (hw : 3/(1-b) ≤ v) :
+    (1+b)/3*(4+z^2-v) ≤ physicalLeft z ∧
+      (1+b)/3*(4+z^2-v) ≤ physicalRight (1-z) := by
+  have hp := div_pos (add_pos_of_pos_of_nonneg zero_lt_one hb.1)
+    (show (0:ℝ) < 3 by norm_num)
+  have hz : physicalParameter z = b :=
+    (div_eq_iff (by linarith [sq_nonneg z] : 4+z^2 ≠ 0)).mpr he.symm
+  rw [physicalLeft,hz,← physical_right_transform hb.2 he]
+  exact ⟨mul_le_mul_of_nonneg_left (by linarith only [hv]) hp.le,
+    mul_le_mul_of_nonneg_left (by linarith only [hw]) hp.le⟩
+
+theorem phase_physical_core {b z v : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1)
+    (hz : z ∈ Set.Icc (0:ℝ) 1) (he : b*(4+z^2) = 2*z)
+    (hv : 4 ≤ v) (hw : 3/(1-b) ≤ v) :
+    (1+b)/3*(4+z^2-v) ≤ 5*(4-2*Real.sqrt 3)^2/12 ∧
+      ((1+b)/3*(4+z^2-v) = 5*(4-2*Real.sqrt 3)^2/12 ↔ b=1/4 ∧ v=4) := by
+  obtain ⟨hu,hc,hl,hr⟩ := physical_gap_contact
+  obtain ⟨h1,h2⟩ := physical_two_bounds hb he hv hw
+  have hp : physicalParameter z = b :=
+    (div_eq_iff (by linarith [sq_nonneg z] : 4+z^2 ≠ 0)).mpr he.symm
+  rcases lt_trichotomy z (4-2*Real.sqrt 3) with lt|eq|gt
+  · have hk := h1.trans_lt (physical_left_strict hz hu lt)
+    rw [hl] at hk
+    have hn := physical_parameter_strict hz hu lt
+    rw [hp,hc] at hn
+    exact ⟨hk.le,iff_of_false hk.ne (fun h => hn.ne h.1)⟩
+  · subst z
+    have ht := hp.symm.trans hc
+    rw [ht] at h1 ⊢
+    constructor
+    · exact h1.trans_eq hl
+    · constructor
+      · intro e
+        exact ⟨rfl,by linarith only [e]⟩
+      · rintro ⟨_,rfl⟩
+        ring
+  · have hs : 1-z ∈ Set.Icc (0:ℝ) 1 :=
+      ⟨sub_nonneg.mpr hz.2,sub_le_self _ hz.1⟩
+    have ht : 1-(4-2*Real.sqrt 3) ∈ Set.Icc (0:ℝ) 1 :=
+      ⟨sub_nonneg.mpr hu.2,sub_le_self _ hu.1⟩
+    have hk := h2.trans_lt (physical_right_strict hs ht (by linarith only [gt]))
+    rw [hr] at hk
+    have hn := physical_parameter_strict hu hz gt
+    rw [hp,hc] at hn
+    exact ⟨hk.le,iff_of_false hk.ne (fun h => hn.ne' h.1)⟩
+
+theorem phase_physical_sharp :
+    IsGreatest {q | ∃ b z v : ℝ, b ∈ Set.Ico (0:ℝ) 1 ∧ z ∈ Set.Icc (0:ℝ) 1 ∧
+      b*(4+z^2) = 2*z ∧ 4 ≤ v ∧ 3/(1-b) ≤ v ∧ (1+b)/3*(4+z^2-v) = q}
+       (5*(4-2*Real.sqrt 3)^2/12) := by
+  constructor
+  · obtain ⟨hz,hb,_,_⟩ := physical_gap_contact
+    refine ⟨1/4,_,4,by norm_num,hz,?_,le_rfl,by norm_num,?_⟩
+    · exact ((div_eq_iff (by linarith [sq_nonneg (4-2*Real.sqrt 3)] :
+        4+(4-2*Real.sqrt 3)^2 ≠ 0)).mp hb).symm
+    · ring
+  · rintro _ ⟨b,z,v,hb,hz,he,hv,hw,rfl⟩
+    exact (phase_physical_core hb hz he hv hw).1
+
+/-! The relative and absolute maxima occur at the same physical parameters. -/
+
+theorem phase_corner_iff {a b v : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1)
+    (ha : 0 ≤ a) (hv : phasePeak b a v) :
+    (b = 1/4 ∧ v = 4) ↔ (b = 1/4 ∧ 1 ≤ a) := by
+  by_cases e : b = 1/4
+  · have h := phase_saturation_iff hb ha hv
+    rw [(phase_lim_large hb.2 e.ge).1,(phase_lim_small e.le).2] at h
+    exact and_congr_right fun _ => h
+  exact iff_of_false (fun h => e h.1) (fun h => e h.1)
+
+theorem phase_two_sharp_bounds {a b v : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1)
+    (ha : 0 ≤ a) (hv : phasePeak b a v) :
+    phaseFixed b a/v ≤ 8-4*Real.sqrt 3 ∧
+    (phaseFixed b a/v = 8-4*Real.sqrt 3 ↔ b=1/4 ∧ 1 ≤ a) ∧
+    (1+b)/3*(phaseFixed b a-v) ≤ 5*(4-2*Real.sqrt 3)^2/12 ∧
+    ((1+b)/3*(phaseFixed b a-v) = 5*(4-2*Real.sqrt 3)^2/12 ↔ b=1/4 ∧ 1 ≤ a) := by
+  have hf : 4 ≤ v := (le_max_left _ _).trans (phase_floor hb ha hv)
+  have hw : 3/(1-b) ≤ v := (le_max_right _ _).trans (phase_floor hb ha hv)
+  have hp : 0 < v := by linarith
+  have hr := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 3)
+  rcases (phase_minimax hb ha hv).eq_or_lt with he|he
+  · have hn : ¬ (b=1/4 ∧ 1 ≤ a) := by
+      rintro ⟨rfl,h⟩
+      exact ne_of_lt ((phase_open_iff hb ha hv).mpr
+        ⟨by norm_num,by norm_num,phase_quarter.1.trans_lt (phase_quarter.2.2.trans_le h)⟩) he
+    have h₁ : 1 < 8-4*Real.sqrt 3 := by nlinarith
+    have h₂ : 0 < 5*(4-2*Real.sqrt 3)^2/12 := by
+      have := phase_quarter.2.1
+      positivity
+    rw [← he,div_self hp.ne',sub_self,mul_zero]
+    exact ⟨h₁.le,iff_of_false h₁.ne hn,h₂.le,iff_of_false h₂.ne hn⟩
+  obtain ⟨hl,hu,ho⟩ := (phase_open_iff hb ha hv).mp he
+  obtain ⟨hz,hs,hc⟩ := phase_open_data hl hu ho
+  have hi : firstScale b ∈ Set.Icc (0:ℝ) 1 := ⟨hz.1.le,hz.2.le⟩
+  rw [phaseSwitch,sub_eq_zero] at hs
+  have ho' := phase_physical_core hb hi hs hf hw
+  have h₁ : 4+(firstScale b)^2 ≤ v*(1+(firstScale b)^2/4) := by
+    linarith only [mul_nonneg (sub_nonneg.mpr hf)
+      (show 0 ≤ 1+(firstScale b)^2/4 by positivity)]
+  have h₂ : 4+(firstScale b)^2 ≤ v*(1+(1-firstScale b)^2/3) := by
+    have hw' := (div_le_iff₀ (sub_pos.mpr hb.2)).mp hw
+    linarith only [mul_nonneg (sub_nonneg.mpr hw') (show 0 ≤ 4+(firstScale b)^2 by positivity),
+      congrArg (fun x => v*x) hs]
+  obtain ⟨hr₁,hr₂⟩ := phase_relative_three hp hi h₁ h₂
+  rw [hc,← phase_corner_iff hb ha hv]
+  refine ⟨hr₁,hr₂.trans ?_,ho'.1,ho'.2⟩
+  constructor
+  · rintro ⟨he',he''⟩
+    have hq : b = physicalParameter (firstScale b) :=
+      (eq_div_iff (show 4+(firstScale b)^2 ≠ 0 by positivity)).mpr hs
+    rw [he',physical_gap_contact.2.1] at hq
+    exact ⟨hq,mul_right_cancel₀ (show 1+(firstScale b)^2/4 ≠ 0 by positivity)
+      (by linarith only [he''] : v*(1+(firstScale b)^2/4) = 4*(1+(firstScale b)^2/4))⟩
+  rintro ⟨rfl,rfl⟩
+  exact ⟨phase_quarter.1,by ring⟩
+
+theorem phase_attained {a : ℝ} (ha : 1 ≤ a) :
+    phasePeak (1/4) a 4 ∧
+    phaseFixed (1/4) a / 4 = 8-4*Real.sqrt 3 ∧
+    (1+1/4)/3*(phaseFixed (1/4) a-4) = 5*(4-2*Real.sqrt 3)^2/12 := by
+  have hb : (1/4:ℝ) ∈ Set.Ico (0:ℝ) 1 := by constructor <;> norm_num
+  have hl := zero_le_one.trans ha
+  obtain ⟨v,hv⟩ := phase_peak_exists hb a
+  obtain ⟨_,rfl⟩ := (phase_corner_iff hb hl hv).mpr ⟨rfl,ha⟩
+  have h := phase_two_sharp_bounds hb hl hv
+  exact ⟨hv,h.2.1.mpr ⟨rfl,ha⟩,h.2.2.2.mpr ⟨rfl,ha⟩⟩
+
+theorem phase_best_spectrum {τ a : ℝ} (hτ : 16 < τ) (ha : 0 ≤ a) :
+    let b := primalCoupling τ
+    let u := phaseChoice b a
+    IsLeast (phaseSpectrum hτ u u) 1 ∧
+    IsGreatest (phaseSpectrum hτ u u) ((1+b)/3*phaseFixed b a) ∧
+    (∀ s t c, phaseAdmissible a s t → IsGreatest (phaseSpectrum hτ s t) c →
+        (1+b)/3*phaseFixed b a ≤ c ∧ ((1+b)/3*phaseFixed b a = c → s = u ∧ t = u)) := by
+  intro b u
+  obtain ⟨hl,hu⟩ := primalCoupling_range hτ
+  have hb : b ∈ Set.Ico (0:ℝ) 1 := ⟨hl.le,hu.trans (by norm_num)⟩
+  have hp := phase_fixed_least hb ha
+  have hm : |u| ≤ a := by
+    rw [abs_of_nonneg (choice_data hb ha).1.1]
+    exact (choice_data hb ha).2.1
+  refine ⟨(phase_spectrum hτ u u).1,(phase_spectrum_iff hτ u u _).mpr
+    ⟨phase_bound_best hb ha,fun c hc => hp.2 ⟨u,u,⟨hm,hm⟩,hc⟩⟩,?_⟩
+  intro s t c hs hc
+  obtain ⟨z,hz,hz'⟩ := (phase_spectrum hτ s t).2
+  rw [hc.unique hz]
+  refine ⟨mul_le_mul_of_nonneg_left (hp.2 ⟨s,t,hs,hz'.1⟩) (primal_scale_positive hτ).le,?_⟩
+  intro he
+  have he' : phaseFixed b a = z := mul_left_cancel₀ (primal_scale_positive hτ).ne' he
+  exact phase_fixed_unique hb ha hs (by rw [he']; exact hz'.1)
+
+/-! Every interior ratio is selected by an approach to the common tie. -/
+
+def phaseMaxAt (b a r : ℝ) : Prop :=
+  r ∈ Set.Icc (0:ℝ) 1 ∧ ∃ v, phasePeak b a v ∧ phaseRay a r = v * phaseDen b 1 r
+
+def pathNumerator (r a : ℝ) := a*(1-r^2)+(1-a^2)*r
+def pathDenominator (r a : ℝ) := 4-(3+a^2)*r^2
+def phasePath (r a : ℝ) := pathNumerator r a / pathDenominator r a
+
+theorem phase_path_signs {a r : ℝ} (hr : 0 < r) (h : r < a) (ha : a < 1) :
+    0 < pathDenominator r a ∧ a < 4*phasePath r a ∧
+    phaseSwitch (phasePath r a) a < 0 ∧ phasePath r a ∈ Set.Ioo (0:ℝ) (2/5) ∧
+    phaseH (phasePath r a) a r = 0 := by
+  have hl := hr.trans h
+  have hu := h.trans ha
+  have hi : 0 < 1-a^2 := by nlinarith
+  have hj : 0 < 1-r^2 := by nlinarith
+  have hd : 0 < pathDenominator r a := by
+    unfold pathDenominator
+    linarith only [mul_nonneg hi.le (sq_nonneg r),hj]
+  have he : phasePath r a * pathDenominator r a = pathNumerator r a :=
+    div_mul_cancel₀ _ hd.ne'
+  have hf : a < 4*phasePath r a := by
+    apply lt_of_mul_lt_mul_right _ hd.le
+    have hp := mul_pos (mul_pos hi hr) (show 0 < 4-a*r by nlinarith)
+    unfold pathDenominator pathNumerator at he
+    unfold pathDenominator
+    linarith only [he,hp]
+  have hn : phaseSwitch (phasePath r a) a < 0 := by
+    apply lt_of_mul_lt_mul_right _ hd.le
+    have hp := mul_pos (sub_pos.mpr h)
+      (show 0 < 4-a^2 + a*(a^2+2)*r from add_pos (by linarith) (by positivity))
+    unfold phaseSwitch pathDenominator
+    unfold pathDenominator pathNumerator at he
+    linarith only [hp,congrArg (fun x => (4+a^2)*x) he]
+  have hb : phasePath r a < 2/5 := by
+    by_contra! hg
+    have hp := mul_nonneg (sub_nonneg.mpr hg) (show 0 ≤ 4+a^2 by positivity)
+    unfold phaseSwitch at hn
+    nlinarith
+  refine ⟨hd,hf,hn,⟨by linarith,hb⟩,?_⟩
+  unfold phaseH
+  unfold pathDenominator pathNumerator at he
+  linarith only [he]
+
+theorem phase_fan {a r : ℝ} (hr : 0 < r) (h : r < a) (ha : a < 1) :
+    firstScale (phasePath r a) < a ∧ a < lastScale (phasePath r a) ∧
+    (∀ s, phaseMaxAt (phasePath r a) a s ↔ s = r) := by
+  obtain ⟨_,hf,hn,⟨hb,hu⟩,hh⟩ := phase_path_signs hr h ha
+  have hm : phasePath r a ∈ Set.Ico (0:ℝ) 1 := ⟨hb.le,by linarith⟩
+  obtain ⟨v,hv,he,_⟩ := phase_contact hm ha ⟨hr,h⟩ hn hh
+  refine ⟨?_,lt_min hf ha,?_⟩
+  · by_contra! ho
+    have e := (first_small hb.le hu).2.2
+    rcases ho.eq_or_lt with he|he
+    · exact hn.ne ((congrArg (phaseSwitch (phasePath r a)) he).trans e)
+    exact (switch_strict hm (switch_data hm).1.2 he).not_ge (hn.le.trans e.ge)
+  intro s
+  constructor
+  · rintro ⟨hs,w,hw,he'⟩
+    rw [phase_peak_unique hm hw hv] at he'
+    exact (he s hs).mp he'
+  rintro rfl
+  have hs : s ∈ Set.Icc (0:ℝ) 1 := ⟨hr.le,(h.trans ha).le⟩
+  exact ⟨hs,v,hv,(he _ hs).mpr rfl⟩
+
+open Filter Topology
+
+theorem phase_path_limit {r : ℝ} (hr : r ∈ Set.Ioo (0:ℝ) 1) :
+    Tendsto (fun a => (phasePath r a,a)) (𝓝[<] (1:ℝ)) (𝓝 ((1/4:ℝ),(1:ℝ))) := by
+  have hd : 0 < pathDenominator r 1 := by
+    unfold pathDenominator
+    nlinarith [hr.1,hr.2]
+  have hc : ContinuousAt (phasePath r) 1 := by
+    exact (show Continuous (pathNumerator r) by unfold pathNumerator; fun_prop).continuousAt.div
+      (show Continuous (pathDenominator r) by unfold pathDenominator; fun_prop).continuousAt hd.ne'
+  have he : phasePath r 1 = 1/4 := by
+    rw [phasePath,div_eq_iff hd.ne',pathNumerator,pathDenominator]
+    ring
+  have hh := hc.tendsto.mono_left (nhdsWithin_le_nhds (s:=Set.Iio (1:ℝ)))
+  rw [he] at hh
+  exact hh.prodMk_nhds (tendsto_id.mono_left nhdsWithin_le_nhds)
+
+def phaseDomain : Set (ℝ × ℝ) :=
+  {p | p.1 ∈ Set.Ioo (0:ℝ) (1/2) ∧ 0 ≤ p.2}
+
+theorem phase_selection_limit {f : ℝ × ℝ → ℝ}
+    (hf : ∀ p ∈ phaseDomain, phaseMaxAt p.1 p.2 (f p))
+    (hc : ContinuousWithinAt f phaseDomain (1/4,1)) {r : ℝ} (hr : r ∈ Set.Ioo (0:ℝ) 1) :
+    f (1/4,1) = r := by
+  have he : ∀ᶠ a in 𝓝[<] (1:ℝ), r < a ∧ a < 1 :=
+    (eventually_nhdsWithin_of_eventually_nhds (lt_mem_nhds hr.2)).and self_mem_nhdsWithin
+  have hh (a : ℝ) (ha : r < a ∧ a < 1) : (phasePath r a,a) ∈ phaseDomain := by
+    have h := (phase_path_signs hr.1 ha.1 ha.2).2.2.2.1
+    exact ⟨⟨h.1,h.2.trans (by norm_num)⟩,(hr.1.trans ha.1).le⟩
+  have hp : Tendsto (fun a => (phasePath r a,a)) (𝓝[<] (1:ℝ))
+      (𝓝[phaseDomain] ((1/4:ℝ),(1:ℝ))) :=
+    tendsto_nhdsWithin_iff.mpr ⟨phase_path_limit hr,he.mono hh⟩
+  have ht : Tendsto (fun a => f (phasePath r a,a)) (𝓝[<] (1:ℝ)) (𝓝 (f (1/4,1))) :=
+    hc.tendsto.comp hp
+  apply tendsto_nhds_unique ht
+  apply tendsto_const_nhds.congr'
+  filter_upwards [he] with a h
+  exact ((phase_fan hr.1 h.1 h.2).2.2 (f (phasePath r a,a)) |>.mp (hf _ (hh a h))).symm
+
+theorem phase_no_continuous_selection {f : ℝ × ℝ → ℝ}
+    (hf : ∀ p ∈ phaseDomain, phaseMaxAt p.1 p.2 (f p)) :
+    ¬ContinuousWithinAt f phaseDomain (1/4,1) := by
+  intro hc
+  have h := phase_selection_limit (r:=1/3) hf hc (by constructor <;> norm_num)
+  have e := phase_selection_limit (r:=2/3) hf hc (by constructor <;> norm_num)
+  linarith
+
+/-! The width-dependent rate resolves the singular limit. -/
+
+def phaseRate (b a : ℝ) := max 0 (4*b-a) / (1-a^2)
+def phaseRoot (b w : ℝ) := 2*w/(1+Real.sqrt (1+4*w*(w-b)))
+
+theorem phase_before_axis {b a r : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1)
+    (ha : 0 < a) (hu : a < 1) (h : 4*b ≤ a) (hr : phaseMaxAt b a r) :
+    r = 0 := by
+  obtain ⟨hi,v,hv,he⟩ := hr
+  have ht := (phase_saturation_iff hb ha.le hv).mpr ((min_le_left _ _).trans h)
+  rw [(phase_lim_small (by linarith : b ≤ 1/4)).2] at ht
+  rw [ht,phaseDen] at he
+  by_contra hn
+  have hp : 0 < r := hi.1.lt_of_ne (Ne.symm hn)
+  have hh := mul_nonneg (sub_nonneg.mpr h) hp.le
+  obtain ⟨hl,hr⟩ := phase_arcs hu.le hi
+  rcases le_or_gt r a with hs|hs
+  · rw [hl hs] at he
+    linarith only [hh,he,mul_pos (show 0 < 1-a^2 by nlinarith) (sq_pos_of_pos hp)]
+  rw [hr hs.le] at he
+  have h₁ : 0 ≤ 1-a*r := by nlinarith [hi.2]
+  linarith only [hh,he,mul_pos ha (add_pos_of_pos_of_nonneg (sub_pos.mpr hs)
+    (mul_nonneg hp.le h₁))]
+
+theorem phase_rate_balance {b a r : ℝ} (hb : b ∈ Set.Ioo (0:ℝ) (1/2))
+    (ho : firstScale b < a) (hu : a < 1) (hr : phaseMaxAt b a r) :
+    r < 1 ∧ phaseRate b a * (1-r^2) = r*(1-b*r) := by
+  have hi : b ∈ Set.Ico (0:ℝ) 1 := ⟨hb.1.le,hb.2.trans (by norm_num)⟩
+  have ha := (switch_data hi).1.1.trans_lt ho
+  rcases le_or_gt (4*b) a with h|h
+  · rw [phase_before_axis hi ha hu h hr,phaseRate,max_eq_left (sub_nonpos.mpr h)]
+    norm_num
+  obtain ⟨hh,v,hv,he⟩ := hr
+  obtain ⟨⟨x,hx,hf,ht⟩,_⟩ := phase_mid_solution hi ho (lt_min h hu) hv
+  obtain rfl := (ht r hh).mp he
+  refine ⟨hx.2.trans hu,?_⟩
+  rw [phaseRate,max_eq_right (sub_pos.mpr h).le,div_mul_eq_mul_div,
+    div_eq_iff (show 1-a^2 ≠ 0 by nlinarith)]
+  unfold phaseH at hf
+  linarith only [hf]
+
+theorem phase_rate_formula {b a r : ℝ} (hb : b ∈ Set.Ioo (0:ℝ) (1/2))
+    (ho : firstScale b < a) (hu : a < 1) (hr : phaseMaxAt b a r) :
+    r = phaseRoot b (phaseRate b a) := by
+  have hi : b ∈ Set.Ico (0:ℝ) 1 := ⟨hb.1.le,hb.2.trans (by norm_num)⟩
+  have ha := (switch_data hi).1.1.trans_lt ho
+  have hw : 0 ≤ phaseRate b a := div_nonneg (le_max_left _ _) (by nlinarith)
+  obtain ⟨h₁,h₂⟩ := phase_rate_balance hb ho hu hr
+  set w := phaseRate b a
+  have he : 1+4*w*(w-b) = (1-2*(b-w)*r)^2 := by
+    linear_combination 4*(w-b)*h₂
+  have hp : 0 ≤ 1-2*(b-w)*r := by
+    nlinarith [hb.2,hr.1.1,mul_nonneg hw hr.1.1]
+  rw [phaseRoot,he,Real.sqrt_sq hp,eq_div_iff (by linarith)]
+  linarith only [h₂]
+
+theorem phase_rate_value {b a v r : ℝ} (hb : b ∈ Set.Ioo (0:ℝ) (1/2))
+    (ho : firstScale b < a) (hu : a < 1) (hv : phasePeak b a v)
+    (hr : r ∈ Set.Icc (0:ℝ) 1) (he : phaseRay a r = v * phaseDen b 1 r) :
+    v = 4+max 0 (4*b-a)*r/(1-b*r) := by
+  have hi : b ∈ Set.Ico (0:ℝ) 1 := ⟨hb.1.le,hb.2.trans (by norm_num)⟩
+  have ha := (switch_data hi).1.1.trans_lt ho
+  rcases le_or_gt (4*b) a with h|h
+  · have ht := (phase_saturation_iff hi ha.le hv).mpr ((min_le_left _ _).trans h)
+    rw [(phase_lim_small (by linarith : b ≤ 1/4)).2] at ht
+    simp [max_eq_left (sub_nonpos.mpr h),ht]
+  obtain ⟨⟨x,hx,hf,ht⟩,_⟩ := phase_mid_solution hi ho (lt_min h hu) hv
+  obtain rfl := (ht r hr).mp he
+  rw [(phase_arcs hu.le hr).1 hx.2.le] at he
+  rw [max_eq_right (sub_pos.mpr h).le,← sub_eq_iff_eq_add',eq_div_iff
+    (show 1-b*r ≠ 0 by nlinarith [hb.1,hb.2,hr.2])]
+  apply mul_right_cancel₀ (phase_one_pos hi r).ne'
+  unfold phaseDen at he ⊢
+  unfold phaseH at hf
+  linear_combination (b*r-1)*he + r*hf
+
+theorem phase_root_continuous : Continuous (fun p : ℝ × ℝ => phaseRoot p.1 p.2) := by
+  unfold phaseRoot
+  have hf : Continuous (fun p : ℝ × ℝ => 2*p.2) := by fun_prop
+  have hg : Continuous (fun p : ℝ × ℝ => 1+Real.sqrt (1+4*p.2*(p.2-p.1))) := by fun_prop
+  exact hf.div hg (by intro p; dsimp; positivity)
+
+theorem phase_finite_rate_limit {ι : Type*} {l : Filter ι} {a b r : ι → ℝ} {w : ℝ}
+    (hb : Tendsto b l (𝓝 (1/4))) (hw : Tendsto (fun i => phaseRate (b i) (a i)) l (𝓝 w))
+    (he : ∀ᶠ i in l, b i ∈ Set.Ioo (0:ℝ) (1/2) ∧ firstScale (b i) < a i ∧ a i < 1 ∧
+      phaseMaxAt (b i) (a i) (r i)) :
+    Tendsto r l (𝓝 (phaseRoot (1/4) w)) := by
+  have ht := (phase_root_continuous.tendsto (1/4,w)).comp (hb.prodMk_nhds hw)
+  apply ht.congr'
+  filter_upwards [he] with i hi
+  exact (phase_rate_formula hi.1 hi.2.1 hi.2.2.1 hi.2.2.2).symm
+
+theorem phase_infinite_rate_limit {ι : Type*} {l : Filter ι} {a b r : ι → ℝ}
+    (hw : Tendsto (fun i => phaseRate (b i) (a i)) l atTop)
+    (he : ∀ᶠ i in l, b i ∈ Set.Ioo (0:ℝ) (1/2) ∧ firstScale (b i) < a i ∧ a i < 1 ∧
+      phaseMaxAt (b i) (a i) (r i)) :
+    Tendsto r l (𝓝 1) := by
+  have ht : Tendsto (fun i => 1-(phaseRate (b i) (a i))⁻¹) l (𝓝 1) := by
+    simpa using (tendsto_const_nhds (x:=(1:ℝ)) (f:=l)).sub hw.inv_tendsto_atTop
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' ht tendsto_const_nhds ?_ ?_
+  · filter_upwards [he,hw.eventually (eventually_gt_atTop 0)] with i hi hp
+    obtain ⟨hx,hy⟩ := phase_rate_balance hi.1 hi.2.1 hi.2.2.1 hi.2.2.2
+    have hr := hi.2.2.2.1.1
+    rw [sub_le_comm,← one_div,le_div_iff₀ hp]
+    linarith only [hx,hy,mul_nonneg hi.1.1.le (sq_nonneg (r i)),
+      mul_nonneg hp.le (mul_nonneg hr (sub_nonneg.mpr hx.le))]
+  exact he.mono fun _ h => h.2.2.2.1.2
+
+theorem phase_quarter_limit {r : ℝ → ℝ}
+    (he : ∀ᶠ a in 𝓝[<] (1:ℝ), phaseMaxAt (1/4) a (r a)) :
+    Tendsto r (𝓝[<] (1:ℝ)) (𝓝 (Real.sqrt 6-2)) := by
+  have hh : ∀ᶠ a in 𝓝[<] (1:ℝ), firstScale (1/4) < a ∧ a < 1 :=
+    (eventually_nhdsWithin_of_eventually_nhds
+      (lt_mem_nhds (phase_quarter.1.trans_lt phase_quarter.2.2))).and self_mem_nhdsWithin
+  have hw : Tendsto (fun a => phaseRate (1/4) a) (𝓝[<] (1:ℝ)) (𝓝 (1/2)) := by
+    have hv : Tendsto (fun a : ℝ => 1/(1+a)) (𝓝[<] 1) (𝓝 (1/(1+1))) :=
+      tendsto_const_nhds.div (tendsto_const_nhds.add (tendsto_id.mono_left nhdsWithin_le_nhds))
+        (by norm_num)
+    rw [show (1:ℝ)+1 = 2 by norm_num] at hv
+    apply hv.congr'
+    filter_upwards [hh] with a h
+    have hp := (phase_quarter.2.1.trans (phase_quarter.1 ▸ h.1))
+    rw [phaseRate,max_eq_right (by linarith [h.2])]
+    have hd : 0 < 1-a^2 := by nlinarith [h.2]
+    field_simp
+    ring
+  have hd : phaseRoot (1/4) (1/2) = Real.sqrt 6-2 := by
+    have h : Real.sqrt (1+4*(1/2)*(1/2-1/4)) = Real.sqrt 6/2 := by
+      rw [show (1:ℝ)+4*(1/2)*(1/2-1/4) = 6/4 by norm_num,
+        Real.sqrt_div (by norm_num),show Real.sqrt 4 = 2 by nlinarith [Real.sq_sqrt (show (0:ℝ) ≤ 4 by norm_num),Real.sqrt_nonneg 4]]
+    rw [phaseRoot,h,div_eq_iff (by positivity)]
+    linarith only [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 6)]
+  rw [← hd]
+  refine phase_finite_rate_limit tendsto_const_nhds hw ?_
+  filter_upwards [hh,he] with a h ha
+  exact ⟨by constructor <;> norm_num,h.1,h.2,ha⟩
+
+/-! Mixed tests in the strict gap. The entries of the symmetric jump moment
+are u and v on the diagonal and w off the diagonal. -/
+
+def phaseMoment (b u v w : ℝ) : Prop :=
+  0 ≤ u ∧ 0 ≤ v ∧ w^2 ≤ u*v ∧ u+v-2*b*w = 1
+
+def phaseMean (u v w s t : ℝ) := (4+s^2)*u+(4+t^2)*v-2*(s+t)*w
+
+def phaseDiagonal (b z : ℝ) := 1/(2*(1-b*z))
+
+def phaseMixed (b a u v w : ℝ) : Prop :=
+  phaseMoment b u v w ∧ ∀ s t, phaseAdmissible a s t → phaseFixed b a ≤ phaseMean u v w s t
+
+theorem phase_mean_jump (x y s t : ℝ) :
+    phaseMean (x^2) (y^2) (x*y) s t = phaseEnergy s t x y := by
+  unfold phaseMean phaseEnergy
+  ring
+
+theorem phase_mean_center {b a z u v w : ℝ} (hb : b < 1) (hz : z = firstScale b)
+    (ha : z ≤ a) (he : phaseSwitch b z = 0) (hm : phaseMoment b u v w) :
+    phaseFixed b a = 4+z^2 ∧ phaseMean u v w z z = 4+z^2 := by
+  unfold phaseSwitch at he
+  constructor
+  · unfold phaseFixed equalValue phaseChoice
+    rw [← hz,min_eq_right ha]
+    apply (div_eq_iff (sub_pos.mpr hb).ne').mpr
+    linear_combination he
+  unfold phaseMean
+  linear_combination (4+z^2)*hm.2.2.2 + 2*w*he
+
+theorem phase_mean_direction {a z u w : ℝ} (hu : 0 ≤ u) (hz : 0 ≤ z) (ha : z < a)
+    (h : ∀ d : ℝ, |z+d| ≤ a → 0 ≤ d^2*u + 2*d*(z*u-w)) : z*u = w := by
+  by_contra hn
+  have hp := abs_pos.mpr (sub_ne_zero.mpr hn)
+  have hu1 : 0 < 1+u := by linarith
+  let d := min (a-z) (|z*u-w|/(1+u))
+  have hd : 0 < d := lt_min (sub_pos.mpr ha) (div_pos hp hu1)
+  have hda : d ≤ a-z := min_le_left _ _
+  have hdu : d*(1+u) ≤ |z*u-w| := (le_div_iff₀ hu1).mp (min_le_right _ _)
+  have hsmall : d*u < |z*u-w| := by linarith only [hd,hdu]
+  have hlarge : |z*u-w| ≤ d*u := by
+    have h₁ := h d (abs_le.mpr ⟨by linarith,by linarith⟩)
+    have h₂ := h (-d) (abs_le.mpr ⟨by linarith,by linarith⟩)
+    apply le_of_mul_le_mul_left _ hd
+    conv_lhs => rw [← abs_of_pos hd, ← abs_mul]
+    apply abs_le.mpr
+    have hpos := mul_nonneg (sq_nonneg d) hu
+    constructor <;> linarith only [h₁,h₂,hpos]
+  exact (not_lt.mpr hlarge) hsmall
+
+theorem phase_moment_pos {b z : ℝ} (hb : b ∈ Set.Ioo (0:ℝ) (2/5)) (hz : z = firstScale b) :
+    0 < z ∧ z < 1 ∧ phaseSwitch b z = 0 ∧ 0 < 1-b*z := by
+  obtain ⟨hl,hu,he⟩ := first_small hb.1.le hb.2
+  rw [← hz] at hl hu he
+  refine ⟨?_,hu,he,?_⟩
+  · unfold phaseSwitch at he
+    linarith only [he,mul_pos hb.1 (show 0 < 4+z^2 by positivity)]
+  linarith only [mul_pos hb.1 (sub_pos.mpr hu),hb.2]
+
+theorem phase_diagonal_data {b z : ℝ} (hb : b ∈ Set.Ioo (0:ℝ) (2/5)) (hz : z = firstScale b) :
+    let r := phaseDiagonal b z
+    0 < r ∧ phaseMoment b r r (z*r) ∧ (z*r)^2 < r*r := by
+  obtain ⟨hl,hu,_,hd⟩ := phase_moment_pos hb hz
+  let r := phaseDiagonal b z
+  have hr : 0 < r := one_div_pos.mpr (by positivity)
+  have hs : (z*r)^2 < r*r := by
+    have h₁ := mul_pos (sub_pos.mpr hu) (show 0 < 1+z by linarith only [hl])
+    linarith only [mul_pos h₁ (sq_pos_of_pos hr)]
+  refine ⟨hr,⟨hr.le,hr.le,hs.le,?_⟩,hs⟩
+  unfold phaseDiagonal
+  field_simp
+  ring
+
+theorem phase_mixed_excess {b a z : ℝ} (hb : b ∈ Set.Ioo (0:ℝ) (2/5))
+    (hz : z = firstScale b) (ha : z ≤ a) (s t : ℝ) :
+    let r := phaseDiagonal b z
+    phaseMean r r (z*r) s t - phaseFixed b a = r*((s-z)^2+(t-z)^2) := by
+  obtain ⟨_,_,he,_⟩ := phase_moment_pos hb hz
+  obtain ⟨_,hm,_⟩ := phase_diagonal_data hb hz
+  obtain ⟨h₁,h₂⟩ := phase_mean_center (by linarith only [hb.2]) hz ha he hm
+  rw [h₁,← h₂]
+  unfold phaseMean
+  ring
+
+theorem phase_mixed_iff {b a z u v w : ℝ} (hb : b ∈ Set.Ioo (0:ℝ) (2/5))
+    (hz : z = firstScale b) (ha : z < a) :
+    phaseMixed b a u v w ↔ u = phaseDiagonal b z ∧ v = phaseDiagonal b z ∧
+      w = z * phaseDiagonal b z := by
+  obtain ⟨hl,_,he,hd⟩ := phase_moment_pos hb hz
+  constructor
+  · rintro ⟨hm,h⟩
+    obtain ⟨h₁,h₂⟩ := phase_mean_center (by linarith only [hb.2]) hz ha.le he hm
+    have ha' : |z| ≤ a := (abs_of_pos hl).le.trans ha.le
+    have hu : z*u = w := by
+      apply phase_mean_direction hm.1 hl.le ha
+      intro d hδ
+      have h₃ := h (z+d) z ⟨hδ,ha'⟩
+      rw [h₁,← h₂] at h₃
+      unfold phaseMean at h₃
+      linear_combination h₃
+    have hv : z*v = w := by
+      apply phase_mean_direction hm.2.1 hl.le ha
+      intro d hδ
+      have h₃ := h z (z+d) ⟨ha',hδ⟩
+      rw [h₁,← h₂] at h₃
+      unfold phaseMean at h₃
+      linear_combination h₃
+    have huv := mul_left_cancel₀ hl.ne' (hu.trans hv.symm)
+    have hur : u = phaseDiagonal b z := by
+      unfold phaseDiagonal
+      apply (eq_div_iff (show 0 < 2*(1-b*z) by positivity).ne').mpr
+      linear_combination hm.2.2.2 + huv - 2*b*hu
+    exact ⟨hur,huv.symm.trans hur,by rw [← hu,hur]⟩
+  rintro ⟨rfl,rfl,rfl⟩
+  obtain ⟨hr,hm,_⟩ := phase_diagonal_data hb hz
+  refine ⟨hm,fun s t _ ↦ sub_nonneg.mp ?_⟩
+  rw [phase_mixed_excess hb hz ha.le]
+  exact mul_nonneg hr.le (add_nonneg (sq_nonneg _) (sq_nonneg _))
+
+theorem phase_mixed_rank {b a u v w : ℝ} (hb : b ∈ Set.Ioo (0:ℝ) (2/5))
+    (ha : firstScale b < a) (h : phaseMixed b a u v w) : w^2 < u*v := by
+  obtain ⟨rfl,rfl,rfl⟩ := (phase_mixed_iff hb rfl ha).mp h
+  exact (phase_diagonal_data hb rfl).2.2
+
+theorem phase_mixed_weights {b a u v w : ℝ} (hb : b ∈ Set.Ioo (0:ℝ) (2/5))
+    (ha : firstScale b < a) (h : phaseMixed b a u v w) (s t : ℝ) :
+    phaseMean u v w s t = phaseFixed b a ↔ s = firstScale b ∧ t = firstScale b := by
+  obtain ⟨rfl,rfl,rfl⟩ := (phase_mixed_iff hb rfl ha).mp h
+  rw [← sub_eq_zero,phase_mixed_excess hb rfl ha.le,mul_eq_zero]
+  have hr := (phase_diagonal_data hb rfl).1
+  rw [or_iff_right hr.ne']
+  constructor
+  · intro he
+    have hh : (s-firstScale b)^2 = 0 :=
+      le_antisymm (by linarith only [he,sq_nonneg (t-firstScale b)]) (sq_nonneg _)
+    rw [hh,zero_add] at he
+    exact ⟨sub_eq_zero.mp (sq_eq_zero_iff.mp hh),sub_eq_zero.mp (sq_eq_zero_iff.mp he)⟩
+  rintro ⟨rfl,rfl⟩
+  ring
+
+theorem phase_mixed_value {b a : ℝ} (hb : b ∈ Set.Ioo (0:ℝ) (2/5)) (ha : firstScale b < a) :
+    IsGreatest {c : ℝ | ∃ u v w, phaseMoment b u v w ∧
+      ∀ s t, phaseAdmissible a s t → c ≤ phaseMean u v w s t} (phaseFixed b a) := by
+  let r := phaseDiagonal b (firstScale b)
+  refine ⟨⟨r,r,firstScale b*r,(phase_mixed_iff hb rfl ha).mpr ⟨rfl,rfl,rfl⟩⟩,?_⟩
+  rintro c ⟨u,v,w,hm,h⟩
+  obtain ⟨hl,_,he,_⟩ := phase_moment_pos hb rfl
+  obtain ⟨h₁,h₂⟩ := phase_mean_center (by linarith only [hb.2]) rfl ha.le he hm
+  have ha' := (abs_of_pos hl).le.trans ha.le
+  exact (h _ _ ⟨ha',ha'⟩).trans_eq (h₂.trans h₁.symm)
+
+def phaseMass (b z : ℝ) := (1+z)*(1-b)*phaseDiagonal b z
+
+theorem phase_mixed_mass {b z : ℝ} (hb : b ∈ Set.Ioo (0:ℝ) (2/5)) (hz : z = firstScale b) :
+    phaseMass b z ∈ Set.Ioo (0:ℝ) 1 ∧
+    1-phaseMass b z = (1-z)*(1+b)*phaseDiagonal b z := by
+  obtain ⟨hl,hu,_,_⟩ := phase_moment_pos hb hz
+  obtain ⟨hr,hm,_⟩ := phase_diagonal_data hb hz
+  have hk : 1-phaseMass b z = (1-z)*(1+b)*phaseDiagonal b z := by
+    unfold phaseMass
+    linear_combination -hm.2.2.2
+  refine ⟨⟨?_,sub_pos.mp ?_⟩,hk⟩
+  · unfold phaseMass
+    have hh : 0 < 1-b := by linarith only [hb.2]
+    positivity
+  rw [hk]
+  have hh := sub_pos.mpr hu
+  have hn := hb.1
+  positivity
+
+theorem phase_mixed_pair {b z : ℝ} (hb : b ∈ Set.Ioo (0:ℝ) (2/5)) (hz : z = firstScale b)
+    (s t : ℝ) :
+    let r := phaseDiagonal b z
+    phaseMean r r (z*r) s t =
+      phaseMass b z * (phaseEnergy s t 1 1 / phaseDen b 1 1) +
+      (1-phaseMass b z) * (phaseEnergy s t 1 (-1) / phaseDen b 1 (-1)) := by
+  have h₁ : 0 < 1-b := by linarith only [hb.2]
+  have h₂ : 0 < 1+b := by linarith only [hb.1]
+  rw [(phase_mixed_mass hb hz).2,phaseMass,show phaseDen b 1 1 = 2*(1-b) by unfold phaseDen; ring,
+    show phaseDen b 1 (-1) = 2*(1+b) by unfold phaseDen; ring]
+  unfold phaseMean phaseEnergy
+  field_simp
+  ring
+
+theorem phase_single_test {b x y : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1) (hn : x ≠ 0 ∨ y ≠ 0) :
+    let d := phaseDen b x y
+    phaseMoment b (x^2/d) (y^2/d) (x*y/d) ∧ (x*y/d)^2 = x^2/d * (y^2/d) ∧
+      ∀ s t, phaseMean (x^2/d) (y^2/d) (x*y/d) s t = phaseEnergy s t x y / d := by
+  have hd := phase_den_pos hb hn
+  let d := phaseDen b x y
+  have he : (x*y/d)^2 = x^2/d * (y^2/d) := by ring
+  refine ⟨⟨div_nonneg (sq_nonneg _) hd.le,div_nonneg (sq_nonneg _) hd.le,he.le,?_⟩,he,?_⟩
+  · field_simp
+    unfold phaseDen
+    ring
+  intro s t
+  rw [← phase_mean_jump]
+  unfold phaseMean
+  ring
+
+theorem phase_single_improves {b a x y : ℝ} (hb : b ∈ Set.Ioo (0:ℝ) (2/5))
+    (ha : firstScale b < a) (hn : x ≠ 0 ∨ y ≠ 0) :
+    ∃ s t, phaseAdmissible a s t ∧ phaseEnergy s t x y < phaseFixed b a * phaseDen b x y := by
+  have hb' : b ∈ Set.Ico (0:ℝ) 1 := ⟨hb.1.le,by linarith only [hb.2]⟩
+  obtain ⟨hm,he,hf⟩ := phase_single_test hb' hn
+  by_contra! h
+  apply (phase_mixed_rank hb ha ⟨hm,?_⟩).ne he
+  intro s t hs
+  rw [hf]
+  exact (le_div_iff₀ (phase_den_pos hb' hn)).mpr (h s t hs)
+
+/-! All widths. An optimal moment need not be unique at a boundary. -/
+
+theorem phase_moment_slack {b u v w : ℝ} (hm : phaseMoment b u v w) :
+    0 ≤ u+v-2*w ∧ (u+v-2*w = 0 ↔ u = w ∧ v = w) := by
+  have hsq := hm.2.2.1
+  constructor
+  · by_contra! hn
+    have hp := mul_pos (show 0 < 2*w-(u+v) by linarith only [hn])
+      (show 0 < 2*w+(u+v) by linarith only [hn,hm.1,hm.2.1])
+    linarith only [hp,hsq,sq_nonneg (u-v)]
+  constructor
+  · intro he
+    rw [show w = (u+v)/2 by linarith only [he]] at hsq
+    have he' : (u-v)^2 = 0 := le_antisymm (by linarith only [hsq]) (sq_nonneg _)
+    have huv := sq_eq_zero_iff.mp he'
+    constructor <;> linarith only [he,huv]
+  rintro ⟨rfl,rfl⟩
+  ring
+
+theorem phase_mean_slack {b a u v w : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1)
+    (hm : phaseMoment b u v w) :
+    let q := phaseChoice b a
+    (1-b)*(phaseFixed b a - phaseMean u v w q q) = phaseSwitch b q*(u+v-2*w) := by
+  let q := phaseChoice b a
+  have hc : phaseFixed b a * (1-b) = 3+(1-q)^2 :=
+    div_mul_cancel₀ _ (sub_pos.mpr hb.2).ne'
+  change (1-b)*(phaseFixed b a - phaseMean u v w q q) = phaseSwitch b q*(u+v-2*w)
+  unfold phaseMean phaseSwitch
+  linear_combination hc - (3+(1-q)^2)*hm.2.2.2
+
+theorem phase_mean_down {a q u w : ℝ} (hu : 0 ≤ u) (hq : 0 ≤ q) (hqa : q ≤ a) (ha : 0 < a)
+    (h : ∀ d : ℝ, |q+d| ≤ a → 0 ≤ d^2*u + 2*d*(q*u-w)) : q*u ≤ w := by
+  by_contra! hn
+  have hp := sub_pos.mpr hn
+  have hu1 : 0 < 1+u := by linarith
+  let d := min a ((q*u-w)/(1+u))
+  have hd : 0 < d := lt_min ha (div_pos hp hu1)
+  have hda : d ≤ a := min_le_left _ _
+  have hdu : d*(1+u) ≤ q*u-w := (le_div_iff₀ hu1).mp (min_le_right _ _)
+  have hδ := h (-d) (abs_le.mpr ⟨by linarith,by linarith⟩)
+  have hstrict : 0 < 2*(q*u-w)-d*u := by linarith only [hp,hd,hdu]
+  linarith only [mul_pos hd hstrict,hδ]
+
+def phaseSupport (a q u v w : ℝ) : Prop :=
+  a = 0 ∨ (q*u ≤ w ∧ q*v ≤ w ∧ (q = a ∨ (q*u = w ∧ q*v = w)))
+
+theorem phase_support_iff {a q u v w : ℝ} (hu : 0 ≤ u) (hv : 0 ≤ v)
+    (hq : 0 ≤ q) (hqa : q ≤ a) :
+    (∀ s t, phaseAdmissible a s t → phaseMean u v w q q ≤ phaseMean u v w s t) ↔
+      phaseSupport a q u v w := by
+  constructor
+  · intro h
+    rcases (hq.trans hqa).eq_or_lt with ha|ha
+    · exact Or.inl ha.symm
+    have hadm : |q| ≤ a := (abs_of_nonneg hq).le.trans hqa
+    have left : ∀ d : ℝ, |q+d| ≤ a → 0 ≤ d^2*u + 2*d*(q*u-w) := by
+      intro d hδ
+      have he := h (q+d) q ⟨hδ,hadm⟩
+      unfold phaseMean at he
+      linear_combination he
+    have right : ∀ d : ℝ, |q+d| ≤ a → 0 ≤ d^2*v + 2*d*(q*v-w) := by
+      intro d hδ
+      have he := h q (q+d) ⟨hadm,hδ⟩
+      unfold phaseMean at he
+      linear_combination he
+    refine Or.inr ⟨phase_mean_down hu hq hqa ha left,phase_mean_down hv hq hqa ha right,?_⟩
+    rcases hqa.eq_or_lt with hq'|hq'
+    · exact Or.inl hq'
+    exact Or.inr ⟨phase_mean_direction hu hq hq' left,phase_mean_direction hv hq hq' right⟩
+  rintro h s t ⟨hs,ht⟩
+  rcases h with ha|⟨hw,hw',he⟩
+  · have hs' := abs_le.mp hs
+    have ht' := abs_le.mp ht
+    rw [show s = q by linarith,show t = q by linarith]
+  have h₁ := mul_nonneg (sq_nonneg (s-q)) hu
+  have h₂ := mul_nonneg (sq_nonneg (t-q)) hv
+  unfold phaseMean
+  rcases he with he|⟨he,hf⟩
+  · have h₃ := mul_nonneg_of_nonpos_of_nonpos
+      (show s-q ≤ 0 by linarith only [he,hs,le_abs_self s]) (sub_nonpos.mpr hw)
+    have h₄ := mul_nonneg_of_nonpos_of_nonpos
+      (show t-q ≤ 0 by linarith only [he,ht,le_abs_self t]) (sub_nonpos.mpr hw')
+    linarith only [h₁,h₂,h₃,h₄]
+  linarith only [h₁,h₂,congrArg (fun x => 2*(s-q)*x) he,congrArg (fun x => 2*(t-q)*x) hf]
+
+theorem phase_mean_le {b a u v w : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1) (ha : 0 ≤ a)
+    (hm : phaseMoment b u v w) :
+    phaseMean u v w (phaseChoice b a) (phaseChoice b a) ≤ phaseFixed b a := by
+  apply sub_nonneg.mp
+  apply nonneg_of_mul_nonneg_right _ (sub_pos.mpr hb.2)
+  rw [phase_mean_slack hb hm]
+  exact mul_nonneg (choice_data hb ha).2.2.1 (phase_moment_slack hm).1
+
+theorem phase_mixed_criterion {b a u v w : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1) (ha : 0 ≤ a) :
+    phaseMixed b a u v w ↔ phaseMoment b u v w ∧
+      (phaseSwitch b (phaseChoice b a) = 0 ∨ (u = w ∧ v = w)) ∧
+      phaseSupport a (phaseChoice b a) u v w := by
+  obtain ⟨⟨hl,_⟩,hq,_,_⟩ := choice_data hb ha
+  have hadm : |phaseChoice b a| ≤ a := (abs_of_nonneg hl).le.trans hq
+  unfold phaseMixed
+  refine and_congr_right fun hm => ?_
+  rw [← phase_support_iff hm.1 hm.2.1 hl hq,← (phase_moment_slack hm).2,← mul_eq_zero,
+    ← phase_mean_slack hb hm,mul_eq_zero,or_iff_right (sub_pos.mpr hb.2).ne',sub_eq_zero]
+  constructor
+  · intro h
+    have he := le_antisymm (h _ _ ⟨hadm,hadm⟩) (phase_mean_le hb ha hm)
+    exact ⟨he,fun s t hs => he.ge.trans (h s t hs)⟩
+  rintro ⟨he,h⟩ s t hs
+  exact he.le.trans (h s t hs)
+
+theorem phase_mixed_equal {b a u v w : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1) (ha : 0 ≤ a)
+    (h : a < firstScale b ∨ 2/5 ≤ b) :
+    phaseMixed b a u v w ↔ u = phaseDiagonal b 1 ∧ v = phaseDiagonal b 1 ∧
+      w = phaseDiagonal b 1 := by
+  rw [phase_mixed_criterion hb ha]
+  let q := phaseChoice b a
+  have hc : q = a ∨ q = 1 := by
+    unfold q phaseChoice
+    rcases h with h|h
+    · exact Or.inl (min_eq_left h.le)
+    rw [firstScale,ite_eq_right h.not_gt]
+    exact min_choice _ _
+  have he : 0 < phaseSwitch b q ∨ q = 1 := by
+    rcases lt_or_ge a (firstScale b) with hn|hn
+    · left
+      unfold q phaseChoice
+      rw [min_eq_left hn.le]
+      exact (switch_data hb).2.1.trans_lt (switch_strict hb (switch_data hb).1.2 hn)
+    have hd := h.resolve_left hn.not_gt
+    right
+    unfold q phaseChoice
+    rw [min_eq_right hn,firstScale,ite_eq_right hd.not_gt]
+  constructor
+  · rintro ⟨hm,hk,hs⟩
+    have align : u = w ∧ v = w := by
+      rcases he with he|he
+      · exact hk.resolve_left he.ne'
+      have ha' : 1 ≤ a := he ▸ (show q ≤ a from (choice_data hb ha).2.1)
+      change phaseSupport a q u v w at hs
+      rw [he] at hs
+      rcases hs with hs|⟨h₁,h₂,_⟩
+      · linarith
+      exact (phase_moment_slack hm).2.mp
+        (le_antisymm (by linarith only [h₁,h₂]) (phase_moment_slack hm).1)
+    have hw : w = phaseDiagonal b 1 := by
+      unfold phaseDiagonal
+      rw [mul_one]
+      apply (eq_div_iff (mul_pos two_pos (sub_pos.mpr hb.2)).ne').mpr
+      linarith only [hm.2.2.2,align.1,align.2]
+    exact ⟨align.1.trans hw,align.2.trans hw,hw⟩
+  rintro ⟨rfl,rfl,rfl⟩
+  let r := phaseDiagonal b 1
+  have hd := sub_pos.mpr hb.2
+  have hr : 0 < r := by unfold r phaseDiagonal; rw [mul_one]; positivity
+  have h₁ : q*r ≤ r := mul_le_of_le_one_left hr.le (choice_data hb ha).1.2
+  refine ⟨⟨hr.le,hr.le,by rw [sq],?_⟩,Or.inr ⟨rfl,rfl⟩,Or.inr ⟨h₁,h₁,?_⟩⟩
+  · unfold phaseDiagonal
+    rw [mul_one]
+    field_simp
+    ring
+  rcases hc with hc|hc
+  · exact Or.inl hc
+  exact Or.inr ⟨by rw [show phaseChoice b a = 1 from hc,one_mul],
+    by rw [show phaseChoice b a = 1 from hc,one_mul]⟩
+
+theorem phase_mixed_zero {a u v w : ℝ} (ha : 0 ≤ a) :
+    phaseMixed 0 a u v w ↔ phaseMoment 0 u v w ∧ (a = 0 ∨ w = 0) := by
+  rw [phase_mixed_criterion ⟨le_rfl,zero_lt_one⟩ ha]
+  have hq : phaseChoice 0 a = 0 := by
+    rw [phaseChoice,show firstScale 0 = 0 by simp [firstScale],min_eq_right ha]
+  rw [hq]
+  refine and_congr_right fun _ => ?_
+  simp only [phaseSwitch,zero_mul,mul_zero,sub_self,eq_self,true_or,true_and,phaseSupport]
+  constructor
+  · rintro (he|⟨_,_,he|he⟩)
+    · exact Or.inl he
+    · exact Or.inl he.symm
+    exact Or.inr he.1.symm
+  rintro (he|he)
+  · exact Or.inl he
+  exact Or.inr ⟨he.ge,he.ge,Or.inr ⟨he.symm,he.symm⟩⟩
+
+theorem phase_mixed_threshold {b a u v w : ℝ} (hb : b ∈ Set.Ioo (0:ℝ) (2/5))
+    (ha : a = firstScale b) :
+    phaseMixed b a u v w ↔ phaseMoment b u v w ∧ a*u ≤ w ∧ a*v ≤ w := by
+  obtain ⟨hl,_,he,_⟩ := phase_moment_pos hb ha
+  have hb' : b ∈ Set.Ico (0:ℝ) 1 := ⟨hb.1.le,by linarith only [hb.2]⟩
+  rw [phase_mixed_criterion hb' hl.le,phaseChoice,min_eq_left ha.le,he]
+  simp [phaseSupport,hl.ne']
+
+theorem phase_mixed_rank_one {b a : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1) (ha : 0 ≤ a) :
+    (∃ u v w, phaseMixed b a u v w ∧ w^2 = u*v) ↔
+      ¬ (0 < b ∧ b < 2/5 ∧ firstScale b < a) := by
+  constructor
+  · rintro ⟨u,v,w,hm,he⟩ ⟨hp,hu,hn⟩
+    exact (phase_mixed_rank ⟨hp,hu⟩ hn hm).ne he
+  intro h
+  obtain ⟨c,hc⟩ := phase_peak_exists hb a
+  have hl : phaseFixed b a ≤ c := le_of_not_gt (fun he => h ((phase_open_iff hb ha hc).mp he))
+  obtain ⟨x,y,hn,ht⟩ := (phase_peak_greatest hb ha hc).1
+  obtain ⟨hm,he,hf⟩ := phase_single_test hb hn
+  refine ⟨_,_,_,⟨hm,?_⟩,he⟩
+  intro s t hs
+  rw [hf]
+  exact hl.trans ((le_div_iff₀ (phase_den_pos hb hn)).mpr (ht s t hs))
+
+theorem phase_mixed_exists {b a : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1) (ha : 0 ≤ a) :
+    ∃ u v w, phaseMixed b a u v w := by
+  by_cases h : 0 < b ∧ b < 2/5 ∧ firstScale b < a
+  · let r := phaseDiagonal b (firstScale b)
+    exact ⟨r,r,firstScale b*r,
+      (phase_mixed_iff ⟨h.1,h.2.1⟩ rfl h.2.2).mpr ⟨rfl,rfl,rfl⟩⟩
+  obtain ⟨u,v,w,hm,_⟩ := (phase_mixed_rank_one hb ha).mpr h
+  exact ⟨u,v,w,hm⟩
+
+theorem phase_mixed_all_rank_two {b a c : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1) (ha : 0 ≤ a)
+    (hc : phasePeak b a c) :
+    ((∃ u v w, phaseMixed b a u v w) ∧ ∀ u v w, phaseMixed b a u v w → w^2 < u*v) ↔
+      c < phaseFixed b a := by
+  rw [phase_open_iff hb ha hc]
+  constructor
+  · rintro ⟨_,h⟩
+    by_contra hn
+    obtain ⟨u,v,w,hm,he⟩ := (phase_mixed_rank_one hb ha).mpr hn
+    exact (h u v w hm).ne he
+  rintro ⟨hp,hu,hn⟩
+  exact ⟨phase_mixed_exists hb ha,fun _ _ _ hm => phase_mixed_rank ⟨hp,hu⟩ hn hm⟩
+
+theorem phase_mixed_some_rank_two {b a : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1) (ha : 0 ≤ a) :
+    (∃ u v w, phaseMixed b a u v w ∧ w^2 < u*v) ↔ b < 2/5 ∧ firstScale b ≤ a := by
+  constructor
+  · rintro ⟨u,v,w,hm,hs⟩
+    have hn : ¬(a < firstScale b ∨ 2/5 ≤ b) := by
+      intro he
+      obtain ⟨rfl,rfl,rfl⟩ := (phase_mixed_equal hb ha he).mp hm
+      exact hs.ne (sq _)
+    exact ⟨lt_of_not_ge (fun h => hn (Or.inr h)),le_of_not_gt fun h => hn (Or.inl h)⟩
+  rintro ⟨hu,hq⟩
+  rcases hb.1.eq_or_lt with he|hp
+  · rw [← he]
+    refine ⟨1/2,1/2,0,(phase_mixed_zero ha).mpr ⟨?_,Or.inr rfl⟩,by norm_num⟩
+    norm_num [phaseMoment]
+  have hb' : b ∈ Set.Ioo (0:ℝ) (2/5) := ⟨hp,hu⟩
+  let r := phaseDiagonal b (firstScale b)
+  obtain ⟨_,hm,hs⟩ := phase_diagonal_data hb' rfl
+  refine ⟨r,r,firstScale b*r,?_,hs⟩
+  rcases hq.eq_or_lt with he|hn
+  · exact (phase_mixed_threshold hb' he.symm).mpr ⟨hm,by rw [← he],by rw [← he]⟩
+  exact (phase_mixed_iff hb' rfl hn).mpr ⟨rfl,rfl,rfl⟩
+
+theorem phase_mixed_value_all {b a : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1) (ha : 0 ≤ a) :
+    IsGreatest {c : ℝ | ∃ u v w, phaseMoment b u v w ∧
+      ∀ s t, phaseAdmissible a s t → c ≤ phaseMean u v w s t} (phaseFixed b a) := by
+  obtain ⟨u,v,w,h⟩ := phase_mixed_exists hb ha
+  refine ⟨⟨u,v,w,h⟩,?_⟩
+  rintro c ⟨u,v,w,hm,hc⟩
+  obtain ⟨⟨hl,_⟩,hq,_,_⟩ := choice_data hb ha
+  have hadm : |phaseChoice b a| ≤ a := (abs_of_nonneg hl).le.trans hq
+  exact (hc _ _ ⟨hadm,hadm⟩).trans (phase_mean_le hb ha hm)
+
+/-! A moment with zero determinant is one normalized jump. A positive
+determinant requires two real jumps, and two always suffice. -/
+
+theorem phase_moment_columns {b u v w : ℝ} (hm : phaseMoment b u v w) :
+    ∃ x y z : ℝ, x^2 = u ∧ y^2+z^2 = v ∧ x*y = w ∧
+      phaseDen b x y + phaseDen b 0 z = 1 ∧ (z = 0 ↔ w^2 = u*v) := by
+  have repr : ∃ x y z : ℝ, x^2 = u ∧ y^2+z^2 = v ∧ x*y = w ∧ (x = 0 → z = 0) := by
+    rcases hm.1.eq_or_lt with hu|hu
+    · have hw : w = 0 := by
+        have hs := hm.2.2.1
+        rw [← hu,zero_mul] at hs
+        exact sq_eq_zero_iff.mp (le_antisymm hs (sq_nonneg _))
+      exact ⟨0,Real.sqrt v,0,by rw [← hu]; ring,by simp [Real.sq_sqrt hm.2.1],
+        by simp [hw],fun _ => rfl⟩
+    let x := Real.sqrt u
+    let y := w/x
+    have hx : 0 < x := Real.sqrt_pos.mpr hu
+    have hx' : x^2 = u := Real.sq_sqrt hu.le
+    have hxy : x*y = w := mul_div_cancel₀ _ hx.ne'
+    have hy : y^2 ≤ v := by
+      apply le_of_mul_le_mul_left _ hu
+      rw [← hx',← mul_pow,hxy,hx']
+      exact hm.2.2.1
+    refine ⟨x,y,Real.sqrt (v-y^2),hx',?_,hxy,fun h => (hx.ne' h).elim⟩
+    rw [Real.sq_sqrt (sub_nonneg.mpr hy)]
+    ring
+  obtain ⟨x,y,z,rfl,rfl,rfl,hn⟩ := repr
+  refine ⟨x,y,z,rfl,rfl,rfl,?_,?_⟩
+  · unfold phaseDen
+    linear_combination hm.2.2.2
+  constructor
+  · intro hz
+    rw [hz]
+    ring
+  intro he
+  have hzero : (x*z)^2 = 0 := by linear_combination -he
+  exact (mul_eq_zero.mp (sq_eq_zero_iff.mp hzero)).elim hn id
+
+theorem phase_moment_single_iff {b u v w : ℝ} (hm : phaseMoment b u v w) :
+    w^2 = u*v ↔ ∃ x y : ℝ, phaseDen b x y = 1 ∧ x^2 = u ∧ y^2 = v ∧ x*y = w := by
+  constructor
+  · intro he
+    obtain ⟨x,y,z,hx,hy,hw,hd,hs⟩ := phase_moment_columns hm
+    rw [hs.mpr he] at hy hd
+    simp only [phaseDen,zero_pow (by decide : 2 ≠ 0),add_zero,mul_zero,sub_zero] at hy hd
+    exact ⟨x,y,hd,hx,hy,hw⟩
+  rintro ⟨x,y,_,rfl,rfl,rfl⟩
+  ring
+
+theorem phase_moment_two_tests {b u v w : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1)
+    (hm : phaseMoment b u v w) (hs : w^2 < u*v) :
+    ∃ x y z p : ℝ, x ≠ 0 ∧ z ≠ 0 ∧ p ∈ Set.Ioo (0:ℝ) 1 ∧ p = phaseDen b x y ∧
+      1-p = phaseDen b 0 z ∧ x^2 = u ∧ y^2+z^2 = v ∧ x*y = w ∧
+      ∀ s t, phaseMean u v w s t =
+        p * (phaseEnergy s t x y / phaseDen b x y) +
+        (1-p) * (phaseEnergy s t 0 z / phaseDen b 0 z) := by
+  obtain ⟨x,y,z,hx,hy,hw,hd,he⟩ := phase_moment_columns hm
+  have hz : z ≠ 0 := fun h => hs.ne (he.mp h)
+  have hn : x ≠ 0 := by
+    intro h
+    rw [← hx,← hw,h,zero_mul,zero_pow (by decide : 2 ≠ 0),zero_mul] at hs
+    exact lt_irrefl _ hs
+  have hp := phase_den_pos (x:=x) (y:=y) hb (Or.inl hn)
+  have hq := phase_den_pos (x:=0) (y:=z) hb (Or.inr hz)
+  have hq' : 1-phaseDen b x y = phaseDen b 0 z := by linarith only [hd]
+  refine ⟨x,y,z,phaseDen b x y,hn,hz,⟨hp,by linarith only [hd,hq]⟩,rfl,hq',hx,hy,hw,?_⟩
+  intro s t
+  rw [hq',mul_div_cancel₀ _ hp.ne',mul_div_cancel₀ _ hq.ne',← hx,← hy,← hw]
+  unfold phaseMean phaseEnergy
+  ring
+
+theorem phase_mixed_unique_iff {b a : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1) (ha : 0 ≤ a) :
+    (∃! m : ℝ × ℝ × ℝ, phaseMixed b a m.1 m.2.1 m.2.2) ↔
+      0 < b ∧ (2/5 ≤ b ∨ a ≠ firstScale b) := by
+  constructor
+  · intro h
+    have distinct (h₁ : ¬ (0 < b ∧ b < 2/5 ∧ firstScale b < a))
+        (h₂ : b < 2/5 ∧ firstScale b ≤ a) : False := by
+      obtain ⟨u,v,w,hm,he⟩ := (phase_mixed_rank_one hb ha).mpr h₁
+      obtain ⟨x,y,z,hn,hs⟩ := (phase_mixed_some_rank_two hb ha).mpr h₂
+      have hh : (u,v,w) = (x,y,z) := h.unique (y₁:=(u,v,w)) (y₂:=(x,y,z)) hm hn
+      obtain ⟨rfl,rfl,rfl⟩ := Prod.mk.inj hh |>.imp_right Prod.mk.inj
+      exact hs.ne he
+    constructor
+    · rcases hb.1.eq_or_lt with he|hp
+      · apply False.elim
+        apply distinct (fun h' => h'.1.ne he)
+        rw [← he,show firstScale 0 = 0 by simp [firstScale]]
+        exact ⟨by norm_num,ha⟩
+      exact hp
+    rcases lt_or_ge b (2/5) with hu|hu
+    · exact Or.inr fun he => distinct (fun h' => h'.2.2.ne he.symm) ⟨hu,he.ge⟩
+    exact Or.inl hu
+  rintro ⟨hp,h⟩
+  obtain ⟨u,v,w,hm⟩ := phase_mixed_exists hb ha
+  refine ⟨(u,v,w),hm,?_⟩
+  rintro ⟨x,y,z⟩ hn
+  by_cases he : a < firstScale b ∨ 2/5 ≤ b
+  · obtain ⟨rfl,rfl,rfl⟩ := (phase_mixed_equal hb ha he).mp hm
+    obtain ⟨rfl,rfl,rfl⟩ := (phase_mixed_equal hb ha he).mp hn
+    rfl
+  push Not at he
+  have hq : firstScale b < a := he.1.lt_of_ne (h.resolve_left he.2.not_ge).symm
+  have hb' : b ∈ Set.Ioo (0:ℝ) (2/5) := ⟨hp,he.2⟩
+  obtain ⟨rfl,rfl,rfl⟩ := (phase_mixed_iff hb' rfl hq).mp hm
+  obtain ⟨rfl,rfl,rfl⟩ := (phase_mixed_iff hb' rfl hq).mp hn
+  rfl
+
+/-! Mixtures of the equal and opposite jumps at the reference coupling.
+The conversion factor applies to the normalized quotients. -/
+
+def referenceTest (s t x y : ℝ) :=
+  (1+(4:ℝ)/17)/3*(phaseEnergy s t x y / phaseDen (4/17) x y)
+
+def referencePair (p s t : ℝ) :=
+  p*referenceTest s t 1 1 + (1-p)*referenceTest s t 1 (-1)
+
+def referenceOffset (p : ℝ) := (34*p-13)/(13+8*p)
+
+def referenceEnvelope (p : ℝ) := 7/4-3*(13-20*p)^2/(52*(13+8*p))
+
+theorem reference_pair_coefficients (p s t : ℝ) :
+    referencePair p s t = 7/17*(17*p/26 * phaseEnergy s t 1 1 +
+      17*(1-p)/42 * phaseEnergy s t 1 (-1)) := by
+  unfold referencePair referenceTest phaseDen
+  ring
+
+theorem reference_mass_data {p : ℝ} (hp : p ∈ Set.Icc (0:ℝ) 1) :
+    0 < 13+8*p ∧ |referenceOffset p| ≤ 1 ∧
+      referenceOffset p = (17*p/26-17*(1-p)/42)/(17*p/26+17*(1-p)/42) := by
+  have hd : 0 < 13+8*p := by linarith only [hp.1]
+  have ha : 0 < 17*p/26+17*(1-p)/42 := by linarith only [hp.1]
+  unfold referenceOffset
+  refine ⟨hd,abs_le.mpr ⟨(le_div_iff₀ hd).mpr ?_,(div_le_iff₀ hd).mpr ?_⟩,?_⟩
+  · linarith only [hp.1]
+  · linarith only [hp.2]
+  · exact (div_eq_div_iff hd.ne' ha.ne').mpr (by ring)
+
+theorem reference_envelope_square {p : ℝ} (hp : p ∈ Set.Icc (0:ℝ) 1) (s t : ℝ) :
+    referencePair p s t - referenceEnvelope p =
+      (13+8*p)/78*((s-referenceOffset p)^2+(t-referenceOffset p)^2) := by
+  have hd := (reference_mass_data hp).1
+  rw [reference_pair_coefficients]
+  unfold referenceEnvelope referenceOffset phaseEnergy
+  generalize he : 13+8*p = d at hd ⊢
+  field_simp
+  rw [← he]
+  ring
+
+theorem reference_pair_optimum {p : ℝ} (hp : p ∈ Set.Icc (0:ℝ) 1) :
+    IsLeast {c | ∃ s t, phaseAdmissible 1 s t ∧ referencePair p s t = c}
+        (referenceEnvelope p) ∧
+      ∀ s t : ℝ, referencePair p s t = referenceEnvelope p ↔
+        s = referenceOffset p ∧ t = referenceOffset p := by
+  obtain ⟨hd,hw,_⟩ := reference_mass_data hp
+  have hk := div_pos hd (show (0:ℝ) < 78 by norm_num)
+  have ht (s t : ℝ) (hs : s = referenceOffset p) (ht : t = referenceOffset p) :
+      referencePair p s t = referenceEnvelope p := by
+    rw [← sub_eq_zero,reference_envelope_square hp,hs,ht]
+    ring
+  refine ⟨⟨⟨_,_,⟨hw,hw⟩,ht _ _ rfl rfl⟩,?_⟩,?_⟩
+  · rintro _ ⟨s,t,_,rfl⟩
+    rw [← sub_nonneg,reference_envelope_square hp]
+    exact mul_nonneg hk.le (add_nonneg (sq_nonneg _) (sq_nonneg _))
+  · intro s t
+    refine ⟨fun he => ?_,fun h => ht _ _ h.1 h.2⟩
+    rw [← sub_eq_zero,reference_envelope_square hp] at he
+    have he' := (mul_eq_zero.mp he).resolve_left hk.ne'
+    constructor
+    · by_contra hn
+      linarith only [he',sq_pos_of_ne_zero (sub_ne_zero.mpr hn),sq_nonneg (t-referenceOffset p)]
+    · by_contra hn
+      linarith only [he',sq_pos_of_ne_zero (sub_ne_zero.mpr hn),sq_nonneg (s-referenceOffset p)]
+
+theorem reference_envelope_max {p : ℝ} (hp : p ∈ Set.Icc (0:ℝ) 1) :
+    referenceEnvelope p ≤ 7/4 ∧ (referenceEnvelope p = 7/4 ↔ p = 13/20) := by
+  have hd := mul_pos (show (0:ℝ) < 52 by norm_num) (reference_mass_data hp).1
+  unfold referenceEnvelope
+  refine ⟨sub_le_self _ (div_nonneg (mul_nonneg (by norm_num) (sq_nonneg _)) hd.le),?_⟩
+  constructor
+  · intro h
+    by_contra hn
+    have hp' := div_pos (mul_pos (show (0:ℝ) < 3 by norm_num)
+      (sq_pos_of_ne_zero (show 13-20*p ≠ 0 by exact fun h => hn (by linarith only [h])))) hd
+    linarith only [h,hp']
+  · rintro rfl
+    norm_num
+
+theorem reference_envelope_values :
+    referenceOffset 0 = -1 ∧ referenceEnvelope 0 = 1 ∧
+    referenceOffset 1 = 1 ∧ referenceEnvelope 1 = 21/13 ∧
+    referenceOffset (13/20) = 1/2 ∧ referenceEnvelope (13/20) = 7/4 := by
+  norm_num [referenceOffset,referenceEnvelope]
+
+theorem reference_pair_maximin :
+    IsGreatest {c | ∃ p ∈ Set.Icc (0:ℝ) 1,
+      IsLeast {q | ∃ s t, phaseAdmissible 1 s t ∧ referencePair p s t = q} c} (7/4) := by
+  have hp : (13:ℝ)/20 ∈ Set.Icc (0:ℝ) 1 := by norm_num
+  constructor
+  · exact ⟨13/20,hp,((reference_envelope_max hp).2.mpr rfl) ▸ (reference_pair_optimum hp).1⟩
+  · rintro _ ⟨p,hp',hc⟩
+    exact (hc.unique (reference_pair_optimum hp').1).trans_le (reference_envelope_max hp').1
+
+theorem reference_pair_moment (s t : ℝ) :
+    phaseMass (4/17) (1/2) = 13/20 ∧
+    referencePair (13/20) s t = 7/17 * phaseMean (17/30) (17/30) (17/60) s t := by
+  have hz : (1:ℝ)/2 = firstScale (4/17) := by
+    have hs : Real.sqrt (1-4*(4/17)^2) = 15/17 := by
+      rw [Real.sqrt_eq_iff_eq_sq (by norm_num) (by norm_num)]
+      norm_num
+    rw [firstScale,ite_eq_left (by norm_num),hs]
+    norm_num
+  have hm : phaseMass (4/17) (1/2) = 13/20 := by norm_num [phaseMass,phaseDiagonal]
+  have he := phase_mixed_pair (by norm_num) hz s t
+  have hd : phaseDiagonal (4/17) (1/2) = 17/30 := by norm_num [phaseDiagonal]
+  dsimp only at he
+  rw [hm,hd,show (1:ℝ)/2*(17/30) = 17/60 by norm_num] at he
+  refine ⟨hm,?_⟩
+  rw [he]
+  unfold referencePair referenceTest
+  ring
+
+theorem reference_test_offset (s t x y : ℝ) :
+    referenceTest (4*s-2) (4*t-2) x y = windowRatio s t x y := by
+  have ha : phaseEnergy (4*s-2) (4*t-2) x y = 16*diagCost s t x y := by
+    rw [diagCost_formula]
+    unfold phaseEnergy
+    ring
+  have hd : phaseDen (4/17) x y = 112/17 * jointMin x y := by
+    unfold phaseDen jointMin
+    ring
+  rw [referenceTest,ha,hd,windowRatio]
+  ring
+
+theorem reference_single_optimum {x y : ℝ} (hn : x ≠ 0 ∨ y ≠ 0) :
+    IsLeast {q | ∃ s t, phaseAdmissible 1 s t ∧ referenceTest s t x y = q}
+      (rayMinimum (1/4) x y) := by
+  have he (u : ℝ) : inWindow (1/4) u ↔ |4*u-2| ≤ 1 := by
+    rw [window_iff,show (4:ℝ)*(1/4) = 1 by norm_num]
+  obtain ⟨⟨s,t,hs,ht,hu⟩,hl⟩ := ray_value (h:=1/4) (by norm_num) hn
+  constructor
+  · refine ⟨_,_,⟨(he s).mp hs,(he t).mp ht⟩,?_⟩
+    rw [reference_test_offset]
+    exact hu.symm
+  · rintro _ ⟨u,v,⟨ha,hb⟩,rfl⟩
+    have hs' : 4*((u+2)/4)-2 = u := by ring
+    have ht' : 4*((v+2)/4)-2 = v := by ring
+    refine hl ⟨(u+2)/4,(v+2)/4,(he _).mpr ?_,(he _).mpr ?_,?_⟩
+    · rwa [hs']
+    · rwa [ht']
+    · rw [← reference_test_offset,hs',ht']
+
+theorem reference_single_maximin :
+    IsGreatest {c | ∃ x y, (x ≠ 0 ∨ y ≠ 0) ∧
+      IsLeast {q | ∃ s t, phaseAdmissible 1 s t ∧ referenceTest s t x y = q} c}
+      (28/17) := by
+  have hf := max_of_ray_minima (h:=1/4) (by norm_num)
+  rw [(saturation_threshold (by norm_num)).1.mpr (by norm_num)] at hf
+  constructor
+  · obtain ⟨x,y,hn,he⟩ := hf.1
+    exact ⟨x,y,hn,he.symm ▸ reference_single_optimum hn⟩
+  · rintro _ ⟨x,y,hn,hl⟩
+    exact hf.2 ⟨x,y,hn,hl.unique (reference_single_optimum hn)⟩
+
+theorem reference_envelope_comparison {p : ℝ} (hp : p ∈ Set.Icc (0:ℝ) 1) :
+    (28/17 < referenceEnvelope p ↔ 51*(13-20*p)^2 < 91*(13+8*p)) ∧
+    (referenceEnvelope p = 28/17 ↔ 51*(13-20*p)^2 = 91*(13+8*p)) := by
+  have hd := mul_pos (show (0:ℝ) < 52 by norm_num) (reference_mass_data hp).1
+  unfold referenceEnvelope
+  constructor
+  · rw [lt_sub_comm,div_lt_iff₀ hd]
+    constructor <;> intro h <;> linarith only [h]
+  · have hs (t : ℝ) : 7/4-t = 28/17 ↔ t = 7/4-28/17 := by
+      constructor <;> intro h <;> linarith only [h]
+    rw [hs,div_eq_iff hd.ne']
+    constructor <;> intro h <;> linarith only [h]
+
+theorem reference_diagonal_plot (u : ℝ) :
+    referenceTest u u 1 1 = 7/13*(3+(1-u)^2) ∧
+    referenceTest u u 1 (-1) = (3+(1+u)^2)/3 ∧
+    referencePair (13/20) u u = 7/4+7/15*(u-1/2)^2 := by
+  unfold referencePair referenceTest phaseEnergy phaseDen
+  refine ⟨?_,?_,?_⟩ <;> ring
+
+theorem reference_envelope_plot {p : ℝ} (hp : p ∈ Set.Icc (0:ℝ) 1) :
+    let A := 7*p/13
+    let B := (1-p)/3
+    referenceOffset p = (A-B)/(A+B) ∧
+      referenceEnvelope p = 3*(A+B)+4*A*B/(A+B) ∧
+      referenceEnvelope p = 7/4-(A+B)*(referenceOffset p-1/2)^2 := by
+  dsimp only
+  have hd := (reference_mass_data hp).1
+  rw [show 7*p/13 + (1-p)/3 = (13+8*p)/39 by ring]
+  unfold referenceOffset referenceEnvelope
+  generalize he : 13+8*p = d at hd ⊢
+  refine ⟨?_,?_,?_⟩ <;> field_simp
+  · ring
+  · rw [← he]
+    ring
+  · rw [← he]
+    ring
+
+theorem reference_envelope_interval {p : ℝ} (hp : p ∈ Set.Icc (0:ℝ) 1) :
+    (28/17 < referenceEnvelope p ↔ p ∈ Set.Ioo (13/34:ℝ) (143/150)) ∧
+    (referenceEnvelope p = 28/17 ↔ p = 13/34 ∨ p = 143/150) := by
+  rw [(reference_envelope_comparison hp).1,(reference_envelope_comparison hp).2]
+  have he : 51*(13-20*p)^2 - 91*(13+8*p) = 4*(34*p-13)*(150*p-143) := by ring
+  rw [← sub_neg,← sub_eq_zero,he]
+  constructor
+  · constructor
+    · intro h
+      rcases mul_neg_iff.mp h with h|h
+      · exact ⟨by linarith only [h.1],by linarith only [h.2]⟩
+      · linarith only [h.1,h.2]
+    · intro h
+      exact mul_neg_of_pos_of_neg (by linarith only [h.1]) (by linarith only [h.2])
+  · rw [mul_eq_zero]
+    constructor
+    · rintro (h|h)
+      · exact Or.inl (by linarith only [h])
+      · exact Or.inr (by linarith only [h])
+    · rintro (rfl|rfl) <;> norm_num
+
+/-! Best linear growth constant for a displaced fixed diagonal pair. -/
+
+def phaseDistance (z s t : ℝ) := max |s-z| |t-z|
+def growthSlope (b z : ℝ) := 2*z*(1-z^2)/phaseDen b z 1
+def growthTilt (b z : ℝ) := 1-2*z^2-growthSlope b z*(z-b)
+
+theorem growth_parameters {b z : ℝ} (hb : b ∈ Set.Ioo (0:ℝ) (2/5)) (hz : z = firstScale b) :
+    z ∈ Set.Ioo (0:ℝ) 1 ∧ b < z ∧
+    growthSlope b z * phaseDen b z 1 = 2*z*(1-z^2) ∧
+    0 < growthSlope b z ∧ growthSlope b z < 2*z ∧ |growthTilt b z| < 1 := by
+  have hi : b ∈ Set.Ico (0:ℝ) 1 := ⟨hb.1.le,hb.2.trans (by norm_num)⟩
+  obtain ⟨_,hl,he⟩ := first_small hb.1.le hb.2
+  rw [← hz] at hl he
+  unfold phaseSwitch at he
+  have hm : b < z := by linarith [hb.1,mul_nonneg hb.1.le (sq_nonneg z)]
+  have hp := hb.1.trans hm
+  have hh : 0 < 1-z^2 := by nlinarith
+  have hd := phase_den_pos (x:=z) (y:=1) hi (Or.inr one_ne_zero)
+  have hw : growthSlope b z * phaseDen b z 1 = 2*z*(1-z^2) := div_mul_cancel₀ _ hd.ne'
+  have hv : 0 < growthSlope b z := div_pos (by positivity) hd
+  have hg : growthSlope b z < 2*z := by
+    apply lt_of_mul_lt_mul_right _ hd.le
+    rw [hw]
+    apply mul_lt_mul_of_pos_left _ (by positivity)
+    unfold phaseDen
+    nlinarith
+  refine ⟨⟨hp,hl⟩,hm,hw,hv,hg,abs_lt.mpr ⟨?_,?_⟩⟩
+  · apply lt_of_mul_lt_mul_right _ hd.le
+    have hx : 0 < 1-b*z := by nlinarith
+    unfold growthTilt phaseDen
+    unfold phaseDen at hw
+    linarith only [mul_pos hh hx,congrArg (fun x => (z-b)*x) hw]
+  unfold growthTilt
+  nlinarith
+
+theorem growth_component {b z s t c : ℝ} (hb : b ∈ Set.Ioo (0:ℝ) (2/5))
+    (hz : z = firstScale b) (hc : phaseBound b s t c) :
+    4+z^2+growthSlope b z*|s-z| ≤ c ∧
+    (s ≠ z → 4+z^2+growthSlope b z*|s-z| < c) := by
+  obtain ⟨⟨hp,_⟩,_,hw,_,hg,_⟩ := growth_parameters hb hz
+  have he := (first_small hb.1.le hb.2).2.2
+  rw [← hz,phaseSwitch,sub_eq_zero] at he
+  have hx := hc 1 0
+  unfold phaseEnergy phaseDen at hx
+  rcases lt_trichotomy s z with h|h|h
+  · have hd := phase_den_pos (x:=z) (y:=1)
+      (show b ∈ Set.Ico (0:ℝ) 1 from ⟨hb.1.le,hb.2.trans (by norm_num)⟩) (Or.inr one_ne_zero)
+    suffices hv : 4+z^2+growthSlope b z*|s-z| < c from ⟨hv.le,fun _ => hv⟩
+    rw [abs_of_neg (sub_neg.mpr h)]
+    apply lt_of_mul_lt_mul_right _ hd.le
+    have ht := hc z 1
+    unfold phaseEnergy phaseDen at ht
+    unfold phaseDen at hw ⊢
+    linarith only [ht,congrArg (fun u => 2*z*u) he,congrArg (fun u => (z-s)*u) hw,
+      sq_nonneg (t-z),sq_pos_of_pos (mul_pos hp (sub_pos.mpr h))]
+  · subst s
+    simp only [sub_self,abs_zero,mul_zero,add_zero,ne_eq,not_true_eq_false,false_implies,and_true]
+    linarith only [hx]
+  rw [abs_of_pos (sub_pos.mpr h)]
+  have h₁ : 4+z^2+growthSlope b z*(s-z) < c := by
+    linarith only [hx,mul_pos (sub_pos.mpr hg) (sub_pos.mpr h),sq_nonneg (s-z)]
+  exact ⟨h₁.le,fun _ => h₁⟩
+
+theorem growth_lower {b z s t c : ℝ} (hb : b ∈ Set.Ioo (0:ℝ) (2/5))
+    (hz : z = firstScale b) (hc : phaseBound b s t c) :
+    4+z^2+growthSlope b z*phaseDistance z s t ≤ c ∧
+    (0 < phaseDistance z s t → 4+z^2+growthSlope b z*phaseDistance z s t < c) := by
+  have h' : phaseBound b t s c := by
+    intro x y
+    have h := hc y x
+    unfold phaseEnergy phaseDen at h ⊢
+    linarith only [h]
+  unfold phaseDistance
+  rcases le_total |s-z| |t-z| with h|h
+  · rw [max_eq_right h]
+    have ht := growth_component hb hz h'
+    exact ⟨ht.1,fun hd => ht.2 (sub_ne_zero.mp (abs_pos.mp hd))⟩
+  rw [max_eq_left h]
+  have hs := growth_component hb hz hc
+  exact ⟨hs.1,fun hd => hs.2 (sub_ne_zero.mp (abs_pos.mp hd))⟩
+
+theorem growth_square {b z : ℝ} (hb : b ∈ Set.Ioo (0:ℝ) (2/5))
+    (hz : z = firstScale b) (d x y : ℝ) :
+    phaseEnergy (z-d) (z+growthTilt b z*d) x y -
+      (4+z^2+growthSlope b z*d)*phaseDen b x y =
+    -(2*z+growthSlope b z)*d*(x-z*y)^2+d^2*(x^2+(growthTilt b z)^2*y^2) := by
+  have hw := (growth_parameters hb hz).2.2.1
+  have he := (first_small hb.1.le hb.2).2.2
+  rw [← hz,phaseSwitch,sub_eq_zero] at he
+  unfold phaseEnergy phaseDen growthTilt
+  unfold phaseDen at hw
+  linear_combination 2*x*y*he - d*y^2*hw
+
+theorem growth_ray {b z a d : ℝ} (hb : b ∈ Set.Ioo (0:ℝ) (2/5)) (hz : z = firstScale b)
+    (hd : 0 ≤ d) (ha : d ≤ a-z) :
+    phaseAdmissible a (z-d) (z+growthTilt b z*d) ∧
+    phaseDistance z (z-d) (z+growthTilt b z*d) = d ∧
+    phaseBound b (z-d) (z+growthTilt b z*d) (4+z^2+growthSlope b z*d+d^2/(1-b)) := by
+  obtain ⟨⟨hp,_⟩,_,_,hl,_,he⟩ := growth_parameters hb hz
+  have ht : |growthTilt b z*d| ≤ d := by
+    rw [abs_mul,abs_of_nonneg hd]
+    exact mul_le_of_le_one_left hd he.le
+  refine ⟨⟨abs_le.mpr ⟨by linarith,by linarith⟩,
+    abs_le.mpr ⟨by linarith [(abs_le.mp ht).1],by linarith [(abs_le.mp ht).2]⟩⟩,?_,?_⟩
+  · rw [phaseDistance,add_sub_cancel_left,sub_right_comm,sub_self,zero_sub,abs_neg,abs_of_nonneg hd,
+      max_eq_left ht]
+  intro x y
+  have hw : 0 < 1-b := by linarith [hb.2]
+  have hf : 0 ≤ 1-growthTilt b z^2 := by nlinarith [(abs_lt.mp he).1,(abs_lt.mp he).2]
+  have hv : (1-b)*(x^2+(growthTilt b z)^2*y^2) ≤ phaseDen b x y := by
+    unfold phaseDen
+    linarith only [mul_nonneg hb.1.le (sq_nonneg (x-y)),
+      mul_nonneg (mul_nonneg hw.le hf) (sq_nonneg y)]
+  have hx : d^2*(x^2+(growthTilt b z)^2*y^2) ≤ d^2/(1-b)*phaseDen b x y := by
+    rw [div_mul_eq_mul_div,le_div_iff₀ hw]
+    linarith only [mul_le_mul_of_nonneg_left hv (sq_nonneg d)]
+  linarith only [hx,growth_square hb hz d x y,
+    mul_nonneg (mul_nonneg (show 0 ≤ 2*z+growthSlope b z by linarith) hd) (sq_nonneg (x-z*y))]
+
+def growthConstants {τ : ℝ} (hτ : 16 < τ) (a : ℝ) : Set ℝ :=
+  {k | ∀ s t c, phaseAdmissible a s t → IsGreatest (phaseSpectrum hτ s t) c →
+    (1+primalCoupling τ)/3*phaseFixed (primalCoupling τ) a +
+      k*phaseDistance (firstScale (primalCoupling τ)) s t ≤ c}
+
+theorem growth_spectral_sharp {τ a : ℝ} (hτ : 16 < τ) (hu : 56/3 < τ)
+    (ha : firstScale (primalCoupling τ) < a) :
+    IsGreatest (growthConstants hτ a)
+      ((1+primalCoupling τ)/3*growthSlope (primalCoupling τ) (firstScale (primalCoupling τ))) := by
+  let b := primalCoupling τ
+  let z := firstScale b
+  let m := (1+b)/3
+  have hb : b ∈ Set.Ioo (0:ℝ) (2/5) :=
+    ⟨(primalCoupling_range hτ).1,(primalCoupling_two_fifths hτ).1.mpr hu⟩
+  have hp : 0 < m := primal_scale_positive hτ
+  have hm : 0 < 1-b := by linarith [hb.2]
+  have he : phaseFixed b a = 4+z^2 := (phase_open_data hb.1 hb.2 ha).2.2
+  constructor
+  · intro s t c _ hc
+    obtain ⟨v,hv,hv'⟩ := (phase_spectrum hτ s t).2
+    have hg := (growth_lower hb rfl (show phaseBound b s t v from hv'.1)).1
+    change m*phaseFixed b a+m*growthSlope b z*phaseDistance z s t ≤ c
+    rw [hc.unique hv,he]
+    exact (by simpa only [z,m,b,mul_add,mul_assoc] using mul_le_mul_of_nonneg_left hg hp.le)
+  intro k hk
+  by_contra! h
+  have hn : 0 < k-m*growthSlope b z := sub_pos.mpr h
+  let d := min (a-z) ((k-m*growthSlope b z)*(1-b)/m)/2
+  have hd : 0 < d := half_pos (lt_min (sub_pos.mpr ha) (div_pos (mul_pos hn hm) hp))
+  have ht : d ≤ a-z := (half_le_self (by exact le_of_lt (lt_min (sub_pos.mpr ha)
+    (div_pos (mul_pos hn hm) hp)))).trans (min_le_left _ _)
+  have hs : d < (k-m*growthSlope b z)*(1-b)/m := by
+    have hh : 2*d ≤ (k-m*growthSlope b z)*(1-b)/m := by
+      unfold d
+      rw [mul_div_cancel₀ _ (by norm_num : (2:ℝ) ≠ 0)]
+      exact min_le_right _ _
+    linarith
+  obtain ⟨h₀,h₁,h₂⟩ := growth_ray hb rfl hd.le ht
+  obtain ⟨v,hv,hv'⟩ := (phase_spectrum hτ (z-d) (z+growthTilt b z*d)).2
+  have hh := (hk _ _ _ h₀ hv).trans (mul_le_mul_of_nonneg_left (hv'.2 h₂) hp.le)
+  change m*phaseFixed b a+k*phaseDistance z (z-d) (z+growthTilt b z*d) ≤
+    m*(4+z^2+growthSlope b z*d+d^2/(1-b)) at hh
+  rw [h₁,he] at hh
+  have hf : m*(d^2/(1-b)) < (k-m*growthSlope b z)*d := by
+    rw [← mul_div_assoc,div_lt_iff₀ hm]
+    linarith only [mul_lt_mul_of_pos_right ((lt_div_iff₀ hp).mp hs) hd]
+  linarith only [hh,hf]
+
+theorem growth_reference :
+    growthSlope (4/17) (1/2) = 17/23 ∧ growthTilt (4/17) (1/2) = 7/23 ∧
+    IsGreatest (growthConstants (τ:=28) (by norm_num) 1) (7/23) := by
+  have he : firstScale (primalCoupling 28) = 1/2 := by
+    rw [primalCoupling_anchors.1]
+    linarith only [phase_reference.1]
+  have ht := growth_spectral_sharp (τ:=28) (a:=1) (by norm_num) (by norm_num) (by rw [he]; norm_num)
+  rw [he,primalCoupling_anchors.1] at ht
+  norm_num [growthSlope,growthTilt,phaseDen] at ht ⊢
+  exact ht
+
+theorem phase_at_first {b r : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1) (hu : b < 2/5)
+    (hr : r ∈ Set.Icc (0:ℝ) 1) :
+    phaseMaxAt b (firstScale b) r ↔ firstScale b ≤ r := by
+  obtain ⟨ha,hl,he⟩ := first_small hb.1 hu
+  obtain ⟨v,hv⟩ := phase_peak_exists hb (firstScale b)
+  have hf := phase_no_gain hb ha hv (Or.inl le_rfl)
+  rw [phaseFixed,phaseChoice,min_self,phase_balanced hb.2 he] at hf
+  have hg := congrArg (fun x => 2*r*x) he
+  unfold phaseSwitch at hg
+  constructor
+  · rintro ⟨_,w,hw,h⟩
+    by_contra! hn
+    rw [phase_peak_unique hb hw hv,hf,(phase_arcs hl.le hr).1 hn.le,phaseDen] at h
+    linarith only [hg,h,sq_pos_of_pos (sub_pos.mpr hn)]
+  intro h
+  refine ⟨hr,v,hv,?_⟩
+  rw [hf,(phase_arcs hl.le hr).2 h,phaseDen]
+  linarith only [hg]
+
+theorem phase_fitted_drop {b a d v w : ℝ} (hb : b ∈ Set.Ico (0:ℝ) 1)
+    (ha : 0 ≤ a) (had : a < d) (hv : phasePeak b a v) (hw : phasePeak b d w) :
+    w < v ↔ a < lastScale b := by
+  have hd := ha.trans had.le
+  constructor
+  · intro h
+    by_contra! hn
+    exact h.not_ge (((phase_saturation_iff hb ha hv).mpr hn).le.trans (phase_floor hb hd hw))
+  intro h
+  rcases lt_or_ge d (lastScale b) with ht|ht
+  · obtain ⟨r,hr,he⟩ := hw.2
+    have hp : 0 < r := by
+      by_contra! hn
+      rw [hn.antisymm hr.1,phase_axis hd,phaseDen] at he
+      have hf := phase_floor hb hd hw
+      have hg : w = phaseLimit b := le_antisymm
+        (le_trans (by linarith only [he] : w ≤ 4) (le_max_left _ _)) hf
+      exact ht.not_ge ((phase_saturation_iff hb hd hw).mp hg)
+    apply lt_of_mul_lt_mul_right _ (phase_one_pos hb r).le
+    rw [← he]
+    exact lt_of_lt_of_le (div_lt_div_of_pos_right
+      (fitting_strict had (ht.trans_le (min_le_right _ _)) hp hr.2) (by norm_num : (0:ℝ) < 7))
+      (hv.1 _ hr)
+  rw [(phase_saturation_iff hb hd hw).mpr ht]
+  exact lt_of_le_of_ne (phase_floor hb ha hv) (fun e => h.not_ge ((phase_saturation_iff hb ha hv).mp e.symm))
+
+theorem phase_first_before_last {b : ℝ} (hb : b ∈ Set.Ioo (0:ℝ) (2/5)) :
+    firstScale b < lastScale b := by
+  obtain ⟨_,h,_⟩ := first_small hb.1.le hb.2
+  refine lt_min ?_ h
+  have hp : 0 < 1-4*b^2 := by nlinarith [hb.1,hb.2]
+  have hs := Real.sqrt_pos.mpr hp
+  rw [firstScale,ite_eq_left hb.2,div_lt_iff₀ (by positivity)]
+  nlinarith [hb.1]
+
+theorem phase_gap_peak {b a v : ℝ} (hb : b ∈ Set.Ioo (0:ℝ) (2/5)) (ha : 0 ≤ a)
+    (hv : phasePeak b a v) :
+    phaseFixed b a - v ≤ 4+(firstScale b)^2 - phaseLimit b ∧
+    (phaseFixed b a - v = 4+(firstScale b)^2 - phaseLimit b ↔ lastScale b ≤ a) := by
+  have hi : b ∈ Set.Ico (0:ℝ) 1 := ⟨hb.1.le,hb.2.trans (by norm_num)⟩
+  have hm := phase_first_before_last hb
+  rcases le_or_gt a (firstScale b) with h|h
+  · have hl := (first_small hb.1.le hb.2).1.trans hm.le
+    obtain ⟨w,hw⟩ := phase_peak_exists hi (lastScale b)
+    have he := (phase_open_iff hi hl hw).mpr ⟨hb.1,hb.2,hm⟩
+    rw [(phase_saturation_iff hi hl hw).mpr le_rfl,(phase_open_data hb.1 hb.2 hm).2.2] at he
+    rw [phase_no_gain hi ha hv (Or.inl h),sub_self]
+    exact ⟨(sub_pos.mpr he).le,iff_of_false (sub_pos.mpr he).ne (h.trans_lt hm).not_ge⟩
+  rw [(phase_open_data hb.1 hb.2 h).2.2]
+  exact ⟨sub_le_sub_left (phase_floor hi ha hv) _,sub_right_inj.trans (phase_saturation_iff hi ha hv)⟩
+
+theorem phase_physical_extrema {τ a v : ℝ} (hτ : 16 < τ) (ha : 0 ≤ a)
+    (hv : phasePeak (primalCoupling τ) a v) :
+    let b := primalCoupling τ
+    let m := (1+b)/3
+    let u := phaseChoice b a
+    ∃ k, IsLeast (phaseSpectrum hτ u u) 1 ∧ IsGreatest (phaseSpectrum hτ u u) k ∧
+      IsGreatest (phaseTests b a) v ∧
+      k/(m*v) ≤ 8-4*Real.sqrt 3 ∧
+      (k/(m*v) = 8-4*Real.sqrt 3 ↔ τ = 80/3 ∧ 1 ≤ a) ∧
+      k-m*v ≤ 5*(4-2*Real.sqrt 3)^2/12 ∧
+      (k-m*v = 5*(4-2*Real.sqrt 3)^2/12 ↔ τ = 80/3 ∧ 1 ≤ a) := by
+  intro b m u
+  obtain ⟨hl,hu⟩ := primalCoupling_range hτ
+  have hb : b ∈ Set.Ico (0:ℝ) 1 := ⟨hl.le,hu.trans (by norm_num)⟩
+  obtain ⟨h₁,h₂,_⟩ := phase_best_spectrum hτ ha
+  refine ⟨m*phaseFixed b a,h₁,h₂,phase_peak_greatest hb ha hv,?_⟩
+  have he : b = 1/4 ↔ τ = 80/3 := (primalCoupling_quarter hτ).2.1
+  rw [mul_div_mul_left _ _ (show m ≠ 0 from (primal_scale_positive hτ).ne'),← mul_sub,← he]
+  exact phase_two_sharp_bounds hb ha hv
+
+/-! Largest physical growth slope on the reference family. -/
+
+def physicalSlope (z : ℝ) := (1+physicalParameter z)/3*growthSlope (physicalParameter z) z
+def slopeNumerator (z : ℝ) := -z^5-2*z^4-3*z^3+2*z^2+4*z
+def slopeDenominator (z : ℝ) := z^4+z^2+4
+def slopePolynomial (z : ℝ) := z^8+8*z^5+35*z^4+32*z^3+40*z^2-16*z-16
+
+theorem slope_denominator_pos (z : ℝ) : 0 < slopeDenominator z := by
+  unfold slopeDenominator
+  positivity
+
+theorem physical_slope_formula (z : ℝ) :
+    physicalSlope z = 2*slopeNumerator z/(3*slopeDenominator z) := by
+  have hd : 0 < 4+z^2 := by positivity
+  have hs := slope_denominator_pos z
+  have he : phaseDen (physicalParameter z) z 1 = slopeDenominator z/(4+z^2) := by
+    unfold phaseDen physicalParameter slopeDenominator
+    field_simp
+    ring
+  rw [physicalSlope,growthSlope,he]
+  unfold physicalParameter
+  field_simp
+  unfold slopeNumerator
+  ring
+
+theorem slope_polynomial_order {u v : ℝ} (hu : 0 ≤ u) (h : u < v) :
+    v*slopePolynomial u < u*slopePolynomial v := by
+  have hv := hu.trans h.le
+  have hm := mul_nonneg hu hv
+  have h1 := mul_le_mul_of_nonneg_left h.le hm
+  have h2 := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hu h.le 2) hm
+  have h3 := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hu h.le 3) hm
+  have h4 := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hu h.le 4) hm
+  have h7 := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hu h.le 7) hm
+  unfold slopePolynomial
+  linarith only [h,h1,h2,h3,h4,h7]
+
+theorem slope_polynomial_strict :
+    StrictMonoOn (fun z => slopePolynomial z/z) (Set.Ioi (0:ℝ)) := by
+  intro u hu v hv h
+  apply (div_lt_div_iff₀ hu hv).mpr
+  linarith only [slope_polynomial_order (show 0 < u from hu).le h]
+
+theorem slope_root :
+    ∃ z ∈ Set.Ioo (59117/100000:ℝ) (59118/100000), slopePolynomial z = 0 := by
+  have hl : slopePolynomial (59117/100000) < 0 := by norm_num [slopePolynomial]
+  have hu : 0 < slopePolynomial (59118/100000) := by norm_num [slopePolynomial]
+  have hc : Continuous slopePolynomial := by unfold slopePolynomial; fun_prop
+  obtain ⟨z,hz,he⟩ := intermediate_value_Icc (by norm_num) hc.continuousOn ⟨hl.le,hu.le⟩
+  refine ⟨z,⟨hz.1.lt_of_ne ?_,hz.2.lt_of_ne ?_⟩,he⟩
+  · intro eq
+    exact hl.ne (eq.symm ▸ he)
+  · intro eq
+    exact hu.ne' (eq ▸ he)
+
+theorem slope_root_signs {z : ℝ} (hz : 0 < z) (he : slopePolynomial z = 0) :
+    (∀ x : ℝ, 0 ≤ x → x < z → slopePolynomial x < 0) ∧
+    (∀ x : ℝ, z < x → 0 < slopePolynomial x) := by
+  constructor
+  · intro x hx h
+    have hi := slope_polynomial_order hx h
+    rw [he,mul_zero] at hi
+    exact neg_of_mul_neg_right hi hz.le
+  · intro x h
+    have hi := slope_polynomial_order hz.le h
+    rw [he,mul_zero] at hi
+    exact pos_of_mul_pos_right hi hz.le
+
+def slopeRemainder (x z : ℝ) :=
+  x^3*(z^4+z^2+4)+x^2*(z^5+z^2*(4-z)+12*z+8)+x*(z^6+8*z^3+23*z^2+16*z+12)+
+  z^7+8*z^4+31*z^3+24*z^2+28*z-8
+
+theorem slope_divided_difference (x z : ℝ) :
+    slopeNumerator z*slopeDenominator x - slopeNumerator x*slopeDenominator z =
+      (x-z)*(slopePolynomial z+(x-z)*slopeRemainder x z) := by
+  unfold slopeNumerator slopeDenominator slopePolynomial slopeRemainder
+  ring
+
+theorem slope_remainder_lower {x z : ℝ} (hx : 0 ≤ x) (hz : z ∈ Set.Icc (0:ℝ) 1) :
+    28*z-8 ≤ slopeRemainder x z := by
+  have h := hz.1
+  have ht : 0 ≤ 4-z := by linarith only [hz.2]
+  unfold slopeRemainder
+  rw [sub_le_sub_iff_right,le_add_iff_nonneg_left]
+  positivity
+
+theorem slope_remainder_pos {x z : ℝ} (hx : 0 ≤ x) (hl : 1/3 ≤ z) (hu : z ≤ 1) :
+    0 < slopeRemainder x z :=
+  lt_of_lt_of_le (by linarith only [hl]) (slope_remainder_lower hx ⟨by linarith only [hl],hu⟩)
+
+theorem slope_small_argument {z : ℝ} (hl : 0 ≤ z) (hu : z ≤ 1/3) :
+    slopePolynomial z < -8 := by
+  unfold slopePolynomial
+  linarith only [hl,pow_le_pow_left₀ hl hu 2,pow_le_pow_left₀ hl hu 3,
+    pow_le_pow_left₀ hl hu 4,pow_le_pow_left₀ hl hu 5,pow_le_pow_left₀ hl hu 8]
+
+theorem physical_slope_gt_iff (x z : ℝ) :
+    physicalSlope x < physicalSlope z ↔
+      0 < (x-z)*(slopePolynomial z+(x-z)*slopeRemainder x z) := by
+  rw [physical_slope_formula,physical_slope_formula,
+    div_lt_div_iff₀ (mul_pos (by norm_num) (slope_denominator_pos x))
+      (mul_pos (by norm_num) (slope_denominator_pos z)),← slope_divided_difference]
+  constructor <;> intro h <;> linarith only [h]
+
+open Filter Topology in
+/-- Derivative as a two-sided punctured-neighborhood limit. -/
+theorem physical_slope_derivative (z : ℝ) :
+    Tendsto (fun x => (physicalSlope x-physicalSlope z)/(x-z)) (𝓝[≠] z)
+      (𝓝 (-2*slopePolynomial z/(3*(slopeDenominator z)^2))) := by
+  let f (x : ℝ) := -2*(slopePolynomial z+(x-z)*slopeRemainder x z) /
+    (3*slopeDenominator x*slopeDenominator z)
+  have hden := slope_denominator_pos z
+  have hc : ContinuousAt f z := by
+    have hc1 : ContinuousAt (fun x : ℝ =>
+        -2*(slopePolynomial z+(x-z)*slopeRemainder x z)) z := by
+      unfold slopeRemainder
+      fun_prop
+    have hc2 : ContinuousAt (fun x : ℝ => 3*slopeDenominator x*slopeDenominator z) z := by
+      unfold slopeDenominator
+      fun_prop
+    exact hc1.div hc2 (mul_pos (mul_pos (show (0:ℝ) < 3 by norm_num) hden) hden).ne'
+  have he : f z = -2*slopePolynomial z/(3*(slopeDenominator z)^2) := by
+    unfold f
+    ring
+  rw [← he]
+  apply (hc.tendsto.mono_left nhdsWithin_le_nhds).congr'
+  filter_upwards [self_mem_nhdsWithin] with x hx
+  have hn : x-z ≠ 0 := sub_ne_zero.mpr (show x ≠ z from hx)
+  have hd := slope_denominator_pos x
+  unfold f
+  rw [physical_slope_formula,physical_slope_formula]
+  field_simp
+  linarith only [slope_divided_difference x z]
+
+theorem physical_slope_increasing {r : ℝ} (hr : r ∈ Set.Ioc (0:ℝ) 1)
+    (he : slopePolynomial r = 0) :
+    StrictMonoOn physicalSlope (Set.Icc (0:ℝ) r) := by
+  intro x hx z hz h
+  have hu := hz.2.trans hr.2
+  have hn : slopePolynomial z ≤ 0 := by
+    rcases hz.2.eq_or_lt with e|e
+    · rw [e,he]
+    · exact ((slope_root_signs hr.1 he).1 z hz.1 e).le
+  apply (physical_slope_gt_iff x z).mpr
+  apply mul_pos_of_neg_of_neg
+  · exact sub_neg.mpr h
+  · rcases le_or_gt (1/3) z with hl|hl
+    · exact add_neg_of_nonpos_of_neg hn (mul_neg_of_neg_of_pos (sub_neg.mpr h)
+        (slope_remainder_pos hx.1 hl hu))
+    have h1 : -8 ≤ slopeRemainder x z := by
+      linarith only [slope_remainder_lower hx.1 ⟨hz.1,hu⟩,hz.1]
+    have h2 := mul_le_mul_of_nonpos_left h1 (sub_neg.mpr h).le
+    linarith only [h2,slope_small_argument hz.1 hl.le,hx.1,hl]
+
+theorem physical_slope_decreasing {r : ℝ} (hr : r ∈ Set.Ioc (1/3:ℝ) 1)
+    (he : slopePolynomial r = 0) :
+    StrictAntiOn physicalSlope (Set.Icc r 1) := by
+  intro z hz x hx h
+  have hl := hr.1.le.trans hz.1
+  have hn : 0 ≤ slopePolynomial z := by
+    rcases hz.1.eq_or_lt with e|e
+    · rw [← e,he]
+    · exact ((slope_root_signs (by linarith only [hr.1]) he).2 z e).le
+  apply (physical_slope_gt_iff x z).mpr
+  exact mul_pos (sub_pos.mpr h) (add_pos_of_nonneg_of_pos hn
+    (mul_pos (sub_pos.mpr h) (slope_remainder_pos (by linarith only [hl,h]) hl hz.2)))
+
+theorem physical_slope_peak :
+    ∃ z ∈ Set.Ioo (59117/100000:ℝ) (59118/100000), slopePolynomial z = 0 ∧
+      (∀ x : ℝ, 0 < x → (slopePolynomial x = 0 ↔ x = z)) ∧
+      IsGreatest (physicalSlope '' Set.Icc (0:ℝ) 1) (physicalSlope z) ∧
+      ∀ x ∈ Set.Icc (0:ℝ) 1, physicalSlope x = physicalSlope z ↔ x = z := by
+  obtain ⟨z,hz,he⟩ := slope_root
+  have hlo : 1/3 < z := by linarith only [hz.1]
+  have hp : 0 < z := by linarith only [hlo]
+  have hu : z ≤ 1 := by linarith only [hz.2]
+  have hl := physical_slope_increasing ⟨hp,hu⟩ he
+  have hr := physical_slope_decreasing ⟨hlo,hu⟩ he
+  have hlt (x : ℝ) (hx : x ∈ Set.Icc (0:ℝ) 1) (hn : x ≠ z) :
+      physicalSlope x < physicalSlope z := by
+    rcases lt_or_gt_of_ne hn with h|h
+    · exact hl ⟨hx.1,h.le⟩ ⟨hp.le,le_rfl⟩ h
+    · exact hr ⟨le_rfl,hu⟩ ⟨h.le,hx.2⟩ h
+  refine ⟨z,hz,he,?_,⟨⟨z,⟨hp.le,hu⟩,rfl⟩,?_⟩,?_⟩
+  · intro x hx
+    refine ⟨fun h => ?_,fun h => by rw [h,he]⟩
+    apply slope_polynomial_strict.injOn hx hp
+    simp only [h,he,zero_div]
+  · rintro _ ⟨x,hx,rfl⟩
+    by_cases hn : x = z
+    · rw [hn]
+    exact (hlt x hx hn).le
+  · intro x hx
+    exact ⟨fun h => Classical.byContradiction fun hn => (hlt x hx hn).ne h,fun h => congrArg _ h⟩
+
+theorem physical_peak_bracket {z : ℝ} (hp : 0 < z) (he : slopePolynomial z = 0) :
+    z ∈ Set.Ioo (59117777819/100000000000:ℝ) (59117777820/100000000000) := by
+  have hl : slopePolynomial (59117777819/100000000000) < 0 := by norm_num [slopePolynomial]
+  have hu : 0 < slopePolynomial (59117777820/100000000000) := by norm_num [slopePolynomial]
+  constructor
+  · by_contra! hn
+    rcases hn.eq_or_lt with e|e
+    · rw [e] at he
+      exact hl.ne he
+    · exact hl.not_ge ((slope_root_signs hp he).2 _ e).le
+  · by_contra! hn
+    rcases hn.eq_or_lt with e|e
+    · rw [← e] at he
+      exact hu.ne' he
+    · exact hu.not_ge ((slope_root_signs hp he).1 _ (by norm_num) e).le
+
+theorem physical_peak_values {z : ℝ} (hp : 0 < z) (he : slopePolynomial z = 0) :
+    physicalParameter z ∈ Set.Ioo (2718376727/10000000000:ℝ) (2718376729/10000000000) ∧
+    physicalSlope z ∈ Set.Ioo (3171639433/10000000000:ℝ) (3171639435/10000000000) := by
+  obtain ⟨hl,hu⟩ := physical_peak_bracket hp he
+  have lo := fun n : ℕ => pow_le_pow_left₀ (by norm_num) hl.le n
+  have hi := fun n : ℕ => pow_le_pow_left₀ hp.le hu.le n
+  constructor
+  · have hd : 0 < 4+z^2 := by positivity
+    unfold physicalParameter
+    rw [Set.mem_Ioo,lt_div_iff₀ hd,div_lt_iff₀ hd]
+    constructor <;> linarith only [hl,hu,lo 2,hi 2]
+  · have hd := mul_pos (by norm_num : (0:ℝ) < 3) (slope_denominator_pos z)
+    rw [Set.mem_Ioo,physical_slope_formula,lt_div_iff₀ hd,div_lt_iff₀ hd]
+    unfold slopeNumerator slopeDenominator
+    constructor <;> linarith only [hl,hu,lo 2,hi 2,lo 3,hi 3,lo 4,hi 4,lo 5,hi 5]
+
+/-! A second coefficient with the linear term held fixed. -/
+
+def growthCurvature (b z : ℝ) := z^2 / phaseDen b z 1
+
+def growthStep (b z : ℝ) := -growthTilt b z * phaseDen b z 1 / (z*(1-b*z))
+
+theorem growth_curvature_data {b z : ℝ} (hb : b ∈ Set.Ioo (0:ℝ) (2/5))
+    (hz : z = firstScale b) :
+    0 < phaseDen b z 1 ∧ growthCurvature b z ∈ Set.Ioo (0:ℝ) 1 ∧
+      growthCurvature b z * phaseDen b z 1 = z^2 ∧ 0 < 1-b*z := by
+  obtain ⟨⟨hp,hu⟩,_⟩ := growth_parameters hb hz
+  have hm : b*z < 2/5 := (mul_lt_of_lt_one_right hb.1 hu).trans hb.2
+  have hs : z^2 < phaseDen b z 1 := by unfold phaseDen; linarith only [hm]
+  have hd := (sq_pos_of_pos hp).trans hs
+  exact ⟨hd,⟨div_pos (sq_pos_of_pos hp) hd,(div_lt_one hd).mpr hs⟩,
+    div_mul_cancel₀ _ hd.ne',by linarith only [hm]⟩
+
+theorem growth_curvature_component {b z s t c : ℝ} (hb : b ∈ Set.Ioo (0:ℝ) (2/5))
+    (hz : z = firstScale b) (hc : phaseBound b s t c) :
+    4+z^2+growthSlope b z*|s-z|+growthCurvature b z*|s-z|^2 ≤ c := by
+  obtain ⟨_,_,hw,_,hg,_⟩ := growth_parameters hb hz
+  obtain ⟨hd,⟨_,hu⟩,hk,_⟩ := growth_curvature_data hb hz
+  rcases le_total s z with hs|hs
+  · have he := (first_small hb.1.le hb.2).2.2
+    rw [← hz,phaseSwitch,sub_eq_zero] at he
+    rw [abs_of_nonpos (sub_nonpos.mpr hs)]
+    apply le_of_mul_le_mul_right _ hd
+    have ht := hc z 1
+    unfold phaseEnergy phaseDen at ht
+    unfold phaseDen at hw hk ⊢
+    linarith only [ht,congrArg (fun u => 2*z*u) he,congrArg (fun u => (z-s)*u) hw,
+      congrArg (fun u => (s-z)^2*u) hk,sq_nonneg (t-z)]
+  rw [abs_of_nonneg (sub_nonneg.mpr hs)]
+  have hx := hc 1 0
+  unfold phaseEnergy phaseDen at hx
+  linarith only [hx,mul_nonneg (sub_nonneg.mpr hg.le) (sub_nonneg.mpr hs),
+    mul_nonneg (sub_nonneg.mpr hu.le) (sq_nonneg (s-z))]
+
+theorem growth_quadratic {b z s t c : ℝ} (hb : b ∈ Set.Ioo (0:ℝ) (2/5))
+    (hz : z = firstScale b) (hc : phaseBound b s t c) :
+    4+z^2+growthSlope b z*phaseDistance z s t+growthCurvature b z*(phaseDistance z s t)^2 ≤ c := by
+  unfold phaseDistance
+  rcases le_total |s-z| |t-z| with h|h
+  · rw [max_eq_right h]
+    apply growth_curvature_component (t:=s) hb hz
+    intro x y
+    have ht := hc y x
+    unfold phaseEnergy phaseDen at ht ⊢
+    linarith only [ht]
+  rw [max_eq_left h]
+  exact growth_curvature_component hb hz hc
+
+theorem growth_step_identity {b z : ℝ} (hb : b ∈ Set.Ioo (0:ℝ) (2/5))
+    (hz : z = firstScale b) :
+    growthStep b z * (z*(1-b*z)) = 3*z^2 - 1 - 2*b*z^3 ∧
+    (growthSlope b z+growthCurvature b z*growthStep b z)*(1-b*z) = z := by
+  obtain ⟨⟨hp,_⟩,_,hw,_⟩ := growth_parameters hb hz
+  obtain ⟨hd,_,hk,hn⟩ := growth_curvature_data hb hz
+  have he : growthStep b z * (z*(1-b*z)) = 3*z^2 - 1 - 2*b*z^3 := by
+    rw [growthStep,div_mul_cancel₀ _ (mul_pos hp hn).ne',growthTilt]
+    unfold phaseDen at hw ⊢
+    linear_combination (z-b)*hw
+  refine ⟨he,?_⟩
+  apply mul_right_cancel₀ hd.ne'
+  unfold phaseDen at hw hk ⊢
+  linear_combination (1-b*z)*hw + (growthStep b z)*(1-b*z)*hk + z*he
+
+theorem growth_step_admissible {b z a : ℝ} (hb : b ∈ Set.Ioo (0:ℝ) (2/5))
+    (hz : z = firstScale b) (ht : growthTilt b z < 0) (ha : z ≤ a) :
+    let d := growthStep b z
+    0 < d ∧ d < 2*z ∧ phaseAdmissible a (z-d) z ∧ phaseDistance z (z-d) z = d := by
+  obtain ⟨⟨hp,hu⟩,_⟩ := growth_parameters hb hz
+  obtain ⟨hd,_,_,hn⟩ := growth_curvature_data hb hz
+  have h₁ : 0 < growthStep b z := div_pos (mul_pos (neg_pos.mpr ht) hd) (mul_pos hp hn)
+  have h₂ : growthStep b z < 2*z := by
+    apply lt_of_mul_lt_mul_right _ (mul_pos hp hn).le
+    rw [(growth_step_identity hb hz).1]
+    linarith only [mul_pos (sub_pos.mpr hu) (show 0 < 1+z by linarith)]
+  refine ⟨h₁,h₂,⟨abs_le.mpr ⟨by linarith,by linarith⟩,(abs_of_pos hp).le.trans ha⟩,?_⟩
+  unfold phaseDistance
+  rw [sub_right_comm,sub_self,zero_sub,abs_neg,abs_of_pos h₁,abs_zero,max_eq_left h₁.le]
+
+theorem growth_step_square {b z : ℝ} (hb : b ∈ Set.Ioo (0:ℝ) (2/5))
+    (hz : z = firstScale b) (x y : ℝ) :
+    let d := growthStep b z
+    (4+z^2+growthSlope b z*d+growthCurvature b z*d^2)*phaseDen b x y -
+      phaseEnergy (z-d) z x y = d/(z*(1-b*z))*(x-z*y)^2 := by
+  obtain ⟨⟨hp,_⟩,_⟩ := growth_parameters hb hz
+  have hn := (growth_curvature_data hb hz).2.2.2
+  obtain ⟨he,hf⟩ := growth_step_identity hb hz
+  have hg := (first_small hb.1.le hb.2).2.2
+  rw [← hz,phaseSwitch,sub_eq_zero] at hg
+  let d := growthStep b z
+  apply mul_right_cancel₀ (mul_pos hp hn).ne'
+  rw [mul_right_comm (_ / _) _ _,div_mul_cancel₀ _ (mul_pos hp hn).ne']
+  unfold phaseEnergy phaseDen
+  linear_combination z*d*(x^2+y^2-2*b*x*y)*hf - d*x^2*he - 2*x*y*z*(1-b*z)*hg
+
+theorem growth_step_optimal {b z : ℝ} (hb : b ∈ Set.Ioo (0:ℝ) (2/5))
+    (hz : z = firstScale b) (ht : growthTilt b z < 0) :
+    let d := growthStep b z
+    IsLeast {c : ℝ | phaseBound b (z-d) z c}
+      (4+z^2+growthSlope b z*d+growthCurvature b z*d^2) := by
+  obtain ⟨⟨hp,_⟩,_⟩ := growth_parameters hb hz
+  have hn := (growth_curvature_data hb hz).2.2.2
+  obtain ⟨hd,_,_,he⟩ := growth_step_admissible hb hz ht le_rfl
+  constructor
+  · intro x y
+    rw [← sub_nonneg,growth_step_square hb hz]
+    exact mul_nonneg (div_pos hd (mul_pos hp hn)).le (sq_nonneg _)
+  intro c hc
+  have hl := growth_quadratic hb hz (show phaseBound b (z-growthStep b z) z c from hc)
+  rw [he] at hl
+  exact hl
+
+def curvatureConstants {τ : ℝ} (hτ : 16 < τ) (a : ℝ) : Set ℝ :=
+  let b := primalCoupling τ
+  let z := firstScale b
+  {k | ∀ s t c, phaseAdmissible a s t → IsGreatest (phaseSpectrum hτ s t) c →
+      (1+b)/3*(phaseFixed b a+growthSlope b z*phaseDistance z s t) +
+        k*(phaseDistance z s t)^2 ≤ c}
+
+theorem growth_spectral_quadratic {τ a : ℝ} (hτ : 16 < τ) (hu : 56/3 < τ)
+    (ha : firstScale (primalCoupling τ) ≤ a) :
+    (1+primalCoupling τ)/3*growthCurvature (primalCoupling τ) (firstScale (primalCoupling τ))
+      ∈ curvatureConstants hτ a := by
+  let b := primalCoupling τ
+  let z := firstScale b
+  let m := (1+b)/3
+  have hb : b ∈ Set.Ioo (0:ℝ) (2/5) :=
+    ⟨(primalCoupling_range hτ).1,(primalCoupling_two_fifths hτ).1.mpr hu⟩
+  have hp : 0 < m := primal_scale_positive hτ
+  have he : phaseFixed b a = 4+z^2 := by
+    rw [phaseFixed,phaseChoice,min_eq_right ha]
+    exact phase_balanced (by linarith only [hb.2]) (first_small hb.1.le hb.2).2.2
+  intro s t c _ hc
+  obtain ⟨v,hv,hv'⟩ := (phase_spectrum hτ s t).2
+  have hg := growth_quadratic hb rfl (show phaseBound b s t v from hv'.1)
+  change m*(phaseFixed b a+growthSlope b z*phaseDistance z s t) +
+      m*growthCurvature b z*(phaseDistance z s t)^2 ≤ c
+  rw [hc.unique hv,he]
+  simpa only [z,m,b,mul_add,mul_assoc] using mul_le_mul_of_nonneg_left hg hp.le
+
+theorem growth_curvature_sharp {τ a : ℝ} (hτ : 16 < τ) (hu : 56/3 < τ)
+    (ha : firstScale (primalCoupling τ) ≤ a)
+    (ht : growthTilt (primalCoupling τ) (firstScale (primalCoupling τ)) < 0) :
+    IsGreatest (curvatureConstants hτ a)
+      ((1+primalCoupling τ)/3*growthCurvature (primalCoupling τ) (firstScale (primalCoupling τ))) := by
+  let b := primalCoupling τ
+  let z := firstScale b
+  let m := (1+b)/3
+  let d := growthStep b z
+  have hb : b ∈ Set.Ioo (0:ℝ) (2/5) :=
+    ⟨(primalCoupling_range hτ).1,(primalCoupling_two_fifths hτ).1.mpr hu⟩
+  have he : phaseFixed b a = 4+z^2 := by
+    rw [phaseFixed,phaseChoice,min_eq_right ha]
+    exact phase_balanced (by linarith only [hb.2]) (first_small hb.1.le hb.2).2.2
+  refine ⟨growth_spectral_quadratic hτ hu ha,?_⟩
+  intro k hk
+  obtain ⟨hd,_,h₁,h₂⟩ := growth_step_admissible hb rfl ht ha
+  have hs : IsGreatest (phaseSpectrum hτ (z-d) z)
+      (m*(4+z^2+growthSlope b z*d+growthCurvature b z*d^2)) :=
+    (phase_spectrum_iff hτ _ _ _).mpr (growth_step_optimal hb rfl ht)
+  have h := hk _ _ _ h₁ hs
+  change m*(phaseFixed b a+growthSlope b z*phaseDistance z (z-d) z) +
+      k*(phaseDistance z (z-d) z)^2 ≤ m*(4+z^2+growthSlope b z*d+growthCurvature b z*d^2) at h
+  change phaseDistance z (z-d) z = d at h₂
+  rw [h₂,he] at h
+  apply le_of_mul_le_mul_right _ (sq_pos_of_pos (show 0 < d from hd))
+  change k*d^2 ≤ m*growthCurvature b z*d^2
+  linarith only [h]
+
+theorem growth_curvature_example :
+    primalCoupling (208/9) = 3/10 ∧ firstScale (3/10) = 2/3 ∧
+    growthSlope (3/10) (2/3) = 100/141 ∧ growthTilt (3/10) (2/3) = -7/47 ∧
+    growthCurvature (3/10) (2/3) = 20/47 ∧ growthStep (3/10) (2/3) = 7/24 ∧
+    phaseDistance (2/3) (3/8) (2/3) = 7/24 := by
+  have hz := phase_scale_criterion (b:=3/10) (z:=2/3) (by constructor <;> norm_num)
+    (by norm_num) (by constructor <;> norm_num) (by norm_num [phaseSwitch])
+  norm_num [primalCoupling,hz,growthStep,growthTilt,growthSlope,growthCurvature,phaseDen,phaseDistance]
+
+theorem growth_curvature_anchor {a : ℝ} (ha : 2/3 ≤ a) :
+    let hτ : (16:ℝ) < 208/9 := by norm_num
+    IsGreatest (curvatureConstants hτ a) (26/141) ∧
+    phaseAdmissible a (3/8) (2/3) ∧
+    IsGreatest (phaseSpectrum hτ (3/8) (2/3)) (65/32) ∧
+    65/32 - (1+primalCoupling (208/9))/3*phaseFixed (primalCoupling (208/9)) a = 91/864 := by
+  obtain ⟨hb,hz,hl,ht,hc,hd,_⟩ := growth_curvature_example
+  have he : growthTilt (3/10) (2/3) < 0 := by rw [ht]; norm_num
+  have hτ : (16:ℝ) < 208/9 := by norm_num
+  have hg := growth_curvature_sharp hτ (by norm_num) (a:=a) (by rw [hb,hz]; exact ha)
+    (by rw [hb,hz]; exact he)
+  rw [hb,hz,hc] at hg
+  norm_num at hg
+  have hi : (3/10:ℝ) ∈ Set.Ioo (0:ℝ) (2/5) := by constructor <;> norm_num
+  have hm := growth_step_optimal hi hz.symm he
+  dsimp only at hm
+  rw [hd,hl,hc] at hm
+  norm_num at hm
+  refine ⟨hg,⟨?_,?_⟩,?_,?_⟩
+  · rw [abs_of_pos (by norm_num : (0:ℝ) < 3/8)]
+    linarith
+  · rwa [abs_of_pos (by norm_num : (0:ℝ) < 2/3)]
+  · have hs := phase_spectrum_iff hτ (3/8) (2/3) (75/16)
+    rw [hb] at hs
+    norm_num at hs
+    exact hs.mpr hm
+  rw [hb,phaseFixed,phaseChoice,hz,min_eq_right ha,equalValue]
+  norm_num
+
 end TwoWeights
 
 end DualPrimal
@@ -6469,3 +9364,178 @@ run_cmd do
 #print axioms DualPrimal.displacement_remainder
 #print axioms DualPrimal.scaled_shift_above
 #print axioms DualPrimal.second_shift_limit
+
+#print axioms DualPrimal.phase_den_pos
+#print axioms DualPrimal.switch_strict
+#print axioms DualPrimal.first_small
+#print axioms DualPrimal.switch_data
+#print axioms DualPrimal.choice_data
+#print axioms DualPrimal.phase_slack
+#print axioms DualPrimal.phase_bound_best
+#print axioms DualPrimal.phase_fixed_unique
+#print axioms DualPrimal.phase_fixed_least
+#print axioms DualPrimal.phase_axis
+#print axioms DualPrimal.phase_equal
+#print axioms DualPrimal.phase_one_pos
+#print axioms DualPrimal.phase_peak_exists
+#print axioms DualPrimal.phase_floor
+#print axioms DualPrimal.phase_peak_unique
+#print axioms DualPrimal.phase_fold
+#print axioms DualPrimal.phase_peak_greatest
+#print axioms DualPrimal.phase_minimax
+#print axioms DualPrimal.phase_no_gain
+#print axioms DualPrimal.phase_arcs
+#print axioms DualPrimal.phase_lim_small
+#print axioms DualPrimal.phase_lim_large
+#print axioms DualPrimal.phase_saturation_upper
+#print axioms DualPrimal.phase_saturation_iff
+#print axioms DualPrimal.phase_balanced
+#print axioms DualPrimal.phase_open_data
+#print axioms DualPrimal.phase_open_iff
+#print axioms DualPrimal.phase_middle_root
+#print axioms DualPrimal.phase_contact
+#print axioms DualPrimal.phase_mid_solution
+#print axioms DualPrimal.phase_tied
+#print axioms DualPrimal.phase_after_tie
+#print axioms DualPrimal.phase_scale_criterion
+#print axioms DualPrimal.phase_reference
+#print axioms DualPrimal.phase_quarter
+#print axioms DualPrimal.primalCoupling_range
+#print axioms DualPrimal.primalCoupling_inverse
+#print axioms DualPrimal.primalCoupling_anchors
+#print axioms DualPrimal.primal_squares
+#print axioms DualPrimal.primal_positive
+#print axioms DualPrimal.primal_positive_iff
+#print axioms DualPrimal.primal_split
+#print axioms DualPrimal.primal_minimum
+#print axioms DualPrimal.primal_normalization
+#print axioms DualPrimal.primal_family_anchor
+#print axioms DualPrimal.phase_forms
+#print axioms DualPrimal.phase_input
+#print axioms DualPrimal.phase_output
+#print axioms DualPrimal.phase_cost_unit
+#print axioms DualPrimal.primal_scale_positive
+#print axioms DualPrimal.phase_assembled_criterion
+#print axioms DualPrimal.phase_spectrum
+#print axioms DualPrimal.phase_spectrum_iff
+#print axioms DualPrimal.primalCoupling_quarter
+#print axioms DualPrimal.primalCoupling_two_fifths
+#print axioms DualPrimal.phase_forms_anchor
+#print axioms DualPrimal.phase_spectrum_anchor
+#print axioms DualPrimal.phase_relative_contact
+#print axioms DualPrimal.phase_relative
+#print axioms DualPrimal.relative_radicals_three
+#print axioms DualPrimal.phase_relative_three
+#print axioms DualPrimal.phase_relative_sharp
+#print axioms DualPrimal.physical_parameter_strict
+#print axioms DualPrimal.physical_left_strict
+#print axioms DualPrimal.physical_right_strict
+#print axioms DualPrimal.physical_right_transform
+#print axioms DualPrimal.physical_gap_contact
+#print axioms DualPrimal.physical_two_bounds
+#print axioms DualPrimal.phase_physical_core
+#print axioms DualPrimal.phase_physical_sharp
+#print axioms DualPrimal.phase_corner_iff
+#print axioms DualPrimal.phase_two_sharp_bounds
+#print axioms DualPrimal.phase_attained
+#print axioms DualPrimal.phase_best_spectrum
+#print axioms DualPrimal.phase_path_signs
+#print axioms DualPrimal.phase_fan
+#print axioms DualPrimal.phase_path_limit
+#print axioms DualPrimal.phase_selection_limit
+#print axioms DualPrimal.phase_no_continuous_selection
+#print axioms DualPrimal.phase_before_axis
+#print axioms DualPrimal.phase_rate_balance
+#print axioms DualPrimal.phase_rate_formula
+#print axioms DualPrimal.phase_rate_value
+#print axioms DualPrimal.phase_root_continuous
+#print axioms DualPrimal.phase_finite_rate_limit
+#print axioms DualPrimal.phase_infinite_rate_limit
+#print axioms DualPrimal.phase_quarter_limit
+#print axioms DualPrimal.phase_mean_jump
+#print axioms DualPrimal.phase_mean_center
+#print axioms DualPrimal.phase_mean_direction
+#print axioms DualPrimal.phase_moment_pos
+#print axioms DualPrimal.phase_diagonal_data
+#print axioms DualPrimal.phase_mixed_excess
+#print axioms DualPrimal.phase_mixed_iff
+#print axioms DualPrimal.phase_mixed_rank
+#print axioms DualPrimal.phase_mixed_weights
+#print axioms DualPrimal.phase_mixed_value
+#print axioms DualPrimal.phase_mixed_mass
+#print axioms DualPrimal.phase_mixed_pair
+#print axioms DualPrimal.phase_single_test
+#print axioms DualPrimal.phase_single_improves
+#print axioms DualPrimal.phase_moment_slack
+#print axioms DualPrimal.phase_mean_slack
+#print axioms DualPrimal.phase_mean_down
+#print axioms DualPrimal.phase_support_iff
+#print axioms DualPrimal.phase_mean_le
+#print axioms DualPrimal.phase_mixed_criterion
+#print axioms DualPrimal.phase_mixed_equal
+#print axioms DualPrimal.phase_mixed_zero
+#print axioms DualPrimal.phase_mixed_threshold
+#print axioms DualPrimal.phase_mixed_rank_one
+#print axioms DualPrimal.phase_mixed_exists
+#print axioms DualPrimal.phase_mixed_all_rank_two
+#print axioms DualPrimal.phase_mixed_some_rank_two
+#print axioms DualPrimal.phase_mixed_value_all
+#print axioms DualPrimal.phase_moment_columns
+#print axioms DualPrimal.phase_moment_single_iff
+#print axioms DualPrimal.phase_moment_two_tests
+#print axioms DualPrimal.phase_mixed_unique_iff
+#print axioms DualPrimal.reference_pair_coefficients
+#print axioms DualPrimal.reference_mass_data
+#print axioms DualPrimal.reference_envelope_square
+#print axioms DualPrimal.reference_pair_optimum
+#print axioms DualPrimal.reference_envelope_max
+#print axioms DualPrimal.reference_envelope_values
+#print axioms DualPrimal.reference_pair_maximin
+#print axioms DualPrimal.reference_pair_moment
+#print axioms DualPrimal.reference_test_offset
+#print axioms DualPrimal.reference_single_optimum
+#print axioms DualPrimal.reference_single_maximin
+#print axioms DualPrimal.reference_envelope_comparison
+#print axioms DualPrimal.reference_diagonal_plot
+#print axioms DualPrimal.reference_envelope_plot
+#print axioms DualPrimal.reference_envelope_interval
+#print axioms DualPrimal.growth_parameters
+#print axioms DualPrimal.growth_component
+#print axioms DualPrimal.growth_lower
+#print axioms DualPrimal.growth_square
+#print axioms DualPrimal.growth_ray
+#print axioms DualPrimal.growth_spectral_sharp
+#print axioms DualPrimal.growth_reference
+#print axioms DualPrimal.phase_at_first
+#print axioms DualPrimal.phase_fitted_drop
+#print axioms DualPrimal.phase_first_before_last
+#print axioms DualPrimal.phase_gap_peak
+#print axioms DualPrimal.phase_physical_extrema
+#print axioms DualPrimal.slope_denominator_pos
+#print axioms DualPrimal.physical_slope_formula
+#print axioms DualPrimal.slope_polynomial_order
+#print axioms DualPrimal.slope_polynomial_strict
+#print axioms DualPrimal.slope_root
+#print axioms DualPrimal.slope_root_signs
+#print axioms DualPrimal.slope_divided_difference
+#print axioms DualPrimal.slope_remainder_lower
+#print axioms DualPrimal.slope_remainder_pos
+#print axioms DualPrimal.slope_small_argument
+#print axioms DualPrimal.physical_slope_gt_iff
+#print axioms DualPrimal.physical_slope_derivative
+#print axioms DualPrimal.physical_slope_increasing
+#print axioms DualPrimal.physical_slope_decreasing
+#print axioms DualPrimal.physical_slope_peak
+#print axioms DualPrimal.physical_peak_bracket
+#print axioms DualPrimal.physical_peak_values
+#print axioms DualPrimal.growth_curvature_data
+#print axioms DualPrimal.growth_curvature_component
+#print axioms DualPrimal.growth_quadratic
+#print axioms DualPrimal.growth_step_identity
+#print axioms DualPrimal.growth_step_admissible
+#print axioms DualPrimal.growth_step_square
+#print axioms DualPrimal.growth_step_optimal
+#print axioms DualPrimal.growth_spectral_quadratic
+#print axioms DualPrimal.growth_curvature_sharp
+#print axioms DualPrimal.growth_curvature_example
+#print axioms DualPrimal.growth_curvature_anchor
