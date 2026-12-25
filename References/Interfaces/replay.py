@@ -22,9 +22,28 @@ def inventory(code, graph):
             name = prefix + text.split()[1]
             named[name] = line
     records = {r["declaration"]: r for r in csv.DictReader(io.StringIO(graph))}
-    assert len(named) == 70 and named.keys() <= records.keys()
+    assert len(named) == 220 and named.keys() <= records.keys()
     edges = {k: set(records[k]["body_inputs"].split()) & named.keys() for k in named}
     for target, required in {
+        "spectral_obstruction": ("unbounded_price","twin_spectrum","optimal_twin_value","same_blocks"),
+        "unbounded_price": ("common_factor","same_blocks","price_lower","informed_optimum"),
+        "price_lower": ("price_identity",),
+        "sharp_block_price": ("price_lower","common_factor"),
+        "twin_spectrum": ("twin_criterion","extreme_modes","peak_jump","spectrum_iff_jumps"),
+        "twin_criterion": ("twin_cost","twin_parallel"),
+        "no_restricted_rule": ("connected_best","disconnected_best","hidden_wire","optimum_unique"),
+        "restriction_price": ("competitive_iff","spectrum_iff_jumps","peak_spectrum"),
+        "optimal_grid": ("spectral_saddle","active_edge","proper_edge"),
+        "spectral_saddle": ("peak_jump","exists_best","exact_direction","relative_gap",
+                            "maximin_identity","extreme_modes","peak_spectrum"),
+        "inverse_test": ("spectrum_iff_jumps",),
+        "single_jump": ("zero_slope_between","active_sum"),
+        "optimum_bracket": ("active_toward","optimum_interior"),
+        "active_toward": ("violating_test","chart_parallel","chart_energy"),
+        "minimax_grid": ("sharp_ceiling","minimax_weight"),
+        "sharp_ceiling": ("weighted_bounds","endpoint_witness"),
+        "jump_mode": ("swap_attained","jump_energy","bddc_unit"),
+        "energy_iff_jumps": ("stable_iff","reduce_jump"),
         "stiffness_eq": ("leg_sum","right_triangle"),
         "mirror_bddc": ("solve_and_average","mesh_ratio"),
         "refinement_invariant": ("mirror_bddc","ratio_unique"),

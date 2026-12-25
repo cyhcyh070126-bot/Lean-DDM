@@ -874,6 +874,2075 @@ theorem refinement_invariant (m n : ℕ) [NeZero m] [NeZero n] (hm : 2 ≤ m)
 
 end Certificate
 
+/-! Scalar BDDC averaging with a prescribed jump space.
+See Contrast.md for the two optimization problems and ScalingSources.md for the literature.
+The variational form uses doubled P1 energies on both sides. -/
+
+section Comparison
+
+variable {X Y : Type} [AddCommGroup X] [Module ℝ X] [AddCommGroup Y] [Module ℝ Y]
+
+/-- A real symmetric positive definite form, with no reference norm. -/
+structure Energy (X : Type) [AddCommGroup X] [Module ℝ X] where
+  form : LinearMap.BilinForm ℝ X
+  sym : ∀ x y, form x y = form y x
+  pos : ∀ x, x ≠ 0 → 0 < form x x
+
+theorem form_nonneg (A : Energy X) (x : X) : 0 ≤ A.form x x := by
+  by_cases h : x = 0
+  · simp [h]
+  exact (A.pos x h).le
+
+theorem form_zero (A : Energy X) {x : X} (h : A.form x x ≤ 0) : x = 0 := by
+  by_contra hn
+  exact not_lt.mpr h (A.pos x hn)
+
+theorem form_regular (A : Energy X) : A.form.Nondegenerate :=
+  ⟨fun x hx => form_zero A (hx x).le, fun x hx => form_zero A (hx x).le⟩
+
+theorem form_unique (A : Energy X) {x y : X} (h : ∀ v, A.form x v = A.form y v) :
+    x = y := by
+  apply sub_eq_zero.mp
+  apply (form_regular A).1
+  intro v
+  rw [map_sub, LinearMap.sub_apply, h, sub_self]
+
+def pullEnergy (A : Energy X) (T : Y →ₗ[ℝ] X) (inj : Function.Injective T) :
+    Energy Y where
+  form := A.form.comp T T
+  sym x y := A.sym (T x) (T y)
+  pos x hx := A.pos (T x) (fun hz => hx (inj (hz.trans (map_zero T).symm)))
+
+def solveEnergy [FiniteDimensional ℝ X] (A : Energy X) : Module.Dual ℝ X →ₗ[ℝ] X :=
+  (A.form.toDual (form_regular A)).symm.toLinearMap
+
+theorem solve_test [FiniteDimensional ℝ X] (A : Energy X) (f : Module.Dual ℝ X) (v : X) :
+    A.form (solveEnergy A f) v = f v :=
+  LinearMap.BilinForm.apply_toDual_symm_apply f v
+
+/-- Remove the zero-trace correction from an arbitrary linear extension. -/
+def harmonicLift [FiniteDimensional ℝ X] (A : Energy X) (R : X →ₗ[ℝ] Y)
+    (J : Y →ₗ[ℝ] X) : Y →ₗ[ℝ] X :=
+  let K := ker R
+  let a := pullEnergy A K.subtype K.subtype_injective
+  J - K.subtype ∘ₗ solveEnergy a ∘ₗ K.subtype.dualMap ∘ₗ A.form ∘ₗ J
+
+theorem harmonic_trace [FiniteDimensional ℝ X] (A : Energy X) {R : X →ₗ[ℝ] Y}
+    {J : Y →ₗ[ℝ] X} (hj : Function.LeftInverse R J) :
+    Function.LeftInverse R (harmonicLift A R J) := by
+  intro z
+  have h0 (v : ker R) : R ((ker R).subtype v) = 0 := v.property
+  simp only [harmonicLift, LinearMap.sub_apply, comp_apply, map_sub, hj z,h0,sub_zero]
+
+theorem harmonic_stationary [FiniteDimensional ℝ X] (A : Energy X) (R : X →ₗ[ℝ] Y)
+    (J : Y →ₗ[ℝ] X) (z : Y) (v : X) (hv : R v = 0) :
+    A.form (harmonicLift A R J z) v = 0 := by
+  let K := ker R
+  let a := pullEnergy A K.subtype K.subtype_injective
+  let f := K.subtype.dualMap (A.form (J z))
+  have step := solve_test a f (⟨v,hv⟩ : K)
+  change A.form (J z - K.subtype (solveEnergy a f)) v = 0
+  rw [map_sub, LinearMap.sub_apply]
+  exact sub_eq_zero.mpr step.symm
+
+def schurForm [FiniteDimensional ℝ X] (A : Energy X) {R : X →ₗ[ℝ] Y}
+    {J : Y →ₗ[ℝ] X} (hj : Function.LeftInverse R J) : Energy Y :=
+  pullEnergy A (harmonicLift A R J) (harmonic_trace A hj).injective
+
+theorem schur_min [FiniteDimensional ℝ X] (A : Energy X) {R : X →ₗ[ℝ] Y}
+    {J : Y →ₗ[ℝ] X} (hj : Function.LeftInverse R J) (z : Y) (x : X) (hx : R x = z) :
+    (schurForm A hj).form z z ≤ A.form x x := by
+  let y := harmonicLift A R J z
+  have e := harmonic_stationary A R J z (x-y) (by rw [map_sub,hx,harmonic_trace A hj z,sub_self])
+  have b := form_nonneg A (x-y)
+  change A.form y y ≤ _
+  change A.form y (x-y) = 0 at e
+  rw [map_sub] at e
+  simp only [map_sub, LinearMap.sub_apply, A.sym x y] at b
+  linarith
+
+/-- The two local minimizers need not agree. -/
+theorem schur_order [FiniteDimensional ℝ X] (A B : Energy X) {R : X →ₗ[ℝ] Y}
+    {J : Y →ₗ[ℝ] X} (hj : Function.LeftInverse R J) {r : ℝ} (hr : 0 ≤ r)
+    (cmp : ∀ x, r * B.form x x ≤ A.form x x) (z : Y) :
+    r * (schurForm B hj).form z z ≤ (schurForm A hj).form z z := by
+  exact (mul_le_mul_of_nonneg_left
+    (schur_min B hj z _ (harmonic_trace A hj z)) hr).trans (cmp _)
+
+theorem schur_upper [FiniteDimensional ℝ X] (A B : Energy X) {R : X →ₗ[ℝ] Y}
+    {J : Y →ₗ[ℝ] X} (hj : Function.LeftInverse R J) {r : ℝ}
+    (cmp : ∀ x, A.form x x ≤ r * B.form x x) (z : Y) :
+    (schurForm A hj).form z z ≤ r * (schurForm B hj).form z z :=
+  (schur_min A hj z _ (harmonic_trace B hj z)).trans (cmp _)
+
+end Comparison
+
+section Envelope
+
+variable {X : Type} [AddCommGroup X] [Module ℝ X]
+
+def blend (t : ℝ) (x y : X) : X := t • x + (1-t) • y
+
+theorem blend_diag (t : ℝ) (x : X) : blend t x x = x := by
+  rw [blend, ← add_smul, add_sub_cancel, one_smul]
+
+/-- A completion of squares works even when the comparison form is singular. -/
+theorem weighted_square (D : LinearMap.BilinForm ℝ X)
+    (ps : ∀ z, 0 ≤ D z z) {r c : ℝ} (hr : 0 < r)
+    (t : ℝ) (hc : gain r 1 t ≤ c) (x y : X) :
+    (r+1) * D (blend t x y) (blend t x y) ≤ c * (r * D x x + D y y) := by
+  have id : gain r 1 t * (r * D x x + D y y) -
+      (r+1) * D (blend t x y) (blend t x y) =
+      ((r+1)/r) * D ((r*(1-t)) • x - t • y) ((r*(1-t)) • x - t • y) := by
+    simp only [gain, blend, map_add, map_sub, map_smul, LinearMap.add_apply,
+      LinearMap.sub_apply, LinearMap.smul_apply, smul_eq_mul]
+    field_simp
+    ring
+  exact (sub_nonneg.mp (id.symm ▸
+    mul_nonneg (div_nonneg (by linarith : 0 ≤ r+1) hr.le) (ps _) :
+    0 ≤ gain r 1 t * (r * D x x + D y y) -
+      (r+1) * D (blend t x y) (blend t x y))).trans
+      (mul_le_mul_of_nonneg_right hc (add_nonneg (mul_nonneg hr.le (ps x)) (ps y)))
+
+def envelope (l u t : ℝ) := max (gain l 1 t) (gain u 1 t)
+
+def Compared (A B : Energy X) (l u : ℝ) : Prop :=
+  ∀ x, l * B.form x x ≤ A.form x x ∧ A.form x x ≤ u * B.form x x
+
+theorem envelope_ge {l : ℝ} (hl : 0 < l) (u t : ℝ) : 1 ≤ envelope l u t :=
+  (gain_ge hl zero_lt_one t).trans (le_max_left _ _)
+
+theorem comparison_average (A B : Energy X) {l u : ℝ} (hl : 0 < l) (hu : l ≤ u)
+    (cmp : Compared A B l u) (t : ℝ) (x y : X) :
+    A.form (blend t x y) (blend t x y) + B.form (blend t x y) (blend t x y) ≤
+      envelope l u t * (A.form x x + B.form y y) := by
+  have left : gain l 1 t ≤ envelope l u t := le_max_left _ _
+  rcases hu.eq_or_lt with rfl | h
+  · have eq (z : X) := le_antisymm (cmp z).2 (cmp z).1
+    rw [eq (blend t x y), eq x]
+    linarith only [weighted_square B.form (form_nonneg B) hl t left x y]
+  have right : gain u 1 t ≤ envelope l u t := le_max_right _ _
+  have a := weighted_square (A.form - l • B.form)
+    (fun z => sub_nonneg.mpr (cmp z).1) (hl.trans h) t right x y
+  have b := weighted_square (u • B.form - A.form)
+    (fun z => sub_nonneg.mpr (cmp z).2) hl t left x y
+  simp only [LinearMap.sub_apply, LinearMap.smul_apply, smul_eq_mul] at a b
+  apply le_of_mul_le_mul_left _ (sub_pos.mpr h)
+  linarith only [a,b]
+
+/-- The optimal scalar is specified by its odds, the positive geometric mean. -/
+def balanced (l u : ℝ) := Real.sqrt (l*u) / (1 + Real.sqrt (l*u))
+
+theorem balance_values {l u s : ℝ} (hl : 0 < l) (hu : 0 < u)
+    (hs : 0 < s) (e : s^2 = l*u) :
+    gain l 1 (s/(1+s)) = gain u 1 (s/(1+s)) := by
+  have hp : 0 < 1+s := by linarith
+  unfold gain
+  field_simp
+  grind +ring
+
+theorem gain_rise {r p t : ℝ} (hr : 0 < r)
+    (hp : r ≤ (r+1)*p) (h : p < t) : gain r 1 p < gain r 1 t := by
+  rw [gain_excess hr zero_lt_one, gain_excess hr zero_lt_one]
+  have e := mul_lt_mul_of_pos_left h (show 0 < r+1 by linarith)
+  exact add_lt_add_right (div_lt_div_of_pos_right
+    (pow_lt_pow_left₀ (sub_lt_sub_right e r) (sub_nonneg.mpr hp) (by decide : 2 ≠ 0))
+    (mul_pos hr zero_lt_one)) _
+
+theorem gain_fall {r p t : ℝ} (hr : 0 < r)
+    (hp : (r+1)*p ≤ r) (h : t < p) : gain r 1 p < gain r 1 t := by
+  rw [gain_excess hr zero_lt_one, gain_excess hr zero_lt_one]
+  have e := mul_lt_mul_of_pos_left h (show 0 < r+1 by linarith)
+  have sq : ((r+1)*p-r)^2 < ((r+1)*t-r)^2 := by
+    rw [← neg_sq, ← neg_sq ((r+1)*t-r), neg_sub, neg_sub]
+    exact pow_lt_pow_left₀ (sub_lt_sub_left e r) (sub_nonneg.mpr hp) (by decide)
+  exact add_lt_add_right (div_lt_div_of_pos_right sq (mul_pos hr zero_lt_one)) _
+
+theorem minimax_weight {l u : ℝ} (hl : 0 < l) (hu : l ≤ u) {t : ℝ}
+    (ht : t ≠ balanced l u) :
+    envelope l u (balanced l u) < envelope l u t := by
+  let s := Real.sqrt (l*u)
+  have h := hl.trans_le hu
+  have hs : 0 < s := Real.sqrt_pos.mpr (mul_pos hl h)
+  have e : s^2 = l*u := Real.sq_sqrt (mul_pos hl h).le
+  have hp : 0 < 1+s := by linarith
+  have he : gain l 1 (balanced l u) = gain u 1 (balanced l u) :=
+    balance_values hl h hs e
+  rcases lt_or_gt_of_ne ht with ht | ht
+  · have hi : s ≤ u := by nlinarith
+    have g : (u+1)*balanced l u ≤ u := by
+      change (u+1)*(s/(1+s)) ≤ u
+      rw [← mul_div_assoc, div_le_iff₀ hp]
+      linarith
+    rw [envelope, he, max_self]
+    exact (gain_fall h g ht).trans_le (le_max_right _ _)
+  · have lo : l ≤ s := by nlinarith
+    have g : l ≤ (l+1)*balanced l u := by
+      change l ≤ (l+1)*(s/(1+s))
+      rw [← mul_div_assoc, le_div_iff₀ hp]
+      linarith
+    rw [envelope, ← he, max_self]
+    exact (gain_rise hl g ht).trans_le (le_max_left _ _)
+
+end Envelope
+
+section Auxiliary
+
+variable {X Y : Type} [AddCommGroup X] [Module ℝ X] [AddCommGroup Y] [Module ℝ Y]
+
+def Stable (S : Energy X) (H : Energy Y) (L : Y →ₗ[ℝ] X) (c : ℝ) : Prop :=
+  ∀ v, S.form (L v) (L v) ≤ c * H.form v v
+
+def Upper (S : Energy X) (M : X →ₗ[ℝ] X) (c : ℝ) : Prop :=
+  ∀ z, S.form z (M z) ≤ c * S.form z z
+
+theorem energy_difference (H : Energy Y) (p v : Y) (t : ℝ) :
+    H.form (p - t • v) (p - t • v) =
+      H.form p p - 2*t*H.form p v + t^2 * H.form v v := by
+  simp only [map_sub, LinearMap.sub_apply, map_smul, LinearMap.smul_apply,
+    smul_eq_mul, H.sym v p]
+  ring
+
+theorem mode_of_eq (M : X →ₗ[ℝ] X) {x : X} {c : ℝ} (hx : x ≠ 0)
+    (he : M x = c • x) : End.HasEigenvalue M c := by
+  intro h
+  have m : x ∈ End.eigenspace M c := End.mem_eigenspace_iff.mpr he
+  change End.eigenspace M c = ⊥ at h
+  rw [h] at m
+  exact hx (by simpa using m)
+
+variable [FiniteDimensional ℝ Y]
+
+def auxiliary (S : Energy X) (H : Energy Y) (L : Y →ₗ[ℝ] X) : X →ₗ[ℝ] Y :=
+  solveEnergy H ∘ₗ L.dualMap ∘ₗ S.form
+
+def action (S : Energy X) (H : Energy Y) (L : Y →ₗ[ℝ] X) : X →ₗ[ℝ] X :=
+  L ∘ₗ auxiliary S H L
+
+theorem aux_test (S : Energy X) (H : Energy Y) (L : Y →ₗ[ℝ] X) (z : X) (v : Y) :
+    H.form (auxiliary S H L z) v = S.form z (L v) :=
+  solve_test H (L.dualMap (S.form z)) v
+
+theorem action_sym (S : Energy X) (H : Energy Y) (L : Y →ₗ[ℝ] X) (z w : X) :
+    S.form z (action S H L w) = S.form w (action S H L z) := by
+  change S.form z (L _) = S.form w (L _)
+  rw [← aux_test, H.sym, aux_test]
+
+theorem action_lower (S : Energy X) (H : Energy Y) (L : Y →ₗ[ℝ] X)
+    (J : X →ₗ[ℝ] Y) (inv : Function.LeftInverse L J)
+    (iso : ∀ z, H.form (J z) (J z) = S.form z z) (z : X) :
+    S.form z z ≤ S.form z (action S H L z) := by
+  have h := form_nonneg H (auxiliary S H L z - (1:ℝ) • J z)
+  rw [energy_difference, aux_test, aux_test, iso, inv z] at h
+  change S.form z z ≤ S.form z (L (auxiliary S H L z))
+  linarith
+
+theorem stable_iff (S : Energy X) (H : Energy Y) (L : Y →ₗ[ℝ] X)
+    {c : ℝ} (hc : 0 < c) :
+    Stable S H L c ↔ Upper S (action S H L) c := by
+  constructor
+  · intro h z
+    let p := auxiliary S H L z
+    have bound := h p
+    rw [show H.form p p = S.form z (L p) from aux_test S H L z p] at bound
+    have nn := form_nonneg S (L p - c • z)
+    rw [energy_difference, S.sym (L p) z] at nn
+    change S.form z (L p) ≤ c * S.form z z
+    apply le_of_mul_le_mul_left _ hc
+    linarith only [bound,nn]
+  · intro h v
+    have b := h (L v)
+    let p := auxiliary S H L (L v)
+    have nn := form_nonneg H (p - c • v)
+    rw [energy_difference, show H.form p p = S.form (L v) (L p) from aux_test S H L _ _,
+      show H.form p v = S.form (L v) (L v) from aux_test S H L _ _] at nn
+    change S.form (L v) (L p) ≤ c * S.form (L v) (L v) at b
+    apply le_of_mul_le_mul_left _ hc
+    linarith only [b,nn]
+
+theorem sharp_mode (S : Energy X) (H : Energy Y) (L : Y →ₗ[ℝ] X)
+    {c : ℝ} (hc : 0 < c) (st : Stable S H L c) {v : Y} (hv : L v ≠ 0)
+    (att : S.form (L v) (L v) = c * H.form v v) :
+    End.HasEigenvalue (action S H L) c := by
+  have b := (stable_iff S H L hc).mp st (L v)
+  let p := auxiliary S H L (L v)
+  have eq : p = c • v := by
+    apply sub_eq_zero.mp
+    apply form_zero H
+    rw [energy_difference, show H.form p p = S.form (L v) (L p) from aux_test S H L _ _,
+      show H.form p v = S.form (L v) (L v) from aux_test S H L _ _]
+    change S.form (L v) (L p) ≤ c * S.form (L v) (L v) at b
+    rw [att] at b ⊢
+    linarith
+  apply mode_of_eq _ hv
+  change L p = _
+  rw [eq, map_smul]
+
+theorem mode_bounds (S : Energy X) (H : Energy Y) (L : Y →ₗ[ℝ] X)
+    (J : X →ₗ[ℝ] Y) (inv : Function.LeftInverse L J)
+    (iso : ∀ z, H.form (J z) (J z) = S.form z z) {c : ℝ}
+    (hc : 0 < c) (st : Stable S H L c) {μ : ℝ}
+    (e : End.HasEigenvalue (action S H L) μ) : 1 ≤ μ ∧ μ ≤ c := by
+  obtain ⟨z,hz,hn⟩ := Submodule.exists_mem_ne_zero_of_ne_bot e
+  have a := action_lower S H L J inv iso z
+  have b := (stable_iff S H L hc).mp st z
+  rw [End.mem_eigenspace_iff.mp hz, map_smul, smul_eq_mul] at a b
+  exact ⟨le_of_mul_le_mul_right (by simpa only [one_mul] using a) (S.pos z hn),
+    le_of_mul_le_mul_right b (S.pos z hn)⟩
+
+end Auxiliary
+
+section Pairs
+
+variable {X : Type} [AddCommGroup X] [Module ℝ X]
+
+def paired (D : Submodule ℝ X) : Submodule ℝ (X × X) :=
+  D.comap (LinearMap.fst ℝ X X - LinearMap.snd ℝ X X)
+
+def pairOf {D : Submodule ℝ X} (x y : X) (h : x - y ∈ D) : paired D :=
+  ⟨(x,y), h⟩
+
+def firstTrace (D : Submodule ℝ X) : paired D →ₗ[ℝ] X :=
+  LinearMap.fst ℝ X X ∘ₗ (paired D).subtype
+
+def secondTrace (D : Submodule ℝ X) : paired D →ₗ[ℝ] X :=
+  LinearMap.snd ℝ X X ∘ₗ (paired D).subtype
+
+def jumpMap (D : Submodule ℝ X) := firstTrace D - secondTrace D
+
+def meanMap (D : Submodule ℝ X) (t : ℝ) : paired D →ₗ[ℝ] X :=
+  t • firstTrace D + (1-t) • secondTrace D
+
+def joint (D : Submodule ℝ X) : X →ₗ[ℝ] paired D :=
+  ((LinearMap.id : X →ₗ[ℝ] X).prod LinearMap.id).codRestrict (paired D)
+    (fun x => (show x - x ∈ D by rw [sub_self]; exact D.zero_mem))
+
+theorem joint_mean (D : Submodule ℝ X) (t : ℝ) :
+    Function.LeftInverse (meanMap D t) (joint D) := fun x => blend_diag t x
+
+theorem jump_in (D : Submodule ℝ X) (p : paired D) : jumpMap D p ∈ D := p.property
+
+theorem joint_of_no_jump (D : Submodule ℝ X) (p : paired D) (hz : jumpMap D p = 0) :
+    p = joint D (firstTrace D p) := by
+  apply Subtype.ext
+  apply Prod.ext
+  · rfl
+  · exact (sub_eq_zero.mp (show p.val.1 - p.val.2 = 0 from hz)).symm
+
+def partialEnergy (D : Submodule ℝ X) (A B : Energy X) : Energy (paired D) where
+  form := A.form.comp (firstTrace D) (firstTrace D) +
+    B.form.comp (secondTrace D) (secondTrace D)
+  sym v w := congrArg₂ (· + ·) (A.sym (firstTrace D v) (firstTrace D w))
+    (B.sym (secondTrace D v) (secondTrace D w))
+  pos v h := by
+    by_cases hv : firstTrace D v = 0
+    · have hn : secondTrace D v ≠ 0 := fun ht => h (Subtype.ext (Prod.ext hv ht))
+      exact add_pos_of_nonneg_of_pos (form_nonneg A _) (B.pos _ hn)
+    exact add_pos_of_pos_of_nonneg (A.pos _ hv) (form_nonneg B _)
+
+def combined (A B : Energy X) : Energy X where
+  form := A.form + B.form
+  sym x y := congrArg₂ (· + ·) (A.sym x y) (B.sym x y)
+  pos x h := add_pos_of_pos_of_nonneg (A.pos x h) (form_nonneg B x)
+
+theorem joint_energy (D : Submodule ℝ X) (A B : Energy X) (z w : X) :
+    (partialEnergy D A B).form (joint D z) (joint D w) = (combined A B).form z w := rfl
+
+theorem mean_stable (D : Submodule ℝ X) (A B : Energy X) {l u : ℝ}
+    (hl : 0 < l) (hu : l ≤ u) (cmp : Compared A B l u) (t : ℝ) :
+    Stable (combined A B) (partialEnergy D A B) (meanMap D t) (envelope l u t) :=
+  fun p => comparison_average A B hl hu cmp t (firstTrace D p) (secondTrace D p)
+
+variable [FiniteDimensional ℝ X]
+
+def bddc (D : Submodule ℝ X) (A B : Energy X) (t : ℝ) :=
+  action (combined A B) (partialEnergy D A B) (meanMap D t)
+
+theorem bddc_interval (D : Submodule ℝ X) (A B : Energy X) {l u : ℝ}
+    (hl : 0 < l) (hu : l ≤ u) (cmp : Compared A B l u) (t : ℝ) {μ : ℝ}
+    (he : End.HasEigenvalue (bddc D A B t) μ) : 1 ≤ μ ∧ μ ≤ envelope l u t :=
+  mode_bounds _ _ _ (joint D) (joint_mean D t) (fun z => joint_energy D A B z z)
+    (zero_lt_one.trans_le (envelope_ge hl u t)) (mean_stable D A B hl hu cmp t) he
+
+theorem jump_kernel (D : Submodule ℝ X) (hd : D ≠ ⊤) (P : X →ₗ[ℝ] paired D) :
+    ∃ z, z ≠ 0 ∧ jumpMap D (P z) = 0 := by
+  have h : ker (jumpMap D ∘ₗ P) ≠ ⊥ := by
+    intro he
+    have onto := LinearMap.injective_iff_surjective.mp (ker_eq_bot.mp he)
+    apply hd
+    apply top_unique
+    intro z _
+    obtain ⟨v,rfl⟩ := onto z
+    exact jump_in D (P v)
+  obtain ⟨z,hz,hn⟩ := Submodule.exists_mem_ne_zero_of_ne_bot h
+  exact ⟨z,hn,hz⟩
+
+theorem bddc_unit (D : Submodule ℝ X) (hd : D ≠ ⊤) (A B : Energy X) (t : ℝ) :
+    End.HasEigenvalue (bddc D A B t) 1 := by
+  let P := auxiliary (combined A B) (partialEnergy D A B) (meanMap D t)
+  obtain ⟨z,hn,hj⟩ := jump_kernel D hd P
+  have h := joint_of_no_jump D (P z) hj
+  have eq : firstTrace D (P z) = z := by
+    apply form_unique (combined A B)
+    intro v
+    rw [← joint_energy D A B, ← h]
+    exact (aux_test (combined A B) (partialEnergy D A B) (meanMap D t) z (joint D v)).trans
+      (congrArg ((combined A B).form z) (joint_mean D t v))
+  apply mode_of_eq _ hn
+  change meanMap D t (P z) = (1:ℝ) • z
+  rw [one_smul, h, joint_mean D t, eq]
+
+end Pairs
+
+section Witness
+
+variable {X : Type} [AddCommGroup X] [Module ℝ X]
+
+theorem extremal_pair (A B : Energy X) (D : Submodule ℝ X) (hd : D ≠ ⊥)
+    {r : ℝ} (hr : 0 < r) (prop : Compared A B r r) (t : ℝ) :
+    ∃ v : paired D, meanMap D t v ≠ 0 ∧
+      (combined A B).form (meanMap D t v) (meanMap D t v) =
+        gain r 1 t * (partialEnergy D A B).form v v := by
+  obtain ⟨z,hz,hn⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hd
+  let a := (r+1)*t/r
+  let b := (r+1)*(1-t)
+  let v : paired D := pairOf (a • z) (b • z) (D.sub_mem (D.smul_mem a hz) (D.smul_mem b hz))
+  have h : meanMap D t v = gain r 1 t • z := by
+    change t • a • z + (1-t) • b • z = _
+    rw [smul_smul, smul_smul, ← add_smul]
+    congr 1
+    dsimp [a,b,gain]
+    ring
+  refine ⟨v,?_,?_⟩
+  · rw [h]
+    exact smul_ne_zero (zero_lt_one.trans_le (gain_ge hr zero_lt_one t)).ne' hn
+  rw [h]
+  change A.form _ _ + B.form _ _ = gain r 1 t *
+    (A.form (a • z) (a • z) + B.form (b • z) (b • z))
+  have eq := le_antisymm (prop z).2 (prop z).1
+  simp only [map_smul, LinearMap.smul_apply, smul_eq_mul, eq]
+  dsimp only [a,b,gain]
+  field_simp
+
+variable [FiniteDimensional ℝ X]
+
+theorem proportional_mode (A B : Energy X) (D : Submodule ℝ X) (hd : D ≠ ⊥)
+    {r : ℝ} (hr : 0 < r) (prop : Compared A B r r) (t : ℝ) :
+    End.HasEigenvalue (bddc D A B t) (gain r 1 t) := by
+  obtain ⟨v,hv,eq⟩ := extremal_pair A B D hd hr prop t
+  have st := mean_stable D A B hr le_rfl prop t
+  rw [envelope,max_self] at st
+  exact sharp_mode _ _ _ (zero_lt_one.trans_le (gain_ge hr zero_lt_one t)) st hv eq
+
+theorem sharp_endpoints (A B : Energy X) (D : Submodule ℝ X) (fine : D ≠ ⊥)
+    (coarse : D ≠ ⊤) {r : ℝ} (hr : 0 < r) (prop : Compared A B r r) (t : ℝ) :
+    End.HasEigenvalue (bddc D A B t) 1 ∧
+    End.HasEigenvalue (bddc D A B t) (gain r 1 t) ∧
+    ∀ μ, End.HasEigenvalue (bddc D A B t) μ → 1 ≤ μ ∧ μ ≤ gain r 1 t := by
+  refine ⟨bddc_unit D coarse A B t, proportional_mode A B D fine hr prop t, ?_⟩
+  intro μ he
+  simpa only [envelope,max_self] using bddc_interval D A B hr le_rfl prop t he
+
+end Witness
+
+section WeightedGrid
+
+variable {n : ℕ}
+
+/-- One diffusivity per triangle. Each right angle supplies two differences. -/
+structure Material (n : ℕ) where
+  value : Fin n → Fin n → Bool → ℝ
+  positive : ∀ i j k, 0 < value i j k
+
+def atLeg (a : Material n) (k : Legs n) := a.value k.1 k.2.1 k.2.2.2
+
+def weightedForm (a : Material n) : LinearMap.BilinForm ℝ (Grid n) :=
+  LinearMap.mk₂ ℝ (fun x y => ∑ k, atLeg a k * (legs n x k * legs n y k))
+    (by intro x y z; simp [add_mul, mul_add, Finset.sum_add_distrib])
+    (by
+      intro c x y
+      simp only [map_smul, PiLp.smul_apply, smul_eq_mul, Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro i _
+      ring)
+    (by intro x y z; simp [mul_add, Finset.sum_add_distrib])
+    (by
+      intro c x y
+      simp only [map_smul, PiLp.smul_apply, smul_eq_mul, Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro i _
+      ring)
+
+theorem weighted_sym (a : Material n) (x y : Grid n) :
+    weightedForm a x y = weightedForm a y x := by
+  change (∑ k, atLeg a k * (legs n x k * legs n y k)) =
+    ∑ k, atLeg a k * (legs n y k * legs n x k)
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [mul_comm (legs n x i)]
+
+theorem weighted_pos (a : Material n) (x : Grid n) (hx : x ≠ 0) :
+    0 < weightedForm a x x := by
+  have h : ∃ k, legs n x k ≠ 0 := by
+    by_contra! he
+    apply hx
+    apply legs_injective n
+    rw [map_zero]
+    exact PiLp.ext he
+  obtain ⟨k,hk⟩ := h
+  change 0 < ∑ i, atLeg a i * (legs n x i * legs n x i)
+  refine Finset.sum_pos' (fun i _ => mul_nonneg (a.positive _ _ _).le (mul_self_nonneg _))
+    ⟨k,Finset.mem_univ _,?_⟩
+  exact mul_pos (a.positive _ _ _) (mul_self_pos.mpr hk)
+
+def gridForm (a : Material n) : Energy (Grid n) :=
+  ⟨weightedForm a, weighted_sym a, weighted_pos a⟩
+
+theorem weighted_assembly (a : Material n) {h : ℝ} (hh : 0 < h) (x y : Grid n) :
+    ∑ k, atLeg a k * ((h^2 / 2) * ((legs n x k / h) * (legs n y k / h))) =
+      (gridForm a).form x y / 2 := by
+  change _ = (∑ k, atLeg a k * (legs n x k * legs n y k)) / 2
+  rw [Finset.sum_div]
+  apply Finset.sum_congr rfl
+  intro i _
+  field_simp
+
+def Contrast (a b : Material n) (l u : ℝ) : Prop :=
+  ∀ i j k, l * b.value i j k ≤ a.value i j k ∧ a.value i j k ≤ u * b.value i j k
+
+theorem grid_compare (a b : Material n) {l u : ℝ} (h : Contrast a b l u) :
+    Compared (gridForm a) (gridForm b) l u := by
+  intro x
+  let q (k : Legs n) := legs n x k * legs n x k
+  change l * (∑ k, atLeg b k * q k) ≤ (∑ k, atLeg a k * q k) ∧
+    (∑ k, atLeg a k * q k) ≤ u * (∑ k, atLeg b k * q k)
+  rw [Finset.mul_sum, Finset.mul_sum]
+  constructor
+  · apply Finset.sum_le_sum
+    intro k _
+    rw [← mul_assoc]
+    exact mul_le_mul_of_nonneg_right (h _ _ _).1 (mul_self_nonneg _)
+  · apply Finset.sum_le_sum
+    intro k _
+    rw [← mul_assoc u]
+    exact mul_le_mul_of_nonneg_right (h _ _ _).2 (mul_self_nonneg _)
+
+variable [NeZero n]
+
+def edgeTrace (n : ℕ) [NeZero n] : Grid n →ₗ[ℝ] Edge n where
+  toFun x := x 0
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+def constantExtension (n : ℕ) : Edge n →ₗ[ℝ] Grid n where
+  toFun z := fun _ => z
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+theorem trace_right (n : ℕ) [NeZero n] :
+    Function.LeftInverse (edgeTrace n) (constantExtension n) := fun _ => rfl
+
+def traceEnergy (a : Material n) : Energy (Edge n) :=
+  schurForm (gridForm a) (trace_right n)
+
+theorem trace_compare (a b : Material n) {l u : ℝ} (hl : 0 < l) (h : Contrast a b l u) :
+    Compared (traceEnergy a) (traceEnergy b) l u :=
+  fun z => ⟨schur_order (gridForm a) (gridForm b) (trace_right n) hl.le
+      (fun x => (grid_compare a b h x).1) z,
+    schur_upper (gridForm a) (gridForm b) (trace_right n)
+      (fun x => (grid_compare a b h x).2) z⟩
+
+end WeightedGrid
+
+section Robust
+
+variable {n : ℕ}
+
+def interiorEdge (n : ℕ) : Submodule ℝ (Edge n) where
+  carrier := {z | z 0 = 0 ∧ z (Fin.last n) = 0}
+  add_mem' := by
+    intro x y hx hy
+    exact ⟨(congrArg₂ (· + ·) hx.1 hy.1).trans (zero_add _),
+      (congrArg₂ (· + ·) hx.2 hy.2).trans (zero_add _)⟩
+  zero_mem' := ⟨rfl,rfl⟩
+  smul_mem' := by
+    intro r x hx
+    exact ⟨(congrArg (r • ·) hx.1).trans (smul_zero _),
+      (congrArg (r • ·) hx.2).trans (smul_zero _)⟩
+
+theorem endpoint_pair (x y : Edge n) :
+    (x,y) ∈ paired (interiorEdge n) ↔ x 0 = y 0 ∧ x (Fin.last n) = y (Fin.last n) :=
+  and_congr sub_eq_zero sub_eq_zero
+
+theorem proper_edge (n : ℕ) : interiorEdge n ≠ ⊤ := by
+  intro h
+  have hm : (fun _ => (1:ℝ)) ∈ interiorEdge n := by rw [h]; trivial
+  exact one_ne_zero hm.1
+
+theorem active_edge (hn : 2 ≤ n) : interiorEdge n ≠ ⊥ := by
+  let p : Fin (n+1) := ⟨1, by omega⟩
+  let z : Edge n := fun i => if i = p then 1 else 0
+  have hf : Fin.last n ≠ p := fun h => by
+    have hv : n = 1 := congrArg Fin.val h
+    omega
+  have hz : z ∈ interiorEdge n := by
+    change z 0 = 0 ∧ z (Fin.last n) = 0
+    have h0 : (0 : Fin (n+1)) ≠ p := fun h => by
+      have hv : (0:ℕ) = 1 := congrArg Fin.val h
+      omega
+    simp [z,h0,hf]
+  intro h
+  rw [h, Submodule.mem_bot] at hz
+  have bad := congrFun hz p
+  simp [z] at bad
+
+def scaledMaterial (b : Material n) (r : ℝ) (hr : 0 < r) : Material n where
+  value i j k := r * b.value i j k
+  positive i j k := mul_pos hr (b.positive i j k)
+
+theorem scaled_between (b : Material n) {l r u : ℝ} (hr : 0 < r) (h : l ≤ r) (g : r ≤ u) :
+    Contrast (scaledMaterial b r hr) b l u :=
+  fun i j k => ⟨mul_le_mul_of_nonneg_right h (b.positive i j k).le,
+    mul_le_mul_of_nonneg_right g (b.positive i j k).le⟩
+
+variable [NeZero n]
+
+def weightedBDDC (a b : Material n) (t : ℝ) :=
+  bddc (interiorEdge n) (traceEnergy a) (traceEnergy b) t
+
+theorem weighted_bounds (a b : Material n) {l u : ℝ} (hl : 0 < l) (hu : l ≤ u)
+    (h : Contrast a b l u) (t : ℝ) :
+    End.HasEigenvalue (weightedBDDC a b t) 1 ∧
+    ∀ μ, End.HasEigenvalue (weightedBDDC a b t) μ → 1 ≤ μ ∧ μ ≤ envelope l u t :=
+  ⟨bddc_unit _ (proper_edge n) _ _ t,
+    fun _ he => bddc_interval _ _ _ hl hu (trace_compare a b hl h) t he⟩
+
+theorem endpoint_witness (b : Material n) (hn : 2 ≤ n) {r : ℝ} (hr : 0 < r) (t : ℝ) :
+    End.HasEigenvalue (weightedBDDC (scaledMaterial b r hr) b t) (gain r 1 t) :=
+  proportional_mode _ _ _ (active_edge hn) hr
+    (trace_compare _ _ hr (scaled_between b hr le_rfl le_rfl)) t
+
+/-- Hold the entire right-hand material field fixed, including its internal jumps. -/
+def UniformCeiling (b : Material n) (l u t c : ℝ) : Prop :=
+  ∀ a : Material n, Contrast a b l u →
+    ∀ μ, End.HasEigenvalue (weightedBDDC a b t) μ → μ ≤ c
+
+theorem sharp_ceiling (b : Material n) (hn : 2 ≤ n) {l u : ℝ}
+    (hl : 0 < l) (hu : l ≤ u) (t c : ℝ) :
+    UniformCeiling b l u t c ↔ envelope l u t ≤ c := by
+  constructor
+  · intro h
+    exact max_le (h _ (scaled_between b hl le_rfl hu) _ (endpoint_witness b hn hl t))
+      (h _ (scaled_between b (hl.trans_le hu) hu le_rfl) _
+        (endpoint_witness b hn (hl.trans_le hu) t))
+  · intro h a cmp μ he
+    exact ((weighted_bounds a b hl hu cmp t).2 μ he).2.trans h
+
+/-- The same weight is the unique minimizer for every resolution with a fine mode. -/
+theorem minimax_grid (b : Material n) (hn : 2 ≤ n) {l u : ℝ}
+    (hl : 0 < l) (hu : l ≤ u) (t : ℝ) :
+    UniformCeiling b l u t (envelope l u (balanced l u)) ↔ t = balanced l u := by
+  rw [sharp_ceiling b hn hl hu]
+  exact ⟨fun h => Classical.byContradiction fun g => (minimax_weight hl hu g).not_ge h,
+    fun h => le_of_eq (congrArg (envelope l u) h)⟩
+
+end Robust
+
+section Complement
+
+variable {X : Type} [AddCommGroup X] [Module ℝ X]
+
+theorem swap_energy (H : Energy X) (p q : X) :
+    H.form (H.form q q • p + H.form p p • q) (H.form q q • p + H.form p p • q) =
+      H.form p p * H.form q q * H.form (p+q) (p+q) := by
+  simp only [map_add, LinearMap.add_apply, map_smul, LinearMap.smul_apply, smul_eq_mul]
+  ring
+
+theorem swap_projection (H : Energy X) (P : X →ₗ[ℝ] X) {c : ℝ}
+    (hc : 1 ≤ c) (hp : P ∘ₗ P = P) (st : Stable H H P c) (v : X) :
+    H.form (v-P v) (v-P v) ≤ c * H.form v v := by
+  let p := P v
+  let q := v - P v
+  have decomp : p + q = v := by unfold p q; abel
+  have fixed : P p = p := DFunLike.congr_fun hp v
+  have killed : P q = 0 := by
+    change P (v - P v) = 0
+    rw [map_sub, sub_eq_zero]
+    exact fixed.symm
+  change H.form q q ≤ _
+  by_cases h : p = 0
+  · rw [h, zero_add] at decomp
+    rw [decomp]
+    exact le_mul_of_one_le_left (form_nonneg H v) hc
+  by_cases k : q = 0
+  · rw [k]
+    simpa using mul_nonneg (zero_le_one.trans hc) (form_nonneg H v)
+  have g := st (H.form q q • p + H.form p p • q)
+  rw [swap_energy, decomp, map_add, map_smul, map_smul, fixed, killed, smul_zero, add_zero,
+    map_smul, map_smul, LinearMap.smul_apply, smul_eq_mul, smul_eq_mul] at g
+  apply le_of_mul_le_mul_left _ (mul_pos (H.pos p h) (H.pos q k))
+  linarith only [g]
+
+theorem complementary_energy (H : Energy X) (P : X →ₗ[ℝ] X) {c : ℝ}
+    (hc : 1 ≤ c) (hp : P ∘ₗ P = P) :
+    Stable H H P c ↔ Stable H H (LinearMap.id - P) c := by
+  refine ⟨fun h v => swap_projection H P hc hp h v, ?_⟩
+  intro h v
+  have idem : (LinearMap.id - P) ∘ₗ (LinearMap.id - P) = LinearMap.id - P := by
+    apply LinearMap.ext
+    intro x
+    have hx : P (P x) = P x := DFunLike.congr_fun hp x
+    simp only [comp_apply, LinearMap.sub_apply, id_apply, map_sub, hx, sub_self, sub_zero]
+  simpa only [LinearMap.sub_apply, id_apply, sub_sub_cancel] using
+    swap_projection H _ hc idem h v
+
+def jumpCost (A B : Energy X) (d : X) (t : ℝ) :=
+  (1-t)^2 * A.form d d + t^2 * B.form d d
+
+theorem jump_energy (A B : Energy X) (D : Submodule ℝ X) (t : ℝ) (p : paired D) :
+    let q := p - joint D (meanMap D t p)
+    (partialEnergy D A B).form q q = jumpCost A B (jumpMap D p) t := by
+  let q := p - joint D (meanMap D t p)
+  have a : firstTrace D q = (1-t) • jumpMap D p := by
+    change p.val.1 - blend t p.val.1 p.val.2 = (1-t) • (p.val.1 - p.val.2)
+    simp only [blend, smul_sub, sub_smul, one_smul]
+    abel
+  have b : secondTrace D q = -(t • jumpMap D p) := by
+    change p.val.2 - blend t p.val.1 p.val.2 = -(t • (p.val.1 - p.val.2))
+    rw [blend, smul_sub, sub_smul, one_smul]
+    abel
+  change A.form (firstTrace D q) (firstTrace D q) +
+    B.form (secondTrace D q) (secondTrace D q) = _
+  rw [a,b]
+  simp only [jumpCost,map_smul,LinearMap.smul_apply,smul_eq_mul,map_neg,
+    LinearMap.neg_apply]
+  ring
+
+theorem jump_criterion (D : Submodule ℝ X) (A B : Energy X) (t : ℝ)
+    {c : ℝ} (hc : 1 ≤ c) :
+    Stable (combined A B) (partialEnergy D A B) (meanMap D t) c ↔
+    ∀ p : paired D, jumpCost A B (jumpMap D p) t ≤ c * (partialEnergy D A B).form p p := by
+  let P := joint D ∘ₗ meanMap D t
+  have equiv := complementary_energy (partialEnergy D A B) P hc
+    (by
+      apply LinearMap.ext
+      intro x
+      change joint D (meanMap D t (joint D (meanMap D t x))) = joint D (meanMap D t x)
+      rw [joint_mean D t (meanMap D t x)])
+  constructor
+  · intro st p
+    rw [← jump_energy]
+    exact equiv.mp (fun v => st v) p
+  · intro cond
+    have h : Stable (partialEnergy D A B) (partialEnergy D A B) (LinearMap.id - P) c := by
+      intro v
+      have h := cond v
+      rw [← jump_energy] at h
+      exact h
+    exact fun v => equiv.mpr h v
+
+end Complement
+
+section JumpReduction
+
+variable {X : Type} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
+
+/-- The first trace in the minimum-energy pair with jump d. -/
+def splitTrace (A B : Energy X) (d : X) := solveEnergy (combined A B) (B.form d)
+
+def parallelValue (A B : Energy X) (d : X) : ℝ :=
+  let w := splitTrace A B d
+  A.form w w + B.form (w-d) (w-d)
+
+theorem split_test (A B : Energy X) (d z : X) :
+    A.form (splitTrace A B d) z + B.form (splitTrace A B d) z = B.form d z :=
+  solve_test (combined A B) (B.form d) z
+
+theorem parallel_identity (A B : Energy X) (x y : X) :
+    let d := x-y
+    let w := splitTrace A B d
+    A.form x x + B.form y y = parallelValue A B d + (combined A B).form (x-w) (x-w) := by
+  let w := splitTrace A B (x-y)
+  have e1 : A.form w x + B.form w x = B.form (x-y) x := split_test A B (x-y) x
+  have e2 : A.form w w + B.form w w = B.form (x-y) w := split_test A B (x-y) w
+  change A.form x x + B.form y y = A.form w w + B.form (w-(x-y)) (w-(x-y)) +
+    (A.form (x-w) (x-w) + B.form (x-w) (x-w))
+  simp only [map_sub, LinearMap.sub_apply, A.sym x w, B.sym x w, B.sym y w, B.sym x y] at *
+  linarith only [e1,e2]
+
+theorem parallel_min (A B : Energy X) (x y : X) :
+    parallelValue A B (x-y) ≤ A.form x x + B.form y y := by
+  rw [parallel_identity]
+  exact le_add_of_nonneg_right (form_nonneg _ _)
+
+theorem parallel_pos (A B : Energy X) {d : X} (hd : d ≠ 0) :
+    0 < parallelValue A B d := by
+  let w := splitTrace A B d
+  by_cases h : w = 0
+  · have hn : w-d ≠ 0 := by rw [h,zero_sub]; exact neg_ne_zero.mpr hd
+    exact add_pos_of_nonneg_of_pos (form_nonneg A _) (B.pos _ hn)
+  exact add_pos_of_pos_of_nonneg (A.pos _ h) (form_nonneg B _)
+
+theorem parallel_le_cost (A B : Energy X) (d : X) (t : ℝ) :
+    parallelValue A B d ≤ jumpCost A B d t := by
+  have h := parallel_min A B ((1-t) • d) (-(t • d))
+  rw [show (1-t) • d - -(t • d) = d by rw [sub_smul,one_smul]; abel] at h
+  simp only [map_smul, LinearMap.smul_apply, map_neg, LinearMap.neg_apply, smul_eq_mul] at h
+  unfold jumpCost
+  linarith only [h]
+
+theorem parallel_quarter (A B : Energy X) (d : X) :
+    4 * parallelValue A B d ≤ A.form d d + B.form d d := by
+  have h := parallel_le_cost A B d (1/2)
+  unfold jumpCost at h
+  linarith only [h]
+
+def JumpBound (D : Submodule ℝ X) (A B : Energy X) (t c : ℝ) : Prop :=
+  ∀ d ∈ D, jumpCost A B d t ≤ c * parallelValue A B d
+
+theorem jump_floor {D : Submodule ℝ X} (hd : D ≠ ⊥) {A B : Energy X} {t c : ℝ}
+    (h : JumpBound D A B t c) : 1 ≤ c := by
+  obtain ⟨d,hm,hn⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hd
+  have b := (parallel_le_cost A B d t).trans (h d hm)
+  exact le_of_mul_le_mul_right (by simpa only [one_mul] using b) (parallel_pos A B hn)
+
+theorem reduce_jump (D : Submodule ℝ X) (A B : Energy X) (t : ℝ) {c : ℝ}
+    (hc : 1 ≤ c) :
+    Stable (combined A B) (partialEnergy D A B) (meanMap D t) c ↔ JumpBound D A B t c := by
+  rw [jump_criterion D A B t hc]
+  constructor
+  · intro h d hd
+    let w := splitTrace A B d
+    have hj : w-(w-d) = d := sub_sub_cancel w d
+    let p : paired D := pairOf w (w-d) (by rw [hj]; exact hd)
+    have hp : jumpMap D p = d := hj
+    have b := h p
+    rw [hp] at b
+    exact b
+  · intro h p
+    exact (h _ (jump_in D p)).trans (mul_le_mul_of_nonneg_left
+      (parallel_min A B (firstTrace D p) (secondTrace D p)) (zero_le_one.trans hc))
+
+theorem energy_iff_jumps (D : Submodule ℝ X) (hd : D ≠ ⊥) (A B : Energy X) (t c : ℝ) :
+    Upper (combined A B) (bddc D A B t) c ↔ JumpBound D A B t c := by
+  have aux (hc : 1 ≤ c) :
+      Upper (combined A B) (bddc D A B t) c ↔ JumpBound D A B t c :=
+    (stable_iff _ _ _ (zero_lt_one.trans_le hc)).symm.trans (reduce_jump D A B t hc)
+  refine ⟨fun h => (aux ?_).mp h, fun h => (aux (jump_floor hd h)).mpr h⟩
+  obtain ⟨d,_,hn⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hd
+  have lo := action_lower (combined A B) (partialEnergy D A B) (meanMap D t)
+    (joint D) (joint_mean D t) (fun z => joint_energy D A B z z) d
+  exact le_of_mul_le_mul_right (by rw [one_mul]; exact lo.trans (h d)) ((combined A B).pos d hn)
+
+end JumpReduction
+
+section Certificates
+
+variable {X : Type} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
+  {D : Submodule ℝ X} {A B : Energy X} {t s c r L : ℝ}
+
+def halfSlope (A B : Energy X) (d : X) (t : ℝ) :=
+  t * (A.form d d + B.form d d) - A.form d d
+
+omit [FiniteDimensional ℝ X] in
+theorem jump_expansion (A B : Energy X) (d : X) (s t : ℝ) :
+    jumpCost A B d s = jumpCost A B d t + 2 * (s-t) * halfSlope A B d t +
+      (s-t)^2 * (A.form d d + B.form d d) := by
+  unfold jumpCost halfSlope
+  ring
+
+theorem one_direction (h : JumpBound D A B s c) {d : X} (hm : d ∈ D) (hn : d ≠ 0)
+    (ha : L * parallelValue A B d ≤ jumpCost A B d t)
+    (hs : 0 ≤ (s-t) * halfSlope A B d t) : L + 4*(s-t)^2 ≤ c := by
+  apply le_of_mul_le_mul_right _ (parallel_pos A B hn)
+  refine le_trans ?_ (h d hm)
+  rw [jump_expansion A B d s t]
+  linarith only [ha, hs, mul_le_mul_of_nonneg_left (parallel_quarter A B d) (sq_nonneg (s-t))]
+
+/-- Two lower tests. Repetition is allowed when the derivative vanishes. -/
+def Bracket (D : Submodule ℝ X) (A B : Energy X) (t L : ℝ) : Prop :=
+  (∃ d ∈ D, d ≠ 0 ∧ L * parallelValue A B d ≤ jumpCost A B d t ∧ halfSlope A B d t ≤ 0) ∧
+  (∃ d ∈ D, d ≠ 0 ∧ L * parallelValue A B d ≤ jumpCost A B d t ∧ 0 ≤ halfSlope A B d t)
+
+theorem two_jump_bound (w : Bracket D A B t L)
+    (h : Upper (combined A B) (bddc D A B s) c) : L + 4*(s-t)^2 ≤ c := by
+  obtain ⟨⟨d,hm,hn,ha,hb⟩,⟨e,em,en,ea,eb⟩⟩ := w
+  have hd : D ≠ ⊥ := fun g => hn (by simpa [g] using hm)
+  have hq := (energy_iff_jumps D hd A B s c).mp h
+  rcases le_total s t with hs|hs
+  · exact one_direction hq hm hn ha (mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr hs) hb)
+  · exact one_direction hq em en ea (mul_nonneg (sub_nonneg.mpr hs) eb)
+
+theorem radius_test (w : Bracket D A B t L)
+    (h : Upper (combined A B) (bddc D A B s) c) (hr : c ≤ r) :
+    |s-t| ≤ Real.sqrt (r-L)/2 := by
+  rw [le_div_iff₀ (by norm_num : (0:ℝ) < 2)]
+  apply Real.le_sqrt_of_sq_le
+  rw [mul_pow, sq_abs]
+  linarith only [hr,two_jump_bound w h]
+
+theorem interpolate_jumps (h : JumpBound D A B t c) (g : JumpBound D A B s r)
+    {a : ℝ} (ha : 0 ≤ a) (hb : a ≤ 1) :
+    JumpBound D A B ((1-a)*t+a*s) ((1-a)*c+a*r-4*a*(1-a)*(s-t)^2) := by
+  intro d hd
+  have h1 := mul_le_mul_of_nonneg_left (h d hd) (sub_nonneg.mpr hb)
+  have h2 := mul_le_mul_of_nonneg_left (g d hd) ha
+  have h3 := mul_le_mul_of_nonneg_left (parallel_quarter A B d)
+    (mul_nonneg (mul_nonneg ha (sub_nonneg.mpr hb)) (sq_nonneg (s-t)))
+  unfold jumpCost at *
+  linarith only [h1,h2,h3]
+
+end Certificates
+
+section Optimum
+
+variable {X : Type} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
+  {D : Submodule ℝ X} {A B : Energy X} {t s c r : ℝ}
+
+def Best (D : Submodule ℝ X) (A B : Energy X) (t c : ℝ) : Prop :=
+  t ∈ Set.Icc 0 1 ∧ JumpBound D A B t c ∧
+    ∀ s ∈ Set.Icc (0:ℝ) 1, ∀ r, JumpBound D A B s r → c ≤ r
+
+theorem exists_best (hd : D ≠ ⊥) (ht : t ∈ Set.Icc (0:ℝ) 1) (h : JumpBound D A B t c) :
+    ∃ x y, Best D A B x y := by
+  let F := (Set.Icc (0:ℝ) 1 ×ˢ Set.Icc (1:ℝ) c) ∩
+    {p : ℝ × ℝ | JumpBound D A B p.1 p.2}
+  have hf : IsCompact F := by
+    refine (isCompact_Icc.prod isCompact_Icc).inter_right ?_
+    unfold JumpBound
+    simp only [Set.ofPred_forall]
+    refine isClosed_iInter fun d => isClosed_iInter fun _ => ?_
+    unfold jumpCost
+    exact isClosed_le (by fun_prop) (by fun_prop)
+  have hm : (t,c) ∈ F := ⟨⟨ht,jump_floor hd h,le_rfl⟩,h⟩
+  obtain ⟨p,hp,lo⟩ := hf.exists_isMinOn ⟨_,hm⟩ continuous_snd.continuousOn
+  refine ⟨_,_,hp.1.1,hp.2,fun z hz b hb => ?_⟩
+  rcases le_total b c with hbc|hbc
+  · exact lo (show (z,b) ∈ F from ⟨⟨hz,jump_floor hd hb,hbc⟩,hb⟩)
+  · exact (lo hm).trans hbc
+
+theorem optimum_gap (opt : Best D A B t c) (hs : s ∈ Set.Icc (0:ℝ) 1)
+    (h : JumpBound D A B s r) : c + 4*(s-t)^2 ≤ r := by
+  have hcr := opt.2.2 s hs r h
+  by_contra! bad
+  have hd : 0 < 4*(s-t)^2 := by linarith
+  let a := (c+4*(s-t)^2-r)/(4*(s-t)^2)/2
+  have ha : 0 < a := half_pos (div_pos (sub_pos.mpr bad) hd)
+  have hb : a ≤ 1 := by
+    have hh : (c+4*(s-t)^2-r)/(4*(s-t)^2) ≤ 1 := (div_le_one hd).mpr (by linarith)
+    unfold a
+    linarith only [hh]
+  have hc : (1-a)*t+a*s ∈ Set.Icc (0:ℝ) 1 :=
+    ⟨add_nonneg (mul_nonneg (sub_nonneg.mpr hb) opt.1.1) (mul_nonneg ha.le hs.1),
+      by linarith only [mul_le_mul_of_nonneg_left opt.1.2 (sub_nonneg.mpr hb),
+        mul_le_mul_of_nonneg_left hs.2 ha.le]⟩
+  have hmin := opt.2.2 _ hc _ (interpolate_jumps opt.2.1 h ha.le hb)
+  have he : a * (4*(s-t)^2) = (c+4*(s-t)^2-r)/2 := by
+    unfold a
+    rw [div_mul_eq_mul_div, div_mul_cancel₀ _ hd.ne']
+  have ha' : 0 < c+4*(s-t)^2-r-a*(4*(s-t)^2) := by rw [he]; linarith only [bad]
+  linarith only [hmin, mul_pos ha ha']
+
+theorem optimum_unique (opt : Best D A B t c) (other : Best D A B s r) :
+    s = t ∧ r = c := by
+  have h := optimum_gap opt other.1 other.2.1
+  have he := le_antisymm (other.2.2 t opt.1 c opt.2.1) (opt.2.2 s other.1 r other.2.1)
+  exact ⟨sub_eq_zero.mp (sq_eq_zero_iff.mp (by linarith only [h, he,sq_nonneg (s-t)])),he⟩
+
+end Optimum
+
+section Active
+
+variable {X : Type} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
+  {D : Submodule ℝ X} {A B : Energy X} {t s c r : ℝ}
+  {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+
+omit [FiniteDimensional ℝ X] in
+theorem chart_energy (A : Energy X) (T : Z →ₗ[ℝ] X) :
+    Continuous (fun z => A.form (T z) (T z)) := by
+  let f : Z →ₗ[ℝ] Z →ₗ[ℝ] ℝ := A.form.comp T T
+  let g : Z →L[ℝ] Z →L[ℝ] ℝ :=
+    (LinearMap.toContinuousLinearMap.toLinearMap.comp f).toContinuousLinearMap
+  exact g.continuous.clm_apply continuous_id
+
+theorem chart_parallel (A B : Energy X) (T : Z →ₗ[ℝ] X) :
+    Continuous (fun z => parallelValue A B (T z)) := by
+  let w := (solveEnergy (combined A B)).comp (LinearMap.comp B.form T)
+  exact (chart_energy A w).add (chart_energy B (w-T))
+
+theorem parallel_smul (A B : Energy X) (d : X) (a : ℝ) :
+    parallelValue A B (a • d) = a^2 * parallelValue A B d := by
+  unfold parallelValue splitTrace
+  simp only [map_smul, ← smul_sub, LinearMap.smul_apply, smul_eq_mul]
+  ring
+
+omit [FiniteDimensional ℝ X] in
+theorem cost_smul (A B : Energy X) (d : X) (t a : ℝ) :
+    jumpCost A B (a • d) t = a^2 * jumpCost A B d t := by
+  simp only [jumpCost, map_smul, LinearMap.smul_apply, smul_eq_mul]
+  ring
+
+omit [FiniteDimensional ℝ Z] in
+/-- A normalized test that strictly violates the optimal ceiling at a different weight. -/
+theorem violating_test (e : Z ≃ₗ[ℝ] D) (opt : Best D A B t c)
+    (hs : s ∈ Set.Icc (0:ℝ) 1) (hne : s ≠ t) :
+    ∃ z ∈ Metric.sphere (0:Z) 1, c * parallelValue A B (e z) < jumpCost A B (e z) s := by
+  have h : ¬ JumpBound D A B s c := by
+    intro bad
+    have hsq := sq_pos_of_ne_zero (sub_ne_zero.mpr hne)
+    linarith only [hsq,optimum_gap opt hs bad]
+  unfold JumpBound at h
+  push Not at h
+  obtain ⟨d,hd,hv⟩ := h
+  obtain ⟨z,hz⟩ := e.surjective ⟨d,hd⟩
+  have eq : (e z : X) = d := congrArg Subtype.val hz
+  have hp : 0 < ‖z‖ := by
+    apply norm_pos_iff.mpr
+    intro he
+    have hd0 : d = 0 := by rw [← eq,he,map_zero]; rfl
+    simp [hd0, parallelValue, splitTrace, jumpCost] at hv
+  refine ⟨‖z‖⁻¹ • z, ?_, ?_⟩
+  · rw [Metric.mem_sphere,dist_zero_right,norm_smul,Real.norm_eq_abs,
+      abs_of_pos (inv_pos.mpr hp),inv_mul_cancel₀ hp.ne']
+  · rw [map_smul,Submodule.coe_smul_of_tower,eq,parallel_smul,cost_smul,mul_left_comm]
+    exact mul_lt_mul_of_pos_left hv (sq_pos_of_pos (inv_pos.mpr hp))
+
+end Active
+
+section Direction
+
+variable {X : Type} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
+  {D : Submodule ℝ X} {A B : Energy X} {t c r : ℝ}
+
+/-- Approach an optimal weight from the side of r. No simple eigenvalue is needed. -/
+theorem active_toward (opt : Best D A B t c) (hr : r ∈ Set.Icc (0:ℝ) 1) (hne : r ≠ t) :
+    ∃ d ∈ D, d ≠ 0 ∧ c * parallelValue A B d ≤ jumpCost A B d t ∧
+      0 ≤ (r-t)*halfSlope A B d t := by
+  let Z := Fin (finrank ℝ D) → ℝ
+  let e : Z ≃ₗ[ℝ] D := (finBasis ℝ D).equivFun.symm
+  let T : Z →ₗ[ℝ] X := D.subtype.comp e.toLinearMap
+  let w := fun a : ℝ => (1-a)*t+a*r
+  let F := ((Set.Icc (0:ℝ) 1) ×ˢ Metric.sphere (0:Z) 1) ∩
+    ({p : ℝ × Z | c * parallelValue A B (T p.2) ≤ jumpCost A B (T p.2) (w p.1)} ∩
+     {p : ℝ × Z | 0 ≤ (r-t)*halfSlope A B (T p.2) (w p.1)})
+  have hf : IsCompact F := by
+    have hA : Continuous (fun p : ℝ × Z => A.form (T p.2) (T p.2)) :=
+      (chart_energy A T).comp continuous_snd
+    have hB : Continuous (fun p : ℝ × Z => B.form (T p.2) (T p.2)) :=
+      (chart_energy B T).comp continuous_snd
+    have hw : Continuous (fun p : ℝ × Z => w p.1) := by unfold w; fun_prop
+    refine (isCompact_Icc.prod (isCompact_sphere _ _)).inter_right (IsClosed.inter ?_ ?_)
+    · exact isClosed_le (continuous_const.mul ((chart_parallel A B T).comp continuous_snd))
+        ((((continuous_const.sub hw).pow 2).mul hA).add ((hw.pow 2).mul hB))
+    · exact isClosed_le continuous_const (continuous_const.mul ((hw.mul (hA.add hB)).sub hA))
+  have inc : Set.Ioc (0:ℝ) 1 ⊆ Prod.fst '' F := by
+    intro a ha
+    have hwa : w a ∈ Set.Icc (0:ℝ) 1 :=
+      ⟨add_nonneg (mul_nonneg (sub_nonneg.mpr ha.2) opt.1.1) (mul_nonneg ha.1.le hr.1),
+        by unfold w; linarith only [mul_le_mul_of_nonneg_left opt.1.2 (sub_nonneg.mpr ha.2),
+          mul_le_mul_of_nonneg_left hr.2 ha.1.le]⟩
+    have he : w a - t = a*(r-t) := by unfold w; ring
+    have hg : w a ≠ t := sub_ne_zero.mp (he ▸ mul_ne_zero ha.1.ne' (sub_ne_zero.mpr hne))
+    obtain ⟨z,hz,hv⟩ := violating_test e opt hwa hg
+    refine ⟨(a,z),⟨⟨⟨ha.1.le,ha.2⟩,hz⟩,hv.le,?_⟩,rfl⟩
+    have hq := opt.2.1 (e z) (e z).property
+    have h1 := jump_expansion A B (e z) t (w a)
+    have hp := mul_nonneg (sq_nonneg (t-w a)) (add_nonneg
+      (form_nonneg A (e z)) (form_nonneg B (e z)))
+    change 0 ≤ (r-t)*halfSlope A B (e z) (w a)
+    apply nonneg_of_mul_nonneg_right _ ha.1
+    rw [← mul_assoc,← he]
+    linarith only [h1,hv,hq,hp]
+  have hz0 := closure_minimal inc (hf.image continuous_fst).isClosed
+  rw [closure_Ioc zero_ne_one] at hz0
+  obtain ⟨⟨a,z⟩, ⟨⟨_,hz⟩,hq,hg⟩, he⟩ := hz0 (Set.left_mem_Icc.mpr zero_le_one)
+  change a = 0 at he
+  subst a
+  have hw0 : w 0 = t := by simp [w]
+  refine ⟨T z,(e z).property,?_,?_,?_⟩
+  · intro he
+    have hei : e z = 0 := Subtype.ext he
+    have hez := e.map_eq_zero_iff.mp hei
+    simp [hez] at hz
+  · change c * parallelValue A B (T z) ≤ jumpCost A B (T z) (w 0) at hq
+    rwa [hw0] at hq
+  · change 0 ≤ (r-t)*halfSlope A B (T z) (w 0) at hg
+    rwa [hw0] at hg
+
+theorem optimum_interior (opt : Best D A B t c) : 0 < t ∧ t < 1 := by
+  constructor
+  · refine lt_of_le_of_ne opt.1.1 ?_
+    intro eq
+    subst t
+    obtain ⟨d,_,hn,_,he⟩ := active_toward opt ⟨zero_le_one,le_rfl⟩ one_ne_zero
+    unfold halfSlope at he
+    linarith only [he,A.pos d hn]
+  · refine lt_of_le_of_ne opt.1.2 ?_
+    intro eq
+    subst t
+    obtain ⟨d,_,hn,_,he⟩ := active_toward opt ⟨le_rfl,zero_le_one⟩ zero_ne_one
+    unfold halfSlope at he
+    linarith only [he,B.pos d hn]
+
+theorem optimum_bracket (opt : Best D A B t c) : Bracket D A B t c := by
+  obtain ⟨hl,hr⟩ := optimum_interior opt
+  obtain ⟨x,hx,nx,ax,sx⟩ := active_toward opt ⟨le_rfl,zero_le_one⟩ hl.ne
+  obtain ⟨y,hy,ny,ay,sy⟩ := active_toward opt ⟨zero_le_one,le_rfl⟩ hr.ne'
+  refine ⟨⟨x,hx,nx,ax,?_⟩,⟨y,hy,ny,ay,?_⟩⟩
+  · exact nonpos_of_mul_nonneg_right sx (sub_neg.mpr hl)
+  · exact nonneg_of_mul_nonneg_right sy (sub_pos.mpr hr)
+
+end Direction
+
+section Combine
+
+variable {X : Type} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
+  {D : Submodule ℝ X} {A B : Energy X} {t c : ℝ} {x y : X}
+
+theorem parallel_parallelogram (A B : Energy X) (x y : X) :
+    parallelValue A B (x+y) + parallelValue A B (x-y) =
+      2*(parallelValue A B x + parallelValue A B y) := by
+  simp only [parallelValue, splitTrace, map_add, map_sub, LinearMap.add_apply, LinearMap.sub_apply]
+  ring
+
+omit [FiniteDimensional ℝ X] in
+theorem cost_parallelogram (A B : Energy X) (x y : X) (t : ℝ) :
+    jumpCost A B (x+y) t + jumpCost A B (x-y) t =
+      2*(jumpCost A B x t + jumpCost A B y t) := by
+  simp only [jumpCost, map_add, map_sub, LinearMap.add_apply, LinearMap.sub_apply]
+  ring
+
+theorem active_sum (h : JumpBound D A B t c) (hx : x ∈ D) (hy : y ∈ D)
+    (ax : c * parallelValue A B x ≤ jumpCost A B x t)
+    (ay : c * parallelValue A B y ≤ jumpCost A B y t) (a b : ℝ) :
+    c * parallelValue A B (a • x + b • y) ≤ jumpCost A B (a • x + b • y) t := by
+  have h1 := h _ (D.sub_mem (D.smul_mem a hx) (D.smul_mem b hy))
+  have h2 := congrArg (c * ·) (parallel_parallelogram A B (a • x) (b • y))
+  have h3 := cost_parallelogram A B (a • x) (b • y) t
+  rw [parallel_smul, parallel_smul] at h2
+  rw [cost_smul, cost_smul] at h3
+  linarith only [h1,h2,h3, mul_le_mul_of_nonneg_left ax (sq_nonneg a),
+    mul_le_mul_of_nonneg_left ay (sq_nonneg b)]
+
+omit [FiniteDimensional ℝ X] in
+theorem slope_smul (A B : Energy X) (x : X) (t a : ℝ) :
+    halfSlope A B (a • x) t = a^2 * halfSlope A B x t := by
+  simp only [halfSlope, map_smul, LinearMap.smul_apply, smul_eq_mul]
+  ring
+
+omit [FiniteDimensional ℝ X] in
+theorem zero_slope_between (hx : halfSlope A B x t < 0) (hy : 0 < halfSlope A B y t) :
+    ∃ a : ℝ, (1-a) • x + a • y ≠ 0 ∧ halfSlope A B ((1-a) • x + a • y) t = 0 := by
+  let f := fun a : ℝ => halfSlope A B ((1-a) • x + a • y) t
+  have hf : Continuous f := by
+    simp only [f,halfSlope,map_add,map_smul,LinearMap.add_apply,LinearMap.smul_apply,smul_eq_mul]
+    fun_prop
+  have h0 : f 0 ≤ 0 := by simpa [f] using hx.le
+  have h1 : 0 ≤ f 1 := by simpa [f] using hy.le
+  obtain ⟨a,_,ha⟩ := intermediate_value_Icc zero_le_one hf.continuousOn
+    (show (0:ℝ) ∈ Set.Icc (f 0) (f 1) from ⟨h0,h1⟩)
+  refine ⟨a,?_,ha⟩
+  intro he
+  have heq : (1-a) • x = (-a) • y := by rw [neg_smul]; exact eq_neg_of_add_eq_zero_left he
+  have h := congrArg (fun z => halfSlope A B z t) heq
+  change halfSlope A B ((1-a) • x) t = halfSlope A B ((-a) • y) t at h
+  rw [slope_smul,slope_smul,neg_sq] at h
+  by_cases hz : a = 0
+  · simp [hz] at h
+    exact hx.ne h
+  exact (mul_nonpos_of_nonneg_of_nonpos (sq_nonneg (1-a)) hx.le).not_gt
+    (h.symm ▸ mul_pos (sq_pos_of_ne_zero hz) hy)
+
+/-- One real direction is simultaneously worst at t and minimized by t. -/
+def Saddle (D : Submodule ℝ X) (A B : Energy X) (t c : ℝ) : Prop :=
+  ∃ d ∈ D, d ≠ 0 ∧ jumpCost A B d t = c * parallelValue A B d ∧ halfSlope A B d t = 0
+
+theorem single_jump (h : JumpBound D A B t c) (b : Bracket D A B t c) :
+    Saddle D A B t c := by
+  obtain ⟨⟨x,hx,nx,ax,sx⟩,⟨y,hy,ny,ay,sy⟩⟩ := b
+  rcases sx.eq_or_lt with ex|lx
+  · exact ⟨x,hx,nx,le_antisymm (h x hx) ax,ex⟩
+  rcases sy.eq_or_lt with ey|ly
+  · exact ⟨y,hy,ny,le_antisymm (h y hy) ay,ey.symm⟩
+  obtain ⟨a,hn,he⟩ := zero_slope_between lx ly
+  exact ⟨_, D.add_mem (D.smul_mem (1-a) hx) (D.smul_mem a hy), hn,
+    le_antisymm (h _ (D.add_mem (D.smul_mem (1-a) hx) (D.smul_mem a hy)))
+      (active_sum h hx hy ax ay _ _), he⟩
+
+end Combine
+
+section Quotients
+
+variable {X : Type} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
+  {D : Submodule ℝ X} {A B : Energy X} {t c s r : ℝ}
+
+/-- A directional minimum, with the convention for division by zero unused. -/
+def directional (A B : Energy X) (d : X) :=
+  A.form d d * B.form d d / ((A.form d d+B.form d d) * parallelValue A B d)
+
+omit [FiniteDimensional ℝ X] in
+theorem direction_square (A B : Energy X) (d : X) (t : ℝ) :
+    (A.form d d+B.form d d) * jumpCost A B d t =
+    A.form d d * B.form d d + halfSlope A B d t ^ 2 := by
+  unfold jumpCost halfSlope
+  ring
+
+theorem direction_lower (h : JumpBound D A B t c) {d : X} (hm : d ∈ D) (hn : d ≠ 0) :
+    directional A B d ≤ c := by
+  have hp := add_pos (A.pos d hn) (B.pos d hn)
+  apply (div_le_iff₀ (mul_pos hp (parallel_pos A B hn))).mpr
+  have he := mul_le_mul_of_nonneg_left (h d hm) hp.le
+  rw [direction_square] at he
+  linarith only [he,sq_nonneg (halfSlope A B d t)]
+
+theorem exact_direction (opt : Best D A B t c) :
+    ∃ d ∈ D, d ≠ 0 ∧ t = A.form d d / (A.form d d+B.form d d) ∧
+      directional A B d = c ∧ jumpCost A B d t = c * parallelValue A B d := by
+  obtain ⟨d,hm,hn,ha,hs⟩ := single_jump opt.2.1 (optimum_bracket opt)
+  have hp := add_pos (A.pos d hn) (B.pos d hn)
+  refine ⟨d,hm,hn,(eq_div_iff hp.ne').mpr (sub_eq_zero.mp hs),?_,ha⟩
+  apply (div_eq_iff (mul_pos hp (parallel_pos A B hn)).ne').mpr
+  have he := direction_square A B d t
+  rw [ha,hs] at he
+  linarith only [he]
+
+theorem maximin_identity (opt : Best D A B t c) :
+    IsGreatest (directional A B '' {d | d ∈ D ∧ d ≠ 0}) c := by
+  obtain ⟨d,hm,hn,_,he,_⟩ := exact_direction opt
+  refine ⟨⟨d,⟨hm,hn⟩,he⟩,?_⟩
+  rintro _ ⟨x,⟨hx,nx⟩,rfl⟩
+  exact direction_lower opt.2.1 hx nx
+
+omit [FiniteDimensional ℝ X] in
+theorem stationarity (A B : Energy X) (d : X) {t : ℝ} (hs : halfSlope A B d t = 0) :
+    jumpCost A B d t = t*(1-t)*(A.form d d+B.form d d) := by
+  unfold halfSlope at hs
+  unfold jumpCost
+  linarith only [congrArg ((1-2*t) * ·) hs]
+
+theorem relative_gap (opt : Best D A B t c) (h : JumpBound D A B s r) :
+    c * (1 + (s-t)^2/(t*(1-t))) ≤ r := by
+  obtain ⟨d,hm,hn,ha,hs⟩ := single_jump opt.2.1 (optimum_bracket opt)
+  obtain ⟨hp,hq⟩ := optimum_interior opt
+  have hden := mul_pos hp (sub_pos.mpr hq)
+  have g := h d hm
+  rw [jump_expansion A B d s t,hs,ha] at g
+  have he := stationarity A B d hs
+  rw [ha] at he
+  rw [mul_add,mul_one,← mul_div_assoc,← le_sub_iff_add_le',div_le_iff₀ hden]
+  apply le_of_mul_le_mul_right _ (parallel_pos A B hn)
+  linarith only [mul_le_mul_of_nonneg_left g hden.le,congrArg ((s-t)^2 * ·) he]
+
+end Quotients
+
+section Extremes
+
+variable {X : Type} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
+  {D : Submodule ℝ X} {A B : Energy X} {t c : ℝ}
+
+omit [FiniteDimensional ℝ X] in
+theorem swap_attained {Y : Type} [AddCommGroup Y] [Module ℝ Y] [FiniteDimensional ℝ Y]
+    (S : Energy X) (H : Energy Y) (L : Y →ₗ[ℝ] X) (J : X →ₗ[ℝ] Y)
+    (inv : Function.LeftInverse L J) (iso : ∀ z, H.form (J z) (J z) = S.form z z)
+    (hc : 1 < c) (st : Stable S H L c) (v : Y) (hv : 0 < H.form v v)
+    (eq : H.form (v-J (L v)) (v-J (L v)) = c * H.form v v) :
+    End.HasEigenvalue (action S H L) c := by
+  let p := J (L v)
+  let q := v-p
+  have decomp : p + q = v := by unfold q; abel
+  have fixed : L p = L v := inv _
+  have killed : L q = 0 := by rw [show q = v-p from rfl,map_sub,fixed,sub_self]
+  have nz : L v ≠ 0 := by
+    intro hz
+    rw [hz,map_zero,sub_zero] at eq
+    exact (lt_mul_of_one_lt_left hv hc).ne eq
+  change H.form q q = c * H.form v v at eq
+  have hq : 0 < H.form q q := by rw [eq]; exact mul_pos (zero_lt_one.trans hc) hv
+  let w := H.form q q • p + H.form p p • q
+  have hw : L w = H.form q q • L v := by
+    unfold w
+    rw [map_add,map_smul,map_smul,fixed,killed,smul_zero,add_zero]
+  apply sharp_mode S H L (zero_lt_one.trans hc) st (v := w) (by
+    rw [hw]; exact smul_ne_zero hq.ne' nz)
+  rw [hw,map_smul,map_smul,LinearMap.smul_apply,smul_eq_mul,smul_eq_mul,
+    ← iso (L v),show H.form w w = _ from swap_energy H p q,decomp]
+  change H.form q q * (H.form q q * H.form p p) =
+    c * (H.form p p * H.form q q * H.form v v)
+  rw [eq]
+  ring
+
+theorem jump_mode (hp : D ≠ ⊤) (h : JumpBound D A B t c)
+    {d : X} (hm : d ∈ D) (hn : d ≠ 0) (eq : jumpCost A B d t = c * parallelValue A B d) :
+    End.HasEigenvalue (bddc D A B t) c := by
+  have hc := jump_floor (show D ≠ ⊥ from fun g => hn (by simpa [g] using hm)) h
+  rcases hc.eq_or_lt with he|hl
+  · rw [← he]; exact bddc_unit D hp A B t
+  let w := splitTrace A B d
+  have hj : w-(w-d) = d := sub_sub_cancel w d
+  let v : paired D := pairOf w (w-d) (by rw [hj]; exact hm)
+  have hd : jumpMap D v = d := hj
+  apply swap_attained (combined A B) (partialEnergy D A B) (meanMap D t) (joint D)
+    (joint_mean D t) (fun z => joint_energy D A B z z) hl
+    ((reduce_jump D A B t hl.le).mpr h) v (parallel_pos A B hn)
+  rw [jump_energy,hd]
+  exact eq
+
+def TopMode (D : Submodule ℝ X) (A B : Energy X) (t c : ℝ) : Prop :=
+  IsGreatest {μ | End.HasEigenvalue (bddc D A B t) μ} c
+
+theorem extreme_modes (hp : D ≠ ⊤) (h : JumpBound D A B t c)
+    {d : X} (hm : d ∈ D) (hn : d ≠ 0) (eq : jumpCost A B d t = c * parallelValue A B d) :
+    IsLeast {μ | End.HasEigenvalue (bddc D A B t) μ} 1 ∧ TopMode D A B t c := by
+  have hc := jump_floor (show D ≠ ⊥ from fun g => hn (by simpa [g] using hm)) h
+  have hb {μ : ℝ} (he : End.HasEigenvalue (bddc D A B t) μ) :=
+    mode_bounds (combined A B) (partialEnergy D A B) (meanMap D t) (joint D)
+      (joint_mean D t) (fun z => joint_energy D A B z z) (zero_lt_one.trans_le hc)
+      ((reduce_jump D A B t hc).mpr h) he
+  exact ⟨⟨bddc_unit D hp A B t,fun _ he => (hb he).1⟩,
+    jump_mode hp h hm hn eq,fun _ he => (hb he).2⟩
+
+end Extremes
+
+section Peak
+
+variable {X : Type} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
+  {D : Submodule ℝ X} {A B : Energy X} {t c : ℝ}
+
+theorem peak_jump (hd : D ≠ ⊥) (A B : Energy X) (t : ℝ) :
+    ∃ c, JumpBound D A B t c ∧
+      ∃ d ∈ D, d ≠ 0 ∧ jumpCost A B d t = c * parallelValue A B d := by
+  let Z := Fin (finrank ℝ D) → ℝ
+  let e : Z ≃ₗ[ℝ] D := (finBasis ℝ D).equivFun.symm
+  let T : Z →ₗ[ℝ] X := D.subtype.comp e.toLinearMap
+  let K := Metric.sphere (0:Z) 1
+  let f := fun z => jumpCost A B (T z) t / parallelValue A B (T z)
+  have nz : ∀ z ∈ K, T z ≠ 0 := by
+    intro z hz he
+    have hez := e.map_eq_zero_iff.mp (show e z = 0 from Subtype.ext he)
+    simp [hez,K] at hz
+  have hf : ContinuousOn f K := by
+    have num : Continuous (fun z => jumpCost A B (T z) t) :=
+      (continuous_const.mul (chart_energy A T)).add (continuous_const.mul (chart_energy B T))
+    exact num.continuousOn.div (chart_parallel A B T).continuousOn
+      (fun z hz => (parallel_pos A B (nz z hz)).ne')
+  have normed (d : X) (hm : d ∈ D) (hn : d ≠ 0) :
+      ∃ z ∈ K, ∃ a : ℝ, a ≠ 0 ∧ T z = a • d := by
+    obtain ⟨z,hz⟩ := e.surjective ⟨d,hm⟩
+    have he : T z = d := congrArg Subtype.val hz
+    have hp : 0 < ‖z‖ := norm_pos_iff.mpr (by intro hez; apply hn; rw [← he,hez,map_zero])
+    refine ⟨‖z‖⁻¹ • z,?_,‖z‖⁻¹, (inv_pos.mpr hp).ne',by rw [map_smul, he]⟩
+    unfold K
+    rw [Metric.mem_sphere,dist_zero_right,norm_smul,Real.norm_eq_abs,
+      abs_of_pos (inv_pos.mpr hp),inv_mul_cancel₀ hp.ne']
+  obtain ⟨x,hx,nx⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hd
+  obtain ⟨z,hz,_⟩ := normed x hx nx
+  obtain ⟨y,hy,hmax⟩ := (isCompact_sphere (0:Z) 1).exists_isMaxOn ⟨z,hz⟩ hf
+  refine ⟨f y,?_,T y,(e y).property,nz y hy,(div_eq_iff (parallel_pos A B (nz y hy)).ne').mp rfl⟩
+  intro d hm
+  by_cases hn : d = 0
+  · simp [hn,jumpCost,parallelValue,splitTrace]
+  obtain ⟨u,hu,a,ha,he⟩ := normed d hm hn
+  have g := (div_le_iff₀ (parallel_pos A B (nz u hu))).mp (hmax hu)
+  rw [he,cost_smul,parallel_smul,mul_left_comm (f y)] at g
+  exact le_of_mul_le_mul_left g (sq_pos_of_ne_zero ha)
+
+theorem peak_spectrum (hd : D ≠ ⊥) (hp : D ≠ ⊤) (A B : Energy X) (t : ℝ) :
+    ∃ c, TopMode D A B t c ∧ JumpBound D A B t c := by
+  obtain ⟨c,h,d,hm,hn,he⟩ := peak_jump hd A B t
+  exact ⟨c,(extreme_modes hp h hm hn he).2,h⟩
+
+theorem spectrum_iff_jumps (hd : D ≠ ⊥) (hp : D ≠ ⊤) :
+    (∀ μ, End.HasEigenvalue (bddc D A B t) μ → μ ≤ c) ↔ JumpBound D A B t c := by
+  constructor
+  · intro h
+    obtain ⟨r,hr,hb⟩ := peak_spectrum hd hp A B t
+    intro d hm
+    exact (hb d hm).trans (mul_le_mul_of_nonneg_right (h r hr.1)
+      (add_nonneg (form_nonneg A _) (form_nonneg B _)))
+  · intro h μ he
+    have hc := jump_floor hd h
+    exact (mode_bounds (combined A B) (partialEnergy D A B) (meanMap D t) (joint D)
+      (joint_mean D t) (fun z => joint_energy D A B z z) (zero_lt_one.trans_le hc)
+      ((reduce_jump D A B t hc).mpr h) he).2
+
+end Peak
+
+section ScalarChoice
+
+variable {X : Type} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
+  {D : Submodule ℝ X} {A B : Energy X} {t c s r : ℝ}
+
+/-- The smallest achievable top eigenvalue, with an attaining jump and a relative gap. -/
+def OptimalSpectrum (D : Submodule ℝ X) (A B : Energy X) (t c : ℝ) : Prop :=
+  t ∈ Set.Ioo 0 1 ∧
+  IsLeast {μ | End.HasEigenvalue (bddc D A B t) μ} 1 ∧ TopMode D A B t c ∧
+  IsGreatest (directional A B '' {d | d ∈ D ∧ d ≠ 0}) c ∧
+  (∃ d ∈ D, d ≠ 0 ∧ t = A.form d d / (A.form d d + B.form d d) ∧ directional A B d = c) ∧
+  ∀ s : ℝ, ∃ r, TopMode D A B s r ∧ c * (1 + (s-t)^2/(t*(1-t))) ≤ r
+
+theorem spectral_saddle (hd : D ≠ ⊥) (hp : D ≠ ⊤) (A B : Energy X) :
+    ∃ t c, OptimalSpectrum D A B t c := by
+  obtain ⟨_,h,_⟩ := peak_jump hd A B 0
+  obtain ⟨t,c,opt⟩ := exists_best hd ⟨le_rfl,zero_le_one⟩ h
+  obtain ⟨d,hm,hn,he,hq,ha⟩ := exact_direction opt
+  obtain ⟨low,high⟩ := extreme_modes hp opt.2.1 hm hn ha
+  refine ⟨t,c,optimum_interior opt,low,high,maximin_identity opt,⟨d,hm,hn,he,hq⟩,?_⟩
+  intro s
+  obtain ⟨r,top,hb⟩ := peak_spectrum hd hp A B s
+  exact ⟨r,top,relative_gap opt hb⟩
+
+theorem strict_spectral_loss (o : OptimalSpectrum D A B t c) (hs : s ≠ t)
+    (h : TopMode D A B s r) : c < r := by
+  obtain ⟨b,top,hb⟩ := o.2.2.2.2.2 s
+  have hr := top.unique h
+  have hp : 0 < c := zero_lt_one.trans_le (o.2.1.2 o.2.2.1.1)
+  have hg := div_pos (sq_pos_of_ne_zero (sub_ne_zero.mpr hs)) (mul_pos o.1.1 (sub_pos.mpr o.1.2))
+  rw [← hr]
+  exact lt_of_lt_of_le (lt_mul_of_one_lt_right hp (lt_add_of_pos_right _ hg)) hb
+
+/-- A trial upper bound and one test jump confine the unknown optimum. -/
+theorem inverse_test (hd : D ≠ ⊥) (hp : D ≠ ⊤) (o : OptimalSpectrum D A B t c)
+    (h : JumpBound D A B s r) {d : X} (hm : d ∈ D) (hn : d ≠ 0) :
+    directional A B d * (s-t)^2 ≤ (r-directional A B d)*t*(1-t) := by
+  obtain ⟨b,top,hb⟩ := o.2.2.2.2.2 s
+  have lo := o.2.2.2.1.2 (show directional A B d ∈ directional A B '' {x | x ∈ D ∧ x ≠ 0}
+    from ⟨d,⟨hm,hn⟩,rfl⟩)
+  have ub := (spectrum_iff_jumps hd hp).mpr h _ top.1
+  have hpos := mul_pos o.1.1 (sub_pos.mpr o.1.2)
+  have hle := (mul_le_mul_of_nonneg_right lo (add_nonneg zero_le_one
+    (div_nonneg (sq_nonneg (s-t)) hpos.le))).trans (hb.trans ub)
+  rw [mul_add,mul_one,← mul_div_assoc,← le_sub_iff_add_le',div_le_iff₀ hpos] at hle
+  rwa [mul_assoc (r-directional A B d)]
+
+theorem optimal_grid {n : ℕ} [NeZero n] (hn : 2 ≤ n) (a b : Material n) :
+    ∃ t c, OptimalSpectrum (interiorEdge n) (traceEnergy a) (traceEnergy b) t c :=
+  spectral_saddle (active_edge hn) (proper_edge n) _ _
+
+end ScalarChoice
+
+section Network
+
+/-- A grounded three-coordinate network. The last coordinate is primal. -/
+abbrev Node := ℝ × ℝ × ℝ
+
+structure Wire where
+  weight : ℝ
+  lo : 0 ≤ weight
+  hi : weight ≤ 4
+
+def disconnected : Wire := ⟨0,le_rfl,by norm_num⟩
+def connected : Wire := ⟨4,by norm_num,le_rfl⟩
+
+def freePair : Submodule ℝ Node := LinearMap.ker
+  ((LinearMap.snd ℝ ℝ ℝ).comp (LinearMap.snd ℝ ℝ (ℝ × ℝ)))
+
+theorem in_free (x y : ℝ) : (x,y,0) ∈ freePair := rfl
+
+theorem free_active : freePair ≠ ⊥ := by
+  intro e
+  have h := in_free 1 0
+  simp [e] at h
+
+theorem free_proper : freePair ≠ ⊤ := by
+  intro e
+  have h : ((0,0,1) : Node) ∈ freePair := by rw [e]; trivial
+  exact one_ne_zero (show (1:ℝ) = 0 from h)
+
+def network (w : Wire) : Energy Node where
+  form := LinearMap.mk₂ ℝ (fun a b =>
+    4*a.1*b.1 + 4*a.2.1*b.2.1 + 5*a.2.2*b.2.2 - w.weight*(a.1*b.2.2+a.2.2*b.1))
+    (by intros; simp; ring) (by intros; simp; ring)
+    (by intros; simp; ring) (by intros; simp; ring)
+  sym := by intros; simp; ring
+  pos := by
+    rintro ⟨x,y,z⟩ hn
+    simp only [LinearMap.mk₂_apply]
+    by_contra! h
+    have h1 := mul_nonneg w.lo (sq_nonneg (x-z))
+    have h2 := mul_nonneg (sub_nonneg.mpr w.hi) (sq_nonneg x)
+    have h3 := mul_nonneg (sub_nonneg.mpr w.hi) (sq_nonneg z)
+    have hz : z = 0 := sq_eq_zero_iff.mp
+      (by linarith only [h,h1,h2,h3,sq_nonneg y,sq_nonneg z])
+    subst z
+    have hx : x = 0 := sq_eq_zero_iff.mp (by linarith only [h,sq_nonneg x,sq_nonneg y])
+    have hy : y = 0 := sq_eq_zero_iff.mp (by linarith only [h,sq_nonneg x,sq_nonneg y])
+    exact hn (by rw [hx,hy]; rfl)
+
+def ground : Energy Node where
+  form := LinearMap.mk₂ ℝ (fun a b => 4*a.1*b.1 + a.2.1*b.2.1 + a.2.2*b.2.2)
+    (by intros; simp; ring) (by intros; simp; ring)
+    (by intros; simp; ring) (by intros; simp; ring)
+  sym := by intros; simp; ring
+  pos := by
+    rintro ⟨x,y,z⟩ hn
+    simp only [LinearMap.mk₂_apply]
+    by_contra! h
+    have hx : x = 0 := sq_eq_zero_iff.mp (by linarith only [h,sq_nonneg x,sq_nonneg y,sq_nonneg z])
+    have hy : y = 0 := sq_eq_zero_iff.mp (by linarith only [h,sq_nonneg x,sq_nonneg y,sq_nonneg z])
+    have hz : z = 0 := sq_eq_zero_iff.mp (by linarith only [h,sq_nonneg x,sq_nonneg y,sq_nonneg z])
+    exact hn (by rw [hx,hy,hz]; rfl)
+
+def restriction (A : Energy Node) := A.form.comp freePair.subtype freePair.subtype
+
+theorem hidden_wire (w v : Wire) : restriction (network w) = restriction (network v) := by
+  apply LinearMap.ext
+  rintro ⟨⟨x,y,z⟩,hz⟩
+  apply LinearMap.ext
+  rintro ⟨⟨a,b,c⟩,hc⟩
+  change z = 0 at hz
+  change c = 0 at hc
+  subst z
+  subst c
+  change 4*x*a + 4*y*b + 5*0*0 - w.weight*(x*0+0*a) =
+    4*x*a + 4*y*b + 5*0*0 - v.weight*(x*0+0*a)
+  ring
+
+theorem wire_den (w : Wire) : 0 < 48 - w.weight^2 := by
+  nlinarith [w.lo,w.hi]
+
+theorem wire_split (w : Wire) (x y : ℝ) :
+    splitTrace (network w) ground (x,y,0) =
+      (24*x/(48-w.weight^2),y/5,4*w.weight*x/(48-w.weight^2)) := by
+  apply form_unique (combined (network w) ground)
+  rintro ⟨a,b,c⟩
+  refine (split_test _ _ _ _).trans ?_
+  simp only [ground,combined,network,LinearMap.mk₂_apply,LinearMap.add_apply]
+  have hn := (wire_den w).ne'
+  field_simp
+  ring
+
+def parallelEntry (w : Wire) := 4*(24-w.weight^2)/(48-w.weight^2)
+
+theorem wire_parallel (w : Wire) (x y : ℝ) :
+    parallelValue (network w) ground (x,y,0) = parallelEntry w*x^2 + 4/5*y^2 := by
+  unfold parallelValue
+  rw [wire_split]
+  simp only [network, ground, LinearMap.mk₂_apply, Prod.fst_sub, Prod.snd_sub, parallelEntry]
+  have hn := (wire_den w).ne'
+  field_simp
+  ring
+
+theorem entry_bounds (w : Wire) : 1 ≤ parallelEntry w ∧ parallelEntry w ≤ 2 := by
+  unfold parallelEntry
+  rw [le_div_iff₀ (wire_den w),div_le_iff₀ (wire_den w)]
+  constructor <;> nlinarith [w.lo,w.hi]
+
+end Network
+
+section NetworkCosts
+
+def channelOne (t : ℝ) := 2 * (t^2+(1-t)^2)
+def channelTwo (t : ℝ) := 5/4 * t^2 + 5 * (1-t)^2
+def WireBound (w : Wire) (t c : ℝ) := JumpBound freePair (network w) ground t c
+
+theorem wire_criterion (w : Wire) (t c : ℝ) :
+    WireBound w t c ↔ 2 * channelOne t ≤ c * parallelEntry w ∧ channelTwo t ≤ c := by
+  have eq (x y : ℝ) : jumpCost (network w) ground (x,y,0) t =
+      2 * channelOne t * x^2 + 4/5 * channelTwo t * y^2 := by
+    simp only [jumpCost,network,ground,LinearMap.mk₂_apply,channelOne,channelTwo]
+    ring
+  constructor
+  · intro h
+    have h1 := h _ (in_free 1 0)
+    have h2 := h _ (in_free 0 1)
+    rw [eq,wire_parallel] at h1 h2
+    constructor <;> linarith only [h1,h2]
+  · rintro ⟨h1,h2⟩ ⟨x,y,z⟩ hz
+    change z = 0 at hz
+    subst z
+    rw [eq,wire_parallel]
+    linarith only [mul_le_mul_of_nonneg_right h1 (sq_nonneg x),
+      mul_le_mul_of_nonneg_right h2 (sq_nonneg y)]
+
+theorem channel_floor (s : ℝ) : 1 ≤ channelOne s := by
+  unfold channelOne
+  linarith only [sq_nonneg (2*s-1)]
+
+theorem wire_floor {w : Wire} {t c : ℝ} (h : WireBound w t c) :
+    10/9 ≤ c ∧ 2 ≤ c * parallelEntry w := by
+  have hc := jump_floor free_active h
+  obtain ⟨h1,h2⟩ := (wire_criterion w t c).mp h
+  refine ⟨?_,by linarith only [channel_floor t,h1]⟩
+  have hu := mul_le_mul_of_nonneg_left (entry_bounds w).2 (zero_le_one.trans hc)
+  unfold channelOne at h1
+  unfold channelTwo at h2
+  linarith only [h1,h2,hu,sq_nonneg (3*t-2)]
+
+theorem disconnected_best : Best freePair (network disconnected) ground (2/3) (10/9) := by
+  refine ⟨⟨by norm_num,by norm_num⟩, (wire_criterion _ _ _).mpr ?_,fun _ _ _ h => (wire_floor h).1⟩
+  norm_num [channelOne,channelTwo,parallelEntry,disconnected]
+
+theorem connected_best : Best freePair (network connected) ground (1/2) 2 := by
+  refine ⟨⟨by norm_num,by norm_num⟩,(wire_criterion _ _ _).mpr ?_,?_⟩
+  · norm_num [channelOne,channelTwo,parallelEntry,connected]
+  · intro s _ b h
+    have he : parallelEntry connected = 1 := by norm_num [parallelEntry,connected]
+    simpa only [he,mul_one] using (wire_floor h).2
+
+theorem no_restricted_rule :
+    ¬ ∃ f : LinearMap.BilinForm ℝ freePair → LinearMap.BilinForm ℝ freePair → ℝ,
+      ∀ w : Wire, ∃ c, Best freePair (network w) ground
+        (f (restriction (network w)) (restriction ground)) c := by
+  rintro ⟨f,h⟩
+  obtain ⟨_,h1⟩ := h disconnected
+  obtain ⟨_,h2⟩ := h connected
+  rw [hidden_wire connected disconnected] at h2
+  linarith only [(optimum_unique disconnected_best h1).1,(optimum_unique connected_best h2).1]
+
+/-- One scalar, chosen without the wire conductance, competes with every informed weight. -/
+def Competitive (s k : ℝ) : Prop :=
+  ∀ (w : Wire) (t c : ℝ), WireBound w t c → WireBound w s (k*c)
+
+def penalty (s : ℝ) := max (channelOne s) (9/10*channelTwo s)
+
+theorem competitive_iff (s k : ℝ) : Competitive s k ↔ penalty s ≤ k := by
+  unfold penalty
+  rw [max_le_iff]
+  constructor
+  · intro h
+    have h1 := ((wire_criterion _ _ _).mp (h connected _ _ connected_best.2.1)).1
+    have h2 := ((wire_criterion _ _ _).mp (h disconnected _ _ disconnected_best.2.1)).2
+    rw [show parallelEntry connected = 1 by norm_num [parallelEntry,connected]] at h1
+    constructor <;> linarith only [h1,h2]
+  · rintro ⟨hu,hv⟩ w t c h
+    have hk := zero_le_one.trans ((channel_floor s).trans hu)
+    obtain ⟨h1,h2⟩ := wire_floor h
+    rw [wire_criterion]
+    constructor
+    · linarith only [hu,mul_le_mul_of_nonneg_left h2 hk]
+    · linarith only [hv,mul_le_mul_of_nonneg_left h1 hk]
+
+end NetworkCosts
+
+section CompetitiveOptimum
+
+def compromise : ℝ := 1 / (1 + Real.sqrt (7/20))
+
+theorem compromise_interval : 1/2 < compromise ∧ compromise < 2/3 := by
+  have he := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 7/20)
+  have hp := Real.sqrt_nonneg (7/20)
+  have hd : 0 < 1 + Real.sqrt (7/20) := by linarith
+  unfold compromise
+  rw [lt_div_iff₀ hd,div_lt_iff₀ hd]
+  constructor <;> nlinarith
+
+theorem compromise_match : channelOne compromise = 9/10*channelTwo compromise := by
+  have he := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 7/20)
+  have hd : 0 < 1 + Real.sqrt (7/20) := by linarith [Real.sqrt_nonneg (7/20)]
+  unfold channelOne channelTwo compromise
+  field_simp
+  linarith only [he]
+
+theorem unavoidable : 1 < channelOne compromise := by
+  have hs := sq_pos_of_ne_zero (sub_ne_zero.mpr compromise_interval.1.ne')
+  unfold channelOne
+  linarith only [hs]
+
+theorem penalty_minimum (s : ℝ) (hs : s ≠ compromise) : channelOne compromise < penalty s := by
+  obtain ⟨hl,hr⟩ := compromise_interval
+  rcases hs.lt_or_gt with h|h
+  · apply lt_of_lt_of_le _ (le_max_right _ _)
+    rw [compromise_match]
+    unfold channelTwo
+    have h1 : 0 < 8-5*(s+compromise) := by linarith
+    linarith only [mul_pos (sub_pos.mpr h) h1]
+  · apply lt_of_lt_of_le _ (le_max_left _ _)
+    unfold channelOne
+    have h2 : 0 < s+compromise-1 := by linarith
+    linarith only [mul_pos (sub_pos.mpr h) h2]
+
+theorem sharp_penalty (s : ℝ) : Competitive s (channelOne compromise) ↔ s = compromise := by
+  rw [competitive_iff]
+  constructor
+  · intro h
+    exact Classical.byContradiction fun hs => (penalty_minimum s hs).not_ge h
+  · rintro rfl
+    exact max_le le_rfl compromise_match.ge
+
+theorem restriction_price (s k : ℝ) :
+    (∀ (w : Wire) (t c : ℝ), TopMode freePair (network w) ground t c →
+      ∀ μ, End.HasEigenvalue (bddc freePair (network w) ground s) μ → μ ≤ k*c) ↔
+    penalty s ≤ k := by
+  rw [← competitive_iff]
+  constructor
+  · intro h w t c hb
+    obtain ⟨r,top,hr⟩ := peak_spectrum free_active free_proper (network w) ground t
+    have hc := (spectrum_iff_jumps free_active free_proper).mpr hb _ top.1
+    have hb' := (spectrum_iff_jumps free_active free_proper).mp (h w t r top)
+    have hk : 0 ≤ k := nonneg_of_mul_nonneg_left (zero_le_one.trans (jump_floor free_active hb'))
+      (zero_lt_one.trans_le (jump_floor free_active hr))
+    apply (spectrum_iff_jumps free_active free_proper).mp
+    exact fun μ he => (h w t r top μ he).trans (mul_le_mul_of_nonneg_left hc hk)
+  · intro h w t c top
+    exact (spectrum_iff_jumps free_active free_proper).mpr (h w t c
+      ((spectrum_iff_jumps free_active free_proper).mp (fun _ he => top.2 he)))
+
+end CompetitiveOptimum
+
+section Branches
+
+abbrev Branch := ℝ × ℝ
+
+structure ContrastRatio where
+  p : ℝ
+  one : 1 ≤ p
+
+theorem ratio_pos (a : ContrastRatio) : 0 < a.p := zero_lt_one.trans_le a.one
+
+def shunt (a : ContrastRatio) := 1/(2*(a.p+1))
+
+theorem shunt_pos (a : ContrastRatio) : 0 < shunt a :=
+  one_div_pos.mpr (mul_pos (by norm_num) (add_pos (ratio_pos a) zero_lt_one))
+
+/-- Conductance p goes either to ground or to the primal vertex. -/
+def stiff (a : ContrastRatio) (i : Bool) : Energy Branch where
+  form := LinearMap.mk₂ ℝ (fun x y =>
+    a.p*x.1*y.1 + (a.p+shunt a)*x.2*y.2 -
+      (if i then a.p else 0)*(x.1*y.2+x.2*y.1))
+    (by intros; cases i <;> simp <;> ring) (by intros; cases i <;> simp <;> ring)
+    (by intros; cases i <;> simp <;> ring) (by intros; cases i <;> simp <;> ring)
+  sym := by intros; cases i <;> simp <;> ring
+  pos := by
+    rintro ⟨x,z⟩ hn
+    simp only [LinearMap.mk₂_apply]
+    have h := ratio_pos a
+    by_cases hz : z = 0
+    · subst z
+      have hx : x ≠ 0 := fun he => hn (by rw [he]; rfl)
+      linarith only [mul_pos h (sq_pos_of_ne_zero hx)]
+    have hp := mul_pos (shunt_pos a) (sq_pos_of_ne_zero hz)
+    cases i <;> simp only [Bool.false_eq_true, ↓reduceIte]
+    · linarith only [hp,mul_nonneg h.le (sq_nonneg x),mul_nonneg h.le (sq_nonneg z)]
+    · linarith only [hp,mul_nonneg h.le (sq_nonneg (x-z))]
+
+def soft (a : ContrastRatio) : Energy Branch where
+  form := LinearMap.mk₂ ℝ (fun x y => x.1*y.1 + shunt a*x.2*y.2)
+    (by intros; simp; ring) (by intros; simp; ring)
+    (by intros; simp; ring) (by intros; simp; ring)
+  sym := by intros; simp; ring
+  pos := by
+    rintro ⟨x,z⟩ hn
+    simp only [LinearMap.mk₂_apply]
+    by_cases hz : z = 0
+    · subst z
+      have hx : x ≠ 0 := fun he => hn (by rw [he]; rfl)
+      linarith only [sq_pos_of_ne_zero hx]
+    linarith only [sq_nonneg x,mul_pos (shunt_pos a) (sq_pos_of_ne_zero hz)]
+
+def branchSplit (a : ContrastRatio) (i : Bool) (x : ℝ) : Branch :=
+  if i then ((a.p^2+a.p+1)*x/(a.p+1)^2, a.p*x/(a.p+1))
+  else (x/(a.p+1),0)
+
+theorem branch_solution (a : ContrastRatio) (i : Bool) (x : ℝ) :
+    splitTrace (stiff a i) (soft a) (x,0) = branchSplit a i x := by
+  apply form_unique (combined (stiff a i) (soft a))
+  rintro ⟨y,z⟩
+  refine (split_test _ _ _ _).trans ?_
+  have hp := add_pos (ratio_pos a) zero_lt_one
+  cases i <;> simp only [combined,stiff,soft,LinearMap.mk₂_apply,LinearMap.add_apply,
+    Bool.false_eq_true, ↓reduceIte, branchSplit,shunt] <;> field_simp <;> ring
+
+def mass (a : ContrastRatio) (i : Bool) :=
+  if i then a.p/(a.p+1)^2 else a.p/(a.p+1)
+
+theorem branch_parallel (a : ContrastRatio) (i : Bool) (x : ℝ) :
+    parallelValue (stiff a i) (soft a) (x,0) = mass a i*x^2 := by
+  unfold parallelValue
+  rw [branch_solution]
+  have hp := add_pos (ratio_pos a) zero_lt_one
+  cases i <;> simp only [stiff,soft,LinearMap.mk₂_apply,Prod.fst_sub,Prod.snd_sub,
+    Bool.false_eq_true, ↓reduceIte, branchSplit,shunt,mass] <;> field_simp <;> ring
+
+end Branches
+
+section Twin
+
+abbrev Twin := Branch × Branch
+
+def directPair (A B : Energy Branch) : Energy Twin where
+  form := LinearMap.mk₂ ℝ (fun x y => A.form x.1 y.1 + B.form x.2 y.2)
+    (by intros; simp; ring) (by intros; simp; ring)
+    (by intros; simp; ring) (by intros; simp; ring)
+  sym := by intro x y; exact congrArg₂ (· + ·) (A.sym _ _) (B.sym _ _)
+  pos := by
+    rintro ⟨x,y⟩ hn
+    by_cases hx : x = 0
+    · have hy : y ≠ 0 := fun h => hn (by rw [hx,h]; rfl)
+      exact add_pos_of_nonneg_of_pos (form_nonneg A x) (B.pos y hy)
+    exact add_pos_of_pos_of_nonneg (A.pos x hx) (form_nonneg B y)
+
+theorem direct_parallel (A B C F : Energy Branch) (x y : Branch) :
+    parallelValue (directPair A B) (directPair C F) (x,y) =
+      parallelValue A C x + parallelValue B F y := by
+  let u := splitTrace A C x
+  let v := splitTrace B F y
+  have he : splitTrace (directPair A B) (directPair C F) (x,y) = (u,v) := by
+    apply form_unique (combined (directPair A B) (directPair C F))
+    rintro ⟨z,w⟩
+    refine (split_test _ _ _ _).trans ?_
+    change C.form x z + F.form y w = A.form u z + B.form v w + (C.form u z + F.form v w)
+    rw [← split_test A C x z,← split_test B F y w]
+    unfold u v
+    ring
+  unfold parallelValue
+  rw [he]
+  change A.form u u+B.form v v+(C.form (u-x) (u-x)+F.form (v-y) (v-y)) =
+    A.form u u+C.form (u-x) (u-x)+(B.form v v+F.form (v-y) (v-y))
+  ring
+
+theorem branch_exchange (A B : Energy Branch) (d : Branch) :
+    parallelValue A B d = parallelValue B A d := by
+  have half (U V : Energy Branch) : parallelValue U V d ≤ parallelValue V U d := by
+    let v := splitTrace V U d
+    have h := parallel_min U V (-(v-d)) (-v)
+    rw [show -(v-d)- -v = d by abel] at h
+    simp only [map_neg,LinearMap.neg_apply,neg_neg] at h
+    exact h.trans (add_comm _ _).le
+  exact le_antisymm (half A B) (half B A)
+
+def leftTwin (a : ContrastRatio) (i : Bool) := directPair (stiff a i) (soft a)
+def rightTwin (a : ContrastRatio) (i : Bool) := directPair (soft a) (stiff a (!i))
+
+def twinJump : Submodule ℝ Twin where
+  carrier := {x | x.1.2 = 0 ∧ x.2.2 = 0}
+  zero_mem' := ⟨rfl,rfl⟩
+  add_mem' := by
+    intro x y hx hy
+    exact ⟨(congrArg₂ (· + ·) hx.1 hy.1).trans (zero_add _),
+      (congrArg₂ (· + ·) hx.2 hy.2).trans (zero_add _)⟩
+  smul_mem' := by
+    intro r x hx
+    exact ⟨(congrArg (r * ·) hx.1).trans (mul_zero _),
+      (congrArg (r * ·) hx.2).trans (mul_zero _)⟩
+
+def dualAxis (x y : ℝ) : Twin := ((x,0),(y,0))
+def primalAxis (x y : ℝ) : Twin := ((0,x),(0,y))
+
+theorem twin_member (x y : ℝ) : dualAxis x y ∈ twinJump := ⟨rfl,rfl⟩
+
+theorem twin_active : twinJump ≠ ⊥ := by
+  intro h
+  have e := twin_member 1 0
+  simp [h,dualAxis] at e
+
+theorem twin_proper : twinJump ≠ ⊤ := by
+  intro h
+  have e : primalAxis 1 0 ∈ twinJump := by rw [h]; trivial
+  exact one_ne_zero (show (1:ℝ) = 0 from e.1)
+
+def blocks (A : Energy Twin) :=
+  ((fun x y u v => A.form (dualAxis x y) (dualAxis u v)),
+   (fun x y u v => A.form (primalAxis x y) (primalAxis u v)))
+
+theorem same_blocks (a : ContrastRatio) (i j : Bool) :
+    (blocks (leftTwin a i),blocks (rightTwin a i)) =
+    (blocks (leftTwin a j),blocks (rightTwin a j)) := by
+  simp [blocks,leftTwin,rightTwin,dualAxis,primalAxis,directPair,stiff,soft]
+
+theorem twin_parallel (a : ContrastRatio) (i : Bool) (x y : ℝ) :
+    parallelValue (leftTwin a i) (rightTwin a i) (dualAxis x y) =
+      mass a i*x^2 + mass a (!i)*y^2 := by
+  unfold leftTwin rightTwin dualAxis
+  rw [direct_parallel,branch_exchange (soft a),branch_parallel,branch_parallel]
+
+end Twin
+
+section TwinSpectra
+
+def branchGain (a : ContrastRatio) (i : Bool) (t : ℝ) :=
+  (if i then a.p+1 else 1) * gain a.p 1 t
+
+def twinPeak (a : ContrastRatio) (i : Bool) (t : ℝ) :=
+  max (branchGain a i t) (branchGain a (!i) (1-t))
+
+theorem mass_pos (a : ContrastRatio) (i : Bool) : 0 < mass a i := by
+  have hp := ratio_pos a
+  cases i <;> simp only [mass,Bool.false_eq_true, ↓reduceIte] <;> positivity
+
+theorem mass_gain (a : ContrastRatio) (i : Bool) (t : ℝ) :
+    mass a i * branchGain a i t = a.p*(1-t)^2 + t^2 := by
+  have hp := ratio_pos a
+  have hq := add_pos hp zero_lt_one
+  cases i <;> simp only [mass,branchGain,gain,Bool.false_eq_true, ↓reduceIte] <;> field_simp <;> ring
+
+theorem twin_cost (a : ContrastRatio) (i : Bool) (t x y : ℝ) :
+    jumpCost (leftTwin a i) (rightTwin a i) (dualAxis x y) t =
+      mass a i * branchGain a i t * x^2 + mass a (!i) * branchGain a (!i) (1-t) * y^2 := by
+  rw [mass_gain,mass_gain]
+  simp [jumpCost,leftTwin,rightTwin,dualAxis,directPair,stiff,soft]
+  ring
+
+theorem twin_criterion (a : ContrastRatio) (i : Bool) (t c : ℝ) :
+    JumpBound twinJump (leftTwin a i) (rightTwin a i) t c ↔ twinPeak a i t ≤ c := by
+  unfold twinPeak
+  rw [max_le_iff]
+  constructor
+  · intro h
+    have h1 := h _ (twin_member 1 0)
+    have h2 := h _ (twin_member 0 1)
+    rw [twin_cost,twin_parallel] at h1 h2
+    exact ⟨le_of_mul_le_mul_left (by linarith only [h1]) (mass_pos a i),
+      le_of_mul_le_mul_left (by linarith only [h2]) (mass_pos a (!i))⟩
+  · rintro ⟨h1,h2⟩ ⟨⟨x,z⟩,⟨y,w⟩⟩ ⟨hz,hw⟩
+    change z = 0 at hz
+    change w = 0 at hw
+    subst z
+    subst w
+    change jumpCost _ _ (dualAxis x y) _ ≤ c * parallelValue _ _ (dualAxis x y)
+    rw [twin_cost,twin_parallel]
+    linarith only [mul_le_mul_of_nonneg_left h1 (mul_nonneg (mass_pos a i).le (sq_nonneg x)),
+      mul_le_mul_of_nonneg_left h2 (mul_nonneg (mass_pos a (!i)).le (sq_nonneg y))]
+
+theorem twin_spectrum (a : ContrastRatio) (i : Bool) (t : ℝ) :
+    IsLeast {μ | End.HasEigenvalue (bddc twinJump (leftTwin a i) (rightTwin a i) t) μ} 1 ∧
+      TopMode twinJump (leftTwin a i) (rightTwin a i) t (twinPeak a i t) := by
+  obtain ⟨r,h,d,hm,hn,he⟩ := peak_jump twin_active (leftTwin a i) (rightTwin a i) t
+  obtain ⟨low,top⟩ := extreme_modes twin_proper h hm hn he
+  have h1 := (twin_criterion a i t r).mp h
+  have h2 := (spectrum_iff_jumps twin_active twin_proper).mpr
+    ((twin_criterion a i t _).mpr le_rfl) r top.1
+  exact ⟨low,(le_antisymm h2 h1) ▸ top⟩
+
+def informed (a : ContrastRatio) (i : Bool) :=
+  if i then a.p/(a.p+1) else 1-a.p/(a.p+1)
+
+theorem reverse_gain (a : ContrastRatio) : gain a.p 1 (1-a.p/(a.p+1)) ≤ a.p+1 := by
+  have hp := ratio_pos a
+  have hq := add_pos hp zero_lt_one
+  rw [gain_excess hp zero_lt_one]
+  field_simp
+  nlinarith [mul_nonneg (sub_nonneg.mpr a.one) (sq_nonneg (a.p+1))]
+
+theorem informed_optimum (a : ContrastRatio) (i : Bool) :
+    IsLeast (Set.range (twinPeak a i)) (a.p+1) := by
+  have h := (exact_weight (ratio_pos a) zero_lt_one _).mpr rfl
+  constructor
+  · refine ⟨informed a i,?_⟩
+    cases i <;> simp only [twinPeak,branchGain,informed,Bool.false_eq_true, ↓reduceIte,
+      Bool.not_false, Bool.not_true, sub_sub_cancel, h, mul_one, one_mul]
+    · exact max_eq_right (reverse_gain a)
+    · exact max_eq_left (reverse_gain a)
+  · rintro _ ⟨t,rfl⟩
+    have hg (s : ℝ) : a.p+1 ≤ (a.p+1)*gain a.p 1 s :=
+      le_mul_of_one_le_right (add_pos (ratio_pos a) zero_lt_one).le
+        (gain_ge (ratio_pos a) zero_lt_one s)
+    cases i
+    · exact le_max_of_le_right (hg _)
+    · exact le_max_of_le_left (hg _)
+
+end TwinSpectra
+
+section BlockInformation
+
+def blindFactor (a : ContrastRatio) (t : ℝ) :=
+  max (gain a.p 1 t) (gain a.p 1 (1-t))
+
+def price (a : ContrastRatio) := (a.p+1)^2 / (4*a.p)
+
+theorem common_factor (a : ContrastRatio) (t k : ℝ) :
+    (∀ i : Bool, twinPeak a i t ≤ k*(a.p+1)) ↔ blindFactor a t ≤ k := by
+  have hp := add_pos (ratio_pos a) zero_lt_one
+  rw [blindFactor,max_le_iff]
+  constructor
+  · intro h
+    have h1 : (a.p+1)*gain a.p 1 t ≤ k*(a.p+1) := (le_max_left _ _).trans (h true)
+    have h2 : (a.p+1)*gain a.p 1 (1-t) ≤ k*(a.p+1) := (le_max_right _ _).trans (h false)
+    rw [mul_comm k] at h1 h2
+    exact ⟨le_of_mul_le_mul_left h1 hp,le_of_mul_le_mul_left h2 hp⟩
+  · rintro ⟨h1,h2⟩ i
+    rw [mul_comm k]
+    have hk := zero_le_one.trans ((gain_ge (ratio_pos a) zero_lt_one t).trans h1)
+    have hs : k ≤ (a.p+1)*k := le_mul_of_one_le_left hk (by linarith [ratio_pos a])
+    have aux (b : Bool) (x : ℝ) (h : gain a.p 1 x ≤ k) : branchGain a b x ≤ (a.p+1)*k := by
+      cases b
+      · simpa [branchGain] using h.trans hs
+      · exact mul_le_mul_of_nonneg_left h hp.le
+    exact max_le (aux _ _ h1) (aux _ _ h2)
+
+theorem price_identity (a : ContrastRatio) (t : ℝ) :
+    gain a.p 1 t + gain a.p 1 (1-t) = 2*price a*(1+(2*t-1)^2) := by
+  have hp := ratio_pos a
+  unfold gain price
+  field_simp
+  ring
+
+theorem price_pos (a : ContrastRatio) : 0 < price a := by
+  have hp := ratio_pos a
+  unfold price
+  positivity
+
+theorem price_lower (a : ContrastRatio) (t : ℝ) :
+    price a * (1+(2*t-1)^2) ≤ blindFactor a t := by
+  have h1 : gain a.p 1 t ≤ blindFactor a t := le_max_left _ _
+  have h2 : gain a.p 1 (1-t) ≤ blindFactor a t := le_max_right _ _
+  linarith only [price_identity a t,h1,h2]
+
+theorem sharp_block_price (a : ContrastRatio) (t : ℝ) :
+    (∀ i : Bool, twinPeak a i t ≤ price a * (a.p+1)) ↔ t = 1/2 := by
+  rw [common_factor]
+  constructor
+  · intro h
+    have hs := le_of_mul_le_mul_left (show price a*(1+(2*t-1)^2) ≤ price a*1 by
+      rw [mul_one]; exact (price_lower a t).trans h) (price_pos a)
+    have he : 2*t-1 = 0 := sq_eq_zero_iff.mp (by linarith only [hs,sq_nonneg (2*t-1)])
+    linarith
+  · rintro rfl
+    have he := price_identity a (1/2)
+    rw [blindFactor,show (1:ℝ)-1/2 = 1/2 by norm_num,max_self]
+    rw [show (1:ℝ)-1/2 = 1/2 by norm_num] at he
+    linarith only [he]
+
+abbrev BlockData := (ℝ → ℝ → ℝ → ℝ → ℝ) × (ℝ → ℝ → ℝ → ℝ → ℝ)
+
+def observed (a : ContrastRatio) (i : Bool) : BlockData × BlockData :=
+  (blocks (leftTwin a i),blocks (rightTwin a i))
+
+/-- Even an arbitrary nonlinear selector of a scalar from the four diagonal blocks
+cannot have a contrast-independent approximation ratio on this family. -/
+theorem unbounded_price (rule : BlockData × BlockData → ℝ) (K : ℝ) :
+    ∃ (a : ContrastRatio) (i : Bool),
+      IsLeast (Set.range (twinPeak a i)) (a.p+1) ∧
+      K*(a.p+1) < twinPeak a i (rule (observed a i)) := by
+  let a : ContrastRatio := ⟨max 1 (4*K),le_max_left _ _⟩
+  have hp := ratio_pos a
+  have hb : 4*K ≤ a.p := le_max_right _ _
+  have hprice : K < price a := by
+    apply (lt_div_iff₀ (mul_pos (by norm_num : (0:ℝ) < 4) hp)).mpr
+    linarith only [hp,mul_le_mul_of_nonneg_right hb hp.le]
+  let t := rule (observed a true)
+  have hn : ¬ ∀ i : Bool, twinPeak a i t ≤ K*(a.p+1) := by
+    rw [common_factor]
+    exact (lt_of_lt_of_le hprice ((le_mul_of_one_le_right (price_pos a).le
+      (le_add_of_nonneg_right (sq_nonneg (2*t-1)))).trans (price_lower a t))).not_ge
+  push Not at hn
+  obtain ⟨i,hi⟩ := hn
+  refine ⟨a,i,informed_optimum a i,?_⟩
+  rw [show observed a i = observed a true from same_blocks a i true]
+  exact hi
+
+def attainable (a : ContrastRatio) (i : Bool) :=
+  {c | ∃ t, TopMode twinJump (leftTwin a i) (rightTwin a i) t c}
+
+theorem optimal_twin_value (a : ContrastRatio) (i : Bool) :
+    IsLeast (attainable a i) (a.p+1) := by
+  obtain ⟨⟨s,hs⟩,hmin⟩ := informed_optimum a i
+  refine ⟨⟨s,hs ▸ (twin_spectrum a i s).2⟩,?_⟩
+  rintro c ⟨t,ht⟩
+  exact hmin (show c ∈ Set.range (twinPeak a i) from
+    ⟨t,((twin_spectrum a i t).2).unique ht⟩)
+
+theorem spectral_obstruction (rule : BlockData × BlockData → ℝ) (K : ℝ) :
+    ∃ (a : ContrastRatio) (i : Bool) (c : ℝ),
+      observed a false = observed a true ∧ IsLeast (attainable a i) (a.p+1) ∧
+      IsLeast {μ | End.HasEigenvalue (bddc twinJump (leftTwin a i) (rightTwin a i)
+        (rule (observed a i))) μ} 1 ∧
+      TopMode twinJump (leftTwin a i) (rightTwin a i) (rule (observed a i)) c ∧ K*(a.p+1) < c := by
+  obtain ⟨a,i,_,hi⟩ := unbounded_price rule K
+  obtain ⟨h1,h2⟩ := twin_spectrum a i (rule (observed a i))
+  exact ⟨a,i,_,same_blocks a false true,optimal_twin_value a i,h1,h2,hi⟩
+
+end BlockInformation
+
 end DualPrimal
 
 open Lean Elab Command
@@ -917,3 +2986,24 @@ run_cmd do
 #print axioms DualPrimal.exact_correction
 #print axioms DualPrimal.mirror_bddc
 #print axioms DualPrimal.refinement_invariant
+
+#print axioms DualPrimal.weighted_bounds
+#print axioms DualPrimal.minimax_grid
+#print axioms DualPrimal.energy_iff_jumps
+#print axioms DualPrimal.two_jump_bound
+#print axioms DualPrimal.optimum_gap
+#print axioms DualPrimal.single_jump
+#print axioms DualPrimal.maximin_identity
+#print axioms DualPrimal.relative_gap
+#print axioms DualPrimal.spectrum_iff_jumps
+#print axioms DualPrimal.spectral_saddle
+#print axioms DualPrimal.strict_spectral_loss
+#print axioms DualPrimal.inverse_test
+#print axioms DualPrimal.optimal_grid
+#print axioms DualPrimal.no_restricted_rule
+#print axioms DualPrimal.sharp_penalty
+#print axioms DualPrimal.restriction_price
+#print axioms DualPrimal.same_blocks
+#print axioms DualPrimal.twin_spectrum
+#print axioms DualPrimal.sharp_block_price
+#print axioms DualPrimal.spectral_obstruction
