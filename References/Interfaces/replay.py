@@ -22,9 +22,20 @@ def inventory(code, graph):
             name = prefix + text.split()[1]
             named[name] = line
     records = {r["declaration"]: r for r in csv.DictReader(io.StringIO(graph))}
-    assert len(named) == 248 and named.keys() <= records.keys()
+    assert len(named) == 285 and named.keys() <= records.keys()
     edges = {k: set(records[k]["body_inputs"].split()) & named.keys() for k in named}
     for target, required in {
+        "optimal_links": ("link_spectrum","unique_link_choice"),
+        "unique_link_choice": ("isolated_min","reflect_peak","crossing_min"),
+        "crossing_min": ("crossing_data","gain_fall"),
+        "crossing_data": ("imbalance_pos","cost_difference"),
+        "middle_example": ("equal_link_gap",),
+        "equal_link_gap": ("link_deluxe","equal_link_minimum"),
+        "link_spectrum": ("peak_spectrum","link_criterion","spectrum_iff_jumps"),
+        "link_deluxe": ("completion_invariant","link_spectrum","half_peak","link_blocks"),
+        "completion_invariant": ("crossed_reciprocal","reciprocal_spectrum"),
+        "reciprocal_spectrum": ("proportional_spectra","reciprocal_cost","deluxe_minimum"),
+        "proportional_spectra": ("residual_minimum",),
         "twin_common_deluxe": ("same_blocks",),
         "twin_deluxe": ("optimal_twin_value","deluxe_minimum","twin_equal_value","half_against_matrix"),
         "minimax_matrices": ("half_against_matrix","minimax_completions","against_scalars"),

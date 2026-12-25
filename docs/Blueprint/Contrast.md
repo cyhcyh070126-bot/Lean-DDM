@@ -169,3 +169,55 @@ q_t(d)\le \max\{g(l,t),g(u,t)\}\,m_W(d).
 Thus the scalar guarantee holds even against a matrix benchmark. At $l=1/p$, $u=p$, take $t=1/2$. Scalar maps $W=(1-s)I$ are admissible competitors. The preceding two-system lower bound still applies. This identifies the same sharp factor with the larger comparator class. No commutation of the two restrictions is assumed.
 
 On both four-coordinate systems, the two restricted forms coincide across the hidden alternatives. Thus $W_0$ is the same on both. Equal averaging has condition number $K(p)(p+1)$ on **each** system, with $K(p)=(p+1)^2/(4p)$. The comparison forces the matrix optimum to be at least $p+1$ and a scalar attains that value on each system separately. Consequently this single matrix attains both informed optima.
+
+## An invariant of reciprocal dual modes
+
+Let $W=(A_D+B_D)^{-1}B_D$ be the deluxe correction on the jump space $D$. For $p\ge 1$ suppose
+
+```math
+(p+1)^2 W(I-W)=pI.
+```
+
+This polynomial condition holds for two reciprocal generalized eigenvalues on the jump space. It involves only the restricted pair. In particular, the blocks $A_D=\mathrm{diag}(p,1)$ and $B_D=\mathrm{diag}(1,p)$ give $W=\mathrm{diag}(1,p)/(p+1)$. Arbitrary changes to the remaining blocks are allowed as long as both forms are positive definite.
+
+For $S_D=A_D+B_D$ the defining solve gives $S_D(Wd,z)=B_D(d,z)$. Hence $W$ is self-adjoint in the $S_D$ product. The face minimum satisfies
+
+```math
+\begin{aligned}
+m_W(d)&=S_D(W(I-W)d,d),\\[6pt]
+(p+1)^2 m_W(d)&=p S_D[d].
+\end{aligned}
+```
+
+Equal averaging has complementary cost $S_D[d]/4$. The two complementary costs are therefore proportional pointwise. Their denominators are identical for any completion of the dual blocks. To pass from this identity to exact spectral equality, remove the apparent side condition on the projection bound. Every complementary bound is at least one by testing it on a pair with nonzero jump from which the assembled trace has been subtracted. Consequently the least complementary bound equals the top eigenvalue, even when that eigenvalue is one.
+
+This gives an identity for all positive definite completions of the indicated blocks. It explains why the dashed curve in the [matrix comparison](../../References/Interfaces/deluxe.svg) is constant while the scalar optimum moves.
+
+## Independent links and the informed scalar limit
+
+On a single branch write $H_q[x,z]=p x^2+(p+\delta)z^2-2qxz$ with $0\le q\le p$ and $L[x,z]=x^2+\delta z^2$. As before, $\delta=1/(2(p+1))$. Form $A=H_q\oplus L$ and $B=L\oplus H_r$. The link strengths can vary independently.
+
+Minimizing over the common primal variable gives
+
+```math
+\begin{aligned}
+k_q&=p-q^2/(p+2\delta),\\[6pt]
+J_q(x)&=k_q x^2/(1+k_q),\\[6pt]
+h_q&=\frac{p(1+k_q)}{(1+p)k_q}.
+\end{aligned}
+```
+
+The scalar condition number is the maximum of $h_q g(p,t)$ and $h_r g(p,1-t)$. The equal-weight invariant then gives the matrix optimum $\max(h_q,h_r)$. When the links agree, the reflection identity shows that the scalar minimum occurs at $t=1/2$. Even a fully informed scalar cannot improve the factor $K(p)$ on that system. At $p=4$ and $q=r=2$ the exact matrix and scalar optima are $17/16$ and $425/256$.
+
+## Closed form of the optimal scalar
+
+Put $a=h_q$, $b=h_r$, $U=pa-b$ and $V=pb-a$. The sign of the first cost minus the second is the sign of $U(1-t)^2-Vt^2$. Compare the costs first at the minimizer of each individual channel. If one dominates at its own minimum, that point uniquely minimizes the maximum. Otherwise both $U,V$ are positive and the crossing lies strictly between the two individual minimizers. The increasing and decreasing branches determine a unique minimum. In priority order the choices are
+
+```math
+\begin{aligned}
+p^2V\le U &: \quad t=p/(p+1),\\[6pt]
+p^2U\le V &: \quad t=1/(p+1).
+\end{aligned}
+```
+
+If neither test holds, use $z=\sqrt{U/V}$ and $t=z/(1+z)$. The formula also covers $p=1$. The two endpoint choices then agree. The proof compares with every real weight.

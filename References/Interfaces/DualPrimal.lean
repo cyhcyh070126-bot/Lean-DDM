@@ -3379,6 +3379,505 @@ theorem twin_common_deluxe (a : ContrastRatio) (i j : Bool) :
 
 end TwinDeluxe
 
+section Reciprocal
+
+variable {X : Type} [AddCommGroup X] [Module ℝ X]
+
+/-- Any upper bound on the complementary energy is at least one. -/
+theorem residual_floor {D : Submodule ℝ X} (hd : D ≠ ⊥)
+    (A B : Energy X) (W : D →ₗ[ℝ] D) {c : ℝ}
+    (h : ∀ v : paired D, faceCost D A B W (jumpVector D v) ≤ c * (partialEnergy D A B).form v v) :
+    1 ≤ c := by
+  obtain ⟨d,hm,hn⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hd
+  let v : paired D := pairOf d 0 (by simpa using hm)
+  let p := v - joint D (faceAverage D W v)
+  have hj : jumpMap D p = d := by
+    change (d - faceAverage D W v) - (0 - faceAverage D W v) = d
+    abel
+  have hp : p ≠ 0 := by
+    intro e
+    rw [e,map_zero] at hj
+    exact hn hj.symm
+  have hz : faceAverage D W p = 0 := by
+    unfold p
+    rw [map_sub,faceAverage_joint D W,sub_self]
+  have he := h p
+  rw [← residual_face,hz,map_zero,sub_zero] at he
+  exact le_of_mul_le_mul_right (by rw [one_mul]; exact he) ((partialEnergy D A B).pos p hp)
+
+variable [FiniteDimensional ℝ X] {D : Submodule ℝ X} {A B : Energy X}
+  {W V : D →ₗ[ℝ] D} {c r k : ℝ}
+
+theorem residual_minimum (hd : D ≠ ⊥) (hp : D ≠ ⊤) (hc : FaceTop D A B W c) :
+    IsLeast {s | ∀ v : paired D, faceCost D A B W (jumpVector D v) ≤
+      s*(partialEnergy D A B).form v v} c := by
+  obtain ⟨hc1,hst⟩ := face_top_stable hd hp hc
+  refine ⟨(faceAverage_criterion D A B W hc1).mp hst,?_⟩
+  intro s h
+  have hs := residual_floor hd A B W h
+  exact (mode_bounds _ _ _ (joint D) (faceAverage_joint D W)
+    (fun z => joint_energy D A B z z) (zero_lt_one.trans_le hs)
+    ((faceAverage_criterion D A B W hs).mpr h) hc.1).2
+
+theorem proportional_spectra (hd : D ≠ ⊥) (hp : D ≠ ⊤)
+    (hc : FaceTop D A B W c) (hr : FaceTop D A B V r)
+    (hk : 0 < k) (e : ∀ d : D, faceCost D A B W d = k * faceCost D A B V d) :
+    c = k*r := by
+  have h1 := residual_minimum hd hp hc
+  have h2 := residual_minimum hd hp hr
+  apply le_antisymm
+  · apply h1.2
+    intro v
+    rw [e,mul_assoc]
+    exact mul_le_mul_of_nonneg_left (h2.1 v) hk.le
+  · rw [mul_comm,← le_div_iff₀ hk]
+    apply h2.2
+    intro v
+    rw [div_mul_eq_mul_div,le_div_iff₀ hk,mul_comm,← e]
+    exact h1.1 v
+
+def ReciprocalModes (a : ContrastRatio) (D : Submodule ℝ X) (A B : Energy X) : Prop :=
+  ∀ d : D, (a.p+1)^2 • deluxe D A B (d - deluxe D A B d) = a.p • d
+
+theorem deluxe_mass (D : Submodule ℝ X) (A B : Energy X) (d : D) :
+    let W := deluxe D A B
+    let H := combined (onJump D A) (onJump D B)
+    faceCost D A B W d = H.form (W (d-W d)) d := by
+  let W := deluxe D A B
+  let a := onJump D A
+  let b := onJump D B
+  have hs : a.form (W d) (W d) + b.form (W d) (W d) = b.form d (W d) :=
+    split_test a b d (W d)
+  have he : (combined a b).form (W (d-W d)) d = b.form (d-W d) d :=
+    split_test a b (d-W d) d
+  change a.form (W d) (W d) + b.form (W d-d) (W d-d) = (combined a b).form (W (d-W d)) d
+  rw [he]
+  simp only [map_sub,LinearMap.sub_apply,b.sym (W d) d]
+  linarith only [hs]
+
+theorem reciprocal_cost {a : ContrastRatio} (h : ReciprocalModes a D A B) (d : D) :
+    faceCost D A B ((1-(1:ℝ)/2) • LinearMap.id) d =
+      price a * faceCost D A B (deluxe D A B) d := by
+  let H := combined (onJump D A) (onJump D B)
+  have he := congrArg (fun y => H.form y d) (h d)
+  simp only [map_smul,LinearMap.smul_apply,smul_eq_mul] at he
+  have hf : faceCost D A B ((1-(1:ℝ)/2) • LinearMap.id) d = H.form d d / 4 := by
+    change (onJump D A).form ((1-(1:ℝ)/2) • d) ((1-(1:ℝ)/2) • d) +
+      (onJump D B).form ((1-(1:ℝ)/2) • d-d) ((1-(1:ℝ)/2) • d-d) =
+      ((onJump D A).form d d + (onJump D B).form d d) / 4
+    simp only [map_smul,LinearMap.smul_apply,smul_eq_mul,map_sub,LinearMap.sub_apply]
+    ring
+  rw [hf, deluxe_mass,price,div_mul_eq_mul_div,he]
+  have hp := ratio_pos a
+  field_simp
+
+end Reciprocal
+
+section FixedBlocks
+
+variable {X : Type} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
+  {a : ContrastRatio} {D : Submodule ℝ X} {A B : Energy X}
+
+/-- The same multiplicative identity for every SPD completion of the two restrictions. -/
+theorem reciprocal_spectrum (hd : D ≠ ⊥) (hp : D ≠ ⊤)
+    (h : ReciprocalModes a D A B) :
+    ∃ c, FaceTop D A B (deluxe D A B) c ∧ TopMode D A B (1/2) (price a*c) := by
+  obtain ⟨c,hc,_⟩ := deluxe_minimum hd hp A B
+  obtain ⟨s,hs,_⟩ := peak_spectrum hd hp A B (1/2)
+  have he : FaceTop D A B ((1-(1:ℝ)/2) • LinearMap.id) s := by
+    rw [FaceTop,faceAction,scalar_as_face]
+    exact hs
+  have e := proportional_spectra hd hp he hc (price_pos a) (reciprocal_cost h)
+  exact ⟨c,hc,e ▸ hs⟩
+
+def CrossedBlocks (a : ContrastRatio) (A B : Energy Twin) : Prop :=
+  ∀ x y u v : ℝ, A.form (dualAxis x y) (dualAxis u v) = a.p*x*u + y*v ∧
+    B.form (dualAxis x y) (dualAxis u v) = x*u + a.p*y*v
+
+def channel (x y : ℝ) : twinJump := ⟨dualAxis x y,twin_member x y⟩
+
+theorem crossed_deluxe {A B : Energy Twin} (h : CrossedBlocks a A B) (x y : ℝ) :
+    deluxe twinJump A B (channel x y) = channel (x/(a.p+1)) (a.p*y/(a.p+1)) := by
+  apply form_unique (combined (onJump twinJump A) (onJump twinJump B))
+  rintro ⟨⟨⟨u,z⟩,⟨v,w⟩⟩,hz,hw⟩
+  change z = 0 at hz
+  change w = 0 at hw
+  subst z w
+  refine (solve_test _ _ (channel u v)).trans ?_
+  change B.form (dualAxis x y) (dualAxis u v) =
+    A.form (dualAxis (x/(a.p+1)) (a.p*y/(a.p+1))) (dualAxis u v) +
+    B.form (dualAxis (x/(a.p+1)) (a.p*y/(a.p+1))) (dualAxis u v)
+  rw [(h _ _ _ _).2,(h _ _ _ _).1,(h _ _ _ _).2]
+  have hp := add_pos (ratio_pos a) zero_lt_one
+  field_simp
+  ring
+
+theorem crossed_reciprocal {A B : Energy Twin} (h : CrossedBlocks a A B) :
+    ReciprocalModes a twinJump A B := by
+  rintro ⟨⟨⟨x,z⟩,⟨y,w⟩⟩,hz,hw⟩
+  change z = 0 at hz
+  change w = 0 at hw
+  subst z w
+  change (a.p+1)^2 • deluxe twinJump A B
+    (channel x y - deluxe twinJump A B (channel x y)) = a.p • channel x y
+  rw [crossed_deluxe h, map_sub, crossed_deluxe h, crossed_deluxe h]
+  have hp := add_pos (ratio_pos a) zero_lt_one
+  apply Subtype.ext
+  change (a.p+1)^2 • (dualAxis _ _ - dualAxis _ _) = a.p • dualAxis x y
+  ext <;> simp [dualAxis] <;> field_simp <;> ring
+
+theorem completion_invariant {A B : Energy Twin} (h : CrossedBlocks a A B) :
+    ∃ c, FaceTop twinJump A B (deluxe twinJump A B) c ∧
+      TopMode twinJump A B (1/2) (price a*c) :=
+  reciprocal_spectrum twin_active twin_proper (crossed_reciprocal h)
+
+end FixedBlocks
+
+section IndependentLinks
+
+structure Link (a : ContrastRatio) where
+  q : ℝ
+  lo : 0 ≤ q
+  hi : q ≤ a.p
+
+variable {a : ContrastRatio}
+
+def loaded (s : Link a) : Energy Branch where
+  form := LinearMap.mk₂ ℝ (fun x y =>
+    a.p*x.1*y.1 + (a.p+shunt a)*x.2*y.2 - s.q*(x.1*y.2+x.2*y.1))
+    (by intros; simp; ring) (by intros; simp; ring) (by intros; simp; ring) (by intros; simp; ring)
+  sym := by intros; simp; ring
+  pos := by
+    rintro ⟨x,z⟩ hn
+    simp only [LinearMap.mk₂_apply]
+    by_cases hz : z = 0
+    · subst z
+      have hx : x ≠ 0 := fun he => hn (by rw [he]; rfl)
+      linarith only [mul_pos (ratio_pos a) (sq_pos_of_ne_zero hx)]
+    have hs := mul_nonneg (sub_nonneg.mpr s.hi) (add_nonneg (sq_nonneg x) (sq_nonneg z))
+    linarith only [hs,mul_pos (shunt_pos a) (sq_pos_of_ne_zero hz),
+      mul_nonneg s.lo (sq_nonneg (x-z))]
+
+def jointPivot (a : ContrastRatio) := a.p+2*shunt a
+
+theorem pivot_pos (a : ContrastRatio) : 0 < jointPivot a := by
+  unfold jointPivot
+  linarith only [ratio_pos a,shunt_pos a]
+
+def reducedLink (s : Link a) := a.p-s.q^2/jointPivot a
+
+theorem reduced_pos (s : Link a) : 0 < reducedLink s := by
+  apply sub_pos.mpr
+  apply (div_lt_iff₀ (pivot_pos a)).mpr
+  unfold jointPivot
+  linarith only [mul_self_le_mul_self s.lo s.hi,mul_pos (ratio_pos a) (shunt_pos a)]
+
+def linkSplit (s : Link a) (x : ℝ) : Branch :=
+  (x/(reducedLink s+1),s.q*(x/(reducedLink s+1))/jointPivot a)
+
+theorem link_solution (s : Link a) (x : ℝ) :
+    splitTrace (loaded s) (soft a) (x,0) = linkSplit s x := by
+  apply form_unique (combined (loaded s) (soft a))
+  rintro ⟨y,z⟩
+  refine (split_test _ _ _ _).trans ?_
+  let u := x/(reducedLink s+1)
+  let v := s.q*u/jointPivot a
+  have hv : jointPivot a*v = s.q*u := mul_div_cancel₀ _ (pivot_pos a).ne'
+  have hu : (reducedLink s+1)*u = x := mul_div_cancel₀ _ (add_pos (reduced_pos s) zero_lt_one).ne'
+  have hq : s.q^2/jointPivot a*u = s.q*v := by
+    unfold v
+    ring
+  unfold jointPivot at hv
+  unfold reducedLink at hu
+  change x*y + shunt a*0*z = a.p*u*y + (a.p+shunt a)*v*z - s.q*(u*z+v*y) +
+    (u*y + shunt a*v*z)
+  have h : (a.p+1)*u - s.q*v = x := by linarith only [hu,hq]
+  linarith only [congrArg (fun t => t*y) h,congrArg (fun t => t*z) hv]
+
+theorem parallel_work (A B : Energy Branch) (d : Branch) :
+    parallelValue A B d = B.form d (d-splitTrace A B d) := by
+  let v := splitTrace A B d
+  have h := split_test A B d v
+  change A.form v v + B.form (v-d) (v-d) = B.form d (d-v)
+  simp only [map_sub, LinearMap.sub_apply, B.sym v d]
+  linarith only [h]
+
+def linkMass (s : Link a) := reducedLink s / (reducedLink s+1)
+
+theorem link_mass_pos (s : Link a) : 0 < linkMass s :=
+  div_pos (reduced_pos s) (add_pos (reduced_pos s) zero_lt_one)
+
+theorem link_parallel (s : Link a) (x : ℝ) :
+    parallelValue (loaded s) (soft a) (x,0) = linkMass s*x^2 := by
+  rw [parallel_work,link_solution]
+  have hp := add_pos (reduced_pos s) zero_lt_one
+  simp [linkSplit,soft,linkMass]
+  field_simp
+  ring
+
+def height (s : Link a) := a.p / ((a.p+1)*linkMass s)
+
+theorem height_pos (s : Link a) : 0 < height s :=
+  div_pos (ratio_pos a) (mul_pos (add_pos (ratio_pos a) zero_lt_one) (link_mass_pos s))
+
+theorem link_gain (s : Link a) (t : ℝ) :
+    linkMass s * (height s*gain a.p 1 t) = a.p*(1-t)^2+t^2 := by
+  have hp := ratio_pos a
+  have hq := add_pos hp zero_lt_one
+  have hm := link_mass_pos s
+  unfold height gain
+  field_simp
+  ring
+
+end IndependentLinks
+
+section LinkSpectrum
+
+variable {a : ContrastRatio}
+
+def leftLinks (s : Link a) := directPair (loaded s) (soft a)
+def rightLinks (r : Link a) := directPair (soft a) (loaded r)
+
+theorem link_blocks (s r : Link a) :
+    CrossedBlocks a (leftLinks s) (rightLinks r) := by
+  intro x y u v
+  simp [dualAxis,leftLinks,rightLinks,directPair,loaded,soft]
+
+theorem fixed_observation (s r u v : Link a) :
+    (blocks (leftLinks s), blocks (rightLinks r)) =
+    (blocks (leftLinks u), blocks (rightLinks v)) := by
+  simp [blocks,dualAxis,primalAxis,leftLinks,rightLinks,directPair,loaded,soft]
+
+theorem link_denominator (s r : Link a) (x y : ℝ) :
+    parallelValue (leftLinks s) (rightLinks r) (dualAxis x y) =
+      linkMass s*x^2 + linkMass r*y^2 := by
+  rw [leftLinks,rightLinks,dualAxis,direct_parallel,branch_exchange (soft a),link_parallel,
+    link_parallel]
+
+def linkPeak (s r : Link a) (t : ℝ) := max (height s*gain a.p 1 t) (height r*gain a.p 1 (1-t))
+
+theorem link_numerator (s r : Link a) (t x y : ℝ) :
+    jumpCost (leftLinks s) (rightLinks r) (dualAxis x y) t =
+      linkMass s*(height s*gain a.p 1 t)*x^2 +
+      linkMass r*(height r*gain a.p 1 (1-t))*y^2 := by
+  rw [jumpCost,(link_blocks s r x y x y).1,(link_blocks s r x y x y).2,link_gain,link_gain]
+  ring
+
+theorem link_criterion (s r : Link a) (t c : ℝ) :
+    JumpBound twinJump (leftLinks s) (rightLinks r) t c ↔ linkPeak s r t ≤ c := by
+  rw [linkPeak,max_le_iff]
+  constructor
+  · intro h
+    have h1 := h _ (twin_member 1 0)
+    have h2 := h _ (twin_member 0 1)
+    rw [link_numerator,link_denominator] at h1 h2
+    exact ⟨le_of_mul_le_mul_left (by linarith only [h1]) (link_mass_pos s),
+      le_of_mul_le_mul_left (by linarith only [h2]) (link_mass_pos r)⟩
+  · rintro ⟨h1,h2⟩ ⟨⟨x,z⟩,⟨y,w⟩⟩ ⟨hz,hw⟩
+    change z = 0 at hz
+    change w = 0 at hw
+    subst z w
+    change jumpCost _ _ (dualAxis x y) _ ≤ c * parallelValue _ _ (dualAxis x y)
+    rw [link_numerator,link_denominator]
+    linarith only [mul_le_mul_of_nonneg_left h1 (mul_nonneg (link_mass_pos s).le (sq_nonneg x)),
+      mul_le_mul_of_nonneg_left h2 (mul_nonneg (link_mass_pos r).le (sq_nonneg y))]
+
+theorem link_spectrum (s r : Link a) (t : ℝ) :
+    TopMode twinJump (leftLinks s) (rightLinks r) t (linkPeak s r t) := by
+  obtain ⟨c,top,h⟩ := peak_spectrum twin_active twin_proper (leftLinks s) (rightLinks r) t
+  have h1 := (link_criterion s r t c).mp h
+  have h2 := (spectrum_iff_jumps twin_active twin_proper).mpr
+    ((link_criterion s r t _).mpr le_rfl) c top.1
+  exact (le_antisymm h2 h1) ▸ top
+
+theorem half_peak (s r : Link a) :
+    linkPeak s r (1/2) = price a * max (height s) (height r) := by
+  have h := price_identity a (1/2)
+  rw [show (1:ℝ)-1/2 = 1/2 by norm_num] at h
+  have e : gain a.p 1 (1/2) = price a := by linarith only [h]
+  rw [linkPeak, show (1:ℝ)-1/2 = 1/2 by norm_num,e,mul_comm (height s),mul_comm (height r)]
+  exact (mul_max_of_nonneg _ _ (price_pos a).le).symm
+
+theorem link_deluxe (s r : Link a) :
+    FaceTop twinJump (leftLinks s) (rightLinks r)
+      (deluxe twinJump (leftLinks s) (rightLinks r)) (max (height s) (height r)) := by
+  obtain ⟨c,hc,he⟩ := completion_invariant (link_blocks s r)
+  have h := he.unique (link_spectrum s r (1/2))
+  rw [half_peak] at h
+  exact (mul_left_cancel₀ (price_pos a).ne' h) ▸ hc
+
+theorem equal_link_minimum (s : Link a) :
+    IsLeast {c | ∃ t, TopMode twinJump (leftLinks s) (rightLinks s) t c}
+      (price a*height s) := by
+  have h := link_spectrum s s (1/2)
+  rw [half_peak,max_self] at h
+  refine ⟨⟨_,h⟩,?_⟩
+  rintro c ⟨t,ht⟩
+  rw [← (link_spectrum s s t).unique ht,linkPeak,mul_comm,← mul_max_of_nonneg _ _ (height_pos s).le]
+  apply mul_le_mul_of_nonneg_left _ (height_pos s).le
+  exact (le_mul_of_one_le_right (price_pos a).le
+    (le_add_of_nonneg_right (sq_nonneg (2*t-1)))).trans (price_lower a t)
+
+theorem equal_link_gap (s : Link a) :
+    FaceTop twinJump (leftLinks s) (rightLinks s)
+      (deluxe twinJump (leftLinks s) (rightLinks s)) (height s) ∧
+    IsLeast {c | ∃ t, TopMode twinJump (leftLinks s) (rightLinks s) t c}
+      (price a*height s) :=
+  ⟨by simpa only [max_self] using link_deluxe s s,equal_link_minimum s⟩
+
+def middle : Link ⟨4,by norm_num⟩ := ⟨2,by norm_num,by norm_num⟩
+
+theorem middle_example :
+    FaceTop twinJump (leftLinks middle) (rightLinks middle)
+      (deluxe twinJump (leftLinks middle) (rightLinks middle)) (17/16) ∧
+    IsLeast {c | ∃ t, TopMode twinJump (leftLinks middle) (rightLinks middle) t c}
+      (425/256) := by
+  have h := equal_link_gap middle
+  rw [show height middle = 17/16 by norm_num [height,linkMass,reducedLink,jointPivot,shunt,middle],
+    show price ⟨4,by norm_num⟩ * (17/16) = 425/256 by norm_num [price]] at h
+  exact h
+
+end LinkSpectrum
+
+section LinkChoice
+
+variable {a : ContrastRatio}
+
+def imbalance (s r : Link a) := a.p*height s - height r
+
+def isolated (a : ContrastRatio) := a.p/(a.p+1)
+
+def crossing (s r : Link a) :=
+  let z := Real.sqrt (imbalance s r / imbalance r s)
+  z/(1+z)
+
+def linkChoice (s r : Link a) :=
+  if a.p^2*imbalance r s ≤ imbalance s r then isolated a
+  else if a.p^2*imbalance s r ≤ imbalance r s then 1-isolated a
+  else crossing s r
+
+theorem cost_difference (s r : Link a) (t : ℝ) :
+    a.p*(height s*gain a.p 1 t - height r*gain a.p 1 (1-t)) =
+    (a.p+1)*(imbalance s r*(1-t)^2 - imbalance r s*t^2) := by
+  have hp := ratio_pos a
+  unfold gain imbalance
+  field_simp
+  ring
+
+theorem isolated_cost (s r : Link a) (h : a.p^2*imbalance r s ≤ imbalance s r) :
+    linkPeak s r (isolated a) = height s := by
+  have hp := ratio_pos a
+  have hq := add_pos hp zero_lt_one
+  have hm : imbalance r s*(isolated a)^2 ≤ imbalance s r*(1-isolated a)^2 := by
+    unfold isolated
+    field_simp
+    linarith only [h]
+  have hg : height r*gain a.p 1 (1-isolated a) ≤ height s*gain a.p 1 (isolated a) := by
+    apply sub_nonneg.mp
+    apply nonneg_of_mul_nonneg_right _ hp
+    rw [cost_difference]
+    exact mul_nonneg hq.le (sub_nonneg.mpr hm)
+  rw [linkPeak,max_eq_left hg,isolated,(exact_weight hp zero_lt_one _).mpr rfl,mul_one]
+
+theorem isolated_min (s r : Link a) (h : a.p^2*imbalance r s ≤ imbalance s r)
+    (t : ℝ) (ht : t ≠ isolated a) : linkPeak s r (isolated a) < linkPeak s r t := by
+  rw [isolated_cost s r h]
+  have hne : gain a.p 1 t ≠ 1 := fun e => ht ((exact_weight (ratio_pos a) zero_lt_one t).mp e)
+  exact lt_of_lt_of_le (lt_mul_of_one_lt_right (height_pos s)
+    (lt_of_le_of_ne (gain_ge (ratio_pos a) zero_lt_one t) (Ne.symm hne))) (le_max_left _ _)
+
+theorem imbalance_pos (s r : Link a) (h : imbalance r s < a.p^2*imbalance s r) :
+    0 < imbalance s r := by
+  have he : 0 ≤ imbalance s r + imbalance r s := by
+    unfold imbalance
+    linarith only [mul_nonneg (sub_nonneg.mpr a.one) (add_pos (height_pos s) (height_pos r)).le]
+  by_contra! hn
+  linarith only [h,he,hn,mul_nonpos_of_nonneg_of_nonpos (sq_nonneg a.p) hn]
+
+theorem crossing_data (s r : Link a) (h : imbalance s r < a.p^2*imbalance r s)
+    (g : imbalance r s < a.p^2*imbalance s r) :
+    (a.p+1)*crossing s r ≤ a.p ∧ (a.p+1)*(1-crossing s r) ≤ a.p ∧
+    height s*gain a.p 1 (crossing s r) = height r*gain a.p 1 (1-crossing s r) := by
+  let z := Real.sqrt (imbalance s r / imbalance r s)
+  have hu := imbalance_pos s r g
+  have hv := imbalance_pos r s h
+  have hz : 0 < z := Real.sqrt_pos.mpr (div_pos hu hv)
+  have hq : 0 < 1+z := add_pos zero_lt_one hz
+  have he : z^2*imbalance r s = imbalance s r :=
+    (eq_div_iff hv.ne').mp (Real.sq_sqrt (div_pos hu hv).le)
+  have hp := ratio_pos a
+  have h1 : z < a.p := by
+    have k : z^2 < a.p^2 := lt_of_mul_lt_mul_right (by rw [he]; exact h) hv.le
+    nlinarith only [k,hp]
+  have h2 : 1 < a.p*z := by
+    have k : 1 < (a.p*z)^2 := by
+      apply lt_of_mul_lt_mul_right _ hv.le
+      rw [one_mul,mul_pow,mul_assoc,he]
+      exact g
+    nlinarith only [k,mul_pos hp hz]
+  change (a.p+1)*(z/(1+z)) ≤ a.p ∧ (a.p+1)*(1-z/(1+z)) ≤ a.p ∧ _
+  refine ⟨?_,?_,?_⟩
+  · field_simp
+    linarith only [h1]
+  · field_simp
+    linarith only [h2]
+  · apply sub_eq_zero.mp
+    apply mul_left_cancel₀ hp.ne'
+    rw [cost_difference,mul_zero]
+    apply mul_eq_zero_of_right
+    change imbalance s r*(1-z/(1+z))^2 - imbalance r s*(z/(1+z))^2 = 0
+    field_simp
+    linarith only [he]
+
+end LinkChoice
+
+section LinkOptimum
+
+variable {a : ContrastRatio}
+
+theorem crossing_min (s r : Link a) (h : imbalance s r < a.p^2*imbalance r s)
+    (g : imbalance r s < a.p^2*imbalance s r) (t : ℝ) (ht : t ≠ crossing s r) :
+    linkPeak s r (crossing s r) < linkPeak s r t := by
+  obtain ⟨hl,hr,eq⟩ := crossing_data s r h g
+  rcases lt_or_gt_of_ne ht with h1|h1
+  · rw [linkPeak,← eq,max_self]
+    exact lt_of_lt_of_le (mul_lt_mul_of_pos_left (gain_fall (ratio_pos a) hl h1)
+      (height_pos s)) (le_max_left _ _)
+  · rw [linkPeak,eq,max_self]
+    exact lt_of_lt_of_le (mul_lt_mul_of_pos_left
+      (gain_fall (ratio_pos a) hr (sub_lt_sub_left h1 1)) (height_pos r)) (le_max_right _ _)
+
+theorem reflect_peak (s r : Link a) (t : ℝ) : linkPeak s r t = linkPeak r s (1-t) := by
+  rw [linkPeak,linkPeak,sub_sub_cancel,max_comm]
+
+theorem unique_link_choice (s r : Link a) (t : ℝ) (ht : t ≠ linkChoice s r) :
+    linkPeak s r (linkChoice s r) < linkPeak s r t := by
+  by_cases h : a.p^2*imbalance r s ≤ imbalance s r
+  · rw [linkChoice,ite_eq_left h] at ht ⊢
+    exact isolated_min s r h t ht
+  by_cases g : a.p^2*imbalance s r ≤ imbalance r s
+  · rw [linkChoice,ite_eq_right h,ite_eq_left g] at ht ⊢
+    rw [reflect_peak,sub_sub_cancel,reflect_peak s r t]
+    exact isolated_min r s g (1-t) (by intro he; apply ht; linarith only [he])
+  · rw [linkChoice,ite_eq_right h,ite_eq_right g] at ht ⊢
+    exact crossing_min s r (lt_of_not_ge h) (lt_of_not_ge g) t ht
+
+/-- The piecewise formula uniquely minimizes the condition number over all real weights. -/
+theorem optimal_links (s r : Link a) :
+    ∃ c, TopMode twinJump (leftLinks s) (rightLinks r) (linkChoice s r) c ∧
+    ∀ t b, TopMode twinJump (leftLinks s) (rightLinks r) t b →
+      c ≤ b ∧ (c = b ↔ t = linkChoice s r) := by
+  refine ⟨_,link_spectrum s r (linkChoice s r),?_⟩
+  intro t b hb
+  rw [← (link_spectrum s r t).unique hb]
+  by_cases h : t = linkChoice s r
+  · subst t
+    simp
+  · have hlt := unique_link_choice s r t h
+    exact ⟨hlt.le,iff_of_false hlt.ne h⟩
+
+end LinkOptimum
+
 end DualPrimal
 
 open Lean Elab Command
@@ -3453,3 +3952,14 @@ run_cmd do
 #print axioms DualPrimal.minimax_matrices
 #print axioms DualPrimal.twin_deluxe
 #print axioms DualPrimal.twin_common_deluxe
+
+#print axioms DualPrimal.proportional_spectra
+#print axioms DualPrimal.reciprocal_spectrum
+#print axioms DualPrimal.completion_invariant
+#print axioms DualPrimal.fixed_observation
+#print axioms DualPrimal.link_spectrum
+#print axioms DualPrimal.link_deluxe
+#print axioms DualPrimal.equal_link_gap
+#print axioms DualPrimal.middle_example
+#print axioms DualPrimal.unique_link_choice
+#print axioms DualPrimal.optimal_links
