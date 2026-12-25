@@ -3878,6 +3878,141 @@ theorem optimal_links (s r : Link a) :
 
 end LinkOptimum
 
+section TwoWeights
+
+def partA (x y z : ℝ) :=
+  (x^2+y^2)/2 - x*y/2 - 2*z*(x+y) + 14*z^2
+
+def partB (x y z : ℝ) :=
+  (x^2+y^2)/2 + x*y/2 + 2*z*(x+y) + 14*z^2
+
+def jointMin (x y : ℝ) := (17*(x^2+y^2)-8*x*y)/112
+
+def diagCost (s t x y : ℝ) :=
+  partA (s*x) (t*y) 0 + partB (s*x-x) (t*y-y) 0
+
+theorem parts_definite (x y z : ℝ) (h : x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) :
+    0 < partA x y z ∧ 0 < partB x y z := by
+  have hx : 0 < (x+y)^2 + (x-y)^2 + z^2 := by
+    rcases h with h|h|h
+    · nlinarith [sq_pos_of_ne_zero h,sq_nonneg y,sq_nonneg z]
+    · nlinarith [sq_pos_of_ne_zero h,sq_nonneg x,sq_nonneg z]
+    · nlinarith [sq_pos_of_ne_zero h,sq_nonneg x,sq_nonneg y]
+  unfold partA partB
+  constructor
+  · nlinarith [sq_nonneg (2*(x+y)-24*z),sq_nonneg (x-y),sq_nonneg z]
+  · nlinarith [sq_nonneg (2*(x+y)+24*z),sq_nonneg (x-y),sq_nonneg z,sq_nonneg (x+y)]
+
+theorem jointMin_pos (x y : ℝ) (h : x ≠ 0 ∨ y ≠ 0) : 0 < jointMin x y := by
+  unfold jointMin
+  rcases h with h|h
+  · nlinarith [sq_pos_of_ne_zero h,sq_nonneg (x-y),sq_nonneg y]
+  · nlinarith [sq_pos_of_ne_zero h,sq_nonneg (x-y),sq_nonneg x]
+
+theorem jointMin_split (x y u v z : ℝ) :
+    partA u v z + partB (u-x) (v-y) z =
+    jointMin x y + (u-x/2-y/4)^2 + (v-y/2-x/4)^2 + 28*(z-(x+y)/28)^2 := by
+  unfold partA partB jointMin
+  ring
+
+theorem jointMin_least (x y : ℝ) :
+    IsLeast {c | ∃ u v z, partA u v z + partB (u-x) (v-y) z = c} (jointMin x y) := by
+  constructor
+  · refine ⟨x/2+y/4,y/2+x/4,(x+y)/28,?_⟩
+    rw [jointMin_split]
+    ring
+  · rintro c ⟨u,v,z,rfl⟩
+    rw [jointMin_split]
+    nlinarith [sq_nonneg (u-x/2-y/4),sq_nonneg (v-y/2-x/4),sq_nonneg (z-(x+y)/28)]
+
+theorem diagCost_formula (s t x y : ℝ) :
+    diagCost s t x y = 3/16*(x^2+y^2) + (s*x-x/2-y/4)^2 + (t*y-y/2-x/4)^2 := by
+  unfold diagCost
+  rw [jointMin_split]
+  unfold jointMin
+  ring
+
+def DiagonalBound (s t c : ℝ) : Prop :=
+  ∀ x y, diagCost s t x y ≤ c * jointMin x y
+
+def DirectionalBound (c : ℝ) : Prop :=
+  ∃ x y, (x ≠ 0 ∨ y ≠ 0) ∧ ∀ s t, c * jointMin x y ≤ diagCost s t x y
+
+theorem all_active (x y : ℝ) :
+    diagCost (5/8) (5/8) x y = 7/4 * jointMin x y := by
+  rw [diagCost_formula]
+  unfold jointMin
+  ring
+
+theorem mix_identity (s t : ℝ) :
+    3*diagCost s t 1 1 + diagCost s t 1 (-1) =
+    60/32 + 4*((s-5/8)^2+(t-5/8)^2) := by
+  rw [diagCost_formula,diagCost_formula]
+  ring
+
+theorem mix_lower {s t c : ℝ} (h : DiagonalBound s t c) :
+    7/4 + 56/15*((s-5/8)^2+(t-5/8)^2) ≤ c := by
+  have a := h 1 1
+  have b := h 1 (-1)
+  unfold jointMin at a b
+  linarith [mix_identity s t]
+
+theorem fixed_pair_minimum :
+    IsLeast {c | ∃ s t, DiagonalBound s t c} (7/4) ∧
+    ∀ s t, DiagonalBound s t (7/4) → s = 5/8 ∧ t = 5/8 := by
+  constructor
+  · constructor
+    · exact ⟨5/8,5/8,fun x y => (all_active x y).le⟩
+    · rintro c ⟨s,t,h⟩
+      nlinarith [mix_lower h,sq_nonneg (s-5/8),sq_nonneg (t-5/8)]
+  · intro s t h
+    have m := mix_lower h
+    constructor
+    · by_contra hs
+      nlinarith [sq_pos_of_ne_zero (sub_ne_zero.mpr hs),sq_nonneg (t-5/8)]
+    · by_contra ht
+      nlinarith [sq_pos_of_ne_zero (sub_ne_zero.mpr ht),sq_nonneg (s-5/8)]
+
+theorem tailor_pair (x y : ℝ) :
+    ∃ s t, diagCost s t x y ≤ 28/17 * jointMin x y := by
+  by_cases hx : x = 0
+  · refine ⟨1/2,1/2,?_⟩
+    rw [diagCost_formula,hx]
+    unfold jointMin
+    exact le_of_eq (by ring)
+  by_cases hy : y = 0
+  · refine ⟨1/2,1/2,?_⟩
+    rw [diagCost_formula,hy]
+    unfold jointMin
+    exact le_of_eq (by ring)
+  refine ⟨(x/2+y/4)/x,(y/2+x/4)/y,?_⟩
+  rw [diagCost_formula,div_mul_cancel₀ _ hx,div_mul_cancel₀ _ hy]
+  unfold jointMin
+  nlinarith [sq_nonneg (x-y),sq_nonneg x,sq_nonneg y]
+
+theorem single_test_maximum :
+    IsGreatest {c | DirectionalBound c} (28/17) := by
+  constructor
+  · refine ⟨1,0,Or.inl one_ne_zero,?_⟩
+    intro s t
+    rw [diagCost_formula]
+    unfold jointMin
+    nlinarith [sq_nonneg (s-1/2)]
+  · rintro c ⟨x,y,h,g⟩
+    obtain ⟨s,t,ht⟩ := tailor_pair x y
+    exact le_of_mul_le_mul_right ((g s t).trans ht) (jointMin_pos x y h)
+
+theorem two_weight_gap :
+    IsLeast {c | ∃ s t, DiagonalBound s t c} (7/4) ∧
+    IsGreatest {c | DirectionalBound c} (28/17) ∧
+    ∀ c b, DirectionalBound c → (∃ s t, DiagonalBound s t b) → c < b := by
+  refine ⟨fixed_pair_minimum.1,single_test_maximum,?_⟩
+  intro c b hc hb
+  exact lt_of_le_of_lt (single_test_maximum.2 hc)
+    (lt_of_lt_of_le (by norm_num) (fixed_pair_minimum.1.2 hb))
+
+end TwoWeights
+
 end DualPrimal
 
 open Lean Elab Command
@@ -3963,3 +4098,9 @@ run_cmd do
 #print axioms DualPrimal.middle_example
 #print axioms DualPrimal.unique_link_choice
 #print axioms DualPrimal.optimal_links
+
+#print axioms DualPrimal.parts_definite
+#print axioms DualPrimal.jointMin_least
+#print axioms DualPrimal.fixed_pair_minimum
+#print axioms DualPrimal.single_test_maximum
+#print axioms DualPrimal.two_weight_gap

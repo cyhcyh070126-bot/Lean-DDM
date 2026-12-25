@@ -289,3 +289,15 @@ Each row links to its Lean statement. Inputs are direct uses of other named theo
 | [`reflect_peak`](DualPrimal.lean#L3850) | — |
 | [`unique_link_choice`](DualPrimal.lean#L3853) | [`isolated_min`](DualPrimal.lean#L3782) · [`crossing_min`](DualPrimal.lean#L3838) · [`reflect_peak`](DualPrimal.lean#L3850) |
 | [`optimal_links`](DualPrimal.lean#L3866) | [`link_spectrum`](DualPrimal.lean#L3685) · [`unique_link_choice`](DualPrimal.lean#L3853) |
+| [`parts_definite`](DualPrimal.lean#L3894) | — |
+| [`jointMin_pos`](DualPrimal.lean#L3906) | — |
+| [`jointMin_split`](DualPrimal.lean#L3912) | — |
+| [`jointMin_least`](DualPrimal.lean#L3918) | [`jointMin_split`](DualPrimal.lean#L3912) |
+| [`diagCost_formula`](DualPrimal.lean#L3928) | [`jointMin_split`](DualPrimal.lean#L3912) |
+| [`all_active`](DualPrimal.lean#L3941) | [`diagCost_formula`](DualPrimal.lean#L3928) |
+| [`mix_identity`](DualPrimal.lean#L3947) | [`diagCost_formula`](DualPrimal.lean#L3928) |
+| [`mix_lower`](DualPrimal.lean#L3953) | [`mix_identity`](DualPrimal.lean#L3947) |
+| [`fixed_pair_minimum`](DualPrimal.lean#L3960) | [`all_active`](DualPrimal.lean#L3941) · [`mix_lower`](DualPrimal.lean#L3953) |
+| [`tailor_pair`](DualPrimal.lean#L3976) | [`diagCost_formula`](DualPrimal.lean#L3928) |
+| [`single_test_maximum`](DualPrimal.lean#L3993) | [`jointMin_pos`](DualPrimal.lean#L3906) · [`diagCost_formula`](DualPrimal.lean#L3928) · [`tailor_pair`](DualPrimal.lean#L3976) |
+| [`two_weight_gap`](DualPrimal.lean#L4005) | [`fixed_pair_minimum`](DualPrimal.lean#L3960) · [`single_test_maximum`](DualPrimal.lean#L3993) |

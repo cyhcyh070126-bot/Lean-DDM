@@ -22,9 +22,15 @@ def inventory(code, graph):
             name = prefix + text.split()[1]
             named[name] = line
     records = {r["declaration"]: r for r in csv.DictReader(io.StringIO(graph))}
-    assert len(named) == 285 and named.keys() <= records.keys()
+    assert len(named) == 297 and named.keys() <= records.keys()
     edges = {k: set(records[k]["body_inputs"].split()) & named.keys() for k in named}
     for target, required in {
+        "two_weight_gap": ("fixed_pair_minimum","single_test_maximum"),
+        "fixed_pair_minimum": ("all_active","mix_lower"),
+        "mix_lower": ("mix_identity",),
+        "single_test_maximum": ("tailor_pair","jointMin_pos"),
+        "tailor_pair": ("diagCost_formula",),
+        "diagCost_formula": ("jointMin_split",),
         "optimal_links": ("link_spectrum","unique_link_choice"),
         "unique_link_choice": ("isolated_min","reflect_peak","crossing_min"),
         "crossing_min": ("crossing_data","gain_fall"),

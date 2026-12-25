@@ -221,3 +221,19 @@ p^2U\le V &: \quad t=1/(p+1).
 ```
 
 If neither test holds, use $z=\sqrt{U/V}$ and $t=z/(1+z)$. The formula also covers $p=1$. The two endpoint choices then agree. The proof compares with every real weight.
+
+## Two diagonal weights and two test directions
+
+Let the first two trace coordinates be dual and the third primal. Use the symmetric matrices with $S=A+B=\mathrm{diag}(1,1,28)$ and
+
+```math
+B=\begin{pmatrix}
+1/2&1/4&1\\
+1/4&1/2&1\\
+1&1&14
+\end{pmatrix}.
+```
+
+Complete the square separately to check definiteness. For jump $d=(x,y,0)$ minimize $A[u]+B[u-d]$ in all three coordinates. The minimizing vector is $S^{-1}Bd$. Write $J$ for its energy. The complementary cost for a correction $W=\mathrm{diag}(s,t)$ on the two dual coordinates is $Q=A[Wd]+B[Wd-d]$. Take $s,t$ in the whole real plane. The problem is to compare choosing a diagonal once for every jump with choosing one after observing a jump.
+
+At $(5/8,5/8)$ the cost equals $7J/4$ identically. Mix the two unnormalized tests $(1,1)$ and $(1,-1)$ with coefficients three and one. In the weighted sum of $Q-7J/4$, the linear terms cancel. The remaining term is four times the sum of the squared deviations of the weights. This yields a unique fixed optimum. On either coordinate axis a separate optimization gives $28/17$. Away from the axes one can fit $Wd$ to the first two coordinates of $Bd$, giving at most $21/13$. The axis case sets the reverse value. Since $28/17<7/4$, no single real direction witnesses the fixed optimum. These are exact statements about the two quadratic forms. The transfer to the preconditioned action uses the earlier complementary projection argument.
