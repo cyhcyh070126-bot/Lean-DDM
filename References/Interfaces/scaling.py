@@ -960,6 +960,17 @@ BLOCKTEST_COLUMNS = ("test dimension blocks x y angle_fraction diagonal off_diag
 
 def blocktest_study():
     """Compare trace-free fits to one direction and to coordinate blocks."""
+    from decimal import Decimal, ROUND_HALF_EVEN
+    from mpmath import mp
+
+    # The platform atan2 can change the last published decimal. Round the
+    # angle directly from a high-precision value, without binary64 conversion.
+    def fraction_of_pi(y,x,precision):
+        with mp.workdps(precision):
+            value = mp.atan2(y,x)/mp.pi
+            return format(Decimal(str(value)).quantize(
+                Decimal("1e-15"),rounding=ROUND_HALF_EVEN),"f")
+
     # Normalize (x,y) by dividing by sqrt(q). Both matrix entries stay
     # rational, and the residual test can use the original integer vector.
     for i in range(401):
@@ -969,7 +980,8 @@ def blocktest_study():
         s,t = Fraction(x*x-y*y,q),Fraction(2*x*y,q)
         assert s*x+t*y == x and t*x-s*y == y
         assert s*s+t*t == 1
-        angle = np.arctan2(y,x)/np.pi
+        angle = fraction_of_pi(y,x,60)
+        assert angle == fraction_of_pi(y,x,90)
         yield "direction",2,1,x,y,angle,s,t,1,0
 
     def fit(W):
