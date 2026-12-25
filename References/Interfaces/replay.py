@@ -22,9 +22,18 @@ def inventory(code, graph):
             name = prefix + text.split()[1]
             named[name] = line
     records = {r["declaration"]: r for r in csv.DictReader(io.StringIO(graph))}
-    assert len(named) == 623 and named.keys() <= records.keys()
+    assert len(named) == 655 and named.keys() <= records.keys()
     edges = {k: set(records[k]["body_inputs"].split()) & named.keys() for k in named}
     for target, required in {
+        "reference_curvature_sharp": ("reference_curvature_spectrum","reference_curvature_ray"),
+        "reference_curvature_spectrum": ("reference_curvature_lower","phase_spectrum"),
+        "reference_curvature_lower": ("reference_curvature_component",),
+        "reference_curvature_component": ("reference_curvature_test",),
+        "reflection_minimax_gap": ("reflection_space","reflection_target","reflection_per_jump","reflection_fixed_floor"),
+        "trace_two_blocks": ("trace_fixed","trace_full","trace_fewer"),
+        "trace_fixed": ("trace_axis","trace_diagonal","trace_identity"),
+        "trace_fewer": ("trace_axis","trace_annihilator"),
+        "trace_full": ("trace_identity","trace_diagonal"),
         "phase_physical_extrema": ("phase_two_sharp_bounds","phase_best_spectrum","phase_peak_greatest"),
         "phase_best_spectrum": ("phase_spectrum_iff","phase_fixed_least","phase_fixed_unique"),
         "phase_two_sharp_bounds": ("phase_physical_core","phase_relative_three","phase_open_iff"),

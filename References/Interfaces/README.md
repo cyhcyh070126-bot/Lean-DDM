@@ -2,6 +2,8 @@
 
 [Vertex BDDC on reflected meshes](Mesh.md) · [Lean statements](DualPrimal.lean) · [Proof dependencies](Proofs.md) · [Plate pair](interfaces.pdf?raw=1) · [Exact calculations](check.py) · [Source comparison](#source-comparison)
 
+[Simultaneous tests](BlockTests.md) use one matrix for several inputs. For a real symmetric traceless approximation to the identity, a full coordinate frame is necessary in the sense that every smaller collection admits an exact fit. The [positive-tilt calculation](Phases.md#sharp-curvature-at-the-reference-stiffness) gives the best quadratic term in the reference BDDC model.
+
 [Scalar and matrix averaging](Contrast.md) extends the proportional example to heterogeneous materials, an exact stationary jump and a lower bound on the performance of scalar rules using only diagonal blocks. [Source comparisons](ScalingSources.md) · [Vector plates](scaling.pdf?raw=1)
 
 [Bounded diagonal averaging](Bounded.md) gives the exact transition from a fixed preconditioner to a fit chosen after observing the jump. The [near-axis calculation](Bounded.md#directions-near-an-axis) explains how the cost of restricting the fit can vanish on every fixed ray while its supremum stays positive. The final [peak calculation](Bounded.md#peak-location-at-finite-width) determines two terms in the displacement of the maximizer.

@@ -355,6 +355,66 @@ The step [stays in the box](DualPrimal.lean#L8977). The difference between the p
 
 **A second point of contact.** Take $\tau=208/9$, $b=3/10$ and $a=1$. Then $z=2/3$, $e=-7/47$ and $T=26/141$. Besides the minimum at $d=0$, the bound is attained at $d=7/24$, where $(s,t)=(3/8,2/3)$. The [greatest eigenvalue](DualPrimal.lean#L9091) there is $65/32$ and its increase is $91/864$. The [481 displacements](contact.csv) follow the path $s=z-d$, $t=z$. Panel (b) resolves the difference on $0\le d\le 2/5$.
 
+## Sharp curvature at the reference stiffness
+
+The finite contact argument uses negative tilt. At $\tau=28$ the tilt is positive. Here $b=4/17$, $m=7/17$, $z=1/2$ and $e=7/23$. For $a>1/2$, the [largest quadratic coefficient](DualPrimal.lean#L9189) with the sharp linear term fixed is
+
+```math
+\begin{aligned}
+ T_{\ast}
+    &=m\,\frac{z^2+e^2}{\Delta}
+      =\frac{5075}{36501},\\[8pt]
+ \kappa(s,t)
+    &\ge\frac74+\frac7{23}d+T_{\ast}d^2 .
+\end{aligned}
+```
+
+The [inequality is strict](DualPrimal.lean#L9179) at every positive distance. The coefficient exceeds $7/69$, the one obtained by keeping the original test direction fixed, by a factor of $725/529$.
+
+**A moving direction.** Suppose the first coordinate realizes $d$. If $s=z+d$, the axis $(1,0)$ suffices. For $s=z-d$ use the jump $(z+ed,1)$. Put $q=T_{\ast}/m$ and evaluate both forms on that jump. Direct [expansion](DualPrimal.lean#L9122) gives
+
+```math
+\begin{aligned}
+ &Q_{s,t} - \left(\frac{17}4+\frac{17}{23}d+qd^2\right)D_b\\[7pt]
+ &= (t-z-ed)^2\\[5pt]
+ &\qquad+\frac{112d^3(10577d+15318)}{19309029}.
+\end{aligned}
+```
+
+The last term is positive for $d>0$. [Exchanging coordinates](DualPrimal.lean#L9146) covers the case in which the second offset moves farther.
+
+**Sharpness.** Take the ray $(s,t)=(z-d,z+ed)$ for $0<d\le\min(1/2,a-z)$. For a general jump put $u=x-zy$. After subtracting the same multiple of $D_b$, the residual equals
+
+```math
+\begin{aligned}
+ &-\frac{40}{23}du^2
+ +\frac{24176}{36501}d^2u^2\\[6pt]
+ &\qquad +\frac{9992}{12167}d^2uy .
+\end{aligned}
+```
+
+Use $2duy\le u^2+d^2y^2$ and $D_b\ge(13/17)y^2$ to bound this expression [from above](DualPrimal.lean#L9159) by $17d^3D_b/13$. Returning to the assembled eigenvalue gives
+
+```math
+\begin{aligned}
+ K(d)&=\frac{\kappa(s,t)-7/4-(7/23)d}{d^2},\\[8pt]
+ 0&<K(d)-T_{\ast}\le\frac7{13}d .
+\end{aligned}
+```
+
+A larger coefficient would violate this inequality at sufficiently small positive $d$.
+
+<p align="center">
+  <a href="tilt.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/tilt-mobile.svg">
+      <img src="tilt.svg" width="1080" alt="The curvature ratio tends to 5075/36501 from above. The gap on the tangent ray is bounded by a linear function of the displacement.">
+    </picture>
+  </a>
+</p>
+
+**Curvature on the tangent ray.** Both panels use $h=1/4$. Panel (a) compares the curvature ratio $K(d)$ with the fixed-direction and moving-direction lower bounds. The open circle marks its limit at zero. Panel (b) resolves the excess over the sharp coefficient down to $d=2^{-40}$. The [436 rows](tilt.csv) include the limiting value. The numerical calculation rationalizes the root of the two-dimensional pencil to avoid subtracting nearly equal eigenvalues.
+
 ## Reproduction
 
 The [Lean file](DualPrimal.lean) contains the two local forms, the assembled operator, the order of optimization, the limiting arguments and the growth bounds. The [direct dependencies](Proofs.md) come from the proof terms. With the pinned Lean environment and Python dependencies in the [repository instructions](../../README.md#reproduce-the-results), run the following from the repository root.

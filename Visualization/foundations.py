@@ -527,6 +527,50 @@ ROUTES = [
          "A positive step with equality excludes every larger quadratic coefficient."),
         ("DualPrimal.growth_curvature_anchor", "Recover the exact spectrum", "65/32 at d = 7/24",
          "The increase in the top eigenvalue is 91/864.")]),
+
+    ("BDDC · Quadratic growth at positive tilt", [
+        ("DualPrimal.reference_curvature_test", "Move the test direction", "x = 1/2 + 7d/23",
+         "The error separates into a square and a positive cubic remainder."),
+        ("DualPrimal.reference_curvature_component", "Control one coordinate", "q = 12325/36501",
+         "An axis test covers a positive change and a moving test covers a negative change."),
+        ("DualPrimal.reference_curvature_lower", "Select the larger change", "d = max(|s−1/2|, |t−1/2|)",
+         "The estimate is symmetric in the two coordinate offsets."),
+        ("DualPrimal.reference_curvature_spectrum", "Return to physical units", "T = 5075/36501",
+         "At every positive distance the largest eigenvalue strictly exceeds the quadratic bound."),
+        ("DualPrimal.reference_curvature_sharp", "Prove the largest coefficient", "a > 1/2",
+         "Arbitrarily small admissible steps on the tangent ray exclude any larger coefficient.")]),
+
+    ("Matrix approximation · Fitting a real direction", [
+        ("DualPrimal.reflection_scalar_fit", "Interpolate the input", "s = x²−y², t = 2xy",
+         "A symmetric traceless map fixes the chosen real unit vector."),
+        ("DualPrimal.reflection_per_jump", "Minimize the Euclidean residual", "min = 0",
+         "The map can be chosen separately for each input."),
+        ("DualPrimal.reflection_minimax_gap", "Compare the two orders", "0 < 1",
+         "Fixing one map before taking the worst residual gives one instead.")]),
+
+    ("Matrix approximation · A common real operator", [
+        ("DualPrimal.reflection_axis_mean", "Average the squared residuals", "1 + s² + t²",
+         "Two coordinate directions test the same real symmetric map."),
+        ("DualPrimal.reflection_fixed_floor", "Bound the worst direction", "max ≥ 1",
+         "Only the zero map can attain the lower bound."),
+        ("DualPrimal.reflection_minimax_gap", "Attain both extrema", "max min = 0, min max = 1",
+         "The target identity lies outside the two-dimensional approximation space.")]),
+
+    ("Matrix approximation · Insufficient test blocks", [
+        ("DualPrimal.trace_annihilator", "Choose a common normal", "R = n vvᵀ / ‖v‖²",
+         "A nonzero kernel vector gives a symmetric residual of trace n that annihilates all inputs."),
+        ("DualPrimal.trace_fewer", "Fit fewer than n vectors", "1 ≤ r < n",
+         "Every test permits a fit with zero squared loss."),
+        ("DualPrimal.trace_two_blocks", "Test two copies in dimension three", "0 < 1",
+         "The fitted loss vanishes, although the optimal fixed ceiling is one.")]),
+
+    ("Matrix approximation · Full coordinate test", [
+        ("DualPrimal.trace_diagonal", "Sum the diagonal squares", "‖R‖²F ≥ n",
+         "The trace constraint gives a lower bound on the sum of all squared entries."),
+        ("DualPrimal.trace_full", "Normalize the coordinate vectors", "r = n",
+         "The coordinate test forces unit loss and the identity residual attains it."),
+        ("DualPrimal.trace_two_blocks", "Compare two and three tests", "n = 3",
+         "The third independent block detects the gap missed by every pair.")]),
 ]
 
 

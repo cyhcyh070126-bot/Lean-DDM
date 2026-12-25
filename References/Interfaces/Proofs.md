@@ -627,3 +627,35 @@ Each row links to its Lean statement. Inputs are direct uses of other named theo
 | [`growth_curvature_sharp`](DualPrimal.lean#L9053) | [`first_small`](DualPrimal.lean#L6259) · [`phase_balanced`](DualPrimal.lean#L6553) · [`primalCoupling_range`](DualPrimal.lean#L6766) · [`phase_spectrum_iff`](DualPrimal.lean#L6975) · [`primalCoupling_two_fifths`](DualPrimal.lean#L6991) · [`growth_step_admissible`](DualPrimal.lean#L8977) · [`growth_step_optimal`](DualPrimal.lean#L9008) · [`growth_spectral_quadratic`](DualPrimal.lean#L9032) |
 | [`growth_curvature_example`](DualPrimal.lean#L9082) | [`phase_scale_criterion`](DualPrimal.lean#L6738) |
 | [`growth_curvature_anchor`](DualPrimal.lean#L9091) | [`phase_spectrum_iff`](DualPrimal.lean#L6975) · [`growth_step_optimal`](DualPrimal.lean#L9008) · [`growth_curvature_sharp`](DualPrimal.lean#L9053) · [`growth_curvature_example`](DualPrimal.lean#L9082) |
+| [`reference_curvature_test`](DualPrimal.lean#L9122) | — |
+| [`reference_curvature_component`](DualPrimal.lean#L9129) | [`phase_den_pos`](DualPrimal.lean#L6243) · [`reference_curvature_test`](DualPrimal.lean#L9122) |
+| [`reference_curvature_lower`](DualPrimal.lean#L9146) | [`reference_curvature_component`](DualPrimal.lean#L9129) |
+| [`reference_curvature_ray`](DualPrimal.lean#L9159) | — |
+| [`reference_curvature_data`](DualPrimal.lean#L9172) | [`phase_reference`](DualPrimal.lean#L6747) · [`primalCoupling_anchors`](DualPrimal.lean#L6779) |
+| [`reference_curvature_spectrum`](DualPrimal.lean#L9179) | [`primalCoupling_anchors`](DualPrimal.lean#L6779) · [`phase_spectrum`](DualPrimal.lean#L6955) · [`reference_curvature_lower`](DualPrimal.lean#L9146) |
+| [`reference_curvature_sharp`](DualPrimal.lean#L9189) | [`phase_spectrum`](DualPrimal.lean#L6955) · [`growth_lower`](DualPrimal.lean#L8478) · [`growth_ray`](DualPrimal.lean#L8508) · [`growth_reference`](DualPrimal.lean#L8582) · [`reference_curvature_ray`](DualPrimal.lean#L9159) · [`reference_curvature_data`](DualPrimal.lean#L9172) · [`reference_curvature_spectrum`](DualPrimal.lean#L9179) |
+| [`reflection_injective`](DualPrimal.lean#L9241) | — |
+| [`reflection_span`](DualPrimal.lean#L9246) | — |
+| [`reflection_independent`](DualPrimal.lean#L9251) | [`reflection_injective`](DualPrimal.lean#L9241) · [`reflection_span`](DualPrimal.lean#L9246) |
+| [`reflection_space`](DualPrimal.lean#L9259) | [`reflection_injective`](DualPrimal.lean#L9241) · [`reflection_span`](DualPrimal.lean#L9246) |
+| [`reflection_symmetric`](DualPrimal.lean#L9275) | — |
+| [`reflection_target`](DualPrimal.lean#L9282) | — |
+| [`reflection_norm`](DualPrimal.lean#L9296) | — |
+| [`reflection_circle_compact`](DualPrimal.lean#L9304) | — |
+| [`reflection_euclidean`](DualPrimal.lean#L9315) | — |
+| [`reflection_scalar_fit`](DualPrimal.lean#L9319) | — |
+| [`reflection_per_jump`](DualPrimal.lean#L9327) | [`reflection_scalar_fit`](DualPrimal.lean#L9319) |
+| [`reflection_worst_exists`](DualPrimal.lean#L9335) | [`reflection_circle_compact`](DualPrimal.lean#L9304) |
+| [`reflection_axis_mean`](DualPrimal.lean#L9346) | [`reflection_euclidean`](DualPrimal.lean#L9315) |
+| [`reflection_fixed_floor`](DualPrimal.lean#L9354) | [`reflection_axis_mean`](DualPrimal.lean#L9346) |
+| [`reflection_zero_worst`](DualPrimal.lean#L9376) | — |
+| [`reflection_unique_best`](DualPrimal.lean#L9386) | [`reflection_fixed_floor`](DualPrimal.lean#L9354) · [`reflection_zero_worst`](DualPrimal.lean#L9376) |
+| [`reflection_minimax_gap`](DualPrimal.lean#L9398) | [`reflection_space`](DualPrimal.lean#L9259) · [`reflection_target`](DualPrimal.lean#L9282) · [`reflection_per_jump`](DualPrimal.lean#L9327) · [`reflection_fixed_floor`](DualPrimal.lean#L9354) · [`reflection_zero_worst`](DualPrimal.lean#L9376) |
+| [`trace_annihilator`](DualPrimal.lean#L9432) | — |
+| [`trace_identity`](DualPrimal.lean#L9457) | — |
+| [`trace_diagonal`](DualPrimal.lean#L9464) | — |
+| [`trace_axis`](DualPrimal.lean#L9478) | — |
+| [`trace_fixed`](DualPrimal.lean#L9482) | [`trace_identity`](DualPrimal.lean#L9457) · [`trace_diagonal`](DualPrimal.lean#L9464) · [`trace_axis`](DualPrimal.lean#L9478) |
+| [`trace_fewer`](DualPrimal.lean#L9495) | [`trace_annihilator`](DualPrimal.lean#L9432) · [`trace_axis`](DualPrimal.lean#L9478) |
+| [`trace_full`](DualPrimal.lean#L9505) | [`trace_identity`](DualPrimal.lean#L9457) · [`trace_diagonal`](DualPrimal.lean#L9464) |
+| [`trace_two_blocks`](DualPrimal.lean#L9524) | [`trace_fixed`](DualPrimal.lean#L9482) · [`trace_fewer`](DualPrimal.lean#L9495) · [`trace_full`](DualPrimal.lean#L9505) |

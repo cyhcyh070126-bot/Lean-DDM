@@ -737,10 +737,80 @@ def contact(data):
     return fig
 
 
+def tilt(data):
+    fig,(a,b) = axes(["Curvature along the ray","Approach to the sharp limit"])
+    fig.set_size_inches(12,5.52)
+    for panel in (a,b):
+        pos = panel.get_position()
+        panel.set_position([pos.x0,.265,pos.width,.590])
+        panel.set_xlabel("Offset distance")
+    a.set(xlim=(-.013,.513),ylim=(.094,.17),ylabel="Curvature ratio",
+          xticks=[0,.1,.2,.3,.4,.5],yticks=[.10,.12,.14,.16])
+    b.set_xscale("log")
+    b.set_yscale("log")
+    b.set(xlim=(4e-13,1.),ylim=(1e-14,1.),ylabel="Excess over the sharp limit",
+          xticks=[1e-12,1e-9,1e-6,1e-3,1],xticklabels=["10⁻¹²","10⁻⁹","10⁻⁶","10⁻³","1"],
+          yticks=[1e-14,1e-10,1e-6,1e-2],yticklabels=["10⁻¹⁴","10⁻¹⁰","10⁻⁶","10⁻²"])
+    b.xaxis.set_minor_locator(NullLocator())
+    b.yaxis.set_minor_locator(NullLocator())
+    d,ratio,witness,sharp,delta,upper = np.array(series(data["tilt"]),float).T
+    a.plot(d,witness,color=PURPLE,lw=2.15,ls="-.")
+    a.plot(d,sharp,color=TEAL,lw=2.1,ls="--")
+    a.plot(d,ratio,color=BLUE,lw=2.3)
+    a.plot([0],[sharp[0]],"o",ms=7,mfc="white",mec=BLUE,mew=1.6,zorder=4)
+    label(a,0,sharp[0],"5075/36501",65,-33)
+    label(a,.36,witness[0],"7/69",0,24)
+    label(a,.5,ratio[-1],f"{ratio[-1]:.5f}",-36,-29)
+    b.plot(d[1:],delta[1:],color=INK,lw=2.2)
+    b.plot(d[1:],upper[1:],color=RED,lw=2.,ls="--")
+    chosen = np.isin(d,[2.**(-i) for i in (40,32,24,16,8,1)])
+    b.plot(d[chosen],delta[chosen],"o",ms=6.2,mfc=INK,mec="white",mew=.85)
+    key(fig,[Line2D([],[],color=BLUE,lw=2.3,label="Curvature ratio"),
+             Line2D([],[],color=TEAL,lw=2.1,ls="--",label="Sharp bound"),
+             Line2D([],[],color=PURPLE,lw=2.15,ls="-.",label="Fixed jump"),
+             Line2D([],[],color=INK,lw=2.2,marker="o",ms=5.5,label="Excess"),
+             Line2D([],[],color=RED,lw=2.,ls="--",label="Upper bound")])
+    return fig
+
+
+def blocktest(data):
+    fig,(a,b) = axes(["One test direction","Worst fitted squared loss"])
+    fig.set_size_inches(12,5.52)
+    for panel in (a,b):
+        pos = panel.get_position()
+        panel.set_position([pos.x0,.265,pos.width,.590])
+    a.set(xlim=(-.025,1.025),ylim=(-1.12,1.12),ylabel="Matrix entry",
+          xlabel="Direction angle",xticks=[0,.25,.5,.75,1],
+          xticklabels=["0","0.25","0.50","0.75","1"],yticks=[-1,-.5,0,.5,1])
+    b.set(xlim=(.45,8.55),ylim=(.45,8.55),ylabel="Dimension",
+          xlabel="Number of test vectors",xticks=range(1,9),yticks=range(1,9))
+    b.grid(False)
+    table = series(data["blocktest"])
+    direction = [row for row in table if row[0] == "direction"]
+    angle,s,t = np.array([[float(Fraction(x)) for x in row[5:8]] for row in direction]).T
+    a.plot(angle,s,color=BLUE,lw=2.25)
+    a.plot(angle,t,color=RED,ls="--",lw=2.15)
+    a.plot(angle[::100],s[::100],"o",ms=6.8,mfc=BLUE,mec="white",mew=.85)
+    a.plot(angle[::100],t[::100],"s",ms=6.5,mfc=RED,mec="white",mew=.85)
+    colors = ("#d9eeea","#f5d2a7")
+    for row in table:
+        if row[0] == "coordinates":
+            n,r,loss = map(int,(row[1],row[2],row[-1]))
+            b.add_patch(Rectangle((r-.475,n-.475),.95,.95,fc=colors[loss],ec="none"))
+            b.text(r,n,str(loss),ha="center",va="center",fontsize=14.5)
+    b.add_patch(Rectangle((.52,2.52),2.96,.96,fill=False,ec=INK,lw=1.4))
+    label(b,3.48,3,"Three vectors required",92,0)
+    key(fig,[Line2D([],[],color=BLUE,lw=2.25,marker="o",ms=6.8,label="First diagonal entry"),
+             Line2D([],[],color=RED,lw=2.15,ls="--",marker="s",ms=6.5,label="Off-diagonal entry"),
+             Patch(fc=colors[0],ec="none",label="Exact fit"),
+             Patch(fc=colors[1],ec="none",label="Unit loss")])
+    return fig
+
+
 PLATES = (("envelope",envelope), ("patches",patches), ("saddle",saddle),
           ("conductance",conductance), ("blocks",blocks), ("price",price), ("deluxe",deluxe), ("links",links), ("gap",gap),
           ("bounded",bounded), ("excess",excess), ("layer",layer), ("finite",finite),
-          ("phase",phase), ("primal",primal), ("fan",fan), ("mixed",mixed), ("sharp",sharp), ("contact",contact))
+          ("phase",phase), ("primal",primal), ("fan",fan), ("mixed",mixed), ("sharp",sharp), ("contact",contact), ("tilt",tilt), ("blocktest",blocktest))
 
 
 def main():
@@ -755,7 +825,7 @@ def main():
     plt.rcParams.update({"axes.labelweight":"bold", "mathtext.fontset":"stix"})
     files = ["scaling.py", "draw_scaling.py", "scaling.pdf", *(k+".csv" for k in data)]
     with PdfPages(HERE/"scaling.pdf",metadata={"CreationDate":None,"ModDate":None,
-                  "Title":"Scalar weights and primal coupling in BDDC"}) as book:
+                  "Title":"BDDC weights and simultaneous matrix tests"}) as book:
         for stem, make in PLATES:
             fig = make(data)
             for t in fig.texts:

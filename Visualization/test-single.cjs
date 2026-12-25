@@ -41,9 +41,9 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       }
       ok.equal(moved.size,labels.length);
       await p.locator('#companions').click();
-      ok.equal(await p.locator('#results button').count(),861);
+      ok.equal(await p.locator('#results button').count(),893);
       await p.locator('#query').fill('DualPrimal.');
-      ok.equal(await p.locator('#results button').count(),623);
+      ok.equal(await p.locator('#results button').count(),655);
       for (const [term,source,body] of [
         ['DualPrimal.finite_peak_characterization','Interfaces/DualPrimal.lean#L6035','profileStationary'],
         ['DualPrimal.finite_peak_moves','Interfaces/DualPrimal.lean#L6138','profileMaximizer'],
@@ -54,6 +54,10 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
         ['DualPrimal.reference_envelope_interval','Interfaces/DualPrimal.lean#L8394','143/150'],
         ['DualPrimal.physical_peak_values','Interfaces/DualPrimal.lean#L8894','physicalSlope'],
         ['DualPrimal.growth_curvature_anchor','Interfaces/DualPrimal.lean#L9091','91/864'],
+        ['DualPrimal.reference_curvature_sharp','Interfaces/DualPrimal.lean#L9189','5075/36501'],
+        ['DualPrimal.reflection_minimax_gap','Interfaces/DualPrimal.lean#L9398','reflectionPlane'],
+        ['DualPrimal.trace_two_blocks','Interfaces/DualPrimal.lean#L9524','blockGuarantees'],
+        ['DualPrimal.trace_full','Interfaces/DualPrimal.lean#L9505','blockGuarantees'],
         ['DualPrimal.bounded_thresholds','Interfaces/DualPrimal.lean#L4734','fittedWindow'],
         ['DualPrimal.bounded_bddc','Interfaces/DualPrimal.lean#L5001','cornerSpectrum'],
         ['DualPrimal.sharp_excess','Interfaces/DualPrimal.lean#L5560','IsLUB'],
@@ -100,7 +104,7 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       await p.locator('#close').click();
       await p.locator('#reset').click();
       ok.deepEqual(await inspect(),front);
-      await p.locator('#find').click();ok.equal(await p.locator('#results button').count(),3210);
+      await p.locator('#find').click();ok.equal(await p.locator('#results button').count(),3242);
       await p.locator('#query').fill('DDM.Schur.condensation');
       await p.getByText('DDM.Schur.condensation',{exact:true}).first().click();
       await p.locator('#more').click();ok((await p.locator('#results button').count())>1);
@@ -120,7 +124,7 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       ok(await p.locator('dialog').isVisible());ok.equal(errors.length,0);
       const tested=await p.evaluate(()=>records.every(j=>D.snippets[j]&&D.decl[j][2]>0));
       ok(tested);
-      console.log(width,'passed rotation, 30 moving captions and their hit areas, search, filter, drag, tip and all 3210 excerpts.');
+      console.log(width,'passed rotation, 30 moving captions and their hit areas, search, filter, drag, tip and all 3242 excerpts.');
       await p.close();
     }
   }finally{await b.close()}

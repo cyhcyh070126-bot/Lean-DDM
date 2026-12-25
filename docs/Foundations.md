@@ -2,7 +2,7 @@
 
 [The model](../README.md#the-model) · [3D explorer](../Visualization/explorer.html?raw=1) · [Historical sources](../References/Classical.md) · [More proof paths](../Supplements/Atlas/Paths.md)
 
-## 50 routes through the proofs
+## 55 routes through the proofs
 
 In the downloaded explorer, choose **Follow a proof** and use the numbered steps. Each step after the first uses the preceding declaration in its Lean body. Other hypotheses and dependencies still enter at every step. The links below open the actual source lines.
 
@@ -490,6 +490,48 @@ In the downloaded explorer, choose **Follow a proof** and use the numbered steps
 | 3 | [`DualPrimal.growth_curvature_sharp`](../References/Interfaces/DualPrimal.lean#L9053) | **Fix the linear term.** T = mz²/Δ<br>A positive step with equality excludes every larger quadratic coefficient. |
 | 4 | [`DualPrimal.growth_curvature_anchor`](../References/Interfaces/DualPrimal.lean#L9091) | **Recover the exact spectrum.** 65/32 at d = 7/24<br>The increase in the top eigenvalue is 91/864. |
 
+### 51. BDDC · Quadratic growth at positive tilt
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.reference_curvature_test`](../References/Interfaces/DualPrimal.lean#L9122) | **Move the test direction.** x = 1/2 + 7d/23<br>The error separates into a square and a positive cubic remainder. |
+| 2 | [`DualPrimal.reference_curvature_component`](../References/Interfaces/DualPrimal.lean#L9129) | **Control one coordinate.** q = 12325/36501<br>An axis test covers a positive change and a moving test covers a negative change. |
+| 3 | [`DualPrimal.reference_curvature_lower`](../References/Interfaces/DualPrimal.lean#L9146) | **Select the larger change.** d = max(\|s−1/2\|, \|t−1/2\|)<br>The estimate is symmetric in the two coordinate offsets. |
+| 4 | [`DualPrimal.reference_curvature_spectrum`](../References/Interfaces/DualPrimal.lean#L9179) | **Return to physical units.** T = 5075/36501<br>At every positive distance the largest eigenvalue strictly exceeds the quadratic bound. |
+| 5 | [`DualPrimal.reference_curvature_sharp`](../References/Interfaces/DualPrimal.lean#L9189) | **Prove the largest coefficient.** a > 1/2<br>Arbitrarily small admissible steps on the tangent ray exclude any larger coefficient. |
+
+### 52. Matrix approximation · Fitting a real direction
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.reflection_scalar_fit`](../References/Interfaces/DualPrimal.lean#L9319) | **Interpolate the input.** s = x²−y², t = 2xy<br>A symmetric traceless map fixes the chosen real unit vector. |
+| 2 | [`DualPrimal.reflection_per_jump`](../References/Interfaces/DualPrimal.lean#L9327) | **Minimize the Euclidean residual.** min = 0<br>The map can be chosen separately for each input. |
+| 3 | [`DualPrimal.reflection_minimax_gap`](../References/Interfaces/DualPrimal.lean#L9398) | **Compare the two orders.** 0 < 1<br>Fixing one map before taking the worst residual gives one instead. |
+
+### 53. Matrix approximation · A common real operator
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.reflection_axis_mean`](../References/Interfaces/DualPrimal.lean#L9346) | **Average the squared residuals.** 1 + s² + t²<br>Two coordinate directions test the same real symmetric map. |
+| 2 | [`DualPrimal.reflection_fixed_floor`](../References/Interfaces/DualPrimal.lean#L9354) | **Bound the worst direction.** max ≥ 1<br>Only the zero map can attain the lower bound. |
+| 3 | [`DualPrimal.reflection_minimax_gap`](../References/Interfaces/DualPrimal.lean#L9398) | **Attain both extrema.** max min = 0, min max = 1<br>The target identity lies outside the two-dimensional approximation space. |
+
+### 54. Matrix approximation · Insufficient test blocks
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.trace_annihilator`](../References/Interfaces/DualPrimal.lean#L9432) | **Choose a common normal.** R = n vvᵀ / ‖v‖²<br>A nonzero kernel vector gives a symmetric residual of trace n that annihilates all inputs. |
+| 2 | [`DualPrimal.trace_fewer`](../References/Interfaces/DualPrimal.lean#L9495) | **Fit fewer than n vectors.** 1 ≤ r < n<br>Every test permits a fit with zero squared loss. |
+| 3 | [`DualPrimal.trace_two_blocks`](../References/Interfaces/DualPrimal.lean#L9524) | **Test two copies in dimension three.** 0 < 1<br>The fitted loss vanishes, although the optimal fixed ceiling is one. |
+
+### 55. Matrix approximation · Full coordinate test
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.trace_diagonal`](../References/Interfaces/DualPrimal.lean#L9464) | **Sum the diagonal squares.** ‖R‖²F ≥ n<br>The trace constraint gives a lower bound on the sum of all squared entries. |
+| 2 | [`DualPrimal.trace_full`](../References/Interfaces/DualPrimal.lean#L9505) | **Normalize the coordinate vectors.** r = n<br>The coordinate test forces unit loss and the identity residual attains it. |
+| 3 | [`DualPrimal.trace_two_blocks`](../References/Interfaces/DualPrimal.lean#L9524) | **Compare two and three tests.** n = 3<br>The third independent block detects the gap missed by every pair. |
+
 ## Root modules
 
 The combined export has 24 modules with no incoming reference from a different project module. Both declaration types and proof bodies count. Imports alone do not create an edge. For example, `DDM.Maximum` imports `DDM.Poisson`, but its exported declarations do not refer to any declaration in that module.
@@ -514,7 +556,7 @@ A root may use Mathlib, Lean primitives and earlier results within the same file
 | `ReactionForms` | Positive forms for reaction measurements | [`DDM.Probes.Pos.cauchy`](../Supplements/Probes/ReactionForms.lean#L56) | 15 | 37 |
 | `HybridNewton` | Local nonlinear corrections | [`DDM.HybridNewton.correction`](../Supplements/SolverBridge/HybridNewton.lean#L29) | 8 | 0 |
 | `Ref.WeightedRows` | Positive comparison weights | [`WeightedRows.scaling`](../References/WeightedRows.lean#L38) | 4 | 5 |
-| `Ref.DualPrimal` | BDDC weights and primal coupling | [`DualPrimal.spectral_obstruction`](../References/Interfaces/DualPrimal.lean#L2934) | 623 | 0 |
+| `Ref.DualPrimal` | BDDC weights and primal coupling | [`DualPrimal.spectral_obstruction`](../References/Interfaces/DualPrimal.lean#L2934) | 655 | 0 |
 | `Ref.ColumnCut` | Optimal cuts on nonlinear grids | [`ColumnCut.grounded_cut`](../References/Columns/ColumnCut.lean#L443) | 71 | 0 |
 | `Ref.OptimalCut` | Optimal cut for a pair of parallel updates | [`OptimalCut.optimal`](../References/OptimalCut.lean#L212) | 23 | 0 |
 | `Ref.TwoPass` | Parallel interface products | [`TwoPass.radius`](../References/TwoPass.lean#L56) | 8 | 1 |

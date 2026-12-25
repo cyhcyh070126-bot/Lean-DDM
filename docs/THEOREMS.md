@@ -1,5 +1,17 @@
 # Theorem register
 
+## Test directions and matrix approximation
+
+| Hypotheses | Statement | Formal result |
+|---|---|---|
+| Reference trace pair, $\tau=28$, $h>1/8$, linear coefficient $7/23$ | The greatest quadratic coefficient in offset distance is $5075/36501$. | [Sharpness](../References/Interfaces/DualPrimal.lean#L9189) and [strict growth](../References/Interfaces/DualPrimal.lean#L9179) |
+| Real symmetric traceless plane, target $I_2$ | The Euclidean extrema are zero for a fit to one input and one for a fixed operator. | [Plane](../References/Interfaces/DualPrimal.lean#L9398) |
+| Real symmetric residual of trace $n$, positive dimensions $n,r$ | The smallest fixed ceiling for normalized blocks is one. | [Fixed operators](../References/Interfaces/DualPrimal.lean#L9482) |
+| Same space, $1\le r<n$ | Every input admits a residual with zero loss. | [Annihilator](../References/Interfaces/DualPrimal.lean#L9432) and [optimal guarantee](../References/Interfaces/DualPrimal.lean#L9495) |
+| Same space, $r=n$ | The normalized coordinate frame forces unit squared loss. | [Full frame](../References/Interfaces/DualPrimal.lean#L9505) and [three dimensions](../References/Interfaces/DualPrimal.lean#L9524) |
+
+[Details of the residual substitution](../References/Interfaces/BlockTests.md#one-approximation-for-several-vectors) · [Source comparison](../References/Interfaces/ScalingSources.md#two-real-tests-in-matrix-approximation)
+
 ## Scalar and matrix weights for BDDC
 
 [Source comparison](../References/Interfaces/ScalingSources.md) · [Blueprint](Blueprint/Contrast.md) · [All interface theorems](../References/Interfaces/Proofs.md)

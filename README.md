@@ -12,6 +12,8 @@ In the [two-weight example](#bounded-diagonal-weights), fitting the weights sepa
 
 Varying the [stiffness of the common primal coordinate](#primal-stiffness-and-diagonal-averaging) gives a sharp ratio of $8-4\sqrt3$ between the two optima in this matrix family. The [worst direction](#direction-selection-near-a-tie) can change discontinuously. A [two-jump test](#two-tests-for-a-fixed-operator) recovers the fixed optimum. A separate [growth estimate](#sensitivity-of-the-condition-number) bounds the error in each weight using the excess condition number.
 
+**Testing a fixed operator.** How many input vectors can detect its worst error? In a [real symmetric matrix family](#how-many-test-vectors-are-necessary), any collection of fewer than $n$ vectors in dimension $n$ admits a perfect fit, yet the best fixed operator has error **1**. This gives counterexamples to two general statements on spectral approximation. The [proofs and sources](References/Interfaces/BlockTests.md) specify the matrix spaces and the order of optimization.
+
 For overlapping subdomains, the [reconstruction criterion](#optimal-reconstruction-after-two-parallel-updates) determines where to join the local fields after two parallel exchanges. On a heterogeneous grid, allowing the cut to vary by row reduces the worst normalized error by **15.17%** relative to the best straight cut.
 
 In a [Poisson test](#learned-and-exact-reactions-on-the-same-mesh) with a learned subdomain reaction, two runs reached relative displacement increments below $10^{-8}$ at step 27. The relative force imbalance was **5.45%** when the solver used every prediction. Checking each prediction against a finite element reaction reduced it to $1.40\times10^{-8}$.
@@ -28,7 +30,7 @@ In a [Poisson test](#learned-and-exact-reactions-on-the-same-mesh) with a learne
     </picture>
   </a>
 </p>
-<p align="center"><em>Dependencies among 218 Lean modules. The dark path runs from Schur elimination to acceleration with previous interface updates. The 3,210 small points mark declarations with known source locations.</em></p>
+<p align="center"><em>Dependencies among 218 Lean modules. The dark path runs from Schur elimination to acceleration with previous interface updates. The 3,242 small points mark declarations with known source locations.</em></p>
 
 <p align="center">
   <a href="Visualization/proof-graph.html?raw=1"><strong>Interactive graph</strong></a> &nbsp;·&nbsp;
@@ -38,7 +40,7 @@ In a [Poisson test](#learned-and-exact-reactions-on-the-same-mesh) with a learne
   <a href="docs/FIGURES.md">All figures</a>
 </p>
 
-The [figure book](docs/FigureBook.pdf?raw=1) contains 90 plates with links to the underlying calculations. Plates 12–14 compare trace and field errors, plates 15–22 compare FE reconstructions, and plates 58–64 show optimal cuts on graded chains and nonlinear grids. Plates 65–66 test graph connectivity and interface spectra. Plates 67–71 follow vertex BDDC from element assembly to the error at each interface node. Plates 72–80 compare scalar and matrix weights on heterogeneous grids, grounded networks and a pair of positive definite trace matrices. Plates 81–84 trace the two thresholds, the near-axis error and the finite-width peak. Plates 85–90 show the effect of primal stiffness, selection of worst directions, two-jump tests and sharp bounds on the condition number.
+The [figure book](docs/FigureBook.pdf?raw=1) contains 92 plates with links to the underlying calculations. Plates 12–14 compare trace and field errors, plates 15–22 compare FE reconstructions, and plates 58–64 show optimal cuts on graded chains and nonlinear grids. Plates 65–66 test graph connectivity and interface spectra. Plates 67–71 follow vertex BDDC from element assembly to the error at each interface node. Plates 72–80 compare scalar and matrix weights on heterogeneous grids, grounded networks and a pair of positive definite trace matrices. Plates 81–84 trace the two thresholds, the near-axis error and the finite-width peak. Plates 85–90 show the effect of primal stiffness, selection of worst directions, two-jump tests and sharp bounds on the condition number. Plates 91–92 show a sharp curvature limit and the number of test inputs required in a matrix approximation problem.
 
 <a id="the-model"></a>
 <a id="what-is-proved"></a>
@@ -492,7 +494,7 @@ Set $g(0)=c(0)=0$. For $h\ge1$ the uniform estimate includes the axis.
 
 The horizontal axes use logarithmic spacing. The plot shows the first 321 of [513 sampled half-widths](References/Interfaces/finite.csv), through $h=32$. At $h=256$, $s_h\approx0.03066969$, compared with a limit of $0.03063725$. The [finite scaled shift](References/Interfaces/DualPrimal.lean#L6183) always exceeds its limit. These constants describe the specified trace matrices.
 
-[Derivation and numerical checks](References/Interfaces/Bounded.md#peak-location-at-finite-width) · [Nineteen vector figures](References/Interfaces/scaling.pdf?raw=1) · [Source comparisons](References/Interfaces/ScalingSources.md)
+[Derivation and numerical checks](References/Interfaces/Bounded.md#peak-location-at-finite-width) · [Twenty-one vector figures](References/Interfaces/scaling.pdf?raw=1) · [Source comparisons](References/Interfaces/ScalingSources.md)
 
 ## Primal stiffness and diagonal averaging
 
@@ -570,7 +572,7 @@ This [choice of coupling](References/Interfaces/DualPrimal.lean#L7416) holds the
 
 ### Two tests for a fixed operator
 
-A single jump can underestimate the fixed optimum. Testing one common pair of weights on [a mixture](References/Interfaces/DualPrimal.lean#L8082) of [at most two jumps](References/Interfaces/DualPrimal.lean#L8141) recovers it. In the strict region [two independent directions are necessary](References/Interfaces/DualPrimal.lean#L8047).
+A single jump can underestimate the fixed optimum. Testing one common pair of weights on [a mixture](References/Interfaces/DualPrimal.lean#L8082) of [at most two jumps](References/Interfaces/DualPrimal.lean#L8141) recovers it. In the strict region [two independent real directions are necessary](References/Interfaces/DualPrimal.lean#L8047).
 
 At $\tau=28$ and $h=1/4$, normalize the energy of each jump by its own minimum input energy. Assign probability $p$ to $(1,1)$ and $1-p$ to $(1,-1)$. After minimizing over both weights the [mean quotient](References/Interfaces/DualPrimal.lean#L8241) is
 
@@ -625,7 +627,67 @@ The [linear coefficient](References/Interfaces/DualPrimal.lean#L8539) cannot be 
 
 **Sharp quadratic growth at finite displacement.** Set $\tau=208/9$ and $h=1/4$. Decrease one offset from $2/3$ and keep the other fixed. The [quadratic coefficient](References/Interfaces/DualPrimal.lean#L9091) $26/141$ is optimal with $S$ fixed. At $d=7/24$, the increase in condition number is exactly $91/864$. Panel (b) magnifies the difference between the measured and predicted increases. The two contacts are included in the [481 displacements](References/Interfaces/contact.csv).
 
-[Proofs and formulas](References/Interfaces/Phases.md) · [Source comparisons](References/Interfaces/ScalingSources.md#sharp-growth-of-the-fixed-quotient) · [Nineteen vector plates](References/Interfaces/scaling.pdf?raw=1)
+**Sharp quadratic growth at vanishing displacement.** The [reference problem](References/Interfaces/Phases.md#sharp-curvature-at-the-reference-stiffness) has $\tau=28$. Let $d$ be the larger absolute change in the offsets from $s=t=1/2$. For $h>1/8$, the [best quadratic coefficient](References/Interfaces/DualPrimal.lean#L9189) with linear coefficient $7/23$ fixed is
+
+```math
+\begin{aligned}
+ \kappa(s,t)&\ge\frac74+\frac7{23}d+T_{\ast}d^2,\\[8pt]
+ T_{\ast}&=\frac{5075}{36501}.
+\end{aligned}
+```
+
+A [test direction that varies with the displacement](References/Interfaces/DualPrimal.lean#L9122) improves the earlier coefficient $7/69$ by 37.05%. This time [equality requires](References/Interfaces/DualPrimal.lean#L9179) $d=0$.
+
+<p align="center">
+  <a href="References/Interfaces/tilt.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/tilt-mobile.svg">
+      <img src="References/Interfaces/tilt.svg" width="1080" alt="The curvature ratio tends to 5075/36501 from above. The gap on the tangent ray is bounded by a linear function of the displacement.">
+    </picture>
+  </a>
+</p>
+
+**Approach to the sharp coefficient.** Take $h=1/4$ and $(s,t)=(1/2-d,1/2+7d/23)$. Subtract $7/4+(7/23)d$ from the condition number and divide by $d^2$. The open circle in (a) marks the limit. Panel (b) shows the positive excess over this limit and its [upper bound](References/Interfaces/DualPrimal.lean#L9159) $7d/13$. The [numerical data](References/Interfaces/tilt.csv) resolve distances down to $2^{-40}$.
+
+[Proofs and formulas](References/Interfaces/Phases.md) · [Source comparisons](References/Interfaces/ScalingSources.md#sharp-growth-of-the-fixed-quotient) · [Twenty-one vector plates](References/Interfaces/scaling.pdf?raw=1)
+
+## How many test vectors are necessary?
+
+Two jumps suffice for the two-dimensional interface above. To see how the number depends on the space, consider a real symmetric approximation $X$ to the identity subject to $\mathrm{tr}(X)=0$. For $r$ inputs $w_j$ with total squared norm one, write
+
+```math
+ F_r(X,w)=\sum_{j=1}^r\|(I-X)w_j\|_2^2 .
+```
+
+The fitted test chooses one matrix for all $r$ inputs after seeing them. The fixed test uses the same matrix for every possible collection. In dimension $n$ the [two orders of optimization](References/Interfaces/BlockTests.md) give
+
+```math
+\begin{aligned}
+ \max_w\min_X F_r(X,w)
+    &=\begin{cases}
+       0,&1\le r<n,\\[4pt]
+       1,&r=n,
+      \end{cases}\\[10pt]
+ \min_X\max_w F_r(X,w)&=1\qquad(r\ge1).
+\end{aligned}
+```
+
+For $r<n$, [choose a unit vector](References/Interfaces/DualPrimal.lean#L9432) $v$ perpendicular to all inputs. The residual $I-X=nvv^\top$ vanishes on each input. The [normalized coordinate frame](References/Interfaces/DualPrimal.lean#L9505) forces a squared loss of at least one. The zero approximation attains this bound.
+
+<p align="center">
+  <a href="References/Interfaces/blocktest.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/blocktest-mobile.svg">
+      <img src="References/Interfaces/blocktest.svg" width="1080" alt="Separate fits follow a circle in the coefficient plane. For dimension n, the matrix of optimal losses first reaches one at n inputs.">
+    </picture>
+  </a>
+</p>
+
+**Exact fits and fixed operators.** In (a) the input is $(\cos\theta,\sin\theta)$ and the horizontal coordinate is $\theta/\pi$. The two entries $\cos(2\theta)$ and $\sin(2\theta)$ determine a matrix that fixes this input. In (b) the [36 cases](References/Interfaces/blocktest.csv) use normalized coordinate vectors. The highlighted row shows why two vectors can miss the entire fixed error in dimension three.
+
+In [dimension two with one input](References/Interfaces/DualPrimal.lean#L9398), the approximation space has dimension two. The resulting values 0 and 1 contradict the general real-matrix equality proposed in [Conjecture 23](https://depositonce.tu-berlin.de/bitstreams/f1c1a6dd-068c-40e8-a7dd-19bf270155bd/download#page=23) of Faber, Liesen and Tichý (2026). The matrix pair appears in [Ambrozie, Kuzma and Müller, Example 3.1](https://www.imar.ro/~purice/Inst/2013/CAmbrozie/proc10184.pdf#page=7). In [dimension three with two inputs](References/Interfaces/DualPrimal.lean#L9524), the same gap contradicts the unrestricted two-copy equality in [Theorem 24, equation (4.3)](https://depositonce.tu-berlin.de/bitstreams/f1c1a6dd-068c-40e8-a7dd-19bf270155bd/download#page=24). Taking square roots preserves both values. These examples concern arbitrary matrix approximation spaces. The polynomial spaces used by GMRES have additional structure.
+
+[Proof and assumptions](References/Interfaces/BlockTests.md) · [Comparison with the published statements](References/Interfaces/ScalingSources.md#two-real-tests-in-matrix-approximation)
 
 ## Spectra of BDDC and FETI-DP
 
@@ -1223,13 +1285,13 @@ The [coverage review](docs/Coverage.md) separates the statements checked in Lean
 
 The [classical theory](References/Classical.md) begins with [Schwarz's alternating construction (1870)](https://www.e-rara.ch/download/pdf/29398852.pdf#page=11). [Lions (1988)](https://www.ddm.org/DD01/On_the_Schwarz_Alternating_Method._I.pdf#page=5) relates boundary exchange to orthogonal projections. The subspace proofs draw on [Xu (1992)](https://www.cs.jhu.edu/~misha/ReadingSeminar/Papers/Xu1992.pdf#page=7) and [Xu and Zikatanov (2002)](https://geodesic.mathdoc.fr/articles/10.1090/S0894-0347-02-00398-3/). The interface formulation follows the block elimination approach in [Toselli and Widlund (2005)](https://link.springer.com/book/10.1007/b137868).
 
-The [literature survey](docs/LiteratureSurvey.md) and [passage comparisons](References/ClaimAudit.md) distinguish the hypotheses in each source from those used in Lean. The [BDDC source register](References/Interfaces/ScalingSources.md) compares 88 passages from 66 PDF editions. Topics include adaptive face eigenproblems, jump-dependent weights, spectral approximation, weak sharp minima and regularization at a vanishing component.
+The [literature survey](docs/LiteratureSurvey.md) and [passage comparisons](References/ClaimAudit.md) distinguish the hypotheses in each source from those used in Lean. The [BDDC source register](References/Interfaces/ScalingSources.md) compares 93 passages from 69 PDF editions. Topics include adaptive face eigenproblems, jump-dependent weights, spectral approximation, weak sharp minima and regularization at a vanishing component.
 
-The [joint graph](Visualization/README.md#reading-the-graph) contains 7,223 declarations in 218 modules, including [24 root modules](docs/Foundations.md#root-modules). Its 32,228 direct references between distinct declarations give 752 directed pairs of distinct modules. Of the [3,210 source locations](Visualization/README.md#counting-the-theorem-points), 3,196 are explicit theorem declarations, 13 are projections of proof fields and one is an instance.
+The [joint graph](Visualization/README.md#reading-the-graph) contains 7,282 declarations in 218 modules, including [24 root modules](docs/Foundations.md#root-modules). Its 32,415 direct references between distinct declarations give 752 directed pairs of distinct modules. Of the [3,242 source locations](Visualization/README.md#counting-the-theorem-points), 3,228 are explicit theorem declarations, 13 are projections of proof fields and one is an instance.
 
-The [full explorer](Visualization/explorer.html?raw=1) distinguishes references in types from references in proofs. The [50 step-by-step proofs](docs/Foundations.md) and [90 proof paths](Supplements/Atlas/Paths.md) give shorter routes through the graph.
+The [full explorer](Visualization/explorer.html?raw=1) distinguishes references in types from references in proofs. The [55 step-by-step proofs](docs/Foundations.md) and [90 proof paths](Supplements/Atlas/Paths.md) give shorter routes through the graph.
 
-The [companion index](References/ProofIndex.md#how-to-read-the-evidence) classifies 167 theorems by their relation to the literature. Together with [71 results on grounded patches and column cuts](References/Columns/Proofs.md) and [623 on projections and vertex BDDC](References/Interfaces/Proofs.md), these give 861 entries in the companion search.
+The [companion index](References/ProofIndex.md#how-to-read-the-evidence) classifies 167 theorems by their relation to the literature. Together with [71 results on grounded patches and column cuts](References/Columns/Proofs.md) and [655 on interface and matrix spectra](References/Interfaces/Proofs.md), these give 893 entries in the companion search.
 
 The [edition notes](docs/LiteratureSurvey.md#editions-and-online-access) document source versions and access limits. The [historical cross-check](References/Archive/README.md) records gaps in the bibliography. The [theory guide](docs/ROADMAP.md) identifies the geometric and algebraic assumptions for each application.
 

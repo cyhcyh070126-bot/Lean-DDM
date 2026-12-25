@@ -908,6 +908,101 @@ def contact_study():
             yield tuple(f"{value:.18f}" for value in (d,excess,bound,slack))
 
 
+TILT_COLUMNS = "distance curvature witness sharp remainder upper"
+
+
+def tilt_study():
+    """Resolve the second-order term on the positive-tilt ray."""
+    from decimal import Decimal as D, localcontext
+
+    pair = diagonal_pair()
+    direction = np.diag([-1.,7/23])/4
+    center = .625*np.eye(2)
+    R = pair.a@center+pair.b@(center-np.eye(2))
+    first = direction@R+R.T@direction
+    second = direction@(pair.a+pair.b)@direction
+    distances = {Fraction(i,800) for i in range(401)}
+    distances.update(Fraction(1,2**k) for k in range(1,41))
+    assert len(distances) == 436
+    # In physical units the secant eigenvalue is S+d*C. Substitution
+    # into its characteristic equation and division by d give
+    #   a*d*C^2 + (b-g*d)*C + h*d - b*T = 0.
+    # Solve directly for C-T. The positive root in rationalized form
+    # retains the small remainder even when d is near the grid origin.
+    with localcontext() as context:
+        context.prec = 80
+        S,T = D(7)/23,D(5075)/36501
+        witness = D(7)/69
+        a,b,g,h = 474513,365010,225998,7889
+        rho = g*T-a*T*T-h
+        assert rho > 0 and witness < T
+        for key in sorted(distances):
+            d = D(key.numerator)/key.denominator
+            m = b+(2*a*T-g)*d
+            assert m > 0
+            remainder = 2*rho*d/(m+(m*m+4*a*rho*d*d).sqrt())
+            curvature = T+remainder
+            upper = 7*d/13
+            assert (0 < remainder < upper) if d else (remainder == 0)
+            # Compare both spectra without forming a difference quotient.
+            # At zero, the curvature entry is the one-sided limit.
+            secant = eigvalsh(first+float(d)*second,pair.j)[-1]
+            assert abs(secant-float(S+d*curvature)) < 5e-14
+            W = center+float(d)*direction
+            check(pair.matrix_peak(W),1.75+float(d*(S+d*curvature)))
+            yield (format(d,"f"),*(f"{v:.28f}" for v in
+                                   (curvature,witness,T,remainder,upper)))
+
+
+BLOCKTEST_COLUMNS = ("test dimension blocks x y angle_fraction diagonal off_diagonal "
+                     "fixed_loss fitted_loss")
+
+
+def blocktest_study():
+    """Compare trace-free fits to one direction and to coordinate blocks."""
+    # Normalize (x,y) by dividing by sqrt(q). Both matrix entries stay
+    # rational, and the residual test can use the original integer vector.
+    for i in range(401):
+        x = 200-i
+        y = 200-abs(x)
+        q = x*x+y*y
+        s,t = Fraction(x*x-y*y,q),Fraction(2*x*y,q)
+        assert s*x+t*y == x and t*x-s*y == y
+        assert s*s+t*t == 1
+        angle = np.arctan2(y,x)/np.pi
+        yield "direction",2,1,x,y,angle,s,t,1,0
+
+    def fit(W):
+        # Global normalization does not affect an exact fit. Compute an
+        # orthogonal complement over the rationals, including repeated tests.
+        v = W.T.nullspace()[0]
+        R = W.rows*v*v.T/v.dot(v)
+        X = sp.eye(W.rows)-R
+        assert X == X.T and X.trace() == 0 and X*W == W
+
+    for n in range(1,9):
+        I = sp.eye(n)
+        for r in range(1,n+1):
+            W = I[:,:r]
+            assert W.norm()**2 == r
+            if r < n:
+                fit(W)
+                fit(W+sp.ones(n,r))
+            else:
+                # On W/sqrt(n), every symmetric trace-free matrix gives
+                # loss 1+||X||_F^2/n. Verify the identity symbolically.
+                X = sp.zeros(n)
+                for j in range(n):
+                    for k in range(j,n):
+                        X[j,k] = X[k,j] = sp.Symbol(f"x{j}_{k}",real=True)
+                X[n-1,n-1] -= X.trace()
+                assert X.trace() == 0
+                assert sp.expand(sum(v*v for v in I-X)-sum(v*v for v in X)) == n
+                if n > 1:
+                    fit(sp.ones(n,n))
+            yield "coordinates",n,r,"","","","","",1,int(r == n)
+
+
 def encode(header, rows, digits=8):
     stream = io.StringIO()
     writer = csv.writer(stream, lineterminator="\n")
@@ -941,6 +1036,8 @@ def tables():
         "mixed": encode(MIXED_COLUMNS, mixed_study(), digits=12),
         "sharp": encode(SHARP_COLUMNS, sharp_study(), digits=12),
         "contact": encode(CONTACT_COLUMNS, contact_study()),
+        "tilt": encode(TILT_COLUMNS, tilt_study()),
+        "blocktest": encode(BLOCKTEST_COLUMNS, blocktest_study(), digits=15),
         "links": encode("left right left_weight deluxe scalar relative", independent_links()),
         "corrections": encode("share left_weight deluxe scalar equal relative", matrix_checks()),
         "penalty": encode("contrast equal informed ratio", network_checks()),
@@ -965,6 +1062,8 @@ def verify(write=False):
     print("401 paired jump tests and 401 constrained fits to mixed jumps passed.")
     print("1,596 slope fits and 401 assembled tests along the sharp ray passed.")
     print("481 finite displacements and both quadratic contacts passed.")
+    print("436 positive-tilt samples, including the limiting curvature, passed.")
+    print("401 reflection fits, 36 block tests, 28 dense fits and seven repeated block fits passed.")
     print("1,681 link pairs, 81 coupling shares and 64 dense pairs with 192 matrix competitors passed.")
 
 

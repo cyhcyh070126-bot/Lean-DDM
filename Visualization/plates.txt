@@ -1,5 +1,5 @@
 # Proof maps
-docs/figures/proof-graph.png|The path from Schur elimination to history search|The graph contains 218 modules and 3,210 source locations. The dark path traces one chain of dependencies.|Visualization/README.md#reading-the-graph|docs/figures/proof-graph.pdf
+docs/figures/proof-graph.png|The path from Schur elimination to history search|The graph contains 218 modules and 3,242 source locations. The dark path traces one chain of dependencies.|Visualization/README.md#reading-the-graph|docs/figures/proof-graph.pdf
 Visualization/schwarz.svg|Schwarz methods and their dependencies|Large points represent modules. The fine branches group theorem locations by the module that contains them.|Visualization/README.md#counting-the-theorem-points
 Visualization/Website/atlas.svg|Imports in the original core|Each link records an import among the original 51 modules. This view gives the structure of that smaller library.|docs/GRAPH_SPEC.md
 References/Figures/weighted_proof.svg|Weighted Schwarz proof dependencies|The 19 theorems share 21 direct references. Each arrow points from a prerequisite to a proof that uses it.|References/Figures/README.md#a-route-through-the-proofs|References/Figures/weighted_proof.pdf
@@ -103,3 +103,7 @@ References/Interfaces/fan.svg|Selection of the worst jump|Each solid or dashed p
 References/Interfaces/mixed.svg|Two jumps with common weights|The mean at probability 13/20 forces a value of 7/4. For a single jump the largest fitted value is 28/17.|References/Interfaces/Phases.md#two-jumps-with-common-weights|References/Interfaces/scaling.pdf@17
 References/Interfaces/sharp.svg|Sensitivity to the averaging weights|One unit of offset is one quarter of a weight unit. At coupling 4/17 the sharp slope per unit offset is 7/23.|References/Interfaces/Phases.md#sensitivity-of-a-fixed-operator|References/Interfaces/scaling.pdf@18
 References/Interfaces/contact.svg|Equality in a quadratic estimate|The first offset decreases from 2/3 while the second stays fixed. Both the origin and the displacement 7/24 give equality.|References/Interfaces/Phases.md#contact-at-a-positive-displacement|References/Interfaces/scaling.pdf@19
+References/Interfaces/tilt.svg|Sharp curvature at positive tilt|The ratio approaches 5075/36501 as the offsets return to the optimum. Its excess is bounded by 7/13 times the distance.|References/Interfaces/Phases.md#sharp-curvature-at-the-reference-stiffness|References/Interfaces/scaling.pdf@20
+
+# Real matrix approximation
+References/Interfaces/blocktest.svg|How many test vectors are necessary?|The angle is divided by π. In dimension n, the normalized coordinate frame forces unit loss. Fewer vectors allow an exact fit.|References/Interfaces/BlockTests.md|References/Interfaces/scaling.pdf@21

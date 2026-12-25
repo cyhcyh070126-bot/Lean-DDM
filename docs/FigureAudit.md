@@ -2,11 +2,13 @@
 
 [Home](../README.md) · [Figure index](FIGURES.md) · [Methods and numerical results](Results.md) · [Proof coverage](ScientificReview.md)
 
-The [nineteen BDDC plates](../References/Interfaces/scaling.pdf?raw=1) use 21 grid pairs, two exact inclusion calculations, 81 conductances, nine pairs of networks, 81 coupling shares and 1,681 pairs of independent couplings. Plate 9 checks two diagonal weights on 1,681 pairs and 181 jump angles, including both axis directions. Run `python References/Interfaces/check_scaling.py --plates` to check the file digests, 27,645 SVG samples, cell assignments, numeric records, embedded Times and STIX fonts and panel alignment. The [matrix experiment](../References/Interfaces/scaling.py) independently checks peak and unit eigenvalues.
+The [twenty-one plates on BDDC and matrix tests](../References/Interfaces/scaling.pdf?raw=1) use 21 grid pairs, two exact inclusion calculations, 81 conductances, nine pairs of networks, 81 coupling shares and 1,681 pairs of independent couplings. Plate 9 checks two diagonal weights on 1,681 pairs and 181 jump angles, including both axis directions. Run `python References/Interfaces/check_scaling.py --plates` to check the file digests, 30,791 SVG samples, cell assignments, numeric records, embedded Times and STIX fonts and panel alignment. The [matrix experiment](../References/Interfaces/scaling.py) independently checks peak and unit eigenvalues.
 
 Plates 10–13 compare [1,089 pairs of optimal values](../References/Interfaces/bounded.csv), [546 samples of each excess curve](../References/Interfaces/excess.csv), [601 rescaled coordinates](../References/Interfaces/layer.csv) and [513 finite-width peaks](../References/Interfaces/finite.csv). The checks distinguish the value on an axis from the limit through positive ratios. For the last plate, the data extend to 256 and the drawing stops at 32. The stationary equation is tested independently of the displayed rounding. The formulas and the plotted quantities are defined in the [bounded-weight study](../References/Interfaces/Bounded.md).
 
-Plates 14–19 in the BDDC volume correspond to plates 85–90 in the [figure book](FIGURES.md). The [primal stiffness study](../References/Interfaces/Phases.md) has six tables.
+Plate 20 in the [interface volume](../References/Interfaces/scaling.pdf?raw=1) and plate 91 in the full book compare a rationalized eigenvalue calculation with the sharp quadratic coefficient at positive tilt. The [436 records](../References/Interfaces/tilt.csv) include the one-sided limit. Plate 21, also plate 92 in the full book, uses [401 planar directions and 36 block tests](../References/Interfaces/blocktest.csv). The check recovers each displayed zero and one. It also tests noncoordinate spans and repeated vectors. The diagonal records a worst fitted loss at full dimension. Dependent vectors can still give zero loss.
+
+Plates 14–19 in the BDDC volume correspond to plates 85–90 in the [figure book](FIGURES.md). These six [primal stiffness tables](../References/Interfaces/Phases.md) precede the positive-tilt calculation.
 
 | Quantity | Samples | Independent comparison |
 |---|---:|---|

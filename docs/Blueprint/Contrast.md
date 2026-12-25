@@ -352,3 +352,9 @@ For $0<b<2/5$ let $z$ be the first switch in offset units. Set $\Delta=1+z^2-2bz
 Write $b=2z/(4+z^2)$. The slope derivative has the opposite sign to a polynomial $P$. Prove strict increase of $P(z)/z$ for positive $z$ and isolate its zero between rational endpoints. Use divided differences to compare the slope at the zero with its value anywhere in the interval.
 
 For the quadratic coefficient hold the linear term fixed. Retain the squared term from the selected jump. When $e<0$, use the one-coordinate step $d=-e\Delta/[z(1-bz)]$. Check admissibility and factor the full slack as a multiple of $(x-zy)^2$. The zero at $(z,1)$ rules out every larger coefficient.
+
+## Sharp curvature and simultaneous tests
+
+For the [reference pair](../../References/Interfaces/Phases.md#sharp-curvature-at-the-reference-stiffness), keep the linear coefficient fixed at $7/23$. Choose the coordinate of largest displacement $d$. A positive change is detected on its coordinate axis. For a negative change, use the ratio $1/2+7d/23$ to obtain a square and a positive cubic remainder. The same moving ratio determines the tangent ray on which the coefficient $5075/36501$ cannot be increased.
+
+For [real matrix approximation](../../References/Interfaces/BlockTests.md), first compare the two orders of optimization on the real unit circle using the symmetric traceless generators. Then substitute the residual $R=I-X$ in dimension $n$. A kernel vector for the matrix of fewer than $n$ test rows gives a rank-one feasible residual annihilating every row. The trace constraint yields a lower bound on the sum of squared column lengths. The normalized coordinate frame forces unit loss and the identity residual attains it. This proves the block threshold directly in real coordinates.

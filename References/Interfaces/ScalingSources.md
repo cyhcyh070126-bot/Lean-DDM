@@ -200,6 +200,40 @@ The right side requires one pair of weights for the entire mixture. Restricting 
 
 These results explain why mixing jumps changes the optimization problem. The locations of the transitions depend on the entries of the trace matrices. None of the cited comparison results gives the transition parameters for this family.
 
+## Two real tests in matrix approximation
+
+A positive semidefinite moment on a two-dimensional jump space is a sum of at most two rank-one matrices. A two-dimensional **approximation space** imposes a different restriction. Its dimension counts the free coefficients of the approximant. The number of inputs needed to attain the fixed optimum can also depend on the dimension of the **input space**.
+
+The statements below refer to the cited journal edition of Faber, Liesen and Tichý. Theorem 20 corresponds to Theorem 18 in the 2025 preprint linked above. Conjecture 23 appears in the journal version. The doubled formula is Theorem 24 there and Theorem 21 on p. 20 of the first preprint.
+
+| Source and locator | Comparison |
+|---|---|
+| [Faber, Liesen and Tichý (2026), Theorem 20](https://depositonce.tu-berlin.de/bitstreams/f1c1a6dd-068c-40e8-a7dd-19bf270155bd/download#page=20) | The characterization on pp. 197–198 requires a single norming vector satisfying all the orthogonality conditions. A probability distribution on norming vectors can satisfy the averaged equations even when no individual vector does. |
+| [Faber, Liesen and Tichý (2026), Conjecture 23](https://depositonce.tu-berlin.de/bitstreams/f1c1a6dd-068c-40e8-a7dd-19bf270155bd/download#page=23) | The conjecture on p. 200 proposes equality for every two-dimensional real approximation space and every target outside it. The example below uses a real plane of symmetric matrices and the identity target. |
+| [Ambrozie, Kuzma and Müller (2010), Example 3.1](https://www.imar.ro/~purice/Inst/2013/CAmbrozie/proc10184.pdf#page=7) | The authors give both generators on p. 1727 and prove that their images of each nonzero vector span the plane. This proves the pointwise interpolation property used here. |
+| [Faber, Liesen and Tichý (2026), Theorem 24](https://depositonce.tu-berlin.de/bitstreams/f1c1a6dd-068c-40e8-a7dd-19bf270155bd/download#page=24) | The doubled problem in (4.3) on p. 201 uses a common approximant on two inputs. In the proof the passage from convex hull membership to a convex combination of two points needs additional justification. |
+| [Davidson, Marcoux and Radjavi (2008), Example 1.4](https://www.math.uwaterloo.ca/~krdavids/Preprints/DavMarRadTrans2.pdf#page=4) | On p. 4 of the authors’ manuscript, taking the annihilator of the identity matrix in dimension three gives the full complex traceless space. It can interpolate arbitrary values on two independent vectors. Our real symmetric example only requires interpolation of the identity. |
+
+**One input.** In Example 3.1 of Ambrozie, Kuzma and Müller the generators act by $A(x,y)=(x,-y)$ and $B(x,y)=(y,x)$. For a unit vector $(x,y)$ the choice $s=x^2-y^2$ and $t=2xy$ gives an exact fit to the identity by $sA+tB$. For fixed coefficients the mean squared residual on the two coordinate axes is $1+s^2+t^2$. The zero approximant attains the resulting lower bound. The [two extrema](DualPrimal.lean#L9398) in Euclidean norm are therefore zero and one, respectively, contradicting the proposed equality in Conjecture 23.
+
+**Two inputs.** In (4.3) the maximum is indexed by $v$ but both the normalization and the residual use $w$. We take $w$ to be the same unit vector in both places, as in the proof. Set $Y=I_3$ and take the five-dimensional space of real symmetric traceless matrices. Write $w=(u,v)$ with $\lVert u\rVert_2^2+\lVert v\rVert_2^2=1$. For any such pair, choose a unit vector $n$ perpendicular to both inputs. Then
+
+```math
+X=I_3-3nn^\top
+```
+
+belongs to this space and fixes both inputs. Conversely, for any fixed $X$ in the space, $R=I_3-X$ is symmetric of trace three. Hence
+
+```math
+\lVert I_2\otimes R\rVert_2
+=\lVert R\rVert_2
+\ge \frac{\mathrm{tr}(R)}{3}=1.
+```
+
+Equality holds at $X_\ast=0$. The [two-block calculation](DualPrimal.lean#L9524) gives zero and one for the squared norms, hence also for the norms in (4.3). This contradicts the unrestricted formula in the cited edition. Three input blocks suffice in this example.
+
+The rank obstruction also identifies the failing step in the convex hull argument. At $X_\ast=0$, a pair of vectors satisfying all the averaged orthogonality conditions would give a real symmetric matrix $P$ of trace one and rank at most two, orthogonal to every symmetric traceless matrix. Testing against $P-I_3/3$ forces $P=I_3/3$, which has rank three. The [related example in Grover’s Remark 4](#primal-coupling-and-mixed-tests) concerns the full complex traceless subspace.
+
 ## Sharp growth of the fixed quotient
 
 When $0<b<2/5$ and $z<a$, the [first threshold](Phases.md) $z$ satisfies $b(4+z^2)=2z$ and $0<z<1$. With $D_b(x,y)=x^2+y^2-2bxy$, write the largest normalized quotient at fixed offsets as
@@ -271,6 +305,6 @@ The filter specifies the scalar factors. The trace forms supply the denominator 
 
 The four-coordinate example fixes the primal space, leaves both diagonal blocks of each subdomain visible and varies the off-diagonal couplings. The loss is relative to the best scalar for each system. This comparison differs from lower bounds for a prescribed coefficient rule, minimization over matrix scalings, or enrichment of the coarse space. The comparisons above establish relevant precedents. The sharp comparison with scalar and matrix benchmarks is a result of this development. The search does not establish its priority.
 
-The tables identify 88 passages in 66 PDF editions. Page numbers count from the first PDF page, including cover sheets. For arXiv, dates refer to first postings except for the January 2008 revision of the multispace paper and the March 2020 version of Dittmer et al. The links specify the versions used. Proceedings dates refer to publication. The Li and Widlund report carries a January 2005 title-page date and the identifier TR2004-857. The three publisher links in the opening discussion serve as bibliographic pointers. The report and journal version of the same work count as one study.
+The tables identify 93 passages in 69 PDF editions. Page numbers count from the first PDF page, including cover sheets. For arXiv, dates refer to first postings except for the January 2008 revision of the multispace paper and the March 2020 version of Dittmer et al. The links specify the versions used. Proceedings dates refer to publication. The Li and Widlund report carries a January 2005 title-page date and the identifier TR2004-857. The three publisher links in the opening discussion serve as bibliographic pointers. The report and journal version of the same work count as one study.
 
 Run `python References/Interfaces/check_scaling.py` to compare the links, digests and data tables. The optional `--pdf-dir` argument accepts a directory of the recorded editions, with any filenames. The checker locates each PDF by SHA-256 and verifies its page marker. A match identifies the passage. Interpreting it requires reading the hypotheses.

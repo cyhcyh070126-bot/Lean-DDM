@@ -9,7 +9,7 @@ import unicodedata
 from xml.etree import ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
-PANELS = ["envelope", "patches", "saddle", "conductance", "blocks", "price", "deluxe", "links", "gap", "bounded", "excess", "layer", "finite", "phase", "primal", "fan", "mixed", "sharp", "contact"]
+PANELS = ["envelope", "patches", "saddle", "conductance", "blocks", "price", "deluxe", "links", "gap", "bounded", "excess", "layer", "finite", "phase", "primal", "fan", "mixed", "sharp", "contact", "tilt", "blocktest"]
 
 
 def rows(path):
@@ -30,7 +30,7 @@ def sources(folder=None):
     article = (HERE/"ScalingSources.md").read_text("utf8")
     editions = {}
     abstracts = {r["arxiv_id"]:r for r in rows(HERE.parent/"preprints.csv")}
-    assert len(entries) == 88
+    assert len(entries) == 93
     assert len({(r["url"],r["pdf_page"],r["marker"]) for r in entries}) == len(entries)
     for row in entries:
         url, page, marker = row["url"], int(row["pdf_page"]), row["marker"]
@@ -42,7 +42,7 @@ def sources(folder=None):
             code, v = url.split("/")[-1].split("v")
             assert code == row["document"]
             assert "v"+v in abstracts[code]["cited_versions"].split()
-    assert len(editions) == len(set(editions.values())) == 66
+    assert len(editions) == len(set(editions.values())) == 69
     assert f"The tables identify {len(entries)} passages in {len(editions)} PDF editions." in article
     if folder:
         import pymupdf
@@ -60,7 +60,7 @@ def sources(folder=None):
 def check_data():
     expected = {"scaling.pdf", "scaling.py", "draw_scaling.py",
                 "corrections.csv", "penalty.csv", "contrast.csv", "parity.csv", "patches.csv", "links.csv", "gap.csv", "bounded.csv", "excess.csv", "layer.csv", "finite.csv",
-                "phase.csv", "primal.csv", "fan.csv", "mixed.csv", "sharp.csv", "contact.csv",
+                "phase.csv", "primal.csv", "fan.csv", "mixed.csv", "sharp.csv", "contact.csv", "tilt.csv", "blocktest.csv",
                 *(name+".svg" for name in PANELS)}
     manifest = (HERE/"scaling.sha256").read_text("utf8").splitlines()
     assert len(manifest) == len(expected)
@@ -85,7 +85,7 @@ def check_data():
         assert Q(row["informed"]) == p+1
         assert Q(row["ratio"]) == Q((p+1)**2,4*p)
         assert abs(Q(row["equal"]) - (p+1)*Q(row["ratio"])) <= Q(1,10**6)
-    print("Nineteen vector plates, seventeen tables and both generators checked.")
+    print("Twenty-one vector plates, nineteen tables and both generators checked.")
 
 
 def check_coordinates():
@@ -752,6 +752,93 @@ def check_coordinates():
     assert [len(children(ax,"line2d")) for ax in (a,b)] == [3,2]
     curves(a,(-.026,1.026,-.018,.565),left)
     curves(b,(-.01,.41,-.000011,.000315),right)
+
+    # Check the ray with the original two-dimensional jump pencil. Exact
+    # brackets test both 28-place columns, including the residual at 2^-40.
+    table = rows(HERE/"tilt.csv")
+    distances = {Q(i,800) for i in range(401)} | {Q(1,2**i) for i in range(1,41)}
+    assert len(table) == len(distances) == 436
+    left = {0:[],1:[],2:[],3:[]}
+    right = {0:[],1:[],2:[]}
+    z,b,e = Q(1,2),Q(4,17),Q(7,23)
+    den = 1+z*z-2*b*z
+    witness = (1+b)*z*z/(3*den)
+    sharp = (1+b)*(z*z+e*e)/(3*den)
+    assert (witness,sharp) == (Q(7,69),Q(5075,36501))
+    half = Q(1,2*10**28)
+    for row,d in zip(table,sorted(distances),strict=True):
+        assert Q(row["distance"]) == d
+        ratio = Q(row["curvature"])
+        remainder = Q(row["remainder"])
+        upper = Q(7,13)*d
+        for key,val in (("witness",witness),("sharp",sharp),("upper",upper)):
+            assert abs(Q(row[key])-val) <= half
+        if d:
+            def determinant(value):
+                x = 3*(Q(7,23)+d*value)/(1+b)
+                return (d-2*z-x)*(2*z*e+d*e*e-x)-(1-e+b*x)**2
+            for value in (ratio,sharp+remainder):
+                assert determinant(value-half) < 0 < determinant(value+half)
+            assert 0 < remainder-half < remainder+half < upper
+            right[0].append((float(d),float(remainder)))
+            right[1].append((float(d),float(upper)))
+            if d in {Q(1,2**k) for k in (40,32,24,16,8,1)}:
+                right[2].append((float(d),float(remainder)))
+        else:
+            assert abs(ratio-sharp) <= half and remainder == 0
+            left[3].append((0,float(sharp)))
+        for i,val in enumerate((witness,sharp,ratio)):
+            left[i].append((float(d),float(val)))
+    a,b = panels("tilt")
+    assert [len(children(ax,"line2d")) for ax in (a,b)] == [4,3]
+    curves(a,(-.013,.513,.094,.17),left)
+    curves(b,(4e-13,1.,1e-14,1.),right,logs="xy")
+
+    # Recover the plane fit independently from the exact raw directions.
+    from math import atan2, cos, pi
+    table = rows(HERE/"blocktest.csv")
+    assert len(table) == 437
+    left = {0:[],1:[]}
+    for i,row in enumerate(table[:401]):
+        assert (row["test"],row["dimension"],row["blocks"]) == ("direction","2","1")
+        x,y = int(row["x"]),int(row["y"])
+        assert x == 200-i and y == 200-abs(x)
+        s,t = Q(row["diagonal"]),Q(row["off_diagonal"])
+        angle = atan2(y,x)
+        assert abs(float(row["angle_fraction"])-angle/pi) < 1e-15
+        assert max(abs(cos(2*angle)-s),abs(sin(2*angle)-t)) < 1e-14
+        fixed,fitted = Q(row["fixed_loss"]),Q(row["fitted_loss"])
+        assert fixed == 1 and fitted == 0
+        assert (x-s*x-t*y)**2+(y-t*x+s*y)**2 == fitted*(x*x+y*y)
+        left[0].append((angle/pi,float(s)))
+        left[1].append((angle/pi,float(t)))
+    a,b = panels("blocktest")
+    assert len(children(a,"line2d")) == 4
+    left[2],left[3] = left[0][::100],left[1][::100]
+    curves(a,(-.025,1.025,-1.12,1.12),left)
+    # Check every discrete cell, including its color, position and digit.
+    boxes = {}
+    patches = children(b,"patch")
+    colors = fills(b)
+    digits = children(b,"text")
+    grid = [(n,r) for n in range(1,9) for r in range(1,n+1)]
+    for i,((n,r),row) in enumerate(zip(grid,table[401:],strict=True),1):
+        assert row["test"] == "coordinates"
+        assert (int(row["dimension"]),int(row["blocks"])) == (n,r)
+        assert all(not row[k] for k in ("x","y","angle_fraction","diagonal","off_diagonal"))
+        loss = int(r == n)
+        assert int(row["fixed_loss"]) == 1 and int(row["fitted_loss"]) == loss
+        assert colors[i] == ("#d9eeea","#f5d2a7")[loss]
+        symbol, = digits[i-1].findall(".//{*}use")
+        assert symbol.get("{http://www.w3.org/1999/xlink}href").endswith(f"-3{loss}")
+        shift = digits[i-1].find("{*}g").get("transform")
+        tx,ty = map(float,re.search(r"translate\(([\d.]+) ([\d.]+)\)",shift).groups())
+        (x0,y0),_,(x1,y1),_ = points(patches[i])
+        assert abs((x0+x1)/2-tx-3.625) < .02 and abs(ty-(y0+y1)/2-3.48) < .02
+        boxes[i] = [(r+dx,n+dy) for dx,dy in
+                    ((-.475,-.475),(.475,-.475),(.475,.475),(-.475,.475))]
+    boxes[37] = [(.52,2.52),(3.48,2.52),(3.48,3.48),(.52,3.48),(.52,2.52)]
+    curves(b,(.45,8.55,.45,8.55),boxes,family="patch")
     print(f"Reconciled {checked} SVG samples, 64 matrix cells, 36 mesh cells and 3,362 link cells.")
 
 
@@ -778,7 +865,7 @@ def pages():
                           abs((s["bbox"][0]+s["bbox"][2])/2-x) < 2]
                 assert "Bold" in title["font"]
                 assert marker["bbox"][2]+8 < title["bbox"][0]
-    print("Nineteen PDF sheets with embedded Times and STIX fonts and centered panel headings.")
+    print("Twenty-one PDF sheets with embedded Times and STIX fonts and centered panel headings.")
 
 
 if __name__ == "__main__":
