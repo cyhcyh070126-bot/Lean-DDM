@@ -2,7 +2,7 @@
 
 [The model](../README.md#the-model) · [3D explorer](../Visualization/explorer.html?raw=1) · [Historical sources](../References/Classical.md) · [More proof paths](../Supplements/Atlas/Paths.md)
 
-## 30 routes through the proofs
+## 33 routes through the proofs
 
 In the downloaded explorer, choose **Follow a proof** and use the numbered steps. Each step after the first uses the preceding declaration in its Lean body. Other hypotheses and dependencies still enter at every step. The links below open the actual source lines.
 
@@ -285,6 +285,39 @@ In the downloaded explorer, choose **Follow a proof** and use the numbered steps
 | 4 | [`DualPrimal.half_against_matrix`](../References/Interfaces/DualPrimal.lean#L3286) | **Take equal weights.** K(p) = (p+1)² / (4p)<br>Reciprocal endpoints give the same factor for all matrix competitors. |
 | 5 | [`DualPrimal.minimax_matrices`](../References/Interfaces/DualPrimal.lean#L3314) | **Match the lower bound.** min max = K(p)<br>The two indistinguishable systems force the bound even against informed scalar choices. |
 
+### 31. BDDC · A ratio fixed by the face
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.residual_floor`](../References/Interfaces/DualPrimal.lean#L3387) | **Remove the assembled trace.** C ≥ 1<br>A nonzero jump supplies a test for the complementary bound. |
+| 2 | [`DualPrimal.residual_minimum`](../References/Interfaces/DualPrimal.lean#L3411) | **Read off the top mode.** min C = μₘₐₓ<br>The complementary inequality holds exactly up to its least upper bound. |
+| 3 | [`DualPrimal.proportional_spectra`](../References/Interfaces/DualPrimal.lean#L3422) | **Scale the two costs.** Q₁ = c Q₂<br>A common denominator transfers proportionality to the extremal quotients. |
+| 4 | [`DualPrimal.reciprocal_spectrum`](../References/Interfaces/DualPrimal.lean#L3482) | **Use the quadratic identity.** (p+1)²W(I−W) = pI<br>The deluxe and equal complementary costs have a constant ratio on the entire jump space. |
+| 5 | [`DualPrimal.completion_invariant`](../References/Interfaces/DualPrimal.lean#L3529) | **Vary the hidden blocks.** κₑq / κᴅ = K(p)<br>Every positive definite completion of the crossed diagonal restrictions gives the same ratio. |
+| 6 | [`DualPrimal.link_deluxe`](../References/Interfaces/DualPrimal.lean#L3701) | **Read the matrix optimum.** max(hq, hr)<br>For two independent links, the larger of the two channel heights gives the deluxe condition number. |
+| 7 | [`DualPrimal.equal_link_gap`](../References/Interfaces/DualPrimal.lean#L3721) | **Match the strengths.** q = r<br>Even the best informed scalar loses the full factor when the two strengths agree. |
+| 8 | [`DualPrimal.middle_example`](../References/Interfaces/DualPrimal.lean#L3730) | **Evaluate the midpoint.** 425/256 vs 17/16<br>At contrast four and strengths two, the best scalar costs 25/16 times the matrix optimum. |
+
+### 32. BDDC · Two independent couplings
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.link_solution`](../References/Interfaces/DualPrimal.lean#L3578) | **Solve one channel.** k = p − q²/(p+2δ)<br>Eliminating the shared coordinate leaves a positive reduced stiffness. |
+| 2 | [`DualPrimal.link_parallel`](../References/Interfaces/DualPrimal.lean#L3610) | **Minimize at fixed jump.** J(x) = kx²/(1+k)<br>The one-channel split realizes the least energy at a prescribed jump. |
+| 3 | [`DualPrimal.link_denominator`](../References/Interfaces/DualPrimal.lean#L3651) | **Sum the channel energies.** J = Jq + Jr<br>Exchanging the subdomains in the second channel preserves the denominator. |
+| 4 | [`DualPrimal.link_criterion`](../References/Interfaces/DualPrimal.lean#L3666) | **Test both coordinates.** C ≥ max of two costs<br>Two single-coordinate tests suffice for an arbitrary linear combination. |
+| 5 | [`DualPrimal.link_spectrum`](../References/Interfaces/DualPrimal.lean#L3685) | **Attain the larger cost.** max(a g(t), b g(1−t))<br>The larger cost is the exact condition number at the chosen scalar weight. |
+
+### 33. BDDC · The optimal scalar in closed form
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.imbalance_pos`](../References/Interfaces/DualPrimal.lean#L3789) | **Compare channel heights.** U = pa−b, V = pb−a<br>If neither separate minimum controls the maximum, both coefficients are positive. |
+| 2 | [`DualPrimal.crossing_data`](../References/Interfaces/DualPrimal.lean#L3797) | **Locate the crossing.** t/(1−t) = √(U/V)<br>The crossing lies strictly between the two separate minima. |
+| 3 | [`DualPrimal.crossing_min`](../References/Interfaces/DualPrimal.lean#L3838) | **Compare both sides.** max ≥ crossing value<br>One channel increases to the right and the other increases to the left. |
+| 4 | [`DualPrimal.unique_link_choice`](../References/Interfaces/DualPrimal.lean#L3853) | **Include both outer cases.** p²V ≤ U or p²U ≤ V<br>An individual minimum wins when its channel is still dominant there. |
+| 5 | [`DualPrimal.optimal_links`](../References/Interfaces/DualPrimal.lean#L3866) | **Minimize the condition number.** t = t(q,r)<br>The three cases give a unique optimal scalar among all real weights. |
+
 ## Root modules
 
 The combined export has 24 modules with no incoming reference from a different project module. Both declaration types and proof bodies count. Imports alone do not create an edge. For example, `DDM.Maximum` imports `DDM.Poisson`, but its exported declarations do not refer to any declaration in that module.
@@ -309,7 +342,7 @@ A root may use Mathlib, Lean primitives and earlier results within the same file
 | `ReactionForms` | Positive forms for reaction measurements | [`DDM.Probes.Pos.cauchy`](../Supplements/Probes/ReactionForms.lean#L56) | 15 | 37 |
 | `HybridNewton` | Local nonlinear corrections | [`DDM.HybridNewton.correction`](../Supplements/SolverBridge/HybridNewton.lean#L29) | 8 | 0 |
 | `Ref.WeightedRows` | Positive comparison weights | [`WeightedRows.scaling`](../References/WeightedRows.lean#L38) | 4 | 5 |
-| `Ref.DualPrimal` | BDDC weights and primal coupling | [`DualPrimal.spectral_obstruction`](../References/Interfaces/DualPrimal.lean#L2934) | 248 | 0 |
+| `Ref.DualPrimal` | BDDC weights and primal coupling | [`DualPrimal.spectral_obstruction`](../References/Interfaces/DualPrimal.lean#L2934) | 285 | 0 |
 | `Ref.ColumnCut` | Optimal cuts on nonlinear grids | [`ColumnCut.grounded_cut`](../References/Columns/ColumnCut.lean#L443) | 71 | 0 |
 | `Ref.OptimalCut` | Optimal cut for a pair of parallel updates | [`OptimalCut.optimal`](../References/OptimalCut.lean#L212) | 23 | 0 |
 | `Ref.TwoPass` | Parallel interface products | [`TwoPass.radius`](../References/TwoPass.lean#L56) | 8 | 1 |

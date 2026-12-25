@@ -24,7 +24,7 @@ In a [Poisson test](#learned-and-exact-reactions-on-the-same-mesh) with a learne
     </picture>
   </a>
 </p>
-<p align="center"><em>Dependencies among 218 Lean modules. The dark path runs from Schur elimination to acceleration with previous interface updates. The 2,835 small points mark declarations with known source locations.</em></p>
+<p align="center"><em>Dependencies among 218 Lean modules. The dark path runs from Schur elimination to acceleration with previous interface updates. The 2,872 small points mark declarations with known source locations.</em></p>
 
 <p align="center">
   <a href="Visualization/proof-graph.html?raw=1"><strong>Interactive graph</strong></a> &nbsp;·&nbsp;
@@ -34,7 +34,7 @@ In a [Poisson test](#learned-and-exact-reactions-on-the-same-mesh) with a learne
   <a href="docs/FIGURES.md">All figures</a>
 </p>
 
-The [figure book](docs/FigureBook.pdf?raw=1) contains 78 plates with links to the underlying calculations. Plates 12–14 compare trace and field errors, plates 15–22 compare FE reconstructions, and plates 58–64 show optimal cuts on graded chains and nonlinear grids. Plates 65–66 test graph connectivity and interface spectra. Plates 67–71 follow vertex BDDC from element assembly to the error at each interface node. Plates 72–78 compare scalar and matrix weights on heterogeneous grids and grounded networks.
+The [figure book](docs/FigureBook.pdf?raw=1) contains 79 plates with links to the underlying calculations. Plates 12–14 compare trace and field errors, plates 15–22 compare FE reconstructions, and plates 58–64 show optimal cuts on graded chains and nonlinear grids. Plates 65–66 test graph connectivity and interface spectra. Plates 67–71 follow vertex BDDC from element assembly to the error at each interface node. Plates 72–79 compare scalar and matrix weights on heterogeneous grids and grounded networks.
 
 <a id="the-model"></a>
 <a id="what-is-proved"></a>
@@ -344,7 +344,25 @@ If the energy ratio on that space lies between $1/p$ and $p$, equal averaging co
 
 **Scalar and matrix corrections.** Panels (a) and (b) show which operator acts on the jump. In (c) and (d) the conductance ratio is four. Varying the [left coupling share](References/Interfaces/corrections.csv) changes only the off-diagonal entries. The optimal scalar and matrix condition numbers agree at both endpoints. At equal coupling they are **1.66015625** and **1.0625**. Panel (d) reports the ratio to the matrix value at the same share.
 
-[Seven figures and derivations](References/Interfaces/Contrast.md) · [Vector PDF](References/Interfaces/scaling.pdf?raw=1) · [Source comparisons](References/Interfaces/ScalingSources.md)
+**Does full information remove the gap?** Let the two hidden coupling strengths $q,r$ vary independently between zero and four. They leave all four diagonal blocks unchanged. At $(4,0)$ and $(0,4)$ a scalar can match the matrix optimum, but the two systems require different weights. Along $q=r$, the [best scalar chosen from the full system](References/Interfaces/DualPrimal.lean#L3721) still gives a condition number $25/16$ times the matrix optimum.
+
+<p align="center">
+  <a href="References/Interfaces/links.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/links-mobile.svg">
+      <img src="References/Interfaces/links.svg" width="1080" alt="Optimal weight and condition number ratio for independent left and right couplings. The white circle marks two equal strengths.">
+    </picture>
+  </a>
+</p>
+
+**Independent couplings.** Panel (a) gives the [unique optimal scalar](References/Interfaces/DualPrimal.lean#L3866). Panel (b) divides its condition number by the deluxe value. The dashed line $q+r=4$ follows the preceding experiment. The circle marks the [exact midpoint calculation](References/Interfaces/DualPrimal.lean#L3730). The [closed form](References/Interfaces/Contrast.md#independent-links) was checked against [1,681 assembled spectra](References/Interfaces/links.csv). Let $W_0$ map the jump to the deluxe correction. For $p\ge1$, fix the dual blocks to $\mathrm{diag}(p,1)$ and $\mathrm{diag}(1,p)$ on a trace space with two dual and two primal coordinates. Every positive definite completion gives the [same relative cost](References/Interfaces/DualPrimal.lean#L3529) for equal weighting.
+
+```math
+\frac{\kappa(1/2)}{\kappa(W_0)}
+=\frac{(p+1)^2}{4p}.
+```
+
+[Eight figures and derivations](References/Interfaces/Contrast.md) · [Vector PDF](References/Interfaces/scaling.pdf?raw=1) · [Source comparisons](References/Interfaces/ScalingSources.md)
 
 ## Spectra of BDDC and FETI-DP
 
@@ -944,11 +962,11 @@ The [classical theory](References/Classical.md) begins with [Schwarz's alternati
 
 The [literature survey](docs/LiteratureSurvey.md) and [passage comparisons](References/ClaimAudit.md) distinguish the hypotheses in each source from those used in Lean. The [scalar averaging study](References/Interfaces/ScalingSources.md) compares 48 passages from 42 PDFs, including the adaptive face eigenproblem and the real matrix orthogonality criterion.
 
-The [joint graph](Visualization/README.md#reading-the-graph) contains 6,498 declarations in 218 modules, including [24 root modules](docs/Foundations.md#root-modules). Its 27,565 direct references between distinct declarations give 752 directed pairs of distinct modules. Of the [2,835 source locations](Visualization/README.md#counting-the-theorem-points), 2,821 are explicit theorem declarations, 13 are projections of proof fields and one is an instance.
+The [joint graph](Visualization/README.md#reading-the-graph) contains 6,617 declarations in 218 modules, including [24 root modules](docs/Foundations.md#root-modules). Its 28,392 direct references between distinct declarations give 752 directed pairs of distinct modules. Of the [2,872 source locations](Visualization/README.md#counting-the-theorem-points), 2,858 are explicit theorem declarations, 13 are projections of proof fields and one is an instance.
 
-The [full explorer](Visualization/explorer.html?raw=1) distinguishes references in types from references in proofs. The [30 step-by-step proofs](docs/Foundations.md) and [90 proof paths](Supplements/Atlas/Paths.md) give shorter routes through the graph.
+The [full explorer](Visualization/explorer.html?raw=1) distinguishes references in types from references in proofs. The [33 step-by-step proofs](docs/Foundations.md) and [90 proof paths](Supplements/Atlas/Paths.md) give shorter routes through the graph.
 
-The [companion index](References/ProofIndex.md#how-to-read-the-evidence) classifies 167 theorems by their relation to the literature. Together with [71 results on grounded patches and column cuts](References/Columns/Proofs.md) and [248 on projections and vertex BDDC](References/Interfaces/Proofs.md), these give 486 entries in the companion search.
+The [companion index](References/ProofIndex.md#how-to-read-the-evidence) classifies 167 theorems by their relation to the literature. Together with [71 results on grounded patches and column cuts](References/Columns/Proofs.md) and [285 on projections and vertex BDDC](References/Interfaces/Proofs.md), these give 523 entries in the companion search.
 
 The [edition notes](docs/LiteratureSurvey.md#editions-and-online-access) document source versions and access limits. The [historical cross-check](References/Archive/README.md) records gaps in the bibliography. The [theory guide](docs/ROADMAP.md) identifies the geometric and algebraic assumptions for each application.
 

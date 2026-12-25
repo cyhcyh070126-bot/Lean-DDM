@@ -9,7 +9,7 @@ import unicodedata
 from xml.etree import ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
-PANELS = ["envelope", "patches", "saddle", "conductance", "blocks", "price", "deluxe"]
+PANELS = ["envelope", "patches", "saddle", "conductance", "blocks", "price", "deluxe", "links"]
 
 
 def rows(path):
@@ -58,7 +58,7 @@ def sources(folder=None):
 
 def check_data():
     expected = {"scaling.pdf", "scaling.py", "draw_scaling.py",
-                "corrections.csv", "penalty.csv", "contrast.csv", "parity.csv", "patches.csv",
+                "corrections.csv", "penalty.csv", "contrast.csv", "parity.csv", "patches.csv", "links.csv",
                 *(name+".svg" for name in PANELS)}
     manifest = (HERE/"scaling.sha256").read_text("utf8").splitlines()
     assert len(manifest) == len(expected)
@@ -83,7 +83,7 @@ def check_data():
         assert Q(row["informed"]) == p+1
         assert Q(row["ratio"]) == Q((p+1)**2,4*p)
         assert abs(Q(row["equal"]) - (p+1)*Q(row["ratio"])) <= Q(1,10**6)
-    print("Seven vector plates, five tables and both generators checked.")
+    print("Eight vector plates, six tables and both generators checked.")
 
 
 def check_coordinates():
@@ -208,7 +208,55 @@ def check_coordinates():
     for i,ax in enumerate(panels("patches")):
         base,patch = ("#f6c383","#438899")[::1 if i else -1]
         assert fills(ax)[1:19] == [base,patch]+[base]*7+["#e8eff2"]*9
-    print(f"Reconciled {checked} SVG samples, 64 matrix cells and 36 mesh cells.")
+    # Reconstruct the minimax solution from the two channel energies.
+    # The file is rounded to eight decimal places. Each horizontal strip
+    # of the SVG must correspond to one fixed right-hand coupling.
+    links = rows(HERE/"links.csv")
+    assert len(links) == 41**2
+    def channel(q):
+        k = 4 - q*q/4.2
+        return .8 * (1 + 1/k)
+    for n,row in enumerate(links):
+        j,i = divmod(n,41)
+        q,r = i/10,j/10
+        assert float(row["left"]) == q and float(row["right"]) == r
+        a,b = channel(q),channel(r)
+        u,v = 4*a-b,4*b-a
+        t = .8 if u >= 16*v else .2 if v >= 16*u else sqrt(u)/(sqrt(u)+sqrt(v))
+        best = max(a,b)
+        peak = max(a*5*((1-t)**2+t*t/4),b*5*(t*t+(1-t)**2/4))
+        values = [t,best,peak,peak/best]
+        for key,value in zip(["left_weight","deluxe","scalar","relative"],values,strict=True):
+            assert abs(float(row[key])-value) < 6e-9, (n,key)
+        reverse = links[i*41+j]
+        assert abs(t + float(reverse["left_weight"]) - 1) < 6e-9
+        assert row["relative"] == reverse["relative"]
+        if i == j:
+            assert t == .5 and abs(peak/best-25/16) < 1e-12
+
+    def rgb(color):
+        return bytes.fromhex(color[1:])
+    axes = panels("links")
+    assert len(axes) == 4
+    for idx,key in enumerate(["left_weight","relative"]):
+        ax = axes[idx]
+        palette = list(map(rgb,fills(axes[2+idx])[1:257]))
+        groups = children(ax,"patch")
+        cells = fills(ax)[1:1682]
+        assert len(groups) == 1686 and len(palette) == 256
+        (x,y),(xr,_),(_,yt),_ = points(groups[0])
+        dx,dy = (xr-x)/41,(yt-y)/41
+        assert dx > 0 and dy < 0
+        for n,row in enumerate(links):
+            j,i = divmod(n,41)
+            xy = points(groups[1+n])
+            for (px,py),(ix,iy) in zip(xy,[(i,j),(i+1,j),(i+1,j+1),(i,j+1)],strict=True):
+                assert abs(px-x-dx*ix) < 2e-6 and abs(py-y-dy*iy) < 2e-6
+            fraction = (float(row[key]) - [.2,1][idx])/.6
+            assert 0 <= fraction <= 1+1e-10
+            ink = palette[min(255,int(256*fraction))]
+            assert max(abs(a-b) for a,b in zip(ink,rgb(cells[n]),strict=True)) <= 3
+    print(f"Reconciled {checked} SVG samples, 64 matrix cells, 36 mesh cells and 3,362 link cells.")
 
 
 def pages():
@@ -234,7 +282,7 @@ def pages():
                           abs((s["bbox"][0]+s["bbox"][2])/2-x) < 2]
                 assert "Bold" in title["font"]
                 assert marker["bbox"][2]+8 < title["bbox"][0]
-    print("Seven PDF sheets with embedded Times and STIX fonts and centered panel headings.")
+    print("Eight PDF sheets with embedded Times and STIX fonts and centered panel headings.")
 
 
 if __name__ == "__main__":

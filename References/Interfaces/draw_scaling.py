@@ -298,8 +298,50 @@ def deluxe(data):
     return fig
 
 
+def links(data):
+    """Each tile is one tested pair, ordered with the left parameter increasing rightward."""
+    from matplotlib.colors import LinearSegmentedColormap
+    fig, panels = pair(["Optimal left weight", "Scalar cost relative to deluxe"], 7.42)
+    a = np.array(series(data["links"]),float)
+    choices = [a[:,2].reshape(41,41),a[:,5].reshape(41,41)]
+    colors = [("#873712","#E59D55","#FFF6DA","#62B7B7","#07455C"),
+              ("#FFF7DA","#F4CB83","#DF8155","#AB4051","#602657")]
+    ticks = [[.20,.35,.50,.65,.80],[1,1.15,1.30,1.45,1.60]]
+    for i,ax in enumerate(panels):
+        left = .084+.501*i
+        ax.set_position([left,.281,.385,.385*12/7.42])
+        ax.set(xlim=(-.05,4.05),ylim=(-.05,4.05),xticks=range(5),yticks=range(5),
+               xlabel="Left link strength",ylabel="Right link strength")
+        ax.tick_params(pad=5)
+        chart = LinearSegmentedColormap.from_list("links", colors[i], N=1025)
+        low,high = ticks[i][0],ticks[i][-1]
+        for row,col in np.ndindex(41,41):
+            value = choices[i][row,col]
+            assert low <= value <= high
+            ink = chart((value-low)/(high-low))
+            ax.add_patch(Rectangle((col/10-.05,row/10-.05),.1,.1,
+                                   fc=ink,ec=ink,lw=.32,antialiased=True))
+        for edge in ax.spines.values():
+            edge.set_visible(True)
+        for color, width in (("white",3.5),("black",1.35)):
+            ax.plot([0,4],[4,0],color=color,lw=width,ls="-" if color=="white" else (0,(5,4)))
+        ax.scatter([2],[2],fc="white",ec="black",lw=1.55,s=74,zorder=6)
+        # Use a separate continuous scale for each quantity.
+        cb = fig.add_axes([left,.134,.385,.028])
+        cb.set(xlim=(low,high),ylim=(0,1),xticks=ticks[i],yticks=[],
+               xticklabels=[f"{v:.2f}" for v in ticks[i]],
+               xlabel=["Left weight","Condition number ratio"][i])
+        for j in range(256):
+            ink = chart((j+.5)/256)
+            cb.add_patch(Rectangle((low+j*(high-low)/256,0),(high-low)/256,1,
+                                   fc=ink,ec=ink,lw=.32))
+        for edge in cb.spines.values():
+            edge.set_visible(True)
+    return fig
+
+
 PLATES = (("envelope",envelope), ("patches",patches), ("saddle",saddle),
-          ("conductance",conductance), ("blocks",blocks), ("price",price), ("deluxe",deluxe))
+          ("conductance",conductance), ("blocks",blocks), ("price",price), ("deluxe",deluxe), ("links",links))
 
 
 def main():

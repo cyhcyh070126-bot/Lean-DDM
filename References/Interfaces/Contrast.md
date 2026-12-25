@@ -1,6 +1,6 @@
 # Scalar and matrix weights for two-subdomain BDDC
 
-[Derivation](../../docs/Blueprint/Contrast.md) · [Lean declarations](Proofs.md) · [Prior work](ScalingSources.md) · [Seven plates](scaling.pdf?raw=1) · [Reproduce](#reproduction)
+[Derivation](../../docs/Blueprint/Contrast.md) · [Lean declarations](Proofs.md) · [Prior work](ScalingSources.md) · [Eight plates](scaling.pdf?raw=1) · [Reproduce](#reproduction)
 
 Suppose two subdomains share an interface. A balancing domain decomposition by constraints (BDDC) preconditioner solves for two traces subject to common primal values, then averages them. We ask how the best scalar average depends on the information available about the local Schur forms. The answer changes when their couplings to the primal variables are hidden.
 
@@ -264,11 +264,99 @@ Fix two dual and two primal coordinates. Let $\mathcal C_p$ contain every pair o
 
 Indeed, equal weights give the upper bound in every finite dimension with nonzero proper jump space. The two networks above force the lower bound even against the best informed scalar on each system. Since scalars are admissible matrix choices, the lower bound survives the larger benchmark. On these networks, $W_0$ is [identical](DualPrimal.lean#L3356) and [attains](DualPrimal.lean#L3341) $p+1$ on each. Thus the restriction to one scalar is material. The same observations suffice for the matrix rule.
 
-![Common update, alternative correction rules and spectral ratios](deluxe.svg)
+<p align="center">
+  <a href="deluxe.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/deluxe-mobile.svg">
+      <img src="deluxe.svg" width="1080" alt="Common update, alternative correction rules and spectral ratios">
+    </picture>
+  </a>
+</p>
 
 **Changing the hidden couplings.** Use $p=4$. Between the two endpoints, multiply the left cross term by $\theta$ and the right one by $1-\theta$, keeping the diagonal blocks fixed. These convex combinations remain positive definite. The correction is constant, $W_0=\mathrm{diag}(1/5,4/5)$, in the two jump coordinates. Panels (a) and (b) give the update and its alternatives. Panel (c) recomputes the best scalar at each of [81 shares](corrections.csv). Panel (d) divides every condition number by the deluxe value for the same pair. At either endpoint the best scalar attains the matrix value 5. At the midpoint the values are $425/256$ and $17/16$, respectively. Their ratio is $25/16$.
 
-The sweep is numerical. The [experiment](scaling.py) independently eliminates the common primal coordinate of each branch and tests the result against the assembled spectrum. A separate check uses 64 dense noncommuting SPD pairs in dimensions 3, 5, 8 and 13 and compares the face identity with 192 trial matrix corrections. These tests check the implementation. The proof ranges over real forms.
+The [experiment](scaling.py) independently eliminates the common primal coordinate of each branch and tests the result against the assembled spectrum. A separate check uses 64 dense noncommuting SPD pairs in dimensions 3, 5, 8 and 13 and compares the face identity with 192 trial matrix corrections. These tests check the implementation. The proof ranges over real forms.
+
+## Independent links
+
+The two optima agree at the ends of the preceding sweep. In the middle, even access to the entire matrix leaves a gap. To separate these effects, vary the two strengths independently. Write $\mathcal H(q)[x,z]=H_0[x,z]-2qxz$ so that $\mathcal H(p)=H_1$. For $p\ge1$ set
+
+```math
+\begin{aligned}
+A&=\mathcal H(q)\oplus L,\\[7pt]
+B&=L\oplus\mathcal H(r),\\[7pt]
+0&\le q,r\le p.
+\end{aligned}
+```
+
+The [four observed blocks](DualPrimal.lean#L3646) do not depend on $q$ or $r$. The first two diagonal entries are $(p,1)$ on the left and $(1,p)$ on the right in dual-first order. The coupling changes the denominator of the jump quotient. At fixed jump $x$, minimizing over the shared primal coordinate and then over the dual split gives the [one-branch energy](DualPrimal.lean#L3610)
+
+```math
+\begin{aligned}
+k_q&=p-\frac{q^2}{p+2\delta},\\[8pt]
+J_q(x)&=\frac{k_q}{1+k_q}\,x^2,\\[8pt]
+h_q&=\frac{p(1+k_q)}{(1+p)k_q}.
+\end{aligned}
+```
+
+The two branches are independent. The maximum over jumps equals the larger coordinate quotient. With $a=h_q$ and $b=h_r$ the [scalar condition number](DualPrimal.lean#L3685) and the [matrix minimum](DualPrimal.lean#L3701) are
+
+```math
+\begin{aligned}
+\kappa(t)&=\max\{a\,g(p,t),\,b\,g(p,1-t)\},\\[7pt]
+\kappa(W_0)&=\max\{a,b\}.
+\end{aligned}
+```
+
+**The optimal scalar.** Put $U=pa-b$ and $V=pb-a$. Up to a positive factor, the first cost minus the second is $U(1-t)^2-Vt^2$. Test each branch at its own minimum. If its value there dominates the other branch, it already gives a lower bound attained by the maximum. Otherwise $U,V>0$ and the two branches cross strictly between their separate minima. The [unique minimizer over all real weights](DualPrimal.lean#L3866) is
+
+```math
+t_{\mathrm{opt}}=
+\begin{cases}
+\dfrac{p}{p+1} & p^2V\le U,\\[9pt]
+\dfrac{1}{p+1} & p^2U\le V,\\[9pt]
+\dfrac{\sqrt{U}}{\sqrt{U}+\sqrt{V}} & \text{otherwise}.
+\end{cases}
+```
+
+Read the tests in order. For $p=1$ the two separate minimizers coincide. The [crossing proof](DualPrimal.lean#L3797) uses the square root only in the third case.
+
+<p align="center">
+  <a href="links.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/links-mobile.svg">
+      <img src="links.svg" width="1080" alt="Optimal weight and ratio to the matrix optimum for two independent couplings. Equal strengths give the greatest relative loss.">
+    </picture>
+  </a>
+</p>
+
+**Weight and relative cost at $p=4$.** Each square represents one of [1,681 pairs](links.csv), spaced by 0.1 along either axis. The horizontal coordinate is $q$ and the vertical coordinate is $r$. The dashed line $q+r=4$ reproduces the preceding sweep. The circle marks $q=r=2$. In panel (a), interchanging the two strengths replaces the weight by its complement. In (b), the ratio is unchanged by that exchange. At the circle the [exact values](DualPrimal.lean#L3730) are $425/256$ for the scalar and $17/16$ for the matrix. The ratio is a quotient of condition numbers.
+
+**What remains constant.** For $q=r$ the [best informed scalar](DualPrimal.lean#L3721) is equal weighting, with ratio $K(p)$ to the matrix optimum. All other choices on that system are worse. For $q\ne r$, the optimum can move away from one half. Equal weighting itself still has the same ratio for *every* SPD completion of the crossed dual blocks, including completions that couple the two branches.
+
+To see why, let $S_D=A_D+B_D$. The correction satisfies the [quadratic identity](DualPrimal.lean#L3515)
+
+```math
+(p+1)^2W_0(I-W_0)=pI.
+```
+
+Consequently the two complementary costs are proportional.
+
+```math
+\begin{aligned}
+m_{W_0}(d)&=\frac{p}{(p+1)^2}S_D[d],\\[8pt]
+q_{1/2}(d)&=\frac14 S_D[d].
+\end{aligned}
+```
+
+Dividing both residual energies by the same positive $J_d$ preserves proportionality. The [least complementary bound](DualPrimal.lean#L3411) equals the top eigenvalue, including at one. Taking maxima gives the [completion identity](DualPrimal.lean#L3529)
+
+```math
+\frac{\kappa(1/2)}{\kappa(W_0)}
+=\frac{(p+1)^2}{4p}.
+```
+
+The common ratio does not fix either condition number separately. In particular, it does not imply a mesh-independent iteration count.
 
 ## Reproduction
 
@@ -283,4 +371,4 @@ python References/Interfaces/check_scaling.py
 
 The experiment builds the partially assembled stiffness matrix and compares the eigenvalues of the symmetric Cholesky transform with the smaller jump problem. Its bisection uses a maximizing direction to select a side of the optimum. The 48 steps and the matrix comparisons are floating-point checks. The two inclusion calculations independently use exact rational matrices and radicals. All ratios are dimensionless.
 
-With Times New Roman and PyMuPDF installed, run `python References/Interfaces/draw_scaling.py`, `python Visualization/mobile_figures.py --write` and `python References/Interfaces/check_scaling.py --plates`. The vector check reads back 5,050 plotted samples, 64 matrix cells and 36 mesh cells. It compares the rendered paths with formulas and tables without importing the drawing code. The [source notes](ScalingSources.md) describe the optional full-text check.
+With Times New Roman and PyMuPDF installed, run `python References/Interfaces/draw_scaling.py`, `python Visualization/mobile_figures.py --write` and `python References/Interfaces/check_scaling.py --plates`. The vector check reads back 5,050 curve samples, 64 matrix cells, 36 mesh cells and 3,362 heatmap cells. It compares the rendered paths with formulas and tables without importing the drawing code. The [source notes](ScalingSources.md) describe the optional full-text check.

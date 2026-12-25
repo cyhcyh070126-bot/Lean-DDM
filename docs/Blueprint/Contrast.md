@@ -195,7 +195,7 @@ This gives an identity for all positive definite completions of the indicated bl
 
 ## Independent links and the informed scalar limit
 
-On a single branch write $H_q[x,z]=p x^2+(p+\delta)z^2-2qxz$ with $0\le q\le p$ and $L[x,z]=x^2+\delta z^2$. As before, $\delta=1/(2(p+1))$. Form $A=H_q\oplus L$ and $B=L\oplus H_r$. The link strengths can vary independently.
+Interpolate the earlier endpoint forms by $\mathcal H(0)=H_0$ and $\mathcal H(p)=H_1$. On a single branch write $\mathcal H(q)[x,z]=p x^2+(p+\delta)z^2-2qxz$ with $0\le q\le p$ and $L[x,z]=x^2+\delta z^2$. As before, $\delta=1/(2(p+1))$. Form $A=\mathcal H(q)\oplus L$ and $B=L\oplus\mathcal H(r)$. The link strengths can vary independently.
 
 Minimizing over the common primal variable gives
 

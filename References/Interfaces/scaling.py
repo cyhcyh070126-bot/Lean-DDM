@@ -248,6 +248,48 @@ def network_checks():
         yield p, round(left.test(.5), 6), round(left.test(p/(p+1)), 6), f"{(p+1)**2/(4*p):.10f}"
 
 
+def link_formula(p, q, r):
+    """Independent links. q and r denote off-diagonal magnitudes."""
+    def height(x):
+        k = p - x*x / (p+1/(p+1))
+        return p*(1+1/k)/(p+1)
+    a, b = height(q), height(r)
+    U, V = p*a-b, p*b-a
+    if p*p*V <= U:
+        t = p/(p+1)
+    elif p*p*U <= V:
+        t = 1/(p+1)
+    else:
+        z = np.sqrt(U/V)
+        t = z/(1+z)
+    return t, max(a,b), max(a*gain(p,t), b*gain(p,1-t))
+
+
+def independent_links():
+    """Two-dimensional array of parameters. Each entry uses a new assembled solve."""
+    p = 4.
+    for i in range(41):
+        for j in range(41):
+            q, r = j/10, i/10
+            d = 1/(2*(p+1))
+            A = np.diag([p, 1., p+d, d])
+            B = np.diag([1., p, d, p+d])
+            A[0,2] = A[2,0] = -q
+            B[1,3] = B[3,1] = -r
+            pair = Pair(A,B,[0,1])
+            t, best, scalar = link_formula(p,q,r)
+            check(pair.test(t),scalar)
+            W, cost = pair.deluxe()
+            check(W,np.diag([.2,.8]))
+            check(cost,best)
+            check(pair.test(.5),25/16*best)
+            if i % 5 == j % 5 == 0 or i == j:
+                check(pair.optimum(),[t,scalar])
+            if i == j:
+                check([t,scalar/best],[.5,25/16])
+            yield q,r,t,best,scalar,scalar/best
+
+
 def matrix_checks():
     # Same visible blocks for all 81 pairs. Vary only the off-diagonal couplings.
     p = 4.
@@ -260,6 +302,7 @@ def matrix_checks():
         check(W, np.diag([.2, .8]))
         t, scalar = pair.optimum()
         equal = pair.test(.5)
+        check([t, best, scalar], link_formula(p, p*share, p*(1-share)))
         check(pair.matrix_peak((1-t)*np.eye(2)), scalar)
         # Eliminate the common primal value in each independent branch.
         def height(z):
@@ -322,6 +365,7 @@ def tables():
         "contrast": encode("field n optimal_weight optimum robust equal", tested_grids()),
         "patches": encode("patch optimal_weight optimum robust compressed_weight compressed odd_amplitude", tests),
         "parity": encode("patch mode left_energy right_energy parallel_energy", modes_exact),
+        "links": encode("left right left_weight deluxe scalar relative", independent_links()),
         "corrections": encode("share left_weight deluxe scalar equal relative", matrix_checks()),
         "penalty": encode("contrast equal informed ratio", network_checks()),
     }
@@ -334,7 +378,7 @@ def verify(write=False):
             dest.write_bytes(data.encode())
         assert dest.read_text(encoding="utf8") == data, name
     print("21 coefficient pairs, two exact crossing tests, 81 conductances and nine twin pairs passed.")
-    print("81 coupling shares and 64 dense pairs with 192 matrix competitors passed.")
+    print("1,681 link pairs, 81 coupling shares and 64 dense pairs with 192 matrix competitors passed.")
 
 
 if __name__ == "__main__":

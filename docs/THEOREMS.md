@@ -13,6 +13,9 @@
 | Finite-dimensional SPD forms and a nonzero proper jump space | The restricted deluxe correction minimizes the largest eigenvalue over linear corrections on the jump space. | [Matrix minimum](../References/Interfaces/DualPrimal.lean#L3242) |
 | The ratio on the jump space lies between $1/p$ and $p$ | Equal weights cost at most $(p+1)^2/(4p)$ times any matrix choice. With two dual and two primal variables this factor is sharp for rules from diagonal blocks to a scalar. | [Upper bound](../References/Interfaces/DualPrimal.lean#L3286) and [matching pair](../References/Interfaces/DualPrimal.lean#L3314) |
 | The two grounded systems above | One matrix attains both informed optima. | [Value](../References/Interfaces/DualPrimal.lean#L3341) and [equality of corrections](../References/Interfaces/DualPrimal.lean#L3356) |
+| SPD completions of dual blocks with diagonal entries $(p,1)$ and $(1,p)$ on a four-dimensional trace space, $p\ge1$ | The condition number of equal averaging divided by the deluxe value is exactly $(p+1)^2/(4p)$ for every completion. | [Reciprocal modes](../References/Interfaces/DualPrimal.lean#L3482) and [completions](../References/Interfaces/DualPrimal.lean#L3529) |
+| Two grounded branches with independent strengths $0\le q,r\le p$ | The condition number is the larger of two scaled quadratics. The unique optimal scalar is one of the individual minima or their interior crossing. | [Spectrum](../References/Interfaces/DualPrimal.lean#L3685) and [optimal scalar](../References/Interfaces/DualPrimal.lean#L3866) |
+| Equal strengths in this family | The best informed scalar costs $(p+1)^2/(4p)$ times the matrix optimum. | [Sharp gap](../References/Interfaces/DualPrimal.lean#L3721) and [rational example](../References/Interfaces/DualPrimal.lean#L3730) |
 
 ## A vertex preconditioner on reflected grids
 

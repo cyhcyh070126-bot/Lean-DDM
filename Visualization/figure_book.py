@@ -151,7 +151,7 @@ def contents(page, rows, groups):
             link(page, pdf.Rect(x, y-16, x+412, y+4), i+1)
         assert y < page.rect.height - 70
     rule(page, page.rect.height - 56)
-    label(page, M, page.rect.height - 29, "Plates 67–78 cover vertex constraints, trace recovery and the choice of scalar or matrix weights.", 15, INK)
+    label(page, M, page.rect.height - 29, "Plates 67–79 cover vertex constraints, trace recovery and the choice of scalar or matrix weights.", 15, INK)
 
 
 def build(rows, digest):
