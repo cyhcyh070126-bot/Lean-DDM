@@ -9,7 +9,7 @@ import unicodedata
 from xml.etree import ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
-PANELS = ["envelope", "patches", "saddle", "conductance", "blocks", "price", "deluxe", "links", "gap", "bounded", "excess", "layer", "finite"]
+PANELS = ["envelope", "patches", "saddle", "conductance", "blocks", "price", "deluxe", "links", "gap", "bounded", "excess", "layer", "finite", "phase", "primal", "fan", "mixed", "sharp", "contact"]
 
 
 def rows(path):
@@ -30,7 +30,7 @@ def sources(folder=None):
     article = (HERE/"ScalingSources.md").read_text("utf8")
     editions = {}
     abstracts = {r["arxiv_id"]:r for r in rows(HERE.parent/"preprints.csv")}
-    assert len(entries) == 76
+    assert len(entries) == 88
     assert len({(r["url"],r["pdf_page"],r["marker"]) for r in entries}) == len(entries)
     for row in entries:
         url, page, marker = row["url"], int(row["pdf_page"]), row["marker"]
@@ -42,7 +42,8 @@ def sources(folder=None):
             code, v = url.split("/")[-1].split("v")
             assert code == row["document"]
             assert "v"+v in abstracts[code]["cited_versions"].split()
-    assert len(editions) == len(set(editions.values())) == 60
+    assert len(editions) == len(set(editions.values())) == 66
+    assert f"The tables identify {len(entries)} passages in {len(editions)} PDF editions." in article
     if folder:
         import pymupdf
         available = {digest(p):p for p in folder.glob("*.pdf")}
@@ -51,14 +52,15 @@ def sources(folder=None):
             with pymupdf.open(p) as doc:
                 text = doc[int(row["pdf_page"])-1].get_text()
                 assert normalize(row["marker"]) in normalize(text), p
-        print("Matched 60 PDF digests and all 76 page markers.")
+        print(f"Matched {len(editions)} PDF digests and all {len(entries)} page markers.")
     else:
-        print("Checked 60 edition records and 76 links without fetching PDFs.")
+        print(f"Checked {len(editions)} edition records and {len(entries)} links without fetching PDFs.")
 
 
 def check_data():
     expected = {"scaling.pdf", "scaling.py", "draw_scaling.py",
                 "corrections.csv", "penalty.csv", "contrast.csv", "parity.csv", "patches.csv", "links.csv", "gap.csv", "bounded.csv", "excess.csv", "layer.csv", "finite.csv",
+                "phase.csv", "primal.csv", "fan.csv", "mixed.csv", "sharp.csv", "contact.csv",
                 *(name+".svg" for name in PANELS)}
     manifest = (HERE/"scaling.sha256").read_text("utf8").splitlines()
     assert len(manifest) == len(expected)
@@ -83,7 +85,7 @@ def check_data():
         assert Q(row["informed"]) == p+1
         assert Q(row["ratio"]) == Q((p+1)**2,4*p)
         assert abs(Q(row["equal"]) - (p+1)*Q(row["ratio"])) <= Q(1,10**6)
-    print("Thirteen vector plates, eleven tables and both generators checked.")
+    print("Nineteen vector plates, seventeen tables and both generators checked.")
 
 
 def check_coordinates():
@@ -106,7 +108,7 @@ def check_coordinates():
 
     checked = 0
 
-    def curves(ax, limits, xy, logs=""):
+    def curves(ax, limits, xy, logs="", family="line2d"):
         nonlocal checked
         corners = points(children(ax, "patch")[0])
         x, y = zip(*corners)
@@ -116,7 +118,7 @@ def check_coordinates():
             return log(t/a)/log(b/a) if code in logs else (t-a)/(b-a)
 
         for index, values in xy.items():
-            group = children(ax, "line2d")[index]
+            group = children(ax, family)[index]
             actual = points(group)
             assert len(actual) == len(values), (index, len(actual), len(values))
             for (u,v),(xx,yy) in zip(actual, values):
@@ -505,6 +507,251 @@ def check_coordinates():
         assert len(values) == 321 and len(children(ax,"line2d")) == 3
         curves(ax,(.90,35.6,low,high),
                {0:[(1,level),(32,level)],1:values,2:values[::64]},"x")
+
+    # Recover the fixed optimum by comparing the two eigenmodes. Infer
+    # the switch from the independent root and check both shaded regions.
+    table = rows(HERE/"phase.csv")
+    marked = [17,Q(56,3),20,22,24,Q(80,3),28,31,35,40,48]
+    grid = {Q(i,1000) for i in range(50,481)} | {Q(16,3*t-16) for t in marked}
+    assert len(table) == len(grid) == 438
+    first,second,gaps,ratios = [],[],[],[]
+    fixed,fitted,observed = [],[],[]
+    for b,row in zip(sorted(grid),table,strict=True):
+        tau = 16*(1+b)/(3*b)
+        assert tau > 16
+        a = min(1,(1-sqrt(1-4*b*b))/float(b))
+        low,high = a/4,min(b,Q(1,4))
+        cost = max((1+b)*(3+(1-a)**2)/(3*(1-b)),(3+(1+a)**2)/3)
+        axis,equal = 4*(1+b)/3,(1+b)/(1-b)
+        fit = max(axis,equal)
+        if b >= Q(2,5):
+            assert abs(cost-fit) < 1e-12
+        else:
+            assert cost > fit
+        for key,value in zip(("coupling","primal_stiffness","fixed_threshold","fitted_threshold",
+                              "fixed_value","fitted_value","gap"),
+                             [b,tau,low,high,cost,fit,cost-fit],strict=True):
+            assert abs(Q(row[key])-value) < 6e-13, (b,key)
+        for key,value in zip(("assembled_peak","axis_fit","equal_fit"),[cost,axis,equal],strict=True):
+            assert abs(Q(row[key])-value) < 6e-10, (b,key)
+        first.append((float(b),float(low)))
+        second.append((float(b),float(high)))
+        gaps.append((float(b),float(cost-fit)))
+        ratios.append((float(b),float(cost/fit)))
+        if 17 <= tau <= 48:
+            fixed.append((float(tau),float(cost)))
+            fitted.append((float(tau),float(fit)))
+            if tau in marked:
+                observed.append((float(tau),float(row["assembled_peak"])))
+    assert len(fixed) == 340 and len(observed) == 11
+    for values,peak in [(gaps,5*(4-2*sqrt(3))**2/12),(ratios,8-4*sqrt(3))]:
+        x,y = max(values,key=lambda p:p[1])
+        assert x == .25 and abs(y-peak) < 1e-12
+    a,b = panels("phase")
+    assert [len(children(ax,"line2d")) for ax in (a,b)] == [4,3]
+    bounds = (.05,.48,0,.31)
+    curves(a,bounds,{0:[(.4,.25),(.4,.31)],1:first,2:second,3:[(4/17,1/8),(4/17,4/17)]})
+    n = next(i+1 for i,p in enumerate(first) if p[0] == .4)
+    def polygon(bottom,top):
+        return [top[0],*bottom[:n],top[n-1],*reversed(top[:n])]
+    curves(a,bounds,{0:polygon(first,second),1:polygon(second,[(x,.31) for x,y in second])},
+           family="FillBetweenPolyCollection")
+    curves(b,(.05,.48,-.006,.143),{0:gaps,1:[(4/17,7/68)],2:[(.25,5*(4-2*sqrt(3))**2/12)]})
+
+    # Evaluate both clipped coordinates at a prescribed ratio using exact
+    # fractions. At the tie, distinguish the endpoints from all other rays.
+    table = rows(HERE/"primal.csv")
+    assert len(table) == 401
+    tests = {i:[] for i in range(4)}
+    cases = [(Q(1,5),Q(1,4)),(Q(1,4),Q(1,4)),(Q(3,10),Q(1,4)),(Q(1,4),Q(1,2))]
+    for j,row in enumerate(table):
+        r = Q(j,400)
+        assert Q(row["ratio"]) == r
+        for i,((b,h),key) in enumerate(zip(cases,("below","tie","above","wide_tie"),strict=True)):
+            tau = 16*(1+b)/(3*b)
+            energy = Q(3,16)*(1+r*r)-(1+r)**2/tau
+            cost = Q(3,16)*(1+r*r)+min(Q(0),r*h-Q(1,4))**2
+            value = (cost/energy)/(Q(4,3)*(1+b))
+            assert abs(Q(row[key])-value) < Q(6,10**13)
+            assert (value == 1) == (j == 0 or i == 1 or (i == 3 and j == 400))
+            tests[i].append((float(r),float(value)))
+    a,b = panels("primal")
+    assert [len(children(ax,"line2d")) for ax in (a,b)] == [3,5]
+    curves(a,(16.55,49.4,1.345,2.77),{0:fixed[::-1],1:fitted[::-1],2:observed[::-1]},"x")
+    tests[4] = [(0,1),(1,1)]
+    curves(b,(-.027,1.027,.86,1.098),tests)
+
+    # Use the stationarity equations instead of the explicit path formulas.
+    # At the last sample the fixed-coupling equation is divided by 1-a
+    # before taking its limit. The actual maximizers fill the vertical line.
+    table = rows(HERE/"fan.csv")
+    assert len(table) == 141
+    rays = [Q(1,10),Q(3,10),Q(3,5),Q(7,10)]
+    left = {i:[] for i in range(4)}
+    right = {0:[(.25,0),(.25,1)],5:[],6:[(.25,0),(.25,1)]}
+    half = Q(1,2*10**12)
+    for j,row in enumerate(table):
+        h = Q(360+j,2000)
+        a = 4*h
+        assert Q(row["half_width"]) == h
+        for i,r in enumerate(rays):
+            b = Q(row[("coupling_010","coupling_030","coupling_060","coupling_070")[i]])
+            def contact(x):
+                return 4*x-a+(a*a-1)*r+(a-(3+a*a)*x)*r*r
+            assert contact(b-half) < 0 < contact(b+half)
+            if j < 140:
+                assert r < a < 4*b and b*(4+a*a) < 2*a
+            else:
+                assert b == Q(1,4)
+            left[i].append((float(h),float(b)))
+        r = Q(row["ratio_at_quarter"])
+        def quarter(x):
+            return 1-(1+a)*x-(3-a)*x*x/4
+        assert quarter(r-half) > 0 > quarter(r+half)
+        right[5].append((float(h),float(r)))
+    for i,r in enumerate(rays):
+        right[1+i] = [(.18,float(r)),(.25,float(r))]
+        right[7+i] = [(.25,float(r))]
+    left[4],left[5] = [(.18,.25),(.25,.25)],[(.25,.25)]
+    right[11] = [(.25,sqrt(6)-2)]
+    a,b = panels("fan")
+    assert [len(children(ax,"line2d")) for ax in (a,b)] == [6,12]
+    curves(a,(.178,.2545,.179,.322),left)
+    curves(b,(.178,.2545,-.045,1.045),right)
+
+    # Recompute both individually normalized costs in physical weights.
+    # The two minimizers of the separable mean solve (8p+13)u=34p-13.
+    table = rows(HERE/"mixed.csv")
+    assert len(table) == 401
+    left = {0:[(.5,.9),(.5,1.75)],1:[],2:[],3:[],4:[(.5,1.75)]}
+    right = {0:[(.65,.96),(.65,1.75)],1:[],2:[],3:[(.65,1.75)]}
+
+    def aligned(offset):
+        w = (2+offset)/4
+        return (w*w+3*(1-w)**2)/2/Q(13,56)
+
+    def opposed(offset):
+        w = (2+offset)/4
+        return (3*w*w+(1-w)**2)/2/Q(3,8)
+
+    for j,row in enumerate(table):
+        p,u = Q(j,400),Q(j-200,200)
+        plus,minus = aligned(u),opposed(u)
+        mix = (13*plus+7*minus)/20
+        optimum = (34*p-13)/(8*p+13)
+        assert -1 <= optimum <= 1
+        cost = p*aligned(optimum)+(1-p)*opposed(optimum)
+        assert mix-Q(7,4) == Q(7,15)*(u-Q(1,2))**2
+        assert Q(7,4)-cost == (8*p+13)*(optimum-Q(1,2))**2/39
+        assert (cost == Q(7,4)) == (p == Q(13,20))
+        for key,value in zip(("offset","aligned","opposed","mixture","probability",
+                              "optimal_offset","optimized","single"),
+                             (u,plus,minus,mix,p,optimum,cost,Q(28,17)),strict=True):
+            assert abs(Q(row[key])-value) <= Q(1,2*10**12)
+        for i,value in enumerate((plus,minus,mix),1):
+            left[i].append((float(u),float(value)))
+        right[1].append((float(p),float(cost)))
+        right[2].append((float(p),28/17))
+    a,b = panels("mixed")
+    assert [len(children(ax,"line2d")) for ax in (a,b)] == [5,4]
+    curves(a,(-1.04,1.04,.9,3.94),left)
+    curves(b,(-.02,1.02,.96,1.92),right)
+
+    # Parameterize the slope by the center. Bracket the largest root of
+    # the secant pencil independently of floating-point eigensolvers.
+    table = rows(HERE/"sharp.csv")
+    assert len(table) == 401
+    left = {0:[(4/17,0),(4/17,7/23)],1:[],2:[(0,0),(.4,0)],3:[(4/17,7/23)]}
+    right = {0:[],1:[],2:[],3:[(0,7/23)]}
+    half = Q(1,2*10**12)
+    for i,row in enumerate(table):
+        z,d = Q(i,400),Q(i,800)
+        b = 2*z/(4+z*z)
+        den = z**4+z*z+4
+        e = 1-12*z*z/den
+        slope = 2*z*(1-z*z)*(z*z+2*z+4)/(3*den)
+        assert (slope > 0) == (-1 < e < 1) == (0 < i < 400)
+        lower,upper = Q(7,23),Q(7,23)+Q(7,13)*d
+        for key,value in zip(("center","coupling","tangent","slope","distance","lower","upper"),
+                             (z,b,e,slope,d,lower,upper),strict=True):
+            assert abs(Q(row[key])-value) <= half
+        ray = Q(row["ray"])
+
+        def secular(value):
+            x = Q(17,7)*value
+            return (d-1-x)*(lower+d*lower**2-x)-(1-lower+Q(4,17)*x)**2
+
+        assert secular(ray-half) < 0 < secular(ray+half)
+        if i:
+            assert lower < ray-half < ray+half < upper
+        else:
+            assert abs(ray-lower) <= half
+        left[1].append((float(b),float(slope)))
+        for j,value in enumerate((lower,ray,upper)):
+            right[j].append((float(d),float(value)))
+    # Isolate the maximum between rational points, then propagate this
+    # interval through both coordinates of the independent peak marker.
+    lo,hi = Q("0.59117777819966964"),Q("0.59117777819966965")
+
+    def critical(x):
+        return x**8+8*x**5+35*x**4+32*x**3+40*x*x-16*x-16
+
+    assert critical(lo) < 0 < critical(hi)
+    peak_b,peak_s = Q("0.271837672828224"),Q("0.317163943422588")
+    err = Q(1,2*10**15)
+    assert peak_b-err < 2*lo/(4+hi*hi) < 2*hi/(4+lo*lo) < peak_b+err
+    low = 2*lo*(1-hi*hi)*(lo*lo+2*lo+4)/(3*(hi**4+hi*hi+4))
+    high = 2*hi*(1-lo*lo)*(hi*hi+2*hi+4)/(3*(lo**4+lo*lo+4))
+    assert peak_s-err < low < high < peak_s+err
+    assert max(Q(row["slope"]) for row in table) < low
+    assert Q("0.3171635") < low < high < Q("0.3171645")
+    assert "Peak 0.317164" in (HERE/"sharp.svg").read_text("utf8")
+    left[4] = left[3]
+    left[3] = [(float(peak_b),float(peak_s))]
+    a,b = panels("sharp")
+    assert [len(children(ax,"line2d")) for ax in (a,b)] == [5,4]
+    curves(a,(-.01,.41,-.012,.389),left)
+    curves(b,(-.012,.512,.277,.598),right)
+
+    # Test both rounded ordinates against the secant characteristic
+    # equation. This checks the small slack without subtracting two
+    # independently rounded CSV columns.
+    table = rows(HERE/"contact.csv")
+    assert len(table) == 481
+    left = {0:[],1:[],2:[(0,0),(7/24,91/864)]}
+    right = {0:[],1:[(0,0),(7/24,0)]}
+    half = Q(1,2*10**18)
+    z,b = Q(2,3),Q(3,10)
+    for i,row in enumerate(table):
+        d = Q(i,480)
+        excess,slack = Q(row["excess"]),Q(row["slack"])
+        q = (2*z*(1-z*z)+d*z*z)/(1+z*z-2*b*z)
+        bound = (1+b)*d*q/3
+        assert abs(Q(row["distance"])-d) <= half
+        assert abs(Q(row["bound"])-bound) <= half
+        assert slack >= 0 and (slack == 0) == (d in (0,Q(7,24)))
+        assert (1-b*b)*q*q-(d-2*z+2*b)*q-1 == -((24*d-7)/47)**2
+        if d:
+            def determinant(value):
+                x = 3*value/((1+b)*d)
+                return x*(x+2*z-d)-(1+b*x)**2
+            for ordinate in (excess,bound+slack):
+                assert determinant(ordinate-half) < 0 < determinant(ordinate+half)
+        else:
+            assert excess == bound == 0
+        if d == Q(7,24):
+            assert z-d == Q(3,8) and bound == Q(91,864)
+            # The remaining rank-one form is (x-zy)^2/[z(1-bz)].
+            h = 1/(z*(1-b*z))
+            assert (q+2*z-d,-b*q-1,q) == (h,-z*h,z*z*h)
+        left[0].append((float(d),float(excess)))
+        left[1].append((float(d),float(bound)))
+        if d <= Q(2,5):
+            right[0].append((float(d),float(slack)))
+    a,b = panels("contact")
+    assert [len(children(ax,"line2d")) for ax in (a,b)] == [3,2]
+    curves(a,(-.026,1.026,-.018,.565),left)
+    curves(b,(-.01,.41,-.000011,.000315),right)
     print(f"Reconciled {checked} SVG samples, 64 matrix cells, 36 mesh cells and 3,362 link cells.")
 
 
@@ -531,7 +778,7 @@ def pages():
                           abs((s["bbox"][0]+s["bbox"][2])/2-x) < 2]
                 assert "Bold" in title["font"]
                 assert marker["bbox"][2]+8 < title["bbox"][0]
-    print("Thirteen PDF sheets with embedded Times and STIX fonts and centered panel headings.")
+    print("Nineteen PDF sheets with embedded Times and STIX fonts and centered panel headings.")
 
 
 if __name__ == "__main__":

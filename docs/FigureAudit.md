@@ -2,9 +2,22 @@
 
 [Home](../README.md) · [Figure index](FIGURES.md) · [Methods and numerical results](Results.md) · [Proof coverage](ScientificReview.md)
 
-The [thirteen BDDC plates](../References/Interfaces/scaling.pdf?raw=1) use 21 grid pairs, two exact inclusion calculations, 81 conductances, nine pairs of networks, 81 coupling shares and 1,681 pairs of independent couplings. Plate 9 checks two diagonal weights on 1,681 pairs and 181 jump angles, including both axis directions. Run `python References/Interfaces/check_scaling.py --plates` to check the file digests, 17,090 SVG samples, cell assignments, numeric records, embedded Times and STIX fonts and panel alignment. The [matrix experiment](../References/Interfaces/scaling.py) independently checks peak and unit eigenvalues.
+The [nineteen BDDC plates](../References/Interfaces/scaling.pdf?raw=1) use 21 grid pairs, two exact inclusion calculations, 81 conductances, nine pairs of networks, 81 coupling shares and 1,681 pairs of independent couplings. Plate 9 checks two diagonal weights on 1,681 pairs and 181 jump angles, including both axis directions. Run `python References/Interfaces/check_scaling.py --plates` to check the file digests, 27,645 SVG samples, cell assignments, numeric records, embedded Times and STIX fonts and panel alignment. The [matrix experiment](../References/Interfaces/scaling.py) independently checks peak and unit eigenvalues.
 
 Plates 10–13 compare [1,089 pairs of optimal values](../References/Interfaces/bounded.csv), [546 samples of each excess curve](../References/Interfaces/excess.csv), [601 rescaled coordinates](../References/Interfaces/layer.csv) and [513 finite-width peaks](../References/Interfaces/finite.csv). The checks distinguish the value on an axis from the limit through positive ratios. For the last plate, the data extend to 256 and the drawing stops at 32. The stationary equation is tested independently of the displayed rounding. The formulas and the plotted quantities are defined in the [bounded-weight study](../References/Interfaces/Bounded.md).
+
+Plates 14–19 in the BDDC volume correspond to plates 85–90 in the [figure book](FIGURES.md). The [primal stiffness study](../References/Interfaces/Phases.md) has six tables.
+
+| Quantity | Samples | Independent comparison |
+|---|---:|---|
+| [Coupling and thresholds](../References/Interfaces/phase.csv) | 438 | Eigenvalues of the assembled operator and fitted tests on the axis and the equal jump |
+| [Fitted quotients](../References/Interfaces/primal.csv) | 401 ratios | Four box-constrained fits per ratio, each divided by the fitted value on the axis |
+| [Paths to the tie](../References/Interfaces/fan.csv) | 141 widths | 700 interior eigenvectors and the limiting set at the common endpoint |
+| [Mixtures](../References/Interfaces/mixed.csv) | 401 rows | Fits over both offsets and evaluation at the prescribed common offset |
+| [Weight sensitivity](../References/Interfaces/sharp.csv) | 401 rows | The four edges of the unit square in the maximum norm at 399 interior couplings and a separate displacement calculation |
+| [Quadratic contact](../References/Interfaces/contact.csv) | 481 displacements | Spectral comparison and the characteristic equation near both zeros of the slack |
+
+The 2,263 rows include endpoint limits in the direction and slope tables. The number of table rows differs from the number of coordinates read from the plots. The vector checks count paths and markers, including points delimiting the filled regions.
 
 ## Interface and iteration examples
 

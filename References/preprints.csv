@@ -50,7 +50,7 @@ arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versio
 1701.06951,https://arxiv.org/abs/1701.06951,2017-01-24,A fast and stable test to check if a weakly diagonally dominant matrix is a nonsingular M-matrix,"Azimzadeh, Parsiad",v1 v2 v3 v4,v4,0,2,2026-12-23
 1703.06494,https://arxiv.org/abs/1703.06494,2017-03-19,Coupling parallel adaptive mesh refinement with a nonoverlapping domain decomposition solver,"Kůs, Pavel | Šístek, Jakub",v1,v1,0,1,2026-12-25
 1704.07674,https://arxiv.org/abs/1704.07674,2017-04-25,An adaptive BDDC algorithm in variational form for mortar discretizations,"Peng, Jie | Shu, Shi | Wang, Junxian",v1,v1,0,1,2026-12-25
-1705.07288,https://arxiv.org/abs/1705.07288,2017-05-20,"Orthogonality to matrix subspaces, and a distance formula","Grover, Priyanka",v1,v1,0,1,2026-12-25
+1705.07288,https://arxiv.org/abs/1705.07288,2017-05-20,"Orthogonality to matrix subspaces, and a distance formula","Grover, Priyanka",v1,v1,0,2,2026-12-26
 1706.03333,https://arxiv.org/abs/1706.03333,2017-06-11,Further improvements of Young inequality,"Furuichi, Shigeru",v1 v2 v3,v3,0,1,2026-12-25
 1706.09179,https://arxiv.org/abs/1706.09179,2017-06-28,Randomized Local Model Order Reduction,"Buhr, Andreas | Smetana, Kathrin",v1 v2 v3,,1,0,2026-12-23
 1708.03599,https://arxiv.org/abs/1708.03599,2017-08-11,BDDC and FETI-DP for the Virtual Element Method,"Bertoluzza, Silvia | Pennacchio, Micol | Prada, Daniele",v1 v2 v3,v3,0,1,2026-12-25
@@ -138,7 +138,7 @@ arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versio
 2504.00510,https://arxiv.org/abs/2504.00510,2025-04-01,Operator Learning with Domain Decomposition for Geometry Generalization in PDE Solving,"Huang, Jianing | Zhang, Kaixuan | Wu, Youjia | Cheng, Ze",v1 v2,v2,0,4,2026-12-23
 2504.04859,https://arxiv.org/abs/2504.04859,2025-04-07,Block BDDC/FETI-DP Preconditioners for Three-Field mixed finite element Discretizations of Biot's consolidation model,"Chu, Hanyu | Pavarino, Luca Franco | Zampini, Stefano",v1,v1,0,1,2026-12-25
 2504.11383,https://arxiv.org/abs/2504.11383,2025-04-15,Time Marching Neural Operator FE Coupling: AI Accelerated Physics Modeling,"Wang, Wei | Hakimzadeh, Maryam | Ruan, Haihui | Goswami, Somdatta",v1 v2 v3 v4,v1 v4,1,9,2026-12-23
-2506.09687,https://arxiv.org/abs/2506.09687,2025-06-11,Matrix best approximation in the spectral norm,"Faber, Vance | Liesen, Jörg | Tichý, Petr",v1,v1,0,3,2026-12-26
+2506.09687,https://arxiv.org/abs/2506.09687,2025-06-11,Matrix best approximation in the spectral norm,"Faber, Vance | Liesen, Jörg | Tichý, Petr",v1,v1,0,4,2026-12-26
 2506.11956,https://arxiv.org/abs/2506.11956,2025-06-13,Analysis of BDDC preconditioners for non-conforming polytopal hybrid discretisation methods,"Badia, Santiago | Droniou, Jerome | Manyer, Jordi | Tushar, Jai",v1 v2,v2,0,1,2026-12-25
 2506.17145,https://arxiv.org/abs/2506.17145,2025-06-20,Worst-case convergence analysis of relatively inexact gradient descent on smooth convex functions,"Vernimmen, Pierre | Glineur, François",v1 v2,v1,0,2,2026-12-23
 2507.15452,https://arxiv.org/abs/2507.15452,2025-07-21,Neural Preconditioning via Krylov Subspace Geometry,"Dimola, Nunzio | Coclite, Alessandro | Zunino, Paolo",v1,v1,0,2,2026-12-23

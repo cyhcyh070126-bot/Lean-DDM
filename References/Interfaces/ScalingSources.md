@@ -153,6 +153,94 @@ For a fixed pair, the supremum of the quotient over nonzero jumps is a squared o
 
 For these trace forms the worst values agree exactly when $0\le h\le1/8$. For larger boxes the fitted pair gives a strictly smaller worst value. This value first reaches the unrestricted optimum $28/17$ at $h=4/17$. The constants depend on the prescribed quadratic forms.
 
+## Primal coupling and mixed tests
+
+In the [family with variable primal coupling](Phases.md), the dual blocks of the two local forms stay fixed. The common primal value can move when the jump is prescribed. Eliminating this value changes the denominator of the quotient. It leaves the numerator unchanged because the complementary correction has zero primal component.
+
+| Source and locator | Role of the primal coordinate |
+|---|---|
+| [Pechstein and Dohrmann (2016), Definition 2.21](https://ricamwww.ricam.oeaw.ac.at/files/reports/16/rep16-20.pdf#page=14) | Equation (30) imposes continuity through linear functionals of the jump. Here one functional selects the third coordinate. Its common value remains free in the minimization. |
+| [Pechstein and Dohrmann (2016), Remark 5.15](https://ricamwww.ricam.oeaw.ac.at/files/reports/16/rep16-20.pdf#page=37) | Part (ii) explains how retaining neighboring primal constraints can introduce off-diagonal blocks in the reduced eigenproblem. This is a related mechanism. The example here varies coupling to one shared coordinate while keeping both dual blocks fixed. |
+| [Calvo and Widlund (2015), minimum norm extension](https://cs.nyu.edu/media/publications/TR2015-979.pdf#page=6) | The minimum-energy extension subtracts a Schur term containing the off-diagonal face block. Their extension is local to one subdomain. The two-trace calculation minimizes over a common primal value. |
+
+On the two-dimensional jump space let $G$ represent the positive definite minimum energy and let $M(w)$ represent the complementary energy for a pair of weights $w$. A single nonzero jump $d$ defines the matrix
+
+```math
+X_d=\frac{dd^\top}{d^\top Gd}.
+```
+
+A mixture assigns probabilities to such tests and uses their weighted mean. The possible means form a compact convex set. Indeed, conjugating by $G^{1/2}$ takes this set to the positive semidefinite matrices of trace one, whose spectral decompositions give the probabilities and directions.
+
+```math
+\begin{aligned}
+\mathcal X&=\{X\succeq 0:\mathrm{tr}(GX)=1\},\\[6pt]
+\Phi(X,w)&=\mathrm{tr}(M(w)X).
+\end{aligned}
+```
+
+At fixed weights a linear objective on $\mathcal X$ attains its maximum at a rank-one test. At fixed $X$ the objective is a convex combination of squared norms of affine functions of the weights. For a nonempty closed bounded weight box $K$, denote the best fixed value by $C$. Sion’s theorem then gives
+
+```math
+\begin{aligned}
+C&=\min_{w\in K}\max_{X\in\mathcal X}\Phi(X,w)\\[7pt]
+ &=\max_{X\in\mathcal X}\min_{w\in K}\Phi(X,w).
+\end{aligned}
+```
+
+The right side requires one pair of weights for the entire mixture. Restricting the outer maximum on the right to $X_d$ recovers the fitted value. The [two-direction calculation](#more-than-one-test-direction) illustrates the distinction. Its two normalized tests have probabilities $13/20$ and $7/20$ and give a rank-two mean.
+
+| Source and locator | Role of the test space |
+|---|---|
+| [Sion (1958), 3.4. Theorem](https://msp.org/pjm/1958/8-1/pjm-v8-n1-p14-p.pdf#page=5) | On p. 174 the minimax equality applies to compact convex strategy sets. For the energy quotient one can use the diagonal weight box and positive semidefinite jump moments of unit energy. A single jump restricts the moment to rank one, a nonconvex set. |
+| [Overton (1992), Theorem 1](https://courant.nyu.edu/~overton/papers/pdffiles/lsoe.pdf#page=4) | Equations (1)–(3) on p. 91 give equal maxima over unit vectors and positive semidefinite matrices of trace one. After normalization in the jump energy, this replacement preserves the worst value at any fixed weights. |
+| [Overton (1992), Theorem 3](https://courant.nyu.edu/~overton/papers/pdffiles/lsoe.pdf#page=5) | Equation (7) on p. 92 represents generalized gradients by positive semidefinite multipliers of unit trace on the leading eigenspace. At an interior optimum, a mixture of two active directions can cancel the weight derivatives even when no single direction does. |
+| [Martínez-Legaz (2005), Theorem 2.2](https://journalofconvexanalysis.com/articles/jca12009/jca12009.pdf#page=2) | The joint image of the unit sphere under two real quadratic forms is convex in dimension at least three. The two weight derivatives are quadratic forms on the active jump space. The shared primal coordinate does not raise its dimension above two. |
+| [Grover (2017), best possible upper bound on rank](https://arxiv.org/pdf/1705.07288v1#page=10) | Remark 4 gives a case where every admissible density matrix has full rank. For a nonzero scalar multiple of the identity and the complex traceless subspace the density is the normalized identity. The restricted real jump problem has a different, coupling-dependent moment. |
+| [Faber, Liesen and Tichý (2025), Corollary 7](https://arxiv.org/pdf/2506.09687v1#page=8) | Equation (2.5) uses positive weights on singular vector pairs to certify a best spectral approximation from a linear space. The two balanced tests here give an explicit distribution for the interior solution. At the boundary of the weight box, the directional inequalities are one-sided. |
+
+These results explain why mixing jumps changes the optimization problem. The locations of the transitions depend on the entries of the trace matrices. None of the cited comparison results gives the transition parameters for this family.
+
+## Sharp growth of the fixed quotient
+
+When $0<b<2/5$ and $z<a$, the [first threshold](Phases.md) $z$ satisfies $b(4+z^2)=2z$ and $0<z<1$. With $D_b(x,y)=x^2+y^2-2bxy$, write the largest normalized quotient at fixed offsets as
+
+```math
+\begin{aligned}
+Q_{s,t}(x,y)&=3(x^2+y^2)\\[3pt]
+&\quad +(sx-y)^2+(ty-x)^2,\\[6pt]
+F_b(s,t)&=\max_{D_b(x,y)=1}Q_{s,t}(x,y).
+\end{aligned}
+```
+
+The identity $Q_{z,z}=(4+z^2)D_b$ makes every jump direction active. For a perturbation $v=(v_1,v_2)$ define
+
+```math
+\begin{aligned}
+H_v(x,y)&=2v_1(zx^2-xy)\\[3pt]
+&\quad+2v_2(zy^2-xy),\\[6pt]
+\psi_b(v)&=\max_{D_b(x,y)=1}H_v(x,y).
+\end{aligned}
+```
+
+At a fixed jump the change in the numerator along $t v$ is $tH_v(x,y)+t^2(v_1^2x^2+v_2^2y^2)$. On the energy ellipse, $(1-b)(x^2+y^2)\le 1$. Maximizing over the ellipse gives, for $t\ge 0$,
+
+```math
+\begin{aligned}
+E_b(t,v)&=F_b(z+tv_1,z+tv_2)\\[3pt]
+ &\quad -F_b(z,z),\\[6pt]
+0&\le E_b(t,v)-t\psi_b(v)\\[3pt]
+ &\le \frac{t^2\lVert v\rVert_\infty^2}{1-b}.
+\end{aligned}
+```
+
+Consequently $\psi_b$ is the one-sided directional derivative. Its minimum on $\lVert v\rVert_\infty=1$ gives the largest global linear growth constant on the box. The lower estimate holds for every displacement, and every direction is feasible for sufficiently small positive $t$ because $z<a$. The physical quotient carries the additional factor $(1+b)/3$.
+
+| Source and locator | Relation to the growth estimate |
+|---|---|
+| [Hiriart-Urruty and Lewis (1999), Theorem 3.3](https://people.orie.cornell.edu/aslewis/publications/99-clarke.pdf#page=5) | Equation (3.4) on p. 17 gives the directional derivative of the largest eigenvalue by restricting the perturbation to its leading eigenspace. After normalization in the jump energy, the whole two-dimensional space is active at the optimum. |
+| [Lewis (1999), Lemma 5](https://people.orie.cornell.edu/aslewis/publications/99-nonsmooth.pdf#page=13) | The first-order expansion on p. 13 has a remainder uniform in the direction of a symmetric matrix perturbation. The sum of two squared residuals here gives an explicit quadratic bound in the offsets. |
+| [Burke and Deng (2002), Theorem 2.2](https://sites.math.washington.edu/~burke/papers/reprints/45-wsm1-better-copy.pdf#page=5) | Equation (7) characterizes weak sharp minima for a lower semicontinuous convex objective on a closed convex set. At an isolated interior minimizer the criterion reduces to a lower bound on directional derivatives in the chosen norm. Here the distance is the maximum of the two absolute offset changes. |
+
 ## Continuity at a vanishing jump component
 
 Let $m_h(d)$ be the least quotient at a nonzero jump $d$ over the finite box, and let $m_\infty(d)$ be the unrestricted minimum. The [excess near an axis](Bounded.md#directions-near-an-axis) compares these values at the same jump before taking a supremum. Along $d=(1,r,0)$, the unrestricted value approaches $21/17$ as $r$ decreases to zero but equals $28/17$ on the axis. A finite box gives a continuous value taking $28/17$ there. The excess therefore approaches $7/17$ while its value on the axis is zero.
@@ -183,6 +271,6 @@ The filter specifies the scalar factors. The trace forms supply the denominator 
 
 The four-coordinate example fixes the primal space, leaves both diagonal blocks of each subdomain visible and varies the off-diagonal couplings. The loss is relative to the best scalar for each system. This comparison differs from lower bounds for a prescribed coefficient rule, minimization over matrix scalings, or enrichment of the coarse space. The comparisons above establish relevant precedents. The sharp comparison with scalar and matrix benchmarks is a result of this development. The search does not establish its priority.
 
-The tables identify 76 passages in 60 PDF editions. Page numbers count from the first PDF page, including cover sheets. For arXiv, dates refer to first postings except for the January 2008 revision of the multispace paper and the March 2020 version of Dittmer et al. The links specify the versions used. Proceedings dates refer to publication. The Li and Widlund report carries a January 2005 title-page date and the identifier TR2004-857. The three publisher links in the opening discussion serve as bibliographic pointers. The report and journal version of the same work count as one study.
+The tables identify 88 passages in 66 PDF editions. Page numbers count from the first PDF page, including cover sheets. For arXiv, dates refer to first postings except for the January 2008 revision of the multispace paper and the March 2020 version of Dittmer et al. The links specify the versions used. Proceedings dates refer to publication. The Li and Widlund report carries a January 2005 title-page date and the identifier TR2004-857. The three publisher links in the opening discussion serve as bibliographic pointers. The report and journal version of the same work count as one study.
 
 Run `python References/Interfaces/check_scaling.py` to compare the links, digests and data tables. The optional `--pdf-dir` argument accepts a directory of the recorded editions, with any filenames. The checker locates each PDF by SHA-256 and verifies its page marker. A match identifies the passage. Interpreting it requires reading the hypotheses.

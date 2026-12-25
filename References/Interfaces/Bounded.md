@@ -4,6 +4,8 @@
 
 In this example, fitting two weights to a single interface jump gives the optimal fixed spectral bound exactly when the allowed half-width is at most $1/8$. Beyond that threshold the fixed bound stays at $7/4$, while the worst fitted value falls to $28/17$ at half-width $4/17$. Even after both values stabilize, jumps close to an axis remain sensitive to the weight bounds.
 
+The [extension to variable primal stiffness](Phases.md) keeps both dual blocks fixed. It locates both thresholds for every member of the family and determines the largest ratio between the corresponding values.
+
 ## The trace problem
 
 Consider balancing domain decomposition by constraints (BDDC) with two dual coordinates and one common primal coordinate. The local real [positive definite forms](DualPrimal.lean#L3894) have matrices

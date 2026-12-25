@@ -618,6 +618,296 @@ def finite_study():
         yield tuple(map(float,(h,x,shift,peak)))
 
 
+PHASE_COLUMNS = ("coupling primal_stiffness fixed_threshold fitted_threshold "
+                 "fixed_value fitted_value gap assembled_peak axis_fit equal_fit")
+PRIMAL_COLUMNS = "ratio below tie above wide_tie"
+STIFFNESSES = (17, Fraction(56,3), 20, 22, 24, Fraction(80,3), 28, 31, 35, 40, 48)
+
+
+def primal_pair(b):
+    """Vary the shared primal stiffness, leaving both dual blocks fixed."""
+    assert 0 < b < .5
+    tau = 16*(1+b)/(3*b)
+    B = np.array([[.5,.25,1.],[.25,.5,1.],[1.,1.,tau/2]])
+    A = np.diag([1.,1.,tau])-B
+    assert tau > 16 and min(eigvalsh(A)[0],eigvalsh(B)[0]) > 0
+    pair = Pair(A,B,[0,1])
+    check(pair.j, (3/16)*np.eye(2)-np.ones((2,2))/tau)
+    check(pair.j, 3*np.array([[1.,-b],[-b,1.]])/(16*(1+b)))
+    return tau,pair
+
+
+def phase_study():
+    """Compare the two saturation thresholds with spectra and local fits."""
+    # Include both transition values and the marked stiffnesses exactly.
+    grid = {Fraction(i,1000) for i in range(50,481)}
+    grid.update(Fraction(16,3*t-16) for t in STIFFNESSES)
+    for key in sorted(grid):
+        b = float(key)
+        tau,pair = primal_pair(b)
+        offset = 4*b/(1+np.sqrt(1-4*b*b)) if b < .4 else 1.
+        low,high = offset/4,min(b,.25)
+        fixed = (1+b)*(3+(1-offset)**2)/(3*(1-b))
+        fitted = (1+b)*max(4.,3/(1-b))/3
+        gap = (1+b)*(offset**2 if b <= .25 else (1-offset)**2/(1-b))/3
+        check(fixed-fitted,gap)
+        assert (gap > 0) == (low < high) == (b < .4)
+        if key == Fraction(1,4):
+            check([gap,fixed/fitted],[5*(4-2*np.sqrt(3))**2/12,8-4*np.sqrt(3)])
+
+        # The assembled scalar optimum comes from a spectral bisection.
+        # The complementary diagonal correction has entries 1-left.
+        left,assembled = pair.optimum()
+        check([1-left,assembled],[.5+low,fixed])
+        check(pair.matrix_peak((.5+low)*np.eye(2)),fixed)
+        refit = direction_solver(pair)
+        axis, equal = np.array([1.,0.]), np.ones(2)
+        axis_fit, equal_fit = refit(.25,axis), refit(.25,equal)
+        check(max(axis_fit,equal_fit),fitted)
+        check(refit(low,equal),fixed)
+        check(refit(high,axis if b <= .25 else equal),fitted)
+
+        if low < high:
+            # At the midpoint the active ray is strictly inside the first arc.
+            h = (low+high)/2
+            a = 4*h
+            vals,vecs = eigh(np.array([[4.,-a],[-a,3+a*a]]),
+                             np.array([[1.,-b],[-b,1.]]))
+            ratio = vecs[1,-1]/vecs[0,-1]
+            assert 0 < ratio < a
+            interior = refit(h,np.array([1.,ratio]))
+            check(interior,(1+b)*vals[-1]/3)
+            assert fitted < interior < fixed
+        measured = [f"{v:.9f}" for v in (assembled,axis_fit,equal_fit)]
+        yield b,tau,low,high,fixed,fitted,gap,*measured
+
+
+def primal_study():
+    """Normalize the fitted quotient by its value on the first axis."""
+    cases = [(.20,.25),(.25,.25),(.30,.25),(.25,.50)]
+    solvers = [direction_solver(primal_pair(b)[1]) for b,_ in cases]
+    for j in range(401):
+        r = j/400
+        values = []
+        for (b,h),refit in zip(cases,solvers,strict=True):
+            a = 4*h
+            val = (3*(1+r*r)+max(0.,1-a*r)**2)/(4*(1+r*r-2*b*r))
+            measured = refit(h,np.array([1.,r]))
+            check(val*4*(1+b)/3,measured)
+            values.append(val)
+        yield r,*values
+
+
+FAN_COLUMNS = "half_width coupling_010 coupling_030 coupling_060 coupling_070 ratio_at_quarter"
+FAN_RATIOS = (.1,.3,.6,.7)
+
+
+def fan_study():
+    """Continue maximizing directions to a common parameter pair."""
+    a,r,v,b = sp.symbols("a r v b")
+    n = a*(1-r**2)+(1-a*a)*r
+    L = 4-(3+a*a)*r**2
+    arc = 4-2*a*v+(3+a*a)*v**2
+    residual = L*(1+v**2)-2*n*v-(1-r**2)*arc
+    assert sp.expand(residual-(1-a*a)*(v-r)**2) == 0
+    outer = (a-r)*((v-a)*(1-r*v)+(v-r)*(1-a*v))
+    assert sp.expand(residual-(1-r**2)*(v-a)**2-outer) == 0
+    contact = (4*b-a)+(a*a-1)*r+(a-(3+a*a)*b)*r**2
+    quarter = (1-a)*(1-(1+a)*r-(3-a)*r**2/4)
+    assert sp.expand(contact.subs(b,sp.Rational(1,4))-quarter) == 0
+
+    for j in range(141):
+        h = (360+j)/2000
+        a = 4*h
+        couplings = []
+        for r in FAN_RATIOS:
+            n = a*(1-r*r)+(1-a*a)*r
+            L = 4-(3+a*a)*r*r
+            couplings.append(n/L)
+        # Keep the incoming ratio on the fixed-coupling path at its endpoint.
+        # The whole tie set at that point is drawn separately.
+        fixed = 2/(np.sqrt(a*a+a+4)+1+a)
+        for b,r in zip(couplings+[.25],(*FAN_RATIOS,fixed),strict=True):
+            _,pair = primal_pair(b)
+            value = direction_solver(pair)(h,np.array([1.,r]))
+            modes,vec = eigh(np.array([[4.,-a],[-a,3+a*a]]),np.array([[1.,-b],[-b,1.]]))
+            check(value,(1+b)*modes[-1]/3)
+            check(modes[-1],(4-(3+a*a)*r*r)/(1-r*r))
+            if j < 140:
+                assert a < 4*b and b*(4+a*a) < 2*a
+                assert modes[0] < modes[1]
+                check(vec[1,-1]/vec[0,-1],r)
+            else:
+                check([b,*modes],[.25,4.,4.])
+        yield h,*couplings,fixed
+
+
+MIXED_COLUMNS = "offset aligned opposed mixture probability optimal_offset optimized single"
+
+
+def mixed_study():
+    """Fit two normalized jumps with independent diagonal weights."""
+    pair = diagonal_pair()
+    LA,LB = (np.linalg.cholesky(M).T[:, :2] for M in (pair.A,pair.B))
+
+    def task(d):
+        norm = np.sqrt(d@pair.j@d)
+        return np.vstack([LA,LB])*d/norm, np.r_[np.zeros(3),LB@d]/norm
+
+    P,y = task(np.array([1.,1.]))
+    N,v = task(np.array([1.,-1.]))
+    single = direction_solver(pair)(.25,np.array([1.,0.]))
+    check(single,28/17)
+    check(pair.matrix_peak(.625*np.eye(2)),7/4)
+    for j in range(401):
+        u,p = (j-200)/200,j/400
+        w = np.full(2,.5+u/4)
+        plus,minus = (7/13)*(3+(1-u)**2),(3+(1+u)**2)/3
+        mix = (13*plus+7*minus)/20
+        ep,en = P@w-y,N@w-v
+        check([ep@ep,en@en],[plus,minus])
+        check(mix,7/4+7/15*(u-.5)**2)
+        # Scale the residuals before stacking. Each task has its own
+        # denominator. The box is imposed on the two physical weights.
+        S = np.vstack([np.sqrt(p)*P,np.sqrt(1-p)*N])
+        rhs = np.r_[np.sqrt(p)*y,np.sqrt(1-p)*v]
+        fit = lsq_linear(S,rhs,bounds=(.25,.75),method="bvls",tol=1e-13)
+        assert fit.success
+        alpha,beta = 7*p/13,(1-p)/3
+        optimum = (alpha-beta)/(alpha+beta)
+        cost = 3*(alpha+beta)+4*alpha*beta/(alpha+beta)
+        check(fit.x,np.full(2,.5+optimum/4))
+        check(2*fit.cost,cost)
+        check(cost,7/4-(alpha+beta)*(optimum-.5)**2)
+        yield u,plus,minus,mix,p,optimum,cost,28/17
+
+
+SHARP_COLUMNS = ("center coupling tangent slope distance ray lower upper")
+
+
+def sharp_maximum():
+    """Isolate the unique positive critical point independently of the mesh."""
+    z = sp.Symbol("z")
+    slope = 2*z*(1-z*z)*(z*z+2*z+4)/(3*(z**4+z*z+4))
+    polynomial = z**8+8*z**5+35*z**4+32*z**3+40*z**2-16*z-16
+    assert sp.cancel(sp.diff(slope,z)+2*polynomial/(3*(z**4+z*z+4)**2)) == 0
+    # The derivative of polynomial/z has positive numerator for z>0.
+    assert all(c >= 0 for c in sp.Poly(sp.cancel(z*z*sp.diff(polynomial/z,z)),z).all_coeffs())
+    evaluate = sp.lambdify(z,polynomial,modules="math")
+    lo,hi = Fraction(0),Fraction(1)
+    for _ in range(64):
+        mid = (lo+hi)/2
+        if evaluate(mid) < 0:
+            lo = mid
+        else:
+            hi = mid
+    assert evaluate(lo) < 0 < evaluate(hi)
+    z = (lo+hi)/2
+    return float(2*z/(4+z*z)),float(2*z*(1-z*z)*(z*z+2*z+4)/(3*(z**4+z*z+4)))
+
+
+def sharp_study():
+    """Test all four edges of the max-norm unit square and the sharp ray."""
+    from scipy.optimize import minimize_scalar
+
+    def linear_term(pair,z):
+        W = (.5+z/4)*np.eye(2)
+        R = pair.a@W+pair.b@(W-np.eye(2))
+
+        def derivative(u,v):
+            M = np.diag([u,v])@R/4
+            return M+M.T
+
+        return derivative
+
+    # At the reference coupling, form the difference quotient before
+    # computing the eigenvalue. The two eigenvalues coincide at the center.
+    ref = diagonal_pair()
+    direction = np.diag([-1.,7/23])/4
+    first = linear_term(ref,.5)(-1,7/23)
+    second = direction@(ref.a+ref.b)@direction
+    peak_coupling,peak = sharp_maximum()
+    for i in range(401):
+        z = i/400
+        b = 2*z/(4+z*z)
+        L = 2*z*(1-z*z)/(1+z*z-2*b*z)
+        slope = (1+b)*L/3
+        assert slope < peak and b != peak_coupling
+        e = 1-2*z*z-L*(z-b)
+        if 0 < i < 400:
+            _,pair = primal_pair(b)
+            check(pair.matrix_peak((.5+z/4)*np.eye(2)),(1+b)*(4+z*z)/3)
+            derivative = linear_term(pair,z)
+            assert -1 < e < 1
+            for axis in (0,1):
+                for sign in (-1,1):
+                    def edge(t):
+                        M = derivative(sign,t) if axis == 0 else derivative(t,sign)
+                        return eigvalsh(M,pair.j)[-1]
+                    fit = minimize_scalar(edge,bounds=(-1.,1.),method="bounded",
+                                          options={"xatol":1e-13})
+                    assert fit.success
+                    best = min(fit.fun,edge(-1.),edge(1.))
+                    if sign == -1:
+                        check(best,slope)
+                        assert abs(fit.x-e) < 2e-6
+                        check(edge(e),slope)
+                    else:
+                        assert best > slope
+        else:
+            # The endpoints give one-sided limits of the interior formula.
+            check(slope,0.)
+        d = i/800
+        ray = eigvalsh(first+d*second,ref.j)[-1]
+        lower,upper = 7/23,7/23+(7/13)*d
+        W = .625*np.eye(2)+d*direction
+        check(ref.matrix_peak(W),7/4+d*ray)
+        if d:
+            assert lower < ray < upper
+        else:
+            check(ray,lower)
+        yield z,b,e,slope,d,ray,lower,upper
+
+
+CONTACT_COLUMNS = "distance excess bound slack"
+
+
+def contact_study():
+    """Resolve the second equality in the quadratic estimate at fixed t."""
+    from decimal import Decimal as D, localcontext
+
+    tau,pair = primal_pair(.3)
+    check(tau,208/9)
+    check(pair.matrix_peak((2/3)*np.eye(2)),52/27)
+    # The eigenvalue equation for the secant slope is
+    # (91/100) r^2 - (d-11/15) r - 1 = 0. At the proposed lower bound
+    # its residual is exactly -(24d-7)^2/47^2. Rationalize the difference
+    # of the positive root and the bound before rounding either value.
+    with localcontext() as context:
+        context.prec = 80
+        coeff,scale = D(91)/100,D(13)/30
+        for i in range(481):
+            d = D(i)/480
+            linear = d-D(11)/15
+            root = (linear**2+4*coeff).sqrt()
+            series = (100+60*d)/141
+            excess = scale*d*(linear+root)/(2*coeff)
+            bound = scale*d*series
+            residual = (D(i-140)/20/47)**2
+            slack = 2*scale*d*residual/(root-linear+2*coeff*series)
+            assert abs(excess-bound-slack) < D("1e-75")
+            assert (slack == 0) == (i in (0,140))
+            # The uncondensed partially assembled spectrum is an
+            # independent test of the physical excess. It is not used to
+            # subtract two nearly equal values in the right-hand panel.
+            W = np.diag([2/3-float(d)/4,2/3])
+            check(pair.matrix_peak(W),52/27+float(excess))
+            if i == 140:
+                check(float(excess),91/864)
+                check(W,np.diag([.5+(3/8)/4,2/3]))
+            yield tuple(f"{value:.18f}" for value in (d,excess,bound,slack))
+
+
 def encode(header, rows, digits=8):
     stream = io.StringIO()
     writer = csv.writer(stream, lineterminator="\n")
@@ -645,6 +935,12 @@ def tables():
         "excess": encode(EXCESS_COLUMNS, excess_study()),
         "layer": encode(LAYER_COLUMNS, layer_study(), digits=12),
         "finite": encode(FINITE_COLUMNS, finite_study(), digits=12),
+        "phase": encode(PHASE_COLUMNS, phase_study(), digits=12),
+        "primal": encode(PRIMAL_COLUMNS, primal_study(), digits=12),
+        "fan": encode(FAN_COLUMNS, fan_study(), digits=12),
+        "mixed": encode(MIXED_COLUMNS, mixed_study(), digits=12),
+        "sharp": encode(SHARP_COLUMNS, sharp_study(), digits=12),
+        "contact": encode(CONTACT_COLUMNS, contact_study()),
         "links": encode("left right left_weight deluxe scalar relative", independent_links()),
         "corrections": encode("share left_weight deluxe scalar equal relative", matrix_checks()),
         "penalty": encode("contrast equal informed ratio", network_checks()),
@@ -663,6 +959,12 @@ def verify(write=False):
     print("546 excess samples per curve, with both box and unrestricted fits checked.")
     print("601 rescaled ratios at five widths and 21 powers of two at the limiting peak passed.")
     print("513 finite maxima bracketed and 1,539 pairs of local fits checked.")
+    print("438 assembled optima and 356 intermediate directions checked.")
+    print("401 component ratios at four coupling and width pairs checked.")
+    print("700 simple maximizing modes and five repeated eigenvalue cases passed.")
+    print("401 paired jump tests and 401 constrained fits to mixed jumps passed.")
+    print("1,596 slope fits and 401 assembled tests along the sharp ray passed.")
+    print("481 finite displacements and both quadratic contacts passed.")
     print("1,681 link pairs, 81 coupling shares and 64 dense pairs with 192 matrix competitors passed.")
 
 

@@ -4,11 +4,13 @@
 
 Lean-DDM studies how interface data determine the accuracy and conditioning of domain decomposition methods. The [proofs](docs/Proofs.md) cover Schwarz iteration, discrete interface operators and error bounds for fields reconstructed from subdomain solves. The [numerical studies](#numerical-experiments) compare the reconstructed fields with global finite element (FE) solutions.
 
-**Which interface data matter?** Two subdomain pairs can have identical diagonal stiffness blocks and require different averaging weights. In a [four-variable example](#what-determines-the-best-bddc-weight), a rule using only those blocks incurs a worst-case condition number at least **16.50 times** the informed optimum at a conductance ratio of 64. The same blocks suffice to construct a matrix weight that attains the optimum on both systems. A [second example](#two-diagonal-weights) shows why testing a single jump can miss the best fixed choice of two weights, even when the entire stiffness matrix is known.
+**Interface averaging.** Two subdomain pairs can have identical diagonal stiffness blocks and require different averaging weights. In a [four-variable example](#what-determines-the-best-bddc-weight), a rule using only those blocks incurs a worst-case condition number at least **16.50 times** the informed optimum at a conductance ratio of 64. The same blocks suffice to construct a matrix weight that attains the optimum on both systems. A [second example](#two-diagonal-weights) shows why testing a single jump can miss the best fixed choice of two weights, even when the entire stiffness matrix is known.
 
 For nonoverlapping subdomains, the [vertex BDDC calculation](#vertex-bddc-under-mesh-refinement) gives an exact condition number on two reflected triangular meshes. With a coefficient ratio of 16, the condition number is **4.515625** under equal averaging and **1** under coefficient weighting at every resolution with at least two intervals per edge. A [separate spectral argument](#spectra-of-bddc-and-feti-dp) relates BDDC and FETI-DP through complementary projections.
 
 In the [two-weight example](#bounded-diagonal-weights), fitting the weights separately for each jump gives the exact fixed optimum through a half-width of **1/8**. The two values then separate. Their difference reaches **7/68** at **4/17**. The [near-axis calculation](#directions-near-a-coordinate-axis) locates the peak of the remaining error and gives the first two terms of its displacement.
+
+Varying the [stiffness of the common primal coordinate](#primal-stiffness-and-diagonal-averaging) gives a sharp ratio of $8-4\sqrt3$ between the two optima in this matrix family. The [worst direction](#direction-selection-near-a-tie) can change discontinuously. A [two-jump test](#two-tests-for-a-fixed-operator) recovers the fixed optimum. A separate [growth estimate](#sensitivity-of-the-condition-number) bounds the error in each weight using the excess condition number.
 
 For overlapping subdomains, the [reconstruction criterion](#optimal-reconstruction-after-two-parallel-updates) determines where to join the local fields after two parallel exchanges. On a heterogeneous grid, allowing the cut to vary by row reduces the worst normalized error by **15.17%** relative to the best straight cut.
 
@@ -26,7 +28,7 @@ In a [Poisson test](#learned-and-exact-reactions-on-the-same-mesh) with a learne
     </picture>
   </a>
 </p>
-<p align="center"><em>Dependencies among 218 Lean modules. The dark path runs from Schur elimination to acceleration with previous interface updates. The 3,036 small points mark declarations with known source locations.</em></p>
+<p align="center"><em>Dependencies among 218 Lean modules. The dark path runs from Schur elimination to acceleration with previous interface updates. The 3,210 small points mark declarations with known source locations.</em></p>
 
 <p align="center">
   <a href="Visualization/proof-graph.html?raw=1"><strong>Interactive graph</strong></a> &nbsp;·&nbsp;
@@ -36,7 +38,7 @@ In a [Poisson test](#learned-and-exact-reactions-on-the-same-mesh) with a learne
   <a href="docs/FIGURES.md">All figures</a>
 </p>
 
-The [figure book](docs/FigureBook.pdf?raw=1) contains 84 plates with links to the underlying calculations. Plates 12–14 compare trace and field errors, plates 15–22 compare FE reconstructions, and plates 58–64 show optimal cuts on graded chains and nonlinear grids. Plates 65–66 test graph connectivity and interface spectra. Plates 67–71 follow vertex BDDC from element assembly to the error at each interface node. Plates 72–80 compare scalar and matrix weights on heterogeneous grids, grounded networks and a pair of positive definite trace matrices. Plates 81–84 trace the two thresholds, the near-axis error and the finite-width peak.
+The [figure book](docs/FigureBook.pdf?raw=1) contains 90 plates with links to the underlying calculations. Plates 12–14 compare trace and field errors, plates 15–22 compare FE reconstructions, and plates 58–64 show optimal cuts on graded chains and nonlinear grids. Plates 65–66 test graph connectivity and interface spectra. Plates 67–71 follow vertex BDDC from element assembly to the error at each interface node. Plates 72–80 compare scalar and matrix weights on heterogeneous grids, grounded networks and a pair of positive definite trace matrices. Plates 81–84 trace the two thresholds, the near-axis error and the finite-width peak. Plates 85–90 show the effect of primal stiffness, selection of worst directions, two-jump tests and sharp bounds on the condition number.
 
 <a id="the-model"></a>
 <a id="what-is-proved"></a>
@@ -490,7 +492,140 @@ Set $g(0)=c(0)=0$. For $h\ge1$ the uniform estimate includes the axis.
 
 The horizontal axes use logarithmic spacing. The plot shows the first 321 of [513 sampled half-widths](References/Interfaces/finite.csv), through $h=32$. At $h=256$, $s_h\approx0.03066969$, compared with a limit of $0.03063725$. The [finite scaled shift](References/Interfaces/DualPrimal.lean#L6183) always exceeds its limit. These constants describe the specified trace matrices.
 
-[Derivation and numerical checks](References/Interfaces/Bounded.md#peak-location-at-finite-width) · [Thirteen vector figures](References/Interfaces/scaling.pdf?raw=1) · [Source comparisons](References/Interfaces/ScalingSources.md)
+[Derivation and numerical checks](References/Interfaces/Bounded.md#peak-location-at-finite-width) · [Nineteen vector figures](References/Interfaces/scaling.pdf?raw=1) · [Source comparisons](References/Interfaces/ScalingSources.md)
+
+## Primal stiffness and diagonal averaging
+
+Keep the two dual blocks fixed and change only the primal diagonal of each [local trace matrix](References/Interfaces/Phases.md#elimination-of-the-primal-coordinate) from $14$ to $\tau/2$. Both matrices are positive definite for $\tau>16$. Denote the optimal fixed condition number by $C_\tau$ and the worst energy quotient after fitting to a single jump by $V_\tau$. Both use the original energy scale. The [derivation](References/Interfaces/Phases.md) removes a common factor $(1+b)/3$.
+
+The coupling $b$ and the two critical half-widths are
+
+```math
+\begin{aligned}
+ b&=\frac{16}{3\tau-16},\\[8pt]
+ h_1&=\begin{cases}
+ \dfrac{b}{1+\sqrt{1-4b^2}}, & b<2/5,\\[7pt]
+ 1/4,& b\ge2/5,
+ \end{cases}\\[9pt]
+ h_2&=\min(b,1/4).
+\end{aligned}
+```
+
+The [best fixed weights](References/Interfaces/DualPrimal.lean#L7347) on the right trace are both $1/2+\min(h,h_1)$. For $b<2/5$ a gap [opens](References/Interfaces/DualPrimal.lean#L6569) above $h_1$ and [stops growing](References/Interfaces/DualPrimal.lean#L8647) at $h_2$. For $b\ge2/5$ the two values agree at every width.
+
+<p align="center">
+  <a href="References/Interfaces/phase.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/phase-mobile.svg">
+      <img src="References/Interfaces/phase.svg" width="1080" alt="Thresholds in the half-width of the weight interval and the saturated difference between fixed and fitted values">
+    </picture>
+  </a>
+</p>
+
+**A sharp comparison.** The black points in (a) recover $1/8$ and $4/17$ at the original stiffness $\tau=28$. Panel (b) plots the difference at saturation over [438 couplings](References/Interfaces/phase.csv). Over this entire matrix family the [sharp bounds](References/Interfaces/DualPrimal.lean#L8663) are
+
+```math
+\begin{aligned}
+ \frac{C_\tau}{V_\tau}&\le 8-4\sqrt3,\\[9pt]
+ C_\tau-V_\tau&\le
+  \frac{5}{12}(4-2\sqrt3)^2 .
+\end{aligned}
+```
+
+Equality in either holds exactly for $\tau=80/3$ and $h\ge1/4$. Thus the largest ratio is about $1.07180$ and the largest absolute difference is about $0.11966$.
+
+<p align="center">
+  <a href="References/Interfaces/primal.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/primal-mobile.svg">
+      <img src="References/Interfaces/primal.svg" width="1080" alt="Assembled eigenvalues versus primal stiffness and relative fitted energy versus component ratio">
+    </picture>
+  </a>
+</p>
+
+**Which jump is worst?** Panel (a) compares the saturated values on a logarithmic stiffness scale. The dots give selected eigenvalues of the assembled operator. In (b) the component ratio $r$ is the smaller absolute component of the jump divided by the larger. Each [fitted curve](References/Interfaces/primal.csv) is divided by its value on an axis. At $b=h=1/4$ every aligned ratio [ties for the maximum](References/Interfaces/DualPrimal.lean#L6714). At $b=1/4$ and $h=1/2$, only the [two endpoints](References/Interfaces/DualPrimal.lean#L6719) maximize it.
+
+### Direction selection near a tie
+
+The worst direction can change abruptly. Choose any $0<r<1$, write $a=4h$ and increase $a$ toward one with $r<a<1$. Set
+
+```math
+ b_r(a)=
+ \frac{a(1-r^2)+(1-a^2)r}
+      {4-(3+a^2)r^2}.
+```
+
+This [choice of coupling](References/Interfaces/DualPrimal.lean#L7416) holds the unique maximizing ratio at $r$. All these paths approach the same parameter pair. Consequently [no continuous selection](References/Interfaces/DualPrimal.lean#L7476) of a maximizing ratio exists there.
+
+<p align="center">
+  <a href="References/Interfaces/fan.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/fan-mobile.svg">
+      <img src="References/Interfaces/fan.svg" width="1080" alt="Parameter paths approach the same tie with four distinct prescribed worst ratios and a fifth limit along fixed coupling">
+    </picture>
+  </a>
+</p>
+
+**Four prescribed directions and a fixed coupling.** The dotted path keeps $b=1/4$ and has [limiting ratio](References/Interfaces/DualPrimal.lean#L7592) $\sqrt6-2\approx0.44949$. At the endpoint, the vertical segment represents all maximizing ratios. The [141 widths](References/Interfaces/fan.csv) include the limiting row. For approaches from $a<1$, the [rate formula](References/Interfaces/Phases.md#rate-of-approach) gives the limiting ratio whenever the rate has a finite or infinite limit.
+
+### Two tests for a fixed operator
+
+A single jump can underestimate the fixed optimum. Testing one common pair of weights on [a mixture](References/Interfaces/DualPrimal.lean#L8082) of [at most two jumps](References/Interfaces/DualPrimal.lean#L8141) recovers it. In the strict region [two independent directions are necessary](References/Interfaces/DualPrimal.lean#L8047).
+
+At $\tau=28$ and $h=1/4$, normalize the energy of each jump by its own minimum input energy. Assign probability $p$ to $(1,1)$ and $1-p$ to $(1,-1)$. After minimizing over both weights the [mean quotient](References/Interfaces/DualPrimal.lean#L8241) is
+
+```math
+ E(p)=\frac74-\frac{3(13-20p)^2}{52(13+8p)}.
+```
+
+<p align="center">
+  <a href="References/Interfaces/mixed.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/mixed-mobile.svg">
+      <img src="References/Interfaces/mixed.svg" width="1080" alt="Two individual jumps and their mean with common offsets, followed by the best mean for each probability">
+    </picture>
+  </a>
+</p>
+
+**The effect of sharing weights.** In (a) the horizontal coordinate is four times the deviation of either weight from $1/2$. At $p=13/20$, the optimal right-trace weights are both $5/8$. In (b) the two weights are fitted independently at each of [401 probabilities](References/Interfaces/mixed.csv). The maximum is $7/4$. The optimized mean $E(p)$ exceeds the worst single-jump value $28/17$ [exactly when](References/Interfaces/DualPrimal.lean#L8394) $13/34<p<143/150$.
+
+### Sensitivity of the condition number
+
+Let $d$ be four times the largest absolute error in either averaging weight. Put $z=4h_1$ and $\Delta=1+z^2-2bz$. For $0<b<2/5$ and $h>h_1$, the condition number $\kappa$ of any admissible pair satisfies
+
+```math
+\begin{aligned}
+ \kappa-C_\tau&\ge S d+T d^2,\\[7pt]
+ S&=\frac{1+b}{3}\,\frac{2z(1-z^2)}{\Delta},\\[7pt]
+ T&=\frac{1+b}{3}\,\frac{z^2}{\Delta}.
+\end{aligned}
+```
+
+The [linear coefficient](References/Interfaces/DualPrimal.lean#L8539) cannot be increased. A tolerance $\varepsilon$ on excess condition number therefore limits the error in each averaging weight to $\varepsilon/(4S)$.
+
+<p align="center">
+  <a href="References/Interfaces/sharp.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/sharp-mobile.svg">
+      <img src="References/Interfaces/sharp.svg" width="1080" alt="Sharp growth coefficient and the slope of the excess along a perturbation of the reference weights">
+    </picture>
+  </a>
+</p>
+
+**Sharp linear growth.** Panel (a) places the [maximum slope](References/Interfaces/DualPrimal.lean#L8850) near [coupling](References/Interfaces/DualPrimal.lean#L8894) $0.271838$, distinct from the coupling $1/4$ that maximizes the gap. Panel (b) shows the excess divided by $d$ along the [specified perturbation](References/Interfaces/Phases.md#sensitivity-of-a-fixed-operator) at $\tau=28$. The [secant slopes](References/Interfaces/sharp.csv) approach $7/23$ as $d$ decreases to zero.
+
+<p align="center">
+  <a href="References/Interfaces/contact.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/contact-mobile.svg">
+      <img src="References/Interfaces/contact.svg" width="1080" alt="The actual and predicted excess in condition number coincide at two distinct displacements">
+    </picture>
+  </a>
+</p>
+
+**Sharp quadratic growth at finite displacement.** Set $\tau=208/9$ and $h=1/4$. Decrease one offset from $2/3$ and keep the other fixed. The [quadratic coefficient](References/Interfaces/DualPrimal.lean#L9091) $26/141$ is optimal with $S$ fixed. At $d=7/24$, the increase in condition number is exactly $91/864$. Panel (b) magnifies the difference between the measured and predicted increases. The two contacts are included in the [481 displacements](References/Interfaces/contact.csv).
+
+[Proofs and formulas](References/Interfaces/Phases.md) · [Source comparisons](References/Interfaces/ScalingSources.md#sharp-growth-of-the-fixed-quotient) · [Nineteen vector plates](References/Interfaces/scaling.pdf?raw=1)
 
 ## Spectra of BDDC and FETI-DP
 
@@ -1088,13 +1223,13 @@ The [coverage review](docs/Coverage.md) separates the statements checked in Lean
 
 The [classical theory](References/Classical.md) begins with [Schwarz's alternating construction (1870)](https://www.e-rara.ch/download/pdf/29398852.pdf#page=11). [Lions (1988)](https://www.ddm.org/DD01/On_the_Schwarz_Alternating_Method._I.pdf#page=5) relates boundary exchange to orthogonal projections. The subspace proofs draw on [Xu (1992)](https://www.cs.jhu.edu/~misha/ReadingSeminar/Papers/Xu1992.pdf#page=7) and [Xu and Zikatanov (2002)](https://geodesic.mathdoc.fr/articles/10.1090/S0894-0347-02-00398-3/). The interface formulation follows the block elimination approach in [Toselli and Widlund (2005)](https://link.springer.com/book/10.1007/b137868).
 
-The [literature survey](docs/LiteratureSurvey.md) and [passage comparisons](References/ClaimAudit.md) distinguish the hypotheses in each source from those used in Lean. The [scalar averaging study](References/Interfaces/ScalingSources.md) compares 76 passages from 60 PDFs, including the adaptive face eigenproblem, jump-dependent weights, real matrix orthogonality and regularization at a vanishing component.
+The [literature survey](docs/LiteratureSurvey.md) and [passage comparisons](References/ClaimAudit.md) distinguish the hypotheses in each source from those used in Lean. The [BDDC source register](References/Interfaces/ScalingSources.md) compares 88 passages from 66 PDF editions. Topics include adaptive face eigenproblems, jump-dependent weights, spectral approximation, weak sharp minima and regularization at a vanishing component.
 
-The [joint graph](Visualization/README.md#reading-the-graph) contains 6,918 declarations in 218 modules, including [24 root modules](docs/Foundations.md#root-modules). Its 30,295 direct references between distinct declarations give 752 directed pairs of distinct modules. Of the [3,036 source locations](Visualization/README.md#counting-the-theorem-points), 3,022 are explicit theorem declarations, 13 are projections of proof fields and one is an instance.
+The [joint graph](Visualization/README.md#reading-the-graph) contains 7,223 declarations in 218 modules, including [24 root modules](docs/Foundations.md#root-modules). Its 32,228 direct references between distinct declarations give 752 directed pairs of distinct modules. Of the [3,210 source locations](Visualization/README.md#counting-the-theorem-points), 3,196 are explicit theorem declarations, 13 are projections of proof fields and one is an instance.
 
-The [full explorer](Visualization/explorer.html?raw=1) distinguishes references in types from references in proofs. The [41 step-by-step proofs](docs/Foundations.md) and [90 proof paths](Supplements/Atlas/Paths.md) give shorter routes through the graph.
+The [full explorer](Visualization/explorer.html?raw=1) distinguishes references in types from references in proofs. The [50 step-by-step proofs](docs/Foundations.md) and [90 proof paths](Supplements/Atlas/Paths.md) give shorter routes through the graph.
 
-The [companion index](References/ProofIndex.md#how-to-read-the-evidence) classifies 167 theorems by their relation to the literature. Together with [71 results on grounded patches and column cuts](References/Columns/Proofs.md) and [449 on projections and vertex BDDC](References/Interfaces/Proofs.md), these give 687 entries in the companion search.
+The [companion index](References/ProofIndex.md#how-to-read-the-evidence) classifies 167 theorems by their relation to the literature. Together with [71 results on grounded patches and column cuts](References/Columns/Proofs.md) and [623 on projections and vertex BDDC](References/Interfaces/Proofs.md), these give 861 entries in the companion search.
 
 The [edition notes](docs/LiteratureSurvey.md#editions-and-online-access) document source versions and access limits. The [historical cross-check](References/Archive/README.md) records gaps in the bibliography. The [theory guide](docs/ROADMAP.md) identifies the geometric and algebraic assumptions for each application.
 

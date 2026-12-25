@@ -320,3 +320,35 @@ The stationary equation is strictly ordered in the half-width at a maximizing po
 ```
 
 After division, the remainder $h(s-25/816)$ has a continuous expression in $u$, $s$ and $u/(4h)$. Take its limit using the first-order result.
+
+## A variable primal stiffness
+
+Use the local matrices of the two-weight example with common diagonal entry $\tau/2$ in place of 14. For $\tau>16$ both forms are positive definite. Scale the two offsets by four, set $a=4h$, and remove the common quotient factor $(1+b)/3$ where $b=16/(3\tau-16)$. First solve the normalized problem on $0\le b<1$. The locally positive definite family occupies $0<b<1/2$.
+
+```math
+\begin{aligned}
+D_b(x,y)&=x^2+y^2-2bxy,\\[5pt]
+Q_{s,t}&=3(x^2+y^2)\\[3pt]
+&\quad +(sx-y)^2+(ty-x)^2 .
+\end{aligned}
+```
+
+Set $f_b(u)=b(4+u^2)-2u$. Let $z$ be the first zero on $[0,1]$, or one if there is none. With $u=\min(a,z)$, compare the fixed quotient at $(u,u)$ with its value on the equal jump. The slack is proportional to $f_b(u)(x-y)^2$. When $u=a$ or $u=1$, use the equal jump for the matching lower bound. When $f_b(u)=0$, combine the equal and opposite jumps with coefficients $1+u,1-u$ to cancel the linear terms.
+
+For the reversed order clip both residuals and sort the absolute components. A maximum exists by compactness. If $0<b<2/5$ and $a>z$, each individual direction strictly improves on the fixed optimum. The axes and equal jump give a lower bound independent of the width. Prove that the fitted value reaches this bound precisely for $a\ge\min(4b,1)$. At $b=1/4$ distinguish the ties at $a=1$ from the two endpoint directions at larger widths.
+
+In the intermediate interval locate a contact by the intermediate value theorem. The difference between a multiple of the denominator and the first quadratic is a perfect square. Compare the other quadratic at the joining point. At saturation, compare the resulting loss on either side of $b=1/4$ using $b=2z/(4+z^2)$ on the opening branch. Check the physical scaling before maximizing this loss.
+
+### Degenerate directions and mixed tests
+
+At $b=1/4$, $a=1$ the fitted numerator on $[0,1]$ is four times the denominator. Prescribe a ratio $0<r<1$ and solve the stationarity equation for $b$ with $r<a<1$. Prove the two strict inequalities defining the interior regime before taking $a$ to one. The paths for $r=1/3$ and $r=2/3$ have the same endpoint and require different limiting selections. The [rate argument](../../References/Interfaces/Phases.md#rate-of-approach) recovers the finite and infinite limits by separating $(4b-a)_+$ from $1-a^2$.
+
+Replace the normalized rank-one jump by a real positive semidefinite second moment with diagonal entries $u,v$ and off-diagonal entry $w$. Expand the mean at the fixed optimizer. If both offsets are interior, variation of either one forces $zu=w=zv$. For a binding upper constraint use only inward perturbations. A decomposition into two columns gives at most two genuine tests. Compare the determinant with zero to characterize when a single direction suffices. At the original coupling, minimize the mean of the aligned and opposite tests explicitly before maximizing over their probabilities.
+
+### Growth away from the optimum
+
+For $0<b<2/5$ let $z$ be the first switch in offset units. Set $\Delta=1+z^2-2bz$ and $L=2z(1-z^2)/\Delta$. If the first offset realizes the maximum displacement, test $(1,0)$ for an increase and $(z,1)$ for a decrease. Exchange components for the second offset. For sharpness, perturb by $(-d,ed)$ with $e=1-2z^2-L(z-b)$. The linear remainder is a nonpositive square. Bound the second-order term by $d^2/(1-b)$ and let $d$ decrease to zero. The [assembled calculation](../../References/Interfaces/Phases.md#sensitivity-of-a-fixed-operator) restores the spectral scale before maximizing the slope.
+
+Write $b=2z/(4+z^2)$. The slope derivative has the opposite sign to a polynomial $P$. Prove strict increase of $P(z)/z$ for positive $z$ and isolate its zero between rational endpoints. Use divided differences to compare the slope at the zero with its value anywhere in the interval.
+
+For the quadratic coefficient hold the linear term fixed. Retain the squared term from the selected jump. When $e<0$, use the one-coordinate step $d=-e\Delta/[z(1-bz)]$. Check admissibility and factor the full slack as a multiple of $(x-zy)^2$. The zero at $(z,1)$ rules out every larger coefficient.

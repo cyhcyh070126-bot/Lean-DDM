@@ -453,3 +453,177 @@ Each row links to its Lean statement. Inputs are direct uses of other named theo
 | [`displacement_remainder`](DualPrimal.lean#L6175) | [`finite_peak_characterization`](DualPrimal.lean#L6035) |
 | [`scaled_shift_above`](DualPrimal.lean#L6183) | [`small_ratio_bounds`](DualPrimal.lean#L5948) · [`scaled_range`](DualPrimal.lean#L5956) · [`inverse_width`](DualPrimal.lean#L6004) · [`finite_peak_characterization`](DualPrimal.lean#L6035) · [`peak_displacement`](DualPrimal.lean#L6064) · [`displacement_remainder`](DualPrimal.lean#L6175) |
 | [`second_shift_limit`](DualPrimal.lean#L6207) | [`finite_peak_limit`](DualPrimal.lean#L6090) · [`displacement_remainder`](DualPrimal.lean#L6175) |
+| [`phase_den_pos`](DualPrimal.lean#L6243) | — |
+| [`switch_strict`](DualPrimal.lean#L6252) | — |
+| [`first_small`](DualPrimal.lean#L6259) | — |
+| [`switch_data`](DualPrimal.lean#L6273) | [`first_small`](DualPrimal.lean#L6259) |
+| [`choice_data`](DualPrimal.lean#L6282) | [`switch_strict`](DualPrimal.lean#L6252) · [`switch_data`](DualPrimal.lean#L6273) |
+| [`phase_slack`](DualPrimal.lean#L6294) | — |
+| [`phase_bound_best`](DualPrimal.lean#L6302) | [`choice_data`](DualPrimal.lean#L6282) · [`phase_slack`](DualPrimal.lean#L6294) |
+| [`phase_fixed_unique`](DualPrimal.lean#L6308) | [`choice_data`](DualPrimal.lean#L6282) · [`phase_slack`](DualPrimal.lean#L6294) |
+| [`phase_fixed_least`](DualPrimal.lean#L6341) | [`phase_den_pos`](DualPrimal.lean#L6243) · [`choice_data`](DualPrimal.lean#L6282) · [`phase_slack`](DualPrimal.lean#L6294) · [`phase_bound_best`](DualPrimal.lean#L6302) · [`phase_fixed_unique`](DualPrimal.lean#L6308) |
+| [`phase_axis`](DualPrimal.lean#L6365) | — |
+| [`phase_equal`](DualPrimal.lean#L6369) | — |
+| [`phase_one_pos`](DualPrimal.lean#L6374) | [`phase_den_pos`](DualPrimal.lean#L6243) |
+| [`phase_peak_exists`](DualPrimal.lean#L6377) | [`phase_one_pos`](DualPrimal.lean#L6374) |
+| [`phase_floor`](DualPrimal.lean#L6387) | [`phase_axis`](DualPrimal.lean#L6365) · [`phase_equal`](DualPrimal.lean#L6369) |
+| [`phase_peak_unique`](DualPrimal.lean#L6396) | [`phase_one_pos`](DualPrimal.lean#L6374) |
+| [`phase_fold`](DualPrimal.lean#L6403) | [`jump_scale`](DualPrimal.lean#L4149) |
+| [`phase_peak_greatest`](DualPrimal.lean#L6425) | [`clip_lower`](DualPrimal.lean#L4055) · [`clip_attained`](DualPrimal.lean#L4081) · [`jump_range`](DualPrimal.lean#L4154) · [`jump_fold`](DualPrimal.lean#L4185) · [`phase_den_pos`](DualPrimal.lean#L6243) · [`phase_floor`](DualPrimal.lean#L6387) · [`phase_fold`](DualPrimal.lean#L6403) |
+| [`phase_minimax`](DualPrimal.lean#L6456) | [`phase_den_pos`](DualPrimal.lean#L6243) · [`phase_fixed_least`](DualPrimal.lean#L6341) · [`phase_peak_greatest`](DualPrimal.lean#L6425) |
+| [`phase_no_gain`](DualPrimal.lean#L6462) | [`switch_data`](DualPrimal.lean#L6273) · [`phase_equal`](DualPrimal.lean#L6369) · [`phase_minimax`](DualPrimal.lean#L6456) |
+| [`phase_arcs`](DualPrimal.lean#L6481) | [`fit_two_arcs`](DualPrimal.lean#L4363) |
+| [`phase_lim_small`](DualPrimal.lean#L6494) | — |
+| [`phase_lim_large`](DualPrimal.lean#L6498) | — |
+| [`phase_saturation_upper`](DualPrimal.lean#L6502) | [`phase_arcs`](DualPrimal.lean#L6481) · [`phase_lim_small`](DualPrimal.lean#L6494) · [`phase_lim_large`](DualPrimal.lean#L6498) |
+| [`phase_saturation_iff`](DualPrimal.lean#L6520) | [`fit_antitone`](DualPrimal.lean#L4417) · [`phase_equal`](DualPrimal.lean#L6369) · [`phase_one_pos`](DualPrimal.lean#L6374) · [`phase_floor`](DualPrimal.lean#L6387) · [`phase_arcs`](DualPrimal.lean#L6481) · [`phase_lim_small`](DualPrimal.lean#L6494) · [`phase_lim_large`](DualPrimal.lean#L6498) · [`phase_saturation_upper`](DualPrimal.lean#L6502) |
+| [`phase_balanced`](DualPrimal.lean#L6553) | — |
+| [`phase_open_data`](DualPrimal.lean#L6559) | [`first_small`](DualPrimal.lean#L6259) · [`phase_balanced`](DualPrimal.lean#L6553) |
+| [`phase_open_iff`](DualPrimal.lean#L6569) | [`clip_lower`](DualPrimal.lean#L4055) · [`phase_slack`](DualPrimal.lean#L6294) · [`phase_axis`](DualPrimal.lean#L6365) · [`phase_one_pos`](DualPrimal.lean#L6374) · [`phase_floor`](DualPrimal.lean#L6387) · [`phase_no_gain`](DualPrimal.lean#L6462) · [`phase_open_data`](DualPrimal.lean#L6559) |
+| [`phase_middle_root`](DualPrimal.lean#L6612) | [`switch_strict`](DualPrimal.lean#L6252) · [`switch_data`](DualPrimal.lean#L6273) |
+| [`phase_contact`](DualPrimal.lean#L6635) | [`phase_one_pos`](DualPrimal.lean#L6374) · [`phase_arcs`](DualPrimal.lean#L6481) |
+| [`phase_mid_solution`](DualPrimal.lean#L6699) | [`switch_strict`](DualPrimal.lean#L6252) · [`switch_data`](DualPrimal.lean#L6273) · [`phase_peak_unique`](DualPrimal.lean#L6396) · [`phase_middle_root`](DualPrimal.lean#L6612) · [`phase_contact`](DualPrimal.lean#L6635) |
+| [`phase_tied`](DualPrimal.lean#L6714) | [`phase_arcs`](DualPrimal.lean#L6481) |
+| [`phase_after_tie`](DualPrimal.lean#L6719) | [`phase_axis`](DualPrimal.lean#L6365) · [`phase_equal`](DualPrimal.lean#L6369) |
+| [`phase_scale_criterion`](DualPrimal.lean#L6738) | [`switch_strict`](DualPrimal.lean#L6252) · [`first_small`](DualPrimal.lean#L6259) |
+| [`phase_reference`](DualPrimal.lean#L6747) | [`phase_scale_criterion`](DualPrimal.lean#L6738) |
+| [`phase_quarter`](DualPrimal.lean#L6753) | [`phase_scale_criterion`](DualPrimal.lean#L6738) |
+| [`primalCoupling_range`](DualPrimal.lean#L6766) | — |
+| [`primalCoupling_inverse`](DualPrimal.lean#L6771) | — |
+| [`primalCoupling_anchors`](DualPrimal.lean#L6779) | — |
+| [`primal_squares`](DualPrimal.lean#L6786) | — |
+| [`primal_positive`](DualPrimal.lean#L6792) | [`primal_squares`](DualPrimal.lean#L6786) |
+| [`primal_positive_iff`](DualPrimal.lean#L6807) | [`primal_positive`](DualPrimal.lean#L6792) |
+| [`primal_split`](DualPrimal.lean#L6817) | — |
+| [`primal_minimum`](DualPrimal.lean#L6825) | [`primal_split`](DualPrimal.lean#L6817) |
+| [`primal_normalization`](DualPrimal.lean#L6837) | — |
+| [`primal_family_anchor`](DualPrimal.lean#L6846) | — |
+| [`phase_forms`](DualPrimal.lean#L6884) | — |
+| [`phase_input`](DualPrimal.lean#L6892) | [`phase_forms`](DualPrimal.lean#L6884) |
+| [`phase_output`](DualPrimal.lean#L6898) | [`in_free`](DualPrimal.lean#L2339) · [`phase_forms`](DualPrimal.lean#L6884) |
+| [`phase_cost_unit`](DualPrimal.lean#L6915) | [`primal_normalization`](DualPrimal.lean#L6837) |
+| [`primal_scale_positive`](DualPrimal.lean#L6921) | [`primalCoupling_range`](DualPrimal.lean#L6766) |
+| [`phase_assembled_criterion`](DualPrimal.lean#L6927) | [`window_pair_surjective`](DualPrimal.lean#L4925) · [`primal_minimum`](DualPrimal.lean#L6825) · [`phase_input`](DualPrimal.lean#L6892) · [`phase_output`](DualPrimal.lean#L6898) · [`phase_cost_unit`](DualPrimal.lean#L6915) · [`primal_scale_positive`](DualPrimal.lean#L6921) |
+| [`phase_spectrum`](DualPrimal.lean#L6955) | [`free_active`](DualPrimal.lean#L2341) · [`free_proper`](DualPrimal.lean#L2346) · [`face_peak`](DualPrimal.lean#L3223) · [`residual_minimum`](DualPrimal.lean#L3411) · [`primal_scale_positive`](DualPrimal.lean#L6921) · [`phase_assembled_criterion`](DualPrimal.lean#L6927) |
+| [`phase_spectrum_iff`](DualPrimal.lean#L6975) | [`primal_scale_positive`](DualPrimal.lean#L6921) · [`phase_spectrum`](DualPrimal.lean#L6955) |
+| [`primalCoupling_quarter`](DualPrimal.lean#L6983) | — |
+| [`primalCoupling_two_fifths`](DualPrimal.lean#L6991) | — |
+| [`phase_forms_anchor`](DualPrimal.lean#L6999) | — |
+| [`phase_spectrum_anchor`](DualPrimal.lean#L7021) | [`phase_forms_anchor`](DualPrimal.lean#L6999) |
+| [`phase_relative_contact`](DualPrimal.lean#L7034) | — |
+| [`phase_relative`](DualPrimal.lean#L7060) | [`phase_relative_contact`](DualPrimal.lean#L7034) |
+| [`relative_radicals_three`](DualPrimal.lean#L7097) | — |
+| [`phase_relative_three`](DualPrimal.lean#L7114) | [`phase_relative`](DualPrimal.lean#L7060) · [`relative_radicals_three`](DualPrimal.lean#L7097) |
+| [`phase_relative_sharp`](DualPrimal.lean#L7124) | [`phase_relative_contact`](DualPrimal.lean#L7034) · [`phase_relative`](DualPrimal.lean#L7060) |
+| [`physical_parameter_strict`](DualPrimal.lean#L7142) | — |
+| [`physical_left_strict`](DualPrimal.lean#L7151) | [`physical_parameter_strict`](DualPrimal.lean#L7142) |
+| [`physical_right_strict`](DualPrimal.lean#L7165) | — |
+| [`physical_right_transform`](DualPrimal.lean#L7187) | — |
+| [`physical_gap_contact`](DualPrimal.lean#L7197) | [`physical_right_transform`](DualPrimal.lean#L7187) |
+| [`physical_two_bounds`](DualPrimal.lean#L7219) | [`physical_right_transform`](DualPrimal.lean#L7187) |
+| [`phase_physical_core`](DualPrimal.lean#L7231) | [`physical_parameter_strict`](DualPrimal.lean#L7142) · [`physical_left_strict`](DualPrimal.lean#L7151) · [`physical_right_strict`](DualPrimal.lean#L7165) · [`physical_gap_contact`](DualPrimal.lean#L7197) · [`physical_two_bounds`](DualPrimal.lean#L7219) |
+| [`phase_physical_sharp`](DualPrimal.lean#L7266) | [`physical_gap_contact`](DualPrimal.lean#L7197) · [`phase_physical_core`](DualPrimal.lean#L7231) |
+| [`phase_corner_iff`](DualPrimal.lean#L7281) | [`phase_lim_small`](DualPrimal.lean#L6494) · [`phase_lim_large`](DualPrimal.lean#L6498) · [`phase_saturation_iff`](DualPrimal.lean#L6520) |
+| [`phase_two_sharp_bounds`](DualPrimal.lean#L7290) | [`phase_floor`](DualPrimal.lean#L6387) · [`phase_minimax`](DualPrimal.lean#L6456) · [`phase_open_data`](DualPrimal.lean#L6559) · [`phase_open_iff`](DualPrimal.lean#L6569) · [`phase_quarter`](DualPrimal.lean#L6753) · [`phase_relative_three`](DualPrimal.lean#L7114) · [`physical_gap_contact`](DualPrimal.lean#L7197) · [`phase_physical_core`](DualPrimal.lean#L7231) · [`phase_corner_iff`](DualPrimal.lean#L7281) |
+| [`phase_attained`](DualPrimal.lean#L7336) | [`phase_peak_exists`](DualPrimal.lean#L6377) · [`phase_corner_iff`](DualPrimal.lean#L7281) · [`phase_two_sharp_bounds`](DualPrimal.lean#L7290) |
+| [`phase_best_spectrum`](DualPrimal.lean#L7347) | [`choice_data`](DualPrimal.lean#L6282) · [`phase_bound_best`](DualPrimal.lean#L6302) · [`phase_fixed_unique`](DualPrimal.lean#L6308) · [`phase_fixed_least`](DualPrimal.lean#L6341) · [`primalCoupling_range`](DualPrimal.lean#L6766) · [`primal_scale_positive`](DualPrimal.lean#L6921) · [`phase_spectrum`](DualPrimal.lean#L6955) · [`phase_spectrum_iff`](DualPrimal.lean#L6975) |
+| [`phase_path_signs`](DualPrimal.lean#L7380) | — |
+| [`phase_fan`](DualPrimal.lean#L7416) | [`switch_strict`](DualPrimal.lean#L6252) · [`first_small`](DualPrimal.lean#L6259) · [`switch_data`](DualPrimal.lean#L6273) · [`phase_peak_unique`](DualPrimal.lean#L6396) · [`phase_contact`](DualPrimal.lean#L6635) · [`phase_path_signs`](DualPrimal.lean#L7380) |
+| [`phase_path_limit`](DualPrimal.lean#L7439) | — |
+| [`phase_selection_limit`](DualPrimal.lean#L7457) | [`phase_path_signs`](DualPrimal.lean#L7380) · [`phase_fan`](DualPrimal.lean#L7416) · [`phase_path_limit`](DualPrimal.lean#L7439) |
+| [`phase_no_continuous_selection`](DualPrimal.lean#L7476) | [`phase_selection_limit`](DualPrimal.lean#L7457) |
+| [`phase_before_axis`](DualPrimal.lean#L7489) | [`phase_arcs`](DualPrimal.lean#L6481) · [`phase_lim_small`](DualPrimal.lean#L6494) · [`phase_saturation_iff`](DualPrimal.lean#L6520) |
+| [`phase_rate_balance`](DualPrimal.lean#L7508) | [`switch_data`](DualPrimal.lean#L6273) · [`phase_mid_solution`](DualPrimal.lean#L6699) · [`phase_before_axis`](DualPrimal.lean#L7489) |
+| [`phase_rate_formula`](DualPrimal.lean#L7525) | [`switch_data`](DualPrimal.lean#L6273) · [`phase_rate_balance`](DualPrimal.lean#L7508) |
+| [`phase_rate_value`](DualPrimal.lean#L7540) | [`switch_data`](DualPrimal.lean#L6273) · [`phase_one_pos`](DualPrimal.lean#L6374) · [`phase_arcs`](DualPrimal.lean#L6481) · [`phase_lim_small`](DualPrimal.lean#L6494) · [`phase_saturation_iff`](DualPrimal.lean#L6520) · [`phase_mid_solution`](DualPrimal.lean#L6699) |
+| [`phase_root_continuous`](DualPrimal.lean#L7560) | — |
+| [`phase_finite_rate_limit`](DualPrimal.lean#L7566) | [`phase_rate_formula`](DualPrimal.lean#L7525) · [`phase_root_continuous`](DualPrimal.lean#L7560) |
+| [`phase_infinite_rate_limit`](DualPrimal.lean#L7576) | [`phase_rate_balance`](DualPrimal.lean#L7508) |
+| [`phase_quarter_limit`](DualPrimal.lean#L7592) | [`phase_quarter`](DualPrimal.lean#L6753) · [`phase_finite_rate_limit`](DualPrimal.lean#L7566) |
+| [`phase_mean_jump`](DualPrimal.lean#L7634) | — |
+| [`phase_mean_center`](DualPrimal.lean#L7639) | — |
+| [`phase_mean_direction`](DualPrimal.lean#L7651) | — |
+| [`phase_moment_pos`](DualPrimal.lean#L7671) | [`first_small`](DualPrimal.lean#L6259) |
+| [`phase_diagonal_data`](DualPrimal.lean#L7680) | [`phase_moment_pos`](DualPrimal.lean#L7671) |
+| [`phase_mixed_excess`](DualPrimal.lean#L7694) | [`phase_mean_center`](DualPrimal.lean#L7639) · [`phase_moment_pos`](DualPrimal.lean#L7671) · [`phase_diagonal_data`](DualPrimal.lean#L7680) |
+| [`phase_mixed_iff`](DualPrimal.lean#L7705) | [`phase_mean_center`](DualPrimal.lean#L7639) · [`phase_mean_direction`](DualPrimal.lean#L7651) · [`phase_moment_pos`](DualPrimal.lean#L7671) · [`phase_diagonal_data`](DualPrimal.lean#L7680) · [`phase_mixed_excess`](DualPrimal.lean#L7694) |
+| [`phase_mixed_rank`](DualPrimal.lean#L7740) | [`phase_diagonal_data`](DualPrimal.lean#L7680) · [`phase_mixed_iff`](DualPrimal.lean#L7705) |
+| [`phase_mixed_weights`](DualPrimal.lean#L7745) | [`phase_diagonal_data`](DualPrimal.lean#L7680) · [`phase_mixed_excess`](DualPrimal.lean#L7694) · [`phase_mixed_iff`](DualPrimal.lean#L7705) |
+| [`phase_mixed_value`](DualPrimal.lean#L7761) | [`phase_mean_center`](DualPrimal.lean#L7639) · [`phase_moment_pos`](DualPrimal.lean#L7671) · [`phase_mixed_iff`](DualPrimal.lean#L7705) |
+| [`phase_mixed_mass`](DualPrimal.lean#L7774) | [`phase_moment_pos`](DualPrimal.lean#L7671) · [`phase_diagonal_data`](DualPrimal.lean#L7680) |
+| [`phase_mixed_pair`](DualPrimal.lean#L7791) | [`phase_mixed_mass`](DualPrimal.lean#L7774) |
+| [`phase_single_test`](DualPrimal.lean#L7805) | [`phase_den_pos`](DualPrimal.lean#L6243) · [`phase_mean_jump`](DualPrimal.lean#L7634) |
+| [`phase_single_improves`](DualPrimal.lean#L7821) | [`phase_den_pos`](DualPrimal.lean#L6243) · [`phase_mixed_rank`](DualPrimal.lean#L7740) · [`phase_single_test`](DualPrimal.lean#L7805) |
+| [`phase_moment_slack`](DualPrimal.lean#L7834) | — |
+| [`phase_mean_slack`](DualPrimal.lean#L7851) | — |
+| [`phase_mean_down`](DualPrimal.lean#L7862) | — |
+| [`phase_support_iff`](DualPrimal.lean#L7878) | [`phase_mean_direction`](DualPrimal.lean#L7651) · [`phase_mean_down`](DualPrimal.lean#L7862) |
+| [`phase_mean_le`](DualPrimal.lean#L7917) | [`choice_data`](DualPrimal.lean#L6282) · [`phase_moment_slack`](DualPrimal.lean#L7834) · [`phase_mean_slack`](DualPrimal.lean#L7851) |
+| [`phase_mixed_criterion`](DualPrimal.lean#L7925) | [`choice_data`](DualPrimal.lean#L6282) · [`phase_moment_slack`](DualPrimal.lean#L7834) · [`phase_mean_slack`](DualPrimal.lean#L7851) · [`phase_support_iff`](DualPrimal.lean#L7878) · [`phase_mean_le`](DualPrimal.lean#L7917) |
+| [`phase_mixed_equal`](DualPrimal.lean#L7942) | [`switch_strict`](DualPrimal.lean#L6252) · [`switch_data`](DualPrimal.lean#L6273) · [`choice_data`](DualPrimal.lean#L6282) · [`phase_moment_slack`](DualPrimal.lean#L7834) · [`phase_mixed_criterion`](DualPrimal.lean#L7925) |
+| [`phase_mixed_zero`](DualPrimal.lean#L7997) | [`phase_mixed_criterion`](DualPrimal.lean#L7925) |
+| [`phase_mixed_threshold`](DualPrimal.lean#L8014) | [`phase_moment_pos`](DualPrimal.lean#L7671) · [`phase_mixed_criterion`](DualPrimal.lean#L7925) |
+| [`phase_mixed_rank_one`](DualPrimal.lean#L8022) | [`phase_den_pos`](DualPrimal.lean#L6243) · [`phase_peak_exists`](DualPrimal.lean#L6377) · [`phase_peak_greatest`](DualPrimal.lean#L6425) · [`phase_open_iff`](DualPrimal.lean#L6569) · [`phase_mixed_rank`](DualPrimal.lean#L7740) · [`phase_single_test`](DualPrimal.lean#L7805) |
+| [`phase_mixed_exists`](DualPrimal.lean#L8038) | [`phase_mixed_iff`](DualPrimal.lean#L7705) · [`phase_mixed_rank_one`](DualPrimal.lean#L8022) |
+| [`phase_mixed_all_rank_two`](DualPrimal.lean#L8047) | [`phase_open_iff`](DualPrimal.lean#L6569) · [`phase_mixed_rank`](DualPrimal.lean#L7740) · [`phase_mixed_rank_one`](DualPrimal.lean#L8022) · [`phase_mixed_exists`](DualPrimal.lean#L8038) |
+| [`phase_mixed_some_rank_two`](DualPrimal.lean#L8060) | [`phase_diagonal_data`](DualPrimal.lean#L7680) · [`phase_mixed_iff`](DualPrimal.lean#L7705) · [`phase_mixed_equal`](DualPrimal.lean#L7942) · [`phase_mixed_zero`](DualPrimal.lean#L7997) · [`phase_mixed_threshold`](DualPrimal.lean#L8014) |
+| [`phase_mixed_value_all`](DualPrimal.lean#L8082) | [`choice_data`](DualPrimal.lean#L6282) · [`phase_mean_le`](DualPrimal.lean#L7917) · [`phase_mixed_exists`](DualPrimal.lean#L8038) |
+| [`phase_moment_columns`](DualPrimal.lean#L8095) | — |
+| [`phase_moment_single_iff`](DualPrimal.lean#L8130) | [`phase_moment_columns`](DualPrimal.lean#L8095) |
+| [`phase_moment_two_tests`](DualPrimal.lean#L8141) | [`phase_den_pos`](DualPrimal.lean#L6243) · [`phase_moment_columns`](DualPrimal.lean#L8095) |
+| [`phase_mixed_unique_iff`](DualPrimal.lean#L8163) | [`phase_mixed_iff`](DualPrimal.lean#L7705) · [`phase_mixed_equal`](DualPrimal.lean#L7942) · [`phase_mixed_rank_one`](DualPrimal.lean#L8022) · [`phase_mixed_exists`](DualPrimal.lean#L8038) · [`phase_mixed_some_rank_two`](DualPrimal.lean#L8060) |
+| [`reference_pair_coefficients`](DualPrimal.lean#L8213) | — |
+| [`reference_mass_data`](DualPrimal.lean#L8219) | — |
+| [`reference_envelope_square`](DualPrimal.lean#L8230) | [`reference_pair_coefficients`](DualPrimal.lean#L8213) · [`reference_mass_data`](DualPrimal.lean#L8219) |
+| [`reference_pair_optimum`](DualPrimal.lean#L8241) | [`reference_mass_data`](DualPrimal.lean#L8219) · [`reference_envelope_square`](DualPrimal.lean#L8230) |
+| [`reference_envelope_max`](DualPrimal.lean#L8266) | [`reference_mass_data`](DualPrimal.lean#L8219) |
+| [`reference_envelope_values`](DualPrimal.lean#L8280) | — |
+| [`reference_pair_maximin`](DualPrimal.lean#L8286) | [`reference_pair_optimum`](DualPrimal.lean#L8241) · [`reference_envelope_max`](DualPrimal.lean#L8266) |
+| [`reference_pair_moment`](DualPrimal.lean#L8295) | [`phase_mixed_pair`](DualPrimal.lean#L7791) |
+| [`reference_test_offset`](DualPrimal.lean#L8314) | [`diagCost_formula`](DualPrimal.lean#L3928) |
+| [`reference_single_optimum`](DualPrimal.lean#L8326) | [`window_iff`](DualPrimal.lean#L4047) · [`ray_value`](DualPrimal.lean#L4768) · [`reference_test_offset`](DualPrimal.lean#L8314) |
+| [`reference_single_maximin`](DualPrimal.lean#L8344) | [`saturation_threshold`](DualPrimal.lean#L4701) · [`max_of_ray_minima`](DualPrimal.lean#L4790) · [`reference_single_optimum`](DualPrimal.lean#L8326) |
+| [`reference_envelope_comparison`](DualPrimal.lean#L8356) | [`reference_mass_data`](DualPrimal.lean#L8219) |
+| [`reference_diagonal_plot`](DualPrimal.lean#L8369) | — |
+| [`reference_envelope_plot`](DualPrimal.lean#L8376) | [`reference_mass_data`](DualPrimal.lean#L8219) |
+| [`reference_envelope_interval`](DualPrimal.lean#L8394) | [`reference_envelope_comparison`](DualPrimal.lean#L8356) |
+| [`growth_parameters`](DualPrimal.lean#L8421) | [`phase_den_pos`](DualPrimal.lean#L6243) · [`first_small`](DualPrimal.lean#L6259) |
+| [`growth_component`](DualPrimal.lean#L8450) | [`phase_den_pos`](DualPrimal.lean#L6243) · [`first_small`](DualPrimal.lean#L6259) · [`growth_parameters`](DualPrimal.lean#L8421) |
+| [`growth_lower`](DualPrimal.lean#L8478) | [`growth_component`](DualPrimal.lean#L8450) |
+| [`growth_square`](DualPrimal.lean#L8496) | [`first_small`](DualPrimal.lean#L6259) · [`growth_parameters`](DualPrimal.lean#L8421) |
+| [`growth_ray`](DualPrimal.lean#L8508) | [`growth_parameters`](DualPrimal.lean#L8421) · [`growth_square`](DualPrimal.lean#L8496) |
+| [`growth_spectral_sharp`](DualPrimal.lean#L8539) | [`phase_open_data`](DualPrimal.lean#L6559) · [`primalCoupling_range`](DualPrimal.lean#L6766) · [`primal_scale_positive`](DualPrimal.lean#L6921) · [`phase_spectrum`](DualPrimal.lean#L6955) · [`primalCoupling_two_fifths`](DualPrimal.lean#L6991) · [`growth_lower`](DualPrimal.lean#L8478) · [`growth_ray`](DualPrimal.lean#L8508) |
+| [`growth_reference`](DualPrimal.lean#L8582) | [`phase_reference`](DualPrimal.lean#L6747) · [`primalCoupling_anchors`](DualPrimal.lean#L6779) · [`growth_spectral_sharp`](DualPrimal.lean#L8539) |
+| [`phase_at_first`](DualPrimal.lean#L8593) | [`first_small`](DualPrimal.lean#L6259) · [`phase_peak_exists`](DualPrimal.lean#L6377) · [`phase_peak_unique`](DualPrimal.lean#L6396) · [`phase_no_gain`](DualPrimal.lean#L6462) · [`phase_arcs`](DualPrimal.lean#L6481) · [`phase_balanced`](DualPrimal.lean#L6553) |
+| [`phase_fitted_drop`](DualPrimal.lean#L8612) | [`fitting_strict`](DualPrimal.lean#L5094) · [`phase_axis`](DualPrimal.lean#L6365) · [`phase_one_pos`](DualPrimal.lean#L6374) · [`phase_floor`](DualPrimal.lean#L6387) · [`phase_saturation_iff`](DualPrimal.lean#L6520) |
+| [`phase_first_before_last`](DualPrimal.lean#L8638) | [`first_small`](DualPrimal.lean#L6259) |
+| [`phase_gap_peak`](DualPrimal.lean#L8647) | [`first_small`](DualPrimal.lean#L6259) · [`phase_peak_exists`](DualPrimal.lean#L6377) · [`phase_floor`](DualPrimal.lean#L6387) · [`phase_no_gain`](DualPrimal.lean#L6462) · [`phase_saturation_iff`](DualPrimal.lean#L6520) · [`phase_open_data`](DualPrimal.lean#L6559) · [`phase_open_iff`](DualPrimal.lean#L6569) · [`phase_first_before_last`](DualPrimal.lean#L8638) |
+| [`phase_physical_extrema`](DualPrimal.lean#L8663) | [`phase_peak_greatest`](DualPrimal.lean#L6425) · [`primalCoupling_range`](DualPrimal.lean#L6766) · [`primal_scale_positive`](DualPrimal.lean#L6921) · [`primalCoupling_quarter`](DualPrimal.lean#L6983) · [`phase_two_sharp_bounds`](DualPrimal.lean#L7290) · [`phase_best_spectrum`](DualPrimal.lean#L7347) |
+| [`slope_denominator_pos`](DualPrimal.lean#L8690) | — |
+| [`physical_slope_formula`](DualPrimal.lean#L8694) | [`slope_denominator_pos`](DualPrimal.lean#L8690) |
+| [`slope_polynomial_order`](DualPrimal.lean#L8708) | — |
+| [`slope_polynomial_strict`](DualPrimal.lean#L8720) | [`slope_polynomial_order`](DualPrimal.lean#L8708) |
+| [`slope_root`](DualPrimal.lean#L8726) | — |
+| [`slope_root_signs`](DualPrimal.lean#L8738) | [`slope_polynomial_order`](DualPrimal.lean#L8708) |
+| [`slope_divided_difference`](DualPrimal.lean#L8755) | — |
+| [`slope_remainder_lower`](DualPrimal.lean#L8761) | — |
+| [`slope_remainder_pos`](DualPrimal.lean#L8769) | [`slope_remainder_lower`](DualPrimal.lean#L8761) |
+| [`slope_small_argument`](DualPrimal.lean#L8773) | — |
+| [`physical_slope_gt_iff`](DualPrimal.lean#L8779) | [`slope_denominator_pos`](DualPrimal.lean#L8690) · [`physical_slope_formula`](DualPrimal.lean#L8694) · [`slope_divided_difference`](DualPrimal.lean#L8755) |
+| [`physical_slope_derivative`](DualPrimal.lean#L8789) | [`slope_denominator_pos`](DualPrimal.lean#L8690) · [`physical_slope_formula`](DualPrimal.lean#L8694) · [`slope_divided_difference`](DualPrimal.lean#L8755) |
+| [`physical_slope_increasing`](DualPrimal.lean#L8817) | [`slope_root_signs`](DualPrimal.lean#L8738) · [`slope_remainder_lower`](DualPrimal.lean#L8761) · [`slope_remainder_pos`](DualPrimal.lean#L8769) · [`slope_small_argument`](DualPrimal.lean#L8773) · [`physical_slope_gt_iff`](DualPrimal.lean#L8779) |
+| [`physical_slope_decreasing`](DualPrimal.lean#L8837) | [`slope_root_signs`](DualPrimal.lean#L8738) · [`slope_remainder_pos`](DualPrimal.lean#L8769) · [`physical_slope_gt_iff`](DualPrimal.lean#L8779) |
+| [`physical_slope_peak`](DualPrimal.lean#L8850) | [`slope_polynomial_strict`](DualPrimal.lean#L8720) · [`slope_root`](DualPrimal.lean#L8726) · [`physical_slope_increasing`](DualPrimal.lean#L8817) · [`physical_slope_decreasing`](DualPrimal.lean#L8837) |
+| [`physical_peak_bracket`](DualPrimal.lean#L8878) | [`slope_root_signs`](DualPrimal.lean#L8738) |
+| [`physical_peak_values`](DualPrimal.lean#L8894) | [`slope_denominator_pos`](DualPrimal.lean#L8690) · [`physical_slope_formula`](DualPrimal.lean#L8694) · [`physical_peak_bracket`](DualPrimal.lean#L8878) |
+| [`growth_curvature_data`](DualPrimal.lean#L8916) | [`growth_parameters`](DualPrimal.lean#L8421) |
+| [`growth_curvature_component`](DualPrimal.lean#L8927) | [`first_small`](DualPrimal.lean#L6259) · [`growth_parameters`](DualPrimal.lean#L8421) · [`growth_curvature_data`](DualPrimal.lean#L8916) |
+| [`growth_quadratic`](DualPrimal.lean#L8948) | [`growth_curvature_component`](DualPrimal.lean#L8927) |
+| [`growth_step_identity`](DualPrimal.lean#L8962) | [`growth_parameters`](DualPrimal.lean#L8421) · [`growth_curvature_data`](DualPrimal.lean#L8916) |
+| [`growth_step_admissible`](DualPrimal.lean#L8977) | [`growth_parameters`](DualPrimal.lean#L8421) · [`growth_curvature_data`](DualPrimal.lean#L8916) · [`growth_step_identity`](DualPrimal.lean#L8962) |
+| [`growth_step_square`](DualPrimal.lean#L8992) | [`first_small`](DualPrimal.lean#L6259) · [`growth_parameters`](DualPrimal.lean#L8421) · [`growth_curvature_data`](DualPrimal.lean#L8916) · [`growth_step_identity`](DualPrimal.lean#L8962) |
+| [`growth_step_optimal`](DualPrimal.lean#L9008) | [`growth_parameters`](DualPrimal.lean#L8421) · [`growth_curvature_data`](DualPrimal.lean#L8916) · [`growth_quadratic`](DualPrimal.lean#L8948) · [`growth_step_admissible`](DualPrimal.lean#L8977) · [`growth_step_square`](DualPrimal.lean#L8992) |
+| [`growth_spectral_quadratic`](DualPrimal.lean#L9032) | [`first_small`](DualPrimal.lean#L6259) · [`phase_balanced`](DualPrimal.lean#L6553) · [`primalCoupling_range`](DualPrimal.lean#L6766) · [`primal_scale_positive`](DualPrimal.lean#L6921) · [`phase_spectrum`](DualPrimal.lean#L6955) · [`primalCoupling_two_fifths`](DualPrimal.lean#L6991) · [`growth_quadratic`](DualPrimal.lean#L8948) |
+| [`growth_curvature_sharp`](DualPrimal.lean#L9053) | [`first_small`](DualPrimal.lean#L6259) · [`phase_balanced`](DualPrimal.lean#L6553) · [`primalCoupling_range`](DualPrimal.lean#L6766) · [`phase_spectrum_iff`](DualPrimal.lean#L6975) · [`primalCoupling_two_fifths`](DualPrimal.lean#L6991) · [`growth_step_admissible`](DualPrimal.lean#L8977) · [`growth_step_optimal`](DualPrimal.lean#L9008) · [`growth_spectral_quadratic`](DualPrimal.lean#L9032) |
+| [`growth_curvature_example`](DualPrimal.lean#L9082) | [`phase_scale_criterion`](DualPrimal.lean#L6738) |
+| [`growth_curvature_anchor`](DualPrimal.lean#L9091) | [`phase_spectrum_iff`](DualPrimal.lean#L6975) · [`growth_step_optimal`](DualPrimal.lean#L9008) · [`growth_curvature_sharp`](DualPrimal.lean#L9053) · [`growth_curvature_example`](DualPrimal.lean#L9082) |

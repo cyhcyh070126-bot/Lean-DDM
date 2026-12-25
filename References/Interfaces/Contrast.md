@@ -1,6 +1,6 @@
 # Scalar and matrix weights for two-subdomain BDDC
 
-[Derivation](../../docs/Blueprint/Contrast.md) · [Lean declarations](Proofs.md) · [Prior work](ScalingSources.md) · [Thirteen plates](scaling.pdf?raw=1) · [Reproduce](#reproduction)
+[Derivation](../../docs/Blueprint/Contrast.md) · [Lean declarations](Proofs.md) · [Prior work](ScalingSources.md) · [Nineteen plates](scaling.pdf?raw=1) · [Reproduce](#reproduction)
 
 Suppose two subdomains share an interface. A balancing domain decomposition by constraints (BDDC) preconditioner solves for two traces subject to common primal values, then averages them. We ask how the best scalar average depends on the information available about the local Schur forms. The answer changes when their couplings to the primal variables are hidden.
 
@@ -434,7 +434,7 @@ The [gap](DualPrimal.lean#L4005) is $7/68$. The smaller value allows the correct
 
 **The coordinate axes.** Panel (a) restricts the two weights to the line $s=t$. The larger curve gives the maximum quotient there. In (b) let $d=(\cos\theta,\sin\theta,0)$. Off the axes the optimized quotient is $21/(17-4\sin(2\theta))$. Its limit at each axis is $21/17$, marked by an open circle. The filled points are the actual values $28/17$. The plot uses degrees and repeats the horizontal direction at 180 degrees. The [table](gap.csv) samples the two panels separately at 181 weights and 181 angles. The [independent assembly](scaling.py) compares 1,681 fixed pairs on the unit square with their jump spectra. See the [operator approximation precedents](ScalingSources.md#more-than-one-test-direction) for the role of multiple directions.
 
-For the same trace matrices with both entries restricted to a closed interval, the [bounded-weight calculation](Bounded.md) determines exactly when these two values separate. Plates 10–13 compare the optimizer, fitting cost and near-axis profile.
+For the same trace matrices with both entries restricted to a closed interval, the [bounded-weight calculation](Bounded.md) determines exactly when these two values separate. Plates 10–13 compare the optimizer, fitting cost and near-axis profile. Plates 14–19 vary the [primal stiffness](Phases.md), compare single jumps with mixtures and measure growth away from the optimal fixed pair.
 
 ## Reproduction
 
@@ -449,4 +449,4 @@ python References/Interfaces/check_scaling.py
 
 The experiment builds the partially assembled stiffness matrix and compares the eigenvalues of the symmetric Cholesky transform with the smaller jump problem. Its bisection uses a maximizing direction to select a side of the optimum. The 48 steps and the matrix comparisons are floating-point checks. The two inclusion calculations independently use exact rational matrices and radicals. All ratios are dimensionless.
 
-With Times New Roman and PyMuPDF installed, run `python References/Interfaces/draw_scaling.py`, `python Visualization/mobile_figures.py --write` and `python References/Interfaces/check_scaling.py --plates`. The vector check reads back 17,090 curve samples, 64 matrix cells, 36 mesh cells and 3,362 heatmap cells. It compares the rendered paths with formulas and tables without importing the drawing code. The [source notes](ScalingSources.md) describe the optional full-text check.
+With Times New Roman and PyMuPDF installed, run `python References/Interfaces/draw_scaling.py`, `python Visualization/mobile_figures.py --write` and `python References/Interfaces/check_scaling.py --plates`. The vector check reads back 27,645 curve samples, 64 matrix cells, 36 mesh cells and 3,362 heatmap cells. It compares the rendered paths with formulas and tables without importing the drawing code. The [source notes](ScalingSources.md) describe the optional full-text check.

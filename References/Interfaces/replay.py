@@ -22,9 +22,29 @@ def inventory(code, graph):
             name = prefix + text.split()[1]
             named[name] = line
     records = {r["declaration"]: r for r in csv.DictReader(io.StringIO(graph))}
-    assert len(named) == 449 and named.keys() <= records.keys()
+    assert len(named) == 623 and named.keys() <= records.keys()
     edges = {k: set(records[k]["body_inputs"].split()) & named.keys() for k in named}
     for target, required in {
+        "phase_physical_extrema": ("phase_two_sharp_bounds","phase_best_spectrum","phase_peak_greatest"),
+        "phase_best_spectrum": ("phase_spectrum_iff","phase_fixed_least","phase_fixed_unique"),
+        "phase_two_sharp_bounds": ("phase_physical_core","phase_relative_three","phase_open_iff"),
+        "phase_open_iff": ("phase_no_gain","phase_slack","clip_lower"),
+        "phase_fixed_least": ("phase_fixed_unique","phase_bound_best"),
+        "phase_peak_greatest": ("jump_fold","phase_fold","clip_attained"),
+        "phase_gap_peak": ("phase_saturation_iff","phase_open_iff","phase_first_before_last"),
+        "phase_mid_solution": ("phase_contact","phase_middle_root"),
+        "phase_no_continuous_selection": ("phase_selection_limit",),
+        "phase_selection_limit": ("phase_fan","phase_path_limit"),
+        "phase_fan": ("phase_contact","phase_path_signs"),
+        "phase_quarter_limit": ("phase_finite_rate_limit",),
+        "phase_finite_rate_limit": ("phase_rate_formula","phase_root_continuous"),
+        "phase_rate_formula": ("phase_rate_balance",),
+        "phase_rate_balance": ("phase_mid_solution","phase_before_axis"),
+        "growth_reference": ("growth_spectral_sharp",),
+        "growth_spectral_sharp": ("growth_ray","growth_lower","phase_spectrum"),
+        "growth_ray": ("growth_square",),
+        "growth_lower": ("growth_component",),
+        "reference_pair_moment": ("phase_mixed_pair",),
         "second_shift_limit": ("finite_peak_limit","displacement_remainder"),
         "scaled_shift_above": ("peak_displacement","displacement_remainder"),
         "finite_peak_limit": ("peak_displacement",),

@@ -6,6 +6,8 @@
 
 [Bounded diagonal averaging](Bounded.md) gives the exact transition from a fixed preconditioner to a fit chosen after observing the jump. The [near-axis calculation](Bounded.md#directions-near-an-axis) explains how the cost of restricting the fit can vanish on every fixed ray while its supremum stays positive. The final [peak calculation](Bounded.md#peak-location-at-finite-width) determines two terms in the displacement of the maximizer.
 
+[Primal stiffness and diagonal averaging](Phases.md) varies the shared diagonal entry, derives the sharp ratio $8-4\sqrt3$ and identifies when a single jump loses information. The [choice of direction](Phases.md#selection-of-the-worst-jump) has a singular limit at a common tie. The [growth bounds](Phases.md#sensitivity-of-a-fixed-operator) control the displacement of a fixed pair of weights from the optimum.
+
 The two preconditioned operators act on different spaces. For complementary projections, every real root other than one has the same algebraic multiplicity in both characteristic polynomials. At one the difference of the algebraic multiplicities is exactly the difference of the dimensions. This last equality determines which space can have the larger unit eigenspace.
 
 ## Setting

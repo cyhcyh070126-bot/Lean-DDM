@@ -7,7 +7,7 @@ from hashlib import sha256
 import numpy as np
 from matplotlib.patches import Patch, Rectangle
 from draw import configure, pair, plt, PdfPages, BLUE, TEAL, RED, Line2D
-from scaling import HERE, gain, tables, wire, patch, ROBUST
+from scaling import HERE, gain, tables, wire, patch, ROBUST, STIFFNESSES, FAN_RATIOS, sharp_maximum
 from matplotlib.ticker import NullLocator
 
 PURPLE = "#6B4381"
@@ -530,9 +530,217 @@ def finite(data):
     return fig
 
 
+def phase(data):
+    fig,(a,b) = axes(["Two threshold curves","Gap at saturation"])
+    fig.set_size_inches(12,5.52)
+    x,tau,low,high,_,_,gap,*_ = np.array(series(data["phase"]),float).T
+    original, = np.flatnonzero(tau == 28)
+    cusp, = np.flatnonzero(x == .25)
+    stop, = np.flatnonzero(x == .4)
+    for panel in (a,b):
+        pos = panel.get_position()
+        panel.set_position([pos.x0,.265,pos.width,.590])
+        panel.tick_params(axis="y",pad=12)
+        panel.set(xlim=(.05,.48), xlabel="Coupling parameter",
+                  xticks=[.05,.10,.15,.20,.25,.30,.35,.40,.45])
+    a.set(ylim=(0,.31),ylabel="Weight half-width",yticks=[0,.05,.10,.15,.20,.25,.30])
+    # The plateau is a strict gap only up to the intersection at 2/5.
+    q = slice(None,stop+1)
+    a.grid(False)
+    a.fill_between(x[q],low[q],high[q],facecolor="#DFEFF5",edgecolor="none")
+    a.fill_between(x[q],high[q],.31,facecolor="#FCEDD6",edgecolor="none")
+    a.plot([.4,.4],[.25,.31],color=INK,lw=1.,ls=":")
+    a.plot(x,low,color=BLUE,lw=2.1)
+    a.plot(x,high,color=RED,lw=2.1,ls="--")
+    a.plot([x[original]]*2,[low[original],high[original]],"o",
+           ms=7.8,mfc="black",mec="white",mew=1,zorder=5)
+    a.text(.122,.214,"Saturated gap",ha="center",va="center")
+    a.text(.247,.181,"Growing gap",ha="center",va="center")
+    a.text(.376,.051,"Equal values",ha="center",va="center")
+    label(a,x[original],high[original],"4/17",-28,34)
+    label(a,x[original],low[original],"1/8",40,-25)
+    b.set(ylim=(-.006,.143),ylabel="Difference of energy quotients",
+          yticks=[0,.03,.06,.09,.12])
+    b.plot(x,gap,color=TEAL,lw=2.25)
+    b.plot([x[original]],[gap[original]],"o",ms=7.8,mfc="black",mec="white",mew=1,zorder=5)
+    b.plot([x[cusp]],[gap[cusp]],"D",ms=7,mfc=TEAL,mec="white",mew=1,zorder=5)
+    label(b,x[original],gap[original],"7/68",-63,-7)
+    label(b,x[cusp],gap[cusp],f"{gap[cusp]:.5f} at 1/4",88,8)
+    key(fig,[Line2D([],[],color=BLUE,lw=2.1,label="Fixed threshold"),
+             Line2D([],[],color=RED,lw=2.1,ls="--",label="Fitted threshold"),
+             Line2D([],[],color=TEAL,lw=2.25,label="Saturated gap"),
+             Line2D([],[],color="black",ls="none",marker="o",ms=7,label="Original pair")])
+    return fig
+
+
+def primal(data):
+    fig,(a,b) = axes(["Assembled operator","Tests on individual jumps"])
+    fig.set_size_inches(12,5.52)
+    for panel in (a,b):
+        pos = panel.get_position()
+        panel.set_position([pos.x0,.265,pos.width,.590])
+    table = np.array(series(data["phase"]),float).T
+    tau = table[1]
+    select = (17 <= tau) & (tau <= 48)
+    tau,fixed,fitted,assembled = table[[1,4,5,7]][:,select][:,::-1]
+    a.set_xscale("log",base=2)
+    ticks = [17,20,24,28,32,40,48]
+    a.set(xlim=(16.55,49.4),xlabel="Primal stiffness",xticks=ticks,xticklabels=[str(v) for v in ticks],
+          ylim=(1.345,2.77),ylabel="Energy quotient",yticks=[1.5,1.8,2.1,2.4,2.7])
+    a.xaxis.set_minor_locator(NullLocator())
+    a.plot(tau,fixed,color=BLUE,lw=2.05)
+    a.plot(tau,fitted,color=RED,lw=2.05,ls="--")
+    dots = [np.argmin(abs(tau-float(s))) for s in STIFFNESSES]
+    a.plot(tau[dots],assembled[dots],"o",ms=6.6,mfc=BLUE,mec="white",mew=.85)
+    original, = np.flatnonzero(tau == 28)
+    label(a,28,fixed[original],"1.75",42,39)
+    label(a,28,fitted[original],"28/17",-56,-23)
+    b.set(xlim=(-.027,1.027),xlabel="Component ratio",xticks=[0,.25,.5,.75,1],
+          ylim=(.86,1.098),ylabel="Relative quotient",yticks=[.9,.95,1.,1.05])
+    r,*tests = np.array(series(data["primal"]),float).T
+    styles = [(TEAL,"-","Coupling 0.20"),("black",":","Coupling 0.25"),
+              (PURPLE,"--","Coupling 0.30"),("#986300","-.","Wider interval")]
+    for val,(color,ls,_) in zip(tests,styles,strict=True):
+        b.plot(r,val,color=color,ls=ls,lw=2.15)
+    b.plot([0,1],[1,1],"o",ms=7,mfc="#986300",mec="white",mew=1,zorder=4)
+    keys = [Line2D([],[],color=BLUE,lw=2.05,marker="o",ms=5.5,label="Fixed"),
+            Line2D([],[],color=RED,lw=2.05,ls="--",label="Fitted")]
+    keys.extend(Line2D([],[],color=c,lw=2.15,ls=ls,label=name) for c,ls,name in styles)
+    fig.legend(handles=keys,ncol=6,frameon=False,loc="center",bbox_to_anchor=(.5,.052),
+               handlelength=1.8,columnspacing=1.20,handletextpad=.40)
+    return fig
+
+
+def fan(data):
+    fig,(a,b) = axes(["Paths to a common tie","Maximizing jump directions"])
+    fig.set_size_inches(12,5.52)
+    for panel in (a,b):
+        pos = panel.get_position()
+        panel.set_position([pos.x0,.265,pos.width,.590])
+        panel.set(xlim=(.178,.2545),xlabel="Weight half-width",
+                  xticks=[.18,.19,.20,.21,.22,.23,.24,.25])
+    a.set(ylim=(.179,.322),ylabel="Coupling parameter",yticks=[.19,.22,.25,.28,.31])
+    b.set(ylim=(-.045,1.045),ylabel="Component ratio",yticks=[0,.2,.4,.6,.8,1])
+    table = np.array(series(data["fan"]),float).T
+    h,paths,fixed = table[0],table[1:5],table[5]
+    styles = [(BLUE,"-"),(TEAL,"--"),(RED,"-."),(PURPLE,"-")]
+    b.plot([.25,.25],[0,1],color=INK,lw=3.2)
+    for val,r,(color,ls) in zip(paths,FAN_RATIOS,styles,strict=True):
+        a.plot(h,val,color=color,ls=ls,lw=2.15)
+        b.plot([.18,.25],[r,r],color=color,ls=ls,lw=2.15)
+        b.plot([.25],[r],"o",ms=7,mfc=color,mec="white",mew=1,zorder=4)
+    a.plot([.18,.25],[.25,.25],color="black",ls=":",lw=2.25)
+    a.plot([.25],[.25],"o",ms=8,mfc=INK,mec="white",mew=1,zorder=4)
+    b.plot(h,fixed,color="black",ls=":",lw=2.25)
+    b.plot([.25],[fixed[-1]],"o",ms=7,mfc="black",mec="white",mew=1,zorder=4)
+    b.plot([.25,.25],[0,1],"o",ms=6,mfc=INK,mec=INK)
+    label(a,.25,.25,"Both equal 0.25",-62,78)
+    label(b,.25,.91,"All ratios tie",-92,0)
+    label(b,.25,fixed[-1],f"Limit {fixed[-1]:.5f}",-89,-19)
+    b.texts[-1].set_bbox(dict(facecolor="white",edgecolor="none",pad=1.8))
+    keys = [Line2D([],[],color=c,ls=ls,lw=2.15,label=f"Ratio {r:.2f}")
+            for (c,ls),r in zip(styles,FAN_RATIOS,strict=True)]
+    keys.append(Line2D([],[],color="black",ls=":",lw=2.25,label="Coupling 0.25"))
+    key(fig,keys)
+    return fig
+
+
+def mixed(data):
+    fig,(a,b) = axes(["Two normalized jumps","Best fit to a mixture"])
+    fig.set_size_inches(12,5.52)
+    for panel in (a,b):
+        pos = panel.get_position()
+        panel.set_position([pos.x0,.265,pos.width,.590])
+        panel.set_ylabel("Energy quotient")
+    a.set(xlim=(-1.04,1.04),ylim=(.9,3.94),xlabel="Common offset",
+          xticks=[-1,-.5,0,.5,1],yticks=[1,1.5,2,2.5,3,3.5])
+    b.set(xlim=(-.02,1.02),ylim=(.96,1.92),xlabel="Probability of the aligned jump",
+          xticks=[0,.25,.5,.75,1],yticks=[1,1.2,1.4,1.6,1.8])
+    u,plus,minus,mix,p,_,cost,single = np.array(series(data["mixed"]),float).T
+    a.plot([.5,.5],[.9,7/4],color=INK,ls=":",lw=1.3)
+    a.plot(u,plus,color=BLUE,lw=2.15)
+    a.plot(u,minus,color=RED,ls="-.",lw=2.15)
+    a.plot(u,mix,color=TEAL,ls="--",lw=2.4)
+    a.plot([.5],[7/4],"o",ms=8,mfc=INK,mec="white",mew=1,zorder=4)
+    b.plot([.65,.65],[.96,7/4],color=INK,ls=":",lw=1.3)
+    b.plot(p,cost,color=PURPLE,lw=2.35)
+    b.plot(p,single,color=INK,ls="--",lw=1.9)
+    b.plot([.65],[7/4],"o",ms=8,mfc=PURPLE,mec="white",mew=1,zorder=4)
+    label(a,.5,7/4,"Minimum mean 7/4",-65,78)
+    label(a,.5,1.25,"1/2",42,0)
+    label(b,.65,7/4,"Peak 7/4",-75,23)
+    label(b,.65,1.1,"13/20",46,0)
+    label(b,.86,28/17,"28/17",0,-31)
+    key(fig,[Line2D([],[],color=BLUE,lw=2.15,label="Aligned"),
+             Line2D([],[],color=RED,ls="-.",lw=2.15,label="Opposed"),
+             Line2D([],[],color=TEAL,ls="--",lw=2.4,label="Fixed mixture"),
+             Line2D([],[],color=PURPLE,lw=2.35,label="Optimal fit"),
+             Line2D([],[],color=INK,ls="--",lw=1.9,label="Worst single jump")])
+    return fig
+
+
+def sharp(data):
+    fig,(a,b) = axes(["Dependence on coupling","Approach along the sharp ray"])
+    fig.set_size_inches(12,5.52)
+    for panel in (a,b):
+        pos = panel.get_position()
+        panel.set_position([pos.x0,.265,pos.width,.590])
+    a.set(xlim=(-.01,.41),ylim=(-.012,.389),xlabel="Coupling parameter",
+          ylabel="Sharp slope",xticks=[0,.1,.2,.3,.4],yticks=[0,.1,.2,.3])
+    b.set(xlim=(-.012,.512),ylim=(.277,.598),xlabel="Offset distance",
+          ylabel="Excess per unit distance",xticks=[0,.1,.2,.3,.4,.5],
+          yticks=[.30,.35,.40,.45,.50,.55])
+    _,coupling,_,slope,d,ray,low,high = np.array(series(data["sharp"]),float).T
+    a.plot([4/17,4/17],[0,7/23],color=INK,ls=":",lw=1.3)
+    a.plot(coupling,slope,color=BLUE,lw=2.3)
+    a.plot([0,.4],[0,0],"o",ms=7,mfc="white",mec=BLUE,mew=1.5,zorder=4)
+    peak,value = sharp_maximum()
+    a.plot([peak],[value],"o",ms=8,mfc=PURPLE,mec="white",mew=1,zorder=4)
+    a.plot([4/17],[7/23],"o",ms=8,mfc=BLUE,mec="white",mew=1,zorder=4)
+    b.plot(d,low,color=BLUE,lw=2.3)
+    b.plot(d,ray,color=TEAL,lw=2.35)
+    b.plot(d,high,color=RED,ls="--",lw=2.0)
+    b.plot([0],[7/23],"o",ms=7,mfc="white",mec=TEAL,mew=1.5,zorder=4)
+    label(a,peak,value,f"Peak {value:.6f}",-76,23)
+    label(a,4/17,7/23,"Slope 7/23",47,-44)
+    label(a,4/17,.063,"4/17",46,0)
+    label(b,0,7/23,"Limit 7/23",53,88)
+    key(fig,[Line2D([],[],color=BLUE,lw=2.3,label="Sharp slope"),
+             Line2D([],[],color=TEAL,lw=2.35,label="Secant slope"),
+             Line2D([],[],color=RED,ls="--",lw=2.0,label="Upper bound")])
+    return fig
+
+
+def contact(data):
+    fig,(a,b) = axes(["Quadratic lower bound","Two points of equality"])
+    fig.set_size_inches(12,5.52)
+    for panel in (a,b):
+        pos = panel.get_position()
+        panel.set_position([pos.x0,.265,pos.width,.590])
+        panel.set_xlabel("Offset distance")
+    a.set(xlim=(-.026,1.026),ylim=(-.018,.565),ylabel="Increase in the quotient",
+          xticks=[0,.2,.4,.6,.8,1],yticks=[0,.1,.2,.3,.4,.5])
+    b.set(xlim=(-.01,.41),ylim=(-.000011,.000315),ylabel="Excess above the bound",
+          xticks=[0,.1,.2,.3,.4],yticks=[0,.0001,.0002,.0003])
+    d,excess,bound,slack = np.array(series(data["contact"]),float).T
+    a.plot(d,excess,color=BLUE,lw=2.5)
+    a.plot(d,bound,color=RED,ls="--",lw=2.0)
+    b.plot(d[d<=.4],slack[d<=.4],color=TEAL,lw=2.25)
+    for panel,values in ((a,excess),(b,slack)):
+        panel.plot(d[[0,140]],values[[0,140]],"o",ms=8,mfc=PURPLE,mec="white",mew=1,zorder=4)
+    label(a,7/24,91/864,"91/864",-20,56)
+    label(b,7/24,0,"7/24",0,53)
+    key(fig,[Line2D([],[],color=BLUE,lw=2.5,label="Excess"),
+             Line2D([],[],color=RED,ls="--",lw=2.0,label="Quadratic bound"),
+             Line2D([],[],color=TEAL,lw=2.25,label="Slack"),
+             Line2D([],[],color=PURPLE,ls="",marker="o",ms=7,label="Equality")])
+    return fig
+
+
 PLATES = (("envelope",envelope), ("patches",patches), ("saddle",saddle),
           ("conductance",conductance), ("blocks",blocks), ("price",price), ("deluxe",deluxe), ("links",links), ("gap",gap),
-          ("bounded",bounded), ("excess",excess), ("layer",layer), ("finite",finite))
+          ("bounded",bounded), ("excess",excess), ("layer",layer), ("finite",finite),
+          ("phase",phase), ("primal",primal), ("fan",fan), ("mixed",mixed), ("sharp",sharp), ("contact",contact))
 
 
 def main():

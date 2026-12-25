@@ -75,3 +75,15 @@ koliha-2001,Koliha,2001,https://journals.msp.org/mscand/article/download/885/884
 hunter-analysis-9,Hunter,2014,https://www.math.ucdavis.edu/~hunter/intro_analysis_pdf/ch9.pdf,4,Example 9.9,db4a15c848aed332951c315b1a8838cee22b411764ed91854731776ae0ce2c99
 hunter-analysis-9,Hunter,2014,https://www.math.ucdavis.edu/~hunter/intro_analysis_pdf/ch9.pdf,7,Theorem 9.16,db4a15c848aed332951c315b1a8838cee22b411764ed91854731776ae0ce2c99
 1812.03889,Dittmer et al.,2020,https://arxiv.org/pdf/1812.03889v2,8,Theorem 4.2,279959d89eff4c8b81690eb8e0b6d69c007360addfa3b19ea7d08efdb711cee6
+RICAM 2016-20,Pechstein and Dohrmann,2016,https://ricamwww.ricam.oeaw.ac.at/files/reports/16/rep16-20.pdf,14,Definition 2.21,56f40edc93e2d55da54fdab441d52418316dee48d87e0b85bd956e9cd7ced7db
+RICAM 2016-20,Pechstein and Dohrmann,2016,https://ricamwww.ricam.oeaw.ac.at/files/reports/16/rep16-20.pdf,37,Remark 5.15,56f40edc93e2d55da54fdab441d52418316dee48d87e0b85bd956e9cd7ced7db
+TR2015-979,Calvo and Widlund,2015,https://cs.nyu.edu/media/publications/TR2015-979.pdf,6,minimum norm extension,feb8f9054c8a23f1253ef9f6a5142cc89b103b6f6cfb5f117c9346e7d3ebe888
+"PJM 8, 171–176",Sion,1958,https://msp.org/pjm/1958/8-1/pjm-v8-n1-p14-p.pdf,5,3.4. Theorem,e21e748347986009d1d5cce9526e8aad5ff37de0c0cd911fb45df9ae75a4020c
+"SIAM J. Optim. 2, 88–120",Overton,1992,https://courant.nyu.edu/~overton/papers/pdffiles/lsoe.pdf,4,Theorem 1,239120963f31f80eb112feee64c51a1a1baaf6625bfde6e0f49e90f75d4d3b85
+"SIAM J. Optim. 2, 88–120",Overton,1992,https://courant.nyu.edu/~overton/papers/pdffiles/lsoe.pdf,5,Theorem 3,239120963f31f80eb112feee64c51a1a1baaf6625bfde6e0f49e90f75d4d3b85
+"J. Convex Anal. 12, 139–143",Martínez-Legaz,2005,https://journalofconvexanalysis.com/articles/jca12009/jca12009.pdf,2,Theorem 2.2,34a1332481c940655f1bd303603fefc35f534177bebc315e20875feaad8fb9bd
+1705.07288,Grover,2017,https://arxiv.org/pdf/1705.07288v1,10,best possible upper bound on rank,6615b436719bdd4f4cdf1d2be19df1f6f21694e0c645bcba9d0a18aff8fc540d
+2506.09687,"Faber, Liesen and Tichý",2025,https://arxiv.org/pdf/2506.09687v1,8,Corollary 7,5918899a25ab3ed5b0f3a6f02ec853f95621c797e978ba0708125d04f602ad1c
+"Comput. Optim. Appl. 13, 13–23",Hiriart-Urruty and Lewis,1999,https://people.orie.cornell.edu/aslewis/publications/99-clarke.pdf,5,Theorem 3.3,9c825d12d37c5d4e29bd8d7d3573914553d8410fd510e0620b3ea84601083120
+"Math. Program. 84, 1–24",Lewis,1999,https://people.orie.cornell.edu/aslewis/publications/99-nonsmooth.pdf,13,Lemma 5,15c2351548ccfa2cfd088a8106a938fa6ba5ea2294c67205ee5a4d5e2ea6b4a9
+"Control Cybernet. 31, 439–469",Burke and Deng,2002,https://sites.math.washington.edu/~burke/papers/reprints/45-wsm1-better-copy.pdf,5,Theorem 2.2,4f3c731d125bc90336578bc63fc6bb78939b1dc0e9c6ea5065f32439a0577e1b

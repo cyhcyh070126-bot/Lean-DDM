@@ -1,5 +1,15 @@
 # Lean-DDM research log
 
+## 2026-12-26 · Primal stiffness, mixed jump tests and optimal weights
+
+The [two-trace family](../References/Interfaces/Phases.md) varies the common primal diagonal and keeps the two dual blocks fixed. Eliminating the shared value gives two explicit half-width thresholds. The largest ratio of the fixed to the fitted value is $8-4\sqrt{3}$. The same stiffness and widths maximize the difference in physical units. A [family of paths](../References/Interfaces/Phases.md#a-discontinuous-choice-of-direction) realizes every interior component ratio as the unique maximum before the common tie. The scaled approach rate determines the limiting ratio whenever the rate converges.
+
+The [mixed test](../References/Interfaces/Phases.md#two-jumps-with-common-weights) uses at most two real jump directions. A rank-one optimum exists precisely when the two orders of optimization agree. At the reference stiffness and half-width $1/4$, the aligned probability $13/20$ recovers $7/4$. The sharp [linear growth coefficient](../References/Interfaces/Phases.md#sensitivity-of-a-fixed-operator) controls error in the weights. A finite contact realizes the sharp second coefficient on the negative-tilt branch.
+
+Lean 4.36.0 compiled [174 further theorems](../References/Interfaces/Proofs.md). Independent kernel replay accepted the file. The audit of every declaration allows only `propext`, `Classical.choice` and `Quot.sound`. The interface file now has 623 named theorems in 1,374 declarations with 8,103 internal references and 1,241 direct links between named theorems. The [combined graph](../Visualization/README.md) contains 7,223 declarations, 32,228 direct references, 218 modules and 3,210 source positions. The [50 routes](Foundations.md) use 184 consecutive pairs checked against proof terms.
+
+[Plates 85–90](FIGURES.md) add six tables with 2,263 rows. The [figure audit](FigureAudit.md) describes the matrix, direction, probability and displacement checks. The BDDC volume has nineteen plates. Its [source register](../References/Interfaces/ScalingSources.md) identifies 88 passages across 66 PDF editions. The [next question](ROADMAP.md#interface-weights-and-coarse-constraints) concerns the effect of breaking the exchange symmetry. The current comparison holds for the specified trace family.
+
 ## 2026-12-26 · Two bounded weights and the location of the worst jump
 
 The [two-subdomain example](../References/Interfaces/Bounded.md) now includes the actual partially constrained operator. At a half-width of $1/8$ the fixed and fitted extrema still agree. At $4/17$ the difference reaches $7/68$. Comparing the two fits on the same jump gives a separate supremum of $7/17$ from $1/17$ onward. Each fixed direction eventually attains zero excess.

@@ -430,6 +430,103 @@ ROUTES = [
          "The peak tends to one third. The scaled displacement has a nonzero limit."),
         ("DualPrimal.second_shift_limit", "Take the second limit", "49771/5992704",
          "Subtract the first limit and multiply by the half-width once more.")]),
+    ("BDDC · Primal stiffness and the fixed operator", [
+        ("DualPrimal.primal_minimum", "Eliminate the primal value", "J = 3‖d‖²/16 − (x+y)²/τ",
+         "Minimize the sum of input energies over both traces with a common primal coordinate."),
+        ("DualPrimal.phase_assembled_criterion", "Recover the energy test", "Q ≤ cD",
+         "The minimum is attained for each jump. This gives both directions of the criterion."),
+        ("DualPrimal.phase_spectrum", "Identify the spectral endpoints", "1 and mc",
+         "The assembled operator has a unit mode and its top eigenvalue is the scaled sharp ceiling."),
+        ("DualPrimal.phase_best_spectrum", "Choose one pair of weights", "u = min(a,z)",
+         "The equal offsets are the only pair minimizing the top eigenvalue in the box."),
+        ("DualPrimal.phase_physical_extrema", "Compare the physical values", "τ = 80/3, h ≥ 1/4",
+         "The largest difference and the largest ratio occur at exactly the same parameters.")]),
+
+    ("BDDC · Two sharp comparisons", [
+        ("DualPrimal.phase_relative", "Compare two scalar bounds", "1 + 1/(√p + √(p+1))²",
+         "The lesser of an increasing and a decreasing bound is largest where they meet."),
+        ("DualPrimal.phase_relative_three", "Set the base energy to three", "8 − 4√3",
+         "The two upper bounds agree at offset 4 − 2√3."),
+        ("DualPrimal.phase_two_sharp_bounds", "Include the spectral scale", "5(4 − 2√3)²/12",
+         "The conversion factor cancels for ratios. Its dependence on the coupling matters for differences."),
+        ("DualPrimal.phase_attained", "Exhibit equality", "b = 1/4, a ≥ 1",
+         "Both upper bounds are attained, with fitted value four in normalized units.")]),
+
+    ("BDDC · Where fitting stops helping", [
+        ("DualPrimal.phase_arcs", "Split the fitted numerator", "r ≤ a or r ≥ a",
+         "The clipped residual changes formula when the smaller absolute component reaches the scaled half-width."),
+        ("DualPrimal.phase_saturation_upper", "Check the last switch", "σ = min(4b,1)",
+         "A comparison with the axis or with the equal jump bounds both arcs."),
+        ("DualPrimal.phase_saturation_iff", "Exclude every smaller box", "V = M iff a ≥ σ",
+         "Below the threshold an interior test or the equal jump exceeds the limiting floor."),
+        ("DualPrimal.phase_gap_peak", "Locate the maximum gap", "4 + z² − M",
+         "On the open branch the fixed optimum stops changing first. The difference peaks at saturation.")]),
+
+    ("BDDC · No continuous worst direction", [
+        ("DualPrimal.phase_path_signs", "Prescribe a ratio", "0 < r < a < 1",
+         "Solve the stationary equation for the coupling and check the two strict inequalities."),
+        ("DualPrimal.phase_fan", "Certify the unique maximum", "b = bᵣ(a)",
+         "Every point of the path has the same unique maximizing ratio."),
+        ("DualPrimal.phase_selection_limit", "Pass to the common tie", "(b,a) → (1/4,1)",
+         "Continuity forces the selected ratio at the tie to equal the prescribed one."),
+        ("DualPrimal.phase_no_continuous_selection", "Compare two paths", "1/3 ≠ 2/3",
+         "Two paths force incompatible limits for any selection of maximizing ratios.")]),
+
+    ("BDDC · Limit at fixed coupling", [
+        ("DualPrimal.phase_contact", "Certify the inner maximum", "K(r−x)²",
+         "An exact square on the first arc and a strict comparison on the second isolate the maximizing ratio."),
+        ("DualPrimal.phase_mid_solution", "Choose the larger root", "H(x) = 0",
+         "The fitted value satisfies a quadratic with a positive derivative at the chosen root."),
+        ("DualPrimal.phase_rate_balance", "Separate the approach rate", "w(1−r²) = r(1−br)",
+         "The same equation includes the saturated axis when the positive part vanishes."),
+        ("DualPrimal.phase_rate_formula", "Resolve the ratio", "r = 2w/(1+√(1+4w(w−b)))",
+         "Rationalization gives the root without dividing by a vanishing quadratic coefficient."),
+        ("DualPrimal.phase_finite_rate_limit", "Pass to a finite rate", "b → 1/4",
+         "Continuity gives the limiting ratio from the limiting scaled rate."),
+        ("DualPrimal.phase_quarter_limit", "Hold b at one quarter", "√6 − 2",
+         "The rate tends to one half when the half-width approaches one quarter from below.")]),
+
+    ("BDDC · One jump or two", [
+        ("DualPrimal.phase_mixed_excess", "Complete the mean energy", "X = (1,z;z,1)/(2−2bz)",
+         "At the proposed second moment the excess is proportional to a sum of two squares."),
+        ("DualPrimal.phase_mixed_iff", "Identify the unique moment", "zu = w = zv",
+         "Interior optimality fixes both diagonal entries and the off-diagonal entry."),
+        ("DualPrimal.phase_mixed_rank", "Determine the determinant", "w² < uv",
+         "The strict gap forces a positive determinant."),
+        ("DualPrimal.phase_mixed_all_rank_two", "Characterize the gap", "V < C",
+         "Exactly in the strict region every optimal moment needs two independent jumps.")]),
+
+    ("BDDC · The cost of a mixed test", [
+        ("DualPrimal.reference_pair_coefficients", "Normalize each test", "p and 1−p",
+         "The aligned and opposite jumps have different minimum input energies."),
+        ("DualPrimal.reference_envelope_square", "Complete both squares", "s = t = (34p−13)/(13+8p)",
+         "One pair of offsets must serve both jumps."),
+        ("DualPrimal.reference_pair_optimum", "Minimize at fixed probability", "E(p)",
+         "The minimizing pair is feasible and unique, including the two endpoints."),
+        ("DualPrimal.reference_pair_maximin", "Maximize over probabilities", "7/4 at p = 13/20",
+         "This mixture recovers the best fixed value.")]),
+
+    ("BDDC · Sharp linear growth", [
+        ("DualPrimal.growth_parameters", "Bound the tangent direction", "0 < L < 2z",
+         "The second component of the trial direction has absolute value less than one."),
+        ("DualPrimal.growth_square", "Factor the linear residual", "−(2z+L)d(x−zy)²",
+         "Removing the proposed slope leaves a nonpositive first-order term."),
+        ("DualPrimal.growth_ray", "Construct a trial displacement", "s = z−d, t = z+ed",
+         "The quadratic remainder gives a uniform upper estimate along the trial path."),
+        ("DualPrimal.growth_spectral_sharp", "Exclude a larger slope", "S = (1+b)L/3",
+         "Every larger slope fails at a sufficiently small positive distance."),
+        ("DualPrimal.growth_reference", "Evaluate the reference pair", "S = 7/23",
+         "The distance is measured in scaled offsets, four times the weight displacement.")]),
+
+    ("BDDC · Finite contact with a quadratic bound", [
+        ("DualPrimal.growth_step_square", "Identify the equality direction", "x = zy",
+         "At the prescribed step the slack is a positive multiple of a single square when the tilt is negative."),
+        ("DualPrimal.growth_step_optimal", "Attain the spectral ceiling", "d = −eΔ/(z(1−bz))",
+         "The test with zero slack realizes the new largest quotient."),
+        ("DualPrimal.growth_curvature_sharp", "Fix the linear term", "T = mz²/Δ",
+         "A positive step with equality excludes every larger quadratic coefficient."),
+        ("DualPrimal.growth_curvature_anchor", "Recover the exact spectrum", "65/32 at d = 7/24",
+         "The increase in the top eigenvalue is 91/864.")]),
 ]
 
 
