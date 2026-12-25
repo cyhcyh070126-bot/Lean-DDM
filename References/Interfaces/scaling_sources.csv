@@ -51,3 +51,27 @@ RICAM 2016-20,Pechstein and Dohrmann,2016,https://ricamwww.ricam.oeaw.ac.at/file
 1705.07288,Grover,2017,https://arxiv.org/pdf/1705.07288v1,2,Theorem 1,6615b436719bdd4f4cdf1d2be19df1f6f21694e0c645bcba9d0a18aff8fc540d
 1302.5535,"Faber, Liesen and Tichý",2013,https://arxiv.org/pdf/1302.5535v1,13,Theorem 5.1,f1ec3be34aba6ce202e342b91151f86649c6261e907a9946d4bfa8f2e3317e62
 1912.03635,Mal and Paul,2019,https://arxiv.org/pdf/1912.03635v1,3,Corollary 2.5,ec5a8314251dbfbe24779f79f257e5b306587d6300f33965108453211a9f62fa
+PANM15,Čertíková et al.,2010,https://dml.cz/bitstream/handle/10338.dmlcz/702737/PANM_15-2010-1_7.pdf,6,4.2 Approximate minimization,b81056c17143d57d48aa5ca18f9c52ea88f3f82b03e9814844ecf91581b00d27
+PANM15,Čertíková et al.,2010,https://dml.cz/bitstream/handle/10338.dmlcz/702737/PANM_15-2010-1_7.pdf,7,actual interface jump,b81056c17143d57d48aa5ca18f9c52ea88f3f82b03e9814844ecf91581b00d27
+AM2012,"Čertíková, Burda and Šístek",2012,https://am2012.math.cas.cz/proceedings/contributions/certikova.pdf,4,Variant I,a1dba90fbe2c0d72a994d411b8bc1afb19edb3e409d5c6db41b83f80b880759f
+PANM16,"Čertíková, Šístek and Burda",2013,https://panm16.math.cas.cz/proceedings_final/035_certikova.pdf,4,unit jumps,f81d99094f44b851635acca347dad4dc5def3c56a0df8f166bacaa95c7907ee5
+PANM17,"Čertíková, Šístek and Burda",2015,https://dml.cz/bitstream/handle/10338.dmlcz/702662/PANM_17-2014-1_10.pdf,4,Lemma 1,f28a0011b1bcdfec51f9551b1853677469bd21536cd1c5afa305cadef91e13fb
+PANM17,"Čertíková, Šístek and Burda",2015,https://dml.cz/bitstream/handle/10338.dmlcz/702662/PANM_17-2014-1_10.pdf,5,for a given jump,f28a0011b1bcdfec51f9551b1853677469bd21536cd1c5afa305cadef91e13fb
+2506.09687,"Faber, Liesen and Tichý",2025,https://arxiv.org/pdf/2506.09687v1,11,Corollary 11,5918899a25ab3ed5b0f3a6f02ec853f95621c797e978ba0708125d04f602ad1c
+2506.09687,"Faber, Liesen and Tichý",2025,https://arxiv.org/pdf/2506.09687v1,17,Theorem 18,5918899a25ab3ed5b0f3a6f02ec853f95621c797e978ba0708125d04f602ad1c
+2506.09687,"Faber, Liesen and Tichý",2025,https://arxiv.org/pdf/2506.09687v1,18,Corollary 20,5918899a25ab3ed5b0f3a6f02ec853f95621c797e978ba0708125d04f602ad1c
+1310.5880,Liesen and Tichý,2013,https://arxiv.org/pdf/1310.5880v1,2,Theorem 1.1,1eab0a37bd8f08950f5797cf571f977f5f0a6ecd797aad8d5824f8a17e42ea3f
+1007.2205,Aksoy and Lewicki,2010,https://arxiv.org/pdf/1007.2205v1,4,Theorem 2.2,989902670124b2cf0b21c4909203c2dc734874a9c5b1cf62fccd8a60794fabbd
+1007.2205,Aksoy and Lewicki,2010,https://arxiv.org/pdf/1007.2205v1,6,Remark 2.7,989902670124b2cf0b21c4909203c2dc734874a9c5b1cf62fccd8a60794fabbd
+prox-algs,Parikh and Boyd,2013,https://web.stanford.edu/~boyd/papers/pdf/prox_algs.pdf,64,Projection onto a box,c261d62dab183f5afe765907f94da12e528542dd9e2dba4751ac2bc1a9e5cc7b
+bvls,Stark and Parker,1995,https://www.stat.berkeley.edu/~stark/Preprints/bvls.pdf,2,bounded-variable least-squares,146d943999fe8bcde7883c8cc719b1fcd9d1390706ab130aa55f9e256164aefd
+convex-optimization,Boyd and Vandenberghe,2004,https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf,183,Matrix norm minimization,40d976c83c18cce1900eff8c41bd5ad408c102b813af39d05ff85678ccf8d76e
+convex-optimization,Boyd and Vandenberghe,2004,https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf,252,Saddle-point interpretation,40d976c83c18cce1900eff8c41bd5ad408c102b813af39d05ff85678ccf8d76e
+koliha-2001,Koliha,2001,https://journals.msp.org/mscand/article/download/885/884,4,Theorem 1.6,2a0c3d81f26ae24cef567555e5f711ed27c182b3458fcf70782e5168b8723b73
+koliha-2001,Koliha,2001,https://journals.msp.org/mscand/article/download/885/884,4,Corollary 1.8,2a0c3d81f26ae24cef567555e5f711ed27c182b3458fcf70782e5168b8723b73
+1309.7708,"Feinberg, Kasyanov and Voorneveld",2013,https://arxiv.org/pdf/1309.7708v1,2,Berge’s Maximum Theorem,fc0969a5ab5ad1d841bf5413bb38c3e4a6bda1caa40b4bc33dffc77ed5d70112
+1309.7708,"Feinberg, Kasyanov and Voorneveld",2013,https://arxiv.org/pdf/1309.7708v1,2,Theorem 1.2,fc0969a5ab5ad1d841bf5413bb38c3e4a6bda1caa40b4bc33dffc77ed5d70112
+2109.06299,"Feinberg, Kasyanov and Kraemer",2021,https://arxiv.org/pdf/2109.06299v1,17,Example 6,f1748f441b484d7796a4716c8495413521f2599a30b487099a1a25d5344ea229
+hunter-analysis-9,Hunter,2014,https://www.math.ucdavis.edu/~hunter/intro_analysis_pdf/ch9.pdf,4,Example 9.9,db4a15c848aed332951c315b1a8838cee22b411764ed91854731776ae0ce2c99
+hunter-analysis-9,Hunter,2014,https://www.math.ucdavis.edu/~hunter/intro_analysis_pdf/ch9.pdf,7,Theorem 9.16,db4a15c848aed332951c315b1a8838cee22b411764ed91854731776ae0ce2c99
+1812.03889,Dittmer et al.,2020,https://arxiv.org/pdf/1812.03889v2,8,Theorem 4.2,279959d89eff4c8b81690eb8e0b6d69c007360addfa3b19ea7d08efdb711cee6

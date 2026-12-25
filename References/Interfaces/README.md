@@ -4,6 +4,8 @@
 
 [Scalar and matrix averaging](Contrast.md) extends the proportional example to heterogeneous materials, an exact stationary jump and a lower bound on the performance of scalar rules using only diagonal blocks. [Source comparisons](ScalingSources.md) · [Vector plates](scaling.pdf?raw=1)
 
+[Bounded diagonal averaging](Bounded.md) gives the exact transition from a fixed preconditioner to a fit chosen after observing the jump. The [near-axis calculation](Bounded.md#directions-near-an-axis) explains how the cost of restricting the fit can vanish on every fixed ray while its supremum stays positive. The final [peak calculation](Bounded.md#peak-location-at-finite-width) determines two terms in the displacement of the maximizer.
+
 The two preconditioned operators act on different spaces. For complementary projections, every real root other than one has the same algebraic multiplicity in both characteristic polynomials. At one the difference of the algebraic multiplicities is exactly the difference of the dimensions. This last equality determines which space can have the larger unit eigenspace.
 
 ## Setting

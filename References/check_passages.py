@@ -85,7 +85,7 @@ def check_preprints():
         key = r["arxiv_id"]
         assert r["landing_page"] == "https://arxiv.org/abs/" + key
         assert r["title"] and r["authors"] and date.fromisoformat(r["first_submitted"]), key
-        assert r["checked_local_date"] in {"2026-12-23", "2026-12-25"}, key
+        assert r["checked_local_date"] in {"2026-12-23", "2026-12-25", "2026-12-26"}, key
         history = r["version_history"].split()
         assert history and history == [f"v{i+1}" for i in range(len(history))], key
         cited = set(refs[key]) - {""}
@@ -218,7 +218,7 @@ def main():
     # roles and source comparisons are checked separately by check_paths.py and the chapter verifiers.
     ref_rows = mod.companion_records()
     other = {r["theorem"] for r in ref_rows}
-    assert len(other) == len(ref_rows) == 535
+    assert len(other) == len(ref_rows) == 687
     assert not other.intersection(index)
     assert set(points.values()) == set(index) | other
     assert len(points) == len(index) + len(other)

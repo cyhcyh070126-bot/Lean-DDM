@@ -4,6 +4,8 @@
 
 The [two-subdomain spectral reduction](../References/Interfaces/Contrast.md) now identifies both the optimal scalar and the loss of discarding the dual–primal couplings. Two directions follow from this comparison. On geometric meshes, one needs trace estimates controlling the coupling blocks or a mesh family realizing a large loss. With several independent weights, stationarity becomes a system of equations. The intermediate value proof for a single active direction uses one parameter. The [two-weight example](../References/Interfaces/Contrast.md#two-diagonal-weights) requires two real directions. The next issue is how many directions suffice for a larger correction space and whether that number is sharp for geometric meshes.
 
+For the [bounded pair](../References/Interfaces/Bounded.md), the two switches and the displacement of the near-axis peak are explicit. A natural comparison is to vary the off-diagonal entry of the two-by-two dual block while retaining a common primal coordinate. The first question is whether the interval of tied jumps persists under this perturbation. The second is whether a finite family of directions can bound the cost of a restricted fit when one jump component approaches zero.
+
 The [scope tables](Coverage.md) associate each estimate with the assumptions on the subdomain solves. The [proof graph](Foundations.md) follows dependencies between declarations. The sections below connect these two views.
 
 ## From local equilibrium to an interface equation

@@ -151,7 +151,7 @@ def contents(page, rows, groups):
             link(page, pdf.Rect(x, y-16, x+412, y+4), i+1)
         assert y < page.rect.height - 70
     rule(page, page.rect.height - 56)
-    label(page, M, page.rect.height - 29, "Plates 67–80 cover vertex constraints, trace recovery and the choice of scalar or matrix weights.", 15, INK)
+    label(page, M, page.rect.height - 29, "Plates 67–84 cover vertex constraints, trace recovery and spectral bounds for scalar and matrix weights.", 15, INK)
 
 
 def build(rows, digest):
@@ -161,7 +161,7 @@ def build(rows, digest):
                       "subject": "Proof maps, interface laws and solver experiments",
                       "keywords": digest})
     groups = list(dict.fromkeys(r.section for r in rows))
-    out.new_page(width=W, height=1460)
+    out.new_page(width=W, height=1470)
     toc = [[1, "Contents", 1]]
     for i, (r, (src, n, clip)) in enumerate(zip(rows, sources(rows), strict=True), 1):
         if i == 1 or r.section != rows[i-2].section:

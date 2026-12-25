@@ -2,11 +2,13 @@
 import argparse
 import csv
 import io
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
 import sympy as sp
 from scipy import sparse
+from scipy.optimize import lsq_linear
 from scipy.sparse.linalg import splu
 from scipy.linalg import eigvalsh, eigh, solve
 from mesh import square
@@ -343,13 +345,18 @@ def dense_checks():
                 assert pair.matrix_peak(F) >= best-1e-9
 
 
-def diagonal_study():
-    # Check 1,681 matrices and two one-dimensional slices.
+def diagonal_pair():
     B = np.array([[.5,.25,1.],[.25,.5,1.],[1.,1.,14.]])
     A = np.diag([1.,1.,28.])-B
     assert all(eigvalsh(M)[0] > 0 for M in [A,B])
     pair = Pair(A,B,[0,1])
     check(pair.j, np.array([[17.,-4.],[-4.,17.]])/112)
+    return pair
+
+
+def diagonal_study():
+    # Check 1,681 matrices and two one-dimensional slices.
+    pair = diagonal_pair()
     for s in np.linspace(0.,1.,41):
         for t in np.linspace(0.,1.,41):
             k = pair.matrix_peak(np.diag([s,t]))
@@ -377,12 +384,246 @@ def diagonal_study():
         yield s,same,opposite,peak,i,val,limit
 
 
-def encode(header, rows):
+def bounded_formula(h):
+    """Fixed and directional optima, followed by the extreme maximizing ratios."""
+    a = 4*h
+    if a <= .5:
+        c = 7*(3+(1-a)**2)/13
+        return c, c, .5 if a == .5 else 1., 1.
+    if a >= 16/17:
+        return 7/4, 28/17, 0., 0.
+    # The larger root of the tangency equation on the one-active-bound branch.
+    L = 119+17*a*a-8*a
+    z = (L+np.sqrt(L**2-156*(84+21*a*a)))/78
+    ratio = (4*z-7*a)/(17*z-21-7*a*a)
+    assert 0 < ratio < a and 28/17 < z < 7/4
+    return 7/4, z, ratio, ratio
+
+
+def direction_solver(pair):
+    """Return the original residual solver with the Cholesky factors cached."""
+    LA, LB = (np.linalg.cholesky(M).T[:, :2] for M in (pair.A, pair.B))
+
+    def refit(h, d):
+        # Minimize the original energy by bounded least squares. This also
+        # handles a zero jump component without division by that component.
+        T = np.vstack([LA, LB])*d
+        rhs = np.r_[np.zeros(3), LB@d]
+        if h is None:
+            w, _, rank, _ = np.linalg.lstsq(T, rhs, rcond=None)
+            assert rank == np.count_nonzero(d)
+        elif h == 0:
+            w = np.array([.5, .5])
+        else:
+            sol = lsq_linear(T, rhs, bounds=(.5-h, .5+h), method="bvls", tol=1e-13)
+            assert sol.success
+            w = sol.x
+        assert h is None or np.max(abs(w-.5)) <= h+1e-12
+        e = T@w-rhs
+        return (e@e)/(d@pair.j@d)
+
+    return refit
+
+
+def bounded_study():
+    """Use the original three-coordinate forms to check the box-constrained formulas."""
+    pair = diagonal_pair()
+    refit = direction_solver(pair)
+    # Two-sided probes near both thresholds, in addition to a uniform grid.
+    for a in [*np.linspace(0, 2, 33), .499, .501, 16/17-.001, 16/17, 16/17+.001]:
+        h = a/4
+        c, z, lo, hi = bounded_formula(h)
+        grid = np.linspace(.5-h, .5+h, 9)
+        for s in grid:
+            for t in grid:
+                assert pair.matrix_peak(np.diag([s, t])) >= c-1e-10
+        for r in np.linspace(-1, 1, 65):
+            m = 21*(1+r*r)+7*(max(abs(r)-a, 0)**2+max(1-a*abs(r), 0)**2)
+            for d in (np.array([1., r]), np.array([r, 1.])):
+                val = refit(h, d)
+                check(val, m/(17*(1+r*r)-8*r))
+                assert val <= z+1e-10
+                if lo <= r <= hi:
+                    check(val, z)
+
+    # Exact grid indices 272 and 512 select 1/8 and 4/17 respectively.
+    # The two endpoints encode the entire set of maximizers at the first tie.
+    for i in range(1089):
+        h = i/2176
+        c, z, lo, hi = bounded_formula(h)
+        weight = .5+min(h, .125)
+        check(pair.matrix_peak(weight*np.eye(2)), c)
+        for ratio in {lo, hi}:
+            check(refit(h, np.array([1., ratio])), z)
+        yield h, weight, c, z, lo, hi
+
+
+# The smaller positive solution of 2*a^2-17*a+2=0, divided by four.
+SWITCH = (17-np.sqrt(273))/16
+SLOPES = (1., .5, .25)
+WIDTHS = (0., 1/17, .5, 2.)
+EXCESS_COLUMNS = ("parameter h0 h1_17 h1_2 h2 r1 r1_2 r1_4 "
+                  "supremum attained maximizing_min maximizing_max")
+
+
+def excess_value(h, r):
+    """Cost of restricting the weights, relative to the unrestricted directional fit."""
+    if r == 0:
+        return 0.
+    a = 4*h
+    return 7*(max(0., r-a)**2+max(0., 1-a*r)**2)/(17*(1+r*r)-8*r)
+
+
+def excess_peak(h):
+    """Supremum and endpoints of the maximizing set in the ordered ratio chart."""
+    a = 4*h
+    if h <= SWITCH:
+        return 7*(1-a)**2/13, 1, a if h == SWITCH else 1., 1.
+    if h < 1/17:
+        r = (4-17*a)/(17-4*a)
+        assert 0 < r < a
+        return 7*(17-8*a+17*a*a)/273, 1, r, r
+    # No direction attains this supremum. Empty endpoint fields are intentional.
+    return 7/17, 0, None, None
+
+
+def excess_study():
+    """Check both fits against the original three-coordinate residual problem."""
+    refit = direction_solver(diagonal_pair())
+
+    def trial(h, r):
+        d = np.array([1., r])
+        actual = refit(h, d)-refit(None, d)
+        expected = excess_value(h, r)
+        assert np.isfinite(actual) and abs(actual-expected) < 2e-11
+        assert 0 <= expected <= excess_peak(h)[0]+2e-12
+        return expected
+
+    # Nonzero powers of two make the distinction between the exact axis
+    # and the nearby limit observable without relying on a screen pixel.
+    for h in WIDTHS:
+        assert trial(h, 0.) == 0.
+        for k in range(4, 41, 4):
+            v = trial(h, 2.**(-k))
+        assert abs(v-7/17) < 1e-10
+
+    # The same abscissa indexes the slope scans (h columns) and width scans
+    # (r columns). Include the algebraic breakpoint and the exact plateau start.
+    for t in sorted([i/544 for i in range(545)]+[SWITCH]):
+        left = [trial(h, t) for h in WIDTHS]
+        right = [trial(t, r) for r in SLOPES]
+        peak, attained, lo, hi = excess_peak(t)
+        if attained:
+            assert peak > 7/17
+            for r in {lo, hi}:
+                check(trial(t, r), peak)
+        else:
+            assert all(v < peak for v in right)
+        if t == SWITCH:
+            for r in np.linspace(lo, hi, 33):
+                check(trial(t, r), peak)
+        yield t, *left, *right, peak, attained, lo, hi
+
+
+LAYER_COLUMNS = ("rescaled_ratio excess_quarter excess_half excess_one excess_limit "
+                 "scaled_one scaled_two scaled_four scaled_limit")
+
+
+def layer_study():
+    """Resolve the thin active region, retaining the exact axis value."""
+    refit = direction_solver(diagonal_pair())
+
+    def test(h, t):
+        r = t/(4*h)
+        d = np.array([1., r])
+        actual = refit(h, d)-refit(None, d)
+        val = excess_value(h, r)
+        assert np.isfinite(actual) and abs(actual-val) < 2e-11
+        profile = 7*(1-t)**2/17 if t else 0.
+        denom = 17*(1+r*r)-8*r
+        # Direct subtraction loses digits as the two profiles coalesce.
+        scaled = 7*t*(1-t)**2*(8-17*r)/(68*denom)
+        assert abs(h*(actual-profile)-scaled) < h*2e-11
+        if h >= 1:
+            limit = 14*t*(1-t)**2/289
+            assert 0 <= scaled <= limit+1e-15 and limit <= 56/7803+1e-15
+            residual = 7*t*(1-t)**2*r*(225+136*r)/(1156*denom)
+            assert abs(limit-scaled-residual) < 1e-15
+        return val, scaled
+
+    # Resolve the limiting maximum along the fixed rescaled ratio 1/3.
+    previous = 0.
+    for k in range(21):
+        _, current = test(2.**k, 1/3)
+        assert previous < current < 56/7803
+        previous = current
+    assert 56/7803-current < 1e-8
+    for i in range(601):
+        t = i/600
+        results = [test(h, t) for h in (.25, .5, 1., 2., 4.)]
+        yield (t, *(x[0] for x in results[:3]), 7*(1-t)**2/17 if t else 0.,
+               *(x[1] for x in results[2:]), 14*t*(1-t)**2/289)
+
+
+FINITE_COLUMNS = "half_width peak_ratio scaled_shift peak_discrepancy"
+
+
+def finite_study():
+    """Locate the maximum at finite width by rational bisection in t."""
+    refit = direction_solver(diagonal_pair())
+    t, w = sp.symbols("t w")
+    r = w*t
+    D = 17*(1+r**2)-8*r
+    profile = 7*t*(1-t)**2*(8-17*r)/(68*D)
+    # Half of the stationary polynomial after removing the endpoint factor.
+    polynomial = 289*t**4*w**3-272*t**3*w**2+642*t**2*w-289*t*w-204*t+68
+    assert sp.cancel(34*D**2*sp.diff(profile,t)-7*(1-t)*polynomial) == 0
+    center = {w:0, t:sp.Rational(1,3)}
+    # w=1/(4h). The first displacement is minus one quarter of dt/dw.
+    assert polynomial.subs(center) == 0
+    slope = (sp.diff(polynomial,w)/(4*sp.diff(polynomial,t))).subs(center)
+    assert slope == sp.Rational(25,816)
+
+    # Each octave includes 64 equal subintervals. The figure stops at 32
+    # so that the finite values remain visibly separate from their limits.
+    for i in range(513):
+        j, k = divmod(i,64)
+        h = Fraction(2**j*(64+k),64)
+        u = 1/(4*h)
+        lo, hi = Fraction(0), Fraction(1,3)
+        for _ in range(64):
+            x = (lo+hi)/2
+            y = u*x
+            p = ((289*y-272)*y+642)*y*x-289*y-204*x+68
+            if p > 0:
+                lo = x
+            else:
+                hi = x
+        assert 0 < lo < hi < Fraction(1,3)
+        x = (lo+hi)/2
+        y = u*x
+        shift = h*(Fraction(1,3)-x)
+        peak = 7*x*(1-x)**2*(8-17*y)/(68*(17*(1+y*y)-8*y))
+        # Assemble the two local objectives at the candidate and on each
+        # side. These are numerical checks, separate from the extremum proof.
+        for offset in [-.01, 0., .01]:
+            z = float(x)+offset
+            d = np.array([1., float(u)*z])
+            val = refit(float(h), d)-refit(None, d)
+            observed = float(h)*(val-7*(1-z)**2/17)
+            if offset:
+                assert observed < float(peak)
+            else:
+                assert abs(observed-float(peak)) < 2e-11*float(h)
+        yield tuple(map(float,(h,x,shift,peak)))
+
+
+def encode(header, rows, digits=8):
     stream = io.StringIO()
     writer = csv.writer(stream, lineterminator="\n")
     writer.writerow(header.split())
     for row in rows:
-        writer.writerow(f"{x:.8f}" if isinstance(x, (float, np.floating)) else x for x in row)
+        writer.writerow(f"{x:.{digits}f}" if isinstance(x, (float, np.floating)) else x for x in row)
     return stream.getvalue()
 
 
@@ -400,6 +641,10 @@ def tables():
         "patches": encode("patch optimal_weight optimum robust compressed_weight compressed odd_amplitude", tests),
         "parity": encode("patch mode left_energy right_energy parallel_energy", modes_exact),
         "gap": encode("weight same opposite peak angle directional limit", diagonal_study()),
+        "bounded": encode("half_width fixed_weight fixed adaptive ratio_min ratio_max", bounded_study()),
+        "excess": encode(EXCESS_COLUMNS, excess_study()),
+        "layer": encode(LAYER_COLUMNS, layer_study(), digits=12),
+        "finite": encode(FINITE_COLUMNS, finite_study(), digits=12),
         "links": encode("left right left_weight deluxe scalar relative", independent_links()),
         "corrections": encode("share left_weight deluxe scalar equal relative", matrix_checks()),
         "penalty": encode("contrast equal informed ratio", network_checks()),
@@ -414,6 +659,10 @@ def verify(write=False):
         assert dest.read_text(encoding="utf8") == data, name
     print("21 coefficient pairs, two exact crossing tests, 81 conductances and nine twin pairs passed.")
     print("1,681 diagonal pairs and 181 directional tests passed.")
+    print("1,089 half-widths, 3,078 fixed-pair trials and 4,940 directional trials passed.")
+    print("546 excess samples per curve, with both box and unrestricted fits checked.")
+    print("601 rescaled ratios at five widths and 21 powers of two at the limiting peak passed.")
+    print("513 finite maxima bracketed and 1,539 pairs of local fits checked.")
     print("1,681 link pairs, 81 coupling shares and 64 dense pairs with 192 matrix competitors passed.")
 
 

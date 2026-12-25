@@ -9,7 +9,7 @@ import unicodedata
 from xml.etree import ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
-PANELS = ["envelope", "patches", "saddle", "conductance", "blocks", "price", "deluxe", "links", "gap"]
+PANELS = ["envelope", "patches", "saddle", "conductance", "blocks", "price", "deluxe", "links", "gap", "bounded", "excess", "layer", "finite"]
 
 
 def rows(path):
@@ -30,7 +30,7 @@ def sources(folder=None):
     article = (HERE/"ScalingSources.md").read_text("utf8")
     editions = {}
     abstracts = {r["arxiv_id"]:r for r in rows(HERE.parent/"preprints.csv")}
-    assert len(entries) == 52
+    assert len(entries) == 76
     assert len({(r["url"],r["pdf_page"],r["marker"]) for r in entries}) == len(entries)
     for row in entries:
         url, page, marker = row["url"], int(row["pdf_page"]), row["marker"]
@@ -42,7 +42,7 @@ def sources(folder=None):
             code, v = url.split("/")[-1].split("v")
             assert code == row["document"]
             assert "v"+v in abstracts[code]["cited_versions"].split()
-    assert len(editions) == len(set(editions.values())) == 45
+    assert len(editions) == len(set(editions.values())) == 60
     if folder:
         import pymupdf
         available = {digest(p):p for p in folder.glob("*.pdf")}
@@ -51,14 +51,14 @@ def sources(folder=None):
             with pymupdf.open(p) as doc:
                 text = doc[int(row["pdf_page"])-1].get_text()
                 assert normalize(row["marker"]) in normalize(text), p
-        print("Matched 45 PDF digests and all 52 page markers.")
+        print("Matched 60 PDF digests and all 76 page markers.")
     else:
-        print("Checked 45 edition records and 52 links without fetching PDFs.")
+        print("Checked 60 edition records and 76 links without fetching PDFs.")
 
 
 def check_data():
     expected = {"scaling.pdf", "scaling.py", "draw_scaling.py",
-                "corrections.csv", "penalty.csv", "contrast.csv", "parity.csv", "patches.csv", "links.csv", "gap.csv",
+                "corrections.csv", "penalty.csv", "contrast.csv", "parity.csv", "patches.csv", "links.csv", "gap.csv", "bounded.csv", "excess.csv", "layer.csv", "finite.csv",
                 *(name+".svg" for name in PANELS)}
     manifest = (HERE/"scaling.sha256").read_text("utf8").splitlines()
     assert len(manifest) == len(expected)
@@ -83,7 +83,7 @@ def check_data():
         assert Q(row["informed"]) == p+1
         assert Q(row["ratio"]) == Q((p+1)**2,4*p)
         assert abs(Q(row["equal"]) - (p+1)*Q(row["ratio"])) <= Q(1,10**6)
-    print("Nine vector plates, seven tables and both generators checked.")
+    print("Thirteen vector plates, eleven tables and both generators checked.")
 
 
 def check_coordinates():
@@ -280,6 +280,231 @@ def check_coordinates():
     hollow,solid = children(b,"line2d")[2:]
     assert all("fill: #ffffff" in p.get("style","") for p in hollow.findall(".//{*}use"))
     assert all("fill: #253f53" in p.get("style","") for p in solid.findall(".//{*}use"))
+    # Reconstruct the constrained envelope without using the generator's
+    # discriminant formula. Bisect the slope of the smooth first branch.
+    table = rows(HERE/"bounded.csv")
+    assert len(table) == 1089
+    fixed, adaptive, high, low = [], [], [], []
+    for i, row in enumerate(table):
+        h = i/2176
+        a = 4*h
+        w = min(.5+h, .625)
+        c = max((3/16+(w-.75)**2)*112/13, (3/16+(w-.25)**2)*112/21)
+        if i < 272:
+            lo = hi = 1.
+        elif i == 272:
+            lo, hi = .5, 1.
+        elif i >= 512:
+            lo = hi = 0.
+        else:
+            left, right = 0., a
+            for _ in range(50):
+                r = (left+right)/2
+                f = 3*(1+r*r)+(1-a*r)**2
+                derivative = 6*r-2*a*(1-a*r)
+                if derivative*(17*(1+r*r)-8*r) > f*(34*r-8):
+                    left = r
+                else:
+                    right = r
+            lo = hi = (left+right)/2
+        # Optimize the original two scalar squares by projection onto the box.
+        def projected(r):
+            s = min(.5+h, .5+r/4)
+            t = min(.5+h, .5+1/(4*r)) if r else .5
+            q = 3*(1+r*r)/16 + (s-.5-r/4)**2 + ((t-.5)*r-.25)**2
+            return 112*q/(17*(1+r*r)-8*r)
+        z = projected(lo)
+        assert abs(z-projected(hi)) < 1e-12
+        assert (abs(c-z) < 1e-12) == (i <= 272)
+        assert (abs(z-28/17) < 1e-12) == (i >= 512)
+        for key, expected in zip(["half_width","fixed_weight","fixed","adaptive","ratio_min","ratio_max"],
+                                 [h, w, c, z, lo, hi], strict=True):
+            assert abs(float(row[key])-expected) < 6e-9, (i, key)
+        fixed.append((h,c))
+        adaptive.append((h,z))
+        high.append((h,hi))
+        low.append((h,lo))
+    a,b = panels("bounded")
+    assert len(children(a,"line2d")) == 7 and len(children(b,"line2d")) == 6
+    curves(a,(-.012,.512,1.60,2.195),
+           {0:[(1/8,1.60),(1/8,2.195)],1:[(4/17,1.60),(4/17,2.195)],
+            2:fixed[:273],3:fixed[272:],4:adaptive[272:],5:[(1/8,7/4)],6:[(4/17,28/17)]})
+    curves(b,(-.012,.512,-.05,1.06),
+           {0:[(1/8,-.05),(1/8,1.06)],1:[(4/17,-.05),(4/17,1.06)],
+            2:high[:273],3:low[272:],4:[(1/8,.5),(1/8,1)],
+            5:[(1/8,1),(1/8,.5),(4/17,0)]})
+    # Recompute the excess by projecting the free correction onto its box.
+    # On each smooth interval the numerator is quadratic, so all stationary
+    # points can be found without using the supremum formula in scaling.py.
+    def excess(h, r):
+        if r == 0:
+            return 0.
+        s, t = min(.5+r/4,.5+h), min(.5+1/(4*r),.5+h)
+        return 112*((s-.5-r/4)**2+((t-.5)*r-.25)**2)/(17*(1+r*r)-8*r)
+
+    def extrema(h):
+        breaks = {0.,1.,min(1.,4*h)}
+        if h > 0:
+            breaks.add(min(1.,1/(4*h)))
+        cuts = sorted(breaks)
+        tests = set(cuts)
+        for l,u in zip(cuts,cuts[1:]):
+            mid = (l+u)/2
+            # Choose the active affine terms and square them.
+            lines = [(m,c) for m,c in [(.25,-h),(-h,.25)] if m*mid+c > 0]
+            x = sum(m*m for m,c in lines)
+            y = sum(2*m*c for m,c in lines)
+            z = sum(c*c for m,c in lines)
+            # Numerator of the derivative of (x r² + y r + z)/D.
+            p, q, v = -8*x-17*y, 34*(x-z), 17*y+8*z
+            if abs(p) < 1e-13:
+                candidates = [-v/q] if abs(q) > 1e-13 else []
+            elif q*q >= 4*p*v:
+                radical = sqrt(q*q-4*p*v)
+                candidates = [(-q+s*radical)/(2*p) for s in (-1,1)]
+            else:
+                candidates = []
+            tests.update(r for r in candidates if l+1e-12 < r < u-1e-12)
+        # A zero parameter in this candidate list represents a right limit.
+        values = {r:excess(h,r) if r else 7/17 for r in tests}
+        peak = max(values.values())
+        active = [r for r,w in values.items() if r > 0 and abs(w-peak)<1e-11]
+        return peak, active
+
+    table = rows(HERE/"excess.csv")
+    switch = (17-sqrt(273))/16
+    domain = sorted([i/544 for i in range(545)]+[switch])
+    assert len(table) == len(domain)
+    left = {i:[] for i in range(4)}
+    right = {i:[] for i in (0,1,2,4)}
+    for t,row in zip(domain,table,strict=True):
+        # Reuse the serialized abscissa for the square-root display scale.
+        x = float(row["parameter"])
+        assert abs(x-t)<6e-9
+        for j,(key,h) in enumerate(zip(["h0","h1_17","h1_2","h2"],[0,1/17,.5,2],strict=True)):
+            z = excess(h,t)
+            assert abs(float(row[key])-z)<6e-9
+            if 4*h*t <= 1:
+                left[j].append((x,z if t else 7/17))
+        for j,(key,r) in enumerate(zip(["r1","r1_2","r1_4"],[1.,.5,.25],strict=True)):
+            z = excess(t,r)
+            assert abs(float(row[key])-z)<6e-9
+            if 4*t*r <= 1:
+                right[j].append((sqrt(x),z))
+        peak, active = extrema(t)
+        assert abs(float(row["supremum"])-peak)<6e-9
+        assert (t < 1/17) == bool(active) == bool(int(row["attained"]))
+        if active:
+            assert abs(float(row["maximizing_min"])-min(active))<6e-9
+            assert abs(float(row["maximizing_max"])-max(active))<6e-9
+        else:
+            assert row["maximizing_min"] == row["maximizing_max"] == ""
+        right[4].append((sqrt(x),peak))
+    a,b = panels("excess")
+    assert len(children(a,"line2d")) == 9 and len(children(b,"line2d")) == 10
+    left.update({4:[(.125,0),(1,0)],5:[(.125,0)],6:[(.5,0)],7:[(0,7/17)],8:[(0,0)]})
+    right.update({3:[(.5,0),(1,0)],5:[(.5,0)],6:[(sqrt(.5),0)],7:[(1,0)],
+                  8:[(sqrt(switch),excess(switch,1))],9:[(sqrt(1/17),7/17)]})
+    curves(a,(-.03,1.026,-.04,.584),left)
+    curves(b,(-.03,1.026,-.04,.584),right)
+    for marker,fill in zip(children(a,"line2d")[7:],["#ffffff","#253f53"],strict=True):
+        point, = marker.findall(".//{*}use")
+        assert "fill: "+fill in point.get("style","")
+    # Independent rational evaluation of the moving direction. Compute
+    # both optimized energies before subtracting, with the isolated axis
+    # handled separately. The generator instead uses a stable expression.
+    table = rows(HERE/"layer.csv")
+    assert len(table) == 601
+    left = {j:[] for j in range(1,5)}
+    right = {j:[] for j in range(4)}
+    for i,row in enumerate(table):
+        t = Q(i,600)
+        def difference(h):
+            if not t:
+                return Q(0)
+            r = t/(4*h)
+            s, w = min(Q(1,2)+r/4,Q(1,2)+h), min(Q(1,2)+1/(4*r),Q(1,2)+h)
+            floor = Q(3,16)*(1+r*r)
+            fit = floor+(s-Q(1,2)-r/4)**2+((w-Q(1,2))*r-Q(1,4))**2
+            return (fit-floor)*112/(17*(1+r*r)-8*r)
+        g = Q(7,17)*(1-t)**2 if t else Q(0)
+        layer = [difference(h) for h in (Q(1,4),Q(1,2),Q(1))]
+        terms = [h*(difference(Q(h))-g) for h in (1,2,4)]
+        limit = Q(14,289)*t*(1-t)**2
+        assert 0 <= terms[0] <= terms[1] <= terms[2] <= limit <= Q(56,7803)
+        assert (limit == Q(56,7803)) == (i == 200)
+        columns = ("rescaled_ratio excess_quarter excess_half excess_one excess_limit "
+                   "scaled_one scaled_two scaled_four scaled_limit").split()
+        for key,z in zip(columns,[t,*layer,g,*terms,limit],strict=True):
+            assert abs(Q(row[key])-z)<Q(6,10**13), (key,i)
+        for j,z in enumerate([*layer,g],1):
+            left[j].append((float(t),float(z) if i else 7/17))
+        for j,z in enumerate([*terms,limit]):
+            right[j].append((float(t),float(z)))
+
+    a,b,inset = panels("layer")
+    assert [len(children(ax,"line2d")) for ax in (a,b,inset)] == [7,5,4]
+    curves(inset,(.18,.20,.26,.296),{j-1:vals[108:121] for j,vals in left.items()})
+    left.update({0:[(.20,.296),(.516,.344)],5:[(0,7/17)],6:[(0,0)]})
+    right[4] = [(1/3,56/7803)]
+    curves(a,(-.03,1.026,-.024,.465),left)
+    curves(b,(-.03,1.026,-.00045,.0086),right)
+    for marker,fill in zip(children(a,"line2d")[5:],["#ffffff","#253f53"],strict=True):
+        point, = marker.findall(".//{*}use")
+        assert "fill: "+fill in point.get("style","")
+    # The source box must refer to the precise limits used in the inset.
+    frame = points(children(a,"patch")[0])
+    x,y = zip(*frame)
+    box = points(children(a,"patch")[-1])
+    for (u,v),(xx,yy) in zip(box,[(.18,.26),(.20,.26),(.20,.296),(.18,.296),(.18,.26)],strict=True):
+        assert abs(u-min(x)-(xx+.03)*(max(x)-min(x))/1.056)<2e-6
+        assert abs(v-max(y)+(yy+.024)*(max(y)-min(y))/.489)<2e-6
+
+    # Certify the rounded finite maxima directly from the derivative
+    # of the profile difference, without using the quartic in scaling.py.
+    # The exact shift identity determines the next asymptotic coefficient.
+    lead = Q(25,816)
+    def remainder(t, r, shift):
+        return (4*shift*(642*t-75) + t**3*(272-289*r))/3264
+    assert remainder(Q(1,3), Q(0), lead) == Q(49771,5992704)
+    previous = Q(0)
+    table = rows(HERE/"finite.csv")
+    assert len(table) == 513
+    left, right = [], []
+    half = Q(1,2*10**12)
+    for i,row in enumerate(table):
+        j,k = divmod(i,64)
+        h,t,shift,peak = (Q(row[key]) for key in
+                          ("half_width","peak_ratio","scaled_shift","peak_discrepancy"))
+        assert h == Q(2**j*(64+k),64)
+        assert 0 < t < Q(1,3) and shift > Q(25,816) and 0 < peak < Q(56,7803)
+
+        def slope(x):
+            r = x/(4*h)
+            D = 17*(1+r*r)-8*r
+            dD = (34*r-8)/(4*h)
+            return -7*h*(1-x)*(2*(1/D-Q(1,17))+(1-x)*dD/D**2)
+
+        assert previous < t-half
+        previous = t+half
+        assert slope(t-half) > 0 > slope(t+half), i
+        assert slope(Q(1,3)-(shift+half)/h) > 0 > slope(Q(1,3)-(shift-half)/h), i
+        r = t/(4*h)
+        # Enclose both sides separately using the half-unit rounding intervals.
+        lo = remainder(t-half, (t+half)/(4*h), shift-half)
+        hi = remainder(t+half, (t-half)/(4*h), shift+half)
+        assert max(lo,h*(shift-half-lead)) <= min(hi,h*(shift+half-lead)), i
+        original = 7*h*(1-t)**2*(1/(17*(1+r*r)-8*r)-Q(1,17))
+        assert abs(peak-original) < half, i
+        if h <= 32:
+            left.append((float(h),float(t)))
+            right.append((float(h),float(shift)))
+
+    a,b = panels("finite")
+    for ax,values,level,low,high in [(a,left,1/3,.291,.340),(b,right,25/816,.0293,.03875)]:
+        assert len(values) == 321 and len(children(ax,"line2d")) == 3
+        curves(ax,(.90,35.6,low,high),
+               {0:[(1,level),(32,level)],1:values,2:values[::64]},"x")
     print(f"Reconciled {checked} SVG samples, 64 matrix cells, 36 mesh cells and 3,362 link cells.")
 
 
@@ -306,7 +531,7 @@ def pages():
                           abs((s["bbox"][0]+s["bbox"][2])/2-x) < 2]
                 assert "Bold" in title["font"]
                 assert marker["bbox"][2]+8 < title["bbox"][0]
-    print("Nine PDF sheets with embedded Times and STIX fonts and centered panel headings.")
+    print("Thirteen PDF sheets with embedded Times and STIX fonts and centered panel headings.")
 
 
 if __name__ == "__main__":

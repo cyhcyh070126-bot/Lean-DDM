@@ -371,8 +371,168 @@ def gap(data):
     return fig
 
 
+def bounded(data):
+    fig,(a,b) = axes(["Worst energy quotient", "Maximizing jump direction"])
+    fig.set_size_inches(12,5.52)
+    for panel in (a,b):
+        pos = panel.get_position()
+        panel.set_position([pos.x0,.265,pos.width,.590])
+        panel.set(xlim=(-.012,.512), xlabel="Weight half-width",
+                  xticks=[0,1/8,4/17,3/8,1/2], xticklabels=["0","1/8","4/17","3/8","1/2"])
+        for h in (1/8,4/17):
+            panel.axvline(h, color="#7B8991", dashes=(3,3), lw=.95, zorder=1)
+    h,_,fixed,adaptive,lo,hi = np.array(series(data["bounded"]),float).T
+    split, = np.flatnonzero(lo != hi)
+    left, right = slice(None,split+1), slice(split,None)
+    a.plot(h[left],fixed[left],color=INK,lw=2.4)
+    a.plot(h[right],fixed[right],color=BLUE,lw=2.2)
+    a.plot(h[right],adaptive[right],color=RED,lw=2.2,ls="--")
+    a.plot([1/8],[7/4],"o",mfc=BLUE,ms=8,mec="white",mew=1.1,zorder=4)
+    a.plot([4/17],[28/17],"o",mfc=RED,ms=8,mec="white",mew=1.1,zorder=4)
+    a.set(ylim=(1.60,2.195), ylabel="Energy quotient", yticks=[1.65,1.8,1.95,2.1])
+    for value,text in [(7/4,"7/4"),(28/17,"28/17")]:
+        a.text(.46,value+.016,text,ha="right",va="bottom",fontsize=14.5)
+    # A vertical continuum of tied maximizers at 1/8, not an interpolant.
+    b.plot(h[left],hi[left],color=TEAL,lw=2.2)
+    b.plot(h[right],lo[right],color=TEAL,lw=2.2)
+    b.plot([h[split]]*2,[lo[split],hi[split]],color=TEAL,lw=4.5)
+    b.plot([1/8,1/8,4/17],[1,.5,0],"o",mfc=TEAL,mec=TEAL,ms=6.5,zorder=4)
+    b.set(ylim=(-.05,1.06), ylabel="Component ratio",
+          yticks=[0,.25,.5,.75,1], yticklabels=["0","0.25","0.50","0.75","1"])
+    b.annotate("All ratios from 1/2 to 1",(.125,.725),xytext=(.265,.835),
+               fontsize=14.5,ha="left",va="center",
+               arrowprops=dict(arrowstyle="-",color=TEAL,lw=1.05,shrinkB=3))
+    key(fig,[Line2D([],[],color=INK,lw=2.4,label="Shared value"),
+             Line2D([],[],color=BLUE,lw=2.2,label="Fixed weights"),
+             Line2D([],[],color=RED,lw=2.2,ls="--",label="Adaptive weights"),
+             Line2D([],[],color=TEAL,lw=2.2,label="Worst direction")])
+    return fig
+
+
+def excess(data):
+    fig,(a,b) = axes(["Approach to the axis", "Fixed jump directions"])
+    fig.set_size_inches(12,5.52)
+    for panel in (a,b):
+        pos = panel.get_position()
+        panel.set_position([pos.x0,.265,pos.width,.590])
+        panel.set(ylim=(-.04,.584), ylabel="Excess quotient",
+                  yticks=[0,.1,.2,.3,.4,.5], yticklabels=["0","0.1","0.2","0.3","0.4","0.5"])
+    rows = series(data["excess"])
+    table = np.array([r[:10] for r in rows],float).T
+    t, widths, ratios, sup, attained = table[0],table[1:5],table[5:8],table[8],table[9]
+    styles = [(BLUE,"-"), (TEAL,"--"), (RED,"-."), (PURPLE,":")]
+    # All four positive-slope branches approach the same excluded limit.
+    # Their common point at the axis is drawn separately, with no joining line.
+    for values,(col,ls) in zip(widths,styles,strict=True):
+        end = np.flatnonzero(values)[-1]+2
+        a.plot(t[:end],np.r_[7/17,values[1:end]],color=col,ls=ls,lw=2.25)
+    a.plot([.125,1],[0,0],color=INK,lw=1.5)
+    for x,col in [(.125,PURPLE),(.5,RED)]:
+        a.plot([x],[0],"o",ms=7,mfc=col,mec="white",mew=.9,zorder=4)
+    a.plot([0],[7/17],"o",ms=8,mew=1.7,mfc="white",mec=INK,zorder=5)
+    a.plot([0],[0],"o",ms=8,mew=.6,mfc=INK,mec=INK,zorder=5)
+    a.set(xlim=(-.03,1.026),xlabel="Component ratio",
+          xticks=[0,.25,.5,.75,1],xticklabels=["0","0.25","0.50","0.75","1"])
+    label(a,0,7/17,"7/17",27,43)
+    # Give the two short initial regimes room, retaining the untransformed
+    # tick values. The negative lower margin leaves the zero sample visible.
+    b.set_xscale("function", functions=(lambda x:np.sign(x)*np.sqrt(abs(x)), lambda x:x*abs(x)))
+    b.set(xlim=(-.0009,1.052676), xlabel="Weight half-width",
+          xticks=[0,1/17,1/4,1/2,1], xticklabels=["0","1/17","1/4","1/2","1"])
+    for values,(col,ls),r in zip(ratios,styles[:3],(1.,.5,.25),strict=True):
+        end = np.flatnonzero(values)[-1]+2
+        b.plot(t[:end],values[:end],color=col,ls=ls,lw=2.15)
+        b.plot([1/(4*r)],[0],"o",mfc=col,mec="white",mew=1,ms=7.5,zorder=4)
+    b.plot([.25,1],[0,0],color=INK,lw=1.5)
+    start = np.flatnonzero(attained == 0)[0]
+    switch, = [i for i,r in enumerate(rows) if r[10] != r[11]]
+    b.plot(t,sup,color="black",lw=2.25)
+    b.plot([t[switch]],[sup[switch]],"D",ms=6.5,mfc="black",mec="white",mew=1,zorder=4)
+    label(b,t[switch],sup[switch],"Switch at 0.02983",74,42)
+    b.plot([t[start]],[sup[start]],"o",ms=7,mfc="black",mec="white",mew=1,zorder=4)
+    b.text(.824,.432,"7/17",ha="center",va="bottom",fontsize=14.5)
+    keys = [Line2D([],[],color=col,ls=ls,lw=2.25,label="Width "+name)
+            for (col,ls),name in zip(styles,("0","1/17","1/2","2"),strict=True)]
+    keys.extend([Line2D([],[],color=col,ls=ls,lw=2.15,marker="o",ms=5,label="Ratio "+name)
+                 for (col,ls),name in zip(styles[:3],("1","1/2","1/4"),strict=True)])
+    keys.append(Line2D([],[],color="black",lw=2.25,label="Supremum"))
+    fig.legend(handles=keys,ncol=8,frameon=False,loc="center",bbox_to_anchor=(.5,.052),
+               handlelength=1.65,columnspacing=1.15,handletextpad=.4)
+    return fig
+
+
+def layer(data):
+    fig,(a,b) = axes(["Near a coordinate axis", "First-order correction"])
+    fig.set_size_inches(12,5.52)
+    for panel in (a,b):
+        pos = panel.get_position()
+        panel.set_position([pos.x0,.265,pos.width,.590])
+        panel.set(xlim=(-.03,1.026),xlabel="Rescaled ratio",
+                  xticks=[0,.25,.5,.75,1],xticklabels=["0","0.25","0.50","0.75","1"])
+    a.set(ylim=(-.024,.465),ylabel="Excess quotient",
+          yticks=[0,.1,.2,.3,.4],yticklabels=["0","0.1","0.2","0.3","0.4"])
+    b.set(ylim=(-.00045,.0086),ylabel="Scaled discrepancy",
+          yticks=[0,.002,.004,.006,.008],yticklabels=["0","0.002","0.004","0.006","0.008"])
+    table = np.array(series(data["layer"]),float).T
+    t,excess,scaled = table[0],table[1:5],table[5:]
+    styles = [(RED,"-."),(TEAL,"--"),(BLUE,"-"),(PURPLE,"--"),("#986300","-."),("black",":")]
+    # The inset uses the same data points as the full layer plot.
+    zoom = fig.add_axes([.283,.592,.162,.235])
+    zoom.set(xlim=(.18,.20),ylim=(.26,.296),xticks=[.18,.20],xticklabels=["0.18","0.20"],
+             yticks=[.27,.29],yticklabels=["0.27","0.29"])
+    for spine in zoom.spines.values():
+        spine.set_visible(True)
+        spine.set_linewidth(.9)
+    a.add_patch(Rectangle((.18,.26),.02,.036,fill=False,edgecolor=INK,lw=.95,zorder=5))
+    a.plot([.20,.516],[.296,.344],lw=.85,color="#738491")
+    for values,i in zip(excess,[0,1,2,5],strict=True):
+        color,ls = styles[i]
+        a.plot(t,np.r_[7/17,values[1:]],color=color,ls=ls,lw=1.65)
+        zoom.plot(t[108:121],values[108:121],color=color,ls=ls,lw=1.85)
+    a.plot([0],[7/17],"o",ms=8,mew=1.7,mfc="white",mec=INK,zorder=5)
+    a.plot([0],[0],"o",ms=8,mew=.6,mfc=INK,mec=INK,zorder=5)
+    label(a,0,7/17,"7/17",40,9)
+    for values,i in zip(scaled,[2,3,4,5],strict=True):
+        color,ls = styles[i]
+        b.plot(t,values,color=color,ls=ls,lw=2.)
+    b.plot([1/3],[56/7803],"o",ms=7,mfc="black",mec="white",mew=1,zorder=5)
+    label(b,1/3,56/7803,"56/7803",81,7)
+    keys = [Line2D([],[],color=col,ls=ls,lw=2,label=name) for (col,ls),name in
+            zip(styles,["Width 1/4","Width 1/2","Width 1","Width 2","Width 4","Limit"],strict=True)]
+    key(fig,keys)
+    return fig
+
+
+def finite(data):
+    fig,(a,b) = axes(["Location of the peak", "Shift from one third"])
+    fig.set_size_inches(12,5.52)
+    h,t,shift,_ = np.array(series(data["finite"])[:321],float).T
+    ticks = [1,2,4,8,16,32]
+    for panel,values,limit in [(a,t,1/3),(b,shift,25/816)]:
+        pos = panel.get_position()
+        panel.set_position([pos.x0,.265,pos.width,.590])
+        panel.set_xscale("log",base=2)
+        panel.set(xlim=(.90,35.6),xlabel="Weight half-width",
+                  xticks=ticks,xticklabels=[str(k) for k in ticks])
+        panel.xaxis.set_minor_locator(NullLocator())
+        panel.plot([1,32],[limit,limit],color="black",ls="--",lw=1.65)
+        panel.plot(h,values,color=BLUE,lw=2.2)
+        panel.plot(h[::64],values[::64],"o",ms=7.3,mfc=BLUE,mec="white",mew=.95)
+    a.set(ylim=(.291,.340),ylabel="Maximizing ratio",yticks=[.30,.31,.32,.33])
+    b.set(ylim=(.0293,.03875),ylabel="Scaled shift",yticks=[.030,.032,.034,.036,.038])
+    a.text(1.18,.3347,"1/3",ha="left",va="bottom",fontsize=14.5)
+    b.text(1.18,.03090,"25/816",ha="left",va="bottom",fontsize=14.5)
+    label(a,1,t[0],f"{t[0]:.5f}",70,12)
+    label(b,1,shift[0],f"{shift[0]:.5f}",74,-9)
+    key(fig,[Line2D([],[],color=BLUE,marker="o",ms=7.3,mfc=BLUE,mec="white",mew=.95,
+                    lw=2.2,label="Finite half-width"),
+             Line2D([],[],color="black",ls="--",lw=1.65,label="Limit")])
+    return fig
+
+
 PLATES = (("envelope",envelope), ("patches",patches), ("saddle",saddle),
-          ("conductance",conductance), ("blocks",blocks), ("price",price), ("deluxe",deluxe), ("links",links), ("gap",gap))
+          ("conductance",conductance), ("blocks",blocks), ("price",price), ("deluxe",deluxe), ("links",links), ("gap",gap),
+          ("bounded",bounded), ("excess",excess), ("layer",layer), ("finite",finite))
 
 
 def main():

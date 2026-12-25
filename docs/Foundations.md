@@ -2,7 +2,7 @@
 
 [The model](../README.md#the-model) · [3D explorer](../Visualization/explorer.html?raw=1) · [Historical sources](../References/Classical.md) · [More proof paths](../Supplements/Atlas/Paths.md)
 
-## 34 routes through the proofs
+## 41 routes through the proofs
 
 In the downloaded explorer, choose **Follow a proof** and use the numbered steps. Each step after the first uses the preceding declaration in its Lean body. Other hypotheses and dependencies still enter at every step. The links below open the actual source lines.
 
@@ -329,6 +329,82 @@ In the downloaded explorer, choose **Follow a proof** and use the numbered steps
 | 5 | [`DualPrimal.fixed_pair_minimum`](../References/Interfaces/DualPrimal.lean#L3960) | **Attain the minimum.** s = t = 5/8<br>This pair gives the same quotient on every nonzero jump and is the unique minimizer. |
 | 6 | [`DualPrimal.two_weight_gap`](../References/Interfaces/DualPrimal.lean#L4005) | **Reverse the order.** 28/17 < 7/4<br>Choosing two weights after observing a single real jump gives a strictly smaller worst value. |
 
+### 35. BDDC · Bounded weights in the trace operator
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.window_forms`](../References/Interfaces/DualPrimal.lean#L4901) | **Write both trace energies.** A + B = diag(1,1,28)<br>The third coordinate is shared and the first two may jump. |
+| 2 | [`DualPrimal.window_input`](../References/Interfaces/DualPrimal.lean#L4936) | **Parameterize a trace pair.** d = (x,y,0)<br>Subtract a jump from the first trace to obtain the second trace. |
+| 3 | [`DualPrimal.assembled_criterion`](../References/Interfaces/DualPrimal.lean#L4963) | **Eliminate the common trace.** Q ≤ cJ<br>For a fixed jump minimize the input energy over all three trace coordinates. |
+| 4 | [`DualPrimal.window_top_iff`](../References/Interfaces/DualPrimal.lean#L4979) | **Identify the upper eigenvalue.** c = max Q/J<br>The least energy bound is the top eigenvalue of the preconditioned operator. |
+| 5 | [`DualPrimal.bounded_bddc`](../References/Interfaces/DualPrimal.lean#L5001) | **Optimize over a closed interval.** s = t = 1/2 + min(h,1/8)<br>For this pair of local forms, the displayed choice uniquely minimizes the largest eigenvalue. |
+
+### 36. BDDC · Two critical half-widths
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.contact_root`](../References/Interfaces/DualPrimal.lean#L4484) | **Locate a maximizing ratio.** 0 < r < 4h<br>Between the two switches the contact polynomial changes sign. |
+| 2 | [`DualPrimal.contact_exists`](../References/Interfaces/DualPrimal.lean#L4502) | **Determine the contact value.** K(z) > 0<br>At the root, the difference between the weighted denominator and the numerator has positive curvature. |
+| 3 | [`DualPrimal.interior_contact`](../References/Interfaces/DualPrimal.lean#L4556) | **Choose the upper root.** z = (L + √Δ)/78<br>Elimination gives two roots. Positive curvature and the contact location select the larger one. |
+| 4 | [`DualPrimal.middle_strict`](../References/Interfaces/DualPrimal.lean#L4668) | **Place the fitted value.** 28/17 < V < 7/4<br>The fitted value lies strictly between the fixed plateau and the value on the axes. |
+| 5 | [`DualPrimal.opening_threshold`](../References/Interfaces/DualPrimal.lean#L4675) | **Separate the two values.** V < C iff h > 1/8<br>At the threshold both orders still give the same value. |
+| 6 | [`DualPrimal.saturation_threshold`](../References/Interfaces/DualPrimal.lean#L4701) | **Find the second switch.** V = 28/17 iff h ≥ 4/17<br>Even a fit to a single jump cannot beat the test on a coordinate axis. |
+| 7 | [`DualPrimal.bounded_thresholds`](../References/Interfaces/DualPrimal.lean#L4734) | **Return to feasible pairs.** s,t in [1/2−h,1/2+h]<br>The critical widths characterize feasible bounds and test jumps, including equality. |
+
+### 37. BDDC · Tied directions at the first threshold
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.fit_attained`](../References/Interfaces/DualPrimal.lean#L4119) | **Clip each coordinate.** \|4s−2\| ≤ 4h<br>Both squared distances can be minimized at once, even when a jump component vanishes. |
+| 2 | [`DualPrimal.test_iff_fit`](../References/Interfaces/DualPrimal.lean#L4131) | **Eliminate the weights.** cD ≤ N<br>A fixed jump tests every feasible pair exactly when its fitted quotient is large enough. |
+| 3 | [`DualPrimal.peak_directions`](../References/Interfaces/DualPrimal.lean#L4229) | **Reduce signs and scale.** 0 ≤ r ≤ 1<br>The smaller absolute component divided by the larger determines the aligned problem. |
+| 4 | [`DualPrimal.all_peak_directions`](../References/Interfaces/DualPrimal.lean#L4663) | **Recover every test jump.** xy ≥ 0<br>The signs must agree off the axes, and the ratio must belong to the maximizing set. |
+| 5 | [`DualPrimal.active_ratio_iff`](../References/Interfaces/DualPrimal.lean#L4838) | **Characterize fitted equality.** m = V<br>The witness condition is equivalent to equality for the minimum on a given ray. |
+| 6 | [`DualPrimal.first_threshold_ties`](../References/Interfaces/DualPrimal.lean#L4844) | **Keep the entire tie.** 1/2 ≤ r ≤ 1<br>At half-width one eighth all these ratios maximize the fit when the signs agree. |
+
+### 38. BDDC · A supremum without a maximizing jump
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.distance_square`](../References/Interfaces/DualPrimal.lean#L5376) | **Complete a square.** T D − P = 7u²/273<br>The single-square branch has an explicit upper bound and equality ratio. |
+| 2 | [`DualPrimal.distance_arc_bound`](../References/Interfaces/DualPrimal.lean#L5396) | **Compare the two arcs.** r = (4−17a)/(17−4a)<br>Between the excess switches this ratio attains the larger value. |
+| 3 | [`DualPrimal.excess_before`](../References/Interfaces/DualPrimal.lean#L5540) | **Include the equal-jump case.** h < 1/17<br>For smaller widths the maximum is attained. At the first excess switch an interval of ratios ties. |
+| 4 | [`DualPrimal.sharp_excess`](../References/Interfaces/DualPrimal.lean#L5560) | **Decide attainment.** S = 7/17 for h ≥ 1/17<br>The supremum remains positive on the plateau, although the excess on the axis itself is zero. |
+
+### 39. BDDC · Pointwise and uniform accuracy
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.jump_fold`](../References/Interfaces/DualPrimal.lean#L4185) | **Retain the relative sign.** 8(abs(xy) − xy)<br>Opposite signs increase the denominator at fixed magnitudes. |
+| 2 | [`DualPrimal.excess_scaled`](../References/Interfaces/DualPrimal.lean#L5236) | **Subtract on the same ray.** E D = P<br>Off the axes only the two distances to the allowed intervals contribute to the excess numerator. |
+| 3 | [`DualPrimal.excess_zero_iff`](../References/Interfaces/DualPrimal.lean#L5272) | **Find the first exact fit.** 4hr ≥ 1<br>The unrestricted minimum is reached when both normalized target entries fit. |
+| 4 | [`DualPrimal.pointwise_exact`](../References/Interfaces/DualPrimal.lean#L5616) | **Fix one ray.** h ≥ 1/(4r)<br>Each off-axis ray has a finite threshold. On the axes equality already holds at zero width. |
+| 5 | [`DualPrimal.not_uniform`](../References/Interfaces/DualPrimal.lean#L5628) | **Change the ray with the width.** E > 1/3<br>Every finite half-width leaves some positive component ratio with excess above one third. |
+
+### 40. BDDC · Sharp rate near an axis
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.cone_maximum`](../References/Interfaces/DualPrimal.lean#L5689) | **Restrict the ratios.** r ≥ δ > 0<br>For half-width at least one quarter the smallest permitted aligned ratio maximizes the excess. |
+| 2 | [`DualPrimal.scaled_identity`](../References/Interfaces/DualPrimal.lean#L5716) | **Resolve the shrinking interval.** t = 4hr<br>On the positive part of the scaled interval only one residual contributes. |
+| 3 | [`DualPrimal.profile_identity`](../References/Interfaces/DualPrimal.lean#L5723) | **Subtract the limiting profile.** g = 7(1−t)²/17<br>The scaled discrepancy has an exact rational expression for positive t. |
+| 4 | [`DualPrimal.profile_all`](../References/Interfaces/DualPrimal.lean#L5737) | **Include the axis.** g(0) = 0<br>The separate definition at zero preserves the discrepancy identity. |
+| 5 | [`DualPrimal.correction_identity`](../References/Interfaces/DualPrimal.lean#L5770) | **Factor the remainder.** 225r + 136r²<br>The correction approaches its limit from below. |
+| 6 | [`DualPrimal.correction_uniform`](../References/Interfaces/DualPrimal.lean#L5791) | **Bound the error uniformly.** 1/(500h)<br>This bound applies after multiplying the profile error by the half-width, for h at least one. |
+| 7 | [`DualPrimal.sharp_profile_bracket`](../References/Interfaces/DualPrimal.lean#L5844) | **Test one third.** t = 1/3<br>This point gives a lower bound on the scaled supremum within the uniform remainder. |
+| 8 | [`DualPrimal.sharp_profile_limit`](../References/Interfaces/DualPrimal.lean#L5859) | **Prove sharpness.** 56/7803<br>The scaled supremum and the test at one third have the same positive limit. |
+
+### 41. BDDC · The peak at finite width
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.peak_cross`](../References/Interfaces/DualPrimal.lean#L5985) | **Cross multiply.** P(u)D(t) − P(t)D(u)<br>With the denominator evaluated at the scaled ratio, the linear term vanishes at a root. |
+| 2 | [`DualPrimal.finite_strict_peak`](../References/Interfaces/DualPrimal.lean#L6016) | **Compare all other ratios.** H(t) < H(u) for t ≠ u<br>The remaining coefficient of the squared distance to the root is strictly positive. |
+| 3 | [`DualPrimal.finite_peak_characterization`](../References/Interfaces/DualPrimal.lean#L6035) | **Locate the unique maximum.** 0 < u < 1/3<br>A sign change supplies a root. The strict comparison proves global uniqueness. |
+| 4 | [`DualPrimal.peak_displacement`](../References/Interfaces/DualPrimal.lean#L6064) | **Resolve the shift.** s = h(1/3 − u)<br>The root equation expresses the scaled displacement as a bounded rational function. |
+| 5 | [`DualPrimal.finite_peak_limit`](../References/Interfaces/DualPrimal.lean#L6090) | **Take the first limit.** s → 25/816<br>The peak tends to one third. The scaled displacement has a nonzero limit. |
+| 6 | [`DualPrimal.second_shift_limit`](../References/Interfaces/DualPrimal.lean#L6207) | **Take the second limit.** 49771/5992704<br>Subtract the first limit and multiply by the half-width once more. |
+
 ## Root modules
 
 The combined export has 24 modules with no incoming reference from a different project module. Both declaration types and proof bodies count. Imports alone do not create an edge. For example, `DDM.Maximum` imports `DDM.Poisson`, but its exported declarations do not refer to any declaration in that module.
@@ -353,7 +429,7 @@ A root may use Mathlib, Lean primitives and earlier results within the same file
 | `ReactionForms` | Positive forms for reaction measurements | [`DDM.Probes.Pos.cauchy`](../Supplements/Probes/ReactionForms.lean#L56) | 15 | 37 |
 | `HybridNewton` | Local nonlinear corrections | [`DDM.HybridNewton.correction`](../Supplements/SolverBridge/HybridNewton.lean#L29) | 8 | 0 |
 | `Ref.WeightedRows` | Positive comparison weights | [`WeightedRows.scaling`](../References/WeightedRows.lean#L38) | 4 | 5 |
-| `Ref.DualPrimal` | BDDC weights and primal coupling | [`DualPrimal.spectral_obstruction`](../References/Interfaces/DualPrimal.lean#L2934) | 297 | 0 |
+| `Ref.DualPrimal` | BDDC weights and primal coupling | [`DualPrimal.spectral_obstruction`](../References/Interfaces/DualPrimal.lean#L2934) | 449 | 0 |
 | `Ref.ColumnCut` | Optimal cuts on nonlinear grids | [`ColumnCut.grounded_cut`](../References/Columns/ColumnCut.lean#L443) | 71 | 0 |
 | `Ref.OptimalCut` | Optimal cut for a pair of parallel updates | [`OptimalCut.optimal`](../References/OptimalCut.lean#L212) | 23 | 0 |
 | `Ref.TwoPass` | Parallel interface products | [`TwoPass.radius`](../References/TwoPass.lean#L56) | 8 | 1 |

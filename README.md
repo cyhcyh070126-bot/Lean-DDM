@@ -8,6 +8,8 @@ Lean-DDM studies how interface data determine the accuracy and conditioning of d
 
 For nonoverlapping subdomains, the [vertex BDDC calculation](#vertex-bddc-under-mesh-refinement) gives an exact condition number on two reflected triangular meshes. With a coefficient ratio of 16, the condition number is **4.515625** under equal averaging and **1** under coefficient weighting at every resolution with at least two intervals per edge. A [separate spectral argument](#spectra-of-bddc-and-feti-dp) relates BDDC and FETI-DP through complementary projections.
 
+In the [two-weight example](#bounded-diagonal-weights), fitting the weights separately for each jump gives the exact fixed optimum through a half-width of **1/8**. The two values then separate. Their difference reaches **7/68** at **4/17**. The [near-axis calculation](#directions-near-a-coordinate-axis) locates the peak of the remaining error and gives the first two terms of its displacement.
+
 For overlapping subdomains, the [reconstruction criterion](#optimal-reconstruction-after-two-parallel-updates) determines where to join the local fields after two parallel exchanges. On a heterogeneous grid, allowing the cut to vary by row reduces the worst normalized error by **15.17%** relative to the best straight cut.
 
 In a [Poisson test](#learned-and-exact-reactions-on-the-same-mesh) with a learned subdomain reaction, two runs reached relative displacement increments below $10^{-8}$ at step 27. The relative force imbalance was **5.45%** when the solver used every prediction. Checking each prediction against a finite element reaction reduced it to $1.40\times10^{-8}$.
@@ -24,7 +26,7 @@ In a [Poisson test](#learned-and-exact-reactions-on-the-same-mesh) with a learne
     </picture>
   </a>
 </p>
-<p align="center"><em>Dependencies among 218 Lean modules. The dark path runs from Schur elimination to acceleration with previous interface updates. The 2,884 small points mark declarations with known source locations.</em></p>
+<p align="center"><em>Dependencies among 218 Lean modules. The dark path runs from Schur elimination to acceleration with previous interface updates. The 3,036 small points mark declarations with known source locations.</em></p>
 
 <p align="center">
   <a href="Visualization/proof-graph.html?raw=1"><strong>Interactive graph</strong></a> &nbsp;·&nbsp;
@@ -34,7 +36,7 @@ In a [Poisson test](#learned-and-exact-reactions-on-the-same-mesh) with a learne
   <a href="docs/FIGURES.md">All figures</a>
 </p>
 
-The [figure book](docs/FigureBook.pdf?raw=1) contains 80 plates with links to the underlying calculations. Plates 12–14 compare trace and field errors, plates 15–22 compare FE reconstructions, and plates 58–64 show optimal cuts on graded chains and nonlinear grids. Plates 65–66 test graph connectivity and interface spectra. Plates 67–71 follow vertex BDDC from element assembly to the error at each interface node. Plates 72–80 compare scalar and matrix weights on heterogeneous grids, grounded networks and a pair of positive definite trace matrices.
+The [figure book](docs/FigureBook.pdf?raw=1) contains 84 plates with links to the underlying calculations. Plates 12–14 compare trace and field errors, plates 15–22 compare FE reconstructions, and plates 58–64 show optimal cuts on graded chains and nonlinear grids. Plates 65–66 test graph connectivity and interface spectra. Plates 67–71 follow vertex BDDC from element assembly to the error at each interface node. Plates 72–80 compare scalar and matrix weights on heterogeneous grids, grounded networks and a pair of positive definite trace matrices. Plates 81–84 trace the two thresholds, the near-axis error and the finite-width peak.
 
 <a id="the-model"></a>
 <a id="what-is-proved"></a>
@@ -384,7 +386,111 @@ If the energy ratio on that space lies between $1/p$ and $p$, equal averaging co
 
 **Order of the choices.** Panel (a) shows the slice $s=t$. The two curves correspond to jumps $(1,1)$ and $(1,-1)$. Their intersection gives the [unique optimum over the entire plane](References/Interfaces/DualPrimal.lean#L3960), at $s=t=5/8$. Panel (b) lets the weights change with the jump direction. The angle is measured in degrees. Filled dots are the values on coordinate axes. Open circles mark the excluded limits. The [strict gap](References/Interfaces/DualPrimal.lean#L4005) shows why a test on just one real jump can underestimate the worst cost of a fixed diagonal rule.
 
-[Nine figures and derivations](References/Interfaces/Contrast.md) · [Vector PDF](References/Interfaces/scaling.pdf?raw=1) · [Source comparisons](References/Interfaces/ScalingSources.md)
+## Bounded diagonal weights
+
+For the [same two subdomains](References/Interfaces/Bounded.md#the-trace-problem), constrain each correction weight to $I_h=[1/2-h,1/2+h]$ with $h\ge0$. Half-width $h=0$ forces equal averaging and $h=1/2$ permits every convex combination. For a nonzero jump $d$ write $m_h(d)$ for the least quotient achievable after observing that jump.
+
+```math
+\begin{aligned}
+ C(h)&=\min_{w\in I_h^2}\max_{d\ne0}R(w,d),\\[7pt]
+ V(h)&=\max_{d\ne0}m_h(d).
+\end{aligned}
+```
+
+The [smallest eigenvalue](References/Interfaces/DualPrimal.lean#L5085) of the fixed preconditioned operator is one. Its [best condition number](References/Interfaces/DualPrimal.lean#L5001) is $C(h)$, achieved only when both weights equal $1/2+\min(h,1/8)$. A different pair for each jump gives the lower bound $V(h)$. Such a fit need not define a single linear operator.
+
+<p align="center">
+  <a href="References/Interfaces/bounded.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/bounded-mobile.svg">
+      <img src="References/Interfaces/bounded.svg" width="1080" alt="The two values separate above one eighth. An interval of maximizing ratios at the first switch gives way to a single ratio that falls to zero at four seventeenths.">
+    </picture>
+  </a>
+</p>
+
+**When can one jump certify the fixed optimum?** Panel (a) shows the [two thresholds](References/Interfaces/DualPrimal.lean#L4734). In (b), $r$ is the smaller absolute jump component divided by the larger. At $h=1/8$, [all ratios from one half to one](References/Interfaces/DualPrimal.lean#L4844) maximize the fitted quotient for components of the same sign. At and above $4/17$ [only the axes](References/Interfaces/DualPrimal.lean#L4850) maximize it. The vertical segment represents a tie.
+
+| Half-width | Best fixed value | Worst fitted value | Maximizing ratio for the fit |
+|---|---:|---:|---:|
+| $0$ | $28/13$ | $28/13$ | $1$ |
+| $1/8$ | $7/4$ | $7/4$ | $[1/2,1]$ |
+| $3/16$ | $7/4$ | $1.68220702$ | $0.40404925$ |
+| $4/17$ to $1/2$ | $7/4$ | $28/17$ | $0$ |
+
+The decimals are rounded. The [interior formula](References/Interfaces/Bounded.md#two-thresholds) comes from a double root of a quadratic. The [1,089 half-widths](References/Interfaces/bounded.csv) include both transitions. The [largest gap](References/Interfaces/DualPrimal.lean#L4716) is $7/4-28/17=7/68$.
+
+## Directions near a coordinate axis
+
+Subtract the unrestricted minimum for each jump *before* taking a supremum. Let $m_\infty$ allow all real weights. Write $E_h=m_h-m_\infty$ and $S(h)=\sup_{d\ne0}E_h(d)$. For aligned jumps with positive component ratio $r\le1$, put $a=4h$ and $v_+=\max(0,v)$.
+
+```math
+\begin{aligned}
+ D(r)&=17(1+r^2)-8r,\\[6pt]
+ E_h(1,r)&=\frac{7[(r-a)_+^2+(1-ar)_+^2]}{D(r)}.
+\end{aligned}
+```
+
+<p align="center">
+  <a href="References/Interfaces/excess.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/excess-mobile.svg">
+      <img src="References/Interfaces/excess.svg" width="1080" alt="On the axis the excess is zero. Nearby it tends to seven seventeenths. The fixed-direction errors eventually vanish but their supremum does not.">
+    </picture>
+  </a>
+</p>
+
+**The endpoint changes the answer.** The [open point](References/Interfaces/DualPrimal.lean#L5634) in (a) gives the right limit $7/17$. The filled point gives $E_h(1,0)=0$. In (b) the horizontal position is proportional to $\sqrt h$, with ticks labeled by $h$. The diamond marks $(17-\sqrt{273})/16$. From $h=1/17$ the [supremum](References/Interfaces/DualPrimal.lean#L5560) is exactly $7/17$ and no jump attains it. Each fixed positive ratio [reaches zero](References/Interfaces/DualPrimal.lean#L5272) at $h=1/(4r)$. [All three branches](References/Interfaces/Bounded.md#the-cost-of-restricting-a-fit) · [Data](References/Interfaces/excess.csv)
+
+For $h\ge1/4$ only $0<r<1/(4h)$ can give positive excess. Magnify this interval by setting $t=4hr$. Let $G_h(t)=E_h(1,t/(4h))$ and $H_h(t)=h[G_h(t)-g(t)]$. On $0<t\le1$ the [limiting profile and first correction](References/Interfaces/DualPrimal.lean#L5830) are
+
+```math
+\begin{aligned}
+ g(t)&=\frac{7(1-t)^2}{17},\\[6pt]
+ c(t)&=\frac{14t(1-t)^2}{289}.
+\end{aligned}
+```
+
+Set $g(0)=c(0)=0$. For $h\ge1$ the uniform estimate includes the axis.
+
+```math
+ \left|G_h(t)-g(t)-\frac{c(t)}h\right|
+ \le\frac{1}{500h^2}.
+```
+
+<p align="center">
+  <a href="References/Interfaces/layer.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/layer-mobile.svg">
+      <img src="References/Interfaces/layer.svg" width="1080" alt="A magnified interval reveals the limiting profile. The rescaled discrepancy approaches a cubic with a maximum at one third.">
+    </picture>
+  </a>
+</p>
+
+**The error after magnification.** The inset in (a) resolves the differences between the finite profiles. Panel (b) plots $H_h$ and its limit $c$. The [limiting peak](References/Interfaces/DualPrimal.lean#L5859) is $56/7803$ at $t=1/3$. Width denotes the half-width $h$. Values above $1/2$ allow signed weights. [Derivation](References/Interfaces/Bounded.md#directions-near-an-axis) · [601 rescaled ratios](References/Interfaces/layer.csv)
+
+<p align="center">
+  <a href="References/Interfaces/finite.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/finite-mobile.svg">
+      <img src="References/Interfaces/finite.svg" width="1080" alt="The unique maximizer at each finite half-width moves toward one third from below. Its displacement times the half-width approaches twenty-five over eight hundred sixteen.">
+    </picture>
+  </a>
+</p>
+
+**How far does the peak move?** At each $h\ge1$ the [unique maximizer](References/Interfaces/DualPrimal.lean#L6035) $t_h$ of $H_h$ lies strictly between zero and one third. It [increases with the half-width](References/Interfaces/DualPrimal.lean#L6138). At $h=1$ the peak occurs at $t_h\approx0.295386$. The [leading displacement](References/Interfaces/DualPrimal.lean#L6090) and [next term](References/Interfaces/DualPrimal.lean#L6207) give
+
+```math
+\begin{aligned}
+ s_h&=h(1/3-t_h),\\[6pt]
+ \lim_{h\to\infty}s_h&=\frac{25}{816},\\[7pt]
+ \lim_{h\to\infty} h\left(s_h-\frac{25}{816}\right)
+ &=\frac{49771}{5992704}.
+\end{aligned}
+```
+
+The horizontal axes use logarithmic spacing. The plot shows the first 321 of [513 sampled half-widths](References/Interfaces/finite.csv), through $h=32$. At $h=256$, $s_h\approx0.03066969$, compared with a limit of $0.03063725$. The [finite scaled shift](References/Interfaces/DualPrimal.lean#L6183) always exceeds its limit. These constants describe the specified trace matrices.
+
+[Derivation and numerical checks](References/Interfaces/Bounded.md#peak-location-at-finite-width) · [Thirteen vector figures](References/Interfaces/scaling.pdf?raw=1) · [Source comparisons](References/Interfaces/ScalingSources.md)
 
 ## Spectra of BDDC and FETI-DP
 
@@ -982,13 +1088,13 @@ The [coverage review](docs/Coverage.md) separates the statements checked in Lean
 
 The [classical theory](References/Classical.md) begins with [Schwarz's alternating construction (1870)](https://www.e-rara.ch/download/pdf/29398852.pdf#page=11). [Lions (1988)](https://www.ddm.org/DD01/On_the_Schwarz_Alternating_Method._I.pdf#page=5) relates boundary exchange to orthogonal projections. The subspace proofs draw on [Xu (1992)](https://www.cs.jhu.edu/~misha/ReadingSeminar/Papers/Xu1992.pdf#page=7) and [Xu and Zikatanov (2002)](https://geodesic.mathdoc.fr/articles/10.1090/S0894-0347-02-00398-3/). The interface formulation follows the block elimination approach in [Toselli and Widlund (2005)](https://link.springer.com/book/10.1007/b137868).
 
-The [literature survey](docs/LiteratureSurvey.md) and [passage comparisons](References/ClaimAudit.md) distinguish the hypotheses in each source from those used in Lean. The [scalar averaging study](References/Interfaces/ScalingSources.md) compares 52 passages from 45 PDFs, including the adaptive face eigenproblem and the real matrix orthogonality criterion.
+The [literature survey](docs/LiteratureSurvey.md) and [passage comparisons](References/ClaimAudit.md) distinguish the hypotheses in each source from those used in Lean. The [scalar averaging study](References/Interfaces/ScalingSources.md) compares 76 passages from 60 PDFs, including the adaptive face eigenproblem, jump-dependent weights, real matrix orthogonality and regularization at a vanishing component.
 
-The [joint graph](Visualization/README.md#reading-the-graph) contains 6,639 declarations in 218 modules, including [24 root modules](docs/Foundations.md#root-modules). Its 28,472 direct references between distinct declarations give 752 directed pairs of distinct modules. Of the [2,884 source locations](Visualization/README.md#counting-the-theorem-points), 2,870 are explicit theorem declarations, 13 are projections of proof fields and one is an instance.
+The [joint graph](Visualization/README.md#reading-the-graph) contains 6,918 declarations in 218 modules, including [24 root modules](docs/Foundations.md#root-modules). Its 30,295 direct references between distinct declarations give 752 directed pairs of distinct modules. Of the [3,036 source locations](Visualization/README.md#counting-the-theorem-points), 3,022 are explicit theorem declarations, 13 are projections of proof fields and one is an instance.
 
-The [full explorer](Visualization/explorer.html?raw=1) distinguishes references in types from references in proofs. The [34 step-by-step proofs](docs/Foundations.md) and [90 proof paths](Supplements/Atlas/Paths.md) give shorter routes through the graph.
+The [full explorer](Visualization/explorer.html?raw=1) distinguishes references in types from references in proofs. The [41 step-by-step proofs](docs/Foundations.md) and [90 proof paths](Supplements/Atlas/Paths.md) give shorter routes through the graph.
 
-The [companion index](References/ProofIndex.md#how-to-read-the-evidence) classifies 167 theorems by their relation to the literature. Together with [71 results on grounded patches and column cuts](References/Columns/Proofs.md) and [297 on projections and vertex BDDC](References/Interfaces/Proofs.md), these give 535 entries in the companion search.
+The [companion index](References/ProofIndex.md#how-to-read-the-evidence) classifies 167 theorems by their relation to the literature. Together with [71 results on grounded patches and column cuts](References/Columns/Proofs.md) and [449 on projections and vertex BDDC](References/Interfaces/Proofs.md), these give 687 entries in the companion search.
 
 The [edition notes](docs/LiteratureSurvey.md#editions-and-online-access) document source versions and access limits. The [historical cross-check](References/Archive/README.md) records gaps in the bibliography. The [theory guide](docs/ROADMAP.md) identifies the geometric and algebraic assumptions for each application.
 
@@ -997,6 +1103,8 @@ The [numerical records](docs/Results.md), [proof review](docs/ScientificReview.m
 ## Reproduce the results
 
 <a id="lean-and-the-proof-graph"></a>
+
+To replay just the [bounded-weight study](References/Interfaces/Bounded.md) in a configured checkout, run `lake env python References/Interfaces/replay.py` and `python References/Interfaces/check_scaling.py --plates`. The first command compiles the interface module, audits its axioms and invokes `leanchecker`. The second checks the data, plotted coordinates and vector pages.
 
 The repository pins [Lean 4.36.0](lean-toolchain) and [Mathlib fc4f59e](lake-manifest.json). With [elan](https://github.com/leanprover/elan) and Python 3.13 installed, run the following commands from the repository root.
 

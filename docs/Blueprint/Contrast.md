@@ -237,3 +237,86 @@ B=\begin{pmatrix}
 Complete the square separately to check definiteness. For jump $d=(x,y,0)$ minimize $A[u]+B[u-d]$ in all three coordinates. The minimizing vector is $S^{-1}Bd$. Write $J$ for its energy. The complementary cost for a correction $W=\mathrm{diag}(s,t)$ on the two dual coordinates is $Q=A[Wd]+B[Wd-d]$. Take $s,t$ in the whole real plane. The problem is to compare choosing a diagonal once for every jump with choosing one after observing a jump.
 
 At $(5/8,5/8)$ the cost equals $7J/4$ identically. Mix the two unnormalized tests $(1,1)$ and $(1,-1)$ with coefficients three and one. In the weighted sum of $Q-7J/4$, the linear terms cancel. The remaining term is four times the sum of the squared deviations of the weights. This yields a unique fixed optimum. On either coordinate axis a separate optimization gives $28/17$. Away from the axes one can fit $Wd$ to the first two coordinates of $Bd$, giving at most $21/13$. The axis case sets the reverse value. Since $28/17<7/4$, no single real direction witnesses the fixed optimum. These are exact statements about the two quadratic forms. The transfer to the preconditioned action uses the earlier complementary projection argument.
+
+## Bounded diagonal weights
+
+Take the same three-coordinate problem and restrict both diagonal coefficients to the interval of half-width $h$ about one half. The comparison is between a single pair and fitting a pair after observing the jump. Set $a=4h$. The upper endpoint is binding for the test $(1,1)$ until $a=1/2$. Up to that point, use the upper endpoint in both entries and factor the slack against any jump as a nonnegative multiple of $(x-y)^2$. Beyond it, reuse the unrestricted optimizer and the two-test lower bound.
+
+Fitting a pair for a specified jump projects two targets onto two closed intervals. This works even when an interval collapses. After multiplying energies by 112, taking absolute values, interchanging coordinates and scaling to $(1,r)$ with $0\le r\le 1$, the aligned signs have the smaller denominator. The quantities to compare are
+
+```math
+\begin{aligned}
+D(r)&=17(1+r^2)-8r,\\[5pt]
+N(r)&=21(1+r^2)+7(r-a)_+^2\\[4pt]
+&\quad+7(1-ar)_+^2.
+\end{aligned}
+```
+
+Use $u_+=\max(0,u)$. For $1/2\le a\le 16/17$ the term $1-ar$ is nonnegative. On the two sides of $r=a$ the numerator equals
+
+```math
+\begin{aligned}
+F(r)&=7\big(4-2ar+(3+a^2)r^2\big),\\[5pt]
+G(r)&=F(r)+7(r-a)^2.
+\end{aligned}
+```
+
+On the lower branch use a double-root factorization of $zD-F$ at the candidate ratio. On the upper branch compare $G/D$ at $r$ and $a$ by cross multiplication. At $a=1/2$ all ratios from one half to one tie. At $a=16/17$ the first branch satisfies $17F-28D=119(a^2-1)r^2$. Larger intervals can only improve the fit and the axis test is unchanged. Keep the conclusions about signs, directions and attained bounds separate from the generalized eigenvalue experiments.
+
+## Excess due to a finite interval
+
+For each nonzero jump subtract its unrestricted minimum from its fitted value before taking a supremum. On the axes both minima coincide. With both coordinates nonzero, scaling and ordering reduce the excess to the two squared distances omitted by an unrestricted fit. Among signs use aligned components to minimize the denominator. For a ratio $0<r\le 1$ the expression is
+
+```math
+\frac{7\big((r-a)_+^2+(1-ar)_+^2\big)}
+     {17(1+r^2)-8r}.
+```
+
+At $a=4/17$, compare this quotient to $7/17$ separately on the two arcs, then use nesting. The excluded endpoint $r=0$ matters for sharpness. For smaller $a$, the linear term of the difference changes sign at the endpoint. Compare a fixed nonzero jump with jumps of arbitrarily small positive ratio to distinguish eventual exactness from a uniform estimate.
+
+The polynomial $4-34a+4a^2$ changes sign at $b=(17-\sqrt{273})/4$ on the interval under consideration. Compare with the value at one on the two-square branch. On the single-square branch complete a square about $(4-17a)/(17-4a)$. These comparisons determine both the sharp bound and the equality sets. For $a\ge4/17$ take the right limit of the quotient at zero. Show directly that every fixed ray attains zero excess at all sufficiently large widths, while every finite width leaves some normalized ray with excess greater than one third.
+
+## A shrinking set of directions
+
+For $a=4h\ge1$ the excess is supported on $0<r<1/a$ among aligned jumps. On a restricted cone $r\ge\delta>0$, compare the two quotients by expanding the denominator in the basis $1-ar,r$. Set $t=ar$ in the remaining region. Write $G_h(t)=E_h(1,t/(4h))$. At $t=0$ keep the separate axis value throughout. For $0<t\le1$ let $g(t)=7(1-t)^2/17$. For $h\ge1$ use
+
+```math
+\begin{aligned}
+ T &=7t(1-t)^2,\\[5pt]
+ U &=8-17r,\\[5pt]
+ h(G_h-g)&=\frac{TU}{68D(r)},\\[6pt]
+ 8D(r)-17U&=225r+136r^2.
+\end{aligned}
+```
+
+This bounds the scaled difference by $14t(1-t)^2/289$. The factorization $4-27t(1-t)^2=(1-3t)^2(4-3t)$ singles out $t=1/3$. Bound the remainder uniformly and use this direction for sharpness of the rate.
+
+## Comparison with a spectral filter
+
+In Dittmer et al., Theorem 4.2, equation (4.22), set the positive regularization parameter to $1/(64h^2)$ for $h>0$. The scalar filter then equals $\min(1,4h\sigma)$. Taking arguments $r$ and $1/r$ gives the two residuals in the distance cost for $r>0$. The value on the axis must be handled separately. This algebraic comparison concerns the filter shape alone.
+
+The sign of the first correction for all $t$ is controlled by $8-17r$ at the largest available $r=1/(4h)$. For $h\ge1$ the remaining numerator contains $t^2(1-t)^2\le1/16$. With $D(r)\ge16$ this gives a uniform remainder of at most $1/(500h^2)$ in the excess. Use a supremum over $0\le t\le1$ and the test $t=1/3$ to squeeze the sharp limit.
+
+## Peak shift at finite width
+
+For $h\ge1$ set $k=1/(4h)$ and $N(t)=t(1-t)^2(8-17kt)$. The scaled discrepancy equals $7N(t)/(68D(kt))$. Find a stationary coordinate $0<u<1/3$ by a sign change. Cross multiplication and the stationarity relation leave a factor $(t-u)^2$. Its coefficient is positive because
+
+```math
+\begin{aligned}
+ 16-8(t+2u)&\ge 8/3,\\[6pt]
+ (t+u-1)^2+2u^2-2u &\ge -1/2.
+\end{aligned}
+```
+
+This proves strict global optimality without a concavity assumption. Rearranging the root equation bounds $h(1/3-u)$ uniformly. First let $u$ tend to one third, then pass to the limit in the rearranged equation.
+
+The stationary equation is strictly ordered in the half-width at a maximizing point. For a second term put $s=h(1/3-u)$, expand the equation and use
+
+```math
+\begin{aligned}
+ &642u^2-289u+25\\[4pt]
+ &\quad=(u-1/3)(642u-75).
+\end{aligned}
+```
+
+After division, the remainder $h(s-25/816)$ has a continuous expression in $u$, $s$ and $u/(4h)$. Take its limit using the first-order result.

@@ -1,8 +1,8 @@
-# Scalar averaging in constrained substructuring
+# Averaging weights in constrained substructuring
 
-[Results and experiments](Contrast.md) · [Derivation](../../docs/Blueprint/Contrast.md) · [PDF editions and page markers](scaling_sources.csv) · [Preprint metadata](../preprints.csv)
+[Scalar and matrix weights](Contrast.md) · [Bounded weights](Bounded.md#two-thresholds) · [Derivation](../../docs/Blueprint/Contrast.md) · [PDF editions and page markers](scaling_sources.csv) · [Preprint metadata](../preprints.csv)
 
-The question is how much of the local Schur operators is needed to choose a single scalar averaging weight. Three earlier results delimit the question. The abstract auxiliary-space estimate supplies the spectral interval, the face eigenproblem supplies a jump quotient, and real matrix orthogonality supplies a general mechanism for an extremizing direction.
+The choice of averaging weights depends on which entries of the local Schur operators are available and when the interface jump is known. A fixed pair of weights must work for every jump. A pair chosen after observing the jump can exploit its direction. Early studies of BDDC already considered this second choice. Here we compare the two worst energy quotients when the weights lie in a prescribed interval.
 
 ## Averaging and elimination
 
@@ -119,10 +119,70 @@ where $H$ ranges over real diagonal maps on the jump plane. The squared operator
 
 The explicit real trace forms and the strict gap are checked directly in Lean. The operator comparison explains where a mixture of tests enters the proof. We make no priority claim for the example or for the need to combine tests.
 
+## Averaging a prescribed jump
+
+Čertíková and coauthors considered both a diagonal matrix of weights and a single weight shared by several nodes. Their 2010 derivation distinguishes the stationarity equations for a given jump from rules that use fixed test vectors. In a diagonal fit, the distinction matters even for two coordinates. A zero jump component makes its own weight immaterial. Dividing the corresponding stationarity equation by that component would impose an extra condition.
+
+| Source and locator | Comparison |
+|---|---|
+| [Čertíková et al. (2010), 4.2 Approximate minimization](https://dml.cz/bitstream/handle/10338.dmlcz/702737/PANM_15-2010-1_7.pdf#page=6) | Equation (10) on p. 32 differentiates the energy of a complementary projection with respect to diagonal weights. The derivative in each coordinate retains the jump component as a factor. |
+| [Čertíková et al. (2010), actual interface jump](https://dml.cz/bitstream/handle/10338.dmlcz/702737/PANM_15-2010-1_7.pdf#page=7) | Equation (12) gives a scalar ratio of Schur energies. Method IV on p. 33 recomputes that scalar at each step of a two-subdomain Poisson iteration. The authors test cases with and without coarse nodes. |
+| [Čertíková, Burda and Šístek (2012), Variant I](https://am2012.math.cas.cz/proceedings/contributions/certikova.pdf#page=4) | Equation (6) on p. 58 evaluates local and assembled energies on a prescribed test vector. A face indicator assigns the same weight to every node on the face. |
+| [Čertíková, Šístek and Burda (2013), unit jumps](https://panm16.math.cas.cz/proceedings_final/035_certikova.pdf#page=4) | Section 4 compares unit jumps and unit loads with arithmetic, Schur-diagonal and stiffness-diagonal weights. The unit-jump rule uses a fixed test on each face. |
+| [Čertíková, Šístek and Burda (2015), Lemma 1](https://dml.cz/bitstream/handle/10338.dmlcz/702662/PANM_17-2014-1_10.pdf#page=4) | When averaging is a left inverse of injection, (3) on p. 49 bounds the error in the preconditioned residual by a sum of two energy norms. One term contains the complementary projection. Equation (4) evaluates the square of the other. |
+| [Čertíková, Šístek and Burda (2015), for a given jump](https://dml.cz/bitstream/handle/10338.dmlcz/702662/PANM_17-2014-1_10.pdf#page=5) | Equation (5) on p. 50 seeks a diagonal representation of the action of a full scaling matrix on one jump, for two subdomains without a coarse space. A zero jump component requires a zero target component for exact representation. |
+
+The [two-weight example](Contrast.md#two-diagonal-weights) keeps a common primal coordinate in the energy minimization. Its two dual coordinates may receive different weights. Restricting both weights to $[1/2-h,1/2+h]$ with $h\ge0$ adds a feasibility condition even when neither jump component vanishes.
+
+## Bounded weights and the order of optimization
+
+For a fixed pair, the supremum of the quotient over nonzero jumps is a squared operator norm in the energy inner products. The operator depends affinely on the weights. For a prescribed jump, fitting the pair is a least-squares problem with two bounds per variable. These are distinct optimization problems. The [two thresholds](Bounded.md#two-thresholds) mark the onset of a strict gap and the half-width beyond which enlarging the box no longer lowers the worst fitted value.
+
+| Source and locator | Comparison |
+|---|---|
+| [Boyd and Vandenberghe (2004), Matrix norm minimization](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=183) | Pages 169–170 treat the spectral norm of an affine matrix function. In orthonormal bases for the two energy spaces the fixed-pair problem minimizes its square with bounds on both coefficients. |
+| [Boyd and Vandenberghe (2004), Saddle-point interpretation](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=252) | Equations (5.46) and (5.47) distinguish the general max–min inequality from equality. For $0\le h\le1/8$, taking both weights at the upper endpoint and using the jump $(1,1,0)$ gives a saddle point. |
+| [Stark and Parker (1995), bounded-variable least-squares](https://www.stat.berkeley.edu/~stark/Preprints/bvls.pdf#page=2) | Equation (1) gives the bounded least-squares formulation. The [numerical check](scaling.py) builds a residual matrix from Cholesky factors of both local forms and solves for the two weights. |
+| [Parikh and Boyd (2013), Projection onto a box](https://web.stanford.edu/~boyd/papers/pdf/prox_algs.pdf#page=64) | Section 6.2.4 projects onto intervals coordinate by coordinate. For a jump $(x,y)$ and half-width $h$, the radii in the completed squares are $h\lvert x\rvert$ and $h\lvert y\rvert$. Each can be zero. |
+| [Aksoy and Lewicki (2010), Theorem 2.2](https://arxiv.org/pdf/1007.2205v1#page=4) | For a convex set of approximants, translate the candidate to zero and take its residual as the target. The norming pair in the optimality condition may depend on the competing operator. |
+| [Aksoy and Lewicki (2010), Remark 2.7](https://arxiv.org/pdf/1007.2205v1#page=6) | The full primal and dual unit balls give the operator norm. The rectangular map here can be made square by adding zero columns in orthonormal coordinates. |
+| [Liesen and Tichý (2013), Theorem 1.1](https://arxiv.org/pdf/1310.5880v1#page=2) | The two orders agree for a linear span of functions of one normal matrix under the stated functional calculus assumptions. Positive definiteness of the two local energies alone does not supply that representation. |
+| [Faber, Liesen and Tichý (2025), Corollary 11](https://arxiv.org/pdf/2506.09687v1#page=11) | For a target outside a linear matrix space, the approximation is optimal in spectral norm exactly when the convex hull of the joint numerical range on the top right singular subspace of the residual contains zero. |
+| [Faber, Liesen and Tichý (2025), Theorem 18](https://arxiv.org/pdf/2506.09687v1#page=17) | The two orders agree exactly when a single norming direction satisfies the orthogonality equations. The theorem covers unrestricted linear combinations of the two weight perturbations. Interval constraints fall outside its hypotheses. |
+| [Faber, Liesen and Tichý (2025), Corollary 20](https://arxiv.org/pdf/2506.09687v1#page=18) | For a two-dimensional real approximation space, a top right singular subspace of dimension at least three suffices for equality. The top right singular subspace in the unrestricted example has dimension two. |
+
+For these trace forms the worst values agree exactly when $0\le h\le1/8$. For larger boxes the fitted pair gives a strictly smaller worst value. This value first reaches the unrestricted optimum $28/17$ at $h=4/17$. The constants depend on the prescribed quadratic forms.
+
+## Continuity at a vanishing jump component
+
+Let $m_h(d)$ be the least quotient at a nonzero jump $d$ over the finite box, and let $m_\infty(d)$ be the unrestricted minimum. The [excess near an axis](Bounded.md#directions-near-an-axis) compares these values at the same jump before taking a supremum. Along $d=(1,r,0)$, the unrestricted value approaches $21/17$ as $r$ decreases to zero but equals $28/17$ on the axis. A finite box gives a continuous value taking $28/17$ there. The excess therefore approaches $7/17$ while its value on the axis is zero.
+
+| Source and locator | Comparison |
+|---|---|
+| [Feinberg, Kasyanov and Voorneveld (2013), Berge’s Maximum Theorem](https://arxiv.org/pdf/1309.7708v1#page=2) | The compact version recalled on p. 2 applies to the continuous quotient on normalized jumps and a constant compact box. It gives continuity of the fitted minimum. |
+| [Feinberg, Kasyanov and Voorneveld (2013), Theorem 1.2](https://arxiv.org/pdf/1309.7708v1#page=2) | Their extension requires compact sublevel sets over compact parameter sets. On an axis one unrestricted weight is free, so a sublevel set containing a minimizer is already unbounded at that single parameter. |
+| [Feinberg, Kasyanov and Kraemer (2021), Example 6](https://arxiv.org/pdf/2109.06299v1#page=17) | In their account of the Luque-Vásquez and Hernández-Lerma example, the objective is continuous. For a positive parameter approaching zero the minimizer in (7) escapes to infinity, and the value jumps at zero. |
+| [Koliha (2001), Theorem 1.6](https://journals.msp.org/mscand/article/download/885/884#page=4) | For a convergent sequence of nonzero matrices with nonzero limit, convergence of the pseudoinverses is equivalent to convergence of the range projections to the limiting range projection. The size of a fitting error also depends on the target. |
+| [Koliha (2001), Corollary 1.8](https://journals.msp.org/mscand/article/download/885/884#page=4) | Eventual equality of ranks with the limit characterizes pseudoinverse convergence for these square matrices. The diagonal map from weights to corrections loses rank on either axis. |
+| [Hunter (2014), Example 9.9](https://www.math.ucdavis.edu/~hunter/intro_analysis_pdf/ch9.pdf#page=4) | The powers $x^n$ on the closed unit interval converge at every point. At the endpoint the error is zero, while arbitrarily close to it the error approaches one. |
+| [Hunter (2014), Theorem 9.16](https://www.math.ucdavis.edu/~hunter/intro_analysis_pdf/ch9.pdf#page=7) | A uniform limit of continuous functions on an interval is continuous. Restriction to the segment above rules out uniform convergence of the finite-box minima to the unrestricted one. |
+| [Dittmer et al. (2020), Theorem 4.2](https://arxiv.org/pdf/1812.03889v2#page=8) | The soft truncated singular value decomposition filter in (4.22) gives the same scalar clipping factors after a change of variables. The jump normalization and the value on the axis require separate calculations. |
+
+For $h>0$, take $\alpha=1/(64h^2)$ in the filter of Dittmer et al. Then $F_\alpha(\sigma)=\min(1,4h\sigma)$ for $\sigma\ge0$. Write $t_+=\max(t,0)$. For $0<r\le1$ the two factors in the excess satisfy
+
+```math
+\begin{aligned}
+(1-4hr)_+ &= 1-F_\alpha(r),\\[6pt]
+(r-4h)_+ &= r\big(1-F_\alpha(1/r)\big).
+\end{aligned}
+```
+
+The filter specifies the scalar factors. The trace forms supply the denominator $17(1+r^2)-8r$ in the normalized difference. The supremum of the excess is $7/17$ for every finite $h\ge1/17$. No jump attains it in this range. Taking the two suprema before subtracting gives zero for $h\ge4/17$.
+
 ## Scope of the comparison
 
 The four-coordinate example fixes the primal space, leaves both diagonal blocks of each subdomain visible and varies the off-diagonal couplings. The loss is relative to the best scalar for each system. This comparison differs from lower bounds for a prescribed coefficient rule, minimization over matrix scalings, or enrichment of the coarse space. The comparisons above establish relevant precedents. The sharp comparison with scalar and matrix benchmarks is a result of this development. The search does not establish its priority.
 
-The 52 linked locations in the tables come from 45 PDFs. Links use one-based PDF page numbers. For arXiv, the parenthesized year records the first posting, except for the January 2008 revision of the multispace paper. The full version is in each URL. The Li and Widlund report carries a January 2005 title-page date and the identifier TR2004-857. The three historical publisher links in the text serve as bibliographic pointers. The report and journal version of the same work count as one study.
+The tables identify 76 passages in 60 PDF editions. Page numbers count from the first PDF page, including cover sheets. For arXiv, dates refer to first postings except for the January 2008 revision of the multispace paper and the March 2020 version of Dittmer et al. The links specify the versions used. Proceedings dates refer to publication. The Li and Widlund report carries a January 2005 title-page date and the identifier TR2004-857. The three publisher links in the opening discussion serve as bibliographic pointers. The report and journal version of the same work count as one study.
 
 Run `python References/Interfaces/check_scaling.py` to compare the links, digests and data tables. The optional `--pdf-dir` argument accepts a directory of the recorded editions, with any filenames. The checker locates each PDF by SHA-256 and verifies its page marker. A match identifies the passage. Interpreting it requires reading the hypotheses.

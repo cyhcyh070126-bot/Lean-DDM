@@ -22,9 +22,33 @@ def inventory(code, graph):
             name = prefix + text.split()[1]
             named[name] = line
     records = {r["declaration"]: r for r in csv.DictReader(io.StringIO(graph))}
-    assert len(named) == 297 and named.keys() <= records.keys()
+    assert len(named) == 449 and named.keys() <= records.keys()
     edges = {k: set(records[k]["body_inputs"].split()) & named.keys() for k in named}
     for target, required in {
+        "second_shift_limit": ("finite_peak_limit","displacement_remainder"),
+        "scaled_shift_above": ("peak_displacement","displacement_remainder"),
+        "finite_peak_limit": ("peak_displacement",),
+        "peak_displacement": ("finite_peak_characterization","small_ratio_bounds"),
+        "finite_peak_moves": ("factor_order","finite_peak_characterization"),
+        "finite_peak_characterization": ("finite_peak_root","finite_strict_peak"),
+        "finite_strict_peak": ("finite_profile_eq","peak_slack_pos","peak_cross"),
+        "bounded_thresholds": ("box_fixed_optimum","box_fitted_optimum","opening_threshold",
+                               "fixed_threshold","saturation_threshold","window_order"),
+        "bounded_bddc": ("box_fixed_optimum","window_top_iff"),
+        "window_top_iff": ("residual_minimum","assembled_criterion","face_peak"),
+        "plateau_directions": ("active_ratio_iff","saturation_threshold"),
+        "active_ratio_iff": ("max_of_ray_minima","all_peak_directions","ray_test_iff"),
+        "gap_growth": ("fixed_threshold","fitted_value_drop"),
+        "sharp_excess": ("excess_before","excess_approach","excess_ceiling"),
+        "excess_active_iff": ("excess_before","excess_scaled"),
+        "not_uniform": ("pointwise_exact","excess_approach"),
+        "excess_limit": ("excess_axis","excess_aligned"),
+        "cone_maximum": ("distance_order","excess_zero_iff"),
+        "profile_side": ("profile_all",),
+        "sharp_profile_limit": ("sharp_profile_bracket","correction_uniform","correction_peak"),
+        "correction_uniform": ("correction_identity","profile_side"),
+        "profile_uniform": ("correction_uniform","correction_peak"),
+        "filter_identity": ("excess_aligned","soft_residual"),
         "two_weight_gap": ("fixed_pair_minimum","single_test_maximum"),
         "fixed_pair_minimum": ("all_active","mix_lower"),
         "mix_lower": ("mix_identity",),

@@ -1,6 +1,6 @@
 # Lean-DDM figures
 
-[Download all 80 plates (PDF)](FigureBook.pdf?raw=1) · [View on GitHub](FigureBook.pdf) · [Rebuild the figure book](#rebuild-the-figure-book)
+[Download all 84 plates (PDF)](FigureBook.pdf?raw=1) · [View on GitHub](FigureBook.pdf) · [Rebuild the figure book](#rebuild-the-figure-book)
 
 The PDF contents and bookmarks link to individual plates. Each plate cites the figure file and study notes at the revision used to assemble the book. Some browser previews require a local copy for internal navigation.
 
@@ -18,8 +18,11 @@ The PDF contents and bookmarks link to individual plates. Each plate cites the f
 | 65–66 | Grounded vertices and primal–dual spectra |
 | 67–71 | Vertex BDDC on two reflected P1 meshes |
 | 72–80 | [Scalar and matrix averaging with hidden couplings](../References/Interfaces/Contrast.md) |
+| 81–84 | [Bounded diagonal corrections and the near-axis profile](../References/Interfaces/Bounded.md) |
 
 [72. Contrast](../References/Interfaces/envelope.svg) · [73. Inclusions](../References/Interfaces/patches.svg) · [74. Stationary jump](../References/Interfaces/saddle.svg) · [75. Hidden conductance](../References/Interfaces/conductance.svg) · [76. Diagonal blocks](../References/Interfaces/blocks.svg) · [77. Relative cost](../References/Interfaces/price.svg) · [78. Matrix correction](../References/Interfaces/deluxe.svg) · [79. Independent links](../References/Interfaces/links.svg) · [80. Two diagonal weights](../References/Interfaces/gap.svg) · [Vector plates](../References/Interfaces/scaling.pdf?raw=1)
+
+[81. Fixed and fitted values](../References/Interfaces/bounded.svg) · [Mobile](figures/bounded-mobile.svg) · [82. Directional excess](../References/Interfaces/excess.svg) · [Mobile](figures/excess-mobile.svg) · [83. Rescaled profile](../References/Interfaces/layer.svg) · [Mobile](figures/layer-mobile.svg) · [84. Finite peak](../References/Interfaces/finite.svg) · [Mobile](figures/finite-mobile.svg)
 
 [Edge assembly](../References/Interfaces/assembly.svg) · [Vertex functions](../References/Interfaces/coarse.svg) · [Refinement and weights](../References/Interfaces/refinement.svg) · [Trace components](../References/Interfaces/correction.svg) · [Signed error](../References/Interfaces/weight_detail.svg) · [Five-page PDF](../References/Interfaces/mesh.pdf?raw=1)
 
@@ -190,7 +193,7 @@ For Acceleration, Defects, Equilibration, Inexact and Interfaces, substitute the
   </a>
 </p>
 
-**Read from bottom to top.** The still, rotating SVGs, PDF, two HTML viewers and single-graph film include all 218 modules. The 752 inter-module links aggregate a subset of the 28,472 direct references. The graph has 2,884 theorem tips with source locations. The highlighted chain crosses 18 modules. Each connection groups references between two modules. The short branches ending in dots attach individual theorem records to the module that contains them. To inspect an actual sequence of proof steps, follow a [path through proof terms](../Supplements/Atlas/Paths.md).
+**Read from bottom to top.** The still, rotating SVGs, PDF, two HTML viewers and single-graph film include all 218 modules. The 752 inter-module links aggregate a subset of the 30,295 direct references. The graph has 3,036 theorem tips with source locations. The highlighted chain crosses 18 modules. Each connection groups references between two modules. The short branches ending in dots attach individual theorem records to the module that contains them. To inspect an actual sequence of proof steps, follow a [path through proof terms](../Supplements/Atlas/Paths.md).
 
 | View | Open | What it shows |
 |---|---|---|

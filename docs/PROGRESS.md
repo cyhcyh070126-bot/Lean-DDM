@@ -1,5 +1,15 @@
 # Lean-DDM research log
 
+## 2026-12-26 · Two bounded weights and the location of the worst jump
+
+The [two-subdomain example](../References/Interfaces/Bounded.md) now includes the actual partially constrained operator. At a half-width of $1/8$ the fixed and fitted extrema still agree. At $4/17$ the difference reaches $7/68$. Comparing the two fits on the same jump gives a separate supremum of $7/17$ from $1/17$ onward. Each fixed direction eventually attains zero excess.
+
+In the [rescaled coordinate](../References/Interfaces/Bounded.md#peak-location-at-finite-width), the unique maximum of the scaled error approaches one third from below. Its first two displacement coefficients are $25/816$ and $49771/5992704$. A polynomial factorization proves strict global optimality over the full interval for every $h\ge1$. The [comparison with earlier work](../References/Interfaces/ScalingSources.md) distinguishes jump-dependent choices, operator approximation and scalar regularization. The register now contains 76 page locations in 60 source editions. These calculations concern the specified pair of matrices.
+
+Lean 4.36.0 and independent kernel replay accepted [152 additional named theorems](../References/Interfaces/Proofs.md) in two increments. The module contains 449 named theorems, 1,069 declarations, 6,170 distinct internal references and 882 direct references among named theorems. The audit checks every declaration against `propext`, `Classical.choice` and `Quot.sound`. The [combined graph](../Visualization/README.md) contains 6,918 declarations, 30,295 distinct references and 3,036 source positions. Its 41 reading paths follow 153 consecutive proof-body references.
+
+[Plates 81–84](FIGURES.md) cover the two thresholds, a nonattained supremum, the shrinking interval near an axis and the moving maximum. The experiments compare 1,089 half-widths for the two orders of optimization, 546 samples per excess curve, 601 rescaled coordinates and 513 finite-width peaks. The 13-page [vector set](../References/Interfaces/scaling.pdf?raw=1) is checked against 17,090 plotted samples. The next comparison varies the dual coupling while preserving the primal constraint.
+
 ## 2026-12-25 · Scalar and matrix averaging with hidden couplings
 
 The [interface file](../References/Interfaces/Proofs.md) now contains 297 named theorems, 790 declarations and 546 direct proof references among the named theorems. The 227 additional theorems include sharp trianglewise comparison, optimal scalar averaging on real finite-dimensional trace spaces, a stationary maximizing direction and a [lower bound for any scalar rule on four diagonal blocks](../References/Interfaces/DualPrimal.lean#L2934). The graph has 6,639 declarations, 28,472 distinct direct references and 2,884 source positions. Twelve new routes bring the total to 34.
