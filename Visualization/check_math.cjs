@@ -20,7 +20,8 @@ const tex = new TeX({
 });
 const doc = mathjax.document("", {InputJax: tex, OutputJax: new SVG({fontCache:"none"})});
 // Keep display equations within the narrow reading column at the default type size.
-const narrow = new Set(["README.md", "References/Interfaces/README.md", "References/Interfaces/Mesh.md"]);
+const narrow = new Set(["README.md", "References/Interfaces/README.md", "References/Interfaces/Mesh.md",
+  "References/Interfaces/Contrast.md", "References/Interfaces/ScalingSources.md", "docs/Blueprint/Contrast.md"]);
 const counts = {files: 0, inline: 0, display: 0};
 
 function check(file, source) {

@@ -2,6 +2,8 @@
 
 [Lean proof](DualPrimal.lean#L862) · [Proof dependencies](Proofs.md) · [Matrix assembly](mesh.py) · [Five figures](mesh.pdf?raw=1)
 
+For distinct material patterns on the two sides, see [scalar averaging under material uncertainty](Contrast.md#material-uncertainty-on-reflected-meshes).
+
 Take two unit squares with a common vertical edge. For a matching reflected triangulation, the local Schur forms differ only by their positive scalar coefficients $a$ and $b$. This symmetry determines both eigenvalues of the preconditioned interface operator. For $n\ge 2$, assign weight $t$ to the left trace and $1-t$ to the right trace. The spectral condition number is
 
 ```math

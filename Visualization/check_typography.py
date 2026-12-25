@@ -46,7 +46,10 @@ def check_svg(path, count):
         glyphs = [g.get(HREF).removeprefix("#") for g in label.findall(".//{*}use")]
         assert glyphs, (path, name)
         for key in glyphs:
-            assert key.rsplit("-", 1)[0] in FONTS or key == exceptions.get(path.name), (path, name, key)
+            face = key.rsplit("-", 1)[0]
+            math = (path.name == "deluxe.svg" and name.startswith("$") and
+                    face in {"STIXGeneral-Italic", "STIXGeneral-Regular"})
+            assert face in FONTS or math or key == exceptions.get(path.name), (path, name, key)
         scale = re.search(r"scale\(([\d.]+)", label.get("transform", ""))
         assert scale, (path, name)
         points = float(scale[1])*100*864/width
@@ -94,6 +97,10 @@ DATA_INK = {
 }
 
 
+SCALING_PLATES = {ROOT / "References/Interfaces" / (stem+".svg") for stem in
+                  ("blocks", "conductance", "deluxe", "envelope", "patches", "price", "saddle")}
+
+
 def check_theory_panels():
     """Check letter, heading and ink independently in each theory comparison."""
     n = 0
@@ -102,6 +109,8 @@ def check_theory_panels():
             if path.name in ("weighted_proof.svg", "cut_proof.svg"):
                 continue
             expected = 3 if path.name in ("reacting.svg", "proof.svg") else 2
+            if path.name == "deluxe.svg":
+                expected = 4
             check_svg(path, expected)
             parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))
             root = ET.parse(path, parser=parser).getroot()
@@ -111,23 +120,27 @@ def check_theory_panels():
                     continue
                 trans = group[1].get("transform", "")
                 match = re.search(r"translate\(([\d.]+) ([\d.]+)\) scale\(([\d.]+)", trans)
-                if not match or float(match[2]) > 40:
+                if not match:
+                    continue
+                y0 = float(match[2])
+                if y0 > 40 and not (expected == 4 and 235 <= y0 <= 255):
                     continue
                 x, y, scale = map(float, match.groups())
                 title = group[0].text.strip()
                 letter = bool(re.fullmatch(r"\([a-z]\)", title))
-                font = "TimesNewRomanPS-BoldMT" if letter else "TimesNewRomanPSMT"
+                font = ("TimesNewRomanPS-BoldMT" if letter or path in SCALING_PLATES
+                        else "TimesNewRomanPSMT")
                 assert abs(scale-.17) < 1e-5, (path, title, scale)
                 assert group[1].get("style", "") in ("", "fill: #000000"), (path, title)
                 glyphs = group[1].findall(".//{*}use")
                 assert glyphs and all(g.get(HREF).startswith("#"+font+"-") for g in glyphs), (path, title)
                 top.append((x, y, letter))
             assert len(top) == 2*expected, (path, top)
-            top.sort()
+            top.sort(key=lambda row: (row[1] > 100, row[0]))
             for (x, y, letter), (u, v, heading) in zip(top[::2], top[1::2]):
                 assert letter and not heading and u-x > 24 and abs(y-v) < 1, (path, top)
             n += expected
-    print("Verified separate bold letters and regular headings on", n, "theory panels.")
+    print("Verified separate letters and heading weights on", n, "theory panels.")
 
 
 def check_axis_sizes():
@@ -153,6 +166,10 @@ def check_axis_sizes():
                     scale = re.search(r"scale\(([\d.]+)", group[-1].get("transform", ""))
                     assert scale, (path, group.get("id"))
                     points = float(scale[1])*100*864/width
+                    if path in SCALING_PLATES:
+                        weight = "TimesNewRomanPS-BoldMT" if role == "matplotlib.axis_" else "TimesNewRomanPSMT"
+                        glyphs = group[-1].findall(".//{*}use")
+                        assert glyphs and all(g.get(HREF).startswith("#"+weight+"-") for g in glyphs), path
                     assert abs(points-roles[role]) < .002, (path, group.get("id"), points)
                     counts[role] += 1
     assert plates >= 47 and counts["matplotlib.axis_"] >= 225 and all(counts[r] for r in roles)

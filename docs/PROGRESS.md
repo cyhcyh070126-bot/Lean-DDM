@@ -1,5 +1,17 @@
 # Lean-DDM research log
 
+## 2026-12-25 · Scalar and matrix averaging with hidden couplings
+
+The [interface file](../References/Interfaces/Proofs.md) now contains 248 named theorems, 649 declarations and 437 direct proof references among the named theorems. The 178 additional theorems include sharp trianglewise comparison, optimal scalar averaging on real finite-dimensional trace spaces, a stationary maximizing direction and a [lower bound for any scalar rule on four diagonal blocks](../References/Interfaces/DualPrimal.lean#L2934). The graph has 6,498 declarations, 27,565 distinct direct references and 2,835 source positions. Eight new routes bring the total to 30.
+
+Lean 4.36.0 compiled the complete interface file with warnings as errors. Independent kernel replay accepted the module. The export checks each axiom set against `propext`, `Classical.choice` and `Quot.sound`. Rebuilding the 52 core modules reproduced the kernel register. The [two-grid and network study](../References/Interfaces/Contrast.md) compares the complete auxiliary solve with the jump spectrum. It includes two exact three-interval calculations. [Plates 72–78](../References/Interfaces/scaling.pdf?raw=1) use those tests and the parameter families.
+
+The [matrix benchmark](../References/Interfaces/Contrast.md#matrix-weights-on-the-same-data) gives the same sharp factor even when an informed competitor can choose any linear correction on the jump space. A single matrix formed from the two dual blocks attains the optimum on both networks. The comparison was checked at 81 coupling shares and on 64 noncommuting pairs with 192 trial corrections.
+
+The [figure check](../References/Interfaces/check_scaling.py) matched 5,050 coordinates, 64 matrix cells and 36 mesh cells in the seven new vector plates. The graph has 30 reading paths with 99 direct proof-body references along the paths. Browser tests at 390 and 1,280 pixels located both the minimax theorem and the common matrix example.
+
+The [literature comparison](../References/Interfaces/ScalingSources.md) links 48 locations in 42 PDFs. The preprint register adds 28 records. The next questions concern a geometric realization of the information loss and the number of active directions required for multiple weights.
+
 ## 2026-12-24 · A mesh family for vertex BDDC
 
 The [two-square calculation](../References/Interfaces/Mesh.md) gives the local stiffness form, the energy-minimizing trace lift and the two endpoint functions. The [preconditioned operator](../References/Interfaces/DualPrimal.lean#L862) preserves their span pointwise. Its action on the complementary space is scalar and independent of the number of intervals along the interface.
@@ -532,7 +544,7 @@ The [comparison of the 1997 proof with its correction](Blueprint/Obstruction.md)
 - The [reading records](../References/reading.json) now number 66, including 16 Mathlib sources. Preserved fingerprints for 22 PDFs and one PostScript edition. We inspected the source-hosted 1997 argument on pp. 31–32 and the separate correction, printed pp. 10–12. Full bibliographic coverage is open.
 - The [identifier audit](../References/Identifiers.md) and `62968c0` resolve five aliases to 513 distinct DOI records without overwriting the original reference strings. The [395 fields without a DOI](../References/Unlinked.md) remain a position-based reading queue. There are 646 DOI-bearing citation records with 644 distinct pairs.
 - The [classical mapping](../Verification/formalization.json) now covers 32 modules, 74 groups, 302 theorem entries and 105 definitions. The full library gained 12 modules, 112 named theorems and 38 definitions. Its 51 modules now contain 457 named theorem entries, including the projection-instance proof, and 186 named definitions. The kernel export contains 1,051 declarations, including 408 helpers. Helpers are excluded from the 643 named declarations.
-- The proof graph has 2,793 body references and 1,218 type references across 2,945 distinct pairs. Twelve recursive references are separate. The [extraction checks](../Verification/Scripts/check_classical.py) verify the full classified edge set, 43 body-only paths, exact statements of the grouped entries and the citation multiset. See the [proof walkthrough](../Verification/ProofPaths.md) for examples.
+- The proof graph has 2,821 body references and 1,218 type references across 2,945 distinct pairs. Twelve recursive references are separate. The [extraction checks](../Verification/Scripts/check_classical.py) verify the full classified edge set, 43 body-only paths, exact statements of the grouped entries and the citation multiset. See the [proof walkthrough](../Verification/ProofPaths.md) for examples.
 
 ### Verification
 

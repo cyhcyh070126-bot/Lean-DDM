@@ -69,7 +69,7 @@ const single=(()=>{
       ['GameEnergy','Energy recovery','adaptive_energy'],
       ['MomentumPlan','Heavy ball','implements'],
       ['Ref.OptimalCut','Optimal cut','optimal'],
-      ['Ref.DualPrimal','Vertex BDDC','mirror_bddc'],
+      ['Ref.DualPrimal','BDDC weights','spectral_obstruction'],
       ['Ref.ColumnCut','Nonlinear cuts','grounded_cut'],
       ['Ref.RestrictedNewton','Newton step','newton_steps'],
       ['Ref.HSchwarz','Weighted Schwarz','full'],

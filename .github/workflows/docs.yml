@@ -58,6 +58,7 @@ jobs:
           "$RUNNER_TEMP/points/bin/python" Visualization/check_pdf.py
           "$RUNNER_TEMP/points/bin/python" Visualization/figure_book.py
           "$RUNNER_TEMP/points/bin/python" Visualization/check_typography.py
+          "$RUNNER_TEMP/points/bin/python" References/Interfaces/check_scaling.py --plates
           "$RUNNER_TEMP/points/bin/python" References/Figures/check.py
           "$RUNNER_TEMP/points/bin/python" References/Figures/branch.py
           "$RUNNER_TEMP/points/bin/python" Visualization/poisson_figures.py

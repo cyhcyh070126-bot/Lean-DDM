@@ -28,7 +28,7 @@ The difference between $g(r,t)(rD[x]+D[y])$ and $(1+r)D[E_t(x,y)]$ is
 \frac{1+r}{r}D[r(1-t)x-ty].
 ```
 
-Apply the identity to $A-lB$ at $r=u$ and $uB-A$ at $r=l$. Add the two inequalities and divide by $u-l$. For $u=l$ use the original identity with $D=B$. This proves the averaging estimate with $C=\max\{g(l,t),g(u,t)\}$ without assuming simultaneous diagonalization.
+Apply the identity to $A-lB$ at $r=u$ and $uB-A$ at $r=l$. Add the two inequalities and divide by $u-l$. For $u=l$ use the original identity with $D=B$. This proves the averaging estimate with $`C=\max\{g(l,t),g(u,t)\}`$ without assuming simultaneous diagonalization.
 
 Test the solve with $p$ and $Jz$. Expand $H[p-Jz]$ for the lower bound. For the upper bound use $S[M_tz]\le C H[p]$ and expand $S[Cz-M_tz]$. Self-adjointness in $S$ follows by exchanging the two right-hand sides. A nonzero vector in the kernel of the jump of the auxiliary solution gives the unit mode. This kernel is nontrivial because every jump vanishes at the endpoints.
 
@@ -73,7 +73,7 @@ This identifies the minimax value with the largest directional minimum. The sing
 
 For a nonzero proper jump space normalize jumps on a coordinate sphere. At each weight the maximum quotient exists. A maximizing jump gives equality in the complementary projection estimate. Swap the two components with the energy factors above and transfer equality through the auxiliary solve to a primal eigenvector. If the ceiling is one, use the unit eigenvector directly. Thus the maximum quotient is the largest eigenvalue and the smallest is one.
 
-Write $t_*,c_*$ for the saddle weight and ceiling. Along its stationary active jump,
+Write $`t_*,c_*`$ for the saddle weight and ceiling. Along its stationary active jump,
 
 ```math
 q_d(s)=\left[t_*(1-t_*)+(s-t_*)^2\right] S[d].
@@ -89,7 +89,7 @@ This is stronger than the uniform additive estimate. Equality for proportional f
 
 ## How much information does a scalar rule need?
 
-Take $D=\{(x,y,0)\}$ and a grounded network with
+Take $`D=\{(x,y,0)\}`$ and a grounded network with
 
 ```math
 \begin{aligned}
@@ -129,7 +129,7 @@ Use $A=H_i\oplus L$ and $B=L\oplus H_{1-i}$, identifying the two primal variable
 f_p(t)=\frac{p+1}{p}\big[p(1-t)^2+t^2\big].
 ```
 
-On system one the top eigenvalue is the maximum of $(p+1) f_p(t)$ and $f_p(1-t)$. On system zero the top eigenvalue is obtained by reflecting $t$ about $1/2$. Each informed optimum has value $p+1$. For a common weight the worst ratio is $\max\{f_p(t),f_p(1-t)\}$. Symmetry gives the optimum $1/2$ and the exact loss $(p+1)^2/(4p)$. This diverges with contrast even for four real trace variables. Only the class of common scalar rules using diagonal blocks is tested here.
+On system one the top eigenvalue is the maximum of $(p+1) f_p(t)$ and $f_p(1-t)$. On system zero the top eigenvalue is obtained by reflecting $t$ about $1/2$. Each informed optimum has value $p+1$. For a common weight the worst ratio is $`\max\{f_p(t),f_p(1-t)\}`$. Symmetry gives the optimum $1/2$ and the exact loss $(p+1)^2/(4p)$. This diverges with contrast even for four real trace variables. Only the class of common scalar rules using diagonal blocks is tested here.
 
 ## Sharp guarantee over positive definite completions
 
@@ -137,8 +137,9 @@ Suppose $p\ge 1$ and $B[d]\le pA[d]$, $A[d]\le pB[d]$ only for $d\in D$. For a n
 
 ```math
 \begin{aligned}
-(p+1)^2 ab-p(a+b)^2 &=(pa-b)(pb-a),\\[7pt]
-(a+b)q_s-ab &= ((a+b)s-a)^2.
+(p+1)^2 ab &= p(a+b)^2\\[5pt]
+ &\quad +(pa-b)(pb-a),\\[9pt]
+(a+b)q_s &= ab+((a+b)s-a)^2.
 \end{aligned}
 ```
 
@@ -152,7 +153,8 @@ Fix the primal coordinates. Write $A_D,B_D$ for the restrictions to $D$. For a p
 \begin{aligned}
 m_W(d)&=A_D[Wd]+B_D[Wd-d],\\[7pt]
 W_0&=(A_D+B_D)^{-1}B_D,\\[7pt]
-m_W(d)&=m_{W_0}(d)+(A_D+B_D)[(W-W_0)d].
+e&=(W-W_0)d,\\[7pt]
+m_W(d)&=m_{W_0}(d)+(A_D+B_D)[e].
 \end{aligned}
 ```
 

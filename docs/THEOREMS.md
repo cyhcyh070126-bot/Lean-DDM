@@ -1,5 +1,19 @@
 # Theorem register
 
+## Scalar and matrix weights for BDDC
+
+[Source comparison](../References/Interfaces/ScalingSources.md) · [Blueprint](Blueprint/Contrast.md) · [All interface theorems](../References/Interfaces/Proofs.md)
+
+| Hypotheses | Statement | Formal result |
+|---|---|---|
+| Two finite-dimensional real SPD trace forms, nonzero proper jump space | The extreme eigenvalues are one and the maximum jump quotient. | [Spectral equivalence](../References/Interfaces/DualPrimal.lean#L2254) |
+| Same assumptions | A single maximizing jump gives the unique optimal scalar. Its directional cost bounds the relative loss at every competing weight. | [Scalar saddle point](../References/Interfaces/DualPrimal.lean#L2283) |
+| Positive triangle coefficients on two reflected grids, at least two edge intervals, two-sided pointwise comparison | The worst field attains the larger of the two proportional endpoint factors. | [Minimax weight](../References/Interfaces/DualPrimal.lean#L1542) |
+| Two grounded systems with identical observed diagonal blocks | The best common scalar costs a factor $(p+1)^2/(4p)$ relative to full information. No scalar rule on these observations has a uniform guarantee. | [Sharp factor](../References/Interfaces/DualPrimal.lean#L2880) and [obstruction](../References/Interfaces/DualPrimal.lean#L2934) |
+| Finite-dimensional SPD forms and a nonzero proper jump space | The restricted deluxe correction minimizes the largest eigenvalue over linear corrections on the jump space. | [Matrix minimum](../References/Interfaces/DualPrimal.lean#L3242) |
+| The ratio on the jump space lies between $1/p$ and $p$ | Equal weights cost at most $(p+1)^2/(4p)$ times any matrix choice. With two dual and two primal variables this factor is sharp for rules from diagonal blocks to a scalar. | [Upper bound](../References/Interfaces/DualPrimal.lean#L3286) and [matching pair](../References/Interfaces/DualPrimal.lean#L3314) |
+| The two grounded systems above | One matrix attains both informed optima. | [Value](../References/Interfaces/DualPrimal.lean#L3341) and [equality of corrections](../References/Interfaces/DualPrimal.lean#L3356) |
+
 ## A vertex preconditioner on reflected grids
 
 The [assembled form](../References/Interfaces/DualPrimal.lean#L814) uses two scalar multiples of one Schur form. The [minimum-energy lift](../References/Interfaces/DualPrimal.lean#L838) defines the coarse basis. The [partial solve](../References/Interfaces/DualPrimal.lean#L593) and [spectral identity](../References/Interfaces/DualPrimal.lean#L862) give the [refinement result](../References/Interfaces/DualPrimal.lean#L868) for every pair of resolutions with at least two intervals on each edge. See the [five figures and numerical checks](../References/Interfaces/Mesh.md).

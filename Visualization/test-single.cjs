@@ -41,10 +41,15 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       }
       ok.equal(moved.size,labels.length);
       await p.locator('#companions').click();
-      ok.equal(await p.locator('#results button').count(),308);
+      ok.equal(await p.locator('#results button').count(),486);
       await p.locator('#query').fill('DualPrimal.');
-      ok.equal(await p.locator('#results button').count(),70);
+      ok.equal(await p.locator('#results button').count(),248);
       for (const [term,source,body] of [
+        ['DualPrimal.minimax_matrices','Interfaces/DualPrimal.lean#L3314','AgainstMatrices'],
+        ['DualPrimal.twin_deluxe','Interfaces/DualPrimal.lean#L3341','FaceTop'],
+        ['DualPrimal.spectral_obstruction','Interfaces/DualPrimal.lean#L2934','observed'],
+        ['DualPrimal.optimal_grid','Interfaces/DualPrimal.lean#L2317','OptimalSpectrum'],
+        ['DualPrimal.minimax_grid','Interfaces/DualPrimal.lean#L1542','balanced'],
         ['DualPrimal.mirror_bddc','Interfaces/DualPrimal.lean#L862','SpectralRatio'],
         ['DualPrimal.primal_dual','Interfaces/DualPrimal.lean#L311','rootMultiplicity'],
         ['ColumnCut.patch_schedule','Columns/ColumnCut.lean#L1364','terminalErrors']]) {
@@ -79,7 +84,7 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       await p.locator('#close').click();
       await p.locator('#reset').click();
       ok.deepEqual(await inspect(),front);
-      await p.locator('#find').click();ok.equal(await p.locator('#results button').count(),2657);
+      await p.locator('#find').click();ok.equal(await p.locator('#results button').count(),2835);
       await p.locator('#query').fill('DDM.Schur.condensation');
       await p.getByText('DDM.Schur.condensation',{exact:true}).first().click();
       await p.locator('#more').click();ok((await p.locator('#results button').count())>1);
@@ -99,7 +104,7 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       ok(await p.locator('dialog').isVisible());ok.equal(errors.length,0);
       const tested=await p.evaluate(()=>records.every(j=>D.snippets[j]&&D.decl[j][2]>0));
       ok(tested);
-      console.log(width,'passed rotation, 30 moving captions and their hit areas, search, filter, drag, tip and all 2657 excerpts.');
+      console.log(width,'passed rotation, 30 moving captions and their hit areas, search, filter, drag, tip and all 2835 excerpts.');
       await p.close();
     }
   }finally{await b.close()}

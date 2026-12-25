@@ -1,0 +1,49 @@
+document,authors,year,url,pdf_page,marker,sha256
+TR2004-857,Li and Widlund,2005,https://cs.nyu.edu/media/publications/TR2004-857.pdf,22,Theorem 1,5e4a4aca1fbdf3323f03a92e55b99e48209cc7d6c27154d85b827b277e470caf
+0708.4031,Mandel and Sousedík,2007,https://arxiv.org/pdf/0708.4031v1,6,Lemma 4.1,b3c47a68c8e6a69684a1834d1f67edaee408f59a504634bce442c908dfd3c97a
+0712.3977,"Mandel, Sousedík and Dohrmann",2008,https://arxiv.org/pdf/0712.3977v2,11,Theorem 14,3e6e394ca30efadc1fbfad1cf7166851324817145188b4f9a098e3dbed415670
+0802.4328,Sousedík and Mandel,2008,https://arxiv.org/pdf/0802.4328v3,15,Theorem 6.2,9bd8f6fef175ef8fbf06d5db63e0b70728b6346ba34db0434d9b1f0b4ef85b49
+0910.5863,"Mandel, Sousedík and Šístek",2009,https://arxiv.org/pdf/0910.5863v2,5,Theorem 1,4478f74c01cb85afb099a60dcdc97ef13a3a22fda71cb0e3b8fa250e6cd9cba3
+TR2013-958,Lee,2013,https://cs.nyu.edu/media/publications/TR2013-958.pdf,7,Lemma 4.1,629672c31fe17b65c08da8c47743a045d151bc51207ec9faa63e7dbf895ec7c1
+TR2013-955,Beirão da Veiga et al.,2013,https://cs.nyu.edu/media/publications/TR2013-955.pdf,10,Theorem 4.4,a1c4f9228a70f7f24336cf0a28bcf84cc3673f078c3322bba075834a85a7676d
+TR2014-965,Calvo,2014,https://cs.nyu.edu/media/publications/TR2014-965.pdf,14,Theorem 6.2,ee92041ce7a485e926f4c428f7aca9c687fe862b933b9bbcb7985d91cdcdbf31
+TR2015-979,Calvo and Widlund,2015,https://cs.nyu.edu/media/publications/TR2015-979.pdf,7,Lemma 2.1,feb8f9054c8a23f1253ef9f6a5142cc89b103b6f6cfb5f117c9346e7d3ebe888
+RICAM 2016-20,Pechstein and Dohrmann,2016,https://ricamwww.ricam.oeaw.ac.at/files/reports/16/rep16-20.pdf,10,Theorem 2.8,56f40edc93e2d55da54fdab441d52418316dee48d87e0b85bd956e9cd7ced7db
+RICAM 2016-20,Pechstein and Dohrmann,2016,https://ricamwww.ricam.oeaw.ac.at/files/reports/16/rep16-20.pdf,34,Lemma 5.10,56f40edc93e2d55da54fdab441d52418316dee48d87e0b85bd956e9cd7ced7db
+RICAM 2016-20,Pechstein and Dohrmann,2016,https://ricamwww.ricam.oeaw.ac.at/files/reports/16/rep16-20.pdf,35,(65),56f40edc93e2d55da54fdab441d52418316dee48d87e0b85bd956e9cd7ced7db
+RICAM 2016-20,Pechstein and Dohrmann,2016,https://ricamwww.ricam.oeaw.ac.at/files/reports/16/rep16-20.pdf,36,Lemma 5.14,56f40edc93e2d55da54fdab441d52418316dee48d87e0b85bd956e9cd7ced7db
+RICAM 2016-20,Pechstein and Dohrmann,2016,https://ricamwww.ricam.oeaw.ac.at/files/reports/16/rep16-20.pdf,45,Corollary 6.1,56f40edc93e2d55da54fdab441d52418316dee48d87e0b85bd956e9cd7ced7db
+1606.07560,"Kim, Chung and Wang",2016,https://arxiv.org/pdf/1606.07560v1,16,Theorem 1,af7d738cc767cca9bac9cf9fbaab57b5c36bc69060203116c82e97eb9c5ba00d
+TR2019-993,"Dohrmann, Pierson and Widlund",2019,https://cs.nyu.edu/media/publications/TR2019-993.pdf,10,Theorem 1,a8309b12e2e927bd76de9a7761553d0246eac1dbd469b896dcb8dd75ff32feb0
+"ETNA 53, 562–591",Heinlein et al.,2020,https://epub.oeaw.ac.at/0xc1aa5572_0x003c1ad0.pdf,15,4.1. Variations,c22815cfb5333459c80bf013b1e7bf88f101489e8f572eb58b82f0069c85bc55
+2001.07289,"Badia, Martín and Nguyen",2020,https://arxiv.org/pdf/2001.07289v1,4,Theorem 3,fed14ed777308c76929223252a2c66e17b84478937f2ad65ab4c8a3edbe39632
+2108.01841,"Brown, He and MacLachlan",2021,https://arxiv.org/pdf/2108.01841v1,7,Theorem 3.2,0108ac377edd099f3a24e5a1c2a1795bf30543cb622c19725a86166c7240861f
+2212.12216,Na and Xu,2022,https://arxiv.org/pdf/2212.12216v1,8,Theorem 3.2,dc6ea8130cb76ebc03a50d5874402f3b2046fe4c023c45191da5805ee9edc34e
+1501.01922,Tarcsay,2015,https://arxiv.org/pdf/1501.01922v1,3,Theorem 2.1,bf45480e560b0e51c38ec00cd47d79d4b759fbd44447f0dcfbe673fa2a92ed97
+2002.01714,Tarcsay and Titkos,2020,https://arxiv.org/pdf/2002.01714v1,6,Corollary 2.3,39732bff8662c988ff27aa6c41df8776debcbf1bb8b67083829cd9217ef3931b
+1302.5535,"Faber, Liesen and Tichý",2013,https://arxiv.org/pdf/1302.5535v1,2,(1.4),f1ec3be34aba6ce202e342b91151f86649c6261e907a9946d4bfa8f2e3317e62
+1607.08488,Sain,2016,https://arxiv.org/pdf/1607.08488v1,3,Theorem 2.2,7e00d4bd8fb059a6e2e653358dacd3de4a29d86255730d6aaeb1d8996f45add8
+1810.04845,"Sain, Paul and Mal",2018,https://arxiv.org/pdf/1810.04845v1,3,Theorem 2.2,e264d7ee5a70e48034ec137071789fc6521ad93e34dd8d12380db7d6b1b55e3e
+2101.08407,Choi and Kim,2021,https://arxiv.org/pdf/2101.08407v1,4,Proposition 2.3,776bea2666cc9d3c670f636186c40fca4d824ac7494dfbbb5fc812a7a5f97497
+2407.13713,"Roy, Senapati and Sain",2024,https://arxiv.org/pdf/2407.13713v1,5,Theorem 2.6,2a7379206f7333226e8231a79f0b942ccebdf7ad96c747c7116309a29221837c
+1101.1775,Šístek et al.,2011,https://arxiv.org/pdf/1101.1775v3,12,numerical results,7336480c8dddefadd1a0d5b0464843d95650eee2672a94de5cbc7958131b0782
+1504.07085,"Šístek, Březina and Sousedík",2015,https://arxiv.org/pdf/1504.07085v1,17,8. Numerical results,7217a6549a0a3cbc87e68e6ad87730907f4477ace2a3c6161a8978d708833874
+1703.06494,Kůs and Šístek,2017,https://arxiv.org/pdf/1703.06494v1,25,5. Numerical results,548ff75711fd0e37d308149c0d5cdde269b3e20b5f5f041c2ba6c21ee4249cfb
+1704.07674,"Peng, Shu and Wang",2017,https://arxiv.org/pdf/1704.07674v1,15,Theorem 4.1,168654529dfb74ee76f51e9675fe2ac1c3451be6d774ebe506b3ead0da00f25c
+1708.03599,"Bertoluzza, Pennacchio and Prada",2017,https://arxiv.org/pdf/1708.03599v3,13,Corollary 4.3,fe85cb58b3b25a980dc5c80bca0fc08f1a72e3a1324d6ccf61299698fda0e46e
+2101.02959,"Huynh, Pavarino and Scacchi",2021,https://arxiv.org/pdf/2101.02959v2,10,Theorem 5.2,fe06794ec18fba9669abf542dc93b9c9b8471eefd64196ebe57c559b4f706eec
+2409.02860,"Bevilacqua, Klawonn and Lanser",2024,https://arxiv.org/pdf/2409.02860v1,6,Table 1,f7215b01ad2d7560bc54f8563a15557d219048d75da1f4823818fae90556007a
+2504.04859,"Chu, Pavarino and Zampini",2025,https://arxiv.org/pdf/2504.04859v1,17,Theorem 5.7,0baea8a6b2f588d6a72d8d1b3fc4a455dc33a544a2292d6c3f54f41cd009fd3d
+2506.11956,Badia et al.,2025,https://arxiv.org/pdf/2506.11956v2,13,Theorem 3.2,0b99c11f79cb10467deefe5f1dd39cfcc68d3777998e903f1c3f0ca81db74e6b
+2609.09541,"Antil, Kirk and Rakhimov",2026,https://arxiv.org/pdf/2609.09541v1,23,Theorem 4.1,7563ddf0a6d58a284c9b0d0d33bb809a3bab41ed581f81567f49170023aa7c43
+2612.29614,"Tu, Zeng and Zhang",2026,https://arxiv.org/pdf/2612.29614v1,12,Theorem 4.8,ebdfd47bee59806b02986c607a5485302368113b70cf6b19a8864e075be5d31a
+TR2005-862,Tu,2005,https://cs.nyu.edu/media/publications/TR2005-862.pdf,18,Theorem 5.2,751e10c55c1c089b88e0a08df6b9b66c2d7a0d5b49ff97355b23ade8a043ae8e
+TR2015-977,Beirão da Veiga et al.,2015,https://cs.nyu.edu/media/publications/TR2015-977.pdf,6,The deluxe averaging operator,d7e3ffe8c6097e88c11a681329c601d4f72c07ed9731b0ddb73426e4ec095714
+RICAM 2016-20,Pechstein and Dohrmann,2016,https://ricamwww.ricam.oeaw.ac.at/files/reports/16/rep16-20.pdf,46,Lemma 6.4,56f40edc93e2d55da54fdab441d52418316dee48d87e0b85bd956e9cd7ced7db
+RICAM 2016-20,Pechstein and Dohrmann,2016,https://ricamwww.ricam.oeaw.ac.at/files/reports/16/rep16-20.pdf,46,Corollary 6.5,56f40edc93e2d55da54fdab441d52418316dee48d87e0b85bd956e9cd7ced7db
+1706.03333,Furuichi,2017,https://arxiv.org/pdf/1706.03333v3,2,the Kantorovich constant,c2c9a89bc468d0ca6cbe5d66dc72179cc8902cc59cadb8b8c1378a590e740546
+1708.04547,"Moradi, Gümüş and Heydarbeygi",2017,https://arxiv.org/pdf/1708.04547v4,1,Theorem A,7887f30dd5f0f2d239ef3efff460833ec55347df7b5329bc90c304aff1562313
+2008.01722,Jambulapati et al.,2020,https://arxiv.org/pdf/2008.01722v2,9,Proposition 1,99c6f7c68fdd8a29e7df77001cb1599c4b758a0a8b7668edf0de5d587cef71d1
+2209.00809,Qu et al.,2022,https://arxiv.org/pdf/2209.00809v2,12,Theorem 2,036f571c1c15514398ec2724973a663ef34abf0d3eae74af784267c1bcc36cb6
+2312.15594,Gao et al.,2023,https://arxiv.org/pdf/2312.15594v2,4,Theorem 3.1,032180507ea8ea0a94e84053b916fe7beb2603e4be7ef5b2f308106d2c78618b
+2509.23439,Ghadimi et al.,2025,https://arxiv.org/pdf/2509.23439v3,10,Theorem 2.7,bfd7411a83befd6d8ea1fa3da8b0f2181bb8846a118b93089f1ba1e280daaadf

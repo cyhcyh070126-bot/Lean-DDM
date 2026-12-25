@@ -2,6 +2,8 @@
 
 [Vertex BDDC on reflected meshes](Mesh.md) · [Lean statements](DualPrimal.lean) · [Proof dependencies](Proofs.md) · [Plate pair](interfaces.pdf?raw=1) · [Exact calculations](check.py) · [Source comparison](#source-comparison)
 
+[Scalar and matrix averaging](Contrast.md) extends the proportional example to heterogeneous materials, an exact stationary jump and a lower bound on the performance of scalar rules using only diagonal blocks. [Source comparisons](ScalingSources.md) · [Vector plates](scaling.pdf?raw=1)
+
 The two preconditioned operators act on different spaces. For complementary projections, every real root other than one has the same algebraic multiplicity in both characteristic polynomials. At one the difference of the algebraic multiplicities is exactly the difference of the dimensions. This last equality determines which space can have the larger unit eigenspace.
 
 ## Setting

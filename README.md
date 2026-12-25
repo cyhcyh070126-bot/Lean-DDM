@@ -4,6 +4,8 @@
 
 Lean-DDM studies how interface data determine the accuracy and conditioning of domain decomposition methods. The [proofs](docs/Proofs.md) cover Schwarz iteration, discrete interface operators and error bounds for fields reconstructed from subdomain solves. The [numerical studies](#numerical-experiments) compare the reconstructed fields with global finite element (FE) solutions.
 
+**Which interface data matter?** Two subdomain pairs can have identical diagonal stiffness blocks and require different averaging weights. In a [four-variable example](#what-determines-the-best-bddc-weight), a rule using only those blocks incurs a worst-case condition number at least **16.50 times** the informed optimum at a conductance ratio of 64. The same blocks suffice to construct a matrix weight that attains the optimum on both systems.
+
 For nonoverlapping subdomains, the [vertex BDDC calculation](#vertex-bddc-under-mesh-refinement) gives an exact condition number on two reflected triangular meshes. With a coefficient ratio of 16, the condition number is **4.515625** under equal averaging and **1** under coefficient weighting at every resolution with at least two intervals per edge. A [separate spectral argument](#spectra-of-bddc-and-feti-dp) relates BDDC and FETI-DP through complementary projections.
 
 For overlapping subdomains, the [reconstruction criterion](#optimal-reconstruction-after-two-parallel-updates) determines where to join the local fields after two parallel exchanges. On a heterogeneous grid, allowing the cut to vary by row reduces the worst normalized error by **15.17%** relative to the best straight cut.
@@ -22,7 +24,7 @@ In a [Poisson test](#learned-and-exact-reactions-on-the-same-mesh) with a learne
     </picture>
   </a>
 </p>
-<p align="center"><em>Dependencies among 218 Lean modules. The dark path runs from Schur elimination to acceleration with previous interface updates. The 2,657 small points mark declarations with known source locations.</em></p>
+<p align="center"><em>Dependencies among 218 Lean modules. The dark path runs from Schur elimination to acceleration with previous interface updates. The 2,835 small points mark declarations with known source locations.</em></p>
 
 <p align="center">
   <a href="Visualization/proof-graph.html?raw=1"><strong>Interactive graph</strong></a> &nbsp;·&nbsp;
@@ -32,7 +34,7 @@ In a [Poisson test](#learned-and-exact-reactions-on-the-same-mesh) with a learne
   <a href="docs/FIGURES.md">All figures</a>
 </p>
 
-The [figure book](docs/FigureBook.pdf?raw=1) contains 71 plates with links to the underlying calculations. Plates 12–14 compare trace and field errors, plates 15–22 compare FE reconstructions, and plates 58–64 show optimal cuts on graded chains and nonlinear grids. Plates 65–66 test graph connectivity and interface spectra. Plates 67–71 follow vertex BDDC from element assembly to the error at each interface node.
+The [figure book](docs/FigureBook.pdf?raw=1) contains 78 plates with links to the underlying calculations. Plates 12–14 compare trace and field errors, plates 15–22 compare FE reconstructions, and plates 58–64 show optimal cuts on graded chains and nonlinear grids. Plates 65–66 test graph connectivity and interface spectra. Plates 67–71 follow vertex BDDC from element assembly to the error at each interface node. Plates 72–78 compare scalar and matrix weights on heterogeneous grids and grounded networks.
 
 <a id="the-model"></a>
 <a id="what-is-proved"></a>
@@ -255,6 +257,94 @@ Both subspaces have positive dimension when $n\ge 2$. The [exact spectral condit
 Panel (b) compares equal and coefficient weighting on the prescribed trace. Equal weighting gives a [maximum absolute error](References/Interfaces/Mesh.md#weight-resolution-and-nodal-error) of $495/256$ at heights $1/4$ and $3/4$, with opposite signs. The coefficient-weighted error vanishes at every node.
 
 [Derivation and sources](References/Interfaces/Mesh.md) · [Matrix calculations](References/Interfaces/mesh.py) · [Nodal values](References/Interfaces/correction.csv) · [Five vector figures](References/Interfaces/mesh.pdf?raw=1)
+
+## What determines the best BDDC weight?
+
+The [proportional calculation](#vertex-bddc-under-mesh-refinement) needs only a coefficient ratio. For heterogeneous materials the answer depends on whether the local Schur operators are available. Let $t$ weight the left trace and $1-t$ the right trace. We minimize the spectral condition number $\kappa(t)$ of the preconditioned interface operator.
+
+**A weight for a material class.** On the reflected triangular grids, allow each pair of corresponding triangles to have its own positive coefficients. If the left-to-right ratio lies in $[l,u]$ with $l>0$, the [unique minimax weight](References/Interfaces/DualPrimal.lean#L1542) and the two endpoint factors are
+
+```math
+\begin{aligned}
+t_{\mathrm{rob}}&=\frac{\sqrt{lu}}{1+\sqrt{lu}},\\[7pt]
+g(r,t)&=(1+r)\left(\frac{t^2}{r}+(1-t)^2\right).
+\end{aligned}
+```
+
+<p align="center">
+  <a href="References/Interfaces/envelope.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/envelope-mobile.svg">
+      <img src="References/Interfaces/envelope.svg" width="1080" alt="The two proportional endpoint spectra cross at two thirds. A different weight minimizes the measured condition number for each mixed grid.">
+    </picture>
+  </a>
+</p>
+
+**A sharp bound at every resolution.** The larger of $g(l,t)$ and $g(u,t)$ gives the worst condition number over all admissible left materials for any fixed right material. At $l=1/4$ and $u=16$ the two curves meet at $t=2/3$ with value $85/36$. The [seven mixed grids](References/Interfaces/contrast.csv) compare the same three choices of averaging rule. Each grid has its own material pattern.
+
+**A weight for one interface.** Let $A$ and $B$ be the full real symmetric positive definite trace forms. Write $A[d]=d^\top A d$. For each nonzero admissible jump $d$, minimize $A[x]+B[y]$ subject to $x-y=d$ and call this minimum $J_d$. The primal values in the pair must agree but may adjust during minimization. For any nonzero proper linear jump space $D$, the [single-jump theorem](References/Interfaces/DualPrimal.lean#L2283) gives
+
+```math
+\min_t\kappa(t)=
+\max_{0\ne d\in D}
+\frac{A[d]B[d]}{(A[d]+B[d])J_d}.
+```
+
+A maximizing jump $`d_*`$ gives the weight $`t_*=A[d_*]/(A[d_*]+B[d_*])`$. The [derivation](References/Interfaces/Contrast.md#the-spectral-problem) also bounds the loss from using another weight.
+
+<p align="center">
+  <a href="References/Interfaces/saddle.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/saddle-mobile.svg">
+      <img src="References/Interfaces/saddle.svg" width="1080" alt="The even and odd jump quotients cross with opposite slopes. The stationary combination has its minimum at the crossing.">
+    </picture>
+  </a>
+</p>
+
+**Two coincident worst modes.** A [single inclusion](References/Interfaces/Contrast.md#two-active-modes-on-a-p1-grid) touches the interface of two triangular meshes with three intervals per side. The optimal weights are 0.88747 and 0.67067. The even and odd modes have opposite slopes at the crossing. Their stationary combination attains the same value. In the soft inclusion case the condition number falls from **2.08696** at the robust weight to **1.02998** at the optimum for that pair. The [rational energies](References/Interfaces/parity.csv) determine the crossing without a parameter sweep.
+
+**What diagonal blocks omit.** Consider two grounded networks with four trace variables. They have the same dual and primal diagonal blocks on each side, but the [couplings between these blocks](References/Interfaces/Contrast.md#four-visible-blocks) differ. A rule that sees only the four blocks must select one common scalar. For conductance ratio $p\ge1$, the [sharp relative cost](References/Interfaces/Contrast.md#the-price-of-a-common-weight) of that restriction is
+
+```math
+\min_t\max_{i\in\{0,1\}}
+\frac{\kappa_i(t)}{\min_s\kappa_i(s)}
+=\frac{(p+1)^2}{4p}.
+```
+
+<p align="center">
+  <a href="References/Interfaces/price.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/price-mobile.svg">
+      <img src="References/Interfaces/price.svg" width="1080" alt="Two networks prefer opposite weights. The cost of a common weight grows with the conductance ratio.">
+    </picture>
+  </a>
+</p>
+
+**The cost of missing coupling data.** For $p=4$ the two networks prefer weights 0.2 and 0.8. Equal averaging minimizes the worse relative cost. The circles in panel (b) show [nine independent matrix tests](References/Interfaces/penalty.csv). The [formal counterexample](References/Interfaces/DualPrimal.lean#L2934) rules out any contrast-independent factor for scalar choices based only on those blocks. The primal constraints remain fixed.
+
+**What changes with a matrix weight?** Let $d=x-y$ be the jump and $A_D,B_D$ the two stiffness forms restricted to the jump space. Both rules return $x-w$. The [deluxe correction](References/Interfaces/Contrast.md#matrix-weights-on-the-same-data) solves a small system on that space.
+
+```math
+\begin{aligned}
+w_{\mathrm{scalar}}&=(1-t)d,\\[7pt]
+(A_D+B_D)w_{\mathrm{deluxe}}&=B_Dd.
+\end{aligned}
+```
+
+If the energy ratio on that space lies between $1/p$ and $p$, equal averaging costs at most $(p+1)^2/(4p)$ times the best matrix condition number. This [upper bound](References/Interfaces/DualPrimal.lean#L3286) holds for any nonzero proper jump space in finite dimensions. The two networks [attain the bound](References/Interfaces/DualPrimal.lean#L3314) for the best scalar rule using the four diagonal blocks. A [single matrix](References/Interfaces/DualPrimal.lean#L3356) uses just the two dual blocks and attains **65** on both networks at $p=64$.
+
+<p align="center">
+  <a href="References/Interfaces/deluxe.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/deluxe-mobile.svg">
+      <img src="References/Interfaces/deluxe.svg" width="1080" alt="Two traces yield a jump and a correction. As the hidden couplings change, the optimal scalar weight moves from 0.2 to 0.8 while the matrix correction remains fixed.">
+    </picture>
+  </a>
+</p>
+
+**Scalar and matrix corrections.** Panels (a) and (b) show which operator acts on the jump. In (c) and (d) the conductance ratio is four. Varying the [left coupling share](References/Interfaces/corrections.csv) changes only the off-diagonal entries. The optimal scalar and matrix condition numbers agree at both endpoints. At equal coupling they are **1.66015625** and **1.0625**. Panel (d) reports the ratio to the matrix value at the same share.
+
+[Seven figures and derivations](References/Interfaces/Contrast.md) · [Vector PDF](References/Interfaces/scaling.pdf?raw=1) · [Source comparisons](References/Interfaces/ScalingSources.md)
 
 ## Spectra of BDDC and FETI-DP
 
@@ -852,13 +942,13 @@ The [coverage review](docs/Coverage.md) separates the statements checked in Lean
 
 The [classical theory](References/Classical.md) begins with [Schwarz's alternating construction (1870)](https://www.e-rara.ch/download/pdf/29398852.pdf#page=11). [Lions (1988)](https://www.ddm.org/DD01/On_the_Schwarz_Alternating_Method._I.pdf#page=5) relates boundary exchange to orthogonal projections. The subspace proofs draw on [Xu (1992)](https://www.cs.jhu.edu/~misha/ReadingSeminar/Papers/Xu1992.pdf#page=7) and [Xu and Zikatanov (2002)](https://geodesic.mathdoc.fr/articles/10.1090/S0894-0347-02-00398-3/). The interface formulation follows the block elimination approach in [Toselli and Widlund (2005)](https://link.springer.com/book/10.1007/b137868).
 
-The [literature survey](docs/LiteratureSurvey.md) and [passage comparisons](References/ClaimAudit.md) distinguish the hypotheses in each source from those used in Lean.
+The [literature survey](docs/LiteratureSurvey.md) and [passage comparisons](References/ClaimAudit.md) distinguish the hypotheses in each source from those used in Lean. The [scalar averaging study](References/Interfaces/ScalingSources.md) compares 48 passages from 42 PDFs, including the adaptive face eigenproblem and the real matrix orthogonality criterion.
 
-The [joint graph](Visualization/README.md#reading-the-graph) contains 6,017 declarations in 218 modules, including [24 root modules](docs/Foundations.md#root-modules). Its 24,774 direct references between distinct declarations give 752 directed pairs of distinct modules. Of the [2,657 source locations](Visualization/README.md#counting-the-theorem-points), 2,643 are explicit theorem declarations, 13 are projections of proof fields and one is an instance.
+The [joint graph](Visualization/README.md#reading-the-graph) contains 6,498 declarations in 218 modules, including [24 root modules](docs/Foundations.md#root-modules). Its 27,565 direct references between distinct declarations give 752 directed pairs of distinct modules. Of the [2,835 source locations](Visualization/README.md#counting-the-theorem-points), 2,821 are explicit theorem declarations, 13 are projections of proof fields and one is an instance.
 
-The [full explorer](Visualization/explorer.html?raw=1) distinguishes references in types from references in proofs. The [22 step-by-step proofs](docs/Foundations.md) and [90 proof paths](Supplements/Atlas/Paths.md) give shorter routes through the graph.
+The [full explorer](Visualization/explorer.html?raw=1) distinguishes references in types from references in proofs. The [30 step-by-step proofs](docs/Foundations.md) and [90 proof paths](Supplements/Atlas/Paths.md) give shorter routes through the graph.
 
-The [companion index](References/ProofIndex.md#how-to-read-the-evidence) classifies 167 theorems by their relation to the literature. Together with [71 results on grounded patches and column cuts](References/Columns/Proofs.md) and [70 on projections and vertex BDDC](References/Interfaces/Proofs.md), these give 308 entries in the companion search.
+The [companion index](References/ProofIndex.md#how-to-read-the-evidence) classifies 167 theorems by their relation to the literature. Together with [71 results on grounded patches and column cuts](References/Columns/Proofs.md) and [248 on projections and vertex BDDC](References/Interfaces/Proofs.md), these give 486 entries in the companion search.
 
 The [edition notes](docs/LiteratureSurvey.md#editions-and-online-access) document source versions and access limits. The [historical cross-check](References/Archive/README.md) records gaps in the bibliography. The [theory guide](docs/ROADMAP.md) identifies the geometric and algebraic assumptions for each application.
 
@@ -901,6 +991,8 @@ python -m pip install sympy==1.14.0 mpmath==1.3.0
 python References/check_chain.py
 python References/Interfaces/check.py
 python References/Interfaces/mesh.py
+python References/Interfaces/scaling.py
+python References/Interfaces/check_scaling.py
 python Experiments/ReactionBounds/study.py
 python Experiments/ReactionBounds/stress.py
 python Visualization/catalogue.py

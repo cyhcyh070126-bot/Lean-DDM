@@ -2,6 +2,8 @@
 
 [Home](../README.md) · [Figure index](FIGURES.md) · [Methods and numerical results](Results.md) · [Proof coverage](ScientificReview.md)
 
+The [seven BDDC plates](../References/Interfaces/scaling.pdf?raw=1) use 21 grid pairs, two exact inclusion calculations, 81 conductances, nine pairs of networks and 81 coupling shares. Run `python References/Interfaces/check_scaling.py --plates` to check the file digests, 5,050 SVG samples, cell assignments, numeric records, embedded Times and STIX fonts and panel alignment. The [matrix experiment](../References/Interfaces/scaling.py) independently checks peak and unit eigenvalues.
+
 ## Interface and iteration examples
 
 The [nine paired plates](../References/Figures/README.md) use fourteen CSV tables. The [checker](../References/Figures/check.py) compares the mathematical values, axes, highlighted points, font families and coordinates in the SVGs and the PDF. The [proof diagram checker](../References/Figures/branch.py) verifies 21 direct references in the weighted Schwarz diagram and another 21 in the [optimal cut diagram](../References/Figures/cut_proof.svg). The numerical checker also verifies the real crossing in both panels against the exported SVG and PDF coordinates. It excludes inferred and transitive links unless a proof uses the input directly.

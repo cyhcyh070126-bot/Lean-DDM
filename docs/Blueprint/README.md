@@ -1,5 +1,7 @@
 # Mathematical blueprints
 
+[Scalar BDDC averaging](Contrast.md) derives the spectral reduction, the stationary jump and two examples of hidden primal coupling. The [source comparison](../../References/Interfaces/ScalingSources.md) separates the abstract precedents from the scalar information problem.
+
 The [theorem index](../../References/ClassicIndex.md) links each statement to its Lean hypotheses. The [verification map](../../Verification/formalization.json) groups the classical results by source. We abbreviate domain decomposition methods as DDM, Dirichlet–Neumann as D–N and neural operator as NO.
 
 [From published formulas to the interface proofs](Origins.md) compares the two relaxation conventions, the scalar mode optimum and the Robin symbol. It traces the proof steps for 76 core lemmas, including exact examples and a residual test.

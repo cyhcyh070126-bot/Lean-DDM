@@ -1,5 +1,11 @@
 # Testing conjectures in domain decomposition
 
+## Information loss in scalar averaging
+
+The [counterexample](../References/Interfaces/DualPrimal.lean#L2934) quantifies the cost of hiding two off-diagonal blocks. The scalar rule may be nonlinear and need not be continuous. Its inputs are identical on the two systems. For each $p\ge1$ the minimax relative factor is $(p+1)^2/(4p)$. The [comparison with prior work](../References/Interfaces/ScalingSources.md) identifies known matrix and projection results. The exact family is recorded here as a research result without a claim of historical priority.
+
+Two distinct limitations can be measured with the same [four-dimensional model](../References/Interfaces/Contrast.md#matrix-weights-on-the-same-data). On the two endpoint problems a scalar selected with full information matches the matrix optimum, but no common scalar does so when $p>1$. At equal coupling and $p=4$ the sweep gives a ratio of $25/16$ even for the best informed scalar. The [matrix rule](../References/Interfaces/DualPrimal.lean#L3356) stays fixed. The endpoint comparison is formal. The midpoint in this sweep is a numerical observation.
+
 A candidate theorem needs an explicit class of operators, a norm and an order of quantifiers. Small matrices test the quantifiers cheaply. Floating subdomains expose missing constraints, and nonnormal operators separate transient amplification from asymptotic decay. A small perturbation with a large derivative tests whether the argument needs derivative control.
 
 An unsuccessful proof search leaves the statement open. A counterexample must satisfy the hypotheses, just as a completed proof must cover the proposed algorithm. The record for each conjecture includes the statement, any changes to the hypotheses, the Lean result and its relation to prior work.

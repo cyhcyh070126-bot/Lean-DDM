@@ -66,6 +66,15 @@ for stem in ("increments", "parallel", "newton", "sampling", "unpaired"):
     two("Figures", stem, 357.12)
 for stem, height in (("refinement", 452.16), ("correction", 421.2), ("weight_detail", 428.4)):
     two("Interfaces", stem, height)
+for stem in ("envelope", "conductance", "price"):
+    two("Interfaces", stem, 357.12)
+two("Interfaces", "patches", 342.72, 285, [(242, 285, 380, 56, 1)])
+two("Interfaces", "saddle", 403.2, 357, [(228, 357, 408, 46, 1)])
+LAYOUT[ROOT / "References/Interfaces/deluxe.svg"] = ((864,561.6), (432,1118), [
+    (0,0,432,218,0,0,1), (432,0,432,218,0,225,1),
+    (0,219,432,300,0,452,1), (432,219,432,300,0,756,1),
+    (198,520,468,41,.72,1066,.92)])
+two("Interfaces", "blocks", 296.64, 246, [(248, 246, 368, 50, 1)])
 for stem, left, split, right in (("weighted", 138, 505, 761),
                                   ("retained", 139, 548, 727),
                                   ("cuts", 104, 373, 760),

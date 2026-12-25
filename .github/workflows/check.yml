@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - '**.lean'
+      - 'References/Interfaces/**'
       - 'References/check_field.py'
       - 'References/check_schur.py'
       - 'References/check_newton.py'
@@ -75,6 +76,7 @@ jobs:
         run: |
           "$RUNNER_TEMP/trace/bin/python" -m pip install --only-binary=:all: sympy==1.14.0 mpmath==1.3.0
           "$RUNNER_TEMP/trace/bin/python" References/check_chain.py
+          "$RUNNER_TEMP/trace/bin/python" References/Interfaces/scaling.py
           "$RUNNER_TEMP/trace/bin/python" Verification/check_mechanics.py
   kernel:
     runs-on: ubuntu-latest

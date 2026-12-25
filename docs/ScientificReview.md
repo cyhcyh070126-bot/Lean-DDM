@@ -1,5 +1,11 @@
 # Scientific review of Lean-DDM
 
+## Testing the information available to the averaging rule
+
+A [three-coordinate network](../References/Interfaces/Contrast.md#one-hidden-link) falsifies the assertion that the two principal dual blocks determine the optimal scalar. A [pair of four-coordinate systems](../References/Interfaces/Contrast.md#four-visible-blocks) also keeps both primal blocks fixed. The independent implementation compares full preconditioned eigenvalues with jump quotients, including at the individual and common optima. The [upper bound](../References/Interfaces/DualPrimal.lean#L3286) allows an informed matrix competitor, and the [matching lower bound](../References/Interfaces/DualPrimal.lean#L3314) already holds with informed scalars. The factor compares spectral condition numbers for a fixed primal space. Translating it into a wall-clock speedup, a GMRES bound or a statement about matrix-valued deluxe scaling would require additional evidence.
+
+The single-jump characterization has an [operator orthogonality precedent](../References/Interfaces/ScalingSources.md#one-active-direction). The two-network lower bound answers a different question about data access. Its Lean proof and its historical priority are separate matters.
+
 ## Two ways a comparison can fail
 
 A spectral rate depends on the [unit of iteration](../References/TwoPass.md). The four-point Poisson witness rules out using the paired norm product as a general bound per parallel RAS update. The proof of the paired estimate remains valid. The [Newton test](../References/RestrictedNewton.md) shows why small relative residuals of the linear solves alone cannot imply equality of full and reduced corrections. These are mathematical tests under explicit assumptions. Neither measures the runtime of a particular code.

@@ -27,7 +27,7 @@ TOPICS = {
     "ReactionForms": ("Positive forms for reaction measurements", "DDM.Probes.Pos.cauchy"),
     "HybridNewton": ("Local nonlinear corrections", "DDM.HybridNewton.correction"),
     "Ref.WeightedRows": ("Positive comparison weights", "WeightedRows.scaling"),
-    "Ref.DualPrimal": ("Complementary energy projections", "DualPrimal.primal_dual"),
+    "Ref.DualPrimal": ("BDDC weights and primal coupling", "DualPrimal.spectral_obstruction"),
     "Ref.ColumnCut": ("Optimal cuts on nonlinear grids", "ColumnCut.grounded_cut"),
     "Ref.OptimalCut": ("Optimal cut for a pair of parallel updates", "OptimalCut.optimal"),
     "Ref.TwoPass": ("Parallel interface products", "TwoPass.radius"),

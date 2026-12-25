@@ -1,5 +1,9 @@
 # A guide to the domain decomposition results
 
+## Interface weights and coarse constraints
+
+The [two-subdomain spectral reduction](../References/Interfaces/Contrast.md) now identifies both the optimal scalar and the loss of discarding the dual–primal couplings. Two extensions require different arguments. On geometric meshes, one needs trace estimates controlling the coupling blocks or a mesh family realizing a large loss. With several independent weights, stationarity becomes a system of equations. The intermediate value proof for a single active direction uses one parameter. A useful test is whether a mixture of active jumps is necessary for several weights.
+
 The [scope tables](Coverage.md) associate each estimate with the assumptions on the subdomain solves. The [proof graph](Foundations.md) follows dependencies between declarations. The sections below connect these two views.
 
 ## From local equilibrium to an interface equation
