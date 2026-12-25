@@ -228,8 +228,8 @@ Let the first two trace coordinates be dual and the third primal. Use the symmet
 
 ```math
 B=\begin{pmatrix}
-1/2&1/4&1\\
-1/4&1/2&1\\
+1/2&1/4&1\\[4pt]
+1/4&1/2&1\\[4pt]
 1&1&14
 \end{pmatrix}.
 ```

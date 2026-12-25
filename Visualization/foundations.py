@@ -328,6 +328,19 @@ ROUTES = [
          "An individual minimum wins when its channel is still dominant there."),
         ("DualPrimal.optimal_links", "Minimize the condition number", "t = t(q,r)",
          "The three cases give a unique optimal scalar among all real weights.")]),
+    ("BDDC · A pair of diagonal weights", [
+        ("DualPrimal.jointMin_split", "Eliminate three trace variables", "J + three squares",
+         "Keep the common primal coordinate free while minimizing the energy of a fixed jump."),
+        ("DualPrimal.diagCost_formula", "Use two real weights", "W = diag(s,t)",
+         "Write the complementary cost as a baseline plus two squared errors."),
+        ("DualPrimal.mix_identity", "Mix two test directions", "3 Q(1,1) + Q(1,−1)",
+         "The linear terms in both weight deviations cancel at the ratio three to one."),
+        ("DualPrimal.mix_lower", "Bound every fixed pair", "c ≥ 7/4",
+         "The two tests force a quadratic penalty away from the common center."),
+        ("DualPrimal.fixed_pair_minimum", "Attain the minimum", "s = t = 5/8",
+         "This pair gives the same quotient on every nonzero jump and is the unique minimizer."),
+        ("DualPrimal.two_weight_gap", "Reverse the order", "28/17 < 7/4",
+         "Choosing two weights after observing a single real jump gives a strictly smaller worst value.")]),
 ]
 
 

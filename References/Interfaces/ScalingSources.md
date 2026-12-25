@@ -97,10 +97,32 @@ The [matrix comparison](Contrast.md#matrix-weights-on-the-same-data) uses a know
 | [Gao et al. (2023), Theorem 3.1](https://arxiv.org/pdf/2312.15594v2#page=4) | Optimization in a prescribed subspace compares the outcome with its generating choices. Here the competitor can use every linear correction on the jump space. |
 | [Ghadimi et al. (2025), Theorem 2.7](https://arxiv.org/pdf/2509.23439v3#page=10) | The gradient formula uses simple extreme eigenpairs. The scalar saddle argument in this study allows a repeated largest eigenvalue. |
 
+## More than one test direction
+
+| Source | Relation to the two-weight problem |
+|---|---|
+| [Andruchow et al. (2011), Theorem 2](https://arxiv.org/pdf/1104.3841v1#page=2) | A positive semidefinite witness characterizes minimum operator norm for a Hermitian matrix under real diagonal perturbations. The weighted trace quotient here gives a different subspace after changing the domain norm. |
+| [Grover (2017), Theorem 1](https://arxiv.org/pdf/1705.07288v1#page=2) | Orthogonality to a matrix subspace admits a density matrix supported on the top singular space. The theorem concerns complex matrices and allows real or complex subspaces. The [two-weight calculation](Contrast.md#two-diagonal-weights) uses real jumps only. |
+| [Faber, Liesen and Tichý (2013), Theorem 5.1](https://arxiv.org/pdf/1302.5535v1#page=13) | For real nonsingular matrices and polynomial degrees in their stated range, the ideal and worst-case GMRES values agree exactly in the saddle-point case. This is an analogy about quantifiers. |
+| [Mal and Paul (2019), Corollary 2.5](https://arxiv.org/pdf/1912.03635v1#page=3) | A convex combination of norm-attaining tests can certify orthogonality to a finite-dimensional operator subspace. The real Hilbert spaces of jumps and residuals here satisfy the hypotheses. Normalize the residual map to unit norm first. |
+
+Equip the real jump plane with the inner product induced by $J$. In the product of the two trace spaces use the norm squared $A[u]+B[v]$. The map and its admissible perturbations are
+
+```math
+\begin{aligned}
+T_Wd&=(Wd,Wd-d),\\[7pt]
+L_Hd&=(Hd,Hd),
+\end{aligned}
+```
+
+where $H$ ranges over real diagonal maps on the jump plane. The squared operator norm of $T_W$ is the worst quotient. At the optimum, dividing this map by $\sqrt{7/4}$ gives a unit operator. The two tests attain its norm after normalizing each jump in the $J$ norm. The linear terms of the weighted sum vanish for every $L_H$. Since $J(1,1)=13/56$ and $J(1,-1)=21/56$, coefficients three and one on the energy inequalities become convex weights $13/20$ and $7/20$ on the two normalized tests. This gives the setting of Mal and Paul.
+
+The explicit real trace forms and the strict gap are checked directly in Lean. The operator comparison explains where a mixture of tests enters the proof. We make no priority claim for the example or for the need to combine tests.
+
 ## Scope of the comparison
 
 The four-coordinate example fixes the primal space, leaves both diagonal blocks of each subdomain visible and varies the off-diagonal couplings. The loss is relative to the best scalar for each system. This comparison differs from lower bounds for a prescribed coefficient rule, minimization over matrix scalings, or enrichment of the coarse space. The comparisons above establish relevant precedents. The sharp comparison with scalar and matrix benchmarks is a result of this development. The search does not establish its priority.
 
-The 48 linked locations in the tables come from 42 PDFs. Links use one-based PDF page numbers. For arXiv, the parenthesized year records the first posting, except for the January 2008 revision of the multispace paper. The full version is in each URL. The Li and Widlund report carries a January 2005 title-page date and the identifier TR2004-857. The three historical publisher links in the text serve as bibliographic pointers. The report and journal version of the same work count as one study.
+The 52 linked locations in the tables come from 45 PDFs. Links use one-based PDF page numbers. For arXiv, the parenthesized year records the first posting, except for the January 2008 revision of the multispace paper. The full version is in each URL. The Li and Widlund report carries a January 2005 title-page date and the identifier TR2004-857. The three historical publisher links in the text serve as bibliographic pointers. The report and journal version of the same work count as one study.
 
 Run `python References/Interfaces/check_scaling.py` to compare the links, digests and data tables. The optional `--pdf-dir` argument accepts a directory of the recorded editions, with any filenames. The checker locates each PDF by SHA-256 and verifies its page marker. A match identifies the passage. Interpreting it requires reading the hypotheses.

@@ -2,7 +2,7 @@
 
 [The model](../README.md#the-model) · [3D explorer](../Visualization/explorer.html?raw=1) · [Historical sources](../References/Classical.md) · [More proof paths](../Supplements/Atlas/Paths.md)
 
-## 33 routes through the proofs
+## 34 routes through the proofs
 
 In the downloaded explorer, choose **Follow a proof** and use the numbered steps. Each step after the first uses the preceding declaration in its Lean body. Other hypotheses and dependencies still enter at every step. The links below open the actual source lines.
 
@@ -318,6 +318,17 @@ In the downloaded explorer, choose **Follow a proof** and use the numbered steps
 | 4 | [`DualPrimal.unique_link_choice`](../References/Interfaces/DualPrimal.lean#L3853) | **Include both outer cases.** p²V ≤ U or p²U ≤ V<br>An individual minimum wins when its channel is still dominant there. |
 | 5 | [`DualPrimal.optimal_links`](../References/Interfaces/DualPrimal.lean#L3866) | **Minimize the condition number.** t = t(q,r)<br>The three cases give a unique optimal scalar among all real weights. |
 
+### 34. BDDC · A pair of diagonal weights
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.jointMin_split`](../References/Interfaces/DualPrimal.lean#L3912) | **Eliminate three trace variables.** J + three squares<br>Keep the common primal coordinate free while minimizing the energy of a fixed jump. |
+| 2 | [`DualPrimal.diagCost_formula`](../References/Interfaces/DualPrimal.lean#L3928) | **Use two real weights.** W = diag(s,t)<br>Write the complementary cost as a baseline plus two squared errors. |
+| 3 | [`DualPrimal.mix_identity`](../References/Interfaces/DualPrimal.lean#L3947) | **Mix two test directions.** 3 Q(1,1) + Q(1,−1)<br>The linear terms in both weight deviations cancel at the ratio three to one. |
+| 4 | [`DualPrimal.mix_lower`](../References/Interfaces/DualPrimal.lean#L3953) | **Bound every fixed pair.** c ≥ 7/4<br>The two tests force a quadratic penalty away from the common center. |
+| 5 | [`DualPrimal.fixed_pair_minimum`](../References/Interfaces/DualPrimal.lean#L3960) | **Attain the minimum.** s = t = 5/8<br>This pair gives the same quotient on every nonzero jump and is the unique minimizer. |
+| 6 | [`DualPrimal.two_weight_gap`](../References/Interfaces/DualPrimal.lean#L4005) | **Reverse the order.** 28/17 < 7/4<br>Choosing two weights after observing a single real jump gives a strictly smaller worst value. |
+
 ## Root modules
 
 The combined export has 24 modules with no incoming reference from a different project module. Both declaration types and proof bodies count. Imports alone do not create an edge. For example, `DDM.Maximum` imports `DDM.Poisson`, but its exported declarations do not refer to any declaration in that module.
@@ -342,7 +353,7 @@ A root may use Mathlib, Lean primitives and earlier results within the same file
 | `ReactionForms` | Positive forms for reaction measurements | [`DDM.Probes.Pos.cauchy`](../Supplements/Probes/ReactionForms.lean#L56) | 15 | 37 |
 | `HybridNewton` | Local nonlinear corrections | [`DDM.HybridNewton.correction`](../Supplements/SolverBridge/HybridNewton.lean#L29) | 8 | 0 |
 | `Ref.WeightedRows` | Positive comparison weights | [`WeightedRows.scaling`](../References/WeightedRows.lean#L38) | 4 | 5 |
-| `Ref.DualPrimal` | BDDC weights and primal coupling | [`DualPrimal.spectral_obstruction`](../References/Interfaces/DualPrimal.lean#L2934) | 285 | 0 |
+| `Ref.DualPrimal` | BDDC weights and primal coupling | [`DualPrimal.spectral_obstruction`](../References/Interfaces/DualPrimal.lean#L2934) | 297 | 0 |
 | `Ref.ColumnCut` | Optimal cuts on nonlinear grids | [`ColumnCut.grounded_cut`](../References/Columns/ColumnCut.lean#L443) | 71 | 0 |
 | `Ref.OptimalCut` | Optimal cut for a pair of parallel updates | [`OptimalCut.optimal`](../References/OptimalCut.lean#L212) | 23 | 0 |
 | `Ref.TwoPass` | Parallel interface products | [`TwoPass.radius`](../References/TwoPass.lean#L56) | 8 | 1 |

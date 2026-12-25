@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Figure index](FIGURES.md) · [Methods and numerical results](Results.md) · [Proof coverage](ScientificReview.md)
 
-The [seven BDDC plates](../References/Interfaces/scaling.pdf?raw=1) use 21 grid pairs, two exact inclusion calculations, 81 conductances, nine pairs of networks and 81 coupling shares. Run `python References/Interfaces/check_scaling.py --plates` to check the file digests, 5,050 SVG samples, cell assignments, numeric records, embedded Times and STIX fonts and panel alignment. The [matrix experiment](../References/Interfaces/scaling.py) independently checks peak and unit eigenvalues.
+The [nine BDDC plates](../References/Interfaces/scaling.pdf?raw=1) use 21 grid pairs, two exact inclusion calculations, 81 conductances, nine pairs of networks, 81 coupling shares and 1,681 pairs of independent couplings. The last plate checks two diagonal weights on 1,681 pairs and 181 jump angles, including both axis directions. Run `python References/Interfaces/check_scaling.py --plates` to check the file digests, 5,602 SVG samples, cell assignments, numeric records, embedded Times and STIX fonts and panel alignment. The [matrix experiment](../References/Interfaces/scaling.py) independently checks peak and unit eigenvalues.
 
 ## Interface and iteration examples
 

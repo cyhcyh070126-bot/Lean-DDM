@@ -16,6 +16,7 @@
 | SPD completions of dual blocks with diagonal entries $(p,1)$ and $(1,p)$ on a four-dimensional trace space, $p\ge1$ | The condition number of equal averaging divided by the deluxe value is exactly $(p+1)^2/(4p)$ for every completion. | [Reciprocal modes](../References/Interfaces/DualPrimal.lean#L3482) and [completions](../References/Interfaces/DualPrimal.lean#L3529) |
 | Two grounded branches with independent strengths $0\le q,r\le p$ | The condition number is the larger of two scaled quadratics. The unique optimal scalar is one of the individual minima or their interior crossing. | [Spectrum](../References/Interfaces/DualPrimal.lean#L3685) and [optimal scalar](../References/Interfaces/DualPrimal.lean#L3866) |
 | Equal strengths in this family | The best informed scalar costs $(p+1)^2/(4p)$ times the matrix optimum. | [Sharp gap](../References/Interfaces/DualPrimal.lean#L3721) and [rational example](../References/Interfaces/DualPrimal.lean#L3730) |
+| The two specified three-coordinate SPD forms, one primal coordinate and arbitrary real diagonal corrections | One pair for all jumps gives $7/4$ uniquely at $(5/8,5/8)$. A pair chosen for each real jump gives worst value $28/17$. | [Elimination](../References/Interfaces/DualPrimal.lean#L3918), [uniqueness](../References/Interfaces/DualPrimal.lean#L3960) and [strict gap](../References/Interfaces/DualPrimal.lean#L4005) |
 
 ## A vertex preconditioner on reflected grids
 

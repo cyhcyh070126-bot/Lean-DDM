@@ -343,6 +343,40 @@ def dense_checks():
                 assert pair.matrix_peak(F) >= best-1e-9
 
 
+def diagonal_study():
+    # Check 1,681 matrices and two one-dimensional slices.
+    B = np.array([[.5,.25,1.],[.25,.5,1.],[1.,1.,14.]])
+    A = np.diag([1.,1.,28.])-B
+    assert all(eigvalsh(M)[0] > 0 for M in [A,B])
+    pair = Pair(A,B,[0,1])
+    check(pair.j, np.array([[17.,-4.],[-4.,17.]])/112)
+    for s in np.linspace(0.,1.,41):
+        for t in np.linspace(0.,1.,41):
+            k = pair.matrix_peak(np.diag([s,t]))
+            floor = 1.75 + 56/15*((s-.625)**2+(t-.625)**2)
+            assert k >= floor-1e-10
+            if s == t == .625:
+                check(k, 1.75)
+    for i in range(181):
+        s = .49+.27*i/180
+        same = (3/16+(s-.75)**2)*112/13
+        opposite = (3/16+(s-.25)**2)*112/21
+        peak = pair.matrix_peak(s*np.eye(2))
+        check(peak, max(same,opposite))
+        theta = np.deg2rad(i)
+        d = np.array([np.cos(theta),np.sin(theta)])
+        axis = i % 90 == 0
+        if axis:
+            d = np.rint(d)
+        # For a zero component the feasible image lies on a coordinate axis.
+        w = np.where(d == 0, 0., pair.b@d)
+        val = (w@pair.a@w+(w-d)@pair.b@(w-d))/(d@pair.j@d)
+        limit = 21/(17-4*np.sin(2*theta))
+        check(val, 28/17 if axis else limit)
+        assert val <= 28/17+1e-10
+        yield s,same,opposite,peak,i,val,limit
+
+
 def encode(header, rows):
     stream = io.StringIO()
     writer = csv.writer(stream, lineterminator="\n")
@@ -365,6 +399,7 @@ def tables():
         "contrast": encode("field n optimal_weight optimum robust equal", tested_grids()),
         "patches": encode("patch optimal_weight optimum robust compressed_weight compressed odd_amplitude", tests),
         "parity": encode("patch mode left_energy right_energy parallel_energy", modes_exact),
+        "gap": encode("weight same opposite peak angle directional limit", diagonal_study()),
         "links": encode("left right left_weight deluxe scalar relative", independent_links()),
         "corrections": encode("share left_weight deluxe scalar equal relative", matrix_checks()),
         "penalty": encode("contrast equal informed ratio", network_checks()),
@@ -378,6 +413,7 @@ def verify(write=False):
             dest.write_bytes(data.encode())
         assert dest.read_text(encoding="utf8") == data, name
     print("21 coefficient pairs, two exact crossing tests, 81 conductances and nine twin pairs passed.")
+    print("1,681 diagonal pairs and 181 directional tests passed.")
     print("1,681 link pairs, 81 coupling shares and 64 dense pairs with 192 matrix competitors passed.")
 
 

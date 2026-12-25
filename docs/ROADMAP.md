@@ -2,7 +2,7 @@
 
 ## Interface weights and coarse constraints
 
-The [two-subdomain spectral reduction](../References/Interfaces/Contrast.md) now identifies both the optimal scalar and the loss of discarding the dual–primal couplings. Two extensions require different arguments. On geometric meshes, one needs trace estimates controlling the coupling blocks or a mesh family realizing a large loss. With several independent weights, stationarity becomes a system of equations. The intermediate value proof for a single active direction uses one parameter. A useful test is whether a mixture of active jumps is necessary for several weights.
+The [two-subdomain spectral reduction](../References/Interfaces/Contrast.md) now identifies both the optimal scalar and the loss of discarding the dual–primal couplings. Two directions follow from this comparison. On geometric meshes, one needs trace estimates controlling the coupling blocks or a mesh family realizing a large loss. With several independent weights, stationarity becomes a system of equations. The intermediate value proof for a single active direction uses one parameter. The [two-weight example](../References/Interfaces/Contrast.md#two-diagonal-weights) requires two real directions. The next issue is how many directions suffice for a larger correction space and whether that number is sharp for geometric meshes.
 
 The [scope tables](Coverage.md) associate each estimate with the assumptions on the subdomain solves. The [proof graph](Foundations.md) follows dependencies between declarations. The sections below connect these two views.
 

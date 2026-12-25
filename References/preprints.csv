@@ -12,6 +12,7 @@ arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versio
 1007.1852,https://arxiv.org/abs/1007.1852,2010-07-12,A Generalized Sampling Theorem for Stable Reconstructions in Arbitrary Bases,"Adcock, Ben | Hansen, Anders C.",v1 v2,v2,0,1,2026-12-23
 1008.0562,https://arxiv.org/abs/1008.0562,2010-08-03,Discrete maximum principle and a Delaunay-type mesh condition for linear finite element approximations of two-dimensional anisotropic diffusion problems,"Huang, Weizhang",v1,,1,0,2026-12-23
 1101.1775,https://arxiv.org/abs/1101.1775,2011-01-10,Application of the parallel BDDC preconditioner to the Stokes flow,"Šístek, Jakub | Sousedík, Bedřich | Burda, Pavel | Mandel, Jan | Novotný, Jaroslav",v1 v2 v3,v3,0,1,2026-12-25
+1104.3841,https://arxiv.org/abs/1104.3841,2011-04-19,A characterization of Hermitian matrices with variable diagonal and smallest operator norm,"Andruchow, Esteban | Larotonda, Gabriel | Recht, Lázaro | Varela, Alejandro",v1,v1,0,1,2026-12-25
 1105.4101,https://arxiv.org/abs/1105.4101,2011-05-20,Functional A Posteriori Error Estimates for Elliptic Problems in Exterior Domains,"Pauly, Dirk | Repin, Sergey",v1,,1,0,2026-12-23
 1208.4209,https://arxiv.org/abs/1208.4209,2012-08-21,Non-overlapping domain decomposition methods in structural mechanics,"Gosselet, Pierre | Rey, Christian",v1,,5,0,2026-12-23
 1208.6385,https://arxiv.org/abs/1208.6385,2012-08-31,Fast estimation of discretization error for FE problems solved by domain decomposition,"Parret-Fréaud, Augustin | Rey, Christian | Gosselet, Pierre | Feyel, Frédéric",v1,,3,0,2026-12-23
@@ -19,7 +20,7 @@ arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versio
 1212.0834,https://arxiv.org/abs/1212.0834,2012-12-04,Nonlinear elliptic Partial Differential Equations and p-harmonic functions on graphs,"Manfredi, Juan J. | Oberman, Adam M. | Svirodov, Alex P.",v1 v2,,2,0,2026-12-23
 1212.3660,https://arxiv.org/abs/1212.3660,2012-12-15,A Flexible Krylov Solver for Shifted Systems with Application to Oscillatory Hydraulic Tomography,"Saibaba, Arvind K. | Bakhos, Tania | Kitanidis, Peter K.",v1 v2,v2,0,1,2026-12-23
 1301.2831,https://arxiv.org/abs/1301.2831,2013-01-13,"Beyond consistent reconstructions: optimality and sharp bounds for generalized sampling, and application to the uniform resampling problem","Adcock, Ben | Hansen, Anders C. | Poon, Clarice",v1,v1,0,2,2026-12-23
-1302.5535,https://arxiv.org/abs/1302.5535,2013-02-22,Characterization of worst-case GMRES,"Faber, Vance | Liesen, Jörg | Tichý, Petr",v1,v1,0,1,2026-12-25
+1302.5535,https://arxiv.org/abs/1302.5535,2013-02-22,Characterization of worst-case GMRES,"Faber, Vance | Liesen, Jörg | Tichý, Petr",v1,v1,0,2,2026-12-25
 1309.7766,https://arxiv.org/abs/1309.7766,2013-09-30,Termination criteria for inexact fixed point methods,"Birken, Philipp",v1 v2,v2,0,3,2026-12-23
 1311.6402,https://arxiv.org/abs/1311.6402,2013-11-25,Robust Least Squares Methods Under Bounded Data Uncertainties,"Vanli, N. Denizcan | Donmez, Mehmet A. | Kozat, Suleyman S.",v1 v2,,1,0,2026-12-23
 1312.4505,https://arxiv.org/abs/1312.4505,2013-12-16,A strict error bound with separated contributions of the discretization and of the iterative solver in non-overlapping domain decomposition methods,"Rey, Valentine | Rey, Christian | Gosselet, Pierre",v1,v1,4,1,2026-12-23
@@ -46,6 +47,7 @@ arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versio
 1701.06951,https://arxiv.org/abs/1701.06951,2017-01-24,A fast and stable test to check if a weakly diagonally dominant matrix is a nonsingular M-matrix,"Azimzadeh, Parsiad",v1 v2 v3 v4,v4,0,2,2026-12-23
 1703.06494,https://arxiv.org/abs/1703.06494,2017-03-19,Coupling parallel adaptive mesh refinement with a nonoverlapping domain decomposition solver,"Kůs, Pavel | Šístek, Jakub",v1,v1,0,1,2026-12-25
 1704.07674,https://arxiv.org/abs/1704.07674,2017-04-25,An adaptive BDDC algorithm in variational form for mortar discretizations,"Peng, Jie | Shu, Shi | Wang, Junxian",v1,v1,0,1,2026-12-25
+1705.07288,https://arxiv.org/abs/1705.07288,2017-05-20,"Orthogonality to matrix subspaces, and a distance formula","Grover, Priyanka",v1,v1,0,1,2026-12-25
 1706.03333,https://arxiv.org/abs/1706.03333,2017-06-11,Further improvements of Young inequality,"Furuichi, Shigeru",v1 v2 v3,v3,0,1,2026-12-25
 1706.09179,https://arxiv.org/abs/1706.09179,2017-06-28,Randomized Local Model Order Reduction,"Buhr, Andreas | Smetana, Kathrin",v1 v2 v3,,1,0,2026-12-23
 1708.03599,https://arxiv.org/abs/1708.03599,2017-08-11,BDDC and FETI-DP for the Virtual Element Method,"Bertoluzza, Silvia | Pennacchio, Micol | Prada, Daniele",v1 v2 v3,v3,0,1,2026-12-25
@@ -63,6 +65,7 @@ arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versio
 1907.10550,https://arxiv.org/abs/1907.10550,2019-07-24,Exploiting variable precision in GMRES,"Gratton, Serge | Simon, Ehouarn | Titley-Peloquin, David | Toint, Philippe",v1 v2,v2,0,1,2026-12-23
 1909.12236,https://arxiv.org/abs/1909.12236,2019-09-24,D3M: A deep domain decomposition method for partial differential equations,"Li, Ke | Tang, Kejun | Wu, Tianfan | Liao, Qifeng",v1,v1,0,1,2026-12-23
 1910.03193,https://arxiv.org/abs/1910.03193,2019-10-08,DeepONet: Learning nonlinear operators for identifying differential equations based on the universal approximation theorem of operators,"Lu, Lu | Jin, Pengzhan | Karniadakis, George Em",v1 v2 v3,,2,0,2026-12-23
+1912.03635,https://arxiv.org/abs/1912.03635,2019-12-08,Birkhoff-James orthogonality to a subspace of operators defined between Banach spaces,"Mal, Arpita | Paul, Kallol",v1,v1,0,1,2026-12-25
 1912.10971,https://arxiv.org/abs/1912.10971,2019-12-23,On the Scalability of the Parallel Schwarz Method in One-Dimension,"Ciaramella, Gabriele | Hassan, Muhammad | Stamm, Benjamin",v1,,1,0,2026-12-23
 2001.01929,https://arxiv.org/abs/2001.01929,2020-01-07,On efficient numerical solution of linear algebraic systems arising in goal-oriented error estimates,"Dolejší, Vít | Tichý, Petr",v1,,2,0,2026-12-23
 2001.07289,https://arxiv.org/abs/2001.07289,2020-01-21,Balancing domain decomposition by constraints associated with subobjects,"Badia, Santiago | Martín, Alberto F. | Nguyen, Hieu",v1,v1,0,2,2026-12-23

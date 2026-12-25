@@ -340,8 +340,39 @@ def links(data):
     return fig
 
 
+def gap(data):
+    fig,(a,b) = axes(["One pair for all jumps", "A new pair for each jump"])
+    fig.set_size_inches(12,5.52)
+    for panel in (a,b):
+        pos = panel.get_position()
+        panel.set_position([pos.x0,.265,pos.width,.590])
+    s,plus,minus,peak,deg,value,limit = np.array(series(data["gap"]),float).T
+    a.plot(s,plus,color=TEAL,lw=2.1)
+    a.plot(s,minus,color=BLUE,ls="--",lw=2.1)
+    a.plot([.625],[1.75],"o",ms=7,mfc="white",mec=RED,mew=1.8,zorder=4)
+    a.set(xlim=(.48,.77),ylim=(1.27,2.46),xlabel="Common correction weight",
+          ylabel="Jump quotient",xticks=[.50,.55,.60,.65,.70,.75],
+          yticks=[1.4,1.6,1.8,2.,2.2,2.4])
+    label(a,.625,1.75,"7/4",0,77)
+    b.plot([0,180],[1.75,1.75],color=RED,ls="--",lw=1.75)
+    b.plot(deg,limit,color=INK,lw=2.1)
+    # The open values are excluded limits. Plot the two independent axes
+    # at all three chart endpoints, including the repeated direction at 180.
+    b.plot(deg[::90],limit[::90],"o",mew=1.6,mfc="white",mec=INK,ms=7)
+    b.plot(deg[::90],value[::90],"o",mew=.7,mfc=INK,mec=INK,ms=7)
+    b.set(xlim=(-6,186),ylim=(.9,1.84),xlabel="Jump angle",ylabel="Minimum jump quotient",
+          xticks=[0,45,90,135,180],yticks=[1.,1.2,1.4,1.6,1.8])
+    b.text(136,1.697,"Fixed optimum",ha="center",va="center",fontsize=14.5)
+    label(b,90,28/17,"28/17",42,-19)
+    key(fig,[Line2D([],[],color=TEAL,lw=2,label="Equal components"),
+             Line2D([],[],color=BLUE,lw=2,ls="--",label="Opposite components"),
+             Line2D([],[],color=INK,marker="o",lw=0,ms=7,label="Axis value"),
+             Line2D([],[],color=INK,marker="o",mfc="white",mew=1.4,lw=0,ms=7,label="Excluded limit")])
+    return fig
+
+
 PLATES = (("envelope",envelope), ("patches",patches), ("saddle",saddle),
-          ("conductance",conductance), ("blocks",blocks), ("price",price), ("deluxe",deluxe), ("links",links))
+          ("conductance",conductance), ("blocks",blocks), ("price",price), ("deluxe",deluxe), ("links",links), ("gap",gap))
 
 
 def main():

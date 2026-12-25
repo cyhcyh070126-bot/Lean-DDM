@@ -1,6 +1,6 @@
 # Scalar and matrix weights for two-subdomain BDDC
 
-[Derivation](../../docs/Blueprint/Contrast.md) · [Lean declarations](Proofs.md) · [Prior work](ScalingSources.md) · [Eight plates](scaling.pdf?raw=1) · [Reproduce](#reproduction)
+[Derivation](../../docs/Blueprint/Contrast.md) · [Lean declarations](Proofs.md) · [Prior work](ScalingSources.md) · [Nine plates](scaling.pdf?raw=1) · [Reproduce](#reproduction)
 
 Suppose two subdomains share an interface. A balancing domain decomposition by constraints (BDDC) preconditioner solves for two traces subject to common primal values, then averages them. We ask how the best scalar average depends on the information available about the local Schur forms. The answer changes when their couplings to the primal variables are hidden.
 
@@ -358,6 +358,82 @@ Dividing both residual energies by the same positive $J_d$ preserves proportiona
 
 The common ratio does not fix either condition number separately. In particular, it does not imply a mesh-independent iteration count.
 
+## Two diagonal weights
+
+A single active jump suffices for the [scalar saddle point](DualPrimal.lean#L2283). Does that conclusion survive a second independent parameter? Fix the following three-coordinate forms, with the last coordinate shared.
+
+```math
+\begin{aligned}
+B&=\begin{pmatrix}
+1/2&1/4&1\\[4pt]
+1/4&1/2&1\\[4pt]
+1&1&14
+\end{pmatrix},\\[9pt]
+A&=\mathrm{diag}(1,1,28)-B.
+\end{aligned}
+```
+
+Both forms are [positive definite](DualPrimal.lean#L3894). Use real jumps $d=(x,y,0)$ and corrections $Wd=(sx,ty,0)$. The pair $w=(s,t)$ ranges over the entire real plane. In the averaged trace the two left weights are $1-s$ and $1-t$. Minimize $A[u]+B[u-d]$ over all three trace coordinates. The [minimizing split](DualPrimal.lean#L3918) has
+
+```math
+\begin{aligned}
+u_1&=x/2+y/4,\\[5pt]
+u_2&=y/2+x/4,\\[5pt]
+u_3&=(x+y)/28.
+\end{aligned}
+```
+
+The [completed squares](DualPrimal.lean#L3912) give the minimum $J$ and the cost $Q$ at $Wd$.
+
+```math
+\begin{aligned}
+J(d)&=\frac{17(x^2+y^2)-8xy}{112},\\[8pt]
+Q(w,d)&=\frac{3}{16}(x^2+y^2)\\[4pt]
+&\quad +(sx-u_1)^2+(ty-u_2)^2.
+\end{aligned}
+```
+
+For $d\ne0$ write $R(w,d)=Q(w,d)/J(d)$. At fixed $w$, maximizing this quotient gives the condition number by the complementary projection argument. The Lean statements below use the quadratic inequalities directly. The identification with the trace problem uses the coordinate expansion above and the [general face calculation](DualPrimal.lean#L3154). The numerical test also assembles the full operator.
+
+**One choice for all jumps.** At $s=t=5/8$ the [quotient is constant](DualPrimal.lean#L3941) and equals $7/4$. To rule out a better pair, consider the jumps $d_+=(1,1,0)$ and $d_-=(1,-1,0)$. Set $Q_\pm=Q(w,d_\pm)$ and define $J_\pm$ in the same way. For $\Delta=(s-5/8)^2+(t-5/8)^2$, a [weighted sum](DualPrimal.lean#L3947) eliminates both linear terms.
+
+```math
+\begin{aligned}
+3Q_++Q_-&=60/32+4\Delta,\\[7pt]
+3J_++J_-&=60/56.
+\end{aligned}
+```
+
+If $Q(w,d)\le cJ(d)$ for all jumps, the sum gives the [lower bound](DualPrimal.lean#L3953)
+
+```math
+c\ge\frac74+\frac{56}{15}\Delta.
+```
+
+This proves [uniqueness](DualPrimal.lean#L3960) even when the two entries are allowed to differ. The ratio three to one applies to the energy inequalities before division by $J$. For the two normalized quotients the corresponding convex weights are $13/20$ and $7/20$.
+
+**A choice for each jump.** If $xy\ne0$, put $s=u_1/x$ and $t=u_2/y$. Both squares vanish. Since $112J(d)\ge13(x^2+y^2)$, the minimum quotient is at most $21/13$. On a coordinate axis the missing component of $Wd$ must vanish. Choosing the other weight equal to one half gives the larger value $28/17$. The [axis test](DualPrimal.lean#L3993) proves sharpness.
+
+```math
+\begin{aligned}
+\max_{d\ne0}\min_w R(w,d)&=\frac{28}{17}\\[7pt]
+\min_w\max_{d\ne0}R(w,d)&=\frac74.
+\end{aligned}
+```
+
+The [gap](DualPrimal.lean#L4005) is $7/68$. The smaller value allows the correction to depend on the jump, so it cannot be interpreted as the condition number of a fixed diagonal preconditioner. The fitting weights can grow without bound near a coordinate axis. The formula for the smaller value assumes unrestricted real weights throughout.
+
+<p align="center">
+  <a href="gap.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/gap-mobile.svg">
+      <img src="gap.svg" width="1080" alt="Equal and opposite jumps give two crossing curves. Fitting weights separately produces isolated values on the coordinate axes.">
+    </picture>
+  </a>
+</p>
+
+**The coordinate axes.** Panel (a) restricts the two weights to the line $s=t$. The larger curve gives the maximum quotient there. In (b) let $d=(\cos\theta,\sin\theta,0)$. Off the axes the optimized quotient is $21/(17-4\sin(2\theta))$. Its limit at each axis is $21/17$, marked by an open circle. The filled points are the actual values $28/17$. The plot uses degrees and repeats the horizontal direction at 180 degrees. The [table](gap.csv) samples the two panels separately at 181 weights and 181 angles. The [independent assembly](scaling.py) compares 1,681 fixed pairs on the unit square with their jump spectra. See the [operator approximation precedents](ScalingSources.md#more-than-one-test-direction) for the role of multiple directions.
+
 ## Reproduction
 
 From the repository root, use the [pinned mathematical environment](../../Verification/README.md) and the experiment dependencies. The first command compiles the Lean file, checks its axiom sets, replays the kernel and compares its two exports.
@@ -371,4 +447,4 @@ python References/Interfaces/check_scaling.py
 
 The experiment builds the partially assembled stiffness matrix and compares the eigenvalues of the symmetric Cholesky transform with the smaller jump problem. Its bisection uses a maximizing direction to select a side of the optimum. The 48 steps and the matrix comparisons are floating-point checks. The two inclusion calculations independently use exact rational matrices and radicals. All ratios are dimensionless.
 
-With Times New Roman and PyMuPDF installed, run `python References/Interfaces/draw_scaling.py`, `python Visualization/mobile_figures.py --write` and `python References/Interfaces/check_scaling.py --plates`. The vector check reads back 5,050 curve samples, 64 matrix cells, 36 mesh cells and 3,362 heatmap cells. It compares the rendered paths with formulas and tables without importing the drawing code. The [source notes](ScalingSources.md) describe the optional full-text check.
+With Times New Roman and PyMuPDF installed, run `python References/Interfaces/draw_scaling.py`, `python Visualization/mobile_figures.py --write` and `python References/Interfaces/check_scaling.py --plates`. The vector check reads back 5,602 curve samples, 64 matrix cells, 36 mesh cells and 3,362 heatmap cells. It compares the rendered paths with formulas and tables without importing the drawing code. The [source notes](ScalingSources.md) describe the optional full-text check.

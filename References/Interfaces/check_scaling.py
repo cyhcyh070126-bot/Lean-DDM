@@ -9,7 +9,7 @@ import unicodedata
 from xml.etree import ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
-PANELS = ["envelope", "patches", "saddle", "conductance", "blocks", "price", "deluxe", "links"]
+PANELS = ["envelope", "patches", "saddle", "conductance", "blocks", "price", "deluxe", "links", "gap"]
 
 
 def rows(path):
@@ -30,7 +30,7 @@ def sources(folder=None):
     article = (HERE/"ScalingSources.md").read_text("utf8")
     editions = {}
     abstracts = {r["arxiv_id"]:r for r in rows(HERE.parent/"preprints.csv")}
-    assert len(entries) == 48
+    assert len(entries) == 52
     assert len({(r["url"],r["pdf_page"],r["marker"]) for r in entries}) == len(entries)
     for row in entries:
         url, page, marker = row["url"], int(row["pdf_page"]), row["marker"]
@@ -42,7 +42,7 @@ def sources(folder=None):
             code, v = url.split("/")[-1].split("v")
             assert code == row["document"]
             assert "v"+v in abstracts[code]["cited_versions"].split()
-    assert len(editions) == len(set(editions.values())) == 42
+    assert len(editions) == len(set(editions.values())) == 45
     if folder:
         import pymupdf
         available = {digest(p):p for p in folder.glob("*.pdf")}
@@ -51,14 +51,14 @@ def sources(folder=None):
             with pymupdf.open(p) as doc:
                 text = doc[int(row["pdf_page"])-1].get_text()
                 assert normalize(row["marker"]) in normalize(text), p
-        print("Matched 42 PDF digests and all 48 page markers.")
+        print("Matched 45 PDF digests and all 52 page markers.")
     else:
-        print("Checked 42 edition records and 48 links without fetching PDFs.")
+        print("Checked 45 edition records and 52 links without fetching PDFs.")
 
 
 def check_data():
     expected = {"scaling.pdf", "scaling.py", "draw_scaling.py",
-                "corrections.csv", "penalty.csv", "contrast.csv", "parity.csv", "patches.csv", "links.csv",
+                "corrections.csv", "penalty.csv", "contrast.csv", "parity.csv", "patches.csv", "links.csv", "gap.csv",
                 *(name+".svg" for name in PANELS)}
     manifest = (HERE/"scaling.sha256").read_text("utf8").splitlines()
     assert len(manifest) == len(expected)
@@ -83,7 +83,7 @@ def check_data():
         assert Q(row["informed"]) == p+1
         assert Q(row["ratio"]) == Q((p+1)**2,4*p)
         assert abs(Q(row["equal"]) - (p+1)*Q(row["ratio"])) <= Q(1,10**6)
-    print("Eight vector plates, six tables and both generators checked.")
+    print("Nine vector plates, seven tables and both generators checked.")
 
 
 def check_coordinates():
@@ -256,6 +256,30 @@ def check_coordinates():
             assert 0 <= fraction <= 1+1e-10
             ink = palette[min(255,int(256*fraction))]
             assert max(abs(a-b) for a,b in zip(ink,rgb(cells[n]),strict=True)) <= 3
+    # The three filled points must not be joined to the open limits.
+    from math import radians, sin
+    a,b = panels("gap")
+    table = rows(HERE/"gap.csv")
+    assert len(table) == 181
+    for i,row in enumerate(table):
+        u = .49+.27*i/180
+        f = (3/16+(u-.75)**2)*112/13
+        g = (3/16+(u-.25)**2)*112/21
+        lim = 21/(17-4*sin(2*radians(i)))
+        val = 28/17 if i % 90 == 0 else lim
+        for key,want in zip(["weight","same","opposite","peak","angle","directional","limit"],
+                            [u,f,g,max(f,g),i,val,lim],strict=True):
+            assert abs(float(row[key])-want) < 6e-9
+    curves(a,(.48,.77,1.27,2.46),
+           {0:[(float(r["weight"]),float(r["same"])) for r in table],
+            1:[(float(r["weight"]),float(r["opposite"])) for r in table],
+            2:[(.625,7/4)]})
+    curves(b,(-6,186,.9,1.84),
+           {0:[(0,7/4),(180,7/4)],1:[(i,float(r["limit"])) for i,r in enumerate(table)],
+            2:[(i,21/17) for i in (0,90,180)],3:[(i,28/17) for i in (0,90,180)]})
+    hollow,solid = children(b,"line2d")[2:]
+    assert all("fill: #ffffff" in p.get("style","") for p in hollow.findall(".//{*}use"))
+    assert all("fill: #253f53" in p.get("style","") for p in solid.findall(".//{*}use"))
     print(f"Reconciled {checked} SVG samples, 64 matrix cells, 36 mesh cells and 3,362 link cells.")
 
 
@@ -282,7 +306,7 @@ def pages():
                           abs((s["bbox"][0]+s["bbox"][2])/2-x) < 2]
                 assert "Bold" in title["font"]
                 assert marker["bbox"][2]+8 < title["bbox"][0]
-    print("Eight PDF sheets with embedded Times and STIX fonts and centered panel headings.")
+    print("Nine PDF sheets with embedded Times and STIX fonts and centered panel headings.")
 
 
 if __name__ == "__main__":

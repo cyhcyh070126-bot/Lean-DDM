@@ -69,6 +69,9 @@ for stem, height in (("refinement", 452.16), ("correction", 421.2), ("weight_det
 for stem in ("envelope", "conductance", "price"):
     two("Interfaces", stem, 357.12)
 two("Interfaces", "links", 534.24)
+LAYOUT[ROOT / "References/Interfaces/gap.svg"] = ((864,397.44), (432,812), [
+    (0,0,432,354,0,0,1), (130,354,344,43,44,354,1),
+    (432,0,432,354,0,408,1), (480,354,252,43,90,762,1)])
 two("Interfaces", "patches", 342.72, 285, [(242, 285, 380, 56, 1)])
 two("Interfaces", "saddle", 403.2, 357, [(228, 357, 408, 46, 1)])
 LAYOUT[ROOT / "References/Interfaces/deluxe.svg"] = ((864,561.6), (432,1118), [

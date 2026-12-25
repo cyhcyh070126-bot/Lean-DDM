@@ -4,7 +4,7 @@
 
 Lean-DDM studies how interface data determine the accuracy and conditioning of domain decomposition methods. The [proofs](docs/Proofs.md) cover Schwarz iteration, discrete interface operators and error bounds for fields reconstructed from subdomain solves. The [numerical studies](#numerical-experiments) compare the reconstructed fields with global finite element (FE) solutions.
 
-**Which interface data matter?** Two subdomain pairs can have identical diagonal stiffness blocks and require different averaging weights. In a [four-variable example](#what-determines-the-best-bddc-weight), a rule using only those blocks incurs a worst-case condition number at least **16.50 times** the informed optimum at a conductance ratio of 64. The same blocks suffice to construct a matrix weight that attains the optimum on both systems.
+**Which interface data matter?** Two subdomain pairs can have identical diagonal stiffness blocks and require different averaging weights. In a [four-variable example](#what-determines-the-best-bddc-weight), a rule using only those blocks incurs a worst-case condition number at least **16.50 times** the informed optimum at a conductance ratio of 64. The same blocks suffice to construct a matrix weight that attains the optimum on both systems. A [second example](#two-diagonal-weights) shows why testing a single jump can miss the best fixed choice of two weights, even when the entire stiffness matrix is known.
 
 For nonoverlapping subdomains, the [vertex BDDC calculation](#vertex-bddc-under-mesh-refinement) gives an exact condition number on two reflected triangular meshes. With a coefficient ratio of 16, the condition number is **4.515625** under equal averaging and **1** under coefficient weighting at every resolution with at least two intervals per edge. A [separate spectral argument](#spectra-of-bddc-and-feti-dp) relates BDDC and FETI-DP through complementary projections.
 
@@ -24,7 +24,7 @@ In a [Poisson test](#learned-and-exact-reactions-on-the-same-mesh) with a learne
     </picture>
   </a>
 </p>
-<p align="center"><em>Dependencies among 218 Lean modules. The dark path runs from Schur elimination to acceleration with previous interface updates. The 2,872 small points mark declarations with known source locations.</em></p>
+<p align="center"><em>Dependencies among 218 Lean modules. The dark path runs from Schur elimination to acceleration with previous interface updates. The 2,884 small points mark declarations with known source locations.</em></p>
 
 <p align="center">
   <a href="Visualization/proof-graph.html?raw=1"><strong>Interactive graph</strong></a> &nbsp;·&nbsp;
@@ -34,7 +34,7 @@ In a [Poisson test](#learned-and-exact-reactions-on-the-same-mesh) with a learne
   <a href="docs/FIGURES.md">All figures</a>
 </p>
 
-The [figure book](docs/FigureBook.pdf?raw=1) contains 79 plates with links to the underlying calculations. Plates 12–14 compare trace and field errors, plates 15–22 compare FE reconstructions, and plates 58–64 show optimal cuts on graded chains and nonlinear grids. Plates 65–66 test graph connectivity and interface spectra. Plates 67–71 follow vertex BDDC from element assembly to the error at each interface node. Plates 72–79 compare scalar and matrix weights on heterogeneous grids and grounded networks.
+The [figure book](docs/FigureBook.pdf?raw=1) contains 80 plates with links to the underlying calculations. Plates 12–14 compare trace and field errors, plates 15–22 compare FE reconstructions, and plates 58–64 show optimal cuts on graded chains and nonlinear grids. Plates 65–66 test graph connectivity and interface spectra. Plates 67–71 follow vertex BDDC from element assembly to the error at each interface node. Plates 72–80 compare scalar and matrix weights on heterogeneous grids, grounded networks and a pair of positive definite trace matrices.
 
 <a id="the-model"></a>
 <a id="what-is-proved"></a>
@@ -362,7 +362,29 @@ If the energy ratio on that space lies between $1/p$ and $p$, equal averaging co
 =\frac{(p+1)^2}{4p}.
 ```
 
-[Eight figures and derivations](References/Interfaces/Contrast.md) · [Vector PDF](References/Interfaces/scaling.pdf?raw=1) · [Source comparisons](References/Interfaces/ScalingSources.md)
+<a id="two-diagonal-weights"></a>
+
+**Can a single jump determine two weights?** For one scalar, a maximizing jump can certify the optimum. With two independently chosen diagonal entries, that argument can fail. Take the [three-coordinate example](References/Interfaces/Contrast.md#two-diagonal-weights). The first two coordinates may jump and the third is shared. Let $R$ denote the complementary energy divided by the minimum energy for a prescribed jump $d$. Write $w=(s,t)$ for the two real correction weights.
+
+```math
+\begin{aligned}
+\min_w\max_{d\ne0} R(w,d)&=\frac74,\\[9pt]
+\max_{d\ne0}\min_w R(w,d)&=\frac{28}{17}.
+\end{aligned}
+```
+
+<p align="center">
+  <a href="References/Interfaces/gap.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/gap-mobile.svg">
+      <img src="References/Interfaces/gap.svg" width="1080" alt="Two fixed tests meet at a quotient of seven fourths. Every jump optimized separately has a lower quotient, even at the isolated axis values.">
+    </picture>
+  </a>
+</p>
+
+**Order of the choices.** Panel (a) shows the slice $s=t$. The two curves correspond to jumps $(1,1)$ and $(1,-1)$. Their intersection gives the [unique optimum over the entire plane](References/Interfaces/DualPrimal.lean#L3960), at $s=t=5/8$. Panel (b) lets the weights change with the jump direction. The angle is measured in degrees. Filled dots are the values on coordinate axes. Open circles mark the excluded limits. The [strict gap](References/Interfaces/DualPrimal.lean#L4005) shows why a test on just one real jump can underestimate the worst cost of a fixed diagonal rule.
+
+[Nine figures and derivations](References/Interfaces/Contrast.md) · [Vector PDF](References/Interfaces/scaling.pdf?raw=1) · [Source comparisons](References/Interfaces/ScalingSources.md)
 
 ## Spectra of BDDC and FETI-DP
 
@@ -960,13 +982,13 @@ The [coverage review](docs/Coverage.md) separates the statements checked in Lean
 
 The [classical theory](References/Classical.md) begins with [Schwarz's alternating construction (1870)](https://www.e-rara.ch/download/pdf/29398852.pdf#page=11). [Lions (1988)](https://www.ddm.org/DD01/On_the_Schwarz_Alternating_Method._I.pdf#page=5) relates boundary exchange to orthogonal projections. The subspace proofs draw on [Xu (1992)](https://www.cs.jhu.edu/~misha/ReadingSeminar/Papers/Xu1992.pdf#page=7) and [Xu and Zikatanov (2002)](https://geodesic.mathdoc.fr/articles/10.1090/S0894-0347-02-00398-3/). The interface formulation follows the block elimination approach in [Toselli and Widlund (2005)](https://link.springer.com/book/10.1007/b137868).
 
-The [literature survey](docs/LiteratureSurvey.md) and [passage comparisons](References/ClaimAudit.md) distinguish the hypotheses in each source from those used in Lean. The [scalar averaging study](References/Interfaces/ScalingSources.md) compares 48 passages from 42 PDFs, including the adaptive face eigenproblem and the real matrix orthogonality criterion.
+The [literature survey](docs/LiteratureSurvey.md) and [passage comparisons](References/ClaimAudit.md) distinguish the hypotheses in each source from those used in Lean. The [scalar averaging study](References/Interfaces/ScalingSources.md) compares 52 passages from 45 PDFs, including the adaptive face eigenproblem and the real matrix orthogonality criterion.
 
-The [joint graph](Visualization/README.md#reading-the-graph) contains 6,617 declarations in 218 modules, including [24 root modules](docs/Foundations.md#root-modules). Its 28,392 direct references between distinct declarations give 752 directed pairs of distinct modules. Of the [2,872 source locations](Visualization/README.md#counting-the-theorem-points), 2,858 are explicit theorem declarations, 13 are projections of proof fields and one is an instance.
+The [joint graph](Visualization/README.md#reading-the-graph) contains 6,639 declarations in 218 modules, including [24 root modules](docs/Foundations.md#root-modules). Its 28,472 direct references between distinct declarations give 752 directed pairs of distinct modules. Of the [2,884 source locations](Visualization/README.md#counting-the-theorem-points), 2,870 are explicit theorem declarations, 13 are projections of proof fields and one is an instance.
 
-The [full explorer](Visualization/explorer.html?raw=1) distinguishes references in types from references in proofs. The [33 step-by-step proofs](docs/Foundations.md) and [90 proof paths](Supplements/Atlas/Paths.md) give shorter routes through the graph.
+The [full explorer](Visualization/explorer.html?raw=1) distinguishes references in types from references in proofs. The [34 step-by-step proofs](docs/Foundations.md) and [90 proof paths](Supplements/Atlas/Paths.md) give shorter routes through the graph.
 
-The [companion index](References/ProofIndex.md#how-to-read-the-evidence) classifies 167 theorems by their relation to the literature. Together with [71 results on grounded patches and column cuts](References/Columns/Proofs.md) and [285 on projections and vertex BDDC](References/Interfaces/Proofs.md), these give 523 entries in the companion search.
+The [companion index](References/ProofIndex.md#how-to-read-the-evidence) classifies 167 theorems by their relation to the literature. Together with [71 results on grounded patches and column cuts](References/Columns/Proofs.md) and [297 on projections and vertex BDDC](References/Interfaces/Proofs.md), these give 535 entries in the companion search.
 
 The [edition notes](docs/LiteratureSurvey.md#editions-and-online-access) document source versions and access limits. The [historical cross-check](References/Archive/README.md) records gaps in the bibliography. The [theory guide](docs/ROADMAP.md) identifies the geometric and algebraic assumptions for each application.
 
