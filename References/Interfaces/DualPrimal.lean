@@ -9117,7 +9117,415 @@ theorem growth_curvature_anchor {a : ℝ} (ha : 2/3 ≤ a) :
   rw [hb,phaseFixed,phaseChoice,hz,min_eq_right ha,equalValue]
   norm_num
 
+/-! The reference coupling has positive tilt. A moving jump gives a sharper second term. -/
+
+theorem reference_curvature_test (d t : ℝ) :
+    phaseEnergy (1/2-d) t (1/2+7/23*d) 1 -
+      (17/4+17/23*d+12325/36501*d^2)*phaseDen (4/17) (1/2+7/23*d) 1 =
+    (t-1/2-7/23*d)^2 + 112*d^3*(10577*d+15318)/19309029 := by
+  unfold phaseEnergy phaseDen
+  ring
+
+theorem reference_curvature_component {s t v : ℝ} (hv : phaseBound (4/17) s t v)
+    {d : ℝ} (hd : 0 < d) (hs : |s-1/2| = d) :
+    17/4+17/23*d+12325/36501*d^2 < v := by
+  rcases le_total (1/2:ℝ) s with h | h
+  · rw [abs_of_nonneg (sub_nonneg.mpr h)] at hs
+    have hw := hv 1 0
+    unfold phaseEnergy phaseDen at hw
+    rw [show s = 1/2+d by linarith only [hs]] at hw
+    linarith only [hw,hd,sq_nonneg d]
+  rw [abs_of_nonpos (sub_nonpos.mpr h)] at hs
+  rw [show s = 1/2-d by linarith only [hs]] at hv
+  have hx := hv (1/2+7/23*d) 1
+  have hp : (0:ℝ) < 112*d^3*(10577*d+15318)/19309029 := by positivity
+  have hb : (4/17:ℝ) ∈ Set.Ico (0:ℝ) 1 := by constructor <;> norm_num
+  apply lt_of_mul_lt_mul_right _ (phase_den_pos (x:=1/2+7/23*d) (y:=1) hb (Or.inr one_ne_zero)).le
+  linarith only [hx,reference_curvature_test d t,hp,sq_nonneg (t-1/2-7/23*d)]
+
+theorem reference_curvature_lower {s t v : ℝ} (hv : phaseBound (4/17) s t v)
+    {d : ℝ} (hd : phaseDistance (1/2) s t = d) (hp : 0 < d) :
+    17/4+17/23*d+12325/36501*d^2 < v := by
+  unfold phaseDistance at hd
+  rcases le_total |s-1/2| |t-1/2| with h|h
+  · have hh : phaseBound (4/17) t s v := by
+      intro x y
+      have ht := hv y x
+      unfold phaseEnergy phaseDen at ht ⊢
+      linarith only [ht]
+    exact reference_curvature_component hh hp ((max_eq_right h).symm.trans hd)
+  exact reference_curvature_component hv hp ((max_eq_left h).symm.trans hd)
+
+theorem reference_curvature_ray {d : ℝ} (hd : 0 ≤ d) (hu : d ≤ 1/2) :
+    phaseBound (4/17) (1/2-d) (1/2+7/23*d)
+      (17/4+17/23*d+12325/36501*d^2+17/13*d^3) := by
+  intro x y
+  unfold phaseEnergy phaseDen
+  have h₁ := mul_nonneg hd (sq_nonneg (x-1/2*y-d*y))
+  have h₂ := mul_nonneg hd (sq_nonneg (x-1/2*y))
+  have h₃ := mul_nonneg (pow_nonneg hd 3) (sq_nonneg y)
+  have h₄ := mul_nonneg (pow_nonneg hd 3) (sq_nonneg (x-y))
+  have h₅ := mul_nonneg (pow_nonneg hd 3) (sq_nonneg x)
+  have h₆ := mul_nonneg (mul_nonneg hd (sub_nonneg.mpr hu)) (sq_nonneg (x-1/2*y))
+  linarith only [h₁,h₂,h₃,h₄,h₅,h₆]
+
+theorem reference_curvature_data {a : ℝ} (ha : 1/2 ≤ a) :
+    primalCoupling 28 = 4/17 ∧ firstScale (4/17) = 1/2 ∧ phaseFixed (4/17) a = 17/4 := by
+  have hz : firstScale (4/17) = 1/2 := by linarith only [phase_reference.1]
+  refine ⟨primalCoupling_anchors.1,hz,?_⟩
+  rw [phaseFixed,phaseChoice,hz,min_eq_right ha,equalValue]
+  norm_num
+
+theorem reference_curvature_spectrum {s t c d : ℝ}
+    (hc : IsGreatest (phaseSpectrum (τ:=28) (by norm_num) s t) c)
+    (hd : phaseDistance (1/2) s t = d) (hp : 0 < d) :
+    7/4+7/23*d+5075/36501*d^2 < c := by
+  obtain ⟨v,hv,hv'⟩ := (phase_spectrum (τ:=28) (by norm_num) s t).2
+  rw [hc.unique hv,primalCoupling_anchors.1]
+  have hh := hv'.1
+  rw [primalCoupling_anchors.1] at hh
+  linarith only [reference_curvature_lower hh hd hp]
+
+theorem reference_curvature_sharp {a : ℝ} (ha : 1/2 < a) :
+    IsGreatest (curvatureConstants (τ:=28) (by norm_num) a) (5075/36501) := by
+  obtain ⟨hb,hz,hf⟩ := reference_curvature_data ha.le
+  have hl := growth_reference.1
+  have ht := growth_reference.2.1
+  unfold curvatureConstants
+  dsimp only
+  rw [hb,hz,hf,hl]
+  constructor
+  · intro s t c _ hc
+    let d := phaseDistance (1/2) s t
+    have hd : 0 ≤ d := (abs_nonneg _).trans (le_max_left _ _)
+    rcases hd.eq_or_lt with hd|hd
+    · obtain ⟨v,hv,hv'⟩ := (phase_spectrum (τ:=28) (by norm_num) s t).2
+      rw [hc.unique hv,hb]
+      have hx := hv'.1
+      rw [hb] at hx
+      have hr := (growth_lower (b:=4/17) (by constructor <;> norm_num) hz.symm hx).1
+      rw [hl] at hr
+      unfold d at hd
+      rw [← hd] at hr ⊢
+      linarith only [hr]
+    linarith only [reference_curvature_spectrum hc (d:=d) rfl hd]
+  intro k hk
+  by_contra! h
+  let d := min (a-1/2) (min (1/2) (k-5075/36501))
+  have hd : 0 < d := lt_min (sub_pos.mpr ha) (lt_min (by norm_num) (sub_pos.mpr h))
+  have hd' : d ≤ a-1/2 := min_le_left _ _
+  have hu : d ≤ 1/2 := (min_le_right _ _).trans (min_le_left _ _)
+  have hk' : d ≤ k-5075/36501 := (min_le_right _ _).trans (min_le_right _ _)
+  obtain ⟨hs,he,_⟩ := growth_ray (b:=4/17) (by constructor <;> norm_num) hz.symm hd.le hd'
+  rw [ht] at hs he
+  obtain ⟨v,hv,hv'⟩ := (phase_spectrum (τ:=28) (by norm_num) (1/2-d) (1/2+7/23*d)).2
+  have hh := hk _ _ _ hs hv
+  rw [he,hb] at hh
+  rw [hb] at hv'
+  have hj : 7/13*d < k-5075/36501 := by linarith only [hd,hk']
+  linarith only [hv'.2 (reference_curvature_ray hd.le hu),hh,
+    mul_lt_mul_of_pos_right hj (pow_pos hd 2)]
+
 end TwoWeights
+
+/-! Real linear maps on the plane in standard coordinates.
+Lengths are Euclidean, including in the two orders of optimization. -/
+
+def reflectionMap : (ℝ × ℝ) →ₗ[ℝ] Module.End ℝ (ℝ × ℝ) :=
+  LinearMap.mk₂ ℝ (fun p v => (p.1*v.1+p.2*v.2,p.2*v.1-p.1*v.2))
+    (by intros; ext <;> simp <;> ring) (by intros; ext <;> simp <;> ring)
+    (by intros; ext <;> simp <;> ring) (by intros; ext <;> simp <;> ring)
+
+def reflectionPlane := LinearMap.range reflectionMap
+
+theorem reflection_injective : Function.Injective reflectionMap := by
+  intro p q he
+  have h := LinearMap.congr_fun he (1,0)
+  simpa [reflectionMap] using h
+
+theorem reflection_span (s t : ℝ) :
+    s • reflectionMap (1,0) + t • reflectionMap (0,1) = reflectionMap (s,t) := by
+  rw [← map_smul,← map_smul,← map_add]
+  simp
+
+theorem reflection_independent :
+    LinearIndependent ℝ ![reflectionMap (1,0),reflectionMap (0,1)] := by
+  apply LinearIndependent.pair_iff.mpr
+  intro s t h
+  rw [reflection_span,← map_zero reflectionMap] at h
+  have he := reflection_injective h
+  exact ⟨congrArg Prod.fst he,congrArg Prod.snd he⟩
+
+theorem reflection_space :
+    reflectionPlane = Submodule.span ℝ {reflectionMap (1,0),reflectionMap (0,1)} ∧
+    Module.finrank ℝ reflectionPlane = 2 := by
+  constructor
+  · apply SetLike.ext
+    intro X
+    rw [Submodule.mem_span_pair]
+    constructor
+    · rintro ⟨⟨s,t⟩,rfl⟩
+      exact ⟨s,t,reflection_span s t⟩
+    · rintro ⟨s,t,rfl⟩
+      exact ⟨(s,t),(reflection_span s t).symm⟩
+  · unfold reflectionPlane
+    rw [LinearMap.finrank_range_of_inj reflection_injective,Module.finrank_prod]
+    norm_num
+
+theorem reflection_symmetric {X : Module.End ℝ (ℝ × ℝ)} (h : X ∈ reflectionPlane)
+    (u v : ℝ × ℝ) :
+    (X u).1*v.1+(X u).2*v.2 = u.1*(X v).1+u.2*(X v).2 := by
+  obtain ⟨p,rfl⟩ := h
+  simp only [reflectionMap,LinearMap.mk₂_apply]
+  ring
+
+theorem reflection_target : (LinearMap.id : Module.End ℝ (ℝ × ℝ)) ∉ reflectionPlane := by
+  rintro ⟨⟨s,t⟩,he⟩
+  have h := congrArg Prod.fst (LinearMap.congr_fun he (1,0))
+  have k := congrArg Prod.snd (LinearMap.congr_fun he (0,1))
+  simp [reflectionMap] at h k
+  linarith
+
+def reflectionCircle : Set (ℝ × ℝ) := {v | v.1^2+v.2^2 = 1}
+
+def reflectionResidual (X : Module.End ℝ (ℝ × ℝ)) (v : ℝ × ℝ) :=
+  Real.sqrt ((v.1-(X v).1)^2+(v.2-(X v).2)^2)
+
+def planeLength (v : ℝ × ℝ) := Real.sqrt (v.1^2+v.2^2)
+
+theorem reflection_norm (X : Module.End ℝ (ℝ × ℝ)) (v : ℝ × ℝ) :
+    reflectionResidual X v = planeLength (((LinearMap.id : Module.End ℝ (ℝ × ℝ))-X) v) ∧
+    (v ∈ reflectionCircle ↔ planeLength v = 1) := by
+  refine ⟨rfl,?_⟩
+  unfold planeLength
+  rw [Real.sqrt_eq_iff_eq_sq (add_nonneg (sq_nonneg _) (sq_nonneg _)) zero_le_one,one_pow]
+  rfl
+
+theorem reflection_circle_compact : IsCompact reflectionCircle := by
+  have h : IsClosed reflectionCircle := by
+    exact isClosed_eq (by fun_prop : Continuous (fun v : ℝ × ℝ => v.1^2+v.2^2)) continuous_const
+  have hi : reflectionCircle ⊆ Set.Icc ((-1,-1):ℝ × ℝ) (1,1) := by
+    rintro ⟨x,y⟩ hv
+    change x^2+y^2 = 1 at hv
+    change (-1 ≤ x ∧ -1 ≤ y) ∧ x ≤ 1 ∧ y ≤ 1
+    refine ⟨⟨?_,?_⟩,?_,?_⟩ <;> nlinarith [sq_nonneg x,sq_nonneg y]
+  have hk : IsCompact (Set.Icc ((-1,-1):ℝ × ℝ) (1,1)) := isCompact_Icc
+  simpa only [Set.inter_eq_self_of_subset_right hi] using hk.inter_right h
+
+theorem reflection_euclidean (s t x y : ℝ) :
+    reflectionResidual (reflectionMap (s,t)) (x,y) =
+      Real.sqrt ((x-(s*x+t*y))^2+(y-(t*x-s*y))^2) := rfl
+
+theorem reflection_scalar_fit {x y : ℝ} (h : x^2+y^2 = 1) :
+    reflectionMap (x^2-y^2,2*x*y) (x,y) = (x,y) := by
+  apply Prod.ext
+  · change (x^2-y^2)*x+2*x*y*y = x
+    linarith only [congrArg (x * ·) h]
+  · change 2*x*y*x-(x^2-y^2)*y = y
+    linarith only [congrArg (y * ·) h]
+
+theorem reflection_per_jump {v : ℝ × ℝ} (h : v ∈ reflectionCircle) :
+    IsLeast {q | ∃ X ∈ reflectionPlane, reflectionResidual X v = q} 0 := by
+  obtain ⟨x,y⟩ := v
+  refine ⟨⟨_,⟨(x^2-y^2,2*x*y),rfl⟩,?_⟩,?_⟩
+  · simp [reflectionResidual,reflection_scalar_fit (show x^2+y^2 = 1 from h)]
+  · rintro _ ⟨X,_,rfl⟩
+    exact Real.sqrt_nonneg _
+
+theorem reflection_worst_exists {X : Module.End ℝ (ℝ × ℝ)} (h : X ∈ reflectionPlane) :
+    ∃ c, IsGreatest (reflectionResidual X '' reflectionCircle) c := by
+  obtain ⟨⟨s,t⟩,rfl⟩ := h
+  have hn : reflectionCircle.Nonempty := ⟨(1,0),by norm_num [reflectionCircle]⟩
+  have hc : Continuous (reflectionResidual (reflectionMap (s,t))) := by
+    change Continuous (fun v : ℝ × ℝ => reflectionResidual (reflectionMap (s,t)) v)
+    simp only [reflectionResidual,reflectionMap,LinearMap.mk₂_apply]
+    fun_prop
+  obtain ⟨v,hv,he⟩ := reflection_circle_compact.exists_isMaxOn hn hc.continuousOn
+  exact ⟨_,⟨v,hv,rfl⟩,by rintro _ ⟨w,hw,rfl⟩; exact he hw⟩
+
+theorem reflection_axis_mean (s t : ℝ) :
+    ((reflectionResidual (reflectionMap (s,t)) (1,0))^2 +
+      (reflectionResidual (reflectionMap (s,t)) (0,1))^2)/2 = 1+s^2+t^2 := by
+  rw [reflection_euclidean,reflection_euclidean,
+    Real.sq_sqrt (add_nonneg (sq_nonneg _) (sq_nonneg _)),
+    Real.sq_sqrt (add_nonneg (sq_nonneg _) (sq_nonneg _))]
+  ring
+
+theorem reflection_fixed_floor {s t c : ℝ}
+    (h : IsGreatest (reflectionResidual (reflectionMap (s,t)) '' reflectionCircle) c) :
+    1 ≤ c ∧ (c = 1 → s = 0 ∧ t = 0) := by
+  have hx := h.2 (show reflectionResidual (reflectionMap (s,t)) (1,0) ∈ _ from
+    ⟨(1,0),by norm_num [reflectionCircle],rfl⟩)
+  have hy := h.2 (show reflectionResidual (reflectionMap (s,t)) (0,1) ∈ _ from
+    ⟨(0,1),by norm_num [reflectionCircle],rfl⟩)
+  have hn (v : ℝ × ℝ) : 0 ≤ reflectionResidual (reflectionMap (s,t)) v :=
+    Real.sqrt_nonneg _
+  have hm : 1+s^2+t^2 ≤ c^2 := by
+    rw [← reflection_axis_mean]
+    linarith only [pow_le_pow_left₀ (hn _) hx 2,pow_le_pow_left₀ (hn _) hy 2]
+  constructor
+  · nlinarith [sq_nonneg s,sq_nonneg t,(hn _).trans hx]
+  · intro e
+    subst c
+    constructor
+    · by_contra hs
+      linarith only [hm,sq_pos_of_ne_zero hs,sq_nonneg t]
+    · by_contra ht
+      linarith only [hm,sq_pos_of_ne_zero ht,sq_nonneg s]
+
+theorem reflection_zero_worst :
+    IsGreatest (reflectionResidual 0 '' reflectionCircle) 1 := by
+  have he (v : ℝ × ℝ) (hv : v ∈ reflectionCircle) : reflectionResidual 0 v = 1 := by
+    change v.1^2+v.2^2 = 1 at hv
+    simp [reflectionResidual,hv]
+  have hx : ((1,0) : ℝ × ℝ) ∈ reflectionCircle := by norm_num [reflectionCircle]
+  refine ⟨⟨_,hx,he _ hx⟩,?_⟩
+  rintro _ ⟨v,hv,rfl⟩
+  exact (he v hv).le
+
+theorem reflection_unique_best (X : Module.End ℝ (ℝ × ℝ)) (h : X ∈ reflectionPlane) :
+    IsGreatest (reflectionResidual X '' reflectionCircle) 1 ↔ X = 0 := by
+  constructor
+  · obtain ⟨⟨s,t⟩,rfl⟩ := h
+    intro he
+    obtain ⟨rfl,rfl⟩ := (reflection_fixed_floor he).2 rfl
+    exact map_zero reflectionMap
+  · rintro rfl
+    exact reflection_zero_worst
+
+/-- A real two-dimensional counterexample to Conjecture 23 of Faber, Liesen
+and Tichý (2026, p. 200). The extrema use Euclidean lengths. -/
+theorem reflection_minimax_gap :
+    Module.finrank ℝ reflectionPlane = 2 ∧
+    (LinearMap.id : Module.End ℝ (ℝ × ℝ)) ∉ reflectionPlane ∧
+    IsGreatest {c | ∃ v ∈ reflectionCircle,
+      IsLeast {q | ∃ X ∈ reflectionPlane, reflectionResidual X v = q} c} 0 ∧
+    IsLeast {c | ∃ X ∈ reflectionPlane,
+      IsGreatest (reflectionResidual X '' reflectionCircle) c} 1 := by
+  refine ⟨reflection_space.2,reflection_target,⟨?_,?_⟩,
+    ⟨⟨0,reflectionPlane.zero_mem,reflection_zero_worst⟩,?_⟩⟩
+  · have hx : ((1,0) : ℝ × ℝ) ∈ reflectionCircle := by norm_num [reflectionCircle]
+    exact ⟨_,hx,reflection_per_jump hx⟩
+  · rintro _ ⟨v,hv,hc⟩
+    exact (hc.unique (reflection_per_jump hv)).le
+  · rintro _ ⟨X,⟨⟨s,t⟩,rfl⟩,hc⟩
+    exact (reflection_fixed_floor hc).1
+
+/-! Repetition of a real test vector. The residual R = I - X is symmetric of trace n. -/
+
+def traceResidual {n : ℕ} (R : Fin n → Fin n → ℝ) :=
+  (∀ i j, R i j = R j i) ∧ (∑ i, R i i) = n
+
+def blockMass {n r : ℕ} (w : Fin r → Fin n → ℝ) := ∑ j, ∑ i, (w j i)^2
+
+def blockLoss {n r : ℕ} (R : Fin n → Fin n → ℝ) (w : Fin r → Fin n → ℝ) :=
+  ∑ j, ∑ i, (∑ k, R i k * w j k)^2
+
+def blockGuarantees (n r : ℕ) : Set ℝ :=
+  {c | ∃ w : Fin r → Fin n → ℝ, blockMass w = 1 ∧
+    ∀ R, traceResidual R → c ≤ blockLoss R w}
+
+def blockCeilings (n r : ℕ) : Set ℝ :=
+  {c | ∃ R : Fin n → Fin n → ℝ, traceResidual R ∧
+    ∀ w : Fin r → Fin n → ℝ, blockMass w = 1 → blockLoss R w ≤ c}
+
+theorem trace_annihilator {n r : ℕ} (hr : r < n) (w : Fin r → Fin n → ℝ) :
+    ∃ R, traceResidual R ∧ blockLoss R w = 0 := by
+  let f : (Fin n → ℝ) →ₗ[ℝ] (Fin r → ℝ) :=
+    { toFun := fun v j => ∑ i, v i * w j i
+      map_add' := by intros; funext; simp [add_mul, Finset.sum_add_distrib]
+      map_smul' := by intros; funext; simp [mul_assoc, Finset.mul_sum] }
+  have hk : LinearMap.ker f ≠ ⊥ := LinearMap.ker_ne_bot_of_finrank_lt
+    (by simpa only [Module.finrank_pi, Fintype.card_fin] using hr)
+  obtain ⟨v,hv,hn⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hk
+  let q := ∑ i, (v i)^2
+  have hq : q ≠ 0 := by
+    intro he
+    have hu := (Finset.sum_eq_zero_iff_of_nonneg
+      (s:=Finset.univ) (f:=fun i => (v i)^2) (fun i _ => sq_nonneg _)).mp he
+    exact hn (funext fun i => by simpa using hu i (Finset.mem_univ _))
+  refine ⟨fun i k => (n:ℝ)/q * v i * v k,⟨fun i k => by ring,?_⟩,?_⟩
+  · simp_rw [mul_assoc,← sq,← Finset.mul_sum]
+    exact div_mul_cancel₀ _ hq
+  have ho (j : Fin r) : ∑ i, v i * w j i = 0 := congrFun (LinearMap.mem_ker.mp hv) j
+  have he (j : Fin r) (i : Fin n) : ∑ k, (n:ℝ)/q * v i * v k * w j k = 0 := by
+    simp_rw [mul_assoc,← Finset.mul_sum,ho,mul_zero]
+  simp [blockLoss,he]
+
+def testEye (n : ℕ) (i k : Fin n) : ℝ := if i = k then 1 else 0
+
+theorem trace_identity {n r : ℕ} :
+    traceResidual (testEye n) ∧
+    ∀ w : Fin r → Fin n → ℝ, blockLoss (testEye n) w = blockMass w := by
+  refine ⟨⟨fun i k => by simp [testEye,eq_comm],by simp [testEye]⟩,?_⟩
+  intro w
+  simp [blockLoss,testEye,ite_mul,blockMass]
+
+theorem trace_diagonal {n : ℕ} {R : Fin n → Fin n → ℝ} (h : traceResidual R) :
+    (n:ℝ) ≤ ∑ j, ∑ i, R i j ^ 2 := by
+  calc
+    (n:ℝ) = ∑ j, (2 * R j j - 1) := by
+      rw [Finset.sum_sub_distrib,← Finset.mul_sum,h.2]
+      simp
+      ring
+    _ ≤ _ := Finset.sum_le_sum fun j _ =>
+      le_trans (show 2 * R j j - 1 ≤ R j j ^ 2 by linarith [sq_nonneg (R j j - 1)])
+        (Finset.single_le_sum (f:=fun i => (R i j)^2) (fun i _ => sq_nonneg _) (Finset.mem_univ _))
+
+def testAxis {n r : ℕ} (k : Fin r) (l : Fin n) (j : Fin r) (i : Fin n) : ℝ :=
+  if j = k then if i = l then 1 else 0 else 0
+
+theorem trace_axis {n r : ℕ} (k : Fin r) (l : Fin n) (R : Fin n → Fin n → ℝ) :
+    blockMass (testAxis k l) = 1 ∧ blockLoss R (testAxis k l) = ∑ i, (R i l)^2 := by
+  simp [blockMass,blockLoss,testAxis,ite_pow,mul_ite,Finset.sum_ite_irrel]
+
+theorem trace_fixed {n r : ℕ} (hn : 0 < n) (hr : 0 < r) :
+    IsLeast (blockCeilings n r) 1 := by
+  refine ⟨⟨testEye n,(trace_identity (r:=r)).1,fun w hw =>
+    ((trace_identity (n:=n) (r:=r)).2 w).le.trans hw.le⟩,?_⟩
+  rintro c ⟨R,hR,hc⟩
+  have hu (l : Fin n) : ∑ i, (R i l)^2 ≤ c := by
+    obtain ⟨h₁,h₂⟩ := trace_axis ⟨0,hr⟩ l R
+    rw [← h₂]
+    exact hc _ h₁
+  have hh := (trace_diagonal hR).trans (Finset.sum_le_sum (s:=Finset.univ) (fun l _ => hu l))
+  simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul] at hh
+  exact le_of_mul_le_mul_left (by simpa only [mul_one] using hh : (n:ℝ)*1 ≤ n*c) (by positivity)
+
+theorem trace_fewer {n r : ℕ} (hr : 0 < r) (h : r < n) :
+    IsGreatest (blockGuarantees n r) 0 := by
+  refine ⟨⟨testAxis ⟨0,hr⟩ ⟨0,hr.trans h⟩,
+    (trace_axis _ _ (testEye n)).1,fun R _ => ?_⟩,?_⟩
+  · unfold blockLoss
+    exact Finset.sum_nonneg fun j _ => Finset.sum_nonneg fun i _ => sq_nonneg _
+  rintro c ⟨w,_,hc⟩
+  obtain ⟨R,hR,he⟩ := trace_annihilator h w
+  exact (hc _ hR).trans he.le
+
+theorem trace_full {n : ℕ} (hn : 0 < n) :
+    IsGreatest (blockGuarantees n n) 1 := by
+  let p := 1 / Real.sqrt n
+  have hp : p^2*(n:ℝ) = 1 := by
+    rw [show p = 1 / Real.sqrt n from rfl, div_pow,one_pow,Real.sq_sqrt (by positivity)]
+    exact div_mul_cancel₀ _ (by positivity)
+  let w := fun j i : Fin n => if i = j then p else 0
+  refine ⟨⟨w,?_,?_⟩,?_⟩
+  · simp [blockMass,w,ite_pow]
+    linarith only [hp]
+  · intro R hR
+    have he : blockLoss R w = p^2 * ∑ j, ∑ i, R i j^2 := by
+      simp [blockLoss,w,mul_ite,mul_pow,Finset.mul_sum,mul_comm]
+    rw [he,← hp]
+    exact mul_le_mul_of_nonneg_left (trace_diagonal hR) (sq_nonneg _)
+  rintro c ⟨w',hw',hc⟩
+  obtain ⟨ht,he⟩ := trace_identity (n:=n) (r:=n)
+  exact (hc _ ht).trans ((he w').trans hw').le
+
+theorem trace_two_blocks :
+    IsGreatest (blockGuarantees 3 2) 0 ∧ IsLeast (blockCeilings 3 2) 1 ∧
+      IsGreatest (blockGuarantees 3 3) 1 :=
+  ⟨trace_fewer (by decide) (by decide),trace_fixed (by decide) (by decide),
+    trace_full (by decide)⟩
 
 end DualPrimal
 
@@ -9539,3 +9947,36 @@ run_cmd do
 #print axioms DualPrimal.growth_curvature_sharp
 #print axioms DualPrimal.growth_curvature_example
 #print axioms DualPrimal.growth_curvature_anchor
+
+#print axioms DualPrimal.reference_curvature_test
+#print axioms DualPrimal.reference_curvature_component
+#print axioms DualPrimal.reference_curvature_lower
+#print axioms DualPrimal.reference_curvature_ray
+#print axioms DualPrimal.reference_curvature_data
+#print axioms DualPrimal.reference_curvature_spectrum
+#print axioms DualPrimal.reference_curvature_sharp
+#print axioms DualPrimal.reflection_injective
+#print axioms DualPrimal.reflection_span
+#print axioms DualPrimal.reflection_independent
+#print axioms DualPrimal.reflection_space
+#print axioms DualPrimal.reflection_symmetric
+#print axioms DualPrimal.reflection_target
+#print axioms DualPrimal.reflection_norm
+#print axioms DualPrimal.reflection_circle_compact
+#print axioms DualPrimal.reflection_euclidean
+#print axioms DualPrimal.reflection_scalar_fit
+#print axioms DualPrimal.reflection_per_jump
+#print axioms DualPrimal.reflection_worst_exists
+#print axioms DualPrimal.reflection_axis_mean
+#print axioms DualPrimal.reflection_fixed_floor
+#print axioms DualPrimal.reflection_zero_worst
+#print axioms DualPrimal.reflection_unique_best
+#print axioms DualPrimal.reflection_minimax_gap
+#print axioms DualPrimal.trace_annihilator
+#print axioms DualPrimal.trace_identity
+#print axioms DualPrimal.trace_diagonal
+#print axioms DualPrimal.trace_axis
+#print axioms DualPrimal.trace_fixed
+#print axioms DualPrimal.trace_fewer
+#print axioms DualPrimal.trace_full
+#print axioms DualPrimal.trace_two_blocks
