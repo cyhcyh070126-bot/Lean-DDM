@@ -26,6 +26,8 @@ The [scientific review](ScientificReview.md) describes the scope of the results.
 
 In the [interval problem](Foundations.md#1-interval--poisson-to-schwarz), overlapping subdomains exchange Dirichlet traces. In the [two-material problem](Foundations.md#5-two-materials--dirichletneumann), the interface carries a displacement and a reaction. The [first sweep](FIGURES.md#the-first-exchange) illustrates both iterations.
 
+The [probe design study](../References/Interfaces/ProbeDesign.md) asks which displacement tests to run. Its [corner formula](../References/Interfaces/Corners.md) quantifies changes in the optimal tradeoff. The [six-probe example](../References/Interfaces/LinearStep.md) follows the resulting error through a linear iteration. See [stiffness constraints](../References/Interfaces/LinearStep.md#positive-semidefinite-reactions) for the minimax calculation and [signed errors](../References/Interfaces/NestedErrors.md) for the distinction between cancellation and separate decay.
+
 | Topic | Reference |
 | --- | --- |
 | Theorem hypotheses | [Theorem guide](THEOREMS.md), [mathematical derivations](Blueprint/) and [Lean modules](../DDM/) |

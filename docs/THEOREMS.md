@@ -1,5 +1,28 @@
 # Theorem register
 
+## Partial observations and optimal probes
+
+Here $r$ is the number of test columns in dimension $n$, and $s_i\ge1$ determines the lost fraction $1/s_i$ of column energy. The total initial energy is one. The [notation and proof](../References/Interfaces/ProbeDesign.md) distinguish the symmetric fit from the arbitrary linear reaction discrepancy.
+
+| Hypotheses | Conclusion | Lean |
+|---|---|---|
+| Positive trace score and prescribed directional floor | A scalar budget with lower bounds on every scale is equivalent to feasibility of the two scores. | [Reduction](../References/Interfaces/DualPrimal.lean#L14116) |
+| Feasible floor and positive leverage profile | All maximizing designs have the prescribed scales and a Parseval factor of prescribed column lengths. | [Equality](../References/Interfaces/DualPrimal.lean#L15451) |
+| Strict floor slack | Exact bisection brackets a supporting parameter with geometric decay of the bracket width. | [Bisection](../References/Interfaces/DualPrimal.lean#L14977) |
+| Positive profile, including repeated strengths | A strict tail comparison characterizes [interior corners](../References/Interfaces/Corners.md#the-finite-test). | [Criterion](../References/Interfaces/DualPrimal.lean#L16989) |
+| Positive dimensions and arbitrary strengths | The number of corners is at most the dimension minus one. The bound is attained whenever there are at least as many probes as dimensions. | [Bound](../References/Interfaces/DualPrimal.lean#L16972) · [Construction](../References/Interfaces/DualPrimal.lean#L17517) |
+| Positive discrepancy allowance and positive exterior gain bound | A directional floor characterizes the [uniform linear step bound](../References/Interfaces/LinearStep.md) over admissible matrix triples. | [Equivalence](../References/Interfaces/DualPrimal.lean#L17744) |
+
+## Reaction constraints and nested errors
+
+| Setting | Statement | Lean |
+|---|---|---|
+| Isotropic nominal operators, symmetric positive semidefinite trial reaction, positive attainable directional ceiling | The least uniform gain is the maximum of the two endpoint gains. | [Minimax](../References/Interfaces/DualPrimal.lean#L18087) |
+| Six strengths and fixed relaxation $1/4$ | The set of gain-minimizing designs is given by a directional floor. The best trace score has a jump at $c=1$ and five interior corners on the plateau in $z=c^2/25$. | [Designs](../References/Interfaces/DualPrimal.lean#L18215) · [Jump](../References/Interfaces/DualPrimal.lean#L18283) · [Corners](../References/Interfaces/DualPrimal.lean#L18391) |
+| Same stiffnesses with a common variable relaxation | The Richardson weight minimizes the least attainable uniform gain. Positive work without reciprocity does not imply the fixed-weight bound. | [Relaxation](../References/Interfaces/DualPrimal.lean#L18445) · [Shear](../References/Interfaces/DualPrimal.lean#L18505) |
+| Contractive composition, convergent iterates and a fixed point | The signed defect tends to zero exactly when the limit is the fixed point. Two constant errors can cancel. | [Criterion](../References/Interfaces/DualPrimal.lean#L18553) · [Counterexample](../References/Interfaces/DualPrimal.lean#L18643) |
+| Two convergent trajectories with equal inner errors and opposite outer errors, uniform inverse estimate | The two limits are exact if and only if the errors separately tend to zero. | [Paired criterion](../References/Interfaces/DualPrimal.lean#L18733) |
+
 ## Test directions and matrix approximation
 
 | Hypotheses | Statement | Formal result |

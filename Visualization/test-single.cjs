@@ -41,10 +41,23 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       }
       ok.equal(moved.size,labels.length);
       await p.locator('#companions').click();
-      ok.equal(await p.locator('#results button').count(),893);
+      ok.equal(await p.locator('#results button').count(),1438);
       await p.locator('#query').fill('DualPrimal.');
-      ok.equal(await p.locator('#results button').count(),655);
+      ok.equal(await p.locator('#results button').count(),1200);
       for (const [term,source,body] of [
+        ['DualPrimal.passive_rate_minimax', 'Interfaces/DualPrimal.lean#L18417', '(1-2*ω) ω 1 (c/Real.sqrt 165) g'],
+        ['DualPrimal.passive_trace_discontinuous', 'Interfaces/DualPrimal.lean#L18292', '¬ ContinuousAt f 1'],
+        ['DualPrimal.passive_five_corners', 'Interfaces/DualPrimal.lean#L18391', 'z = 165*(28/4621)'],
+        ['DualPrimal.passive_optimal_relaxation', 'Interfaces/DualPrimal.lean#L18445', 'passiveBest c ↔ ω = passiveRelax c'],
+        ['DualPrimal.shear_counterexample', 'Interfaces/DualPrimal.lean#L18505', 'passiveSix (9/5)^2 < 74/125'],
+        ['DualPrimal.nested_counterexample', 'Interfaces/DualPrimal.lean#L18643', '(∀ k, 0 < a k ∧ 0 < b k)'],
+        ['DualPrimal.nested_pair_iff', 'Interfaces/DualPrimal.lean#L18733', 'z = u ∧ v = u ↔ Tendsto a atTop (𝓝 0)'],
+        ['DualPrimal.design_quad_exact', 'Interfaces/DualPrimal.lean#L12676', 'then quadScore x else 400/529'],
+        ['DualPrimal.frontier_examples', 'Interfaces/DualPrimal.lean#L13139', '(36/109)) (80/109)'],
+        ['DualPrimal.triple_frontier', 'Interfaces/DualPrimal.lean#L14527', 'tripleStrength d) (tripleScore d)'],
+        ['DualPrimal.joint_corner_finite_test', 'Interfaces/DualPrimal.lean#L16989', 'cornerRatio k / (1 + h i))^2 * thresholdMass'],
+        ['DualPrimal.joint_corner_sharp_redundant', 'Interfaces/DualPrimal.lean#L17517', '(∀ i, 1 < s i) ∧ {d | jointCorner n s d}.Finite'],
+        ['DualPrimal.step_six_iff', 'Interfaces/DualPrimal.lean#L17761', 'Real.sqrt 165 * ε / 4 ≤ τ'],
         ['DualPrimal.finite_peak_characterization','Interfaces/DualPrimal.lean#L6035','profileStationary'],
         ['DualPrimal.finite_peak_moves','Interfaces/DualPrimal.lean#L6138','profileMaximizer'],
         ['DualPrimal.second_shift_limit','Interfaces/DualPrimal.lean#L6207','5992704'],
@@ -104,7 +117,7 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       await p.locator('#close').click();
       await p.locator('#reset').click();
       ok.deepEqual(await inspect(),front);
-      await p.locator('#find').click();ok.equal(await p.locator('#results button').count(),3242);
+      await p.locator('#find').click();ok.equal(await p.locator('#results button').count(),3787);
       await p.locator('#query').fill('DDM.Schur.condensation');
       await p.getByText('DDM.Schur.condensation',{exact:true}).first().click();
       await p.locator('#more').click();ok((await p.locator('#results button').count())>1);
@@ -124,7 +137,7 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       ok(await p.locator('dialog').isVisible());ok.equal(errors.length,0);
       const tested=await p.evaluate(()=>records.every(j=>D.snippets[j]&&D.decl[j][2]>0));
       ok(tested);
-      console.log(width,'passed rotation, 30 moving captions and their hit areas, search, filter, drag, tip and all 3242 excerpts.');
+      console.log(width,'passed rotation, 30 moving captions and their hit areas, search, filter, drag, tip and all 3787 excerpts.');
       await p.close();
     }
   }finally{await b.close()}

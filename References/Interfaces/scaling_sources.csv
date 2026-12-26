@@ -92,3 +92,65 @@ TR2015-979,Calvo and Widlund,2015,https://cs.nyu.edu/media/publications/TR2015-9
 "Proc. Amer. Math. Soc. 138, 1721–1731","Ambrozie, Kuzma and Müller",2010,https://www.imar.ro/~purice/Inst/2013/CAmbrozie/proc10184.pdf,7,Example 3.1,264154391ee98a7a5b11aa12ea57f804a36a55c40dd1a43a8256c65cedee68cf
 "Linear Algebra Appl. 733, 178–204","Faber, Liesen and Tichý",2026,https://depositonce.tu-berlin.de/bitstreams/f1c1a6dd-068c-40e8-a7dd-19bf270155bd/download,24,Theorem 24,066c6690d60a9224c1c44e3c2596f0deb6f03b9db788ebb776fae8c78d222fd0
 "Integral Equations Operator Theory 61, 187–210","Davidson, Marcoux and Radjavi",2008,https://www.math.uwaterloo.ca/~krdavids/Preprints/DavMarRadTrans2.pdf,4,Example 1.4,6c6b83c0b852ac62219a2a80b645fb323ca755dac559d70d4cdafc6d2f3a611a
+"Proc. Natl. Acad. Sci. USA 99, 4178–4184",Kadison,2002,https://nsoum.github.io/misc/collected-works-of-kadison/2000s/2002_ThePythagoreanTheoremI.TheFiniteCase.pdf,4,Theorem 7,7563a0216896b8d3c5ed672d328e0697f549b361b2a56d6789e481cfe8162c21
+0710.1258,Massey and Ruiz,2007,https://arxiv.org/pdf/0710.1258v1,4,Proposition 2.3,800546e2a521ee0c4c0e39dee5b796ef872d90963041a2b418eff69e23d4577e
+0710.1258,Massey and Ruiz,2007,https://arxiv.org/pdf/0710.1258v1,8,Theorem 4.7,800546e2a521ee0c4c0e39dee5b796ef872d90963041a2b418eff69e23d4577e
+1210.7397,"Zhao, Chen and Lee",2012,https://arxiv.org/pdf/1210.7397v1,10,Theorem 4.3,c88aaaf047cd1db30b747612ee8f7fbe72acd2e2c5fb2b7c5f0f972ed55b4cb1
+1210.7397,"Zhao, Chen and Lee",2012,https://arxiv.org/pdf/1210.7397v1,11,Fig. 2,c88aaaf047cd1db30b747612ee8f7fbe72acd2e2c5fb2b7c5f0f972ed55b4cb1
+2011.05761,Loukili and Maslouhi,2020,https://arxiv.org/pdf/2011.05761v2,8,(25),da76b3355843e0cca2baf494d00f13b19b1634ce4f42c422ba98c19e3b4e93f8
+2011.05761,Loukili and Maslouhi,2020,https://arxiv.org/pdf/2011.05761v2,9,Proposition 4.7,da76b3355843e0cca2baf494d00f13b19b1634ce4f42c422ba98c19e3b4e93f8
+2011.05761,Loukili and Maslouhi,2020,https://arxiv.org/pdf/2011.05761v2,10,Theorem 4.8,da76b3355843e0cca2baf494d00f13b19b1634ce4f42c422ba98c19e3b4e93f8
+"Math. Program. Comput. 6, 151–169","Cominetti, Mascarenhas and Silva",2014,https://www.ime.unicamp.br/~pjssilva/pdfs/papers/cqk.pdf,3,A dual reformulation,47f80c7faa41bf6a58ecb02b0f066252f58cbe6fc7242c5f776fb38e1dbacfad
+"Math. Program. Comput. 6, 151–169","Cominetti, Mascarenhas and Silva",2014,https://www.ime.unicamp.br/~pjssilva/pdfs/papers/cqk.pdf,4,(6),47f80c7faa41bf6a58ecb02b0f066252f58cbe6fc7242c5f776fb38e1dbacfad
+"Appl. Comput. Harmon. Anal. 10, 203–233","Goyal, Kovačević and Kelner",2001,https://math.mit.edu/~kelner/publications/GKK_ACHA2001.pdf,19,Theorem 4.4,2a30ff7eb23faa8c574a4b6c61f9e863776593e977d737734f75bf01af31cf69
+"Appl. Comput. Harmon. Anal. 10, 203–233","Goyal, Kovačević and Kelner",2001,https://math.mit.edu/~kelner/publications/GKK_ACHA2001.pdf,28,(A.19),2a30ff7eb23faa8c574a4b6c61f9e863776593e977d737734f75bf01af31cf69
+"J. Mach. Learn. Res. 19(23), 1–39",Dereziński and Warmuth,2018,https://www.jmlr.org/papers/volume19/17-781/17-781.pdf,10,Theorem 6,77b7acc714c4b77d522a4620d263bdc2e392f5e37e4e045a065e9d44a820a295
+"Statist. Sinica 35, 203–224","Gao, Ye, Zeng and Zhou",2025,https://www3.stat.sinica.edu.tw/statistica/oldpdf/A35n110.pdf,7,Theorem 2,8ebbf14faf064452927c6b5165f0260b84713beaee7bbfd50d1f9e0f8fc352f0
+"Statist. Sinica 35, 203–224","Gao, Ye, Zeng and Zhou",2025,https://www3.stat.sinica.edu.tw/statistica/oldpdf/A35n110.pdf,8,Example 1,8ebbf14faf064452927c6b5165f0260b84713beaee7bbfd50d1f9e0f8fc352f0
+1210.0139,Fickus et al.,2012,https://arxiv.org/pdf/1210.0139v1,3,(4),b2b00ca9e668fcd003559ddc03f179bd80ad0045259d7e4f0a82ad4075e0d45a
+1210.0139,Fickus et al.,2012,https://arxiv.org/pdf/1210.0139v1,4,Theorem 1,b2b00ca9e668fcd003559ddc03f179bd80ad0045259d7e4f0a82ad4075e0d45a
+1212.3359,"Achanta, Xu and Dasgupta",2012,https://arxiv.org/pdf/1212.3359v1,2,Problem formulation,aaf8ad461e16139c0c35011250442fc550db57f5efb7017b16d59acdfe0c77e9
+1212.3359,"Achanta, Xu and Dasgupta",2012,https://arxiv.org/pdf/1212.3359v1,3,Theorem 4.1,aaf8ad461e16139c0c35011250442fc550db57f5efb7017b16d59acdfe0c77e9
+1204.1880,Kutyniok et al.,2012,https://arxiv.org/pdf/1204.1880v3,4,Definition 2.1,7a16387a9ba3a54fc1ddf34ed8f14b34620a3e8ffc67cbde02a10c1b6528480e
+1204.1880,Kutyniok et al.,2012,https://arxiv.org/pdf/1204.1880v3,8,Theorem 2.7,7a16387a9ba3a54fc1ddf34ed8f14b34620a3e8ffc67cbde02a10c1b6528480e
+2411.00502,"Arati, Devaraj and Mondal",2024,https://arxiv.org/pdf/2411.00502v1,6,Proposition 3.1,e9e4d92b19000f4417695168ff01c6e272b3a27722342ee3f0ac89db0b22efcf
+2204.12695,Nakai et al.,2022,https://arxiv.org/pdf/2204.12695v2,4,(3),9280c7104ee1a5d5b8b438a492299221c8084fb95796d92a678c444a89e67f6c
+2204.12695,Nakai et al.,2022,https://arxiv.org/pdf/2204.12695v2,4,(4),9280c7104ee1a5d5b8b438a492299221c8084fb95796d92a678c444a89e67f6c
+2204.12695,Nakai et al.,2022,https://arxiv.org/pdf/2204.12695v2,18,Figure 12,9280c7104ee1a5d5b8b438a492299221c8084fb95796d92a678c444a89e67f6c
+2609.20306,Zhang,2026,https://arxiv.org/pdf/2609.20306v1,1,(1.1),6b04953bd40fa7d2ea79d087e4251c33533a7ca786b4c4266cf96c62ae1a2387
+2609.20306,Zhang,2026,https://arxiv.org/pdf/2609.20306v1,3,Theorem 1.1,6b04953bd40fa7d2ea79d087e4251c33533a7ca786b4c4266cf96c62ae1a2387
+2604.14497,White et al.,2026,https://arxiv.org/pdf/2604.14497v1,5,(14),bc15cf50c091c8866c93d5b412c39cef1e0aad56597be186edd127bba5ca9143
+2604.14497,White et al.,2026,https://arxiv.org/pdf/2604.14497v1,6,(15),bc15cf50c091c8866c93d5b412c39cef1e0aad56597be186edd127bba5ca9143
+"IEEE Robot. Autom. Lett. 3, 827–834",Xie and Maciejewski,2018,https://atmos.colostate.edu/~aam/pdf/journals/99.pdf,2,(5),5492dfbcf9a48f518ef779222ce173ca650e581a23e0d9746179719f8d1fb2cc
+2606.08796,Wang et al.,2026,https://arxiv.org/pdf/2606.08796v1,9,Algorithm 1,76fc04bead2f9db6047bec97adc4ffecc57215ee52aa8a99fdac77a9f3f749b7
+0709.2340,Kutyniok et al.,2007,https://arxiv.org/pdf/0709.2340v1,8,Robustness to Subspace Erasures,ffc6a8850add30674061ee887441293012aad1d3afa23cadc9ba0956f40d9bca
+0709.2340,Kutyniok et al.,2007,https://arxiv.org/pdf/0709.2340v1,10,(9),ffc6a8850add30674061ee887441293012aad1d3afa23cadc9ba0956f40d9bca
+1107.1912,"Fickus, Mixon and Poteet",2011,https://arxiv.org/pdf/1107.1912v1,2,Problem 1,ab4a2684280262fd96de99916402aafd364d86e46b85cc8781a45a465dc69ad1
+1107.1912,"Fickus, Mixon and Poteet",2011,https://arxiv.org/pdf/1107.1912v1,3,Theorem 3,ab4a2684280262fd96de99916402aafd364d86e46b85cc8781a45a465dc69ad1
+1807.10899,Bruckstein et al.,2018,https://arxiv.org/pdf/1807.10899v1,8,(7),98b14050ccccef8172afb439f598cceb4e956899505210a7a0adcb3900d9a5e8
+1807.10899,Bruckstein et al.,2018,https://arxiv.org/pdf/1807.10899v1,9,(8),98b14050ccccef8172afb439f598cceb4e956899505210a7a0adcb3900d9a5e8
+1911.01061,vom Ende and Dirr,2019,https://arxiv.org/pdf/1911.01061v5,4,Definition 1,32758b169e6c7636487000396a2e190bac59bc7f61f0a7a84c4a67bf39140e06
+1911.01061,vom Ende and Dirr,2019,https://arxiv.org/pdf/1911.01061v5,5,Proposition 1,32758b169e6c7636487000396a2e190bac59bc7f61f0a7a84c4a67bf39140e06
+2008.11829,"Schoot Uiterkamp, Gerards and Hurink",2020,https://arxiv.org/pdf/2008.11829v1,6,Corollary 3,ae4ff6851e53980fc8c8998b01b1e6385e15ef9b5ea34829dae39f6ffdbdcff2
+2008.11829,"Schoot Uiterkamp, Gerards and Hurink",2020,https://arxiv.org/pdf/2008.11829v1,7,Optimization over a single linear constraint,ae4ff6851e53980fc8c8998b01b1e6385e15ef9b5ea34829dae39f6ffdbdcff2
+"J. Statist. Plann. Inference 200, 87–101",Cheng and Yang,2019,https://par.nsf.gov/servlets/purl/10357373,4,Theorem 3.1,fe6fb04bfde67ef7829be7969710e534aadacea335643e673ba4e72ddf7e583a
+"SIAM J. Optim. 23, 1689–1717","Aravkin, Burke and Friedlander",2013,https://sites.math.washington.edu/~burke/papers/reprints/75-value_fnc2013.pdf,11,Theorem 5.2,9cdc9224cc7f21b39cf9a6aa83decf9e21bb14fc75fc65abab88cb58286196e6
+Lehigh ISE Technical Report 19T-018,Mohammad-Nezhad and Terlaky,2019,https://engineering.lehigh.edu/sites/engineering.lehigh.edu/files/_DEPARTMENTS/ise/pdf/tech-papers/19/ISE_Report%2819T-018%29.pdf,11,Definition 4,db1c9ad3f14e9c1af9e3ab34a2c607975e846cfe714562f8d0ca93f2de79fa96
+Lehigh ISE Technical Report 19T-018,Mohammad-Nezhad and Terlaky,2019,https://engineering.lehigh.edu/sites/engineering.lehigh.edu/files/_DEPARTMENTS/ise/pdf/tech-papers/19/ISE_Report%2819T-018%29.pdf,12,Lemma 3,db1c9ad3f14e9c1af9e3ab34a2c607975e846cfe714562f8d0ca93f2de79fa96
+"J. Global Optim., online edition, 10.1007/s10898-022-01223-2","Gebken, Bieker and Peitz",2022,https://d-nb.info/1279586060/34,11,Lemma 4,4e768170b898c7790c5c6e5d57e9b035f8e6704870ced512298a196b54a6787b
+"J. Global Optim., online edition, 10.1007/s10898-022-01223-2","Gebken, Bieker and Peitz",2022,https://d-nb.info/1279586060/34,22,Fig. 5b,4e768170b898c7790c5c6e5d57e9b035f8e6704870ced512298a196b54a6787b
+"Ann. Inst. Fourier 48, 769–783",Kurdyka,1998,https://www.numdam.org/article/AIF_1998__48_3_769_0.pdf,5,Lemma 1,424b7fff5aa7b3b7127524535c9a49a0f65a2202f14424f0b22b39ecb8ab1768
+"Ann. Inst. Fourier 48, 769–783",Kurdyka,1998,https://www.numdam.org/article/AIF_1998__48_3_769_0.pdf,5,Lemma 2,424b7fff5aa7b3b7127524535c9a49a0f65a2202f14424f0b22b39ecb8ab1768
+"DD XVI, proceedings manuscript, 10.1007/978-3-540-34469-8_4",Deparis et al.,2007,https://cims.nyu.edu/dd16/proceedings/quarteroni_DD16.pdf,5,(6),5e12d74306a811176a3644b93a4dc56bba8b789ca60f10bc3056e9e0357cb01e
+"DD XVI, proceedings manuscript, 10.1007/978-3-540-34469-8_4",Deparis et al.,2007,https://cims.nyu.edu/dd16/proceedings/quarteroni_DD16.pdf,6,(9),5e12d74306a811176a3644b93a4dc56bba8b789ca60f10bc3056e9e0357cb01e
+"DD XVI, proceedings manuscript, 10.1007/978-3-540-34469-8_4",Deparis et al.,2007,https://cims.nyu.edu/dd16/proceedings/quarteroni_DD16.pdf,7,(11),5e12d74306a811176a3644b93a4dc56bba8b789ca60f10bc3056e9e0357cb01e
+1705.05201,Monge and Birken,2017,https://arxiv.org/pdf/1705.05201v1,14,(31),1c7b437045b3e1b06cec5b2e6cdf0ba92965c050baa17ded4d085972bf85e5c5
+2103.09562,"Gander, Masson and Vanzan",2021,https://arxiv.org/pdf/2103.09562v2,3,(5),b0cdc4b44d1780f4c5f47adc4b5872cddbc2fe59c11af43e33b8bec2071295ff
+2103.09562,"Gander, Masson and Vanzan",2021,https://arxiv.org/pdf/2103.09562v2,4,(7),b0cdc4b44d1780f4c5f47adc4b5872cddbc2fe59c11af43e33b8bec2071295ff
+0911.1501,"Guevara Vasquez, Milton and Onofrei",2009,https://arxiv.org/pdf/0911.1501v1,5,Lemma 2,8875eb6606ba7694d2428190a397e3f9f3943f1f5aec9f36d0456499feb90cad
+1612.01354,Gillis and Sharma,2016,https://arxiv.org/pdf/1612.01354v2,1,(P),d0cd128e1d264409f147c4424f01cdd7a781f43c61085f25c7b3385458d2bb01
+1612.01354,Gillis and Sharma,2016,https://arxiv.org/pdf/1612.01354v2,3,Lemma 2.1,d0cd128e1d264409f147c4424f01cdd7a781f43c61085f25c7b3385458d2bb01
+"Zhang, Multilevel Iterative Methods, v0.9",Zhang,2023,https://lsec.cc.ac.cn/~zhangcs/pub/course2023/mgnote.pdf,47,Remark 2.10,6f10d92478859b9233f05d7028771ba83e8bdc6db0995c2fb4e0f0be66504879
+1309.7766,Birken,2013,https://arxiv.org/pdf/1309.7766v2,6,Theorem 4,fbd801ace6ee300562d043aa652ebc0c074c00f44efebd2c64c0135cf7f74d0f
+1309.7766,Birken,2013,https://arxiv.org/pdf/1309.7766v2,7,(17),fbd801ace6ee300562d043aa652ebc0c074c00f44efebd2c64c0135cf7f74d0f
+1309.7766,Birken,2013,https://arxiv.org/pdf/1309.7766v2,7,(18),fbd801ace6ee300562d043aa652ebc0c074c00f44efebd2c64c0135cf7f74d0f

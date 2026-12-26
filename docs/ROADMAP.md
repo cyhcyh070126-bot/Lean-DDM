@@ -1,5 +1,11 @@
 # A guide to the domain decomposition results
 
+## From interface measurements to a bound on one step
+
+Start with [simultaneous tests](../References/Interfaces/BlockTests.md) and keep the fitted residual fixed across the columns of a measured block. Loss of part of a column leads to the [trace and directional scores](../References/Interfaces/ProbeDesign.md). The [corner count](../References/Interfaces/Corners.md) measures how often the marginal cost of the directional guarantee changes discontinuously. The [reaction estimate](../References/Interfaces/LinearStep.md) uses that guarantee directly in an interface iteration.
+
+The [reciprocal case](../References/Interfaces/LinearStep.md#positive-semidefinite-reactions) adds a stiffness constraint with scalar nominal maps. The [nested criterion](../References/Interfaces/NestedErrors.md) treats separately perturbed calls. Two extensions would be noncommuting stiffnesses and simultaneous losses beyond the present budget.
+
 ## Interface weights and coarse constraints
 
 The [real block test](../References/Interfaces/BlockTests.md) exhibits a family in which an optimal test needs as many vectors as the dimension of the input. For an interface operator with a smaller active eigenspace, the corresponding question is the least rank of an optimal second moment. One approach is to impose the active weight constraints on that eigenspace and compare the resulting ranks with the [two-jump example](../References/Interfaces/Phases.md#two-jumps-with-common-weights).

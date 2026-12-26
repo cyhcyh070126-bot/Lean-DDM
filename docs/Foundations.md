@@ -2,7 +2,7 @@
 
 [The model](../README.md#the-model) · [3D explorer](../Visualization/explorer.html?raw=1) · [Historical sources](../References/Classical.md) · [More proof paths](../Supplements/Atlas/Paths.md)
 
-## 55 routes through the proofs
+## 71 routes through the proofs
 
 In the downloaded explorer, choose **Follow a proof** and use the numbered steps. Each step after the first uses the preceding declaration in its Lean body. Other hypotheses and dependencies still enter at every step. The links below open the actual source lines.
 
@@ -532,6 +532,165 @@ In the downloaded explorer, choose **Follow a proof** and use the numbered steps
 | 2 | [`DualPrimal.trace_full`](../References/Interfaces/DualPrimal.lean#L9505) | **Normalize the coordinate vectors.** r = n<br>The coordinate test forces unit loss and the identity residual attains it. |
 | 3 | [`DualPrimal.trace_two_blocks`](../References/Interfaces/DualPrimal.lean#L9524) | **Compare two and three tests.** n = 3<br>The third independent block detects the gap missed by every pair. |
 
+### 56. Probe design · Worst fitted loss
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.moment_scaled_gap`](../References/Interfaces/DualPrimal.lean#L9704) | **Separate the excess loss.** R₀ = nS / tr S<br>If SQ = cI and tr S is positive, the gap equals the loss of R − R₀. |
+| 2 | [`DualPrimal.moment_scaled_minimum`](../References/Interfaces/DualPrimal.lean#L9712) | **Fit one symmetric residual.** min = n²c / tr S<br>For symmetric S the normalized fit has trace n and attains the minimum. |
+| 3 | [`DualPrimal.attenuation_value`](../References/Interfaces/DualPrimal.lean#L9924) | **Attenuate one probe.** Qⱼ = Q − wⱼwⱼᵀ/sⱼ<br>Starting with invertible Q, the scaled equation also covers a singular damaged moment. |
+| 4 | [`DualPrimal.attenuation_criterion`](../References/Interfaces/DualPrimal.lean#L9970) | **Test every loss scenario.** bⱼ ≤ (n²/g − tr H)(sⱼ − aⱼ)<br>For H = Q⁻¹, aⱼ is the leverage and bⱼ the squared norm of Hwⱼ. The target g is positive. |
+| 5 | [`DualPrimal.probe_stability`](../References/Interfaces/DualPrimal.lean#L10080) | **Measure the slack.** ∑ ‖yⱼHwⱼ − S wⱼ‖² ≤ n²/g − S²<br>Here S is the scalar nM − ∑(M − yⱼ) for admissible weights and unit total probe energy. |
+| 6 | [`DualPrimal.probe_bound`](../References/Interfaces/DualPrimal.lean#L10101) | **Bound the guaranteed score.** g ≤ n²/S²<br>A positive admissible S bounds the worst fitted loss for every design. |
+
+### 57. Probe design · Realizing the optimal frame
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.frame_boundary_orthogonal`](../References/Interfaces/DualPrimal.lean#L10930) | **Find an orthogonal pair.** vⱼᵀvₖ = 0<br>In a Parseval frame a vector of squared norm one is orthogonal to all the others. |
+| 2 | [`DualPrimal.frame_mix_restore`](../References/Interfaces/DualPrimal.lean#L10984) | **Rotate two vectors.** ℓⱼ + ℓₖ = tⱼ + tₖ<br>A plane rotation restores both prescribed energies while preserving the identity moment. |
+| 3 | [`DualPrimal.frame_realization`](../References/Interfaces/DualPrimal.lean#L11013) | **Prescribe every squared norm.** 0 ≤ ℓⱼ ≤ 1,  ∑ ℓⱼ = n<br>Induction on the number of fractional entries constructs a real Parseval frame. |
+| 4 | [`DualPrimal.reserve_optimum`](../References/Interfaces/DualPrimal.lean#L12635) | **Scale the frame.** G = n²/S²<br>Scaling by a reserve profile attains this score with S = nM − ∑(M − yⱼ). |
+| 5 | [`DualPrimal.design_quad_exact`](../References/Interfaces/DualPrimal.lean#L12676) | **Evaluate five probes.** G = 400/529 for x ≥ 23/12<br>The strengths are (x, 11/6, 22/15, 1, 1), with x ≥ 11/6. The second branch is constant. |
+
+### 58. Probe design · The weakest direction
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.floor_frame_gap`](../References/Interfaces/DualPrimal.lean#L11417) | **Subtract the damaged contribution.** Pₖ(x) = d‖x‖² + dRₖ(x)<br>The scaled Parseval construction expresses the remaining sample power as a floor plus a remainder. |
+| 2 | [`DualPrimal.floor_frame_safe`](../References/Interfaces/DualPrimal.lean#L11429) | **Protect every direction.** Pₖ(x) ≥ d‖x‖²<br>The remainder is nonnegative for each attenuated probe k and every input x. |
+| 3 | [`DualPrimal.floor_attains`](../References/Interfaces/DualPrimal.lean#L11450) | **Set the total energy to one.** C = ∑ sⱼℓⱼ/(sⱼ − ℓⱼ)<br>With q > 1, ℓⱼ = min(1, sⱼ/q) and ∑ ℓⱼ = n, the construction attains d = 1/C. |
+| 4 | [`DualPrimal.floor_optimum`](../References/Interfaces/DualPrimal.lean#L12688) | **Match the upper bound.** d = 1/C<br>No unit-energy probe family guarantees a greater minimum squared gain. |
+| 5 | [`DualPrimal.common_levels_optima`](../References/Interfaces/DualPrimal.lean#L12748) | **Compare both criteria.** pⱼ(A) = pⱼ(E) for every j<br>When positive scores are feasible, a common optimum exists exactly when the two energy profiles agree. |
+
+### 59. Probe design · Planar tradeoff
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.frontier_direction`](../References/Interfaces/DualPrimal.lean#L12863) | **Test the dual probe.** d bⱼ ≤ aⱼ − aⱼ²/sⱼ<br>The directional floor limits the squared dual norm bⱼ in terms of the leverage aⱼ. |
+| 2 | [`DualPrimal.frontier_upper`](../References/Interfaces/DualPrimal.lean#L12888) | **Bound the trace score.** G ≤ 36p(1−p)/(9+7p)<br>For strengths (x, 9/7, 1), compare all designs at the floor prescribed by an admissible share p. |
+| 3 | [`DualPrimal.frontier_exact`](../References/Interfaces/DualPrimal.lean#L12918) | **Attain the bound on two axes.** d = min((1−1/x)p, 9(1−p)/16)<br>The first probe receives energy p. Both remaining probes lie on the other axis and split the balance 9 to 7. |
+| 4 | [`DualPrimal.frontier_constrained`](../References/Interfaces/DualPrimal.lean#L13053) | **Impose the required gain.** d ≤ 9(x−1)/(25x−16)<br>For x ≥ 16/7, projecting the trace-optimal share onto the feasible interval gives the optimal score. |
+| 5 | [`DualPrimal.frontier_examples`](../References/Interfaces/DualPrimal.lean#L13139) | **Compare the endpoints at x = 3.** 36/49 → 216/295<br>Raising the squared gain from 2/7 to 18/59 reduces the trace score by a fraction 1/295. |
+
+### 60. Probe design · Scalar reduction
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.mix_moment_bound`](../References/Interfaces/DualPrimal.lean#L13350) | **Mix the row moments.** (∑ wa)² ≤ (∑ wb)(∑ wp)<br>Cauchy–Schwarz preserves a² ≤ bp under a common nonnegative combination. |
+| 2 | [`DualPrimal.mix_admissible`](../References/Interfaces/DualPrimal.lean#L13371) | **Preserve both targets.** d b ≤ a − a²/s<br>A balanced redistribution preserves both the directional and trace inequalities. |
+| 3 | [`DualPrimal.joint_necessary`](../References/Interfaces/DualPrimal.lean#L13714) | **Extract positive scales.** ∑ ℓᵢxᵢ = 1<br>A feasible positive trace score yields scales with a common value on rows where ℓᵢ < 1. |
+| 4 | [`DualPrimal.joint_profile_iff`](../References/Interfaces/DualPrimal.lean#L13745) | **Recover actual probes.** wᵢ = √xᵢ vᵢ<br>Scaling a Parseval frame gives the converse and realizes both guarantees in the same family. |
+| 5 | [`DualPrimal.joint_scalar_iff`](../References/Interfaces/DualPrimal.lean#L14116) | **Introduce the surcharge.** ∑ ℓᵢ/xᵢ + t ≤ n²/g<br>Write hᵢ = ℓᵢ/(sᵢ − ℓᵢ). The surcharge t must dominate hᵢ/xᵢ on every row. |
+| 6 | [`DualPrimal.joint_one_parameter`](../References/Interfaces/DualPrimal.lean#L14130) | **Clip at fixed surcharge.** xᵢ = max(u, hᵢ/t, d(1+hᵢ))<br>For each feasible t the level u enforces the total energy constraint. |
+
+### 61. Probe design · Three unequal losses
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.scalar_certificate_minimal`](../References/Interfaces/DualPrimal.lean#L13829) | **Minimize the reciprocal cost.** L = ∑ ℓᵢ/xᵢ + t<br>A certificate bounds the price of every feasible competitor at the same floor. |
+| 2 | [`DualPrimal.joint_certificate`](../References/Interfaces/DualPrimal.lean#L14170) | **Convert cost to score.** G = n²/L<br>A minimizing allocation yields the largest guaranteed trace score. |
+| 3 | [`DualPrimal.triple_optimum`](../References/Interfaces/DualPrimal.lean#L14456) | **Use three orthogonal probes.** G = 9/(1/a + 1/b + 100/(9c))<br>For strengths (2, 103/91, 100/91), the third scenario attains the worst score. |
+| 4 | [`DualPrimal.triple_shared`](../References/Interfaces/DualPrimal.lean#L14481) | **Keep two scenarios tied.** 6/17 ≤ p ≤ 15/41<br>Here p = 103d/12. The second squared length is p and the third is 4p/3. |
+| 5 | [`DualPrimal.triple_frontier`](../References/Interfaces/DualPrimal.lean#L14527) | **Join the four branches.** 0 ≤ d ≤ 36/781<br>The four formulas give the optimal trace score over the full range of feasible nonnegative floors. |
+
+### 62. Probe design · All maximizing families
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.scalar_certificate_bound`](../References/Interfaces/DualPrimal.lean#L13790) | **Retain the reciprocal remainder.** L(x,t) + R(x,z) ≤ L(z,v)<br>A weighted sum of squares measures the cost of changing the scales from x to z. |
+| 2 | [`DualPrimal.scalar_certificate_gap`](../References/Interfaces/DualPrimal.lean#L13819) | **Control each deviation.** R(x,z) ≥ 0<br>Positive row weights and nonnegative penalties make every term nonnegative. |
+| 3 | [`DualPrimal.scalar_certificate_unique`](../References/Interfaces/DualPrimal.lean#L13837) | **Identify equal costs.** z = x,  v = t<br>Equality fixes the minimizing scales and the surcharge. |
+| 4 | [`DualPrimal.joint_row_equality`](../References/Interfaces/DualPrimal.lean#L15214) | **Recover both row moments.** pⱼ = ℓⱼxⱼ,  bⱼ = ℓⱼ/xⱼ<br>At the certified price the row energies and squared dual norms are determined. |
+| 5 | [`DualPrimal.joint_rigidity`](../References/Interfaces/DualPrimal.lean#L15358) | **Return to the original probes.** wⱼᵀQ⁻¹wⱼ = ℓⱼ<br>Every maximizing family has the prescribed leverage and energy in each row. |
+| 6 | [`DualPrimal.joint_all_designs`](../References/Interfaces/DualPrimal.lean#L15451) | **Describe the remaining freedom.** wⱼ = √xⱼ vⱼ,  ‖vⱼ‖² = ℓⱼ<br>The maximizers are exactly the prescribed scalings of real Parseval frames with these squared norms. |
+
+### 63. Probe design · Supporting slopes and corners
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.price_perspective`](../References/Interfaces/DualPrimal.lean#L16474) | **Vary the energy budget.** B = ∑ ℓᵢzᵢ<br>Normalizing by B changes the required floor from d to d/B in the supporting inequality. |
+| 2 | [`DualPrimal.price_variation`](../References/Interfaces/DualPrimal.lean#L16541) | **Take a one-sided variation.** μ = (G − dβ)L²/n²<br>A supporting slope β at score G = n²/L determines the multiplier μ for the energy budget. |
+| 3 | [`DualPrimal.tangent_certificate`](../References/Interfaces/DualPrimal.lean#L16909) | **Recover the row multipliers.** ∑ ℓᵢγᵢ = 1<br>Testing individual coordinates and the surcharge reconstructs a certificate for the given slope. |
+| 4 | [`DualPrimal.joint_corner_iff`](../References/Interfaces/DualPrimal.lean#L16931) | **Locate possible corners.** k < max hᵢ<br>Two distinct supporting slopes at an interior floor require an attained nonmaximal weight k. |
+| 5 | [`DualPrimal.joint_corner_finite_test`](../References/Interfaces/DualPrimal.lean#L16989) | **Test the strict tail.** θ² ∑ ℓᵢhᵢ < 1 + ∑ ℓᵢ/hᵢ<br>Both sums use hᵢ > k. Set θ = (1 + 1/k)/(1 + min hᵢ). Equality fails the corner test. |
+| 6 | [`DualPrimal.joint_corner_terminal`](../References/Interfaces/DualPrimal.lean#L17005) | **Order the passing weights.** k < l < max hᵢ<br>If k passes, every larger attained weight below the maximum also gives a corner. |
+
+### 64. Probe design · Sharp count at fixed redundancy
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.joint_corner_locations`](../References/Interfaces/DualPrimal.lean#L16954) | **Index corners by weights.** 1/d = ∑ ℓᵢ max(1+hᵢ, (1+1/k)hᵢ)<br>Every interior corner arises from an attained weight k below the maximum. |
+| 2 | [`DualPrimal.joint_corner_bound`](../References/Interfaces/DualPrimal.lean#L16960) | **Count distinct levels.** number of corners ≤ n − 1<br>Each row below the maximum uses one unit of leverage, leaving positive leverage at the maximum. |
+| 3 | [`DualPrimal.joint_corner_dimension`](../References/Interfaces/DualPrimal.lean#L16972) | **Include rank loss.** n ≥ 1,  r ≥ 1<br>The bound also holds when no positive floor can be guaranteed. |
+| 4 | [`DualPrimal.redundant_explicit`](../References/Interfaces/DualPrimal.lean#L17490) | **Split the largest weight.** n = m + 1,  r = m + p<br>The p equal tail rows share one unit of leverage. The m smaller weights yield m distinct corners. |
+| 5 | [`DualPrimal.joint_corner_sharp_redundant`](../References/Interfaces/DualPrimal.lean#L17517) | **Attain the count at fixed r.** r ≥ n,  sᵢ > 1<br>For every such pair of dimensions, partial attenuation alone can produce exactly n − 1 interior corners. |
+
+### 65. Interface iteration · Sharp gain bound
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.step_rank_action`](../References/Interfaces/DualPrimal.lean#L17682) | **Choose a rank-one discrepancy.** A = cxxᵀ/‖x‖²<br>For a nonzero direction x the discrepancy acts by c along x and vanishes on its orthogonal complement. |
+| 2 | [`DualPrimal.step_rank_loss`](../References/Interfaces/DualPrimal.lean#L17688) | **Measure the discrepancy.** ‖AW‖²F = c²‖Wᵀx‖²/‖x‖²<br>A weakly sampled direction permits a large discrepancy at a fixed probe error. |
+| 3 | [`DualPrimal.step_reverse`](../References/Interfaces/DualPrimal.lean#L17715) | **Force a directional floor.** d = (ηε/τ)²<br>A uniform step bound of ρ + τ requires at least this squared gain for every single loss. |
+| 4 | [`DualPrimal.step_bound_iff`](../References/Interfaces/DualPrimal.lean#L17744) | **Prove the converse.** ‖T + MA‖ ≤ ρ + τ<br>With ‖T‖ ≤ ρ and ‖M‖ ≤ η, the floor suffices for each allowed loss pattern under its own error budget ε. |
+| 5 | [`DualPrimal.step_six_iff`](../References/Interfaces/DualPrimal.lean#L17761) | **Optimize six probes.** τ ≥ √165 ε/4<br>For sᵢ = 1 + 1/hᵢ with hᵢ from 24 to 29, ρ = 1/2 and η = 1/4, this condition exactly characterizes feasibility. |
+
+### 66. Interface iteration · Reciprocal reactions
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.step_polarization`](../References/Interfaces/DualPrimal.lean#L17907) | **Polarize the work bounds.** 2⟨x, By⟩ ≤ g(‖x‖² + ‖y‖²)<br>Apply the upper and lower quadratic bounds at x + y and x − y. Reciprocity equates the two cross terms. |
+| 2 | [`DualPrimal.step_reciprocal_gain`](../References/Interfaces/DualPrimal.lean#L17922) | **Control the norm.** ‖Bx‖² ≤ g²‖x‖²<br>For g positive use the pair Bx and gx. When g vanishes the same inequality forces Bx to vanish. |
+| 3 | [`DualPrimal.passive_gain_upper`](../References/Interfaces/DualPrimal.lean#L17984) | **Bound the measured step.** g = max(ρ + η min(c, κ), ηc − ρ)<br>For B = ρI + ηA with η ≥ 0 set c = ε/√d at floor d > 0. Symmetry and nonnegative work of κI − A cap the upper endpoint. |
+| 4 | [`DualPrimal.passive_minimax`](../References/Interfaces/DualPrimal.lean#L18087) | **Match the lower bound.** c²d = ε²<br>If d is the largest positive directional floor, no probe family of unit total energy improves this gain bound. |
+| 5 | [`DualPrimal.passive_rate_minimax`](../References/Interfaces/DualPrimal.lean#L18417) | **Vary the Richardson weight.** g = max(1 − ωm, ωL − 1)<br>For the six probes take c = √165 ε > 0, m = 2 − min(c, 1) and L = 2 + c. Each ω ≥ 0 gives a sharp bound. |
+
+### 67. Interface iteration · A jump in the best trace score
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.passive_six_formula`](../References/Interfaces/DualPrimal.lean#L18146) | **Identify the constant branch.** g = 3/4 for 1 ≤ c ≤ 5<br>At weight 1/4 the six-probe gain increases up to c = 1 and resumes increasing above c = 5. |
+| 2 | [`DualPrimal.passive_six_radius`](../References/Interfaces/DualPrimal.lean#L18187) | **Find the largest admissible radius.** r = 5 for 1 ≤ c ≤ 5<br>On the constant branch the same gain permits radius 5. Elsewhere the largest radius is c. |
+| 3 | [`DualPrimal.passive_six_design`](../References/Interfaces/DualPrimal.lean#L18215) | **Test each design.** d = c²/(165r²)<br>For c positive, a design meets the optimal gain bound exactly when every single loss preserves this directional floor. |
+| 4 | [`DualPrimal.passive_trace_reduction`](../References/Interfaces/DualPrimal.lean#L18225) | **Impose that floor.** d = c²/4125 for 1 ≤ c ≤ 5<br>The remaining trace scores are precisely the feasible scores of the joint design problem at d. |
+| 5 | [`DualPrimal.passive_trace_outside`](../References/Interfaces/DualPrimal.lean#L18272) | **Approach from the left.** G = 17100720/92932807<br>For 0 < c < 1 the required floor is 1/165. This fixes the maximum trace score. |
+| 6 | [`DualPrimal.passive_trace_jump`](../References/Interfaces/DualPrimal.lean#L18283) | **Evaluate the threshold.** G(1) = 171007200/927004397<br>At c = 1 the required floor drops to 1/4125. The best trace score strictly increases. |
+| 7 | [`DualPrimal.passive_trace_discontinuous`](../References/Interfaces/DualPrimal.lean#L18292) | **Compare with the left limit.** G(1⁻) < G(1)<br>Every function giving the best trace score at each positive c is discontinuous at one. |
+
+### 68. Interface iteration · Five corners on the plateau
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.passive_plateau`](../References/Interfaces/DualPrimal.lean#L18330) | **Rescale the squared radius.** z = c²/25,  d = z/165<br>For 1/25 ≤ z ≤ 1, the constant gain leaves the trace score free to vary along the joint frontier. |
+| 2 | [`DualPrimal.passive_support_extend`](../References/Interfaces/DualPrimal.lean#L18347) | **Extend a supporting line.** m → 165m<br>At an interior z, a supporting slope m for the restricted trace score gives slope 165m over the full range of floors. |
+| 3 | [`DualPrimal.passive_corner_transfer`](../References/Interfaces/DualPrimal.lean#L18377) | **Transfer distinct slopes.** 1/25 < z < 1<br>The inverse slope transformation preserves distinctness. A corner occurs exactly when d is a corner of the joint frontier. |
+| 4 | [`DualPrimal.passive_five_corners`](../References/Interfaces/DualPrimal.lean#L18391) | **Count the interior corners.** 264/265 ≤ z ≤ 4620/4621<br>There are exactly five corners of the best trace score in the squared radius variable. Both displayed endpoints are attained. |
+
+### 69. Interface iteration · A nonsymmetric shear
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.shear_action`](../References/Interfaces/DualPrimal.lean#L18472) | **Move the first coordinate.** Ax = (9/5)x₁e₂<br>In six dimensions the discrepancy maps the first coordinate into the second. The trial reaction I − A has positive work but lacks reciprocity. |
+| 2 | [`DualPrimal.shear_loss`](../References/Interfaces/DualPrimal.lean#L18496) | **Measure the shear.** ‖AW‖²F = (9/5)²‖Wᵀe₁‖²<br>Only the sampled power in the first coordinate contributes to the measured squared loss. |
+| 3 | [`DualPrimal.shear_counterexample`](../References/Interfaces/DualPrimal.lean#L18505) | **Test a mixed direction.** 74/125 > 9/16<br>With the first probe weakened, the squared gain at weight 1/4 on 2e₁ + e₂ exceeds the reciprocal bound for c = 9/5. |
+
+### 70. Nested solves · Cancellation of constant errors
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.nested_path_exact`](../References/Interfaces/DualPrimal.lean#L18616) | **Solve the perturbed recurrence.** xₖ₊₁ = −xₖ/4 − a/2 + b<br>The inner map halves its input and the outer map multiplies by −1/2. With constant errors a and b the limit is (4b − 2a)/5. |
+| 2 | [`DualPrimal.nested_exact_bias`](../References/Interfaces/DualPrimal.lean#L18632) | **Characterize exact limits.** xₖ → 0  ⇔  b = a/2<br>Every initial value leads to the unperturbed fixed point precisely when the two contributions cancel. |
+| 3 | [`DualPrimal.nested_counterexample`](../References/Interfaces/DualPrimal.lean#L18643) | **Keep both errors positive.** a = 1,  b = 1/2<br>Neither perturbation decays, yet the perturbed orbit agrees with the exact orbit from the same initial value. |
+
+### 71. Nested solves · Reversing the outer error
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.nested_defect_limit`](../References/Interfaces/DualPrimal.lean#L18542) | **Take the signed difference.** eₖ = xₖ₊₁ − S(F(xₖ))<br>For continuous maps and a convergent orbit with limit z, the combined defect tends to z − S(F(z)). |
+| 2 | [`DualPrimal.nested_limit_iff`](../References/Interfaces/DualPrimal.lean#L18553) | **Identify the fixed point.** z = u  ⇔  eₖ → 0<br>If the Lipschitz constants have product below one and u is a fixed point, the defect determines whether the limit is exact. |
+| 3 | [`DualPrimal.nested_pair_iff`](../References/Interfaces/DualPrimal.lean#L18733) | **Compare two convergent orbits.** (aₖ, bₖ) and (aₖ, −bₖ)<br>Assume S has a Lipschitz inverse on its range. Both limits equal u exactly when the shared inner error and the outer error tend to zero. |
+
 ## Root modules
 
 The combined export has 24 modules with no incoming reference from a different project module. Both declaration types and proof bodies count. Imports alone do not create an edge. For example, `DDM.Maximum` imports `DDM.Poisson`, but its exported declarations do not refer to any declaration in that module.
@@ -556,7 +715,7 @@ A root may use Mathlib, Lean primitives and earlier results within the same file
 | `ReactionForms` | Positive forms for reaction measurements | [`DDM.Probes.Pos.cauchy`](../Supplements/Probes/ReactionForms.lean#L56) | 15 | 37 |
 | `HybridNewton` | Local nonlinear corrections | [`DDM.HybridNewton.correction`](../Supplements/SolverBridge/HybridNewton.lean#L29) | 8 | 0 |
 | `Ref.WeightedRows` | Positive comparison weights | [`WeightedRows.scaling`](../References/WeightedRows.lean#L38) | 4 | 5 |
-| `Ref.DualPrimal` | BDDC weights and primal coupling | [`DualPrimal.spectral_obstruction`](../References/Interfaces/DualPrimal.lean#L2934) | 655 | 0 |
+| `Ref.DualPrimal` | BDDC weights and primal coupling | [`DualPrimal.spectral_obstruction`](../References/Interfaces/DualPrimal.lean#L2934) | 1200 | 0 |
 | `Ref.ColumnCut` | Optimal cuts on nonlinear grids | [`ColumnCut.grounded_cut`](../References/Columns/ColumnCut.lean#L443) | 71 | 0 |
 | `Ref.OptimalCut` | Optimal cut for a pair of parallel updates | [`OptimalCut.optimal`](../References/OptimalCut.lean#L212) | 23 | 0 |
 | `Ref.TwoPass` | Parallel interface products | [`TwoPass.radius`](../References/TwoPass.lean#L56) | 8 | 1 |
@@ -567,4 +726,4 @@ A root may use Mathlib, Lean primitives and earlier results within the same file
 
 ## Reproduction
 
-Run `python Verification/Scripts/foundations.py` from the root. The command checks every route against the [atlas references](../Supplements/Atlas/dependencies.csv), [reaction references](../Supplements/Probes/edges.csv), [companion references](../References/companion_edges.csv) and [column-cut references](../References/Columns/column_graph.csv), recomputes the root set and verifies this index against [the guide](../Visualization/foundations.py). To regenerate it after an intentional change, add `--write`. Run `python Supplements/Atlas/paths.py` to check source hashes and positions.
+Run `python Verification/Scripts/foundations.py` from the root. The command checks every route against the [atlas references](../Supplements/Atlas/dependencies.csv), [reaction references](../Supplements/Probes/edges.csv), [companion references](../References/companion_edges.csv), [column-cut references](../References/Columns/column_graph.csv) and [interface references](../References/Interfaces/spectral_graph.csv), recomputes the root set and verifies this index against [the guide](../Visualization/foundations.py). To regenerate it after an intentional change, add `--write`. Run `python Supplements/Atlas/paths.py` to check source hashes and positions.

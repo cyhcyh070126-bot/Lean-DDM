@@ -1,6 +1,6 @@
-# Averaging weights in constrained substructuring
+# Interface averaging and the design of test vectors
 
-[Scalar and matrix weights](Contrast.md) · [Bounded weights](Bounded.md#two-thresholds) · [Derivation](../../docs/Blueprint/Contrast.md) · [PDF editions and page markers](scaling_sources.csv) · [Preprint metadata](../preprints.csv)
+[Scalar and matrix weights](Contrast.md) · [Bounded weights](Bounded.md#two-thresholds) · [Derivation](../../docs/Blueprint/Contrast.md) · [Probe design](ProbeDesign.md) · [Interior corners](Corners.md) · [PDF editions and page markers](scaling_sources.csv) · [Preprint metadata](../preprints.csv)
 
 The choice of averaging weights depends on which entries of the local Schur operators are available and when the interface jump is known. A fixed pair of weights must work for every jump. A pair chosen after observing the jump can exploit its direction. Early studies of BDDC already considered this second choice. Here we compare the two worst energy quotients when the weights lie in a prescribed interval.
 
@@ -301,10 +301,177 @@ For $h>0$, take $\alpha=1/(64h^2)$ in the filter of Dittmer et al. Then $F_\alph
 
 The filter specifies the scalar factors. The trace forms supply the denominator $17(1+r^2)-8r$ in the normalized difference. The supremum of the excess is $7/17$ for every finite $h\ge1/17$. No jump attains it in this range. Taking the two suprema before subtracting gives zero for $h\ge4/17$.
 
+## Frames and optimal design under one loss
+
+Write $Q=\sum_j w_jw_j^\top$ with $\mathrm{tr} Q=1$ and $Q_j=Q-w_jw_j^\top/s_j$, where $s_j\ge 1$. For positive definite $Q_j$, the two guarantees are the smallest values over $j$ of $n^2/\mathrm{tr}(Q_j^{-1})$ and $\lambda_{\min}(Q_j)$. A singular $Q_j$ gives zero for both. For $r>n$, or $r=n$ with every $s_j>1$, let $q>1$ be the largest level for which the numbers $\ell_j=\min(1,s_j/q)$ sum to $n$.
+
+| Source and locator | Comparison |
+|---|---|
+| [Kadison (2002), Theorem 7](https://nsoum.github.io/misc/collected-works-of-kadison/2000s/2002_ThePythagoreanTheoremI.TheFiniteCase.pdf#page=4) | p. 4181. A diagonal in $[0,1]^r$ with positive integer sum $n$ admits a real orthogonal projection of rank $n$. Factoring this projection gives a Parseval frame with those squared lengths. |
+| [Massey and Ruiz (2007), Proposition 2.3](https://arxiv.org/pdf/0710.1258v1#page=4) | p. 4. For prescribed squared lengths, the spectrum minimal in the majorization order retains the largest entries and equalizes the rest. With lengths squared $s_j$ and dimension $n$, the common tail value is $q$. |
+| [Massey and Ruiz (2007), Theorem 4.7](https://arxiv.org/pdf/0710.1258v1#page=8) | p. 8. Equation (12) separates the leading orthogonal vectors from a tight frame on their orthogonal complement. The objective is a convex spectral functional of the original frame operator. |
+| [Zhao, Chen and Lee (2012), Theorem 4.3](https://arxiv.org/pdf/1210.7397v1#page=10) | p. 10. Equations (15) and (16) characterize minimum frame potential for irregular prescribed coefficients in dimensions two and three. |
+| [Zhao, Chen and Lee (2012), Fig. 2](https://arxiv.org/pdf/1210.7397v1#page=11) | p. 11. In panel (a), the dominant sensor direction is perpendicular to the remaining collinear directions. The geometry also occurs in the planar loss problem, where the probe masses vary with the required directional bound. |
+| [Loukili and Maslouhi (2020), (25)](https://arxiv.org/pdf/2011.05761v2#page=8) | p. 8. Equations (24) and (25) reduce one erasure to a weighted maximum of Parseval squared lengths. For independent erasure probabilities $\pi_j=1/(1+s_j)$, the weight of erasing only $j$ is proportional to $1/s_j$. |
+| [Loukili and Maslouhi (2020), Proposition 4.7](https://arxiv.org/pdf/2011.05761v2#page=9) | p. 9. After removing the common probability factor, their optimum is $1/q$ in the notation above. |
+| [Loukili and Maslouhi (2020), Theorem 4.8](https://arxiv.org/pdf/2011.05761v2#page=10) | p. 10. Their optimal squared lengths are $\ell_j$. In the present problem they determine the optimum under the restriction $Q=I/n$. Choosing the spectrum of $Q$ adds another optimization variable. |
+| [Cominetti, Mascarenhas and Silva (2014), A dual reformulation](https://www.ime.unicamp.br/~pjssilva/pdfs/papers/cqk.pdf#page=3) | p. 153. Equations (3)–(5) determine a box-constrained quadratic minimizer from one multiplier. The leverage balance follows by choosing quadratic coefficients $1/s_j$, unit equality coefficients and bounds zero and one. |
+| [Cominetti, Mascarenhas and Silva (2014), (6)](https://www.ime.unicamp.br/~pjssilva/pdfs/papers/cqk.pdf#page=4) | p. 154. The lower-bound formula also gives the second level after the substitution $u_j=y_j^2-1$. The coefficients for this application are given below. |
+| [Goyal, Kovačević and Kelner (2001), Theorem 4.4](https://math.mit.edu/~kelner/publications/GKK_ACHA2001.pdf#page=19) | p. 221. Under noise model (14) and linear reconstruction (16), a tight frame minimizes both the average and the worst mean squared error over single complete erasures among equal-norm frames. |
+| [Goyal, Kovačević and Kelner (2001), (A.19)](https://math.mit.edu/~kelner/publications/GKK_ACHA2001.pdf#page=28) | p. 230. Each erasure contributes the trace of the inverse surviving frame operator times the noise variance divided by dimension. This identifies the inverse-trace criterion before any optimization over unequal losses. |
+| [Dereziński and Warmuth (2018), Theorem 6](https://www.jmlr.org/papers/volume19/17-781/17-781.pdf#page=10) | p. 10. With full support, volume sampling gives the expected inverse Gram matrix at a prescribed sample size. Replication yields the integer-strength bound below. |
+| [Gao, Ye, Zeng and Zhou (2025), Theorem 2](https://www3.stat.sinica.edu.tw/statistica/oldpdf/A35n110.pdf#page=7) | p. 209. Under strict feasibility, a constrained optimum on a fixed candidate set minimizes a weighted sum of criteria with complementary slackness. |
+| [Gao, Ye, Zeng and Zhou (2025), Example 1](https://www3.stat.sinica.edu.tw/statistica/oldpdf/A35n110.pdf#page=8) | p. 210. The leading criterion is the negative least eigenvalue. Other criteria may include the trace of the inverse. Here one chooses a single set of directions and masses before learning which probe suffers the loss. |
+
+### Two scalar balances
+
+For $Q=I/n$, the Parseval squared lengths are $a_j=n\lVert w_j\rVert^2$. A single loss gives $\mathrm{tr}(Q_j^{-1})=n^2+na_j/(s_j-a_j)$ when $a_j<s_j$. The optimal maximum of $a_j/s_j$ is $1/q$, so the tight-frame score is $n(q-1)/(1+n(q-1))$.
+
+Both scalar balances for the unrestricted score have a quadratic programming interpretation. In the notation of Cominetti, Mascarenhas and Silva, the first multiplier is $1/q$ with zero linear term and budget $n$. For the second, put $c_j=s_j-\ell_j>0$. Choose diagonal entries $D_{jj}=c_j^3/\ell_j^2$, linear coefficients $a_j=-D_{jj}$ and equality coefficients $b_j=c_j$. Their formula with multiplier $L^2$ gives
+
+```math
+\begin{aligned}
+u_j&=\max\left(0,\frac{L^2\ell_j^2}{c_j^2}-1\right),\\[6pt]
+\sum_j c_j u_j&=1,\qquad y_j=\sqrt{1+u_j}.
+\end{aligned}
+```
+
+These substitutions recover the scalar equations. The bound for arbitrary probe directions requires a separate argument.
+
+### Integer strengths
+
+For positive integer $s_j$, stack $s_j$ copies of $w_j^\top/\sqrt{s_j}$ to form a matrix of $D=\sum_j s_j$ rows. Deleting any one copy from group $j$ gives Gram matrix $Q_j$. Suppose $D>n$ and every deletion leaves rank $n$. With $D-1$ rows selected by volume sampling, Theorem 6 of Dereziński and Warmuth gives the first equality below, where $J$ denotes the group of the deleted row.
+
+```math
+\begin{aligned}
+\mathbb E \mathrm{tr}(Q_J^{-1})
+&=\frac{D-n+1}{D-n}\mathrm{tr}(Q^{-1})\\[6pt]
+&\ge \frac{D-n+1}{D-n} n^2.
+\end{aligned}
+```
+
+The inequality uses $\mathrm{tr}Q=1$. Some deletion has inverse trace at least this large, so the worst score is at most $(D-n)/(D-n+1)$. A rank-losing deletion gives the bound directly. Replication requires integer strengths.
+
+## Probe design under partial loss
+
+| Source and locator | Comparison |
+| --- | --- |
+| [Fickus et al. (2012), (4)](https://arxiv.org/pdf/1210.0139v1#page=3) | The lower bound $\alpha_K$ minimizes the squared analysis gain over unit directions and all surviving subsets of size $K$. Taking $K=m-1$ gives the case of one complete erasure from a fixed frame of $m>n$ probes. |
+| [Fickus et al. (2012), Theorem 1](https://arxiv.org/pdf/1210.0139v1#page=4) | A finite net on the sphere gives bounds on the two extreme gains of a given frame. The optimization here varies the frame subject to one total energy budget. |
+| [Achanta, Xu and Dasgupta (2012), Problem formulation](https://arxiv.org/pdf/1212.3359v1#page=2) | The design maximizes the smallest singular value among surviving submatrices with a fixed number of columns. Each original column has unit norm. Squaring the singular value gives the directional criterion. |
+| [Achanta, Xu and Dasgupta (2012), Theorem 4.1](https://arxiv.org/pdf/1212.3359v1#page=3) | The planar result treats three surviving columns and an even initial count. Four initial columns give one complete erasure. Equal column norms fix the surviving trace, so the condition number and the least eigenvalue give the same ordering in two dimensions. |
+| [Kutyniok et al. (2012), Definition 2.1](https://arxiv.org/pdf/1204.1880v3#page=4) | Positive rescaling to a Parseval frame defines positive scalability. For a finite frame the positive scale factors have a positive minimum. |
+| [Kutyniok et al. (2012), Theorem 2.7](https://arxiv.org/pdf/1204.1880v3#page=8) | Parts (i) and (ii) characterize strict scalability by a diagonal rescaling of the analysis operator to an isometry. In the optimal directional construction, the squared factors $(s_j-\ell_j)/(d s_j)$ recover the Parseval frame when $d>0$. |
+| [Arati, Devaraj and Mondal (2024), Proposition 3.1](https://arxiv.org/pdf/2411.00502v1#page=6) | The one-erasure objective combines a spectral radius and an operator norm for a dual pair. For a self-dual Parseval frame it reduces to the largest weighted squared column norm. The directional criterion allows the undamaged frame to have unequal eigenvalues. |
+| [Nakai et al. (2022), (3)](https://arxiv.org/pdf/2204.12695v2#page=4) | For more sensors than latent variables, the A criterion minimizes the trace of the inverse information matrix. Maximizing the reciprocal score $G$ gives the same ordering on positive definite moments. |
+| [Nakai et al. (2022), (4)](https://arxiv.org/pdf/2204.12695v2#page=4) | In the same regime the E criterion maximizes the smallest eigenvalue of the information matrix. The directional guarantee $d$ takes a further minimum over the possible losses. |
+| [Nakai et al. (2022), Figure 12](https://arxiv.org/pdf/2204.12695v2#page=18) | The figure compares the A and E indices of discrete sensor selections on a random data set. The planar frontier here varies the energy shares continuously and evaluates both criteria after attenuation. |
+| [Zhang (2026), (1.1)](https://arxiv.org/pdf/2609.20306v1#page=1) | For a square nonsingular design and isotropic observation noise, the inverse trace determines the mean squared estimation error. The block fit uses the same trace functional with a deterministic residual. |
+| [Zhang (2026), Theorem 1.1](https://arxiv.org/pdf/2609.20306v1#page=3) | The preprint gives an inverse Frobenius norm bound for square designs with entries in $[0,1]$ and characterizes equality by S-matrices. The probes here have a total squared norm constraint and may have signed entries. |
+| [White et al. (2026), (14)](https://arxiv.org/pdf/2604.14497v1#page=5) | The accelerometer design downweights sensors using their failure probabilities and minimizes a penalized log determinant of the covariance under a cost constraint. |
+| [White et al. (2026), (15)](https://arxiv.org/pdf/2604.14497v1#page=6) | The objective averages failure scenarios. The authors also discuss replacing the average with a maximum or conditional value at risk. Our loss fractions describe deterministic reductions in probe energy. |
+| [Xie and Maciejewski (2018), (5)](https://atmos.colostate.edu/~aam/pdf/journals/99.pdf#page=2) | For an isotropic robot Jacobian the objective is a weighted sum of the smallest singular values after individual joint failures. A worst-case bound under a shared energy constraint permits anisotropy before failure. |
+| [Wang et al. (2026), Algorithm 1](https://arxiv.org/pdf/2606.08796v1#page=9) | Lines 11–16 pass the finite element displacement to the neural operator and return a traction obtained from relaxed stresses. The directional estimate applies to a fixed linear discrepancy in this transfer or to a fixed linearization. |
+
+## Joint inverse trace and directional gain
+
+The same probes must satisfy the inverse trace bound and the directional floor after each allowed loss. The following comparisons separate the reconstruction model, the redistribution of leverage and the remaining scalar allocation.
+
+| Source and locator | Comparison |
+| --- | --- |
+| [Kutyniok et al. (2007), Robustness to Subspace Erasures](https://arxiv.org/pdf/0709.2340v1#page=8) | The estimator uses the filter fitted to the intact tight fusion frame. The erasure analysis assumes isotropic signal covariance. Here the inverse in the trace criterion is formed after the loss. |
+| [Kutyniok et al. (2007), (9)](https://arxiv.org/pdf/0709.2340v1#page=10) | The extra mean squared error for one missing subspace is proportional to its dimension when the other factors are fixed. The probe problem allows unequal row lengths and a specified loss fraction for each row. |
+| [Fickus, Mixon and Poteet (2011), Problem 1](https://arxiv.org/pdf/1107.1912v1#page=2) | The completion problem minimizes the trace of the inverse frame operator for prescribed new lengths and fixed earlier measurements. The joint design varies all rows under one energy budget. |
+| [Fickus, Mixon and Poteet (2011), Theorem 3](https://arxiv.org/pdf/1107.1912v1#page=3) | The authors restate the eigenstep construction of Cahill et al. for real frames with prescribed squared lengths and spectrum. The construction here starts with a Parseval frame and rescales its rows. Orthogonality between distinct scale groups determines the resulting moment spectrum. |
+| [Bruckstein et al. (2018), (7)](https://arxiv.org/pdf/1807.10899v1#page=8) | For probes aligned with covariance eigenvectors, the error with all packets available is a sum of reciprocals of prior precision plus measurement precision. The scalar variables count observations along fixed axes. |
+| [Bruckstein et al. (2018), (8)](https://arxiv.org/pdf/1807.10899v1#page=9) | The continuous relaxation sets all positive counts from one common level, with a correction for prior precision. The joint design has an additional lower bound on each scale from the required directional gain. |
+| [vom Ende and Dirr (2019), Definition 1](https://arxiv.org/pdf/1911.01061v5#page=4) | Use $s$ as the weight vector. Dividing column $j$ of the coupling $B$ by $s_j$ gives a column stochastic matrix $A$ with $As=s$ and $Aa=\ell$. Conversely, multiplying column $j$ by $s_j$ recovers the coupling. |
+| [vom Ende and Dirr (2019), Proposition 1](https://arxiv.org/pdf/1911.01061v5#page=5) | For vectors of equal total mass, the positive-part inequalities in (iii) are equivalent to the norm test in (v) by $2u_+=\lvert u\rvert+u$. Both sums here equal $n$. The clipped target satisfies the inequalities for every feasible leverage vector. The exchange proof constructs the coupling directly. |
+| [Schoot Uiterkamp, Gerards and Hurink (2020), Corollary 3](https://arxiv.org/pdf/2008.11829v1#page=6) | For the stated continuous allocation classes, a minimizer for a strictly convex common cost also minimizes any convex common cost. This applies to the quadratic and reciprocal costs at fixed trace penalty. |
+| [Schoot Uiterkamp, Gerards and Hurink (2020), Optimization over a single linear constraint](https://arxiv.org/pdf/2008.11829v1#page=7) | Equations (1) and (2) give the box formulation. With $z_i=\ell_i x_i$, weights $\ell_i$ and zero shifts, the reciprocal cost is $\sum_i\ell_i/x_i$. The trace penalty $t$ remains to be chosen. |
+
+### Weighted majorization and clipping
+
+Take $0\le a_i\le1$, $\sum_i a_i=n$, and $\ell_i=\min\lbrace 1,s_i/q\rbrace$ with the same total. The weighted majorization test follows in two cases. For $z\ge1/q$ every positive part $(\ell_i-zs_i)_+$ vanishes. For $z<1/q$ write $b=n-z\sum_i s_i$. Then
+
+```math
+\begin{aligned}
+\sum_i(\ell_i-zs_i)_+
+  &= b+\sum_i(zs_i-\ell_i)_+ \\[6pt]
+  &\le b+\sum_i(zs_i-a_i)_+ \\[6pt]
+  &=\sum_i(a_i-zs_i)_+ .
+\end{aligned}
+```
+
+Indeed, a positive contribution from $zs_i-\ell_i$ requires $\ell_i=1$, hence $\ell_i\ge a_i$. This argument gives an independent derivation of the existence of a coupling. The [exchange construction](ProbeDesign.md#redistribution-of-leverage) gives an explicit coupling.
+
+For a feasible fixed $t>0$, let $h_i=\ell_i/(s_i-\ell_i)$ and $m_i=\max\lbrace h_i/t,d(1+h_i)\rbrace$. The resource constraints become $\sum_i z_i=1$ and $\ell_i m_i\le z_i\le1$. The common cost $f(y)=1/y$ can be extended below $\min_i m_i>0$ by its tangent there. The extension is convex and agrees with the reciprocal on the feasible set. Thus the continuous allocation result applies after the [probe design problem](ProbeDesign.md) has been reduced to scalar variables.
+
+## Corners of the directional frontier
+
+A corner here means an interior floor at which the optimal trace score has two distinct supporting slopes. A change in the binding constraints alone does not establish a corner.
+
+| Passage | Relation to the directional floor |
+|---|---|
+| [Cheng and Yang (2019), Theorem 3.1](https://par.nsf.gov/servlets/purl/10357373#page=4) | With the other multipliers fixed or subject to (3.3), a design constraint response is nondecreasing in its own multiplier. This property underlies a bisection procedure for compound designs. |
+| [Aravkin, Burke and Friedlander (2013), Theorem 5.2](https://sites.math.washington.edu/~burke/papers/reprints/75-value_fnc2013.pdf#page=11) | Under the qualifications in part 4, the subgradient component for a scalar upper bound is the negative of an admissible multiplier. In the probe problem the parameter raises several lower bounds at once. |
+| [Mohammad-Nezhad and Terlaky (2019), Definition 4](https://engineering.lehigh.edu/sites/engineering.lehigh.edu/files/_DEPARTMENTS/ise/pdf/tech-papers/19/ISE_Report%2819T-018%29.pdf#page=11) | For a linear perturbation of the objective, a transition point is a singleton invariancy set with a change of optimal partition arbitrarily close by. |
+| [Mohammad-Nezhad and Terlaky (2019), Lemma 3](https://engineering.lehigh.edu/sites/engineering.lehigh.edu/files/_DEPARTMENTS/ise/pdf/tech-papers/19/ISE_Report%2819T-018%29.pdf#page=12) | Under their interior point hypothesis the authors use semialgebraicity to prove that the interior has finitely many such transitions. Their definition concerns the conic partition. |
+| [Gebken, Bieker and Peitz (2022), Lemma 4](https://d-nb.info/1279586060/34#page=11) | At a Pareto critical point that is noncritical for $g$, nonuniqueness of the weight on $f$ implies that its gradient belongs to the affine hull of the subdifferential of $g$. The converse uses a relative interior hypothesis. |
+| [Gebken, Bieker and Peitz (2022), Fig. 5b](https://d-nb.info/1279586060/34#page=22) | The discussion contrasts two images of points on a regularization path. The front has a kink at the image of $x^3$. A corner of the path at $x^4$ has no such kink in its image. |
+| [Kurdyka (1998), Lemma 1](https://www.numdam.org/article/AIF_1998__48_3_769_0.pdf#page=5) | The infimum of a nonnegative definable function over each nonempty fiber of a definable map is definable. |
+| [Kurdyka (1998), Lemma 2](https://www.numdam.org/article/AIF_1998__48_3_769_0.pdf#page=5) | A definable function of one real variable on an open interval admits a finite subdivision on whose open pieces it is continuously differentiable. |
+
+For fixed positive $\ell_i$ and $h_i$, let $L(d)$ be the minimum of $\sum_i\ell_i/x_i+t$ over the scalar budgets at floor $d$. The constraints require $x_i>0$, $\sum_i\ell_i x_i=1$, $x_i\ge d(1+h_i)$ and $t x_i\ge h_i$. These inequalities and the objective are semialgebraic. Projection onto $d$ gives the fibers in Lemma 1. On the feasible interior, $L(d)>0$, so the score $n^2/L(d)$ is also semialgebraic. Lemma 2 therefore gives qualitative finiteness of the corners.
+
+A bound in terms of dimension requires a location formula. For $\ell_i=\min(1,s_i/q)$ with $q>1$, $\sum_i\ell_i=n$ and $h_i=\ell_i/(s_i-\ell_i)$, consider the candidate floors indexed by distinct $k$ among the $h_i$ below $\max_j h_j$.
+
+```math
+ \begin{aligned}
+ A_k&=1+1/k,\\[6pt]
+ d(k)^{-1}&=\sum_i\ell_i\max(1+h_i,A_k h_i).
+ \end{aligned}
+```
+
+Every row with $\ell_i<1$ has $h_i=1/(q-1)$, the largest possible value. Each distinct lower value therefore requires a row of mass one. A maximizing row retains positive mass, leaving at most $n-1$ distinct candidates. The [converse for supporting lines](Corners.md#from-a-supporting-line-to-a-multiplier) locates every interior corner in this list. The strict test can discard some of these candidates.
+
+## Measured reactions in a Dirichlet–Neumann step
+
+Replacing the left reaction $K$ by $N$ changes the [linear error step](LinearStep.md) by $M(K-N)$. The following comparisons distinguish the sign of this perturbation, the measurement criterion and the assumptions on $N$.
+
+| Passage | Relation to the step estimate |
+|---|---|
+| [Deparis et al. (2007), (6)](https://cims.nyu.edu/dd16/proceedings/quarteroni_DD16.pdf#page=5) | The structural Dirichlet-to-Neumann map returns the interface traction for a given displacement. Equilibrium sets the sum of the two outward tractions to zero. |
+| [Deparis et al. (2007), (9)](https://cims.nyu.edu/dd16/proceedings/quarteroni_DD16.pdf#page=6) | The relaxed Richardson update preconditions the negative sum of the two tractions. Both the relaxation and the preconditioner may vary with the iterate. |
+| [Deparis et al. (2007), (11)](https://cims.nyu.edu/dd16/proceedings/quarteroni_DD16.pdf#page=7) | Dirichlet–Neumann uses the structural tangent as the preconditioner. With a fixed linear right map $S_R$, the factor on a left reaction error $K-N$ is $\omega S_R^{-1}$. |
+| [Monge and Birken (2017), (31)](https://arxiv.org/pdf/1705.05201v1#page=14) | Interior elimination for a coupled heat problem gives the unrelaxed iteration matrix $-(S^{(2)})^{-1}S^{(1)}$. The paper studies the spectral radius. Our estimate controls the Euclidean norm after one update. |
+| [Gander, Masson and Vanzan (2021), (5)](https://arxiv.org/pdf/2103.09562v2#page=3) | The authors minimize the largest residual over a list of probes. A strip example shows why this objective can give a poor Robin parameter. |
+| [Gander, Masson and Vanzan (2021), (7)](https://arxiv.org/pdf/2103.09562v2#page=4) | The revised objective uses ratios of measured responses. For scalar transmission parameters and probes forming a common eigenbasis, its minimization recovers the spectral radius optimization for their Schwarz iteration. |
+| [Guevara Vasquez, Milton and Onofrei (2009), Lemma 2](https://arxiv.org/pdf/0911.1501v1#page=5) | After interior elimination, the static response of a spring network is symmetric and positive semidefinite. Its columns also satisfy force and torque balance. We impose only the first two conditions on the trial matrix. |
+| [Gillis and Sharma (2016), (P)](https://arxiv.org/pdf/1612.01354v2#page=1) | With $X=W_\theta$ and $B=K W_\theta$, the positive semidefinite Procrustes objective is $\lVert (N-K)W_\theta\rVert_F^2$. We bound this objective by $\varepsilon^2$ and maximize the step norm over the resulting set. |
+| [Gillis and Sharma (2016), Lemma 2.1](https://arxiv.org/pdf/1612.01354v2#page=3) | Full row rank gives a unique least squares fit. If $K=\kappa I$ with $\kappa\ge0$ and the directional floor is positive, the fit is $K$. A positive tolerance admits other trial maps. |
+
+For a fixed linear error map about a common fixed point, take $T=\rho I$, $M=\eta I$ and $K=\kappa I$, where $\eta,\kappa\ge0$. If $N$ is symmetric positive semidefinite, the damage pattern has directional floor $d>0$ and the measured discrepancy is at most $\varepsilon$, the eigenvalues of $K-N$ lie in $[-c,\min(c,\kappa)]$ with $c=\varepsilon/\sqrt d$. The largest absolute value of $\rho+\eta t$ on this interval gives the norm bound. If a weakened block attains $d$ in a unit direction $v$, a discrepancy $t v v^\top$ at the controlling endpoint attains the bound. The extremum ranges over matrices passing the test for the observed pattern. It need not describe a specified family of physical subdomains.
+
+## Relaxation and errors in nested solves
+
+The Richardson weight depends on spectral endpoints. For two inexact subdomain solves, the errors can cancel before the next update.
+
+| Passage | Scope of the comparison |
+|---|---|
+| [Zhang (2023), Remark 2.10](https://lsec.cc.ac.cn/~zhangcs/pub/course2023/mgnote.pdf#page=47) | For a positive definite symmetric matrix with extreme eigenvalues $m$ and $L$, the optimal Richardson weight is $2/(m+L)$. The [measured reaction problem](LinearStep.md) requires a common weight for every admissible matrix. Two endpoint perturbations certify sharpness over this family. |
+| [Birken (2013), Theorem 4](https://arxiv.org/pdf/1309.7766v2#page=6) | Equation (15) perturbs the inner and outer calls separately. The iteration is assumed to be well defined and convergent. The product of the two Lipschitz constants is less than one. |
+| [Birken (2013), (17)](https://arxiv.org/pdf/1309.7766v2#page=7) | The final sentence of Theorem 4, immediately after (17), asserts that both perturbations must decay for the limit to be exact. The [scalar example](NestedErrors.md) satisfies the hypotheses and has two nonzero constant perturbations whose contributions cancel. |
+| [Birken (2013), (18)](https://arxiv.org/pdf/1309.7766v2#page=7) | The right side bounds the error from above. Vanishing error does not force that bound to vanish. For a convergent sequence the exact test uses the signed defect of the composition. |
+
+The Birken comparison concerns the March 2014 revision of the 2013 preprint. It addresses only the necessity statement for two perturbations. The one-map criterion in [Theorem 2](../../Supplements/SolverBridge/Sources.md#bi58) is consistent with the signed defect test. On 26 December 2026, the [Crossref update index](https://api.crossref.org/works?filter=updates%3A10.1002%2Fnla.1982&rows=20) returned no entries for the journal DOI. This check does not establish the wording of the published article.
+
 ## Scope of the comparison
 
 The four-coordinate example fixes the primal space, leaves both diagonal blocks of each subdomain visible and varies the off-diagonal couplings. The loss is relative to the best scalar for each system. This comparison differs from lower bounds for a prescribed coefficient rule, minimization over matrix scalings, or enrichment of the coarse space. The comparisons above establish relevant precedents. The sharp comparison with scalar and matrix benchmarks is a result of this development. The search does not establish its priority.
 
-The tables identify 93 passages in 69 PDF editions. Page numbers count from the first PDF page, including cover sheets. For arXiv, dates refer to first postings except for the January 2008 revision of the multispace paper and the March 2020 version of Dittmer et al. The links specify the versions used. Proceedings dates refer to publication. The Li and Widlund report carries a January 2005 title-page date and the identifier TR2004-857. The three publisher links in the opening discussion serve as bibliographic pointers. The report and journal version of the same work count as one study.
+The comparisons on probe design cover tight frames, reconstruction under erasure, inverse moments, design criteria, allocation and sensitivity. Qualitative finiteness follows from the semialgebraic argument above. The exact count uses the model assumptions in [the corner theorem](Corners.md). The sources listed here do not establish priority for that result.
+
+The tables identify 155 passages in 103 PDF editions. Page numbers count from the first PDF page, including cover sheets. For arXiv, dates refer to first postings except for the January 2008 revision of the multispace paper and the March 2020 version of Dittmer et al. The links specify the versions used. Proceedings dates refer to publication. The Li and Widlund report carries a January 2005 title-page date and the identifier TR2004-857. The three publisher links in the opening discussion serve as bibliographic pointers. The report and journal version of the same work count as one study.
 
 Run `python References/Interfaces/check_scaling.py` to compare the links, digests and data tables. The optional `--pdf-dir` argument accepts a directory of the recorded editions, with any filenames. The checker locates each PDF by SHA-256 and verifies its page marker. A match identifies the passage. Interpreting it requires reading the hypotheses.

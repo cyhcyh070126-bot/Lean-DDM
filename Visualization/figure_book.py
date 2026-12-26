@@ -131,11 +131,7 @@ def contents(page, rows, groups):
     rule(page, 54, TEAL)
     label(page, M, 105, "Convergence and error in domain decomposition", 35, bold=True)
     label(page, M, 137, "Choose a title to open a plate. Each plate links to its original figure and the accompanying study.", 17, INK)
-    # Keep each topic together and balance columns by their actual line heights.
-    def used(part):
-        return 21*len(part) + 47*len({r.section for r in part})
-    split = min((i for i in range(1,len(rows)) if rows[i].section != rows[i-1].section),
-                key=lambda i: max(used(rows[:i]), used(rows[i:])))
+    split, _ = contents_layout(rows)
     for col, (start, end) in enumerate(((0, split), (split, len(rows)))):
         x = M + col * 452
         y = 151
@@ -151,7 +147,16 @@ def contents(page, rows, groups):
             link(page, pdf.Rect(x, y-16, x+412, y+4), i+1)
         assert y < page.rect.height - 70
     rule(page, page.rect.height - 56)
-    label(page, M, page.rect.height - 29, "Plates 67–92 cover vertex constraints, trace recovery, BDDC weights and simultaneous matrix tests.", 15, INK)
+    label(page, M, page.rect.height - 29, "Plates 93–102 cover partial observations, reaction constraints and signed errors in nested solves.", 15, INK)
+
+
+def contents_layout(rows):
+    """Keep topics together and size the page for the longer column."""
+    def used(part):
+        return 21*len(part) + 47*len({r.section for r in part})
+    split = min((i for i in range(1,len(rows)) if rows[i].section != rows[i-1].section),
+                key=lambda i: max(used(rows[:i]), used(rows[i:])))
+    return split, max(1600, 244 + max(used(rows[:split]), used(rows[split:])))
 
 
 def build(rows, digest):
@@ -161,7 +166,7 @@ def build(rows, digest):
                       "subject": "Proof maps, interface laws and solver experiments",
                       "keywords": digest})
     groups = list(dict.fromkeys(r.section for r in rows))
-    out.new_page(width=W, height=1600)
+    out.new_page(width=W, height=contents_layout(rows)[1])
     toc = [[1, "Contents", 1]]
     for i, (r, (src, n, clip)) in enumerate(zip(rows, sources(rows), strict=True), 1):
         if i == 1 or r.section != rows[i-2].section:

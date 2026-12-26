@@ -1015,6 +1015,313 @@ def blocktest_study():
             yield "coordinates",n,r,"","","","","",1,int(r == n)
 
 
+RETENTION_COLUMNS = (
+    "dimension first_parameter oversized clipped "
+    "mass1 mass2 mass3 mass4 mass5 intact score tight ceiling "
+    "post1 post2 post3 post4 post5"
+)
+
+
+def retention_study():
+    """The best tight design and the general bound share only the balanced branch."""
+    from attenuation import rows as attenuation_rows
+
+    for n, x, k, p, mass, intact, score, post in attenuation_rows():
+        s = (x, Fraction(9, 7), 1) if n == 2 else (x, Fraction(11, 6), Fraction(22, 15), 1, 1)
+        # Tight frames have mass at most 1/n in any probe. Cap the first
+        # k masses and distribute the rest in proportion to their parameters.
+        unit = Fraction(1, n)
+        tail = (1 - k*unit) / sum(s[k:])
+        tight_mass = (unit,)*k + tuple(tail*v for v in s[k:])
+        assert sum(tight_mass) == 1 and max(tight_mass) <= unit
+        assert max(a/v for a, v in zip(tight_mass, s)) == tail
+        tight = (1 - n*tail) / (1 - (n-1)*tail)
+        ceiling = (sum(s)-n) / (sum(s)-n+1)
+        assert 0 < tight <= score <= ceiling <= 1
+        padding = ("",)*(5-len(post))
+        yield n, x, k, p, *mass, *padding, intact, score, tight, ceiling, *post, *padding
+
+
+DIRECTION_COLUMNS = (
+    "dimension first_parameter first_energy_a first_energy_e floor_a floor_e score_a score_e "
+    "gain_a1 gain_a2 gain_a3 gain_a4 gain_a5 gain_e1 gain_e2 gain_e3 gain_e4 gain_e5"
+)
+
+
+def direction_study():
+    """Record each surviving squared gain before taking the worst one."""
+    from attenuation import direction_rows
+
+    for n, x, pa, pe, ga, ge, sa, se in direction_rows():
+        padding = ("",)*(5-len(ga))
+        yield n, x, pa, pe, min(ga), min(ge), sa, se, *ga, *padding, *ge, *padding
+
+
+FRONTIER_COLUMNS = (
+    "first_parameter progress first_energy gain1 gain2 gain3 "
+    "floor score relative_score_loss relative_floor_gain"
+)
+
+
+def frontier_study():
+    """Two sections of the planar frontier in rational arithmetic."""
+    from attenuation import frontier_rows
+
+    yield from frontier_rows()
+
+
+SWITCH_COLUMNS = (
+    "required_gain parameter scale1 scale2 scale3 gain1 gain2 gain3 "
+    "score1 score2 score3 trace_score weight1 weight2 weight3"
+)
+
+
+def switches_study():
+    """Evaluate the four supported allocations of the three-probe example."""
+    q = Fraction
+    s = (q(2), q(103,91), q(100,91))
+    h = tuple(1/(z-1) for z in s)
+    knots = [q(1,25), q(72,1751), q(180,4223), q(36,829), q(36,781)]
+    for part, (left, right) in enumerate(zip(knots, knots[1:])):
+        for k in range(0 if part == 0 else 1,49):
+            d = left + (right-left)*q(k,48)
+            p = 103*d/12
+            if part == 0:
+                x = (q(3,17),q(6,17),q(8,17))
+            elif part == 1:
+                x = (1-7*p/3,p,4*p/3)
+            elif part == 2:
+                x = (3*(1-p)/13,p,10*(1-p)/13)
+            else:
+                x = (1-709*p/309,p,400*p/309)
+            v = ((x[2]/x[0])**2-1)/h[2] if part <= 1 else q(1)
+            gamma = (q(0),1-v,v)
+            assert sum(x) == 1 and min(x) > 0 and min(gamma) >= 0 and sum(gamma) == 1
+            gains, scores = [], []
+            for i in range(3):
+                # The frame lies on the coordinate axes. Each loss changes
+                # exactly one entry of the diagonal information matrix.
+                diagonal = list(x)
+                diagonal[i] *= 1-1/s[i]
+                gains.append(min(diagonal))
+                scores.append(9/sum(1/w for w in diagonal))
+            assert min(gains) >= d and scores[2] == min(scores)
+            assert (scores[1] == scores[2]) == (p <= q(15,41))
+            assert scores[0] > scores[2]
+            assert all(g == 0 or r == min(scores) for g,r in zip(gamma,scores))
+            yield d, p, *x, *gains, *scores, min(scores), *gamma
+
+
+CORNER_COLUMNS = (
+    "segment position required_gain level price score derivative relative_loss loss_slope multiplier "
+    "scale1 scale2 scale3 scale4 scale5 scale6 weight1 weight2 weight3 weight4 weight5 weight6"
+)
+
+
+def corners_study():
+    """Six independent directions, with both one-sided derivatives at every join."""
+    q = Fraction
+    h = tuple(q(i) for i in range(24,30))
+    # The last point is the feasibility ceiling. The first interval of
+    # constant score extends a little to the left of the first corner.
+    ends = [1/sum(max(1+u,(1+v)*u/v) for u in h) for v in h]
+    width = ends[-1]-ends[0]
+    starts = [ends[0]-q(2,25)*width] + ends[:-1]
+    initial = 36/(sum(h)*(1+sum(1/u for u in h)))
+    for m,(start,end) in enumerate(zip(starts,ends)):
+        # m rows on directional floors. The others share the same h_i/x_i.
+        a = sum(1/(1+u) for u in h[:m])
+        b = sum(1+u for u in h[:m])
+        H = sum(h[m:])
+        C = 1+sum(1/u for u in h[m:])
+        gamma = tuple(q(0) if i<m else C*u/H-1/u for i,u in enumerate(h))
+        assert min(gamma)>=0 and sum(gamma)==1
+        for k in range(41):
+            d = start + q(k,40)*(end-start)
+            y = (1-b*d)/H
+            x = tuple(max((1+u)*d,u*y) for u in h)
+            assert min(x)>0 and sum(x)==1
+            L = a/d+C*H/(1-b*d)
+            mu = C*H/(1-b*d)**2
+            score = 36/L
+            derivative = 36*(a/d**2-b*mu)/L**2
+            assert L == sum(1/z for z in x)+max(u/z for u,z in zip(h,x))
+            assert derivative<=0
+            yield (m,(d-ends[0])/width,d,y,L,score,derivative,
+                   100*(1-score/initial),-100*width*derivative/initial,mu,*x,*gamma)
+
+
+STEP_COLUMNS = (
+    "error_base error_root test_energy reaction_base reaction_root "
+    "gain_base gain_root update norm_base norm_root"
+)
+
+
+def step_study():
+    """Each pair of rational coefficients represents a + b sqrt(165).
+    An independent six-by-six matrix recurrence checks the exact powers.
+    The sampled residual is measured after attenuation of the first column.
+    """
+    q = Fraction
+    root = np.sqrt(165.)
+    h = np.arange(24.,30.)
+    identity = np.eye(6)
+    e = identity[:,0]
+    T, M = identity-(identity+identity)/4, identity/4
+    probes = np.diag(np.sqrt((1+h)/165))
+    check(np.sum(probes**2),1.)
+    weights = 1+1/h
+    damaged = probes.copy()
+    damaged[:,0] *= np.sqrt(1-1/weights[0])
+    check(np.linalg.eigvalsh(damaged@damaged.T)[0],1/165)
+    errors = [(q(j,100),q(0)) for j in range(19)]
+    errors.insert(16,(q(0),q(2,165)))
+    for a,b in errors:
+        eps = float(a)+float(b)*root
+        A = eps*root*np.outer(e,e)
+        N = identity-A
+        update = T+M@A
+        check(update,identity-M@(identity+N))
+        # The same discrepancy with all probes intact costs 25 times as much.
+        assert not a*b
+        test = a*a+165*b*b
+        check(np.sum((A@damaged)**2),float(test))
+        check(np.sum((A@probes)**2),25*float(test))
+        n0,n1 = 1-165*b,-a
+        check(np.linalg.eigvalsh(N)[0],float(n0)+float(n1)*root)
+        p,r = q(1,2)+165*b/4,a/4
+        check(np.linalg.norm(update,2),float(p)+float(r)*root)
+        x = e.copy()
+        v,w = q(1),q(0)
+        for k in range(13):
+            # The iterates remain in the first coordinate direction.
+            check(x,(float(v)+float(w)*root)*e)
+            yield a,b,test,n0,n1,p,r,k,v,w
+            x = update@x
+            v,w = v*p+165*w*r,v*r+w*p
+
+
+PASSIVE_COLUMNS = (
+    "level squared_budget free_gain soft_reaction stiff_reaction "
+    "soft_loss stiff_loss soft_factor stiff_factor gain update soft_error stiff_error"
+)
+
+
+def passive_study():
+    """Two attainable endpoints for symmetric positive semidefinite reactions.
+
+    All fields are rational. The explicit six-mode calculation uses the
+    weakened first column and compares both matrix updates with those fields.
+    """
+    q = Fraction
+    I = np.eye(6)
+    e = I[:,0]
+    P = np.outer(e,e)
+    h = np.arange(24.,30.)
+    W = np.diag(np.sqrt((1+h)/165))
+    check(np.sum(W**2),1.)
+    W[:,0] *= np.sqrt(1-1/(1+1/h[0]))
+    check(np.linalg.eigvalsh(W@W.T)[0],1/165)
+
+    for j in range(113):
+        c = q(j,16)
+        budget = c*c/165
+        free = q(1,2)+c/4
+        gain = max(q(1,2)+min(c,q(1))/4,c/4-q(1,2))
+        levels = (max(q(0),1-c),1+c)
+        losses = tuple((1-n)**2/165 for n in levels)
+        factors = tuple(1-(1+n)/4 for n in levels)
+        matrices = []
+        for n,loss,value in zip(levels,losses,factors):
+            N = I+float(n-1)*P
+            A = I-N
+            assert np.linalg.eigvalsh(N)[0] >= 0 and loss <= budget
+            check(np.sum((A@W)**2),float(loss))
+            U = I-(I+N)/4
+            check(U,I/2+A/4)
+            check(U@e,float(value)*e)
+            matrices.append(U)
+        check(max(np.linalg.norm(U,2) for U in matrices),float(gain))
+        check(np.linalg.norm(I/2+float(c)*P/4,2),float(free))
+        vectors = [e.copy(),e.copy()]
+        errors = (q(1),q(1))
+        for k in range(13):
+            for x,err in zip(vectors,errors):
+                check(x,float(err)*e)
+            yield c,budget,free,*levels,*losses,*factors,gain,k,*errors
+            vectors = [U@x for U,x in zip(matrices,vectors)]
+            errors = tuple(v*err for v,err in zip(factors,errors))
+
+
+ALLOWANCE_COLUMNS = (
+    "allowance left_limit corner required_floor attained_floor score relative_loss "
+    "scale1 scale2 scale3 scale4 scale5 scale6"
+)
+
+
+def allowance_study():
+    """Best trace score at the least worst-case gain for six PSD modes.
+
+    The required floor is a constraint. The trace optimizer can exceed it.
+    Store the excluded left limit separately from the value at the jump.
+    """
+    q = Fraction
+    h = tuple(q(i) for i in range(24,30))
+    limit = q(1,25)
+    # Reuse the six-branch abscissas once, including the five internal joins.
+    detail = sorted({165*r[2] for r in corners_study()})
+    knots = {165/sum(max(1+u,(1+v)*u/v) for u in h) for v in h[:-1]}
+    assert len(detail)==241 and len(knots)==5 and knots.issubset(detail)
+    left = [(q(k,800),int(k==32)) for k in range(1,33)]
+    main = [limit+(detail[0]-limit)*k/48 for k in range(48)]
+    tail = [1+q(k,160) for k in range(1,17)]
+    initial = 36/(sum(h)*(1+sum(1/u for u in h)))
+    for z,excluded in left+[(v,0) for v in main+detail+tail]:
+        d = z/165 if not excluded and limit<=z<=1 else q(1,165)
+        for m in range(6):
+            y = (1-d*sum(1+u for u in h[:m]))/sum(h[m:])
+            x = tuple(max(d*(1+u),y*u) for u in h)
+            if sum(x)==1:
+                break
+        else:
+            raise AssertionError("No allocation at this allowance")
+        actual = min(a/(1+u) for a,u in zip(x,h))
+        assert actual>=d and min(x)>0
+        score = 36/(sum(1/a for a in x)+max(u/a for u,a in zip(h,x)))
+        loss = 100*(1-score/initial)
+        yield z,excluded,int(z in knots),d,actual,score,loss,*x
+
+
+NESTED_COLUMNS = (
+    "outer_error inner_error defect step iterate inner_value "
+    "perturbed_inner outer_value next_iterate limit norm_bound"
+)
+
+
+def nested_study():
+    """Two perturbed evaluations in (15) of Birken, arXiv:1309.7766v2."""
+    half = Fraction(1,2)
+    eps = Fraction(1)
+    slope = -half*half
+    for j in range(41):
+        delta = Fraction(j,40)
+        defect = delta-half*eps
+        limit = defect/(1-slope)
+        # (17) bounds the magnitude. The fixed point uses the signed slope.
+        bound = (half*abs(eps)+abs(delta))/(1-abs(slope))
+        assert abs(limit)<=bound and -half*(half*limit+eps)+delta==limit
+        x = Fraction(1)
+        for m in range(8):
+            inner = half*x
+            shifted = inner+eps
+            outer = -half*shifted
+            y = outer+delta
+            assert y-slope*x==defect
+            assert y-limit==slope*(x-limit)
+            yield delta,eps,defect,m,x,inner,shifted,outer,y,limit,bound
+            x = y
+
+
 def encode(header, rows, digits=8):
     stream = io.StringIO()
     writer = csv.writer(stream, lineterminator="\n")
@@ -1050,6 +1357,15 @@ def tables():
         "contact": encode(CONTACT_COLUMNS, contact_study()),
         "tilt": encode(TILT_COLUMNS, tilt_study()),
         "blocktest": encode(BLOCKTEST_COLUMNS, blocktest_study(), digits=15),
+        "retention": encode(RETENTION_COLUMNS, retention_study()),
+        "direction": encode(DIRECTION_COLUMNS, direction_study()),
+        "frontier": encode(FRONTIER_COLUMNS, frontier_study()),
+        "switches": encode(SWITCH_COLUMNS, switches_study()),
+        "corners": encode(CORNER_COLUMNS, corners_study()),
+        "step": encode(STEP_COLUMNS, step_study()),
+        "passive": encode(PASSIVE_COLUMNS, passive_study()),
+        "allowance": encode(ALLOWANCE_COLUMNS, allowance_study()),
+        "nested": encode(NESTED_COLUMNS, nested_study()),
         "links": encode("left right left_weight deluxe scalar relative", independent_links()),
         "corrections": encode("share left_weight deluxe scalar equal relative", matrix_checks()),
         "penalty": encode("contrast equal informed ratio", network_checks()),
@@ -1076,6 +1392,15 @@ def verify(write=False):
     print("481 finite displacements and both quadratic contacts passed.")
     print("436 positive-tilt samples, including the limiting curvature, passed.")
     print("401 reflection fits, 36 block tests, 28 dense fits and seven repeated block fits passed.")
+    print("244 probe designs and 930 individual attenuations checked.")
+    print("916 pairs of A- and E-optimal frames checked against both criteria.")
+    print("338 points on the two planar frontiers checked.")
+    print("193 three-probe designs and 579 single losses checked.")
+    print("241 gain levels and both supporting slopes at five interior corners checked.")
+    print("20 probe errors, each with 13 interface error norms checked.")
+    print("113 scaled errors, two semidefinite reactions and 13 signed iterates per case checked.")
+    print("336 positive allowances and the excluded left limit of the minimax trace score checked.")
+    print("41 outer perturbations and 328 exact nested updates checked.")
     print("1,681 link pairs, 81 coupling shares and 64 dense pairs with 192 matrix competitors passed.")
 
 

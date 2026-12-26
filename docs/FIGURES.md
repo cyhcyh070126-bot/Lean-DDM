@@ -1,6 +1,6 @@
 # Lean-DDM figures
 
-[Download all 92 plates (PDF)](FigureBook.pdf?raw=1) · [View on GitHub](FigureBook.pdf) · [Rebuild the figure book](#rebuild-the-figure-book)
+[Download all 102 plates (PDF)](FigureBook.pdf?raw=1) · [View on GitHub](FigureBook.pdf) · [Rebuild the figure book](#rebuild-the-figure-book)
 
 The PDF contents and bookmarks link to individual plates. Each plate cites the figure file and study notes at the revision used to assemble the book. Some browser previews require a local copy for internal navigation.
 
@@ -21,12 +21,23 @@ The PDF contents and bookmarks link to individual plates. Each plate cites the f
 | 81–84 | [Bounded diagonal corrections and the near-axis profile](../References/Interfaces/Bounded.md) |
 | 85–91 | [Primal stiffness, mixed tests and sensitivity to weight errors](../References/Interfaces/Phases.md) |
 | 92 | [The number of test vectors in real matrix approximation](../References/Interfaces/BlockTests.md) |
+| 93–96 | [Design of partially observed tests](../References/Interfaces/ProbeDesign.md) |
+| 97–98 | [Constraint changes and corners](../References/Interfaces/Corners.md) |
+| 99 | [Linear interface iteration](../References/Interfaces/LinearStep.md) |
+| 100–101 | [Reaction constraints and optimal trace scores](../References/Interfaces/LinearStep.md#positive-semidefinite-reactions) |
+| 102 | [Cancellation of two local errors](../References/Interfaces/NestedErrors.md) |
 
 [72. Contrast](../References/Interfaces/envelope.svg) · [73. Inclusions](../References/Interfaces/patches.svg) · [74. Stationary jump](../References/Interfaces/saddle.svg) · [75. Hidden conductance](../References/Interfaces/conductance.svg) · [76. Diagonal blocks](../References/Interfaces/blocks.svg) · [77. Relative cost](../References/Interfaces/price.svg) · [78. Matrix correction](../References/Interfaces/deluxe.svg) · [79. Independent links](../References/Interfaces/links.svg) · [80. Two diagonal weights](../References/Interfaces/gap.svg) · [Vector plates](../References/Interfaces/scaling.pdf?raw=1)
 
 [81. Fixed and fitted values](../References/Interfaces/bounded.svg) · [Mobile](figures/bounded-mobile.svg) · [82. Directional excess](../References/Interfaces/excess.svg) · [Mobile](figures/excess-mobile.svg) · [83. Rescaled profile](../References/Interfaces/layer.svg) · [Mobile](figures/layer-mobile.svg) · [84. Finite peak](../References/Interfaces/finite.svg) · [Mobile](figures/finite-mobile.svg)
 
 [85. Thresholds](../References/Interfaces/phase.svg) · [Mobile](figures/phase-mobile.svg) · [86. Stiffness](../References/Interfaces/primal.svg) · [Mobile](figures/primal-mobile.svg) · [87. Direction selection](../References/Interfaces/fan.svg) · [Mobile](figures/fan-mobile.svg) · [88. Two jumps](../References/Interfaces/mixed.svg) · [Mobile](figures/mixed-mobile.svg) · [89. Linear growth](../References/Interfaces/sharp.svg) · [Mobile](figures/sharp-mobile.svg) · [90. Quadratic contact](../References/Interfaces/contact.svg) · [Mobile](figures/contact-mobile.svg) · [91. Positive tilt](../References/Interfaces/tilt.svg) · [Mobile](figures/tilt-mobile.svg) · [92. Test vectors](../References/Interfaces/blocktest.svg) · [Mobile](figures/blocktest-mobile.svg)
+
+[93. Worst fitted loss](../References/Interfaces/retention.svg) · [Mobile](figures/retention-mobile.svg) · [94. Energy allocation](../References/Interfaces/allocation.svg) · [Mobile](figures/allocation-mobile.svg) · [95. Weakest direction](../References/Interfaces/direction.svg) · [Mobile](figures/direction-mobile.svg) · [96. Planar tradeoff](../References/Interfaces/frontier.svg) · [Mobile](figures/frontier-mobile.svg)
+
+[97. Three losses](../References/Interfaces/switches.svg) · [Mobile](figures/switches-mobile.svg) · [98. Five corners](../References/Interfaces/corners.svg) · [Mobile](figures/corners-mobile.svg) · [99. Linear iteration](../References/Interfaces/step.svg) · [Mobile](figures/step-mobile.svg)
+
+[100. Positive semidefinite reactions](../References/Interfaces/passive.svg) · [Mobile](figures/passive-mobile.svg) · [101. Trace loss at minimum gain](../References/Interfaces/allowance.svg) · [Mobile](figures/allowance-mobile.svg) · [102. Signed errors](../References/Interfaces/nested.svg) · [Mobile](figures/nested-mobile.svg)
 
 [Edge assembly](../References/Interfaces/assembly.svg) · [Vertex functions](../References/Interfaces/coarse.svg) · [Refinement and weights](../References/Interfaces/refinement.svg) · [Trace components](../References/Interfaces/correction.svg) · [Signed error](../References/Interfaces/weight_detail.svg) · [Five-page PDF](../References/Interfaces/mesh.pdf?raw=1)
 
@@ -197,7 +208,7 @@ For Acceleration, Defects, Equilibration, Inexact and Interfaces, substitute the
   </a>
 </p>
 
-**Read from bottom to top.** The still, rotating SVGs, PDF, two HTML viewers and single-graph film include all 218 modules. The 752 inter-module links aggregate a subset of the 32,415 direct references. The graph has 3,242 theorem tips with source locations. The highlighted chain crosses 18 modules. Each connection groups references between two modules. The short branches ending in dots attach individual theorem records to the module that contains them. To inspect an actual sequence of proof steps, follow a [path through proof terms](../Supplements/Atlas/Paths.md).
+**Read from bottom to top.** The still, rotating SVGs, PDF, two HTML viewers and single-graph film include all 218 modules. The 752 inter-module links aggregate a subset of the 36,957 direct references. The graph has 3,787 theorem tips with source locations. The highlighted chain crosses 18 modules. Each connection groups references between two modules. The short branches ending in dots attach individual theorem records to the module that contains them. To inspect an actual sequence of proof steps, follow a [path through proof terms](../Supplements/Atlas/Paths.md).
 
 | View | Open | What it shows |
 |---|---|---|

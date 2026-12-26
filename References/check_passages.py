@@ -131,6 +131,29 @@ def check_retrievals():
             assert r["status"] in {"access_page", "connection_error"}, key
     totals = Counter(r["status"] for r in records)
     assert totals == dict(match=113, different=2, access_page=4, connection_error=2), totals
+    # Keep the original retrieval outcomes even when a later copy is readable.
+    followup = rows("References/retrieval_followup.csv")
+    exceptions = {r["edition"]: r for r in records if r["status"] != "match"}
+    assert len(followup) == len(exceptions) == 8
+    assert {r["edition"] for r in followup} == set(exceptions)
+    assert Counter(r["followup_mode"] for r in followup) == {
+        "pdf_text": 4, "scan_review": 1, "indexed_pdf_text": 3}
+    for r in followup:
+        key = r["edition"]
+        original = exceptions[key]
+        assert r["original_status"] == original["status"], key
+        assert r["recorded_sha256"] == original["recorded_sha256"], key
+        assert r["prior_retrieved_sha256"] == original["retrieved_sha256"], key
+        assert r["checked_local_date"] == "2026-12-26", key
+        assert r["url"].startswith("https://") and r["locator"] and r["observation"], key
+        if r["followup_mode"] == "indexed_pdf_text":
+            assert not any(r[f] for f in ("followup_sha256", "pdf_pages", "pdf_locators")), key
+        else:
+            assert re.fullmatch("[a-f0-9]{64}", r["followup_sha256"]), key
+            assert r["followup_sha256"] != r["recorded_sha256"], key
+            pages = [int(x) for x in r["pdf_locators"].split(",")]
+            assert pages and 1 <= min(pages) <= max(pages) <= int(r["pdf_pages"]), key
+    print("Cross-checked follow-up records for 5 alternate PDFs and 3 indexed texts.")
     print(len(files), "source records,", len(records), "files,", totals["match"], "matching digests")
 
 
@@ -218,7 +241,7 @@ def main():
     # roles and source comparisons are checked separately by check_paths.py and the chapter verifiers.
     ref_rows = mod.companion_records()
     other = {r["theorem"] for r in ref_rows}
-    assert len(other) == len(ref_rows) == 893
+    assert len(other) == len(ref_rows) == 1438
     assert not other.intersection(index)
     assert set(points.values()) == set(index) | other
     assert len(points) == len(index) + len(other)

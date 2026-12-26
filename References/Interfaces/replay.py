@@ -22,7 +22,7 @@ def inventory(code, graph):
             name = prefix + text.split()[1]
             named[name] = line
     records = {r["declaration"]: r for r in csv.DictReader(io.StringIO(graph))}
-    assert len(named) == 655 and named.keys() <= records.keys()
+    assert len(named) == 1200 and named.keys() <= records.keys()
     edges = {k: set(records[k]["body_inputs"].split()) & named.keys() for k in named}
     for target, required in {
         "reference_curvature_sharp": ("reference_curvature_spectrum","reference_curvature_ray"),
@@ -136,11 +136,50 @@ def inventory(code, graph):
         "equal_norms": ("complementary_bound",),
         "algebraic_multiplicity": ("equal_multiplicity","semisimple"),
         "dual_bounds": ("eigen_bounds", "dual_reduced"),
+        "attenuation_value": ("attenuation_equation", "moment_scaled_minimum"),
+        "reserve_optimum": ("frame_realization", "level_attains"),
+        "floor_optimum": ("floor_attains", "floor_bound"),
+        "frontier_constrained": ("frontier_exact", "frontier_clamp", "frontier_start"),
+        "joint_profile_iff": ("joint_necessary", "scale_sufficient"),
+        "joint_scalar_iff": ("joint_profile_iff", "joint_clip_exists", "joint_from_clip"),
+        "triple_frontier": ("triple_base", "triple_shared", "triple_free", "triple_floor"),
+        "joint_all_designs": ("joint_rigidity", "joint_factor", "joint_scalar_pooled"),
+        "joint_tangent": ("price_square", "price_line", "joint_scalar_iff"),
+        "tangent_certificate": ("price_variation", "price_variation_certificate"),
+        "joint_corner_iff": ("tangent_certificate", "threshold_necessary", "joint_corner_criterion"),
+        "joint_corner_finite_test": ("joint_corner_iff", "threshold_finite"),
+        "joint_corner_sharp_redundant": ("redundant_explicit", "redundant_profile"),
+        "step_bound_iff": ("step_forward", "step_reverse"),
+        "step_six_iff": ("step_bound_iff", "joint_six_ceiling"),
+        "six_probe_witness": ("six_probe_sample", "step_rank_gain", "step_rank_loss"),
+        "passive_reaction_iff": ("step_work_sub", "step_work_scale", "step_work_self"),
+        "step_reciprocal_gain": ("step_polarization", "step_work_self", "step_work_scale"),
+        "passive_gain_upper": ("reaction_floor_action", "step_reciprocal_gain", "passive_work_bound"),
+        "passive_rank_test": ("passive_rank", "step_rank_loss", "step_rank_gain"),
+        "passive_floor_failure": ("passive_sample_bound",),
+        "passive_gain_lower": ("passive_floor_failure",),
+        "passive_minimax": ("passive_gain_upper", "passive_gain_lower"),
+        "passive_six_minimax": ("passive_minimax", "joint_six_ceiling"),
+        "passive_six_contraction": ("passive_six_formula",),
+        "passive_six_design": ("passive_six_radius", "passive_design_iff"),
+        "passive_trace_reduction": ("passive_six_design",),
+        "passive_trace_jump": ("passive_trace_outside", "passive_trace_top"),
+        "passive_trace_discontinuous": ("passive_trace_jump",),
+        "passive_corner_transfer": ("passive_support_extend", "passive_support_restrict"),
+        "passive_five_corners": ("passive_corner_transfer", "joint_six_levels"),
+        "passive_rate_minimax": ("passive_minimax", "joint_six_ceiling"),
+        "passive_optimal_relaxation": ("passive_balance",),
+        "shear_positive_work": ("shear_action",),
+        "shear_not_reciprocal": ("shear_action",),
+        "shear_counterexample": ("shear_loss", "six_probe_sample", "passive_six_formula"),
+        "nested_limit_iff": ("nested_defect_limit", "nested_fixed_unique"),
+        "nested_counterexample": ("nested_path_exact", "nested_exact_bias"),
+        "nested_pair_iff": ("nested_pair_outer", "nested_pair_inner", "nested_limit_iff", "nested_decay_suffices"),
     }.items():
         assert {"DualPrimal."+r for r in required} <= edges["DualPrimal."+target], target
     order = list(TopologicalSorter(edges).static_order())
     assert len(order) == len(named)
-    text = ["# Direct proof references for complementary projections and vertex constraints", "",
+    text = ["# Direct proof references for interface operators and probe design", "",
             "Each row links to its Lean statement. Inputs are direct uses of other named theorems in the same file, extracted from proof terms. The [declaration table](spectral_graph.csv) also lists type references, definitions and imported names.", "",
             "| Lean theorem | Direct inputs |", "|---|---|"]
     def link(k):
@@ -177,6 +216,9 @@ def main():
     table = export(run.stdout, "DUAL", "DualPrimal", ("primal_dual","unit_exception","equal_norms"),
                    "DualPrimal.algebraic_multiplicity")
     records = {r["declaration"]: r["body_inputs"].split() for r in csv.DictReader(io.StringIO(table))}
+    reports = re.findall(r"^#print axioms (DualPrimal\.\w+)$", src, re.M)
+    named = re.findall(r"^theorem (\w+)", src, re.M)
+    assert sorted(reports) == sorted("DualPrimal." + name for name in named)
     # Lean lifts the structure-field proofs into generated declarations.
     assert any("DualPrimal.cross_mode" in records[ref]
                for ref in records["DualPrimal.crossEquiv"]

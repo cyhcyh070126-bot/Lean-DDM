@@ -148,6 +148,8 @@ The first coordinate of (3.4) is automatically one. The others require $\mathrm{
 
 [Grover (2017, Remark 4, p. 10)](https://arxiv.org/pdf/1705.07288v1#page=10) gives a related full-rank example for the complex traceless subspace. The calculations here use real symmetric matrices and real test vectors. The [two-jump representation](DualPrimal.lean#L8141) in the BDDC problem uses a two-dimensional input, where the rank cannot exceed two.
 
+The [partial-loss problem](ProbeDesign.md) keeps the trace constraint and optimizes the entire block of input vectors before one measurement is weakened.
+
 ## Reproduction
 
 The [Lean source](DualPrimal.lean) contains the residual and block estimates. The [sample generator](scaling.py) computes rational entries from integer directions $(x,y)$ by dividing $x^2-y^2$ and $2xy$ by $x^2+y^2$. Only the angle coordinate requires a trigonometric evaluation. The generator evaluates the fraction of a half turn at 60 and 90 decimal digits and requires the same round-to-nearest, ties-to-even result at 15 decimal places. The fitted entries and losses use exact arithmetic. The [checks](check_scaling.py) and [figure source](draw_scaling.py) use the same data format. See the [replay and figure commands](Phases.md#reproduction).

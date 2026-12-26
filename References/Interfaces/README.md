@@ -2,6 +2,8 @@
 
 [Vertex BDDC on reflected meshes](Mesh.md) · [Lean statements](DualPrimal.lean) · [Proof dependencies](Proofs.md) · [Plate pair](interfaces.pdf?raw=1) · [Exact calculations](check.py) · [Source comparison](#source-comparison)
 
+[Partial loss of a probe](ProbeDesign.md) changes both the trace fit and the least observed direction. The [finite corner test](Corners.md) locates the changes in slope. A [linear interface iteration](LinearStep.md) converts the directional score to a sharp gain bound. [Reciprocity and positive semidefiniteness](LinearStep.md#positive-semidefinite-reactions) change that bound. [Nested solves](NestedErrors.md) can hide compensating local errors.
+
 [Simultaneous tests](BlockTests.md) use one matrix for several inputs. For a real symmetric traceless approximation to the identity, a full coordinate frame is necessary in the sense that every smaller collection admits an exact fit. The [positive-tilt calculation](Phases.md#sharp-curvature-at-the-reference-stiffness) gives the best quadratic term in the reference BDDC model.
 
 [Scalar and matrix averaging](Contrast.md) extends the proportional example to heterogeneous materials, an exact stationary jump and a lower bound on the performance of scalar rules using only diagonal blocks. [Source comparisons](ScalingSources.md) · [Vector plates](scaling.pdf?raw=1)

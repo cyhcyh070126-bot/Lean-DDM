@@ -9527,6 +9527,9238 @@ theorem trace_two_blocks :
   ⟨trace_fewer (by decide) (by decide),trace_fixed (by decide) (by decide),
     trace_full (by decide)⟩
 
+/-! # Simultaneous test design under unequal fractional losses
+
+The moment problem, Parseval construction, sharp directional constant
+and planar tradeoff use the same pre-damage normalization. -/
+
+/-! The fitted loss for any real block of test directions. -/
+
+def momentEntry {n r : ℕ} (w : Fin r → Fin n → ℝ) (i k : Fin n) :=
+  ∑ j, w j i * w j k
+
+def momentSamples {n r : ℕ} (w : Fin r → Fin n → ℝ) : (Fin n → ℝ) →ₗ[ℝ] (Fin r → ℝ) :=
+  { toFun := fun v j => ∑ k, v k * w j k
+    map_add' := by intros; funext; simp [add_mul, Finset.sum_add_distrib]
+    map_smul' := by intros; funext; simp [mul_assoc, Finset.mul_sum] }
+
+def momentMap {n r : ℕ} (w : Fin r → Fin n → ℝ) : (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ) :=
+  { toFun := fun v i => ∑ k, v k * momentEntry w k i
+    map_add' := by intros; funext; simp [add_mul, Finset.sum_add_distrib]
+    map_smul' := by intros; funext; simp [mul_assoc, Finset.mul_sum] }
+
+def momentInverse {n r : ℕ} (w : Fin r → Fin n → ℝ) (H : Fin n → Fin n → ℝ) :=
+  ∀ i, momentMap w (H i) = testEye n i
+
+def momentTrace {n : ℕ} (H : Fin n → Fin n → ℝ) := ∑ i, H i i
+
+def momentLosses {n r : ℕ} (w : Fin r → Fin n → ℝ) :=
+  {c : ℝ | ∃ R, traceResidual R ∧ blockLoss R w = c}
+
+def momentFit {n : ℕ} (H : Fin n → Fin n → ℝ) :=
+  ((n:ℝ) / momentTrace H) • H
+
+section ProbeBlock
+
+variable {n r : ℕ} {w : Fin r → Fin n → ℝ} {H R : Fin n → Fin n → ℝ}
+
+theorem moment_action (w : Fin r → Fin n → ℝ) (v : Fin n → ℝ) (i : Fin n) :
+    momentMap w v i = ∑ j, momentSamples w v j * w j i := by
+  change (∑ k, v k * momentEntry w k i) = ∑ j, (∑ k, v k * w j k) * w j i
+  simp_rw [momentEntry,Finset.mul_sum,Finset.sum_mul,mul_assoc]
+  exact Finset.sum_comm
+
+theorem moment_inner (w : Fin r → Fin n → ℝ) (v u : Fin n → ℝ) :
+    ∑ j, momentSamples w v j * momentSamples w u j = ∑ i, v i * momentMap w u i := by
+  simp_rw [moment_action, Finset.mul_sum]
+  rw [Finset.sum_comm (s := Finset.univ) (t := Finset.univ)]
+  apply Finset.sum_congr rfl
+  intro i _
+  change (∑ k, v k * w i k) * momentSamples w u i = _
+  rw [Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro j _
+  ring
+
+theorem moment_entry_symm (w : Fin r → Fin n → ℝ) (i k : Fin n) :
+    momentEntry w i k = momentEntry w k i := by
+  simp only [momentEntry,mul_comm]
+
+theorem moment_map_injective (hw : Function.Injective (momentSamples w)) :
+    Function.Injective (momentMap w) := by
+  refine (injective_iff_map_eq_zero _).mpr fun v hv => ?_
+  have h : ∑ j, (momentSamples w v j)^2 = 0 := by
+    simp_rw [sq, moment_inner, hv]
+    simp
+  have h' := (Finset.sum_eq_zero_iff_of_nonneg fun j _ =>
+    sq_nonneg (momentSamples w v j)).mp h
+  apply hw
+  rw [map_zero]
+  funext j
+  simpa using h' j (Finset.mem_univ _)
+
+theorem moment_exists_inverse (hw : Function.Injective (momentSamples w)) :
+    ∃ H, momentInverse w H := by
+  have hs := LinearMap.surjective_of_injective (moment_map_injective hw)
+  exact Classical.axiomOfChoice (fun i => hs (testEye n i))
+
+theorem moment_dual_row (hH : momentInverse w H) (v : Fin n → ℝ) (i : Fin n) :
+    ∑ j, momentSamples w v j * momentSamples w (H i) j = v i := by
+  rw [moment_inner,hH i]
+  simp [testEye,mul_ite]
+
+theorem moment_inverse_symm (hH : momentInverse w H) : ∀ i k, H i k = H k i := by
+  intro i k
+  rw [← moment_dual_row hH (H i) k,← moment_dual_row hH (H k) i]
+  simp only [mul_comm]
+
+theorem moment_inverse_injective (hH : momentInverse w H) :
+    Function.Injective (momentSamples w) := by
+  intro u v huv
+  funext i
+  rw [← moment_dual_row hH u i, ← moment_dual_row hH v i, huv]
+
+theorem moment_inverse_diag (hH : momentInverse w H) (i : Fin n) :
+    0 < H i i := by
+  have h : ∑ j, (momentSamples w (H i) j)^2 = H i i := by
+    simp_rw [sq]
+    exact moment_dual_row hH (H i) i
+  have hge : 0 ≤ H i i := h ▸ Finset.sum_nonneg (fun _ _ => sq_nonneg _)
+  refine lt_of_le_of_ne hge fun hz => ?_
+  have h' := (Finset.sum_eq_zero_iff_of_nonneg fun j _ =>
+    sq_nonneg (momentSamples w (H i) j)).mp (h.trans hz.symm)
+  have hv : momentSamples w (H i) = 0 := by
+    funext j
+    simpa using h' j (Finset.mem_univ _)
+  have hi := moment_dual_row hH (testEye n i) i
+  simp [hv,testEye] at hi
+
+theorem moment_trace_pos (hn : 0 < n) (hH : momentInverse w H) :
+    0 < momentTrace H := by
+  let _ : Nonempty (Fin n) := ⟨⟨0,hn⟩⟩
+  exact Finset.sum_pos (fun i _ => moment_inverse_diag hH i) Finset.univ_nonempty
+
+theorem moment_loss_nonneg (R : Fin n → Fin n → ℝ) (w : Fin r → Fin n → ℝ) :
+    0 ≤ blockLoss R w := by
+  exact Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _
+
+theorem moment_singular (hw : ¬ Function.Injective (momentSamples w)) :
+    IsLeast (momentLosses w) 0 := by
+  refine ⟨?_,?_⟩
+  · have hk : LinearMap.ker (momentSamples w) ≠ ⊥ := mt LinearMap.ker_eq_bot.mp hw
+    obtain ⟨v,hv,hn⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hk
+    let q := ∑ i, (v i)^2
+    have hq : q ≠ 0 := by
+      intro he
+      have hu := (Finset.sum_eq_zero_iff_of_nonneg
+        (s:=Finset.univ) (f:=fun i => (v i)^2) (fun i _ => sq_nonneg _)).mp he
+      exact hn (funext fun i => by simpa using hu i (Finset.mem_univ _))
+    refine ⟨fun i k => (n:ℝ)/q * v i * v k,⟨fun i k => by ring,?_⟩,?_⟩
+    · simp_rw [mul_assoc,← sq,← Finset.mul_sum]
+      exact div_mul_cancel₀ _ hq
+    have ho (j : Fin r) : ∑ i, v i * w j i = 0 := congrFun (LinearMap.mem_ker.mp hv) j
+    have he (j : Fin r) (i : Fin n) : ∑ k, (n:ℝ)/q * v i * v k * w j k = 0 := by
+      simp_rw [mul_assoc,← Finset.mul_sum,ho,mul_zero]
+    simp [blockLoss,he]
+  rintro _ ⟨R,_,rfl⟩
+  exact moment_loss_nonneg _ _
+
+theorem moment_fit_admissible (hs : ∀ i k, H i k = H k i) (hp : 0 < momentTrace H) :
+    traceResidual (momentFit H) := by
+  refine ⟨fun i k => ?_,?_⟩
+  · change (n:ℝ) / momentTrace H * H i k = (n:ℝ) / momentTrace H * H k i
+    rw [hs i k]
+  change ∑ i, (n:ℝ) / momentTrace H * H i i = n
+  rw [← Finset.mul_sum]
+  exact div_mul_cancel₀ _ hp.ne'
+
+theorem moment_loss_rows (R : Fin n → Fin n → ℝ) (w : Fin r → Fin n → ℝ) :
+    blockLoss R w = ∑ i, ∑ j, (momentSamples w (R i) j)^2 := by
+  unfold blockLoss
+  rw [Finset.sum_comm]
+  rfl
+
+theorem moment_scaled_row {c : ℝ} (h : ∀ i, momentMap w (H i) = fun k => c * testEye n i k)
+    (i : Fin n) (v : Fin n → ℝ) :
+    ∑ j, momentSamples w v j * momentSamples w (H i) j = v i * c := by
+  rw [moment_inner,h i]
+  simp [testEye,mul_ite]
+
+theorem moment_scaled_expansion {c : ℝ} (h : ∀ i, momentMap w (H i) = fun k => c * testEye n i k)
+    (R : Fin n → Fin n → ℝ) (b : ℝ) :
+    blockLoss (R - b • H) w = blockLoss R w - 2 * b * (momentTrace R * c) +
+      b^2 * (momentTrace H * c) := by
+  rw [moment_loss_rows, moment_loss_rows]
+  unfold momentTrace
+  rw [Finset.sum_mul, Finset.sum_mul, Finset.mul_sum, Finset.mul_sum,
+    ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [← moment_scaled_row h i (R i), ← moment_scaled_row h i (H i),
+    Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro j _
+  simp only [Pi.sub_apply, Pi.smul_apply, map_sub, map_smul, smul_eq_mul]
+  ring
+
+theorem moment_scaled_gap {S : Fin n → Fin n → ℝ} {c : ℝ}
+    (h : ∀ i, momentMap w (S i) = fun k => c * testEye n i k)
+    (hp : 0 < momentTrace S) (hR : traceResidual R) :
+    blockLoss R w = (n:ℝ)^2 * c / momentTrace S + blockLoss (R - momentFit S) w := by
+  rw [momentFit,moment_scaled_expansion h,show momentTrace R = n from hR.2]
+  field_simp
+  ring
+
+theorem moment_scaled_minimum {S : Fin n → Fin n → ℝ} {c : ℝ}
+    (h : ∀ i, momentMap w (S i) = fun k => c * testEye n i k)
+    (hs : ∀ i k, S i k = S k i) (hp : 0 < momentTrace S) :
+    IsLeast (momentLosses w) ((n:ℝ)^2 * c / momentTrace S) := by
+  have ht := moment_fit_admissible hs hp
+  refine ⟨⟨momentFit S,ht,?_⟩,?_⟩
+  · rw [moment_scaled_gap h hp ht]
+    simp [blockLoss]
+  rintro _ ⟨R,hR,rfl⟩
+  rw [moment_scaled_gap h hp hR]
+  exact le_add_of_nonneg_right (moment_loss_nonneg _ _)
+
+theorem moment_minimum (hn : 0 < n) (hH : momentInverse w H) :
+    IsLeast (momentLosses w) ((n:ℝ)^2 / momentTrace H) := by
+  simpa only [mul_one] using moment_scaled_minimum (w:=w) (c:=1)
+    (fun i => by simpa only [one_mul] using hH i) (moment_inverse_symm hH) (moment_trace_pos hn hH)
+
+theorem moment_gap (hn : 0 < n) (hH : momentInverse w H) (hR : traceResidual R) :
+    blockLoss R w = (n:ℝ)^2 / momentTrace H + blockLoss (R - momentFit H) w := by
+  simpa only [mul_one] using moment_scaled_gap (S:=H) (w:=w) (c:=1)
+    (fun i => by simpa only [one_mul] using hH i) (moment_trace_pos hn hH) hR
+
+theorem moment_zero_iff (hw : Function.Injective (momentSamples w)) :
+    blockLoss R w = 0 ↔ R = 0 := by
+  rw [moment_loss_rows]
+  constructor
+  · intro he
+    have hi := (Finset.sum_eq_zero_iff_of_nonneg fun i _ =>
+      Finset.sum_nonneg (s:=Finset.univ) fun j _ =>
+        sq_nonneg (momentSamples w (R i) j)).mp he
+    funext i
+    apply hw
+    change momentSamples w (R i) = momentSamples w 0
+    rw [map_zero]
+    have hj := (Finset.sum_eq_zero_iff_of_nonneg fun j _ =>
+      sq_nonneg (momentSamples w (R i) j)).mp (hi i (Finset.mem_univ _))
+    funext j
+    simpa using hj j (Finset.mem_univ _)
+  rintro rfl
+  simp
+
+theorem moment_unique (hn : 0 < n) (hH : momentInverse w H) (hR : traceResidual R) :
+    blockLoss R w = (n:ℝ)^2 / momentTrace H ↔ R = momentFit H := by
+  rw [moment_gap hn hH hR,add_eq_left,moment_zero_iff (moment_inverse_injective hH),
+    sub_eq_zero]
+
+theorem moment_map_eye (w : Fin r → Fin n → ℝ) (i k : Fin n) :
+    momentMap w (testEye n i) k = momentEntry w i k := by
+  change (∑ j, testEye n i j * momentEntry w j k) = _
+  simp [testEye,ite_mul]
+
+theorem moment_optimal_iff (hn : 0 < n) (hw : blockMass w = 1) :
+    IsLeast (momentLosses w) 1 ↔ ∀ i k, momentEntry w i k = testEye n i k / (n:ℝ) := by
+  have hn' : (0:ℝ) < n := by exact_mod_cast hn
+  constructor
+  · intro ht
+    by_cases hi : Function.Injective (momentSamples w)
+    · obtain ⟨H,hH⟩ := moment_exists_inverse hi
+      have he := ht.unique (moment_minimum hn hH)
+      have htH : momentTrace H = (n:ℝ)^2 := by
+        simpa only [one_mul] using (eq_div_iff (moment_trace_pos hn hH).ne').mp he
+      obtain ⟨hI,hL⟩ := trace_identity (n:=n) (r:=r)
+      have hfit := (moment_unique hn hH hI).mp ((hL w).trans (hw.trans he))
+      intro i k
+      rw [← moment_map_eye]
+      conv_lhs => rw [hfit]
+      change momentMap w (((n:ℝ) / momentTrace H) • H i) k = _
+      rw [map_smul, hH i, Pi.smul_apply,smul_eq_mul,htH]
+      field_simp
+    exact False.elim (one_ne_zero (ht.unique (moment_singular hi)))
+  intro ht
+  have heye : momentTrace (testEye n) = n := (trace_identity (n:=n) (r:=r)).1.2
+  have he := moment_scaled_minimum (w:=w) (S:=testEye n) (c:=1 / (n:ℝ))
+    (fun i => by
+      funext k
+      rw [moment_map_eye, ht]
+      ring) (trace_identity (n:=n) (r:=r)).1.1 (heye.symm ▸ hn')
+  rw [heye, show (n:ℝ)^2 * (1 / (n:ℝ)) / (n:ℝ) = 1 by field_simp] at he
+  exact he
+
+end ProbeBlock
+
+/-! One partially observed direction. The parameter s ≥ 1 removes a fraction
+1/s of that direction's squared contribution and leaves the others unchanged. -/
+
+section FractionalRemoval
+
+variable {n r : ℕ} {w : Fin r → Fin n → ℝ} {H : Fin n → Fin n → ℝ}
+
+def attenuate (w : Fin r → Fin n → ℝ) (j : Fin r) (s : ℝ) (l : Fin r) (i : Fin n) :=
+  if l = j then Real.sqrt (1 - 1 / s) * w j i else w l i
+
+def dualProbe (w : Fin r → Fin n → ℝ) (H : Fin n → Fin n → ℝ) (j : Fin r) (i : Fin n) :=
+  momentSamples w (H i) j
+
+def leverage (w : Fin r → Fin n → ℝ) (H : Fin n → Fin n → ℝ) (j : Fin r) :=
+  momentSamples w (dualProbe w H j) j
+
+def dualMass (w : Fin r → Fin n → ℝ) (H : Fin n → Fin n → ℝ) (j : Fin r) :=
+  ∑ i, (dualProbe w H j i)^2
+
+theorem attenuation_entry (w : Fin r → Fin n → ℝ) (j : Fin r) {s : ℝ} (hs : 1 ≤ s)
+    (i k : Fin n) :
+    momentEntry (attenuate w j s) i k = momentEntry w i k - (w j i * w j k) / s := by
+  have hp : 0 < s := by linarith
+  have hh : 0 ≤ 1 - 1 / s := sub_nonneg.mpr ((div_le_one hp).mpr hs)
+  have he (l : Fin r) : attenuate w j s l i * attenuate w j s l k =
+      w l i * w l k - (if l = j then (w j i * w j k) / s else 0) := by
+    by_cases hl : l = j
+    · subst l
+      simp only [attenuate, ite_true]
+      rw [show ∀ a b c : ℝ, a * b * (a * c) = a^2 * b * c from fun a b c => by ring,
+        Real.sq_sqrt hh]
+      ring
+    · simp [attenuate,hl]
+  simp [momentEntry,he,Finset.sum_sub_distrib]
+
+theorem attenuation_map (w : Fin r → Fin n → ℝ) (j : Fin r) {s : ℝ} (hs : 1 ≤ s)
+    (v : Fin n → ℝ) (i : Fin n) :
+    momentMap (attenuate w j s) v i =
+    momentMap w v i - momentSamples w v j * w j i / s := by
+  change (∑ k, v k * momentEntry (attenuate w j s) k i) =
+    (∑ k, v k * momentEntry w k i) - (∑ k, v k * w j k) * w j i / s
+  simp_rw [attenuation_entry w j hs, mul_sub, Finset.sum_sub_distrib, Finset.sum_mul,
+    Finset.sum_div, mul_div_assoc, mul_assoc]
+
+theorem attenuation_dual (hH : momentInverse w H) (j : Fin r) :
+    momentMap w (dualProbe w H j) = w j := by
+  have h : dualProbe w H j = ∑ i, w j i • H i := by
+    ext l
+    rw [Finset.sum_apply]
+    change (∑ k, H l k * w j k) = ∑ k, w j k * H k l
+    exact Finset.sum_congr rfl fun k _ => by rw [moment_inverse_symm hH l k, mul_comm]
+  rw [h,map_sum]
+  ext i
+  simp [map_smul,hH _,Finset.sum_apply,testEye]
+
+theorem attenuation_sum_leverage (hH : momentInverse w H) :
+    ∑ j, leverage w H j = (n:ℝ) := by
+  change (∑ j, ∑ i, momentSamples w (H i) j * w j i) = (n:ℝ)
+  rw [Finset.sum_comm]
+  simp_rw [← moment_action, show ∀ i, momentMap w (H i) = testEye n i from fun i => hH i]
+  simp [testEye]
+
+theorem attenuation_sum_dual (hH : momentInverse w H) :
+    ∑ j, dualMass w H j = momentTrace H := by
+  unfold dualMass momentTrace
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro i _
+  simp_rw [dualProbe, pow_two, moment_inner, hH i]
+  simp [testEye,mul_ite]
+
+theorem attenuation_leverage_eq (hH : momentInverse w H) (j : Fin r) :
+    ∑ l, (momentSamples w (dualProbe w H j) l)^2 = leverage w H j := by
+  simp_rw [pow_two, moment_inner, attenuation_dual hH]
+  rfl
+
+theorem attenuation_leverage (hH : momentInverse w H) (j : Fin r) :
+    leverage w H j ≤ 1 := by
+  have hh : (leverage w H j)^2 ≤ leverage w H j :=
+    (Finset.single_le_sum (f:=fun l => (momentSamples w (dualProbe w H j) l)^2)
+      (fun l _ => sq_nonneg _) (Finset.mem_univ j)).trans (attenuation_leverage_eq hH j).le
+  nlinarith [sq_nonneg (leverage w H j-1)]
+
+def attenuatedWitness (w : Fin r → Fin n → ℝ) (H : Fin n → Fin n → ℝ) (j : Fin r)
+    (s : ℝ) (i k : Fin n) :=
+  (s - leverage w H j) * H i k + dualProbe w H j i * dualProbe w H j k
+
+def attenuatedTrace (w : Fin r → Fin n → ℝ) (H : Fin n → Fin n → ℝ) (j : Fin r)
+    (s : ℝ) := (s - leverage w H j) * momentTrace H + dualMass w H j
+
+theorem attenuation_trace (w : Fin r → Fin n → ℝ) (H : Fin n → Fin n → ℝ)
+    (j : Fin r) (s : ℝ) : momentTrace (attenuatedWitness w H j s) = attenuatedTrace w H j s := by
+  simp [momentTrace, attenuatedWitness, attenuatedTrace, dualMass, pow_two,
+    Finset.sum_add_distrib,Finset.mul_sum]
+
+theorem attenuation_trace_pos (hH : momentInverse w H) (hT : 0 < momentTrace H)
+    (j : Fin r) {s : ℝ} (hs : 1 ≤ s) : 0 < attenuatedTrace w H j s := by
+  have hm : 0 ≤ dualMass w H j := Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have hd := sub_nonneg.mpr ((attenuation_leverage hH j).trans hs)
+  unfold attenuatedTrace
+  rcases lt_or_eq_of_le hm with hb|hb
+  · exact add_pos_of_nonneg_of_pos (mul_nonneg hd hT.le) hb
+  · have hu : dualProbe w H j = 0 := by
+      apply funext
+      intro k
+      have he := (Finset.sum_eq_zero_iff_of_nonneg
+        (f:=fun i => (dualProbe w H j i)^2) (fun _ _ => sq_nonneg _)).mp hb.symm
+      simpa using he k (Finset.mem_univ _)
+    have hz : leverage w H j = 0 := by simp [leverage, hu]
+    rw [hz, sub_zero, ← hb, add_zero]
+    exact mul_pos (by linarith) hT
+
+theorem attenuation_equation (hH : momentInverse w H) (j : Fin r) {s : ℝ} (hs : 1 ≤ s)
+    (i : Fin n) : momentMap (attenuate w j s) (attenuatedWitness w H j s i) =
+      fun k => (s - leverage w H j) * testEye n i k := by
+  have hp : 0 < s := by linarith
+  have he : attenuatedWitness w H j s i = (s - leverage w H j) • H i +
+      dualProbe w H j i • dualProbe w H j := rfl
+  funext k
+  rw [attenuation_map w j hs,he,map_add,map_smul,map_smul,hH i,
+      attenuation_dual hH,map_add,map_smul,map_smul]
+  simp only [Pi.add_apply,Pi.smul_apply,smul_eq_mul]
+  change _ + _ - ((_ * dualProbe w H j i + _ * leverage w H j) * _) / s = _
+  field_simp
+  ring
+
+def retainedValue (w : Fin r → Fin n → ℝ) (H : Fin n → Fin n → ℝ)
+    (j : Fin r) (s : ℝ) :=
+  (n:ℝ)^2 * (s - leverage w H j) / attenuatedTrace w H j s
+
+theorem attenuation_value (hn : 0 < n) (hH : momentInverse w H)
+    (j : Fin r) {s : ℝ} (hs : 1 ≤ s) :
+    IsLeast (momentLosses (attenuate w j s)) (retainedValue w H j s) := by
+  have he : ∀ i k, attenuatedWitness w H j s i k = attenuatedWitness w H j s k i := by
+    intro i k
+    unfold attenuatedWitness
+    rw [moment_inverse_symm hH i k, mul_comm (dualProbe w H j i)]
+  have hp := attenuation_trace_pos hH (moment_trace_pos hn hH) j hs
+  rw [← attenuation_trace] at hp
+  have hv := moment_scaled_minimum (attenuation_equation hH j hs) he hp
+  rw [attenuation_trace] at hv
+  exact hv
+
+/-- The original unit budget is shared by the whole block. There is no rescaling
+after a partial or complete loss. -/
+def protects (w : Fin r → Fin n → ℝ) (s : Fin r → ℝ) (g : ℝ) :=
+  ∀ j R, traceResidual R → g ≤ blockLoss R (attenuate w j (s j))
+
+def designValues (n : ℕ) (s : Fin r → ℝ) : Set ℝ :=
+  {g | ∃ w : Fin r → Fin n → ℝ, blockMass w = 1 ∧ protects w s g}
+
+variable {s y : Fin r → ℝ} {M S g t : ℝ}
+
+theorem attenuation_singular (hi : ¬ Function.Injective (momentSamples w))
+    (j : Fin r) (z : ℝ) : IsLeast (momentLosses (attenuate w j z)) 0 := by
+  apply moment_singular
+  intro hinj
+  apply hi
+  refine (injective_iff_map_eq_zero _).mpr fun v hv => ?_
+  apply hinj
+  rw [map_zero]
+  funext l
+  change ∑ k, v k * attenuate w j z l k = (0:ℝ)
+  have hz (i : Fin r) : ∑ k, v k * w i k = 0 := congrFun hv i
+  by_cases h : l = j
+  · subst l
+    simp only [attenuate,ite_true,mul_left_comm (v _) (Real.sqrt _),← Finset.mul_sum,hz,mul_zero]
+  · simpa [attenuate,h] using hz l
+
+theorem attenuation_injective (hr : 0 < r) (hg : 0 < g) (hp : protects w s g) :
+    Function.Injective (momentSamples w) := by
+  by_contra hi
+  let j : Fin r := ⟨0,hr⟩
+  obtain ⟨R,hR,hz⟩ := (attenuation_singular hi j (s j)).1
+  exact hg.not_ge ((hp j R hR).trans hz.le)
+
+theorem attenuation_criterion (hn : 0 < n) (hH : momentInverse w H)
+    (hs : ∀ j, 1 ≤ s j) (hg : 0 < g) :
+    protects w s g ↔ ∀ j, dualMass w H j ≤
+      ((n:ℝ)^2/g - momentTrace H) * (s j - leverage w H j) := by
+  have he (j : Fin r) : g ≤ retainedValue w H j (s j) ↔
+      dualMass w H j ≤ ((n:ℝ)^2/g - momentTrace H) * (s j - leverage w H j) := by
+    unfold retainedValue
+    rw [le_div_iff₀ (attenuation_trace_pos hH (moment_trace_pos hn hH) j (hs j))]
+    unfold attenuatedTrace
+    conv_rhs => rw [← mul_le_mul_iff_right₀ hg]
+    have hh : g * ((n:ℝ)^2/g) = (n:ℝ)^2 := by field_simp
+    rw [← mul_assoc g (_ - _),mul_sub g ((n:ℝ)^2/g),hh]
+    constructor <;> intro h <;> linarith only [h]
+  constructor
+  · intro hp j
+    apply (he j).mp
+    obtain ⟨R,hR,hv⟩ := (attenuation_value hn hH j (hs j)).1
+    exact (hp j R hR).trans hv.le
+  intro h j R hR
+  exact ((he j).mpr (h j)).trans ((attenuation_value hn hH j (hs j)).2 ⟨R,hR,rfl⟩)
+
+theorem attenuation_budget (hH : momentInverse w H) (s : Fin r → ℝ) :
+    ∑ j, (s j - leverage w H j) = (∑ j, s j) - (n:ℝ) := by
+  rw [Finset.sum_sub_distrib,attenuation_sum_leverage hH]
+
+theorem attenuation_cost (hn : 0 < n) (hH : momentInverse w H)
+    (hs : ∀ j, 1 ≤ s j)
+    (ht : ∀ j, dualMass w H j ≤ t * (s j - leverage w H j)) :
+    0 < t ∧ (n:ℝ) < ∑ j, s j ∧ momentTrace H ≤ t * ((∑ j, s j) - (n:ℝ)) := by
+  have he := Finset.sum_le_sum (s:=Finset.univ) (fun j _ => ht j)
+  rw [← Finset.mul_sum,attenuation_budget hH,attenuation_sum_dual hH] at he
+  have hp := (moment_trace_pos hn hH).trans_le he
+  have hd : 0 ≤ (∑ j, s j) - (n:ℝ) := by
+    rw [← attenuation_budget hH]
+    exact Finset.sum_nonneg (fun j _ => sub_nonneg.mpr ((attenuation_leverage hH j).trans (hs j)))
+  have hh := pos_of_mul_pos_left hp hd
+  exact ⟨hh,sub_pos.mp (pos_of_mul_pos_right hp hh.le),he⟩
+
+theorem attenuation_no_reserve (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j)
+    (he : (∑ j, s j) ≤ (n:ℝ)) : IsGreatest (designValues n s) 0 := by
+  refine ⟨⟨testAxis ⟨0,hr⟩ ⟨0,hn⟩,(trace_axis _ _ (testEye n)).1,
+    fun j R _ => moment_loss_nonneg _ _⟩,?_⟩
+  rintro g ⟨w,_,hp⟩
+  by_contra! hg
+  obtain ⟨H,hH⟩ := moment_exists_inverse (attenuation_injective hr hg hp)
+  exact he.not_gt (attenuation_cost hn hH hs ((attenuation_criterion hn hH hs hg).mp hp)).2.1
+
+/-- Common upper multiplier and a nonnegative quadratic cost. Neither depends on W. -/
+def probeSum (n : ℕ) (y : Fin r → ℝ) (M : ℝ) :=
+  (n:ℝ)*M - ∑ j, (M - y j)
+
+def probeCost (n : ℕ) (s y : Fin r → ℝ) (M : ℝ) :=
+  (∑ j, (y j ^ 2 - 1) * (s j - 1)) + ((r:ℝ) - n) * (M^2 - 1)
+
+def probeMass (w : Fin r → Fin n → ℝ) (j : Fin r) :=
+  ∑ i, (w j i)^2
+
+def probeGap (w : Fin r → Fin n → ℝ) (H : Fin n → Fin n → ℝ)
+    (s y : Fin r → ℝ) (M S t : ℝ) (j : Fin r) :=
+  (∑ i, (y j * dualProbe w H j i - S * w j i)^2) +
+    (2*S*(M - y j) + t*(M^2 - y j^2)) * (1 - leverage w H j) +
+    (y j^2 - 1) * (t * (s j - leverage w H j) - dualMass w H j)
+
+theorem probe_square (w : Fin r → Fin n → ℝ) (H : Fin n → Fin n → ℝ)
+    (j : Fin r) (z S : ℝ) :
+    (∑ i, (z * dualProbe w H j i - S * w j i)^2) =
+      z^2 * dualMass w H j - 2*S*z * leverage w H j + S^2 * probeMass w j := by
+  change _ = z^2 * (∑ i, (dualProbe w H j i)^2) -
+    2*S*z * (∑ i, dualProbe w H j i * w j i) + S^2 * ∑ i, (w j i)^2
+  simp_rw [Finset.mul_sum,← Finset.sum_sub_distrib,← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun _ _ => by ring
+
+theorem probe_gap_row (w : Fin r → Fin n → ℝ) (H : Fin n → Fin n → ℝ)
+    (s y : Fin r → ℝ) (M S t : ℝ) (j : Fin r) :
+    probeGap w H s y M S t j =
+      dualMass w H j + S^2 * probeMass w j + 2*S * (M - y j) -
+        2*S*M * leverage w H j +
+        t * ((y j^2 - 1) * (s j - 1)) +
+        t * (M^2 - 1) * (1 - leverage w H j) := by
+  unfold probeGap
+  rw [probe_square]
+  ring
+
+theorem probe_gap_identity (hH : momentInverse w H) (hw : blockMass w = 1)
+    (s y : Fin r → ℝ) (M t : ℝ) (hS : S = probeSum n y M) :
+    momentTrace H + t - S^2 =
+      (∑ j, probeGap w H s y M S t j) + t * (1 - probeCost n s y M) := by
+  have hu : ∑ j, probeMass w j = 1 := hw
+  have hd : (∑ j, (M - y j)) = (n:ℝ)*M-S := by unfold probeSum at hS; linarith
+  unfold probeCost
+  simp_rw [probe_gap_row,Finset.sum_add_distrib,Finset.sum_sub_distrib,← Finset.mul_sum]
+  rw [Finset.sum_add_distrib,Finset.sum_add_distrib,← Finset.mul_sum,← Finset.mul_sum,
+    attenuation_sum_dual hH,hu,hd,Finset.sum_sub_distrib]
+  simp only [attenuation_sum_leverage hH]
+  simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
+  ring
+
+theorem probe_gap_nonneg (hH : momentInverse w H) (hy : ∀ j, 1 ≤ y j ∧ y j ≤ M)
+    (hS : 0 < S) (ht : 0 < t)
+    (hb : ∀ j, dualMass w H j ≤ t * (s j - leverage w H j)) (j : Fin r) :
+    0 ≤ probeGap w H s y M S t j := by
+  obtain ⟨hl,hu⟩ := hy j
+  have hp : 0 ≤ y j := by linarith
+  have hq : y j^2 ≤ M^2 := pow_le_pow_left₀ hp hu 2
+  have hv : 0 ≤ y j^2 - 1 := by nlinarith
+  exact add_nonneg (add_nonneg (Finset.sum_nonneg (fun i _ => sq_nonneg _))
+    (mul_nonneg (add_nonneg (mul_nonneg (by positivity) (sub_nonneg.mpr hu))
+      (mul_nonneg ht.le (sub_nonneg.mpr hq))) (sub_nonneg.mpr (attenuation_leverage hH j))))
+    (mul_nonneg hv (sub_nonneg.mpr (hb j)))
+
+theorem probe_stability (hn : 0 < n) (hH : momentInverse w H)
+    (hs : ∀ j, 1 ≤ s j) (hw : blockMass w = 1) (hg : 0 < g) (hp : protects w s g)
+    (hy : ∀ j, 1 ≤ y j ∧ y j ≤ M) (hS : 0 < S) (he : S = probeSum n y M)
+    (hc : probeCost n s y M ≤ 1) :
+    (∑ j, ∑ i, (y j * dualProbe w H j i - S * w j i)^2) ≤ (n:ℝ)^2/g - S^2 := by
+  let t := (n:ℝ)^2 / g - momentTrace H
+  have hb := (attenuation_criterion hn hH hs hg).mp hp
+  have ht : 0 < t := (attenuation_cost hn hH hs hb).1
+  rw [show (n:ℝ)^2/g = momentTrace H + t by unfold t; ring,probe_gap_identity hH hw s y M t he]
+  refine le_trans (Finset.sum_le_sum fun j _ => ?_)
+    (le_add_of_nonneg_right (mul_nonneg ht.le (sub_nonneg.mpr hc)))
+  have hl := (hy j).1
+  have hu := (hy j).2
+  have hp' : 0 ≤ y j := by linarith
+  have hq := pow_le_pow_left₀ hp' hu 2
+  have hv : 0 ≤ y j^2 - 1 := by nlinarith
+  exact le_trans (le_add_of_nonneg_right
+    (mul_nonneg (add_nonneg (mul_nonneg (by positivity) (sub_nonneg.mpr hu))
+      (mul_nonneg ht.le (sub_nonneg.mpr hq))) (sub_nonneg.mpr (attenuation_leverage hH j))))
+    (le_add_of_nonneg_right (mul_nonneg hv (sub_nonneg.mpr (hb j))))
+
+theorem probe_bound (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j)
+    (hy : ∀ j, 1 ≤ y j ∧ y j ≤ M) (hS : 0 < S) (he : S = probeSum n y M)
+    (hc : probeCost n s y M ≤ 1) :
+    ∀ g ∈ designValues n s, g ≤ (n:ℝ)^2/S^2 := by
+  rintro g ⟨w,hw,hp⟩
+  by_cases hg : 0 < g
+  · obtain ⟨H,hH⟩ := moment_exists_inverse (attenuation_injective hr hg hp)
+    have hl := probe_stability hn hH hs hw hg hp hy hS he hc
+    have hv := sub_nonneg.mp (le_trans
+      (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _) hl)
+    rw [le_div_iff₀ (by positivity : 0 < S^2),mul_comm]
+    exact (le_div_iff₀ hg).mp hv
+  exact (not_lt.mp hg).trans (by positivity)
+
+theorem probe_matching (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j)
+    (hy : ∀ j, 1 ≤ y j ∧ y j ≤ M) (hS : 0 < S) (he : S = probeSum n y M)
+    (hc : probeCost n s y M ≤ 1)
+    (hw : blockMass w = 1) (hH : momentInverse w H)
+    (hb : ∀ j, dualMass w H j ≤ (S^2 - momentTrace H) * (s j - leverage w H j)) :
+    IsGreatest (designValues n s) ((n:ℝ)^2/S^2) := by
+  refine ⟨⟨w,hw,?_⟩,fun _ h => probe_bound hn hr hs hy hS he hc _ h⟩
+  apply (attenuation_criterion hn hH hs (by positivity : 0 < (n:ℝ)^2/S^2)).mpr
+  rwa [show (n:ℝ)^2/((n:ℝ)^2/S^2) = S^2 by field_simp]
+
+theorem probe_uniform_bound (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j)
+    (hd : (n:ℝ) < ∑ j, s j) :
+    ∀ g ∈ designValues n s, g ≤ ((∑ j, s j) - n)/((∑ j, s j) - n + 1) := by
+  let d := (∑ j, s j) - n
+  have hp : 0 < d := sub_pos.mpr hd
+  let z := Real.sqrt ((d+1)/d)
+  have hz : 1 ≤ z := by
+    apply Real.one_le_sqrt.mpr
+    rw [le_div_iff₀ hp]
+    linarith
+  have hq : z^2 = (d+1)/d := Real.sq_sqrt (by positivity)
+  have hc : probeCost n s (fun _ => z) z = 1 := by
+    unfold probeCost
+    rw [← Finset.mul_sum,Finset.sum_sub_distrib,hq]
+    simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,mul_one]
+    rw [show ∑ j, s j = d + n by unfold d; ring]
+    field_simp
+    ring
+  have hS : 0 < (n:ℝ)*z := mul_pos (by positivity) (by linarith)
+  have he : (n:ℝ)*z = probeSum n (fun _ : Fin r => z) z := by simp [probeSum]
+  have ha := probe_bound (y:=fun _ => z) hn hr hs (fun _ => ⟨hz,le_rfl⟩) hS he hc.le
+  rw [mul_pow,hq,show (n:ℝ)^2/((n:ℝ)^2*((d+1)/d)) = d/(d+1) by field_simp] at ha
+  exact ha
+
+theorem frame_identity_inverse (hv : ∀ i k, momentEntry w i k = testEye n i k) :
+    momentInverse w (testEye n) := by
+  intro i
+  funext k
+  rw [moment_map_eye,hv]
+
+theorem frame_unit_orthogonal (hv : ∀ i k, momentEntry w i k = testEye n i k)
+    {j k : Fin r} (hj : probeMass w j = 1) (hne : j ≠ k) :
+    (∑ i, w j i * w k i) = 0 := by
+  have h := attenuation_leverage_eq (frame_identity_inverse hv) j
+  have he : dualProbe w (testEye n) j = w j := by
+    ext i
+    simp [dualProbe,momentSamples,testEye,ite_mul]
+  unfold leverage at h
+  rw [he] at h
+  have hu : momentSamples w (w j) j = 1 := by
+    simpa [momentSamples,probeMass,sq] using hj
+  have hl : (momentSamples w (w j) j)^2 + (momentSamples w (w j) k)^2 ≤
+      ∑ l, (momentSamples w (w j) l)^2 := by
+    rw [← Finset.sum_pair (f:=fun l => (momentSamples w (w j) l)^2) hne]
+    exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) fun _ _ _ => sq_nonneg _
+  rw [h,hu] at hl
+  change momentSamples w (w j) k = 0
+  nlinarith [sq_nonneg (momentSamples w (w j) k)]
+
+def reserveProfile (n : ℕ) (s ell y : Fin r → ℝ) (M L : ℝ) :=
+  (0 < L) ∧ (∑ j, ell j) = (n:ℝ) ∧ (∑ j, (y j ^ 2 - 1) * (s j - ell j)) = 1 ∧
+  ∀ j, (0 < ell j ∧ ell j ≤ 1) ∧ (1 ≤ y j ∧ y j ≤ M) ∧
+    (ell j = 1 ∨ y j = M) ∧ (L * ell j ≤ y j * (s j - ell j)) ∧
+    (y j = 1 ∨ L * ell j = y j * (s j - ell j))
+
+end FractionalRemoval
+
+section
+
+variable {n r : ℕ} {w v : Fin r → Fin n → ℝ} {H : Fin n → Fin n → ℝ}
+    {s ell y : Fin r → ℝ} {M L S : ℝ}
+
+theorem reserve_sum (hp : reserveProfile n s ell y M L) :
+    probeSum n y M = ∑ j, y j * ell j := by
+  have h (j : Fin r) : M - y j = M * ell j - y j * ell j := by
+    rcases (hp.2.2.2 j).2.2.1 with hj|hj <;> simp [hj]
+  unfold probeSum
+  simp_rw [h,Finset.sum_sub_distrib,← Finset.mul_sum,hp.2.1]
+  ring
+
+theorem reserve_pos (hn : 0 < n) (hp : reserveProfile n s ell y M L) :
+    0 < probeSum n y M := by
+  rw [reserve_sum hp]
+  have hh : (0:ℝ) < n := by positivity
+  refine lt_of_lt_of_le hh ?_
+  conv_lhs => rw [← hp.2.1]
+  exact Finset.sum_le_sum fun j _ =>
+    le_mul_of_one_le_left (hp.2.2.2 j).1.1.le (hp.2.2.2 j).2.1.1
+
+theorem reserve_cost (hp : reserveProfile n s ell y M L) :
+    probeCost n s y M = 1 := by
+  have h (j : Fin r) : (y j ^ 2 - 1) * (s j - ell j) =
+      (y j ^ 2 - 1) * (s j - 1) + (M^2-1) * (1 - ell j) := by
+    rcases (hp.2.2.2 j).2.2.1 with hj|hj <;> rw [hj] <;> ring
+  have hh := hp.2.2.1
+  simp_rw [h, Finset.sum_add_distrib,← Finset.mul_sum] at hh
+  rw [Finset.sum_sub_distrib,hp.2.1] at hh
+  simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,mul_one] at hh
+  unfold probeCost
+  rw [mul_comm ((r:ℝ)-n)]
+  exact hh
+
+theorem reserve_balance (hp : reserveProfile n s ell y M L) :
+    L * (probeSum n y M - ∑ j, ell j / y j) = 1 := by
+  rw [reserve_sum hp,← Finset.sum_sub_distrib,Finset.mul_sum,← hp.2.2.1]
+  apply Finset.sum_congr rfl
+  intro j _
+  have hy : 0 < y j := lt_of_lt_of_le zero_lt_one (hp.2.2.2 j).2.1.1
+  rcases (hp.2.2.2 j).2.2.2.2 with hj | hj
+  · rw [hj]
+    ring
+  field_simp
+  linear_combination (y j^2 - 1) * hj
+
+/-- A Parseval family has unit second moment. Every leverage below one
+belongs to the common multiplier level. -/
+def levelProbe (v : Fin r → Fin n → ℝ) (y : Fin r → ℝ) (S : ℝ) (j : Fin r) (i : Fin n) :=
+  Real.sqrt (y j / S) * v j i
+
+theorem level_mass (hS : 0 < S) (hy : ∀ j, 1 ≤ y j) (v : Fin r → Fin n → ℝ)
+    (j : Fin r) : probeMass (levelProbe v y S) j = (y j / S) * probeMass v j := by
+  have hz : 0 < y j := lt_of_lt_of_le zero_lt_one (hy j)
+  simp [probeMass,levelProbe,mul_pow,Real.sq_sqrt (show 0 ≤ y j / S by positivity),Finset.mul_sum]
+
+theorem level_unit (hp : reserveProfile n s ell y M L) (hs : 0 < S)
+    (he : S = probeSum n y M) (hm : ∀ j, probeMass v j = ell j) :
+    blockMass (levelProbe v y S) = 1 := by
+  have hy : ∀ j, 1 ≤ y j := fun j => (hp.2.2.2 j).2.1.1
+  change ∑ j, probeMass (levelProbe v y S) j = 1
+  simp_rw [level_mass hs hy v,hm,div_mul_eq_mul_div,← Finset.sum_div,← reserve_sum hp,← he]
+  exact div_self hs.ne'
+
+theorem level_separation (hp : reserveProfile n s ell y M L)
+    (hv : ∀ i k, momentEntry v i k = testEye n i k) (hm : ∀ j, probeMass v j = ell j)
+    {j k : Fin r} (h : y j ≠ y k) : momentSamples v (v j) k = 0 := by
+  have hjk : j ≠ k := fun e => h (congrArg y e)
+  rcases (hp.2.2.2 j).2.2.1 with hj | hj
+  · exact frame_unit_orthogonal hv ((hm j).trans hj) hjk
+  have hk := (hp.2.2.2 k).2.2.1.resolve_right (fun e => h (hj.trans e.symm))
+  change ∑ i, v j i * v k i = 0
+  simpa only [mul_comm] using frame_unit_orthogonal hv ((hm k).trans hk) hjk.symm
+
+theorem level_spans (hv : ∀ i k, momentEntry v i k = testEye n i k)
+    (hy : ∀ j, 1 ≤ y j) (hs : 0 < S) :
+    Function.Injective (momentSamples (levelProbe v y S)) := by
+  have hinj := moment_inverse_injective (frame_identity_inverse hv)
+  refine (injective_iff_map_eq_zero _).mpr fun u hu => ?_
+  apply hinj
+  rw [map_zero]
+  funext j
+  have hj : ∑ k, u k * (Real.sqrt (y j / S) * v j k) = 0 := congrFun hu j
+  simp_rw [mul_left_comm (u _) (Real.sqrt _), ← Finset.mul_sum] at hj
+  have hz : 0 < y j := lt_of_lt_of_le zero_lt_one (hy j)
+  exact (mul_eq_zero.mp hj).resolve_left (by positivity)
+
+theorem level_action (hp : reserveProfile n s ell y M L) (hs : 0 < S)
+    (hv : ∀ i k, momentEntry v i k = testEye n i k) (hm : ∀ j, probeMass v j = ell j)
+    (j : Fin r) :
+    momentMap (levelProbe v y S) (v j) = (y j / S) • v j := by
+  have hr (k : Fin r) (i : Fin n) :
+      momentSamples (levelProbe v y S) (v j) k * levelProbe v y S k i =
+      (y j / S) * (momentSamples v (v j) k * v k i) := by
+    have hh : momentSamples (levelProbe v y S) (v j) k =
+        Real.sqrt (y k / S) * momentSamples v (v j) k := by
+      simp only [momentSamples,LinearMap.coe_mk,AddHom.coe_mk, levelProbe,
+        mul_left_comm (v j _) (Real.sqrt _),Finset.mul_sum]
+    rw [hh]
+    by_cases he : y j = y k
+    · have hy : 0 < y k := lt_of_lt_of_le zero_lt_one (hp.2.2.2 k).2.1.1
+      rw [levelProbe,he]
+      linear_combination (momentSamples v (v j) k * v k i) *
+        Real.sq_sqrt (show 0 ≤ y k / S by positivity)
+    · simp [level_separation hp hv hm he]
+  funext i
+  rw [moment_action]
+  simp_rw [hr,← Finset.mul_sum,← moment_action]
+  change _ * ∑ k, v j k * momentEntry v k i = _ * v j i
+  simp [hv,testEye,mul_ite]
+
+theorem level_dual (hp : reserveProfile n s ell y M L) (hs : 0 < S)
+    (hv : ∀ i k, momentEntry v i k = testEye n i k) (hm : ∀ j, probeMass v j = ell j)
+    (hH : momentInverse (levelProbe v y S) H) (j : Fin r) :
+    dualProbe (levelProbe v y S) H j = (S / y j) • levelProbe v y S j := by
+  apply moment_map_injective (moment_inverse_injective hH)
+  rw [attenuation_dual hH,map_smul]
+  have he : levelProbe v y S j = Real.sqrt (y j / S) • v j := rfl
+  rw [he,map_smul,level_action hp hs hv hm]
+  have hy : 0 < y j := lt_of_lt_of_le zero_lt_one (hp.2.2.2 j).2.1.1
+  ext i
+  simp only [Pi.smul_apply,smul_eq_mul]
+  field_simp
+
+theorem level_statistics (hp : reserveProfile n s ell y M L) (hs : 0 < S)
+    (hv : ∀ i k, momentEntry v i k = testEye n i k) (hm : ∀ j, probeMass v j = ell j)
+    (hH : momentInverse (levelProbe v y S) H) (j : Fin r) :
+    leverage (levelProbe v y S) H j = ell j ∧
+    dualMass (levelProbe v y S) H j = S * (ell j / y j) := by
+  have he := level_dual hp hs hv hm hH j
+  have hy : 0 < y j := lt_of_lt_of_le zero_lt_one (hp.2.2.2 j).2.1.1
+  have hh := level_mass hs (fun k => (hp.2.2.2 k).2.1.1) v j
+  rw [hm] at hh
+  constructor
+  · unfold leverage
+    rw [he,map_smul,Pi.smul_apply,smul_eq_mul]
+    have hj : momentSamples (levelProbe v y S) (levelProbe v y S j) j =
+        probeMass (levelProbe v y S) j := by simp [momentSamples,probeMass,sq]
+    rw [hj,hh]
+    field_simp
+  · unfold dualMass
+    simp_rw [he,Pi.smul_apply,smul_eq_mul,mul_pow,← Finset.mul_sum]
+    unfold probeMass at hh
+    rw [hh]
+    field_simp
+
+theorem reserve_short (hn : 0 < n) (hr : 0 < r) (s : Fin r → ℝ) (h : r < n ∨
+    (r = n ∧ ∃ j, s j = 1)) : IsGreatest (designValues n s) 0 := by
+  refine ⟨⟨testAxis ⟨0,hr⟩ ⟨0,hn⟩,(trace_axis _ _ (testEye n)).1,
+    fun _ _ _ => moment_loss_nonneg _ _⟩,?_⟩
+  rintro g ⟨w,_,hp⟩
+  by_contra! hg
+  rcases h with hd | ⟨rfl,j,hj⟩
+  · have hk : LinearMap.ker (momentSamples w) ≠ ⊥ :=
+      LinearMap.ker_ne_bot_of_finrank_lt
+        (by simpa only [Module.finrank_pi,Fintype.card_fin] using hd)
+    exact hk (LinearMap.ker_eq_bot.mpr (attenuation_injective hr hg hp))
+  let a := attenuate w j (s j)
+  have hi : Function.Injective (momentSamples a) := by
+    by_contra hz
+    obtain ⟨R,hR,hv⟩ := (moment_singular hz).1
+    exact hg.not_ge ((hp j R hR).trans hv.le)
+  obtain ⟨H,hH⟩ := moment_exists_inverse hi
+  have he : ∑ i, leverage a H i = ∑ _ : Fin r, (1:ℝ) := by
+    simp [attenuation_sum_leverage hH]
+  have hu := (Finset.sum_eq_sum_iff_of_le (fun i _ => attenuation_leverage hH i)).mp he j
+    (Finset.mem_univ _)
+  have hz : leverage a H j = 0 := by simp [leverage,momentSamples,a,attenuate,hj]
+  exact zero_ne_one (hz.symm.trans hu)
+
+/-! Necessity of the allocation, with arbitrary multiplicities of a level. -/
+
+theorem reserve_above_one (hp : reserveProfile n s ell y M L) : 1 < M := by
+  by_contra! h
+  have hy (j : Fin r) : y j = 1 :=
+    ((hp.2.2.2 j).2.1.2.trans h).antisymm (hp.2.2.2 j).2.1.1
+  simpa [hy] using hp.2.2.1
+
+theorem reserve_zero_gap (hn : 0 < n) (hs : ∀ j, 1 ≤ s j)
+    (hp : reserveProfile n s ell y M L) (he : S = probeSum n y M)
+    (hw : blockMass w = 1) (hH : momentInverse w H)
+    (hg : protects w s ((n:ℝ)^2/S^2)) :
+    0 < S^2 - momentTrace H ∧
+    ∀ j, probeGap w H s y M S (S^2 - momentTrace H) j = 0 := by
+  have hS : 0 < S := he.symm ▸ reserve_pos hn hp
+  have hb := (attenuation_criterion hn hH hs (by positivity : 0 < (n:ℝ)^2/S^2)).mp hg
+  rw [show (n:ℝ)^2/((n:ℝ)^2/S^2) = S^2 by field_simp] at hb
+  have ht := (attenuation_cost hn hH hs hb).1
+  have hd := probe_gap_identity hH hw s y M (S^2 - momentTrace H) he
+  rw [reserve_cost hp,sub_self,mul_zero,add_zero] at hd
+  have h0 := (Finset.sum_eq_zero_iff_of_nonneg (s:=Finset.univ)
+    (fun j _ => probe_gap_nonneg hH (fun i => (hp.2.2.2 i).2.1) hS ht hb j)).mp
+    (hd.symm.trans (by ring))
+  exact ⟨ht,fun j => h0 j (Finset.mem_univ _)⟩
+
+theorem reserve_stationary (hn : 0 < n) (hs : ∀ j, 1 ≤ s j)
+    (hp : reserveProfile n s ell y M L) (he : S = probeSum n y M)
+    (hw : blockMass w = 1) (hH : momentInverse w H)
+    (hg : protects w s ((n:ℝ)^2/S^2)) (j : Fin r) :
+    (∀ i, y j * dualProbe w H j i = S * w j i) ∧
+    (y j < M → leverage w H j = 1) ∧
+    (1 < y j → dualMass w H j = (S^2 - momentTrace H) * (s j - leverage w H j)) := by
+  obtain ⟨ht,hz⟩ := reserve_zero_gap hn hs hp he hw hH hg
+  have hS : 0 < S := he.symm ▸ reserve_pos hn hp
+  have hb := (attenuation_criterion hn hH hs (by positivity : 0 < (n:ℝ)^2/S^2)).mp hg j
+  rw [show (n:ℝ)^2/((n:ℝ)^2/S^2) = S^2 by field_simp] at hb
+  obtain ⟨hl,hu⟩ := (hp.2.2.2 j).2.1
+  have hq := pow_le_pow_left₀ (le_trans zero_le_one hl) hu 2
+  have ha := sub_nonneg.mpr (attenuation_leverage hH j)
+  have hb' := sub_nonneg.mpr hb
+  have hc := mul_nonneg ht.le (sub_nonneg.mpr hq)
+  have hd := mul_nonneg (by positivity : 0 ≤ 2*S) (sub_nonneg.mpr hu)
+  have hf := mul_nonneg (add_nonneg hd hc) ha
+  have hi := mul_nonneg (by nlinarith : 0 ≤ y j^2 - 1) hb'
+  have hj : 0 ≤ ∑ i, (y j * dualProbe w H j i - S * w j i)^2 :=
+    Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have hzj := hz j
+  unfold probeGap at hzj
+  refine ⟨?_,?_,?_⟩
+  · have hv := (Finset.sum_eq_zero_iff_of_nonneg (s:=Finset.univ)
+      (f:=fun i => (y j * dualProbe w H j i - S * w j i)^2) (fun _ _ => sq_nonneg _)).mp
+      (le_antisymm (by linarith only [hzj,hf,hi]) hj)
+    intro i
+    exact sub_eq_zero.mp (sq_eq_zero_iff.mp (hv i (Finset.mem_univ _)))
+  · intro hm
+    refine (attenuation_leverage hH j).eq_of_not_lt fun h => ?_
+    have hp' := mul_pos (add_pos_of_pos_of_nonneg
+      (mul_pos (by positivity : 0 < 2*S) (sub_pos.mpr hm)) hc) (sub_pos.mpr h)
+    linarith only [hzj,hj,hi,hp']
+  intro hm
+  refine hb.eq_of_not_lt fun h => ?_
+  have hp' := mul_pos (by nlinarith : 0 < y j^2 - 1) (sub_pos.mpr h)
+  linarith only [hzj,hj,hf,hp']
+
+theorem reserve_mass_relations {j : Fin r} (hs : ∀ i, y j * dualProbe w H j i = S * w j i) :
+    S * leverage w H j = y j * dualMass w H j ∧
+    S * probeMass w j = y j * leverage w H j := by
+  change S * (∑ i, dualProbe w H j i * w j i) = y j * (∑ i, (dualProbe w H j i)^2) ∧
+    S * (∑ i, (w j i)^2) = y j * (∑ i, dualProbe w H j i * w j i)
+  simp_rw [Finset.mul_sum]
+  constructor
+  · exact Finset.sum_congr rfl fun i _ => by
+      rw [sq,← mul_assoc (y j),hs]
+      ring
+  exact Finset.sum_congr rfl fun i _ => by rw [sq,← mul_assoc (y j),hs,mul_assoc]
+
+theorem reserve_leverage (hn : 0 < n) (hs : ∀ j, 1 ≤ s j)
+    (hp : reserveProfile n s ell y M L) (he : S = probeSum n y M)
+    (hw : blockMass w = 1) (hH : momentInverse w H)
+    (hg : protects w s ((n:ℝ)^2/S^2)) (j : Fin r) : leverage w H j = ell j := by
+  have hS : 0 < S := he.symm ▸ reserve_pos hn hp
+  let t := S^2 - momentTrace H
+  have ht : 0 < t := (reserve_zero_gap hn hs hp he hw hH hg).1
+  have hM := reserve_above_one hp
+  have hz : 0 < S + M * t := by
+    have h0 : 0 < M := by linarith
+    positivity
+  have ha (k : Fin r) : leverage w H k = ell k ∨
+      (S + M * t) * (leverage w H k - ell k) = (L*t - S)*ell k := by
+    obtain ⟨hu,h1,h2⟩ := reserve_stationary hn hs hp he hw hH hg k
+    rcases (hp.2.2.2 k).2.1.2.eq_or_lt with hy|hy
+    · have hv := (reserve_mass_relations hu).1
+      rw [h2 (hy.symm ▸ hM),hy] at hv
+      have hl := (hp.2.2.2 k).2.2.2.2.resolve_left (by linarith)
+      rw [hy] at hl
+      right
+      change S * leverage w H k = M * (t * (s k - leverage w H k)) at hv
+      linear_combination hv - t * hl
+    · exact Or.inl ((h1 hy).trans ((hp.2.2.2 k).2.2.1.resolve_right hy.ne).symm)
+  have hsum := (attenuation_sum_leverage hH).trans hp.2.1.symm
+  rcases le_total (L*t) S with h|h
+  · have hl (k : Fin r) : leverage w H k ≤ ell k := by
+      rcases ha k with e|e
+      · exact e.le
+      apply sub_nonpos.mp
+      apply nonpos_of_mul_nonpos_right _ hz
+      rw [e]
+      exact mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr h) (hp.2.2.2 k).1.1.le
+    exact (Finset.sum_eq_sum_iff_of_le (fun k _ => hl k)).mp hsum j (Finset.mem_univ _)
+  have hl (k : Fin r) : ell k ≤ leverage w H k := by
+    rcases ha k with e|e
+    · exact e.ge
+    apply sub_nonneg.mp
+    apply nonneg_of_mul_nonneg_right _ hz
+    rw [e]
+    exact mul_nonneg (sub_nonneg.mpr h) (hp.2.2.2 k).1.1.le
+  exact ((Finset.sum_eq_sum_iff_of_le (fun k _ => hl k)).mp hsum.symm j (Finset.mem_univ _)).symm
+
+theorem reserve_unique_masses (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j)
+    (hp : reserveProfile n s ell y M L) (he : S = probeSum n y M)
+    (hw : blockMass w = 1) (hg : protects w s ((n:ℝ)^2/S^2)) (j : Fin r) :
+    probeMass w j = y j * ell j / S := by
+  have hS : 0 < S := he.symm ▸ reserve_pos hn hp
+  obtain ⟨H,hH⟩ := moment_exists_inverse (attenuation_injective hr (by positivity) hg)
+  have hv := reserve_mass_relations (reserve_stationary hn hs hp he hw hH hg j).1
+  rw [eq_div_iff hS.ne', mul_comm, hv.2, reserve_leverage hn hs hp he hw hH hg]
+
+/-- Every optimal block factors through the same prescribed-norm problem.
+The frame itself is free up to its Parseval and row mass constraints. -/
+theorem reserve_all_designs (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j)
+    (hp : reserveProfile n s ell y M L) (he : S = probeSum n y M) :
+    blockMass w = 1 ∧ protects w s ((n:ℝ)^2/S^2) ↔
+      ∃ v : Fin r → Fin n → ℝ, (∀ i k, momentEntry v i k = testEye n i k) ∧
+        (∀ j, probeMass v j = ell j) ∧ w = levelProbe v y S := by
+  have hS : 0 < S := he.symm ▸ reserve_pos hn hp
+  have hy (j : Fin r) : 0 < y j := lt_of_lt_of_le zero_lt_one (hp.2.2.2 j).2.1.1
+  constructor
+  · rintro ⟨hw,hg⟩
+    obtain ⟨H,hH⟩ := moment_exists_inverse (attenuation_injective hr (by positivity) hg)
+    let v (j : Fin r) (i : Fin n) := Real.sqrt (S / y j) * w j i
+    have hv (j : Fin r) (i k : Fin n) :
+        v j i * v j k = dualProbe w H j i * w j k := by
+      have hz := hy j
+      have hm := (reserve_stationary hn hs hp he hw hH hg j).1 i
+      have hd : S / y j * w j i = dualProbe w H j i := by
+        rw [div_mul_eq_mul_div,div_eq_iff hz.ne',mul_comm (dualProbe _ _ _ _),hm]
+      unfold v
+      rw [show ∀ a b c : ℝ, a*b*(a*c) = a^2*b*c from fun a b c => by ring,
+        Real.sq_sqrt (by positivity),hd]
+    refine ⟨v,?_,?_,?_⟩
+    · intro i k
+      unfold momentEntry
+      simp_rw [hv,dualProbe,← moment_action,hH i]
+    · intro j
+      rw [← reserve_leverage hn hs hp he hw hH hg j]
+      change (∑ i, v j i ^ 2) = ∑ i, dualProbe w H j i * w j i
+      simp_rw [sq,hv]
+    funext j i
+    have hz := hy j
+    unfold levelProbe v
+    rw [← mul_assoc,← Real.sqrt_mul (by positivity),
+      show y j / S * (S / y j) = 1 by field_simp,Real.sqrt_one,one_mul]
+  rintro ⟨v,hv,hm,rfl⟩
+  have hw := level_unit hp hS he hm
+  obtain ⟨H,hH⟩ := moment_exists_inverse
+    (level_spans hv (fun j => (hp.2.2.2 j).2.1.1) hS)
+  have hh := level_statistics hp hS hv hm hH
+  have hT : momentTrace H = S * ∑ j, ell j / y j := by
+    rw [← attenuation_sum_dual hH]
+    simp_rw [fun j => (hh j).2,← Finset.mul_sum]
+  have ht : S^2 - momentTrace H = S/L := by
+    rw [hT]
+    have hl := hp.1
+    rw [eq_div_iff hl.ne']
+    subst S
+    linear_combination probeSum n y M * reserve_balance hp
+  refine ⟨hw,(attenuation_criterion hn hH hs (by positivity : 0 < (n:ℝ)^2/S^2)).mpr ?_⟩
+  rw [show (n:ℝ)^2/((n:ℝ)^2/S^2) = S^2 by field_simp, ht]
+  intro j
+  rw [(hh j).1,(hh j).2,div_mul_eq_mul_div,← mul_div_assoc,div_le_div_iff₀ (hy j) hp.1]
+  nlinarith only [mul_le_mul_of_nonneg_left (hp.2.2.2 j).2.2.2.1 hS.le]
+
+theorem level_attains (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j)
+    (hp : reserveProfile n s ell y M L)
+    (hv : ∀ i k, momentEntry v i k = testEye n i k) (hm : ∀ j, probeMass v j = ell j) :
+    IsGreatest (designValues n s) ((n:ℝ)^2/(probeSum n y M)^2) := by
+  have hu := probe_bound hn hr hs (fun j => (hp.2.2.2 j).2.1)
+    (reserve_pos hn hp) rfl (reserve_cost hp).le
+  exact ⟨⟨levelProbe v y (probeSum n y M),
+    (reserve_all_designs hn hr hs hp rfl).mpr ⟨v,hv,hm,rfl⟩⟩,fun _ h => hu _ h⟩
+
+/-! The least observed direction of an arbitrary real reaction map. -/
+
+def vectorMass (x : Fin n → ℝ) := ∑ i, (x i)^2
+
+def samplePower (w : Fin r → Fin n → ℝ) (x : Fin n → ℝ) :=
+  vectorMass (momentSamples w x)
+
+def directionSafe (w : Fin r → Fin n → ℝ) (s : Fin r → ℝ) (d : ℝ) :=
+  ∀ j x, d * vectorMass x ≤ samplePower (attenuate w j (s j)) x
+
+def floorValues (n : ℕ) (s : Fin r → ℝ) : Set ℝ :=
+  {d | ∃ w : Fin r → Fin n → ℝ, blockMass w = 1 ∧ directionSafe w s d}
+
+def floorTerm (z a : ℝ) := z * a / (z - a)
+
+def floorTotal (s ell : Fin r → ℝ) := ∑ j, floorTerm (s j) (ell j)
+
+def floorLevel (n : ℕ) (s ell : Fin r → ℝ) (q : ℝ) :=
+  1 < q ∧ (∑ j, ell j) = (n:ℝ) ∧ ∀ j, ell j = min 1 (s j / q)
+
+theorem sample_pair (w : Fin r → Fin n → ℝ) (x : Fin n → ℝ) :
+    samplePower w x = ∑ i, x i * momentMap w x i := by
+  simp only [samplePower,vectorMass,pow_two,moment_inner]
+
+theorem sample_loss (w : Fin r → Fin n → ℝ) (x : Fin n → ℝ)
+    (j : Fin r) {z : ℝ} (hz : 1 ≤ z) :
+    samplePower (attenuate w j z) x =
+    samplePower w x - (momentSamples w x j)^2/z := by
+  rw [sample_pair,sample_pair]
+  simp_rw [attenuation_map w j hz,mul_sub,Finset.sum_sub_distrib]
+  congr 1
+  simp_rw [← mul_div_assoc,← Finset.sum_div]
+  congr 1
+  rw [sq]
+  conv_rhs => rhs; change (∑ k, x k * w j k)
+  rw [Finset.mul_sum]
+  exact Finset.sum_congr rfl fun i _ => by ring
+
+theorem floor_basic {q : ℝ} (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q) (j : Fin r) :
+    (0 < ell j ∧ ell j ≤ 1) ∧ ell j < s j ∧
+    (ell j = 1 ∨ s j = q * ell j) ∧ q * ell j ≤ s j := by
+  have hq := hl.1
+  have hq' : 0 < q := by linarith
+  have hj := hs j
+  have ht : 0 < s j := by linarith
+  have hh : s j / q < s j := (div_lt_self ht hq)
+  rw [hl.2.2 j]
+  rcases le_total (s j / q) 1 with h|h
+  · rw [min_eq_right h]
+    have he : q * (s j / q) = s j := by field_simp
+    exact ⟨⟨by positivity,h⟩,hh,Or.inr he.symm,he.le⟩
+  rw [min_eq_left h]
+  exact ⟨⟨by norm_num,le_rfl⟩,h.trans_lt hh,Or.inl rfl,by simpa using (le_div_iff₀ hq').mp h⟩
+
+variable {q d : ℝ}
+
+theorem floor_total_pos (hn : 0 < n) (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q) :
+    0 < floorTotal s ell := by
+  have hp (j : Fin r) : 0 < floorTerm (s j) (ell j) := by
+    have he := floor_basic hs hl j
+    exact div_pos (mul_pos (lt_of_lt_of_le zero_lt_one (hs j)) he.1.1) (sub_pos.mpr he.2.1)
+  have hn' : (0:ℝ) < n := by positivity
+  have he := hl.2.1
+  rw [← he] at hn'
+  have hr : 0 < r := by
+    by_contra! h
+    have hz : r = 0 := Nat.eq_zero_of_le_zero h
+    subst r
+    simp at hn'
+  exact Finset.sum_pos' (fun i _ => (hp i).le) ⟨⟨0,hr⟩,Finset.mem_univ _,hp _⟩
+
+theorem floor_direction_spans (hr : 0 < r) (hs : ∀ j, 1 ≤ s j)
+    (hd : 0 < d) (hw : directionSafe w s d) :
+    Function.Injective (momentSamples w) := by
+  refine (injective_iff_map_eq_zero _).mpr fun x hx => ?_
+  let j : Fin r := ⟨0,hr⟩
+  have hj := hw j x
+  rw [sample_loss w x j (hs j),hx] at hj
+  have hz : samplePower w x = 0 := by simp [samplePower,hx,vectorMass]
+  have he : vectorMass x ≤ 0 := by
+    have ht : d * vectorMass x ≤ 0 := by simpa [hz] using hj
+    exact nonpos_of_mul_nonpos_right ht hd
+  have h0 : vectorMass x = 0 := he.antisymm (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+  funext k
+  have ha := (Finset.sum_eq_zero_iff_of_nonneg
+    (f:=fun i => (x i)^2) (fun _ _ => sq_nonneg _)).mp h0 k (Finset.mem_univ _)
+  simpa using ha
+
+theorem floor_cauchy (w : Fin r → Fin n → ℝ) (H : Fin n → Fin n → ℝ) (j : Fin r) :
+    leverage w H j ^ 2 ≤ dualMass w H j * probeMass w j :=
+  Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (dualProbe w H j) (w j)
+
+theorem floor_probe_necessary (hs : ∀ j, 1 ≤ s j) (hd : 0 < d)
+    (hw : directionSafe w s d) (hH : momentInverse w H) (j : Fin r) :
+    leverage w H j < s j ∧
+      d * floorTerm (s j) (leverage w H j) ≤ probeMass w j := by
+  let a := leverage w H j
+  let b := dualMass w H j
+  let p := probeMass w j
+  have hz : 0 < s j := lt_of_lt_of_le zero_lt_one (hs j)
+  have ha : 0 ≤ a := by
+    unfold a
+    rw [← attenuation_leverage_eq hH j]
+    exact Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have hm : 0 ≤ p := Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have hc : a^2 ≤ b * p := floor_cauchy w H j
+  have hu := hw j (dualProbe w H j)
+  rw [sample_loss _ _ _ (hs j)] at hu
+  have he : samplePower w (dualProbe w H j) = a := attenuation_leverage_eq hH j
+  rw [he] at hu
+  change d * b ≤ a - a^2 / s j at hu
+  change a < s j ∧ d * floorTerm (s j) a ≤ p
+  rcases ha.eq_or_lt with h|h
+  · rw [← h]
+    simpa [floorTerm] using And.intro hz hm
+  have hb : 0 < b := pos_of_mul_pos_left ((sq_pos_of_pos h).trans_le hc) hm
+  have ht : d * b * s j ≤ a * (s j - a) := by
+    rw [le_sub_iff_add_le,add_comm,← le_sub_iff_add_le,div_le_iff₀ hz] at hu
+    linarith only [hu]
+  have ht' := pos_of_mul_pos_right ((mul_pos (mul_pos hd hb) hz).trans_le ht) h.le
+  refine ⟨sub_pos.mp ht',?_⟩
+  rw [floorTerm,← mul_div_assoc,div_le_iff₀ ht']
+  apply le_of_mul_le_mul_left _ h
+  calc
+    a * (d * (s j * a)) = d * s j * a^2 := by ring
+    _ ≤ d * s j * (b * p) := mul_le_mul_of_nonneg_left hc (by positivity)
+    _ = d * b * s j * p := by ring
+    _ ≤ a * (s j - a) * p := mul_le_mul_of_nonneg_right ht hm
+    _ = a * (p * (s j - a)) := by ring
+
+def floorConvexityGap (z l a : ℝ) := z^2 * (a-l)^2 / ((z-l)^2*(z-a))
+
+theorem floor_square {z l a : ℝ} (hl : l < z) (ha : a < z) :
+    floorTerm z a = floorTerm z l + (z/(z-l))^2 * (a-l) + floorConvexityGap z l a := by
+  have h1 := sub_pos.mpr hl
+  have h2 := sub_pos.mpr ha
+  unfold floorTerm floorConvexityGap
+  field_simp
+  ring
+
+theorem floor_support {z l a : ℝ} (hq : 1 < q) (hz : 0 < z) (hl : l < z)
+    (ha : a < z) (hu : a ≤ 1) (hv : q * l ≤ z) (hc : l = 1 ∨ z = q * l) :
+    floorTerm z l + (q/(q-1))^2 * (a-l) + floorConvexityGap z l a ≤ floorTerm z a := by
+  rw [floor_square hl ha]
+  have hq' := sub_pos.mpr hq
+  have h1 := sub_pos.mpr hl
+  rcases hc with he|he
+  · have hle : z / (z-l) ≤ q / (q-1) := by
+      rw [div_le_div_iff₀ h1 hq']
+      linarith only [hv]
+    have hpow := pow_le_pow_left₀ (by positivity) hle 2
+    have hneg : a-l ≤ 0 := by rw [he]; linarith
+    exact add_le_add_left (add_le_add_right (mul_le_mul_of_nonpos_right hpow hneg) _) _
+  have hratio : z/(z-l) = q/(q-1) := by
+    rw [div_eq_div_iff h1.ne' hq'.ne']
+    linarith only [he]
+  rw [hratio]
+
+theorem floor_support_total (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q)
+    (hH : momentInverse w H) (ha : ∀ j, leverage w H j < s j) :
+    floorTotal s ell + ∑ j, floorConvexityGap (s j) (ell j) (leverage w H j) ≤
+      floorTotal s (leverage w H) := by
+  have hk (j : Fin r) := floor_support hl.1 (lt_of_lt_of_le zero_lt_one (hs j))
+    (floor_basic hs hl j).2.1 (ha j) (attenuation_leverage hH j)
+    (floor_basic hs hl j).2.2.2 (floor_basic hs hl j).2.2.1
+  have he := Finset.sum_le_sum (s:=Finset.univ) fun j _ => hk j
+  rw [Finset.sum_add_distrib,Finset.sum_add_distrib,← Finset.mul_sum, Finset.sum_sub_distrib,
+      attenuation_sum_leverage hH,hl.2.1,sub_self,mul_zero,add_zero] at he
+  exact he
+
+theorem floor_budget (hs : ∀ j, 1 ≤ s j) (hd : 0 < d)
+    (hw : directionSafe w s d) (hH : momentInverse w H) (hu : blockMass w = 1) :
+    d * floorTotal s (leverage w H) ≤ 1 := by
+  have he := Finset.sum_le_sum (s:=Finset.univ) fun j _ =>
+    (floor_probe_necessary hs hd hw hH j).2
+  rw [← Finset.mul_sum] at he
+  exact he.trans hu.le
+
+theorem floor_stability (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q)
+    (hd : 0 < d) (hw : directionSafe w s d) (hH : momentInverse w H)
+    (hu : blockMass w = 1) :
+    (∑ j, floorConvexityGap (s j) (ell j) (leverage w H j)) ≤ 1/d - floorTotal s ell := by
+  have ht := floor_support_total hs hl hH fun j => (floor_probe_necessary hs hd hw hH j).1
+  rw [le_sub_iff_add_le,add_comm,le_div_iff₀ hd,mul_comm]
+  exact (mul_le_mul_of_nonneg_left ht hd.le).trans (floor_budget hs hd hw hH hu)
+
+theorem floor_bound (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j)
+    (hl : floorLevel n s ell q) : ∀ d ∈ floorValues n s, d ≤ 1/floorTotal s ell := by
+  rintro d ⟨w,hu,hw⟩
+  have hp := floor_total_pos hn hs hl
+  by_cases hd : 0 < d
+  · obtain ⟨H,hH⟩ := moment_exists_inverse (floor_direction_spans hr hs hd hw)
+    have ht := floor_stability hs hl hd hw hH hu
+    have h0 (j : Fin r) : 0 ≤ floorConvexityGap (s j) (ell j) (leverage w H j) := by
+      have hh := sub_pos.mpr (floor_probe_necessary hs hd hw hH j).1
+      unfold floorConvexityGap
+      positivity
+    have hb := sub_nonneg.mp ((Finset.sum_nonneg fun j _ => h0 j).trans ht)
+    rw [le_div_iff₀ hp,mul_comm]
+    exact (le_div_iff₀ hd).mp hb
+  exact (not_lt.mp hd).trans (by positivity)
+
+theorem floor_unique_masses (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j)
+    (hl : floorLevel n s ell q) (hu : blockMass w = 1)
+    (hw : directionSafe w s (1/floorTotal s ell)) (j : Fin r) :
+    probeMass w j = 1/floorTotal s ell * floorTerm (s j) (ell j) := by
+  have hD := floor_total_pos hn hs hl
+  have hd : 0 < 1/floorTotal s ell := by positivity
+  obtain ⟨H,hH⟩ := moment_exists_inverse (floor_direction_spans hr hs hd hw)
+  have hb := floor_probe_necessary hs hd hw hH
+  have ht := floor_stability hs hl hd hw hH hu
+  rw [one_div,one_div,inv_inv,sub_self] at ht
+  have hpos (k : Fin r) : 0 ≤ floorConvexityGap (s k) (ell k) (leverage w H k) := by
+    have hh := sub_pos.mpr (hb k).1
+    unfold floorConvexityGap
+    positivity
+  have ha (k : Fin r) : leverage w H k = ell k := by
+    have he := (Finset.sum_eq_zero_iff_of_nonneg (fun i _ => hpos i)).mp
+      (ht.antisymm (Finset.sum_nonneg fun i _ => hpos i)) k (Finset.mem_univ _)
+    have hk := lt_of_lt_of_le zero_lt_one (hs k)
+    have hv := sub_pos.mpr (hb k).1
+    have hz := sub_pos.mpr (floor_basic hs hl k).2.1
+    by_contra hne
+    have hc := sq_pos_of_ne_zero (sub_ne_zero.mpr hne)
+    unfold floorConvexityGap at he
+    exact (show 0 < (s k)^2 * (leverage w H k - ell k)^2 /
+        ((s k - ell k)^2 * (s k - leverage w H k)) by positivity).ne he.symm
+  have hle (i : Fin r) : 1/floorTotal s ell * floorTerm (s i) (ell i) ≤ probeMass w i := by
+    rw [← ha i]
+    exact (hb i).2
+  have he : (∑ i, 1/floorTotal s ell * floorTerm (s i) (ell i)) = ∑ i, probeMass w i := by
+    rw [← Finset.mul_sum]
+    change 1 / floorTotal s ell * floorTotal s ell = blockMass w
+    exact (div_mul_cancel₀ _ hD.ne').trans hu.symm
+  exact ((Finset.sum_eq_sum_iff_of_le (fun k _ => hle k)).mp he j (Finset.mem_univ _)).symm
+
+theorem floor_short (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j)
+    (h : r < n ∨ (r = n ∧ ∃ j, s j = 1)) : IsGreatest (floorValues n s) 0 := by
+  refine ⟨⟨testAxis ⟨0,hr⟩ ⟨0,hn⟩,(trace_axis _ _ (testEye n)).1,?_⟩,?_⟩
+  · intro j x
+    rw [zero_mul]
+    unfold samplePower vectorMass
+    exact Finset.sum_nonneg fun _ _ => sq_nonneg _
+  rintro d ⟨w,hu,hw⟩
+  by_contra! hd
+  have hi := floor_direction_spans hr hs hd hw
+  rcases h with hl | ⟨rfl,j,hj⟩
+  · have hk : LinearMap.ker (momentSamples w) ≠ ⊥ :=
+      LinearMap.ker_ne_bot_of_finrank_lt
+        (by simpa only [Module.finrank_pi,Fintype.card_fin] using hl)
+    exact hk (LinearMap.ker_eq_bot.mpr hi)
+  obtain ⟨H,hH⟩ := moment_exists_inverse hi
+  have he : ∑ i, leverage w H i = ∑ _ : Fin r, (1:ℝ) := by
+    simp [attenuation_sum_leverage hH]
+  have ha := (Finset.sum_eq_sum_iff_of_le (fun i _ => attenuation_leverage hH i)).mp he j
+    (Finset.mem_univ _)
+  exact (floor_probe_necessary hs hd hw hH j).1.ne (ha.trans hj.symm)
+
+end
+
+section
+
+/-! Finite real Parseval frames with prescribed squared row lengths. -/
+
+section PrescribedLengths
+
+variable {n r : ℕ}
+
+def frameInterior (ell : Fin r → ℝ) :=
+  Finset.univ.filter fun j => 0 < ell j ∧ ell j < 1
+
+theorem frame_interior_iff (ell : Fin r → ℝ) (j : Fin r) :
+    j ∈ frameInterior ell ↔ 0 < ell j ∧ ell j < 1 := by
+  simp [frameInterior]
+
+theorem frame_binary_count (ell : Fin r → ℝ) :
+    (∑ j, if ell j = 1 then (1:ℝ) else 0) =
+      ((Finset.univ.filter fun j => ell j = 1).card : ℝ) := by
+  rw [← Finset.sum_filter]
+  simp
+
+theorem frame_binary (ell : Fin r → ℝ) (hb : ∀ j, ell j = 0 ∨ ell j = 1)
+    (he : ∑ j, ell j = (n:ℝ)) :
+    ∃ v : Fin r → Fin n → ℝ, (∀ i k, momentEntry v i k = testEye n i k) ∧
+      ∀ j, probeMass v j = ell j := by
+  let S := Finset.univ.filter fun j => ell j = 1
+  have hc : (S.card : ℝ) = n := by
+    rw [← he]
+    refine (frame_binary_count ell).symm.trans (Finset.sum_congr rfl ?_)
+    intro j _
+    rcases hb j with hj|hj <;> simp [hj]
+  have hs : S.card = n := by exact_mod_cast hc
+  let e : Fin n ≃ ↥S := Fintype.equivOfCardEq (by rw [Fintype.card_fin,Fintype.card_coe,hs])
+  let f := fun i => (e i).val
+  have hf : Function.Injective f := Subtype.val_injective.comp e.injective
+  let v := fun (j : Fin r) (i : Fin n) => if f i = j then (1:ℝ) else 0
+  refine ⟨v,?_,?_⟩
+  · intro i k
+    simp [momentEntry,v,testEye,hf.eq_iff,eq_comm]
+  intro j
+  rcases hb j with hj|hj
+  · have hx (i : Fin n) : f i ≠ j := by
+      intro h
+      have hi : ell (f i) = 1 := (Finset.mem_filter.mp (e i).property).2
+      rw [h,hj] at hi
+      exact zero_ne_one hi
+    simp [probeMass,v,hx,hj]
+  · have hmem : j ∈ S := Finset.mem_filter.mpr ⟨Finset.mem_univ _,hj⟩
+    obtain ⟨i,hi⟩ := e.surjective ⟨j,hmem⟩
+    have hji : f i = j := congrArg Subtype.val hi
+    rw [hj,← hji]
+    simp [probeMass,v,hf.eq_iff,ite_pow]
+
+theorem frame_fractional_pair (ell : Fin r → ℝ)
+    (hb : ∀ j, 0 ≤ ell j ∧ ell j ≤ 1) (he : ∑ j, ell j = (n:ℝ)) :
+    (∀ j, ell j = 0 ∨ ell j = 1) ∨
+      ∃ j k, j ≠ k ∧ j ∈ frameInterior ell ∧ k ∈ frameInterior ell := by
+  by_cases h : ∀ j, ell j = 0 ∨ ell j = 1
+  · exact Or.inl h
+  right
+  obtain ⟨j,hj⟩ := not_forall.mp h
+  have hj₀ := (hb j).1.lt_of_ne (Ne.symm fun h' => hj (Or.inl h'))
+  have hj₁ := (hb j).2.lt_of_ne (fun h' => hj (Or.inr h'))
+  by_cases h' : ∀ k, j ≠ k → ell k = 0 ∨ ell k = 1
+  · let S := Finset.univ.filter fun k => ell k = 1
+    have hs : (n:ℝ) = S.card + ell j := by
+      calc
+        (n:ℝ) = ∑ k, ell k := he.symm
+        _ = ∑ k, ((if ell k = 1 then (1:ℝ) else 0) +
+             (if k = j then ell j else 0)) := by
+          apply Finset.sum_congr rfl
+          intro k _
+          by_cases hk : j = k
+          · subst k
+            simp [hj₁.ne]
+          rcases h' k hk with hv|hv <;> simp [hv,Ne.symm hk]
+        _ = _ := by rw [Finset.sum_add_distrib,frame_binary_count]; simp [S]
+    have hlt : (S.card:ℝ) < n := by linarith only [hs,hj₀]
+    have hnat : S.card < n := by exact_mod_cast hlt
+    have hle : (S.card:ℝ) + 1 ≤ n := by exact_mod_cast Nat.succ_le_of_lt hnat
+    linarith only [hle,hs,hj₁]
+  obtain ⟨k,hk⟩ := not_forall.mp h'
+  have hne : j ≠ k := fun heq => hk (fun hne => False.elim (hne heq))
+  have hk₀ := (hb k).1.lt_of_ne (Ne.symm fun h0 => hk (fun _ => Or.inl h0))
+  have hk₁ := (hb k).2.lt_of_ne (fun h1 => hk (fun _ => Or.inr h1))
+  exact ⟨j,k,hne,(frame_interior_iff _ _).mpr ⟨hj₀,hj₁⟩,
+    (frame_interior_iff _ _).mpr ⟨hk₀,hk₁⟩⟩
+
+theorem frame_pair_sum {j k : Fin r} (hne : j ≠ k) {f g : Fin r → ℝ}
+    (hoff : ∀ l, l ≠ j → l ≠ k → f l = g l) (hs : f j + f k = g j + g k) :
+    ∑ l, f l = ∑ l, g l := by
+  calc
+    _ = ∑ l, (g l + (if l = j then f j - g j else 0) +
+        (if l = k then f k - g k else 0)) := by
+      apply Finset.sum_congr rfl
+      intro l _
+      by_cases hj : l = j
+      · subst l
+        simp [hne]
+      by_cases hk : l = k
+      · subst l
+        simp [hne.symm]
+      simp [hj,hk,hoff l hj hk]
+    _ = _ := by
+      simp only [Finset.sum_add_distrib,Finset.sum_ite_eq',Finset.mem_univ,ite_true]
+      linarith only [hs]
+
+theorem frame_boundary_values {x y : ℝ} (hx : 0 < x ∧ x < 1) (hy : 0 < y ∧ y < 1) :
+    ∃ X Y : ℝ, (0 ≤ Y ∧ Y < x) ∧ (x < X ∧ X ≤ 1) ∧ X + Y = x + y ∧ (X = 1 ∨ Y = 0) := by
+  by_cases h : x + y ≤ 1
+  · exact ⟨x+y,0,⟨le_rfl,hx.1⟩,⟨lt_add_of_pos_right _ hy.1,h⟩,add_zero _,Or.inr rfl⟩
+  exact ⟨1,x+y-1,⟨by linarith,by linarith [hy.2]⟩,⟨hx.2,le_rfl⟩,by ring,Or.inl rfl⟩
+
+theorem frame_mix_coefficients {x y X Y : ℝ} (hy : Y < x) (hx : x < X) (hs : X + Y = x + y) :
+    ∃ a b : ℝ, a^2 + b^2 = 1 ∧ a^2 * X + b^2 * Y = x ∧ b^2 * X + a^2 * Y = y := by
+  have h : 0 < X - Y := sub_pos.mpr (hy.trans hx)
+  let t := (x - Y) / (X - Y)
+  have ht : 0 ≤ t := div_nonneg (sub_pos.mpr hy).le h.le
+  have hu : 0 ≤ 1 - t := by
+    rw [sub_nonneg, show t = (x - Y) / (X - Y) from rfl, div_le_iff₀ h]
+    linarith
+  have he : t * (X - Y) = x - Y := div_mul_cancel₀ _ h.ne'
+  refine ⟨Real.sqrt t,Real.sqrt (1-t),?_⟩
+  rw [Real.sq_sqrt ht,Real.sq_sqrt hu]
+  exact ⟨by ring,by linarith only [he],by linarith only [hs,he]⟩
+
+theorem frame_boundary_orthogonal {v : Fin r → Fin n → ℝ}
+    (hv : ∀ i k, momentEntry v i k = testEye n i k)
+    {j k : Fin r} (hne : j ≠ k) (h : probeMass v j = 1 ∨ probeMass v k = 0) :
+    ∑ i, v j i * v k i = 0 := by
+  rcases h with h|h
+  · exact frame_unit_orthogonal hv h hne
+  have hz := (Finset.sum_eq_zero_iff_of_nonneg (s:=Finset.univ)
+    (f:=fun i => (v k i)^2) fun i _ => sq_nonneg _).mp h
+  have he (i : Fin n) : v k i = 0 := by simpa using hz i (Finset.mem_univ _)
+  simp [he]
+
+theorem frame_mix_mass {u v : Fin n → ℝ} (ho : ∑ i, u i * v i = 0) (a b : ℝ) :
+    ∑ i, (a * u i + b * v i)^2 = a^2 * (∑ i, (u i)^2) + b^2 * (∑ i, (v i)^2) := by
+  calc
+    _ = a^2 * (∑ i, (u i)^2) + b^2 * (∑ i, (v i)^2) +
+        2 * a * b * (∑ i, u i * v i) := by
+      rw [Finset.mul_sum,Finset.mul_sum,Finset.mul_sum,← Finset.sum_add_distrib,
+        ← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun i _ => by ring
+    _ = _ := by rw [ho,mul_zero,add_zero]
+
+def frameMix (v : Fin r → Fin n → ℝ) (j k : Fin r) (a b : ℝ) (p : Fin r) (i : Fin n) :=
+  if p = j then a * v j i + b * v k i
+  else if p = k then -b * v j i + a * v k i
+  else v p i
+
+theorem frame_mix_preserves {v : Fin r → Fin n → ℝ}
+    (hv : ∀ i k, momentEntry v i k = testEye n i k)
+    {j k : Fin r} (hne : j ≠ k) {a b : ℝ} (hab : a^2 + b^2 = 1) (i l : Fin n) :
+    momentEntry (frameMix v j k a b) i l = testEye n i l := by
+  rw [← hv i l]
+  unfold momentEntry
+  refine frame_pair_sum hne (fun p hp hq => by simp [frameMix,hp,hq]) ?_
+  simp only [frameMix,ite_true,ite_false,hne.symm]
+  linear_combination (v j i * v j l + v k i * v k l) * hab
+
+theorem frame_boundary_shrink {ell t : Fin r → ℝ} {j k : Fin r}
+    (hj : j ∈ frameInterior ell) (hk : k ∈ frameInterior ell)
+    (hoff : ∀ p, p ≠ j → p ≠ k → t p = ell p) (hb : t j = 1 ∨ t k = 0) :
+    (frameInterior t).card < (frameInterior ell).card := by
+  have hsub : frameInterior t ⊆ frameInterior ell := by
+    intro p hp
+    by_cases h : p = j
+    · exact h.symm ▸ hj
+    by_cases h' : p = k
+    · exact h'.symm ▸ hk
+    rw [frame_interior_iff] at hp ⊢
+    rwa [hoff p h h'] at hp
+  apply Finset.card_lt_card
+  rw [Finset.ssubset_iff_of_subset hsub]
+  rcases hb with hb|hb
+  · exact ⟨j,hj,by simp [frame_interior_iff,hb]⟩
+  exact ⟨k,hk,by simp [frame_interior_iff,hb]⟩
+
+theorem frame_mix_restore {ell t : Fin r → ℝ} {j k : Fin r} (hne : j ≠ k)
+    (hoff : ∀ p, p ≠ j → p ≠ k → t p = ell p)
+    (hs : t j + t k = ell j + ell k) (hb : t j = 1 ∨ t k = 0)
+    (hlo : t k < ell j) (hhi : ell j < t j)
+    {v : Fin r → Fin n → ℝ} (hv : ∀ i l, momentEntry v i l = testEye n i l)
+    (hm : ∀ p, probeMass v p = t p) :
+    ∃ u : Fin r → Fin n → ℝ, (∀ i l, momentEntry u i l = testEye n i l) ∧
+      ∀ p, probeMass u p = ell p := by
+  obtain ⟨a,b,hab,hx,hy⟩ := frame_mix_coefficients hlo hhi hs
+  have ho := frame_boundary_orthogonal hv hne (by rw [hm,hm]; exact hb)
+  refine ⟨frameMix v j k a b,frame_mix_preserves hv hne hab,?_⟩
+  intro p
+  by_cases hp : p = j
+  · subst p
+    simp only [probeMass,frameMix,ite_true]
+    rw [frame_mix_mass ho]
+    change a^2 * probeMass v j + b^2 * probeMass v k = ell j
+    rw [hm,hm,hx]
+  by_cases hq : p = k
+  · subst p
+    simp only [probeMass,frameMix,ite_true,ite_false,hne.symm]
+    rw [frame_mix_mass ho,neg_sq]
+    change b^2 * probeMass v j + a^2 * probeMass v k = ell k
+    rw [hm,hm,hy]
+  simp only [probeMass,frameMix,hp,hq,ite_false]
+  exact (hm p).trans (hoff p hp hq)
+
+/-- The diagonal of a real projection of rank n can be prescribed anywhere
+in the unit cube on the hyperplane of coordinate sum n. -/
+theorem frame_realization {n r : ℕ} (ell : Fin r → ℝ)
+    (hb : ∀ j, 0 ≤ ell j ∧ ell j ≤ 1) (he : ∑ j, ell j = (n:ℝ)) :
+    ∃ v : Fin r → Fin n → ℝ, (∀ i k, momentEntry v i k = testEye n i k) ∧
+      ∀ j, probeMass v j = ell j := by
+  generalize hd : (frameInterior ell).card = d
+  induction d using Nat.strong_induction_on generalizing ell with
+  | ind d ih =>
+    rcases frame_fractional_pair ell hb he with h|⟨j,k,hne,hj,hk⟩
+    · exact frame_binary ell h he
+    obtain ⟨X,Y,⟨hY,hlo⟩,⟨hhi,hX⟩,hs,hw⟩ :=
+      frame_boundary_values ((frame_interior_iff _ _).mp hj) ((frame_interior_iff _ _).mp hk)
+    let t := fun p => if p = j then X else if p = k then Y else ell p
+    have htj : t j = X := by simp [t]
+    have htk : t k = Y := by simp [t,hne.symm]
+    have hoff (p : Fin r) (hp : p ≠ j) (hq : p ≠ k) : t p = ell p := by simp [t,hp,hq]
+    have hsum : t j + t k = ell j + ell k := by rwa [htj,htk]
+    have hbound : t j = 1 ∨ t k = 0 := by rwa [htj,htk]
+    have hcard := frame_boundary_shrink hj hk hoff hbound
+    have htb (p : Fin r) : 0 ≤ t p ∧ t p ≤ 1 := by
+      by_cases hp : p = j
+      · rw [hp,htj]
+        exact ⟨(hb j).1.trans hhi.le,hX⟩
+      by_cases hq : p = k
+      · rw [hq,htk]
+        exact ⟨hY,hlo.le.trans (hb j).2⟩
+      rw [hoff p hp hq]
+      exact hb p
+    obtain ⟨v,hv,hm⟩ := ih _ (hcard.trans_le hd.le) t htb
+      ((frame_pair_sum hne hoff hsum).trans he) rfl
+    exact frame_mix_restore hne hoff hsum hbound (by rwa [htk]) (by rwa [htj]) hv hm
+
+end PrescribedLengths
+
+/-! A five-probe family in dimension four. The first reserve x is variable. -/
+
+def quadProfile (x : ℝ) : Fin 5 → ℝ := ![x,11/6,22/15,1,1]
+
+def quadLeverage : Fin 5 → ℝ := ![1,1,11/13,15/26,15/26]
+
+def quadWeights (u L : ℝ) : Fin 5 → ℝ :=
+  ![u,L/(5/6),L/(11/15),L/(11/15),L/(11/15)]
+
+def quadScore (x : ℝ) :=
+  16 / ((1 + (x-1) + 5/6 + 2*(11/15)) * (1/(x-1) + 1/(5/6) + 2/(11/15)))
+
+theorem design_quad_admissible {x : ℝ} (hx : 11/6 ≤ x) (j : Fin 5) :
+    1 ≤ quadProfile x j := by
+  suffices ∀ k, 1 ≤ quadProfile x k from this j
+  norm_num [Fin.forall_fin_succ,quadProfile]
+  linarith
+
+theorem design_quad_sum (u L : ℝ) :
+    probeSum 4 (quadWeights u L) (L/(11/15)) = u + (216/55) * L := by
+  norm_num [probeSum,quadWeights,Fin.sum_univ_succ]
+  ring
+
+theorem design_quad_budget (x u L : ℝ) :
+    (∑ j, (quadWeights u L j ^ 2 - 1) * (quadProfile x j - quadLeverage j)) =
+       (x-1) * (u^2-1) + (216/55) * L^2 - 23/10 := by
+  norm_num [quadWeights,quadProfile,quadLeverage,Fin.sum_univ_succ]
+  ring
+
+theorem design_quad_profile {x u L : ℝ} (hl : 5/6 ≤ L)
+    (hy : 1 ≤ u) (hu : u ≤ L/(11/15))
+    (hineq : L ≤ u * (x-1)) (heq : u = 1 ∨ L = u * (x-1))
+    (hc : (x-1) * (u^2-1) + (216/55) * L^2 = 33/10) :
+    reserveProfile 4 (quadProfile x) quadLeverage (quadWeights u L) (L/(11/15)) L := by
+  refine ⟨by linarith,?_,?_,?_⟩
+  · norm_num [quadLeverage,Fin.sum_univ_succ]
+  · rw [design_quad_budget,hc]
+    norm_num
+  norm_num [Fin.forall_fin_succ,quadLeverage,quadWeights,quadProfile]
+  have hd := hy.trans hu
+  have h₃ : L * (11/13) = L / (11/15) * (121/195) := by ring
+  have h₄ : L * (15/26) = L / (11/15) * (11/26) := by ring
+  exact ⟨⟨⟨hy,hu⟩,hineq,heq⟩,⟨by linarith only [hl],by linarith only [hl]⟩,
+    ⟨hd,h₃.le,Or.inr h₃⟩,hd,h₄.le,Or.inr h₄⟩
+
+def quadLevel (x : ℝ) := Real.sqrt ((33/10 + (x-1)) / (1/(x-1) + 216/55))
+
+theorem design_quad_level {x : ℝ} (hx : 11/6 ≤ x) (hu : x ≤ 23/12) :
+    x-1 ≤ quadLevel x ∧
+    (quadLevel x)^2 * (1/(x-1) + 216/55) = 33/10 + (x-1) := by
+  have ha : 0 < x-1 := by linarith only [hx]
+  have hc : 0 < 1/(x-1) + 216/55 := by positivity
+  have ht : (quadLevel x)^2 * (1/(x-1) + 216/55) = 33/10 + (x-1) := by
+    rw [quadLevel,Real.sq_sqrt (by positivity),div_mul_cancel₀ _ hc.ne']
+  refine ⟨?_,ht⟩
+  have hsq : (x-1)^2 * (1/(x-1) + 216/55) ≤ 33/10 + (x-1) := by
+    rw [mul_add,show (x-1)^2 * (1/(x-1)) = x-1 by field_simp]
+    nlinarith only [mul_nonneg (show 0 ≤ 11/12 - (x-1) by linarith only [hu])
+      (show 0 ≤ 11/12 + (x-1) by positivity)]
+  have hs := le_of_mul_le_mul_right (hsq.trans ht.ge) hc
+  nlinarith only [hs, show 0 ≤ quadLevel x from Real.sqrt_nonneg _]
+
+theorem design_quad_active {x : ℝ} (hx : 11/6 ≤ x) (hu : x ≤ 23/12) :
+    reserveProfile 4 (quadProfile x) quadLeverage (quadWeights (quadLevel x/(x-1)) (quadLevel x))
+      (quadLevel x/(11/15)) (quadLevel x) := by
+  obtain ⟨ht,he⟩ := design_quad_level hx hu
+  have ha : 0 < x-1 := by linarith only [hx]
+  have hL := ha.trans_le ht
+  have hk : quadLevel x / (x-1) * (x-1) = quadLevel x := div_mul_cancel₀ _ ha.ne'
+  refine design_quad_profile (by linarith only [hx,ht]) ((le_div_iff₀ ha).mpr (by rwa [one_mul]))
+    (div_le_div_of_nonneg_left hL.le (by norm_num) (by linarith only [hx])) hk.ge (Or.inr hk.symm) ?_
+  have hv : (x-1) * (quadLevel x / (x-1))^2 = (quadLevel x)^2 * (1/(x-1)) := by field_simp
+  rw [mul_sub,hv]
+  linarith only [he]
+
+theorem design_quad_lower {x : ℝ} (hx : 11/6 ≤ x) (hu : x ≤ 23/12) :
+    ∃ (ell y : Fin 5 → ℝ) (M L : ℝ),
+      reserveProfile 4 (quadProfile x) ell y M L ∧
+      (4:ℝ)^2 / (probeSum 4 y M)^2 = quadScore x := by
+  refine ⟨_,_,_,_,design_quad_active hx hu,?_⟩
+  rw [design_quad_sum,quadScore,show (4:ℝ)^2 = 16 by norm_num]
+  congr 1
+  calc
+    _ = (quadLevel x * (1/(x-1) + 216/55))^2 := by ring
+    _ = (quadLevel x)^2 * (1/(x-1) + 216/55) * (1/(x-1) + 216/55) := by ring
+    _ = _ := by rw [(design_quad_level hx hu).2]; ring
+
+theorem design_quad_plateau {x : ℝ} (hx : 23/12 ≤ x) :
+    reserveProfile 4 (quadProfile x) quadLeverage (quadWeights 1 (11/12))
+      ((11/12)/(11/15)) (11/12) := by
+  exact design_quad_profile (by norm_num) le_rfl (by norm_num) (by linarith)
+    (Or.inl rfl) (by norm_num)
+
+theorem design_quad_upper {x : ℝ} (hx : 23/12 ≤ x) :
+    ∃ (ell y : Fin 5 → ℝ) (M L : ℝ),
+      reserveProfile 4 (quadProfile x) ell y M L ∧
+      (4:ℝ)^2 / (probeSum 4 y M)^2 = 400/529 := by
+  refine ⟨_,_,_,_,design_quad_plateau hx,?_⟩
+  rw [design_quad_sum]
+  norm_num
+
+/-- Fractions of the total probe mass carried by the five directions. -/
+def quadMass (p : ℝ) (j : Fin 5) :=
+  ![p,6/5,15/13,225/286,225/286] j / (p + 216/55)
+
+theorem design_quad_masses {x u L p : ℝ} {v : Fin 5 → Fin 4 → ℝ}
+    (hp : reserveProfile 4 (quadProfile x) quadLeverage (quadWeights u L) (L/(11/15)) L)
+    (hm : ∀ j, probeMass v j = quadLeverage j) (hu : u = L * p) :
+    probeMass (levelProbe v (quadWeights u L) (probeSum 4 (quadWeights u L) (L/(11/15)))) =
+      quadMass p := by
+  have hS := reserve_pos (by decide) hp
+  have hL := hp.1
+  funext j
+  rw [level_mass hS (fun k => (hp.2.2.2 k).2.1.1),hm,design_quad_sum,hu,
+    show L*p+216/55*L = L*(p+216/55) by ring]
+  rw [quadMass,div_mul_eq_mul_div]
+  have hh (i : Fin 5) : quadWeights (L * p) L i * quadLeverage i =
+      L * ![p,6/5,15/13,225/286,225/286] i := by
+    suffices ∀ i, quadWeights (L * p) L i * quadLeverage i =
+      L * ![p,6/5,15/13,225/286,225/286] i from this i
+    norm_num [Fin.forall_fin_succ,quadWeights,quadLeverage]
+    exact ⟨by ring,by ring,by ring⟩
+  rw [hh,mul_div_mul_left _ _ hL.ne']
+
+theorem design_quad_active_masses {x : ℝ} (hx : 11/6 ≤ x) (hu : x ≤ 23/12)
+    {v : Fin 5 → Fin 4 → ℝ} (hm : ∀ j, probeMass v j = quadLeverage j) :
+    let L := quadLevel x
+    let y := quadWeights (L/(x-1)) L
+    probeMass (levelProbe v y (probeSum 4 y (L/(11/15)))) = quadMass (1/(x-1)) :=
+  design_quad_masses (design_quad_active hx hu) hm (by ring)
+
+theorem design_quad_plateau_masses {v : Fin 5 → Fin 4 → ℝ}
+    (hm : ∀ j, probeMass v j = quadLeverage j) :
+    probeMass (levelProbe v (quadWeights 1 (11/12)) (23/5)) =
+      ![5/23,11/46,275/1196,375/2392,375/2392] := by
+  have h := design_quad_masses (design_quad_plateau (x:=23/12) le_rfl)
+    hm (p:=12/11) (by norm_num)
+  rw [design_quad_sum,show (1:ℝ)+216/55*(11/12) = 23/5 by norm_num] at h
+  rw [h]
+  funext j
+  suffices ∀ i, quadMass (12/11) i =
+      ![(5:ℝ)/23,11/46,275/1196,375/2392,375/2392] i from this j
+  norm_num [Fin.forall_fin_succ,quadMass]
+
+/-! A simultaneous distribution of one attenuation budget. -/
+
+section SpreadBudget
+
+variable {n r : ℕ} {s θ : Fin r → ℝ} {w : Fin r → Fin n → ℝ} {g : ℝ}
+
+def spreadBudget (θ : Fin r → ℝ) := (∀ j, 0 ≤ θ j) ∧ (∑ j, θ j) ≤ 1
+
+def spreadBlock (w : Fin r → Fin n → ℝ) (s θ : Fin r → ℝ) (j : Fin r) (i : Fin n) :=
+  Real.sqrt (1 - θ j / s j) * w j i
+
+def protectsSpread (w : Fin r → Fin n → ℝ) (s : Fin r → ℝ) (g : ℝ) :=
+  ∀ θ, spreadBudget θ → ∀ R, traceResidual R → g ≤ blockLoss R (spreadBlock w s θ)
+
+def spreadValues (n : ℕ) (s : Fin r → ℝ) : Set ℝ :=
+  {g | ∃ w : Fin r → Fin n → ℝ, blockMass w = 1 ∧ protectsSpread w s g}
+
+def spreadContribution (R : Fin n → Fin n → ℝ) (w : Fin r → Fin n → ℝ) (j : Fin r) :=
+  ∑ i, (∑ k, R i k * w j k)^2
+
+theorem spread_vertex (w : Fin r → Fin n → ℝ) (s : Fin r → ℝ) (j : Fin r) :
+    spreadBudget (testEye r j) ∧ spreadBlock w s (testEye r j) = attenuate w j (s j) := by
+  refine ⟨⟨fun k => ?_,?_⟩,?_⟩
+  · unfold testEye
+    split <;> norm_num
+  · simp [testEye]
+  funext k i
+  by_cases h : k = j
+  · subst k
+    simp [spreadBlock,testEye,attenuate]
+  simp [spreadBlock,testEye,attenuate,h,Ne.symm h]
+
+theorem spread_loss (hs : ∀ j, 1 ≤ s j) (ht : spreadBudget θ)
+    (w : Fin r → Fin n → ℝ) (R : Fin n → Fin n → ℝ) :
+    blockLoss R (spreadBlock w s θ) = blockLoss R w -
+      ∑ j, θ j * (spreadContribution R w j / s j) := by
+  change (∑ j, spreadContribution R (spreadBlock w s θ) j) =
+    (∑ j, spreadContribution R w j) - _
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro j _
+  have hj : θ j ≤ 1 := (Finset.single_le_sum (f:=θ) (fun k _ => ht.1 k)
+    (Finset.mem_univ j)).trans ht.2
+  have hz : 0 ≤ 1 - θ j / s j := sub_nonneg.mpr
+    ((div_le_one (zero_lt_one.trans_le (hs j))).mpr (hj.trans (hs j)))
+  unfold spreadContribution
+  simp_rw [spreadBlock,mul_left_comm (R _ _) (Real.sqrt _),← Finset.mul_sum,mul_pow,
+    Real.sq_sqrt hz,← Finset.mul_sum]
+  ring
+
+theorem spread_vertex_loss (hs : ∀ j, 1 ≤ s j) (w : Fin r → Fin n → ℝ)
+    (R : Fin n → Fin n → ℝ) (j : Fin r) :
+    blockLoss R (attenuate w j (s j)) =
+      blockLoss R w - spreadContribution R w j / s j := by
+  obtain ⟨ht,hv⟩ := spread_vertex w s j
+  rw [← hv,spread_loss hs ht]
+  simp [testEye,ite_mul]
+
+/-- At a fixed residual the loss is the barycentric average over the
+original block and the single-direction defects. -/
+theorem spread_affine (hs : ∀ j, 1 ≤ s j) (ht : spreadBudget θ)
+    (w : Fin r → Fin n → ℝ) (R : Fin n → Fin n → ℝ) :
+    blockLoss R (spreadBlock w s θ) =
+      (1 - ∑ j, θ j) * blockLoss R w +
+        ∑ j, θ j * blockLoss R (attenuate w j (s j)) := by
+  rw [spread_loss hs ht]
+  simp_rw [spread_vertex_loss hs,mul_sub,Finset.sum_sub_distrib,← Finset.sum_mul]
+  ring
+
+theorem spread_protects_iff (hr : 0 < r) (hs : ∀ j, 1 ≤ s j) :
+    protectsSpread w s g ↔ protects w s g := by
+  constructor
+  · intro h j R hR
+    obtain ⟨ht,hv⟩ := spread_vertex w s j
+    rw [← hv]
+    exact h _ ht R hR
+  intro h θ ht R hR
+  let i : Fin r := ⟨0,hr⟩
+  have hg : g ≤ blockLoss R w := by
+    refine (h i R hR).trans ?_
+    rw [spread_vertex_loss hs]
+    exact sub_le_self _ (div_nonneg (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+      (zero_le_one.trans (hs i)))
+  rw [spread_affine hs ht]
+  calc
+    g = (1 - ∑ j, θ j) * g + ∑ j, θ j * g := by rw [← Finset.sum_mul]; ring
+    _ ≤ _ := add_le_add (mul_le_mul_of_nonneg_left hg (sub_nonneg.mpr ht.2))
+      (Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_left (h j R hR) (ht.1 j))
+
+theorem spread_values (n : ℕ) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j) :
+    spreadValues n s = designValues n s := by
+  ext g
+  simp only [spreadValues,designValues,Set.mem_ofPred_eq,spread_protects_iff hr hs]
+
+end SpreadBudget
+
+/-! An exact sum of squares for the least tested direction. -/
+
+section DirectionWitness
+
+variable {n r : ℕ} {s ell : Fin r → ℝ} {q d : ℝ} {v : Fin r → Fin n → ℝ}
+
+def floorWeight (s ell : Fin r → ℝ) (j : Fin r) := ell j / (s j - ell j)
+
+def floorFrame (v : Fin r → Fin n → ℝ) (s ell : Fin r → ℝ) (d : ℝ) (j : Fin r) (i : Fin n) :=
+  Real.sqrt (d * s j / (s j - ell j)) * v j i
+
+def floorRemainder (v : Fin r → Fin n → ℝ) (s ell : Fin r → ℝ)
+    (k : Fin r) (x : Fin n → ℝ) :=
+  ∑ j, floorWeight s ell j *
+    (momentSamples v x j - (momentSamples v x k / ell k) * momentSamples v (v k) j)^2
+
+theorem floor_frame_dot (hv : ∀ i k, momentEntry v i k = testEye n i k)
+    (x y : Fin n → ℝ) :
+    ∑ j, momentSamples v x j * momentSamples v y j = ∑ i, x i * y i := by
+  have h (i : Fin n) : momentMap v y i = y i := by
+    change (∑ k, y k * momentEntry v k i) = _
+    simp [hv,testEye,mul_ite]
+  rw [moment_inner]
+  simp_rw [h]
+
+theorem floor_frame_diag (hm : ∀ j, probeMass v j = ell j) (k : Fin r) :
+    momentSamples v (v k) k = ell k := by
+  change ∑ i, v k i * v k i = ell k
+  simp_rw [← sq]
+  exact hm k
+
+theorem floor_frame_weight (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q)
+    (hv : ∀ i k, momentEntry v i k = testEye n i k)
+    (hm : ∀ j, probeMass v j = ell j) (k j : Fin r) :
+    floorWeight s ell j * momentSamples v (v k) j =
+    floorWeight s ell k * momentSamples v (v k) j := by
+  by_cases h : k = j
+  · rw [h]
+  rcases (floor_basic hs hl k).2.2.1 with hk|hk
+  · have hz : momentSamples v (v k) j = 0 :=
+      frame_unit_orthogonal hv ((hm k).trans hk) h
+    simp [hz]
+  rcases (floor_basic hs hl j).2.2.1 with hj|hj
+  · have hz : momentSamples v (v k) j = 0 := by
+      change ∑ i, v k i * v j i = 0
+      simpa only [mul_comm] using frame_unit_orthogonal hv ((hm j).trans hj) (Ne.symm h)
+    simp [hz]
+  have he : floorWeight s ell j = floorWeight s ell k := by
+    rw [floorWeight,floorWeight,div_eq_div_iff (sub_pos.mpr (floor_basic hs hl j).2.1).ne'
+      (sub_pos.mpr (floor_basic hs hl k).2.1).ne',hj,hk]
+    ring
+  rw [he]
+
+theorem floor_frame_pair (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q)
+    (hv : ∀ i k, momentEntry v i k = testEye n i k)
+    (hm : ∀ j, probeMass v j = ell j) (k : Fin r) (x : Fin n → ℝ) :
+    ∑ j, floorWeight s ell j * (momentSamples v x j * momentSamples v (v k) j) =
+      floorWeight s ell k * momentSamples v x k := by
+  calc
+    _ = floorWeight s ell k * ∑ j, momentSamples v x j * momentSamples v (v k) j := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro j _
+      rw [mul_left_comm, floor_frame_weight hs hl hv hm k j,mul_left_comm]
+    _ = _ := by rw [floor_frame_dot hv]; rfl
+
+theorem floor_frame_remainder (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q)
+    (hv : ∀ i k, momentEntry v i k = testEye n i k)
+    (hm : ∀ j, probeMass v j = ell j) (k : Fin r) (x : Fin n → ℝ) :
+    floorRemainder v s ell k x =
+      (∑ j, floorWeight s ell j * (momentSamples v x j)^2) -
+        (momentSamples v x k)^2 / (s k - ell k) := by
+  let c := momentSamples v x k / ell k
+  calc
+    _ = (∑ j, floorWeight s ell j * (momentSamples v x j)^2) -
+        2*c*(∑ j, floorWeight s ell j * (momentSamples v x j * momentSamples v (v k) j)) +
+        c^2*(∑ j, floorWeight s ell j * (momentSamples v (v k) j * momentSamples v (v k) j)) := by
+      rw [Finset.mul_sum,Finset.mul_sum,← Finset.sum_sub_distrib,← Finset.sum_add_distrib]
+      unfold floorRemainder c
+      exact Finset.sum_congr rfl fun _ _ => by ring
+    _ = _ := by
+      rw [floor_frame_pair hs hl hv hm k x, floor_frame_pair hs hl hv hm k (v k),
+        floor_frame_diag hm k]
+      have hk := (floor_basic hs hl k).1.1
+      have hd := sub_pos.mpr (floor_basic hs hl k).2.1
+      unfold c floorWeight
+      field_simp
+      ring
+
+theorem floor_frame_scale (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q)
+    (hd : 0 < d) (k : Fin r) :
+    (Real.sqrt (d * s k / (s k - ell k)))^2 = d * s k / (s k - ell k) := by
+  have hp := zero_lt_one.trans_le (hs k)
+  have he := sub_pos.mpr (floor_basic hs hl k).2.1
+  exact Real.sq_sqrt (by positivity)
+
+theorem floor_frame_mass (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q)
+    (hm : ∀ j, probeMass v j = ell j) (hd : 0 < d) (j : Fin r) :
+    probeMass (floorFrame v s ell d) j = d * floorTerm (s j) (ell j) := by
+  simp only [probeMass,floorFrame,mul_pow,floor_frame_scale hs hl hd,← Finset.mul_sum]
+  change d * s j / (s j - ell j) * probeMass v j = _
+  rw [hm,floorTerm]
+  ring
+
+theorem floor_frame_sample (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q)
+    (hd : 0 < d) (v : Fin r → Fin n → ℝ) (k : Fin r) (x : Fin n → ℝ) :
+    (momentSamples (floorFrame v s ell d) x k)^2 =
+      d * s k / (s k - ell k) * (momentSamples v x k)^2 := by
+  have h : momentSamples (floorFrame v s ell d) x k =
+      Real.sqrt (d * s k / (s k - ell k)) * momentSamples v x k := by
+    change (∑ i, x i * floorFrame v s ell d k i) =
+      _ * (∑ i, x i * v k i)
+    simp_rw [floorFrame,mul_left_comm (x _) (Real.sqrt _),← Finset.mul_sum]
+  rw [h,mul_pow,floor_frame_scale hs hl hd]
+
+theorem floor_frame_power (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q)
+    (hv : ∀ i k, momentEntry v i k = testEye n i k) (hd : 0 < d) (x : Fin n → ℝ) :
+    samplePower (floorFrame v s ell d) x =
+      d * vectorMass x + d * ∑ j, floorWeight s ell j * (momentSamples v x j)^2 := by
+  have he : vectorMass x = ∑ j, (momentSamples v x j)^2 := by
+    simpa only [vectorMass,← sq] using (floor_frame_dot hv x x).symm
+  rw [he,Finset.mul_sum,Finset.mul_sum,← Finset.sum_add_distrib]
+  unfold samplePower vectorMass
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [floor_frame_sample hs hl hd,floorWeight]
+  have hp := sub_pos.mpr (floor_basic hs hl j).2.1
+  field_simp
+  ring
+
+/-- The energy above the floor is an exact weighted sum of squares. -/
+theorem floor_frame_gap (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q)
+    (hv : ∀ i k, momentEntry v i k = testEye n i k)
+    (hm : ∀ j, probeMass v j = ell j) (hd : 0 < d) (k : Fin r) (x : Fin n → ℝ) :
+    samplePower (attenuate (floorFrame v s ell d) k (s k)) x =
+      d * vectorMass x + d * floorRemainder v s ell k x := by
+  rw [sample_loss _ _ _ (hs k),floor_frame_power hs hl hv hd,floor_frame_sample hs hl hd,
+    floor_frame_remainder hs hl hv hm]
+  have hp := zero_lt_one.trans_le (hs k)
+  have he : d * s k / (s k - ell k) * (momentSamples v x k)^2 / s k =
+      d * ((momentSamples v x k)^2 / (s k - ell k)) := by field_simp
+  rw [he,mul_sub,add_sub_assoc]
+
+theorem floor_frame_safe (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q)
+    (hv : ∀ i k, momentEntry v i k = testEye n i k)
+    (hm : ∀ j, probeMass v j = ell j) (hd : 0 < d) :
+    directionSafe (floorFrame v s ell d) s d := by
+  intro k x
+  rw [floor_frame_gap hs hl hv hm hd]
+  refine le_add_of_nonneg_right (mul_nonneg hd.le (Finset.sum_nonneg fun j _ => ?_))
+  have he := floor_basic hs hl j
+  exact mul_nonneg (div_nonneg he.1.1.le (sub_pos.mpr he.2.1).le) (sq_nonneg _)
+
+theorem floor_frame_equal (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q)
+    (hv : ∀ i k, momentEntry v i k = testEye n i k)
+    (hm : ∀ j, probeMass v j = ell j) (hd : 0 < d) (k : Fin r) :
+    0 < vectorMass (v k) ∧
+    samplePower (attenuate (floorFrame v s ell d) k (s k)) (v k) =
+      d * vectorMass (v k) := by
+  have he := (floor_basic hs hl k).1.1
+  refine ⟨(show vectorMass (v k) = ell k from hm k).symm ▸ he,?_⟩
+  rw [floor_frame_gap hs hl hv hm hd]
+  simp [floorRemainder,floor_frame_diag hm,div_self he.ne']
+
+theorem floor_attains {n r : ℕ} {s ell : Fin r → ℝ} {q : ℝ}
+    (hn : 0 < n) (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q) :
+    1 / floorTotal s ell ∈ floorValues n s := by
+  obtain ⟨v,hv,hm⟩ := frame_realization ell
+    (fun j => ⟨(floor_basic hs hl j).1.1.le,(floor_basic hs hl j).1.2⟩) hl.2.1
+  have ht := floor_total_pos hn hs hl
+  have hd := div_pos zero_lt_one ht
+  refine ⟨_,?_,floor_frame_safe hs hl hv hm hd⟩
+  change ∑ j, probeMass (floorFrame v s ell (1 / floorTotal s ell)) j = 1
+  simp_rw [floor_frame_mass hs hl hm hd,← Finset.mul_sum]
+  exact div_mul_cancel₀ _ ht.ne'
+
+end DirectionWitness
+
+/-! Directional floors and squared row lengths for two reserve families. -/
+
+def floorPlaneLow (x : ℝ) (j : Fin 3) := ![x,9/7,1] j / ((x+16/7)/2)
+
+theorem floor_plane_term {z q : ℝ} (hz : 0 < z) (hq : 1 < q) :
+    floorTerm z (z/q) = z/(q-1) := by
+  have hp := zero_lt_one.trans hq
+  have ha := sub_pos.mpr (div_lt_self hz hq)
+  rw [floorTerm,div_eq_div_iff ha.ne' (sub_pos.mpr hq).ne']
+  field_simp
+
+theorem floor_plane_low {x : ℝ} (hx : 9/7 ≤ x) (hu : x ≤ 16/7) :
+    floorLevel 2 ![x,9/7,1] (floorPlaneLow x) ((x+16/7)/2) ∧
+    1 / floorTotal ![x,9/7,1] (floorPlaneLow x) = (7*x+2)/(2*(7*x+16)) := by
+  let s : Fin 3 → ℝ := ![x,9/7,1]
+  let q := (x+16/7)/2
+  have hq : 1 < q := by unfold q; linarith only [hx]
+  have hp := zero_lt_one.trans hq
+  have hz : 0 < x := by linarith
+  have hsum : ∑ j, s j = x+16/7 := by norm_num [s,Fin.sum_univ_succ]
+  have hb (j : Fin 3) : 0 < s j ∧ s j ≤ q := by
+    constructor <;> fin_cases j <;> norm_num [s,q] <;> linarith
+  refine ⟨⟨hq,?_,?_⟩,?_⟩
+  · change (∑ j, s j / q) = (↑(2:ℕ):ℝ)
+    rw [← Finset.sum_div,hsum,div_eq_iff hp.ne']
+    norm_num [q]
+    ring
+  · intro j
+    exact (min_eq_right ((div_le_one hp).mpr (hb j).2)).symm
+  change 1 / (∑ j, floorTerm (s j) (s j / q)) = _
+  simp_rw [fun j => floor_plane_term (hb j).1 hq,← Finset.sum_div,hsum]
+  rw [one_div,inv_div]
+  unfold q
+  field_simp
+  ring
+
+theorem floor_plane_high {x : ℝ} (hx : 16/7 ≤ x) :
+    floorLevel 2 ![x,9/7,1] ![1,9/16,7/16] (16/7) ∧
+    1 / floorTotal ![x,9/7,1] ![1,9/16,7/16] = 9*(x-1)/(25*x-16) := by
+  refine ⟨⟨by norm_num,by norm_num [Fin.sum_univ_succ],?_⟩,?_⟩
+  · norm_num [Fin.forall_fin_succ,min_def]
+    intro h
+    linarith
+  have hp : 0 < x-1 := by linarith
+  have ht : floorTotal ![x,9/7,1] ![1,9/16,7/16] = (25*x-16)/(9*(x-1)) := by
+    norm_num [floorTotal,Fin.sum_univ_succ,floorTerm]
+    field_simp
+    ring
+  rw [ht,one_div,inv_div]
+
+theorem floor_quad_profile {x : ℝ} (hx : 11/6 ≤ x) :
+    floorLevel 4 (quadProfile x) quadLeverage (26/15) ∧
+    1 / floorTotal (quadProfile x) quadLeverage = 55*(x-1)/(436*x-381) := by
+  refine ⟨⟨by norm_num,by norm_num [quadLeverage,Fin.sum_univ_succ],?_⟩,?_⟩
+  · norm_num [Fin.forall_fin_succ,min_def,quadProfile,quadLeverage]
+    intro h
+    linarith
+  have hp : 0 < x-1 := by linarith
+  have ht : floorTotal (quadProfile x) quadLeverage = (436*x-381)/(55*(x-1)) := by
+    norm_num [floorTotal,Fin.sum_univ_succ,floorTerm,quadProfile,quadLeverage]
+    field_simp
+    ring
+  rw [ht,one_div,inv_div]
+
+theorem floor_plane_low_masses {x : ℝ} (hx : 9/7 ≤ x) (hu : x ≤ 16/7) (j : Fin 3) :
+    1 / floorTotal ![x,9/7,1] (floorPlaneLow x) *
+      floorTerm (![x,9/7,1] j) (floorPlaneLow x j) =
+      ![7*x,9,7] j / (7*x+16) := by
+  rw [(floor_plane_low hx hu).2]
+  have hz : 0 < ![x,9/7,1] j := by
+    fin_cases j <;> norm_num
+    linarith
+  rw [floorPlaneLow,floor_plane_term hz (by linarith)]
+  rw [show (x+16/7)/2-1 = (7*x+2)/14 by ring]
+  have hp : 0 < x := by linarith
+  fin_cases j <;> norm_num <;> field_simp <;> ring
+
+theorem floor_plane_high_masses {x : ℝ} (hx : 16/7 ≤ x) (j : Fin 3) :
+    1 / floorTotal ![x,9/7,1] ![1,9/16,7/16] *
+      floorTerm (![x,9/7,1] j) (![1,9/16,7/16] j) =
+      ![9*x,9*(x-1),7*(x-1)] j / (25*x-16) := by
+  rw [(floor_plane_high hx).2]
+  have hp : 0 < x-1 := by linarith
+  have hd : 0 < 25*x-16 := by linarith
+  fin_cases j <;> norm_num [floorTerm] <;> field_simp
+
+theorem floor_quad_masses {x : ℝ} (hx : 11/6 ≤ x) (j : Fin 5) :
+    1 / floorTotal (quadProfile x) quadLeverage *
+      floorTerm (quadProfile x j) (quadLeverage j) =
+      ![55*x,121*(x-1),110*(x-1),75*(x-1),75*(x-1)] j / (436*x-381) := by
+  rw [(floor_quad_profile hx).2]
+  have hp : 0 < x-1 := by linarith
+  have hd : 0 < 436*x-381 := by linarith
+  fin_cases j <;> norm_num [quadProfile,quadLeverage,floorTerm] <;> field_simp <;> ring
+
+/-- First squared length for the trace design after the leverage clips. -/
+def floorPlaneTraceMass (x : ℝ) :=
+  if x ≤ 19/7 then (9/7)/(9/7+x-1) else 3/7
+
+theorem floor_plane_trace_active_mass {x L : ℝ}
+    (hx : 16/7 ≤ x) (hu : x ≤ 19/7) (hl : 0 < L) :
+    (L/(x-1)) / (L/(x-1) + L/(9/7)) = floorPlaneTraceMass x := by
+  have ha : 0 < x-1 := by linarith
+  have hb : 0 < 9/7+x-1 := by linarith
+  simp only [floorPlaneTraceMass,hu,ite_true]
+  rw [div_eq_div_iff (by positivity) hb.ne']
+  field_simp
+  ring
+
+theorem floor_plane_trace_plateau_mass {x : ℝ} (hx : 19/7 ≤ x) :
+    1 / (1+4/3) = floorPlaneTraceMass x ∧ floorPlaneTraceMass x = 3/7 := by
+  rcases hx.eq_or_lt with h|h
+  · rw [← h]
+    norm_num [floorPlaneTraceMass]
+  norm_num [floorPlaneTraceMass,h.not_ge]
+
+theorem floor_plane_middle_difference {x : ℝ} (hx : 16/7 ≤ x) (hu : x ≤ 19/7) :
+    9*x/(25*x-16) - floorPlaneTraceMass x =
+      9*(7*x-16)*(x-1)/((25*x-16)*(7*x+2)) := by
+  have hd : 0 < 25*x-16 := by linarith
+  have hp : 0 < x := by linarith
+  have he : floorPlaneTraceMass x = 9/(7*x+2) := by
+    simp only [floorPlaneTraceMass,hu,ite_true]
+    rw [show 9/7+x-1 = (7*x+2)/7 by ring]
+    field_simp
+  rw [he,div_sub_div _ _ hd.ne' (by positivity)]
+  congr 1
+  ring
+
+theorem floor_plane_plateau_difference {x : ℝ} (hx : 19/7 ≤ x) :
+    9*x/(25*x-16) - floorPlaneTraceMass x = 12*(4-x)/(7*(25*x-16)) := by
+  have hd : 0 < 25*x-16 := by linarith
+  rw [(floor_plane_trace_plateau_mass hx).2,div_sub_div _ _ hd.ne' (by norm_num),mul_comm (25*x-16) 7]
+  congr 1
+  ring
+
+theorem floor_plane_mass_switch {x : ℝ} (hx : 16/7 ≤ x) :
+    (9*x/(25*x-16) = floorPlaneTraceMass x ↔ x = 16/7 ∨ x = 4) ∧
+    (floorPlaneTraceMass x < 9*x/(25*x-16) ↔ 16/7 < x ∧ x < 4) ∧
+    (9*x/(25*x-16) < floorPlaneTraceMass x ↔ 4 < x) := by
+  have hd : 0 < 25*x-16 := by linarith
+  rcases hx.eq_or_lt with h|h
+  · rw [← h]
+    norm_num [floorPlaneTraceMass]
+  rcases lt_trichotomy x 4 with h₁|h₁|h₁
+  · have he : floorPlaneTraceMass x < 9*x/(25*x-16) := by
+      rw [← sub_pos]
+      rcases le_total x (19/7) with h₂|h₂
+      · rw [floor_plane_middle_difference hx h₂]
+        have h₃ : 0 < 7*x-16 := by linarith
+        have h₄ : 0 < x-1 := by linarith
+        have h₅ : 0 < x := by linarith
+        positivity
+      rw [floor_plane_plateau_difference h₂]
+      have h₃ := sub_pos.mpr h₁
+      positivity
+    simp [he.ne',h.ne',h₁.ne,he,h,h₁,he.not_gt,h₁.not_gt]
+  · rw [h₁]
+    norm_num [floorPlaneTraceMass]
+  have he : 9*x/(25*x-16) < floorPlaneTraceMass x := by
+    rw [← sub_neg,floor_plane_plateau_difference (by linarith)]
+    exact div_neg_of_neg_of_pos (mul_neg_of_pos_of_neg (by norm_num) (sub_neg.mpr h₁))
+      (by positivity)
+  simp [he.ne,h.ne',h₁.ne',he,h,h₁,he.not_gt,h₁.not_gt]
+
+theorem floor_plane_examples :
+    9*(3:ℝ)/(25*3-16) = 27/59 ∧ floorPlaneTraceMass 3 = 3/7 ∧
+    (3:ℝ)/7 < 27/59 ∧
+    9*(5:ℝ)/(25*5-16) = 45/109 ∧ floorPlaneTraceMass 5 = 3/7 ∧
+    (45:ℝ)/109 < 3/7 := by
+  norm_num [floorPlaneTraceMass]
+
+/-! A simultaneous witness for the two planar criteria. -/
+
+def planeAxes (p : ℝ) : Fin 3 → Fin 2 → ℝ :=
+  ![![Real.sqrt p,0],![0,Real.sqrt ((1-p)*(9/16))],![0,Real.sqrt ((1-p)*(7/16))]]
+
+def planeTrace (p : ℝ) := 4 / (1/p + 16/(9*(1-p)))
+
+def planeFloor (x p : ℝ) := min ((x-1)/x*p) (9/16*(1-p))
+
+def planeInverse (p : ℝ) : Fin 2 → Fin 2 → ℝ := ![![1/p,0],![0,1/(1-p)]]
+
+section AxisDesign
+
+variable {x p : ℝ}
+
+theorem plane_axes_mass (hp : 0 < p) (hu : p < 1) :
+    blockMass (planeAxes p) = 1 := by
+  have ht := sub_pos.mpr hu
+  simp [blockMass,planeAxes,Fin.sum_univ_succ,Real.sq_sqrt hp.le,
+    Real.sq_sqrt (show 0 ≤ (1-p)*(9/16) by positivity),
+    Real.sq_sqrt (show 0 ≤ (1-p)*(7/16) by positivity)]
+  ring
+
+theorem plane_axes_inverse (hp : 0 < p) (hu : p < 1) :
+    momentInverse (planeAxes p) (planeInverse p) := by
+  have ht := sub_pos.mpr hu
+  intro i
+  funext k
+  change (∑ l, planeInverse p i l * momentEntry (planeAxes p) l k) = _
+  fin_cases i <;> fin_cases k <;>
+    simp [momentEntry,planeInverse,planeAxes,Fin.sum_univ_succ,testEye,
+      Real.mul_self_sqrt hp.le,Real.mul_self_sqrt (show 0 ≤ (1-p)*(9/16) by positivity),
+      Real.mul_self_sqrt (show 0 ≤ (1-p)*(7/16) by positivity)] <;> field_simp
+  ring
+
+theorem plane_axes_statistics (hp : 0 < p) (hu : p < 1) (j : Fin 3) :
+    leverage (planeAxes p) (planeInverse p) j = ![1,9/16,7/16] j ∧
+    dualMass (planeAxes p) (planeInverse p) j =
+      ![1/p,(9/16)/(1-p),(7/16)/(1-p)] j := by
+  have ht := sub_pos.mpr hu
+  have h (w : Fin 3 → Fin 2 → ℝ) :
+      leverage w (planeInverse p) j =
+        (w j 0)^2/p + (w j 1)^2/(1-p) ∧
+      dualMass w (planeInverse p) j =
+        (w j 0)^2/p^2 + (w j 1)^2/(1-p)^2 := by
+    norm_num [leverage,dualMass,dualProbe,momentSamples,planeInverse,Fin.sum_univ_succ]
+    exact ⟨by ring,by field_simp⟩
+  rw [(h _).1,(h _).2]
+  fin_cases j <;> simp [planeAxes, Real.sq_sqrt hp.le,
+    Real.sq_sqrt (show 0 ≤ (1-p)*(9/16) by positivity),
+    Real.sq_sqrt (show 0 ≤ (1-p)*(7/16) by positivity)]
+  · exact ⟨hp.ne',by field_simp⟩
+  · exact ⟨by field_simp,by field_simp⟩
+  · exact ⟨by field_simp,by field_simp⟩
+
+theorem plane_axes_reserve (hp : 0 < p) (hu : p < 1) :
+    0 < planeTrace p ∧ (2:ℝ)^2/planeTrace p - momentTrace (planeInverse p) =
+      (7/9)/(1-p) := by
+  have ht := sub_pos.mpr hu
+  refine ⟨by unfold planeTrace; positivity,?_⟩
+  have h : (2:ℝ)^2 / planeTrace p = 1/p + 16/(9*(1-p)) := by
+    rw [planeTrace,div_div_eq_mul_div]
+    ring
+  rw [h]
+  norm_num [momentTrace,planeInverse,Fin.sum_univ_succ]
+  field_simp
+  ring
+
+theorem plane_axes_protects (hx : 16/7 ≤ x) (hp : 0 < p) (hu : p < 1)
+    (h : (9/7)*(1-p) ≤ (x-1)*p) :
+    protects (planeAxes p) ![x,9/7,1] (planeTrace p) := by
+  have hs (j : Fin 3) : 1 ≤ ![x,9/7,1] j := by
+    fin_cases j <;> norm_num
+    linarith
+  have ht := sub_pos.mpr hu
+  have hd := plane_axes_reserve hp hu
+  rw [attenuation_criterion (by decide) (plane_axes_inverse hp hu) hs hd.1]
+  intro j
+  rw [(plane_axes_statistics hp hu j).1,(plane_axes_statistics hp hu j).2]
+  rw [show (↑(2:ℕ):ℝ) = 2 by norm_num,hd.2]
+  fin_cases j
+  · change 1/p ≤ 7/9/(1-p)*(x-1)
+    rw [div_mul_eq_mul_div,div_le_div_iff₀ hp ht]
+    linarith only [h]
+  · norm_num
+    exact le_of_eq (by ring)
+  · norm_num
+    exact le_of_eq (by ring)
+
+theorem plane_axes_tail (hp : 0 < p) (hu : p < 1) :
+    IsLeast (momentLosses (attenuate (planeAxes p) 2 1)) (planeTrace p) := by
+  have he := attenuation_value (by decide) (plane_axes_inverse hp hu) 2 (s:=1) le_rfl
+  have hg := (plane_axes_reserve hp hu).1
+  have h : retainedValue (planeAxes p) (planeInverse p) 2 1 = planeTrace p := by
+    rw [retainedValue,div_eq_iff (attenuation_trace_pos (plane_axes_inverse hp hu)
+      (moment_trace_pos (by decide) (plane_axes_inverse hp hu)) 2 le_rfl).ne',attenuatedTrace,
+      (plane_axes_statistics hp hu 2).1,(plane_axes_statistics hp hu 2).2]
+    norm_num
+    have hc := (plane_axes_reserve hp hu).2
+    rw [sub_eq_iff_eq_add,div_eq_iff hg.ne'] at hc
+    linear_combination (9/16) * hc
+  rwa [h] at he
+
+theorem plane_axes_trace_iff (hx : 16/7 ≤ x) (hp : 0 < p) (hu : p < 1)
+    (h : (9/7)*(1-p) ≤ (x-1)*p) (g : ℝ) :
+    protects (planeAxes p) ![x,9/7,1] g ↔ g ≤ planeTrace p := by
+  constructor
+  · intro hg
+    obtain ⟨R,hR,hr⟩ := (plane_axes_tail hp hu).1
+    exact (hg 2 R hR).trans hr.le
+  exact fun hg j R hR => hg.trans (plane_axes_protects hx hp hu h j R hR)
+
+theorem plane_axes_samples (hp : 0 < p) (hu : p < 1) (v : Fin 2 → ℝ) (j : Fin 3) :
+    (momentSamples (planeAxes p) v j)^2 =
+      ![p*(v 0)^2,(1-p)*(9/16)*(v 1)^2,(1-p)*(7/16)*(v 1)^2] j := by
+  have ht := sub_pos.mpr hu
+  fin_cases j <;> simp [momentSamples,planeAxes,Fin.sum_univ_succ,mul_pow,Real.sq_sqrt hp.le,
+    Real.sq_sqrt (show 0 ≤ (1-p)*(9/16) by positivity),
+    Real.sq_sqrt (show 0 ≤ (1-p)*(7/16) by positivity)] <;> ring
+
+theorem plane_axes_power (hx : 16/7 ≤ x) (hp : 0 < p) (hu : p < 1)
+    (j : Fin 3) (v : Fin 2 → ℝ) :
+    samplePower (attenuate (planeAxes p) j (![x,9/7,1] j)) v =
+      if j = 0 then (x-1)/x*p*(v 0)^2 + (1-p)*(v 1)^2
+      else p*(v 0)^2 + 9/16*(1-p)*(v 1)^2 := by
+  have hs : 1 ≤ ![x,9/7,1] j := by
+    fin_cases j <;> norm_num
+    linarith
+  have hz : 0 < x := by linarith
+  rw [sample_loss _ _ _ hs]
+  simp_rw [samplePower,vectorMass,plane_axes_samples hp hu]
+  fin_cases j <;> norm_num [Fin.sum_univ_succ]
+  · field_simp
+    ring
+  · ring
+  · ring
+
+theorem plane_axes_safe (hx : 16/7 ≤ x) (hp : 0 < p) (hu : p < 1) :
+    directionSafe (planeAxes p) ![x,9/7,1] (planeFloor x p) := by
+  have ha : planeFloor x p ≤ (x-1)/x*p := min_le_left _ _
+  have hb : planeFloor x p ≤ 9/16*(1-p) := min_le_right _ _
+  have hz : 0 < x := by linarith
+  have h₁ : planeFloor x p ≤ p := ha.trans
+    (mul_le_of_le_one_left hp.le ((div_le_one hz).mpr (by linarith)))
+  have h₂ : planeFloor x p ≤ 1-p := hb.trans
+    (mul_le_of_le_one_left (sub_nonneg.mpr hu.le) (by norm_num))
+  intro j v
+  rw [plane_axes_power hx hp hu,vectorMass,Fin.sum_univ_two,mul_add]
+  split
+  · exact add_le_add (mul_le_mul_of_nonneg_right ha (sq_nonneg _))
+      (mul_le_mul_of_nonneg_right h₂ (sq_nonneg _))
+  exact add_le_add (mul_le_mul_of_nonneg_right h₁ (sq_nonneg _))
+    (mul_le_mul_of_nonneg_right hb (sq_nonneg _))
+
+theorem plane_axes_floor_iff (hx : 16/7 ≤ x) (hp : 0 < p) (hu : p < 1) (d : ℝ) :
+    directionSafe (planeAxes p) ![x,9/7,1] d ↔ d ≤ planeFloor x p := by
+  constructor
+  · intro h
+    have h₁ := h 0 ![1,0]
+    have h₂ := h 2 ![0,1]
+    rw [plane_axes_power hx hp hu] at h₁ h₂
+    refine le_min ?_ ?_
+    · simpa [vectorMass,Fin.sum_univ_two] using h₁
+    simpa [vectorMass,Fin.sum_univ_two] using h₂
+  intro hd j v
+  exact (mul_le_mul_of_nonneg_right hd
+    (show 0 ≤ vectorMass v from Finset.sum_nonneg fun _ _ => sq_nonneg _)).trans
+    (plane_axes_safe hx hp hu j v)
+
+end AxisDesign
+
+end
+
+section
+/-!
+Choose q > 1 so that the clipped ratios min(1, sⱼ / q) sum to n.
+With surplus columns, vary the reciprocal of q continuously from 0 to 1.
+With n = r, take the smallest sⱼ. Each clipped ratio ℓⱼ is strictly below sⱼ.
+Next increase L from zero until the cost of yⱼ = max(1, L ℓⱼ / (sⱼ − ℓⱼ))
+is one. A single column supplies a finite upper endpoint for this
+second intermediate value argument. Since sⱼ ≥ q ℓⱼ, each yⱼ is bounded
+by max(1, L / (q − 1)), with equality whenever ℓⱼ < 1.
+-/
+
+/-- Normalize the clipped leverage scores, including the square case. -/
+theorem reserve_leverage_level {n r : ℕ} (hn : 0 < n) (hr : n ≤ r)
+    {s : Fin r → ℝ} (hs : ∀ j, 1 ≤ s j) (hlive : n < r ∨ ∀ j, 1 < s j) :
+    ∃ q : ℝ, 1 < q ∧ (∑ j, min 1 (s j / q)) = (n:ℝ) := by
+  rcases hr.lt_or_eq with h | h
+  · let f : ℝ → ℝ := fun a => ∑ j, min 1 (s j * a)
+    have hc : Continuous f := by
+      unfold f
+      apply continuous_finsetSum
+      intro j _
+      exact continuous_const.min (continuous_const.mul continuous_id)
+    have h0 : f 0 = 0 := by simp [f]
+    have h1 : f 1 = (r:ℝ) := by
+      have he (j : Fin r) : min 1 (s j) = 1 := min_eq_left (hs j)
+      simp [f,he]
+    have hlo : f 0 < (n:ℝ) := by rw [h0]; exact_mod_cast hn
+    have hhi : (n:ℝ) < f 1 := by rw [h1]; exact_mod_cast h
+    obtain ⟨a,ha,he⟩ := intermediate_value_Icc zero_le_one hc.continuousOn
+      (show (n:ℝ) ∈ Set.Icc (f 0) (f 1) from ⟨hlo.le,hhi.le⟩)
+    have hap : 0 < a := ha.1.lt_of_ne (fun e => hlo.ne (e ▸ he))
+    have hau : a < 1 := ha.2.lt_of_ne (fun e => hhi.ne (e ▸ he.symm))
+    refine ⟨1/a,(lt_div_iff₀ hap).mpr (by simpa using hau),?_⟩
+    simpa [div_eq_mul_inv,f] using he
+  · have hs' := hlive.resolve_left (not_lt_of_ge h.ge)
+    obtain ⟨i,_,hi⟩ := Finset.exists_min_image Finset.univ s
+      ⟨⟨0,hn.trans_le hr⟩,Finset.mem_univ _⟩
+    have he (j : Fin r) : min 1 (s j / s i) = 1 := by
+      apply min_eq_left
+      rw [le_div_iff₀ (zero_lt_one.trans (hs' i)),one_mul]
+      exact hi j (Finset.mem_univ _)
+    exact ⟨s i,hs' i,by simp [he,h]⟩
+
+/-- A single positive leverage gives a finite upper endpoint for the cost. -/
+theorem reserve_cost_level {r : ℕ} (hr : 0 < r) {ell d : Fin r → ℝ}
+    (he : ∀ j, 0 < ell j) (hd : ∀ j, 0 < d j) :
+    ∃ L : ℝ, 0 < L ∧
+      (∑ j, ((max 1 (L * ell j / d j)) ^ 2 - 1) * d j) = 1 := by
+  let y := fun (z : ℝ) (j : Fin r) => max 1 (z * ell j / d j)
+  let f := fun z => ∑ j, (y z j ^ 2 - 1) * d j
+  have hc : Continuous f := by
+    unfold f
+    apply continuous_finsetSum
+    intro j _
+    have hy : Continuous fun z => y z j :=
+      continuous_const.max ((continuous_id.mul continuous_const).div_const _)
+    exact ((hy.pow 2).sub continuous_const).mul continuous_const
+  have hz : f 0 = 0 := by simp [f,y]
+  let i : Fin r := ⟨0,hr⟩
+  let u := (1 + d i) / ell i
+  have hu : 0 < u := div_pos (add_pos zero_lt_one (hd i)) (he i)
+  have hy (j : Fin r) : 1 ≤ y u j := le_max_left _ _
+  have hi : 1 + d i ≤ y u i * d i := by
+    have hh := (div_le_iff₀ (hd i)).mp
+      (show u * ell i / d i ≤ y u i from le_max_right _ _)
+    rwa [show u * ell i = 1 + d i from div_mul_cancel₀ _ (he i).ne'] at hh
+  have hh : 1 ≤ f u := by
+    have hy2 : y u i ≤ y u i ^ 2 := by nlinarith [hy i]
+    refine le_trans (b := (y u i ^ 2 - 1) * d i) ?_ ?_
+    · nlinarith only [hi,mul_le_mul_of_nonneg_right hy2 (hd i).le]
+    · exact Finset.single_le_sum (f:=fun j => (y u j ^ 2 - 1) * d j)
+        (fun j _ => mul_nonneg (by nlinarith [hy j]) (hd j).le) (Finset.mem_univ i)
+  obtain ⟨L,hL,hs⟩ := intermediate_value_Icc hu.le hc.continuousOn
+    (show (1:ℝ) ∈ Set.Icc (f 0) (f u) from ⟨by rw [hz]; exact zero_le_one,hh⟩)
+  refine ⟨L,hL.1.lt_of_ne ?_,hs⟩
+  intro heq
+  exact zero_ne_one (hz.symm.trans ((congrArg f heq).trans hs))
+
+/-- The two scalar thresholds give a feasible profile for unequal losses. -/
+theorem reserve_common_levels {n r : ℕ} (hn : 0 < n) (hr : n ≤ r) {s : Fin r → ℝ}
+    (hs : ∀ j, 1 ≤ s j) (hlive : n < r ∨ ∀ j, 1 < s j) :
+    ∃ (ell y : Fin r → ℝ) (M L q : ℝ), floorLevel n s ell q ∧ reserveProfile n s ell y M L := by
+  obtain ⟨q,hq,h_sum⟩ := reserve_leverage_level hn hr hs hlive
+  let ell := fun j => min 1 (s j / q)
+  have hqp := zero_lt_one.trans hq
+  have hp := sub_pos.mpr hq
+  have he (j : Fin r) : 0 < ell j :=
+    lt_min zero_lt_one (div_pos (zero_lt_one.trans_le (hs j)) hqp)
+  have hclip (j : Fin r) : ell j * (q - 1) ≤ s j - ell j := by
+    rw [mul_sub,mul_one]
+    exact sub_le_sub ((le_div_iff₀ hqp).mp (min_le_right _ _)) le_rfl
+  have hd (j : Fin r) : 0 < s j - ell j := (mul_pos (he j) hp).trans_le (hclip j)
+  obtain ⟨L,hL,h_cost⟩ := reserve_cost_level (hn.trans_le hr) he hd
+  let y := fun j => max 1 (L * ell j / (s j - ell j))
+  refine ⟨ell,y,max 1 (L / (q - 1)),L,q,⟨hq,h_sum,fun _ => rfl⟩,hL,h_sum,h_cost,?_⟩
+  intro j
+  have hratio : L * ell j / (s j - ell j) ≤ L / (q - 1) := by
+    rw [div_le_div_iff₀ (hd j) hp,mul_assoc]
+    exact mul_le_mul_of_nonneg_left (hclip j) hL.le
+  refine ⟨⟨he j,min_le_left _ _⟩,⟨le_max_left _ _,max_le_max le_rfl hratio⟩,?_,
+    (div_le_iff₀ (hd j)).mp (le_max_right _ _),?_⟩
+  · rcases min_choice (1:ℝ) (s j / q) with h | h
+    · exact Or.inl h
+    · right
+      have heq : ell j * q = s j :=
+        (congrArg (· * q) h).trans (div_mul_cancel₀ _ hqp.ne')
+      have hrat : L * ell j / (s j - ell j) = L / (q - 1) := by
+        rw [div_eq_div_iff (hd j).ne' hp.ne',mul_assoc,mul_sub,heq,mul_one]
+      exact congrArg (max 1) hrat
+  · rcases max_choice (1:ℝ) (L * ell j / (s j - ell j)) with h | h
+    · exact Or.inl h
+    · exact Or.inr ((congrArg (· * (s j - ell j)) h).trans
+        (div_mul_cancel₀ _ (hd j).ne')).symm
+
+/-!
+For the three strengths (x, 9/7, 1), the proportional leverage first reaches
+one at x = 16/7. Beyond this point the second and third leverages are 9/16
+and 7/16. Write A = x − 1 and d = 9/7. Before the first multiplier reaches
+one, the cost equation is L² (1/A + 1/d) = 1 + A + d. The inequality A ≤ L
+is equivalent to A² ≤ d (1 + d), giving x ≤ 19/7. From that point on, the
+last two multipliers equal 4/3 and the first stays at one.
+-/
+
+theorem design_plane_live {x : ℝ} (hlo : 9/7 ≤ x) :
+    ∀ j : Fin 3, 1 ≤ ![x,9/7,1] j := by
+  intro j
+  fin_cases j <;> norm_num
+  linarith
+
+/-- Before the first leverage reaches one the profile is proportional. -/
+theorem design_plane_low {x : ℝ} (hlo : 9/7 ≤ x) (hhi : x ≤ 16/7) :
+    ∃ (ell y : Fin 3 → ℝ) (M L : ℝ), reserveProfile 2 ![x,9/7,1] ell y M L ∧
+      (2:ℝ)^2 / (probeSum 2 y M)^2 = (x+16/7-2)/(x+16/7-1) := by
+  let s : Fin 3 → ℝ := ![x,9/7,1]
+  let D := x + 16/7
+  have hd : 0 < D - 2 := by unfold D; linarith
+  have hd' : 0 < D - 1 := by linarith
+  have hp : 0 < D := by linarith
+  let ell := fun j => 2 * s j / D
+  let M := Real.sqrt ((D-1)/(D-2))
+  let L := M * (D-2) / 2
+  have hm : 1 ≤ M := Real.one_le_sqrt.mpr ((le_div_iff₀ hd).mpr (by linarith))
+  have hm2 : M^2 = (D-1)/(D-2) := Real.sq_sqrt (div_pos hd' hd).le
+  have hsum : ∑ j, s j = D := by
+    simp [s,D,Fin.sum_univ_succ]
+    ring
+  have hell : ∑ j, ell j = 2 := by
+    unfold ell
+    rw [← Finset.sum_div,← Finset.mul_sum,hsum,mul_div_cancel_right₀ _ hp.ne']
+  have hmax (j : Fin 3) : 2 * s j ≤ D := by
+    fin_cases j <;> norm_num [s,D] <;> linarith
+  refine ⟨ell,fun _ => M,M,L,?_,?_⟩
+  · refine ⟨div_pos (mul_pos (zero_lt_one.trans_le hm) hd) (by norm_num),
+      by simpa using hell,?_,?_⟩
+    · rw [← Finset.mul_sum,Finset.sum_sub_distrib,hsum,hell,hm2]
+      field_simp
+      ring
+    · intro j
+      have hsj : 0 < s j := zero_lt_one.trans_le (design_plane_live hlo j)
+      have he : L * ell j = M * (s j - ell j) := by
+        unfold L ell
+        field_simp
+      exact ⟨⟨div_pos (by positivity) hp,(div_le_one hp).mpr (hmax j)⟩,
+        ⟨hm,le_rfl⟩,Or.inr rfl,he.le,Or.inr he⟩
+  · have he : probeSum 2 (fun _ : Fin 3 => M) M = 2 * M := by simp [probeSum]
+    rw [he,mul_pow,hm2]
+    change _ = (D-2)/(D-1)
+    field_simp
+
+/-- The last two columns share the second coordinate once the first is saturated. -/
+theorem design_plane_split {x z M L : ℝ} (hz : 1 ≤ z) (hm : z ≤ M)
+    (hl : L = M * (9/7)) (ha : L ≤ z * (x - 1))
+    (he : z = 1 ∨ L = z * (x - 1))
+    (hc : (z^2 - 1) * (x - 1) + (M^2 - 1) * (9/7) = 1) :
+    reserveProfile 2 ![x,9/7,1] ![1,9/16,7/16] ![z,M,M] M L ∧
+      probeSum 2 ![z,M,M] M = z + M := by
+  have hu := hz.trans hm
+  have hp : 0 < L := hl.symm ▸ mul_pos (zero_lt_one.trans_le hu) (by norm_num)
+  refine ⟨⟨hp,?_,?_,?_⟩,?_⟩
+  · norm_num [Fin.sum_univ_succ]
+  · simp [Fin.sum_univ_succ]
+    linarith only [hc]
+  · intro j
+    fin_cases j
+    · change (0 < (1:ℝ) ∧ (1:ℝ) ≤ 1) ∧ (1 ≤ z ∧ z ≤ M) ∧
+        ((1:ℝ) = 1 ∨ z = M) ∧ L * 1 ≤ z * (x-1) ∧ (z = 1 ∨ L * 1 = z * (x-1))
+      rw [mul_one]
+      exact ⟨⟨zero_lt_one,le_rfl⟩,⟨hz,hm⟩,Or.inl rfl,ha,he⟩
+    · have heq : L * (9/16) = M * (9/7 - 9/16) := by rw [hl]; ring
+      exact ⟨⟨by norm_num,by norm_num⟩,⟨hu,le_rfl⟩,Or.inr rfl,heq.le,Or.inr heq⟩
+    · have heq : L * (7/16) = M * (1 - 7/16) := by rw [hl]; ring
+      exact ⟨⟨by norm_num,by norm_num⟩,⟨hu,le_rfl⟩,Or.inr rfl,heq.le,Or.inr heq⟩
+  · simp [probeSum,Fin.sum_univ_succ]
+    ring
+
+/-- The first leverage is one, while its multiplier can still decrease. -/
+theorem design_plane_middle {x : ℝ} (hlo : 16/7 ≤ x) (hhi : x ≤ 19/7) :
+    ∃ (ell y : Fin 3 → ℝ) (M L : ℝ), reserveProfile 2 ![x,9/7,1] ell y M L ∧
+      (2:ℝ)^2 / (probeSum 2 y M)^2 =
+        4*(x-1)*(9/7)/((x-1+9/7)*(x-1+9/7+1)) := by
+  let A := x-1
+  let d : ℝ := 9/7
+  have hd : 0 < d := by norm_num [d]
+  have hlo' : d ≤ A := by unfold A d; linarith
+  have hhi' : A ≤ 12/7 := by unfold A; linarith
+  have ha : 0 < A := hd.trans_le hlo'
+  let B := 1/A+1/d
+  let L := Real.sqrt ((1+A+d)/B)
+  have hb : 0 < B := by unfold B; positivity
+  have hp : 0 < L := Real.sqrt_pos_of_pos (by positivity)
+  have hl : L^2 * B = 1 + A + d := by
+    unfold L
+    rw [Real.sq_sqrt (by positivity),div_mul_cancel₀ _ hb.ne']
+  have hal : A ≤ L := by
+    rw [← sq_le_sq₀ ha.le hp.le,← mul_le_mul_iff_left₀ hb,hl]
+    have hbound : A^2 ≤ d*(1+d) := by
+      have h := pow_le_pow_left₀ ha.le hhi' 2
+      unfold d
+      linarith only [h]
+    unfold B
+    field_simp
+    linarith only [hbound]
+  let z := L/A
+  let M := L/d
+  have hz : 1 ≤ z := (le_div_iff₀ ha).mpr (by simpa using hal)
+  have hm : z ≤ M := div_le_div_of_nonneg_left hp.le hd hlo'
+  have hld : L = M * (9/7) := (div_mul_cancel₀ L hd.ne').symm
+  have hla : L = z * (x-1) := (div_mul_cancel₀ L ha.ne').symm
+  have hc : (z^2 - 1) * (x-1) + (M^2 - 1) * (9/7) = 1 := by
+    calc
+      _ = L^2 * B - A - d := by
+        change (z^2 - 1) * A + (M^2 - 1) * d = _
+        unfold z M B
+        field_simp
+        ring
+      _ = 1 := by rw [hl]; ring
+  obtain ⟨hprofile,hsum⟩ := design_plane_split hz hm hld hla.le (Or.inr hla) hc
+  refine ⟨_,_,_,_,hprofile,?_⟩
+  have hscore : (z+M)^2 = (1+A+d) * B := by
+    rw [show z+M = L*B by unfold z M B; ring,mul_pow,pow_two B,← mul_assoc,hl]
+  rw [hsum,hscore]
+  change (2:ℝ)^2 / ((1+A+d) * B) = 4*A*d/((A+d)*(A+d+1))
+  have hsum' : A+d+1 = 1+A+d := by ring
+  rw [hsum']
+  unfold B
+  field_simp
+  ring
+
+/-- Above the second transition the first attenuation constraint is slack. -/
+theorem design_plane_high {x : ℝ} (hlo : 19/7 ≤ x) :
+    ∃ (ell y : Fin 3 → ℝ) (M L : ℝ), reserveProfile 2 ![x,9/7,1] ell y M L ∧
+      (2:ℝ)^2 / (probeSum 2 y M)^2 = 36/49 := by
+  obtain ⟨hprofile,hsum⟩ := design_plane_split (x:=x) (z:=1) (M:=4/3) (L:=12/7)
+    le_rfl (by norm_num) (by norm_num) (by linarith) (Or.inl rfl) (by norm_num)
+  refine ⟨_,_,_,_,hprofile,?_⟩
+  rw [hsum]
+  norm_num
+
+/-!
+The active scores extend as rational functions wherever x > 1. In dimension
+two, put B = x − 1 + 9/7. Clear B(B+1) to compare the active score with
+the proportional upper bound, the plateau and the tight-frame value.
+The first two numerators have double zeros at 16/7 and 19/7 respectively.
+In dimension four the corresponding denominator is
+(x − 1 + 33/10) (1 + (216/55)(x − 1)). The plateau gap again has a double
+zero. For the tight-frame comparison, expand the numerator in nonnegative
+terms on [11/6, 23/12]. The gap is positive even at the lower endpoint.
+-/
+
+def design_plane_score (x : ℝ) : ℝ :=
+  4*(x-1)*(9/7)/((x-1+9/7)*(x-1+9/7+1))
+
+def design_plane_den (x : ℝ) : ℝ := (x-1+9/7)*(x-1+9/7+1)
+
+theorem design_plane_den_pos {x : ℝ} (hx : 1 < x) : 0 < design_plane_den x := by
+  unfold design_plane_den
+  have ha : 0 < x-1 := sub_pos.mpr hx
+  positivity
+
+theorem design_plane_ceiling_gap {x : ℝ} (hx : 1 < x) :
+    (x+16/7-2)/(x+16/7-1) - design_plane_score x =
+      (x-16/7)^2 / design_plane_den x := by
+  have ha : 0 < x-1 := sub_pos.mpr hx
+  have hb : x+16/7-1 = x-1+9/7+1 := by ring
+  unfold design_plane_score design_plane_den
+  rw [hb]
+  field_simp
+  ring
+
+theorem design_plane_plateau_gap {x : ℝ} (hx : 1 < x) :
+    36/49 - design_plane_score x = (36/49)*(x-19/7)^2 / design_plane_den x := by
+  have ha : 0 < x-1 := sub_pos.mpr hx
+  unfold design_plane_score design_plane_den
+  field_simp
+  ring
+
+theorem design_plane_tight_gap {x : ℝ} (hx : 1 < x) :
+    design_plane_score x - 18/25 =
+      18*(x-16/7)*(23/7-x)/(25*design_plane_den x) := by
+  have ha : 0 < x-1 := sub_pos.mpr hx
+  unfold design_plane_score design_plane_den
+  field_simp
+  ring
+
+theorem design_plane_strict_ceiling {x : ℝ} (hx : 16/7 < x) :
+    design_plane_score x < (x+16/7-2)/(x+16/7-1) := by
+  have ha : 1 < x := by linarith
+  rw [← sub_pos,design_plane_ceiling_gap ha]
+  exact div_pos (pow_pos (sub_pos.mpr hx) _) (design_plane_den_pos ha)
+
+theorem design_plane_strict_plateau {x : ℝ} (hx : 1 < x) (hu : x < 19/7) :
+    design_plane_score x < 36/49 := by
+  rw [← sub_pos,design_plane_plateau_gap hx]
+  exact div_pos (mul_pos (by norm_num) (sq_pos_of_ne_zero (sub_ne_zero.mpr hu.ne)))
+    (design_plane_den_pos hx)
+
+theorem design_plane_strict_tight {x : ℝ} (hx : 16/7 < x) (hu : x ≤ 19/7) :
+    18/25 < design_plane_score x := by
+  have ha : 1 < x := by linarith
+  rw [← sub_pos,design_plane_tight_gap ha]
+  exact div_pos (mul_pos (mul_pos (by norm_num) (sub_pos.mpr hx)) (by linarith))
+    (mul_pos (by norm_num) (design_plane_den_pos ha))
+
+theorem design_plane_endpoints :
+    design_plane_score (16/7) = 18/25 ∧ design_plane_score (19/7) = 36/49 := by
+  norm_num [design_plane_score]
+
+theorem design_plane_plateau_margin :
+    (36:ℝ)/49 - 18/25 = 18/1225 ∧ (18:ℝ)/25 < 36/49 := by
+  norm_num
+
+def design_four_den (x : ℝ) : ℝ := (x-1+33/10)*(1+(216/55)*(x-1))
+
+theorem design_four_den_pos {x : ℝ} (hx : 1 < x) : 0 < design_four_den x := by
+  unfold design_four_den
+  have ha : 0 < x-1 := sub_pos.mpr hx
+  positivity
+
+theorem design_four_fraction {x : ℝ} (hx : 1 < x) :
+    quadScore x = 16 * (x-1) / design_four_den x := by
+  have ha : 0 < x-1 := sub_pos.mpr hx
+  have hd := design_four_den_pos hx
+  unfold quadScore
+  rw [div_eq_div_iff (by positivity) hd.ne']
+  unfold design_four_den
+  field_simp
+  ring
+
+theorem design_four_plateau_gap {x : ℝ} (hx : 1 < x) :
+    400/529 - quadScore x =
+      (400/529)*(216/55)*(x-23/12)^2 / design_four_den x := by
+  rw [design_four_fraction hx]
+  have hd := design_four_den_pos hx
+  field_simp
+  unfold design_four_den
+  ring
+
+theorem design_four_tight_gap {x : ℝ} (hx : 1 < x) :
+    quadScore x - 44/59 =
+      (240+(x-11/6)*(684+4320*(23/12-x))) / (1475*design_four_den x) := by
+  rw [design_four_fraction hx]
+  have hd := design_four_den_pos hx
+  field_simp
+  unfold design_four_den
+  ring
+
+theorem design_four_strict_plateau {x : ℝ} (hx : 1 < x) (hu : x < 23/12) :
+    quadScore x < 400/529 := by
+  rw [← sub_pos,design_four_plateau_gap hx]
+  exact div_pos (mul_pos (by norm_num) (sq_pos_of_ne_zero (sub_ne_zero.mpr hu.ne)))
+    (design_four_den_pos hx)
+
+theorem design_four_strict_tight {x : ℝ} (hx : 11/6 ≤ x) (hu : x ≤ 23/12) :
+    44/59 < quadScore x := by
+  have ha : 1 < x := by linarith
+  rw [← sub_pos,design_four_tight_gap ha]
+  have h1 := sub_nonneg.mpr hx
+  have h2 := sub_nonneg.mpr hu
+  have hd := design_four_den_pos ha
+  positivity
+
+theorem design_four_endpoints :
+    quadScore (11/6) = 1100/1457 ∧ quadScore (23/12) = 400/529 := by
+  norm_num [quadScore]
+
+theorem design_four_plateau_margin :
+    (400:ℝ)/529 - 44/59 = 324/31211 ∧ (44:ℝ)/59 < 400/529 := by
+  norm_num
+
+/-- Exact second-order contact of two rational branches. -/
+theorem design_contact {f D : ℝ → ℝ} {c a : ℝ} (ha : 1 < a) (hd : 0 < D a)
+    (hc : Continuous D)
+    (he : ∀ x : ℝ, 1 < x → f x = c * (x-a)^2 / D x) :
+    Filter.Tendsto (fun x => f x / (x-a)^2) (nhdsWithin a {a}ᶜ) (nhds (c / D a)) := by
+  have ht : ContinuousAt (fun x => c / D x) a :=
+    continuousAt_const.div hc.continuousAt hd.ne'
+  refine (ht.tendsto.mono_left nhdsWithin_le_nhds).congr' ?_
+  have hlo := (lt_mem_nhds ha).filter_mono
+    (nhdsWithin_le_nhds (s:={a}ᶜ))
+  have hne : ∀ᶠ x in nhdsWithin a {a}ᶜ, x ≠ a :=
+    (Filter.eventually_mem_set.mpr self_mem_nhdsWithin).mono
+      (fun _ h => Set.mem_compl_singleton_iff.mp h)
+  apply (hlo.and hne).mono
+  rintro x ⟨hx,hxa⟩
+  change c / D x = f x / (x-a)^2
+  have hz := pow_ne_zero 2 (sub_ne_zero.mpr hxa)
+  rw [he x hx,div_right_comm,mul_div_cancel_right₀ _ hz]
+
+theorem design_plane_ceiling_contact :
+    Filter.Tendsto (fun x => ((x+16/7-2)/(x+16/7-1)-design_plane_score x)/(x-16/7)^2)
+      (nhdsWithin (16/7) {(16/7:ℝ)}ᶜ) (nhds (49/450)) := by
+  rw [show (49:ℝ)/450 = 1 / design_plane_den (16/7) by norm_num [design_plane_den]]
+  apply design_contact (by norm_num) (design_plane_den_pos (by norm_num))
+  · unfold design_plane_den
+    fun_prop
+  · intro x hx
+    rw [one_mul]
+    exact design_plane_ceiling_gap hx
+
+theorem design_plane_plateau_contact :
+    Filter.Tendsto (fun x => (36/49-design_plane_score x)/(x-19/7)^2)
+      (nhdsWithin (19/7) {(19/7:ℝ)}ᶜ) (nhds (3/49)) := by
+  rw [show (3:ℝ)/49 = (36/49) / design_plane_den (19/7) by norm_num [design_plane_den]]
+  apply design_contact (by norm_num) (design_plane_den_pos (by norm_num))
+  · unfold design_plane_den
+    fun_prop
+  · exact fun _ hx => design_plane_plateau_gap hx
+
+theorem design_four_plateau_contact :
+    Filter.Tendsto (fun x => (400/529-quadScore x)/(x-23/12)^2)
+      (nhdsWithin (23/12) {(23/12:ℝ)}ᶜ) (nhds (5184000/33860761)) := by
+  rw [show (5184000:ℝ)/33860761 =
+    ((400/529)*(216/55)) / design_four_den (23/12) by norm_num [design_four_den]]
+  apply design_contact (by norm_num) (design_four_den_pos (by norm_num))
+  · unfold design_four_den
+    fun_prop
+  · exact fun _ hx => design_four_plateau_gap hx
+
+/-!
+For a tight design with moment I/n the inverse is nI. Its trace is n² and
+the j-th dual mass equals n times the leverage aⱼ. Under attenuation by
+1/sⱼ the retained value exceeds or equals n(q−1)/(1+n(q−1)) exactly when
+aⱼ ≤ sⱼ/q. The clipped ratios min(1,sⱼ/q) are the leverages of a scaled
+Parseval frame. Conversely, if all ratios exceeded all corresponding
+leverages, the leverage sum would be too small as soon as some sⱼ ≤ q.
+-/
+
+section TightMeasurements
+
+variable {n r : ℕ} {w : Fin r → Fin n → ℝ} {s : Fin r → ℝ} {q : ℝ}
+
+def tightValues (n : ℕ) (s : Fin r → ℝ) : Set ℝ :=
+  {g | ∃ w : Fin r → Fin n → ℝ, blockMass w = 1 ∧
+    (∀ i k, momentEntry w i k = testEye n i k / (n:ℝ)) ∧ protects w s g}
+
+def tightInverse (n : ℕ) (i : Fin n) := (n:ℝ) • testEye n i
+
+theorem tight_inverse (hn : 0 < n)
+    (hw : ∀ i k, momentEntry w i k = testEye n i k / (n:ℝ)) :
+    momentInverse w (tightInverse n) := by
+  intro i
+  funext k
+  rw [tightInverse,map_smul,Pi.smul_apply,smul_eq_mul,moment_map_eye,hw,
+    mul_div_cancel₀ _ (by positivity)]
+
+theorem tight_statistics (w : Fin r → Fin n → ℝ) (j : Fin r) :
+    leverage w (tightInverse n) j = n * probeMass w j ∧
+    dualMass w (tightInverse n) j = n * leverage w (tightInverse n) j := by
+  have he : dualProbe w (tightInverse n) j = (n:ℝ) • w j := by
+    funext i
+    simp [dualProbe,tightInverse,momentSamples,testEye,ite_mul]
+  have ha : leverage w (tightInverse n) j = n * probeMass w j := by
+    unfold leverage
+    rw [he,map_smul,Pi.smul_apply,smul_eq_mul]
+    simp [momentSamples,probeMass,sq]
+  refine ⟨ha,?_⟩
+  rw [ha]
+  simp only [dualMass,he,probeMass,Pi.smul_apply,smul_eq_mul,mul_pow,← Finset.mul_sum]
+  rw [sq (n:ℝ),mul_assoc]
+
+theorem tight_value_test (hn : 0 < n)
+    (hw : ∀ i k, momentEntry w i k = testEye n i k / (n:ℝ))
+    (hq : 1 < q) (j : Fin r) {z : ℝ} (hz : 1 ≤ z) :
+    ((n:ℝ)*(q-1)/(1+n*(q-1)) ≤ retainedValue w (tightInverse n) j z ↔
+      leverage w (tightInverse n) j ≤ z/q) ∧
+    (retainedValue w (tightInverse n) j z ≤ (n:ℝ)*(q-1)/(1+n*(q-1)) ↔
+      z/q ≤ leverage w (tightInverse n) j) := by
+  have hH := tight_inverse hn hw
+  have ht : momentTrace (tightInverse n) = (n:ℝ)^2 := by
+    simp [momentTrace,tightInverse,testEye,sq]
+  have hp : 0 < 1 + (n:ℝ)*(q-1) := by
+    have := sub_pos.mpr hq
+    positivity
+  have hv := attenuation_trace_pos hH (moment_trace_pos hn hH) j hz
+  have hq' := zero_lt_one.trans hq
+  have h2 : 0 < (n:ℝ)^2 := by positivity
+  have he : (n:ℝ)^2 * (z - leverage w (tightInverse n) j) * (1 + n * (q-1)) -
+      n * (q-1) * attenuatedTrace w (tightInverse n) j z =
+      n^2 * (z - leverage w (tightInverse n) j * q) := by
+    unfold attenuatedTrace
+    rw [ht,(tight_statistics w j).2]
+    ring
+  unfold retainedValue
+  rw [div_le_div_iff₀ hp hv,div_le_div_iff₀ hv hp,le_div_iff₀ hq',div_le_iff₀ hq']
+  constructor
+  · rw [← sub_nonneg,he,← sub_nonneg (a := z)]
+    exact mul_nonneg_iff_of_pos_left h2
+  · rw [← sub_nonpos,he,← sub_nonpos (a := z)]
+    constructor
+    · intro h
+      by_contra! h'
+      exact h.not_gt (mul_pos h2 h')
+    · exact mul_nonpos_of_nonneg_of_nonpos h2.le
+
+/-- Realize any leverage vector of total n by a unit-mass tight design. -/
+theorem tight_realization (hn : 0 < n) {ell : Fin r → ℝ}
+    (hb : ∀ j, 0 ≤ ell j ∧ ell j ≤ 1) (he : ∑ j, ell j = (n:ℝ)) :
+    ∃ w : Fin r → Fin n → ℝ, blockMass w = 1 ∧
+      (∀ i k, momentEntry w i k = testEye n i k / (n:ℝ)) ∧
+      ∀ j, leverage w (tightInverse n) j = ell j := by
+  obtain ⟨v,hv,hm⟩ := frame_realization ell hb he
+  let w := levelProbe v (fun _ => 1) n
+  have hp : (0:ℝ) < n := by positivity
+  have hmass (j : Fin r) : probeMass w j = (1/(n:ℝ))*ell j := by
+    rw [← hm]
+    exact level_mass hp (fun _ => le_refl 1) v j
+  refine ⟨w,?_,?_,?_⟩
+  · change ∑ j, probeMass w j = 1
+    simp_rw [hmass,← Finset.mul_sum,he,div_mul_cancel₀ _ hp.ne']
+  · intro i k
+    have hh (j : Fin r) : w j i * w j k = (1/(n:ℝ)) * (v j i * v j k) := by
+      unfold w levelProbe
+      rw [mul_mul_mul_comm,← sq,Real.sq_sqrt (by positivity)]
+    unfold momentEntry
+    simp_rw [hh,← Finset.mul_sum]
+    change _ * momentEntry v i k = _
+    rw [hv]
+    ring
+  · intro j
+    rw [(tight_statistics w j).1,hmass,← mul_assoc,mul_div_cancel₀ _ hp.ne',one_mul]
+
+/-- Some leverage reaches the corresponding uncapped ratio. -/
+theorem tight_bottleneck (hn : 0 < n)
+    (hw : ∀ i k, momentEntry w i k = testEye n i k / (n:ℝ))
+    (hq : 1 < q) (hsum : (∑ j, min 1 (s j / q)) = (n:ℝ))
+    (hi : ∃ i, s i ≤ q) : ∃ j, s j / q ≤ leverage w (tightInverse n) j := by
+  have hH := tight_inverse hn hw
+  by_contra! h
+  have hb (j : Fin r) : leverage w (tightInverse n) j ≤ min 1 (s j / q) :=
+    le_min (attenuation_leverage hH j) (h j).le
+  obtain ⟨i,hi⟩ := hi
+  have he := (Finset.sum_eq_sum_iff_of_le (fun j _ => hb j)).mp
+    ((attenuation_sum_leverage hH).trans hsum.symm) i (Finset.mem_univ _)
+  rw [min_eq_right ((div_le_one (zero_lt_one.trans hq)).mpr hi)] at he
+  exact (h i).ne he
+
+/-- Exact optimum among tight designs with arbitrary positive fractional losses. -/
+theorem tight_optimum (hn : 0 < n) (hs : ∀ j, 1 ≤ s j)
+    (hq : 1 < q) (hsum : (∑ j, min 1 (s j / q)) = (n:ℝ))
+    (hi : ∃ i, s i ≤ q) :
+    IsGreatest (tightValues n s) ((n:ℝ)*(q-1)/(1+n*(q-1))) := by
+  constructor
+  · have hb (j : Fin r) : 0 ≤ min 1 (s j / q) ∧ min 1 (s j / q) ≤ 1 :=
+      ⟨le_min zero_le_one (div_nonneg (zero_le_one.trans (hs j))
+        (zero_le_one.trans hq.le)),min_le_left _ _⟩
+    obtain ⟨w,hm,hw,ha⟩ := tight_realization hn hb hsum
+    refine ⟨w,hm,hw,?_⟩
+    intro j R hR
+    refine le_trans ((tight_value_test hn hw hq j (hs j)).1.mpr ?_)
+      ((attenuation_value hn (tight_inverse hn hw) j (hs j)).2 ⟨R,hR,rfl⟩)
+    rw [ha]
+    exact min_le_right _ _
+  · rintro g ⟨w,_,hw,hg⟩
+    obtain ⟨j,hj⟩ := tight_bottleneck hn hw hq hsum hi
+    obtain ⟨R,hR,hv⟩ := (attenuation_value hn (tight_inverse hn hw) j (hs j)).1
+    exact (hg j R hR).trans (hv.le.trans ((tight_value_test hn hw hq j (hs j)).2.mpr hj))
+
+end TightMeasurements
+
+/-- A threshold with at least one uncapped column always exists in the live case.
+If the normalization has no such column, it already forces the square case. -/
+theorem tight_solution {n r : ℕ} (hn : 0 < n) (hr : n ≤ r) {s : Fin r → ℝ}
+    (hs : ∀ j, 1 ≤ s j) (hlive : n < r ∨ ∀ j, 1 < s j) :
+    ∃ q : ℝ, 1 < q ∧ (∑ j, min 1 (s j / q)) = (n:ℝ) ∧ (∃ i, s i ≤ q) ∧
+      IsGreatest (tightValues n s) ((n:ℝ)*(q-1)/(1+n*(q-1))) := by
+  obtain ⟨q,hq,hsum⟩ := reserve_leverage_level hn hr hs hlive
+  by_cases h : ∃ i, s i ≤ q
+  · exact ⟨q,hq,hsum,h,tight_optimum hn hs hq hsum h⟩
+  obtain ⟨i,_,hi⟩ := Finset.exists_min_image Finset.univ s
+    ⟨⟨0,hn.trans_le hr⟩,Finset.mem_univ _⟩
+  have hlo : q < s i := lt_of_not_ge (fun e => h ⟨i,e⟩)
+  have he : (∑ j, min 1 (s j / s i)) = (n:ℝ) := by
+    rw [← hsum]
+    apply Finset.sum_congr rfl
+    intro j hj
+    have h1 : 1 ≤ s j / s i :=
+      (le_div_iff₀ (zero_lt_one.trans (hq.trans hlo))).mpr (by simpa using hi j hj)
+    have h2 : 1 ≤ s j / q :=
+      (le_div_iff₀ (zero_lt_one.trans hq)).mpr (by simpa using hlo.le.trans (hi j hj))
+    rw [min_eq_left h1,min_eq_left h2]
+  exact ⟨_,hq.trans hlo,he,⟨i,le_rfl⟩,tight_optimum hn hs (hq.trans hlo) he ⟨i,le_rfl⟩⟩
+
+theorem design_plane_tight_low {x : ℝ} (hlo : 9/7 ≤ x) (hhi : x ≤ 16/7) :
+    IsGreatest (tightValues 2 ![x,9/7,1]) ((x+16/7-2)/(x+16/7-1)) := by
+  let s : Fin 3 → ℝ := ![x,9/7,1]
+  let q := (x+16/7)/2
+  have hq : 1 < q := by unfold q; linarith
+  have hh (j : Fin 3) : s j ≤ q := by
+    fin_cases j <;> norm_num [s,q] <;> linarith
+  have he (j : Fin 3) : min 1 (s j / q) = s j / q :=
+    min_eq_right ((div_le_one (zero_lt_one.trans hq)).mpr (hh j))
+  have hsum : (∑ j, min 1 (s j / q)) = ((2:ℕ):ℝ) := by
+    simp_rw [he,← Finset.sum_div]
+    rw [div_eq_iff (zero_lt_one.trans hq).ne']
+    simp [s,Fin.sum_univ_succ,q]
+    ring
+  have hv := tight_optimum (by decide) (design_plane_live hlo) hq hsum ⟨0,hh 0⟩
+  have heq : 1 + 2*(q-1) = x+16/7-1 := by unfold q; ring
+  have heq' : 2*(q-1) = x+16/7-2 := by unfold q; ring
+  simp only [Nat.cast_ofNat] at hv
+  rwa [heq,heq'] at hv
+
+theorem design_plane_tight {x : ℝ} (hx : 16/7 ≤ x) :
+    IsGreatest (tightValues 2 ![x,9/7,1]) (18/25) := by
+  have he : min 1 (x/(16/7)) = 1 :=
+    min_eq_left ((le_div_iff₀ (by norm_num : (0:ℝ) < 16/7)).mpr (by simpa using hx))
+  have hsum : (∑ j : Fin 3, min 1 (![x,9/7,1] j / (16/7))) = ((2:ℕ):ℝ) := by
+    simp [Fin.sum_univ_succ,he]
+    norm_num
+  have hv := tight_optimum (by decide) (design_plane_live (by linarith : 9/7 ≤ x))
+    (by norm_num : (1:ℝ) < 16/7) hsum ⟨1,by norm_num⟩
+  norm_num at hv
+  exact hv
+
+theorem design_four_tight {x : ℝ} (hx : 11/6 ≤ x) :
+    IsGreatest (tightValues 4 ![x,11/6,22/15,1,1]) (44/59) := by
+  have he : min 1 (x/(26/15)) = 1 :=
+    min_eq_left ((le_div_iff₀ (by norm_num : (0:ℝ) < 26/15)).mpr (by linarith))
+  have hs : ∀ j : Fin 5, 1 ≤ ![x,11/6,22/15,1,1] j := by
+    norm_num [Fin.forall_fin_succ]
+    linarith
+  have hsum : (∑ j : Fin 5, min 1 (![x,11/6,22/15,1,1] j / (26/15))) = ((4:ℕ):ℝ) := by
+    simp [Fin.sum_univ_succ,he]
+    norm_num
+  have hv := tight_optimum (by decide) hs (by norm_num : (1:ℝ) < 26/15) hsum ⟨2,by norm_num⟩
+  norm_num at hv
+  exact hv
+
+/-!
+A linear reaction is measured row by row. The arbitrary-output loss is the
+sum of the squared sampled norms of its rows, which agrees with blockLoss
+for square matrices. A single nonzero row recovers the vector bound, so
+the same constant is sharp for the two tests. A fractional loss budget
+is a convex combination of individual losses and the original frame.
+For any displacement x, rowwise Cauchy–Schwarz converts the matrix bound
+into a bound for the reaction discrepancy at x. This argument uses the
+linear maps themselves and imposes no symmetry or trace constraint.
+-/
+
+section ReactionCertificates
+
+variable {n r m : ℕ} {w : Fin r → Fin n → ℝ} {s θ : Fin r → ℝ} {d : ℝ}
+
+def reactionApply (A : Fin m → Fin n → ℝ) (x : Fin n → ℝ) (i : Fin m) :=
+  ∑ k, A i k * x k
+
+def reactionLoss (A : Fin m → Fin n → ℝ) (w : Fin r → Fin n → ℝ) :=
+  ∑ j, vectorMass (reactionApply A (w j))
+
+theorem reaction_floor_rows (A : Fin m → Fin n → ℝ) (w : Fin r → Fin n → ℝ) :
+    reactionLoss A w = ∑ i, samplePower w (A i) := by
+  unfold reactionLoss vectorMass
+  rw [Finset.sum_comm]
+  rfl
+
+theorem reaction_floor_square (A : Fin n → Fin n → ℝ) (w : Fin r → Fin n → ℝ) :
+    reactionLoss A w = blockLoss A w := rfl
+
+theorem reaction_floor_sum (h : ∀ x, d * vectorMass x ≤ samplePower w x)
+    (A : Fin m → Fin n → ℝ) : d * blockMass A ≤ reactionLoss A w := by
+  change d * (∑ i, vectorMass (A i)) ≤ _
+  rw [Finset.mul_sum,reaction_floor_rows]
+  exact Finset.sum_le_sum fun i _ => h (A i)
+
+/-- A single active row recovers the directional bound from the matrix bound. -/
+theorem reaction_floor_vector_iff (hm : 0 < m) :
+    (∀ x, d * vectorMass x ≤ samplePower w x) ↔
+      ∀ A : Fin m → Fin n → ℝ, d * blockMass A ≤ reactionLoss A w := by
+  refine ⟨fun h => reaction_floor_sum h,?_⟩
+  intro h x
+  let k : Fin m := ⟨0,hm⟩
+  let A := fun i : Fin m => if i = k then x else 0
+  have hmA : blockMass A = vectorMass x := by
+    change ∑ i, vectorMass (A i) = _
+    have hz : vectorMass (0 : Fin n → ℝ) = 0 := by simp [vectorMass]
+    simp [A,apply_ite vectorMass,hz]
+  have hlA : reactionLoss A w = samplePower w x := by
+    rw [reaction_floor_rows]
+    have hz : samplePower w 0 = 0 := by simp [samplePower,vectorMass]
+    simp [A,apply_ite (samplePower w),hz]
+  simpa only [hmA,hlA] using h A
+
+/-- Every rectangular output obeys the same lower bound. -/
+theorem reaction_floor_rectangular :
+    directionSafe w s d ↔ ∀ (j : Fin r) (m : ℕ) (A : Fin m → Fin n → ℝ),
+      d * blockMass A ≤ reactionLoss A (attenuate w j (s j)) := by
+  constructor
+  · exact fun h j _ => reaction_floor_sum (h j)
+  · exact fun h j => (reaction_floor_vector_iff (by decide : 0 < 1)).mpr (h j 1)
+
+/-- On square matrices the measured loss is the original block loss. -/
+theorem reaction_floor_iff (hn : 0 < n) :
+    directionSafe w s d ↔ ∀ (j : Fin r) (A : Fin n → Fin n → ℝ),
+      d * blockMass A ≤ blockLoss A (attenuate w j (s j)) := by
+  unfold directionSafe
+  exact forall_congr' fun _ => reaction_floor_vector_iff hn
+
+/-- The lower bound for all individual losses is equivalent to the same
+bound for all shared budgets, including a partially unspent budget. -/
+theorem reaction_floor_spread_iff (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j) :
+    directionSafe w s d ↔ ∀ θ, spreadBudget θ → ∀ A : Fin n → Fin n → ℝ,
+      d * blockMass A ≤ blockLoss A (spreadBlock w s θ) := by
+  rw [reaction_floor_iff hn]
+  constructor
+  · intro h θ ht A
+    let j : Fin r := ⟨0,hr⟩
+    have hu : d * blockMass A ≤ blockLoss A w := by
+      refine (h j A).trans ?_
+      rw [spread_vertex_loss hs]
+      exact sub_le_self _ (div_nonneg (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+        (zero_le_one.trans (hs j)))
+    rw [spread_affine hs ht]
+    calc
+      _ = (1 - ∑ j, θ j) * (d * blockMass A) + ∑ j, θ j * (d * blockMass A) := by
+        rw [← Finset.sum_mul]
+        ring
+      _ ≤ _ := add_le_add (mul_le_mul_of_nonneg_left hu (sub_nonneg.mpr ht.2))
+        (Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (h i A) (ht.1 i))
+  · intro h j A
+    obtain ⟨ht,hv⟩ := spread_vertex w s j
+    rw [← hv]
+    exact h _ ht A
+
+theorem reaction_floor_spread_rectangular (hn : 0 < n) (hr : 0 < r)
+    (hs : ∀ j, 1 ≤ s j) :
+    directionSafe w s d ↔ ∀ θ, spreadBudget θ → ∀ (m : ℕ) (A : Fin m → Fin n → ℝ),
+      d * blockMass A ≤ reactionLoss A (spreadBlock w s θ) := by
+  rw [reaction_floor_spread_iff hn hr hs]
+  constructor
+  · intro h θ ht _
+    exact reaction_floor_sum ((reaction_floor_vector_iff hn).mpr (h θ ht))
+  · exact fun h θ ht => h θ ht n
+
+theorem reaction_floor_cauchy (A : Fin m → Fin n → ℝ) (x : Fin n → ℝ) :
+    vectorMass (reactionApply A x) ≤ blockMass A * vectorMass x := by
+  unfold blockMass
+  rw [Finset.sum_mul]
+  exact Finset.sum_le_sum fun i _ => Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (A i) x
+
+theorem reaction_floor_action (hn : 0 < n) (hr : 0 < r)
+    (hs : ∀ j, 1 ≤ s j) (ht : spreadBudget θ) (hd : 0 ≤ d)
+    (h : directionSafe w s d) (A : Fin m → Fin n → ℝ) (x : Fin n → ℝ) :
+    d * vectorMass (reactionApply A x) ≤
+      vectorMass x * reactionLoss A (spreadBlock w s θ) := by
+  refine (mul_le_mul_of_nonneg_left (reaction_floor_cauchy A x) hd).trans ?_
+  rw [← mul_assoc,mul_comm _ (vectorMass x)]
+  exact mul_le_mul_of_nonneg_left
+    ((reaction_floor_spread_rectangular hn hr hs).mp h θ ht m A)
+    (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+
+theorem reaction_floor_sub (K N : Fin m → Fin n → ℝ) (x : Fin n → ℝ) :
+    reactionApply (K-N) x = reactionApply K x - reactionApply N x := by
+  funext i
+  simp [reactionApply,sub_mul,Finset.sum_sub_distrib]
+
+/-- The observed squared error of two linear response maps bounds their
+reaction discrepancy at every displacement, even outside the tests. -/
+theorem reaction_floor_response (hn : 0 < n) (hr : 0 < r)
+    (hs : ∀ j, 1 ≤ s j) (ht : spreadBudget θ) (hd : 0 ≤ d)
+    (h : directionSafe w s d) (K N : Fin n → Fin n → ℝ) (x : Fin n → ℝ) :
+    d * vectorMass (reactionApply K x - reactionApply N x) ≤
+      vectorMass x * blockLoss (K-N) (spreadBlock w s θ) := by
+  rw [← reaction_floor_sub]
+  exact reaction_floor_action hn hr hs ht hd h (K-N) x
+
+/-- Evaluating a single-row map at its own row attains equality in Cauchy–Schwarz.
+Thus the bound for all reaction discrepancies has the same sharp constant. -/
+theorem reaction_floor_response_iff (hn : 0 < n) (hr : 0 < r)
+    (hs : ∀ j, 1 ≤ s j) (hd : 0 ≤ d) :
+    directionSafe w s d ↔ ∀ θ, spreadBudget θ →
+      ∀ (K N : Fin n → Fin n → ℝ) (x : Fin n → ℝ),
+        d * vectorMass (reactionApply K x - reactionApply N x) ≤
+          vectorMass x * blockLoss (K-N) (spreadBlock w s θ) := by
+  refine ⟨fun h _ ht => reaction_floor_response hn hr hs ht hd h,?_⟩
+  intro h j x
+  have hx : 0 ≤ vectorMass x := Finset.sum_nonneg fun _ _ => sq_nonneg _
+  rcases hx.eq_or_lt with hz | hp
+  · rw [← hz,mul_zero]
+    unfold samplePower vectorMass
+    exact Finset.sum_nonneg fun _ _ => sq_nonneg _
+  let i : Fin n := ⟨0,hn⟩
+  let A := fun k : Fin n => if k = i then x else 0
+  have hrow (k : Fin n) :
+      reactionApply A x k = if k = i then vectorMass x else 0 := by
+    by_cases hk : k = i <;> simp [reactionApply,A,hk,vectorMass,sq]
+  have hm : vectorMass (reactionApply A x) = (vectorMass x)^2 := by
+    change ∑ k, (reactionApply A x k)^2 = _
+    simp [hrow,ite_pow]
+  let u := attenuate w j (s j)
+  have hl : blockLoss A u = samplePower u x := by
+    rw [← reaction_floor_square,reaction_floor_rows]
+    have hz : samplePower u 0 = 0 := by simp [samplePower,vectorMass]
+    simp [A,apply_ite (samplePower u),hz]
+  obtain ⟨ht,hv⟩ := spread_vertex w s j
+  have he := h _ ht A 0 x
+  rw [← reaction_floor_sub,sub_zero,hv,hm,hl,pow_two,← mul_assoc,mul_comm (vectorMass x)] at he
+  exact (mul_le_mul_iff_left₀ hp).mp he
+
+end ReactionCertificates
+
+end
+
+section
+
+variable {n r : ℕ} {s ell y : Fin r → ℝ} {M L : ℝ}
+
+theorem reserve_optimum (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j)
+    (hp : reserveProfile n s ell y M L) :
+    IsGreatest (designValues n s) ((n:ℝ)^2 / (probeSum n y M)^2) := by
+  obtain ⟨v,hv,hm⟩ := frame_realization ell
+    (fun j => ⟨(hp.2.2.2 j).1.1.le,(hp.2.2.2 j).1.2⟩) hp.2.1
+  exact level_attains hn hr hs hp hv hm
+
+/-- All dimensions and positive numbers of tests. The extremum includes a
+simultaneous witness for every single attenuation of the same input block. -/
+theorem reserve_solution (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j) :
+    (r < n ∨ (r = n ∧ ∃ j, s j = 1)) ∧ IsGreatest (designValues n s) 0 ∨
+    ∃ (ell y : Fin r → ℝ) (M L : ℝ), reserveProfile n s ell y M L ∧
+      0 < (n:ℝ)^2/(probeSum n y M)^2 ∧
+      IsGreatest (designValues n s) ((n:ℝ)^2/(probeSum n y M)^2) := by
+  by_cases hz : r < n ∨ (r = n ∧ ∃ j, s j = 1)
+  · exact Or.inl ⟨hz,reserve_short hn hr s hz⟩
+  have hd : n ≤ r := le_of_not_gt (fun h => hz (Or.inl h))
+  have hl : n < r ∨ ∀ j, 1 < s j := by
+    rcases hd.eq_or_lt with h|h
+    · exact Or.inr fun j => lt_of_le_of_ne (hs j) (fun e => hz (Or.inr ⟨h.symm,j,e.symm⟩))
+    exact Or.inl h
+  obtain ⟨ell,y,M,L,_,_,hp⟩ := reserve_common_levels hn hd hs hl
+  have hS := reserve_pos hn hp
+  exact Or.inr ⟨ell,y,M,L,hp,by positivity,reserve_optimum hn hr hs hp⟩
+
+theorem design_plane_exact {x : ℝ} (hx : 9/7 ≤ x) :
+    IsGreatest (designValues 2 ![x,9/7,1])
+      (if x ≤ 16/7 then (x+16/7-2)/(x+16/7-1)
+       else if x ≤ 19/7 then 4*(x-1)*(9/7)/((x-1+9/7)*(x-1+9/7+1))
+       else 36/49) := by
+  have h (g : ℝ) (he : ∃ (ell y : Fin 3 → ℝ) (M L : ℝ),
+      reserveProfile 2 ![x,9/7,1] ell y M L ∧ (2:ℝ)^2/(probeSum 2 y M)^2 = g) :
+      IsGreatest (designValues 2 ![x,9/7,1]) g := by
+    obtain ⟨ell,y,M,L,hp,rfl⟩ := he
+    simpa using reserve_optimum (by decide) (by decide) (design_plane_live hx) hp
+  split
+  · exact h _ (design_plane_low hx (by assumption))
+  split
+  · exact h _ (design_plane_middle (by linarith) (by assumption))
+  exact h _ (design_plane_high (by linarith))
+
+theorem design_quad_exact {x : ℝ} (hx : 11/6 ≤ x) :
+    IsGreatest (designValues 4 (quadProfile x))
+      (if x ≤ 23/12 then quadScore x else 400/529) := by
+  have h (g : ℝ) (he : ∃ (ell y : Fin 5 → ℝ) (M L : ℝ),
+      reserveProfile 4 (quadProfile x) ell y M L ∧ (4:ℝ)^2/(probeSum 4 y M)^2 = g) :
+      IsGreatest (designValues 4 (quadProfile x)) g := by
+    obtain ⟨ell,y,M,L,hp,rfl⟩ := he
+    simpa using reserve_optimum (by decide) (by decide) (design_quad_admissible hx) hp
+  split
+  · exact h _ (design_quad_lower hx (by assumption))
+  exact h _ (design_quad_upper (by linarith))
+
+theorem floor_optimum {q : ℝ} (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j)
+    (hl : floorLevel n s ell q) :
+    IsGreatest (floorValues n s) (1/floorTotal s ell) :=
+  ⟨floor_attains hn hs hl,fun _ h => floor_bound hn hr hs hl _ h⟩
+
+theorem floor_solution (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j) :
+    (r < n ∨ (r = n ∧ ∃ j, s j = 1)) ∧ IsGreatest (floorValues n s) 0 ∨
+    ∃ (ell : Fin r → ℝ) (q : ℝ), floorLevel n s ell q ∧
+      0 < 1/floorTotal s ell ∧ IsGreatest (floorValues n s) (1/floorTotal s ell) := by
+  by_cases hz : r < n ∨ (r = n ∧ ∃ j, s j = 1)
+  · exact Or.inl ⟨hz,floor_short hn hr hs hz⟩
+  have hd : n ≤ r := le_of_not_gt (fun h => hz (Or.inl h))
+  have hv : n < r ∨ ∀ j, 1 < s j := by
+    rcases hd.eq_or_lt with h|h
+    · exact Or.inr fun j => lt_of_le_of_ne (hs j) (fun e => hz (Or.inr ⟨h.symm,j,e.symm⟩))
+    exact Or.inl h
+  obtain ⟨q,hq,h⟩ := reserve_leverage_level hn hd hs hv
+  let a (j : Fin r) := min 1 (s j / q)
+  have ha : floorLevel n s a q := ⟨hq,h,fun _ => rfl⟩
+  exact Or.inr ⟨a,q,ha,one_div_pos.mpr (floor_total_pos hn hs ha),floor_optimum hn hr hs ha⟩
+
+variable {q : ℝ}
+
+def commonDesign (n : ℕ) (s : Fin r → ℝ) :=
+  ∃ (w : Fin r → Fin n → ℝ) (g d : ℝ), blockMass w = 1 ∧
+    IsGreatest (designValues n s) g ∧ IsGreatest (floorValues n s) d ∧
+    protects w s g ∧ directionSafe w s d
+
+/-- The same displacement block is optimal for both criteria precisely when
+the two prescriptions agree on the mass of every row. -/
+theorem common_design_iff (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j)
+    (hp : reserveProfile n s ell y M L) (hl : floorLevel n s ell q) :
+    commonDesign n s ↔ ∀ j, y j * ell j / probeSum n y M =
+      1 / floorTotal s ell * floorTerm (s j) (ell j) := by
+  have hA := reserve_optimum hn hr hs hp
+  have hE := floor_optimum hn hr hs hl
+  constructor
+  · rintro ⟨w,g,d,hw,hg,hd,ha,he⟩
+    rw [hg.unique hA] at ha
+    rw [hd.unique hE] at he
+    intro j
+    rw [← reserve_unique_masses hn hr hs hp rfl hw ha j, floor_unique_masses hn hr hs hl hw he]
+  intro hm
+  obtain ⟨v,hv,hv'⟩ := frame_realization ell
+    (fun j => ⟨(hp.2.2.2 j).1.1.le,(hp.2.2.2 j).1.2⟩) hp.2.1
+  let w := levelProbe v y (probeSum n y M)
+  have hw : blockMass w = 1 ∧ protects w s ((n:ℝ)^2/(probeSum n y M)^2) :=
+    (reserve_all_designs hn hr hs hp rfl).mpr ⟨v,hv,hv',rfl⟩
+  have heq : w = floorFrame v s ell (1/floorTotal s ell) := by
+    funext j i
+    have hz := (hp.2.2.2 j).1.1
+    have hh : y j / probeSum n y M = 1/floorTotal s ell * s j / (s j - ell j) := by
+      apply mul_right_cancel₀ hz.ne'
+      rw [div_mul_eq_mul_div,hm j,div_mul_eq_mul_div,floorTerm]
+      ring
+    simp only [w,levelProbe, floorFrame,hh]
+  refine ⟨w,_,_,hw.1,hA,hE,hw.2,?_⟩
+  rw [heq]
+  exact floor_frame_safe hs hl hv hv' (one_div_pos.mpr (floor_total_pos hn hs hl))
+
+theorem common_levels_optima (hn : 0 < n) (hr : n ≤ r) (hs : ∀ j, 1 ≤ s j)
+    (hlive : n < r ∨ ∀ j, 1 < s j) :
+    ∃ (ell y : Fin r → ℝ) (M L q : ℝ), floorLevel n s ell q ∧
+      reserveProfile n s ell y M L ∧
+      IsGreatest (designValues n s) ((n:ℝ)^2/(probeSum n y M)^2) ∧
+      IsGreatest (floorValues n s) (1/floorTotal s ell) ∧
+      (commonDesign n s ↔ ∀ j, y j * ell j / probeSum n y M =
+        1 / floorTotal s ell * floorTerm (s j) (ell j)) := by
+  obtain ⟨a,b,c,u,p,hf,hg⟩ := reserve_common_levels hn hr hs hlive
+  have hr' := hn.trans_le hr
+  exact ⟨a,b,c,u,p,hf,hg,reserve_optimum hn hr' hs hg,
+    floor_optimum hn hr' hs hf,common_design_iff hn hr' hs hg hf⟩
+
+theorem floor_plane_exact {x : ℝ} (hx : 9/7 ≤ x) :
+    IsGreatest (floorValues 2 ![x,9/7,1])
+      (if x ≤ 16/7 then (7*x+2)/(2*(7*x+16)) else 9*(x-1)/(25*x-16)) := by
+  split
+  · obtain ⟨hl,hv⟩ := floor_plane_low hx (by assumption)
+    rw [← hv]
+    exact floor_optimum (by decide) (by decide) (design_plane_live hx) hl
+  obtain ⟨hl,hv⟩ := floor_plane_high (x:=x) (by linarith)
+  rw [← hv]
+  exact floor_optimum (by decide) (by decide) (design_plane_live hx) hl
+
+theorem floor_quad_exact {x : ℝ} (hx : 11/6 ≤ x) :
+    IsGreatest (floorValues 4 (quadProfile x)) (55*(x-1)/(436*x-381)) := by
+  obtain ⟨hl,hv⟩ := floor_quad_profile hx
+  rw [← hv]
+  exact floor_optimum (by decide) (by decide) (design_quad_admissible hx) hl
+
+/-! The joint frontier. The upper bound optimizes over all planar
+probe blocks, with no restriction on their axes or signs. -/
+
+def jointValues (n : ℕ) (s : Fin r → ℝ) (d : ℝ) : Set ℝ :=
+  {g | ∃ w : Fin r → Fin n → ℝ, blockMass w = 1 ∧ protects w s g ∧ directionSafe w s d}
+
+variable {x p a b c z g d : ℝ}
+
+theorem frontier_square {w : Fin 3 → Fin 2 → ℝ} {H : Fin 2 → Fin 2 → ℝ}
+    (hw : blockMass w = 1) (hH : momentInverse w H) (z M : ℝ) :
+    (z+M)^2 + 2*(z+M)*(M-z)*(1-leverage w H 0) ≤
+    z^2 * dualMass w H 0 + M^2 * (dualMass w H 1 + dualMass w H 2) := by
+  let y : Fin 3 → ℝ := ![z,M,M]
+  have he : 0 ≤ ∑ j, ∑ i, (y j * dualProbe w H j i - (z+M) * w j i)^2 :=
+    Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have ha := attenuation_sum_leverage hH
+  have hp : ∑ j, probeMass w j = 1 := hw
+  simp_rw [probe_square] at he
+  norm_num [Fin.sum_univ_succ,y] at he ha hp
+  linear_combination he + (z+M)^2 * hp - 2*(z+M)*M * ha
+
+theorem frontier_head_limit (hx : 16/7 ≤ x) (ha : a ≤ 1) (hp : 0 < p)
+    (hb : (x-1)/x*p*b ≤ a-a^2/x) : b ≤ 1/p := by
+  have hx' : 0 < x := by linarith
+  have he : a-a^2/x ≤ (x-1)/x := by
+    rw [show a - a^2/x = (a*x-a^2)/x by field_simp,div_le_div_iff_of_pos_right hx']
+    nlinarith only [mul_nonneg (sub_nonneg.mpr ha) (show 0 ≤ x-1-a by linarith)]
+  rw [le_div_iff₀ hp,mul_comm]
+  apply le_of_mul_le_mul_left _ (div_pos (show 0 < x-1 by linarith) hx')
+  rw [← mul_assoc,mul_one]
+  exact hb.trans he
+
+theorem frontier_tail_limit {a₂ a₃ b₂ b₃ : ℝ}
+    (ha : a + a₂ + a₃ = 2) (h₂ : d*b₂ ≤ a₂ - a₂^2/(9/7))
+    (h₃ : d*b₃ ≤ a₃ - a₃^2/1) :
+    d*(b₂+b₃) ≤ 9/16 + (1-a)/8 := by
+  rw [show a = 2 - a₂ - a₃ by linarith only [ha]]
+  linarith only [h₂,h₃,sq_nonneg (a₂-9/16),sq_nonneg (a₃-7/16),
+    show 0 ≤ (7/9:ℝ)*(a₂-9/16)^2 by positivity]
+
+theorem frontier_support_left (hp : 3/7 ≤ p) (hu : p ≤ 1/2)
+    (ha : a ≤ 1) (hb : b ≤ 1/p)
+    (hs : ∀ z M : ℝ, (z+M)^2 + 2*(z+M)*(M-z)*(1-a) ≤ z^2*b + M^2*c) :
+    1/p + 16/(9*(1-p)) ≤ b + (16/9)*c := by
+  have hp' : 0 < p := by linarith
+  have hu' : 0 < 1-p := by linarith
+  let k := 4/3*p/(1-p)
+  have hk : 1 ≤ k := (le_div_iff₀ hu').mpr (by linarith)
+  have hq : k ≤ 4/3 := (div_le_iff₀ hu').mpr (by linarith)
+  have h₁ : 0 ≤ 2*(k+4/3)*(4/3-k)*(1-a) :=
+    mul_nonneg (mul_nonneg (by linarith) (by linarith)) (by linarith)
+  have h₂ : (k^2-1)*b ≤ (k^2-1)*(1/p) := mul_le_mul_of_nonneg_left hb (by nlinarith)
+  have he : 1/p + 16/(9*(1-p)) = (k+4/3)^2 - (k^2-1)*(1/p) := by
+    unfold k
+    field_simp
+    ring
+  rw [he]
+  linarith only [hs k (4/3),h₁,h₂]
+
+theorem frontier_support_right (hp : 0 < p) (hu : p ≤ 3/7)
+    (ha : a ≤ 1) (hc : (9/16*(1-p))*c ≤ 9/16 + (1-a)/8)
+    (hs : ∀ z M : ℝ, (z+M)^2 + 2*(z+M)*(M-z)*(1-a) ≤ z^2*b + M^2*c) :
+    1/p + 16/(9*(1-p)) ≤ b + (16/9)*c := by
+  have hu' : 0 < 1-p := by linarith
+  let k := (1-p)/p
+  have hk : 4/3 ≤ k := (le_div_iff₀ hp).mpr (by linarith)
+  have hq : 0 ≤ k^2-16/9 := by nlinarith
+  have hv : c ≤ 1/(1-p) + (1-a) := by
+    apply le_of_mul_le_mul_left _ (show 0 < (9/16:ℝ)*(1-p) by positivity)
+    rw [mul_add,show 9/16*(1-p)*(1/(1-p)) = 9/16 by field_simp]
+    nlinarith only [hc, mul_nonneg (show 0 ≤ 9/16*(1-p)-1/8 by linarith)
+      (show 0 ≤ 1-a by linarith)]
+  have h₁ : 0 ≤ (k^2 - 2/9)*(1-a) := mul_nonneg (by linarith) (by linarith)
+  have he : 1/p + 16/(9*(1-p)) = (1+k)^2 - (k^2-16/9)*(1/(1-p)) := by
+    unfold k
+    field_simp
+    ring
+  rw [he]
+  linarith only [hs 1 k,h₁,mul_le_mul_of_nonneg_left hv hq]
+
+def frontierParam (x p : ℝ) :=
+  16/7 ≤ x ∧ 0 < p ∧ p ≤ 1/2 ∧ (9/7)*(1-p) ≤ (x-1)*p ∧
+    ((3/7 ≤ p ∧ (x-1)/x*p ≤ 9/16*(1-p)) ∨
+     (p ≤ 3/7 ∧ 9/16*(1-p) ≤ (x-1)/x*p))
+
+theorem frontier_direction {w : Fin 3 → Fin 2 → ℝ} {H : Fin 2 → Fin 2 → ℝ}
+    (hs : ∀ j : Fin 3, 1 ≤ ![x,9/7,1] j)
+    (hH : momentInverse w H) (hf : directionSafe w ![x,9/7,1] d) (j : Fin 3) :
+    d * dualMass w H j ≤ leverage w H j - leverage w H j ^ 2 / ![x,9/7,1] j := by
+  have hu := hf j (dualProbe w H j)
+  rw [sample_loss _ _ _ (hs j),show samplePower w (dualProbe w H j) =
+    leverage w H j from attenuation_leverage_eq hH j] at hu
+  exact hu
+
+theorem frontier_tail {w : Fin 3 → Fin 2 → ℝ} {H : Fin 2 → Fin 2 → ℝ}
+    (hs : ∀ j : Fin 3, 1 ≤ ![x,9/7,1] j)
+    (hH : momentInverse w H) (hg : 0 < g) (hp : protects w ![x,9/7,1] g) :
+    dualMass w H 0 + (16/9) * (dualMass w H 1 + dualMass w H 2) ≤ 4/g := by
+  have hb := (attenuation_criterion (by decide) hH hs hg).mp hp
+  have ht := (attenuation_cost (by decide) hH hs hb).1
+  have ha := attenuation_sum_leverage hH
+  have hm := attenuation_sum_dual hH
+  have hv := attenuation_leverage hH 0
+  have h1 := hb 1
+  have h2 := hb 2
+  norm_num [Fin.sum_univ_succ] at ha hm h1 h2 ht
+  have ht' : 1 ≤ leverage w H 1 + leverage w H 2 := by linarith only [ha,hv]
+  have hq := mul_le_mul_of_nonneg_left ht' (sub_nonneg.mpr ht.le)
+  linarith only [h1,h2,hq,hm]
+
+theorem frontier_upper (hp : frontierParam x p)
+    (hg : g ∈ jointValues 2 ![x,9/7,1] (planeFloor x p)) :
+    g ≤ planeTrace p := by
+  rcases hp with ⟨hx,hp,hu,_,hd⟩
+  obtain ⟨w,hw,ha,hf⟩ := hg
+  have hq : 0 < 1-p := by linarith
+  have hpos : 0 < 1/p + 16/(9*(1-p)) := by positivity
+  by_cases hv : 0 < g
+  · obtain ⟨H,hH⟩ := moment_exists_inverse (attenuation_injective (by decide) hv ha)
+    have hs := design_plane_live (x:=x) (by linarith)
+    have ht := frontier_tail hs hH hv ha
+    have hh := frontier_direction hs hH hf
+    have hl := attenuation_leverage hH 0
+    have he : 1/p + 16/(9*(1-p)) ≤
+        dualMass w H 0 + 16/9*(dualMass w H 1+dualMass w H 2) := by
+      rcases hd with ⟨hm,h⟩|⟨hm,h⟩
+      · have he := hh 0
+        rw [planeFloor,min_eq_left h] at he
+        exact frontier_support_left hm hu hl (frontier_head_limit hx hl hp he)
+          (frontier_square hw hH)
+      have he := attenuation_sum_leverage hH
+      norm_num [Fin.sum_univ_succ] at he
+      unfold planeFloor at hh
+      rw [min_eq_right h] at hh
+      exact frontier_support_right hp hm hl (frontier_tail_limit (by rw [add_assoc]; exact he) (a₂:=leverage w H 1) (a₃:=leverage w H 2) (hh 1) (hh 2))
+        (frontier_square hw hH)
+    rw [planeTrace,le_div_iff₀ hpos,mul_comm]
+    exact (le_div_iff₀ hv).mp (he.trans ht)
+  exact (not_lt.mp hv).trans (div_nonneg (by norm_num) hpos.le)
+
+theorem frontier_exact (hp : frontierParam x p) :
+    IsGreatest (jointValues 2 ![x,9/7,1] (planeFloor x p)) (planeTrace p) := by
+  refine ⟨?_,fun _ hg => frontier_upper hp hg⟩
+  obtain ⟨hx,hl,hu,ht,_⟩ := hp
+  have hh : p < 1 := by linarith
+  exact ⟨planeAxes p,plane_axes_mass hl hh,plane_axes_protects hx hl hh ht,
+    plane_axes_safe hx hl hh⟩
+
+def traceAllocation (x : ℝ) := max (3/7) (9/(7*x+2))
+
+def directionAllocation (x : ℝ) := 9*x/(25*x-16)
+
+def constrainedAllocation (x d : ℝ) :=
+  min (max (traceAllocation x) (d*x/(x-1))) (1-16*d/9)
+
+theorem frontier_allocation (hx : 16/7 ≤ x) :
+    3/7 ≤ traceAllocation x ∧ traceAllocation x ≤ 1/2 ∧
+    9/(7*x+2) ≤ directionAllocation x ∧ directionAllocation x ≤ 1/2 := by
+  have h₁ : 0 < 7*x+2 := by linarith
+  have h₂ : 0 < 25*x-16 := by linarith
+  unfold traceAllocation directionAllocation
+  refine ⟨le_max_left _ _,max_le (by norm_num) ((div_le_iff₀ h₁).mpr (by linarith)),?_,
+    (div_le_iff₀ h₂).mpr (by linarith)⟩
+  rw [div_le_div_iff₀ h₁ h₂]
+  nlinarith only [mul_nonneg (show 0 ≤ x-16/7 by linarith) (show 0 ≤ x-1 by linarith)]
+
+theorem frontier_branch (hx : 16/7 ≤ x) :
+    ((x-1)/x*p ≤ 9/16*(1-p) ↔ p ≤ directionAllocation x) ∧
+    (9/16*(1-p) ≤ (x-1)/x*p ↔ directionAllocation x ≤ p) ∧
+    ((9/7)*(1-p) ≤ (x-1)*p ↔ 9/(7*x+2) ≤ p) := by
+  have hz : 0 < x := by linarith
+  have h₁ : 0 < 7*x+2 := by linarith
+  have h₂ : 0 < 25*x-16 := by linarith
+  rw [directionAllocation,div_mul_eq_mul_div,div_le_iff₀ hz,le_div_iff₀ h₂,
+    le_div_iff₀ hz,div_le_iff₀ h₂,div_le_iff₀ h₁]
+  refine ⟨?_,?_,?_⟩ <;> constructor <;> intro h <;> linarith only [h]
+
+theorem frontier_start (hx : 16/7 ≤ x) :
+    IsGreatest (designValues 2 ![x,9/7,1]) (planeTrace (traceAllocation x)) := by
+  have h₁ : 0 < 7*x+2 := by linarith
+  have h₂ : 0 < x-1 := by linarith
+  have h₃ : 0 < 7*x-7 := by linarith
+  rcases le_total x (19/7) with hu|hu
+  · have hp : traceAllocation x = 9/(7*x+2) :=
+      max_eq_right ((le_div_iff₀ h₁).mpr (by linarith))
+    obtain ⟨ell,y,M,L,he,hg⟩ := design_plane_middle hx hu
+    have ha := reserve_optimum (by decide) (by decide)
+      (design_plane_live (x:=x) (by linarith)) he
+    simp only [Nat.cast_ofNat] at ha
+    rw [hg] at ha
+    rw [hp,show planeTrace (9/(7*x+2)) =
+        4*(x-1)*(9/7)/((x-1+9/7)*(x-1+9/7+1)) by
+          unfold planeTrace
+          rw [show 1 - 9/(7*x+2) = (7*x-7)/(7*x+2) by field_simp;ring]
+          field_simp
+          ring]
+    exact ha
+  have hp : traceAllocation x = 3/7 := max_eq_left ((div_le_iff₀ h₁).mpr (by linarith))
+  obtain ⟨ell,y,M,L,he,hg⟩ := design_plane_high hu
+  rw [hp,show planeTrace (3/7) = 36/49 by norm_num [planeTrace],← hg]
+  simpa using reserve_optimum (by decide) (by decide)
+    (design_plane_live (x:=x) (by linarith)) he
+
+theorem frontier_end (hx : 16/7 ≤ x) :
+    IsGreatest (floorValues 2 ![x,9/7,1]) (9*(x-1)/(25*x-16)) := by
+  obtain ⟨hf,he⟩ := floor_plane_high hx
+  rw [← he]
+  exact floor_optimum (by decide) (by decide) (design_plane_live (by linarith)) hf
+
+theorem frontier_empty (hx : 16/7 ≤ x) (hd : 9*(x-1)/(25*x-16) < d) :
+    jointValues 2 ![x,9/7,1] d = ∅ := by
+  apply Set.eq_empty_of_forall_notMem
+  rintro g ⟨w,hw,_,hf⟩
+  exact hd.not_ge ((frontier_end hx).2 ⟨w,hw,hf⟩)
+
+theorem frontier_limits (hx : 16/7 ≤ x) (hd : d ≤ 9*(x-1)/(25*x-16)) :
+    d*x/(x-1) ≤ directionAllocation x ∧ directionAllocation x ≤ 1-16*d/9 := by
+  have hx' : 0 < x := by linarith
+  have ha : 0 < x-1 := by linarith
+  have hb : 0 < 25*x-16 := by linarith
+  constructor
+  · exact le_trans (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hd hx'.le) ha.le)
+      (le_of_eq (by unfold directionAllocation;field_simp))
+  have he : directionAllocation x = 1-16*(9*(x-1)/(25*x-16))/9 := by
+    unfold directionAllocation
+    rw [div_eq_iff hb.ne']
+    rw [sub_mul,div_mul_eq_mul_div,mul_assoc (16:ℝ),div_mul_cancel₀ _ hb.ne']
+    ring
+  linarith only [hd,he]
+
+theorem frontier_clamp (hx : 16/7 ≤ x) (hd : d ≤ 9*(x-1)/(25*x-16)) :
+    (constrainedAllocation x d = traceAllocation x ∧ d ≤ planeFloor x (traceAllocation x)) ∨
+    (frontierParam x (constrainedAllocation x d) ∧
+      planeFloor x (constrainedAllocation x d) = d) := by
+  obtain ⟨h1,h2,h3,h4⟩ := frontier_allocation hx
+  have h5 : 9/(7*x+2) ≤ traceAllocation x := le_max_right _ _
+  have hp : 0 < 9/(7*x+2) := by
+    have : 0 < 7*x+2 := by linarith
+    positivity
+  have hx' : 0 < x := by linarith
+  have ha : 0 < x-1 := by linarith
+  obtain ⟨hl,hu⟩ := frontier_limits hx hd
+  by_cases h : traceAllocation x < d*x/(x-1)
+  · have hv : constrainedAllocation x d = d*x/(x-1) := by
+      rw [constrainedAllocation,max_eq_right h.le,min_eq_left (hl.trans hu)]
+    right
+    rw [hv]
+    have he := (frontier_branch (p:=d*x/(x-1)) hx).1.mpr hl
+    refine ⟨⟨hx,hp.trans_le (h5.trans h.le),hl.trans h4,
+      (frontier_branch hx).2.2.mpr (h5.trans h.le), Or.inl ⟨h1.trans h.le,he⟩⟩,?_⟩
+    rw [planeFloor,min_eq_left he]
+    field_simp
+  rw [constrainedAllocation,max_eq_left (not_lt.mp h)]
+  rcases le_total (traceAllocation x) (1-16*d/9) with hh|hh
+  · left
+    rw [min_eq_left hh]
+    refine ⟨rfl,le_min ?_ (by linarith)⟩
+    rw [div_mul_eq_mul_div,le_div_iff₀ hx']
+    linarith only [(div_le_iff₀ ha).mp (not_lt.mp h)]
+  by_cases hlo : 3/7 ≤ 1-16*d/9
+  · left
+    have he : traceAllocation x ≤ 1-16*d/9 := max_le hlo (h3.trans hu)
+    rw [min_eq_left he]
+    refine ⟨rfl,le_min ?_ (by linarith)⟩
+    rw [div_mul_eq_mul_div,le_div_iff₀ hx']
+    linarith only [(div_le_iff₀ ha).mp (not_lt.mp h)]
+  right
+  rw [min_eq_right hh]
+  have he := (frontier_branch (p:=1-16*d/9) hx).2.1.mpr hu
+  refine ⟨⟨hx,hp.trans_le (h3.trans hu),hh.trans h2,
+    (frontier_branch hx).2.2.mpr (h3.trans hu), Or.inr ⟨le_of_not_ge hlo,he⟩⟩,?_⟩
+  rw [planeFloor,min_eq_right he]
+  ring
+
+/-- Given a prescribed directional gain, maximize the trace guarantee. -/
+theorem frontier_constrained (hx : 16/7 ≤ x) (hd : d ≤ 9*(x-1)/(25*x-16)) :
+    IsGreatest (jointValues 2 ![x,9/7,1] d) (planeTrace (constrainedAllocation x d)) := by
+  rcases frontier_clamp hx hd with ⟨he,hf⟩|⟨hp,he⟩
+  · rw [he]
+    obtain ⟨h1,h2,_,_⟩ := frontier_allocation hx
+    have hp : 0 < traceAllocation x := by linarith
+    have hu : traceAllocation x < 1 := by linarith
+    have hh := (frontier_branch (p:=traceAllocation x) hx).2.2.mpr (le_max_right _ _)
+    refine ⟨⟨planeAxes (traceAllocation x), plane_axes_mass hp hu,
+      plane_axes_protects hx hp hu hh,(plane_axes_floor_iff hx hp hu d).mpr hf⟩,?_⟩
+    rintro _ ⟨w,hw,hg,_⟩
+    exact (frontier_start hx).2 ⟨w,hw,hg⟩
+  have hv := frontier_exact hp
+  rw [he] at hv
+  exact hv
+
+theorem frontier_end_witness (hx : 16/7 ≤ x) :
+    blockMass (planeAxes (directionAllocation x)) = 1 ∧
+      directionSafe (planeAxes (directionAllocation x)) ![x,9/7,1] (9*(x-1)/(25*x-16)) := by
+  have hx' : 0 < x := by linarith
+  obtain ⟨_,_,hl,hu⟩ := frontier_allocation hx
+  have hp := lt_of_lt_of_le (show 0 < 9/(7*x+2) by positivity) hl
+  have hq : directionAllocation x < 1 := by linarith
+  refine ⟨plane_axes_mass hp hq,(plane_axes_floor_iff hx hp hq _).mpr ?_⟩
+  rw [planeFloor,min_eq_left ((frontier_branch hx).1.mpr le_rfl)]
+  have h1 : 0 < x := by linarith
+  have h2 : 0 < 25*x-16 := by linarith
+  unfold directionAllocation
+  exact le_of_eq (by field_simp)
+
+theorem plane_axes_first (hp : 0 < p) :
+    probeMass (planeAxes p) 0 = p := by
+  simp [probeMass,planeAxes,Fin.sum_univ_succ,Real.sq_sqrt hp.le]
+
+theorem frontier_same_mass (hx : 16/7 ≤ x) :
+    commonDesign 2 ![x,9/7,1] ↔ traceAllocation x = directionAllocation x := by
+  have hs := design_plane_live (x:=x) (by linarith)
+  obtain ⟨h1,h2,hl,_⟩ := frontier_allocation hx
+  have hp : 0 < traceAllocation x := by linarith
+  have hu : traceAllocation x < 1 := by linarith
+  have hx' : 0 < x := by linarith
+  have hd : 0 < directionAllocation x := by
+    exact lt_of_lt_of_le (by positivity) hl
+  have ht := (frontier_branch (p:=traceAllocation x) hx).2.2.mpr (le_max_right _ _)
+  have hg := plane_axes_protects hx hp hu ht
+  have hv := plane_axes_mass hp hu
+  obtain ⟨hb,hf⟩ := frontier_end_witness hx
+  constructor
+  · rintro ⟨w,g,d,hw,hg',hd',ha,he⟩
+    obtain ⟨u,v,m,l,z,hm,hp',hg₀,hd₀,_⟩ :=
+      common_levels_optima (n:=2) (by decide) (by decide) hs (Or.inl (by decide))
+    rw [hg'.unique hg₀] at ha
+    rw [hd'.unique hd₀] at he
+    rw [(frontier_start hx).unique hg₀] at hg
+    rw [(frontier_end hx).unique hd₀] at hf
+    rw [← plane_axes_first hp,← plane_axes_first hd,
+      reserve_unique_masses (by decide) (by decide) hs hp' rfl hv hg,
+      ← reserve_unique_masses (by decide) (by decide) hs hp' rfl hw ha,
+      floor_unique_masses (by decide) (by decide) hs hm hw he,
+      ← floor_unique_masses (by decide) (by decide) hs hm hb hf]
+  intro h
+  exact ⟨planeAxes (traceAllocation x),_,_,hv,frontier_start hx,frontier_end hx,hg,h.symm ▸ hf⟩
+
+theorem frontier_coincidence (hx : 16/7 ≤ x) :
+    commonDesign 2 ![x,9/7,1] ↔ x = 16/7 ∨ x = 4 := by
+  rw [frontier_same_mass hx,traceAllocation,directionAllocation]
+  have h1 : 0 < 7*x+2 := by linarith
+  have h2 : 0 < 25*x-16 := by linarith
+  constructor
+  · intro h
+    rcases max_choice (3/7:ℝ) (9/(7*x+2)) with he|he
+    · rw [he,eq_div_iff h2.ne'] at h
+      exact Or.inr (by linarith)
+    rw [he,div_eq_div_iff h1.ne' h2.ne'] at h
+    left
+    have heq : (x-16/7)*(x-1)=0 := by linarith only [h]
+    exact sub_eq_zero.mp ((mul_eq_zero.mp heq).resolve_right (by linarith))
+  rintro (rfl|rfl) <;> norm_num [max_def]
+
+theorem frontier_cost (hp : 0 < p) (hu : p < 1) :
+    1 - planeTrace p / (36/49) = (7*p-3)^2/(9+7*p) := by
+  have hh := sub_pos.mpr hu
+  unfold planeTrace
+  field_simp
+  ring
+
+theorem frontier_examples :
+    IsGreatest (jointValues 2 ![3,9/7,1] (2/7)) (36/49) ∧
+    IsGreatest (jointValues 2 ![3,9/7,1] (18/59)) (216/295) ∧
+    IsGreatest (jointValues 2 ![5,9/7,1] (9/28)) (36/49) ∧
+    IsGreatest (jointValues 2 ![5,9/7,1] (36/109)) (80/109) := by
+  have h1 := frontier_constrained (x:=3) (d:=2/7) (by norm_num) (by norm_num)
+  have h2 := frontier_constrained (x:=3) (d:=18/59) (by norm_num) (by norm_num)
+  have h3 := frontier_constrained (x:=5) (d:=9/28) (by norm_num) (by norm_num)
+  have h4 := frontier_constrained (x:=5) (d:=36/109) (by norm_num) (by norm_num)
+  norm_num [constrainedAllocation,traceAllocation,max_def,min_def,planeTrace] at h1 h2 h3 h4
+  exact ⟨h1,h2,h3,h4⟩
+
+end
+
+/-! ## Joint probe design and the sharp corner count -/
+
+/-- Mixing portions of the channel budgets. Row and column totals are
+both fixed, but the coupling need not be symmetric. -/
+def balancedMix {r : ℕ} (s a ell : Fin r → ℝ) (B : Fin r → Fin r → ℝ) :=
+  (∀ i j, 0 ≤ B i j) ∧ (∀ i, ∑ j, B i j = s i) ∧ (∀ j, ∑ i, B i j = s j) ∧
+  ∀ i, ∑ j, B i j * (a j / s j) = ell i
+
+/-- The constraints on a single observed energy, dual mass, and leverage. -/
+def admissibleRow (d t s a p b : ℝ) :=
+  0 ≤ a ∧ 0 ≤ p ∧ 0 ≤ b ∧ a^2 ≤ b*p ∧ b ≤ t*(s-a) ∧ d*b ≤ a-a^2/s
+
+def mixRow {r : ℕ} (s : Fin r → ℝ) (B : Fin r → Fin r → ℝ) (z : Fin r → ℝ) (i : Fin r) :=
+  ∑ j, B i j * (z j / s j)
+
+def pooled {r : ℕ} (ell z : Fin r → ℝ) :=
+  ∀ i j, ell i < 1 → ell j < 1 → z i / ell i = z j / ell j
+
+section
+
+/-! Redistributing bounded leverages at fixed channel weights.
+
+Write zᵢ = aᵢ / sᵢ, lᵢ = max (ℓᵢ − aᵢ) 0 and hᵢ = max (aᵢ − ℓᵢ) 0.
+Both discrepancies have the same total L. At L = 0 the diagonal coupling works.
+Otherwise, for each deficit i and surplus j, exchange a weight
+mᵢⱼ = (lᵢ hⱼ / L) / (zⱼ − zᵢ). All other ordered transfers are zero.
+Since zᵢ < 1/q < zⱼ, the denominator controls both lᵢ / sᵢ and hⱼ / sⱼ.
+Thus rows and columns of m spend at most their respective weights.
+An index cannot be both a deficit and a surplus. Symmetrize m and put the
+unspent weight on the diagonal. Each change of rate contributes lᵢ hⱼ / L
+at one end and its negative at the other. Summing gives the target ℓ. -/
+
+section Redistribution
+
+theorem balance_exchange {s t l h L u : ℝ} (hs : 0 < s) (ht : 0 < t)
+    (hl : 0 ≤ l) (hh : 0 ≤ h) (hL : 0 < L)
+    (hgap : 0 < l → 0 < h → 0 < u ∧ l ≤ s*u ∧ h ≤ t*u) :
+    0 ≤ (l*h/L)/u ∧ (l*h/L)/u ≤ s*h/L ∧ (l*h/L)/u ≤ t*l/L ∧
+      (l*h/L)/u * u = l*h/L := by
+  rcases hl.eq_or_lt with h0|hl'
+  · rw [← h0]
+    simp [div_nonneg (mul_nonneg hs.le hh) hL.le]
+  rcases hh.eq_or_lt with h0|hh'
+  · rw [← h0]
+    simp [div_nonneg (mul_nonneg ht.le hl) hL.le]
+  obtain ⟨hu,hlb,hhb⟩ := hgap hl' hh'
+  refine ⟨by positivity,(div_le_iff₀ hu).mpr ?_,(div_le_iff₀ hu).mpr ?_,div_mul_cancel₀ _ hu.ne'⟩
+  · calc
+      l*h/L ≤ (s*u)*h/L := div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hlb hh) hL.le
+      _ = s*h/L*u := by ring
+  · calc
+      l*h/L ≤ l*(t*u)/L := div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hhb hl) hL.le
+      _ = t*l/L*u := by ring
+
+theorem balance_redistribute {r : ℕ} {s a ell l h : Fin r → ℝ} {L : ℝ}
+    (hs : ∀ i, 0 < s i) (hl : ∀ i, 0 ≤ l i) (hh : ∀ i, 0 ≤ h i)
+    (hd : ∀ i, l i - h i = ell i - a i) (hz : ∀ i, l i = 0 ∨ h i = 0)
+    (hsl : ∑ i, l i = L) (hsh : ∑ i, h i = L) (hL : 0 < L)
+    (hgap : ∀ i j, 0 < l i → 0 < h j →
+      0 < a j / s j - a i / s i ∧
+      l i ≤ s i * (a j / s j - a i / s i) ∧
+      h j ≤ s j * (a j / s j - a i / s i)) :
+    ∃ B, balancedMix s a ell B := by
+  let z i := a i / s i
+  let m i j := (l i * h j / L) / (z j - z i)
+  have hm (i j : Fin r) :
+      0 ≤ m i j ∧ m i j ≤ s i * h j / L ∧ m i j ≤ s j * l i / L ∧
+      m i j * (z j - z i) = l i * h j / L :=
+    balance_exchange (hs i) (hs j) (hl i) (hh j) hL (hgap i j)
+  let w i j := m i j + m j i
+  have hw (i : Fin r) : ∑ j, w i j ≤ s i := by
+    rcases hz i with hi|hi
+    · calc
+        ∑ j, w i j = ∑ j, m j i := by simp [w,m,hi]
+        _ ≤ ∑ j, s i * l j / L := Finset.sum_le_sum fun j _ => (hm j i).2.2.1
+        _ = s i := by rw [← Finset.sum_div,← Finset.mul_sum,hsl,mul_div_cancel_right₀ _ hL.ne']
+    · calc
+        ∑ j, w i j = ∑ j, m i j := by simp [w,m,hi]
+        _ ≤ ∑ j, s i * h j / L := Finset.sum_le_sum fun j _ => (hm i j).2.1
+        _ = s i := by rw [← Finset.sum_div,← Finset.mul_sum,hsh,mul_div_cancel_right₀ _ hL.ne']
+  let B i j := w i j + if j = i then s i - ∑ k, w i k else 0
+  have hsym (i j : Fin r) : B i j = B j i := by
+    by_cases hij : i = j
+    · subst j
+      rfl
+    simp [B,w,hij,Ne.symm hij,add_comm]
+  have hrow (i : Fin r) : ∑ j, B i j = s i := by
+    simp [B,Finset.sum_add_distrib]
+  refine ⟨B,?_,hrow,?_,?_⟩
+  · intro i j
+    exact add_nonneg (add_nonneg (hm i j).1 (hm j i).1)
+      (ite_nonneg (sub_nonneg.mpr (hw i)) le_rfl)
+  · intro j
+    exact (Finset.sum_congr rfl (fun i _ => hsym i j)).trans (hrow j)
+  · intro i
+    have heach (j : Fin r) :
+        B i j * z j = B i j * z i + l i * h j / L - l j * h i / L := by
+      by_cases hij : j = i
+      · subst j
+        ring
+      simp only [B,w,ite_eq_right hij,add_zero]
+      linear_combination (hm i j).2.2.2 - (hm j i).2.2.2
+    change ∑ j, B i j * z j = ell i
+    rw [Finset.sum_congr rfl (fun j _ => heach j),Finset.sum_sub_distrib,Finset.sum_add_distrib,
+      ← Finset.sum_mul,hrow i,← Finset.sum_div,← Finset.mul_sum,hsh,
+      ← Finset.sum_div,← Finset.sum_mul,hsl,mul_div_cancel_right₀ _ hL.ne',
+      mul_div_cancel_left₀ _ hL.ne']
+    have hz' : s i * z i = a i := by
+      dsimp [z]
+      field_simp [(hs i).ne']
+    linarith only [hd i,hz']
+
+theorem balance_exists {n r : ℕ} {s a ell : Fin r → ℝ} {q : ℝ}
+    (hs : ∀ j, 1 ≤ s j) (ha : ∀ j, 0 ≤ a j ∧ a j ≤ 1)
+    (he : ∑ j, a j = (n:ℝ)) (hl : floorLevel n s ell q) :
+    ∃ B, balancedMix s a ell B := by
+  let l i := max (ell i - a i) 0
+  let h i := max (a i - ell i) 0
+  have hsp (i : Fin r) := zero_lt_one.trans_le (hs i)
+  have hlp (i : Fin r) : 0 ≤ l i := le_max_right _ _
+  have hhp (i : Fin r) : 0 ≤ h i := le_max_right _ _
+  have hd (i : Fin r) : l i - h i = ell i - a i ∧ (l i = 0 ∨ h i = 0) := by
+    rcases le_total (a i) (ell i) with ha'|ha'
+    · simp [l,h,max_eq_left (sub_nonneg.mpr ha'),max_eq_right (sub_nonpos.mpr ha')]
+    simp [l,h,max_eq_right (sub_nonpos.mpr ha'),max_eq_left (sub_nonneg.mpr ha')]
+  have ht : ∑ i, l i = ∑ i, h i := by
+    rw [← sub_eq_zero,← Finset.sum_sub_distrib,Finset.sum_congr rfl (fun i _ => (hd i).1),
+      Finset.sum_sub_distrib,he,hl.2.1,sub_self]
+  rcases (Finset.sum_nonneg (s:=Finset.univ) (fun i _ => hlp i)).eq_or_lt with h0|hL
+  · have hid (i : Fin r) : a i = ell i := by
+      have hl0 := Finset.single_le_sum (f:=l) (fun j _ => hlp j) (Finset.mem_univ i)
+      have hh0 := Finset.single_le_sum (f:=h) (fun j _ => hhp j) (Finset.mem_univ i)
+      linarith only [hl0,hh0,hlp i,hhp i,ht,h0,(hd i).1]
+    refine ⟨fun i j => if j = i then s i else 0,?_,?_,?_,?_⟩
+    · intro i j
+      exact ite_nonneg (hsp i).le le_rfl
+    · intro i
+      simp
+    · intro j
+      simp
+    · intro i
+      simp [ite_mul]
+      rw [← hid i]
+      field_simp [(hsp i).ne']
+  refine balance_redistribute hsp hlp hhp (fun i => (hd i).1) (fun i => (hd i).2)
+    rfl ht.symm hL ?_
+  intro i j hi hj
+  have ha' : a i < ell i := by
+    by_contra! hn
+    simp [l,max_eq_right (sub_nonpos.mpr hn)] at hi
+  have hb' : ell j < a j := by
+    by_contra! hn
+    simp [h,max_eq_right (sub_nonpos.mpr hn)] at hj
+  have hui : ell i ≤ s i * (1/q) := by
+    rw [hl.2.2 i,← mul_div_assoc,mul_one]
+    exact min_le_right _ _
+  have huj : ell j = s j * (1/q) := by
+    rw [← mul_div_assoc,mul_one]
+    rcases le_total (s j / q) 1 with hc|hc
+    · exact (hl.2.2 j).trans (min_eq_right hc)
+    rw [hl.2.2 j,min_eq_left hc] at hb'
+    exact False.elim ((ha j).2.not_gt hb')
+  have hz (k : Fin r) : s k * (a k / s k) = a k := by field_simp [(hsp k).ne']
+  have hiq : a i / s i < 1 / q := by
+    rw [← mul_lt_mul_iff_right₀ (hsp i),hz i]
+    exact ha'.trans_le hui
+  have hjq : 1 / q < a j / s j := by
+    rw [← mul_lt_mul_iff_right₀ (hsp j),hz j,← huj]
+    exact hb'
+  refine ⟨sub_pos.mpr (hiq.trans hjq),?_,?_⟩
+  · dsimp [l]
+    rw [max_eq_left (sub_nonneg.mpr ha'.le),mul_sub,hz i]
+    exact sub_le_sub (hui.trans (mul_le_mul_of_nonneg_left hjq.le (hsp i).le)) le_rfl
+  · dsimp [h]
+    rw [max_eq_left (sub_nonneg.mpr hb'.le),mul_sub,hz j,huj]
+    exact sub_le_sub le_rfl (mul_le_mul_of_nonneg_left hiq.le (hsp j).le)
+
+end Redistribution
+
+end
+
+section
+/-! Preservation of the joint trace and directional constraints under mixing. -/
+
+/-- Column balance preserves each total, even for a nonsymmetric coupling. -/
+theorem mix_total {r : ℕ} {s a ell : Fin r → ℝ} {B : Fin r → Fin r → ℝ}
+    (hs : ∀ j, 1 ≤ s j) (h : balancedMix s a ell B) (z : Fin r → ℝ) :
+    ∑ i, mixRow s B z i = ∑ j, z j := by
+  unfold mixRow
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl ?_
+  intro j _
+  rw [← Finset.sum_mul, h.2.2.1 j, ← mul_div_assoc, mul_comm]
+  exact mul_div_cancel_right₀ _ (zero_lt_one.trans_le (hs j)).ne'
+
+/-- Cauchy–Schwarz for nonnegative combinations of two-by-two moments.
+The argument allows vanishing weights and singular moments. -/
+theorem mix_moment_bound {r : ℕ} {w a b p : Fin r → ℝ}
+    (hw : ∀ j, 0 ≤ w j) (ha : ∀ j, 0 ≤ a j)
+    (hb : ∀ j, 0 ≤ b j) (hp : ∀ j, 0 ≤ p j) (hc : ∀ j, a j ^ 2 ≤ b j * p j) :
+    (∑ j, w j * a j) ^ 2 ≤ (∑ j, w j * b j) * (∑ j, w j * p j) := by
+  have hb' (j : Fin r) := mul_nonneg (hw j) (hb j)
+  have hp' (j : Fin r) := mul_nonneg (hw j) (hp j)
+  have hle : (∑ j, w j * a j) ≤
+      ∑ j, Real.sqrt (w j * b j) * Real.sqrt (w j * p j) := by
+    refine Finset.sum_le_sum fun j _ => le_of_sq_le_sq ?_
+      (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
+    rw [mul_pow, mul_pow, Real.sq_sqrt (hb' j), Real.sq_sqrt (hp' j)]
+    exact (mul_le_mul_of_nonneg_left (hc j) (sq_nonneg (w j))).trans_eq (by ring)
+  have hcs := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ
+    (fun j => Real.sqrt (w j * b j)) (fun j => Real.sqrt (w j * p j))
+  simp only [fun j => Real.sq_sqrt (hb' j), fun j => Real.sq_sqrt (hp' j)] at hcs
+  exact (pow_le_pow_left₀ (Finset.sum_nonneg fun j _ => mul_nonneg (hw j) (ha j))
+    hle 2).trans hcs
+
+/-- The same mixture controls the inverse trace and the minimum squared gain.
+For the latter, apply the moment bound to the pair of quantities
+`s` and `a² / s` to account for the quadratic loss of leverage. -/
+theorem mix_admissible {r : ℕ} {s a p b ell : Fin r → ℝ} {B : Fin r → Fin r → ℝ}
+    {d t : ℝ} (hs : ∀ j, 1 ≤ s j) (h : balancedMix s a ell B)
+    (hv : ∀ j, admissibleRow d t (s j) (a j) (p j) (b j)) (i : Fin r) :
+    admissibleRow d t (s i) (ell i) (mixRow s B p i) (mixRow s B b i) := by
+  let w (j : Fin r) := B i j / s j
+  have hs' (j : Fin r) := zero_lt_one.trans_le (hs j)
+  have hw (j : Fin r) : 0 ≤ w j := div_nonneg (h.1 i j) (hs' j).le
+  have ha (j : Fin r) := (hv j).1
+  have hp (j : Fin r) := (hv j).2.1
+  have hb (j : Fin r) := (hv j).2.2.1
+  have hmix (z : Fin r → ℝ) : mixRow s B z i = ∑ j, w j * z j := by
+    unfold mixRow
+    refine Finset.sum_congr rfl fun j _ => ?_
+    unfold w
+    rw [div_mul_eq_mul_div, mul_div_assoc]
+  have hbudget : ∑ j, w j * s j = s i := by
+    refine Eq.trans (Finset.sum_congr rfl ?_) (h.2.1 i)
+    exact fun j _ => div_mul_cancel₀ _ (hs' j).ne'
+  have hlev : ∑ j, w j * a j = ell i := (hmix a).symm.trans (h.2.2.2 i)
+  rw [hmix p, hmix b, ← hlev, ← hbudget]
+  refine ⟨Finset.sum_nonneg fun j _ => mul_nonneg (hw j) (ha j),
+    Finset.sum_nonneg fun j _ => mul_nonneg (hw j) (hp j),
+    Finset.sum_nonneg fun j _ => mul_nonneg (hw j) (hb j),
+    mix_moment_bound hw ha hb hp (fun j => (hv j).2.2.2.1), ?_, ?_⟩
+  · rw [← Finset.sum_sub_distrib, Finset.mul_sum]
+    refine Finset.sum_le_sum fun j _ => ?_
+    exact (mul_le_mul_of_nonneg_left (hv j).2.2.2.2.1 (hw j)).trans_eq (by ring)
+  · have hsum : 0 < ∑ j, w j * s j := hbudget.symm ▸ hs' i
+    have hquad : (∑ j, w j * a j) ^ 2 / (∑ j, w j * s j) ≤
+        ∑ j, w j * (a j ^ 2 / s j) := by
+      rw [div_le_iff₀ hsum, mul_comm]
+      refine mix_moment_bound hw ha (fun j => (hs' j).le)
+        (fun j => div_nonneg (sq_nonneg _) (hs' j).le) ?_
+      intro j
+      rw [← mul_div_assoc, mul_comm, mul_div_cancel_right₀ _ (hs' j).ne']
+    calc
+      d * (∑ j, w j * b j) = ∑ j, w j * (d * b j) := by
+        rw [Finset.mul_sum]
+        exact Finset.sum_congr rfl fun j _ => mul_left_comm _ _ _
+      _ ≤ ∑ j, w j * (a j - a j ^ 2 / s j) :=
+        Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_left (hv j).2.2.2.2.2 (hw j)
+      _ = (∑ j, w j * a j) - ∑ j, w j * (a j ^ 2 / s j) := by
+        simp only [mul_sub, Finset.sum_sub_distrib]
+      _ ≤ _ := sub_le_sub_left hquad _
+
+end
+
+section
+/-! A fixed coupling for the rows below the leverage cap.
+
+Keep each saturated row on the diagonal. On the other indices normalize
+their capacities by their sum, and give every row this common distribution.
+Symmetry gives the column totals. Because ℓⱼ / sⱼ = 1 / q throughout this
+pool, mixing fixes ℓ and makes every other output proportional to ℓ there.
+The total capacity is used as a divisor only on nonempty rows. -/
+
+theorem pool_exists {n r : ℕ} {s ell : Fin r → ℝ} {q : ℝ}
+    (hs : ∀ i, 1 ≤ s i) (hl : floorLevel n s ell q) :
+    ∃ B, balancedMix s ell ell B ∧ ∀ z, pooled ell (mixRow s B z) := by
+  have hsp (i) : 0 < s i := lt_of_lt_of_le zero_lt_one (hs i)
+  have hfree (i) (hi : ell i < 1) : ell i = s i / q := by
+    rw [hl.2.2 i] at hi ⊢
+    exact min_eq_right ((min_lt_iff.mp hi).resolve_left (lt_irrefl _)).le
+  let t (i : Fin r) := if ell i < 1 then s i else 0
+  let T := ∑ i, t i
+  have ht (i) : 0 ≤ t i := by
+    dsimp [t]
+    split
+    · exact (hsp i).le
+    · exact le_rfl
+  have hT : 0 ≤ T := Finset.sum_nonneg (fun i _ => ht i)
+  have hTp (i) (hi : ell i < 1) : 0 < T := by
+    have hti : 0 < t i := by simpa [t, hi] using hsp i
+    exact hti.trans_le (Finset.single_le_sum (fun j _ => ht j) (Finset.mem_univ i))
+  let B (i j : Fin r) := t i * (t j / T) + if j = i then s i - t i else 0
+  have hsym (i j) : B i j = B j i := by
+    by_cases he : i = j
+    · rw [he]
+    simp only [B, ite_eq_right he, ite_eq_right (Ne.symm he), add_zero]
+    ring
+  have hactive (i) (hi : ell i < 1) (j) : B i j = s i * (t j / T) := by
+    have hti : t i = s i := ite_eq_left hi
+    simp [B, hti]
+  have hfixed (i) (hi : ¬ell i < 1) (j) : B i j = if j = i then s i else 0 := by
+    have hti : t i = 0 := ite_eq_right hi
+    simp [B, hti]
+  have hrow (i) : ∑ j, B i j = s i := by
+    by_cases hi : ell i < 1
+    · simp only [hactive i hi, ← Finset.mul_sum, ← Finset.sum_div]
+      change s i * (T / T) = _
+      rw [div_self (hTp i hi).ne', mul_one]
+    · simp [hfixed i hi]
+  refine ⟨B, ⟨?_, hrow, ?_, ?_⟩, ?_⟩
+  · intro i j
+    by_cases hi : ell i < 1
+    · rw [hactive i hi]
+      exact mul_nonneg (hsp i).le (div_nonneg (ht j) hT)
+    · rw [hfixed i hi]
+      split
+      · exact (hsp i).le
+      · exact le_rfl
+  · intro j
+    exact (Finset.sum_congr rfl (fun i _ => hsym i j)).trans (hrow j)
+  · intro i
+    by_cases hi : ell i < 1
+    · calc
+        ∑ j, B i j * (ell j / s j) = ∑ j, B i j * (1 / q) := by
+          refine Finset.sum_congr rfl (fun j _ => ?_)
+          by_cases hj : ell j < 1
+          · rw [hfree j hj, div_right_comm, div_self (hsp j).ne']
+          · rw [hactive i hi]
+            simp [t, hj]
+        _ = ell i := by rw [← Finset.sum_mul, hrow, hfree i hi, mul_one_div]
+    · simp [hfixed i hi, ite_mul, mul_div_cancel₀ _ (hsp i).ne']
+  · intro z
+    let c := ∑ k, (t k / T) * (z k / s k)
+    have ratio (i) (hi : ell i < 1) : mixRow s B z i / ell i = c * q := by
+      have hi' : mixRow s B z i = s i * c := by
+        simp only [mixRow, hactive i hi, mul_assoc, c, Finset.mul_sum]
+      rw [hi', hfree i hi, div_div_eq_mul_div, mul_assoc, mul_div_cancel_left₀ _ (hsp i).ne']
+    exact fun i j hi hj => (ratio i hi).trans (ratio j hj).symm
+
+end
+
+section
+
+/-! Realization of joint guarantees at arbitrary positive squared scales.
+
+Choose a Parseval frame v with masses ℓ, and put wⱼ = √xⱼ vⱼ. The mass of
+the block is ∑ ℓⱼ xⱼ. Differently scaled rows are orthogonal because the
+scales agree on all rows of mass below one. Each vⱼ is an eigenvector of
+the moment map with eigenvalue xⱼ. Consequently its scaled row has leverage
+ℓⱼ and squared dual length ℓⱼ / xⱼ. Summing the latter gives the inverse
+trace required by the single-loss criterion. For the direction guarantee,
+xⱼ ≥ d sⱼ / (sⱼ − ℓⱼ) compares the squared samples term by term to those
+of the floor frame. Each single loss preserves that comparison. The d = 0
+case follows directly from the nonnegativity of sums of squares. -/
+
+section ScaleDesign
+
+variable {n r : ℕ} {v : Fin r → Fin n → ℝ} {H : Fin n → Fin n → ℝ}
+variable {s ell x : Fin r → ℝ} {q g d : ℝ}
+
+def scaleProbe (v : Fin r → Fin n → ℝ) (x : Fin r → ℝ) (j : Fin r) (i : Fin n) :=
+  Real.sqrt (x j) * v j i
+
+theorem scale_sample (v : Fin r → Fin n → ℝ) (x : Fin r → ℝ) (z : Fin n → ℝ) (j : Fin r) :
+    momentSamples (scaleProbe v x) z j = Real.sqrt (x j) * momentSamples v z j := by
+  change (∑ k, z k * scaleProbe v x j k) = _ * (∑ k, z k * v j k)
+  simp_rw [scaleProbe,mul_left_comm (z _) (Real.sqrt _),← Finset.mul_sum]
+
+theorem scale_mass (hx : ∀ j, 0 < x j) (hm : ∀ j, probeMass v j = ell j) (j : Fin r) :
+    probeMass (scaleProbe v x) j = ell j * x j := by
+  simp only [probeMass,scaleProbe,mul_pow,Real.sq_sqrt (hx j).le,← Finset.mul_sum]
+  exact (congrArg ((x j) * ·) (hm j)).trans (mul_comm _ _)
+
+theorem scale_spans (hx : ∀ j, 0 < x j)
+    (hv : ∀ i k, momentEntry v i k = testEye n i k) :
+    Function.Injective (momentSamples (scaleProbe v x)) := by
+  have hinj := moment_inverse_injective (frame_identity_inverse hv)
+  refine (injective_iff_map_eq_zero _).mpr fun z hz => ?_
+  apply hinj
+  rw [map_zero]
+  funext j
+  have hj : momentSamples (scaleProbe v x) z j = 0 := congrFun hz j
+  rw [scale_sample] at hj
+  exact (mul_eq_zero.mp hj).resolve_left (Real.sqrt_pos.mpr (hx j)).ne'
+
+theorem scale_orthogonal (hℓ : ∀ j, ell j ≤ 1)
+    (hp : ∀ i j, ell i < 1 → ell j < 1 → x i = x j)
+    (hv : ∀ i k, momentEntry v i k = testEye n i k) (hm : ∀ j, probeMass v j = ell j)
+    {j k : Fin r} (hne : x j ≠ x k) : momentSamples v (v j) k = 0 := by
+  have hjk : j ≠ k := fun e => hne (congrArg x e)
+  rcases (hℓ j).eq_or_lt with hj|hj
+  · exact frame_unit_orthogonal hv ((hm j).trans hj) hjk
+  have hk := (hℓ k).eq_or_lt.resolve_right (fun h => hne (hp j k hj h))
+  change ∑ i, v j i * v k i = 0
+  simpa only [mul_comm] using frame_unit_orthogonal hv ((hm k).trans hk) hjk.symm
+
+theorem scale_action (hℓ : ∀ j, ell j ≤ 1) (hx : ∀ j, 0 < x j)
+    (hp : ∀ i j, ell i < 1 → ell j < 1 → x i = x j)
+    (hv : ∀ i k, momentEntry v i k = testEye n i k) (hm : ∀ j, probeMass v j = ell j)
+    (j : Fin r) :
+    momentMap (scaleProbe v x) (v j) = x j • v j := by
+  have hr (k : Fin r) (i : Fin n) :
+      momentSamples (scaleProbe v x) (v j) k * scaleProbe v x k i =
+      x j * (momentSamples v (v j) k * v k i) := by
+    rw [scale_sample]
+    by_cases he : x j = x k
+    · rw [scaleProbe,he]
+      linear_combination (momentSamples v (v j) k * v k i) * Real.sq_sqrt (hx k).le
+    · simp [scale_orthogonal hℓ hp hv hm he]
+  funext i
+  rw [moment_action]
+  simp_rw [hr,← Finset.mul_sum,← moment_action]
+  change _ * ∑ k, v j k * momentEntry v k i = _ * v j i
+  simp [hv,testEye,mul_ite]
+
+theorem scale_dual (hℓ : ∀ j, ell j ≤ 1) (hx : ∀ j, 0 < x j)
+    (hp : ∀ i j, ell i < 1 → ell j < 1 → x i = x j)
+    (hv : ∀ i k, momentEntry v i k = testEye n i k) (hm : ∀ j, probeMass v j = ell j)
+    (hH : momentInverse (scaleProbe v x) H) (j : Fin r) :
+    dualProbe (scaleProbe v x) H j = (1 / x j) • scaleProbe v x j := by
+  apply moment_map_injective (moment_inverse_injective hH)
+  rw [attenuation_dual hH,map_smul]
+  have he : scaleProbe v x j = Real.sqrt (x j) • v j := rfl
+  rw [he,map_smul,scale_action hℓ hx hp hv hm]
+  ext i
+  simp only [Pi.smul_apply,smul_eq_mul]
+  field_simp [(hx j).ne']
+
+theorem scale_statistics (hℓ : ∀ j, ell j ≤ 1) (hx : ∀ j, 0 < x j)
+    (hp : ∀ i j, ell i < 1 → ell j < 1 → x i = x j)
+    (hv : ∀ i k, momentEntry v i k = testEye n i k) (hm : ∀ j, probeMass v j = ell j)
+    (hH : momentInverse (scaleProbe v x) H) (j : Fin r) :
+    leverage (scaleProbe v x) H j = ell j ∧
+    dualMass (scaleProbe v x) H j = ell j / x j := by
+  have he := scale_dual hℓ hx hp hv hm hH j
+  have hh := scale_mass hx hm j
+  constructor
+  · unfold leverage
+    rw [he,map_smul,Pi.smul_apply,smul_eq_mul]
+    have hj : momentSamples (scaleProbe v x) (scaleProbe v x j) j =
+        probeMass (scaleProbe v x) j := by simp [momentSamples,probeMass,sq]
+    rw [hj,hh]
+    field_simp [(hx j).ne']
+  · unfold dualMass
+    simp_rw [he,Pi.smul_apply,smul_eq_mul,mul_pow,← Finset.mul_sum]
+    unfold probeMass at hh
+    rw [hh]
+    field_simp [(hx j).ne']
+
+theorem scale_monotone {w u : Fin r → Fin n → ℝ} {z : Fin n → ℝ}
+    (h : ∀ i, (momentSamples u z i)^2 ≤ (momentSamples w z i)^2) (j : Fin r) (t : ℝ) :
+    samplePower (attenuate u j t) z ≤ samplePower (attenuate w j t) z := by
+  have he (p : Fin r → Fin n → ℝ) : momentSamples (attenuate p j t) z j =
+      Real.sqrt (1 - 1/t) * momentSamples p z j := by
+    change (∑ k, z k * attenuate p j t j k) = _ * (∑ k, z k * p j k)
+    simp_rw [attenuate,ite_true,mul_left_comm (z _) (Real.sqrt _),← Finset.mul_sum]
+  unfold samplePower vectorMass
+  apply Finset.sum_le_sum
+  intro k _
+  by_cases hk : k = j
+  · subst k
+    rw [he,he,mul_pow,mul_pow]
+    exact mul_le_mul_of_nonneg_left (h j) (sq_nonneg _)
+  · simpa only [momentSamples,LinearMap.coe_mk,AddHom.coe_mk,attenuate,ite_eq_right hk] using h k
+
+theorem scale_safe (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q)
+    (hd : 0 ≤ d) (hx : ∀ j, 0 < x j)
+    (hf : ∀ j, d * s j / (s j - ell j) ≤ x j)
+    (hv : ∀ i k, momentEntry v i k = testEye n i k) (hm : ∀ j, probeMass v j = ell j) :
+    directionSafe (scaleProbe v x) s d := by
+  intro j z
+  rcases hd.eq_or_lt with h0|hpos
+  · rw [← h0,zero_mul]
+    unfold samplePower vectorMass
+    exact Finset.sum_nonneg fun _ _ => sq_nonneg _
+  refine (floor_frame_safe hs hl hv hm hpos j z).trans (scale_monotone ?_ j (s j))
+  intro k
+  rw [floor_frame_sample hs hl hpos,scale_sample,mul_pow,Real.sq_sqrt (hx k).le]
+  exact mul_le_mul_of_nonneg_right (hf k) (sq_nonneg _)
+
+theorem scale_protects (hn : 0 < n) (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q)
+    (hg : 0 < g) (hx : ∀ j, 0 < x j)
+    (hp : ∀ i j, ell i < 1 → ell j < 1 → x i = x j)
+    (hc : ∀ j, ell j / x j ≤ ((n:ℝ)^2/g - ∑ i, ell i / x i) * (s j - ell j))
+    (hv : ∀ i k, momentEntry v i k = testEye n i k) (hm : ∀ j, probeMass v j = ell j) :
+    protects (scaleProbe v x) s g := by
+  obtain ⟨H,hH⟩ := moment_exists_inverse (scale_spans hx hv)
+  have he := scale_statistics (fun j => (floor_basic hs hl j).1.2) hx hp hv hm hH
+  have ht : momentTrace H = ∑ i, ell i / x i :=
+    (attenuation_sum_dual hH).symm.trans (Finset.sum_congr rfl fun i _ => (he i).2)
+  apply (attenuation_criterion hn hH hs hg).mpr
+  intro j
+  rw [ht,(he j).1,(he j).2]
+  exact hc j
+
+theorem scale_sufficient (hn : 0 < n) (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q)
+    (hg : 0 < g) (hd : 0 ≤ d) (hx : ∀ j, 0 < x j)
+    (hp : ∀ i j, ell i < 1 → ell j < 1 → x i = x j) (hm : ∑ j, ell j * x j = 1)
+    (hf : ∀ j, d * s j / (s j - ell j) ≤ x j)
+    (hc : ∀ j, ell j / x j ≤ ((n:ℝ)^2/g - ∑ i, ell i / x i) * (s j - ell j)) :
+    ∃ w : Fin r → Fin n → ℝ, blockMass w = 1 ∧ protects w s g ∧ directionSafe w s d := by
+  obtain ⟨v,hv,hvℓ⟩ := frame_realization ell
+    (fun j => ⟨(floor_basic hs hl j).1.1.le,(floor_basic hs hl j).1.2⟩) hl.2.1
+  refine ⟨scaleProbe v x,?_,scale_protects hn hs hl hg hx hp hc hv hvℓ,
+    scale_safe hs hl hd hx hf hv hvℓ⟩
+  change ∑ j, probeMass (scaleProbe v x) j = 1
+  exact (Finset.sum_congr rfl fun j _ => scale_mass hx hvℓ j).trans hm
+
+end ScaleDesign
+
+end
+
+section
+variable {n r : ℕ} {s ell x : Fin r → ℝ} {q g d : ℝ}
+
+/-- A single allocation over the clipped Parseval lengths. -/
+def jointProfile (n : ℕ) (s ell x : Fin r → ℝ) (g d : ℝ) :=
+  (∀ i, 0 < x i) ∧
+  (∀ i j, ell i < 1 → ell j < 1 → x i = x j) ∧
+  (∑ i, ell i * x i) = 1 ∧
+  (∀ i, ell i / x i ≤ ((n:ℝ)^2/g - ∑ j, ell j / x j) * (s i - ell i)) ∧
+  (∀ i, d * s i / (s i - ell i) ≤ x i)
+
+theorem joint_row {w : Fin r → Fin n → ℝ} {H : Fin n → Fin n → ℝ}
+    (hn : 0 < n) (hs : ∀ j, 1 ≤ s j) (hg : 0 < g)
+    (hH : momentInverse w H) (hp : protects w s g) (hw : directionSafe w s d)
+    (j : Fin r) :
+    admissibleRow d ((n:ℝ)^2/g - momentTrace H) (s j) (leverage w H j)
+      (probeMass w j) (dualMass w H j) := by
+  have hv := hw j (dualProbe w H j)
+  rw [sample_loss _ _ _ (hs j)] at hv
+  have he : samplePower w (dualProbe w H j) = leverage w H j := attenuation_leverage_eq hH j
+  rw [he] at hv
+  refine ⟨?_, Finset.sum_nonneg fun _ _ => sq_nonneg _,
+    Finset.sum_nonneg fun _ _ => sq_nonneg _,floor_cauchy w H j,
+    (attenuation_criterion hn hH hs hg).mp hp j,hv⟩
+  rw [← he]
+  unfold samplePower vectorMass
+  exact Finset.sum_nonneg fun _ _ => sq_nonneg _
+
+theorem joint_rescale {z a p b t : ℝ} (hd : 0 ≤ d) (ha : 0 < a)
+    (hz : a < z) (h : admissibleRow d t z a p b) :
+    0 < p/a ∧ a / (p/a) ≤ b ∧ d*z/(z-a) ≤ p/a := by
+  obtain ⟨_,hp,hb,hc,_,he⟩ := h
+  have hp' := pos_of_mul_pos_right ((sq_pos_of_pos ha).trans_le hc) hb
+  have hx := div_pos hp' ha
+  have h₁ : a / (p/a) ≤ b := by
+    rw [div_le_iff₀ hx,← mul_div_assoc,le_div_iff₀ ha,← sq]
+    exact hc
+  refine ⟨hx,h₁,?_⟩
+  have hz' := ha.trans hz
+  have h₂ := (mul_le_mul_of_nonneg_left h₁ hd).trans he
+  rw [← mul_div_assoc,div_le_iff₀ hx] at h₂
+  rw [div_le_iff₀ (sub_pos.mpr hz)]
+  apply le_of_mul_le_mul_left _ ha
+  calc
+    a * (d*z) = d*a*z := by ring
+    _ ≤ (a - a^2/z) * (p/a) * z := mul_le_mul_of_nonneg_right h₂ hz'.le
+    _ = a * (p/a * (z-a)) := by field_simp
+
+theorem joint_necessary (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j)
+    (hl : floorLevel n s ell q) (hg : 0 < g) (hd : 0 ≤ d)
+    (h : g ∈ jointValues n s d) : ∃ x, jointProfile n s ell x g d := by
+  obtain ⟨w, hw, hp, he⟩ := h
+  obtain ⟨H,hH⟩ := moment_exists_inverse (attenuation_injective hr hg hp)
+  have hv := joint_row hn hs hg hH hp he
+  obtain ⟨B,hB⟩ := balance_exists hs
+    (fun j => ⟨(hv j).1,attenuation_leverage hH j⟩) (attenuation_sum_leverage hH) hl
+  obtain ⟨C,hC,hpool⟩ := pool_exists hs hl
+  let p := mixRow s C (mixRow s B (probeMass w))
+  let b := mixRow s C (mixRow s B (dualMass w H))
+  have hm : ∑ j, p j = 1 := by
+    unfold p
+    rw [mix_total hs hC,mix_total hs hB]
+    exact hw
+  have ht : ∑ j, b j = momentTrace H := by
+    unfold b
+    rw [mix_total hs hC,mix_total hs hB,attenuation_sum_dual hH]
+  have hc : ∀ j, admissibleRow d ((n:ℝ)^2/g-momentTrace H) (s j) (ell j) (p j) (b j) :=
+    mix_admissible hs hC (mix_admissible hs hB hv)
+  have hi (j : Fin r) := joint_rescale hd (floor_basic hs hl j).1.1
+    (floor_basic hs hl j).2.1 (hc j)
+  refine ⟨fun j => p j / ell j, fun j => (hi j).1,
+    hpool (mixRow s B (probeMass w)),?_,?_,fun j => (hi j).2.2⟩
+  · refine Eq.trans (Finset.sum_congr rfl fun i _ => ?_) hm
+    exact mul_div_cancel₀ _ (floor_basic hs hl i).1.1.ne'
+  · intro j
+    have hu := (Finset.sum_le_sum (s := Finset.univ) fun i _ => (hi i).2.1).trans_eq ht
+    exact (hi j).2.1.trans ((hc j).2.2.2.2.1.trans
+      (mul_le_mul_of_nonneg_right (sub_le_sub_left hu _) (sub_nonneg.mpr (floor_basic hs hl j).2.1.le)))
+
+theorem joint_profile_iff (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j)
+    (hl : floorLevel n s ell q) (hg : 0 < g) (hd : 0 ≤ d) :
+    g ∈ jointValues n s d ↔ ∃ x, jointProfile n s ell x g d := by
+  refine ⟨joint_necessary hn hr hs hl hg hd,?_⟩
+  rintro ⟨x,hx,hp,hm,hc,hf⟩
+  exact scale_sufficient hn hs hl hg hd hx hp hm hf hc
+
+end
+
+section
+/-! A supporting multiplier and an explicit remainder for the scalar minimization. -/
+
+def scalarBudget {r : ℕ} (ell h x : Fin r → ℝ) (d t : ℝ) :=
+  (∀ i, 0 < x i) ∧ (∑ i, ell i * x i) = 1 ∧
+  (∀ i, d * (1 + h i) ≤ x i) ∧ (∀ i, h i / x i ≤ t)
+
+def scalarPrice {r : ℕ} (ell x : Fin r → ℝ) (t : ℝ) :=
+  (∑ i, ell i / x i) + t
+
+def scalarCertificate {r : ℕ} (ell h x g : Fin r → ℝ) (d t μ : ℝ) :=
+  (∀ i, 0 ≤ g i) ∧ (∑ i, ell i * g i) = 1 ∧
+  (∀ i, g i = 0 ∨ h i / x i = t) ∧
+  ∀ i, (1 + g i * h i) / x i ^ 2 ≤ μ ∧
+    (x i = d * (1 + h i) ∨ (1 + g i * h i) / x i ^ 2 = μ)
+
+def scalarRemainder {r : ℕ} (ell h x g z : Fin r → ℝ) :=
+  ∑ i, ell i * ((1 + g i * h i) * (z i - x i) ^ 2 / (z i * x i ^ 2))
+
+/-- Supporting line of the reciprocal, with the remainder retained. -/
+theorem scalar_support_row {x z c μ f : ℝ} (hx : 0 < x) (hz : 0 < z) (hf : f ≤ z)
+    (hm : c / x ^ 2 ≤ μ ∧ (x = f ∨ c / x ^ 2 = μ)) :
+    c / x + c * (z - x) ^ 2 / (z * x ^ 2) ≤ c / z + μ * (z - x) := by
+  have hlin : c / x ^ 2 * (z - x) ≤ μ * (z - x) := by
+    rcases hm.2 with he|he
+    · exact mul_le_mul_of_nonneg_right hm.1 (sub_nonneg.mpr (he.trans_le hf))
+    · rw [he]
+  calc
+    _ = c / z + c / x ^ 2 * (z - x) := by field_simp; ring
+    _ ≤ _ := add_le_add le_rfl hlin
+
+section ScalarSupport
+
+variable {r : ℕ} {ell h x g z : Fin r → ℝ} {d t μ v : ℝ}
+
+/-- Replacing the maximum by a supported average is exact at the candidate. -/
+theorem scalar_certificate_bound (he : ∀ i, 0 < ell i)
+    (hx : scalarBudget ell h x d t) (hz : scalarBudget ell h z d v)
+    (hc : scalarCertificate ell h x g d t μ) :
+    scalarPrice ell x t + scalarRemainder ell h x g z ≤ scalarPrice ell z v := by
+  have hrow (i : Fin r) :
+      ell i / x i + ell i * g i * t +
+          ell i * ((1 + g i * h i) * (z i - x i) ^ 2 / (z i * x i ^ 2)) ≤
+      ell i / z i + ell i * g i * v + μ * (ell i * z i - ell i * x i) := by
+    calc
+      _ = ell i * ((1 + g i * h i) / x i +
+          (1 + g i * h i) * (z i - x i) ^ 2 / (z i * x i ^ 2)) := by
+        rcases hc.2.2.1 i with h0|h0
+        · rw [h0]
+          ring
+        · rw [← h0]
+          ring
+      _ ≤ ell i * ((1 + g i * h i) / z i + μ * (z i - x i)) :=
+        mul_le_mul_of_nonneg_left
+          (scalar_support_row (hx.1 i) (hz.1 i) (hz.2.2.1 i) (hc.2.2.2 i)) (he i).le
+      _ = ell i / z i + ell i * g i * (h i / z i) +
+          μ * (ell i * z i - ell i * x i) := by ring
+      _ ≤ _ := add_le_add (add_le_add le_rfl
+        (mul_le_mul_of_nonneg_left (hz.2.2.2 i) (mul_nonneg (he i).le (hc.1 i)))) le_rfl
+  have hsum := Finset.sum_le_sum (s := Finset.univ) fun i _ => hrow i
+  simp only [Finset.sum_add_distrib, ← Finset.sum_mul, ← Finset.mul_sum,
+    Finset.sum_sub_distrib, hx.2.1, hz.2.1, hc.2.1, one_mul, sub_self, mul_zero, add_zero] at hsum
+  exact hsum
+
+/-- Every feasible competitor pays at least the weighted quadratic remainder. -/
+theorem scalar_certificate_gap (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 ≤ h i)
+    (hx : scalarBudget ell h x d t) (hz : scalarBudget ell h z d v)
+    (hc : scalarCertificate ell h x g d t μ) :
+    0 ≤ scalarRemainder ell h x g z ∧
+    scalarPrice ell x t + scalarRemainder ell h x g z ≤ scalarPrice ell z v := by
+  refine ⟨Finset.sum_nonneg fun i _ => ?_, scalar_certificate_bound he hx hz hc⟩
+  exact mul_nonneg (he i).le (div_nonneg (mul_nonneg
+    (add_nonneg zero_le_one (mul_nonneg (hc.1 i) (hh i))) (sq_nonneg _))
+    (mul_nonneg (hz.1 i).le (sq_nonneg _)))
+
+theorem scalar_certificate_minimal (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 ≤ h i)
+    (hx : scalarBudget ell h x d t) (hz : scalarBudget ell h z d v)
+    (hc : scalarCertificate ell h x g d t μ) :
+    scalarPrice ell x t ≤ scalarPrice ell z v := by
+  obtain ⟨h0,h1⟩ := scalar_certificate_gap he hh hx hz hc
+  exact (le_add_of_nonneg_right h0).trans h1
+
+/-- The energies and the epigraph variable are unique, even at ties. -/
+theorem scalar_certificate_unique (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 ≤ h i)
+    (hx : scalarBudget ell h x d t) (hz : scalarBudget ell h z d v)
+    (hc : scalarCertificate ell h x g d t μ)
+    (hle : scalarPrice ell z v ≤ scalarPrice ell x t) : z = x ∧ v = t := by
+  obtain ⟨h0,h1⟩ := scalar_certificate_gap he hh hx hz hc
+  have hzero : scalarRemainder ell h x g z = 0 := by linarith only [h0,h1,hle]
+  have hcz (i : Fin r) : 0 < 1 + g i * h i :=
+    add_pos_of_pos_of_nonneg zero_lt_one (mul_nonneg (hc.1 i) (hh i))
+  have heq : z = x := by
+    funext i
+    unfold scalarRemainder at hzero
+    have hn (j : Fin r) :
+        0 ≤ ell j * ((1 + g j * h j) * (z j - x j) ^ 2 / (z j * x j ^ 2)) :=
+      mul_nonneg (he j).le (div_nonneg (mul_nonneg (hcz j).le (sq_nonneg _))
+        (mul_nonneg (hz.1 j).le (sq_nonneg _)))
+    have hi := (Finset.sum_eq_zero_iff_of_nonneg (fun j _ => hn j)).mp hzero i
+      (Finset.mem_univ _)
+    by_contra hne
+    exact (mul_pos (he i) (div_pos (mul_pos (hcz i) (sq_pos_of_ne_zero (sub_ne_zero.mpr hne)))
+      (mul_pos (hz.1 i) (pow_pos (hx.1 i) 2)))).ne' hi
+  have hp := hle.antisymm (scalar_certificate_minimal he hh hx hz hc)
+  rw [heq] at hp
+  exact ⟨heq, add_left_cancel hp⟩
+
+end ScalarSupport
+
+/-- The largest multiplier allowed by the slope at a row with active surcharge. -/
+def scalarCapacity (h y u : ℝ) :=
+  max 0 (((y * h) ^ 2 / u ^ 2 - 1) / h)
+
+def scalarStrictCap (h d y u : ℝ) :=
+  if d * (1 + h) < y * h then scalarCapacity h y u else 0
+
+def scalarWeakCap (h d y u : ℝ) :=
+  if d * (1 + h) ≤ y * h then scalarCapacity h y u else 0
+
+/-- Interpolate at the tied rows, including the case of coincident totals. -/
+theorem scalar_fill {r : ℕ} {ell l m : Fin r → ℝ} (hlm : ∀ i, l i ≤ m i)
+    (hl : ∑ i, ell i * l i ≤ 1) (hr : 1 ≤ ∑ i, ell i * m i) :
+    ∃ g : Fin r → ℝ, (∀ i, l i ≤ g i ∧ g i ≤ m i) ∧ ∑ i, ell i * g i = 1 := by
+  rcases hl.eq_or_lt with he|hlt
+  · exact ⟨l, fun i => ⟨le_rfl, hlm i⟩, he⟩
+  let L := ∑ i, ell i * l i
+  let U := ∑ i, ell i * m i
+  let c := (1 - L) / (U - L)
+  have hup : 0 < U - L := sub_pos.mpr (hlt.trans_le hr)
+  have hc0 : 0 ≤ c := div_nonneg (sub_nonneg.mpr hl) hup.le
+  have hc1 : c ≤ 1 := (div_le_one hup).mpr (sub_le_sub hr le_rfl)
+  refine ⟨fun i => l i + c * (m i - l i), fun i => ?_, ?_⟩
+  · have hd := sub_nonneg.mpr (hlm i)
+    refine ⟨le_add_of_nonneg_right (mul_nonneg hc0 hd), ?_⟩
+    have h := mul_le_mul_of_nonneg_right hc1 hd
+    linarith only [h]
+  calc
+    _ = ∑ i, (ell i * l i + c * (ell i * m i - ell i * l i)) := by
+      apply Finset.sum_congr rfl
+      intro i _
+      ring
+    _ = L + c * (U - L) := by
+      rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_sub_distrib]
+    _ = 1 := by
+      rw [show c * (U - L) = 1 - L from div_mul_cancel₀ _ hup.ne']
+      ring
+
+theorem scalar_cap_order (h d y u : ℝ) :
+    0 ≤ scalarStrictCap h d y u ∧
+    scalarStrictCap h d y u ≤ scalarWeakCap h d y u ∧
+    scalarWeakCap h d y u ≤ scalarCapacity h y u := by
+  have hc : 0 ≤ scalarCapacity h y u := le_max_left _ _
+  unfold scalarStrictCap scalarWeakCap
+  split
+  · next hl => simp [hl.le, hc]
+  · split <;> simp [hc]
+
+theorem scalar_clip_row {h d y u x g : ℝ} (hh : 0 < h) (hu : 0 < u) (hy : 0 < y)
+    (hx : x = max u (max (y * h) (d * (1 + h))))
+    (hg : scalarStrictCap h d y u ≤ g ∧ g ≤ scalarWeakCap h d y u) :
+    0 ≤ g ∧ (g = 0 ∨ h / x = 1 / y) ∧
+    (1 + g * h) / x ^ 2 ≤ 1 / u ^ 2 ∧
+    (x = d * (1 + h) ∨ (1 + g * h) / x ^ 2 = 1 / u ^ 2) := by
+  obtain ⟨hm, _, hw⟩ := scalar_cap_order h d y u
+  have h0 : 0 ≤ g := hm.trans hg.1
+  have hux : u ≤ x := (le_max_left _ _).trans_eq hx.symm
+  have hyx : y * h ≤ x := ((le_max_left _ _).trans (le_max_right _ _)).trans_eq hx.symm
+  have hpos := hu.trans_le hux
+  have hu2 := pow_pos hu 2
+  have hx2 := pow_pos hpos 2
+  have hc : g ≤ (x ^ 2 / u ^ 2 - 1) / h := by
+    apply (hg.2.trans hw).trans
+    exact max_le (div_nonneg (sub_nonneg.mpr
+      ((one_le_div hu2).mpr (pow_le_pow_left₀ hu.le hux 2))) hh.le)
+      (div_le_div_of_nonneg_right (sub_le_sub
+        (div_le_div_of_nonneg_right (pow_le_pow_left₀ (mul_pos hy hh).le hyx 2) hu2.le)
+        le_rfl) hh.le)
+  refine ⟨h0, ?_, ?_, ?_⟩
+  · rcases h0.eq_or_lt with he|hlt
+    · exact Or.inl he.symm
+    right
+    have hf : d * (1 + h) ≤ y * h := by
+      by_contra hn
+      have hw0 : scalarWeakCap h d y u = 0 := by simp [scalarWeakCap, hn]
+      exact hlt.not_ge (hg.2.trans_eq hw0)
+    have hu' : u ≤ y * h := by
+      by_contra! hlt'
+      have hx' : x = u := by rw [hx, max_eq_left hf, max_eq_left hlt'.le]
+      rw [hx', div_self hu2.ne', sub_self, zero_div] at hc
+      exact hlt.not_ge hc
+    rw [hx, max_eq_left hf, max_eq_right hu']
+    field_simp
+  · rw [div_le_div_iff₀ hx2 hu2, one_mul]
+    apply (le_div_iff₀ hu2).mp
+    linarith only [(le_div_iff₀ hh).mp hc]
+  · rcases (show d * (1 + h) ≤ x from
+        ((le_max_right _ _).trans (le_max_right _ _)).trans_eq hx.symm).eq_or_lt with he|hlt
+    · exact Or.inl he.symm
+    right
+    have hx' : x = max u (y * h) := by
+      rw [← max_assoc] at hx
+      rcases max_choice (max u (y * h)) (d * (1 + h)) with he|he
+      · exact hx.trans he
+      · exact (hlt.ne' (hx.trans he)).elim
+    have hge : (x ^ 2 / u ^ 2 - 1) / h ≤ g := by
+      rcases le_or_gt (y * h) u with hyu|hyu
+      · rw [hx', max_eq_left hyu, div_self hu2.ne', sub_self, zero_div]
+        exact h0
+      · have hxy : x = y * h := hx'.trans (max_eq_right hyu.le)
+        have hf := hlt.trans_eq hxy
+        rw [hxy]
+        apply le_trans (le_max_right 0 _)
+        simpa [scalarStrictCap, scalarCapacity, hf] using hg.1
+    rw [hc.antisymm hge]
+    field_simp
+    ring
+
+/-- A budget identity and two capacity tests suffice for an optimal allocation.
+Ties between a floor and a surcharge can carry a fraction of the available multiplier. -/
+theorem scalar_certificate_clip {r : ℕ} {ell h x : Fin r → ℝ} {d y u : ℝ}
+    (hh : ∀ i, 0 < h i) (hu : 0 < u) (hy : 0 < y)
+    (hx : ∀ i, x i = max u (max (y * h i) (d * (1 + h i))))
+    (hb : ∑ i, ell i * x i = 1)
+    (hl : ∑ i, ell i * scalarStrictCap (h i) d y u ≤ 1)
+    (hr : 1 ≤ ∑ i, ell i * scalarWeakCap (h i) d y u) :
+    scalarBudget ell h x d (1 / y) ∧
+    ∃ g, scalarCertificate ell h x g d (1 / y) (1 / u ^ 2) := by
+  have hp (i : Fin r) : 0 < x i := hu.trans_le ((le_max_left _ _).trans_eq (hx i).symm)
+  obtain ⟨g,hg,ht⟩ := scalar_fill (fun i => (scalar_cap_order (h i) d y u).2.1) hl hr
+  have hrow (i : Fin r) := scalar_clip_row (hh i) hu hy (hx i) (hg i)
+  refine ⟨⟨hp,hb,fun i => ?_,fun i => ?_⟩,g, fun i => (hrow i).1, ht,
+    fun i => (hrow i).2.1, fun i => (hrow i).2.2⟩
+  · rw [hx i]
+    exact (le_max_right _ _).trans (le_max_right _ _)
+  · rw [div_le_div_iff₀ (hp i) hy, one_mul, mul_comm, hx i]
+    exact (le_max_left _ _).trans (le_max_right _ _)
+
+end
+
+section
+variable {n r : ℕ} {s ell x h z : Fin r → ℝ} {q g d t u : ℝ}
+
+def jointWeight (s ell : Fin r → ℝ) (i : Fin r) := ell i / (s i - ell i)
+
+def jointClip (h : Fin r → ℝ) (d t u : ℝ) (i : Fin r) :=
+  max u (max (h i / t) (d * (1 + h i)))
+
+theorem joint_weight_pos (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q) (i : Fin r) :
+    0 < jointWeight s ell i :=
+  div_pos (floor_basic hs hl i).1.1 (sub_pos.mpr (floor_basic hs hl i).2.1)
+
+theorem joint_weight_pool (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q)
+    {i : Fin r} (hi : ell i < 1) : jointWeight s ell i = 1/(q-1) := by
+  have hb := floor_basic hs hl i
+  have hu := sub_pos.mpr hb.2.1
+  rw [jointWeight,div_eq_div_iff hu.ne' (sub_pos.mpr hl.1).ne']
+  rw [hb.2.2.1.resolve_left hi.ne]
+  ring
+
+theorem joint_weight_floor (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q)
+    (d : ℝ) (i : Fin r) : d * (1 + jointWeight s ell i) = d*s i/(s i-ell i) := by
+  have hu := sub_pos.mpr (floor_basic hs hl i).2.1
+  unfold jointWeight
+  field_simp
+  ring
+
+theorem joint_weight_price (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q)
+    (x : Fin r → ℝ) (t : ℝ) (i : Fin r) :
+    jointWeight s ell i / x i ≤ t ↔ ell i / x i ≤ t * (s i - ell i) := by
+  rw [jointWeight,div_right_comm,div_le_iff₀ (sub_pos.mpr (floor_basic hs hl i).2.1)]
+
+theorem joint_to_scalar (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q)
+    (h : jointProfile n s ell x g d) :
+    ∃ t, scalarBudget ell (jointWeight s ell) x d t ∧ scalarPrice ell x t = (n:ℝ)^2/g := by
+  refine ⟨(n:ℝ)^2/g - ∑ j, ell j / x j, ⟨h.1,h.2.2.1,fun i => ?_,fun i => ?_⟩,?_⟩
+  · rw [joint_weight_floor hs hl]
+    exact h.2.2.2.2 i
+  · exact (joint_weight_price hs hl _ _ i).mpr (h.2.2.2.1 i)
+  · unfold scalarPrice
+    ring
+
+theorem joint_price_pos (hr : 0 < r) (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i)
+    (hb : scalarBudget ell h x d t) : 0 < t ∧ 0 < scalarPrice ell x t := by
+  let i : Fin r := ⟨0,hr⟩
+  have ht := (div_pos (hh i) (hb.1 i)).trans_le (hb.2.2.2 i)
+  exact ⟨ht,add_pos_of_nonneg_of_pos
+    (Finset.sum_nonneg fun j _ => (div_pos (he j) (hb.1 j)).le) ht⟩
+
+theorem joint_clip_row {x z m u : ℝ} (hu : 0 < u) (hz : 0 < z) (hm : m ≤ z)
+    (hx : x = max u m) : (1/x - 1/z) * u^2 ≤ z-x := by
+  have hp : 0 < x := hx.symm ▸ lt_max_of_lt_left hu
+  have ht : (1/x - 1/z) * x^2 ≤ z-x := by
+    field_simp
+    nlinarith only [sq_nonneg (z-x)]
+  rcases le_total m u with h|h
+  · rw [max_eq_left h] at hx
+    rwa [← hx]
+  · rw [max_eq_right h] at hx
+    have hn := sub_nonneg.mpr (one_div_le_one_div_of_le hp (hx.trans_le hm))
+    exact (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hu.le (h.trans_eq hx.symm) 2) hn).trans ht
+
+theorem joint_clip_cost (he : ∀ i, 0 < ell i) (hu : 0 < u)
+    (hz : ∀ i, 0 < z i) (hm : ∀ i, h i ≤ z i)
+    (hb : (∑ i, ell i * max u (h i)) = ∑ i, ell i * z i) :
+    (∑ i, ell i / max u (h i)) ≤ ∑ i, ell i / z i := by
+  have ha (i : Fin r) :
+      (ell i / max u (h i) - ell i / z i) * u^2 ≤ ell i * z i - ell i * max u (h i) := by
+    simpa only [mul_sub,← mul_assoc,mul_one_div] using
+      mul_le_mul_of_nonneg_left (joint_clip_row hu (hz i) (hm i) rfl) (he i).le
+  have hv := Finset.sum_le_sum (s := Finset.univ) fun i _ => ha i
+  rw [← Finset.sum_mul,Finset.sum_sub_distrib,Finset.sum_sub_distrib,hb,sub_self] at hv
+  exact sub_nonpos.mp (nonpos_of_mul_nonpos_left hv (pow_pos hu 2))
+
+theorem joint_clip_exists (hr : 0 < r) (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i)
+    (hz : scalarBudget ell h z d t) :
+    ∃ u, 0 < u ∧ scalarBudget ell h (jointClip h d t u) d t ∧
+      scalarPrice ell (jointClip h d t u) t ≤ scalarPrice ell z t := by
+  have ht := (joint_price_pos hr he hh hz).1
+  let m (i : Fin r) := max (h i/t) (d*(1+h i))
+  have hpos (i : Fin r) : 0 < m i := lt_max_of_lt_left (div_pos (hh i) ht)
+  have hle (i : Fin r) : m i ≤ z i := by
+    exact max_le ((div_le_iff₀ ht).mpr
+      ((div_le_iff₀ (hz.1 i)).mp (hz.2.2.2 i) |>.trans_eq (mul_comm _ _))) (hz.2.2.1 i)
+  have hn : (Finset.univ : Finset (Fin r)).Nonempty := ⟨⟨0,hr⟩,Finset.mem_univ _⟩
+  obtain ⟨a,_,ha⟩ := Finset.exists_min_image _ m hn
+  obtain ⟨b,_,hb⟩ := Finset.exists_max_image _ z hn
+  let F (v : ℝ) := ∑ i, ell i * max v (m i)
+  have hf : Continuous F := by unfold F; fun_prop
+  have hlo : F (m a) ≤ 1 := by
+    rw [← hz.2.1]
+    exact Finset.sum_le_sum fun i hi => mul_le_mul_of_nonneg_left
+      (max_le ((ha i hi).trans (hle i)) (hle i)) (he i).le
+  have hhi : 1 ≤ F (z b) := by
+    rw [← hz.2.1]
+    exact Finset.sum_le_sum fun i hi =>
+      mul_le_mul_of_nonneg_left (le_max_of_le_left (hb i hi)) (he i).le
+  obtain ⟨u,hu,hu1⟩ := intermediate_value_Icc ((hle a).trans (hb a (Finset.mem_univ _)))
+    hf.continuousOn (show (1:ℝ) ∈ Set.Icc (F (m a)) (F (z b)) from ⟨hlo,hhi⟩)
+  have hup := (hpos a).trans_le hu.1
+  have hv (i : Fin r) : 0 < jointClip h d t u i := lt_max_of_lt_left hup
+  refine ⟨u,hup,⟨hv,hu1,fun i => le_max_of_le_right (le_max_right _ _),?_⟩,
+    add_le_add_left (joint_clip_cost he hup hz.1 hle (hu1.trans hz.2.1.symm)) _⟩
+  intro i
+  have hmi : h i / t ≤ jointClip h d t u i := le_max_of_le_right (le_max_left _ _)
+  rw [div_le_iff₀ (hv i),mul_comm]
+  exact (div_le_iff₀ ht).mp hmi
+
+theorem joint_from_clip (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q)
+    (hb : scalarBudget ell (jointWeight s ell) (jointClip (jointWeight s ell) d t u) d t)
+    (hp : scalarPrice ell (jointClip (jointWeight s ell) d t u) t ≤ (n:ℝ)^2/g) :
+    jointProfile n s ell (jointClip (jointWeight s ell) d t u) g d := by
+  refine ⟨hb.1,?_,hb.2.1,?_,?_⟩
+  · intro i j hi hj
+    unfold jointClip
+    rw [joint_weight_pool hs hl hi,joint_weight_pool hs hl hj]
+  · intro i
+    apply (joint_weight_price hs hl _ _ i).mp
+    exact (hb.2.2.2 i).trans (le_sub_iff_add_le.mpr ((add_comm _ _).trans_le hp))
+  · intro i
+    rw [← joint_weight_floor hs hl]
+    exact hb.2.2.1 i
+
+theorem joint_scalar_iff (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j)
+    (hl : floorLevel n s ell q) (hg : 0 < g) (hd : 0 ≤ d) :
+    g ∈ jointValues n s d ↔ ∃ x t, scalarBudget ell (jointWeight s ell) x d t ∧
+      scalarPrice ell x t ≤ (n:ℝ)^2/g := by
+  rw [joint_profile_iff hn hr hs hl hg hd]
+  constructor
+  · rintro ⟨w,hw⟩
+    obtain ⟨t,hb,ht⟩ := joint_to_scalar hs hl hw
+    exact ⟨w,t,hb,ht.le⟩
+  · rintro ⟨z,t,hz,hp⟩
+    obtain ⟨u,_,hb,hu⟩ := joint_clip_exists hr
+      (fun i => (floor_basic hs hl i).1.1) (joint_weight_pos hs hl) hz
+    exact ⟨_,joint_from_clip hs hl hb (hu.trans hp)⟩
+
+theorem joint_one_parameter (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j)
+    (hl : floorLevel n s ell q) (hg : 0 < g) (hd : 0 ≤ d) :
+    g ∈ jointValues n s d ↔ ∃ t u, 0 < t ∧ 0 < u ∧
+      (∑ i, ell i * jointClip (jointWeight s ell) d t u i) = 1 ∧
+      scalarPrice ell (jointClip (jointWeight s ell) d t u) t ≤ (n:ℝ)^2/g := by
+  rw [joint_scalar_iff hn hr hs hl hg hd]
+  constructor
+  · rintro ⟨z,t,hz,hp⟩
+    have he (i : Fin r) := (floor_basic hs hl i).1.1
+    have hh := joint_weight_pos hs hl
+    obtain ⟨u,hu,hb,hc⟩ := joint_clip_exists hr he hh hz
+    exact ⟨t,u,(joint_price_pos hr he hh hz).1,hu,hb.2.1,hc.trans hp⟩
+  · rintro ⟨t,u,ht,hu,hm,hp⟩
+    have hx (i : Fin r) : 0 < jointClip (jointWeight s ell) d t u i :=
+      lt_max_of_lt_left hu
+    refine ⟨_,t,⟨hx,hm,fun _ => le_max_of_le_right (le_max_right _ _),?_⟩,hp⟩
+    intro i
+    rw [div_le_iff₀ (hx i),mul_comm,← div_le_iff₀ ht]
+    exact le_max_of_le_right (le_max_left _ _)
+
+theorem joint_of_minimum (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j)
+    (hl : floorLevel n s ell q) (hd : 0 ≤ d)
+    (hb : scalarBudget ell (jointWeight s ell) x d t)
+    (hmin : ∀ z v, scalarBudget ell (jointWeight s ell) z d v →
+      scalarPrice ell x t ≤ scalarPrice ell z v) :
+    IsGreatest (jointValues n s d) ((n:ℝ)^2 / scalarPrice ell x t) := by
+  have hp := (joint_price_pos hr (fun i => (floor_basic hs hl i).1.1)
+    (joint_weight_pos hs hl) hb).2
+  have hn' : 0 < (n:ℝ)^2 := by positivity
+  have hg := div_pos hn' hp
+  constructor
+  · apply (joint_scalar_iff hn hr hs hl hg hd).mpr
+    exact ⟨x,t,hb,le_of_eq (by field_simp)⟩
+  · intro g hm
+    rcases le_or_gt g 0 with h|h
+    · exact h.trans hg.le
+    obtain ⟨z,v,hz,hc⟩ := (joint_scalar_iff hn hr hs hl h hd).mp hm
+    rw [le_div_iff₀ hp,mul_comm]
+    exact (le_div_iff₀ h).mp ((hmin z v hz).trans hc)
+
+theorem joint_certificate {gamma : Fin r → ℝ} {μ : ℝ}
+    (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j)
+    (hl : floorLevel n s ell q) (hd : 0 ≤ d)
+    (hb : scalarBudget ell (jointWeight s ell) x d t)
+    (hc : scalarCertificate ell (jointWeight s ell) x gamma d t μ) :
+    IsGreatest (jointValues n s d) ((n:ℝ)^2 / scalarPrice ell x t) :=
+  joint_of_minimum hn hr hs hl hd hb fun _ _ hz =>
+    scalar_certificate_minimal (fun i => (floor_basic hs hl i).1.1)
+      (fun i => (joint_weight_pos hs hl i).le) hb hz hc
+
+end
+
+section
+
+/-! A continuous choice of scale for a finite family of clipped costs. -/
+
+section ContinuousBudget
+
+variable {r : ℕ} {ell h : Fin r → ℝ} {d : ℝ}
+
+def limitBudget (ell h : Fin r → ℝ) (d θ z : ℝ) :=
+  ∑ i, ell i * max (z * max 1 (θ * h i)) (d * (1 + h i))
+
+theorem limit_monotone (he : ∀ i, 0 < ell i) (h : Fin r → ℝ) (d θ : ℝ) :
+    Monotone (limitBudget ell h d θ) := by
+  intro x y hxy
+  unfold limitBudget
+  apply Finset.sum_le_sum
+  intro i _
+  exact mul_le_mul_of_nonneg_left
+    (max_le_max (mul_le_mul_of_nonneg_right hxy (le_max_of_le_left zero_le_one)) le_rfl) (he i).le
+
+/-- Above the total floor cost at least one summand must grow strictly. -/
+theorem limit_strict (he : ∀ i, 0 < ell i) (hb : (∑ i, ell i * (d * (1 + h i))) < 1)
+    {θ x y : ℝ} (hxy : x < y) (hy : 1 ≤ limitBudget ell h d θ y) :
+    limitBudget ell h d θ x < limitBudget ell h d θ y := by
+  have hex : ∃ i, d * (1 + h i) < y * max 1 (θ * h i) := by
+    by_contra! hz
+    have hsum : limitBudget ell h d θ y = ∑ i, ell i * (d * (1 + h i)) :=
+      Finset.sum_congr rfl fun i _ => by rw [max_eq_right (hz i)]
+    exact hb.not_ge (hy.trans_eq hsum)
+  obtain ⟨j,hj⟩ := hex
+  unfold limitBudget
+  refine Finset.sum_lt_sum ?_ ⟨j,Finset.mem_univ _,?_⟩
+  · intro i _
+    exact mul_le_mul_of_nonneg_left
+      (max_le_max (mul_le_mul_of_nonneg_right hxy.le (le_max_of_le_left zero_le_one)) le_rfl)
+      (he i).le
+  · rw [max_eq_left hj.le]
+    exact mul_lt_mul_of_pos_left
+      (max_lt (mul_lt_mul_of_pos_right hxy (zero_lt_one.trans_le (le_max_left _ _))) hj) (he j)
+
+theorem limit_root (hr : 0 < r) (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i)
+    (hd : 0 ≤ d) (hb : (∑ i, ell i * (d * (1 + h i))) < 1) (θ : ℝ) :
+    ∃ z, 0 < z ∧ limitBudget ell h d θ z = 1 := by
+  have hc : Continuous (limitBudget ell h d θ) := by
+    unfold limitBudget
+    apply continuous_finsetSum
+    intro i _
+    exact continuous_const.mul ((continuous_id.mul continuous_const).max continuous_const)
+  have hz (i : Fin r) : 0 ≤ d * (1 + h i) := mul_nonneg hd (add_pos zero_lt_one (hh i)).le
+  have hlo : limitBudget ell h d θ 0 < 1 := by
+    simpa only [limitBudget,zero_mul,fun i => max_eq_right (hz i)] using hb
+  let j : Fin r := ⟨0,hr⟩
+  let b := 1 / ell j
+  have hp : 0 < b := div_pos zero_lt_one (he j)
+  have hhi : 1 ≤ limitBudget ell h d θ b := by
+    calc
+      (1:ℝ) = ell j * b := by dsimp [b]; field_simp [(he j).ne']
+      _ ≤ ell j * max (b * max 1 (θ * h j)) (d * (1 + h j)) := by
+        apply mul_le_mul_of_nonneg_left _ (he j).le
+        exact le_max_of_le_left (le_mul_of_one_le_right hp.le (le_max_left _ _))
+      _ ≤ limitBudget ell h d θ b := by
+        unfold limitBudget
+        exact Finset.single_le_sum
+          (f:=fun i => ell i * max (b * max 1 (θ * h i)) (d * (1 + h i)))
+          (fun i _ => mul_nonneg (he i).le (le_max_of_le_right (hz i))) (Finset.mem_univ _)
+  obtain ⟨z,hz',heq⟩ := intermediate_value_Icc hp.le hc.continuousOn
+    (show (1:ℝ) ∈ Set.Icc (limitBudget ell h d θ 0) (limitBudget ell h d θ b) from ⟨hlo.le,hhi⟩)
+  exact ⟨z,hz'.1.lt_of_ne (fun e => hlo.ne (e ▸ heq)),heq⟩
+
+theorem limit_continuous (he : ∀ i, 0 < ell i) (hb : (∑ i, ell i * (d * (1 + h i))) < 1)
+    {u : ℝ → ℝ} (hu : ∀ θ, limitBudget ell h d θ (u θ) = 1) : Continuous u := by
+  have hc (z : ℝ) : Continuous fun t => limitBudget ell h d t z := by
+    unfold limitBudget
+    apply continuous_finsetSum
+    intro i _
+    fun_prop
+  refine continuous_iff_continuousAt.mpr fun θ => tendsto_order.mpr ⟨?_,?_⟩
+  · intro x hx
+    have hlo : limitBudget ell h d θ x < 1 :=
+      (limit_strict he hb hx (hu θ).ge).trans_eq (hu θ)
+    have hnear := (hc x).continuousAt.eventually (gt_mem_nhds hlo)
+    filter_upwards [hnear] with t ht
+    apply lt_of_not_ge
+    intro htx
+    exact (show limitBudget ell h d t x < 1 from ht).not_ge
+      ((hu t).ge.trans (limit_monotone he h d t htx))
+  · intro y hy
+    have hhi : 1 < limitBudget ell h d θ y :=
+      (hu θ).symm.trans_lt (limit_strict he hb hy ((hu θ).ge.trans (limit_monotone he h d θ hy.le)))
+    have hnear := (hc y).continuousAt.eventually (lt_mem_nhds hhi)
+    filter_upwards [hnear] with t ht
+    apply lt_of_not_ge
+    intro hty
+    exact (show 1 < limitBudget ell h d t y from ht).not_ge
+      ((limit_monotone he h d t hty).trans_eq (hu t))
+
+theorem limit_selection (hr : 0 < r) (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i)
+    (hd : 0 ≤ d) (hb : (∑ i, ell i * (d * (1 + h i))) < 1) :
+    ∃ u : ℝ → ℝ, Continuous u ∧ (∀ θ, 0 < u θ) ∧
+      ∀ θ, (∑ i, ell i * max (u θ) (max ((θ*u θ)*h i) (d*(1+h i)))) = 1 := by
+  choose u hp hu using limit_root hr he hh hd hb
+  refine ⟨u,limit_continuous he hb hu,hp,?_⟩
+  intro θ
+  refine Eq.trans ?_ (hu θ)
+  unfold limitBudget
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [mul_max_of_nonneg _ _ (hp θ).le,mul_one,← mul_assoc (u θ) θ,mul_comm (u θ) θ,max_assoc]
+
+end ContinuousBudget
+
+end
+
+section
+/-! Three probes with unequal loss parameters. Two worst scenarios tie
+until the third multiplier reaches one. At two further endpoints the
+third and first scales reach their respective directional floors. -/
+
+section ThreeLosses
+
+def tripleStrength : Fin 3 → ℝ := ![2, 103/91, 100/91]
+
+/-- The parameter p is the directional floor on the second row.
+The directional guarantee itself is 12 p / 103. -/
+def tripleSupport (p a b c v : ℝ) : Prop :=
+  scalarBudget (fun _ => 1) ![1, 91/12, 91/9] ![a,b,c] (12*p/103) ((91/9)/c) ∧
+  scalarCertificate (fun _ => 1) ![1, 91/12, 91/9] ![a,b,c] ![0,1-v,v]
+    (12*p/103) ((91/9)/c) (1/a^2)
+
+variable {p a b c v : ℝ}
+
+theorem triple_support_of_bounds
+    (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (ht : a + b + c = 1)
+    (hf : 24*p ≤ 103*a) (hg : p ≤ b) (hk : 400*p ≤ 309*c)
+    (hca : 9*c ≤ 91*a) (hcb : 3*c ≤ 4*b)
+    (hv : 0 ≤ v) (hw : v ≤ 1) (hs : v = 1 ∨ 3*c = 4*b)
+    (hu : (1+(1-v)*(91/12))*a^2 ≤ b^2)
+    (hu' : b = p ∨ (1+(1-v)*(91/12))*a^2 = b^2)
+    (hz : (1+v*(91/9))*a^2 ≤ c^2)
+    (hz' : 309*c = 400*p ∨ (1+v*(91/9))*a^2 = c^2) :
+    tripleSupport p a b c v := by
+  refine ⟨⟨?_,?_,?_,?_⟩, ?_,?_,?_,?_⟩
+  · intro i
+    fin_cases i
+    · exact ha
+    · exact hb
+    · exact hc
+  · simpa [Fin.sum_univ_three] using ht
+  · intro i
+    fin_cases i <;> norm_num <;> linarith only [hf,hg,hk]
+  · intro i
+    fin_cases i
+    · exact (div_le_div_iff₀ ha hc).mpr (by norm_num; linarith only [hca])
+    · exact (div_le_div_iff₀ hb hc).mpr (by norm_num; linarith only [hcb])
+    · exact le_rfl
+  · intro i
+    fin_cases i
+    · exact le_rfl
+    · exact sub_nonneg.mpr hw
+    · exact hv
+  · simp [Fin.sum_univ_three]
+  · intro i
+    fin_cases i
+    · exact Or.inl rfl
+    · rcases hs with rfl | h
+      · left
+        exact sub_self _
+      · right
+        exact (div_eq_div_iff hb.ne' hc.ne').mpr (by norm_num; linarith only [h])
+    · exact Or.inr rfl
+  · intro i
+    have step {x k : ℝ} (hx : 0 < x) :
+        k / x^2 ≤ 1/a^2 ↔ k*a^2 ≤ x^2 := by
+      rw [div_le_div_iff₀ (pow_pos hx 2) (pow_pos ha 2), one_mul]
+    have step' {x k : ℝ} (hx : 0 < x) :
+        k / x^2 = 1/a^2 ↔ k*a^2 = x^2 := by
+      rw [div_eq_div_iff (pow_pos hx 2).ne' (pow_pos ha 2).ne', one_mul]
+    fin_cases i
+    · norm_num
+    · refine ⟨(step hb).mpr hu, hu'.imp (fun h => ?_) (step' hb).mpr⟩
+      norm_num
+      linarith only [h]
+    · refine ⟨(step hc).mpr hz, hz'.imp (fun h => ?_) (step' hc).mpr⟩
+      norm_num
+      linarith only [h]
+
+def tripleMultiplier (a c : ℝ) := (9*c^2-9*a^2)/(91*a^2)
+
+/-- Rows two and three share the largest surcharge. -/
+theorem triple_tied (ha : 0 < a) (ht : a+b+c = 1)
+    (hf : 24*p ≤ 103*a) (hg : p ≤ b) (hk : 400*p ≤ 309*c)
+    (htie : 3*c = 4*b) (hlo : 2*a ≤ b) (hhi : 3*c ≤ 10*a)
+    (hh : b = p ∨ b = 2*a) : tripleSupport p a b c (tripleMultiplier a c) := by
+  have hb : 0 < b := by linarith only [ha,hlo]
+  have hc : 0 < c := by linarith only [hb,htie]
+  have hs : (3*c)^2 ≤ (10*a)^2 :=
+    (sq_le_sq₀ (by positivity) (by positivity)).mpr hhi
+  have he : (3*c)^2 = (4*b)^2 := congrArg (fun z : ℝ => z^2) htie
+  have hu : (2*a)^2 ≤ b^2 := (sq_le_sq₀ (by positivity) hb.le).mpr hlo
+  have hm : tripleMultiplier a c * a^2 = (9*c^2-9*a^2)/91 := by
+    unfold tripleMultiplier
+    field_simp
+  have hw : 0 ≤ tripleMultiplier a c := by
+    refine div_nonneg ?_ (by positivity)
+    linarith only [hu,he,sq_nonneg a]
+  have hv : tripleMultiplier a c ≤ 1 := by
+    apply (div_le_iff₀ (by positivity : 0 < 91*a^2)).mpr
+    linarith only [hs]
+  have hz : (1+tripleMultiplier a c*(91/9))*a^2 = c^2 := by linarith only [hm]
+  refine triple_support_of_bounds ha hb hc ht hf hg hk (by linarith only [ha,hhi])
+    htie.le hw hv (Or.inr htie) ?_ ?_ hz.le (Or.inr hz)
+  · linarith only [hm,hu,he]
+  · refine hh.imp_right (fun h => ?_)
+    have hu' : b^2 = (2*a)^2 := congrArg (fun z : ℝ => z^2) h
+    linarith only [hm,hu',he]
+
+/-- The second scale is on its floor and the third scenario carries all the weight. -/
+theorem triple_single (ha : 0 < a) (ht : a+p+c = 1)
+    (hf : 24*p ≤ 103*a) (hk : 400*p ≤ 309*c)
+    (hca : 9*c ≤ 91*a) (hcb : 3*c ≤ 4*p) (hap : a ≤ p) (hlo : 10*a ≤ 3*c)
+    (hh : 309*c = 400*p ∨ 3*c = 10*a) : tripleSupport p a p c 1 := by
+  have hp := ha.trans_le hap
+  have hc : 0 < c := by linarith only [hlo,ha]
+  refine triple_support_of_bounds ha hp hc ht hf le_rfl hk hca hcb zero_le_one le_rfl
+    (Or.inl rfl) ?_ (Or.inl rfl) ?_ ?_
+  · simpa using (sq_le_sq₀ ha.le hp.le).mpr hap
+  · have hz := (sq_le_sq₀ (by positivity) (by positivity)).mpr hlo
+    linarith only [hz]
+  · refine hh.imp_right (fun h => ?_)
+    have hz := congrArg (fun z : ℝ => z^2) h
+    linarith only [hz]
+
+theorem triple_live (i : Fin 3) : 1 ≤ tripleStrength i := by
+  fin_cases i <;> norm_num [tripleStrength]
+
+theorem triple_level : floorLevel 3 tripleStrength (fun _ => 1) (100/91) := by
+  refine ⟨by norm_num, by norm_num [Fin.sum_univ_three], ?_⟩
+  intro i
+  fin_cases i <;> norm_num [tripleStrength]
+
+theorem triple_direction :
+    IsGreatest (floorValues 3 tripleStrength) (36/781) := by
+  have h := floor_optimum (by decide) (by decide) triple_live triple_level
+  norm_num [floorTotal, floorTerm, Fin.sum_univ_three, tripleStrength] at h
+  exact h
+
+theorem triple_empty (hu : 309/781 < p) :
+    jointValues 3 tripleStrength (12*p/103) = ∅ := by
+  apply Set.eq_empty_iff_forall_notMem.mpr
+  rintro u ⟨w,hw,_,hd⟩
+  have := triple_direction.2 (show 12*p/103 ∈ floorValues 3 tripleStrength from ⟨w,hw,hd⟩)
+  linarith only [hu,this]
+
+theorem triple_base_support (hu : p ≤ 6/17) :
+    tripleSupport p (3/17) (6/17) (8/17) (55/91) := by
+  have h : (55:ℝ)/91 = tripleMultiplier (3/17) (8/17) := by norm_num [tripleMultiplier]
+  rw [h]
+  apply triple_tied <;> try linarith only [hu]
+  exact Or.inr (by norm_num)
+
+theorem triple_shared_support (hl : 6/17 ≤ p) (hu : p ≤ 15/41) :
+    tripleSupport p (1-7*p/3) p (4*p/3) (tripleMultiplier (1-7*p/3) (4*p/3)) := by
+  apply triple_tied <;> first | exact Or.inl rfl | linarith only [hl,hu]
+
+theorem triple_free_support (hl : 15/41 ≤ p) (hu : p ≤ 309/829) :
+    tripleSupport p (3*(1-p)/13) p (10*(1-p)/13) 1 := by
+  apply triple_single <;> try linarith only [hl,hu]
+  exact Or.inr (by ring)
+
+theorem triple_floor_support (hl : 309/829 ≤ p) (hu : p ≤ 309/781) :
+    tripleSupport p (1-709*p/309) p (400*p/309) 1 := by
+  apply triple_single <;> try linarith only [hl,hu]
+  exact Or.inl (by ring)
+
+theorem triple_optimum (hp : 0 ≤ p) (hs : tripleSupport p a b c v) :
+    IsGreatest (jointValues 3 tripleStrength (12*p/103)) (9 / (1/a + 1/b + 100/(9*c))) := by
+  have hw : jointWeight tripleStrength (fun _ => 1) = ![1,91/12,91/9] := by
+    funext i
+    fin_cases i <;> norm_num [jointWeight, tripleStrength]
+  unfold tripleSupport at hs
+  rw [← hw] at hs
+  have h := joint_certificate (by decide) (by decide) triple_live triple_level
+    (by positivity : 0 ≤ 12*p/103) hs.1 hs.2
+  have he : (↑(3:ℕ):ℝ)^2 / scalarPrice (fun _ => 1) ![a,b,c] ((91/9)/c) =
+      9 / (1/a + 1/b + 100/(9*c)) := by
+    norm_num [scalarPrice, Fin.sum_univ_three]
+    ring
+  exact he ▸ h
+
+def tripleShared (p : ℝ) := 27*p*(3-7*p)/(84-187*p)
+def tripleFree (p : ℝ) := 81*p*(1-p)/(9+160*p)
+def tripleFloor (p : ℝ) := 108*p*(309-709*p)/(35535-77827*p)
+
+theorem triple_base (hl : 0 ≤ p) (hu : p ≤ 6/17) :
+    IsGreatest (jointValues 3 tripleStrength (12*p/103)) (81/289) := by
+  have h := triple_optimum hl (triple_base_support hu)
+  norm_num at h
+  exact h
+
+theorem triple_shared (hl : 6/17 ≤ p) (hu : p ≤ 15/41) :
+    IsGreatest (jointValues 3 tripleStrength (12*p/103)) (tripleShared p) := by
+  have hp : 0 < p := by linarith only [hl]
+  have ha : 0 < 1-7*p/3 := by linarith only [hu]
+  have hd : 0 < 84-187*p := by linarith only [hu]
+  have he : 9 / (1/(1-7*p/3) + 1/p + 100/(9*(4*p/3))) = tripleShared p := by
+    unfold tripleShared
+    rw [div_eq_div_iff (by positivity) hd.ne']
+    field_simp (disch := first | positivity | linarith only [hp,hu])
+    ring
+  rw [← he]
+  exact triple_optimum hp.le (triple_shared_support hl hu)
+
+theorem triple_free (hl : 15/41 ≤ p) (hu : p ≤ 309/829) :
+    IsGreatest (jointValues 3 tripleStrength (12*p/103)) (tripleFree p) := by
+  have hp : 0 < p := by linarith only [hl]
+  have ha : 0 < 1-p := by linarith only [hu]
+  have he : 9 / (1/(3*(1-p)/13) + 1/p + 100/(9*(10*(1-p)/13))) = tripleFree p := by
+    unfold tripleFree
+    rw [div_eq_div_iff (by positivity) (by positivity)]
+    field_simp
+    ring
+  rw [← he]
+  exact triple_optimum hp.le (triple_free_support hl hu)
+
+theorem triple_floor (hl : 309/829 ≤ p) (hu : p ≤ 309/781) :
+    IsGreatest (jointValues 3 tripleStrength (12*p/103)) (tripleFloor p) := by
+  have hp : 0 < p := by linarith only [hl]
+  have ha : 0 < 1-709*p/309 := by linarith only [hu]
+  have hd : 0 < 35535-77827*p := by linarith only [hu]
+  have he : 9 / (1/(1-709*p/309) + 1/p + 100/(9*(400*p/309))) = tripleFloor p := by
+    unfold tripleFloor
+    rw [div_eq_div_iff (by positivity) hd.ne']
+    field_simp (disch := first | positivity | linarith only [hp,hu])
+    ring
+  rw [← he]
+  exact triple_optimum hp.le (triple_floor_support hl hu)
+
+/-- Exact squared score as a function of the required directional guarantee. -/
+def tripleScore (d : ℝ) :=
+  let p := 103*d/12
+  if p ≤ 6/17 then 81/289
+  else if p ≤ 15/41 then tripleShared p
+  else if p ≤ 309/829 then tripleFree p
+  else tripleFloor p
+
+theorem triple_frontier {d : ℝ} (hd : 0 ≤ d) (hu : d ≤ 36/781) :
+    IsGreatest (jointValues 3 tripleStrength d) (tripleScore d) := by
+  let p := 103*d/12
+  have he : 12*p/103 = d := by dsimp [p]; ring
+  have hpu : p ≤ 309/781 := by dsimp [p]; linarith only [hu]
+  unfold tripleScore
+  change IsGreatest (jointValues 3 tripleStrength d)
+    (if p ≤ 6/17 then 81/289 else if p ≤ 15/41 then tripleShared p
+     else if p ≤ 309/829 then tripleFree p else tripleFloor p)
+  rw [← he]
+  split
+  · exact triple_base (by dsimp [p]; positivity) (by assumption)
+  split
+  · exact triple_shared (le_of_not_ge (by assumption)) (by assumption)
+  split
+  · exact triple_free (le_of_not_ge (by assumption)) (by assumption)
+  · exact triple_floor (le_of_not_ge (by assumption)) hpu
+
+theorem triple_above {d : ℝ} (hd : 36/781 < d) :
+    jointValues 3 tripleStrength d = ∅ := by
+  have h := triple_empty (p := 103*d/12) (by linarith only [hd])
+  rwa [show 12*(103*d/12)/103 = d by ring] at h
+
+/-- The three pairs of adjacent rational continuations have quadratic contact.
+This statement is algebraic and does not assert feasibility outside each branch. -/
+theorem triple_contact (hl : 0 ≤ p) (hu : p ≤ 309/781) :
+    81/289 - tripleShared p = 189*(17*p-6)^2/(289*(84-187*p)) ∧
+    tripleFree p - tripleShared p = 27*p*(41*p-15)^2/((9+160*p)*(84-187*p)) ∧
+    tripleFree p - tripleFloor p = 27*p*(829*p-309)^2/((9+160*p)*(35535-77827*p)) := by
+  unfold tripleShared tripleFree tripleFloor
+  refine ⟨?_,?_,?_⟩ <;> field_simp (disch := linarith only [hl,hu]) <;> ring
+
+/-- The fraction of the supporting weight on the third scenario increases
+strictly across the interval where the second scale follows its floor
+and both scenarios still attain the largest surcharge. -/
+theorem triple_multiplier_growth :
+    StrictMonoOn (fun p => tripleMultiplier (1-7*p/3) (4*p/3)) (Set.Icc (6/17:ℝ) (15/41)) := by
+  intro p hp u hu hpu
+  have h₀ : 0 < p := by linarith only [hp.1]
+  have h₁ : 0 < 1-7*p/3 := by linarith only [hp.2]
+  have h₂ : 0 < 1-7*u/3 := by linarith only [hu.2]
+  have he : (4*p/3)/(1-7*p/3) < (4*u/3)/(1-7*u/3) := by
+    apply (div_lt_div_iff₀ h₁ h₂).mpr
+    linarith only [hpu]
+  have h₃ := h₀.trans hpu
+  have hs := (sq_lt_sq₀ (by positivity) (by positivity)).mpr he
+  rw [div_pow,div_pow (4*u/3) (1-7*u/3),div_lt_div_iff₀ (pow_pos h₁ 2) (pow_pos h₂ 2)] at hs
+  dsimp [tripleMultiplier]
+  rw [div_lt_div_iff₀ (by positivity) (by positivity)]
+  linarith only [hs]
+
+theorem triple_multiplier_endpoints :
+    tripleMultiplier (1-7*(6/17)/3) (4*(6/17)/3) = 55/91 ∧
+    tripleMultiplier (1-7*(15/41)/3) (4*(15/41)/3) = 1 := by
+  norm_num [tripleMultiplier]
+
+theorem triple_scenarios (hl : 0 ≤ p) (hu : p ≤ 309/781) :
+    ∃ a b c v, tripleSupport p a b c v ∧
+      IsGreatest (jointValues 3 tripleStrength (12*p/103)) (9 / (1/a + 1/b + 100/(9*c))) ∧
+      1/a < (91/9)/c ∧ ((91/12)/b = (91/9)/c ↔ p ≤ 15/41) := by
+  have aux {a b c v : ℝ} (h : tripleSupport p a b c v)
+      (h₁ : 9*c < 91*a) (h₂ : 3*c = 4*b ↔ p ≤ 15/41) :
+      1/a < (91/9)/c ∧ ((91/12)/b = (91/9)/c ↔ p ≤ 15/41) := by
+    have ha : 0 < a := h.1.1 0
+    have hb : 0 < b := h.1.1 1
+    have hc : 0 < c := h.1.1 2
+    rw [div_lt_div_iff₀ ha hc, div_eq_div_iff hb.ne' hc.ne', ← h₂]
+    exact ⟨by linarith only [h₁], ⟨fun he => by linarith only [he],
+      fun he => by linarith only [he]⟩⟩
+  rcases le_total p (6/17) with h|h
+  · have hx := triple_base_support h
+    exact ⟨_,_,_,_,hx,triple_optimum hl hx,aux hx (by norm_num) (by norm_num; linarith only [h])⟩
+  rcases le_total p (15/41) with k|k
+  · have hx := triple_shared_support h k
+    exact ⟨_,_,_,_,hx,triple_optimum hl hx,aux hx (by linarith only [k]) (iff_of_true (by ring) k)⟩
+  rcases le_total p (309/829) with l|l
+  · have hx := triple_free_support k l
+    refine ⟨_,_,_,_,hx,triple_optimum hl hx,aux hx (by linarith only [l]) ?_⟩
+    constructor <;> intro he <;> linarith only [k,he]
+  · have hx := triple_floor_support l hu
+    refine ⟨_,_,_,_,hx,triple_optimum hl hx,aux hx (by linarith only [hu]) ?_⟩
+    constructor <;> intro he <;> linarith only [l,he]
+
+end ThreeLosses
+
+end
+
+section
+/-! Existence of supporting multipliers when the floor budget is strictly below one. -/
+
+section CapacityCrossing
+
+open Filter Topology
+
+variable {r : ℕ} {ell h : Fin r → ℝ} {d : ℝ} {u : ℝ → ℝ}
+
+def strictCapacitySum (ell h : Fin r → ℝ) (d : ℝ) (u : ℝ → ℝ) (θ : ℝ) :=
+  ∑ i, ell i * scalarStrictCap (h i) d (θ * u θ) (u θ)
+
+def weakCapacitySum (ell h : Fin r → ℝ) (d : ℝ) (u : ℝ → ℝ) (θ : ℝ) :=
+  ∑ i, ell i * scalarWeakCap (h i) d (θ * u θ) (u θ)
+
+theorem capacity_cancel (h θ : ℝ) {a : ℝ} (ha : 0 < a) :
+    scalarCapacity h (θ * a) a = max 0 (((θ * h) ^ 2 - 1) / h) := by
+  have hq : (θ * a * h) ^ 2 / a ^ 2 = (θ * h) ^ 2 := by field_simp
+  rw [scalarCapacity, hq]
+
+theorem capacity_continuous (h : ℝ) (hp : ∀ θ, 0 < u θ) :
+    Continuous (fun θ => scalarCapacity h (θ * u θ) (u θ)) := by
+  simp_rw [capacity_cancel h _ (hp _)]
+  fun_prop
+
+theorem capacity_selection (h a : ℝ) (hp : ∀ θ, 0 < u θ) (p : Prop) [Decidable p] :
+    Continuous (fun z => a * (if p then scalarCapacity h (z * u z) (u z) else 0)) := by
+  by_cases hi : p
+  · simp only [ite_eq_left hi]
+    exact continuous_const.mul (capacity_continuous h hp)
+  · simp only [ite_eq_right hi]
+    exact continuous_const
+
+/-- Strictly selected rows stay selected locally. Their contributions vary continuously. -/
+theorem strict_capacity_open (he : ∀ i, 0 < ell i) (hu : Continuous u)
+    (hp : ∀ θ, 0 < u θ) (h : Fin r → ℝ) (d : ℝ) :
+    IsOpen {θ | 1 < strictCapacitySum ell h d u θ} := by
+  refine isOpen_iff_mem_nhds.mpr fun θ hθ => ?_
+  let f (z : ℝ) := ∑ i, ell i * (if d * (1 + h i) < θ * u θ * h i then
+    scalarCapacity (h i) (z * u z) (u z) else 0)
+  have hf : Continuous f := by
+    apply continuous_finsetSum
+    intro i _
+    exact capacity_selection (h i) (ell i) hp (d * (1 + h i) < θ * u θ * h i)
+  have ha : ∀ᶠ z in 𝓝 θ, ∀ i, d * (1 + h i) < θ * u θ * h i →
+      d * (1 + h i) < z * u z * h i := by
+    apply eventually_all.mpr
+    intro i
+    by_cases hi : d * (1 + h i) < θ * u θ * h i
+    · have hc : Continuous (fun z => z * u z * h i) := by fun_prop
+      filter_upwards [hc.continuousAt.eventually (lt_mem_nhds hi)] with z hz _
+      exact hz
+    · exact Eventually.of_forall fun _ hi' => (hi hi').elim
+  have hz : 1 < f θ := hθ
+  filter_upwards [hf.continuousAt.eventually (lt_mem_nhds hz), ha] with z hz' ht
+  apply lt_of_lt_of_le (show 1 < f z from hz')
+  apply Finset.sum_le_sum
+  intro i _
+  apply mul_le_mul_of_nonneg_left _ (he i).le
+  split
+  · next hi => simp [scalarStrictCap, ht i hi]
+  · exact (scalar_cap_order _ _ _ _).1
+
+/-- Rows excluded from the weak selection stay excluded locally. -/
+theorem weak_capacity_open (he : ∀ i, 0 < ell i) (hu : Continuous u)
+    (hp : ∀ θ, 0 < u θ) (h : Fin r → ℝ) (d : ℝ) :
+    IsOpen {θ | weakCapacitySum ell h d u θ < 1} := by
+  refine isOpen_iff_mem_nhds.mpr fun θ hθ => ?_
+  let f (z : ℝ) := ∑ i, ell i * (if d * (1 + h i) ≤ θ * u θ * h i then
+    scalarCapacity (h i) (z * u z) (u z) else 0)
+  have hf : Continuous f := by
+    apply continuous_finsetSum
+    intro i _
+    exact capacity_selection (h i) (ell i) hp (d * (1 + h i) ≤ θ * u θ * h i)
+  have ha : ∀ᶠ z in 𝓝 θ, ∀ i, ¬ d * (1 + h i) ≤ θ * u θ * h i →
+      ¬ d * (1 + h i) ≤ z * u z * h i := by
+    apply eventually_all.mpr
+    intro i
+    by_cases hi : d * (1 + h i) ≤ θ * u θ * h i
+    · exact Eventually.of_forall fun _ hi' => (hi' hi).elim
+    · have hc : Continuous (fun z => z * u z * h i) := by fun_prop
+      filter_upwards [hc.continuousAt.eventually (gt_mem_nhds (lt_of_not_ge hi))] with z hz _
+      exact not_le.mpr hz
+  have hz : f θ < 1 := hθ
+  filter_upwards [hf.continuousAt.eventually (gt_mem_nhds hz), ha] with z hz' ht
+  apply lt_of_le_of_lt _ (show f z < 1 from hz')
+  apply Finset.sum_le_sum
+  intro i _
+  apply mul_le_mul_of_nonneg_left _ (he i).le
+  split
+  · exact (scalar_cap_order _ _ _ _).2.2
+  · next hi => simp [scalarWeakCap, ht i hi]
+
+theorem weak_capacity_zero (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i)
+    (hp : ∀ θ, 0 < u θ) (d : ℝ) : weakCapacitySum ell h d u 0 < 1 := by
+  apply lt_of_le_of_lt _ zero_lt_one
+  apply Finset.sum_nonpos
+  intro i _
+  apply mul_nonpos_of_nonneg_of_nonpos (he i).le
+  apply (scalar_cap_order _ _ _ _).2.2.trans
+  rw [capacity_cancel _ _ (hp 0)]
+  apply max_le le_rfl
+  exact div_nonpos_of_nonpos_of_nonneg (by norm_num) (hh i).le
+
+/-- One common parameter makes every row's potential weighted contribution exceed one. -/
+theorem capacity_large_parameter (hr : 0 < r) (he : ∀ i, 0 < ell i)
+    (hh : ∀ i, 0 < h i) (hp : ∀ θ, 0 < u θ) :
+    ∃ T : ℝ, 0 < T ∧ ∀ i, 1 < T * h i ∧
+      1 < ell i * scalarCapacity (h i) (T * u T) (u T) := by
+  have hn : (Finset.univ : Finset (Fin r)).Nonempty := ⟨⟨0,hr⟩, Finset.mem_univ _⟩
+  let b (i : Fin r) := (2 + h i / ell i) / h i
+  obtain ⟨j,_,hj⟩ := Finset.exists_max_image _ b hn
+  let T := b j
+  refine ⟨T,div_pos (add_pos (by norm_num) (div_pos (hh j) (he j))) (hh j),fun i => ?_⟩
+  have ht : 2 + h i / ell i ≤ T * h i :=
+    (div_le_iff₀ (hh i)).mp (hj i (Finset.mem_univ _))
+  have hf := div_pos (hh i) (he i)
+  refine ⟨by linarith only [ht,hf],?_⟩
+  rw [capacity_cancel _ _ (hp T), mul_comm, ← div_lt_iff₀ (he i)]
+  apply lt_of_lt_of_le _ (le_max_right _ _)
+  rw [lt_div_iff₀ (hh i), one_div_mul_eq_div]
+  linarith only [ht,hf,sq_nonneg (T * h i - 1)]
+
+/-- Strict slack ensures some row exceeds its floor, even for large parameters. -/
+theorem strict_capacity_large (hr : 0 < r) (he : ∀ i, 0 < ell i)
+    (hh : ∀ i, 0 < h i) (hp : ∀ θ, 0 < u θ)
+    (hb : (∑ i, ell i * (d * (1 + h i))) < 1)
+    (hm : ∀ θ, (∑ i, ell i * max (u θ) (max (θ * u θ * h i) (d * (1 + h i)))) = 1) :
+    ∃ T : ℝ, 0 < T ∧ 1 < strictCapacitySum ell h d u T := by
+  obtain ⟨T,hT,ht⟩ := capacity_large_parameter hr he hh hp
+  have hj : ∃ i, d * (1 + h i) < T * u T * h i := by
+    by_contra! hz
+    have hw (i : Fin r) : u T ≤ T * u T * h i := by
+      rw [mul_comm T, mul_assoc]
+      exact le_mul_of_one_le_right (hp T).le (ht i).1.le
+    have hsum : (∑ i, ell i * (d * (1 + h i))) = 1 := by
+      refine Eq.trans ?_ (hm T)
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [max_eq_right (hz i), max_eq_right ((hw i).trans (hz i))]
+    exact hb.ne hsum
+  obtain ⟨j,hj⟩ := hj
+  refine ⟨T,hT,?_⟩
+  have hv : 1 < ell j * scalarStrictCap (h j) d (T * u T) (u T) := by
+    simpa [scalarStrictCap, hj] using (ht j).2
+  apply hv.trans_le
+  exact Finset.single_le_sum
+    (f := fun i => ell i * scalarStrictCap (h i) d (T * u T) (u T))
+    (fun i _ => mul_nonneg (he i).le (scalar_cap_order _ _ _ _).1) (Finset.mem_univ _)
+
+/-- The cut exists without any continuity assumption on either selected sum. -/
+theorem capacity_meet (hr : 0 < r) (he : ∀ i, 0 < ell i)
+    (hh : ∀ i, 0 < h i) (hu : Continuous u) (hp : ∀ θ, 0 < u θ)
+    (hb : (∑ i, ell i * (d * (1 + h i))) < 1)
+    (hm : ∀ θ, (∑ i, ell i * max (u θ) (max (θ * u θ * h i) (d * (1 + h i)))) = 1) :
+    ∃ θ : ℝ, 0 < θ ∧ strictCapacitySum ell h d u θ ≤ 1 ∧ 1 ≤ weakCapacitySum ell h d u θ := by
+  obtain ⟨T,hT,hhi⟩ := strict_capacity_large hr he hh hp hb hm
+  have hlo := weak_capacity_zero he hh hp d
+  by_contra hn
+  have hsub : Set.Icc 0 T ⊆ {θ | weakCapacitySum ell h d u θ < 1} ∪
+      {θ | 1 < strictCapacitySum ell h d u θ} := by
+    intro θ hθ
+    rcases lt_or_ge (weakCapacitySum ell h d u θ) 1 with hl|hl
+    · exact Or.inl hl
+    right
+    change 1 < strictCapacitySum ell h d u θ
+    apply lt_of_not_ge
+    intro hv
+    have ht : 0 < θ := hθ.1.lt_of_ne (by
+      rintro rfl
+      exact hlo.not_ge hl)
+    exact hn ⟨θ,ht,hv,hl⟩
+  obtain ⟨θ,_,hw,hs⟩ := isPreconnected_Icc _ _ (weak_capacity_open he hu hp h d)
+    (strict_capacity_open he hu hp h d) hsub ⟨0,⟨le_rfl,hT.le⟩,hlo⟩ ⟨T,⟨hT.le,le_rfl⟩,hhi⟩
+  have hw' : weakCapacitySum ell h d u θ < 1 := hw
+  have hs' : 1 < strictCapacitySum ell h d u θ := hs
+  exact (hw'.trans hs').not_ge (Finset.sum_le_sum fun i _ =>
+    mul_le_mul_of_nonneg_left (scalar_cap_order _ _ _ _).2.1 (he i).le)
+
+/-- A positive two-level solution with a supporting multiplier exists strictly
+below the directional ceiling. Several rows can tie at the same level. -/
+theorem scalar_crossing (hr : 0 < r) (he : ∀ i, 0 < ell i)
+    (hh : ∀ i, 0 < h i) (hd : 0 ≤ d) (hb : (∑ i, ell i * (d * (1 + h i))) < 1) :
+    ∃ x t gamma μ, scalarBudget ell h x d t ∧ scalarCertificate ell h x gamma d t μ := by
+  obtain ⟨u,hu,hp,hm⟩ := limit_selection hr he hh hd hb
+  obtain ⟨θ,hθ,hl,hw⟩ := capacity_meet hr he hh hu hp hb hm
+  obtain ⟨hx,gamma,hg⟩ := scalar_certificate_clip
+    (x := fun i => max (u θ) (max (θ * u θ * h i) (d * (1 + h i))))
+    hh (hp θ) (mul_pos hθ (hp θ)) (fun _ => rfl) (hm θ) hl hw
+  exact ⟨_,_,gamma,_,hx,hg⟩
+
+end CapacityCrossing
+
+/-! Order of the two levels and a bisection enclosure for the scalar optimization. -/
+
+section CapacityBisection
+
+variable {r : ℕ} {ell h : Fin r → ℝ} {d : ℝ} {u : ℝ → ℝ}
+
+def capacityBudget (ell h : Fin r → ℝ) (d θ a : ℝ) :=
+  ∑ i, ell i * max a (max (θ * a * h i) (d * (1 + h i)))
+
+/-- Two unit-budget choices cannot be strictly ordered in both levels. -/
+theorem capacity_no_domination (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i)
+    (hb : (∑ i, ell i * (d * (1 + h i))) < 1)
+    {a b v w : ℝ} (ha : capacityBudget ell h d a v = 1)
+    (hb' : capacityBudget ell h d b w = 1) (hv : v < w) (hy : a * v < b * w) : False := by
+  have hex : ∃ i, d * (1 + h i) < max w (b * w * h i) := by
+    by_contra! hn
+    have heq : capacityBudget ell h d b w = ∑ i, ell i * (d * (1 + h i)) := by
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [← max_assoc, max_eq_right (hn i)]
+    exact hb.ne (heq.symm.trans hb')
+  obtain ⟨j,hj⟩ := hex
+  have hs (i : Fin r) : max v (a * v * h i) < max w (b * w * h i) :=
+    max_lt (lt_max_of_lt_left hv) (lt_max_of_lt_right (mul_lt_mul_of_pos_right hy (hh i)))
+  have hlt : capacityBudget ell h d a v < capacityBudget ell h d b w := by
+    apply Finset.sum_lt_sum
+    · intro i _
+      rw [← max_assoc, ← max_assoc]
+      exact mul_le_mul_of_nonneg_left (max_le_max (hs i).le le_rfl) (he i).le
+    · refine ⟨j, Finset.mem_univ _, ?_⟩
+      rw [← max_assoc, ← max_assoc, max_eq_left hj.le]
+      exact mul_lt_mul_of_pos_left (max_lt (hs j) hj) (he j)
+  exact hlt.ne (ha.trans hb'.symm)
+
+theorem capacity_levels_order (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i)
+    (hb : (∑ i, ell i * (d * (1 + h i))) < 1)
+    (hp : ∀ θ, 0 < u θ) (hm : ∀ θ, capacityBudget ell h d θ (u θ) = 1)
+    {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) :
+    u b ≤ u a ∧ a * u a ≤ b * u b := by
+  constructor
+  · by_contra! hv
+    rcases hab.eq_or_lt with h0|h0
+    · exact hv.ne (congrArg u h0)
+    exact capacity_no_domination he hh hb (hm a) (hm b) hv
+      ((mul_lt_mul_of_pos_right h0 (hp a)).trans_le
+        (mul_le_mul_of_nonneg_left hv.le (ha.trans hab)))
+  · by_contra! hy
+    have hv : u b < u a := lt_of_not_ge fun h =>
+      hy.not_ge (mul_le_mul hab h (hp a).le (ha.trans hab))
+    exact capacity_no_domination he hh hb (hm b) (hm a) hv hy
+
+/-- The two sums are nondecreasing, with ties included only in the weak sum. -/
+theorem capacity_sums_monotone (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i)
+    (hb : (∑ i, ell i * (d * (1 + h i))) < 1)
+    (hp : ∀ θ, 0 < u θ) (hm : ∀ θ, capacityBudget ell h d θ (u θ) = 1) :
+    MonotoneOn (strictCapacitySum ell h d u) (Set.Ici 0) ∧
+    MonotoneOn (weakCapacitySum ell h d u) (Set.Ici 0) := by
+  have hc {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (i : Fin r) :
+      scalarCapacity (h i) (a * u a) (u a) ≤ scalarCapacity (h i) (b * u b) (u b) := by
+    rw [capacity_cancel _ _ (hp a), capacity_cancel _ _ (hp b)]
+    apply max_le_max le_rfl
+    exact div_le_div_of_nonneg_right (sub_le_sub
+      (pow_le_pow_left₀ (mul_nonneg ha (hh i).le) (mul_le_mul_of_nonneg_right hab (hh i).le) 2)
+      le_rfl) (hh i).le
+  constructor
+  · intro a ha b _ hab
+    have hy := (capacity_levels_order he hh hb hp hm ha hab).2
+    apply Finset.sum_le_sum
+    intro i _
+    apply mul_le_mul_of_nonneg_left _ (he i).le
+    by_cases hi : d * (1 + h i) < a * u a * h i
+    · have hf := hi.trans_le (mul_le_mul_of_nonneg_right hy (hh i).le)
+      simpa only [scalarStrictCap, ite_eq_left hi, ite_eq_left hf] using hc ha hab i
+    · rw [scalarStrictCap, ite_eq_right hi]
+      exact (scalar_cap_order _ _ _ _).1
+  · intro a ha b _ hab
+    have hy := (capacity_levels_order he hh hb hp hm ha hab).2
+    apply Finset.sum_le_sum
+    intro i _
+    apply mul_le_mul_of_nonneg_left _ (he i).le
+    by_cases hi : d * (1 + h i) ≤ a * u a * h i
+    · have hf := hi.trans (mul_le_mul_of_nonneg_right hy (hh i).le)
+      simpa only [scalarWeakCap, ite_eq_left hi, ite_eq_left hf] using hc ha hab i
+    · rw [scalarWeakCap, ite_eq_right hi]
+      obtain ⟨hl, hw, _⟩ := scalar_cap_order (h i) d (b * u b) (u b)
+      exact hl.trans hw
+
+def capacityCut (S W : ℝ → ℝ) (θ : ℝ) :=
+  0 < θ ∧ S θ ≤ 1 ∧ 1 ≤ W θ
+
+def capacityEnclosed (S W : ℝ → ℝ) (p : ℝ × ℝ) :=
+  0 ≤ p.1 ∧ ∃ θ ∈ Set.Icc p.1 p.2, capacityCut S W θ
+
+def capacityStep (S W : ℝ → ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
+  let m := (p.1 + p.2) / 2
+  if W m < 1 then (m, p.2) else if 1 < S m then (p.1, m) else (m, m)
+
+def capacityBisect (S W : ℝ → ℝ) (T : ℝ) : ℕ → ℝ × ℝ
+  | 0 => (0, T)
+  | n + 1 => capacityStep S W (capacityBisect S W T n)
+
+variable {S W : ℝ → ℝ} {T : ℝ}
+
+/-- With exact comparisons the midpoint either solves both tests or
+cuts away only points that cannot solve them. -/
+theorem capacity_step (hs : MonotoneOn S (Set.Ici 0)) (hw : MonotoneOn W (Set.Ici 0))
+    {p : ℝ × ℝ} (hen : capacityEnclosed S W p) :
+    let q := capacityStep S W p
+    capacityEnclosed S W q ∧ p.1 ≤ q.1 ∧ q.2 ≤ p.2 ∧ q.2 - q.1 ≤ (p.2 - p.1) / 2 := by
+  obtain ⟨ha,θ,⟨hl,hr⟩,ht,hsθ,hwθ⟩ := hen
+  let m := (p.1 + p.2) / 2
+  have hm : 0 < m := by dsimp [m]; linarith only [ha,hr,ht]
+  have hlm : p.1 ≤ m := by dsimp [m]; linarith only [hl,hr]
+  have hmr : m ≤ p.2 := by dsimp [m]; linarith only [hl,hr]
+  unfold capacityStep
+  dsimp only
+  split
+  · next h =>
+    have hmθ : m ≤ θ := le_of_not_gt fun h' => h.not_ge
+      (hwθ.trans (hw ht.le hm.le h'.le))
+    exact ⟨⟨hm.le,θ,⟨hmθ,hr⟩,ht,hsθ,hwθ⟩,hlm,le_rfl,by dsimp; linarith⟩
+  · next h =>
+    split
+    · next h' =>
+      have hθm : θ ≤ m := le_of_not_gt fun ht' => h'.not_ge
+        ((hs hm.le ht.le ht'.le).trans hsθ)
+      exact ⟨⟨ha,θ,⟨hl,hθm⟩,ht,hsθ,hwθ⟩,le_rfl,hmr,by dsimp; linarith⟩
+    · next h' =>
+      exact ⟨⟨hm.le,m,⟨le_rfl,le_rfl⟩,hm,le_of_not_gt h',le_of_not_gt h⟩,
+        hlm,hmr,by dsimp; linarith only [hl,hr]⟩
+
+theorem capacity_geometric (hs : MonotoneOn S (Set.Ici 0)) (hw : MonotoneOn W (Set.Ici 0))
+    (hen : capacityEnclosed S W (0,T)) (n : ℕ) :
+    let p := capacityBisect S W T n
+    capacityEnclosed S W p ∧ p.2 ≤ T ∧ p.2 - p.1 ≤ T / 2 ^ n := by
+  induction n with
+  | zero => exact ⟨hen,le_rfl,by simp [capacityBisect]⟩
+  | succ n ih =>
+    obtain ⟨hc,hr,hwidth⟩ := ih
+    obtain ⟨hnew,_,hr',hhalf⟩ := capacity_step hs hw hc
+    refine ⟨hnew, hr'.trans hr, hhalf.trans ?_⟩
+    rw [show T / 2 ^ (n + 1) = T / 2 ^ n / 2 from by rw [pow_succ]; field_simp]
+    exact div_le_div_of_nonneg_right hwidth (by norm_num)
+
+/-- The midpoint error is measured to some valid supporting parameter.
+The supporting parameter need not be unique. -/
+theorem capacity_midpoint (hs : MonotoneOn S (Set.Ici 0)) (hw : MonotoneOn W (Set.Ici 0))
+    (hen : capacityEnclosed S W (0,T)) (n : ℕ) :
+    let p := capacityBisect S W T n
+    ∃ θ ∈ Set.Icc p.1 p.2, capacityCut S W θ ∧
+      |(p.1 + p.2) / 2 - θ| ≤ T / 2 ^ (n + 1) := by
+  obtain ⟨⟨_,θ,⟨hl,hr⟩,ht⟩,_,hwidth⟩ := capacity_geometric hs hw hen n
+  refine ⟨θ,⟨hl,hr⟩,ht,?_⟩
+  rw [show T / 2 ^ (n + 1) = T / 2 ^ n / 2 from by rw [pow_succ]; field_simp, abs_le]
+  constructor <;> linarith only [hl,hr,hwidth]
+
+/-- Any positive endpoint whose strict sum exceeds one yields a valid
+initial interval. Such endpoints exist by strict_capacity_large. -/
+theorem capacity_start (hr : 0 < r) (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i)
+    (hb : (∑ i, ell i * (d * (1 + h i))) < 1) (hu : Continuous u)
+    (hp : ∀ θ, 0 < u θ) (hm : ∀ θ, capacityBudget ell h d θ (u θ) = 1)
+    (hT : 0 < T) (hS : 1 < strictCapacitySum ell h d u T) :
+    capacityEnclosed (strictCapacitySum ell h d u) (weakCapacitySum ell h d u) (0,T) := by
+  obtain ⟨θ,hθ,hl,hw⟩ := capacity_meet hr he hh hu hp hb hm
+  have hs := (capacity_sums_monotone he hh hb hp hm).1
+  have ht : θ ≤ T := le_of_not_gt fun ht' => hS.not_ge ((hs hT.le hθ.le ht'.le).trans hl)
+  exact ⟨le_rfl,θ,⟨hθ.le,ht⟩,hθ,hl,hw⟩
+
+/-- The bracket contains a parameter certifying a global optimizer and contracts
+geometrically in the parameter. No objective bound for floating-point iterations is used. -/
+theorem scalar_bisection (hr : 0 < r) (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i)
+    (hb : (∑ i, ell i * (d * (1 + h i))) < 1) (hu : Continuous u)
+    (hp : ∀ θ, 0 < u θ) (hm : ∀ θ, capacityBudget ell h d θ (u θ) = 1)
+    (hT : 0 < T) (hS : 1 < strictCapacitySum ell h d u T) (n : ℕ) :
+    let p := capacityBisect (strictCapacitySum ell h d u) (weakCapacitySum ell h d u) T n
+    0 ≤ p.1 ∧ p.2 ≤ T ∧ p.2 - p.1 ≤ T / 2 ^ n ∧
+      ∃ θ ∈ Set.Icc p.1 p.2, 0 < θ ∧ |(p.1 + p.2) / 2 - θ| ≤ T / 2 ^ (n + 1) ∧
+        let x := fun i => max (u θ) (max (θ * u θ * h i) (d * (1 + h i)))
+        scalarBudget ell h x d (1 / (θ * u θ)) ∧
+        ∃ g, scalarCertificate ell h x g d (1 / (θ * u θ)) (1 / u θ ^ 2) := by
+  obtain ⟨hs,hw⟩ := capacity_sums_monotone he hh hb hp hm
+  have h0 := capacity_start hr he hh hb hu hp hm hT hS
+  obtain ⟨hen,hhi,hwidth⟩ := capacity_geometric hs hw h0 n
+  obtain ⟨θ,hθ,⟨ht,hl,hr'⟩,hmid⟩ := capacity_midpoint hs hw h0 n
+  exact ⟨hen.1,hhi,hwidth,θ,hθ,ht,hmid,
+    scalar_certificate_clip hh (hp θ) (mul_pos ht (hp θ)) (fun _ => rfl) (hm θ) hl hr'⟩
+
+end CapacityBisection
+
+/-! A continuum of supporting levels for one allocation. -/
+
+section TwoLosses
+
+def tiedStrength : Fin 2 → ℝ := ![3/2,4/3]
+
+def tiedWeight : Fin 2 → ℝ := ![2,3]
+
+def tiedScale : Fin 2 → ℝ := ![2/5,3/5]
+
+theorem tied_weight_pos (i : Fin 2) : 0 < tiedWeight i := by
+  fin_cases i <;> norm_num [tiedWeight]
+
+theorem tied_floor_cost :
+    (∑ i, (1:ℝ) * ((2/15) * (1 + tiedWeight i))) = 14/15 := by
+  norm_num [Fin.sum_univ_two, tiedWeight]
+
+theorem tied_allocation {a : ℝ} (ha : a ≤ 2/5) (i : Fin 2) :
+    tiedScale i = max a (max ((1/5) * tiedWeight i) ((2/15) * (1 + tiedWeight i))) := by
+  fin_cases i
+  · norm_num [tiedWeight, tiedScale, max_eq_right ha]
+  · have hl : a ≤ 3/5 := by linarith only [ha]
+    norm_num [tiedWeight, tiedScale, max_eq_right hl]
+
+variable {u : ℝ → ℝ} {θ : ℝ}
+
+/-- Above the threshold the budget forces the product of the two parameters to stay fixed. -/
+theorem tied_level (hm : ∀ z, capacityBudget (fun _ => 1) tiedWeight (2/15) z (u z) = 1)
+    (ht : 1/2 ≤ θ) :
+    u θ = 1 / (5 * θ) ∧ θ * u θ = 1/5 ∧ u θ ≤ 2/5 := by
+  have ht0 : 0 < θ := by linarith only [ht]
+  let v := 1 / (5 * θ)
+  have hv : v ≤ 2/5 := (div_le_iff₀ (by positivity : 0 < 5 * θ)).mpr (by linarith only [ht])
+  have hy : θ * v = 1/5 := by unfold v; field_simp
+  have ha : capacityBudget (fun _ => 1) tiedWeight (2/15) θ v = 1 := by
+    calc
+      _ = ∑ i, (1:ℝ) * tiedScale i := by
+        apply Finset.sum_congr rfl
+        intro i _
+        rw [hy, tied_allocation hv i]
+      _ = 1 := by norm_num [tiedScale, Fin.sum_univ_two]
+  have hb := tied_floor_cost.trans_lt (by norm_num : (14:ℝ)/15 < 1)
+  have he (i : Fin 2) : (0:ℝ) < (fun _ : Fin 2 => (1:ℝ)) i := zero_lt_one
+  have heq : u θ = v := by
+    rcases lt_trichotomy (u θ) v with h|h|h
+    · exact (capacity_no_domination he tied_weight_pos hb (hm θ) ha h
+        (mul_lt_mul_of_pos_left h ht0)).elim
+    · exact h
+    · exact (capacity_no_domination he tied_weight_pos hb ha (hm θ) h
+        (mul_lt_mul_of_pos_left h ht0)).elim
+  exact ⟨heq,by rw [heq,hy],heq.trans_le hv⟩
+
+theorem tied_capacity_sums (hp : ∀ z, 0 < u z)
+    (hm : ∀ z, capacityBudget (fun _ => 1) tiedWeight (2/15) z (u z) = 1)
+    (ht : 1/2 ≤ θ) :
+    strictCapacitySum (fun _ => 1) tiedWeight (2/15) u θ = 3 * θ ^ 2 - 1/3 ∧
+    weakCapacitySum (fun _ => 1) tiedWeight (2/15) u θ = 5 * θ ^ 2 - 5/6 := by
+  have hy := (tied_level hm ht).2.1
+  have hc2 : scalarCapacity 2 (θ * u θ) (u θ) = 2 * θ ^ 2 - 1/2 := by
+    rw [capacity_cancel _ _ (hp θ)]
+    rw [max_eq_right (by nlinarith only [ht] : 0 ≤ ((θ * 2) ^ 2 - 1) / 2)]
+    ring
+  have hc3 : scalarCapacity 3 (θ * u θ) (u θ) = 3 * θ ^ 2 - 1/3 := by
+    rw [capacity_cancel _ _ (hp θ)]
+    rw [max_eq_right (by nlinarith only [ht] : 0 ≤ ((θ * 3) ^ 2 - 1) / 3)]
+    ring
+  have h2 : (2:ℝ)/15 * (1 + 2) = θ * u θ * 2 := by rw [hy]; norm_num
+  have h3 : (2:ℝ)/15 * (1 + 3) < θ * u θ * 3 := by rw [hy]; norm_num
+  simp only [strictCapacitySum, weakCapacitySum, Fin.sum_univ_two, one_mul,
+    show tiedWeight 0 = 2 from rfl, show tiedWeight 1 = 3 from rfl,
+    scalarStrictCap, scalarWeakCap, ite_eq_right h2.not_lt, ite_eq_left h2.le,
+    ite_eq_left h3, ite_eq_left h3.le, hc2, hc3]
+  constructor <;> ring
+
+theorem tied_interval_lower (ht : θ ∈ Set.Icc (Real.sqrt (11/30)) (2/3)) :
+    1/2 ≤ θ := by
+  have hx := Real.sqrt_le_iff.mp ht.1
+  nlinarith only [hx.1, hx.2]
+
+/-- Exactly this closed interval passes both tests. The optimizer is constant on it. -/
+theorem tied_crossing_interval (hp : ∀ z, 0 < u z)
+    (hm : ∀ z, capacityBudget (fun _ => 1) tiedWeight (2/15) z (u z) = 1) (θ : ℝ) :
+    capacityCut (strictCapacitySum (fun _ => 1) tiedWeight (2/15) u)
+      (weakCapacitySum (fun _ => 1) tiedWeight (2/15) u) θ ↔
+      θ ∈ Set.Icc (Real.sqrt (11/30)) (2/3) := by
+  constructor
+  · rintro ⟨hθ,hs,hw⟩
+    have ht : 1/2 ≤ θ := by
+      by_contra! hn
+      have hb := tied_floor_cost.trans_lt (by norm_num : (14:ℝ)/15 < 1)
+      have hmono := (capacity_sums_monotone (fun _ => zero_lt_one) tied_weight_pos hb hp hm).2
+      have hw0 := hw.trans (hmono hθ.le (by norm_num : (0:ℝ) ≤ 1/2) hn.le)
+      rw [(tied_capacity_sums hp hm le_rfl).2] at hw0
+      norm_num at hw0
+    obtain ⟨hs',hw'⟩ := tied_capacity_sums hp hm ht
+    rw [hs'] at hs
+    rw [hw'] at hw
+    exact ⟨Real.sqrt_le_iff.mpr ⟨hθ.le,by linarith only [hw]⟩,by nlinarith only [ht,hs]⟩
+  · intro ht
+    have hl := tied_interval_lower ht
+    have hsq := pow_le_pow_left₀ (by linarith only [hl] : 0 ≤ θ) ht.2 2
+    have hsq' := (Real.sqrt_le_iff.mp ht.1).2
+    obtain ⟨hs,hw⟩ := tied_capacity_sums hp hm hl
+    refine ⟨by linarith only [hl],?_,?_⟩
+    · rw [hs]
+      linarith only [hsq]
+    · rw [hw]
+      linarith only [hsq']
+
+theorem tied_certificate (ht : θ ∈ Set.Icc (Real.sqrt (11/30)) (2/3)) :
+    scalarBudget (fun _ => 1) tiedWeight tiedScale (2/15) 5 ∧
+    ∃ g, scalarCertificate (fun _ => 1) tiedWeight tiedScale g (2/15) 5 (25 * θ ^ 2) := by
+  have hb := tied_floor_cost.trans_lt (by norm_num : (14:ℝ)/15 < 1)
+  obtain ⟨u,_,hp,hm⟩ := limit_selection (by decide : 0 < 2) (fun _ => zero_lt_one)
+    tied_weight_pos (by norm_num : (0:ℝ) ≤ 2/15) hb
+  obtain ⟨hθ,hl,hw⟩ := (tied_crossing_interval hp hm θ).mpr ht
+  obtain ⟨hv,hy,ha⟩ := tied_level hm (tied_interval_lower ht)
+  have hx (i : Fin 2) : tiedScale i =
+      max (u θ) (max (θ * u θ * tiedWeight i) ((2/15) * (1 + tiedWeight i))) := by
+    rw [hy]
+    exact tied_allocation ha i
+  have hm' : (∑ i, (1:ℝ) * tiedScale i) = 1 := by norm_num [tiedScale, Fin.sum_univ_two]
+  have hc := scalar_certificate_clip tied_weight_pos (hp θ) (mul_pos hθ (hp θ)) hx hm' hl hw
+  have ht' : 1 / (θ * u θ) = 5 := by rw [hy]; norm_num
+  have hμ : 1 / u θ ^ 2 = 25 * θ ^ 2 := by rw [hv]; field_simp; ring
+  rw [ht',hμ] at hc
+  exact hc
+
+theorem tied_nonunique :
+    ∃ u : ℝ → ℝ, Continuous u ∧ (∀ z, 0 < u z) ∧
+      (∀ z, capacityBudget (fun _ => 1) tiedWeight (2/15) z (u z) = 1) ∧
+      let S := strictCapacitySum (fun _ => 1) tiedWeight (2/15) u
+      let W := weakCapacitySum (fun _ => 1) tiedWeight (2/15) u
+      (5:ℝ)/8 < 2/3 ∧ capacityCut S W (5/8) ∧ capacityCut S W (2/3) := by
+  have hb := tied_floor_cost.trans_lt (by norm_num : (14:ℝ)/15 < 1)
+  obtain ⟨u,hu,hp,hm⟩ := limit_selection (by decide : 0 < 2) (fun _ => zero_lt_one)
+    tied_weight_pos (by norm_num : (0:ℝ) ≤ 2/15) hb
+  refine ⟨u,hu,hp,hm,by norm_num,(tied_crossing_interval hp hm _).mpr ?_,
+    (tied_crossing_interval hp hm _).mpr ?_⟩ <;> (rw [Set.mem_Icc, Real.sqrt_le_iff]; norm_num)
+
+theorem tied_optimum : IsGreatest (jointValues 2 tiedStrength (2/15)) (24/55) := by
+  have hs : ∀ i, 1 ≤ tiedStrength i := by intro i; fin_cases i <;> norm_num [tiedStrength]
+  have hl : floorLevel 2 tiedStrength (fun _ => 1) (4/3) := by
+    refine ⟨by norm_num, by norm_num [Fin.sum_univ_two], ?_⟩
+    intro i
+    fin_cases i <;> norm_num [tiedStrength]
+  have hw : jointWeight tiedStrength (fun _ => 1) = tiedWeight := by
+    funext i
+    fin_cases i <;> norm_num [jointWeight, tiedStrength, tiedWeight]
+  obtain ⟨hb,g,hg⟩ := tied_certificate
+    (by (rw [Set.mem_Icc, Real.sqrt_le_iff]; norm_num) : (5:ℝ)/8 ∈ Set.Icc (Real.sqrt (11/30)) (2/3))
+  rw [← hw] at hb hg
+  have h := joint_certificate (by decide) (by decide) hs hl
+    (by norm_num : (0:ℝ) ≤ 2/15) hb hg
+  norm_num [scalarPrice, tiedScale, Fin.sum_univ_two] at h
+  exact h
+
+end TwoLosses
+
+end
+
+section
+/-! Attainment, boundary cases and classification of all joint optimizers. -/
+variable {n r : ℕ} {s ell x h a p b gamma : Fin r → ℝ} {q g d t μ v : ℝ}
+
+theorem joint_ceiling_support (hr : 0 < r) (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i)
+    (hd : 0 < d) (hm : (∑ i, ell i * (d * (1 + h i))) = 1) :
+    ∃ x t gamma μ, scalarBudget ell h x d t ∧ scalarCertificate ell h x gamma d t μ := by
+  let x (i : Fin r) := d * (1+h i)
+  have hx (i : Fin r) : 0 < x i := mul_pos hd (add_pos zero_lt_one (hh i))
+  have hn : (Finset.univ : Finset (Fin r)).Nonempty := ⟨⟨0,hr⟩,Finset.mem_univ _⟩
+  obtain ⟨k,_,hk⟩ := Finset.exists_max_image _ (fun i => h i/x i) hn
+  let g (i : Fin r) := if i = k then 1/ell i else 0
+  let f i := (1+g i*h i)/x i^2
+  obtain ⟨m,_,hf⟩ := Finset.exists_max_image _ f hn
+  refine ⟨x,h k/x k,g,f m,⟨hx,hm,fun _ => le_rfl,fun i => hk i (Finset.mem_univ _)⟩,
+    ?_,?_,?_,fun i => ⟨hf i (Finset.mem_univ _),Or.inl rfl⟩⟩
+  · intro i
+    exact ite_nonneg (one_div_pos.mpr (he i)).le le_rfl
+  · simp [g,mul_ite,(he k).ne']
+  · intro i
+    by_cases hi : i = k
+    · exact Or.inr (by rw [hi])
+    exact Or.inl (by simp [g,hi])
+
+theorem joint_ceiling_sum (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q) (d : ℝ) :
+    (∑ i, ell i * (d * (1 + jointWeight s ell i))) = d * floorTotal s ell := by
+  rw [floorTotal,Finset.mul_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [joint_weight_floor hs hl,floorTerm]
+  ring
+
+theorem joint_infeasible (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j)
+    (hl : floorLevel n s ell q) (hd : 1 / floorTotal s ell < d) :
+    jointValues n s d = ∅ := by
+  apply Set.eq_empty_of_forall_notMem
+  rintro g ⟨w,hw,_,hf⟩
+  exact hd.not_ge ((floor_optimum hn hr hs hl).2 (show d ∈ floorValues n s from ⟨w,hw,hf⟩))
+
+theorem joint_support (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j)
+    (hl : floorLevel n s ell q) (hd : 0 ≤ d) (hu : d ≤ 1 / floorTotal s ell) :
+    ∃ x t gamma μ, scalarBudget ell (jointWeight s ell) x d t ∧
+      scalarCertificate ell (jointWeight s ell) x gamma d t μ ∧
+      IsGreatest (jointValues n s d) ((n:ℝ)^2 / scalarPrice ell x t) := by
+  have he (i : Fin r) := (floor_basic hs hl i).1.1
+  have hh := joint_weight_pos hs hl
+  have hp := floor_total_pos hn hs hl
+  have hb : ∃ x t gamma μ, scalarBudget ell (jointWeight s ell) x d t ∧
+      scalarCertificate ell (jointWeight s ell) x gamma d t μ := by
+    rcases hu.eq_or_lt with h|h
+    · apply joint_ceiling_support hr he hh ((div_pos zero_lt_one hp).trans_eq h.symm)
+      rw [joint_ceiling_sum hs hl,h,div_mul_cancel₀ _ hp.ne']
+    · apply scalar_crossing hr he hh hd
+      rw [joint_ceiling_sum hs hl]
+      exact (lt_div_iff₀ hp).mp h
+  obtain ⟨x,t,gamma,μ,hx,hc⟩ := hb
+  exact ⟨x,t,gamma,μ,hx,hc,joint_certificate hn hr hs hl hd hx hc⟩
+
+theorem joint_row_equality (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q)
+    (hd : 0 ≤ d) (hb : scalarBudget ell (jointWeight s ell) x d t)
+    (hc : scalarCertificate ell (jointWeight s ell) x gamma d t μ)
+    (hv : ∀ j, admissibleRow d v (s j) (ell j) (p j) (b j))
+    (hm : ∑ j, p j = 1) (hp : (∑ j, b j) + v = scalarPrice ell x t) :
+    v = t ∧ (∀ j, p j = ell j * x j) ∧ (∀ j, b j = ell j / x j) := by
+  have he (i : Fin r) := (floor_basic hs hl i).1.1
+  let z (i : Fin r) := p i / ell i
+  have hi (i : Fin r) := joint_rescale hd (he i) (floor_basic hs hl i).2.1 (hv i)
+  have hz : scalarBudget ell (jointWeight s ell) z d v := by
+    refine ⟨fun i => (hi i).1,?_,?_,?_⟩
+    · exact (Finset.sum_congr rfl fun i _ => mul_div_cancel₀ _ (he i).ne').trans hm
+    · intro i
+      rw [joint_weight_floor hs hl]
+      exact (hi i).2.2
+    · intro i
+      rw [joint_weight_price hs hl]
+      exact (hi i).2.1.trans (hv i).2.2.2.2.1
+  have hz' : scalarPrice ell z v ≤ scalarPrice ell x t :=
+    (add_le_add_left (Finset.sum_le_sum fun j _ => (hi j).2.1) _).trans_eq hp
+  obtain ⟨hzx,rfl⟩ := scalar_certificate_unique he
+    (fun i => (joint_weight_pos hs hl i).le) hb hz hc hz'
+  rw [← hzx]
+  refine ⟨rfl,fun j => (mul_div_cancel₀ _ (he j).ne').symm,?_⟩
+  rw [← hzx] at hp
+  have hu : ∑ j, b j = ∑ j, ell j / z j := add_right_cancel hp
+  intro j
+  by_contra ha
+  have ht : (∑ i, ell i / z i) < ∑ i, b i :=
+    Finset.sum_lt_sum (fun i _ => (hi i).2.1)
+      ⟨j,Finset.mem_univ _,lt_of_le_of_ne (hi j).2.1 (Ne.symm ha)⟩
+  exact ht.ne hu.symm
+
+theorem joint_scale_bound (hr : 0 < r) (hs : ∀ j, 1 ≤ s j)
+    (hl : floorLevel n s ell q) (hd : 0 ≤ d)
+    (hb : scalarBudget ell (jointWeight s ell) x d t)
+    (hc : scalarCertificate ell (jointWeight s ell) x gamma d t μ) (i : Fin r) :
+    x i * (q-1) ≤ d*q ∨ x i * t * (q-1) ≤ 1 := by
+  have he (j : Fin r) := (floor_basic hs hl j).1.1
+  have hh := joint_weight_pos hs hl
+  have ht := (joint_price_pos hr he hh hb).1
+  have hq := sub_pos.mpr hl.1
+  have hlim (j : Fin r) : jointWeight s ell j * (q-1) ≤ 1 := by
+    rw [jointWeight,div_mul_eq_mul_div,div_le_iff₀ (sub_pos.mpr (floor_basic hs hl j).2.1)]
+    linarith only [(floor_basic hs hl j).2.2.2]
+  have hsupp {k : Fin r} (hg : gamma k ≠ 0) : x k*t*(q-1) ≤ 1 := by
+    rw [mul_comm (x k),← (hc.2.2.1 k).resolve_left hg,div_mul_cancel₀ _ (hb.1 k).ne']
+    exact hlim k
+  rcases (hc.2.2.2 i).2 with h|h
+  · left
+    rw [h,mul_assoc]
+    exact mul_le_mul_of_nonneg_left (by linarith only [hlim i]) hd
+  right
+  by_cases hgi : gamma i = 0
+  · have hk : ∃ k, gamma k ≠ 0 := by
+      by_contra! ha
+      have hf := hc.2.1
+      simp [ha] at hf
+    obtain ⟨k,hgk⟩ := hk
+    rw [hgi,zero_mul,add_zero] at h
+    have h₁ : 1 / x k ^ 2 ≤ 1 / x i ^ 2 :=
+      (div_le_div_of_nonneg_right (le_add_of_nonneg_right (mul_nonneg
+        (hc.1 k) (hh k).le)) (sq_nonneg _)).trans ((hc.2.2.2 k).1.trans_eq h.symm)
+    have h₂ := (one_div_le_one_div (pow_pos (hb.1 k) 2) (pow_pos (hb.1 i) 2)).mp h₁
+    have h₃ : x i ≤ x k := by nlinarith only [h₂,hb.1 k,hb.1 i]
+    exact (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right h₃ ht.le)
+      hq.le).trans (hsupp hgk)
+  exact hsupp hgi
+
+def jointDefect (p a b y : ℝ) := p - 2*y*a + y^2*b
+
+theorem joint_defect_square {n r : ℕ} (w : Fin r → Fin n → ℝ)
+    (H : Fin n → Fin n → ℝ) (y : ℝ) (j : Fin r) :
+    jointDefect (probeMass w j) (leverage w H j) (dualMass w H j) y =
+      ∑ k, (w j k - y * dualProbe w H j k)^2 := by
+  unfold jointDefect probeMass leverage dualMass
+  change (∑ k, (w j k)^2) - 2*y*(∑ k, dualProbe w H j k * w j k) +
+    y^2*(∑ k, (dualProbe w H j k)^2) = _
+  rw [Finset.mul_sum,Finset.mul_sum,← Finset.sum_sub_distrib,← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun _ _ => by ring
+
+theorem joint_defect_zero {P A B y : ℝ} (hc : A^2 ≤ B*P)
+    (hz : jointDefect P A B y = 0) : A = y*B ∧ P = y*A := by
+  unfold jointDefect at hz
+  have he : A = y*B := by
+    have hq : (A-y*B)^2 ≤ 0 := by
+      nlinarith only [hc,congrArg (fun t => t*B) hz]
+    exact sub_eq_zero.mp (sq_eq_zero_iff.mp (le_antisymm hq (sq_nonneg _)))
+  exact ⟨he,by rw [he] at hz ⊢; linarith only [hz]⟩
+
+theorem joint_pullback {B : Fin r → Fin r → ℝ} (hs : ∀ j, 1 ≤ s j)
+    (hm : balancedMix s a ell B)
+    (hn : ∀ y j, 0 ≤ jointDefect (p j) (a j) (b j) y)
+    (hp : ∀ i, mixRow s B p i = ell i * x i)
+    (hb : ∀ i, mixRow s B b i = ell i / x i) (hx : ∀ i, 0 < x i)
+    (j : Fin r) : ∃ i, jointDefect (p j) (a j) (b j) (x i) = 0 := by
+  have hpos (k : Fin r) := zero_lt_one.trans_le (hs k)
+  have hj : ∃ i, 0 < B i j := by
+    by_contra! hh
+    have hu := Finset.sum_nonpos (s := Finset.univ) (fun i _ => hh i)
+    rw [hm.2.2.1 j] at hu
+    exact (hpos j).not_ge hu
+  obtain ⟨i,hi⟩ := hj
+  have he : (∑ k, B i k * (jointDefect (p k) (a k) (b k) (x i) / s k)) = 0 := by
+    calc
+      _ = jointDefect (mixRow s B p i) (mixRow s B a i) (mixRow s B b i) (x i) := by
+        unfold jointDefect mixRow
+        rw [Finset.mul_sum,Finset.mul_sum,← Finset.sum_sub_distrib,← Finset.sum_add_distrib]
+        exact Finset.sum_congr rfl fun _ _ => by ring
+      _ = 0 := by
+        have hl : mixRow s B a i = ell i := hm.2.2.2 i
+        rw [hp i,hb i,hl,jointDefect]
+        rw [sq,mul_assoc (x i) (x i),mul_div_cancel₀ _ (hx i).ne']
+        ring
+  have hzero := (Finset.sum_eq_zero_iff_of_nonneg (fun k _ =>
+    mul_nonneg (hm.1 i k) (div_nonneg (hn (x i) k) (hpos k).le))).mp he j (Finset.mem_univ _)
+  exact ⟨i,(div_eq_zero_iff.mp ((mul_eq_zero.mp hzero).resolve_left hi.ne')).resolve_right
+    (hpos j).ne'⟩
+
+theorem joint_no_excess {s a p b y : ℝ} (hs : 0 < s) (hq : 1 < q) (hy : 0 < y)
+    (ht : 0 < t) (hv : admissibleRow d t s a p b)
+    (he : jointDefect p a b y = 0)
+    (hx : y*(q-1) ≤ d*q ∨ y*t*(q-1) ≤ 1) : a ≤ s / q := by
+  have hq' := zero_lt_one.trans hq
+  rw [le_div_iff₀ hq']
+  by_contra! ha
+  have ha' := pos_of_mul_pos_left (hs.trans ha) hq'.le
+  have hyb := (joint_defect_zero hv.2.2.2.1 he).1
+  have hb := pos_of_mul_pos_right (ha'.trans_eq hyb) hy.le
+  rcases hx with hx|hx
+  · have hf := hv.2.2.2.2.2
+    have hd' : d*s ≤ y*(s-a) := by
+      apply le_of_mul_le_mul_left _ hb
+      rw [le_sub_iff_add_le,add_comm,← le_sub_iff_add_le,div_le_iff₀ hs] at hf
+      nlinarith only [hf,congrArg (fun z => z*(s-a)) hyb]
+    nlinarith only [mul_le_mul_of_nonneg_right hd' hq'.le,
+      mul_le_mul_of_nonneg_right hx hs.le,mul_lt_mul_of_pos_left ha hy]
+  · have he' : a ≤ y*t*(s-a) := by
+      rw [mul_assoc]
+      exact hyb.trans_le (mul_le_mul_of_nonneg_left hv.2.2.2.2.1 hy.le)
+    have hu := (pos_of_mul_pos_right (ha'.trans_le he') (mul_pos hy ht).le).le
+    nlinarith only [mul_le_mul_of_nonneg_right he' (sub_pos.mpr hq).le,
+      mul_le_mul_of_nonneg_right hx hu,ha]
+
+theorem joint_rigidity {w : Fin r → Fin n → ℝ} {H : Fin n → Fin n → ℝ}
+    (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q)
+    (hd : 0 ≤ d) (hb : scalarBudget ell (jointWeight s ell) x d t)
+    (hc : scalarCertificate ell (jointWeight s ell) x gamma d t μ)
+    (hw : blockMass w = 1) (hH : momentInverse w H)
+    (hp : protects w s ((n:ℝ)^2 / scalarPrice ell x t)) (hf : directionSafe w s d) :
+    (∀ j, leverage w H j = ell j) ∧ (∀ j, probeMass w j = ell j * x j) ∧
+      (∀ j, dualMass w H j = ell j / x j) ∧
+      ∀ j k, w j k = x j * dualProbe w H j k := by
+  have he (i : Fin r) := (floor_basic hs hl i).1.1
+  obtain ⟨ht,hprice⟩ := joint_price_pos hr he (joint_weight_pos hs hl) hb
+  have hn' : 0 < (n:ℝ)^2 := by positivity
+  have hg := div_pos hn' hprice
+  let v := (n:ℝ)^2 / ((n:ℝ)^2 / scalarPrice ell x t) - momentTrace H
+  have hv : ∀ j, admissibleRow d v (s j) (leverage w H j) (probeMass w j)
+      (dualMass w H j) := joint_row hn hs hg hH hp hf
+  have hdv : (∑ i, dualMass w H i) + v = scalarPrice ell x t := by
+    rw [attenuation_sum_dual hH]
+    unfold v
+    field_simp
+    ring
+  obtain ⟨B,hB⟩ := balance_exists hs
+    (fun j => ⟨(hv j).1,attenuation_leverage hH j⟩) (attenuation_sum_leverage hH) hl
+  obtain ⟨hvt,hp',hb'⟩ := joint_row_equality hs hl hd hb hc (mix_admissible hs hB hv)
+    ((mix_total hs hB _).trans hw) (by rw [mix_total hs hB]; exact hdv)
+  have hnq (y : ℝ) (j : Fin r) :
+      0 ≤ jointDefect (probeMass w j) (leverage w H j) (dualMass w H j) y := by
+    rw [joint_defect_square]
+    exact Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have hle (j : Fin r) : leverage w H j ≤ ell j := by
+    obtain ⟨i,hi⟩ := joint_pullback hs hB hnq hp' hb' hb.1 j
+    rw [hl.2.2 j]
+    exact le_min (attenuation_leverage hH j) (joint_no_excess (zero_lt_one.trans_le (hs j))
+      hl.1 (hb.1 i) ht (hvt ▸ hv j) hi (joint_scale_bound hr hs hl hd hb hc i))
+  have ha : leverage w H = ell := by
+    funext j
+    by_contra hne
+    have hu := Finset.sum_lt_sum (fun i _ => hle i)
+      ⟨j,Finset.mem_univ _,lt_of_le_of_ne (hle j) hne⟩
+    rw [attenuation_sum_leverage hH,hl.2.1] at hu
+    exact (lt_irrefl _ hu)
+  rw [ha] at hv
+  obtain ⟨_,hpm,hbm⟩ := joint_row_equality hs hl hd hb hc hv hw hdv
+  refine ⟨congrFun ha,hpm,hbm,?_⟩
+  intro j k
+  have hz : (∑ i, (w j i - x j * dualProbe w H j i)^2) = 0 := by
+    rw [← joint_defect_square,ha,hpm j,hbm j,jointDefect,sq,
+      mul_assoc (x j) (x j),mul_div_cancel₀ _ (hb.1 j).ne']
+    ring
+  have hz' := (Finset.sum_eq_zero_iff_of_nonneg (fun _ _ => sq_nonneg _)).mp hz k
+    (Finset.mem_univ _)
+  exact sub_eq_zero.mp (sq_eq_zero_iff.mp hz')
+
+theorem joint_scalar_pooled (hr : 0 < r) (hs : ∀ j, 1 ≤ s j)
+    (hl : floorLevel n s ell q) (hb : scalarBudget ell (jointWeight s ell) x d t)
+    (hc : scalarCertificate ell (jointWeight s ell) x gamma d t μ) :
+    ∀ i j, ell i < 1 → ell j < 1 → x i = x j := by
+  have he (i : Fin r) := (floor_basic hs hl i).1.1
+  have hh := joint_weight_pos hs hl
+  obtain ⟨u,_,hz,hp⟩ := joint_clip_exists hr he hh hb
+  obtain ⟨h,_⟩ := scalar_certificate_unique he (fun i => (hh i).le) hb hz hc hp
+  intro i j hi hj
+  rw [← h]
+  unfold jointClip
+  rw [joint_weight_pool hs hl hi,joint_weight_pool hs hl hj]
+
+theorem joint_factor {w : Fin r → Fin n → ℝ} {H : Fin n → Fin n → ℝ}
+    (hH : momentInverse w H) (hx : ∀ j, 0 < x j) (hm : ∀ j, probeMass w j = ell j * x j)
+    (hr : ∀ j k, w j k = x j * dualProbe w H j k) :
+    ∃ v : Fin r → Fin n → ℝ, (∀ i k, momentEntry v i k = testEye n i k) ∧
+      (∀ j, probeMass v j = ell j) ∧ w = scaleProbe v x := by
+  let v (j : Fin r) (i : Fin n) := w j i / Real.sqrt (x j)
+  have hv (j : Fin r) (i k : Fin n) :
+      v j i * v j k = dualProbe w H j i * w j k := by
+    unfold v
+    rw [div_mul_div_comm,← sq,Real.sq_sqrt (hx j).le,div_eq_iff (hx j).ne',
+      hr j i]
+    ring
+  refine ⟨v,?_,?_,?_⟩
+  · intro i k
+    unfold momentEntry
+    simp_rw [hv,dualProbe,← moment_action,hH i]
+  · intro j
+    change (∑ i, v j i^2) = ell j
+    unfold v
+    simp_rw [div_pow,Real.sq_sqrt (hx j).le]
+    rw [← Finset.sum_div]
+    exact (div_eq_iff (hx j).ne').mpr (hm j)
+  · funext j i
+    exact (mul_div_cancel₀ _ (Real.sqrt_pos.mpr (hx j)).ne').symm
+
+/-- All optimizers of the inverse-trace criterion at a prescribed directional
+floor are obtained by scaling a Parseval frame of the clipped lengths. -/
+theorem joint_all_designs {w : Fin r → Fin n → ℝ}
+    (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q)
+    (hd : 0 ≤ d) (hb : scalarBudget ell (jointWeight s ell) x d t)
+    (hc : scalarCertificate ell (jointWeight s ell) x gamma d t μ) :
+    blockMass w = 1 ∧ protects w s ((n:ℝ)^2 / scalarPrice ell x t) ∧ directionSafe w s d ↔
+      ∃ v : Fin r → Fin n → ℝ, (∀ i k, momentEntry v i k = testEye n i k) ∧
+        (∀ j, probeMass v j = ell j) ∧ w = scaleProbe v x := by
+  have he (i : Fin r) := (floor_basic hs hl i).1.1
+  have hp := (joint_price_pos hr he (joint_weight_pos hs hl) hb).2
+  have hn' : 0 < (n:ℝ)^2 := by positivity
+  have hg := div_pos hn' hp
+  constructor
+  · rintro ⟨hw,hp,hf⟩
+    obtain ⟨H,hH⟩ := moment_exists_inverse (attenuation_injective hr hg hp)
+    obtain ⟨_,hm,_,h⟩ := joint_rigidity hn hr hs hl hd hb hc hw hH hp hf
+    exact joint_factor hH hb.1 hm h
+  · rintro ⟨v,hv,hm,rfl⟩
+    have hv' := joint_scalar_pooled hr hs hl hb hc
+    refine ⟨?_,scale_protects hn hs hl hg hb.1 hv' ?_ hv hm,scale_safe hs hl hd hb.1 ?_ hv hm⟩
+    · change ∑ j, probeMass (scaleProbe v x) j = 1
+      exact (Finset.sum_congr rfl fun j _ => scale_mass hb.1 hm j).trans hb.2.1
+    · intro i
+      have hc' : (n:ℝ)^2 / ((n:ℝ)^2 / scalarPrice ell x t) = scalarPrice ell x t := by
+        field_simp
+      rw [hc',scalarPrice,add_sub_cancel_left]
+      exact (joint_weight_price hs hl x t i).mp (hb.2.2.2 i)
+    · intro i
+      rw [← joint_weight_floor hs hl]
+      exact hb.2.2.1 i
+
+end
+
+section
+/-! Directional sensitivity of the optimal squared trace score. -/
+def cornerRatio (k : ℝ) := (1+k)/k
+
+def cornerLevel {r : ℕ} (ell h : Fin r → ℝ) (k : ℝ) :=
+  1 / (∑ i, ell i * max (1+h i) (cornerRatio k * h i))
+
+def cornerSum {r : ℕ} (ell h : Fin r → ℝ) (k θ : ℝ) :=
+  ∑ i, ell i * (if k < h i then max 0 (θ^2*h i-1/h i) else 0)
+
+def jointTangent {r : ℕ} (n : ℕ) (s : Fin r → ℝ) (d G β : ℝ) :=
+  ∀ e g, 0 ≤ e → 0 < g → g ∈ jointValues n s e → g ≤ G + β*(e-d)
+
+/-- Two distinct global supporting lines at an interior positive optimum. -/
+def jointCorner {r : ℕ} (n : ℕ) (s : Fin r → ℝ) (d : ℝ) :=
+  0 < d ∧ (∃ e g, d < e ∧ 0 < g ∧ g ∈ jointValues n s e) ∧
+    ∃ G β β', 0 < G ∧ IsGreatest (jointValues n s d) G ∧
+      jointTangent n s d G β ∧ jointTangent n s d G β' ∧ β ≠ β'
+
+variable {n r : ℕ} {s ell h x gamma z : Fin r → ℝ} {q t μ d v e : ℝ}
+
+/-- Aggregate price of raising the common directional floor. -/
+def floorPrice (ell h x gamma : Fin r → ℝ) (μ : ℝ) :=
+  ∑ i, ell i * ((μ - (1 + gamma i * h i) / x i ^ 2) * (1 + h i))
+
+def priceSlope (n : ℕ) (L B : ℝ) := -((n:ℝ)^2 * B / L^2)
+
+theorem price_nonneg (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i)
+    (hc : scalarCertificate ell h x gamma d t μ) : 0 ≤ floorPrice ell h x gamma μ :=
+  Finset.sum_nonneg fun i _ => mul_nonneg (he i).le
+    (mul_nonneg (sub_nonneg.mpr (hc.2.2.2 i).1) (add_pos zero_lt_one (hh i)).le)
+
+theorem price_weighted (he : ∀ i, 0 < ell i) (hz : scalarBudget ell h z e v)
+    (hc : scalarCertificate ell h x gamma d t μ) :
+    (∑ i, ell i * ((1 + gamma i * h i) / z i)) ≤ scalarPrice ell z v := by
+  have hu (i : Fin r) :
+      ell i * ((1 + gamma i * h i) / z i) ≤ ell i / z i + ell i * gamma i * v := by
+    rw [show ell i * ((1 + gamma i * h i) / z i) =
+      ell i / z i + ell i * gamma i * (h i / z i) by ring]
+    exact add_le_add le_rfl (mul_le_mul_of_nonneg_left (hz.2.2.2 i)
+      (mul_nonneg (he i).le (hc.1 i)))
+  have ht := Finset.sum_le_sum (s := Finset.univ) fun i _ => hu i
+  rwa [Finset.sum_add_distrib,← Finset.sum_mul,hc.2.1,one_mul] at ht
+
+theorem price_exact (_hb : scalarBudget ell h x d t)
+    (hc : scalarCertificate ell h x gamma d t μ) :
+    (∑ i, ell i * ((1 + gamma i * h i) / x i)) = scalarPrice ell x t := by
+  have he (i : Fin r) : ell i * ((1 + gamma i * h i) / x i) =
+      ell i / x i + ell i * gamma i * t := by
+    rcases hc.2.2.1 i with h|h
+    · rw [h]
+      ring
+    rw [← h]
+    ring
+  simp_rw [he]
+  rw [Finset.sum_add_distrib,← Finset.sum_mul,hc.2.1,one_mul]
+  rfl
+
+theorem floor_price_identity (hb : scalarBudget ell h x d t)
+    (hc : scalarCertificate ell h x gamma d t μ) :
+    d * floorPrice ell h x gamma μ + scalarPrice ell x t = μ := by
+  rw [← price_exact hb hc,floorPrice,Finset.mul_sum,← Finset.sum_add_distrib]
+  calc
+    _ = ∑ i, μ * (ell i * x i) := by
+      refine Finset.sum_congr rfl fun i _ => ?_
+      have hn := (hb.1 i).ne'
+      rcases (hc.2.2.2 i).2 with hf|hf
+      · rw [show ∀ (e a b : ℝ), d * (e * (a * b)) = e * a * (d*b) from by intros; ring,← hf]
+        field_simp
+        ring
+      rw [hf,sub_self,← hf]
+      field_simp
+      ring
+    _ = μ := by rw [← Finset.mul_sum,hb.2.1,mul_one]
+
+theorem price_ceiling (he : ∀ i, 0 < ell i)
+    (hz : scalarBudget ell h z e v)
+    (hc : scalarCertificate ell h x gamma d t μ) :
+    (∑ i, ell i * ((1+gamma i*h i)*z i/x i^2)) ≤ μ - e*floorPrice ell h x gamma μ := by
+  rw [le_sub_iff_add_le,floorPrice,Finset.mul_sum,← Finset.sum_add_distrib]
+  calc
+    _ ≤ ∑ i, μ * (ell i * z i) := by
+      refine Finset.sum_le_sum fun i _ => ?_
+      have hf := mul_le_mul_of_nonneg_left (hz.2.2.1 i)
+        (mul_nonneg (he i).le (sub_nonneg.mpr (hc.2.2.2 i).1))
+      rw [mul_div_right_comm]
+      linarith only [hf]
+    _ = μ := by rw [← Finset.mul_sum,hz.2.1,mul_one]
+
+theorem price_square (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i)
+    (hb : scalarBudget ell h x d t) (hz : scalarBudget ell h z e v)
+    (hc : scalarCertificate ell h x gamma d t μ) (a : ℝ) :
+    2*a*scalarPrice ell x t ≤ μ - e*floorPrice ell h x gamma μ + a^2*scalarPrice ell z v := by
+  rw [← price_exact hb hc,Finset.mul_sum]
+  apply le_trans _ (add_le_add (price_ceiling he hz hc)
+    (mul_le_mul_of_nonneg_left (price_weighted he hz hc) (sq_nonneg a)))
+  rw [Finset.mul_sum,← Finset.sum_add_distrib]
+  apply Finset.sum_le_sum
+  intro i _
+  have hp := (hb.1 i).ne'
+  have hq := (hz.1 i).ne'
+  have hu := mul_nonneg (he i).le (mul_nonneg (add_nonneg zero_le_one
+    (mul_nonneg (hc.1 i) (hh i).le))
+    (div_nonneg (sq_nonneg (z i - a*x i)) (mul_nonneg (hz.1 i).le (sq_nonneg (x i)))))
+  rw [← sub_nonneg]
+  convert hu using 1
+  field_simp
+  ring
+
+theorem price_line {N L M B d e μ : ℝ} (hl : 0 < L) (hm : 0 < M) (hn : 0 < N)
+    (hid : d*B+L=μ) (hq : 2*(L/M)*L ≤ μ-e*B+(L/M)^2*M) :
+    N/M ≤ N/L + -(N*B/L^2)*(e-d) := by
+  have hw : L^2 ≤ M*(L-B*(e-d)) := by
+    rw [← hid] at hq
+    field_simp at hq
+    linarith only [hq]
+  field_simp
+  linarith only [hw]
+
+theorem joint_tangent (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j)
+    (hl : floorLevel n s ell q) (hb : scalarBudget ell (jointWeight s ell) x d t)
+    (hc : scalarCertificate ell (jointWeight s ell) x gamma d t μ) :
+    jointTangent n s d ((n:ℝ)^2 / scalarPrice ell x t)
+      (priceSlope n (scalarPrice ell x t) (floorPrice ell (jointWeight s ell) x gamma μ)) := by
+  have he (i : Fin r) := (floor_basic hs hl i).1.1
+  have hh := joint_weight_pos hs hl
+  have hp := (joint_price_pos hr he hh hb).2
+  intro e g hd hg hv
+  obtain ⟨z,v,hz,hm⟩ := (joint_scalar_iff hn hr hs hl hg hd).mp hv
+  have hz' := (joint_price_pos hr he hh hz).2
+  have hn' : 0 < (n:ℝ)^2 := by positivity
+  have ha : g ≤ (n:ℝ)^2 / scalarPrice ell z v := by
+    rw [le_div_iff₀ hz',mul_comm]
+    exact (le_div_iff₀ hg).mp hm
+  exact ha.trans (price_line hp hz' hn' (floor_price_identity hb hc)
+    (price_square he hh hb hz hc _))
+
+theorem joint_concavity {G U V a b c α β : ℝ}
+    (ht : ∃ γ, U ≤ G + γ*(a-c) ∧ V ≤ G + γ*(b-c))
+    (ha : 0 ≤ α) (hb : 0 ≤ β) (hw : α+β=1) (hp : α*a+β*b=c) :
+    α*U+β*V ≤ G := by
+  obtain ⟨γ,h₀,h₁⟩ := ht
+  calc
+    _ ≤ α*(G+γ*(a-c))+β*(G+γ*(b-c)) :=
+      add_le_add (mul_le_mul_of_nonneg_left h₀ ha) (mul_le_mul_of_nonneg_left h₁ hb)
+    _ = (α+β)*G + γ*(α*a+β*b-(α+β)*c) := by ring
+    _ = G := by rw [hp,hw]; ring
+
+theorem joint_concave {α β a b G U V : ℝ}
+    (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q)
+    (ha : 0 ≤ α) (hb : 0 ≤ β) (hw : α + β = 1)
+    (ha' : 0 ≤ a) (hb' : 0 ≤ b) (hU : 0 < U) (hV : 0 < V)
+    (hu : U ∈ jointValues n s a) (hv : V ∈ jointValues n s b)
+    (hg : IsGreatest (jointValues n s (α*a+β*b)) G) :
+    α*U+β*V ≤ G := by
+  have hd := add_nonneg (mul_nonneg ha ha') (mul_nonneg hb hb')
+  have hlim : α*a+β*b ≤ 1/floorTotal s ell := by
+    obtain ⟨w,hwm,_,hf⟩ := hg.1
+    exact (floor_optimum hn hr hs hl).2 ⟨w,hwm,hf⟩
+  obtain ⟨x,t,g,μ,hx,hc,hg'⟩ := joint_support hn hr hs hl hd hlim
+  rw [hg.unique hg']
+  have ht := joint_tangent hn hr hs hl hx hc
+  exact joint_concavity ⟨_,ht a U ha' hU hu,ht b V hb' hV hv⟩ ha hb hw rfl
+
+end
+
+section
+/-! At an attained threshold, two distinct multipliers can certify one allocation. -/
+
+section ThresholdSupport
+
+variable {r : ℕ} {ell h : Fin r → ℝ} {k θ : ℝ}
+
+def thresholdWeak {r : ℕ} (ell h : Fin r → ℝ) (k z : ℝ) :=
+  ∑ i, ell i * (if k ≤ h i then max 0 (z ^ 2 * h i - 1 / h i) else 0)
+
+theorem threshold_level_pos (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i)
+    (hi : ∃ i, h i = k) : 0 < cornerLevel ell h k := by
+  obtain ⟨j,_⟩ := hi
+  exact div_pos zero_lt_one (Finset.sum_pos
+    (fun i _ => mul_pos (he i) (lt_max_of_lt_left (add_pos zero_lt_one (hh i))))
+    ⟨j, Finset.mem_univ _⟩)
+
+theorem threshold_ratio_order {d a : ℝ} (hk : 0 < k) (hd : 0 < d) :
+    (d * (1 + a) < cornerRatio k * d * a ↔ k < a) ∧
+    (d * (1 + a) ≤ cornerRatio k * d * a ↔ k ≤ a) := by
+  rw [show cornerRatio k * d * a = d * ((1 + k) * a / k) from by unfold cornerRatio; ring,
+    mul_lt_mul_iff_right₀ hd, mul_le_mul_iff_right₀ hd, lt_div_iff₀ hk, le_div_iff₀ hk]
+  constructor <;> constructor <;> intro ht <;> linarith only [ht]
+
+theorem threshold_capacity {a y z : ℝ} (ha : 0 < a) (hy : 0 < y) (hz : 0 < z) :
+    scalarCapacity a y (y / z) = max 0 (z ^ 2 * a - 1 / a) := by
+  have hc := capacity_cancel a z (div_pos hy hz)
+  rw [mul_div_cancel₀ y hz.ne'] at hc
+  rw [hc]
+  congr 1
+  field_simp
+
+theorem threshold_component (w a : ℝ) (p : Prop) [Decidable p] :
+    Continuous fun z : ℝ => w * (if p then max 0 (z ^ 2 * a - 1 / a) else 0) := by
+  by_cases hp : p
+  · simp only [ite_eq_left hp]
+    fun_prop
+  · simp only [ite_eq_right hp]
+    exact continuous_const
+
+theorem threshold_continuous (ell h : Fin r → ℝ) (k : ℝ) :
+    Continuous (cornerSum ell h k) ∧ Continuous (thresholdWeak ell h k) := by
+  constructor
+  · exact continuous_finsetSum _ fun i _ => threshold_component (ell i) (h i) (k < h i)
+  · exact continuous_finsetSum _ fun i _ => threshold_component (ell i) (h i) (k ≤ h i)
+
+theorem threshold_monotone (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i) (k : ℝ) :
+    MonotoneOn (cornerSum ell h k) (Set.Ici 0) := by
+  intro a ha b _ hab
+  apply Finset.sum_le_sum
+  intro i _
+  apply mul_le_mul_of_nonneg_left _ (he i).le
+  split
+  · exact max_le_max le_rfl (sub_le_sub
+      (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ ha hab 2) (hh i).le) le_rfl)
+  · exact le_rfl
+
+/-- A tied row contributes strictly to the weak sum above the reciprocal threshold. -/
+theorem threshold_gap (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i)
+    (hi : ∃ i, h i = k) (ht : 1 / k < θ) :
+    cornerSum ell h k θ < thresholdWeak ell h k θ := by
+  obtain ⟨j,hj⟩ := hi
+  have hk : 0 < k := (hh j).trans_eq hj
+  apply Finset.sum_lt_sum
+  · intro i _
+    apply mul_le_mul_of_nonneg_left _ (he i).le
+    by_cases hki : k < h i
+    · simp [hki, hki.le]
+    · rw [ite_eq_right hki]
+      exact ite_nonneg (le_max_left _ _) le_rfl
+  · refine ⟨j,Finset.mem_univ _,?_⟩
+    rw [hj, ite_eq_right (lt_irrefl k), ite_eq_left (le_refl k)]
+    apply mul_lt_mul_of_pos_left _ (he j)
+    apply lt_max_of_lt_right
+    apply sub_pos.mpr
+    have hu := (div_lt_iff₀ hk).mp ht
+    rw [div_lt_iff₀ hk]
+    nlinarith only [show 1 < (θ * k) ^ 2 by nlinarith only [hu]]
+
+theorem threshold_large (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i)
+    (hj : ∃ j, k < h j) : ∃ T, 0 < T ∧ 1 < cornerSum ell h k T := by
+  obtain ⟨j,hj⟩ := hj
+  have hr : 0 < r := (Nat.zero_le j.val).trans_lt j.isLt
+  obtain ⟨T,hT,hcap⟩ := capacity_large_parameter hr he hh
+    (u := fun _ => 1) (fun _ => zero_lt_one)
+  have hc := threshold_capacity (hh j) (mul_pos hT zero_lt_one) hT
+  rw [show T * 1 / T = 1 from by rw [mul_one, div_self hT.ne']] at hc
+  have hv : 1 < ell j * (if k < h j then max 0 (T ^ 2 * h j - 1 / h j) else 0) := by
+    rw [ite_eq_left hj,← hc]
+    exact (hcap j).2
+  refine ⟨T,hT,hv.trans_le ?_⟩
+  exact Finset.single_le_sum
+    (f := fun i => ell i * (if k < h i then max 0 (T ^ 2 * h i - 1 / h i) else 0))
+    (fun i _ => mul_nonneg (he i).le (ite_nonneg (le_max_left _ _) le_rfl))
+    (Finset.mem_univ _)
+
+/-- One point where the strict sum equals one, and an earlier point
+where the weak sum has already reached one. -/
+theorem threshold_pair (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i)
+    (hi : ∃ i, h i = k) (hj : ∃ j, k < h j) (hθ : 1/k ≤ θ)
+    (hs : cornerSum ell h k θ < 1) :
+    ∃ a b : ℝ, θ ≤ a ∧ a < b ∧ cornerSum ell h k a ≤ 1 ∧
+      1 ≤ thresholdWeak ell h k a ∧ cornerSum ell h k b = 1 ∧
+      1 < thresholdWeak ell h k b := by
+  have hk : 0 < k := by obtain ⟨i,hi⟩ := hi; exact (hh i).trans_eq hi
+  have ht := (div_pos zero_lt_one hk).trans_le hθ
+  obtain ⟨T,hT,hbig⟩ := threshold_large he hh hj
+  obtain ⟨hcs,hcw⟩ := threshold_continuous ell h k
+  have hmono := threshold_monotone he hh k
+  have htT : θ ≤ T := le_of_not_gt fun h => (hs.trans hbig).not_ge (hmono hT.le ht.le h.le)
+  obtain ⟨b,⟨htb,_⟩,hb⟩ := intermediate_value_Icc htT hcs.continuousOn
+    (show (1:ℝ) ∈ Set.Icc (cornerSum ell h k θ) (cornerSum ell h k T) from ⟨hs.le,hbig.le⟩)
+  have ht' : θ < b := htb.lt_of_ne fun h => hs.ne (h.symm ▸ hb)
+  have hw : 1 < thresholdWeak ell h k b :=
+    hb.symm.trans_lt (threshold_gap he hh hi (hθ.trans_lt ht'))
+  rcases le_or_gt 1 (thresholdWeak ell h k θ) with hw0|hw0
+  · exact ⟨θ,b,le_rfl,ht',hs.le,hw0,hb,hw⟩
+  obtain ⟨a,⟨hta,hab⟩,ha⟩ := intermediate_value_Icc htb hcw.continuousOn
+    (show (1:ℝ) ∈ Set.Icc (thresholdWeak ell h k θ) (thresholdWeak ell h k b)
+      from ⟨hw0.le,hw.le⟩)
+  have hab' : a < b := hab.lt_of_ne fun h => hw.ne' (h ▸ ha)
+  refine ⟨a,b,hta,hab',?_,ha.ge,hb,hw⟩
+  exact (hmono (ht.le.trans hta) (ht.le.trans htb) hab).trans_eq hb
+
+/-- Once the baseline falls below every floor, changing it affects only the capacities. -/
+theorem threshold_row {d a z : ℝ} (hk : 0 < k) (hd : 0 < d) (ha : 0 < a) (hz : 0 < z)
+    (hf : cornerRatio k ≤ z * (1 + a)) :
+    let y := cornerRatio k * d
+    d * max (1 + a) (cornerRatio k * a) = max (y / z) (max (y * a) (d * (1 + a))) ∧
+    scalarStrictCap a d y (y / z) = (if k < a then max 0 (z ^ 2 * a - 1 / a) else 0) ∧
+    scalarWeakCap a d y (y / z) = (if k ≤ a then max 0 (z ^ 2 * a - 1 / a) else 0) := by
+  have hy : 0 < cornerRatio k * d :=
+    mul_pos (div_pos (add_pos zero_lt_one hk) hk) hd
+  have hl : cornerRatio k * d / z ≤ d * (1 + a) := by
+    rw [div_le_iff₀ hz]
+    exact (mul_le_mul_of_nonneg_right hf hd.le).trans_eq (by ring)
+  dsimp only
+  constructor
+  · rw [max_eq_right (le_max_of_le_right hl),mul_max_of_nonneg _ _ hd.le,max_comm]
+    rw [show d * (cornerRatio k * a) = cornerRatio k * d * a by ring]
+  · obtain ⟨h₁,h₂⟩ := threshold_ratio_order (a := a) hk hd
+    simp only [scalarStrictCap, scalarWeakCap, h₁, h₂, threshold_capacity ha hy hz, and_self]
+
+theorem threshold_unit (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i)
+    (hi : ∃ i, h i = k) :
+    (∑ i, ell i * (cornerLevel ell h k * max (1 + h i) (cornerRatio k * h i))) = 1 := by
+  let D := ∑ i, ell i * max (1 + h i) (cornerRatio k * h i)
+  have hp : 0 < D := one_div_pos.mp (threshold_level_pos he hh hi)
+  calc
+    _ = cornerLevel ell h k * D := by
+      unfold D
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro i _
+      ring
+    _ = 1 := div_mul_cancel₀ 1 hp.ne'
+
+/-- Two distinct scalar multipliers certify the same scales and surcharge. -/
+theorem threshold_support (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i)
+    (hi : ∃ i, h i = k) (hj : ∃ j, k < h j) (hθ : 1/k ≤ θ)
+    (hf : ∀ i, cornerRatio k ≤ θ * (1 + h i)) (hs : cornerSum ell h k θ < 1) :
+    ∃ x t g g' μ μ', scalarBudget ell h x (cornerLevel ell h k) t ∧
+      scalarCertificate ell h x g (cornerLevel ell h k) t μ ∧
+      scalarCertificate ell h x g' (cornerLevel ell h k) t μ' ∧ μ ≠ μ' := by
+  let d := cornerLevel ell h k
+  let y := cornerRatio k * d
+  let x (i : Fin r) := d * max (1 + h i) (cornerRatio k * h i)
+  have hk : 0 < k := by obtain ⟨i,hi⟩ := hi; exact (hh i).trans_eq hi
+  have hd : 0 < d := threshold_level_pos he hh hi
+  have hy : 0 < y := mul_pos (div_pos (add_pos zero_lt_one hk) hk) hd
+  have ht := (div_pos zero_lt_one hk).trans_le hθ
+  have support (z : ℝ) (hz : θ ≤ z) (hl : cornerSum ell h k z ≤ 1)
+      (hw : 1 ≤ thresholdWeak ell h k z) :
+      scalarBudget ell h x d (1 / y) ∧
+      ∃ g, scalarCertificate ell h x g d (1 / y) (1 / (y / z) ^ 2) := by
+    have hz' := ht.trans_le hz
+    have hrow (i : Fin r) := threshold_row hk hd (hh i) hz'
+      ((hf i).trans (mul_le_mul_of_nonneg_right hz (add_pos zero_lt_one (hh i)).le))
+    refine scalar_certificate_clip hh (div_pos hy hz') hy (fun i => (hrow i).1)
+      (threshold_unit he hh hi) (le_trans (le_of_eq ?_) hl) (le_trans hw (le_of_eq ?_))
+    · apply Finset.sum_congr rfl
+      intro i _
+      exact congrArg (ell i * ·) (hrow i).2.1
+    · apply Finset.sum_congr rfl
+      intro i _
+      exact congrArg (ell i * ·) (hrow i).2.2.symm
+  obtain ⟨a,b,ha,hab,hsa,hwa,hsb,hwb⟩ := threshold_pair he hh hi hj hθ hs
+  obtain ⟨hx,g,hg⟩ := support a ha hsa hwa
+  obtain ⟨_,g',hg'⟩ := support b (ha.trans hab.le) hsb.le hwb.le
+  refine ⟨x,1/y,g,g',_,_,hx,hg,hg',?_⟩
+  have ha' := ht.trans_le ha
+  have hdiv := div_lt_div_of_pos_left hy ha' hab
+  have hb' := div_pos hy (ha'.trans hab)
+  have hsq := pow_lt_pow_left₀ hdiv hb'.le (by decide : (2:ℕ) ≠ 0)
+  exact (div_lt_div_of_pos_left zero_lt_one (pow_pos hb' 2) hsq).ne
+
+end ThresholdSupport
+
+end
+
+section
+variable {n r : ℕ} {s ell h x g g' : Fin r → ℝ} {q k l θ t d μ μ' : ℝ}
+
+theorem corner_level_strict (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i)
+    (hk : 0 < k) (hkl : k < l) (hj : ∃ j, l < h j) :
+    cornerLevel ell h k < cornerLevel ell h l := by
+  obtain ⟨j,hj⟩ := hj
+  have hl := hk.trans hkl
+  have hm : cornerRatio l < cornerRatio k := by
+    rw [cornerRatio,cornerRatio,div_lt_div_iff₀ hl hk]
+    linarith only [hkl]
+  have hr : 1 + h j < cornerRatio l * h j := by
+    rw [cornerRatio,div_mul_eq_mul_div,lt_div_iff₀ hl]
+    linarith only [hj]
+  unfold cornerLevel
+  apply one_div_lt_one_div_of_lt
+  · exact Finset.sum_pos (fun i _ => mul_pos (he i)
+      (lt_max_of_lt_left (add_pos zero_lt_one (hh i)))) ⟨j,Finset.mem_univ _⟩
+  · refine Finset.sum_lt_sum (fun i _ => mul_le_mul_of_nonneg_left
+      (max_le_max le_rfl (mul_le_mul_of_nonneg_right hm.le (hh i).le)) (he i).le)
+      ⟨j,Finset.mem_univ _,?_⟩
+    rw [max_eq_right hr.le]
+    exact mul_lt_mul_of_pos_left (lt_max_of_lt_right (mul_lt_mul_of_pos_right hm (hh j))) (he j)
+
+theorem corner_is_interior (hn : 0 < n) (hs : ∀ i, 1 ≤ s i)
+    (hl : floorLevel n s ell q) (hw : jointWeight s ell = h)
+    (hk : 0 < k) (hj : ∃ j, k < h j) : cornerLevel ell h k < 1 / floorTotal s ell := by
+  have he (i : Fin r) := (floor_basic hs hl i).1.1
+  obtain ⟨j,hj⟩ := hj
+  have hu : 1+h j < cornerRatio k*h j := by
+    rw [cornerRatio,div_mul_eq_mul_div,lt_div_iff₀ hk]
+    linarith only [hj]
+  apply one_div_lt_one_div_of_lt (floor_total_pos hn hs hl)
+  have ha := joint_ceiling_sum hs hl 1
+  simp only [hw,one_mul] at ha
+  rw [← ha]
+  exact Finset.sum_lt_sum (fun i _ => mul_le_mul_of_nonneg_left
+    (le_max_left _ _) (he i).le) ⟨j,Finset.mem_univ _,
+    mul_lt_mul_of_pos_left (lt_max_of_lt_right hu) (he j)⟩
+
+theorem corner_two_lines (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j)
+    (hl : floorLevel n s ell q) (hd : 0 < d) (hu : d < 1 / floorTotal s ell)
+    (hx : scalarBudget ell (jointWeight s ell) x d t)
+    (hc : scalarCertificate ell (jointWeight s ell) x g d t μ)
+    (hc' : scalarCertificate ell (jointWeight s ell) x g' d t μ') (hm : μ ≠ μ') :
+    jointCorner n s d := by
+  have he (i : Fin r) := (floor_basic hs hl i).1.1
+  have hw := joint_weight_pos hs hl
+  have hn' : 0 < (n:ℝ)^2 := by positivity
+  have hp := (joint_price_pos hr he hw hx).2
+  obtain ⟨z,v,_,_,hz,_,ht⟩ := joint_support hn hr hs hl (hd.trans hu).le le_rfl
+  refine ⟨hd,⟨_,_,hu,div_pos hn' (joint_price_pos hr he hw hz).2,ht.1⟩,_,_,_,
+    div_pos hn' hp,joint_certificate hn hr hs hl hd.le hx hc,
+    joint_tangent hn hr hs hl hx hc,joint_tangent hn hr hs hl hx hc',?_⟩
+  intro hsame
+  unfold priceSlope at hsame
+  have ha := mul_left_cancel₀ hn'.ne' ((div_left_inj₀ (pow_pos hp 2).ne').mp (neg_injective hsame))
+  exact hm ((floor_price_identity hx hc).symm.trans (by rw [ha]; exact floor_price_identity hx hc'))
+
+theorem joint_corner_criterion (hn : 0 < n) (hr : 0 < r)
+    (hs : ∀ i, 1 ≤ s i) (hl : floorLevel n s ell q) (hw : jointWeight s ell = h)
+    (hi : ∃ i, h i = k) (hj : ∃ j, k < h j) (hθ : 1/k ≤ θ)
+    (hf : ∀ i, cornerRatio k ≤ θ*(1+h i)) (hc : cornerSum ell h k θ < 1) :
+    jointCorner n s (cornerLevel ell h k) := by
+  have he (i : Fin r) := (floor_basic hs hl i).1.1
+  have hh : ∀ i, 0 < h i := hw ▸ joint_weight_pos hs hl
+  have hk : 0 < k := by obtain ⟨i,hi⟩ := hi; exact (hh i).trans_eq hi
+  have hd := threshold_level_pos he hh hi
+  have hu := corner_is_interior hn hs hl hw hk hj
+  obtain ⟨x,t,g,g',μ,μ',hx,hg,hg',hm⟩ := threshold_support he hh hi hj hθ hf hc
+  subst h
+  exact corner_two_lines hn hr hs hl hd hu hx hg hg' hm
+
+end
+
+section
+
+/-! Many distinct interior corners under a common energy budget. -/
+
+section ManyCorners
+
+variable {n r : ℕ} {s ell h : Fin r → ℝ} {q k : ℝ}
+
+/-- At the trial parameter each row spends at most its mass divided by twice
+the total mass. The estimate includes rows tied at the cutoff. -/
+theorem many_capacity (hn : 0 < n) (he : ∀ i, 0 < ell i)
+    (hsum : ∑ i, ell i = (n:ℝ))
+    (hb : ∀ i, 4 * (n:ℝ) ≤ h i ∧ h i ≤ 8 * (n:ℝ)) (k : ℝ) :
+    cornerSum ell h k (1 / (4 * (n:ℝ))) ≤ 1 / 2 := by
+  have hn' : 0 < (n:ℝ) := by positivity
+  let θ := 1 / (4 * (n:ℝ))
+  have hu : 0 ≤ θ^2 * (8 * (n:ℝ)) := by positivity
+  have hrow (i : Fin r) :
+      (if k < h i then max 0 (θ^2 * h i - 1 / h i) else 0) ≤ θ^2 * (8 * (n:ℝ)) := by
+    split
+    · have hp : 0 < h i := lt_of_lt_of_le (by positivity) (hb i).1
+      exact max_le hu ((sub_le_self _ (one_div_pos.mpr hp).le).trans
+        (mul_le_mul_of_nonneg_left (hb i).2 (sq_nonneg θ)))
+    exact hu
+  calc
+    cornerSum ell h k θ ≤ ∑ i, ell i * (θ^2 * (8 * (n:ℝ))) :=
+      Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (hrow i) (he i).le
+    _ = 1 / 2 := by
+      rw [← Finset.sum_mul,hsum]
+      dsimp [θ]
+      field_simp
+      ring
+
+theorem many_ratio (hn : 0 < n) (hk : 4 * (n:ℝ) ≤ k)
+    {y : ℝ} (hy : 4 * (n:ℝ) ≤ y) :
+    1 / k ≤ 1 / (4 * (n:ℝ)) ∧ cornerRatio k ≤ 1 / (4 * (n:ℝ)) * (1 + y) := by
+  have hc : 0 < 4 * (n:ℝ) := by positivity
+  have ht := one_div_le_one_div_of_le hc hk
+  refine ⟨ht,?_⟩
+  have he : cornerRatio k = 1 + 1 / k := by
+    rw [cornerRatio,add_div,div_self (hc.trans_le hk).ne',add_comm]
+  have hlow : 1 ≤ 1 / (4 * (n:ℝ)) * y := by
+    rw [div_mul_eq_mul_div,one_mul,one_le_div hc]
+    exact hy
+  rw [he,mul_add,mul_one]
+  linarith only [ht,hlow]
+
+def manyStrength (h : Fin r → ℝ) (i : Fin r) := 1 + 1 / h i
+
+theorem many_square_profile {h : Fin n → ℝ} (hn : 0 < n)
+    (hb : ∀ i, 4 * (n:ℝ) ≤ h i ∧ h i ≤ 8 * (n:ℝ)) :
+    (∀ i, 1 ≤ manyStrength h i) ∧
+    floorLevel n (manyStrength h) (fun _ => 1) (1 + 1 / (8 * (n:ℝ))) ∧
+    jointWeight (manyStrength h) (fun _ => 1) = h := by
+  have hp (i : Fin n) : 0 < h i := lt_of_lt_of_le (by positivity) (hb i).1
+  have hq : 0 < 1 / (8 * (n:ℝ)) := by positivity
+  refine ⟨fun i => le_add_of_nonneg_right (one_div_pos.mpr (hp i)).le,
+    ⟨lt_add_of_pos_right 1 hq,by simp,?_⟩,?_⟩
+  · intro i
+    apply (min_eq_left _).symm
+    rw [one_le_div (add_pos zero_lt_one hq)]
+    exact add_le_add_right (one_div_le_one_div_of_le (hp i) (hb i).2) _
+  · funext i
+    simp [jointWeight,manyStrength,one_div]
+
+def manyWeights (n : ℕ) (i : Fin n) := 4 * (n:ℝ) + i.val
+
+theorem many_weights_bound (n : ℕ) (i : Fin n) :
+    4 * (n:ℝ) ≤ manyWeights n i ∧ manyWeights n i ≤ 8 * (n:ℝ) := by
+  have hi : (i.val:ℝ) < n := by exact_mod_cast i.isLt
+  unfold manyWeights
+  exact ⟨le_add_of_nonneg_right (by positivity),by linarith⟩
+
+theorem many_weights_strict (n : ℕ) : StrictMono (manyWeights n) := by
+  intro i j hij
+  have hval : (i.val:ℝ) < j.val := by exact_mod_cast (show i.val < j.val from hij)
+  exact add_lt_add_right hval _
+
+theorem many_nonmaximal {h : Fin n → ℝ} (hn : 0 < n) (hinj : Function.Injective h) :
+    ∃ p : Fin (n-1) → Fin n, Function.Injective p ∧ ∀ i, ∃ j, h (p i) < h j := by
+  cases n with
+  | zero => exact False.elim ((lt_irrefl _) hn)
+  | succ m =>
+    obtain ⟨k,_,hk⟩ := Finset.exists_max_image Finset.univ h ⟨⟨0,hn⟩,Finset.mem_univ _⟩
+    refine ⟨k.succAbove,Fin.succAbove_right_injective,fun i => ⟨k,?_⟩⟩
+    exact (hk _ (Finset.mem_univ _)).lt_of_ne (fun e => Fin.succAbove_ne k i (hinj e))
+
+theorem many_enumerate {h : Fin n → ℝ} (hn : 0 < n) (hinj : Function.Injective h)
+    {f : ℝ → ℝ} {P : ℝ → Prop}
+    (hcorner : ∀ i, (∃ j, h i < h j) → P (f (h i)))
+    (hlt : ∀ i j, h i < h j → (∃ k, h j < h k) → f (h i) < f (h j)) :
+    ∃ levels : Fin (n-1) → ℝ, Function.Injective levels ∧ ∀ i, P (levels i) := by
+  obtain ⟨p,hp,hbelow⟩ := many_nonmaximal hn hinj
+  refine ⟨fun i => f (h (p i)),?_,fun i => hcorner _ (hbelow i)⟩
+  intro i j he
+  apply hp
+  apply hinj
+  rcases lt_trichotomy (h (p i)) (h (p j)) with hlt'|he'|hgt'
+  · exact False.elim ((hlt _ _ hlt' (hbelow j)).ne he)
+  · exact he'
+  · exact False.elim ((hlt _ _ hgt' (hbelow i)).ne he.symm)
+
+theorem many_large_corner (hn : 0 < n) (hr : 0 < r)
+    (hs : ∀ i, 1 ≤ s i) (hl : floorLevel n s ell q) (hw : jointWeight s ell = h)
+    (hb : ∀ i, 4 * (n:ℝ) ≤ h i ∧ h i ≤ 8 * (n:ℝ))
+    (i : Fin r) (hj : ∃ j, h i < h j) :
+    jointCorner n s (cornerLevel ell h (h i)) := by
+  have hθ := (many_ratio hn (hb i).1 (hb i).1).1
+  exact joint_corner_criterion hn hr hs hl hw ⟨i,rfl⟩ hj hθ
+    (fun j => (many_ratio hn (hb i).1 (hb j).1).2)
+    ((many_capacity hn (fun j => (floor_basic hs hl j).1.1) hl.2.1 hb (h i)).trans_lt (by norm_num))
+
+theorem many_square_corners {h : Fin n → ℝ} (hn : 0 < n)
+    (hb : ∀ i, 4 * (n:ℝ) ≤ h i ∧ h i ≤ 8 * (n:ℝ)) (hinj : Function.Injective h) :
+    ∃ levels : Fin (n-1) → ℝ, Function.Injective levels ∧
+      ∀ i, jointCorner n (manyStrength h) (levels i) := by
+  obtain ⟨hs,hl,hw⟩ := many_square_profile hn hb
+  have hp (i : Fin n) : 0 < h i := lt_of_lt_of_le (by positivity) (hb i).1
+  exact many_enumerate hn hinj (f:=cornerLevel (fun _ => 1) h)
+    (many_large_corner hn hn hs hl hw hb)
+    (fun i _ hij hj => corner_level_strict (fun _ => zero_lt_one) hp (hp i) hij hj)
+
+theorem many_ramp (n i : ℕ) :
+    (∑ j ∈ Finset.range n, max 0 ((j:ℝ) - i)) =
+      max 0 ((n:ℝ) - i) * (max 0 ((n:ℝ) - i) - 1) / 2 := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ,ih]
+    rcases le_or_gt i n with h|h
+    · have hi : (i:ℝ) ≤ n := by exact_mod_cast h
+      have hi' : (i:ℝ) ≤ (↑(n+1) : ℝ) := by exact_mod_cast h.trans (Nat.le_succ n)
+      rw [max_eq_right (sub_nonneg.mpr hi),max_eq_right (sub_nonneg.mpr hi'),Nat.cast_succ]
+      ring
+    · have hi : (n:ℝ) ≤ i := by exact_mod_cast h.le
+      have hi' : (↑(n+1) : ℝ) ≤ i := by exact_mod_cast Nat.succ_le_of_lt h
+      rw [max_eq_left (sub_nonpos.mpr hi),max_eq_left (sub_nonpos.mpr hi')]
+      ring
+
+theorem many_ramp_sum (n i : ℕ) (hi : i ≤ n) :
+    (∑ j : Fin n, max 0 ((j.val:ℝ) - i)) = ((n:ℝ) - i) * ((n:ℝ) - i - 1) / 2 := by
+  have hi' : (i:ℝ) ≤ n := by exact_mod_cast hi
+  rw [Fin.sum_univ_eq_sum_range (fun j => max 0 ((j:ℝ) - i)),many_ramp,
+    max_eq_right (sub_nonneg.mpr hi')]
+
+theorem many_term (n : ℕ) (i j : Fin n) :
+    max (1 + manyWeights n j) (cornerRatio (manyWeights n i) * manyWeights n j) =
+    (1 + 4 * (n:ℝ)) + j.val + max 0 ((j.val:ℝ) - i.val) / (4 * (n:ℝ) + i.val) := by
+  have hn : 0 < n := Nat.zero_lt_of_lt i.isLt
+  have hp : 0 < 4 * (n:ℝ) + i.val := by positivity
+  have he : cornerRatio (manyWeights n i) * manyWeights n j =
+      1 + manyWeights n j + ((j.val:ℝ) - i.val) / (4 * (n:ℝ) + i.val) := by
+    unfold cornerRatio manyWeights
+    field_simp
+    ring
+  rw [he]
+  rcases le_total (j.val:ℝ) i.val with h|h
+  · rw [max_eq_left (add_le_of_nonpos_right
+        (div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr h) hp.le)),
+      max_eq_left (sub_nonpos.mpr h)]
+    unfold manyWeights
+    ring
+  · rw [max_eq_right (le_add_of_nonneg_right (div_nonneg (sub_nonneg.mpr h) hp.le)),
+      max_eq_right (sub_nonneg.mpr h)]
+    unfold manyWeights
+    ring
+
+def manyLevel (n i : ℕ) :=
+  1 / ((n:ℝ) * (9 * n + 1) / 2 + ((n:ℝ) - i) * ((n:ℝ) - i - 1) / (2 * (4 * n + i)))
+
+theorem many_level_formula (n : ℕ) (i : Fin n) :
+    cornerLevel (fun _ => 1) (manyWeights n) (manyWeights n i) = manyLevel n i.val := by
+  have hsum : ∑ j : Fin n, (j.val:ℝ) = (n:ℝ) * (n - 1) / 2 := by
+    simpa [fun j : Fin n => max_eq_right (show 0 ≤ (j.val:ℝ) by positivity)]
+      using many_ramp_sum n 0 (Nat.zero_le _)
+  unfold cornerLevel manyLevel
+  simp_rw [one_mul,many_term,Finset.sum_add_distrib,← Finset.sum_div,
+    many_ramp_sum n i.val i.isLt.le,hsum,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
+  congr 1
+  have hn : 0 < n := Nat.zero_lt_of_lt i.isLt
+  field_simp
+  ring
+
+/-- The explicit family has a strictly increasing sequence of n−1 interior
+corner levels. The channel indexed by n−1 attains the endpoint instead. -/
+theorem many_explicit (hn : 2 ≤ n) :
+    StrictMono (fun i : Fin (n-1) => manyLevel n i.val) ∧
+    ∀ i : Fin (n-1), jointCorner n (manyStrength (manyWeights n)) (manyLevel n i.val) := by
+  cases n with
+  | zero => omega
+  | succ m =>
+    have hn' : 0 < m + 1 := Nat.succ_pos _
+    have hp (i : Fin (m+1)) : 0 < manyWeights (m+1) i :=
+      lt_of_lt_of_le (by positivity) (many_weights_bound _ i).1
+    have hlt (i : Fin m) : ∃ j, manyWeights (m+1) i.castSucc < manyWeights (m+1) j :=
+      ⟨Fin.last m,many_weights_strict _ (Fin.castSucc_lt_last i)⟩
+    have he (i : Fin m) : manyLevel (m+1) i.val =
+        cornerLevel (fun _ => 1) (manyWeights (m+1)) (manyWeights (m+1) i.castSucc) :=
+      (many_level_formula _ i.castSucc).symm
+    obtain ⟨hs,hl,hw⟩ := many_square_profile hn' (many_weights_bound _)
+    constructor
+    · intro i j hij
+      change manyLevel (m+1) i.val < manyLevel (m+1) j.val
+      rw [he i,he j]
+      exact corner_level_strict (fun _ => zero_lt_one) hp (hp _)
+        (many_weights_strict _ (Fin.castSucc_lt_castSucc_iff.mpr hij)) (hlt j)
+    · intro i
+      rw [he i]
+      exact many_large_corner hn' hn' hs hl hw (many_weights_bound _) _ (hlt i)
+
+/-- For each proposed finite bound there is a square design exceeding it. -/
+theorem many_unbounded (m : ℕ) :
+    ∃ (n : ℕ) (s : Fin n → ℝ) (levels : Fin (m+1) → ℝ),
+      (∀ i, 1 ≤ s i) ∧ StrictMono levels ∧ ∀ i, jointCorner n s (levels i) := by
+  refine ⟨m+2,manyStrength (manyWeights (m+2)),fun i => manyLevel (m+2) i.val,?_,?_⟩
+  · exact (many_square_profile (Nat.succ_pos _) (many_weights_bound _)).1
+  exact many_explicit (n:=m+2) (by omega)
+
+end ManyCorners
+
+end
+
+section
+/-! Characterization of nonunique supporting multipliers at an interior budget. -/
+
+section SupportConverse
+
+variable {r : ℕ} {ell h x g g' : Fin r → ℝ} {d t μ μ' : ℝ}
+
+theorem threshold_free (hb : (∑ i, ell i * (d * (1 + h i))) < 1)
+    (hx : scalarBudget ell h x d t) : ∃ i, d * (1 + h i) < x i := by
+  by_contra! hn
+  have hsum : (∑ i, ell i * (d * (1 + h i))) = 1 := by
+    refine Eq.trans ?_ hx.2.1
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [(hx.2.2.1 i).antisymm (hn i)]
+  exact hb.ne hsum
+
+/-- A free row has larger multiplier in the certificate with larger slope.
+A decrease elsewhere forces a tied row on its floor. -/
+theorem threshold_exchange (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i)
+    (hb : (∑ i, ell i * (d * (1 + h i))) < 1) (hx : scalarBudget ell h x d t)
+    (hc : scalarCertificate ell h x g d t μ) (hc' : scalarCertificate ell h x g' d t μ')
+    (hlt : μ < μ') :
+    (∀ i, d * (1 + h i) < x i → h i / x i = t) ∧
+      ∃ j, x j = d * (1 + h j) ∧ h j / x j = t ∧ 0 < g j := by
+  have hup (i : Fin r) (hi : d * (1 + h i) < x i) : g i < g' i := by
+    have hs := (hc.2.2.2 i).2.resolve_left hi.ne'
+    have hs' := (hc'.2.2.2 i).2.resolve_left hi.ne'
+    have hlt' := hs.trans_lt (hlt.trans_eq hs'.symm)
+    rw [div_lt_div_iff_of_pos_right (pow_pos (hx.1 i) 2),add_lt_add_iff_left,
+      mul_lt_mul_iff_left₀ (hh i)] at hlt'
+    exact hlt'
+  constructor
+  · intro i hi
+    exact (hc'.2.2.1 i).resolve_left ((hc.1 i).trans_lt (hup i hi)).ne'
+  · have hex : ∃ j, g' j < g j := by
+      by_contra! hn
+      obtain ⟨i,hi⟩ := threshold_free hb hx
+      have hs : (∑ j, ell j * g j) < ∑ j, ell j * g' j :=
+        Finset.sum_lt_sum (fun j _ => mul_le_mul_of_nonneg_left (hn j) (he j).le)
+          ⟨i,Finset.mem_univ _,mul_lt_mul_of_pos_left (hup i hi) (he i)⟩
+      exact hs.ne (hc.2.1.trans hc'.2.1.symm)
+    obtain ⟨j,hj⟩ := hex
+    have hg := (hc'.1 j).trans_lt hj
+    exact ⟨j, le_antisymm (le_of_not_gt fun hf => hj.not_ge (hup j hf).le) (hx.2.2.1 j),
+      (hc.2.2.1 j).resolve_left hg.ne', hg⟩
+
+theorem threshold_location {k a v : ℝ} (hk : 0 < k) (hd : 0 < d)
+    (hv : 0 < v) (hf : d * (1 + a) ≤ v) (ht : a / v ≤ 1 / (cornerRatio k * d))
+    (ha : d * (1 + a) < v → a / v = 1 / (cornerRatio k * d)) :
+    v = d * max (1 + a) (cornerRatio k * a) ∧ (k < a ↔ d * (1 + a) < v) := by
+  have hy : 0 < cornerRatio k * d := mul_pos (div_pos (add_pos zero_lt_one hk) hk) hd
+  rw [div_le_div_iff₀ hv hy,one_mul,mul_comm] at ht
+  have heq : v = max (d * (1 + a)) (cornerRatio k * d * a) := by
+    refine le_antisymm ?_ (max_le hf ht)
+    rcases hf.eq_or_lt with he|he
+    · exact he.symm.trans_le (le_max_left _ _)
+    · have hr := ha he
+      rw [div_eq_div_iff hv.ne' hy.ne',one_mul,mul_comm] at hr
+      exact hr.symm.trans_le (le_max_right _ _)
+  rw [heq,mul_max_of_nonneg _ _ hd.le,
+    show d * (cornerRatio k * a) = cornerRatio k * d * a from by ring]
+  exact ⟨rfl,by simp [lt_max_iff, (threshold_ratio_order (a := a) hk hd).1]⟩
+
+/-- A tie on the floor identifies the entire allocation when every free row
+attains the surcharge. -/
+theorem threshold_profile (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i) (hd : 0 < d)
+    (hb : (∑ i, ell i * (d * (1 + h i))) < 1) (hx : scalarBudget ell h x d t)
+    (hfree : ∀ i, d * (1 + h i) < x i → h i / x i = t)
+    {j : Fin r} (hj : x j = d * (1 + h j)) (htj : h j / x j = t) :
+    t = 1 / (cornerRatio (h j) * d) ∧
+    (∀ i, x i = d * max (1 + h i) (cornerRatio (h j) * h i)) ∧
+    (∀ i, h j < h i ↔ d * (1 + h i) < x i) ∧
+    (∃ i, h j < h i) ∧ d = cornerLevel ell h (h j) := by
+  have ht : t = 1 / (cornerRatio (h j) * d) := by
+    rw [← htj,hj,cornerRatio]
+    have hk := hh j
+    field_simp
+  have hrow (i : Fin r) := threshold_location (hh j) hd (hx.1 i) (hx.2.2.1 i)
+    ((hx.2.2.2 i).trans_eq ht) (fun hv => (hfree i hv).trans ht)
+  obtain ⟨i,hi⟩ := threshold_free hb hx
+  refine ⟨ht,fun i => (hrow i).1,fun i => (hrow i).2,⟨i,(hrow i).2.mpr hi⟩,?_⟩
+  have hp := one_div_pos.mp (threshold_level_pos he hh (k := h j) ⟨j,rfl⟩)
+  apply (eq_div_iff hp.ne').mpr
+  rw [Finset.mul_sum]
+  refine Eq.trans ?_ hx.2.1
+  apply Finset.sum_congr rfl
+  intro k _
+  rw [(hrow k).1]
+  ring
+
+theorem threshold_free_capacity {a y z v : ℝ} (ha : 0 < a) (hy : 0 < y)
+    (hz : 0 < z) (hv : 0 ≤ v) (hm : 0 ≤ μ) (ht : a / z = 1 / y)
+    (hs : (1 + v * a) / z ^ 2 = μ) :
+    max 0 ((y * Real.sqrt μ) ^ 2 * a - 1 / a) = v := by
+  rw [div_eq_div_iff hz.ne' hy.ne',one_mul] at ht
+  rw [div_eq_iff (pow_pos hz 2).ne',← ht] at hs
+  have heq : (y * Real.sqrt μ) ^ 2 * a - 1 / a = v := by
+    rw [mul_pow, Real.sq_sqrt hm]
+    apply mul_right_cancel₀ ha.ne'
+    rw [sub_mul,div_mul_cancel₀ _ ha.ne']
+    linarith only [hs]
+  rw [heq, max_eq_right hv]
+
+/-- The strict sum omits exactly the multipliers on floor rows.
+Equality with one forces all of these multipliers to vanish. -/
+theorem threshold_band (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i) (hd : 0 < d)
+    (hb : (∑ i, ell i * (d * (1 + h i))) < 1)
+    (hx : scalarBudget ell h x d t) (hc : scalarCertificate ell h x g d t μ)
+    (hfree : ∀ i, d * (1 + h i) < x i → h i / x i = t)
+    {j : Fin r} (hj : x j = d * (1 + h j)) (htj : h j / x j = t) :
+    let θ := cornerRatio (h j) * d * Real.sqrt μ
+    1 / h j ≤ θ ∧ (∀ i, cornerRatio (h j) ≤ θ * (1 + h i)) ∧
+    cornerSum ell h (h j) θ ≤ 1 ∧
+    (cornerSum ell h (h j) θ = 1 → ∀ i, x i = d * (1 + h i) → g i = 0) := by
+  obtain ⟨ht,_,hord,_,_⟩ := threshold_profile he hh hd hb hx hfree hj htj
+  let y := cornerRatio (h j) * d
+  let θ := y * Real.sqrt μ
+  have hk := hh j
+  have hy : 0 < y := mul_pos (div_pos (add_pos zero_lt_one hk) hk) hd
+  have hsq (i : Fin r) : 1 ≤ μ * x i ^ 2 :=
+    (le_add_of_nonneg_right (mul_nonneg (hc.1 i) (hh i).le)).trans
+      ((div_le_iff₀ (pow_pos (hx.1 i) 2)).mp (hc.2.2.2 i).1)
+  have hm : 0 < μ := pos_of_mul_pos_left (zero_lt_one.trans_le (hsq j)) (sq_nonneg _)
+  have hs (i : Fin r) : 1 ≤ Real.sqrt μ * x i := by
+    have hv := Real.sqrt_le_sqrt (hsq i)
+    rwa [Real.sqrt_one, Real.sqrt_mul hm.le, Real.sqrt_sq (hx.1 i).le] at hv
+  have hekt : h j * y = x j := by
+    have hi : h j / x j = 1 / y := htj.trans ht
+    rwa [div_eq_div_iff (hx.1 j).ne' hy.ne',one_mul] at hi
+  have ht0 : 1 / h j ≤ θ := by
+    rw [div_le_iff₀ hk]
+    calc
+      _ ≤ Real.sqrt μ * x j := hs j
+      _ = θ * h j := by rw [← hekt]; unfold θ; ring
+  have hbound (i : Fin r) : cornerRatio (h j) ≤ θ * (1 + h i) := by
+    rcases (hx.2.2.1 i).eq_or_lt with hi|hi
+    · apply (mul_le_mul_iff_left₀ hd).mp
+      calc
+        _ = y * 1 := (mul_one _).symm
+        _ ≤ y * (Real.sqrt μ * x i) := mul_le_mul_of_nonneg_left (hs i) hy.le
+        _ = θ * (1 + h i) * d := by rw [← hi]; unfold θ; ring
+    · calc
+        _ = 1 / h j * (1 + h j) := by unfold cornerRatio; ring
+        _ ≤ θ * (1 + h i) := mul_le_mul ht0
+          (add_le_add le_rfl ((hord i).mpr hi).le) (add_pos zero_lt_one hk).le
+          ((div_pos zero_lt_one hk).le.trans ht0)
+  let f (i : Fin r) := if h j < h i then max 0 (θ ^ 2 * h i - 1 / h i) else 0
+  have hrow (i : Fin r) : f i ≤ g i := by
+    unfold f
+    split
+    · next hi =>
+      have hv := (hord i).mp hi
+      exact le_of_eq (threshold_free_capacity (hh i) hy (hx.1 i) (hc.1 i) hm.le
+        ((hfree i hv).trans ht) ((hc.2.2.2 i).2.resolve_left hv.ne'))
+    · exact hc.1 i
+  have hle (i : Fin r) : ell i * f i ≤ ell i * g i :=
+    mul_le_mul_of_nonneg_left (hrow i) (he i).le
+  refine ⟨ht0,hbound,(Finset.sum_le_sum (fun i _ => hle i)).trans_eq hc.2.1,?_⟩
+  intro heq i hi
+  by_contra hn
+  have hfi : f i = 0 := ite_eq_right (fun hlt => ((hord i).mp hlt).ne' hi)
+  have hlt : (∑ l, ell l * f l) < ∑ l, ell l * g l := by
+    apply Finset.sum_lt_sum fun l _ => hle l
+    refine ⟨i, Finset.mem_univ _, ?_⟩
+    rw [hfi,mul_zero]
+    exact mul_pos (he i) ((hc.1 i).lt_of_ne (Ne.symm hn))
+  exact hlt.ne (heq.trans hc.2.1.symm)
+
+/-- Distinct slopes in two support certificates imply a strict threshold test.
+The parameter produced here uses the smaller of the two slopes. -/
+theorem threshold_necessary (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i) (hd : 0 < d)
+    (hb : (∑ i, ell i * (d * (1 + h i))) < 1)
+    (hx : scalarBudget ell h x d t)
+    (hc : scalarCertificate ell h x g d t μ)
+    (hc' : scalarCertificate ell h x g' d t μ') (hne : μ ≠ μ') :
+    ∃ k θ : ℝ, (∃ i, h i = k) ∧ (∃ j, k < h j) ∧ d = cornerLevel ell h k ∧
+      1/k ≤ θ ∧ (∀ i, cornerRatio k ≤ θ * (1 + h i)) ∧ cornerSum ell h k θ < 1 := by
+  have ordered {v w : Fin r → ℝ} {p q : ℝ} (hv : scalarCertificate ell h x v d t p)
+      (hw : scalarCertificate ell h x w d t q) (hlt : p < q) :
+      ∃ k θ : ℝ, (∃ i, h i = k) ∧ (∃ j, k < h j) ∧ d = cornerLevel ell h k ∧
+        1/k ≤ θ ∧ (∀ i, cornerRatio k ≤ θ * (1 + h i)) ∧ cornerSum ell h k θ < 1 := by
+    obtain ⟨hf,j,hj,htj,hvj⟩ := threshold_exchange he hh hb hx hv hw hlt
+    obtain ⟨_,_,_,hi,hlev⟩ := threshold_profile he hh hd hb hx hf hj htj
+    obtain ⟨ht,hfloor,hs,heq⟩ := threshold_band he hh hd hb hx hv hf hj htj
+    exact ⟨h j,_,⟨j,rfl⟩,hi,hlev,ht,hfloor,hs.lt_of_ne (fun h => hvj.ne' (heq h j hj))⟩
+  rcases lt_or_gt_of_ne hne with h|h
+  · exact ordered hc hc' h
+  · exact ordered hc' hc h
+
+/-- Complete classification at positive levels strictly below the floor budget. -/
+theorem threshold_iff (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i) (hd : 0 < d)
+    (hb : (∑ i, ell i * (d * (1 + h i))) < 1) :
+    (∃ x t g g' μ μ', scalarBudget ell h x d t ∧ scalarCertificate ell h x g d t μ ∧
+      scalarCertificate ell h x g' d t μ' ∧ μ ≠ μ') ↔
+    ∃ k θ : ℝ, (∃ i, h i = k) ∧ (∃ j, k < h j) ∧ d = cornerLevel ell h k ∧
+      1/k ≤ θ ∧ (∀ i, cornerRatio k ≤ θ * (1 + h i)) ∧ cornerSum ell h k θ < 1 := by
+  constructor
+  · rintro ⟨x,t,g,g',μ,μ',hx,hg,hg',hne⟩
+    exact threshold_necessary he hh hd hb hx hg hg' hne
+  · rintro ⟨k,θ,hi,hj,rfl,hθ,hf,hs⟩
+    exact threshold_support he hh hi hj hθ hf hs
+
+end SupportConverse
+
+/-! A finite test using two sums over rows strictly above the cutoff. -/
+
+section ThresholdOrdering
+
+variable {r : ℕ} {ell h : Fin r → ℝ} {k l θ : ℝ} {i : Fin r}
+
+def thresholdMass (ell h : Fin r → ℝ) (k : ℝ) :=
+  ∑ j ∈ Finset.univ.filter (fun j => k < h j), ell j * h j
+
+def thresholdReciprocal (ell h : Fin r → ℝ) (k : ℝ) :=
+  ∑ j ∈ Finset.univ.filter (fun j => k < h j), ell j / h j
+
+theorem threshold_minimum (hh : ∀ j, 0 < h j) (hi : ∀ j, h i ≤ h j) (hk : ∃ j, h j = k) :
+    0 < k ∧ 1 / k ≤ cornerRatio k / (1 + h i) ∧
+      ∀ j, cornerRatio k ≤ (cornerRatio k / (1 + h i)) * (1 + h j) := by
+  obtain ⟨j,hj⟩ := hk
+  have hp := (hh j).trans_eq hj
+  have hm := add_pos zero_lt_one (hh i)
+  have hl : 1 / k ≤ cornerRatio k / (1 + h i) := by
+    rw [cornerRatio,div_le_div_iff₀ hp hm,div_mul_cancel₀ _ hp.ne',one_mul]
+    exact add_le_add le_rfl ((hi j).trans_eq hj)
+  refine ⟨hp,hl,fun m => ?_⟩
+  have ht := (div_pos zero_lt_one hp).le.trans hl
+  apply (div_mul_cancel₀ (cornerRatio k) hm.ne').symm.trans_le
+  exact mul_le_mul_of_nonneg_left (add_le_add le_rfl (hi m)) ht
+
+theorem threshold_tail_positive {a : ℝ} (hk : 0 < k) (ha : k < a) (ht : 1/k ≤ θ) :
+    0 < θ ^ 2 * a - 1 / a := by
+  have hp := (div_pos zero_lt_one hk).trans_le ht
+  have ht' := ((div_le_iff₀ hk).mp ht).trans_lt (mul_lt_mul_of_pos_left ha hp)
+  rw [sub_pos, div_lt_iff₀ (hk.trans ha)]
+  nlinarith only [show 1 < (θ * a) ^ 2 by nlinarith only [ht']]
+
+theorem threshold_expansion (ell h : Fin r → ℝ) (hk : 0 < k) (ht : 1/k ≤ θ) :
+    cornerSum ell h k θ =
+      θ ^ 2 * thresholdMass ell h k - thresholdReciprocal ell h k := by
+  unfold cornerSum thresholdMass thresholdReciprocal
+  rw [Finset.mul_sum,← Finset.sum_sub_distrib,Finset.sum_filter]
+  apply Finset.sum_congr rfl
+  intro j _
+  split
+  · next hj =>
+    rw [max_eq_right (threshold_tail_positive hk hj ht).le]
+    ring
+  · exact mul_zero _
+
+/-- It suffices to evaluate the two sums once at the minimal parameter.
+The comparison is strict, even when multiple rows attain the minimum. -/
+theorem threshold_finite (he : ∀ j, 0 < ell j) (hh : ∀ j, 0 < h j)
+    (hi : ∀ j, h i ≤ h j) (hk : ∃ j, h j = k) :
+    (∃ θ, 1 / k ≤ θ ∧ (∀ j, cornerRatio k ≤ θ * (1 + h j)) ∧
+      cornerSum ell h k θ < 1) ↔
+    (cornerRatio k / (1 + h i)) ^ 2 * thresholdMass ell h k <
+      1 + thresholdReciprocal ell h k := by
+  obtain ⟨hp,hl,hf⟩ := threshold_minimum hh hi hk
+  rw [← sub_lt_iff_lt_add,← threshold_expansion ell h hp hl]
+  constructor
+  · rintro ⟨θ,_,hb,hs⟩
+    have hv := (div_le_iff₀ (add_pos zero_lt_one (hh i))).mpr (hb i)
+    have ht := (div_pos zero_lt_one hp).le.trans hl
+    exact (threshold_monotone he hh k ht (ht.trans hv) hv).trans_lt hs
+  · exact fun hs => ⟨_,hl,hf,hs⟩
+
+theorem threshold_nested (he : ∀ j, 0 < ell j) (hk : 0 < k)
+    (hl : ∃ j, h j = l) (hkl : k < l) (ht : 1/k ≤ θ) :
+    cornerSum ell h l θ < cornerSum ell h k θ := by
+  apply Finset.sum_lt_sum
+  · intro j _
+    apply mul_le_mul_of_nonneg_left _ (he j).le
+    by_cases hj : l < h j
+    · simp only [ite_eq_left hj,ite_eq_left (hkl.trans hj), le_refl]
+    · rw [ite_eq_right hj]
+      exact ite_nonneg (le_max_left _ _) le_rfl
+  · obtain ⟨j,hj⟩ := hl
+    refine ⟨j,Finset.mem_univ _,?_⟩
+    rw [hj,ite_eq_right (lt_irrefl l),ite_eq_left hkl]
+    exact mul_lt_mul_of_pos_left (lt_max_of_lt_right (threshold_tail_positive hk hkl ht)) (he j)
+
+/-- At the minimal parameter the tested sum decreases strictly through the
+ordered list of distinct attained thresholds. -/
+theorem threshold_decreasing (he : ∀ j, 0 < ell j) (hh : ∀ j, 0 < h j)
+    (hi : ∀ j, h i ≤ h j) (hk : ∃ j, h j = k) (hl : ∃ j, h j = l) (hkl : k < l) :
+    (cornerRatio l / (1 + h i)) ^ 2 * thresholdMass ell h l - thresholdReciprocal ell h l <
+      (cornerRatio k / (1 + h i)) ^ 2 * thresholdMass ell h k - thresholdReciprocal ell h k := by
+  obtain ⟨hp,ht,_⟩ := threshold_minimum hh hi hk
+  obtain ⟨hp',ht',_⟩ := threshold_minimum hh hi hl
+  have hs : cornerRatio l < cornerRatio k := by
+    rw [cornerRatio,cornerRatio,div_lt_div_iff₀ hp' hp]
+    linarith only [hkl]
+  have hz := div_le_div_of_nonneg_right hs.le (add_pos zero_lt_one (hh i)).le
+  have hz' := (div_pos zero_lt_one hp').le.trans ht'
+  rw [← threshold_expansion ell h hp' ht',← threshold_expansion ell h hp ht]
+  exact (threshold_monotone he hh l hz' (hz'.trans hz) hz).trans_lt
+    (threshold_nested he hp hl hkl ht)
+
+/-- The passing values form a terminal segment. For actual interior corners,
+the greatest value must be discarded since its strict tail is empty. -/
+theorem threshold_terminal (he : ∀ j, 0 < ell j) (hh : ∀ j, 0 < h j)
+    (hi : ∀ j, h i ≤ h j) (hk : ∃ j, h j = k) (hl : ∃ j, h j = l) (hkl : k < l)
+    (hs : (cornerRatio k / (1 + h i)) ^ 2 * thresholdMass ell h k <
+      1 + thresholdReciprocal ell h k) :
+    (cornerRatio l / (1 + h i)) ^ 2 * thresholdMass ell h l <
+      1 + thresholdReciprocal ell h l :=
+  sub_lt_iff_lt_add.mp ((threshold_decreasing he hh hi hk hl hkl).trans
+    (sub_lt_iff_lt_add.mpr hs))
+
+end ThresholdOrdering
+
+end
+
+section
+/-! A supporting line in normalized coordinates gives a first variation on
+the unnormalized cone of allocations. -/
+def priceVariation {r : ℕ} (ell h x : Fin r → ℝ) (d y μ : ℝ) :=
+  ∀ (v : Fin r → ℝ) (b : ℝ),
+    (∀ i, x i = d*(1+h i) → 0 ≤ v i) →
+    (∀ i, x i = y*h i → b*h i ≤ v i) →
+    (∑ i, ell i * (v i / x i ^ 2)) + b/y^2 ≤ μ * (∑ i, ell i * v i)
+
+def tangentPrice (n : ℕ) (d β L : ℝ) := ((n:ℝ)^2/L - d*β)*L^2/(n:ℝ)^2
+
+variable {n r : ℕ} {s ell h x z : Fin r → ℝ} {q d y t β L : ℝ}
+
+theorem price_perspective {w : ℝ}
+    (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j)
+    (hl : floorLevel n s ell q) (hd : 0 ≤ d) (hw : 0 < w) (hz : ∀ i, 0 < z i)
+    (hf : ∀ i, d * (1 + jointWeight s ell i) ≤ z i)
+    (hc : ∀ i, w * jointWeight s ell i ≤ z i)
+    (ha : jointTangent n s d ((n:ℝ)^2/L) β) :
+    (n:ℝ)^2 / scalarPrice ell z (1/w) ≤
+      (n:ℝ)^2/L + ((∑ i, ell i*z i) - 1) * ((n:ℝ)^2/L - d * β) := by
+  let B := ∑ i, ell i*z i
+  have hB : 0 < B := Finset.sum_pos (fun i _ =>
+    mul_pos (floor_basic hs hl i).1.1 (hz i)) ⟨⟨0,hr⟩,Finset.mem_univ _⟩
+  let u (i : Fin r) := z i / B
+  have hu : scalarBudget ell (jointWeight s ell) u (d/B) (B/w) := by
+    refine ⟨fun i => div_pos (hz i) hB,?_,?_,?_⟩
+    · unfold u
+      simp_rw [← mul_div_assoc,← Finset.sum_div]
+      exact div_self hB.ne'
+    · intro i
+      rw [div_mul_eq_mul_div]
+      exact div_le_div_of_nonneg_right (hf i) hB.le
+    intro i
+    rw [show u i = z i / B from rfl,div_div_eq_mul_div,div_le_div_iff₀ (hz i) hw]
+    linarith only [mul_le_mul_of_nonneg_left (hc i) hB.le]
+  have he : scalarPrice ell u (B/w) = B*scalarPrice ell z (1/w) := by
+    rw [scalarPrice,scalarPrice,mul_add,mul_one_div,Finset.mul_sum]
+    refine congrArg (· + B/w) (Finset.sum_congr rfl fun i _ => ?_)
+    unfold u
+    rw [div_div_eq_mul_div]
+    ring
+  have hp := (joint_price_pos hr (fun i => (floor_basic hs hl i).1.1)
+    (joint_weight_pos hs hl) hu).2
+  have hn' : 0 < (n:ℝ)^2 := by positivity
+  have hg := div_pos hn' hp
+  have hd' := div_nonneg hd hB.le
+  have h := ha _ _ hd' hg ((joint_scalar_iff hn hr hs hl hg hd').mpr
+    ⟨u,_,hu,le_of_eq (by field_simp)⟩)
+  rw [he,mul_comm B,div_mul_eq_div_div] at h
+  have hh := mul_le_mul_of_nonneg_right h hB.le
+  rw [div_mul_cancel₀ _ hB.ne'] at hh
+  change _ ≤ (n:ℝ)^2/L+(B-1)*_
+  calc
+    _ ≤ _ := hh
+    _ = _ := by field_simp; ring
+
+theorem price_approach {a c b v : ℝ} (h : a ≤ c) (he : c = a → b ≤ v) :
+    ∀ᶠ ε in nhdsWithin (0:ℝ) (Set.Ioi 0), a + ε*b ≤ c + ε*v := by
+  rcases h.eq_or_lt with h|h
+  · filter_upwards [self_mem_nhdsWithin] with ε hε
+    exact add_le_add h.le (mul_le_mul_of_nonneg_left (he h.symm) (le_of_lt hε))
+  have h₁ : Continuous (fun ε : ℝ => a + ε*b) := by fun_prop
+  have h₂ : Continuous (fun ε : ℝ => c + ε*v) := by fun_prop
+  have hf : ∀ᶠ ε in nhds (0:ℝ), a + ε*b < c + ε*v :=
+    h₁.continuousAt.eventually_lt h₂.continuousAt (by simpa using h)
+  exact (hf.mono fun _ h => h.le).filter_mono nhdsWithin_le_nhds
+
+theorem price_approach_div {a c b v : ℝ} (hc : 0 < c) (hv : 0 < c + a*v) :
+    b/c - b/(c+a*v) = a*(b*(v/(c*(c+a*v)))) := by
+  field_simp
+  ring
+
+theorem price_difference {N L M V C U ε : ℝ} (hn : 0 < N) (hl : 0 < L)
+    (hm : 0 < M) (he : 0 < ε) (hd : L - M = ε * U)
+    (hp : N/M ≤ N/L + ε*V*C) : U ≤ V*C*L*M/N := by
+  field_simp at hp ⊢
+  apply le_of_mul_le_mul_left _ he
+  linarith only [hp,congrArg (fun z => N*z) hd]
+
+theorem price_variation (hn : 0 < n) (hr : 0 < r)
+    (hs : ∀ i, 1 ≤ s i) (hl : floorLevel n s ell q) (hd : 0 ≤ d) (hy : 0 < y)
+    (hx : scalarBudget ell (jointWeight s ell) x d (1/y))
+    (ha : jointTangent n s d ((n:ℝ)^2/scalarPrice ell x (1/y)) β) :
+    priceVariation ell (jointWeight s ell) x d y
+      (tangentPrice n d β (scalarPrice ell x (1/y))) := by
+  intro v b hf hc
+  let F := nhdsWithin (0:ℝ) (Set.Ioi 0)
+  let z (ε : ℝ) (i : Fin r) := x i + ε*v i
+  let w (ε : ℝ) := y + ε*b
+  let M (ε : ℝ) := scalarPrice ell (z ε) (1/(w ε))
+  let U (ε : ℝ) := (∑ i, ell i * (v i/(x i*z ε i))) + b/(y*w ε)
+  let L := scalarPrice ell x (1/y)
+  let N := (n:ℝ)^2
+  let V := ∑ i, ell i*v i
+  have hN : 0 < N := by unfold N; positivity
+  have hL : 0 < L := (joint_price_pos hr (fun i => (floor_basic hs hl i).1.1)
+    (joint_weight_pos hs hl) hx).2
+  have hzm (i : Fin r) : z 0 i ≠ 0 := by simp [z,(hx.1 i).ne']
+  have hwm : w 0 ≠ 0 := by simp [w,hy.ne']
+  have hM : ContinuousAt M 0 := by
+    unfold M scalarPrice
+    fun_prop (disch := first | exact hwm | exact hzm _)
+  have hU : ContinuousAt U 0 := by
+    unfold U
+    fun_prop (disch := first | exact mul_ne_zero hy.ne' hwm |
+      exact mul_ne_zero (hx.1 _).ne' (hzm _))
+  have hz : ∀ᶠ ε in F, ∀ i, 0 < z ε i := by
+    apply Filter.eventually_all.mpr
+    intro i
+    have hz' : Continuous (fun ε => z ε i) := by unfold z; fun_prop
+    exact (hz'.continuousAt.eventually (lt_mem_nhds (show 0 < z 0 i by
+      simpa [z] using hx.1 i))).filter_mono nhdsWithin_le_nhds
+  have hw : ∀ᶠ ε in F, 0 < w ε := by
+    have hw' : Continuous w := by unfold w; fun_prop
+    exact (hw'.continuousAt.eventually (lt_mem_nhds (show 0 < w 0 by
+      simpa [w] using hy))).filter_mono nhdsWithin_le_nhds
+  have hfloor : ∀ᶠ ε in F, ∀ i, d*(1+jointWeight s ell i) ≤ z ε i := by
+    apply Filter.eventually_all.mpr
+    intro i
+    simpa only [mul_zero,add_zero] using (price_approach (hx.2.2.1 i) (hf i))
+  have hactive : ∀ᶠ ε in F, ∀ i, w ε * jointWeight s ell i ≤ z ε i := by
+    apply Filter.eventually_all.mpr
+    intro i
+    have hh := hx.2.2.2 i
+    rw [div_le_div_iff₀ (hx.1 i) hy,one_mul,mul_comm] at hh
+    simpa only [w,add_mul,mul_assoc] using price_approach hh (hc i)
+  let J (ε : ℝ) := V*(N/L-d*β)*L*M ε/N
+  have hJ : ContinuousAt J 0 := by unfold J; fun_prop
+  have hv : U ≤ᶠ[F] J := by
+    filter_upwards [hz,hw,hfloor,hactive,show ∀ᶠ ε in F, 0 < ε from self_mem_nhdsWithin]
+      with ε h₁ h₂ h₃ h₄ hε
+    have hm : 0 < M ε := add_pos_of_nonneg_of_pos (Finset.sum_nonneg
+      fun i _ => (div_pos (floor_basic hs hl i).1.1 (h₁ i)).le) (one_div_pos.mpr h₂)
+    have hw' := price_perspective hn hr hs hl hd h₂ h₁ h₃ h₄ ha
+    have ht : (∑ i, ell i * z ε i) - 1 = ε*V := by
+      simp only [z,mul_add,Finset.sum_add_distrib,hx.2.1,add_sub_cancel_left]
+      rw [show V = ∑ i, ell i*v i from rfl,Finset.mul_sum]
+      exact Finset.sum_congr rfl fun _ _ => by ring
+    rw [ht] at hw'
+    refine price_difference hN hL hm hε ?_ hw'
+    unfold L M U scalarPrice
+    rw [add_sub_add_comm,← Finset.sum_sub_distrib,mul_add,Finset.mul_sum]
+    refine congrArg₂ (· + ·) (Finset.sum_congr rfl fun i _ => ?_) ?_
+    · exact price_approach_div (hx.1 i) (h₁ i)
+    · simpa only [one_mul] using price_approach_div (b:=1) hy h₂
+  have hu := le_of_tendsto_of_tendsto (hU.tendsto.mono_left nhdsWithin_le_nhds)
+    (hJ.tendsto.mono_left nhdsWithin_le_nhds) hv
+  have hm₀ : M 0 = L := by simp [M,L,z,w]
+  unfold U J at hu
+  rw [hm₀] at hu
+  simp only [z,w,zero_mul,add_zero] at hu
+  simp only [sq,tangentPrice]
+  convert hu using 1
+  unfold V L N
+  ring
+
+end
+
+section
+/-! Counting distinct nonmaximal levels in dimension n.
+
+On an unsaturated row, sᵢ=qℓᵢ and hence hᵢ=1/(q−1). Every row has
+hⱼ≤1/(q−1), so a row below the maximum consumes a full unit of
+leverage. A maximizing row consumes a strictly positive amount outside
+this class. The count of rows below the maximum is then strictly less
+than the integer n. Taking distinct weights and mapping them to gain
+levels can only reduce the count.
+
+The upper bound on actual corners requires localization at these levels.
+The lower bound on the explicit square example comes from the injective
+sequence many_explicit. For natural cardinality it is important to have
+finiteness first, since the natural cardinality of an infinite set is zero. -/
+
+section CountingCorners
+
+variable {n r : ℕ} {s ell h : Fin r → ℝ} {q k : ℝ}
+
+/-- Distinct attained values strictly below another weight. -/
+def cornerKeys (h : Fin r → ℝ) : Finset ℝ :=
+  (Finset.univ.filter (fun i => ∃ j, h i < h j)).image h
+
+/-- Possible gain levels indexed by the distinct nonmaximal weights. -/
+def cornerLevels (ell h : Fin r → ℝ) : Finset ℝ :=
+  (cornerKeys h).image (cornerLevel ell h)
+
+theorem mem_corner_keys : k ∈ cornerKeys h ↔ ∃ i j, h i < h j ∧ h i = k := by
+  constructor
+  · intro hk
+    obtain ⟨i,hi,he⟩ := Finset.mem_image.mp hk
+    obtain ⟨j,hj⟩ := (Finset.mem_filter.mp hi).2
+    exact ⟨i,j,hj,he⟩
+  · rintro ⟨i,j,hj,he⟩
+    exact Finset.mem_image.mpr ⟨i,Finset.mem_filter.mpr ⟨Finset.mem_univ _,j,hj⟩,he⟩
+
+theorem corner_saturated (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q)
+    {i j : Fin r} (hij : jointWeight s ell i < jointWeight s ell j) : ell i = 1 := by
+  rcases (floor_basic hs hl i).1.2.eq_or_lt with he|hi
+  · exact he
+  rw [joint_weight_pool hs hl hi] at hij
+  have hj := floor_basic hs hl j
+  have hle : jointWeight s ell j ≤ 1/(q-1) := by
+    rw [jointWeight, div_le_div_iff₀ (sub_pos.mpr hj.2.1) (sub_pos.mpr hl.1)]
+    linarith only [hj.2.2.2]
+  exact False.elim (hij.not_ge hle)
+
+theorem corner_keys_card (hr : 0 < r) (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q) :
+    (cornerKeys (jointWeight s ell)).card ≤ n-1 := by
+  let h := jointWeight s ell
+  let P (i : Fin r) := ∃ j, h i < h j
+  obtain ⟨k,hk,hmax⟩ := Finset.exists_max_image Finset.univ h ⟨⟨0,hr⟩,Finset.mem_univ _⟩
+  have hno : ¬P k := by
+    rintro ⟨j,hj⟩
+    exact hj.not_ge (hmax j (Finset.mem_univ j))
+  have hsum : ∑ i, (if P i then (1:ℝ) else 0) < ∑ i, ell i := by
+    refine Finset.sum_lt_sum (fun i _ => ?_) ⟨k,hk,?_⟩
+    · by_cases hi : P i
+      · obtain ⟨j,hj⟩ := hi
+        rw [ite_eq_left (show P i from ⟨j,hj⟩),corner_saturated hs hl hj]
+      · rw [ite_eq_right hi]
+        exact (floor_basic hs hl i).1.1.le
+    · rw [ite_eq_right hno]
+      exact (floor_basic hs hl k).1.1
+  rw [hl.2.1, ← Finset.sum_filter P, Finset.sum_const, nsmul_eq_mul, mul_one] at hsum
+  have hcard : (Finset.univ.filter P).card < n := by exact_mod_cast hsum
+  exact Finset.card_image_le.trans (Nat.le_sub_one_of_lt hcard)
+
+theorem corner_levels_card (hr : 0 < r) (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q) :
+    (cornerLevels ell (jointWeight s ell)).card ≤ n-1 :=
+  Finset.card_image_le.trans (corner_keys_card hr hs hl)
+
+/-- The localization hypothesis turns the combinatorial bound into a
+finite covering of the actual corners. -/
+theorem joint_corner_count (hr : 0 < r) (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q)
+    (hwhere : ∀ d, jointCorner n s d → ∃ i j, jointWeight s ell i < jointWeight s ell j ∧
+      d = cornerLevel ell (jointWeight s ell) (jointWeight s ell i)) :
+    {d | jointCorner n s d} ⊆ (↑(cornerLevels ell (jointWeight s ell)) : Set ℝ) ∧
+      (cornerLevels ell (jointWeight s ell)).card ≤ n-1 := by
+  refine ⟨?_,corner_levels_card hr hs hl⟩
+  intro d hd
+  obtain ⟨i,j,hij,he⟩ := hwhere d hd
+  exact Finset.mem_image.mpr ⟨jointWeight s ell i,
+    mem_corner_keys.mpr ⟨i,j,hij,rfl⟩,he.symm⟩
+
+theorem joint_corner_ncard (hr : 0 < r) (hs : ∀ j, 1 ≤ s j) (hl : floorLevel n s ell q)
+    (hwhere : ∀ d, jointCorner n s d → ∃ i j, jointWeight s ell i < jointWeight s ell j ∧
+      d = cornerLevel ell (jointWeight s ell) (jointWeight s ell i)) :
+    {d | jointCorner n s d}.Finite ∧ {d | jointCorner n s d}.ncard ≤ n-1 := by
+  obtain ⟨hsub,hcard⟩ := joint_corner_count hr hs hl hwhere
+  have hfin := (cornerLevels ell (jointWeight s ell)).finite_toSet
+  refine ⟨hfin.subset hsub, (Set.ncard_le_ncard hsub hfin).trans ?_⟩
+  rw [Set.ncard_coe_finset]
+  exact hcard
+
+theorem many_corner_lower (hn : 2 ≤ n)
+    (hfin : {d | jointCorner n (manyStrength (manyWeights n)) d}.Finite) :
+    n-1 ≤ {d | jointCorner n (manyStrength (manyWeights n)) d}.ncard := by
+  obtain ⟨hi,hc⟩ := many_explicit hn
+  have hsub : Set.range (fun i : Fin (n-1) => manyLevel n i.val) ⊆
+      {d | jointCorner n (manyStrength (manyWeights n)) d} := by
+    rintro _ ⟨i,rfl⟩
+    exact hc i
+  have hc' := Set.ncard_le_ncard hsub hfin
+  rw [Set.ncard_range_of_injective hi.injective] at hc'
+  simpa using hc'
+
+theorem many_corner_ncard (hn : 2 ≤ n)
+    (hwhere : ∀ d, jointCorner n (manyStrength (manyWeights n)) d →
+      ∃ i j, manyWeights n i < manyWeights n j ∧
+        d = cornerLevel (fun _ => 1) (manyWeights n) (manyWeights n i)) :
+    {d | jointCorner n (manyStrength (manyWeights n)) d}.Finite ∧
+      {d | jointCorner n (manyStrength (manyWeights n)) d}.ncard = n-1 := by
+  have hn' : 0 < n := by omega
+  obtain ⟨hs,hl,hw⟩ := many_square_profile hn' (many_weights_bound _)
+  have hupper := joint_corner_ncard hn' hs hl
+  rw [hw] at hupper
+  obtain ⟨hfin,hcard⟩ := hupper hwhere
+  exact ⟨hfin,hcard.antisymm (many_corner_lower hn hfin)⟩
+
+end CountingCorners
+
+end
+
+section
+
+/-! Coordinate and surcharge variations recover the full scalar certificate. -/
+
+section PriceVelocity
+
+variable {r : ℕ} {ell h x : Fin r → ℝ} {d y μ u : ℝ}
+
+theorem velocity_coordinate (he : ∀ i, 0 < ell i) (hv : priceVariation ell h x d y μ)
+    (i : Fin r) (z : ℝ) (hf : x i = d*(1+h i) → 0 ≤ z)
+    (hy : x i = y*h i → 0 ≤ z) : z / x i ^ 2 ≤ μ * z := by
+  let v j := if j = i then z else 0
+  have htest : (∑ j, ell j * (v j / x j ^ 2)) + 0/y^2 ≤ μ * (∑ j, ell j * v j) := by
+    apply hv
+    · intro j hj
+      by_cases hji : j = i
+      · subst j
+        simpa [v] using hf hj
+      simp [v,hji]
+    · intro j hj
+      by_cases hji : j = i
+      · subst j
+        simpa [v] using hy hj
+      simp [v,hji]
+  have hz : ell i * (z / x i ^ 2) ≤ μ * (ell i * z) := by
+    simpa [v,ite_div,mul_ite] using htest
+  rw [mul_left_comm] at hz
+  exact (mul_le_mul_iff_right₀ (he i)).mp hz
+
+theorem velocity_bound (he : ∀ i, 0 < ell i) (hv : priceVariation ell h x d y μ) (i : Fin r) :
+    1 / x i ^ 2 ≤ μ ∧
+      (x i ≠ d*(1+h i) → x i ≠ y*h i → μ ≤ 1 / x i ^ 2) := by
+  constructor
+  · simpa only [mul_one] using
+      velocity_coordinate he hv i 1 (fun _ => zero_le_one) (fun _ => zero_le_one)
+  intro hf hy
+  have htest := velocity_coordinate he hv i (-1) (fun e => (hf e).elim) (fun e => (hy e).elim)
+  simpa [neg_div] using htest
+
+theorem velocity_clip (he : ∀ i, 0 < ell i) (hy : 0 < y)
+    (hx : scalarBudget ell h x d (1/y)) (hv : priceVariation ell h x d y μ)
+    (hu : 0 < u) (hm : μ = 1 / u ^ 2) (i : Fin r) :
+    x i = max u (max (y*h i) (d*(1+h i))) := by
+  have hf := hx.2.2.1 i
+  have ht : y*h i ≤ x i := by
+    simpa only [one_mul,mul_one,mul_comm] using (div_le_div_iff₀ (hx.1 i) hy).mp (hx.2.2.2 i)
+  obtain ⟨hlo,hhi⟩ := velocity_bound he hv i
+  rw [hm] at hlo hhi
+  have hup : u ≤ x i := by
+    rw [div_le_div_iff₀ (pow_pos (hx.1 i) 2) (pow_pos hu 2),one_mul,one_mul] at hlo
+    exact le_of_sq_le_sq hlo (hx.1 i).le
+  refine le_antisymm ?_ (max_le hup (max_le ht hf))
+  by_cases hi : x i = d*(1+h i)
+  · exact hi.trans_le ((le_max_right _ _).trans (le_max_right _ _))
+  by_cases hj : x i = y*h i
+  · exact hj.trans_le ((le_max_left _ _).trans (le_max_right _ _))
+  have hupper := hhi hi hj
+  rw [div_le_div_iff₀ (pow_pos hu 2) (pow_pos (hx.1 i) 2),one_mul,one_mul] at hupper
+  exact le_max_of_le_left (le_of_sq_le_sq hupper hu.le)
+
+theorem velocity_sum (ell x v : Fin r → ℝ) (y μ : ℝ) :
+    (∑ i, ell i * (y^2 * (μ * v i - v i / x i ^ 2))) =
+      y^2 * (μ * (∑ i, ell i * v i) - ∑ i, ell i * (v i / x i ^ 2)) := by
+  rw [Finset.mul_sum,← Finset.sum_sub_distrib,Finset.mul_sum]
+  exact Finset.sum_congr rfl fun _ _ => by ring
+
+theorem velocity_capacity_identity {h : ℝ} (hh : 0 < h) (hy : 0 < y) (hu : 0 < u)
+    (hm : μ = 1 / u ^ 2) :
+    ((y*h)^2/u^2 - 1)/h = y^2 * (μ*h - h/(y*h)^2) := by
+  rw [hm]
+  field_simp
+
+theorem velocity_weak (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i)
+    (hy : 0 < y) (hx : scalarBudget ell h x d (1/y)) (hv : priceVariation ell h x d y μ)
+    (hu : 0 < u) (hm : μ = 1 / u ^ 2) :
+    1 ≤ ∑ i, ell i * scalarWeakCap (h i) d y u := by
+  let v i := if x i = y*h i then h i else 0
+  have htest : (∑ i, ell i * (v i / x i ^ 2)) + 1/y^2 ≤ μ * (∑ i, ell i * v i) := by
+    apply hv
+    · intro i _
+      exact ite_nonneg (hh i).le le_rfl
+    · intro i hi
+      simp [v,hi]
+  calc
+    (1:ℝ) ≤ ∑ i, ell i * (y^2 * (μ * v i - v i / x i ^ 2)) := by
+      rw [velocity_sum,mul_comm (y^2),← div_le_iff₀ (pow_pos hy 2)]
+      linarith only [htest]
+    _ ≤ ∑ i, ell i * scalarWeakCap (h i) d y u := by
+      apply Finset.sum_le_sum
+      intro i _
+      apply mul_le_mul_of_nonneg_left _ (he i).le
+      by_cases hi : x i = y*h i
+      · have hf := (hx.2.2.1 i).trans_eq hi
+        have heq : v i = h i := by simp [v,hi]
+        rw [heq,hi,← velocity_capacity_identity (hh i) hy hu hm,
+          scalarWeakCap,ite_eq_left hf,scalarCapacity]
+        exact le_max_right _ _
+      · have hz : v i = 0 := by simp [v,hi]
+        rw [hz,mul_zero,zero_div,sub_zero,mul_zero]
+        exact (scalar_cap_order (h i) d y u).1.trans (scalar_cap_order (h i) d y u).2.1
+
+theorem velocity_strict (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i)
+    (hy : 0 < y) (hx : scalarBudget ell h x d (1/y)) (hv : priceVariation ell h x d y μ)
+    (hu : 0 < u) (hm : μ = 1 / u ^ 2) :
+    ∑ i, ell i * scalarStrictCap (h i) d y u ≤ 1 := by
+  let v i := if d*(1+h i) < y*h i then h i else 0
+  have ht (i : Fin r) : y*h i ≤ x i := by
+    simpa only [one_mul,mul_one,mul_comm] using (div_le_div_iff₀ (hx.1 i) hy).mp (hx.2.2.2 i)
+  have htest : (∑ i, ell i * (-v i / x i ^ 2)) + (-1)/y^2 ≤ μ * (∑ i, ell i * -v i) := by
+    refine hv (fun i => -v i) (-1) ?_ ?_
+    · intro i hi
+      have hn := not_lt.mpr ((ht i).trans_eq hi)
+      simp [v,hn]
+    · intro i _
+      have hb : v i ≤ h i := by
+        unfold v
+        split
+        · exact le_rfl
+        exact (hh i).le
+      simpa only [neg_mul,one_mul] using neg_le_neg hb
+  calc
+    ∑ i, ell i * scalarStrictCap (h i) d y u ≤
+        ∑ i, ell i * (y^2 * (μ * v i - v i / x i ^ 2)) := by
+      apply Finset.sum_le_sum
+      intro i _
+      apply mul_le_mul_of_nonneg_left _ (he i).le
+      by_cases hi : d*(1+h i) < y*h i
+      · have heq : v i = h i := by simp [v,hi]
+        rw [heq,scalarStrictCap,ite_eq_left hi,scalarCapacity]
+        refine max_le (mul_nonneg (sq_nonneg _) (sub_nonneg.mpr ?_)) ?_
+        · simpa only [← mul_div_assoc,mul_one,mul_comm] using
+            mul_le_mul_of_nonneg_left (velocity_bound he hv i).1 (hh i).le
+        · rw [velocity_capacity_identity (hh i) hy hu hm]
+          exact mul_le_mul_of_nonneg_left (sub_le_sub le_rfl
+            (div_le_div_of_nonneg_left (hh i).le (pow_pos (mul_pos hy (hh i)) 2)
+              (pow_le_pow_left₀ (mul_pos hy (hh i)).le (ht i) 2))) (sq_nonneg _)
+      simp [scalarStrictCap,v,hi]
+    _ ≤ 1 := by
+      rw [velocity_sum,mul_comm (y^2),← le_div_iff₀ (pow_pos hy 2)]
+      simp only [neg_div,mul_neg,Finset.sum_neg_distrib] at htest
+      linarith only [htest]
+
+theorem price_variation_certificate (hr : 0 < r) (he : ∀ i, 0 < ell i)
+    (hh : ∀ i, 0 < h i) (hy : 0 < y) (hx : scalarBudget ell h x d (1/y))
+    (hv : priceVariation ell h x d y μ) :
+    ∃ gamma, scalarCertificate ell h x gamma d (1/y) μ := by
+  let j : Fin r := ⟨0,hr⟩
+  have hp := (one_div_pos.mpr (pow_pos (hx.1 j) 2)).trans_le (velocity_bound he hv j).1
+  let z := 1 / Real.sqrt μ
+  have hz : 0 < z := one_div_pos.mpr (Real.sqrt_pos.mpr hp)
+  have hm : μ = 1 / z ^ 2 := by
+    simp [z,Real.sq_sqrt hp.le]
+  have hcert := (scalar_certificate_clip hh hz hy (velocity_clip he hy hx hv hz hm)
+    hx.2.1 (velocity_strict he hh hy hx hv hz hm) (velocity_weak he hh hy hx hv hz hm)).2
+  rw [← hm] at hcert
+  exact hcert
+
+end PriceVelocity
+
+end
+
+section
+/-! Exact localization and sharp counting of the interior corners. -/
+variable {n r : ℕ} {s ell x h : Fin r → ℝ} {q t d β β' : ℝ}
+
+theorem tangent_certificate (hn : 0 < n) (hr : 0 < r) (hs : ∀ i, 1 ≤ s i)
+    (hl : floorLevel n s ell q) (hd : 0 ≤ d)
+    (hx : scalarBudget ell (jointWeight s ell) x d t)
+    (ha : jointTangent n s d ((n:ℝ)^2/scalarPrice ell x t) β) :
+    ∃ gamma, scalarCertificate ell (jointWeight s ell) x gamma d t
+      (tangentPrice n d β (scalarPrice ell x t)) := by
+  have he (i : Fin r) := (floor_basic hs hl i).1.1
+  have hh := joint_weight_pos hs hl
+  have ht := (joint_price_pos hr he hh hx).1
+  have hy := one_div_pos.mpr ht
+  have hu : 1 / (1/t) = t := by field_simp
+  rw [← hu] at hx ha ⊢
+  exact price_variation_certificate hr he hh hy hx (price_variation hn hr hs hl hd hy hx ha)
+
+theorem tangent_price_injective {L : ℝ} (hn : 0 < n) (hd : 0 < d) (hp : 0 < L)
+    (h : β ≠ β') : tangentPrice n d β L ≠ tangentPrice n d β' L := by
+  intro he
+  have hn' : 0 < (n:ℝ)^2 := by positivity
+  have hi := (div_left_inj₀ hn'.ne').mp he
+  have hj := mul_right_cancel₀ (pow_pos hp 2).ne' hi
+  exact h (mul_left_cancel₀ hd.ne' (sub_right_injective hj))
+
+theorem joint_corner_iff (hn : 0 < n) (hr : 0 < r) (hs : ∀ i, 1 ≤ s i)
+    (hl : floorLevel n s ell q) (hw : jointWeight s ell = h) :
+    jointCorner n s d ↔ ∃ k θ, (∃ i, h i = k) ∧ (∃ j, k < h j) ∧
+      d = cornerLevel ell h k ∧ 1/k ≤ θ ∧
+      (∀ i, cornerRatio k ≤ θ * (1+h i)) ∧ cornerSum ell h k θ < 1 := by
+  constructor
+  · subst h
+    rintro ⟨hd,⟨e,G',he,_,w,hm,_,hf⟩,G,a,b,_,hg,ha,hb,hne⟩
+    have hu := he.trans_le ((floor_optimum hn hr hs hl).2 (show e ∈ floorValues n s from
+      ⟨w,hm,hf⟩))
+    obtain ⟨x,t,_,_,hx,_,hg'⟩ := joint_support hn hr hs hl hd.le hu.le
+    rw [hg.unique hg'] at ha hb
+    obtain ⟨g,hc⟩ := tangent_certificate hn hr hs hl hd.le hx ha
+    obtain ⟨g',hc'⟩ := tangent_certificate hn hr hs hl hd.le hx hb
+    have hℓ (i : Fin r) := (floor_basic hs hl i).1.1
+    have hh := joint_weight_pos hs hl
+    have hμ := tangent_price_injective hn hd (joint_price_pos hr hℓ hh hx).2 hne
+    refine threshold_necessary hℓ hh hd ?_ hx hc hc' hμ
+    rw [joint_ceiling_sum hs hl]
+    exact (lt_div_iff₀ (floor_total_pos hn hs hl)).mp hu
+  · rintro ⟨k,θ,hi,hj,rfl,hθ,hf,hc⟩
+    exact joint_corner_criterion hn hr hs hl hw hi hj hθ hf hc
+
+theorem joint_corner_locations (hn : 0 < n) (hr : 0 < r) (hs : ∀ i, 1 ≤ s i)
+    (hl : floorLevel n s ell q) (hw : jointWeight s ell = h) (d : ℝ) (hd : jointCorner n s d) :
+    ∃ i j, h i < h j ∧ d = cornerLevel ell h (h i) := by
+  obtain ⟨_,_,⟨i,rfl⟩,⟨j,hij⟩,he,_⟩ := (joint_corner_iff hn hr hs hl hw).mp hd
+  exact ⟨i,j,hij,he⟩
+
+theorem joint_corner_bound (hn : 0 < n) (hr : 0 < r) (hs : ∀ i, 1 ≤ s i)
+    (hl : floorLevel n s ell q) :
+    {d | jointCorner n s d}.Finite ∧ {d | jointCorner n s d}.ncard ≤ n-1 :=
+  joint_corner_ncard hr hs hl (joint_corner_locations hn hr hs hl rfl)
+
+theorem joint_corner_sharp (hn : 2 ≤ n) :
+    {d | jointCorner n (manyStrength (manyWeights n)) d}.Finite ∧
+    {d | jointCorner n (manyStrength (manyWeights n)) d}.ncard = n-1 := by
+  have hn' : 0 < n := by omega
+  obtain ⟨hs,hl,hw⟩ := many_square_profile hn' (many_weights_bound _)
+  exact many_corner_ncard hn (joint_corner_locations hn' hn' hs hl hw)
+
+theorem joint_corner_dimension (hn : 0 < n) (hr : 0 < r) (hs : ∀ i, 1 ≤ s i) :
+    {d | jointCorner n s d}.Finite ∧ {d | jointCorner n s d}.ncard ≤ n-1 := by
+  rcases floor_solution hn hr hs with ⟨_,h0⟩|⟨ell,q,hl,_⟩
+  · have he : {d | jointCorner n s d} = ∅ := by
+      apply Set.eq_empty_of_forall_notMem
+      rintro d ⟨hd,⟨e,_,he,_,w,hw,_,hf⟩,_⟩
+      exact (hd.trans he).not_ge (h0.2 (show e ∈ floorValues n s from ⟨w,hw,hf⟩))
+    simp [he]
+  exact joint_corner_bound hn hr hs hl
+
+end
+
+section
+/-! The finite corner test and a closed enumeration attaining the dimension bound. -/
+variable {n r : ℕ} {s ell h : Fin r → ℝ} {d q : ℝ}
+
+/-- Neither the optimal score nor a supporting multiplier has to be known. -/
+theorem joint_corner_finite_test (hn : 0 < n) (hr : 0 < r) (hs : ∀ i, 1 ≤ s i)
+    (hl : floorLevel n s ell q) (hw : jointWeight s ell = h)
+    {i : Fin r} (hi : ∀ j, h i ≤ h j) :
+    jointCorner n s d ↔ ∃ k, (∃ j, h j = k) ∧ (∃ j, k < h j) ∧
+      d = cornerLevel ell h k ∧ (cornerRatio k / (1 + h i))^2 * thresholdMass ell h k <
+        1 + thresholdReciprocal ell h k := by
+  have he (j : Fin r) := (floor_basic hs hl j).1.1
+  have hh : ∀ j, 0 < h j := hw ▸ joint_weight_pos hs hl
+  rw [joint_corner_iff hn hr hs hl hw]
+  constructor
+  · rintro ⟨k,θ,hk,hj,hd,ht⟩
+    exact ⟨k,hk,hj,hd,(threshold_finite he hh hi hk).mp ⟨θ,ht⟩⟩
+  · rintro ⟨k,hk,hj,hd,ht⟩
+    obtain ⟨θ,hθ⟩ := (threshold_finite he hh hi hk).mpr ht
+    exact ⟨k,θ,hk,hj,hd,hθ⟩
+
+theorem joint_corner_terminal {k l : ℝ}
+    (hn : 0 < n) (hr : 0 < r) (hs : ∀ i, 1 ≤ s i)
+    (hl : floorLevel n s ell q) (hw : jointWeight s ell = h)
+    (hk : ∃ i, h i = k) (hl' : ∃ j, h j = l) (hkl : k < l) (hj : ∃ j, l < h j)
+    (hc : jointCorner n s (cornerLevel ell h k)) :
+    jointCorner n s (cornerLevel ell h l) := by
+  have he (j : Fin r) := (floor_basic hs hl j).1.1
+  have hh : ∀ j, 0 < h j := hw ▸ joint_weight_pos hs hl
+  obtain ⟨i,_,hi⟩ := Finset.exists_min_image Finset.univ h ⟨⟨0,hr⟩,Finset.mem_univ _⟩
+  have hmin j := hi j (Finset.mem_univ _)
+  obtain ⟨m,hm,hj',heq,ht⟩ := (joint_corner_finite_test hn hr hs hl hw hmin).mp hc
+  have hkm : k = m := by
+    rcases lt_trichotomy k m with h|h|h
+    · obtain ⟨j,rfl⟩ := hk
+      exact False.elim ((corner_level_strict he hh (hh j) h hj').ne heq)
+    · exact h
+    obtain ⟨j,rfl⟩ := hm
+    obtain ⟨j',rfl⟩ := hl'
+    exact False.elim ((corner_level_strict he hh (hh j) h ⟨j',hkl⟩).ne heq.symm)
+  subst m
+  exact (joint_corner_finite_test hn hr hs hl hw hmin).mpr
+    ⟨l,hl',hj,rfl,threshold_terminal he hh hmin hk hl' hkl ht⟩
+
+theorem joint_many_iff (hn : 2 ≤ n) :
+    jointCorner n (manyStrength (manyWeights n)) d ↔
+      ∃ i : Fin (n-1), d = manyLevel n i.val := by
+  have hn' : 0 < n := by omega
+  obtain ⟨hs,hl,hw⟩ := many_square_profile hn' (many_weights_bound _)
+  constructor
+  · intro hd
+    obtain ⟨i,j,hij,he⟩ := joint_corner_locations hn' hn' hs hl hw d hd
+    have hu : i < j := (many_weights_strict n).lt_iff_lt.mp hij
+    have hv : i.val < n-1 := by omega
+    exact ⟨⟨i.val,hv⟩,he.trans (many_level_formula n i)⟩
+  · rintro ⟨i,rfl⟩
+    exact (many_explicit hn).2 i
+
+theorem joint_six_levels :
+    jointCorner 6 (manyStrength (manyWeights 6)) d ↔
+      d = 8/1325 ∨ d = 5/827 ∨ d = 13/2148 ∨ d = 9/1486 ∨ d = 28/4621 := by
+  rw [joint_many_iff (by decide)]
+  change (∃ i : Fin 5, d = manyLevel 6 i.val) ↔ _
+  norm_num [Fin.exists_fin_succ,manyLevel]
+
+theorem joint_six_ceiling :
+    IsGreatest (floorValues 6 (manyStrength (manyWeights 6))) (1/165) := by
+  obtain ⟨hs,hl,_⟩ := many_square_profile (show 0 < 6 by decide) (many_weights_bound _)
+  have h := floor_optimum (by decide) (by decide) hs hl
+  norm_num [floorTotal,floorTerm,Fin.sum_univ_succ,manyStrength,manyWeights] at h
+  exact h
+
+end
+
+section
+/-! Closed branch formulas when the scale ratios are large compared with dimension. -/
+
+section LargeWeights
+
+variable {n r : ℕ} {ell h x : Fin r → ℝ} {d y : ℝ} {J : Finset (Fin r)}
+
+def branchMass (ell h : Fin r → ℝ) (J : Finset (Fin r)) :=
+  ∑ i ∈ J, ell i * h i
+
+def branchCost (ell h : Fin r → ℝ) (J : Finset (Fin r)) :=
+  1 + ∑ i ∈ J, ell i / h i
+
+def branchFloor (ell h : Fin r → ℝ) (J : Finset (Fin r)) :=
+  ∑ i ∈ Jᶜ, ell i * (1 + h i)
+
+def branchFixed (ell h : Fin r → ℝ) (J : Finset (Fin r)) :=
+  ∑ i ∈ Jᶜ, ell i / (1 + h i)
+
+def branchWeight (ell h : Fin r → ℝ) (J : Finset (Fin r)) (i : Fin r) :=
+  if i ∈ J then branchCost ell h J / branchMass ell h J * h i - 1 / h i else 0
+
+def branchActive (h : Fin r → ℝ) (d y : ℝ) :=
+  Finset.univ.filter fun i => d * (1 + h i) < y * h i
+
+def branchLevel (ell h : Fin r → ℝ) (J : Finset (Fin r)) :=
+  Real.sqrt (branchCost ell h J / branchMass ell h J)
+
+theorem branch_mass_pos (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i) (hJ : J.Nonempty) :
+    0 < branchMass ell h J :=
+  Finset.sum_pos (fun i _ => mul_pos (he i) (hh i)) hJ
+
+theorem branch_cost_one (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i) (J : Finset (Fin r)) :
+    1 ≤ branchCost ell h J :=
+  le_add_of_nonneg_right (Finset.sum_nonneg fun i _ => (div_pos (he i) (hh i)).le)
+
+/-- All rows lie above the baseline, including those assigned to the floors. -/
+theorem large_level (hn : 0 < n) (he : ∀ i, 0 < ell i) (hsum : ∑ i, ell i = (n:ℝ))
+    (hb : ∀ i, 4 * (n:ℝ) ≤ h i ∧ h i ≤ 8 * (n:ℝ)) (hJ : J.Nonempty) :
+    0 < branchLevel ell h J ∧
+    branchLevel ell h J ^ 2 = branchCost ell h J / branchMass ell h J ∧
+    1 / (4 * (n:ℝ)) ≤ branchLevel ell h J ∧ ∀ i, 1 ≤ branchLevel ell h J * h i := by
+  have h4 : 0 < 4 * (n:ℝ) := by positivity
+  have hh (i : Fin r) := h4.trans_le (hb i).1
+  have hH := branch_mass_pos he hh hJ
+  have hC := branch_cost_one he hh J
+  have hbound : branchMass ell h J ≤ (4 * (n:ℝ)) ^ 2 := by
+    calc
+      _ ≤ ∑ i, ell i * h i := Finset.sum_le_sum_of_subset_of_nonneg
+        (Finset.subset_univ J) (fun i _ _ => (mul_pos (he i) (hh i)).le)
+      _ ≤ ∑ i, ell i * (8 * (n:ℝ)) := Finset.sum_le_sum
+        fun i _ => mul_le_mul_of_nonneg_left (hb i).2 (he i).le
+      _ ≤ _ := by rw [← Finset.sum_mul,hsum]; nlinarith only [sq_nonneg (n:ℝ)]
+  have hv : 0 < branchCost ell h J / branchMass ell h J :=
+    div_pos (zero_lt_one.trans_le hC) hH
+  have ht : 0 < branchLevel ell h J := Real.sqrt_pos.mpr hv
+  have hs : branchLevel ell h J ^ 2 = branchCost ell h J / branchMass ell h J :=
+    Real.sq_sqrt hv.le
+  have hlo : 1 / (4 * (n:ℝ)) ≤ branchLevel ell h J := by
+    rw [← sq_le_sq₀ (div_pos zero_lt_one h4).le ht.le, hs, div_pow, one_pow,
+      div_le_div_iff₀ (pow_pos h4 2) hH,one_mul]
+    exact hbound.trans (le_mul_of_one_le_left (sq_nonneg _) hC)
+  refine ⟨ht,hs,hlo,fun i => ?_⟩
+  exact ((div_le_iff₀ h4).mp hlo).trans (mul_le_mul_of_nonneg_left (hb i).1 ht.le)
+
+theorem branch_weight_sum (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i) (hJ : J.Nonempty) :
+    (∑ i, ell i * branchWeight ell h J i) = 1 := by
+  let b := branchCost ell h J / branchMass ell h J
+  calc
+    _ = ∑ i ∈ J, (b * (ell i * h i) - ell i / h i) := by
+      rw [← Finset.sum_ite_mem_eq J]
+      apply Finset.sum_congr rfl
+      intro i _
+      unfold branchWeight
+      split
+      · unfold b
+        ring
+      · exact mul_zero _
+    _ = b * branchMass ell h J - ∑ i ∈ J, ell i / h i := by
+      rw [Finset.sum_sub_distrib,← Finset.mul_sum]
+      rfl
+    _ = 1 := by
+      rw [show b * branchMass ell h J = branchCost ell h J from
+        div_mul_cancel₀ _ (branch_mass_pos he hh hJ).ne']
+      unfold branchCost
+      ring
+
+theorem large_row (hh : ∀ i, 0 < h i) (hy : 0 < y)
+    (hx : ∀ i, x i = max (d * (1 + h i)) (y * h i))
+    (ha : ∀ i ∈ J, x i = y * h i) (hf : ∀ i ∉ J, x i = d * (1 + h i))
+    {θ : ℝ} (ht : 0 < θ) (hs : θ ^ 2 = branchCost ell h J / branchMass ell h J)
+    (hl : ∀ i, 1 ≤ θ * h i) (i : Fin r) :
+    x i = max (y / θ) (max (y * h i) (d * (1 + h i))) ∧
+    scalarStrictCap (h i) d y (y / θ) ≤ branchWeight ell h J i ∧
+    branchWeight ell h J i ≤ scalarWeakCap (h i) d y (y / θ) := by
+  have hu : y / θ ≤ y * h i := by
+    rw [div_le_iff₀ ht,mul_assoc,mul_comm (h i)]
+    exact le_mul_of_one_le_right hy.le (hl i)
+  refine ⟨?_,?_⟩
+  · rw [max_eq_right (le_max_of_le_left hu),max_comm]
+    exact hx i
+  have hpos : 0 ≤ θ ^ 2 * h i - 1 / h i := by
+    rw [sub_nonneg,div_le_iff₀ (hh i)]
+    nlinarith only [hl i,sq_nonneg (θ * h i - 1)]
+  obtain ⟨_,hsw,_⟩ := scalar_cap_order (h i) d y (y / θ)
+  by_cases hi : i ∈ J
+  · have hf' : d * (1 + h i) ≤ y * h i :=
+      (le_max_left _ _).trans_eq ((hx i).symm.trans (ha i hi))
+    have he : branchWeight ell h J i = scalarWeakCap (h i) d y (y / θ) := by
+      rw [branchWeight,ite_eq_left hi,scalarWeakCap,ite_eq_left hf',
+        threshold_capacity (hh i) hy ht,max_eq_right hpos,hs]
+    exact ⟨hsw.trans_eq he.symm,he.le⟩
+  · have hf' : y * h i ≤ d * (1 + h i) :=
+      (le_max_right _ _).trans_eq ((hx i).symm.trans (hf i hi))
+    have he : branchWeight ell h J i = scalarStrictCap (h i) d y (y / θ) := by
+      rw [branchWeight,ite_eq_right hi,scalarStrictCap,ite_eq_right hf'.not_gt]
+    exact ⟨he.ge,he.trans_le hsw⟩
+
+/-- The selected rows may include any subset of ties. The formula gives
+a certificate on each incident branch, including the terminal allocation. -/
+theorem large_branch (hn : 0 < n) (he : ∀ i, 0 < ell i) (hsum : ∑ i, ell i = (n:ℝ))
+    (hb : ∀ i, 4 * (n:ℝ) ≤ h i ∧ h i ≤ 8 * (n:ℝ)) (hy : 0 < y)
+    (hx : ∀ i, x i = max (d * (1 + h i)) (y * h i)) (hm : ∑ i, ell i * x i = 1)
+    (hJ : J.Nonempty) (ha : ∀ i ∈ J, x i = y * h i) (hf : ∀ i ∉ J, x i = d * (1 + h i)) :
+    scalarBudget ell h x d (1 / y) ∧
+    scalarCertificate ell h x (branchWeight ell h J) d (1 / y)
+      (branchCost ell h J / branchMass ell h J / y ^ 2) := by
+  have hh (i : Fin r) : 0 < h i := lt_of_lt_of_le (by positivity) (hb i).1
+  obtain ⟨ht,hs,_,hl⟩ := large_level hn he hsum hb hJ
+  let θ := branchLevel ell h J
+  have hu : 0 < y / θ := div_pos hy ht
+  have hrow (i : Fin r) := large_row hh hy hx ha hf ht hs hl i
+  have hg := branch_weight_sum he hh hJ
+  have hL : (∑ i, ell i * scalarStrictCap (h i) d y (y / θ)) ≤ 1 :=
+    (Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (hrow i).2.1 (he i).le).trans_eq hg
+  have hU : 1 ≤ ∑ i, ell i * scalarWeakCap (h i) d y (y / θ) :=
+    hg.symm.trans_le (Finset.sum_le_sum fun i _ =>
+      mul_le_mul_of_nonneg_left (hrow i).2.2 (he i).le)
+  have hm' := (scalar_certificate_clip hh hu hy (fun i => (hrow i).1) hm hL hU).1
+  have hv (i : Fin r) := scalar_clip_row (hh i) hu hy (hrow i).1 (hrow i).2
+  have hμ : branchCost ell h J / branchMass ell h J / y ^ 2 = 1 / (y / θ) ^ 2 := by
+    rw [← hs,div_pow,one_div,inv_div]
+  rw [hμ]
+  exact ⟨hm',fun i => (hv i).1,hg,fun i => (hv i).2.1,fun i => (hv i).2.2⟩
+
+/-- With strict floor slack one may select precisely the rows above their floors. -/
+theorem large_clip (hn : 0 < n) (he : ∀ i, 0 < ell i) (hsum : ∑ i, ell i = (n:ℝ))
+    (hb : ∀ i, 4 * (n:ℝ) ≤ h i ∧ h i ≤ 8 * (n:ℝ)) (hy : 0 < y)
+    (hx : ∀ i, x i = max (d * (1 + h i)) (y * h i)) (hm : ∑ i, ell i * x i = 1)
+    (ha : ∃ i, d * (1 + h i) < y * h i) :
+    let A := branchActive h d y
+    scalarBudget ell h x d (1 / y) ∧
+    scalarCertificate ell h x (branchWeight ell h A) d (1 / y)
+      (branchCost ell h A / branchMass ell h A / y ^ 2) := by
+  obtain ⟨i,hi⟩ := ha
+  refine large_branch hn he hsum hb hy hx hm
+    ⟨i,Finset.mem_filter.mpr ⟨Finset.mem_univ _,hi⟩⟩ ?_ ?_
+  · intro j hj
+    exact (hx j).trans (max_eq_right (Finset.mem_filter.mp hj).2.le)
+  · intro j hj
+    have hl : ¬d * (1 + h j) < y * h j := fun h' =>
+      hj (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h'⟩)
+    exact (hx j).trans (max_eq_left (le_of_not_gt hl))
+
+/-- The branch containing zero uses its finite endpoint value. -/
+def branchPrice (ell h : Fin r → ℝ) (J : Finset (Fin r)) (d : ℝ) :=
+  let H := branchMass ell h J
+  let C := branchCost ell h J
+  let B := branchFloor ell h J
+  if d = 0 then C * H else branchFixed ell h J / d + C * H / (1 - B * d)
+
+theorem large_price (he : ∀ i, 0 < ell i) (hh : ∀ i, 0 < h i)
+    (hy : 0 < y) (hm : ∑ i, ell i * x i = 1)
+    (hJ : J.Nonempty) (ha : ∀ i ∈ J, x i = y * h i) (hf : ∀ i ∉ J, x i = d * (1 + h i)) :
+    0 < 1 - branchFloor ell h J * d ∧
+    y = (1 - branchFloor ell h J * d) / branchMass ell h J ∧
+    scalarPrice ell x (1 / y) = branchPrice ell h J d ∧
+    branchCost ell h J / branchMass ell h J / y ^ 2 =
+      branchCost ell h J * branchMass ell h J / (1 - branchFloor ell h J * d) ^ 2 := by
+  let A := branchFixed ell h J
+  let B := branchFloor ell h J
+  let H := branchMass ell h J
+  let C := branchCost ell h J
+  have hH : 0 < H := branch_mass_pos he hh hJ
+  have hb : y * H + B * d = 1 := by
+    rw [← hm,← Finset.sum_add_sum_compl J]
+    unfold H B branchMass branchFloor
+    rw [Finset.mul_sum,Finset.sum_mul]
+    apply congrArg₂ (· + ·)
+    · apply Finset.sum_congr rfl
+      intro i hi
+      rw [ha i hi]
+      ring
+    · apply Finset.sum_congr rfl
+      intro i hi
+      rw [hf i (Finset.mem_compl.mp hi)]
+      ring
+  have hw : y * H = 1 - B * d := eq_sub_iff_add_eq.mpr hb
+  have hq : 0 < 1 - B * d := (mul_pos hy hH).trans_eq hw
+  have hy' : y = (1 - B * d) / H := (eq_div_iff hH.ne').mpr hw
+  have hv : scalarPrice ell x (1 / y) = A / d + C / y := by
+    have h1 : (∑ i ∈ J, ell i / x i) = (∑ i ∈ J, ell i / h i) / y := by
+      rw [Finset.sum_div]
+      apply Finset.sum_congr rfl
+      intro i hi
+      rw [ha i hi,div_div,mul_comm]
+    have h2 : (∑ i ∈ Jᶜ, ell i / x i) = A / d := by
+      unfold A branchFixed
+      rw [Finset.sum_div]
+      apply Finset.sum_congr rfl
+      intro i hi
+      rw [hf i (Finset.mem_compl.mp hi),div_div,mul_comm]
+    rw [scalarPrice,← Finset.sum_add_sum_compl J,h1,h2]
+    unfold C branchCost
+    ring
+  refine ⟨hq,hy',?_,?_⟩
+  · rw [hv,hy',div_div_eq_mul_div]
+    change A / d + C * H / (1 - B * d) =
+      if d = 0 then C * H else A / d + C * H / (1 - B * d)
+    split
+    · next hz => simp [hz]
+    · rfl
+  · change C / H / y ^ 2 = C * H / (1 - B * d) ^ 2
+    rw [← hw]
+    field_simp
+
+/-- Squared trace optimum for a square profile with arbitrary admissible ties. -/
+theorem large_square {h x : Fin n → ℝ} {J : Finset (Fin n)}
+    (hn : 0 < n) (hb : ∀ i, 4 * (n:ℝ) ≤ h i ∧ h i ≤ 8 * (n:ℝ))
+    (hd : 0 ≤ d) (hy : 0 < y) (hx : ∀ i, x i = max (d * (1 + h i)) (y * h i))
+    (hm : ∑ i, x i = 1) (hJ : J.Nonempty)
+    (ha : ∀ i ∈ J, x i = y * h i) (hf : ∀ i ∉ J, x i = d * (1 + h i)) :
+    IsGreatest (jointValues n (manyStrength h) d)
+      ((n:ℝ)^2 / branchPrice (fun _ => 1) h J d) := by
+  have he (i : Fin n) : 0 < (fun _ : Fin n => (1:ℝ)) i := zero_lt_one
+  have hh (i : Fin n) : 0 < h i := lt_of_lt_of_le (by positivity) (hb i).1
+  have hm' : ∑ i, (1:ℝ) * x i = 1 := by simpa using hm
+  obtain ⟨hv,hg⟩ := large_branch hn he (by simp) hb hy hx hm' hJ ha hf
+  have hv' := (large_price he hh hy hm' hJ ha hf).2.2.1
+  obtain ⟨hs,hl,hw⟩ := many_square_profile hn hb
+  rw [← hv']
+  rw [← hw] at hv hg
+  exact joint_certificate hn hn hs hl hd hv hg
+
+theorem large_six {x : Fin 6 → ℝ} {J : Finset (Fin 6)} (hd : 0 ≤ d) (hy : 0 < y)
+    (hx : ∀ i, x i = max (d * (1 + manyWeights 6 i)) (y * manyWeights 6 i))
+    (hm : ∑ i, x i = 1) (hJ : J.Nonempty)
+    (ha : ∀ i ∈ J, x i = y * manyWeights 6 i)
+    (hf : ∀ i ∉ J, x i = d * (1 + manyWeights 6 i)) :
+    IsGreatest (jointValues 6 (manyStrength (manyWeights 6)) d)
+      (36 / branchPrice (fun _ => 1) (manyWeights 6) J d) := by
+  have hv := large_square (by decide : 0 < 6) (many_weights_bound 6) hd hy hx hm hJ ha hf
+  norm_num at hv
+  exact hv
+
+end LargeWeights
+
+end
+
+section
+
+/-! Sharpness at every prescribed number of probes. -/
+
+section RedundantCorners
+
+variable {n m p r : ℕ} {s ell h : Fin r → ℝ} {q k : ℝ}
+
+def redundantTrial (n p : ℕ) : ℝ := (p:ℝ) + 1 / (4 * (n:ℝ))
+
+def redundantStep (n p : ℕ) : ℝ :=
+  (1 / (p:ℝ) - 1 / redundantTrial n p) / (n:ℝ)
+
+def redundantRow (m p i : ℕ) : ℝ :=
+  1 / (p:ℝ) - ((m:ℝ) - i) * redundantStep (m+1) p
+
+def redundantLeverage (m p : ℕ) (i : Fin (m+p)) : ℝ :=
+  if i.val < m then 1 else 1 / (p:ℝ)
+
+def redundantWeight (m p : ℕ) (i : Fin (m+p)) : ℝ :=
+  redundantRow m p (min i.val m)
+
+def redundantStrength (m p : ℕ) (i : Fin (m+p)) : ℝ :=
+  redundantLeverage m p i * (1 + 1 / redundantWeight m p i)
+
+theorem redundant_trial_pos (n : ℕ) (hp : 0 < p) : 0 < redundantTrial n p := by
+  unfold redundantTrial
+  positivity
+
+theorem redundant_step_pos (hn : 0 < n) (hp : 0 < p) : 0 < redundantStep n p := by
+  have hl : (p:ℝ) < redundantTrial n p := by
+    unfold redundantTrial
+    exact lt_add_of_pos_right _ (by positivity)
+  exact div_pos (sub_pos.mpr (one_div_lt_one_div_of_lt (by positivity) hl)) (by positivity)
+
+theorem redundant_row_bounds (hp : 0 < p) {i : ℕ} (hi : i ≤ m) :
+    1 / redundantTrial (m+1) p ≤ redundantRow m p i ∧
+      redundantRow m p i ≤ 1 / (p:ℝ) := by
+  have hs := redundant_step_pos (Nat.succ_pos m) hp
+  have hmi : (i:ℝ) ≤ m := by exact_mod_cast hi
+  have hn : ((m+1:ℕ):ℝ) ≠ 0 := by positivity
+  unfold redundantRow
+  refine ⟨?_,sub_le_self _ (mul_nonneg (sub_nonneg.mpr hmi) hs.le)⟩
+  have hu : (m:ℝ) - i ≤ ((m+1:ℕ):ℝ) := by
+    rw [Nat.cast_succ]
+    linarith only [Nat.cast_nonneg (α:=ℝ) i]
+  have he := mul_le_mul_of_nonneg_right hu hs.le
+  rw [show ((m+1:ℕ):ℝ) * redundantStep (m+1) p =
+    1 / (p:ℝ) - 1 / redundantTrial (m+1) p from mul_div_cancel₀ _ hn] at he
+  linarith only [he]
+
+theorem redundant_row_strict (hp : 0 < p) (m : ℕ) : StrictMono (redundantRow m p) := by
+  intro i j hij
+  have h : (i:ℝ) < j := by exact_mod_cast hij
+  exact sub_lt_sub_left (mul_lt_mul_of_pos_right (sub_lt_sub_left h (m:ℝ))
+    (redundant_step_pos (Nat.succ_pos m) hp)) _
+
+/-- Collapsing the p equal rows to a single row of total leverage one. -/
+theorem redundant_sum (m : ℕ) (hp : 0 < p) (f : ℕ → ℝ) :
+    ∑ i : Fin (m+p), redundantLeverage m p i * f (min i.val m) =
+      ∑ j : Fin (m+1), f j.val := by
+  rw [Fin.sum_univ_add,Fin.sum_univ_castSucc (fun j : Fin (m+1) => f j.val)]
+  refine congrArg₂ (· + ·) (Finset.sum_congr rfl fun i _ => ?_) ?_
+  · simp [redundantLeverage,i.isLt]
+  · have he (i : Fin p) :
+        redundantLeverage m p (Fin.natAdd m i) * f (min (Fin.natAdd m i).val m) =
+          1 / (p:ℝ) * f m := by
+      simp [redundantLeverage,Fin.natAdd]
+    simp_rw [he]
+    rw [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,Fin.val_last]
+    field_simp
+
+theorem redundant_profile (m : ℕ) (hp : 0 < p) :
+    (∀ i, 1 < redundantStrength m p i) ∧
+    floorLevel (m+1) (redundantStrength m p) (redundantLeverage m p) (1+(p:ℝ)) ∧
+    jointWeight (redundantStrength m p) (redundantLeverage m p) = redundantWeight m p := by
+  have hp' : 0 < (p:ℝ) := by positivity
+  have hq := add_pos zero_lt_one hp'
+  have hh (i : Fin (m+p)) : 0 < redundantWeight m p i :=
+    (one_div_pos.mpr (redundant_trial_pos _ hp)).trans_le
+      (redundant_row_bounds hp (min_le_right i.val m)).1
+  have he (i : Fin (m+p)) : 0 < redundantLeverage m p i := by
+    unfold redundantLeverage
+    exact ite_pos zero_lt_one (one_div_pos.mpr hp')
+  have ht (i : Fin (m+p)) (hi : ¬ i.val < m) :
+      redundantStrength m p i = (1+(p:ℝ)) / p := by
+    simp only [redundantStrength,redundantLeverage,ite_eq_right hi,redundantWeight,
+      min_eq_right (le_of_not_gt hi),redundantRow,sub_self,zero_mul,sub_zero]
+    field_simp
+  refine ⟨?_,⟨lt_add_of_pos_right _ hp',?_,?_⟩,?_⟩
+  · intro i
+    by_cases hi : i.val < m
+    · simp only [redundantStrength,redundantLeverage,ite_eq_left hi,one_mul]
+      exact lt_add_of_pos_right _ (one_div_pos.mpr (hh i))
+    rw [ht i hi,lt_div_iff₀ hp',one_mul]
+    exact lt_add_of_pos_left _ zero_lt_one
+  · simpa using redundant_sum m hp (fun _ => 1)
+  · intro i
+    by_cases hi : i.val < m
+    · have hl : (p:ℝ) ≤ 1 / redundantWeight m p i := by
+        rw [le_div_iff₀ (hh i),mul_comm,← le_div_iff₀ hp']
+        exact (redundant_row_bounds hp (min_le_right i.val m)).2
+      simp only [redundantStrength,redundantLeverage,ite_eq_left hi,one_mul]
+      exact (min_eq_left ((one_le_div hq).mpr (add_le_add le_rfl hl))).symm
+    rw [ht i hi,redundantLeverage,ite_eq_right hi,
+      show (1+(p:ℝ))/p/(1+p) = 1/p by field_simp]
+    have hp1 : (1:ℝ) ≤ p := by exact_mod_cast hp
+    exact (min_eq_right ((div_le_iff₀ hp').mpr (by simpa using hp1))).symm
+  · funext i
+    have hl := he i
+    have hw := hh i
+    rw [jointWeight,redundantStrength,mul_add,mul_one,add_sub_cancel_left]
+    field_simp
+
+theorem redundant_bound (hn : 0 < n) (hp : 0 < p)
+    (he : ∀ i, 0 < ell i) (hsum : ∑ i, ell i = (n:ℝ))
+    (hb : ∀ i, 1 / redundantTrial n p ≤ h i ∧ h i ≤ 1 / (p:ℝ)) (k : ℝ) :
+    cornerSum ell h k (redundantTrial n p) ≤ 9/16 := by
+  have hp' : 0 < (p:ℝ) := by positivity
+  have ht := redundant_trial_pos n hp
+  let θ := redundantTrial n p
+  have hc : (n:ℝ)*(θ^2*(1/(p:ℝ))-p) = 1/2 + 1/(16*(n:ℝ)*p) := by
+    unfold θ redundantTrial
+    field_simp
+    ring
+  have hpos : 0 < θ^2*(1/(p:ℝ))-p :=
+    pos_of_mul_pos_right (hc.trans_gt (by positivity)) (by positivity)
+  calc
+    cornerSum ell h k θ ≤ ∑ i, ell i * (θ^2*(1/(p:ℝ))-p) := by
+      refine Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left ?_ (he i).le
+      have hi := (one_div_pos.mpr ht).trans_le (hb i).1
+      have hu : (p:ℝ) ≤ 1 / h i := by
+        rw [le_div_iff₀ hi,mul_comm,← le_div_iff₀ hp']
+        exact (hb i).2
+      split
+      · exact max_le hpos.le (sub_le_sub (mul_le_mul_of_nonneg_left
+          (hb i).2 (sq_nonneg θ)) hu)
+      exact hpos.le
+    _ = 1/2 + 1/(16*(n:ℝ)*p) := by rw [← Finset.sum_mul,hsum,hc]
+    _ ≤ 9/16 := by
+      have hmul : (1:ℝ) ≤ (n:ℝ)*p := by exact_mod_cast Nat.mul_pos hn hp
+      have hu : (1:ℝ)/(16*(n:ℝ)*p) ≤ 1/16 :=
+        one_div_le_one_div_of_le (by norm_num) (by linarith only [hmul])
+      linarith only [hu]
+
+theorem redundant_corner (m : ℕ) (hp : 0 < p) (i : Fin m) :
+    jointCorner (m+1) (redundantStrength m p)
+      (cornerLevel (redundantLeverage m p) (redundantWeight m p) (redundantRow m p i.val)) := by
+  obtain ⟨hs,hl,hw⟩ := redundant_profile m hp
+  have hh (j : Fin (m+p)) : 1 / redundantTrial (m+1) p ≤ redundantWeight m p j ∧
+      redundantWeight m p j ≤ 1 / (p:ℝ) :=
+    redundant_row_bounds hp (min_le_right j.val m)
+  have ht := redundant_trial_pos (m+1) hp
+  have hi := (redundant_row_bounds hp i.isLt.le).1
+  have hk := (one_div_pos.mpr ht).trans_le hi
+  have hθ : 1 / redundantRow m p i.val ≤ redundantTrial (m+1) p := by
+    rw [div_le_iff₀ hk,mul_comm,← div_le_iff₀ ht]
+    exact hi
+  have hs' := fun j => (hs j).le
+  refine joint_corner_criterion (Nat.succ_pos m) (by omega) hs' hl hw
+    ⟨i.castAdd p,?_⟩ ⟨⟨m,by omega⟩,?_⟩ hθ ?_ ?_
+  · simp only [redundantWeight,Fin.val_castAdd,min_eq_left i.isLt.le]
+  · simp only [redundantWeight,min_self]
+    exact redundant_row_strict hp m i.isLt
+  · intro j
+    have hu : 1 ≤ redundantTrial (m+1) p * redundantWeight m p j := by
+      rw [mul_comm,← div_le_iff₀ ht]
+      exact (hh j).1
+    rw [cornerRatio,add_div,div_self hk.ne',mul_add,mul_one]
+    exact add_le_add hθ hu
+  · exact (redundant_bound (Nat.succ_pos m) hp (fun j => (floor_basic hs' hl j).1.1)
+      hl.2.1 hh _).trans_lt (by norm_num)
+
+theorem redundant_explicit (m : ℕ) (hp : 0 < p) :
+    {d | jointCorner (m+1) (redundantStrength m p) d}.Finite ∧
+    {d | jointCorner (m+1) (redundantStrength m p) d}.ncard = m := by
+  obtain ⟨hs,hl,hw⟩ := redundant_profile m hp
+  have hs' := fun j => (hs j).le
+  obtain ⟨hfin,hup⟩ := joint_corner_dimension (Nat.succ_pos m) (by omega) hs'
+  let D (i : Fin m) := cornerLevel (redundantLeverage m p) (redundantWeight m p)
+    (redundantRow m p i.val)
+  have hmono : StrictMono D := by
+    intro i j hij
+    have hpos (k : Fin (m+p)) := (hw ▸ joint_weight_pos hs' hl :
+      ∀ j, 0 < redundantWeight m p j) k
+    have hlow := (one_div_pos.mpr (redundant_trial_pos _ hp)).trans_le
+      (redundant_row_bounds hp i.isLt.le).1
+    refine corner_level_strict (fun k => (floor_basic hs' hl k).1.1)
+      hpos hlow (redundant_row_strict hp m (show i.val < j.val from hij)) ⟨⟨m,by omega⟩,?_⟩
+    simp only [redundantWeight,min_self]
+    exact redundant_row_strict hp m j.isLt
+  have hsub : Set.range D ⊆ {d | jointCorner (m+1) (redundantStrength m p) d} := by
+    rintro _ ⟨i,rfl⟩
+    exact redundant_corner m hp i
+  have hlower := Set.ncard_le_ncard hsub hfin
+  rw [Set.ncard_range_of_injective hmono.injective] at hlower
+  exact ⟨hfin,hup.antisymm (by simpa using hlower)⟩
+
+/-- Every admissible pair of dimensions has a design with strictly partial
+losses attaining the dimension bound for interior corners. -/
+theorem joint_corner_sharp_redundant (hn : 0 < n) (hr : n ≤ r) :
+    ∃ s : Fin r → ℝ, (∀ i, 1 < s i) ∧ {d | jointCorner n s d}.Finite ∧
+      {d | jointCorner n s d}.ncard = n-1 := by
+  cases n with
+  | zero => omega
+  | succ m =>
+    obtain ⟨p,hp,he⟩ : ∃ p : ℕ, 0 < p ∧ r = m+p := ⟨r-m,by omega,by omega⟩
+    subst r
+    exact ⟨redundantStrength m p,(redundant_profile m hp).1,redundant_explicit m hp⟩
+
+def redundantLevel (n p j : ℕ) : ℝ :=
+  let δ := redundantStep n p
+  let H := 1 / (p:ℝ)
+  1 / ((n:ℝ) * (1+H) - δ * n * ((n:ℝ)-1) / 2 +
+    δ * j * ((j:ℝ)+1) / (2*(H-(j:ℝ)*δ)))
+
+theorem redundant_term (hp : 0 < p) {i : ℕ} (hi : i ≤ m) (j : ℕ) :
+    max (1+redundantRow m p j) (cornerRatio (redundantRow m p i) * redundantRow m p j) =
+      (1 + 1/(p:ℝ) - ((m:ℝ) - j)*redundantStep (m+1) p) +
+      max 0 ((j:ℝ)-i)*redundantStep (m+1) p / redundantRow m p i := by
+  have hk := (one_div_pos.mpr (redundant_trial_pos _ hp)).trans_le
+    (redundant_row_bounds hp hi).1
+  have hs := redundant_step_pos (Nat.succ_pos m) hp
+  have he : cornerRatio (redundantRow m p i) * redundantRow m p j =
+      1 + redundantRow m p j + ((j:ℝ)-i)*redundantStep (m+1) p / redundantRow m p i := by
+    unfold cornerRatio
+    field_simp
+    unfold redundantRow
+    ring
+  rw [he,add_sub_assoc]
+  rcases le_total (j:ℝ) i with hl|hl
+  · rw [max_eq_left (add_le_of_nonpos_right
+        (div_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg
+          (sub_nonpos.mpr hl) hs.le) hk.le)),max_eq_left (sub_nonpos.mpr hl)]
+    simp [redundantRow]
+  · rw [max_eq_right (le_add_of_nonneg_right
+        (div_nonneg (mul_nonneg (sub_nonneg.mpr hl) hs.le) hk.le)),
+      max_eq_right (sub_nonneg.mpr hl)]
+    rfl
+
+/-- The level indexed by j=m−i uses the total leverage of all rows at
+the maximum. At j=0 it equals the endpoint. -/
+theorem redundant_level_formula (hp : 0 < p) {i : ℕ} (hi : i ≤ m) :
+    cornerLevel (redundantLeverage m p) (redundantWeight m p) (redundantRow m p i) =
+      redundantLevel (m+1) p (m-i) := by
+  let f (j : ℕ) := max (1+redundantRow m p j)
+    (cornerRatio (redundantRow m p i) * redundantRow m p j)
+  change 1 / (∑ j : Fin (m+p), redundantLeverage m p j * f (min j.val m)) = _
+  rw [redundant_sum m hp f]
+  unfold f redundantLevel
+  have hsum : ∑ j : Fin (m+1), (j.val:ℝ) = ((m+1:ℕ):ℝ)*(((m+1:ℕ):ℝ)-1)/2 := by
+    simpa [fun j : Fin (m+1) => max_eq_right (show 0 ≤ (j.val:ℝ) by positivity)]
+      using many_ramp_sum (m+1) 0 (Nat.zero_le _)
+  simp_rw [redundant_term hp hi,Finset.sum_add_distrib,Finset.sum_sub_distrib,← Finset.sum_div,
+    ← Finset.sum_mul,Finset.sum_sub_distrib,many_ramp_sum (m+1) i (Nat.le_succ_of_le hi),
+    hsum,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,Nat.cast_sub hi]
+  congr 1
+  have hk := (one_div_pos.mpr (redundant_trial_pos _ hp)).trans_le
+    (redundant_row_bounds hp hi).1
+  unfold redundantRow at hk ⊢
+  field_simp
+  rw [Nat.cast_succ]
+  ring
+
+theorem redundant_levels (m : ℕ) (hp : 0 < p) {j : ℕ} (hj : 0 < j) (hu : j ≤ m) :
+    jointCorner (m+1) (redundantStrength m p) (redundantLevel (m+1) p j) := by
+  have hc := redundant_corner m hp ⟨m-j,by omega⟩
+  simp only [redundant_level_formula hp (show m-j ≤ m by omega),Nat.sub_sub_self hu] at hc
+  exact hc
+
+theorem redundant_endpoint (m : ℕ) (hp : 0 < p) :
+    redundantLevel (m+1) p 0 =
+      1 / floorTotal (redundantStrength m p) (redundantLeverage m p) := by
+  obtain ⟨hs,hl,hw⟩ := redundant_profile m hp
+  have he := joint_ceiling_sum (fun i => (hs i).le) hl 1
+  simp only [hw,one_mul] at he
+  have ht := redundant_level_formula hp (le_refl m)
+  rw [Nat.sub_self] at ht
+  rw [← ht,cornerLevel,← he]
+  refine congrArg (fun z : ℝ => 1 / z) (Finset.sum_congr rfl fun i _ => ?_)
+  have hk := (one_div_pos.mpr (redundant_trial_pos _ hp)).trans_le
+    (redundant_row_bounds hp (le_refl m)).1
+  have hle : redundantWeight m p i ≤ redundantRow m p m :=
+    (redundant_row_strict hp m).monotone (min_le_right i.val m)
+  have hb : cornerRatio (redundantRow m p m) * redundantWeight m p i ≤
+      1 + redundantWeight m p i := by
+    rw [cornerRatio,div_mul_eq_mul_div,div_le_iff₀ hk]
+    linarith only [hle]
+  rw [max_eq_left hb]
+
+end RedundantCorners
+
+end
+
+section
+/-! Exact gain test for a linear interface correction. In a relaxed
+Dirichlet–Neumann step M is the scaled exterior compliance and A is
+the discrepancy between the exact and approximate reaction matrices. -/
+
+variable {n r : ℕ} {s θ : Fin r → ℝ} {w : Fin r → Fin n → ℝ}
+  {ρ η ε τ : ℝ} {T M A : Fin n → Fin n → ℝ}
+
+def matrixGain (T : Fin n → Fin n → ℝ) (ρ : ℝ) :=
+  ∀ x, vectorMass (reactionApply T x) ≤ ρ^2 * vectorMass x
+
+def correctedStep (T M A : Fin n → Fin n → ℝ) (x : Fin n → ℝ) :=
+  reactionApply T x + reactionApply M (reactionApply A x)
+
+def stepBound (w : Fin r → Fin n → ℝ) (s : Fin r → ℝ) (ρ η ε τ : ℝ) :=
+  ∀ θ, spreadBudget θ → ∀ T M A : Fin n → Fin n → ℝ,
+    matrixGain T ρ → matrixGain M η → blockLoss A (spreadBlock w s θ) ≤ ε^2 →
+    ∀ x, vectorMass (correctedStep T M A x) ≤ (ρ+τ)^2 * vectorMass x
+
+theorem step_triangle {a b : Fin n → ℝ} {c : ℝ} (hρ : 0 ≤ ρ) (hτ : 0 < τ)
+    (ha : vectorMass a ≤ ρ^2*c) (hb : vectorMass b ≤ τ^2*c) :
+    vectorMass (a+b) ≤ (ρ+τ)^2*c := by
+  have h (i : Fin n) :
+      ρ*τ*((a+b) i)^2 ≤ (ρ+τ)*τ*(a i)^2 + (ρ+τ)*ρ*(b i)^2 := by
+    rw [Pi.add_apply]
+    nlinarith only [sq_nonneg (τ*a i-ρ*b i)]
+  rcases hρ.eq_or_lt with hρ|hρ
+  · rw [← hρ] at ha ⊢
+    have hz : a = 0 := by
+      have hu := le_antisymm (show vectorMass a ≤ 0 by simpa using ha)
+        (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+      funext i
+      exact sq_eq_zero_iff.mp ((Finset.sum_eq_zero_iff_of_nonneg
+        (fun _ _ => sq_nonneg _)).mp hu i (Finset.mem_univ _))
+    simpa [hz] using hb
+  apply le_of_mul_le_mul_left _ (mul_pos hρ hτ)
+  have hs := Finset.sum_le_sum (s := Finset.univ) fun i _ => h i
+  rw [Finset.sum_add_distrib,← Finset.mul_sum,← Finset.mul_sum,← Finset.mul_sum] at hs
+  exact hs.trans ((add_le_add (mul_le_mul_of_nonneg_left ha (by positivity))
+    (mul_le_mul_of_nonneg_left hb (by positivity))).trans_eq (by ring))
+
+theorem step_forward (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j)
+    (hρ : 0 ≤ ρ) (hε : 0 < ε) (hτ : 0 < τ)
+    (hd : directionSafe w s ((η*ε/τ)^2)) : stepBound w s ρ η ε τ := by
+  intro θ hθ T M A hT hM hA x
+  apply step_triangle hρ hτ (hT x)
+  apply (hM _).trans
+  have ha := reaction_floor_action hn hr hs hθ (sq_nonneg _) hd A x
+  rw [reaction_floor_square] at ha
+  have hx : 0 ≤ vectorMass x := Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have hu := ha.trans (mul_le_mul_of_nonneg_left hA hx)
+  field_simp at hu
+  linarith only [hu]
+
+def gainIdentity (n : ℕ) (ρ : ℝ) (i j : Fin n) := ρ * testEye n i j
+
+theorem gain_identity_action (ρ : ℝ) (x : Fin n → ℝ) (i : Fin n) :
+    reactionApply (gainIdentity n ρ) x i = ρ*x i := by
+  simp [reactionApply,gainIdentity,testEye,mul_ite,ite_mul]
+
+theorem gain_identity_mass (ρ : ℝ) (x : Fin n → ℝ) :
+    vectorMass (reactionApply (gainIdentity n ρ) x) = ρ^2 * vectorMass x := by
+  unfold vectorMass
+  simp_rw [gain_identity_action,mul_pow,Finset.mul_sum]
+
+theorem gain_identity (n : ℕ) (ρ : ℝ) : matrixGain (gainIdentity n ρ) ρ :=
+  fun x => (gain_identity_mass ρ x).le
+
+def stepRankOne (x : Fin n → ℝ) (c : ℝ) (i j : Fin n) :=
+  (c/vectorMass x) * x i * x j
+
+theorem step_rank_action (x v : Fin n → ℝ) (c : ℝ) (i : Fin n) :
+    reactionApply (stepRankOne x c) v i =
+      c / vectorMass x * x i * (∑ k, x k*v k) := by
+  rw [Finset.mul_sum]
+  exact Finset.sum_congr rfl fun _ _ => mul_assoc _ _ _
+
+theorem step_rank_loss (x : Fin n → ℝ) (hx : 0 < vectorMass x)
+    (c : ℝ) (w : Fin r → Fin n → ℝ) :
+    blockLoss (stepRankOne x c) w = c^2 / vectorMass x * samplePower w x := by
+  rw [← reaction_floor_square,reactionLoss,samplePower]
+  change (∑ j, vectorMass (reactionApply (stepRankOne x c) (w j))) =
+    c^2 / vectorMass x * ∑ j, (∑ k, x k*w j k)^2
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro j _
+  unfold vectorMass at *
+  simp_rw [step_rank_action,mul_pow,← Finset.sum_mul,← Finset.mul_sum]
+  unfold vectorMass
+  field_simp
+
+theorem step_rank_gain (x : Fin n → ℝ) (hx : 0 < vectorMass x)
+    (c ρ η : ℝ) :
+    vectorMass (correctedStep (gainIdentity n ρ) (gainIdentity n η) (stepRankOne x c) x) =
+      (ρ+η*c)^2 * vectorMass x := by
+  rw [← gain_identity_mass]
+  apply congrArg vectorMass
+  funext i
+  rw [correctedStep,Pi.add_apply,gain_identity_action,gain_identity_action,
+    step_rank_action,gain_identity_action]
+  simp_rw [← sq]
+  change ρ*x i + η*(c/vectorMass x*x i*vectorMass x) = _
+  field_simp
+
+theorem step_reverse (hρ : 0 ≤ ρ) (hη : 0 < η) (hτ : 0 < τ)
+    (hb : stepBound w s ρ η ε τ) : directionSafe w s ((η*ε/τ)^2) := by
+  intro j x
+  by_contra! he
+  let u := attenuate w j (s j)
+  let P := samplePower u x
+  have hp : 0 ≤ P := by unfold P samplePower vectorMass; exact Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have hx := pos_of_mul_pos_right (hp.trans_lt he) (sq_nonneg _)
+  have hbase : (τ/η)^2 * P < ε^2 * vectorMass x := by
+    change P < (η*ε/τ)^2 * vectorMass x at he
+    field_simp at he ⊢
+    linarith only [he]
+  have hn : ∀ᶠ c in nhdsWithin (τ/η) (Set.Ioi (τ/η)), c^2*P < ε^2*vectorMass x :=
+    ((show Continuous (fun c : ℝ => c^2*P) by fun_prop).continuousAt.eventually
+      (gt_mem_nhds hbase)).filter_mono nhdsWithin_le_nhds
+  obtain ⟨c,hc,hc'⟩ := (hn.and (show ∀ᶠ c in nhdsWithin (τ/η) (Set.Ioi (τ/η)),
+    τ/η < c from self_mem_nhdsWithin)).exists
+  have ha : blockLoss (stepRankOne x c) (spreadBlock w s (testEye r j)) ≤ ε^2 := by
+    rw [(spread_vertex w s j).2,step_rank_loss _ hx,div_mul_eq_mul_div,div_le_iff₀ hx]
+    exact hc.le
+  have hv := hb _ (spread_vertex w s j).1 _ _ _ (gain_identity n ρ)
+    (gain_identity n η) ha x
+  rw [step_rank_gain _ hx] at hv
+  have hi : ρ+τ < ρ+η*c := by linarith only [(div_lt_iff₀ hη).mp hc']
+  exact (mul_lt_mul_of_pos_right (pow_lt_pow_left₀ hi (by positivity) (by decide : 2 ≠ 0))
+    hx).not_ge hv
+
+/-- A test for all linear discrepancies. The converse only needs
+scalar exact steps, scalar compliances and rank-one discrepancies. -/
+theorem step_bound_iff (hn : 0 < n) (hr : 0 < r) (hs : ∀ j, 1 ≤ s j)
+    (hρ : 0 ≤ ρ) (hη : 0 < η) (hε : 0 < ε) (hτ : 0 < τ) :
+    stepBound w s ρ η ε τ ↔ directionSafe w s ((η*ε/τ)^2) :=
+  ⟨step_reverse hρ hη hτ,step_forward hn hr hs hρ hε hτ⟩
+
+theorem step_geometric (hb : stepBound w s ρ η ε τ)
+    (hθ : spreadBudget θ) (hT : matrixGain T ρ) (hM : matrixGain M η)
+    (ha : blockLoss A (spreadBlock w s θ) ≤ ε^2)
+    (z : ℕ → Fin n → ℝ) (hz : ∀ k, z (k+1) = correctedStep T M A (z k)) (k : ℕ) :
+    vectorMass (z k) ≤ ((ρ+τ)^2)^k * vectorMass (z 0) := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [hz,pow_succ',mul_assoc]
+    exact (hb θ hθ T M A hT hM ha _).trans
+      (mul_le_mul_of_nonneg_left ih (sq_nonneg _))
+
+theorem step_six_iff (hε : 0 < ε) (hτ : 0 < τ) :
+    (∃ w : Fin 6 → Fin 6 → ℝ, blockMass w = 1 ∧
+      stepBound w (manyStrength (manyWeights 6)) (1/2) (1/4) ε τ) ↔
+      Real.sqrt 165 * ε / 4 ≤ τ := by
+  have hs := (many_square_profile (show 0 < 6 by decide) (many_weights_bound _)).1
+  have hl (w : Fin 6 → Fin 6 → ℝ) := step_bound_iff (w:=w) (by decide) (by decide) hs
+    (by norm_num : (0:ℝ) ≤ 1/2) (by norm_num : (0:ℝ) < 1/4) hε hτ
+  have h₁ : 0 < Real.sqrt 165 * ε / 4 := by positivity
+  have h₂ : (((1/4)*ε/τ)^2 ≤ 1/165) ↔ Real.sqrt 165 * ε / 4 ≤ τ := by
+    rw [← sq_le_sq₀ h₁.le hτ.le,div_pow (Real.sqrt 165 * ε),mul_pow (Real.sqrt 165),Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 165)]
+    field_simp
+  rw [← h₂]
+  constructor
+  · rintro ⟨w,hm,hw⟩
+    exact joint_six_ceiling.2 ⟨w,hm,(hl w).mp hw⟩
+  intro h
+  obtain ⟨w,hm,hf⟩ := joint_six_ceiling.1
+  refine ⟨w,hm,(hl w).mpr ?_⟩
+  intro j x
+  exact (mul_le_mul_of_nonneg_right h (show 0 ≤ vectorMass x from
+    Finset.sum_nonneg fun _ _ => sq_nonneg _)).trans (hf j x)
+
+def sixScale (i : Fin 6) := (1+manyWeights 6 i)/165
+def sixProbe := scaleProbe (testEye 6) sixScale
+
+theorem six_parseval :
+    (∀ i k, momentEntry (testEye 6) i k = testEye 6 i k) ∧
+    (∀ i, probeMass (testEye 6) i = 1) := by
+  constructor
+  · intro i k
+    simp [momentEntry,testEye,eq_comm]
+  intro i
+  simp [probeMass,testEye]
+
+theorem six_scale_pos (i : Fin 6) : 0 < sixScale i := by
+  unfold sixScale manyWeights
+  positivity
+
+theorem six_probe_achieves :
+    blockMass sixProbe = 1 ∧ directionSafe sixProbe (manyStrength (manyWeights 6)) (1/165) := by
+  obtain ⟨hs,hl,hw⟩ := many_square_profile (show 0 < 6 by decide) (many_weights_bound _)
+  constructor
+  · change ∑ i, probeMass (scaleProbe (testEye 6) sixScale) i = 1
+    rw [Finset.sum_congr rfl fun i _ => scale_mass six_scale_pos six_parseval.2 i]
+    norm_num [sixScale, manyWeights,Fin.sum_univ_succ]
+  · refine scale_safe hs hl (by norm_num) six_scale_pos ?_ six_parseval.1 six_parseval.2
+    intro i
+    rw [← joint_weight_floor hs hl,hw,sixScale]
+    exact le_of_eq (by ring)
+
+theorem six_probe_sample (j : Fin 6) :
+    samplePower (attenuate sixProbe j (manyStrength (manyWeights 6) j)) (testEye 6 j) = 1/165 := by
+  have hs := (many_square_profile (show 0 < 6 by decide) (many_weights_bound _)).1
+  have ha (i : Fin 6) :
+      momentSamples sixProbe (testEye 6 j) i = if i = j then Real.sqrt (sixScale i) else 0 := by
+    change (∑ k, testEye 6 j k * sixProbe i k) = _
+    simp [testEye,ite_mul,sixProbe,scaleProbe,eq_comm]
+  rw [sample_loss _ _ _ (hs j),samplePower,vectorMass]
+  simp_rw [ha]
+  simp [Real.sq_sqrt (six_scale_pos j).le]
+  have hp : 0 < manyWeights 6 j := by unfold manyWeights; positivity
+  unfold sixScale manyStrength
+  field_simp
+  ring
+
+/-- Simultaneous equality in the measured discrepancy and the step gain.
+The discrepant map is chosen after the damaged row is specified. -/
+theorem six_probe_witness (j : Fin 6) (ε : ℝ) :
+    let s := manyStrength (manyWeights 6)
+    let v := testEye 6 j
+    let A := stepRankOne v (ε*Real.sqrt 165)
+    blockLoss A (attenuate sixProbe j (s j)) = ε^2 ∧
+      vectorMass (correctedStep (gainIdentity 6 (1/2)) (gainIdentity 6 (1/4)) A v) =
+        (1/2+Real.sqrt 165*ε/4)^2 := by
+  have hv : vectorMass (testEye 6 j) = 1 := six_parseval.2 j
+  have hp := zero_lt_one.trans_eq hv.symm
+  dsimp only
+  constructor
+  · rw [step_rank_loss _ hp,six_probe_sample,hv,mul_pow,Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 165)]
+    ring
+  rw [step_rank_gain _ hp,hv]
+  ring
+
+end
+
+section PassiveStep
+/-! A scalar nominal iteration and a symmetric positive semidefinite trial reaction.
+The matrix A is the discrepancy κI − N. Energies use the Euclidean pairing. -/
+
+variable {n r : ℕ} {s θ : Fin r → ℝ} {w : Fin r → Fin n → ℝ}
+  {ρ η κ ε c d g : ℝ} {A : Fin n → Fin n → ℝ}
+
+def stepWork (x y : Fin n → ℝ) := ∑ i, x i * y i
+
+def stepReciprocal (f : (Fin n → ℝ) → Fin n → ℝ) :=
+  ∀ x y, stepWork x (f y) = stepWork y (f x)
+
+def passiveDiscrepancy (κ : ℝ) (A : Fin n → Fin n → ℝ) :=
+  stepReciprocal (reactionApply A) ∧
+    ∀ x, stepWork x (reactionApply A x) ≤ κ * vectorMass x
+
+def passiveGain (ρ η κ c : ℝ) := max (ρ + η * min c κ) (η*c - ρ)
+
+def passiveBound (w : Fin r → Fin n → ℝ) (s : Fin r → ℝ) (ρ η κ ε g : ℝ) :=
+  ∀ θ, spreadBudget θ → ∀ A, passiveDiscrepancy κ A →
+    blockLoss A (spreadBlock w s θ) ≤ ε^2 →
+    ∀ x, vectorMass (correctedStep (gainIdentity n ρ) (gainIdentity n η) A x)
+      ≤ g^2 * vectorMass x
+
+theorem step_work_self (x : Fin n → ℝ) : stepWork x x = vectorMass x := by
+  simp [stepWork,vectorMass,sq]
+
+theorem step_work_comm (x y : Fin n → ℝ) : stepWork x y = stepWork y x := by
+  exact Finset.sum_congr rfl fun i _ => mul_comm _ _
+
+theorem step_work_add (x y z : Fin n → ℝ) :
+    stepWork (x+y) z = stepWork x z + stepWork y z := by
+  simp [stepWork,add_mul,Finset.sum_add_distrib]
+
+theorem step_work_sub (x y z : Fin n → ℝ) :
+    stepWork (x-y) z = stepWork x z - stepWork y z := by
+  simp [stepWork,sub_mul,Finset.sum_sub_distrib]
+
+theorem step_work_scale (t : ℝ) (x y : Fin n → ℝ) :
+    stepWork (t • x) y = t * stepWork x y := by
+  simp [stepWork,Finset.mul_sum,mul_assoc]
+
+theorem passive_reaction_iff :
+    passiveDiscrepancy κ A ↔
+      stepReciprocal (reactionApply (gainIdentity n κ - A)) ∧
+      ∀ x, 0 ≤ stepWork x (reactionApply (gainIdentity n κ - A) x) := by
+  have h (x y : Fin n → ℝ) :
+      stepWork x (reactionApply (gainIdentity n κ - A) y) =
+      κ * stepWork x y - stepWork x (reactionApply A y) := by
+    have hr : reactionApply (gainIdentity n κ - A) y =
+        κ • y - reactionApply A y := by
+      funext i
+      rw [Pi.sub_apply,Pi.smul_apply,smul_eq_mul,← gain_identity_action]
+      simp [reactionApply,sub_mul,Finset.sum_sub_distrib]
+    rw [hr,step_work_comm,step_work_sub,step_work_scale,step_work_comm y,
+      step_work_comm (reactionApply A y)]
+  unfold passiveDiscrepancy stepReciprocal
+  simp_rw [h, step_work_self, sub_nonneg]
+  exact and_congr (forall_congr' fun x => forall_congr' fun y => by
+    rw [step_work_comm y x,sub_right_inj]) Iff.rfl
+
+theorem step_polarization {f : (Fin n → ℝ) → Fin n → ℝ}
+    (hf : stepReciprocal f)
+    (hb : ∀ x, -g * vectorMass x ≤ stepWork x (f x) ∧
+      stepWork x (f x) ≤ g * vectorMass x) (x y : Fin n → ℝ) :
+    2 * stepWork x (f y) ≤ g * (vectorMass x + vectorMass y) := by
+  have h₁ := (hb (x+y)).2
+  have h₂ := (hb (x-y)).1
+  rw [step_work_add,hf x,hf y,step_work_add,step_work_add,hf y x] at h₁
+  rw [step_work_sub,hf x,hf y,step_work_sub,step_work_sub,hf y x] at h₂
+  have hp : vectorMass (x+y) + vectorMass (x-y) =
+      2*(vectorMass x + vectorMass y) := by
+    simp only [vectorMass,← Finset.sum_add_distrib,Finset.mul_sum]
+    exact Finset.sum_congr rfl fun i _ => by simp only [Pi.add_apply,Pi.sub_apply]; ring
+  linarith only [h₁,h₂,congrArg (fun a => g*a) hp]
+
+theorem step_reciprocal_gain {f : (Fin n → ℝ) → Fin n → ℝ}
+    (hf : stepReciprocal f) (hg : 0 ≤ g)
+    (hb : ∀ x, -g * vectorMass x ≤ stepWork x (f x) ∧
+      stepWork x (f x) ≤ g * vectorMass x) (x : Fin n → ℝ) :
+    vectorMass (f x) ≤ g^2 * vectorMass x := by
+  rcases hg.eq_or_lt with h|h
+  · have ha := step_polarization hf hb (f x) x
+    rw [step_work_self,← h] at ha
+    rw [← h]
+    linarith only [ha]
+  have ha := step_polarization hf hb (g • x) (f x)
+  rw [step_work_scale,hf x,step_work_self] at ha
+  have hm : vectorMass (g • x) = g^2*vectorMass x := by
+    simp [vectorMass,mul_pow,Finset.mul_sum]
+  rw [hm] at ha
+  apply le_of_mul_le_mul_left _ h
+  linarith only [ha]
+
+theorem step_work_corrected (ρ η : ℝ) (A : Fin n → Fin n → ℝ) (x y : Fin n → ℝ) :
+    stepWork x (correctedStep (gainIdentity n ρ) (gainIdentity n η) A y) =
+    ρ * stepWork x y + η * stepWork x (reactionApply A y) := by
+  unfold stepWork correctedStep
+  simp_rw [Pi.add_apply,gain_identity_action,mul_add,Finset.sum_add_distrib,Finset.mul_sum]
+  exact congrArg₂ (· + ·) (Finset.sum_congr rfl fun i _ => by ring)
+    (Finset.sum_congr rfl fun i _ => by ring)
+
+theorem passive_gain_nonneg (hκ : 0 ≤ κ) (hη : 0 ≤ η) (hc : 0 ≤ c) :
+    0 ≤ passiveGain ρ η κ c := by
+  have ha := mul_nonneg hη (le_min hc hκ)
+  have hb := mul_nonneg hη hc
+  unfold passiveGain
+  exact le_max_iff.mpr (by rcases le_total 0 ρ with h|h
+                           · left; linarith
+                           · right; linarith)
+
+theorem passive_work_bound (hη : 0 ≤ η) (hc : 0 ≤ c)
+    (ha : passiveDiscrepancy κ A) (hm : matrixGain A c)
+    (x : Fin n → ℝ) :
+    let f := correctedStep (gainIdentity n ρ) (gainIdentity n η) A;
+    -passiveGain ρ η κ c * vectorMass x ≤ stepWork x (f x) ∧
+    stepWork x (f x) ≤ passiveGain ρ η κ c * vectorMass x := by
+  have hx : 0 ≤ vectorMass x := Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have hh : stepWork x (reactionApply A x)^2 ≤ (c*vectorMass x)^2 :=
+    (Finset.sum_mul_sq_le_sq_mul_sq Finset.univ x (reactionApply A x)).trans
+      ((mul_le_mul_of_nonneg_left (hm x) hx).trans_eq (by ring))
+  have hu := abs_le.mp (le_of_sq_le_sq (by simpa using hh :
+    |stepWork x (reactionApply A x)|^2 ≤ (c*vectorMass x)^2) (mul_nonneg hc hx))
+  have hm' : stepWork x (reactionApply A x) ≤ min c κ * vectorMass x := by
+    rw [min_mul_of_nonneg _ _ hx]
+    exact le_min hu.2 (ha.2 x)
+  dsimp only
+  rw [step_work_corrected,step_work_self]
+  constructor
+  · have h := mul_le_mul_of_nonneg_right
+      (le_max_right (ρ+η*min c κ) (η*c-ρ)) hx
+    unfold passiveGain
+    linarith only [h,mul_le_mul_of_nonneg_left hu.1 hη]
+  · have h := mul_le_mul_of_nonneg_right
+      (le_max_left (ρ+η*min c κ) (η*c-ρ)) hx
+    unfold passiveGain
+    linarith only [h,mul_le_mul_of_nonneg_left hm' hη]
+
+theorem passive_gain_upper (hn : 0 < n) (hr : 0 < r)
+    (hs : ∀ i, 1 ≤ s i) (hκ : 0 ≤ κ) (hη : 0 ≤ η) (hc : 0 ≤ c)
+    (hd : 0 < d) (he : ε^2 = c^2*d) (hw : directionSafe w s d) :
+    passiveBound w s ρ η κ ε (passiveGain ρ η κ c) := by
+  intro θ hθ A ha hm x
+  have hk : matrixGain A c := by
+    intro u
+    have hy := reaction_floor_action hn hr hs hθ hd.le hw A u
+    rw [reaction_floor_square] at hy
+    have hp : 0 ≤ vectorMass u := Finset.sum_nonneg fun _ _ => sq_nonneg _
+    apply le_of_mul_le_mul_left _ hd
+    exact hy.trans ((mul_le_mul_of_nonneg_left (hm.trans_eq he) hp).trans_eq (by ring))
+  apply step_reciprocal_gain _ (passive_gain_nonneg hκ hη hc)
+    (passive_work_bound hη hc ha hk)
+  intro u v
+  rw [step_work_corrected,step_work_corrected,ha.1 u v,step_work_comm u v]
+
+theorem passive_rank (v : Fin n → ℝ) (hv : 0 < vectorMass v)
+    (hκ : 0 ≤ κ) {t : ℝ} (ht : t ≤ κ) :
+    passiveDiscrepancy κ (stepRankOne v t) := by
+  have hl (x y : Fin n → ℝ) : stepWork x (reactionApply (stepRankOne v t) y) =
+      t / vectorMass v * stepWork v x * stepWork v y := by
+    unfold stepWork
+    simp_rw [step_rank_action]
+    rw [Finset.mul_sum (a := t/vectorMass v),Finset.sum_mul]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  constructor
+  · intro x y
+    rw [hl,hl]
+    ring
+  intro x
+  rw [hl, mul_assoc,← sq,div_mul_eq_mul_div,div_le_iff₀ hv]
+  have h : stepWork v x ^ 2 ≤ vectorMass v * vectorMass x :=
+    Finset.sum_mul_sq_le_sq_mul_sq Finset.univ v x
+  exact (mul_le_mul_of_nonneg_right ht (sq_nonneg _)).trans
+    ((mul_le_mul_of_nonneg_left h hκ).trans_eq (by ring))
+
+theorem passive_rank_test (hb : passiveBound w s ρ η κ ε g) (hg : 0 ≤ g)
+    (hκ : 0 ≤ κ) (j : Fin r) (x : Fin n → ℝ) (hx : 0 < vectorMass x)
+    {t : ℝ} (ht : t ≤ κ)
+    (hp : t^2 * samplePower (attenuate w j (s j)) x ≤ ε^2 * vectorMass x) :
+    |ρ+η*t| ≤ g := by
+  have hm : blockLoss (stepRankOne x t) (spreadBlock w s (testEye r j)) ≤ ε^2 := by
+    rw [(spread_vertex w s j).2,step_rank_loss _ hx,div_mul_eq_mul_div,div_le_iff₀ hx]
+    exact hp
+  have hh := hb _ (spread_vertex w s j).1 _ (passive_rank x hx hκ ht) hm x
+  rw [step_rank_gain _ hx] at hh
+  exact le_of_sq_le_sq (by rw [sq_abs]; exact le_of_mul_le_mul_right hh hx) hg
+
+theorem passive_sample_bound (hb : passiveBound w s ρ η κ ε g)
+    (hg : 0 ≤ g) (hκ : 0 ≤ κ) (hc : 0 ≤ c)
+    (j : Fin r) (x : Fin n → ℝ) (hx : 0 < vectorMass x)
+    (hp : c^2 * samplePower (attenuate w j (s j)) x ≤ ε^2 * vectorMass x) :
+    passiveGain ρ η κ c ≤ g := by
+  have hu : (min c κ)^2 ≤ c^2 := (sq_le_sq₀ (le_min hc hκ) hc).mpr (min_le_left _ _)
+  have hq : 0 ≤ samplePower (attenuate w j (s j)) x := by
+    unfold samplePower vectorMass
+    exact Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have hl := passive_rank_test hb hg hκ j x hx (min_le_right c κ)
+    ((mul_le_mul_of_nonneg_right hu hq).trans hp)
+  have hr := passive_rank_test hb hg hκ j x hx (neg_nonpos.mpr hc |>.trans hκ)
+    (by simpa using hp)
+  exact max_le ((le_abs_self _).trans hl) (by linarith only [(abs_le.mp hr).1])
+
+theorem passive_floor_failure (hb : passiveBound w s ρ η κ ε g)
+    (hg : 0 ≤ g) (hκ : 0 ≤ κ) (hc : 0 ≤ c)
+    (hfail : ¬ directionSafe w s d) (he : c^2*d ≤ ε^2) :
+    passiveGain ρ η κ c ≤ g := by
+  unfold directionSafe at hfail
+  push Not at hfail
+  obtain ⟨j,x,hx⟩ := hfail
+  have hp : 0 ≤ samplePower (attenuate w j (s j)) x := by
+    unfold samplePower vectorMass
+    exact Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have hm : 0 ≤ vectorMass x := Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have hv : 0 < vectorMass x := by
+    by_contra! hu
+    rw [le_antisymm hu hm,mul_zero] at hx
+    exact (not_lt_of_ge hp) hx
+  apply passive_sample_bound hb hg hκ hc j x hv
+  exact (mul_le_mul_of_nonneg_left hx.le (sq_nonneg _)).trans
+    (by rw [← mul_assoc]; exact mul_le_mul_of_nonneg_right he hm)
+
+open Filter Topology in
+theorem passive_gain_lower (hb : passiveBound w s ρ η κ ε g)
+    (hg : 0 ≤ g) (hκ : 0 ≤ κ) (hc : 0 < c) (hd : 0 < d)
+    (he : ε^2 = c^2*d) (hm : blockMass w = 1)
+    (hd' : IsGreatest (floorValues n s) d) : passiveGain ρ η κ c ≤ g := by
+  by_contra! h
+  have hc' : Continuous (passiveGain ρ η κ) := by unfold passiveGain; fun_prop
+  have hs : ∀ᶠ t in nhdsWithin c (Set.Iio c), g < passiveGain ρ η κ t ∧ 0 < t :=
+    ((hc'.continuousAt.eventually (lt_mem_nhds h)).and
+      (lt_mem_nhds hc)).filter_mono nhdsWithin_le_nhds
+  obtain ⟨t,⟨ht,ht0⟩,htc⟩ := (hs.and (show ∀ᶠ t in nhdsWithin c (Set.Iio c),
+    t < c from self_mem_nhdsWithin)).exists
+  have hp : d < ε^2 / t^2 := by
+    rw [he,lt_div_iff₀ (by positivity),mul_comm d]
+    exact mul_lt_mul_of_pos_right ((sq_lt_sq₀ ht0.le hc.le).mpr htc) hd
+  have hf : ¬ directionSafe w s (ε^2 / t^2) :=
+    fun hf => (not_le_of_gt hp) (hd'.2 ⟨w,hm,hf⟩)
+  exact (not_le_of_gt ht) (passive_floor_failure hb hg hκ ht0.le hf
+    (le_of_eq (by field_simp)))
+
+theorem passive_minimax (hn : 0 < n) (hr : 0 < r)
+    (hs : ∀ i, 1 ≤ s i) (hκ : 0 ≤ κ) (hη : 0 ≤ η) (hc : 0 < c)
+    (hd : 0 < d) (he : ε^2 = c^2*d) (hd' : IsGreatest (floorValues n s) d) :
+    IsLeast {g : ℝ | 0 ≤ g ∧ ∃ w : Fin r → Fin n → ℝ, blockMass w = 1 ∧
+        passiveBound w s ρ η κ ε g} (passiveGain ρ η κ c) := by
+  constructor
+  · obtain ⟨w,hm,hw⟩ := hd'.1
+    exact ⟨passive_gain_nonneg hκ hη hc.le, w, hm,
+      passive_gain_upper hn hr hs hκ hη hc.le hd he hw⟩
+  rintro g ⟨hg, w, hm, hw⟩
+  exact passive_gain_lower hw hg hκ hc hd he hm hd'
+
+open Filter Topology in
+theorem passive_design_iff (hn : 0 < n) (hr : 0 < r)
+    (hs : ∀ i, 1 ≤ s i) (hκ : 0 ≤ κ) (hη : 0 ≤ η) (hc : 0 < c)
+    (hd : 0 < d) (he : ε^2 = c^2*d)
+    (hstrict : ∀ t, c < t → passiveGain ρ η κ c < passiveGain ρ η κ t) :
+    passiveBound w s ρ η κ ε (passiveGain ρ η κ c) ↔ directionSafe w s d := by
+  refine ⟨?_,passive_gain_upper hn hr hs hκ hη hc.le hd he⟩
+  intro hb j x
+  by_contra! h
+  let P := samplePower (attenuate w j (s j)) x
+  have hp : 0 ≤ P := by
+    unfold P samplePower vectorMass
+    exact Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have hx := pos_of_mul_pos_right (hp.trans_lt h) hd.le
+  have hm : c^2 * P < ε^2 * vectorMass x := by
+    rw [he,mul_assoc]
+    exact mul_lt_mul_of_pos_left h (sq_pos_of_pos hc)
+  have hv : ∀ᶠ t in nhdsWithin c (Set.Ioi c), t^2 * P < ε^2 * vectorMass x :=
+    ((show Continuous (fun t : ℝ => t^2 * P) by fun_prop).continuousAt.eventually
+      (gt_mem_nhds hm)).filter_mono nhdsWithin_le_nhds
+  obtain ⟨t,ht,ht'⟩ := (hv.and (show ∀ᶠ t in nhdsWithin c (Set.Ioi c),
+    c < t from self_mem_nhdsWithin)).exists
+  exact (not_le_of_gt (hstrict t ht')) (passive_sample_bound hb
+    (passive_gain_nonneg hκ hη hc.le) hκ (hc.le.trans ht'.le) j x hx ht.le)
+
+def passiveSix (c : ℝ) := passiveGain (1/2) (1/4) 1 c
+
+def passiveRadius (c : ℝ) := if c < 1 then c else max 5 c
+
+def passiveFloor (c : ℝ) := if 1 ≤ c ∧ c ≤ 5 then c^2 / 4125 else 1/165
+
+def passiveTrace (c : ℝ) : Set ℝ :=
+  {g | ∃ w : Fin 6 → Fin 6 → ℝ, blockMass w = 1 ∧
+     protects w (manyStrength (manyWeights 6)) g ∧
+     passiveBound w (manyStrength (manyWeights 6)) (1/2) (1/4) 1
+       (c/Real.sqrt 165) (passiveSix c)}
+
+theorem passive_six_minimax (hc : 0 < c) :
+    IsLeast {g : ℝ | 0 ≤ g ∧ ∃ w : Fin 6 → Fin 6 → ℝ, blockMass w = 1 ∧
+      passiveBound w (manyStrength (manyWeights 6)) (1/2) (1/4) 1 (c/Real.sqrt 165) g}
+      (passiveSix c) := by
+  have hs := (many_square_profile (show 0 < 6 by decide) (many_weights_bound _)).1
+  apply passive_minimax (by decide) (by decide) hs (by norm_num) (by norm_num)
+    hc (by norm_num) _ joint_six_ceiling
+  rw [div_pow, Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 165)]
+  ring
+
+theorem passive_six_formula (c : ℝ) :
+    passiveSix c = if c < 1 then (2+c)/4 else if c ≤ 5 then 3/4 else (c-2)/4 := by
+  unfold passiveSix passiveGain
+  split_ifs with h h'
+  · rw [min_eq_left h.le,max_eq_left (by linarith)]
+    ring
+  · rw [min_eq_right (le_of_not_gt h),max_eq_left (by linarith)]
+    norm_num
+  rw [min_eq_right (le_of_not_gt h),max_eq_right (by linarith)]
+  ring
+
+theorem passive_rank_path (j : Fin 6) (t : ℝ) (k : ℕ) :
+    let v := testEye 6 j
+    let z := fun m : ℕ => ((1/2+t/4:ℝ)^m) • v
+    z (k+1) = correctedStep (gainIdentity 6 (1/2)) (gainIdentity 6 (1/4))
+      (stepRankOne v t) (z k) := by
+  dsimp only
+  funext i
+  rw [correctedStep,Pi.add_apply,gain_identity_action,gain_identity_action,
+    step_rank_action, show vectorMass (testEye 6 j) = 1 from six_parseval.2 j]
+  simp [testEye,ite_mul, mul_ite, pow_succ]
+  split <;> ring
+
+theorem passive_six_zero :
+    IsLeast {g : ℝ | 0 ≤ g ∧ ∃ w : Fin 6 → Fin 6 → ℝ, blockMass w = 1 ∧
+      passiveBound w (manyStrength (manyWeights 6)) (1/2) (1/4) 1 0 g}
+      (passiveSix 0) := by
+  have hs := (many_square_profile (show 0 < 6 by decide) (many_weights_bound _)).1
+  constructor
+  · refine ⟨by norm_num [passive_six_formula],sixProbe,six_probe_achieves.1,?_⟩
+    exact passive_gain_upper (by decide) (by decide) hs (by norm_num) (by norm_num)
+      le_rfl (by norm_num) (by norm_num) six_probe_achieves.2
+  rintro g ⟨hg,w,_,hb⟩
+  exact passive_sample_bound hb hg (by norm_num) le_rfl 0 (testEye 6 0)
+    (show 0 < vectorMass (testEye 6 0) from zero_lt_one.trans_eq (six_parseval.2 0).symm)
+    (by norm_num)
+
+theorem passive_six_contraction : passiveSix c < 1 ↔ c < 6 := by
+  rw [passive_six_formula]
+  split_ifs <;> constructor <;> intro h <;> linarith
+
+theorem passive_six_radius (hc : 0 < c) :
+    0 < passiveRadius c ∧ 0 < passiveFloor c ∧
+    (c/Real.sqrt 165)^2 = passiveRadius c ^2 * passiveFloor c ∧
+    passiveSix (passiveRadius c) = passiveSix c ∧
+    ∀ t, passiveRadius c < t → passiveSix (passiveRadius c) < passiveSix t := by
+  rw [div_pow,Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 165)]
+  by_cases hl : c < 1
+  · rw [passiveRadius, ite_eq_left hl, passiveFloor, ite_eq_right (by simp [not_le.mpr hl])]
+    refine ⟨hc, by norm_num, by ring, rfl, ?_⟩
+    intro t ht
+    rw [passive_six_formula,passive_six_formula]
+    split_ifs <;> linarith
+  by_cases hu : c ≤ 5
+  · rw [passiveRadius, ite_eq_right hl, max_eq_left hu,passiveFloor,
+      ite_eq_left ⟨le_of_not_gt hl,hu⟩]
+    refine ⟨by norm_num, by positivity, by ring, ?_, ?_⟩
+    · rw [passive_six_formula,passive_six_formula]
+      split_ifs <;> linarith
+    intro t ht
+    rw [passive_six_formula,passive_six_formula]
+    split_ifs <;> linarith
+  rw [passiveRadius, ite_eq_right hl, max_eq_right (lt_of_not_ge hu).le,
+    passiveFloor, ite_eq_right (by simp [hu])]
+  refine ⟨hc, by norm_num, by ring, rfl, ?_⟩
+  intro t ht
+  rw [passive_six_formula,passive_six_formula]
+  split_ifs <;> linarith
+
+theorem passive_six_design (hc : 0 < c) (w : Fin 6 → Fin 6 → ℝ) :
+    passiveBound w (manyStrength (manyWeights 6)) (1/2) (1/4) 1
+      (c/Real.sqrt 165) (passiveSix c) ↔
+    directionSafe w (manyStrength (manyWeights 6)) (passiveFloor c) := by
+  obtain ⟨hp,hd,he,hg,hu⟩ := passive_six_radius hc
+  have hs := (many_square_profile (show 0 < 6 by decide) (many_weights_bound _)).1
+  rw [← hg]
+  exact passive_design_iff (by decide) (by decide) hs (by norm_num) (by norm_num)
+    hp hd he hu
+
+theorem passive_trace_reduction (hc : 0 < c) :
+    passiveTrace c = jointValues 6 (manyStrength (manyWeights 6)) (passiveFloor c) := by
+  ext g
+  simp only [passiveTrace,jointValues,Set.mem_ofPred_eq,passive_six_design hc]
+
+theorem passive_trace_early (hd : 0 ≤ d) (hu : d ≤ 8/1325) :
+    IsGreatest (jointValues 6 (manyStrength (manyWeights 6)) d)
+      (171007200/927004397) := by
+  have hx (i : Fin 6) : 1/159 * manyWeights 6 i =
+      max (d * (1 + manyWeights 6 i)) (1/159 * manyWeights 6 i) := by
+    symm
+    apply max_eq_right
+    have h : 24 ≤ manyWeights 6 i := by
+      norm_num [manyWeights]
+    nlinarith only [h,hu,mul_le_mul_of_nonneg_right hu (show 0 ≤ manyWeights 6 i by linarith)]
+  have hm : ∑ i, 1/159 * manyWeights 6 i = 1 := by
+    norm_num [manyWeights,Fin.sum_univ_succ]
+  have hf := large_six hd (show (0:ℝ) < 1/159 by norm_num) hx hm
+    (Finset.univ_nonempty : (Finset.univ : Finset (Fin 6)).Nonempty)
+    (fun _ _ => rfl) (by simp)
+  have hp : 36 / branchPrice (fun _ => 1) (manyWeights 6) Finset.univ d =
+      171007200/927004397 := by
+    unfold branchPrice
+    split <;> norm_num [branchMass,branchCost,branchFloor,branchFixed,manyWeights,Fin.sum_univ_succ]
+  rwa [hp] at hf
+
+theorem passive_trace_ceiling :
+    IsGreatest (jointValues 6 (manyStrength (manyWeights 6)) (1/165))
+      (17100720/92932807) := by
+  let y : ℝ := 30 / (165*29)
+  let x := fun i => 1/165 * (1+manyWeights 6 i)
+  have hx (i : Fin 6) : x i = max (1/165 * (1 + manyWeights 6 i)) (y * manyWeights 6 i) := by
+    symm
+    exact max_eq_left (by fin_cases i <;> norm_num [y,manyWeights])
+  have hm : ∑ i, x i = 1 := by norm_num [x,manyWeights,Fin.sum_univ_succ]
+  have hf := large_six (by norm_num) (show 0 < y by norm_num [y]) hx hm
+    (Finset.singleton_nonempty 5) (by intro i hi; simp at hi; subst i; norm_num [x,y,manyWeights])
+    (fun _ _ => rfl)
+  have hp : 36 / branchPrice (fun _ => 1) (manyWeights 6) {5} (1/165) =
+      17100720/92932807 := by
+    have h (f : Fin 6 → ℝ) : ∑ i ∈ ({5} : Finset (Fin 6))ᶜ, f i =
+        ∑ i, f i - f 5 := by
+      rw [eq_sub_iff_add_eq,add_comm,← Finset.sum_singleton f 5,Finset.sum_add_sum_compl]
+    norm_num [branchPrice,branchMass,branchCost,branchFloor,branchFixed,h,
+      manyWeights,Fin.sum_univ_succ]
+  rwa [hp] at hf
+
+theorem passive_trace_outside (hc : 0 < c) (h : c < 1 ∨ 5 < c) :
+    IsGreatest (passiveTrace c) (17100720/92932807) := by
+  rw [passive_trace_reduction hc,passiveFloor,ite_eq_right (by rcases h with h|h <;> intro p <;> linarith [p.1,p.2])]
+  exact passive_trace_ceiling
+
+theorem passive_trace_top (hc : 1 ≤ c) (hu : c^2/4125 ≤ 8/1325) :
+    IsGreatest (passiveTrace c) (171007200/927004397) := by
+  have he : c ≤ 5 := by nlinarith
+  rw [passive_trace_reduction (by linarith : 0 < c),passiveFloor,ite_eq_left ⟨hc,he⟩]
+  exact passive_trace_early (by positivity) hu
+
+theorem passive_trace_jump :
+    (∀ c : ℝ, 0 < c → c < 1 → IsGreatest (passiveTrace c) (17100720/92932807)) ∧
+    IsGreatest (passiveTrace 1) (171007200/927004397) ∧
+    (1:ℝ) - (17100720/92932807) / (171007200/927004397) = 211243/84484370 ∧
+    (17100720:ℝ)/92932807 < 171007200/927004397 := by
+  exact ⟨fun _ hc hu => passive_trace_outside hc (.inl hu),
+    passive_trace_top le_rfl (by norm_num), by norm_num, by norm_num⟩
+
+open Filter Topology in
+theorem passive_trace_discontinuous {f : ℝ → ℝ}
+    (hf : ∀ c, 0 < c → IsGreatest (passiveTrace c) (f c)) :
+    ¬ ContinuousAt f 1 := by
+  intro h
+  obtain ⟨hl,hr,_,hgap⟩ := passive_trace_jump
+  have hv : 17100720/92932807 < f 1 := hgap.trans_eq (hr.unique (hf 1 zero_lt_one))
+  have hi : ∀ᶠ t in nhdsWithin (1:ℝ) (Set.Iio 1), 17100720/92932807 < f t ∧ 0 < t :=
+    ((h.eventually (lt_mem_nhds hv)).and (lt_mem_nhds zero_lt_one)).filter_mono
+      nhdsWithin_le_nhds
+  obtain ⟨t,⟨ht,hp⟩,hu⟩ := (hi.and (show ∀ᶠ t in nhdsWithin (1:ℝ) (Set.Iio 1),
+    t < 1 from self_mem_nhdsWithin)).exists
+  exact ht.ne ((hl t hp hu).unique (hf t hp))
+
+theorem passive_trace_exists (hc : 0 < c) :
+    ∃ G, IsGreatest (passiveTrace c) G := by
+  rw [passive_trace_reduction hc]
+  obtain ⟨hs,hl,hw⟩ := many_square_profile (show 0 < 6 by decide) (many_weights_bound _)
+  have hu : passiveFloor c ≤ 1 / floorTotal (manyStrength (manyWeights 6)) (fun _ => 1) := by
+    have hk := (floor_optimum (by decide : 0 < 6) (by decide : 0 < 6) hs hl).unique joint_six_ceiling
+    rw [hk]
+    unfold passiveFloor
+    split
+    · rename_i h
+      nlinarith [h.1,h.2]
+    exact le_rfl
+  obtain ⟨x,t,_,_,_,_,hg⟩ := joint_support (by decide) (by decide) hs hl
+    (passive_six_radius hc).2.1.le hu
+  exact ⟨_,hg⟩
+
+def passiveAt (z : ℝ) := passiveTrace (5*Real.sqrt z)
+
+def passiveSupport (z G m : ℝ) :=
+  ∀ y g, 1/25 ≤ y → y ≤ 1 → 0 < g → g ∈ passiveAt y → g ≤ G + m*(y-z)
+
+def passiveCorner (z : ℝ) :=
+  1/25 < z ∧ z < 1 ∧ ∃ G a b, 0 < G ∧ IsGreatest (passiveAt z) G ∧
+    passiveSupport z G a ∧ passiveSupport z G b ∧ a ≠ b
+
+theorem passive_plateau {z : ℝ} (hl : 1/25 ≤ z) (hu : z ≤ 1) :
+    passiveAt z = jointValues 6 (manyStrength (manyWeights 6)) (z/165) := by
+  have hz : 0 < z := by linarith
+  have h := Real.sq_sqrt hz.le
+  have h₁ : 1 ≤ 5*Real.sqrt z := by nlinarith [Real.sqrt_nonneg z]
+  have h₂ : 5*Real.sqrt z ≤ 5 := by nlinarith
+  rw [passiveAt,passive_trace_reduction (by positivity),passiveFloor,ite_eq_left ⟨h₁,h₂⟩,
+    mul_pow,h]
+  ring_nf
+
+theorem passive_support_restrict {z G m : ℝ}
+    (h : jointTangent 6 (manyStrength (manyWeights 6)) (z/165) G m) :
+    passiveSupport z G (m/165) := by
+  intro y g hl hu hg hm
+  rw [passive_plateau hl hu] at hm
+  exact (h _ _ (by linarith) hg hm).trans_eq (by ring)
+
+theorem passive_support_extend {z G m : ℝ} (hl : 1/25 < z) (hu : z < 1)
+    (hm : IsGreatest (passiveAt z) G) (hp : passiveSupport z G m) :
+    jointTangent 6 (manyStrength (manyWeights 6)) (z/165) G (165*m) := by
+  have hk := passive_trace_early (show (0:ℝ) ≤ (1/25)/165 by norm_num) (by norm_num)
+  have hb := hk.1
+  rw [← passive_plateau le_rfl (by norm_num)] at hb
+  have hr := hp (1/25) _ le_rfl (by norm_num) (by norm_num) hb
+  rw [passive_plateau hl.le hu.le] at hm
+  obtain ⟨w,hw,ht,hd⟩ := hm.1
+  have hG : G ≤ 171007200/927004397 := by
+    apply hk.2
+    refine ⟨w,hw,ht,?_⟩
+    intro i x
+    exact (mul_le_mul_of_nonneg_right (by linarith : (1/25)/165 ≤ z/165)
+      (show 0 ≤ vectorMass x from Finset.sum_nonneg fun _ _ => sq_nonneg _)).trans (hd i x)
+  have hn : m ≤ 0 := by
+    by_contra! hh
+    linarith only [hG,hr,mul_neg_of_pos_of_neg hh (sub_neg.mpr hl)]
+  intro e g he hg' h
+  by_cases h₁ : 1/25 ≤ 165*e
+  · have h₂ : 165*e ≤ 1 := by
+      obtain ⟨v,hv,_,hfloor⟩ := h
+      linarith only [joint_six_ceiling.2 ⟨v,hv,hfloor⟩]
+    have hj : g ∈ passiveAt (165*e) := by
+      rw [passive_plateau h₁ h₂,show 165*e/165 = e by ring]
+      exact h
+    exact (hp _ _ h₁ h₂ hg' hj).trans_eq (by ring)
+  have hy := (passive_trace_early he (by linarith)).2 h
+  linarith only [hr,hy,mul_nonneg_of_nonpos_of_nonpos hn (sub_nonpos.mpr (not_le.mp h₁).le)]
+
+theorem passive_corner_transfer {z : ℝ} (hl : 1/25 < z) (hu : z < 1) :
+    passiveCorner z ↔ jointCorner 6 (manyStrength (manyWeights 6)) (z/165) := by
+  constructor
+  · rintro ⟨_,_,G,a,b,hg,hm,ha,hb,hab⟩
+    have h := hm
+    rw [passive_plateau hl.le hu.le] at h
+    exact ⟨by linarith,⟨1/165,_,by linarith,by norm_num,passive_trace_ceiling.1⟩,
+      G,165*a,165*b,hg,h,passive_support_extend hl hu hm ha,
+      passive_support_extend hl hu hm hb,fun hh => hab (by linarith)⟩
+  rintro ⟨_,_,G,a,b,hg,hm,ha,hb,hab⟩
+  rw [← passive_plateau hl.le hu.le] at hm
+  exact ⟨hl,hu,G,a/165,b/165,hg,hm,passive_support_restrict ha,
+    passive_support_restrict hb,fun hh => hab (by linarith)⟩
+
+theorem passive_five_corners {z : ℝ} :
+    passiveCorner z ↔
+      z = 165*(8/1325) ∨ z = 165*(5/827) ∨ z = 165*(13/2148) ∨
+      z = 165*(9/1486) ∨ z = 165*(28/4621) := by
+  constructor
+  · intro h
+    have ha := (passive_corner_transfer h.1 h.2.1).mp h
+    rw [joint_six_levels] at ha
+    rcases ha with h|h|h|h|h
+    · exact .inl (by linarith)
+    · exact .inr (.inl (by linarith))
+    · exact .inr (.inr (.inl (by linarith)))
+    · exact .inr (.inr (.inr (.inl (by linarith))))
+    exact .inr (.inr (.inr (.inr (by linarith))))
+  intro h
+  rw [passive_corner_transfer (show 1/25 < z by rcases h with h|h|h|h|h <;> linarith)
+    (by rcases h with h|h|h|h|h <;> linarith),joint_six_levels]
+  rcases h with h|h|h|h|h <;> subst z <;> norm_num
+
+/-! Changing the relaxation parameter. The endpoints give the classical
+Richardson choice after minimization over the measured designs. -/
+
+def passiveRate (c ω : ℝ) := max (1-ω*(2-min c 1)) (ω*(2+c)-1)
+def passiveRelax (c : ℝ) := 2/(4+c-min c 1)
+def passiveBest (c : ℝ) := (c+min c 1)/(4+c-min c 1)
+
+theorem passive_rate_minimax (hc : 0 < c) {ω : ℝ} (hω : 0 ≤ ω) :
+    IsLeast {g : ℝ | 0 ≤ g ∧ ∃ w : Fin 6 → Fin 6 → ℝ, blockMass w = 1 ∧
+      passiveBound w (manyStrength (manyWeights 6)) (1-2*ω) ω 1 (c/Real.sqrt 165) g}
+      (passiveRate c ω) := by
+  have h : passiveRate c ω = passiveGain (1-2*ω) ω 1 c := by
+    unfold passiveRate passiveGain
+    congr 1 <;> ring
+  rw [h]
+  have hs := (many_square_profile (show 0 < 6 by decide) (many_weights_bound _)).1
+  apply passive_minimax (by decide) (by decide) hs (by norm_num) hω
+    hc (by norm_num) _ joint_six_ceiling
+  rw [div_pow,Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 165)]
+  ring
+
+theorem passive_balance (hc : 0 < c) :
+    0 < passiveRelax c ∧ passiveBest c < 1 ∧
+    1-passiveRelax c*(2-min c 1) = passiveBest c ∧
+    passiveRelax c*(2+c)-1 = passiveBest c := by
+  have hd : 0 < 4+c-min c 1 := by linarith [min_le_right c 1]
+  unfold passiveRelax passiveBest
+  refine ⟨by positivity,?_,?_,?_⟩
+  · rw [div_lt_iff₀ hd]
+    linarith [min_le_right c 1]
+  · field_simp
+    ring
+  field_simp
+  ring
+
+theorem passive_optimal_relaxation (hc : 0 < c) (ω : ℝ) :
+    passiveBest c ≤ passiveRate c ω ∧
+    (passiveRate c ω = passiveBest c ↔ ω = passiveRelax c) := by
+  obtain ⟨_,_,hl,hr⟩ := passive_balance hc
+  have he : passiveRate c (passiveRelax c) = passiveBest c := by
+    rw [passiveRate,hl,hr,max_self]
+  have hs (h : ω ≠ passiveRelax c) : passiveBest c < passiveRate c ω := by
+    rcases lt_or_gt_of_ne h with h|h
+    · rw [← hl]
+      exact lt_max_of_lt_left (by
+        linarith only [mul_lt_mul_of_pos_right h (show 0 < 2-min c 1 by
+          linarith [min_le_right c 1])])
+    rw [← hr]
+    exact lt_max_of_lt_right (by linarith only [mul_lt_mul_of_pos_right h (show 0 < 2+c by positivity)])
+  by_cases h : ω = passiveRelax c
+  · rw [h,he]
+    simp
+  exact ⟨(hs h).le,iff_of_false (hs h).ne' h⟩
+
+theorem passive_relaxed_example :
+    passiveSix 6 = 1 ∧ passiveRelax 6 = 2/9 ∧ passiveRate 6 (2/9) = 7/9 := by
+  norm_num [passive_six_formula,passiveRelax,passiveRate]
+
+/-! A nonreciprocal trial reaction of strictly positive work. -/
+def stepShear (i j : Fin 6) := (9/5) * testEye 6 1 i * testEye 6 0 j
+def shearInput (i : Fin 6) := 2 * testEye 6 0 i + testEye 6 1 i
+
+theorem shear_action (x : Fin 6 → ℝ) (i : Fin 6) :
+    reactionApply stepShear x i = 9/5 * testEye 6 1 i * x 0 := by
+  simp [stepShear,reactionApply,testEye,mul_ite,ite_mul]
+
+theorem shear_positive_work (x : Fin 6 → ℝ) :
+    vectorMass x / 10 ≤ stepWork x (reactionApply (gainIdentity 6 1 - stepShear) x) := by
+  have ht (i : Fin 6) : reactionApply (gainIdentity 6 1 - stepShear) x i =
+      x i - (9/5)*testEye 6 1 i*x 0 := by
+    rw [← shear_action]
+    have hm := gain_identity_action 1 x i
+    simp only [one_mul] at hm
+    rw [show reactionApply (gainIdentity 6 1 - stepShear) x i =
+      reactionApply (gainIdentity 6 1) x i - reactionApply stepShear x i by
+        simp [reactionApply,sub_mul,Finset.sum_sub_distrib],hm]
+  norm_num [stepWork,vectorMass,ht,testEye,Fin.sum_univ_succ]
+  nlinarith only [sq_nonneg (x 0-x 1),sq_nonneg (x 2),sq_nonneg (x 3),
+    sq_nonneg (x 4),sq_nonneg (x 5)]
+
+theorem shear_not_reciprocal :
+    ¬ stepReciprocal (reactionApply stepShear) := by
+  intro h
+  have ht := h (testEye 6 1) (testEye 6 0)
+  norm_num [stepWork,shear_action,testEye,Fin.sum_univ_succ] at ht
+
+theorem shear_loss (w : Fin 6 → Fin 6 → ℝ) :
+    blockLoss stepShear w = (9/5)^2 * samplePower w (testEye 6 0) := by
+  change (∑ j, vectorMass (reactionApply stepShear (w j))) = _
+  unfold samplePower vectorMass
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  norm_num [shear_action,testEye,Fin.sum_univ_succ,momentSamples]
+  ring
+
+theorem shear_counterexample :
+    blockLoss stepShear (attenuate sixProbe 0 (manyStrength (manyWeights 6) 0)) =
+      (9/5)^2/165 ∧
+    vectorMass (correctedStep (gainIdentity 6 (1/2)) (gainIdentity 6 (1/4))
+      stepShear shearInput) = 74/125 * vectorMass shearInput ∧
+    passiveSix (9/5)^2 < 74/125 := by
+  rw [shear_loss,six_probe_sample]
+  norm_num [vectorMass,correctedStep,gain_identity_action,shear_action,shearInput,
+    testEye,Fin.sum_univ_succ,passive_six_formula]
+
+end PassiveStep
+
+section NestedReaction
+
+/-! Signed defects for an inexact reaction followed by an inexact exterior solve.
+The equivalence below retains the existence-of-limit assumption of (15) in
+Birken, arXiv:1309.7766v2, pp. 6–7. -/
+open Filter Topology
+
+variable {X Y : Type} [NormedAddCommGroup X] [NormedAddCommGroup Y]
+  {F : X → Y} {S : Y → X} {x : ℕ → X} {u z : X} {a : ℕ → Y} {b : ℕ → X}
+  {p q : ℝ}
+
+def nestedDefect (F : X → Y) (S : Y → X) (x : ℕ → X)
+    (a : ℕ → Y) (b : ℕ → X) (k : ℕ) :=
+  S (F (x k) + a k) + b k - S (F (x k))
+
+theorem nested_fixed_unique (hq : 0 ≤ q) (hc : p*q < 1)
+    (hf : ∀ x y, ‖F x - F y‖ ≤ p * ‖x-y‖)
+    (hs : ∀ x y, ‖S x - S y‖ ≤ q * ‖x-y‖)
+    (hu : S (F u) = u) (hz : S (F z) = z) : z = u := by
+  have h := (hs (F z) (F u)).trans (mul_le_mul_of_nonneg_left (hf z u) hq)
+  rw [hz,hu] at h
+  by_contra hn
+  have ha := norm_pos_iff.mpr (sub_ne_zero.mpr hn)
+  linarith only [h,mul_pos (sub_pos.mpr hc) ha]
+
+theorem nested_defect_limit (hf : Continuous F) (hs : Continuous S)
+    (hx : ∀ k, x (k+1) = S (F (x k) + a k) + b k)
+    (hl : Tendsto x atTop (𝓝 z)) :
+    Tendsto (nestedDefect F S x a b) atTop (𝓝 (z-S (F z))) := by
+  have he : nestedDefect F S x a b = fun k => x (k+1)-S (F (x k)) := by
+    funext k
+    rw [nestedDefect,hx]
+  rw [he]
+  exact ((tendsto_add_atTop_iff_nat 1).mpr hl).sub
+    ((hs.comp hf).continuousAt.tendsto.comp hl)
+
+theorem nested_limit_iff (hp : 0 ≤ p) (hq : 0 ≤ q) (hc : p*q < 1)
+    (hf : ∀ x y, ‖F x - F y‖ ≤ p * ‖x-y‖)
+    (hs : ∀ x y, ‖S x - S y‖ ≤ q * ‖x-y‖)
+    (hu : S (F u) = u)
+    (hx : ∀ k, x (k+1) = S (F (x k) + a k) + b k)
+    (hl : Tendsto x atTop (𝓝 z)) :
+    z = u ↔ Tendsto (nestedDefect F S x a b) atTop (𝓝 0) := by
+  have hf' : LipschitzWith ⟨p,hp⟩ F := LipschitzWith.of_dist_le_mul
+    (fun x y => by rw [dist_eq_norm,dist_eq_norm]; exact hf x y)
+  have hs' : LipschitzWith ⟨q,hq⟩ S := LipschitzWith.of_dist_le_mul
+    (fun x y => by rw [dist_eq_norm,dist_eq_norm]; exact hs x y)
+  have ht := nested_defect_limit hf'.continuous hs'.continuous hx hl
+  constructor
+  · rintro rfl
+    simpa only [hu,sub_self] using ht
+  intro h
+  exact nested_fixed_unique hq hc hf hs hu (sub_eq_zero.mp (tendsto_nhds_unique ht h)).symm
+
+theorem nested_decay_suffices (hf : Continuous F) (hs : Continuous S)
+    (hl : Tendsto x atTop (𝓝 z)) (ha : Tendsto a atTop (𝓝 0))
+    (hb : Tendsto b atTop (𝓝 0)) :
+    Tendsto (nestedDefect F S x a b) atTop (𝓝 0) := by
+  have ht : Tendsto (fun k => F (x k)) atTop (𝓝 (F z)) :=
+    hf.continuousAt.tendsto.comp hl
+  have he : Tendsto (fun k => S (F (x k) + a k)) atTop (𝓝 (S (F z))) :=
+    hs.continuousAt.tendsto.comp (by simpa only [add_zero] using ht.add ha)
+  have hu : Tendsto (fun k => S (F (x k))) atTop (𝓝 (S (F z))) :=
+    hs.continuousAt.tendsto.comp ht
+  unfold nestedDefect
+  simpa only [add_zero,sub_self] using (he.add hb).sub hu
+
+theorem nested_separate_iff (hf : Continuous F) (hs : Continuous S)
+    (hl : Tendsto x atTop (𝓝 z)) {C : ℝ}
+    (h : ∀ k, ‖a k‖ + ‖b k‖ ≤ C * ‖nestedDefect F S x a b k‖) :
+    Tendsto (nestedDefect F S x a b) atTop (𝓝 0) ↔
+      Tendsto a atTop (𝓝 0) ∧ Tendsto b atTop (𝓝 0) := by
+  refine ⟨fun ht => ?_, fun h' => nested_decay_suffices hf hs hl h'.1 h'.2⟩
+  have hu : Tendsto (fun k => C * ‖nestedDefect F S x a b k‖) atTop (𝓝 0) := by
+    simpa only [norm_zero,mul_zero] using ht.norm.const_mul C
+  constructor
+  · exact tendsto_zero_iff_norm_tendsto_zero.mpr (squeeze_zero (fun _ => norm_nonneg _)
+      (fun k => (le_add_of_nonneg_right (norm_nonneg _)).trans (h k)) hu)
+  exact tendsto_zero_iff_norm_tendsto_zero.mpr (squeeze_zero (fun _ => norm_nonneg _)
+    (fun k => (le_add_of_nonneg_left (norm_nonneg _)).trans (h k)) hu)
+
+def nestedLeft (x : ℝ) := x/2
+def nestedRight (y : ℝ) := -y/2
+def nestedBias (a b : ℝ) := (4*b-2*a)/5
+def nestedPath (u a b : ℝ) (k : ℕ) :=
+  nestedBias a b + (-1/4:ℝ)^k * (u-nestedBias a b)
+
+theorem nested_half_maps :
+    (∀ x y, ‖nestedLeft x - nestedLeft y‖ ≤ (1/2:ℝ)*‖x-y‖) ∧
+    (∀ x y, ‖nestedRight x - nestedRight y‖ ≤ (1/2:ℝ)*‖x-y‖) ∧
+    (1/2:ℝ)*(1/2) < 1 ∧ nestedRight (nestedLeft 0) = 0 := by
+  refine ⟨?_,?_,by norm_num,by norm_num [nestedLeft,nestedRight]⟩
+  · intro x y
+    rw [show nestedLeft x - nestedLeft y = (1/2:ℝ)*(x-y) by unfold nestedLeft; ring,
+      norm_mul,Real.norm_of_nonneg (by norm_num : (0:ℝ) ≤ 1/2)]
+  intro x y
+  rw [show nestedRight x - nestedRight y = -((1/2:ℝ)*(x-y)) by unfold nestedRight; ring,
+    norm_neg,norm_mul,Real.norm_of_nonneg (by norm_num : (0:ℝ) ≤ 1/2)]
+
+theorem nested_path_exact (u a b : ℝ) :
+    nestedPath u a b 0 = u ∧
+    (∀ k, nestedPath u a b (k+1) =
+      nestedRight (nestedLeft (nestedPath u a b k) + a) + b) ∧
+    Tendsto (nestedPath u a b) atTop (𝓝 (nestedBias a b)) := by
+  refine ⟨by simp [nestedPath],?_,?_⟩
+  · intro k
+    unfold nestedPath nestedBias nestedRight nestedLeft
+    rw [pow_succ]
+    ring
+  have ht := tendsto_pow_atTop_nhds_zero_of_norm_lt_one
+    (show ‖(-1/4:ℝ)‖ < 1 by norm_num)
+  unfold nestedPath
+  simpa only [zero_mul,add_zero] using
+    (ht.mul_const (u-nestedBias a b)).const_add (nestedBias a b)
+
+theorem nested_exact_bias (u a b : ℝ) :
+    Tendsto (nestedPath u a b) atTop (𝓝 0) ↔ b = a/2 := by
+  have ht := (nested_path_exact u a b).2.2
+  constructor
+  · intro h
+    have hb := tendsto_nhds_unique ht h
+    unfold nestedBias at hb
+    linarith
+  intro h
+  rwa [show nestedBias a b = 0 by unfold nestedBias; linarith] at ht
+
+theorem nested_counterexample (u : ℝ) :
+    ∃ x a b : ℕ → ℝ, x 0 = u ∧ (∀ k, 0 < a k ∧ 0 < b k) ∧
+      (∀ k, x (k+1) = nestedRight (nestedLeft (x k) + a k) + b k) ∧
+      Tendsto x atTop (𝓝 0) ∧ ¬ Tendsto a atTop (𝓝 0) ∧ ¬ Tendsto b atTop (𝓝 0) := by
+  obtain ⟨hi,hs,_⟩ := nested_path_exact u 1 (1/2)
+  refine ⟨nestedPath u 1 (1/2),fun _ => 1,fun _ => 1/2,hi,
+    fun _ => ⟨zero_lt_one,by norm_num⟩,hs,(nested_exact_bias ..).mpr rfl,?_,?_⟩
+  · intro ht
+    exact one_ne_zero (tendsto_nhds_unique tendsto_const_nhds ht)
+  intro ht
+  have h : (1/2:ℝ) = 0 := tendsto_nhds_unique tendsto_const_nhds ht
+  norm_num at h
+
+
+section Paired
+
+variable [NormedSpace ℝ X] {y : ℕ → X}
+
+theorem nested_pair_outer_bound
+    (hs : ∀ v w, ‖S v - S w‖ ≤ q * ‖v-w‖)
+    (hx : ∀ k, x (k+1) = S (F (x k) + a k) + b k)
+    (hy : ∀ k, y (k+1) = S (F (y k) + a k) + (-b k)) (k : ℕ) :
+    2 * ‖b k‖ ≤ ‖x (k+1) - y (k+1)‖ + q * ‖F (x k)-F (y k)‖ := by
+  have hh : (2:ℝ) • b k =
+      (x (k+1) - y (k+1)) - (S (F (x k)+a k) - S (F (y k)+a k)) := by
+    rw [hx,hy,two_smul]
+    abel
+  rw [show 2 * ‖b k‖ = ‖(2:ℝ) • b k‖ by rw [norm_smul]; norm_num,hh]
+  exact (norm_sub_le _ _).trans (add_le_add le_rfl (by
+    simpa only [add_sub_add_right_eq_sub] using hs (F (x k)+a k) (F (y k)+a k)))
+
+omit [NormedSpace ℝ X] in
+theorem nested_pair_inner_bound {C : ℝ} (hC : 0 ≤ C)
+    (hf : ∀ v w, ‖F v-F w‖ ≤ p * ‖v-w‖)
+    (hinv : ∀ v w, ‖v-w‖ ≤ C * ‖S v - S w‖)
+    (hu : S (F u) = u) (hx : ∀ k, x (k+1) = S (F (x k) + a k) + b k) (k : ℕ) :
+    ‖a k‖ ≤ C * (‖x (k+1) - u‖ + ‖b k‖) + p * ‖x k - u‖ := by
+  have hd : S (F (x k)+a k) - S (F u) = x (k+1) - u - b k := by
+    rw [hx,hu]
+    abel
+  calc
+    ‖a k‖ = ‖(F (x k) + a k - F u) - (F (x k) - F u)‖ := by
+      congr 1
+      abel
+    _ ≤ _ := (norm_sub_le _ _).trans (add_le_add
+      ((hinv _ _).trans (mul_le_mul_of_nonneg_left
+        (by rw [hd]; exact norm_sub_le _ _) hC)) (hf _ _))
+
+theorem nested_pair_outer (hf : Continuous F)
+    (hs : ∀ v w, ‖S v - S w‖ ≤ q * ‖v-w‖)
+    (hx : ∀ k, x (k+1) = S (F (x k) + a k) + b k)
+    (hy : ∀ k, y (k+1) = S (F (y k) + a k) + (-b k))
+    (hl : Tendsto x atTop (𝓝 u)) (hr : Tendsto y atTop (𝓝 u)) :
+    Tendsto b atTop (𝓝 0) := by
+  have hd : Tendsto (fun k => q * ‖F (x k) - F (y k)‖) atTop (𝓝 0) := by
+    simpa only [Function.comp_def,sub_self,norm_zero,mul_zero] using
+      ((hf.continuousAt.tendsto.comp hl).sub (hf.continuousAt.tendsto.comp hr)).norm.const_mul q
+  have ht : Tendsto (fun k => S (F (x k)+a k)-S (F (y k)+a k)) atTop (𝓝 0) := by
+    apply tendsto_zero_iff_norm_tendsto_zero.mpr
+    exact squeeze_zero (fun _ => norm_nonneg _) (fun k => by
+      simpa only [add_sub_add_right_eq_sub] using hs (F (x k)+a k) (F (y k)+a k)) hd
+  have hn : Tendsto (fun k => x (k+1) - y (k+1)) atTop (𝓝 0) := by
+    simpa only [sub_self] using ((tendsto_add_atTop_iff_nat 1).mpr hl).sub
+      ((tendsto_add_atTop_iff_nat 1).mpr hr)
+  have he : Tendsto (fun k => (2:ℝ) • b k) atTop (𝓝 0) := by
+    have h (k : ℕ) : (2:ℝ) • b k =
+        (x (k+1)-y (k+1)) - (S (F (x k)+a k)-S (F (y k)+a k)) := by
+      rw [hx,hy,two_smul]
+      abel
+    simp_rw [h]
+    simpa only [sub_self] using hn.sub ht
+  have hb := he.const_smul (1/2:ℝ)
+  simpa only [smul_smul,show (1/2:ℝ)*2=1 by norm_num,one_smul,smul_zero] using hb
+
+omit [NormedSpace ℝ X] in
+theorem nested_pair_inner (hf : Continuous F) (hS : Continuous S)
+    {C : ℝ} (hinv : ∀ v w, ‖v-w‖ ≤ C * ‖S v - S w‖)
+    (hx : ∀ k, x (k+1) = S (F (x k) + a k) + b k)
+    (hl : Tendsto x atTop (𝓝 u)) (hu : S (F u) = u)
+    (hb : Tendsto b atTop (𝓝 0)) :
+    Tendsto a atTop (𝓝 0) := by
+  have he := ((tendsto_add_atTop_iff_nat 1).mpr hl).sub hb
+  have ht : Tendsto (fun k => S (F (x k)+a k)) atTop (𝓝 u) := by
+    simpa only [hx,add_sub_cancel_right,sub_zero] using he
+  have hd : Tendsto (fun k => C * ‖S (F (x k)+a k)-S (F (x k))‖) atTop (𝓝 0) := by
+    simpa only [Function.comp_def,hu,sub_self,norm_zero,mul_zero] using
+      (ht.sub ((hS.comp hf).continuousAt.tendsto.comp hl)).norm.const_mul C
+  exact tendsto_zero_iff_norm_tendsto_zero.mpr (squeeze_zero (fun _ => norm_nonneg _)
+    (fun k => by simpa only [add_sub_cancel_left] using hinv (F (x k)+a k) (F (x k))) hd)
+
+theorem nested_pair_iff {v : X} {C : ℝ}
+    (hp : 0 ≤ p) (hq : 0 ≤ q) (hc : p*q < 1)
+    (hf : ∀ x y, ‖F x - F y‖ ≤ p * ‖x-y‖)
+    (hs : ∀ x y, ‖S x - S y‖ ≤ q * ‖x-y‖)
+    (hinv : ∀ v w, ‖v-w‖ ≤ C * ‖S v - S w‖)
+    (hu : S (F u) = u)
+    (hx : ∀ k, x (k+1) = S (F (x k) + a k) + b k)
+    (hy : ∀ k, y (k+1) = S (F (y k) + a k) + (-b k))
+    (hl : Tendsto x atTop (𝓝 z)) (hr : Tendsto y atTop (𝓝 v)) :
+    z = u ∧ v = u ↔ Tendsto a atTop (𝓝 0) ∧ Tendsto b atTop (𝓝 0) := by
+  have hf' : LipschitzWith ⟨p,hp⟩ F := LipschitzWith.of_dist_le_mul
+    (fun x y => by rw [dist_eq_norm,dist_eq_norm]; exact hf x y)
+  have hs' : LipschitzWith ⟨q,hq⟩ S := LipschitzWith.of_dist_le_mul
+    (fun x y => by rw [dist_eq_norm,dist_eq_norm]; exact hs x y)
+  constructor
+  · rintro ⟨rfl,rfl⟩
+    have hb := nested_pair_outer hf'.continuous hs hx hy hl hr
+    exact ⟨nested_pair_inner hf'.continuous hs'.continuous hinv hx hl hu hb,hb⟩
+  rintro ⟨ha,hb⟩
+  exact ⟨(nested_limit_iff hp hq hc hf hs hu hx hl).mpr
+    (nested_decay_suffices hf'.continuous hs'.continuous hl ha hb),
+    (nested_limit_iff hp hq hc hf hs hu (b := fun k => -b k) hy hr).mpr
+    (nested_decay_suffices hf'.continuous hs'.continuous hr ha
+      (by simpa only [neg_zero] using hb.neg))⟩
+
+end Paired
+
+end NestedReaction
+
 end DualPrimal
 
 open Lean Elab Command
@@ -9553,72 +18785,303 @@ run_cmd do
       ("bodyRefs", toJson (sorted body))]
     IO.println ("DUAL " ++ record.compress)
 
+#print axioms DualPrimal.lift
+#print axioms DualPrimal.projection
+#print axioms DualPrimal.fixed_on_mode
+#print axioms DualPrimal.excess
+#print axioms DualPrimal.interval
+#print axioms DualPrimal.reduced_bounds
+#print axioms DualPrimal.lift_iff
+#print axioms DualPrimal.cross_mode
+#print axioms DualPrimal.nonzero_multiplicity
 #print axioms DualPrimal.eigen_bounds
-#print axioms DualPrimal.dual_bounds
+#print axioms DualPrimal.zero_space
+#print axioms DualPrimal.equal_multiplicity
+#print axioms DualPrimal.eigen_transfer
 #print axioms DualPrimal.shared_spectrum
+#print axioms DualPrimal.unit_iff
+#print axioms DualPrimal.shifted_symmetry
+#print axioms DualPrimal.no_chain
+#print axioms DualPrimal.semisimple
+#print axioms DualPrimal.algebraic_multiplicity
+#print axioms DualPrimal.adjoint_left
+#print axioms DualPrimal.unit_kernel
+#print axioms DualPrimal.unit_balance
+#print axioms DualPrimal.dual_reduced
+#print axioms DualPrimal.dual_adjoint
+#print axioms DualPrimal.adjoint_dimension
 #print axioms DualPrimal.primal_dual
 #print axioms DualPrimal.unit_exception
+#print axioms DualPrimal.dual_bounds
+#print axioms DualPrimal.rescaled
+#print axioms DualPrimal.swap_bound
+#print axioms DualPrimal.complementary_bound
 #print axioms DualPrimal.equal_norms
-
-#print axioms DualPrimal.assembled_form
-#print axioms DualPrimal.minimum_trace
-#print axioms DualPrimal.minimum_corners
+#print axioms DualPrimal.leg_sum
+#print axioms DualPrimal.right_triangle
+#print axioms DualPrimal.legs_injective
+#print axioms DualPrimal.side_onto
+#print axioms DualPrimal.lifting_energy
+#print axioms DualPrimal.harmonic_dimension
+#print axioms DualPrimal.corners_onto
+#print axioms DualPrimal.splits_dim
+#print axioms DualPrimal.coarse_dimension
 #print axioms DualPrimal.fine_dimension
+#print axioms DualPrimal.star_mem
+#print axioms DualPrimal.partial_solve
+#print axioms DualPrimal.partial_unique
+#print axioms DualPrimal.gain_excess
+#print axioms DualPrimal.gain_ge
+#print axioms DualPrimal.exact_weight
+#print axioms DualPrimal.average_solution
+#print axioms DualPrimal.exact_correction
+#print axioms DualPrimal.corner_mode
+#print axioms DualPrimal.edge_mode
+#print axioms DualPrimal.ratio_unique
+#print axioms DualPrimal.project_pair
 #print axioms DualPrimal.correction_symmetric
 #print axioms DualPrimal.correction_positive
-#print axioms DualPrimal.exact_weight
-#print axioms DualPrimal.exact_correction
+#print axioms DualPrimal.two_modes
+#print axioms DualPrimal.attained
+#print axioms DualPrimal.mesh_ratio
+#print axioms DualPrimal.stiffness_eq
+#print axioms DualPrimal.trace_grid
+#print axioms DualPrimal.harmonic_form
+#print axioms DualPrimal.assembled_form
+#print axioms DualPrimal.endpoint_match
+#print axioms DualPrimal.coarse_values
+#print axioms DualPrimal.minimum_trace
+#print axioms DualPrimal.minimum_corners
+#print axioms DualPrimal.solve_and_average
 #print axioms DualPrimal.mirror_bddc
 #print axioms DualPrimal.refinement_invariant
-
+#print axioms DualPrimal.form_nonneg
+#print axioms DualPrimal.form_zero
+#print axioms DualPrimal.form_regular
+#print axioms DualPrimal.form_unique
+#print axioms DualPrimal.solve_test
+#print axioms DualPrimal.harmonic_trace
+#print axioms DualPrimal.harmonic_stationary
+#print axioms DualPrimal.schur_min
+#print axioms DualPrimal.schur_order
+#print axioms DualPrimal.schur_upper
+#print axioms DualPrimal.blend_diag
+#print axioms DualPrimal.weighted_square
+#print axioms DualPrimal.envelope_ge
+#print axioms DualPrimal.comparison_average
+#print axioms DualPrimal.balance_values
+#print axioms DualPrimal.gain_rise
+#print axioms DualPrimal.gain_fall
+#print axioms DualPrimal.minimax_weight
+#print axioms DualPrimal.energy_difference
+#print axioms DualPrimal.mode_of_eq
+#print axioms DualPrimal.aux_test
+#print axioms DualPrimal.action_sym
+#print axioms DualPrimal.action_lower
+#print axioms DualPrimal.stable_iff
+#print axioms DualPrimal.sharp_mode
+#print axioms DualPrimal.mode_bounds
+#print axioms DualPrimal.joint_mean
+#print axioms DualPrimal.jump_in
+#print axioms DualPrimal.joint_of_no_jump
+#print axioms DualPrimal.joint_energy
+#print axioms DualPrimal.mean_stable
+#print axioms DualPrimal.bddc_interval
+#print axioms DualPrimal.jump_kernel
+#print axioms DualPrimal.bddc_unit
+#print axioms DualPrimal.extremal_pair
+#print axioms DualPrimal.proportional_mode
+#print axioms DualPrimal.sharp_endpoints
+#print axioms DualPrimal.weighted_sym
+#print axioms DualPrimal.weighted_pos
+#print axioms DualPrimal.weighted_assembly
+#print axioms DualPrimal.grid_compare
+#print axioms DualPrimal.trace_right
+#print axioms DualPrimal.trace_compare
+#print axioms DualPrimal.endpoint_pair
+#print axioms DualPrimal.proper_edge
+#print axioms DualPrimal.active_edge
+#print axioms DualPrimal.scaled_between
 #print axioms DualPrimal.weighted_bounds
+#print axioms DualPrimal.endpoint_witness
+#print axioms DualPrimal.sharp_ceiling
 #print axioms DualPrimal.minimax_grid
+#print axioms DualPrimal.swap_energy
+#print axioms DualPrimal.swap_projection
+#print axioms DualPrimal.complementary_energy
+#print axioms DualPrimal.jump_energy
+#print axioms DualPrimal.jump_criterion
+#print axioms DualPrimal.split_test
+#print axioms DualPrimal.parallel_identity
+#print axioms DualPrimal.parallel_min
+#print axioms DualPrimal.parallel_pos
+#print axioms DualPrimal.parallel_le_cost
+#print axioms DualPrimal.parallel_quarter
+#print axioms DualPrimal.jump_floor
+#print axioms DualPrimal.reduce_jump
 #print axioms DualPrimal.energy_iff_jumps
+#print axioms DualPrimal.jump_expansion
+#print axioms DualPrimal.one_direction
 #print axioms DualPrimal.two_jump_bound
+#print axioms DualPrimal.radius_test
+#print axioms DualPrimal.interpolate_jumps
+#print axioms DualPrimal.exists_best
 #print axioms DualPrimal.optimum_gap
+#print axioms DualPrimal.optimum_unique
+#print axioms DualPrimal.chart_energy
+#print axioms DualPrimal.chart_parallel
+#print axioms DualPrimal.parallel_smul
+#print axioms DualPrimal.cost_smul
+#print axioms DualPrimal.violating_test
+#print axioms DualPrimal.active_toward
+#print axioms DualPrimal.optimum_interior
+#print axioms DualPrimal.optimum_bracket
+#print axioms DualPrimal.parallel_parallelogram
+#print axioms DualPrimal.cost_parallelogram
+#print axioms DualPrimal.active_sum
+#print axioms DualPrimal.slope_smul
+#print axioms DualPrimal.zero_slope_between
 #print axioms DualPrimal.single_jump
+#print axioms DualPrimal.direction_square
+#print axioms DualPrimal.direction_lower
+#print axioms DualPrimal.exact_direction
 #print axioms DualPrimal.maximin_identity
+#print axioms DualPrimal.stationarity
 #print axioms DualPrimal.relative_gap
+#print axioms DualPrimal.swap_attained
+#print axioms DualPrimal.jump_mode
+#print axioms DualPrimal.extreme_modes
+#print axioms DualPrimal.peak_jump
+#print axioms DualPrimal.peak_spectrum
 #print axioms DualPrimal.spectrum_iff_jumps
 #print axioms DualPrimal.spectral_saddle
 #print axioms DualPrimal.strict_spectral_loss
 #print axioms DualPrimal.inverse_test
 #print axioms DualPrimal.optimal_grid
+#print axioms DualPrimal.in_free
+#print axioms DualPrimal.free_active
+#print axioms DualPrimal.free_proper
+#print axioms DualPrimal.hidden_wire
+#print axioms DualPrimal.wire_den
+#print axioms DualPrimal.wire_split
+#print axioms DualPrimal.wire_parallel
+#print axioms DualPrimal.entry_bounds
+#print axioms DualPrimal.wire_criterion
+#print axioms DualPrimal.channel_floor
+#print axioms DualPrimal.wire_floor
+#print axioms DualPrimal.disconnected_best
+#print axioms DualPrimal.connected_best
 #print axioms DualPrimal.no_restricted_rule
+#print axioms DualPrimal.competitive_iff
+#print axioms DualPrimal.compromise_interval
+#print axioms DualPrimal.compromise_match
+#print axioms DualPrimal.unavoidable
+#print axioms DualPrimal.penalty_minimum
 #print axioms DualPrimal.sharp_penalty
 #print axioms DualPrimal.restriction_price
+#print axioms DualPrimal.ratio_pos
+#print axioms DualPrimal.shunt_pos
+#print axioms DualPrimal.branch_solution
+#print axioms DualPrimal.branch_parallel
+#print axioms DualPrimal.direct_parallel
+#print axioms DualPrimal.branch_exchange
+#print axioms DualPrimal.twin_member
+#print axioms DualPrimal.twin_active
+#print axioms DualPrimal.twin_proper
 #print axioms DualPrimal.same_blocks
+#print axioms DualPrimal.twin_parallel
+#print axioms DualPrimal.mass_pos
+#print axioms DualPrimal.mass_gain
+#print axioms DualPrimal.twin_cost
+#print axioms DualPrimal.twin_criterion
 #print axioms DualPrimal.twin_spectrum
+#print axioms DualPrimal.reverse_gain
+#print axioms DualPrimal.informed_optimum
+#print axioms DualPrimal.common_factor
+#print axioms DualPrimal.price_identity
+#print axioms DualPrimal.price_pos
+#print axioms DualPrimal.price_lower
 #print axioms DualPrimal.sharp_block_price
+#print axioms DualPrimal.unbounded_price
+#print axioms DualPrimal.optimal_twin_value
 #print axioms DualPrimal.spectral_obstruction
-
+#print axioms DualPrimal.half_cost
+#print axioms DualPrimal.half_bound
+#print axioms DualPrimal.half_spectrum
+#print axioms DualPrimal.twin_comparable
+#print axioms DualPrimal.guarantee_on_twins
+#print axioms DualPrimal.forced_half
 #print axioms DualPrimal.minimax_completions
+#print axioms DualPrimal.faceAverage_joint
+#print axioms DualPrimal.residual_face
+#print axioms DualPrimal.faceAverage_criterion
+#print axioms DualPrimal.compare_face_cost
+#print axioms DualPrimal.scalar_from_matrix
 #print axioms DualPrimal.deluxe_identity
+#print axioms DualPrimal.deluxe_stable
 #print axioms DualPrimal.stable_peak
+#print axioms DualPrimal.face_unit
+#print axioms DualPrimal.face_peak
+#print axioms DualPrimal.face_top_stable
 #print axioms DualPrimal.deluxe_minimum
 #print axioms DualPrimal.scalar_to_matrix_ratio
+#print axioms DualPrimal.scalar_as_face
+#print axioms DualPrimal.price_envelope
 #print axioms DualPrimal.half_against_matrix
+#print axioms DualPrimal.against_scalars
 #print axioms DualPrimal.minimax_matrices
+#print axioms DualPrimal.twin_equal_value
 #print axioms DualPrimal.twin_deluxe
 #print axioms DualPrimal.twin_common_deluxe
-
+#print axioms DualPrimal.residual_floor
+#print axioms DualPrimal.residual_minimum
 #print axioms DualPrimal.proportional_spectra
+#print axioms DualPrimal.deluxe_mass
+#print axioms DualPrimal.reciprocal_cost
 #print axioms DualPrimal.reciprocal_spectrum
+#print axioms DualPrimal.crossed_deluxe
+#print axioms DualPrimal.crossed_reciprocal
 #print axioms DualPrimal.completion_invariant
+#print axioms DualPrimal.pivot_pos
+#print axioms DualPrimal.reduced_pos
+#print axioms DualPrimal.link_solution
+#print axioms DualPrimal.parallel_work
+#print axioms DualPrimal.link_mass_pos
+#print axioms DualPrimal.link_parallel
+#print axioms DualPrimal.height_pos
+#print axioms DualPrimal.link_gain
+#print axioms DualPrimal.link_blocks
 #print axioms DualPrimal.fixed_observation
+#print axioms DualPrimal.link_denominator
+#print axioms DualPrimal.link_numerator
+#print axioms DualPrimal.link_criterion
 #print axioms DualPrimal.link_spectrum
+#print axioms DualPrimal.half_peak
 #print axioms DualPrimal.link_deluxe
+#print axioms DualPrimal.equal_link_minimum
 #print axioms DualPrimal.equal_link_gap
 #print axioms DualPrimal.middle_example
+#print axioms DualPrimal.cost_difference
+#print axioms DualPrimal.isolated_cost
+#print axioms DualPrimal.isolated_min
+#print axioms DualPrimal.imbalance_pos
+#print axioms DualPrimal.crossing_data
+#print axioms DualPrimal.crossing_min
+#print axioms DualPrimal.reflect_peak
 #print axioms DualPrimal.unique_link_choice
 #print axioms DualPrimal.optimal_links
-
 #print axioms DualPrimal.parts_definite
+#print axioms DualPrimal.jointMin_pos
+#print axioms DualPrimal.jointMin_split
 #print axioms DualPrimal.jointMin_least
+#print axioms DualPrimal.diagCost_formula
+#print axioms DualPrimal.all_active
+#print axioms DualPrimal.mix_identity
+#print axioms DualPrimal.mix_lower
 #print axioms DualPrimal.fixed_pair_minimum
+#print axioms DualPrimal.tailor_pair
 #print axioms DualPrimal.single_test_maximum
 #print axioms DualPrimal.two_weight_gap
-
 #print axioms DualPrimal.window_order
 #print axioms DualPrimal.window_mono
 #print axioms DualPrimal.fixed_window_mono
@@ -9755,7 +19218,6 @@ run_cmd do
 #print axioms DualPrimal.soft_residual
 #print axioms DualPrimal.filter_identity
 #print axioms DualPrimal.fixed_active_iff
-
 #print axioms DualPrimal.small_ratio_bounds
 #print axioms DualPrimal.scaled_range
 #print axioms DualPrimal.finite_peak_root
@@ -9772,7 +19234,6 @@ run_cmd do
 #print axioms DualPrimal.displacement_remainder
 #print axioms DualPrimal.scaled_shift_above
 #print axioms DualPrimal.second_shift_limit
-
 #print axioms DualPrimal.phase_den_pos
 #print axioms DualPrimal.switch_strict
 #print axioms DualPrimal.first_small
@@ -9947,7 +19408,6 @@ run_cmd do
 #print axioms DualPrimal.growth_curvature_sharp
 #print axioms DualPrimal.growth_curvature_example
 #print axioms DualPrimal.growth_curvature_anchor
-
 #print axioms DualPrimal.reference_curvature_test
 #print axioms DualPrimal.reference_curvature_component
 #print axioms DualPrimal.reference_curvature_lower
@@ -9980,3 +19440,548 @@ run_cmd do
 #print axioms DualPrimal.trace_fewer
 #print axioms DualPrimal.trace_full
 #print axioms DualPrimal.trace_two_blocks
+#print axioms DualPrimal.moment_action
+#print axioms DualPrimal.moment_inner
+#print axioms DualPrimal.moment_entry_symm
+#print axioms DualPrimal.moment_map_injective
+#print axioms DualPrimal.moment_exists_inverse
+#print axioms DualPrimal.moment_dual_row
+#print axioms DualPrimal.moment_inverse_symm
+#print axioms DualPrimal.moment_inverse_injective
+#print axioms DualPrimal.moment_inverse_diag
+#print axioms DualPrimal.moment_trace_pos
+#print axioms DualPrimal.moment_loss_nonneg
+#print axioms DualPrimal.moment_singular
+#print axioms DualPrimal.moment_fit_admissible
+#print axioms DualPrimal.moment_loss_rows
+#print axioms DualPrimal.moment_scaled_row
+#print axioms DualPrimal.moment_scaled_expansion
+#print axioms DualPrimal.moment_scaled_gap
+#print axioms DualPrimal.moment_scaled_minimum
+#print axioms DualPrimal.moment_minimum
+#print axioms DualPrimal.moment_gap
+#print axioms DualPrimal.moment_zero_iff
+#print axioms DualPrimal.moment_unique
+#print axioms DualPrimal.moment_map_eye
+#print axioms DualPrimal.moment_optimal_iff
+#print axioms DualPrimal.attenuation_entry
+#print axioms DualPrimal.attenuation_map
+#print axioms DualPrimal.attenuation_dual
+#print axioms DualPrimal.attenuation_sum_leverage
+#print axioms DualPrimal.attenuation_sum_dual
+#print axioms DualPrimal.attenuation_leverage_eq
+#print axioms DualPrimal.attenuation_leverage
+#print axioms DualPrimal.attenuation_trace
+#print axioms DualPrimal.attenuation_trace_pos
+#print axioms DualPrimal.attenuation_equation
+#print axioms DualPrimal.attenuation_value
+#print axioms DualPrimal.attenuation_singular
+#print axioms DualPrimal.attenuation_injective
+#print axioms DualPrimal.attenuation_criterion
+#print axioms DualPrimal.attenuation_budget
+#print axioms DualPrimal.attenuation_cost
+#print axioms DualPrimal.attenuation_no_reserve
+#print axioms DualPrimal.probe_square
+#print axioms DualPrimal.probe_gap_row
+#print axioms DualPrimal.probe_gap_identity
+#print axioms DualPrimal.probe_gap_nonneg
+#print axioms DualPrimal.probe_stability
+#print axioms DualPrimal.probe_bound
+#print axioms DualPrimal.probe_matching
+#print axioms DualPrimal.probe_uniform_bound
+#print axioms DualPrimal.frame_identity_inverse
+#print axioms DualPrimal.frame_unit_orthogonal
+#print axioms DualPrimal.reserve_sum
+#print axioms DualPrimal.reserve_pos
+#print axioms DualPrimal.reserve_cost
+#print axioms DualPrimal.reserve_balance
+#print axioms DualPrimal.level_mass
+#print axioms DualPrimal.level_unit
+#print axioms DualPrimal.level_separation
+#print axioms DualPrimal.level_spans
+#print axioms DualPrimal.level_action
+#print axioms DualPrimal.level_dual
+#print axioms DualPrimal.level_statistics
+#print axioms DualPrimal.reserve_short
+#print axioms DualPrimal.reserve_above_one
+#print axioms DualPrimal.reserve_zero_gap
+#print axioms DualPrimal.reserve_stationary
+#print axioms DualPrimal.reserve_mass_relations
+#print axioms DualPrimal.reserve_leverage
+#print axioms DualPrimal.reserve_unique_masses
+#print axioms DualPrimal.reserve_all_designs
+#print axioms DualPrimal.level_attains
+#print axioms DualPrimal.sample_pair
+#print axioms DualPrimal.sample_loss
+#print axioms DualPrimal.floor_basic
+#print axioms DualPrimal.floor_total_pos
+#print axioms DualPrimal.floor_direction_spans
+#print axioms DualPrimal.floor_cauchy
+#print axioms DualPrimal.floor_probe_necessary
+#print axioms DualPrimal.floor_square
+#print axioms DualPrimal.floor_support
+#print axioms DualPrimal.floor_support_total
+#print axioms DualPrimal.floor_budget
+#print axioms DualPrimal.floor_stability
+#print axioms DualPrimal.floor_bound
+#print axioms DualPrimal.floor_unique_masses
+#print axioms DualPrimal.floor_short
+#print axioms DualPrimal.frame_interior_iff
+#print axioms DualPrimal.frame_binary_count
+#print axioms DualPrimal.frame_binary
+#print axioms DualPrimal.frame_fractional_pair
+#print axioms DualPrimal.frame_pair_sum
+#print axioms DualPrimal.frame_boundary_values
+#print axioms DualPrimal.frame_mix_coefficients
+#print axioms DualPrimal.frame_boundary_orthogonal
+#print axioms DualPrimal.frame_mix_mass
+#print axioms DualPrimal.frame_mix_preserves
+#print axioms DualPrimal.frame_boundary_shrink
+#print axioms DualPrimal.frame_mix_restore
+#print axioms DualPrimal.frame_realization
+#print axioms DualPrimal.design_quad_admissible
+#print axioms DualPrimal.design_quad_sum
+#print axioms DualPrimal.design_quad_budget
+#print axioms DualPrimal.design_quad_profile
+#print axioms DualPrimal.design_quad_level
+#print axioms DualPrimal.design_quad_active
+#print axioms DualPrimal.design_quad_lower
+#print axioms DualPrimal.design_quad_plateau
+#print axioms DualPrimal.design_quad_upper
+#print axioms DualPrimal.design_quad_masses
+#print axioms DualPrimal.design_quad_active_masses
+#print axioms DualPrimal.design_quad_plateau_masses
+#print axioms DualPrimal.spread_vertex
+#print axioms DualPrimal.spread_loss
+#print axioms DualPrimal.spread_vertex_loss
+#print axioms DualPrimal.spread_affine
+#print axioms DualPrimal.spread_protects_iff
+#print axioms DualPrimal.spread_values
+#print axioms DualPrimal.floor_frame_dot
+#print axioms DualPrimal.floor_frame_diag
+#print axioms DualPrimal.floor_frame_weight
+#print axioms DualPrimal.floor_frame_pair
+#print axioms DualPrimal.floor_frame_remainder
+#print axioms DualPrimal.floor_frame_scale
+#print axioms DualPrimal.floor_frame_mass
+#print axioms DualPrimal.floor_frame_sample
+#print axioms DualPrimal.floor_frame_power
+#print axioms DualPrimal.floor_frame_gap
+#print axioms DualPrimal.floor_frame_safe
+#print axioms DualPrimal.floor_frame_equal
+#print axioms DualPrimal.floor_attains
+#print axioms DualPrimal.floor_plane_term
+#print axioms DualPrimal.floor_plane_low
+#print axioms DualPrimal.floor_plane_high
+#print axioms DualPrimal.floor_quad_profile
+#print axioms DualPrimal.floor_plane_low_masses
+#print axioms DualPrimal.floor_plane_high_masses
+#print axioms DualPrimal.floor_quad_masses
+#print axioms DualPrimal.floor_plane_trace_active_mass
+#print axioms DualPrimal.floor_plane_trace_plateau_mass
+#print axioms DualPrimal.floor_plane_middle_difference
+#print axioms DualPrimal.floor_plane_plateau_difference
+#print axioms DualPrimal.floor_plane_mass_switch
+#print axioms DualPrimal.floor_plane_examples
+#print axioms DualPrimal.plane_axes_mass
+#print axioms DualPrimal.plane_axes_inverse
+#print axioms DualPrimal.plane_axes_statistics
+#print axioms DualPrimal.plane_axes_reserve
+#print axioms DualPrimal.plane_axes_protects
+#print axioms DualPrimal.plane_axes_tail
+#print axioms DualPrimal.plane_axes_trace_iff
+#print axioms DualPrimal.plane_axes_samples
+#print axioms DualPrimal.plane_axes_power
+#print axioms DualPrimal.plane_axes_safe
+#print axioms DualPrimal.plane_axes_floor_iff
+#print axioms DualPrimal.reserve_leverage_level
+#print axioms DualPrimal.reserve_cost_level
+#print axioms DualPrimal.reserve_common_levels
+#print axioms DualPrimal.design_plane_live
+#print axioms DualPrimal.design_plane_low
+#print axioms DualPrimal.design_plane_split
+#print axioms DualPrimal.design_plane_middle
+#print axioms DualPrimal.design_plane_high
+#print axioms DualPrimal.design_plane_den_pos
+#print axioms DualPrimal.design_plane_ceiling_gap
+#print axioms DualPrimal.design_plane_plateau_gap
+#print axioms DualPrimal.design_plane_tight_gap
+#print axioms DualPrimal.design_plane_strict_ceiling
+#print axioms DualPrimal.design_plane_strict_plateau
+#print axioms DualPrimal.design_plane_strict_tight
+#print axioms DualPrimal.design_plane_endpoints
+#print axioms DualPrimal.design_plane_plateau_margin
+#print axioms DualPrimal.design_four_den_pos
+#print axioms DualPrimal.design_four_fraction
+#print axioms DualPrimal.design_four_plateau_gap
+#print axioms DualPrimal.design_four_tight_gap
+#print axioms DualPrimal.design_four_strict_plateau
+#print axioms DualPrimal.design_four_strict_tight
+#print axioms DualPrimal.design_four_endpoints
+#print axioms DualPrimal.design_four_plateau_margin
+#print axioms DualPrimal.design_contact
+#print axioms DualPrimal.design_plane_ceiling_contact
+#print axioms DualPrimal.design_plane_plateau_contact
+#print axioms DualPrimal.design_four_plateau_contact
+#print axioms DualPrimal.tight_inverse
+#print axioms DualPrimal.tight_statistics
+#print axioms DualPrimal.tight_value_test
+#print axioms DualPrimal.tight_realization
+#print axioms DualPrimal.tight_bottleneck
+#print axioms DualPrimal.tight_optimum
+#print axioms DualPrimal.tight_solution
+#print axioms DualPrimal.design_plane_tight_low
+#print axioms DualPrimal.design_plane_tight
+#print axioms DualPrimal.design_four_tight
+#print axioms DualPrimal.reaction_floor_rows
+#print axioms DualPrimal.reaction_floor_square
+#print axioms DualPrimal.reaction_floor_sum
+#print axioms DualPrimal.reaction_floor_vector_iff
+#print axioms DualPrimal.reaction_floor_rectangular
+#print axioms DualPrimal.reaction_floor_iff
+#print axioms DualPrimal.reaction_floor_spread_iff
+#print axioms DualPrimal.reaction_floor_spread_rectangular
+#print axioms DualPrimal.reaction_floor_cauchy
+#print axioms DualPrimal.reaction_floor_action
+#print axioms DualPrimal.reaction_floor_sub
+#print axioms DualPrimal.reaction_floor_response
+#print axioms DualPrimal.reaction_floor_response_iff
+#print axioms DualPrimal.reserve_optimum
+#print axioms DualPrimal.reserve_solution
+#print axioms DualPrimal.design_plane_exact
+#print axioms DualPrimal.design_quad_exact
+#print axioms DualPrimal.floor_optimum
+#print axioms DualPrimal.floor_solution
+#print axioms DualPrimal.common_design_iff
+#print axioms DualPrimal.common_levels_optima
+#print axioms DualPrimal.floor_plane_exact
+#print axioms DualPrimal.floor_quad_exact
+#print axioms DualPrimal.frontier_square
+#print axioms DualPrimal.frontier_head_limit
+#print axioms DualPrimal.frontier_tail_limit
+#print axioms DualPrimal.frontier_support_left
+#print axioms DualPrimal.frontier_support_right
+#print axioms DualPrimal.frontier_direction
+#print axioms DualPrimal.frontier_tail
+#print axioms DualPrimal.frontier_upper
+#print axioms DualPrimal.frontier_exact
+#print axioms DualPrimal.frontier_allocation
+#print axioms DualPrimal.frontier_branch
+#print axioms DualPrimal.frontier_start
+#print axioms DualPrimal.frontier_end
+#print axioms DualPrimal.frontier_empty
+#print axioms DualPrimal.frontier_limits
+#print axioms DualPrimal.frontier_clamp
+#print axioms DualPrimal.frontier_constrained
+#print axioms DualPrimal.frontier_end_witness
+#print axioms DualPrimal.plane_axes_first
+#print axioms DualPrimal.frontier_same_mass
+#print axioms DualPrimal.frontier_coincidence
+#print axioms DualPrimal.frontier_cost
+#print axioms DualPrimal.frontier_examples
+#print axioms DualPrimal.balance_exchange
+#print axioms DualPrimal.balance_redistribute
+#print axioms DualPrimal.balance_exists
+#print axioms DualPrimal.mix_total
+#print axioms DualPrimal.mix_moment_bound
+#print axioms DualPrimal.mix_admissible
+#print axioms DualPrimal.pool_exists
+#print axioms DualPrimal.scale_sample
+#print axioms DualPrimal.scale_mass
+#print axioms DualPrimal.scale_spans
+#print axioms DualPrimal.scale_orthogonal
+#print axioms DualPrimal.scale_action
+#print axioms DualPrimal.scale_dual
+#print axioms DualPrimal.scale_statistics
+#print axioms DualPrimal.scale_monotone
+#print axioms DualPrimal.scale_safe
+#print axioms DualPrimal.scale_protects
+#print axioms DualPrimal.scale_sufficient
+#print axioms DualPrimal.joint_row
+#print axioms DualPrimal.joint_rescale
+#print axioms DualPrimal.joint_necessary
+#print axioms DualPrimal.joint_profile_iff
+#print axioms DualPrimal.scalar_support_row
+#print axioms DualPrimal.scalar_certificate_bound
+#print axioms DualPrimal.scalar_certificate_gap
+#print axioms DualPrimal.scalar_certificate_minimal
+#print axioms DualPrimal.scalar_certificate_unique
+#print axioms DualPrimal.scalar_fill
+#print axioms DualPrimal.scalar_cap_order
+#print axioms DualPrimal.scalar_clip_row
+#print axioms DualPrimal.scalar_certificate_clip
+#print axioms DualPrimal.joint_weight_pos
+#print axioms DualPrimal.joint_weight_pool
+#print axioms DualPrimal.joint_weight_floor
+#print axioms DualPrimal.joint_weight_price
+#print axioms DualPrimal.joint_to_scalar
+#print axioms DualPrimal.joint_price_pos
+#print axioms DualPrimal.joint_clip_row
+#print axioms DualPrimal.joint_clip_cost
+#print axioms DualPrimal.joint_clip_exists
+#print axioms DualPrimal.joint_from_clip
+#print axioms DualPrimal.joint_scalar_iff
+#print axioms DualPrimal.joint_one_parameter
+#print axioms DualPrimal.joint_of_minimum
+#print axioms DualPrimal.joint_certificate
+#print axioms DualPrimal.limit_monotone
+#print axioms DualPrimal.limit_strict
+#print axioms DualPrimal.limit_root
+#print axioms DualPrimal.limit_continuous
+#print axioms DualPrimal.limit_selection
+#print axioms DualPrimal.triple_support_of_bounds
+#print axioms DualPrimal.triple_tied
+#print axioms DualPrimal.triple_single
+#print axioms DualPrimal.triple_live
+#print axioms DualPrimal.triple_level
+#print axioms DualPrimal.triple_direction
+#print axioms DualPrimal.triple_empty
+#print axioms DualPrimal.triple_base_support
+#print axioms DualPrimal.triple_shared_support
+#print axioms DualPrimal.triple_free_support
+#print axioms DualPrimal.triple_floor_support
+#print axioms DualPrimal.triple_optimum
+#print axioms DualPrimal.triple_base
+#print axioms DualPrimal.triple_shared
+#print axioms DualPrimal.triple_free
+#print axioms DualPrimal.triple_floor
+#print axioms DualPrimal.triple_frontier
+#print axioms DualPrimal.triple_above
+#print axioms DualPrimal.triple_contact
+#print axioms DualPrimal.triple_multiplier_growth
+#print axioms DualPrimal.triple_multiplier_endpoints
+#print axioms DualPrimal.triple_scenarios
+#print axioms DualPrimal.capacity_cancel
+#print axioms DualPrimal.capacity_continuous
+#print axioms DualPrimal.capacity_selection
+#print axioms DualPrimal.strict_capacity_open
+#print axioms DualPrimal.weak_capacity_open
+#print axioms DualPrimal.weak_capacity_zero
+#print axioms DualPrimal.capacity_large_parameter
+#print axioms DualPrimal.strict_capacity_large
+#print axioms DualPrimal.capacity_meet
+#print axioms DualPrimal.scalar_crossing
+#print axioms DualPrimal.capacity_no_domination
+#print axioms DualPrimal.capacity_levels_order
+#print axioms DualPrimal.capacity_sums_monotone
+#print axioms DualPrimal.capacity_step
+#print axioms DualPrimal.capacity_geometric
+#print axioms DualPrimal.capacity_midpoint
+#print axioms DualPrimal.capacity_start
+#print axioms DualPrimal.scalar_bisection
+#print axioms DualPrimal.tied_weight_pos
+#print axioms DualPrimal.tied_floor_cost
+#print axioms DualPrimal.tied_allocation
+#print axioms DualPrimal.tied_level
+#print axioms DualPrimal.tied_capacity_sums
+#print axioms DualPrimal.tied_interval_lower
+#print axioms DualPrimal.tied_crossing_interval
+#print axioms DualPrimal.tied_certificate
+#print axioms DualPrimal.tied_nonunique
+#print axioms DualPrimal.tied_optimum
+#print axioms DualPrimal.joint_ceiling_support
+#print axioms DualPrimal.joint_ceiling_sum
+#print axioms DualPrimal.joint_infeasible
+#print axioms DualPrimal.joint_support
+#print axioms DualPrimal.joint_row_equality
+#print axioms DualPrimal.joint_scale_bound
+#print axioms DualPrimal.joint_defect_square
+#print axioms DualPrimal.joint_defect_zero
+#print axioms DualPrimal.joint_pullback
+#print axioms DualPrimal.joint_no_excess
+#print axioms DualPrimal.joint_rigidity
+#print axioms DualPrimal.joint_scalar_pooled
+#print axioms DualPrimal.joint_factor
+#print axioms DualPrimal.joint_all_designs
+#print axioms DualPrimal.price_nonneg
+#print axioms DualPrimal.price_weighted
+#print axioms DualPrimal.price_exact
+#print axioms DualPrimal.floor_price_identity
+#print axioms DualPrimal.price_ceiling
+#print axioms DualPrimal.price_square
+#print axioms DualPrimal.price_line
+#print axioms DualPrimal.joint_tangent
+#print axioms DualPrimal.joint_concavity
+#print axioms DualPrimal.joint_concave
+#print axioms DualPrimal.threshold_level_pos
+#print axioms DualPrimal.threshold_ratio_order
+#print axioms DualPrimal.threshold_capacity
+#print axioms DualPrimal.threshold_component
+#print axioms DualPrimal.threshold_continuous
+#print axioms DualPrimal.threshold_monotone
+#print axioms DualPrimal.threshold_gap
+#print axioms DualPrimal.threshold_large
+#print axioms DualPrimal.threshold_pair
+#print axioms DualPrimal.threshold_row
+#print axioms DualPrimal.threshold_unit
+#print axioms DualPrimal.threshold_support
+#print axioms DualPrimal.corner_level_strict
+#print axioms DualPrimal.corner_is_interior
+#print axioms DualPrimal.corner_two_lines
+#print axioms DualPrimal.joint_corner_criterion
+#print axioms DualPrimal.many_capacity
+#print axioms DualPrimal.many_ratio
+#print axioms DualPrimal.many_square_profile
+#print axioms DualPrimal.many_weights_bound
+#print axioms DualPrimal.many_weights_strict
+#print axioms DualPrimal.many_nonmaximal
+#print axioms DualPrimal.many_enumerate
+#print axioms DualPrimal.many_large_corner
+#print axioms DualPrimal.many_square_corners
+#print axioms DualPrimal.many_ramp
+#print axioms DualPrimal.many_ramp_sum
+#print axioms DualPrimal.many_term
+#print axioms DualPrimal.many_level_formula
+#print axioms DualPrimal.many_explicit
+#print axioms DualPrimal.many_unbounded
+#print axioms DualPrimal.threshold_free
+#print axioms DualPrimal.threshold_exchange
+#print axioms DualPrimal.threshold_location
+#print axioms DualPrimal.threshold_profile
+#print axioms DualPrimal.threshold_free_capacity
+#print axioms DualPrimal.threshold_band
+#print axioms DualPrimal.threshold_necessary
+#print axioms DualPrimal.threshold_iff
+#print axioms DualPrimal.threshold_minimum
+#print axioms DualPrimal.threshold_tail_positive
+#print axioms DualPrimal.threshold_expansion
+#print axioms DualPrimal.threshold_finite
+#print axioms DualPrimal.threshold_nested
+#print axioms DualPrimal.threshold_decreasing
+#print axioms DualPrimal.threshold_terminal
+#print axioms DualPrimal.price_perspective
+#print axioms DualPrimal.price_approach
+#print axioms DualPrimal.price_approach_div
+#print axioms DualPrimal.price_difference
+#print axioms DualPrimal.price_variation
+#print axioms DualPrimal.mem_corner_keys
+#print axioms DualPrimal.corner_saturated
+#print axioms DualPrimal.corner_keys_card
+#print axioms DualPrimal.corner_levels_card
+#print axioms DualPrimal.joint_corner_count
+#print axioms DualPrimal.joint_corner_ncard
+#print axioms DualPrimal.many_corner_lower
+#print axioms DualPrimal.many_corner_ncard
+#print axioms DualPrimal.velocity_coordinate
+#print axioms DualPrimal.velocity_bound
+#print axioms DualPrimal.velocity_clip
+#print axioms DualPrimal.velocity_sum
+#print axioms DualPrimal.velocity_capacity_identity
+#print axioms DualPrimal.velocity_weak
+#print axioms DualPrimal.velocity_strict
+#print axioms DualPrimal.price_variation_certificate
+#print axioms DualPrimal.tangent_certificate
+#print axioms DualPrimal.tangent_price_injective
+#print axioms DualPrimal.joint_corner_iff
+#print axioms DualPrimal.joint_corner_locations
+#print axioms DualPrimal.joint_corner_bound
+#print axioms DualPrimal.joint_corner_sharp
+#print axioms DualPrimal.joint_corner_dimension
+#print axioms DualPrimal.joint_corner_finite_test
+#print axioms DualPrimal.joint_corner_terminal
+#print axioms DualPrimal.joint_many_iff
+#print axioms DualPrimal.joint_six_levels
+#print axioms DualPrimal.joint_six_ceiling
+#print axioms DualPrimal.branch_mass_pos
+#print axioms DualPrimal.branch_cost_one
+#print axioms DualPrimal.large_level
+#print axioms DualPrimal.branch_weight_sum
+#print axioms DualPrimal.large_row
+#print axioms DualPrimal.large_branch
+#print axioms DualPrimal.large_clip
+#print axioms DualPrimal.large_price
+#print axioms DualPrimal.large_square
+#print axioms DualPrimal.large_six
+#print axioms DualPrimal.redundant_trial_pos
+#print axioms DualPrimal.redundant_step_pos
+#print axioms DualPrimal.redundant_row_bounds
+#print axioms DualPrimal.redundant_row_strict
+#print axioms DualPrimal.redundant_sum
+#print axioms DualPrimal.redundant_profile
+#print axioms DualPrimal.redundant_bound
+#print axioms DualPrimal.redundant_corner
+#print axioms DualPrimal.redundant_explicit
+#print axioms DualPrimal.joint_corner_sharp_redundant
+#print axioms DualPrimal.redundant_term
+#print axioms DualPrimal.redundant_level_formula
+#print axioms DualPrimal.redundant_levels
+#print axioms DualPrimal.redundant_endpoint
+#print axioms DualPrimal.step_triangle
+#print axioms DualPrimal.step_forward
+#print axioms DualPrimal.gain_identity_action
+#print axioms DualPrimal.gain_identity_mass
+#print axioms DualPrimal.gain_identity
+#print axioms DualPrimal.step_rank_action
+#print axioms DualPrimal.step_rank_loss
+#print axioms DualPrimal.step_rank_gain
+#print axioms DualPrimal.step_reverse
+#print axioms DualPrimal.step_bound_iff
+#print axioms DualPrimal.step_geometric
+#print axioms DualPrimal.step_six_iff
+#print axioms DualPrimal.six_parseval
+#print axioms DualPrimal.six_scale_pos
+#print axioms DualPrimal.six_probe_achieves
+#print axioms DualPrimal.six_probe_sample
+#print axioms DualPrimal.six_probe_witness
+#print axioms DualPrimal.step_work_self
+#print axioms DualPrimal.step_work_comm
+#print axioms DualPrimal.step_work_add
+#print axioms DualPrimal.step_work_sub
+#print axioms DualPrimal.step_work_scale
+#print axioms DualPrimal.passive_reaction_iff
+#print axioms DualPrimal.step_polarization
+#print axioms DualPrimal.step_reciprocal_gain
+#print axioms DualPrimal.step_work_corrected
+#print axioms DualPrimal.passive_gain_nonneg
+#print axioms DualPrimal.passive_work_bound
+#print axioms DualPrimal.passive_gain_upper
+#print axioms DualPrimal.passive_rank
+#print axioms DualPrimal.passive_rank_test
+#print axioms DualPrimal.passive_sample_bound
+#print axioms DualPrimal.passive_floor_failure
+#print axioms DualPrimal.passive_gain_lower
+#print axioms DualPrimal.passive_minimax
+#print axioms DualPrimal.passive_design_iff
+#print axioms DualPrimal.passive_six_minimax
+#print axioms DualPrimal.passive_six_formula
+#print axioms DualPrimal.passive_rank_path
+#print axioms DualPrimal.passive_six_zero
+#print axioms DualPrimal.passive_six_contraction
+#print axioms DualPrimal.passive_six_radius
+#print axioms DualPrimal.passive_six_design
+#print axioms DualPrimal.passive_trace_reduction
+#print axioms DualPrimal.passive_trace_early
+#print axioms DualPrimal.passive_trace_ceiling
+#print axioms DualPrimal.passive_trace_outside
+#print axioms DualPrimal.passive_trace_top
+#print axioms DualPrimal.passive_trace_jump
+#print axioms DualPrimal.passive_trace_discontinuous
+#print axioms DualPrimal.passive_trace_exists
+#print axioms DualPrimal.passive_plateau
+#print axioms DualPrimal.passive_support_restrict
+#print axioms DualPrimal.passive_support_extend
+#print axioms DualPrimal.passive_corner_transfer
+#print axioms DualPrimal.passive_five_corners
+#print axioms DualPrimal.passive_rate_minimax
+#print axioms DualPrimal.passive_balance
+#print axioms DualPrimal.passive_optimal_relaxation
+#print axioms DualPrimal.passive_relaxed_example
+#print axioms DualPrimal.shear_action
+#print axioms DualPrimal.shear_positive_work
+#print axioms DualPrimal.shear_not_reciprocal
+#print axioms DualPrimal.shear_loss
+#print axioms DualPrimal.shear_counterexample
+#print axioms DualPrimal.nested_fixed_unique
+#print axioms DualPrimal.nested_defect_limit
+#print axioms DualPrimal.nested_limit_iff
+#print axioms DualPrimal.nested_decay_suffices
+#print axioms DualPrimal.nested_separate_iff
+#print axioms DualPrimal.nested_half_maps
+#print axioms DualPrimal.nested_path_exact
+#print axioms DualPrimal.nested_exact_bias
+#print axioms DualPrimal.nested_counterexample
+#print axioms DualPrimal.nested_pair_outer_bound
+#print axioms DualPrimal.nested_pair_inner_bound
+#print axioms DualPrimal.nested_pair_outer
+#print axioms DualPrimal.nested_pair_inner
+#print axioms DualPrimal.nested_pair_iff

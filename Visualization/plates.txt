@@ -1,5 +1,5 @@
 # Proof maps
-docs/figures/proof-graph.png|The path from Schur elimination to history search|The graph contains 218 modules and 3,242 source locations. The dark path traces one chain of dependencies.|Visualization/README.md#reading-the-graph|docs/figures/proof-graph.pdf
+docs/figures/proof-graph.png|The path from Schur elimination to history search|The graph contains 218 modules and 3,787 source locations. The dark path traces one chain of dependencies.|Visualization/README.md#reading-the-graph|docs/figures/proof-graph.pdf
 Visualization/schwarz.svg|Schwarz methods and their dependencies|Large points represent modules. The fine branches group theorem locations by the module that contains them.|Visualization/README.md#counting-the-theorem-points
 Visualization/Website/atlas.svg|Imports in the original core|Each link records an import among the original 51 modules. This view gives the structure of that smaller library.|docs/GRAPH_SPEC.md
 References/Figures/weighted_proof.svg|Weighted Schwarz proof dependencies|The 19 theorems share 21 direct references. Each arrow points from a prerequisite to a proof that uses it.|References/Figures/README.md#a-route-through-the-proofs|References/Figures/weighted_proof.pdf
@@ -107,3 +107,17 @@ References/Interfaces/tilt.svg|Sharp curvature at positive tilt|The ratio approa
 
 # Real matrix approximation
 References/Interfaces/blocktest.svg|How many test vectors are necessary?|The angle is divided by π. In dimension n, the normalized coordinate frame forces unit loss. Fewer vectors allow an exact fit.|References/Interfaces/BlockTests.md|References/Interfaces/scaling.pdf@21
+
+# Probe design under partial loss
+References/Interfaces/retention.svg|Worst fitted loss after attenuation|With one probe weakened, the optimum reaches 36/49 in two dimensions and 400/529 in four dimensions.|References/Interfaces/ProbeDesign.md|References/Interfaces/scaling.pdf@22
+References/Interfaces/allocation.svg|Energy allocation among probes|The first probe takes half the energy at 16/7 in the plane. Its share drops to 3/7 as the parameter reaches 19/7.|References/Interfaces/ProbeDesign.md|References/Interfaces/scaling.pdf@23
+References/Interfaces/direction.svg|The weakest displacement direction|At a first parameter of 3, the E design improves the weakest squared gain by 6.78% at a cost of 0.339% in the A score.|References/Interfaces/ProbeDesign.md|References/Interfaces/scaling.pdf@24
+References/Interfaces/frontier.svg|Planar Pareto frontiers|The vertical scale gives the percentage loss in the A score. For first parameters 3 and 5 the gains are 6.78% and 2.75%.|References/Interfaces/ProbeDesign.md|References/Interfaces/scaling.pdf@25
+
+# Directional bounds and solver gain
+References/Interfaces/switches.svg|Three unequal losses|Two scenarios tie through the second transition. The third alone determines the worst score at larger gains.|References/Interfaces/Corners.md|References/Interfaces/scaling.pdf@26
+References/Interfaces/corners.svg|Five corners in six dimensions|The score loses 0.25004%. Slope ticks use square-root spacing. Open circles and filled squares give left and right limits.|References/Interfaces/Corners.md|References/Interfaces/scaling.pdf@27
+References/Interfaces/step.svg|Sharp gain of a linear interface step|The bound reaches one at 0.1557. The logarithmic axis tracks relative error over twelve updates.|References/Interfaces/LinearStep.md|References/Interfaces/scaling.pdf@28
+References/Interfaces/passive.svg|Positive semidefinite reactions|The gain stays at 0.75 from level 1 to 5. Unit gain occurs at level 6, compared with 2 for unrestricted reactions.|References/Interfaces/LinearStep.md#positive-semidefinite-reactions|References/Interfaces/scaling.pdf@29
+References/Interfaces/allowance.svg|Trace loss at minimum gain|At an allowance of 0.04 the loss drops from 0.25004% to zero. The first of five corners is at 264/265.|References/Interfaces/LinearStep.md#optimal-trace-score-at-the-minimax-gain|References/Interfaces/scaling.pdf@30
+References/Interfaces/nested.svg|Cancellation in nested iterations|An inner error of 1 and an outer error of 0.5 cancel at every step. The absolute error bound remains positive.|References/Interfaces/NestedErrors.md|References/Interfaces/scaling.pdf@31

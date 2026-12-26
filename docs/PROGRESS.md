@@ -1,5 +1,17 @@
 # Lean-DDM research log
 
+## 2026-12-26 · Loss of a displacement test and the interface error
+
+For a fixed total probe energy, [partial attenuation](../References/Interfaces/ProbeDesign.md) leads to two criteria. One measures the least squared loss of a symmetric trace-constrained fit. The other measures the least squared response to a unit displacement. The formal reduction optimizes the former at any feasible lower bound on the latter and identifies all optimal designs. Two clipping levels and a floor determine the scales. An interval of multipliers can describe one optimal allocation.
+
+The [finite test](../References/Interfaces/Corners.md#the-finite-test) locates every interior corner. The sharp upper bound is the dimension minus one, independent of the number of probes. Three smooth changes of formula and five corners in six dimensions give contrasting examples. The [linear step](../References/Interfaces/LinearStep.md) makes the directional criterion necessary and sufficient for a uniform matrix bound, with an explicit rank-one discrepancy attaining equality.
+
+For symmetric positive semidefinite trial reactions, [endpoint tests](../References/Interfaces/LinearStep.md#positive-semidefinite-reactions) give the minimax gain. At fixed relaxation the best trace score among minimizers [jumps at the first threshold](../References/Interfaces/LinearStep.md#optimal-trace-score-at-the-minimax-gain). A strictly positive nonsymmetric example violates the plateau bound. In a [nested reaction solve](../References/Interfaces/NestedErrors.md) a signed cancellation disproves a pointwise necessity implication in Birken’s preprint v2. Opposite outer errors in two convergent trajectories restore necessity under a uniform inverse estimate.
+
+The [interface file](../References/Interfaces/Proofs.md) adds 545 named theorems for a total of 1,200. The strict Lean run reports the axioms of every named theorem. The kernel replay and the body export give 2,331 direct references between named theorems. The [71 reading routes](Foundations.md) include 16 new paths. [Source comparisons](../References/Interfaces/ScalingSources.md#probe-design-under-partial-loss) separate these calculations from frame erasure, resource allocation, sensitivity analysis, Richardson balancing and inexact iterations. [Interface pages 22–31](../References/Interfaces/scaling.pdf?raw=1) correspond to plates 93–102 of the book. The linear reaction examples use analytic matrices.
+
+A further question is how much of the scalar endpoint calculation survives with noncommuting positive definite stiffness matrices. A second question concerns perturbations that change the load as well as the interface operator. Both alter the present hypotheses.
+
 ## 2026-12-26 · Sharp curvature and the number of simultaneous tests
 
 The [reference stiffness](../References/Interfaces/Phases.md#sharp-curvature-at-the-reference-stiffness) gives positive tilt. A moving test direction improves the lower bound for the quadratic coefficient from $7/69$ to $5075/36501$ when $h>1/8$. A tangent ray rules out any larger coefficient with the linear term held at $7/23$. Equality in the new estimate occurs only at zero displacement.

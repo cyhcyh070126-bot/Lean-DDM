@@ -1,4 +1,4 @@
-"""Audit the scalar BDDC plates, experiment rows, source editions and page markers."""
+"""Audit the interface plates, experiment rows, source editions and page markers."""
 import argparse
 import csv
 from fractions import Fraction as Q
@@ -9,7 +9,7 @@ import unicodedata
 from xml.etree import ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
-PANELS = ["envelope", "patches", "saddle", "conductance", "blocks", "price", "deluxe", "links", "gap", "bounded", "excess", "layer", "finite", "phase", "primal", "fan", "mixed", "sharp", "contact", "tilt", "blocktest"]
+PANELS = ["envelope", "patches", "saddle", "conductance", "blocks", "price", "deluxe", "links", "gap", "bounded", "excess", "layer", "finite", "phase", "primal", "fan", "mixed", "sharp", "contact", "tilt", "blocktest", "retention", "allocation", "direction", "frontier", "switches", "corners", "step", "passive", "allowance", "nested"]
 
 
 def rows(path):
@@ -30,7 +30,7 @@ def sources(folder=None):
     article = (HERE/"ScalingSources.md").read_text("utf8")
     editions = {}
     abstracts = {r["arxiv_id"]:r for r in rows(HERE.parent/"preprints.csv")}
-    assert len(entries) == 93
+    assert len(entries) == 155
     assert len({(r["url"],r["pdf_page"],r["marker"]) for r in entries}) == len(entries)
     for row in entries:
         url, page, marker = row["url"], int(row["pdf_page"]), row["marker"]
@@ -42,7 +42,7 @@ def sources(folder=None):
             code, v = url.split("/")[-1].split("v")
             assert code == row["document"]
             assert "v"+v in abstracts[code]["cited_versions"].split()
-    assert len(editions) == len(set(editions.values())) == 69
+    assert len(editions) == len(set(editions.values())) == 103
     assert f"The tables identify {len(entries)} passages in {len(editions)} PDF editions." in article
     if folder:
         import pymupdf
@@ -61,6 +61,7 @@ def check_data():
     expected = {"scaling.pdf", "scaling.py", "draw_scaling.py",
                 "corrections.csv", "penalty.csv", "contrast.csv", "parity.csv", "patches.csv", "links.csv", "gap.csv", "bounded.csv", "excess.csv", "layer.csv", "finite.csv",
                 "phase.csv", "primal.csv", "fan.csv", "mixed.csv", "sharp.csv", "contact.csv", "tilt.csv", "blocktest.csv",
+                "attenuation.py", "retention.csv", "direction.csv", "frontier.csv", "switches.csv", "corners.csv", "step.csv", "passive.csv", "allowance.csv", "nested.csv",
                 *(name+".svg" for name in PANELS)}
     manifest = (HERE/"scaling.sha256").read_text("utf8").splitlines()
     assert len(manifest) == len(expected)
@@ -85,7 +86,7 @@ def check_data():
         assert Q(row["informed"]) == p+1
         assert Q(row["ratio"]) == Q((p+1)**2,4*p)
         assert abs(Q(row["equal"]) - (p+1)*Q(row["ratio"])) <= Q(1,10**6)
-    print("Twenty-one vector plates, nineteen tables and both generators checked.")
+    print(f"{len(PANELS)} vector plates, 28 tables and three source files checked.")
 
 
 def check_coordinates():
@@ -839,6 +840,577 @@ def check_coordinates():
                     ((-.475,-.475),(.475,-.475),(.475,.475),(-.475,.475))]
     boxes[37] = [(.52,2.52),(3.48,2.52),(3.48,3.48),(.52,3.48),(.52,2.52)]
     curves(b,(.45,8.55,.45,8.55),boxes,family="patch")
+
+    # The closed forms check every probe separately, independently of the
+    # active set search and the two-by-two inversions in attenuation.py.
+    def probe_sweeps():
+        sweep = rows(HERE/"retention.csv")
+        grid = [(n,Q(j,84)) for n,start in ((2,108),(4,154)) for j in range(start,253)]
+        assert len(sweep) == len(grid) == 244
+        cases = {2:{},4:{}}
+        for (n,x),r in zip(grid,sweep):
+            assert (int(r["dimension"]),Q(r["first_parameter"])) == (n,x)
+            if n == 2:
+                k, p = int(x > Q(16,7)), int(x >= Q(19,7))
+                bound = (x+Q(2,7))/(x+Q(9,7))
+                tight = min(bound,Q(18,25))
+                if not k:
+                    mass = [a/(x+Q(16,7)) for a in (x,Q(9,7),1)]
+                    intact, post = Q(1), [bound]*3
+                else:
+                    z = max(Q(3,7),9/(7*x+2))
+                    mass = [z,9*(1-z)/16,7*(1-z)/16]
+                    t = 1/z+1/(1-z)
+                    intact = 4/t
+                    post = [4/(t+1/(z*(x-1)))] + [4/(t+Q(7,9)/(1-z))]*2
+            else:
+                k, p = 2, int(x >= Q(23,12))
+                bound, tight = (10*x+13)/(10*x+23), Q(44,59)
+                v = 1/min(x-1,Q(11,12))
+                scale = v+Q(6,5)+Q(30,11)
+                a,b,c = v/scale,Q(6,5)/scale,Q(15,11)/scale
+                mass = [a,b,11*c/13,15*c/26,15*c/26]
+                t = 1/a+1/b+2/c
+                intact = 16/t
+                post = [16/(t+1/(a*(x-1))),16/(t+Q(6,5)/b)] + [16/(t+Q(15,11)/c)]*3
+            assert (int(r["oversized"]),int(r["clipped"])) == (k,p)
+            for field,values in (("mass",mass),("post",post)):
+                assert [Q(r[f"{field}{i}"]) for i in range(1,n+2)] == values
+                assert all(r[f"{field}{i}"] == "" for i in range(n+2,6))
+            assert sum(mass) == 1 and 0 < tight <= min(post) <= min(intact,bound)
+            assert [Q(r[f]) for f in ("intact","score","tight","ceiling")] == [
+                intact,min(post),tight,bound]
+            cases[n][x] = (min(post),tight,bound,*mass)
+
+        for n,score_panel,mass_panel in zip((2,4),panels("retention"),panels("allocation"),strict=True):
+            if n == 2:
+                cuts = [Q(16,7),Q(19,7)]
+                limits = (1.97,3.03,.688,.775)
+                scale = (1.235,3.05,.19,.539)
+                scores = [x for x in cases[n] if x >= 2]
+                masses = list(cases[n])
+                offsets, stride = (0,9,0), 18
+            else:
+                cuts = [Q(23,12)]
+                limits = (1.82,2.265,.741,.785)
+                scale = (1.827,2.006,.142,.259)
+                scores = [x for x in cases[n] if x <= Q(9,4)]
+                masses = [x for x in cases[n] if x <= 2]
+                offsets, stride = (1,2,1,1), 4
+
+            def samples(keys,column):
+                return [(float(x),float(cases[n][x][column])) for x in keys]
+
+            distinct = [x for x in scores if n == 4 or x >= cuts[0]]
+            paths = [[(float(x),limits[2]),(float(x),float(cases[n][x][0]))] for x in cuts]
+            paths += [samples(distinct,2),samples(distinct,1),samples(scores,0),samples(cuts,0)]
+            assert len(paths) == len(children(score_panel,"line2d"))
+            curves(score_panel,limits,dict(enumerate(paths)))
+            paths = [[(float(x),y) for y in scale[2:]] for x in cuts]
+            for j,offset in enumerate(offsets,3):
+                points = samples(masses,j)
+                paths.extend([points,points[offset::stride]])
+            assert len(paths) == len(children(mass_panel,"line2d"))
+            curves(mass_panel,scale,dict(enumerate(paths)))
+
+    probe_sweeps()
+
+
+    def direction_sweeps():
+        grid = [(n,Q(j,84)) for n,start in ((2,108),(4,154)) for j in range(start,589)]
+        pairs = rows(HERE/"direction.csv")
+        assert len(pairs) == len(grid) == 916
+        planar = {}
+        for (n,x),r in zip(grid,pairs):
+            assert (int(r["dimension"]),Q(r["first_parameter"])) == (n,x)
+            if n == 2 and x <= Q(16,7):
+                pa = pe = 7*x/(7*x+16)
+                d = (7*x+2)/(2*(7*x+16))
+                ga = [d]*3
+                sa = se = (7*x+2)/(7*x+9)
+            elif n == 2:
+                pa,pe = max(Q(3,7),9/(7*x+2)),9*x/(25*x-16)
+                d = 9*(x-1)/(25*x-16)
+                ga = [pa*(x-1)/x] + [Q(9,16)*(1-pa)]*2
+                sa,se = (36*z*(1-z)/(9+7*z) for z in (pa,pe))
+            else:
+                t = min(x-1,Q(11,12))
+                pa = 55/(55+216*t)
+                b,c = 66*t/(55+216*t),75*t/(55+216*t)
+                ga = [pa*(x-1)/x,5*b/11] + [11*c/26]*3
+                sa = 16/(1/pa+1/b+2/c+15/(11*c))
+                d = 55*(x-1)/(436*x-381)
+                pe = x*d/(x-1)
+                se = 16/(1/pe+(Q(5,11)+Q(22,26)+Q(15,26))/d)
+            for field,values in (("gain_a",ga),("gain_e",[d]*(n+1))):
+                assert [Q(r[f"{field}{i}"]) for i in range(1,n+2)] == values
+                assert all(r[f"{field}{i}"] == "" for i in range(n+2,6))
+            assert [Q(r[f]) for f in ("first_energy_a","first_energy_e","floor_a",
+                                      "floor_e","score_a","score_e")] == [pa,pe,min(ga),d,sa,se]
+            assert 0 < se <= sa and 0 < min(ga) <= d
+            assert (sa == se) == (min(ga) == d) == (n == 2 and (x <= Q(16,7) or x == 4))
+            if n == 2 and x >= Q(16,7):
+                planar[x] = (pa,pe,min(ga),d)
+            if n == 2 and x == 3:
+                assert d/min(ga)-1 == Q(4,59) and 1-se/sa == Q(1,295)
+        for j,(ax,lo,hi) in enumerate(zip(panels("direction"),(.384,.259),(.513,.349),strict=True)):
+            first = [(float(x),float(v[2*j])) for x,v in planar.items()]
+            second = [(float(x),float(v[2*j+1])) for x,v in planar.items()]
+            paths = [[(u,lo),(u,float(max(planar[u][2*j:2*j+2])))] for u in (3,4)]
+            paths += [first,second,[p for p in first if p[0]==3],[p for p in second if p[0]==3],
+                      [p for p in first if p[0] in (16/7,4)]]
+            assert len(paths) == len(children(ax,"line2d"))
+            curves(ax,(2.11,7.15,lo,hi),dict(enumerate(paths)))
+
+    direction_sweeps()
+
+
+    def planar_frontier():
+        data = rows(HERE/"frontier.csv")
+        assert len(data) == 338
+        expected = [(3,Q(27,59),Q(2,7),Q(18,59),Q(1,295),Q(4,59),.283,.308),
+                    (5,Q(45,109),Q(9,28),Q(36,109),Q(1,981),Q(3,109),.320,.332)]
+        for index,(ax,case) in enumerate(zip(panels("frontier"),expected,strict=True)):
+            x,last,start,end,cost,gain,lo,hi = case
+            track = []
+            for j in range(169):
+                t = Q(j,168)
+                p = (1-t)*Q(3,7)+t*last
+                d = (1-t)*start+t*end
+                loss = (7*p-3)**2/(9+7*p)
+                g1,g2 = p*(x-1)/x,9*(1-p)/16
+                assert d == min(g1,g2)
+                row = data[169*index+j]
+                assert [Q(row[f]) for f in ("first_parameter","progress","first_energy",
+                    "gain1","gain2","gain3","floor","score","relative_score_loss",
+                    "relative_floor_gain")] == [x,t,p,g1,g2,g2,d,Q(36,49)*(1-loss),loss,t*gain]
+                track.append((float(d),float(100*loss)))
+            assert loss == cost and end/start-1 == gain
+            left,right = (track[0][0],.415),(track[-1][0],.415)
+            paths = [[track[0],left],[track[-1],right],[left,right],[left],[right],
+                     track,track[:1],track[-1:]]
+            assert len(paths) == len(children(ax,"line2d"))
+            curves(ax,(lo,hi,-.03,.465),dict(enumerate(paths)))
+
+    planar_frontier()
+
+    def switches_frontier():
+        data = rows(HERE/"switches.csv")
+        assert len(data) == 193
+        cuts = [Q(103,300),Q(6,17),Q(15,41),Q(309,829),Q(309,781)]
+        h = [Q(1),Q(91,12),Q(91,9)]
+        track = []
+        for k,row in enumerate(data):
+            j = min(k//48,3)
+            p = cuts[j]+(cuts[j+1]-cuts[j])*Q(k-48*j,48)
+            d = 12*p/103
+            assert Q(row["required_gain"]) == d and Q(row["parameter"]) == p
+            x, gain, score, weight = ([Q(row[f"{key}{i}"]) for i in (1,2,3)]
+                                      for key in ("scale","gain","score","weight"))
+            assert sum(x) == 1 and min(x) > 0
+            assert sum(weight) == 1 and min(weight) >= 0 and weight[0] == 0
+            floors = [d*(1+v) for v in h]
+            T = sum(1/u for u in x)
+            z = [v/u for v,u in zip(h,x)]
+            assert z[0] < z[2] and z[2] == max(z)
+            assert (z[1] == z[2]) == (p <= cuts[2])
+            assert score == [9/(T+v) for v in z]
+            G = (Q(81,289),27*p*(3-7*p)/(84-187*p),81*p*(1-p)/(9+160*p),
+                 108*p*(309-709*p)/(35535-77827*p))[j]
+            assert min(score) == Q(row["trace_score"]) == G
+            for i in range(3):
+                assert x[i] >= floors[i]
+                assert gain[i] == x[i]/(1+h[i])
+                assert weight[i] == 0 or z[i] == max(z)
+                slope = (1+weight[i]*h[i])/x[i]**2
+                assert slope <= 1/x[0]**2
+                assert x[i] == floors[i] or slope == 1/x[0]**2
+            assert [x[i]==floors[i] for i in range(3)] == [k==192,k>=48,k>=144]
+            assert min(gain)==max(d,Q(72,1751))
+            if k <= 48:
+                assert weight[2] == Q(55,91)
+            elif k <= 96:
+                assert weight[2] > Q(data[k-1]["weight3"])
+            if k >= 96:
+                assert weight[2] == 1
+            track.append(tuple(map(float,(d,G,weight[1],weight[2]))))
+        assert min(score) == Q(7416,28897)
+        limits = [(.254,.283),(-.07,1.07)]
+        for i,(ax,(lo,hi)) in enumerate(zip(panels("switches"),limits,strict=True)):
+            paths = [[(track[j][0],lo),(track[j][0],hi)] for j in (48,96,144)]
+            for column in ((1,) if i == 0 else (2,3)):
+                line = [(t[0],t[column]) for t in track]
+                paths.extend([line,[line[j] for j in ((48,96,144,192) if i == 0 else (48,96))]])
+            assert len(paths) == len(children(ax,"line2d"))
+            curves(ax,(.0398,.0463,lo,hi),dict(enumerate(paths)))
+
+    switches_frontier()
+
+
+    def interior_corners():
+        data = rows(HERE/"corners.csv")
+        assert len(data)==246
+        h = list(range(24,30))
+        knots = [Q(8,1325),Q(5,827),Q(13,2148),Q(9,1486),Q(28,4621),Q(1,165)]
+        width = knots[-1]-knots[0]
+        assert width == Q(1,43725)
+        bounds = [knots[0]-Q(2,25)*width]+knots
+        initial = Q(36,sum(h))/(1+sum(Q(1,u) for u in h))
+        tracks, supports = [], []
+        for m in range(6):
+            line = []
+            for k in range(41):
+                row = data[41*m+k]
+                d = (bounds[m]*(40-k)+bounds[m+1]*k)/40
+                z = (d-knots[0])/width
+                assert [Q(row[f]) for f in ("segment","position","required_gain")] == [m,z,d]
+                x,gamma = ([Q(row[key+str(j+1)]) for j in range(6)] for key in ("scale","weight"))
+                y,mu = Q(row["level"]),Q(row["multiplier"])
+                assert min(x)>0 and sum(x)==1 and min(gamma)>=0 and sum(gamma)==1
+                assert y>0 and mu>0
+                t = max(u/a for u,a in zip(h,x))
+                assert y*t==1
+                # Check each normal-cone condition and the associated global support.
+                beta = Q(0)
+                for i,(a,u,g) in enumerate(zip(x,h,gamma)):
+                    floor = d*(1+u)
+                    assert a==max(floor,y*u)
+                    assert a==(floor if i<m else y*u)
+                    assert (g==0 if i<m else g>0)
+                    assert g==0 or u/a==t
+                    lam = mu-(1+g*u)/a**2
+                    assert lam>=0 and (lam==0 or a==floor)
+                    beta += (1+u)*lam
+                price = sum(1/a for a in x)+t
+                F = 36/price
+                assert d*beta==mu-price
+                slope = -36*beta/price**2
+                # Independent quotient rule on each closed branch, including
+                # its one-sided derivatives where neighboring formulas meet.
+                a = sum(Q(1,u+1) for u in h[:m])
+                b = sum(u+1 for u in h[:m])
+                c = (1+sum(Q(1,u) for u in h[m:]))*sum(h[m:])-a*b
+                assert F == 36*d*(1-b*d)/(a+c*d)
+                assert slope == 36*(a*(1-2*b*d)-b*c*d**2)/(a+c*d)**2
+                loss, rate = 100*(1-F/initial),-100*width*slope/initial
+                keys = ("price","score","derivative","relative_loss","loss_slope")
+                assert [Q(row[name]) for name in keys] == [price,F,slope,loss,rate]
+                line.append((z,loss,rate))
+                supports.append((d,F,slope))
+            tracks.append(line)
+        assert len({t[0] for t in supports})==241
+        for d,f,v in supports:
+            assert all(g <= f+v*(e-d) for e,g,_ in supports)
+        left = [line[-1] for line in tracks[:-1]]
+        right = [line[0] for line in tracks[1:]]
+        last_jump = Q(0)
+        for j,(x,y) in enumerate(zip(left,right)):
+            assert x[:2]==y[:2] and x[2]<y[2]
+            i = 41*j+40
+            assert all(data[i]["scale"+str(k)]==data[i+1]["scale"+str(k)] for k in range(1,7))
+            jump = Q(data[i+1]["multiplier"])-Q(data[i]["multiplier"])
+            assert jump>0 and last_jump<y[2]-x[2]
+            last_jump = y[2]-x[2]
+            assert (supports[i][2]-supports[i+1][2] ==
+                    36*jump/(knots[j]*Q(data[i]["price"])**2))
+        assert tracks[-1][-1][1]==Q(2112430,8448437)
+        a,b = panels("corners")
+        paths = [[(float(z),-.015),(float(z),.271)] for z,_,_ in left]
+        paths.append([(float(z),float(loss)) for line in tracks for z,loss,_ in line])
+        paths.append([(float(z),float(loss)) for z,loss,_ in left])
+        assert len(paths)==len(children(a,"line2d"))
+        curves(a,(-.095,1.035,-.015,.271),dict(enumerate(paths)))
+        def point(t):
+            return float(t[0]),sqrt(float(t[2]))
+        paths = [[point(l),point(r)] for l,r in zip(left,right)]
+        paths += [list(map(point,line)) for line in tracks+[left,right]]
+        assert len(paths)==len(children(b,"line2d"))
+        curves(b,(-.095,1.035,-sqrt(.005),sqrt(1.54)),dict(enumerate(paths)))
+
+    interior_corners()
+
+
+    def interface_step():
+        # Interpret each (base, root) pair in Q[sqrt(165)]. Reconstruct the
+        # gain from the reaction and expand the nth power independently.
+        from math import comb
+        data = rows(HERE/"step.csv")
+        assert len(data)==260
+        h = range(24,30)
+        mass = [Q(u+1,165) for u in h]
+        s = [1+Q(1,u) for u in h]
+        assert sum(mass)==1
+        remaining = [[p*(1-1/s[j]) if i==j else p for i,p in enumerate(mass)]
+                     for j in range(6)]
+        assert all(min(row)==Q(1,165) for row in remaining)
+        assert sum(1/(1-1/v) for v in s)==165
+        levels = [(Q(j,100),Q(0)) for j in range(16)]
+        levels += [(Q(0),Q(2,165))]+[(Q(j,100),Q(0)) for j in range(16,19)]
+        profile,history = [],[]
+        for i,(u,v) in enumerate(levels):
+            energy = u**2+165*v**2
+            assert u*v==0
+            # First reaction eigenvalue after subtracting sqrt(165) times
+            # the measured error. The other five eigenvalues remain one.
+            n,r = 1-165*v,-u
+            amplitude2 = (1-n)**2+165*r*r
+            assert (1-n)*r==0
+            assert amplitude2*remaining[0][0]==energy
+            assert all(amplitude2*row[0]==25*energy for row in remaining[1:])
+            p,q = 1-(1+n)/4,-r/4
+            assert p>=0 and q>=0
+            if i==16:
+                assert energy==Q(4,165) and (p,q)==(1,0)
+            elif i<16:
+                assert 165*q*q < (1-p)**2
+            else:
+                assert 165*q*q > (1-p)**2
+            profile.append((float(u)+sqrt(165)*float(v),float(p)+sqrt(165)*float(q)))
+            line = []
+            for k in range(13):
+                terms = [comb(k,j)*p**(k-j)*q**j*165**(j//2) for j in range(k+1)]
+                a,b = sum(terms[::2]),sum(terms[1::2])
+                row = data[13*i+k]
+                fields = ("error_base","error_root","test_energy","reaction_base","reaction_root",
+                          "gain_base","gain_root","update","norm_base","norm_root")
+                assert tuple(row)==fields
+                assert [Q(row[key]) for key in fields]==[u,v,energy,n,r,p,q,k,a,b]
+                line.append((k,float(a)+sqrt(165)*float(b)))
+            history.append(line)
+        assert history[0][-1][1]==1/4096
+        assert all(value==1 for _,value in history[16])
+        assert all(0<y<1 for _,y in history[10][1:])
+        assert all(1<y for _,y in history[18][1:])
+        a,b = panels("step")
+        x = 2/sqrt(165)
+        paths = [[(-.005,1),(x,1),(x,.465)],profile,[(x,1)]]
+        paths += [[profile[j]] for j in (0,10,18)]
+        assert len(paths)==len(children(a,"line2d"))
+        curves(a,(-.005,.186,.465,1.125),dict(enumerate(paths)))
+        tracks = [(0,1),(12,1)]
+        paths = [tracks,history[0],history[10],history[18],[(0,1)]]
+        assert len(paths)==len(children(b,"line2d"))
+        curves(b,(-.35,14.55,1e-4,4),dict(enumerate(paths)),"y")
+        # Markers on the three error curves represent every second iterate.
+        for group in children(b,"line2d")[1:4]:
+            raw = points(group)
+            markers = group.findall(".//{*}use")
+            assert len(markers)==6
+            for mark,(xx,yy) in zip(markers,raw[2::2]):
+                assert abs(float(mark.get("x"))-xx)<.00003
+                assert abs(float(mark.get("y"))-yy)<.00003
+        svg = (HERE/"step.svg").read_text(encoding="utf8")
+        for text in ("Sharp gain bound","Repeated interface updates","Probe error",
+                     "One-step gain","Relative error norm","Number of updates",
+                     "Exact reaction","Probe error 0.10","Probe error 0.17",
+                     f"Threshold  {x:.4f}", f"(0.10, {profile[10][1]:.4f})","1/4096",
+                     f"{history[10][-1][1]:.4f}",f"{history[18][-1][1]:.4f}"):
+            assert "<!-- "+text+" -->" in svg, text
+
+    interface_step()
+
+
+    def positive_reactions():
+        # Evaluate the endpoint interval of the first eigenvalue of N.
+        # Powers and inequalities use rational arithmetic throughout.
+        data = rows(HERE/"passive.csv")
+        fields = ("level","squared_budget","free_gain","soft_reaction","stiff_reaction",
+                  "soft_loss","stiff_loss","soft_factor","stiff_factor","gain",
+                  "update","soft_error","stiff_error")
+        assert len(data)==113*13 and tuple(data[0])==fields
+        intact = [Q(j,165) for j in range(25,31)]
+        assert sum(intact)==1
+        # Each choice of lost energy leaves one squared length at 1/165.
+        s = [1+Q(1,h) for h in range(24,30)]
+        weakened = [p*(1-1/v) for p,v in zip(intact,s)]
+        mass = weakened[0]
+        assert all(p==Q(1,165) for p in weakened) and min(intact)>mass
+        free,limited,odd = [],[],{}
+        for j in range(113):
+            c = Q(j,16)
+            budget = c*c*mass
+            a0,a1 = min(c,Q(1)),-c
+            n0,n1 = 1-a0,1-a1
+            assert 0<=n0<=n1 and (n0==0 or a0*a0*mass==budget)
+            assert a0*a0*mass<=budget and a1*a1*mass==budget
+            u,v = (2+a0)/4,(2+a1)/4
+            g = max(abs(u),abs(v),Q(1,2))
+            f = (2+c)/4
+            assert g==(f if c<1 else Q(3,4) if c<=5 else -v)
+            assert (g==Q(3,4))==(1<=c<=5)
+            assert (g<1)==(c<6) and (g==1)==(c==6)
+            assert (f<1)==(c<2) and (f==1)==(c==2)
+            free.append((float(c),float(f)))
+            limited.append((float(c),float(g)))
+            for k in range(13):
+                row = data[13*j+k]
+                vals = [Q(row[key]) for key in fields]
+                assert vals==[c,budget,f,n0,n1,a0*a0*mass,budget,u,v,g,k,u**k,v**k]
+                if c in (1,5,6,Q(25,4)) and k in range(1,10,2):
+                    value = u**k if c==1 else v**k
+                    assert abs(value)==g**k
+                    odd.setdefault(c,[]).append((k,float(value)))
+        assert all(x==-y for (_,x),(_,y) in zip(odd[1],odd[5]))
+        assert all(y==-1 for _,y in odd[6])
+        assert all(y<-1 for _,y in odd[Q(25,4)])
+        a,b = panels("passive")
+        levels = [1,5,6,Q(25,4)]
+        paths = [[(-.1,1),(6,1),(6,.38)],[(2,.38),(2,1)],free,limited,[(2,1)]]
+        paths += [[limited[int(16*c)]] for c in levels]
+        assert len(paths)==len(children(a,"line2d"))
+        curves(a,(-.10,7.12,.38,2.34),dict(enumerate(paths)))
+        paths = [[(.72,0),(9.30,0)]]+[odd[c] for c in levels]
+        assert len(paths)==len(children(b,"line2d"))
+        curves(b,(.72,9.30,-1.89,1.07),dict(enumerate(paths)))
+        for i,group in enumerate(children(b,"line2d")[1:]):
+            raw = points(group)[1 if i>=2 else 0:]
+            marks = group.findall(".//{*}use")
+            assert len(marks)==len(raw)
+            for mark,(x,y) in zip(marks,raw):
+                assert abs(float(mark.get("x"))-x)<.00003
+                assert abs(float(mark.get("y"))-y)<.00003
+        svg = (HERE/"passive.svg").read_text(encoding="utf8")
+        for text in ("Sharp gain bounds","Error at odd updates","Scaled probe error",
+                     "One-step gain","Number of updates","Signed modal error",
+                     "Unrestricted","Positive semidefinite","Plateau  0.75",
+                     "Level 1","Level 5","Level 6","Level 6.25"):
+            assert "<!-- "+text+" -->" in svg, text
+
+    positive_reactions()
+
+
+    def minimax_trace():
+        # Compute the cost branch by branch at the exact clipping thresholds.
+        # The scalar comparison only needs the square of the error allowance.
+        from bisect import bisect_left
+        data = rows(HERE/"allowance.csv")
+        names = ("allowance","left_limit","corner","required_floor","attained_floor",
+                 "score","relative_loss","scale1","scale2","scale3","scale4","scale5","scale6")
+        assert len(data)==337 and tuple(data[0])==names
+        knots = [Q(264,265),Q(825,827),Q(715,716),Q(1485,1486),Q(4620,4621)]
+        ends = [knots[0]-Q(2,25*265)]+knots+[Q(1)]
+        detail = [(u*(40-k)+v*k)/40 for u,v in zip(ends,ends[1:]) for k in range(40)]+[Q(1)]
+        jump = Q(1,25)
+        levels = [Q(k,800) for k in range(1,33)]
+        levels += [(jump*(48-k)+detail[0]*k)/48 for k in range(48)]
+        levels += detail+[Q(k,160) for k in range(161,177)]
+        assert len(set(levels))==336 and levels[31]==levels[32]==jump
+        existing = {165*Q(r["required_gain"]):(Q(r["score"]),Q(r["relative_loss"]))
+                    for r in rows(HERE/"corners.csv")}
+        assert sorted(existing)==detail
+        initial = Q(171007200,927004397)
+        terminal = Q(17100720,92932807)
+        assert 1-terminal/initial==Q(211243,84484370)
+        h = list(range(24,30))
+        floor,loss,zoom,dots = [],[],[],[]
+        for index,(z,row) in enumerate(zip(levels,data,strict=True)):
+            # Below unit squared error and above 25 the minimax design
+            # needs the largest floor. At the two endpoints use the plateau.
+            c2 = 25*z
+            omitted = int(index==31)
+            d = Q(1,165) if c2<1 or c2>25 or omitted else c2/(25*165)
+            m = bisect_left(knots,165*d)
+            a = sum(Q(1,1+u) for u in h[:m])
+            b = sum(1+u for u in h[:m])
+            H = sum(h[m:])
+            C = 1+sum(Q(1,u) for u in h[m:])
+            score = 36*d*(1-b*d)/(a*(1-b*d)+C*H*d)
+            x = [d*(1+u) for u in h[:m]]+[(1-b*d)*u/H for u in h[m:]]
+            assert sum(x)==1 and min(x)>0
+            attained = max(Q(8,1325),d)
+            assert attained==min(p/(1+u) for p,u in zip(x,h))
+            # The measured squared error divided by the attained floor
+            # gives the squared operator radius for this allocation.
+            radius2 = c2/(165*attained)
+            assert radius2>=c2
+            if 1<=c2<=25:
+                assert radius2<=25 and c2/(165*d)<=25
+            else:
+                assert radius2==c2
+            assert (score==terminal)==(d==Q(1,165))
+            assert (score==initial)==(d<=Q(8,1325))
+            r = 100*(1-score/initial)
+            assert [Q(row[key]) for key in names]==[z,omitted,int(z in knots),d,attained,score,r,*x]
+            floor.append((float(z),float(165*d)))
+            loss.append((float(z),float(r)))
+            if z in existing:
+                assert existing[z]==(score,r)
+                zoom.append(loss[-1])
+            if z in knots:
+                dots.append(loss[-1])
+        assert len(zoom)==241 and len(dots)==5
+        a,b,sub = panels("allowance")
+        for panel,seq,lo,hi in ((a,floor,-.04,1.105),(b,loss,-.023,.282)):
+            assert seq[31][0]==seq[32][0] and seq[31][1]>seq[32][1]
+            paths = [seq[:32],seq[32:],[seq[31]],[seq[32]]]
+            assert len(paths)==len(children(panel,"line2d"))
+            curves(panel,(0,1.125,lo,hi),dict(enumerate(paths)))
+            marks = [g.find(".//{*}use") for g in children(panel,"line2d")[2:]]
+            assert "fill: #ffffff" in marks[0].get("style","")
+            assert "fill: #b5440d" in marks[1].get("style","")
+        paths = [[(v,-.021),(v,.277)] for v,_ in dots]+[zoom,dots]
+        assert len(paths)==len(children(sub,"line2d"))
+        curves(sub,(.99584,1.00028,-.021,.277),dict(enumerate(paths)))
+        svg = (HERE/"allowance.svg").read_text(encoding="utf8")
+        for text in ("Required directional floor","Trace loss at minimum gain",
+                     "Normalized floor","Relative score loss","Normalized allowance",
+                     "(0.04, 1)","(0.04, 0.04)","Five interior corners",
+                     "Left limit","Value at the jump","Interior corner"):
+            assert "<!-- "+text+" -->" in svg, text
+
+    minimax_trace()
+
+
+    def nested_cancellation():
+        # Reconstruct every field from the explicit affine fixed point and powers.
+        names = ("outer_error","inner_error","defect","step","iterate","inner_value",
+                 "perturbed_inner","outer_value","next_iterate","limit","norm_bound")
+        data = rows(HERE/"nested.csv")
+        assert tuple(data[0])==names and len(data)==41*8
+        histories,limits,bounds = {},[],[]
+        for i in range(41):
+            delta = Q(i,40)
+            c = Q(i-20,50)
+            u = Q(i+20,30)
+            assert abs(c)<u and (c==0)==(delta==Q(1,2))
+            assert 5*c==4*delta-2 and 3*u==4*delta+2
+            limits.append((float(delta),float(c)))
+            bounds.append((float(delta),float(u)))
+            history = []
+            for m in range(8):
+                x = c+(1-c)*Q(-1,4)**m
+                y = c+(1-c)*Q(-1,4)**(m+1)
+                exact = [delta,1,Q(i-20,40),m,x,x/2,1+x/2,y-delta,y,c,u]
+                assert [Q(data[8*i+m][k]) for k in names]==exact
+                assert (x==Q(-1,4)**m)==(i==20 or m==0)
+                history.append((m,float(x)))
+            histories[i] = history
+        assert [limits[i][1] for i in (0,20,40)]==[-.4,0,.4]
+        a,b = panels("nested")
+        paths = [[(-.2,0),(7.45,0)]]+[histories[i] for i in (0,20,40)]+[[(0,1)]]
+        assert len(children(a,"line2d"))==len(paths)
+        curves(a,(-.20,8.90,-.91,1.12),dict(enumerate(paths)))
+        paths = [[(-.04,0),(1.04,0)],[(.5,0),bounds[20]],bounds,limits]
+        paths += [[limits[i]] for i in (0,20,40)]
+        paths += [[bounds[20]]]
+        assert len(children(b,"line2d"))==len(paths)
+        curves(b,(-.04,1.04,-.62,2.18),dict(enumerate(paths)))
+        for group in children(a,"line2d")[1:4]:
+            marks = group.findall(".//{*}use")
+            raw = points(group)[1:]
+            assert len(raw)==len(marks)==7
+            for mark,(x,y) in zip(marks,raw):
+                assert abs(float(mark.get("x"))-x)<.00003
+                assert abs(float(mark.get("y"))-y)<.00003
+        svg = (HERE/"nested.svg").read_text(encoding="utf8")
+        for text in ("Nested iterates","Limit and error bound","Iteration","Signed error",
+                     "Outer error","Error","Limit","−0.4","0","0.4","Absolute error bound",
+                     "Signed limit","Cancellation","4/3","Outer error 0","Outer error 0.5",
+                     "Outer error 1"):
+            assert "<!-- "+text+" -->" in svg, text
+
+    nested_cancellation()
+
     print(f"Reconciled {checked} SVG samples, 64 matrix cells, 36 mesh cells and 3,362 link cells.")
 
 
@@ -865,7 +1437,7 @@ def pages():
                           abs((s["bbox"][0]+s["bbox"][2])/2-x) < 2]
                 assert "Bold" in title["font"]
                 assert marker["bbox"][2]+8 < title["bbox"][0]
-    print("Twenty-one PDF sheets with embedded Times and STIX fonts and centered panel headings.")
+    print(f"{len(PANELS)} PDF sheets with embedded Times and STIX fonts and centered panel headings.")
 
 
 if __name__ == "__main__":

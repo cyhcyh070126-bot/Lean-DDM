@@ -1,4 +1,4 @@
-"""Vector plates for the scalar BDDC experiments. Run scaling.py first."""
+"""Vector plates for interface operators and probe design. Run scaling.py first."""
 import argparse
 from fractions import Fraction
 from pathlib import Path
@@ -807,10 +807,410 @@ def blocktest(data):
     return fig
 
 
+def probe_panels(data):
+    fig, panels = axes(["Three probes in two dimensions", "Five probes in four dimensions"])
+    fig.set_size_inches(12,5.52)
+    values = {}
+    for n, panel in zip((2,4), panels):
+        pos = panel.get_position()
+        panel.set_position([pos.x0,.265,pos.width,.590])
+        panel.set_xlabel("First probe parameter")
+        values[n] = np.array([[float(Fraction(x)) if x else np.nan for x in row[1:13]]
+                              for row in series(data["retention"]) if int(row[0]) == n]).T
+    return fig, panels, values
+
+
+def retention(data):
+    fig, (a,b), values = probe_panels(data)
+    a.set(xlim=(1.97,3.03),ylim=(.688,.775),ylabel="Worst fitted loss",
+          xticks=[2,2.2,2.4,2.6,2.8,3],yticks=[.70,.72,.74,.76])
+    b.set(xlim=(1.82,2.265),ylim=(.741,.785),ylabel="Worst fitted loss",
+          xticks=[1.85,1.95,2.05,2.15,2.25],yticks=[.745,.755,.765,.775,.785])
+    for n, panel in ((2,a),(4,b)):
+        table = values[n]
+        x = table[0]
+        selected = x >= 2 if n == 2 else x <= 9/4
+        x, score, tight, bound = table[[0,9,10,11]][:,selected]
+        distinct = x >= 16/7 if n == 2 else np.ones(len(x),dtype=bool)
+        jumps = np.isin(x,[16/7,19/7] if n == 2 else [23/12])
+        for cut, y in zip(x[jumps],score[jumps]):
+            panel.plot([cut,cut],[panel.get_ylim()[0],y],":",lw=1.2,color=INK)
+        panel.plot(x[distinct],bound[distinct],color=TEAL,ls="-.",lw=2)
+        panel.plot(x[distinct],tight[distinct],color=RED,ls="--",lw=2.1)
+        panel.plot(x,score,color=BLUE,lw=2.45)
+        panel.plot(x[jumps],score[jumps],"o",ms=8,mfc=BLUE,mec="white",mew=1.1)
+    a.text(16/7-.018,.693,"16/7",ha="right")
+    a.text(19/7-.018,.693,"19/7",ha="right")
+    b.text(23/12+.008,.748,"23/12",ha="left")
+    a.text(2.87,.737,"36/49",ha="center")
+    a.text(2.87,.712,"18/25",ha="center")
+    b.text(2.18,.7575,"400/529",ha="center")
+    b.text(2.18,.7472,"44/59",ha="center")
+    key(fig,[Line2D([],[],color=BLUE,lw=2.45,label="All frames"),
+             Line2D([],[],color=RED,lw=2.1,ls="--",label="Tight frames"),
+             Line2D([],[],color=TEAL,lw=2,ls="-.",label="Trace bound")])
+    return fig
+
+
+def allocation(data):
+    fig, (a,b), values = probe_panels(data)
+    a.set(xlim=(1.235,3.05),ylim=(.19,.539),ylabel="Probe energy",
+          xticks=[1.4,1.8,2.2,2.6,3],yticks=[.20,.30,.40,.50])
+    b.set(xlim=(1.827,2.006),ylim=(.142,.259),ylabel="Probe energy",
+          xticks=[1.84,1.88,1.92,1.96,2],yticks=[.15,.17,.19,.21,.23,.25])
+    styles = [(BLUE,"-","o","Probe 1"),(RED,"--","s","Probe 2"),
+              (TEAL,"-.","^","Probe 3"),(PURPLE,":","D","Probes 4 and 5")]
+    for n, panel in ((2,a),(4,b)):
+        table = values[n]
+        table = table[:,table[0]<= (3 if n == 2 else 2)]
+        x = table[0]
+        for cut in ([16/7,19/7] if n == 2 else [23/12]):
+            panel.plot([cut,cut],panel.get_ylim(),":",lw=1.2,color=INK)
+        for j,(y,(color,ls,marker,_)) in enumerate(zip(table[3:6 if n==2 else 7],styles)):
+            panel.plot(x,y,color=color,ls=ls,lw=2.25)
+            # Stagger the first two markers near the common endpoint.
+            offset = (9 if j==1 else 0) if n==2 else (2 if j==1 else 1)
+            pos = np.arange(offset,len(x),18 if n==2 else 4)
+            panel.plot(x[pos],y[pos],marker,ms=6,mfc="white",mec=color,mew=1.5)
+    a.text(16/7-.035,.362,"16/7",ha="right")
+    a.text(19/7-.035,.362,"19/7",ha="right")
+    b.text(23/12+.004,.183,"23/12",ha="left")
+    key(fig,[Line2D([],[],lw=2.25,color=c,ls=ls,marker=m,ms=6,
+                    mfc="white",mec=c,mew=1.5,label=name) for c,ls,m,name in styles])
+    return fig
+
+
+def direction(data):
+    fig, (a,b) = axes(["Energy in the first probe", "Response in the weakest direction"])
+    fig.set_size_inches(12,5.52)
+    x,pa,pe,da,de = np.array([
+        [float(Fraction(v)) for v in row[1:6]] for row in series(data["direction"])
+        if row[0] == "2" and Fraction(row[1]) >= Fraction(16,7)
+    ]).T
+    a.set(ylim=(.384,.513),yticks=[.4,.42,.44,.46,.48,.50],ylabel="Energy share")
+    b.set(ylim=(.259,.349),yticks=[.27,.29,.31,.33],ylabel="Minimum squared gain")
+    same = np.isin(x,[16/7,4])
+    for panel,alpha,beta in ((a,pa,pe),(b,da,de)):
+        pos = panel.get_position()
+        panel.set_position([pos.x0,.265,pos.width,.590])
+        panel.set_xlim(2.11,7.15)
+        panel.set_xlabel("First probe parameter")
+        panel.set_xticks([16/7,3,4,5,6,7],["16/7","3","4","5","6","7"])
+        for cut in (3,4):
+            panel.plot([cut,cut],[panel.get_ylim()[0],max(alpha[x==cut][0],beta[x==cut][0])],
+                       lw=1.1,ls=":",color=INK)
+        panel.plot(x,alpha,color=BLUE,lw=2.35)
+        panel.plot(x,beta,color=RED,lw=2.25,ls="--")
+        panel.plot(x[x==3],alpha[x==3],"o",mfc=BLUE,mec="white",mew=1.05,ms=8)
+        panel.plot(x[x==3],beta[x==3],"s",mfc=RED,mec="white",mew=1.05,ms=7.5)
+        panel.plot(x[same],alpha[same],"o",mfc="white",mec="black",mew=1.45,ms=7.7)
+    a.text(3.14,.460,"27/59",ha="left")
+    a.text(3.14,.418,"3/7",ha="left")
+    b.text(2.86,.307,"18/59",ha="right")
+    b.text(3.14,.280,"2/7",ha="left")
+    b.text(6.20,.314,"9/28",ha="center")
+    key(fig,[Line2D([],[],color=BLUE,lw=2.35,marker="o",ms=7.5,label="A-optimal frame"),
+             Line2D([],[],color=RED,lw=2.25,ls="--",marker="s",ms=6.8,label="E-optimal frame"),
+             Line2D([],[],ls="",marker="o",mfc="white",mec="black",mew=1.45,
+                    ms=7.7,label="Common value")])
+    return fig
+
+
+def frontier(data):
+    fig, (a,b) = axes(["Increasing the first energy share","Decreasing the first energy share"])
+    fig.set_size_inches(12,5.52)
+    a.set(xlim=(.283,.308),xticks=[.285,.290,.295,.300,.305])
+    b.set(xlim=(.320,.332),xticks=[.320,.322,.324,.326,.328,.330,.332])
+    for x,panel in ((3,a),(5,b)):
+        pos = panel.get_position()
+        panel.set_position([pos.x0,.265,pos.width,.590])
+        panel.set(ylim=(-.03,.465),yticks=[0,.10,.20,.30,.40],
+                  xlabel="Minimum squared gain",ylabel="Relative loss in the A score")
+        d,loss,gain = np.array([[float(Fraction(r[k])) for k in (6,8,9)]
+                                for r in series(data["frontier"]) if int(r[0]) == x]).T
+        y = 100*loss
+        level = .415
+        for j in (0,-1):
+            panel.plot([d[j],d[j]],[y[j],level],color=INK,ls=":",lw=1.1)
+        panel.plot([d[0],d[-1]],[level,level],color=INK,lw=1)
+        panel.plot(d[:1],[level],"<",color=INK,ms=6)
+        panel.plot(d[-1:],[level],">",color=INK,ms=6)
+        panel.text((d[0]+d[-1])/2,level,f"{100*gain[-1]:.2f}% gain",ha="center",va="center",
+                   bbox=dict(fc="white",ec="none",pad=3))
+        panel.plot(d,y,color=TEAL,lw=2.45)
+        panel.plot(d[:1],y[:1],"o",mfc=BLUE,mec="white",mew=1.1,ms=9)
+        panel.plot(d[-1:],y[-1:],"s",mfc=RED,mec="white",mew=1.1,ms=8)
+        panel.text(d[-1]-.037*(d[-1]-d[0]),y[-1]+.009,f"{y[-1]:.3f}%",ha="right")
+    key(fig,[Line2D([],[],color=TEAL,lw=2.45,label="Pareto frontier"),
+             Line2D([],[],ls="",color=BLUE,marker="o",ms=7.5,label="A-optimal frame"),
+             Line2D([],[],ls="",color=RED,marker="s",ms=6.8,label="E-optimal frame")])
+    return fig
+
+
+def switches(data):
+    """The same gain interval shows where the score and its support change."""
+    fig, (a,b) = axes(["Optimal trace score", "Active loss scenarios"])
+    fig.set_size_inches(12,5.52)
+    d,score,w2,w3 = np.array([[float(Fraction(row[j])) for j in (0,11,13,14)]
+                              for row in series(data["switches"])]).T
+    changes = [48,96,144]
+    a.set(ylim=(.254,.283),yticks=[.255,.260,.265,.270,.275,.280],ylabel="Squared score")
+    b.set(ylim=(-.07,1.07),yticks=[0,.2,.4,.6,.8,1],ylabel="Multiplier")
+    for panel in (a,b):
+        pos = panel.get_position()
+        panel.set_position([pos.x0,.265,pos.width,.590])
+        panel.set(xlim=(.0398,.0463),xticks=[.040,.041,.042,.043,.044,.045,.046],
+                  xlabel="Required squared gain")
+        for k in changes:
+            panel.plot([d[k],d[k]],panel.get_ylim(),ls=":",color="#728799",lw=1.2)
+    a.plot(d,score,color=TEAL,lw=2.55)
+    ends = changes+[-1]
+    a.plot(d[ends],score[ends],"o",ms=8.2,mfc=TEAL,mec="white",mew=1.1)
+    a.text(.04009,.2787,"81/289",ha="left",va="top")
+    a.text(.04569,.25595,"0.25664",ha="right",va="center")
+    for y,c,style,m in ((w2,RED,"--","s"),(w3,BLUE,"-","D")):
+        b.plot(d,y,color=c,ls=style,lw=2.35)
+        b.plot(d[changes[:2]],y[changes[:2]],m,ms=7.4,mfc=c,mec="white",mew=1.05)
+    b.text(.04010,.342,"36/91",ha="left",va="top")
+    b.text(.04010,.657,"55/91",ha="left",va="bottom")
+    key(fig,[Line2D([],[],color=TEAL,lw=2.55,marker="o",ms=7.3,label="Trace score"),
+             Line2D([],[],color=RED,lw=2.35,ls="--",marker="s",ms=6.5,label="Scenario 2"),
+             Line2D([],[],color=BLUE,lw=2.35,marker="D",ms=6.3,label="Scenario 3")])
+    return fig
+
+
+def corners(data):
+    """Interior changes of the one-sided supporting slope."""
+    fig, (a,b) = axes(["Five interior corners", "One-sided slopes"])
+    fig.set_size_inches(12,5.52)
+    rows = np.array([[float(Fraction(r[i])) for i in (0,1,7,8)]
+                     for r in series(data["corners"])])
+    tracks = [rows[rows[:,0]==m,1:] for m in range(6)]
+    before = np.array([line[-1] for line in tracks[:-1]])
+    after = np.array([line[0] for line in tracks[1:]])
+    for panel in (a,b):
+        pos = panel.get_position()
+        panel.set_position([pos.x0,.265,pos.width,.590])
+        panel.set(xlim=(-.095,1.035),xticks=[0,.2,.4,.6,.8,1],xlabel="Normalized gain")
+    a.set(ylim=(-.015,.271),yticks=[0,.05,.10,.15,.20,.25],ylabel="Relative score loss")
+    b.set_yscale("function",functions=(lambda x: np.sign(x)*np.sqrt(np.abs(x)),
+                                         lambda x: np.sign(x)*x**2))
+    b.set(ylim=(-.005,1.54),yticks=[0,.04,.16,.36,.64,1,1.44],ylabel="Slope of relative loss")
+    for t,_,_ in before:
+        a.plot([t,t],a.get_ylim(),color="#728799",ls=":",lw=1.2)
+    a.plot(rows[:,1],rows[:,2],color=TEAL,lw=2.5)
+    a.plot(before[:,0],before[:,1],"o",ms=8.1,mfc=TEAL,mec="white",mew=1.1)
+    for (t,_,lo),(_,_,hi) in zip(before,after):
+        b.plot([t,t],[lo,hi],color="#728799",ls=":",lw=1.45)
+    for segment in tracks:
+        b.plot(segment[:,0],segment[:,2],color=BLUE,lw=2.45)
+    b.plot(before[:,0],before[:,2],"o",ms=7.5,mfc="white",mec=BLUE,mew=1.8)
+    b.plot(after[:,0],after[:,2],"s",ms=7.75,mfc=RED,mec="white",mew=1)
+    key(fig,[Line2D([],[],color=TEAL,lw=2.5,marker="o",ms=7.25,label="Score loss"),
+             Line2D([],[],ls="",marker="o",mec=BLUE,mew=1.7,mfc="white",ms=7.5,label="Left slope"),
+             Line2D([],[],ls="",marker="s",color=RED,ms=6.8,label="Right slope")])
+    return fig
+
+
+def step(data):
+    """A worst direction for a relaxed linear interface iteration."""
+    fig, (a,b) = axes(["Sharp gain bound", "Repeated interface updates"])
+    fig.set_size_inches(12,5.52)
+    for panel in (a,b):
+        pos = panel.get_position()
+        panel.set_position([pos.x0,.265,pos.width,.590])
+    values = np.array([[float(Fraction(x)) for x in row] for row in series(data["step"])])
+    def number(j):
+        return values[:,j]+np.sqrt(165.)*values[:,j+1]
+    err = number(0)[::13]
+    gain = number(5)[::13]
+    norms = number(8).reshape(-1,13)
+    crit, = np.flatnonzero(values[::13,1])
+    a.set(xlim=(-.005,.186),xticks=np.arange(7)*.03,xlabel="Probe error",
+          ylim=(.465,1.125),yticks=[.5,.6,.7,.8,.9,1,1.1],ylabel="One-step gain")
+    b.set_yscale("log")
+    b.set(xlim=(-.35,14.55),xticks=np.arange(0,13,2),xlabel="Number of updates",
+          ylim=(1e-4,4),yticks=[1e-4,1e-3,1e-2,.1,1],ylabel="Relative error norm",
+          yticklabels=["10⁻⁴","10⁻³","10⁻²","10⁻¹","1"])
+    b.yaxis.set_minor_locator(NullLocator())
+    guide = dict(color="#657C8C",lw=1.3,ls=(0,(3.2,2.5)))
+    a.plot([-.005,err[crit],err[crit]],[1,1,.465],**guide)
+    a.plot(err,gain,color=INK,lw=2.25)
+    a.plot(err[crit],1,"D",ms=7.2,mec=INK,mfc="white",mew=1.6)
+    face = dict(facecolor="white",edgecolor="none",pad=1.5)
+    def callout(j,text,offset):
+        a.annotate(text,(err[j],gain[j]),xytext=offset,textcoords="offset points",
+                   ha="center",va="center",fontsize=14.5,bbox=face,
+                   arrowprops=dict(arrowstyle="-",lw=.95,shrinkA=4,shrinkB=6,color=INK))
+    callout(crit,f"Threshold  {err[crit]:.4f}",(-82,20))
+    b.plot([0,12],[1,1],**guide)
+    keys = []
+    cases = [(0,BLUE,"o","-", "Exact reaction"), (10,TEAL,"s","--","Probe error 0.10"),
+             (18,RED,"^","-.","Probe error 0.17")]
+    for row,c,m,style,name in cases:
+        marker = dict(marker=m,ms=7.9 if m=="^" else 7.1,color=c,mec="white",mew=.9)
+        a.plot(err[row],gain[row],ls="",**marker)
+        b.plot(range(13),norms[row],ls=style,lw=2.25,markevery=(2,2),**marker)
+        keys.append(Line2D([],[],ls=style,lw=2.25,label=name,**marker))
+        end = "1/4096" if row==0 else f"{norms[row,-1]:.4f}"
+        b.text(12.42,norms[row,-1],end,ha="left",va="center",fontsize=14.5,bbox=face)
+    callout(10,f"({err[10]:.2f}, {gain[10]:.4f})",(16,-61))
+    b.plot(0,1,"o",ms=6.8,mec="white",mew=.8,mfc=INK)
+    key(fig,keys)
+    return fig
+
+
+def passive(data):
+    """Sharp gains and signed errors for two admissible reaction endpoints."""
+    fig, (a,b) = axes(["Sharp gain bounds", "Error at odd updates"])
+    fig.set_size_inches(12,5.52)
+    for panel in (a,b):
+        pos = panel.get_position()
+        panel.set_position([pos.x0,.265,pos.width,.590])
+    values = np.array([[float(Fraction(x)) for x in row] for row in series(data["passive"])])
+    history = values.reshape(-1,13,values.shape[1])
+    level,free,gain = history[:,0,[0,2,9]].T
+    a.set(xlim=(-.10,7.12),xticks=range(8),xlabel="Scaled probe error",
+          ylim=(.38,2.34),yticks=np.arange(2,10)/4,ylabel="One-step gain")
+    b.set(xlim=(.72,9.30),xticks=range(1,10,2),xlabel="Number of updates",
+          ylim=(-1.89,1.07),yticks=np.arange(-3,3)/2,ylabel="Signed modal error")
+    guide = dict(color="#657C8C",lw=1.25,ls=(0,(3.2,2.5)))
+    a.plot([-.1,6,6],[1,1,.38],**guide)
+    a.plot([2,2],[.38,1],**guide)
+    a.plot(level,free,color="#6B7682",lw=2.25,ls=(0,(5,2.54)))
+    a.plot(level,gain,color=INK,lw=2.4)
+    a.plot(2,1,"D",ms=7,mec="#616D7A",mfc="white",mew=1.5)
+    face = dict(facecolor="white",edgecolor="none",pad=1.3)
+    def note(text,at,where):
+        a.annotate(text,at,xytext=where,ha="center",va="center",fontsize=14.5,
+                   bbox=face,arrowprops=dict(arrowstyle="-",lw=.95,shrinkA=4,shrinkB=4,color=INK))
+    note("Unrestricted",(3.85,1.4625),(1.95,1.89))
+    note("Positive semidefinite",(4.2,.75),(5.0,1.28))
+    a.text(3.5,.598,"Plateau  0.75",ha="center",va="center",fontsize=14.5)
+    b.plot([.72,9.30],[0,0],**guide)
+    keys = []
+    cases = [(1,11,TEAL,"o","-"), (5,12,PURPLE,"s","--"),
+             (6,12,BLUE,"D","-."), (6.25,12,RED,"^","-")]
+    for c,field,color,m,style in cases:
+        i, = np.flatnonzero(level==c)
+        series_k = history[i,1:10:2,:]
+        marker = dict(marker=m,ms=8.3 if m=="^" else 7.3,color=color,mec="white",mew=.95)
+        a.plot(c,gain[i],ls="",**marker)
+        # Keep the two closely spaced first samples clear of overlapping markers.
+        b.plot(series_k[:,10],series_k[:,field],ls=style,lw=2.15,
+               markevery=(1 if c>=6 else 0,1),**marker)
+        keys.append(Line2D([],[],ls=style,lw=2.15,label=f"Level {c:g}",**marker))
+    key(fig,keys)
+    return fig
+
+
+def allowance(data):
+    """A single jump in the minimum floor, followed by five trace corners."""
+    fig, (a,b) = axes(["Required directional floor", "Trace loss at minimum gain"])
+    fig.set_size_inches(12,5.52)
+    values = np.array([[float(Fraction(x)) for x in row[:7]] for row in series(data["allowance"])])
+    z,limit,corner,d,_,_,loss = values.T
+    j, = np.flatnonzero(limit)
+    a.set(ylim=(-.04,1.105),yticks=np.arange(6)/5,ylabel="Normalized floor")
+    b.set(ylim=(-.023,.282),yticks=np.arange(6)/20,ylabel="Relative score loss")
+    open_mark = dict(marker="o",mec=INK,mfc="white",mew=1.8,ms=8.5,ls="")
+    value_mark = dict(marker="s",mec="white",mfc=RED,mew=1.1,ms=8.4,ls="")
+    knot_mark = dict(marker="D",mec="white",mfc=PURPLE,mew=.9,ms=6.6,ls="")
+    for panel,curve,color in ((a,165*d,BLUE),(b,loss,TEAL)):
+        pos = panel.get_position()
+        panel.set_position([pos.x0,.265,pos.width,.590])
+        panel.set(xlim=(0,1.125),xticks=[.04,.2,.4,.6,.8,1],xlabel="Normalized allowance")
+        # Keep the two one-sided values in different paths. The recovery
+        # at one and all five changes in slope lie on one connected path.
+        panel.plot(z[:j+1],curve[:j+1],color=color,lw=2.4)
+        panel.plot(z[j+1:],curve[j+1:],color=color,lw=2.4)
+        panel.plot(z[j],curve[j],**open_mark)
+        panel.plot(z[j+1],curve[j+1],**value_mark)
+    face = dict(facecolor="white",edgecolor="none",pad=1.3)
+    for k,text,xy in [(j,"(0.04, 1)",(.32,.855)),(j+1,"(0.04, 0.04)",(.415,.115))]:
+        a.annotate(text,(z[k],165*d[k]),xytext=xy,ha="center",va="center",fontsize=14.5,
+                   bbox=face,arrowprops=dict(arrowstyle="-",lw=.95,shrinkA=4,shrinkB=6,color=INK))
+    # The first trace corner is at 264/265, less than 0.004 below one.
+    # Show the original coordinates in the inset, without reparametrization.
+    for line in b.yaxis.get_gridlines()[1:-1]:
+        line.set_visible(False)
+    sub = fig.add_axes([.658,.415,.230,.303])
+    sub.set(xlim=(.99584,1.00028),xticks=[.996,.998,1],ylim=(-.021,.277),
+            yticks=[0,.125,.25],yticklabels=["0","0.125","0.25"])
+    sub.tick_params(labelsize=14,pad=4)
+    sub.set_title("Five interior corners",fontweight="bold",fontsize=14.5,pad=6)
+    for side in ("right","top"):
+        sub.spines[side].set_visible(True)
+        sub.spines[side].set_linewidth(.8)
+    sub.set_axisbelow(True)
+    sub.grid(axis="y",color=FAINT,lw=.8)
+    keep = (z>=.9959)&(z<=1)
+    at = corner.astype(bool)
+    for v in z[at]:
+        sub.plot([v,v],sub.get_ylim(),ls=":",color="#8A98A4",lw=1)
+    sub.plot(z[keep],loss[keep],color=TEAL,lw=2.15)
+    sub.plot(z[at],loss[at],**knot_mark)
+    for point,level in [((1,loss[-1]),.718),((z[at][0],0),.415)]:
+        b.annotate("",point,xytext=(.888,level),textcoords="figure fraction",
+                   arrowprops=dict(arrowstyle="-",lw=.95,color="#637985",ls=(0,(3,2)),
+                                   shrinkA=2.5,shrinkB=3))
+    key(fig,[Line2D([],[],label="Left limit",**open_mark),
+             Line2D([],[],label="Value at the jump",**value_mark),
+             Line2D([],[],label="Interior corner",**knot_mark)])
+    return fig
+
+
+def nested(data):
+    """Three trajectories and the signed limit as the outer error varies."""
+    fig, (a,b) = axes(["Nested iterates", "Limit and error bound"])
+    fig.set_size_inches(12,5.52)
+    for ax in (a,b):
+        pos = ax.get_position()
+        ax.set_position([pos.x0,.265,pos.width,.590])
+    values = np.array([[float(Fraction(x)) for x in row] for row in series(data["nested"])])
+    samples = values.reshape(41,8,-1)
+    outer,limit,bound = samples[:,0,[0,9,10]].T
+
+    a.set(xlim=(-.20,8.90),xticks=range(8),xlabel="Iteration",
+          ylim=(-.91,1.12),yticks=np.arange(-3,5)/4,ylabel="Signed error")
+    b.set(xlim=(-.04,1.04),xticks=np.arange(5)/4,xlabel="Outer error",
+          ylim=(-.62,2.18),yticks=np.arange(-1,5)/2,ylabel="Error")
+    guide = dict(color="#8393A2",ls=(0,(3.4,2.7)),lw=1.12)
+    a.plot([-.2,7.45],[0,0],**guide)
+    b.plot([-.04,1.04],[0,0],**guide)
+    b.plot([.5,.5],[0,bound[20]],**guide)
+    b.plot(outer,bound,color="#5F6E7C",ls=(0,(5,2.5)),lw=2.1)
+    b.plot(outer,limit,color=INK,lw=2.35)
+    cases = [(0,RED,"v","--","−0.4"), (20,TEAL,"o","-","0"),
+             (40,BLUE,"s","-.","0.4")]
+    keys = []
+    face = dict(facecolor="white",edgecolor="none",pad=1.7)
+    a.text(8.05,.72,"Limit",fontsize=14.5,ha="center",va="center",bbox=face)
+    for j,color,mark,style,text in cases:
+        size = 8.6 if mark=="v" else 7.8
+        marker = dict(color=color,marker=mark,ms=size,mec="white",mew=.95)
+        a.plot(samples[j,:,3],samples[j,:,4],lw=2.1,ls=style,markevery=(1,1),**marker)
+        a.text(8.05,limit[j],text,fontsize=14.5,ha="center",va="center",bbox=face)
+        b.plot(outer[j],limit[j],ls="",**marker)
+        keys.append(Line2D([],[],lw=2.1,ls=style,label=f"Outer error {outer[j]:g}",**marker))
+    a.plot(0,1,ls="",marker="o",color=INK,ms=8.4,mec="white",mew=.95)
+    b.plot(.5,bound[20],ls="",marker="o",ms=7.3,mfc="white",mec="#5F6E7C",mew=1.6)
+    b.annotate("4/3",(.5,bound[20]),xytext=(10,-12),textcoords="offset points",
+               ha="left",va="center",fontsize=14.5,bbox=face)
+    label(b,.325,bound[13],"Absolute error bound",-10,51)
+    label(b,.825,limit[33],"Signed limit",1,41)
+    label(b,.5,0,"Cancellation",0,-31)
+    key(fig,keys)
+    return fig
+
+
 PLATES = (("envelope",envelope), ("patches",patches), ("saddle",saddle),
           ("conductance",conductance), ("blocks",blocks), ("price",price), ("deluxe",deluxe), ("links",links), ("gap",gap),
           ("bounded",bounded), ("excess",excess), ("layer",layer), ("finite",finite),
-          ("phase",phase), ("primal",primal), ("fan",fan), ("mixed",mixed), ("sharp",sharp), ("contact",contact), ("tilt",tilt), ("blocktest",blocktest))
+          ("phase",phase), ("primal",primal), ("fan",fan), ("mixed",mixed), ("sharp",sharp), ("contact",contact), ("tilt",tilt), ("blocktest",blocktest),
+          ("retention",retention), ("allocation",allocation), ("direction",direction), ("frontier",frontier),
+          ("switches",switches), ("corners",corners), ("step",step), ("passive",passive),
+          ("allowance",allowance), ("nested",nested))
 
 
 def main():
@@ -823,9 +1223,9 @@ def main():
             raise ValueError("Recompute "+stem+".csv")
     configure()
     plt.rcParams.update({"axes.labelweight":"bold", "mathtext.fontset":"stix"})
-    files = ["scaling.py", "draw_scaling.py", "scaling.pdf", *(k+".csv" for k in data)]
+    files = ["scaling.py", "attenuation.py", "draw_scaling.py", "scaling.pdf", *(k+".csv" for k in data)]
     with PdfPages(HERE/"scaling.pdf",metadata={"CreationDate":None,"ModDate":None,
-                  "Title":"BDDC weights and simultaneous matrix tests"}) as book:
+                  "Title":"BDDC weights, displacement probes and inexact interface solves"}) as book:
         for stem, make in PLATES:
             fig = make(data)
             for t in fig.texts:
