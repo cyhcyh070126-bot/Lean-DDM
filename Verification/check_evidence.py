@@ -49,6 +49,9 @@ def check_math_markup(source, rel):
     for line in re.sub(r"\$\$.*?\$\$", "", source, flags=re.S).splitlines():
         if "$" not in line:
             continue
+        # Two unprotected signs after punctuation may form a single emphasis span.
+        signed = sum(len(re.findall(r"(?<!\w)_[+-]", m[2])) for m in spans.finditer(line) if m[2])
+        assert signed < 2, (rel, "protect paired sign subscripts with backticks inside the dollar signs")
         for span in spans.finditer(line):
             assert span[0] != "$", (rel, "unmatched dollar", line[:120])
             value = span[1] or span[2]

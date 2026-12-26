@@ -290,7 +290,7 @@ Let $m_h(d)$ be the least quotient at a nonzero jump $d$ over the finite box, an
 | [Hunter (2014), Theorem 9.16](https://www.math.ucdavis.edu/~hunter/intro_analysis_pdf/ch9.pdf#page=7) | A uniform limit of continuous functions on an interval is continuous. Restriction to the segment above rules out uniform convergence of the finite-box minima to the unrestricted one. |
 | [Dittmer et al. (2020), Theorem 4.2](https://arxiv.org/pdf/1812.03889v2#page=8) | The soft truncated singular value decomposition filter in (4.22) gives the same scalar clipping factors after a change of variables. The jump normalization and the value on the axis require separate calculations. |
 
-For $h>0$, take $\alpha=1/(64h^2)$ in the filter of Dittmer et al. Then $F_\alpha(\sigma)=\min(1,4h\sigma)$ for $\sigma\ge0$. Write $t_+=\max(t,0)$. For $0<r\le1$ the two factors in the excess satisfy
+For $h>0$, take $\alpha=1/(64h^2)$ in the filter of Dittmer et al. Then $F_\alpha(\sigma)=\min(1,4h\sigma)$ for $\sigma\ge0$. Write $`t_+=\max(t,0)`$. For $0<r\le1$ the two factors in the excess satisfy
 
 ```math
 \begin{aligned}
@@ -386,13 +386,13 @@ The same probes must satisfy the inverse trace bound and the directional floor a
 | [Bruckstein et al. (2018), (7)](https://arxiv.org/pdf/1807.10899v1#page=8) | For probes aligned with covariance eigenvectors, the error with all packets available is a sum of reciprocals of prior precision plus measurement precision. The scalar variables count observations along fixed axes. |
 | [Bruckstein et al. (2018), (8)](https://arxiv.org/pdf/1807.10899v1#page=9) | The continuous relaxation sets all positive counts from one common level, with a correction for prior precision. The joint design has an additional lower bound on each scale from the required directional gain. |
 | [vom Ende and Dirr (2019), Definition 1](https://arxiv.org/pdf/1911.01061v5#page=4) | Use $s$ as the weight vector. Dividing column $j$ of the coupling $B$ by $s_j$ gives a column stochastic matrix $A$ with $As=s$ and $Aa=\ell$. Conversely, multiplying column $j$ by $s_j$ recovers the coupling. |
-| [vom Ende and Dirr (2019), Proposition 1](https://arxiv.org/pdf/1911.01061v5#page=5) | For vectors of equal total mass, the positive-part inequalities in (iii) are equivalent to the norm test in (v) by $2u_+=\lvert u\rvert+u$. Both sums here equal $n$. The clipped target satisfies the inequalities for every feasible leverage vector. The exchange proof constructs the coupling directly. |
+| [vom Ende and Dirr (2019), Proposition 1](https://arxiv.org/pdf/1911.01061v5#page=5) | For vectors of equal total mass, the positive-part inequalities in (iii) are equivalent to the norm test in (v) by $`2u_+=\lvert u\rvert+u`$. Both sums here equal $n$. The clipped target satisfies the inequalities for every feasible leverage vector. The exchange proof constructs the coupling directly. |
 | [Schoot Uiterkamp, Gerards and Hurink (2020), Corollary 3](https://arxiv.org/pdf/2008.11829v1#page=6) | For the stated continuous allocation classes, a minimizer for a strictly convex common cost also minimizes any convex common cost. This applies to the quadratic and reciprocal costs at fixed trace penalty. |
 | [Schoot Uiterkamp, Gerards and Hurink (2020), Optimization over a single linear constraint](https://arxiv.org/pdf/2008.11829v1#page=7) | Equations (1) and (2) give the box formulation. With $z_i=\ell_i x_i$, weights $\ell_i$ and zero shifts, the reciprocal cost is $\sum_i\ell_i/x_i$. The trace penalty $t$ remains to be chosen. |
 
 ### Weighted majorization and clipping
 
-Take $0\le a_i\le1$, $\sum_i a_i=n$, and $\ell_i=\min\lbrace 1,s_i/q\rbrace$ with the same total. The weighted majorization test follows in two cases. For $z\ge1/q$ every positive part $(\ell_i-zs_i)_+$ vanishes. For $z<1/q$ write $b=n-z\sum_i s_i$. Then
+Take $0\le a_i\le1$, $\sum_i a_i=n$, and $\ell_i=\min\lbrace 1,s_i/q\rbrace$ with the same total. The weighted majorization test follows in two cases. For $z\ge1/q$ every positive part $`(\ell_i-zs_i)_+`$ vanishes. For $z<1/q$ write $b=n-z\sum_i s_i$. Then
 
 ```math
 \begin{aligned}
@@ -471,12 +471,25 @@ The Richardson weight depends on spectral endpoints. For two inexact subdomain s
 
 The Birken comparison concerns the March 2014 revision of the 2013 preprint. It addresses only the necessity statement for two perturbations. The one-map criterion in [Theorem 2](../../Supplements/SolverBridge/Sources.md#bi58) is consistent with the signed defect test. On 26 December 2026, the [Crossref update index](https://api.crossref.org/works?filter=updates%3A10.1002%2Fnla.1982&rows=20) returned no entries for the journal DOI. This check does not establish the wording of the published article.
 
+## A planar step without reciprocity
+
+| Passage | Scope of the comparison |
+|---|---|
+| [Guerra (2018), conformal–anticonformal decomposition](https://arxiv.org/pdf/1812.06689v2#page=5) | The two real plane components give the coordinates in the proof. We use nonnegative singular values, taking the absolute value of the signed difference on the next page. |
+| [Gillis and Sicilia (2024), (NP)](https://arxiv.org/pdf/2406.02203v2#page=2) | Take $N=I-A$ and $X=B=\mathrm{diag}(1,\sqrt g)$ in the nonsymmetric semidefinite fit. Its objective is the weighted column cost and its cone is exactly the work constraint. |
+| [Gillis and Sicilia (2024), Theorem 3.1](https://arxiv.org/pdf/2406.02203v2#page=7) | The result describes minimizers of the fit. In our specialization $N=I$ gives zero cost before imposing $\lVert 3I-N\rVert_2\ge4$. This additional requirement excludes that solution. |
+| [Guglielmi et al. (2017), (3)](https://arxiv.org/pdf/1702.02486v1#page=2) | The perturbation model includes $I/2+\Delta X^{-1}/4$ with $\Delta=AX$. The Frobenius norm of $\Delta$ prices the two columns differently. |
+| [Guglielmi et al. (2017), Discrete-time systems](https://arxiv.org/pdf/1702.02486v1#page=16) | The discrete stability radius concerns eigenvalues reaching the unit circle. Here the largest singular value reaches one. A single step can fail to contract even when its powers decay. |
+| [Fazzi et al. (2020), (1.5)](https://arxiv.org/pdf/2010.15954v2#page=2) | The distance can involve a right weight and a Frobenius norm. |
+| [Fazzi et al. (2020), (1.8)](https://arxiv.org/pdf/2010.15954v2#page=3) | Their contractivity condition is on a transfer function. In the [planar step](Oblique.md) nonnegative work is imposed on the reaction $N$, while the tested operator is $(3I-N)/4$. |
+| [Noferini and Poloni (2020), hyperbola](https://arxiv.org/pdf/2002.07052v2#page=11) | Immediately before Lemma 5.9 the authors minimize squared distance to a hyperbola by solving a quartic. The weighted scalar boundary below has the same geometry after a change of units. Their application is proximity to Schur stability. |
+
 ## Scope of the comparison
 
 The four-coordinate example fixes the primal space, leaves both diagonal blocks of each subdomain visible and varies the off-diagonal couplings. The loss is relative to the best scalar for each system. This comparison differs from lower bounds for a prescribed coefficient rule, minimization over matrix scalings, or enrichment of the coarse space. The comparisons above establish relevant precedents. The sharp comparison with scalar and matrix benchmarks is a result of this development. The search does not establish its priority.
 
 The comparisons on probe design cover tight frames, reconstruction under erasure, inverse moments, design criteria, allocation and sensitivity. Qualitative finiteness follows from the semialgebraic argument above. The exact count uses the model assumptions in [the corner theorem](Corners.md). The sources listed here do not establish priority for that result.
 
-The tables identify 160 passages in 106 PDF editions. Page numbers count from the first PDF page, including cover sheets. For arXiv, dates refer to first postings except for the January 2008 revision of the multispace paper and the March 2020 version of Dittmer et al. The links specify the versions used. Proceedings dates refer to publication. The Li and Widlund report carries a January 2005 title-page date and the identifier TR2004-857. The three publisher links in the opening discussion serve as bibliographic pointers. The report and journal version of the same work count as one study.
+The tables identify 168 passages in 111 PDF editions. Page numbers count from the first PDF page, including cover sheets. For arXiv, dates refer to first postings except for the January 2008 revision of the multispace paper and the March 2020 version of Dittmer et al. The links specify the versions used. Proceedings dates refer to publication. The Li and Widlund report carries a January 2005 title-page date and the identifier TR2004-857. The three publisher links in the opening discussion serve as bibliographic pointers. The report and journal version of the same work count as one study.
 
 Run `python References/Interfaces/check_scaling.py` to compare the links, digests and data tables. The optional `--pdf-dir` argument accepts a directory of the recorded editions, with any filenames. The checker locates each PDF by SHA-256 and verifies its page marker. A match identifies the passage. Interpreting it requires reading the hypotheses.

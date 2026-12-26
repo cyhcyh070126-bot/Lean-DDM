@@ -4,7 +4,7 @@
 
 Start with [simultaneous tests](../References/Interfaces/BlockTests.md) and keep the fitted residual fixed across the columns of a measured block. Loss of part of a column leads to the [trace and directional scores](../References/Interfaces/ProbeDesign.md). The [corner count](../References/Interfaces/Corners.md) measures how often the marginal cost of the directional guarantee changes discontinuously. The [reaction estimate](../References/Interfaces/LinearStep.md) uses that guarantee directly in an interface iteration.
 
-The [reciprocal case](../References/Interfaces/LinearStep.md#positive-semidefinite-reactions) adds a stiffness constraint with scalar nominal maps. The [nested criterion](../References/Interfaces/NestedErrors.md) treats separately perturbed calls. Two extensions would be noncommuting stiffnesses and simultaneous losses beyond the present budget.
+The [reciprocal case](../References/Interfaces/LinearStep.md#positive-semidefinite-reactions) adds a stiffness constraint with scalar nominal maps. The [planar threshold](../References/Interfaces/Oblique.md) retains nonnegative work but drops reciprocity. Its proof separates the two column lengths, then constructs a unit input on which the bound is attained. A higher-dimensional extension would need to justify reduction to a plane under a general measurement covariance. The [nested criterion](../References/Interfaces/NestedErrors.md) treats separately perturbed calls. Two extensions would be noncommuting stiffnesses and simultaneous losses beyond the present budget.
 
 ## Interface weights and coarse constraints
 

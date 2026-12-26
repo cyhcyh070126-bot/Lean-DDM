@@ -252,7 +252,7 @@ N(r)&=21(1+r^2)+7(r-a)_+^2\\[4pt]
 \end{aligned}
 ```
 
-Use $u_+=\max(0,u)$. For $1/2\le a\le 16/17$ the term $1-ar$ is nonnegative. On the two sides of $r=a$ the numerator equals
+Use $`u_+=\max(0,u)`$. For $1/2\le a\le 16/17$ the term $1-ar$ is nonnegative. On the two sides of $r=a$ the numerator equals
 
 ```math
 \begin{aligned}
@@ -341,7 +341,7 @@ In the intermediate interval locate a contact by the intermediate value theorem.
 
 ### Degenerate directions and mixed tests
 
-At $b=1/4$, $a=1$ the fitted numerator on $[0,1]$ is four times the denominator. Prescribe a ratio $0<r<1$ and solve the stationarity equation for $b$ with $r<a<1$. Prove the two strict inequalities defining the interior regime before taking $a$ to one. The paths for $r=1/3$ and $r=2/3$ have the same endpoint and require different limiting selections. The [rate argument](../../References/Interfaces/Phases.md#rate-of-approach) recovers the finite and infinite limits by separating $(4b-a)_+$ from $1-a^2$.
+At $b=1/4$, $a=1$ the fitted numerator on $[0,1]$ is four times the denominator. Prescribe a ratio $0<r<1$ and solve the stationarity equation for $b$ with $r<a<1$. Prove the two strict inequalities defining the interior regime before taking $a$ to one. The paths for $r=1/3$ and $r=2/3$ have the same endpoint and require different limiting selections. The [rate argument](../../References/Interfaces/Phases.md#rate-of-approach) recovers the finite and infinite limits by separating $`(4b-a)_+`$ from $1-a^2$.
 
 Replace the normalized rank-one jump by a real positive semidefinite second moment with diagonal entries $u,v$ and off-diagonal entry $w$. Expand the mean at the fixed optimizer. If both offsets are interior, variation of either one forces $zu=w=zv$. For a binding upper constraint use only inward perturbations. A decomposition into two columns gives at most two genuine tests. Compare the determinant with zero to characterize when a single direction suffices. At the original coupling, minimize the mean of the aligned and opposite tests explicitly before maximizing over their probabilities.
 

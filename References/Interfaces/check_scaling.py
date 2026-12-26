@@ -9,7 +9,7 @@ import unicodedata
 from xml.etree import ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
-PANELS = ["envelope", "patches", "saddle", "conductance", "blocks", "price", "deluxe", "links", "gap", "bounded", "excess", "layer", "finite", "phase", "primal", "fan", "mixed", "sharp", "contact", "tilt", "blocktest", "retention", "allocation", "direction", "frontier", "switches", "corners", "step", "passive", "allowance", "nested"]
+PANELS = ["envelope", "patches", "saddle", "conductance", "blocks", "price", "deluxe", "links", "gap", "bounded", "excess", "layer", "finite", "phase", "primal", "fan", "mixed", "sharp", "contact", "tilt", "blocktest", "retention", "allocation", "direction", "frontier", "switches", "corners", "step", "passive", "allowance", "nested", "oblique"]
 
 
 def rows(path):
@@ -30,7 +30,7 @@ def sources(folder=None):
     article = (HERE/"ScalingSources.md").read_text("utf8")
     editions = {}
     abstracts = {r["arxiv_id"]:r for r in rows(HERE.parent/"preprints.csv")}
-    assert len(entries) == 160
+    assert len(entries) == 168
     assert len({(r["url"],r["pdf_page"],r["marker"]) for r in entries}) == len(entries)
     for row in entries:
         url, page, marker = row["url"], int(row["pdf_page"]), row["marker"]
@@ -42,7 +42,7 @@ def sources(folder=None):
             code, v = url.split("/")[-1].split("v")
             assert code == row["document"]
             assert "v"+v in abstracts[code]["cited_versions"].split()
-    assert len(editions) == len(set(editions.values())) == 106
+    assert len(editions) == len(set(editions.values())) == 111
     assert f"The tables identify {len(entries)} passages in {len(editions)} PDF editions." in article
     if folder:
         import pymupdf
@@ -61,7 +61,7 @@ def check_data():
     expected = {"scaling.pdf", "scaling.py", "draw_scaling.py",
                 "corrections.csv", "penalty.csv", "contrast.csv", "parity.csv", "patches.csv", "links.csv", "gap.csv", "bounded.csv", "excess.csv", "layer.csv", "finite.csv",
                 "phase.csv", "primal.csv", "fan.csv", "mixed.csv", "sharp.csv", "contact.csv", "tilt.csv", "blocktest.csv",
-                "attenuation.py", "retention.csv", "direction.csv", "frontier.csv", "switches.csv", "corners.csv", "step.csv", "passive.csv", "allowance.csv", "nested.csv",
+                "attenuation.py", "retention.csv", "direction.csv", "frontier.csv", "switches.csv", "corners.csv", "step.csv", "passive.csv", "allowance.csv", "nested.csv", "oblique.csv",
                 *(name+".svg" for name in PANELS)}
     manifest = (HERE/"scaling.sha256").read_text("utf8").splitlines()
     assert len(manifest) == len(expected)
@@ -86,7 +86,7 @@ def check_data():
         assert Q(row["informed"]) == p+1
         assert Q(row["ratio"]) == Q((p+1)**2,4*p)
         assert abs(Q(row["equal"]) - (p+1)*Q(row["ratio"])) <= Q(1,10**6)
-    print(f"{len(PANELS)} vector plates, 28 tables and three source files checked.")
+    print(f"{len(PANELS)} vector plates, 29 tables and three source files checked.")
 
 
 def check_coordinates():
@@ -1410,6 +1410,77 @@ def check_coordinates():
             assert "<!-- "+text+" -->" in svg, text
 
     nested_cancellation()
+
+
+    def oblique_threshold():
+        fields = ("panel","weight","left","right","second","first","cosine","lower_sq","cost_sq")
+        table = rows(HERE/"oblique.csv")
+        assert tuple(table[0])==fields and len(table)==372
+        # Generate the three decades independently, then check the signed slopes.
+        knots = sorted(Q(i,d)*k for k in (1,10,100)
+                       for d,start,end in ((20,20,40),(10,20,50),(4,20,40))
+                       for i in range(start,end))+[Q(1000)]
+        assert len(set(knots))==211
+        threshold,profile = [],[]
+        selected = None
+        previous = None
+        for i,r in enumerate(table):
+            g,l,h,b,a,t,lo,hi = (Q(r[name]) for name in fields[1:])
+            assert 0<=l<=b<=h<=2 and 2*b==l+h
+            assert 2<a<=4 and (a-2)*(b+2)==4
+            assert lo==4*(h+4)**2/(h+2)**2 + g*l*l
+            assert hi==a*a + g*b*b and 0<=hi-lo<Q(1,10**12)
+            # A=R diag(a,b), with rotation cosine t. The two symmetric
+            # matrices below are positive semidefinite and singular.
+            assert -1<=t<=1 and (a+b)*t==2-a+b
+            cross = (a-b)**2*(1-t*t)
+            p,z = 2-2*a*t,2-2*b*t
+            assert p>=0 and z>=0 and p*z==cross
+            p,z = 12-a*a-4*a*t,12-b*b-4*b*t
+            assert p>=0 and z>=0 and p*z==4*cross
+            if i<211:
+                assert r["panel"]=="threshold" and g==knots[i]
+                assert (h-l)*2**48==1 and (l*2**48).denominator==1
+                def slope(w):
+                    return 2*g*w-16*(w+4)/(w+2)**3
+                assert slope(l)<=0<=slope(h)
+                assert hi<16 and (previous is None or previous<lo)
+                previous = hi
+                threshold.append((float(g),sqrt(float(hi))))
+                if g==1:
+                    assert lo<=12<=hi and (1+l)**2<=5<=(1+h)**2
+                    assert Q(3464095,10**6)**2<lo<=hi<Q(3464105,10**6)**2
+                if g==25:
+                    # The dyadic enclosures lie inside both intervals from
+                    # polar_root_bracket and polar_cost_bracket.
+                    assert Q(1358345673678,10**13)<l<h<Q(1358345673679,10**13)
+                    assert Q(1545988830143,10**11)<lo<=hi<Q(1545988830144,10**11)
+                    # Certify every annotated decimal with rational bounds.
+                    assert Q(135825,10**6)<l<h<Q(135835,10**6)
+                    assert Q(15459885,10**6)<lo<=hi<Q(15459895,10**6)
+                    assert Q(3931905,10**6)**2<lo<=hi<Q(3931915,10**6)**2
+                    selected = b,hi
+            else:
+                assert r["panel"]=="profile" and g==25 and l==h==Q(i-211,500)
+                assert lo==hi and selected and hi>selected[1]
+                profile.append((float(b),float(hi)))
+        u,v = map(float,selected)
+        assert len(profile)==161 and profile[0]==(0,16)
+        assert profile[67][0]<u<profile[68][0]
+        assert threshold[knots.index(25)]==(25,sqrt(v))
+        a,b = panels("oblique")
+        assert len(children(a,"line2d"))==len(children(b,"line2d"))==4
+        curves(a,(.8,1250,3.4,4.065),
+               {0:[(1,4),(1000,4)],1:threshold,2:[threshold[0]],3:[(25,sqrt(v))]},"x")
+        curves(b,(-.012,.332,15.34,16.5),
+               {0:[(0,16),(.32,16)],1:profile,2:[profile[0]],3:[(u,v)]})
+        svg = (HERE/"oblique.svg").read_text(encoding="utf8")
+        for text in ("Loss of strict contraction","Squared cost at weight 25","Second column weight",
+                     "Critical cost","Second column norm","Squared cost","3.46410","3.93191",
+                     "16","(0.13583, 15.45989)","First column only","Optimum at weight 25"):
+            assert "<!-- "+text+" -->" in svg, text
+
+    oblique_threshold()
 
     print(f"Reconciled {checked} SVG samples, 64 matrix cells, 36 mesh cells and 3,362 link cells.")
 

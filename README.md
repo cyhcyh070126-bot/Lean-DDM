@@ -14,7 +14,7 @@ Varying the [stiffness of the common primal coordinate](#primal-stiffness-and-di
 
 **Testing a fixed operator.** How many input vectors can detect its worst error? In a [real symmetric matrix family](#how-many-test-vectors-are-necessary), any collection of fewer than $n$ vectors in dimension $n$ admits a perfect fit, yet the best fixed operator has error **1**. This gives counterexamples to two general statements on spectral approximation. The [proofs and sources](References/Interfaces/BlockTests.md) specify the matrix spaces and the order of optimization.
 
-**Partial observations.** Suppose one displacement test loses a prescribed fraction of its energy. As the required directional floor rises, the maximum worst-case trace score has at most $n-1$ [interior corners](#how-many-corners-can-the-optimal-score-have) in dimension $n$. This bound is attained for every number of probes $r\ge n$. The [linear iteration bound](#a-sharp-bound-for-a-linear-interface-step) translates a measured reaction discrepancy into a sharp worst-case gain. Requiring a symmetric positive semidefinite reaction changes the [contraction threshold](#positive-semidefinite-reactions). A [two-solve counterexample](#cancellation-in-nested-iterations) shows how persistent local errors can cancel.
+**Partial observations.** Suppose one displacement test loses a prescribed fraction of its energy. As the required directional floor rises, the maximum worst-case trace score has at most $n-1$ [interior corners](#how-many-corners-can-the-optimal-score-have) in dimension $n$. This bound is attained for every number of probes $r\ge n$. The [linear iteration bound](#a-sharp-bound-for-a-linear-interface-step) translates a measured reaction discrepancy into a sharp worst-case gain. Requiring a symmetric positive semidefinite reaction changes the [contraction threshold](#positive-semidefinite-reactions). In a [planar model without symmetry](#a-sharp-threshold-without-symmetry), a discrepancy in both columns can cost less than one confined to the less expensive column. A [two-solve counterexample](#cancellation-in-nested-iterations) shows how persistent local errors can cancel.
 
 For overlapping subdomains, the [reconstruction criterion](#optimal-reconstruction-after-two-parallel-updates) determines where to join the local fields after two parallel exchanges. On a heterogeneous grid, allowing the cut to vary by row reduces the worst normalized error by **15.17%** relative to the best straight cut.
 
@@ -32,7 +32,7 @@ In a [Poisson test](#learned-and-exact-reactions-on-the-same-mesh) with a learne
     </picture>
   </a>
 </p>
-<p align="center"><em>Dependencies among 218 Lean modules. The dark path runs from Schur elimination to acceleration with previous interface updates. The 3,787 small points mark declarations with known source locations.</em></p>
+<p align="center"><em>Dependencies among 218 Lean modules. The dark path runs from Schur elimination to acceleration with previous interface updates. The 3,808 small points mark declarations with known source locations.</em></p>
 
 <p align="center">
   <a href="Visualization/proof-graph.html?raw=1"><strong>Interactive graph</strong></a> &nbsp;·&nbsp;
@@ -42,7 +42,7 @@ In a [Poisson test](#learned-and-exact-reactions-on-the-same-mesh) with a learne
   <a href="docs/FIGURES.md">All figures</a>
 </p>
 
-The [figure book](docs/FigureBook.pdf?raw=1) contains 102 plates with links to the underlying calculations. Plates 12–14 compare trace and field errors, plates 15–22 compare FE reconstructions, and plates 58–64 show optimal cuts on graded chains and nonlinear grids. Plates 65–66 test graph connectivity and interface spectra. Plates 67–71 follow vertex BDDC from element assembly to the error at each interface node. Plates 72–80 compare scalar and matrix weights on heterogeneous grids, grounded networks and a pair of positive definite trace matrices. Plates 81–84 trace the two thresholds, the near-axis error and the finite-width peak. Plates 85–90 show the effect of primal stiffness, selection of worst directions, two-jump tests and sharp bounds on the condition number. Plates 91–92 show a sharp curvature limit and the number of test inputs required in a matrix approximation problem. Plates 93–99 compare partially observed tests and show how their directional gain bounds a linear interface step. Plates 100–102 show the effect of nonnegative stiffness, the change of optimal design and cancellation between solves.
+The [figure book](docs/FigureBook.pdf?raw=1) contains 103 plates with links to the underlying calculations. Plates 12–14 compare trace and field errors, plates 15–22 compare FE reconstructions, and plates 58–64 show optimal cuts on graded chains and nonlinear grids. Plates 65–66 test graph connectivity and interface spectra. Plates 67–71 follow vertex BDDC from element assembly to the error at each interface node. Plates 72–80 compare scalar and matrix weights on heterogeneous grids, grounded networks and a pair of positive definite trace matrices. Plates 81–84 trace the two thresholds, the near-axis error and the finite-width peak. Plates 85–90 show the effect of primal stiffness, selection of worst directions, two-jump tests and sharp bounds on the condition number. Plates 91–92 show a sharp curvature limit and the number of test inputs required in a matrix approximation problem. Plates 93–99 compare partially observed tests and show how their directional gain bounds a linear interface step. Plates 100–102 show the effect of nonnegative stiffness, the change of optimal design and cancellation between solves. Plate 103 gives the threshold without reciprocity in two dimensions.
 
 <a id="the-model"></a>
 <a id="what-is-proved"></a>
@@ -427,7 +427,7 @@ The decimals are rounded. The [interior formula](References/Interfaces/Bounded.m
 
 ## Directions near a coordinate axis
 
-Subtract the unrestricted minimum for each jump *before* taking a supremum. Let $m_\infty$ allow all real weights. Write $E_h=m_h-m_\infty$ and $S(h)=\sup_{d\ne0}E_h(d)$. For aligned jumps with positive component ratio $r\le1$, put $a=4h$ and $v_+=\max(0,v)$.
+Subtract the unrestricted minimum for each jump *before* taking a supremum. Let $m_\infty$ allow all real weights. Write $E_h=m_h-m_\infty$ and $S(h)=\sup_{d\ne0}E_h(d)$. For aligned jumps with positive component ratio $r\le1$, put $a=4h$ and $`v_+=\max(0,v)`$.
 
 ```math
 \begin{aligned}
@@ -1197,6 +1197,31 @@ z, & 1/25\le z\le 1,\\[6pt]
 
 **A [jump in the best trace score](References/Interfaces/DualPrimal.lean#L18283).** The minimum gain varies continuously. When its plateau begins at $z=1/25$, the weaker requirement in (a) admits the trace optimum. Panel (b) reports the percentage loss relative to $F(0)$. It drops from a left limit of 0.25004% to zero, stays zero through $z=264/265$ and rises continuously to 0.25004% at $z=1$. The [exact data](References/Interfaces/allowance.csv) distinguish the two sides of the jump.
 
+### A sharp threshold without symmetry
+
+For a real two-dimensional discrepancy $A$, suppose $x^\top(I-A)x\ge 0$ for every $x$. Give the second column weight $g\ge1$ in the squared measurement cost $c^2=\lVert Ae_1\rVert_2^2+g\lVert Ae_2\rVert_2^2$. The [least cost](References/Interfaces/Oblique.md) at which the Euclidean operator norm of $(2I+A)/4$ can reach one is determined by the unique nonnegative root $r$,
+
+```math
+\begin{aligned}
+ g r(2+r)^3 &= 8(r+4),\\[7pt]
+ a &= 2+\frac{4}{2+r},\\[7pt]
+ c_{\min}(g)^2 &= a^2+g r^2.
+\end{aligned}
+```
+
+The [attaining discrepancy](References/Interfaces/Oblique.md#unique-minimum-and-equality) has column lengths $a,r$. This is a one-step criterion. For equal weights, a [matrix at the threshold](References/Interfaces/Oblique.md#one-step-and-many-steps) reduces every error by a factor of four over four steps.
+
+<p align="center">
+  <a href="References/Interfaces/oblique.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/oblique-mobile.svg">
+      <img src="References/Interfaces/oblique.svg" width="1080" alt="The critical cost rises from 3.46410 toward four as the second column weight increases. At weight 25 a second column of norm 0.13583 minimizes the squared cost at 15.45989.">
+    </picture>
+  </a>
+</p>
+
+**The second column lowers the cost even at high weight.** Panel (a) shows the critical cost against $g$ on a logarithmic horizontal scale. At $g=25$ the threshold is approximately $3.93191$. Panel (b) shows the squared cost at that weight along the family attaining unit norm. Its minimum occurs at $b\approx0.13583$ and equals $15.45989$ to five decimal places. Using the first column alone gives $b=0$ and squared cost $16$. The [table](References/Interfaces/oblique.csv) contains rational bounds for the minima and exact samples of the cost curve.
+
 ### Cancellation in nested iterations
 
 For $F(x)=x/2$ and $S(y)=-y/2$, the unperturbed fixed point is zero. Adding one to the inner output and $\delta$ to the outer output gives
@@ -1500,13 +1525,13 @@ The [coverage review](docs/Coverage.md) separates the statements checked in Lean
 
 The [classical theory](References/Classical.md) begins with [Schwarz's alternating construction (1870)](https://www.e-rara.ch/download/pdf/29398852.pdf#page=11). [Lions (1988)](https://www.ddm.org/DD01/On_the_Schwarz_Alternating_Method._I.pdf#page=5) relates boundary exchange to orthogonal projections. The subspace proofs draw on [Xu (1992)](https://www.cs.jhu.edu/~misha/ReadingSeminar/Papers/Xu1992.pdf#page=7) and [Xu and Zikatanov (2002)](https://geodesic.mathdoc.fr/articles/10.1090/S0894-0347-02-00398-3/). The interface formulation follows the block elimination approach in [Toselli and Widlund (2005)](https://link.springer.com/book/10.1007/b137868).
 
-The [literature survey](docs/LiteratureSurvey.md) and [passage comparisons](References/ClaimAudit.md) distinguish the hypotheses in each source from those used in Lean. The [interface source register](References/Interfaces/ScalingSources.md) compares 160 passages from 106 PDF editions. Topics include adaptive face eigenproblems, jump-dependent weights, spectral approximation, weak sharp minima, frame erasures and the sensitivity of optimal values.
+The [literature survey](docs/LiteratureSurvey.md) and [passage comparisons](References/ClaimAudit.md) distinguish the hypotheses in each source from those used in Lean. The [interface source register](References/Interfaces/ScalingSources.md) compares 168 passages from 111 PDF editions. Topics include adaptive face eigenproblems, jump-dependent weights, spectral approximation, weak sharp minima, frame erasures and the sensitivity of optimal values.
 
-The [joint graph](Visualization/README.md#reading-the-graph) contains 8,475 declarations in 218 modules, including [24 root modules](docs/Foundations.md#root-modules). Its 36,957 direct references between distinct declarations give 752 directed pairs of distinct modules. Of the [3,787 source locations](Visualization/README.md#counting-the-theorem-points), 3,773 are explicit theorem declarations, 13 are projections of proof fields and one is an instance.
+The [joint graph](Visualization/README.md#reading-the-graph) contains 8,497 declarations in 218 modules, including [24 root modules](docs/Foundations.md#root-modules). Its 36,989 direct references between distinct declarations give 752 directed pairs of distinct modules. Of the [3,808 source locations](Visualization/README.md#counting-the-theorem-points), 3,794 are explicit theorem declarations, 13 are projections of proof fields and one is an instance.
 
-The [full explorer](Visualization/explorer.html?raw=1) distinguishes references in types from references in proofs. The [71 step-by-step proofs](docs/Foundations.md) and [90 proof paths](Supplements/Atlas/Paths.md) give shorter routes through the graph.
+The [full explorer](Visualization/explorer.html?raw=1) distinguishes references in types from references in proofs. The [73 step-by-step proofs](docs/Foundations.md) and [90 proof paths](Supplements/Atlas/Paths.md) give shorter routes through the graph.
 
-The [companion index](References/ProofIndex.md#how-to-read-the-evidence) classifies 167 theorems by their relation to the literature. Together with [71 results on grounded patches and column cuts](References/Columns/Proofs.md) and [1,200 on interface and matrix spectra, probe design and linear iteration](References/Interfaces/Proofs.md), these give 1,438 entries in the companion search.
+The [companion index](References/ProofIndex.md#how-to-read-the-evidence) classifies 167 theorems by their relation to the literature. Together with [71 results on grounded patches and column cuts](References/Columns/Proofs.md) and [1,221 on interface and matrix spectra, probe design and linear iteration](References/Interfaces/Proofs.md), these give 1,459 entries in the companion search.
 
 The [edition notes](docs/LiteratureSurvey.md#editions-and-online-access) document source versions and access limits. The [historical cross-check](References/Archive/README.md) records gaps in the bibliography. The [theory guide](docs/ROADMAP.md) identifies the geometric and algebraic assumptions for each application.
 
@@ -1516,7 +1541,7 @@ The [numerical records](docs/Results.md), [proof review](docs/ScientificReview.m
 
 <a id="lean-and-the-proof-graph"></a>
 
-To replay the interface module and check all 31 plates in a configured checkout, run `lake env python References/Interfaces/replay.py` and `python References/Interfaces/check_scaling.py --plates`. The first command compiles the interface module, audits its axioms and invokes `leanchecker`. The second checks the data, plotted coordinates and vector pages.
+To replay the interface module and check all 32 plates in a configured checkout, run `lake env python References/Interfaces/replay.py` and `python References/Interfaces/check_scaling.py --plates`. The first command compiles the interface module, audits its axioms and invokes `leanchecker`. The second checks the data, plotted coordinates and vector pages.
 
 The repository pins [Lean 4.36.0](lean-toolchain) and [Mathlib fc4f59e](lake-manifest.json). With [elan](https://github.com/leanprover/elan) and Python 3.13 installed, run the following commands from the repository root.
 

@@ -165,7 +165,7 @@ Positive work alone does not imply the plateau. Let $A=(9/5)e_2e_1^\top$. The tr
  \langle x,Nx\rangle\ge\lVert x\rVert_2^2/10.
 ```
 
-It [fails reciprocity](DualPrimal.lean#L18490). After attenuation of the first probe the discrepancy passes at $c=9/5$. For $x=2e_1+e_2$ the updated vector is $e_1+(7/5)e_2$. The [squared norm ratio for this input](DualPrimal.lean#L18505) is $74/125>9/16$. This example concerns one-step amplification. All eigenvalues of its triangular iteration matrix are $1/2$.
+It [fails reciprocity](DualPrimal.lean#L18490). After attenuation of the first probe the discrepancy passes at $c=9/5$. For $x=2e_1+e_2$ the updated vector is $e_1+(7/5)e_2$. The [squared norm ratio for this input](DualPrimal.lean#L18505) is $74/125>9/16$. This example concerns one-step amplification. All eigenvalues of its triangular iteration matrix are $1/2$. The [planar calculation](Oblique.md) gives the exact cost of losing contraction without reciprocity for two orthogonal tests.
 
 ### Choosing the relaxation
 

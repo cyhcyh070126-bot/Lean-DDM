@@ -2,7 +2,7 @@
 
 [The model](../README.md#the-model) · [3D explorer](../Visualization/explorer.html?raw=1) · [Historical sources](../References/Classical.md) · [More proof paths](../Supplements/Atlas/Paths.md)
 
-## 71 routes through the proofs
+## 73 routes through the proofs
 
 In the downloaded explorer, choose **Follow a proof** and use the numbered steps. Each step after the first uses the preceding declaration in its Lean body. Other hypotheses and dependencies still enter at every step. The links below open the actual source lines.
 
@@ -691,6 +691,26 @@ In the downloaded explorer, choose **Follow a proof** and use the numbered steps
 | 2 | [`DualPrimal.nested_limit_iff`](../References/Interfaces/DualPrimal.lean#L18553) | **Identify the fixed point.** z = u  ⇔  eₖ → 0<br>If the Lipschitz constants have product below one and u is a fixed point, the defect determines whether the limit is exact. |
 | 3 | [`DualPrimal.nested_pair_iff`](../References/Interfaces/DualPrimal.lean#L18733) | **Compare two convergent orbits.** (aₖ, bₖ) and (aₖ, −bₖ)<br>Assume S has a Lipschitz inverse on its range. Both limits equal u exactly when the shared inner error and the outer error tend to zero. |
 
+### 72. Planar reactions · Nonreciprocal step
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.polar_unit_pair`](../References/Interfaces/DualPrimal.lean#L18985) | **Normalize a direction.** x² + y² = 1,  bx = ay<br>Divide (a, b) by its length. A positive first component gives a unit vector with x positive. |
+| 2 | [`DualPrimal.polar_attained_gain`](../References/Interfaces/DualPrimal.lean#L18992) | **Align the two contributions.** t + q = 4<br>For positive z, w, q and t, normalize (qz + tw, q(2 + u) − tv). The two terms in (2I + A)(x, y) align and their lengths add to four. |
+| 3 | [`DualPrimal.polar_attain`](../References/Interfaces/DualPrimal.lean#L19015) | **Construct the discrepancy.** a = 2 + 4/(2 + r)<br>For 0 ≤ r ≤ 2 take p = (a + r)/2 and q = (a − r)/2. The trial reaction has nonnegative work. The step preserves the norm of the chosen input at cost a² + gr². |
+| 4 | [`DualPrimal.polar_threshold`](../References/Interfaces/DualPrimal.lean#L19069) | **Locate the failure threshold.** B ≥ (2 + 4/(2 + r))² + gr²<br>For g ≥ 1 choose the root in [0, 2]. An admissible step can reach unit gain exactly when its squared measurement budget B meets this threshold. |
+| 5 | [`DualPrimal.polar_critical`](../References/Interfaces/DualPrimal.lean#L19082) | **Determine the critical root.** gr(2 + r)³ = 8(r + 4)<br>There is a unique nonnegative root. For every budget below the critical cost all admissible planar steps are strict Euclidean contractions. |
+
+### 73. Planar reactions · Lower bound from work
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.polar_dot`](../References/Interfaces/DualPrimal.lean#L18894) | **Bound a cross term.** ac + bd ≤ pq<br>For vectors (a, b) and (c, d) of lengths p and q, subtracting (ac + bd)² from p²q² gives (ad − bc)². |
+| 2 | [`DualPrimal.polar_shift`](../References/Interfaces/DualPrimal.lean#L18902) | **Split the shifted action.** 4 ≤ t + q<br>A unit input with gain at least one for (2I + A)/4 gives this inequality for the lengths t = ‖(2 + u, z)‖ and q = ‖(v, w)‖. |
+| 3 | [`DualPrimal.polar_ge_two`](../References/Interfaces/DualPrimal.lean#L18921) | **Remove the scalar shift.** 2 ≤ p + q<br>With p = ‖(u, z)‖ the shifted length t is at most 2 + p. The discrepancy must therefore contribute at least two. |
+| 4 | [`DualPrimal.polar_cap`](../References/Interfaces/DualPrimal.lean#L18932) | **Impose nonnegative work.** (2 + b)a ≥ 8 + 2b<br>Write a = p + q and b = \|p − q\|. The work bound u + q ≤ 1 restricts these lengths whenever a unit input fails to contract. |
+| 5 | [`DualPrimal.polar_threshold`](../References/Interfaces/DualPrimal.lean#L19069) | **Bound the measured cost.** B ≥ a² + gb² ≥ (2 + 4/(2 + r))² + gr²<br>For g ≥ 1 the weighted column cost dominates a² + gb². A tangent at the positive root r gives the second inequality. A constructed step attains equality. |
+
 ## Root modules
 
 The combined export has 24 modules with no incoming reference from a different project module. Both declaration types and proof bodies count. Imports alone do not create an edge. For example, `DDM.Maximum` imports `DDM.Poisson`, but its exported declarations do not refer to any declaration in that module.
@@ -715,7 +735,7 @@ A root may use Mathlib, Lean primitives and earlier results within the same file
 | `ReactionForms` | Positive forms for reaction measurements | [`DDM.Probes.Pos.cauchy`](../Supplements/Probes/ReactionForms.lean#L56) | 15 | 37 |
 | `HybridNewton` | Local nonlinear corrections | [`DDM.HybridNewton.correction`](../Supplements/SolverBridge/HybridNewton.lean#L29) | 8 | 0 |
 | `Ref.WeightedRows` | Positive comparison weights | [`WeightedRows.scaling`](../References/WeightedRows.lean#L38) | 4 | 5 |
-| `Ref.DualPrimal` | BDDC weights and primal coupling | [`DualPrimal.spectral_obstruction`](../References/Interfaces/DualPrimal.lean#L2934) | 1200 | 0 |
+| `Ref.DualPrimal` | BDDC weights and primal coupling | [`DualPrimal.spectral_obstruction`](../References/Interfaces/DualPrimal.lean#L2934) | 1221 | 0 |
 | `Ref.ColumnCut` | Optimal cuts on nonlinear grids | [`ColumnCut.grounded_cut`](../References/Columns/ColumnCut.lean#L443) | 71 | 0 |
 | `Ref.OptimalCut` | Optimal cut for a pair of parallel updates | [`OptimalCut.optimal`](../References/OptimalCut.lean#L212) | 23 | 0 |
 | `Ref.TwoPass` | Parallel interface products | [`TwoPass.radius`](../References/TwoPass.lean#L56) | 8 | 1 |

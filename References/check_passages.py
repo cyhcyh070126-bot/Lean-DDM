@@ -241,7 +241,7 @@ def main():
     # roles and source comparisons are checked separately by check_paths.py and the chapter verifiers.
     ref_rows = mod.companion_records()
     other = {r["theorem"] for r in ref_rows}
-    assert len(other) == len(ref_rows) == 1438
+    assert len(other) == len(ref_rows) == 1459
     assert not other.intersection(index)
     assert set(points.values()) == set(index) | other
     assert len(points) == len(index) + len(other)

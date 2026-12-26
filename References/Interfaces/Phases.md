@@ -124,7 +124,7 @@ Equality in either holds exactly at $b=1/4$ and $a\ge1$, or $\tau=80/3$ and $h\g
 
 ## Selection of the worst jump
 
-Sorting the absolute components and choosing like signs reduces the fitted maximum to one real variable. Write $r$ for the smaller absolute component divided by the larger one, and $\xi_+=\max(0,\xi)$. The [reduction](DualPrimal.lean#L6425) allows independent signs of the original components and includes the axes.
+Sorting the absolute components and choosing like signs reduces the fitted maximum to one real variable. Write $r$ for the smaller absolute component divided by the larger one, and $`\xi_+=\max(0,\xi)`$. The [reduction](DualPrimal.lean#L6425) allows independent signs of the original components and includes the axes.
 
 ```math
 \begin{aligned}
@@ -235,7 +235,7 @@ To see why, evaluate $\Phi$ at $s=t=z$. Every feasible moment gives $C$ there. S
 
 The boundary allows additional solutions. At $0<b<2/5$ and $a=z$, the optimal moments satisfy [the inequalities](DualPrimal.lean#L8014) $zu\le w$ and $zv\le w$. Some are rank one and others are rank two. Across all normalized parameters, [uniqueness](DualPrimal.lean#L8163) holds exactly when $b>0$ and either $b\ge2/5$ or $a\ne z$.
 
-The [two jumps](DualPrimal.lean#L7791) $(1,1)$ and $(1,-1)$ realize $X_{\ast}$ with probabilities $p_+$ and $1-p_+$, where
+The [two jumps](DualPrimal.lean#L7791) $(1,1)$ and $(1,-1)$ realize $X_{\ast}$ with probabilities $`p_+`$ and $`1-p_+`$, where
 
 ```math
  p_+=\frac{(1+z)(1-b)}{2(1-bz)} .

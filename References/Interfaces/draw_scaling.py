@@ -1204,13 +1204,58 @@ def nested(data):
     return fig
 
 
+def oblique(data):
+    """Threshold for the weighted measurement and its scalar minimization."""
+    fig, (a,b) = axes(["Loss of strict contraction", "Squared cost at weight 25"])
+    fig.set_size_inches(12,5.52)
+    for ax in (a,b):
+        pos = ax.get_position()
+        ax.set_position([pos.x0,.265,pos.width,.590])
+    rows = series(data["oblique"])
+    weights,costs = np.array([(float(Fraction(r[1])),float(Fraction(r[8])))
+                             for r in rows if r[0]=="threshold"]).T
+    norms,profile = np.array([(float(Fraction(r[4])),float(Fraction(r[8])))
+                             for r in rows if r[0]=="profile"]).T
+    selected, = [r for r in rows if r[0]=="threshold" and Fraction(r[1])==25]
+    u,v = float(Fraction(selected[4])),float(Fraction(selected[8]))
+
+    ticks = [1,3,10,25,100,300,1000]
+    a.set_xscale("log")
+    a.set_xticks(ticks,[str(k) for k in ticks])
+    a.xaxis.set_minor_locator(NullLocator())
+    a.set(xlim=(.8,1250),xlabel="Second column weight",
+          ylim=(3.4,4.065),yticks=np.arange(34,41)/10,ylabel="Critical cost")
+    b.set_xticks(np.arange(5)*.08,["0","0.08","0.16","0.24","0.32"])
+    b.set(xlim=(-.012,.332),xlabel="Second column norm",
+          ylim=(15.34,16.5),yticks=np.arange(154,165,2)/10,ylabel="Squared cost")
+
+    base = dict(color="#596875",ls=(0,(5,2.8)),lw=1.8)
+    mark = dict(ls="",marker="o",ms=9,color=RED,mec="white",mew=1.25,zorder=5)
+    start = dict(ls="",marker="s",ms=7.8,mfc="white",mew=1.7,zorder=4)
+    a.plot([1,1000],[4,4],**base)
+    b.plot([0,.32],[16,16],**base)
+    a.plot(weights,np.sqrt(costs),color=BLUE,lw=2.35)
+    b.plot(norms,profile,color=TEAL,lw=2.35)
+    a.plot(1,np.sqrt(costs[0]),color=BLUE,**start)
+    b.plot(0,profile[0],color=TEAL,**start)
+    a.plot(25,np.sqrt(v),**mark)
+    b.plot(u,v,**mark)
+    label(a,1,np.sqrt(costs[0]),f"{np.sqrt(costs[0]):.5f}",64,-4)
+    label(a,25,np.sqrt(v),f"{np.sqrt(v):.5f}",46,-63)
+    label(b,0,profile[0],"16",29,58)
+    label(b,u,v,f"({u:.5f}, {v:.5f})",0,88)
+    key(fig,[Line2D([],[],label="First column only",**base),
+             Line2D([],[],label="Optimum at weight 25",**mark)])
+    return fig
+
+
 PLATES = (("envelope",envelope), ("patches",patches), ("saddle",saddle),
           ("conductance",conductance), ("blocks",blocks), ("price",price), ("deluxe",deluxe), ("links",links), ("gap",gap),
           ("bounded",bounded), ("excess",excess), ("layer",layer), ("finite",finite),
           ("phase",phase), ("primal",primal), ("fan",fan), ("mixed",mixed), ("sharp",sharp), ("contact",contact), ("tilt",tilt), ("blocktest",blocktest),
           ("retention",retention), ("allocation",allocation), ("direction",direction), ("frontier",frontier),
           ("switches",switches), ("corners",corners), ("step",step), ("passive",passive),
-          ("allowance",allowance), ("nested",nested))
+          ("allowance",allowance), ("nested",nested), ("oblique",oblique))
 
 
 def main():

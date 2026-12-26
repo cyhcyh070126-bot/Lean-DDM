@@ -4,9 +4,12 @@
 
 At each site $i$ let $c_i$ be the column and $r_i$ the row. The two solvers read columns $a$ and $b$, with $b<a$. Retain the left value if $c_i\le t_{r_i}$ and the right value otherwise. The integer cuts satisfy
 
-$$
- b\le t_p<a,\qquad t_p\le t_q+D(p,q).
-$$
+```math
+\begin{aligned}
+ b&\le t_p<a,\\[5pt]
+ t_p&\le t_q+D(p,q).
+\end{aligned}
+```
 
 Here $D$ takes nonnegative integer values, vanishes on the diagonal and satisfies the triangle inequality. It may be asymmetric. A zero budget imposes a straight cut. The choice $D(p,q)=s|p-q|$ permits at most $s$ columns of movement per row. A budget at least $a-b-1$ between distinct rows leaves the rows independent.
 
@@ -14,26 +17,32 @@ Here $D$ takes nonnegative integer values, vanishes on the diagonal and satisfie
 
 Denote the two potential errors at site $i$ by $L_i,R_i$. For a proposed ceiling $v$, every $R_i>v$ forces the cut in its row to reach at least $c_i$. Propagate these lower bounds to every row. The least candidate is
 
-$$
- t_q(v)=\max\left(\{b\}\cup\{c_i-D(r_i,q)\mid R_i>v\}\right).
-$$
+```math
+\begin{aligned}
+ E_q(v)&=\lbrace c_i-D(r_i,q)\mid R_i>v\rbrace,\\[6pt]
+ t_q(v)&=\max\bigl(\lbrace b\rbrace\cup E_q(v)\bigr).
+\end{aligned}
+```
 
-Truncating a negative difference to zero has no effect because $b\ge0$. The triangle inequality propagates this envelope consistently. A bound is impossible if it excludes a compulsory value or forces two incompatible choices. The exact optimum is the largest number in the union of the following finite sets.
+Truncating a negative difference to zero has no effect because $b\ge0$. The triangle inequality propagates this envelope consistently. A bound is impossible if it excludes a compulsory value or forces two incompatible choices. Let $\mathcal P$ consist of all ordered pairs $(i,j)$ with $c_j+D(r_i,r_j)\le c_i$. The exact optimum is the largest number in the union of the following finite sets.
 
-$$
- \{L_j:c_j\le b\}\ \cup\ \{R_i:a\le c_i\}
- \ \cup\ \{\min(R_i,L_j):c_j+D(r_i,r_j)\le c_i\}.
-$$
+```math
+\begin{aligned}
+ &\lbrace L_j\mid c_j\le b\rbrace,\\[5pt]
+ &\lbrace R_i\mid a\le c_i\rbrace,\\[5pt]
+ &\lbrace \min(R_i,L_j)\mid (i,j)\in\mathcal P\rbrace.
+\end{aligned}
+```
 
 The diagonal supplies at least one term on a nonempty grid. To prove necessity, whenever the cut reaches $i$ it also reaches $j$ in such a pair. Either the right cost at $i$ or the left cost at $j$ must be paid. For sufficiency insert the lower envelope at the proposed bound. Any wrongly selected left value would violate a compulsory cost or a pair constraint. Each excluded right value has already forced its own row. This also gives the pointwise least minimizing cut.
 
 To see why the maximum suffices, call it $w$ and let $v\ge w$. Every forced site satisfies $c_i<a$, since any site at or beyond $a$ has $R_i\le w$. Thus $t_q(v)<a$. For each forced site, the triangle inequality gives
 
-$$
-c_i-D(r_i,p)\le c_i-D(r_i,q)+D(p,q).
-$$
+```math
+D(r_i,q)-D(r_i,p)\le D(p,q).
+```
 
-Taking the maximum over those sites and the common lower bound $b$ proves the row constraint. The diagonal identity gives $t_{r_i}(v)\ge c_i$ at each forced site. If a site $j$ with $L_j>v$ were nevertheless taken from the left, then $c_j>b$. Finiteness would give a forced site $i$ with $c_j+D(r_i,r_j)\le c_i$. The corresponding minimum would exceed $v$. This contradicts the definition of $w$. Conversely, if any admissible boundary meets $v$, its row values dominate all the propagated lower bounds. In particular $t(w)$ is the pointwise least optimizer.
+Add $c_i-D(r_i,q)$ to both sides. Taking the maximum over the forced sites and the common lower bound $b$ proves the row constraint. The diagonal identity gives $t_{r_i}(v)\ge c_i$ at each forced site. If a site $j$ with $L_j>v$ were nevertheless taken from the left, then $c_j>b$. Finiteness would give a forced site $i$ with $c_j+D(r_i,r_j)\le c_i$. The corresponding minimum would exceed $v$. This contradicts the definition of $w$. Conversely, if any admissible boundary meets $v$, its row values dominate all the propagated lower bounds. In particular $t(w)$ is the pointwise least optimizer.
 
 The [Lean definition](ColumnCut.lean#L840) uses a nonempty double maximum. When $c_i\ge a$ or $c_j\le b$ it uses the corresponding compulsory cost, which dominates the pair minimum. Every compulsory cost occurs on the diagonal. The fallback for a nonconflicting pair is the diagonal minimum at $i$. Thus the double maximum equals the displayed union maximum, even if one of its first two sets is empty.
 
@@ -45,9 +54,12 @@ A legal cut passes column $a$ from the right response and column $b$ from the le
 
 Write $A_0=B_0=I$ and define the candidate fields by
 
-$$
- A_{n+1}=P\circ B_n,\qquad B_{n+1}=Q\circ A_n.
-$$
+```math
+\begin{aligned}
+ A_{n+1}&=P\circ B_n,\\[5pt]
+ B_{n+1}&=Q\circ A_n.
+\end{aligned}
+```
 
 After $n\ge1$ simultaneous updates the [actual field](ColumnCut.lean#L965) takes $A_n(u)$ through the last cut and $B_n(u)$ thereafter. Choose $L_i$ and $R_i$ as the suprema of the absolute deviations of these two fields at $i$. A finite maximum of sitewise suprema equals the supremum of the maximum. The [terminal error test](ColumnCut.lean#L1015) proves this by identifying the same set of upper bounds. The [schedule theorem](ColumnCut.lean#L1047) minimizes over sequences chosen independently of the initial field, with feasible boundaries at every update. A constant sequence equal to the optimizing terminal boundary is sufficient. A schedule chosen after observing the input has different quantifiers.
 
@@ -63,11 +75,13 @@ Two consequences are testable without a PDE solve. Relaxing any directed budget 
 
 More explicitly, let $J$ be the exact peak loss and $\widehat J$ the estimated loss. Write $\widehat t$ for the least estimated minimizer and $t^\star$ for an exact minimizer. Applying the [fixed-cut estimate](ColumnCut.lean#L1136) twice gives
 
-$$
- J(\widehat t)\le\widehat J(\widehat t)+v
- \le\widehat J(t^\star)+v
- \le J(t^\star)+u+v.
-$$
+```math
+\begin{aligned}
+ J(\widehat t)&\le\widehat J(\widehat t)+v\\[5pt]
+ &\le\widehat J(t^\star)+v\\[5pt]
+ &\le J(t^\star)+u+v.
+\end{aligned}
+```
 
 See [the perturbation theorem](ColumnCut.lean#L1148) and [the sharp example](ColumnCut.lean#L1189). For componentwise upper bounds one may take $v=0$. Using an estimated interface residual as a sitewise bound without a further estimate would invalidate this argument.
 
@@ -94,9 +108,12 @@ The columns in this table are outward rounded. Different paths can give the same
 
 For each of 12 problems and ten integer allowances, [movement.py](movement.py) evaluates the pair formula at the lower and upper score tables. It independently computes the same two optima by a recurrence. If $C_p(m)$ is the score in row $p$ at cut $m$, initialize $F_1(m)=C_1(m)$ and use
 
-$$
- F_p(m)=\max\left(C_p(m),\min_{n:\,|m-n|\le s} F_{p-1}(n)\right).
-$$
+```math
+\begin{aligned}
+ H_p(m)&=\min_{\lvert m-n\rvert\le s} F_{p-1}(n),\\[6pt]
+ F_p(m)&=\max\bigl(C_p(m), H_p(m)\bigr).
+\end{aligned}
+```
 
 The minimum over the final row is the least feasible peak. Both calculations use the same certified inputs. The 240 comparisons test the optimization step independently of the formula, while [matrix.py](matrix.py) checks the linear field construction separately.
 

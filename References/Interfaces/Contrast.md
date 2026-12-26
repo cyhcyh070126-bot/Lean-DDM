@@ -395,7 +395,7 @@ Q(w,d)&=\frac{3}{16}(x^2+y^2)\\[4pt]
 
 For $d\ne0$ write $R(w,d)=Q(w,d)/J(d)$. At fixed $w$, maximizing this quotient gives the condition number by the complementary projection argument. The [operator identification](DualPrimal.lean#L5085) holds for all real diagonal entries. The identification with the trace problem uses the coordinate expansion above and the [general face calculation](DualPrimal.lean#L3154). The numerical test also assembles the full operator.
 
-**One choice for all jumps.** At $s=t=5/8$ the [quotient is constant](DualPrimal.lean#L3941) and equals $7/4$. To rule out a better pair, consider the jumps $d_+=(1,1,0)$ and $d_-=(1,-1,0)$. Set $Q_\pm=Q(w,d_\pm)$ and define $J_\pm$ in the same way. For $\Delta=(s-5/8)^2+(t-5/8)^2$, a [weighted sum](DualPrimal.lean#L3947) eliminates both linear terms.
+**One choice for all jumps.** At $s=t=5/8$ the [quotient is constant](DualPrimal.lean#L3941) and equals $7/4$. To rule out a better pair, consider the jumps $`d_+=(1,1,0)`$ and $`d_-=(1,-1,0)`$. Set $Q_\pm=Q(w,d_\pm)$ and define $J_\pm$ in the same way. For $\Delta=(s-5/8)^2+(t-5/8)^2$, a [weighted sum](DualPrimal.lean#L3947) eliminates both linear terms.
 
 ```math
 \begin{aligned}

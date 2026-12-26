@@ -759,6 +759,28 @@ ROUTES = [
          "If the Lipschitz constants have product below one and u is a fixed point, the defect determines whether the limit is exact."),
         ("DualPrimal.nested_pair_iff", "Compare two convergent orbits", "(aₖ, bₖ) and (aₖ, −bₖ)",
          "Assume S has a Lipschitz inverse on its range. Both limits equal u exactly when the shared inner error and the outer error tend to zero.")]),
+    ("Planar reactions · Nonreciprocal step", [
+        ("DualPrimal.polar_unit_pair", "Normalize a direction", "x² + y² = 1,  bx = ay",
+         "Divide (a, b) by its length. A positive first component gives a unit vector with x positive."),
+        ("DualPrimal.polar_attained_gain", "Align the two contributions", "t + q = 4",
+         "For positive z, w, q and t, normalize (qz + tw, q(2 + u) − tv). The two terms in (2I + A)(x, y) align and their lengths add to four."),
+        ("DualPrimal.polar_attain", "Construct the discrepancy", "a = 2 + 4/(2 + r)",
+         "For 0 ≤ r ≤ 2 take p = (a + r)/2 and q = (a − r)/2. The trial reaction has nonnegative work. The step preserves the norm of the chosen input at cost a² + gr²."),
+        ("DualPrimal.polar_threshold", "Locate the failure threshold", "B ≥ (2 + 4/(2 + r))² + gr²",
+         "For g ≥ 1 choose the root in [0, 2]. An admissible step can reach unit gain exactly when its squared measurement budget B meets this threshold."),
+        ("DualPrimal.polar_critical", "Determine the critical root", "gr(2 + r)³ = 8(r + 4)",
+         "There is a unique nonnegative root. For every budget below the critical cost all admissible planar steps are strict Euclidean contractions.")]),
+    ("Planar reactions · Lower bound from work", [
+        ("DualPrimal.polar_dot", "Bound a cross term", "ac + bd ≤ pq",
+         "For vectors (a, b) and (c, d) of lengths p and q, subtracting (ac + bd)² from p²q² gives (ad − bc)²."),
+        ("DualPrimal.polar_shift", "Split the shifted action", "4 ≤ t + q",
+         "A unit input with gain at least one for (2I + A)/4 gives this inequality for the lengths t = ‖(2 + u, z)‖ and q = ‖(v, w)‖."),
+        ("DualPrimal.polar_ge_two", "Remove the scalar shift", "2 ≤ p + q",
+         "With p = ‖(u, z)‖ the shifted length t is at most 2 + p. The discrepancy must therefore contribute at least two."),
+        ("DualPrimal.polar_cap", "Impose nonnegative work", "(2 + b)a ≥ 8 + 2b",
+         "Write a = p + q and b = |p − q|. The work bound u + q ≤ 1 restricts these lengths whenever a unit input fails to contract."),
+        ("DualPrimal.polar_threshold", "Bound the measured cost", "B ≥ a² + gb² ≥ (2 + 4/(2 + r))² + gr²",
+         "For g ≥ 1 the weighted column cost dominates a² + gb². A tangent at the positive root r gives the second inequality. A constructed step attains equality.")]),
 ]
 
 

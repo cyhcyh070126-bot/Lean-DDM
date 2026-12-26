@@ -40,7 +40,7 @@ The trace of the exact left solution at step $n$ is $r_m(d)^{2n}\sin(my)$. Every
 
 ## Material uncertainty
 
-For $0<\mu_-\le\mu\le\mu_+$ the two-material D–N error multiplier is $1-\omega(1+\mu)$. Its worst absolute value on the interval is attained at an endpoint. Equating the two opposite endpoint values gives
+For $`0<\mu_-\le\mu\le\mu_+`$ the two-material D–N error multiplier is $1-\omega(1+\mu)$. Its worst absolute value on the interval is attained at an endpoint. Equating the two opposite endpoint values gives
 
 ```math
 \omega_*=\frac{2}{2+\mu_-+\mu_+},\qquad

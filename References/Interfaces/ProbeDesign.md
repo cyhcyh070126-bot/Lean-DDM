@@ -152,7 +152,7 @@ Here $x_i$ is a squared scale. Its energy contribution is $\ell_i x_i$. Above $d
  \sum_j B_{ij}\frac{a_j}{s_j}=\ell_i.
 ```
 
-To see the exchange, let $\delta_i=(\ell_i-a_i)_+$ and $\sigma_j=(a_j-\ell_j)_+$. Their common sum is $P$. For a deficit and a surplus, $a_i/s_i<1/q<a_j/s_j$. When $P>0$, transfer equal capacities in both directions,
+To see the exchange, let $`\delta_i=(\ell_i-a_i)_+`$ and $`\sigma_j=(a_j-\ell_j)_+`$. Their common sum is $P$. For a deficit and a surplus, $a_i/s_i<1/q<a_j/s_j$. When $P>0$, transfer equal capacities in both directions,
 
 ```math
  B_{ij}=B_{ji}=

@@ -57,6 +57,7 @@ arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versio
 1612.00593,https://arxiv.org/abs/1612.00593,2016-12-02,PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation,"Qi, Charles R. | Su, Hao | Mo, Kaichun | Guibas, Leonidas J.",v1 v2,,1,0,2026-12-23
 1612.01354,https://arxiv.org/abs/1612.01354,2016-12-05,A semi-analytical approach for the positive semidefinite Procrustes problem,"Gillis, Nicolas | Sharma, Punit",v1 v2,v2,0,2,2026-12-26
 1701.06951,https://arxiv.org/abs/1701.06951,2017-01-24,A fast and stable test to check if a weakly diagonally dominant matrix is a nonsingular M-matrix,"Azimzadeh, Parsiad",v1 v2 v3 v4,v4,0,2,2026-12-23
+1702.02486,https://arxiv.org/abs/1702.02486,2017-02-08,Approximating the Real Structured Stability Radius with Frobenius Norm Bounded Perturbations,"Guglielmi, Nicola | Gurbuzbalaban, Mert | Mitchell, Tim | Overton, Michael",v1,v1,0,2,2026-12-26
 1703.06494,https://arxiv.org/abs/1703.06494,2017-03-19,Coupling parallel adaptive mesh refinement with a nonoverlapping domain decomposition solver,"Kůs, Pavel | Šístek, Jakub",v1,v1,0,1,2026-12-25
 1704.07674,https://arxiv.org/abs/1704.07674,2017-04-25,An adaptive BDDC algorithm in variational form for mortar discretizations,"Peng, Jie | Shu, Shi | Wang, Junxian",v1,v1,0,1,2026-12-25
 1705.05201,https://arxiv.org/abs/1705.05201,2017-05-15,On the convergence rate of the Dirichlet-Neumann iteration for unsteady thermal fluid structure interaction,"Monge, Azahar | Birken, Philipp",v1,v1,0,1,2026-12-26
@@ -75,6 +76,7 @@ arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versio
 1810.04845,https://arxiv.org/abs/1810.04845,2018-10-11,Some remarks on Birkhoff-James orthogonality of linear operators,"Sain, Debmalya | Paul, Kallol | Mal, Arpita",v1,v1,0,1,2026-12-25
 1812.03889,https://arxiv.org/abs/1812.03889,2018-12-10,Regularization by architecture: A deep prior approach for inverse problems,"Dittmer, Sören | Kluth, Tobias | Maass, Peter | Baguer, Daniel Otero",v1 v2,v2,0,1,2026-12-26
 1812.05300,https://arxiv.org/abs/1812.05300,2018-12-13,Monotonicity based shape reconstruction in electrical impedance tomography,"Harrach, Bastian | Ullrich, Marcel",v1,,1,0,2026-12-23
+1812.06689,https://arxiv.org/abs/1812.06689,2018-12-17,Extremal rank-one convex integrands and a conjecture of Šverák,"Guerra, André",v1 v2,v2,0,1,2026-12-26
 1906.10028,https://arxiv.org/abs/1906.10028,2019-06-24,Infinite-dimensional inverse problems with finite measurements,"Alberti, Giovanni S. | Santacesaria, Matteo",v1 v2 v3,v3,0,1,2026-12-23
 1907.01139,https://arxiv.org/abs/1907.01139,2019-07-02,A posteriori error analysis for Schwarz overlapping domain decomposition methods,"Chaudhry, Jehanzeb | Estep, Don | Tavener, Simon",v1 v2 v3 v4,v4,1,2,2026-12-23
 1907.10550,https://arxiv.org/abs/1907.10550,2019-07-24,Exploiting variable precision in GMRES,"Gratton, Serge | Simon, Ehouarn | Titley-Peloquin, David | Toint, Philippe",v1 v2,v2,0,1,2026-12-23
@@ -89,6 +91,7 @@ arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versio
 2001.10950,https://arxiv.org/abs/2001.10950,2020-01-29,Calder\'on's Inverse Problem with a Finite Number of Measurements II: Independent Data,"Alberti, Giovanni S. | Santacesaria, Matteo",v1 v2,v2,0,1,2026-12-23
 2002.00657,https://arxiv.org/abs/2002.00657,2020-02-03,Greedy Quasi-Newton Methods with Explicit Superlinear Convergence,"Rodomanov, Anton | Nesterov, Yurii",v1 v2 v3,,1,0,2026-12-23
 2002.01714,https://arxiv.org/abs/2002.01714,2020-02-05,Operators on anti-dual pairs: Generalized Schur complement,"Tarcsay, Zsigmond | Titkos, Tamás",v1,v1,0,1,2026-12-25
+2002.07052,https://arxiv.org/abs/2002.07052,2020-02-17,Nearest $\Omega$-stable matrix via Riemannian optimization,"Noferini, Vanni | Poloni, Federico",v1 v2,v2,0,1,2026-12-26
 2004.03507,https://arxiv.org/abs/2004.03507,2020-04-07,A deterministic algorithm to compute the cosine measure of a finite positive spanning set,"Hare, Warren | Jarry-Bolduc, Gabriel",v1,v1,0,4,2026-12-23
 2004.13137,https://arxiv.org/abs/2004.13137,2020-04-27,Convergence and quasi-optimal cost of adaptive algorithms for nonlinear operators including iterative linearization and algebraic solver,"Haberl, Alexander | Praetorius, Dirk | Schimanko, Stefan | Vohralik, Martin",v1,v1,0,1,2026-12-23
 2006.03706,https://arxiv.org/abs/2006.03706,2020-06-05,Learning from Non-Random Data in Hilbert Spaces: An Optimal Recovery Perspective,"Foucart, Simon | Liao, Chunyang | Shahrampour, Shahin | Wang, Yinsong",v1 v2,v2,0,1,2026-12-23
@@ -100,6 +103,7 @@ arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versio
 2009.01287,https://arxiv.org/abs/2009.01287,2020-09-02,Uniform subspace correction preconditioners for discontinuous Galerkin methods with $hp$-refinement,"Pazner, Will | Kolev, Tzanio",v1,v1,0,3,2026-12-23
 2010.09088,https://arxiv.org/abs/2010.09088,2020-10-18,Energy-based error bound of physics-informed neural network solutions in elasticity,"Guo, Mengwu | Haghighat, Ehsan",v1 v2,,2,0,2026-12-23
 2010.09691,https://arxiv.org/abs/2010.09691,2020-10-19,Probabilistic Linear Solvers for Machine Learning,"Wenger, Jonathan | Hennig, Philipp",v1 v2,,1,0,2026-12-23
+2010.15954,https://arxiv.org/abs/2010.15954,2020-10-29,Finding the nearest passive or non-passive system via Hamiltonian eigenvalue optimization,"Fazzi, Antonio | Guglielmi, Nicola | Lubich, Christian",v1 v2,v2,0,2,2026-12-26
 2011.05761,https://arxiv.org/abs/2011.05761,2020-10-28,A new probabilistic model for optimal frames in erasure's recovery,"Loukili, S. | Maslouhi, M.",v1 v2,v2,0,3,2026-12-26
 2101.02959,https://arxiv.org/abs/2101.02959,2021-01-08,Parallel Newton-Krylov-BDDC and FETI-DP deluxe solvers for implicit time discretizations of the cardiac Bidomain equations,"Huynh, Ngoc Mai Monica | Pavarino, Luca Franco | Scacchi, Simone",v1 v2,v2,0,1,2026-12-25
 2101.08407,https://arxiv.org/abs/2101.08407,2021-01-21,The Birkhoff-James orthogonality and norm attainment for multilinear maps,"Choi, Geunsu | Kim, Sun Kwang",v1,v1,0,1,2026-12-25
@@ -139,6 +143,7 @@ arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versio
 2312.15594,https://arxiv.org/abs/2312.15594,2023-12-25,Scalable Approximate Optimal Diagonal Preconditioning,"Gao, Wenzhi | Qu, Zhaonan | Udell, Madeleine | Ye, Yinyu",v1 v2,v2,0,1,2026-12-25
 2401.09609,https://arxiv.org/abs/2401.09609,2024-01-17,The cosine measure relative to a subspace,"Audet, Charles | Hare, Warren | Jarry-Bolduc, Gabriel",v1 v2,v2,0,4,2026-12-23
 2405.04433,https://arxiv.org/abs/2405.04433,2024-05-07,Learning local Dirichlet-to-Neumann maps of nonlinear elliptic PDEs with rough coefficients,"Boutilier, Miranda | Brenner, Konstantin | Miguez, Larissa",v1,,1,0,2026-12-23
+2406.02203,https://arxiv.org/abs/2406.02203,2024-06-04,Minimum-norm solutions of the non-symmetric semidefinite Procrustes problem,"Gillis, Nicolas | Sicilia, Stefano",v1 v2,v2,0,2,2026-12-26
 2406.07108,https://arxiv.org/abs/2406.07108,2024-06-11,On the power of adaption and randomization,"Krieg, David | Novak, Erich | Ullrich, Mario",v1 v2,,1,0,2026-12-23
 2406.14418,https://arxiv.org/abs/2406.14418,2024-06-20,Worst-Case Learning under a Multi-fidelity Model,"Foucart, Simon | Hengartner, Nicolas",v1,v1,0,3,2026-12-23
 2407.13713,https://arxiv.org/abs/2407.13713,2024-07-18,Orthogonality of bilinear forms and application to matrices,"Roy, Saikat | Senapati, Tanusri | Sain, Debmalya",v1,v1,0,1,2026-12-25

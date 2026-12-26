@@ -111,7 +111,7 @@ The coefficient is nonnegative, and the equal jump gives equality even if the we
  s_1=s_2=\tfrac12+\min(h,\tfrac18).
 ```
 
-**One pair for each jump.** Write $v_+=\max(0,v)$. Minimizing each square in $112Q$ over $|4s_i-2|\le a$ amounts to [projection onto an interval](DualPrimal.lean#L4119). This also handles a zero component. For fixed component magnitudes the fitted numerator is independent of the signs. The [denominator is smallest](DualPrimal.lean#L4185) when $xy\ge0$. Dividing by the larger squared magnitude gives
+**One pair for each jump.** Write $`v_+=\max(0,v)`$. Minimizing each square in $112Q$ over $|4s_i-2|\le a$ amounts to [projection onto an interval](DualPrimal.lean#L4119). This also handles a zero component. For fixed component magnitudes the fitted numerator is independent of the signs. The [denominator is smallest](DualPrimal.lean#L4185) when $xy\ge0$. Dividing by the larger squared magnitude gives
 
 ```math
 \begin{aligned}

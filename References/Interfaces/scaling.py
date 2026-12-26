@@ -1322,6 +1322,46 @@ def nested_study():
             x = y
 
 
+OBLIQUE_COLUMNS = (
+    "panel weight left right second first cosine lower_sq cost_sq"
+)
+
+
+def oblique_study():
+    """Dyadic enclosures of the stationary points and exact equality witnesses."""
+    q = Fraction
+
+    def sample(panel,g,left,right):
+        b = (left+right)/2
+        a = 2+4/(2+b)
+        cosine = (2-a+b)/(a+b)
+        assert -1<=cosine<=1 and a>=b>=0
+        # The first term decreases with b, the second increases.
+        lower = (2+4/(2+right))**2+g*left**2
+        value = a*a+g*b*b
+        assert 0<=value-lower<q(1,10**12)
+        return panel,g,left,right,b,a,cosine,lower,value
+
+    def minimum(g):
+        left,right = q(0),q(2)
+        for _ in range(49):
+            b = (left+right)/2
+            if g*b*(2+b)**3<8*(b+4):
+                left = b
+            else:
+                right = b
+        return sample("threshold",g,left,right)
+
+    for decade in (1,10,100):
+        for start,parts,count in ((1,20,20),(2,10,30),(5,4,20)):
+            for i in range(count):
+                yield minimum(decade*(start+q(i,parts)))
+    yield minimum(q(1000))
+    for i in range(161):
+        b = q(i,500)
+        yield sample("profile",q(25),b,b)
+
+
 def encode(header, rows, digits=8):
     stream = io.StringIO()
     writer = csv.writer(stream, lineterminator="\n")
@@ -1366,6 +1406,7 @@ def tables():
         "passive": encode(PASSIVE_COLUMNS, passive_study()),
         "allowance": encode(ALLOWANCE_COLUMNS, allowance_study()),
         "nested": encode(NESTED_COLUMNS, nested_study()),
+        "oblique": encode(OBLIQUE_COLUMNS, oblique_study()),
         "links": encode("left right left_weight deluxe scalar relative", independent_links()),
         "corrections": encode("share left_weight deluxe scalar equal relative", matrix_checks()),
         "penalty": encode("contrast equal informed ratio", network_checks()),
@@ -1401,6 +1442,7 @@ def verify(write=False):
     print("113 scaled errors, two semidefinite reactions and 13 signed iterates per case checked.")
     print("336 positive allowances and the excluded left limit of the minimax trace score checked.")
     print("41 outer perturbations and 328 exact nested updates checked.")
+    print("211 weighted thresholds and 161 costs at weight 25 checked.")
     print("1,681 link pairs, 81 coupling shares and 64 dense pairs with 192 matrix competitors passed.")
 
 
