@@ -1700,7 +1700,7 @@ The [reference-free test](docs/TubeBalance.md) divides by the sum of both curren
 
 [Suite C](docs/Results.md#nonlinear-interior-prediction) counts **local Newton calls** over 96 cases per load. Both hybrids require more calls at the lowest load. Counts exclude training and residual checks.
 
-The baseline takes two Picard steps. Each network initializes one step, with or without a linear readout term. Totals cover 288 runs.
+The baseline takes two Picard steps. Each network supplies the initial prediction for one Picard step. The two readouts differ in whether they include a linear term. Each total covers 288 runs.
 
 | Load | Picard | With term | Without term |
 |---|---:|---:|---:|
