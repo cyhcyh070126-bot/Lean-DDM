@@ -30,7 +30,7 @@ def sources(folder=None):
     article = (HERE/"ScalingSources.md").read_text("utf8")
     editions = {}
     abstracts = {r["arxiv_id"]:r for r in rows(HERE.parent/"preprints.csv")}
-    assert len(entries) == 155
+    assert len(entries) == 160
     assert len({(r["url"],r["pdf_page"],r["marker"]) for r in entries}) == len(entries)
     for row in entries:
         url, page, marker = row["url"], int(row["pdf_page"]), row["marker"]
@@ -42,7 +42,7 @@ def sources(folder=None):
             code, v = url.split("/")[-1].split("v")
             assert code == row["document"]
             assert "v"+v in abstracts[code]["cited_versions"].split()
-    assert len(editions) == len(set(editions.values())) == 103
+    assert len(editions) == len(set(editions.values())) == 106
     assert f"The tables identify {len(entries)} passages in {len(editions)} PDF editions." in article
     if folder:
         import pymupdf

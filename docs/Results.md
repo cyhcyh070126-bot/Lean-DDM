@@ -22,7 +22,7 @@ For the [reference BDDC problem](../References/Interfaces/Phases.md#sharp-curvat
 
 ## Optimal scalar weights and loss of coupling information
 
-[Unrestricted weights](../References/Interfaces/Contrast.md) · [Bounded weights](../References/Interfaces/Bounded.md) · [Primal stiffness](../References/Interfaces/Phases.md) · [103 source editions](../References/Interfaces/ScalingSources.md)
+[Unrestricted weights](../References/Interfaces/Contrast.md) · [Bounded weights](../References/Interfaces/Bounded.md) · [Primal stiffness](../References/Interfaces/Phases.md) · [106 source editions](../References/Interfaces/ScalingSources.md)
 
 On two reflected triangular grids, coefficients with pointwise ratio between $1/4$ and $16$ have the [uniform minimax weight](../References/Interfaces/DualPrimal.lean#L1542) $2/3$. The [two inclusion tests](../References/Interfaces/patches.csv) give optimal weights of 0.88747 and 0.67067 for individual pairs. In the [two-network family](../References/Interfaces/penalty.csv), observing all diagonal blocks leaves the system ambiguous. At conductance ratio 64 the best common weight gives 1072.75390625 against the informed minimum of 65. These numbers refer to spectral condition numbers.
 

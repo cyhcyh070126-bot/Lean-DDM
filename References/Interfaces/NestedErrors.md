@@ -35,9 +35,18 @@ The [counterexample](DualPrimal.lean#L18643) works for every initial value. The 
 \end{aligned}
 ```
 
-Consequently the [exact condition](DualPrimal.lean#L18632) is $b=a/2$. At cancellation, (17) gives $0\le4/3$. The estimate remains valid. A positive upper bound cannot rule out zero error.
+Consequently the [exact condition](DualPrimal.lean#L18632) is $b=a/2$. For $a=1$ and $b=1/2$, (17) gives $0\le4/3$. The estimate remains valid. A positive upper bound cannot rule out zero error.
 
-This comparison refers to the specified preprint revision and to actual additive errors. A guarantee over **all** errors allowed by two tolerance bounds has different quantifiers. No inference about the wording of the journal article is needed.
+The [comparison of later statements](ScalingSources.md#relaxation-and-errors-in-nested-solves) separates necessity from an estimate. The same example applies to the general nested iteration in Andersson (2025, Theorem 2). In contrast, Luneau and Deteix (2025, Theorem 2.1) bound the distance between the limits of two convergent trajectories. For uniform error bounds $\delta_1,\delta_2$ that estimate gives
+
+```math
+ \lVert \widehat x_*-x_*\rVert
+ \le\frac{q\delta_1+\delta_2}{1-pq}.
+```
+
+Here the distance is zero and the right side is $4/3$.
+
+The observation about Birken refers to the specified preprint revision and to actual additive errors. A guarantee over **all** errors allowed by two tolerance bounds has different quantifiers. No inference about the wording of the journal article is needed.
 
 ## Signed cancellation
 
@@ -74,7 +83,7 @@ If $x_k\to z$, continuity gives the [limit](DualPrimal.lean#L18542) $r_k\to z-S(
 
 [Separate decay](DualPrimal.lean#L18571) still suffices. If the two errors satisfy $\lVert a_k\rVert+\lVert b_k\rVert\le C\lVert r_k\rVert$ for some fixed $C\ge0$, it is [also necessary](DualPrimal.lean#L18584). Such a lower bound on the combined effect rules out cancellation. It does not follow from upper Lipschitz estimates alone.
 
-The related [single-map result](../../Supplements/SolverBridge/VanishingDefect.lean#L41) applies to the composition $S\circ F$ and the defect of the observed iterates. It also gives convergence from vanishing defect without first assuming that the trajectory has a limit.
+For strict contractions on a complete metric space, the corresponding stability criterion is classical. See [Berinde (2002), Theorem 1(v)](ScalingSources.md#relaxation-and-errors-in-nested-solves). The related [single-map result](../../Supplements/SolverBridge/VanishingDefect.lean#L41) applies to the composition $S\circ F$ and the defect of the observed iterates. It also gives convergence from vanishing defect without first assuming that the trajectory has a limit.
 
 ## Two trajectories with opposite outer errors
 

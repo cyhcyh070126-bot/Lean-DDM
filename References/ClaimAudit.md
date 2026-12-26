@@ -4,7 +4,7 @@
 
 Convergence for each initial vector, a contraction factor uniform in the mesh and a computable stopping test require different estimates. The comparisons below identify which estimates the cited results supply. They cover selected papers and specific classes of learned solvers.
 
-The [averaging and probe comparison](Interfaces/ScalingSources.md) has its own register of 155 page locations in 103 PDFs. Its rows compare the mathematics of that study with the literature. They do not enlarge the earlier classification sample.
+The [averaging and probe comparison](Interfaces/ScalingSources.md) has its own register of 160 page locations in 106 PDFs. Its rows compare the mathematics of that study with the literature. They do not enlarge the earlier classification sample.
 
 ## What we counted
 

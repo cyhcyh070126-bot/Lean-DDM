@@ -155,7 +155,7 @@ The squared measured losses are $\min\lbrace c,1\rbrace ^2/165$ and $c^2/165$, r
 
 **Two reactions with the same worst gain.** In (a) the horizontal coordinate and legend levels denote $c$. The dashed curve allows any reaction matrix. The solid curve imposes symmetry and positive semidefiniteness. In (b) each trajectory starts at $x_0=e_1$ and uses one fixed reaction. The plotted quantity is $e_1^\top x_m$ at odd indices. Level 1 uses the low endpoint and levels 5, 6 and 6.25 use the high endpoint. The four [signed multipliers](DualPrimal.lean#L18157) are $3/4$, $-3/4$, $-1$ and $-17/16$. The first two trajectories agree at every even update.
 
-The [table](passive.csv) records both reaction endpoints at $c=j/16$ for $0\le j\le112$. Each level contains the 13 updates from 0 to 12. The [generator](scaling.py) compares the rational recurrences with explicit six-dimensional matrix products. An [independent calculation](check_scaling.py) checks every field by taking exact powers and reads back the plotted coordinates.
+The [table](passive.csv) records both reaction endpoints at $c=j/16$ for $0\le j\le112$. Each level contains the initial state and twelve subsequent iterates. The [generator](scaling.py) compares the rational recurrences with explicit six-dimensional matrix products. An [independent calculation](check_scaling.py) checks every field by taking exact powers and reads back the plotted coordinates.
 
 ### The role of reciprocity
 
