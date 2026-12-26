@@ -14,6 +14,20 @@ The [exchange model](../References/Interfaces/Exchange.md) uses the step $(tI+A)
 
 For the [square probe experiment](../References/Interfaces/Allocation.md#measurements-and-failure-costs) at quarter relaxation, each scenario attenuates one column. The divisor bounds and the strict gap between the two smallest divisors enter the [crossing theorem](../References/Interfaces/DualPrimal.lean#L21319) and the [optimal design](../References/Interfaces/DualPrimal.lean#L21794). The [spectral endpoint](../References/Interfaces/DualPrimal.lean#L21832), [strict order](../References/Interfaces/DualPrimal.lean#L21926) and [strict chord inequality](../References/Interfaces/DualPrimal.lean#L21912) describe the active part of the frontier.
 
+### Changes of operator, metric and information
+
+All three studies concern a common fixed point and linear discrepancies satisfying the work inequality above. The first uses a distinguished unit-weight direction. The second permits a new isotropic budget at each step. The third replaces the basis by a tight frame.
+
+| Hypotheses | Conclusion | Lean |
+|---|---|---|
+| All other weights at least $((t+2)(2t+1))^2$ | Uniform geometric decay for arbitrary admissible products exactly below $(2t+2)^2$ | [Equivalence](../References/Interfaces/DualPrimal.lean#L22303) |
+| Weights $(1,g)$ with $1\le g<(t+1)^2$ | A nonzero error returns below that budget. All fixed steps are stable at the constructed cost if $(2t+2)^2\le(2t+4)(1+g)$. | [Construction](../References/Interfaces/DualPrimal.lean#L22990) · [Separation](../References/Interfaces/DualPrimal.lean#L23012) |
+| Stagewise separation of normalized weights, budgets at most the normalized sign-reversal cost | A finite product with one change-of-energy factor for each pair of adjacent steps | [Product](../References/Interfaces/DualPrimal.lean#L23119) |
+| Isotropic stage budgets and prescribed weights | The product of individual gains is attained for every initial vector | [Exact gain](../References/Interfaces/DualPrimal.lean#L22642) |
+| Nonzero initial error, deterministic policies observing the current discrepancy | The product of optimal gains is the least guarantee. At one step the greatest simultaneous quadratic penalty is $(1-G^2)/v^2$. | [Minimax](../References/Interfaces/DualPrimal.lean#L22686) · [Coefficient](../References/Interfaces/DualPrimal.lean#L23203) |
+| One attenuated probe in a tight frame of bound $b$, least surviving weight $a>0$ | Exact one-step and fixed spectral failure costs use weights $a,b$ | [Thresholds](../References/Interfaces/DualPrimal.lean#L22787) |
+| More probes than dimensions, common loss strictly between zero and one | At fixed bound and count, every unequal tight frame has strictly smaller margins than an equal-length tight frame | [Equal energies](../References/Interfaces/DualPrimal.lean#L22849) · [Strict comparison](../References/Interfaces/DualPrimal.lean#L22912) |
+
 ## Partial observations and optimal probes
 
 Here $r$ is the number of test columns in dimension $n$, and $s_i\ge1$ determines the lost fraction $1/s_i$ of column energy. The total initial energy is one. The [notation and proof](../References/Interfaces/ProbeDesign.md) distinguish the symmetric fit from the arbitrary linear reaction discrepancy.

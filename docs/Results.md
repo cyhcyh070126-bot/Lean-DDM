@@ -1,5 +1,17 @@
 # Mathematical results and numerical protocols
 
+## Changes in the reaction and its measurement
+
+[Plates 113–115](FIGURES.md) compare three linear problems with a common equilibrium. Each sampled value illustrates a formula whose parameters are quantified in the [theorem register](THEOREMS.md#changes-of-operator-metric-and-information).
+
+| Study | Controlled quantities | Result |
+|---|---|---|
+| [Switching](../References/Interfaces/Switching.md) | Quarter step, one light axis, all other weights at least 400 | The threshold for uniform geometric decay is 36. At budget 25 an admissible step raises the squared norm to $17/16$ while reducing the energy to $9/80$ of its initial value. |
+| [Relaxation](../References/Interfaces/Vary.md) | Six pairs of budgets 1 and 16 | The least worst-case norm ratio is approximately 0.01101. This holds even if the current discrepancy is visible before the choice of weight. |
+| [Redundancy](../References/Interfaces/Frame.md) | Four planar probes, unit total energy, loss of five sixths in one squared response | Equal lengths give one-step and fixed spectral thresholds of approximately 3.73536 and exactly $19/3$. |
+
+The switching comparison separates the first exchange from long products. In the schedule experiment all current matrices are eligible again at the same budget, irrespective of past costs. The frame experiment instead holds a damaged measurement rule fixed while testing the norm or spectrum of a single step.
+
 ## Fixed and changing reactions
 
 For the [two-step example](../References/Interfaces/Exchange.md#a-two-step-return), set the squared budget to 12 and the relaxation to one quarter. The same initial vector gives three different outcomes at step twelve.
@@ -38,7 +50,7 @@ For the [reference BDDC problem](../References/Interfaces/Phases.md#sharp-curvat
 
 ## Optimal scalar weights and loss of coupling information
 
-[Unrestricted weights](../References/Interfaces/Contrast.md) · [Bounded weights](../References/Interfaces/Bounded.md) · [Primal stiffness](../References/Interfaces/Phases.md) · [Nonreciprocal reactions](../References/Interfaces/Oblique.md) · [Relaxation and stability](../References/Interfaces/Spectral.md) · [Matrix completion](../References/Interfaces/Completion.md) · [123 source editions](../References/Interfaces/ScalingSources.md)
+[Unrestricted weights](../References/Interfaces/Contrast.md) · [Bounded weights](../References/Interfaces/Bounded.md) · [Primal stiffness](../References/Interfaces/Phases.md) · [Nonreciprocal reactions](../References/Interfaces/Oblique.md) · [Relaxation and stability](../References/Interfaces/Spectral.md) · [Matrix completion](../References/Interfaces/Completion.md) · [137 source editions](../References/Interfaces/ScalingSources.md)
 
 On two reflected triangular grids, coefficients with pointwise ratio between $1/4$ and $16$ have the [uniform minimax weight](../References/Interfaces/DualPrimal.lean#L1542) $2/3$. The [two inclusion tests](../References/Interfaces/patches.csv) give optimal weights of 0.88747 and 0.67067 for individual pairs. In the [two-network family](../References/Interfaces/penalty.csv), observing all diagonal blocks leaves the system ambiguous. At conductance ratio 64 the best common weight gives 1072.75390625 against the informed minimum of 65. These numbers refer to spectral condition numbers.
 
@@ -438,7 +450,7 @@ Across [16 material patterns and seven starts](ReactionReuse.md#finite-catalogue
 
 The Lean kernel checks the formal statements and proofs. Mesh assembly, model fitting, numerical trajectories and plots use separate computational checks. The [mathematical guide](../Supplements/Atlas/README.md) connects classical results with [field recovery](../Supplements/Atlas/Reconstruction.md), [reuse of stored reactions](../Supplements/Atlas/HistoryGuard.md) and [nonlinear field predictions](../Supplements/Atlas/NonlinearLift.md). The projection and interface estimates require the stated coercivity, stability or residual assumptions. The discretization and training experiments test particular meshes and loads.
 
-The combined graph contains 218 modules, 8,732 declarations, [3,970 source locations](../Visualization/README.md#counting-the-theorem-points) and 37,661 direct dependencies excluding self-references. The [reaction supplement](../Supplements/Probes/README.md) adds 236 explicit theorems and nine source-located projections of proof fields. Its [statements](../Supplements/Probes/claims.csv) and [direct references](../Supplements/Probes/edges.csv) extend the archived graph. The [companion index](../References/ProofIndex.md) adds 167 explicit theorems in 23 files. The [column-cut export](../References/Columns/Proofs.md) contributes 71 more. The [interface export](../References/Interfaces/Proofs.md) contributes 1,383. The [verification guide](../Verification/README.md) gives the commands for the exports, which now appear together in the animations and both HTML viewers.
+The combined graph contains 218 modules, 8,850 declarations, [4,032 source locations](../Visualization/README.md#counting-the-theorem-points) and 37,998 direct dependencies excluding self-references. The [reaction supplement](../Supplements/Probes/README.md) adds 236 explicit theorems and nine source-located projections of proof fields. Its [statements](../Supplements/Probes/claims.csv) and [direct references](../Supplements/Probes/edges.csv) extend the archived graph. The [companion index](../References/ProofIndex.md) adds 167 explicit theorems in 23 files. The [column-cut export](../References/Columns/Proofs.md) contributes 71 more. The [interface export](../References/Interfaces/Proofs.md) contributes 1,445. The [verification guide](../Verification/README.md) gives the commands for the exports, which now appear together in the animations and both HTML viewers.
 
 The [earlier 154-module export](../Supplements/Atlas/README.md#how-to-audit-a-claim) contains **4,606 declarations** and **18,654 distinct direct dependencies** between different declarations. The [edge table](../Supplements/Atlas/dependencies.csv) distinguishes references in types from references in bodies. The [statement register](../Verification/Proofs.csv) lists its 2,104 source-located theorems. Each of the 457 core theorems has [a formula, hypotheses and proof notes](../Verification/TheoremInventory.json). The register gives specific source relationships for 381. A [companion for the remaining 76](Blueprint/Origins.md) distinguishes seven comparisons with published formulas, 56 local derivations and 13 statements about examples. The 1,647 supplementary theorems are indexed by chapter. [Source guide and limits](ScientificReview.md) · [Historical citations](../References/Classical.md)
 

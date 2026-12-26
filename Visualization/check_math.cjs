@@ -23,6 +23,7 @@ const doc = mathjax.document("", {InputJax: tex, OutputJax: new SVG({fontCache:"
 const narrow = new Set(["README.md", "References/Columns/Corridor.md", "References/Interfaces/README.md", "References/Interfaces/Mesh.md",
   "References/Interfaces/ProbeDesign.md", "References/Interfaces/Corners.md", "References/Interfaces/LinearStep.md", "References/Interfaces/NestedErrors.md", "References/Interfaces/Oblique.md",
   "References/Interfaces/Spectral.md", "References/Interfaces/Completion.md",
+  "References/Interfaces/Switching.md", "References/Interfaces/Vary.md", "References/Interfaces/Frame.md",
   "References/Interfaces/Exchange.md", "References/Interfaces/Allocation.md",
   "References/Interfaces/Contrast.md", "References/Interfaces/Bounded.md", "References/Interfaces/Phases.md", "References/Interfaces/BlockTests.md", "References/Interfaces/ScalingSources.md", "docs/Blueprint/Contrast.md"]);
 const counts = {files: 0, inline: 0, display: 0};

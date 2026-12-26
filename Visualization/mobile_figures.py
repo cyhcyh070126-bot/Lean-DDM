@@ -92,6 +92,14 @@ two("Interfaces", "optimal-probes", 397.44, 354, [(216,354,432,43,1)])
 two("Interfaces", "exchange-envelope", 397.44, 354, [(216,354,432,43,1)])
 two("Interfaces", "optimal-exchange", 397.44, 354, [(216,354,432,43,1)])
 two("Interfaces", "probe-chord", 397.44, 354, [(216,354,432,43,1)])
+# Keep the three parameter curves together on one legend row. Trim only
+# the gaps between keys so every glyph and marker retains its print scale.
+LAYOUT[ROOT / "References/Interfaces/weighted-switch.svg"] = ((864,397.44), (432,783), [
+    (0,0,432,354,0,0,1), (432,0,432,354,0,360,1),
+    (38,360,131,31,6,714,1), (177,360,144,31,137,714,1), (329,360,146,31,281,714,1),
+    (480,360,350,31,41,745,1)])
+two("Interfaces", "varied-exchanges", 397.44, 354, [(113,360,381,31,1), (490,360,261,31,1)])
+two("Interfaces", "redundant-frame", 397.44, 354, [(182,360,312,31,1), (502,360,177,31,1)])
 LAYOUT[ROOT / "References/Interfaces/blocktest.svg"] = ((864,397.44), (432,812), [
     (0,0,432,354,0,0,1), (166,354,326,43,53,354,1),
     (432,0,432,354,0,408,1), (493,354,204,43,114,762,1)])

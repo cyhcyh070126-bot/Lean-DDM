@@ -4,7 +4,7 @@
 
 Lean-DDM is a Lean 4 and Mathlib library for domain decomposition. The [proofs](docs/Proofs.md) relate interface residuals to errors in reconstructed fields. The [experiments](#numerical-experiments) compare classical and hybrid solvers with global finite element (FE) solutions.
 
-[Schwarz](#schwarz-iteration-and-interface-error-estimates) · [BDDC](#vertex-bddc-under-mesh-refinement) · [Probe design](#displacement-tests-under-partial-loss) · [Reconstruction](#optimal-reconstruction-after-two-parallel-updates) · [Learned reactions](#learned-and-exact-reactions) · [Reproduce the results](#reproduce-the-results)
+[Schwarz](#schwarz-iteration-and-interface-error-estimates) · [BDDC](#vertex-bddc-under-mesh-refinement) · [Probe design](#displacement-tests-under-partial-loss) · [Changing reactions](#stability-under-weighted-measurements) · [Reconstruction](#optimal-reconstruction-after-two-parallel-updates) · [Learned reactions](#learned-and-exact-reactions) · [Reproduce the results](#reproduce-the-results)
 
 <p align="center">
   <a href="docs/figures/proof-graph.svg?raw=1" title="Open the rotating graph">
@@ -16,7 +16,7 @@ Lean-DDM is a Lean 4 and Mathlib library for domain decomposition. The [proofs](
     </picture>
   </a>
 </p>
-<p align="center"><em>Proof dependencies across 218 Lean modules and 3,970 source locations. The dark path runs from Schur elimination to acceleration using past interface updates.</em></p>
+<p align="center"><em>Proof dependencies across 218 Lean modules and 4,032 source locations. The dark path runs from Schur elimination to acceleration using past interface updates.</em></p>
 
 <p align="center">
   <a href="Visualization/proof-graph.html?raw=1"><strong>Interactive graph</strong></a> &nbsp;·&nbsp;
@@ -26,7 +26,7 @@ Lean-DDM is a Lean 4 and Mathlib library for domain decomposition. The [proofs](
   <a href="docs/FIGURES.md">All figures</a>
 </p>
 
-The [figure book](docs/FigureBook.pdf?raw=1) contains 112 plates linked to their calculations.
+The [figure book](docs/FigureBook.pdf?raw=1) contains 115 plates linked to their calculations.
 
 | Problem | Result |
 |---|---|
@@ -854,6 +854,30 @@ As the spectral requirement tightens, the optimal ratio rises to one, where equa
 
 **[Strict concavity](References/Interfaces/Allocation.md#the-spectral-endpoint-and-the-shape-of-the-frontier).** (a) The optimal contraction margin nearly follows its chord as the required spectral margin increases. (b) The gap is magnified by $10^9$. Its unscaled midpoint value is about $9.062\times10^{-10}$. [Rational bounds](References/Interfaces/probe-chord.csv) confirm a positive gap at all 99 interior samples.
 
+### Redundant displacement tests
+
+For a [tight frame](References/Interfaces/Frame.md) of bound $b$, let probe $i$ lose a fraction $\ell_i$ of its squared response, one probe at a time. Both failure thresholds depend on the family only through $b$ and the least surviving weight $a$. For $a>0$ and relaxation $1/(t+2)$ with $t\ge0$, the smallest squared budget permitting a fixed step with spectral radius at least one is
+
+```math
+\begin{aligned}
+ a&=b-\max_i\ell_i\lVert w_i\rVert^2,\\[6pt]
+ S&=\min\{(2t+2)^2a,(2t+4)(a+b)\}.
+\end{aligned}
+```
+
+With more probes than dimensions and the same partial loss $0<\ell<1$, equal probe lengths maximize both the spectral threshold and the [one-step contraction threshold](References/Interfaces/Frame.md#two-failure-thresholds) among tight frames of the same bound.
+
+<p align="center">
+  <a href="References/Interfaces/redundant-frame.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/redundant-frame-mobile.svg">
+      <img src="References/Interfaces/redundant-frame.svg" width="1080" alt="Contraction and spectral thresholds for four probes. Both peak at an equal division of energy between two pairs.">
+    </picture>
+  </a>
+</p>
+
+**[Four probes in the plane](References/Interfaces/redundant-frame.csv).** Two orthonormal bases rotated by $45^\circ$ share unit energy. (a) At equal allocation, a loss of $5/6$ gives thresholds $3.7354$ and $19/3$ for a quarter step. (b) At this loss, the spectral branches cross at allocations $1/7$ and $6/7$.
+
 ## Spectra of BDDC and FETI-DP
 
 $T$ embeds assembled traces into the energy space, $L$ averages copies, $M$ measures jumps and $S$ lifts them. Assume $LT=I$, $MS=I$ and $TL+SM=I$. In [finite dimensions](References/Interfaces/README.md#setting), local adjoints use the energy inner product. The preconditioned operators are
@@ -1413,6 +1437,50 @@ One [constant relaxation](References/Interfaces/Exchange.md#optimal-constant-rel
 
 At $B=12$ the [optimum](References/Interfaces/optimal-exchange.csv) $(6-\sqrt{11})/20\approx0.13417$ reduces the worst one-step gain from $1$ to about $0.92665$, giving $0.40086$ after twelve linear exchanges. Bias at the common fixed point adds a forcing term.
 
+### Stability under weighted measurements
+
+Let $t=1/\omega-2\ge0$. At each exchange the linear discrepancy $A_j$ may change, subject to nonnegative work of $I-A_j$ and the same equilibrium. Give one direction of a fixed orthonormal basis weight one and every other direction weight at least $g$. Set $s=(t+2)(2t+1)$. Under the budget $\sum_i q_i\lVert A_j e_i\rVert^2\le B$, [uniform exponential decay](References/Interfaces/Switching.md) in any real finite dimension of at least two holds exactly for $B<B_{\rm crit}$ in the following range.
+
+```math
+ B_{\rm crit}=(2t+2)^2,\qquad g\ge s^2.
+```
+
+The restriction on $g$ suffices for this threshold. For $1\le g<(t+1)^2$, [two reflected matrices](References/Interfaces/Switching.md#a-necessary-weight-in-the-plane) return a nonzero error in two exchanges below that budget. A [product bound](References/Interfaces/Switching.md#changes-of-measurement-basis-and-relaxation) also allows the measured axes, budgets and relaxation to vary.
+
+<p align="center">
+  <a href="References/Interfaces/weighted-switch.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/weighted-switch-mobile.svg">
+      <img src="References/Interfaces/weighted-switch.svg" width="1080" alt="Necessary and sufficient weight bounds for the sign-reversal threshold. At a quarter step the squared Euclidean error can grow while a common quadratic energy decreases.">
+    </picture>
+  </a>
+</p>
+
+**[Weighted exchanges](References/Interfaces/weighted-switch.csv).** (a) At $t=2$, the critical budget is $36$ for $g\ge400$. The necessary weight is at least $9$. (b) With $g=400$ and $B=25$, the first exchange raises the squared Euclidean error by a factor $17/16$ but reduces the weighted energy to $9/80$ of its initial value.
+
+### Relaxation with varying budgets
+
+For separate isotropic budgets $B_j$, write $v_B=\omega_{\ast}(B)$ and let $G_B$ be its worst one-step gain. Even a policy $\pi$ that observes each current matrix before selecting the weight cannot improve on the [prescribed schedule](References/Interfaces/Vary.md). For $u_0\ne0$,
+
+```math
+ \min_\pi\sup_{A_0,\ldots,A_{n-1}}
+ \frac{\lVert u_n\rVert}{\lVert u_0\rVert}
+ =\prod_{j=0}^{n-1}G_{B_j}.
+```
+
+For each nonzero input, one admissible matrix forces an excess squared gain of at least $c_B(r-v_B)^2$ for every response $0<r\le1/2$. The [largest such coefficient](References/Interfaces/Vary.md#sharp-quadratic-loss) is $c_B=(1-G_B^2)/v_B^2$.
+
+<p align="center">
+  <a href="References/Interfaces/varied-exchanges.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/varied-exchanges-mobile.svg">
+      <img src="References/Interfaces/varied-exchanges.svg" width="1080" alt="Worst norm ratios for alternating budgets and the quadratic loss from changing the response to one disclosed matrix.">
+    </picture>
+  </a>
+</p>
+
+**[Alternating budgets](References/Interfaces/varied-exchanges.csv).** (a) Six pairs of budgets $1$ and $16$ give final ratios of $1$ at a half step, $0.28422$ at a quarter step and $0.01101$ with optimal weights. (b) At $B=16$, the example attains $c_{16}=8\sqrt3-4$. The dashed curve uses coefficient one.
+
 ### Completing a dissipative matrix
 
 Among matrices with first column $(1,3)^\top$ and nonnegative work, the [minimum squared Frobenius norm](References/Interfaces/Completion.md) is $12$, even over the complex numbers. The [2021 preprint, equation (3.16)](References/Interfaces/ScalingSources.md#minimum-norm-with-one-prescribed-column) gives $19$. The feasible second columns $(-1,1)^\top$ and $(-3,0)^\top$ yield squared norms $12$ and $19$, respectively.
@@ -1737,16 +1805,16 @@ The [proofs](docs/Coverage.md) cover the [mathematical models](docs/ScientificRe
 
 [Classical theory](References/Classical.md) · [Schwarz (1870)](https://www.e-rara.ch/download/pdf/29398852.pdf#page=11) · [Lions (1988)](https://www.ddm.org/DD01/On_the_Schwarz_Alternating_Method._I.pdf#page=5) · [Xu (1992)](https://www.cs.jhu.edu/~misha/ReadingSeminar/Papers/Xu1992.pdf#page=7) · [Xu and Zikatanov (2002)](https://geodesic.mathdoc.fr/articles/10.1090/S0894-0347-02-00398-3/) · [Toselli and Widlund (2005)](https://link.springer.com/book/10.1007/b137868)
 
-The [interface source register](References/Interfaces/ScalingSources.md) compares 185 passages from 123 PDF editions. [Literature survey](docs/LiteratureSurvey.md) · [Edition notes](docs/LiteratureSurvey.md#editions-and-online-access) · [Claim audit](References/ClaimAudit.md) · [Historical sources](References/Archive/README.md)
+The [interface source register](References/Interfaces/ScalingSources.md) compares 203 passages from 137 PDF editions. [Literature survey](docs/LiteratureSurvey.md) · [Edition notes](docs/LiteratureSurvey.md#editions-and-online-access) · [Claim audit](References/ClaimAudit.md) · [Historical sources](References/Archive/README.md)
 
 <details>
 <summary>Proof counts and dependencies</summary>
 
-The [joint graph](Visualization/README.md#reading-the-graph) contains 8,732 declarations in 218 modules, including [24 root modules](docs/Foundations.md#root-modules). Its 37,661 direct references connect 752 ordered module pairs. Of the [3,970 source locations](Visualization/README.md#counting-the-theorem-points), 3,956 are explicit theorem declarations, 13 are proof-field projections and one is an instance.
+The [joint graph](Visualization/README.md#reading-the-graph) contains 8,850 declarations in 218 modules, including [24 root modules](docs/Foundations.md#root-modules). Its 37,998 direct references connect 752 ordered module pairs. Of the [4,032 source locations](Visualization/README.md#counting-the-theorem-points), 4,018 are explicit theorem declarations, 13 are proof-field projections and one is an instance.
 
-[Explore type and proof references](Visualization/explorer.html?raw=1) · [88 step-by-step proofs](docs/Foundations.md) · [90 proof paths](Supplements/Atlas/Paths.md)
+[Explore type and proof references](Visualization/explorer.html?raw=1) · [99 step-by-step proofs](docs/Foundations.md) · [90 proof paths](Supplements/Atlas/Paths.md)
 
-The [companion index](References/ProofIndex.md#how-to-read-the-evidence) links 167 theorems to their sources. The search covers 1,621 entries, including [71 results on grounded patches and cuts](References/Columns/Proofs.md) and [1,383 on spectra, probes and interface iterations](References/Interfaces/Proofs.md).
+The [companion index](References/ProofIndex.md#how-to-read-the-evidence) links 167 theorems to their sources. The search covers 1,683 entries, including [71 results on grounded patches and cuts](References/Columns/Proofs.md) and [1,445 on spectra, probes and interface iterations](References/Interfaces/Proofs.md).
 
 </details>
 
@@ -1754,7 +1822,7 @@ The [companion index](References/ProofIndex.md#how-to-read-the-evidence) links 1
 
 <a id="lean-and-the-proof-graph"></a>
 
-The project uses [Lean 4.36.0](lean-toolchain), [Mathlib fc4f59e](lake-manifest.json), [elan](https://github.com/leanprover/elan) and Python 3.13. From the repository root, replay the interface proofs and check the 41 associated figures.
+The project uses [Lean 4.36.0](lean-toolchain), [Mathlib fc4f59e](lake-manifest.json), [elan](https://github.com/leanprover/elan) and Python 3.13. From the repository root, replay the interface proofs and check the 44 associated figures.
 
 ```sh
 lake env python References/Interfaces/replay.py

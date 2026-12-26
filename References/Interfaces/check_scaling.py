@@ -9,7 +9,7 @@ import unicodedata
 from xml.etree import ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
-PANELS = ["envelope", "patches", "saddle", "conductance", "blocks", "price", "deluxe", "links", "gap", "bounded", "excess", "layer", "finite", "phase", "primal", "fan", "mixed", "sharp", "contact", "tilt", "blocktest", "retention", "allocation", "direction", "frontier", "switches", "corners", "step", "passive", "allowance", "nested", "oblique", "spectral", "spectral_cap", "completion", "gainwindow", "switching", "optimal-probes", "exchange-envelope", "optimal-exchange", "probe-chord"]
+PANELS = ["envelope", "patches", "saddle", "conductance", "blocks", "price", "deluxe", "links", "gap", "bounded", "excess", "layer", "finite", "phase", "primal", "fan", "mixed", "sharp", "contact", "tilt", "blocktest", "retention", "allocation", "direction", "frontier", "switches", "corners", "step", "passive", "allowance", "nested", "oblique", "spectral", "spectral_cap", "completion", "gainwindow", "switching", "optimal-probes", "exchange-envelope", "optimal-exchange", "probe-chord", "weighted-switch", "varied-exchanges", "redundant-frame"]
 
 
 def rows(path):
@@ -30,7 +30,7 @@ def sources(folder=None):
     article = (HERE/"ScalingSources.md").read_text("utf8")
     editions = {}
     abstracts = {r["arxiv_id"]:r for r in rows(HERE.parent/"preprints.csv")}
-    assert len(entries) == 185
+    assert len(entries) == 203
     assert len({(r["url"],r["pdf_page"],r["marker"]) for r in entries}) == len(entries)
     for row in entries:
         url, page, marker = row["url"], int(row["pdf_page"]), row["marker"]
@@ -39,10 +39,10 @@ def sources(folder=None):
         label = f'{row["authors"]} ({row["year"]}), {marker}'
         assert article.count(f'[{label}]({url}#page={page})') == 1, row
         if url.startswith("https://arxiv.org/"):
-            code, v = url.split("/")[-1].split("v")
+            code, v = url.removeprefix("https://arxiv.org/pdf/").rsplit("v", 1)
             assert code == row["document"]
             assert "v"+v in abstracts[code]["cited_versions"].split()
-    assert len(editions) == len(set(editions.values())) == 123
+    assert len(editions) == len(set(editions.values())) == 137
     assert f"The tables identify {len(entries)} passages in {len(editions)} PDF editions." in article
     if folder:
         import pymupdf
@@ -64,7 +64,8 @@ def check_data():
                 "attenuation.py", "retention.csv", "direction.csv", "frontier.csv", "switches.csv", "corners.csv", "step.csv", "passive.csv", "allowance.csv", "nested.csv", "oblique.csv", "spectral.csv", "spectral_cap.csv", "completion.csv", "gainwindow.csv",
                 "balance.py", "balance_exact.json", "cycle.csv", "cycle_thresholds.csv",
                 "balance_examples.csv", "near_peak.csv", "exchange-envelope.csv",
-                "optimal-exchange.csv", "probe-chord.csv", *(name+".svg" for name in PANELS)}
+                "optimal-exchange.csv", "probe-chord.csv", "weighted-switch.csv",
+                "varied-exchanges.csv", "redundant-frame.csv", *(name+".svg" for name in PANELS)}
     manifest = (HERE/"scaling.sha256").read_text("utf8").splitlines()
     assert len(manifest) == len(expected)
     for line in manifest:
@@ -88,7 +89,7 @@ def check_data():
         assert Q(row["informed"]) == p+1
         assert Q(row["ratio"]) == Q((p+1)**2,4*p)
         assert abs(Q(row["equal"]) - (p+1)*Q(row["ratio"])) <= Q(1,10**6)
-    print(f"{len(PANELS)} vector plates, 40 tables, one rational certificate and four source files checked.")
+    print(f"{len(PANELS)} vector plates, 43 tables, one rational certificate and four source files checked.")
 
 
 def check_coordinates():
@@ -1948,6 +1949,236 @@ def check_coordinates():
             assert "<!-- "+text+" -->" in svg, text
 
     balanced_probes()
+
+    def weighted_switch():
+        table = rows(HERE/"weighted-switch.csv")
+        fields = "panel shift critical_budget sufficient_weight necessary_weight step x y euclidean_sq weighted_sq bound".split()
+        assert tuple(table[0])==tuple(fields) and len(table)==207
+        critical,sufficient,necessary = [],[],[]
+        for i,r in enumerate(table[:201]):
+            assert r["panel"]=="range" and all(not r[f] for f in fields[5:])
+            t,b,g,h = (Q(r[f]) for f in fields[1:5])
+            assert t==Q(i,50)
+            # A negative crossing has shifted eigenvalue -(t+2).
+            assert (t-(2*t+2))/(t+2)==-1 and b==4*t*t+8*t+4
+            assert g==4*t**4+20*t**3+33*t*t+20*t+4 and g>=b
+            assert h==b/4 and h>=1
+            necessary.append((float(t),float(h)))
+            critical.append((float(t),float(b)))
+            sufficient.append((float(t),float(g)))
+        assert critical[100]==(2,36) and sufficient[100]==(2,400) and necessary[100]==(2,9)
+        # Choose the square roots first so the two-step obstruction
+        # can be checked entirely in rational arithmetic.
+        for i in range(17):
+            for j in range(1, 17):
+                p, z = 1 + Q(i, 4), Q(j, 8)
+                t, g = p - 1 + z*z/2, p*p
+                M = 2*t+2
+                eps = z*z/(2*p)
+                a, b, c = -M+eps, z/p, -z
+                cost = a*a+c*c+g*b*b
+                assert 1 <= g < (t+1)**2 and (b+c)**2 <= 4*(1-a)
+                assert cost == M*M-eps*(2*z*z-eps) < M*M
+                if M*M <= (2*t+4)*(1+g):
+                    assert cost < min(M*M, (2*t+4)*(1+g))
+                x, y = Q(1), c/2
+                for sign in (1, -1):
+                    x, y = (((t+a)*x+sign*b*y)/(t+2), (sign*c*x+t*y)/(t+2))
+                    assert (x, y) == (-sign, c/2)
+        # For a quarter step at normalized cost 25 the uniform comparison
+        # factor reaches one at the following sine of the inter-axis angle.
+        assert (1+19*Q(11, 5871))*Q(309, 320) == 1
+        euclidean,weighted,bounds = [],[],[]
+        # The work deficit is (2x-y)^2. Independently check that the
+        # weighted Lyapunov difference is positive definite at budget 25.
+        a,b,c,d = -3,0,4,0
+        assert (1-a, -(b+c), 1-d)==(4,-4,1)
+        assert a*a+c*c+400*(b*b+d*d)==25
+        rate = 1-Q(36-25,5*4**3)
+        p,q,u,v = Q(2+a,4),Q(b,4),Q(c,4),Q(2+d,4)
+        h,k,l = 20*rate-20*p*p-u*u,-20*p*q-u*v,rate-20*q*q-v*v
+        assert h>0 and h*l>k*k and rate==Q(309,320)
+        for n,row in enumerate(table[201:]):
+            assert row["panel"]=="orbit"
+            t,B,g,needed,i,x,y,normal,energy,limit = (Q(row[f]) for f in fields[1:])
+            assert (t,B,g,needed,i)==(2,36,400,9,n)
+            # Closed form of the lower-triangular matrix power.
+            assert x==p**n and y==u*(v**n-p**n)/(v-p)
+            assert normal==x*x+y*y and energy==x*x+y*y/20
+            assert energy<=limit==rate**n
+            if n==1:
+                assert normal==Q(17,16) and energy==Q(9,80)
+            for seq,z in ((euclidean,normal),(weighted,energy),(bounds,limit)):
+                seq.append((n,float(z)))
+        a,b = panels("weighted-switch")
+        assert [len(children(ax,"line2d")) for ax in (a,b)]==[6,4]
+        curves(a,(-.1,4.1,.8,4200),
+               {0:critical,1:[critical[100]],2:sufficient,3:[sufficient[100]],
+                4:necessary,5:[necessary[100]]},"y")
+        curves(b,(-.18,5.18,-.075,1.30),{0:euclidean,1:weighted,2:bounds,3:[(0,1)]})
+        svg = (HERE/"weighted-switch.svg").read_text("utf8")
+        for text in ("Uniform decay under switching","Growth in the first exchange",
+                     "Relaxation shift","Parameter value","Exchange count","Normalized squared norm",
+                     "Critical budget","Sufficient weight","Necessary weight","Euclidean","Weighted","Energy bound",
+                     "36","400","9","17/16","9/80"):
+            assert "<!-- "+text+" -->" in svg, text
+
+    weighted_switch()
+
+    def varied_exchanges():
+        from decimal import Decimal as D, localcontext
+        fields = ("panel","schedule","step","budget","relaxation","a11","a12","a21","a22",
+                  "input_x","input_y","output_x","output_y","norm","excess","lower")
+        table = rows(HERE/"varied-exchanges.csv")
+        assert tuple(table[0])==fields and len(table)==140
+        with localcontext() as ctx:
+            ctx.prec = 80
+            eps = D("1e-24")
+            half,quarter = D(".5"),D(".25")
+            opt = (3-D(3).sqrt())/12
+            best = (5*D(3).sqrt()-3)/6
+            # At B = 16 the sharp coefficient (1-G^2)/v^2 has a closed form.
+            penalty = (1-best**2)/opt**2
+            assert abs(penalty-(8*D(3).sqrt()-4))<eps
+
+            def step(item):
+                B,w,a,b,c,d,x,y,u,v,norm = (D(item[name]) for name in fields[3:14])
+                assert 0<w<=half and abs(a*a+b*b+c*c+d*d-B)<eps
+                # The symmetric part of I-A has nonnegative principal minors.
+                assert max(a,d)<=1+eps and 4*(1-a)*(1-d)>=(b+c)**2-eps
+                dx,dy = (a-2)*x+b*y,c*x+(d-2)*y
+                assert abs(u-x-w*dx)<eps and abs(v-y-w*dy)<eps
+                assert norm>=0 and abs(u*u+v*v-norm*norm)<eps
+                return w,a,b,c,d,x,y,u,v,norm,dx,dy
+
+            paths = []
+            for i,(name,odd,even,even_gain) in enumerate([
+                    ("half",half,half,D(2)),("quarter",quarter,quarter,(D(10).sqrt()-1)/2),
+                    ("optimal",half,opt,best)]):
+                data = table[i*13:i*13+13]
+                assert tuple(data[0].values())==("path",name,"0","","","","","","","1","0","1","0","1","","")
+                x,y,ratio = D(1),D(0),D(1)
+                path = [(0,1)]
+                for k,item in enumerate(data[1:],1):
+                    assert (item["panel"],item["schedule"],item["step"],item["budget"])==(
+                        "path",name,str(k),"1" if k%2 else "16")
+                    assert not item["excess"] and not item["lower"]
+                    w,a,b,c,d,x0,y0,u,v,norm,_,_ = step(item)
+                    assert (x0,y0)==(x,y) and abs(w-(odd if k%2 else even))<eps
+                    gain = 1-odd if k%2 else even_gain
+                    # The roots of the two-dimensional characteristic polynomial of TᵀT
+                    # independently check that the observed direction is maximizing.
+                    p,q,r,s = 1+w*(a-2),w*b,w*c,1+w*(d-2)
+                    trace = p*p+q*q+r*r+s*s
+                    det = p*s-q*r
+                    assert abs(gain**4-trace*gain**2+det**2)<eps and 2*gain**2>=trace-eps
+                    ratio *= gain
+                    assert abs(ratio-norm)<eps
+                    path.append((k,float(ratio)))
+                    x,y = u,v
+                paths.append(path)
+            samples = sorted({D(i)/200 for i in range(1,101)} | {opt})
+            fixed = None
+            excess,lower = [],[]
+            for item,target in zip(table[39:],samples,strict=True):
+                assert tuple(item.values())[:4]==("response","fixed","","16")
+                w,a,b,c,d,x,y,u,v,norm,dx,dy = step(item)
+                assert abs(target-w)<eps and abs(x*x+y*y-1)<eps
+                if fixed is None:
+                    fixed = (a,b,c,d,x,y)
+                assert (a,b,c,d,x,y)==fixed
+                # The exact stationary weight minimizes the scalar quadratic along this line.
+                curvature = dx*dx+dy*dy
+                assert abs(curvature-penalty)<eps
+                assert abs(x*dx+y*dy+opt*curvature)<eps
+                gap,floor = D(item["excess"]),D(item["lower"])
+                assert abs(norm**2-best**2-gap)<eps
+                assert abs(floor-(target-opt)**2)<eps and abs(gap-floor*curvature)<eps
+                assert gap>=floor>=0 and (gap==0)==(target==opt)
+                excess.append((float(target),float(gap)))
+                lower.append((float(target),float(floor)))
+        a,b = panels("varied-exchanges")
+        assert [len(children(ax,"line2d")) for ax in (a,b)]==[4,3]
+        curves(a,(-.4,12.5,.007,1.6),{0:paths[0],1:paths[1],2:paths[2],3:[(0,1)]},"y")
+        curves(b,(-.012,.516,-.08,1.66),{0:excess,1:lower,2:[(float(opt),0)]})
+        svg = (HERE/"varied-exchanges.svg").read_text("utf8")
+        for text in ("Alternating budgets","One matrix for all weights","Exchange count",
+                     "Cumulative gain","Relaxation weight","Excess squared gain","Half step",
+                     "Quarter step","Optimal weights","Sharp penalty","Unit penalty",
+                     f"{paths[2][-1][1]:.5f}",f"{opt:.5f}"):
+            assert "<!-- "+text+" -->" in svg, text
+
+
+    varied_exchanges()
+
+    def redundant_frame():
+        table = rows(HERE/"redundant-frame.csv")
+        fields = "panel loss first_pair least root_left root_right gain_lower gain_upper flip rotation spectral"
+        assert len(table)==262 and tuple(table[0])==tuple(fields.split())
+        axes = panels("redundant-frame")
+        matched = []
+        for ax,tag,part,j in zip(axes,("loss","allocation"),(table[:121],table[121:]),(100,70)):
+            gain,spec,switches = [],[],[]
+            for i,row in enumerate(part):
+                assert row["panel"]==tag
+                loss,share,a,l,h,lo,hi,flip,rot,s = (Q(row[name]) for name in fields.split()[1:])
+                assert (loss,share)==((Q(i,120),Q(1,2)) if tag=="loss" else (Q(5,6),Q(i,140)))
+                # Symmetric outer products in the order (xx,xy,yy).
+                p,q = share/2,(1-share)/4
+                dyads = [(p,0,0),(0,0,p),(q,q,q),(q,-q,q)]
+                least = []
+                for z in range(4):
+                    xx,xy,yy = (sum((1-loss*(k==z))*v for k,v in enumerate(col))
+                                for col in zip(*dyads))
+                    # One root of the characteristic polynomial stays at 1/2.
+                    assert (2*xx-1)*(2*yy-1)==4*xy**2
+                    least.append(xx+yy-Q(1,2))
+                assert a==min(least) and 0<a<=Q(1,2)
+                assert flip==36*a and rot==4+8*a and s==min(flip,rot)
+                # The derivative is strictly increasing. Refine its bracket
+                # independently, then enclose the minimum by monotone terms.
+                def derivative(x):
+                    return x-16*a*(x+4)/(x+2)**3
+                assert 0<h-l<=Q(1,2**54) and derivative(l)<0<=derivative(h)
+                assert (derivative(h)==0)==(tag=='loss' and i==78 and h==1)
+                center = (l+h)/2
+                assert hi==4*a*((center+4)/(center+2))**2+center**2/2
+                for _ in range(12):
+                    r = (l+h)/2
+                    if derivative(r)>0:
+                        h = r
+                    else:
+                        l = r
+                assert 0<hi-lo<Q(1,10**14) and hi<s
+                assert lo<=a*(2+4/(2+h))**2+l*l/2
+                # A convex tangent gives an independent lower bound.
+                val = a*(2+4/(2+l))**2+l*l/2
+                assert lo<=val+derivative(l)*(h-l)<=hi
+                x = float(loss if tag=="loss" else share)
+                gain.append((x,float(hi)))
+                spec.append((x,float(s)))
+                if flip==rot:
+                    switches.append(spec[-1])
+            assert [k for k,v in enumerate(spec) if v in switches]==([] if tag=="loss" else [20,120])
+            assert all(u[1]>v[1] for seq in (gain,spec)
+                       for u,v in zip(seq if tag=="loss" else seq[70:],seq[1:] if tag=="loss" else seq[71:]))
+            if tag=="allocation":
+                assert all([y for _,y in seq]==[y for _,y in reversed(seq)] for seq in (gain,spec))
+            matched.append((gain[j][1],spec[j][1]))
+            paths = {0:gain,1:spec,2:[gain[j]],3:[spec[j]]}
+            if switches:
+                paths[4] = switches
+            assert len(children(ax,"line2d"))==len(paths)
+            curves(ax,(-.04,1.04,0,8.55),paths)
+        assert matched[0]==matched[1] and matched[0][1]==float(Q(19,3))
+        svg = (HERE/"redundant-frame.svg").read_text("utf8")
+        for text in ("Equal probe energies","Fixed partial loss","Fraction of energy lost",
+                     "Energy in the first pair","Squared failure cost","Spectral branch change",
+                     "Contraction margin","Spectral margin","1/7","6/7",
+                     f"{matched[0][0]:.4f}",f"{matched[0][1]:.4f}"):
+            assert "<!-- "+text+" -->" in svg, text
+
+    redundant_frame()
 
     def exchange_bounds():
         from decimal import Decimal as D, localcontext

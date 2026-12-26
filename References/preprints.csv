@@ -7,6 +7,7 @@ arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versio
 0712.2816,https://arxiv.org/abs/0712.2816,2007-12-17,Coverage processes on spheres and condition numbers for linear programming,"Bürgisser, Peter | Cucker, Felipe | Lotz, Martin",v1 v2 v3,v3,0,2,2026-12-23
 0712.3977,https://arxiv.org/abs/0712.3977,2007-12-24,Multispace and Multilevel BDDC,"Mandel, Jan | Sousedík, Bedřich | Dohrmann, Clark R.",v1 v2,v2,0,4,2026-12-23
 0802.4328,https://arxiv.org/abs/0802.4328,2008-02-29,On the Equivalence of Primal and Dual Substructuring Preconditioners,"Sousedík, Bedřich | Mandel, Jan",v1 v2 v3,v3,0,2,2026-12-23
+0810.2154,https://arxiv.org/abs/0810.2154,2008-10-13,Iterative building of Barabanov norms and computation of the joint spectral radius for matrix sets,"Kozyakin, Victor",v1 v2 v3 v4,v4,0,1,2026-12-26
 0909.4061,https://arxiv.org/abs/0909.4061,2009-09-22,Finding structure with randomness: Probabilistic algorithms for constructing approximate matrix decompositions,"Halko, Nathan | Martinsson, Per-Gunnar | Tropp, Joel A.",v1 v2,v2,0,1,2026-12-23
 0910.5863,https://arxiv.org/abs/0910.5863,2009-10-30,Adaptive BDDC in Three Dimensions,"Mandel, Jan | Sousedík, Bedřich | Šístek, Jakub",v1 v2,v2,0,1,2026-12-25
 0911.1501,https://arxiv.org/abs/0911.1501,2009-11-08,Complete characterization and synthesis of the response function of elastodynamic networks,"Vasquez, Fernando Guevara | Milton, Graeme W. | Onofrei, Daniel",v1,v1,0,1,2026-12-26
@@ -18,10 +19,12 @@ arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versio
 1101.1775,https://arxiv.org/abs/1101.1775,2011-01-10,Application of the parallel BDDC preconditioner to the Stokes flow,"Šístek, Jakub | Sousedík, Bedřich | Burda, Pavel | Mandel, Jan | Novotný, Jaroslav",v1 v2 v3,v3,0,1,2026-12-25
 1104.3841,https://arxiv.org/abs/1104.3841,2011-04-19,A characterization of Hermitian matrices with variable diagonal and smallest operator norm,"Andruchow, Esteban | Larotonda, Gabriel | Recht, Lázaro | Varela, Alejandro",v1,v1,0,1,2026-12-25
 1105.4101,https://arxiv.org/abs/1105.4101,2011-05-20,Functional A Posteriori Error Estimates for Elliptic Problems in Exterior Domains,"Pauly, Dirk | Repin, Sergey",v1,,1,0,2026-12-23
+1106.0921,https://arxiv.org/abs/1106.0921,2011-06-05,Constructing finite frames of a given spectrum and set of lengths,"Cahill, Jameson | Fickus, Matthew | Mixon, Dustin G. | Poteet, Miriam J. | Strawn, Nathaniel K.",v1,v1,0,1,2026-12-26
 1107.1912,https://arxiv.org/abs/1107.1912,2011-07-11,Frame completions for optimally robust reconstruction,"Fickus, Matthew | Mixon, Dustin G. | Poteet, Miriam J.",v1,v1,0,2,2026-12-26
 1202.4525,https://arxiv.org/abs/1202.4525,2012-02-21,Numerically erasure-robust frames,"Fickus, Matthew | Mixon, Dustin G.",v1 v2,v2,0,1,2026-12-26
 1204.1880,https://arxiv.org/abs/1204.1880,2012-04-09,Scalable Frames,"Kutyniok, Gitta | Okoudjou, Kasso A. | Philipp, Friedrich | Tuley, Elizabeth K.",v1 v2 v3,v3,0,2,2026-12-26
 1206.2110,https://arxiv.org/abs/1206.2110,2012-06-11,Some criteria for spectral finiteness of a finite subset of the real matrix space $\mathbb{R}^{d\times d}$,"Dai, Xiongping",v1,v1,0,1,2026-12-26
+1206.5705,https://arxiv.org/abs/1206.5705,2012-06-25,Variable Metric Quasi-Fej\'er Monotonicity,"Combettes, Patrick L. | Vu, Bang C.",v1 v2,v2,0,1,2026-12-26
 1208.4209,https://arxiv.org/abs/1208.4209,2012-08-21,Non-overlapping domain decomposition methods in structural mechanics,"Gosselet, Pierre | Rey, Christian",v1,,5,0,2026-12-23
 1208.6385,https://arxiv.org/abs/1208.6385,2012-08-31,Fast estimation of discretization error for FE problems solved by domain decomposition,"Parret-Fréaud, Augustin | Rey, Christian | Gosselet, Pierre | Feyel, Frédéric",v1,,3,0,2026-12-23
 1209.0523,https://arxiv.org/abs/1209.0523,2012-09-04,Angles between subspaces and their tangents,"Zhu, Peizhen | Knyazev, Andrew V.",v1 v2,v2,1,2,2026-12-23
@@ -38,6 +41,7 @@ arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versio
 1311.6402,https://arxiv.org/abs/1311.6402,2013-11-25,Robust Least Squares Methods Under Bounded Data Uncertainties,"Vanli, N. Denizcan | Donmez, Mehmet A. | Kozat, Suleyman S.",v1 v2,,1,0,2026-12-23
 1312.4505,https://arxiv.org/abs/1312.4505,2013-12-16,A strict error bound with separated contributions of the discretization and of the iterative solver in non-overlapping domain decomposition methods,"Rey, Valentine | Rey, Christian | Gosselet, Pierre",v1,v1,4,1,2026-12-23
 1402.2058,https://arxiv.org/abs/1402.2058,2014-02-10,Probabilistic Interpretation of Linear Solvers,"Hennig, Philipp",v1 v2,,1,0,2026-12-23
+1403.5969,https://arxiv.org/abs/1403.5969,2014-03-24,Random Matrices and Erasure Robust Frames,"Wang, Yang",v1,v1,0,1,2026-12-26
 1406.6635,https://arxiv.org/abs/1406.6635,2014-06-25,A Short-type Decomposition Of Forms,"Sebestyén, Zoltán | Tarcsay, Zsigmond | Titkos, Tamás",v1,v1,1,1,2026-12-23
 1407.1567,https://arxiv.org/abs/1407.1567,2014-07-07,Finite volume schemes for diffusion equations: introduction to and review of modern methods,"Droniou, Jerome",v1,,1,0,2026-12-23
 1407.7270,https://arxiv.org/abs/1407.7270,2014-07-27,Two-sided estimates of the solution set for the reaction-diffusion problem with uncertain data,"Mali, O. | Repin, S.",v1,,1,0,2026-12-23
@@ -46,6 +50,7 @@ arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versio
 1503.03467,https://arxiv.org/abs/1503.03467,2015-03-11,Multigrid with rough coefficients and Multiresolution operator decomposition from Hierarchical Information Games,"Owhadi, Houman",v1 v2 v3 v4 v5,,1,0,2026-12-23
 1504.07085,https://arxiv.org/abs/1504.07085,2015-04-27,BDDC for Mixed-Hybrid Formulation of Flow in Porous Media with Combined Mesh Dimensions,"Šístek, Jakub | Březina, Jan | Sousedík, Bedřich",v1,v1,0,1,2026-12-25
 1506.04770,https://arxiv.org/abs/1506.04770,2015-06-15,Data Assimilation in Reduced Modeling,"Binev, Peter | Cohen, Albert | Dahmen, Wolfgang | DeVore, Ronald | Petrova, Guergana | Wojtaszczyk, Przemyslaw",v1,,1,0,2026-12-23
+1506.04885,https://arxiv.org/abs/1506.04885,2015-06-16,Entropy Games and Matrix Multiplication Games,"Asarin, Eugene | Cervelle, Julien | Degorre, Aldric | Dima, Catalin | Horn, Florian | Kozyakin, Victor",v1 v2 v3,v3,0,2,2026-12-26
 1510.03928,https://arxiv.org/abs/1510.03928,2015-10-13,"Weakly chained matrices, policy iteration, and impulse control","Azimzadeh, Parsiad | Forsyth, Peter A.",v1 v2 v3 v4,v4,0,1,2026-12-23
 1510.04560,https://arxiv.org/abs/1510.04560,2015-10-15,Ritt operators and convergence in the method of alternating projections,"Badea, Catalin | Seifert, David",v1 v2,,2,0,2026-12-23
 1511.05665,https://arxiv.org/abs/1511.05665,2015-11-18,Constructive stability and stabilizability of positive linear discrete-time switching systems,"Kozyakin, Victor",v1 v2 v3 v4,v1,0,2,2026-12-26
@@ -62,6 +67,7 @@ arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versio
 1701.06951,https://arxiv.org/abs/1701.06951,2017-01-24,A fast and stable test to check if a weakly diagonally dominant matrix is a nonsingular M-matrix,"Azimzadeh, Parsiad",v1 v2 v3 v4,v4,0,2,2026-12-23
 1702.02486,https://arxiv.org/abs/1702.02486,2017-02-08,Approximating the Real Structured Stability Radius with Frobenius Norm Bounded Perturbations,"Guglielmi, Nicola | Gurbuzbalaban, Mert | Mitchell, Tim | Overton, Michael",v1,v1,0,2,2026-12-26
 1703.06494,https://arxiv.org/abs/1703.06494,2017-03-19,Coupling parallel adaptive mesh refinement with a nonoverlapping domain decomposition solver,"Kůs, Pavel | Šístek, Jakub",v1,v1,0,1,2026-12-25
+1704.07338,https://arxiv.org/abs/1704.07338,2017-04-24,Time-Varying Convex Optimization via Time-Varying Averaged Operators,"Simonetto, Andrea",v1 v2 v3,v3,0,1,2026-12-26
 1704.07674,https://arxiv.org/abs/1704.07674,2017-04-25,An adaptive BDDC algorithm in variational form for mortar discretizations,"Peng, Jie | Shu, Shi | Wang, Junxian",v1,v1,0,1,2026-12-25
 1705.05201,https://arxiv.org/abs/1705.05201,2017-05-15,On the convergence rate of the Dirichlet-Neumann iteration for unsteady thermal fluid structure interaction,"Monge, Azahar | Birken, Philipp",v1,v1,0,1,2026-12-26
 1705.07288,https://arxiv.org/abs/1705.07288,2017-05-20,"Orthogonality to matrix subspaces, and a distance formula","Grover, Priyanka",v1,v1,0,3,2026-12-26
@@ -69,6 +75,7 @@ arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versio
 1706.09179,https://arxiv.org/abs/1706.09179,2017-06-28,Randomized Local Model Order Reduction,"Buhr, Andreas | Smetana, Kathrin",v1 v2 v3,,1,0,2026-12-23
 1708.03599,https://arxiv.org/abs/1708.03599,2017-08-11,BDDC and FETI-DP for the Virtual Element Method,"Bertoluzza, Silvia | Pennacchio, Micol | Prada, Daniele",v1 v2 v3,v3,0,1,2026-12-25
 1708.04547,https://arxiv.org/abs/1708.04547,2017-08-15,A glimpse at the operator Kantorovich inequality,"Moradi, H. R. | Gümüş, I. H. | Heydarbeygi, Z.",v1 v2 v3 v4,v4,0,1,2026-12-25
+1712.06805,https://arxiv.org/abs/1712.06805,2017-12-19,Minimax joint spectral radius and stabilizability of discrete-time linear switching control systems,"Kozyakin, Victor",v1 v2 v3,v3,0,1,2026-12-26
 1802.01973,https://arxiv.org/abs/1802.01973,2018-02-06,Shorted operators and minus order,"Contino, Maximiliano | Giribet, Juan Ignacio | Maestripieri, Alejandra",v1,v1,1,1,2026-12-23
 1802.03054,https://arxiv.org/abs/1802.03054,2018-02-08,On the closest stable/unstable nonnegative matrix and related stability radii,"Guglielmi, Nicola | Protasov, Vladimir Yu.",v1,v1,0,1,2026-12-26
 1803.04224,https://arxiv.org/abs/1803.04224,2018-03-12,Calder\'on's Inverse Problem with a Finite Number of Measurements,"Alberti, Giovanni S. | Santacesaria, Matteo",v1,v1,0,1,2026-12-23
@@ -108,6 +115,7 @@ arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versio
 2008.03225,https://arxiv.org/abs/2008.03225,2020-08-07,BayesCG As An Uncertainty Aware Version of CG,"Reid, Tim W. | Ipsen, Ilse C. F. | Cockayne, Jon | Oates, Chris J.",v1 v2 v3 v4,,1,0,2026-12-23
 2008.11829,https://arxiv.org/abs/2008.11829,2020-08-26,On a reduction for a class of resource allocation problems,"Uiterkamp, Martijn H. H. Schoot | Gerards, Marco E. T. | Hurink, Johann L.",v1,v1,0,2,2026-12-26
 2009.01287,https://arxiv.org/abs/2009.01287,2020-09-02,Uniform subspace correction preconditioners for discontinuous Galerkin methods with $hp$-refinement,"Pazner, Will | Kolev, Tzanio",v1,v1,0,3,2026-12-23
+2009.11359,https://arxiv.org/abs/2009.11359,2020-09-23,A Unified Analysis of First-Order Methods for Smooth Games via Integral Quadratic Constraints,"Zhang, Guodong | Bao, Xuchan | Lessard, Laurent | Grosse, Roger",v1 v2 v3 v4,v4,0,1,2026-12-26
 2010.09088,https://arxiv.org/abs/2010.09088,2020-10-18,Energy-based error bound of physics-informed neural network solutions in elasticity,"Guo, Mengwu | Haghighat, Ehsan",v1 v2,,2,0,2026-12-23
 2010.09691,https://arxiv.org/abs/2010.09691,2020-10-19,Probabilistic Linear Solvers for Machine Learning,"Wenger, Jonathan | Hennig, Philipp",v1 v2,,1,0,2026-12-23
 2010.15954,https://arxiv.org/abs/2010.15954,2020-10-29,Finding the nearest passive or non-passive system via Hamiltonian eigenvalue optimization,"Fazzi, Antonio | Guglielmi, Nicola | Lubich, Christian",v1 v2,v2,0,2,2026-12-26
@@ -202,5 +210,7 @@ arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versio
 2612.13517,https://arxiv.org/abs/2612.13517,2026-12-08,Inverse problems with a single random measurement,"Alberti, Giovanni S. | Sanna, Simone | Santacesaria, Matteo",v1,v1,0,1,2026-12-23
 2612.21304,https://arxiv.org/abs/2612.21304,2026-12-14,Learning Local Solution Maps for Nonlinear Finite Element Static Condensation,"Huang, Junhao | Yeung, Tak Shing Au | Chung, Eric T. | Cheung, Charles | See, Simon",v1,,1,0,2026-12-23
 2612.29614,https://arxiv.org/abs/2612.29614,2026-12-17,BDDC for reaction-diffusion equations with complex coefficients,"Tu, Xuemin | Zeng, Sheena | Zhang, Jinjin",v1,v1,0,1,2026-12-25
+math/0211450,https://arxiv.org/abs/math/0211450,2002-11-28,"Symmetry groups, semidefinite programs, and sums of squares","Gatermann, Karin | Parrilo, Pablo A.",v1,v1,0,1,2026-12-26
+math/0406134,https://arxiv.org/abs/math/0406134,2004-06-08,"Frames, Graphs and Erasures","Bodmann, Bernhard G. | Paulsen, Vern I.",v1 v2 v3,v3,0,2,2026-12-26
 math/0605767,https://arxiv.org/abs/math/0605767,2006-05-30,Steepest descent and conjugate gradient methods with variable preconditioning,"Knyazev, Andrew V. | Lashuk, Ilya",v1 v2 v3,v3,0,2,2026-12-23
 physics/0003094,https://arxiv.org/abs/physics/0003094,2000-03-29,Generalized Optimal Current Patterns and Electrical Safety in EIT,"Lionheart, William R. B. | Kaipio, Jari | McLeod, Christopher N.",v1 v2 v3,v3,1,1,2026-12-23

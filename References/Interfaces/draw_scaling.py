@@ -1655,6 +1655,126 @@ def probe_chord(data):
     return fig
 
 
+def weighted_switch(data):
+    """Compare the stability boundary with one trajectory inside the stable range."""
+    fig, (a,b) = axes(["Uniform decay under switching", "Growth in the first exchange"])
+    fig.set_size_inches(12,5.52)
+    for ax in (a,b):
+        pos = ax.get_position()
+        ax.set_position([pos.x0,.265,pos.width,.590])
+    rows = series(data["weighted-switch"])
+    t,budget,weight,needed = np.array([[float(Fraction(v)) for v in r[1:5]]
+                                for r in rows if r[0]=="range"]).T
+    a.set_yscale("log",base=10)
+    a.set_yticks([1,4,10,40,100,400,1000,4000],["1","4","10","40","100","400","1000","4000"])
+    a.yaxis.set_minor_locator(NullLocator())
+    a.set(xlim=(-.1,4.1),ylim=(.8,4200),xticks=range(5),
+          xlabel="Relaxation shift",ylabel="Parameter value")
+    keys = []
+    j, = np.flatnonzero(t==2)
+    for curve,col,style,marker,name,dx,dy in [
+            (budget,BLUE,"-","o","Critical budget",-24,12),
+            (weight,RED,(0,(5.2,2.5)),"s","Sufficient weight",-19,35),
+            (needed,"#926417",(0,(2.0,1.6)),"^","Necessary weight",22,-36)]:
+        line = dict(color=col,ls=style,lw=2.3)
+        a.plot(t,curve,**line)
+        a.plot(t[j],curve[j],ls="",color=col,marker=marker,ms=8.6,mec="white",mew=1)
+        label(a,t[j],curve[j],f"{curve[j]:.0f}",dx,dy)
+        keys.append(Line2D([],[],label=name,**line))
+
+    n,normal,energy,bound = np.array([[float(Fraction(r[i])) for i in (5,8,9,10)]
+                                       for r in rows if r[0]=="orbit"]).T
+    b.set(xlim=(-.18,5.18),ylim=(-.075,1.30),xticks=range(6),
+          xlabel="Exchange count",ylabel="Normalized squared norm")
+    b.set_yticks([0,.2,.4,.6,.8,1,1.2],["0","0.2","0.4","0.6","0.8","1","1.2"])
+    for vals,col,style,marker,name,size in [
+            (normal,TEAL,"-","o","Euclidean",8.2),
+            (energy,PURPLE,(0,(5,2,1.4,2)),"s","Weighted",6.5),
+            (bound,INK,(0,(3.8,2.3)),"D","Energy bound",6.7)]:
+        line = dict(color=col,marker=marker,ls=style,lw=2.05,ms=size,mec="white",mew=.85)
+        b.plot(n,vals,markevery=(1,1),**line)
+        keys.append(Line2D([],[],label=name,**line))
+    b.plot(0,1,ls="",marker="o",color=INK,ms=7.6,mec="white",mew=.9)
+    label(b,1,normal[1],"17/16",43,19)
+    label(b,1,energy[1],"9/80",27,25)
+    key(fig,keys)
+    return fig
+
+
+def varied_exchanges(data):
+    """Attained product histories and the response to a single disclosed matrix."""
+    fig, (a,b) = axes(["Alternating budgets", "One matrix for all weights"])
+    fig.set_size_inches(12,5.52)
+    for ax in (a,b):
+        pos = ax.get_position()
+        ax.set_position([pos.x0,.265,pos.width,.590])
+    table = series(data["varied-exchanges"])
+    a.set_yscale("log",base=10)
+    a.set_yticks([.01,.03,.1,.3,1],["0.01","0.03","0.1","0.3","1"])
+    a.yaxis.set_minor_locator(NullLocator())
+    a.set(xlim=(-.4,12.5),ylim=(.007,1.6),xticks=range(0,13,2),
+          xlabel="Exchange count",ylabel="Cumulative gain")
+    keys = []
+    for code,name,col,marker,style,size in [
+            ("half","Half step",RED,"s",(0,(5,2)),8.3),
+            ("quarter","Quarter step",BLUE,"D",(0,(5.5,2,1.5,2)),7.6),
+            ("optimal","Optimal weights",TEAL,"o","-",7.1)]:
+        k,gain = np.array([(r[2],r[13]) for r in table if r[1]==code],float).T
+        marks = dict(color=col,marker=marker,ls=style,lw=2.05,ms=size,mec="white",mew=.9)
+        a.plot(k,gain,markevery=(1,1),**marks)
+        keys.append(Line2D([],[],label=name,**marks))
+    a.plot(0,1,ls="",marker="o",color=INK,ms=7.6,mec="white",mew=.9)
+    label(a,12,gain[-1],f"{gain[-1]:.5f}",-9,50)
+    w,excess,lower = np.array([(r[4],r[14],r[15]) for r in table if r[0]=="response"],float).T
+    b.set(xlim=(-.012,.516),ylim=(-.08,1.66),xticks=np.arange(6)/10,
+          yticks=np.arange(5)*.4,xlabel="Relaxation weight",ylabel="Excess squared gain")
+    for vals,col,style,name in [(excess,PURPLE,"-","Sharp penalty"),
+                                (lower,INK,(0,(4,2.5)),"Unit penalty")]:
+        line = dict(color=col,ls=style,lw=2.4)
+        b.plot(w,vals,**line)
+        keys.append(Line2D([],[],label=name,**line))
+    j = int(np.argmin(excess))
+    b.plot(w[j],0,ls="",color=TEAL,marker="o",ms=8.6,mec="white",mew=.95)
+    label(b,w[j],0,f"{w[j]:.5f}",11,76)
+    key(fig,keys)
+    return fig
+
+
+def redundant_frame(data):
+    """Compare single losses in equal and unequal planar tight frames."""
+    fig, (a,b) = axes(["Equal probe energies", "Fixed partial loss"])
+    fig.set_size_inches(12,5.52)
+    rows = series(data["redundant-frame"])
+    blue = dict(color=BLUE,lw=2.25)
+    red = dict(color=RED,lw=2.2,ls=(0,(5.1,2.5)))
+    diamond = dict(ls="",marker="D",ms=8.1,mec="white",mew=.9,mfc=TEAL)
+    for ax,panel,title,col in ((a,"loss","Fraction of energy lost",1),
+                               (b,"allocation","Energy in the first pair",2)):
+        pos = ax.get_position()
+        ax.set_position([pos.x0,.265,pos.width,.59])
+        x,m,s = np.array([(float(Fraction(r[col])),float(Fraction(r[7])),float(Fraction(r[10])))
+                          for r in rows if r[0]==panel]).T
+        ax.set(xlim=(-.04,1.04),ylim=(0,8.55),yticks=[0,2,4,6,8],xlabel=title,
+               ylabel="Squared failure cost")
+        ax.set_xticks([0,.25,.5,.75,1],["0","0.25","0.50","0.75","1"])
+        ax.plot(x,m,**blue)
+        ax.plot(x,s,**red)
+        j = 100 if panel=="loss" else 70
+        ax.plot(x[j],m[j],ls="",marker="o",mfc=BLUE,mec="white",mew=1,ms=8.5)
+        ax.plot(x[j],s[j],ls="",marker="s",mfc="white",mec=RED,mew=1.7,ms=7.8)
+        if panel=="loss":
+            label(ax,x[j],m[j],f"{m[j]:.4f}",-28,-45)
+            label(ax,x[j],s[j],f"{s[j]:.4f}",19,33)
+        else:
+            ax.plot(x[[20,120]],s[[20,120]],**diamond)
+            label(ax,x[20],s[20],"1/7",-9,40)
+            label(ax,x[120],s[120],"6/7",9,40)
+    key(fig,[Line2D([],[],label="Contraction margin",**blue),
+             Line2D([],[],label="Spectral margin",**red),
+             Line2D([],[],label="Spectral branch change",**diamond)])
+    return fig
+
+
 PLATES = (("envelope",envelope), ("patches",patches), ("saddle",saddle),
           ("conductance",conductance), ("blocks",blocks), ("price",price), ("deluxe",deluxe), ("links",links), ("gap",gap),
           ("bounded",bounded), ("excess",excess), ("layer",layer), ("finite",finite),
@@ -1665,7 +1785,8 @@ PLATES = (("envelope",envelope), ("patches",patches), ("saddle",saddle),
           ("spectral_cap",spectral_cap), ("completion",completion), ("gainwindow",gainwindow),
           ("switching",switching), ("optimal-probes",optimal_probes),
           ("exchange-envelope",exchange_envelope), ("optimal-exchange",optimal_exchange),
-          ("probe-chord",probe_chord))
+          ("probe-chord",probe_chord), ("weighted-switch",weighted_switch),
+          ("varied-exchanges",varied_exchanges), ("redundant-frame",redundant_frame))
 
 
 def main():

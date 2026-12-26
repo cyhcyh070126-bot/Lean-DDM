@@ -1607,6 +1607,122 @@ def data_name(key):
     return key if key.endswith(".json") else key+".csv"
 
 
+WEIGHTED_SWITCH_COLUMNS = (
+    "panel shift critical_budget sufficient_weight necessary_weight step x y euclidean_sq weighted_sq bound"
+)
+
+
+def weighted_switch_study():
+    """Sufficient weight and exact budget threshold, then a fixed planar trajectory."""
+    q = Fraction
+    for i in range(201):
+        t = q(i,50)
+        budget = (2*t+2)**2
+        weight = ((t+2)*(2*t+1))**2
+        yield "range",t,budget,weight,(t+1)**2,"","","","","",""
+    # A = [[-3,0],[4,0]] at shift two, budget 25 and second weight 400.
+    x,y = q(1),q(0)
+    for n in range(6):
+        energy = (20*x*x+y*y)/20
+        limit = q(309,320)**n
+        assert energy<=limit
+        yield "orbit",2,36,400,9,n,x,y,x*x+y*y,energy,limit
+        x,y = -x/4,x+y/2
+
+
+VARIED_EXCHANGE_COLUMNS = (
+    "panel schedule step budget relaxation a11 a12 a21 a22 "
+    "input_x input_y output_x output_y norm excess lower"
+)
+
+
+def varied_exchanges_study():
+    """Rotate a maximizing pair onto each input. Then hold one saddle matrix fixed."""
+    from decimal import Decimal as D, localcontext
+
+    with localcontext() as ctx:
+        ctx.prec = 70
+        half,quarter = D(".5"),D(".25")
+        optimum = (3-D(3).sqrt())/12
+
+        def extremizer(budget,w):
+            if budget==1:
+                return (half,half,half,half), (half.sqrt(),half.sqrt())
+            t = 1/w-2
+            q = (4*t*(t+1)+budget).sqrt()/2-t
+            z = ((2*t+1)*(2*q-1)).sqrt()
+            x,y = t+q+z,t+1-q
+            size = (x*x+y*y).sqrt()
+            return (1-q,q-z,q+z,1-q), (x/size,y/size)
+
+        def rotate(A,direction,x,y):
+            u,v = direction
+            size = (x*x+y*y).sqrt()
+            c,s = (x*u+y*v)/size,(y*u-x*v)/size
+            a,b,d,f = A
+            p,q,r,t = c*a-s*d,c*b-s*f,s*a+c*d,s*b+c*f
+            return p*c-q*s,p*s+q*c,r*c-t*s,r*s+t*c
+
+        def update(A,w,x,y):
+            a,b,c,d = A
+            return (1-2*w)*x+w*(a*x+b*y),(1-2*w)*y+w*(c*x+d*y)
+
+        def values(items):
+            return tuple(format(v,".28g") for v in items)
+
+        for name in ("half","quarter","optimal"):
+            x,y = D(1),D(0)
+            yield ("path",name,0,"","","","","","",1,0,1,0,1,"","")
+            for k in range(1,13):
+                budget = 1 if k%2 else 16
+                w = {"half":half, "quarter":quarter, "optimal":half if k%2 else optimum}[name]
+                A = rotate(*extremizer(budget,w),x,y)
+                u,v = update(A,w,x,y)
+                norm = (u*u+v*v).sqrt()
+                yield ("path",name,k,budget,*values((w,*A,x,y,u,v,norm)),"","")
+                x,y = u,v
+
+        A,(x,y) = extremizer(16,optimum)
+        p,q = update(A,optimum,x,y)
+        minimum = p*p+q*q
+        for w in sorted({D(i)/200 for i in range(1,101)} | {optimum}):
+            u,v = update(A,w,x,y)
+            norm2 = u*u+v*v
+            excess,lower = norm2-minimum,(w-optimum)**2
+            assert excess>=lower
+            yield ("response","fixed","",16,
+                   *values((w,*A,x,y,u,v,norm2.sqrt(),excess,lower)))
+
+
+REDUNDANT_FRAME_COLUMNS = (
+    "panel loss first_pair least root_left root_right gain_lower gain_upper flip rotation spectral"
+)
+
+
+def redundant_frame_study():
+    """Four planar probes in two orthogonal pairs, with a single attenuated test."""
+    q = Fraction
+    b = q(1,2)
+    for panel,steps in (("loss",120),("allocation",140)):
+        for i in range(steps+1):
+            loss,share = (q(i,steps),b) if panel=="loss" else (q(5,6),q(i,steps))
+            a = b-loss*max(share,1-share)/2
+            left,right = q(0),q(2)
+            for _ in range(55):
+                mid = (left+right)/2
+                if b*mid*(2+mid)**3 < 8*a*(4+mid):
+                    left = mid
+                else:
+                    right = mid
+            r = (left+right)/2
+            lower = a*(2+4/(2+right))**2+b*left**2
+            upper = a*(2+4/(2+r))**2+b*r**2
+            flip,rotation = 36*a,8*(a+b)
+            assert 0 < upper-lower < q(1,10**14)
+            assert upper < min(flip,rotation)
+            yield panel,loss,share,a,left,right,lower,upper,flip,rotation,min(flip,rotation)
+
+
 def tables():
     dense_checks()
     tests = []
@@ -1651,6 +1767,9 @@ def tables():
         **design_tables(encode),
         "exchange-envelope": encode(EXCHANGE_COLUMNS, exchange_study()),
         "optimal-exchange": encode(OPTIMAL_EXCHANGE_COLUMNS, optimal_exchange_study()),
+        "weighted-switch": encode(WEIGHTED_SWITCH_COLUMNS, weighted_switch_study()),
+        "varied-exchanges": encode(VARIED_EXCHANGE_COLUMNS, varied_exchanges_study()),
+        "redundant-frame": encode(REDUNDANT_FRAME_COLUMNS, redundant_frame_study()),
         "links": encode("left right left_weight deluxe scalar relative", independent_links()),
         "corrections": encode("share left_weight deluxe scalar equal relative", matrix_checks()),
         "penalty": encode("contrast equal informed ratio", network_checks()),
@@ -1696,6 +1815,9 @@ def verify(write=False):
     print("101 spectral margins and 99 strict interior chord gaps checked.")
     print("401 one-step budgets and 39 states of three alternating histories checked.")
     print("603 optimal and quarter-step gains checked.")
+    print("201 weighted switching thresholds and six trajectory states checked.")
+    print("39 states at alternating budgets and 101 fixed-matrix responses checked.")
+    print("262 tight-frame designs with four possible single losses checked.")
     print("1,681 link pairs, 81 coupling shares and 64 dense pairs with 192 matrix competitors passed.")
 
 

@@ -184,3 +184,21 @@ PW-2007-12-11,Plischke and Wirth,2007,https://www-10b015.pages.gwdg.de/papers/LA
 FH-2012,Filová and Harman,2012,https://www.sav.sk/journals/uploads/0912142903fi-ha.pdf,3,sum of k smallest eigenvalues,956659dabad170542a176d77ae89fe690ec8aef5754e0f664b2111ace2716921
 1511.05665,Kozyakin,2015,https://arxiv.org/pdf/1511.05665v1,1,(2),d7e8e41fc95cc2f7d048266c33641a5df40125c106feeeecaa46e0803d94d94f
 1511.05665,Kozyakin,2015,https://arxiv.org/pdf/1511.05665v1,2,(3),d7e8e41fc95cc2f7d048266c33641a5df40125c106feeeecaa46e0803d94d94f
+PJ-LAA-2008,Parrilo and Jadbabaie,2008,https://web.mit.edu/~jadbabai/www/papers/ParriloJadbabaie-JSR-LAAFInal.pdf,4,Theorem 2.2,c7a3091b3b8eb5ab553d2771e2e067b0dc73720d45e945f6a33ca1118a67f48c
+math/0211450,Gatermann and Parrilo,2002,https://arxiv.org/pdf/math/0211450v1,9,Theorem 3.3,53d91bbd44dd6702f0940b4cdc865f8d64553f49bd6d96a9d1b6a91f399feec3
+AJPR-HSCC-2011,Ahmadi et al.,2011,https://web.mit.edu/~a_a_a/Public/Publications/jsr_path_complete_lyap_hscc11.pdf,9,Example 4.1,faec2caf6203cb83df6d6d9a0216eb9b9654fc27c10b78e091ff153c264714c6
+Wirth-LAA-2002,Wirth,2002,https://www.fim.uni-passau.de/fileadmin/dokumente/fakultaeten/fim/lehrstuhl/wirth/Publikationen/gsr.pdf,9,Example 3.3,61ca2e3cbee46a624b892be0713f51ac9a2bb99c4fbcf0ab9d17207cf3b4d62b
+Wirth-LAA-2002,Wirth,2002,https://www.fim.uni-passau.de/fileadmin/dokumente/fakultaeten/fim/lehrstuhl/wirth/Publikationen/gsr.pdf,6,Definition 2.1,61ca2e3cbee46a624b892be0713f51ac9a2bb99c4fbcf0ab9d17207cf3b4d62b
+0810.2154,Kozyakin,2008,https://arxiv.org/pdf/0810.2154v4,8,(18),3b6a4d0419fc9172fe5e6ced0cc7c64824431f5100dfc0c867c29443ef988ca8
+1704.07338,Simonetto,2017,https://arxiv.org/pdf/1704.07338v3,7,(23),77fcf8b156afe3498adb3c20de93ee513831ed8f62d92e50153c5ade1dcee614
+1712.06805,Kozyakin,2017,https://arxiv.org/pdf/1712.06805v3,6,(9),2b8bc64cbff463d811ba55a5c461b830c0b8614fd69f3dab47732bf3d67cee74
+1506.04885,Asarin et al.,2015,https://arxiv.org/pdf/1506.04885v3,5,3.2 Matrix Multiplication Games,7f90c367ebf7f5899cbb619a7ee61efdfac317d5c539eb00877ea00ad2bb4bec
+1506.04885,Asarin et al.,2015,https://arxiv.org/pdf/1506.04885v3,9,Theorem 13,7f90c367ebf7f5899cbb619a7ee61efdfac317d5c539eb00877ea00ad2bb4bec
+2009.11359,Zhang et al.,2020,https://arxiv.org/pdf/2009.11359v4,10,Theorem 2,6f8479d6ec3702aa2bd8da5499e62eb288795216c11ad506f75fb9b10392f18f
+"Appl. Comput. Harmon. Anal. 10, 203–233","Goyal, Kovačević and Kelner",2001,https://math.mit.edu/~kelner/publications/GKK_ACHA2001.pdf,18,(25),2a30ff7eb23faa8c574a4b6c61f9e863776593e977d737734f75bf01af31cf69
+math/0406134,Bodmann and Paulsen,2004,https://arxiv.org/pdf/math/0406134v3,4,Definition 3.1,65482f47b8e510771d9afa3a7616e43b6b7295d5e8c866384bf9d348eca514ff
+math/0406134,Bodmann and Paulsen,2004,https://arxiv.org/pdf/math/0406134v3,5,Proposition 3.4,65482f47b8e510771d9afa3a7616e43b6b7295d5e8c866384bf9d348eca514ff
+1403.5969,Wang,2014,https://arxiv.org/pdf/1403.5969v1,2,(1.2),7ef543da747b6109fba1f3b26812103857aa384346274147ae27d321194986f0
+1106.0921,Cahill et al.,2011,https://arxiv.org/pdf/1106.0921v1,4,Theorem 2,6c5bab35a03a4e5919381931f1308c79bed78446cb32b8af5f5134e02dffc24a
+1206.5705,Combettes and Vũ,2012,https://arxiv.org/pdf/1206.5705v2,4,Definition 3.1,321314c41e6bd354f200f3a6eeda8811f45a38dfc2d9434c99522318fd29cb56
+Rump-SIREV-1999,Rump,1999,https://www.tuhh.de/ti3/paper/rump/Ru99.pdf,4,Theorem 3.1,fd729a0260e2f142107586416a1293eeab2730082513e72bc5d2d07eddbdc1f6

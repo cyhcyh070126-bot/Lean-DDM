@@ -1,5 +1,7 @@
 # Complementary projections in BDDC and FETI-DP
 
+[Weighted products](Switching.md) distinguish transient amplification from instability and bound the cost of changing measurement axes. [Varying budgets](Vary.md) give an exact finite-horizon gain even when each relaxation can respond to the observed matrix. [Redundant measurements](Frame.md) give separate contraction and spectral thresholds after one probe loses part of its response.
+
 [Changing reactions](Exchange.md) compares a fixed interface step with a sequence of steps sharing the same fixed point. [Weighted measurements](Spectral.md#weighted-measurements-in-higher-dimensions) reduce the two failure thresholds to the two least expensive directions. [Optimal probe energies](Allocation.md) applies both thresholds to a square measurement block after one partial loss.
 
 [Vertex BDDC on reflected meshes](Mesh.md) · [Lean statements](DualPrimal.lean) · [Proof dependencies](Proofs.md) · [Plate pair](interfaces.pdf?raw=1) · [Exact calculations](check.py) · [Source comparison](#source-comparison)

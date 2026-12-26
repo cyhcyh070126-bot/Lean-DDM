@@ -2,7 +2,7 @@
 
 [The model](../README.md#the-model) · [3D explorer](../Visualization/explorer.html?raw=1) · [Historical sources](../References/Classical.md) · [More proof paths](../Supplements/Atlas/Paths.md)
 
-## 88 routes through the proofs
+## 99 routes through the proofs
 
 In the downloaded explorer, choose **Follow a proof** and use the numbered steps. Each step after the first uses the preceding declaration in its Lean body. Other hypotheses and dependencies still enter at every step. The links below open the actual source lines.
 
@@ -846,6 +846,105 @@ In the downloaded explorer, choose **Follow a proof** and use the numbered steps
 | 2 | [`DualPrimal.allocation_strict_support`](../References/Interfaces/DualPrimal.lean#L21886) | **Support the curve.** S = 36u<br>With the retained energy as coordinate, the estimate is linear and touches the curve at a single point. |
 | 3 | [`DualPrimal.allocation_concavity`](../References/Interfaces/DualPrimal.lean#L21912) | **Compare with a chord.** F(S) > chord(S)<br>Apply the two strict support inequalities at the middle of three ordered spectral margins. |
 
+### 89. Weighted exchanges · A common quadratic energy
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.switch_diagonal`](../References/Interfaces/DualPrimal.lean#L21964) | **Control the first entry.** k[L² − (t+a)²] ≥ M² − a²<br>Set k = 2t+1, L = t+2 and M = 2t+2. The difference is 2t(1−a)(M+a), nonnegative for −M ≤ a ≤ 1. |
+| 2 | [`DualPrimal.switch_columns`](../References/Interfaces/DualPrimal.lean#L21972) | **Allocate the column budget.** s = Lk,   g ≥ s²<br>The budget controls the first row in the rescaled norm, leaving an allowance for the off-diagonal entry in the second row. |
+| 3 | [`DualPrimal.switch_projected`](../References/Interfaces/DualPrimal.lean#L22021) | **Allow two different planes.** \|⟨v,w⟩\| ≤ 1<br>Bound the shifted second entry for every angle between the input and output directions orthogonal to the distinguished axis. |
+| 4 | [`DualPrimal.switch_contraction`](../References/Interfaces/DualPrimal.lean#L22040) | **Specialize to one plane.** E(x,y) = sx² + y²<br>Taking v = w gives the planar estimate. The same energy applies to every admissible matrix. |
+
+### 90. Weighted exchanges · Products on a plane
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.switch_contraction`](../References/Interfaces/DualPrimal.lean#L22040) | **Estimate one step.** ρ = 1 − (M² − B)/(kL³)<br>The energy multiplier is uniform over the weighted budget ball subject to the work inequality. |
+| 2 | [`DualPrimal.switch_energy_product`](../References/Interfaces/DualPrimal.lean#L22064) | **Iterate in one metric.** Eₙ ≤ ρⁿ E₀<br>The discrepancy can change at every exchange. The axis and the parameter t remain fixed. |
+| 3 | [`DualPrimal.switch_geometric`](../References/Interfaces/DualPrimal.lean#L22075) | **Recover the Euclidean norm.** ‖uₙ‖² ≤ s ρⁿ ‖u₀‖²<br>The change of metric costs one factor s for the entire product. |
+| 4 | [`DualPrimal.switch_stability_iff`](../References/Interfaces/DualPrimal.lean#L22100) | **Locate the boundary.** B < (2t+2)²<br>At equality a single rank-one discrepancy reverses the first coordinate at each step. |
+
+### 91. Weighted exchanges · All finite dimensions
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.switch_two_planes`](../References/Interfaces/DualPrimal.lean#L22186) | **Compress the discrepancy.** a² + c² + g(b²+d²) ≤ B<br>Bessel and Parseval bound the two projected columns, even when the two planes differ. |
+| 2 | [`DualPrimal.switch_dimensional_step`](../References/Interfaces/DualPrimal.lean#L22217) | **Lift the energy estimate.** E(u) = ‖u‖² + (s−1)⟨eⱼ,u⟩²<br>The only preferred direction is the unit-weight axis. Its complement need not be invariant. |
+| 3 | [`DualPrimal.switch_dimensional_bound`](../References/Interfaces/DualPrimal.lean#L22258) | **Bound the product.** ‖uₙ‖² ≤ s ρⁿ ‖u₀‖²<br>The same constants work in every real dimension of at least two. |
+| 4 | [`DualPrimal.switch_dimensional_iff`](../References/Interfaces/DualPrimal.lean#L22303) | **Test the cheapest direction.** B < (2t+2)²<br>For t nonnegative and all other weights at least s², this condition is necessary and sufficient for uniform geometric decay. |
+
+### 92. Varying budgets · Exact finite products
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.schedule_cost`](../References/Interfaces/DualPrimal.lean#L22336) | **Change the measurement basis.** ∑ᵢ ‖Afᵢ‖² = ∑ᵢ ‖Aeᵢ‖²<br>Expand with Parseval, move the discrepancy to its adjoint, then sum over the input basis. |
+| 2 | [`DualPrimal.schedule_transport`](../References/Interfaces/DualPrimal.lean#L22351) | **Conjugate the discrepancy.** A ↦ QAQ⁻¹<br>An orthogonal map preserves work and cost. Scaling both errors leaves the same step feasible. |
+| 3 | [`DualPrimal.schedule_attained`](../References/Interfaces/DualPrimal.lean#L22379) | **Match the incoming error.** ‖y‖ = G ‖x‖<br>Scale a maximizing pair and reflect its input onto the prescribed error. This also covers a zero input. |
+| 4 | [`DualPrimal.schedule_sharp`](../References/Interfaces/DualPrimal.lean#L22642) | **Attain the product.** max ‖xₙ‖ = ‖x₀‖ ∏ⱼ Gⱼ<br>At each prescribed weight, choose a maximizing discrepancy for the error produced by the previous exchange. |
+
+### 93. Varying budgets · One matrix for every weight
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.schedule_balance`](../References/Interfaces/DualPrimal.lean#L22407) | **Locate the optimal slope.** (r−v)(B+4q−2t−4) ≥ 0<br>At the optimal weight v, the second factor vanishes in the interior and is nonpositive at a half step. |
+| 2 | [`DualPrimal.schedule_plane`](../References/Interfaces/DualPrimal.lean#L22440) | **Test the swapped direction.** z = G(y,x)<br>The planar maximizing pair at the optimal weight has the sign needed to compare all response weights r. |
+| 3 | [`DualPrimal.schedule_support`](../References/Interfaces/DualPrimal.lean#L22492) | **Preserve the angle condition.** (r−v)⟨z,z−u⟩ ≥ 0<br>Lift the pair to two measurement axes and send its input to u. The error at the optimal weight is z. |
+| 4 | [`DualPrimal.schedule_saddle`](../References/Interfaces/DualPrimal.lean#L22547) | **Quantify the penalty.** ‖x⁺‖² ≥ [G²+(r−v)²] ‖u‖²<br>One discrepancy enforces this inequality for every weight, including a response chosen after inspecting the matrix. |
+
+### 94. Varying budgets · Optimal feedback
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.schedule_support`](../References/Interfaces/DualPrimal.lean#L22492) | **Orient the maximizing pair.** (r−v)⟨z,z−u⟩ ≥ 0<br>At the current error u, the discrepancy giving z at the optimal weight v supplies a comparison for every weight r. |
+| 2 | [`DualPrimal.schedule_saddle`](../References/Interfaces/DualPrimal.lean#L22547) | **Reveal one discrepancy.** ‖x⁺‖ ≥ G ‖u‖<br>Whichever weight the policy selects after seeing this matrix, the output norm reaches at least the optimal gain times the input norm. |
+| 3 | [`DualPrimal.schedule_adversary`](../References/Interfaces/DualPrimal.lean#L22665) | **Repeat after each response.** ‖xₙ‖ ≥ ‖x₀‖ ∏ⱼ Gⱼ<br>Against any deterministic policy, construct a history whose final norm meets the product of the optimal gains. |
+| 4 | [`DualPrimal.schedule_minimax`](../References/Interfaces/DualPrimal.lean#L22686) | **Match the lower bound.** min K = ∏ⱼ Gⱼ<br>Choosing each weight from its own budget attains the best guaranteed ratio, even among policies observing all past and current matrices. |
+
+### 95. Redundant probes · Two failure thresholds
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.redundant_axis`](../References/Interfaces/DualPrimal.lean#L22742) | **Align one axis.** wᵢ = ‖wᵢ‖ e₁<br>Complete the normalized affected probe to an orthonormal basis. Any axis works for a zero probe. |
+| 2 | [`DualPrimal.redundant_diagonal`](../References/Interfaces/DualPrimal.lean#L22764) | **Compute the surviving weights.** b − ℓᵢ ‖wᵢ‖², b, …, b<br>Tightness fixes the intact cost. Losing a fraction of one squared response changes only its axis weight. |
+| 3 | [`DualPrimal.redundant_thresholds`](../References/Interfaces/DualPrimal.lean#L22787) | **Choose the worst loss.** a = b − maxᵢ ℓᵢ ‖wᵢ‖² > 0<br>This least weight bounds every scenario. At a maximizing index the weighted norm and spectral thresholds are both attained. |
+| 4 | [`DualPrimal.redundant_equal`](../References/Interfaces/DualPrimal.lean#L22849) | **Use redundancy.** a = b(1 − ℓ n/m)<br>With equal energies and more probes than dimensions, even the loss of one entire probe leaves a positive least weight. |
+
+### 96. Redundant probes · Optimality among tight frames
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.redundant_intact`](../References/Interfaces/DualPrimal.lean#L22724) | **Sum the squared responses.** ∑ᵢ ‖Awᵢ‖² = b ∑ⱼ ‖Aeⱼ‖²<br>Apply the tight frame identity to each row of the discrepancy in an orthonormal basis. |
+| 2 | [`DualPrimal.redundant_mass`](../References/Interfaces/DualPrimal.lean#L22736) | **Compute the total energy.** ∑ᵢ ‖wᵢ‖² = nb<br>The identity map gives the sum of squared probe lengths in dimension n. |
+| 3 | [`DualPrimal.redundant_longest`](../References/Interfaces/DualPrimal.lean#L22892) | **Locate excess energy.** maxᵢ ‖wᵢ‖² > nb/m<br>If the energies differ, the largest must exceed the mean over all m probes. |
+| 4 | [`DualPrimal.redundant_suboptimal`](../References/Interfaces/DualPrimal.lean#L22912) | **Compare the margins.** 0 < ℓ < 1<br>For a common partial loss, the excess energy reduces the surviving weight. Each failure then costs strictly less than with equal energies. |
+
+### 97. Reflected exchanges · A stability gap
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.reflection_work`](../References/Interfaces/DualPrimal.lean#L22939) | **Complete the square.** (b+c)² ≤ 4(1−a)<br>With a zero lower diagonal entry this inequality guarantees nonnegative work of the reaction. |
+| 2 | [`DualPrimal.reflection_cycle`](../References/Interfaces/DualPrimal.lean#L22945) | **Reflect the first coordinate.** bc = −2(a+M)<br>Changing both off-diagonal signs returns the state after two exchanges without changing the cost. |
+| 3 | [`DualPrimal.reflection_obstruction`](../References/Interfaces/DualPrimal.lean#L22990) | **Choose a positive slack.** 1 ≤ g < (t+1)²<br>For every weight in this interval the reflected pair costs strictly less than the sign reversal. |
+| 4 | [`DualPrimal.reflection_gap`](../References/Interfaces/DualPrimal.lean#L23012) | **Exclude fixed instability.** M² ≤ (2t+4)(1+g)<br>With this extra inequality every fixed matrix within the chosen budget is stable, while the two-cycle persists. |
+
+### 98. Variable measurements · Changes of energy
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.drift_orthogonal`](../References/Interfaces/DualPrimal.lean#L23029) | **Use two orthogonal projections.** 2⟨p,x⟩⟨q,x⟩ ≤ ‖p‖ ‖q‖ ‖x‖²<br>Apply Bessel after normalization. A zero vector makes the product vanish. |
+| 2 | [`DualPrimal.drift_projection`](../References/Interfaces/DualPrimal.lean#L23055) | **Compare the two axes.** D = ‖w+z‖ ‖w−z‖/2<br>The sum and difference of two unit vectors are orthogonal. Reversing an axis costs nothing. |
+| 3 | [`DualPrimal.drift_compare`](../References/Interfaces/DualPrimal.lean#L23078) | **Compare successive energies.** C = 1 + (S−1)D + max(S−s,0)<br>Here s and S are the old and new energy weights. The two energy values refer to the same state. |
+| 4 | [`DualPrimal.drift_product`](../References/Interfaces/DualPrimal.lean#L23119) | **Multiply the step bounds.** ‖uₙ₊₁‖² ≤ s₀ ρₙ ∏ (Cᵢρᵢ) ‖u₀‖²<br>Use a comparison factor only between consecutive exchanges. The last output requires no further change of metric. |
+
+### 99. Disclosed discrepancies · Sharp response penalty
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.schedule_balance`](../References/Interfaces/DualPrimal.lean#L22407) | **Find a supporting direction.** v = 1/(t+2)<br>The interior optimum balances the two terms. At the upper endpoint the support is one-sided. |
+| 2 | [`DualPrimal.schedule_plane`](../References/Interfaces/DualPrimal.lean#L22440) | **Choose the extremal pair.** (x,y) ↦ G(y,x)<br>The same pair supports the quadratic comparison for every admissible response. |
+| 3 | [`DualPrimal.schedule_support`](../References/Interfaces/DualPrimal.lean#L22492) | **Transfer to the current input.** z = Tᵥ(A)u<br>Rotate and scale the maximizing step. The supporting inequality remains valid for the new input. |
+| 4 | [`DualPrimal.schedule_penalty`](../References/Interfaces/DualPrimal.lean#L23203) | **Take the limit at zero.** c = (1−G²)/v²<br>One discrepancy attains this coefficient. As the response tends to zero the update approaches the identity, ruling out every larger coefficient. |
+
 ## Root modules
 
 The combined export has 24 modules with no incoming reference from a different project module. Both declaration types and proof bodies count. Imports alone do not create an edge. For example, `DDM.Maximum` imports `DDM.Poisson`, but its exported declarations do not refer to any declaration in that module.
@@ -870,7 +969,7 @@ A root may use Mathlib, Lean primitives and earlier results within the same file
 | `ReactionForms` | Positive forms for reaction measurements | [`DDM.Probes.Pos.cauchy`](../Supplements/Probes/ReactionForms.lean#L56) | 15 | 37 |
 | `HybridNewton` | Local nonlinear corrections | [`DDM.HybridNewton.correction`](../Supplements/SolverBridge/HybridNewton.lean#L29) | 8 | 0 |
 | `Ref.WeightedRows` | Positive comparison weights | [`WeightedRows.scaling`](../References/WeightedRows.lean#L38) | 4 | 5 |
-| `Ref.DualPrimal` | BDDC weights and primal coupling | [`DualPrimal.spectral_obstruction`](../References/Interfaces/DualPrimal.lean#L2934) | 1383 | 0 |
+| `Ref.DualPrimal` | BDDC weights and primal coupling | [`DualPrimal.spectral_obstruction`](../References/Interfaces/DualPrimal.lean#L2934) | 1445 | 0 |
 | `Ref.ColumnCut` | Optimal cuts on nonlinear grids | [`ColumnCut.grounded_cut`](../References/Columns/ColumnCut.lean#L443) | 71 | 0 |
 | `Ref.OptimalCut` | Optimal cut for a pair of parallel updates | [`OptimalCut.optimal`](../References/OptimalCut.lean#L212) | 23 | 0 |
 | `Ref.TwoPass` | Parallel interface products | [`TwoPass.radius`](../References/TwoPass.lean#L56) | 8 | 1 |

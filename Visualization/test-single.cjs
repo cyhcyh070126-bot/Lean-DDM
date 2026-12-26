@@ -41,9 +41,9 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       }
       ok.equal(moved.size,labels.length);
       await p.locator('#companions').click();
-      ok.equal(await p.locator('#results button').count(),1621);
+      ok.equal(await p.locator('#results button').count(),1683);
       await p.locator('#query').fill('DualPrimal.');
-      ok.equal(await p.locator('#results button').count(),1383);
+      ok.equal(await p.locator('#results button').count(),1445);
       for (const [term,source,body] of [
         ['DualPrimal.passive_rate_minimax', 'Interfaces/DualPrimal.lean#L18417', '(1-2*ω) ω 1 (c/Real.sqrt 165) g'],
         ['DualPrimal.passive_trace_discontinuous', 'Interfaces/DualPrimal.lean#L18292', '¬ ContinuousAt f 1'],
@@ -54,6 +54,15 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
         ['DualPrimal.nested_pair_iff', 'Interfaces/DualPrimal.lean#L18733', 'z = u ∧ v = u ↔ Tendsto a atTop (𝓝 0)'],
         ['DualPrimal.polar_critical', 'Interfaces/DualPrimal.lean#L19082', '∀ B : ℝ, obliqueFailure g B ↔'],
         ['DualPrimal.polar_cost_bracket', 'Interfaces/DualPrimal.lean#L18872', '1545988830143/100000000000 < (2+4/(2+r))^2 + 25*r^2'],
+        ['DualPrimal.reflection_gap', 'Interfaces/DualPrimal.lean#L23012', '¬ spectralFailure t g B'],
+        ['DualPrimal.drift_product', 'Interfaces/DualPrimal.lean#L23119', 'driftChange (t i) (t (i+1))'],
+        ['DualPrimal.schedule_penalty', 'Interfaces/DualPrimal.lean#L23203', '((1-G^2)/v^2)'],
+        ['DualPrimal.switch_dimensional_iff', 'Interfaces/DualPrimal.lean#L22303', '(∀ i, measuredExchange e q t B (u i) (u (i+1)))'],
+        ['DualPrimal.switch_weighted_window', 'Interfaces/DualPrimal.lean#L22158', '¬ spectralFailure 2 2 23'],
+        ['DualPrimal.schedule_saddle', 'Interfaces/DualPrimal.lean#L22547', '(r-exchangeChoice B)^2'],
+        ['DualPrimal.schedule_minimax', 'Interfaces/DualPrimal.lean#L22686', 'schedule_gain b (schedule_best b) n'],
+        ['DualPrimal.redundant_equal', 'Interfaces/DualPrimal.lean#L22849', 'redundant_gain w (fun _ => l) t B'],
+        ['DualPrimal.redundant_suboptimal', 'Interfaces/DualPrimal.lean#L22912', 'redundant_spectral w (fun _ => l) t B'],
         ['DualPrimal.return_threshold', 'Interfaces/DualPrimal.lean#L19770', 'Returns t B ↔ 4*(t+1) ≤ B'],
         ['DualPrimal.exchange_optimal', 'Interfaces/DualPrimal.lean#L20104', 'exchangeGain B (exchangeChoice B) < exchangeGain B w'],
         ['DualPrimal.uniform_exchange_decay_iff', 'Interfaces/DualPrimal.lean#L20924', 'UniformExchangeDecay e t B ↔ B < 4*(t+1)'],
@@ -130,7 +139,7 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       await p.locator('#close').click();
       await p.locator('#reset').click();
       ok.deepEqual(await inspect(),front);
-      await p.locator('#find').click();ok.equal(await p.locator('#results button').count(),3970);
+      await p.locator('#find').click();ok.equal(await p.locator('#results button').count(),4032);
       await p.locator('#query').fill('DDM.Schur.condensation');
       await p.getByText('DDM.Schur.condensation',{exact:true}).first().click();
       await p.locator('#more').click();ok((await p.locator('#results button').count())>1);
@@ -150,7 +159,7 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       ok(await p.locator('dialog').isVisible());ok.equal(errors.length,0);
       const tested=await p.evaluate(()=>records.every(j=>D.snippets[j]&&D.decl[j][2]>0));
       ok(tested);
-      console.log(width,'passed rotation, 30 moving captions and their hit areas, search, filter, drag, tip and all 3970 excerpts.');
+      console.log(width,'passed rotation, 30 moving captions and their hit areas, search, filter, drag, tip and all 4032 excerpts.');
       await p.close();
     }
   }finally{await b.close()}

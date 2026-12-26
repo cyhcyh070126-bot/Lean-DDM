@@ -1,5 +1,11 @@
 # Lean-DDM research log
 
+## 2026-12-26 · Weighted products and partial loss
+
+The [source revision](https://github.com/cyhcyh070126-bot/Lean-DDM/commit/8223e68c0c8be84f0073d0a8a062d49500f7610a) adds 62 theorems. The interface replay checked 3,001 declarations, including 1,445 named theorems, and found 2,725 direct theorem references. The theorem audit used only propositional extensionality, classical choice and quotient soundness. [Paths 89–99](Foundations.md) follow the proof terms.
+
+[Reflected pairs and changes of metric](../References/Interfaces/Switching.md) distinguish fixed-matrix stability, a finite product estimate and uniform geometric decay. [Feedback](../References/Interfaces/Vary.md) permits a response to the current matrix and gives a sharp quadratic penalty. [Redundant tests](../References/Interfaces/Frame.md) reduce a single damaged measurement to two weights. [Plates 113–115](FIGURES.md) use the same parameters as the worked examples. Intermediate anisotropy, a total budget shared across exchanges and simultaneous probe losses lead to distinct problems.
+
 ## 2026-12-26 · Repeated exchanges and optimal measurements
 
 An [alternating pair](../References/Interfaces/Exchange.md) attains the largest norm ratio at every finite horizon. At quarter relaxation the critical squared budget is 12 for varying reactions and 16 for spectral failure of a fixed reaction. The least possible worst gain at budget 12 is about 0.92665. A [reduction to two measured directions](../References/Interfaces/Spectral.md#weighted-measurements-in-higher-dimensions) gives the weighted one-step and spectral thresholds for every real finite-dimensional inner product space of dimension at least two.
