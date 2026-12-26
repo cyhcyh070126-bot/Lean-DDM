@@ -18759,6 +18759,336 @@ end Paired
 
 end NestedReaction
 
+section Oblique
+
+set_option maxHeartbeats 1600000
+
+/-! The positive branch of the work constraint has lower envelope
+u(b) = 2 + 4/(2+b). For g ≥ 1 the equation g*r*(2+r)^3 - 8*r = 32
+has a unique nonnegative root. Continuity brackets it on [0,2], and expansion
+in nonnegative powers gives strict increase. At this root, u(r)*4/(2+r)^2 = g*r.
+Subtracting the affine tangent from u(b) leaves a nonnegative multiple of
+(b-r)^2. The first-order term in the cost is therefore nonnegative. The two
+remaining squares certify both the minimum and uniqueness of its minimizer.
+Rational endpoints enclose the root and cost without floating-point rounding. -/
+
+theorem polar_root_exists {g : ℝ} (hg : 1 ≤ g) :
+    ∃ r : ℝ, 0 ≤ r ∧ r ≤ 2 ∧ g*r*(2+r)^3 = 8*(r+4) := by
+  let f := fun t : ℝ => g*t*(2+t)^3 - 8*t
+  have hf : Continuous f := by unfold f; fun_prop
+  have hi : (32 : ℝ) ∈ Set.Icc (f 0) (f 2) := by
+    constructor <;> unfold f <;> linarith
+  obtain ⟨r,⟨hr,hu⟩,he⟩ := intermediate_value_Icc (by norm_num : (0:ℝ) ≤ 2)
+    hf.continuousOn hi
+  refine ⟨r,hr,hu,?_⟩
+  unfold f at he
+  linarith
+
+theorem polar_root_increasing {g r s : ℝ} (hg : 1 ≤ g) (hr : 0 ≤ r) (h : r < s) :
+    g*r*(2+r)^3-8*r < g*s*(2+s)^3-8*s := by
+  have hp : 0 < g := by linarith
+  have h₁ := mul_le_mul_of_nonneg_left h.le (sub_nonneg.mpr hg)
+  have h₂ := mul_lt_mul_of_pos_left ((sq_lt_sq₀ hr (hr.trans h.le)).mpr h) hp
+  have h₃ := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hr h.le 3) hp.le
+  have h₄ := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hr h.le 4) hp.le
+  linarith only [h₁,h₂,h₃,h₄]
+
+theorem polar_root_unique {g r s : ℝ} (hg : 1 ≤ g) (hr : 0 ≤ r) (hs : 0 ≤ s)
+    (hr₀ : g*r*(2+r)^3 = 8*(r+4)) (hs₀ : g*s*(2+s)^3 = 8*(s+4)) : r = s := by
+  rcases lt_trichotomy r s with h|h|h
+  · linarith only [hr₀,hs₀,polar_root_increasing hg hr h]
+  · exact h
+  · linarith only [hr₀,hs₀,polar_root_increasing hg hs h]
+
+theorem polar_feasible {r : ℝ} (hr : 0 ≤ r) :
+    (2+r)*(2+4/(2+r)) = 8+2*r := by
+  field_simp
+  ring
+
+theorem polar_tangent {a b r : ℝ} (hb : 0 ≤ b) (hr : 0 ≤ r)
+    (h : (2+b)*a ≥ 8+2*b) :
+    2+4/(2+r)-4/(2+r)^2*(b-r) ≤ a := by
+  have hu : 2+4/(2+b) ≤ a := by
+    apply le_of_mul_le_mul_left _ (by positivity : 0 < 2+b)
+    rw [polar_feasible hb]
+    exact h
+  apply le_trans _ hu
+  field_simp
+  linarith only [sq_nonneg (b-r)]
+
+theorem polar_remainder {a b r g : ℝ} (hb : 0 ≤ b) (hr : 0 ≤ r)
+    (hroot : g*r*(2+r)^3 = 8*(r+4)) (h : (2+b)*a ≥ 8+2*b) :
+    (2+4/(2+r))^2 + g*r^2 + (a-(2+4/(2+r)))^2 + g*(b-r)^2 ≤ a^2+g*b^2 := by
+  let u := 2+4/(2+r)
+  have hp : 0 < u := by unfold u; positivity
+  have he : u*(4/(2+r)^2) = g*r := by
+    unfold u
+    field_simp
+    linarith only [hroot]
+  have hv : 0 ≤ u*(a-u) + g*r*(b-r) := by
+    rw [← he]
+    have ht : u-4/(2+r)^2*(b-r) ≤ a := polar_tangent hb hr h
+    linarith only [mul_le_mul_of_nonneg_left ht hp.le]
+  change u^2 + g*r^2 + (a-u)^2 + g*(b-r)^2 ≤ a^2+g*b^2
+  linarith only [hv]
+
+theorem polar_minimum {a b r g : ℝ} (hb : 0 ≤ b) (hr : 0 ≤ r) (hg : 1 ≤ g)
+    (hroot : g*r*(2+r)^3 = 8*(r+4)) (h : (2+b)*a ≥ 8+2*b) :
+    (2+4/(2+r))^2 + g*r^2 ≤ a^2+g*b^2 := by
+  have hp : 0 ≤ g := by linarith
+  linarith only [polar_remainder hb hr hroot h,sq_nonneg (a-(2+4/(2+r))),
+    mul_nonneg hp (sq_nonneg (b-r))]
+
+theorem polar_minimum_eq_iff {a b r g : ℝ} (hb : 0 ≤ b) (hr : 0 ≤ r) (hg : 1 ≤ g)
+    (hroot : g*r*(2+r)^3 = 8*(r+4)) (h : (2+b)*a ≥ 8+2*b) :
+    (2+4/(2+r))^2 + g*r^2 = a^2+g*b^2 ↔ a = 2+4/(2+r) ∧ b = r := by
+  constructor
+  · intro he
+    have h₁ := polar_remainder hb hr hroot h
+    have h₂ := mul_le_mul_of_nonneg_right hg (sq_nonneg (b-r))
+    constructor
+    · by_contra ha
+      linarith only [he,h₁,h₂,sq_nonneg (b-r),sq_pos_of_ne_zero (sub_ne_zero.mpr ha)]
+    · by_contra hx
+      linarith only [he,h₁,h₂,sq_nonneg (a-(2+4/(2+r))),sq_pos_of_ne_zero (sub_ne_zero.mpr hx)]
+  · rintro ⟨rfl,rfl⟩
+    rfl
+
+theorem polar_root_bracket {r : ℝ} (hr : 0 ≤ r)
+    (hroot : 25*r*(2+r)^3 = 8*(r+4)) :
+    1358345673678/10000000000000 < r ∧ r < 1358345673679/10000000000000 := by
+  let P := fun x : ℝ => 25*x*(2+x)^3 - 8*x
+  have hm {x y : ℝ} (hx : 0 ≤ x) (h : x ≤ y) : P x ≤ P y := by
+    rcases h.eq_or_lt with e|e
+    · rw [e]
+    exact (polar_root_increasing (by norm_num : (1:ℝ) ≤ 25) hx e).le
+  have hp : P r = 32 := by unfold P; linarith only [hroot]
+  constructor
+  · by_contra! h
+    exact (not_lt_of_ge (hp.ge.trans (hm hr h))) (by unfold P; norm_num)
+  · by_contra! h
+    exact (not_lt_of_ge ((hm (by norm_num) h).trans hp.le)) (by unfold P; norm_num)
+
+theorem polar_cost_bracket {r : ℝ} (hr : 0 ≤ r)
+    (hroot : 25*r*(2+r)^3 = 8*(r+4)) :
+    1545988830143/100000000000 < (2+4/(2+r))^2 + 25*r^2 ∧
+    (2+4/(2+r))^2 + 25*r^2 < 1545988830144/100000000000 := by
+  have hmono {x y : ℝ} (hx : 0 ≤ x) (h : x ≤ y) :
+      (2+4/(2+y))^2 ≤ (2+4/(2+x))^2 := by
+    have hy := hx.trans h
+    have h₁ : 4/(2+y) ≤ 4/(2+x) :=
+      div_le_div_of_nonneg_left (by norm_num) (by positivity) (by linarith)
+    exact pow_le_pow_left₀ (by positivity) (by linarith only [h₁]) 2
+  obtain ⟨h₁,h₂⟩ := polar_root_bracket hr hroot
+  constructor
+  · apply lt_of_lt_of_le _ (add_le_add (hmono hr h₂.le)
+      (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by norm_num) h₁.le 2)
+       (by norm_num : (0:ℝ) ≤ 25)))
+    norm_num
+  · apply lt_of_le_of_lt (add_le_add (hmono (by norm_num) h₁.le)
+      (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hr h₂.le 2)
+       (by norm_num : (0:ℝ) ≤ 25)))
+    norm_num
+
+
+theorem polar_dot {a b c d p q : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q)
+    (hp2 : p^2 = a^2 + b^2) (hq2 : q^2 = c^2 + d^2) :
+    a*c + b*d ≤ p*q := by
+  have h : (a*c + b*d)^2 ≤ (p*q)^2 := by
+    rw [mul_pow, hp2, hq2]
+    linarith only [sq_nonneg (a*d-b*c)]
+  exact le_of_sq_le_sq h (mul_nonneg hp hq)
+
+theorem polar_shift {u v w z q x y : ℝ} (hq : 0 ≤ q)
+    (hq2 : q^2 = v^2 + w^2) (hunit : x^2 + y^2 = 1)
+    (hgain : 16 ≤ ((2+u+v)*x + (w-z)*y)^2 + ((w+z)*x + (2+u-v)*y)^2) :
+    ∃ t : ℝ, 0 ≤ t ∧ t^2 = (2+u)^2 + z^2 ∧ 4 ≤ t+q := by
+  let t := Real.sqrt ((2+u)^2 + z^2)
+  have ht : 0 ≤ t := Real.sqrt_nonneg _
+  have ht2 : t^2 = (2+u)^2 + z^2 :=
+    Real.sq_sqrt (add_nonneg (sq_nonneg _) (sq_nonneg _))
+  have hc : t^2 = ((2+u)*x-z*y)^2 + (z*x+(2+u)*y)^2 := by
+    calc
+      t^2 = ((2+u)^2+z^2)*(x^2+y^2) := by rw [hunit, mul_one, ht2]
+      _ = _ := by ring
+  have ha : q^2 = (v*x+w*y)^2 + (w*x-v*y)^2 := by
+    calc
+      q^2 = (v^2+w^2)*(x^2+y^2) := by rw [hunit, mul_one, hq2]
+      _ = _ := by ring
+  refine ⟨t, ht, ht2, le_of_sq_le_sq ?_ (add_nonneg ht hq)⟩
+  linarith only [hgain, hc, ha, polar_dot ht hq hc ha]
+
+theorem polar_ge_two {u v w z p q x y : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q)
+    (hp2 : p^2 = u^2 + z^2) (hq2 : q^2 = v^2 + w^2)
+    (hunit : x^2 + y^2 = 1)
+    (hgain : 16 ≤ ((2+u+v)*x + (w-z)*y)^2 + ((w+z)*x + (2+u-v)*y)^2) :
+    2 ≤ p+q := by
+  obtain ⟨t, _, ht2, h⟩ := polar_shift hq hq2 hunit hgain
+  have hu : u ≤ p := le_of_sq_le_sq (by linarith only [hp2, sq_nonneg z]) hp
+  have ht : t ≤ 2+p :=
+    le_of_sq_le_sq (by linarith only [ht2, hu, hp2]) (by linarith only [hp])
+  linarith only [ht, h]
+
+theorem polar_cap {u v w z p q x y : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q)
+    (hp2 : p^2 = u^2 + z^2) (hq2 : q^2 = v^2 + w^2)
+    (hwork : u + q ≤ 1) (hunit : x^2 + y^2 = 1)
+    (hgain : 16 ≤ ((2+u+v)*x + (w-z)*y)^2 + ((w+z)*x + (2+u-v)*y)^2) :
+    8+2*|p-q| ≤ (2+|p-q|)*(p+q) := by
+  have h2 := polar_ge_two hp hq hp2 hq2 hunit hgain
+  have h0 : 0 ≤ p+q-2 := sub_nonneg.mpr h2
+  by_cases h4 : 4 ≤ q
+  · linarith only [hp, h4, mul_nonneg (abs_nonneg (p-q)) h0]
+  obtain ⟨t, _, ht2, h⟩ := polar_shift hq hq2 hunit hgain
+  have hs : (4-q)^2 ≤ t^2 :=
+    pow_le_pow_left₀ (by linarith only [h4]) (by linarith only [h]) 2
+  linarith only [hs, ht2, hp2, hwork, mul_le_mul_of_nonneg_right (le_abs_self (p-q)) h0]
+
+theorem polar_cost {u v w z p q g : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q)
+    (hp2 : p^2 = u^2 + z^2) (hq2 : q^2 = v^2 + w^2) (hg : 1 ≤ g) :
+    (p+q)^2 + g*|p-q|^2 ≤ (u+v)^2 + (w+z)^2 + g*((w-z)^2 + (u-v)^2) := by
+  have hb : |p-q|^2 ≤ (w-z)^2 + (u-v)^2 := by
+    rw [sq_abs]
+    linarith only [hp2, hq2, polar_dot hp hq hp2 hq2]
+  have hs : (p+q)^2 + |p-q|^2 = (u+v)^2 + (w+z)^2 + ((w-z)^2 + (u-v)^2) := by
+    rw [sq_abs]
+    linarith only [hp2, hq2]
+  linarith only [hs, mul_le_mul_of_nonneg_left hb (sub_nonneg.mpr hg)]
+
+
+/-- A two-dimensional measurement with a weak first test and relative price g on the second.
+The discrepancy is [[u+v,w-z],[w+z,u-v]]. Loss includes a step of norm exactly one. -/
+def obliqueFailure (g B : ℝ) : Prop :=
+  ∃ u v w z x y : ℝ,
+    (∀ X Y : ℝ, (u+v)*X^2 + 2*w*X*Y + (u-v)*Y^2 ≤ X^2+Y^2) ∧
+    (u+v)^2 + (w+z)^2 + g*((w-z)^2 + (u-v)^2) ≤ B ∧
+    x^2 + y^2 = 1 ∧
+    16 ≤ ((2+u+v)*x + (w-z)*y)^2 + ((w+z)*x + (2+u-v)*y)^2
+
+theorem polar_work {u v w q : ℝ} (hq : 0 ≤ q) (he : q^2 = v^2+w^2) :
+    (∀ X Y : ℝ, (u+v)*X^2 + 2*w*X*Y + (u-v)*Y^2 ≤ X^2+Y^2) ↔ u+q ≤ 1 := by
+  constructor
+  · intro h
+    by_cases hw : w^2 + (q-v)^2 = 0
+    · have : q = v := by nlinarith [sq_nonneg w, sq_nonneg (q-v)]
+      linarith [h 1 0]
+    have hn : 0 < w^2 + (q-v)^2 := lt_of_le_of_ne (by positivity) (Ne.symm hw)
+    apply le_of_mul_le_mul_right _ hn
+    linear_combination h w (q-v) + (q-v)*he
+  · intro h X Y
+    have hh : v*(X^2-Y^2) + w*(2*X*Y) ≤ q*(X^2+Y^2) := by
+      have heq : (q*(X^2+Y^2))^2 = (v*(X^2-Y^2)+w*(2*X*Y))^2 +
+          (w*(X^2-Y^2)-v*(2*X*Y))^2 := by
+        linear_combination (X^2+Y^2)^2 * he
+      nlinarith [show 0 ≤ q*(X^2+Y^2) by positivity, sq_nonneg (w*(X^2-Y^2)-v*(2*X*Y))]
+    linarith [mul_le_mul_of_nonneg_right h (show 0 ≤ X^2+Y^2 by positivity)]
+
+theorem polar_unit_pair {a b : ℝ} (ha : 0 < a) :
+    ∃ x y : ℝ, x^2+y^2 = 1 ∧ b*x = a*y ∧ 0 < x := by
+  have hp : 0 < a^2+b^2 := by positivity
+  have ht : 0 < Real.sqrt (a^2+b^2) := by positivity
+  refine ⟨a/Real.sqrt (a^2+b^2), b/Real.sqrt (a^2+b^2), ?_, by ring, by positivity⟩
+  rw [div_pow,div_pow,← add_div,Real.sq_sqrt hp.le,div_self hp.ne']
+
+theorem polar_attained_gain {u v w z q t : ℝ} (hz : 0 < z) (hw : 0 < w)
+    (hq : 0 < q) (ht : 0 < t) (he : q^2 = v^2+w^2)
+    (hf : t^2 = (2+u)^2+z^2) (htq : t+q=4) :
+    ∃ x y : ℝ, x^2+y^2=1 ∧
+      16 = ((2+u+v)*x + (w-z)*y)^2 + ((w+z)*x + (2+u-v)*y)^2 := by
+  obtain ⟨x,y,hxy,hx,_⟩ := polar_unit_pair (a := q*z+t*w) (b := q*(2+u)-t*v) (by positivity)
+  have hy : (q*z-t*w)*x+(q*(2+u)+t*v)*y=0 := by
+    apply mul_left_cancel₀ (show q*z+t*w ≠ 0 by positivity)
+    linear_combination -(q*(2+u)+t*v)*hx + t^2*x*he - q^2*x*hf
+  let X := (2+u+v)*x + (w-z)*y
+  let Y := (w+z)*x + (2+u-v)*y
+  have hX : q*X = 4*(v*x+w*y) := by
+    unfold X
+    linear_combination hx + (v*x+w*y)*htq
+  have hY : q*Y = 4*(w*x-v*y) := by
+    unfold Y
+    linear_combination hy + (w*x-v*y)*htq
+  refine ⟨x,y,hxy,?_⟩
+  change 16 = X^2+Y^2
+  apply mul_left_cancel₀ (show q^2 ≠ 0 by positivity)
+  rw [mul_add, ← mul_pow, ← mul_pow, hX,hY]
+  linear_combination 16*he - 16*(v^2+w^2)*hxy
+
+theorem polar_attain {r g B : ℝ} (hr : 0 ≤ r) (hr' : r ≤ 2)
+    (hB : (2+4/(2+r))^2 + g*r^2 ≤ B) : obliqueFailure g B := by
+  let a := 2+4/(2+r)
+  have hsr : 0 < 2+r := by positivity
+  have ha : a*(2+r) = 8+2*r := by
+    unfold a
+    field_simp
+    ring
+  have ha₀ : 3 ≤ a := by nlinarith
+  have ha₁ : a ≤ 4 := by nlinarith
+  let p := (a+r)/2
+  let q := (a-r)/2
+  let u := 1-q
+  have hp : 0 < p := by unfold p; linarith
+  have hq : 0 < q := by unfold q; linarith
+  have ht : 0 < 4-q := by unfold q; linarith
+  have hz₀ : 0 < p^2-u^2 := by
+    rw [sq_sub_sq]
+    exact mul_pos (by unfold u p q; linarith) (by unfold u p q; linarith)
+  let z := Real.sqrt (p^2-u^2)
+  have hz : 0 < z := Real.sqrt_pos.2 hz₀
+  have hz₂ : z^2 = p^2-u^2 := Real.sq_sqrt hz₀.le
+  let v := q*u/p
+  let w := q*z/p
+  have hw : 0 < w := by unfold w; positivity
+  have hvp : v*p=q*u := div_mul_cancel₀ _ hp.ne'
+  have hwp : w*p=q*z := div_mul_cancel₀ _ hp.ne'
+  have he : q^2 = v^2+w^2 := by
+    apply mul_right_cancel₀ (show p^2 ≠ 0 by positivity)
+    rw [add_mul, ← mul_pow, ← mul_pow, ← mul_pow, hvp,hwp]
+    linear_combination -(q^2)*hz₂
+  have hf : (4-q)^2 = (2+u)^2+z^2 := by
+    rw [hz₂]
+    unfold u p q
+    linear_combination -ha
+  obtain ⟨x,y,hunit,hgain⟩ := polar_attained_gain hz hw hq ht he hf (by ring)
+  refine ⟨u,v,w,z,x,y,(polar_work hq.le he).mpr (by unfold u; linarith),?_,hunit,hgain.le⟩
+  have hc : u*v+w*z = p*q := by
+    apply mul_right_cancel₀ hp.ne'
+    linear_combination u*hvp+z*hwp+q*hz₂
+  have h₁ : (u+v)^2 + (w+z)^2 = a^2 := by
+    have h : a = p+q := by unfold p q; ring
+    rw [h]
+    linear_combination hz₂ - he + 2*hc
+  have h₂ : (w-z)^2 + (u-v)^2 = r^2 := by
+    have h : r = p-q := by unfold p q; ring
+    rw [h]
+    linear_combination hz₂ - he - 2*hc
+  rw [h₁,h₂]
+  exact hB
+
+
+/-- Exact boundary for loss of strict Euclidean contraction, with nonnegative work
+and no symmetry constraint. The budget B is a squared measurement. -/
+theorem polar_threshold {r g B : ℝ} (hg : 1 ≤ g) (hr : 0 ≤ r) (hr' : r ≤ 2)
+    (he : g*r*(2+r)^3 = 8*(r+4)) :
+    obliqueFailure g B ↔ (2+4/(2+r))^2 + g*r^2 ≤ B := by
+  refine ⟨?_, polar_attain hr hr'⟩
+  rintro ⟨u,v,w,z,x,y,hw,hC,hU,hG⟩
+  have hp := Real.sqrt_nonneg (u^2+z^2)
+  have hq := Real.sqrt_nonneg (v^2+w^2)
+  have hp2 := Real.sq_sqrt (show 0 ≤ u^2+z^2 by positivity)
+  have hq2 := Real.sq_sqrt (show 0 ≤ v^2+w^2 by positivity)
+  have cap := polar_cap hp hq hp2 hq2 ((polar_work hq hq2).mp hw) hU hG
+  exact (polar_minimum (abs_nonneg _) hr hg he cap).trans
+    ((polar_cost hp hq hp2 hq2 hg).trans hC)
+
+theorem polar_critical {g : ℝ} (hg : 1 ≤ g) :
+    ∃ r : ℝ, 0 ≤ r ∧ r ≤ 2 ∧ g*r*(2+r)^3 = 8*(r+4) ∧
+      (∀ s : ℝ, 0 ≤ s → g*s*(2+s)^3 = 8*(s+4) → s = r) ∧
+      ∀ B : ℝ, obliqueFailure g B ↔ (2+4/(2+r))^2+g*r^2 ≤ B := by
+  obtain ⟨r,hr,hr',he⟩ := polar_root_exists hg
+  exact ⟨r,hr,hr',he,fun s hs hs' => polar_root_unique hg hs hr hs' he,
+    fun _ => polar_threshold hg hr hr' he⟩
+
+end Oblique
+
 end DualPrimal
 
 open Lean Elab Command
@@ -19985,3 +20315,24 @@ run_cmd do
 #print axioms DualPrimal.nested_pair_outer
 #print axioms DualPrimal.nested_pair_inner
 #print axioms DualPrimal.nested_pair_iff
+#print axioms DualPrimal.polar_root_exists
+#print axioms DualPrimal.polar_root_increasing
+#print axioms DualPrimal.polar_root_unique
+#print axioms DualPrimal.polar_feasible
+#print axioms DualPrimal.polar_tangent
+#print axioms DualPrimal.polar_remainder
+#print axioms DualPrimal.polar_minimum
+#print axioms DualPrimal.polar_minimum_eq_iff
+#print axioms DualPrimal.polar_root_bracket
+#print axioms DualPrimal.polar_cost_bracket
+#print axioms DualPrimal.polar_dot
+#print axioms DualPrimal.polar_shift
+#print axioms DualPrimal.polar_ge_two
+#print axioms DualPrimal.polar_cap
+#print axioms DualPrimal.polar_cost
+#print axioms DualPrimal.polar_work
+#print axioms DualPrimal.polar_unit_pair
+#print axioms DualPrimal.polar_attained_gain
+#print axioms DualPrimal.polar_attain
+#print axioms DualPrimal.polar_threshold
+#print axioms DualPrimal.polar_critical

@@ -22,7 +22,7 @@ def inventory(code, graph):
             name = prefix + text.split()[1]
             named[name] = line
     records = {r["declaration"]: r for r in csv.DictReader(io.StringIO(graph))}
-    assert len(named) == 1200 and named.keys() <= records.keys()
+    assert len(named) == 1221 and named.keys() <= records.keys()
     edges = {k: set(records[k]["body_inputs"].split()) & named.keys() for k in named}
     for target, required in {
         "reference_curvature_sharp": ("reference_curvature_spectrum","reference_curvature_ray"),
@@ -172,6 +172,10 @@ def inventory(code, graph):
         "shear_positive_work": ("shear_action",),
         "shear_not_reciprocal": ("shear_action",),
         "shear_counterexample": ("shear_loss", "six_probe_sample", "passive_six_formula"),
+        "polar_critical": ("polar_root_exists", "polar_root_unique", "polar_threshold"),
+        "polar_threshold": ("polar_attain", "polar_work", "polar_cap", "polar_cost", "polar_minimum"),
+        "polar_attain": ("polar_work", "polar_attained_gain"),
+        "polar_cost_bracket": ("polar_root_bracket",),
         "nested_limit_iff": ("nested_defect_limit", "nested_fixed_unique"),
         "nested_counterexample": ("nested_path_exact", "nested_exact_bias"),
         "nested_pair_iff": ("nested_pair_outer", "nested_pair_inner", "nested_limit_iff", "nested_decay_suffices"),

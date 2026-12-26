@@ -1204,3 +1204,24 @@ Each row links to its Lean statement. Inputs are direct uses of other named theo
 | [`nested_pair_outer`](DualPrimal.lean#L18691) | — |
 | [`nested_pair_inner`](DualPrimal.lean#L18718) | — |
 | [`nested_pair_iff`](DualPrimal.lean#L18733) | [`nested_limit_iff`](DualPrimal.lean#L18553) · [`nested_decay_suffices`](DualPrimal.lean#L18571) · [`nested_pair_outer`](DualPrimal.lean#L18691) · [`nested_pair_inner`](DualPrimal.lean#L18718) |
+| [`polar_root_exists`](DualPrimal.lean#L18775) | — |
+| [`polar_root_increasing`](DualPrimal.lean#L18787) | — |
+| [`polar_root_unique`](DualPrimal.lean#L18796) | [`polar_root_increasing`](DualPrimal.lean#L18787) |
+| [`polar_feasible`](DualPrimal.lean#L18803) | — |
+| [`polar_tangent`](DualPrimal.lean#L18808) | [`polar_feasible`](DualPrimal.lean#L18803) |
+| [`polar_remainder`](DualPrimal.lean#L18819) | [`polar_tangent`](DualPrimal.lean#L18808) |
+| [`polar_minimum`](DualPrimal.lean#L18835) | [`polar_remainder`](DualPrimal.lean#L18819) |
+| [`polar_minimum_eq_iff`](DualPrimal.lean#L18842) | [`polar_remainder`](DualPrimal.lean#L18819) |
+| [`polar_root_bracket`](DualPrimal.lean#L18857) | [`polar_root_increasing`](DualPrimal.lean#L18787) |
+| [`polar_cost_bracket`](DualPrimal.lean#L18872) | [`polar_root_bracket`](DualPrimal.lean#L18857) |
+| [`polar_dot`](DualPrimal.lean#L18894) | — |
+| [`polar_shift`](DualPrimal.lean#L18902) | [`polar_dot`](DualPrimal.lean#L18894) |
+| [`polar_ge_two`](DualPrimal.lean#L18921) | [`polar_shift`](DualPrimal.lean#L18902) |
+| [`polar_cap`](DualPrimal.lean#L18932) | [`polar_shift`](DualPrimal.lean#L18902) · [`polar_ge_two`](DualPrimal.lean#L18921) |
+| [`polar_cost`](DualPrimal.lean#L18946) | [`polar_dot`](DualPrimal.lean#L18894) |
+| [`polar_work`](DualPrimal.lean#L18967) | — |
+| [`polar_unit_pair`](DualPrimal.lean#L18985) | — |
+| [`polar_attained_gain`](DualPrimal.lean#L18992) | [`polar_unit_pair`](DualPrimal.lean#L18985) |
+| [`polar_attain`](DualPrimal.lean#L19015) | [`polar_work`](DualPrimal.lean#L18967) · [`polar_attained_gain`](DualPrimal.lean#L18992) |
+| [`polar_threshold`](DualPrimal.lean#L19069) | [`polar_minimum`](DualPrimal.lean#L18835) · [`polar_cap`](DualPrimal.lean#L18932) · [`polar_cost`](DualPrimal.lean#L18946) · [`polar_work`](DualPrimal.lean#L18967) · [`polar_attain`](DualPrimal.lean#L19015) |
+| [`polar_critical`](DualPrimal.lean#L19082) | [`polar_root_exists`](DualPrimal.lean#L18775) · [`polar_root_unique`](DualPrimal.lean#L18796) · [`polar_threshold`](DualPrimal.lean#L19069) |
