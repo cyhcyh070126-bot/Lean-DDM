@@ -41,9 +41,9 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       }
       ok.equal(moved.size,labels.length);
       await p.locator('#companions').click();
-      ok.equal(await p.locator('#results button').count(),1459);
+      ok.equal(await p.locator('#results button').count(),1504);
       await p.locator('#query').fill('DualPrimal.');
-      ok.equal(await p.locator('#results button').count(),1221);
+      ok.equal(await p.locator('#results button').count(),1266);
       for (const [term,source,body] of [
         ['DualPrimal.passive_rate_minimax', 'Interfaces/DualPrimal.lean#L18417', '(1-2*ω) ω 1 (c/Real.sqrt 165) g'],
         ['DualPrimal.passive_trace_discontinuous', 'Interfaces/DualPrimal.lean#L18292', '¬ ContinuousAt f 1'],
@@ -54,6 +54,10 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
         ['DualPrimal.nested_pair_iff', 'Interfaces/DualPrimal.lean#L18733', 'z = u ∧ v = u ↔ Tendsto a atTop (𝓝 0)'],
         ['DualPrimal.polar_critical', 'Interfaces/DualPrimal.lean#L19082', '∀ B : ℝ, obliqueFailure g B ↔'],
         ['DualPrimal.polar_cost_bracket', 'Interfaces/DualPrimal.lean#L18872', '1545988830143/100000000000 < (2+4/(2+r))^2 + 25*r^2'],
+        ['DualPrimal.spectral_critical', 'Interfaces/DualPrimal.lean#L19223', 'spectralFailure t g B ↔ min'],
+        ['DualPrimal.gain_window_exists', 'Interfaces/DualPrimal.lean#L19506', 'gainFailure t g B ∧ ¬ spectralFailure t g B'],
+        ['DualPrimal.completion_counterexample', 'Interfaces/DualPrimal.lean#L19595', 'completionCost (-3) 0 0 0 = 19'],
+        ['DualPrimal.completion_family_root', 'Interfaces/DualPrimal.lean#L19624', '∃! r : ℝ, b = a*(r^3+2*r)'],
         ['DualPrimal.design_quad_exact', 'Interfaces/DualPrimal.lean#L12676', 'then quadScore x else 400/529'],
         ['DualPrimal.frontier_examples', 'Interfaces/DualPrimal.lean#L13139', '(36/109)) (80/109)'],
         ['DualPrimal.triple_frontier', 'Interfaces/DualPrimal.lean#L14527', 'tripleStrength d) (tripleScore d)'],
@@ -119,7 +123,7 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       await p.locator('#close').click();
       await p.locator('#reset').click();
       ok.deepEqual(await inspect(),front);
-      await p.locator('#find').click();ok.equal(await p.locator('#results button').count(),3808);
+      await p.locator('#find').click();ok.equal(await p.locator('#results button').count(),3853);
       await p.locator('#query').fill('DDM.Schur.condensation');
       await p.getByText('DDM.Schur.condensation',{exact:true}).first().click();
       await p.locator('#more').click();ok((await p.locator('#results button').count())>1);
@@ -139,7 +143,7 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       ok(await p.locator('dialog').isVisible());ok.equal(errors.length,0);
       const tested=await p.evaluate(()=>records.every(j=>D.snippets[j]&&D.decl[j][2]>0));
       ok(tested);
-      console.log(width,'passed rotation, 30 moving captions and their hit areas, search, filter, drag, tip and all 3808 excerpts.');
+      console.log(width,'passed rotation, 30 moving captions and their hit areas, search, filter, drag, tip and all 3853 excerpts.');
       await p.close();
     }
   }finally{await b.close()}

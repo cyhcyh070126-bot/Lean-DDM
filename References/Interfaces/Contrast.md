@@ -1,6 +1,6 @@
 # Scalar and matrix weights for two-subdomain BDDC
 
-[Derivation](../../docs/Blueprint/Contrast.md) · [Lean declarations](Proofs.md) · [Prior work](ScalingSources.md) · [Thirty-one plates](scaling.pdf?raw=1) · [Reproduce](#reproduction)
+[Derivation](../../docs/Blueprint/Contrast.md) · [Lean declarations](Proofs.md) · [Prior work](ScalingSources.md) · [Interface figures](scaling.pdf?raw=1) · [Reproduce](#reproduction)
 
 Suppose two subdomains share an interface. A balancing domain decomposition by constraints (BDDC) preconditioner solves for two traces subject to common primal values, then averages them. We ask how the best scalar average depends on the information available about the local Schur forms. The answer changes when their couplings to the primal variables are hidden.
 
@@ -449,4 +449,4 @@ python References/Interfaces/check_scaling.py
 
 The experiment builds the partially assembled stiffness matrix and compares the eigenvalues of the symmetric Cholesky transform with the smaller jump problem. Its bisection uses a maximizing direction to select a side of the optimum. The 48 steps and the matrix comparisons are floating-point checks. The two inclusion calculations independently use exact rational matrices and radicals. All ratios are dimensionless.
 
-With Times New Roman and PyMuPDF installed, run `python References/Interfaces/draw_scaling.py`, `python Visualization/mobile_figures.py --write` and `python References/Interfaces/check_scaling.py --plates`. The vector check reads back 36,124 curve samples, 64 matrix cells, 36 mesh cells and 3,362 heatmap cells. It compares the rendered paths with formulas and tables without importing the drawing code. The [source notes](ScalingSources.md) describe the optional full-text check.
+With Times New Roman and PyMuPDF installed, run `python References/Interfaces/draw_scaling.py`, `python Visualization/mobile_figures.py --write` and `python References/Interfaces/check_scaling.py --plates`. The vector check reads back 42,657 curve samples, 64 matrix cells, 36 mesh cells and 3,362 heatmap cells. It compares the rendered paths with formulas and tables without importing the drawing code. The [source notes](ScalingSources.md) describe the optional full-text check.

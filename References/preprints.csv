@@ -67,10 +67,12 @@ arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versio
 1708.03599,https://arxiv.org/abs/1708.03599,2017-08-11,BDDC and FETI-DP for the Virtual Element Method,"Bertoluzza, Silvia | Pennacchio, Micol | Prada, Daniele",v1 v2 v3,v3,0,1,2026-12-25
 1708.04547,https://arxiv.org/abs/1708.04547,2017-08-15,A glimpse at the operator Kantorovich inequality,"Moradi, H. R. | Gümüş, I. H. | Heydarbeygi, Z.",v1 v2 v3 v4,v4,0,1,2026-12-25
 1802.01973,https://arxiv.org/abs/1802.01973,2018-02-06,Shorted operators and minus order,"Contino, Maximiliano | Giribet, Juan Ignacio | Maestripieri, Alejandra",v1,v1,1,1,2026-12-23
+1802.03054,https://arxiv.org/abs/1802.03054,2018-02-08,On the closest stable/unstable nonnegative matrix and related stability radii,"Guglielmi, Nicola | Protasov, Vladimir Yu.",v1,v1,0,1,2026-12-26
 1803.04224,https://arxiv.org/abs/1803.04224,2018-03-12,Calder\'on's Inverse Problem with a Finite Number of Measurements,"Alberti, Giovanni S. | Santacesaria, Matteo",v1,v1,0,1,2026-12-23
 1807.10899,https://arxiv.org/abs/1807.10899,2018-07-28,Holographic Sensing,"Bruckstein, Alfred Marcel | Ezerman, Martianus Frederic | Fahreza, Adamas Aqsa | Ling, San",v1,v1,0,2,2026-12-26
 1808.02946,https://arxiv.org/abs/1808.02946,2018-08-08,Static condensation optimal port/interface reduction and error estimation for structural health monitoring,"Smetana, Kathrin",v1,,1,0,2026-12-23
 1809.05858,https://arxiv.org/abs/1809.05858,2018-09-16,The Method of Alternating Projections,"Ginat, Omer",v1,,2,0,2026-12-23
+1810.03311,https://arxiv.org/abs/1810.03311,2018-10-08,Stabilizing Graph-dependent Switched Systems,"Agarwal, Nikita",v1 v2,v2,0,1,2026-12-26
 1810.03398,https://arxiv.org/abs/1810.03398,2018-10-08,Probabilistic Linear Solvers: A Unifying View,"Bartels, Simon | Cockayne, Jon | Ipsen, Ilse C. F. | Hennig, Philipp",v1 v2,,1,0,2026-12-23
 1810.04504,https://arxiv.org/abs/1810.04504,2018-10-10,Randomized Method of Subspace Corrections,"Hu, Xiaozhe | Xu, Jinchao | Zikatanov, Ludmil",v1,,3,0,2026-12-23
 1810.04845,https://arxiv.org/abs/1810.04845,2018-10-11,Some remarks on Birkhoff-James orthogonality of linear operators,"Sain, Debmalya | Paul, Kallol | Mal, Arpita",v1,v1,0,1,2026-12-25
@@ -115,6 +117,7 @@ arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versio
 2103.10823,https://arxiv.org/abs/2103.10823,2021-03-19,Data-driven control of switched linear systems with probabilistic stability guarantees,"Wang, Zheming | Berger, Guillaume O. | Jungers, Raphaël M.",v1 v2,v2,0,5,2026-12-23
 2103.12203,https://arxiv.org/abs/2103.12203,2021-03-22,On the nonlinear Dirichlet-Neumann method and preconditioner for Newton's method,"Chaouqui, Faycal | Gander, Martin J. | Kumbhar, Pratik M. | Vanzan, Tommaso",v1 v2 v3,v3,0,3,2026-12-23
 2103.16999,https://arxiv.org/abs/2103.16999,2021-03-31,Linear and nonlinear substructured Restricted Additive Schwarz iterations and preconditioning,"Chaouqui, Faycal | Gander, Martin J. | Kumbhar, Pratik M. | Vanzan, Tommaso",v1,v1,5,21,2026-12-23
+2104.01170,https://arxiv.org/abs/2104.01170,2021-04-02,Characterization of the dissipative mappings and their application to perturbations of dissipative-Hamiltonian systems,"Baghel, Mohit Kumar | Gillis, Nicolas | Sharma, Punit",v1,v1,0,1,2026-12-26
 2106.09806,https://arxiv.org/abs/2106.09806,2021-06-17,Error bounds for Lanczos-based matrix function approximation,"Chen, Tyler | Greenbaum, Anne | Musco, Cameron | Musco, Christopher",v1 v2,,1,0,2026-12-23
 2108.01841,https://arxiv.org/abs/2108.01841,2021-08-04,Local Fourier analysis of Balancing Domain Decomposition by Constraints algorithms,"Brown, Jed | He, Yunhui | MacLachlan, Scott",v1,v1,0,1,2026-12-25
 2108.08481,https://arxiv.org/abs/2108.08481,2021-08-19,Neural Operator: Learning Maps Between Function Spaces,"Kovachki, Nikola | Li, Zongyi | Liu, Burigede | Azizzadenesheli, Kamyar | Bhattacharya, Kaushik | Stuart, Andrew | Anandkumar, Anima",v1 v2 v3 v4 v5 v6,v6,0,2,2026-12-23
@@ -143,7 +146,7 @@ arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versio
 2312.15594,https://arxiv.org/abs/2312.15594,2023-12-25,Scalable Approximate Optimal Diagonal Preconditioning,"Gao, Wenzhi | Qu, Zhaonan | Udell, Madeleine | Ye, Yinyu",v1 v2,v2,0,1,2026-12-25
 2401.09609,https://arxiv.org/abs/2401.09609,2024-01-17,The cosine measure relative to a subspace,"Audet, Charles | Hare, Warren | Jarry-Bolduc, Gabriel",v1 v2,v2,0,4,2026-12-23
 2405.04433,https://arxiv.org/abs/2405.04433,2024-05-07,Learning local Dirichlet-to-Neumann maps of nonlinear elliptic PDEs with rough coefficients,"Boutilier, Miranda | Brenner, Konstantin | Miguez, Larissa",v1,,1,0,2026-12-23
-2406.02203,https://arxiv.org/abs/2406.02203,2024-06-04,Minimum-norm solutions of the non-symmetric semidefinite Procrustes problem,"Gillis, Nicolas | Sicilia, Stefano",v1 v2,v2,0,2,2026-12-26
+2406.02203,https://arxiv.org/abs/2406.02203,2024-06-04,Minimum-norm solutions of the non-symmetric semidefinite Procrustes problem,"Gillis, Nicolas | Sicilia, Stefano",v1 v2,v2,0,4,2026-12-26
 2406.07108,https://arxiv.org/abs/2406.07108,2024-06-11,On the power of adaption and randomization,"Krieg, David | Novak, Erich | Ullrich, Mario",v1 v2,,1,0,2026-12-23
 2406.14418,https://arxiv.org/abs/2406.14418,2024-06-20,Worst-Case Learning under a Multi-fidelity Model,"Foucart, Simon | Hengartner, Nicolas",v1,v1,0,3,2026-12-23
 2407.13713,https://arxiv.org/abs/2407.13713,2024-07-18,Orthogonality of bilinear forms and application to matrices,"Roy, Saikat | Senapati, Tanusri | Sain, Debmalya",v1,v1,0,1,2026-12-25

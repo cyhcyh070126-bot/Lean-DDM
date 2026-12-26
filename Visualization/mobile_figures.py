@@ -83,6 +83,10 @@ two("Interfaces", "passive", 397.44, 354, [(216,354,432,43,1)])
 two("Interfaces", "allowance", 397.44, 354, [(216,354,432,43,1)])
 two("Interfaces", "nested", 397.44, 354, [(216,354,432,43,1)])
 two("Interfaces", "oblique", 397.44, 354, [(216,354,432,43,1)])
+two("Interfaces", "spectral", 397.44, 354, [(216,354,432,43,1)])
+two("Interfaces", "spectral_cap", 397.44, 354, [(216,354,432,43,1)])
+two("Interfaces", "completion", 489.6, 441, [(216,441,432,48.6,1)])
+two("Interfaces", "gainwindow", 397.44, 354, [(216,354,432,43,1)])
 LAYOUT[ROOT / "References/Interfaces/blocktest.svg"] = ((864,397.44), (432,812), [
     (0,0,432,354,0,0,1), (166,354,326,43,53,354,1),
     (432,0,432,354,0,408,1), (493,354,204,43,114,762,1)])

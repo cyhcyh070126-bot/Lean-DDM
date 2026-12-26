@@ -1,10 +1,18 @@
 # Lean-DDM research log
 
+## 2026-12-26 · Relaxation and least-norm reactions
+
+For a fixed real two-dimensional step with nonnegative reaction work and an unchanged fixed point, [the measurement budget](../References/Interfaces/Spectral.md) controls two different quantities. The one-step threshold lies strictly below the spectral threshold for every relaxation between zero and one half. At one half the thresholds coincide. The spectral calculation gives two strict inequalities for selecting a relaxation. With cost four the limits are one quarter for equal weights and one third at second weight 25. [Plates 104, 105 and 107](FIGURES.md) show both thresholds, matrix powers and the admissible relaxation range.
+
+A [one-column interpolation problem](../References/Interfaces/Completion.md) checks the value of the minimum in two editions of the same study. For the column $(1,3)^\top$, the squared minimum is 12 over both real and complex completions. The cited expression gives 19. A cubic equation determines the unique minimizer for every real first column with a positive leading entry. The real result agrees with the later Procrustes analysis of Gillis and Sicilia. [Plate 106](../References/Interfaces/completion.svg) shows the common tangent and the exact cost difference.
+
+The [Lean revision](https://github.com/cyhcyh070126-bot/Lean-DDM/commit/728a248) adds 45 named theorems and lemmas to the interface file. Kernel replay covered 2,700 declarations including 1,266 named theorems with 2,413 direct references among them. Paths 74–78 follow five chains of proof terms. The [comparison table](../References/Interfaces/ScalingSources.md) covers 176 passages in 116 PDF editions. A next question is whether an orthogonal compression onto a plane retains a failing direction for a general probe covariance in higher dimensions.
+
 ## 2026-12-26 · Nonnegative work without reciprocity
 
 For a planar step with a common fixed point, [the weighted threshold](../References/Interfaces/Oblique.md) follows from two column lengths and a scalar tangent bound. A constructed unit vector attains the boundary. At weight 25 the least squared cost lies strictly between 15.45988830143 and 15.45988830144. [Plate 103](../References/Interfaces/oblique.svg) compares the threshold with a discrepancy confined to the first coordinate. The single-step comparison concerns a singular value. A four-step calculation distinguishes that event from asymptotic instability.
 
-This increment adds 21 named theorems to the [interface file](../References/Interfaces/Proofs.md). The kernel replay gives 1,221 named theorems, 2,648 declarations and 2,354 direct references between those theorems. Paths 72–73 follow the construction and lower bound. The [source comparisons](../References/Interfaces/ScalingSources.md#a-planar-step-without-reciprocity) place the problem alongside matrix fitting, structured perturbations and the classical distance to a hyperbola. A natural extension would replace the two prescribed probes by an arbitrary observation covariance.
+At revision `a38350e` this increment added 21 named theorems to the [interface file](../References/Interfaces/Proofs.md). The kernel replay gave 1,221 named theorems, 2,648 declarations and 2,354 direct references between those theorems. Paths 72–73 follow the construction and lower bound. The [source comparisons](../References/Interfaces/ScalingSources.md#a-planar-step-without-reciprocity) place the problem alongside matrix fitting, structured perturbations and the classical distance to a hyperbola. A natural extension would replace the two prescribed probes by an arbitrary observation covariance.
 
 ## 2026-12-26 · Loss of a displacement test and the interface error
 

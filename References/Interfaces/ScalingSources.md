@@ -484,12 +484,30 @@ The Birken comparison concerns the March 2014 revision of the 2013 preprint. It 
 | [Fazzi et al. (2020), (1.8)](https://arxiv.org/pdf/2010.15954v2#page=3) | Their contractivity condition is on a transfer function. In the [planar step](Oblique.md) nonnegative work is imposed on the reaction $N$, while the tested operator is $(3I-N)/4$. |
 | [Noferini and Poloni (2020), hyperbola](https://arxiv.org/pdf/2002.07052v2#page=11) | Immediately before Lemma 5.9 the authors minimize squared distance to a hyperbola by solving a quartic. The weighted scalar boundary below has the same geometry after a change of units. Their application is proximity to Schur stability. |
 
+## Spectral stability of the planar step
+
+| Passage | Scope of the comparison |
+|---|---|
+| [Agarwal (2018), 3.2. Planar systems](https://arxiv.org/pdf/1810.03311v2#page=13) | The opening paragraph states the strict Schur test for a real matrix of order two. The bound $\lvert\mathrm{tr}(T)\rvert<1+\det T$ gives both endpoint tests for the characteristic polynomial and implies $\det T>-1$. The remaining condition is $\det T<1$. |
+| [Guglielmi and Protasov (2018), Theorem 1](https://arxiv.org/pdf/1802.03054v1#page=5) | For the entrywise nonnegative reference $I/2$, the Frobenius distance to the nearest matrix with spectral radius at least one is $1/2$. With $T=I/2+A/4$ this gives $C_g(A)\ge4$ for $g\ge1$. The minimizer $A=2e_1e_1^\top$ violates the work constraint on $I-A$. |
+| [Mehl, Mehrmann and Sharma (2016), Definition 3.1](https://page.math.tu-berlin.de/~mehl/papers/mms2.pdf#page=15) | Parts 2 and 3 preserve positive semidefiniteness of a perturbed dissipation matrix. The perturbations are symmetric and the spectral boundary is the imaginary axis. The interface reaction may have a skew part and the discrete step is tested against the unit circle. |
+| [Mehl, Mehrmann and Sharma (2016), Theorem 3.7](https://page.math.tu-berlin.de/~mehl/papers/mms2.pdf#page=18) | For negative semidefinite perturbations of the dissipation, the two cases depend on the rank of a pair of vectors formed from an eigenvector of $JQ$. In the planar step the two competing costs arise from a real eigenvalue at $-1$ and a complex conjugate pair. |
+
+## Minimum norm with one prescribed column
+
+| Passage | Scope of the comparison |
+|---|---|
+| [Baghel, Gillis and Sharma (2021), Corollary 3.3](https://arxiv.org/pdf/2104.01170v1#page=9) | For $x=e_1$ and $y=(1,3)^\top$, the right side of (3.16) is $19$. A real matrix of squared Frobenius norm $12$ satisfies the interpolation and positivity conditions, so it also gives a counterexample in the stated complex class. The example concerns the minimum, leaving the feasibility test intact. |
+| [Baghel, Gillis and Sharma (2021), Corollary 1](https://orbi.umons.ac.be/bitstream/20.500.12907/42410/1/63_Characterization_of_the_dissipative_mappings_and_their_application_to_perturbations_of_dissipative-Hamiltonian_systems.pdf#page=8) | Equation (19) of the postprint deposited at the University of Mons gives the same expression with different numbering. These two editions represent one study. |
+| [Gillis and Sicilia (2024), (11)](https://arxiv.org/pdf/2406.02203v2#page=9) | The real Procrustes problem has zero residual in this example. With $W_1=\Lambda=1$ and $Z=3$, the variable part of the squared norm is $(t-3)^2+t^4/16$. The fixed column contributes $10$. |
+| [Gillis and Sicilia (2024), Theorem 3.4](https://arxiv.org/pdf/2406.02203v2#page=10) | The unique minimizer $t=2$ gives the second column $(-1,1)^\top$ and total squared norm $12$. The direct lower bound for this example agrees with the more general real result. |
+
 ## Scope of the comparison
 
 The four-coordinate example fixes the primal space, leaves both diagonal blocks of each subdomain visible and varies the off-diagonal couplings. The loss is relative to the best scalar for each system. This comparison differs from lower bounds for a prescribed coefficient rule, minimization over matrix scalings, or enrichment of the coarse space. The comparisons above establish relevant precedents. The sharp comparison with scalar and matrix benchmarks is a result of this development. The search does not establish its priority.
 
 The comparisons on probe design cover tight frames, reconstruction under erasure, inverse moments, design criteria, allocation and sensitivity. Qualitative finiteness follows from the semialgebraic argument above. The exact count uses the model assumptions in [the corner theorem](Corners.md). The sources listed here do not establish priority for that result.
 
-The tables identify 168 passages in 111 PDF editions. Page numbers count from the first PDF page, including cover sheets. For arXiv, dates refer to first postings except for the January 2008 revision of the multispace paper and the March 2020 version of Dittmer et al. The links specify the versions used. Proceedings dates refer to publication. The Li and Widlund report carries a January 2005 title-page date and the identifier TR2004-857. The three publisher links in the opening discussion serve as bibliographic pointers. The report and journal version of the same work count as one study.
+The tables identify 176 passages in 116 PDF editions. Page numbers count from the first PDF page, including cover sheets. For arXiv, dates refer to first postings except for the January 2008 revision of the multispace paper and the March 2020 version of Dittmer et al. The links specify the versions used. Proceedings dates refer to publication. The Li and Widlund report carries a January 2005 title-page date and the identifier TR2004-857. The three publisher links in the opening discussion serve as bibliographic pointers. The report and journal version of the same work count as one study.
 
 Run `python References/Interfaces/check_scaling.py` to compare the links, digests and data tables. The optional `--pdf-dir` argument accepts a directory of the recorded editions, with any filenames. The checker locates each PDF by SHA-256 and verifies its page marker. A match identifies the passage. Interpreting it requires reading the hypotheses.

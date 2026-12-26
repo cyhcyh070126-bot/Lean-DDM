@@ -1362,6 +1362,111 @@ def oblique_study():
         yield sample("profile",q(25),b,b)
 
 
+SPECTRAL_COLUMNS = (
+    "panel weight norm_cost_sq_upper pair_cost_sq real_cost_sq spectral_cost_sq "
+    "power scalar factor gain_offset gain_radicand rotation_scalar rotation_factor rotation_gain_sq"
+)
+
+
+def spectral_study():
+    """Compare two sharp costs, then propagate their attaining matrices at equal weight."""
+    for panel,g,*_,cost in oblique_study():
+        if panel=="threshold" and g<=100:
+            pair = 8*(1+g)
+            real = 36
+            assert cost<min(pair,real)
+            yield ("threshold",g,cost,pair,real,min(pair,real),*[""]*8)
+
+    # T^k=aI+bA with A^2=-4I. Its norm is |b|+sqrt(a^2+5b^2).
+    # The rotation has powers uI+vJ, where J^2=-7I and J is skew.
+    a,b = Fraction(1),Fraction(0)
+    u,v = a,b
+    for k in range(13):
+        assert u*u+7*v*v==1
+        yield "power",1,"","","","",k,a,b,abs(b),a*a+5*b*b,u,v,u*u+7*v*v
+        a,b = a/2-b,a/4+b/2
+        u,v = (3*u-7*v)/4,(u+3*v)/4
+
+
+SPECTRAL_CAP_COLUMNS = "weight cost real_bound pair_bound supremum attained mode"
+
+
+def spectral_cap_study():
+    """Attainment of the universal stability limit for a fixed measured cost."""
+    q = Fraction
+    grid = [q(i,40) for i in range(321)]+[8+q(i,8) for i in range(1,449)]
+    for g in (q(1),q(7,2),q(25)):
+        for c in grid:
+            real = 2/(c+2)
+            pair = 2*(1+g)/c**2 if c else None
+            limit = min(q(1,2),real) if pair is None else min(q(1,2),real,pair)
+            attained = limit*(c+2)<2 and limit*c**2<2*(1+g)
+            if attained:
+                mode = "cap"
+            elif limit==real:
+                mode = "tie" if limit==pair else "real"
+            else:
+                mode = "pair"
+            assert attained==(c<2)
+            yield g,c,real,pair,limit,int(attained),mode
+
+
+COMPLETION_COLUMNS = "curve parameter upper lower cost work_slack tangent_slack"
+
+
+def completion_study():
+    """Real completions of the fixed column (1,3) and their tangent cost level."""
+    def record(curve,param,u,v):
+        cost = 10+u**2+v**2
+        slack = 4*v-(u+3)**2
+        tangent = v-u-2
+        assert cost-12==(u+1)**2+(v-1)**2+2*tangent
+        return curve,param,u,v,cost,slack,tangent
+
+    for i in range(501):
+        u = Fraction(i,100)-4
+        v = (u+3)**2/4
+        yield record("boundary",u,u,v)
+    # Rotate (-1,1) using a rational half-angle parameter, retaining the
+    # visible arc. The final clipping point has coordinates (-sqrt(7)/2,-1/2).
+    for i in range(-200,130):
+        t = Fraction(i,200)
+        cosine,sine = (1-t*t)/(1+t*t),2*t/(1+t*t)
+        u,v = -cosine-sine,cosine-sine
+        yield record("level",t,u,v)
+
+
+GAINWINDOW_COLUMNS = (
+    "weight relaxation shift root_left root_right gain_sq_lower gain_sq_upper spectral_sq"
+)
+
+
+def gainwindow_study():
+    """Enclose the two critical squared costs as relaxation varies."""
+    q = Fraction
+    for g in (1,25):
+        for i in range(50,251):
+            w = q(i,500)
+            t = 1/w-2
+            left,right = q(0),q(4 if t else 0)
+            if t:
+                for _ in range(54):
+                    b = (left+right)/2
+                    if g*b*(2+b)**3<4*t*(2+b+t):
+                        left = b
+                    else:
+                        right = b
+            # Bound the decreasing and increasing terms separately below.
+            # Evaluating at the midpoint gives a feasible upper bound.
+            b = (left+right)/2
+            lower = (2+2*t/(2+right))**2+g*left**2
+            upper = (2+2*t/(2+b))**2+g*b**2
+            spectral = min((2*t+2)**2,(2*t+4)*(1+g))
+            assert 0<=upper-lower<q(1,10**12)
+            assert (upper<spectral if t else upper==spectral==4)
+            yield g,w,t,left,right,lower,upper,spectral
+
+
 def encode(header, rows, digits=8):
     stream = io.StringIO()
     writer = csv.writer(stream, lineterminator="\n")
@@ -1407,6 +1512,10 @@ def tables():
         "allowance": encode(ALLOWANCE_COLUMNS, allowance_study()),
         "nested": encode(NESTED_COLUMNS, nested_study()),
         "oblique": encode(OBLIQUE_COLUMNS, oblique_study()),
+        "spectral": encode(SPECTRAL_COLUMNS, spectral_study()),
+        "spectral_cap": encode(SPECTRAL_CAP_COLUMNS, spectral_cap_study()),
+        "completion": encode(COMPLETION_COLUMNS, completion_study()),
+        "gainwindow": encode(GAINWINDOW_COLUMNS, gainwindow_study()),
         "links": encode("left right left_weight deluxe scalar relative", independent_links()),
         "corrections": encode("share left_weight deluxe scalar equal relative", matrix_checks()),
         "penalty": encode("contrast equal informed ratio", network_checks()),
@@ -1443,6 +1552,10 @@ def verify(write=False):
     print("336 positive allowances and the excluded left limit of the minimax trace score checked.")
     print("41 outer perturbations and 328 exact nested updates checked.")
     print("211 weighted thresholds and 161 costs at weight 25 checked.")
+    print("141 spectral thresholds and 13 pairs of matrix powers checked.")
+    print("2,307 relaxation limits at three measurement weights checked.")
+    print("501 real completions and 330 points on the tangent level checked.")
+    print("402 pairs of one-step and spectral thresholds checked.")
     print("1,681 link pairs, 81 coupling shares and 64 dense pairs with 192 matrix competitors passed.")
 
 

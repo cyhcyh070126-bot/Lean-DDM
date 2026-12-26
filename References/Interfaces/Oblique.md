@@ -79,7 +79,7 @@ On $b\ge0$, the polynomial $gb(2+b)^3-8b$ [increases strictly](DualPrimal.lean#L
 \end{aligned}
 ```
 
-This also identifies the [only minimizing lengths](DualPrimal.lean#L18842). It does not require uniqueness of the matrix. In the scalar geometry of [Noferini and Poloni](ScalingSources.md#a-planar-step-without-reciprocity), rescale by $\delta=g^{1/4}$. On the boundary set $\alpha=(a-2)/(2\delta)$ and $\beta=\delta(b+2)/2$. Then $\alpha\beta=1$ and the cost becomes $4\sqrt{g}$ times the squared distance from $(\alpha,\beta)$ to $(-1/\delta,\delta)$.
+This also identifies the [unique minimizing pair of ordered singular values](DualPrimal.lean#L18842). It does not require uniqueness of the matrix. In the scalar geometry of [Noferini and Poloni](ScalingSources.md#a-planar-step-without-reciprocity), rescale by $\delta=g^{1/4}$. On the boundary set $\alpha=(a-2)/(2\delta)$ and $\beta=\delta(b+2)/2$. Then $\alpha\beta=1$ and the cost becomes $4\sqrt{g}$ times the squared distance from $(\alpha,\beta)$ to $(-1/\delta,\delta)$.
 
 For an [attaining matrix](DualPrimal.lean#L19015), set $a=a(r)$ and take
 
@@ -103,7 +103,7 @@ As a direct illustration take $g=1$ and $r=\sqrt{5}-1$. The root equation gives 
  \end{pmatrix}.
 ```
 
-Here $x^\top N x=(x_1-x_2)^2$ and the step has norm one. Yet $A^2=-4I$, so $T^2=A/4$ and $T^4=-I/4$. Every four steps reduce the norm by a factor of four. These matrix products illustrate why the one-step theorem cannot be read as a spectral instability test.
+Here $x^\top N x=(x_1-x_2)^2$ and the step has norm one. Yet $A^2=-4I$, so $T^2=A/4$ and $T^4=-I/4$. Every four steps reduce the norm by a factor of four. The [spectral threshold](Spectral.md) gives the exact distinction and extends the one-step calculation to all relaxations in $(0,1/2]$.
 
 ## How the threshold varies with the weight
 
@@ -118,7 +118,7 @@ Here $x^\top N x=(x_1-x_2)^2$ and the step has norm one. Yet $A^2=-4I$, so $T^2=
 
 **Cost at the boundary of strict contraction.** The horizontal axis in (a) is logarithmic. The critical cost increases from $\sqrt{12}$ at $g=1$ toward $4$. For $g=25$ the cost is approximately $3.93191$. Panel (b) shows the squared cost along the family with unit step norm at that weight. The point marked in both panels has second column norm $b\approx0.13583$ and squared cost $15.45989$ to five decimal places. Restricting the discrepancy to its first column gives squared cost $16$.
 
-Let $m(g)=c_{\min}(g)^2$ and let $r_g$ denote its minimizing second length. For $h>g$ evaluate each cost at the other minimizer. This gives
+Let $m(g)=c_{\min}(g)^2$ and let $r_g$ denote its minimizing smaller singular value. For $h>g$ evaluate each cost at the other minimizer. This gives
 
 ```math
  r_h^2\le\frac{m(h)-m(g)}{h-g}\le r_g^2.

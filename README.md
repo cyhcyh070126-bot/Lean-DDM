@@ -16,6 +16,8 @@ Varying the [stiffness of the common primal coordinate](#primal-stiffness-and-di
 
 **Partial observations.** Suppose one displacement test loses a prescribed fraction of its energy. As the required directional floor rises, the maximum worst-case trace score has at most $n-1$ [interior corners](#how-many-corners-can-the-optimal-score-have) in dimension $n$. This bound is attained for every number of probes $r\ge n$. The [linear iteration bound](#a-sharp-bound-for-a-linear-interface-step) translates a measured reaction discrepancy into a sharp worst-case gain. Requiring a symmetric positive semidefinite reaction changes the [contraction threshold](#positive-semidefinite-reactions). In a [planar model without symmetry](#a-sharp-threshold-without-symmetry), a discrepancy in both columns can cost less than one confined to the less expensive column. A [two-solve counterexample](#cancellation-in-nested-iterations) shows how persistent local errors can cancel.
 
+**Choosing a relaxation parameter.** In two dimensions, losing [single-step contraction](#one-step-and-spectral-stability) can precede spectral instability. With a fixed reaction of nonnegative work and a measurement budget $c=4$, equal weights require relaxation below $1/4$ for a uniform spectral guarantee. Raising the second weight to 25 lifts the limit to $1/3$. With only one measured column, a [minimum-norm calculation](#completing-a-dissipative-matrix) gives a squared norm of 12 where two editions of an earlier study give 19.
+
 For overlapping subdomains, the [reconstruction criterion](#optimal-reconstruction-after-two-parallel-updates) determines where to join the local fields after two parallel exchanges. On a heterogeneous grid, allowing the cut to vary by row reduces the worst normalized error by **15.17%** relative to the best straight cut.
 
 In a [Poisson test](#learned-and-exact-reactions-on-the-same-mesh) with a learned subdomain reaction, two runs reached relative displacement increments below $10^{-8}$ at step 27. The relative force imbalance was **5.45%** when the solver used every prediction. Checking each prediction against a finite element reaction reduced it to $1.40\times10^{-8}$.
@@ -32,7 +34,7 @@ In a [Poisson test](#learned-and-exact-reactions-on-the-same-mesh) with a learne
     </picture>
   </a>
 </p>
-<p align="center"><em>Dependencies among 218 Lean modules. The dark path runs from Schur elimination to acceleration with previous interface updates. The 3,808 small points mark declarations with known source locations.</em></p>
+<p align="center"><em>Dependencies among 218 Lean modules. The dark path runs from Schur elimination to acceleration with previous interface updates. The 3,853 small points mark declarations with known source locations.</em></p>
 
 <p align="center">
   <a href="Visualization/proof-graph.html?raw=1"><strong>Interactive graph</strong></a> &nbsp;·&nbsp;
@@ -42,7 +44,7 @@ In a [Poisson test](#learned-and-exact-reactions-on-the-same-mesh) with a learne
   <a href="docs/FIGURES.md">All figures</a>
 </p>
 
-The [figure book](docs/FigureBook.pdf?raw=1) contains 103 plates with links to the underlying calculations. Plates 12–14 compare trace and field errors, plates 15–22 compare FE reconstructions, and plates 58–64 show optimal cuts on graded chains and nonlinear grids. Plates 65–66 test graph connectivity and interface spectra. Plates 67–71 follow vertex BDDC from element assembly to the error at each interface node. Plates 72–80 compare scalar and matrix weights on heterogeneous grids, grounded networks and a pair of positive definite trace matrices. Plates 81–84 trace the two thresholds, the near-axis error and the finite-width peak. Plates 85–90 show the effect of primal stiffness, selection of worst directions, two-jump tests and sharp bounds on the condition number. Plates 91–92 show a sharp curvature limit and the number of test inputs required in a matrix approximation problem. Plates 93–99 compare partially observed tests and show how their directional gain bounds a linear interface step. Plates 100–102 show the effect of nonnegative stiffness, the change of optimal design and cancellation between solves. Plate 103 gives the threshold without reciprocity in two dimensions.
+The [figure book](docs/FigureBook.pdf?raw=1) contains 107 plates with links to the underlying calculations. Plates 12–14 compare trace and field errors, plates 15–22 compare FE reconstructions, and plates 58–64 show optimal cuts on graded chains and nonlinear grids. Plates 65–66 test graph connectivity and interface spectra. Plates 67–71 follow vertex BDDC from element assembly to the error at each interface node. Plates 72–80 compare scalar and matrix weights on heterogeneous grids, grounded networks and a pair of positive definite trace matrices. Plates 81–84 trace the two thresholds, the near-axis error and the finite-width peak. Plates 85–90 show the effect of primal stiffness, selection of worst directions, two-jump tests and sharp bounds on the condition number. Plates 91–92 show a sharp curvature limit and the number of test inputs required in a matrix approximation problem. Plates 93–99 compare partially observed tests and show how their directional gain bounds a linear interface step. Plates 100–102 show the effect of nonnegative stiffness, the change of optimal design and cancellation between solves. Plates 103–105 compare loss of single-step contraction with spectral instability and give the admissible relaxation range. Plate 106 shows a minimum-norm reaction consistent with a single observation. Plate 107 locates the gap between the two stability thresholds as the relaxation varies.
 
 <a id="the-model"></a>
 <a id="what-is-proved"></a>
@@ -496,7 +498,7 @@ Set $g(0)=c(0)=0$. For $h\ge1$ the uniform estimate includes the axis.
 
 The horizontal axes use logarithmic spacing. The plot shows the first 321 of [513 sampled half-widths](References/Interfaces/finite.csv), through $h=32$. At $h=256$, $s_h\approx0.03066969$, compared with a limit of $0.03063725$. The [finite scaled shift](References/Interfaces/DualPrimal.lean#L6183) always exceeds its limit. These constants describe the specified trace matrices.
 
-[Derivation and numerical checks](References/Interfaces/Bounded.md#peak-location-at-finite-width) · [Thirty-one vector figures](References/Interfaces/scaling.pdf?raw=1) · [Source comparisons](References/Interfaces/ScalingSources.md)
+[Derivation and numerical checks](References/Interfaces/Bounded.md#peak-location-at-finite-width) · [Interface figures](References/Interfaces/scaling.pdf?raw=1) · [Source comparisons](References/Interfaces/ScalingSources.md)
 
 ## Primal stiffness and diagonal averaging
 
@@ -651,7 +653,7 @@ A [test direction that varies with the displacement](References/Interfaces/DualP
 
 **Approach to the sharp coefficient.** Take $h=1/4$ and $(s,t)=(1/2-d,1/2+7d/23)$. Subtract $7/4+(7/23)d$ from the condition number and divide by $d^2$. The open circle in (a) marks the limit. Panel (b) shows the positive excess over this limit and its [upper bound](References/Interfaces/DualPrimal.lean#L9159) $7d/13$. The [numerical data](References/Interfaces/tilt.csv) resolve distances down to $2^{-40}$.
 
-[Proofs and formulas](References/Interfaces/Phases.md) · [Source comparisons](References/Interfaces/ScalingSources.md#sharp-growth-of-the-fixed-quotient) · [Thirty-one vector plates](References/Interfaces/scaling.pdf?raw=1)
+[Proofs and formulas](References/Interfaces/Phases.md) · [Source comparisons](References/Interfaces/ScalingSources.md#sharp-growth-of-the-fixed-quotient) · [Interface figures](References/Interfaces/scaling.pdf?raw=1)
 
 ## How many test vectors are necessary?
 
@@ -1222,6 +1224,103 @@ The [attaining discrepancy](References/Interfaces/Oblique.md#unique-minimum-and-
 
 **The second column lowers the cost even at high weight.** Panel (a) shows the critical cost against $g$ on a logarithmic horizontal scale. At $g=25$ the threshold is approximately $3.93191$. Panel (b) shows the squared cost at that weight along the family attaining unit norm. Its minimum occurs at $b\approx0.13583$ and equals $15.45989$ to five decimal places. Using the first column alone gives $b=0$ and squared cost $16$. The [table](References/Interfaces/oblique.csv) contains rational bounds for the minima and exact samples of the cost curve.
 
+### One step and spectral stability
+
+Keep the reaction fixed throughout the iteration. For the same planar work constraint, let $c_{\mathrm{spec}}$ be the least measurement cost for which the spectral radius of $T=(2I+A)/4$ reaches one. The [spectral threshold](References/Interfaces/Spectral.md) is
+
+```math
+ c_{\mathrm{spec}}(g)=
+ \begin{cases}
+   \sqrt{8(1+g)} & 1\le g\le 7/2,\\[6pt]
+   6 & g>7/2.
+ \end{cases}
+```
+
+<p align="center">
+  <a href="References/Interfaces/spectral.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/spectral-mobile.svg">
+      <img src="References/Interfaces/spectral.svg" width="1080" alt="The spectral threshold exceeds the norm threshold, increasing from four to six at weight 3.5 and then staying constant. With equal weights, the norm example has gains of one quarter, one sixteenth and one sixty-fourth at four, eight and twelve steps. A rotation preserves the norm.">
+    </picture>
+  </a>
+</p>
+
+**Spectral failure requires a larger discrepancy.** Panel (a) plots costs against $g$ on a logarithmic horizontal scale. Below $g=7/2$ the spectral threshold is attained by a complex conjugate pair on the unit circle. Above that weight the least expensive case has eigenvalue $-1$. Panel (b) follows two fixed matrices at $g=1$. The vertical scale shows $\lVert T^k\rVert_2$ in successive halvings. At cost $\sqrt{12}$ the [norm example](References/Interfaces/Oblique.md#one-step-and-many-steps) satisfies $T^4=-I/4$. At cost $4$ a rotation preserves the Euclidean norm of every error. The [data](References/Interfaces/spectral.csv) cover 141 weights and powers zero through twelve.
+
+**Choosing the relaxation.** For $0<\omega\le1/2$ set $T_\omega=(1-2\omega)I+\omega A$. For $c\ge0$, every fixed admissible discrepancy $A$ of cost at most $c$ gives $\rho(T_\omega)<1$ [exactly when](References/Interfaces/Spectral.md)
+
+```math
+ \omega(c+2)<2,\qquad \omega c^2<2(1+g).
+```
+
+<p align="center">
+  <a href="References/Interfaces/spectral_cap.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/spectral-cap-mobile.svg">
+      <img src="References/Interfaces/spectral_cap.svg" width="1080" alt="Relaxation one half is admissible until the cost reaches two. At cost four the limit is one quarter for equal weights and one third for weights 3.5 and 25. A conjugate pair becomes critical beyond the labeled crossing for each weight.">
+    </picture>
+  </a>
+</p>
+
+**Only the initial horizontal segment includes its upper limit.** Panel (a) shows the supremum of the stable relaxation parameters. At $c=4$ equal weights require $\omega<1/4$, while $g=25$ allows $\omega<1/3$. In (b) both axes are logarithmic. Each weight follows the solid curve up to the indicated cost and its own broken curve thereafter. The [data](References/Interfaces/spectral_cap.csv) record whether each limit is attained.
+
+The [one-step threshold](References/Interfaces/Spectral.md#strict-separation) also varies with relaxation. Put $t=1/\omega-2$. The least squared cost for unit gain is
+
+```math
+\begin{aligned}
+ m_t(g)&=\left(2+\frac{2t}{2+r}\right)^2+gr^2,\\[7pt]
+ gr(2+r)^3&=4t(2+r+t),\qquad r\ge0.
+\end{aligned}
+```
+
+The [spectral threshold](References/Interfaces/Spectral.md#two-distinct-failures) has squared cost
+
+```math
+\begin{aligned}
+ s_t(g)&=\min\{s_{-},s_{\mathrm{rot}}\},\\[6pt]
+ s_{-}&=(2t+2)^2,\\[4pt]
+ s_{\mathrm{rot}}&=(2t+4)(1+g).
+\end{aligned}
+```
+
+At every $\omega<1/2$ in this range there are budgets that allow unit gain but exclude spectral failure. At $\omega=1/2$ both thresholds are $c=2$.
+
+<p align="center">
+  <a href="References/Interfaces/gainwindow.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/gainwindow-mobile.svg">
+      <img src="References/Interfaces/gainwindow.svg" width="1080" alt="The lower one-step and upper spectral thresholds coincide at cost two for half relaxation. For a quarter step the two costs are 3.46410 and 4 at equal weights, compared with 3.93191 and 6 at weight 25.">
+    </picture>
+  </a>
+</p>
+
+**[Separation of the thresholds](References/Interfaces/Spectral.md#strict-separation).** Both panels plot cost $c$ on the same logarithmic scale against relaxation $\omega$. The shaded interval includes the solid curve $c=\sqrt{m_t(g)}$ and excludes the dashed curve $c=\sqrt{s_t(g)}$. Throughout that interval every admissible fixed step has spectral radius below one, although some fail to contract in one step. At $\omega=1/4$ the two costs are $\sqrt{12}$ and $4$ for equal weights, and approximately $3.93191$ and exactly $6$ for $g=25$. The diamond marks the common value $2$ at $\omega=1/2$.
+
+### Completing a dissipative matrix
+
+Prescribe the first column $(1,3)^\top$ of a matrix with nonnegative work. Among all such completions, the [smallest squared Frobenius norm](References/Interfaces/Completion.md) is $12$, even when complex entries are allowed. For this column, [equation (3.16) of the 2021 preprint](References/Interfaces/ScalingSources.md#minimum-norm-with-one-prescribed-column) gives $19$. The second columns $(-1,1)^\top$ and $(-3,0)^\top$ are both feasible and give squared norms $12$ and $19$, respectively.
+
+```math
+ \begin{aligned}
+ M&=\begin{pmatrix}1&u\\[3pt]3&v\end{pmatrix},\\[6pt]
+ \lVert M\rVert_F^2&=10+u^2+v^2
+ \qquad (u,v\in\mathbb{R}).
+ \end{aligned}
+```
+
+<p align="center">
+  <a href="References/Interfaces/completion.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/completion-mobile.svg">
+      <img src="References/Interfaces/completion.svg" width="1080" alt="The circle of squared cost twelve touches the feasible region at the second column minus one, one. Fixing the lower entry at zero forces the upper entry to minus three and raises the cost to nineteen.">
+    </picture>
+  </a>
+</p>
+
+**Fixing the last entry at zero increases the cost.** In (a) the feasible real columns satisfy $4v\ge(u+3)^2$. The level circle $u^2+v^2=2$ touches the boundary at $(-1,1)$. In (b) the [minimum at each fixed upper entry](References/Interfaces/completion.csv) is attained on that boundary. The square marks the feasible column $(-3,0)$ with squared norm $19$. The dot marks the unique minimizer with squared norm $12$.
+
+For a real first column $(a,b)^\top$ with $a>0$, let $b=a(r^3+2r)$. The [unique minimizing column](References/Interfaces/Completion.md#an-arbitrary-real-first-column-with-positive-leading-entry) is $(-ar^3,ar^2)^\top$. The excess in the quoted squared norm is $a^2(3r^4+4r^2)$. The real minimum also follows from the later analysis of Gillis and Sicilia.
+
 ### Cancellation in nested iterations
 
 For $F(x)=x/2$ and $S(y)=-y/2$, the unperturbed fixed point is zero. Adding one to the inner output and $\delta$ to the outer output gives
@@ -1525,13 +1624,13 @@ The [coverage review](docs/Coverage.md) separates the statements checked in Lean
 
 The [classical theory](References/Classical.md) begins with [Schwarz's alternating construction (1870)](https://www.e-rara.ch/download/pdf/29398852.pdf#page=11). [Lions (1988)](https://www.ddm.org/DD01/On_the_Schwarz_Alternating_Method._I.pdf#page=5) relates boundary exchange to orthogonal projections. The subspace proofs draw on [Xu (1992)](https://www.cs.jhu.edu/~misha/ReadingSeminar/Papers/Xu1992.pdf#page=7) and [Xu and Zikatanov (2002)](https://geodesic.mathdoc.fr/articles/10.1090/S0894-0347-02-00398-3/). The interface formulation follows the block elimination approach in [Toselli and Widlund (2005)](https://link.springer.com/book/10.1007/b137868).
 
-The [literature survey](docs/LiteratureSurvey.md) and [passage comparisons](References/ClaimAudit.md) distinguish the hypotheses in each source from those used in Lean. The [interface source register](References/Interfaces/ScalingSources.md) compares 168 passages from 111 PDF editions. Topics include adaptive face eigenproblems, jump-dependent weights, spectral approximation, weak sharp minima, frame erasures and the sensitivity of optimal values.
+The [literature survey](docs/LiteratureSurvey.md) and [passage comparisons](References/ClaimAudit.md) distinguish the hypotheses in each source from those used in Lean. The [interface source register](References/Interfaces/ScalingSources.md) compares 176 passages from 116 PDF editions. Topics include adaptive face eigenproblems, jump-dependent weights, spectral approximation, weak sharp minima, frame erasures and the sensitivity of optimal values.
 
-The [joint graph](Visualization/README.md#reading-the-graph) contains 8,497 declarations in 218 modules, including [24 root modules](docs/Foundations.md#root-modules). Its 36,989 direct references between distinct declarations give 752 directed pairs of distinct modules. Of the [3,808 source locations](Visualization/README.md#counting-the-theorem-points), 3,794 are explicit theorem declarations, 13 are projections of proof fields and one is an instance.
+The [joint graph](Visualization/README.md#reading-the-graph) contains 8,549 declarations in 218 modules, including [24 root modules](docs/Foundations.md#root-modules). Its 37,107 direct references between distinct declarations give 752 directed pairs of distinct modules. Of the [3,853 source locations](Visualization/README.md#counting-the-theorem-points), 3,839 are explicit theorem declarations, 13 are projections of proof fields and one is an instance.
 
-The [full explorer](Visualization/explorer.html?raw=1) distinguishes references in types from references in proofs. The [73 step-by-step proofs](docs/Foundations.md) and [90 proof paths](Supplements/Atlas/Paths.md) give shorter routes through the graph.
+The [full explorer](Visualization/explorer.html?raw=1) distinguishes references in types from references in proofs. The [78 step-by-step proofs](docs/Foundations.md) and [90 proof paths](Supplements/Atlas/Paths.md) give shorter routes through the graph.
 
-The [companion index](References/ProofIndex.md#how-to-read-the-evidence) classifies 167 theorems by their relation to the literature. Together with [71 results on grounded patches and column cuts](References/Columns/Proofs.md) and [1,221 on interface and matrix spectra, probe design and linear iteration](References/Interfaces/Proofs.md), these give 1,459 entries in the companion search.
+The [companion index](References/ProofIndex.md#how-to-read-the-evidence) classifies 167 theorems by their relation to the literature. Together with [71 results on grounded patches and column cuts](References/Columns/Proofs.md) and [1,266 on interface and matrix spectra, probe design and linear iteration](References/Interfaces/Proofs.md), these give 1,504 entries in the companion search.
 
 The [edition notes](docs/LiteratureSurvey.md#editions-and-online-access) document source versions and access limits. The [historical cross-check](References/Archive/README.md) records gaps in the bibliography. The [theory guide](docs/ROADMAP.md) identifies the geometric and algebraic assumptions for each application.
 
@@ -1541,7 +1640,7 @@ The [numerical records](docs/Results.md), [proof review](docs/ScientificReview.m
 
 <a id="lean-and-the-proof-graph"></a>
 
-To replay the interface module and check all 32 plates in a configured checkout, run `lake env python References/Interfaces/replay.py` and `python References/Interfaces/check_scaling.py --plates`. The first command compiles the interface module, audits its axioms and invokes `leanchecker`. The second checks the data, plotted coordinates and vector pages.
+To replay the interface module and check all 36 plates in a configured checkout, run `lake env python References/Interfaces/replay.py` and `python References/Interfaces/check_scaling.py --plates`. The first command compiles the interface module, audits its axioms and invokes `leanchecker`. The second checks the data, plotted coordinates and vector pages.
 
 The repository pins [Lean 4.36.0](lean-toolchain) and [Mathlib fc4f59e](lake-manifest.json). With [elan](https://github.com/leanprover/elan) and Python 3.13 installed, run the following commands from the repository root.
 

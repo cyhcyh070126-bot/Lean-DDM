@@ -9,7 +9,7 @@ import unicodedata
 from xml.etree import ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
-PANELS = ["envelope", "patches", "saddle", "conductance", "blocks", "price", "deluxe", "links", "gap", "bounded", "excess", "layer", "finite", "phase", "primal", "fan", "mixed", "sharp", "contact", "tilt", "blocktest", "retention", "allocation", "direction", "frontier", "switches", "corners", "step", "passive", "allowance", "nested", "oblique"]
+PANELS = ["envelope", "patches", "saddle", "conductance", "blocks", "price", "deluxe", "links", "gap", "bounded", "excess", "layer", "finite", "phase", "primal", "fan", "mixed", "sharp", "contact", "tilt", "blocktest", "retention", "allocation", "direction", "frontier", "switches", "corners", "step", "passive", "allowance", "nested", "oblique", "spectral", "spectral_cap", "completion", "gainwindow"]
 
 
 def rows(path):
@@ -30,7 +30,7 @@ def sources(folder=None):
     article = (HERE/"ScalingSources.md").read_text("utf8")
     editions = {}
     abstracts = {r["arxiv_id"]:r for r in rows(HERE.parent/"preprints.csv")}
-    assert len(entries) == 168
+    assert len(entries) == 176
     assert len({(r["url"],r["pdf_page"],r["marker"]) for r in entries}) == len(entries)
     for row in entries:
         url, page, marker = row["url"], int(row["pdf_page"]), row["marker"]
@@ -42,7 +42,7 @@ def sources(folder=None):
             code, v = url.split("/")[-1].split("v")
             assert code == row["document"]
             assert "v"+v in abstracts[code]["cited_versions"].split()
-    assert len(editions) == len(set(editions.values())) == 111
+    assert len(editions) == len(set(editions.values())) == 116
     assert f"The tables identify {len(entries)} passages in {len(editions)} PDF editions." in article
     if folder:
         import pymupdf
@@ -61,7 +61,7 @@ def check_data():
     expected = {"scaling.pdf", "scaling.py", "draw_scaling.py",
                 "corrections.csv", "penalty.csv", "contrast.csv", "parity.csv", "patches.csv", "links.csv", "gap.csv", "bounded.csv", "excess.csv", "layer.csv", "finite.csv",
                 "phase.csv", "primal.csv", "fan.csv", "mixed.csv", "sharp.csv", "contact.csv", "tilt.csv", "blocktest.csv",
-                "attenuation.py", "retention.csv", "direction.csv", "frontier.csv", "switches.csv", "corners.csv", "step.csv", "passive.csv", "allowance.csv", "nested.csv", "oblique.csv",
+                "attenuation.py", "retention.csv", "direction.csv", "frontier.csv", "switches.csv", "corners.csv", "step.csv", "passive.csv", "allowance.csv", "nested.csv", "oblique.csv", "spectral.csv", "spectral_cap.csv", "completion.csv", "gainwindow.csv",
                 *(name+".svg" for name in PANELS)}
     manifest = (HERE/"scaling.sha256").read_text("utf8").splitlines()
     assert len(manifest) == len(expected)
@@ -86,7 +86,7 @@ def check_data():
         assert Q(row["informed"]) == p+1
         assert Q(row["ratio"]) == Q((p+1)**2,4*p)
         assert abs(Q(row["equal"]) - (p+1)*Q(row["ratio"])) <= Q(1,10**6)
-    print(f"{len(PANELS)} vector plates, 29 tables and three source files checked.")
+    print(f"{len(PANELS)} vector plates, 33 tables and three source files checked.")
 
 
 def check_coordinates():
@@ -1482,6 +1482,245 @@ def check_coordinates():
 
     oblique_threshold()
 
+
+    def spectral_threshold():
+        from math import comb
+        names = ("panel","weight","norm_cost_sq_upper","pair_cost_sq","real_cost_sq",
+                 "spectral_cost_sq","power","scalar","factor","gain_offset","gain_radicand",
+                 "rotation_scalar","rotation_factor","rotation_gain_sq")
+        table = rows(HERE/"spectral.csv")
+        assert tuple(table[0])==names and len(table)==154
+        prior = [r for r in rows(HERE/"oblique.csv")
+                 if r["panel"]=="threshold" and Q(r["weight"])<=100]
+        assert len(prior)==141
+        norm,spectral_curve,knots = [],[],[]
+        for r,old in zip(table[:141],prior):
+            assert r["panel"]=="threshold" and all(r[name]=="" for name in names[6:])
+            g,n,c,d,s = (Q(r[name]) for name in names[1:6])
+            assert g==Q(old["weight"]) and n==Q(old["cost_sq"])
+            assert c==1+7+g*(7+1) and d==(-6)**2
+            assert s==(c if 2*g<7 else d) and n<s
+            if c==d:
+                knots.append((g,s))
+            norm.append((float(g),sqrt(float(n))))
+            spectral_curve.append((float(g),sqrt(float(s))))
+        assert knots==[(Q(7,2),36)] and spectral_curve[0]==(1,4)
+        assert spectral_curve[-1]==(100,6)
+
+        # Use T^4=-I/4 for the first matrix and a binomial expansion for
+        # the second, independently of the two recurrences in the generator.
+        history,rotation = [],[]
+        for k,r in enumerate(table[141:]):
+            assert r["panel"]=="power" and Q(r["weight"])==1
+            assert all(r[name]=="" for name in names[2:6])
+            j,a,b,o,w,u,v,gain_sq = (Q(r[name]) for name in names[6:])
+            assert j==k
+            q,m = divmod(k,4)
+            s,t = ((1,0),(Q(1,2),Q(1,4)),(0,Q(1,4)),(-Q(1,4),Q(1,8)))[m]
+            assert (a,b)==(s*Q(-1,4)**q,t*Q(-1,4)**q)
+            # The larger eigenvalue of (aI+bA)^T(aI+bA) is (o+sqrt(w))^2.
+            # Check the trace, determinant and nonnegative square-root term.
+            trace = 2*a*a+12*b*b
+            det = (a*a+4*b*b)**2
+            assert o>=0 and w>=o*o and 2*(o*o+w)==trace
+            assert (w-o*o)**2==det
+            def coefficient(parity):
+                return sum(Q(comb(k,i)*3**(k-i)*(-7)**(i//2),4**k)
+                           for i in range(parity,k+1,2))
+            assert (u,v)==(coefficient(0),coefficient(1))
+            assert gain_sq==u*u+7*v*v==1
+            gain = (1,1,(1+sqrt(5))/4,.5)[m]/4**q
+            assert abs(gain-(float(o)+sqrt(float(w))))<1e-14
+            history.append((k,gain))
+            rotation.append((k,1))
+        assert history[::4]==[(0,1),(4,.25),(8,1/16),(12,1/64)]
+        a,b = panels("spectral")
+        assert [len(children(ax,"line2d")) for ax in (a,b)]==[6,2]
+        curves(a,(.8,128,3,6.35),{0:[(3.5,3),(3.5,6)],1:norm,2:spectral_curve,
+               3:[norm[0]],4:[spectral_curve[0]],5:[(3.5,6)]},"x")
+        curves(b,(-.48,12.48,1/85,1.38),{0:rotation,1:history},"y")
+        for group in children(b,"line2d"):
+            marks = group.findall(".//{*}use")
+            assert len(marks)==13
+            for mark,(x,y) in zip(marks,points(group)):
+                assert abs(float(mark.get("x"))-x)<.00003
+                assert abs(float(mark.get("y"))-y)<.00003
+        svg = (HERE/"spectral.svg").read_text(encoding="utf8")
+        for text in ("Critical costs","Matrix powers at weight 1","Second column weight",
+                     "Measurement cost","Number of steps","Worst gain","Switch at 3.5",
+                     "Norm boundary","Spectral boundary"):
+            assert "<!-- "+text+" -->" in svg, text
+        for text in ("1/4","1/16","1/64"):
+            assert svg.count("<!-- "+text+" -->")==2, text
+
+    spectral_threshold()
+
+
+    def spectral_limits():
+        fields = ("weight","cost","real_bound","pair_bound","supremum","attained","mode")
+        table = rows(HERE/"spectral_cap.csv")
+        assert tuple(table[0])==fields and len(table)==2307
+        weights = (Q(1),Q(7,2),Q(25))
+        grid = {g:{} for g in weights}
+        for i,r in enumerate(table):
+            j,k = divmod(i,769)
+            g,c,t,m = (Q(r[name]) for name in ("weight","cost","real_bound","supremum"))
+            assert g==weights[j] and c==(Q(k,40) if k<=320 else Q(k-256,8))
+            assert t*(c+2)==2
+            if c:
+                assert Q(r["pair_bound"])*c*c==2*(1+g)
+            else:
+                assert r["pair_bound"]==""
+            # At the supremum the two stability margins and the cap slack
+            # are nonnegative, with at least one zero. Strict margins decide
+            # whether the supremum itself belongs to the feasible interval.
+            x,y,z = 2-m*(c+2),2*(1+g)-m*c*c,1-2*m
+            assert 0<m and min(x,y,z)==0
+            assert r["attained"]==str(int(x>0 and y>0))==str(int(c<2))
+            expected = "cap" if c<2 else "tie" if x==y==0 else "pair" if y==0 else "real"
+            assert r["mode"]==expected
+            if c>=2:
+                assert (x==0)==(c*c<=(1+g)*(c+2))
+                assert (y==0)==(c*c>=(1+g)*(c+2))
+            grid[g][c] = m
+        assert [grid[g][4] for g in weights]==[Q(1,4),Q(1,3),Q(1,3)]
+        assert all(grid[g][0]==grid[g][2]==Q(1,2) for g in weights)
+        assert grid[Q(7,2)][6]==Q(1,4)
+        # Exact roots of c^2=(1+g)(c+2), independent of the plotted formula.
+        changes = [1+sqrt(5),6,13+sqrt(221)]
+        for g,n in ((1,3236),(25,27866)):
+            l,h = Q(2*n-1,2000),Q(2*n+1,2000)
+            assert l*l<(1+g)*(2+l) and h*h>(1+g)*(2+h)
+        def paths(right):
+            end = min(right,changes[-1])
+            shared = [(float(x),float(y)) for x,y in grid[25].items() if 2<=x<end]
+            shared.append((end,2/(end+2)))
+            values = [shared]
+            for g,d in zip(weights,changes):
+                if d<right:
+                    pts = [(float(x),float(y)) for x,y in grid[g].items() if d<x<=right]
+                    values.append([(d,2/(d+2))]+pts)
+            return values
+        a,b = panels("spectral_cap")
+        left = paths(8)+[[(0,.5),(2,.5)],[(4,.018),(4,1/3)],
+                         [(0,.5)],[(2,.5)],[(4,1/3)],[(4,.25)]]
+        right = paths(64)+[[(2,.5)]]+[[(x,2/(x+2))] for x in changes]
+        assert [len(children(ax,"line2d")) for ax in (a,b)]==[len(left),len(right)]
+        curves(a,(-.24,8.24,.018,.59),dict(enumerate(left)))
+        curves(b,(1.77,72,.000715,.95),dict(enumerate(right)),"xy")
+        for ax,count in ((a,3),(b,4)):
+            for group in children(ax,"line2d")[-count:]:
+                mark, = group.findall(".//{*}use")
+                assert "fill: #ffffff" in mark.get("style","")
+        svg = (HERE/"spectral_cap.svg").read_text(encoding="utf8")
+        for text in ("Admissible relaxation","Changes of critical mode","Measurement cost",
+                     "Relaxation limit","Included","1/3","1/4","3.236","6","27.866",
+                     "Real mode","Weight 1","Weight 3.5","Weight 25"):
+            assert "<!-- "+text+" -->" in svg, text
+
+    spectral_limits()
+
+
+    def least_completion():
+        names = ("curve","parameter","upper","lower","cost","work_slack","tangent_slack")
+        table = rows(HERE/"completion.csv")
+        assert tuple(table[0])==names and len(table)==831
+        boundary,profile,level = [],[],[]
+        for i,r in enumerate(table):
+            t,u,v,z,p,q = (Q(r[name]) for name in names[1:])
+            assert z==1+3**2+u*u+v*v and q==v-u-2
+            assert p==4*q-(u+1)**2
+            if i<=500:
+                assert r["curve"]=="boundary" and t==u==Q(i-400,100)
+                # The quadratic work form has leading coefficient one.
+                # Its determinant vanishes at the least feasible v.
+                assert v==((u+3)/2)**2 and p==0 and q>=0
+                assert z-12==(u+1)**2*((u+5)**2+24)/16
+                assert (z==12)==(u==-1) and (v==0)==(u==-3)
+                boundary.append((float(u),float(v)))
+                profile.append((float(u),float(z)))
+            else:
+                assert r["curve"]=="level" and t==Q(i-701,200)
+                assert z==12 and u*u+v*v==2 and u<=1 and v>=-Q(1,2)
+                # Invert the half-angle parametrization to fix the arc order.
+                assert 2+v-u>0 and t*(2+v-u)==-u-v
+                assert q<=0 and (p>=0)==(t==0)==(u==-1 and v==1)
+                level.append((float(u),float(v)))
+        assert boundary[100]==(-3,0) and profile[100]==(-3,19)
+        assert boundary[300]==level[200]==(-1,1) and profile[300]==(-1,12)
+        level.append((-sqrt(7)/2,-.5))
+        a,b = panels("completion")
+        limits = (-4,1,-.5,4.5)
+        square = points(children(a,"patch")[0])
+        xs,ys = zip(*square)
+        assert abs(max(xs)-min(xs)-max(ys)+min(ys))<.00003
+        assert len(children(a,"line2d"))==5 and len(children(b,"line2d"))==3
+        curves(a,limits,{0:boundary,1:level,2:[(-2.5,-.5),(1,3)],
+                         3:[boundary[100]],4:[boundary[300]]})
+        curves(a,limits,{1:boundary+[(1,4.5),(-4,4.5)]},family="patch")
+        curves(b,(-4,1,10,28),{0:profile,1:[profile[100]],2:[profile[300]]})
+        svg = (HERE/"completion.svg").read_text(encoding="utf8")
+        for text in ("Feasible second columns","Least cost at fixed upper entry","Upper right entry",
+                     "Lower right entry","Squared Frobenius norm","Feasible set","(−3, 0)",
+                     "(−1, 1)","19","12","Cost 12","Tangent","Lower entry zero","Minimum"):
+            assert "<!-- "+text+" -->" in svg, text
+
+    least_completion()
+
+
+    def threshold_separation():
+        names = ("weight","relaxation","shift","root_left","root_right",
+                 "gain_sq_lower","gain_sq_upper","spectral_sq")
+        table = rows(HERE/"gainwindow.csv")
+        assert tuple(table[0])==names and len(table)==402
+        axes = panels("gainwindow")
+        assert len(axes)==2
+        for j,ax in enumerate(axes):
+            first,second = [],[]
+            for i,row in enumerate(table[j*201:(j+1)*201]):
+                g,w,t,a,b,lo,hi,v = (Q(row[k]) for k in names)
+                assert g==(1,25)[j] and w==Q(i+50,500) and w*(t+2)==1
+                assert 0<=a<=b<=4 and b-a==(Q(1,2**52) if t else 0)
+                # The half derivative is increasing. Its sign fixes the root
+                # bracket independently of the polynomial used for bisection.
+                def length(x):
+                    return 2*(2+x+t)/(2+x)
+                def slope(x):
+                    return g*x-2*t*length(x)/(2+x)**2
+                assert slope(a)<=0<=slope(b)
+                assert not t or (slope(a)<0 and (2**52*a).denominator==1)
+                z = (a+b)/2
+                assert lo==length(b)**2+g*a*a and hi==length(z)**2+g*z*z
+                assert 0<=hi-lo<Q(1,10**12)
+                # Evaluate both stability margins at the candidate budget.
+                assert v>0 and hi<=v and (hi==v)==(w==Q(1,2))
+                p = 4*(1-w)**2-w*w*v
+                q = 2*(1+g)-w*v
+                assert p>=0 and q>=0 and p*q==0
+                if g==1:
+                    assert lo<=4*(1+t)<=hi
+                if w==Q(1,4):
+                    assert v==(16,36)[j]
+                    center = Q((346410,393191)[j],10**5)
+                    delta = Q(1,2*10**5)
+                    assert (center-delta)**2<lo<=hi<(center+delta)**2
+                if not t:
+                    assert a==b==0 and lo==hi==v==4
+                first.append((float(w),sqrt(float(hi))))
+                second.append((float(w),sqrt(float(v))))
+            assert len(children(ax,"line2d"))==5
+            limits = (.09,.515,1.7,20)
+            curves(ax,limits,{0:first,1:second,2:[first[75]],3:[second[75]],
+                              4:[(.5,2)]},"y")
+            curves(ax,limits,{1:first+second[-2::-1]},"y",family="patch")
+        svg = (HERE/"gainwindow.svg").read_text(encoding="utf8")
+        for text in ("Equal weights","Second column weight 25","Relaxation",
+                     "Measurement cost","3.46410","3.93191","One-step threshold",
+                     "Spectral threshold"):
+            assert "<!-- "+text+" -->" in svg, text
+
+    threshold_separation()
+
     print(f"Reconciled {checked} SVG samples, 64 matrix cells, 36 mesh cells and 3,362 link cells.")
 
 
@@ -1522,4 +1761,6 @@ if __name__ == "__main__":
     check_data()
     check_coordinates()
     if opt.plates:
+        from check_planar import scan
+        scan()
         pages()

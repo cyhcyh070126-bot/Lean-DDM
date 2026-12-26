@@ -1249,13 +1249,212 @@ def oblique(data):
     return fig
 
 
+def spectral(data):
+    """Critical measurement costs and the Euclidean gains of two fixed matrices."""
+    fig, (a,b) = axes(["Critical costs", "Matrix powers at weight 1"])
+    fig.set_size_inches(12,5.52)
+    for ax in (a,b):
+        pos = ax.get_position()
+        ax.set_position([pos.x0,.265,pos.width,.590])
+    table = series(data["spectral"])
+    def values(panel,columns):
+        return np.array([[float(Fraction(r[i])) for i in columns]
+                         for r in table if r[0]==panel]).T
+    weights,first_sq,second_sq = values("threshold",[1,2,5])
+    k,offset,radicand,rotation_sq = values("power",[6,9,10,13])
+    critical = np.sqrt(second_sq)
+    norm = np.sqrt(first_sq)
+    gain = offset+np.sqrt(radicand)
+    rotation = np.sqrt(rotation_sq)
+
+    a.set_xscale("log")
+    ticks = [1,2,3.5,10,25,50,100]
+    a.set_xticks(ticks,[f"{x:g}" for x in ticks])
+    a.xaxis.set_minor_locator(NullLocator())
+    a.set(xlim=(.8,128),xlabel="Second column weight",
+          ylim=(3,6.35),yticks=np.arange(6,13)/2,ylabel="Measurement cost")
+    b.set_yscale("log",base=2)
+    b.set_yticks([2**(-j) for j in range(7)],["1"]+[f"1/{2**j}" for j in range(1,7)])
+    b.yaxis.set_minor_locator(NullLocator())
+    b.set(xlim=(-.48,12.48),xticks=range(13),xlabel="Number of steps",
+          ylim=(1/85,1.38),ylabel="Worst gain")
+    one = dict(color=BLUE,lw=2.25)
+    many = dict(color=RED,lw=2.1,ls=(0,(5.2,2.6)))
+    circle = dict(marker="o",ms=6.4,mew=.9,mec="white",mfc=BLUE)
+    square = dict(marker="s",ms=9.0,mew=1.65,mec=RED,mfc="white")
+
+    a.plot([3.5,3.5],[3,6],color="#8393A2",lw=1.15,ls=(0,(3.4,2.5)))
+    a.plot(weights,norm,**one)
+    a.plot(weights,critical,**many)
+    a.plot(1,norm[0],ls="",**circle)
+    a.plot(1,critical[0],ls="",**square)
+    a.plot(3.5,6,color=RED,ls="",marker="D",ms=8,mec="white",mew=1)
+    label(a,3.5,6,"Switch at 3.5",69,-53)
+    b.plot(k,rotation,**many,**square)
+    b.plot(k,gain,**one,**circle)
+    for step,dx,dy in ((4,30,18),(8,30,18),(12,-46,18)):
+        label(b,step,gain[step],f"1/{round(1/gain[step])}",dx,dy)
+    key(fig,[Line2D([],[],label="Norm boundary",**one,**circle),
+             Line2D([],[],label="Spectral boundary",**many,**square)])
+    return fig
+
+
+def spectral_cap(data):
+    """Draw the common real branch once and each departing conjugate branch."""
+    fig, (a,b) = axes(["Admissible relaxation", "Changes of critical mode"])
+    fig.set_size_inches(12,5.52)
+    for ax in (a,b):
+        pos = ax.get_position()
+        ax.set_position([pos.x0,.265,pos.width,.590])
+    weights = [1,3.5,25]
+    grid = {g:[] for g in weights}
+    for r in series(data["spectral_cap"]):
+        g,c,z = (float(Fraction(r[i])) for i in (0,1,4))
+        grid[g].append((c,z))
+    def change(g):
+        h = (g+1)/2
+        return h+np.sqrt(h*h+4*h)
+    knots = [change(g) for g in weights]
+
+    a.set(xlim=(-.24,8.24),xticks=range(9),xlabel="Measurement cost",
+          ylim=(.018,.59),yticks=np.arange(1,6)/10,ylabel="Relaxation limit")
+    b.set_xscale("log",base=2)
+    b.set_yscale("log")
+    ticks = [2,4,8,16,32,64]
+    b.set_xticks(ticks,[str(x) for x in ticks])
+    ticks = [.001,.005,.01,.05,.1,.5]
+    b.set_yticks(ticks,[f"{x:g}" for x in ticks])
+    b.xaxis.set_minor_locator(NullLocator())
+    b.yaxis.set_minor_locator(NullLocator())
+    b.set(xlim=(1.77,72),xlabel="Measurement cost",
+          ylim=(.000715,.95),ylabel="Relaxation limit")
+
+    real = dict(color=BLUE,lw=2.3)
+    curves = [dict(color=RED,lw=2.2,ls=(0,(4.95,2.45))),
+              dict(color=TEAL,lw=2.25,ls=(0,(6,2,1.5,2))),
+              dict(color=PURPLE,lw=2.6,ls=(0,(1.3,1.35)))]
+    open_mark = dict(ls="",marker="o",ms=8,mfc="white",mew=1.7,zorder=5)
+    for ax,right in ((a,8),(b,64)):
+        end = min(right,knots[-1])
+        segment = [(x,y) for x,y in grid[25] if 2<=x<end]
+        segment.append((end,2/(end+2)))
+        ax.plot(*zip(*segment),**real)
+        for g,d,style in zip(weights,knots,curves):
+            if d<right:
+                branch = [(d,2/(d+2))]+[(x,y) for x,y in grid[g] if d<x<=right]
+                ax.plot(*zip(*branch),**style)
+
+    a.plot([0,2],[.5,.5],color="black",lw=3.3)
+    a.plot([4,4],[.018,1/3],color="#8393A2",lw=1.15,ls=(0,(3.4,2.5)))
+    a.plot(0,.5,ls="",ms=7.8,marker="o",color="black",mec="white",mew=.8)
+    a.plot(2,.5,color="black",**open_mark)
+    a.plot(4,1/3,color=BLUE,**open_mark)
+    a.plot(4,1/4,color=RED,**open_mark)
+    a.text(1,.547,"Included",ha="center",va="center",fontsize=14.5)
+    label(a,4,1/3,"1/3",42,46)
+    label(a,4,1/4,"1/4",-43,-41)
+    b.plot(2,.5,color="black",**open_mark)
+    for d,style,dx,dy in zip(knots,curves,(36,31,13),(18,14,25)):
+        y = 2/(d+2)
+        b.plot(d,y,color=style["color"],**open_mark)
+        label(b,d,y,"6" if d==6 else f"{d:.3f}",dx,dy)
+
+    keys = [Line2D([],[],label="Real mode",**real)]
+    keys += [Line2D([],[],label=f"Weight {g:g}",**s) for g,s in zip(weights,curves)]
+    fig.legend(handles=keys,ncol=4,frameon=False,loc="center",bbox_to_anchor=(.5,.052),
+               handlelength=1.7,columnspacing=.95,handletextpad=.38)
+    return fig
+
+
+def completion(data):
+    """Feasibility in the second column and the least cost at fixed upper entry."""
+    from matplotlib.patches import Polygon
+    fig, (a,b) = axes(["Feasible second columns", "Least cost at fixed upper entry"])
+    fig.set_size_inches(12,6.8)
+    for ax in (a,b):
+        pos = ax.get_position()
+        ax.set_position([pos.x0,.206,pos.width,pos.width*12/6.8])
+        ax.set(xlim=(-4,1),xticks=range(-4,2),xlabel="Upper right entry")
+    a.set(ylim=(-.5,4.5),yticks=range(5),ylabel="Lower right entry")
+    a.set_aspect("equal",adjustable="box")
+    b.set(ylim=(10,28),yticks=range(10,29,2),ylabel="Squared Frobenius norm")
+    rows = series(data["completion"])
+    def values(curve):
+        return np.array([[float(Fraction(x)) for x in r[2:5]]
+                         for r in rows if r[0]==curve]).T
+    x,y,cost = values("boundary")
+    u,v,_ = values("level")
+    region = list(zip(x,y))+[(1,4.5),(-4,4.5)]
+    a.add_patch(Polygon(region,closed=True,fc="#D9F1ED",ec="none",zorder=.2))
+    a.text(-2.4,3.56,"Feasible set",fontsize=14.5,ha="center",va="center")
+    level = dict(color=PURPLE,ls=(0,(5.1,2.3)),lw=2.0)
+    support = dict(color="#596875",ls=(0,(1.5,1.65)),lw=1.8)
+    square = dict(ls="",marker="s",ms=8.6,mew=1.8,color=BLUE,mfc="white",zorder=5)
+    point = dict(ls="",marker="o",ms=9.4,mew=1.15,mec="white",color=RED,zorder=5)
+    a.plot(x,y,color=TEAL,lw=2.25)
+    a.plot(np.r_[u,-np.sqrt(7)/2],np.r_[v,-.5],**level)
+    a.plot([-2.5,1],[-.5,3],**support)
+    b.plot(x,cost,color=TEAL,lw=2.25)
+    for ax,y0,y1 in ((a,0,1),(b,19,12)):
+        ax.plot(-3,y0,**square)
+        ax.plot(-1,y1,**point)
+    label(a,-3,0,"(−3, 0)",-7,44)
+    label(a,-1,1,"(−1, 1)",-72,36)
+    label(b,-3,19,"19",46,37)
+    label(b,-1,12,"12",0,55)
+    keys = [Line2D([],[],label="Cost 12",**level),Line2D([],[],label="Tangent",**support),
+            Line2D([],[],label="Lower entry zero",**square),Line2D([],[],label="Minimum",**point)]
+    fig.legend(handles=keys,ncol=4,frameon=False,loc="center",bbox_to_anchor=(.5,.052),
+               handlelength=1.7,columnspacing=.95,handletextpad=.38)
+    return fig
+
+
+def gainwindow(data):
+    """Plot the square roots of the two budgets using a common logarithmic scale."""
+    from matplotlib.patches import Polygon
+    fig, panels = axes(["Equal weights", "Second column weight 25"])
+    fig.set_size_inches(12,5.52)
+    rows = series(data["gainwindow"])
+    one = dict(color=BLUE,lw=2.2)
+    many = dict(color=RED,lw=2.1,ls=(0,(5.2,2.6)))
+    circle = dict(marker="o",ms=8.5,mew=1.1,mec="white",mfc=BLUE)
+    square = dict(marker="s",ms=8.4,mew=1.6,mec=RED,mfc="white")
+    for ax,g in zip(panels,(1,25)):
+        pos = ax.get_position()
+        ax.set_position([pos.x0,.265,pos.width,.590])
+        ax.set_yscale("log")
+        ticks = [2,3,4,6,8,12,18]
+        ax.set_yticks(ticks,[str(y) for y in ticks])
+        ax.yaxis.set_minor_locator(NullLocator())
+        ax.set_xticks([.1,.2,.25,.3,.4,.5],["0.1","0.2","0.25","0.3","0.4","0.5"])
+        ax.set(xlim=(.09,.515),ylim=(1.7,20),
+               xlabel="Relaxation",ylabel="Measurement cost")
+        w,low,high = np.array([[float(Fraction(r[i])) for i in (1,6,7)]
+                                for r in rows if r[0]==str(g)]).T
+        first,second = np.sqrt(low),np.sqrt(high)
+        band = list(zip(w,first))+list(zip(w[-2::-1],second[-2::-1]))
+        ax.add_patch(Polygon(band,closed=True,fc="#BDE4DE",ec="none",zorder=.2))
+        ax.plot(w,first,**one)
+        ax.plot(w,second,**many)
+        k = 75
+        ax.plot(w[k],first[k],ls="",**circle)
+        ax.plot(w[k],second[k],ls="",**square)
+        ax.plot(.5,2,ls="",marker="D",ms=7.5,mew=1,mec="white",color=TEAL)
+        label(ax,w[k],first[k],f"{first[k]:.5f}",-50,-42)
+        label(ax,w[k],second[k],f"{second[k]:g}",38,42)
+        label(ax,.5,2,"2",0,42)
+    key(fig,[Line2D([],[],label="One-step threshold",**one,**circle),
+             Line2D([],[],label="Spectral threshold",**many,**square)])
+    return fig
+
+
 PLATES = (("envelope",envelope), ("patches",patches), ("saddle",saddle),
           ("conductance",conductance), ("blocks",blocks), ("price",price), ("deluxe",deluxe), ("links",links), ("gap",gap),
           ("bounded",bounded), ("excess",excess), ("layer",layer), ("finite",finite),
           ("phase",phase), ("primal",primal), ("fan",fan), ("mixed",mixed), ("sharp",sharp), ("contact",contact), ("tilt",tilt), ("blocktest",blocktest),
           ("retention",retention), ("allocation",allocation), ("direction",direction), ("frontier",frontier),
           ("switches",switches), ("corners",corners), ("step",step), ("passive",passive),
-          ("allowance",allowance), ("nested",nested), ("oblique",oblique))
+          ("allowance",allowance), ("nested",nested), ("oblique",oblique), ("spectral",spectral), ("spectral_cap",spectral_cap), ("completion",completion), ("gainwindow",gainwindow))
 
 
 def main():

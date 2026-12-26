@@ -2,7 +2,7 @@
 
 [The model](../README.md#the-model) · [3D explorer](../Visualization/explorer.html?raw=1) · [Historical sources](../References/Classical.md) · [More proof paths](../Supplements/Atlas/Paths.md)
 
-## 73 routes through the proofs
+## 78 routes through the proofs
 
 In the downloaded explorer, choose **Follow a proof** and use the numbered steps. Each step after the first uses the preceding declaration in its Lean body. Other hypotheses and dependencies still enter at every step. The links below open the actual source lines.
 
@@ -711,6 +711,51 @@ In the downloaded explorer, choose **Follow a proof** and use the numbered steps
 | 4 | [`DualPrimal.polar_cap`](../References/Interfaces/DualPrimal.lean#L18932) | **Impose nonnegative work.** (2 + b)a ≥ 8 + 2b<br>Write a = p + q and b = \|p − q\|. The work bound u + q ≤ 1 restricts these lengths whenever a unit input fails to contract. |
 | 5 | [`DualPrimal.polar_threshold`](../References/Interfaces/DualPrimal.lean#L19069) | **Bound the measured cost.** B ≥ a² + gb² ≥ (2 + 4/(2 + r))² + gr²<br>For g ≥ 1 the weighted column cost dominates a² + gb². A tangent at the positive root r gives the second inequality. A constructed step attains equality. |
 
+### 74. Planar reactions · Spectral stability
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.spectral_crossing`](../References/Interfaces/DualPrimal.lean#L19107) | **Locate a failing root.** det((2t+2)I + A) ≤ 0 or det(tI + A) ≥ (t+2)²<br>A real root cannot exit on the positive side. A conjugate pair reaches the circle when the product of the scaled roots reaches the squared radius. |
+| 2 | [`DualPrimal.spectral_budget`](../References/Interfaces/DualPrimal.lean#L19193) | **Bound the squared cost.** B ≥ min{(2t+2)², (2t+4)(1+g)}<br>Split the discrepancy into two planar parts. The work constraint and the column estimate give a lower bound for each kind of failure. |
+| 3 | [`DualPrimal.spectral_critical`](../References/Interfaces/DualPrimal.lean#L19223) | **Attain both branches.** t ≥ 0,  g ≥ 1<br>The diagonal example gives eigenvalue −1. A second example is a rotation. The cheaper of these two matrices realizes the lower bound. |
+| 4 | [`DualPrimal.spectral_relaxation`](../References/Interfaces/DualPrimal.lean#L19235) | **Choose the relaxation.** ω(c+2) < 2,  ωc² < 2(1+g)<br>For 0 < ω ≤ 1/2 and squared budget c², these strict inequalities are necessary and sufficient to keep the spectral radius below one for every admissible fixed matrix. |
+
+### 75. Planar reactions · Single-step gain
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.general_shift`](../References/Interfaces/DualPrimal.lean#L19274) | **Resolve a unit displacement.** t + 2 ≤ r + q<br>For a failing unit direction, the lengths of the two components after shifting the matrix sum to at least t + 2. |
+| 2 | [`DualPrimal.general_cap`](../References/Interfaces/DualPrimal.lean#L19293) | **Bound the singular lengths.** (a−2)(b+2) ≥ 2t<br>Here a ≥ b ≥ 0 are the singular lengths of the discrepancy. Nonnegative work bounds the symmetric part of that matrix. |
+| 3 | [`DualPrimal.gain_threshold`](../References/Interfaces/DualPrimal.lean#L19466) | **Find the gain threshold.** B ≥ (2+2t/(2+r))² + gr²<br>The stationary length r now denotes the smaller singular length of the optimizer. The tangent bound is attained by an explicit displacement and reaction. |
+| 4 | [`DualPrimal.gain_critical`](../References/Interfaces/DualPrimal.lean#L19479) | **Identify the unique root.** gr(2+r)³ = 4t(2+r+t)<br>The root is nonnegative and satisfies r(2+r) ≤ 2t. The sharp threshold includes equality. |
+
+### 76. Planar reactions · The gap between thresholds
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.gain_tangent`](../References/Interfaces/DualPrimal.lean#L19341) | **Support the feasible branch.** a(b) = 2+2t/(2+b)<br>Every feasible pair lies on or above the tangent at r. The excess over the tangent contains a squared difference. |
+| 2 | [`DualPrimal.gain_remainder`](../References/Interfaces/DualPrimal.lean#L19352) | **Control the excess cost.** Δ ≥ (a−a(r))² + g(b−r)²<br>At the stationary value the linear terms cancel. The remaining squares control the distance from the minimum. |
+| 3 | [`DualPrimal.gain_minimum`](../References/Interfaces/DualPrimal.lean#L19368) | **Minimize the weighted cost.** m = a(r)² + gr²<br>Discard the nonnegative remainder to compare the optimum with two explicit trials. |
+| 4 | [`DualPrimal.gain_gap`](../References/Interfaces/DualPrimal.lean#L19487) | **Compare spectral costs.** m < min{(2t+2)²,(2t+4)(1+g)}<br>For t positive, test the smaller length zero against the negative real branch and R satisfying R(2+R)=2t against the conjugate branch. |
+| 5 | [`DualPrimal.gain_window_exists`](../References/Interfaces/DualPrimal.lean#L19506) | **Characterize strict separation.** t > 0<br>A budget admitting unit gain while excluding every spectral failure exists precisely below half relaxation. |
+
+### 77. Completion · One measured reaction
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.completion_gap`](../References/Interfaces/DualPrimal.lean#L19540) | **Test one displacement.** v − u ≥ 2<br>The prescribed first column is (1,3). Nonnegative work at (−1,1) bounds the real parts of the free column. |
+| 2 | [`DualPrimal.completion_lower`](../References/Interfaces/DualPrimal.lean#L19545) | **Complete the squares.** ‖M‖² ≥ 12<br>After subtracting twelve the squared Frobenius cost dominates the squared distance from the second column (−1,1). |
+| 3 | [`DualPrimal.completion_minimum`](../References/Interfaces/DualPrimal.lean#L19572) | **Attain the minimum.** u = −1,  v = 1<br>The real witness has nonnegative work on every complex displacement. Both imaginary parts vanish. |
+| 4 | [`DualPrimal.completion_counterexample`](../References/Interfaces/DualPrimal.lean#L19595) | **Compare with the printed value.** 12 < 19<br>For this prescribed column the minimum is twelve over both fields. The value nineteen in the specialized expression is feasible but exceeds the minimum. |
+
+### 78. Completion · The cubic equation
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.completion_family_identity`](../References/Interfaces/DualPrimal.lean#L19650) | **Expand the squared norm.** b = a(r³+2r)<br>For a real first column (a,b) with a positive, expand around the proposed second column (−ar³, ar²). |
+| 2 | [`DualPrimal.completion_family_bound`](../References/Interfaces/DualPrimal.lean#L19657) | **Test the work.** ar² − r(u+b) + v ≥ 0<br>The test vector (−r,1) makes the linear remainder nonnegative. Equality in the norm forces both imaginary parts to vanish. |
+| 3 | [`DualPrimal.completion_family_minimum`](../References/Interfaces/DualPrimal.lean#L19679) | **Complete the prescribed column.** ‖M‖² = a² + b² + a²(r⁶ + r⁴)<br>An explicit matrix attains the lower bound. Its work is a times a squared modulus. |
+
 ## Root modules
 
 The combined export has 24 modules with no incoming reference from a different project module. Both declaration types and proof bodies count. Imports alone do not create an edge. For example, `DDM.Maximum` imports `DDM.Poisson`, but its exported declarations do not refer to any declaration in that module.
@@ -735,7 +780,7 @@ A root may use Mathlib, Lean primitives and earlier results within the same file
 | `ReactionForms` | Positive forms for reaction measurements | [`DDM.Probes.Pos.cauchy`](../Supplements/Probes/ReactionForms.lean#L56) | 15 | 37 |
 | `HybridNewton` | Local nonlinear corrections | [`DDM.HybridNewton.correction`](../Supplements/SolverBridge/HybridNewton.lean#L29) | 8 | 0 |
 | `Ref.WeightedRows` | Positive comparison weights | [`WeightedRows.scaling`](../References/WeightedRows.lean#L38) | 4 | 5 |
-| `Ref.DualPrimal` | BDDC weights and primal coupling | [`DualPrimal.spectral_obstruction`](../References/Interfaces/DualPrimal.lean#L2934) | 1221 | 0 |
+| `Ref.DualPrimal` | BDDC weights and primal coupling | [`DualPrimal.spectral_obstruction`](../References/Interfaces/DualPrimal.lean#L2934) | 1266 | 0 |
 | `Ref.ColumnCut` | Optimal cuts on nonlinear grids | [`ColumnCut.grounded_cut`](../References/Columns/ColumnCut.lean#L443) | 71 | 0 |
 | `Ref.OptimalCut` | Optimal cut for a pair of parallel updates | [`OptimalCut.optimal`](../References/OptimalCut.lean#L212) | 23 | 0 |
 | `Ref.TwoPass` | Parallel interface products | [`TwoPass.radius`](../References/TwoPass.lean#L56) | 8 | 1 |

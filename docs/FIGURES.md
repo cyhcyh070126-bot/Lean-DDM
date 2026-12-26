@@ -1,6 +1,6 @@
 # Lean-DDM figures
 
-[Download all 103 plates (PDF)](FigureBook.pdf?raw=1) · [View on GitHub](FigureBook.pdf) · [Rebuild the figure book](#rebuild-the-figure-book)
+[Download all 107 plates (PDF)](FigureBook.pdf?raw=1) · [View on GitHub](FigureBook.pdf) · [Rebuild the figure book](#rebuild-the-figure-book)
 
 The PDF contents and bookmarks link to individual plates. Each plate cites the figure file and study notes at the revision used to assemble the book. Some browser previews require a local copy for internal navigation.
 
@@ -27,6 +27,10 @@ The PDF contents and bookmarks link to individual plates. Each plate cites the f
 | 100–101 | [Reaction constraints and optimal trace scores](../References/Interfaces/LinearStep.md#positive-semidefinite-reactions) |
 | 102 | [Cancellation of two local errors](../References/Interfaces/NestedErrors.md) |
 | 103 | [Weighted cost of losing contraction](../References/Interfaces/Oblique.md) |
+| 104 | [One step and spectral stability](../References/Interfaces/Spectral.md) |
+| 105 | [Relaxation and spectral stability](../References/Interfaces/Spectral.md) |
+| 106 | [A least-norm dissipative completion](../References/Interfaces/Completion.md) |
+| 107 | [Relaxation and the gap between thresholds](../References/Interfaces/Spectral.md#strict-separation) |
 
 [72. Contrast](../References/Interfaces/envelope.svg) · [73. Inclusions](../References/Interfaces/patches.svg) · [74. Stationary jump](../References/Interfaces/saddle.svg) · [75. Hidden conductance](../References/Interfaces/conductance.svg) · [76. Diagonal blocks](../References/Interfaces/blocks.svg) · [77. Relative cost](../References/Interfaces/price.svg) · [78. Matrix correction](../References/Interfaces/deluxe.svg) · [79. Independent links](../References/Interfaces/links.svg) · [80. Two diagonal weights](../References/Interfaces/gap.svg) · [Vector plates](../References/Interfaces/scaling.pdf?raw=1)
 
@@ -41,6 +45,14 @@ The PDF contents and bookmarks link to individual plates. Each plate cites the f
 [100. Positive semidefinite reactions](../References/Interfaces/passive.svg) · [Mobile](figures/passive-mobile.svg) · [101. Trace loss at minimum gain](../References/Interfaces/allowance.svg) · [Mobile](figures/allowance-mobile.svg) · [102. Signed errors](../References/Interfaces/nested.svg) · [Mobile](figures/nested-mobile.svg)
 
 [103. Weighted cost of losing contraction](../References/Interfaces/oblique.svg) · [Mobile](figures/oblique-mobile.svg)
+
+[104. One step and spectral stability](../References/Interfaces/spectral.svg) · [Mobile](figures/spectral-mobile.svg)
+
+[105. Relaxation and spectral stability](../References/Interfaces/spectral_cap.svg) · [Mobile](figures/spectral-cap-mobile.svg)
+
+[106. A least-norm dissipative completion](../References/Interfaces/completion.svg) · [Mobile](figures/completion-mobile.svg)
+
+[107. Relaxation and the gap between thresholds](../References/Interfaces/gainwindow.svg) · [Mobile](figures/gainwindow-mobile.svg)
 
 [Edge assembly](../References/Interfaces/assembly.svg) · [Vertex functions](../References/Interfaces/coarse.svg) · [Refinement and weights](../References/Interfaces/refinement.svg) · [Trace components](../References/Interfaces/correction.svg) · [Signed error](../References/Interfaces/weight_detail.svg) · [Five-page PDF](../References/Interfaces/mesh.pdf?raw=1)
 
@@ -211,7 +223,7 @@ For Acceleration, Defects, Equilibration, Inexact and Interfaces, substitute the
   </a>
 </p>
 
-**Read from bottom to top.** The still, rotating SVGs, PDF, two HTML viewers and single-graph film include all 218 modules. The 752 inter-module links aggregate a subset of the 36,989 direct references. The graph has 3,808 theorem tips with source locations. The highlighted chain crosses 18 modules. Each connection groups references between two modules. The short branches ending in dots attach individual theorem records to the module that contains them. To inspect an actual sequence of proof steps, follow a [path through proof terms](../Supplements/Atlas/Paths.md).
+**Read from bottom to top.** The still, rotating SVGs, PDF, two HTML viewers and single-graph film include all 218 modules. The 752 inter-module links aggregate a subset of the 37,107 direct references. The graph has 3,853 theorem tips with source locations. The highlighted chain crosses 18 modules. Each connection groups references between two modules. The short branches ending in dots attach individual theorem records to the module that contains them. To inspect an actual sequence of proof steps, follow a [path through proof terms](../Supplements/Atlas/Paths.md).
 
 | View | Open | What it shows |
 |---|---|---|
