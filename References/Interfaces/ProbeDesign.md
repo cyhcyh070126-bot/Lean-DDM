@@ -35,7 +35,7 @@ For an invertible moment $Q$, put $H=Q^{-1}$. The unique fit and its exact remai
 \end{aligned}
 ```
 
-The cross term vanishes because $R_*Q$ is scalar and $R-R_*$ has zero trace. For a singular moment a unit null vector $v$ gives a residual $nvv^\top$ of zero loss. Lean proves the [gap identity](DualPrimal.lean#L9729), [uniqueness](DualPrimal.lean#L9753) and [singular case](DualPrimal.lean#L9645) directly in coordinates. Applying these results to $W_i$ gives $G_i=n^2/\mathrm{tr}(Q_i^{-1})$ in a nonsingular scenario.
+The cross term vanishes because $`R_*Q`$ is scalar and $`R-R_*`$ has zero trace. For a singular moment a unit null vector $v$ gives a residual $nvv^\top$ of zero loss. Lean proves the [gap identity](DualPrimal.lean#L9729), [uniqueness](DualPrimal.lean#L9753) and [singular case](DualPrimal.lean#L9645) directly in coordinates. Applying these results to $W_i$ gives $G_i=n^2/\mathrm{tr}(Q_i^{-1})$ in a nonsingular scenario.
 
 Let $a_i=w_i^\top H w_i$ be the leverage, $p_i=\lVert w_i\rVert_2^2$ the probe energy and $b_i=\lVert H w_i\rVert_2^2$ the dual energy. They satisfy
 

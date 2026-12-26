@@ -75,7 +75,7 @@ Let $X,Y$ be normed additive commutative groups. Define the signed error after c
 \end{aligned}
 ```
 
-If $x_k\to z$, continuity gives the [limit](DualPrimal.lean#L18542) $r_k\to z-S(F(z))$. The contraction has [at most one fixed point](DualPrimal.lean#L18532). Thus for an existing fixed point $x_*$ the [equivalence](DualPrimal.lean#L18553) is
+If $x_k\to z$, continuity gives the [limit](DualPrimal.lean#L18542) $r_k\to z-S(F(z))$. The contraction has [at most one fixed point](DualPrimal.lean#L18532). Thus for an existing fixed point $`x_*`$ the [equivalence](DualPrimal.lean#L18553) is
 
 ```math
  z=x_*\quad\Longleftrightarrow\quad r_k\to0.
@@ -112,7 +112,7 @@ The subtraction removes the common inner perturbation from the Lipschitz bound. 
 \end{aligned}
 ```
 
-For the [second bound](DualPrimal.lean#L18675), insert $F(x_*)$ and use the inverse estimate with $C\ge0$.
+For the [second bound](DualPrimal.lean#L18675), insert $`F(x_*)`$ and use the inverse estimate with $C\ge0$.
 
 ```math
 \begin{aligned}
@@ -122,6 +122,6 @@ For the [second bound](DualPrimal.lean#L18675), insert $F(x_*)$ and use the inve
 \end{aligned}
 ```
 
-If both trajectories converge to $x_*$, the first bound forces [outer decay](DualPrimal.lean#L18691) and then the second forces [inner decay](DualPrimal.lean#L18718). Conversely, if both sequences have limits, separate decay makes both limits exact. The [paired criterion](DualPrimal.lean#L18733) therefore recovers necessity under explicit additional hypotheses.
+If both trajectories converge to $`x_*`$, the first bound forces [outer decay](DualPrimal.lean#L18691) and then the second forces [inner decay](DualPrimal.lean#L18718). Conversely, if both sequences have limits, separate decay makes both limits exact. The [paired criterion](DualPrimal.lean#L18733) therefore recovers necessity under explicit additional hypotheses.
 
 For the example above, a run with $b=1/2$ converges to zero. Reversing only the outer perturbation gives $b=-1/2$ and limit $-4/5$. This test requires control of the perturbations. Repeating a black-box solve with another random seed need not give opposite errors.
