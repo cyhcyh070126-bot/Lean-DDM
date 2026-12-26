@@ -15,7 +15,8 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
   assert.deepEqual(failures,[]);
   assert.equal(await p.innerText('#key'),'DDM.Poisson.primitive');
   const paths=await p.evaluate(()=>D.routes.map(r=>r.steps.map(s=>D.decl[s.id][0])));
-  assert.equal(paths.length,78);
+  assert.equal(paths.length,require('./manifest.json').counts.routes);
+  assert.equal(paths.length,88);
   for (const [i,steps] of paths.entries()){
     await p.selectOption('#route',String(i));
     for (const [j,key] of steps.entries()){

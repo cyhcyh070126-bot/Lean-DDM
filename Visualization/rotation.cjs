@@ -35,7 +35,17 @@ const {chromium}=require('playwright-core');
           return [...map.values()]
         }
         function curves(rows,color,width,alpha,kind){
-          const d=steps.map(xy=>rows.map(e=>'M'+xy(M[e.a??e.m].p)+'C'+xy(e.c1)+' '+xy(e.c2)+' '+xy(e.point??M[e.b].p)).join(''));
+          // Round in the original view box first, then store offsets from
+          // the start of each cubic. Interpolation preserves the same curve.
+          const d=steps.map(xy=>rows.map(e=>{
+            const start=xy(M[e.a??e.m].p);
+            const [x,y]=start.split(' ').map(Number);
+            const offsets=[e.c1,e.c2,e.point??M[e.b].p].flatMap(p=>{
+              const [u,v]=xy(p).split(' ').map(Number);
+              return [u-x,v-y];
+            });
+            return 'M'+start+'c'+offsets.join(' ').replace(/ -/g,'-');
+          }).join(''));
           draw(d,color,width,alpha,kind)
         }
         function dots(points,color,diameter,kind){

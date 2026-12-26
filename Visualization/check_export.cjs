@@ -13,6 +13,7 @@ const {pathToFileURL} = require('node:url');
     for (const small of [false, true]) {
       const name = 'proof-graph'+(small?'-mobile':'')+'.svg';
       const svg = fs.readFileSync(path.resolve('../docs/figures',name),'utf8');
+      if (Buffer.byteLength(svg) >= 10*1024*1024) throw Error(name+' exceeds preview budget');
       const summary = await p.evaluate(({small,svg}) => {
         const must = (ok,msg) => { if(!ok) throw Error(msg) };
         const doc = new DOMParser().parseFromString(svg,'image/svg+xml');
@@ -78,7 +79,15 @@ const {pathToFileURL} = require('node:url');
             const curves=entries[i][j].split('M');
             must(curves.shift()==='','path prefix');
             for(const curve of curves){
-              const k=kind+':'+curve;
+              let absolute=curve;
+              if(curve.includes('c')){
+                const [origin,offsets]=curve.split('c');
+                const xy=origin.split(' ').map(Number);
+                const delta=offsets.match(/-?\d+/g).map(Number);
+                must(delta.length===6 && delta.join(' ').replace(/ -/g,'-')===offsets,'relative cubic');
+                absolute=origin+'C'+delta.map((d,q)=>d+xy[q%2]).join(' ');
+              }
+              const k=kind+':'+absolute;
               must(bag.has(k),'unknown geometry '+j+' '+k);
               if(bag.get(k)===1) bag.delete(k);
               else bag.set(k,bag.get(k)-1);

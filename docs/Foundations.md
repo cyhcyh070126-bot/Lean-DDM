@@ -2,7 +2,7 @@
 
 [The model](../README.md#the-model) · [3D explorer](../Visualization/explorer.html?raw=1) · [Historical sources](../References/Classical.md) · [More proof paths](../Supplements/Atlas/Paths.md)
 
-## 78 routes through the proofs
+## 88 routes through the proofs
 
 In the downloaded explorer, choose **Follow a proof** and use the numbered steps. Each step after the first uses the preceding declaration in its Lean body. Other hypotheses and dependencies still enter at every step. The links below open the actual source lines.
 
@@ -756,6 +756,96 @@ In the downloaded explorer, choose **Follow a proof** and use the numbered steps
 | 2 | [`DualPrimal.completion_family_bound`](../References/Interfaces/DualPrimal.lean#L19657) | **Test the work.** ar² − r(u+b) + v ≥ 0<br>The test vector (−r,1) makes the linear remainder nonnegative. Equality in the norm forces both imaginary parts to vanish. |
 | 3 | [`DualPrimal.completion_family_minimum`](../References/Interfaces/DualPrimal.lean#L19679) | **Complete the prescribed column.** ‖M‖² = a² + b² + a²(r⁶ + r⁴)<br>An explicit matrix attains the lower bound. Its work is a times a squared modulus. |
 
+### 79. Changing reactions · Two-step returns
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.nondecrease`](../References/Interfaces/DualPrimal.lean#L19730) | **Test a single exchange.** ‖Tx‖ ≥ ‖x‖ > 0<br>Normalize the input to obtain a failing direction with the same squared measurement budget. |
+| 2 | [`DualPrimal.returns_require_gain`](../References/Interfaces/DualPrimal.lean#L19744) | **Close the cycle.** x → y → x<br>If the error returns to its starting point, at least one step preserves or increases its norm. |
+| 3 | [`DualPrimal.return_threshold`](../References/Interfaces/DualPrimal.lean#L19770) | **Attain the return.** B ≥ 4(t+1)<br>A matrix and its transpose attain the minimum budget. The first exchange swaps two coordinates and the second restores them. |
+| 4 | [`DualPrimal.return_window`](../References/Interfaces/DualPrimal.lean#L19778) | **Compare fixed reactions.** 4(t+1) ≤ B < min{(2t+2)²,4t+8}<br>In this interval every admissible fixed reaction is stable. Two admissible reactions can sustain a nonzero cycle. |
+
+### 80. Changing reactions · Sharp products
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.exchange_large`](../References/Interfaces/DualPrimal.lean#L19820) | **Use the work bound.** R² = 4t(t+1)+B<br>Decompose the planar discrepancy into two parts. The work bound limits the size of the shifted action by R−t. |
+| 2 | [`DualPrimal.exchange_upper`](../References/Interfaces/DualPrimal.lean#L19855) | **Choose the smaller estimate.** B = 1<br>The elementary norm estimate suffices through budget one. Above that point the work bound gives the sharp value. |
+| 3 | [`DualPrimal.exchange_envelope`](../References/Interfaces/DualPrimal.lean#L19942) | **Iterate the estimate.** ‖xₘ‖² ≤ L²ᵐ ‖x₀‖²<br>An admissible matrix can change at every step. Its budget and the relaxation stay fixed. |
+| 4 | [`DualPrimal.exchange_sharp`](../References/Interfaces/DualPrimal.lean#L19965) | **Attain every power.** K ≥ (L²)ᵐ<br>Starting in a maximizing direction and alternating two matrices realizes the worst squared ratio for each length. |
+
+### 81. Changing reactions · Optimal relaxation
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.exchange_support`](../References/Interfaces/DualPrimal.lean#L20059) | **Compare two relaxations.** D = 4−12ω+(B+8)ω²<br>A difference of squares isolates a positive quadratic remainder and one signed linear term. |
+| 2 | [`DualPrimal.exchange_optimal`](../References/Interfaces/DualPrimal.lean#L20104) | **Choose the unique minimizer.** B₀ = 6−2√5<br>For budgets up to B₀ use a half step. The interior optimum applies above B₀. |
+| 3 | [`DualPrimal.exchange_optimal_horizon`](../References/Interfaces/DualPrimal.lean#L20163) | **Minimize at any positive horizon.** m ≥ 1<br>Raising nonnegative gains to the same positive power preserves their strict order. |
+
+### 82. Two measured directions · One-step failure
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.compression_plane`](../References/Interfaces/DualPrimal.lean#L20308) | **Choose the witness plane.** x, Ax ∈ span{u,v}<br>Rotate the orthonormal pair so that the second direction is perpendicular to the least expensive measured axis. |
+| 2 | [`DualPrimal.compression_gain`](../References/Interfaces/DualPrimal.lean#L20368) | **Project a failing step.** g = q₂/q₁<br>The input and output norms are preserved. The cost of the planar discrepancy is at most the available cost divided by the smallest weight. |
+| 3 | [`DualPrimal.measured_gain_iff`](../References/Interfaces/DualPrimal.lean#L20573) | **Embed a planar witness.** 0 < q₁ ≤ q₂<br>The two smallest weights are counted with multiplicity. Extend a failing planar example by zero on the other axes. |
+| 4 | [`DualPrimal.measured_gain_threshold`](../References/Interfaces/DualPrimal.lean#L20663) | **Recover the exact cost.** q₁ mₜ(q₂/q₁)<br>The minimum over all dimensions reduces to the planar stationary equation with the indicated weight ratio. |
+
+### 83. Two measured directions · Spectral failure
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.compression_determinant`](../References/Interfaces/DualPrimal.lean#L20386) | **Eliminate a complex vector.** det(λI−T) = 0<br>Write the real and imaginary equations separately and cancel a nonzero component. |
+| 2 | [`DualPrimal.compression_spectral_block`](../References/Interfaces/DualPrimal.lean#L20401) | **Recover the two real equations.** λ = (X+iY)/(t+2)<br>The projected system has the characteristic equations of a real two-dimensional block. |
+| 3 | [`DualPrimal.compression_spectral_left`](../References/Interfaces/DualPrimal.lean#L20435) | **Choose a nonzero real part.** u ≠ 0<br>Use the real and imaginary parts to specify a plane, extending a line if the two vectors are dependent. |
+| 4 | [`DualPrimal.compression_spectral`](../References/Interfaces/DualPrimal.lean#L20468) | **Remove the choice of phase.** (u,v) ≠ (0,0)<br>A nonzero imaginary part suffices after exchanging the two vectors and reversing the imaginary sign. |
+| 5 | [`DualPrimal.measured_spectral_threshold`](../References/Interfaces/DualPrimal.lean#L20634) | **Compare two failure modes.** min{q₁(2t+2)²,(q₁+q₂)(2t+4)}<br>One axis gives a negative real crossing. Two axes realize the complex crossing. |
+
+### 84. Changing reactions · Uniform stability
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.uniform_step_compress`](../References/Interfaces/DualPrimal.lean#L20809) | **Compress each exchange.** B = ∑ᵢ ‖Aeᵢ‖² or larger<br>A complete orthonormal measurement basis gives an upper budget for each planar compression. |
+| 2 | [`DualPrimal.uniform_step_upper`](../References/Interfaces/DualPrimal.lean#L20834) | **Return to the original space.** ‖Tx‖ ≤ L ‖x‖<br>Transfer the planar norm estimate back to the original input and output. |
+| 3 | [`DualPrimal.uniform_exchange_envelope`](../References/Interfaces/DualPrimal.lean#L20880) | **Multiply the bounds.** ‖xₘ‖ ≤ Lᵐ ‖x₀‖<br>The witness plane may change at every step. The norm bound is independent of that plane. |
+| 4 | [`DualPrimal.uniform_exchange_sharp`](../References/Interfaces/DualPrimal.lean#L20908) | **Attain the product bound.** sup ‖xₘ‖/‖x₀‖ = Lᵐ<br>One fixed pair of measured directions suffices for a maximizing sequence in any finite dimension at least two. |
+| 5 | [`DualPrimal.uniform_exchange_decay_iff`](../References/Interfaces/DualPrimal.lean#L20924) | **Characterize uniform decay.** B < 4(t+1)<br>A constant prefactor in an exponential estimate cannot restore decay once the two-step cycle is affordable. |
+
+### 85. Probe energies · A unique crossing
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.allocation_first_trial`](../References/Interfaces/DualPrimal.lean#L21193) | **Compare the weakest two probes.** k < ℓ<br>One test loses energy at a time. The smallest two attenuation divisors determine the first competing branch. |
+| 2 | [`DualPrimal.allocation_secant`](../References/Interfaces/DualPrimal.lean#L21234) | **Bound the slope of the difference.** 5 ≤ ΔD/Δτ ≤ 16<br>Between any two distinct ratios from three quarters to one, test each minimizing direction at the other ratio. |
+| 3 | [`DualPrimal.allocation_strict`](../References/Interfaces/DualPrimal.lean#L21254) | **Exclude a second crossing.** D is strictly increasing<br>The lower secant bound fixes the sign of every increment. |
+| 4 | [`DualPrimal.allocation_crossing`](../References/Interfaces/DualPrimal.lean#L21319) | **Locate the optimum.** τ f(ℓ/τ) = f(kτ)<br>Continuity and opposite endpoint signs give a unique crossing in the interior. |
+
+### 86. Probe energies · Rigidity of an optimum
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.allocation_normal`](../References/Interfaces/DualPrimal.lean#L21544) | **Isolate a single column.** x ⟂ span{wᵢ : i ≠ z}<br>With as many probes as dimensions there is a unit normal to the span of all but one column. |
+| 2 | [`DualPrimal.allocation_plane`](../References/Interfaces/DualPrimal.lean#L21565) | **Construct a second direction.** x ⟂ y<br>Replace the first selected column by its normal before isolating the second column. This also works with dependent probes. |
+| 3 | [`DualPrimal.allocation_test_gain`](../References/Interfaces/DualPrimal.lean#L21635) | **Test the proposed floor.** F ≤ P(r) ‖w_z‖²/k_z + r² ‖w_m‖²<br>An admissible planar reaction bounds the margin. Equality forces the first probe to be orthogonal to all others. |
+| 4 | [`DualPrimal.allocation_rigidity`](../References/Interfaces/DualPrimal.lean#L21711) | **Recover the Gram matrix.** ⟨wᵢ,wⱼ⟩ = 0 for i ≠ j<br>Once the retained energies are fixed, apply the equality condition to each of the remaining columns. |
+
+### 87. Probe energies · Attainment and comparison
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.allocation_tail_price`](../References/Interfaces/DualPrimal.lean#L21082) | **Price the remaining columns.** 4N ≤ k,  cᵢ ≤ 5N<br>The minimizing planar parameter bounds the price paid by the columns other than the first. |
+| 2 | [`DualPrimal.allocation_polar_frontier`](../References/Interfaces/DualPrimal.lean#L21112) | **Use a spectral constraint.** x ≥ τv<br>The prescribed spectral margin forces a minimum retained energy in the first column. The remaining energy bounds the one-step margin. |
+| 3 | [`DualPrimal.allocation_comparison`](../References/Interfaces/DualPrimal.lean#L21737) | **Allow arbitrary probe directions.** F ≤ v f(kτ)<br>At the crossing the comparison requires no spectral constraint. Further along the curve it applies to designs meeting the specified spectral margin. |
+| 4 | [`DualPrimal.allocation_optimal`](../References/Interfaces/DualPrimal.lean#L21794) | **Match the upper bound.** S = 36τv<br>The orthogonal design attains both thresholds. Equality in the contraction comparison fixes the whole Gram matrix. |
+
+### 88. Probe energies · Strict curvature
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.allocation_strict_trial`](../References/Interfaces/DualPrimal.lean#L21863) | **Separate two stationary roots.** τ ≠ σ<br>An optimizing parameter at one ratio gives a strict upper estimate at any other ratio. |
+| 2 | [`DualPrimal.allocation_strict_support`](../References/Interfaces/DualPrimal.lean#L21886) | **Support the curve.** S = 36u<br>With the retained energy as coordinate, the estimate is linear and touches the curve at a single point. |
+| 3 | [`DualPrimal.allocation_concavity`](../References/Interfaces/DualPrimal.lean#L21912) | **Compare with a chord.** F(S) > chord(S)<br>Apply the two strict support inequalities at the middle of three ordered spectral margins. |
+
 ## Root modules
 
 The combined export has 24 modules with no incoming reference from a different project module. Both declaration types and proof bodies count. Imports alone do not create an edge. For example, `DDM.Maximum` imports `DDM.Poisson`, but its exported declarations do not refer to any declaration in that module.
@@ -780,7 +870,7 @@ A root may use Mathlib, Lean primitives and earlier results within the same file
 | `ReactionForms` | Positive forms for reaction measurements | [`DDM.Probes.Pos.cauchy`](../Supplements/Probes/ReactionForms.lean#L56) | 15 | 37 |
 | `HybridNewton` | Local nonlinear corrections | [`DDM.HybridNewton.correction`](../Supplements/SolverBridge/HybridNewton.lean#L29) | 8 | 0 |
 | `Ref.WeightedRows` | Positive comparison weights | [`WeightedRows.scaling`](../References/WeightedRows.lean#L38) | 4 | 5 |
-| `Ref.DualPrimal` | BDDC weights and primal coupling | [`DualPrimal.spectral_obstruction`](../References/Interfaces/DualPrimal.lean#L2934) | 1266 | 0 |
+| `Ref.DualPrimal` | BDDC weights and primal coupling | [`DualPrimal.spectral_obstruction`](../References/Interfaces/DualPrimal.lean#L2934) | 1383 | 0 |
 | `Ref.ColumnCut` | Optimal cuts on nonlinear grids | [`ColumnCut.grounded_cut`](../References/Columns/ColumnCut.lean#L443) | 71 | 0 |
 | `Ref.OptimalCut` | Optimal cut for a pair of parallel updates | [`OptimalCut.optimal`](../References/OptimalCut.lean#L212) | 23 | 0 |
 | `Ref.TwoPass` | Parallel interface products | [`TwoPass.radius`](../References/TwoPass.lean#L56) | 8 | 1 |
