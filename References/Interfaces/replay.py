@@ -22,7 +22,7 @@ def inventory(code, graph):
             name = prefix + text.split()[1]
             named[name] = line
     records = {r["declaration"]: r for r in csv.DictReader(io.StringIO(graph))}
-    assert len(named) == 1383 and named.keys() <= records.keys()
+    assert len(named) == 1445 and named.keys() <= records.keys()
     edges = {k: set(records[k]["body_inputs"].split()) & named.keys() for k in named}
     for target, required in {
         "reference_curvature_sharp": ("reference_curvature_spectrum","reference_curvature_ray"),
@@ -186,6 +186,23 @@ def inventory(code, graph):
         "allocation_rigidity": ("allocation_test_gain",),
         "allocation_comparison": ("allocation_polar_endpoint", "allocation_polar_frontier", "allocation_test_spectral", "allocation_rigidity",),
         "allocation_optimal": ("allocation_frame_sum", "allocation_frame_floors", "allocation_comparison",),
+        "switch_columns": ("switch_diagonal",),
+        "switch_weighted_window": ("switch_periodic", "spectral_critical",),
+        "switch_projected": ("switch_first_row", "switch_second_row", "switch_combine", "switch_columns", "switch_angle",),
+        "switch_stability_iff": ("switch_geometric", "switch_flip",),
+        "switch_dimensional_step": ("switch_projected", "switch_two_planes", "switch_axis_energy",),
+        "switch_dimensional_iff": ("switch_dimensional_flip", "switch_dimensional_bound",),
+        "schedule_attained": ("uniform_exchange_attained", "schedule_transport",),
+        "schedule_saddle": ("schedule_support",),
+        "schedule_sharp": ("schedule_attained",),
+        "schedule_minimax": ("schedule_envelope",),
+        "redundant_thresholds": ("redundant_diagonal", "measured_gain_threshold", "measured_spectral_threshold",),
+        "redundant_suboptimal": ("redundant_thresholds", "redundant_strict", "redundant_longest",),
+        "reflection_gap": ("spectral_critical", "reflection_obstruction",),
+        "reflection_obstruction": ("reflection_budget", "reflection_cycle",),
+        "drift_product": ("drift_compare", "drift_step",),
+        "drift_step": ("switch_dimensional_step",),
+        "schedule_penalty": ("schedule_quadratic", "schedule_support", "schedule_penalty_bound",),
         "spectral_relaxation": ("spectral_critical",),
         "spectral_critical": ("spectral_budget", "spectral_rotation", "spectral_flip"),
         "spectral_budget": ("spectral_crossing", "scaled_lower", "polar_work"),

@@ -21944,6 +21944,1288 @@ theorem allocation_tradeoff [Nonempty ι] (hN : 1 ≤ N)
 
 end AllocationOrder
 
+/-! ## Unequal column weights under arbitrary switching -/
+
+section WeightedSwitching
+
+/-- A planar exchange with nonnegative reaction work. The weight g applies
+to the second measured column. No matrix is shared across exchanges. -/
+def weightedExchange (t g B x y X Y : ℝ) : Prop :=
+  ∃ a b c d : ℝ,
+    (∀ u v : ℝ, a*u^2 + (b+c)*u*v + d*v^2 ≤ u^2+v^2) ∧
+    a^2+c^2+g*(b^2+d^2) ≤ B ∧
+    (t+2)*X = (t+a)*x+b*y ∧
+    (t+2)*Y = c*x+(t+d)*y
+
+def switchEnergy (t x y : ℝ) : ℝ := (t+2)*(2*t+1)*x^2+y^2
+
+def switchFactor (t B : ℝ) : ℝ := 1-((2*t+2)^2-B)/((2*t+1)*(t+2)^3)
+
+theorem switch_diagonal {t a : ℝ} (ht : 0 ≤ t) (ha : a ≤ 1)
+    (hs : a^2 ≤ (2*t+2)^2) :
+    (2*t+2)^2-a^2 ≤ (2*t+1)*((t+2)^2-(t+a)^2) := by
+  have hm : 0 ≤ 2*t+2+a := by
+    have h : -a ≤ 2*t+2 := le_of_sq_le_sq (by rwa [neg_sq]) (by positivity)
+    linarith
+  linarith only [mul_nonneg (mul_nonneg ht (sub_nonneg.mpr ha)) hm]
+
+theorem switch_columns {t g B a b c d : ℝ} (ht : 0 ≤ t)
+    (hg : ((t+2)*(2*t+1))^2 ≤ g) (hB : B ≤ (2*t+2)^2)
+    (ha : a ≤ 1) (hc : a^2+c^2+g*(b^2+d^2) ≤ B) :
+    (2*t+1)*((t+2)^2-((t+a)^2+(t+2)*((t+2)*(2*t+1))*b^2)) ≥
+      ((2*t+2)^2-B)+c^2 ∧ d^2 ≤ 1 := by
+  have hg0 := le_trans (sq_nonneg _) hg
+  have h₁ := mul_nonneg hg0 (sq_nonneg b)
+  have h₂ := mul_nonneg hg0 (sq_nonneg d)
+  have h₃ : a^2 ≤ (2*t+2)^2 := by linarith only [h₁,h₂,hB,hc,sq_nonneg c]
+  constructor
+  · linarith only [switch_diagonal ht ha h₃, hc, h₂,
+      mul_le_mul_of_nonneg_right hg (sq_nonneg b)]
+  have h₄ : (2*t+2)^2 ≤ g := by
+    apply le_trans _ hg
+    exact pow_le_pow_left₀ (by positivity) (by nlinarith) 2
+  have hd : d^2 ≤ 1 := by
+    apply le_of_mul_le_mul_left _ (show 0 < g from lt_of_lt_of_le (by positivity) h₄)
+    linarith only [h₄,hB,hc,h₁,sq_nonneg a,sq_nonneg c]
+  exact hd
+
+theorem switch_angle {t d u : ℝ} (ht : 0 ≤ t) (hd : d^2 ≤ 1) (hu : u^2 ≤ 1) :
+    (t*u+d)^2 ≤ (t+1)^2 := by
+  have hud : u*d ≤ 1 := by linarith only [hd, hu, sq_nonneg (u-d)]
+  linarith only [mul_le_mul_of_nonneg_left hu (sq_nonneg t), hd, mul_le_mul_of_nonneg_left hud ht]
+
+theorem switch_first_row (f b s L x y : ℝ) :
+    L*s*(f*x+b*y)^2 ≤ (f^2+L*s*b^2)*(L*s*x^2+y^2) := by
+  linarith only [sq_nonneg (L*s*b*x-f*y)]
+
+theorem switch_second_row {t d : ℝ} (ht : 0 ≤ t)
+    (hd : d^2 ≤ (t+1)^2) (c x y : ℝ) :
+    (c*x+d*y)^2 ≤ (t+2)*c^2*x^2+(t+2)*(t+1)*y^2 := by
+  apply le_of_mul_le_mul_left _ (show 0 < t+1 by positivity)
+  linarith only [sq_nonneg ((t+1)*c*x-d*y),
+    mul_le_mul_of_nonneg_right hd (show 0 ≤ (t+2)*y^2 by positivity)]
+
+theorem switch_combine {k L H C X Y x y D : ℝ}
+    (hk : 0 ≤ k) (hL : 1 ≤ L) (hC : 0 ≤ C) (hD : 0 ≤ D)
+    (h : D+C ≤ k*(L^2-H))
+    (hX : L*(L*k)*(L*X)^2 ≤ H*(L*(L*k)*x^2+y^2))
+    (hY : (L*Y)^2 ≤ L*C*x^2+L*(L-1)*y^2) :
+    k*L^3*(L*k*X^2+Y^2) ≤ (k*L^3-D)*(L*k*x^2+y^2) := by
+  have hp : 0 ≤ L := by linarith
+  linarith only [mul_le_mul_of_nonneg_left hX hk,
+    mul_le_mul_of_nonneg_left hY (mul_nonneg hk hp),
+    mul_le_mul_of_nonneg_right h (show 0 ≤ L*(L*k)*x^2+y^2 by positivity),
+    mul_nonneg hC (sq_nonneg y),
+    mul_nonneg (sub_nonneg.mpr hL) (show 0 ≤ D*L*k*x^2 by positivity)]
+
+theorem switch_projected {t g B x y X Y a b c d u : ℝ} (ht : 0 ≤ t)
+    (hg : ((t+2)*(2*t+1))^2 ≤ g) (hB : B ≤ (2*t+2)^2)
+    (hw : a ≤ 1) (hc : a^2+c^2+g*(b^2+d^2) ≤ B) (hu0 : u^2 ≤ 1)
+    (hx : (t+2)*X = (t+a)*x+b*y) (hy : (t+2)*Y = c*x+(t*u+d)*y) :
+    switchEnergy t X Y ≤ switchFactor t B * switchEnergy t x y := by
+  obtain ⟨hu,hd⟩ := switch_columns ht hg hB hw hc
+  have hx' := switch_first_row (t+a) b ((t+2)*(2*t+1)) (t+2) x y
+  rw [← hx] at hx'
+  have hy' := switch_second_row ht (switch_angle ht hd hu0) c x y
+  rw [← hy, show t+1 = t+2-1 by ring] at hy'
+  have e := switch_combine (by positivity) (by linarith) (sq_nonneg c)
+    (sub_nonneg.mpr hB) hu hx' hy'
+  unfold switchFactor switchEnergy
+  have hp : 0 < (2*t+1)*(t+2)^3 := by positivity
+  rw [show 1 - ((2*t+2)^2-B)/((2*t+1)*(t+2)^3) =
+    ((2*t+1)*(t+2)^3-((2*t+2)^2-B))/((2*t+1)*(t+2)^3) by field_simp]
+  rw [div_mul_eq_mul_div, le_div_iff₀ hp]
+  linarith only [e]
+
+theorem switch_contraction {t g B x y X Y : ℝ} (ht : 0 ≤ t)
+    (hg : ((t+2)*(2*t+1))^2 ≤ g) (hB : B ≤ (2*t+2)^2)
+    (hs : weightedExchange t g B x y X Y) :
+    switchEnergy t X Y ≤ switchFactor t B * switchEnergy t x y := by
+  obtain ⟨a,b,c,d,hw,hc,hx,hy⟩ := hs
+  exact switch_projected ht hg hB (by simpa using hw 1 0) hc
+    (by norm_num : (1:ℝ)^2 ≤ 1) hx (by simpa using hy)
+
+theorem switch_factor_nonneg {t B : ℝ} (ht : 0 ≤ t) (hB : 0 ≤ B) :
+    0 ≤ switchFactor t B := by
+  unfold switchFactor
+  apply sub_nonneg.mpr
+  rw [div_le_iff₀ (by positivity : 0 < (2*t+1)*(t+2)^3)]
+  linarith only [hB, ht, sq_nonneg t, pow_nonneg ht 3, pow_nonneg ht 4]
+
+theorem switch_factor_lt {t B : ℝ} (ht : 0 ≤ t) (hB : B < (2*t+2)^2) :
+    switchFactor t B < 1 := by
+  exact sub_lt_self _ (div_pos (sub_pos.mpr hB) (by positivity))
+
+/-- Only the two state coordinates persist. The admissible reaction may
+depend on the state and on the exchange number. -/
+def switchOrbit (t g B : ℝ) (x y : ℕ → ℝ) : Prop :=
+  ∀ j : ℕ, weightedExchange t g B (x j) (y j) (x (j+1)) (y (j+1))
+
+theorem switch_energy_product {t g B : ℝ} (ht : 0 ≤ t) (hB : 0 ≤ B)
+    (hg : ((t+2)*(2*t+1))^2 ≤ g) (hcap : B ≤ (2*t+2)^2)
+    {x y : ℕ → ℝ} (h : switchOrbit t g B x y) (n : ℕ) :
+    switchEnergy t (x n) (y n) ≤ switchFactor t B ^ n * switchEnergy t (x 0) (y 0) := by
+  induction n with
+  | zero => simp
+  | succ j ih =>
+    rw [pow_succ',mul_assoc]
+    exact le_trans (switch_contraction ht hg hcap (h j))
+      (mul_le_mul_of_nonneg_left ih (switch_factor_nonneg ht hB))
+
+theorem switch_geometric {t g B : ℝ} (ht : 0 ≤ t) (hB : 0 ≤ B)
+    (hg : ((t+2)*(2*t+1))^2 ≤ g) (hcap : B ≤ (2*t+2)^2)
+    {x y : ℕ → ℝ} (h : switchOrbit t g B x y) (n : ℕ) :
+    (x n)^2+(y n)^2 ≤ (t+2)*(2*t+1)*switchFactor t B ^ n*((x 0)^2+(y 0)^2) := by
+  have hs : 0 ≤ (t+2)*(2*t+1)-1 := by nlinarith
+  have hq := pow_nonneg (switch_factor_nonneg ht hB) n
+  have p := switch_energy_product ht hB hg hcap h n
+  unfold switchEnergy at p
+  linarith only [p,mul_nonneg hs (sq_nonneg (x n)),
+    mul_nonneg hq (mul_nonneg hs (sq_nonneg (y 0)))]
+
+theorem switch_flip {t g B : ℝ} (ht : 0 ≤ t) (hB : (2*t+2)^2 ≤ B) :
+    switchOrbit t g B (fun j => (-1)^j) (fun _ => 0) := by
+  intro j
+  refine ⟨-(2*t+2),0,0,0,?_,?_,?_,?_⟩
+  · intro u v
+    linarith only [sq_nonneg u,sq_nonneg v,mul_nonneg ht (sq_nonneg u)]
+  · linarith only [hB]
+  · dsimp only
+    rw [pow_succ]
+    ring
+  · ring
+
+/-- Exact budget threshold in the indicated range of second-column weights.
+The geometric rate and the sufficient bound on g are not claimed optimal. -/
+theorem switch_stability_iff {t g B : ℝ} (ht : 0 ≤ t) (hB : 0 ≤ B)
+    (hg : ((t+2)*(2*t+1))^2 ≤ g) :
+    (∃ K q : ℝ, 0 < K ∧ 0 ≤ q ∧ q < 1 ∧
+     ∀ x y : ℕ → ℝ, switchOrbit t g B x y → ∀ n : ℕ,
+       (x n)^2+(y n)^2 ≤ K*q^n*((x 0)^2+(y 0)^2)) ↔ B < (2*t+2)^2 := by
+  constructor
+  · rintro ⟨K,q,_,hq,hq',h⟩
+    by_contra! hc
+    have hlim := (tendsto_pow_atTop_nhds_zero_of_norm_lt_one
+      (show ‖q‖ < 1 by rw [Real.norm_eq_abs,abs_of_nonneg hq];exact hq')).const_mul K
+    rw [mul_zero] at hlim
+    obtain ⟨n,hn⟩ := (hlim.eventually
+      (gt_mem_nhds (show (0 : ℝ) < 1 by norm_num))).exists
+    have he := h _ _ (switch_flip ht hc) n
+    have hsq : ((-1 : ℝ)^n)^2 = 1 := by rw [← pow_mul, mul_comm, pow_mul]; norm_num
+    simp only [hsq, pow_zero, zero_pow (by decide : 2 ≠ 0), add_zero, one_pow, mul_one] at he
+    exact (not_lt.mpr he) hn
+  · intro hc
+    exact ⟨(t+2)*(2*t+1),switchFactor t B,by positivity,switch_factor_nonneg ht hB,
+      switch_factor_lt ht hc,fun _ _ h => switch_geometric ht hB hg hc.le h⟩
+
+theorem switch_transient {g : ℝ} :
+    weightedExchange 2 g 25 1 0 (-1/4) 1 ∧
+    (-1/4 : ℝ)^2+1^2 = 17/16 ∧ switchFactor 2 25 = 309/320 := by
+  refine ⟨⟨-3,0,4,0,?_,?_,?_,?_⟩,?_,?_⟩
+  · intro u v
+    linarith only [sq_nonneg (2*u-v)]
+  all_goals norm_num [switchFactor]
+
+theorem switch_weighted_pair {t g B b : ℝ} (hg : 1 ≤ g) (hb : 0 ≤ b)
+    (he : b*(2+b)=2*t) (hB : b^2+g*(2+b)^2 ≤ B) :
+    weightedExchange t g B (2+b) b b (2+b) ∧ weightedExchange t g B b (2+b) (2+b) b := by
+  constructor
+  · refine ⟨0,-b,2+b,0,?_,?_,?_,?_⟩
+    · intro u v
+      linarith only [sq_nonneg (u-v)]
+    · linarith only [hB, mul_nonneg (sub_nonneg.mpr hg) (show 0 ≤ 4+4*b by positivity)]
+    all_goals linarith only [he]
+  · refine ⟨0,2+b,-b,0,?_,?_,?_,?_⟩
+    · intro u v
+      linarith only [sq_nonneg (u-v)]
+    · linarith only [hB]
+    all_goals linarith only [he]
+
+theorem switch_periodic {t g B b : ℝ} (hg : 1 ≤ g) (hb : 0 ≤ b)
+    (he : b*(2+b)=2*t) (hB : b^2+g*(2+b)^2 ≤ B) :
+    ∃ x y : ℕ → ℝ, switchOrbit t g B x y ∧
+      ∀ n : ℕ, (x n)^2+(y n)^2 = (2+b)^2+b^2 := by
+  obtain ⟨h₁,h₂⟩ := switch_weighted_pair hg hb he hB
+  refine ⟨fun n => if n%2=0 then 2+b else b, fun n => if n%2=0 then b else 2+b, ?_, ?_⟩
+  · intro n
+    by_cases hn : n%2=0
+    · simpa only [ite_eq_left hn,ite_eq_right (show ¬ (n+1)%2=0 by omega)] using h₁
+    · simpa only [ite_eq_right hn,ite_eq_left (show (n+1)%2=0 by omega)] using h₂
+  · intro n
+    dsimp only
+    split <;> ring
+
+theorem switch_weighted_window :
+    (¬ spectralFailure 2 2 23) ∧
+    ∃ x y : ℕ → ℝ, switchOrbit 2 2 23 x y ∧ ∀ n : ℕ, (x n)^2+(y n)^2 = 12 := by
+  constructor
+  · rw [spectral_critical (by norm_num : (1:ℝ) ≤ 2) (by norm_num : (0:ℝ) ≤ 2)]
+    norm_num
+  obtain ⟨b,hb,he⟩ := gain_endpoint (by norm_num : (0:ℝ) ≤ 2)
+  have hub : b ≤ 5/4 := by nlinarith
+  have hc : b^2+2*(2+b)^2 ≤ 23 := by linarith
+  obtain ⟨x,y,h,H⟩ := switch_periodic (by norm_num : (1:ℝ) ≤ 2) hb he hc
+  exact ⟨x,y,h,fun n => by rw [H]; linarith⟩
+
+section DirectionalSwitch
+open scoped RealInnerProductSpace
+open LinearMap Module
+set_option maxHeartbeats 1200000
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t g B : ℝ}
+
+def angularEnergy (t : ℝ) (z u : E) : ℝ :=
+  ‖u‖^2 + ((t+2)*(2*t+1)-1)*⟪z,u⟫^2
+
+def measuredExchange (e : OrthonormalBasis ι ℝ E) (q : ι → ℝ)
+    (t B : ℝ) (u v : E) : Prop :=
+  ∃ A : E →ₗ[ℝ] E, (∀ z, ⟪z,A z⟫ ≤ ‖z‖^2) ∧
+    (∑ i, q i * ‖A (e i)‖^2) ≤ B ∧ (t+2) • v = t • u + A u
+
+theorem switch_two_planes (A : E →ₗ[ℝ] E) (hj : q j = 1)
+    (hg : 1 ≤ g) (hweights : ∀ i, i ≠ j → g ≤ q i)
+    {v w : E} (hv : ‖v‖ = 1) (hw : ‖w‖ = 1)
+    (hjv : ⟪e j,v⟫ = 0) (hjw : ⟪e j,w⟫ = 0) :
+    ⟪e j,A (e j)⟫^2+⟪w,A (e j)⟫^2+g*(⟪e j,A v⟫^2+⟪w,A v⟫^2)
+      ≤ ∑ i, q i * ‖A (e i)‖^2 := by
+  have hx := e.orthonormal.norm_eq_one j
+  have h := compression_row e j q g (by rw [hj];norm_num) (hj.symm ▸ hg)
+    hweights hx hv hjv hjv
+  have hz := add_le_add (h (adjoint A (e j))) (h (adjoint A w))
+  simp only [adjoint_inner_left,hj,one_mul] at hz
+  rw [← Finset.sum_add_distrib] at hz
+  have h' := hz.trans (show _ ≤ ∑ i, q i * ‖A (e i)‖^2 from by
+    refine Finset.sum_le_sum fun i _ => ?_
+    have hi : 0 ≤ q i := by
+      by_cases hij : i = j
+      · rw [hij,hj];norm_num
+      · exact le_trans zero_le_one (hg.trans (hweights i hij))
+    rw [← mul_add, real_inner_comm (A (e i)) (e j), real_inner_comm (A (e i)) w]
+    exact mul_le_mul_of_nonneg_left (compression_bessel hx hw hjw _) hi)
+  linarith only [h']
+
+omit [FiniteDimensional ℝ E] in
+theorem switch_axis_energy {z v : E} (hz : ‖z‖ = 1) (hv : ‖v‖ = 1)
+    (hzv : ⟪z,v⟫ = 0) (t x y : ℝ) :
+    angularEnergy t z (x • z + y • v) = switchEnergy t x y := by
+  unfold angularEnergy switchEnergy
+  rw [compression_pythagoras hz hv hzv, inner_add_right, real_inner_smul_right,
+    real_inner_smul_right, hzv, real_inner_self_eq_norm_sq,hz]
+  ring
+
+theorem switch_dimensional_step (hn : 2 ≤ finrank ℝ E)
+    (ht : 0 ≤ t) (hg : ((t+2)*(2*t+1))^2 ≤ g) (hcap : B ≤ (2*t+2)^2)
+    (hj : q j = 1) (hweights : ∀ i, i ≠ j → g ≤ q i)
+    {u U : E} (step : measuredExchange e q t B u U) :
+    angularEnergy t (e j) U ≤ switchFactor t B * angularEnergy t (e j) u := by
+  obtain ⟨A,hwork,hcost,hstep⟩ := step
+  have hz := e.orthonormal.norm_eq_one j
+  obtain ⟨v,hv,hjv,x,y,rfl⟩ := compression_extend hn hz u
+  obtain ⟨w,hw,hjw,X,Y,rfl⟩ := compression_extend hn hz U
+  have h1 : 1 ≤ g := le_trans (one_le_pow₀ (by nlinarith)) hg
+  have hc := (switch_two_planes A hj h1 hweights hv hw hjv hjw).trans hcost
+  have hu : ⟪w,v⟫^2 ≤ 1 := by
+    have hh := compression_bessel hz hv hjv w
+    rw [hw,one_pow] at hh
+    linarith only [hh,sq_nonneg ⟪w,e j⟫]
+  have ha := hwork (e j)
+  rw [hz,one_pow] at ha
+  rw [switch_axis_energy hz hw hjw,switch_axis_energy hz hv hjv]
+  apply switch_projected ht hg hcap ha hc hu
+  · have h := congrArg (fun z : E => ⟪e j,z⟫) hstep
+    simp only [map_add,map_smul,inner_add_right,real_inner_smul_right,real_inner_self_eq_norm_sq,
+      hz,hjv,hjw] at h
+    linarith only [h]
+  · have h := congrArg (fun z : E => ⟪w,z⟫) hstep
+    have hwj : ⟪w,e j⟫ = 0 := (real_inner_comm _ _).trans hjw
+    simp only [map_add,map_smul,inner_add_right,real_inner_smul_right,real_inner_self_eq_norm_sq,
+      hw,hwj] at h
+    linarith only [h]
+
+omit [FiniteDimensional ℝ E] in
+theorem switch_axes_comparison {z : E} (hz : ‖z‖ = 1) (ht : 0 ≤ t) (u : E) :
+    ‖u‖^2 ≤ angularEnergy t z u ∧ angularEnergy t z u ≤ (t+2)*(2*t+1)*‖u‖^2 := by
+  have hs : 0 ≤ (t+2)*(2*t+1)-1 := by nlinarith
+  have h := norm_inner_le_norm (𝕜 := ℝ) z u
+  rw [Real.norm_eq_abs,hz,one_mul] at h
+  have hh := pow_le_pow_left₀ (abs_nonneg _) h 2
+  rw [sq_abs] at hh
+  unfold angularEnergy
+  exact ⟨le_add_of_nonneg_right (mul_nonneg hs (sq_nonneg _)),
+    by linarith only [mul_le_mul_of_nonneg_left hh hs]⟩
+
+theorem switch_dimensional_bound (hn : 2 ≤ finrank ℝ E)
+    (ht : 0 ≤ t) (hg : ((t+2)*(2*t+1))^2 ≤ g) (hb : 0 ≤ B) (hcap : B ≤ (2*t+2)^2)
+    (hj : q j = 1) (hweights : ∀ i, i ≠ j → g ≤ q i)
+    (u : ℕ → E) (steps : ∀ i, measuredExchange e q t B (u i) (u (i+1))) (n : ℕ) :
+    ‖u n‖^2 ≤ (t+2)*(2*t+1)*switchFactor t B ^ n*‖u 0‖^2 := by
+  have hnn := switch_factor_nonneg ht hb
+  have he : angularEnergy t (e j) (u n) ≤
+      switchFactor t B ^ n * angularEnergy t (e j) (u 0) := by
+    induction n with
+    | zero => simp
+    | succ i ih =>
+      rw [pow_succ',mul_assoc]
+      exact le_trans (switch_dimensional_step hn ht hg hcap hj hweights (steps i))
+        (mul_le_mul_of_nonneg_left ih hnn)
+  have h := switch_axes_comparison (e.orthonormal.norm_eq_one j) ht
+  exact le_trans ((h (u n)).1.trans he)
+    ((mul_le_mul_of_nonneg_left (h (u 0)).2 (pow_nonneg hnn n)).trans (by apply le_of_eq;ring))
+
+omit [FiniteDimensional ℝ E] in
+theorem switch_dimensional_flip (ht : 0 ≤ t) (hb : (2*t+2)^2 ≤ B)
+    (hj : q j = 1) (e : OrthonormalBasis ι ℝ E) :
+    ∃ u : ℕ → E, (∀ n, measuredExchange e q t B (u n) (u (n+1))) ∧
+      ∀ n, ‖u n‖ = 1 := by
+  classical
+  have hz := e.orthonormal.norm_eq_one j
+  obtain ⟨A,hw,hc,he⟩ := compression_flip_axis hz ht
+  have hc' : (∑ i, q i * ‖A (e i)‖^2) ≤ B := by
+    rw [Finset.sum_eq_single j]
+    · simpa [hc,hj,hz] using hb
+    · intro i _ hi
+      rw [hc,e.orthonormal.inner_eq_zero hi.symm]
+      ring
+    · simp
+  refine ⟨fun n => (-1:ℝ)^n • e j, ?_, ?_⟩
+  · intro n
+    refine ⟨A,hw,hc',?_⟩
+    dsimp only
+    rw [map_smul, smul_comm t, ← smul_add, he,pow_succ,smul_smul,smul_smul]
+    congr 1
+    ring
+  · intro n
+    simp [norm_smul,hz]
+
+/-- The same exact stability threshold in every finite dimension at least two,
+when there is one light axis and all other weights meet the displayed floor. -/
+theorem switch_dimensional_iff (e : OrthonormalBasis ι ℝ E) (hn : 2 ≤ finrank ℝ E)
+    (ht : 0 ≤ t) (hb : 0 ≤ B) (hg : ((t+2)*(2*t+1))^2 ≤ g)
+    (hj : q j = 1) (hweights : ∀ i, i ≠ j → g ≤ q i) :
+    (∃ K r : ℝ, 0 < K ∧ 0 ≤ r ∧ r < 1 ∧
+      ∀ u : ℕ → E, (∀ i, measuredExchange e q t B (u i) (u (i+1))) →
+        ∀ n, ‖u n‖^2 ≤ K*r^n*‖u 0‖^2) ↔ B < (2*t+2)^2 := by
+  constructor
+  · rintro ⟨K,r,_,hr,hr',h⟩
+    by_contra! hc
+    obtain ⟨u,hu,hunit⟩ := switch_dimensional_flip ht hc hj e
+    have hlim := (tendsto_pow_atTop_nhds_zero_of_norm_lt_one
+      (show ‖r‖ < 1 by rw [Real.norm_eq_abs,abs_of_nonneg hr];exact hr')).const_mul K
+    rw [mul_zero] at hlim
+    obtain ⟨n,hn'⟩ := (hlim.eventually (gt_mem_nhds (show (0 : ℝ) < 1 by norm_num))).exists
+    have he := h u hu n
+    rw [hunit,hunit,one_pow,mul_one] at he
+    exact (not_lt.mpr he) hn'
+  · intro hc
+    exact ⟨(t+2)*(2*t+1),switchFactor t B,by positivity,switch_factor_nonneg ht hb,
+      switch_factor_lt ht hc, switch_dimensional_bound hn ht hg hb hc.le hj hweights⟩
+
+end DirectionalSwitch
+end WeightedSwitching
+
+/-! ## Minimax relaxation over time-dependent budgets -/
+
+section Schedule
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {B t w : ℝ} {u v : E}
+
+/-- The unweighted sum of squared column norms is independent of the input basis. -/
+theorem schedule_cost [FiniteDimensional ℝ E] (e f : OrthonormalBasis ι ℝ E)
+    (A : E →ₗ[ℝ] E) :
+    ∑ i, ‖A (f i)‖^2 = ∑ i, ‖A (e i)‖^2 := by
+  have hs (b : OrthonormalBasis ι ℝ E) :
+      ∑ i, ‖A (b i)‖^2 = ∑ j, ‖adjoint A (e j)‖^2 := by
+    calc
+      _ = ∑ i, ∑ j, ⟪e j,A (b i)⟫^2 := by
+        simp only [e.sum_sq_inner_right]
+      _ = ∑ j, ∑ i, ⟪adjoint A (e j),b i⟫^2 := by
+        simp only [adjoint_inner_left]
+        exact Finset.sum_comm
+      _ = _ := by simp only [b.sum_sq_inner_left]
+  exact (hs f).trans (hs e).symm
+
+/-- A common change of scale and orthogonal coordinates transports a feasible step. -/
+theorem schedule_transport [FiniteDimensional ℝ E]
+    (h : UniformStep e t B u v) (Q : E ≃ₗᵢ[ℝ] E) (c : ℝ) :
+    UniformStep e t B (Q (c • u)) (Q (c • v)) := by
+  obtain ⟨A,hw,hb,he⟩ := h
+  refine ⟨Q.toLinearEquiv.toLinearMap ∘ₗ A ∘ₗ Q.symm.toLinearEquiv.toLinearMap,?_,?_,?_⟩
+  · intro x
+    change ⟪x,Q (A (Q.symm x))⟫ ≤ ‖x‖^2
+    rw [← Q.symm.inner_map_map, Q.symm_apply_apply]
+    simpa only [Q.symm.norm_map] using hw (Q.symm x)
+  · change ∑ i, ‖Q (A (Q.symm (e i)))‖^2 ≤ B
+    simp only [Q.norm_map]
+    exact (schedule_cost e (e.map Q.symm) A).trans_le hb
+  · change (t+2) • Q (c • v) = t • Q (c • u) + Q (A (Q.symm (Q (c • u))))
+    rw [Q.symm_apply_apply, ← map_smul, ← map_smul, ← map_add, map_smul A,
+      smul_comm (t+2) c, smul_comm t c, ← smul_add, he]
+
+/-- The upper bound in terms of the relaxation weight, for ordinary norms. -/
+theorem schedule_upper [FiniteDimensional ℝ E] (hn : 2 ≤ finrank ℝ E)
+    (hb : 0 ≤ B) (hw : 0 < w) (hu : w ≤ 1/2)
+    (h : UniformStep e (1/w-2) B u v) : ‖v‖ ≤ exchangeGain B w * ‖u‖ := by
+  have ht : 0 ≤ 1/w-2 := sub_nonneg.mpr ((le_div_iff₀ hw).mpr (by linarith))
+  have he : w*(1/w-2+2)=1 := by rw [sub_add_cancel,mul_one_div_cancel hw.ne']
+  have hp := exchange_positive_gain hb hw hu
+  apply (sq_le_sq₀ (norm_nonneg v) (mul_nonneg hp (norm_nonneg u))).mp
+  rw [mul_pow, ← exchange_rescale ht hb hw he]
+  exact uniform_step_upper hn ht hb h
+
+/-- Every prescribed input, including zero, admits a maximizing discrepancy. -/
+theorem schedule_attained [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (hb : 0 ≤ B) (hw : 0 < w) (hu : w ≤ 1/2) (x : E) :
+    ∃ y : E, UniformStep e (1/w-2) B x y ∧ ‖y‖ = exchangeGain B w * ‖x‖ := by
+  have ht : 0 ≤ 1/w-2 := sub_nonneg.mpr ((le_div_iff₀ hw).mpr (by linarith))
+  have he : w*(1/w-2+2)=1 := by rw [sub_add_cancel,mul_one_div_cancel hw.ne']
+  obtain ⟨a,b,ha,h,heq⟩ := uniform_exchange_attained e hn ht hb 1
+  obtain ⟨z,haz,hzb⟩ := h
+  change b = z at hzb
+  subst z
+  rw [pow_one, exchange_rescale ht hb hw he, ← mul_pow] at heq
+  have hnrm : ‖b‖ = exchangeGain B w * ‖a‖ :=
+    (sq_eq_sq₀ (norm_nonneg b) (mul_nonneg (exchange_positive_gain hb hw hu)
+      (norm_nonneg a))).mp heq
+  let c := ‖x‖ / ‖a‖
+  have hc : 0 ≤ c := div_nonneg (norm_nonneg x) (norm_nonneg a)
+  have ha' : ‖a‖ ≠ 0 := by
+    intro hz
+    rw [hz] at ha
+    norm_num at ha
+  have hx : ‖c • a‖ = ‖x‖ := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hc, div_mul_cancel₀ _ ha']
+  let Q := (ℝ ∙ (c • a - x))ᗮ.reflection
+  have hQ : Q (c • a) = x := Submodule.reflection_sub hx
+  refine ⟨Q (c • b),hQ ▸ schedule_transport haz Q c,?_⟩
+  rw [Q.norm_map, norm_smul, hnrm, ← hx, norm_smul, mul_left_comm]
+
+/-- At the optimal shift the signed slope vanishes in the interior.
+At the endpoint its sign is the one needed for all smaller weights. -/
+theorem schedule_balance (hb : 1 < B) (ht : 0 ≤ t)
+    (he : exchangeChoice B * (t+2) = 1) {r : ℝ} (hr : r ≤ 1/2) :
+    0 ≤ (r-exchangeChoice B) *
+      (B+4*(Real.sqrt (4*t*(t+1)+B)/2-t)-2*t-4) := by
+  by_cases h : B+2*Real.sqrt B ≤ 4
+  · have hv : exchangeChoice B = 1/2 := ite_eq_left h
+    rw [hv] at he ⊢
+    have ht' : t = 0 := by linarith
+    rw [ht']
+    simp only [zero_add,mul_zero,zero_mul]
+    exact mul_nonneg_of_nonpos_of_nonpos (by linarith) (by linarith)
+  · let v := exchangeChoice B
+    let d := 2*Real.sqrt ((B-1)/(B+4))
+    let R := Real.sqrt (4*t*(t+1)+B)
+    obtain ⟨hv,_,hd,hs⟩ := exchange_interior hb (lt_of_not_ge h)
+    change v*(t+2) = 1 at he
+    have hR : R^2 = 4*t*(t+1)+B := Real.sq_sqrt (by nlinarith)
+    have hvR : v*R = d := by
+      have hv' : 0 < v := hv
+      have hR' : 0 ≤ R := Real.sqrt_nonneg _
+      apply (sq_eq_sq₀ (mul_nonneg hv'.le hR') (by unfold d; positivity)).mp
+      change 4-12*v+(B+8)*v^2=d^2 at hd
+      rw [mul_pow,hR,← hd]
+      linear_combination (4*t*v+4-4*v)*he
+    have hzero : B+4*(R/2-t)-2*t-4 = 0 := by
+      apply mul_left_cancel₀ (show v ≠ 0 from hv.ne')
+      change 6-(B+8)*v-2*d=0 at hs
+      linear_combination -hs + 2*hvR - 6*he
+    change 0 ≤ (r-v) * (B+4*(R/2-t)-2*t-4)
+    rw [hzero,mul_zero]
+
+/-- The maximizing pair at the optimal weight has an additional signed-angle property.
+It will certify a lower bound even if the weight is chosen after seeing the matrix. -/
+theorem schedule_plane (hb : 0 ≤ B) (ht : 0 ≤ t) (he : exchangeChoice B * (t+2) = 1) :
+    let G := exchangeGain B (exchangeChoice B)
+    ∃ x y : ℝ, 0 < x^2+y^2 ∧ Step t B x y (G*y) (G*x) ∧
+      ∀ r : ℝ, r ≤ 1/2 → 0 ≤ (r-exchangeChoice B) * (G*(x^2+y^2)-2*x*y) := by
+  intro G
+  have hG : exchangeTop t B/(t+2) = G := exchange_rescale ht hb (exchange_optimal hb).1 he
+  by_cases h : B ≤ 1
+  · have hs := exchange_low_witness ht hb h
+    rw [hG] at hs
+    refine ⟨1,1,by norm_num,hs,?_⟩
+    intro r hr
+    have hv : exchangeChoice B = 1/2 := ite_eq_left (by nlinarith [Real.sq_sqrt hb])
+    have hg : G < 1 := (exchange_optimal_gain hb).2
+    exact mul_nonneg_of_nonpos_of_nonpos (by linarith) (by linarith)
+  have hB := lt_of_not_ge h
+  let k := Real.sqrt (4*t*(t+1)+B)
+  let q := k/2-t
+  have hk : k^2 = 4*t*(t+1)+B := Real.sq_sqrt (by nlinarith)
+  have hu : 1 < 2*q := by
+    have hp : 0 ≤ k := Real.sqrt_nonneg _
+    unfold q
+    nlinarith
+  let z := Real.sqrt ((2*t+1)*(2*q-1))
+  have hz : z^2=(2*t+1)*(2*q-1) :=
+    Real.sq_sqrt (mul_nonneg (by linarith) (by linarith))
+  have hz' : 0 ≤ z := Real.sqrt_nonneg _
+  have hcost : B = 4*q^2+8*t*q-4*t := by unfold q; linarith only [hk]
+  have hm : (t+2)*G = t+2*q := by
+    rw [← hG,mul_div_cancel₀ _ (by linarith : t+2 ≠ 0),exchangeTop,ite_eq_right h]
+    unfold q k
+    ring
+  have hx : 0 < t+q+z := by linarith
+  refine ⟨t+q+z,t+1-q,add_pos_of_pos_of_nonneg (sq_pos_of_pos hx) (sq_nonneg _),?_,?_⟩
+  · refine ⟨1-q,0,q,z,?_,?_,?_,?_⟩
+    · intro x y
+      linarith only [mul_nonneg (by linarith : 0 ≤ q) (sq_nonneg (x-y))]
+    · linarith only [hz,hcost]
+    · rw [← mul_assoc,hm]
+      ring
+    · rw [← mul_assoc,hm]
+      linarith only [hz]
+  · intro r hr
+    have hsum : (t+q+z)^2+(t+1-q)^2=2*(t+q)*(t+q+z) := by linarith only [hz]
+    have hangle : (t+2)*(G*((t+q+z)^2+(t+1-q)^2)-2*(t+q+z)*(t+1-q)) =
+        (t+q+z)*(B+4*q-2*t-4) := by
+      rw [hsum]
+      linear_combination (2*(t+q)*(t+q+z))*hm - (t+q+z)*hcost
+    apply nonneg_of_mul_nonneg_left _ (by linarith : 0 < t+2)
+    rw [mul_comm _ (t+2),mul_left_comm,hangle,mul_left_comm]
+    exact mul_nonneg hx.le (schedule_balance hB ht he hr)
+
+/-- Lift and reorient the signed-angle certificate at the specified input. -/
+theorem schedule_support [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (hb : 0 ≤ B) (u : E) :
+    let w := exchangeChoice B
+    ∃ z : E, UniformStep e (1/w-2) B u z ∧ ‖z‖ = exchangeGain B w * ‖u‖ ∧
+      ∀ r : ℝ, r ≤ 1/2 → 0 ≤ (r-w)*(‖z‖^2-⟪z,u⟫) := by
+  intro w
+  let G := exchangeGain B w
+  have hG : 0 ≤ G := (exchange_optimal_gain hb).1
+  have hw : 0 < w := (exchange_optimal hb).1
+  have hu : w ≤ 1/2 := (exchange_optimal hb).2.1
+  have ht : 0 ≤ 1/w-2 := sub_nonneg.mpr ((le_div_iff₀ hw).mpr (by linarith))
+  have he : w*(1/w-2+2)=1 := by rw [sub_add_cancel,mul_one_div_cancel hw.ne']
+  obtain ⟨x,y,hp,hs,ha⟩ := schedule_plane hb ht he
+  obtain ⟨i,j,hij⟩ := uniform_axes e hn
+  let a := x • e i + y • e j
+  let b := (G*y) • e i + (G*x) • e j
+  have hi := e.orthonormal.norm_eq_one i
+  have hj := e.orthonormal.norm_eq_one j
+  have hij' := e.orthonormal.inner_eq_zero hij
+  have hji := e.orthonormal.inner_eq_zero (Ne.symm hij)
+  have hnorm : ‖a‖^2 = x^2+y^2 := compression_pythagoras hi hj hij' _ _
+  have hb2 : ‖b‖^2 = G^2*(x^2+y^2) := by
+    unfold b
+    rw [compression_pythagoras hi hj hij']
+    ring
+  have hba : ⟪b,a⟫ = G*(2*x*y) := by
+    unfold a b
+    simp only [inner_add_left,inner_add_right,real_inner_smul_left,real_inner_smul_right,
+      real_inner_self_eq_norm_sq,hi,hj,hij',hji]
+    ring
+  have hnorm' : ‖b‖ = G * ‖a‖ := by
+    apply (sq_eq_sq₀ (norm_nonneg b) (mul_nonneg hG (norm_nonneg a))).mp
+    rw [mul_pow,hnorm,hb2]
+  have ha' : ‖a‖ ≠ 0 := by
+    intro hz
+    rw [← hnorm,hz] at hp
+    norm_num at hp
+  let c := ‖u‖ / ‖a‖
+  have hc : 0 ≤ c := div_nonneg (norm_nonneg u) (norm_nonneg a)
+  have hx : ‖c • a‖ = ‖u‖ := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hc, div_mul_cancel₀ _ ha']
+  let Q := (ℝ ∙ (c • a - u))ᗮ.reflection
+  have hQ : Q (c • a) = u := Submodule.reflection_sub hx
+  have hl : UniformStep e (1/w-2) B a b := uniform_step_lift e hij hs
+  refine ⟨Q (c • b),hQ ▸ schedule_transport hl Q c,?_,?_⟩
+  · change ‖Q (c • b)‖ = G * ‖u‖
+    rw [Q.norm_map,norm_smul,hnorm',← hx,norm_smul,mul_left_comm]
+  · intro r hr
+    rw [← hQ, Q.norm_map,norm_smul,Real.norm_eq_abs,abs_of_nonneg hc,
+      Q.inner_map_map,real_inner_smul_left,real_inner_smul_right,mul_pow,hb2,hba]
+    have h := mul_nonneg (mul_nonneg (sq_nonneg c) hG) (ha r hr)
+    change 0 ≤ c^2*G*((r-w)*(G*(x^2+y^2)-2*x*y)) at h
+    linarith only [h]
+
+/-- One discrepancy certifies a quadratic penalty for every response after disclosure. -/
+theorem schedule_saddle [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (hb : 0 ≤ B) (u : E) :
+    ∃ A : E →ₗ[ℝ] E, (∀ a, ⟪a,A a⟫ ≤ ‖a‖^2) ∧ (∑ i, ‖A (e i)‖^2) ≤ B ∧
+      ∀ r : ℝ, 0 < r → r ≤ 1/2 → ∃ y : E,
+        (1/r-2+2) • y = (1/r-2) • u + A u ∧
+        ((exchangeGain B (exchangeChoice B))^2 + (r-exchangeChoice B)^2) * ‖u‖^2 ≤ ‖y‖^2 := by
+  let w := exchangeChoice B
+  have hw : 0 < w := (exchange_optimal hb).1
+  obtain ⟨z,⟨A,ha,hc,he⟩,hz,hs⟩ := schedule_support e hn hb u
+  refine ⟨A,ha,hc,?_⟩
+  intro r hr hr'
+  let y := u + (r/w) • (z-u)
+  change (1/w-2+2) • z = (1/w-2) • u + A u at he
+  have hau : A u = (1/w) • (z-u) + (2:ℝ) • u := by
+    rw [sub_add_cancel,sub_smul] at he
+    rw [← add_left_cancel_iff (a := (1/w) • u - (2:ℝ) • u),← he,smul_sub]
+    abel
+  refine ⟨y,?_,?_⟩
+  · unfold y
+    rw [sub_add_cancel,smul_add,smul_smul,show 1/r*(r/w)=1/w by field_simp,
+      sub_smul,hau]
+    abel
+  · have hpos : ‖z‖^2 ≤ ⟪z,y⟫ := by
+      unfold y
+      rw [inner_add_right,real_inner_smul_right,inner_sub_right,real_inner_self_eq_norm_sq]
+      field_simp
+      have h := hs r hr'
+      change 0 ≤ (r-w)*(‖z‖^2-⟪z,u⟫) at h
+      linarith only [h]
+    have hdist : ‖z‖^2 + ‖y-z‖^2 ≤ ‖y‖^2 := by
+      rw [norm_sub_sq_real, real_inner_comm z y]
+      linarith
+    have hstep : y-z = (r-w) • (A u - (2:ℝ) • u) := by
+      rw [hau,add_sub_cancel_right,smul_smul]
+      unfold y
+      rw [show (r-w)*(1/w) = r/w - 1 by field_simp,sub_smul,one_smul]
+      abel
+    have hwork : ‖u‖^2 ≤ ‖A u - (2:ℝ) • u‖^2 := by
+      rw [norm_sub_sq_real, norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0:ℝ) < 2),
+        real_inner_smul_right, real_inner_comm u (A u)]
+      have hs' := sq_nonneg ‖u-A u‖
+      rw [norm_sub_sq_real] at hs'
+      linarith only [ha u,hs']
+    rw [add_mul, ← mul_pow, ← hz]
+    apply le_trans _ hdist
+    rw [hstep,norm_smul,mul_pow,Real.norm_eq_abs,sq_abs]
+    exact add_le_add le_rfl (mul_le_mul_of_nonneg_left hwork (sq_nonneg _))
+
+/-- Each horizon uses only the indicated finite prefix of a budget or weight sequence. -/
+abbrev schedule_budget := ℕ → {b : ℝ // 0 ≤ b}
+abbrev schedule_weight := {r : ℝ // 0 < r ∧ r ≤ 1/2}
+
+/-- At time j, past input errors and discrepancy matrices are listed most recent first.
+The policy may inspect the current error and the full incoming discrepancy. -/
+abbrev schedule_policy (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] :=
+  ℕ → List (E × (E →ₗ[ℝ] E)) → E → (E →ₗ[ℝ] E) → schedule_weight
+
+def schedule_fixed (w : ℕ → schedule_weight) : schedule_policy E :=
+  fun j _ _ _ => w j
+
+/-- A realized history records the actual discrepancies available to later decisions. -/
+def schedule_run (e : OrthonormalBasis ι ℝ E) (b : schedule_budget) (p : schedule_policy E)
+    (x : E) : ℕ → E → List (E × (E →ₗ[ℝ] E)) → Prop
+  | 0, y, h => y = x ∧ h = []
+  | j+1, y, h => ∃ z g, ∃ A : E →ₗ[ℝ] E, schedule_run e b p x j z g ∧
+      h = (z,A) :: g ∧ (∀ a, ⟪a,A a⟫ ≤ ‖a‖^2) ∧
+      (∑ i, ‖A (e i)‖^2) ≤ (b j).val ∧
+      ((1/(p j g z A).val-2)+2) • y = (1/(p j g z A).val-2) • z + A z
+
+def schedule_gain (b : schedule_budget) (w : ℕ → schedule_weight) (n : ℕ) : ℝ :=
+  ∏ j ∈ Finset.range n, exchangeGain (b j).val (w j).val
+
+theorem schedule_gain_succ (b : schedule_budget) (w : ℕ → schedule_weight) (n : ℕ) :
+    schedule_gain b w (n+1) = exchangeGain (b n).val (w n).val * schedule_gain b w n := by
+  rw [schedule_gain, Finset.prod_range_succ, mul_comm]
+  rfl
+
+/-- A predetermined schedule bounds every trajectory, regardless of how reactions are chosen. -/
+theorem schedule_envelope [FiniteDimensional ℝ E] (hn : 2 ≤ finrank ℝ E)
+    {b : schedule_budget} {w : ℕ → schedule_weight} {n : ℕ}
+    {h : List (E × (E →ₗ[ℝ] E))} (hr : schedule_run e b (schedule_fixed w) u n v h) :
+    ‖v‖ ≤ schedule_gain b w n * ‖u‖ := by
+  induction n generalizing v h with
+  | zero =>
+    obtain ⟨rfl,_⟩ := hr
+    simp [schedule_gain]
+  | succ j ih =>
+    obtain ⟨z,g,A,hg,_,ha,hb,he⟩ := hr
+    have hs : UniformStep e (1/(w j).val-2) (b j).val z v := ⟨A,ha,hb,he⟩
+    rw [schedule_gain_succ,mul_assoc]
+    exact (schedule_upper hn (b j).property (w j).property.1 (w j).property.2 hs).trans
+      (mul_le_mul_of_nonneg_left (ih hg)
+        (exchange_positive_gain (b j).property (w j).property.1 (w j).property.2))
+
+/-- The product of the single-step norm gains is a maximum from each initial state. -/
+theorem schedule_sharp [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (b : schedule_budget) (w : ℕ → schedule_weight)
+    (u : E) (n : ℕ) :
+    IsGreatest {r : ℝ | ∃ v h, schedule_run e b (schedule_fixed w) u n v h ∧ r = ‖v‖}
+      (schedule_gain b w n * ‖u‖) := by
+  constructor
+  · induction n with
+    | zero => exact ⟨u,[],⟨rfl,rfl⟩,by simp [schedule_gain]⟩
+    | succ j ih =>
+      obtain ⟨z,g,hg,hz⟩ := ih
+      obtain ⟨v,⟨A,ha,hb,he⟩,hv⟩ := schedule_attained e hn (b j).property
+        (w j).property.1 (w j).property.2 z
+      refine ⟨v,(z,A)::g,⟨z,g,A,hg,rfl,ha,hb,he⟩,?_⟩
+      rw [schedule_gain_succ,mul_assoc,hz,hv]
+  · rintro _ ⟨y,g,hg,rfl⟩
+    exact schedule_envelope hn hg
+
+/-- The pointwise optimal relaxation is independent of the observed history. -/
+def schedule_best (b : schedule_budget) (j : ℕ) : schedule_weight :=
+  ⟨exchangeChoice (b j).val,(exchange_optimal (b j).property).1,
+    (exchange_optimal (b j).property).2.1⟩
+
+/-- A discrepancy enforcing the lower bound can be selected before the policy responds at every stage. -/
+theorem schedule_adversary [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (b : schedule_budget) (p : schedule_policy E) (u : E) (n : ℕ) :
+    ∃ v h, schedule_run e b p u n v h ∧
+      schedule_gain b (schedule_best b) n * ‖u‖ ≤ ‖v‖ := by
+  induction n with
+  | zero => exact ⟨u,[],⟨rfl,rfl⟩,by simp [schedule_gain]⟩
+  | succ j ih =>
+    obtain ⟨z,g,hg,hz⟩ := ih
+    obtain ⟨A,ha,hb,hs⟩ := schedule_saddle e hn (b j).property z
+    obtain ⟨v,he,hv⟩ := hs (p j g z A).val (p j g z A).property.1 (p j g z A).property.2
+    refine ⟨v,(z,A)::g,⟨z,g,A,hg,rfl,ha,hb,he⟩,?_⟩
+    rw [schedule_gain_succ,mul_assoc]
+    apply le_trans (mul_le_mul_of_nonneg_left hz (exchange_optimal_gain (b j).property).1)
+    apply (sq_le_sq₀ (mul_nonneg (exchange_optimal_gain (b j).property).1 (norm_nonneg z))
+      (norm_nonneg v)).mp
+    rw [mul_pow]
+    exact le_trans (mul_le_mul_of_nonneg_right
+      (le_add_of_nonneg_right (sq_nonneg _)) (sq_nonneg _)) hv
+
+/-- Exact finite-horizon minimax norm ratio for deterministic, history-dependent weights.
+The policy sees the current discrepancy before choosing its weight. -/
+theorem schedule_minimax [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (b : schedule_budget) (n : ℕ) (hu : u ≠ 0) :
+    IsLeast {K : ℝ | ∃ p : schedule_policy E, ∀ v h,
+      schedule_run e b p u n v h → ‖v‖ ≤ K * ‖u‖} (schedule_gain b (schedule_best b) n) := by
+  refine ⟨⟨schedule_fixed (schedule_best b),fun _ _ hr => schedule_envelope hn hr⟩,?_⟩
+  rintro K ⟨p,hp⟩
+  obtain ⟨v,h,hr,hv⟩ := schedule_adversary e hn b p u n
+  exact le_of_mul_le_mul_right (hv.trans (hp v h hr)) (norm_pos_iff.mpr hu)
+
+end Schedule
+
+/-! ## Partial loss in a redundant tight frame -/
+
+section RedundantProbes
+
+variable {E I : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fintype I]
+  {w : I → E} {b : ℝ}
+
+/-- Tightness with the unscaled frame bound. -/
+def redundant_tight (w : I → E) (b : ℝ) : Prop :=
+  ∀ x : E, ∑ i, ⟪x,w i⟫^2 = b * ‖x‖^2
+
+/-- Loss of a fraction of the squared response at a single index. -/
+def redundant_cost (w : I → E) (loss : I → ℝ) (z : I) (A : E →ₗ[ℝ] E) : ℝ :=
+  (∑ i, ‖A (w i)‖^2) - loss z * ‖A (w z)‖^2
+
+def redundant_gain (w : I → E) (loss : I → ℝ) (t B : ℝ) : Prop :=
+  ∃ (z : I) (A : E →ₗ[ℝ] E), (∀ x, ⟪x,A x⟫ ≤ ‖x‖^2) ∧
+    redundant_cost w loss z A ≤ B ∧ ∃ u : E, ‖u‖ = 1 ∧ (t+2)^2 ≤ ‖t • u + A u‖^2
+
+def redundant_spectral (w : I → E) (loss : I → ℝ) (t B : ℝ) : Prop :=
+  ∃ (z : I) (A : E →ₗ[ℝ] E), (∀ x, ⟪x,A x⟫ ≤ ‖x‖^2) ∧
+    redundant_cost w loss z A ≤ B ∧ ∃ (u v : E) (X Y : ℝ), (u ≠ 0 ∨ v ≠ 0) ∧
+    t • u + A u = X • u - Y • v ∧ t • v + A v = Y • u + X • v ∧ (t+2)^2 ≤ X^2 + Y^2
+
+variable [FiniteDimensional ℝ E]
+
+/-- Parseval applied to all rows of a discrepancy. -/
+theorem redundant_intact {J : Type} [Fintype J] (hw : redundant_tight w b)
+    (e : OrthonormalBasis J ℝ E) (A : E →ₗ[ℝ] E) :
+    (∑ i, ‖A (w i)‖^2) = b * ∑ j, ‖A (e j)‖^2 := by
+  have h (x : E) : ‖A x‖^2 = ∑ j, ⟪adjoint A (e j),x⟫^2 := by
+    simp_rw [adjoint_inner_left]
+    exact (e.sum_sq_inner_right (A x)).symm
+  simp_rw [h]
+  rw [Finset.sum_comm, Finset.sum_comm (s := Finset.univ) (t := Finset.univ)
+    (f := fun i j : J => ⟪adjoint A (e j),e i⟫^2)]
+  simp_rw [show ∀ x, ∑ i, ⟪x,w i⟫^2 = b * ‖x‖^2 from hw, e.sum_sq_inner_left]
+  rw [Finset.mul_sum]
+
+theorem redundant_mass (hw : redundant_tight w b) :
+    (∑ i, ‖w i‖^2) = b * (finrank ℝ E : ℝ) := by
+  let e := stdOrthonormalBasis ℝ E
+  simpa [e.orthonormal.norm_eq_one] using redundant_intact hw e (LinearMap.id : E →ₗ[ℝ] E)
+
+/-- A zero probe can use any axis. -/
+theorem redundant_axis (v : E) (j : Fin (finrank ℝ E)) :
+    ∃ e : OrthonormalBasis (Fin (finrank ℝ E)) ℝ E, v = ‖v‖ • e j := by
+  by_cases hv : v = 0
+  · exact ⟨stdOrthonormalBasis ℝ E, by simp [hv]⟩
+  let x := ‖v‖⁻¹ • v
+  have hp : 0 < ‖v‖ := norm_pos_iff.mpr hv
+  have hx : ‖x‖ = 1 := by
+    rw [show x = ‖v‖⁻¹ • v from rfl, norm_smul, Real.norm_of_nonneg (by positivity), inv_mul_cancel₀ hp.ne']
+  let s : Set (Fin (finrank ℝ E)) := {j}
+  have ho : Orthonormal ℝ (s.domRestrict (fun _ => x)) := by
+    refine ⟨fun _ => hx, ?_⟩
+    intro i k hne
+    exact (hne (Subtype.ext ((show i.val = j from i.property).trans
+      (show k.val = j from k.property).symm))).elim
+  obtain ⟨e,he⟩ := ho.exists_orthonormalBasis_extension_of_card_eq (Fintype.card_fin _).symm
+  refine ⟨e,?_⟩
+  rw [he j (by simp [s])]
+  unfold x
+  rw [smul_smul, mul_inv_cancel₀ hp.ne', one_smul]
+
+
+/-- All but the affected direction retain the original weight. -/
+theorem redundant_diagonal (hw : redundant_tight w b) (loss : I → ℝ) (z : I)
+    (j : Fin (finrank ℝ E)) :
+    ∃ e : OrthonormalBasis (Fin (finrank ℝ E)) ℝ E, ∀ A : E →ₗ[ℝ] E,
+      redundant_cost w loss z A =
+      ∑ i, (if i = j then b - loss z * ‖w z‖^2 else b) * ‖A (e i)‖^2 := by
+  obtain ⟨e,he⟩ := redundant_axis (w z) j
+  refine ⟨e,fun A => ?_⟩
+  have h : ‖A (w z)‖^2 = ‖w z‖^2 * ‖A (e j)‖^2 := by
+    calc
+      _ = ‖A (‖w z‖ • e j)‖^2 := congrArg (fun x => ‖A x‖^2) he
+      _ = _ := by rw [map_smul, norm_smul, norm_norm, mul_pow]
+  have aux (i : Fin (finrank ℝ E)) :
+      (if i = j then b - loss z * ‖w z‖^2 else b) * ‖A (e i)‖^2 =
+      b * ‖A (e i)‖^2 - (if i = j then loss z * ‖w z‖^2 * ‖A (e j)‖^2 else 0) := by
+    by_cases hi : i = j
+    · simp [hi, sub_mul]
+    · simp [hi]
+  simp_rw [aux]
+  rw [Finset.sum_sub_distrib, ← Finset.mul_sum, redundant_cost, redundant_intact hw e A, h]
+  simp [mul_assoc]
+
+/-- A single lost direction controls both worst-case tests, even when each index
+has its own attenuation fraction. -/
+theorem redundant_thresholds (hn : 2 ≤ finrank ℝ E) (hw : redundant_tight w b)
+    {loss : I → ℝ} {d : ℝ} (hd : 0 ≤ d) (hp : d < b)
+    (hmax : ∀ z, loss z * ‖w z‖^2 ≤ d) (heq : ∃ z, loss z * ‖w z‖^2 = d)
+    {t r : ℝ} (ht : 0 ≤ t) (hr : 0 ≤ r)
+    (he : b/(b-d)*r*(2+r)^3 = 4*t*(2+r+t)) (B : ℝ) :
+    (redundant_gain w loss t B ↔ (b-d)*(2+2*t/(2+r))^2 + b*r^2 ≤ B) ∧
+    (redundant_spectral w loss t B ↔ min ((2*t+2)^2*(b-d)) ((2*t+4)*((b-d)+b)) ≤ B) := by
+  obtain ⟨j,k,hjk⟩ := uniform_axes (stdOrthonormalBasis ℝ E) hn
+  let q := fun i => if i = j then b-d else b
+  have hj : q j = b-d := ite_eq_left rfl
+  have hk : q k = b := ite_eq_right hjk.symm
+  have h0 : 0 < q j := by rw [hj]; exact sub_pos.mpr hp
+  have h1 : q j ≤ q k := by rw [hj,hk]; exact sub_le_self _ hd
+  have h2 (i) (hi : i ≠ j) : q k ≤ q i := by rw [hk]; exact (ite_eq_right hi).symm.le
+  have h3 : q k/q j*r*(2+r)^3 = 4*t*(2+r+t) := by rw [hk,hj,he]
+  have gain (e : OrthonormalBasis (Fin (finrank ℝ E)) ℝ E) :=
+    measured_gain_threshold hn e hjk q h0 h1 h2 ht hr h3 B
+  have spec (e : OrthonormalBasis (Fin (finrank ℝ E)) ℝ E) :=
+    measured_spectral_threshold hn e hjk q h0 h1 h2 ht B
+  simp only [hj,hk] at gain spec
+  have bound (z : I) : ∃ e : OrthonormalBasis (Fin (finrank ℝ E)) ℝ E,
+      ∀ A : E →ₗ[ℝ] E, (∑ i, q i * ‖A (e i)‖^2) ≤ redundant_cost w loss z A := by
+    obtain ⟨e, hc⟩ := redundant_diagonal hw loss z j
+    refine ⟨e,fun A => ?_⟩
+    rw [hc]
+    refine Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_right ?_ (sq_nonneg _)
+    by_cases hi : i = j
+    · simpa only [q, ite_eq_left hi] using sub_le_sub_left (hmax z) b
+    · simp only [q, ite_eq_right hi, le_refl]
+  obtain ⟨z,hz⟩ := heq
+  obtain ⟨e,hc⟩ := redundant_diagonal hw loss z j
+  simp only [hz] at hc
+  constructor
+  · constructor
+    · rintro ⟨i,A,ha,hm,hf⟩
+      obtain ⟨f,hf'⟩ := bound i
+      exact (gain f).mp ⟨A,ha,(hf' A).trans hm,hf⟩
+    · intro h
+      obtain ⟨A,ha,hm,hf⟩ := (gain e).mpr h
+      exact ⟨z,A,ha,(hc A).le.trans hm,hf⟩
+  · constructor
+    · rintro ⟨i,A,ha,hm,hf⟩
+      obtain ⟨f,hf'⟩ := bound i
+      exact (spec f).mp ⟨A,ha,(hf' A).trans hm,hf⟩
+    · intro h
+      obtain ⟨A,ha,hm,hf⟩ := (spec e).mpr h
+      exact ⟨z,A,ha,(hc A).le.trans hm,hf⟩
+
+omit [FiniteDimensional ℝ E] in
+/-- Tightness bounds each column's squared length by the frame bound. -/
+theorem redundant_column (hw : redundant_tight w b) (hb : 0 < b) (z : I) :
+    ‖w z‖^2 ≤ b := by
+  have h := Finset.single_le_sum (s := Finset.univ)
+    (f := fun i => ⟪w z,w i⟫^2) (fun _ _ => sq_nonneg _) (Finset.mem_univ z)
+  rw [hw (w z),real_inner_self_eq_norm_sq] at h
+  by_cases hz : w z = 0
+  · simpa [hz] using hb.le
+  rw [pow_two (‖w z‖^2)] at h
+  exact le_of_mul_le_mul_right h (pow_pos (norm_pos_iff.mpr hz) 2)
+
+/-- With equal probe energies and strict redundancy, even complete loss of one
+column leaves positive weight in its direction. -/
+theorem redundant_equal (hn : 2 ≤ finrank ℝ E) (hm : finrank ℝ E < Fintype.card I)
+    (hw : redundant_tight w b) (hb : 0 < b)
+    (hequal : ∀ i, ‖w i‖^2 = b * (finrank ℝ E : ℝ) / Fintype.card I)
+    {l : ℝ} (hl : 0 ≤ l) (hl' : l ≤ 1) {t : ℝ} (ht : 0 ≤ t) :
+    let a := b - l * (b * (finrank ℝ E : ℝ) / Fintype.card I)
+    0 < a ∧ ∃ r : ℝ, 0 ≤ r ∧ b/a*r*(2+r)^3 = 4*t*(2+r+t) ∧
+      ∀ B : ℝ, (redundant_gain w (fun _ => l) t B ↔ a*(2+2*t/(2+r))^2 + b*r^2 ≤ B) ∧
+        (redundant_spectral w (fun _ => l) t B ↔ min ((2*t+2)^2*a) ((2*t+4)*(a+b)) ≤ B) := by
+  let p := b * (finrank ℝ E : ℝ) / Fintype.card I
+  have hm' : (finrank ℝ E : ℝ) < (Fintype.card I : ℝ) := by exact_mod_cast hm
+  have hm0 : 0 < (Fintype.card I : ℝ) := lt_of_le_of_lt (by positivity) hm'
+  have pp : 0 ≤ p := by unfold p; positivity
+  have ph : p < b := (div_lt_iff₀ hm0).mpr (mul_lt_mul_of_pos_left hm' hb)
+  have hd : l*p < b := (mul_le_of_le_one_left pp hl').trans_lt ph
+  have ha := sub_pos.mpr hd
+  have hh := mul_nonneg hl pp
+  obtain ⟨r,hr,_,he⟩ := gain_root ht ((one_le_div ha).mpr (sub_le_self _ hh))
+  have hi : Nonempty I := Fintype.card_pos_iff.mp ((Nat.zero_le _).trans_lt hm)
+  refine ⟨ha,r,hr,he,fun B => redundant_thresholds hn hw hh hd ?_ ?_ ht hr he B⟩
+  · intro i
+    exact (congrArg (l * ·) (hequal i)).le
+  · obtain ⟨i⟩ := hi
+    exact ⟨i,congrArg (l * ·) (hequal i)⟩
+
+
+/-- At fixed undamaged weight, increasing the least weight strictly improves
+both margins, even at the switch between the two spectral branches. -/
+theorem redundant_strict {a c t r s : ℝ} (ha : 0 < a) (hac : a < c) (hc : c ≤ b)
+    (ht : 0 ≤ t) (hr : 0 ≤ r) (hs : 0 ≤ s)
+    (he : b/a*r*(2+r)^3 = 4*t*(2+r+t)) :
+    a*(2+2*t/(2+r))^2 + b*r^2 < c*(2+2*t/(2+s))^2 + b*s^2 ∧
+    min ((2*t+2)^2*a) ((2*t+4)*(a+b)) < min ((2*t+2)^2*c) ((2*t+4)*(c+b)) := by
+  have hg := (one_le_div ha).mpr (hac.le.trans hc)
+  have h := gain_minimum ht hs hr hg he (gain_feasible (t := t) hs).ge
+  have h' := mul_le_mul_of_nonneg_left h ha.le
+  simp only [mul_add a, ← mul_assoc a (b/a), mul_div_cancel₀ _ ha.ne'] at h'
+  refine ⟨h'.trans_lt ?_, ?_⟩
+  · linarith only [mul_lt_mul_of_pos_right hac (show 0 < (2+2*t/(2+s))^2 by positivity)]
+  refine lt_min ((min_le_left _ _).trans_lt (mul_lt_mul_of_pos_left hac (by positivity))) ?_
+  exact (min_le_right _ _).trans_lt (mul_lt_mul_of_pos_left (by linarith) (by positivity))
+
+/-- A tight family with unequal column lengths has
+a column strictly above the mean squared length. -/
+theorem redundant_longest (hw : redundant_tight w b) (hm : 0 < Fintype.card I)
+    (hunequal : ¬ ∀ i, ‖w i‖^2 = b * (finrank ℝ E : ℝ) / Fintype.card I) :
+    ∃ j, b * (finrank ℝ E : ℝ) / Fintype.card I < ‖w j‖^2 ∧ ∀ i, ‖w i‖^2 ≤ ‖w j‖^2 := by
+  let p := b * (finrank ℝ E : ℝ) / Fintype.card I
+  have hm' : 0 < (Fintype.card I : ℝ) := by exact_mod_cast hm
+  have hi : Nonempty I := Fintype.card_pos_iff.mp hm
+  obtain ⟨j,_,hj⟩ := Finset.exists_max_image Finset.univ (fun i => ‖w i‖^2)
+    (Finset.univ_nonempty_iff.mpr hi)
+  refine ⟨j,?_,fun i => hj i (Finset.mem_univ i)⟩
+  by_contra! h
+  have hle (i) (_ : i ∈ Finset.univ) : ‖w i‖^2 ≤ p :=
+    (hj i (Finset.mem_univ i)).trans h
+  have hsum : (∑ i, ‖w i‖^2) = ∑ _ : I, p := by
+    rw [redundant_mass hw, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+    exact (mul_div_cancel₀ _ hm'.ne').symm
+  exact hunequal fun i => (Finset.sum_eq_sum_iff_of_le hle).mp hsum i (Finset.mem_univ _)
+
+
+/-- With common positive partial loss, unequal energies cause both failures
+strictly below the corresponding equal-energy thresholds. -/
+theorem redundant_suboptimal (hn : 2 ≤ finrank ℝ E) (hm : finrank ℝ E < Fintype.card I)
+    (hw : redundant_tight w b) (hb : 0 < b)
+    (hunequal : ¬ ∀ i, ‖w i‖^2 = b * (finrank ℝ E : ℝ) / Fintype.card I)
+    {l : ℝ} (hl : 0 < l) (hl' : l < 1) {t s : ℝ} (ht : 0 ≤ t) (hs : 0 ≤ s) :
+    let c := b - l * (b * (finrank ℝ E : ℝ) / Fintype.card I)
+    (∃ B, B < c*(2+2*t/(2+s))^2 + b*s^2 ∧ redundant_gain w (fun _ => l) t B) ∧
+    (∃ B, B < min ((2*t+2)^2*c) ((2*t+4)*(c+b)) ∧ redundant_spectral w (fun _ => l) t B) := by
+  obtain ⟨j,hj,hmax⟩ := redundant_longest hw ((Nat.zero_le _).trans_lt hm) hunequal
+  let d := l * ‖w j‖^2
+  have hd : 0 ≤ d := mul_nonneg hl.le (sq_nonneg _)
+  have hd' : d < b := (mul_le_mul_of_nonneg_left (redundant_column hw hb j) hl.le).trans_lt
+    (mul_lt_of_lt_one_left hb hl')
+  have ha := sub_pos.mpr hd'
+  have hg := (one_le_div ha).mpr (sub_le_self _ hd)
+  obtain ⟨r,hr,_,he⟩ := gain_root ht hg
+  have h := redundant_thresholds hn hw (loss := fun _ => l) hd hd'
+    (fun i => mul_le_mul_of_nonneg_left (hmax i) hl.le) ⟨j,rfl⟩ ht hr he
+  have hlt := redundant_strict ha (sub_lt_sub_left (mul_lt_mul_of_pos_left hj hl) b)
+    (sub_le_self _ (by positivity)) ht hr hs he
+  exact ⟨⟨_,hlt.1,(h _).1.mpr le_rfl⟩,⟨_,hlt.2,(h _).2.mpr le_rfl⟩⟩
+
+end RedundantProbes
+
+/-! ## A necessary weight for uniform stability at the sign-reversal budget -/
+
+section ReflectedExchanges
+
+theorem reflection_work {a b c : ℝ} (hw : (b+c)^2 ≤ 4*(1-a)) (u v : ℝ) :
+    a*u^2 + (b+c)*u*v ≤ u^2+v^2 := by
+  linarith only [sq_nonneg ((b+c)*u-2*v),mul_le_mul_of_nonneg_right hw (sq_nonneg u)]
+
+/-- Reflection in the second axis reverses the first coordinate, at the
+same cost for the outgoing and returning exchange. -/
+theorem reflection_cycle {a b c t g B : ℝ} (hw : (b+c)^2 ≤ 4*(1-a))
+    (hc : a^2+c^2+g*b^2 ≤ B) (he : b*c = -2*(a+(2*t+2))) :
+    ∃ x y : ℕ → ℝ, switchOrbit t g B x y ∧
+      ∀ n, (x n)^2+(y n)^2 = 1+(c/2)^2 := by
+  refine ⟨fun n => (-1:ℝ)^n, fun _ => c/2, ?_, ?_⟩
+  · intro n
+    let r : ℝ := (-1)^n
+    have h : r^2=1 := by unfold r; rw [← pow_mul, Nat.mul_comm, pow_mul]; norm_num
+    refine ⟨a,r*b,r*c,0,?_,?_,?_,?_⟩
+    · intro u v
+      have hp : (r*b+r*c)^2 ≤ 4*(1-a) := by rw [← mul_add,mul_pow,h,one_mul];exact hw
+      simpa using reflection_work hp u v
+    · simpa only [mul_pow,h,one_mul,zero_pow (by decide : 2 ≠ 0),add_zero] using hc
+    · dsimp only
+      rw [pow_succ]
+      change (t+2)*(r * -1) = (t+a)*r+r*b*(c/2)
+      linarith only [congrArg (r * ·) he]
+    · change (t+2)*(c/2) = r*c*r + (t+0)*(c/2)
+      linarith only [congrArg (· * c) h]
+  · intro n
+    rw [← pow_mul,Nat.mul_comm,pow_mul]
+    norm_num
+
+theorem reflection_budget {t k z δ b : ℝ} (hk : 1 ≤ k) (hz : z^2 = 2*t+2-2*k)
+    (hδ : 2*k*δ = z^2) (hb : k*b = z) (hh : 0 < z^2) :
+    let a := -(2*t+2)+δ
+    (b + -z)^2 ≤ 4*(1-a) ∧ b*(-z) = -2*(a+(2*t+2)) ∧
+    a^2+(-z)^2+k^2*b^2 = (2*t+2)^2-δ*(2*z^2-δ) ∧ 0 < δ*(2*z^2-δ) := by
+  have hd : 0 < δ := pos_of_mul_pos_right (by rwa [hδ] : 0 < 2*k*δ) (by linarith)
+  have hd' : 2*δ ≤ z^2 := by nlinarith only [hδ, mul_nonneg (sub_nonneg.mpr hk) hd.le]
+  have hzb : b*z = 2*δ := by
+    apply mul_left_cancel₀ (show k ≠ 0 by linarith)
+    rw [← mul_assoc, hb]
+    linarith only [hδ]
+  have hb2 : k^2*b^2 = z^2 := by rw [← mul_pow,hb]
+  have hsmall : b^2 ≤ b*z := by
+    linarith only [congrArg (· * b) hb, mul_nonneg (sub_nonneg.mpr hk) (sq_nonneg b)]
+  dsimp only
+  refine ⟨?_,?_,?_,mul_pos hd (by linarith)⟩
+  · linarith only [hsmall,hd',hzb,hz,hh,hk]
+  · linarith only [hzb]
+  · linarith only [hb2,congrArg (δ * ·) hz,hδ]
+
+/-- Below the necessary transverse weight, some budget strictly below
+the sign-reversal cost already permits a non-decaying two-cycle. -/
+theorem reflection_obstruction {t g : ℝ} (ht : 0 ≤ t) (hg : 1 ≤ g)
+    (hl : g < (t+1)^2) :
+    ∃ B : ℝ, 0 ≤ B ∧ B < (2*t+2)^2 ∧
+      ∃ x y : ℕ → ℝ, switchOrbit t g B x y ∧ ∀ n, 1 ≤ (x n)^2+(y n)^2 := by
+  let k := Real.sqrt g
+  have hk2 : k^2=g := Real.sq_sqrt (by linarith)
+  have hk : 1 ≤ k := by nlinarith [show 0 ≤ k from Real.sqrt_nonneg _]
+  have hgap : 0 < 2*t+2-2*k := by nlinarith
+  let z := Real.sqrt (2*t+2-2*k)
+  have hz : z^2 = 2*t+2-2*k := Real.sq_sqrt hgap.le
+  let δ := z^2/(2*k)
+  let b := z/k
+  have hδ : 2*k*δ = z^2 := mul_div_cancel₀ _ (by linarith)
+  have hb : k*b = z := mul_div_cancel₀ _ (by linarith)
+  obtain ⟨hw,he,hcost,hpos⟩ := reflection_budget hk hz hδ hb (by linarith)
+  rw [hk2] at hcost
+  refine ⟨_, ?_, hcost.trans_lt (sub_lt_self _ hpos), ?_⟩
+  · have : 0 ≤ g := by linarith
+    positivity
+  obtain ⟨x,y,hxy,hn⟩ := reflection_cycle (t:=t) (g:=g) hw le_rfl he
+  exact ⟨x,y,hxy,fun n => (le_add_of_nonneg_right (sq_nonneg _)).trans_eq (hn n).symm⟩
+
+theorem reflection_gap {t g : ℝ} (ht : 0 ≤ t) (hg : 1 ≤ g)
+    (hl : g < (t+1)^2) (hs : (2*t+2)^2 ≤ (2*t+4)*(1+g)) :
+    ∃ B : ℝ, 0 ≤ B ∧ ¬ spectralFailure t g B ∧
+      ∃ x y : ℕ → ℝ, switchOrbit t g B x y ∧ ∀ n, 1 ≤ (x n)^2+(y n)^2 := by
+  obtain ⟨B,hb,hu,h⟩ := reflection_obstruction ht hg hl
+  refine ⟨B,hb,?_,h⟩
+  rwa [spectral_critical hg ht,min_eq_left hs,not_le]
+end ReflectedExchanges
+
+/-! ## Changing measurement axes, costs and relaxation -/
+
+section DirectionalDrift
+set_option maxHeartbeats 1000000
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {p q z w u v : E} {t T B c : ℝ}
+
+theorem drift_orthogonal (h : ⟪p,q⟫ = 0) (x : E) :
+    2*⟪p,x⟫*⟪q,x⟫ ≤ ‖p‖*‖q‖*‖x‖^2 := by
+  by_cases hp : p = 0
+  · simp [hp]
+  by_cases hq : q = 0
+  · simp [hq]
+  have ha := norm_pos_iff.mpr hp
+  have hb := norm_pos_iff.mpr hq
+  have hp' : ‖‖p‖⁻¹ • p‖ = 1 := by
+    rw [norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr ha),inv_mul_cancel₀ ha.ne']
+  have hq' : ‖‖q‖⁻¹ • q‖ = 1 := by
+    rw [norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr hb),inv_mul_cancel₀ hb.ne']
+  have hh : ⟪‖p‖⁻¹ • p,‖q‖⁻¹ • q⟫ = 0 := by
+    rw [real_inner_smul_left,real_inner_smul_right,h,mul_zero,mul_zero]
+  have hs := compression_bessel hp' hq' hh x
+  rw [real_inner_smul_right,real_inner_smul_right,real_inner_comm p x,
+    real_inner_comm q x] at hs
+  have hxy : 2*(‖p‖⁻¹*⟪p,x⟫)*(‖q‖⁻¹*⟪q,x⟫) ≤ ‖x‖^2 := by
+    linarith only [hs,sq_nonneg (‖p‖⁻¹*⟪p,x⟫-‖q‖⁻¹*⟪q,x⟫)]
+  calc
+    _ = ‖p‖*‖q‖*(2*(‖p‖⁻¹*⟪p,x⟫)*(‖q‖⁻¹*⟪q,x⟫)) := by field_simp
+    _ ≤ _ := mul_le_mul_of_nonneg_left hxy (mul_nonneg ha.le hb.le)
+
+/-- The comparison is unchanged by reversing either unit direction. -/
+def driftAngle (z w : E) : ℝ := ‖w+z‖*‖w-z‖/2
+
+theorem drift_projection (hz : ‖z‖ = 1) (hw : ‖w‖ = 1) (x : E) :
+    ⟪w,x⟫^2-⟪z,x⟫^2 ≤ driftAngle z w * ‖x‖^2 := by
+  have h : ⟪w+z,w-z⟫ = 0 := by
+    rw [inner_add_left,inner_sub_right,inner_sub_right,real_inner_self_eq_norm_sq,
+      real_inner_self_eq_norm_sq,real_inner_comm w z,hz,hw]
+    ring
+  have hh := drift_orthogonal h x
+  rw [inner_add_left,inner_sub_left] at hh
+  unfold driftAngle
+  linarith only [hh]
+
+def driftScale (t : ℝ) : ℝ := (t+2)*(2*t+1)
+
+def driftChange (t T : ℝ) (z w : E) : ℝ :=
+  1 + (driftScale T-1)*driftAngle z w + max (driftScale T-driftScale t) 0
+
+omit [InnerProductSpace ℝ E] in
+theorem drift_nonneg (hT : 0 ≤ T) (t : ℝ) (z w : E) : 0 ≤ driftChange t T z w := by
+  have hp : 0 ≤ driftScale T - 1 := by unfold driftScale; nlinarith
+  unfold driftChange driftAngle
+  positivity
+
+/-- Compare consecutive quadratic forms at a common error, including changes of shift. -/
+theorem drift_compare (ht : 0 ≤ t) (hT : 0 ≤ T) (hz : ‖z‖ = 1) (hw : ‖w‖ = 1) (x : E) :
+    angularEnergy T w x ≤ driftChange t T z w * angularEnergy t z x := by
+  have hp : 0 ≤ driftScale T - 1 := by unfold driftScale; nlinarith
+  have ha := mul_le_mul_of_nonneg_left (drift_projection hz hw x) hp
+  have hb : ⟪z,x⟫^2 ≤ ‖x‖^2 := by
+    have h := norm_inner_le_norm (𝕜 := ℝ) z x
+    rw [Real.norm_eq_abs,hz,one_mul] at h
+    simpa only [sq_abs] using pow_le_pow_left₀ (abs_nonneg _) h 2
+  let d := max (driftScale T-driftScale t) 0
+  have hd : 0 ≤ d := le_max_right _ _
+  have hmul := mul_le_mul_of_nonneg_left (switch_axes_comparison hz ht x).1
+    (add_nonneg (mul_nonneg hp (show 0 ≤ driftAngle z w by unfold driftAngle; positivity)) hd)
+  have h₁ := mul_le_mul_of_nonneg_right (show driftScale T-driftScale t ≤ d from le_max_left _ _) (sq_nonneg ⟪z,x⟫)
+  have h₂ := mul_le_mul_of_nonneg_left hb hd
+  change angularEnergy T w x ≤ (1 + (driftScale T-1)*driftAngle z w + d) * angularEnergy t z x
+  unfold angularEnergy at hmul ⊢
+  unfold driftScale at ha h₁ hmul ⊢
+  linarith only [ha,h₁,h₂,hmul]
+
+variable [FiniteDimensional ℝ E]
+
+/-- Divide the weights and the budget by the positive cost of the distinguished axis. -/
+theorem drift_step {e : OrthonormalBasis ι ℝ E} {a : ι → ℝ} {j : ι}
+    (hn : 2 ≤ finrank ℝ E) (ht : 0 ≤ t) (hc : 0 < c) (hj : a j = c)
+    (ha : ∀ i, i ≠ j → c * driftScale t ^ 2 ≤ a i) (hB : B/c ≤ (2*t+2)^2)
+    (hs : measuredExchange e a t B u v) :
+    angularEnergy t (e j) v ≤ switchFactor t (B/c) * angularEnergy t (e j) u := by
+  have h : measuredExchange e (fun i => a i/c) t (B/c) u v := by
+    obtain ⟨A,hw,hcost,he⟩ := hs
+    refine ⟨A,hw,?_,he⟩
+    simpa only [Finset.sum_div,div_mul_eq_mul_div] using
+      (div_le_div_of_nonneg_right hcost hc.le)
+  have hj' : a j/c = 1 := by rw [hj,div_self hc.ne']
+  have ha' (i) (hi : i ≠ j) : driftScale t ^ 2 ≤ a i/c := by
+    rw [le_div_iff₀ hc,mul_comm]
+    exact ha i hi
+  exact switch_dimensional_step (e := e) (q := fun i => a i/c) (j := j)
+    hn ht (le_refl (driftScale t ^ 2)) hB hj' ha' h
+
+/-- A time-dependent axis, shift, budget and basis. The last output can be estimated
+in the final step's energy, so only transitions between successive steps are charged. -/
+theorem drift_product (hn : 2 ≤ finrank ℝ E)
+    (e : ℕ → OrthonormalBasis ι ℝ E) (a : ℕ → ι → ℝ) (j : ℕ → ι)
+    (t c B : ℕ → ℝ) (u : ℕ → E) (ht : ∀ i, 0 ≤ t i) (hc : ∀ i, 0 < c i)
+    (hj : ∀ i, a i (j i) = c i) (ha : ∀ i k, k ≠ j i → c i * driftScale (t i) ^ 2 ≤ a i k)
+    (hb : ∀ i, 0 ≤ B i) (hB : ∀ i, B i/c i ≤ (2*t i+2)^2)
+    (hs : ∀ i, measuredExchange (e i) (a i) (t i) (B i) (u i) (u (i+1))) (n : ℕ) :
+    let z := fun i => e i (j i)
+    let R := fun i => switchFactor (t i) (B i/c i)
+    let C := fun i => driftChange (t i) (t (i+1)) (z i) (z (i+1))
+    ‖u (n+1)‖^2 ≤ R n * (∏ i ∈ Finset.range n, C i * R i) *
+      (driftScale (t 0) * ‖u 0‖^2) := by
+  intro z R C
+  let F := fun i => angularEnergy (t i) (z i)
+  have hz (i) : ‖z i‖ = 1 := (e i).orthonormal.norm_eq_one _
+  have hr (i) : 0 ≤ R i := switch_factor_nonneg (ht i) (div_nonneg (hb i) (hc i).le)
+  have hch (i) : 0 ≤ C i := drift_nonneg (ht (i+1)) _ _ _
+  have hstep (i) : F i (u (i+1)) ≤ R i * F i (u i) :=
+    drift_step (e := e i) (a := a i) (j := j i) hn (ht i) (hc i) (hj i) (ha i) (hB i) (hs i)
+  have henergy (m : ℕ) : F m (u m) ≤ (∏ i ∈ Finset.range m, C i * R i) *
+      (driftScale (t 0) * ‖u 0‖^2) := by
+    induction m with
+    | zero =>
+      rw [Finset.range_zero,Finset.prod_empty,one_mul]
+      exact (switch_axes_comparison (hz 0) (ht 0) (u 0)).2
+    | succ i ih =>
+      have h := drift_compare (ht i) (ht (i+1)) (hz i) (hz (i+1)) (u (i+1))
+      have h' := (hstep i).trans (mul_le_mul_of_nonneg_left ih (hr i))
+      rw [Finset.prod_range_succ,mul_comm _ (C i * R i),mul_assoc,mul_assoc]
+      exact h.trans (mul_le_mul_of_nonneg_left h' (hch i))
+  rw [mul_assoc]
+  exact (switch_axes_comparison (hz n) (ht n) (u (n+1))).1.trans
+    ((hstep n).trans (mul_le_mul_of_nonneg_left (henergy n) (hr n)))
+
+end DirectionalDrift
+
+/-! ## The greatest quadratic penalty for a disclosed discrepancy -/
+
+section SchedulePenalty
+open Filter
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {u z : E} {B v r G c : ℝ}
+
+/-- The supporting angle controls the entire quadratic in the response. -/
+theorem schedule_quadratic (hv : 0 < v) (hr : 0 < r) (hz : ‖z‖ = G * ‖u‖)
+    (hs : 0 ≤ (r-v)*(‖z‖^2-⟪z,u⟫)) :
+    (G^2 + ((1-G^2)/v^2)*(r-v)^2) * ‖u‖^2 ≤ ‖u + (r/v) • (z-u)‖^2 := by
+  have hq : ‖z‖^2 = G^2 * ‖u‖^2 := by rw [hz,mul_pow]
+  have he : v^2 * (‖u + (r/v) • (z-u)‖^2 -
+      (G^2 + ((1-G^2)/v^2)*(r-v)^2) * ‖u‖^2) =
+      2*r*((r-v)*(‖z‖^2-⟪z,u⟫)) := by
+    rw [norm_add_sq_real,norm_smul,mul_pow,Real.norm_eq_abs,sq_abs,
+      real_inner_smul_right,inner_sub_right,real_inner_self_eq_norm_sq,
+      real_inner_comm z u,norm_sub_sq_real,hq]
+    field_simp
+    ring
+  apply sub_nonneg.mp
+  apply nonneg_of_mul_nonneg_right _ (sq_pos_of_pos hv)
+  rw [he]
+  exact mul_nonneg (by positivity) hs
+
+/-- No fixed discrepancy can support a larger coefficient at a nonzero input. -/
+theorem schedule_penalty_bound (hv : 0 < v) (hu : u ≠ 0) (d : E)
+    (h : ∀ r : ℝ, 0 < r → r ≤ 1/2 →
+      (G^2 + c*(r-v)^2) * ‖u‖^2 ≤ ‖u + r • d‖^2) :
+    c ≤ (1-G^2)/v^2 := by
+  have hl : ContinuousAt (fun r : ℝ => (G^2 + c*(r-v)^2) * ‖u‖^2) 0 := by fun_prop
+  have hr : ContinuousAt (fun r : ℝ => ‖u + r • d‖^2) 0 := by fun_prop
+  have he : ∀ᶠ r in nhdsWithin (0:ℝ) (Set.Ioi 0),
+      (G^2 + c*(r-v)^2) * ‖u‖^2 ≤ ‖u + r • d‖^2 := by
+    filter_upwards [self_mem_nhdsWithin,
+      mem_nhdsWithin_of_mem_nhds (gt_mem_nhds (by norm_num : (0:ℝ) < 1/2))]
+      with r hr1 hr2
+    exact h r hr1 (le_of_lt hr2)
+  have hh := le_of_tendsto_of_tendsto (hl.tendsto.mono_left nhdsWithin_le_nhds)
+    (hr.tendsto.mono_left nhdsWithin_le_nhds) he
+  simp only [zero_sub, neg_sq, zero_smul, add_zero] at hh
+  have hc : G^2 + c*v^2 ≤ 1 := by
+    apply le_of_mul_le_mul_right _ (sq_pos_of_pos (norm_pos_iff.mpr hu))
+    rwa [one_mul]
+  rw [le_div_iff₀ (sq_pos_of_pos hv)]
+  linarith only [hc]
+
+/-- For each budget one disclosed discrepancy attains the best quadratic penalty
+simultaneously for every admissible response. -/
+theorem schedule_penalty [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (hb : 0 ≤ B) (hu : u ≠ 0) :
+    let v := exchangeChoice B
+    let G := exchangeGain B v
+    IsGreatest {c : ℝ | ∃ A : E →ₗ[ℝ] E, (∀ a, ⟪a,A a⟫ ≤ ‖a‖^2) ∧
+      (∑ i, ‖A (e i)‖^2) ≤ B ∧ ∀ r : ℝ, 0 < r → r ≤ 1/2 →
+        (G^2 + c*(r-v)^2) * ‖u‖^2 ≤ ‖u + r • (A u - (2:ℝ) • u)‖^2}
+      ((1-G^2)/v^2) := by
+  intro v G
+  have hv : 0 < v := (exchange_optimal hb).1
+  constructor
+  · obtain ⟨z,⟨A,ha,hc,he⟩,hz,hs⟩ := schedule_support e hn hb u
+    refine ⟨A,ha,hc,?_⟩
+    intro r hr hr'
+    change (1/v-2+2) • z = (1/v-2) • u + A u at he
+    have hau : A u = (1/v) • (z-u) + (2:ℝ) • u := by
+      rw [sub_add_cancel,sub_smul] at he
+      rw [← add_left_cancel_iff (a := (1/v) • u - (2:ℝ) • u),← he,smul_sub]
+      abel
+    rw [hau, add_sub_cancel_right, smul_smul, show r*(1/v) = r/v by ring]
+    exact schedule_quadratic hv hr hz (hs r hr')
+  · rintro c ⟨A,_,_,h⟩
+    exact schedule_penalty_bound hv hu _ h
+
+end SchedulePenalty
+
 end DualPrimal
 
 open Lean Elab Command
@@ -23353,3 +24635,65 @@ run_cmd do
 #print axioms DualPrimal.allocation_strict_support
 #print axioms DualPrimal.allocation_concavity
 #print axioms DualPrimal.allocation_tradeoff
+#print axioms DualPrimal.switch_diagonal
+#print axioms DualPrimal.switch_columns
+#print axioms DualPrimal.switch_angle
+#print axioms DualPrimal.switch_first_row
+#print axioms DualPrimal.switch_second_row
+#print axioms DualPrimal.switch_combine
+#print axioms DualPrimal.switch_projected
+#print axioms DualPrimal.switch_contraction
+#print axioms DualPrimal.switch_factor_nonneg
+#print axioms DualPrimal.switch_factor_lt
+#print axioms DualPrimal.switch_energy_product
+#print axioms DualPrimal.switch_geometric
+#print axioms DualPrimal.switch_flip
+#print axioms DualPrimal.switch_stability_iff
+#print axioms DualPrimal.switch_transient
+#print axioms DualPrimal.switch_weighted_pair
+#print axioms DualPrimal.switch_periodic
+#print axioms DualPrimal.switch_weighted_window
+#print axioms DualPrimal.switch_two_planes
+#print axioms DualPrimal.switch_axis_energy
+#print axioms DualPrimal.switch_dimensional_step
+#print axioms DualPrimal.switch_axes_comparison
+#print axioms DualPrimal.switch_dimensional_bound
+#print axioms DualPrimal.switch_dimensional_flip
+#print axioms DualPrimal.switch_dimensional_iff
+#print axioms DualPrimal.schedule_cost
+#print axioms DualPrimal.schedule_transport
+#print axioms DualPrimal.schedule_upper
+#print axioms DualPrimal.schedule_attained
+#print axioms DualPrimal.schedule_balance
+#print axioms DualPrimal.schedule_plane
+#print axioms DualPrimal.schedule_support
+#print axioms DualPrimal.schedule_saddle
+#print axioms DualPrimal.schedule_gain_succ
+#print axioms DualPrimal.schedule_envelope
+#print axioms DualPrimal.schedule_sharp
+#print axioms DualPrimal.schedule_adversary
+#print axioms DualPrimal.schedule_minimax
+#print axioms DualPrimal.redundant_intact
+#print axioms DualPrimal.redundant_mass
+#print axioms DualPrimal.redundant_axis
+#print axioms DualPrimal.redundant_diagonal
+#print axioms DualPrimal.redundant_thresholds
+#print axioms DualPrimal.redundant_column
+#print axioms DualPrimal.redundant_equal
+#print axioms DualPrimal.redundant_strict
+#print axioms DualPrimal.redundant_longest
+#print axioms DualPrimal.redundant_suboptimal
+#print axioms DualPrimal.reflection_work
+#print axioms DualPrimal.reflection_cycle
+#print axioms DualPrimal.reflection_budget
+#print axioms DualPrimal.reflection_obstruction
+#print axioms DualPrimal.reflection_gap
+#print axioms DualPrimal.drift_orthogonal
+#print axioms DualPrimal.drift_projection
+#print axioms DualPrimal.drift_nonneg
+#print axioms DualPrimal.drift_compare
+#print axioms DualPrimal.drift_step
+#print axioms DualPrimal.drift_product
+#print axioms DualPrimal.schedule_quadratic
+#print axioms DualPrimal.schedule_penalty_bound
+#print axioms DualPrimal.schedule_penalty
