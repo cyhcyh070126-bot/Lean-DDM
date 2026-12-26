@@ -38,7 +38,12 @@ function check(file, source) {
     const line = source.slice(0,pos).split("\n").length;
     const mode = inline === undefined ? "display" : "inline";
     let value = (body ?? single ?? pair ?? inline).trim();
-    if (value.startsWith("`") && value.endsWith("`")) value = value.slice(1,-1);
+    const protectedMath = value.startsWith("`") && value.endsWith("`");
+    // Markdown consumes these backslashes before the inline TeX parser sees them.
+    if (mode === "inline" && !protectedMath && /\\[{},|]/.test(value)) {
+      fail(line, "use a backtick-protected formula or a named TeX delimiter");
+    }
+    if (protectedMath) value = value.slice(1,-1);
     if (!value || value.includes("`") || value.includes("$")) fail(line, "bad math delimiters");
     if (mode === "inline" &&
         /\[[^\]\n]*$/.test(source.slice(Math.max(0,pos-240),pos)) &&

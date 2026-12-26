@@ -106,7 +106,7 @@ The [formula check](../Visualization/check_math.cjs) typesets the mathematics in
 
 GitHub can recognize a formula in the Markdown and still reject a command when the browser renders it. In the integer and graded cut criteria, Chrome displayed raw TeX with an error naming `operatorname`. The check now rejects both forms of this command. The [cut formulas](../README.md#optimal-reconstruction-after-two-parallel-updates) use a named set of minimizers. For a release review, inspect the rendered page as well as the local SVG output. The two cases of the integer formula and both inequalities in the resistance criterion should be visible.
 
-The release review additionally compared the TeX source with the formula elements returned by GitHub. This separate comparison can catch a formula that disappears during Markdown processing. For example, placing the link on the name of a quantity leaves its formula available for typesetting. The local script cannot check future changes in GitHub’s renderer.
+The release review additionally compared the TeX source with the formula elements returned by GitHub. This separate comparison can catch a formula that disappears during Markdown processing. For example, placing the link on the name of a quantity leaves its formula available for typesetting. For inline math, Markdown can also strip the backslash from a literal brace, a thin space or a norm delimiter. The checker requires a protected code span or a named delimiter in these cases. The local script cannot check future changes in GitHub’s renderer.
 
 ## Coverage of the figure review
 

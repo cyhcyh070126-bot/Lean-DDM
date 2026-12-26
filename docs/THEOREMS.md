@@ -6,7 +6,7 @@ The [exchange model](../References/Interfaces/Exchange.md) uses the step $(tI+A)
 
 | Quantity | Sharp statement | Lean |
 |---|---|---|
-| Single-step failure | Minimum squared cost $a\,m_t(b/a)$ | [Threshold](../References/Interfaces/DualPrimal.lean#L20663) |
+| Single-step failure | Minimum squared cost $a m_t(b/a)$ | [Threshold](../References/Interfaces/DualPrimal.lean#L20663) |
 | Fixed spectral failure | Minimum of $(2t+2)^2a$ and $(2t+4)(a+b)$ | [Threshold](../References/Interfaces/DualPrimal.lean#L20634) |
 | Products of length $m$ | Sharp squared ratio $L(t,B)^{2m}$ | [Attainment and bound](../References/Interfaces/DualPrimal.lean#L20908) |
 | Uniform exponential decay | Equivalent to $B<4(t+1)$ | [Criterion](../References/Interfaces/DualPrimal.lean#L20924) |

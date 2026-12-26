@@ -147,7 +147,7 @@ Here $q>1/2$, the quadratic work is $q(x_1-x_2)^2$ and the squared cost is $B$. 
 \end{gathered}
 ```
 
-Since $e^\top Ae\le\min\{1,\sqrt B\}$, this recovers both branches of the upper bound in any dimension. The compression argument above is the one used in the Lean proof.
+Since $e^\top Ae\le\min\lbrace 1,\sqrt B\rbrace$, this recovers both branches of the upper bound in any dimension. The compression argument above is the one used in the Lean proof.
 
 The [joint spectral radius](ScalingSources.md#partial-attenuation-and-switched-products) concerns long products. In this example the same pair also attains the norm bound for every finite length. The role of the transpose is classical. [Plischke and Wirth](ScalingSources.md#switching-and-optimal-relaxation) prove Euclidean extremality for semigroups closed under adjoints. [Dai's finite-family criterion](ScalingSources.md#switching-and-optimal-relaxation) applies to the maximizing pair through the product $T^\top T$. Here the shared column budget determines the value of the gain. With unequal column weights, transposition can change the cost.
 
