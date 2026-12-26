@@ -19702,6 +19702,2248 @@ theorem completion_family_gap {a b r : ℝ} (ha : 0 < a) (hb : b = a*(r^3+2*r)) 
 
 end Completion
 
+/-! ## Products of relaxed interface exchanges -/
+
+section ExchangeReturn
+
+/-- One admissible interface exchange in the coordinates of gainFailure. -/
+def Step (t B x y X Y : ℝ) : Prop :=
+  ∃ u v w z : ℝ,
+    (∀ p q : ℝ, (u+v)*p^2 + 2*w*p*q + (u-v)*q^2 ≤ p^2+q^2) ∧
+    (u+v)^2 + (w+z)^2 + ((w-z)^2 + (u-v)^2) ≤ B ∧
+    (t+2)*X = (t+u+v)*x + (w-z)*y ∧
+    (t+2)*Y = (w+z)*x + (t+u-v)*y
+
+/-- The two steps may use different discrepancies. -/
+def Returns (t B : ℝ) : Prop :=
+  ∃ x y X Y : ℝ, 0 < x^2+y^2 ∧ Step t B x y X Y ∧ Step t B X Y x y
+
+theorem equal_weight {t B : ℝ} (ht : 0 ≤ t) :
+    gainFailure t 1 B ↔ 4*(t+1) ≤ B := by
+  obtain ⟨b,hb,h⟩ := gain_endpoint ht
+  have he : 1*b*(2+b)^3 = 4*t*(2+b+t) := by
+    linear_combination ((2+b)^2+2*t)*h
+  have he' : 2*t/(2+b) = b := (div_eq_iff (by linarith : (2:ℝ)+b ≠ 0)).mpr h.symm
+  rw [gain_threshold ht (le_refl 1) hb h.le he, he',
+      show (2+b)^2+1*b^2=4*(t+1) by linarith]
+
+theorem nondecrease {t B x y X Y : ℝ} (h : Step t B x y X Y)
+    (hx : 0 < x^2+y^2) (hn : x^2+y^2 ≤ X^2+Y^2) : gainFailure t 1 B := by
+  obtain ⟨u,v,w,z,hw,hc,hX,hY⟩ := h
+  let d := Real.sqrt (x^2+y^2)
+  have hd : d^2 = x^2+y^2 := Real.sq_sqrt hx.le
+  have hp : 0 < d := Real.sqrt_pos.mpr hx
+  refine ⟨u,v,w,z,x/d,y/d,hw,by simpa only [one_mul] using hc,?_,?_⟩
+  · rw [div_pow,div_pow,← add_div,hd,div_self hx.ne']
+  · rw [← mul_div_assoc,← mul_div_assoc,← add_div,← hX,
+        ← mul_div_assoc,← mul_div_assoc,← add_div,← hY,div_pow,div_pow,← add_div]
+    apply (le_div_iff₀ (sq_pos_of_pos hp)).mpr
+    rw [hd,mul_pow,mul_pow,← mul_add]
+    exact mul_le_mul_of_nonneg_left hn (sq_nonneg _)
+
+theorem returns_require_gain {t B : ℝ} (ht : 0 ≤ t) (h : Returns t B) :
+    gainFailure t 1 B := by
+  obtain ⟨x,y,X,Y,hx,h₁,h₂⟩ := h
+  rcases le_total (x^2+y^2) (X^2+Y^2) with h|h
+  · exact nondecrease h₁ hx h
+  · have hp : 0 < X^2+Y^2 := by
+      by_contra! hb
+      have hX : X = 0 := by nlinarith [sq_nonneg Y]
+      have hY : Y = 0 := by nlinarith [sq_nonneg X]
+      obtain ⟨u,v,w,z,_,_,hx',hy'⟩ := h₂
+      have ht' : t+2 ≠ 0 := by linarith
+      rw [hX,hY,mul_zero,mul_zero,zero_add] at hx' hy'
+      rw [(mul_eq_zero.mp hx').resolve_left ht', (mul_eq_zero.mp hy').resolve_left ht'] at hx
+      norm_num at hx
+    exact nondecrease h₂ hp h
+
+theorem transpose_pair {t B b : ℝ} (he : b*(2+b)=2*t)
+    (hB : 4*(t+1) ≤ B) :
+    Step t B (2+b) b b (2+b) ∧ Step t B b (2+b) (2+b) b := by
+  have hw : ∀ p q : ℝ, (0+0)*p^2+2*1*p*q+(0-0)*q^2 ≤ p^2+q^2 := by
+    intro p q
+    linarith [sq_nonneg (p-q)]
+  constructor
+  · refine ⟨0,0,1,1+b,hw,?_,?_,?_⟩ <;> linarith
+  · refine ⟨0,0,1,-(1+b),hw,?_,?_,?_⟩ <;> linarith
+
+theorem return_threshold {t B : ℝ} (ht : 0 ≤ t) :
+    Returns t B ↔ 4*(t+1) ≤ B := by
+  constructor
+  · exact fun h => (equal_weight ht).mp (returns_require_gain ht h)
+  · intro hB
+    obtain ⟨b,hb,he⟩ := gain_endpoint ht
+    exact ⟨2+b,b,b,2+b,by positivity,transpose_pair he hB⟩
+
+theorem return_window {t B : ℝ} (ht : 0 ≤ t) :
+    (Returns t B ∧ ¬ spectralFailure t 1 B) ↔
+    4*(t+1) ≤ B ∧ B < min ((2*t+2)^2) ((2*t+4)*2) := by
+  rw [return_threshold ht,spectral_critical (le_refl 1) ht,not_le]
+  norm_num
+
+theorem strict_separation {t : ℝ} (ht : 0 < t) :
+    Returns t (4*(t+1)) ∧ ¬ spectralFailure t 1 (4*(t+1)) := by
+  rw [return_window ht.le]
+  exact ⟨le_rfl,lt_min (by nlinarith) (by linarith)⟩
+
+end ExchangeReturn
+
+section ExchangeProducts
+
+set_option maxHeartbeats 1300000
+
+/-- Numerator of the worst gain at equal column weights. -/
+def exchangeTop (t B : ℝ) : ℝ :=
+  if B ≤ 1 then t + Real.sqrt B else Real.sqrt (4*t*(t+1)+B)-t
+
+theorem exchange_small {u v w z x y t B : ℝ} (ht : 0 ≤ t) (hb : 0 ≤ B)
+    (hc : (u+v)^2+(w+z)^2+((w-z)^2+(u-v)^2) ≤ B) :
+    ((t+u+v)*x+(w-z)*y)^2+((w+z)*x+(t+u-v)*y)^2 ≤
+      (t+Real.sqrt B)^2*(x^2+y^2) := by
+  let a := (u+v)*x+(w-z)*y
+  let b := (w+z)*x+(u-v)*y
+  have hn := add_nonneg (sq_nonneg x) (sq_nonneg y)
+  have he : a^2+b^2 ≤ B*(x^2+y^2) := by
+    unfold a b
+    linarith only [mul_le_mul_of_nonneg_right hc hn,
+      sq_nonneg ((u+v)*y-(w-z)*x), sq_nonneg ((w+z)*y-(u-v)*x)]
+  have hd : x*a+y*b ≤ Real.sqrt B*(x^2+y^2) := by
+    apply le_of_sq_le_sq _ (mul_nonneg (Real.sqrt_nonneg _) hn)
+    rw [mul_pow, Real.sq_sqrt hb]
+    linarith only [mul_le_mul_of_nonneg_right he hn, sq_nonneg (x*b-y*a)]
+  have h : (t*x+a)^2+(t*y+b)^2 ≤ (t+Real.sqrt B)^2*(x^2+y^2) := by
+    linarith only [mul_le_mul_of_nonneg_left hd ht,he,
+      congrArg (fun q : ℝ => q*(x^2+y^2)) (Real.sq_sqrt hb)]
+  unfold a b at h
+  linarith only [h]
+
+theorem exchange_large {u v w z x y t B : ℝ} (ht : 0 ≤ t)
+    (hw : ∀ p q : ℝ, (u+v)*p^2+2*w*p*q+(u-v)*q^2 ≤ p^2+q^2)
+    (hc : (u+v)^2+(w+z)^2+((w-z)^2+(u-v)^2) ≤ B) :
+    ((t+u+v)*x+(w-z)*y)^2+((w+z)*x+(t+u-v)*y)^2 ≤
+      (Real.sqrt (4*t*(t+1)+B)-t)^2*(x^2+y^2) := by
+  let q := Real.sqrt (v^2+w^2)
+  let r := Real.sqrt ((t+u)^2+z^2)
+  have hq : 0 ≤ q := Real.sqrt_nonneg _
+  have hr : 0 ≤ r := Real.sqrt_nonneg _
+  have hq2 : q^2 = v^2+w^2 := Real.sq_sqrt (by positivity)
+  have hr2 : r^2 = (t+u)^2+z^2 := Real.sq_sqrt (by positivity)
+  have hp := (polar_work hq hq2).mp hw
+  have hb : (r+q+t)^2 ≤ 4*t*(t+1)+B := by
+    linarith only [hr2,hq2,hc,sq_nonneg (r-(q+t)),mul_le_mul_of_nonneg_left hp ht]
+  have htop : r+q ≤ Real.sqrt (4*t*(t+1)+B)-t :=
+    le_sub_iff_add_le.mpr (Real.le_sqrt_of_sq_le hb)
+  let a := (t+u)*x-z*y
+  let b := z*x+(t+u)*y
+  let c := v*x+w*y
+  let d := w*x-v*y
+  have hn := add_nonneg (sq_nonneg x) (sq_nonneg y)
+  have h₁ : a^2+b^2 = r^2*(x^2+y^2) := by unfold a b; rw [hr2]; ring
+  have h₂ : c^2+d^2 = q^2*(x^2+y^2) := by unfold c d; rw [hq2]; ring
+  have hd : a*c+b*d ≤ r*q*(x^2+y^2) := by
+    apply le_of_sq_le_sq _ (mul_nonneg (mul_nonneg hr hq) hn)
+    calc
+      _ ≤ (a^2+b^2)*(c^2+d^2) := by linarith only [sq_nonneg (a*d-b*c)]
+      _ = _ := by rw [h₁,h₂]; ring
+  have h : (a+c)^2+(b+d)^2 ≤ (r+q)^2*(x^2+y^2) := by
+    linarith only [hd,h₁,h₂]
+  unfold a b c d at h
+  exact le_trans (by linarith only [h] :
+      ((t+u+v)*x+(w-z)*y)^2+((w+z)*x+(t+u-v)*y)^2 ≤ (r+q)^2*(x^2+y^2))
+    (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (add_nonneg hr hq) htop 2) hn)
+
+theorem exchange_upper {x y X Y t B : ℝ} (ht : 0 ≤ t) (hb : 0 ≤ B)
+    (h : Step t B x y X Y) :
+    X^2+Y^2 ≤ (exchangeTop t B/(t+2))^2*(x^2+y^2) := by
+  obtain ⟨u,v,w,z,hw,hc,hX,hY⟩ := h
+  rw [div_pow,div_mul_eq_mul_div]
+  apply (le_div_iff₀ (show 0 < (t+2)^2 by positivity)).mpr
+  rw [mul_comm, mul_add,← mul_pow,← mul_pow,hX,hY]
+  unfold exchangeTop
+  split
+  · exact exchange_small ht hb hc
+  · exact exchange_large ht hw hc
+
+/-- A step can be used on any multiple of the same input. -/
+theorem exchange_scale {t B x y X Y : ℝ} (h : Step t B x y X Y) (c : ℝ) :
+    Step t B (c*x) (c*y) (c*X) (c*Y) := by
+  obtain ⟨u,v,w,z,hw,hc,hX,hY⟩ := h
+  refine ⟨u,v,w,z,hw,hc,?_,?_⟩
+  · linear_combination c*hX
+  · linear_combination c*hY
+
+theorem exchange_swap {t B x y X Y : ℝ} (h : Step t B x y X Y) :
+    Step t B y x Y X := by
+  obtain ⟨u,v,w,z,hw,hc,hX,hY⟩ := h
+  refine ⟨u,-v,w,-z,?_,?_,?_,?_⟩
+  · intro p q
+    linarith only [hw q p]
+  · linarith only [hc]
+  · linarith only [hY]
+  · linarith only [hX]
+
+theorem exchange_low_witness {t B : ℝ} (ht : 0 ≤ t) (hb : 0 ≤ B) (h : B ≤ 1) :
+    Step t B 1 1 (exchangeTop t B/(t+2)*1) (exchangeTop t B/(t+2)*1) := by
+  let s := Real.sqrt B
+  have hs : s^2 = B := Real.sq_sqrt hb
+  have hu : s ≤ 1 := by nlinarith
+  have hp : 0 ≤ s := Real.sqrt_nonneg _
+  have hm : (t+2)*(exchangeTop t B/(t+2)*1) = t+s := by
+    rw [mul_one, mul_div_cancel₀ _ (by linarith : t+2 ≠ 0),exchangeTop,ite_eq_left h]
+  refine ⟨s/2,0,s/2,0,?_,?_,?_,?_⟩
+  · intro x y
+    linarith only [mul_nonneg (sub_nonneg.mpr hu) (add_nonneg (sq_nonneg x) (sq_nonneg y)),
+      mul_nonneg hp (sq_nonneg (x-y))]
+  · linarith only [hs]
+  · linarith only [hm]
+  · linarith only [hm]
+
+theorem exchange_high_witness {t B : ℝ} (ht : 0 ≤ t) (h : 1 < B) :
+    ∃ x y : ℝ, 0 < x^2+y^2 ∧
+      Step t B x y (exchangeTop t B/(t+2)*y) (exchangeTop t B/(t+2)*x) := by
+  let k := Real.sqrt (4*t*(t+1)+B)
+  let q := k/2-t
+  have hk : k^2 = 4*t*(t+1)+B := Real.sq_sqrt (by nlinarith)
+  have hu : 1 < 2*q := by
+    have hp : 0 ≤ k := Real.sqrt_nonneg _
+    unfold q
+    nlinarith
+  let z := Real.sqrt ((2*t+1)*(2*q-1))
+  have hz : z^2=(2*t+1)*(2*q-1) :=
+    Real.sq_sqrt (mul_nonneg (by linarith) (by linarith))
+  have hz' : 0 ≤ z := Real.sqrt_nonneg _
+  have hb : B = 4*q^2+8*t*q-4*t := by unfold q; linarith only [hk]
+  have hm (a : ℝ) : (t+2)*(exchangeTop t B/(t+2)*a)=(t+2*q)*a := by
+    rw [←mul_assoc,mul_div_cancel₀ _ (by linarith : t+2 ≠ 0),exchangeTop,ite_eq_right (not_le.mpr h)]
+    unfold q k
+    ring
+  refine ⟨t+q+z,t+1-q,add_pos_of_pos_of_nonneg (sq_pos_of_pos (by linarith)) (sq_nonneg _),
+    1-q,0,q,z,?_,?_,?_,?_⟩
+  · intro x y
+    linarith only [mul_nonneg (by linarith : 0 ≤ q) (sq_nonneg (x-y))]
+  · linarith only [hz,hb]
+  · rw [hm]
+    ring
+  · rw [hm]
+    linarith only [hz]
+
+theorem exchange_witness {t B : ℝ} (ht : 0 ≤ t) (hb : 0 ≤ B) :
+    ∃ x y : ℝ, 0 < x^2+y^2 ∧
+      Step t B x y (exchangeTop t B/(t+2)*y) (exchangeTop t B/(t+2)*x) := by
+  rcases le_or_gt B 1 with h|h
+  · exact ⟨1,1,by norm_num,exchange_low_witness ht hb h⟩
+  · exact exchange_high_witness ht h
+
+/-- A chain of n exchanges, allowing a new admissible matrix at each step. -/
+def Exchanges (t B : ℝ) : ℕ → ℝ → ℝ → ℝ → ℝ → Prop
+  | 0, x, y, X, Y => X=x ∧ Y=y
+  | n+1, x, y, X, Y => ∃ a b : ℝ, Step t B x y a b ∧ Exchanges t B n a b X Y
+
+theorem exchange_envelope {t B : ℝ} (ht : 0 ≤ t) (hb : 0 ≤ B) (n : ℕ)
+    {x y X Y : ℝ} (h : Exchanges t B n x y X Y) :
+    X^2+Y^2 ≤ ((exchangeTop t B/(t+2))^2)^n*(x^2+y^2) := by
+  induction n generalizing x y with
+  | zero =>
+    change X=x ∧ Y=y at h
+    rw [pow_zero, one_mul,h.1,h.2]
+  | succ n ih =>
+    obtain ⟨a,b,hs,hn⟩ := h
+    rw [pow_succ _ n,mul_assoc]
+    exact le_trans (ih hn)
+      (mul_le_mul_of_nonneg_left (exchange_upper ht hb hs) (by positivity))
+
+theorem exchange_repeat {t B x y c : ℝ} (h : Step t B x y (c*y) (c*x)) (n : ℕ) :
+    ∃ X Y : ℝ, Exchanges t B n x y X Y ∧ X^2+Y^2 = (c^2)^n*(x^2+y^2) := by
+  induction n generalizing x y with
+  | zero => exact ⟨x,y,⟨rfl,rfl⟩,by ring⟩
+  | succ n ih =>
+    have h' : Step t B (c*y) (c*x) (c*(c*x)) (c*(c*y)) :=
+      exchange_scale (exchange_swap h) c
+    obtain ⟨X,Y,hs,he⟩ := ih h'
+    exact ⟨X,Y,⟨c*y,c*x,h,hs⟩,by rw [he, pow_succ _ n]; ring⟩
+
+theorem exchange_sharp {t B K : ℝ} (ht : 0 ≤ t) (hb : 0 ≤ B) (n : ℕ) :
+    (∀ x y X Y : ℝ, Exchanges t B n x y X Y → X^2+Y^2 ≤ K*(x^2+y^2)) ↔
+      ((exchangeTop t B/(t+2))^2)^n ≤ K := by
+  constructor
+  · intro h
+    obtain ⟨x,y,hp,hs⟩ := exchange_witness ht hb
+    obtain ⟨X,Y,hn,he⟩ := exchange_repeat hs n
+    exact le_of_mul_le_mul_right (he.symm.trans_le (h x y X Y hn)) hp
+  · intro h x y X Y hn
+    exact le_trans (exchange_envelope ht hb n hn)
+      (mul_le_mul_of_nonneg_right h (by positivity))
+
+theorem exchange_rate {t B : ℝ} (ht : 0 ≤ t) (hb : 0 ≤ B) :
+    (exchangeTop t B/(t+2))^2 < 1 ↔ B < 4*(t+1) := by
+  have hw : 0 < t+2 := by linarith
+  have hk : 0 ≤ 4*t*(t+1)+B := by positivity
+  have htop : 0 ≤ exchangeTop t B := by
+    unfold exchangeTop
+    split
+    · positivity
+    · exact sub_nonneg.mpr (Real.le_sqrt_of_sq_le (by nlinarith))
+  conv_lhs => rhs; rw [← one_pow (M:=ℝ) 2]
+  rw [sq_lt_sq₀ (div_nonneg htop hw.le) zero_le_one, div_lt_iff₀ hw,one_mul]
+  unfold exchangeTop
+  split
+  · have := Real.sq_sqrt hb
+    constructor <;> intro <;> nlinarith
+  · have hsq := Real.sq_sqrt hk
+    have := Real.sqrt_nonneg (4*t*(t+1)+B)
+    constructor <;> intro <;> nlinarith
+
+/-- Uniform geometric decay is required for every horizon and every choice of
+admissible steps. The prefactor need not be one. -/
+def ExchangeDecay (t B : ℝ) : Prop :=
+  ∃ C σ : ℝ, 0 < C ∧ 0 ≤ σ ∧ σ < 1 ∧
+    ∀ (n : ℕ) (x y X Y : ℝ), Exchanges t B n x y X Y →
+      X^2+Y^2 ≤ C*σ^n*(x^2+y^2)
+
+theorem exchange_decay_iff {t B : ℝ} (ht : 0 ≤ t) (hb : 0 ≤ B) :
+    ExchangeDecay t B ↔ B < 4*(t+1) := by
+  rw [← exchange_rate ht hb]
+  constructor
+  · rintro ⟨C,σ,hC,hσ,hσ',h⟩
+    obtain ⟨n,hn⟩ := exists_pow_lt_of_lt_one (one_div_pos.mpr hC) hσ'
+    have hs : C*σ^n < 1 := by rw [mul_comm]; exact (lt_div_iff₀ hC).mp hn
+    by_contra! hbad
+    exact hs.not_ge ((one_le_pow₀ hbad).trans ((exchange_sharp ht hb n).mp (h n)))
+  · intro h
+    refine ⟨1,_,one_pos,sq_nonneg _,h,?_⟩
+    intro n x y X Y hn
+    rw [one_mul]
+    exact exchange_envelope ht hb n hn
+
+theorem exchange_decay_iff_no_return {t B : ℝ} (ht : 0 ≤ t) (hb : 0 ≤ B) :
+    ExchangeDecay t B ↔ ¬ Returns t B := by
+  rw [exchange_decay_iff ht hb,return_threshold ht,not_le]
+/-! ## Optimal relaxation at a fixed budget -/
+
+def exchangeGain (B w : ℝ) : ℝ :=
+  if B ≤ 1 then 1+(Real.sqrt B-2)*w
+  else Real.sqrt (4-12*w+(B+8)*w^2)+2*w-1
+
+def exchangeChoice (B : ℝ) : ℝ :=
+  if B+2*Real.sqrt B ≤ 4 then 1/2
+  else (6-4*Real.sqrt ((B-1)/(B+4)))/(B+8)
+
+theorem exchange_rescale {t B w : ℝ} (ht : 0 ≤ t) (hb : 0 ≤ B)
+    (hw : 0 < w) (he : w*(t+2)=1) :
+    exchangeTop t B/(t+2) = exchangeGain B w := by
+  have hw' : 1/(t+2) = w := (div_eq_iff (by linarith : t+2 ≠ 0)).mpr he.symm
+  rw [div_eq_mul_one_div,hw']
+  unfold exchangeTop exchangeGain
+  split
+  · linarith only [he]
+  · have hr : 0 ≤ 4*t*(t+1)+B := by positivity
+    have hs : Real.sqrt (4-12*w+(B+8)*w^2) = Real.sqrt (4*t*(t+1)+B)*w := by
+      rw [show 4-12*w+(B+8)*w^2 = (4*t*(t+1)+B)*w^2 by
+            linear_combination -(4*t*w+4-4*w)*he,
+          Real.sqrt_mul hr, Real.sqrt_sq hw.le]
+    rw [hs]
+    linarith only [he]
+
+theorem exchange_transition {B : ℝ} (hb : 0 ≤ B) :
+    B+2*Real.sqrt B ≤ 4 ↔ B ≤ 6-2*Real.sqrt 5 := by
+  have ha := Real.sq_sqrt hb
+  have hs := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 5)
+  have hp := Real.sqrt_nonneg B
+  have hq : 1 ≤ Real.sqrt 5 := by nlinarith [Real.sqrt_nonneg 5]
+  have hh : B+2*Real.sqrt B ≤ 4 ↔ Real.sqrt B+1 ≤ Real.sqrt 5 := by
+    rw [← sq_le_sq₀ (by positivity : 0 ≤ Real.sqrt B + 1) (Real.sqrt_nonneg 5)]
+    constructor <;> intro <;> linarith
+  rw [hh,← le_sub_iff_add_le,← sq_le_sq₀ hp (sub_nonneg.mpr hq)]
+  constructor <;> intro <;> linarith
+
+theorem exchange_support {B v w d : ℝ} (hb : 1 < B) (hd : 0 ≤ d)
+    (he : 4-12*v+(B+8)*v^2 = d^2)
+    (hs : 0 ≤ (6-(B+8)*v-2*d)*(v-w)) (hne : w ≠ v) :
+    exchangeGain B v < exchangeGain B w := by
+  have h : (d+2*(v-w))^2 < 4-12*w+(B+8)*w^2 := by
+    linarith only [he,hs,mul_pos (by linarith : 0 < B+4) (sq_pos_of_ne_zero (sub_ne_zero.mpr hne))]
+  have h' := Real.lt_sqrt_of_sq_lt h
+  unfold exchangeGain
+  rw [ite_eq_right (not_le.mpr hb),ite_eq_right (not_le.mpr hb),he,Real.sqrt_sq hd]
+  linarith only [h']
+
+theorem exchange_interior {B : ℝ} (hb : 1 < B) (h : 4 < B+2*Real.sqrt B) :
+    let v := exchangeChoice B
+    let d := 2*Real.sqrt ((B-1)/(B+4))
+    0 < v ∧ v < 1/2 ∧ 4-12*v+(B+8)*v^2 = d^2 ∧ 6-(B+8)*v-2*d=0 := by
+  let r := Real.sqrt ((B-1)/(B+4))
+  have hr : 0 ≤ r := Real.sqrt_nonneg _
+  have hp : 0 < B+4 := by linarith
+  have hp' : 0 < B+8 := by linarith
+  have hrr : r^2*(B+4) = B-1 :=
+    (eq_div_iff hp.ne').mp (Real.sq_sqrt (div_nonneg (by linarith) hp.le))
+  have h1 : r < 1 := by
+    by_contra! h'
+    nlinarith only [hrr, mul_le_mul_of_nonneg_right (one_le_pow₀ h' (n:=2)) hp.le]
+  let v := exchangeChoice B
+  have hv : v = (6-4*r)/(B+8) := ite_eq_right (not_le.mpr h)
+  have hv' : (B+8)*v = 6-4*r := by rw [hv,mul_div_cancel₀ _ hp'.ne']
+  have h2 : 4-B < 8*r := by
+    by_cases hB : B ≤ 4
+    · have hl : 0 ≤ 4-B := by linarith
+      have hc : (4-B)^2 < (2*Real.sqrt B)^2 :=
+        (sq_lt_sq₀ hl (by positivity)).mpr (by linarith)
+      have ha : 0 < 4*B-(4-B)^2 := by
+        linarith only [Real.sq_sqrt (by linarith : 0 ≤ B),hc]
+      rw [← sq_lt_sq₀ hl (by positivity : 0 ≤ 8*r)]
+      apply lt_of_mul_lt_mul_right _ hp.le
+      linarith only [hrr,mul_pos hp' ha]
+    · linarith
+  change 0 < v ∧ v < 1/2 ∧ 4-12*v+(B+8)*v^2=(2*r)^2 ∧ 6-(B+8)*v-2*(2*r)=0
+  refine ⟨by rw [hv]; exact div_pos (by linarith) hp', ?_, ?_, by linarith only [hv']⟩
+  · rw [hv,div_lt_iff₀ hp']
+    linarith only [h2]
+  · apply mul_left_cancel₀ hp'.ne'
+    linear_combination ((B+8)*v-6-4*r)*hv' - 4*hrr
+
+theorem exchange_optimal {B : ℝ} (hb : 0 ≤ B) :
+    0 < exchangeChoice B ∧ exchangeChoice B ≤ 1/2 ∧
+    ∀ w : ℝ, 0 < w → w ≤ 1/2 → w ≠ exchangeChoice B →
+      exchangeGain B (exchangeChoice B) < exchangeGain B w := by
+  by_cases h : B+2*Real.sqrt B ≤ 4
+  · rw [exchangeChoice,ite_eq_left h]
+    refine ⟨by norm_num,le_rfl,?_⟩
+    intro w _ hw hne
+    rcases le_or_gt B 1 with hl|hl
+    · have hs : Real.sqrt B < 2 := by nlinarith [Real.sq_sqrt hb]
+      unfold exchangeGain
+      rw [ite_eq_left hl,ite_eq_left hl]
+      linarith only [mul_lt_mul_of_neg_left (lt_of_le_of_ne hw hne) (sub_neg.mpr hs)]
+    · apply exchange_support hl (by positivity : 0 ≤ Real.sqrt B/2) _ _ hne
+      · linarith only [Real.sq_sqrt hb]
+      · exact mul_nonneg (by linarith) (by linarith)
+  · have hB : 1 < B := by
+      by_contra! h'
+      have : Real.sqrt B ≤ 1 := by nlinarith [Real.sq_sqrt hb]
+      linarith
+    obtain ⟨hv,hu,he,hs⟩ := exchange_interior hB (lt_of_not_ge h)
+    refine ⟨hv,hu.le,?_⟩
+    intro w _ _ hne
+    exact exchange_support hB (by positivity) he (by rw [hs,zero_mul]) hne
+
+theorem exchange_positive_gain {B w : ℝ} (hb : 0 ≤ B) (hw : 0 < w) (h : w ≤ 1/2) :
+    0 ≤ exchangeGain B w := by
+  have ht : 0 ≤ 1/w-2 := sub_nonneg.mpr ((le_div_iff₀ hw).mpr (by linarith))
+  have he : w*(1/w-2+2)=1 := by rw [sub_add_cancel, mul_one_div_cancel hw.ne']
+  rw [←exchange_rescale ht hb hw he]
+  apply div_nonneg _ (by linarith)
+  unfold exchangeTop
+  split
+  · positivity
+  · exact sub_nonneg.mpr (Real.le_sqrt_of_sq_le (by nlinarith [sq_nonneg (1/w-2)]))
+
+theorem exchange_optimal_gain {B : ℝ} (hb : 0 ≤ B) :
+    0 ≤ exchangeGain B (exchangeChoice B) ∧ exchangeGain B (exchangeChoice B) < 1 := by
+  obtain ⟨hv,hv',h⟩ := exchange_optimal hb
+  refine ⟨exchange_positive_gain hb hv hv',?_⟩
+  let w := 1/(B+2)
+  have hw : 0 < w := by unfold w; positivity
+  have hu : w ≤ 1/2 := one_div_le_one_div_of_le (by norm_num) (by linarith)
+  have he : w*(B+2)=1 := one_div_mul_cancel (by positivity : B+2 ≠ 0)
+  have h1 : exchangeGain B w < 1 := by
+    rw [←exchange_rescale hb hb hw he]
+    nlinarith only [(exchange_rate (t:=B) hb hb).mpr (by linarith),sq_nonneg (exchangeTop B B/(B+2)-1)]
+  by_cases h' : w = exchangeChoice B
+  · rw [← h']; exact h1
+  · exact lt_trans (h w hw hu h') h1
+
+theorem exchange_gain_sharp {B K w : ℝ} (hb : 0 ≤ B)
+    (hw : 0 < w) (hu : w ≤ 1/2) (n : ℕ) :
+    (∀ x y X Y : ℝ, Exchanges (1/w-2) B n x y X Y → X^2+Y^2 ≤ K*(x^2+y^2)) ↔
+      ((exchangeGain B w)^2)^n ≤ K := by
+  have ht : 0 ≤ 1/w-2 := sub_nonneg.mpr ((le_div_iff₀ hw).mpr (by linarith))
+  have he : w*(1/w-2+2)=1 := by rw [sub_add_cancel, mul_one_div_cancel hw.ne']
+  rw [exchange_sharp ht hb,exchange_rescale ht hb hw he]
+
+theorem exchange_optimal_horizon {B w : ℝ} (hb : 0 ≤ B) (hw : 0 < w)
+    (hu : w ≤ 1/2) (hne : w ≠ exchangeChoice B) (n : ℕ) (hn : n ≠ 0) :
+    ((exchangeGain B (exchangeChoice B))^2)^n < ((exchangeGain B w)^2)^n := by
+  have hp := (exchange_optimal_gain hb).1
+  exact pow_lt_pow_left₀ ((sq_lt_sq₀ hp (exchange_positive_gain hb hw hu)).mpr
+    ((exchange_optimal hb).2.2 w hw hu hne)) (sq_nonneg _) hn
+
+end ExchangeProducts
+
+/-! ## Exact reduction to two measured directions -/
+
+section TwoDirectionCompression
+
+set_option maxHeartbeats 1200000
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {x y : E}
+
+/-- Two orthogonal coordinates of a measured response. -/
+theorem compression_bessel (hx : ‖x‖ = 1) (hy : ‖y‖ = 1)
+    (hxy : ⟪x,y⟫ = 0) (v : E) :
+    ⟪v,x⟫^2 + ⟪v,y⟫^2 ≤ ‖v‖^2 := by
+  have hh : ⟪y,x⟫ = 0 := (real_inner_comm _ _).trans hxy
+  have h := real_inner_self_nonneg (x := v - ⟪v,x⟫ • x - ⟪v,y⟫ • y)
+  simp only [inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right,
+    real_inner_self_eq_norm_sq x, real_inner_self_eq_norm_sq y, real_inner_self_eq_norm_sq v,
+    hx, hy, hxy, hh, real_inner_comm v x, real_inner_comm v y] at h
+  linarith
+
+/-- Isolating one weakest direction in a weighted Parseval sum. -/
+theorem compression_row (b : OrthonormalBasis ι ℝ E) (j : ι) (q : ι → ℝ) (d : ℝ)
+    (hp : 0 ≤ q j) (hd : q j ≤ d) (hb : ∀ i, i ≠ j → d ≤ q i)
+    (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) (hxy : ⟪x,y⟫ = 0) (he : ⟪b j,y⟫ = 0) (v : E) :
+    q j * ⟪v,x⟫^2 + d * ⟪v,y⟫^2 ≤ ∑ i, q i * ⟪v,b i⟫^2 := by
+  classical
+  have h1 := mul_le_mul_of_nonneg_left (compression_bessel hx hy hxy v) hp
+  have h2 := mul_le_mul_of_nonneg_left
+    (compression_bessel (b.orthonormal.norm_eq_one j) hy he v) (sub_nonneg.mpr hd)
+  calc
+    _ ≤ d * ‖v‖^2 - (d - q j) * ⟪v,b j⟫^2 := by linarith only [h1, h2]
+    _ = ∑ i, (d * ⟪v,b i⟫^2 - if i = j then (d-q j) * ⟪v,b j⟫^2 else 0) := by
+      rw [Finset.sum_sub_distrib, ← Finset.mul_sum, b.sum_sq_inner_left]
+      simp
+    _ ≤ _ := by
+      refine Finset.sum_le_sum fun i _ => ?_
+      by_cases h : i = j
+      · subst i
+        rw [ite_eq_left rfl]
+        exact le_of_eq (by ring)
+      · rw [ite_eq_right h, sub_zero]
+        exact mul_le_mul_of_nonneg_right (hb i h) (sq_nonneg _)
+
+/-- The two columns in the compressed plane receive the two smallest weights. -/
+theorem compression_cost [FiniteDimensional ℝ E] (A : E →ₗ[ℝ] E)
+    (b : OrthonormalBasis ι ℝ E) (j : ι) (q : ι → ℝ) (d : ℝ)
+    (hp : 0 ≤ q j) (hd : q j ≤ d) (hb : ∀ i, i ≠ j → d ≤ q i)
+    (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) (hxy : ⟪x,y⟫ = 0) (he : ⟪b j,y⟫ = 0) :
+    q j * (⟪x,A x⟫^2 + ⟪y,A x⟫^2) + d * (⟪x,A y⟫^2 + ⟪y,A y⟫^2)
+      ≤ ∑ i, q i * ‖A (b i)‖^2 := by
+  have h := compression_row b j q d hp hd hb hx hy hxy he
+  have h1 := h (adjoint A x)
+  have h2 := h (adjoint A y)
+  simp only [adjoint_inner_left] at h1 h2
+  have hz := add_le_add h1 h2
+  rw [← Finset.sum_add_distrib] at hz
+  have hz' := hz.trans (show _ ≤ ∑ i, q i * ‖A (b i)‖^2 from by
+    refine Finset.sum_le_sum fun i _ => ?_
+    have hi : 0 ≤ q i := by
+      by_cases hij : i = j
+      · exact hij.symm ▸ hp
+      · exact hp.trans (hd.trans (hb i hij))
+    rw [← mul_add, real_inner_comm (A (b i)) x, real_inner_comm (A (b i)) y]
+    exact mul_le_mul_of_nonneg_left (compression_bessel hx hy hxy (A (b i))) hi)
+  linarith only [hz']
+
+theorem compression_work (A : E →ₗ[ℝ] E) (hw : ∀ z, ⟪z,A z⟫ ≤ ‖z‖^2)
+    (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) (hxy : ⟪x,y⟫ = 0) (X Y : ℝ) :
+    ⟪x,A x⟫ * X^2 + (⟪x,A y⟫ + ⟪y,A x⟫) * X * Y + ⟪y,A y⟫ * Y^2 ≤ X^2 + Y^2 := by
+  have hh : ⟪y,x⟫ = 0 := (real_inner_comm _ _).trans hxy
+  have h := hw (X • x + Y • y)
+  rw [← real_inner_self_eq_norm_sq] at h
+  simp only [map_add, map_smul, inner_add_left, inner_add_right, real_inner_smul_left,
+    real_inner_smul_right, real_inner_self_eq_norm_sq x, real_inner_self_eq_norm_sq y, hx, hy, hxy, hh] at h
+  linarith only [h]
+
+theorem compression_extend {u : E} (hn : 2 ≤ finrank ℝ E) (hu : ‖u‖ = 1) (z : E) :
+    ∃ v : E, ‖v‖ = 1 ∧ ⟪u,v⟫ = 0 ∧ ∃ U V : ℝ, z = U • u + V • v := by
+  have hp : u ≠ 0 := by
+    intro h
+    rw [h, norm_zero] at hu
+    exact zero_ne_one hu
+  have mk : ∀ w : E, w ≠ 0 → ⟪u,w⟫ = 0 →
+      ∃ v : E, ‖v‖ = 1 ∧ ⟪u,v⟫ = 0 ∧ w = ‖w‖ • v := by
+    intro w hw h
+    refine ⟨‖w‖⁻¹ • w, ?_, ?_, ?_⟩
+    · rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (norm_nonneg w)),
+        inv_mul_cancel₀ (norm_ne_zero_iff.mpr hw)]
+    · rw [real_inner_smul_right, h, mul_zero]
+    · rw [smul_smul, mul_inv_cancel₀ (norm_ne_zero_iff.mpr hw), one_smul]
+  by_cases hz : z - ⟪u,z⟫ • u = 0
+  · have hd : (ℝ ∙ u)ᗮ ≠ ⊥ := by
+      intro h
+      have hs := Submodule.orthogonal_eq_bot_iff.mp h
+      have hv := finrank_span_singleton (K := ℝ) hp
+      rw [hs, finrank_top] at hv
+      exact (show ¬ (2:ℕ) ≤ 1 by decide) (hv ▸ hn)
+    obtain ⟨w,hw,hw'⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hd
+    obtain ⟨v,hv,huv,_⟩ := mk w hw'
+      (Submodule.mem_orthogonal_singleton_iff_inner_right.mp hw)
+    refine ⟨v,hv,huv,⟪u,z⟫,0,?_⟩
+    rw [zero_smul, add_zero]
+    exact sub_eq_zero.mp hz
+  · have ht : ⟪u,z - ⟪u,z⟫ • u⟫ = 0 := by
+      rw [inner_sub_right, real_inner_smul_right, real_inner_self_eq_norm_sq, hu]
+      ring
+    obtain ⟨v,hv,huv,hv'⟩ := mk _ hz ht
+    refine ⟨v,hv,huv,⟪u,z⟫,‖z - ⟪u,z⟫ • u‖,?_⟩
+    rw [← hv', add_sub_cancel]
+
+theorem compression_angle (a b : ℝ) :
+    ∃ c s : ℝ, c^2 + s^2 = 1 ∧ c*b - s*a = 0 := by
+  by_cases h : a^2+b^2 = 0
+  · have hb : b = 0 := by nlinarith [sq_nonneg a]
+    exact ⟨1,0,by norm_num,by rw [hb]; ring⟩
+  have h0 : 0 < a^2+b^2 := lt_of_le_of_ne (by positivity) (Ne.symm h)
+  have h1 := (Real.sqrt_pos.mpr h0).ne'
+  refine ⟨a/√(a^2+b^2),b/√(a^2+b^2),?_,?_⟩
+  · rw [div_pow, div_pow, ← add_div, Real.sq_sqrt h0.le, div_self h]
+  · field_simp
+    ring
+
+theorem compression_rotate {c s : ℝ} (h : c^2+s^2 = 1) (u v : E) (U V : ℝ) :
+    U • u + V • v =
+      (c*U + s*V) • (c • u + s • v) + (c*V - s*U) • (c • v - s • u) := by
+  have h1 : (c*U+s*V)*c - (c*V-s*U)*s = U := by linarith only [congrArg (· * U) h]
+  have h2 : (c*U+s*V)*s + (c*V-s*U)*c = V := by linarith only [congrArg (· * V) h]
+  calc
+    _ = ((c*U+s*V)*c - (c*V-s*U)*s) • u + ((c*U+s*V)*s + (c*V-s*U)*c) • v := by rw [h1,h2]
+    _ = _ := by
+      simp only [smul_add, smul_sub, smul_smul]
+      rw [sub_smul, add_smul]
+      abel
+
+/-- Orient a plane through a unit input and another vector so that its second
+axis avoids a prescribed direction. This also covers collinear vectors. -/
+theorem compression_plane {u : E} (hn : 2 ≤ finrank ℝ E) (hu : ‖u‖ = 1) (z e : E) :
+    ∃ x y : E, ‖x‖ = 1 ∧ ‖y‖ = 1 ∧ ⟪x,y⟫ = 0 ∧ ⟪e,y⟫ = 0 ∧
+      (∃ X Y : ℝ, u = X • x + Y • y) ∧ (∃ Z W : ℝ, z = Z • x + W • y) := by
+  obtain ⟨v,hv,huv,U,V,hz⟩ := compression_extend hn hu z
+  have hvu : ⟪v,u⟫ = 0 := (real_inner_comm _ _).trans huv
+  obtain ⟨c,s,hs,he⟩ := compression_angle ⟪e,u⟫ ⟪e,v⟫
+  refine ⟨c • u + s • v, c • v - s • u, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · suffices h : ⟪c • u + s • v, c • u + s • v⟫ = 1 by
+      rw [real_inner_self_eq_norm_sq] at h
+      nlinarith only [h, norm_nonneg (c • u + s • v)]
+    simp only [inner_add_left,inner_add_right,real_inner_smul_left,real_inner_smul_right,
+      real_inner_self_eq_norm_sq u,real_inner_self_eq_norm_sq v,hu,hv,huv,hvu]
+    linarith only [hs]
+  · suffices h : ⟪c • v - s • u, c • v - s • u⟫ = 1 by
+      rw [real_inner_self_eq_norm_sq] at h
+      nlinarith only [h, norm_nonneg (c • v - s • u)]
+    simp only [inner_sub_left,inner_sub_right,real_inner_smul_left,real_inner_smul_right,
+      real_inner_self_eq_norm_sq u,real_inner_self_eq_norm_sq v,hu,hv,huv,hvu]
+    linarith only [hs]
+  · simp only [inner_add_left,inner_sub_right,real_inner_smul_left,real_inner_smul_right,
+      real_inner_self_eq_norm_sq u,real_inner_self_eq_norm_sq v,hu,hv,huv,hvu]
+    ring
+  · rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right, he]
+  · refine ⟨c*1+s*0,c*0-s*1,?_⟩
+    rw [← compression_rotate hs u v 1 0, one_smul, zero_smul, add_zero]
+  · exact ⟨_,_,hz.trans (compression_rotate hs u v U V)⟩
+
+theorem compression_pythagoras (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) (hxy : ⟪x,y⟫ = 0)
+    (X Y : ℝ) : ‖X • x + Y • y‖^2 = X^2 + Y^2 := by
+  have hh : ⟪y,x⟫ = 0 := (real_inner_comm _ _).trans hxy
+  rw [← real_inner_self_eq_norm_sq]
+  simp only [inner_add_left, inner_add_right,real_inner_smul_left,real_inner_smul_right,
+    real_inner_self_eq_norm_sq x,real_inner_self_eq_norm_sq y,hx,hy,hxy,hh]
+  ring
+
+theorem compression_exact {z : E} (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) (hxy : ⟪x,y⟫ = 0)
+    (hz : ∃ X Y : ℝ, z = X • x + Y • y) :
+    ‖z‖^2 = ⟪x,z⟫^2 + ⟪y,z⟫^2 := by
+  obtain ⟨X,Y,rfl⟩ := hz
+  have hh : ⟪y,x⟫ = 0 := (real_inner_comm _ _).trans hxy
+  rw [compression_pythagoras hx hy hxy]
+  simp only [inner_add_right, real_inner_smul_right, real_inner_self_eq_norm_sq, hx, hy, hxy, hh]
+  ring
+
+theorem compression_gain_block {a b c d p q t X Y B : ℝ}
+    (hp : 0 < p)
+    (hw : ∀ U V : ℝ, a*U^2 + (b+c)*U*V + d*V^2 ≤ U^2 + V^2)
+    (hc : p*(a^2+c^2) + q*(b^2+d^2) ≤ B)
+    (hu : X^2 + Y^2 = 1)
+    (hg : (t+2)^2 ≤ ((t+a)*X + b*Y)^2 + (c*X + (t+d)*Y)^2) :
+    gainFailure t (q/p) (B/p) := by
+  refine ⟨(a+d)/2,(a-d)/2,(b+c)/2,(c-b)/2,X,Y,?_,?_,hu,?_⟩
+  · intro U V
+    linarith only [hw U V]
+  · field_simp
+    linarith only [hc]
+  · linarith only [hg]
+
+/-- A unit vector violating contraction produces a planar violation with
+a normalized cost no larger than the measured cost divided by the weakest weight. -/
+theorem compression_gain [FiniteDimensional ℝ E] (hn : 2 ≤ finrank ℝ E)
+    (A : E →ₗ[ℝ] E) (hw : ∀ z, ⟪z,A z⟫ ≤ ‖z‖^2)
+    (b : OrthonormalBasis ι ℝ E) (j : ι) (q : ι → ℝ) (d : ℝ)
+    (hp : 0 < q j) (hd : q j ≤ d) (hb : ∀ i, i ≠ j → d ≤ q i)
+    {u : E} (hu : ‖u‖ = 1) {t : ℝ} (hg : (t+2)^2 ≤ ‖t • u + A u‖^2) :
+    gainFailure t (d / q j) ((∑ i, q i * ‖A (b i)‖^2) / q j) := by
+  obtain ⟨x,y,hx,hy,hxy,he,⟨X,Y,hv⟩,hz⟩ := compression_plane hn hu (t • u + A u) (b j)
+  refine compression_gain_block (X := X) (Y := Y) hp (compression_work A hw hx hy hxy)
+    (compression_cost A b j q d hp.le hd hb hx hy hxy he) ?_ ?_
+  · rw [← compression_pythagoras hx hy hxy, ← hv, hu, one_pow]
+  · rw [compression_exact hx hy hxy hz, hv] at hg
+    have hh : ⟪y,x⟫ = 0 := (real_inner_comm _ _).trans hxy
+    simp only [map_add, map_smul, inner_add_right, real_inner_smul_right,
+      real_inner_self_eq_norm_sq x,real_inner_self_eq_norm_sq y,hx,hy,hxy,hh] at hg
+    linarith only [hg]
+
+/-- Real and imaginary parts of the characteristic determinant, obtained
+by elimination at a nonzero real component. -/
+theorem compression_determinant {U V b c P Q R S y : ℝ} (hp : P ≠ 0)
+    (h1 : U*P - b*Q = y*R) (h2 : V*Q - c*P = y*S)
+    (h3 : U*R - b*S = -y*P) (h4 : V*S - c*R = -y*Q) :
+    U*V - b*c - y^2 = 0 ∧ (U+V)*y = 0 := by
+  have h5 : (U*V-b*c-y^2)*P - (U+V)*y*R = 0 := by
+    linear_combination V*h1 + b*h2 - y*h3
+  have h6 : (U*V-b*c-y^2)*R + (U+V)*y*P = 0 := by
+    linear_combination V*h3 + b*h4 + y*h1
+  have h : P^2 + R^2 ≠ 0 := (add_pos_of_pos_of_nonneg (sq_pos_of_ne_zero hp) (sq_nonneg _)).ne'
+  constructor
+  · apply (mul_eq_zero.mp (show (U*V - b*c - y^2)*(P^2+R^2) = 0 by
+      linear_combination P*h5 + R*h6)).resolve_right h
+  · apply (mul_eq_zero.mp (show (U+V)*y*(P^2+R^2) = 0 by
+      linear_combination P*h6 - R*h5)).resolve_right h
+
+theorem compression_spectral_block {a b c d p q t P Q R S x y B : ℝ}
+    (hp : 0 < p)
+    (hw : ∀ U V : ℝ, a*U^2 + (b+c)*U*V + d*V^2 ≤ U^2 + V^2)
+    (hc : p*(a^2+c^2) + q*(b^2+d^2) ≤ B)
+    (hu : P ≠ 0 ∨ Q ≠ 0)
+    (h1 : (x-t-a)*P - b*Q = y*R) (h2 : (x-t-d)*Q - c*P = y*S)
+    (h3 : (x-t-a)*R - b*S = -y*P) (h4 : (x-t-d)*S - c*R = -y*Q)
+    (hf : (t+2)^2 ≤ x^2+y^2) :
+    spectralFailure t (q/p) (B/p) := by
+  have hd : (x-t-a)*(x-t-d) - b*c - y^2 = 0 ∧ (x-t-a+(x-t-d))*y = 0 := by
+    rcases hu with h | h
+    · exact compression_determinant h h1 h2 h3 h4
+    · obtain ⟨he,hf'⟩ := compression_determinant h h2 h1 h4 h3
+      constructor <;> linarith only [he,hf']
+  refine ⟨(a+d)/2,(a-d)/2,(b+c)/2,(c-b)/2,x,y,?_,?_,?_,?_,hf⟩
+  · intro U V
+    linarith only [hw U V]
+  · field_simp
+    linarith only [hc]
+  · linarith only [hd.1]
+  · linarith only [hd.2]
+
+theorem compression_pair {u : E} (hn : 2 ≤ finrank ℝ E) (hu : u ≠ 0) (v e : E) :
+    ∃ x y : E, ‖x‖ = 1 ∧ ‖y‖ = 1 ∧ ⟪x,y⟫ = 0 ∧ ⟪e,y⟫ = 0 ∧
+      (∃ P Q : ℝ, u = P • x + Q • y) ∧ (∃ R S : ℝ, v = R • x + S • y) := by
+  have hn' : ‖‖u‖⁻¹ • u‖ = 1 := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (norm_nonneg u)),
+        inv_mul_cancel₀ (norm_ne_zero_iff.mpr hu)]
+  obtain ⟨x,y,hx,hy,hxy,he,⟨P,Q,hP⟩,hv⟩ := compression_plane hn hn' v e
+  refine ⟨x,y,hx,hy,hxy,he,⟨‖u‖*P,‖u‖*Q,?_⟩,hv⟩
+  have h := congrArg (fun w : E => ‖u‖ • w) hP
+  simp only [smul_add,smul_smul,mul_inv_cancel₀ (norm_ne_zero_iff.mpr hu),one_smul] at h
+  exact h
+
+theorem compression_spectral_left [FiniteDimensional ℝ E] (hn : 2 ≤ finrank ℝ E)
+    (A : E →ₗ[ℝ] E) (hw : ∀ z, ⟪z,A z⟫ ≤ ‖z‖^2)
+    (b : OrthonormalBasis ι ℝ E) (j : ι) (q : ι → ℝ) (d : ℝ)
+    (hp : 0 < q j) (hd : q j ≤ d) (hb : ∀ i, i ≠ j → d ≤ q i)
+    {u v : E} (hu : u ≠ 0) {t X Y : ℝ}
+    (h1 : t • u + A u = X • u - Y • v) (h2 : t • v + A v = Y • u + X • v)
+    (hf : (t+2)^2 ≤ X^2 + Y^2) :
+    spectralFailure t (d / q j) ((∑ i, q i * ‖A (b i)‖^2) / q j) := by
+  obtain ⟨x,y,hx,hy,hxy,he,⟨P,Q,hP⟩,⟨R,S,hR⟩⟩ := compression_pair hn hu v (b j)
+  have hPQ : P ≠ 0 ∨ Q ≠ 0 := by
+    by_cases h : P = 0
+    · right
+      intro h'
+      rw [h,h',zero_smul,zero_smul,add_zero] at hP
+      exact hu hP
+    · exact Or.inl h
+  have hh : ⟪y,x⟫ = 0 := (real_inner_comm _ _).trans hxy
+  rw [hP,hR] at h1 h2
+  have h3 := congrArg (fun w : E => ⟪x,w⟫) h1
+  have h4 := congrArg (fun w : E => ⟪y,w⟫) h1
+  have h5 := congrArg (fun w : E => ⟪x,w⟫) h2
+  have h6 := congrArg (fun w : E => ⟪y,w⟫) h2
+  simp only [map_add, map_smul, inner_add_right, inner_sub_right, real_inner_smul_right,
+    real_inner_self_eq_norm_sq x,real_inner_self_eq_norm_sq y,hx,hy,hxy,hh] at h3 h4 h5 h6
+  refine compression_spectral_block (R := R) (S := S) hp (compression_work A hw hx hy hxy)
+    (compression_cost A b j q d hp.le hd hb hx hy hxy he) hPQ ?_ ?_ ?_ ?_ hf
+  · linarith only [h3]
+  · linarith only [h4]
+  · linarith only [h5]
+  · linarith only [h6]
+
+/-- A failing characteristic root specified by its real and imaginary vectors
+survives planar compression, including the case of a real root. -/
+theorem compression_spectral [FiniteDimensional ℝ E] (hn : 2 ≤ finrank ℝ E)
+    (A : E →ₗ[ℝ] E) (hw : ∀ z, ⟪z,A z⟫ ≤ ‖z‖^2)
+    (b : OrthonormalBasis ι ℝ E) (j : ι) (q : ι → ℝ) (d : ℝ)
+    (hp : 0 < q j) (hd : q j ≤ d) (hb : ∀ i, i ≠ j → d ≤ q i)
+    {u v : E} (hu : u ≠ 0 ∨ v ≠ 0) {t X Y : ℝ}
+    (h1 : t • u + A u = X • u - Y • v) (h2 : t • v + A v = Y • u + X • v)
+    (hf : (t+2)^2 ≤ X^2 + Y^2) :
+    spectralFailure t (d / q j) ((∑ i, q i * ‖A (b i)‖^2) / q j) := by
+  rcases hu with h | h
+  · exact compression_spectral_left hn A hw b j q d hp hd hb h h1 h2 hf
+  · refine compression_spectral_left hn A hw b j q d hp hd hb (v := u) h (X := X) (Y := -Y)
+      ?_ ?_ (by rw [neg_sq]; exact hf)
+    · rw [h2, neg_smul, sub_neg_eq_add, add_comm]
+    · rw [h1, neg_smul, sub_eq_add_neg, add_comm]
+
+/-- Embed a two-column discrepancy along two selected axes. -/
+def compressionLift (x y : E) (a b c d : ℝ) : E →ₗ[ℝ] E where
+  toFun v := ⟪x,v⟫ • (a • x + c • y) + ⟪y,v⟫ • (b • x + d • y)
+  map_add' u v := by
+    simp only [inner_add_right, add_smul]
+    abel
+  map_smul' r u := by
+    simp only [RingHom.id_apply, real_inner_smul_right, smul_add, smul_smul, mul_assoc]
+
+theorem compression_lift_eval (x y v : E) (a b c d : ℝ) :
+    compressionLift x y a b c d v =
+      (a*⟪x,v⟫ + b*⟪y,v⟫) • x + (c*⟪x,v⟫ + d*⟪y,v⟫) • y := by
+  change ⟪x,v⟫ • (a • x + c • y) + ⟪y,v⟫ • (b • x + d • y) = _
+  simp only [add_smul, smul_add, smul_smul]
+  rw [mul_comm a, mul_comm b, mul_comm c, mul_comm d]
+  abel
+
+theorem compression_lift_work (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) (hxy : ⟪x,y⟫ = 0)
+    {a b c d : ℝ} (hw : ∀ X Y : ℝ, a*X^2 + (b+c)*X*Y + d*Y^2 ≤ X^2 + Y^2)
+    (v : E) : ⟪v,compressionLift x y a b c d v⟫ ≤ ‖v‖^2 := by
+  rw [compression_lift_eval, inner_add_right, real_inner_smul_right, real_inner_smul_right,
+    real_inner_comm v x, real_inner_comm v y]
+  exact le_trans (by linarith only [hw ⟪v,x⟫ ⟪v,y⟫]) (compression_bessel hx hy hxy v)
+
+theorem compression_lift_apply (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) (hxy : ⟪x,y⟫ = 0)
+    (a b c d X Y t : ℝ) :
+    t • (X • x + Y • y) + compressionLift x y a b c d (X • x + Y • y) =
+      ((t+a)*X + b*Y) • x + (c*X + (t+d)*Y) • y := by
+  have hh : ⟪y,x⟫ = 0 := (real_inner_comm _ _).trans hxy
+  rw [compression_lift_eval]
+  simp only [inner_add_right,real_inner_smul_right,real_inner_self_eq_norm_sq x,
+    real_inner_self_eq_norm_sq y,hx,hy,hxy,hh,one_pow,mul_one,mul_zero,zero_add,add_zero,
+    smul_add,smul_smul,add_mul,add_smul]
+  abel
+
+theorem compression_lift_cost (e : OrthonormalBasis ι ℝ E) {j k : ι} (hjk : j ≠ k)
+    (q : ι → ℝ) (a b c d : ℝ) :
+    (∑ i, q i * ‖compressionLift (e j) (e k) a b c d (e i)‖^2) =
+    q j * (a^2+c^2) + q k * (b^2+d^2) := by
+  classical
+  have hx := e.orthonormal.norm_eq_one j
+  have hy := e.orthonormal.norm_eq_one k
+  have hxy := e.orthonormal.inner_eq_zero hjk
+  have hyx := e.orthonormal.inner_eq_zero hjk.symm
+  calc
+    _ = ∑ i, ((if i = j then q j * (a^2+c^2) else 0)
+            + (if i = k then q k * (b^2+d^2) else 0)) := by
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [compression_lift_eval, compression_pythagoras hx hy hxy]
+      by_cases hj : i = j
+      · subst i
+        simp [hjk,hyx,hx]
+      by_cases hk : i = k
+      · subst i
+        simp [hjk.symm,hxy,hy]
+      simp [hj,hk,e.orthonormal.inner_eq_zero (Ne.symm hj),e.orthonormal.inner_eq_zero (Ne.symm hk)]
+    _ = _ := by rw [Finset.sum_add_distrib]; simp
+
+/-- Failure to reduce at least one unit error, tested without scalar division. -/
+def measuredGainFailure (e : OrthonormalBasis ι ℝ E) (q : ι → ℝ) (t B : ℝ) : Prop :=
+  ∃ A : E →ₗ[ℝ] E, (∀ z, ⟪z,A z⟫ ≤ ‖z‖^2) ∧
+    (∑ i, q i * ‖A (e i)‖^2) ≤ B ∧ ∃ u : E, ‖u‖ = 1 ∧ (t+2)^2 ≤ ‖t • u + A u‖^2
+
+/-- A characteristic root outside or on the unit circle, using a nonzero pair
+of real vectors to specify a complex eigenvector. -/
+def measuredSpectralFailure (e : OrthonormalBasis ι ℝ E) (q : ι → ℝ) (t B : ℝ) : Prop :=
+  ∃ A : E →ₗ[ℝ] E, (∀ z, ⟪z,A z⟫ ≤ ‖z‖^2) ∧
+    (∑ i, q i * ‖A (e i)‖^2) ≤ B ∧ ∃ (u v : E) (X Y : ℝ), (u ≠ 0 ∨ v ≠ 0) ∧
+    t • u + A u = X • u - Y • v ∧ t • v + A v = Y • u + X • v ∧ (t+2)^2 ≤ X^2 + Y^2
+
+theorem compression_gain_lift (e : OrthonormalBasis ι ℝ E) {j k : ι} (hjk : j ≠ k)
+    (q : ι → ℝ) (hp : 0 < q j) {t B : ℝ} (hf : gainFailure t (q k / q j) (B / q j)) :
+    measuredGainFailure e q t B := by
+  obtain ⟨u,v,w,z,X,Y,hw,hc,hu,hg⟩ := hf
+  have hx := e.orthonormal.norm_eq_one j
+  have hy := e.orthonormal.norm_eq_one k
+  have hxy := e.orthonormal.inner_eq_zero hjk
+  refine ⟨compressionLift (e j) (e k) (u+v) (w-z) (w+z) (u-v),
+    compression_lift_work hx hy hxy ?_,?_,X • e j + Y • e k,?_,?_⟩
+  · intro U V
+    linarith only [hw U V]
+  · rw [compression_lift_cost e hjk]
+    field_simp at hc
+    linarith only [hc]
+  · have h := (compression_pythagoras hx hy hxy X Y).trans hu
+    nlinarith only [h,norm_nonneg (X • e j + Y • e k)]
+  · rw [compression_lift_apply hx hy hxy,compression_pythagoras hx hy hxy]
+    linarith only [hg]
+
+/-- Reduction and attainment use the same two weakest directions. -/
+theorem measured_gain_iff [FiniteDimensional ℝ E] (hn : 2 ≤ finrank ℝ E)
+    (e : OrthonormalBasis ι ℝ E) {j k : ι} (hjk : j ≠ k)
+    (q : ι → ℝ) (hp : 0 < q j) (hd : q j ≤ q k) (hb : ∀ i, i ≠ j → q k ≤ q i)
+    (t B : ℝ) :
+    measuredGainFailure e q t B ↔ gainFailure t (q k / q j) (B / q j) := by
+  refine ⟨?_,compression_gain_lift e hjk q hp⟩
+  rintro ⟨A,hw,hc,u,hu,hg⟩
+  obtain ⟨a,b,c,d,X,Y,h1,h2,h3,h4⟩ := compression_gain hn A hw e j q (q k) hp hd hb hu hg
+  exact ⟨a,b,c,d,X,Y,h1,h2.trans (div_le_div_of_nonneg_right hc hp.le),h3,h4⟩
+
+theorem compression_flip_lift (e : OrthonormalBasis ι ℝ E) {j k : ι} (hjk : j ≠ k)
+    (q : ι → ℝ) {t B : ℝ} (ht : 0 ≤ t) (hc : (2*t+2)^2 * q j ≤ B) :
+    measuredSpectralFailure e q t B := by
+  have hx := e.orthonormal.norm_eq_one j
+  have hy := e.orthonormal.norm_eq_one k
+  have hxy := e.orthonormal.inner_eq_zero hjk
+  have hyx := e.orthonormal.inner_eq_zero hjk.symm
+  refine ⟨compressionLift (e j) (e k) (-(2*t+2)) 0 0 0,
+    compression_lift_work hx hy hxy ?_,?_,e j,0,-(t+2),0,Or.inl ?_,?_,?_,?_⟩
+  · intro U V
+    linarith only [mul_nonneg ht (sq_nonneg U),sq_nonneg U,sq_nonneg V]
+  · rw [compression_lift_cost e hjk]
+    linarith only [hc]
+  · intro h
+    rw [h,norm_zero] at hx
+    exact zero_ne_one hx
+  · rw [compression_lift_eval]
+    simp only [real_inner_self_eq_norm_sq,hx,mul_one,one_pow,hyx,
+      zero_mul,add_zero,zero_smul,sub_zero,← add_smul]
+    rw [show t + -(2*t+2) = -(t+2) by ring]
+  · simp
+  · rw [neg_sq]; simp
+
+theorem compression_rotation_lift (e : OrthonormalBasis ι ℝ E) {j k : ι} (hjk : j ≠ k)
+    (q : ι → ℝ) {t B : ℝ} (ht : 0 ≤ t) (hc : (2*t+4)*(q j+q k) ≤ B) :
+    measuredSpectralFailure e q t B := by
+  have hx := e.orthonormal.norm_eq_one j
+  have hy := e.orthonormal.norm_eq_one k
+  have hxy := e.orthonormal.inner_eq_zero hjk
+  have hyx := e.orthonormal.inner_eq_zero hjk.symm
+  let r : ℝ := √(2*t+3)
+  have hr : r^2 = 2*t+3 := Real.sq_sqrt (by linarith)
+  refine ⟨compressionLift (e j) (e k) 1 (-r) r 1,compression_lift_work hx hy hxy ?_,?_,
+    e j,e k,t+1,-r,Or.inl ?_,?_,?_,?_⟩
+  · intro U V
+    exact le_of_eq (by ring)
+  · rw [compression_lift_cost e hjk,neg_sq,hr]
+    linarith only [hc]
+  · intro h
+    rw [h,norm_zero] at hx
+    exact zero_ne_one hx
+  · rw [compression_lift_eval]
+    simp only [real_inner_self_eq_norm_sq,hx,one_pow,hyx,mul_one,mul_zero,add_zero,
+      neg_smul,sub_neg_eq_add,add_smul,one_smul,add_assoc]
+  · rw [compression_lift_eval]
+    simp only [real_inner_self_eq_norm_sq,hy,one_pow,hxy,mul_one,mul_zero,zero_add,
+      add_smul,one_smul]
+    abel
+  · linarith only [hr]
+
+/-- The exact spectral crossing budget in arbitrary finite dimension. -/
+theorem measured_spectral_threshold [FiniteDimensional ℝ E] (hn : 2 ≤ finrank ℝ E)
+    (e : OrthonormalBasis ι ℝ E) {j k : ι} (hjk : j ≠ k)
+    (q : ι → ℝ) (hp : 0 < q j) (hd : q j ≤ q k) (hb : ∀ i, i ≠ j → q k ≤ q i)
+    {t : ℝ} (ht : 0 ≤ t) (B : ℝ) :
+    measuredSpectralFailure e q t B ↔ min ((2*t+2)^2 * q j) ((2*t+4)*(q j+q k)) ≤ B := by
+  constructor
+  · rintro ⟨A,hw,hc,u,v,X,Y,hnz,h1,h2,hf⟩
+    have hr := compression_spectral hn A hw e j q (q k) hp hd hb hnz h1 h2 hf
+    have hg : 1 ≤ q k / q j := (one_le_div hp).mpr hd
+    have he := (spectral_critical hg ht).mp hr
+    rcases min_le_iff.mp he with h | h
+    · exact min_le_iff.mpr (Or.inl (((le_div_iff₀ hp).mp h).trans hc))
+    · field_simp at h
+      exact min_le_iff.mpr (Or.inr (by linarith only [h,hc]))
+  · intro h
+    rcases min_le_iff.mp h with h | h
+    · exact compression_flip_lift e hjk q ht h
+    · exact compression_rotation_lift e hjk q ht h
+
+theorem measured_spectral_iff [FiniteDimensional ℝ E] (hn : 2 ≤ finrank ℝ E)
+    (e : OrthonormalBasis ι ℝ E) {j k : ι} (hjk : j ≠ k)
+    (q : ι → ℝ) (hp : 0 < q j) (hd : q j ≤ q k) (hb : ∀ i, i ≠ j → q k ≤ q i)
+    {t : ℝ} (ht : 0 ≤ t) (B : ℝ) :
+    measuredSpectralFailure e q t B ↔ spectralFailure t (q k/q j) (B/q j) := by
+  rw [measured_spectral_threshold hn e hjk q hp hd hb ht,
+    spectral_critical ((one_le_div hp).mpr hd) ht, le_div_iff₀ hp, min_mul_of_nonneg _ _ hp.le]
+  have he : (2*t+4)*(1+q k/q j)*q j = (2*t+4)*(q j+q k) := by field_simp
+  rw [he]
+
+theorem measured_gain_threshold [FiniteDimensional ℝ E] (hn : 2 ≤ finrank ℝ E)
+    (e : OrthonormalBasis ι ℝ E) {j k : ι} (hjk : j ≠ k)
+    (q : ι → ℝ) (hp : 0 < q j) (hd : q j ≤ q k) (hb : ∀ i, i ≠ j → q k ≤ q i)
+    {t r : ℝ} (ht : 0 ≤ t) (hr : 0 ≤ r)
+    (he : (q k/q j)*r*(2+r)^3 = 4*t*(2+r+t)) (B : ℝ) :
+    measuredGainFailure e q t B ↔ q j*(2+2*t/(2+r))^2 + q k*r^2 ≤ B := by
+  have hg := (one_le_div hp).mpr hd
+  obtain ⟨a,ha,ha',hroot⟩ := gain_root ht hg
+  have hr' : r*(2+r) ≤ 2*t := by rw [gain_unique ht hg hr ha he hroot]; exact ha'
+  rw [measured_gain_iff hn e hjk q hp hd hb, gain_threshold ht hg hr hr' he, le_div_iff₀ hp]
+  rw [add_mul, mul_comm ((2+2*t/(2+r))^2), mul_right_comm (q k/q j) (r^2),
+    div_mul_cancel₀ _ hp.ne']
+
+end TwoDirectionCompression
+
+section ArbitraryDirections
+set_option maxHeartbeats 1200000
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {x y : E}
+
+/-- The polar construction gives exact responses for every probe. In particular
+the two active columns are orthogonal, even when the map is nonreciprocal. -/
+theorem compression_gain_axis (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) (hxy : ⟪x,y⟫ = 0)
+    {t r : ℝ} (ht0 : 0 ≤ t) (hr : 0 ≤ r) (hr' : r < 2+2*t/(2+r)) :
+    ∃ A : E →ₗ[ℝ] E, (∀ z, ⟪z,A z⟫ ≤ ‖z‖^2) ∧
+      (∀ v, ‖A v‖^2 = (2+2*t/(2+r))^2 * ⟪x,v⟫^2 + r^2 * ⟪y,v⟫^2) ∧
+      ∃ u : E, ‖u‖ = 1 ∧ ‖t • u + A u‖^2 = (t+2)^2 := by
+  let a := 2+2*t/(2+r)
+  have hsr : 0 < 2+r := by positivity
+  have ha : a*(2+r) = (2*t+4)+2*r := by
+    unfold a
+    field_simp
+    ring
+  have ha₀ : 2 ≤ a := le_add_of_nonneg_right (by positivity)
+  have ha₁ : a ≤ t+2 := by nlinarith [mul_nonneg ht0 hr]
+  let p := (a+r)/2
+  let q := (a-r)/2
+  let u := 1-q
+  have hp : 0 < p := by unfold p; linarith
+  have hq : 0 < q := by unfold q; exact half_pos (sub_pos.mpr hr')
+  have ht : 0 < t+2-q := by unfold q; linarith
+  have hz₀ : 0 < p^2-u^2 := by
+    rw [sq_sub_sq]
+    exact mul_pos (by unfold u p q; linarith) (by unfold u p q; linarith)
+  let z := Real.sqrt (p^2-u^2)
+  have hz : 0 < z := Real.sqrt_pos.2 hz₀
+  have hz₂ : z^2 = p^2-u^2 := Real.sq_sqrt hz₀.le
+  let v := q*u/p
+  let w := q*z/p
+  have hw : 0 < w := by unfold w; positivity
+  have hvp : v*p=q*u := div_mul_cancel₀ _ hp.ne'
+  have hwp : w*p=q*z := div_mul_cancel₀ _ hp.ne'
+  have he : q^2 = v^2+w^2 := by
+    apply mul_right_cancel₀ (show p^2 ≠ 0 by positivity)
+    rw [add_mul, ← mul_pow, ← mul_pow, ← mul_pow, hvp,hwp]
+    linear_combination -(q^2)*hz₂
+  have hf : (t+2-q)^2 = (t+u)^2+z^2 := by
+    rw [hz₂]
+    unfold u p q
+    linear_combination -ha
+  obtain ⟨X,Y,hunit,hgain⟩ := gain_attained_gain (t := t) hz hw hq ht he hf (by ring)
+  have hc : u*v+w*z = p*q := by
+    apply mul_right_cancel₀ hp.ne'
+    linear_combination u*hvp+z*hwp+q*hz₂
+  have h₁ : (u+v)^2 + (w+z)^2 = a^2 := by
+    have h : a = p+q := by unfold p q; ring
+    rw [h]
+    linear_combination hz₂ - he + 2*hc
+  have h₂ : (w-z)^2 + (u-v)^2 = r^2 := by
+    have h : r = p-q := by unfold p q; ring
+    rw [h]
+    linear_combination hz₂ - he - 2*hc
+  have h₃ : (u+v)*(w-z)+(w+z)*(u-v) = 0 := by
+    apply mul_right_cancel₀ hp.ne'
+    linear_combination 2*u*hwp - 2*z*hvp
+  refine ⟨compressionLift x y (u+v) (w-z) (w+z) (u-v),
+    compression_lift_work hx hy hxy ?_,?_,X • x + Y • y,?_,?_⟩
+  · intro U V
+    have h := (polar_work hq.le he).mpr (show u+q ≤ 1 by unfold u; linarith)
+    linarith only [h U V]
+  · intro m
+    rw [compression_lift_eval,compression_pythagoras hx hy hxy]
+    change _ = a^2 * ⟪x,m⟫^2 + r^2 * ⟪y,m⟫^2
+    linear_combination ⟪x,m⟫^2*h₁ + ⟪y,m⟫^2*h₂ + 2*⟪x,m⟫*⟪y,m⟫*h₃
+  · have h := (compression_pythagoras hx hy hxy X Y).trans hunit
+    nlinarith only [h, norm_nonneg (X • x + Y • y)]
+  · rw [compression_lift_apply hx hy hxy,compression_pythagoras hx hy hxy]
+    linarith only [hgain]
+
+theorem compression_gain_trial (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) (hxy : ⟪x,y⟫ = 0)
+    {r : ℝ} (hr : 0 ≤ r) (hr' : r ≤ 2) :
+    ∃ A : E →ₗ[ℝ] E, (∀ z, ⟪z,A z⟫ ≤ ‖z‖^2) ∧
+      (∀ v, ‖A v‖^2 = (2+4/(2+r))^2 * ⟪x,v⟫^2 + r^2 * ⟪y,v⟫^2) ∧
+      ∃ u : E, ‖u‖ = 1 ∧ ‖(2:ℝ) • u + A u‖^2 = 16 := by
+  have h : r < 2+2*(2:ℝ)/(2+r) := hr'.trans_lt (lt_add_of_pos_right _ (by positivity))
+  have hc := compression_gain_axis hx hy hxy (by norm_num : (0:ℝ) ≤ 2) hr h
+  rw [show (2:ℝ)*2 = 4 by norm_num, show ((2:ℝ)+2)^2 = 16 by norm_num] at hc
+  exact hc
+
+theorem compression_flip_axis (hx : ‖x‖ = 1) {t : ℝ} (ht : 0 ≤ t) :
+    ∃ A : E →ₗ[ℝ] E, (∀ z, ⟪z,A z⟫ ≤ ‖z‖^2) ∧
+      (∀ v, ‖A v‖^2 = (2*t+2)^2 * ⟪x,v⟫^2) ∧
+      t • x + A x = (-(t+2)) • x := by
+  let A := compressionLift x 0 (-(2*t+2)) 0 0 0
+  have ha : ∀ v, A v = (-(2*t+2)*⟪x,v⟫) • x := by
+    intro v
+    unfold A
+    rw [compression_lift_eval]
+    simp
+  refine ⟨A,?_,?_,?_⟩
+  · intro z
+    rw [ha,real_inner_smul_right,real_inner_comm x z]
+    linarith only [sq_nonneg ‖z‖, sq_nonneg ⟪x,z⟫,mul_nonneg ht (sq_nonneg ⟪x,z⟫)]
+  · intro v
+    rw [ha, norm_smul,hx,mul_one,Real.norm_eq_abs,sq_abs,mul_pow,neg_sq]
+  · rw [ha,real_inner_self_eq_norm_sq,hx,one_pow,mul_one,← add_smul]
+    rw [show t + -(2*t+2) = -(t+2) by ring]
+
+theorem compression_flip_trial (hx : ‖x‖ = 1) :
+    ∃ A : E →ₗ[ℝ] E, (∀ z, ⟪z,A z⟫ ≤ ‖z‖^2) ∧
+      (∀ v, ‖A v‖^2 = 36 * ⟪x,v⟫^2) ∧
+      (2:ℝ) • x + A x = (-4:ℝ) • x := by
+  have hc := compression_flip_axis hx (by norm_num : (0:ℝ) ≤ 2)
+  rw [show (2*(2:ℝ)+2)^2 = 36 by norm_num, show -((2:ℝ)+2) = -4 by norm_num] at hc
+  exact hc
+
+end ArbitraryDirections
+
+section UniformExchangeProducts
+
+set_option maxHeartbeats 1300000
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {t B : ℝ}
+
+/-- One exchange in a real inner product space at a uniform column budget. -/
+def UniformStep (e : OrthonormalBasis ι ℝ E) (t B : ℝ) (u v : E) : Prop :=
+  ∃ A : E →ₗ[ℝ] E, (∀ z, ⟪z,A z⟫ ≤ ‖z‖^2) ∧
+    (∑ i, ‖A (e i)‖^2) ≤ B ∧ (t+2) • v = t • u + A u
+
+theorem uniform_axes (e : OrthonormalBasis ι ℝ E) (hn : 2 ≤ finrank ℝ E) :
+    ∃ j k : ι, j ≠ k := by
+  apply Fintype.exists_pair_of_one_lt_card
+  rw [← finrank_eq_card_basis e.toBasis]
+  exact hn
+
+theorem uniform_step_compress [FiniteDimensional ℝ E]
+    (hn : 2 ≤ finrank ℝ E) {u v : E} (hu : u ≠ 0) (hs : UniformStep e t B u v) :
+    ∃ p q P Q : ℝ, ‖u‖^2 = p^2+q^2 ∧ ‖v‖^2 = P^2+Q^2 ∧ Step t B p q P Q := by
+  obtain ⟨A,hw,hc,he⟩ := hs
+  obtain ⟨j,_,_⟩ := uniform_axes e hn
+  obtain ⟨x,y,hx,hy,hxy,ha,⟨p,q,hp⟩,⟨P,Q,hP⟩⟩ := compression_pair hn hu v (e j)
+  have hcost := compression_cost A e j (fun _ => 1) 1 zero_le_one le_rfl
+    (fun _ _ => le_rfl) hx hy hxy ha
+  simp only [one_mul] at hcost
+  have hh : ⟪y,x⟫ = 0 := (real_inner_comm _ _).trans hxy
+  rw [hp,hP] at he
+  have h1 := congrArg (fun w : E => ⟪x,w⟫) he
+  have h2 := congrArg (fun w : E => ⟪y,w⟫) he
+  simp only [map_add,map_smul,inner_add_right,real_inner_smul_right,real_inner_self_eq_norm_sq x,
+    real_inner_self_eq_norm_sq y,hx,hy,hxy,hh] at h1 h2
+  refine ⟨p,q,P,Q,by rw [hp, compression_pythagoras hx hy hxy],
+    by rw [hP, compression_pythagoras hx hy hxy],
+    (⟪x,A x⟫+⟪y,A y⟫)/2,(⟪x,A x⟫-⟪y,A y⟫)/2,
+    (⟪x,A y⟫+⟪y,A x⟫)/2,(⟪y,A x⟫-⟪x,A y⟫)/2,?_,?_,?_,?_⟩
+  · intro U V
+    linarith only [compression_work A hw hx hy hxy U V]
+  · linarith only [hcost.trans hc]
+  · linarith only [h1]
+  · linarith only [h2]
+
+theorem uniform_step_upper [FiniteDimensional ℝ E] (hn : 2 ≤ finrank ℝ E)
+    (ht : 0 ≤ t) (hb : 0 ≤ B) {u v : E} (h : UniformStep e t B u v) :
+    ‖v‖^2 ≤ (exchangeTop t B/(t+2))^2 * ‖u‖^2 := by
+  by_cases hu : u = 0
+  · obtain ⟨A,_,_,he⟩ := h
+    rw [hu,smul_zero,map_zero,add_zero] at he
+    have hv := (smul_eq_zero.mp he).resolve_left (by linarith : t+2 ≠ 0)
+    simp [hu,hv]
+  obtain ⟨p,q,P,Q,hp,hP,hs⟩ := uniform_step_compress hn hu h
+  rw [hp,hP]
+  exact exchange_upper ht hb hs
+
+theorem uniform_step_lift (e : OrthonormalBasis ι ℝ E) {j k : ι} (hjk : j ≠ k)
+    {p q P Q : ℝ} (hs : Step t B p q P Q) :
+    UniformStep e t B (p • e j + q • e k) (P • e j + Q • e k) := by
+  obtain ⟨u,v,w,z,hw,hc,hP,hQ⟩ := hs
+  have hx := e.orthonormal.norm_eq_one j
+  have hy := e.orthonormal.norm_eq_one k
+  have hxy := e.orthonormal.inner_eq_zero hjk
+  refine ⟨compressionLift (e j) (e k) (u+v) (w-z) (w+z) (u-v),
+    compression_lift_work hx hy hxy ?_,?_,?_⟩
+  · intro U V
+    linarith only [hw U V]
+  · have h := compression_lift_cost e hjk (fun _ => 1) (u+v) (w-z) (w+z) (u-v)
+    simp only [one_mul] at h
+    exact h.trans_le hc
+  · rw [compression_lift_apply hx hy hxy, smul_add,smul_smul,smul_smul,hP,hQ]
+    ring_nf
+
+/-- The discrepancy may vary at each exchange. -/
+def UniformExchanges (e : OrthonormalBasis ι ℝ E) (t B : ℝ) : ℕ → E → E → Prop
+  | 0, u, v => v = u
+  | n+1, u, v => ∃ z : E, UniformStep e t B u z ∧ UniformExchanges e t B n z v
+
+theorem uniform_exchange_lift (e : OrthonormalBasis ι ℝ E) {j k : ι} (hjk : j ≠ k)
+    {p q P Q : ℝ} (n : ℕ) (h : Exchanges t B n p q P Q) :
+    UniformExchanges e t B n (p • e j + q • e k) (P • e j + Q • e k) := by
+  induction n generalizing p q with
+  | zero =>
+    change P = p ∧ Q = q at h
+    rw [h.1,h.2]
+    exact rfl
+  | succ n ih =>
+    obtain ⟨x,y,hs,ht⟩ := h
+    exact ⟨_,uniform_step_lift e hjk hs,ih ht⟩
+
+theorem uniform_exchange_envelope [FiniteDimensional ℝ E] (hn : 2 ≤ finrank ℝ E)
+    (ht : 0 ≤ t) (hb : 0 ≤ B) (n : ℕ) {u v : E} (h : UniformExchanges e t B n u v) :
+    ‖v‖^2 ≤ ((exchangeTop t B/(t+2))^2)^n * ‖u‖^2 := by
+  induction n generalizing u with
+  | zero =>
+    change v = u at h
+    rw [pow_zero,one_mul,h]
+  | succ n ih =>
+    obtain ⟨z,hs,hz⟩ := h
+    rw [pow_succ _ n, mul_assoc]
+    exact le_trans (ih hz)
+      (mul_le_mul_of_nonneg_left (uniform_step_upper hn ht hb hs) (by positivity))
+
+/-- The planar extremal chain uses a fixed pair of measurement axes. -/
+theorem uniform_exchange_attained (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (ht : 0 ≤ t) (hb : 0 ≤ B) (n : ℕ) :
+    ∃ u v : E, 0 < ‖u‖^2 ∧ UniformExchanges e t B n u v ∧
+      ‖v‖^2 = ((exchangeTop t B/(t+2))^2)^n * ‖u‖^2 := by
+  obtain ⟨j,k,hjk⟩ := uniform_axes e hn
+  have hpy := compression_pythagoras (e.orthonormal.norm_eq_one j)
+    (e.orthonormal.norm_eq_one k) (e.orthonormal.inner_eq_zero hjk)
+  obtain ⟨x,y,hp,hs⟩ := exchange_witness ht hb
+  obtain ⟨X,Y,h,he⟩ := exchange_repeat hs n
+  refine ⟨_,_,?_,uniform_exchange_lift e hjk n h,?_⟩
+  · rw [hpy]
+    exact hp
+  · rw [hpy,hpy,he]
+
+theorem uniform_exchange_sharp [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (ht : 0 ≤ t) (hb : 0 ≤ B) (n : ℕ) {K : ℝ} :
+    (∀ u v : E, UniformExchanges e t B n u v → ‖v‖^2 ≤ K * ‖u‖^2) ↔
+      ((exchangeTop t B/(t+2))^2)^n ≤ K := by
+  constructor
+  · intro h
+    obtain ⟨u,v,hp,hc,he⟩ := uniform_exchange_attained e hn ht hb n
+    exact le_of_mul_le_mul_right (he.symm.trans_le (h u v hc)) hp
+  · intro h u v hc
+    exact le_trans (uniform_exchange_envelope hn ht hb n hc)
+      (mul_le_mul_of_nonneg_right h (sq_nonneg _))
+
+def UniformExchangeDecay (e : OrthonormalBasis ι ℝ E) (t B : ℝ) : Prop :=
+  ∃ C σ : ℝ, 0 < C ∧ 0 ≤ σ ∧ σ < 1 ∧
+    ∀ (n : ℕ) (u v : E), UniformExchanges e t B n u v → ‖v‖^2 ≤ C * σ^n * ‖u‖^2
+
+theorem uniform_exchange_decay_iff [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (ht : 0 ≤ t) (hb : 0 ≤ B) :
+    UniformExchangeDecay e t B ↔ B < 4*(t+1) := by
+  rw [← exchange_decay_iff ht hb]
+  unfold UniformExchangeDecay ExchangeDecay
+  simp only [uniform_exchange_sharp e hn ht hb,exchange_sharp ht hb]
+
+end UniformExchangeProducts
+
+/-! ## A comparison principle for finite allocations -/
+
+section Allocation
+
+/-- The cost surplus in a finite set of tail trials. The distinguished coordinate has
+cost k and normalized response x. Tail i has cost c i and normalized response y i. -/
+def allocationSlack {ι : Type*} [Fintype ι] (c y : ι → ℝ) (k p q x F : ℝ) : ℝ :=
+  ∑ i, c i * (p*y i + k*q*x - F)
+
+theorem allocation_dual {k a b p q C l u v x y F R : ℝ}
+    (hk : 0 < k) (hl : 0 < l) (hlC : l ≤ C) (hb : 0 ≤ b) (hq : 0 ≤ q)
+    (ha : k*b < a) (hp : C*q < p)
+    (htie : a*u + b*l*v = p*v + k*q*u)
+    (hbal : C*(p*v+k*q*u-F) = R + k*(p-C*q)*(x-u))
+    (hfirst : F ≤ a*x + b*l*y) (hR : 0 ≤ R) (hj : l*(p*y+k*q*x-F) ≤ R) :
+    F ≤ p*v+k*q*u ∧ (F = p*v+k*q*u → R = 0) := by
+  let L := k*(p-C*q)
+  let D := a*p-k*l*b*q
+  let W := p*L+(D-L*b)*C+L*b*(C-l)
+  have hC : 0 < C := hl.trans_le hlC
+  have hp0 : 0 < p := lt_of_le_of_lt (mul_nonneg hC.le hq) hp
+  have hL : 0 < L := mul_pos hk (sub_pos.mpr hp)
+  have hD : 0 < D-L*b := by
+    have h := mul_nonneg (mul_nonneg (mul_nonneg hk.le hb) hq) (sub_nonneg.mpr hlC)
+    unfold D L
+    linarith only [h, mul_pos hp0 (sub_pos.mpr ha)]
+  have hW : 0 < W :=
+    add_pos_of_pos_of_nonneg (add_pos (mul_pos hp0 hL) (mul_pos hD hC))
+      (mul_nonneg (mul_nonneg hL.le hb) (sub_nonneg.mpr hlC))
+  have hlocal : p*(a*x+b*l*y-F)-b*l*(p*y+k*q*x-F) =
+      (p-b*l)*(p*v+k*q*u-F) + D*(x-u) := by
+    unfold D
+    linarith only [congrArg (fun z : ℝ => p*z) htie]
+  have hid : W*(p*v+k*q*u-F) =
+      p*L*(a*x+b*l*y-F)+(D-L*b)*R+L*b*(R-l*(p*y+k*q*x-F)) := by
+    calc
+      _ = L*((p-b*l)*(p*v+k*q*u-F)+D*(x-u))+D*R := by
+        change C*(p*v+k*q*u-F) = R + L*(x-u) at hbal
+        unfold W
+        linarith only [congrArg (fun z : ℝ => D*z) hbal]
+      _ = _ := by rw [← hlocal]; ring
+  have hgap : (D-L*b)*R ≤ W*(p*v+k*q*u-F) := by
+    rw [hid]
+    exact le_add_of_le_of_nonneg
+      (le_add_of_nonneg_left (mul_nonneg (mul_pos hp0 hL).le (sub_nonneg.mpr hfirst)))
+      (mul_nonneg (mul_nonneg hL.le hb) (sub_nonneg.mpr hj))
+  constructor
+  · exact sub_nonneg.mp (nonneg_of_mul_nonneg_right ((mul_nonneg hD.le hR).trans hgap) hW)
+  · intro he
+    rw [he, sub_self, mul_zero] at hgap
+    exact (mul_eq_zero.mp (le_antisymm hgap (mul_nonneg hD.le hR))).resolve_left hD.ne'
+
+variable {ι : Type*} [Fintype ι] {c y : ι → ℝ} {k a b p q u v x F : ℝ}
+
+theorem allocation_sum
+    (hu : k*u + (∑ i, c i)*v = 1) (hx : k*x + ∑ i, c i*y i = 1) :
+    (∑ i, c i)*(p*v+k*q*u-F) = allocationSlack c y k p q x F +
+      k*(p-(∑ i, c i)*q)*(x-u) := by
+  have hs : allocationSlack c y k p q x F =
+      p*(∑ i, c i*y i) + (∑ i, c i)*(k*q*x-F) := by
+    unfold allocationSlack
+    rw [Finset.mul_sum, Finset.sum_mul, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl (fun i _ => by ring)
+  have he : (∑ i, c i*y i) = (∑ i, c i)*v + k*(u-x) := by linarith only [hu,hx]
+  rw [hs, he]
+  ring
+
+theorem allocation_row (hc : ∀ i, 0 < c i) (hrest : ∀ i, F ≤ p*y i + k*q*x)
+    (j : ι) : c j * (p*y j+k*q*x-F) ≤ allocationSlack c y k p q x F :=
+  Finset.single_le_sum (f := fun i => c i * (p*y i+k*q*x-F))
+    (fun i _ => mul_nonneg (hc i).le (sub_nonneg.mpr (hrest i))) (Finset.mem_univ j)
+
+theorem allocation_unique (hc : ∀ i, 0 < c i) (hk : 0 < k) (hq : 0 ≤ q)
+    (hp : (∑ i, c i)*q < p) (hu : k*u + (∑ i, c i)*v = 1)
+    (hx : k*x + ∑ i, c i*y i = 1) (hrest : ∀ i, F ≤ p*y i + k*q*x)
+    (he : F = p*v+k*q*u) (hz : allocationSlack c y k p q x F = 0) :
+    x = u ∧ ∀ i, y i = v := by
+  have hs := allocation_sum (p:=p) (q:=q) (F:=F) hu hx
+  rw [hz, zero_add, he, sub_self, mul_zero] at hs
+  have hxu : x = u := sub_eq_zero.mp ((mul_eq_zero.mp hs.symm).resolve_left
+    (mul_pos hk (sub_pos.mpr hp)).ne')
+  refine ⟨hxu, fun i => ?_⟩
+  have hp0 : 0 < p :=
+    lt_of_le_of_lt (mul_nonneg (Finset.sum_nonneg (fun j _ => (hc j).le)) hq) hp
+  have hi := (allocation_row hc hrest i).trans_eq hz
+  have ht := (mul_eq_zero.mp
+    (le_antisymm hi (mul_nonneg (hc i).le (sub_nonneg.mpr (hrest i))))).resolve_left (hc i).ne'
+  rw [he, hxu] at ht
+  exact mul_left_cancel₀ hp0.ne' (by linarith only [ht])
+
+/-- The spectral floor imposes u ≤ x. Under this condition the tail trials alone
+bound the score, and equality determines every coordinate. -/
+theorem allocation_frontier [Nonempty ι] (hc : ∀ i, 0 < c i) (hk : 0 < k)
+    (hq : 0 ≤ q) (hp : (∑ i, c i)*q < p)
+    (hu : k*u + (∑ i, c i)*v = 1) (hx : k*x + ∑ i, c i*y i = 1)
+    (hfloor : u ≤ x) (hrest : ∀ i, F ≤ p*y i + k*q*x) :
+    F ≤ p*v+k*q*u ∧ (F = p*v+k*q*u → x = u ∧ ∀ i, y i = v) := by
+  have hs := allocation_sum (p:=p) (q:=q) (F:=F) hu hx
+  have hC : 0 < ∑ i, c i := Finset.sum_pos (fun i _ => hc i) Finset.univ_nonempty
+  have hr : 0 ≤ allocationSlack c y k p q x F :=
+    Finset.sum_nonneg (fun i _ => mul_nonneg (hc i).le (sub_nonneg.mpr (hrest i)))
+  have hd := mul_nonneg (mul_pos hk (sub_pos.mpr hp)).le (sub_nonneg.mpr hfloor)
+  constructor
+  · exact sub_nonneg.mp (nonneg_of_mul_nonneg_right (hs.symm ▸ add_nonneg hr hd) hC)
+  · intro he
+    apply allocation_unique hc hk hq hp hu hx hrest he
+    rw [he, sub_self, mul_zero] at hs
+    rw [he] at hr ⊢
+    linarith only [hs,hr,hd]
+
+/-- At a tie the trial on the first coordinate and a single designated partner
+replaces the spectral floor. The other trials may have any positive costs. -/
+theorem allocation_endpoint (j : ι) (hc : ∀ i, 0 < c i) (hk : 0 < k)
+    (hb : 0 ≤ b) (hq : 0 ≤ q) (ha : k*b < a) (hp : (∑ i, c i)*q < p)
+    (hu : k*u + (∑ i, c i)*v = 1)
+    (htie : a*u + b*c j*v = p*v + k*q*u)
+    (hx : k*x + ∑ i, c i*y i = 1)
+    (hfirst : F ≤ a*x + b*c j*y j) (hrest : ∀ i, F ≤ p*y i + k*q*x) :
+    F ≤ p*v+k*q*u ∧ (F = p*v+k*q*u → x = u ∧ ∀ i, y i = v) := by
+  have hC : c j ≤ ∑ i, c i :=
+    Finset.single_le_sum (f:=c) (fun i _ => (hc i).le) (Finset.mem_univ j)
+  have hr : 0 ≤ allocationSlack c y k p q x F :=
+    Finset.sum_nonneg (fun i _ => mul_nonneg (hc i).le (sub_nonneg.mpr (hrest i)))
+  obtain ⟨h,he⟩ := allocation_dual hk (hc j) hC hb hq ha hp htie
+    (allocation_sum hu hx) hfirst hr (allocation_row hc hrest j)
+  exact ⟨h, fun ht => allocation_unique hc hk hq hp hu hx hrest ht (he ht)⟩
+
+end Allocation
+
+/-! ## Prices determined by the two planar critical equations -/
+
+section AllocationPrices
+
+theorem allocation_price {N g r h : ℝ} (hN : 1 ≤ N) (hg : 3*N ≤ g)
+    (hh : h ≤ 5*N^2) (hr : 0 ≤ r) (hr' : r ≤ 2)
+    (he : g*r*(2+r)^3 = 8*(r+4)) : h*r^2 < (2+4/(2+r))^2 := by
+  have hd : 0 < 2+r := by linarith only [hr]
+  have hgr : g*r ≤ 4 := by
+    apply le_of_mul_le_mul_right _ (pow_pos hd 3)
+    linarith only [he, hr, sq_nonneg r, pow_nonneg hr 3]
+  have h3 : 3*N*r ≤ 4 := (mul_le_mul_of_nonneg_right hg hr).trans hgr
+  have h0 : 0 ≤ 3*N*r := mul_nonneg (by linarith only [hN]) hr
+  have hu : 1 ≤ 4/(2+r) := (le_div_iff₀ hd).mpr (by linarith only [hr'])
+  have hA : 3 ≤ 2+4/(2+r) := by linarith only [hu]
+  linarith only [pow_le_pow_left₀ h0 h3 2, mul_le_mul_of_nonneg_right hh (sq_nonneg r),
+    pow_le_pow_left₀ (show (0:ℝ) ≤ 3 by norm_num) hA 2]
+
+variable {ι : Type*} [Fintype ι] {c y : ι → ℝ} {N k τ r s x F : ℝ}
+
+theorem allocation_tail_price (hN : 1 ≤ N) (hn : (Fintype.card ι : ℝ) ≤ N)
+    (hk : 4*N ≤ k) (hc : ∀ i, c i ≤ 5*N) (hτ : 3/4 ≤ τ)
+    (hs : 0 ≤ s) (hs' : s ≤ 2) (he : k*τ*s*(2+s)^3 = 8*(s+4)) :
+    (∑ i, c i)*s^2 < (2+4/(2+s))^2 := by
+  have hg : 3*N ≤ k*τ := by
+    linarith only [hk, mul_le_mul_of_nonneg_left hτ (show 0 ≤ k by linarith only [hk, hN])]
+  have hsum : (∑ i, c i) ≤ ∑ _i : ι, 5*N := Finset.sum_le_sum (fun i _ => hc i)
+  rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at hsum
+  have hmul := mul_le_mul_of_nonneg_right hn (show 0 ≤ 5*N by linarith only [hN])
+  exact allocation_price hN hg (by linarith only [hsum,hmul]) hs hs' he
+
+theorem allocation_head_price {l : ℝ} (hN : 1 ≤ N) (hk : 4*N ≤ k) (hk' : k ≤ 5*N)
+    (hl : k ≤ l) (hτ : 3/4 ≤ τ) (hτ' : τ ≤ 1)
+    (hr : 0 ≤ r) (hr' : r ≤ 2) (he : (l/τ)*r*(2+r)^3 = 8*(r+4)) :
+    k*r^2 < (2+4/(2+r))^2 := by
+  have hg : 3*N ≤ l/τ := by
+    apply (le_div_iff₀ (by linarith only [hτ] : 0 < τ)).mpr
+    linarith only [mul_le_mul_of_nonneg_left hτ' (show 0 ≤ 3*N by linarith only [hN]),
+      hN,hk,hl]
+  have hmul := mul_le_mul_of_nonneg_left hN (show 0 ≤ N by linarith only [hN])
+  exact allocation_price hN hg (by linarith only [hk',hmul]) hr hr' he
+
+theorem allocation_normalize (hk : 0 < k) (hc : ∀ i, 0 < c i) (hτ : 3/4 ≤ τ) :
+    k*(τ*(1/(k*τ+∑ i, c i))) + (∑ i, c i)*(1/(k*τ+∑ i, c i)) = 1 := by
+  have hd : 0 < k*τ+∑ i, c i := add_pos_of_pos_of_nonneg
+    (mul_pos hk (by linarith only [hτ])) (Finset.sum_nonneg (fun i _ => (hc i).le))
+  rw [← mul_assoc, ← add_mul, mul_one_div, div_self hd.ne']
+
+/-- For any ratio at least three quarters, the second critical equation yields
+the strict price needed to identify every tail response at equality. -/
+theorem allocation_polar_frontier [Nonempty ι] (hN : 1 ≤ N) (hn : (Fintype.card ι : ℝ) ≤ N)
+    (hk : 4*N ≤ k) (hc : ∀ i, 0 < c i ∧ c i ≤ 5*N) (hτ : 3/4 ≤ τ)
+    (hs : 0 ≤ s) (hs' : s ≤ 2) (he : k*τ*s*(2+s)^3 = 8*(s+4))
+    (hx : k*x + ∑ i, c i*y i = 1) (hf : τ*(1/(k*τ+∑ i, c i)) ≤ x)
+    (hrest : ∀ i, F ≤ (2+4/(2+s))^2*y i+k*s^2*x) :
+    let v := 1/(k*τ+∑ i, c i)
+    let u := τ*v
+    F ≤ (2+4/(2+s))^2*v+k*s^2*u ∧
+    (F = (2+4/(2+s))^2*v+k*s^2*u → x = u ∧ ∀ i, y i = v) := by
+  have hk0 : 0 < k := by linarith only [hN,hk]
+  have hc0 := fun i => (hc i).1
+  exact allocation_frontier hc0 hk0 (sq_nonneg s)
+    (allocation_tail_price hN hn hk (fun i => (hc i).2) hτ hs hs' he)
+    (allocation_normalize hk0 hc0 hτ) hx hf hrest
+
+/-- At a crossing of the two trial prices no lower bound on x is needed.
+The size parameter N bounds the tail cardinality. The head and its partner
+can be chosen as 4N+1 and 4N+2 for the linearly increasing cost schedule. -/
+theorem allocation_polar_endpoint (j : ι) (hN : 1 ≤ N) (hn : (Fintype.card ι : ℝ) ≤ N)
+    (hk : 4*N ≤ k) (hk' : k ≤ 5*N) (hc : ∀ i, 0 < c i ∧ c i ≤ 5*N)
+    (hj : k ≤ c j) (hτ : 3/4 ≤ τ) (hτ' : τ ≤ 1)
+    (hr : 0 ≤ r) (hr' : r ≤ 2) (her : (c j/τ)*r*(2+r)^3 = 8*(r+4))
+    (hs : 0 ≤ s) (hs' : s ≤ 2) (hes : k*τ*s*(2+s)^3 = 8*(s+4))
+    (htie : (2+4/(2+r))^2*τ + r^2*c j = (2+4/(2+s))^2+k*s^2*τ)
+    (hx : k*x + ∑ i, c i*y i = 1)
+    (hfirst : F ≤ (2+4/(2+r))^2*x+r^2*c j*y j)
+    (hrest : ∀ i, F ≤ (2+4/(2+s))^2*y i+k*s^2*x) :
+    let v := 1/(k*τ+∑ i, c i)
+    let u := τ*v
+    F ≤ (2+4/(2+s))^2*v+k*s^2*u ∧
+    (F = (2+4/(2+s))^2*v+k*s^2*u → x = u ∧ ∀ i, y i = v) := by
+  have hk0 : 0 < k := by linarith only [hN,hk]
+  have hc0 := fun i => (hc i).1
+  refine allocation_endpoint j hc0 hk0 (sq_nonneg r) (sq_nonneg s)
+    (allocation_head_price hN hk hk' hj hτ hτ' hr hr' her)
+    (allocation_tail_price hN hn hk (fun i => (hc i).2) hτ hs hs' hes)
+    (allocation_normalize hk0 hc0 hτ) ?_ hx hfirst hrest
+  linarith only [congrArg (fun z : ℝ => z*(1/(k*τ+∑ i, c i))) htie]
+
+end AllocationPrices
+
+/-! ## A unique crossing of the two optimal trial costs -/
+
+section AllocationCrossing
+
+def allocationRoot (g : ℝ) : ℝ :=
+  if h : 1 ≤ g then (polar_root_exists h).choose else 0
+
+def allocationPrice (r : ℝ) : ℝ := (2+4/(2+r))^2
+
+def allocationDifference (k l τ : ℝ) : ℝ :=
+  let r := allocationRoot (l/τ)
+  let s := allocationRoot (k*τ)
+  allocationPrice r*τ + r^2*l - (allocationPrice s + k*s^2*τ)
+
+def allocationCross (k l τ : ℝ) : Prop :=
+  ∃ r s : ℝ, 0 ≤ r ∧ r ≤ 2 ∧ (l/τ)*r*(2+r)^3 = 8*(r+4) ∧
+    0 ≤ s ∧ s ≤ 2 ∧ k*τ*s*(2+s)^3 = 8*(s+4) ∧
+    (2+4/(2+r))^2*τ + r^2*l = (2+4/(2+s))^2 + k*s^2*τ
+
+variable {k l g τ σ : ℝ}
+
+theorem allocation_root_spec (hg : 1 ≤ g) :
+    let r := allocationRoot g
+    0 ≤ r ∧ r ≤ 2 ∧ g*r*(2+r)^3 = 8*(r+4) := by
+  unfold allocationRoot
+  rw [dite_eq_left hg]
+  exact (polar_root_exists hg).choose_spec
+
+theorem allocation_trial (hg : 1 ≤ g) {r : ℝ} (hr : 0 ≤ r) :
+    allocationPrice (allocationRoot g) + g*(allocationRoot g)^2 ≤ allocationPrice r + g*r^2 := by
+  obtain ⟨h,_,e⟩ := allocation_root_spec hg
+  exact polar_minimum hr h hg e (polar_feasible hr).ge
+
+theorem allocation_ratio_bounds (hk : 8 ≤ k) (hl : k < l) (hτ : τ ∈ Set.Icc (3/4 : ℝ) 1) :
+    1 ≤ l/τ ∧ 1 ≤ k*τ := by
+  have h0 : 0 < τ := by linarith only [hτ.1]
+  constructor
+  · exact (le_div_iff₀ h0).mpr (by linarith only [hτ.2,hk,hl])
+  · linarith only [mul_le_mul_of_nonneg_left hτ.1 (show 0 ≤ k by linarith only [hk]),hk]
+
+theorem allocation_first_trial (hk : 8 ≤ k) (hl : k < l) (hτ : τ ∈ Set.Icc (3/4 : ℝ) 1)
+    {r : ℝ} (hr : 0 ≤ r) :
+    allocationPrice (allocationRoot (l/τ))*τ + (allocationRoot (l/τ))^2*l ≤
+      allocationPrice r*τ + r^2*l := by
+  have h0 : 0 < τ := by linarith only [hτ.1]
+  have h := allocation_trial (allocation_ratio_bounds hk hl hτ).1 hr
+  have e := div_mul_cancel₀ l h0.ne'
+  linarith only [mul_le_mul_of_nonneg_right h h0.le,
+    congrArg (fun x : ℝ => x*r^2) e, congrArg (fun x : ℝ => x*(allocationRoot (l/τ))^2) e]
+
+theorem allocation_slope_bounds (hk : 8 ≤ k) (hl : k < l) (hτ : τ ∈ Set.Icc (3/4 : ℝ) 1) :
+    9 ≤ allocationPrice (allocationRoot (l/τ)) ∧
+    allocationPrice (allocationRoot (l/τ)) ≤ 16 ∧
+    0 ≤ k*(allocationRoot (k*τ))^2 ∧ k*(allocationRoot (k*τ))^2 ≤ 4 := by
+  obtain ⟨h₁,h₂⟩ := allocation_ratio_bounds hk hl hτ
+  obtain ⟨hr,hr',_⟩ := allocation_root_spec h₁
+  obtain ⟨hs,_,he⟩ := allocation_root_spec h₂
+  let r := allocationRoot (l/τ)
+  let s := allocationRoot (k*τ)
+  have hd : 0 < 2+r := by change 0 ≤ r at hr; linarith only [hr]
+  have hA : 1 ≤ 4/(2+r) := (le_div_iff₀ hd).mpr (by change r ≤ 2 at hr'; linarith only [hr'])
+  have hB : 4/(2+r) ≤ 2 := (div_le_iff₀ hd).mpr (by change 0 ≤ r at hr; linarith only [hr])
+  have h3 : 3 ≤ 2+4/(2+r) := by linarith only [hA]
+  have h4 : 2+4/(2+r) ≤ 4 := by linarith only [hB]
+  have hk0 : 0 ≤ k := by linarith only [hk]
+  refine ⟨?_, ?_, mul_nonneg hk0 (sq_nonneg _), ?_⟩
+  · change 9 ≤ (2+4/(2+r))^2
+    linarith only [pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 3) h3 2]
+  · change (2+4/(2+r))^2 ≤ 16
+    linarith only [pow_le_pow_left₀ (by linarith only [h3] : 0 ≤ 2+4/(2+r)) h4 2]
+  · change 0 ≤ s at hs
+    change k*τ*s*(2+s)^3 = 8*(s+4) at he
+    have hks : k*τ*s ≤ 4 := by
+      apply le_of_mul_le_mul_right _ (pow_pos (show 0 < 2+s by linarith only [hs]) 3)
+      linarith only [he, hs, sq_nonneg s, pow_nonneg hs 3]
+    have ht : k*s ≤ 16/3 := by
+      linarith only [hks, mul_le_mul_of_nonneg_left hτ.1 (mul_nonneg hk0 hs)]
+    have hmax : s ≤ 2/3 := by linarith only [ht, mul_le_mul_of_nonneg_right hk hs]
+    change k*s^2 ≤ 4
+    linarith only [mul_le_mul_of_nonneg_right ht hs, hmax]
+
+theorem allocation_secant (hk : 8 ≤ k) (hl : k < l)
+    (hτ : τ ∈ Set.Icc (3/4 : ℝ) 1) (hσ : σ ∈ Set.Icc (3/4 : ℝ) 1) (h : τ ≤ σ) :
+    5*(σ-τ) ≤ allocationDifference k l σ - allocationDifference k l τ ∧
+    allocationDifference k l σ - allocationDifference k l τ ≤ 16*(σ-τ) := by
+  obtain ⟨ha,hb⟩ := allocation_ratio_bounds hk hl hτ
+  obtain ⟨hc,hd⟩ := allocation_ratio_bounds hk hl hσ
+  obtain ⟨_,hu,_,hs⟩ := allocation_slope_bounds hk hl hτ
+  obtain ⟨hm,_,_,_⟩ := allocation_slope_bounds hk hl hσ
+  have hz := sub_nonneg.mpr h
+  unfold allocationDifference
+  dsimp only
+  constructor
+  · linarith only [allocation_first_trial hk hl hτ (allocation_root_spec hc).1,
+      allocation_trial hd (allocation_root_spec hb).1, mul_le_mul_of_nonneg_right hm hz,
+      mul_le_mul_of_nonneg_right hs hz]
+  · have hk0 : 0 ≤ k := by linarith only [hk]
+    linarith only [allocation_first_trial hk hl hσ (allocation_root_spec ha).1,
+      allocation_trial hb (allocation_root_spec hd).1, mul_le_mul_of_nonneg_right hu hz,
+      mul_nonneg (mul_nonneg hk0 (sq_nonneg (allocationRoot (k*σ)))) hz]
+
+theorem allocation_strict (hk : 8 ≤ k) (hl : k < l) :
+    StrictMonoOn (allocationDifference k l) (Set.Icc (3/4 : ℝ) 1) := by
+  intro τ hτ σ hσ h
+  linarith only [h, (allocation_secant hk hl hτ hσ h.le).1]
+
+theorem allocation_continuous (hk : 8 ≤ k) (hl : k < l) :
+    ContinuousOn (allocationDifference k l) (Set.Icc (3/4 : ℝ) 1) := by
+  apply Metric.continuousOn_iff.mpr
+  intro τ hτ ε hε
+  refine ⟨ε/16, by linarith only [hε], ?_⟩
+  intro σ hσ h
+  rw [Real.dist_eq, abs_lt] at h ⊢
+  rcases le_total τ σ with h'|h'
+  · obtain ⟨hm,hu⟩ := allocation_secant hk hl hτ hσ h'
+    constructor <;> linarith only [h.2,hε,h',hm,hu]
+  · obtain ⟨hm,hu⟩ := allocation_secant hk hl hσ hτ h'
+    constructor <;> linarith only [h.1,hε,h',hm,hu]
+
+theorem allocation_left (hk : 8 ≤ k) (hl : k < l) :
+    allocationDifference k l (3/4) < 0 := by
+  have hτ : (3/4:ℝ) ∈ Set.Icc (3/4 : ℝ) 1 := by constructor <;> norm_num
+  have h := allocation_first_trial hk hl hτ (show (0:ℝ) ≤ 0 by norm_num)
+  rw [show allocationPrice 0 = 16 by norm_num [allocationPrice]] at h
+  let s := allocationRoot (k*(3/4))
+  have hs : 0 ≤ s := (allocation_root_spec (allocation_ratio_bounds hk hl hτ).2).1
+  have ha : 4-s ≤ 2+4/(2+s) := by
+    apply le_of_mul_le_mul_left _ (show 0 < 2+s by linarith only [hs])
+    linarith only [polar_feasible hs, sq_nonneg s]
+  have hb : 16-8*s ≤ allocationPrice s := by
+    unfold allocationPrice
+    linarith only [ha, sq_nonneg (2+4/(2+s)-4)]
+  have ht : 12 < allocationPrice s + k*s^2*(3/4) := by
+    linarith only [hb, mul_le_mul_of_nonneg_right hk (sq_nonneg s), sq_nonneg (3*s-2)]
+  change allocationPrice (allocationRoot (l/(3/4)))*(3/4) + (allocationRoot (l/(3/4)))^2*l -
+    (allocationPrice s+k*s^2*(3/4)) < 0
+  linarith only [h, ht]
+
+theorem allocation_right (hk : 8 ≤ k) (hl : k < l) :
+    0 < allocationDifference k l 1 := by
+  have hτ : (1:ℝ) ∈ Set.Icc (3/4 : ℝ) 1 := by constructor <;> norm_num
+  obtain ⟨ha,hb⟩ := allocation_ratio_bounds hk hl hτ
+  obtain ⟨hr,_,he⟩ := allocation_root_spec ha
+  have hn : allocationRoot (l/1) ≠ 0 := by
+    intro hz
+    rw [hz] at he
+    norm_num at he
+  unfold allocationDifference
+  dsimp only
+  linarith only [allocation_trial hb hr,
+    mul_lt_mul_of_pos_right hl (sq_pos_of_ne_zero hn)]
+
+theorem allocation_cross_iff (hk : 8 ≤ k) (hl : k < l) (hτ : τ ∈ Set.Icc (3/4 : ℝ) 1) :
+    allocationCross k l τ ↔ allocationDifference k l τ = 0 := by
+  obtain ⟨ha,hb⟩ := allocation_ratio_bounds hk hl hτ
+  obtain ⟨hr,hr',her⟩ := allocation_root_spec ha
+  obtain ⟨hs,hs',hes⟩ := allocation_root_spec hb
+  constructor
+  · rintro ⟨r,s,hr₀,_,her₀,hs₀,_,hes₀,h⟩
+    rw [polar_root_unique ha hr₀ hr her₀ her, polar_root_unique hb hs₀ hs hes₀ hes] at h
+    exact sub_eq_zero.mpr h
+  · intro h
+    exact ⟨_,_,hr,hr',her,hs,hs',hes,sub_eq_zero.mp h⟩
+
+/-- Existence and uniqueness of the ratio that equalizes the two optimal plane
+trials. The crossing predicate contains the two critical equations explicitly. -/
+theorem allocation_crossing (hk : 8 ≤ k) (hl : k < l) :
+    ∃! τ : ℝ, τ ∈ Set.Ioo (3/4 : ℝ) 1 ∧ allocationCross k l τ := by
+  have ha := allocation_left hk hl
+  have hb := allocation_right hk hl
+  have hz : (0:ℝ) ∈ Set.Icc (allocationDifference k l (3/4)) (allocationDifference k l 1) :=
+    ⟨ha.le,hb.le⟩
+  obtain ⟨τ,hτ,he⟩ := intermediate_value_Icc (by norm_num : (3/4:ℝ) ≤ 1)
+    (allocation_continuous hk hl) hz
+  have hlo : 3/4 < τ := lt_of_le_of_ne hτ.1 (by
+    intro h; rw [← h] at he; exact ha.ne he)
+  have hhi : τ < 1 := lt_of_le_of_ne hτ.2 (by
+    intro h; rw [h] at he; exact hb.ne' he)
+  refine ⟨τ, ⟨⟨hlo,hhi⟩,(allocation_cross_iff hk hl hτ).mpr he⟩, ?_⟩
+  rintro σ ⟨hσ,hc⟩
+  have hσ' : σ ∈ Set.Icc (3/4 : ℝ) 1 := ⟨hσ.1.le,hσ.2.le⟩
+  exact (allocation_strict hk hl).injOn hσ' hτ
+    (((allocation_cross_iff hk hl hσ').mp hc).trans he.symm)
+
+theorem allocation_order (hk : 8 ≤ k) (hl : k < l)
+    (hτ : τ ∈ Set.Icc (3/4 : ℝ) 1) (hσ : σ ∈ Set.Icc (3/4 : ℝ) 1)
+    (hc : allocationCross k l τ) : 0 ≤ allocationDifference k l σ ↔ τ ≤ σ := by
+  rw [← (allocation_cross_iff hk hl hτ).mp hc]
+  exact (allocation_strict hk hl).le_iff_le hτ hσ
+
+end AllocationCrossing
+
+section AllocationMeasurements
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] [DecidableEq ι]
+
+def allocationK (k : ℝ) (c : ι → ℝ) : Option ι → ℝ := fun i => i.elim k c
+
+def allocationCost (k : ℝ) (c : ι → ℝ) (w : Option ι → E) (z : Option ι)
+    (A : E →ₗ[ℝ] E) : ℝ :=
+  ∑ i, (if i = z then 1/allocationK k c i else 1)*‖A (w i)‖^2
+
+end AllocationMeasurements
+section AllocationBounds
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] [DecidableEq ι]
+
+/-- Every single-loss observation has this lower bound for a discrepancy
+which fails strict contraction at quarter relaxation. -/
+def allocationGainFloor (k : ℝ) (c : ι → ℝ) (w : Option ι → E) (F : ℝ) : Prop :=
+  ∀ (z : Option ι) (A : E →ₗ[ℝ] E), (∀ r, ⟪r,A r⟫ ≤ ‖r‖^2) →
+    (∃ u : E, ‖u‖ = 1 ∧ 16 ≤ ‖(2:ℝ) • u + A u‖^2) → F ≤ allocationCost k c w z A
+
+/-- The corresponding lower bound for a characteristic root reaching the
+unit circle or leaving the unit disk. -/
+def allocationSpectralFloor (k : ℝ) (c : ι → ℝ) (w : Option ι → E) (S : ℝ) : Prop :=
+  ∀ (z : Option ι) (A : E →ₗ[ℝ] E), (∀ r, ⟪r,A r⟫ ≤ ‖r‖^2) →
+    (∃ (u v : E) (X Y : ℝ), (u ≠ 0 ∨ v ≠ 0) ∧
+      (2:ℝ) • u + A u = X • u - Y • v ∧ (2:ℝ) • v + A v = Y • u + X • v ∧
+      16 ≤ X^2+Y^2) → S ≤ allocationCost k c w z A
+
+end AllocationBounds
+/-! ## Orthogonal measurements for every point of the allocation frontier -/
+
+section AllocationFrame
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {k τ v : ℝ} {c : ι → ℝ}
+
+/-- The head retains τ v after a loss, each tail probe retains v. -/
+def allocationFrame (b : OrthonormalBasis (Option ι) ℝ E) (k : ℝ) (c : ι → ℝ)
+    (τ v : ℝ) : Option ι → E :=
+  fun i => √(allocationK k c i * i.elim (τ*v) (fun _ => v)) • b i
+
+theorem allocation_frame_mass (b : OrthonormalBasis (Option ι) ℝ E)
+    (hk : 0 < k) (hc : ∀ i, 0 < c i) (hτ : 3/4 ≤ τ) (hv : 0 < v) (i : Option ι) :
+    ‖allocationFrame b k c τ v i‖^2 = allocationK k c i * i.elim (τ*v) (fun _ => v) := by
+  rw [allocationFrame, norm_smul, Real.norm_of_nonneg (Real.sqrt_nonneg _),
+    b.orthonormal.norm_eq_one, mul_one, Real.sq_sqrt]
+  cases i with
+  | none => exact mul_nonneg hk.le (mul_nonneg (by linarith only [hτ]) hv.le)
+  | some i => exact mul_nonneg (hc i).le hv.le
+
+theorem allocation_frame_sum (b : OrthonormalBasis (Option ι) ℝ E)
+    (hk : 0 < k) (hc : ∀ i, 0 < c i) (hτ : 3/4 ≤ τ) :
+    let v := 1/(k*τ+∑ i, c i)
+    (∑ i, ‖allocationFrame b k c τ v i‖^2) = 1 := by
+  intro v
+  have hv : 0 < v := one_div_pos.mpr (add_pos_of_pos_of_nonneg
+    (mul_pos hk (by linarith only [hτ])) (Finset.sum_nonneg (fun i _ => (hc i).le)))
+  simp_rw [allocation_frame_mass b hk hc hτ hv]
+  rw [Fintype.sum_option]
+  change k*(τ*v) + ∑ i, c i*v = 1
+  rw [← Finset.sum_mul]
+  exact allocation_normalize hk hc hτ
+
+variable [DecidableEq ι]
+
+def allocationDamaged (k : ℝ) (c : ι → ℝ) (τ v : ℝ) (z : Option ι) : Option ι → ℝ :=
+  fun i => (if i = z then 1 else allocationK k c i) * i.elim (τ*v) (fun _ => v)
+
+theorem allocation_frame_cost (b : OrthonormalBasis (Option ι) ℝ E)
+    (hk : 0 < k) (hc : ∀ i, 0 < c i) (hτ : 3/4 ≤ τ) (hv : 0 < v)
+    (z : Option ι) (A : E →ₗ[ℝ] E) :
+    allocationCost k c (allocationFrame b k c τ v) z A =
+      ∑ i, allocationDamaged k c τ v z i * ‖A (b i)‖^2 := by
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  have hK : 0 < allocationK k c i := by cases i with
+    | none => exact hk
+    | some j => exact hc j
+  have h0 : 0 < i.elim (τ*v) (fun _ => v) := by cases i with
+    | none => exact mul_pos (by linarith only [hτ]) hv
+    | some _ => exact hv
+  rw [allocationFrame, map_smul, norm_smul, Real.norm_of_nonneg (Real.sqrt_nonneg _),
+    mul_pow, Real.sq_sqrt (mul_pos hK h0).le, allocationDamaged]
+  by_cases h : i = z
+  · rw [ite_eq_left h, ite_eq_left h, ← mul_assoc, ← mul_assoc, one_div,
+      inv_mul_cancel₀ hK.ne']
+  · rw [ite_eq_right h, ite_eq_right h, one_mul]
+
+omit [Fintype ι] in
+/-- For every lost probe choose its partner and the minimizing plane parameter.
+The two inequalities cover contraction and the spectral test on the same pair. -/
+theorem allocation_frame_pair (j : ι) (hk : 8 ≤ k) (hj : k < c j)
+    (hc : ∀ i, c j ≤ c i) (hτ : τ ∈ Set.Icc (3/4 : ℝ) 1)
+    (hv : 0 < v) (hd : 0 ≤ allocationDifference k (c j) τ) (z : Option ι) :
+    let q := allocationDamaged k c τ v z
+    let s := allocationRoot (k*τ)
+    ∃ (m : Option ι) (r : ℝ), z ≠ m ∧ 0 < q z ∧ q z ≤ q m ∧
+      (∀ i, i ≠ z → q m ≤ q i) ∧ 0 ≤ r ∧
+      (q m/q z)*r*(2+r)^3 = 4*2*(2+r+2) ∧
+      (2+4/(2+s))^2*v+k*s^2*(τ*v) ≤ q z*(2+2*2/(2+r))^2 + q m*r^2 ∧
+      36*(τ*v) ≤ min ((2*2+2)^2 * q z) ((2*2+4)*(q z+q m)) := by
+  obtain ⟨ha,hb⟩ := allocation_ratio_bounds hk hj hτ
+  have hpos : 0 < τ := by linarith only [hτ.1]
+  have hkt : 6 ≤ k*τ := by
+    linarith only [hk, mul_le_mul_of_nonneg_left hτ.1 (show 0 ≤ k by linarith only [hk])]
+  have hkt' : k*τ ≤ k := by
+    linarith only [mul_le_mul_of_nonneg_left hτ.2 (show 0 ≤ k by linarith only [hk])]
+  have huv : τ*v ≤ v := by linarith only [mul_le_mul_of_nonneg_right hτ.2 hv.le]
+  let s := allocationRoot (k*τ)
+  cases z with
+  | none =>
+    let r := allocationRoot (c j/τ)
+    let q := allocationDamaged k c τ v none
+    have h0 : q none = τ*v := by simp [q, allocationDamaged]
+    have h1 : ∀ i, q (some i) = c i*v := by
+      intro i
+      simp [q, allocationDamaged, allocationK]
+    dsimp only [q] at h0 h1
+    have hp : 8*v ≤ c j*v :=
+      mul_le_mul_of_nonneg_right (hk.trans hj.le) hv.le
+    obtain ⟨hr,_,he⟩ := allocation_root_spec ha
+    refine ⟨some j, r, by simp, ?_, ?_, ?_, hr, ?_, ?_, ?_⟩
+    · rw [h0]; exact mul_pos hpos hv
+    · rw [h0,h1]; linarith only [hp,huv,hv]
+    · rintro (_|i) hi
+      · exact (hi rfl).elim
+      · rw [h1,h1]; exact mul_le_mul_of_nonneg_right (hc i) hv.le
+    · rw [h0,h1,mul_div_mul_right _ _ hv.ne']
+      change (c j/τ)*r*(2+r)^3 = 8*(r+4) at he
+      linarith only [he]
+    · rw [h0,h1, show (2:ℝ)*2 = 4 by norm_num]
+      change 0 ≤ (2+4/(2+r))^2*τ + r^2*c j - ((2+4/(2+s))^2+k*s^2*τ) at hd
+      dsimp only [s] at hd
+      linarith only [mul_nonneg hd hv.le]
+    · rw [h0,h1]
+      apply le_min <;> linarith only [hp,huv,hv]
+  | some i =>
+    let q := allocationDamaged k c τ v (some i)
+    have h0 : q (some i) = v := by simp [q, allocationDamaged]
+    have h1 : q none = k*τ*v := by simp [q, allocationDamaged, allocationK, mul_assoc]
+    dsimp only [q] at h0 h1
+    have hp : 6*v ≤ k*τ*v := mul_le_mul_of_nonneg_right hkt hv.le
+    obtain ⟨hs,_,he⟩ := allocation_root_spec hb
+    refine ⟨none, s, by simp, ?_, ?_, ?_, hs, ?_, ?_, ?_⟩
+    · rw [h0]; exact hv
+    · rw [h0,h1]; linarith only [hp,hv]
+    · rintro (_|m) hm
+      · exact le_rfl
+      · have hm' : m ≠ i := fun h => hm (congrArg some h)
+        have h2 : q (some m) = c m*v := by simp [q,allocationDamaged,allocationK,hm']
+        dsimp only [q] at h2
+        rw [h1,h2]
+        exact mul_le_mul_of_nonneg_right (hkt'.trans (hj.le.trans (hc m))) hv.le
+    · rw [h0,h1,mul_div_cancel_right₀ _ hv.ne']
+      change k*τ*s*(2+s)^3 = 8*(s+4) at he
+      linarith only [he]
+    · rw [h0,h1, show (2:ℝ)*2 = 4 by norm_num]
+      exact le_of_eq (by dsimp only [s]; ring)
+    · rw [h0,h1]
+      apply le_min <;> linarith only [hp,huv,hv]
+
+/-- The orthogonal construction meets both floors at and after the crossing. -/
+theorem allocation_frame_floors [FiniteDimensional ℝ E] (hn : 2 ≤ finrank ℝ E)
+    (b : OrthonormalBasis (Option ι) ℝ E) (j : ι) (hk : 8 ≤ k) (hj : k < c j)
+    (hc : ∀ i, c j ≤ c i) (hτ : τ ∈ Set.Icc (3/4:ℝ) 1) (hv : 0 < v)
+    (hd : 0 ≤ allocationDifference k (c j) τ) :
+    let s := allocationRoot (k*τ)
+    allocationGainFloor k c (allocationFrame b k c τ v) ((2+4/(2+s))^2*v+k*s^2*(τ*v)) ∧
+    allocationSpectralFloor k c (allocationFrame b k c τ v) (36*(τ*v)) := by
+  have hk0 : 0 < k := by linarith only [hk]
+  have hc0 := fun i => (hk0.trans hj).trans_le (hc i)
+  have hcost := allocation_frame_cost b hk0 hc0 hτ.1 hv
+  have ht : (0:ℝ) ≤ 2 := by norm_num
+  have h16 : ((2:ℝ)+2)^2 = 16 := by norm_num
+  constructor
+  · rintro z A hw ⟨u,hu,hg⟩
+    obtain ⟨m,r,hzm,h0,h1,h2,hr,he,ha,_⟩ := allocation_frame_pair j hk hj hc hτ hv hd z
+    apply ha.trans
+    apply (measured_gain_threshold hn b hzm _ h0 h1 h2 ht hr he _).mp
+    exact ⟨A,hw,(hcost z A).symm.le,u,hu,h16.le.trans hg⟩
+  · rintro z A hw ⟨u,w,X,Y,huw,hX,hY,hs⟩
+    obtain ⟨m,_,hzm,h0,h1,h2,_,_,_,ha⟩ := allocation_frame_pair j hk hj hc hτ hv hd z
+    apply ha.trans
+    apply (measured_spectral_threshold hn b hzm _ h0 h1 h2 ht _).mp
+    exact ⟨A,hw,(hcost z A).symm.le,u,w,X,Y,huw,hX,hY,h16.le.trans hs⟩
+
+end AllocationFrame
+
+section AllocationGeometry
+
+set_option maxHeartbeats 1200000
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {ι : Type} [Fintype ι] [DecidableEq ι]
+
+/-- Choose a unit vector normal to every column except the specified one.
+Linear independence of the columns is unnecessary. -/
+theorem allocation_normal (w : ι → E) (z : ι)
+    (hd : Fintype.card ι ≤ finrank ℝ E) :
+    ∃ x : E, ‖x‖ = 1 ∧ ∀ i, i ≠ z → ⟪x,w i⟫ = 0 := by
+  let T := (Finset.univ : Finset ι).erase z
+  let g : T → E := fun i => w i.val
+  have hT : Fintype.card T < finrank ℝ E := by
+    rw [Fintype.card_coe]
+    exact lt_of_lt_of_le (Finset.card_erase_lt_of_mem (Finset.mem_univ z)) hd
+  have hh : (Submodule.span ℝ (Set.range g))ᗮ ≠ ⊥ := by
+    intro h
+    exact hT.not_ge (finrank_le_of_span_eq_top (Submodule.orthogonal_eq_bot_iff.mp h))
+  obtain ⟨v,hv,h0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hh
+  refine ⟨‖v‖⁻¹ • v, ?_, ?_⟩
+  · rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (norm_nonneg v)),
+      inv_mul_cancel₀ (norm_ne_zero_iff.mpr h0)]
+  · intro i hi
+    have hg : w i ∈ Submodule.span ℝ (Set.range g) :=
+      Submodule.subset_span ⟨⟨i,Finset.mem_erase.mpr ⟨hi,Finset.mem_univ i⟩⟩, rfl⟩
+    have ho := (Submodule.mem_orthogonal _ _).mp hv (w i) hg
+    rw [real_inner_smul_left,real_inner_comm,ho,mul_zero]
+
+theorem allocation_plane (w : ι → E) {z m : ι} (hne : z ≠ m)
+    (hd : Fintype.card ι ≤ finrank ℝ E) :
+    ∃ x y : E, ‖x‖ = 1 ∧ ‖y‖ = 1 ∧ ⟪x,y⟫ = 0 ∧
+      (∀ i, i ≠ z → ⟪x,w i⟫ = 0) ∧ (∀ i, i ≠ z → i ≠ m → ⟪y,w i⟫ = 0) := by
+  obtain ⟨x,hx,hxz⟩ := allocation_normal w z hd
+  obtain ⟨y,hy,hym⟩ := allocation_normal (fun i => if i = z then x else w i) m hd
+  refine ⟨x,y,hx,hy,?_,hxz,?_⟩
+  · rw [real_inner_comm]
+    simpa using hym z hne
+  · intro i hi hi'
+    simpa only [ite_eq_right hi] using hym i hi'
+
+variable {w : Option ι → E} {k F S : ℝ} {c : ι → ℝ}
+
+omit [FiniteDimensional ℝ E] in
+theorem allocation_two_columns {z m : Option ι} (hne : z ≠ m)
+    {A : E →ₗ[ℝ] E} {x y : E} {P R : ℝ}
+    (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) (hxy : ⟪x,y⟫ = 0)
+    (hxz : ∀ i, i ≠ z → ⟪x,w i⟫ = 0) (hym : ∀ i, i ≠ z → i ≠ m → ⟪y,w i⟫ = 0)
+    (hR : 0 ≤ R)
+    (hA : ∀ v, ‖A v‖^2 = P*⟪x,v⟫^2+R*⟪y,v⟫^2) :
+    allocationCost k c w z A ≤ ‖A (w z)‖^2/allocationK k c z+R*‖w m‖^2 := by
+  have hb (v : E) : ⟪x,v⟫^2+⟪y,v⟫^2 ≤ ‖v‖^2 := by
+    rw [real_inner_comm v x,real_inner_comm v y]
+    exact compression_bessel hx hy hxy v
+  have hpm : ‖A (w m)‖^2 ≤ R*‖w m‖^2 := by
+    rw [hA,hxz m hne.symm]
+    have ht := hb (w m)
+    rw [hxz m hne.symm] at ht
+    linarith only [mul_le_mul_of_nonneg_left ht hR]
+  unfold allocationCost
+  rw [← Finset.add_sum_erase _ _ (Finset.mem_univ z),
+    ← Finset.add_sum_erase _ _ (Finset.mem_erase.mpr ⟨hne.symm,Finset.mem_univ m⟩)]
+  have h0 : ∀ i ∈ ((Finset.univ.erase z).erase m),
+      (if i = z then 1/allocationK k c i else 1)*‖A (w i)‖^2 = 0 := by
+    intro i hi
+    have hm := (Finset.mem_erase.mp hi).1
+    have hz := (Finset.mem_erase.mp (Finset.mem_erase.mp hi).2).1
+    rw [hA,hxz i hz,hym i hz hm]
+    ring
+  rw [Finset.sum_eq_zero h0,add_zero,ite_eq_left rfl,ite_eq_right hne.symm,one_mul]
+  apply add_le_add _ hpm
+  exact le_of_eq (by ring)
+
+omit [FiniteDimensional ℝ E] in
+/-- Equality of the first column cost forces orthogonality to the other probes. -/
+theorem allocation_axis_equality {x y v : E} {P R : ℝ}
+    (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) (hxy : ⟪x,y⟫ = 0)
+    (hR : 0 ≤ R) (hP : R < P) :
+    P*⟪x,v⟫^2+R*⟪y,v⟫^2 ≤ P*‖v‖^2 ∧
+    (P*‖v‖^2 ≤ P*⟪x,v⟫^2+R*⟪y,v⟫^2 → v = ⟪x,v⟫ • x) := by
+  have hb : ⟪x,v⟫^2+⟪y,v⟫^2 ≤ ‖v‖^2 := by
+    rw [real_inner_comm v x,real_inner_comm v y]
+    exact compression_bessel hx hy hxy v
+  have hp : 0 < P := hR.trans_lt hP
+  refine ⟨by linarith only [mul_le_mul_of_nonneg_left hb hp.le,
+    mul_le_mul_of_nonneg_right hP.le (sq_nonneg ⟪y,v⟫)], ?_⟩
+  intro h
+  have he : ‖v‖^2 ≤ ⟪x,v⟫^2 := by
+    apply le_of_mul_le_mul_left _ (sub_pos.mpr hP)
+    linarith only [h, mul_le_mul_of_nonneg_left hb hR]
+  apply sub_eq_zero.mp
+  apply norm_eq_zero.mp
+  have hh : ‖v - ⟪x,v⟫ • x‖^2 = ‖v‖^2 - ⟪x,v⟫^2 := by
+    rw [← real_inner_self_eq_norm_sq]
+    simp only [inner_sub_left,inner_sub_right,real_inner_smul_left,real_inner_smul_right,
+      real_inner_self_eq_norm_sq x,real_inner_self_eq_norm_sq v,hx,real_inner_comm x v]
+    ring
+  nlinarith
+
+theorem allocation_test_gain {z m : Option ι} (hne : z ≠ m)
+    (hd : Fintype.card (Option ι) ≤ finrank ℝ E) (hk : 0 < allocationK k c z)
+    (hf : allocationGainFloor k c w F) {r : ℝ} (hr : 0 ≤ r) (hr' : r ≤ 2) :
+    let U := (2+4/(2+r))^2*(‖w z‖^2/allocationK k c z)+r^2*‖w m‖^2
+    F ≤ U ∧ (U = F → ∀ i, i ≠ z → ⟪w z,w i⟫ = 0) := by
+  obtain ⟨x,y,hx,hy,hxy,hxz,hym⟩ := allocation_plane w hne hd
+  obtain ⟨A,hw,hA,u,hu,hg⟩ := compression_gain_trial hx hy hxy hr hr'
+  have hcost := (hf z A hw ⟨u,hu,hg.ge⟩).trans
+    (allocation_two_columns hne hx hy hxy hxz hym (sq_nonneg r) hA)
+  let P := (2+4/(2+r))^2
+  have hp : r^2 < P := by
+    have : r < 2+4/(2+r) := lt_of_le_of_lt hr' (lt_add_of_pos_right _ (by positivity))
+    exact pow_lt_pow_left₀ this hr (by decide)
+  obtain ⟨ha,he⟩ := allocation_axis_equality (v:=w z) hx hy hxy (sq_nonneg r) hp
+  rw [hA] at hcost
+  refine ⟨hcost.trans (add_le_add_left ?_ _), ?_⟩
+  · rw [← mul_div_assoc]
+    exact div_le_div_of_nonneg_right ha hk.le
+  · intro h i hi
+    have hz := he (by
+      have hcomp := add_le_add_iff_right (r^2*‖w m‖^2) |>.mp (h.le.trans hcost)
+      rw [← mul_div_assoc] at hcomp
+      exact (div_le_div_iff_of_pos_right hk).mp hcomp)
+    rw [hz,real_inner_smul_left,hxz i hi,mul_zero]
+
+theorem allocation_test_spectral (z : Option ι)
+    (hd : Fintype.card (Option ι) ≤ finrank ℝ E) (hk : 0 < allocationK k c z)
+    (hs : allocationSpectralFloor k c w S) :
+    S ≤ 36*(‖w z‖^2/allocationK k c z) := by
+  obtain ⟨x,hx,hxz⟩ := allocation_normal w z hd
+  obtain ⟨A,hw,hA,he⟩ := compression_flip_trial hx
+  have h := hs z A hw ⟨x,0,-4,0,Or.inl (by intro h; rw [h,norm_zero] at hx; norm_num at hx),
+    by simpa using he,by simp,by norm_num⟩
+  unfold allocationCost at h
+  rw [Finset.sum_eq_single z,ite_eq_left rfl,hA] at h
+  · have h2 := abs_real_inner_le_norm x (w z)
+    rw [hx,one_mul] at h2
+    have h3 := (sq_le_sq.mpr (h2.trans (le_abs_self _)))
+    refine h.trans ?_
+    rwa [show 1/allocationK k c z*(36*⟪x,w z⟫^2)=36*(⟪x,w z⟫^2/allocationK k c z) by ring,
+      mul_le_mul_iff_right₀ (by norm_num : (0:ℝ) < 36),div_le_div_iff_of_pos_right hk]
+  · intro i _ hi
+    rw [hA,hxz i hi]
+    ring
+  · simp
+
+end AllocationGeometry
+
+section AllocationMaxima
+
+set_option maxHeartbeats 1600000
+
+variable {ι E : Type} [Fintype ι] [DecidableEq ι]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {k N τ F : ℝ} {w : Option ι → E} {c : ι → ℝ}
+
+/-- Squared cost at the common tail profile. -/
+def allocationValue (k : ℝ) (c : ι → ℝ) (τ : ℝ) : ℝ :=
+  let v := 1/(k*τ+∑ i, c i)
+  let s := allocationRoot (k*τ)
+  (2+4/(2+s))^2*v+k*s^2*(τ*v)
+
+/-- At an optimal value the lengths and the orthogonality of the columns are forced. -/
+def allocationShape (k : ℝ) (c : ι → ℝ) (τ : ℝ) (w : Option ι → E) : Prop :=
+  let v := 1/(k*τ+∑ i, c i)
+  ‖w none‖^2 = k*(τ*v) ∧ (∀ i, ‖w (some i)‖^2 = c i*v) ∧
+    ∀ i j, i ≠ j → ⟪w i,w j⟫ = 0
+
+omit [FiniteDimensional ℝ E] [DecidableEq ι] [InnerProductSpace ℝ E] in
+theorem allocation_energy (hk : 0 < k) (hc : ∀ i, 0 < c i)
+    (hw : ∑ i, ‖w i‖^2 = 1) :
+    k*(‖w none‖^2/k) + ∑ i, c i*(‖w (some i)‖^2/c i) = 1 := by
+  rw [Fintype.sum_option] at hw
+  simp only [mul_div_cancel₀ _ hk.ne',mul_div_cancel₀ _ (hc _).ne']
+  exact hw
+
+theorem allocation_rigidity (hd : Fintype.card (Option ι) ≤ finrank ℝ E)
+    (hk : 0 < k) (hc : ∀ i, 0 < c i) {s u v : ℝ} (hs : 0 ≤ s) (hs' : s ≤ 2)
+    (hf : allocationGainFloor k c w F)
+    (he : F = (2+4/(2+s))^2*v+k*s^2*u)
+    (hx : ‖w none‖^2/k = u) (hy : ∀ i, ‖w (some i)‖^2/c i = v) :
+    ‖w none‖^2 = k*u ∧ (∀ i, ‖w (some i)‖^2 = c i*v) ∧
+      ∀ i j, i ≠ j → ⟪w i,w j⟫ = 0 := by
+  have hx' : ‖w none‖^2 = k*u := by rw [←hx, mul_div_cancel₀ _ hk.ne']
+  have ht (i : ι) : ∀ z, z ≠ some i → ⟪w (some i),w z⟫ = 0 := by
+    apply (allocation_test_gain (z:=some i) (m:=none) (by simp) hd (hc i) hf hs hs').2
+    change (2+4/(2+s))^2*(‖w (some i)‖^2/c i)+s^2*‖w none‖^2 = F
+    rw [he,hy,hx']
+    ring
+  refine ⟨hx',fun i => ?_,?_⟩
+  · rw [← hy i,mul_div_cancel₀ _ (hc i).ne']
+  · intro i j hij
+    cases i with
+    | some i => exact ht i j hij.symm
+    | none =>
+      cases j with
+      | none => exact False.elim (hij rfl)
+      | some j => rw [real_inner_comm]; exact ht j none hij
+
+/-- The endpoint compares all designs. Further along the frontier each design
+must retain the specified spectral margin. No independence or rank condition
+is imposed on the columns of the competing design. -/
+theorem allocation_comparison (j : ι) (hN : 1 ≤ N) (hn : (Fintype.card ι : ℝ) ≤ N)
+    (hd : Fintype.card (Option ι) ≤ finrank ℝ E)
+    (hk : 4*N ≤ k) (hk' : k ≤ 5*N) (hk8 : 8 ≤ k)
+    (hc : ∀ i, 0 < c i ∧ c i ≤ 5*N) (hj : k < c j)
+    (hτ : τ ∈ Set.Icc (3/4 : ℝ) 1)
+    (hw : ∑ i, ‖w i‖^2 = 1) (hf : allocationGainFloor k c w F)
+    (hcase : allocationCross k (c j) τ ∨
+      allocationSpectralFloor k c w (36*(τ*(1/(k*τ+∑ i, c i))))) :
+    F ≤ allocationValue k c τ ∧ (F = allocationValue k c τ → allocationShape k c τ w) := by
+  let : Nonempty ι := ⟨j⟩
+  let r := allocationRoot (c j/τ)
+  let s := allocationRoot (k*τ)
+  let x := ‖w none‖^2/k
+  let y := fun i => ‖w (some i)‖^2/c i
+  let v := 1/(k*τ+∑ i, c i)
+  let u := τ*v
+  have hk0 : 0 < k := by linarith
+  obtain ⟨hl,hm⟩ := allocation_ratio_bounds hk8 hj hτ
+  obtain ⟨hr,hr',her⟩ := allocation_root_spec hl
+  obtain ⟨hs,hs',hes⟩ := allocation_root_spec hm
+  have hsum := allocation_energy hk0 (fun i => (hc i).1) hw
+  have ht (i : ι) : F ≤ (2+4/(2+s))^2*y i+k*s^2*x := by
+    have h := (allocation_test_gain (z:=some i) (m:=none) (by simp) hd (hc i).1 hf hs hs').1
+    change F ≤ (2+4/(2+s))^2*y i+s^2*‖w none‖^2 at h
+    rw [show k*s^2*x=s^2*‖w none‖^2 by unfold x; field_simp]
+    exact h
+  have hb : F ≤ allocationValue k c τ ∧
+      (F = allocationValue k c τ → x = u ∧ ∀ i, y i = v) := by
+    rcases hcase with h|h
+    · have tie := (allocation_cross_iff hk8 hj hτ).mp h
+      have he : (2+4/(2+r))^2*τ + r^2*c j = (2+4/(2+s))^2+k*s^2*τ :=
+        sub_eq_zero.mp tie
+      have hh := (allocation_test_gain (z:=none) (m:=some j) (by simp) hd hk0 hf hr hr').1
+      change F ≤ (2+4/(2+r))^2*x+r^2*‖w (some j)‖^2 at hh
+      have hfirst : F ≤ (2+4/(2+r))^2*x+r^2*c j*y j := by
+        rw [mul_assoc (r^2),show c j*y j=‖w (some j)‖^2 by unfold y; rw [mul_div_cancel₀ _ (hc j).1.ne']]
+        exact hh
+      exact allocation_polar_endpoint j hN hn hk hk' hc hj.le hτ.1 hτ.2
+        hr hr' her hs hs' hes he hsum hfirst ht
+    · have hz := allocation_test_spectral none hd hk0 h
+      have hz' : u ≤ x := le_of_mul_le_mul_left hz (by norm_num : (0:ℝ)<36)
+      exact allocation_polar_frontier hN hn hk hc hτ.1 hs hs' hes hsum hz' ht
+  exact ⟨hb.1,fun he => allocation_rigidity hd hk0 (fun i => (hc i).1) hs hs' hf he
+    (hb.2 he).1 (hb.2 he).2⟩
+
+end AllocationMaxima
+
+section AllocationOptimal
+
+variable {ι E : Type} [Fintype ι] [DecidableEq ι]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {k N τ : ℝ} {c : ι → ℝ}
+
+/-- In a square experiment the stated allocation attains both floors. At
+the crossing it maximizes the one-step floor without any spectral constraint.
+At other feasible parameters it optimizes under the displayed spectral
+floor. Every maximizing design has the same Gram matrix. -/
+theorem allocation_optimal (b : OrthonormalBasis (Option ι) ℝ E)
+    (j : ι) (hN : 1 ≤ N) (hn : (Fintype.card ι : ℝ) ≤ N)
+    (hk : 4*N ≤ k) (hk' : k ≤ 5*N) (hk8 : 8 ≤ k)
+    (hc : ∀ i, 0 < c i ∧ c i ≤ 5*N) (hj : k < c j)
+    (hl : ∀ i, c j ≤ c i) (hτ : τ ∈ Set.Icc (3/4:ℝ) 1)
+    (hδ : 0 ≤ allocationDifference k (c j) τ) :
+    let v := 1/(k*τ+∑ i, c i)
+    let W := allocationFrame b k c τ v
+    (∑ i, ‖W i‖^2) = 1 ∧
+    allocationGainFloor k c W (allocationValue k c τ) ∧
+    allocationSpectralFloor k c W (36*(τ*v)) ∧
+    ∀ (w : Option ι → E) (F : ℝ), (∑ i, ‖w i‖^2) = 1 →
+      allocationGainFloor k c w F →
+      (allocationCross k (c j) τ ∨ allocationSpectralFloor k c w (36*(τ*v))) →
+      F ≤ allocationValue k c τ ∧ (F = allocationValue k c τ → allocationShape k c τ w) := by
+  intro v W
+  have hd : Fintype.card (Option ι) = finrank ℝ E := (finrank_eq_card_basis b.toBasis).symm
+  have h2 : 2 ≤ finrank ℝ E := by
+    rw [←hd, Fintype.card_option]
+    have h := Fintype.card_pos_iff.mpr (show Nonempty ι from ⟨j⟩)
+    omega
+  have hk0 : 0 < k := by linarith
+  have hv : 0 < v := by
+    have hsum := Finset.sum_nonneg (s:=Finset.univ) (fun i _ => (hc i).1.le)
+    exact one_div_pos.mpr (add_pos_of_pos_of_nonneg (mul_pos hk0 (by linarith [hτ.1])) hsum)
+  have hf := allocation_frame_floors h2 b j hk8 hj hl hτ hv hδ
+  refine ⟨allocation_frame_sum b hk0 (fun i => (hc i).1) hτ.1, hf.1, hf.2, ?_⟩
+  intro w F hw hF hcase
+  exact allocation_comparison j hN hn hd.le hk hk' hk8 hc hj hτ hw hF hcase
+
+end AllocationOptimal
+
+/-! ## The spectral endpoint and strict curvature in the squared margins -/
+
+section AllocationOrder
+
+variable {ι : Type} [Fintype ι] {k τ σ ρ N : ℝ} {c : ι → ℝ}
+
+theorem allocation_spectral_maximum {E : Type} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [DecidableEq ι]
+    {w : Option ι → E} {S : ℝ} (hd : Fintype.card (Option ι) ≤ finrank ℝ E)
+    (hk : 0 < k) (hc : ∀ i, 0 < c i) (hw : ∑ i, ‖w i‖^2 = 1)
+    (hs : allocationSpectralFloor k c w S) : (k+∑ i, c i)*S ≤ 36 := by
+  have h (i : Option ι) : allocationK k c i*S ≤ 36*‖w i‖^2 := by
+    have h0 : 0 < allocationK k c i := by cases i with
+      | none => exact hk
+      | some j => exact hc j
+    have ht := allocation_test_spectral i hd h0 hs
+    rw [← mul_div_assoc] at ht
+    rw [mul_comm]
+    exact (le_div_iff₀ h0).mp ht
+  have hh := Finset.sum_le_sum (s := Finset.univ) (fun i _ => h i)
+  rw [← Finset.sum_mul, ← Finset.mul_sum, hw, mul_one, Fintype.sum_option] at hh
+  exact hh
+
+/-- Energy of the first column after its own partial loss. -/
+def allocationRetained (k : ℝ) (c : ι → ℝ) (τ : ℝ) : ℝ :=
+  τ * (1/(k*τ+∑ i, c i))
+
+theorem allocation_retained_lt (hC : 0 < ∑ i, c i) (ht : 1 ≤ k*τ)
+    (hs : 1 ≤ k*σ) (hlt : τ < σ) :
+    allocationRetained k c τ < allocationRetained k c σ := by
+  unfold allocationRetained
+  rw [← mul_div_assoc, ← mul_div_assoc, mul_one, mul_one,
+    div_lt_div_iff₀ (by linarith only [hC,ht] : 0 < k*τ+∑ i, c i)
+      (by linarith only [hC,hs] : 0 < k*σ+∑ i, c i)]
+  linarith only [mul_lt_mul_of_pos_right hlt hC]
+
+/-- Strict separation from the trial line at a different ratio. -/
+theorem allocation_strict_trial (ht : 1 ≤ k*τ) (hs : 1 ≤ k*σ) (hne : τ ≠ σ) :
+    let r := allocationRoot (k*τ)
+    let s := allocationRoot (k*σ)
+    allocationPrice s+k*σ*s^2 < allocationPrice r+k*σ*r^2 := by
+  obtain ⟨hr,_,her⟩ := allocation_root_spec ht
+  obtain ⟨hu,_,heu⟩ := allocation_root_spec hs
+  refine lt_of_le_of_ne (allocation_trial hs hr) ?_
+  intro he
+  have heq := ((polar_minimum_eq_iff hr hu hs heu (polar_feasible hr).ge).mp he).2
+  have hk : k ≠ 0 := by intro h; rw [h, zero_mul] at ht; norm_num at ht
+  have hn : allocationRoot (k*σ) ≠ 0 := by intro h; rw [h] at heu; norm_num at heu
+  rw [heq] at her
+  apply hne
+  apply mul_left_cancel₀ hk
+  apply mul_right_cancel₀ hn
+  exact mul_right_cancel₀ (pow_ne_zero 3 (show 2+allocationRoot (k*σ) ≠ 0 by
+    linarith only [hu])) (her.trans heu.symm)
+
+/-- The negative of the supporting slope, multiplied by the tail sum. -/
+def allocationRate (k : ℝ) (c : ι → ℝ) (τ : ℝ) : ℝ :=
+  let r := allocationRoot (k*τ)
+  k*(allocationPrice r-(∑ i, c i)*r^2)
+
+theorem allocation_strict_support (hC : 0 < ∑ i, c i) (ht : 1 ≤ k*τ)
+    (hs : 1 ≤ k*σ) (hne : τ ≠ σ) :
+    (∑ i, c i)*(allocationValue k c σ-allocationValue k c τ) <
+      allocationRate k c τ*(allocationRetained k c τ-allocationRetained k c σ) := by
+  let C := ∑ i, c i
+  let r := allocationRoot (k*τ)
+  let s := allocationRoot (k*σ)
+  have ht0 : 0 < k*τ+C := by change 0 < C at hC; linarith only [ht,hC]
+  have hs0 : 0 < k*σ+C := by change 0 < C at hC; linarith only [hs,hC]
+  have htrial : allocationPrice s+k*σ*s^2 < allocationPrice r+k*σ*r^2 :=
+    allocation_strict_trial ht hs hne
+  have h1 := mul_lt_mul_of_pos_right htrial (mul_pos hC (one_div_pos.mpr hs0))
+  have h2 := mul_one_div (k*τ+C) (k*τ+C)
+  have h3 := mul_one_div (k*σ+C) (k*σ+C)
+  rw [div_self ht0.ne'] at h2
+  rw [div_self hs0.ne'] at h3
+  change C*((allocationPrice s*(1/(k*σ+C))+k*s^2*(σ*(1/(k*σ+C))))-
+      (allocationPrice r*(1/(k*τ+C))+k*r^2*(τ*(1/(k*τ+C))))) <
+    k*(allocationPrice r-C*r^2)*(τ*(1/(k*τ+C))-σ*(1/(k*σ+C)))
+  change 0 < C at hC
+  change _ * (C*_) < _ * (C*_) at h1
+  linarith only [h1, congrArg (fun a : ℝ => allocationPrice r*a) h2,
+    congrArg (fun a : ℝ => allocationPrice r*a) h3]
+
+/-- The middle point of the normalized margin curve lies strictly above its chord.
+The horizontal coordinate is the spectral margin divided by 36. -/
+theorem allocation_concavity (hC : 0 < ∑ i, c i) (ht : 1 ≤ k*τ)
+    (hs : 1 ≤ k*σ) (hr : 1 ≤ k*ρ) (h₁ : τ < σ) (h₂ : σ < ρ) :
+    let u := allocationRetained k c
+    let F := allocationValue k c
+    (u ρ-u σ)*F τ + (u σ-u τ)*F ρ < (u ρ-u τ)*F σ := by
+  have hleft := allocation_strict_support hC hs ht (Ne.symm h₁.ne)
+  have hright := allocation_strict_support hC hs hr h₂.ne
+  have h₃ := sub_pos.mpr (allocation_retained_lt hC ht hs h₁)
+  have h₄ := sub_pos.mpr (allocation_retained_lt hC hs hr h₂)
+  apply lt_of_mul_lt_mul_left _ hC.le
+  linarith only [mul_lt_mul_of_pos_left hleft h₄, mul_lt_mul_of_pos_left hright h₃]
+
+/-- Raising the ratio strictly increases the spectral margin and strictly
+decreases the best contraction margin on the active branch. -/
+theorem allocation_tradeoff [Nonempty ι] (hN : 1 ≤ N)
+    (hn : (Fintype.card ι : ℝ) ≤ N) (hk : 4*N ≤ k)
+    (hc : ∀ i, 0 < c i ∧ c i ≤ 5*N) (ht : 3/4 ≤ τ) (hlt : τ < σ) :
+    36 * allocationRetained k c τ < 36 * allocationRetained k c σ ∧
+    allocationValue k c σ < allocationValue k c τ := by
+  have hC : 0 < ∑ i, c i := Finset.sum_pos (fun i _ => (hc i).1) Finset.univ_nonempty
+  have hk0 : 0 < k := by linarith only [hk,hN]
+  have ha : 1 ≤ k*τ := by linarith only [mul_le_mul_of_nonneg_left ht hk0.le, hk, hN]
+  have hb : 1 ≤ k*σ := ha.trans (mul_le_mul_of_nonneg_left hlt.le hk0.le)
+  have hret := allocation_retained_lt hC ha hb hlt
+  obtain ⟨hr,hr',he⟩ := allocation_root_spec ha
+  have hrate : 0 < allocationRate k c τ :=
+    mul_pos hk0 (sub_pos.mpr (allocation_tail_price hN hn hk (fun i => (hc i).2) ht hr hr' he))
+  have h := allocation_strict_support hC ha hb hlt.ne
+  refine ⟨mul_lt_mul_of_pos_left hret (by norm_num), ?_⟩
+  by_contra! hcontra
+  exact (mul_nonneg hC.le (sub_nonneg.mpr hcontra)).not_gt
+    (h.trans (mul_neg_of_pos_of_neg hrate (sub_neg.mpr hret)))
+
+end AllocationOrder
+
 end DualPrimal
 
 open Lean Elab Command
@@ -20994,3 +23236,120 @@ run_cmd do
 #print axioms DualPrimal.completion_family_bound
 #print axioms DualPrimal.completion_family_minimum
 #print axioms DualPrimal.completion_family_gap
+#print axioms DualPrimal.equal_weight
+#print axioms DualPrimal.nondecrease
+#print axioms DualPrimal.returns_require_gain
+#print axioms DualPrimal.transpose_pair
+#print axioms DualPrimal.return_threshold
+#print axioms DualPrimal.return_window
+#print axioms DualPrimal.strict_separation
+#print axioms DualPrimal.exchange_small
+#print axioms DualPrimal.exchange_large
+#print axioms DualPrimal.exchange_upper
+#print axioms DualPrimal.exchange_scale
+#print axioms DualPrimal.exchange_swap
+#print axioms DualPrimal.exchange_low_witness
+#print axioms DualPrimal.exchange_high_witness
+#print axioms DualPrimal.exchange_witness
+#print axioms DualPrimal.exchange_envelope
+#print axioms DualPrimal.exchange_repeat
+#print axioms DualPrimal.exchange_sharp
+#print axioms DualPrimal.exchange_rate
+#print axioms DualPrimal.exchange_decay_iff
+#print axioms DualPrimal.exchange_decay_iff_no_return
+#print axioms DualPrimal.exchange_rescale
+#print axioms DualPrimal.exchange_transition
+#print axioms DualPrimal.exchange_support
+#print axioms DualPrimal.exchange_interior
+#print axioms DualPrimal.exchange_optimal
+#print axioms DualPrimal.exchange_positive_gain
+#print axioms DualPrimal.exchange_optimal_gain
+#print axioms DualPrimal.exchange_gain_sharp
+#print axioms DualPrimal.exchange_optimal_horizon
+#print axioms DualPrimal.compression_bessel
+#print axioms DualPrimal.compression_row
+#print axioms DualPrimal.compression_cost
+#print axioms DualPrimal.compression_work
+#print axioms DualPrimal.compression_extend
+#print axioms DualPrimal.compression_angle
+#print axioms DualPrimal.compression_rotate
+#print axioms DualPrimal.compression_plane
+#print axioms DualPrimal.compression_pythagoras
+#print axioms DualPrimal.compression_exact
+#print axioms DualPrimal.compression_gain_block
+#print axioms DualPrimal.compression_gain
+#print axioms DualPrimal.compression_determinant
+#print axioms DualPrimal.compression_spectral_block
+#print axioms DualPrimal.compression_pair
+#print axioms DualPrimal.compression_spectral_left
+#print axioms DualPrimal.compression_spectral
+#print axioms DualPrimal.compression_lift_eval
+#print axioms DualPrimal.compression_lift_work
+#print axioms DualPrimal.compression_lift_apply
+#print axioms DualPrimal.compression_lift_cost
+#print axioms DualPrimal.compression_gain_lift
+#print axioms DualPrimal.measured_gain_iff
+#print axioms DualPrimal.compression_flip_lift
+#print axioms DualPrimal.compression_rotation_lift
+#print axioms DualPrimal.measured_spectral_threshold
+#print axioms DualPrimal.measured_spectral_iff
+#print axioms DualPrimal.measured_gain_threshold
+#print axioms DualPrimal.compression_gain_axis
+#print axioms DualPrimal.compression_gain_trial
+#print axioms DualPrimal.compression_flip_axis
+#print axioms DualPrimal.compression_flip_trial
+#print axioms DualPrimal.uniform_axes
+#print axioms DualPrimal.uniform_step_compress
+#print axioms DualPrimal.uniform_step_upper
+#print axioms DualPrimal.uniform_step_lift
+#print axioms DualPrimal.uniform_exchange_lift
+#print axioms DualPrimal.uniform_exchange_envelope
+#print axioms DualPrimal.uniform_exchange_attained
+#print axioms DualPrimal.uniform_exchange_sharp
+#print axioms DualPrimal.uniform_exchange_decay_iff
+#print axioms DualPrimal.allocation_dual
+#print axioms DualPrimal.allocation_sum
+#print axioms DualPrimal.allocation_row
+#print axioms DualPrimal.allocation_unique
+#print axioms DualPrimal.allocation_frontier
+#print axioms DualPrimal.allocation_endpoint
+#print axioms DualPrimal.allocation_price
+#print axioms DualPrimal.allocation_tail_price
+#print axioms DualPrimal.allocation_head_price
+#print axioms DualPrimal.allocation_normalize
+#print axioms DualPrimal.allocation_polar_frontier
+#print axioms DualPrimal.allocation_polar_endpoint
+#print axioms DualPrimal.allocation_root_spec
+#print axioms DualPrimal.allocation_trial
+#print axioms DualPrimal.allocation_ratio_bounds
+#print axioms DualPrimal.allocation_first_trial
+#print axioms DualPrimal.allocation_slope_bounds
+#print axioms DualPrimal.allocation_secant
+#print axioms DualPrimal.allocation_strict
+#print axioms DualPrimal.allocation_continuous
+#print axioms DualPrimal.allocation_left
+#print axioms DualPrimal.allocation_right
+#print axioms DualPrimal.allocation_cross_iff
+#print axioms DualPrimal.allocation_crossing
+#print axioms DualPrimal.allocation_order
+#print axioms DualPrimal.allocation_frame_mass
+#print axioms DualPrimal.allocation_frame_sum
+#print axioms DualPrimal.allocation_frame_cost
+#print axioms DualPrimal.allocation_frame_pair
+#print axioms DualPrimal.allocation_frame_floors
+#print axioms DualPrimal.allocation_normal
+#print axioms DualPrimal.allocation_plane
+#print axioms DualPrimal.allocation_two_columns
+#print axioms DualPrimal.allocation_axis_equality
+#print axioms DualPrimal.allocation_test_gain
+#print axioms DualPrimal.allocation_test_spectral
+#print axioms DualPrimal.allocation_energy
+#print axioms DualPrimal.allocation_rigidity
+#print axioms DualPrimal.allocation_comparison
+#print axioms DualPrimal.allocation_optimal
+#print axioms DualPrimal.allocation_spectral_maximum
+#print axioms DualPrimal.allocation_retained_lt
+#print axioms DualPrimal.allocation_strict_trial
+#print axioms DualPrimal.allocation_strict_support
+#print axioms DualPrimal.allocation_concavity
+#print axioms DualPrimal.allocation_tradeoff

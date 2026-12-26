@@ -22,7 +22,7 @@ def inventory(code, graph):
             name = prefix + text.split()[1]
             named[name] = line
     records = {r["declaration"]: r for r in csv.DictReader(io.StringIO(graph))}
-    assert len(named) == 1266 and named.keys() <= records.keys()
+    assert len(named) == 1383 and named.keys() <= records.keys()
     edges = {k: set(records[k]["body_inputs"].split()) & named.keys() for k in named}
     for target, required in {
         "reference_curvature_sharp": ("reference_curvature_spectrum","reference_curvature_ray"),
@@ -175,6 +175,17 @@ def inventory(code, graph):
         "polar_critical": ("polar_root_exists", "polar_root_unique", "polar_threshold"),
         "polar_threshold": ("polar_attain", "polar_work", "polar_cap", "polar_cost", "polar_minimum"),
         "polar_attain": ("polar_work", "polar_attained_gain"),
+        "return_threshold": ("returns_require_gain", "transpose_pair",),
+        "exchange_sharp": ("exchange_envelope", "exchange_repeat",),
+        "exchange_optimal_horizon": ("exchange_optimal_gain",),
+        "measured_spectral_threshold": ("compression_spectral", "compression_flip_lift", "compression_rotation_lift",),
+        "measured_gain_threshold": ("measured_gain_iff", "gain_threshold",),
+        "uniform_exchange_sharp": ("uniform_exchange_attained", "uniform_exchange_envelope",),
+        "uniform_exchange_decay_iff": ("uniform_exchange_sharp", "exchange_decay_iff",),
+        "allocation_crossing": ("allocation_strict", "allocation_continuous",),
+        "allocation_rigidity": ("allocation_test_gain",),
+        "allocation_comparison": ("allocation_polar_endpoint", "allocation_polar_frontier", "allocation_test_spectral", "allocation_rigidity",),
+        "allocation_optimal": ("allocation_frame_sum", "allocation_frame_floors", "allocation_comparison",),
         "spectral_relaxation": ("spectral_critical",),
         "spectral_critical": ("spectral_budget", "spectral_rotation", "spectral_flip"),
         "spectral_budget": ("spectral_crossing", "scaled_lower", "polar_work"),
