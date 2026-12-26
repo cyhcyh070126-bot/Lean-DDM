@@ -1137,7 +1137,7 @@ def allowance(data):
     sub = fig.add_axes([.658,.415,.230,.303])
     sub.set(xlim=(.99584,1.00028),xticks=[.996,.998,1],ylim=(-.021,.277),
             yticks=[0,.125,.25],yticklabels=["0","0.125","0.25"])
-    sub.tick_params(labelsize=14,pad=4)
+    sub.tick_params(labelsize=14.5,pad=4)
     sub.set_title("Five interior corners",fontweight="bold",fontsize=14.5,pad=6)
     for side in ("right","top"):
         sub.spines[side].set_visible(True)
