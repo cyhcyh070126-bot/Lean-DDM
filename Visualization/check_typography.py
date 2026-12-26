@@ -99,7 +99,8 @@ DATA_INK = {
 
 SCALING_PLATES = {ROOT / "References/Interfaces" / (stem+".svg") for stem in
                   ("blocks", "blocktest", "bounded", "conductance", "contact", "deluxe", "envelope", "excess", "fan", "finite", "gap", "layer", "links", "mixed", "patches", "phase", "price", "primal", "saddle", "sharp", "tilt",
-                   "retention", "allocation", "direction", "frontier", "switches", "corners", "step", "passive", "allowance", "nested", "oblique", "spectral", "spectral_cap", "completion", "gainwindow")}
+                   "retention", "allocation", "direction", "frontier", "switches", "corners", "step", "passive", "allowance", "nested", "oblique", "spectral", "spectral_cap", "completion", "gainwindow",
+                   "switching", "optimal-probes", "exchange-envelope", "optimal-exchange", "probe-chord")}
 
 
 def check_theory_panels():

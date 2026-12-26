@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Figure index](FIGURES.md) · [Methods and numerical results](Results.md) · [Proof coverage](ScientificReview.md)
 
-The [36 plates on BDDC, matrix tests and interface reactions](../References/Interfaces/scaling.pdf?raw=1) use 21 grid pairs, two exact inclusion calculations, 81 conductances, nine pairs of networks, 81 coupling shares and 1,681 pairs of independent couplings. Plate 9 checks two diagonal weights on 1,681 pairs and 181 jump angles, including both axis directions. Run `python References/Interfaces/check_scaling.py --plates` to check the file digests, 42,657 SVG samples, cell assignments, numeric records, embedded Times and STIX fonts and panel alignment. The [matrix experiment](../References/Interfaces/scaling.py) independently checks peak and unit eigenvalues.
+The [41 plates on BDDC, matrix tests and interface reactions](../References/Interfaces/scaling.pdf?raw=1) use 21 grid pairs, two exact inclusion calculations, 81 conductances, nine pairs of networks, 81 coupling shares and 1,681 pairs of independent couplings. Plate 9 checks two diagonal weights on 1,681 pairs and 181 jump angles, including both axis directions. Run `python References/Interfaces/check_scaling.py --plates` to check the file digests, 47,547 SVG samples, cell assignments, numeric records, embedded Times and STIX fonts and panel alignment. The [matrix experiment](../References/Interfaces/scaling.py) independently checks peak and unit eigenvalues.
 
 Plates 10–13 compare [1,089 pairs of optimal values](../References/Interfaces/bounded.csv), [546 samples of each excess curve](../References/Interfaces/excess.csv), [601 rescaled coordinates](../References/Interfaces/layer.csv) and [513 finite-width peaks](../References/Interfaces/finite.csv). The checks distinguish the value on an axis from the limit through positive ratios. For the last plate, the data extend to 256 and the drawing stops at 32. The stationary equation is tested independently of the displayed rounding. The formulas and the plotted quantities are defined in the [bounded-weight study](../References/Interfaces/Bounded.md).
 
@@ -11,6 +11,8 @@ Plate 20 in the [interface volume](../References/Interfaces/scaling.pdf?raw=1) a
 Plates 22–31 use [rational data and one quadratic field](../References/Interfaces/scaling.py). Local pages 22–25 correspond to plates 93–96 of the book and compare designs for partial losses. Pages 26–27 are plates 97–98 and distinguish smooth changes of active constraints from corners. Page 28 is plate 99 and traces a rank-one discrepancy through twelve updates. Pages 29–31 (plates 100–102) check two endpoint stiffnesses, the trace score under a gain constraint and signed cancellation between two inexact solves. Run `python References/Interfaces/check_critical.py` for independent comparisons of the finite test, multiplier intervals and matrix inequalities.
 
 Pages 32–36 correspond to plates 103–107. The [one-step bound](../References/Interfaces/Oblique.md) uses rational brackets for the critical cost. The [spectral comparison](../References/Interfaces/Spectral.md) checks the two crossings of the unit circle, the relaxation limits and 402 pairs of thresholds. The [completion example](../References/Interfaces/Completion.md) has 501 points on a parabola and 330 on a circular arc. Run `python References/Interfaces/check_planar.py` for the separate check on 90,413 admissible matrices. The grid calculation uses the trace, determinant and principal minors directly.
+
+Pages 37–41 correspond to plates 108–112. The [fixed and alternating trajectories](../References/Interfaces/cycle.csv) start from the same normalized vector. The [finite-horizon data](../References/Interfaces/exchange-envelope.csv) compare a matrix norm with a closed expression and propagate the maximizing pair for twelve exchanges. The [relaxation study](../References/Interfaces/optimal-exchange.csv) checks 603 budgets against direct minimization. The [probe calculation](../References/Interfaces/balance.py) encloses the two branches and their crossing by rational arithmetic. The [chord calculation](../References/Interfaces/probe-chord.csv) encloses the optimal contraction margin at 101 equally spaced spectral margins. The gap is positive at all 99 interior points.
 
 Plates 14–19 in the BDDC volume correspond to plates 85–90 in the [figure book](FIGURES.md). These six [primal stiffness tables](../References/Interfaces/Phases.md) precede the positive-tilt calculation.
 
@@ -77,7 +79,7 @@ node check_export.cjs
 node audit-single.cjs
 ```
 
-The first test compares both exported animations with the 3D projection at 40 keyframes each. The second samples the camera path. These tests cover geometry in the reference browser. Player settings, reduced motion and display scaling can change the presentation.
+The first test compares both exported animations with the 3D projection at 40 keyframes each. Each cubic stores integer offsets from its start. The checker reconstructs all three absolute points before comparing them with the projected controls and endpoint. The second samples the camera path. These tests cover geometry in the reference browser. Player settings, reduced motion and display scaling can change the presentation.
 
 ## Numerical figure typography
 

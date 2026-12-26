@@ -1,5 +1,19 @@
 # Theorem register
 
+## Weighted measurements and changing interface reactions
+
+The [exchange model](../References/Interfaces/Exchange.md) uses the step $(tI+A)/(t+2)$ with $t\ge0$, nonnegative work of $I-A$ and a common fixed point. The measurement basis is orthonormal in a real finite-dimensional space of dimension at least two. The first two rows use the two least positive column weights $a\le b$ in a basis with all weights positive. The product rows use unit weights and squared budget $B\ge0$ at every step.
+
+| Quantity | Sharp statement | Lean |
+|---|---|---|
+| Single-step failure | Minimum squared cost $a\,m_t(b/a)$ | [Threshold](../References/Interfaces/DualPrimal.lean#L20663) |
+| Fixed spectral failure | Minimum of $(2t+2)^2a$ and $(2t+4)(a+b)$ | [Threshold](../References/Interfaces/DualPrimal.lean#L20634) |
+| Products of length $m$ | Sharp squared ratio $L(t,B)^{2m}$ | [Attainment and bound](../References/Interfaces/DualPrimal.lean#L20908) |
+| Uniform exponential decay | Equivalent to $B<4(t+1)$ | [Criterion](../References/Interfaces/DualPrimal.lean#L20924) |
+| Constant relaxation | Unique minimizer for each positive length, with transition at $6-2\sqrt5$ | [Minimization](../References/Interfaces/DualPrimal.lean#L20104) · [Powers](../References/Interfaces/DualPrimal.lean#L20163) |
+
+For the [square probe experiment](../References/Interfaces/Allocation.md#measurements-and-failure-costs) at quarter relaxation, each scenario attenuates one column. The divisor bounds and the strict gap between the two smallest divisors enter the [crossing theorem](../References/Interfaces/DualPrimal.lean#L21319) and the [optimal design](../References/Interfaces/DualPrimal.lean#L21794). The [spectral endpoint](../References/Interfaces/DualPrimal.lean#L21832), [strict order](../References/Interfaces/DualPrimal.lean#L21926) and [strict chord inequality](../References/Interfaces/DualPrimal.lean#L21912) describe the active part of the frontier.
+
 ## Partial observations and optimal probes
 
 Here $r$ is the number of test columns in dimension $n$, and $s_i\ge1$ determines the lost fraction $1/s_i$ of column energy. The total initial energy is one. The [notation and proof](../References/Interfaces/ProbeDesign.md) distinguish the symmetric fit from the arbitrary linear reaction discrepancy.

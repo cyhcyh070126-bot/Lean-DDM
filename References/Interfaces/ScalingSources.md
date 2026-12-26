@@ -502,12 +502,31 @@ The Birken comparison concerns the March 2014 revision of the 2013 preprint. It 
 | [Gillis and Sicilia (2024), (11)](https://arxiv.org/pdf/2406.02203v2#page=9) | The real Procrustes problem has zero residual in this example. With $W_1=\Lambda=1$ and $Z=3$, the variable part of the squared norm is $(t-3)^2+t^4/16$. The fixed column contributes $10$. |
 | [Gillis and Sicilia (2024), Theorem 3.4](https://arxiv.org/pdf/2406.02203v2#page=10) | The unique minimizer $t=2$ gives the second column $(-1,1)^\top$ and total squared norm $12$. The direct lower bound for this example agrees with the more general real result. |
 
+## Switching and optimal relaxation
+
+| Passage | Scope of the comparison |
+|---|---|
+| [Plischke and Wirth (2007), Proposition 18](https://www-10b015.pages.gwdg.de/papers/LAA_DualityResults.pdf#page=15) | The Euclidean norm is extremal for a semigroup closed under adjoints. The proof uses $S^*S$. The work inequality and the Frobenius budget are both invariant under transposition, so this result applies to the switched family. |
+| [Dai (2012), Theorem 1](https://arxiv.org/pdf/1206.2110v1#page=3) | For a finite family, a norm-maximizing word determines the joint spectral radius if its product with its transpose is admissible at twice the length. Taking the pair $T,T^\top$ gives the length-one case. Alternating these factors from a leading right singular vector of $T$ also attains the bound at every odd horizon. |
+| [Ryu, Taylor, Bergeling and Giselsson (2018), Proposition 4](https://arxiv.org/pdf/1812.00146v3#page=6) | The two-point interpolation proof constructs a scaled rotation for linearly independent input and output differences. In the plane its columns have equal length. A bound on their combined squared length can therefore exclude this interpolant even when one column alone meets the bound. |
+| [Ryu, Taylor, Bergeling and Giselsson (2018), 5. Automatic optimal parameter selection](https://arxiv.org/pdf/1812.00146v3#page=15) | The authors minimize a worst-case squared contraction factor over splitting parameters. In the planar problem the single parameter satisfies $0<\omega\le 1/2$. The transition at $B=6-2\sqrt{5}$ locates the change from an endpoint to an interior minimizer under this restriction. |
+| [Ryu, Hannah and Yin (2019), Fact 5](https://arxiv.org/pdf/1902.09788v4#page=17) | The sharp forward-step factor for $\mu$-strongly monotone, $K$-Lipschitz operators is $\sqrt{1-2\omega\mu+\omega^2K^2}$ for $0<\mu<K$. The operator $2I-A$ admits $\mu=1$ and $K=2+\sqrt{B}$. These two constants discard the shared column budget on $A$. |
+
+## Partial attenuation and switched products
+
+| Passage | Scope of the comparison |
+|---|---|
+| [Fickus and Mixon (2012), Definition 1](https://arxiv.org/pdf/1202.4525v2#page=2) | The criterion controls the condition number of each surviving subframe after a prescribed number of complete erasures. The square experiment below keeps one weakened column and tests a reaction against an instability criterion. |
+| [Filová and Harman (2012), sum of k smallest eigenvalues](https://www.sav.sk/journals/uploads/0912142903fi-ha.pdf#page=3) | The design criterion aggregates the smallest information eigenvalues. Here two measured directions suffice, with different weights determined by a constrained failure mechanism. |
+| [Kozyakin (2015), (2)](https://arxiv.org/pdf/1511.05665v1#page=1) | Stability is required for every switching sequence. The interface model fixes the point about which the error is measured and permits the discrepancy to change at each update. |
+| [Kozyakin (2015), (3)](https://arxiv.org/pdf/1511.05665v1#page=2) | The joint spectral radius describes asymptotic growth. The interface bound also specifies the exact supremum at each finite horizon. No positivity hypothesis is used for the interface matrices. |
+
 ## Scope of the comparison
 
 The four-coordinate example fixes the primal space, leaves both diagonal blocks of each subdomain visible and varies the off-diagonal couplings. The loss is relative to the best scalar for each system. This comparison differs from lower bounds for a prescribed coefficient rule, minimization over matrix scalings, or enrichment of the coarse space. The comparisons above establish relevant precedents. The sharp comparison with scalar and matrix benchmarks is a result of this development. The search does not establish its priority.
 
 The comparisons on probe design cover tight frames, reconstruction under erasure, inverse moments, design criteria, allocation and sensitivity. Qualitative finiteness follows from the semialgebraic argument above. The exact count uses the model assumptions in [the corner theorem](Corners.md). The sources listed here do not establish priority for that result.
 
-The tables identify 176 passages in 116 PDF editions. Page numbers count from the first PDF page, including cover sheets. For arXiv, dates refer to first postings except for the January 2008 revision of the multispace paper and the March 2020 version of Dittmer et al. The links specify the versions used. Proceedings dates refer to publication. The Li and Widlund report carries a January 2005 title-page date and the identifier TR2004-857. The three publisher links in the opening discussion serve as bibliographic pointers. The report and journal version of the same work count as one study.
+The tables identify 185 passages in 123 PDF editions. Page numbers count from the first PDF page, including cover sheets. For arXiv, dates refer to first postings except for the January 2008 revision of the multispace paper and the March 2020 version of Dittmer et al. The links specify the versions used. Proceedings dates refer to publication. The Li and Widlund report carries a January 2005 title-page date and the identifier TR2004-857. The three publisher links in the opening discussion serve as bibliographic pointers. The report and journal version of the same work count as one study.
 
 Run `python References/Interfaces/check_scaling.py` to compare the links, digests and data tables. The optional `--pdf-dir` argument accepts a directory of the recorded editions, with any filenames. The checker locates each PDF by SHA-256 and verifies its page marker. A match identifies the passage. Interpreting it requires reading the hypotheses.

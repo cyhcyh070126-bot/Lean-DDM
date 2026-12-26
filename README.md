@@ -4,6 +4,8 @@
 
 Lean-DDM studies how interface data determine the accuracy and conditioning of domain decomposition methods. The [proofs](docs/Proofs.md) cover Schwarz iteration, discrete interface operators and error bounds for fields reconstructed from subdomain solves. The [numerical studies](#numerical-experiments) compare the reconstructed fields with global finite element (FE) solutions.
 
+**Changing subdomain solves.** A solver that changes between exchanges can preserve an error even when every fixed solver in the same class is stable. In the [two-dimensional example](#changing-the-reaction-between-exchanges), the fixed step reduces the norm to **1/64** in twelve exchanges. Alternating it with its transpose returns the initial error every two exchanges. A [different relaxation](#optimal-relaxation-for-changing-reactions) bounds the worst twelve-step ratio by **0.401** in every finite dimension of at least two.
+
 **Interface averaging.** Two subdomain pairs can have identical diagonal stiffness blocks and require different averaging weights. In a [four-variable example](#what-determines-the-best-bddc-weight), a rule using only those blocks incurs a worst-case condition number at least **16.50 times** the informed optimum at a conductance ratio of 64. The same blocks suffice to construct a matrix weight that attains the optimum on both systems. A [second example](#two-diagonal-weights) shows why testing a single jump can miss the best fixed choice of two weights, even when the entire stiffness matrix is known.
 
 For nonoverlapping subdomains, the [vertex BDDC calculation](#vertex-bddc-under-mesh-refinement) gives an exact condition number on two reflected triangular meshes. With a coefficient ratio of 16, the condition number is **4.515625** under equal averaging and **1** under coefficient weighting at every resolution with at least two intervals per edge. A [separate spectral argument](#spectra-of-bddc-and-feti-dp) relates BDDC and FETI-DP through complementary projections.
@@ -34,7 +36,7 @@ In a [Poisson test](#learned-and-exact-reactions-on-the-same-mesh) with a learne
     </picture>
   </a>
 </p>
-<p align="center"><em>Dependencies among 218 Lean modules. The dark path runs from Schur elimination to acceleration with previous interface updates. The 3,853 small points mark declarations with known source locations.</em></p>
+<p align="center"><em>Dependencies among 218 Lean modules. The dark path runs from Schur elimination to acceleration with previous interface updates. The 3,970 small points mark declarations with known source locations.</em></p>
 
 <p align="center">
   <a href="Visualization/proof-graph.html?raw=1"><strong>Interactive graph</strong></a> &nbsp;·&nbsp;
@@ -44,7 +46,7 @@ In a [Poisson test](#learned-and-exact-reactions-on-the-same-mesh) with a learne
   <a href="docs/FIGURES.md">All figures</a>
 </p>
 
-The [figure book](docs/FigureBook.pdf?raw=1) contains 107 plates with links to the underlying calculations. Plates 12–14 compare trace and field errors, plates 15–22 compare FE reconstructions, and plates 58–64 show optimal cuts on graded chains and nonlinear grids. Plates 65–66 test graph connectivity and interface spectra. Plates 67–71 follow vertex BDDC from element assembly to the error at each interface node. Plates 72–80 compare scalar and matrix weights on heterogeneous grids, grounded networks and a pair of positive definite trace matrices. Plates 81–84 trace the two thresholds, the near-axis error and the finite-width peak. Plates 85–90 show the effect of primal stiffness, selection of worst directions, two-jump tests and sharp bounds on the condition number. Plates 91–92 show a sharp curvature limit and the number of test inputs required in a matrix approximation problem. Plates 93–99 compare partially observed tests and show how their directional gain bounds a linear interface step. Plates 100–102 show the effect of nonnegative stiffness, the change of optimal design and cancellation between solves. Plates 103–105 compare loss of single-step contraction with spectral instability and give the admissible relaxation range. Plate 106 shows a minimum-norm reaction consistent with a single observation. Plate 107 locates the gap between the two stability thresholds as the relaxation varies.
+The [figure book](docs/FigureBook.pdf?raw=1) contains 112 plates with links to the underlying calculations. Plates 12–14 compare trace and field errors, plates 15–22 compare FE reconstructions, and plates 58–64 show optimal cuts on graded chains and nonlinear grids. Plates 65–66 test graph connectivity and interface spectra. Plates 67–71 follow vertex BDDC from element assembly to the error at each interface node. Plates 72–80 compare scalar and matrix weights on heterogeneous grids, grounded networks and a pair of positive definite trace matrices. Plates 81–84 trace the two thresholds, the near-axis error and the finite-width peak. Plates 85–90 show the effect of primal stiffness, selection of worst directions, two-jump tests and sharp bounds on the condition number. Plates 91–92 show a sharp curvature limit and the number of test inputs required in a matrix approximation problem. Plates 93–99 compare partially observed tests and show how their directional gain bounds a linear interface step. Plates 100–102 show the effect of nonnegative stiffness, the change of optimal design and cancellation between solves. Plates 103–105 compare loss of single-step contraction with spectral instability and give the admissible relaxation range. Plate 106 shows a minimum-norm reaction consistent with a single observation. Plate 107 locates the gap between the two stability thresholds as the relaxation varies. Plates 108–112 compare fixed and varying reactions, the best constant relaxation and the allocation of probe energy.
 
 <a id="the-model"></a>
 <a id="what-is-proved"></a>
@@ -805,6 +807,41 @@ The [finite test](References/Interfaces/Corners.md#the-finite-test) distinguishe
 
 **Five corners in six dimensions.** For $h_i=24,\ldots,29$ and $s_i=1+1/h_i$, the interval from the first corner $d_1=8/1325$ to the ceiling $d_E=1/165$ has width $1/43725$. The horizontal coordinate is $\xi=(d-d_1)/(d_E-d_1)$. The loss $100(1-F(d)/F(d_1))$ reaches just 0.25004%. Panel (b) shows its derivative with respect to $\xi$ within each branch. Open circles and filled squares denote the left and right limits. The ticks give actual slopes on a square-root scale. The [exact table](References/Interfaces/corners.csv) includes both limits at each of the [five levels](References/Interfaces/DualPrimal.lean#L17042).
 
+### Allocating energy to protect an interface iteration
+
+Consider $n$ displacement probes in $n$ dimensions with unit total squared length. For the quarter-relaxed step, measure failure by the smallest squared response cost that allows either unit gain on some vector or an eigenvalue of modulus at least one. A larger threshold gives a stronger guarantee. These two criteria select [different probe energies](References/Interfaces/Allocation.md) under a single partial loss.
+
+Let $k$ and $\ell$ be the two smallest divisors of the squared response, with $k<\ell$. Under the [stated size bounds](References/Interfaces/Allocation.md#measurements-and-failure-costs), every design maximizing the contraction margin has orthogonal probes. After attenuation the first probe retains energy $u$ when it is affected. Each other probe retains $v$ when affected. Write $f(g)$ for the [quarter-step failure cost](References/Interfaces/Allocation.md#optimal-allocation) of a pair with squared lengths $1$ and $g$. The ratio $\tau=u/v$ is the unique solution of
+
+```math
+ \tau f(\ell/\tau)=f(k\tau),
+ \qquad \frac34<\tau<1.
+```
+
+Equal retained energies maximize the spectral margin. Moving the ratio from the crossing to one gives the optimal designs for successively stricter spectral constraints.
+
+<p align="center">
+  <a href="References/Interfaces/optimal-probes.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/optimal-probes-mobile.svg">
+      <img src="References/Interfaces/optimal-probes.svg" width="1080" alt="With six probes the best contraction margin occurs at a ratio of 0.998776. The improvement and the spectral cost both decrease across the sampled dimensions.">
+    </picture>
+  </a>
+</p>
+
+**[Six probes](References/Interfaces/Allocation.md#optimal-allocation).** A single test loses energy at each trial. Its squared response is divided by the corresponding entry of $(25,26,27,28,29,30)$. Relative to equal retained energies, the optimum raises the contraction margin by **0.014895%** and lowers the spectral margin by **0.103895%**. Panel (b) uses a logarithmic vertical scale and the lists $4n+1,\ldots,5n$ for [ten dimensions](References/Interfaces/balance_examples.csv). Both changes are percentages.
+
+<p align="center">
+  <a href="References/Interfaces/probe-chord.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/probe-chord-mobile.svg">
+      <img src="References/Interfaces/probe-chord.svg" width="1080" alt="The best contraction margin decreases as the required spectral margin rises. Subtracting the chord reveals a positive gap of about nine ten-billionths at the midpoint.">
+    </picture>
+  </a>
+</p>
+
+**[Trade-off between the margins](References/Interfaces/Allocation.md#the-spectral-endpoint-and-the-shape-of-the-frontier).** The optimal contraction margin is strictly concave in the required spectral margin. In (a) the curve nearly coincides with its chord. Panel (b) multiplies their difference by $10^9$. At the midpoint the gap is about $9.062\times10^{-10}$. [Rational bounds](References/Interfaces/probe-chord.csv) give a positive gap at all 99 interior samples.
+
 ## Spectra of BDDC and FETI-DP
 
 Let $T$ map assembled traces into the energy space and let $L$ average local copies. Let $M$ measure jumps and $S$ lift them. Suppose $LT=I$, $MS=I$ and $TL+SM=I$. In the [finite-dimensional formulation](References/Interfaces/README.md#setting), adjoints use the energy inner product on the local space. The two preconditioned operators are
@@ -1296,6 +1333,77 @@ At every $\omega<1/2$ in this range there are budgets that allow unit gain but e
 
 **[Separation of the thresholds](References/Interfaces/Spectral.md#strict-separation).** Both panels plot cost $c$ on the same logarithmic scale against relaxation $\omega$. The shaded interval includes the solid curve $c=\sqrt{m_t(g)}$ and excludes the dashed curve $c=\sqrt{s_t(g)}$. Throughout that interval every admissible fixed step has spectral radius below one, although some fail to contract in one step. At $\omega=1/4$ the two costs are $\sqrt{12}$ and $4$ for equal weights, and approximately $3.93191$ and exactly $6$ for $g=25$. The diamond marks the common value $2$ at $\omega=1/2$.
 
+### Changing the reaction between exchanges
+
+Suppose that all exchanges have the same fixed point. Let $I-A_j$ be the first subdomain reaction and $I$ the second. Each reaction has nonnegative work. In an orthonormal basis, the squared Frobenius cost of each $A_j$ is at most $B$. With a constant relaxation $0<\omega\le1/2$, write
+
+```math
+ t=\omega^{-1}-2,\qquad
+ x_{j+1}=\frac{tI+A_j}{t+2}\,x_j.
+```
+
+At quarter relaxation, take $b=\sqrt5-1$ and alternate the following matrix with its transpose.
+
+```math
+ A=\begin{pmatrix}0&-b\\[3pt]2+b&0\end{pmatrix},
+ \qquad \lVert A\rVert_F^2=12.
+```
+
+<p align="center">
+  <a href="References/Interfaces/switching.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/switching-mobile.svg">
+      <img src="References/Interfaces/switching.svg" width="1080" alt="A fixed step reduces the error norm to one sixty-fourth after twelve exchanges. The transpose pair keeps it at one. At quarter relaxation the two-step return first occurs at budget 12 and fixed-matrix spectral failure at 16.">
+    </picture>
+  </a>
+</p>
+
+**[A two-step return](References/Interfaces/Exchange.md#a-two-step-return).** Start with the unit vector proportional to $(2+b,b)^\top$. The first update exchanges its components. The transpose reverses that exchange. Keeping the original matrix gives a factor of $1/4$ in norm every four steps. In (b), the shaded interval at quarter relaxation is $12\le B<16$. Each fixed step is spectrally stable throughout this interval.
+
+For arbitrary changes in the reaction, the [largest attainable norm ratio](References/Interfaces/Exchange.md#the-sharp-gain-at-every-horizon) after $m$ exchanges is $L^m$. Put $R=\sqrt{4t(t+1)+B}$. In any real inner product space of finite dimension at least two,
+
+```math
+ (t+2)L=
+ \begin{cases}
+  t+\sqrt B, & B\le1,\\[6pt]
+  R-t, & B>1.
+ \end{cases}
+```
+
+<p align="center">
+  <a href="References/Interfaces/exchange-envelope.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/exchange-envelope-mobile.svg">
+      <img src="References/Interfaces/exchange-envelope.svg" width="1080" alt="At quarter relaxation the maximum one-step gain is 0.75 at budget 1 and reaches one at budget 12. After twelve exchanges the worst norm ratios are 0.341, 1 and 2.550 at budgets 8, 12 and 16.">
+    </picture>
+  </a>
+</p>
+
+**[Worst-case growth](References/Interfaces/exchange-envelope.csv).** Uniform exponential decay holds exactly when $B<4(t+1)$. With $\omega=1/4$ the worst norm ratios at step twelve are approximately $0.341$, $1$ and $2.550$ for budgets $8$, $12$ and $16$. Panel (b) uses a logarithmic vertical scale.
+
+### Optimal relaxation for changing reactions
+
+The same [constant relaxation](References/Interfaces/Exchange.md#optimal-constant-relaxation) uniquely minimizes the worst norm ratio for every positive number of exchanges. Put $B_0=6-2\sqrt5$ and, for $B>B_0$, let $s=\sqrt{(B-1)/(B+4)}$. The optimum is
+
+```math
+ \omega_{\ast}(B)=
+ \begin{cases}
+  \dfrac12, & B\le B_0,\\[10pt]
+  \dfrac{6-4s}{B+8}, & B>B_0.
+ \end{cases}
+```
+
+<p align="center">
+  <a href="References/Interfaces/optimal-exchange.svg">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/optimal-exchange-mobile.svg">
+      <img src="References/Interfaces/optimal-exchange.svg" width="1080" alt="Half relaxation remains optimal up to budget 1.52786. At budget 12 the optimum is 0.13417 and reduces the maximum gain from one to 0.92665.">
+    </picture>
+  </a>
+</p>
+
+**[Relaxation and gain](References/Interfaces/optimal-exchange.csv).** At $B=12$ the optimal choice is $(6-\sqrt{11})/20\approx0.13417$. The sharp one-step factor falls from $1$ to about $0.92665$, which gives $0.40086$ after twelve exchanges. All steps here are linear and share a fixed point. A systematic error at that point would introduce a forcing term.
+
 ### Completing a dissipative matrix
 
 Prescribe the first column $(1,3)^\top$ of a matrix with nonnegative work. Among all such completions, the [smallest squared Frobenius norm](References/Interfaces/Completion.md) is $12$, even when complex entries are allowed. For this column, [equation (3.16) of the 2021 preprint](References/Interfaces/ScalingSources.md#minimum-norm-with-one-prescribed-column) gives $19$. The second columns $(-1,1)^\top$ and $(-3,0)^\top$ are both feasible and give squared norms $12$ and $19$, respectively.
@@ -1624,13 +1732,13 @@ The [coverage review](docs/Coverage.md) separates the statements checked in Lean
 
 The [classical theory](References/Classical.md) begins with [Schwarz's alternating construction (1870)](https://www.e-rara.ch/download/pdf/29398852.pdf#page=11). [Lions (1988)](https://www.ddm.org/DD01/On_the_Schwarz_Alternating_Method._I.pdf#page=5) relates boundary exchange to orthogonal projections. The subspace proofs draw on [Xu (1992)](https://www.cs.jhu.edu/~misha/ReadingSeminar/Papers/Xu1992.pdf#page=7) and [Xu and Zikatanov (2002)](https://geodesic.mathdoc.fr/articles/10.1090/S0894-0347-02-00398-3/). The interface formulation follows the block elimination approach in [Toselli and Widlund (2005)](https://link.springer.com/book/10.1007/b137868).
 
-The [literature survey](docs/LiteratureSurvey.md) and [passage comparisons](References/ClaimAudit.md) distinguish the hypotheses in each source from those used in Lean. The [interface source register](References/Interfaces/ScalingSources.md) compares 176 passages from 116 PDF editions. Topics include adaptive face eigenproblems, jump-dependent weights, spectral approximation, weak sharp minima, frame erasures and the sensitivity of optimal values.
+The [literature survey](docs/LiteratureSurvey.md) and [passage comparisons](References/ClaimAudit.md) distinguish the hypotheses in each source from those used in Lean. The [interface source register](References/Interfaces/ScalingSources.md) compares 185 passages from 123 PDF editions. Topics include adaptive face eigenproblems, jump-dependent weights, spectral approximation, weak sharp minima, frame erasures and the sensitivity of optimal values.
 
-The [joint graph](Visualization/README.md#reading-the-graph) contains 8,549 declarations in 218 modules, including [24 root modules](docs/Foundations.md#root-modules). Its 37,107 direct references between distinct declarations give 752 directed pairs of distinct modules. Of the [3,853 source locations](Visualization/README.md#counting-the-theorem-points), 3,839 are explicit theorem declarations, 13 are projections of proof fields and one is an instance.
+The [joint graph](Visualization/README.md#reading-the-graph) contains 8,732 declarations in 218 modules, including [24 root modules](docs/Foundations.md#root-modules). Its 37,661 direct references between distinct declarations give 752 directed pairs of distinct modules. Of the [3,970 source locations](Visualization/README.md#counting-the-theorem-points), 3,956 are explicit theorem declarations, 13 are projections of proof fields and one is an instance.
 
-The [full explorer](Visualization/explorer.html?raw=1) distinguishes references in types from references in proofs. The [78 step-by-step proofs](docs/Foundations.md) and [90 proof paths](Supplements/Atlas/Paths.md) give shorter routes through the graph.
+The [full explorer](Visualization/explorer.html?raw=1) distinguishes references in types from references in proofs. The [88 step-by-step proofs](docs/Foundations.md) and [90 proof paths](Supplements/Atlas/Paths.md) give shorter routes through the graph.
 
-The [companion index](References/ProofIndex.md#how-to-read-the-evidence) classifies 167 theorems by their relation to the literature. Together with [71 results on grounded patches and column cuts](References/Columns/Proofs.md) and [1,266 on interface and matrix spectra, probe design and linear iteration](References/Interfaces/Proofs.md), these give 1,504 entries in the companion search.
+The [companion index](References/ProofIndex.md#how-to-read-the-evidence) classifies 167 theorems by their relation to the literature. Together with [71 results on grounded patches and column cuts](References/Columns/Proofs.md) and [1,383 on interface and matrix spectra, probe design and linear iteration](References/Interfaces/Proofs.md), these give 1,621 entries in the companion search.
 
 The [edition notes](docs/LiteratureSurvey.md#editions-and-online-access) document source versions and access limits. The [historical cross-check](References/Archive/README.md) records gaps in the bibliography. The [theory guide](docs/ROADMAP.md) identifies the geometric and algebraic assumptions for each application.
 
@@ -1640,7 +1748,7 @@ The [numerical records](docs/Results.md), [proof review](docs/ScientificReview.m
 
 <a id="lean-and-the-proof-graph"></a>
 
-To replay the interface module and check all 36 plates in a configured checkout, run `lake env python References/Interfaces/replay.py` and `python References/Interfaces/check_scaling.py --plates`. The first command compiles the interface module, audits its axioms and invokes `leanchecker`. The second checks the data, plotted coordinates and vector pages.
+To replay the interface module and check all 41 plates in a configured checkout, run `lake env python References/Interfaces/replay.py` and `python References/Interfaces/check_scaling.py --plates`. The first command compiles the interface module, audits its axioms and invokes `leanchecker`. The second checks the data, plotted coordinates and vector pages.
 
 The repository pins [Lean 4.36.0](lean-toolchain) and [Mathlib fc4f59e](lake-manifest.json). With [elan](https://github.com/leanprover/elan) and Python 3.13 installed, run the following commands from the repository root.
 

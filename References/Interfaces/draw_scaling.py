@@ -7,7 +7,7 @@ from hashlib import sha256
 import numpy as np
 from matplotlib.patches import Patch, Rectangle
 from draw import configure, pair, plt, PdfPages, BLUE, TEAL, RED, Line2D
-from scaling import HERE, gain, tables, wire, patch, ROBUST, STIFFNESSES, FAN_RATIOS, sharp_maximum
+from scaling import HERE, data_name, gain, tables, wire, patch, ROBUST, STIFFNESSES, FAN_RATIOS, sharp_maximum
 from matplotlib.ticker import NullLocator
 
 PURPLE = "#6B4381"
@@ -1448,13 +1448,224 @@ def gainwindow(data):
     return fig
 
 
+def switching(data):
+    """Fixed and transposed updates at equal measurement weights."""
+    from matplotlib.patches import Polygon
+    fig, (a,b) = axes(["Error over twelve exchanges", "Critical measurement budgets"])
+    fig.set_size_inches(12,5.52)
+    for ax in (a,b):
+        pos = ax.get_position()
+        ax.set_position([pos.x0,.265,pos.width,.590])
+    history = np.array(series(data["cycle"]),float)
+    step,fixed,alternating = history[:,[0,5,6]].T
+    w,spectral,budget = np.array(series(data["cycle_thresholds"]),float).T
+    a.set_yscale("log",base=2)
+    a.set_yticks([2**(-j) for j in range(7)],["1"]+[f"1/{2**j}" for j in range(1,7)])
+    a.yaxis.set_minor_locator(NullLocator())
+    a.set(xlim=(-.48,12.48),xticks=range(0,13,2),xlabel="Exchange count",
+          ylim=(1/85,1.42),ylabel="Relative error norm")
+    b.set(xlim=(.088,.512),xticks=[.1,.2,.25,.3,.4,.5],xlabel="Relaxation parameter",
+          ylim=(0,43),yticks=range(0,41,8),ylabel="Squared cost")
+    b.set_xticklabels(["0.1","0.2","0.25","0.3","0.4","0.5"])
+    blue = dict(color=BLUE,lw=2.2)
+    red = dict(color=RED,lw=2.05,ls=(0,(5.2,2.4)))
+    circle = dict(marker="o",ms=6.5,mec="white",mew=.95,mfc=BLUE)
+    square = dict(marker="s",ms=9.0,mfc="white",mew=1.55,mec=RED)
+    # At steps zero and one the circle must remain visible within the square.
+    a.plot(step,alternating,**red,**square)
+    a.plot(step,fixed,**blue,**circle)
+    band = list(zip(w,spectral))+list(zip(w[-2::-1],budget[-2::-1]))
+    b.add_patch(Polygon(band,closed=True,fc="#dcecf5",ec="none",zorder=.2))
+    b.plot(w,spectral,**blue)
+    b.plot(w,budget,**red)
+    j, = np.flatnonzero(w==.25)
+    b.plot(w[j],spectral[j],ls="",color=BLUE,**circle)
+    b.plot(w[j],budget[j],ls="",color=RED,**square)
+    label(b,w[j],spectral[j],"16",51,56)
+    label(b,w[j],budget[j],"12",-60,-36)
+    key(fig,[Line2D([],[],label="Fixed operator",**blue,**circle),
+             Line2D([],[],label="Alternating pair",**red,**square)])
+    return fig
+
+
+def optimal_probes(data):
+    """Compare the squared margins for a square design after one partial loss."""
+    from matplotlib.patches import Polygon
+    fig, (a,b) = axes(["Allocation with six probes", "Dependence on dimension"])
+    fig.set_size_inches(12,5.52)
+    for ax in (a,b):
+        pos = ax.get_position()
+        ax.set_position([pos.x0+.016,.265,pos.width-.032,.590])
+    samples = series(data["balance_examples"])
+    grid = [int(r[0]) for r in samples]
+    gains = [float(r[12]) for r in samples]
+    losses = [float(100*(1-n*(9*n+1)//2*Fraction(r[4]))) for n,r in zip(grid,samples)]
+    j = grid.index(6)
+    ref = Fraction(samples[j][10])
+    # Subtract in rational arithmetic before converting the small gain to float.
+    view = [(float(r[0]),float(100*(Fraction(r[5])/ref-1)))
+            for r in series(data["near_peak"]) if Fraction(r[0])>=Fraction(9985,10000)]
+    xs,ys = zip(*view)
+    x,y = max(view,key=lambda pair:pair[1])
+    blue = dict(color=BLUE,lw=2.25)
+    red = dict(color=RED,lw=2.05,ls=(0,(5.2,2.4)))
+    point = dict(marker="o",color=BLUE,mec="white",mew=1,zorder=6,ls="")
+    square = dict(marker="s",color=RED,mfc="white",zorder=5,ls="")
+    a.set(xlim=(.99842,1.00008),ylim=(-.010,.020),
+          xlabel="Allocation ratio",ylabel="Relative margin change")
+    a.set_xticks([.9985,.999,.9995,1],["0.9985","0.9990","0.9995","1.0000"])
+    a.set_yticks([-.010,-.005,0,.005,.010,.015,.020],
+                 ["−0.010","−0.005","0","0.005","0.010","0.015","0.020"])
+    a.axhline(0,color="#758593",lw=1.05,zorder=1)
+    zero = xs[0]-ys[0]*(xs[1]-xs[0])/(ys[1]-ys[0])
+    region = [(zero,0)]+view[1:]
+    a.add_patch(Polygon(region,closed=True,fc="#e0eef7",ec="none",zorder=.3))
+    a.plot(xs,ys,**blue)
+    a.plot(1,0,ms=8.3,ls="",marker="o",color=BLUE,mfc="white",mew=1.75)
+    a.plot(x,y,ms=9.2,**point)
+    label(a,x,y,f"Peak at {x:.6f}",83,18)
+    label(a,1,0,"Equal retained strengths",-83,-55)
+    b.set_xscale("log",base=2)
+    b.set_yscale("log")
+    b.set(xlim=(1.73,73),ylim=(5e-6,1),xlabel="Dimension",ylabel="Relative change")
+    ticks = [2,3,4,6,8,12,16,32,64]
+    b.set_xticks(ticks,[str(i) for i in ticks])
+    b.set_yticks([10**(-i) for i in range(6)],["1","10⁻¹","10⁻²","10⁻³","10⁻⁴","10⁻⁵"])
+    b.xaxis.set_minor_locator(NullLocator())
+    b.yaxis.set_minor_locator(NullLocator())
+    b.plot(grid,gains,**blue)
+    b.plot(grid,losses,**red)
+    for n,gain,loss in zip(grid,gains,losses):
+        size = 3.5 if n==2 else 8.4 if n==6 else 6.5
+        b.plot(n,gain,ms=size+1,**point)
+        b.plot(n,loss,ms=size,mew=1.05 if n==2 else 1.6,**square)
+    label(b,6,gains[j],f"{gains[j]:.6f}%",-53,-38)
+    label(b,6,losses[j],f"{losses[j]:.6f}%",65,24)
+    key(fig,[Line2D([],[],**blue,marker="o",ms=8,mec="white",mew=1,
+                    label="One-step margin change"),
+             Line2D([],[],**red,marker="s",ms=6.6,mfc="white",mew=1.6,
+                    label="Spectral margin loss")])
+    return fig
+
+
+def exchange_envelope(data):
+    """Sharp amplification under independent choices at successive exchanges."""
+    fig, (a,b) = axes(["Maximum gain in one exchange", "Maximum gain after repeated exchanges"])
+    fig.set_size_inches(12,5.52)
+    for ax in (a,b):
+        pos = ax.get_position()
+        ax.set_position([pos.x0,.265,pos.width,.590])
+    rows = series(data["exchange-envelope"])
+    budget,gain = np.array([(r[1],r[-1]) for r in rows if r[0]=="single"],float).T
+    a.set(xlim=(-.55,16.55),ylim=(.43,1.16),xticks=[0,1,4,8,12,16],
+          yticks=[.5,.6,.7,.8,.9,1,1.1],xlabel="Measurement budget",ylabel="One-step gain")
+    b.set_yscale("log",base=2)
+    b.set_yticks([.25,.5,1,2,4],["1/4","1/2","1","2","4"])
+    b.yaxis.set_minor_locator(NullLocator())
+    b.set(xlim=(-.48,12.48),ylim=(.25,4),xticks=range(0,13,2),
+          xlabel="Exchange count",ylabel="Cumulative gain")
+    guide = dict(color="#758593",lw=1.0,ls=(0,(3.4,2.5)))
+    a.plot([1,1],[.43,.75],**guide)
+    a.plot([-.55,12],[1,1],**guide)
+    a.plot(budget,gain,color=INK,lw=2.35)
+    a.plot(1,.75,ls="",marker="o",ms=8.2,mec=INK,mfc="white",mew=1.7)
+    label(a,1,.75,"0.75",43,-62)
+    label(a,12,1,"1",32,-45)
+    keys = []
+    for level,color,marker,style in ((8,BLUE,"o","-"),(12,TEAL,"s",(0,(5.1,2.6))),
+                                     (16,RED,"D",(0,(6.5,2,1.5,2)))):
+        step,total = np.array([(r[2],r[-1]) for r in rows if r[0]=="powers"
+                               and int(r[1])==level],float).T
+        marks = dict(color=color,marker=marker,ms=7.7,mec="white",mew=.9)
+        i, = np.flatnonzero(budget==level)
+        a.plot(level,gain[i],ls="",**marks)
+        b.plot(step,total,lw=2.13,ls=style,markevery=(1,1),**marks)
+        keys.append(Line2D([],[],label=f"Budget {level}",lw=2.13,ls=style,**marks))
+    b.plot(0,1,ls="",marker="o",color=INK,ms=7.6,mec="white",mew=.9)
+    key(fig,keys)
+    return fig
+
+
+def optimal_exchange(data):
+    """Optimal and quarter relaxation for the same observation budget."""
+    fig, (a,b) = axes(["Relaxation by budget", "Minimum and quarter-step gains"])
+    fig.set_size_inches(12,5.52)
+    budgets,w,best,quarter = np.array(series(data["optimal-exchange"]),float).T
+    blue = dict(color=BLUE,lw=2.3)
+    red = dict(color=RED,lw=2.05,ls=(0,(5.2,2.4)))
+    circle = dict(marker="o",ms=8.3,mew=1,mec="white",mfc=BLUE)
+    square = dict(marker="s",ms=7.8,mew=1.65,mec=RED,mfc="white")
+    knot = np.flatnonzero(w==.5)[-1]
+    j, = np.flatnonzero(budgets==12)
+    for ax,variable,fixed in ((a,w,np.full_like(w,.25)),(b,best,quarter)):
+        pos = ax.get_position()
+        ax.set_position([pos.x0,.265,pos.width,.590])
+        ax.set(xlim=(-.65,24.65),xticks=range(0,25,4),xlabel="Measurement budget")
+        ax.plot(budgets,variable,**blue)
+        ax.plot(budgets,fixed,**red)
+        ax.plot(12,variable[j],ls="",color=BLUE,**circle)
+        ax.plot(12,fixed[j],ls="",color=RED,**square)
+    a.set(ylim=(0,.56),yticks=np.arange(6)/10,ylabel="Relaxation parameter")
+    b.set(ylim=(-.055,1.35),ylabel="One-step gain")
+    b.set_yticks([0,.25,.5,.75,1,1.25],["0","0.25","0.50","0.75","1","1.25"])
+    a.plot(budgets[knot],.5,ls="",marker="D",ms=8.5,mec="white",color=TEAL)
+    label(a,budgets[knot],.5,f"{budgets[knot]:.5f}",62,-20)
+    label(a,12,w[j],f"{w[j]:.5f}",29,-36)
+    label(b,12,best[j],f"{best[j]:.5f}",47,-43)
+    label(b,12,quarter[j],"1",-47,21)
+    key(fig,[Line2D([],[],label="Optimal relaxation",**blue,**circle),
+             Line2D([],[],label="Quarter step",**red,**square)])
+    return fig
+
+
+def probe_chord(data):
+    """Resolve the small deviation from the chord in its own panel."""
+    from matplotlib.patches import Polygon
+    fig, (a,b) = axes(["Frontier for six probes", "Deviation from linear interpolation"])
+    fig.set_size_inches(12,5.52)
+    rows = [tuple(map(Fraction,r)) for r in series(data["probe-chord"])]
+    spectral,margin,gap = np.array([(float(s),float((l+h)/2),float(10**9*(d+e)/2))
+                                   for _,_,s,l,h,d,e in rows]).T
+    ticks = [.21795,.21801,.21807,.21813,.21819]
+    for ax in (a,b):
+        pos = ax.get_position()
+        ax.set_position([pos.x0+.030,.265,pos.width-.060,.590])
+        ax.set(xlim=(.21794,.21820),xlabel="Spectral margin")
+        ax.set_xticks(ticks,[f"{x:.5f}" for x in ticks])
+    a.set(ylim=(.093695,.093712),ylabel="Contraction margin")
+    ticks = [.093696,.093700,.093704,.093708,.093712]
+    a.set_yticks(ticks,[f"{x:.6f}" for x in ticks])
+    b.set(ylim=(-.055,1.055),ylabel="Excess over chord")
+    b.set_yticks(np.arange(6)/5,["0","0.2","0.4","0.6","0.8","1"])
+    # The chord would be indistinguishable from the frontier at print size.
+    # In the right panel its ordinate is exactly zero throughout.
+    a.plot(spectral,margin,color=BLUE,lw=2.25)
+    b.add_patch(Polygon(list(zip(spectral,gap)),closed=True,fc="#e2eff5",ec="none",zorder=.3))
+    b.plot(spectral,gap,color=BLUE,lw=2.25)
+    b.plot(spectral[[0,-1]],[0,0],color=INK,lw=1.25,ls=(0,(4,3)))
+    keys = []
+    for i,marker,color,name in ((0,"o",TEAL,"Near crossing"),(50,"D",RED,"Midpoint"),
+                               (100,"s",PURPLE,"Equal retention")):
+        style = dict(ls="",marker=marker,mfc=color,ms=9.5,mec="white",mew=1.05)
+        a.plot(spectral[i],margin[i],**style)
+        b.plot(spectral[i],gap[i],**style)
+        keys.append(Line2D([],[],label=name,**style))
+    label(b,spectral[50],gap[50],f"{gap[50]:.5f}",0,-64)
+    key(fig,keys)
+    return fig
+
+
 PLATES = (("envelope",envelope), ("patches",patches), ("saddle",saddle),
           ("conductance",conductance), ("blocks",blocks), ("price",price), ("deluxe",deluxe), ("links",links), ("gap",gap),
           ("bounded",bounded), ("excess",excess), ("layer",layer), ("finite",finite),
           ("phase",phase), ("primal",primal), ("fan",fan), ("mixed",mixed), ("sharp",sharp), ("contact",contact), ("tilt",tilt), ("blocktest",blocktest),
           ("retention",retention), ("allocation",allocation), ("direction",direction), ("frontier",frontier),
           ("switches",switches), ("corners",corners), ("step",step), ("passive",passive),
-          ("allowance",allowance), ("nested",nested), ("oblique",oblique), ("spectral",spectral), ("spectral_cap",spectral_cap), ("completion",completion), ("gainwindow",gainwindow))
+          ("allowance",allowance), ("nested",nested), ("oblique",oblique), ("spectral",spectral),
+          ("spectral_cap",spectral_cap), ("completion",completion), ("gainwindow",gainwindow),
+          ("switching",switching), ("optimal-probes",optimal_probes),
+          ("exchange-envelope",exchange_envelope), ("optimal-exchange",optimal_exchange),
+          ("probe-chord",probe_chord))
 
 
 def main():
@@ -1463,11 +1674,12 @@ def main():
     opt = parser.parse_args()
     data = tables()
     for stem, rows in data.items():
-        if (HERE/(stem+".csv")).read_text("utf8") != rows:
-            raise ValueError("Recompute "+stem+".csv")
+        if (HERE/data_name(stem)).read_text("utf8") != rows:
+            raise ValueError("Recompute "+data_name(stem))
     configure()
     plt.rcParams.update({"axes.labelweight":"bold", "mathtext.fontset":"stix"})
-    files = ["scaling.py", "attenuation.py", "draw_scaling.py", "scaling.pdf", *(k+".csv" for k in data)]
+    files = ["scaling.py", "attenuation.py", "balance.py", "draw_scaling.py",
+             "scaling.pdf", *(data_name(k) for k in data)]
     with PdfPages(HERE/"scaling.pdf",metadata={"CreationDate":None,"ModDate":None,
                   "Title":"BDDC weights, displacement probes and inexact interface solves"}) as book:
         for stem, make in PLATES:

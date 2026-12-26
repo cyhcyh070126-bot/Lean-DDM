@@ -11,6 +11,7 @@ from scipy import sparse
 from scipy.optimize import lsq_linear
 from scipy.sparse.linalg import splu
 from scipy.linalg import eigvalsh, eigh, solve
+from balance import design_tables
 from mesh import square
 
 HERE = Path(__file__).resolve().parent
@@ -1476,6 +1477,136 @@ def encode(header, rows, digits=8):
     return stream.getvalue()
 
 
+def cycle_tables():
+    """Normalized quarter-step trajectories and the two equal-weight thresholds."""
+    from decimal import Decimal as D, localcontext
+
+    with localcontext() as ctx:
+        ctx.prec = 70
+        a,b = 1+D(5).sqrt(),D(5).sqrt()-1
+        x,y = a/D(12).sqrt(),b/D(12).sqrt()
+        z,w = x,y
+        eps = D("1e-64")
+        trajectory = []
+        for j in range(13):
+            fixed = (x*x+y*y).sqrt()
+            alternating = (z*z+w*w).sqrt()
+            assert abs(alternating-1)<eps
+            if j%4==0:
+                assert abs(fixed-D(4)**(-j//4))<eps
+            trajectory.append([j,*[format(v,".28g") for v in (x,y,z,w,fixed,alternating)]])
+            # T = (2I+A)/4, with first row of A equal to (0,-b).
+            x,y = (2*x-b*y)/4,(a*x+2*y)/4
+            if j%2:
+                z,w = (2*z+a*w)/4,(-b*z+2*w)/4
+            else:
+                z,w = (2*z-b*w)/4,(a*z+2*w)/4
+
+        # Include the tie between the real and conjugate spectral mechanisms.
+        samples = {D(i)/1000 for i in range(100,501)} | {(3-D(5).sqrt())/2}
+        thresholds = []
+        for omega in sorted(samples):
+            t = 1/omega-2
+            b = (1+2*t).sqrt()-1
+            a = 2+b
+            assert abs(t*a-b*b-(t+2)*b)<eps and abs(a*a+t*b-(t+2)*a)<eps
+            budget = 4*(1+t)
+            assert abs(a*a+b*b-budget)<eps
+            spectral = min((2*t+2)**2,4*t+8)
+            assert budget<=spectral and (budget==spectral)==(t==0)
+            thresholds.append([format(v,".28g") for v in (omega,spectral,budget)])
+        return {
+            "cycle": encode("step fixed_x fixed_y alternating_x alternating_y "
+                            "fixed_norm alternating_norm",trajectory),
+            "cycle_thresholds": encode("relaxation squared_spectral_cost squared_return_cost",
+                                       thresholds),
+        }
+
+
+EXCHANGE_COLUMNS = (
+    "panel budget step a11 a12 a21 a22 input_x input_y output_x output_y gain"
+)
+
+
+def exchange_study():
+    """Attaining sequences at quarter relaxation. Each step uses A or its transpose."""
+    from decimal import Decimal as D, localcontext
+
+    with localcontext() as ctx:
+        ctx.prec = 70
+        eps = D("1e-62")
+
+        def run(budget,history):
+            if budget<=1:
+                d = f = h = budget.sqrt()/2
+                x = y = 1/D(2).sqrt()
+            else:
+                q = (24+budget).sqrt()/2-2
+                z = (5*(2*q-1)).sqrt()
+                d,f,h = 1-q,q-z,q+z
+                x,y = 2+q+z,3-q
+                size = (x*x+y*y).sqrt()
+                x,y = x/size,y/size
+            # The symmetric part has equal diagonal entries and off-diagonal (f+h)/2.
+            assert d+abs(f+h)/2<=1+eps and abs(2*d*d+f*f+h*h-budget)<eps
+            u,v = x,y
+            for step in range(13 if history else 2):
+                norm = (x*x+y*y).sqrt()
+                if step or history:
+                    values = (d,f,h,d,u,v,x,y,norm)
+                    yield ("powers" if history else "single",budget,step,
+                           *(format(w,".28g") for w in values))
+                if step%2:
+                    x,y = ((2+d)*x+h*y)/4,(f*x+(2+d)*y)/4
+                else:
+                    x,y = ((2+d)*x+f*y)/4,(h*x+(2+d)*y)/4
+
+        # A quadratic mesh resolves the square root at zero. The grids meet at one.
+        for i in range(26):
+            yield from run((D(i)/25)**2,False)
+        for i in range(26,401):
+            yield from run(D(i)/25,False)
+        for budget in (8,12,16):
+            yield from run(D(budget),True)
+
+
+OPTIMAL_EXCHANGE_COLUMNS = (
+    "budget relaxation optimal_gain quarter_gain"
+)
+
+
+def optimal_exchange_study():
+    """Sample both gains, including the transition and the tie with a quarter step."""
+    from decimal import Decimal as D, localcontext
+
+    with localcontext() as ctx:
+        ctx.prec = 70
+        transition = 6-2*D(5).sqrt()
+        tie = 18-2*D(41).sqrt()
+        samples = {(D(i)/25)**2 for i in range(26)}
+        samples.update(D(i)/25 for i in range(26,601))
+        for budget in sorted(samples | {transition,tie}):
+            def gain(w):
+                if budget<=1:
+                    return 1-2*w+w*budget.sqrt()
+                return (4-12*w+(8+budget)*w*w).sqrt()+2*w-1
+
+            if budget<=transition:
+                w = D(".5")
+            else:
+                w = (6-4*((budget-1)/(budget+4)).sqrt())/(budget+8)
+            best = gain(w)
+            quarter = gain(D(".25"))
+            assert 0<w<=D(".5") and 0<=best<1
+            assert (abs(best-quarter)<D("1e-62") if budget==tie else best<quarter)
+            yield tuple(format(v,".28g") for v in (budget,w,best,quarter))
+
+
+def data_name(key):
+    """Map each plotting table and its optional exact certificate to a file."""
+    return key if key.endswith(".json") else key+".csv"
+
+
 def tables():
     dense_checks()
     tests = []
@@ -1516,6 +1647,10 @@ def tables():
         "spectral_cap": encode(SPECTRAL_CAP_COLUMNS, spectral_cap_study()),
         "completion": encode(COMPLETION_COLUMNS, completion_study()),
         "gainwindow": encode(GAINWINDOW_COLUMNS, gainwindow_study()),
+        **cycle_tables(),
+        **design_tables(encode),
+        "exchange-envelope": encode(EXCHANGE_COLUMNS, exchange_study()),
+        "optimal-exchange": encode(OPTIMAL_EXCHANGE_COLUMNS, optimal_exchange_study()),
         "links": encode("left right left_weight deluxe scalar relative", independent_links()),
         "corrections": encode("share left_weight deluxe scalar equal relative", matrix_checks()),
         "penalty": encode("contrast equal informed ratio", network_checks()),
@@ -1524,7 +1659,7 @@ def tables():
 
 def verify(write=False):
     for name, data in tables().items():
-        dest = HERE/(name+".csv")
+        dest = HERE/data_name(name)
         if write:
             dest.write_bytes(data.encode())
         assert dest.read_text(encoding="utf8") == data, name
@@ -1556,6 +1691,11 @@ def verify(write=False):
     print("2,307 relaxation limits at three measurement weights checked.")
     print("501 real completions and 330 points on the tangent level checked.")
     print("402 pairs of one-step and spectral thresholds checked.")
+    print("13 fixed and alternating states and 402 pairs of squared thresholds checked.")
+    print("10 exact probe certificates and 52 allocation ratios checked.")
+    print("101 spectral margins and 99 strict interior chord gaps checked.")
+    print("401 one-step budgets and 39 states of three alternating histories checked.")
+    print("603 optimal and quarter-step gains checked.")
     print("1,681 link pairs, 81 coupling shares and 64 dense pairs with 192 matrix competitors passed.")
 
 

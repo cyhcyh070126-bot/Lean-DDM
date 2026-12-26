@@ -1,5 +1,13 @@
 # Lean-DDM research log
 
+## 2026-12-26 · Repeated exchanges and optimal measurements
+
+An [alternating pair](../References/Interfaces/Exchange.md) attains the largest norm ratio at every finite horizon. At quarter relaxation the critical squared budget is 12 for varying reactions and 16 for spectral failure of a fixed reaction. The least possible worst gain at budget 12 is about 0.92665. A [reduction to two measured directions](../References/Interfaces/Spectral.md#weighted-measurements-in-higher-dimensions) gives the weighted one-step and spectral thresholds for every real finite-dimensional inner product space of dimension at least two.
+
+For a square block of probes subject to a [single partial loss](../References/Interfaces/Allocation.md), the optimal Gram matrix under the stated bounds is diagonal. A unique crossing gives the maximum contraction margin. Requiring a larger spectral margin gives a strictly decreasing, strictly concave frontier. At the midpoint of the six-probe test the excess above the chord is approximately $9.062\times10^{-10}$. The [figure index](FIGURES.md) lists the five tests as plates 108–112.
+
+The [Lean revision](https://github.com/cyhcyh070126-bot/Lean-DDM/commit/fd027c25d71c1506a7bfa937f398882f05dbba0c) adds 117 named results. Compilation and kernel replay covered 2,883 declarations in the interface module, with 1,383 named theorems and 2,620 direct uses between them. The axiom export contains only subsets of `propext`, `Classical.choice` and `Quot.sound`. Reading paths 79–88 follow the proof terms. The [literature comparison](../References/Interfaces/ScalingSources.md#switching-and-optimal-relaxation) separates the classical transpose argument from evaluation of the constrained gain. The [additional sources](../References/Interfaces/ScalingSources.md#partial-attenuation-and-switched-products) distinguish complete erasure, attenuation and arbitrary switching.
+
 ## 2026-12-26 · Relaxation and least-norm reactions
 
 For a fixed real two-dimensional step with nonnegative reaction work and an unchanged fixed point, [the measurement budget](../References/Interfaces/Spectral.md) controls two different quantities. The one-step threshold lies strictly below the spectral threshold for every relaxation between zero and one half. At one half the thresholds coincide. The spectral calculation gives two strict inequalities for selecting a relaxation. With cost four the limits are one quarter for equal weights and one third at second weight 25. [Plates 104, 105 and 107](FIGURES.md) show both thresholds, matrix powers and the admissible relaxation range.

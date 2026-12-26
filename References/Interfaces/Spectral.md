@@ -258,3 +258,33 @@ The script compares each cost against both bounds at $g=1,7/2,25$, for a total o
 ```sh
 python References/Interfaces/check_planar.py
 ```
+
+## Weighted measurements in higher dimensions
+
+Let $(e_i)$ be an orthonormal basis of a real inner product space of finite dimension at least two. Given positive weights $q_i$, let $a\le b$ denote the two smallest, counting multiplicities. Charge a discrepancy $A$ the squared cost
+
+```math
+ C(A)=\sum_i q_i\lVert A e_i\rVert^2.
+```
+
+Write $g=b/a$. The smallest costs allowing [one-step failure](DualPrimal.lean#L20663) and [spectral failure](DualPrimal.lean#L20634) are respectively
+
+```math
+\begin{aligned}
+ M &= a\,m_t(g),\\[6pt]
+ S &= a\,s_t(g).
+\end{aligned}
+```
+
+For a failing unit input take a plane containing the input and its image. For an eigenvalue use the span of the real and imaginary parts of the eigenvector. A one-dimensional span can be extended in either construction. Choose an orthonormal pair $x,y$ in the plane with $y$ perpendicular to a measured axis of weight $a$. For any vector $v$, [Bessel's inequality and the weight gap](DualPrimal.lean#L20193) give
+
+```math
+\begin{aligned}
+ &a\langle v,x\rangle^2+b\langle v,y\rangle^2\\[6pt]
+ &\qquad\le\sum_i q_i\langle v,e_i\rangle^2.
+\end{aligned}
+```
+
+Apply the inequality to $A^\top x$ and $A^\top y$. The resulting [projected cost](DualPrimal.lean#L20216) is at most $C(A)$. The work inequality holds on the plane. The [unit input](DualPrimal.lean#L20368) or the [two real eigenvector equations](DualPrimal.lean#L20468) now give the planar lower bound. Conversely, extend a planar witness on the two cheapest axes by zero on their orthogonal complement. This attains the same cost, including the case $a=b$.
+
+The fixed-matrix calculation leads to [products of changing reactions](Exchange.md) at equal weights and to [probe selection under partial loss](Allocation.md) at unequal weights.

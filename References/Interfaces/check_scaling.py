@@ -9,7 +9,7 @@ import unicodedata
 from xml.etree import ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
-PANELS = ["envelope", "patches", "saddle", "conductance", "blocks", "price", "deluxe", "links", "gap", "bounded", "excess", "layer", "finite", "phase", "primal", "fan", "mixed", "sharp", "contact", "tilt", "blocktest", "retention", "allocation", "direction", "frontier", "switches", "corners", "step", "passive", "allowance", "nested", "oblique", "spectral", "spectral_cap", "completion", "gainwindow"]
+PANELS = ["envelope", "patches", "saddle", "conductance", "blocks", "price", "deluxe", "links", "gap", "bounded", "excess", "layer", "finite", "phase", "primal", "fan", "mixed", "sharp", "contact", "tilt", "blocktest", "retention", "allocation", "direction", "frontier", "switches", "corners", "step", "passive", "allowance", "nested", "oblique", "spectral", "spectral_cap", "completion", "gainwindow", "switching", "optimal-probes", "exchange-envelope", "optimal-exchange", "probe-chord"]
 
 
 def rows(path):
@@ -30,7 +30,7 @@ def sources(folder=None):
     article = (HERE/"ScalingSources.md").read_text("utf8")
     editions = {}
     abstracts = {r["arxiv_id"]:r for r in rows(HERE.parent/"preprints.csv")}
-    assert len(entries) == 176
+    assert len(entries) == 185
     assert len({(r["url"],r["pdf_page"],r["marker"]) for r in entries}) == len(entries)
     for row in entries:
         url, page, marker = row["url"], int(row["pdf_page"]), row["marker"]
@@ -42,7 +42,7 @@ def sources(folder=None):
             code, v = url.split("/")[-1].split("v")
             assert code == row["document"]
             assert "v"+v in abstracts[code]["cited_versions"].split()
-    assert len(editions) == len(set(editions.values())) == 116
+    assert len(editions) == len(set(editions.values())) == 123
     assert f"The tables identify {len(entries)} passages in {len(editions)} PDF editions." in article
     if folder:
         import pymupdf
@@ -62,7 +62,9 @@ def check_data():
                 "corrections.csv", "penalty.csv", "contrast.csv", "parity.csv", "patches.csv", "links.csv", "gap.csv", "bounded.csv", "excess.csv", "layer.csv", "finite.csv",
                 "phase.csv", "primal.csv", "fan.csv", "mixed.csv", "sharp.csv", "contact.csv", "tilt.csv", "blocktest.csv",
                 "attenuation.py", "retention.csv", "direction.csv", "frontier.csv", "switches.csv", "corners.csv", "step.csv", "passive.csv", "allowance.csv", "nested.csv", "oblique.csv", "spectral.csv", "spectral_cap.csv", "completion.csv", "gainwindow.csv",
-                *(name+".svg" for name in PANELS)}
+                "balance.py", "balance_exact.json", "cycle.csv", "cycle_thresholds.csv",
+                "balance_examples.csv", "near_peak.csv", "exchange-envelope.csv",
+                "optimal-exchange.csv", "probe-chord.csv", *(name+".svg" for name in PANELS)}
     manifest = (HERE/"scaling.sha256").read_text("utf8").splitlines()
     assert len(manifest) == len(expected)
     for line in manifest:
@@ -86,7 +88,7 @@ def check_data():
         assert Q(row["informed"]) == p+1
         assert Q(row["ratio"]) == Q((p+1)**2,4*p)
         assert abs(Q(row["equal"]) - (p+1)*Q(row["ratio"])) <= Q(1,10**6)
-    print(f"{len(PANELS)} vector plates, 33 tables and three source files checked.")
+    print(f"{len(PANELS)} vector plates, 40 tables, one rational certificate and four source files checked.")
 
 
 def check_coordinates():
@@ -1720,6 +1722,370 @@ def check_coordinates():
             assert "<!-- "+text+" -->" in svg, text
 
     threshold_separation()
+
+    def alternating_exchange():
+        from decimal import Decimal as D, localcontext
+        history = rows(HERE/"cycle.csv")
+        names = ("step","fixed_x","fixed_y","alternating_x","alternating_y",
+                 "fixed_norm","alternating_norm")
+        assert tuple(history[0])==names and len(history)==13
+        fixed,cycle = [],[]
+        with localcontext() as ctx:
+            ctx.prec = 80
+            # Use the first four unnormalized powers and T^4 = -I/4,
+            # independently of both step-by-step matrix recurrences.
+            h = D(5).sqrt()
+            states = ((h+1,h-1),(h-1,h+1),((h-3)/2,(h+3)/2),(-1,1))
+            def rounded(value):
+                return D(format(value,".28g"))
+            for j,r in enumerate(history):
+                scale = (-D(1)/4)**(j//4)/D(12).sqrt()
+                u,v = states[j%4]
+                a,b = states[j%2]
+                ref = (u*scale,v*scale,a/D(12).sqrt(),b/D(12).sqrt(),
+                       D((12,12,7,2)[j%4]).sqrt()*abs(scale),D(1))
+                assert r["step"]==str(j)
+                assert [D(r[k]) for k in names[1:]]==[rounded(v) for v in ref]
+                fixed.append((j,float(ref[4])))
+                cycle.append((j,1))
+            assert fixed[::4]==[(0,1),(4,.25),(8,1/16),(12,1/64)]
+            table = rows(HERE/"cycle_thresholds.csv")
+            keys = ("relaxation","squared_spectral_cost","squared_return_cost")
+            assert tuple(table[0])==keys and len(table)==402
+            samples = sorted([D(i)/1000 for i in range(100,501)]+[2/(3+h)])
+            spectral,budget = [],[]
+            for r,w in zip(table,samples):
+                # Compare a negative unit root with the conjugate-pair determinant.
+                v = min((2*(1-w)/w)**2,4/w)
+                a = 1+(2/w-3).sqrt()
+                b = a-2
+                z = a*a+b*b
+                assert [D(r[k]) for k in keys]==[rounded(x) for x in (w,v,z)]
+                assert (z<v if w<D(".5") else z==v==4)
+                spectral.append((float(w),float(v)))
+                budget.append((float(w),float(z)))
+            assert spectral[150]==(.25,16) and budget[150]==(.25,12)
+        a,b = panels("switching")
+        assert [len(children(ax,"line2d")) for ax in (a,b)]==[2,4]
+        curves(a,(-.48,12.48,1/85,1.42),{0:cycle,1:fixed},"y")
+        for group in children(a,"line2d"):
+            marks = group.findall(".//{*}use")
+            assert len(marks)==13
+            for mark,(x,y) in zip(marks,points(group)):
+                assert abs(float(mark.get("x"))-x)<.00003
+                assert abs(float(mark.get("y"))-y)<.00003
+        limits = (.088,.512,0,43)
+        curves(b,limits,{0:spectral,1:budget,2:[spectral[150]],3:[budget[150]]})
+        curves(b,limits,{1:spectral+budget[-2::-1]},family="patch")
+        svg = (HERE/"switching.svg").read_text("utf8")
+        for text in ("Error over twelve exchanges","Critical measurement budgets",
+                     "Relative error norm","Exchange count","Relaxation parameter",
+                     "Squared cost","12","16","Fixed operator","Alternating pair"):
+            assert "<!-- "+text+" -->" in svg, text
+
+    alternating_exchange()
+
+    def balanced_probes():
+        import json
+        from decimal import Decimal as D, localcontext
+
+        def decimal(x):
+            with localcontext() as ctx:
+                ctx.prec = 28
+                return D(x.numerator)/D(x.denominator)
+
+        def scalar(g):
+            # Locate the stationary point by decimal Newton iteration.
+            # Recover the dyadic cell and certify the derivative signs exactly.
+            with localcontext() as ctx:
+                ctx.prec = 90
+                weight = D(g.numerator)/D(g.denominator)
+                root = 4/weight
+                for _ in range(16):
+                    a = 2+root
+                    root -= (weight*root*a**3-8*(root+4))/(weight*a*a*(2+4*root)-8)
+                den = 2**107
+                lo = Q(int(root*den),den)
+            hi = lo+Q(1,den)
+            def length(x):
+                return (8+2*x)/(2+x)
+            def slope(x):
+                return g*x-4*length(x)/(2+x)**2
+            assert g>1 and 0<=lo<hi<=2 and slope(lo)<0<=slope(hi)
+            mid = (lo+hi)/2
+            return length(hi)**2+g*lo**2,length(mid)**2+g*mid**2,mid
+
+        def evaluate(n,tau):
+            k = 4*n+1
+            v = 1/(n*(9*n+1)//2+k*(tau-1))
+            u = v*tau
+            a,b,r = scalar((k+1)/tau)
+            c,d,s = scalar(k*tau)
+            return (u*a,u*b),(v*c,v*d),u,v,r,s
+
+        cert = json.loads((HERE/"balance_exact.json").read_text("utf8"))
+        dims = (2,3,4,5,6,8,12,16,32,64)
+        columns = ("tau_lo","tau_hi","tau_trial","u","v","first_length","other_length",
+                   "optimum_lo","optimum_hi","baseline_lo","baseline_hi",
+                   "gain_percent_lo","gain_percent_hi")
+        examples = rows(HERE/"balance_examples.csv")
+        assert tuple(examples[0])==("n",*columns)
+        assert tuple(int(r["n"]) for r in examples)==dims
+        assert set(cert)=={str(n) for n in dims}
+        gains,losses = [],[]
+        for n,record in zip(dims,examples):
+            k,total = 4*n+1,n*(9*n+1)//2
+            witness = {name:Q(v) for name,v in cert[str(n)].items()}
+            multipliers = [f"multiplier_{i+1}" for i in range(n)]
+            assert set(witness)==set(columns)|set(multipliers)
+            assert all(D(record[key])==decimal(witness[key]) for key in columns)
+            left,right,tau,u,v,r,s,z,Z,f,F,g,G = (witness[key] for key in columns)
+            assert Q(3,4)<left<tau<right<1 and left+right==2*tau and right-left==Q(1,2**77)
+            first,other,*_ = evaluate(n,left)
+            assert first[1]<other[0]
+            first,other,*_ = evaluate(n,right)
+            assert first[0]>other[1]
+            first,other,*parameters = evaluate(n,tau)
+            assert parameters==[u,v,r,s] and z==min(first[0],other[0])
+            assert k*u+(total-k)*v==1 and 0<u<v<k*u<(k+1)*v
+            # Sum the trial inequalities by columns. Each resulting coefficient
+            # must equal the corresponding cost in the probe energy constraint.
+            coeff = [Q(0)]*n
+            weights = [witness[key] for key in multipliers]
+            assert min(weights)>0
+            for i,weight in enumerate(weights):
+                length = s if i else r
+                target = 0 if i else 1
+                coeff[i] += weight*(2+4/(2+length))**2
+                coeff[target] += weight*(k+target)*length**2
+            assert coeff==list(range(k,k+n)) and Z*sum(weights)==1
+            assert 0<=Z-z<Q(1,10**21)
+            assert (f*total,F*total)==scalar(Q(k))[:2] and 0<f<=F<z
+            assert g==100*(z/F-1) and G==100*(Z/f-1)
+            assert 0<g<=G<100*(1-total*u)
+            gains.append((n,float(g)))
+            losses.append((n,float(100*(1-total*u))))
+        for result in (gains,losses):
+            assert all(a[1]>b[1] for a,b in zip(result,result[1:]))
+
+        six = cert["6"]
+        ref = Q(six["baseline_lo"])
+        peak = Q(six["tau_trial"])
+        grid = sorted([Q(i,10000) for i in range(9950,10001)]+[peak])
+        near = rows(HERE/"near_peak.csv")
+        keys = ("ratio","first_lo","first_hi","other_lo","other_hi","lower")
+        assert len(near)==len(grid)==52 and tuple(near[0])==keys
+        view = []
+        for tau,record in zip(grid,near):
+            first,other,*_ = evaluate(6,tau)
+            lower = min(first[0],other[0])
+            assert [D(record[key]) for key in keys]==[
+                decimal(x) for x in (tau,*first,*other,lower)]
+            if tau>=Q(9985,10000):
+                view.append((float(tau),float(100*(lower/ref-1))))
+        assert len(view)==17 and view[0][1]<0<view[1][1] and view[-1]==(1,0)
+        maximum = max(view,key=lambda p:p[1])
+        assert maximum[0]==float(peak) and abs(maximum[1]-gains[4][1])<1e-15
+        a,b = panels("optimal-probes")
+        assert [len(children(ax,"line2d")) for ax in (a,b)]==[4,22]
+        limits = (.99842,1.00008,-.010,.020)
+        curves(a,limits,{0:[(.99842,0),(1.00008,0)],1:view,2:[(1,0)],3:[maximum]})
+        (x0,y0),(x1,y1) = view[:2]
+        zero = (x0*y1-x1*y0)/(y1-y0)
+        curves(a,limits,{1:[(zero,0)]+view[1:]},family="patch")
+        markers = {i+2:[p] for i,p in enumerate(losses+gains)}
+        curves(b,(1.73,73,5e-6,1),{0:gains,1:losses,**markers},"xy")
+        svg = (HERE/"optimal-probes.svg").read_text("utf8")
+        for text in ("Allocation with six probes","Dependence on dimension","Allocation ratio",
+                     "Relative margin change","Dimension","Relative change","Equal retained strengths",
+                     "One-step margin change","Spectral margin loss",f"Peak at {float(peak):.6f}",
+                     f"{gains[4][1]:.6f}%",f"{losses[4][1]:.6f}%"):
+            assert "<!-- "+text+" -->" in svg, text
+
+        # Sample the active frontier uniformly in spectral margin. Recover
+        # tau by solving S = 36*tau/(25*tau+140), independently of balance.py.
+        chord = rows(HERE/"probe-chord.csv")
+        names = ("fraction","ratio","spectral","contraction_lo","contraction_hi","gap_lo","gap_hi")
+        assert len(chord)==101 and tuple(chord[0])==names
+        start = Q(six["tau_hi"])
+        left = 36*start/(140+25*start)
+        right = Q(36,165)
+        f0 = evaluate(6,start)[1]
+        f1 = evaluate(6,Q(1))[1]
+        frontier,gaps,intervals = [],[],[]
+        for j,row in enumerate(chord):
+            t,tau,s,l,h,d,e = (Q(row[name]) for name in names)
+            assert t==Q(j,100) and s==(1-t)*left+t*right
+            assert tau==140*s/(36-25*s) and start<=tau<=1
+            first,active,u,v,*_ = evaluate(6,tau)
+            assert first[0]>active[1] and s==36*u and 25*u+140*v==1
+            assert l<=active[0]<=active[1]<=h and 0<h-l<=Q(2,10**29)
+            if j in (0,100):
+                assert d==e==0
+            else:
+                lower = active[0]-f0[1]+t*(f0[1]-f1[1])
+                upper = active[1]-f0[0]+t*(f0[0]-f1[0])
+                assert 0<d<=lower<=upper<=e and 0<e-d<=Q(2,10**29)
+            intervals.append((l,h))
+            frontier.append((float(s),float((l+h)/2)))
+            gaps.append((float(s),float((d+e)*10**9/2)))
+        # Strictly decreasing margins and strictly decreasing secant slopes.
+        assert all(a[0]>b[1] for a,b in zip(intervals,intervals[1:]))
+        assert all(2*b[0]>a[1]+c[1] for a,b,c in zip(intervals,intervals[1:],intervals[2:]))
+        assert abs(gaps[50][1]-.9061608124468127)<1e-13
+        a,b = panels("probe-chord")
+        assert [len(children(ax,"line2d")) for ax in (a,b)]==[4,5]
+        xlim = (.21794,.21820)
+        limits = (*xlim,-.055,1.055)
+        curves(a,(*xlim,.093695,.093712),
+               {0:frontier,1:frontier[:1],2:[frontier[50]],3:frontier[-1:]})
+        curves(b,limits,{0:gaps,1:[gaps[0],gaps[-1]],2:gaps[:1],3:[gaps[50]],4:gaps[-1:]})
+        curves(b,limits,{1:gaps},family="patch")
+        svg = (HERE/"probe-chord.svg").read_text("utf8")
+        for text in ("Frontier for six probes","Deviation from linear interpolation",
+                     "Spectral margin","Contraction margin","Excess over chord",
+                     "Near crossing","Midpoint","Equal retention","0.90616"):
+            assert "<!-- "+text+" -->" in svg, text
+
+    balanced_probes()
+
+    def exchange_bounds():
+        from decimal import Decimal as D, localcontext
+        fields = ("panel","budget","step","a11","a12","a21","a22",
+                  "input_x","input_y","output_x","output_y","gain")
+        table = rows(HERE/"exchange-envelope.csv")
+        assert tuple(table[0])==fields and len(table)==440
+        curve = []
+        histories = {k:[] for k in (8,12,16)}
+        with localcontext() as ctx:
+            ctx.prec = 80
+            eps = D("1e-24")
+            grid = [D(i*i)/625 for i in range(26)]+[D(i)/25 for i in range(26,401)]
+            samples = [("single",b,1) for b in grid]
+            samples.extend(("powers",D(b),k) for b in histories for k in range(13))
+            before = {}
+            for item,(panel,B,k) in zip(table,samples):
+                assert item["panel"]==panel and D(item["budget"])==B
+                assert item["step"]==str(k)
+                a,b,c,d,u,v,x,y,norm = (D(item[name]) for name in fields[3:])
+                assert a==d and abs(a*a+b*b+c*c+d*d-B)<eps
+                assert a+abs(b+c)/2<=1+eps and abs(u*u+v*v-1)<eps
+                assert u>0 and v>0 and c>=b
+                if B<=1:
+                    assert a==b==c==d and u==v
+                else:
+                    assert abs(2*a+b+c-2)<eps
+                # Compute the largest singular value from the trace and
+                # determinant of T^T T, independently of the maximizing input.
+                p,q,r,s = (a+2)/4,b/4,c/4,(d+2)/4
+                trace = p*p+q*q+r*r+s*s
+                det = p*s-q*r
+                singular = ((trace+((trace-2*det)*(trace+2*det)).sqrt())/2).sqrt()
+                sharp = (2+B.sqrt())/4 if B<=1 else ((24+B).sqrt()-2)/4
+                assert abs(singular-sharp)<eps
+                assert abs(p*u+q*v-sharp*v)<eps and abs(r*u+s*v-sharp*u)<eps
+                target = sharp**k
+                assert norm==D(format(target,".28g"))
+                x0,y0 = (v,u) if k%2 else (u,v)
+                assert abs(x-target*x0)<eps and abs(y-target*y0)<eps
+                if panel=="single":
+                    curve.append((float(B),float(sharp)))
+                else:
+                    if k:
+                        matrix,old_x,old_y = before[B]
+                        assert matrix==(a,b,c,d,u,v)
+                        h,t = (q,r) if k%2 else (r,q)
+                        assert abs(x-p*old_x-h*old_y)<eps and abs(y-t*old_x-s*old_y)<eps
+                    before[B] = ((a,b,c,d,u,v),x,y)
+                    histories[B].append((k,float(target)))
+        assert curve[25]==(1,.75) and curve[300]==(12,1)
+        a,b = panels("exchange-envelope")
+        assert [len(children(ax,"line2d")) for ax in (a,b)]==[7,4]
+        curves(a,(-.55,16.55,.43,1.16),{0:[(1,.43),(1,.75)],1:[(-.55,1),(12,1)],
+               2:curve,3:[curve[25]],4:[curve[200]],5:[curve[300]],6:[curve[400]]})
+        curves(b,(-.48,12.48,.25,4),{0:histories[8],1:histories[12],2:histories[16],
+               3:[(0,1)]},"y")
+        for group in children(b,"line2d")[:3]:
+            marks = group.findall(".//{*}use")
+            assert len(marks)==12
+            for mark,(x,y) in zip(marks,points(group)[1:]):
+                assert abs(float(mark.get("x"))-x)<.00003
+                assert abs(float(mark.get("y"))-y)<.00003
+        svg = (HERE/"exchange-envelope.svg").read_text("utf8")
+        for text in ("Maximum gain in one exchange","Maximum gain after repeated exchanges",
+                     "Measurement budget","One-step gain","Exchange count","Cumulative gain",
+                     "0.75","Budget 8","Budget 12","Budget 16"):
+            assert "<!-- "+text+" -->" in svg, text
+
+    exchange_bounds()
+
+    def optimal_relaxation():
+        from decimal import Decimal as D, localcontext
+        columns = ("budget","relaxation","optimal_gain","quarter_gain")
+        table = rows(HERE/"optimal-exchange.csv")
+        assert tuple(table[0])==columns and len(table)==603
+        with localcontext() as ctx:
+            ctx.prec = 80
+            transition = (D(5).sqrt()-1)**2
+            tie = 18-2*D(41).sqrt()
+            samples = [D(i*i)/625 for i in range(26)]+[D(i)/25 for i in range(26,601)]
+            samples = sorted(samples+[transition,tie])
+            ratio = (D(5).sqrt()-1)/2
+            half = D(".5")
+            opts,best,quarter = [],[],[]
+            for rec,B in zip(table,samples):
+                def gain(w):
+                    # Evaluate in the shift coordinate, with the right limit at zero.
+                    if not w:
+                        return D(1)
+                    t = 1/w-2
+                    if B<=1:
+                        return (t+B.sqrt())/(t+2)
+                    return ((4*t*(t+1)+B).sqrt()-t)/(t+2)
+
+                z,w,m,f = (D(rec[name]) for name in columns)
+                assert z==D(format(B,".28g")) and 0<w<=half
+                assert (w==half)==(B<=transition)
+                assert f==D(format(gain(D(".25")),".28g"))
+                assert m==D(format(gain(w),".28g")) and 0<=m<1
+                assert (m==f if B==tie else m<f)
+                # A golden-section search does not use the stationary equation.
+                left,right = D(0),half
+                x,y = right-ratio*half,ratio*half
+                fx,fy = gain(x),gain(y)
+                for _ in range(145):
+                    if fx<fy:
+                        right,y,fy = y,x,fx
+                        x = right-ratio*(right-left)
+                        fx = gain(x)
+                    else:
+                        left,x,fx = x,y,fy
+                        y = left+ratio*(right-left)
+                        fy = gain(y)
+                assert right-left<D("1e-29")
+                assert left-D("1e-27")<w<right+D("1e-27")
+                assert abs(min(fx,fy,gain(half),gain(0))-m)<D("1e-27")
+                opts.append((float(B),float(w)))
+                best.append((float(B),float(m)))
+                quarter.append((float(B),float(f)))
+            knot = samples.index(transition)
+            cross = samples.index(tie)
+            j = samples.index(12)
+            assert opts[cross][1]==.25 and best[cross]==quarter[cross]
+            assert quarter[j]==(12,1)
+        a,b = panels("optimal-exchange")
+        assert [len(children(ax,"line2d")) for ax in (a,b)]==[5,4]
+        curves(a,(-.65,24.65,0,.56),{0:opts,1:[(z,.25) for z,_ in opts],
+               2:[opts[j]],3:[(12,.25)],4:[opts[knot]]})
+        curves(b,(-.65,24.65,-.055,1.35),{0:best,1:quarter,2:[best[j]],3:[quarter[j]]})
+        svg = (HERE/"optimal-exchange.svg").read_text("utf8")
+        for text in ("Relaxation by budget","Minimum and quarter-step gains",
+                     "Measurement budget","Relaxation parameter","One-step gain",
+                     f"{opts[knot][0]:.5f}",f"{opts[j][1]:.5f}",f"{best[j][1]:.5f}",
+                     "Optimal relaxation","Quarter step"):
+            assert "<!-- "+text+" -->" in svg, text
+
+    optimal_relaxation()
 
     print(f"Reconciled {checked} SVG samples, 64 matrix cells, 36 mesh cells and 3,362 link cells.")
 
