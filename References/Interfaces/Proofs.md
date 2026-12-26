@@ -1225,3 +1225,48 @@ Each row links to its Lean statement. Inputs are direct uses of other named theo
 | [`polar_attain`](DualPrimal.lean#L19015) | [`polar_work`](DualPrimal.lean#L18967) · [`polar_attained_gain`](DualPrimal.lean#L18992) |
 | [`polar_threshold`](DualPrimal.lean#L19069) | [`polar_minimum`](DualPrimal.lean#L18835) · [`polar_cap`](DualPrimal.lean#L18932) · [`polar_cost`](DualPrimal.lean#L18946) · [`polar_work`](DualPrimal.lean#L18967) · [`polar_attain`](DualPrimal.lean#L19015) |
 | [`polar_critical`](DualPrimal.lean#L19082) | [`polar_root_exists`](DualPrimal.lean#L18775) · [`polar_root_unique`](DualPrimal.lean#L18796) · [`polar_threshold`](DualPrimal.lean#L19069) |
+| [`spectral_crossing`](DualPrimal.lean#L19107) | — |
+| [`scaled_product_lower`](DualPrimal.lean#L19133) | — |
+| [`scaled_product`](DualPrimal.lean#L19152) | [`scaled_product_lower`](DualPrimal.lean#L19133) |
+| [`scaled_lower_pq`](DualPrimal.lean#L19165) | [`polar_cost`](DualPrimal.lean#L18946) · [`scaled_product`](DualPrimal.lean#L19152) |
+| [`scaled_lower`](DualPrimal.lean#L19184) | [`scaled_lower_pq`](DualPrimal.lean#L19165) |
+| [`spectral_budget`](DualPrimal.lean#L19193) | [`polar_work`](DualPrimal.lean#L18967) · [`spectral_crossing`](DualPrimal.lean#L19107) · [`scaled_lower`](DualPrimal.lean#L19184) |
+| [`spectral_rotation`](DualPrimal.lean#L19202) | — |
+| [`spectral_flip`](DualPrimal.lean#L19213) | — |
+| [`spectral_critical`](DualPrimal.lean#L19223) | [`spectral_budget`](DualPrimal.lean#L19193) · [`spectral_rotation`](DualPrimal.lean#L19202) · [`spectral_flip`](DualPrimal.lean#L19213) |
+| [`spectral_quarter`](DualPrimal.lean#L19230) | [`spectral_critical`](DualPrimal.lean#L19223) |
+| [`spectral_relaxation`](DualPrimal.lean#L19235) | [`spectral_critical`](DualPrimal.lean#L19223) |
+| [`spectral_gap`](DualPrimal.lean#L19246) | [`polar_minimum`](DualPrimal.lean#L18835) · [`polar_minimum_eq_iff`](DualPrimal.lean#L18842) |
+| [`spectral_separation`](DualPrimal.lean#L19259) | [`polar_threshold`](DualPrimal.lean#L19069) · [`spectral_quarter`](DualPrimal.lean#L19230) |
+| [`general_shift`](DualPrimal.lean#L19274) | [`polar_dot`](DualPrimal.lean#L18894) |
+| [`general_cap`](DualPrimal.lean#L19293) | [`general_shift`](DualPrimal.lean#L19274) |
+| [`gain_endpoint`](DualPrimal.lean#L19311) | — |
+| [`gain_root`](DualPrimal.lean#L19318) | [`gain_endpoint`](DualPrimal.lean#L19311) |
+| [`gain_feasible`](DualPrimal.lean#L19336) | — |
+| [`gain_tangent`](DualPrimal.lean#L19341) | [`gain_feasible`](DualPrimal.lean#L19336) |
+| [`gain_remainder`](DualPrimal.lean#L19352) | [`gain_tangent`](DualPrimal.lean#L19341) |
+| [`gain_minimum`](DualPrimal.lean#L19368) | [`gain_remainder`](DualPrimal.lean#L19352) |
+| [`gain_unique`](DualPrimal.lean#L19375) | [`gain_feasible`](DualPrimal.lean#L19336) · [`gain_remainder`](DualPrimal.lean#L19352) · [`gain_minimum`](DualPrimal.lean#L19368) |
+| [`gain_attained_gain`](DualPrimal.lean#L19392) | [`polar_unit_pair`](DualPrimal.lean#L18985) |
+| [`gain_attain`](DualPrimal.lean#L19415) | [`polar_work`](DualPrimal.lean#L18967) · [`gain_attained_gain`](DualPrimal.lean#L19392) |
+| [`gain_threshold`](DualPrimal.lean#L19466) | [`polar_cost`](DualPrimal.lean#L18946) · [`polar_work`](DualPrimal.lean#L18967) · [`general_cap`](DualPrimal.lean#L19293) · [`gain_minimum`](DualPrimal.lean#L19368) · [`gain_attain`](DualPrimal.lean#L19415) |
+| [`gain_critical`](DualPrimal.lean#L19479) | [`gain_root`](DualPrimal.lean#L19318) · [`gain_unique`](DualPrimal.lean#L19375) · [`gain_threshold`](DualPrimal.lean#L19466) |
+| [`gain_gap`](DualPrimal.lean#L19487) | [`gain_endpoint`](DualPrimal.lean#L19311) · [`gain_minimum`](DualPrimal.lean#L19368) |
+| [`gain_window`](DualPrimal.lean#L19500) | [`spectral_critical`](DualPrimal.lean#L19223) · [`gain_threshold`](DualPrimal.lean#L19466) |
+| [`gain_window_exists`](DualPrimal.lean#L19506) | [`gain_root`](DualPrimal.lean#L19318) · [`gain_gap`](DualPrimal.lean#L19487) · [`gain_window`](DualPrimal.lean#L19500) |
+| [`completion_real_iff`](DualPrimal.lean#L19532) | — |
+| [`completion_gap`](DualPrimal.lean#L19540) | — |
+| [`completion_lower`](DualPrimal.lean#L19545) | [`completion_gap`](DualPrimal.lean#L19540) |
+| [`completion_equal_iff`](DualPrimal.lean#L19549) | [`completion_gap`](DualPrimal.lean#L19540) |
+| [`completion_witness`](DualPrimal.lean#L19565) | — |
+| [`completion_minimum`](DualPrimal.lean#L19572) | [`completion_lower`](DualPrimal.lean#L19545) · [`completion_witness`](DualPrimal.lean#L19565) |
+| [`completion_real_minimum`](DualPrimal.lean#L19578) | [`completion_real_iff`](DualPrimal.lean#L19532) · [`completion_lower`](DualPrimal.lean#L19545) · [`completion_witness`](DualPrimal.lean#L19565) |
+| [`completion_comparison`](DualPrimal.lean#L19585) | — |
+| [`completion_counterexample`](DualPrimal.lean#L19595) | [`completion_equal_iff`](DualPrimal.lean#L19549) · [`completion_witness`](DualPrimal.lean#L19565) · [`completion_minimum`](DualPrimal.lean#L19572) · [`completion_real_minimum`](DualPrimal.lean#L19578) · [`completion_comparison`](DualPrimal.lean#L19585) |
+| [`completion_family_strict`](DualPrimal.lean#L19617) | — |
+| [`completion_family_root`](DualPrimal.lean#L19624) | [`completion_family_strict`](DualPrimal.lean#L19617) |
+| [`completion_family_witness`](DualPrimal.lean#L19644) | — |
+| [`completion_family_identity`](DualPrimal.lean#L19650) | — |
+| [`completion_family_bound`](DualPrimal.lean#L19657) | [`completion_family_identity`](DualPrimal.lean#L19650) |
+| [`completion_family_minimum`](DualPrimal.lean#L19679) | [`completion_family_witness`](DualPrimal.lean#L19644) · [`completion_family_bound`](DualPrimal.lean#L19657) |
+| [`completion_family_gap`](DualPrimal.lean#L19686) | — |

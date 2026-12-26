@@ -22,7 +22,7 @@ def inventory(code, graph):
             name = prefix + text.split()[1]
             named[name] = line
     records = {r["declaration"]: r for r in csv.DictReader(io.StringIO(graph))}
-    assert len(named) == 1221 and named.keys() <= records.keys()
+    assert len(named) == 1266 and named.keys() <= records.keys()
     edges = {k: set(records[k]["body_inputs"].split()) & named.keys() for k in named}
     for target, required in {
         "reference_curvature_sharp": ("reference_curvature_spectrum","reference_curvature_ray"),
@@ -175,6 +175,14 @@ def inventory(code, graph):
         "polar_critical": ("polar_root_exists", "polar_root_unique", "polar_threshold"),
         "polar_threshold": ("polar_attain", "polar_work", "polar_cap", "polar_cost", "polar_minimum"),
         "polar_attain": ("polar_work", "polar_attained_gain"),
+        "spectral_relaxation": ("spectral_critical",),
+        "spectral_critical": ("spectral_budget", "spectral_rotation", "spectral_flip"),
+        "spectral_budget": ("spectral_crossing", "scaled_lower", "polar_work"),
+        "gain_window_exists": ("gain_window", "gain_gap", "gain_root"),
+        "gain_window": ("gain_threshold", "spectral_critical"),
+        "gain_threshold": ("gain_attain", "general_cap", "gain_minimum", "polar_cost"),
+        "completion_counterexample": ("completion_real_minimum", "completion_minimum", "completion_equal_iff"),
+        "completion_family_minimum": ("completion_family_witness", "completion_family_bound"),
         "polar_cost_bracket": ("polar_root_bracket",),
         "nested_limit_iff": ("nested_defect_limit", "nested_fixed_unique"),
         "nested_counterexample": ("nested_path_exact", "nested_exact_bias"),

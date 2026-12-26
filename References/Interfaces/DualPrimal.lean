@@ -19089,6 +19089,619 @@ theorem polar_critical {g : ℝ} (hg : 1 ≤ g) :
 
 end Oblique
 
+section Spectral
+
+set_option maxHeartbeats 1600000
+
+/-! Let the step be (t I + A)/(t+2), with t ≥ 0. The real and imaginary
+parts of det((x + i y)I − t I − A) vanish precisely when the two equations
+below hold. Its root gives a step eigenvalue (x + i y)/(t+2). The cost
+bound is squared and the reaction I − A has nonnegative work. -/
+def spectralFailure (t g B : ℝ) : Prop :=
+  ∃ u v w z x y : ℝ,
+    (∀ X Y : ℝ, (u+v)*X^2 + 2*w*X*Y + (u-v)*Y^2 ≤ X^2+Y^2) ∧
+    (u+v)^2 + (w+z)^2 + g*((w-z)^2 + (u-v)^2) ≤ B ∧
+    (x-t-u)^2 - y^2 + z^2 - (v^2+w^2) = 0 ∧
+    (x-t-u)*y = 0 ∧ (t+2)^2 ≤ x^2+y^2
+
+theorem spectral_crossing {x y u v w z q t : ℝ} (ht : 0 ≤ t)
+    (hq : 0 ≤ q) (hs : q^2 = v^2+w^2) (hw : u+q ≤ 1)
+    (hr : (x-t-u)^2 - y^2 + z^2 - (v^2+w^2) = 0)
+    (hi : (x-t-u)*y = 0) (hm : (t+2)^2 ≤ x^2+y^2) :
+    (2*t+2+u)^2+z^2-(v^2+w^2) ≤ 0 ∨ (t+2)^2 ≤ (t+u)^2+z^2-(v^2+w^2) := by
+  rcases mul_eq_zero.mp hi with hx|hy
+  · right
+    have : x = t+u := by linarith
+    rw [this] at hm hr
+    nlinarith
+  subst y
+  have hle : x-t-u ≤ q := by
+    by_contra! h
+    nlinarith [sq_nonneg z, mul_pos (sub_pos.mpr h) (show 0 < x-t-u+q by linarith)]
+  have hx : x ≤ -(t+2) := by
+    by_contra! h
+    nlinarith [mul_pos (show 0 < t+2-x by linarith) (show 0 < x+(t+2) by linarith)]
+  by_cases hu : 0 ≤ 2*t+2+u
+  · left
+    nlinarith [mul_nonneg (show 0 ≤ -(t+2)-x by linarith)
+      (show 0 ≤ 3*t+2+2*u-x by linarith)]
+  by_cases hn : (2*t+2+u)^2+z^2-(v^2+w^2) ≤ 0
+  · exact Or.inl hn
+  right
+  nlinarith [mul_nonpos_of_nonneg_of_nonpos (show 0 ≤ t+2 by linarith) (le_of_not_ge hu)]
+
+theorem scaled_product_lower {a b g t : ℝ} (hg : 1 ≤ g) (ht : 0 ≤ t)
+    (hcap : g ≤ 2*t) (hba : b ≤ a) (hab : 2*t+4 + t*(a-b) ≤ a*b) :
+    (2*t+4)*(1+g) ≤ a^2 + g*b^2 := by
+  by_cases hb : 2+t/2 ≤ b
+  · have h0 : 0 ≤ 2+t/2 := by linarith only [ht]
+    have ha2 : 2*t+4 ≤ a^2 := by
+      linarith only [pow_le_pow_left₀ h0 (hb.trans hba) 2, sq_nonneg t]
+    have hb2 : 2*t+4 ≤ b^2 := by
+      linarith only [pow_le_pow_left₀ h0 hb 2, sq_nonneg t]
+    linarith only [ha2, mul_le_mul_of_nonneg_left hb2 (show 0 ≤ g by linarith only [hg])]
+  have hf : 0 ≤ t*(1+g) + a - g*b := by
+    by_cases hbt : b ≤ t
+    · linarith only [ht, hba, mul_nonneg (sub_nonneg.mpr hg) (sub_nonneg.mpr hbt)]
+    have h1 := mul_nonneg (sub_nonneg.mpr hcap) (sub_nonneg.mpr (le_of_not_ge hbt))
+    have h2 := mul_le_mul_of_nonneg_left (le_of_not_ge hb) (sub_nonneg.mpr (hg.trans hcap))
+    linarith only [hba, h1, h2, sq_nonneg (t-5/4)]
+  have hm := mul_le_mul_of_nonneg_left hab (show 0 ≤ 1+g by linarith only [hg])
+  linarith only [hm, mul_nonneg (sub_nonneg.mpr hba) hf]
+
+theorem scaled_product {a b g t : ℝ} (hg : 1 ≤ g) (ht : 0 ≤ t) (hba : b ≤ a)
+    (hab : 2*t+4 + t*(a-b) ≤ a*b) :
+    min ((2*t+2)^2) ((2*t+4)*(1+g)) ≤ a^2 + g*b^2 := by
+  by_cases hc : g ≤ 2*t
+  · exact (min_le_right _ _).trans (scaled_product_lower hg ht hc hba hab)
+  refine (min_le_left _ _).trans ?_
+  by_cases h1 : 1 ≤ 2*t
+  · have hm := scaled_product_lower h1 ht le_rfl hba hab
+    linarith only [ht, hm, mul_le_mul_of_nonneg_right (le_of_not_ge hc) (sq_nonneg b)]
+  have h2 : 2*t ≤ 1 := le_of_not_ge h1
+  linarith only [hab, h2, mul_le_mul_of_nonneg_right h2 ht, sq_nonneg (a-b),
+    mul_nonneg ht (sub_nonneg.mpr hba), mul_le_mul_of_nonneg_right hg (sq_nonneg b)]
+
+theorem scaled_lower_pq {u v w z p q g t : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q)
+    (hp2 : p^2 = u^2 + z^2) (hq2 : q^2 = v^2 + w^2) (hg : 1 ≤ g)
+    (ht : 0 ≤ t) (hwork : u + q ≤ 1)
+    (hfail : (2*t+2+u)^2 + z^2 - (v^2+w^2) ≤ 0 ∨ (t+2)^2 ≤ (t+u)^2 + z^2 - (v^2+w^2)) :
+    min ((2*t+2)^2) ((2*t+4)*(1+g)) ≤
+      (u+v)^2 + (w+z)^2 + g*((w-z)^2 + (u-v)^2) := by
+  refine le_trans ?_ (polar_cost hp hq hp2 hq2 hg)
+  rw [sq_abs]
+  rcases hfail with hm | hd
+  · have hu : -u ≤ p := le_of_sq_le_sq (by linarith only [hp2, sq_nonneg z]) hp
+    have hv : 2*t+2+u ≤ q := le_of_sq_le_sq (by linarith only [hm, hq2, sq_nonneg z]) hq
+    have h6 : 2*t+2 ≤ p+q := by linarith only [hu, hv]
+    refine (min_le_left _ _).trans ?_
+    linarith only [pow_le_pow_left₀ (show 0 ≤ 2*t+2 by linarith only [ht]) h6 2,
+      mul_nonneg (show 0 ≤ g by linarith only [hg]) (sq_nonneg (p-q))]
+  · apply scaled_product hg ht
+    · linarith only [hq]
+    · linarith only [hp2, hq2, mul_le_mul_of_nonneg_left hwork ht, hd]
+
+theorem scaled_lower {u v w z g t : ℝ} (hg : 1 ≤ g) (ht : 0 ≤ t)
+    (hwork : u + Real.sqrt (v^2+w^2) ≤ 1)
+    (hfail : (2*t+2+u)^2 + z^2 - (v^2+w^2) ≤ 0 ∨ (t+2)^2 ≤ (t+u)^2 + z^2 - (v^2+w^2)) :
+    min ((2*t+2)^2) ((2*t+4)*(1+g)) ≤
+      (u+v)^2 + (w+z)^2 + g*((w-z)^2 + (u-v)^2) :=
+  scaled_lower_pq (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+    (Real.sq_sqrt (add_nonneg (sq_nonneg u) (sq_nonneg z)))
+    (Real.sq_sqrt (add_nonneg (sq_nonneg v) (sq_nonneg w))) hg ht hwork hfail
+
+theorem spectral_budget {t g B : ℝ} (hg : 1 ≤ g) (ht : 0 ≤ t)
+    (hf : spectralFailure t g B) :
+    min ((2*t+2)^2) ((2*t+4)*(1+g)) ≤ B := by
+  obtain ⟨u,v,w,z,x,y,hw,hC,hr,hi,hm⟩ := hf
+  have hq := Real.sqrt_nonneg (v^2+w^2)
+  have he := Real.sq_sqrt (show 0 ≤ v^2+w^2 by positivity)
+  have h := (polar_work hq he).mp hw
+  exact (scaled_lower hg ht h (spectral_crossing ht hq he h hr hi hm)).trans hC
+
+theorem spectral_rotation {t g B : ℝ} (ht : 0 ≤ t) (hc : (2*t+4)*(1+g) ≤ B) :
+    spectralFailure t g B := by
+  have hs := Real.sq_sqrt (show 0 ≤ 2*t+3 by linarith)
+  refine ⟨1,0,0,Real.sqrt (2*t+3),t+1,Real.sqrt (2*t+3),?_,?_,?_,?_,?_⟩
+  · intro X Y
+    norm_num
+  · linarith [congrArg (fun r : ℝ => g*r) hs]
+  · ring
+  · ring
+  · linarith
+
+theorem spectral_flip {t g B : ℝ} (ht : 0 ≤ t) (hc : (2*t+2)^2 ≤ B) :
+    spectralFailure t g B := by
+  refine ⟨-t-1,-t-1,0,0,-(t+2),0,?_,?_,?_,?_,?_⟩
+  · intro X Y
+    nlinarith [sq_nonneg X, sq_nonneg Y, mul_nonneg ht (sq_nonneg X)]
+  · linarith
+  · ring
+  · ring
+  · linarith
+
+theorem spectral_critical {g t B : ℝ} (hg : 1 ≤ g) (ht : 0 ≤ t) :
+    spectralFailure t g B ↔ min ((2*t+2)^2) ((2*t+4)*(1+g)) ≤ B := by
+  refine ⟨spectral_budget hg ht,fun h => ?_⟩
+  rcases min_le_iff.mp h with h1|h2
+  · exact spectral_flip ht h1
+  · exact spectral_rotation ht h2
+
+theorem spectral_quarter {g B : ℝ} (hg : 1 ≤ g) :
+    spectralFailure 2 g B ↔ min 36 (8*(1+g)) ≤ B := by
+  rw [spectral_critical hg (by norm_num)]
+  norm_num
+
+theorem spectral_relaxation {g t c ω : ℝ} (hg : 1 ≤ g) (ht : 0 ≤ t)
+    (hc : 0 ≤ c) (hw : 0 < ω) (he : ω*(t+2) = 1) :
+    ¬ spectralFailure t g (c^2) ↔ ω*(c+2) < 2 ∧ ω*c^2 < 2*(1+g) := by
+  have h₁ : c^2 < (2*t+2)^2 ↔ ω*(c+2) < 2 := by
+    rw [sq_lt_sq₀ hc (show 0 ≤ 2*t+2 by linarith), ← mul_lt_mul_iff_right₀ hw]
+    constructor <;> intro h <;> linarith
+  have h₂ : c^2 < (2*t+4)*(1+g) ↔ ω*c^2 < 2*(1+g) := by
+    rw [← mul_lt_mul_iff_right₀ hw]
+    constructor <;> intro h <;> linarith [congrArg (fun r : ℝ => r*g) he]
+  rw [spectral_critical hg ht, not_le, lt_min_iff, h₁, h₂]
+
+theorem spectral_gap {g r : ℝ} (hg : 1 ≤ g) (hr : 0 ≤ r)
+    (he : g*r*(2+r)^3 = 8*(r+4)) :
+    (2+4/(2+r))^2+g*r^2 < min 36 (8*(1+g)) := by
+  have hk : (2+(0:ℝ))*4 ≥ 8+2*0 := by norm_num
+  have hl := polar_minimum (le_refl 0) hr hg he hk
+  have hn : (2+4/(2+r))^2+g*r^2 ≠ 4^2+g*0^2 := by
+    intro h
+    have hx := ((polar_minimum_eq_iff (le_refl 0) hr hg he hk).mp h).2
+    rw [← hx] at he
+    norm_num at he
+  have ht := lt_of_le_of_ne hl hn
+  exact lt_min (by linarith) (by linarith)
+
+theorem spectral_separation {g r B : ℝ} (hg : 1 ≤ g) (hr : 0 ≤ r) (hr' : r ≤ 2)
+    (he : g*r*(2+r)^3 = 8*(r+4)) :
+    (obliqueFailure g B ∧ ¬ spectralFailure 2 g B) ↔
+      (2+4/(2+r))^2+g*r^2 ≤ B ∧ B < min 36 (8*(1+g)) := by
+  rw [polar_threshold hg hr hr' he, spectral_quarter hg, not_le]
+
+end Spectral
+
+section ShiftedGain
+
+set_option maxHeartbeats 1600000
+
+/-! A nonnegative shift t gives relaxation 1/(t+2). The cap on the
+singular lengths now depends on t. The two failure budgets coincide
+only for t = 0. -/
+theorem general_shift {u v w z q x y t : ℝ} (hq : 0 ≤ q)
+    (hq2 : q^2 = v^2+w^2) (hU : x^2+y^2 = 1)
+    (hG : (t+2)^2 ≤ ((t+u+v)*x + (w-z)*y)^2 + ((w+z)*x + (t+u-v)*y)^2) :
+    ∃ r : ℝ, 0 ≤ r ∧ r^2 = (t+u)^2+z^2 ∧ t+2 ≤ r+q := by
+  let r := Real.sqrt ((t+u)^2+z^2)
+  have hr : 0 ≤ r := Real.sqrt_nonneg _
+  have hr2 : r^2 = (t+u)^2+z^2 :=
+    Real.sq_sqrt (add_nonneg (sq_nonneg _) (sq_nonneg _))
+  have hc : r^2 = ((t+u)*x-z*y)^2 + (z*x+(t+u)*y)^2 := by
+    calc
+      r^2 = ((t+u)^2+z^2)*(x^2+y^2) := by rw [hU, mul_one, hr2]
+      _ = _ := by ring
+  have ha : q^2 = (v*x+w*y)^2 + (w*x-v*y)^2 := by
+    calc
+      q^2 = (v^2+w^2)*(x^2+y^2) := by rw [hU, mul_one, hq2]
+      _ = _ := by ring
+  refine ⟨r, hr, hr2, le_of_sq_le_sq ?_ (add_nonneg hr hq)⟩
+  linarith only [hG, hc, ha, polar_dot hr hq hc ha]
+
+theorem general_cap {u v w z p q x y t : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q)
+    (hp2 : p^2 = u^2+z^2) (hq2 : q^2 = v^2+w^2) (ht : 0 ≤ t)
+    (hw : u+q ≤ 1) (hU : x^2+y^2 = 1)
+    (hG : (t+2)^2 ≤ ((t+u+v)*x + (w-z)*y)^2 + ((w+z)*x + (t+u-v)*y)^2) :
+    (2+|p-q|)*(p+q) ≥ (2*t+4)+2*|p-q| := by
+  obtain ⟨r, _, hr2, h⟩ := general_shift hq hq2 hU hG
+  have hu : u ≤ p := le_of_sq_le_sq (by linarith only [hp2, sq_nonneg z]) hp
+  have hr : r ≤ t+p :=
+    le_of_sq_le_sq (by linarith only [hr2, hp2, mul_le_mul_of_nonneg_left hu ht])
+      (add_nonneg ht hp)
+  have h0 : 0 ≤ p+q-2 := by linarith only [hr, h]
+  by_cases hq' : t+2 ≤ q
+  · linarith only [hp, hq', mul_nonneg (abs_nonneg (p-q)) h0]
+  have hs : (t+2-q)^2 ≤ r^2 :=
+    pow_le_pow_left₀ (by linarith only [hq']) (by linarith only [h]) 2
+  linarith only [hs, hr2, hp2, mul_le_mul_of_nonneg_left hw ht,
+    mul_le_mul_of_nonneg_right (le_abs_self (p-q)) h0]
+
+theorem gain_endpoint {t : ℝ} (ht : 0 ≤ t) :
+    ∃ R : ℝ, 0 ≤ R ∧ R*(2+R) = 2*t := by
+  have hs := Real.sq_sqrt (show 0 ≤ 1+2*t by linarith)
+  refine ⟨Real.sqrt (1+2*t)-1,?_,?_⟩
+  · nlinarith [Real.sqrt_nonneg (1+2*t)]
+  · linarith
+
+theorem gain_root {t g : ℝ} (ht : 0 ≤ t) (hg : 1 ≤ g) :
+    ∃ r : ℝ, 0 ≤ r ∧ r*(2+r) ≤ 2*t ∧ g*r*(2+r)^3 = 4*t*(2+r+t) := by
+  obtain ⟨R,hR,hR2⟩ := gain_endpoint ht
+  let f := fun s : ℝ => g*s*(2+s)^3-4*t*(2+s+t)
+  have hf : Continuous f := by unfold f; fun_prop
+  have hi : (0 : ℝ) ∈ Set.Icc (f 0) (f R) := by
+    constructor
+    · unfold f
+      nlinarith
+    · have id : R*(2+R)^3 = 4*t*(2+R+t) := by
+        linear_combination ((2+R)^2+2*t)*hR2
+      unfold f
+      linarith only [id,mul_nonneg (sub_nonneg.mpr hg)
+        (show 0 ≤ R*(2+R)^3 by positivity)]
+  obtain ⟨r,⟨hr,hu⟩,he⟩ := intermediate_value_Icc hR hf.continuousOn hi
+  refine ⟨r,hr,?_,sub_eq_zero.mp he⟩
+  nlinarith [pow_le_pow_left₀ hr hu 2]
+
+theorem gain_feasible {r t : ℝ} (hr : 0 ≤ r) :
+    (2+r)*(2+2*t/(2+r)) = (2*t+4)+2*r := by
+  field_simp
+  ring
+
+theorem gain_tangent {a b r t : ℝ} (ht0 : 0 ≤ t) (hb : 0 ≤ b) (hr : 0 ≤ r)
+    (h : (2+b)*a ≥ (2*t+4)+2*b) :
+    2+2*t/(2+r)-2*t/(2+r)^2*(b-r) ≤ a := by
+  have hu : 2+2*t/(2+b) ≤ a := by
+    apply le_of_mul_le_mul_left _ (by positivity : 0 < 2+b)
+    rw [gain_feasible (t := t) hb]
+    exact h
+  apply le_trans _ hu
+  field_simp
+  linarith only [mul_nonneg ht0 (sq_nonneg (b-r))]
+
+theorem gain_remainder {a b r g t : ℝ} (ht0 : 0 ≤ t) (hb : 0 ≤ b) (hr : 0 ≤ r)
+    (hroot : g*r*(2+r)^3 = 4*t*(2+r+t)) (h : (2+b)*a ≥ (2*t+4)+2*b) :
+    (2+2*t/(2+r))^2 + g*r^2 + (a-(2+2*t/(2+r)))^2 + g*(b-r)^2 ≤ a^2+g*b^2 := by
+  let u := 2+2*t/(2+r)
+  have hp : 0 < u := by unfold u; positivity
+  have he : u*(2*t/(2+r)^2) = g*r := by
+    unfold u
+    field_simp
+    linarith only [hroot]
+  have hv : 0 ≤ u*(a-u) + g*r*(b-r) := by
+    rw [← he]
+    have ht : u-2*t/(2+r)^2*(b-r) ≤ a := gain_tangent ht0 hb hr h
+    linarith only [mul_le_mul_of_nonneg_left ht hp.le]
+  change u^2 + g*r^2 + (a-u)^2 + g*(b-r)^2 ≤ a^2+g*b^2
+  linarith only [hv]
+
+theorem gain_minimum {a b r g t : ℝ} (ht0 : 0 ≤ t) (hb : 0 ≤ b) (hr : 0 ≤ r) (hg : 1 ≤ g)
+    (hroot : g*r*(2+r)^3 = 4*t*(2+r+t)) (h : (2+b)*a ≥ (2*t+4)+2*b) :
+    (2+2*t/(2+r))^2 + g*r^2 ≤ a^2+g*b^2 := by
+  have hp : 0 ≤ g := by linarith
+  linarith only [gain_remainder ht0 hb hr hroot h,sq_nonneg (a-(2+2*t/(2+r))),
+    mul_nonneg hp (sq_nonneg (b-r))]
+
+theorem gain_unique {g t r s : ℝ} (ht : 0 ≤ t) (hg : 1 ≤ g)
+    (hr : 0 ≤ r) (hs : 0 ≤ s)
+    (he : g*r*(2+r)^3 = 4*t*(2+r+t)) (hf : g*s*(2+s)^3 = 4*t*(2+s+t)) :
+    r = s := by
+  have a := gain_minimum ht hr hs hg hf (gain_feasible (t := t) hr).ge
+  have b := gain_remainder ht hs hr he (gain_feasible (t := t) hs).ge
+  by_contra hn
+  linarith only [a,b,sq_nonneg ((2+2*t/(2+s))-(2+2*t/(2+r))),
+    mul_pos (show 0 < g by linarith) (sq_pos_of_ne_zero (sub_ne_zero.mpr (Ne.symm hn)))]
+
+def gainFailure (t g B : ℝ) : Prop :=
+  ∃ u v w z x y : ℝ,
+    (∀ X Y : ℝ, (u+v)*X^2 + 2*w*X*Y + (u-v)*Y^2 ≤ X^2+Y^2) ∧
+    (u+v)^2 + (w+z)^2 + g*((w-z)^2 + (u-v)^2) ≤ B ∧
+    x^2 + y^2 = 1 ∧
+    (t+2)^2 ≤ ((t+u+v)*x + (w-z)*y)^2 + ((w+z)*x + (t+u-v)*y)^2
+
+theorem gain_attained_gain {u v w z q d t : ℝ} (hz : 0 < z) (hw : 0 < w)
+    (hq : 0 < q) (ht : 0 < d) (he : q^2 = v^2+w^2)
+    (hf : d^2 = (t+u)^2+z^2) (htq : d+q=t+2) :
+    ∃ x y : ℝ, x^2+y^2=1 ∧
+      (t+2)^2 = ((t+u+v)*x + (w-z)*y)^2 + ((w+z)*x + (t+u-v)*y)^2 := by
+  obtain ⟨x,y,hxy,hx,_⟩ := polar_unit_pair (a := q*z+d*w) (b := q*(t+u)-d*v) (by positivity)
+  have hy : (q*z-d*w)*x+(q*(t+u)+d*v)*y=0 := by
+    apply mul_left_cancel₀ (show q*z+d*w ≠ 0 by positivity)
+    linear_combination -(q*(t+u)+d*v)*hx + d^2*x*he - q^2*x*hf
+  let X := (t+u+v)*x + (w-z)*y
+  let Y := (w+z)*x + (t+u-v)*y
+  have hX : q*X = (t+2)*(v*x+w*y) := by
+    unfold X
+    linear_combination hx + (v*x+w*y)*htq
+  have hY : q*Y = (t+2)*(w*x-v*y) := by
+    unfold Y
+    linear_combination hy + (w*x-v*y)*htq
+  refine ⟨x,y,hxy,?_⟩
+  change (t+2)^2 = X^2+Y^2
+  apply mul_left_cancel₀ (show q^2 ≠ 0 by positivity)
+  rw [mul_add, ← mul_pow q X, ← mul_pow q Y, hX,hY]
+  linear_combination (t+2)^2*he - (t+2)^2*(v^2+w^2)*hxy
+
+theorem gain_attain {r g B t : ℝ} (ht0 : 0 ≤ t) (hr : 0 ≤ r) (hr' : r*(2+r) ≤ 2*t)
+    (hB : (2+2*t/(2+r))^2 + g*r^2 ≤ B) : gainFailure t g B := by
+  let a := 2+2*t/(2+r)
+  have hsr : 0 < 2+r := by positivity
+  have ha : a*(2+r) = (2*t+4)+2*r := by
+    unfold a
+    field_simp
+    ring
+  have ha₀ : 2+r ≤ a := by nlinarith
+  have ha₁ : a ≤ t+2 := by nlinarith [mul_nonneg ht0 hr]
+  let p := (a+r)/2
+  let q := (a-r)/2
+  let u := 1-q
+  have hp : 0 < p := by unfold p; linarith
+  have hq : 0 < q := by unfold q; linarith
+  have ht : 0 < t+2-q := by unfold q; linarith
+  have hz₀ : 0 < p^2-u^2 := by
+    rw [sq_sub_sq]
+    exact mul_pos (by unfold u p q; linarith) (by unfold u p q; linarith)
+  let z := Real.sqrt (p^2-u^2)
+  have hz : 0 < z := Real.sqrt_pos.2 hz₀
+  have hz₂ : z^2 = p^2-u^2 := Real.sq_sqrt hz₀.le
+  let v := q*u/p
+  let w := q*z/p
+  have hw : 0 < w := by unfold w; positivity
+  have hvp : v*p=q*u := div_mul_cancel₀ _ hp.ne'
+  have hwp : w*p=q*z := div_mul_cancel₀ _ hp.ne'
+  have he : q^2 = v^2+w^2 := by
+    apply mul_right_cancel₀ (show p^2 ≠ 0 by positivity)
+    rw [add_mul, ← mul_pow, ← mul_pow, ← mul_pow, hvp,hwp]
+    linear_combination -(q^2)*hz₂
+  have hf : (t+2-q)^2 = (t+u)^2+z^2 := by
+    rw [hz₂]
+    unfold u p q
+    linear_combination -ha
+  obtain ⟨x,y,hunit,hgain⟩ := gain_attained_gain (t := t) hz hw hq ht he hf (by ring)
+  refine ⟨u,v,w,z,x,y,(polar_work hq.le he).mpr (by unfold u; linarith),?_,hunit,hgain.le⟩
+  have hc : u*v+w*z = p*q := by
+    apply mul_right_cancel₀ hp.ne'
+    linear_combination u*hvp+z*hwp+q*hz₂
+  have h₁ : (u+v)^2 + (w+z)^2 = a^2 := by
+    have h : a = p+q := by unfold p q; ring
+    rw [h]
+    linear_combination hz₂ - he + 2*hc
+  have h₂ : (w-z)^2 + (u-v)^2 = r^2 := by
+    have h : r = p-q := by unfold p q; ring
+    rw [h]
+    linear_combination hz₂ - he - 2*hc
+  rw [h₁,h₂]
+  exact hB
+
+theorem gain_threshold {r g B t : ℝ} (ht0 : 0 ≤ t) (hg : 1 ≤ g) (hr : 0 ≤ r) (hr' : r*(2+r) ≤ 2*t)
+    (he : g*r*(2+r)^3 = 4*t*(2+r+t)) :
+    gainFailure t g B ↔ (2+2*t/(2+r))^2 + g*r^2 ≤ B := by
+  refine ⟨?_, gain_attain ht0 hr hr'⟩
+  rintro ⟨u,v,w,z,x,y,hw,hC,hU,hG⟩
+  have hp := Real.sqrt_nonneg (u^2+z^2)
+  have hq := Real.sqrt_nonneg (v^2+w^2)
+  have hp2 := Real.sq_sqrt (show 0 ≤ u^2+z^2 by positivity)
+  have hq2 := Real.sq_sqrt (show 0 ≤ v^2+w^2 by positivity)
+  have cap := general_cap hp hq hp2 hq2 ht0 ((polar_work hq hq2).mp hw) hU hG
+  exact (gain_minimum ht0 (abs_nonneg _) hr hg he cap).trans
+    ((polar_cost hp hq hp2 hq2 hg).trans hC)
+
+theorem gain_critical {g t : ℝ} (ht : 0 ≤ t) (hg : 1 ≤ g) :
+    ∃ r : ℝ, 0 ≤ r ∧ r*(2+r) ≤ 2*t ∧ g*r*(2+r)^3 = 4*t*(2+r+t) ∧
+      (∀ s : ℝ, 0 ≤ s → g*s*(2+s)^3 = 4*t*(2+s+t) → s = r) ∧
+      ∀ B : ℝ, gainFailure t g B ↔ (2+2*t/(2+r))^2+g*r^2 ≤ B := by
+  obtain ⟨r,hr,hu,he⟩ := gain_root ht hg
+  exact ⟨r,hr,hu,he,fun s hs hs' => gain_unique ht hg hs hr hs' he,
+    fun _ => gain_threshold ht hg hr hu he⟩
+
+theorem gain_gap {g t r : ℝ} (ht : 0 < t) (hg : 1 ≤ g) (hr : 0 ≤ r)
+    (he : g*r*(2+r)^3 = 4*t*(2+r+t)) :
+    (2+2*t/(2+r))^2+g*r^2 < min ((2*t+2)^2) ((2*t+4)*(1+g)) := by
+  refine lt_min ?_ ?_
+  · have h := gain_minimum ht.le (le_refl 0) hr hg he
+      (show (2+(0:ℝ))*(2+t) ≥ (2*t+4)+2*0 by linarith)
+    nlinarith
+  obtain ⟨R,hR,hR2⟩ := gain_endpoint ht.le
+  have h := gain_minimum ht.le hR hr hg he
+    (show (2+R)*(2+R) ≥ (2*t+4)+2*R by linarith)
+  linarith only [h,hR2,hg,mul_nonneg (sub_nonneg.mpr hg)
+    (show 0 ≤ 2*t-R^2 by linarith)]
+
+theorem gain_window {g t r B : ℝ} (ht : 0 ≤ t) (hg : 1 ≤ g) (hr : 0 ≤ r)
+    (hu : r*(2+r) ≤ 2*t) (he : g*r*(2+r)^3 = 4*t*(2+r+t)) :
+    (gainFailure t g B ∧ ¬ spectralFailure t g B) ↔
+      (2+2*t/(2+r))^2+g*r^2 ≤ B ∧ B < min ((2*t+2)^2) ((2*t+4)*(1+g)) := by
+  rw [gain_threshold ht hg hr hu he, spectral_critical hg ht, not_le]
+
+theorem gain_window_exists {g t : ℝ} (ht : 0 ≤ t) (hg : 1 ≤ g) :
+    (∃ B : ℝ, gainFailure t g B ∧ ¬ spectralFailure t g B) ↔ 0 < t := by
+  constructor
+  · rintro ⟨B,h⟩
+    by_contra! hn
+    have h0 := le_antisymm hn ht
+    subst t
+    have hw := (gain_window (le_refl 0) hg (le_refl 0) (by norm_num) (by ring)).mp h
+    have hU := hw.2.trans_le (min_le_left _ _)
+    linarith [hw.1]
+  intro h
+  obtain ⟨r,hr,hu,he⟩ := gain_root ht hg
+  exact ⟨_,(gain_window ht hg hr hu he).mpr ⟨le_rfl,gain_gap h hg hr he⟩⟩
+
+end ShiftedGain
+
+section Completion
+
+/-- Real part of the work on (x+i y,z+i w) for the two columns
+(1,3) and (u+i s,v+i t), written in real coordinates. -/
+def completionWork (u s v t : ℝ) : Prop :=
+  ∀ x y z w : ℝ, 0 ≤
+    x*(x+u*z-s*w) + y*(y+s*z+u*w) + z*(3*x+v*z-t*w) + w*(3*y+t*z+v*w)
+
+def completionCost (u s v t : ℝ) : ℝ := 10+u^2+s^2+v^2+t^2
+
+theorem completion_real_iff {u v : ℝ} :
+    completionWork u 0 v 0 ↔ ∀ x z : ℝ, 0 ≤ x*(x+u*z) + z*(3*x+v*z) := by
+  constructor
+  · intro h x z
+    linarith only [h x 0 z 0]
+  · intro h x y z w
+    linarith only [h x z, h y w]
+
+theorem completion_gap {u s v t : ℝ} (hw : completionWork u s v t) :
+    12 + (u+1)^2 + s^2 + (v-1)^2 + t^2 ≤ completionCost u s v t := by
+  unfold completionCost
+  linarith only [hw (-1) 0 1 0]
+
+theorem completion_lower {u s v t : ℝ} (hw : completionWork u s v t) :
+    12 ≤ completionCost u s v t := by
+  linarith only [completion_gap hw, sq_nonneg (u+1), sq_nonneg s, sq_nonneg (v-1), sq_nonneg t]
+
+theorem completion_equal_iff {u s v t : ℝ} (hw : completionWork u s v t) :
+    completionCost u s v t = 12 ↔ u = -1 ∧ s = 0 ∧ v = 1 ∧ t = 0 := by
+  constructor
+  · intro he
+    have h := completion_gap hw
+    have hu : (u+1)^2 = 0 := by
+      linarith only [h, he, sq_nonneg (u+1), sq_nonneg s, sq_nonneg (v-1), sq_nonneg t]
+    have hv : (v-1)^2 = 0 := by
+      linarith only [h, he, hu, sq_nonneg s, sq_nonneg (v-1), sq_nonneg t]
+    have hs : s^2 = 0 := by linarith only [h, he, hu, hv, sq_nonneg s, sq_nonneg t]
+    have ht : t^2 = 0 := by linarith only [h, he, hu, hv, hs, sq_nonneg t]
+    exact ⟨by linarith only [sq_eq_zero_iff.mp hu], sq_eq_zero_iff.mp hs,
+      sub_eq_zero.mp (sq_eq_zero_iff.mp hv), sq_eq_zero_iff.mp ht⟩
+  · rintro ⟨rfl,rfl,rfl,rfl⟩
+    norm_num [completionCost]
+
+theorem completion_witness :
+    completionWork (-1) 0 1 0 ∧ completionCost (-1) 0 1 0 = 12 := by
+  constructor
+  · intro x y z w
+    linarith only [sq_nonneg (x+z), sq_nonneg (y+w)]
+  · norm_num [completionCost]
+
+theorem completion_minimum :
+    IsLeast {r : ℝ | ∃ u s v t : ℝ, completionWork u s v t ∧ completionCost u s v t = r} 12 := by
+  refine ⟨⟨-1,0,1,0,completion_witness⟩, ?_⟩
+  rintro _ ⟨u,s,v,t,hw,rfl⟩
+  exact completion_lower hw
+
+theorem completion_real_minimum :
+    IsLeast {r : ℝ | ∃ u v : ℝ, (∀ x z : ℝ, 0 ≤ x*(x+u*z) + z*(3*x+v*z)) ∧
+      completionCost u 0 v 0 = r} 12 := by
+  refine ⟨⟨-1,1,completion_real_iff.mp completion_witness.1,completion_witness.2⟩, ?_⟩
+  rintro _ ⟨u,v,hw,rfl⟩
+  exact completion_lower (completion_real_iff.mpr hw)
+
+theorem completion_comparison :
+    completionWork (-3) 0 0 0 ∧ completionCost (-3) 0 0 0 = 19 ∧
+    completionCost (-1) 0 1 0 < completionCost (-3) 0 0 0 := by
+  constructor
+  · intro x y z w
+    linarith only [sq_nonneg x, sq_nonneg y]
+  · norm_num [completionCost]
+
+/-- For x=e₁ and y=(1,3), the expression 2‖y‖²−|x* y|² gives 19.
+The actual minimum is 12 even if complex second columns are allowed. -/
+theorem completion_counterexample :
+    IsLeast {r : ℝ | ∃ u s v t : ℝ, completionWork u s v t ∧ completionCost u s v t = r} 12 ∧
+    IsLeast {r : ℝ | ∃ u v : ℝ, (∀ x z : ℝ, 0 ≤ x*(x+u*z) + z*(3*x+v*z)) ∧
+      completionCost u 0 v 0 = r} 12 ∧
+    (∀ u s v t : ℝ, completionWork u s v t →
+      (completionCost u s v t = 12 ↔ u = -1 ∧ s = 0 ∧ v = 1 ∧ t = 0)) ∧
+    completionWork (-1) 0 1 0 ∧ completionWork (-3) 0 0 0 ∧
+    completionCost (-1) 0 1 0 < completionCost (-3) 0 0 0 ∧
+    completionCost (-3) 0 0 0 = 2*(1^2+3^2)-1^2 ∧
+    completionCost (-3) 0 0 0 = 19 :=
+  ⟨completion_minimum, completion_real_minimum, fun _ _ _ _ h => completion_equal_iff h,
+    completion_witness.1, completion_comparison.1, completion_comparison.2.2,
+    by norm_num [completionCost], completion_comparison.2.1⟩
+
+/-! A real first column with positive leading entry and a complex
+second column. The real optimum also minimizes over the complex class. -/
+def completionFamilyWork (a b u s v t : ℝ) : Prop :=
+  ∀ x y z w : ℝ, 0 ≤ x*(a*x+u*z-s*w) + y*(a*y+s*z+u*w) +
+    z*(b*x+v*z-t*w) + w*(b*y+t*z+v*w)
+
+def completionFamilyCost (a b u s v t : ℝ) : ℝ := a^2+b^2+u^2+s^2+v^2+t^2
+
+theorem completion_family_strict : StrictMono (fun r : ℝ => r^3+2*r) := by
+  intro r s h
+  have hq : 0 < r^2 + r*s + s^2 + 2 := by
+    linarith only [sq_nonneg (r+s), sq_nonneg r, sq_nonneg s]
+  change r^3+2*r < s^3+2*s
+  linarith only [mul_pos (sub_pos.mpr h) hq]
+
+theorem completion_family_root {a : ℝ} (ha : 0 < a) (b : ℝ) :
+    ∃! r : ℝ, b = a*(r^3+2*r) := by
+  let f := fun r : ℝ => r^3+2*r
+  have hf : Continuous f := by unfold f; fun_prop
+  have hn := abs_nonneg (b/a)
+  have hc := pow_nonneg hn 3
+  have hi : b/a ∈ Set.Icc (f (-|b/a|)) (f |b/a|) := by
+    constructor <;> unfold f <;> linarith only [hn, hc, le_abs_self (b/a), neg_le_abs (b/a)]
+  obtain ⟨r, _, he⟩ := intermediate_value_Icc (neg_le_self hn) hf.continuousOn hi
+  refine ⟨r, ?_, ?_⟩
+  · change b = a*f r
+    rw [mul_comm a]
+    exact (div_eq_iff ha.ne').mp he.symm
+  · intro s hs
+    apply completion_family_strict.injective
+    change f s = f r
+    rw [he, eq_div_iff ha.ne']
+    unfold f
+    linarith only [hs]
+
+theorem completion_family_witness {a b r : ℝ} (ha : 0 < a) (hb : b = a*(r^3+2*r)) :
+    completionFamilyWork a b (-a*r^3) 0 (a*r^2) 0 := by
+  intro x y z w
+  rw [hb]
+  linarith only [mul_nonneg ha.le (add_nonneg (sq_nonneg (x+r*z)) (sq_nonneg (y+r*w)))]
+
+theorem completion_family_identity {a b r : ℝ} (hb : b = a*(r^3+2*r)) (u s v t : ℝ) :
+    completionFamilyCost a b u s v t - completionFamilyCost a b (-a*r^3) 0 (a*r^2) 0 =
+      (u+a*r^3)^2 + s^2 + (v-a*r^2)^2 + t^2 + 2*a*r^2*(a*r^2-r*(u+b)+v) := by
+  rw [hb]
+  unfold completionFamilyCost
+  ring
+
+theorem completion_family_bound {a b r u s v t : ℝ} (ha : 0 < a) (hb : b = a*(r^3+2*r))
+    (hw : completionFamilyWork a b u s v t) :
+    completionFamilyCost a b (-a*r^3) 0 (a*r^2) 0 ≤ completionFamilyCost a b u s v t ∧
+    (completionFamilyCost a b u s v t = completionFamilyCost a b (-a*r^3) 0 (a*r^2) 0 →
+      u = -a*r^3 ∧ s = 0 ∧ v = a*r^2 ∧ t = 0) := by
+  have hl : 0 ≤ a*r^2-r*(u+b)+v := by linarith only [hw (-r) 0 1 0]
+  have hm := mul_nonneg (mul_nonneg (show 0 ≤ 2*a by linarith only [ha]) (sq_nonneg r)) hl
+  have hh := completion_family_identity hb u s v t
+  have hu := sq_nonneg (u+a*r^3)
+  have hv := sq_nonneg (v-a*r^2)
+  have hs := sq_nonneg s
+  have ht := sq_nonneg t
+  constructor
+  · linarith only [hm, hh, hu, hv, hs, ht]
+  · intro he
+    have h0 : (u+a*r^3)^2 = 0 := by linarith only [hm, hh, hu, hv, hs, ht, he]
+    have h1 : (v-a*r^2)^2 = 0 := by linarith only [hm, hh, hu, hv, hs, ht, he]
+    exact ⟨by linarith only [sq_eq_zero_iff.mp h0],
+      sq_eq_zero_iff.mp (by linarith only [hm, hh, hu, hv, hs, ht, he]),
+      sub_eq_zero.mp (sq_eq_zero_iff.mp h1),
+      sq_eq_zero_iff.mp (by linarith only [hm, hh, hu, hv, hs, ht, he])⟩
+
+theorem completion_family_minimum {a b r : ℝ} (ha : 0 < a) (hb : b = a*(r^3+2*r)) :
+    IsLeast {c : ℝ | ∃ u s v t : ℝ, completionFamilyWork a b u s v t ∧
+      completionFamilyCost a b u s v t = c} (completionFamilyCost a b (-a*r^3) 0 (a*r^2) 0) := by
+  refine ⟨⟨-a*r^3,0,a*r^2,0,completion_family_witness ha hb,rfl⟩, ?_⟩
+  rintro _ ⟨u,s,v,t,hw,rfl⟩
+  exact (completion_family_bound ha hb hw).1
+
+theorem completion_family_gap {a b r : ℝ} (ha : 0 < a) (hb : b = a*(r^3+2*r)) :
+    a^2+2*b^2 - completionFamilyCost a b (-a*r^3) 0 (a*r^2) 0 = a^2*(3*r^4+4*r^2) ∧
+    (completionFamilyCost a b (-a*r^3) 0 (a*r^2) 0 < a^2+2*b^2 ↔ r ≠ 0) := by
+  have he : a^2+2*b^2 - completionFamilyCost a b (-a*r^3) 0 (a*r^2) 0 = a^2*(3*r^4+4*r^2) := by
+    rw [hb]
+    unfold completionFamilyCost
+    ring
+  refine ⟨he, ?_⟩
+  rw [← sub_pos, he]
+  constructor
+  · intro h hr
+    rw [hr] at h
+    norm_num at h
+  · intro hr
+    have hp := sq_pos_of_ne_zero hr
+    exact mul_pos (pow_pos ha 2) (by linarith only [hp, sq_nonneg (r^2)])
+
+end Completion
+
 end DualPrimal
 
 open Lean Elab Command
@@ -20336,3 +20949,48 @@ run_cmd do
 #print axioms DualPrimal.polar_attain
 #print axioms DualPrimal.polar_threshold
 #print axioms DualPrimal.polar_critical
+#print axioms DualPrimal.spectral_crossing
+#print axioms DualPrimal.scaled_product_lower
+#print axioms DualPrimal.scaled_product
+#print axioms DualPrimal.scaled_lower_pq
+#print axioms DualPrimal.scaled_lower
+#print axioms DualPrimal.spectral_budget
+#print axioms DualPrimal.spectral_rotation
+#print axioms DualPrimal.spectral_flip
+#print axioms DualPrimal.spectral_critical
+#print axioms DualPrimal.spectral_quarter
+#print axioms DualPrimal.spectral_relaxation
+#print axioms DualPrimal.spectral_gap
+#print axioms DualPrimal.spectral_separation
+#print axioms DualPrimal.general_shift
+#print axioms DualPrimal.general_cap
+#print axioms DualPrimal.gain_endpoint
+#print axioms DualPrimal.gain_root
+#print axioms DualPrimal.gain_feasible
+#print axioms DualPrimal.gain_tangent
+#print axioms DualPrimal.gain_remainder
+#print axioms DualPrimal.gain_minimum
+#print axioms DualPrimal.gain_unique
+#print axioms DualPrimal.gain_attained_gain
+#print axioms DualPrimal.gain_attain
+#print axioms DualPrimal.gain_threshold
+#print axioms DualPrimal.gain_critical
+#print axioms DualPrimal.gain_gap
+#print axioms DualPrimal.gain_window
+#print axioms DualPrimal.gain_window_exists
+#print axioms DualPrimal.completion_real_iff
+#print axioms DualPrimal.completion_gap
+#print axioms DualPrimal.completion_lower
+#print axioms DualPrimal.completion_equal_iff
+#print axioms DualPrimal.completion_witness
+#print axioms DualPrimal.completion_minimum
+#print axioms DualPrimal.completion_real_minimum
+#print axioms DualPrimal.completion_comparison
+#print axioms DualPrimal.completion_counterexample
+#print axioms DualPrimal.completion_family_strict
+#print axioms DualPrimal.completion_family_root
+#print axioms DualPrimal.completion_family_witness
+#print axioms DualPrimal.completion_family_identity
+#print axioms DualPrimal.completion_family_bound
+#print axioms DualPrimal.completion_family_minimum
+#print axioms DualPrimal.completion_family_gap
