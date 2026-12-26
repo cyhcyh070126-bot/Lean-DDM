@@ -15,7 +15,7 @@
     "companion_theorems.csv": "b59ebee8465c7812981cf1a3ab0fc8c204689344f1a142eb71659164c2be6b23",
     "companion_edges.csv": "232a4aea1b3cd7c87ebbaafa06caee802b1d6f0277ec61d9a1027759e662a649",
     "Columns/column_graph.csv": "8369cd32845989192eaa03c93ce3baef8d786c039205150b7cc8be9a230c0984",
-    "Interfaces/spectral_graph.csv": "9937a0d4c53f4c53415c1b51db34e64433931d104190776cefcb31059e75f4c2"
+    "Interfaces/spectral_graph.csv": "39e7d18866ac335c27342142603fabf60f3e1e9d3e19be0b03066d248725a9e3"
   },
   "source_inputs": {
     "DDM.lean": "b7fbc49f83211d8af45b31d7b399103de748371dc60ce2174b15c90026f96435",
@@ -74,7 +74,7 @@
     "References/DenseDraws.lean": "52bc628ae8e96233c0e1d7f6aae494bbcd69ba9b5cc36c15bf7cc84da1afcaef",
     "References/FieldStop.lean": "b1e076118711c7bd7e7c9192f7825e998369dc881c52be54f3a0c47929bc097f",
     "References/HSchwarz.lean": "9a2afd4156ee86f102ffaad757360b57cd5844a2ce3fb3f33f9fb9a5665af2aa",
-    "References/Interfaces/DualPrimal.lean": "4e7c915b2e0c7e510492dd04f5263c07fd4d92760493b10810c03791dc8bfe38",
+    "References/Interfaces/DualPrimal.lean": "eb41c7c94856c6213b9c06070b28c8753650a434e061153f9fd7e07066408677",
     "References/ModeBudget.lean": "5722127538153b3e3d9754c65d410f6c2680a810e7eef0c527f559c53c0c1300",
     "References/NewtonBudget.lean": "fdb817b2f810fa8629596938fd13779ef2c87453e487ad88736218c6b246c466",
     "References/NewtonDefect.lean": "86a0b81295c87492fd2e6d1ac49c933f1fe6d54d80488a1fbdca6deeade1d89d",
@@ -182,14 +182,14 @@
     "edges.csv": "6d83f643dbfd4a256fe3305c8f7d693e0603c9e0275e254845e5e9b7d2e3cf30"
   },
   "counts": {
-    "routes": 73,
-    "snippets": 3808,
+    "routes": 78,
+    "snippets": 3853,
     "nodes": 218,
-    "leaves": 3808,
+    "leaves": 3853,
     "links": 752,
     "stops": 8,
-    "decl": 8497,
-    "deps": 36989
+    "decl": 8549,
+    "deps": 37107
   },
   "spine": [
     "DDM.Schur",
@@ -269,5 +269,5 @@
       "level": 17
     }
   ],
-  "source_revision": "1a7e8cac68151b8004a03fde602363c1825847ad"
+  "source_revision": "728a2480886ac12d9cbe157a81effca1dd51d1b8"
 }
