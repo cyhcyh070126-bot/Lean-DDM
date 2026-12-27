@@ -23226,6 +23226,6276 @@ theorem schedule_penalty [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ 
 
 end SchedulePenalty
 
+open Filter Topology
+
+/-! ## Axis tests for arbitrary switching -/
+
+section PriceWords
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+/-- The work inequality and the squared measurement price are kept separate.
+Products below use one fixed axis and one fixed table of prices. -/
+def axisWork (A : E →ₗ[ℝ] E) : Prop :=
+  ∀ u, ⟪u,A u⟫ ≤ ‖u‖^2
+
+def axisCost (e : OrthonormalBasis ι ℝ E) (q : ι → ℝ) (A : E →ₗ[ℝ] E) : ℝ :=
+  ∑ i, q i * ‖A (e i)‖^2
+
+def axisStep (t : ℝ) (A : E →ₗ[ℝ] E) : E →ₗ[ℝ] E :=
+  (t+2)⁻¹ • (t • LinearMap.id + A)
+
+/-- In a matrix product the rightmost letter acts first. -/
+def axisProduct (t : ℝ) : List (E →ₗ[ℝ] E) → E →ₗ[ℝ] E
+  | [] => LinearMap.id
+  | A :: w => (axisStep t A).comp (axisProduct t w)
+
+def axisAdmits (e : OrthonormalBasis ι ℝ E) (q : ι → ℝ)
+    (B : ℝ) (w : List (E →ₗ[ℝ] E)) : Prop :=
+  ∀ A ∈ w, axisWork A ∧ axisCost e q A ≤ B
+
+def axisInterior (e : OrthonormalBasis ι ℝ E) (q : ι → ℝ)
+    (t : ℝ) (w : List (E →ₗ[ℝ] E)) : Prop :=
+  ∀ A ∈ w, axisWork A ∧ axisCost e q A < (2*t+2)^2
+
+def axisDecay (e : OrthonormalBasis ι ℝ E) (q : ι → ℝ) (t B : ℝ) : Prop :=
+  ∃ K r : ℝ, 0 < K ∧ 0 ≤ r ∧ r < 1 ∧
+    ∀ u : ℕ → E, (∀ i, measuredExchange e q t B (u i) (u (i+1))) →
+      ∀ n, ‖u n‖^2 ≤ K*r^n*‖u 0‖^2
+
+def axisTest (e : OrthonormalBasis ι ℝ E) (j : ι) (q : ι → ℝ) (t : ℝ) : Prop :=
+  ∀ w, axisInterior e q t w → |⟪e j,axisProduct t w (e j)⟫| ≤ 1
+
+theorem axis_step_eq (ht : 0 ≤ t) (A : E →ₗ[ℝ] E) (x : E) :
+    (t+2) • axisStep t A x = t • x + A x := by
+  change (t+2) • ((t+2)⁻¹ • (t • x + A x)) = _
+  rw [smul_inv_smul₀ (by linarith : t+2 ≠ 0)]
+
+theorem axis_step_solve (ht : 0 ≤ t) {A : E →ₗ[ℝ] E} {x y : E}
+    (h : (t+2) • y = t • x + A x) : axisStep t A x = y := by
+  change (t+2)⁻¹ • (t • x + A x) = _
+  rw [← h, inv_smul_smul₀ (by linarith : t+2 ≠ 0)]
+
+theorem axis_append (t : ℝ) (p w : List (E →ₗ[ℝ] E)) (x : E) :
+    axisProduct t (p ++ w) x = axisProduct t p (axisProduct t w x) := by
+  induction p with
+  | nil => rfl
+  | cons A p ih =>
+    simp only [List.cons_append, axisProduct, LinearMap.comp_apply, ih]
+
+theorem axis_admits_append (p w : List (E →ₗ[ℝ] E)) :
+    axisAdmits e q B (p ++ w) ↔ axisAdmits e q B p ∧ axisAdmits e q B w := by
+  simp only [axisAdmits,List.forall_mem_append]
+
+theorem axis_interior_append (p w : List (E →ₗ[ℝ] E)) :
+    axisInterior e q t (p ++ w) ↔ axisInterior e q t p ∧ axisInterior e q t w := by
+  simp only [axisInterior,List.forall_mem_append]
+
+theorem axis_word_of_trajectory (ht : 0 ≤ t) (u : ℕ → E)
+    (h : ∀ i, measuredExchange e q t B (u i) (u (i+1))) (n : ℕ) :
+    ∃ w, axisAdmits e q B w ∧ w.length = n ∧ axisProduct t w (u 0) = u n := by
+  induction n with
+  | zero => exact ⟨[],by simp [axisAdmits],rfl,rfl⟩
+  | succ n ih =>
+    obtain ⟨w,hw,hn,hx⟩ := ih
+    obtain ⟨A,ha,hb,he⟩ := h n
+    refine ⟨A :: w, ?_,by simp [hn],?_⟩
+    · simpa only [axisAdmits,List.forall_mem_cons] using
+        (show (axisWork A ∧ axisCost e q A ≤ B) ∧ axisAdmits e q B w from ⟨⟨ha,hb⟩,hw⟩)
+    · rw [axisProduct, LinearMap.comp_apply,hx]
+      exact axis_step_solve ht he
+
+theorem axis_trajectory_of_word (ht : 0 ≤ t) (hb : 0 ≤ B)
+    {w : List (E →ₗ[ℝ] E)} (hw : axisAdmits e q B w) (x : E) :
+    ∃ u : ℕ → E, (∀ i, measuredExchange e q t B (u i) (u (i+1))) ∧
+      u 0 = x ∧ u w.length = axisProduct t w x := by
+  induction w using List.reverseRecOn generalizing x with
+  | nil =>
+    let u : ℕ → E := fun i => (axisStep t (0 : E →ₗ[ℝ] E))^[i] x
+    refine ⟨u,?_,rfl,rfl⟩
+    intro i
+    refine ⟨0,fun _ => by simp,by simpa using hb,?_⟩
+    unfold u
+    rw [Function.iterate_succ_apply']
+    exact axis_step_eq ht _ _
+  | append_singleton w A ih =>
+    obtain ⟨hw',ha⟩ := (axis_admits_append _ _).mp hw
+    obtain ⟨ha',hb'⟩ := ha A (by simp)
+    obtain ⟨u,hu,hx,hn⟩ := ih hw' (axisStep t A x)
+    refine ⟨fun i => Nat.casesOn i x u,?_,rfl,?_⟩
+    · rintro (_|i)
+      · change measuredExchange e q t B x (u 0)
+        rw [hx]
+        exact ⟨A,ha',hb',axis_step_eq ht A x⟩
+      · exact hu i
+    · rw [List.length_append,List.length_singleton,axis_append]
+      exact hn
+
+/-- A finite list of strict costs admits one strict common cap. -/
+theorem axis_common_cap {w : List (E →ₗ[ℝ] E)} (ht : 0 ≤ t)
+    (hw : axisInterior e q t w) :
+    ∃ B, 0 ≤ B ∧ B < (2*t+2)^2 ∧ axisAdmits e q B w := by
+  induction w with
+  | nil => exact ⟨0,le_rfl,by positivity,by simp [axisAdmits]⟩
+  | cons A w ih =>
+    obtain ⟨ha,hc⟩ := hw A (by simp)
+    obtain ⟨B,hb,hb',hw'⟩ := ih (fun X hx => hw X (List.mem_cons_of_mem A hx))
+    refine ⟨max B (axisCost e q A), hb.trans (le_max_left _ _), max_lt hb' hc, ?_⟩
+    intro X hx
+    rcases List.mem_cons.mp hx with rfl | h
+    · exact ⟨ha,le_max_right _ _⟩
+    · exact ⟨(hw' X h).1,(hw' X h).2.trans (le_max_left _ _)⟩
+
+/-- An outer product, with the output vector first. -/
+def axisProbe (x y : E) (d : ℝ) : E →ₗ[ℝ] E where
+  toFun v := (d*⟪y,v⟫) • x
+  map_add' u v := by rw [inner_add_right,mul_add,add_smul]
+  map_smul' r u := by
+    rw [real_inner_smul_right,RingHom.id_apply,smul_smul,mul_left_comm]
+
+theorem axis_probe_apply (x y v : E) (d : ℝ) :
+    axisProbe x y d v = (d*⟪y,v⟫) • x := rfl
+
+theorem axis_reset (hj : q j = 1) {d : ℝ} (hd : 0 ≤ d)
+    (hd' : d < 2*t+2) :
+    axisInterior e q t [axisProbe (e j) (e j) (-d)] := by
+  classical
+  simp only [axisInterior,List.forall_mem_singleton]
+  constructor
+  · intro u
+    rw [axis_probe_apply,real_inner_smul_right,real_inner_comm (e j) u]
+    linarith only [sq_nonneg ‖u‖,mul_nonneg hd (sq_nonneg ⟪e j,u⟫)]
+  · unfold axisCost
+    rw [Finset.sum_eq_single j]
+    · rw [axis_probe_apply,real_inner_self_eq_norm_sq,norm_smul,e.orthonormal.norm_eq_one,
+        one_pow,mul_one,mul_one,Real.norm_eq_abs,sq_abs,neg_sq,hj,one_mul]
+      exact pow_lt_pow_left₀ hd' hd (by decide)
+    · intro i _ hi
+      simp [axis_probe_apply,e.orthonormal.inner_eq_zero hi.symm]
+    · simp
+
+/-- If the returning coefficient has magnitude a with d a = 2t+2,
+one of the two allowed extensions is nondecreasing on the axis. -/
+theorem reset_alternative (ht : 0 ≤ t) (S H : E →ₗ[ℝ] E) (z v : E)
+    {a : ℝ} (ha : |a| = 2*t+2) (he : H v = a • z) :
+    ‖S z‖ ≤ ‖S v‖ ∨ ‖S z‖ ≤ ‖S (axisStep t H v)‖ := by
+  have hh : (t+2) • S (axisStep t H v)-t • S v = a • S z := by
+    rw [← map_smul S,← map_smul S t,← map_sub,axis_step_eq ht,add_sub_cancel_left,he,map_smul]
+  have h := norm_sub_le ((t+2) • S (axisStep t H v)) (t • S v)
+  rw [hh,norm_smul,Real.norm_eq_abs,ha,norm_smul_of_nonneg (by linarith : 0 ≤ t+2),
+    norm_smul_of_nonneg ht] at h
+  by_contra! hn
+  linarith only [h,mul_le_mul_of_nonneg_left hn.1.le ht,
+    mul_lt_mul_of_pos_left hn.2 (show 0 < t+2 by linarith)]
+
+theorem reset_long (t : ℝ) {z : E} (hz : ‖z‖ = 1)
+    {w : List (E →ₗ[ℝ] E)} (hw : axisAdmits e q B w) (hn : 0 < w.length)
+    {H : E →ₗ[ℝ] E} (hH : axisAdmits e q B [H])
+    (he : ∀ S : E →ₗ[ℝ] E, ‖S z‖ ≤ ‖S (axisProduct t w z)‖ ∨
+      ‖S z‖ ≤ ‖S (axisStep t H (axisProduct t w z))‖) :
+    ∀ n : ℕ, ∃ p, axisAdmits e q B p ∧ n ≤ p.length ∧ 1 ≤ ‖axisProduct t p z‖ := by
+  intro n
+  induction n with
+  | zero =>
+    exact ⟨[],by simp [axisAdmits],le_rfl,by simp [axisProduct,hz]⟩
+  | succ n ih =>
+    obtain ⟨p,hp,hl,hv⟩ := ih
+    rcases he (axisProduct t p) with h|h
+    · refine ⟨p ++ w,(axis_admits_append _ _).mpr ⟨hp,hw⟩,
+        by rw [List.length_append]; omega, ?_⟩
+      rw [axis_append]
+      exact hv.trans h
+    · refine ⟨p ++ ([H] ++ w),(axis_admits_append _ _).mpr
+        ⟨hp,(axis_admits_append _ _).mpr ⟨hH,hw⟩⟩,
+        by simp only [List.length_append,List.length_singleton]; omega,?_⟩
+      rw [axis_append]
+      exact hv.trans h
+
+theorem reset_nondecay (ht : 0 ≤ t) (hb : 0 ≤ B) {z : E} (hz : ‖z‖ = 1)
+    (hs : ∀ n : ℕ, ∃ p, axisAdmits e q B p ∧ n ≤ p.length ∧ 1 ≤ ‖axisProduct t p z‖) :
+    ¬ axisDecay e q t B := by
+  rintro ⟨K,r,_,hr,hr',h⟩
+  have hlim := (tendsto_pow_atTop_nhds_zero_of_norm_lt_one
+    (show ‖r‖ < 1 by rw [Real.norm_eq_abs,abs_of_nonneg hr];exact hr')).const_mul K
+  rw [mul_zero] at hlim
+  obtain ⟨n,hn⟩ := eventually_atTop.1 (hlim.eventually (gt_mem_nhds (show (0 : ℝ) < 1 by norm_num)))
+  obtain ⟨p,hp,hl,hv⟩ := hs n
+  obtain ⟨u,hu,h0,hm⟩ := axis_trajectory_of_word ht hb hp z
+  have hle := h u hu p.length
+  rw [hm,h0,hz,one_pow,mul_one] at hle
+  exact (not_lt_of_ge ((one_le_pow₀ hv).trans hle)) (hn _ hl)
+
+theorem budget_flip_fails (e : OrthonormalBasis ι ℝ E)
+    (ht : 0 ≤ t) (hj : q j = 1) (hc : (2*t+2)^2 ≤ B) : ¬ axisDecay e q t B := by
+  rintro ⟨K,r,_,hr,hr',hd⟩
+  obtain ⟨u,hu,hunit⟩ := switch_dimensional_flip ht hc hj e
+  have hlim := (tendsto_pow_atTop_nhds_zero_of_norm_lt_one
+    (show ‖r‖ < 1 by rw [Real.norm_eq_abs,abs_of_nonneg hr];exact hr')).const_mul K
+  rw [mul_zero] at hlim
+  obtain ⟨n,hn⟩ := (hlim.eventually (gt_mem_nhds (show (0 : ℝ) < 1 by norm_num))).exists
+  have he := hd u hu n
+  rw [hunit,hunit,one_pow,mul_one] at he
+  exact (not_lt.mpr he) hn
+
+theorem axis_return_alternative (ht : 0 ≤ t)
+    (S : E →ₗ[ℝ] E) (z v : E) {d : ℝ} (hd : 0 ≤ d)
+    (he : d*|⟪z,v⟫| = 2*t+2) :
+    ‖S z‖ ≤ ‖S v‖ ∨ ‖S z‖ ≤ ‖S (axisStep t (axisProbe z z (-d)) v)‖ := by
+  apply reset_alternative ht S _ z v (a:= -d*⟪z,v⟫)
+  · rwa [abs_mul,abs_neg,abs_of_nonneg hd]
+  exact axis_probe_apply _ _ _ _
+
+theorem axis_long_words (ht : 0 ≤ t) (hj : q j = 1)
+    {w : List (E →ₗ[ℝ] E)} (hw : axisInterior e q t w)
+    (hgain : 1 < |⟪e j,axisProduct t w (e j)⟫|) :
+    ∃ B, 0 ≤ B ∧ B < (2*t+2)^2 ∧
+      ∀ n : ℕ, ∃ p, axisAdmits e q B p ∧ n ≤ p.length ∧ 1 ≤ ‖axisProduct t p (e j)‖ := by
+  have hn : 0 < w.length := by
+    cases w with
+    | nil =>
+      simp [axisProduct,e.orthonormal.norm_eq_one] at hgain
+    | cons => simp
+  let a := |⟪e j,axisProduct t w (e j)⟫|
+  have ha : 1 < a := hgain
+  have ha' : 0 < a := by linarith
+  let d := (2*t+2)/a
+  have hd : 0 ≤ d := by unfold d; positivity
+  have he : d*a = 2*t+2 := div_mul_cancel₀ _ ha'.ne'
+  have hd' : d < 2*t+2 := by
+    apply (div_lt_iff₀ ha').mpr
+    nlinarith only [ha,ht]
+  let A := axisProbe (e j) (e j) (-d)
+  have had : axisInterior e q t [A] := axis_reset hj hd hd'
+  obtain ⟨b,hb,hc,hs⟩ := axis_common_cap ht ((axis_interior_append [A] w).mpr ⟨had,hw⟩)
+  refine ⟨b,hb,hc,?_⟩
+  obtain ⟨hA,hW⟩ := (axis_admits_append _ _).mp hs
+  exact reset_long t (e.orthonormal.norm_eq_one j) hW hn hA
+    (fun S => axis_return_alternative ht S _ _ hd he)
+
+theorem axis_test_of_decay (ht : 0 ≤ t) (hj : q j = 1)
+    (hdec : ∀ B, 0 ≤ B → B < (2*t+2)^2 → axisDecay e q t B) : axisTest e j q t := by
+  intro w hw
+  by_contra! hg
+  obtain ⟨b,hb,hc,hs⟩ := axis_long_words ht hj hw hg
+  exact reset_nondecay ht hb (e.orthonormal.norm_eq_one j) hs (hdec b hb hc)
+
+end PriceWords
+
+/-! ## Recovery of operator bounds from scalar observations -/
+
+section PriceProbes
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+theorem axis_probe_work {x y : E} (hx : ‖x‖ = 1) (hy : ‖y‖ = 1)
+    {d : ℝ} (hd : 0 ≤ d) (hd' : d ≤ 1) : axisWork (axisProbe x y d) := by
+  intro v
+  have h₁ : |⟪y,v⟫| ≤ ‖v‖ := by simpa [hy] using abs_real_inner_le_norm y v
+  have h₂ : |⟪v,x⟫| ≤ ‖v‖ := by simpa [hx] using abs_real_inner_le_norm v x
+  rw [axis_probe_apply,real_inner_smul_right]
+  refine (le_abs_self _).trans ?_
+  rw [abs_mul,abs_mul,abs_of_nonneg hd,sq]
+  exact mul_le_mul (by simpa using mul_le_mul hd' h₁ (abs_nonneg _) zero_le_one)
+    h₂ (abs_nonneg _) (norm_nonneg _)
+
+theorem axis_input_probe (e : OrthonormalBasis ι ℝ E) (hj : q j = 1)
+    (ht : 0 ≤ t) {x : E} (hx : ‖x‖ = 1) :
+    axisInterior e q t [axisProbe x (e j) 1] := by
+  classical
+  simp only [axisInterior,List.forall_mem_singleton]
+  refine ⟨axis_probe_work hx (e.orthonormal.norm_eq_one j) zero_le_one le_rfl,?_⟩
+  unfold axisCost
+  rw [Finset.sum_eq_single j]
+  · rw [axis_probe_apply,real_inner_self_eq_norm_sq,e.orthonormal.norm_eq_one]
+    simp only [hj,one_pow,one_mul,one_smul,hx]
+    nlinarith
+  · intro i _ hi
+    simp [axis_probe_apply,e.orthonormal.inner_eq_zero hi.symm]
+  · simp
+
+theorem axis_output_probe (e : OrthonormalBasis ι ℝ E) (j : ι)
+    (ht : 0 ≤ t) {x : E} (hx : ‖x‖ = 1)
+    {d : ℝ} (hd : 0 ≤ d) (hd' : d ≤ 1) (hq : ∀ i, q i * d^2 ≤ 1) :
+    axisInterior e q t [axisProbe (e j) x d] := by
+  simp only [axisInterior,List.forall_mem_singleton]
+  refine ⟨axis_probe_work (e.orthonormal.norm_eq_one j) hx hd hd',?_⟩
+  calc
+    axisCost e q (axisProbe (e j) x d) ≤ ∑ i, ⟪x,e i⟫^2 := by
+      refine Finset.sum_le_sum fun i _ => ?_
+      rw [axis_probe_apply,norm_smul,e.orthonormal.norm_eq_one,mul_one,
+        Real.norm_eq_abs,sq_abs,mul_pow,← mul_assoc]
+      exact mul_le_of_le_one_left (sq_nonneg _) (hq i)
+    _ < (2*t+2)^2 := by rw [e.sum_sq_inner_left,hx]; nlinarith
+
+theorem axis_normal_form {v : E} (hv : v ≠ 0) :
+    ∃ x : E, ‖x‖ = 1 ∧ v = ‖v‖ • x := by
+  refine ⟨‖v‖⁻¹ • v,?_,(smul_inv_smul₀ (norm_ne_zero_iff.mpr hv) v).symm⟩
+  rw [norm_smul_of_nonneg (by positivity : 0 ≤ ‖v‖⁻¹),inv_mul_cancel₀ (norm_ne_zero_iff.mpr hv)]
+
+theorem axis_observation_bound (ht : 0 ≤ t) (htest : axisTest e j q t)
+    {d : ℝ} (hd : 0 < d) (hd' : d ≤ 1) (hq : ∀ i, q i*d^2 ≤ 1)
+    {p : List (E →ₗ[ℝ] E)} (hp : axisInterior e q t p) :
+    ‖axisProduct t p (e j)‖ ≤ (2*t+2)/d := by
+  let v := axisProduct t p (e j)
+  by_cases hv : v = 0
+  · change ‖v‖ ≤ _
+    rw [hv,norm_zero]
+    positivity
+  obtain ⟨x,hx,hv'⟩ := axis_normal_form hv
+  let A := axisProbe (e j) x d
+  have ha := axis_output_probe e j ht hx hd.le hd' hq
+  have h : |⟪e j,axisStep t A v⟫| ≤ 1 := htest ([A] ++ p) ((axis_interior_append _ _).mpr ⟨ha,hp⟩)
+  have h' : |⟪e j,v⟫| ≤ 1 := htest p hp
+  have hvx : ⟪x,v⟫ = ‖v‖ := by
+    calc
+      _ = ⟪x,‖v‖ • x⟫ := by rw [← hv']
+      _ = _ := by rw [real_inner_smul_right,real_inner_self_eq_norm_sq,hx,one_pow,mul_one]
+  have hvA : ⟪e j,A v⟫ = d * ‖v‖ := by
+    rw [show A v = (d*⟪x,v⟫) • e j from rfl,real_inner_smul_right,
+      real_inner_self_eq_norm_sq,e.orthonormal.norm_eq_one,hvx,one_pow,mul_one]
+  have he := congrArg (fun u => ⟪e j,u⟫) (axis_step_eq ht A v)
+  rw [inner_add_right,real_inner_smul_right,real_inner_smul_right,hvA] at he
+  apply (le_div_iff₀ hd).mpr
+  change ‖v‖ * d ≤ _
+  linarith only [he,mul_le_mul_of_nonneg_left (abs_le.mp h).2
+    (by linarith : 0 ≤ t+2),mul_le_mul_of_nonneg_left (abs_le.mp h').1 ht]
+
+/-- Testing the first and last factors turns a bound on one scalar
+coefficient into a uniform Euclidean bound on every interior product. -/
+theorem axis_product_bound (ht : 0 ≤ t) (hj : q j = 1) (htest : axisTest e j q t)
+    {d : ℝ} (hd : 0 < d) (hd' : d ≤ 1) (hq : ∀ i, q i*d^2 ≤ 1)
+    {p : List (E →ₗ[ℝ] E)} (hp : axisInterior e q t p) (v : E) :
+    ‖axisProduct t p v‖ ≤ (2*t+2)^2/d * ‖v‖ := by
+  by_cases hv : v = 0
+  · simp [hv]
+  obtain ⟨x,hx,hv'⟩ := axis_normal_form hv
+  let A := axisProbe x (e j) 1
+  let S := axisProduct t p
+  have ha := axis_input_probe e hj ht hx
+  have h : ‖S (axisStep t A (e j))‖ ≤ (2*t+2)/d := by
+    have hh := axis_observation_bound ht htest hd hd' hq ((axis_interior_append p [A]).mpr ⟨hp,ha⟩)
+    rw [axis_append] at hh
+    exact hh
+  have h' : ‖S (e j)‖ ≤ (2*t+2)/d := axis_observation_bound ht htest hd hd' hq hp
+  have he : (t+2) • S (axisStep t A (e j)) - t • S (e j) = S x := by
+    rw [← map_smul S (t+2),← map_smul S t,← map_sub,axis_step_eq ht,add_sub_cancel_left]
+    simp [A,axis_probe_apply,e.orthonormal.norm_eq_one]
+  have hz := norm_sub_le ((t+2) • S (axisStep t A (e j))) (t • S (e j))
+  rw [he,norm_smul_of_nonneg (by linarith : 0 ≤ t+2),norm_smul_of_nonneg ht] at hz
+  have hx' : ‖S x‖ ≤ (2*t+2)^2/d := by
+    refine hz.trans ((add_le_add (mul_le_mul_of_nonneg_left h (by linarith))
+      (mul_le_mul_of_nonneg_left h' ht)).trans ?_)
+    exact le_of_eq (by ring)
+  calc
+    _ = ‖S (‖v‖ • x)‖ := by rw [← hv']
+    _ ≤ _ := by
+      rw [map_smul,norm_smul_of_nonneg (norm_nonneg v),mul_comm]
+      exact mul_le_mul_of_nonneg_right hx' (norm_nonneg _)
+
+theorem axis_probe_scale (hq : ∀ i, 0 ≤ q i) :
+    let d := (Real.sqrt (1 + ∑ i, q i))⁻¹
+    0 < d ∧ d ≤ 1 ∧ ∀ i, q i*d^2 ≤ 1 := by
+  let Q := 1 + ∑ i, q i
+  have hQ : 1 ≤ Q := le_add_of_nonneg_right (Finset.sum_nonneg fun i _ => hq i)
+  have hQ' : 0 < Q := zero_lt_one.trans_le hQ
+  let d := (Real.sqrt Q)⁻¹
+  have hd : 0 < d := by unfold d; positivity
+  have hd' : d ≤ 1 := inv_le_one_of_one_le₀ (Real.one_le_sqrt.mpr hQ)
+  have hi : ∀ i, q i*d^2 ≤ 1 := by
+    intro i
+    unfold d
+    rw [inv_pow,Real.sq_sqrt hQ'.le,← div_eq_mul_inv,div_le_iff₀ hQ',one_mul]
+    exact (Finset.single_le_sum (f := q) (fun i _ => hq i)
+      (Finset.mem_univ i)).trans (le_add_of_nonneg_left zero_le_one)
+  exact ⟨hd,hd',hi⟩
+
+end PriceProbes
+
+/-! ## Exponential decay below the open budget -/
+
+section PriceMargin
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+/-- A positive amount of room in the budget permits the same extrapolation
+away from the identity for every letter. -/
+def axisMargin (q : ι → ℝ) (t B : ℝ) : ℝ :=
+  ((2*t+2)^2-B)/(4*((2*t+2)^2+∑ i, q i))
+
+def axisExtrapolate (s : ℝ) (A : E →ₗ[ℝ] E) : E →ₗ[ℝ] E :=
+  (1-s)⁻¹ • (A - s • LinearMap.id)
+
+theorem axis_margin_estimate (ht : 0 ≤ t) (hb : 0 ≤ B) (hc : B < (2*t+2)^2)
+    (hq : ∀ i, 0 ≤ q i) :
+    let s := axisMargin q t B
+    0 < s ∧ s < 1 ∧
+      (1+s)*B + s*(1+s)*(∑ i, q i) < (1-s)^2*(2*t+2)^2 := by
+  let Q := ∑ i, q i
+  have hQ : 0 ≤ Q := Finset.sum_nonneg (fun i _ => hq i)
+  let D := (2*t+2)^2
+  have hD : 0 < D := hb.trans_lt hc
+  let s := axisMargin q t B
+  have hs : 0 < s := div_pos (sub_pos.mpr hc) (by change 0 < 4*(D+Q); positivity)
+  have he : s*(4*(D+Q)) = D-B := div_mul_cancel₀ _ (by positivity : 4*(D+Q) ≠ 0)
+  have hs' : s < 1 := by
+    apply (div_lt_iff₀ (show 0 < 4*(D+Q) by positivity)).mpr
+    change D-B < 1*(4*(D+Q))
+    linarith only [hD,hb,hQ]
+  refine ⟨hs,hs',?_⟩
+  change (1+s)*B + s*(1+s)*Q < (1-s)^2*D
+  have hc' : B < D := hc
+  linarith only [he,mul_pos hs (sub_pos.mpr hc'),mul_pos hs hD,
+    mul_nonneg (sq_nonneg s) hD.le, mul_nonneg (mul_nonneg hs.le (sub_nonneg.mpr hs'.le)) hQ,
+    mul_nonneg hs.le hQ]
+
+theorem axis_extrapolate_eq {s : ℝ} (hs : s < 1) (A : E →ₗ[ℝ] E) (v : E) :
+    (1-s) • axisExtrapolate s A v = A v - s • v := by
+  change (1-s) • ((1-s)⁻¹ • (A v - s • v)) = _
+  rw [smul_inv_smul₀ (sub_pos.mpr hs).ne']
+
+theorem axis_extrapolate_work {s : ℝ} (hs : s < 1) {A : E →ₗ[ℝ] E}
+    (ha : axisWork A) : axisWork (axisExtrapolate s A) := by
+  intro u
+  apply le_of_mul_le_mul_left _ (sub_pos.mpr hs)
+  rw [← real_inner_smul_right,axis_extrapolate_eq hs,inner_sub_right,
+    real_inner_smul_right,real_inner_self_eq_norm_sq]
+  linarith only [ha u]
+
+theorem axis_extrapolate_cost {s : ℝ} (hs : 0 ≤ s) (hs' : s < 1)
+    (hq : ∀ i, 0 ≤ q i) (A : E →ₗ[ℝ] E) :
+    (1-s)^2*axisCost e q (axisExtrapolate s A) ≤
+      (1+s)*axisCost e q A + s*(1+s)*(∑ i, q i) := by
+  unfold axisCost
+  simp only [Finset.mul_sum,← Finset.sum_add_distrib]
+  apply Finset.sum_le_sum
+  intro i _
+  have hh := norm_sub_le (A (e i)) (s • e i)
+  rw [norm_smul_of_nonneg hs,e.orthonormal.norm_eq_one,mul_one] at hh
+  have he : (1-s)^2 * ‖axisExtrapolate s A (e i)‖^2 ≤ (1+s)*‖A (e i)‖^2 + s*(1+s) := by
+    rw [← mul_pow,← norm_smul_of_nonneg (sub_nonneg.mpr hs'.le),axis_extrapolate_eq hs']
+    exact (pow_le_pow_left₀ (norm_nonneg _) hh 2).trans (by
+      linarith only [mul_nonneg hs (sq_nonneg (‖A (e i)‖-1))])
+  linarith only [mul_le_mul_of_nonneg_left he (hq i)]
+
+theorem axis_extrapolate_interior (ht : 0 ≤ t) (hb : 0 ≤ B)
+    (hc : B < (2*t+2)^2) (hq : ∀ i, 0 ≤ q i)
+    {A : E →ₗ[ℝ] E} (ha : axisWork A) (hcA : axisCost e q A ≤ B) :
+    axisInterior e q t [axisExtrapolate (axisMargin q t B) A] := by
+  obtain ⟨hs,hs',hm⟩ := axis_margin_estimate ht hb hc hq
+  simp only [axisInterior,List.forall_mem_singleton]
+  refine ⟨axis_extrapolate_work hs' ha, ?_⟩
+  apply lt_of_mul_lt_mul_left _ (sq_nonneg (1-axisMargin q t B))
+  refine (axis_extrapolate_cost hs.le hs' hq A).trans_lt (?_ : _ < _)
+  exact (add_le_add (mul_le_mul_of_nonneg_left hcA (by linarith : 0 ≤ 1+axisMargin q t B)) le_rfl).trans_lt hm
+
+theorem axis_step_mix (ht : 0 ≤ t) {s : ℝ} (hs : s < 1) (A : E →ₗ[ℝ] E) (v : E) :
+    axisStep t A v =
+      (1-s) • axisStep t (axisExtrapolate s A) v + (s*((t+1)/(t+2))) • v := by
+  apply axis_step_solve ht
+  rw [smul_add,smul_comm (t+2) (1-s),axis_step_eq ht,smul_add,axis_extrapolate_eq hs,
+    smul_smul,smul_smul]
+  rw [show (t+2)*(s*((t+1)/(t+2))) = s*(t+1) by field_simp]
+  module
+
+/-- Contraction at a strict budget from a uniform bound on the open cap.
+The outer word p is arbitrary and contributes no length to the exponent. -/
+theorem axis_product_decay (ht : 0 ≤ t) (hb : 0 ≤ B)
+    (hc : B < (2*t+2)^2) (hq : ∀ i, 0 ≤ q i)
+    {K : ℝ} (hbound : ∀ w, axisInterior e q t w → ∀ v, ‖axisProduct t w v‖ ≤ K * ‖v‖)
+    {w : List (E →ₗ[ℝ] E)} (hw : axisAdmits e q B w) (v : E)
+    {p : List (E →ₗ[ℝ] E)} (hp : axisInterior e q t p) :
+    ‖axisProduct t p (axisProduct t w v)‖ ≤
+      K*(1-axisMargin q t B/(t+2))^w.length * ‖v‖ := by
+  let s := axisMargin q t B
+  obtain ⟨hs,hs',_⟩ := axis_margin_estimate ht hb hc hq
+  induction w generalizing p with
+  | nil => simpa only [List.length_nil,pow_zero,mul_one,axisProduct,LinearMap.id_apply] using hbound p hp v
+  | cons A w ih =>
+    obtain ⟨hA,hcost⟩ := hw A (by simp)
+    have hw' : axisAdmits e q B w := fun C h => hw C (List.mem_cons_of_mem _ h)
+    have hn := axis_extrapolate_interior ht hb hc hq hA hcost
+    have hi := ih hw' ((axis_interior_append p _).mpr ⟨hp,hn⟩)
+    rw [axis_append] at hi
+    have hj := ih hw' hp
+    rw [axisProduct,LinearMap.comp_apply,axis_step_mix ht hs',map_add,map_smul,map_smul,
+      List.length_cons,pow_succ]
+    refine (norm_add_le _ _).trans ?_
+    rw [norm_smul_of_nonneg (sub_nonneg.mpr hs'.le),norm_smul_of_nonneg (by positivity :
+      0 ≤ axisMargin q t B*((t+1)/(t+2)))]
+    refine (add_le_add (mul_le_mul_of_nonneg_left hi (sub_nonneg.mpr hs'.le))
+      (mul_le_mul_of_nonneg_left hj (by positivity : 0 ≤ axisMargin q t B*((t+1)/(t+2))))).trans ?_
+    apply le_of_eq
+    have he : 1-s/(t+2) = (1-s) + s*((t+1)/(t+2)) := by field_simp; ring
+    change (1-s)*(K*(1-s/(t+2))^w.length*‖v‖) +
+      s*((t+1)/(t+2))*(K*(1-s/(t+2))^w.length*‖v‖) =
+      K*((1-s/(t+2))^w.length * (1-s/(t+2))) * ‖v‖
+    rw [he]
+    ring
+
+theorem axis_decay_of_test (ht : 0 ≤ t) (hj : q j = 1) (hq : ∀ i, 0 ≤ q i)
+    (htest : axisTest e j q t) (hb : 0 ≤ B) (hc : B < (2*t+2)^2) :
+    axisDecay e q t B := by
+  let d := (Real.sqrt (1 + ∑ i, q i))⁻¹
+  obtain ⟨hd,hd',hi⟩ := axis_probe_scale hq
+  let K := (2*t+2)^2/d
+  let r := 1-axisMargin q t B/(t+2)
+  obtain ⟨hs,hs',_⟩ := axis_margin_estimate ht hb hc hq
+  have hr : 0 ≤ r := sub_nonneg.mpr (by
+    apply (div_le_iff₀ (by linarith : 0 < t+2)).mpr
+    linarith)
+  have hr' : r < 1 := sub_lt_self _ (by positivity)
+  refine ⟨K^2,r^2,by unfold K; positivity,sq_nonneg _,by nlinarith,?_⟩
+  intro u hu n
+  obtain ⟨w,hw,hn,hm⟩ := axis_word_of_trajectory ht u hu n
+  have hp : axisInterior e q t [] := by simp [axisInterior]
+  have hx := axis_product_decay ht hb hc hq
+    (fun _ hz => axis_product_bound ht hj htest hd hd' hi hz) hw (u 0) hp
+  rw [hn,hm] at hx
+  have hy := pow_le_pow_left₀ (norm_nonneg (u n)) (show ‖u n‖ ≤ K*r^n*‖u 0‖ from hx) 2
+  rw [mul_pow,mul_pow,← pow_mul,Nat.mul_comm n 2,pow_mul] at hy
+  exact hy
+
+/-- Exactly one scalar coefficient of every finite product decides whether
+the critical budget is preserved. The decay constants may depend on B. -/
+theorem axis_cutoff_iff (ht : 0 ≤ t) (hj : q j = 1) (hq : ∀ i, 0 ≤ q i) :
+    (∀ B, 0 ≤ B → (axisDecay e q t B ↔ B < (2*t+2)^2)) ↔ axisTest e j q t := by
+  constructor
+  · intro h
+    exact axis_test_of_decay ht hj fun B hb hc => (h B hb).mpr hc
+  · intro h B hb
+    refine ⟨?_,axis_decay_of_test ht hj hq h hb⟩
+    intro hdec
+    exact lt_of_not_ge fun hc => budget_flip_fails e ht hj hc hdec
+
+end PriceMargin
+
+/-! ## A variational formula for the least transverse weight -/
+
+section PricePrices
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+open scoped Classical
+
+variable {w : ι → ℝ} {g : ℝ}
+
+/-- Only the transverse prices change. Their relative sizes are fixed. -/
+def axisRates (j : ι) (w : ι → ℝ) (g : ℝ) : ι → ℝ :=
+  fun i => if i = j then 1 else g * w i
+
+def axisTail (e : OrthonormalBasis ι ℝ E) (j : ι) (w : ι → ℝ) (A : E →ₗ[ℝ] E) : ℝ :=
+  ∑ i ∈ Finset.univ.erase j, w i * ‖A (e i)‖^2
+
+def axisRatio (e : OrthonormalBasis ι ℝ E) (j : ι) (w : ι → ℝ) (t : ℝ)
+    (A : E →ₗ[ℝ] E) : ℝ :=
+  ((2*t+2)^2-‖A (e j)‖^2)/axisTail e j w A
+
+/-- The ratio is only evaluated for positive denominators. -/
+def axisPrices (e : OrthonormalBasis ι ℝ E) (j : ι) (w : ι → ℝ) (t : ℝ)
+    (p : List (E →ₗ[ℝ] E)) : Set ℝ :=
+  axisRatio e j w t '' {A | A ∈ p ∧ 0 < axisTail e j w A}
+
+/-- A word qualifies without reference to a candidate critical price. -/
+def axisExcursion (e : OrthonormalBasis ι ℝ E) (j : ι) (t : ℝ)
+    (p : List (E →ₗ[ℝ] E)) : Prop :=
+  (∀ A ∈ p, axisWork A ∧ ‖A (e j)‖^2 < (2*t+2)^2) ∧
+    1 < |⟪e j,axisProduct t p (e j)⟫|
+
+def axisSamples (e : OrthonormalBasis ι ℝ E) (j : ι) (w : ι → ℝ) (t : ℝ) : Set ℝ :=
+  {r | r = 1 ∨ ∃ p, axisExcursion e j t p ∧ IsLeast (axisPrices e j w t p) r}
+
+/-- The maximum of one and the supremum of the finite-word minima. -/
+def criticalWeight (e : OrthonormalBasis ι ℝ E) (j : ι) (w : ι → ℝ) (t : ℝ) : ℝ :=
+  sSup (axisSamples e j w t)
+
+omit [Fintype ι] in
+theorem axis_rate_axis (j : ι) (w : ι → ℝ) (g : ℝ) : axisRates j w g j = 1 := by
+  simp [axisRates]
+
+omit [Fintype ι] in
+theorem axis_rate_floor (hw : ∀ i, i ≠ j → 1 ≤ w i) (hg : 1 ≤ g)
+    (i : ι) (hi : i ≠ j) : g ≤ axisRates j w g i := by
+  rw [axisRates,ite_eq_right hi]
+  exact le_mul_of_one_le_right (zero_le_one.trans hg) (hw i hi)
+
+omit [Fintype ι] in
+theorem axis_rate_nonneg (hw : ∀ i, i ≠ j → 1 ≤ w i) (hg : 1 ≤ g)
+    (i : ι) : 0 ≤ axisRates j w g i := by
+  by_cases h : i = j
+  · rw [h,axis_rate_axis]; norm_num
+  exact (zero_le_one.trans hg).trans (axis_rate_floor hw hg i h)
+
+theorem axis_tail_nonneg (e : OrthonormalBasis ι ℝ E) (hw : ∀ i, i ≠ j → 1 ≤ w i)
+    (A : E →ₗ[ℝ] E) : 0 ≤ axisTail e j w A :=
+  Finset.sum_nonneg fun i hi => mul_nonneg (zero_le_one.trans (hw i (Finset.mem_erase.mp hi).1))
+    (sq_nonneg _)
+
+theorem axis_cost_split (e : OrthonormalBasis ι ℝ E) (j : ι) (w : ι → ℝ)
+    (g : ℝ) (A : E →ₗ[ℝ] E) :
+    axisCost e (axisRates j w g) A = ‖A (e j)‖^2 + g*axisTail e j w A := by
+  unfold axisCost axisTail
+  rw [← Finset.add_sum_erase _ _ (Finset.mem_univ j),axis_rate_axis,one_mul,Finset.mul_sum]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [axisRates,ite_eq_right (Finset.mem_erase.mp hi).1,mul_assoc]
+
+theorem axis_ratio_iff {A : E →ₗ[ℝ] E} (h : 0 < axisTail e j w A) :
+    g < axisRatio e j w t A ↔ axisCost e (axisRates j w g) A < (2*t+2)^2 := by
+  rw [axisRatio,lt_div_iff₀ h,axis_cost_split]
+  constructor <;> intro hh <;> linarith
+
+theorem axis_high_test [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (ht : 0 ≤ t) (hw : ∀ i, i ≠ j → 1 ≤ w i) :
+    axisTest e j (axisRates j w (((t+2)*(2*t+1))^2)) t := by
+  have h : 1 ≤ ((t+2)*(2*t+1))^2 := one_le_pow₀ (by nlinarith)
+  refine axis_test_of_decay ht (axis_rate_axis _ _ _) ?_
+  intro B hb hc
+  exact (switch_dimensional_iff e hn ht hb le_rfl (axis_rate_axis _ _ _)
+    (axis_rate_floor hw h)).mpr hc
+
+/-- A scalar test on a single word reduces to comparisons of real numbers. -/
+theorem axis_word_prices (hw : ∀ i, i ≠ j → 1 ≤ w i)
+    {p : List (E →ₗ[ℝ] E)} (hp : ∀ A ∈ p, axisWork A ∧ ‖A (e j)‖^2 < (2*t+2)^2) (g : ℝ) :
+    axisInterior e (axisRates j w g) t p ↔ ∀ r ∈ axisPrices e j w t p, g < r := by
+  constructor
+  · rintro h _ ⟨A,⟨ha,hd⟩,rfl⟩
+    exact (axis_ratio_iff hd).mpr (h A ha).2
+  · intro h A ha
+    obtain ⟨hwork,hcap⟩ := hp A ha
+    refine ⟨hwork,?_⟩
+    rcases (axis_tail_nonneg e hw A).eq_or_lt with hz|hd
+    · rwa [axis_cost_split,← hz,mul_zero,add_zero]
+    exact (axis_ratio_iff hd).mp (h _ ⟨A,⟨ha,hd⟩,rfl⟩)
+
+theorem axis_excursion_prices (hw : ∀ i, i ≠ j → 1 ≤ w i)
+    {p : List (E →ₗ[ℝ] E)} (hp : axisExcursion e j t p) (g : ℝ) :
+    axisInterior e (axisRates j w g) t p ↔ ∀ r ∈ axisPrices e j w t p, g < r :=
+  axis_word_prices hw hp.1 g
+
+theorem axis_price_minimum [FiniteDimensional ℝ E] (hn : 2 ≤ finrank ℝ E)
+    (ht : 0 ≤ t) (hw : ∀ i, i ≠ j → 1 ≤ w i)
+    {p : List (E →ₗ[ℝ] E)} (hp : axisExcursion e j t p) :
+    ∃ r, IsLeast (axisPrices e j w t p) r := by
+  let S := axisPrices e j w t p
+  have hs : S.Finite := (p.finite_toSet.sep fun A => 0 < axisTail e j w A).image _
+  have hne : S.Nonempty := by
+    by_contra hn'
+    have hall := (axis_excursion_prices hw hp (((t+2)*(2*t+1))^2)).mpr
+      (fun r hr => False.elim (hn' ⟨r,hr⟩))
+    exact not_lt_of_ge (axis_high_test e hn ht hw p hall) hp.2
+  have hf : hs.toFinset.Nonempty := by
+    obtain ⟨a,ha⟩ := hne
+    exact ⟨a,hs.mem_toFinset.mpr ha⟩
+  refine ⟨hs.toFinset.min' hf,hs.mem_toFinset.mp (Finset.min'_mem _ hf),?_⟩
+  intro a ha
+  exact Finset.min'_le _ _ (hs.mem_toFinset.mpr ha)
+
+theorem axis_sample_upper (hw : ∀ i, i ≠ j → 1 ≤ w i) (hg : 1 ≤ g)
+    (h : axisTest e j (axisRates j w g) t) :
+    ∀ r ∈ axisSamples e j w t, r ≤ g := by
+  rintro _ (rfl|⟨p,hp,hr⟩)
+  · exact hg
+  by_contra! hlt
+  have hi := (axis_excursion_prices hw hp g).mpr (fun _ hy => hlt.trans_le (hr.2 hy))
+  exact not_lt_of_ge (h p hi) hp.2
+
+theorem axis_samples_bounded [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (ht : 0 ≤ t) (hw : ∀ i, i ≠ j → 1 ≤ w i) :
+    BddAbove (axisSamples e j w t) :=
+  ⟨((t+2)*(2*t+1))^2,axis_sample_upper hw (one_le_pow₀ (by nlinarith)) (axis_high_test e hn ht hw)⟩
+
+theorem axis_test_iff_weight [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (ht : 0 ≤ t) (hw : ∀ i, i ≠ j → 1 ≤ w i)
+    (hg : 1 ≤ g) :
+    axisTest e j (axisRates j w g) t ↔ criticalWeight e j w t ≤ g := by
+  constructor
+  · intro h
+    exact csSup_le ⟨1,Or.inl rfl⟩ (axis_sample_upper hw hg h)
+  intro h p hp
+  by_contra! hc
+  have he : axisExcursion e j t p := by
+    refine ⟨?_,hc⟩
+    intro A ha
+    obtain ⟨h₁,h₂⟩ := hp A ha
+    rw [axis_cost_split] at h₂
+    exact ⟨h₁,lt_of_le_of_lt (le_add_of_nonneg_right
+      (mul_nonneg (zero_le_one.trans hg) (axis_tail_nonneg e hw A))) h₂⟩
+  obtain ⟨r,hr⟩ := axis_price_minimum hn ht hw he
+  have hg' := (axis_excursion_prices hw he g).mp hp r hr.1
+  have hle : r ≤ criticalWeight e j w t :=
+    le_csSup (axis_samples_bounded e hn ht hw) (Or.inr ⟨p,he,hr⟩)
+  exact not_lt_of_ge (hle.trans h) hg'
+
+/-- The supremum over finite excursions is necessary and sufficient,
+including equality, for preserving the full sign-reversal budget. -/
+theorem critical_weight_iff [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (ht : 0 ≤ t) (hw : ∀ i, i ≠ j → 1 ≤ w i)
+    (hg : 1 ≤ g) :
+    (∀ B, 0 ≤ B → (axisDecay e (axisRates j w g) t B ↔ B < (2*t+2)^2)) ↔
+      criticalWeight e j w t ≤ g :=
+  (axis_cutoff_iff ht (axis_rate_axis j w g) (axis_rate_nonneg hw hg)).trans
+    (axis_test_iff_weight e hn ht hw hg)
+
+theorem critical_weight_least [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (ht : 0 ≤ t) (hw : ∀ i, i ≠ j → 1 ≤ w i) :
+    IsLeast {g : ℝ | 1 ≤ g ∧
+      ∀ B, 0 ≤ B → (axisDecay e (axisRates j w g) t B ↔ B < (2*t+2)^2)}
+      (criticalWeight e j w t) := by
+  have h : 1 ≤ criticalWeight e j w t :=
+    le_csSup (axis_samples_bounded e hn ht hw) (Or.inl rfl)
+  refine ⟨⟨h,(critical_weight_iff e hn ht hw h).mpr le_rfl⟩,?_⟩
+  intro a ha
+  exact (critical_weight_iff e hn ht hw ha.1).mp ha.2
+
+end PricePrices
+
+/-! ## Finite horizons and passage to the closed budget -/
+
+section PriceHorizon
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+variable {w : ι → ℝ} {g : ℝ}
+
+def axisHorizon (e : OrthonormalBasis ι ℝ E) (j : ι) (w : ι → ℝ) (t : ℝ)
+    (n : ℕ) : Set ℝ :=
+  {r | r = 1 ∨ ∃ p, p.length ≤ n ∧ axisExcursion e j t p ∧ IsLeast (axisPrices e j w t p) r}
+
+theorem axis_horizon_subset (e : OrthonormalBasis ι ℝ E) (j : ι)
+    (w : ι → ℝ) (t : ℝ) (n : ℕ) :
+    axisHorizon e j w t n ⊆ axisSamples e j w t := by
+  rintro r (hr|⟨p,_,hp,hc⟩)
+  · exact Or.inl hr
+  · exact Or.inr ⟨p,hp,hc⟩
+
+theorem axis_horizon_mono [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (ht : 0 ≤ t) (hw : ∀ i, i ≠ j → 1 ≤ w i) :
+    Monotone (fun n => sSup (axisHorizon e j w t n)) := by
+  intro m n hmn
+  refine csSup_le ⟨1,Or.inl rfl⟩ ?_
+  intro r hr
+  apply le_csSup ((axis_samples_bounded e hn ht hw).mono (axis_horizon_subset e j w t n))
+  rcases hr with h|⟨p,hp,he,hl⟩
+  · exact Or.inl h
+  · exact Or.inr ⟨p,hp.trans hmn,he,hl⟩
+
+/-- Exact optimization at horizons n gives a monotone lower approximation.
+This does not assume that any finite horizon realizes the full supremum. -/
+theorem axis_horizon_limit [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (ht : 0 ≤ t) (hw : ∀ i, i ≠ j → 1 ≤ w i) :
+    Tendsto (fun n => sSup (axisHorizon e j w t n)) atTop (𝓝 (criticalWeight e j w t)) := by
+  let f := fun n => sSup (axisHorizon e j w t n)
+  have hb := axis_samples_bounded e hn ht hw
+  have hu : ∀ n, f n ≤ criticalWeight e j w t := by
+    intro n
+    exact csSup_le ⟨1,Or.inl rfl⟩ (fun _ hr => le_csSup hb (axis_horizon_subset e j w t n hr))
+  have hbf : BddAbove (Set.range f) := ⟨_,Set.forall_mem_range.mpr hu⟩
+  have heq : (⨆ n, f n) = criticalWeight e j w t := by
+    refine le_antisymm (ciSup_le hu) (csSup_le ⟨1,Or.inl rfl⟩ ?_)
+    intro r hr
+    obtain ⟨n,hm⟩ : ∃ n, r ∈ axisHorizon e j w t n := by
+      rcases hr with h|⟨p,hp,hl⟩
+      · exact ⟨0,Or.inl h⟩
+      · exact ⟨p.length,Or.inr ⟨p,le_rfl,hp,hl⟩⟩
+    exact (le_csSup (hb.mono (axis_horizon_subset e j w t n)) hm).trans
+      (le_ciSup hbf n)
+  rw [← heq]
+  exact tendsto_atTop_ciSup (axis_horizon_mono e hn ht hw) hbf
+
+theorem axis_product_continuous [FiniteDimensional ℝ E] (t : ℝ)
+    (p : List (E →ₗ[ℝ] E)) (x : E) :
+    Continuous (fun r : ℝ => axisProduct t (p.map (fun A => r • A)) x) := by
+  induction p with
+  | nil => exact continuous_const
+  | cons A p ih =>
+    change Continuous (fun r : ℝ => (t+2)⁻¹ •
+      (t • axisProduct t (p.map (fun C => r • C)) x +
+       r • A (axisProduct t (p.map (fun C => r • C)) x)))
+    exact continuous_const.smul ((continuous_const.smul ih).add
+      (continuous_id.smul (A.continuous_of_finiteDimensional.comp ih)))
+
+theorem budget_scaled {s : ℝ} (hs : 0 ≤ s) (hs' : s ≤ 1)
+    {p : List (E →ₗ[ℝ] E)} (hp : axisAdmits e q B p) :
+    axisAdmits e q (s^2*B) (p.map (fun A => s • A)) := by
+  intro X hx
+  obtain ⟨A,ha,rfl⟩ := List.mem_map.mp hx
+  obtain ⟨hw,hc⟩ := hp A ha
+  constructor
+  · intro u
+    rw [LinearMap.smul_apply,real_inner_smul_right]
+    exact (mul_le_mul_of_nonneg_left (hw u) hs).trans
+      (mul_le_of_le_one_left (sq_nonneg _) hs')
+  · have he : axisCost e q (s • A) = s^2 * axisCost e q A := by
+      unfold axisCost
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl fun i _ => by
+        rw [LinearMap.smul_apply,norm_smul_of_nonneg hs,mul_pow,mul_left_comm]
+    rw [he]
+    exact mul_le_mul_of_nonneg_left hc (sq_nonneg _)
+
+theorem axis_scaled_interior (ht : 0 ≤ t) {p : List (E →ₗ[ℝ] E)}
+    (hp : axisAdmits e q ((2*t+2)^2) p) {r : ℝ} (hr : 0 < r) (hr' : r < 1) :
+    axisInterior e q t (p.map (fun A => r • A)) := by
+  intro X hx
+  obtain ⟨hw,hc⟩ := budget_scaled hr.le hr'.le hp X hx
+  exact ⟨hw,hc.trans_lt (mul_lt_of_lt_one_left (by positivity) (by nlinarith))⟩
+
+/-- The closed cap is convenient for constructing test products. A strict
+increase persists after a sufficiently small common rescaling. -/
+theorem axis_closed_test [FiniteDimensional ℝ E] (ht : 0 ≤ t)
+    (h : axisTest e j q t) {p : List (E →ₗ[ℝ] E)}
+    (hp : axisAdmits e q ((2*t+2)^2) p) : |⟪e j,axisProduct t p (e j)⟫| ≤ 1 := by
+  let f := fun r : ℝ => |⟪e j,axisProduct t (p.map (fun A => r • A)) (e j)⟫|
+  have hcont : Continuous f :=
+    (continuous_const.inner (axis_product_continuous t p (e j))).abs
+  by_contra! hh
+  have h1 : 1 < f 1 := by simpa [f] using hh
+  have hi : ∀ᶠ r in nhdsWithin (1:ℝ) (Set.Iio 1), 1 < f r ∧ 0 < r :=
+    (((hcont.tendsto 1).eventually (lt_mem_nhds h1)).and (lt_mem_nhds zero_lt_one)).filter_mono
+      nhdsWithin_le_nhds
+  obtain ⟨r,⟨hgain,hr⟩,hr'⟩ := (hi.and (show ∀ᶠ r in nhdsWithin (1:ℝ) (Set.Iio 1),
+    r < 1 from self_mem_nhdsWithin)).exists
+  exact not_lt_of_ge (h _ (axis_scaled_interior ht hp hr hr')) hgain
+
+theorem critical_weight_witness [FiniteDimensional ℝ E] (hn : 2 ≤ finrank ℝ E)
+    (ht : 0 ≤ t) (hw : ∀ i, i ≠ j → 1 ≤ w i) (hg : 1 ≤ g)
+    {p : List (E →ₗ[ℝ] E)} (hp : axisAdmits e (axisRates j w g) ((2*t+2)^2) p)
+    (h : 1 < |⟪e j,axisProduct t p (e j)⟫|) :
+    g < criticalWeight e j w t := by
+  by_contra! hc
+  exact not_lt_of_ge (axis_closed_test ht ((axis_test_iff_weight e hn ht hw hg).mpr hc) hp) h
+
+end PriceHorizon
+
+/-! ## A common quadratic bound for large relaxation denominators -/
+
+section PriceConstants
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+set_option maxHeartbeats 1600000
+
+/-- A second test plane uses the outgoing transverse direction as both
+input and output. This is where the full work inequality enters. -/
+theorem axis_work_column {a b c d R g : ℝ} (hg : 0 < g)
+    (hd : d^2 ≤ 1) (hc : g*(b^2+d^2) ≤ R)
+    (hw : ∀ x y : ℝ, a*x^2 + (b+c)*x*y + d*y^2 ≤ x^2+y^2) :
+    c^2 ≤ 16*(1-a)+2*(R/g) := by
+  have hd' : -1 ≤ d := by nlinarith
+  have hh := hw 1 ((b+c)/4)
+  have he : (b+c)^2 ≤ 8*(1-a) := by
+    linarith only [hh,mul_nonneg (show 0 ≤ 1+d by linarith) (sq_nonneg (b+c))]
+  have hb : b^2 ≤ R/g := (le_div_iff₀ hg).mpr
+    (by linarith only [hc,mul_nonneg hg.le (sq_nonneg d)])
+  linarith only [hb,he,sq_nonneg (2*b+c)]
+
+/-- A row estimate with two free constants. Both branches use the same
+quadratic form although their row estimates differ. -/
+theorem axis_energy_rows {x y X Y a b c d L p H C F : ℝ}
+    (hL : 0 < L) (hp : 0 < p) (hH : 0 < H) (hF : p*L^2+H*F ≤ H*L^2)
+    (hx : L*X = a*x+b*y)
+    (hy : H*(L*Y)^2 ≤ H*F*y^2 + (C*c^2+p*H*d^2)*(H*x^2+y^2))
+    (ha : C*c^2+p*H*(b^2+d^2) ≤ p*(L^2-a^2)) :
+    p*X^2+Y^2 ≤ p*x^2+y^2 := by
+  have h := switch_first_row a b H 1 x y
+  rw [one_mul,← hx] at h
+  apply le_of_mul_le_mul_left _ (show 0 < H*L^2 by positivity)
+  linarith only [hy,mul_le_mul_of_nonneg_left h hp.le,
+    mul_le_mul_of_nonneg_right ha (show 0 ≤ H*x^2+y^2 by positivity),
+    mul_le_mul_of_nonneg_right hF (sq_nonneg y)]
+
+theorem axis_near_row {u c d x y p H C F : ℝ}
+    (hu : u^2 ≤ 1) (hH : 0 < H)
+    (hc : 1 < C) (hp : C ≤ p) (hF : C*t^2 ≤ (C-1)*F) :
+    H*(c*x+(t*u+d)*y)^2 ≤ H*F*y^2 + (C*c^2+p*H*d^2)*(H*x^2+y^2) := by
+  have hh : (c*x+(t*u+d)*y)^2 ≤ F*y^2+C*(c*x+d*y)^2 := by
+    apply le_of_mul_le_mul_left _ (sub_pos.mpr hc)
+    have htu : C*t^2*u^2 ≤ (C-1)*F :=
+      (mul_le_of_le_one_right (mul_nonneg (by linarith) (sq_nonneg _)) hu).trans hF
+    linarith only [sq_nonneg ((C-1)*(c*x+d*y)-t*u*y),mul_le_mul_of_nonneg_right htu (sq_nonneg y)]
+  have h := switch_first_row c d H 1 x y
+  rw [one_mul] at h
+  linarith only [mul_le_mul_of_nonneg_left hh hH.le,
+    mul_le_mul_of_nonneg_left h (show 0 ≤ C by linarith),
+    mul_le_mul_of_nonneg_right hp (show 0 ≤ H*d^2*(H*x^2+y^2) by positivity)]
+
+theorem axis_far_row {u c d x y : ℝ} (hu : u^2 ≤ 1) :
+    (c*x+(t*u+d)*y)^2 ≤ (t^2+36)*y^2+(2+t^2/32)*c^2*x^2+(2+t^2/4)*d^2*y^2 := by
+  linarith only [sq_nonneg (c*x-d*y),sq_nonneg (32*u*y-t*c*x),sq_nonneg (4*u*y-t*d*y),
+    mul_le_mul_of_nonneg_right hu (show 0 ≤ (t^2+36)*y^2 by positivity)]
+
+theorem axis_split_rows {x y X Y a b c d L p H C D F : ℝ}
+    (hL : 0 < L) (hp : 0 < p) (hH : 0 < H) (hF : p*L^2+H*F ≤ H*L^2)
+    (hC : 0 ≤ C) (hD : D*(b^2+d^2) ≤ L^2-F)
+    (hx : L*X = a*x+b*y)
+    (hy : (L*Y)^2 ≤ F*y^2+C*c^2*x^2+D*d^2*y^2)
+    (ha : C*c^2+p*H*(b^2+d^2) ≤ p*(L^2-a^2)) :
+    p*X^2+Y^2 ≤ p*x^2+y^2 := by
+  apply le_of_mul_le_mul_left _ (show 0 < L^2 by positivity)
+  let W := b^2+d^2
+  have hw : 0 ≤ W := by unfold W; positivity
+  rcases hw.eq_or_lt with hz|hw'
+  · unfold W at hz
+    have hb : b = 0 := by nlinarith only [hz,sq_nonneg d]
+    have hd : d = 0 := by nlinarith only [hz,sq_nonneg b]
+    subst b d
+    rw [zero_mul,add_zero] at hx
+    linarith only [hy,mul_le_mul_of_nonneg_right ha (sq_nonneg x),
+      congrArg (fun z : ℝ => p*z^2) hx, mul_le_mul_of_nonneg_right hD (sq_nonneg y)]
+  have h1 : H*W*(L*X)^2 ≤ (a^2+H*W)*(H*W*x^2+b^2*y^2) := by
+    rw [hx]
+    linarith only [sq_nonneg (H*W*x-a*b*y)]
+  have h2 : p*(a^2+H*W)+C*c^2 ≤ p*L^2 := by unfold W; linarith only [ha]
+  have h3 : p*(a^2+H*W) ≤ p*L^2 := by
+    linarith only [h2,mul_nonneg hC (sq_nonneg c)]
+  have h4 : p*L^2*b^2 + H*W*D*d^2 ≤ H*W*(L^2-F) := by
+    change D*W ≤ _ at hD
+    have hW : W = b^2+d^2 := rfl
+    linarith only [mul_le_mul_of_nonneg_right hF (sq_nonneg b),
+      mul_le_mul_of_nonneg_right hD (show 0 ≤ H*d^2 by positivity),
+      congrArg (fun r => H*r*(L^2-F)) hW]
+  apply le_of_mul_le_mul_left _ (mul_pos hH hw')
+  linarith only [mul_le_mul_of_nonneg_left h1 hp.le,mul_le_mul_of_nonneg_left hy (mul_pos hH hw').le,
+    mul_le_mul_of_nonneg_right h2 (show 0 ≤ H*W*x^2 by positivity),
+    mul_le_mul_of_nonneg_right h3 (show 0 ≤ b^2*y^2 by positivity),
+    mul_le_mul_of_nonneg_right h4 (sq_nonneg y)]
+
+/-- Interpolating the endpoint bounds of a concave quadratic. -/
+theorem axis_chord {x l r A B C : ℝ} (h : l < r) (hl : l ≤ x) (hr : x ≤ r)
+    (ha : A ≤ 0) (h1 : 0 ≤ A*l^2+B*l+C) (h2 : 0 ≤ A*r^2+B*r+C) :
+    0 ≤ A*x^2+B*x+C := by
+  apply le_of_mul_le_mul_left _ (sub_pos.mpr h)
+  linarith only [mul_nonneg (sub_nonneg.mpr hr) h1,mul_nonneg (sub_nonneg.mpr hl) h2,
+    mul_nonpos_of_nonpos_of_nonneg ha (mul_nonneg (sub_nonneg.mpr h.le)
+      (mul_nonneg (sub_nonneg.mpr hl) (sub_nonneg.mpr hr)))]
+
+def cubicMetric (t : ℝ) := (t+10)/2
+def cubicPrice (t : ℝ) := (t+10)^3/4
+
+theorem cubic_price_cap (ht : 18 ≤ t) : (2*t+2)^2 ≤ cubicPrice t := by
+  unfold cubicPrice
+  obtain ⟨z,hz,rfl⟩ := exists_nonneg_add_of_le ht
+  rw [← sub_nonneg]
+  ring_nf
+  positivity
+
+theorem cubic_near_reserve (ht : 18 ≤ t) {X c R : ℝ}
+    (hx : 0 ≤ X) (hx' : X ≤ t+2) (hr : 0 ≤ R)
+    (he : R+c^2 = X*(2*(2*t+2)-X))
+    (hc : c^2 ≤ 16*(2*t+3-X)+2) :
+    (t+8)/4*c^2 + cubicMetric t/4*R ≤ cubicMetric t*(X*(2*t+4-X)) := by
+  let p := cubicMetric t
+  let C := (t+8)/4
+  have hp : 0 < p := by unfold p cubicMetric; linarith
+  have hpc : p/4 ≤ C := by unfold p cubicMetric C; linarith
+  change C*c^2+p/4*R ≤ p*(X*(2*t+4-X))
+  by_cases h : X ≤ 8
+  · have h0 : 0 ≤ p*(2*t+4-X)-C*(2*(2*t+2)-X) := by
+      unfold p cubicMetric C
+      linarith only [ht,h,mul_nonneg (show 0 ≤ t by linarith) (sub_nonneg.mpr h)]
+    linarith only [mul_nonneg hx h0,congrArg (C * ·) he,mul_le_mul_of_nonneg_right hpc hr]
+  · have hx0 := le_of_not_ge h
+    let A := -3*p/4
+    let D := p*(t+3)+16*(C-p/4)
+    let F := -(C-p/4)*(16*(2*t+3)+2)
+    have h1 : 0 ≤ A*8^2+D*8+F := by
+      unfold A D F C p cubicMetric
+      linarith only [ht]
+    have h2 : 0 ≤ A*(t+2)^2+D*(t+2)+F := by
+      unfold A D F C p cubicMetric
+      obtain ⟨z,hz,rfl⟩ := exists_nonneg_add_of_le ht
+      ring_nf
+      positivity
+    have hch := axis_chord (by linarith : (8:ℝ) < t+2) hx0 hx'
+      (by unfold A; linarith : A ≤ 0) h1 h2
+    unfold A D F at hch
+    linarith only [hch,congrArg (p/4 * ·) he,
+      mul_le_mul_of_nonneg_left hc (sub_nonneg.mpr hpc)]
+
+theorem cubic_near_constants (ht : 18 ≤ t) :
+    let p := cubicMetric t
+    let C := (t+8)/4
+    let H := cubicPrice t / 4
+    let F := C*t^2/(C-1)
+    1 < C ∧ C ≤ p ∧ 0 < H ∧ p*(t+2)^2+H*F ≤ H*(t+2)^2 := by
+  have ht0 : 0 ≤ t := by linarith
+  have hc : 1 < (t+8)/4 := by linarith
+  dsimp only [cubicMetric,cubicPrice]
+  refine ⟨hc,by linarith,by positivity,?_⟩
+  rw [← mul_div_assoc,← le_sub_iff_add_le',div_le_iff₀ (sub_pos.mpr hc)]
+  obtain ⟨z,hz,rfl⟩ := exists_nonneg_add_of_le ht
+  rw [← sub_nonneg]
+  ring_nf
+  positivity
+
+theorem cubic_far_constants (ht : 18 ≤ t) :
+    let p := cubicMetric t
+    let C := 2+t^2/32
+    let H := p*(t+2)^2/(4*t-32)
+    0 < H ∧ p*(t+2)^2+H*(t^2+36) ≤ H*(t+2)^2 ∧
+    (2+t^2/4)*(2*t+2)^2 ≤ (4*t-32)*cubicPrice t ∧ 16*C ≤ p*(t+1) ∧
+    (2*t+2)*(p*H+2*C) ≤ p*cubicPrice t := by
+  have ht0 : 0 ≤ t := by linarith
+  let p := cubicMetric t
+  let H := p*(t+2)^2/(4*t-32)
+  have hp : 0 < p := by unfold p cubicMetric; positivity
+  have hd : 0 < 4*t-32 := by linarith
+  have he : H*(4*t-32)=p*(t+2)^2 := div_mul_cancel₀ _ hd.ne'
+  refine ⟨div_pos (mul_pos hp (by positivity)) hd,?_,?_,?_,?_⟩
+  · change p*(t+2)^2+H*(t^2+36) ≤ H*(t+2)^2
+    linarith only [he]
+  · unfold cubicPrice
+    obtain ⟨z,hz,rfl⟩ := exists_nonneg_add_of_le ht
+    rw [← sub_nonneg]
+    ring_nf
+    positivity
+  · unfold cubicMetric; linarith only [ht]
+  · change (2*t+2)*(p*H+2*(2+t^2/32)) ≤ p*cubicPrice t
+    apply le_of_mul_le_mul_right _ hd
+    rw [mul_assoc (2*t+2),add_mul (p*H),mul_assoc p H,he]
+    unfold p cubicMetric cubicPrice
+    obtain ⟨z,hz,rfl⟩ := exists_nonneg_add_of_le ht
+    rw [← sub_nonneg]
+    ring_nf
+    positivity
+
+theorem cubic_far_reserve (ht : 18 ≤ t) {a c R : ℝ} (ha : a ≤ 1)
+    (ha' : -t ≤ a) (hr' : R ≤ (2*t+2)^2)
+    (hc : c^2 ≤ 16*(1-a)+2*(R/cubicPrice t)) :
+    let p := cubicMetric t
+    let C := 2+t^2/32
+    let H := p*(t+2)^2/(4*t-32)
+    C*c^2+p*H*(R/cubicPrice t) ≤ p*((t+2)^2-(t+a)^2) := by
+  let p := cubicMetric t
+  let C := 2+t^2/32
+  let H := p*(t+2)^2/(4*t-32)
+  have ht0 : 0 ≤ t := by linarith
+  have hp : 0 < p := by unfold p cubicMetric; positivity
+  have hg : 0 < cubicPrice t := by unfold cubicPrice; positivity
+  obtain ⟨hH,_,_,h₁,h₂⟩ := cubic_far_constants ht
+  have h₃ : (p*H+2*C)*(R/cubicPrice t) ≤ p*(2*t+2) := by
+    rw [← mul_div_assoc, div_le_iff₀ hg]
+    change (p*H+2*C)*R ≤ _
+    have hH' : 0 < H := hH
+    have hC : 0 < C := by unfold C; positivity
+    change (2*t+2)*(p*H+2*C) ≤ p*cubicPrice t at h₂
+    refine (mul_le_mul_of_nonneg_left hr' (by positivity : 0 ≤ p*H+2*C)).trans ?_
+    linarith only [mul_le_mul_of_nonneg_left h₂ (show 0 ≤ 2*t+2 by positivity)]
+  change 16*C ≤ p*(t+1) at h₁
+  change C*c^2+p*H*(R/cubicPrice t) ≤ p*((t+2)^2-(t+a)^2)
+  linarith only [h₃,hp,mul_le_mul_of_nonneg_left hc (show 0 ≤ C by unfold C; positivity),
+    mul_le_mul_of_nonneg_right h₁ (sub_nonneg.mpr ha),
+    mul_nonneg hp.le (mul_nonneg (sub_nonneg.mpr ha) (show 0 ≤ t+a by linarith))]
+
+theorem cubic_projected (ht : 18 ≤ t) {x y X Y a b c d u : ℝ}
+    (ha : a ≤ 1) (hu : u^2 ≤ 1)
+    (hcost : a^2+c^2+cubicPrice t*(b^2+d^2) ≤ (2*t+2)^2)
+    (hwork : c^2 ≤ 16*(1-a)+2*(((2*t+2)^2-a^2-c^2)/cubicPrice t))
+    (hx : (t+2)*X = (t+a)*x+b*y) (hy : (t+2)*Y = c*x+(t*u+d)*y) :
+    cubicMetric t*X^2+Y^2 ≤ cubicMetric t*x^2+y^2 := by
+  let R := (2*t+2)^2-a^2-c^2
+  let p := cubicMetric t
+  let G := cubicPrice t
+  have ht0 : 0 ≤ t := by linarith
+  have hp : 0 < p := by unfold p cubicMetric; positivity
+  have hg : 0 < G := by unfold G cubicPrice; positivity
+  have hR : G*(b^2+d^2) ≤ R := by unfold R G; linarith only [hcost]
+  have hr : 0 ≤ R := le_trans (by positivity) hR
+  have hr' : R ≤ (2*t+2)^2 := by unfold R; linarith only [sq_nonneg a,sq_nonneg c]
+  have hh : - (2*t+2) ≤ a := by
+    have hh' : a^2 ≤ (2*t+2)^2 := by unfold R at hr; linarith only [hr,sq_nonneg c]
+    have := le_of_sq_le_sq (show (-a)^2 ≤ (2*t+2)^2 by rwa [neg_sq]) (by positivity)
+    linarith only [this]
+  have hbd : b^2+d^2 ≤ R/G := (le_div_iff₀ hg).mpr (by rw [mul_comm]; exact hR)
+  rcases le_total a (-t) with h|h
+  · let C := (t+8)/4
+    let F := C*t^2/(C-1)
+    obtain ⟨hc,hp',hH,hF⟩ := cubic_near_constants ht
+    have hc' : C*t^2 ≤ (C-1)*F := by
+      unfold F
+      rw [mul_div_cancel₀ _ (sub_pos.mpr hc).ne']
+    have hw' : c^2 ≤ 16*(2*t+3-(2*t+2+a))+2 := by
+      have hv : R/G ≤ 1 := (div_le_one hg).mpr (hr'.trans (cubic_price_cap ht))
+      change c^2 ≤ 16*(1-a)+2*(R/G) at hwork
+      linarith only [hwork,hv]
+    have he := cubic_near_reserve ht (by linarith : 0 ≤ 2*t+2+a)
+      (by linarith) hr (by unfold R; ring) hw'
+    apply axis_energy_rows (C:=C) (c:=c) (d:=d) (by positivity) hp hH hF hx
+    · rw [hy]
+      exact axis_near_row hu hH hc hp' hc'
+    · change C*c^2+p*(G/4)*(b^2+d^2) ≤ p*((t+2)^2-(t+a)^2)
+      change C*c^2+p/4*R ≤ p*((2*t+2+a)*(2*t+4-(2*t+2+a))) at he
+      linarith only [he,mul_le_mul_of_nonneg_left hR hp.le]
+  · obtain ⟨hH,hF,hd,_,_⟩ := cubic_far_constants ht
+    have he := cubic_far_reserve ht ha h hr' hwork
+    have hd' : (2+t^2/4)*(b^2+d^2) ≤ (t+2)^2-(t^2+36) := by
+      rw [show (t+2)^2-(t^2+36) = 4*t-32 by ring]
+      have hb' := hbd.trans (div_le_div_of_nonneg_right hr' hg.le)
+      refine (mul_le_mul_of_nonneg_left hb' (show 0 ≤ 2+t^2/4 by positivity)).trans ?_
+      rw [← mul_div_assoc,div_le_iff₀ hg]
+      exact hd
+    apply axis_split_rows (C:=2+t^2/32) (c:=c) (by positivity) hp hH hF (by positivity) hd' hx
+    · rw [hy]
+      exact axis_far_row hu
+    · exact (add_le_add le_rfl (mul_le_mul_of_nonneg_left hbd (mul_pos hp hH).le)).trans he
+
+end PriceConstants
+
+section PriceUpper
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+/-- The input and output may use different transverse directions. A second
+compression in the output plane retains the work inequality. -/
+def axisPlaneBound (t g p : ℝ) : Prop :=
+  ∀ a b c d r s u x y X Y : ℝ, a ≤ 1 → u^2 ≤ 1 →
+    a^2+c^2+g*(b^2+d^2) ≤ (2*t+2)^2 → a^2+c^2+g*(r^2+s^2) ≤ (2*t+2)^2 →
+    (∀ U V : ℝ, a*U^2+(r+c)*U*V+s*V^2 ≤ U^2+V^2) →
+    (t+2)*X = (t+a)*x+b*y → (t+2)*Y = c*x+(t*u+d)*y →
+    p*X^2+Y^2 ≤ p*x^2+y^2
+
+def axisEnergy (p : ℝ) (z v : E) : ℝ := ‖v‖^2+(p-1)*⟪z,v⟫^2
+
+theorem axis_energy_coordinates {z v : E} (hz : ‖z‖ = 1) (hv : ‖v‖ = 1)
+    (hzv : ⟪z,v⟫ = 0) (p x y : ℝ) :
+    axisEnergy p z (x • z + y • v) = p*x^2+y^2 := by
+  unfold axisEnergy
+  rw [compression_pythagoras hz hv hzv,inner_add_right,real_inner_smul_right,
+    real_inner_smul_right,hzv,real_inner_self_eq_norm_sq,hz]
+  ring
+
+theorem axis_energy_step [FiniteDimensional ℝ E] (hn : 2 ≤ finrank ℝ E)
+    (ht : 0 ≤ t) {g p : ℝ} (hg : 1 ≤ g) (hj : q j = 1)
+    (hweights : ∀ i, i ≠ j → g ≤ q i) (hbound : axisPlaneBound t g p)
+    {A : E →ₗ[ℝ] E} (hwA : axisWork A) (hcA : axisCost e q A ≤ (2*t+2)^2) (v : E) :
+    axisEnergy p (e j) (axisStep t A v) ≤ axisEnergy p (e j) v := by
+  have hz := e.orthonormal.norm_eq_one j
+  obtain ⟨V,hV,hjV,x,y,rfl⟩ := compression_extend hn hz v
+  obtain ⟨W,hW,hjW,X,Y,hXY⟩ := compression_extend hn hz (axisStep t A (x • e j + y • V))
+  have hstep := axis_step_eq ht A (x • e j + y • V)
+  rw [hXY] at hstep
+  rw [hXY,axis_energy_coordinates hz hW hjW,axis_energy_coordinates hz hV hjV]
+  have hc := (switch_two_planes A hj hg hweights hV hW hjV hjW).trans hcA
+  have hc' := (switch_two_planes A hj hg hweights hW hW hjW hjW).trans hcA
+  have hu : ⟪W,V⟫^2 ≤ 1 := by
+    have hh := compression_bessel hz hV hjV W
+    rw [hW,one_pow] at hh
+    linarith only [hh,sq_nonneg ⟪W,e j⟫]
+  have ha := hwA (e j)
+  rw [hz,one_pow] at ha
+  apply hbound _ _ _ _ _ _ _ _ _ _ _ ha hu hc hc' (compression_work A hwA hz hW hjW)
+  · have h := congrArg (fun z : E => ⟪e j,z⟫) hstep
+    simp only [map_add,map_smul,inner_add_right,real_inner_smul_right,real_inner_self_eq_norm_sq,
+      hz,hjV,hjW] at h
+    linarith only [h]
+  · have h := congrArg (fun z : E => ⟪W,z⟫) hstep
+    have hwj : ⟪W,e j⟫ = 0 := (real_inner_comm _ _).trans hjW
+    simp only [map_add,map_smul,inner_add_right,real_inner_smul_right,real_inner_self_eq_norm_sq,
+      hW,hwj] at h
+    linarith only [h]
+
+theorem axis_test_of_nonincrease {p : ℝ} (hp : 0 < p)
+    (hh : ∀ A, axisInterior e q t [A] → ∀ u,
+      axisEnergy p (e j) (axisStep t A u) ≤ axisEnergy p (e j) u) :
+    axisTest e j q t := by
+  intro u hu
+  have hz := e.orthonormal.norm_eq_one j
+  have h : axisEnergy p (e j) (axisProduct t u (e j)) ≤ p := by
+    induction u with
+    | nil =>
+      change axisEnergy p (e j) (e j) ≤ p
+      rw [axisEnergy,real_inner_self_eq_norm_sq,hz]
+      exact le_of_eq (by ring)
+    | cons A u ih =>
+      have hA : axisInterior e q t [A] := fun D hD => hu D
+        (List.mem_cons.mpr (Or.inl (List.mem_singleton.mp hD)))
+      have ht := hh A hA (axisProduct t u (e j))
+      exact ht.trans (ih fun D hD => hu D (List.mem_cons_of_mem _ hD))
+  let v := axisProduct t u (e j)
+  have he : |⟪e j,v⟫| ≤ ‖v‖ := by simpa [hz] using abs_real_inner_le_norm (e j) v
+  have hv := pow_le_pow_left₀ (abs_nonneg _) he 2
+  rw [sq_abs] at hv
+  have hsq : ⟪e j,v⟫^2 ≤ 1 := by
+    apply le_of_mul_le_mul_left _ hp
+    change ‖v‖^2+(p-1)*⟪e j,v⟫^2 ≤ p at h
+    linarith only [h,hv]
+  exact (sq_le_sq₀ (abs_nonneg _) zero_le_one).mp (by rw [sq_abs,one_pow]; exact hsq)
+
+theorem axis_test_of_energy [FiniteDimensional ℝ E] (hn : 2 ≤ finrank ℝ E)
+    (ht : 0 ≤ t) {g p : ℝ} (hg : 1 ≤ g) (hp : 0 < p)
+    (hj : q j = 1) (hweights : ∀ i, i ≠ j → g ≤ q i) (hbound : axisPlaneBound t g p) :
+    axisTest e j q t := by
+  apply axis_test_of_nonincrease hp
+  intro A h
+  obtain ⟨ha,hc⟩ := h A (by simp)
+  exact axis_energy_step hn ht hg hj hweights hbound ha hc.le
+
+theorem cubic_plane_bound (ht : 18 ≤ t) :
+    axisPlaneBound t (cubicPrice t) (cubicMetric t) := by
+  intro a b c d r s u x y X Y ha hu hc hc' hw hx hy
+  have ht0 : 0 ≤ t := by linarith
+  have hg : 0 < cubicPrice t := by unfold cubicPrice; positivity
+  have hs : s^2 ≤ 1 := by
+    apply le_of_mul_le_mul_left _ hg
+    linarith only [cubic_price_cap ht,hc',sq_nonneg a,sq_nonneg c,mul_nonneg hg.le (sq_nonneg r)]
+  exact cubic_projected ht ha hu hc
+    (axis_work_column hg hs (by linarith only [hc']) hw) hx hy
+
+theorem critical_weight_cubic_upper [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (ht : 18 ≤ t) {w : ι → ℝ} (hw : ∀ i, i ≠ j → 1 ≤ w i) :
+    criticalWeight e j w t ≤ (t+10)^3/4 := by
+  have ht0 : 0 ≤ t := by linarith
+  have hg : 1 ≤ cubicPrice t := le_trans (by nlinarith) (cubic_price_cap ht)
+  exact (axis_test_iff_weight e hn ht0 hw hg).mp
+    (axis_test_of_energy hn ht0 hg (by unfold cubicMetric; positivity : 0 < cubicMetric t)
+      (axis_rate_axis _ _ _) (axis_rate_floor hw hg) (cubic_plane_bound ht))
+
+end PriceUpper
+
+/-! ## Repeating a planar obstruction -/
+
+section PriceBlocks
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+set_option maxHeartbeats 1400000
+variable {k : ι} {w : ι → ℝ} {g : ℝ}
+
+theorem axis_closed_bound [FiniteDimensional ℝ E] (ht : 0 ≤ t)
+    (hj : q j = 1) (hq : ∀ i, 0 ≤ q i) (htest : axisTest e j q t) :
+    ∃ K : ℝ, ∀ p, axisAdmits e q ((2*t+2)^2) p → ∀ v, ‖axisProduct t p v‖ ≤ K * ‖v‖ := by
+  let d := (Real.sqrt (1 + ∑ i, q i))⁻¹
+  obtain ⟨hd,hd',hi⟩ := axis_probe_scale hq
+  let K := (2*t+2)^2/d
+  refine ⟨K,?_⟩
+  intro p hp v
+  let f := fun r : ℝ => ‖axisProduct t (p.map (fun A => r • A)) v‖
+  have hcont : Continuous f := (axis_product_continuous t p v).norm
+  by_contra! hh
+  have h1 : K*‖v‖ < f 1 := by simpa [f] using hh
+  have hl : ∀ᶠ r in nhdsWithin (1:ℝ) (Set.Iio 1), K*‖v‖ < f r ∧ 0 < r :=
+    (((hcont.tendsto 1).eventually (lt_mem_nhds h1)).and (lt_mem_nhds zero_lt_one)).filter_mono
+      nhdsWithin_le_nhds
+  obtain ⟨r,⟨hgain,hr⟩,hr'⟩ := (hl.and (show ∀ᶠ r in nhdsWithin (1:ℝ) (Set.Iio 1),
+    r < 1 from self_mem_nhdsWithin)).exists
+  exact not_lt_of_ge (axis_product_bound ht hj htest hd hd' hi (axis_scaled_interior ht hp hr hr') v)
+    hgain
+
+theorem axis_no_expanding_word [FiniteDimensional ℝ E] (ht : 0 ≤ t)
+    (hj : q j = 1) (hq : ∀ i, 0 ≤ q i) (htest : axisTest e j q t)
+    {p : List (E →ₗ[ℝ] E)} (hp : axisAdmits e q ((2*t+2)^2) p)
+    {x : E} (hx : 0 < ‖x‖) {r : ℝ} (hr : 1 < r)
+    (he : axisProduct t p x = r • x) : False := by
+  obtain ⟨K,hK⟩ := axis_closed_bound ht hj hq htest
+  have hiter : ∀ n : ℕ, ∃ v, axisAdmits e q ((2*t+2)^2) v ∧
+      axisProduct t v x = r^n • x := by
+    intro n
+    induction n with
+    | zero => exact ⟨[],by simp [axisAdmits],by simp [axisProduct]⟩
+    | succ n ih =>
+      obtain ⟨v,hv,hn⟩ := ih
+      refine ⟨p ++ v,(axis_admits_append _ _).mpr ⟨hp,hv⟩,?_⟩
+      rw [axis_append,hn,map_smul,he,smul_smul,pow_succ]
+  obtain ⟨n,hn⟩ := ((tendsto_pow_atTop_atTop_of_one_lt hr).eventually (eventually_gt_atTop K)).exists
+  obtain ⟨v,hv,he'⟩ := hiter n
+  have h := hK v hv x
+  rw [he',norm_smul_of_nonneg (pow_nonneg (zero_lt_one.trans hr).le n)] at h
+  exact not_lt_of_ge h (mul_lt_mul_of_pos_right hn hx)
+
+/-- A block is a restriction of an admissible product to two named
+coordinate directions. Its entries include the relaxation factor. -/
+def axisBlock (e : OrthonormalBasis ι ℝ E) (j k : ι) (q : ι → ℝ) (t a b c d : ℝ) : Prop :=
+  ∃ p, axisAdmits e q ((2*t+2)^2) p ∧
+    ∀ x y : ℝ, axisProduct t p (x • e j + y • e k) =
+      (a*x+b*y) • e j + (c*x+d*y) • e k
+
+theorem axis_block_multiply {a b c d A B C D : ℝ}
+    (hl : axisBlock e j k q t a b c d) (hr : axisBlock e j k q t A B C D) :
+    axisBlock e j k q t (a*A+b*C) (a*B+b*D) (c*A+d*C) (c*B+d*D) := by
+  obtain ⟨l,hl,hL⟩ := hl
+  obtain ⟨r,hr,hR⟩ := hr
+  refine ⟨l ++ r,(axis_admits_append _ _).mpr ⟨hl,hr⟩,?_⟩
+  intro x y
+  rw [axis_append,hR,hL]
+  congr 2 <;> ring
+
+theorem axis_block_step (e : OrthonormalBasis ι ℝ E) (hjk : j ≠ k)
+    (ht : 0 ≤ t) (hj : q j = 1) {a b c d : ℝ}
+    (hw : ∀ x y : ℝ, a*x^2+(b+c)*x*y+d*y^2 ≤ x^2+y^2)
+    (hc : a^2+c^2+q k*(b^2+d^2) ≤ (2*t+2)^2) :
+    axisBlock e j k q t ((t+a)/(t+2)) (b/(t+2)) (c/(t+2)) ((t+d)/(t+2)) := by
+  have hx := e.orthonormal.norm_eq_one j
+  have hy := e.orthonormal.norm_eq_one k
+  have hxy := e.orthonormal.inner_eq_zero hjk
+  let A := compressionLift (e j) (e k) a b c d
+  refine ⟨[A],?_,?_⟩
+  · simp only [axisAdmits,List.forall_mem_singleton]
+    refine ⟨compression_lift_work hx hy hxy hw,?_⟩
+    unfold axisCost A
+    rw [compression_lift_cost e hjk,hj,one_mul]
+    exact hc
+  · intro x y
+    change axisStep t (compressionLift (e j) (e k) a b c d) _ = _
+    apply axis_step_solve ht
+    rw [compression_lift_apply hx hy hxy,smul_add,smul_smul,smul_smul]
+    congr 2 <;> field_simp
+
+theorem axis_block_returns [FiniteDimensional ℝ E] (ht : 0 ≤ t)
+    (hj : q j = 1) (hjk : j ≠ k) (hq : ∀ i, 0 ≤ q i) (htest : axisTest e j q t)
+    {a b c d : ℝ} (h : axisBlock e j k q t a b c d)
+    {x y r : ℝ} (hx : x ≠ 0) (hr : 1 < r) (h1 : a*x+b*y=r*x)
+    (h2 : c*x+d*y=r*y) : False := by
+  obtain ⟨p,hp,hP⟩ := h
+  have hpos : 0 < ‖x • e j+y • e k‖ := by
+    have hh := compression_pythagoras (e.orthonormal.norm_eq_one j)
+      (e.orthonormal.norm_eq_one k) (e.orthonormal.inner_eq_zero hjk) x y
+    have : 0 < ‖x • e j+y • e k‖^2 := by rw [hh]; positivity
+    nlinarith only [this,norm_nonneg (x • e j+y • e k)]
+  apply axis_no_expanding_word ht hj hq htest hp hpos hr
+  rw [hP,h1,h2,smul_add,smul_smul,smul_smul]
+
+theorem axis_quadratic_root {a b c d : ℝ} (hb : b ≠ 0)
+    (htr : 1 < a+d-(a*d-b*c)) :
+    ∃ x y r : ℝ, x ≠ 0 ∧ 1 < r ∧ a*x+b*y=r*x ∧ c*x+d*y=r*y := by
+  let S := (a+d-2)^2+4*(a+d-(a*d-b*c)-1)
+  have hs : 0 < S := add_pos_of_nonneg_of_pos (sq_nonneg _) (by linarith)
+  have hs' := Real.sq_sqrt hs.le
+  have hh : 2-a-d < Real.sqrt S := by
+    have h : (2-a-d)^2 < S := by unfold S; linarith only [htr]
+    by_contra! hc
+    have hle := pow_le_pow_left₀ (Real.sqrt_nonneg S) hc 2
+    linarith only [h,hs',hle]
+  let r := (a+d+Real.sqrt S)/2
+  refine ⟨b,r-a,r,hb,by unfold r; linarith only [hh],by ring,?_⟩
+  have he : (Real.sqrt S)^2 = (a+d-2)^2+4*(a+d-(a*d-b*c)-1) := hs'
+  unfold r
+  linarith only [he]
+
+theorem axis_block_threshold [FiniteDimensional ℝ E] (hn : 2 ≤ finrank ℝ E)
+    (ht : 0 ≤ t) (hjk : j ≠ k) (hw : ∀ i, i ≠ j → 1 ≤ w i) (hg : 1 ≤ g)
+    {a b c d : ℝ} (h : axisBlock e j k (axisRates j w g) t a b c d)
+    (hb : b ≠ 0) (htr : 1 < a+d-(a*d-b*c)) :
+    g < criticalWeight e j w t := by
+  by_contra! hc
+  have htest := (axis_test_iff_weight e hn ht hw hg).mpr hc
+  obtain ⟨x,y,r,hx,hr,h1,h2⟩ := axis_quadratic_root hb htr
+  exact axis_block_returns ht (axis_rate_axis _ _ _) hjk (axis_rate_nonneg hw hg) htest
+    h hx hr h1 h2
+
+theorem axis_square_threshold [FiniteDimensional ℝ E] (hn : 2 ≤ finrank ℝ E)
+    (ht : 0 ≤ t) (hjk : j ≠ k) (hw : ∀ i, i ≠ j → 1 ≤ w i) (hg : 1 ≤ g)
+    {a b c d : ℝ} (h : axisBlock e j k (axisRates j w g) t
+      (a*a+b*c) (a*b+b*d) (c*a+d*c) (c*b+d*d))
+    (hb : b ≠ 0) (htr : 1 < a+d-(a*d-b*c)) :
+    g < criticalWeight e j w t := by
+  by_contra! hc
+  have htest := (axis_test_iff_weight e hn ht hw hg).mpr hc
+  obtain ⟨x,y,r,hx,hr,h1,h2⟩ := axis_quadratic_root hb htr
+  apply axis_block_returns ht (axis_rate_axis _ _ _) hjk (axis_rate_nonneg hw hg) htest
+    h (y:=y) hx (show 1 < r^2 by nlinarith)
+  · linarith only [congrArg (a * ·) h1,congrArg (b * ·) h2,congrArg (r * ·) h1]
+  · linarith only [congrArg (c * ·) h1,congrArg (d * ·) h2,congrArg (r * ·) h2]
+
+end PriceBlocks
+
+/-! ## A parametric lower bound from two pairs of triangular steps -/
+
+section PriceShear
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+set_option maxHeartbeats 2000000
+variable {k : ι} {w : ι → ℝ} {g : ℝ}
+
+/-- Conjugating the shears separately realizes the square of a signed
+two-step product. No reflection is inserted as a free physical step. -/
+theorem axis_triangle_square {s u v b h : ℝ}
+    (hd : ∀ r : ℝ, r = 1 ∨ r = -1 → axisBlock e j k q t (-s) 0 (r*v) h)
+    (hu : ∀ r : ℝ, r = 1 ∨ r = -1 → axisBlock e j k q t u (r*b) 0 h) :
+    let a := u*s+b*v
+    let f := b*h
+    let c := h*v
+    let d := h*h
+    axisBlock e j k q t (a*a+f*c) (a*f+f*d) (c*a+d*c) (c*f+d*d) := by
+  have h1 := axis_block_multiply (hu (-1) (Or.inr rfl)) (hd 1 (Or.inl rfl))
+  have h2 := axis_block_multiply (hu 1 (Or.inl rfl)) (hd (-1) (Or.inr rfl))
+  have h3 := axis_block_multiply h2 h1
+  dsimp only
+  ring_nf at h3 ⊢
+  exact h3
+
+theorem axis_triangle_trace {b c r : ℝ} (ht : 0 ≤ t)
+    (h : (2*t+2)*2*(2*t+3+(t+1)*r) < b*c*(t+2)^2) :
+    let s := (t+1)/(t+2)
+    let u := (t+1-r)/(t+2)
+    let h₀ := t/(t+2)
+    let a := u*s+(b/(t+2))*(c/(t+2))
+    let f := (b/(t+2))*h₀
+    let v := h₀*(c/(t+2))
+    let d := h₀*h₀
+    1 < a+d-(a*d-f*v) := by
+  dsimp only
+  field_simp
+  linarith only [h]
+
+/-- A two-parameter obstruction for any order of the remaining prices. -/
+theorem axis_shear_obstruction [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (ht : 0 < t) (hjk : j ≠ k)
+    (hw : ∀ i, i ≠ j → 1 ≤ w i) (hg : 1 ≤ g)
+    {b c r : ℝ} (hb : 0 < b) (hbr : b^2 ≤ 4*r) (hc : c^2 ≤ 4*t+3)
+    (hcost : (1-r)^2+g*w k*b^2 ≤ (2*t+2)^2)
+    (hgain : (2*t+2)*2*(2*t+3+(t+1)*r) < b*c*(t+2)^2) :
+    g < criticalWeight e j w t := by
+  let q := axisRates j w g
+  have hj : q j = 1 := axis_rate_axis _ _ _
+  have hk : q k = g*w k := by simp [q,axisRates,hjk.symm]
+  have hd : ∀ z : ℝ, z = 1 ∨ z = -1 →
+      axisBlock e j k q t (-((t+1)/(t+2))) 0 (z*(c/(t+2))) (t/(t+2)) := by
+    intro z hz
+    have hz' : z^2 = 1 := by rcases hz with rfl|rfl <;> norm_num
+    have hwork : ∀ x y : ℝ, (-(2*t+1))*x^2+(0+z*c)*x*y+0*y^2 ≤ x^2+y^2 := by
+      intro x y
+      rw [zero_mul,add_zero]
+      apply reflection_work
+      rw [zero_add,mul_pow,hz']
+      linarith
+    have hcap : (-(2*t+1))^2+(z*c)^2+q k*(0^2+0^2) ≤ (2*t+2)^2 := by
+      rw [mul_pow,hz']
+      linarith only [hc]
+    have h := axis_block_step e hjk ht.le hj hwork hcap
+    rw [show t + -(2*t+1) = -(t+1) by ring,neg_div,zero_div,add_zero,mul_div_assoc] at h
+    exact h
+  have hu : ∀ z : ℝ, z = 1 ∨ z = -1 →
+      axisBlock e j k q t ((t+1-r)/(t+2)) (z*(b/(t+2))) 0 (t/(t+2)) := by
+    intro z hz
+    have hz' : z^2 = 1 := by rcases hz with rfl|rfl <;> norm_num
+    have hwork : ∀ x y : ℝ, (1-r)*x^2+(z*b+0)*x*y+0*y^2 ≤ x^2+y^2 := by
+      intro x y
+      rw [zero_mul,add_zero]
+      apply reflection_work
+      rw [add_zero,mul_pow,hz']
+      linarith
+    have hcap : (1-r)^2+0^2+q k*((z*b)^2+0^2) ≤ (2*t+2)^2 := by
+      rw [mul_pow,hz',hk]
+      linarith only [hcost]
+    have h := axis_block_step e hjk ht.le hj hwork hcap
+    rw [show t + (1-r) = t+1-r by ring,zero_div,add_zero,mul_div_assoc] at h
+    exact h
+  have h := axis_triangle_square hd hu
+  exact axis_square_threshold hn ht.le hjk hw hg h (by positivity) (axis_triangle_trace ht.le hgain)
+
+def shearPrice (t : ℝ) := ((2*t+2)^2-1)*(t-1)/16
+
+theorem shear_price_one (ht : 5 ≤ t) : 1 ≤ shearPrice t := by
+  unfold shearPrice
+  obtain ⟨z,hz,rfl⟩ := exists_nonneg_add_of_le ht
+  rw [← sub_nonneg]
+  ring_nf
+  positivity
+
+theorem cubic_shear_gain (ht : 5 ≤ t) {b c : ℝ}
+    (hb : 0 < b) (hc : 0 < c) (hb2 : b^2 = 16/(t-1)) (hc2 : c^2 = 4*t+3) :
+    (2*t+2)*2*(2*t+3+(t+1)*(4/(t-1))) < b*c*(t+2)^2 := by
+  have ht' : 0 < t-1 := by linarith
+  have ht0 : 0 ≤ t := by linarith
+  apply (sq_lt_sq₀ (by positivity) (by positivity)).mp
+  rw [mul_pow (b*c),mul_pow b,hb2,hc2]
+  field_simp
+  obtain ⟨z,hz,rfl⟩ := exists_nonneg_add_of_le ht
+  rw [← sub_pos]
+  ring_nf
+  positivity
+
+theorem critical_weight_cubic_lower [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (ht : 5 ≤ t) (hjk : j ≠ k)
+    (hw : ∀ i, i ≠ j → 1 ≤ w i) (hk : w k = 1) :
+    ((2*t+2)^2-1)*(t-1)/16 < criticalWeight e j w t := by
+  let b := Real.sqrt (16/(t-1))
+  let c := Real.sqrt (4*t+3)
+  have ht' : 0 < t-1 := by linarith
+  have ht0 : 0 < t := by linarith
+  have hb : 0 < b := by unfold b; positivity
+  have hc : 0 < c := by unfold c; positivity
+  have hb2 : b^2 = 16/(t-1) := Real.sq_sqrt (by positivity)
+  have hc2 : c^2 = 4*t+3 := Real.sq_sqrt (by positivity)
+  apply axis_shear_obstruction e hn ht0 hjk hw (shear_price_one ht) hb
+    (r:=4/(t-1)) _ hc2.le _ (cubic_shear_gain ht hb hc hb2 hc2)
+  · exact le_of_eq (by rw [hb2]; ring)
+  · have hr : 4/(t-1) ≤ 1 := (div_le_iff₀ ht').mpr (by linarith)
+    have hr' : 0 ≤ 4/(t-1) := by positivity
+    have he : shearPrice t*w k*b^2 = (2*t+2)^2-1 := by
+      rw [hk,hb2,shearPrice]
+      field_simp
+    rw [he]
+    nlinarith only [hr,hr']
+
+end PriceShear
+
+/-! ## The cubic limit and nonuniform measurement prices -/
+
+section PriceLimit
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+variable {k : ι} {w : ι → ℝ}
+
+/-- The two explicit bounds have the same leading coefficient. -/
+theorem critical_weight_asymptotic [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (hjk : j ≠ k)
+    (hw : ∀ i, i ≠ j → 1 ≤ w i) (hk : w k = 1) :
+    Tendsto (fun t : ℝ => criticalWeight e j w t / t^3) atTop (𝓝 (1/4 : ℝ)) := by
+  let f : ℝ → ℝ := fun x => ((2+2*x)^2-x^2)*(1-x)/16
+  let g : ℝ → ℝ := fun x => (1+10*x)^3/4
+  have hf : Continuous f := by unfold f; fun_prop
+  have hg : Continuous g := by unfold g; fun_prop
+  have hf' : f 0 = 1/4 := by unfold f; norm_num
+  have hg' : g 0 = 1/4 := by unfold g; norm_num
+  have hl := (hf.tendsto 0).comp (tendsto_inv_atTop_zero (𝕜:=ℝ))
+  have hu := (hg.tendsto 0).comp (tendsto_inv_atTop_zero (𝕜:=ℝ))
+  rw [hf'] at hl
+  rw [hg'] at hu
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hl hu ?_ ?_
+  · filter_upwards [eventually_ge_atTop (5:ℝ)] with t ht
+    have ht0 : 0 < t := by linarith
+    have he : f t⁻¹ = (((2*t+2)^2-1)*(t-1)/16)/t^3 := by
+      unfold f
+      field_simp
+    exact he.le.trans (div_le_div_of_nonneg_right
+      (critical_weight_cubic_lower e hn ht hjk hw hk).le (by positivity))
+  · filter_upwards [eventually_ge_atTop (18:ℝ)] with t ht
+    have ht0 : 0 < t := by linarith
+    have he : ((t+10)^3/4)/t^3 = g t⁻¹ := by
+      unfold g
+      field_simp
+    exact (div_le_div_of_nonneg_right (critical_weight_cubic_upper e hn ht hw)
+      (by positivity : 0 ≤ t^3)).trans he.le
+
+theorem critical_weight_scale [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (ht : 0 ≤ t)
+    (hw : ∀ i, i ≠ j → 1 ≤ w i) {m : ℝ} (hm : 1 ≤ m) :
+    criticalWeight e j (fun i => m*w i) t = max 1 (criticalWeight e j w t / m) := by
+  let W : ι → ℝ := fun i => m*w i
+  have hm' : 0 < m := zero_lt_one.trans_le hm
+  have hW : ∀ i, i ≠ j → 1 ≤ W i := fun i hi => one_le_mul_of_one_le_of_one_le hm (hw i hi)
+  have he : ∀ g : ℝ, 1 ≤ g →
+      (criticalWeight e j W t ≤ g ↔ criticalWeight e j w t ≤ g*m) := by
+    intro g hg
+    rw [← axis_test_iff_weight e hn ht hW hg,← axis_test_iff_weight e hn ht hw
+      (one_le_mul_of_one_le_of_one_le hg hm)]
+    have hr : axisRates j W g = axisRates j w (g*m) := by
+      funext i
+      simp only [axisRates,W,mul_assoc]
+    rw [hr]
+  have hlo := (critical_weight_least e hn ht hW).1.1
+  refine le_antisymm ((he _ (le_max_left 1 _)).mpr ((div_le_iff₀ hm').mp
+    (le_max_right _ _))) (max_le hlo ?_)
+  exact (div_le_iff₀ hm').mpr ((he _ hlo).mp le_rfl)
+
+theorem critical_weight_profile [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (hjk : j ≠ k) (hk : 1 ≤ w k)
+    (hw : ∀ i, i ≠ j → w k ≤ w i) :
+    Tendsto (fun t : ℝ => criticalWeight e j w t / t^3) atTop (𝓝 (1/(4*w k))) := by
+  let u := fun i => w i / w k
+  have hm : 0 < w k := zero_lt_one.trans_le hk
+  have hu : ∀ i, i ≠ j → 1 ≤ u i := fun i hi =>
+    (one_le_div hm).mpr (hw i hi)
+  have huk : u k = 1 := div_self hm.ne'
+  have hl := critical_weight_asymptotic e hn hjk hu huk
+  have ht : Tendsto (fun t : ℝ => 1/t^3) atTop (𝓝 0) := by
+    simpa only [one_div,inv_pow,zero_pow (by decide : 3 ≠ 0)] using
+      (tendsto_inv_atTop_zero (𝕜:=ℝ)).pow 3
+  have hh := ht.max (hl.div_const (w k))
+  rw [max_eq_right (by positivity : 0 ≤ (1:ℝ)/4/w k),show (1:ℝ)/4/w k = 1/(4*w k) by ring] at hh
+  apply hh.congr'
+  filter_upwards [eventually_gt_atTop (0:ℝ)] with t ht'
+  have he := critical_weight_scale e hn ht'.le hu hk
+  have he' : (fun i => w k*u i) = w := by
+    funext i
+    exact mul_div_cancel₀ _ hm.ne'
+  rw [he'] at he
+  rw [he,show criticalWeight e j u t / t^3 / w k =
+    criticalWeight e j u t / w k / t^3 by ring]
+  rcases le_total 1 (criticalWeight e j u t / w k) with h|h
+  · rw [max_eq_right h,max_eq_right (div_le_div_of_nonneg_right h (by positivity : 0 ≤ t^3))]
+  · rw [max_eq_left h,max_eq_left (div_le_div_of_nonneg_right h (by positivity : 0 ≤ t^3))]
+
+theorem axis_planar_decay (e : OrthonormalBasis ι ℝ E) (hjk : j ≠ k) (hj : q j = 1)
+    (h : axisDecay e q t B) {x y : ℕ → ℝ} (hs : switchOrbit t (q k) B x y) :
+    ∃ n, (x n)^2+(y n)^2 < 1 := by
+  let v := fun n => (x n) • e j + (y n) • e k
+  have hx := e.orthonormal.norm_eq_one j
+  have hy := e.orthonormal.norm_eq_one k
+  have hxy := e.orthonormal.inner_eq_zero hjk
+  have hm : ∀ n, measuredExchange e q t B (v n) (v (n+1)) := by
+    intro n
+    obtain ⟨a,b,c,d,hw,hc,h1,h2⟩ := hs n
+    refine ⟨compressionLift (e j) (e k) a b c d,compression_lift_work hx hy hxy hw,?_,?_⟩
+    · rwa [compression_lift_cost e hjk,hj,one_mul]
+    · unfold v
+      rw [compression_lift_apply hx hy hxy,smul_add,smul_smul,smul_smul,h1,h2]
+  obtain ⟨K,r,_,hr,hr',hd⟩ := h
+  have hlim := ((tendsto_pow_atTop_nhds_zero_of_norm_lt_one
+    (show ‖r‖ < 1 by rw [Real.norm_eq_abs,abs_of_nonneg hr];exact hr')).const_mul K).mul_const (‖v 0‖^2)
+  rw [mul_zero,zero_mul] at hlim
+  obtain ⟨n,hn⟩ := (hlim.eventually (gt_mem_nhds (show (0 : ℝ) < 1 by norm_num))).exists
+  exact ⟨n,(compression_pythagoras hx hy hxy (x n) (y n)).symm.trans_lt ((hd v hm n).trans_lt hn)⟩
+
+theorem critical_weight_reflection [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (ht : 0 ≤ t) (hjk : j ≠ k)
+    (hw : ∀ i, i ≠ j → 1 ≤ w i) (hk : w k = 1) :
+    (t+1)^2 ≤ criticalWeight e j w t := by
+  let G := criticalWeight e j w t
+  obtain ⟨hg,hdec⟩ := (critical_weight_least e hn ht hw).1
+  by_contra! hl
+  obtain ⟨B,hb,hc,x,y,hxy,hn'⟩ := reflection_obstruction ht hg hl
+  have h : axisDecay e (axisRates j w G) t B := (hdec B hb).mpr hc
+  have hk' : axisRates j w G k = G := by simp [axisRates,hjk.symm,hk]
+  obtain ⟨n,hn''⟩ := axis_planar_decay e hjk (axis_rate_axis _ _ _) h
+    (x:=x) (y:=y) (by rw [hk']; exact hxy)
+  exact not_lt_of_ge (hn' n) hn''
+
+theorem axis_uniform_row {x y c d u H p : ℝ} (ht : 0 ≤ t)
+    (hu : u^2 ≤ 1) (hH : 0 < H) (hp : (t+2)/2 ≤ p) :
+    H*(c*x+(t*u+d)*y)^2 ≤ H*(t*(t+2))*y^2 + ((t+2)/2*c^2+p*H*d^2)*(H*x^2+y^2) := by
+  have hh : (c*x+(t*u+d)*y)^2 ≤ t*(t+2)*y^2+(t+2)/2*(c*x+d*y)^2 := by
+    linarith only [mul_nonneg ht (sq_nonneg (c*x+d*y-2*u*y)),
+      mul_le_mul_of_nonneg_right hu (show 0 ≤ t*(t+2)*y^2 by positivity)]
+  have h := switch_first_row c d H 1 x y
+  rw [one_mul] at h
+  linarith only [mul_le_mul_of_nonneg_left hh hH.le,
+    mul_le_mul_of_nonneg_left h (show 0 ≤ (t+2)/2 by positivity),
+    mul_le_mul_of_nonneg_right hp (show 0 ≤ H*d^2*(H*x^2+y^2) by positivity)]
+
+theorem axis_quarter_plane (ht : 0 ≤ t) :
+    let p := (t+2)*(2*t+1)/2
+    axisPlaneBound t (p^2) p := by
+  let p := (t+2)*(2*t+1)/2
+  dsimp only
+  intro a b c d r s u x y X Y ha hu hc _ _ hx hy
+  have hp : 0 < p := by unfold p; positivity
+  have hH : 0 < (t+2)*p/2 := by positivity
+  have hf : p*(t+2)^2+((t+2)*p/2)*(t*(t+2)) ≤ ((t+2)*p/2)*(t+2)^2 :=
+    le_of_eq (by ring)
+  have hw := switch_diagonal ht ha (le_trans (by
+    change a^2 ≤ a^2+c^2+p^2*(b^2+d^2)
+    exact (le_add_of_nonneg_right (sq_nonneg _)).trans (le_add_of_nonneg_right (by positivity))) hc)
+  apply axis_energy_rows (C:=(t+2)/2) (c:=c) (d:=d) (by positivity) hp hH hf hx
+  · rw [hy]
+    exact axis_uniform_row ht hu hH (by unfold p; nlinarith)
+  · change a^2+c^2+p^2*(b^2+d^2) ≤ _ at hc
+    have h' : c^2+p^2*(b^2+d^2) ≤ (2*t+1)*((t+2)^2-(t+a)^2) := by
+      linarith only [hw,hc]
+    have he := mul_le_mul_of_nonneg_left h' (show 0 ≤ (t+2)/2 by positivity)
+    unfold p at he ⊢
+    linarith only [he]
+
+theorem critical_weight_quarter [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (ht : 0 ≤ t) (hw : ∀ i, i ≠ j → 1 ≤ w i) :
+    criticalWeight e j w t ≤ ((t+2)*(2*t+1)/2)^2 := by
+  have hp : 1 ≤ (t+2)*(2*t+1)/2 := by nlinarith
+  have hg : 1 ≤ ((t+2)*(2*t+1)/2)^2 := one_le_pow₀ hp
+  exact (axis_test_iff_weight e hn ht hw hg).mp (axis_test_of_energy hn ht hg
+    (zero_lt_one.trans_le hp) (axis_rate_axis _ _ _) (axis_rate_floor hw hg)
+    (axis_quarter_plane ht))
+
+theorem critical_weight_zero [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (hw : ∀ i, i ≠ j → 1 ≤ w i) :
+    criticalWeight e j w 0 = 1 := by
+  have h := critical_weight_quarter e hn (le_refl (0 : ℝ)) hw
+  norm_num at h
+  exact le_antisymm h (critical_weight_least e hn le_rfl hw).1.1
+
+set_option maxHeartbeats 2500000
+
+theorem axis_planar_work {a b c d : ℝ} (ha : a < 1)
+    (hd : (b+c)^2 ≤ 4*(1-a)*(1-d)) (x y : ℝ) :
+    a*x^2+(b+c)*x*y+d*y^2 ≤ x^2+y^2 := by
+  apply le_of_mul_le_mul_left _ (sub_pos.mpr ha)
+  linarith only [sq_nonneg (2*(1-a)*x-(b+c)*y),mul_le_mul_of_nonneg_right hd (sq_nonneg y)]
+
+/-- An interior three-step example. The six-decimal lower estimate is
+certified by rational inequalities, including the sign of det(I−P). -/
+theorem critical_weight_three_steps [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (hjk : j ≠ k) (hw : ∀ i, i ≠ j → 1 ≤ w i) (hk : w k = 1) :
+    12570137/1000000 < criticalWeight e j w 2 := by
+  let g : ℝ := 12570137/1000000
+  let q := axisRates j w g
+  have hj : q j = 1 := axis_rate_axis _ _ _
+  have hk' : q k = g := by simp [q,axisRates,hjk.symm,hk]
+  have lift := fun a b c d (ha : a < (1:ℝ)) (hd : (b+c)^2 ≤ 4*(1-a)*(1-d))
+      (hc : a^2+c^2+g*(b^2+d^2) ≤ 36) =>
+    axis_block_step e hjk (by norm_num : (0:ℝ) ≤ 2) hj (axis_planar_work ha hd)
+      (by rw [hk']; norm_num; exact hc)
+  have h₁ := lift (-546100586/100000000) (-27779030/100000000)
+    (224574474/100000000) (11423648/100000000)
+    (by norm_num) (by norm_num) (by unfold g; norm_num)
+  have h₂ := lift (-440305519/100000000) (34633155/100000000)
+    (-374371297/100000000) (29446960/100000000)
+    (by norm_num) (by norm_num) (by unfold g; norm_num)
+  have h₃ := lift (90285671/100000000) (159992890/100000000)
+    (-110768675/100000000) (37643059/100000000)
+    (by norm_num) (by norm_num) (by unfold g; norm_num)
+  have h := axis_block_multiply h₃ (axis_block_multiply h₂ h₁)
+  norm_num at h
+  exact axis_block_threshold hn (by norm_num : (0:ℝ) ≤ 2) hjk hw
+    (show 1 ≤ g by unfold g; norm_num) h (by norm_num) (by norm_num)
+
+end PriceLimit
+
+/-! ## Dual bounds on a pair of transverse directions -/
+
+section PriceMoments
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+set_option maxHeartbeats 1900000
+
+variable {A : E →ₗ[ℝ] E} {v r z w : E} {g : ℝ}
+
+theorem cap_young (C V : E) (s : ℝ) :
+    2*s*⟪C,V⟫ ≤ ‖C‖^2 + s^2*‖V‖^2 := by
+  have h := sq_nonneg ‖C - s • V‖
+  rw [← real_inner_self_eq_norm_sq,inner_sub_left,inner_sub_right,inner_sub_right] at h
+  simp only [real_inner_smul_left,real_inner_smul_right,real_inner_self_eq_norm_sq C,real_inner_self_eq_norm_sq V,
+    real_inner_comm C V] at h
+  linarith only [h]
+
+theorem cap_polarize {F R M : ℝ} (hM : 0 < M)
+    (h : ∀ s : ℝ, 2*g*s*F ≤ R + g*s^2*M^2) :
+    g*F^2 ≤ M^2*R := by
+  have h' := h (F/M^2)
+  field_simp at h'
+  linarith only [h']
+
+theorem cap_split (U V v r : E) :
+    ‖(⟪v,z⟫ • U + ⟪r,z⟫ • V)‖^2 =
+      ⟪v,z⟫^2 * ‖U‖^2 + ⟪r,z⟫^2 * ‖V‖^2 + ⟪v,z⟫*⟪r,z⟫ * (2*⟪U,V⟫) := by
+  rw [← real_inner_self_eq_norm_sq]
+  simp only [inner_add_left,inner_add_right,real_inner_smul_left,real_inner_smul_right,
+    real_inner_self_eq_norm_sq U,real_inner_self_eq_norm_sq V,real_inner_comm U V]
+  ring
+
+theorem cap_moments (e : OrthonormalBasis ι ℝ E) (A : E →ₗ[ℝ] E)
+    (U V : E) (hv : ‖v‖ = 1) (hr : ‖r‖ = 1) :
+    (∑ i, ‖⟪v,e i⟫ • U + ⟪r,e i⟫ • V‖^2) =
+      ‖U‖^2+‖V‖^2+2*⟪v,r⟫*⟪U,V⟫ ∧
+    (∑ i, ⟪⟪v,e i⟫ • U + ⟪r,e i⟫ • V,A (e i)⟫) = ⟪U,A v⟫+⟪V,A r⟫ := by
+  constructor
+  · have h := e.sum_inner_mul_inner v r
+    simp_rw [real_inner_comm r (e _)] at h
+    simp_rw [cap_split, Finset.sum_add_distrib,← Finset.sum_mul,h,
+      e.sum_sq_inner_left,hv,hr]
+    ring
+  · have h : ∀ X Y, (∑ i, ⟪X,e i⟫*⟪Y,A (e i)⟫) = ⟪Y,A X⟫ := by
+      intro X Y
+      have h' := congrArg (fun z : E => ⟪Y,A z⟫) (e.sum_repr' X)
+      simpa only [map_sum,inner_sum,map_smul,real_inner_smul_right,
+        real_inner_comm X (e _)] using h'
+    simp_rw [inner_add_left,real_inner_smul_left,Finset.sum_add_distrib,h]
+
+/-- Dual Cauchy estimate with two transverse test vectors. They need not
+coincide, nor do they have to be perpendicular to each other. -/
+theorem cap_cost {M : ℝ} (hM : 0 < M) (hg : 0 < g) (hj : q j = 1)
+    (hweights : ∀ i, i ≠ j → g ≤ q i) (hc : axisCost e q A ≤ M^2)
+    (hv : ‖v‖ = 1) (hr : ‖r‖ = 1) (hzv : ⟪e j,v⟫ = 0) (hzr : ⟪e j,r⟫ = 0)
+    (C U V : E) :
+    g*(⟪C,A (e j)⟫+⟪U,A v⟫+⟪V,A r⟫)^2 ≤
+      M^2*(g*‖C‖^2+‖U‖^2+‖V‖^2+2*⟪v,r⟫*⟪U,V⟫) := by
+  classical
+  let f (i : ι) := ⟪v,e i⟫ • U + ⟪r,e i⟫ • V
+  have h0 : f j = 0 := by
+    simp [f,real_inner_comm (e j) v,real_inner_comm (e j) r,hzv,hzr]
+  obtain ⟨h₁,h₂⟩ := cap_moments e A U V hv hr
+  apply cap_polarize hM
+  intro s
+  have h : ∀ i, 2*(g*s)*⟪f i,A (e i)⟫ ≤ ‖f i‖^2 + g*s^2*(q i*‖A (e i)‖^2)
+      - (if i = j then g*s^2*‖A (e j)‖^2 else 0) := by
+    intro i
+    by_cases hi : i = j
+    · subst i
+      rw [h0,hj,ite_eq_left rfl,inner_zero_left,norm_zero]
+      exact le_of_eq (by ring)
+    rw [ite_eq_right hi,sub_zero]
+    have hc' := mul_nonneg (sub_nonneg.mpr (hweights i hi))
+      (show 0 ≤ g*s^2*‖A (e i)‖^2 by positivity)
+    linarith only [hc',cap_young (f i) (A (e i)) (g*s)]
+  have hs := Finset.sum_le_sum (s:=Finset.univ) (fun i _ => h i)
+  simp only [Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+    Finset.sum_ite_eq',Finset.mem_univ,ite_true,f,h₁,h₂] at hs
+  unfold axisCost at hc
+  linarith only [hs,mul_le_mul_of_nonneg_left hc (show 0 ≤ g*s^2 by positivity),
+    mul_le_mul_of_nonneg_left (cap_young C (A (e j)) s) hg.le]
+
+/-- Pair the work inequality with a positive semidefinite form on a plane. -/
+theorem cap_price_work (ha : axisWork A) (hz : ‖z‖ = 1) (hr : ‖r‖ = 1)
+    (hzr : ⟪z,r⟫ = 0) {l m n : ℝ} (hl : 0 ≤ l) (hn : 0 ≤ n) (hm : m^2 ≤ l*n) :
+    l*⟪z,A z⟫ + m*(⟪z,A r⟫+⟪r,A z⟫) + n*⟪r,A r⟫ ≤ l+n := by
+  have hr' := ha r
+  rw [hr,one_pow] at hr'
+  rcases hl.eq_or_lt with h|h
+  · have hm0 : m = 0 := by nlinarith
+    rw [← h,hm0]
+    linarith only [mul_le_mul_of_nonneg_left hr' hn]
+  apply le_of_mul_le_mul_left _ h
+  linarith only [compression_work A ha hz hr hzr l m,
+    mul_nonneg (sub_nonneg.mpr hm) (sub_nonneg.mpr hr')]
+
+/-- The dual squared residual is affine in the cosine of the angle between
+the two transverse directions. The better of two work tests suffices. -/
+def capOffset (g a b x y m n : ℝ) : ℝ :=
+  min (b*(g*x*m+y*n)) (y*(a*m+b*n))
+
+def capSquare (g a b x y l m n s : ℝ) : ℝ :=
+  g*((a*x-l)^2+(b*x-m)^2)+(a*y-m)^2+(b*y-n)^2+2*s*capOffset g a b x y m n
+
+theorem cap_affine (hz : ‖z‖ = 1) (hv : ‖v‖ = 1) (hw : ‖w‖ = 1)
+    (hzv : ⟪z,v⟫ = 0) (hzw : ⟪z,w⟫ = 0) (g a b x y l m n : ℝ) :
+    ∃ r : E, ‖r‖ = 1 ∧ ⟪z,r⟫ = 0 ∧
+     let C := (a*x-l) • z + (b*x) • w - m • r
+     let U := (a*y) • z + (b*y) • w
+     let V := (-m) • z + (-n) • r
+     g*‖C‖^2+‖U‖^2+‖V‖^2+2*⟪v,r⟫*⟪U,V⟫ =
+       capSquare g a b x y l m n (1-⟪v,w⟫) := by
+  have hvz : ⟪v,z⟫ = 0 := (real_inner_comm _ _).trans hzv
+  have hwz : ⟪w,z⟫ = 0 := (real_inner_comm _ _).trans hzw
+  have h0 := le_total (b*(g*x*m+y*n)) (y*(a*m+b*n))
+  rcases h0 with h|h
+  · refine ⟨v,hv,hzv,?_⟩
+    dsimp only
+    unfold capSquare capOffset
+    rw [min_eq_left h,← real_inner_self_eq_norm_sq,← real_inner_self_eq_norm_sq,
+      ← real_inner_self_eq_norm_sq]
+    simp only [inner_sub_left,inner_sub_right,inner_add_left,inner_add_right,
+      real_inner_smul_left,real_inner_smul_right,real_inner_self_eq_norm_sq z,real_inner_self_eq_norm_sq v,real_inner_self_eq_norm_sq w,
+      hz,hv,hw,hzv,hzw,hvz,hwz,real_inner_comm v w]
+    ring
+  · refine ⟨w,hw,hzw,?_⟩
+    dsimp only
+    unfold capSquare capOffset
+    rw [min_eq_right h,← real_inner_self_eq_norm_sq,← real_inner_self_eq_norm_sq,
+      ← real_inner_self_eq_norm_sq]
+    simp only [inner_sub_left,inner_sub_right,inner_add_left,inner_add_right,
+      real_inner_smul_left,real_inner_smul_right,real_inner_self_eq_norm_sq z,real_inner_self_eq_norm_sq w,
+      hz,hw,hzw,hwz]
+    ring
+
+end PriceMoments
+
+section PriceNormals
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+set_option maxHeartbeats 2200000
+
+variable {A : E →ₗ[ℝ] E} {v z w : E} {g : ℝ}
+
+/-- A signed linear measurement of one step, with independently chosen
+input and output directions perpendicular to the distinguished axis. -/
+def capRead (t : ℝ) (A : E →ₗ[ℝ] E) (z v w : E) (a b x y : ℝ) : ℝ :=
+  ⟪a • z + b • w,axisStep t A (x • z + y • v)⟫
+
+theorem cap_linear (t : ℝ) (A : E →ₗ[ℝ] E) (z v w : E) (a b x y : ℝ) :
+    capRead t A z v w a b x y =
+      x*⟪a • z + b • w,axisStep t A z⟫ + y*⟪a • z + b • w,axisStep t A v⟫ := by
+  rw [capRead,map_add,map_smul,map_smul,inner_add_right,real_inner_smul_right,
+    real_inner_smul_right]
+
+theorem cap_read_eq (ht : 0 ≤ t) (A : E →ₗ[ℝ] E) (hz : ‖z‖ = 1)
+    (hzv : ⟪z,v⟫ = 0) (hzw : ⟪z,w⟫ = 0) (a b x y : ℝ) :
+    (t+2)*capRead t A z v w a b x y =
+    t*(a*x+b*y*⟪v,w⟫) + a*x*⟪z,A z⟫ + b*x*⟪w,A z⟫ + a*y*⟪z,A v⟫ + b*y*⟪w,A v⟫ := by
+  unfold capRead
+  rw [← real_inner_smul_right,axis_step_eq ht]
+  simp only [map_add,map_smul,inner_add_right,inner_add_left,real_inner_smul_right,
+    real_inner_smul_left,real_inner_self_eq_norm_sq z,hz,hzv,real_inner_comm z w,
+    hzw,real_inner_comm v w]
+  ring
+
+theorem cap_angle (hv : ‖v‖ = 1) (hw : ‖w‖ = 1) :
+    1-⟪v,w⟫ ∈ Set.Icc (0:ℝ) 2 := by
+  have h := abs_real_inner_le_norm v w
+  rw [hv,hw,one_mul,abs_le] at h
+  constructor <;> linarith
+
+/-- A work multiplier and a quadratic inequality on the full angular
+interval certify a normal bound in every finite dimension. -/
+theorem cap_support (ht : 0 ≤ t) (hg : 0 < g) (hj : q j = 1)
+    (hweights : ∀ i, i ≠ j → g ≤ q i) (ha : axisWork A)
+    (hc : axisCost e q A ≤ (2*t+2)^2)
+    (hv : ‖v‖ = 1) (hw : ‖w‖ = 1) (hzv : ⟪e j,v⟫ = 0) (hzw : ⟪e j,w⟫ = 0)
+    {a b x y l m n R : ℝ} (hl : 0 ≤ l) (hn : 0 ≤ n) (hm : m^2 ≤ l*n)
+    (hh : ∀ s ∈ Set.Icc (0:ℝ) 2,
+      let D := (t+2)*R-t*(a*x+b*y)-l-n+t*b*y*s
+      0 ≤ D ∧ (2*t+2)^2*capSquare g a b x y l m n s ≤ g*D^2) :
+    capRead t A (e j) v w a b x y ≤ R := by
+  have hz := e.orthonormal.norm_eq_one j
+  obtain ⟨r,hr,hzr,he⟩ := cap_affine hz hv hw hzv hzw g a b x y l m n
+  have h := cap_cost (by positivity : 0 < 2*t+2) hg hj hweights hc hv hr hzv hzr
+    ((a*x-l) • e j + (b*x) • w - m • r) ((a*y) • e j + (b*y) • w)
+    ((-m) • e j + (-n) • r)
+  dsimp only at he
+  rw [he] at h
+  obtain ⟨hd,hs⟩ := hh _ (cap_angle hv hw)
+  have hb := (sq_le_sq.mp (le_of_mul_le_mul_left (h.trans hs) hg))
+  rw [abs_of_nonneg hd] at hb
+  have hb' := (le_abs_self _).trans hb
+  simp only [inner_add_left,inner_sub_left,real_inner_smul_left] at hb'
+  apply le_of_mul_le_mul_left _ (show 0 < t+2 by positivity)
+  rw [cap_read_eq ht A hz hzv hzw]
+  linarith only [hb',cap_price_work ha hz hr hzr hl hn hm]
+
+/-- The minimum on a closed interval is at an endpoint or at the stationary
+point. The test uses no division, including for a constant polynomial. -/
+theorem cap_quadratic {a b c s : ℝ} (ha : 0 ≤ a) (hc : 0 ≤ c)
+    (h : 0 ≤ b ∨ (b ≤ -2*a ∧ 0 ≤ c+4*(b+a)) ∨ b^2 ≤ a*c)
+    (hs : s ∈ Set.Icc (0:ℝ) 2) :
+    0 ≤ c+2*b*s+a*s^2 := by
+  obtain ⟨hs,hs'⟩ := hs
+  rcases h with h|⟨hb,he⟩|hd
+  · positivity
+  · have h0 : b+a*(s+2)/2 ≤ 0 := by linarith only [hb,mul_le_mul_of_nonneg_left hs' ha]
+    linarith only [he,mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr hs') h0]
+  rcases ha.eq_or_lt with he|he
+  · have hb : b = 0 := by nlinarith
+    rw [← he,hb]
+    linarith
+  apply nonneg_of_mul_nonneg_right _ he
+  linarith only [hd,sq_nonneg (a*s+b)]
+
+end PriceNormals
+
+/-! ## Integer certificates for signed support inequalities -/
+
+section PriceChecksCap
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+/-- Codes for integral vertices, normals and repeated work tests. A block
+stores its length and the three independent entries of a symmetric form. -/
+abbrev CapVertex := ℤ × ℤ
+abbrev CapFace := ℤ × ℤ × ℤ
+abbrev CapGroup := ℕ × ℤ × ℤ × ℤ
+abbrev CapTests := List CapGroup × List CapGroup
+
+def capFace (u v : CapVertex) : CapFace :=
+  (v.2-u.2,u.1-v.1,v.2*u.1-u.2*v.1)
+
+def capFlip (f : CapFace) : CapFace := (-f.1,f.2)
+
+def capAccept (t G Q : ℤ) (f : CapFace) (l m n : ℤ) (v : CapVertex) : Bool :=
+  let a := f.1
+  let b := f.2.1
+  let x := v.1
+  let y := v.2
+  let H := t*b*y
+  let D := (t+2)*f.2.2 - t*(a*x+b*y) - l - n
+  let W := (2*t+2)^2
+  let C := G*(D^2-W*((a*x-l)^2+(b*x-m)^2))-W*Q*((a*y-m)^2+(b*y-n)^2)
+  let J := min (b*(G*x*m+Q*y*n)) (Q*y*(a*m+b*n))
+  let B := G*H*D-W*J
+  let A := G*H^2
+  decide (0 ≤ l ∧ 0 ≤ n ∧ m^2 ≤ l*n ∧ 0 ≤ D ∧ 0 ≤ C ∧
+    (0 ≤ B ∨ (B ≤ -2*A ∧ 0 ≤ C+4*(B+A)) ∨ B^2 ≤ A*C))
+
+def capCover (t G Q : ℤ) (f : CapFace) : List CapVertex → List CapGroup → Bool
+  | vs, [] => vs.isEmpty
+  | vs, c :: cs =>
+      let r := max |f.1| f.2.1
+      (vs.take c.1).all (capAccept t G Q f (c.2.1*r) (c.2.2.1*r) (c.2.2.2*r)) &&
+      capCover t G Q f (vs.drop c.1) cs
+
+def capPair (t G Q : ℤ) (vs : List CapVertex) (f : CapFace) (c : CapTests) : Bool :=
+  capCover t G Q f vs c.1 && capCover t G Q (capFlip f) vs c.2
+
+def capFaces : List CapVertex → List CapFace
+  | u :: v :: ps => capFace u v :: capFaces (v :: ps)
+  | _ => []
+
+def capTable (t G Q : ℤ) (vs : List CapVertex) : List CapFace → List CapTests → Bool
+  | [], _ => true
+  | _ :: _, [] => false
+  | f :: fs, c :: cs => capPair t G Q vs f c && capTable t G Q vs fs cs
+
+set_option maxHeartbeats 3000000
+
+theorem cap_scaled {t Q g a b x y R l m n : ℝ} (ht : 0 ≤ t) (hQ : 0 < Q)
+    (hg : 0 < g) (hb : 0 ≤ b) (hy : 0 ≤ y)
+    (h : let H := t*b*y
+         let D := (t+2)*R-t*(a*x+b*y)-l-n
+         let W := (2*t+2)^2
+         let C := Q*g*(D^2-W*((a*x-l)^2+(b*x-m)^2))-W*Q*((a*y-m)^2+(b*y-n)^2)
+         let J := min (b*(Q*g*x*m+Q*y*n)) (Q*y*(a*m+b*n))
+         let B := Q*g*H*D-W*J
+         let A := Q*g*H^2
+         0 ≤ D ∧ 0 ≤ C ∧ (0 ≤ B ∨ (B ≤ -2*A ∧ 0 ≤ C+4*(B+A)) ∨ B^2 ≤ A*C))
+    (s : ℝ) (hs : s ∈ Set.Icc (0:ℝ) 2) :
+    let D := (t+2)*R-t*(a*x+b*y)-l-n+t*b*y*s
+    0 ≤ D ∧ (2*t+2)^2*capSquare g a b x y l m n s ≤ g*D^2 := by
+  dsimp only at h ⊢
+  have hJ : min (b*(Q*g*x*m+Q*y*n)) (Q*y*(a*m+b*n)) = Q*capOffset g a b x y m n := by
+    rw [capOffset, mul_min_of_nonneg _ _ hQ.le]
+    congr 1 <;> ring
+  rw [hJ] at h
+  constructor
+  · exact add_nonneg h.1 (mul_nonneg (by positivity) hs.1)
+  have h' := cap_quadratic (by positivity : 0 ≤ Q*g*(t*b*y)^2) h.2.1 h.2.2 hs
+  apply le_of_mul_le_mul_left _ hQ
+  unfold capSquare
+  linarith only [h']
+
+variable {A : E →ₗ[ℝ] E} {v w : E} {T G Q : ℤ} {g : ℝ}
+
+/-- Each successful integer test implies the real-valued support inequality.
+No approximation to the matrix or to the state enters this implication. -/
+theorem cap_accept_sound (ht : 0 ≤ (T:ℝ)) (hQ : 0 < (Q:ℝ))
+    (hG : (Q:ℝ)*g = G) (hg : 0 < g) (hj : q j = 1)
+    (hweights : ∀ i, i ≠ j → g ≤ q i) (ha : axisWork A)
+    (hc : axisCost e q A ≤ (2*(T:ℝ)+2)^2)
+    (hv : ‖v‖ = 1) (hw : ‖w‖ = 1) (hzv : ⟪e j,v⟫ = 0) (hzw : ⟪e j,w⟫ = 0)
+    {l m n : ℤ} {f : CapFace} {u : CapVertex} (hb : 0 ≤ (f.2.1:ℝ))
+    (hy : 0 ≤ (u.2:ℝ)) (h : capAccept T G Q f l m n u = true) :
+    capRead T A (e j) v w f.1 f.2.1 u.1 u.2 ≤ f.2.2 := by
+  unfold capAccept at h
+  dsimp only at h
+  replace h := of_decide_eq_true h
+  apply cap_support ht hg hj hweights ha hc hv hw hzv hzw
+    (Int.cast_nonneg (R:=ℝ) h.1) (Int.cast_nonneg (R:=ℝ) h.2.1)
+    (show (m:ℝ)^2 ≤ (l:ℝ)*n by exact_mod_cast h.2.2.1)
+  apply cap_scaled ht hQ hg hb hy
+  dsimp only
+  rw [hG]
+  exact_mod_cast h.2.2.2
+
+end PriceChecksCap
+
+section PriceCapHull
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+variable {T G Q K H : ℤ} {vs : List CapVertex} {fs : List CapFace}
+
+theorem cap_cover_sound {f : CapFace} {cs : List CapGroup}
+    (h : capCover T G Q f vs cs = true) (u : CapVertex) (hu : u ∈ vs) :
+    ∃ l m n, capAccept T G Q f l m n u = true := by
+  induction cs generalizing vs with
+  | nil =>
+    simp [capCover] at h
+    simp [h] at hu
+  | cons c cs ih =>
+    rw [capCover] at h
+    obtain ⟨hl,hr⟩ := Bool.and_eq_true_iff.mp h
+    have hu' : u ∈ vs.take c.1 ++ vs.drop c.1 := by simpa
+    rcases List.mem_append.mp hu' with hu1|hu2
+    · exact ⟨_,_,_,List.all_eq_true.mp hl _ hu1⟩
+    · exact ih hr hu2
+
+theorem cap_table_sound {ts : List CapTests} (h : capTable T G Q vs fs ts = true)
+    {f : CapFace} (hf : f ∈ fs) : ∃ c, capPair T G Q vs f c = true := by
+  induction fs generalizing ts with
+  | nil => simp at hf
+  | cons u us ih =>
+    cases ts with
+    | nil => simp [capTable] at h
+    | cons c cs =>
+      rw [capTable] at h
+      obtain ⟨h₁,h₂⟩ := Bool.and_eq_true_iff.mp h
+      rcases List.mem_cons.mp hf with rfl|hr
+      · exact ⟨c,h₁⟩
+      · exact ih h₂ hr
+
+def capSegments : List CapVertex → List (CapVertex × CapVertex)
+  | u :: v :: ps => (u,v) :: capSegments (v :: ps)
+  | _ => []
+
+/-- Integral geometry for a polygon with an additional parabolic constraint.
+The scale is K, the maximum transverse coordinate is H and the output
+normals are fs. The three small-coordinate bounds are used only at t = 2. -/
+structure CapHull (K H : ℤ) (vs : List CapVertex) (fs : List CapFace) : Prop where
+  scale : 0 < K
+  height : 0 < H ∧ 100*H ≤ 141*K
+  start : vs.head? = some (K,0)
+  top : (0,H) ∈ vs
+  data : ∀ u ∈ vs, 0 ≤ u.1 ∧ 0 ≤ u.2 ∧ 3000*u.1+1693*u.2 ≤ 3979*K
+  sides : ∀ f ∈ fs, 0 ≤ f.1 ∧ 0 ≤ f.2.1 ∧ f.1*K ≤ f.2.2
+  roof : ∃ f ∈ fs, f.1 = 0 ∧ 0 < f.2.1 ∧ f.2.2 = f.2.1*H
+  edges : ∀ p ∈ capSegments vs,
+    (100*p.2.2 ≤ 17*K ∨
+      (6*K*p.1.1+p.1.2^2 ≤ 6*K^2 ∧ 6*K*p.2.1+p.2.2^2 ≤ 6*K^2)) ∧
+    (capFace p.1 p.2 ∈ fs ∨
+     (100*p.2.2 ≤ 17*K ∧ 2*(p.2.2-p.1.2)*(p.2.2*p.1.1-p.1.2*p.2.1) ≥
+       (2*(p.2.2-p.1.2)^2 + 3*(p.1.1-p.2.1)^2)*K))
+
+def capInside (fs : List CapFace) (x y : ℝ) : Prop :=
+  ∀ f ∈ fs, (f.1:ℝ)*x + (f.2.1:ℝ)*y ≤ (f.2.2:ℝ)
+
+def capRegion (K : ℝ) (fs : List CapFace) (x y : ℝ) : Prop :=
+  0 ≤ x ∧ 0 ≤ y ∧ 6*K*x + y^2 ≤ 6*K^2 ∧ capInside fs x y
+
+theorem cap_start (h : CapHull K H vs fs) : (K,0) ∈ vs := by
+  cases vs with
+  | nil => have hh := h.start; simp at hh
+  | cons u us =>
+    have hh := h.start
+    simp at hh
+    simp [hh]
+
+theorem cap_height (h : CapHull K H vs fs) {x y : ℝ} (hi : capInside fs x y) :
+    y ≤ H := by
+  obtain ⟨f,hf,ha,hb,hc⟩ := h.roof
+  have hh := hi f hf
+  rw [ha,hc,Int.cast_zero,zero_mul,zero_add,Int.cast_mul] at hh
+  exact le_of_mul_le_mul_left hh (by exact_mod_cast hb : (0:ℝ) < f.2.1)
+
+theorem cap_segment {x : ℝ} {u : CapVertex} {us : List CapVertex}
+    (hu : (u.2:ℝ) < x) (he : ∃ v ∈ u::us, x ≤ (v.2:ℝ)) :
+    ∃ p ∈ capSegments (u::us), p.1 ∈ u::us ∧ p.2 ∈ u::us ∧
+      (p.1.2:ℝ) < x ∧ x ≤ (p.2.2:ℝ) := by
+  induction us generalizing u with
+  | nil =>
+    obtain ⟨v,hv,h⟩ := he
+    simp at hv
+    exact False.elim (hu.not_ge (hv ▸ h))
+  | cons v us ih =>
+    rw [capSegments]
+    by_cases h : x ≤ (v.2:ℝ)
+    · exact ⟨(u,v),by simp,by simp,by simp,hu,h⟩
+    have he' : ∃ w ∈ v::us, x ≤ (w.2:ℝ) := by
+      obtain ⟨w,hw,hx⟩ := he
+      rcases List.mem_cons.mp hw with hwu|hwv
+      · subst w
+        exact False.elim (hu.not_ge hx)
+      exact ⟨w,hwv,hx⟩
+    obtain ⟨p,hp,h₁,h₂,h₃⟩ := ih (lt_of_not_ge h) he'
+    exact ⟨p,List.mem_cons_of_mem _ hp,List.mem_cons_of_mem _ h₁,
+      List.mem_cons_of_mem _ h₂,h₃⟩
+
+theorem cap_bracket (h : CapHull K H vs fs) {y : ℝ} (hy : 0 < y) (hy' : y ≤ H) :
+    ∃ p ∈ capSegments vs, p.1 ∈ vs ∧ p.2 ∈ vs ∧ (p.1.2:ℝ) < y ∧ y ≤ (p.2.2:ℝ) := by
+  cases vs with
+  | nil => have hh := h.start; simp at hh
+  | cons u us =>
+    have hh := h.start
+    simp at hh
+    exact cap_segment (by simpa [hh] using hy) ⟨(0,H),h.top,hy'⟩
+
+end PriceCapHull
+
+/-! ## Linear interpolation and the parabolic constraint -/
+
+section PriceCapCurve
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+set_option maxHeartbeats 1800000
+
+variable {K H : ℤ} {vs : List CapVertex} {fs : List CapFace}
+  {x y a b R k u v c d : ℝ}
+
+theorem cap_tangent (hk : 0 < k) (ha : 0 < a) (h : 6*k*x+y^2 ≤ 6*k^2)
+    (hr : (2*a^2+3*b^2)*k ≤ 2*a*R) : a*x+b*y ≤ R := by
+  apply le_of_mul_le_mul_left _ (show 0 < 6*a*k by positivity)
+  linarith only [mul_le_mul_of_nonneg_left h (sq_nonneg a),sq_nonneg (a*y-3*b*k),
+    mul_le_mul_of_nonneg_left hr (show 0 ≤ 3*k by positivity)]
+
+theorem cap_chord (ha : 0 ≤ a) (h₁ : c < y) (h₂ : y ≤ d)
+    (he : (d-c)*x+(u-v)*y ≤ d*u-c*v)
+    (hl : a*u+b*c ≤ R) (hr : a*v+b*d ≤ R) : a*x+b*y ≤ R := by
+  apply le_of_mul_le_mul_left _ (sub_pos.mpr (h₁.trans_le h₂))
+  linarith only [mul_le_mul_of_nonneg_left he ha,
+    mul_le_mul_of_nonneg_left hl (sub_nonneg.mpr h₂),
+    mul_le_mul_of_nonneg_left hr (sub_nonneg.mpr h₁.le)]
+
+theorem cap_parabolic (hk : 0 < k) (h₁ : c < y) (h₂ : y ≤ d)
+    (he : (d-c)*x+(u-v)*y ≤ d*u-c*v)
+    (hl : 6*k*u+c^2 ≤ 6*k^2) (hr : 6*k*v+d^2 ≤ 6*k^2) :
+    6*k*x+y^2 ≤ 6*k^2 := by
+  have hd := sub_pos.mpr (h₁.trans_le h₂)
+  apply le_of_mul_le_mul_left _ hd
+  linarith only [mul_le_mul_of_nonneg_left he hk.le,
+    mul_le_mul_of_nonneg_left hl (sub_nonneg.mpr h₂),
+    mul_le_mul_of_nonneg_left hr (sub_nonneg.mpr h₁.le),
+    mul_nonneg (mul_nonneg (sub_nonneg.mpr h₂) (sub_nonneg.mpr h₁.le)) hd.le]
+
+theorem cap_abscissa (hk : 0 < k) (h : 6*k*x+y^2 ≤ 6*k^2) : x ≤ k := by
+  apply le_of_mul_le_mul_left _ hk
+  linarith only [h,sq_nonneg y]
+
+/-- Every signed linear bound valid at the vertices and at the origin
+holds on the intersection with the parabolic cap. -/
+theorem cap_vertex_bound (h : CapHull K H vs fs) (hi : capRegion K fs x y)
+    (hr : 0 ≤ R) (hv : ∀ p ∈ vs, a*(p.1:ℝ)+b*(p.2:ℝ) ≤ R) :
+    a*x+b*y ≤ R := by
+  have hk : (0:ℝ) < K := by exact_mod_cast h.scale
+  obtain ⟨hx,hy,hp,hf⟩ := hi
+  have hh := cap_height h hf
+  rcases le_total a 0 with ha|ha
+  · have htop := hv _ h.top
+    simp only [Int.cast_zero,mul_zero,zero_add] at htop
+    have hH : (0:ℝ) < H := by exact_mod_cast h.height.1
+    have ht : b*y ≤ R := by
+      apply le_of_mul_le_mul_left _ hH
+      linarith only [mul_le_mul_of_nonneg_left htop hy,mul_le_mul_of_nonneg_right hh hr]
+    linarith only [ht,mul_nonpos_of_nonpos_of_nonneg ha hx]
+  rcases hy.eq_or_lt with hy|hy
+  · have h₀ := hv _ (cap_start h)
+    rw [← hy]
+    simp only [Int.cast_zero,mul_zero,add_zero] at h₀ ⊢
+    exact (mul_le_mul_of_nonneg_left (cap_abscissa hk hp) ha).trans h₀
+  obtain ⟨p,hse,hu,hv',h₁,h₂⟩ := cap_bracket h hy hh
+  apply cap_chord ha h₁ h₂ _ (hv _ hu) (hv _ hv')
+  rcases (h.edges p hse).2 with hmem|ht
+  · have hh' := hf _ hmem
+    simpa only [capFace,Int.cast_sub,Int.cast_mul] using hh'
+  apply cap_tangent hk (sub_pos.mpr (h₁.trans_le h₂)) hp
+  exact_mod_cast ht.2
+
+theorem cap_upper_curve (h : CapHull K H vs fs) (hi : capInside fs x y)
+    (hy : 17*(K:ℝ) < 100*y) : 6*(K:ℝ)*x+y^2 ≤ 6*(K:ℝ)^2 := by
+  have hk : (0:ℝ) < K := by exact_mod_cast h.scale
+  obtain ⟨p,hse,_,_,h₁,h₂⟩ :=
+    cap_bracket h (by linarith only [hk,hy]) (cap_height h hi)
+  have hh : ¬ 100*p.2.2 ≤ 17*K := by
+    intro hl
+    have hl' : 100*(p.2.2:ℝ) ≤ 17*(K:ℝ) := by exact_mod_cast hl
+    linarith only [hy,h₂,hl']
+  have hl := h.edges p hse
+  have he := hi _ (hl.2.resolve_right (fun he => hh he.1))
+  simp only [capFace,Int.cast_sub,Int.cast_mul] at he
+  obtain ⟨ha,hb⟩ := hl.1.resolve_left hh
+  exact cap_parabolic hk h₁ h₂ he (by exact_mod_cast ha) (by exact_mod_cast hb)
+
+end PriceCapCurve
+
+section PriceCapOutput
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+variable {A : E →ₗ[ℝ] E} {v w : E} {T G Q K H : ℤ} {g x y : ℝ}
+  {vs : List CapVertex} {fs : List CapFace}
+
+theorem cap_signed_vertices (ht : 0 ≤ (T:ℝ)) (hQ : 0 < (Q:ℝ))
+    (hG : (Q:ℝ)*g = G) (hg : 0 < g) (hj : q j = 1)
+    (hweights : ∀ i, i ≠ j → g ≤ q i) (ha : axisWork A)
+    (hc : axisCost e q A ≤ (2*(T:ℝ)+2)^2)
+    (hv : ‖v‖ = 1) (hw : ‖w‖ = 1) (hzv : ⟪e j,v⟫ = 0) (hzw : ⟪e j,w⟫ = 0)
+    (h : CapHull K H vs fs) (hi : capRegion K fs x y)
+    {f : CapFace} {cs : List CapGroup} (hb : 0 ≤ (f.2.1:ℝ)) (hr : 0 ≤ (f.2.2:ℝ))
+    (htest : capCover T G Q f vs cs = true) :
+    capRead T A (e j) v w f.1 f.2.1 x y ≤ f.2.2 := by
+  rw [cap_linear,mul_comm x,mul_comm y]
+  apply cap_vertex_bound h hi hr
+  intro p hp
+  obtain ⟨_,_,_,hh⟩ := cap_cover_sound htest p hp
+  have hv' := cap_accept_sound ht hQ hG hg hj hweights ha hc hv hw hzv hzw hb
+    (Int.cast_nonneg (h.data p hp).2.1) hh
+  rw [cap_linear,mul_comm (p.1:ℝ),mul_comm (p.2:ℝ)] at hv'
+  exact hv'
+
+theorem cap_read_eval {z : E} {X Y : ℝ} (hz : ‖z‖ = 1) (hw : ‖w‖ = 1) (hzw : ⟪z,w⟫ = 0)
+    (he : axisStep t A (x • z+y • v) = X • z+Y • w) (a b : ℝ) :
+    capRead t A z v w a b x y = a*X+b*Y := by
+  rw [capRead,he]
+  simp only [inner_add_left,inner_add_right,real_inner_smul_left,real_inner_smul_right,
+    real_inner_self_eq_norm_sq z,real_inner_self_eq_norm_sq w,hz,hw,hzw,real_inner_comm z w]
+  ring
+
+theorem cap_output (ht : 0 ≤ (T:ℝ)) (hQ : 0 < (Q:ℝ))
+    (hG : (Q:ℝ)*g = G) (hg : 0 < g) (hj : q j = 1)
+    (hweights : ∀ i, i ≠ j → g ≤ q i) (ha : axisWork A)
+    (hc : axisCost e q A ≤ (2*(T:ℝ)+2)^2)
+    (hv : ‖v‖ = 1) (hw : ‖w‖ = 1) (hzv : ⟪e j,v⟫ = 0) (hzw : ⟪e j,w⟫ = 0)
+    (h : CapHull K H vs fs) (hi : capRegion K fs x y)
+    {ts : List CapTests} (htest : capTable T G Q vs fs ts = true)
+    {X Y : ℝ} (he : axisStep T A (x • e j+y • v) = X • e j+Y • w) :
+    capInside fs |X| Y := by
+  have he' := cap_read_eval (e.orthonormal.norm_eq_one j) hw hzw he
+  intro f hf
+  obtain ⟨cs,hh⟩ := cap_table_sound htest hf
+  obtain ⟨h₁,h₂⟩ := Bool.and_eq_true_iff.mp hh
+  obtain ⟨ha',hb',hr'⟩ := h.sides f hf
+  have hr : 0 ≤ (f.2.2:ℝ) := Int.cast_nonneg
+    ((mul_nonneg ha' h.scale.le).trans hr')
+  have hb : 0 ≤ (f.2.1:ℝ) := Int.cast_nonneg hb'
+  rcases le_total 0 X with hp|hp
+  · rw [abs_of_nonneg hp,← he']
+    exact cap_signed_vertices ht hQ hG hg hj hweights ha hc hv hw hzv hzw h hi hb hr h₁
+  have hp' := cap_signed_vertices ht hQ hG hg hj hweights ha hc hv hw hzv hzw h hi
+    (f:=capFlip f) hb hr h₂
+  rw [he'] at hp'
+  simp only [capFlip,Int.cast_neg] at hp'
+  rw [abs_of_nonpos hp]
+  linarith only [hp']
+
+end PriceCapOutput
+
+/-! ## The invariant region near a sign reversal -/
+
+section PriceCapEquations
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+set_option maxHeartbeats 2300000
+
+variable {x y b k g D R : ℝ}
+
+theorem cap_lower_slope (hk : 0 < k) (hg : 25/2 ≤ g)
+    (hx : 4*k ≤ 5*x) (hp : 6*k*x+y^2 ≤ 6*k^2)
+    (b : ℝ) :
+    g*x*(4*k+6*k*b^2+2*x-2*b*y) ≥
+      3*(g*x^2*(1+b^2)+(g*x^2+y^2)) := by
+  have hx' : 0 < x := by linarith
+  have hg' : 0 < g := by linarith
+  have hxk := cap_abscissa hk hp
+  have h0 : 10*k ≤ g*x := by linarith only [hx,mul_le_mul_of_nonneg_right hg hx'.le]
+  have h1 : (3:ℝ)/10*y^2 ≤ k*(4*(k-x)+(6*k-3*x)*b^2-2*b*y) := by
+    linarith only [hp,sq_nonneg (3*k*b-y),sq_nonneg y,
+      mul_nonneg (mul_nonneg hk.le (sub_nonneg.mpr hxk)) (sq_nonneg b)]
+  apply le_of_mul_le_mul_left _ hk
+  linarith only [mul_le_mul_of_nonneg_left h1 (mul_nonneg hg'.le hx'.le),
+    mul_le_mul_of_nonneg_right h0 (sq_nonneg y)]
+
+theorem cap_dual_square (hg : 0 < g) (hx : 0 < x)
+    (hd : 3*(g*x^2*(1+b^2)+(g*x^2+y^2)) ≤ g*x*D) :
+    0 ≤ D ∧ 36*(g*x^2+y^2)*(1+b^2) ≤ g*D^2 := by
+  have hu : 0 ≤ 3*(g*x^2*(1+b^2)+(g*x^2+y^2)) := by positivity
+  refine ⟨nonneg_of_mul_nonneg_right (hu.trans hd) (mul_pos hg hx),?_⟩
+  apply le_of_mul_le_mul_left _ (show 0 < g*x^2 by positivity)
+  linarith only [pow_le_pow_left₀ hu hd 2,
+    sq_nonneg (g*x^2*(1+b^2)-(g*x^2+y^2))]
+
+theorem cap_negative_small (hk : 0 < k) (hg : 25/2 ≤ g) (hx : 0 ≤ x) (hy : 0 ≤ y)
+    (hx' : 5*x ≤ 4*k) (hy' : 100*y ≤ 141*k) :
+    36*(g*x^2+y^2) ≤ g*(3979*k/1000+2*x)^2 := by
+  have h : k^2*7 ≤ (3979*k/1000+2*x)^2-36*x^2 := by
+    linarith only [mul_le_mul_of_nonneg_right hx' hx, mul_le_mul_of_nonneg_right hx' hk.le,
+      sq_nonneg k]
+  have hy'' := pow_le_pow_left₀ (show 0 ≤ 100*y by positivity) hy' 2
+  have hg' : 0 < g := by linarith
+  linarith only [hy'',mul_le_mul_of_nonneg_right hg (sq_nonneg k),
+    mul_le_mul_of_nonneg_left h hg'.le,sq_nonneg k]
+
+theorem cap_negative_bound (hb : 0 ≤ b) (hy : 0 ≤ y) (hg : 0 < g)
+    (hd : 0 ≤ 4*R+2*x-2*b*y) (he : 36*(g*x^2+y^2)*(1+b^2) ≤ g*(4*R+2*x-2*b*y)^2)
+    (s : ℝ) (hs : s ∈ Set.Icc (0:ℝ) 2) :
+    let D := ((2:ℝ)+2)*R-2*(-1*x+b*y)-0-0+2*b*y*s
+    0 ≤ D ∧ (2*(2:ℝ)+2)^2*capSquare g (-1) b x y 0 0 0 s ≤ g*D^2 := by
+  dsimp only
+  have h : 4*R+2*x-2*b*y ≤ (2+2)*R-2*(-1*x+b*y)-0-0+2*b*y*s := by
+    linarith only [mul_nonneg (mul_nonneg hb hy) hs.1]
+  refine ⟨hd.trans h,?_⟩
+  simp only [capSquare,capOffset,mul_zero,add_zero,min_self]
+  linarith only [he,mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hd h 2) hg.le]
+
+theorem cap_low_height (hk : 0 < k) (hy : 0 ≤ y)
+    (hy' : 100*y ≤ 17*k) (hx : 4*x ≤ 3979*k/1000) :
+    6*k*x+y^2 ≤ 6*k^2 := by
+  linarith only [mul_le_mul_of_nonneg_left hx hk.le,
+    pow_le_pow_left₀ (show 0 ≤ 100*y by positivity) hy' 2,sq_nonneg k]
+
+end PriceCapEquations
+
+section PriceCapLocal
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+set_option maxHeartbeats 2600000
+
+variable {A : E →ₗ[ℝ] E} {v w z : E} {x y X Y g : ℝ}
+  {K H : ℤ} {vs : List CapVertex} {fs : List CapFace}
+
+theorem cap_positive_projection [FiniteDimensional ℝ E]
+    (hg : 1257/100 ≤ g) (hj : q j = 1) (hweights : ∀ i, i ≠ j → g ≤ q i)
+    (ha : axisWork A) (hc : axisCost e q A ≤ (2*(2:ℝ)+2)^2)
+    (hv : ‖v‖ = 1) (hw : ‖w‖ = 1) (hzv : ⟪e j,v⟫ = 0) (hzw : ⟪e j,w⟫ = 0)
+    (h : CapHull K H vs fs) (hi : capRegion K fs x y)
+    (he : axisStep 2 A (x • e j+y • v) = X • e j+Y • w) :
+    4*X ≤ 3979*(K:ℝ)/1000 := by
+  have hz := e.orthonormal.norm_eq_one j
+  have hw' := ha (e j)
+  rw [hz,one_pow] at hw'
+  have hr := (switch_two_planes A hj (by linarith : 1 ≤ g) hweights hv hw hzv hzw).trans hc
+  have h₁ : ⟪e j,A v⟫ ≤ 1693/1000 := by
+    have hg' : 0 < g := by linarith
+    by_contra! h₁
+    linarith only [hr,sq_nonneg ⟪e j,A (e j)⟫,sq_nonneg ⟪w,A (e j)⟫,
+      mul_nonneg hg'.le (sq_nonneg ⟪w,A v⟫),
+      mul_le_mul_of_nonneg_right hg (sq_nonneg ⟪e j,A v⟫),
+      mul_pos (sub_pos.mpr h₁) (show 0 < ⟪e j,A v⟫ + 1693/1000 by linarith)]
+  have hk : (0:ℝ) < K := by exact_mod_cast h.scale
+  have h₂ : 3000*x+1693*y ≤ 3979*(K:ℝ) := by
+    apply cap_vertex_bound h hi (by positivity)
+    intro u hu
+    exact_mod_cast (h.data u hu).2.2
+  have hx := cap_read_eq (by norm_num : (0:ℝ) ≤ 2) A hz hzv hzw 1 0 x y
+  rw [cap_read_eval hz hw hzw he] at hx
+  linarith only [hx,h₂,mul_le_mul_of_nonneg_left hw' hi.1,mul_le_mul_of_nonneg_left h₁ hi.2.1]
+
+theorem cap_negative_projection (hg : 25/2 ≤ g) (hj : q j = 1)
+    (hweights : ∀ i, i ≠ j → g ≤ q i)
+    (ha : axisWork A) (hc : axisCost e q A ≤ (2*(2:ℝ)+2)^2)
+    (hv : ‖v‖ = 1) (hw : ‖w‖ = 1) (hzv : ⟪e j,v⟫ = 0) (hzw : ⟪e j,w⟫ = 0)
+    (h : CapHull K H vs fs) (hi : capRegion K fs x y)
+    (he : axisStep 2 A (x • e j+y • v) = X • e j+Y • w)
+    (hY : 0 ≤ Y) (hY' : 100*Y ≤ 17*(K:ℝ)) :
+    6*(K:ℝ)*(-X)+Y^2 ≤ 6*(K:ℝ)^2 := by
+  have hz := e.orthonormal.norm_eq_one j
+  have hk : (0:ℝ) < K := by exact_mod_cast h.scale
+  have hg' : 0 < g := by linarith
+  have h₀ := (le_refl (0:ℝ))
+  have aux : ∀ b R : ℝ, 0 ≤ b → 0 ≤ 4*R+2*x-2*b*y →
+      36*(g*x^2+y^2)*(1+b^2) ≤ g*(4*R+2*x-2*b*y)^2 → -1*X+b*Y ≤ R := by
+    intro b R hb hd hs
+    rw [← cap_read_eval hz hw hzw he]
+    exact cap_support (by norm_num) hg' hj hweights ha hc hv hw hzv hzw h₀ h₀
+      (by norm_num : (0:ℝ)^2 ≤ 0*0) (cap_negative_bound hb hi.2.1 hg' hd hs)
+  rcases le_total (5*x) (4*(K:ℝ)) with hx|hx
+  · have hy' : 100*y ≤ 141*(K:ℝ) := by
+      have hh : 100*(H:ℝ) ≤ 141*(K:ℝ) := by exact_mod_cast h.height.2
+      linarith only [hh,cap_height h hi.2.2.2]
+    apply cap_low_height hk hY hY'
+    have hh := aux 0 (3979*(K:ℝ)/4000) h₀ (by linarith only [hi.1,hk])
+      (by linarith only [cap_negative_small hk hg hi.1 hi.2.1 hx hy'])
+    linarith only [hh]
+  let b := Y/(3*(K:ℝ))
+  have hb : 0 ≤ b := by unfold b; positivity
+  have hb' : 3*(K:ℝ)*b = Y := by unfold b; field_simp
+  have hbound := cap_dual_square hg' (by linarith only [hx,hk] : 0 < x)
+    (cap_lower_slope hk hg hx hi.2.2.1 b)
+  have hh := aux b ((K:ℝ)+3*(K:ℝ)*b^2/2) hb
+    (by linarith only [hbound.1]) (by linarith only [hbound.2])
+  linarith only [mul_le_mul_of_nonneg_left hh hk.le,
+    congrArg (fun u : ℝ => u^2) hb',congrArg (fun u : ℝ => u*Y) hb']
+
+end PriceCapLocal
+
+/-! ## A general sufficient condition in amplitude coordinates -/
+
+section PriceCapRegion
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+set_option maxHeartbeats 2200000
+
+variable {K H : ℤ} {vs : List CapVertex} {fs : List CapFace}
+
+theorem cap_extend [FiniteDimensional ℝ E] (hn : 2 ≤ finrank ℝ E)
+    {z : E} (hz : ‖z‖ = 1) (u : E) :
+    ∃ w : E, ‖w‖ = 1 ∧ ⟪z,w⟫ = 0 ∧ ∃ x y : ℝ, 0 ≤ y ∧ u = x • z+y • w := by
+  obtain ⟨w,hw,hzw,x,y,hu⟩ := compression_extend hn hz u
+  rcases le_total 0 y with h|h
+  · exact ⟨w,hw,hzw,x,y,h,hu⟩
+  exact ⟨-w,by rwa [norm_neg],by rw [inner_neg_right,hzw,neg_zero],
+    x,-y,neg_nonneg.mpr h,by rwa [neg_smul,smul_neg,neg_neg]⟩
+
+/-- Invariant amplitude regions give a scalar test for all products.
+The shape may have a curved boundary and need not come from a norm. -/
+theorem axis_test_of_region [FiniteDimensional ℝ E] (hn : 2 ≤ finrank ℝ E)
+    {k : ℝ} (hk : 0 < k) (R : ℝ → ℝ → Prop) (hstart : R k 0)
+    (hproj : ∀ x y, R x y → x ≤ k)
+    (hstep : ∀ A, axisWork A → axisCost e q A ≤ (2*t+2)^2 →
+      ∀ v w, ‖v‖ = 1 → ‖w‖ = 1 → ⟪e j,v⟫ = 0 → ⟪e j,w⟫ = 0 →
+      ∀ x y X Y : ℝ, R x y → 0 ≤ Y →
+        axisStep t A (x • e j+y • v) = X • e j+Y • w → R |X| Y) :
+    axisTest e j q t := by
+  have hz := e.orthonormal.norm_eq_one j
+  have lift (u : E) (x y : ℝ) (w : E) (hw : ‖w‖ = 1)
+      (hzw : ⟪e j,w⟫ = 0) (he : u = x • e j+y • w) (hr : R |x| y) :
+      ∃ v : E, ‖v‖ = 1 ∧ ⟪e j,v⟫ = 0 ∧ ∃ X Y : ℝ, R X Y ∧ 0 ≤ X ∧
+        (u = X • e j+Y • v ∨ -u = X • e j+Y • v) := by
+    rcases le_total 0 x with hx|hx
+    · rw [abs_of_nonneg hx] at hr
+      exact ⟨w,hw,hzw,x,y,hr,hx,Or.inl he⟩
+    rw [abs_of_nonpos hx] at hr
+    exact ⟨-w,by rwa [norm_neg],by rw [inner_neg_right,hzw,neg_zero],
+      -x,y,hr,neg_nonneg.mpr hx,Or.inr (by rw [he,neg_add,neg_smul,smul_neg])⟩
+  intro p hp
+  have hv : ∃ v : E, ‖v‖ = 1 ∧ ⟪e j,v⟫ = 0 ∧ ∃ X Y : ℝ, R X Y ∧ 0 ≤ X ∧
+      (axisProduct t p (k • e j) = X • e j+Y • v ∨
+       -axisProduct t p (k • e j) = X • e j+Y • v) := by
+    induction p with
+    | nil =>
+      obtain ⟨w,hw,hzw,_⟩ := cap_extend hn hz (0:E)
+      exact ⟨w,hw,hzw,k,0,hstart,hk.le,Or.inl (by rw [zero_smul,add_zero];rfl)⟩
+    | cons A p ih =>
+      obtain ⟨ha,hc⟩ := hp A (by simp)
+      obtain ⟨v,hv,hzv,x,y,hr,_,he⟩ := ih (fun D hD => hp D (List.mem_cons_of_mem _ hD))
+      obtain ⟨w,hw,hzw,X,Y,hY,hout⟩ := cap_extend hn hz (axisStep t A (x • e j+y • v))
+      have hR := hstep A ha hc.le v w hv hw hzv hzw x y X Y hr hY hout
+      have hh := lift _ _ _ _ hw hzw hout hR
+      change ∃ v : E, ‖v‖ = 1 ∧ ⟪e j,v⟫ = 0 ∧ ∃ X Y : ℝ, R X Y ∧ 0 ≤ X ∧
+        (axisStep t A (axisProduct t p (k • e j)) = X • e j+Y • v ∨
+         -axisStep t A (axisProduct t p (k • e j)) = X • e j+Y • v)
+      rcases he with he|he
+      · rwa [he]
+      rw [← he,map_neg,neg_neg] at hh
+      simpa only [or_comm] using hh
+  obtain ⟨v,_,hzv,X,Y,hr,hX,he⟩ := hv
+  have hX' : |⟪e j,axisProduct t p (k • e j)⟫| = X := by
+    rcases he with h|h
+    · rw [h,inner_add_right,real_inner_smul_right,real_inner_smul_right,
+        real_inner_self_eq_norm_sq,hz,hzv,one_pow,mul_one,mul_zero,add_zero,abs_of_nonneg hX]
+    rw [← abs_neg,← inner_neg_right,h,inner_add_right,real_inner_smul_right,
+      real_inner_smul_right,real_inner_self_eq_norm_sq,hz,hzv,one_pow,mul_one,mul_zero,
+      add_zero,abs_of_nonneg hX]
+  rw [map_smul,real_inner_smul_right,abs_mul,abs_of_pos hk] at hX'
+  apply le_of_mul_le_mul_left _ hk
+  rw [hX',mul_one]
+  exact hproj X Y hr
+
+end PriceCapRegion
+
+/-! ## Rational data for the quarter-step computation -/
+
+section PriceCapBook
+
+/-- Vertices in units of ten to the power minus thirteen. -/
+def capVertices : List CapVertex := [
+  (10000000000000,0),
+  (10000000000000,270000000000),
+  (9990280000000,810000000000),
+  (9980746673879,1074814614545),
+  (9951900392062,1598763510537),
+  (9890363228543,2347533953902),
+  (9748983547172,3510253185243),
+  (9534626228614,4668499569900),
+  (9452023881893,5044951891509),
+  (9401144355083,5257050330522),
+  (9341058300400,5496682655956),
+  (9261364383710,5807754151342),
+  (9254760478563,5833259588947),
+  (9249678200756,5852785203536),
+  (9238988431305,5893746694651),
+  (9238068924831,5897265487820),
+  (9236540481754,5903110753100),
+  (9236427785089,5903541601093),
+  (9235663148450,5906463910740),
+  (9235538407783,5906940492382),
+  (9235034974758,5908863270465),
+  (9234151192510,5912236525855),
+  (9232377449644,5918997792756),
+  (9228842513455,5932437439788),
+  (9221745886145,5959278747892),
+  (9207431493746,6012864048324),
+  (9178309993979,6119682646606),
+  (9086404751768,6443682808105),
+  (8958246380732,6845149709003),
+  (8681441289443,7608194982388),
+  (8564407061622,7905699363947),
+  (8514444721279,8029896631560),
+  (8444362485786,8202194488469),
+  (8420551335157,8260413900509),
+  (8414519413955,8275121924837),
+  (8407860288299,8291337127537),
+  (8403153773972,8302789831083),
+  (8402141789311,8305251526678),
+  (8401130743321,8307710099899),
+  (8400349871674,8309608307698),
+  (8399164014691,8312490004634),
+  (8396771447107,8318300111199),
+  (8392017292809,8329829369558),
+  (8382501503034,8352843315170),
+  (8363412976991,8398759070454),
+  (8324981548084,8490210166742),
+  (8247109433062,8671600881495),
+  (8038492299354,9137660419212),
+  (7668160413685,9881385090392),
+  (7134148109394,10792797957417),
+  (6491501244545,11730139519272),
+  (6112769338141,12211384821096),
+  (5952453751218,12407338996146),
+  (5891199329870,12480779922770),
+  (5841495304474,12539801970983),
+  (5826333944892,12557719348783),
+  (5812471128374,12574062853678),
+  (5775398125634,12617717487397),
+  (5773515202922,12619933358784),
+  (5768312145636,12626054612849),
+  (5765864444080,12628933403038),
+  (5764518897034,12630515453010),
+  (5762456003555,12632940208060),
+  (5758249883286,12637881179011),
+  (5749923845143,12647650135499),
+  (5733271331989,12667141766886),
+  (5699941072174,12705968023173),
+  (5633144315725,12783037693373),
+  (5499014100020,12934866413471),
+  (5228792022326,13229309936626),
+  (5057808200946,13402005613198),
+  (4854935534923,13589790678543),
+  (4505395755994,13794966060588),
+  (3882567775102,13981366163664),
+  (0,13981366163664)]
+
+/-- Consecutive runs of vertices share a work multiplier. Each row tests
+one face in both possible axial orientations. -/
+def capMultipliers : List CapTests := [
+  ([(48,8357680632631,940307552947,105792304469),
+       (4,6666892104074,1032027216939,159756624209),
+       (22,5584540211258,1037003362634,192563028189),
+       (1,3918719979645,977458434680,243810478038)],
+   [(75,0,0,0)]),
+  ([(48,8105200159040,1165948864335,167724020084),
+       (3,6677914234269,1199880614524,215593288355),
+       (23,5426686198105,1172331836010,253259887076),
+       (1,3928883236020,1078971140461,296312883845)],
+   [(75,0,0,0)]),
+  ([(48,8200022070940,1462843780479,260964166631),
+       (2,6693658455304,1447198593744,312890743340),
+       (23,5441602280516,1375419126375,347650871138),
+       (2,3943114242003,1229959924615,383656501770)],
+   [(75,0,0,0)]),
+  ([(49,7929263323627,1942728732475,475983048356),
+       (1,6718040543719,1853546607214,511404330291),
+       (1,6032990416131,1780971885622,525752676302),
+       (20,5317301444920,1691654695965,538185701907),
+       (3,4988986510196,1646865592515,543630710221),
+       (1,3340163055417,1354147204846,548989561879)],
+   [(75,0,0,0)]),
+  ([(49,8029342124636,2209716806323,608125583437),
+       (1,6730595517922,2077181736406,641055305519),
+       (1,6044944608630,1983788896841,651026376920),
+       (17,5475828783888,1896481014182,656821164267),
+       (6,4718109368563,1768921384456,663206937347),
+       (1,3350192568228,1475329509764,649693149889)],
+   [(75,0,0,0)]),
+  ([(49,8122157010645,2374943472137,694440711804),
+       (1,6737828749506,2211528076044,725880192711),
+       (1,6051781366913,2105801718595,732743073352),
+       (1,5651320515555,2037890524336,734872102504),
+       (16,5365630479223,1987393575495,736117263241),
+       (6,4724268897885,1867114239601,737916418197),
+       (1,3355747624145,1548778997333,714808338185)],
+   [(75,0,0,0)]),
+  ([(49,8148054702914,2461729681025,743749673193),
+       (1,7318707734038,2366570087765,765251760809),
+       (1,6055320038013,2170870590737,778270858048),
+       (1,5654733713392,2099150912692,779247048155),
+       (5,5421238684301,2055817190952,779597536420),
+       (11,5292035576067,2031311998843,779705347279),
+       (2,5009633516090,1976439032844,779759884233),
+       (4,4727422418446,1919579095970,779448836921),
+       (1,3358559599221,1588118688912,750953167740)],
+   [(75,0,0,0)]),
+  ([(49,8150169164252,2504400288921,769557131976),
+       (1,7320674933001,2405326591050,790309098898),
+       (1,6057070053156,2203621429226,801699065842),
+       (1,5656419094199,2129992040873,802073894922),
+       (1,5487379095060,2097941435029,802087515474),
+       (1,5422889403812,2085543043373,802061311210),
+       (1,5370601295290,2075417735052,802025422880),
+       (2,5354656570195,2072322863253,802016337234),
+       (10,5283093726071,2058352274943,801957017507),
+       (2,5151758498199,2032426437378,801814996725),
+       (5,4728973258373,1946009447459,800798093519),
+       (1,3359934092235,1607960560510,769520202833)],
+   [(75,0,0,0)]),
+  ([(49,8177812654536,2528525406794,781803277099),
+       (1,7321654422448,2424765620804,803027290911),
+       (1,6057940210337,2220051465813,813581570590),
+       (1,5657258783492,2145460075498,813644754770),
+       (1,5488204414579,2113009074804,813527888712),
+       (1,5423708979083,2100458787728,813452037336),
+       (1,5371416334255,2090210136752,813375494267),
+       (1,5355472506883,2087072180016,813349387753),
+       (1,5340895823770,2084201584055,813327274360),
+       (9,5290490284959,2074241081840,813247134738),
+       (2,5222654789402,2060753544277,813131509070),
+       (2,5012014476951,2018139335475,812624623518),
+       (4,4729743661387,1959271115580,811617622260),
+       (1,3360614369598,1617922942915,778927410683)],
+   [(75,0,0,0)]),
+  ([(49,8178340569351,2539270501206,788411123703),
+       (1,7322142964369,2434500891900,809434426713),
+       (1,6058375756852,2228275924035,819561841807),
+       (1,5657675106869,2153212856947,819475406374),
+       (1,5488615968744,2120555441557,819287668573),
+       (1,5424118245665,2107927689276,819185523247),
+       (1,5371824296537,2097614978784,819086469762),
+       (1,5355877907455,2094462676121,819057860816),
+       (1,5341301697323,2091572233998,819027768499),
+       (8,5292307319866,2081835901082,818932170241),
+       (2,5258061053822,2074998533490,818860578057),
+       (2,5152955213727,2053845522582,818614029363),
+       (5,4730126268121,1965916638175,817066608625),
+       (1,3360952194068,1622915625341,783663371241)],
+   [(75,0,0,0)]),
+  ([(49,8178604552776,2544646366776,791727377229),
+       (1,7322388780248,2439367274957,812646375482),
+       (1,6058592815665,2232392645936,822563436307),
+       (1,5657883626224,2157090893438,822399580825),
+       (1,5488821385632,2124331972464,822177661138),
+       (1,5424322186702,2111666258666,822062966490),
+       (1,5372026163837,2101324890870,821955471238),
+       (1,5356081422262,2098158409534,821919676801),
+       (1,5341504505986,2095260292519,821887482918),
+       (1,5302529475659,2087496322498,821804181656),
+       (1,5300551303313,2087098929616,821797902285),
+       (4,5292509595776,2085493796689,821781103526),
+       (2,5284506051433,2083896584708,821765541283),
+       (2,5258261169832,2078639593915,821705583243),
+       (1,5153154733826,2057420711413,821434674953),
+       (1,5012603210926,2028613982387,820985527156),
+       (5,4730318625151,1969239260599,819797475137),
+       (1,3361120931933,1625414067662,786038629631)],
+   [(75,0,0,0)]),
+  ([(49,8178737012936,2547333735384,793387676994),
+       (1,7322510315758,2441805109417,814257943694),
+       (1,6058701844927,2234450406220,824065739767),
+       (1,5657988171861,2159029843564,823863487130),
+       (2,5424425294933,2113533428963,823501719072),
+       (2,5356182795718,2100007800394,823353669940),
+       (1,5341606097663,2097104483417,823319266522),
+       (1,5302631575940,2089326805250,823230208742),
+       (1,5300650831066,2088934874412,823228891812),
+       (2,5295182739460,2087839487128,823214974535),
+       (3,5289027998114,2086607581344,823200633478),
+       (2,5275858102914,2083969789978,823170373584),
+       (1,5223355106834,2073414801098,823043589703),
+       (1,5153255177880,2059207300857,822845863739),
+       (1,5012701406896,2030360936280,822384019505),
+       (5,4730414281165,1970902298345,821166104858),
+       (1,3361205418674,1626663505792,787227744660)],
+   [(75,0,0,0)]),
+  ([(49,8178804121282,2548674987103,794216867597),
+       (1,7322571681840,2443022538726,815063257016),
+       (1,6058755548465,2235481512827,824819148789),
+       (1,5658041992876,2159995688838,824592921311),
+       (2,5424475230518,2114471048715,824224948196),
+       (2,5356232629570,2100934679662,824072969469),
+       (1,5341656281608,2098028187295,824036973298),
+       (1,5302681333190,2090245262992,823946412190),
+       (1,5300700903421,2089852266728,823944337991),
+       (1,5295232880334,2088755840841,823929950061),
+       (2,5292659225847,2088243191608,823926015492),
+       (2,5289078374305,2087522391661,823914759302),
+       (1,5284656755263,2086639587358,823906824829),
+       (1,5258412000306,2081369682002,823841827707),
+       (1,5223405781970,2074318389404,823753114392),
+       (1,5153304660281,2060102472731,823553521078),
+       (1,5012749802686,2031236175705,823085245405),
+       (5,4730461549432,1971735208608,821852094610),
+       (1,3361246156341,1627291212782,787825874106)],
+   [(75,0,0,0)]),
+  ([(49,8178835984644,2549350826946,794635037439),
+       (1,7322602627941,2443630618396,815465607323),
+       (1,6058781894432,2235998436593,825197060329),
+       (1,5658066722415,2160484034621,824962216400),
+       (2,5424500872886,2114938322715,824585379137),
+       (2,5356257471406,2101398377329,824432948533),
+       (1,5341681428943,2098489987144,824395891955),
+       (2,5300727893584,2090306416250,824298285357),
+       (1,5295258283741,2089213308934,824286940571),
+       (2,5292686077133,2088697028132,824279999183),
+       (2,5289101967598,2087983647182,824275224342),
+       (1,5284681986597,2087096614570,824263842102),
+       (1,5258436803942,2081825615405,824198912064),
+       (1,5223430320824,2074772139126,824109668342),
+       (1,5153329259300,2060550467811,823907811197),
+       (1,5012773484208,2031675058905,823437076897),
+       (5,4730484121973,1972154107841,822197416754),
+       (1,3361267881122,1627602531998,788122249063)],
+   [(75,0,0,0)]),
+  ([(49,8178868901811,2550023394431,795051172751),
+       (1,7322633275698,2444239452729,815868592261),
+       (1,6058808759554,2236513973314,825573962035),
+       (1,5658092609963,2160969479378,825329207689),
+       (2,5424526000084,2115406767307,824946878512),
+       (2,5356283690816,2101858734138,824790170441),
+       (1,5341706741646,2098951331514,824754503598),
+       (2,5302731856295,2091162003117,824661446552),
+       (1,5295284029563,2089669905378,824643265417),
+       (1,5292710725083,2089156015346,824638466596),
+       (1,5291296209372,2088873365362,824635734586),
+       (1,5289129094187,2088436486046,824628569012),
+       (1,5284707425703,2087553089105,824620465959),
+       (1,5275958162906,2085796920371,824598804370),
+       (1,5258462462401,2082279472085,824554293366),
+       (1,5223456832573,2075221192684,824462254903),
+       (1,5153353890401,2060998327457,824262062363),
+       (1,5012799266788,2032109049049,823784669495),
+       (5,4730508072810,1972569871039,822539954747),
+       (1,3361288573505,1627915782046,788420790267)],
+   [(75,0,0,0)]),
+  ([(49,8178902604198,2550693839188,795466014957),
+       (1,7322664335621,2444847348640,816271002494),
+       (1,6058837154122,2237025819263,825948014241),
+       (1,5658118839422,2161454261786,825695722977),
+       (2,5424551480501,2115874533871,825307872768),
+       (2,5356308861612,2102321752647,825149718930),
+       (1,5341730970133,2099415417385,825115513943),
+       (2,5302755693741,2091623877556,825022063592),
+       (1,5295308242470,2090130292402,825002896750),
+       (1,5292735149741,2089615694509,824997591455),
+       (1,5291321664816,2089330493844,824992731314),
+       (1,5289152951182,2088897219473,824988733320),
+       (1,5284733568247,2088008066322,824975872243),
+       (1,5275982779869,2086254799607,824957030849),
+       (1,5258486466408,2082737391897,824913227660),
+       (1,5223481801137,2075674034839,824818169746),
+       (1,5153378437052,2061446544700,824616687591),
+       (1,5012823337049,2032547135845,824135937308),
+       (5,4730533275497,1972982987988,822880137227),
+       (1,3361309539253,1628228623500,788718926189)],
+   [(75,0,0,0)]),
+  ([(49,8178935379552,2551366819562,795882635807),
+       (1,7322693961497,2445459042131,816676206625),
+       (1,6058863761919,2237541999209,826325594198),
+       (1,5658145347308,2161938181019,826061617661),
+       (2,5424576958948,2116342129642,825668811338),
+       (2,5356334367277,2102783801060,825508530801),
+       (1,5341756851658,2099875403036,825473122558),
+       (2,5302782119107,2092079455136,825377386493),
+       (1,5295334278139,2090586196785,825358781265),
+       (1,5292760835320,2090072220548,825354105926),
+       (1,5291347108226,2089787479465,825349692624),
+       (1,5289178836355,2089352987220,825344735029),
+       (1,5284758741301,2088465163176,825333180061),
+       (1,5276008925661,2086708898981,825312104367),
+       (1,5258511780066,2083192054270,825269451983),
+       (1,5223505520862,2076129639707,825176553114),
+       (1,5153402758575,2061895119049,824971709206),
+       (1,5012847644568,2032984513121,824486663798),
+       (5,4730557259114,1973398673024,823222742986),
+       (1,3361330217189,1628541898461,789017604247)],
+   [(75,0,0,0)]),
+  ([(49,8179000936064,2552713204329,796716463845),
+       (1,7322755512551,2446676368595,817482605065),
+       (1,6058917038318,2238574541164,827081134247),
+       (1,5658196263544,2162911472208,826798120588),
+       (2,5424626963884,2117279905933,826393082865),
+       (2,5372329593267,2106891302594,826269290424),
+       (1,5341807725602,2100797790027,826190604622),
+       (2,5302832276401,2092997285735,826093945607),
+       (1,5295384027352,2091503797331,826075712671),
+       (1,5292811031746,2090988350709,826069976159),
+       (1,5291396600670,2090705046508,826066900929),
+       (1,5289228992214,2090268639045,826060469270),
+       (1,5284807008103,2089384566616,826052467106),
+       (1,5276059190447,2087622182152,826026816248),
+       (1,5258561697963,2084103349534,825983799568),
+       (1,5223555878302,2077034294202,825887874048),
+       (1,5153452475949,2062790056002,825680033920),
+       (1,5012896052453,2033860030551,825188988680),
+       (5,4730603462542,1974234254221,823911985312),
+       (1,3361372794393,1629166326458,789612780735)],
+   [(75,0,0,0)]),
+  ([(49,8179133332195,2555402480628,798383101582),
+       (1,7322877639181,2449114100517,819098744088),
+       (1,6059026358312,2240632910250,828587885514),
+       (1,5658301641240,2164849664801,828265152398),
+       (2,5424730203747,2119148000250,827836238542),
+       (3,5356485188337,2105562529910,827668407826),
+       (2,5302932664013,2094833037876,827528036772),
+       (3,5292910838001,2092822259537,827504022659),
+       (1,5289328716919,2092101591428,827494244187),
+       (1,5284907834934,2091213497579,827483473516),
+       (1,5276157652956,2089453884466,827461539719),
+       (1,5258661223420,2085926932023,827414237367),
+       (1,5223655947663,2078845381187,827312932205),
+       (1,5153552226412,2064579454471,827097143207),
+       (1,5012994969935,2035606489784,826590452636),
+       (5,4730698863390,1975898975277,825285411997),
+       (1,3361455587107,1630419883022,790808899917)],
+   [(75,0,0,0)]),
+  ([(49,8179397947213,2560783286576,801722948699),
+       (1,7323122388951,2453989738397,822335790162),
+       (1,6059242400201,2244757568438,831611645196),
+       (1,5658508728731,2168736285025,831211419736),
+       (2,5424933800285,2122892322992,830733052409),
+       (3,5356686678133,2109267957999,830552837226),
+       (5,5295683843908,2097008269327,830382592929),
+       (1,5291697492837,2096203142697,830370145197),
+       (1,5285108148129,2094875732664,830352797391),
+       (1,5276360091278,2093105504203,830324423645),
+       (1,5258861144441,2089573252407,830277936089),
+       (1,5223853835847,2082474027407,830172170032),
+       (1,5153750274943,2068162824442,829938829052),
+       (1,5013190598889,2039105643762,829402302667),
+       (5,4730890325815,1979228065642,828035203957),
+       (1,3361624459915,1632921618554,793197766182)],
+   [(75,0,0,0)]),
+  ([(49,8179926143187,2571554890758,808429616654),
+       (1,7323610057379,2463752415683,828836587180),
+       (1,6059674545618,2253012114998,837679243683),
+       (1,5658924286538,2176511258016,837120451947),
+       (2,5425338749501,2130391266343,836549966237),
+       (3,5357091153546,2116680176745,836337266293),
+       (7,5292099385734,2103537954553,836127896271),
+       (1,5276758291743,2100429300030,836082117185),
+       (1,5259261502068,2096869524516,836022662331),
+       (1,5224253386631,2089727296246,835901295266),
+       (1,5154144899957,2075337744499,835643319571),
+       (1,5013579273436,2046114533119,835049064614),
+       (5,4731269566258,1985898931821,833559473242),
+       (1,3361958019190,1637936625123,797998182194)],
+   [(75,0,0,0)]),
+  ([(49,8180980187987,2593132709323,821947626526),
+       (1,7324585591880,2483302411318,841930343869),
+       (1,6060537225619,2269546899496,849898769246),
+       (3,5490658423023,2158423672451,848494368230),
+       (3,5373842675733,2134788214013,848056222278),
+       (8,5290728459074,2117796910123,847721403060),
+       (1,5260058397071,2111490443587,847593611480),
+       (1,5225046295734,2104267604143,847445534304),
+       (1,5154932550680,2089710389627,847128351262),
+       (1,5014357698101,2060148584567,846411932701),
+       (5,4732026961287,1999261046866,844679196933),
+       (1,3362620803874,1647989127249,807664117348)],
+   [(75,0,0,0)]),
+  ([(49,8183089564377,2636396089984,849383877399),
+       (2,6062250770321,2302733198417,874688359819),
+       (3,5492275343912,2188879617581,872351380850),
+       (11,5305920222624,2150151490769,871319439285),
+       (1,5287891712848,2146366642354,871214845839),
+       (1,5226621776096,2133450027671,870851042139),
+       (1,5156496940499,2118557872713,870414064399),
+       (1,5015900154182,2088324922102,869455301387),
+       (5,4733526847364,2026090587321,867227164947),
+       (1,3363931328578,1668179991697,827253654396)],
+   [(75,0,0,0)]),
+  ([(49,8265671037310,2733033126596,903673765550),
+       (2,6065640655602,2369552074450,925669249522),
+       (6,5430923809157,2236278697067,920827208537),
+       (10,5282259184508,2203823079956,919461919248),
+       (1,5159575842942,2176679315888,918279523055),
+       (1,5018932832552,2145101377968,916820382995),
+       (5,4736472567192,2080161461678,913564186275),
+       (1,3366484995344,1708920475697,867495086508)],
+   [(75,0,0,0)]),
+  ([(49,8335122982088,3025345283299,1098089866564),
+       (2,6076087079409,2586411907189,1100959625205),
+       (17,5318568261064,2403257230321,1085939867949),
+       (1,5028119204254,2329725635034,1079453631479),
+       (1,4745346944122,2256097842670,1072624938839),
+       (4,4567283326162,2208336718072,1067757507501),
+       (1,64468629471,95628976789,141850405029)],
+   [(75,0,0,0)]),
+  ([(49,8483028056623,3400640198894,1363234175952),
+       (3,6087834654605,2854632405270,1338559049573),
+       (17,5249455398890,2620312179873,1307952044216),
+       (1,4754861468006,2474598670416,1287868978063),
+       (1,4576523980267,2420170707769,1279841705191),
+       (3,4365953695960,2354262554787,1269494035635),
+       (1,82946175018,132352334085,211186836939)],
+   [(75,0,0,0)]),
+  ([(50,7774106557922,3494664513584,1570943229492),
+       (19,5405358481868,2835462141819,1487384339941),
+       (5,4582069991146,2571078590682,1442676592075),
+       (1,95044730922,159906868651,269033395058)],
+   [(75,0,0,0)]),
+  ([(50,7776977696648,3562568431670,1631982799156),
+       (19,5459725227361,2902481928559,1543008300748),
+       (5,4583531054462,2615189139882,1492127828110),
+       (1,98407108550,168176342801,287410967513)],
+   [(75,0,0,0)]),
+  ([(50,7778407731264,3596706014132,1663103118150),
+       (19,5460615362893,2927993632289,1569996445638),
+       (5,4584237120430,2637394501810,1517340742953),
+       (1,100068868582,172374910164,296926607402)],
+   [(75,0,0,0)]),
+  ([(50,7779124777326,3613814954049,1678808207343),
+       (19,5461058045207,2940785914385,1583616530472),
+       (5,4584586552159,2648530967034,1530065187677),
+       (1,100894838466,174490282473,301768248417)],
+   [(75,0,0,0)]),
+  ([(50,7779480706371,3622385733376,1686703636996),
+       (19,5526146472465,2968137852532,1594210786041),
+       (5,4584758867786,2654110057787,1536460346551),
+       (1,101306596082,175552005836,304210268095)],
+   [(75,0,0,0)]),
+  ([(50,7779658265198,3626674714115,1690661598962),
+       (19,5526257623489,2971374916174,1597657853472),
+       (5,4584844490747,2656902214402,1539666043450),
+       (1,101512250510,176083860441,305436297122)],
+   [(75,0,0,0)]),
+  ([(50,7779749249069,3628815523612,1692638372117),
+       (19,5526311135712,2972997487010,1599387700171),
+       (5,4584888918515,2658296192163,1541267143189),
+       (1,101614846304,176350074530,306051230883)],
+   [(75,0,0,0)]),
+  ([(50,7779793732828,3629888109991,1693629438461),
+       (19,5526341324369,2973803044439,1600245809669),
+       (5,4584908454163,2658997509612,1542073920737),
+       (1,101666211699,176483226405,306358707405)],
+   [(75,0,0,0)]),
+  ([(50,7779838305705,3630960662641,1694620738324),
+       (19,5526367489167,2974615574946,1601112817066),
+       (5,4584930345030,2659695210785,1542875917832),
+       (1,101717517322,176616433976,306666595610)],
+   [(75,0,0,0)]),
+  ([(50,7779883052938,3632032905462,1695611995272),
+       (19,5526394637520,2975426453188,1601977990901),
+       (5,4584951925997,2660393423110,1543678817133),
+       (1,101768782006,176749679831,306974778566)],
+   [(75,0,0,0)]),
+  ([(50,7779927303474,3633106322160,1696604741054),
+       (19,5526423352524,2976234798531,1602840211644),
+       (5,4584972996295,2661092557639,1544483164035),
+       (1,101820123402,176882957457,307282878805)],
+   [(75,0,0,0)]),
+  ([(50,7780016807650,3635251466100,1698589289525),
+       (19,5526478733393,2977855206229,1604569936313),
+       (5,4585016882355,2662488273920,1546088921951),
+       (1,101922684734,177149651204,307900042119)],
+   [(75,0,0,0)]),
+  ([(50,7780195494055,3639543821217,1702563802760),
+       (19,5526588656521,2981098502703,1608035052933),
+       (5,4585101400877,2665285725255,1549310991443),
+       (1,102127521170,177683577183,309137568791)],
+   [(75,0,0,0)]),
+  ([(50,7780550977141,3648137872633,1710535664743),
+       (19,5526811231898,2987584589177,1614974947214),
+       (5,4585271907757,2670881872339,1555765965358),
+       (1,102536644745,178753442314,311623158910)],
+   [(75,0,0,0)]),
+  ([(50,7781264624720,3665343238918,1726549822816),
+       (19,5527249561253,3000585001815,1628931397679),
+       (5,4585608568710,2682095288906,1568741647044),
+       (1,103352345492,180901324601,316638089705)],
+   [(75,0,0,0)]),
+  ([(50,7782691744222,3699845257665,1758884378383),
+       (20,5190380927867,2913809449164,1635773101058),
+       (4,4586270074078,2704598088863,1594945501277),
+       (1,104973079442,185229908402,326846836824)],
+   [(75,0,0,0)]),
+  ([(50,7785539170435,3769231405783,1824806873274),
+       (20,5191930432868,2963725418631,1691792382549),
+       (4,4587547583071,2749907090216,1648372876335),
+       (1,108170823099,194019435169,348000876257)],
+   [(75,0,0,0)]),
+  ([(50,8024140848629,3972713394754,1966871222053),
+       (21,5053267627364,3013587612578,1797195590733),
+       (3,4589909515176,2841774184629,1759442204630),
+       (1,114380118874,212136590297,393441914440)],
+   [(75,0,0,0)]),
+  ([(50,8235699874324,4426944799120,2379620500205),
+       (22,5059604651451,3287592414894,2136187435787),
+       (2,4594896678358,3096368978441,2086554175596),
+       (1,129585893638,264290062434,539018832540)],
+   [(75,0,0,0)]),
+  ([(53,6829576139045,4567544876036,3054723422050),
+       (21,4779104878976,3635365891817,2765347382422),
+       (1,148744096835,362307017290,882498045790)],
+   [(75,0,0,0)]),
+  ([(67,6847664708557,5259518221724,4039703037751),
+       (7,4777467178060,4167404562321,3635244395990),
+       (1,157695383807,477740996930,1447324928864)],
+   [(75,0,0,0)]),
+  ([(71,6150323572373,5549885320245,5008066113179),
+       (3,5062903673835,4893252345131,4729285812188),
+       (1,153799395764,587946619451,2247611088523)],
+   [(75,0,0,0)]),
+  ([(71,6152785505845,5748841142946,5371416646241),
+       (3,5207467424166,5160335716391,5113630587933),
+       (1,150628535230,618402935493,2538842922735)],
+   [(75,0,0,0)]),
+  ([(72,6154047353684,5850503366680,5561931469875),
+       (2,5206636005189,5250938459809,5295617877117),
+       (1,148756600193,633212455831,2695396464457)],
+   [(75,0,0,0)]),
+  ([(72,6154691238869,5901897430128,5659486710850),
+       (2,5279593306143,5344334037106,5409868647828),
+       (1,147755605194,640496715750,2776449951614)],
+   [(75,0,0,0)]),
+  ([(72,6155012943905,5927740993311,5708860989252),
+       (2,5279411284905,5367588417981,5457238292313),
+       (1,147239693730,644106856948,2817675265840)],
+   [(75,0,0,0)]),
+  ([(72,6155177316183,5940696679250,5733689741493),
+       (2,5279320858807,5379247187871,5481064910074),
+       (1,146978099626,645903856266,2838462278443)],
+   [(75,0,0,0)]),
+  ([(72,6155262463045,5947181266600,5746134341170),
+       (2,5279271430141,5385087969322,5493025471618),
+       (1,146846660206,646800663518,2848897603426)],
+   [(75,0,0,0)]),
+  ([(72,6155298964796,5950431074952,5752381838847),
+       (2,5279251758102,5388006368025,5499001364605),
+       (1,146780641501,647248446207,2854126721594)],
+   [(75,0,0,0)]),
+  ([(72,6155320101863,5952054119448,5755500551489),
+       (2,5279238267774,5389468996141,5502001346991),
+       (1,146747733317,647472431129,2856742926107)],
+   [(75,0,0,0)]),
+  ([(72,6155341935828,5953676912406,5758618960063),
+       (2,5279228071991,5390929310100,5504993993479),
+       (1,146714497059,647695917791,2859362982786)],
+   [(75,0,0,0)]),
+  ([(72,6155365123501,5955298914182,5761735404105),
+       (2,5279214136679,5392392903004,5507998059475),
+       (1,146680734941,647918632513,2861988348576)],
+   [(75,0,0,0)]),
+  ([(72,6155384125064,5956924974426,5764864455246),
+       (2,5279200050337,5393857032396,5511004206799),
+       (1,146648198540,648143035195,2864606577235)],
+   [(75,0,0,0)]),
+  ([(72,6155425656350,5960175155798,5771118013773),
+       (2,5279179327835,5396780324147,5517001044755),
+       (1,146581609401,648589605968,2869858495161)],
+   [(75,0,0,0)]),
+  ([(72,6155509394662,5966679597068,5783642446384),
+       (2,5279131210328,5402636223460,5529030630258),
+       (1,146447522995,649481041539,2880387559291)],
+   [(75,0,0,0)]),
+  ([(72,6155671888409,5979711475247,5808780905713),
+       (2,5279037268125,5414362471280,5553156661239),
+       (1,146179012178,651261685169,2901523113709)],
+   [(75,0,0,0)]),
+  ([(73,5735137802377,5735511755400,5735885732810),
+       (1,5315587476448,5462027808734,5612502459152),
+       (1,145634395084,654804942301,2944150056168)],
+   [(75,0,0,0)]),
+  ([(73,5735302952390,5785563634269,5836264769979),
+       (1,5333632312727,5521722269112,5716445197107),
+       (1,144518592563,661821916659,3030808988707)],
+   [(75,0,0,0)]),
+  ([(73,5735642502722,5886821062051,6041984346162),
+       (1,5361174019492,5637049256090,5927120477730),
+       (1,142188810560,675567797536,3209759243883)],
+   [(75,0,0,0)]),
+  ([(73,5736411797656,6094095110621,6474081102839),
+       (1,5416666925649,5874319942289,6370639963295),
+       (1,137194923320,701832748398,3590287415955)],
+   [(75,0,0,0)]),
+  ([(74,5557392738645,6397036087808,7363537657538),
+       (1,126348731697,749154595551,4441933057061)],
+   [(75,0,0,0)]),
+  ([(74,5146060134708,6408483073732,7980601514806),
+       (1,105010738322,735902006551,5157108424388)],
+   [(75,156284754968,424246208366,1151646847142)]),
+  ([(74,3477935783676,6230628122768,11162002181425),
+       (1,35956736731,544138151424,8234516109235)],
+   [(75,779581805336,1965159696823,4953749058270)]),
+  ([(74,2614738453781,5481124796292,11489764488339),
+       (1,7955051631,296279693591,11034706111284)],
+   [(47,1490234366976,3319778639061,7395434205926),
+       (27,1433359620435,3286225616455,7534242382929),
+       (1,923168807405,2775079211241,8341989641446)]),
+  ([(56,2523688518846,4787897866595,9083516372869),
+       (18,1769272796521,4243133741243,10176036155362),
+       (1,2,2037473,13981360666402)],
+   [(56,2523688518846,4787897866595,9083516372869),
+       (18,1769272796521,4243133741243,10176036155362),
+       (1,2,2037473,13981360666402)])]
+
+set_option maxRecDepth 8000
+set_option maxHeartbeats 8000000
+
+theorem cap_kernel : capTable 2 12570138 1000000 capVertices
+    ((capFaces capVertices).drop 3) capMultipliers = true := by
+  decide +kernel
+
+theorem cap_geometry : CapHull 10000000000000 13981366163664 capVertices
+    ((capFaces capVertices).drop 3) := by
+  constructor <;> decide +kernel
+
+end PriceCapBook
+
+/-! ## The critical weight at relaxation one quarter -/
+
+section PriceBracket
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+set_option maxHeartbeats 2200000
+
+variable {K H : ℤ} {vs : List CapVertex} {fs : List CapFace}
+
+theorem cap_sufficient [FiniteDimensional ℝ E] (hn : 2 ≤ finrank ℝ E)
+    {g : ℝ} (hg : 1257/100 ≤ g) (hj : q j = 1) (hweights : ∀ i, i ≠ j → g ≤ q i)
+    {G Q : ℤ} (hQ : 0 < (Q:ℝ)) (hG : (Q:ℝ)*g = G) (h : CapHull K H vs fs)
+    {ts : List CapTests} (htest : capTable 2 G Q vs fs ts = true) :
+    axisTest e j q 2 := by
+  have hk : (0:ℝ) < K := by exact_mod_cast h.scale
+  apply axis_test_of_region hn hk (capRegion K fs)
+  · refine ⟨hk.le,le_rfl,le_of_eq (by ring),?_⟩
+    intro f hf
+    rw [mul_zero,add_zero]
+    exact_mod_cast (h.sides f hf).2.2
+  · exact fun _ _ hi => cap_abscissa hk hi.2.2.1
+  intro A ha hc v w hv hw hzv hzw x y X Y hi hY he
+  have h2 : ((2:ℤ):ℝ) = 2 := by norm_num
+  have hout := cap_output (by norm_num : (0:ℝ) ≤ ((2:ℤ):ℝ)) hQ hG
+    (by linarith) hj hweights ha (by rwa [h2]) hv hw hzv hzw h hi htest
+    (X:=X) (Y:=Y) (by rwa [h2])
+  refine ⟨abs_nonneg _,hY,?_,hout⟩
+  rcases lt_or_ge (17*(K:ℝ)) (100*Y) with h₁|h₁
+  · exact cap_upper_curve h hout h₁
+  rcases le_total 0 X with hX|hX
+  · rw [abs_of_nonneg hX]
+    exact cap_low_height hk hY h₁ (cap_positive_projection hg hj hweights ha hc
+      hv hw hzv hzw h hi he)
+  rw [abs_of_nonpos hX]
+  exact cap_negative_projection (by linarith : 25/2 ≤ g) hj hweights ha hc
+    hv hw hzv hzw h hi he hY h₁
+
+/-- A dimension-independent upper certificate at relaxation one quarter. -/
+theorem critical_weight_cap [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) {w : ι → ℝ} (hw : ∀ i, i ≠ j → 1 ≤ w i) :
+    criticalWeight e j w 2 ≤ 12570138/1000000 := by
+  have hg : 1 ≤ (12570138:ℝ)/1000000 := by norm_num
+  exact (axis_test_iff_weight e hn (by norm_num : (0:ℝ) ≤ 2) hw hg).mp
+    (cap_sufficient hn (by norm_num : (1257:ℝ)/100 ≤ 12570138/1000000)
+      (axis_rate_axis _ _ _) (axis_rate_floor hw hg) (by norm_num : (0:ℝ) < ((1000000:ℤ):ℝ))
+      (by norm_num : ((1000000:ℤ):ℝ)*(12570138/1000000) = ((12570138:ℤ):ℝ))
+      cap_geometry cap_kernel)
+
+/-- The same bracket holds in every dimension with at least one transverse
+direction at the baseline price, whatever the remaining prices. -/
+theorem critical_weight_bracket [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) {k : ι} (hjk : j ≠ k)
+    {w : ι → ℝ} (hw : ∀ i, i ≠ j → 1 ≤ w i) (hk : w k = 1) :
+    criticalWeight e j w 2 ∈ Set.Ioc (12570137/1000000) (12570138/1000000) :=
+  ⟨critical_weight_three_steps e hn hjk hw hk,critical_weight_cap e hn hw⟩
+
+end PriceBracket
+
+/-! ## Three-coordinate frames for a distinguished measurement -/
+
+section PriceThree
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+set_option maxHeartbeats 1700000
+
+variable {z v r : E}
+
+def axisFrame (z v r : E) : Prop :=
+  ‖z‖ = 1 ∧ ‖v‖ = 1 ∧ ‖r‖ ≤ 1 ∧ ⟪z,v⟫ = 0 ∧ ⟪z,r⟫ = 0 ∧ ⟪v,r⟫ = 0
+
+theorem axis_frame_angle {w : E} (hz : ‖z‖ = 1) (hv : ‖v‖ = 1) (hw : ‖w‖ = 1)
+    (hzv : ⟪z,v⟫ = 0) (hzw : ⟪z,w⟫ = 0) :
+    ∃ r : E, axisFrame z v r ∧ ⟪v,w⟫^2+⟪r,w⟫^2 = 1 := by
+  let c := ⟪v,w⟫
+  let d := w - c • v
+  have hd : ⟪v,d⟫ = 0 := by
+    rw [show d = w-c • v from rfl,inner_sub_right,real_inner_smul_right,real_inner_self_eq_norm_sq,hv]
+    unfold c
+    ring
+  have hd' : ⟪z,d⟫ = 0 := by simp [d,inner_sub_right,real_inner_smul_right,hzv,hzw]
+  have hwd : ⟪w,d⟫ = ‖d‖^2 := by
+    calc
+      _ = ⟪d+c • v,d⟫ := by rw [show d+c • v = w from sub_add_cancel _ _]
+      _ = _ := by rw [inner_add_left,real_inner_smul_left,hd,mul_zero,add_zero,
+        real_inner_self_eq_norm_sq]
+  have he : ⟪v,w⟫^2+‖d‖^2 = 1 := by
+    have h0 : ⟪w,d⟫ = ⟪w,w⟫-c*⟪w,v⟫ := by rw [← real_inner_smul_right,← inner_sub_right]
+    rw [real_inner_self_eq_norm_sq,hw,real_inner_comm v w,hwd] at h0
+    unfold c at h0
+    linarith only [h0]
+  by_cases h : d = 0
+  · rw [h,norm_zero] at he
+    exact ⟨0,⟨hz,hv,by simp,hzv,by simp,by simp⟩,by rw [inner_zero_left]; exact he⟩
+  have hpos := norm_pos_iff.mpr h
+  refine ⟨‖d‖⁻¹ • d,⟨hz,hv,?_,hzv,?_,?_⟩,?_⟩
+  · rw [norm_smul_of_nonneg (by positivity : 0 ≤ ‖d‖⁻¹),inv_mul_cancel₀ hpos.ne']
+  · rw [real_inner_smul_right,hd',mul_zero]
+  · rw [real_inner_smul_right,hd,mul_zero]
+  rw [real_inner_smul_left,real_inner_comm w d,hwd,show ‖d‖⁻¹ * ‖d‖^2 = ‖d‖ by field_simp]
+  exact he
+
+theorem axis_three_bessel (h : axisFrame z v r) (u : E) :
+    ⟪u,z⟫^2+⟪u,v⟫^2+⟪u,r⟫^2 ≤ ‖u‖^2 := by
+  obtain ⟨hz,hv,hr,hzv,hzr,hvr⟩ := h
+  have hvz : ⟪v,z⟫ = 0 := (real_inner_comm _ _).trans hzv
+  have hrz : ⟪r,z⟫ = 0 := (real_inner_comm _ _).trans hzr
+  have hrv : ⟪r,v⟫ = 0 := (real_inner_comm _ _).trans hvr
+  have hh := real_inner_self_nonneg (x:=u-⟪u,z⟫ • z-⟪u,v⟫ • v-⟪u,r⟫ • r)
+  simp only [inner_sub_left,inner_sub_right,real_inner_smul_left,real_inner_smul_right,
+    real_inner_self_eq_norm_sq z,real_inner_self_eq_norm_sq v,real_inner_self_eq_norm_sq r,
+    real_inner_self_eq_norm_sq u,hz,hv,hzv,hzr,hvr,hvz,hrz,hrv,
+    real_inner_comm u z,real_inner_comm u v,real_inner_comm u r] at hh
+  linarith only [hh,mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg r) hr 2)
+    (sq_nonneg ⟪u,r⟫)]
+
+theorem axis_three_pythagoras (hz : ‖z‖ = 1) (hv : ‖v‖ = 1) (hr : ‖r‖ = 1)
+    (hzv : ⟪z,v⟫ = 0) (hzr : ⟪z,r⟫ = 0) (hvr : ⟪v,r⟫ = 0) (x y u : ℝ) :
+    ‖x • z + y • v + u • r‖^2 = x^2+y^2+u^2 := by
+  have hvz : ⟪v,z⟫ = 0 := (real_inner_comm _ _).trans hzv
+  have hrz : ⟪r,z⟫ = 0 := (real_inner_comm _ _).trans hzr
+  have hrv : ⟪r,v⟫ = 0 := (real_inner_comm _ _).trans hvr
+  rw [← real_inner_self_eq_norm_sq]
+  simp only [inner_add_left,inner_add_right,real_inner_smul_left,real_inner_smul_right,
+    real_inner_self_eq_norm_sq z,real_inner_self_eq_norm_sq v,real_inner_self_eq_norm_sq r,
+    hz,hv,hr,hzv,hzr,hvr,hvz,hrz,hrv]
+  ring
+
+theorem axis_rotated_norm {a b : ℝ} (hab : a^2+b^2 = 1) (v r : E) :
+    ‖a • v-b • r‖^2+‖b • v+a • r‖^2 = ‖v‖^2+‖r‖^2 := by
+  rw [← real_inner_self_eq_norm_sq,← real_inner_self_eq_norm_sq]
+  simp only [inner_sub_left,inner_sub_right,inner_add_left,inner_add_right,
+    real_inner_smul_left,real_inner_smul_right,real_inner_self_eq_norm_sq v,
+    real_inner_self_eq_norm_sq r]
+  linarith only [congrArg (fun q : ℝ => q*(‖v‖^2+‖r‖^2)) hab]
+
+end PriceThree
+
+/-! ## Changing the embedding after each exchange -/
+
+section PriceTurn
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+variable {v r : E} {g : ℝ}
+
+theorem axis_frame_row (hf : axisFrame (e j) v r)
+    (hg : 1 ≤ g) (hj : q j = 1) (hprice : ∀ i, i ≠ j → g ≤ q i) (u : E) :
+    ⟪u,e j⟫^2 + g*(⟪u,v⟫^2 + ⟪u,r⟫^2) ≤ ∑ i, q i*⟪u,e i⟫^2 := by
+  classical
+  calc
+    _ ≤ g*‖u‖^2-(g-1)*⟪u,e j⟫^2 := by
+      linarith only [mul_le_mul_of_nonneg_left (axis_three_bessel hf u) (zero_le_one.trans hg)]
+    _ = ∑ i, (g*⟪u,e i⟫^2-(if i = j then (g-1)*⟪u,e j⟫^2 else 0)) := by
+      rw [Finset.sum_sub_distrib,← Finset.mul_sum,e.sum_sq_inner_left]
+      simp
+    _ ≤ _ := by
+      refine Finset.sum_le_sum fun i _ => ?_
+      by_cases h : i = j
+      · subst i
+        rw [ite_eq_left rfl,hj]
+        exact le_of_eq (by ring)
+      rw [ite_eq_right h,sub_zero]
+      exact mul_le_mul_of_nonneg_right (hprice i h) (sq_nonneg _)
+
+theorem axis_frame_cost [FiniteDimensional ℝ E] (hf : axisFrame (e j) v r)
+    (hg : 1 ≤ g) (hj : q j = 1) (hprice : ∀ i, i ≠ j → g ≤ q i)
+    (A : E →ₗ[ℝ] E) :
+    ‖A (e j)‖^2 + g*(‖A v‖^2+‖A r‖^2) ≤ axisCost e q A := by
+  have h := Finset.sum_le_sum (s:=Finset.univ)
+    (fun i _ => axis_frame_row hf hg hj hprice (adjoint A (e i)))
+  simp only [adjoint_inner_left] at h
+  rw [Finset.sum_add_distrib,← Finset.mul_sum,Finset.sum_add_distrib,
+    Finset.sum_comm (f:=fun i k => q k * ⟪e i,A (e k)⟫^2)] at h
+  simp only [← Finset.mul_sum,e.sum_sq_inner_right] at h
+  exact h
+
+set_option maxHeartbeats 1900000
+
+variable {F κ : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [Fintype κ]
+  {f : OrthonormalBasis κ ℝ F} {i k l : κ} {z v r : E} {a b g : ℝ}
+
+/-- Map the axis and two perpendicular input directions to a coordinate
+triple. The last two coordinates turn together. -/
+def axisTurn (f : OrthonormalBasis κ ℝ F) (i k l : κ) (z v r : E) (a b : ℝ) :
+    E →ₗ[ℝ] F where
+  toFun u := ⟪z,u⟫ • f i + ⟪a • v-b • r,u⟫ • f k + ⟪b • v+a • r,u⟫ • f l
+  map_add' u w := by simp only [inner_add_right,add_smul];abel
+  map_smul' c u := by simp only [real_inner_smul_right,RingHom.id_apply,smul_add,smul_smul]
+
+theorem axis_turn_eval (f : OrthonormalBasis κ ℝ F) (i k l : κ) (z v r : E)
+    (a b : ℝ) (u : E) :
+    axisTurn f i k l z v r a b u =
+      ⟪z,u⟫ • f i + ⟪a • v-b • r,u⟫ • f k + ⟪b • v+a • r,u⟫ • f l := rfl
+
+theorem axis_turn_contract (f : OrthonormalBasis κ ℝ F) (hik : i ≠ k)
+    (hil : i ≠ l) (hkl : k ≠ l) (hf : axisFrame z v r) (hab : a^2+b^2 = 1) (u : E) :
+    ‖axisTurn f i k l z v r a b u‖^2 ≤ ‖u‖^2 := by
+  have hh := f.orthonormal
+  rw [axis_turn_eval,axis_three_pythagoras (hh.norm_eq_one i) (hh.norm_eq_one k)
+    (hh.norm_eq_one l) (hh.inner_eq_zero hik) (hh.inner_eq_zero hil) (hh.inner_eq_zero hkl),
+    inner_sub_left,inner_add_left,real_inner_smul_left,real_inner_smul_left,
+    real_inner_smul_left,real_inner_smul_left,real_inner_comm u z,real_inner_comm u v,
+    real_inner_comm u r]
+  linarith only [axis_three_bessel hf u,congrArg (fun c => c*(⟪u,v⟫^2+⟪u,r⟫^2)) hab]
+
+variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
+
+theorem axis_adjoint_contract {L : E →ₗ[ℝ] F} (h : ∀ u, ‖L u‖^2 ≤ ‖u‖^2) (x : F) :
+    ‖adjoint L x‖^2 ≤ ‖x‖^2 := by
+  have h₁ := (le_abs_self _).trans (abs_real_inner_le_norm x (L (adjoint L x)))
+  rw [← adjoint_inner_left,real_inner_self_eq_norm_sq] at h₁
+  have h₂ := (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp (h (adjoint L x))
+  linarith only [h₁,mul_le_mul_of_nonneg_left h₂ (norm_nonneg x),
+    sq_nonneg (‖adjoint L x‖-‖x‖)]
+
+theorem axis_turn_work {L : E →ₗ[ℝ] F} (h : ∀ u, ‖L u‖^2 ≤ ‖u‖^2)
+    {A : E →ₗ[ℝ] E} (hA : axisWork A) :
+    axisWork (L ∘ₗ A ∘ₗ adjoint L) := by
+  intro x
+  change ⟪x,L (A (adjoint L x))⟫ ≤ ‖x‖^2
+  rw [← adjoint_inner_left]
+  exact (hA _).trans (axis_adjoint_contract h _)
+
+theorem axis_turn_adjoint (f : OrthonormalBasis κ ℝ F) (i k l : κ) (z v r : E)
+    (a b : ℝ) (u : F) :
+    adjoint (axisTurn f i k l z v r a b) u =
+    ⟪f i,u⟫ • z + ⟪f k,u⟫ • (a • v-b • r) + ⟪f l,u⟫ • (b • v+a • r) := by
+  refine ext_inner_left ℝ fun h => ?_
+  rw [adjoint_inner_right,axis_turn_eval,inner_add_left,inner_add_left,inner_add_right,
+    inner_add_right,real_inner_smul_right,real_inner_smul_right,real_inner_smul_right,
+    real_inner_smul_left,real_inner_smul_left,real_inner_smul_left,
+    real_inner_comm h z,real_inner_comm h (a • v-b • r),real_inner_comm h (b • v+a • r)]
+  ring
+
+theorem axis_turn_columns (f : OrthonormalBasis κ ℝ F) (hik : i ≠ k)
+    (hil : i ≠ l) (hkl : k ≠ l) (z v r : E) (a b : ℝ) :
+    let L := axisTurn f i k l z v r a b
+    adjoint L (f i) = z ∧ adjoint L (f k) = a • v-b • r ∧ adjoint L (f l) = b • v+a • r := by
+  have hh := f.orthonormal
+  simp only [axis_turn_adjoint,hh.inner_eq_zero hik,hh.inner_eq_zero hik.symm,
+    hh.inner_eq_zero hil,hh.inner_eq_zero hil.symm,hh.inner_eq_zero hkl,hh.inner_eq_zero hkl.symm,
+    real_inner_self_eq_norm_sq,hh.norm_eq_one,one_pow,zero_smul,one_smul,add_zero,zero_add,
+    and_self]
+
+variable {p : κ → ℝ}
+
+theorem axis_turn_price (hik : i ≠ k) (hil : i ≠ l) (hkl : k ≠ l)
+    (hf : axisFrame (e j) v r) (hab : a^2+b^2 = 1)
+    (hg : 1 ≤ g) (hj : q j = 1) (hprice : ∀ u, u ≠ j → g ≤ q u)
+    (hi : p i = 1) (hk : p k ≤ g) (hl : p l ≤ g) (A : E →ₗ[ℝ] E) :
+    let L := axisTurn f i k l (e j) v r a b
+    axisCost f p (L ∘ₗ A ∘ₗ adjoint L) ≤ axisCost e q A := by
+  classical
+  let L := axisTurn f i k l (e j) v r a b
+  have hL := axis_turn_contract f hik hil hkl hf hab
+  have h0 : ∀ u, u ≠ i → u ≠ k → u ≠ l → adjoint L (f u) = 0 := by
+    intro u hui huk hul
+    simp only [L,axis_turn_adjoint,f.orthonormal.inner_eq_zero hui.symm,
+      f.orthonormal.inner_eq_zero huk.symm,f.orthonormal.inner_eq_zero hul.symm,
+      zero_smul,add_zero]
+  have hc := axis_turn_columns f hik hil hkl (e j) v r a b
+  have h₁ : adjoint L (f i) = e j := hc.1
+  have h₂ : adjoint L (f k) = a • v-b • r := hc.2.1
+  have h₃ : adjoint L (f l) = b • v+a • r := hc.2.2
+  let D := L ∘ₗ A ∘ₗ adjoint L
+  have he : axisCost f p D = ‖D (f i)‖^2+p k*‖D (f k)‖^2+p l*‖D (f l)‖^2 := by
+    calc
+      _ = ∑ u, ((if u = i then ‖D (f i)‖^2 else 0)+
+          (if u = k then p k*‖D (f k)‖^2 else 0)+
+          (if u = l then p l*‖D (f l)‖^2 else 0)) := by
+        refine Finset.sum_congr rfl fun u _ => ?_
+        by_cases hui : u = i
+        · subst u; simp [hik,hil,hi]
+        by_cases huk : u = k
+        · subst u; simp [hik.symm,hkl]
+        by_cases hul : u = l
+        · subst u; simp [hil.symm,hkl.symm]
+        simp [D,hui,huk,hul,h0 u hui huk hul]
+      _ = _ := by simp [Finset.sum_add_distrib]
+  refine he.le.trans ?_
+  apply le_trans _ (axis_frame_cost hf hg hj hprice A)
+  have hh : ∀ u, p u ≤ g → p u*‖D (f u)‖^2 ≤ g*‖A (adjoint L (f u))‖^2 := fun u hu =>
+    (mul_le_mul_of_nonneg_right hu (sq_nonneg _)).trans
+      (mul_le_mul_of_nonneg_left (hL _) (zero_le_one.trans hg))
+  have h := add_le_add (add_le_add (hL (A (adjoint L (f i)))) (hh k hk)) (hh l hl)
+  change ‖D (f i)‖^2+_+_ ≤ _ at h
+  rw [h₁,h₂,h₃,map_add,map_sub,map_smul,map_smul,map_smul,map_smul] at h
+  linarith only [h,congrArg (fun x => g*x) (axis_rotated_norm hab (A v) (A r))]
+
+def axisState (f : OrthonormalBasis κ ℝ F) (i k l : κ) (x y a b : ℝ) : F :=
+  x • f i + (y*a) • f k + (y*b) • f l
+
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
+theorem axis_turn_input (f : OrthonormalBasis κ ℝ F) (i k l : κ)
+    (hf : axisFrame z v r) (x y a b : ℝ) :
+    axisTurn f i k l z v r a b (x • z+y • v) = axisState f i k l x y a b := by
+  obtain ⟨hz,hv,_,hzv,hzr,hvr⟩ := hf
+  have hvz : ⟪v,z⟫ = 0 := (real_inner_comm _ _).trans hzv
+  have hrz : ⟪r,z⟫ = 0 := (real_inner_comm _ _).trans hzr
+  have hrv : ⟪r,v⟫ = 0 := (real_inner_comm _ _).trans hvr
+  simp only [axis_turn_eval,axisState,inner_sub_left,inner_add_left,inner_add_right,
+    real_inner_smul_left,real_inner_smul_right,real_inner_self_eq_norm_sq z,
+    real_inner_self_eq_norm_sq v,hz,hv,hzv,hvz,hrz,hrv,one_pow,mul_one,mul_zero,zero_add,
+    add_zero,sub_zero]
+
+theorem axis_turn_inverse (f : OrthonormalBasis κ ℝ F) (hik : i ≠ k)
+    (hil : i ≠ l) (hkl : k ≠ l) (z v r : E) (x y : ℝ) (hab : a^2+b^2 = 1) :
+    adjoint (axisTurn f i k l z v r a b) (axisState f i k l x y a b) =
+    x • z + y • v := by
+  obtain ⟨h₁,h₂,h₃⟩ := axis_turn_columns f hik hil hkl z v r a b
+  rw [axisState,map_add,map_add,map_smul,map_smul,map_smul,h₁,h₂,h₃,
+    add_assoc,smul_sub,smul_add,smul_smul,smul_smul,smul_smul,smul_smul]
+  have h : y*a*a+y*b*b = y := by linarith only [congrArg (fun x => y*x) hab]
+  rw [show y*b*a = y*a*b by ring,show y • v = (y*a*a+y*b*b) • v by rw [h],add_smul]
+  abel
+
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
+theorem axis_turn_output (f : OrthonormalBasis κ ℝ F) (i k l : κ)
+    (hf : axisFrame z v r) {w : E} (hzw : ⟪z,w⟫ = 0) (x y a b : ℝ) :
+    axisTurn f i k l z v r a b (x • z+y • w) =
+    axisState f i k l x y (a*⟪v,w⟫-b*⟪r,w⟫) (b*⟪v,w⟫+a*⟪r,w⟫) := by
+  obtain ⟨hz,_,_,hzv,hzr,_⟩ := hf
+  have hvz : ⟪v,z⟫ = 0 := (real_inner_comm _ _).trans hzv
+  have hrz : ⟪r,z⟫ = 0 := (real_inner_comm _ _).trans hzr
+  simp only [axis_turn_eval,axisState,inner_sub_left,inner_add_left,inner_add_right,
+    real_inner_smul_left,real_inner_smul_right,real_inner_self_eq_norm_sq z,
+    hz,hzw,hvz,hrz,one_pow,mul_one,mul_zero,zero_add,add_zero]
+  rw [sub_zero,zero_add,mul_sub,mul_add]
+
+theorem axis_turn_update {A : E →ₗ[ℝ] E} {L : E →ₗ[ℝ] F} {u : E} {U : F}
+    (h1 : L u = U) (h2 : adjoint L U = u) (t : ℝ) :
+    axisStep t (L ∘ₗ A ∘ₗ adjoint L) U = L (axisStep t A u) := by
+  change (t+2)⁻¹ • (t • U+L (A (adjoint L U))) = L ((t+2)⁻¹ • (t • u+A u))
+  rw [h2,map_smul,map_add,map_smul,h1]
+
+/-- The map is rebuilt after each step. It preserves the input vector and
+the output amplitudes, including when both transverse directions agree. -/
+theorem axis_transfer_step (hn : 2 ≤ finrank ℝ E)
+    (hik : i ≠ k) (hil : i ≠ l) (hkl : k ≠ l)
+    (hg : 1 ≤ g) (hj : q j = 1) (hprice : ∀ u, u ≠ j → g ≤ q u)
+    (hi : p i = 1) (hk : p k ≤ g) (hl : p l ≤ g)
+    {A : E →ₗ[ℝ] E} (ha : axisWork A) (hv : ‖v‖ = 1) (hzv : ⟪e j,v⟫ = 0)
+    (x y t : ℝ) (hab : a^2+b^2 = 1) (f : OrthonormalBasis κ ℝ F) :
+    ∃ (D : F →ₗ[ℝ] F) (w : E) (X Y c s : ℝ),
+      axisWork D ∧ axisCost f p D ≤ axisCost e q A ∧
+      ‖w‖ = 1 ∧ ⟪e j,w⟫ = 0 ∧ c^2+s^2 = 1 ∧
+      axisStep t A (x • e j+y • v) = X • e j+Y • w ∧
+      axisStep t D (axisState f i k l x y a b) = axisState f i k l X Y c s := by
+  have hz := e.orthonormal.norm_eq_one j
+  obtain ⟨w,hw,hzw,X,Y,he⟩ := compression_extend hn hz (axisStep t A (x • e j+y • v))
+  obtain ⟨r,hf,hr⟩ := axis_frame_angle hz hv hw hzv hzw
+  let L := axisTurn f i k l (e j) v r a b
+  refine ⟨L ∘ₗ A ∘ₗ adjoint L,w,X,Y,a*⟪v,w⟫-b*⟪r,w⟫,b*⟪v,w⟫+a*⟪r,w⟫,
+    axis_turn_work (axis_turn_contract f hik hil hkl hf hab) ha,
+    axis_turn_price hik hil hkl hf hab hg hj hprice hi hk hl A,hw,hzw,?_,he,?_⟩
+  · linarith only [congrArg (fun u => u*(⟪v,w⟫^2+⟪r,w⟫^2)) hab,hr]
+  · have h₁ := axis_turn_input f i k l hf x y a b
+    have h₂ := axis_turn_inverse f hik hil hkl (e j) v r x y hab
+    exact (axis_turn_update (A:=A) h₁ h₂ t).trans
+      ((congrArg L he).trans (axis_turn_output f i k l hf hzw X Y a b))
+
+theorem axis_transfer_word (hn : 2 ≤ finrank ℝ E) (f : OrthonormalBasis κ ℝ F)
+    (hik : i ≠ k) (hil : i ≠ l) (hkl : k ≠ l)
+    (hg : 1 ≤ g) (hj : q j = 1) (hprice : ∀ u, u ≠ j → g ≤ q u)
+    (hi : p i = 1) (hk : p k ≤ g) (hl : p l ≤ g)
+    {u : List (E →ₗ[ℝ] E)} (hu : axisInterior e q t u) :
+    ∃ (d : List (F →ₗ[ℝ] F)) (v : E) (x y a b : ℝ),
+      axisInterior f p t d ∧ d.length = u.length ∧
+      ‖v‖ = 1 ∧ ⟪e j,v⟫ = 0 ∧ a^2+b^2 = 1 ∧
+      axisProduct t u (e j) = x • e j+y • v ∧
+      axisProduct t d (f i) = axisState f i k l x y a b := by
+  induction u with
+  | nil =>
+    obtain ⟨v,hv,hzv,_⟩ := compression_extend hn (e.orthonormal.norm_eq_one j) (0:E)
+    exact ⟨[],v,1,0,1,0,by simp [axisInterior],rfl,hv,hzv,by norm_num,
+      by simp [axisProduct],by simp [axisProduct,axisState]⟩
+  | cons A u ih =>
+    obtain ⟨ha,hc⟩ := hu A (by simp)
+    obtain ⟨d,v,x,y,a,b,hd,hle,hv,hzv,hab,he,hf⟩ :=
+      ih (fun D hD => hu D (List.mem_cons_of_mem _ hD))
+    obtain ⟨D,w,X,Y,c,s,hD,hC,hw,hzw,hcs,he',hf'⟩ :=
+      axis_transfer_step hn hik hil hkl hg hj hprice hi hk hl ha hv hzv x y t hab f
+    refine ⟨D :: d,w,X,Y,c,s,?_,by simp [hle],hw,hzw,hcs,?_,?_⟩
+    · intro M hM
+      rcases List.mem_cons.mp hM with rfl|hm
+      · exact ⟨hD,hC.trans_lt hc⟩
+      exact hd M hm
+    · change axisStep t A (axisProduct t u (e j)) = _
+      rwa [he]
+    · change axisStep t D (axisProduct t d (f i)) = _
+      rwa [hf]
+
+theorem axis_transfer_return (hn : 2 ≤ finrank ℝ E) (f : OrthonormalBasis κ ℝ F)
+    (hik : i ≠ k) (hil : i ≠ l) (hkl : k ≠ l)
+    (hg : 1 ≤ g) (hj : q j = 1) (hprice : ∀ u, u ≠ j → g ≤ q u)
+    (hi : p i = 1) (hk : p k ≤ g) (hl : p l ≤ g)
+    {u : List (E →ₗ[ℝ] E)} (hu : axisInterior e q t u) :
+    ∃ d, axisInterior f p t d ∧ d.length = u.length ∧
+      ⟪f i,axisProduct t d (f i)⟫ = ⟪e j,axisProduct t u (e j)⟫ := by
+  obtain ⟨d,v,x,y,a,b,hd,hle,_,hzv,_,he,hf⟩ :=
+    axis_transfer_word hn f hik hil hkl hg hj hprice hi hk hl hu
+  refine ⟨d,hd,hle,?_⟩
+  rw [he,hf,axisState]
+  simp only [inner_add_right,real_inner_smul_right,real_inner_self_eq_norm_sq,
+    e.orthonormal.norm_eq_one,f.orthonormal.norm_eq_one,f.orthonormal.inner_eq_zero hik,
+    f.orthonormal.inner_eq_zero hil,hzv,mul_zero,add_zero]
+
+omit [FiniteDimensional ℝ F] in
+theorem axis_horizon_iff (hn : 2 ≤ finrank ℝ E)
+    (ht : 0 ≤ t) {w : ι → ℝ} (hw : ∀ u, u ≠ j → 1 ≤ w u) (hg : 1 ≤ g) (n : ℕ) :
+    sSup (axisHorizon e j w t n) ≤ g ↔
+    ∀ u : List (E →ₗ[ℝ] E), u.length ≤ n → axisInterior e (axisRates j w g) t u →
+      |⟪e j,axisProduct t u (e j)⟫| ≤ 1 := by
+  have hb := (axis_samples_bounded e hn ht hw).mono (axis_horizon_subset e j w t n)
+  constructor
+  · intro h u hl hu
+    by_contra! hc
+    have he : axisExcursion e j t u := by
+      refine ⟨?_,hc⟩
+      intro D hd
+      obtain ⟨h₁,h₂⟩ := hu D hd
+      rw [axis_cost_split] at h₂
+      exact ⟨h₁,lt_of_le_of_lt (le_add_of_nonneg_right
+        (mul_nonneg (zero_le_one.trans hg) (axis_tail_nonneg e hw D))) h₂⟩
+    obtain ⟨r,hr⟩ := axis_price_minimum hn ht hw he
+    have h' := (axis_excursion_prices hw he g).mp hu r hr.1
+    exact h'.not_ge ((le_csSup hb (Or.inr ⟨u,hl,he,hr⟩)).trans h)
+  intro h
+  refine csSup_le ⟨1,Or.inl rfl⟩ ?_
+  rintro _ (rfl|⟨u,hl,he,hr⟩)
+  · exact hg
+  by_contra! hlt
+  exact he.2.not_ge (h _ hl ((axis_excursion_prices hw he g).mpr
+    (fun _ hy => hlt.trans_le (hr.2 hy))))
+
+end PriceTurn
+
+/-! ## Comparison by the two least transverse prices -/
+
+section PriceTransfer
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+set_option maxHeartbeats 1900000
+
+variable {F κ : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [Fintype κ]
+  {f : OrthonormalBasis κ ℝ F} {i k l : κ} {z v r : E} {a b g : ℝ}
+
+variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] {p : κ → ℝ}
+
+variable {w : ι → ℝ}
+
+omit [FiniteDimensional ℝ F] in
+theorem axis_horizon_one (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (ht : 0 ≤ t)
+    (hw : ∀ u, u ≠ j → 1 ≤ w u) (n : ℕ) :
+    1 ≤ sSup (axisHorizon e j w t n) :=
+  le_csSup ((axis_samples_bounded e hn ht hw).mono
+    (axis_horizon_subset e j w t n)) (Or.inl rfl)
+
+/-- Compare two price profiles through the cheapest transverse pair in
+the target. The estimate holds before taking the horizon limit. -/
+theorem axis_horizon_compare (e : OrthonormalBasis ι ℝ E) (f : OrthonormalBasis κ ℝ F)
+    (hn : 2 ≤ finrank ℝ E) (hm : 2 ≤ finrank ℝ F) (ht : 0 ≤ t)
+    (hik : i ≠ k) (hil : i ≠ l) (hkl : k ≠ l)
+    (hw : ∀ u, u ≠ j → 1 ≤ w u) (hp : ∀ u, u ≠ i → 1 ≤ p u)
+    (ha : 1 ≤ a) (hs : ∀ u, u ≠ j → a ≤ w u) (hk : p k ≤ b) (hl : p l ≤ b)
+    (n : ℕ) :
+    sSup (axisHorizon e j w t n) ≤ max 1 (sSup (axisHorizon f i p t n)*b/a) := by
+  let d := sSup (axisHorizon f i p t n)
+  let c := max 1 (d*b/a)
+  have hd : 1 ≤ d := axis_horizon_one f hm ht hp n
+  have hc : 1 ≤ c := le_max_left _ _
+  have ha' : 0 < a := zero_lt_one.trans_le ha
+  have hd' : 0 ≤ d := zero_le_one.trans hd
+  have he : d*b ≤ c*a := (div_le_iff₀ ha').mp (le_max_right _ _)
+  have hsource : ∀ u, u ≠ j → c*a ≤ axisRates j w c u := by
+    intro u hu
+    simp only [axisRates,ite_eq_right hu]
+    exact mul_le_mul_of_nonneg_left (hs u hu) (zero_le_one.trans hc)
+  have htarget : ∀ u, u ≠ i → p u ≤ b → axisRates i p d u ≤ c*a := by
+    intro u hu h
+    simp only [axisRates,ite_eq_right hu]
+    exact (mul_le_mul_of_nonneg_left h hd').trans he
+  apply (axis_horizon_iff (e:=e) hn ht hw hc n).mpr
+  intro u hu hu'
+  obtain ⟨v,hv,hv',hret⟩ := axis_transfer_return hn f hik hil hkl
+    (one_le_mul_of_one_le_of_one_le hc ha) (axis_rate_axis j w c) hsource
+    (axis_rate_axis i p d) (htarget k hik.symm hk) (htarget l hil.symm hl) hu'
+  rw [← hret]
+  exact (axis_horizon_iff (e:=f) hm ht hp hd n).mp le_rfl v (hv'.trans_le hu) hv
+
+theorem critical_weight_compare (e : OrthonormalBasis ι ℝ E) (f : OrthonormalBasis κ ℝ F)
+    (hn : 2 ≤ finrank ℝ E) (hm : 2 ≤ finrank ℝ F) (ht : 0 ≤ t)
+    (hik : i ≠ k) (hil : i ≠ l) (hkl : k ≠ l)
+    (hw : ∀ u, u ≠ j → 1 ≤ w u) (hp : ∀ u, u ≠ i → 1 ≤ p u)
+    (ha : 1 ≤ a) (hs : ∀ u, u ≠ j → a ≤ w u) (hk : p k ≤ b) (hl : p l ≤ b) :
+    criticalWeight e j w t ≤ max 1 (criticalWeight f i p t*b/a) := by
+  have h := ((axis_horizon_limit f hm ht hp).mul_const b).div_const a
+  have h' : Tendsto (fun _ : ℕ => (1:ℝ)) atTop (𝓝 1) := tendsto_const_nhds
+  exact le_of_tendsto_of_tendsto (axis_horizon_limit e hn ht hw) (h'.max h)
+    (Filter.Eventually.of_forall (axis_horizon_compare e f hn hm ht hik hil hkl hw hp ha hs hk hl))
+
+/-- A universal three-coordinate function for the case of two equally
+cheap transverse directions. -/
+def threeWeight (t : ℝ) : ℝ :=
+  criticalWeight (EuclideanSpace.basisFun (Fin 3) ℝ) 0 (fun _ => 1) t
+
+omit [FiniteDimensional ℝ F] in
+theorem critical_weight_upper_three (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (ht : 0 ≤ t)
+    (ha : 1 ≤ a) (hs : ∀ u, u ≠ j → a ≤ w u) :
+    criticalWeight e j w t ≤ max 1 (threeWeight t/a) := by
+  have h := critical_weight_compare e (EuclideanSpace.basisFun (Fin 3) ℝ) hn
+    (by rw [finrank_euclideanSpace_fin];decide) ht
+    (by decide : (0:Fin 3) ≠ 1) (by decide : (0:Fin 3) ≠ 2) (by decide)
+    (fun u hu => ha.trans (hs u hu)) (p:=fun _ => (1:ℝ)) (fun _ _ => le_rfl)
+    ha hs le_rfl le_rfl
+  rwa [mul_one] at h
+
+omit [FiniteDimensional ℝ F] in
+theorem critical_weight_lower_three (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (ht : 0 ≤ t)
+    {u d : ι} (hju : j ≠ u) (hjd : j ≠ d) (hud : u ≠ d)
+    (hw : ∀ h, h ≠ j → 1 ≤ w h) (hu : w u ≤ b) (hd : w d ≤ b) :
+    max 1 (threeWeight t/b) ≤ criticalWeight e j w t := by
+  have hc := (critical_weight_least e hn ht hw).1.1
+  have hb := (hw u hju.symm).trans hu
+  have h := critical_weight_compare (EuclideanSpace.basisFun (Fin 3) ℝ) e
+    (by rw [finrank_euclideanSpace_fin];decide) hn ht hju hjd hud
+    (j:=0) (w:=fun _ => (1:ℝ)) (fun _ _ => le_rfl) hw le_rfl (fun _ _ => le_rfl) hu hd
+  rw [div_one,max_eq_right (one_le_mul_of_one_le_of_one_le hc hb)] at h
+  exact max_le hc ((div_le_iff₀ (zero_lt_one.trans_le hb)).mpr h)
+
+omit [FiniteDimensional ℝ F] in
+/-- When the minimum transverse baseline price is attained twice, the
+critical multiplier depends only on that price and on the relaxation. -/
+theorem critical_weight_three (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (ht : 0 ≤ t)
+    {u d : ι} (hju : j ≠ u) (hjd : j ≠ d) (hud : u ≠ d)
+    (ha : 1 ≤ a) (hs : ∀ h, h ≠ j → a ≤ w h) (hu : w u = a) (hd : w d = a) :
+    criticalWeight e j w t = max 1 (threeWeight t/a) :=
+  le_antisymm (critical_weight_upper_three e hn ht ha hs)
+    (critical_weight_lower_three e hn ht hju hjd hud (fun i hi => ha.trans (hs i hi))
+      hu.le hd.le)
+
+end PriceTransfer
+
+/-! ## An exact pair test for common axial energies -/
+
+section PriceMetrics
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+set_option maxHeartbeats 1800000
+
+/-- An affine constraint on a single metric coefficient has the form
+`r ≤ p*d`. Two opposite nonconstant constraints anchor the interval. -/
+theorem metric_interval {α : Type} {d r : α → ℝ}
+    (hl : ∃ u, 0 < d u ∧ 0 < r u) (hu : ∃ u, d u < 0)
+    (hp : ∀ u v, ∃ p : ℝ, r u ≤ p*d u ∧ r v ≤ p*d v) :
+    ∃ p : ℝ, 0 < p ∧ ∀ u, r u ≤ p*d u := by
+  let S := {q : ℝ | ∃ u, 0 < d u ∧ q = r u / d u}
+  obtain ⟨u,hu₁,hu₂⟩ := hl
+  have he : r u / d u ∈ S := ⟨u,hu₁,rfl⟩
+  have upper : ∀ v, d v < 0 → ∀ q ∈ S, q ≤ r v / d v := by
+    rintro v hv _ ⟨w,hw,rfl⟩
+    obtain ⟨p,h₁,h₂⟩ := hp w v
+    exact ((div_le_iff₀ hw).mpr h₁).trans ((le_div_iff_of_neg hv).mpr h₂)
+  obtain ⟨v,hv⟩ := hu
+  have hb : BddAbove S := ⟨r v / d v,fun _ h => upper v hv _ h⟩
+  refine ⟨sSup S,(div_pos hu₂ hu₁).trans_le (le_csSup hb he),?_⟩
+  intro w
+  rcases lt_trichotomy (d w) 0 with h|h|h
+  · exact (le_div_iff_of_neg h).mp (csSup_le ⟨_,he⟩ (upper w h))
+  · obtain ⟨p,hp,_⟩ := hp w w
+    simpa only [h,mul_zero] using hp
+  exact (div_le_iff₀ h).mp (le_csSup hb ⟨w,h,rfl⟩)
+
+def axisLoss (z u v : E) : ℝ := ⟪z,u⟫^2-⟪z,v⟫^2
+
+def lateralGrowth (z u v : E) : ℝ := ‖v‖^2-‖u‖^2+axisLoss z u v
+
+def metricTrial (z : E) (p t : ℝ) (A : E →ₗ[ℝ] E) (u : E) : Prop :=
+  axisEnergy p z (axisStep t A u) ≤ axisEnergy p z u
+
+def axisMetric (e : OrthonormalBasis ι ℝ E) (j : ι) (q : ι → ℝ) (t : ℝ) : Prop :=
+  ∃ p : ℝ, 0 < p ∧ ∀ A, axisInterior e q t [A] → ∀ u, metricTrial (e j) p t A u
+
+def metricConflict (z : E) (t : ℝ) (A C : E →ₗ[ℝ] E) : Prop :=
+  ∃ u v, ¬ ∃ p, metricTrial z p t A u ∧ metricTrial z p t C v
+
+theorem metric_trial_iff (z : E) (p t : ℝ) (A : E →ₗ[ℝ] E) (u : E) :
+    metricTrial z p t A u ↔
+      lateralGrowth z u (axisStep t A u) ≤ p*axisLoss z u (axisStep t A u) := by
+  unfold metricTrial axisEnergy lateralGrowth axisLoss
+  constructor <;> intro h <;> linarith only [h]
+
+theorem metric_input_anchor {z v : E} (hz : ‖z‖ = 1) (hv : ‖v‖ = 1)
+    (hzv : ⟪z,v⟫ = 0) (ht : 0 ≤ t) :
+    let u := axisStep t (axisProbe v z 1) z
+    0 < axisLoss z z u ∧ 0 < lateralGrowth z z u := by
+  have he := axis_step_eq ht (axisProbe v z 1) z
+  rw [axis_probe_apply,real_inner_self_eq_norm_sq,hz,one_pow,one_mul,one_smul] at he
+  let u := axisStep t (axisProbe v z 1) z
+  have h₁ : (t+2)*⟪z,u⟫ = t := by
+    unfold u
+    rw [← real_inner_smul_right,he,inner_add_right,real_inner_smul_right,
+      real_inner_self_eq_norm_sq,hz,hzv,one_pow,mul_one,add_zero]
+  have h₂ : ((t+2)*‖u‖)^2 = t^2+1^2 := by
+    unfold u
+    rw [← norm_smul_of_nonneg (by positivity : 0 ≤ t+2),he]
+    simpa only [one_smul] using compression_pythagoras hz hv hzv t 1
+  change 0 < axisLoss z z u ∧ 0 < lateralGrowth z z u
+  unfold lateralGrowth axisLoss
+  rw [real_inner_self_eq_norm_sq,hz]
+  have h₃ : 0 < (t+2)^2 := by positivity
+  constructor
+  · apply pos_of_mul_pos_left _ h₃.le
+    linarith only [congrArg (fun s => s^2) h₁,ht]
+  apply pos_of_mul_pos_left _ h₃.le
+  linarith only [congrArg (fun s => s^2) h₁,h₂]
+
+theorem metric_output_anchor {z v : E} (hv : ‖v‖ = 1) (hz : ‖z‖ = 1)
+    (hzv : ⟪z,v⟫ = 0) (ht : 0 ≤ t) {d : ℝ} (hd : 0 < d) :
+    axisLoss z v (axisStep t (axisProbe z v d) v) < 0 := by
+  have he := axis_step_eq ht (axisProbe z v d) v
+  rw [axis_probe_apply,real_inner_self_eq_norm_sq,hv,one_pow,mul_one] at he
+  have h₁ : (t+2)*⟪z,axisStep t (axisProbe z v d) v⟫ = d := by
+    rw [← real_inner_smul_right,he,inner_add_right,real_inner_smul_right,
+      real_inner_smul_right,real_inner_self_eq_norm_sq,hz,hzv,mul_zero,one_pow,mul_one,zero_add]
+  have h : 0 < ⟪z,axisStep t (axisProbe z v d) v⟫ :=
+    pos_of_mul_pos_right (h₁.symm ▸ hd) (by positivity)
+  rw [axisLoss,hzv,zero_pow (by decide : 2 ≠ 0)]
+  linarith only [sq_pos_of_pos h]
+
+end PriceMetrics
+
+/-! ## The least weight for a common quadratic certificate -/
+
+section PricePairs
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+/-- One common positive coefficient exists exactly when no two trials
+force incompatible half-lines. The budget here is open. -/
+theorem metric_pairwise [FiniteDimensional ℝ E] (hn : 2 ≤ finrank ℝ E) (ht : 0 ≤ t)
+    (hj : q j = 1) (hq : ∀ i, 0 ≤ q i) :
+    axisMetric e j q t ↔
+      ∀ A C, axisInterior e q t [A,C] → ¬ metricConflict (e j) t A C := by
+  constructor
+  · rintro ⟨p,_,hp⟩ A C hh ⟨u,v,hfail⟩
+    exact hfail ⟨p,hp A (fun X h => hh X (List.mem_cons.mpr (Or.inl (List.mem_singleton.mp h)))) u,
+      hp C (fun _ h => hh _ (List.mem_cons_of_mem _ h)) v⟩
+  intro h
+  let I := {A : E →ₗ[ℝ] E // axisInterior e q t [A]} × E
+  let d (i : I) := axisLoss (e j) i.2 (axisStep t i.1.val i.2)
+  let r (i : I) := lateralGrowth (e j) i.2 (axisStep t i.1.val i.2)
+  have hpair : ∀ u v : I, ∃ p : ℝ, r u ≤ p*d u ∧ r v ≤ p*d v := by
+    intro u v
+    have hc : axisInterior e q t [u.1.val,v.1.val] :=
+      (axis_interior_append [u.1.val] [v.1.val]).mpr ⟨u.1.property,v.1.property⟩
+    by_contra! hf
+    apply h _ _ hc
+    refine ⟨u.2,v.2,?_⟩
+    rintro ⟨p,hp,hp'⟩
+    exact not_lt_of_ge ((metric_trial_iff _ _ _ _ _).mp hp')
+      (hf p ((metric_trial_iff _ _ _ _ _).mp hp))
+  have hz := e.orthonormal.norm_eq_one j
+  obtain ⟨v,hv,hzv,_⟩ := compression_extend hn hz (0:E)
+  have hl : ∃ u : I, 0 < d u ∧ 0 < r u :=
+    ⟨(⟨_,axis_input_probe e hj ht hv⟩,e j),metric_input_anchor hz hv hzv ht⟩
+  obtain ⟨hd,hd',hi⟩ := axis_probe_scale hq
+  have hu : ∃ u : I, d u < 0 :=
+    ⟨(⟨_,axis_output_probe e j ht hv hd.le hd' hi⟩,v),metric_output_anchor hv hz hzv ht hd⟩
+  obtain ⟨p,hp,hp'⟩ := metric_interval hl hu hpair
+  exact ⟨p,hp,fun A hA u => (metric_trial_iff _ _ _ _ _).mpr (hp' (⟨A,hA⟩,u))⟩
+
+variable {w : ι → ℝ} {g : ℝ}
+
+theorem metric_of_plane [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (ht : 0 ≤ t) (hw : ∀ i, i ≠ j → 1 ≤ w i)
+    (hg : 1 ≤ g) {p : ℝ} (hp : 0 < p) (hh : axisPlaneBound t g p) :
+    axisMetric e j (axisRates j w g) t := by
+  refine ⟨p,hp,?_⟩
+  intro A ha v
+  obtain ⟨h₁,h₂⟩ := ha A (by simp)
+  exact axis_energy_step hn ht hg (axis_rate_axis _ _ _)
+    (axis_rate_floor hw hg) hh h₁ h₂.le v
+
+theorem metric_axis_test (h : axisMetric e j q t) : axisTest e j q t := by
+  obtain ⟨p,hp,hh⟩ := h
+  exact axis_test_of_nonincrease hp hh
+
+theorem metric_price_minimum [FiniteDimensional ℝ E] (hn : 2 ≤ finrank ℝ E)
+    (ht : 0 ≤ t) (hw : ∀ i, i ≠ j → 1 ≤ w i) {A C : E →ₗ[ℝ] E}
+    (htest : ∀ D ∈ [A,C], axisWork D ∧ ‖D (e j)‖^2 < (2*t+2)^2)
+    (h : metricConflict (e j) t A C) :
+    ∃ r, IsLeast (axisPrices e j w t [A,C]) r := by
+  let S := axisPrices e j w t [A,C]
+  have hs : S.Finite := (List.finite_toSet [A,C] |>.sep fun D => 0 < axisTail e j w D).image _
+  have hne : S.Nonempty := by
+    by_contra hn'
+    let p := (t+2)*(2*t+1)/2
+    have hp : 1 ≤ p := by unfold p; nlinarith
+    have hq : 1 ≤ p^2 := one_le_pow₀ hp
+    have hall := (axis_word_prices hw htest (p^2)).mpr
+      (fun r hr => False.elim (hn' ⟨r,hr⟩))
+    have hm := metric_of_plane e hn ht hw hq (zero_lt_one.trans_le hp) (axis_quarter_plane ht)
+    exact (metric_pairwise hn ht (axis_rate_axis _ _ _) (axis_rate_nonneg hw hq)).mp hm _ _ hall h
+  have hf : hs.toFinset.Nonempty := by
+    obtain ⟨a,ha⟩ := hne
+    exact ⟨a,hs.mem_toFinset.mpr ha⟩
+  refine ⟨hs.toFinset.min' hf,hs.mem_toFinset.mp (Finset.min'_mem _ hf),?_⟩
+  intro a ha
+  exact Finset.min'_le _ _ (hs.mem_toFinset.mpr ha)
+
+/-- A finite witness is a pair of incompatible energy constraints. -/
+def metricSamples (e : OrthonormalBasis ι ℝ E) (j : ι) (w : ι → ℝ) (t : ℝ) : Set ℝ :=
+  {r | r = 1 ∨ ∃ A C, (∀ D ∈ [A,C], axisWork D ∧ ‖D (e j)‖^2 < (2*t+2)^2) ∧
+    metricConflict (e j) t A C ∧ IsLeast (axisPrices e j w t [A,C]) r}
+
+def metricWeight (e : OrthonormalBasis ι ℝ E) (j : ι) (w : ι → ℝ) (t : ℝ) : ℝ :=
+  sSup (metricSamples e j w t)
+
+theorem metric_sample_bound [FiniteDimensional ℝ E] (hn : 2 ≤ finrank ℝ E)
+    (ht : 0 ≤ t) (hw : ∀ i, i ≠ j → 1 ≤ w i) (hg : 1 ≤ g)
+    (h : axisMetric e j (axisRates j w g) t) :
+    ∀ r ∈ metricSamples e j w t, r ≤ g := by
+  rintro _ (rfl|⟨A,C,hh,hc,hr⟩)
+  · exact hg
+  by_contra! hlt
+  have hi := (axis_word_prices hw hh g).mpr (fun _ hy => hlt.trans_le (hr.2 hy))
+  exact (metric_pairwise hn ht (axis_rate_axis _ _ _) (axis_rate_nonneg hw hg)).mp h A C hi hc
+
+theorem metric_samples_bounded [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (ht : 0 ≤ t) (hw : ∀ i, i ≠ j → 1 ≤ w i) :
+    BddAbove (metricSamples e j w t) := by
+  have hp : 1 ≤ (t+2)*(2*t+1)/2 := by nlinarith
+  have hq : 1 ≤ ((t+2)*(2*t+1)/2)^2 := one_le_pow₀ hp
+  exact ⟨_,metric_sample_bound hn ht hw hq
+    (metric_of_plane e hn ht hw hq (zero_lt_one.trans_le hp) (axis_quarter_plane ht))⟩
+
+/-- The two-trial variational formula is exact for one common axisymmetric
+energy. It includes equality at the threshold. -/
+theorem metric_weight_iff [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (ht : 0 ≤ t) (hw : ∀ i, i ≠ j → 1 ≤ w i) (hg : 1 ≤ g) :
+    axisMetric e j (axisRates j w g) t ↔ metricWeight e j w t ≤ g := by
+  constructor
+  · intro h
+    exact csSup_le ⟨1,Or.inl rfl⟩ (metric_sample_bound hn ht hw hg h)
+  intro h
+  apply (metric_pairwise hn ht (axis_rate_axis _ _ _) (axis_rate_nonneg hw hg)).mpr
+  intro A C hi hc
+  have hw' : ∀ D ∈ [A,C], axisWork D ∧ ‖D (e j)‖^2 < (2*t+2)^2 := by
+    intro D hD
+    obtain ⟨h₁,h₂⟩ := hi D hD
+    rw [axis_cost_split] at h₂
+    exact ⟨h₁,lt_of_le_of_lt (le_add_of_nonneg_right
+      (mul_nonneg (zero_le_one.trans hg) (axis_tail_nonneg e hw D))) h₂⟩
+  obtain ⟨r,hr⟩ := metric_price_minimum hn ht hw hw' hc
+  have h' := (axis_word_prices hw hw' g).mp hi r hr.1
+  have he : r ≤ metricWeight e j w t :=
+    le_csSup (metric_samples_bounded e hn ht hw) (Or.inr ⟨A,C,hw',hc,hr⟩)
+  exact h'.not_ge (he.trans h)
+
+theorem critical_le_metric [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (ht : 0 ≤ t) (hw : ∀ i, i ≠ j → 1 ≤ w i) :
+    criticalWeight e j w t ≤ metricWeight e j w t := by
+  have h : 1 ≤ metricWeight e j w t := le_csSup (metric_samples_bounded e hn ht hw) (Or.inl rfl)
+  exact (axis_test_iff_weight e hn ht hw h).mp
+    (metric_axis_test ((metric_weight_iff e hn ht hw h).mpr le_rfl))
+
+theorem metric_cubic_bound [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (ht : 18 ≤ t) (hw : ∀ i, i ≠ j → 1 ≤ w i) :
+    metricWeight e j w t ≤ (t+10)^3/4 := by
+  have ht0 : 0 ≤ t := by linarith
+  have hg : 1 ≤ cubicPrice t := le_trans (by nlinarith) (cubic_price_cap ht)
+  exact (metric_weight_iff e hn ht0 hw hg).mp (metric_of_plane e hn ht0 hw hg
+    (by unfold cubicMetric; positivity : 0 < cubicMetric t) (cubic_plane_bound ht))
+
+end PricePairs
+
+/-! ## Testing general positive definite quadratic forms -/
+
+section PriceSymmetry
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+set_option maxHeartbeats 1600000
+
+variable {z v w : E} {A D : E →ₗ[ℝ] E} {x y X Y : ℝ}
+
+/-- Strict positivity of a real quadratic form. The skew part of D
+does not affect its value. -/
+def strictForm (D : E →ₗ[ℝ] E) : Prop := ∀ u, u ≠ 0 → 0 < ⟪u,D u⟫
+
+def formStep (D : E →ₗ[ℝ] E) (t : ℝ) (A : E →ₗ[ℝ] E) : Prop :=
+  ∀ u, ⟪axisStep t A u,D (axisStep t A u)⟫ ≤ ⟪u,D u⟫
+
+def commonForm (e : OrthonormalBasis ι ℝ E) (q : ι → ℝ) (t : ℝ) : Prop :=
+  ∃ D, strictForm D ∧ ∀ A, axisInterior e q t [A] → formStep D t A
+
+def commonFormAt (e : OrthonormalBasis ι ℝ E) (q : ι → ℝ) (t B : ℝ) : Prop :=
+  ∃ D, strictForm D ∧ ∀ A, axisWork A → axisCost e q A ≤ B → formStep D t A
+
+def axisMirror (z : E) : E →ₗ[ℝ] E := LinearMap.id - axisProbe z z 2
+
+theorem axis_mirror_apply (z u : E) :
+    axisMirror z u = u - (2*⟪z,u⟫) • z := rfl
+
+theorem axis_mirror_self (hz : ‖z‖ = 1) : axisMirror z z = -z := by
+  rw [axis_mirror_apply,real_inner_self_eq_norm_sq,hz,one_pow,mul_one,two_smul]
+  abel
+
+theorem axis_mirror_perp (h : ⟪z,v⟫ = 0) : axisMirror z v = v := by
+  rw [axis_mirror_apply,h,mul_zero,zero_smul,sub_zero]
+
+theorem axis_mirror_twice (hz : ‖z‖ = 1) (u : E) :
+    axisMirror z (axisMirror z u) = u := by
+  rw [axis_mirror_apply z u,map_sub,map_smul,axis_mirror_self hz,axis_mirror_apply,smul_neg]
+  abel
+
+theorem axis_mirror_symm (z u v : E) : ⟪u,axisMirror z v⟫ = ⟪axisMirror z u,v⟫ := by
+  rw [axis_mirror_apply,axis_mirror_apply,inner_sub_right,inner_sub_left,real_inner_smul_right,
+    real_inner_smul_left,real_inner_comm z u]
+  ring
+
+theorem axis_mirror_norm (hz : ‖z‖ = 1) (u : E) :
+    ‖axisMirror z u‖^2 = ‖u‖^2 := by
+  rw [← real_inner_self_eq_norm_sq,← axis_mirror_symm,axis_mirror_twice hz,
+    real_inner_self_eq_norm_sq]
+
+theorem axis_mirror_work (hz : ‖z‖ = 1) (ha : axisWork A) :
+    axisWork (axisMirror z ∘ₗ A ∘ₗ axisMirror z) := by
+  intro u
+  change ⟪u,axisMirror z (A (axisMirror z u))⟫ ≤ _
+  rw [axis_mirror_symm]
+  exact (ha _).trans (axis_mirror_norm hz _).le
+
+theorem axis_mirror_cost (e : OrthonormalBasis ι ℝ E) (q : ι → ℝ) (j : ι)
+    (A : E →ₗ[ℝ] E) :
+    axisCost e q (axisMirror (e j) ∘ₗ A ∘ₗ axisMirror (e j)) = axisCost e q A := by
+  have hz := e.orthonormal.norm_eq_one j
+  refine Finset.sum_congr rfl fun i _ => ?_
+  change q i*‖axisMirror (e j) (A (axisMirror (e j) (e i)))‖^2 = _
+  rw [axis_mirror_norm hz]
+  by_cases h : j = i
+  · subst i
+    rw [axis_mirror_self hz,map_neg,norm_neg]
+  rw [axis_mirror_perp (e.orthonormal.inner_eq_zero h)]
+
+theorem form_sum (D : E →ₗ[ℝ] E) (z v : E) (x y : ℝ) :
+    ⟪x • z+y • v,D (x • z+y • v)⟫ + ⟪(-x) • z+y • v,D ((-x) • z+y • v)⟫ =
+    2*(x^2*⟪z,D z⟫+y^2*⟪v,D v⟫) := by
+  simp only [map_add,map_smul,inner_add_left,inner_add_right,real_inner_smul_left,
+    real_inner_smul_right]
+  ring
+
+/-- Test the same update before and after an axial reflection. This
+eliminates the cross terms even for a nondiagonal quadratic form. -/
+theorem form_symmetric (hz : ‖z‖ = 1) (hzv : ⟪z,v⟫ = 0) (hzw : ⟪z,w⟫ = 0)
+    (ha : formStep D t A) (hb : formStep D t (axisMirror z ∘ₗ A ∘ₗ axisMirror z))
+    (he : axisStep t A (x • z+y • v) = X • z+Y • w) :
+    X^2*⟪z,D z⟫ + Y^2*⟪w,D w⟫ ≤ x^2*⟪z,D z⟫ + y^2*⟪v,D v⟫ := by
+  have h₁ := ha (x • z+y • v)
+  rw [he] at h₁
+  have h₂ := hb (axisMirror z (x • z+y • v))
+  have h₃ : ∀ u, axisStep t (axisMirror z ∘ₗ A ∘ₗ axisMirror z) (axisMirror z u) =
+      axisMirror z (axisStep t A u) := by
+    intro u
+    change (t+2)⁻¹ • (t • axisMirror z u + axisMirror z (A (axisMirror z (axisMirror z u)))) =
+      axisMirror z ((t+2)⁻¹ • (t • u + A u))
+    rw [axis_mirror_twice hz,map_smul,map_add,map_smul]
+  have hr : ∀ u : E, ⟪z,u⟫ = 0 → ∀ a b : ℝ,
+      axisMirror z (a • z+b • u) = (-a) • z+b • u := by
+    intro u hu a b
+    rw [map_add,map_smul,map_smul,axis_mirror_self hz,axis_mirror_perp hu,smul_neg,neg_smul]
+  rw [h₃,he,hr w hzw,hr v hzv] at h₂
+  have hh := add_le_add h₁ h₂
+  rw [form_sum,form_sum] at hh
+  linarith only [hh]
+
+theorem common_of_metric (h : axisMetric e j q t) : commonForm e q t := by
+  obtain ⟨p,hp,hh⟩ := h
+  let z := e j
+  let D := (LinearMap.id : E →ₗ[ℝ] E) + axisProbe z z (p-1)
+  have hd : ∀ v, ⟪v,D v⟫ = axisEnergy p (e j) v := by
+    intro u
+    change ⟪u,u+((p-1)*⟪e j,u⟫) • e j⟫ = _
+    rw [axisEnergy,inner_add_right,real_inner_smul_right,real_inner_self_eq_norm_sq,
+      real_inner_comm (e j) u]
+    ring
+  refine ⟨D,?_,?_⟩
+  · intro u hu
+    rw [hd,axisEnergy]
+    have h₁ : |⟪e j,u⟫| ≤ ‖u‖ := by
+      simpa [e.orthonormal.norm_eq_one] using abs_real_inner_le_norm (e j) u
+    have h₂ := pow_le_pow_left₀ (abs_nonneg _) h₁ 2
+    rw [sq_abs] at h₂
+    have h₃ := sq_pos_of_pos (norm_pos_iff.mpr hu)
+    rcases eq_or_ne ⟪e j,u⟫ 0 with he|he
+    · rw [he];linarith only [h₃]
+    linarith only [h₂,mul_pos hp (sq_pos_of_ne_zero he)]
+  intro A hA u
+  rw [hd,hd]
+  exact hh A hA u
+
+end PriceSymmetry
+
+/-! ## A transverse minimizer in two coordinates -/
+
+section PriceMetricPlane
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+set_option maxHeartbeats 2000000
+
+theorem form_circle_min [FiniteDimensional ℝ E] (D : E →ₗ[ℝ] E) (v w : E) :
+    ∃ a b : ℝ, a^2+b^2 = 1 ∧ ∀ c s : ℝ, c^2+s^2 = 1 →
+      ⟪a • v+b • w,D (a • v+b • w)⟫ ≤ ⟪c • v+s • w,D (c • v+s • w)⟫ := by
+  let V (r : ℝ × ℝ) := r.1 • v+r.2 • w
+  let C := Set.Icc ((-1,-1):ℝ × ℝ) (1,1) ∩ {r | r.1^2+r.2^2 = 1}
+  have hc : IsCompact C := isCompact_Icc.inter_right (isClosed_eq
+    ((continuous_fst.pow 2).add (continuous_snd.pow 2)) continuous_const)
+  have hmem : ∀ a b : ℝ, a^2+b^2 = 1 → (a,b) ∈ C := by
+    intro a b h
+    have ha : a^2 ≤ 1^2 := by nlinarith
+    have hb : b^2 ≤ 1^2 := by nlinarith
+    obtain ⟨ha₁,ha₂⟩ := abs_le.mp ((sq_le_sq₀ (abs_nonneg a) zero_le_one).mp
+      (by rwa [sq_abs]))
+    obtain ⟨hb₁,hb₂⟩ := abs_le.mp ((sq_le_sq₀ (abs_nonneg b) zero_le_one).mp
+      (by rwa [sq_abs]))
+    exact ⟨⟨⟨ha₁,hb₁⟩,⟨ha₂,hb₂⟩⟩,h⟩
+  have hcV : Continuous V := (continuous_fst.smul continuous_const).add
+    (continuous_snd.smul continuous_const)
+  have hQ : Continuous (fun r => ⟪V r,D (V r)⟫) := hcV.inner (D.continuous_of_finiteDimensional.comp hcV)
+  obtain ⟨r,hr,hm⟩ := hc.exists_isMinOn ⟨_,hmem 1 0 (by norm_num)⟩ hQ.continuousOn
+  exact ⟨r.1,r.2,hr.2,fun c s hcs => hm (hmem c s hcs)⟩
+
+theorem form_plane_fit {D : E →ₗ[ℝ] E} {z v w : E} {X Y x y : ℝ}
+    (hv : 0 < ⟪v,D v⟫) (hm : ⟪v,D v⟫ ≤ ⟪w,D w⟫)
+    (h : X^2*⟪z,D z⟫+Y^2*⟪w,D w⟫ ≤ x^2*⟪z,D z⟫+y^2*⟪v,D v⟫) :
+    ⟪z,D z⟫/⟪v,D v⟫*X^2+Y^2 ≤ ⟪z,D z⟫/⟪v,D v⟫*x^2+y^2 := by
+  field_simp
+  linarith only [h,mul_le_mul_of_nonneg_left hm (sq_nonneg Y)]
+
+theorem form_on_step {D A : E →ₗ[ℝ] E} (h : ∀ C, axisInterior e q t [C] → formStep D t C)
+    (ha : axisInterior e q t [A]) {v w : E} {X Y x y : ℝ}
+    (hzv : ⟪e j,v⟫ = 0) (hzw : ⟪e j,w⟫ = 0)
+    (he : axisStep t A (x • e j+y • v) = X • e j+Y • w) :
+    X^2*⟪e j,D (e j)⟫+Y^2*⟪w,D w⟫ ≤ x^2*⟪e j,D (e j)⟫+y^2*⟪v,D v⟫ := by
+  have hz := e.orthonormal.norm_eq_one j
+  apply form_symmetric hz hzv hzw (h A ha) _ he
+  apply h
+  simp only [axisInterior,List.forall_mem_singleton] at ha ⊢
+  rw [axis_mirror_cost]
+  exact ⟨axis_mirror_work hz ha.1,ha.2⟩
+
+theorem axis_state_eq {κ : Type} [Fintype κ] (f : OrthonormalBasis κ ℝ E)
+    (i k l : κ) (x y a b : ℝ) :
+    axisState f i k l x y a b = x • f i+y • (a • f k+b • f l) := by
+  rw [axisState,add_assoc,smul_add,smul_smul,smul_smul]
+
+set_option maxHeartbeats 1900000
+
+variable {F κ : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [Fintype κ]
+  {f : OrthonormalBasis κ ℝ F} {i k l : κ} {z v r : E} {a b g : ℝ}
+
+variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] {p : κ → ℝ}
+
+/-- Two target columns suffice. Place the transverse input at the minimum
+of the target quadratic on their unit circle. A reflection eliminates
+mixed terms and the minimum bounds the transverse output from below. -/
+theorem form_transfer (hn : 2 ≤ finrank ℝ E) (hik : i ≠ k) (hil : i ≠ l) (hkl : k ≠ l)
+    (hg : 1 ≤ g) (hj : q j = 1) (hprice : ∀ u, u ≠ j → g ≤ q u)
+    (hi : p i = 1) (hk : p k ≤ g) (hl : p l ≤ g)
+    (h : commonForm f p t) : axisMetric e j q t := by
+  obtain ⟨D,hpos,hD⟩ := h
+  obtain ⟨a,b,hab,hm⟩ := form_circle_min D (f k) (f l)
+  let m := ⟪a • f k+b • f l,D (a • f k+b • f l)⟫
+  have hm' : 0 < m := by
+    apply hpos
+    intro h0
+    have h₁ := compression_pythagoras (f.orthonormal.norm_eq_one k)
+      (f.orthonormal.norm_eq_one l) (f.orthonormal.inner_eq_zero hkl) a b
+    rw [h0,hab,norm_zero] at h₁
+    norm_num at h₁
+  have hz := e.orthonormal.norm_eq_one j
+  let d := ⟪f i,D (f i)⟫/m
+  refine ⟨d,div_pos (hpos _ (f.orthonormal.ne_zero i)) hm',?_⟩
+  intro A ha u
+  obtain ⟨v,hv,hzv,x,y,rfl⟩ := compression_extend hn hz u
+  obtain ⟨hw,hc⟩ := ha A (by simp)
+  obtain ⟨C,w,X,Y,c,s,hC,hp,hw',hzw,hcs,he,hf⟩ :=
+    axis_transfer_step hn hik hil hkl hg hj hprice hi hk hl hw hv hzv x y t hab f
+  have ha' : axisInterior f p t [C] := by
+    simp only [axisInterior,List.forall_mem_singleton]
+    exact ⟨hC,hp.trans_lt hc⟩
+  have hperp : ∀ a b : ℝ, ⟪f i,a • f k + b • f l⟫ = 0 := by
+    intro α β
+    rw [inner_add_right,real_inner_smul_right,real_inner_smul_right,
+      f.orthonormal.inner_eq_zero hik,f.orthonormal.inner_eq_zero hil,mul_zero,mul_zero,add_zero]
+  rw [axis_state_eq,axis_state_eq] at hf
+  have hstep := form_on_step hD ha' (hperp a b) (hperp c s) hf
+  unfold metricTrial
+  rw [he,axis_energy_coordinates hz hv hzv,axis_energy_coordinates hz hw' hzw]
+  exact form_plane_fit hm' (hm c s hcs) hstep
+
+omit [FiniteDimensional ℝ F] in
+theorem common_form_metric (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) {u d : ι} (hju : j ≠ u) (hjd : j ≠ d) (hud : u ≠ d)
+    (hg : 1 ≤ g) (hj : q j = 1) (hprice : ∀ h, h ≠ j → g ≤ q h)
+    (hu : q u = g) (hd : q d = g) :
+    commonForm e q t ↔ axisMetric e j q t :=
+  ⟨form_transfer hn hju hjd hud hg hj hprice hj hu.le hd.le,common_of_metric⟩
+
+omit [FiniteDimensional ℝ F] in
+/-- With a repeated minimum transverse price the two-trial test is exact
+over all fixed positive definite quadratic forms. -/
+theorem common_form_iff (e : OrthonormalBasis ι ℝ E) (hn : 2 ≤ finrank ℝ E)
+    (ht : 0 ≤ t) {u d : ι} (hju : j ≠ u) (hjd : j ≠ d) (hud : u ≠ d)
+    {w : ι → ℝ} (ha : 1 ≤ a) (hs : ∀ h, h ≠ j → a ≤ w h) (hu : w u = a) (hd : w d = a)
+    (hg : 1 ≤ g) : commonForm e (axisRates j w g) t ↔ metricWeight e j w t ≤ g := by
+  have hw : ∀ h, h ≠ j → 1 ≤ w h := fun h hh => ha.trans (hs h hh)
+  have hp : ∀ h, h ≠ j → g*a ≤ axisRates j w g h := by
+    intro i hi
+    simp only [axisRates,ite_eq_right hi]
+    exact mul_le_mul_of_nonneg_left (hs i hi) (zero_le_one.trans hg)
+  exact (common_form_metric e hn hju hjd hud (one_le_mul_of_one_le_of_one_le hg ha)
+      (axis_rate_axis _ _ _) hp (by simp [axisRates,hju.symm,hu]) (by simp [axisRates,hjd.symm,hd])).trans
+    (metric_weight_iff e hn ht hw hg)
+
+end PriceMetricPlane
+
+/-! ## Exponential decay without a common quadratic at a fixed budget -/
+
+section PriceFormGap
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+set_option maxHeartbeats 2600000
+
+variable {k : ι} {g : ℝ} {w : ι → ℝ}
+
+theorem form_planar_necessary (e : OrthonormalBasis ι ℝ E) (hjk : j ≠ k)
+    (ht : 0 ≤ t) (hj : q j = 1) {D : E →ₗ[ℝ] E}
+    (hc : ∀ A, axisWork A → axisCost e q A ≤ B → formStep D t A)
+    {a b c d : ℝ} (ha : a < 1) (hwork : (b+c)^2 ≤ 4*(1-a)*(1-d))
+    (hprice : a^2+c^2+q k*(b^2+d^2) ≤ B) (x y : ℝ) :
+    (((t+a)*x+b*y)/(t+2))^2*⟪e j,D (e j)⟫+
+      ((c*x+(t+d)*y)/(t+2))^2*⟪e k,D (e k)⟫ ≤
+      x^2*⟪e j,D (e j)⟫+y^2*⟪e k,D (e k)⟫ := by
+  have hz := e.orthonormal.norm_eq_one j
+  have hv := e.orthonormal.norm_eq_one k
+  have hzv := e.orthonormal.inner_eq_zero hjk
+  let A := compressionLift (e j) (e k) a b c d
+  have hh : axisWork A := compression_lift_work hz hv hzv (axis_planar_work ha hwork)
+  have hp : axisCost e q A ≤ B := by
+    unfold axisCost A
+    rwa [compression_lift_cost e hjk,hj,one_mul]
+  apply form_symmetric hz hzv hzv (hc A hh hp)
+    (hc _ (axis_mirror_work hz hh) (by rwa [axis_mirror_cost]))
+  apply axis_step_solve ht
+  unfold A
+  rw [compression_lift_apply hz hv hzv,smul_add,smul_smul,smul_smul]
+  congr 2 <;> field_simp
+
+/-- A single subcritical budget suffices to rule out every positive
+definite quadratic, even one chosen after learning that budget. -/
+def formBarrier (g : ℝ) : ℝ :=
+  36-1/100000000-(12980696/1000000-g)/5
+
+theorem form_barrier_lt (hg : g ≤ 12980696/1000000) : formBarrier g < 36 := by
+  unfold formBarrier
+  linarith
+
+theorem no_quadratic_at (e : OrthonormalBasis ι ℝ E) (hjk : j ≠ k)
+    (hj : q j = 1) (hk : q k ≤ 12980696/1000000) (hb : formBarrier (q k) ≤ B) :
+    ¬ commonFormAt e q 2 B := by
+  rintro ⟨D,hpos,hD⟩
+  unfold formBarrier at hb
+  have h₁ := form_planar_necessary e hjk (by norm_num : (0:ℝ) ≤ 2) hj hD
+    (a:=-4053219211/1000000000) (b:=-349556057/1000000000)
+    (c:=4095203144/1000000000) (d:=305894346/1000000000)
+    (by norm_num) (by norm_num) (by linarith only [hk,hb]) 58275 62858
+  have h₂ := form_planar_necessary e hjk (by norm_num : (0:ℝ) ≤ 2) hj hD
+    (a:=918474192/1000000000) (b:=1580891291/1000000000)
+    (c:=-1115740562/1000000000) (d:=336513166/1000000000)
+    (by norm_num) (by norm_num) (by linarith only [hk,hb]) 34899 68579
+  norm_num at h₁ h₂
+  linarith only [h₁,h₂,hpos _ (e.orthonormal.ne_zero k)]
+
+theorem no_quadratic_open (e : OrthonormalBasis ι ℝ E) (hjk : j ≠ k)
+    (hj : q j = 1) (hk : q k ≤ 12980696/1000000) : ¬ commonForm e q 2 := by
+  rintro ⟨D,hp,hD⟩
+  apply no_quadratic_at e hjk hj hk le_rfl
+  refine ⟨D,hp,?_⟩
+  intro A hw hc
+  apply hD
+  simp only [axisInterior,List.forall_mem_singleton]
+  exact ⟨hw,(hc.trans_lt (form_barrier_lt hk)).trans_eq (by norm_num)⟩
+
+theorem metric_weight_lower [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (hjk : j ≠ k) (hw : ∀ i, i ≠ j → 1 ≤ w i) :
+    12980696/1000000/w k < metricWeight e j w 2 := by
+  have ht : (0:ℝ) ≤ 2 := by norm_num
+  have hk := zero_lt_one.trans_le (hw k hjk.symm)
+  have hg : 1 ≤ metricWeight e j w 2 :=
+    le_csSup (metric_samples_bounded e hn ht hw) (Or.inl rfl)
+  have hf := common_of_metric ((metric_weight_iff e hn ht hw hg).mpr le_rfl)
+  apply (div_lt_iff₀ hk).mpr
+  by_contra! hh
+  exact no_quadratic_open e hjk (axis_rate_axis _ _ _) (by simpa [axisRates,hjk.symm] using hh) hf
+
+/-- This window separates exponential stability from the existence of
+a common quadratic even when the remaining transverse prices differ. -/
+theorem stable_without_quadratic [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (hjk : j ≠ k) (hj : q j = 1)
+    (hprice : ∀ i, i ≠ j → 12570138/1000000 ≤ q i)
+    (hk : q k ≤ 12980696/1000000)
+    (hb : formBarrier (q k) ≤ B) (hu : B < 36) :
+    axisDecay e q 2 B ∧ ¬ commonFormAt e q 2 B := by
+  have hg : (1257:ℝ)/100 ≤ 12570138/1000000 := by norm_num
+  have hp := hprice k hjk.symm
+  have hb' : 0 ≤ B := by unfold formBarrier at hb; linarith
+  have hq : ∀ i, 0 ≤ q i := by
+    intro i
+    by_cases h : i = j
+    · rw [h,hj];norm_num
+    linarith only [hprice i h]
+  have htest := cap_sufficient (e:=e) hn hg hj hprice (by norm_num : (0:ℝ) < ((1000000:ℤ):ℝ))
+    (by norm_num : ((1000000:ℤ):ℝ)*(12570138/1000000) = ((12570138:ℤ):ℝ))
+    cap_geometry cap_kernel
+  exact ⟨axis_decay_of_test (by norm_num) hj hq htest hb' (by norm_num;exact hu),
+    no_quadratic_at e hjk hj hk hb⟩
+
+end PriceFormGap
+
+/-! ## Enclosing the primal and dual quarter-circles -/
+
+section PriceDiskHull
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+variable {K J : ℤ} {vs : List CapVertex} {x y a b L : ℝ}
+
+/-- Each chord contains the unit quarter-circle on its inner side.
+A lower cutoff on vertex ordinates is permitted outside the axial sector. -/
+structure DiskHull (K J : ℤ) (vs : List CapVertex) : Prop where
+  scale : 0 < K
+  cut : J ≤ K
+  start : vs.head? = some (K,0)
+  top : (0,K) ∈ vs
+  data : ∀ p ∈ vs, 0 ≤ p.2
+  edges : ∀ p ∈ capSegments vs,
+    (10*p.2.2 ≤ 3*K ∨ J ≤ p.1.2) ∧
+    0 ≤ (capFace p.1 p.2).2.2 ∧
+    K^2*((capFace p.1 p.2).1^2+(capFace p.1 p.2).2.1^2) ≤
+      (capFace p.1 p.2).2.2^2
+
+theorem disk_support {u v r k : ℝ} (hr : 0 ≤ r)
+    (hh : k^2*(u^2+v^2) ≤ r^2) (h : x^2+y^2 = 1) :
+    u*(k*x)+v*(k*y) ≤ r := by
+  have hs : (u*(k*x)+v*(k*y))^2 ≤ r^2 := by
+    linarith only [hh,congrArg (fun q : ℝ => k^2*(u^2+v^2)*q) h,sq_nonneg (k*(u*y-v*x))]
+  exact (le_abs_self _).trans (by rwa [sq_le_sq,abs_of_nonneg hr] at hs)
+
+theorem disk_bound (h : DiskHull K J vs)
+    (hx : 0 ≤ x) (hy : 0 ≤ y) (hp : x^2+y^2 = 1) (hL : 0 ≤ L)
+    (hv : ∀ p ∈ vs, (10*y ≤ 3 ∨ J ≤ p.2) → a*(p.1:ℝ)+b*(p.2:ℝ) ≤ L) :
+    (K:ℝ)*(a*x+b*y) ≤ L := by
+  have hk : (0:ℝ) < K := by exact_mod_cast h.scale
+  have hy' : y ≤ 1 := by nlinarith [sq_nonneg x]
+  have hh := mul_le_of_le_one_right hk.le hy'
+  rcases le_total a 0 with ha|ha
+  · have htop := hv _ h.top (Or.inr h.cut)
+    simp only [Int.cast_zero,mul_zero,zero_add] at htop
+    linarith only [mul_le_mul_of_nonneg_right htop hy,mul_le_of_le_one_right hL hy',
+      mul_nonpos_of_nonpos_of_nonneg ha (mul_nonneg hk.le hx)]
+  have st : ∃ us, vs = (K,0)::us := by
+    have he := h.start
+    cases vs with
+    | nil => simp at he
+    | cons u us => simp at he; exact ⟨us,by rw [he]⟩
+  obtain ⟨us,rfl⟩ := st
+  rcases hy.eq_or_lt with hy|hy
+  · subst y
+    have h0 := hv (K,0) (by simp) (Or.inl (by norm_num))
+    simp only [Int.cast_zero,mul_zero,add_zero] at h0 ⊢
+    have hx' : x ≤ 1 := by nlinarith
+    linarith only [h0,mul_le_of_le_one_right (mul_nonneg ha hk.le) hx']
+  obtain ⟨p,he,hu,hv',h₁,h₂⟩ := cap_segment (u:=(K,0)) (us:=us)
+    (by simpa using (mul_pos hk hy : (0:ℝ) < K*y)) ⟨(0,K),h.top,hh⟩
+  obtain ⟨hl,hr,hs⟩ := h.edges p he
+  have hcut : 10*y ≤ 3 ∨ J ≤ p.1.2 ∧ J ≤ p.2.2 := by
+    rcases hl with hl|hl
+    · left
+      have hl' : 10*(p.2.2:ℝ) ≤ 3*K := by exact_mod_cast hl
+      apply le_of_mul_le_mul_left _ hk
+      linarith only [hl',h₂]
+    right
+    exact ⟨hl,hl.trans (by exact_mod_cast (h₁.trans_le h₂).le)⟩
+  have hh' := disk_support (Int.cast_nonneg (R:=ℝ) hr)
+    (u:=((capFace p.1 p.2).1:ℝ)) (v:=((capFace p.1 p.2).2.1:ℝ))
+    (k:=(K:ℝ)) (by exact_mod_cast hs) hp
+  rw [show (K:ℝ)*(a*x+b*y)=a*(K*x)+b*(K*y) by ring]
+  exact cap_chord ha h₁ h₂ (by simpa only [capFace,Int.cast_sub,Int.cast_mul] using hh')
+    (hv _ hu (hcut.imp_right And.left)) (hv _ hv' (hcut.imp_right And.right))
+
+end PriceDiskHull
+
+/-! ## Bilinear support bounds and the negative axial contact -/
+
+section PriceDiskRows
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+variable {T G Q P R K J S : ℤ} {xs vs : List CapVertex}
+  {cs : List (List CapGroup)} {x y a b g : ℝ} {v w : E} {A : E →ₗ[ℝ] E}
+
+/-- The column test normal and the associated set of scaled inputs. -/
+def diskFace (P R K S : ℤ) (u : CapVertex) : CapFace :=
+  (S*P*u.1,R*u.2,K^2*P*R)
+
+def diskPoints (P R J : ℤ) (xs : List CapVertex) (u : CapVertex) : List CapVertex :=
+  (xs.filter (fun p => decide (J ≤ u.2 ∨ J ≤ p.2))).map (fun p => (R*p.1,P*p.2))
+
+def diskTable (T G Q P R K J S : ℤ) (xs : List CapVertex) :
+    List CapVertex → List (List CapGroup) → Bool
+  | [], [] => true
+  | u :: us, c :: cs => capCover T G Q (diskFace P R K S u) (diskPoints P R J xs u) c &&
+      diskTable T G Q P R K J S xs us cs
+  | _, _ => false
+
+theorem disk_row (h : diskTable T G Q P R K J S xs vs cs = true)
+    {u : CapVertex} (hu : u ∈ vs) :
+    ∃ c, capCover T G Q (diskFace P R K S u) (diskPoints P R J xs u) c = true := by
+  induction vs generalizing cs with
+  | nil => simp at hu
+  | cons v vs ih =>
+    cases cs with
+    | nil => simp [diskTable] at h
+    | cons c cs =>
+      rw [diskTable] at h
+      obtain ⟨h₁,h₂⟩ := Bool.and_eq_true_iff.mp h
+      rcases List.mem_cons.mp hu with rfl|hh
+      · exact ⟨c,h₁⟩
+      · exact ih h₂ hh
+
+theorem disk_read_scale (t : ℝ) (A : E →ₗ[ℝ] E) (z v w : E)
+    (S P R a b x y : ℝ) (hP : 0 < P) (hR : 0 < R) :
+    capRead t A z v w (S*P*a) (R*b) (R*x) (P*y) =
+      P*R*capRead t A z v w (S*a) (b/(P/R)) x (P/R*y) := by
+  have h₁ : (S*P*a) • z+(R*b) • w = P • ((S*a) • z+(b/(P/R)) • w) := by
+    rw [smul_add,smul_smul,smul_smul]
+    congr 2 <;> field_simp
+  have h₂ : (R*x) • z+(P*y) • v = R • (x • z + (P/R*y) • v) := by
+    rw [smul_add,smul_smul,smul_smul]
+    congr 2
+    field_simp
+  unfold capRead
+  rw [h₁,h₂,map_smul,real_inner_smul_left,real_inner_smul_right,mul_assoc]
+
+theorem disk_entry (ht : 0 ≤ (T:ℝ)) (hQ : 0 < (Q:ℝ))
+    (hG : (Q:ℝ)*g = G) (hg : 0 < g) (hj : q j = 1)
+    (hweights : ∀ i, i ≠ j → g ≤ q i) (ha : axisWork A)
+    (hc : axisCost e q A ≤ (2*(T:ℝ)+2)^2)
+    (hv : ‖v‖ = 1) (hw : ‖w‖ = 1) (hzv : ⟪e j,v⟫ = 0) (hzw : ⟪e j,w⟫ = 0)
+    (hP : 0 < (P:ℝ)) (hR : 0 < (R:ℝ))
+    (h : diskTable T G Q P R K J S xs vs cs = true)
+    {u p : CapVertex} (hu : u ∈ vs) (hp : p ∈ xs) (hc' : J ≤ u.2 ∨ J ≤ p.2)
+    (hu' : 0 ≤ (u.2:ℝ)) (hp' : 0 ≤ (p.2:ℝ)) :
+    capRead T A (e j) v w ((S:ℝ)*u.1) (u.2/((P:ℝ)/R)) p.1 ((P:ℝ)/R*p.2) ≤ (K:ℝ)^2 := by
+  obtain ⟨c,hr⟩ := disk_row h hu
+  have hmem : (R*p.1,P*p.2) ∈ diskPoints P R J xs u := by
+    apply List.mem_map.mpr
+    exact ⟨p,List.mem_filter.mpr ⟨hp,decide_eq_true hc'⟩,rfl⟩
+  obtain ⟨_,_,_,hh⟩ := cap_cover_sound hr _ hmem
+  have hb := cap_accept_sound ht hQ hG hg hj hweights ha hc hv hw hzv hzw
+    (by simpa only [diskFace,Int.cast_mul] using (mul_nonneg hR.le hu'))
+    (by simpa only [Int.cast_mul] using (mul_nonneg hP.le hp')) hh
+  simp only [diskFace,Int.cast_mul,Int.cast_pow] at hb
+  rw [disk_read_scale _ _ _ _ _ _ _ _ _ _ _ _ hP hR] at hb
+  apply le_of_mul_le_mul_left _ (mul_pos hP hR)
+  linarith only [hb]
+
+theorem disk_interpolate {r s : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hp : x^2+y^2 = 1)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hf : a^2+b^2 = 1)
+    (h₁ : DiskHull K J xs) (h₂ : DiskHull K J vs)
+    (hc : J ≤ 0 ∨ 3 < 10*y ∨ 3 < 10*b)
+    (h : ∀ u ∈ vs, ∀ p ∈ xs, (J ≤ u.2 ∨ J ≤ p.2) →
+      capRead t A (e j) v w (s*u.1) (u.2/r) p.1 (r*p.2) ≤ (K:ℝ)^2) :
+    capRead t A (e j) v w (s*a) (b/r) x (r*y) ≤ 1 := by
+  have hk : (0:ℝ) < K := by exact_mod_cast h₁.scale
+  have hi : ∀ u ∈ vs, (10*b ≤ 3 ∨ J ≤ u.2) →
+      capRead t A (e j) v w (s*u.1) (u.2/r) x (r*y) ≤ (K:ℝ) := by
+    intro u hu hbu
+    let M := (s*u.1) • e j + (u.2/r) • w
+    have hb' := disk_bound (a:=⟪M,axisStep t A (e j)⟫) (b:=r*⟪M,axisStep t A v⟫)
+      h₁ hx hy hp (sq_nonneg (K:ℝ)) (by
+      intro p hpx hyp
+      have hor : J ≤ u.2 ∨ J ≤ p.2 := by
+        rcases hc with hc|hc|hc
+        · exact Or.inl (hc.trans (h₂.data u hu))
+        · exact Or.inr (hyp.resolve_left hc.not_ge)
+        · exact Or.inl (hbu.resolve_left hc.not_ge)
+      have hv := h u hu p hpx hor
+      rw [cap_linear] at hv
+      unfold M
+      linarith only [hv])
+    apply le_of_mul_le_mul_left _ hk
+    rw [cap_linear]
+    unfold M at hb'
+    linarith only [hb']
+  let U := axisStep t A (x • e j + (r*y) • v)
+  have hd : ∀ a b : ℝ, capRead t A (e j) v w (s*a) (b/r) x (r*y) =
+      (s*⟪e j,U⟫)*a+(⟪w,U⟫/r)*b := by
+    intro a b
+    unfold capRead U
+    rw [inner_add_left,real_inner_smul_left,real_inner_smul_left]
+    ring
+  apply le_of_mul_le_mul_left _ hk
+  rw [hd,mul_one]
+  apply disk_bound h₂ ha hb hf hk.le
+  intro u hu hc'
+  rw [← hd]
+  exact hi u hu hc'
+
+theorem disk_project (ht : 0 ≤ (T:ℝ)) (hQ : 0 < (Q:ℝ))
+    (hG : (Q:ℝ)*g = G) (hg : 0 < g) (hj : q j = 1)
+    (hweights : ∀ i, i ≠ j → g ≤ q i) (ha : axisWork A)
+    (hc : axisCost e q A ≤ (2*(T:ℝ)+2)^2)
+    (hv : ‖v‖ = 1) (hw : ‖w‖ = 1) (hzv : ⟪e j,v⟫ = 0) (hzw : ⟪e j,w⟫ = 0)
+    (hP : 0 < (P:ℝ)) (hR : 0 < (R:ℝ))
+    (h₁ : DiskHull K J xs) (h₂ : DiskHull K J vs)
+    (h : diskTable T G Q P R K J S xs vs cs = true)
+    (hx : 0 ≤ x) (hy : 0 ≤ y) (hp : x^2+y^2 = 1)
+    (ha' : 0 ≤ a) (hb : 0 ≤ b) (hf : a^2+b^2 = 1)
+    (hor : J ≤ 0 ∨ 3 < 10*y ∨ 3 < 10*b) :
+    capRead T A (e j) v w ((S:ℝ)*a) (b/((P:ℝ)/R)) x ((P:ℝ)/R*y) ≤ 1 := by
+  apply disk_interpolate hx hy hp ha' hb hf h₁ h₂ hor
+  intro u hu p hpx hh
+  exact disk_entry ht hQ hG hg hj hweights ha hc hv hw hzv hzw hP hR h hu hpx hh
+    (Int.cast_nonneg (h₂.data u hu)) (Int.cast_nonneg (h₁.data p hpx))
+
+variable {x y a b r g : ℝ} {v w : E} {A : E →ₗ[ℝ] E}
+
+theorem disk_small (hx : 0 ≤ x) (hy : 0 ≤ y) (hp : x^2+y^2 = 1)
+    (hy' : 10*y ≤ 3) : x ≤ 1 ∧ 100*(1-x)^2 ≤ 3*y^2 := by
+  have h : x ≤ 1 := by nlinarith
+  have h' : 19/20 ≤ x := by nlinarith
+  exact ⟨h,by linarith only [hp,sub_nonneg.mpr h,
+    mul_nonneg (sub_nonneg.mpr h) (sub_nonneg.mpr h')]⟩
+
+theorem disk_balance (hg : 0 < g) (hr : 0 < r)
+    (hr₁ : 3/r^2 ≤ 123/100) (hr₂ : 3*r^2/g ≤ 57/100)
+    (hx : 0 ≤ x) (hy : 0 ≤ y) (hp : x^2+y^2 = 1)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hf : a^2+b^2 = 1)
+    (hy' : 10*y ≤ 3) (hb' : 10*b ≤ 3) :
+    3*((a^2+(b/r)^2)+(x^2+(r*y)^2/g)) ≤ 4+2*a*x-2*(b/r)*(r*y) := by
+  obtain ⟨h₁,h₂⟩ := disk_small hx hy hp hy'
+  obtain ⟨h₃,h₄⟩ := disk_small ha hb hf hb'
+  have hc : 2*(1-a*x) ≤ 103/100*(b^2+y^2) := by
+    linarith only [mul_nonneg (sub_nonneg.mpr h₁) (sub_nonneg.mpr h₃),hp,hf,h₂,h₄]
+  have h₅ : 3*(b/r)^2 ≤ 123/100*b^2 := by
+    convert mul_le_mul_of_nonneg_right hr₁ (sq_nonneg b) using 1
+    field_simp
+  have h₆ : 3*((r*y)^2/g) ≤ 57/100*y^2 := by
+    convert mul_le_mul_of_nonneg_right hr₂ (sq_nonneg y) using 1
+    field_simp
+  rw [show 2*(b/r)*(r*y) = 2*b*y by field_simp]
+  linarith only [sq_nonneg (5*b-7*y),sq_nonneg b,h₅,h₆,hc,hp,hf]
+
+theorem disk_contact (hg : 0 < g) (hj : q j = 1)
+    (hweights : ∀ i, i ≠ j → g ≤ q i) (ha : axisWork A)
+    (hc : axisCost e q A ≤ (2*(2:ℝ)+2)^2)
+    (hv : ‖v‖ = 1) (hw : ‖w‖ = 1) (hzv : ⟪e j,v⟫ = 0) (hzw : ⟪e j,w⟫ = 0)
+    (hr : 0 < r) (hr₁ : 3/r^2 ≤ 123/100) (hr₂ : 3*r^2/g ≤ 57/100)
+    (hx : 0 ≤ x) (hy : 0 ≤ y) (hp : x^2+y^2 = 1)
+    (ha' : 0 ≤ a) (hb : 0 ≤ b) (hf : a^2+b^2 = 1)
+    (hy' : 10*y ≤ 3) (hb' : 10*b ≤ 3) :
+    capRead 2 A (e j) v w (-a) (b/r) x (r*y) ≤ 1 := by
+  have h₀ := (le_refl (0:ℝ))
+  apply cap_support (by norm_num) hg hj hweights ha hc hv hw hzv hzw h₀ h₀
+    (by norm_num : (0:ℝ)^2 ≤ 0*0)
+  intro s hs
+  dsimp only
+  let U := a^2+(b/r)^2
+  let V := x^2+(r*y)^2/g
+  have h₁ : 0 ≤ 3*(U+V) := by unfold U V; positivity
+  have h₂ : 3*(U+V) ≤ (2+2)*1-2*(-a*x+b/r*(r*y))-0-0+2*(b/r)*(r*y)*s := by
+    have ht := disk_balance hg hr hr₁ hr₂ hx hy hp ha' hb hf hy' hb'
+    unfold U V
+    linarith only [ht,mul_nonneg (show 0 ≤ 2*(b/r)*(r*y) by positivity) hs.1]
+  have h₃ : capSquare g (-a) (b/r) x (r*y) 0 0 0 s = g*U*V := by
+    simp only [capSquare,capOffset,mul_zero,add_zero,min_self,U,V]
+    field_simp
+    ring
+  refine ⟨h₁.trans h₂,?_⟩
+  rw [h₃]
+  linarith only [mul_le_mul_of_nonneg_left (pow_le_pow_left₀ h₁ h₂ 2) hg.le,
+    mul_nonneg hg.le (sq_nonneg (U-V))]
+
+end PriceDiskRows
+
+/-! ## From the two support inequalities to a common ellipsoid -/
+
+section PriceDiskMetric
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+variable {x y X Y r : ℝ} {z v : E} {A : E →ₗ[ℝ] E}
+
+theorem disk_unit (r a b : ℝ) {d : ℝ} (hd : 0 < d) (he : d^2 = r^2*a^2+b^2) :
+    (r*a/d)^2+(b/d)^2 = 1 := by
+  field_simp
+  linarith only [he]
+
+theorem disk_duality (hr : 0 < r) (hY : 0 ≤ Y)
+    (h : ∀ a b : ℝ, 0 ≤ a → 0 ≤ b → a^2+b^2 = 1 → a*|X|+(b/r)*Y ≤ 1) :
+    r^2*X^2+Y^2 ≤ r^2 := by
+  by_contra! hh
+  let d := Real.sqrt (r^2*X^2+Y^2)
+  have hd : 0 < d := Real.sqrt_pos.mpr (lt_trans (by positivity) hh)
+  have he : d^2 = r^2*X^2+Y^2 := Real.sq_sqrt (by positivity)
+  have hu := h (r*|X|/d) (Y/d) (by positivity) (by positivity)
+    (disk_unit _ _ _ hd (by rwa [sq_abs]))
+  have hl : d^2 ≤ r*d := by
+    have h' : r^2*|X|^2+Y^2 ≤ r*d := by
+      field_simp at hu
+      linarith only [hu]
+    rwa [he,← sq_abs X]
+  have h' := le_of_mul_le_mul_right (by simpa only [sq] using hl : d*d ≤ r*d) hd
+  linarith only [pow_le_pow_left₀ hd.le h' 2,he,hh]
+
+theorem axis_energy_smul (p s : ℝ) (z u : E) :
+    axisEnergy p z (s • u) = s^2 * axisEnergy p z u := by
+  rw [axisEnergy,axisEnergy,norm_smul,Real.norm_eq_abs,mul_pow,sq_abs,
+    real_inner_smul_right]
+  ring
+
+theorem disk_lift (hr : 0 < r) (hz : ‖z‖ = 1) (hv : ‖v‖ = 1) (hzv : ⟪z,v⟫ = 0)
+    (h : ∀ a b : ℝ, 0 ≤ a → 0 ≤ b → a^2+b^2 = 1 →
+      axisEnergy (r^2) z (axisStep t A (a • z+(r*b) • v)) ≤ r^2)
+    (hx : 0 ≤ x) (hy : 0 ≤ y) : metricTrial z (r^2) t A (x • z + y • v) := by
+  rcases (show 0 ≤ r^2*x^2+y^2 by positivity).eq_or_lt with he|hp
+  · have hxy : r*x = 0 := by nlinarith [sq_nonneg y]
+    have hx' := (mul_eq_zero.mp hxy).resolve_left hr.ne'
+    have hy' : y = 0 := by rw [hx'] at he; nlinarith
+    simp [metricTrial,hx',hy']
+  let d := Real.sqrt (r^2*x^2+y^2)
+  have hd : 0 < d := Real.sqrt_pos.mpr hp
+  have he : d^2 = r^2*x^2+y^2 := Real.sq_sqrt hp.le
+  have hh := h (r*x/d) (y/d) (by positivity) (by positivity) (disk_unit _ _ _ hd he)
+  have hu : x • z+y • v = (d/r) • ((r*x/d) • z+(r*(y/d)) • v) := by
+    rw [smul_add,smul_smul,smul_smul]
+    congr 2 <;> field_simp
+  unfold metricTrial
+  rw [axis_energy_coordinates hz hv hzv,hu,map_smul,axis_energy_smul,← he]
+  exact (mul_le_mul_of_nonneg_left hh (sq_nonneg (d/r))).trans_eq (by field_simp)
+
+theorem disk_metric [FiniteDimensional ℝ E] (hn : 2 ≤ finrank ℝ E) (hr : 0 < r)
+    (hz : ‖z‖ = 1)
+    (h : ∀ v w, ‖v‖ = 1 → ‖w‖ = 1 → ⟪z,v⟫ = 0 → ⟪z,w⟫ = 0 →
+      ∀ x y a b : ℝ, 0 ≤ x → 0 ≤ y → x^2+y^2 = 1 → 0 ≤ a → 0 ≤ b → a^2+b^2 = 1 →
+        capRead t A z v w a (b/r) x (r*y) ≤ 1 ∧
+        capRead t A z v w (-a) (b/r) x (r*y) ≤ 1)
+    (u : E) : metricTrial z (r^2) t A u := by
+  have aux (v : E) (hv : ‖v‖ = 1) (hzv : ⟪z,v⟫ = 0)
+      (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) :
+      metricTrial z (r^2) t A (x • z+y • v) := by
+    apply disk_lift hr hz hv hzv _ hx hy
+    intro x y hx hy hu
+    obtain ⟨w,hw,hzw,X,Y,hY,he⟩ := cap_extend hn hz (axisStep t A (x • z+(r*y) • v))
+    rw [he,axis_energy_coordinates hz hw hzw]
+    apply disk_duality hr hY
+    intro a b ha hb hf
+    obtain ⟨h₁,h₂⟩ := h v w hv hw hzv hzw x y a b hx hy hu ha hb hf
+    rw [cap_read_eval hz hw hzw he] at h₁ h₂
+    rcases le_total 0 X with hX|hX
+    · rwa [abs_of_nonneg hX]
+    rw [abs_of_nonpos hX]
+    linarith only [h₂]
+  obtain ⟨v,hv,hzv,x,y,hy,rfl⟩ := cap_extend hn hz u
+  rcases le_total 0 x with hx|hx
+  · exact aux v hv hzv x y hx hy
+  have hh := aux (-v) (by rwa [norm_neg]) (by rw [inner_neg_right,hzv,neg_zero])
+    (-x) y (neg_nonneg.mpr hx) hy
+  unfold metricTrial at hh ⊢
+  simpa only [neg_smul,smul_neg,← neg_add,map_neg,axisEnergy,norm_neg,
+    inner_neg_right,neg_sq] using hh
+
+end PriceDiskMetric
+
+/-! ## A certified ellipsoid at relaxation one quarter -/
+
+section PriceDiskBook
+
+set_option maxRecDepth 6500
+set_option maxHeartbeats 4000000
+
+def diskPositiveInputs : List CapVertex :=
+  [(10000000000,0),(10000000000,1250000000),(9393939394,3636363637),
+   (8550724638,5217391305),(7902097903,6153846154),(7181208054,6979865772),
+   (6596434360,7520259320),(6348034325,7727000599),(6273745376,7787241440),
+   (6242738930,7812059496),(6234990061,7818241674),(6232665664,7820094610),
+   (6231116043,7821329417),(6229953728,7822255225),(6229178845,7822872310),
+   (6228016512,7823797756),(6225691757,7825647966),(6221041893,7829345660),
+   (6214839950,7834269595),(6205536529,7841643897),(6174539711,7866133571),
+   (6124793938,7904928278),(6050156740,7962382446),(5802469136,8148148149),
+   (5398496241,8421052632),(4797687862,8786127168),(3617021277,9361702128),
+   (2075471699,9811320755),(666666667,10000000000),(0,10000000000)]
+
+def diskPositiveNormals : List CapVertex :=
+  [(10000000000,0),(10000000000,625000000),(9844961241,1860465117),
+   (9616858238,2758620690),(9500119020,3123065937),(9451501841,3267244450),
+   (9413472363,3374607501),(9397311767,3419155053),(9390819201,3436946958),
+   (9385925748,3450278289),(9383881939,3455830026),(9383268460,3457495244),
+   (9382859356,3458605306),(9382245523,3460270273),(9381426579,3462489966),
+   (9379378122,3468038126),(9376092541,3476911137),(9367861101,3499076469),
+   (9354562436,3534475758),(9334434742,3587443947),(9266227658,3762935090),
+   (9149135110,4039270688),(8962962963,4444444445),(8285714286,5714285715),
+   (6842105264,7368421053),(5238095239,8571428572),(3617021277,9361702128),
+   (2075471699,9811320755),(666666667,10000000000),(0,10000000000)]
+
+def diskPositiveRows : List (List CapGroup) :=
+  [[(5,6393153681644189,420698006126045,27683803826990),
+    (22,4478059438607496,576587573802311,74240468404015),
+    (3,3278765529144662,600163692435202,109857339451603)],
+   [(3,7798403998469181,288708570936138,10688422778348),
+    (2,6406524544865323,654258889355715,66815430316904),
+    (20,4756107798584511,737228352363250,114275299582149),
+    (5,2351834538492541,664797845892409,187919757393508)],
+   [(4,6433425959949625,1136556375113814,200788880116680),
+    (1,5874883926054151,1138500368382172,220631267803946),
+    (1,5266530004181356,1122182535191433,239112592406929),
+    (19,4575804076703781,1084608565368981,257086125269415),
+    (5,2374970367983538,853464156559706,306699012480994)],
+   [(4,6453686312199190,1517472522013152,356807372355890),
+    (2,5285188754159683,1437246274364703,390842588459957),
+    (1,4798721794530191,1385206658581299,399855955218140),
+    (17,4506777193043660,1350233544800720,404530898114772),
+    (3,3330373492306892,1181362724466972,419057469074831),
+    (3,2390990191154738,1008196402506011,425120935161663)],
+   [(5,6462136702341678,1682226852677486,437918186231459),
+    (1,5292836246993961,1574158532058771,468175278511740),
+    (1,4806045176454948,1510512202680255,474745249092511),
+    (15,4539467896524560,1472349207232306,477547641585327),
+    (2,4416822300562634,1454098024281011,478715447517236),
+    (2,3822986936391308,1358715860311510,482896965063835),
+    (4,2397216064013362,1076631192964026,483533688541429)],
+   [(5,6465511349885056,1749150360362806,473207271256547),
+    (1,5295864067270535,1629875492785541,501616750022072),
+    (1,4808933673124655,1561547321150686,507062521951669),
+    (1,4603577900673935,1530346062576862,508725847976129),
+    (14,4510336857003614,1515808262508660,509424187490946),
+    (2,4358240703020353,1491495744005274,510426042518530),
+    (2,3825621149767785,1400319811287745,512569200430100),
+    (4,2399616229615430,1104679461543323,508546615785818)],
+   [(5,6468045709564930,1799799107844220,500812296951864),
+    (1,5298126668814484,1672083863596094,527708116786882),
+    (1,4811086402148704,1600228275062775,532256192939443),
+    (1,4605685128565384,1567541829562375,533511805266017),
+    (1,4544379787472091,1557567888580362,533850127188912),
+    (12,4506677576257891,1551379381673558,534047076844645),
+    (2,4421675227622312,1537253159952356,534446144533835),
+    (2,4157027156377342,1491929696561656,535443752410386),
+    (2,3341275501811350,1336838269331921,534866567387676),
+    (3,1228957918562384,776238022581635,490289747598761)],
+   [(5,6469100544658615,1821021695434936,512609132035022),
+    (1,5299066413319894,1689776933843886,538839460281828),
+    (1,4811980203305213,1616444152627370,542997183730827),
+    (1,4606559832494332,1583135898889398,544076136094653),
+    (1,4545247900322749,1572979278937700,544362786415166),
+    (10,4513291991880893,1567637015475109,544499628366293),
+    (2,4489017243868783,1563560024014738,544600257892980),
+    (2,4422532793416849,1552292095696566,544848588561936),
+    (2,4157862253003330,1506167510229281,545602627223077),
+    (2,3342047125092742,1348615555473027,544206544189096),
+    (3,1229728641915390,781720563793720,496928362102848)],
+   [(5,6469523996518673,1829522733229754,517372442424763),
+    (1,5299442058465745,1696869386163280,543333747577904),
+    (1,4812336072737253,1622948509197744,547335394639010),
+    (1,4606908663243568,1589389328981891,548341333362344),
+    (1,4545593782518945,1579160309235150,548607597065514),
+    (1,4520025395022453,1574856275456674,548707600421115),
+    (8,4510443159755563,1573239951723833,548745180470060),
+    (3,4489361262188720,1569672421356582,548824513437847),
+    (2,4422875146418610,1558321984892538,549047243751789),
+    (2,4158195140784065,1511877545464787,549703329230872),
+    (2,3342354524411936,1353339502446360,547975325628873),
+    (3,1230034922067738,783922441093454,499607273439738)],
+   [(5,6469840664445485,1835909292959095,520965369440432),
+    (1,5299723264249869,1702196768104138,546721723545370),
+    (1,4812603886864621,1627830218958930,550602394057042),
+    (1,4607170599160562,1594084329505415,551554320571010),
+    (1,4545853794041297,1583800169063567,551804587031336),
+    (1,4520284322914980,1579473911708681,551898433716124),
+    (1,4513895321142104,1578391522449893,551922368795948),
+    (5,4510701632871626,1577849388338066,551933799862942),
+    (2,4506230876121300,1577088157878344,551948430094855),
+    (2,4497286204944308,1575568073188380,551980603440668),
+    (2,4464083031047094,1569897217744459,552090374919328),
+    (1,4423130649232186,1562853351119138,552213079559005),
+    (2,4158443613533149,1516168465888504,552794995097120),
+    (2,3342585065748027,1356886985921101,550813892944272),
+    (3,1230264143415789,785577133250964,501625147404003)],
+   [(5,6469971440325651,1838576084588434,522469388002492),
+    (1,5299840769604717,1704417079668909,548136766320957),
+    (1,4812714203298845,1629869238946956,551969974498937),
+    (1,4607278112199412,1596046383268868,552899997679885),
+    (1,4545962217934927,1585734584807469,553140139074187),
+    (1,4520392200828286,1581399314123302,553231595756542),
+    (2,4512086783874192,1579988789128547,553261648843655),
+    (1,4510809584596144,1579770664329168,553265507016180),
+    (3,4509212524514799,1579499172335238,553271246774104),
+    (2,4506337660671495,1579010734904831,553281864052144),
+    (2,4497394594773411,1577482680141144,553309600415586),
+    (2,4464189694651409,1571802849108429,553418283148987),
+    (1,4423237450138916,1564741850244262,553535071428044),
+    (2,4158548758654814,1517953468690020,554083375435380),
+    (2,3342681200590719,1358366012404392,551999461788141),
+    (3,1230359570925368,786267331278656,502468002724679)],
+   [(5,6470011989160921,1839371940260495,522918526315812),
+    (1,5299875958180085,1705083519702496,548561859202342),
+    (1,4812748777856477,1630476984360006,552377719934041),
+    (1,4607310864725395,1596633789044354,553303115671158),
+    (1,4545994797760647,1586314910667415,553541107668084),
+    (1,4520424535760463,1581977153262938,553632008154937),
+    (2,4512118788285028,1580566493321998,553662382803029),
+    (1,4510842256961129,1580346419575699,553664850951417),
+    (1,4509883571541040,1580184614616245,553669152797368),
+    (2,4509245216099942,1580074679738986,553670486723189),
+    (1,4506370833094963,1579584599526642,553680023121428),
+    (2,4502538246693011,1578930686447317,553692600931498),
+    (1,4497425996689488,1578060191446166,553710938136655),
+    (2,4464220961962603,1572376630922148,553818525233385),
+    (1,4423269838336914,1565307615754287,553931372375784),
+    (2,4158578529069287,1518493663030754,554473839689789),
+    (2,3342709576689252,1358810902345004,552356412057897),
+    (3,1230388044997644,786474676281963,502721412929532)],
+   [(5,6470038674562913,1839903716780193,523218771524618),
+    (1,5299898826402734,1705529586281208,548846546879255),
+    (1,4812770509503138,1630885849000764,552652291901103),
+    (1,4607333858562782,1597022289020940,553569650024296),
+    (1,4546015342310092,1586704998913443,553810879199005),
+    (1,4520446588893262,1582361084689124,553898061419539),
+    (2,4512140876043163,1580949651706944,553928139633822),
+    (1,4510863177159943,1580732605702057,553932910973997),
+    (1,4509905146691597,1580568965157926,553935875004610),
+    (1,4509266320463682,1580460240708341,553938134264605),
+    (1,4508308606622698,1580295740951864,553940478964113),
+    (1,4506391984955859,1579969797225049,553947496905958),
+    (2,4502559001729517,1579316632977402,553960764587649),
+    (1,4497448219686626,1578441786173934,553976021654690),
+    (2,4464242722563212,1572756746614794,554083623527111),
+    (1,4423290457402033,1565687414267370,554197627943031),
+    (2,4158600342051791,1518848773541378,554730295566216),
+    (2,3342728389376733,1359107766913054,552594679230821),
+    (3,1230407227453703,786612640447314,502889963830922)],
+   [(5,6470077582358126,1840705177911380,523671549353337),
+    (1,5299933489320769,1706197695137085,549273039134722),
+    (1,4812804069692643,1631496533576364,553062393674731),
+    (1,4607365931474238,1597611656228872,553974449192855),
+    (1,4546048875998027,1587282872045195,554210256997057),
+    (1,4520478557593405,1582940022766426,554299524652486),
+    (2,4512173496540845,1581525818774224,554327956885300),
+    (2,4509937507445247,1581145553800737,554336120661689),
+    (1,4509299478624011,1581034613143966,554336756697752),
+    (1,4508340247611642,1580874062907921,554342100532224),
+    (1,4506424344260442,1580545957920842,554347601171121),
+    (2,4502591311748955,1579892454295916,554360810102400),
+    (1,4497480358247023,1579017438872437,554376200374355),
+    (2,4464275433573058,1573326790982034,554481287737356),
+    (1,4423322452360201,1566254337039200,554595030028877),
+    (2,4158631562373365,1519385347852648,555118144188715),
+    (2,3342757033956551,1359552129987139,552951343868624),
+    (3,1230435648866721,786820113668650,503143656349482)],
+   [(5,6470130473913322,1841770587091662,524273646281560),
+    (1,5299979983231481,1707087832770218,549841485819221),
+    (1,4812848495730439,1632311796379374,553610154768624),
+    (1,4607409731960903,1598394789775140,554512416435986),
+    (1,4546091329788326,1588059568758762,554747586657855),
+    (1,4520521318394792,1583711694295112,554834841822564),
+    (4,4510939098804511,1582077266095932,554866386150264),
+    (2,4508384046057780,1581640961745866,554874674898167),
+    (1,4506467093923200,1581315352732004,554882171037675),
+    (2,4502635208230901,1580658149619624,554892872820714),
+    (1,4497523451328447,1579784448058023,554909591764070),
+    (2,4464318543903000,1574088314628191,555012819511488),
+    (1,4423366137076405,1567007633557554,555123145480923),
+    (2,4158673150565456,1520100992439798,555635642320743),
+    (2,3342795221221040,1360144721355155,553427159188812),
+    (3,1230473877436528,787096325762847,503481331371322)],
+   [(5,6470262046852047,1844436959895779,525782058654754),
+    (1,5300097788414912,1709309157905678,551261111386781),
+    (1,4812959296927920,1634351212388966,554981607083658),
+    (1,4607518197663154,1600355940276092,555860883387491),
+    (1,4546199695623701,1589995809603228,556087907222694),
+    (3,4514241209330246,1584545265260808,556191745463456),
+    (4,4510088020477241,1583838570934496,556207463665951),
+    (1,4506575240776725,1583235933115930,556217501314246),
+    (1,4502741517975025,1582582074864988,556231356760255),
+    (2,4497630625061230,1581703966554169,556245642733087),
+    (2,4464425520847572,1575994751096500,556344695165210),
+    (1,4423472680114514,1568898450577218,556450220499583),
+    (2,4158776131846856,1521893113425457,556932755037060),
+    (2,3342891133186038,1361625579899212,554616990493746),
+    (3,1230568966627673,787787776880979,504327346319999)],
+   [(5,6470474434689322,1848699429730978,528197679472286),
+    (1,5300285192764596,1712868524113272,553539757615886),
+    (1,4813136588476136,1637616161522010,557180674842880),
+    (1,4607691656723806,1603495857632056,558023226595715),
+    (1,4546372234222500,1593097898556088,558238697500285),
+    (8,4511218973935206,1587080858118642,558347015465179),
+    (1,4502913565288736,1585656943438130,558373574313176),
+    (1,4497802690603105,1584775436780748,558386696301889),
+    (1,4490135535416417,1583455255365018,558408655143318),
+    (2,4464596439385868,1579047498667282,558480713072107),
+    (1,4423643256764941,1571925259270407,558577823144666),
+    (2,4158942254754527,1524758735267774,559009733332451),
+    (2,3343043823305646,1363998158651616,556526050850667),
+    (3,1230720548423797,788895716812061,505684619308160)],
+   [(5,6471002135341834,1859377296441838,534273341008678),
+    (1,5300752463644357,1721779739426457,559265027263938),
+    (1,4813580946222914,1645783909628148,562700556498648),
+    (1,4608125719904584,1611352725433370,563451989720306),
+    (7,4521231731755145,1596448991287572,563706868613373),
+    (4,4503344327494696,1593350471663890,563751190432270),
+    (1,4490563463210712,1591135346190682,563784859213904),
+    (1,4465023647973222,1586687592831256,563844162032029),
+    (2,4424068482054442,1579503434901412,563922351334584),
+    (2,4159355542865180,1531935524826442,564228382988548),
+    (2,3343426196143600,1369934559555256,561316621742247),
+    (3,1231099229599406,791669748046791,509090554931475)],
+   [(5,6471845919076024,1876503411252648,544089753753835),
+    (1,5301500802472840,1736069152151140,568506204817504),
+    (1,4814290740042718,1658886487358892,571611588609107),
+    (3,4547492978708399,1613314105748963,572355452992439),
+    (10,4507862793598551,1606374062768616,572430383906125),
+    (1,4465706939812296,1598941454669996,572499227987780),
+    (2,4424748986620811,1591656994373208,572545921903674),
+    (2,4160016745357417,1543445992697314,572648063263681),
+    (2,3344033989987174,1379465167139758,569050480063818),
+    (3,1231701591413052,796126458467140,514586765406624)],
+   [(5,6473113699406657,1902267403378551,559023283383432),
+    (1,5302619908088282,1757581990420550,582560037603065),
+    (1,4815351712887558,1678614176236032,585158825495407),
+    (9,4548521640554382,1632068559984590,585607367620555),
+    (5,4492272697013237,1621995398126441,585643225375106),
+    (1,4425764818539441,1609959664960248,585654735186382),
+    (1,4364360177606389,1598725249332882,585635080250474),
+    (2,4161003124113090,1560782031831414,585445499132386),
+    (2,3344941059074905,1393819554146335,580797363902725),
+    (3,1232596678092789,802851343850053,522936895561969)],
+   [(5,6477336496499267,1988836604580407,610663201125447),
+    (1,5306332503661104,1829914822152018,631055112739600),
+    (4,4613279540179118,1706781045600360,631460008492692),
+    (12,4470094458690277,1679489004571250,631012016086610),
+    (1,4367688284139673,1659564043896401,630574490811283),
+    (1,4164253457533831,1619133163001557,629546742595251),
+    (2,3834547217539999,1550248316351722,626741491500824),
+    (3,2407572167278928,1206322004766642,604431634059351),
+    (1,1235504710222812,825606993392876,551699157355946)],
+   [(5,6484111612566335,2130055439739527,699731350640372),
+    (3,4824387624941889,1853522429598600,712120514376472),
+    (15,4508630529397410,1788149931946521,709190996749895),
+    (1,4169338572887740,1714670109870194,705170264847530),
+    (2,3839421450145183,1639236708729246,699870285702521),
+    (3,2411776015158799,1267050418438799,665657487583993),
+    (1,1239911584134070,863258972497179,601023543237022)],
+   [(6,5932591251065549,2253050925501566,855652826577549),
+    (17,4626479800766245,1973082229097081,841472058763542),
+    (1,4380435941295370,1913535290477712,835902489381188),
+    (1,3846364122760549,1777430406849416,821362395852807),
+    (1,3358963016106840,1644920596198147,805535444963890),
+    (2,2417524727316387,1361929788421024,767252854802255),
+    (2,1245865177607887,922610482890991,683228104002962)],
+   [(6,5963328617351514,2978711513294314,1487880821059420),
+    (19,4197312008162503,2403509213092614,1376322876685565),
+    (1,3375561154887227,2098175983992275,1304180922164047),
+    (2,2430353290219386,1714251805772758,1209149001267177),
+    (2,1258086396356120,1148075947844838,1047685107984209)],
+   [(24,5387398561377113,4140714469706062,3182522348086769),
+    (3,3377467147674993,3046710483748064,2748344947831776),
+    (3,1233148831676665,1648282981602423,2203170223780855)],
+   [(26,4700388530907607,5435025942987503,6284481975630081),
+    (4,1049432464832197,2281618820649490,4960571182228837)],
+   [(27,2592687583203021,4690042714778559,8484053693531730),
+    (3,561173728963665,2069153862504679,7629362327107894)],
+   [(27,2169408493891184,4440489967200414,9089090968497233),
+    (3,324047948013143,1813658987695061,10150840157499387)],
+   [(28,1212267953578724,3310169382121744,9038613374204569),
+    (2,212593101982191,1578561616386974,11721249436113007)],
+   [(28,1341408835800468,3292720717200406,8082554275863960),
+    (2,190567879499373,1434508279295864,10798325556092321)]]
+
+theorem disk_positive_inputs : DiskHull 10000000000 0 diskPositiveInputs := by
+  constructor <;> decide +kernel
+
+theorem disk_positive_normals : DiskHull 10000000000 0 diskPositiveNormals := by
+  constructor <;> decide +kernel
+
+theorem disk_positive_kernel :
+    diskTable 2 12980697 1000000 1222433 781250 10000000000 0 1
+      diskPositiveInputs diskPositiveNormals diskPositiveRows = true := by
+  decide +kernel
+
+def diskNegativeInputs : List CapVertex :=
+  [(10000000000,0),(10000000000,312500000),(9961013646,935672515),
+   (9883495146,1553398059),(9768339769,2162162163),(9616858238,2758620690),
+   (9430740038,3339658445),(9104477612,4179104478),(8686131387,4963503650),
+   (8458765210,5335736819),(8340982873,5516623755),(8281123602,5605735167),
+   (8250959042,5649955094),(8238340527,5668312376),(8235183670,5672896190),
+   (8233920737,5674729116),(8232657484,5676561635),(8231393911,5678393746),
+   (8225707771,5686634407),(8200399912,5723172629),(8159550002,5781262989),
+   (8097868111,5867668177),(7972795086,6037735850),(7716262976,6366782007),
+   (6842105264,7368421053),(5238095239,8571428572),(3617021277,9361702128),
+   (2075471699,9811320755),(666666667,10000000000),(0,10000000000)]
+
+def diskNegativeNormals : List CapVertex :=
+  [(10000000000,0),(10000000000,625000000),(9883495146,1553398059),
+   (9768339769,2162162163),(9616858238,2758620690),(9430740038,3339658445),
+   (9212007505,3902439025),(8962962963,4444444445),(8550724638,5217391305),
+   (7902097903,6153846154),(7181208054,6979865772),(6410256411,7692307693),
+   (5802469136,8148148149),(5398496241,8421052632),(5142329021,8576709797),
+   (5066093474,8621807398),(5028004380,8644037676),(5012136974,8653236181),
+   (5007379257,8655989623),(5005000522,8657365109),(5003414783,8658281663),
+   (5001829043,8659197831),(5000243303,8660113611),(4997864819,8661486629),
+   (4993108103,8664230196),(4977260782,8673355121),(4951889349,8687865393),
+   (4913865690,8709464534),(4837891687,8752037675),(4586894587,8888888889),
+   (3989071039,9180327869),(3195876289,9484536083),(2075471699,9811320755),
+   (666666667,10000000000),(0,10000000000)]
+
+def diskNegativeRows : List (List CapGroup) :=
+  [[(25,0,0,0)],
+   [(25,0,0,0)],
+   [(25,0,0,0)],
+   [(25,0,0,0)],
+   [(30,0,0,0)],
+   [(30,0,0,0)],
+   [(30,0,0,0)],
+   [(30,0,0,0)],
+   [(30,0,0,0)],
+   [(30,0,0,0)],
+   [(30,0,0,0)],
+   [(30,0,0,0)],
+   [(30,0,0,0)],
+   [(30,0,0,0)],
+   [(30,87986694182686,231791154475567,610628002247293)],
+   [(30,122832625839936,327374836919181,872522940179759)],
+   [(30,139139024344558,373116047256860,1000550243732035)],
+   [(30,145968155578261,392735822075664,1056678597673671)],
+   [(30,148283900775444,399711909246495,1077457563214701)],
+   [(30,149368662031581,402941166172191,1086985591140124)],
+   [(30,149884604761870,404297722040784,1090549948789347)],
+   [(30,150477224340505,405950312905510,1095153484325164)],
+   [(30,150917188668722,407009980015823,1097669028251754)],
+   [(30,151387391854257,407858688297395,1098828030407051)],
+   [(30,152938237253780,411926632359904,1109490690453078)],
+   [(30,157392084175802,422639193742427,1134897533269421)],
+   [(30,161275182211492,427029989126932,1130704731584895)],
+   [(30,174021372092164,459780627036830,1214783118055315)],
+   [(30,193850952327275,501716030562545,1298518125918032)],
+   [(30,243067731999363,573151009700616,1351483708753655)],
+   [(30,408844063143655,857497911710928,1798491735295770)],
+   [(30,738600362795248,1469653194366402,2924288452197969)],
+   [(29,645807453450813,2033150612038780,6400826421475351),
+    (1,370581623149323,1602373285456824,6928568459831894)],
+   [(28,1276247392569971,3082132552927388,7443338281526707),
+    (2,491895325752733,2074293723310050,8747174907546018)],
+   [(28,1017476226397798,2956708137814484,8591967837094740),
+    (2,190567879499373,1434508279295864,10798325556092321)]]
+
+theorem disk_negative_inputs : DiskHull 10000000000 2500000000 diskNegativeInputs := by
+  constructor <;> decide +kernel
+
+theorem disk_negative_normals : DiskHull 10000000000 2500000000 diskNegativeNormals := by
+  constructor <;> decide +kernel
+
+theorem disk_negative_kernel :
+    diskTable 2 12980697 1000000 1222433 781250 10000000000 2500000000 (-1)
+      diskNegativeInputs diskNegativeNormals diskNegativeRows = true := by
+  decide +kernel
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+/-- A common ellipsoid for every work-admissible discrepancy up to the
+closed cost cap, with no restriction on transverse dimension. -/
+theorem disk_closed_step [FiniteDimensional ℝ E] (hn : 2 ≤ finrank ℝ E)
+    (hj : q j = 1) (hprice : ∀ i, i ≠ j → 12980697/1000000 ≤ q i)
+    {A : E →ₗ[ℝ] E} (ha : axisWork A) (hc : axisCost e q A ≤ (2*(2:ℝ)+2)^2)
+    (u : E) : metricTrial (e j) ((1222433/781250)^2) 2 A u := by
+  apply disk_metric hn (by norm_num : (0:ℝ)<1222433/781250) (e.orthonormal.norm_eq_one j)
+  intro v w hv hw hzv hzw x y a b hx hy hp ha' hb hf
+  have hg : (0:ℝ) < 12980697/1000000 := by norm_num
+  have hi {K J S : ℤ} {xs vs : List CapVertex} {cs : List (List CapGroup)} :=
+    disk_project (K:=K) (J:=J) (S:=S) (xs:=xs) (vs:=vs) (cs:=cs)
+    (x:=x) (y:=y) (a:=a) (b:=b) (e:=e) (T:=2) (Q:=1000000) (G:=12980697)
+    (P:=1222433) (R:=781250) (by norm_num) (by norm_num) (by norm_num) hg hj hprice ha
+    (by simpa using hc) hv hw hzv hzw (by norm_num) (by norm_num)
+  constructor
+  · simpa using hi disk_positive_inputs disk_positive_normals disk_positive_kernel
+      hx hy hp ha' hb hf (Or.inl le_rfl)
+  by_cases h : 3 < 10*y ∨ 3 < 10*b
+  · simpa using hi disk_negative_inputs disk_negative_normals disk_negative_kernel
+      hx hy hp ha' hb hf (Or.inr h)
+  push Not at h
+  exact disk_contact hg hj hprice ha hc hv hw hzv hzw
+    (by norm_num) (by norm_num) (by norm_num) hx hy hp ha' hb hf h.1 h.2
+
+theorem metric_weight_upper [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) {w : ι → ℝ} (hw : ∀ i, i ≠ j → 1 ≤ w i) :
+    metricWeight e j w 2 ≤ 12980697/1000000 := by
+  have hg : (1:ℝ) ≤ 12980697/1000000 := by norm_num
+  apply (metric_weight_iff e hn (by norm_num) hw hg).mp
+  refine ⟨(1222433/781250)^2,by norm_num,?_⟩
+  intro A h
+  obtain ⟨ha,hc⟩ := h A (by simp)
+  exact disk_closed_step hn (axis_rate_axis _ _ _) (axis_rate_floor hw hg) ha hc.le
+
+theorem metric_weight_bracket [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) {k : ι} (hjk : j ≠ k)
+    {w : ι → ℝ} (hw : ∀ i, i ≠ j → 1 ≤ w i) (hk : w k = 1) :
+    12980696/1000000 < metricWeight e j w 2 ∧ metricWeight e j w 2 ≤ 12980697/1000000 :=
+  ⟨by simpa only [hk,div_one] using metric_weight_lower e hn hjk hw,metric_weight_upper e hn hw⟩
+
+end PriceDiskBook
+
+/-! ## Strict samples and relative perturbations of the prices -/
+
+section PriceProfiles
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+variable {k : ι} {g c : ℝ} {v w : ι → ℝ}
+
+theorem axis_price_strict [FiniteDimensional ℝ E] (hn : 2 ≤ finrank ℝ E)
+    (ht : 0 ≤ t) (hw : ∀ i, i ≠ j → 1 ≤ w i)
+    {p : List (E →ₗ[ℝ] E)} (hp : axisExcursion e j t p)
+    (hr : IsLeast (axisPrices e j w t p) g) :
+    g < criticalWeight e j w t := by
+  rcases lt_or_ge g 1 with hg|hg
+  · exact hg.trans_le (critical_weight_least e hn ht hw).1.1
+  apply critical_weight_witness hn ht hw hg _ hp.2
+  intro A ha
+  obtain ⟨hA,hz⟩ := hp.1 A ha
+  refine ⟨hA,?_⟩
+  rw [axis_cost_split]
+  rcases (axis_tail_nonneg e hw A).eq_or_lt with h|h
+  · simpa only [← h,mul_zero,add_zero] using hz.le
+  have hh := hr.2 (show axisRatio e j w t A ∈ axisPrices e j w t p from ⟨A,⟨ha,h⟩,rfl⟩)
+  unfold axisRatio at hh
+  linarith only [(le_div_iff₀ h).mp hh]
+
+/-- Every nontrivial threshold is approached strictly from below by
+actual finite words. No assumption on a maximizing horizon is needed. -/
+theorem axis_price_approx [FiniteDimensional ℝ E] (hn : 2 ≤ finrank ℝ E)
+    (ht : 0 ≤ t) (hw : ∀ i, i ≠ j → 1 ≤ w i)
+    (hg : 1 ≤ g) (h : g < criticalWeight e j w t) :
+    ∃ p a, axisExcursion e j t p ∧ IsLeast (axisPrices e j w t p) a ∧
+      g < a ∧ a < criticalWeight e j w t := by
+  have h' : ¬ axisTest e j (axisRates j w g) t := by
+    rw [axis_test_iff_weight e hn ht hw hg]
+    exact h.not_ge
+  unfold axisTest at h'
+  push Not at h'
+  obtain ⟨p,hp,hb⟩ := h'
+  have he : axisExcursion e j t p := by
+    refine ⟨?_,hb⟩
+    intro A ha
+    obtain ⟨hA,hc⟩ := hp A ha
+    rw [axis_cost_split] at hc
+    exact ⟨hA,lt_of_le_of_lt (le_add_of_nonneg_right
+      (mul_nonneg (zero_le_one.trans hg) (axis_tail_nonneg e hw A))) hc⟩
+  obtain ⟨a,ha⟩ := axis_price_minimum hn ht hw he
+  exact ⟨p,a,he,ha,(axis_excursion_prices hw he g).mp hp a ha.1,
+    axis_price_strict hn ht hw he ha⟩
+
+theorem axis_price_mono (e : OrthonormalBasis ι ℝ E) (hg : 1 ≤ g)
+    (h : ∀ i, i ≠ j → w i ≤ c*v i) {p : List (E →ₗ[ℝ] E)}
+    (hp : axisInterior e (axisRates j v (c*g)) t p) :
+    axisInterior e (axisRates j w g) t p := by
+  intro A ha
+  obtain ⟨hh,hc⟩ := hp A ha
+  refine ⟨hh,lt_of_le_of_lt (Finset.sum_le_sum ?_) hc⟩
+  intro i _
+  apply mul_le_mul_of_nonneg_right _ (sq_nonneg _)
+  by_cases hi : i = j
+  · simp only [hi,axis_rate_axis,le_refl]
+  simp only [axisRates,ite_eq_right hi]
+  linarith only [mul_le_mul_of_nonneg_left (h i hi) (zero_le_one.trans hg)]
+
+theorem metric_floor [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (ht : 0 ≤ t) (hw : ∀ i, i ≠ j → 1 ≤ w i) :
+    1 ≤ metricWeight e j w t :=
+  le_csSup (metric_samples_bounded e hn ht hw) (Or.inl rfl)
+
+/-- A relative error factor in the measurement prices propagates
+with at most the same factor in either threshold. -/
+theorem weight_perturbation [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (ht : 0 ≤ t) (hw : ∀ i, i ≠ j → 1 ≤ w i)
+    (hv : ∀ i, i ≠ j → 1 ≤ v i) (hc : 1 ≤ c) (h : ∀ i, i ≠ j → w i ≤ c*v i) :
+    criticalWeight e j v t ≤ c*criticalWeight e j w t ∧
+      metricWeight e j v t ≤ c*metricWeight e j w t := by
+  have hg := (critical_weight_least e hn ht hw).1.1
+  have hp := metric_floor e hn ht hw
+  constructor
+  · apply (axis_test_iff_weight e hn ht hv (one_le_mul_of_one_le_of_one_le hc hg)).mp
+    intro p hm
+    exact (axis_test_iff_weight e hn ht hw hg).mpr le_rfl p (axis_price_mono e hg h hm)
+  apply (metric_weight_iff e hn ht hv (one_le_mul_of_one_le_of_one_le hc hp)).mp
+  obtain ⟨p,hp',hf⟩ := (metric_weight_iff e hn ht hw hp).mpr le_rfl
+  exact ⟨p,hp',fun A ha => hf A (axis_price_mono e hp h ha)⟩
+
+theorem metric_weight_scale [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (ht : 0 ≤ t)
+    (hw : ∀ i, i ≠ j → 1 ≤ w i) {m : ℝ} (hm : 1 ≤ m) :
+    metricWeight e j (fun i => m*w i) t = max 1 (metricWeight e j w t/m) := by
+  let W : ι → ℝ := fun i => m*w i
+  have hm' : 0 < m := zero_lt_one.trans_le hm
+  have hW : ∀ i, i ≠ j → 1 ≤ W i := fun i hi => one_le_mul_of_one_le_of_one_le hm (hw i hi)
+  have he : ∀ g : ℝ, 1 ≤ g →
+      (metricWeight e j W t ≤ g ↔ metricWeight e j w t ≤ g*m) := by
+    intro g hg
+    rw [← metric_weight_iff e hn ht hW hg,← metric_weight_iff e hn ht hw
+      (one_le_mul_of_one_le_of_one_le hg hm)]
+    have hr : axisRates j W g = axisRates j w (g*m) := by
+      funext i
+      simp only [axisRates,W,mul_assoc]
+    rw [hr]
+  have hlo := metric_floor e hn ht hW
+  refine le_antisymm ((he _ (le_max_left 1 _)).mpr ((div_le_iff₀ hm').mp
+    (le_max_right _ _))) (max_le hlo ?_)
+  exact (div_le_iff₀ hm').mpr ((he _ hlo).mp le_rfl)
+
+end PriceProfiles
+
+/-! ## Finite separation and asymptotic agreement -/
+
+section PriceSeparation
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+variable {k : ι} {w : ι → ℝ}
+
+theorem scaled_bracket {l u m z : ℝ} (hm : 0 < m) (h : l < z ∧ z ≤ u) :
+    l < m*max 1 (z/m) ∧ max 1 (z/m) ≤ max 1 (u/m) := by
+  refine ⟨h.1.trans_le ?_,max_le_max_left _ (div_le_div_of_nonneg_right h.2 hm.le)⟩
+  rw [mul_comm]
+  exact (div_le_iff₀ hm).mp (le_max_right _ _)
+
+theorem profile_brackets [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (hjk : j ≠ k) (hk : 1 ≤ w k)
+    (hw : ∀ i, i ≠ j → w k ≤ w i) :
+    (12570137/1000000 < w k*criticalWeight e j w 2 ∧
+      criticalWeight e j w 2 ≤ max 1 (12570138/1000000/w k)) ∧
+    (12980696/1000000 < w k*metricWeight e j w 2 ∧
+      metricWeight e j w 2 ≤ max 1 (12980697/1000000/w k)) := by
+  let u := fun i => w i / w k
+  have hm : 0 < w k := zero_lt_one.trans_le hk
+  have hu : ∀ i, i ≠ j → 1 ≤ u i := fun i hi =>
+    (one_le_div hm).mpr (hw i hi)
+  have huk : u k = 1 := div_self hm.ne'
+  have h₁ := critical_weight_scale e hn (by norm_num : (0:ℝ) ≤ 2) hu hk
+  have h₂ := metric_weight_scale e hn (by norm_num : (0:ℝ) ≤ 2) hu hk
+  have he : (fun i => w k*u i) = w := by
+    funext i
+    exact mul_div_cancel₀ _ hm.ne'
+  rw [he] at h₁ h₂
+  rw [h₁,h₂]
+  exact ⟨scaled_bracket hm (critical_weight_bracket e hn hjk hu huk),
+    scaled_bracket hm (metric_weight_bracket e hn hjk hu huk)⟩
+
+theorem profile_gap [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (hjk : j ≠ k) (hk : 1 ≤ w k)
+    (hw : ∀ i, i ≠ j → w k ≤ w i) (hu : w k ≤ 12570138/1000000) :
+    w k*(metricWeight e j w 2-criticalWeight e j w 2) ∈
+      Set.Ioo (410558/1000000) (410560/1000000) := by
+  obtain ⟨⟨h₁,h₂⟩,⟨h₃,h₄⟩⟩ := profile_brackets e hn hjk hk hw
+  have hm : 0 < w k := zero_lt_one.trans_le hk
+  rw [max_eq_right ((one_le_div hm).mpr hu)] at h₂
+  rw [max_eq_right ((one_le_div hm).mpr (by linarith : w k ≤ 12980697/1000000))] at h₄
+  exact ⟨by linarith only [h₃,(le_div_iff₀ hm).mp h₂],
+    by linarith only [h₁,(le_div_iff₀ hm).mp h₄]⟩
+
+theorem profile_floor [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (hjk : j ≠ k)
+    (hw : ∀ i, i ≠ j → w k ≤ w i) (hl : 12570138/1000000 ≤ w k) :
+    criticalWeight e j w 2 = 1 ∧
+    (12980697/1000000 ≤ w k → metricWeight e j w 2 = 1) := by
+  have hk : 1 ≤ w k := by linarith
+  have hw' : ∀ i, i ≠ j → 1 ≤ w i := fun i hi => hk.trans (hw i hi)
+  have hm : 0 < w k := zero_lt_one.trans_le hk
+  obtain ⟨⟨_,h⟩,⟨_,h'⟩⟩ := profile_brackets e hn hjk hk hw
+  rw [max_eq_left ((div_le_one hm).mpr hl)] at h
+  refine ⟨le_antisymm h (critical_weight_least e hn (by norm_num) hw').1.1,?_⟩
+  intro h₁
+  rw [max_eq_left ((div_le_one hm).mpr h₁)] at h'
+  exact le_antisymm h' (metric_floor e hn (by norm_num) hw')
+
+theorem metric_weight_profile [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (hjk : j ≠ k) (hk : 1 ≤ w k)
+    (hw : ∀ i, i ≠ j → w k ≤ w i) :
+    Tendsto (fun t : ℝ => metricWeight e j w t / t^3) atTop (𝓝 (1/(4*w k))) := by
+  have hm : 0 < w k := zero_lt_one.trans_le hk
+  have hw' : ∀ i, i ≠ j → 1 ≤ w i := fun i hi => hk.trans (hw i hi)
+  let u := fun i => w i / w k
+  have hu : ∀ i, i ≠ j → 1 ≤ u i := fun i hi => (one_le_div hm).mpr (hw i hi)
+  let f := fun x : ℝ => max (x^3) ((1+10*x)^3/(4*w k))
+  have hf : Continuous f := by unfold f; fun_prop
+  have hf' : f 0 = 1/(4*w k) := by
+    unfold f
+    norm_num
+    exact hm.le
+  have h := (hf.tendsto 0).comp (tendsto_inv_atTop_zero (𝕜:=ℝ))
+  rw [hf'] at h
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le'
+    (critical_weight_profile e hn hjk hk hw) h ?_ ?_
+  · filter_upwards [eventually_ge_atTop (0:ℝ)] with t ht
+    exact div_le_div_of_nonneg_right (critical_le_metric e hn ht hw') (by positivity)
+  filter_upwards [eventually_ge_atTop (18:ℝ)] with t ht
+  have ht0 : 0 < t := by linarith
+  have he := metric_weight_scale e hn ht0.le hu hk
+  have he' : (fun i => w k*u i) = w := by
+    funext i
+    exact mul_div_cancel₀ _ hm.ne'
+  rw [he'] at he
+  rw [he,div_le_iff₀ (by positivity : 0 < t^3)]
+  change _ ≤ f t⁻¹ * t^3
+  have hh : f t⁻¹ * t^3 = max 1 (((t+10)^3/4)/w k) := by
+    unfold f
+    rw [max_mul_of_nonneg _ _ (by positivity : 0 ≤ t^3)]
+    congr 1 <;> field_simp
+  rw [hh]
+  exact max_le_max_left _ (div_le_div_of_nonneg_right (metric_cubic_bound e hn ht hu) hm.le)
+
+theorem metric_weight_ratio [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (hjk : j ≠ k) (hk : 1 ≤ w k)
+    (hw : ∀ i, i ≠ j → w k ≤ w i) :
+    Tendsto (fun t : ℝ => metricWeight e j w t / criticalWeight e j w t) atTop (𝓝 1) := by
+  have hm : 0 < w k := zero_lt_one.trans_le hk
+  have h0 : 1/(4*w k) ≠ 0 := by positivity
+  have h := (metric_weight_profile e hn hjk hk hw).div (critical_weight_profile e hn hjk hk hw) h0
+  rw [div_self h0] at h
+  apply h.congr'
+  filter_upwards [eventually_gt_atTop (0:ℝ)] with t ht
+  exact div_div_div_cancel_right₀ (pow_ne_zero 3 ht.ne') _ _
+
+end PriceSeparation
+
+/-! ## A work-preserving correction along the current input -/
+
+section PricePatch
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+variable {Q D s : ℝ} {A H : E →ₗ[ℝ] E} {u h : E}
+
+theorem budget_action (hq : ∀ i, 1 ≤ q i) (hc : axisCost e q A ≤ B) (v : E) :
+    ‖A v‖ ≤ Real.sqrt B * ‖v‖ := by
+  have he : A v = ∑ i, ⟪e i,v⟫ • A (e i) := by
+    simpa only [map_sum,map_smul] using congrArg A (e.sum_repr' v).symm
+  have ha : ∑ i, ‖A (e i)‖^2 ≤ B :=
+    (Finset.sum_le_sum fun i _ => le_mul_of_one_le_left (sq_nonneg _) (hq i)).trans hc
+  rw [he]
+  refine (norm_sum_le _ _).trans ?_
+  simp only [norm_smul]
+  have hs := Real.sum_mul_le_sqrt_mul_sqrt Finset.univ
+    (fun i => ‖⟪e i,v⟫‖) (fun i => ‖A (e i)‖)
+  rw [e.sum_sq_norm_inner_right,Real.sqrt_sq (norm_nonneg v)] at hs
+  rw [mul_comm]
+  exact hs.trans (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt ha) (norm_nonneg v))
+
+theorem budget_add (hq : ∀ i, 0 ≤ q i) (hs : 0 ≤ s)
+    (hb : 0 ≤ B) (hd : 0 ≤ D) (ha : axisCost e q A ≤ B) (hh : axisCost e q H ≤ D) :
+    axisCost e q (A+s • H) ≤ (Real.sqrt B+s*Real.sqrt D)^2 := by
+  have hcross : (∑ i, q i * (‖A (e i)‖ * ‖H (e i)‖)) ≤ Real.sqrt B * Real.sqrt D := by
+    have hi := Real.sum_mul_le_sqrt_mul_sqrt Finset.univ
+      (fun i => Real.sqrt (q i) * ‖A (e i)‖) (fun i => Real.sqrt (q i) * ‖H (e i)‖)
+    simp only [mul_mul_mul_comm (Real.sqrt _) _ (Real.sqrt _),← sq (Real.sqrt _),mul_pow,
+      Real.sq_sqrt (hq _)] at hi
+    exact hi.trans (mul_le_mul (Real.sqrt_le_sqrt ha) (Real.sqrt_le_sqrt hh)
+      (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
+  have hsum : axisCost e q (A+s • H) ≤ axisCost e q A +
+      2*s*(∑ i, q i * (‖A (e i)‖ * ‖H (e i)‖)) + s^2*axisCost e q H := by
+    unfold axisCost
+    simp only [Finset.mul_sum,← Finset.sum_add_distrib]
+    apply Finset.sum_le_sum
+    intro i _
+    rw [LinearMap.add_apply,LinearMap.smul_apply]
+    have hi := norm_add_le (A (e i)) (s • H (e i))
+    rw [norm_smul_of_nonneg hs] at hi
+    exact (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) hi 2)
+      (hq i)).trans_eq (by ring)
+  refine hsum.trans ?_
+  rw [add_sq,mul_pow s,Real.sq_sqrt hb,Real.sq_sqrt hd]
+  linarith only [ha,mul_le_mul_of_nonneg_left hcross hs,
+    mul_le_mul_of_nonneg_left hh (sq_nonneg s)]
+
+/-- A correction with nonpositive work. Its range is in the span of
+the current unit input and the desired discrepancy increment. -/
+def budgetPatch (u h : E) : E →ₗ[ℝ] E :=
+  axisProbe h u 1 - axisProbe u (h-⟪u,h⟫ • u) 1
+
+theorem budget_patch_eval (hu : ‖u‖ = 1) (h : E) : budgetPatch u h u = h := by
+  simp only [budgetPatch,LinearMap.sub_apply,axis_probe_apply,one_mul,inner_sub_left,
+    real_inner_smul_left,real_inner_self_eq_norm_sq,hu,one_pow,mul_one,one_smul,
+    real_inner_comm u h,sub_self,zero_smul,sub_zero]
+
+theorem budget_patch_work (u h x : E) : ⟪x,budgetPatch u h x⟫ = ⟪u,h⟫*⟪u,x⟫^2 := by
+  rw [budgetPatch,LinearMap.sub_apply,axis_probe_apply,axis_probe_apply,inner_sub_right,
+    real_inner_smul_right,real_inner_smul_right,inner_sub_left,real_inner_smul_left,
+    real_inner_comm x h,real_inner_comm x u]
+  ring
+
+theorem budget_patch_square (e : OrthonormalBasis ι ℝ E) (hu : ‖u‖ = 1) (h : E) :
+    (∑ i, ‖budgetPatch u h (e i)‖^2) = 2*‖h‖^2-⟪u,h⟫^2 := by
+  let w := h-⟪u,h⟫ • u
+  have hw : ⟪w,u⟫ = 0 := by
+    unfold w
+    rw [inner_sub_left,real_inner_smul_left,
+      real_inner_self_eq_norm_sq,hu,real_inner_comm u h]
+    ring
+  have h' : ‖w‖^2 = ‖h‖^2-⟪u,h⟫^2 := by
+    unfold w
+    rw [norm_sub_sq_real,real_inner_smul_right,real_inner_comm h u,norm_smul,
+      Real.norm_eq_abs,hu,mul_one,sq_abs]
+    ring
+  have he : ∀ i, ‖budgetPatch u h (e i)‖^2 =
+      ⟪u,e i⟫^2*‖h‖^2 - (2*⟪h,u⟫)*(⟪w,e i⟫*⟪e i,u⟫) + ⟪w,e i⟫^2 := by
+    intro i
+    change ‖(1*⟪u,e i⟫) • h-(1*⟪w,e i⟫) • u‖^2 = _
+    rw [one_mul,one_mul,norm_sub_sq_real,real_inner_smul_left,real_inner_smul_right,
+      norm_smul,norm_smul,Real.norm_eq_abs,Real.norm_eq_abs,hu,mul_one,mul_pow,sq_abs,
+      sq_abs,real_inner_comm u (e i)]
+    ring
+  simp only [he,Finset.sum_add_distrib,Finset.sum_sub_distrib,← Finset.mul_sum,
+    ← Finset.sum_mul,e.sum_sq_inner_left,e.sum_inner_mul_inner,hu,hw,h']
+  ring
+
+end PricePatch
+
+/-! ## Dimension-independent extrapolation in the measurement budget -/
+
+section PriceCorrect
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+variable {Q D s : ℝ} {A H : E →ₗ[ℝ] E} {u : E}
+
+def budgetRadius (t Q : ℝ) : ℝ := Real.sqrt (2*Q)*((2*t+2)+1)
+
+def budgetTransient (t Q : ℝ) : ℝ := (2*t+2)*Real.sqrt Q
+
+def budgetRate (t Q B D : ℝ) : ℝ :=
+  1-(Real.sqrt D-Real.sqrt B)/((t+2)*(budgetRadius t Q+(Real.sqrt D-Real.sqrt B)))
+
+theorem budget_radius_pos (ht : 0 ≤ t) (hQ : 1 ≤ Q) : 0 < budgetRadius t Q := by
+  have hQ' : 0 < Q := zero_lt_one.trans_le hQ
+  unfold budgetRadius
+  positivity
+
+theorem budget_transient_gt (ht : 0 ≤ t) (hQ : 1 ≤ Q) : 1 < budgetTransient t Q := by
+  have hs := Real.one_le_sqrt.mpr hQ
+  unfold budgetTransient
+  nlinarith
+
+theorem budget_patch_cost (ht : 0 ≤ t) (hq : ∀ i, 1 ≤ q i)
+    (hQ : 1 ≤ Q) (hq' : ∀ i, q i ≤ Q) (hc : axisCost e q A ≤ (2*t+2)^2)
+    (hu : ‖u‖ = 1) : axisCost e q (budgetPatch u (A u-u)) ≤ (budgetRadius t Q)^2 := by
+  have hQ' : 0 ≤ Q := zero_le_one.trans hQ
+  have h : ‖A u-u‖ ≤ (2*t+2)+1 := by
+    have ha := budget_action hq hc u
+    rw [Real.sqrt_sq (by positivity : 0 ≤ 2*t+2),hu,mul_one] at ha
+    exact (norm_sub_le _ _).trans (add_le_add ha hu.le)
+  calc
+    _ ≤ ∑ i, Q*‖budgetPatch u (A u-u) (e i)‖^2 :=
+      Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_right (hq' i) (sq_nonneg _)
+    _ ≤ _ := by
+      rw [← Finset.mul_sum,budget_patch_square e hu,budgetRadius,mul_pow,
+        Real.sq_sqrt (by positivity : 0 ≤ 2*Q)]
+      linarith only [mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) h 2) hQ',
+        mul_nonneg hQ' (sq_nonneg ⟪u,A u-u⟫)]
+
+theorem budget_patch_admits (ht : 0 ≤ t) (hq : ∀ i, 1 ≤ q i)
+    (hQ : 1 ≤ Q) (hq' : ∀ i, q i ≤ Q) (hb : 0 ≤ B) (hd : B < D)
+    (hm : D ≤ (2*t+2)^2) (ha : axisWork A) (hc : axisCost e q A ≤ B)
+    (hu : ‖u‖ = 1) (hs : s = (Real.sqrt D-Real.sqrt B)/budgetRadius t Q) :
+    axisAdmits e q D [A+s • budgetPatch u (A u-u)] := by
+  have hr := budget_radius_pos ht hQ
+  have hs' : 0 ≤ s := by rw [hs];exact div_nonneg (sub_nonneg.mpr (Real.sqrt_le_sqrt hd.le)) hr.le
+  simp only [axisAdmits,List.forall_mem_singleton]
+  refine ⟨?_,?_⟩
+  · intro v
+    rw [LinearMap.add_apply,LinearMap.smul_apply,inner_add_right,real_inner_smul_right,
+      budget_patch_work,inner_sub_right,real_inner_self_eq_norm_sq]
+    exact (add_le_of_nonpos_right (mul_nonpos_of_nonneg_of_nonpos hs'
+      (mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr (ha u)) (sq_nonneg _)))).trans (ha v)
+  have hc' := hc.trans (hd.le.trans hm)
+  have hh := budget_add (fun i => zero_le_one.trans (hq i)) hs' hb (sq_nonneg _) hc
+    (budget_patch_cost ht hq hQ hq' hc' hu)
+  have he : s*budgetRadius t Q = Real.sqrt D-Real.sqrt B := by rw [hs,div_mul_cancel₀ _ hr.ne']
+  rwa [Real.sqrt_sq hr.le,he,add_sub_cancel,
+    Real.sq_sqrt (hb.trans hd.le)] at hh
+
+theorem budget_correct (ht : 0 ≤ t) (hq : ∀ i, 1 ≤ q i)
+    (hQ : 1 ≤ Q) (hq' : ∀ i, q i ≤ Q) (hb : 0 ≤ B) (hd : B < D)
+    (hm : D ≤ (2*t+2)^2) (ha : axisWork A) (hc : axisCost e q A ≤ B)
+    (x : E) (hs : s = (Real.sqrt D-Real.sqrt B)/budgetRadius t Q) :
+    ∃ H, axisAdmits e q D [H] ∧ H x = A x + s • (A x-x) := by
+  by_cases hx : x = 0
+  · subst x
+    exact ⟨A,by simp [axisAdmits,ha,hc.trans hd.le],by simp⟩
+  obtain ⟨u,hu,hx'⟩ := axis_normal_form hx
+  refine ⟨_,budget_patch_admits ht hq hQ hq' hb hd hm ha hc hu hs,?_⟩
+  rw [hx',LinearMap.add_apply,LinearMap.smul_apply,map_smul,map_smul,budget_patch_eval hu,
+    smul_sub]
+
+theorem budget_step_eq (ht : 0 ≤ t) (hs : 0 ≤ s) (x : E)
+    (h : H x = A x + s • (A x-x)) :
+    axisStep t A x = (1+s)⁻¹ • axisStep t H x +
+      ((1+s)⁻¹*s*((t+1)/(t+2))) • x := by
+  apply axis_step_solve ht
+  rw [smul_add,smul_comm (t+2) (1+s)⁻¹,axis_step_eq ht,h,smul_smul]
+  rw [show (t+2)*((1+s)⁻¹*s*((t+1)/(t+2))) = (1+s)⁻¹*(s*(t+1)) by field_simp]
+  rw [mul_smul,← smul_add,inv_smul_eq_iff₀ (by positivity : (1+s) ≠ 0)]
+  module
+
+variable {Q D K r : ℝ}
+
+/-- A uniform estimate on finite products. The factor is for the
+ordinary norm. In `axisDecay` both sides of this estimate are squared. -/
+def budgetBound (e : OrthonormalBasis ι ℝ E) (q : ι → ℝ) (t B K r : ℝ) : Prop :=
+  ∀ w, axisAdmits e q B w → ∀ x, ‖axisProduct t w x‖ ≤ K*r^w.length * ‖x‖
+
+theorem budget_decay_of_bound (ht : 0 ≤ t) (hK : 0 < K)
+    (hr : 0 ≤ r) (hr' : r < 1) (h : budgetBound e q t B K r) : axisDecay e q t B := by
+  refine ⟨K^2,r^2,by positivity,sq_nonneg _,by nlinarith,?_⟩
+  intro u hu n
+  obtain ⟨w,hw,hn,hm⟩ := axis_word_of_trajectory ht u hu n
+  have hh := pow_le_pow_left₀ (norm_nonneg _) (h w hw (u 0)) 2
+  rw [hm,hn,mul_pow,mul_pow,← pow_mul,Nat.mul_comm _ 2,pow_mul] at hh
+  exact hh
+
+theorem budget_bound_of_decay (ht : 0 ≤ t) (hb : 0 ≤ B) (h : axisDecay e q t B) :
+    ∃ K r, 0 < K ∧ 0 ≤ r ∧ r < 1 ∧ budgetBound e q t B K r := by
+  obtain ⟨K,r,hK,hr,hr',hh⟩ := h
+  refine ⟨Real.sqrt K,Real.sqrt r,by positivity,by positivity,?_,?_⟩
+  · simpa using Real.sqrt_lt_sqrt hr hr'
+  intro w hw x
+  obtain ⟨u,hu,h₀,hn⟩ := axis_trajectory_of_word ht hb hw x
+  have hi := hh u hu w.length
+  rw [hn,h₀] at hi
+  apply (sq_le_sq₀ (norm_nonneg _) (by positivity)).mp
+  rwa [mul_pow,mul_pow,← pow_mul,Nat.mul_comm _ 2,pow_mul,Real.sq_sqrt hK.le,Real.sq_sqrt hr]
+
+theorem budget_unit_bound (ht : 0 ≤ t) (hq : ∀ i, 1 ≤ q i) :
+    budgetBound e q t B 1 ((t+Real.sqrt B)/(t+2)) := by
+  intro w hw x
+  induction w with
+  | nil => simp [axisProduct]
+  | cons A w ih =>
+    have h₁ := ih (fun H hH => hw H (List.mem_cons_of_mem _ hH))
+    let v := axisProduct t w x
+    have ha := budget_action hq (hw A (by simp)).2 v
+    have he : ‖axisStep t A v‖ ≤ (t+Real.sqrt B)/(t+2)*‖v‖ := by
+      apply le_of_mul_le_mul_left _ (by positivity : 0 < t+2)
+      rw [← norm_smul_of_nonneg (by positivity : 0 ≤ t+2),axis_step_eq ht,
+        ← mul_assoc,mul_div_cancel₀ _ (by positivity : (t+2) ≠ 0)]
+      have hn := norm_add_le (t • v) (A v)
+      rw [norm_smul_of_nonneg ht] at hn
+      linarith only [ha,hn]
+    rw [List.length_cons,pow_succ]
+    exact (he.trans (mul_le_mul_of_nonneg_left h₁ (by positivity))).trans_eq (by ring)
+
+theorem budget_rate_bounds (ht : 0 ≤ t) (hQ : 1 ≤ Q) (hb : 0 ≤ B) (hd : B < D) :
+    0 ≤ budgetRate t Q B D ∧ budgetRate t Q B D < 1 := by
+  have hr := budget_radius_pos ht hQ
+  have he := sub_pos.mpr (Real.sqrt_lt_sqrt hb hd)
+  unfold budgetRate
+  refine ⟨sub_nonneg.mpr ((div_le_iff₀ (by positivity)).mpr ?_),sub_lt_self _ (by positivity)⟩
+  linarith only [mul_nonneg ht (add_pos hr he).le,hr,he]
+
+theorem budget_rate_eq (ht : 0 ≤ t) (hQ : 1 ≤ Q) (hd : B < D) :
+    let s := (Real.sqrt D-Real.sqrt B)/budgetRadius t Q
+    budgetRate t Q B D = (1+s)⁻¹ + (1+s)⁻¹*s*((t+1)/(t+2)) := by
+  have hr := budget_radius_pos ht hQ
+  have he := sub_nonneg.mpr (Real.sqrt_le_sqrt hd.le)
+  dsimp only [budgetRate]
+  field_simp
+  ring
+
+end PriceCorrect
+
+/-! ## Contraction below a bounded family and openness of uniform decay -/
+
+section PriceInterpolate
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+variable {Q D K r s a b : ℝ} {x : E}
+
+/-- Pointwise interpolation of a changing product. The replacement H may
+depend on the input x. An arbitrary outer product records its action
+on each summand without resetting the transient factor. -/
+theorem budget_mix (h : budgetBound e q t D K r)
+    (hi : ∀ A, axisWork A → axisCost e q A ≤ B → ∀ x,
+      ∃ H, axisAdmits e q D [H] ∧
+        axisStep t A x = a • axisStep t H x + b • x)
+    {p w : List (E →ₗ[ℝ] E)} (hw : axisAdmits e q B w) (hp : axisAdmits e q D p)
+    (x : E) : ‖axisProduct t p (axisProduct t w x)‖ ≤
+      K*r^p.length*(|a| * r + |b|)^w.length*‖x‖ := by
+  induction w generalizing p with
+  | nil => simpa only [List.length_nil,pow_zero,mul_one,axisProduct,LinearMap.id_apply] using h p hp x
+  | cons A w ih =>
+    obtain ⟨ha,hc⟩ := hw A (by simp)
+    obtain ⟨H,hH,he⟩ := hi A ha hc (axisProduct t w x)
+    have hw' : axisAdmits e q B w := fun C hC => hw C (List.mem_cons_of_mem _ hC)
+    have h₁ := ih hw' ((axis_admits_append p _).mpr ⟨hp,hH⟩)
+    rw [axis_append,List.length_append,List.length_singleton,pow_succ] at h₁
+    have h₂ := ih hw' hp
+    rw [axisProduct,LinearMap.comp_apply,he,map_add,map_smul,map_smul,
+      List.length_cons,pow_succ (|a| * r + |b|)]
+    refine (norm_add_le _ _).trans ?_
+    rw [norm_smul,norm_smul,Real.norm_eq_abs,Real.norm_eq_abs]
+    exact (add_le_add (mul_le_mul_of_nonneg_left h₁ (abs_nonneg a))
+      (mul_le_mul_of_nonneg_left h₂ (abs_nonneg b))).trans_eq (by ring)
+
+theorem budget_interpolate (h : budgetBound e q t D K r)
+    (hi : ∀ A, axisWork A → axisCost e q A ≤ B → ∀ x,
+      ∃ H, axisAdmits e q D [H] ∧
+        axisStep t A x = a • axisStep t H x + b • x) :
+    budgetBound e q t B K (|a| * r + |b|) := by
+  intro w hw x
+  have hp : axisAdmits e q D [] := by simp [axisAdmits]
+  simpa only [axisProduct,LinearMap.id_apply,List.length_nil,pow_zero,mul_one] using
+    budget_mix h hi hw hp x
+
+theorem budget_shrink (ht : 0 ≤ t) (hq : ∀ i, 1 ≤ q i)
+    (hQ : 1 ≤ Q) (hq' : ∀ i, q i ≤ Q) (hb : 0 ≤ B)
+    (hd : B < D) (hm : D ≤ (2*t+2)^2) (h : budgetBound e q t D K 1) :
+    budgetBound e q t B K (budgetRate t Q B D) := by
+  let s := (Real.sqrt D-Real.sqrt B)/budgetRadius t Q
+  have hs : 0 ≤ s := div_nonneg (sub_nonneg.mpr (Real.sqrt_le_sqrt hd.le))
+    (budget_radius_pos ht hQ).le
+  let a := (1+s)⁻¹
+  let b := (1+s)⁻¹*s*((t+1)/(t+2))
+  have he : budgetRate t Q B D = |a| * 1 + |b| := by
+    rw [abs_of_nonneg (by unfold a; positivity : 0 ≤ a),mul_one,
+      abs_of_nonneg (by unfold b; positivity : 0 ≤ b)]
+    exact budget_rate_eq ht hQ hd
+  rw [he]
+  apply budget_interpolate h
+  intro A hA hC x
+  obtain ⟨H,hH,hh⟩ := budget_correct ht hq hQ hq' hb hd hm hA hC x (rfl : s = _)
+  exact ⟨H,hH,budget_step_eq ht hs x hh⟩
+
+theorem budget_radial (ht : 0 ≤ t) (hs : 0 < s) (hs' : s ≤ 1)
+    (hb : s^2*D ≤ B) (h : budgetBound e q t B K r) :
+    budgetBound e q t D K ((r+(1-s)*t/(t+2))/s) := by
+  let a := s⁻¹
+  let b := -((1-s)*t/(t+2)/s)
+  have he : (r+(1-s)*t/(t+2))/s = |a| * r + |b| := by
+    unfold a b
+    rw [abs_neg,abs_of_pos (by positivity : 0 < s⁻¹),abs_of_nonneg (by
+      have h1 := sub_nonneg.mpr hs'
+      positivity : 0 ≤ (1-s)*t/(t+2)/s)]
+    ring
+  rw [he]
+  apply budget_interpolate h
+  intro A ha hc x
+  refine ⟨s • A,?_,?_⟩
+  · simp only [axisAdmits,List.forall_mem_singleton]
+    constructor
+    · intro y
+      rw [LinearMap.smul_apply,real_inner_smul_right]
+      exact (mul_le_mul_of_nonneg_left (ha y) hs.le).trans
+        (mul_le_of_le_one_left (sq_nonneg _) hs')
+    · apply le_trans _ ((mul_le_mul_of_nonneg_left hc (sq_nonneg s)).trans hb)
+      unfold axisCost
+      rw [Finset.mul_sum]
+      apply Finset.sum_le_sum
+      intro i _
+      rw [LinearMap.smul_apply,norm_smul_of_nonneg hs.le]
+      exact le_of_eq (by ring)
+  apply axis_step_solve ht
+  unfold a b
+  rw [smul_add,smul_comm (t+2) s⁻¹,axis_step_eq ht,LinearMap.smul_apply,
+    smul_add,inv_smul_smul₀ hs.ne',smul_smul,smul_smul]
+  rw [add_right_comm,← add_smul]
+  have he' : s⁻¹*t+(t+2)*(-((1-s)*t/(t+2)/s)) = t := by field_simp; ring
+  rw [he']
+
+theorem budget_open (ht : 0 ≤ t) (hb : 0 < B) (h : axisDecay e q t B) :
+    ∃ D, B < D ∧ axisDecay e q t D := by
+  obtain ⟨K,r,hK,hr,hr',hh⟩ := budget_bound_of_decay ht hb.le h
+  let s := (1+r)/2
+  have hs : 0 < s := by unfold s; positivity
+  have hs' : s < 1 := by unfold s; linarith
+  have hd : s^2*(B/s^2) = B := mul_div_cancel₀ _ (by positivity)
+  have hb' : B < B/s^2 := by
+    apply (lt_div_iff₀ (by positivity)).mpr
+    exact mul_lt_of_lt_one_right hb (by nlinarith)
+  refine ⟨_,hb',budget_decay_of_bound ht hK ?_ ?_
+    (budget_radial ht hs hs'.le hd.le hh)⟩
+  · have h₀ := sub_pos.mpr hs'
+    positivity
+  apply (div_lt_iff₀ hs).mpr
+  have hl : (1-s)*t/(t+2) < 1-s := by
+    apply (div_lt_iff₀ (by positivity)).mpr
+    linarith only [hs']
+  unfold s at hl ⊢
+  linarith
+
+theorem budget_decay_mono (ht : 0 ≤ t) (hb : 0 ≤ B) (hd : B ≤ D)
+    (h : axisDecay e q t D) : axisDecay e q t B := by
+  obtain ⟨K,r,hK,hr,hr',hh⟩ := budget_bound_of_decay ht (hb.trans hd) h
+  apply budget_decay_of_bound ht hK hr hr'
+  intro p hp
+  exact hh p fun A hA => ⟨(hp A hA).1,(hp A hA).2.trans hd⟩
+
+end PriceInterpolate
+
+/-! ## A variational threshold for any fixed table of prices -/
+
+section PriceTransient
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+variable {Q D : ℝ} {x y : E}
+
+theorem budget_probe (ht : 0 ≤ t) (hQ : 1 ≤ Q) (hq : ∀ i, q i ≤ Q)
+    (hx : ‖x‖ = 1) (hy : budgetTransient t Q ≤ ‖y‖) :
+    ∃ H, axisAdmits e q 1 [H] ∧ H y = (2*t+2) • x := by
+  have h₁ := budget_transient_gt ht hQ
+  have hn : 0 < ‖y‖ := by linarith
+  let d := (2*t+2)/‖y‖
+  have hd : 0 ≤ d := by unfold d; positivity
+  have he : d*‖y‖ = 2*t+2 := div_mul_cancel₀ _ hn.ne'
+  have hi : d*Real.sqrt Q ≤ 1 := by
+    unfold d
+    rw [div_mul_eq_mul_div,div_le_iff₀ hn,one_mul]
+    exact hy
+  have hd' : d ≤ 1 := (le_mul_of_one_le_right hd (Real.one_le_sqrt.mpr hQ)).trans hi
+  have hq' : Q*d^2 ≤ 1 := by
+    have h := pow_le_pow_left₀ (by positivity) hi 2
+    rwa [mul_pow,Real.sq_sqrt (zero_le_one.trans hQ),one_pow,mul_comm] at h
+  obtain ⟨v,hv,hv'⟩ := axis_normal_form (norm_pos_iff.mp hn)
+  have hvy : ⟪v,y⟫ = ‖y‖ := by
+    calc
+      _ = ⟪v,‖y‖ • v⟫ := by rw [← hv']
+      _ = _ := by rw [real_inner_smul_right,real_inner_self_eq_norm_sq,hv,one_pow,mul_one]
+  refine ⟨axisProbe x v d,?_,by rw [axis_probe_apply,hvy,he]⟩
+  simp only [axisAdmits,List.forall_mem_singleton]
+  refine ⟨axis_probe_work hx hv hd hd',?_⟩
+  calc
+    _ ≤ ∑ i, ⟪v,e i⟫^2 := by
+      apply Finset.sum_le_sum
+      intro i _
+      rw [axis_probe_apply,norm_smul,hx,mul_one,Real.norm_eq_abs,sq_abs,mul_pow,← mul_assoc]
+      exact mul_le_of_le_one_left (sq_nonneg _)
+        ((mul_le_mul_of_nonneg_right (hq i) (sq_nonneg d)).trans hq')
+    _ = 1 := by rw [e.sum_sq_inner_left,hv,one_pow]
+
+def budgetTrials (e : OrthonormalBasis ι ℝ E) (q : ι → ℝ) (t Q : ℝ) : Set ℝ :=
+  {D | D = (2*t+2)^2 ∨ 1 ≤ D ∧ ∃ p, axisAdmits e q D p ∧
+    ∃ x, ‖x‖ = 1 ∧ budgetTransient t Q ≤ ‖axisProduct t p x‖}
+
+/-- First cost permitting a prescribed large transient, capped by the
+axial flip cost. The overshoot level may use any valid price ceiling Q. -/
+def budgetLimit (e : OrthonormalBasis ι ℝ E) (q : ι → ℝ) (t Q : ℝ) : ℝ :=
+  sInf (budgetTrials e q t Q)
+
+theorem budget_trial_fails (ht : 0 ≤ t) (hj : q j = 1)
+    (hQ : 1 ≤ Q) (hq : ∀ i, q i ≤ Q)
+    (h : D ∈ budgetTrials e q t Q) : ¬ axisDecay e q t D := by
+  rcases h with h|⟨hb,p,hp,x,hx,hbig⟩
+  · exact budget_flip_fails e ht hj h.ge
+  have hn : 0 < p.length := by
+    cases p with
+    | nil => exact False.elim ((budget_transient_gt ht hQ).not_ge (by
+        simpa [axisProduct,hx] using hbig))
+    | cons => simp
+  obtain ⟨H,hH,hH'⟩ := budget_probe (e:=e) ht hQ hq hx hbig
+  have ha : axisAdmits e q D [H] := fun A hA =>
+    ⟨(hH A hA).1,(hH A hA).2.trans hb⟩
+  apply reset_nondecay ht (zero_le_one.trans hb) hx
+  apply reset_long t hx hp hn ha
+  intro S
+  exact reset_alternative ht S H x _ (abs_of_nonneg (by positivity : 0 ≤ 2*t+2)) hH'
+
+theorem budget_limit_bounds (e : OrthonormalBasis ι ℝ E) (q : ι → ℝ) (Q : ℝ)
+    (ht : 0 ≤ t) : 1 ≤ budgetLimit e q t Q ∧ budgetLimit e q t Q ≤ (2*t+2)^2 := by
+  have h : (2*t+2)^2 ∈ budgetTrials e q t Q := Or.inl rfl
+  have hl : ∀ d ∈ budgetTrials e q t Q, 1 ≤ d := by
+    rintro d (hd|hd)
+    · rw [hd]; nlinarith
+    exact hd.1
+  exact ⟨le_csInf ⟨_,h⟩ hl,csInf_le ⟨1,hl⟩ h⟩
+
+variable {Q D K r : ℝ}
+
+theorem budget_bound_mono (h : budgetBound e q t D K r) (hd : B ≤ D) :
+    budgetBound e q t B K r := by
+  intro p hp
+  exact h p fun A hA => ⟨(hp A hA).1,(hp A hA).2.trans hd⟩
+
+theorem budget_first (ht : 0 ≤ t) (hq : ∀ i, 1 ≤ q i) (hc : B ≤ 1) :
+    axisDecay e q t B := by
+  apply budget_decay_of_bound ht zero_lt_one (by positivity : 0 ≤ (t+Real.sqrt B)/(t+2)) _
+    (budget_unit_bound ht hq)
+  apply (div_lt_iff₀ (by positivity)).mpr
+  linarith only [Real.sqrt_le_sqrt hc,Real.sqrt_one]
+
+theorem budget_open_bound (ht : 0 ≤ t) (hq : ∀ i, 1 ≤ q i) (hQ : 1 ≤ Q)
+    (hd : B < budgetLimit e q t Q) :
+    budgetBound e q t B (budgetTransient t Q) 1 := by
+  intro p hp x
+  rw [one_pow,mul_one]
+  have hC := budget_transient_gt ht hQ
+  rcases le_total B 1 with h|h
+  · have hh := budget_unit_bound (e:=e) (B:=B) ht hq p hp x
+    have hr : (t+Real.sqrt B)/(t+2) ≤ 1 := by
+      apply (div_le_iff₀ (by positivity)).mpr
+      linarith only [Real.sqrt_le_sqrt h,Real.sqrt_one]
+    exact hh.trans (mul_le_mul_of_nonneg_right (by
+      rw [one_mul];exact (pow_le_one₀ (by positivity) hr).trans hC.le) (norm_nonneg _))
+  by_cases hx : x = 0
+  · simp [hx]
+  obtain ⟨v,hv,hx'⟩ := axis_normal_form hx
+  have hn : ‖axisProduct t p v‖ < budgetTransient t Q := by
+    by_contra! hh
+    have hb : B ∈ budgetTrials e q t Q := Or.inr ⟨h,p,hp,v,hv,hh⟩
+    apply hd.not_ge
+    apply csInf_le _ hb
+    refine ⟨0,?_⟩
+    rintro D (hD|hD)
+    · exact hD.symm ▸ sq_nonneg _
+    exact zero_le_one.trans hD.1
+  calc
+    _ = ‖axisProduct t p (‖x‖ • v)‖ := by rw [← hx']
+    _ ≤ _ := by
+      rw [map_smul,norm_smul_of_nonneg (norm_nonneg x),mul_comm]
+      exact mul_le_mul_of_nonneg_right hn.le (norm_nonneg _)
+
+theorem budget_endpoint_bound [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (ht : 0 ≤ t) (hq : ∀ i, 1 ≤ q i) (hQ : 1 ≤ Q) :
+    budgetBound e q t (budgetLimit e q t Q) (budgetTransient t Q) 1 := by
+  intro p hp x
+  rw [one_pow,mul_one]
+  let f := fun s : ℝ => ‖axisProduct t (p.map (fun A => s • A)) x‖
+  have hf : Continuous f := (axis_product_continuous t p x).norm
+  by_contra! hh
+  have h1 : budgetTransient t Q * ‖x‖ < f 1 := by simpa [f] using hh
+  have hi : ∀ᶠ s in nhdsWithin (1:ℝ) (Set.Iio 1), budgetTransient t Q * ‖x‖ < f s ∧ 0 < s :=
+    (((hf.tendsto 1).eventually (lt_mem_nhds h1)).and (lt_mem_nhds zero_lt_one)).filter_mono
+      nhdsWithin_le_nhds
+  obtain ⟨s,⟨hgain,hs⟩,hs'⟩ := (hi.and (show ∀ᶠ s in nhdsWithin (1:ℝ) (Set.Iio 1),
+    s < 1 from self_mem_nhdsWithin)).exists
+  have hl := zero_lt_one.trans_le (budget_limit_bounds e q Q ht).1
+  have hv := budget_open_bound (e:=e) ht hq hQ (mul_lt_of_lt_one_left hl
+    (by nlinarith : s^2 < 1)) _ (budget_scaled hs.le hs'.le hp) x
+  rw [one_pow,mul_one] at hv
+  exact hgain.not_ge hv
+
+theorem budget_limit_rate [FiniteDimensional ℝ E] (ht : 0 ≤ t)
+    (hq : ∀ i, 1 ≤ q i) (hQ : 1 ≤ Q) (hq' : ∀ i, q i ≤ Q) (hb : 0 ≤ B)
+    (hd : B < budgetLimit e q t Q) :
+    budgetBound e q t B (budgetTransient t Q) (budgetRate t Q B (budgetLimit e q t Q)) :=
+  budget_shrink ht hq hQ hq' hb hd (budget_limit_bounds e q Q ht).2
+    (budget_endpoint_bound e ht hq hQ)
+
+theorem budget_limit_iff [FiniteDimensional ℝ E] (ht : 0 ≤ t)
+    (hj : q j = 1) (hq : ∀ i, 1 ≤ q i) (hQ : 1 ≤ Q) (hq' : ∀ i, q i ≤ Q)
+    (hb : 0 ≤ B) :
+    axisDecay e q t B ↔ B < budgetLimit e q t Q := by
+  constructor
+  · intro h
+    rcases hb.eq_or_lt with hb|hb
+    · rw [← hb]
+      exact zero_lt_one.trans_le (budget_limit_bounds e q Q ht).1
+    obtain ⟨D,hd,hd'⟩ := budget_open ht hb h
+    apply hd.trans_le
+    apply le_csInf ⟨_,Or.inl rfl⟩
+    intro b hb'
+    have h0 : 0 ≤ b := by
+      rcases hb' with he|he
+      · rw [he];positivity
+      exact zero_le_one.trans he.1
+    exact le_of_not_gt fun hlt => budget_trial_fails ht hj hQ hq' hb'
+      (budget_decay_mono ht h0 hlt.le hd')
+  intro hd
+  obtain ⟨hr,hr'⟩ := budget_rate_bounds ht hQ hb hd
+  exact budget_decay_of_bound ht (zero_lt_one.trans (budget_transient_gt ht hQ)) hr hr'
+    (budget_limit_rate ht hq hQ hq' hb hd)
+
+theorem budget_limit_strict [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (ht : 0 ≤ t) (hj : q j = 1) (hq : ∀ i, 1 ≤ q i) (hQ : 1 ≤ Q) (hq' : ∀ i, q i ≤ Q) :
+    1 < budgetLimit e q t Q :=
+  (budget_limit_iff ht hj hq hQ hq' zero_le_one).mp (budget_first ht hq le_rfl)
+
+/-- Different valid price ceilings in the finite transient test yield
+exactly the same critical budget. -/
+theorem budget_limit_intrinsic [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (ht : 0 ≤ t) (hj : q j = 1) (hq : ∀ i, 1 ≤ q i)
+    (hQ : 1 ≤ Q) (hq' : ∀ i, q i ≤ Q) {P : ℝ} (hP : 1 ≤ P) (hp' : ∀ i, q i ≤ P) :
+    budgetLimit e q t Q = budgetLimit e q t P := by
+  rcases lt_trichotomy (budgetLimit e q t Q) (budgetLimit e q t P) with h|h|h
+  · have hb := zero_le_one.trans (budget_limit_bounds e q Q ht).1
+    have hd := (budget_limit_iff ht hj hq hP hp' hb).mpr h
+    exact False.elim (lt_irrefl _ ((budget_limit_iff ht hj hq hQ hq' hb).mp hd))
+  · exact h
+  have hb := zero_le_one.trans (budget_limit_bounds e q P ht).1
+  have hd := (budget_limit_iff ht hj hq hQ hq' hb).mpr h
+  exact False.elim (lt_irrefl _ ((budget_limit_iff ht hj hq hP hp' hb).mp hd))
+
+end PriceTransient
+
+/-! ## Certified finite-horizon estimates of the critical budget -/
+
+section PriceWindows
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+variable {Q D K r : ℝ} {n : ℕ}
+
+/-- The smallest squared budget permitting a nondecreasing norm
+over n steps. The axial flip is an explicit upper cap. -/
+def budgetWindows (e : OrthonormalBasis ι ℝ E) (q : ι → ℝ) (t : ℝ) (n : ℕ) : Set ℝ :=
+  {B | B = (2*t+2)^2 ∨ 0 ≤ B ∧ ∃ p, p.length = n ∧ axisAdmits e q B p ∧
+    ∃ x, x ≠ 0 ∧ ‖x‖ ≤ ‖axisProduct t p x‖}
+
+def budgetWindow (e : OrthonormalBasis ι ℝ E) (q : ι → ℝ) (t : ℝ) (n : ℕ) : ℝ :=
+  sInf (budgetWindows e q t n)
+
+theorem budget_window_bounds (e : OrthonormalBasis ι ℝ E) (q : ι → ℝ) (t : ℝ) (n : ℕ) :
+    0 ≤ budgetWindow e q t n ∧ budgetWindow e q t n ≤ (2*t+2)^2 := by
+  have h : (2*t+2)^2 ∈ budgetWindows e q t n := Or.inl rfl
+  have hl : ∀ d ∈ budgetWindows e q t n, 0 ≤ d := by
+    rintro d (hd|hd)
+    · rw [hd]; positivity
+    exact hd.1
+  exact ⟨le_csInf ⟨_,h⟩ hl,csInf_le ⟨0,hl⟩ h⟩
+
+theorem budget_window_below (h : B < budgetWindow e q t n)
+    (hb : 0 ≤ B) (p : List (E →ₗ[ℝ] E)) (hp : p.length = n) (ha : axisAdmits e q B p)
+    (x : E) (hx : x ≠ 0) : ‖axisProduct t p x‖ < ‖x‖ := by
+  by_contra! hh
+  apply h.not_ge
+  apply csInf_le _ (Or.inr ⟨hb,p,hp,ha,x,hx,hh⟩ : B ∈ budgetWindows e q t n)
+  refine ⟨0,?_⟩
+  rintro d (hd|hd)
+  · rw [hd]; positivity
+  exact hd.1
+
+theorem budget_split {α : Type} {p : List α} (hp : n ≤ p.length) :
+    ∃ v w, p = v ++ w ∧ v.length = n ∧ w.length = p.length-n :=
+  ⟨p.take n,p.drop n,(List.take_append_drop n p).symm,
+    by rw [List.length_take,min_eq_left hp],List.length_drop⟩
+
+theorem budget_blocks (ht : 0 ≤ t) (hq : ∀ i, 1 ≤ q i) (hb : 0 ≤ B)
+    (hn : 0 < n) (h : B < budgetWindow e q t n) :
+    budgetBound e q t B (max 1 (((t+Real.sqrt B)/(t+2))^n)) 1 := by
+  intro p
+  induction p using WellFounded.induction (measure (fun p : List (E →ₗ[ℝ] E) => p.length)).wf with
+  | h p ih =>
+    intro hp x
+    rw [one_pow,mul_one]
+    rcases lt_or_ge p.length n with hl|hl
+    · let d := (t+Real.sqrt B)/(t+2)
+      have hd : 0 ≤ d := by unfold d; positivity
+      have he : d^p.length ≤ max 1 (d^n) := by
+        rcases le_total d 1 with hu|hu
+        · exact (pow_le_one₀ hd hu).trans (le_max_left _ _)
+        · exact (pow_le_pow_right₀ hu hl.le).trans (le_max_right _ _)
+      have he' := budget_unit_bound ht hq p hp x
+      rw [one_mul] at he'
+      exact he'.trans (mul_le_mul_of_nonneg_right he (norm_nonneg _))
+    obtain ⟨v,w,hp',hv,hw⟩ := budget_split hl
+    have hi := ih w (show w.length < p.length by omega)
+    rw [hp'] at hp ⊢
+    obtain ⟨hv',hw'⟩ := (axis_admits_append _ _).mp hp
+    have hi' := hi hw' x
+    rw [one_pow,mul_one] at hi'
+    rw [axis_append]
+    apply le_trans _ hi'
+    by_cases hx : axisProduct t w x = 0
+    · rw [hx,map_zero]
+    exact (budget_window_below h hb v hv hv' _ hx).le
+
+theorem budget_window_lower [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (ht : 0 ≤ t) (hj : q j = 1) (hq : ∀ i, 1 ≤ q i) (hQ : 1 ≤ Q)
+    (hq' : ∀ i, q i ≤ Q) (hn : 0 < n) : budgetWindow e q t n ≤ budgetLimit e q t Q := by
+  by_contra! h
+  have hh := (budget_limit_bounds e q Q ht).1
+  let d := (budgetWindow e q t n + budgetLimit e q t Q)/2
+  have hd : d < budgetWindow e q t n := by unfold d; linarith
+  have hl : budgetLimit e q t Q < d := by unfold d; linarith
+  have hb := zero_le_one.trans hh
+  have he := budget_blocks ht hq (hb.trans hl.le) hn hd
+  have hm := hd.le.trans (budget_window_bounds e q t n).2
+  have ht' := budget_shrink ht hq hQ hq' hb hl hm he
+  obtain ⟨hr,hr'⟩ := budget_rate_bounds ht hQ hb hl
+  have hK : 0 < max 1 (((t+Real.sqrt d)/(t+2))^n) := by positivity
+  have hh' := budget_decay_of_bound ht hK hr hr' ht'
+  exact lt_irrefl _ ((budget_limit_iff ht hj hq hQ hq' hb).mp hh')
+
+variable {Q D K r : ℝ} {n : ℕ}
+
+def budgetSlope (t Q : ℝ) : ℝ :=
+  2*(2*t+2)*(t+2)*(budgetRadius t Q+(2*t+2))
+
+def budgetError (t Q : ℝ) (n : ℕ) : ℝ :=
+  budgetSlope t Q*Real.log (budgetTransient t Q)/n
+
+theorem budget_slope_pos (ht : 0 ≤ t) (hQ : 1 ≤ Q) : 0 < budgetSlope t Q := by
+  have hr := budget_radius_pos ht hQ
+  unfold budgetSlope
+  positivity
+
+theorem budget_rate_gap (ht : 0 ≤ t) (hQ : 1 ≤ Q) (hb : 0 ≤ B) (hd : B < D)
+    (hm : D ≤ (2*t+2)^2) :
+    D-B ≤ budgetSlope t Q * (1-budgetRate t Q B D) := by
+  let M := 2*t+2
+  let R := budgetRadius t Q
+  let a := Real.sqrt D-Real.sqrt B
+  have hr : 0 < R := budget_radius_pos ht hQ
+  have ha : 0 < a := sub_pos.mpr (Real.sqrt_lt_sqrt hb hd)
+  have h₁ : Real.sqrt D ≤ M := (Real.sqrt_le_sqrt hm).trans_eq
+    (Real.sqrt_sq (by positivity : 0 ≤ 2*t+2))
+  have h₂ : Real.sqrt B ≤ M := (Real.sqrt_le_sqrt hd.le).trans h₁
+  have h₃ : a ≤ M := (sub_le_self _ (Real.sqrt_nonneg B)).trans h₁
+  have hh := mul_le_mul_of_nonneg_left
+    (show Real.sqrt D+Real.sqrt B ≤ 2*M by linarith only [h₁,h₂]) ha.le
+  have he : D-B = a*(Real.sqrt D+Real.sqrt B) := by
+    unfold a
+    linarith only [Real.sq_sqrt hb,Real.sq_sqrt (hb.trans hd.le)]
+  rw [he,budgetRate,sub_sub_cancel]
+  refine hh.trans ?_
+  change a*(2*M) ≤ (2*M*(t+2)*(R+M))*(a/((t+2)*(R+a)))
+  have hM : 0 < M := by unfold M;positivity
+  rw [← mul_div_assoc,le_div_iff₀ (by positivity : 0 < (t+2)*(R+a))]
+  linarith only [mul_nonneg (show 0 ≤ a*M*(t+2) by positivity) (sub_nonneg.mpr h₃)]
+
+theorem budget_log (hK : 0 < K) (hr : 0 ≤ r) (hn : 0 < n)
+    (h : 1 ≤ K*r^n) : (n:ℝ)*(1-r) ≤ Real.log K := by
+  have hr' : 0 < r := by
+    rcases hr.eq_or_lt with he|he
+    · rw [← he,zero_pow hn.ne',mul_zero] at h
+      linarith
+    exact he
+  have hl := Real.log_nonneg h
+  rw [Real.log_mul hK.ne' (by positivity),Real.log_pow] at hl
+  linarith only [hl,mul_le_mul_of_nonneg_left (Real.log_le_sub_one_of_pos hr') (Nat.cast_nonneg n)]
+
+theorem budget_window_upper [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (ht : 0 ≤ t) (hq : ∀ i, 1 ≤ q i) (hQ : 1 ≤ Q)
+    (hq' : ∀ i, q i ≤ Q) (hn : 0 < n) :
+    budgetLimit e q t Q ≤ budgetWindow e q t n + budgetError t Q n := by
+  let C := budgetTransient t Q
+  let d := budgetLimit e q t Q
+  have hc : 1 < C := budget_transient_gt ht hQ
+  have hs := budget_slope_pos ht hQ
+  have herr : 0 ≤ budgetError t Q n :=
+    div_nonneg (mul_nonneg hs.le (Real.log_nonneg hc.le)) (Nat.cast_nonneg _)
+  have hm : d ≤ (2*t+2)^2 := (budget_limit_bounds e q Q ht).2
+  rw [← sub_le_iff_le_add]
+  apply le_csInf ⟨_,Or.inl rfl⟩
+  rintro b (he|⟨hb,p,hl,hp,x,hx,hx'⟩)
+  · exact (sub_le_self _ herr).trans (hm.trans he.ge)
+  rcases le_or_gt d b with h|h
+  · exact (sub_le_self _ herr).trans h
+  let r := budgetRate t Q b d
+  have h₁ := budget_limit_rate ht hq hQ hq' hb h p hp x
+  rw [hl] at h₁
+  have hv : 1 ≤ C*r^n := by
+    apply le_of_mul_le_mul_right _ (norm_pos_iff.mpr hx)
+    rw [one_mul]
+    exact hx'.trans h₁
+  have h₂ := budget_log (zero_lt_one.trans hc) (budget_rate_bounds ht hQ hb h).1 hn hv
+  have h₃ := budget_rate_gap ht hQ hb h hm
+  have h₄ : d-b ≤ budgetError t Q n := by
+    apply (le_div_iff₀ (by positivity : 0 < (n:ℝ))).mpr
+    change (d-b)*(n:ℝ) ≤ budgetSlope t Q*Real.log C
+    change d-b ≤ budgetSlope t Q*(1-r) at h₃
+    linarith only [mul_le_mul_of_nonneg_left h₂ hs.le,
+      mul_le_mul_of_nonneg_right h₃ (Nat.cast_nonneg n)]
+  change d - _ ≤ b
+  linarith only [h₄]
+
+theorem budget_window_enclosure [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (ht : 0 ≤ t) (hj : q j = 1) (hq : ∀ i, 1 ≤ q i)
+    (hQ : 1 ≤ Q) (hq' : ∀ i, q i ≤ Q) (hn : 0 < n) :
+    budgetLimit e q t Q ∈ Set.Icc (budgetWindow e q t n)
+      (min ((2*t+2)^2) (budgetWindow e q t n+budgetError t Q n)) :=
+  ⟨budget_window_lower e ht hj hq hQ hq' hn,le_min (budget_limit_bounds e q Q ht).2
+    (budget_window_upper e ht hq hQ hq' hn)⟩
+
+end PriceWindows
+
+/-! ## Convergence and saturation at the least weight -/
+
+section PriceWindowLimit
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type} [Fintype ι] {e : OrthonormalBasis ι ℝ E}
+  {j : ι} {q : ι → ℝ} {t B : ℝ}
+
+variable {Q : ℝ}
+
+theorem budget_window_limit [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (ht : 0 ≤ t) (hj : q j = 1) (hq : ∀ i, 1 ≤ q i)
+    (hQ : 1 ≤ Q) (hq' : ∀ i, q i ≤ Q) :
+    Tendsto (budgetWindow e q t) atTop (𝓝 (budgetLimit e q t Q)) := by
+  have hh : Tendsto (budgetError t Q) atTop (𝓝 0) :=
+    tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop
+  have hl := (tendsto_const_nhds (x:=budgetLimit e q t Q)).sub hh
+  rw [sub_zero] at hl
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le'
+    hl tendsto_const_nhds ?_ ?_
+  · filter_upwards [eventually_gt_atTop (0:ℕ)] with n hn
+    exact sub_le_iff_le_add.mpr (budget_window_upper e ht hq hQ hq' hn)
+  filter_upwards [eventually_gt_atTop (0:ℕ)] with n hn
+  exact budget_window_lower e ht hj hq hQ hq' hn
+
+theorem budget_window_multiple (e : OrthonormalBasis ι ℝ E) (q : ι → ℝ)
+    (t : ℝ) (n : ℕ) {k : ℕ} (hk : 0 < k) :
+    budgetWindow e q t n ≤ budgetWindow e q t (k*n) := by
+  apply le_csInf ⟨_,Or.inl rfl⟩
+  rintro b (he|⟨hb,p,hp,ha,x,hx,hh⟩)
+  · exact (budget_window_bounds e q t n).2.trans he.ge
+  by_contra! h
+  have hs : ∀ m : ℕ, ∀ w, List.length w = m*n → axisAdmits e q b w →
+      ∀ z : E, ‖axisProduct t w z‖ ≤ ‖z‖ := by
+    intro m
+    induction m with
+    | zero =>
+      intro w hl _ z
+      simp only [zero_mul,List.length_eq_zero_iff] at hl
+      simp [hl,axisProduct]
+    | succ m ih =>
+      intro w hl had z
+      rw [Nat.succ_mul] at hl
+      obtain ⟨v,u,he,hv,hu⟩ := budget_split (p:=w) (show n ≤ w.length by omega)
+      rw [he] at had ⊢
+      obtain ⟨hv',hu'⟩ := (axis_admits_append _ _).mp had
+      rw [axis_append]
+      apply le_trans _ (ih u (by omega) hu' z)
+      by_cases hz : axisProduct t u z = 0
+      · rw [hz,map_zero]
+      exact (budget_window_below h hb _ hv hv' _ hz).le
+  cases k with
+  | zero => omega
+  | succ m =>
+    rw [Nat.succ_mul,add_comm] at hp
+    let v := p.take (m*n)
+    let u := p.drop (m*n)
+    have he : p = v ++ u := (List.take_append_drop _ _).symm
+    have hv : v.length = m*n := by unfold v;rw [List.length_take];omega
+    have hu : u.length = n := by unfold u;rw [List.length_drop];omega
+    rw [he] at ha hh
+    obtain ⟨hv',hu'⟩ := (axis_admits_append _ _).mp ha
+    rw [axis_append] at hh
+    exact (budget_window_below h hb _ hu hu' _ hx).not_ge (hh.trans (hs m v hv hv' _))
+
+theorem budget_plateau [FiniteDimensional ℝ E] (e : OrthonormalBasis ι ℝ E)
+    (hn : 2 ≤ finrank ℝ E) (ht : 0 ≤ t)
+    {w : ι → ℝ} {g : ℝ} (hw : ∀ i, i ≠ j → 1 ≤ w i) (hg : 1 ≤ g)
+    (hQ : 1 ≤ Q) (hq' : ∀ i, axisRates j w g i ≤ Q) :
+    budgetLimit e (axisRates j w g) t Q = (2*t+2)^2 ↔ criticalWeight e j w t ≤ g := by
+  have hq : ∀ i, 1 ≤ axisRates j w g i := by
+    intro i
+    by_cases hi : i = j
+    · rw [hi,axis_rate_axis]
+    exact hg.trans (axis_rate_floor hw hg i hi)
+  have he := fun {b : ℝ} (hb : 0 ≤ b) =>
+    budget_limit_iff (e:=e) ht (axis_rate_axis j w g) hq hQ hq' hb
+  rw [← critical_weight_iff e hn ht hw hg]
+  constructor
+  · intro h B hb
+    rw [he hb,h]
+  intro h
+  obtain ⟨hl,hu⟩ := budget_limit_bounds e (axisRates j w g) Q ht
+  apply le_antisymm hu
+  by_contra! hh
+  have hb := zero_le_one.trans hl
+  exact lt_irrefl _ ((he hb).mp ((h _ hb).mpr hh))
+
+theorem budget_cost_compare {p : ι → ℝ} {c : ℝ}
+    (h : ∀ i, q i ≤ c*p i) (hc : 0 ≤ c)
+    {w : List (E →ₗ[ℝ] E)} (hw : axisAdmits e p B w) : axisAdmits e q (c*B) w := by
+  intro A ha
+  obtain ⟨hA,hb⟩ := hw A ha
+  refine ⟨hA,le_trans ?_ (mul_le_mul_of_nonneg_left hb hc)⟩
+  unfold axisCost
+  rw [Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro i _
+  rw [← mul_assoc]
+  exact mul_le_mul_of_nonneg_right (h i) (sq_nonneg _)
+
+theorem budget_limit_compare (e : OrthonormalBasis ι ℝ E)
+    (ht : 0 ≤ t) (Q : ℝ) {p : ι → ℝ} {c : ℝ} (hc : 1 ≤ c) (h : ∀ i, q i ≤ c*p i) :
+    budgetLimit e q t Q ≤ c*budgetLimit e p t Q := by
+  have hc' := zero_lt_one.trans_le hc
+  rw [mul_comm,← div_le_iff₀ hc']
+  apply le_csInf ⟨_,Or.inl rfl⟩
+  intro d hd
+  apply (div_le_iff₀ hc').mpr
+  rw [mul_comm]
+  rcases hd with he|⟨h₁,w,hw,x,hx,hy⟩
+  · rw [he]
+    exact (budget_limit_bounds e q Q ht).2.trans (le_mul_of_one_le_left (sq_nonneg _) hc)
+  apply csInf_le _ (Or.inr ⟨one_le_mul_of_one_le_of_one_le hc h₁,w,
+    budget_cost_compare h hc'.le hw,x,hx,hy⟩ : c*d ∈ budgetTrials e q t Q)
+  refine ⟨0,?_⟩
+  rintro b (hb|hb)
+  · rw [hb];positivity
+  exact zero_le_one.trans hb.1
+
+end PriceWindowLimit
+
 end DualPrimal
 
 open Lean Elab Command
@@ -24697,3 +30967,293 @@ run_cmd do
 #print axioms DualPrimal.schedule_quadratic
 #print axioms DualPrimal.schedule_penalty_bound
 #print axioms DualPrimal.schedule_penalty
+#print axioms DualPrimal.axis_step_eq
+#print axioms DualPrimal.axis_step_solve
+#print axioms DualPrimal.axis_append
+#print axioms DualPrimal.axis_admits_append
+#print axioms DualPrimal.axis_interior_append
+#print axioms DualPrimal.axis_word_of_trajectory
+#print axioms DualPrimal.axis_trajectory_of_word
+#print axioms DualPrimal.axis_common_cap
+#print axioms DualPrimal.axis_probe_apply
+#print axioms DualPrimal.axis_reset
+#print axioms DualPrimal.reset_alternative
+#print axioms DualPrimal.reset_long
+#print axioms DualPrimal.reset_nondecay
+#print axioms DualPrimal.budget_flip_fails
+#print axioms DualPrimal.axis_return_alternative
+#print axioms DualPrimal.axis_long_words
+#print axioms DualPrimal.axis_test_of_decay
+#print axioms DualPrimal.axis_probe_work
+#print axioms DualPrimal.axis_input_probe
+#print axioms DualPrimal.axis_output_probe
+#print axioms DualPrimal.axis_normal_form
+#print axioms DualPrimal.axis_observation_bound
+#print axioms DualPrimal.axis_product_bound
+#print axioms DualPrimal.axis_probe_scale
+#print axioms DualPrimal.axis_margin_estimate
+#print axioms DualPrimal.axis_extrapolate_eq
+#print axioms DualPrimal.axis_extrapolate_work
+#print axioms DualPrimal.axis_extrapolate_cost
+#print axioms DualPrimal.axis_extrapolate_interior
+#print axioms DualPrimal.axis_step_mix
+#print axioms DualPrimal.axis_product_decay
+#print axioms DualPrimal.axis_decay_of_test
+#print axioms DualPrimal.axis_cutoff_iff
+#print axioms DualPrimal.axis_rate_axis
+#print axioms DualPrimal.axis_rate_floor
+#print axioms DualPrimal.axis_rate_nonneg
+#print axioms DualPrimal.axis_tail_nonneg
+#print axioms DualPrimal.axis_cost_split
+#print axioms DualPrimal.axis_ratio_iff
+#print axioms DualPrimal.axis_high_test
+#print axioms DualPrimal.axis_word_prices
+#print axioms DualPrimal.axis_excursion_prices
+#print axioms DualPrimal.axis_price_minimum
+#print axioms DualPrimal.axis_sample_upper
+#print axioms DualPrimal.axis_samples_bounded
+#print axioms DualPrimal.axis_test_iff_weight
+#print axioms DualPrimal.critical_weight_iff
+#print axioms DualPrimal.critical_weight_least
+#print axioms DualPrimal.axis_horizon_subset
+#print axioms DualPrimal.axis_horizon_mono
+#print axioms DualPrimal.axis_horizon_limit
+#print axioms DualPrimal.axis_product_continuous
+#print axioms DualPrimal.budget_scaled
+#print axioms DualPrimal.axis_scaled_interior
+#print axioms DualPrimal.axis_closed_test
+#print axioms DualPrimal.critical_weight_witness
+#print axioms DualPrimal.axis_work_column
+#print axioms DualPrimal.axis_energy_rows
+#print axioms DualPrimal.axis_near_row
+#print axioms DualPrimal.axis_far_row
+#print axioms DualPrimal.axis_split_rows
+#print axioms DualPrimal.axis_chord
+#print axioms DualPrimal.cubic_price_cap
+#print axioms DualPrimal.cubic_near_reserve
+#print axioms DualPrimal.cubic_near_constants
+#print axioms DualPrimal.cubic_far_constants
+#print axioms DualPrimal.cubic_far_reserve
+#print axioms DualPrimal.cubic_projected
+#print axioms DualPrimal.axis_energy_coordinates
+#print axioms DualPrimal.axis_energy_step
+#print axioms DualPrimal.axis_test_of_nonincrease
+#print axioms DualPrimal.axis_test_of_energy
+#print axioms DualPrimal.cubic_plane_bound
+#print axioms DualPrimal.critical_weight_cubic_upper
+#print axioms DualPrimal.axis_closed_bound
+#print axioms DualPrimal.axis_no_expanding_word
+#print axioms DualPrimal.axis_block_multiply
+#print axioms DualPrimal.axis_block_step
+#print axioms DualPrimal.axis_block_returns
+#print axioms DualPrimal.axis_quadratic_root
+#print axioms DualPrimal.axis_block_threshold
+#print axioms DualPrimal.axis_square_threshold
+#print axioms DualPrimal.axis_triangle_square
+#print axioms DualPrimal.axis_triangle_trace
+#print axioms DualPrimal.axis_shear_obstruction
+#print axioms DualPrimal.shear_price_one
+#print axioms DualPrimal.cubic_shear_gain
+#print axioms DualPrimal.critical_weight_cubic_lower
+#print axioms DualPrimal.critical_weight_asymptotic
+#print axioms DualPrimal.critical_weight_scale
+#print axioms DualPrimal.critical_weight_profile
+#print axioms DualPrimal.axis_planar_decay
+#print axioms DualPrimal.critical_weight_reflection
+#print axioms DualPrimal.axis_uniform_row
+#print axioms DualPrimal.axis_quarter_plane
+#print axioms DualPrimal.critical_weight_quarter
+#print axioms DualPrimal.critical_weight_zero
+#print axioms DualPrimal.axis_planar_work
+#print axioms DualPrimal.critical_weight_three_steps
+#print axioms DualPrimal.cap_young
+#print axioms DualPrimal.cap_polarize
+#print axioms DualPrimal.cap_split
+#print axioms DualPrimal.cap_moments
+#print axioms DualPrimal.cap_cost
+#print axioms DualPrimal.cap_price_work
+#print axioms DualPrimal.cap_affine
+#print axioms DualPrimal.cap_linear
+#print axioms DualPrimal.cap_read_eq
+#print axioms DualPrimal.cap_angle
+#print axioms DualPrimal.cap_support
+#print axioms DualPrimal.cap_quadratic
+#print axioms DualPrimal.cap_scaled
+#print axioms DualPrimal.cap_accept_sound
+#print axioms DualPrimal.cap_cover_sound
+#print axioms DualPrimal.cap_table_sound
+#print axioms DualPrimal.cap_start
+#print axioms DualPrimal.cap_height
+#print axioms DualPrimal.cap_segment
+#print axioms DualPrimal.cap_bracket
+#print axioms DualPrimal.cap_tangent
+#print axioms DualPrimal.cap_chord
+#print axioms DualPrimal.cap_parabolic
+#print axioms DualPrimal.cap_abscissa
+#print axioms DualPrimal.cap_vertex_bound
+#print axioms DualPrimal.cap_upper_curve
+#print axioms DualPrimal.cap_signed_vertices
+#print axioms DualPrimal.cap_read_eval
+#print axioms DualPrimal.cap_output
+#print axioms DualPrimal.cap_lower_slope
+#print axioms DualPrimal.cap_dual_square
+#print axioms DualPrimal.cap_negative_small
+#print axioms DualPrimal.cap_negative_bound
+#print axioms DualPrimal.cap_low_height
+#print axioms DualPrimal.cap_positive_projection
+#print axioms DualPrimal.cap_negative_projection
+#print axioms DualPrimal.cap_extend
+#print axioms DualPrimal.axis_test_of_region
+#print axioms DualPrimal.cap_kernel
+#print axioms DualPrimal.cap_geometry
+#print axioms DualPrimal.cap_sufficient
+#print axioms DualPrimal.critical_weight_cap
+#print axioms DualPrimal.critical_weight_bracket
+#print axioms DualPrimal.axis_frame_angle
+#print axioms DualPrimal.axis_three_bessel
+#print axioms DualPrimal.axis_three_pythagoras
+#print axioms DualPrimal.axis_rotated_norm
+#print axioms DualPrimal.axis_frame_row
+#print axioms DualPrimal.axis_frame_cost
+#print axioms DualPrimal.axis_turn_eval
+#print axioms DualPrimal.axis_turn_contract
+#print axioms DualPrimal.axis_adjoint_contract
+#print axioms DualPrimal.axis_turn_work
+#print axioms DualPrimal.axis_turn_adjoint
+#print axioms DualPrimal.axis_turn_columns
+#print axioms DualPrimal.axis_turn_price
+#print axioms DualPrimal.axis_turn_input
+#print axioms DualPrimal.axis_turn_inverse
+#print axioms DualPrimal.axis_turn_output
+#print axioms DualPrimal.axis_turn_update
+#print axioms DualPrimal.axis_transfer_step
+#print axioms DualPrimal.axis_transfer_word
+#print axioms DualPrimal.axis_transfer_return
+#print axioms DualPrimal.axis_horizon_iff
+#print axioms DualPrimal.axis_horizon_one
+#print axioms DualPrimal.axis_horizon_compare
+#print axioms DualPrimal.critical_weight_compare
+#print axioms DualPrimal.critical_weight_upper_three
+#print axioms DualPrimal.critical_weight_lower_three
+#print axioms DualPrimal.critical_weight_three
+#print axioms DualPrimal.metric_interval
+#print axioms DualPrimal.metric_trial_iff
+#print axioms DualPrimal.metric_input_anchor
+#print axioms DualPrimal.metric_output_anchor
+#print axioms DualPrimal.metric_pairwise
+#print axioms DualPrimal.metric_of_plane
+#print axioms DualPrimal.metric_axis_test
+#print axioms DualPrimal.metric_price_minimum
+#print axioms DualPrimal.metric_sample_bound
+#print axioms DualPrimal.metric_samples_bounded
+#print axioms DualPrimal.metric_weight_iff
+#print axioms DualPrimal.critical_le_metric
+#print axioms DualPrimal.metric_cubic_bound
+#print axioms DualPrimal.axis_mirror_apply
+#print axioms DualPrimal.axis_mirror_self
+#print axioms DualPrimal.axis_mirror_perp
+#print axioms DualPrimal.axis_mirror_twice
+#print axioms DualPrimal.axis_mirror_symm
+#print axioms DualPrimal.axis_mirror_norm
+#print axioms DualPrimal.axis_mirror_work
+#print axioms DualPrimal.axis_mirror_cost
+#print axioms DualPrimal.form_sum
+#print axioms DualPrimal.form_symmetric
+#print axioms DualPrimal.common_of_metric
+#print axioms DualPrimal.form_circle_min
+#print axioms DualPrimal.form_plane_fit
+#print axioms DualPrimal.form_on_step
+#print axioms DualPrimal.axis_state_eq
+#print axioms DualPrimal.form_transfer
+#print axioms DualPrimal.common_form_metric
+#print axioms DualPrimal.common_form_iff
+#print axioms DualPrimal.form_planar_necessary
+#print axioms DualPrimal.form_barrier_lt
+#print axioms DualPrimal.no_quadratic_at
+#print axioms DualPrimal.no_quadratic_open
+#print axioms DualPrimal.metric_weight_lower
+#print axioms DualPrimal.stable_without_quadratic
+#print axioms DualPrimal.disk_support
+#print axioms DualPrimal.disk_bound
+#print axioms DualPrimal.disk_row
+#print axioms DualPrimal.disk_read_scale
+#print axioms DualPrimal.disk_entry
+#print axioms DualPrimal.disk_interpolate
+#print axioms DualPrimal.disk_project
+#print axioms DualPrimal.disk_small
+#print axioms DualPrimal.disk_balance
+#print axioms DualPrimal.disk_contact
+#print axioms DualPrimal.disk_unit
+#print axioms DualPrimal.disk_duality
+#print axioms DualPrimal.axis_energy_smul
+#print axioms DualPrimal.disk_lift
+#print axioms DualPrimal.disk_metric
+#print axioms DualPrimal.disk_positive_inputs
+#print axioms DualPrimal.disk_positive_normals
+#print axioms DualPrimal.disk_positive_kernel
+#print axioms DualPrimal.disk_negative_inputs
+#print axioms DualPrimal.disk_negative_normals
+#print axioms DualPrimal.disk_negative_kernel
+#print axioms DualPrimal.disk_closed_step
+#print axioms DualPrimal.metric_weight_upper
+#print axioms DualPrimal.metric_weight_bracket
+#print axioms DualPrimal.axis_price_strict
+#print axioms DualPrimal.axis_price_approx
+#print axioms DualPrimal.axis_price_mono
+#print axioms DualPrimal.metric_floor
+#print axioms DualPrimal.weight_perturbation
+#print axioms DualPrimal.metric_weight_scale
+#print axioms DualPrimal.scaled_bracket
+#print axioms DualPrimal.profile_brackets
+#print axioms DualPrimal.profile_gap
+#print axioms DualPrimal.profile_floor
+#print axioms DualPrimal.metric_weight_profile
+#print axioms DualPrimal.metric_weight_ratio
+#print axioms DualPrimal.budget_action
+#print axioms DualPrimal.budget_add
+#print axioms DualPrimal.budget_patch_eval
+#print axioms DualPrimal.budget_patch_work
+#print axioms DualPrimal.budget_patch_square
+#print axioms DualPrimal.budget_radius_pos
+#print axioms DualPrimal.budget_transient_gt
+#print axioms DualPrimal.budget_patch_cost
+#print axioms DualPrimal.budget_patch_admits
+#print axioms DualPrimal.budget_correct
+#print axioms DualPrimal.budget_step_eq
+#print axioms DualPrimal.budget_decay_of_bound
+#print axioms DualPrimal.budget_bound_of_decay
+#print axioms DualPrimal.budget_unit_bound
+#print axioms DualPrimal.budget_rate_bounds
+#print axioms DualPrimal.budget_rate_eq
+#print axioms DualPrimal.budget_mix
+#print axioms DualPrimal.budget_interpolate
+#print axioms DualPrimal.budget_shrink
+#print axioms DualPrimal.budget_radial
+#print axioms DualPrimal.budget_open
+#print axioms DualPrimal.budget_decay_mono
+#print axioms DualPrimal.budget_probe
+#print axioms DualPrimal.budget_trial_fails
+#print axioms DualPrimal.budget_limit_bounds
+#print axioms DualPrimal.budget_bound_mono
+#print axioms DualPrimal.budget_first
+#print axioms DualPrimal.budget_open_bound
+#print axioms DualPrimal.budget_endpoint_bound
+#print axioms DualPrimal.budget_limit_rate
+#print axioms DualPrimal.budget_limit_iff
+#print axioms DualPrimal.budget_limit_strict
+#print axioms DualPrimal.budget_limit_intrinsic
+#print axioms DualPrimal.budget_window_bounds
+#print axioms DualPrimal.budget_window_below
+#print axioms DualPrimal.budget_split
+#print axioms DualPrimal.budget_blocks
+#print axioms DualPrimal.budget_window_lower
+#print axioms DualPrimal.budget_slope_pos
+#print axioms DualPrimal.budget_rate_gap
+#print axioms DualPrimal.budget_log
+#print axioms DualPrimal.budget_window_upper
+#print axioms DualPrimal.budget_window_enclosure
+#print axioms DualPrimal.budget_window_limit
+#print axioms DualPrimal.budget_window_multiple
+#print axioms DualPrimal.budget_plateau
+#print axioms DualPrimal.budget_cost_compare
+#print axioms DualPrimal.budget_limit_compare

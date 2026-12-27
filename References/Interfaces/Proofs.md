@@ -1449,3 +1449,293 @@ Each row links to its Lean statement. Inputs are direct uses of other named theo
 | [`schedule_quadratic`](DualPrimal.lean#L23162) | — |
 | [`schedule_penalty_bound`](DualPrimal.lean#L23180) | — |
 | [`schedule_penalty`](DualPrimal.lean#L23203) | [`exchange_optimal`](DualPrimal.lean#L20104) · [`schedule_support`](DualPrimal.lean#L22492) · [`schedule_quadratic`](DualPrimal.lean#L23162) · [`schedule_penalty_bound`](DualPrimal.lean#L23180) |
+| [`axis_step_eq`](DualPrimal.lean#L23271) | — |
+| [`axis_step_solve`](DualPrimal.lean#L23276) | — |
+| [`axis_append`](DualPrimal.lean#L23281) | — |
+| [`axis_admits_append`](DualPrimal.lean#L23288) | — |
+| [`axis_interior_append`](DualPrimal.lean#L23292) | — |
+| [`axis_word_of_trajectory`](DualPrimal.lean#L23296) | [`axis_step_solve`](DualPrimal.lean#L23276) |
+| [`axis_trajectory_of_word`](DualPrimal.lean#L23310) | [`axis_step_eq`](DualPrimal.lean#L23271) · [`axis_append`](DualPrimal.lean#L23281) · [`axis_admits_append`](DualPrimal.lean#L23288) |
+| [`axis_common_cap`](DualPrimal.lean#L23337) | — |
+| [`axis_probe_apply`](DualPrimal.lean#L23358) | — |
+| [`axis_reset`](DualPrimal.lean#L23361) | [`axis_probe_apply`](DualPrimal.lean#L23358) |
+| [`reset_alternative`](DualPrimal.lean#L23381) | [`axis_step_eq`](DualPrimal.lean#L23271) |
+| [`reset_long`](DualPrimal.lean#L23393) | [`axis_append`](DualPrimal.lean#L23281) · [`axis_admits_append`](DualPrimal.lean#L23288) |
+| [`reset_nondecay`](DualPrimal.lean#L23416) | [`axis_trajectory_of_word`](DualPrimal.lean#L23310) |
+| [`budget_flip_fails`](DualPrimal.lean#L23430) | [`switch_dimensional_flip`](DualPrimal.lean#L22277) |
+| [`axis_return_alternative`](DualPrimal.lean#L23442) | [`axis_probe_apply`](DualPrimal.lean#L23358) · [`reset_alternative`](DualPrimal.lean#L23381) |
+| [`axis_long_words`](DualPrimal.lean#L23450) | [`axis_admits_append`](DualPrimal.lean#L23288) · [`axis_interior_append`](DualPrimal.lean#L23292) · [`axis_common_cap`](DualPrimal.lean#L23337) · [`axis_reset`](DualPrimal.lean#L23361) · [`reset_long`](DualPrimal.lean#L23393) · [`axis_return_alternative`](DualPrimal.lean#L23442) |
+| [`axis_test_of_decay`](DualPrimal.lean#L23477) | [`reset_nondecay`](DualPrimal.lean#L23416) · [`axis_long_words`](DualPrimal.lean#L23450) |
+| [`axis_probe_work`](DualPrimal.lean#L23494) | [`axis_probe_apply`](DualPrimal.lean#L23358) |
+| [`axis_input_probe`](DualPrimal.lean#L23505) | [`axis_probe_apply`](DualPrimal.lean#L23358) · [`axis_probe_work`](DualPrimal.lean#L23494) |
+| [`axis_output_probe`](DualPrimal.lean#L23520) | [`axis_probe_apply`](DualPrimal.lean#L23358) · [`axis_probe_work`](DualPrimal.lean#L23494) |
+| [`axis_normal_form`](DualPrimal.lean#L23534) | — |
+| [`axis_observation_bound`](DualPrimal.lean#L23539) | [`axis_step_eq`](DualPrimal.lean#L23271) · [`axis_interior_append`](DualPrimal.lean#L23292) · [`axis_output_probe`](DualPrimal.lean#L23520) · [`axis_normal_form`](DualPrimal.lean#L23534) |
+| [`axis_product_bound`](DualPrimal.lean#L23569) | [`axis_step_eq`](DualPrimal.lean#L23271) · [`axis_append`](DualPrimal.lean#L23281) · [`axis_interior_append`](DualPrimal.lean#L23292) · [`axis_input_probe`](DualPrimal.lean#L23505) · [`axis_normal_form`](DualPrimal.lean#L23534) · [`axis_observation_bound`](DualPrimal.lean#L23539) |
+| [`axis_probe_scale`](DualPrimal.lean#L23599) | — |
+| [`axis_margin_estimate`](DualPrimal.lean#L23634) | — |
+| [`axis_extrapolate_eq`](DualPrimal.lean#L23657) | — |
+| [`axis_extrapolate_work`](DualPrimal.lean#L23662) | [`axis_extrapolate_eq`](DualPrimal.lean#L23657) |
+| [`axis_extrapolate_cost`](DualPrimal.lean#L23670) | [`axis_extrapolate_eq`](DualPrimal.lean#L23657) |
+| [`axis_extrapolate_interior`](DualPrimal.lean#L23686) | [`axis_margin_estimate`](DualPrimal.lean#L23634) · [`axis_extrapolate_work`](DualPrimal.lean#L23662) · [`axis_extrapolate_cost`](DualPrimal.lean#L23670) |
+| [`axis_step_mix`](DualPrimal.lean#L23697) | [`axis_step_eq`](DualPrimal.lean#L23271) · [`axis_step_solve`](DualPrimal.lean#L23276) · [`axis_extrapolate_eq`](DualPrimal.lean#L23657) |
+| [`axis_product_decay`](DualPrimal.lean#L23708) | [`axis_append`](DualPrimal.lean#L23281) · [`axis_interior_append`](DualPrimal.lean#L23292) · [`axis_margin_estimate`](DualPrimal.lean#L23634) · [`axis_extrapolate_interior`](DualPrimal.lean#L23686) · [`axis_step_mix`](DualPrimal.lean#L23697) |
+| [`axis_decay_of_test`](DualPrimal.lean#L23741) | [`axis_word_of_trajectory`](DualPrimal.lean#L23296) · [`axis_product_bound`](DualPrimal.lean#L23569) · [`axis_probe_scale`](DualPrimal.lean#L23599) · [`axis_margin_estimate`](DualPrimal.lean#L23634) · [`axis_product_decay`](DualPrimal.lean#L23708) |
+| [`axis_cutoff_iff`](DualPrimal.lean#L23766) | [`budget_flip_fails`](DualPrimal.lean#L23430) · [`axis_test_of_decay`](DualPrimal.lean#L23477) · [`axis_decay_of_test`](DualPrimal.lean#L23741) |
+| [`axis_rate_axis`](DualPrimal.lean#L23820) | — |
+| [`axis_rate_floor`](DualPrimal.lean#L23824) | — |
+| [`axis_rate_nonneg`](DualPrimal.lean#L23830) | [`axis_rate_axis`](DualPrimal.lean#L23820) · [`axis_rate_floor`](DualPrimal.lean#L23824) |
+| [`axis_tail_nonneg`](DualPrimal.lean#L23836) | — |
+| [`axis_cost_split`](DualPrimal.lean#L23841) | [`axis_rate_axis`](DualPrimal.lean#L23820) |
+| [`axis_ratio_iff`](DualPrimal.lean#L23851) | [`axis_cost_split`](DualPrimal.lean#L23841) |
+| [`axis_high_test`](DualPrimal.lean#L23856) | [`switch_dimensional_iff`](DualPrimal.lean#L22303) · [`axis_test_of_decay`](DualPrimal.lean#L23477) · [`axis_rate_axis`](DualPrimal.lean#L23820) · [`axis_rate_floor`](DualPrimal.lean#L23824) |
+| [`axis_word_prices`](DualPrimal.lean#L23866) | [`axis_tail_nonneg`](DualPrimal.lean#L23836) · [`axis_cost_split`](DualPrimal.lean#L23841) · [`axis_ratio_iff`](DualPrimal.lean#L23851) |
+| [`axis_excursion_prices`](DualPrimal.lean#L23879) | [`axis_word_prices`](DualPrimal.lean#L23866) |
+| [`axis_price_minimum`](DualPrimal.lean#L23884) | [`axis_high_test`](DualPrimal.lean#L23856) · [`axis_excursion_prices`](DualPrimal.lean#L23879) |
+| [`axis_sample_upper`](DualPrimal.lean#L23902) | [`axis_excursion_prices`](DualPrimal.lean#L23879) |
+| [`axis_samples_bounded`](DualPrimal.lean#L23911) | [`axis_high_test`](DualPrimal.lean#L23856) · [`axis_sample_upper`](DualPrimal.lean#L23902) |
+| [`axis_test_iff_weight`](DualPrimal.lean#L23916) | [`axis_tail_nonneg`](DualPrimal.lean#L23836) · [`axis_cost_split`](DualPrimal.lean#L23841) · [`axis_excursion_prices`](DualPrimal.lean#L23879) · [`axis_price_minimum`](DualPrimal.lean#L23884) · [`axis_sample_upper`](DualPrimal.lean#L23902) · [`axis_samples_bounded`](DualPrimal.lean#L23911) |
+| [`critical_weight_iff`](DualPrimal.lean#L23940) | [`axis_cutoff_iff`](DualPrimal.lean#L23766) · [`axis_rate_axis`](DualPrimal.lean#L23820) · [`axis_rate_nonneg`](DualPrimal.lean#L23830) · [`axis_test_iff_weight`](DualPrimal.lean#L23916) |
+| [`critical_weight_least`](DualPrimal.lean#L23948) | [`axis_samples_bounded`](DualPrimal.lean#L23911) · [`critical_weight_iff`](DualPrimal.lean#L23940) |
+| [`axis_horizon_subset`](DualPrimal.lean#L23975) | — |
+| [`axis_horizon_mono`](DualPrimal.lean#L23982) | [`axis_samples_bounded`](DualPrimal.lean#L23911) · [`axis_horizon_subset`](DualPrimal.lean#L23975) |
+| [`axis_horizon_limit`](DualPrimal.lean#L23995) | [`axis_samples_bounded`](DualPrimal.lean#L23911) · [`axis_horizon_subset`](DualPrimal.lean#L23975) · [`axis_horizon_mono`](DualPrimal.lean#L23982) |
+| [`axis_product_continuous`](DualPrimal.lean#L24016) | — |
+| [`budget_scaled`](DualPrimal.lean#L24028) | — |
+| [`axis_scaled_interior`](DualPrimal.lean#L24047) | [`budget_scaled`](DualPrimal.lean#L24028) |
+| [`axis_closed_test`](DualPrimal.lean#L24056) | [`axis_product_continuous`](DualPrimal.lean#L24016) · [`axis_scaled_interior`](DualPrimal.lean#L24047) |
+| [`critical_weight_witness`](DualPrimal.lean#L24071) | [`axis_test_iff_weight`](DualPrimal.lean#L23916) · [`axis_closed_test`](DualPrimal.lean#L24056) |
+| [`axis_work_column`](DualPrimal.lean#L24093) | — |
+| [`axis_energy_rows`](DualPrimal.lean#L24107) | [`switch_first_row`](DualPrimal.lean#L21997) |
+| [`axis_near_row`](DualPrimal.lean#L24120) | [`switch_first_row`](DualPrimal.lean#L21997) |
+| [`axis_far_row`](DualPrimal.lean#L24135) | — |
+| [`axis_split_rows`](DualPrimal.lean#L24140) | — |
+| [`axis_chord`](DualPrimal.lean#L24177) | — |
+| [`cubic_price_cap`](DualPrimal.lean#L24188) | — |
+| [`cubic_near_reserve`](DualPrimal.lean#L24195) | [`axis_chord`](DualPrimal.lean#L24177) |
+| [`cubic_near_constants`](DualPrimal.lean#L24228) | — |
+| [`cubic_far_constants`](DualPrimal.lean#L24244) | — |
+| [`cubic_far_reserve`](DualPrimal.lean#L24275) | [`cubic_far_constants`](DualPrimal.lean#L24244) |
+| [`cubic_projected`](DualPrimal.lean#L24303) | [`axis_energy_rows`](DualPrimal.lean#L24107) · [`axis_near_row`](DualPrimal.lean#L24120) · [`axis_far_row`](DualPrimal.lean#L24135) · [`axis_split_rows`](DualPrimal.lean#L24140) · [`cubic_price_cap`](DualPrimal.lean#L24188) · [`cubic_near_reserve`](DualPrimal.lean#L24195) · [`cubic_near_constants`](DualPrimal.lean#L24228) · [`cubic_far_constants`](DualPrimal.lean#L24244) · [`cubic_far_reserve`](DualPrimal.lean#L24275) |
+| [`axis_energy_coordinates`](DualPrimal.lean#L24374) | [`compression_pythagoras`](DualPrimal.lean#L20335) |
+| [`axis_energy_step`](DualPrimal.lean#L24382) | [`compression_bessel`](DualPrimal.lean#L20182) · [`compression_work`](DualPrimal.lean#L20238) · [`compression_extend`](DualPrimal.lean#L20248) · [`switch_two_planes`](DualPrimal.lean#L22186) · [`axis_step_eq`](DualPrimal.lean#L23271) · [`axis_energy_coordinates`](DualPrimal.lean#L24374) |
+| [`axis_test_of_nonincrease`](DualPrimal.lean#L24412) | — |
+| [`axis_test_of_energy`](DualPrimal.lean#L24439) | [`axis_energy_step`](DualPrimal.lean#L24382) · [`axis_test_of_nonincrease`](DualPrimal.lean#L24412) |
+| [`cubic_plane_bound`](DualPrimal.lean#L24448) | [`axis_work_column`](DualPrimal.lean#L24093) · [`cubic_price_cap`](DualPrimal.lean#L24188) · [`cubic_projected`](DualPrimal.lean#L24303) |
+| [`critical_weight_cubic_upper`](DualPrimal.lean#L24459) | [`axis_rate_axis`](DualPrimal.lean#L23820) · [`axis_rate_floor`](DualPrimal.lean#L23824) · [`axis_test_iff_weight`](DualPrimal.lean#L23916) · [`cubic_price_cap`](DualPrimal.lean#L24188) · [`axis_test_of_energy`](DualPrimal.lean#L24439) · [`cubic_plane_bound`](DualPrimal.lean#L24448) |
+| [`axis_closed_bound`](DualPrimal.lean#L24481) | [`axis_product_bound`](DualPrimal.lean#L23569) · [`axis_probe_scale`](DualPrimal.lean#L23599) · [`axis_product_continuous`](DualPrimal.lean#L24016) · [`axis_scaled_interior`](DualPrimal.lean#L24047) |
+| [`axis_no_expanding_word`](DualPrimal.lean#L24501) | [`axis_append`](DualPrimal.lean#L23281) · [`axis_admits_append`](DualPrimal.lean#L23288) · [`axis_closed_bound`](DualPrimal.lean#L24481) |
+| [`axis_block_multiply`](DualPrimal.lean#L24529) | [`axis_append`](DualPrimal.lean#L23281) · [`axis_admits_append`](DualPrimal.lean#L23288) |
+| [`axis_block_step`](DualPrimal.lean#L24539) | [`compression_lift_work`](DualPrimal.lean#L20500) · [`compression_lift_apply`](DualPrimal.lean#L20507) · [`compression_lift_cost`](DualPrimal.lean#L20518) · [`axis_step_solve`](DualPrimal.lean#L23276) |
+| [`axis_block_returns`](DualPrimal.lean#L24560) | [`compression_pythagoras`](DualPrimal.lean#L20335) · [`axis_no_expanding_word`](DualPrimal.lean#L24501) |
+| [`axis_quadratic_root`](DualPrimal.lean#L24574) | — |
+| [`axis_block_threshold`](DualPrimal.lean#L24591) | [`axis_rate_axis`](DualPrimal.lean#L23820) · [`axis_rate_nonneg`](DualPrimal.lean#L23830) · [`axis_test_iff_weight`](DualPrimal.lean#L23916) · [`axis_block_returns`](DualPrimal.lean#L24560) · [`axis_quadratic_root`](DualPrimal.lean#L24574) |
+| [`axis_square_threshold`](DualPrimal.lean#L24602) | [`axis_rate_axis`](DualPrimal.lean#L23820) · [`axis_rate_nonneg`](DualPrimal.lean#L23830) · [`axis_test_iff_weight`](DualPrimal.lean#L23916) · [`axis_block_returns`](DualPrimal.lean#L24560) · [`axis_quadratic_root`](DualPrimal.lean#L24574) |
+| [`axis_triangle_square`](DualPrimal.lean#L24631) | [`axis_block_multiply`](DualPrimal.lean#L24529) |
+| [`axis_triangle_trace`](DualPrimal.lean#L24646) | — |
+| [`axis_shear_obstruction`](DualPrimal.lean#L24661) | [`reflection_work`](DualPrimal.lean#L22939) · [`axis_rate_axis`](DualPrimal.lean#L23820) · [`axis_block_step`](DualPrimal.lean#L24539) · [`axis_square_threshold`](DualPrimal.lean#L24602) · [`axis_triangle_square`](DualPrimal.lean#L24631) · [`axis_triangle_trace`](DualPrimal.lean#L24646) |
+| [`shear_price_one`](DualPrimal.lean#L24708) | — |
+| [`cubic_shear_gain`](DualPrimal.lean#L24715) | — |
+| [`critical_weight_cubic_lower`](DualPrimal.lean#L24728) | [`axis_shear_obstruction`](DualPrimal.lean#L24661) · [`shear_price_one`](DualPrimal.lean#L24708) · [`cubic_shear_gain`](DualPrimal.lean#L24715) |
+| [`critical_weight_asymptotic`](DualPrimal.lean#L24764) | [`critical_weight_cubic_upper`](DualPrimal.lean#L24459) · [`critical_weight_cubic_lower`](DualPrimal.lean#L24728) |
+| [`critical_weight_scale`](DualPrimal.lean#L24794) | [`axis_test_iff_weight`](DualPrimal.lean#L23916) · [`critical_weight_least`](DualPrimal.lean#L23948) |
+| [`critical_weight_profile`](DualPrimal.lean#L24815) | [`critical_weight_asymptotic`](DualPrimal.lean#L24764) · [`critical_weight_scale`](DualPrimal.lean#L24794) |
+| [`axis_planar_decay`](DualPrimal.lean#L24843) | [`compression_pythagoras`](DualPrimal.lean#L20335) · [`compression_lift_work`](DualPrimal.lean#L20500) · [`compression_lift_apply`](DualPrimal.lean#L20507) · [`compression_lift_cost`](DualPrimal.lean#L20518) |
+| [`critical_weight_reflection`](DualPrimal.lean#L24864) | [`reflection_obstruction`](DualPrimal.lean#L22990) · [`axis_rate_axis`](DualPrimal.lean#L23820) · [`critical_weight_least`](DualPrimal.lean#L23948) · [`axis_planar_decay`](DualPrimal.lean#L24843) |
+| [`axis_uniform_row`](DualPrimal.lean#L24878) | [`switch_first_row`](DualPrimal.lean#L21997) |
+| [`axis_quarter_plane`](DualPrimal.lean#L24890) | [`switch_diagonal`](DualPrimal.lean#L21964) · [`axis_energy_rows`](DualPrimal.lean#L24107) · [`axis_uniform_row`](DualPrimal.lean#L24878) |
+| [`critical_weight_quarter`](DualPrimal.lean#L24913) | [`axis_rate_axis`](DualPrimal.lean#L23820) · [`axis_rate_floor`](DualPrimal.lean#L23824) · [`axis_test_iff_weight`](DualPrimal.lean#L23916) · [`axis_test_of_energy`](DualPrimal.lean#L24439) · [`axis_quarter_plane`](DualPrimal.lean#L24890) |
+| [`critical_weight_zero`](DualPrimal.lean#L24922) | [`critical_weight_least`](DualPrimal.lean#L23948) · [`critical_weight_quarter`](DualPrimal.lean#L24913) |
+| [`axis_planar_work`](DualPrimal.lean#L24931) | — |
+| [`critical_weight_three_steps`](DualPrimal.lean#L24939) | [`axis_rate_axis`](DualPrimal.lean#L23820) · [`axis_block_multiply`](DualPrimal.lean#L24529) · [`axis_block_step`](DualPrimal.lean#L24539) · [`axis_block_threshold`](DualPrimal.lean#L24591) · [`axis_planar_work`](DualPrimal.lean#L24931) |
+| [`cap_young`](DualPrimal.lean#L24978) | — |
+| [`cap_polarize`](DualPrimal.lean#L24986) | — |
+| [`cap_split`](DualPrimal.lean#L24993) | — |
+| [`cap_moments`](DualPrimal.lean#L25001) | [`cap_split`](DualPrimal.lean#L24993) |
+| [`cap_cost`](DualPrimal.lean#L25021) | [`cap_young`](DualPrimal.lean#L24978) · [`cap_polarize`](DualPrimal.lean#L24986) · [`cap_moments`](DualPrimal.lean#L25001) |
+| [`cap_price_work`](DualPrimal.lean#L25053) | [`compression_work`](DualPrimal.lean#L20238) |
+| [`cap_affine`](DualPrimal.lean#L25074) | — |
+| [`cap_linear`](DualPrimal.lean#L25122) | — |
+| [`cap_read_eq`](DualPrimal.lean#L25128) | [`axis_step_eq`](DualPrimal.lean#L23271) |
+| [`cap_angle`](DualPrimal.lean#L25139) | — |
+| [`cap_support`](DualPrimal.lean#L25147) | [`cap_cost`](DualPrimal.lean#L25021) · [`cap_price_work`](DualPrimal.lean#L25053) · [`cap_affine`](DualPrimal.lean#L25074) · [`cap_read_eq`](DualPrimal.lean#L25128) · [`cap_angle`](DualPrimal.lean#L25139) |
+| [`cap_quadratic`](DualPrimal.lean#L25174) | — |
+| [`cap_scaled`](DualPrimal.lean#L25248) | [`cap_quadratic`](DualPrimal.lean#L25174) |
+| [`cap_accept_sound`](DualPrimal.lean#L25277) | [`cap_support`](DualPrimal.lean#L25147) · [`cap_scaled`](DualPrimal.lean#L25248) |
+| [`cap_cover_sound`](DualPrimal.lean#L25306) | — |
+| [`cap_table_sound`](DualPrimal.lean#L25321) | — |
+| [`cap_start`](DualPrimal.lean#L25363) | — |
+| [`cap_height`](DualPrimal.lean#L25371) | — |
+| [`cap_segment`](DualPrimal.lean#L25378) | — |
+| [`cap_bracket`](DualPrimal.lean#L25401) | [`cap_segment`](DualPrimal.lean#L25378) |
+| [`cap_tangent`](DualPrimal.lean#L25425) | — |
+| [`cap_chord`](DualPrimal.lean#L25431) | — |
+| [`cap_parabolic`](DualPrimal.lean#L25439) | — |
+| [`cap_abscissa`](DualPrimal.lean#L25450) | — |
+| [`cap_vertex_bound`](DualPrimal.lean#L25456) | [`cap_start`](DualPrimal.lean#L25363) · [`cap_height`](DualPrimal.lean#L25371) · [`cap_bracket`](DualPrimal.lean#L25401) · [`cap_tangent`](DualPrimal.lean#L25425) · [`cap_chord`](DualPrimal.lean#L25431) · [`cap_abscissa`](DualPrimal.lean#L25450) |
+| [`cap_upper_curve`](DualPrimal.lean#L25483) | [`cap_height`](DualPrimal.lean#L25371) · [`cap_bracket`](DualPrimal.lean#L25401) · [`cap_parabolic`](DualPrimal.lean#L25439) |
+| [`cap_signed_vertices`](DualPrimal.lean#L25509) | [`cap_linear`](DualPrimal.lean#L25122) · [`cap_accept_sound`](DualPrimal.lean#L25277) · [`cap_cover_sound`](DualPrimal.lean#L25306) · [`cap_vertex_bound`](DualPrimal.lean#L25456) |
+| [`cap_read_eval`](DualPrimal.lean#L25527) | — |
+| [`cap_output`](DualPrimal.lean#L25535) | [`cap_table_sound`](DualPrimal.lean#L25321) · [`cap_signed_vertices`](DualPrimal.lean#L25509) · [`cap_read_eval`](DualPrimal.lean#L25527) |
+| [`cap_lower_slope`](DualPrimal.lean#L25576) | [`cap_abscissa`](DualPrimal.lean#L25450) |
+| [`cap_dual_square`](DualPrimal.lean#L25592) | — |
+| [`cap_negative_small`](DualPrimal.lean#L25601) | — |
+| [`cap_negative_bound`](DualPrimal.lean#L25612) | — |
+| [`cap_low_height`](DualPrimal.lean#L25624) | — |
+| [`cap_positive_projection`](DualPrimal.lean#L25643) | [`switch_two_planes`](DualPrimal.lean#L22186) · [`cap_read_eq`](DualPrimal.lean#L25128) · [`cap_vertex_bound`](DualPrimal.lean#L25456) · [`cap_read_eval`](DualPrimal.lean#L25527) |
+| [`cap_negative_projection`](DualPrimal.lean#L25670) | [`cap_support`](DualPrimal.lean#L25147) · [`cap_height`](DualPrimal.lean#L25371) · [`cap_read_eval`](DualPrimal.lean#L25527) · [`cap_lower_slope`](DualPrimal.lean#L25576) · [`cap_dual_square`](DualPrimal.lean#L25592) · [`cap_negative_small`](DualPrimal.lean#L25601) · [`cap_negative_bound`](DualPrimal.lean#L25612) · [`cap_low_height`](DualPrimal.lean#L25624) |
+| [`cap_extend`](DualPrimal.lean#L25720) | [`compression_extend`](DualPrimal.lean#L20248) |
+| [`axis_test_of_region`](DualPrimal.lean#L25731) | [`cap_extend`](DualPrimal.lean#L25720) |
+| [`cap_kernel`](DualPrimal.lean#L26423) | — |
+| [`cap_geometry`](DualPrimal.lean#L26427) | — |
+| [`cap_sufficient`](DualPrimal.lean#L26445) | [`cap_abscissa`](DualPrimal.lean#L25450) · [`cap_upper_curve`](DualPrimal.lean#L25483) · [`cap_output`](DualPrimal.lean#L25535) · [`cap_low_height`](DualPrimal.lean#L25624) · [`cap_positive_projection`](DualPrimal.lean#L25643) · [`cap_negative_projection`](DualPrimal.lean#L25670) · [`axis_test_of_region`](DualPrimal.lean#L25731) |
+| [`critical_weight_cap`](DualPrimal.lean#L26474) | [`axis_rate_axis`](DualPrimal.lean#L23820) · [`axis_rate_floor`](DualPrimal.lean#L23824) · [`axis_test_iff_weight`](DualPrimal.lean#L23916) · [`cap_kernel`](DualPrimal.lean#L26423) · [`cap_geometry`](DualPrimal.lean#L26427) · [`cap_sufficient`](DualPrimal.lean#L26445) |
+| [`critical_weight_bracket`](DualPrimal.lean#L26486) | [`critical_weight_three_steps`](DualPrimal.lean#L24939) · [`critical_weight_cap`](DualPrimal.lean#L26474) |
+| [`axis_frame_angle`](DualPrimal.lean#L26509) | — |
+| [`axis_three_bessel`](DualPrimal.lean#L26540) | — |
+| [`axis_three_pythagoras`](DualPrimal.lean#L26554) | — |
+| [`axis_rotated_norm`](DualPrimal.lean#L26566) | — |
+| [`axis_frame_row`](DualPrimal.lean#L26586) | [`axis_three_bessel`](DualPrimal.lean#L26540) |
+| [`axis_frame_cost`](DualPrimal.lean#L26605) | [`axis_frame_row`](DualPrimal.lean#L26586) |
+| [`axis_turn_eval`](DualPrimal.lean#L26630) | — |
+| [`axis_turn_contract`](DualPrimal.lean#L26635) | [`axis_three_bessel`](DualPrimal.lean#L26540) · [`axis_three_pythagoras`](DualPrimal.lean#L26554) · [`axis_turn_eval`](DualPrimal.lean#L26630) |
+| [`axis_adjoint_contract`](DualPrimal.lean#L26648) | — |
+| [`axis_turn_work`](DualPrimal.lean#L26656) | [`axis_adjoint_contract`](DualPrimal.lean#L26648) |
+| [`axis_turn_adjoint`](DualPrimal.lean#L26664) | [`axis_turn_eval`](DualPrimal.lean#L26630) |
+| [`axis_turn_columns`](DualPrimal.lean#L26675) | [`axis_turn_adjoint`](DualPrimal.lean#L26664) |
+| [`axis_turn_price`](DualPrimal.lean#L26687) | [`axis_rotated_norm`](DualPrimal.lean#L26566) · [`axis_frame_cost`](DualPrimal.lean#L26605) · [`axis_turn_contract`](DualPrimal.lean#L26635) · [`axis_turn_adjoint`](DualPrimal.lean#L26664) · [`axis_turn_columns`](DualPrimal.lean#L26675) |
+| [`axis_turn_input`](DualPrimal.lean#L26734) | — |
+| [`axis_turn_inverse`](DualPrimal.lean#L26746) | [`axis_turn_columns`](DualPrimal.lean#L26675) |
+| [`axis_turn_output`](DualPrimal.lean#L26758) | — |
+| [`axis_turn_update`](DualPrimal.lean#L26770) | — |
+| [`axis_transfer_step`](DualPrimal.lean#L26778) | [`compression_extend`](DualPrimal.lean#L20248) · [`axis_frame_angle`](DualPrimal.lean#L26509) · [`axis_turn_contract`](DualPrimal.lean#L26635) · [`axis_turn_work`](DualPrimal.lean#L26656) · [`axis_turn_price`](DualPrimal.lean#L26687) · [`axis_turn_input`](DualPrimal.lean#L26734) · [`axis_turn_inverse`](DualPrimal.lean#L26746) · [`axis_turn_output`](DualPrimal.lean#L26758) · [`axis_turn_update`](DualPrimal.lean#L26770) |
+| [`axis_transfer_word`](DualPrimal.lean#L26802) | [`compression_extend`](DualPrimal.lean#L20248) · [`axis_transfer_step`](DualPrimal.lean#L26778) |
+| [`axis_transfer_return`](DualPrimal.lean#L26833) | [`axis_transfer_word`](DualPrimal.lean#L26802) |
+| [`axis_horizon_iff`](DualPrimal.lean#L26849) | [`axis_tail_nonneg`](DualPrimal.lean#L23836) · [`axis_cost_split`](DualPrimal.lean#L23841) · [`axis_excursion_prices`](DualPrimal.lean#L23879) · [`axis_price_minimum`](DualPrimal.lean#L23884) · [`axis_samples_bounded`](DualPrimal.lean#L23911) · [`axis_horizon_subset`](DualPrimal.lean#L23975) |
+| [`axis_horizon_one`](DualPrimal.lean#L26896) | [`axis_samples_bounded`](DualPrimal.lean#L23911) · [`axis_horizon_subset`](DualPrimal.lean#L23975) |
+| [`axis_horizon_compare`](DualPrimal.lean#L26905) | [`axis_rate_axis`](DualPrimal.lean#L23820) · [`axis_transfer_return`](DualPrimal.lean#L26833) · [`axis_horizon_iff`](DualPrimal.lean#L26849) · [`axis_horizon_one`](DualPrimal.lean#L26896) |
+| [`critical_weight_compare`](DualPrimal.lean#L26935) | [`axis_horizon_limit`](DualPrimal.lean#L23995) · [`axis_horizon_compare`](DualPrimal.lean#L26905) |
+| [`critical_weight_upper_three`](DualPrimal.lean#L26952) | [`critical_weight_compare`](DualPrimal.lean#L26935) |
+| [`critical_weight_lower_three`](DualPrimal.lean#L26964) | [`critical_weight_least`](DualPrimal.lean#L23948) · [`critical_weight_compare`](DualPrimal.lean#L26935) |
+| [`critical_weight_three`](DualPrimal.lean#L26980) | [`critical_weight_upper_three`](DualPrimal.lean#L26952) · [`critical_weight_lower_three`](DualPrimal.lean#L26964) |
+| [`metric_interval`](DualPrimal.lean#L27003) | — |
+| [`metric_trial_iff`](DualPrimal.lean#L27037) | — |
+| [`metric_input_anchor`](DualPrimal.lean#L27043) | [`compression_pythagoras`](DualPrimal.lean#L20335) · [`axis_step_eq`](DualPrimal.lean#L23271) · [`axis_probe_apply`](DualPrimal.lean#L23358) |
+| [`metric_output_anchor`](DualPrimal.lean#L27068) | [`axis_step_eq`](DualPrimal.lean#L23271) · [`axis_probe_apply`](DualPrimal.lean#L23358) |
+| [`metric_pairwise`](DualPrimal.lean#L27093) | [`compression_extend`](DualPrimal.lean#L20248) · [`axis_interior_append`](DualPrimal.lean#L23292) · [`axis_input_probe`](DualPrimal.lean#L23505) · [`axis_output_probe`](DualPrimal.lean#L23520) · [`axis_probe_scale`](DualPrimal.lean#L23599) · [`metric_interval`](DualPrimal.lean#L27003) · [`metric_trial_iff`](DualPrimal.lean#L27037) · [`metric_input_anchor`](DualPrimal.lean#L27043) · [`metric_output_anchor`](DualPrimal.lean#L27068) |
+| [`metric_of_plane`](DualPrimal.lean#L27127) | [`axis_rate_axis`](DualPrimal.lean#L23820) · [`axis_rate_floor`](DualPrimal.lean#L23824) · [`axis_energy_step`](DualPrimal.lean#L24382) |
+| [`metric_axis_test`](DualPrimal.lean#L27137) | [`axis_test_of_nonincrease`](DualPrimal.lean#L24412) |
+| [`metric_price_minimum`](DualPrimal.lean#L27141) | [`axis_rate_axis`](DualPrimal.lean#L23820) · [`axis_rate_nonneg`](DualPrimal.lean#L23830) · [`axis_word_prices`](DualPrimal.lean#L23866) · [`axis_quarter_plane`](DualPrimal.lean#L24890) · [`metric_pairwise`](DualPrimal.lean#L27093) · [`metric_of_plane`](DualPrimal.lean#L27127) |
+| [`metric_sample_bound`](DualPrimal.lean#L27172) | [`axis_rate_axis`](DualPrimal.lean#L23820) · [`axis_rate_nonneg`](DualPrimal.lean#L23830) · [`axis_word_prices`](DualPrimal.lean#L23866) · [`metric_pairwise`](DualPrimal.lean#L27093) |
+| [`metric_samples_bounded`](DualPrimal.lean#L27182) | [`axis_quarter_plane`](DualPrimal.lean#L24890) · [`metric_of_plane`](DualPrimal.lean#L27127) · [`metric_sample_bound`](DualPrimal.lean#L27172) |
+| [`metric_weight_iff`](DualPrimal.lean#L27192) | [`axis_rate_axis`](DualPrimal.lean#L23820) · [`axis_rate_nonneg`](DualPrimal.lean#L23830) · [`axis_tail_nonneg`](DualPrimal.lean#L23836) · [`axis_cost_split`](DualPrimal.lean#L23841) · [`axis_word_prices`](DualPrimal.lean#L23866) · [`metric_pairwise`](DualPrimal.lean#L27093) · [`metric_price_minimum`](DualPrimal.lean#L27141) · [`metric_sample_bound`](DualPrimal.lean#L27172) · [`metric_samples_bounded`](DualPrimal.lean#L27182) |
+| [`critical_le_metric`](DualPrimal.lean#L27213) | [`axis_test_iff_weight`](DualPrimal.lean#L23916) · [`metric_axis_test`](DualPrimal.lean#L27137) · [`metric_samples_bounded`](DualPrimal.lean#L27182) · [`metric_weight_iff`](DualPrimal.lean#L27192) |
+| [`metric_cubic_bound`](DualPrimal.lean#L27220) | [`cubic_price_cap`](DualPrimal.lean#L24188) · [`cubic_plane_bound`](DualPrimal.lean#L24448) · [`metric_of_plane`](DualPrimal.lean#L27127) · [`metric_weight_iff`](DualPrimal.lean#L27192) |
+| [`axis_mirror_apply`](DualPrimal.lean#L27257) | — |
+| [`axis_mirror_self`](DualPrimal.lean#L27260) | [`axis_mirror_apply`](DualPrimal.lean#L27257) |
+| [`axis_mirror_perp`](DualPrimal.lean#L27264) | [`axis_mirror_apply`](DualPrimal.lean#L27257) |
+| [`axis_mirror_twice`](DualPrimal.lean#L27267) | [`axis_mirror_apply`](DualPrimal.lean#L27257) · [`axis_mirror_self`](DualPrimal.lean#L27260) |
+| [`axis_mirror_symm`](DualPrimal.lean#L27272) | [`axis_mirror_apply`](DualPrimal.lean#L27257) |
+| [`axis_mirror_norm`](DualPrimal.lean#L27277) | [`axis_mirror_twice`](DualPrimal.lean#L27267) · [`axis_mirror_symm`](DualPrimal.lean#L27272) |
+| [`axis_mirror_work`](DualPrimal.lean#L27282) | [`axis_mirror_symm`](DualPrimal.lean#L27272) · [`axis_mirror_norm`](DualPrimal.lean#L27277) |
+| [`axis_mirror_cost`](DualPrimal.lean#L27289) | [`axis_mirror_self`](DualPrimal.lean#L27260) · [`axis_mirror_perp`](DualPrimal.lean#L27264) · [`axis_mirror_norm`](DualPrimal.lean#L27277) |
+| [`form_sum`](DualPrimal.lean#L27301) | — |
+| [`form_symmetric`](DualPrimal.lean#L27310) | [`axis_mirror_self`](DualPrimal.lean#L27260) · [`axis_mirror_perp`](DualPrimal.lean#L27264) · [`axis_mirror_twice`](DualPrimal.lean#L27267) · [`form_sum`](DualPrimal.lean#L27301) |
+| [`common_of_metric`](DualPrimal.lean#L27332) | — |
+| [`form_circle_min`](DualPrimal.lean#L27369) | — |
+| [`form_plane_fit`](DualPrimal.lean#L27391) | — |
+| [`form_on_step`](DualPrimal.lean#L27398) | [`axis_mirror_work`](DualPrimal.lean#L27282) · [`axis_mirror_cost`](DualPrimal.lean#L27289) · [`form_symmetric`](DualPrimal.lean#L27310) |
+| [`axis_state_eq`](DualPrimal.lean#L27410) | — |
+| [`form_transfer`](DualPrimal.lean#L27425) | [`compression_extend`](DualPrimal.lean#L20248) · [`compression_pythagoras`](DualPrimal.lean#L20335) · [`axis_energy_coordinates`](DualPrimal.lean#L24374) · [`axis_transfer_step`](DualPrimal.lean#L26778) · [`form_circle_min`](DualPrimal.lean#L27369) · [`form_plane_fit`](DualPrimal.lean#L27391) · [`form_on_step`](DualPrimal.lean#L27398) · [`axis_state_eq`](DualPrimal.lean#L27410) |
+| [`common_form_metric`](DualPrimal.lean#L27461) | [`common_of_metric`](DualPrimal.lean#L27332) · [`form_transfer`](DualPrimal.lean#L27425) |
+| [`common_form_iff`](DualPrimal.lean#L27471) | [`axis_rate_axis`](DualPrimal.lean#L23820) · [`metric_weight_iff`](DualPrimal.lean#L27192) · [`common_form_metric`](DualPrimal.lean#L27461) |
+| [`form_planar_necessary`](DualPrimal.lean#L27498) | [`compression_lift_work`](DualPrimal.lean#L20500) · [`compression_lift_apply`](DualPrimal.lean#L20507) · [`compression_lift_cost`](DualPrimal.lean#L20518) · [`axis_step_solve`](DualPrimal.lean#L23276) · [`axis_planar_work`](DualPrimal.lean#L24931) · [`axis_mirror_work`](DualPrimal.lean#L27282) · [`axis_mirror_cost`](DualPrimal.lean#L27289) · [`form_symmetric`](DualPrimal.lean#L27310) |
+| [`form_barrier_lt`](DualPrimal.lean#L27526) | — |
+| [`no_quadratic_at`](DualPrimal.lean#L27530) | [`form_planar_necessary`](DualPrimal.lean#L27498) |
+| [`no_quadratic_open`](DualPrimal.lean#L27546) | [`form_barrier_lt`](DualPrimal.lean#L27526) · [`no_quadratic_at`](DualPrimal.lean#L27530) |
+| [`metric_weight_lower`](DualPrimal.lean#L27556) | [`axis_rate_axis`](DualPrimal.lean#L23820) · [`metric_samples_bounded`](DualPrimal.lean#L27182) · [`metric_weight_iff`](DualPrimal.lean#L27192) · [`common_of_metric`](DualPrimal.lean#L27332) · [`no_quadratic_open`](DualPrimal.lean#L27546) |
+| [`stable_without_quadratic`](DualPrimal.lean#L27570) | [`axis_decay_of_test`](DualPrimal.lean#L23741) · [`cap_kernel`](DualPrimal.lean#L26423) · [`cap_geometry`](DualPrimal.lean#L26427) · [`cap_sufficient`](DualPrimal.lean#L26445) · [`no_quadratic_at`](DualPrimal.lean#L27530) |
+| [`disk_support`](DualPrimal.lean#L27616) | — |
+| [`disk_bound`](DualPrimal.lean#L27623) | [`cap_segment`](DualPrimal.lean#L25378) · [`cap_chord`](DualPrimal.lean#L25431) · [`disk_support`](DualPrimal.lean#L27616) |
+| [`disk_row`](DualPrimal.lean#L27692) | — |
+| [`disk_read_scale`](DualPrimal.lean#L27707) | — |
+| [`disk_entry`](DualPrimal.lean#L27721) | [`cap_accept_sound`](DualPrimal.lean#L25277) · [`cap_cover_sound`](DualPrimal.lean#L25306) · [`disk_row`](DualPrimal.lean#L27692) · [`disk_read_scale`](DualPrimal.lean#L27707) |
+| [`disk_interpolate`](DualPrimal.lean#L27744) | [`cap_linear`](DualPrimal.lean#L25122) · [`disk_bound`](DualPrimal.lean#L27623) |
+| [`disk_project`](DualPrimal.lean#L27786) | [`disk_entry`](DualPrimal.lean#L27721) · [`disk_interpolate`](DualPrimal.lean#L27744) |
+| [`disk_small`](DualPrimal.lean#L27805) | — |
+| [`disk_balance`](DualPrimal.lean#L27812) | [`disk_small`](DualPrimal.lean#L27805) |
+| [`disk_contact`](DualPrimal.lean#L27831) | [`cap_support`](DualPrimal.lean#L25147) · [`disk_balance`](DualPrimal.lean#L27812) |
+| [`disk_unit`](DualPrimal.lean#L27873) | — |
+| [`disk_duality`](DualPrimal.lean#L27878) | [`disk_unit`](DualPrimal.lean#L27873) |
+| [`axis_energy_smul`](DualPrimal.lean#L27895) | — |
+| [`disk_lift`](DualPrimal.lean#L27901) | [`axis_energy_coordinates`](DualPrimal.lean#L24374) · [`disk_unit`](DualPrimal.lean#L27873) · [`axis_energy_smul`](DualPrimal.lean#L27895) |
+| [`disk_metric`](DualPrimal.lean#L27921) | [`axis_energy_coordinates`](DualPrimal.lean#L24374) · [`cap_read_eval`](DualPrimal.lean#L25527) · [`cap_extend`](DualPrimal.lean#L25720) · [`disk_duality`](DualPrimal.lean#L27878) · [`disk_lift`](DualPrimal.lean#L27901) |
+| [`disk_positive_inputs`](DualPrimal.lean#L28257) | — |
+| [`disk_positive_normals`](DualPrimal.lean#L28260) | — |
+| [`disk_positive_kernel`](DualPrimal.lean#L28263) | — |
+| [`disk_negative_inputs`](DualPrimal.lean#L28334) | — |
+| [`disk_negative_normals`](DualPrimal.lean#L28337) | — |
+| [`disk_negative_kernel`](DualPrimal.lean#L28340) | — |
+| [`disk_closed_step`](DualPrimal.lean#L28351) | [`disk_project`](DualPrimal.lean#L27786) · [`disk_contact`](DualPrimal.lean#L27831) · [`disk_metric`](DualPrimal.lean#L27921) · [`disk_positive_inputs`](DualPrimal.lean#L28257) · [`disk_positive_normals`](DualPrimal.lean#L28260) · [`disk_positive_kernel`](DualPrimal.lean#L28263) · [`disk_negative_inputs`](DualPrimal.lean#L28334) · [`disk_negative_normals`](DualPrimal.lean#L28337) · [`disk_negative_kernel`](DualPrimal.lean#L28340) |
+| [`metric_weight_upper`](DualPrimal.lean#L28373) | [`axis_rate_axis`](DualPrimal.lean#L23820) · [`axis_rate_floor`](DualPrimal.lean#L23824) · [`metric_weight_iff`](DualPrimal.lean#L27192) · [`disk_closed_step`](DualPrimal.lean#L28351) |
+| [`metric_weight_bracket`](DualPrimal.lean#L28383) | [`metric_weight_lower`](DualPrimal.lean#L27556) · [`metric_weight_upper`](DualPrimal.lean#L28373) |
+| [`axis_price_strict`](DualPrimal.lean#L28401) | [`axis_tail_nonneg`](DualPrimal.lean#L23836) · [`axis_cost_split`](DualPrimal.lean#L23841) · [`critical_weight_least`](DualPrimal.lean#L23948) · [`critical_weight_witness`](DualPrimal.lean#L24071) |
+| [`axis_price_approx`](DualPrimal.lean#L28421) | [`axis_tail_nonneg`](DualPrimal.lean#L23836) · [`axis_cost_split`](DualPrimal.lean#L23841) · [`axis_excursion_prices`](DualPrimal.lean#L23879) · [`axis_price_minimum`](DualPrimal.lean#L23884) · [`axis_test_iff_weight`](DualPrimal.lean#L23916) · [`axis_price_strict`](DualPrimal.lean#L28401) |
+| [`axis_price_mono`](DualPrimal.lean#L28443) | [`axis_rate_axis`](DualPrimal.lean#L23820) |
+| [`metric_floor`](DualPrimal.lean#L28457) | [`metric_samples_bounded`](DualPrimal.lean#L27182) |
+| [`weight_perturbation`](DualPrimal.lean#L28464) | [`axis_test_iff_weight`](DualPrimal.lean#L23916) · [`critical_weight_least`](DualPrimal.lean#L23948) · [`metric_weight_iff`](DualPrimal.lean#L27192) · [`axis_price_mono`](DualPrimal.lean#L28443) · [`metric_floor`](DualPrimal.lean#L28457) |
+| [`metric_weight_scale`](DualPrimal.lean#L28479) | [`metric_weight_iff`](DualPrimal.lean#L27192) · [`metric_floor`](DualPrimal.lean#L28457) |
+| [`scaled_bracket`](DualPrimal.lean#L28512) | — |
+| [`profile_brackets`](DualPrimal.lean#L28518) | [`critical_weight_scale`](DualPrimal.lean#L24794) · [`critical_weight_bracket`](DualPrimal.lean#L26486) · [`metric_weight_bracket`](DualPrimal.lean#L28383) · [`metric_weight_scale`](DualPrimal.lean#L28479) · [`scaled_bracket`](DualPrimal.lean#L28512) |
+| [`profile_gap`](DualPrimal.lean#L28540) | [`profile_brackets`](DualPrimal.lean#L28518) |
+| [`profile_floor`](DualPrimal.lean#L28552) | [`critical_weight_least`](DualPrimal.lean#L23948) · [`metric_floor`](DualPrimal.lean#L28457) · [`profile_brackets`](DualPrimal.lean#L28518) |
+| [`metric_weight_profile`](DualPrimal.lean#L28567) | [`critical_weight_profile`](DualPrimal.lean#L24815) · [`critical_le_metric`](DualPrimal.lean#L27213) · [`metric_cubic_bound`](DualPrimal.lean#L27220) · [`metric_weight_scale`](DualPrimal.lean#L28479) |
+| [`metric_weight_ratio`](DualPrimal.lean#L28603) | [`critical_weight_profile`](DualPrimal.lean#L24815) · [`metric_weight_profile`](DualPrimal.lean#L28567) |
+| [`budget_action`](DualPrimal.lean#L28627) | — |
+| [`budget_add`](DualPrimal.lean#L28642) | — |
+| [`budget_patch_eval`](DualPrimal.lean#L28673) | — |
+| [`budget_patch_work`](DualPrimal.lean#L28678) | [`axis_probe_apply`](DualPrimal.lean#L23358) |
+| [`budget_patch_square`](DualPrimal.lean#L28684) | — |
+| [`budget_radius_pos`](DualPrimal.lean#L28728) | — |
+| [`budget_transient_gt`](DualPrimal.lean#L28733) | — |
+| [`budget_patch_cost`](DualPrimal.lean#L28738) | [`budget_action`](DualPrimal.lean#L28627) · [`budget_patch_square`](DualPrimal.lean#L28684) |
+| [`budget_patch_admits`](DualPrimal.lean#L28755) | [`budget_add`](DualPrimal.lean#L28642) · [`budget_patch_work`](DualPrimal.lean#L28678) · [`budget_radius_pos`](DualPrimal.lean#L28728) · [`budget_patch_cost`](DualPrimal.lean#L28738) |
+| [`budget_correct`](DualPrimal.lean#L28776) | [`axis_normal_form`](DualPrimal.lean#L23534) · [`budget_patch_eval`](DualPrimal.lean#L28673) · [`budget_patch_admits`](DualPrimal.lean#L28755) |
+| [`budget_step_eq`](DualPrimal.lean#L28789) | [`axis_step_eq`](DualPrimal.lean#L23271) · [`axis_step_solve`](DualPrimal.lean#L23276) |
+| [`budget_decay_of_bound`](DualPrimal.lean#L28806) | [`axis_word_of_trajectory`](DualPrimal.lean#L23296) |
+| [`budget_bound_of_decay`](DualPrimal.lean#L28815) | [`axis_trajectory_of_word`](DualPrimal.lean#L23310) |
+| [`budget_unit_bound`](DualPrimal.lean#L28827) | [`axis_step_eq`](DualPrimal.lean#L23271) · [`budget_action`](DualPrimal.lean#L28627) |
+| [`budget_rate_bounds`](DualPrimal.lean#L28846) | [`budget_radius_pos`](DualPrimal.lean#L28728) |
+| [`budget_rate_eq`](DualPrimal.lean#L28854) | [`budget_radius_pos`](DualPrimal.lean#L28728) |
+| [`budget_mix`](DualPrimal.lean#L28878) | [`axis_append`](DualPrimal.lean#L23281) · [`axis_admits_append`](DualPrimal.lean#L23288) |
+| [`budget_interpolate`](DualPrimal.lean#L28901) | [`budget_mix`](DualPrimal.lean#L28878) |
+| [`budget_shrink`](DualPrimal.lean#L28911) | [`budget_radius_pos`](DualPrimal.lean#L28728) · [`budget_correct`](DualPrimal.lean#L28776) · [`budget_step_eq`](DualPrimal.lean#L28789) · [`budget_rate_eq`](DualPrimal.lean#L28854) · [`budget_interpolate`](DualPrimal.lean#L28901) |
+| [`budget_radial`](DualPrimal.lean#L28930) | [`axis_step_eq`](DualPrimal.lean#L23271) · [`axis_step_solve`](DualPrimal.lean#L23276) · [`budget_interpolate`](DualPrimal.lean#L28901) |
+| [`budget_open`](DualPrimal.lean#L28966) | [`budget_decay_of_bound`](DualPrimal.lean#L28806) · [`budget_bound_of_decay`](DualPrimal.lean#L28815) · [`budget_radial`](DualPrimal.lean#L28930) |
+| [`budget_decay_mono`](DualPrimal.lean#L28987) | [`budget_decay_of_bound`](DualPrimal.lean#L28806) · [`budget_bound_of_decay`](DualPrimal.lean#L28815) |
+| [`budget_probe`](DualPrimal.lean#L29006) | [`axis_probe_apply`](DualPrimal.lean#L23358) · [`axis_probe_work`](DualPrimal.lean#L23494) · [`axis_normal_form`](DualPrimal.lean#L23534) · [`budget_transient_gt`](DualPrimal.lean#L28733) |
+| [`budget_trial_fails`](DualPrimal.lean#L29048) | [`reset_alternative`](DualPrimal.lean#L23381) · [`reset_long`](DualPrimal.lean#L23393) · [`reset_nondecay`](DualPrimal.lean#L23416) · [`budget_flip_fails`](DualPrimal.lean#L23430) · [`budget_transient_gt`](DualPrimal.lean#L28733) · [`budget_probe`](DualPrimal.lean#L29006) |
+| [`budget_limit_bounds`](DualPrimal.lean#L29066) | — |
+| [`budget_bound_mono`](DualPrimal.lean#L29077) | — |
+| [`budget_first`](DualPrimal.lean#L29082) | [`budget_decay_of_bound`](DualPrimal.lean#L28806) · [`budget_unit_bound`](DualPrimal.lean#L28827) |
+| [`budget_open_bound`](DualPrimal.lean#L29089) | [`axis_normal_form`](DualPrimal.lean#L23534) · [`budget_transient_gt`](DualPrimal.lean#L28733) · [`budget_unit_bound`](DualPrimal.lean#L28827) |
+| [`budget_endpoint_bound`](DualPrimal.lean#L29120) | [`axis_product_continuous`](DualPrimal.lean#L24016) · [`budget_scaled`](DualPrimal.lean#L24028) · [`budget_limit_bounds`](DualPrimal.lean#L29066) · [`budget_open_bound`](DualPrimal.lean#L29089) |
+| [`budget_limit_rate`](DualPrimal.lean#L29140) | [`budget_shrink`](DualPrimal.lean#L28911) · [`budget_limit_bounds`](DualPrimal.lean#L29066) · [`budget_endpoint_bound`](DualPrimal.lean#L29120) |
+| [`budget_limit_iff`](DualPrimal.lean#L29147) | [`budget_transient_gt`](DualPrimal.lean#L28733) · [`budget_decay_of_bound`](DualPrimal.lean#L28806) · [`budget_rate_bounds`](DualPrimal.lean#L28846) · [`budget_open`](DualPrimal.lean#L28966) · [`budget_decay_mono`](DualPrimal.lean#L28987) · [`budget_trial_fails`](DualPrimal.lean#L29048) · [`budget_limit_bounds`](DualPrimal.lean#L29066) · [`budget_limit_rate`](DualPrimal.lean#L29140) |
+| [`budget_limit_strict`](DualPrimal.lean#L29171) | [`budget_first`](DualPrimal.lean#L29082) · [`budget_limit_iff`](DualPrimal.lean#L29147) |
+| [`budget_limit_intrinsic`](DualPrimal.lean#L29178) | [`budget_limit_bounds`](DualPrimal.lean#L29066) · [`budget_limit_iff`](DualPrimal.lean#L29147) |
+| [`budget_window_bounds`](DualPrimal.lean#L29212) | — |
+| [`budget_window_below`](DualPrimal.lean#L29221) | — |
+| [`budget_split`](DualPrimal.lean#L29232) | — |
+| [`budget_blocks`](DualPrimal.lean#L29237) | [`axis_append`](DualPrimal.lean#L23281) · [`axis_admits_append`](DualPrimal.lean#L23288) · [`budget_unit_bound`](DualPrimal.lean#L28827) · [`budget_window_below`](DualPrimal.lean#L29221) · [`budget_split`](DualPrimal.lean#L29232) |
+| [`budget_window_lower`](DualPrimal.lean#L29267) | [`budget_decay_of_bound`](DualPrimal.lean#L28806) · [`budget_rate_bounds`](DualPrimal.lean#L28846) · [`budget_shrink`](DualPrimal.lean#L28911) · [`budget_limit_bounds`](DualPrimal.lean#L29066) · [`budget_limit_iff`](DualPrimal.lean#L29147) · [`budget_window_bounds`](DualPrimal.lean#L29212) · [`budget_blocks`](DualPrimal.lean#L29237) |
+| [`budget_slope_pos`](DualPrimal.lean#L29292) | [`budget_radius_pos`](DualPrimal.lean#L28728) |
+| [`budget_rate_gap`](DualPrimal.lean#L29297) | [`budget_radius_pos`](DualPrimal.lean#L28728) |
+| [`budget_log`](DualPrimal.lean#L29321) | — |
+| [`budget_window_upper`](DualPrimal.lean#L29332) | [`budget_transient_gt`](DualPrimal.lean#L28733) · [`budget_rate_bounds`](DualPrimal.lean#L28846) · [`budget_limit_bounds`](DualPrimal.lean#L29066) · [`budget_limit_rate`](DualPrimal.lean#L29140) · [`budget_slope_pos`](DualPrimal.lean#L29292) · [`budget_rate_gap`](DualPrimal.lean#L29297) · [`budget_log`](DualPrimal.lean#L29321) |
+| [`budget_window_enclosure`](DualPrimal.lean#L29367) | [`budget_limit_bounds`](DualPrimal.lean#L29066) · [`budget_window_lower`](DualPrimal.lean#L29267) · [`budget_window_upper`](DualPrimal.lean#L29332) |
+| [`budget_window_limit`](DualPrimal.lean#L29387) | [`budget_window_lower`](DualPrimal.lean#L29267) · [`budget_window_upper`](DualPrimal.lean#L29332) |
+| [`budget_window_multiple`](DualPrimal.lean#L29402) | [`axis_append`](DualPrimal.lean#L23281) · [`axis_admits_append`](DualPrimal.lean#L23288) · [`budget_window_bounds`](DualPrimal.lean#L29212) · [`budget_window_below`](DualPrimal.lean#L29221) · [`budget_split`](DualPrimal.lean#L29232) |
+| [`budget_plateau`](DualPrimal.lean#L29442) | [`axis_rate_axis`](DualPrimal.lean#L23820) · [`axis_rate_floor`](DualPrimal.lean#L23824) · [`critical_weight_iff`](DualPrimal.lean#L23940) · [`budget_limit_bounds`](DualPrimal.lean#L29066) · [`budget_limit_iff`](DualPrimal.lean#L29147) |
+| [`budget_cost_compare`](DualPrimal.lean#L29465) | — |
+| [`budget_limit_compare`](DualPrimal.lean#L29478) | [`budget_limit_bounds`](DualPrimal.lean#L29066) · [`budget_cost_compare`](DualPrimal.lean#L29465) |
