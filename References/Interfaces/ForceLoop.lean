@@ -29566,6 +29566,237 @@ end Condensed.Patch
 
 end ReactionQuadratic
 
+/-! ## Comparing independently fitted interface maps -/
+namespace CompareModels
+open ProbePoint
+
+variable {a b x y : E} {r p q u v ε : ℝ} {F G : E → E}
+
+/-- Errors are measured from a common reference displacement. -/
+def AlwaysBetter (a b : E) (r p q : ℝ) : Prop :=
+  ∀ (F G : E → E) (x y : E), Law F r p → Law G r q →
+    Fiber F r a x → Fiber G r b y → ‖y‖ < ‖x‖
+
+def Returned (F : E → E) (r : ℝ) (a : E) (u : ℝ) (x : E) : Prop :=
+  ‖x‖ ≤ r ∧ ‖a-(x-F x)‖ ≤ u
+
+def BetterAtStop (a b : E) (r p q u v : ℝ) : Prop :=
+  ∀ (F G : E → E) (x y : E), Law F r p → Law G r q →
+    Returned F r a u x → Returned G r b v y → ‖y‖ < ‖x‖
+
+omit [InnerProductSpace ℝ E] in
+theorem unique_root [CompleteSpace E] (hf : Law F r p) (hr : 0 ≤ r)
+    (hp : 0 ≤ p) (ht : p < 1) (ha : ‖a‖ ≤ (1-p)*r) :
+    ∃! x, Fiber F r a x := by
+  obtain ⟨z,hz⟩ := fiber_exists hf hr hp ht ha
+  exact ⟨z,hz,fun _ h => ProbePoint.inject hf ht h hz⟩
+
+theorem derivative_law (hz : F 0 = 0) {J : E → E →L[ℝ] E}
+    (hd : ∀ x ∈ Metric.closedBall (0 : E) r, HasFDerivAt F (J x) x)
+    (hb : ∀ x ∈ Metric.closedBall (0 : E) r, ‖J x‖ ≤ p) : Law F r p := by
+  refine ⟨hz,fun w z hw hz' => ?_⟩
+  exact (convex_closedBall (0 : E) r).norm_image_sub_le_of_norm_hasFDerivWithin_le
+    (fun x hx => (hd x hx).hasFDerivWithinAt) hb
+    (by simpa [Metric.mem_closedBall] using hz') (by simpa [Metric.mem_closedBall] using hw)
+
+omit [InnerProductSpace ℝ E] in
+theorem stop_interval (hp : 0 ≤ p) (ht : p < 1) (hf : Law F r p)
+    (hx : Returned F r a u x) :
+    max (‖a‖-u) 0 / (1+p) ≤ ‖x‖ ∧ ‖x‖ ≤ min r ((‖a‖+u)/(1-p)) := by
+  obtain ⟨lo,hi⟩ := height_norm hf (show Fiber F r (x-F x) x from ⟨hx.1,rfl⟩)
+  have h := hx.2
+  have h' := h
+  rw [norm_sub_rev] at h'
+  refine ⟨(div_le_iff₀ (by linarith : 0 < 1+p)).mpr (max_le ?_ (by positivity)),
+    le_min hx.1 ((le_div_iff₀ (sub_pos.mpr ht)).mpr ?_)⟩
+  · linarith only [hi,h,norm_sub_norm_le a (x-F x)]
+  · linarith only [lo,h',norm_sub_norm_le (x-F x) a]
+
+omit [InnerProductSpace ℝ E] in
+theorem finite_stop (hp : 0 ≤ p) (hq : q < 1) (hf : Law F r p) (hg : Law G r q)
+    (hx : ‖x‖ ≤ r) (hy : ‖y‖ ≤ r)
+    (hx' : ‖a-(x-F x)‖ ≤ u) (hy' : ‖b-(y-G y)‖ ≤ v)
+    (h : (1+p)*(‖b‖+v) < (1-q)*(‖a‖-u)) : ‖y‖ < ‖x‖ := by
+  have lx := (height_norm hf (show Fiber F r (x-F x) x from ⟨hx,rfl⟩)).2
+  have ly := (height_norm hg (show Fiber G r (y-G y) y from ⟨hy,rfl⟩)).1
+  have ax : ‖a‖-u ≤ (1+p)*‖x‖ := by
+    linarith only [lx,hx',norm_sub_norm_le a (x-F x)]
+  have by' : (1-q)*‖y‖ ≤ ‖b‖+v := by
+    rw [norm_sub_rev] at hy'
+    linarith only [ly,hy',norm_sub_norm_le (y-G y) b]
+  have ep : 0 < 1+p := by linarith
+  have eq : 0 < 1-q := sub_pos.mpr hq
+  by_contra! hs
+  have ge : (1-q)*(‖a‖-u) ≤ (1+p)*(‖b‖+v) := calc
+    _ ≤ (1-q)*((1+p)*‖x‖) := mul_le_mul_of_nonneg_left ax eq.le
+    _ = (1+p)*((1-q)*‖x‖) := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left
+      ((mul_le_mul_of_nonneg_left hs eq.le).trans by') ep.le
+  exact (not_lt_of_ge ge) h
+
+theorem strict_iff (a b : E) (hp : 0 ≤ p) (hp' : p < 1) (hq : 0 ≤ q) (hq' : q < 1)
+    (ha : ‖a‖ ≤ (1-p)*r) (hb : ‖b‖ ≤ (1-q)*r) :
+    AlwaysBetter a b r p q ↔ (1+p)*‖b‖ < (1-q)*‖a‖ := by
+  have ep : 0 < 1+p := by linarith
+  have eq : 0 < 1-q := sub_pos.mpr hq'
+  constructor
+  · intro h
+    have hr := nonneg_of_mul_nonneg_right ((norm_nonneg _).trans ha) (sub_pos.mpr hp')
+    have hneg : |-p| ≤ p := by rw [abs_neg, abs_of_nonneg hp]
+    have hpos : |q| ≤ q := (abs_of_nonneg hq).le
+    have ha' : ‖a‖ ≤ (1-(-p))*r :=
+      ha.trans (mul_le_mul_of_nonneg_right (by linarith) hr)
+    obtain ⟨x,hx,ex⟩ := radial_hit hneg hp' ha'
+    obtain ⟨y,hy,ey⟩ := radial_hit hpos hq' hb
+    have hxy := h _ _ x y (radial hneg _) (radial hpos _) hx hy
+    rw [← ex, ← ey, sub_neg_eq_add]
+    calc
+      _ < (1+p)*((1-q)*‖x‖) := mul_lt_mul_of_pos_left (mul_lt_mul_of_pos_left hxy eq) ep
+      _ = _ := by ring
+  · intro h F G x y hf hg hx hy
+    exact finite_stop (a:=a) (b:=b) (u:=0) (v:=0) hp hq' hf hg hx.1 hy.1
+      (by simp [hx.2]) (by simp [hy.2]) (by simpa using h)
+
+/-- A unit ray through the offset, including a free choice at the origin. -/
+theorem offset_ray [Nontrivial E] (a : E) : ∃ z : E, ‖z‖ = 1 ∧ a = ‖a‖ • z := by
+  have unit : ∀ w : E, w ≠ 0 → ‖‖w‖⁻¹ • w‖ = 1 := by
+    intro w hw
+    rw [norm_smul_of_nonneg (by positivity),inv_mul_cancel₀ (norm_ne_zero_iff.mpr hw)]
+  by_cases h : a = 0
+  · obtain ⟨w,hw⟩ := exists_ne (0 : E)
+    exact ⟨_,unit w hw,by simp [h]⟩
+  exact ⟨_,unit a h,(smul_inv_smul₀ (norm_ne_zero_iff.mpr h) a).symm⟩
+
+theorem ray_return [Nontrivial E] (a : E) {s t : ℝ}
+    (hs : 0 ≤ s) (hr : s ≤ r) (ht : |t| ≤ p)
+    (hl : ‖a‖-u ≤ (1-t)*s) (hu : (1-t)*s ≤ ‖a‖+u) :
+    ∃ F : E → E, Law F r p ∧ ∃ x, Returned F r a u x ∧ ‖x‖ = s := by
+  obtain ⟨z,hz,ha⟩ := offset_ray a
+  have eq : ‖s • z‖ = s := by rw [norm_smul_of_nonneg hs,hz,mul_one]
+  refine ⟨_,radial ht r,s • z,⟨eq.le.trans hr,?_⟩,eq⟩
+  change ‖a-(s • z-t • (s • z))‖ ≤ u
+  conv_lhs => enter [1,1]; rw [ha]
+  rw [smul_smul,← sub_smul,← sub_smul,norm_smul,Real.norm_eq_abs,hz,mul_one]
+  exact abs_le.mpr ⟨by linarith only [hu],by linarith only [hl]⟩
+
+theorem stop_min [Nontrivial E] (hp : 0 ≤ p) (hr : 0 ≤ r)
+    (ha : ‖a‖ ≤ (1-p)*r) (hu : 0 ≤ u) :
+    ∃ F : E → E, Law F r p ∧ ∃ x, Returned F r a u x ∧
+      ‖x‖ = max (‖a‖-u) 0 / (1+p) := by
+  have hd : 0 < 1+p := by linarith
+  have he : (1- -p)*(max (‖a‖-u) 0 / (1+p)) = max (‖a‖-u) 0 := by
+    rw [sub_neg_eq_add,mul_div_cancel₀ _ hd.ne']
+  refine ray_return a (by positivity) ((div_le_iff₀ hd).mpr ?_)
+    (show |-p| ≤ p by rw [abs_neg,abs_of_nonneg hp]) ?_ ?_
+  · exact max_le (by nlinarith) (by positivity)
+  · rw [he]; exact le_max_left _ _
+  · rw [he]; exact max_le (by linarith) (by positivity)
+
+theorem stop_max [Nontrivial E] (hq : 0 ≤ q) (ht : q < 1)
+    (hb : ‖b‖ ≤ (1-q)*r) (hv : 0 ≤ v) :
+    ∃ G : E → E, Law G r q ∧ ∃ y, Returned G r b v y ∧
+      ‖y‖ = min r ((‖b‖+v)/(1-q)) := by
+  have hd := sub_pos.mpr ht
+  have hr := nonneg_of_mul_nonneg_right ((norm_nonneg _).trans hb) hd
+  refine ray_return b (le_min hr (by positivity)) (min_le_left _ _)
+    (abs_of_nonneg hq).le ?_ ?_
+  · rw [mul_comm,← div_le_iff₀ hd]
+    exact le_min ((div_le_iff₀ hd).mpr (by linarith))
+      (div_le_div_of_nonneg_right (by linarith) hd.le)
+  · rw [mul_comm,← le_div_iff₀ hd]
+    exact min_le_right _ _
+
+theorem finite_iff [Nontrivial E] (hp : 0 ≤ p) (hp' : p < 1) (hq : 0 ≤ q) (hq' : q < 1)
+    (ha : ‖a‖ ≤ (1-p)*r) (hb : ‖b‖ ≤ (1-q)*r) (hu : 0 ≤ u) (hv : 0 ≤ v) :
+    BetterAtStop a b r p q u v ↔ (1+p)*(‖b‖+v) < (1-q)*(‖a‖-u) := by
+  have hr := nonneg_of_mul_nonneg_right ((norm_nonneg _).trans ha) (sub_pos.mpr hp')
+  have hd : 0 < 1+p := by linarith
+  constructor
+  · intro h
+    obtain ⟨F,hf,x,hx,ex⟩ := stop_min hp hr ha hu
+    obtain ⟨G,hg,y,hy,ey⟩ := stop_max hq hq' hb hv
+    have hxy := h F G x y hf hg hx hy
+    have hx' := hx.1
+    rw [ey,ex] at hxy
+    rw [ex] at hx'
+    have hs := (min_lt_iff.mp hxy).resolve_left (not_lt.mpr hx')
+    have hpos := (lt_div_iff₀ hd).mp hs
+    have hh := (lt_max_iff.mp hpos).resolve_right (not_lt.mpr (by positivity))
+    rw [div_mul_eq_mul_div,div_lt_iff₀ (sub_pos.mpr hq')] at hh
+    linarith only [hh]
+  · intro h F G x y hf hg hx hy
+    exact finite_stop hp hq' hf hg hx.1 hy.1 hx.2 hy.2 h
+
+theorem slope_iff (hp : 0 ≤ p) (hp' : p < 1) (hq : 0 ≤ q) (hq' : q < 1)
+    (ha : ‖a‖ ≤ (1-p)*r) (hb : ‖b‖ ≤ (1-q)*r) :
+    AlwaysBetter a b r p q ↔ 0 < ‖a‖ ∧ q < 1 - (1+p)*‖b‖/‖a‖ := by
+  rw [strict_iff a b hp hp' hq hq' ha hb]
+  constructor
+  · intro h
+    have hn : 0 < ‖a‖ := pos_of_mul_pos_right (lt_of_le_of_lt (by positivity) h)
+      (sub_pos.mpr hq').le
+    have hl := (div_lt_iff₀ hn).mpr h
+    exact ⟨hn,by linarith only [hl]⟩
+  · rintro ⟨hn,hl⟩
+    exact (div_lt_iff₀ hn).mp (by linarith only [hl])
+
+theorem no_strict_gain (hp : 0 ≤ p) (hp' : p < 1) (hq : 0 ≤ q) (hq' : q < 1)
+    (ha : ‖a‖ ≤ (1-p)*r) (hb : ‖b‖ ≤ (1-q)*r)
+    (h : ‖a‖ ≤ (1+p)*‖b‖) : ¬ AlwaysBetter a b r p q := by
+  rw [strict_iff a b hp hp' hq hq' ha hb]
+  exact not_lt.mpr ((mul_le_of_le_one_left (norm_nonneg a) (by linarith)).trans h)
+
+theorem offset_iff (hp : 0 ≤ p) (hp' : p < 1) (hq : 0 ≤ q) (hq' : q < 1)
+    (ha : ‖a‖ ≤ (1-p)*r) (hb : ‖b‖ ≤ (1-q)*r) :
+    AlwaysBetter a b r p q ↔ ‖b‖ < (1-q)*‖a‖/(1+p) := by
+  rw [strict_iff a b hp hp' hq hq' ha hb,lt_div_iff₀ (by linarith : 0 < 1+p),mul_comm ‖b‖]
+
+omit [InnerProductSpace ℝ E] in
+theorem worst_iff (hp : p < 1) (hq : q < 1) :
+    ‖b‖/(1-q) < ‖a‖/(1-p) ↔ (1-p)*‖b‖ < (1-q)*‖a‖ := by
+  rw [div_lt_div_iff₀ (sub_pos.mpr hq) (sub_pos.mpr hp),mul_comm ‖b‖,mul_comm ‖a‖]
+
+def Accurate (b : E) (r q v ε : ℝ) : Prop :=
+  ∀ (G : E → E) (y : E), Law G r q → Returned G r b v y → ‖y‖ ≤ ε
+
+theorem budget_iff [Nontrivial E] (hq : 0 ≤ q) (ht : q < 1)
+    (hb : ‖b‖ ≤ (1-q)*r) (hv : 0 ≤ v) :
+    Accurate b r q v ε ↔ r ≤ ε ∨ v ≤ (1-q)*ε-‖b‖ := by
+  have h : Accurate b r q v ε ↔ min r ((‖b‖+v)/(1-q)) ≤ ε := by
+    constructor
+    · intro h
+      obtain ⟨G,hg,y,hy,ey⟩ := stop_max hq ht hb hv
+      exact ey ▸ h G y hg hy
+    · intro hh G y hg hy
+      exact (stop_interval hq ht hg hy).2.trans hh
+  rw [h,min_le_iff,div_le_iff₀ (sub_pos.mpr ht)]
+  exact or_congr_right (by constructor <;> intro z <;> linarith only [z])
+
+theorem admissible_stops [Nontrivial E] (hq : 0 ≤ q) (ht : q < 1)
+    (hb : ‖b‖ ≤ (1-q)*r) (he : ε < r) :
+    {w : ℝ | 0 ≤ w ∧ Accurate b r q w ε} = Set.Icc 0 ((1-q)*ε-‖b‖) := by
+  ext w
+  simp only [Set.mem_ofPred_eq,Set.mem_Icc]
+  exact and_congr_right fun hw => (budget_iff hq ht hb hw).trans (or_iff_right (not_le.mpr he))
+
+theorem feasible_iff [Nontrivial E] (hq : 0 ≤ q) (ht : q < 1)
+    (hb : ‖b‖ ≤ (1-q)*r) (he : ε < r) :
+    (∃ w : ℝ, 0 ≤ w ∧ Accurate b r q w ε) ↔ ‖b‖ ≤ (1-q)*ε := by
+  change Set.Nonempty {w : ℝ | 0 ≤ w ∧ Accurate b r q w ε} ↔ _
+  rw [admissible_stops hq ht hb he,Set.nonempty_Icc,sub_nonneg]
+
+/-- Halving the offset improves the upper envelope, yet increases the actual error. -/
+theorem half_offset :
+    Law (fun x : ℝ => (-1/2 : ℝ) • x) 1 (1/2) ∧
+    Law (fun x : ℝ => (1/2 : ℝ) • x) 1 (1/2) ∧
+    Fiber (fun x : ℝ => (-1/2 : ℝ) • x) 1 (3/100) (1/50) ∧
+    Fiber (fun x : ℝ => (1/2 : ℝ) • x) 1 (3/200) (3/100) ∧
+    (3/200 : ℝ)/(1-1/2) < (3/100)/(1-1/2) ∧ (1/50 : ℝ) < 3/100 := by
+  refine ⟨radial (by norm_num) _,radial (by norm_num) _,?_⟩
+  norm_num [Fiber,Real.norm_eq_abs,smul_eq_mul]
+
+end CompareModels
+
 end ForceLoop
 
 open Lean Elab Command
@@ -31395,3 +31626,21 @@ run_cmd do
 #print axioms ForceLoop.Condensed.Patch.free_remainder
 #print axioms ForceLoop.Condensed.Patch.tangent_quadratic
 #print axioms ForceLoop.Condensed.Patch.mixed_estimate
+#print axioms ForceLoop.CompareModels.unique_root
+#print axioms ForceLoop.CompareModels.derivative_law
+#print axioms ForceLoop.CompareModels.stop_interval
+#print axioms ForceLoop.CompareModels.finite_stop
+#print axioms ForceLoop.CompareModels.strict_iff
+#print axioms ForceLoop.CompareModels.offset_ray
+#print axioms ForceLoop.CompareModels.ray_return
+#print axioms ForceLoop.CompareModels.stop_min
+#print axioms ForceLoop.CompareModels.stop_max
+#print axioms ForceLoop.CompareModels.finite_iff
+#print axioms ForceLoop.CompareModels.slope_iff
+#print axioms ForceLoop.CompareModels.no_strict_gain
+#print axioms ForceLoop.CompareModels.offset_iff
+#print axioms ForceLoop.CompareModels.worst_iff
+#print axioms ForceLoop.CompareModels.budget_iff
+#print axioms ForceLoop.CompareModels.admissible_stops
+#print axioms ForceLoop.CompareModels.feasible_iff
+#print axioms ForceLoop.CompareModels.half_offset

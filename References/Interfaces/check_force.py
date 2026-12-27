@@ -29,7 +29,7 @@ def theorem_lines(code):
 def inventory(code, graph):
     named = dict(theorem_lines(code))
     records = {r["declaration"]: r for r in csv.DictReader(io.StringIO(graph))}
-    assert len(named) == 1803 and named.keys() <= records.keys()
+    assert len(named) == 1821 and named.keys() <= records.keys()
     edges = {k: set(records[k]["body_inputs"].split()) & named.keys() for k in named}
     for target, required in {
         "three_force_limits": ("budgets", "uniform_budget"),
@@ -271,7 +271,22 @@ def inventory(code, graph):
         "Condensed.unique_output": ("Condensed.estimator_cost","Condensed.reaction"),
         "Condensed.Patch.tangent_quadratic": ("Condensed.Patch.tangent_estimate","Condensed.Patch.free_remainder"),
         "Condensed.Patch.transfer_norm": ("Condensed.Patch.node_injective","Condensed.reaction","Condensed.project"),
-        "Condensed.Patch.free_jet_band": ("Condensed.Patch.jacobian_band","Condensed.Patch.projected_norm"),    }.items():
+        "Condensed.Patch.free_jet_band": ("Condensed.Patch.jacobian_band","Condensed.Patch.projected_norm"),
+        "CompareModels.unique_root": ("ProbePoint.fiber_exists", "ProbePoint.inject"),
+        "CompareModels.strict_iff": ("ProbePoint.radial_hit", "CompareModels.finite_stop"),
+        "CompareModels.stop_interval": ("ProbePoint.height_norm",),
+        "CompareModels.ray_return": ("CompareModels.offset_ray", "ProbePoint.radial"),
+        "CompareModels.finite_iff": ("CompareModels.stop_min", "CompareModels.stop_max", "CompareModels.finite_stop"),
+        "CompareModels.stop_min": ("CompareModels.ray_return",),
+        "CompareModels.stop_max": ("CompareModels.ray_return",),
+        "CompareModels.budget_iff": ("CompareModels.stop_interval", "CompareModels.stop_max"),
+        "CompareModels.admissible_stops": ("CompareModels.budget_iff",),
+        "CompareModels.feasible_iff": ("CompareModels.admissible_stops",),
+        "CompareModels.slope_iff": ("CompareModels.strict_iff",),
+        "CompareModels.no_strict_gain": ("CompareModels.strict_iff",),
+        "CompareModels.offset_iff": ("CompareModels.strict_iff",),
+        "CompareModels.half_offset": ("ProbePoint.radial",),
+    }.items():
         assert {"ForceLoop."+r for r in required} <= edges["ForceLoop."+target], target
     order = list(TopologicalSorter(edges).static_order())
     assert len(order) == len(named)

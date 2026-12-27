@@ -3884,3 +3884,26 @@ Each row links to its Lean statement. Inputs are direct uses of other named theo
 | [`Condensed.Patch.free_remainder`](ForceLoop.lean#L29520) | [`Condensed.total_square`](ForceLoop.lean#L21159) · [`Condensed.Patch.projected_norm`](ForceLoop.lean#L22041) · [`Condensed.total_pos`](ForceLoop.lean#L22318) · [`Condensed.Patch.free_distance`](ForceLoop.lean#L26541) · [`Condensed.Patch.remainder_cells`](ForceLoop.lean#L29477) · [`Condensed.Patch.scaled_cell`](ForceLoop.lean#L29491) |
 | [`Condensed.Patch.tangent_quadratic`](ForceLoop.lean#L29539) | [`Condensed.Patch.tangent_estimate`](ForceLoop.lean#L29456) · [`Condensed.Patch.free_remainder`](ForceLoop.lean#L29520) |
 | [`Condensed.Patch.mixed_estimate`](ForceLoop.lean#L29550) | — |
+
+## Comparing independently fitted interface maps
+
+| Lean theorem | Direct inputs |
+|---|---|
+| [`CompareModels.unique_root`](ForceLoop.lean#L29588) | [`ProbePoint.inject`](ForceLoop.lean#L25018) · [`ProbePoint.fiber_exists`](ForceLoop.lean#L25027) |
+| [`CompareModels.derivative_law`](ForceLoop.lean#L29594) | — |
+| [`CompareModels.stop_interval`](ForceLoop.lean#L29603) | [`ProbePoint.height_norm`](ForceLoop.lean#L25571) |
+| [`CompareModels.finite_stop`](ForceLoop.lean#L29616) | [`ProbePoint.height_norm`](ForceLoop.lean#L25571) |
+| [`CompareModels.strict_iff`](ForceLoop.lean#L29637) | [`ProbePoint.radial`](ForceLoop.lean#L25579) · [`ProbePoint.radial_hit`](ForceLoop.lean#L25584) · [`CompareModels.finite_stop`](ForceLoop.lean#L29616) |
+| [`CompareModels.offset_ray`](ForceLoop.lean#L29661) | — |
+| [`CompareModels.ray_return`](ForceLoop.lean#L29670) | [`ProbePoint.radial`](ForceLoop.lean#L25579) · [`CompareModels.offset_ray`](ForceLoop.lean#L29661) |
+| [`CompareModels.stop_min`](ForceLoop.lean#L29682) | [`CompareModels.ray_return`](ForceLoop.lean#L29670) |
+| [`CompareModels.stop_max`](ForceLoop.lean#L29695) | [`CompareModels.ray_return`](ForceLoop.lean#L29670) |
+| [`CompareModels.finite_iff`](ForceLoop.lean#L29709) | [`CompareModels.finite_stop`](ForceLoop.lean#L29616) · [`CompareModels.stop_min`](ForceLoop.lean#L29682) · [`CompareModels.stop_max`](ForceLoop.lean#L29695) |
+| [`CompareModels.slope_iff`](ForceLoop.lean#L29730) | [`CompareModels.strict_iff`](ForceLoop.lean#L29637) |
+| [`CompareModels.no_strict_gain`](ForceLoop.lean#L29743) | [`CompareModels.strict_iff`](ForceLoop.lean#L29637) |
+| [`CompareModels.offset_iff`](ForceLoop.lean#L29749) | [`CompareModels.strict_iff`](ForceLoop.lean#L29637) |
+| [`CompareModels.worst_iff`](ForceLoop.lean#L29755) | — |
+| [`CompareModels.budget_iff`](ForceLoop.lean#L29762) | [`CompareModels.stop_interval`](ForceLoop.lean#L29603) · [`CompareModels.stop_max`](ForceLoop.lean#L29695) |
+| [`CompareModels.admissible_stops`](ForceLoop.lean#L29775) | [`CompareModels.budget_iff`](ForceLoop.lean#L29762) |
+| [`CompareModels.feasible_iff`](ForceLoop.lean#L29782) | [`CompareModels.admissible_stops`](ForceLoop.lean#L29775) |
+| [`CompareModels.half_offset`](ForceLoop.lean#L29789) | [`ProbePoint.radial`](ForceLoop.lean#L25579) |
