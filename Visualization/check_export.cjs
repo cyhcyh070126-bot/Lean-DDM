@@ -19,7 +19,7 @@ const {pathToFileURL} = require('node:url');
         const doc = new DOMParser().parseFromString(svg,'image/svg+xml');
         must(!doc.querySelector('parsererror,script,image,foreignObject'),'SVG format');
         const target = document.createElement('canvas');
-        target.width=1080; target.height=small?1340:864;
+        target.width=1080; target.height=small?1980:864;
         const labels = [...doc.querySelectorAll('text')];
         const paths = [...doc.querySelectorAll('path')];
         const entries = [...paths,...labels].map(node => {

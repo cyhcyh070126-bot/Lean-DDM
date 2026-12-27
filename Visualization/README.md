@@ -55,6 +55,8 @@ From the repository root, run `python Visualization/check_sources.py` to [check 
 
 ## Theory labels
 
+At widths up to 680 pixels the graph uses a taller 1080 × 1980 canvas. The 31 labels occupy two columns. At a displayed width of 324 pixels the type is 12.9 pixels high and the minimum distance between adjacent label centers is 34.8 pixels. The static view uses the same layout.
+
 The [static graph](../docs/figures/proof-graph.png) and [vector PDF](../docs/figures/proof-graph.pdf) show all 31 labels on one drawing. Each column below follows one side of the graph from top to bottom. Select a label to open a theorem in that module. Straight lines connect labels to modules. Curves between modules show dependencies. The two-layout comparison film uses 18 labels across the two views.
 
 | Left labels | Right labels |

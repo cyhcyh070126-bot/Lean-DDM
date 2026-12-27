@@ -12,13 +12,13 @@ const path=require('node:path');
       const check=(ok,msg)=>{if(!ok)throw Error(msg)};
       const cv=document.createElement('canvas'),frames=1200,stats=[];
       for(const small of [false,true]){
-        cv.width=1080;cv.height=small?1340:864;
+        cv.width=1080;cv.height=small?1980:864;
         const ref=single.frame(cv,0,small);
         const front=cv.toDataURL();
         let nearest=Infinity,gap=Infinity,spacing=Infinity,maxStep=0;
         const ys=ref.labels.map(n=>[n.y0]);
         const names=new Map(D.decl.map(([id,m,line,kind])=>[id,{m,line,kind}]));
-        const step=small?75:49;
+        const step=small?116:49;
         for(let i=0;i<=frames;i++){
           const {labels,nodes,elbow,project}=single.frame(cv,i/frames,small,i===frames);
           check(new Set(labels.map(n=>n.i)).size===31,'missing label');
@@ -30,7 +30,7 @@ const path=require('node:path');
               spacing=Math.min(spacing,sep);
               check(sep>=step-1e-6,'overlapping labels')
             }
-            check(n.y0>=(small?58:32)&&n.y0<=cv.height-(small?58:32),'caption clipped');
+            check(n.y0>=(small?83:32)&&n.y0<=cv.height-(small?83:32),'caption clipped');
             maxStep=Math.max(maxStep,Math.abs(ys[k].at(-1)-n.y0));
             ys[k].push(n.y0);
             const anchor=names.get(n.theorem);

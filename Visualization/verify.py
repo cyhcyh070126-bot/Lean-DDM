@@ -22,7 +22,7 @@ def verify():
     print('Graph and source excerpts match the export.', meta['counts'])
     assert [len(history(i)) for i in (16,8)] == [25,13]
     for name, size, count, ms in [('proof-graph.webp', (800,640), 200, 10000),
-                                  ('proof-graph-mobile.webp', (540,670), 200, 10000),
+                                  ('proof-graph-mobile.webp', (540,990), 200, 10000),
                                   ('orbit.gif', (960,480), 200, 10000),
                                   ('orbit.webp', (1120,560), 250, 10000),
                                   ('orbit-mobile.webp', (800,1120), 250, 10000),

@@ -12,7 +12,7 @@ const {chromium}=require('playwright-core');
     for (const mobile of [false,true]){
       const result=await page.evaluate(small=>{
         const cv=document.createElement('canvas');
-        const w=1080,h=small?1340:864,N=28,k=10;
+        const w=1080,h=small?1980:864,N=28,k=10;
         cv.width=w;cv.height=h;
         const scene=Array.from({length:N},(_,i)=>single.frame(cv,i/N,small,false));
         const steps=scene.map(({project})=>point=>{
@@ -74,7 +74,7 @@ const {chromium}=require('playwright-core');
         for(const group of groups(badges,e=>tone(e.c)+Math.round(e.w))){
           dots(group.map(e=>M[e.i].p),group[0].c,Math.round(group[0].w)*1.23,'module')
         }
-        const fs=small?32:18.4;
+        const fs=small?43:18.4;
         const line=(a,b)=>'M'+a+'L'+b;
         const pos=(x,y)=>Math.round(x*k)+' '+Math.round(y*k);
         const leaders=[],text=[];
@@ -93,7 +93,8 @@ const {chromium}=require('playwright-core');
           const parts=!small?[l.text]:l.text==='Dirichlet–Neumann'?['Dirichlet–','Neumann']:l.text.split(' ');
           for(const [i,part] of parts.entries()){
             const y=data.map(e=>Math.round((e.y0+fs*(.335+1.10*(i-(parts.length-1)/2)))*k));
-            const x=(l.isLeft?21:w-21)*k;
+            const pad=small?16:21;
+            const x=(l.isLeft?pad:w-pad)*k;
             text.push('<text x="'+x+'" y="'+y[0]+'" fill="'+l.color+'" text-anchor="'+(l.isLeft?'start':'end')+'">'+part+attr('y',y)+'</text>')
           }
         }

@@ -16,7 +16,7 @@ async function render(){
       const result=await page.evaluate(({small,vector})=>{
         const check=(value,name)=>{if(!value)throw Error(name)};
         const view=document.createElement('canvas');
-        const w=1080,h=small?1340:864,density=small?1:2;
+        const w=1080,h=small?1980:864,density=small?1:2;
         view.width=w*density;view.height=h*density;
         const c=view.getContext('2d');
         c.scale(density,density);bg(c,w,h);

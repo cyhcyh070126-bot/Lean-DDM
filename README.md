@@ -2,11 +2,11 @@
 
 <p align="center"><strong>Domain decomposition in Lean 4</strong><br>Schwarz iteration, interface preconditioning and learned subdomain solvers</p>
 
-Subdomain solvers exchange displacements and forces across an interface. A learned solver can satisfy its own balance equation while the finite element (FE) model still carries an unbalanced force. Lean-DDM proves error bounds in Lean 4 and Mathlib and tests them against full FE solutions.
+A learned subdomain solver can balance its own interface forces while the finite element (FE) model still predicts a force imbalance. Lean-DDM uses Lean 4 and Mathlib to bound the resulting displacement error and tests the bounds against full FE solutions.
 
-In [60 nonlinear shear cases](#nonlinear-interface-equilibrium), the relaxed iteration converges in every case. In six, **no displacement satisfies both the learned force tolerance and the 1% FE trace target**. [One physical correction](#a-physical-correction) brings all 180 tested returns within 1% in both trace and field. The [proofs](docs/Proofs.md) specify the assumptions on the discrete operators. The numerical checks apply to the stated meshes, fits and loads.
+The relaxed iteration converged in all [60 nonlinear shear cases](#nonlinear-interface-equilibrium). In six, **no displacement met both the learned force tolerance and the 1% FE trace target**. [One physical correction](#a-physical-correction) brought all 180 tested returns within 1% of the FE trace and field. These counts describe the tested meshes, fits and loads. The [proofs](docs/Proofs.md) state the assumptions on the discrete operators.
 
-[Interface equilibrium](#nonlinear-interface-equilibrium) · [Model comparison](#comparing-two-interface-models) · [Schwarz](#schwarz-iteration-and-interface-error-estimates) · [BDDC](#vertex-bddc-under-mesh-refinement) · [Reconstruction](#optimal-reconstruction-after-two-parallel-updates) · [Experiments](#numerical-experiments) · [Reproduction](#reproduce-the-results)
+[Contents](#contents) · [Model comparison](#comparing-two-interface-models) · [Experiments](#numerical-experiments) · [Reproduction](#reproduce-the-results)
 
 <p align="center">
   <a href="docs/figures/proof-graph.svg?raw=1" title="Open the rotating graph">
@@ -30,6 +30,16 @@ In [60 nonlinear shear cases](#nonlinear-interface-equilibrium), the relaxed ite
 
 The [figure book](docs/FigureBook.pdf?raw=1) contains 142 plates linked to their calculations.
 
+## Contents
+
+**Coupling** · [Interface equilibrium](#nonlinear-interface-equilibrium) · [Model comparison](#comparing-two-interface-models) · [Physical correction](#a-physical-correction) · [Inexact solves](#inexact-interface-solves-and-learned-reactions)
+
+**Domain decomposition** · [Main estimates](#classical-methods-and-interface-estimates) · [Schwarz](#schwarz-iteration-and-interface-error-estimates) · [BDDC](#vertex-bddc-under-mesh-refinement) · [Dual spectra](#spectra-of-bddc-and-feti-dp) · [Reconstruction](#optimal-reconstruction-after-two-parallel-updates)
+
+**Interface design** · [Optimal weights](#optimal-bddc-weights) · [Weight limits](#bounded-diagonal-weights) · [Axial directions](#directions-near-a-coordinate-axis) · [Primal stiffness](#primal-stiffness-and-diagonal-averaging) · [Test vectors](#minimum-number-of-test-vectors) · [Partial loss](#displacement-tests-under-partial-loss)
+
+**Evidence** · [Experiments](#numerical-experiments) · [Proofs and sources](#proofs-and-sources) · [Reproduction](#reproduce-the-results)
+
 ## Nonlinear interface equilibrium
 
 Two unit squares carry a line load on their common edge. A fitted map predicts the displacement field in the nonlinear left patch. Its nodal reaction drives the linear FE solve on the right. The [antiplane shear experiment](References/Interfaces/Coupling/Shear.md) uses 12 fits at five loads each. The meshes differ across the interface in 40 of the 60 cases.
@@ -49,8 +59,8 @@ Let $P$ interpolate the right trace $v$ onto the left mesh. Virtual work transfe
 
 ```math
 \begin{aligned}
-R_h(v)&=P^\top t_L(Pv)+t_R(v)-b,\\[6pt]
-M_h(v)&=P^\top \widehat t_L(Pv)+t_R(v)-b .
+R_h(v)&=P^\top t_L(Pv)+t_R(v)-b,\\[8pt]
+M_h(v)&=P^\top \widehat t_L(Pv)+t_R(v)-b .\\[0pt]{}
 \end{aligned}
 ```
 
@@ -76,16 +86,18 @@ Let $R(z)=0$ be the FE balance, $M$ the learned balance and $\eta=\lVert M(z)\rV
 ```math
 \begin{aligned}
 m\lVert x-z\rVert
-&\le \lVert M(x)-M(z)\rVert\\[4pt]
-&\le L\lVert x-z\rVert,
+&\le \lVert M(x)-M(z)\rVert\\[8pt]
+&\le L\lVert x-z\rVert,\\[0pt]{}
 \end{aligned}
 ```
 
 then every return there with $\lVert M(x)\rVert\le\tau$ satisfies, for $0<m\le L$,
 
 ```math
+\begin{gathered}
 \frac{\max(\eta-\tau,0)}{L}
-\le\lVert x-z\rVert\le\frac{\eta+\tau}{m}.
+\le\lVert x-z\rVert\le\frac{\eta+\tau}{m}.\\[0pt]{}
+\end{gathered}
 ```
 
 If $\eta>L\varepsilon+\tau$ and the target ball of radius $\varepsilon$ is covered, **no trace meets both tolerances**. Further acceleration of the same equation cannot change this conclusion. If $\eta+\tau\le m\varepsilon$, every qualifying return in the region meets the trace tolerance. The [interval checks](References/Interfaces/Coupling/data/confirmed.csv) give six exclusions and 54 local guarantees.
@@ -149,8 +161,8 @@ Measure displacement from the common FE solution. The two maps below predict one
 
 ```math
 \begin{aligned}
-T_A(x)&=0.030-0.5x,\\[5pt]
-T_B(x)&=0.015+0.5x .
+T_A(x)&=0.030-0.5x,\\[8pt]
+T_B(x)&=0.015+0.5x .\\[0pt]{}
 \end{aligned}
 ```
 
@@ -168,7 +180,9 @@ T_B(x)&=0.015+0.5x .
 For two independent displacement maps let $A,B$ be their offset norms and $p,q<1$ their Lipschitz bounds on a common ball of radius $r$. Assume $A\le(1-p)r$ and $B\le(1-q)r$. Let $u,v\ge0$ bound the unrelaxed displacement residuals. In a nontrivial real Hilbert space, **every** accepted B return has smaller error than **every** accepted A return across the admissible maps in the ball exactly when
 
 ```math
-(1+p)(B+v)<(1-q)(A-u).
+\begin{gathered}
+(1+p)(B+v)<(1-q)(A-u).\\[0pt]{}
+\end{gathered}
 ```
 
 Equality permits a tie. Setting $u=v=0$ compares exact equilibria. For a displacement target $\varepsilon<r$, model B can spend at most $(1-q)\varepsilon-B$ on its stopping residual for a uniform guarantee. A negative budget rules out that guarantee. [Sharp bounds and assumptions](References/Interfaces/Coupling/Comparison.md) · [Lean comparison](References/Interfaces/ForceLoop.lean#L29709) · [Lean budget](References/Interfaces/ForceLoop.lean#L29762)
@@ -178,13 +192,17 @@ Equality permits a tie. Setting $u=v=0$ compares exact equilibria. For a displac
 Scale the discrepancy between the two reactions while fixing both laws. For $0\le a\le1$, solve
 
 ```math
-(1-a)R(x_a)+aM(x_a)=0.
+\begin{gathered}
+(1-a)R(x_a)+aM(x_a)=0.\\[0pt]{}
+\end{gathered}
 ```
 
 For a fixed injective linear response $B$, suppose the endpoint iterations $I-BR$ and $I-BM$ have Lipschitz bounds $k,g<1$. In a real Hilbert space of dimension at least two the distance from $x_0$ is nondecreasing for **every** such pair of global contractions exactly when
 
 ```math
-k^2+\max(k,g)^2\le1.
+\begin{gathered}
+k^2+\max(k,g)^2\le1.\\[0pt]{}
+\end{gathered}
 ```
 
 For an affine first map the exact criterion becomes $k^2+g^2\le1$. The sufficient estimates also hold on invariant closed convex regions. The [proof](References/Interfaces/Coupling/Path.md) uses two increments of the equilibrium path. Outside these uniform conditions individual paths may still be ordered.
@@ -249,17 +267,19 @@ For an affine first map the exact criterion becomes $k^2+g^2\le1$. The sufficien
 
 </details>
 
+[Back to contents](#contents)
+
 ### A physical correction
 
 For the shear benchmark, assemble the full FE residual $H$ on the predicted field $u$ in reference energy coordinates. One linear reference solve updates both the trace and the interior. Reassemble the residual on the corrected field to check the result.
 
 ```math
 \begin{gathered}
-\text{Predicted field } u\\[3pt]
-\downarrow\ \text{FE residual and reference solve}\\[3pt]
-u(t)=u-tH(u)\\[3pt]
-\downarrow\ \text{Residual check at trace }x(t)\\[3pt]
-\lVert H(u(t))\rVert\le\frac{e}{1+e}\lVert x(t)\rVert
+\text{Predicted field } u\\[8pt]
+\downarrow\ \text{FE residual and reference solve}\\[8pt]
+u(t)=u-tH(u)\\[8pt]
+\downarrow\ \text{Residual check at trace }x(t)\\[8pt]
+\lVert H(u(t))\rVert\le\frac{e}{1+e}\lVert x(t)\rVert\\[0pt]{}
 \end{gathered}
 ```
 
@@ -318,15 +338,17 @@ For repeated updates, measure $v$ at a fresh trace $y$ with $\lVert v-BR(y)\rVer
 
 ```math
 \begin{aligned}
-x_1&=y-v,\\[5pt]
-x_{j+1}&=x_1+G(x_j)-G(y).
+x_1&=y-v,\\[8pt]
+x_{j+1}&=x_1+G(x_j)-G(y).\\[0pt]{}
 \end{aligned}
 ```
 
 Let $k$ bound the radial contraction of the physical update about its root and $g$ the Lipschitz constant of $G$. With $0\le k,g,\delta<1$, convergence for **every restart schedule**, uniformly over the [stated class](References/Interfaces/Coupling/Restart.md), holds exactly when
 
 ```math
-\frac{k+\delta}{1-\delta}+2g<1.
+\begin{gathered}
+\frac{k+\delta}{1-\delta}+2g<1.\\[0pt]{}
+\end{gathered}
 ```
 
 The criterion concerns variable numbers of learned updates between measurements. A fixed restart length has its own sharp bound.
@@ -455,6 +477,8 @@ For three elements in series the [bar model](References/Interfaces/Coupling/Bar.
 
 [Study and proof guide](References/Interfaces/Coupling/README.md) · [Source passages](References/Interfaces/Coupling/Sources.md) · [Vector plates](References/Interfaces/Coupling/figures/coupling.pdf) · [Reproduction and checks](References/Interfaces/Coupling/Data.md)
 
+[Back to contents](#contents)
+
 ## Classical methods and interface estimates
 
 | Problem | Result |
@@ -483,6 +507,8 @@ For a fixed planar reaction with nonnegative work and budget $c=4$, raising the 
 
 In the [Poisson experiment](#learned-and-exact-reactions-on-the-same-mesh), both relative displacement increments fell below $10^{-8}$ at step 27. The relative force imbalance was **5.45%** with direct neural predictions and $1.40\times10^{-8}$ with FE fallback.
 
+[Back to contents](#contents)
+
 <a id="the-model"></a>
 <a id="what-is-proved"></a>
 <a id="when-can-schwarz-iteration-stop"></a>
@@ -509,14 +535,18 @@ Let $U_n$ and $V_n$ be exact alternating Dirichlet iterates for Laplace’s equa
 The trace change at $x=a$ is
 
 ```math
+\begin{gathered}
 D_n=\sup_{0\le y\le H}
-\bigl|U_{n+1}(a,y)-U_n(a,y)\bigr|.
+\bigl|U_{n+1}(a,y)-U_n(a,y)\bigr|.\\[0pt]{}
+\end{gathered}
 ```
 
 With contraction factor $\rho=b(L-a)/[a(L-b)]$, the [a posteriori estimate](DDM/Stopping.lean#L34) for integers $k\ge 0$ is
 
 ```math
-E_{n+k}\le \frac{\rho^k}{1-\rho}\,D_n.
+\begin{gathered}
+E_{n+k}\le \frac{\rho^k}{1-\rho}\,D_n.\\[0pt]{}
+\end{gathered}
 ```
 
 For $k=0$, $D_n\le(1-\rho)\tau$ implies $E_n\le\tau$. This test uses the full trace at sweep $n+1$. Point measurements require a bound on variation between sensors.
@@ -528,7 +558,9 @@ For nonoverlapping subdomains, [Schur elimination](DDM/Schur.lean#L101) reduces 
 If $\beta$ is the largest generalized eigenvalue of $(N+D,N)$, [relaxed Dirichlet–Neumann](DDM/SharpDN.lean#L269) converges from every initial trace exactly when
 
 ```math
-0<\omega<\frac{2}{\beta}.
+\begin{gathered}
+0<\omega<\frac{2}{\beta}.\\[0pt]{}
+\end{gathered}
 ```
 
 [Assembly](DDM/Interface.lean#L60) recovers the block equations from the interface fixed point.
@@ -538,7 +570,9 @@ For orthogonal [subspace corrections](https://www.cs.jhu.edu/~misha/ReadingSemin
 For a real H-matrix, choose positive weights $w_i$ with maximum weighted off-diagonal row ratio $\mu<1$. Let $R$ bound the incoming error in the weighted maximum norm. On each selected row, the output error $y$ of an [inexact solve](References/WeightedSchwarz.md) must satisfy
 
 ```math
-\lvert (Ay)_i\rvert\le\varepsilon\,\lvert a_{ii}\rvert w_i R.
+\begin{gathered}
+\lvert (Ay)_i\rvert\le\varepsilon\,\lvert a_{ii}\rvert w_i R.\\[0pt]{}
+\end{gathered}
 ```
 
 Assume each row belongs to at least one and at most $q$ patches. For $0<\theta q\le1$ and $\mu+\varepsilon<1$, additive and successive sweep errors relative to $R$ satisfy
@@ -546,11 +580,14 @@ Assume each row belongs to at least one and at most $q$ patches. For $0<\theta q
 ```math
 \begin{aligned}
 q_{\mathrm{add}} &\le 1-\theta(1-\mu-\varepsilon),\\[0.75em]
-q_{\mathrm{succ}} &\le \mu+\varepsilon.
+q_{\mathrm{succ}} &\le \mu+\varepsilon.\\[0pt]{}
 \end{aligned}
 ```
 
 At $\mu+\varepsilon=1$, a [two-site example](References/SchwarzEndpoint.lean#L74) passes every local test yet leaves a nonzero error unchanged.
+
+<details>
+<summary>Three-site example, proof dependencies and mesh refinement</summary>
 
 <p align="center">
   <a href="References/Figures/weighted.svg">
@@ -585,6 +622,8 @@ At $\mu+\varepsilon=1$, a [two-site example](References/SchwarzEndpoint.lean#L74
 
 **Mesh refinement (a).** As the reciprocal element length $1/h$ increases, the trace error stays at one while the $L^2$ norms of the two displacement increments sum to $2\sqrt{h/3}$. A [fixed volume tolerance](References/FieldStop.md) therefore loses control of the trace error.
 
+</details>
+
 **Interface stiffness (b).** Increasing the curvature penalty $k$ in a [four-piece spring chain](References/SchurAudit.md) raises the sharp coefficient $s$ in $sE^2\le\lVert r\rVert_2^2$. The coefficient remains below $4-\sqrt{40/3}$.
 
 <a id="when-does-a-patch-have-a-unique-solution"></a>
@@ -594,7 +633,9 @@ At $\mu+\varepsilon=1$, a [two-site example](References/SchwarzEndpoint.lean#L74
 Let $w_{ij}\ge0$ be the weight of the directed edge from $i$ to $j$. The diagonal term $d_i\ge0$ measures coupling to prescribed data. A site is pinned if $d_i>0$.
 
 ```math
-(Au)_i=d_i u_i+\sum_j w_{ij}(u_i-u_j).
+\begin{gathered}
+(Au)_i=d_i u_i+\sum_j w_{ij}(u_i-u_j).\\[0pt]{}
+\end{gathered}
 ```
 
 On finite patches, [invertibility](References/Columns/ColumnCut.lean#L1315) and [comparison](References/Columns/ColumnCut.lean#L1325) each hold exactly when every site reaches a pin along positive edges. The shortest distance to a pin gives the [least decreasing rank](References/Columns/ColumnCut.lean#L1255).
@@ -609,6 +650,8 @@ On finite patches, [invertibility](References/Columns/ColumnCut.lean#L1315) and 
 </p>
 
 **Connectivity.** Squares mark unknowns. In (a), four edges connect the marked site to the boundary. In (b), the indicator of the isolated 12-site block has [zero residual](References/Interfaces/README.md#grounding-on-a-patch). For continuous nondecreasing local reactions vanishing at zero, [reachability suffices](References/Columns/ColumnCut.lean#L1364) for nonnegative trace-supported loads bounded by the pinned weights.
+
+[Back to contents](#contents)
 
 ## Vertex BDDC under mesh refinement
 
@@ -628,10 +671,15 @@ Take constant positive diffusivities $a$ (left) and $b$ (right), zero Dirichlet 
 **Four intervals.** Identifying the corners of two five-node traces reduces ten unknowns to eight. Eliminating the interior nodes gives the [assembled Schur form](References/Interfaces/DualPrimal.lean#L814)
 
 ```math
-S_\Gamma=aS+bS=(a+b)S,
+\begin{gathered}
+S_\Gamma=aS+bS=(a+b)S,\\[0pt]{}
+\end{gathered}
 ```
 
 where reflection gives both squares the same unit-coefficient form $S$.
+
+<details>
+<summary>The two vertex basis functions</summary>
 
 <p align="center">
   <a href="References/Interfaces/coarse.svg">
@@ -644,22 +692,30 @@ where reflection gives both squares the same unit-coefficient form $S$.
 
 **Vertex functions.** Prescribing one at the marked corner and zero at the other gives a unique [minimum-energy extension](References/Interfaces/DualPrimal.lean#L838). The [coarse space](References/Interfaces/DualPrimal.lean#L564) has dimension two and its [corner-free complement](References/Interfaces/DualPrimal.lean#L567) has dimension $n-1$.
 
+</details>
+
 Write $u=c+d$ with coarse component $c$ and corner-free component $d$. For left and right weights $t$ and $1-t$, the [constrained solve](References/Interfaces/Mesh.md#the-constrained-solve) determines the preconditioned operator $K_t$.
 
 ```math
-K_tu=c+\gamma d.
+\begin{gathered}
+K_tu=c+\gamma d.\\[0pt]{}
+\end{gathered}
 ```
 
 The fine component scales by
 
 ```math
-\gamma=(a+b)\left(\frac{t^2}{a}+\frac{(1-t)^2}{b}\right).
+\begin{gathered}
+\gamma=(a+b)\left(\frac{t^2}{a}+\frac{(1-t)^2}{b}\right).\\[0pt]{}
+\end{gathered}
 ```
 
 For $n\ge 2$, both eigenvalues occur, giving the [spectral condition number](References/Interfaces/DualPrimal.lean#L862)
 
 ```math
-\kappa(K_t)=1+\frac{((a+b)t-a)^2}{ab}.
+\begin{gathered}
+\kappa(K_t)=1+\frac{((a+b)t-a)^2}{ab}.\\[0pt]{}
+\end{gathered}
 ```
 
 <p align="center">
@@ -672,6 +728,9 @@ For $n\ge 2$, both eigenvalues occur, giving the [spectral condition number](Ref
 </p>
 
 **Refinement and contrast.** (a) Six meshes (2 to 64 intervals per side) illustrate the [refinement theorem](References/Interfaces/DualPrimal.lean#L868). Conditioning is independent of $n$ at fixed weight and coefficients. (b) Circles mark 41 equally spaced weights at $n=16$ and $b/a=16$. Across [101 comparisons](References/Interfaces/refinement.csv) the maximum absolute eigenvalue discrepancy was $3.70\times10^{-13}$.
+
+<details>
+<summary>Trace corrections and the minimum at weight 1/17</summary>
 
 <p align="center">
   <a href="References/Interfaces/correction.svg">
@@ -695,6 +754,8 @@ For $n\ge 2$, both eigenvalues occur, giving the [spectral condition number](Ref
 
 **Weight resolution (a).** The exact minimizer lies between the best of the 41 sampled weights, $t=0.05$, and the next larger sample.
 
+</details>
+
 | Left weight | Spectral condition number |
 |---|---:|
 | Equal, $1/2$ | 4.515625 |
@@ -704,6 +765,8 @@ For $n\ge 2$, both eigenvalues occur, giving the [spectral condition number](Ref
 **Nodal error (b).** With equal weights the error attains its [maximum magnitude](References/Interfaces/Mesh.md#weight-resolution-and-nodal-error) of $495/256$ with opposite signs at heights $1/4$ and $3/4$. Coefficient weighting gives zero error at every node.
 
 [Derivation and sources](References/Interfaces/Mesh.md) · [Matrix calculations](References/Interfaces/mesh.py) · [Nodal values](References/Interfaces/correction.csv) · [Five vector figures](References/Interfaces/mesh.pdf?raw=1)
+
+[Back to contents](#contents)
 
 <a id="what-determines-the-best-bddc-weight"></a>
 
@@ -715,8 +778,8 @@ Beyond [proportional forms](#vertex-bddc-under-mesh-refinement), the optimal wei
 
 ```math
 \begin{aligned}
-t_{\mathrm{rob}}&=\frac{\sqrt{lu}}{1+\sqrt{lu}},\\[7pt]
-g(r,t)&=(1+r)\left(\frac{t^2}{r}+(1-t)^2\right).
+t_{\mathrm{rob}}&=\frac{\sqrt{lu}}{1+\sqrt{lu}},\\[8pt]
+g(r,t)&=(1+r)\left(\frac{t^2}{r}+(1-t)^2\right).\\[0pt]{}
 \end{aligned}
 ```
 
@@ -734,12 +797,17 @@ g(r,t)&=(1+r)\left(\frac{t^2}{r}+(1-t)^2\right).
 **Known interface.** For real symmetric positive definite trace forms $A$ and $B$, write $A[d]=d^\top A d$. For each nonzero admissible jump $d$, minimize $A[x]+B[y]$ under $x-y=d$ to obtain $J_d$, allowing shared primal values to vary. For any nonzero proper linear jump space $D$, the [single-jump theorem](References/Interfaces/DualPrimal.lean#L2283) gives
 
 ```math
+\begin{gathered}
 \min_t\kappa(t)=
 \max_{0\ne d\in D}
-\frac{A[d]B[d]}{(A[d]+B[d])J_d}.
+\frac{A[d]B[d]}{(A[d]+B[d])J_d}.\\[0pt]{}
+\end{gathered}
 ```
 
 A maximizing $`d_*`$ determines $`t_*=A[d_*]/(A[d_*]+B[d_*])`$. The [derivation](References/Interfaces/Contrast.md#the-spectral-problem) bounds losses at other weights.
+
+<details>
+<summary>Soft and stiff inclusions</summary>
 
 <p align="center">
   <a href="References/Interfaces/saddle.svg">
@@ -752,13 +820,20 @@ A maximizing $`d_*`$ determines $`t_*=A[d_*]/(A[d_*]+B[d_*])`$. The [derivation]
 
 **Coincident worst modes.** Soft and stiff [interface inclusions](References/Interfaces/Contrast.md#two-active-modes-on-a-p1-grid) (three intervals per side) give optimal weights 0.88747 and 0.67067, respectively. At each crossing, even and odd modes have opposite slopes. Their stationary combination attains the same value. For the soft inclusion, the condition number falls from **2.08696** (robust) to **1.02998** (optimal). [Rational energies](References/Interfaces/parity.csv) locate both crossings.
 
+</details>
+
 **Hidden couplings.** Two grounded networks with four trace variables have identical primal and dual diagonal blocks but different [couplings](References/Interfaces/Contrast.md#four-visible-blocks). Any scalar rule using only these four blocks must choose a common weight. For conductance ratio $p\ge1$, the [sharp relative cost](References/Interfaces/Contrast.md#the-price-of-a-common-weight) is
 
 ```math
+\begin{gathered}
 \min_t\max_{i\in\{0,1\}}
 \frac{\kappa_i(t)}{\min_s\kappa_i(s)}
-=\frac{(p+1)^2}{4p}.
+=\frac{(p+1)^2}{4p}.\\[0pt]{}
+\end{gathered}
 ```
+
+<details>
+<summary>Two assemblies with opposite optimal weights</summary>
 
 <p align="center">
   <a href="References/Interfaces/price.svg">
@@ -771,16 +846,21 @@ A maximizing $`d_*`$ determines $`t_*=A[d_*]/(A[d_*]+B[d_*])`$. The [derivation]
 
 **Missing coupling data.** At $p=4$ the two optimal weights are 0.2 and 0.8. Equal averaging minimizes the worst relative cost. Circles in (b) show [nine matrix tests](References/Interfaces/penalty.csv). With fixed primal constraints, [no contrast-independent bound](References/Interfaces/DualPrimal.lean#L2934) holds for scalar rules based only on the diagonal blocks.
 
+</details>
+
 **Matrix weights.** Let $d=x-y$ be the jump and $A_D,B_D$ the stiffness forms restricted to the jump space. Both rules return $x-w$. The [deluxe correction](References/Interfaces/Contrast.md#matrix-weights-on-the-same-data) solves a linear system on that space.
 
 ```math
 \begin{aligned}
-w_{\mathrm{scalar}}&=(1-t)d,\\[7pt]
-(A_D+B_D)w_{\mathrm{deluxe}}&=B_Dd.
+w_{\mathrm{scalar}}&=(1-t)d,\\[8pt]
+(A_D+B_D)w_{\mathrm{deluxe}}&=B_Dd.\\[0pt]{}
 \end{aligned}
 ```
 
 In finite dimensions, suppose the energy ratio on a nonzero proper jump subspace lies between $1/p$ and $p$. Equal averaging yields at most $(p+1)^2/(4p)$ times the optimal matrix condition number. This [bound](References/Interfaces/DualPrimal.lean#L3286) is [sharp](References/Interfaces/DualPrimal.lean#L3314) for scalar rules using the four diagonal blocks. A [matrix weight](References/Interfaces/DualPrimal.lean#L3356) using only the dual blocks achieves **65** on both networks at $p=64$.
+
+<details>
+<summary>Scalar and matrix corrections for independent couplings</summary>
 
 <p align="center">
   <a href="References/Interfaces/deluxe.svg">
@@ -806,9 +886,13 @@ In finite dimensions, suppose the energy ratio on a nonzero proper jump subspace
 
 **Independent couplings.** Panel (a) shows the [unique optimal scalar weight](References/Interfaces/DualPrimal.lean#L3866). Panel (b) divides its condition number by the deluxe value. The dashed line follows $q+r=4$ and the circle marks its [midpoint](References/Interfaces/DualPrimal.lean#L3730). The [formula](References/Interfaces/Contrast.md#independent-links) agrees with [1,681 assembled spectra](References/Interfaces/links.csv). Let $W_0$ map each jump to its deluxe correction. For $p\ge1$, fix the dual blocks at $\mathrm{diag}(p,1)$ and $\mathrm{diag}(1,p)$ and retain two primal coordinates. All positive definite completions give the [same relative cost](References/Interfaces/DualPrimal.lean#L3529) for equal weighting.
 
+</details>
+
 ```math
+\begin{gathered}
 \frac{\kappa(1/2)}{\kappa(W_0)}
-=\frac{(p+1)^2}{4p}.
+=\frac{(p+1)^2}{4p}.\\[0pt]{}
+\end{gathered}
 ```
 
 <a id="two-diagonal-weights"></a>
@@ -818,7 +902,7 @@ In finite dimensions, suppose the energy ratio on a nonzero proper jump subspace
 ```math
 \begin{aligned}
 \min_w\max_{d\ne0} R(w,d)&=\frac74,\\[9pt]
-\max_{d\ne0}\min_w R(w,d)&=\frac{28}{17}.
+\max_{d\ne0}\min_w R(w,d)&=\frac{28}{17}.\\[0pt]{}
 \end{aligned}
 ```
 
@@ -833,14 +917,16 @@ In finite dimensions, suppose the energy ratio on a nonzero proper jump subspace
 
 **Fixed and fitted weights.** (a) Along $s=t$, the curves for $(1,1)$ and $(1,-1)$ cross at the [unique optimum](References/Interfaces/DualPrimal.lean#L3960) $s=t=5/8$. (b) Weights adapt to the jump direction (degrees). Dots mark axis values and open circles mark excluded limits. The [strict gap](References/Interfaces/DualPrimal.lean#L4005) quantifies the underestimate from a single jump.
 
+[Back to contents](#contents)
+
 ## Bounded diagonal weights
 
 On the [same interface](References/Interfaces/Bounded.md#the-trace-problem), restrict weights to $I_h=[1/2-h,1/2+h]$, $h\ge0$. Then $h=0$ forces equal averaging and $h=1/2$ allows all convex combinations. For nonzero jump $d$ let $m_h(d)$ be the minimum fitted quotient.
 
 ```math
 \begin{aligned}
- C(h)&=\min_{w\in I_h^2}\max_{d\ne0}R(w,d),\\[7pt]
- V(h)&=\max_{d\ne0}m_h(d).
+ C(h)&=\min_{w\in I_h^2}\max_{d\ne0}R(w,d),\\[8pt]
+ V(h)&=\max_{d\ne0}m_h(d).\\[0pt]{}
 \end{aligned}
 ```
 
@@ -857,14 +943,18 @@ The [minimum eigenvalue](References/Interfaces/DualPrimal.lean#L5085) is one. Th
 
 **One-jump certification.** Panel (a) gives the [thresholds](References/Interfaces/DualPrimal.lean#L4734). In (b), $r$ is the ratio of the smaller to the larger absolute jump component. At $h=1/8$, [ratios from one half to one](References/Interfaces/DualPrimal.lean#L4844) tie for same-sign components. From $4/17$ onward, [only the axes](References/Interfaces/DualPrimal.lean#L4850) maximize the fitted quotient.
 
-| Half-width | Best fixed value | Worst fitted value | Maximizing ratio for the fit |
-|---|---:|---:|---:|
-| $0$ | $28/13$ | $28/13$ | $1$ |
-| $1/8$ | $7/4$ | $7/4$ | $[1/2,1]$ |
-| $3/16$ | $7/4$ | $1.68220702$ | $0.40404925$ |
-| $4/17$ to $1/2$ | $7/4$ | $28/17$ | $0$ |
+Each pair lists the best fixed quotient first and the worst fitted quotient second. The last column gives the component ratio that maximizes the fitted quotient.
+
+| Half-width | Fixed · fitted | Ratio |
+|---|---:|---:|
+| $0$ | $28/13$ · $28/13$ | $1$ |
+| $1/8$ | $7/4$ · $7/4$ | $[1/2,1]$ |
+| $3/16$ | $7/4$ · $1.68220702$ | $0.40404925$ |
+| $4/17$ to $1/2$ | $7/4$ · $28/17$ | $0$ |
 
 Decimals are rounded. The [interior formula](References/Interfaces/Bounded.md#two-thresholds) follows from a double root of a quadratic. The [1,089 sampled half-widths](References/Interfaces/bounded.csv) span both transitions. The [largest gap](References/Interfaces/DualPrimal.lean#L4716) is $7/4-28/17=7/68$.
+
+[Back to contents](#contents)
 
 ## Directions near a coordinate axis
 
@@ -872,8 +962,8 @@ Let $m_\infty$ denote the minimum over unrestricted real weights. Subtract it fo
 
 ```math
 \begin{aligned}
- D(r)&=17(1+r^2)-8r,\\[6pt]
- E_h(1,r)&=\frac{7[(r-a)_+^2+(1-ar)_+^2]}{D(r)}.
+ D(r)&=17(1+r^2)-8r,\\[8pt]
+ E_h(1,r)&=\frac{7[(r-a)_+^2+(1-ar)_+^2]}{D(r)}.\\[0pt]{}
 \end{aligned}
 ```
 
@@ -892,17 +982,22 @@ For $h\ge1/4$ positive excess requires $0<r<1/(4h)$. Rescale by $t=4hr$ and defi
 
 ```math
 \begin{aligned}
- g(t)&=\frac{7(1-t)^2}{17},\\[6pt]
- c(t)&=\frac{14t(1-t)^2}{289}.
+ g(t)&=\frac{7(1-t)^2}{17},\\[8pt]
+ c(t)&=\frac{14t(1-t)^2}{289}.\\[0pt]{}
 \end{aligned}
 ```
 
 Set $g(0)=c(0)=0$. For $h\ge1$ the uniform bound includes the axis.
 
 ```math
+\begin{gathered}
  \left|G_h(t)-g(t)-\frac{c(t)}h\right|
- \le\frac{1}{500h^2}.
+ \le\frac{1}{500h^2}.\\[0pt]{}
+\end{gathered}
 ```
+
+<details>
+<summary>Rescaled error and the shift of the peak</summary>
 
 <p align="center">
   <a href="References/Interfaces/layer.svg">
@@ -926,18 +1021,22 @@ Set $g(0)=c(0)=0$. For $h\ge1$ the uniform bound includes the axis.
 
 **Peak location.** For $h\ge1$ the [unique maximizer](References/Interfaces/DualPrimal.lean#L6035) $t_h$ of $H_h$ lies strictly between zero and one third and [increases with width](References/Interfaces/DualPrimal.lean#L6138). At $h=1$, $t_h\approx0.295386$. The [leading shift](References/Interfaces/DualPrimal.lean#L6090) and [next term](References/Interfaces/DualPrimal.lean#L6207) satisfy
 
+</details>
+
 ```math
 \begin{aligned}
- s_h&=h(1/3-t_h),\\[6pt]
- \lim_{h\to\infty}s_h&=\frac{25}{816},\\[7pt]
+ s_h&=h(1/3-t_h),\\[8pt]
+ \lim_{h\to\infty}s_h&=\frac{25}{816},\\[8pt]
  \lim_{h\to\infty} h\left(s_h-\frac{25}{816}\right)
- &=\frac{49771}{5992704}.
+ &=\frac{49771}{5992704}.\\[0pt]{}
 \end{aligned}
 ```
 
 Logarithmic horizontal axes show the first 321 of [513 half-widths](References/Interfaces/finite.csv) through $h=32$. At $h=256$, $s_h\approx0.03066969$. The limit is $0.03063725$. For these matrices the [scaled shift](References/Interfaces/DualPrimal.lean#L6183) always exceeds its limit.
 
 [Derivation and numerical checks](References/Interfaces/Bounded.md#peak-location-at-finite-width) · [Interface figures](References/Interfaces/scaling.pdf?raw=1) · [Source comparisons](References/Interfaces/ScalingSources.md)
+
+[Back to contents](#contents)
 
 ## Primal stiffness and diagonal averaging
 
@@ -949,10 +1048,10 @@ The coupling $b$ determines two critical half-widths.
 \begin{aligned}
  b&=\frac{16}{3\tau-16},\\[8pt]
  h_1&=\begin{cases}
- \dfrac{b}{1+\sqrt{1-4b^2}}, & b<2/5,\\[7pt]
+ \dfrac{b}{1+\sqrt{1-4b^2}}, & b<2/5,\\[8pt]
  1/4,& b\ge2/5,
  \end{cases}\\[9pt]
- h_2&=\min(b,1/4).
+ h_2&=\min(b,1/4).\\[0pt]{}
 \end{aligned}
 ```
 
@@ -973,11 +1072,14 @@ Both [optimal fixed weights](References/Interfaces/DualPrimal.lean#L7347) equal 
 \begin{aligned}
  \frac{C_\tau}{V_\tau}&\le 8-4\sqrt3,\\[9pt]
  C_\tau-V_\tau&\le
-  \frac{5}{12}(4-2\sqrt3)^2 .
+  \frac{5}{12}(4-2\sqrt3)^2 .\\[0pt]{}
 \end{aligned}
 ```
 
 Equality in either bound holds exactly when $\tau=80/3$ and $h\ge1/4$. The largest ratio and difference are approximately $1.07180$ and $0.11966$, respectively.
+
+<details>
+<summary>Assembly and individual jump tests</summary>
 
 <p align="center">
   <a href="References/Interfaces/primal.svg">
@@ -990,14 +1092,18 @@ Equality in either bound holds exactly when $\tau=80/3$ and $h\ge1/4$. The large
 
 **Worst jump.** In (a), dots mark assembled eigenvalues at saturation on a logarithmic stiffness scale. In (b), $r$ is the ratio of the smaller to the larger absolute jump component. Each [curve](References/Interfaces/primal.csv) is normalized by its axis value. At $b=h=1/4$, all aligned ratios [tie for the maximum](References/Interfaces/DualPrimal.lean#L6714). At $b=1/4$ and $h=1/2$, only [the endpoints](References/Interfaces/DualPrimal.lean#L6719) attain it.
 
+</details>
+
 ### Direction selection near a tie
 
 Fix $0<r<1$, set $a=4h$ and increase $a$ toward one with $r<a<1$. Define
 
 ```math
+\begin{gathered}
  b_r(a)=
  \frac{a(1-r^2)+(1-a^2)r}
-      {4-(3+a^2)r^2}.
+      {4-(3+a^2)r^2}.\\[0pt]{}
+\end{gathered}
 ```
 
 This [coupling](References/Interfaces/DualPrimal.lean#L7416) keeps the unique maximizing ratio at $r$. All paths share an endpoint, ruling out [continuous selection](References/Interfaces/DualPrimal.lean#L7476) there.
@@ -1020,7 +1126,9 @@ Common weights on [a mixture](References/Interfaces/DualPrimal.lean#L8082) of [a
 At $\tau=28$ and $h=1/4$, normalize each jump energy by its minimum input energy. Assign probabilities $p$ to $(1,1)$ and $1-p$ to $(1,-1)$. Minimizing over both weights gives the [mean quotient](References/Interfaces/DualPrimal.lean#L8241)
 
 ```math
- E(p)=\frac74-\frac{3(13-20p)^2}{52(13+8p)}.
+\begin{gathered}
+ E(p)=\frac74-\frac{3(13-20p)^2}{52(13+8p)}.\\[0pt]{}
+\end{gathered}
 ```
 
 <p align="center">
@@ -1040,13 +1148,16 @@ Let $d$ be four times the larger absolute weight error. Set $z=4h_1$ and $\Delta
 
 ```math
 \begin{aligned}
- \kappa-C_\tau&\ge S d+T d^2,\\[7pt]
- S&=\frac{1+b}{3}\,\frac{2z(1-z^2)}{\Delta},\\[7pt]
- T&=\frac{1+b}{3}\,\frac{z^2}{\Delta}.
+ \kappa-C_\tau&\ge S d+T d^2,\\[8pt]
+ S&=\frac{1+b}{3}\,\frac{2z(1-z^2)}{\Delta},\\[8pt]
+ T&=\frac{1+b}{3}\,\frac{z^2}{\Delta}.\\[0pt]{}
 \end{aligned}
 ```
 
 The [linear coefficient](References/Interfaces/DualPrimal.lean#L8539) is sharp. If the condition number exceeds its optimum by at most $\varepsilon$, each weight differs from its optimum by at most $\varepsilon/(4S)$.
+
+<details>
+<summary>First-order sensitivity and the quadratic lower bound</summary>
 
 <p align="center">
   <a href="References/Interfaces/sharp.svg">
@@ -1070,12 +1181,14 @@ The [linear coefficient](References/Interfaces/DualPrimal.lean#L8539) is sharp. 
 
 **Finite displacement.** At $\tau=208/9$ and $h=1/4$, decrease one offset from $2/3$ and fix the other. The [quadratic coefficient](References/Interfaces/DualPrimal.lean#L9091) $26/141$ is sharp for fixed $S$. At $d=7/24$ the condition number rises by $91/864$. Panel (b) magnifies the gap above the lower bound. The [481 displacements](References/Interfaces/contact.csv) include both points of contact.
 
+</details>
+
 **Vanishing displacement.** At the [reference stiffness](References/Interfaces/Phases.md#sharp-curvature-at-the-reference-stiffness) $\tau=28$, let $d$ denote the larger absolute change in the offsets from $s=t=1/2$. For $h>1/8$, the [sharp quadratic coefficient](References/Interfaces/DualPrimal.lean#L9189) with the linear coefficient fixed at $7/23$ is
 
 ```math
 \begin{aligned}
  \kappa(s,t)&\ge\frac74+\frac7{23}d+T_{\ast}d^2,\\[8pt]
- T_{\ast}&=\frac{5075}{36501}.
+ T_{\ast}&=\frac{5075}{36501}.\\[0pt]{}
 \end{aligned}
 ```
 
@@ -1094,6 +1207,8 @@ A [varying test direction](References/Interfaces/DualPrimal.lean#L9122) improves
 
 [Proofs and formulas](References/Interfaces/Phases.md) · [Source comparisons](References/Interfaces/ScalingSources.md#sharp-growth-of-the-fixed-quotient) · [Interface figures](References/Interfaces/scaling.pdf?raw=1)
 
+[Back to contents](#contents)
+
 <a id="how-many-test-vectors-are-necessary"></a>
 
 ## Minimum number of test vectors
@@ -1101,7 +1216,9 @@ A [varying test direction](References/Interfaces/DualPrimal.lean#L9122) improves
 Approximate the identity by a real symmetric matrix $X$ with $\mathrm{tr}(X)=0$. For $r$ inputs $w_j$ of unit total squared norm, define
 
 ```math
- F_r(X,w)=\sum_{j=1}^r\|(I-X)w_j\|_2^2 .
+\begin{gathered}
+ F_r(X,w)=\sum_{j=1}^r\|(I-X)w_j\|_2^2 .\\[0pt]{}
+\end{gathered}
 ```
 
 A single matrix can be fitted to all $r$ inputs or fixed in advance. In dimension $n$, the [two orders of optimization](References/Interfaces/BlockTests.md) give
@@ -1110,10 +1227,10 @@ A single matrix can be fitted to all $r$ inputs or fixed in advance. In dimensio
 \begin{aligned}
  \max_w\min_X F_r(X,w)
     &=\begin{cases}
-       0,&1\le r<n,\\[4pt]
+       0,&1\le r < n,\\[8pt]
        1,&r\ge n,
       \end{cases}\\[10pt]
- \min_X\max_w F_r(X,w)&=1\qquad(r\ge1).
+ \min_X\max_w F_r(X,w)&=1\qquad(r\ge1).\\[0pt]{}
 \end{aligned}
 ```
 
@@ -1134,6 +1251,8 @@ For [one input in dimension two](References/Interfaces/DualPrimal.lean#L9398), t
 
 [Proof](References/Interfaces/BlockTests.md) · [Published statements](References/Interfaces/ScalingSources.md#two-real-tests-in-matrix-approximation)
 
+[Back to contents](#contents)
+
 ## Displacement tests under partial loss
 
 Test the reaction map on $r$ displacements in $\mathbb R^n$ with $\sum_i\lVert w_i\rVert_2^2=1$. In scenario $i$, probe $i$ alone loses a fraction $1/s_i$ of its energy, where $s_i\ge1$. Let $W_i$ be the resulting block and $Q_i=W_i W_i^\top$ its moment matrix. Fit one residual $R$ to the entire block.
@@ -1142,7 +1261,7 @@ Test the reaction map on $r$ displacements in $\mathbb R^n$ with $\sum_i\lVert w
 \begin{aligned}
 Q_i&=\sum_j w_jw_j^\top-\frac{w_iw_i^\top}{s_i},\\[9pt]
 G_i&=\min_{R=R^\top, \mathrm{tr}R=n}
-       \lVert R W_i\rVert_F^2 .
+       \lVert R W_i\rVert_F^2 .\\[0pt]{}
 \end{aligned}
 ```
 
@@ -1159,6 +1278,9 @@ The [minimum](References/Interfaces/DualPrimal.lean#L9724) $G_i$ equals $n^2/\ma
 
 **Unequal losses.** The horizontal axis gives $x=s_1$ for strengths (a) $(x,9/7,1)$ and (b) $(x,11/6,22/15,1,1)$. The dashed curves assume $\sum_i w_iw_i^\top=I/n$. The unrestricted optima eventually exceed these scores by 2.04% [in the plane](References/Interfaces/DualPrimal.lean#L12660) and 1.39% [in four dimensions](References/Interfaces/DualPrimal.lean#L12676). The upper bound is $(B-n)/(B-n+1)$ for $B=\sum_i s_i$.
 
+<details>
+<summary>Energy distribution across the probes</summary>
+
 <p align="center">
   <a href="References/Interfaces/allocation.svg">
     <picture>
@@ -1170,6 +1292,8 @@ The [minimum](References/Interfaces/DualPrimal.lean#L9724) $G_i$ equals $n^2/\ma
 
 **Optimal probe energies.** (a) The first share peaks at $1/2$ for $x=16/7$, then falls to $3/7$ at $x=19/7$. (b) The last two shares coincide. The [244 allocations](References/Interfaces/retention.csv) cover 930 loss scenarios. [Designs and equality conditions](References/Interfaces/ProbeDesign.md)
 
+</details>
+
 ### The cost of protecting the weakest direction
 
 In the planar case with $x\ge16/7$, the other two probes lie perpendicular to the first and share energy in the ratio $9:7$. The optimal shares for the first probe are
@@ -1177,7 +1301,7 @@ In the planar case with $x\ge16/7$, the other two probes lie perpendicular to th
 ```math
 \begin{aligned}
  p_A&=\max\left(\frac37,\frac{9}{7x+2}\right),\\[8pt]
- p_E&=\frac{9x}{25x-16}.
+ p_E&=\frac{9x}{25x-16}.\\[0pt]{}
 \end{aligned}
 ```
 
@@ -1195,8 +1319,13 @@ At $x=3$, increasing the first share from $3/7$ to $27/59$ raises $D$ from $2/7$
 Under the constraint $D\ge d$, the [optimal first share](References/Interfaces/DualPrimal.lean#L13053) is the projection of $p_A$ onto the following interval, provided it is nonempty.
 
 ```math
- \frac{dx}{x-1}\le p\le 1-\frac{16d}{9}.
+\begin{gathered}
+ \frac{dx}{x-1}\le p\le 1-\frac{16d}{9}.\\[0pt]{}
+\end{gathered}
 ```
+
+<details>
+<summary>The tradeoff between average and worst-direction accuracy</summary>
 
 <p align="center">
   <a href="References/Interfaces/frontier.svg">
@@ -1208,6 +1337,8 @@ Under the constraint $D\ge d$, the [optimal first share](References/Interfaces/D
 </p>
 
 **Planar tradeoff.** Both panels plot the percentage loss $100(1-G/G_A)$ against the minimum squared gain, with $G_A=36/49$ for all [338 points from A to E](References/Interfaces/frontier.csv). At $x=3$, a 6.78% gain costs 0.339% of the score. At $x=5$, reducing the first share yields a 2.75% gain at a cost of 0.102%.
+
+</details>
 
 <a id="how-many-corners-can-the-optimal-score-have"></a>
 
@@ -1230,12 +1361,15 @@ Let $F(d)$ be the maximum of $G$ subject to $D\ge d$. An interior corner admits 
 
 ```math
 \begin{aligned}
-A_k&=1+1/k,\\[5pt]
-d_k&=\frac{1}{\sum_i\ell_i\max(1+h_i,A_kh_i)}.
+A_k&=1+1/k,\\[8pt]
+d_k&=\frac{1}{\sum_i\ell_i\max(1+h_i,A_kh_i)}.\\[0pt]{}
 \end{aligned}
 ```
 
 The [corner test](References/Interfaces/Corners.md#the-finite-test) uses two sums over $h_i>k$.
+
+<details>
+<summary>Five slope changes in six dimensions</summary>
 
 <p align="center">
   <a href="References/Interfaces/corners.svg">
@@ -1248,6 +1382,8 @@ The [corner test](References/Interfaces/Corners.md#the-finite-test) uses two sum
 
 **Five corners in six dimensions.** For $h_i=24,\ldots,29$ and $s_i=1+1/h_i$, the first corner $d_1=8/1325$ and the feasibility limit $d_E=1/165$ differ by $1/43725$. On the normalized horizontal axis $\xi=(d-d_1)/(d_E-d_1)$, the loss $100(1-F(d)/F(d_1))$ reaches 0.25004%. Panel (b) shows its derivative with respect to $\xi$ on a square-root scale. Tick labels give the slopes. Open circles and filled squares mark [left and right limits](References/Interfaces/corners.csv) at the [five levels](References/Interfaces/DualPrimal.lean#L17042).
 
+</details>
+
 ### Allocating energy to protect an interface iteration
 
 For $n$ probes in $n$ dimensions with unit total squared length, one partial loss leads to [different optimal allocations](References/Interfaces/Allocation.md) for two quarter-step margins. The contraction margin is the least squared response cost permitting unit gain on some vector. The spectral margin is the corresponding cost for an eigenvalue of modulus at least one.
@@ -1255,11 +1391,16 @@ For $n$ probes in $n$ dimensions with unit total squared length, one partial los
 Let $k$ and $\ell$ be the two smallest divisors of the squared response, with $k<\ell$. Under the [stated bounds](References/Interfaces/Allocation.md#measurements-and-failure-costs), every design maximizing the contraction margin has orthogonal probes. When attenuated, the first probe retains energy $u$ and each other probe retains $v$. Let $f(g)$ denote the [cost of losing contraction](References/Interfaces/Allocation.md#optimal-allocation) for an orthogonal pair of squared lengths $1$ and $g$. Then $\tau=u/v$ is the unique solution of
 
 ```math
+\begin{gathered}
  \tau f(\ell/\tau)=f(k\tau),
- \qquad \frac34<\tau<1.
+ \qquad \frac34<\tau<1.\\[0pt]{}
+\end{gathered}
 ```
 
 As the spectral requirement tightens, the optimal ratio rises to one, where equal retained energies maximize the spectral margin.
+
+<details>
+<summary>The allocation frontier for six probes</summary>
 
 <p align="center">
   <a href="References/Interfaces/optimal-probes.svg">
@@ -1283,14 +1424,16 @@ As the spectral requirement tightens, the optimal ratio rises to one, where equa
 
 **[Strict concavity](References/Interfaces/Allocation.md#the-spectral-endpoint-and-the-shape-of-the-frontier).** (a) The optimal contraction margin nearly follows its chord as the required spectral margin increases. (b) The gap is magnified by $10^9$. Its unscaled midpoint value is about $9.062\times10^{-10}$. [Rational bounds](References/Interfaces/probe-chord.csv) confirm a positive gap at all 99 interior samples.
 
+</details>
+
 ### Redundant displacement tests
 
 For a [tight frame](References/Interfaces/Frame.md) of bound $b$, let probe $i$ lose a fraction $\ell_i$ of its squared response, one probe at a time. Both failure thresholds depend on the family only through $b$ and the least surviving weight $a$. For $a>0$ and relaxation $1/(t+2)$ with $t\ge0$, the smallest squared budget permitting a fixed step with spectral radius at least one is
 
 ```math
 \begin{aligned}
- a&=b-\max_i\ell_i\lVert w_i\rVert^2,\\[6pt]
- S&=\min\{(2t+2)^2a,(2t+4)(a+b)\}.
+ a&=b-\max_i\ell_i\lVert w_i\rVert^2,\\[8pt]
+ S&=\min\{(2t+2)^2a,(2t+4)(a+b)\}.\\[0pt]{}
 \end{aligned}
 ```
 
@@ -1307,25 +1450,31 @@ With more probes than dimensions and the same partial loss $0<\ell<1$, equal pro
 
 **[Four probes in the plane](References/Interfaces/redundant-frame.csv).** Two orthonormal bases rotated by $45^\circ$ share unit energy. (a) At equal allocation, a loss of $5/6$ gives thresholds $3.7354$ and $19/3$ for a quarter step. (b) At this loss, the spectral branches cross at allocations $1/7$ and $6/7$.
 
+[Back to contents](#contents)
+
 ## Spectra of BDDC and FETI-DP
 
 $T$ embeds assembled traces into the energy space, $L$ averages copies, $M$ measures jumps and $S$ lifts them. Assume $LT=I$, $MS=I$ and $TL+SM=I$. In [finite dimensions](References/Interfaces/README.md#setting), local adjoints use the energy inner product. The preconditioned operators are
 
 ```math
 \begin{aligned}
-K_p &= LL^{\ast}T^{\ast}T,\\[6pt]
-K_d &= S^{\ast}SMM^{\ast}.
+K_p &= LL^{\ast}T^{\ast}T,\\[8pt]
+K_d &= S^{\ast}SMM^{\ast}.\\[0pt]{}
 \end{aligned}
 ```
 
 The algebraic multiplicities $m_p(\lambda)$ and $m_d(\lambda)$ [agree](References/Interfaces/DualPrimal.lean#L311) for all real roots [except possibly at one](References/Interfaces/DualPrimal.lean#L318).
 
 ```math
-m_p(\lambda)=m_d(\lambda)\qquad(\lambda\ne1).
+\begin{gathered}
+m_p(\lambda)=m_d(\lambda)\qquad(\lambda\ne1).\\[0pt]{}
+\end{gathered}
 ```
 
 ```math
-m_p(1)-m_d(1)=\dim U-\dim W,
+\begin{gathered}
+m_p(1)-m_d(1)=\dim U-\dim W,\\[0pt]{}
+\end{gathered}
 ```
 
 where $U$ and $W$ are the assembled and multiplier spaces. For [three copies of one scalar](References/Interfaces/README.md#three-copies-of-a-shared-scalar) and two independent jumps, the multiplicities at one are one and two, respectively.
@@ -1341,12 +1490,16 @@ where $U$ and $W$ are the assembled and multiplier spaces. For [three copies of 
 
 **Dual lift.** (a) Nonunit eigenvalues coincide at all 32 stiffness ratios. The dashed line marks the extra primal root at one. (b) At contrast eight with fixed primal averaging, only the midpoint lift preserves complementarity. The [polynomial test](References/Interfaces/README.md#a-pair-of-local-interface-matrices) compares coefficients exactly. General spectral bounds use the energy norm of the averaging map.
 
+[Back to contents](#contents)
+
 ## Optimal reconstruction after two parallel updates
 
 With two subdomains, two parallel restricted additive Schwarz (RAS) exchanges return trace errors to their original interface. Let $T$ be the one-step error map and $P$ the [product of interface map norms](References/TwoPass.md). In finite dimensions,
 
 ```math
-\rho(T^2)\le P,\qquad \rho(T)\le\sqrt{P}.
+\begin{gathered}
+\rho(T^2)\le P,\qquad \rho(T)\le\sqrt{P}.\\[0pt]{}
+\end{gathered}
 ```
 
 [Gander, Loisel and Szyld (2012), Theorem 3.2](https://pure.hw.ac.uk/ws/portalfiles/portal/9225249/szyld2.pdf#page=9) analyze powers of $T^2$. The [four-node Poisson example](References/PoissonFour.lean#L48) distinguishes single updates from pairs.
@@ -1364,6 +1517,9 @@ With two subdomains, two parallel restricted additive Schwarz (RAS) exchanges re
 
 In the overlap, interior errors can decay more slowly than trace errors during the first pair.
 
+<details>
+<summary>Nodal error before and after reconstruction</summary>
+
 <p align="center">
   <a href="References/Figures/retained.svg">
     <picture>
@@ -1375,6 +1531,8 @@ In the overlap, interior errors can decay more slowly than trace errors during t
 
 **Trace and interior errors.** (a) Starting from unit error throughout the interior, two updates leave errors of 0.10 at nodes 2 and 8 and 0.25 at node 5. (b) The rescaled profiles agree one update later by [the identity](References/TwoPass.md#a-check-using-the-discrete-residual) $T^3=T/10$.
 
+</details>
+
 <a id="where-to-join-two-local-solutions"></a>
 
 ### Optimal cut on a uniform grid
@@ -1384,7 +1542,9 @@ On a uniform Poisson grid with $L$ intervals and integer endpoints $0<b<a<L$, so
 For each integer cut $b\le m<a$, retain the left solution through node $m$ and the right solution from node $m+1$ onward. With one-step error operator $T_m$ and $s=L-a$, the two-step gain $G(m)=\lVert T_m^2\rVert_\infty$ satisfies
 
 ```math
-G(m)=\frac{\max\{sm,b(L-m-1)\}}{a(L-b)}.
+\begin{gathered}
+G(m)=\frac{\max\{sm,b(L-m-1)\}}{a(L-b)}.\\[0pt]{}
+\end{gathered}
 ```
 
 As $m$ increases, the left term grows and the right shrinks.
@@ -1392,11 +1552,13 @@ As $m$ increases, the left term grows and the right shrinks.
 Let $\mathcal M$ be the set of cuts minimizing $G$. Set $D=s+b$ and divide $bL$ by $D$ to obtain $bL=kD+r$ with $0\le r<D$. [Comparing adjacent cuts](References/TwoPass.md#a-direct-integer-formula) gives
 
 ```math
+\begin{gathered}
 \mathcal M
 =\begin{cases}
 \{k\}, & r>0,\\[0.55em]
 \{k-1,k\}, & r=0.
-\end{cases}
+\end{cases}\\[0pt]{}
+\end{gathered}
 ```
 
 <p align="center">
@@ -1414,6 +1576,9 @@ The admissible integers bracketing $x=b(L-1)/D$ must be compared directly. In th
 
 The choice of cut affects the initial two-step gain. After the first reconstruction, the [cubic identity](References/OptimalCut.lean#L306) gives every cut the same two-step factor.
 
+<details>
+<summary>Proof dependencies for the uniform-grid cut</summary>
+
 <p align="center">
   <a href="References/Figures/cut_proof.svg">
     <picture>
@@ -1425,6 +1590,8 @@ The choice of cut affects the initial two-step gain. After the first reconstruct
 
 **OptimalCut.** The diagram shows 16 of 23 theorems and 21 direct references. [Assembly](References/OptimalCut.lean#L287) derives the operator from both local residual equations.
 
+</details>
+
 [Derivation](References/TwoPass.md#where-to-join-the-reconstructed-fields) · [Diagram PDF](References/Figures/cut_proof.pdf?raw=1) · [Proof inputs](References/cut_graph.csv)
 
 ### Unequal edge resistances
@@ -1432,7 +1599,9 @@ The choice of cut affects the initial two-step gain. After the first reconstruct
 For a chain of $N$ edges with resistances $r_e>0$ and exchange nodes $0<b<a<N$, the cumulative resistance $X_i$ up to node $i$ is
 
 ```math
-X_0=0,\qquad X_i=\sum_{e=0}^{i-1}r_e.
+\begin{gathered}
+X_0=0,\qquad X_i=\sum_{e=0}^{i-1}r_e.\\[0pt]{}
+\end{gathered}
 ```
 
 Total resistance is $D=X_N$, with exterior resistances $p=X_b$ and $r=D-X_a$.
@@ -1440,21 +1609,27 @@ Total resistance is $D=X_N$, with exterior resistances $p=X_b$ and $r=D-X_a$.
 For $b\le m<a$ the [two-step gain](References/Columns/ColumnCut.lean#L650) is
 
 ```math
-G(m)=\frac{\max\{rX_m,p(D-X_{m+1})\}}{X_a(D-p)}.
+\begin{gathered}
+G(m)=\frac{\max\{rX_m,p(D-X_{m+1})\}}{X_a(D-p)}.\\[0pt]{}
+\end{gathered}
 ```
 
 Moving the cut one step changes the contribution of a single node. The left and right contributions agree when $rY=p(D-Y)$, giving the target resistance
 
 ```math
-Y=\frac{pD}{p+r}=\frac{X_bX_N}{X_N-X_a+X_b}.
+\begin{gathered}
+Y=\frac{pD}{p+r}=\frac{X_bX_N}{X_N-X_a+X_b}.\\[0pt]{}
+\end{gathered}
 ```
 
 A cut is [optimal](References/Columns/ColumnCut.lean#L714) precisely when its interval contains the target.
 
 ```math
+\begin{gathered}
 m\in\mathcal M
 \quad\Longleftrightarrow\quad
-X_m\le Y\le X_{m+1}.
+X_m\le Y\le X_{m+1}.\\[0pt]{}
+\end{gathered}
 ```
 
 Two adjacent cuts tie only when the target coincides with a node.
@@ -1477,22 +1652,26 @@ Let $c_i$ denote the column of node $i$ on a finite nonempty grid. The left map 
 Fix a reference field $z$ and a nonempty box of initial fields $\ell\le u\le h$ ordered componentwise. For either composition $F$, the worst deviation of $F_i(u)$ at node $i$ is
 
 ```math
-E_i(F)=\sup_{\ell\le u\le h}\bigl|F_i(u)-z_i\bigr|.
+\begin{gathered}
+E_i(F)=\sup_{\ell\le u\le h}\bigl|F_i(u)-z_i\bigr|.\\[0pt]{}
+\end{gathered}
 ```
 
 Two parallel updates give left and right errors
 
 ```math
 \begin{aligned}
-L_i &= E_i(P\circ Q),\\[6pt]
-R_i &= E_i(Q\circ P).
+L_i &= E_i(P\circ Q),\\[8pt]
+R_i &= E_i(Q\circ P).\\[0pt]{}
 \end{aligned}
 ```
 
 Assume both suprema are finite at every node. Let $A_i$ be the largest left error through column $c_i$.
 
 ```math
-A_i=\max_{j:\,c_j\le c_i}L_j.
+\begin{gathered}
+A_i=\max_{j:\,c_j\le c_i}L_j.\\[0pt]{}
+\end{gathered}
 ```
 
 Mark column $c_i<a$ if any node in it satisfies $R_i>A_i$. Write $\mathcal C$ for the set of marked columns.
@@ -1500,7 +1679,9 @@ Mark column $c_i<a$ if any node in it satisfies $R_i>A_i$. Write $\mathcal C$ fo
 A [straight cut](References/Columns/ColumnCut.lean#L532) minimizing peak error is
 
 ```math
-m^\star=\max\bigl(\{b\}\cup\mathcal C\bigr).
+\begin{gathered}
+m^\star=\max\bigl(\{b\}\cup\mathcal C\bigr).\\[0pt]{}
+\end{gathered}
 ```
 
 If no marked column lies beyond $b$, the rule selects $b$.
@@ -1514,7 +1695,7 @@ If no marked column lies beyond $b$, the rule selects $b$.
   </a>
 </p>
 
-**Row-dependent cuts.** On the heterogeneous $15\times9$ grid at unit input radius, the best straight cut follows column 9. [Row-dependent cuts](References/Columns/ColumnCut.lean#L555) lower the peak error from 0.05520 to 0.04683 (15.17%) without a length penalty. [Independent calculations](References/Columns/matrix.py) reproduce the cuts and [ten straight-cut gains](References/Columns/limits.svg).
+**Row-dependent cuts.** Color shows the absolute error after two updates divided by the input radius. On the heterogeneous $15\times9$ grid at unit input radius, the best straight cut follows column 9. [Row-dependent cuts](References/Columns/ColumnCut.lean#L555) lower the peak error from 0.05520 to 0.04683 (15.17%) without a length penalty. [Independent calculations](References/Columns/matrix.py) reproduce the cuts and [ten straight-cut gains](References/Columns/limits.svg).
 
 <a id="how-far-must-the-cut-move-between-rows"></a>
 
@@ -1536,13 +1717,17 @@ A shift of at most one column per row reduces the optimal two-step gain from 0.0
 Let $t_p$ be the last column retained on the left in row $p$. For a movement limit $s$, require $b\le t_p<a$ and $|t_p-t_q|\le s|p-q|$. If the right error at node $i$ exceeds $v$, the cut in row $r_i$ must reach column $c_i$. In row $q$, the [smallest candidate cut](References/Columns/ColumnCut.lean#L827) is
 
 ```math
-t_q(v)=\max\bigl(\{b\}\cup B_q(v)\bigr),
+\begin{gathered}
+t_q(v)=\max\bigl(\{b\}\cup B_q(v)\bigr),\\[0pt]{}
+\end{gathered}
 ```
 
 where the nodes that require the left solution impose the lower bounds
 
 ```math
-B_q(v)=\{c_i-s|r_i-q|:R_i>v\}.
+\begin{gathered}
+B_q(v)=\{c_i-s|r_i-q|:R_i>v\}.\\[0pt]{}
+\end{gathered}
 ```
 
 If this cut violates either constraint, the problem is infeasible. Incompatible site pairs determine the [exact optimum](References/Columns/Corridor.md) after any positive number of parallel updates. Each solver reads only its exchange column. The schedule is fixed before the initial field is chosen. If [site scores](References/Columns/ColumnCut.lean#L1148) have errors at most $\varepsilon$, the cut costs at most $2\varepsilon$ above the optimum. This bound is [sharp for general score tables](References/Columns/ColumnCut.lean#L1189).
@@ -1552,13 +1737,17 @@ If this cut violates either constraint, the problem is infeasible. Incompatible 
 If $P$ and $Q$ preserve componentwise order, either composition $F$ satisfies
 
 ```math
-F_i(\ell)\le F_i(u)\le F_i(h).
+\begin{gathered}
+F_i(\ell)\le F_i(u)\le F_i(h).\\[0pt]{}
+\end{gathered}
 ```
 
 Both endpoints are attainable, so the [maximum error](References/Columns/ColumnCut.lean#L177) at node $i$ is
 
 ```math
-E_i(F)=\max\!\{z_i-F_i(\ell),F_i(h)-z_i\}.
+\begin{gathered}
+E_i(F)=\max\!\{z_i-F_i(\ell),F_i(h)-z_i\}.\\[0pt]{}
+\end{gathered}
 ```
 
 The [existence and comparison theorem](References/Columns/ColumnCut.lean#L443) specifies the sign, grounding, continuity and boundary-weight assumptions. [Signed transfer weights](References/Columns/ColumnCut.lean#L475) can invalidate the formula.
@@ -1576,6 +1765,9 @@ A cubic reaction acts on the first six columns.
 
 **Cubic reaction.** Input radii 1, 4 and 16 give optimal cuts after columns 9, 10 and 11, respectively. Color represents absolute error divided by the input radius.
 
+<details>
+<summary>Optimal columns at the sampled input radii</summary>
+
 <p align="center">
   <a href="References/Columns/amplitude.svg">
     <picture>
@@ -1587,7 +1779,11 @@ A cubic reaction acts on the first six columns.
 
 **Sampled radii.** [Verification](References/Columns/verify.py) identifies the optimal cut at each of eleven radii using 10,368 rational residual inequalities. The transition radii between samples remain undetermined.
 
+</details>
+
 [Derivation](References/Columns/ColumnCut.md) · [Proof map](References/Columns/proof.svg) · [Literature](References/Columns/Sources.md)
+
+[Back to contents](#contents)
 
 <a id="when-a-neural-operator-predicts-the-reaction"></a>
 
@@ -1598,26 +1794,34 @@ The outward FE reactions $r_N(x)$ and $r_D(x)$ at displacement $x$ include appli
 For symmetric positive definite receiving stiffness $N$ and nonzero relaxation $\omega$, the [update](DDM/Interface.lean#L43) is
 
 ```math
-x^+=x-\omega N^{-1}\bigl(r(x)+\delta(x)\bigr).
+\begin{gathered}
+x^+=x-\omega N^{-1}\bigl(r(x)+\delta(x)\bigr).\\[0pt]{}
+\end{gathered}
 ```
 
 Invertibility of $N$ gives the [fixed-point condition](DDM/Interface.lean#L46)
 
 ```math
-x^+=x \quad\Longleftrightarrow\quad r(x)=-\delta(x).
+\begin{gathered}
+x^+=x \quad\Longleftrightarrow\quad r(x)=-\delta(x).\\[0pt]{}
+\end{gathered}
 ```
 
 Prediction error can mask a force imbalance. The [solver](docs/Results.md#learned-reactions-on-the-poisson-mesh) compares each prediction with the FE reaction at the same displacement. In the norm defined by $\lVert v\rVert_{N^{-1}}^2=v^\top N^{-1}v$, acceptance requires
 
 ```math
+\begin{gathered}
 \lVert\delta(x)\rVert_{N^{-1}}
-\le\eta\,\lVert r(x)+\delta(x)\rVert_{N^{-1}}.
+\le\eta\,\lVert r(x)+\delta(x)\rVert_{N^{-1}}.\\[0pt]{}
+\end{gathered}
 ```
 
 Otherwise, the solver uses the FE reaction. Let $D\succeq0$ be the stiffness of the subdomain whose reaction we predict. Assume $N+D\preceq\Lambda N$ with $\Lambda\ge1$. For $\eta\ge0$, the [iteration converges in energy](DDM/MatrixEnergy.lean#L199) to the unique equilibrium for any prediction sequence if
 
 ```math
-0<\omega\Lambda<2(1-\eta).
+\begin{gathered}
+0<\omega\Lambda<2(1-\eta).\\[0pt]{}
+\end{gathered}
 ```
 
 In the Poisson test, both acceptance and the [nodal stopping bound](#learned-and-exact-reactions-on-the-same-mesh) require FE evaluation.
@@ -1629,13 +1833,17 @@ Let $T$ and $M$ denote the exact Dirichlet–Neumann error map and the relaxed e
 For $\rho\ge0$ and positive $\eta,\varepsilon,\tau$, vary $T$, $M$ and $A=K-N$ independently within these bounds. The [gain](References/Interfaces/DualPrimal.lean#L17744) is at most $\rho+\tau$ for all admissible losses and triples exactly when
 
 ```math
- D\ge\left(\frac{\eta\varepsilon}{\tau}\right)^2.
+\begin{gathered}
+ D\ge\left(\frac{\eta\varepsilon}{\tau}\right)^2.\\[0pt]{}
+\end{gathered}
 ```
 
 In the [six-mode example](References/Interfaces/LinearStep.md), both stiffness matrices are identities and the relaxation weight is $1/4$. The directionally optimal design gives $D=1/165$ and the sharp uniform bound
 
 ```math
- q(\varepsilon)=\frac12+\frac{\sqrt{165}}4\varepsilon.
+\begin{gathered}
+ q(\varepsilon)=\frac12+\frac{\sqrt{165}}4\varepsilon.\\[0pt]{}
+\end{gathered}
 ```
 
 <p align="center">
@@ -1654,13 +1862,18 @@ In the [six-mode example](References/Interfaces/LinearStep.md), both stiffness m
 For symmetric positive semidefinite $N$ in this example, set $c=\sqrt{165} \varepsilon$. The [sharp gain](References/Interfaces/LinearStep.md#positive-semidefinite-reactions) becomes
 
 ```math
+\begin{gathered}
 \Psi(c)=
 \begin{cases}
-\dfrac{1}{2}+\dfrac{c}{4}, & 0\le c\le 1,\\[7pt]
-\dfrac{3}{4}, & 1<c\le 5,\\[7pt]
+\dfrac{1}{2}+\dfrac{c}{4}, & 0\le c\le 1,\\[8pt]
+\dfrac{3}{4}, & 1 < c\le 5,\\[8pt]
 \dfrac{c}{4}-\dfrac{1}{2}, & c>5.
-\end{cases}
+\end{cases}\\[0pt]{}
+\end{gathered}
 ```
+
+<details>
+<summary>Positive semidefinite reactions and odd iterates</summary>
 
 <p align="center">
   <a href="References/Interfaces/passive.svg">
@@ -1673,6 +1886,8 @@ For symmetric positive semidefinite $N$ in this example, set $c=\sqrt{165} \vare
 
 At weight $1/4$, symmetry and positive semidefiniteness triple the [error threshold](References/Interfaces/DualPrimal.lean#L18183). In (a), the horizontal axis and legend give $c$. The gain reaches one at $c=2$ (dashed) and $c=6$ (solid). In (b), the signed first component starts at one with multipliers $3/4$, $-3/4$, $-1$ and $-17/16$. Only odd steps distinguish the first two trajectories. The [table](References/Interfaces/passive.csv) includes the initial state and twelve updates.
 
+</details>
+
 The [optimal common weight](References/Interfaces/DualPrimal.lean#L18445) is $2/(4+c-\min(c,1))$. At $c=6$, reducing the weight from $1/4$ to $2/9$ lowers the [gain](References/Interfaces/DualPrimal.lean#L18464) from one to $7/9$. A [nonsymmetric example](References/Interfaces/LinearStep.md#the-role-of-reciprocity) shows why positive work alone is insufficient.
 
 ### Optimal trace score at the minimax gain
@@ -1680,12 +1895,17 @@ The [optimal common weight](References/Interfaces/DualPrimal.lean#L18445) is $2/
 Fix $\omega=1/4$. Let $F(d)$ be the [best trace score](References/Interfaces/Corners.md#five-corners-in-six-dimensions) with directional floor $d$. For normalized squared allowance $z=165\varepsilon^2/25>0$, the [best score](References/Interfaces/LinearStep.md#optimal-trace-score-at-the-minimax-gain) among minimax six-probe designs is $F(d_{\mathrm{req}})$, where
 
 ```math
+\begin{gathered}
 165d_{\mathrm{req}}=
 \begin{cases}
-z, & 1/25\le z\le 1,\\[6pt]
+z, & 1/25\le z\le 1,\\[8pt]
 1, & \text{otherwise}.
-\end{cases}
+\end{cases}\\[0pt]{}
+\end{gathered}
 ```
+
+<details>
+<summary>The jump in the required directional floor</summary>
 
 <p align="center">
   <a href="References/Interfaces/allowance.svg">
@@ -1698,19 +1918,24 @@ z, & 1/25\le z\le 1,\\[6pt]
 
 **[Trace score](References/Interfaces/DualPrimal.lean#L18283).** At $z=1/25$ the minimax gain levels off and the floor in (a) drops. In (b), the loss relative to $F(0)$ falls from 0.25004% to zero, stays there through $z=264/265$, then rises continuously to 0.25004% at $z=1$. The [data](References/Interfaces/allowance.csv) resolve both sides of the jump.
 
+</details>
+
 ### A sharp threshold without symmetry
 
 For a real two-dimensional discrepancy $A$, assume $x^\top(I-A)x\ge 0$ for all $x$. Give the second column weight $g\ge1$ in the squared cost $c^2=\lVert Ae_1\rVert_2^2+g\lVert Ae_2\rVert_2^2$. The [least cost](References/Interfaces/Oblique.md) at which the Euclidean operator norm of $(2I+A)/4$ reaches one is determined by the unique nonnegative root $r$.
 
 ```math
 \begin{aligned}
- g r(2+r)^3 &= 8(r+4),\\[7pt]
- a &= 2+\frac{4}{2+r},\\[7pt]
- c_{\min}(g)^2 &= a^2+g r^2.
+ g r(2+r)^3 &= 8(r+4),\\[8pt]
+ a &= 2+\frac{4}{2+r},\\[8pt]
+ c_{\min}(g)^2 &= a^2+g r^2.\\[0pt]{}
 \end{aligned}
 ```
 
 The [minimizer](References/Interfaces/Oblique.md#unique-minimum-and-equality) has column lengths $a,r$. With equal weights, a [matrix at this threshold](References/Interfaces/Oblique.md#one-step-and-many-steps) reduces every error norm by a factor of four in four steps.
+
+<details>
+<summary>The critical cost at a fixed column weight</summary>
 
 <p align="center">
   <a href="References/Interfaces/oblique.svg">
@@ -1723,16 +1948,22 @@ The [minimizer](References/Interfaces/Oblique.md#unique-minimum-and-equality) ha
 
 In (a), the $g$ axis is logarithmic. At $g=25$ the threshold is about $3.93191$. In (b), the squared cost along the unit-gain curve reaches its minimum at $b\approx0.13583$, where it equals $15.45989$. Using only the first column gives $b=0$ and a squared cost of $16$. The [table](References/Interfaces/oblique.csv) gives rational bounds and exact samples.
 
+</details>
+
+[Back to contents](#contents)
+
 ### One step and spectral stability
 
 Under the same planar constraint, $c_{\mathrm{spec}}$ is the [least cost](References/Interfaces/Spectral.md) for a fixed $T=(2I+A)/4$ to reach unit spectral radius.
 
 ```math
+\begin{gathered}
  c_{\mathrm{spec}}(g)=
  \begin{cases}
-   \sqrt{8(1+g)} & 1\le g\le 7/2,\\[6pt]
+   \sqrt{8(1+g)} & 1\le g\le 7/2,\\[8pt]
    6 & g>7/2.
- \end{cases}
+ \end{cases}\\[0pt]{}
+\end{gathered}
 ```
 
 <p align="center">
@@ -1749,8 +1980,13 @@ In (a), the $g$ axis is logarithmic. Below $g=7/2$, a conjugate pair on the unit
 For $0<\omega\le1/2$ set $T_\omega=(1-2\omega)I+\omega A$. Given $c\ge0$, every fixed admissible $A$ costing at most $c$ satisfies $\rho(T_\omega)<1$ [exactly when](References/Interfaces/Spectral.md)
 
 ```math
- \omega(c+2)<2,\qquad \omega c^2<2(1+g).
+\begin{gathered}
+ \omega(c+2)<2,\qquad \omega c^2<2(1+g).\\[0pt]{}
+\end{gathered}
 ```
+
+<details>
+<summary>Relaxation limits and changes of the critical mode</summary>
 
 <p align="center">
   <a href="References/Interfaces/spectral_cap.svg">
@@ -1763,12 +1999,14 @@ For $0<\omega\le1/2$ set $T_\omega=(1-2\omega)I+\omega A$. Given $c\ge0$, every 
 
 In (a), the upper limit on stable relaxation weights [is attained](References/Interfaces/spectral_cap.csv) only on the initial plateau. At $c=4$, equal weights require $\omega<1/4$, while $g=25$ allows $\omega<1/3$. On the log–log axes in (b), each weight follows the solid curve up to the marked cost and its own broken curve thereafter.
 
+</details>
+
 Set $t=1/\omega-2$. The [least squared cost for unit gain](References/Interfaces/Spectral.md#strict-separation) is
 
 ```math
 \begin{aligned}
- m_t(g)&=\left(2+\frac{2t}{2+r}\right)^2+gr^2,\\[7pt]
- gr(2+r)^3&=4t(2+r+t),\qquad r\ge0.
+ m_t(g)&=\left(2+\frac{2t}{2+r}\right)^2+gr^2,\\[8pt]
+ gr(2+r)^3&=4t(2+r+t),\qquad r\ge0.\\[0pt]{}
 \end{aligned}
 ```
 
@@ -1776,13 +2014,16 @@ The [spectral threshold](References/Interfaces/Spectral.md#two-distinct-failures
 
 ```math
 \begin{aligned}
- s_t(g)&=\min\{s_{-},s_{\mathrm{rot}}\},\\[6pt]
- s_{-}&=(2t+2)^2,\\[4pt]
- s_{\mathrm{rot}}&=(2t+4)(1+g).
+ s_t(g)&=\min\{s_{-},s_{\mathrm{rot}}\},\\[8pt]
+ s_{-}&=(2t+2)^2,\\[8pt]
+ s_{\mathrm{rot}}&=(2t+4)(1+g).\\[0pt]{}
 \end{aligned}
 ```
 
 For every $\omega<1/2$ in this range, the unit-gain threshold is lower. At $\omega=1/2$ both thresholds equal $c=2$.
+
+<details>
+<summary>The gap between one-step and spectral thresholds</summary>
 
 <p align="center">
   <a href="References/Interfaces/gainwindow.svg">
@@ -1795,20 +2036,26 @@ For every $\omega<1/2$ in this range, the unit-gain threshold is lower. At $\ome
 
 **[Spectral stability without guaranteed one-step contraction](References/Interfaces/Spectral.md#strict-separation).** Both panels plot log-scaled cost $c$ against relaxation $\omega$. Shading includes $c=\sqrt{m_t(g)}$ (solid) and excludes $c=\sqrt{s_t(g)}$ (dashed). At $\omega=1/4$ the thresholds are $\sqrt{12}$ and $4$ for equal weights, about $3.93191$ and exactly $6$ for $g=25$. The diamond marks $2$ at $\omega=1/2$.
 
+</details>
+
 ### Changing the reaction between exchanges
 
 All updates share a fixed point. Both $I-A_j$ and $I$ do nonnegative work. Each $A_j$ has squared Frobenius norm at most $B$ in an orthonormal basis. With constant relaxation $0<\omega\le1/2$, the error satisfies
 
 ```math
+\begin{gathered}
  t=\omega^{-1}-2,\qquad
- x_{j+1}=\frac{tI+A_j}{t+2}\,x_j.
+ x_{j+1}=\frac{tI+A_j}{t+2}\,x_j.\\[0pt]{}
+\end{gathered}
 ```
 
 At quarter relaxation, set $b=\sqrt5-1$ and alternate this matrix with its transpose.
 
 ```math
- A=\begin{pmatrix}0&-b\\[3pt]2+b&0\end{pmatrix},
- \qquad \lVert A\rVert_F^2=12.
+\begin{gathered}
+ A=\begin{pmatrix}0&-b\\[8pt]2+b&0\end{pmatrix},
+ \qquad \lVert A\rVert_F^2=12.\\[0pt]{}
+\end{gathered}
 ```
 
 <p align="center">
@@ -1825,12 +2072,17 @@ At quarter relaxation, set $b=\sqrt5-1$ and alternate this matrix with its trans
 Under arbitrary switching, the [maximum norm ratio](References/Interfaces/Exchange.md#the-sharp-gain-at-every-horizon) after $m$ exchanges is $L^m$. Set $R=\sqrt{4t(t+1)+B}$. In real inner product spaces of finite dimension at least two,
 
 ```math
+\begin{gathered}
  (t+2)L=
  \begin{cases}
-  t+\sqrt B, & B\le1,\\[6pt]
+  t+\sqrt B, & B\le1,\\[8pt]
   R-t, & B>1.
- \end{cases}
+ \end{cases}\\[0pt]{}
+\end{gathered}
 ```
+
+<details>
+<summary>Single and repeated exchanges at three budgets</summary>
 
 <p align="center">
   <a href="References/Interfaces/exchange-envelope.svg">
@@ -1843,17 +2095,24 @@ Under arbitrary switching, the [maximum norm ratio](References/Interfaces/Exchan
 
 Uniform exponential decay holds exactly when $B<4(t+1)$. At $\omega=1/4$, the [largest norm ratios after twelve exchanges](References/Interfaces/exchange-envelope.csv) are approximately $0.341$, $1$ and $2.550$ for budgets $8$, $12$ and $16$, respectively. Panel (b) uses a logarithmic vertical scale.
 
+</details>
+
 ### Optimal relaxation for changing reactions
 
 One [constant relaxation](References/Interfaces/Exchange.md#optimal-constant-relaxation) uniquely minimizes worst-case growth at every positive horizon. Set $B_0=6-2\sqrt5$ and, for $B>B_0$, $s=\sqrt{(B-1)/(B+4)}$. Then
 
 ```math
+\begin{gathered}
  \omega_{\ast}(B)=
  \begin{cases}
   \dfrac12, & B\le B_0,\\[10pt]
   \dfrac{6-4s}{B+8}, & B>B_0.
- \end{cases}
+ \end{cases}\\[0pt]{}
+\end{gathered}
 ```
+
+<details>
+<summary>Optimal relaxation compared with a quarter step</summary>
 
 <p align="center">
   <a href="References/Interfaces/optimal-exchange.svg">
@@ -1866,15 +2125,22 @@ One [constant relaxation](References/Interfaces/Exchange.md#optimal-constant-rel
 
 At $B=12$ the [optimum](References/Interfaces/optimal-exchange.csv) $(6-\sqrt{11})/20\approx0.13417$ reduces the worst one-step gain from $1$ to about $0.92665$, giving $0.40086$ after twelve linear exchanges. Bias at the common fixed point adds a forcing term.
 
+</details>
+
 ### Stability under weighted measurements
 
 Let $t=1/\omega-2\ge0$. At each exchange the linear discrepancy $A_j$ may change, subject to nonnegative work of $I-A_j$ and the same equilibrium. Give one direction of a fixed orthonormal basis weight one and every other direction weight at least $g$. Set $s=(t+2)(2t+1)$. Under the budget $\sum_i q_i\lVert A_j e_i\rVert^2\le B$, [uniform exponential decay](References/Interfaces/Switching.md) in any real finite dimension of at least two holds exactly for $B<B_{\rm crit}$ in the following range.
 
 ```math
- B_{\rm crit}=(2t+2)^2,\qquad g\ge s^2.
+\begin{gathered}
+ B_{\rm crit}=(2t+2)^2,\qquad g\ge s^2.\\[0pt]{}
+\end{gathered}
 ```
 
 The restriction on $g$ suffices for this threshold. For $1\le g<(t+1)^2$, [two reflected matrices](References/Interfaces/Switching.md#a-necessary-weight-in-the-plane) return a nonzero error in two exchanges below that budget. A [product bound](References/Interfaces/Switching.md#changes-of-measurement-basis-and-relaxation) also allows the measured axes, budgets and relaxation to vary.
+
+<details>
+<summary>Norm growth during the first exchange</summary>
 
 <p align="center">
   <a href="References/Interfaces/weighted-switch.svg">
@@ -1887,6 +2153,8 @@ The restriction on $g$ suffices for this threshold. For $1\le g<(t+1)^2$, [two r
 
 **[Weighted exchanges](References/Interfaces/weighted-switch.csv).** (a) At $t=2$, the critical budget is $36$ for $g\ge400$. The necessary weight is at least $9$. (b) With $g=400$ and $B=25$, the first exchange raises the squared Euclidean error by a factor $17/16$ but reduces the weighted energy to $9/80$ of its initial value.
 
+</details>
+
 ### Critical measurement weight
 
 The [finite-product criterion](References/Interfaces/Coupling/Weights.md) closes the interval between a necessary weight and a sufficient bound. Put $M=2t+2$ and let $z$ be the unit-cost axis. Write $H(A)=\lVert Az\rVert^2$ and $D(A)$ for the remaining squared column norms weighted by their fixed baseline prices. The measured cost is $H(A)+gD(A)$.
@@ -1896,8 +2164,8 @@ For a list $W$ of admissible discrepancies with $H(A)<M^2$, let $P_W$ be the ord
 ```math
 \begin{aligned}
 p(W)&=\min_{\substack{A\in W\\D(A)>0}}
-\frac{M^2-H(A)}{D(A)},\\[7pt]
-g_{\ast}&=\sup\big(\{1\}\cup\{p(W)\}\big).
+\frac{M^2-H(A)}{D(A)},\\[8pt]
+g_{\ast}&=\sup\big(\{1\}\cup\{p(W)\}\big).\\[0pt]{}
 \end{aligned}
 ```
 
@@ -1914,17 +2182,24 @@ Uniform exponential decay for arbitrary products at **every** fixed budget $0\le
 
 **A gap between stability and a quadratic estimate.** At fixed minimum price $m$, both thresholds divided by $t^3$ tend to $1/(4m)$. Panel (a) varies the price at $t=2$. Panel (b) fixes $m=1$. The shaded estimates apply for $t\ge18$. [Proof and dimension reduction](References/Interfaces/Coupling/Weights.md#reduction-to-three-coordinates)
 
+[Back to contents](#contents)
+
 ### Relaxation with varying budgets
 
 For separate isotropic budgets $B_j$, write $v_B=\omega_{\ast}(B)$ and let $G_B$ be its worst one-step gain. Even a policy $\pi$ that observes each current matrix before selecting the weight cannot improve on the [prescribed schedule](References/Interfaces/Vary.md). For $u_0\ne0$,
 
 ```math
+\begin{gathered}
  \min_\pi\sup_{A_0,\ldots,A_{n-1}}
  \frac{\lVert u_n\rVert}{\lVert u_0\rVert}
- =\prod_{j=0}^{n-1}G_{B_j}.
+ =\prod_{j=0}^{n-1}G_{B_j}.\\[0pt]{}
+\end{gathered}
 ```
 
 For each nonzero input, one admissible matrix forces an excess squared gain of at least $c_B(r-v_B)^2$ for every response $0<r\le1/2$. The [largest such coefficient](References/Interfaces/Vary.md#sharp-quadratic-loss) is $c_B=(1-G_B^2)/v_B^2$.
+
+<details>
+<summary>Optimal weights for alternating budgets</summary>
 
 <p align="center">
   <a href="References/Interfaces/varied-exchanges.svg">
@@ -1937,17 +2212,24 @@ For each nonzero input, one admissible matrix forces an excess squared gain of a
 
 **[Alternating budgets](References/Interfaces/varied-exchanges.csv).** (a) Six pairs of budgets $1$ and $16$ give final ratios of $1$ at a half step, $0.28422$ at a quarter step and $0.01101$ with optimal weights. (b) At $B=16$, the example attains $c_{16}=8\sqrt3-4$. The dashed curve uses coefficient one.
 
+</details>
+
 ### Completing a dissipative matrix
 
 Among matrices with first column $(1,3)^\top$ and nonnegative work, the [minimum squared Frobenius norm](References/Interfaces/Completion.md) is $12$, even over the complex numbers. The [2021 preprint, equation (3.16)](References/Interfaces/ScalingSources.md#minimum-norm-with-one-prescribed-column) gives $19$. The feasible second columns $(-1,1)^\top$ and $(-3,0)^\top$ yield squared norms $12$ and $19$, respectively.
 
 ```math
+\begin{gathered}
  \begin{aligned}
- M&=\begin{pmatrix}1&u\\[3pt]3&v\end{pmatrix},\\[6pt]
+ M&=\begin{pmatrix}1&u\\[8pt]3&v\end{pmatrix},\\[8pt]
  \lVert M\rVert_F^2&=10+u^2+v^2
  \qquad (u,v\in\mathbb{R}).
- \end{aligned}
+ \end{aligned}\\[0pt]{}
+\end{gathered}
 ```
+
+<details>
+<summary>Feasible columns and the least squared norm</summary>
 
 <p align="center">
   <a href="References/Interfaces/completion.svg">
@@ -1960,6 +2242,8 @@ Among matrices with first column $(1,3)^\top$ and nonnegative work, the [minimum
 
 In (a), feasible real columns satisfy $4v\ge(u+3)^2$. The circle $u^2+v^2=2$ touches the boundary at $(-1,1)$. In (b), the [minimum for each fixed upper entry](References/Interfaces/completion.csv) lies on this boundary. The square at $(-3,0)$ marks a squared norm of $19$. The dot marks the unique minimum of $12$.
 
+</details>
+
 For real $(a,b)^\top$ with $a>0$, write $b=a(r^3+2r)$. The [unique optimal column](References/Interfaces/Completion.md#an-arbitrary-real-first-column-with-positive-leading-entry) is $(-ar^3,ar^2)^\top$. The quoted squared norm exceeds the minimum by $a^2(3r^4+4r^2)$. Gillis and Sicilia’s later analysis also implies the real minimum.
 
 ### Cancellation in nested iterations
@@ -1968,11 +2252,14 @@ For $F(x)=x/2$ and $S(y)=-y/2$, the unperturbed composition fixes zero. Adding o
 
 ```math
 \begin{aligned}
-x_{m+1} &= S(F(x_m)+1)+\delta\\[5pt]
+x_{m+1} &= S(F(x_m)+1)+\delta\\[8pt]
         &= -\frac{x_m}{4}+\delta-\frac{1}{2},\\[8pt]
-x_\infty &= \frac{4}{5}\left(\delta-\frac{1}{2}\right).
+x_\infty &= \frac{4}{5}\left(\delta-\frac{1}{2}\right).\\[0pt]{}
 \end{aligned}
 ```
+
+<details>
+<summary>Cancellation of persistent inner and outer errors</summary>
 
 <p align="center">
   <a href="References/Interfaces/nested.svg">
@@ -1985,6 +2272,8 @@ x_\infty &= \frac{4}{5}\left(\delta-\frac{1}{2}\right).
 
 **Persistent errors can cancel.** In (a), all runs start at $x_0=1$. The outer map turns the inner error into $-1/2$. At $\delta=1/2$, every iterate matches the unperturbed run. In (b), the signed limit (solid) has magnitude at most $4(\delta+1/2)/3$ (dashed) for $0\le\delta\le1$. Bound (17) equals $4/3$ at cancellation. The [counterexample](References/Interfaces/DualPrimal.lean#L18643) concerns the necessity of separate decay for individual runs in [Birken’s preprint, v2, Theorem 4](References/Interfaces/NestedErrors.md#the-pointwise-converse). The [data](References/Interfaces/nested.csv) cover 41 outer errors.
 
+</details>
+
 For a contractive composition, a convergent run has the exact limit precisely when the [signed full-step error](References/Interfaces/DualPrimal.lean#L18553) tends to zero. Consider [two convergent runs](References/Interfaces/NestedErrors.md#two-trajectories-with-opposite-outer-errors) with identical inner and opposite outer errors. If the outer map has a Lipschitz inverse on its range, both limits are exact if and only if both errors tend to zero.
 
 ### Newton steps on the full and reduced systems
@@ -1996,8 +2285,10 @@ Start inexact solves at $v=Ru$ with relative tolerance $\eta\ge0$. Bound each li
 Assume $\lVert G'(v)w\rVert\ge\beta\lVert w\rVert$ for every $w$, with $`\beta>0`$. Then the [trace discrepancy after one step](References/NewtonBudget.lean#L17) satisfies
 
 ```math
+\begin{gathered}
 \lVert v^+-Ru^+\rVert
-\le \frac{2\eta\lVert R\rVert\lVert F(u)\rVert}{\beta}.
+\le \frac{2\eta\lVert R\rVert\lVert F(u)\rVert}{\beta}.\\[0pt]{}
+\end{gathered}
 ```
 
 The [factor two is sharp](References/NewtonBudget.lean#L40). Errors in a learned approximation of the reduced residual and its derivative contribute [two additional terms](References/NewtonDefect.lean#L23).
@@ -2018,8 +2309,10 @@ In (a), $F(x)=1+x$ and $G(x)=1+2x$ agree at zero but have different slopes. One 
 Consider two uncoupled modes with impedances $t_1=1$ and $t_2=16$. Each pass uses the same positive parameter $p$. The additive perturbation has Lipschitz constant at most $\varepsilon_i\ge0$ on mode $i$. The sharp Lipschitz constant for a round trip is
 
 ```math
+\begin{gathered}
 Q(p)=\max_{i=1,2}
-\left(\left|\frac{p-t_i}{p+t_i}\right|+\varepsilon_i\right)^2.
+\left(\left|\frac{p-t_i}{p+t_i}\right|+\varepsilon_i\right)^2.\\[0pt]{}
+\end{gathered}
 ```
 
 <p align="center">
@@ -2033,6 +2326,9 @@ Q(p)=\max_{i=1,2}
 
 With exact reflections, the minimum is $9/25$ at $p=4$. With $\varepsilon_1=4/9$ and $\varepsilon_2=0$, this choice permits amplification by $(47/45)^2$. The minimum shifts to $49/81$ at $p=2$. The [finite-band calculation](References/RobinBand.md) and [admissible parameter intervals](References/ModeBudget.md) assume prescribed, uncoupled modes.
 
+<details>
+<summary>Robin transmission with equal and unequal spectra</summary>
+
 <p align="center">
   <a href="References/Figures/unpaired.svg">
     <picture>
@@ -2044,11 +2340,18 @@ With exact reflections, the minimum is $9/25$ at $p=4$. With $\varepsilon_1=4/9$
 
 For [one Robin–Neumann exchange](References/UnpairedRobin.md) over independent ranges $f\ge1$ and $1\le g\le16$, the worst $`|p-g|/(p+f)`$ attains its minimum at $p=8.5$ with factor $15/19$. At $p=4$, $(f,g)=(1,16)$ gives 2.4.
 
+</details>
+
 To estimate asymptotic growth for a fixed linear map with [random probes](References/PowerTests.md), first choose a sufficiently long horizon, then increase the sample size. Uniform bounds over all bounded linear maps on a real Hilbert space require [directional coverage](References/ProbeCoverage.md). If each unit vector has absolute inner product at least $c>0$ with some unit probe $x_j$, then
 
 ```math
-\lVert A\rVert\le\frac{\max_j \lVert A x_j\rVert}{c}.
+\begin{gathered}
+\lVert A\rVert\le\frac{\max_j \lVert A x_j\rVert}{c}.\\[0pt]{}
+\end{gathered}
 ```
+
+<details>
+<summary>A nonnormal map and a rotating rank-one map</summary>
 
 <p align="center">
   <a href="References/Figures/sampling.svg">
@@ -2061,6 +2364,8 @@ To estimate asymptotic growth for a fixed linear map with [random probes](Refere
 
 In (a), as the horizon $K$ grows, transient amplification gives way to an asymptotic factor of 0.6. In [panel (b)](References/Figures/README.md#long-run-growth-and-a-finite-test), the larger of the two gains at 45 degrees rounds to 0.849. Applying the coverage factor $c=1/\sqrt{2}$ to the unrounded gain recovers the norm 1.2. The uniform inequality also implies coverage.
 
+</details>
+
 [All 18 panels and data](References/Figures/README.md) · [Vector PDF](References/Figures/examples.pdf?raw=1) · [Source editions](References/EditionNotes.md) · [Proof register](References/Companions.md)
 
 ### Reconstruction from a limited number of reactions
@@ -2070,7 +2375,9 @@ Consider $Ax=f$ on a finite-dimensional real space $V$. The load $f$ and the sym
 A deterministic algorithm can adapt each query to earlier responses. Querying $x$ returns $Ax$ exactly. Set $t=(q-1)/(q+1)$. The initial compliance width is
 
 ```math
-\Delta_0=(1-q^{-2})f^\top B^{-1}f.
+\begin{gathered}
+\Delta_0=(1-q^{-2})f^\top B^{-1}f.\\[0pt]{}
+\end{gathered}
 ```
 
 After $n$ queries these minimax bounds are attainable and sharp for every indicated dimension $d=\dim V$.
@@ -2085,6 +2392,8 @@ For $q=2$, $t=1/3$. Under the first dimension bound, one optimal query leaves on
 The squared energy error of a reconstruction $y$ is $(y-A^{-1}f)^\top A(y-A^{-1}f)$. Only queries to the unknown operator count. Solves with known matrices are free. The [heavy-ball construction](Supplements/Probes/Momentum.md) uses a specific starting pair. Restricting the physical coefficients may simplify identification.
 
 [Derivation and example](Supplements/Probes/Adaptive.md) · [Source comparisons](Supplements/Probes/Sources.md) · [Limits on priority claims](Supplements/Probes/Sources.md#source-status-and-priority)
+
+[Back to contents](#contents)
 
 ## Numerical experiments
 
@@ -2133,13 +2442,17 @@ Method (a) accepts every prediction. Method (b) applies the [FE fallback criteri
 Let $S$ be the interface stiffness matrix, $g$ the condensed load and $r_k=Sx_k-g$ the residual. On this mesh, the [discrete maximum principle](docs/Proofs.md#a-field-error-bound-without-a-reference-solve) implies that the maximum nodal error $E_k$ occurs on the interface for exact interior solves.
 
 ```math
-E_k=\lVert S^{-1}r_k\rVert_\infty.
+\begin{gathered}
+E_k=\lVert S^{-1}r_k\rVert_\infty.\\[0pt]{}
+\end{gathered}
 ```
 
 Precomputing the inverse norm gives a stopping test based on the residual.
 
 ```math
-E_k\le B_k=\lVert S^{-1}\rVert_\infty\,\lVert r_k\rVert_\infty.
+\begin{gathered}
+E_k\le B_k=\lVert S^{-1}\rVert_\infty\,\lVert r_k\rVert_\infty.\\[0pt]{}
+\end{gathered}
 ```
 
 The computed bound first fell below $10^{-8}$ at **step 29**, after five predictions and 24 FE corrections. The bound was $B_k=8.67\times10^{-9}$ and the measured error was $2.61\times10^{-9}$.
@@ -2220,7 +2533,9 @@ The P2 runs use fixed relaxation $0.1$ or IQN-ILS with a history of 8 updates.
 [Equation (27) of Wang et al.](https://arxiv.org/html/2606.08796v2#S2.E27) sums the $L^2$ norms of the two subdomain displacement increments. The table instead reports the residual of the unaccelerated map $T$, normalized by the norm of the tied FE trace $x_{\mathrm{FE}}$.
 
 ```math
-\frac{\lVert T(x)-x\rVert_2}{\lVert x_{\mathrm{FE}}\rVert_2}.
+\begin{gathered}
+\frac{\lVert T(x)-x\rVert_2}{\lVert x_{\mathrm{FE}}\rVert_2}.\\[0pt]{}
+\end{gathered}
 ```
 
 We divide the norm of the summed outward FE reactions at the final trace by the inner reaction norm at the reference solution.
@@ -2251,6 +2566,8 @@ The baseline takes two Picard steps. Each network supplies the initial predictio
 
 </details>
 
+[Back to contents](#contents)
+
 <a id="scope-of-the-verification"></a>
 
 ## Proofs and sources
@@ -2273,6 +2590,8 @@ The [joint graph](Visualization/README.md#reading-the-graph) contains 13,384 dec
 The [companion index](References/ProofIndex.md#how-to-read-the-evidence) links 167 theorems to their sources. The search covers 3,794 entries, including [71 results on grounded patches and cuts](References/Columns/Proofs.md), [1,735 on spectra, probes and interface iterations](References/Interfaces/Proofs.md) and [1,821 on nonlinear coupling and force errors](References/Interfaces/ForceProofs.md).
 
 </details>
+
+[Back to contents](#contents)
 
 ## Reproduce the results
 
@@ -2339,3 +2658,5 @@ python Visualization/check_points.py
 </details>
 
 [Other numerical checks](docs/Results.md#numerical-checks) · [Graph and film reproduction](Visualization/README.md#reproduce-the-animations) · [Progress log](docs/PROGRESS.md)
+
+[Back to contents](#contents)

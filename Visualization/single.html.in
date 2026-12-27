@@ -55,7 +55,7 @@ a{color:#006584}
 @media(max-width:690px){
  h1{font-size:18px}h1 span{display:none}header{height:58px}
  #stage{width:100%;margin:12px auto 18px}
- canvas{aspect-ratio:1080/1340}
+ canvas{aspect-ratio:1080/1980}
  nav{gap:10px}#reset{padding-left:10px}#reset svg{display:none}
  footer{display:block;text-align:center;line-height:1.7}
  dialog{padding:16px}pre{font-size:13px}
@@ -96,7 +96,7 @@ $('counts').textContent=count(M.length)+' modules · '+count(arcs.length)+' depe
 const targets=new Map();
 function follow(b,n){
   // The translation is relative to the hit area's own height.
-  const r=mobile.matches?48:23;
+  const r=mobile.matches?56:23;
   b.style.transform='translateY('+(n.y0-r)*50/r+'%)'
 }
 let turn=0,playing=false,last=0,scene,start=null,frameId=0;
@@ -123,7 +123,7 @@ function play(on){
   if(on)frameId=requestAnimationFrame(update)
 }
 function layout(){
-  const h=mobile.matches?1340:864;
+  const h=mobile.matches?1980:864;
   canvas.width=Math.min(2160,Math.max(1080,Math.round(canvas.clientWidth*devicePixelRatio)));
   canvas.height=Math.ceil(canvas.width*h/1080);
   for(const b of targets.values())b.remove();
@@ -132,7 +132,7 @@ function layout(){
   for(const n of scene.labels){
     const b=document.createElement('button');b.className='target';
     b.setAttribute('aria-label',n.text);b.title=n.text+' · '+n.theorem;
-    const r=mobile.matches?48:23;
+    const r=mobile.matches?56:23;
     Object.assign(b.style,{left:(n.isLeft?0:100*n.x0/1080)+'%',top:'0',
       width:100*scene.elbow/1080+'%',height:200*r/h+'%'});
     targets.set(n.i,b);follow(b,n);
@@ -208,7 +208,7 @@ canvas.onpointerup=e=>{
   if(!start||!e.isPrimary)return;
   const moved=Math.hypot(e.clientX-start.x,e.clientY-start.y);start=null;
   if(moved>4)return;
-  const rect=canvas.getBoundingClientRect(),x=(e.clientX-rect.left)*1080/rect.width,y=(e.clientY-rect.top)*(mobile.matches?1340:864)/rect.height;
+  const rect=canvas.getBoundingClientRect(),x=(e.clientX-rect.left)*1080/rect.width,y=(e.clientY-rect.top)*(mobile.matches?1980:864)/rect.height;
   let best=mobile.matches?20:11,found;
   function hit([a,b],j,m){
     const d=Math.hypot(a-x,b-y);

@@ -51,6 +51,11 @@ function check(file, source) {
         /^[^\[\]\n]*\]\(/.test(source.slice(pos+whole.length,pos+whole.length+240))) {
       fail(line, "put the link on nearby prose to keep this formula visible");
     }
+    // On the repository home page GitHub can parse a comparison as a tag,
+    // even inside a fenced formula. A later > can silently swallow a case.
+    if (file === "README.md" && mode === "display" && /<[A-Za-z]/.test(value)) {
+      fail(line, "separate < from the following letter in display math");
+    }
     // GitHub can add a backslash to a TeX row break at a Markdown line ending.
     if (body !== undefined && /\\[ \t]*\r?\n/.test(value)) {
       fail(line, "avoid a trailing backslash in GitHub math or specify row spacing");

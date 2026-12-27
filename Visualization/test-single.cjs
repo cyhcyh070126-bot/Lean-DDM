@@ -15,7 +15,7 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       // Exercise live screen coordinates, including positions that leave
       // the original caption's clickable area during the turn.
       const inspect=async()=>p.evaluate(()=>{
-        const out=[],box=canvas.getBoundingClientRect(),h=mobile.matches?1340:864;
+        const out=[],box=canvas.getBoundingClientRect(),h=mobile.matches?1980:864;
         for(const n of scene.labels){
           const b=targets.get(n.i),rect=b.getBoundingClientRect();
           const y=box.top+box.height*n.y0/h,x=rect.left+rect.width/2;
@@ -25,6 +25,7 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
         }
         return out
       });
+      const initialScroll=await p.evaluate(()=>window.scrollY);
       const front=await inspect(),moved=new Set();
       for(let j=0;j<labels.length;j++){
         await p.locator('#angle').evaluate((el,j)=>{
@@ -153,6 +154,9 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       ok.equal(await p.locator('#name').textContent(),'PoissonFour.one_step');
       await p.locator('#close').click();
       await p.locator('#reset').click();
+      // Returning focus from the dialog can scroll a tall phone layout.
+      // Compare all hit targets at the same viewport origin after reset.
+      await p.evaluate(y=>window.scrollTo({top:y,behavior:"instant"}),initialScroll);
       ok.deepEqual(await inspect(),front);
       await p.locator('#find').click();ok.equal(await p.locator('#results button').count(),6143);
       await p.locator('#query').fill('DDM.Schur.condensation');
@@ -168,7 +172,7 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       const info=await p.evaluate(()=>{
         const n=tips.find(t=>t.i===ids.get('DDM.Schur.condensation'));
         const r=canvas.getBoundingClientRect(),[x,y]=scene.project(n.point);
-        return [r.left+x*r.width/1080,r.top+y*r.height/(mobile.matches?1340:864)]
+        return [r.left+x*r.width/1080,r.top+y*r.height/(mobile.matches?1980:864)]
       });
       await p.mouse.click(...info);
       ok(await p.locator('dialog').isVisible());ok.equal(errors.length,0);

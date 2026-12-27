@@ -131,7 +131,7 @@ def maps(studies, nonlinear=False):
     bar.solids.set_rasterized(False)
     bar.solids.set_edgecolor('face')
     bar.solids.set_linewidth(.35)
-    bar.set_label("Absolute error after two updates / input radius",labelpad=2)
+    bar.set_label("Normalized two-step error",labelpad=2)
     legend(fig,[Line2D([],[],color=BLUE,ls=(0,(3,2)),label="Exchange column"),
                 Line2D([],[],color="black",label="Boundary between retained fields")],2,.211 if nonlinear else .228)
     return fig
@@ -290,6 +290,8 @@ def main():
             path=HERE/(name+".svg")
             fig.savefig(path,metadata={"Date":None})
             art = path.read_bytes().replace(b"\r\n",b"\n")
+            if name in ("straight", "reacting"):
+                art = re.sub(rb'[ \t]+\n', b'\n', art)
             # Rectangular cells and color strips must meet without hairline gaps.
             path.write_bytes(re.sub(rb'<g id="(QuadMesh_\d+)">', rb'<g id="\1" shape-rendering="crispEdges">', art))
             if args.preview:
