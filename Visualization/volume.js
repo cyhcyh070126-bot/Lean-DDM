@@ -83,7 +83,7 @@ const volume = (() => {
         u=[l.c1[0]-484,l.c1[1]-500,p[2]+.21*dz];v=[l.c2[0]-484,l.c2[1]-500,p[2]+.59*dz];
         q=[l.point[0]-484,l.point[1]-500,p[2]+dz];
       }
-      connect(p,u,v,q,l.m,-1,l.i,l.start,l.start+.48,ink[l.m],.81,l.r,false);
+      connect(p,u,v,q,l.m,-1,l.i,l.start,l.start+.48,ink[l.m],l.dense?.5:.81,l.r,false);
     }
     // Perspective bounds over a full revolution, including the cubic controls.
     const controls=Array.from(new Set(paths.flatMap(l=>[l.p,l.c1,l.c2,l.q])));
@@ -169,7 +169,7 @@ const volume = (() => {
         const width=l.width*(.93+.43*near);
         if(l.spine)stroke(c,'#68266f',width*1.46,.29*alpha);
         stroke(c,focus?'#241530':l.color,width*(focus?3:hit?1.2:1),
-          focus?1:hit?.86:l.spine?.98:alpha*(l.b===-1?1:.63));
+          focus?1:hit?.86:l.spine?.98:alpha*(l.b===-1?(M[l.a].n>1000?.27:1):.63));
         if(l.r){
           dot(c,point,l.r*(.86+.32*near)*(focus?1.7:1),l.color,alpha);
           if(t===1)viewport(point,l.member,l.a,Math.max(4,3*scale));

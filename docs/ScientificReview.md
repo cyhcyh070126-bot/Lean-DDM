@@ -1,5 +1,11 @@
 # Scientific review of Lean-DDM
 
+## Acceptance of a learned reaction
+
+The [growth estimates](../References/Interfaces/Coupling/Bounds.md) apply to the assembled force and physical trace at a common load. For a fixed proxy, exclusion rules out simultaneous acceptance by any method held to both tolerances. It permits convergence to a biased root. An upper error bound larger than the target alone cannot show exclusion. The [order theorem](../References/Interfaces/Coupling/Path.md) supplies conditions for bracketing a crossing. Away from those conditions a single bracket may miss a second interval.
+
+The [shear study](../References/Interfaces/Coupling/Shear.md) uses the same stored coefficients for trajectory checks and enclosures. The [restart estimate](../References/Interfaces/Coupling/Restart.md) measures error relative to the observed physical correction. Its scalar extremizers establish necessity over a class of maps. An individual mesh may admit a longer restart. The [experimental protocol](../References/Interfaces/Coupling/Data.md) records the finite cases, the error scales, checks on the stored witnesses and how to repeat the calculations.
+
 ## Testing the information available to the averaging rule
 
 The [bounded-weight calculation](../References/Interfaces/Bounded.md) distinguishes three extrema. The best fixed spectral condition number permits one pair of entries throughout the solve. The reverse order permits a different pair for every real jump. The directional excess subtracts the unrestricted minimum *on that same jump* before maximizing. At half-width $1/2$, the difference between the first two values is $7/68$, whereas the third quantity has supremum $7/17$. No jump attains the latter. The coefficient $25/816$ describes the movement of a maximum after rescaling the shrinking interval of directions. It applies to signed corrections on the specified trace forms and gives no estimate for a general mesh family.
@@ -207,7 +213,7 @@ Thus the proposed ordering needs $d\le p$ in this abstraction. The [three-coordi
 
 ## Bibliographic records
 
-The historical citation graph has 513 normalized records after the [five documented identifier reconciliations](../References/Identifiers.md). Its 644 distinct citation pairs come from 40 seeds. The [395 reference fields without DOI links](../References/Unlinked.md) remain visible. The [DOI register](../References/doi_registry.csv) combines these 513 normalized records with 226 distinct DOI resolver links outside Markdown code fences, giving 550 identifiers after deduplication. The register includes generated reading lists. Its size measures metadata coverage.
+The historical citation graph has 513 normalized records after the [five documented identifier reconciliations](../References/Identifiers.md). Its 644 distinct citation pairs come from 40 seeds. The [395 reference fields without DOI links](../References/Unlinked.md) remain visible. The [DOI register](../References/doi_registry.csv) combines these 513 normalized records with 290 distinct DOI resolver links outside Markdown code fences, giving 614 identifiers after deduplication. The register includes generated reading lists. Its size measures metadata coverage.
 
 The check recorded the resolver identifier, returned DOI, title, issue year when present, retrieval date, page paths and publisher update relationships. Crossref supplied the journal metadata. DataCite supplied the [Schwarz facsimile record](https://doi.org/10.3931/e-rara-119443). Normalized titles match the historical records. A title match cannot establish that the cited result supports a mathematical step.
 

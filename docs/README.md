@@ -16,6 +16,12 @@
 
 The [scientific review](ScientificReview.md) describes the scope of the results. The [historical notes](Blueprint/Origins.md) trace the arguments to their sources. The [figure files](figures/) include the illustrations and data used on the front page.
 
+## Learned reactions and physical equilibrium
+
+[Accuracy of a learned solve](../References/Interfaces/Coupling/README.md) follows the interface balance from weak assembly to a stopping test. [Order along a force path](../References/Interfaces/Coupling/Path.md) determines when a single critical fraction exists. [One physical step](../References/Interfaces/Coupling/Correction.md) and [refreshing the reaction](../References/Interfaces/Coupling/Restart.md) give two ways to control the recovered displacement. The [nonlinear bar](../References/Interfaces/Coupling/Bar.md) illustrates the effects of acceleration and history.
+
+[Measurement weights](../References/Interfaces/Coupling/Weights.md) concern a separate linear family in which the discrepancy can change at each exchange. [Figures and data](../References/Interfaces/Coupling/Data.md) · [Proof references](../References/Interfaces/ForceProofs.md) · [Source comparison](../References/Interfaces/Coupling/Reading.md)
+
 ## Measured reactions
 
 [One reference solve after measuring a trace](ReactionReuse.md) · [Material catalogue](ReactionReuse.md#finite-catalogue-check) · [Optimal measurement](ReactionReuse.md#a-sharp-design-result-for-this-mesh) · [Refinement limit](ReactionReuse.md#under-mesh-refinement) · [Fixed reference iteration](../Supplements/Probes/Momentum.md)

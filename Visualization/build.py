@@ -96,15 +96,18 @@ def nested():
         module = 'Ref.' + key
         locations[key] = dict(module=module, source=src, offset='0', source_sha256=sha(path))
         names = {n for n in entries if n.startswith(key + '.')}
-        lines = {}
+        lines, stack = {}, []
         for i, line in enumerate(path.read_text(encoding='utf8').splitlines(), 1):
             tokens = line.split()
-            if tokens[:1] != ['theorem']:
-                continue
-            hits = [n for n in names if n.endswith('.' + tokens[1])]
-            assert len(hits) == 1 and hits[0] not in lines, (path, i, hits)
-            lines[hits[0]] = str(i)
-        assert lines, path
+            if tokens[:1] == ['namespace']:
+                stack.append(tokens[1])
+            elif tokens[:1] == ['end'] and stack and tokens[1:2] == [stack[-1]]:
+                stack.pop()
+            elif tokens[:1] == ['theorem']:
+                name = '.'.join([*stack, tokens[1]])
+                assert name in names and name not in lines, (path, i, name)
+                lines[name] = str(i)
+        assert lines and not stack, (path, stack)
         for name in sorted(names):
             declarations[name] = dict(id=name, module=module, module_line=lines.get(name, ''),
                 kind='theorem' if name in lines else 'auxiliary', axioms=entries[name]['axioms'])

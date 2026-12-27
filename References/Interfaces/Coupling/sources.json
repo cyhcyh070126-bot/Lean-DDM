@@ -1,0 +1,2664 @@
+[
+  {
+    "id": "2606.08796v1",
+    "topic": "Coupled subdomains and stopping tests",
+    "authors": [
+      "Wang, Wei",
+      "Gupta, Abhinav",
+      "Ruan, Haihui",
+      "Goswami, Somdatta"
+    ],
+    "title": "A Non-Overlapping Schwarz Hybrid Finite Element-Neural Operator Framework for Solid Mechanics on Irregular Domains",
+    "date": "2026",
+    "publication": "10.1016/j.cma.2026.119365",
+    "url": "https://arxiv.org/pdf/2606.08796v1",
+    "sha256": "76fc04bead2f9db6047bec97adc4ffecc57215ee52aa8a99fdac77a9f3f749b7",
+    "pages": 40,
+    "locator": "Eq. (27), Algorithm 1, Table 2 and Figs. 5, 6, 9, 10",
+    "markers": [
+      [
+        8,
+        "(27)"
+      ],
+      [
+        9,
+        "Algorithm 1"
+      ],
+      [
+        11,
+        "Table 2"
+      ],
+      [
+        15,
+        "Figure 5:"
+      ],
+      [
+        16,
+        "Figure 6:"
+      ],
+      [
+        20,
+        "Figure 9:"
+      ],
+      [
+        21,
+        "Figure 10:"
+      ]
+    ],
+    "comparison": "The monitored norm adds two changes of the subdomain displacement. The field plots and iteration histories motivate separate panels for the physical residual and trace error."
+  },
+  {
+    "id": "2606.08796v2",
+    "topic": "Coupled subdomains and stopping tests",
+    "authors": [
+      "Wang, Wei",
+      "Gupta, Abhinav",
+      "Ruan, Haihui",
+      "Goswami, Somdatta"
+    ],
+    "title": "A Non-Overlapping Schwarz Hybrid Finite Element-Neural Operator Framework for Solid Mechanics on Irregular Domains",
+    "date": "2026",
+    "publication": "10.1016/j.cma.2026.119365",
+    "url": "https://arxiv.org/pdf/2606.08796v2",
+    "sha256": "b53b061ae0e7659409de537121465e992c85b0d407f3cb07f595abd03eff6827",
+    "pages": 49,
+    "locator": "Eq. (27), Algorithm 1, Table 2 and Figs. 6, 7, 10, 11",
+    "markers": [
+      [
+        8,
+        "(27)"
+      ],
+      [
+        9,
+        "Algorithm 1"
+      ],
+      [
+        13,
+        "Table 2"
+      ],
+      [
+        16,
+        "Figure 6:"
+      ],
+      [
+        17,
+        "Figure 7:"
+      ],
+      [
+        21,
+        "Figure 10:"
+      ],
+      [
+        22,
+        "Figure 11:"
+      ]
+    ],
+    "comparison": "The revised numbering matters for comparing the two versions. The same increment test appears beside the traction exchange. The table compares work and displacement accuracy."
+  },
+  {
+    "id": "2504.11383v4",
+    "topic": "Coupled subdomains and stopping tests",
+    "authors": [
+      "Wang, Wei",
+      "Hakimzadeh, Maryam",
+      "Ruan, Haihui",
+      "Goswami, Somdatta"
+    ],
+    "title": "Time Marching Neural Operator FE Coupling: AI Accelerated Physics Modeling",
+    "date": "2025",
+    "publication": "10.1016/j.cma.2025.118319",
+    "url": "https://arxiv.org/pdf/2504.11383v4",
+    "sha256": "b9f8195dc162595e4eba465d89a8111b1480a2a517a64b4a6414ad0bbd7f1a80",
+    "pages": 50,
+    "locator": "Algorithms 1 and 2",
+    "markers": [
+      [
+        11,
+        "Algorithm 1"
+      ],
+      [
+        13,
+        "Algorithm 2"
+      ]
+    ],
+    "comparison": "Overlapping boundary exchange couples an FE model to one or two learned regions. The finite problem here instead transfers an assembled force through a common trace."
+  },
+  {
+    "id": "2612.21304v1",
+    "topic": "Coupled subdomains and stopping tests",
+    "authors": [
+      "Huang, Junhao",
+      "Yeung, Tak Shing Au",
+      "Chung, Eric T.",
+      "Cheung, Charles",
+      "See, Simon"
+    ],
+    "title": "Learning Local Solution Maps for Nonlinear Finite Element Static Condensation",
+    "date": "2026",
+    "publication": "",
+    "url": "https://arxiv.org/pdf/2612.21304v1",
+    "sha256": "efae8e7965378f041d8538f32d7664742cb2b8216369aefd80aea4d965fa8f3d",
+    "pages": 31,
+    "locator": "Eqs. (19)–(23), Theorems 4.1–4.2, Corollary 4.1, Algorithm 1",
+    "markers": [
+      [
+        7,
+        "(19)"
+      ],
+      [
+        8,
+        "(23)"
+      ],
+      [
+        13,
+        "Theorem 4.1"
+      ],
+      [
+        15,
+        "Corollary 4.1"
+      ],
+      [
+        17,
+        "Theorem 4.2"
+      ],
+      [
+        21,
+        "Algorithm 1"
+      ]
+    ],
+    "comparison": "The local maps enter static condensation. A pointwise trace bound uses the residual discrepancy and solve error. A separate uniform bound gives root existence. The field estimate also contains discretization and quadrature terms."
+  },
+  {
+    "id": "2612.35305v1",
+    "topic": "Coupled subdomains and stopping tests",
+    "authors": [
+      "Gong, Yujie",
+      "Klawonn, Axel",
+      "Lanser, Martin",
+      "Weber-Hamacher, Janine"
+    ],
+    "title": "Neural Subdomain Solvers for Schwarz Methods: A Study of Generalization and Convergence",
+    "date": "2026",
+    "publication": "",
+    "url": "https://arxiv.org/pdf/2612.35305v1",
+    "sha256": "ae40d66b4c04dcb2038d387a9f35284656b5ea69e0a7b004fb32d374d53e76fb",
+    "pages": 29,
+    "locator": "Figs. 7 and 11",
+    "markers": [
+      [
+        15,
+        "Fig. 7."
+      ],
+      [
+        19,
+        "Fig. 11."
+      ]
+    ],
+    "comparison": "Subdomain right-hand sides change during Krylov iteration. Relative prediction errors vary with the eigenmode. These observations motivate direction tests for the assembled force in a different solver."
+  },
+  {
+    "id": "WuICML",
+    "topic": "Coupled subdomains and stopping tests",
+    "authors": [
+      "Wu, Haixu",
+      "Luo, Huakun",
+      "Wang, Haowen",
+      "Wang, Jianmin",
+      "Long, Mingsheng"
+    ],
+    "title": "Transolver: A Fast Transformer Solver for PDEs on General Geometries",
+    "date": "2024",
+    "publication": "https://proceedings.mlr.press/v235/wu24r.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/wu24r/wu24r.pdf",
+    "sha256": "7284600b4666e35c53d649ad5ec8f13153ef5737b316f9f1c6348f51e93161c5",
+    "pages": 25,
+    "locator": "Eqs. (1)–(4)",
+    "markers": [
+      [
+        4,
+        "(1)"
+      ],
+      [
+        4,
+        "Physics-Attention"
+      ],
+      [
+        5,
+        "(4)"
+      ]
+    ],
+    "comparison": "The architecture learns latent slices, attends across them and returns to mesh points. That construction alone gives no bound on the assembled traction or the derivative of an interface map."
+  },
+  {
+    "id": "2410.14339v1",
+    "topic": "Coupled subdomains and stopping tests",
+    "authors": [
+      "Engström, Emil"
+    ],
+    "title": "Convergence of the Dirichlet-Neumann method for semilinear elliptic equations",
+    "date": "2024",
+    "publication": "10.1137/24M1703550",
+    "url": "https://arxiv.org/pdf/2410.14339v1",
+    "sha256": "0878f0e423fcdaf6e1a9958fc228f70d46136ffb840763a3e784fe26c80027da",
+    "pages": 20,
+    "locator": "Theorem 4.2 and Corollary 5.2",
+    "markers": [
+      [
+        16,
+        "Theorem 4.2"
+      ],
+      [
+        17,
+        "Corollary 5.2"
+      ]
+    ],
+    "comparison": "The Steklov–Poincaré maps have the differentiability required for local linear convergence under the stated semilinear assumptions. Both a sufficiently close initial trace and sufficiently small relaxation enter the conclusion."
+  },
+  {
+    "id": "1309.7766v2",
+    "topic": "Coupled subdomains and stopping tests",
+    "authors": [
+      "Birken, Philipp"
+    ],
+    "title": "Termination criteria for inexact fixed point methods",
+    "date": "2013",
+    "publication": "10.1002/nla.1982",
+    "url": "https://arxiv.org/pdf/1309.7766v2",
+    "sha256": "fbd801ace6ee300562d043aa652ebc0c074c00f44efebd2c64c0135cf7f74d0f",
+    "pages": 20,
+    "locator": "Theorems 1 and 4",
+    "markers": [
+      [
+        4,
+        "Theorem 1"
+      ],
+      [
+        6,
+        "Theorem 4"
+      ]
+    ],
+    "comparison": "A contraction converts a persistent error to a solution bound. For two nested solves the first error is scaled by the sensitivity of the second. Our exclusion test also needs a lower bound on the observable defect."
+  },
+  {
+    "id": "DegrooteReview",
+    "topic": "Coupled subdomains and stopping tests",
+    "authors": [
+      "Degroote, Joris"
+    ],
+    "title": "Partitioned Simulation of Fluid–Structure Interaction. Coupling Black-Box Solvers with Quasi-Newton Techniques",
+    "date": "2013",
+    "publication": "10.1007/s11831-013-9085-5",
+    "url": "https://backoffice.biblio.ugent.be/download/4239437/8536044",
+    "sha256": "1e1ecb5248c84cd1afae5053444fed0ab2af92133100962c3da486ddc0deba38",
+    "pages": 55,
+    "locator": "Algorithm 5.1",
+    "markers": [
+      [
+        31,
+        "IQN-ILS"
+      ],
+      [
+        32,
+        "Algorithm 5.1"
+      ]
+    ],
+    "comparison": "The interface algorithm collects differences of output and residual, then solves a least-squares problem. The one-column example keeps the output correction and the sign of that residual."
+  },
+  {
+    "id": "Delaisse",
+    "topic": "Coupled subdomains and stopping tests",
+    "authors": [
+      "Delaissé, Nicolas",
+      "Demeester, Toon",
+      "Haelterman, Rob",
+      "Degroote, Joris"
+    ],
+    "title": "Quasi-Newton Methods for Partitioned Simulation of Fluid–Structure Interaction Reviewed in the Generalized Broyden Framework",
+    "date": "2023",
+    "publication": "10.1007/s11831-023-09907-y",
+    "url": "https://backoffice.biblio.ugent.be/download/01GXRMX0V70A3W5T1BG1V8GY5W/01GXT6A9DM936E5N6XFPQVBP31",
+    "sha256": "85036242e32cb9d511abd56b0850e74169d43257bcfc27d9a480adc2a57d154b",
+    "pages": 30,
+    "locator": "Eqs. (67)–(73), Algorithm 2 and Table 5",
+    "markers": [
+      [
+        14,
+        "(67)"
+      ],
+      [
+        15,
+        "Algorithm 2"
+      ],
+      [
+        15,
+        "QR"
+      ],
+      [
+        16,
+        "(76)"
+      ],
+      [
+        24,
+        "Table 5"
+      ]
+    ],
+    "comparison": "Residual differences, reuse and filtering determine the secant model. The work comparison concerns partitioned fluid–structure interaction. We specify the singular-value filter separately for the shear experiment."
+  },
+  {
+    "id": "1605.04419v1",
+    "topic": "Nonlinear interface equations and local replacements",
+    "authors": [
+      "Dolean, V.",
+      "Gander, M. J.",
+      "Kwok, F.",
+      "Masson, R.",
+      "Kheriji, W."
+    ],
+    "title": "Nonlinear Preconditioning: How to use a Nonlinear Schwarz Method to Precondition Newton's Method",
+    "date": "2016",
+    "publication": "10.1137/15M102887X",
+    "url": "https://arxiv.org/pdf/1605.04419v1",
+    "sha256": "bb420d4107cb2a2dfcfa396868db0bc824681133e2a28abf7e5ea6c15339015c",
+    "pages": 24,
+    "locator": "Fig. 2.1 and the RASPEN construction",
+    "markers": [
+      [
+        4,
+        "RASPEN"
+      ],
+      [
+        4,
+        "Figure 2.1"
+      ]
+    ],
+    "comparison": "A nonlinear Schwarz map supplies a residual for Newton iteration. A slow stationary solve and its Newton acceleration can have very different iteration counts."
+  },
+  {
+    "id": "2103.16999v1",
+    "topic": "Nonlinear interface equations and local replacements",
+    "authors": [
+      "Chaouqui, Faycal",
+      "Gander, Martin J.",
+      "Kumbhar, Pratik M.",
+      "Vanzan, Tommaso"
+    ],
+    "title": "Linear and nonlinear substructured Restricted Additive Schwarz iterations and preconditioning",
+    "date": "2021",
+    "publication": "10.1007/s11075-022-01255-5",
+    "url": "https://arxiv.org/pdf/2103.16999v1",
+    "sha256": "06528b0536459fd042221579fb8ff31078c290cff49c65e382061236747ef5d6",
+    "pages": 22,
+    "locator": "Theorems 3.1 and 4.1, two-level extension (5.3)",
+    "markers": [
+      [
+        5,
+        "Theorem 3.1"
+      ],
+      [
+        10,
+        "Theorem 4.1"
+      ],
+      [
+        14,
+        "(5.3)"
+      ]
+    ],
+    "comparison": "Trace equivalence of the restricted iterations uses an explicit restriction and extension identity. An arbitrary learned trace need not satisfy it."
+  },
+  {
+    "id": "2105.00649v1",
+    "topic": "Nonlinear interface equations and local replacements",
+    "authors": [
+      "Engström, Emil",
+      "Hansen, Eskil"
+    ],
+    "title": "Convergence Analysis of the Nonoverlapping Robin-Robin Method for Nonlinear Elliptic Equations",
+    "date": "2021",
+    "publication": "10.1137/21M1414942",
+    "url": "https://arxiv.org/pdf/2105.00649v1",
+    "sha256": "707ab7834c7659ad5a29f85f3e3ac379358e055eb95d6f24151a99900ca2578d",
+    "pages": 20,
+    "locator": "Theorem 8.9",
+    "markers": [
+      [
+        18,
+        "Theorem 8.9"
+      ]
+    ],
+    "comparison": "The Robin exchange is represented by Peaceman–Rachford splitting for a nonlinear interface equation. Its convergence hypotheses include properties of the exact subdomain solutions."
+  },
+  {
+    "id": "2308.15314v1",
+    "topic": "Nonlinear interface equations and local replacements",
+    "authors": [
+      "Engström, Emil",
+      "Hansen, Eskil"
+    ],
+    "title": "Linearly convergent nonoverlapping domain decomposition methods for quasilinear parabolic equations",
+    "date": "2023",
+    "publication": "10.1007/s10543-024-01038-5",
+    "url": "https://arxiv.org/pdf/2308.15314v1",
+    "sha256": "e7f519365e4867f32a529af5af8e69c9f5155152faeb79e2a972584ea88b2bf8",
+    "pages": 31,
+    "locator": "Theorem 2, iterations (7.3) and (7.4)",
+    "markers": [
+      [
+        24,
+        "Theorem 2"
+      ],
+      [
+        24,
+        "(7.3)"
+      ],
+      [
+        24,
+        "(7.4)"
+      ]
+    ],
+    "comparison": "Modified Dirichlet–Neumann iterations have a small-parameter linear rate in a parabolic space-time setting. The choice of unknown and the modification both matter for this conclusion."
+  },
+  {
+    "id": "2312.11177v1",
+    "topic": "Nonlinear interface equations and local replacements",
+    "authors": [
+      "Engström, Emil",
+      "Hansen, Eskil"
+    ],
+    "title": "Modified Neumann-Neumann methods for semi- and quasilinear elliptic equations",
+    "date": "2023",
+    "publication": "10.1016/j.apnum.2024.08.011",
+    "url": "https://arxiv.org/pdf/2312.11177v1",
+    "sha256": "2e612104c4bf613ba5dfe62443d3a42f6237d79b9df9630fe08938eba0012acb",
+    "pages": 22,
+    "locator": "Theorems 4.1 and 7.1, Corollary 8.2",
+    "markers": [
+      [
+        10,
+        "Theorem 4.1"
+      ],
+      [
+        14,
+        "Theorem 7.1"
+      ],
+      [
+        19,
+        "Corollary 8.2"
+      ]
+    ],
+    "comparison": "For the first modified Neumann–Neumann method the discrete factor is independent of the approximation spaces under the stated assumptions. Our numerical force bounds retain their dependence on the mesh."
+  },
+  {
+    "id": "2203.00003v1",
+    "topic": "Nonlinear interface equations and local replacements",
+    "authors": [
+      "Yin, Minglang",
+      "Zhang, Enrui",
+      "Yu, Yue",
+      "Karniadakis, George Em"
+    ],
+    "title": "Interfacing Finite Elements with Deep Neural Operators for Fast Multiscale Modeling of Mechanics Problems",
+    "date": "2022",
+    "publication": "10.1016/j.cma.2022.115027",
+    "url": "https://arxiv.org/pdf/2203.00003v1",
+    "sha256": "043ffa7e1f2f75f13ec9b84d5432e763e5f1c44ca46d72d29c87622d976863b2",
+    "pages": 37,
+    "locator": "Algorithm 1",
+    "markers": [
+      [
+        7,
+        "Algorithm 1"
+      ]
+    ],
+    "comparison": "One coupling procedure covers coincident and separated boundaries by changing the exchanged data. It provides a direct precedent for replacing one local solve."
+  },
+  {
+    "id": "2205.09833v2",
+    "topic": "Nonlinear interface equations and local replacements",
+    "authors": [
+      "Taghibakhshi, Ali",
+      "Nytko, Nicolas",
+      "Zaman, Tareq",
+      "MacLachlan, Scott",
+      "Olson, Luke",
+      "West, Matthew"
+    ],
+    "title": "Learning Interface Conditions in Domain Decomposition Solvers",
+    "date": "2022",
+    "publication": "10.52202/068431-0524",
+    "url": "https://arxiv.org/pdf/2205.09833v2",
+    "sha256": "769217698e2d1a20a2dfe2a03528a1f650c902e19beae53cf7c857280b5e46d0",
+    "pages": 19,
+    "locator": "Eq. (10) and Theorem 1",
+    "markers": [
+      [
+        5,
+        "(10)"
+      ],
+      [
+        5,
+        "Theorem 1"
+      ]
+    ],
+    "comparison": "The loss uses random test directions to probe error propagation in a learned transmission condition. The training objective differs from a tolerance on a returned physical displacement."
+  },
+  {
+    "id": "2301.07361v2",
+    "topic": "Nonlinear interface equations and local replacements",
+    "authors": [
+      "Sun, Qi",
+      "Xu, Xuejun",
+      "Yi, Haotian"
+    ],
+    "title": "Dirichlet-Neumann learning algorithm for solving elliptic interface problems",
+    "date": "2023",
+    "publication": "10.4208/cicp.OA-2024-0046",
+    "url": "https://arxiv.org/pdf/2301.07361v2",
+    "sha256": "8f2473c87418a4f6d6d34019a4c9f0b5812289a8c367de3b10324c626e4d621f",
+    "pages": 29,
+    "locator": "Theorems 3.1–3.2 and Algorithm 3.1",
+    "markers": [
+      [
+        6,
+        "Theorem 3.1"
+      ],
+      [
+        9,
+        "Theorem 3.2"
+      ],
+      [
+        13,
+        "Algorithm 3.1"
+      ]
+    ],
+    "comparison": "The analysis treats subproblems solved by training along a Dirichlet–Neumann iteration. Freezing a map before the iteration removes this source of changing errors."
+  },
+  {
+    "id": "2305.19199v1",
+    "topic": "Nonlinear interface equations and local replacements",
+    "authors": [
+      "del Pino, Manuel Bernardino",
+      "Rebollo, Tomás Chacón",
+      "Mármol, Macarena Gómez"
+    ],
+    "title": "A boundary-oriented reduced Schwarz domain decomposition technique for parametric advection-diffusion problems",
+    "date": "2023",
+    "publication": "",
+    "url": "https://arxiv.org/pdf/2305.19199v1",
+    "sha256": "070ab299bf806b06e58668e783d0cace301a5f48321fc85b5a15d148a50ae810",
+    "pages": 18,
+    "locator": "Theorem 2",
+    "markers": [
+      [
+        11,
+        "Theorem 2"
+      ]
+    ],
+    "comparison": "The reduced Schwarz bound has a decaying initial term and a persistent term proportional to an approximation tolerance. A small upper bound can certify accuracy. A large one alone cannot exclude it."
+  },
+  {
+    "id": "2511.20687v4",
+    "topic": "Nonlinear interface equations and local replacements",
+    "authors": [
+      "Tezaur, Irina",
+      "Parish, Eric",
+      "Gruber, Anthony",
+      "Moore, Ian",
+      "Wentland, Christopher",
+      "Mota, Alejandro"
+    ],
+    "title": "Hybrid coupling with operator inference and the overlapping Schwarz alternating method",
+    "date": "2025",
+    "publication": "10.1002/nme.70408",
+    "url": "https://arxiv.org/pdf/2511.20687v4",
+    "sha256": "652d47cd84313790f3978edfd0b8152cb9d2e9c929d86c46921b354de46532fb",
+    "pages": 48,
+    "locator": "Algorithms 1 and 3",
+    "markers": [
+      [
+        11,
+        "Algorithm 1"
+      ],
+      [
+        17,
+        "Algorithm 3"
+      ]
+    ],
+    "comparison": "The authors tune the regularization of inferred subdomain models with overlapping coupling in mind. Accuracy of a single local prediction and accuracy in a coupled run are distinct objectives."
+  },
+  {
+    "id": "2609.17837v2",
+    "topic": "Nonlinear interface equations and local replacements",
+    "authors": [
+      "Mondal, Trishit",
+      "Tezaur, Irina",
+      "Gruber, Anthony"
+    ],
+    "title": "Adaptive hybrid coupling with operator inference, the overlapping Schwarz alternating method and reinforcement learning",
+    "date": "2026",
+    "publication": "",
+    "url": "https://arxiv.org/pdf/2609.17837v2",
+    "sha256": "7fe41df54b4d37e01e287bb883b9cce9ccd09e4be5b4e3b7301be7fff0f47199",
+    "pages": 31,
+    "locator": "Adaptive model choice and reward",
+    "markers": [
+      [
+        8,
+        "model-switching"
+      ],
+      [
+        12,
+        "offline RL training"
+      ]
+    ],
+    "comparison": "The reward uses reference information during training and prices switches between fidelities. Our refresh decision instead tests the physical residual at run time."
+  },
+  {
+    "id": "2607.15171v2",
+    "topic": "Nonlinear interface equations and local replacements",
+    "authors": [
+      "Dimola, Nunzio",
+      "Vitullo, Piermario",
+      "Zunino, Paolo"
+    ],
+    "title": "Multiscale Mixed-Dimensional Simulation via Domain Decomposition and Non-Intrusive Neural Model Order Reduction",
+    "date": "2026",
+    "publication": "",
+    "url": "https://arxiv.org/pdf/2607.15171v2",
+    "sha256": "2cf066e68d16c9e54bd4540a62c049d72564dc976fd62e1958cc240fbe3ba77e",
+    "pages": 43,
+    "locator": "Propositions 1 and 2",
+    "markers": [
+      [
+        6,
+        "Proposition 1"
+      ],
+      [
+        11,
+        "Proposition 2"
+      ]
+    ],
+    "comparison": "The uniform surrogate error is multiplied by a transfer constant and the inverse contraction gap. The discrete Robin contraction is a separate statement. Our bias test asks when a given tolerance is impossible."
+  },
+  {
+    "id": "2607.17723v1",
+    "topic": "Nonlinear interface equations and local replacements",
+    "authors": [
+      "Zhang, Pai",
+      "Gu, Linyan",
+      "Luo, Li"
+    ],
+    "title": "A domain decomposition online-learning-enhanced nonlinear elimination preconditioner",
+    "date": "2026",
+    "publication": "",
+    "url": "https://arxiv.org/pdf/2607.17723v1",
+    "sha256": "ab9a15871a48526a7ffeb22e215ad47286f2f23b1ea6dc7c73e9bbec5fad7c35",
+    "pages": 24,
+    "locator": "Algorithms 1 and 2",
+    "markers": [
+      [
+        5,
+        "Algorithm 1"
+      ],
+      [
+        13,
+        "Algorithm 2"
+      ]
+    ],
+    "comparison": "Online approximation enters nonlinear elimination as a preconditioning step. Re-evaluating the physical equations changes which solutions can be accepted."
+  },
+  {
+    "id": "2606.25952v1",
+    "topic": "Nonlinear interface equations and local replacements",
+    "authors": [
+      "Ling, Shuo",
+      "Ying, Wenjun",
+      "Zhou, Han"
+    ],
+    "title": "Principal-Part Decomposition for Neural Operator Learning of Dirichlet-to-Neumann Maps",
+    "date": "2026",
+    "publication": "",
+    "url": "https://arxiv.org/pdf/2606.25952v1",
+    "sha256": "d68dd401c21c4ecdfe69043b807b5478ab84b4430526d4e9822b2c4c657e3bfa",
+    "pages": 34,
+    "locator": "Theorems 5.2–5.3",
+    "markers": [
+      [
+        6,
+        "Theorem 5.2"
+      ],
+      [
+        6,
+        "Theorem 5.3"
+      ]
+    ],
+    "comparison": "The map is separated into a principal part and a remainder. A prediction guarantee relative to a distribution of boundary data needs additional control along an iterative trajectory."
+  },
+  {
+    "id": "2605.12343v1",
+    "topic": "Nonlinear interface equations and local replacements",
+    "authors": [
+      "Secchi, Paolo",
+      "Balint, Daniel S.",
+      "Maurizi, Marco"
+    ],
+    "title": "Neural-Schwarz Tiling for Geometry-Universal PDE Solving at Scale",
+    "date": "2026",
+    "publication": "",
+    "url": "https://arxiv.org/pdf/2605.12343v1",
+    "sha256": "80b94f8e7400e7bbe214aafe49db48aaf1131f02461e9fa292782eb8991996f4",
+    "pages": 15,
+    "locator": "Algorithm 1",
+    "markers": [
+      [
+        15,
+        "Algorithm 1"
+      ]
+    ],
+    "comparison": "The construction separates domain preprocessing from repeated Schwarz inference. Our experiment fixes a single interface and checks entry into the region of validity from the specified start."
+  },
+  {
+    "id": "2608.02036v1",
+    "topic": "Nonlinear interface equations and local replacements",
+    "authors": [
+      "Jiang, Hongyue",
+      "Zhan, Jianjiang",
+      "Zhang, Chenzhuo",
+      "Wang, Fan"
+    ],
+    "title": "Convex Neural Energy Elements: Monolithic Finite-Element Assembly of Geometry-Parameterized Neural Operators with Stability and Error Guarantees",
+    "date": "2026",
+    "publication": "",
+    "url": "https://arxiv.org/pdf/2608.02036v1",
+    "sha256": "c9801e7345d9267427cc60b0340791bd84fbd9ca18fb83d0620012d4ee14a135",
+    "pages": 19,
+    "locator": "Theorem 2",
+    "markers": [
+      [
+        5,
+        "Theorem 2"
+      ]
+    ],
+    "comparison": "Convex element energies give a lower curvature bound away from admitted nullspaces. This points to an alternative to computing the symmetric part of a possibly nonsymmetric learned reaction."
+  },
+  {
+    "id": "DC84",
+    "topic": "Defect correction, physical residuals and learned steps",
+    "authors": [
+      "Böhmer, K.",
+      "Hemker, P.",
+      "Stetter, H. J."
+    ],
+    "title": "The Defect Correction Approach",
+    "date": "1984",
+    "publication": "https://ir.cwi.nl/pub/1831",
+    "url": "https://ir.cwi.nl/pub/1831/1831D.pdf",
+    "sha256": "4d0065eabb3cb612624061d3b0ca2c1b25ebfa653f260479950822e92fd1c3b1",
+    "pages": 32,
+    "locator": "Eqs. (3.10)–(3.11a)",
+    "markers": [
+      [
+        5,
+        "(3.10)"
+      ],
+      [
+        5,
+        "(3.11 a)"
+      ]
+    ],
+    "comparison": "Applying a cheap solver to a modified right-hand side and applying it to a residual give different iterations for nonlinear maps. The former is the precedent for refreshing an additive force defect."
+  },
+  {
+    "id": "Hemker",
+    "topic": "Defect correction, physical residuals and learned steps",
+    "authors": [
+      "Désidéri, J.-A.",
+      "Hemker, P. W."
+    ],
+    "title": "Convergence Analysis of the Defect-Correction Iteration for Hyperbolic Problems",
+    "date": "1995",
+    "publication": "10.1137/0916007",
+    "url": "https://ir.cwi.nl/pub/10214/10214D.pdf",
+    "sha256": "423ee7a64bb447c3316e34bf8088860bafbcf4638f09991cd8d131228880b44d",
+    "pages": 31,
+    "locator": "Section 1.3, Eqs. (15)–(17)",
+    "markers": [
+      [
+        5,
+        "defect-correction method"
+      ],
+      [
+        5,
+        "( 17)"
+      ]
+    ],
+    "comparison": "The low-order operator drives an iteration for another discretization. A few corrective solves and convergence of the repeated correction require separate analysis."
+  },
+  {
+    "id": "Inexact82",
+    "topic": "Defect correction, physical residuals and learned steps",
+    "authors": [
+      "Dembo, Ron S.",
+      "Eisenstat, Stanley C.",
+      "Steihaug, Trond"
+    ],
+    "title": "Inexact Newton Methods",
+    "date": "1982",
+    "publication": "10.1137/0719025",
+    "url": "https://wiki.math.ntnu.no/_media/tma4180/2018v/inexactnewton.pdf",
+    "sha256": "ee31cfdc0e0fdcd41ffd5db861ee249f70d70e60cff85a0d9b591afb9633e769",
+    "pages": 10,
+    "locator": "Theorem 2.3",
+    "markers": [
+      [
+        4,
+        "Theorem 2.3"
+      ]
+    ],
+    "comparison": "A uniform relative forcing term below one gives local convergence of inexact Newton under the derivative and invertibility hypotheses. The residual of the linear solve is distinct from the neural force defect."
+  },
+  {
+    "id": "FundingEW",
+    "topic": "Defect correction, physical residuals and learned steps",
+    "authors": [
+      "Eisenstat, Stanley C.",
+      "Walker, Homer F."
+    ],
+    "title": "Choosing the Forcing Terms in an Inexact Newton Method",
+    "date": "1996",
+    "publication": "10.1137/0917003",
+    "url": "https://users.wpi.edu/~walker/Papers/forcing_terms%2CSISC_17%2C1996%2C16-32.pdf",
+    "sha256": "9652e5fce35a4417605ed2cb8abc1141ebe733a0d83c18e2d52440d95959334b",
+    "pages": 17,
+    "locator": "Choices 1 and 2, Eqs. (2.1) and (2.6)",
+    "markers": [
+      [
+        4,
+        "Choice 1"
+      ],
+      [
+        5,
+        "Choice 2"
+      ]
+    ],
+    "comparison": "The authors adapt inner accuracy to nonlinear progress. Our refresh inequality allocates separate tolerances to the force measurement and the corrected solve."
+  },
+  {
+    "id": "FS12",
+    "topic": "Defect correction, physical residuals and learned steps",
+    "authors": [
+      "Ferreira, O. P.",
+      "Svaiter, B. F."
+    ],
+    "title": "A robust Kantorovich’s theorem on the inexact Newton method with relative residual error tolerance",
+    "date": "2012",
+    "publication": "10.1016/j.jco.2012.02.002",
+    "url": "https://files.cercomp.ufg.br/weby/up/328/o/RobusInexNew_2012.pdf",
+    "sha256": "82b51f0861bc570bf9cd2031b0729ae1e79aadc67851f39e557d6ca0949a9823",
+    "pages": 18,
+    "locator": "Theorem 2.1",
+    "markers": [
+      [
+        4,
+        "Theorem 2.1"
+      ]
+    ],
+    "comparison": "A majorant and a relative residual tolerance give a convergence region for inexact Newton. The fixed lower growth constant in our displacement test is an additional item to bound."
+  },
+  {
+    "id": "MarchMF",
+    "topic": "Defect correction, physical residuals and learned steps",
+    "authors": [
+      "March, A.",
+      "Willcox, K.",
+      "Wang, Q."
+    ],
+    "title": "Gradient-based multifidelity optimisation for aircraft design using Bayesian model calibration",
+    "date": "2011",
+    "publication": "10.1017/S0001924000006473",
+    "url": "https://kiwi.oden.utexas.edu/papers/Multifidelity-optimization-March-Wang-Willcox.pdf",
+    "sha256": "54c2db2a3059774a7a5fc64fa1cb9c68a099cb425f755749b8bd7c626abc0980",
+    "pages": 10,
+    "locator": "Eqs. (3)–(5)",
+    "markers": [
+      [
+        3,
+        "(3)"
+      ],
+      [
+        3,
+        "(4)"
+      ],
+      [
+        3,
+        "(5)"
+      ]
+    ],
+    "comparison": "Additive model calibration agrees in value and gradient at the current design. This motivates the distinction between a force correction and a force plus tangent correction."
+  },
+  {
+    "id": "2210.03008v2",
+    "topic": "Defect correction, physical residuals and learned steps",
+    "authors": [
+      "Cao, Lianghao",
+      "O'Leary-Roseberry, Thomas",
+      "Jha, Prashant K.",
+      "Oden, J. Tinsley",
+      "Ghattas, Omar"
+    ],
+    "title": "Residual-based error correction for neural operator accelerated infinite-dimensional Bayesian inverse problems",
+    "date": "2022",
+    "publication": "10.1016/j.jcp.2023.112104",
+    "url": "https://arxiv.org/pdf/2210.03008v2",
+    "sha256": "bb85a3b37de5122aed7b06e445eaa35f3cb0ff37b32fed6f13587d193d794369",
+    "pages": 37,
+    "locator": "Eq. (27)",
+    "markers": [
+      [
+        14,
+        "(27)"
+      ]
+    ],
+    "comparison": "The quadratic estimate uses Newton equivalence in a neighborhood where the hypotheses hold. The application is Bayesian inversion. The printed equation number changes in the journal."
+  },
+  {
+    "id": "CaoJCP",
+    "topic": "Defect correction, physical residuals and learned steps",
+    "authors": [
+      "Cao, Lianghao",
+      "O’Leary-Roseberry, Thomas",
+      "Jha, Prashant K.",
+      "Oden, J. Tinsley",
+      "Ghattas, Omar"
+    ],
+    "title": "Residual-based error correction for neural operator accelerated infinite-dimensional Bayesian inverse problems",
+    "date": "2023",
+    "publication": "10.1016/j.jcp.2023.112104",
+    "url": "https://prashjha.github.io/publication/cao-2022-residual/cao-2022-residual.pdf",
+    "sha256": "7b9e9b0f7c96eb12a88218f1639bea6219ffd18b348c8764825641dadb27767d",
+    "pages": 33,
+    "locator": "Eq. (28)",
+    "markers": [
+      [
+        13,
+        "(28)"
+      ],
+      [
+        13,
+        "Newton"
+      ]
+    ],
+    "comparison": "The published version identifies the Newton step and gives the local squared-error estimate. A reference stiffness used once in a coupled solve need not be the exact derivative."
+  },
+  {
+    "id": "Jha23",
+    "topic": "Defect correction, physical residuals and learned steps",
+    "authors": [
+      "Jha, Prashant K."
+    ],
+    "title": "Residual-based error corrector operator to enhance accuracy and reliability of neural operator surrogates of nonlinear variational boundary-value problems",
+    "date": "2024",
+    "publication": "10.1016/j.cma.2023.116595",
+    "url": "https://prashjha.github.io/publication/jha-2023-corrector/jha-2023-corrector.pdf",
+    "sha256": "8bf356c30572de1051aec3490e79bbfe927130ead59cd2c74c904dd783cd9a73",
+    "pages": 27,
+    "locator": "Theorems 2 and 3",
+    "markers": [
+      [
+        6,
+        "Theorem 2"
+      ],
+      [
+        6,
+        "Theorem 3"
+      ],
+      [
+        7,
+        "lower bound"
+      ]
+    ],
+    "comparison": "The analysis covers solvability and bounds for a corrector based on a nonlinear variational problem. Our measured displacement error compares with a fixed FE solution."
+  },
+  {
+    "id": "Jha26",
+    "topic": "Defect correction, physical residuals and learned steps",
+    "authors": [
+      "Jha, Prashant K.",
+      "Enakoutsa, Koffi"
+    ],
+    "title": "Neural Operators with Residual-Based Correction: Applications to Optimization and Bayesian Inference",
+    "date": "manuscript",
+    "publication": "",
+    "url": "https://prashjha.github.io/publication/jha-2026-nop-chapter/jha-2026-nop-chapter.pdf",
+    "sha256": "9b4f10af6b208c0079f6a974b8e1729008dc5e436bc4c3d94b52571a99bb4e08",
+    "pages": 38,
+    "locator": "Theorem 1",
+    "markers": [
+      [
+        11,
+        "Theorem 1"
+      ]
+    ],
+    "comparison": "The quadratic estimate retains a bound on the inverse derivative and regularity along the segment. An inaccurate tangent contributes a first-order term in the certificate here."
+  },
+  {
+    "id": "2602.06842v2",
+    "topic": "Defect correction, physical residuals and learned steps",
+    "authors": [
+      "Wu, Yuhan",
+      "van Beek, Jan Willem",
+      "Dolean, Victorita",
+      "Heinlein, Alexander"
+    ],
+    "title": "Are Deep Learning Based Hybrid PDE Solvers Reliable? Why Training Paradigms and Update Strategies Matter",
+    "date": "2026",
+    "publication": "10.1109/mcse.2026.3696587",
+    "url": "https://arxiv.org/pdf/2602.06842v2",
+    "sha256": "d7dfc8e7c2daaa901f737aae6d3b73561d2629e8aa6e27e9d00f020808b23de7",
+    "pages": 17,
+    "locator": "Algorithms 1 and 2",
+    "markers": [
+      [
+        9,
+        "Algorithm 1"
+      ],
+      [
+        9,
+        "Algorithm 2"
+      ]
+    ],
+    "comparison": "The comparison changes Anderson’s least-squares data from fixed-point residuals to physical residuals. The distinction is essential when the two equations have different zeros."
+  },
+  {
+    "id": "2003.01880v3",
+    "topic": "Defect correction, physical residuals and learned steps",
+    "authors": [
+      "Heaton, Howard",
+      "Chen, Xiaohan",
+      "Wang, Zhangyang",
+      "Yin, Wotao"
+    ],
+    "title": "Safeguarded Learned Convex Optimization",
+    "date": "2020",
+    "publication": "10.1609/aaai.v37i6.25950",
+    "url": "https://arxiv.org/pdf/2003.01880v3",
+    "sha256": "285d5fa238474b74ad614ecb4956cf363592adcd4d7bdc28794410924b25f93a",
+    "pages": 14,
+    "locator": "Theorem 2",
+    "markers": [
+      [
+        4,
+        "Theorem 2"
+      ]
+    ],
+    "comparison": "The safeguard admits learned steps under a residual test and has a convergent fallback for the specified averaged operator. Our physical test additionally converts the residual into a trace tolerance."
+  },
+  {
+    "id": "1906.01200v1",
+    "topic": "Defect correction, physical residuals and learned steps",
+    "authors": [
+      "Hsieh, Jun-Ting",
+      "Zhao, Shengjia",
+      "Eismann, Stephan",
+      "Mirabella, Lucia",
+      "Ermon, Stefano"
+    ],
+    "title": "Learning Neural PDE Solvers with Convergence Guarantees",
+    "date": "2019",
+    "publication": "",
+    "url": "https://arxiv.org/pdf/1906.01200v1",
+    "sha256": "44190ff270ffa0e626ca8cbddf14793a96bea8011e51b8b14b6bd2a6a605e860",
+    "pages": 14,
+    "locator": "Theorem 1 and Proposition 2",
+    "markers": [
+      [
+        4,
+        "Theorem 1"
+      ],
+      [
+        6,
+        "Proposition 2"
+      ]
+    ],
+    "comparison": "For a fixed linear iterator, correctness can persist under changes in forcing and boundary values. Changing the nonlinear tangent is outside this transfer argument."
+  },
+  {
+    "id": "2507.17328v2",
+    "topic": "Defect correction, physical residuals and learned steps",
+    "authors": [
+      "Wu, Rui",
+      "Kovachki, Nikola",
+      "Liu, Burigede"
+    ],
+    "title": "A Learning-based Domain Decomposition Method",
+    "date": "2025",
+    "publication": "10.1016/j.cma.2026.118799",
+    "url": "https://arxiv.org/pdf/2507.17328v2",
+    "sha256": "9aa8ac8c27022106fc9043c4c30ad6cc68b9b04da92bc7649cf6eb3858cb370c",
+    "pages": 52,
+    "locator": "Theorem 1, Eq. (12)",
+    "markers": [
+      [
+        9,
+        "Theorem 1"
+      ],
+      [
+        9,
+        "(12)"
+      ]
+    ],
+    "comparison": "Uniform approximation by some finite composition on a compact set is an existence result. Convergence of one fitted map iterated indefinitely needs a separate argument."
+  },
+  {
+    "id": "2611.18992v1",
+    "topic": "Defect correction, physical residuals and learned steps",
+    "authors": [
+      "Hintermüller, Michael",
+      "Ning, Jianfeng"
+    ],
+    "title": "NeRI: Neural Residual Iteration for Elliptic Operator Equations and Variational Inequalities",
+    "date": "2026",
+    "publication": "",
+    "url": "https://arxiv.org/pdf/2611.18992v1",
+    "sha256": "1fde9b4b59bb686d2c2b3e3cb32a42d7a1cf6f1d8c9f6d6609c2ba000eb22f32",
+    "pages": 26,
+    "locator": "Algorithm 1 and Theorem 3.1",
+    "markers": [
+      [
+        5,
+        "Algorithm 1"
+      ],
+      [
+        6,
+        "Theorem 3.1"
+      ]
+    ],
+    "comparison": "The reduced residual dynamics select a solution in an affine trial space. Even an exact reduced solution can retain error in excluded directions."
+  },
+  {
+    "id": "2603.19165v4",
+    "topic": "Defect correction, physical residuals and learned steps",
+    "authors": [
+      "Mukherjee, Amartya",
+      "Fitzsimmons, Maxwell",
+      "Fernández, David C. Del Rey",
+      "Liu, Jun"
+    ],
+    "title": "Rigorous Error Certification for Neural PDE Solvers: From Empirical Residuals to Solution Guarantees",
+    "date": "2026",
+    "publication": "",
+    "url": "https://arxiv.org/pdf/2603.19165v4",
+    "sha256": "633edd0223f021e969c4d3080a494ec74e0728bba1bd4db67389b34351c026d4",
+    "pages": 34,
+    "locator": "Definition 2 and Theorems 1–2",
+    "markers": [
+      [
+        4,
+        "Compactness term"
+      ],
+      [
+        4,
+        "Theorem 1"
+      ],
+      [
+        4,
+        "Theorem 2"
+      ]
+    ],
+    "comparison": "Compactness and the distribution of residual evaluations enter arguments passing from samples to equation errors. The shear computations instead enclose all traces in selected balls."
+  },
+  {
+    "id": "2512.21319v1",
+    "topic": "Defect correction, physical residuals and learned steps",
+    "authors": [
+      "Qiu, Yuan",
+      "Dahmen, Wolfgang",
+      "Chen, Peng"
+    ],
+    "title": "Variationally correct operator learning: Reduced basis neural operator with a posteriori error estimation",
+    "date": "2025",
+    "publication": "10.1016/j.cma.2026.119228",
+    "url": "https://arxiv.org/pdf/2512.21319v1",
+    "sha256": "4e843291e5b7b44e82b29fc3edaaf388c27c255344d59c953a28afe668ea82be",
+    "pages": 50,
+    "locator": "Theorem 1, Eq. (55)",
+    "markers": [
+      [
+        13,
+        "Theorem 1"
+      ],
+      [
+        13,
+        "(55)"
+      ]
+    ],
+    "comparison": "For the specified mixed approximation an error-residual equivalence controls both flux and state. Our bound for a learned interior field accounts separately for an unbalanced interior residual."
+  },
+  {
+    "id": "2602.01636v3",
+    "topic": "Defect correction, physical residuals and learned steps",
+    "authors": [
+      "Ishizaka, Hiroki"
+    ],
+    "title": "Low-order CR--RT equilibrated-flux certification for semilinear problems on anisotropic meshes",
+    "date": "2026",
+    "publication": "10.1016/j.cam.2026.118329",
+    "url": "https://arxiv.org/pdf/2602.01636v3",
+    "sha256": "5d702a8150e87caad7ae4187498128924911676e9e3514d2b8a4990e3ab6a546",
+    "pages": 38,
+    "locator": "Theorem 3.3",
+    "markers": [
+      [
+        7,
+        "Verified existence and localization"
+      ]
+    ],
+    "comparison": "The author uses a stability lower bound and admissibility inequalities to localize a semilinear solution. We certify a fixed discrete trace problem, with a separate error budget for the recovered field."
+  },
+  {
+    "id": "FangSaad",
+    "topic": "Relaxation, acceleration and stored secants",
+    "authors": [
+      "Fang, Haw-ren",
+      "Saad, Yousef"
+    ],
+    "title": "Two classes of multisecant methods for nonlinear acceleration",
+    "date": "2009",
+    "publication": "10.1002/nla.617",
+    "url": "https://cseweb.ucsd.edu/classes/sp24/cse291-e/papers/Newton/MultisecantFangSaad.pdf",
+    "sha256": "771cd1f2f324d259ff2215bdb724b6ef027d213f4e59c83d9c894db01c95dab1",
+    "pages": 25,
+    "locator": "Type II updates and Eq. (16)",
+    "markers": [
+      [
+        9,
+        "Type-II"
+      ],
+      [
+        9,
+        "(16)"
+      ]
+    ],
+    "comparison": "Several inverse updates satisfy the same multisecant conditions. The choice of least-change norm and retained history affects the next step."
+  },
+  {
+    "id": "1808.03971v1",
+    "topic": "Relaxation, acceleration and stored secants",
+    "authors": [
+      "Zhang, Junzi",
+      "O'Donoghue, Brendan",
+      "Boyd, Stephen"
+    ],
+    "title": "Globally Convergent Type-I Anderson Acceleration for Non-Smooth Fixed-Point Iterations",
+    "date": "2018",
+    "publication": "10.1137/18m1232772",
+    "url": "https://arxiv.org/pdf/1808.03971v1",
+    "sha256": "605188a525ab30bb7cdd16dc80dd697cf876e2eb40a6c6ac4a9782c83a59d9f0",
+    "pages": 47,
+    "locator": "Algorithm 3 and Theorem 6",
+    "markers": [
+      [
+        16,
+        "Theorem 6"
+      ],
+      [
+        16,
+        "Algorithm 3"
+      ]
+    ],
+    "comparison": "The global result applies to a safeguarded type I implementation. A memory length alone does not identify that algorithm."
+  },
+  {
+    "id": "1810.08455v2",
+    "topic": "Relaxation, acceleration and stored secants",
+    "authors": [
+      "Evans, Claire",
+      "Pollock, Sara",
+      "Rebholz, Leo G.",
+      "Xiao, Mengying"
+    ],
+    "title": "A proof that Anderson acceleration improves the convergence rate in linearly converging fixed point methods (but not in those converging quadratically)",
+    "date": "2018",
+    "publication": "10.1137/19M1245384",
+    "url": "https://arxiv.org/pdf/1810.08455v2",
+    "sha256": "406aeb6f3a2def20f6d50165f8262e9b51ff8393c5de9437e8d686be05a3de48",
+    "pages": 22,
+    "locator": "Theorems 4.1–4.2",
+    "markers": [
+      [
+        11,
+        "Theorem 4.1"
+      ],
+      [
+        12,
+        "Theorem 4.2"
+      ]
+    ],
+    "comparison": "At depths one and two the first-order residual gain appears alongside higher-order terms. Minimizing the history combination controls only part of a nonlinear step."
+  },
+  {
+    "id": "1909.04638v2",
+    "topic": "Relaxation, acceleration and stored secants",
+    "authors": [
+      "Pollock, Sara",
+      "Rebholz, Leo"
+    ],
+    "title": "Anderson acceleration for contractive and noncontractive operators",
+    "date": "2019",
+    "publication": "10.1093/imanum/draa095",
+    "url": "https://arxiv.org/pdf/1909.04638v2",
+    "sha256": "7c5f18ab9b29c73654a0ad19650b72b745c704e3da39d7e06485462c2c1fdf4b",
+    "pages": 31,
+    "locator": "Algorithm 2.2, Lemma 4.1 and Theorem 4.3",
+    "markers": [
+      [
+        3,
+        "Algorithm 2.2"
+      ],
+      [
+        7,
+        "Lemma 4.1"
+      ],
+      [
+        9,
+        "Theorem 4.3"
+      ]
+    ],
+    "comparison": "The depth-one residual estimate is conditional on control of the recent differences. In scalar tests we isolate a nonzero secant denominator explicitly."
+  },
+  {
+    "id": "2202.05295v1",
+    "topic": "Relaxation, acceleration and stored secants",
+    "authors": [
+      "Chen, Kewang",
+      "Vuik, Cornelis"
+    ],
+    "title": "Non-stationary Anderson acceleration with optimized damping",
+    "date": "2022",
+    "publication": "10.1016/j.cam.2024.116077",
+    "url": "https://arxiv.org/pdf/2202.05295v1",
+    "sha256": "f3751c92b106df20ab9454b193e5c88315714c740fb09cc010307c7029830757",
+    "pages": 27,
+    "locator": "Algorithm 3",
+    "markers": [
+      [
+        8,
+        "Algorithm 3"
+      ]
+    ],
+    "comparison": "This method optimizes damping in the accelerated iteration. A change in damping cannot remove a fixed load bias from the residual being minimized."
+  },
+  {
+    "id": "2211.12953v2",
+    "topic": "Relaxation, acceleration and stored secants",
+    "authors": [
+      "Pollock, Sara",
+      "Rebholz, Leo G."
+    ],
+    "title": "Filtering for Anderson acceleration",
+    "date": "2022",
+    "publication": "10.1137/22M1536741",
+    "url": "https://arxiv.org/pdf/2211.12953v2",
+    "sha256": "14529ff60964ec20e0939434a9b7b57a9bad70c98e5b6657e045ca20c287a534",
+    "pages": 22,
+    "locator": "Algorithms 2.1 and 2.4",
+    "markers": [
+      [
+        5,
+        "Algorithm 2.1"
+      ],
+      [
+        6,
+        "Algorithm 2.4"
+      ]
+    ],
+    "comparison": "Angle filtering removes nearly dependent history columns. Discarding small singular directions of a history matrix is another rule with a different retained subspace."
+  },
+  {
+    "id": "2403.14961v2",
+    "topic": "Relaxation, acceleration and stored secants",
+    "authors": [
+      "Tang, Ziyuan",
+      "Xu, Tianshi",
+      "He, Huan",
+      "Saad, Yousef",
+      "Xi, Yuanzhe"
+    ],
+    "title": "Anderson Acceleration with Truncated Gram-Schmidt",
+    "date": "2024",
+    "publication": "10.1137/24m1648600",
+    "url": "https://arxiv.org/pdf/2403.14961v2",
+    "sha256": "02b4ee40afcc0a4f9c42c1871591adb2f1016243a3ccd6d78ccf56a47757671e",
+    "pages": 19,
+    "locator": "Algorithm 2.1 and Theorem 2.7",
+    "markers": [
+      [
+        3,
+        "Algorithm 2.1"
+      ],
+      [
+        8,
+        "Theorem 2.7"
+      ]
+    ],
+    "comparison": "A residual estimate for truncated orthogonalization assumes a symmetric positive definite system and constant mixing. Our fitted interface Jacobian need not be symmetric."
+  },
+  {
+    "id": "2407.10472v2",
+    "topic": "Relaxation, acceleration and stored secants",
+    "authors": [
+      "Feng, Xue",
+      "Laiu, M. Paul",
+      "Strohmer, Thomas"
+    ],
+    "title": "Convergence Analysis of the Alternating Anderson-Picard Method for Nonlinear Fixed-point Problems",
+    "date": "2024",
+    "publication": "10.1137/24m1676922",
+    "url": "https://arxiv.org/pdf/2407.10472v2",
+    "sha256": "2dc4aa35c49e8ee3d5e746da21b26b2d1f9b3f1974a471caf969e6a2a38253bd",
+    "pages": 26,
+    "locator": "Theorem 3.1",
+    "markers": [
+      [
+        6,
+        "Theorem 3.1"
+      ]
+    ],
+    "comparison": "The equivalence with a multisecant GMRES step concerns an alternating Anderson–Picard scheme. We report the number of outer steps separately from residual evaluations."
+  },
+  {
+    "id": "2408.16920v1",
+    "topic": "Relaxation, acceleration and stored secants",
+    "authors": [
+      "Lepage-Saucier, Nicolas"
+    ],
+    "title": "Anderson acceleration with adaptive relaxation for convergent fixed-point iterations",
+    "date": "2024",
+    "publication": "",
+    "url": "https://arxiv.org/pdf/2408.16920v1",
+    "sha256": "0d46caa0d1094486e996fbcb18acfa2bacf66662a0eb3e6076b1450f899005b1",
+    "pages": 23,
+    "locator": "Theorem 2.1 and Algorithm 2",
+    "markers": [
+      [
+        5,
+        "Theorem 2.1"
+      ],
+      [
+        7,
+        "Algorithm 2"
+      ]
+    ],
+    "comparison": "Adaptive relaxation is analyzed first in a symmetric linear setting. The shear trajectories use the unclipped Aitken update with a reset for a zero denominator."
+  },
+  {
+    "id": "2609.28950v1",
+    "topic": "Relaxation, acceleration and stored secants",
+    "authors": [
+      "Bian, Wei",
+      "Li, Zekai"
+    ],
+    "title": "A nonmonotone globalization framework for Anderson acceleration for contractive and nonexpansive fixed point problems",
+    "date": "2026",
+    "publication": "",
+    "url": "https://arxiv.org/pdf/2609.28950v1",
+    "sha256": "cb867a738790057d0352e4cc09d2ac7873b2b0e1cb144d14ecf80b79e8595087",
+    "pages": 27,
+    "locator": "Theorem 2.7",
+    "markers": [
+      [
+        6,
+        "Theorem 2.7"
+      ]
+    ],
+    "comparison": "A nonmonotone globalization rule yields convergence under the hypotheses on the map and acceptance rule. The convergence target is still a zero of the chosen residual."
+  },
+  {
+    "id": "2610.30073v1",
+    "topic": "Relaxation, acceleration and stored secants",
+    "authors": [
+      "Lerman, Gilad",
+      "Zhang, Teng"
+    ],
+    "title": "When Windowed Anderson Acceleration Converges Faster",
+    "date": "2026",
+    "publication": "",
+    "url": "https://arxiv.org/pdf/2610.30073v1",
+    "sha256": "596af7dfeaf1705529f60c5f8de46370b3eaa02aef0b39158cca5c9f84fcbab4",
+    "pages": 68,
+    "locator": "Theorems 3.1 and 4.1",
+    "markers": [
+      [
+        6,
+        "Polynomial certificate"
+      ],
+      [
+        8,
+        "Polynomial and moment alternatives"
+      ]
+    ],
+    "comparison": "The polynomial test concerns a windowed method for a linear map. Our bounded-weight calculation allows time variation and measures a different worst case."
+  },
+  {
+    "id": "2612.02735v1",
+    "topic": "Relaxation, acceleration and stored secants",
+    "authors": [
+      "Quartz, Thanin",
+      "Liu, Jun",
+      "De Sterck, Hans"
+    ],
+    "title": "On the Global Convergence of Anderson Acceleration",
+    "date": "2026",
+    "publication": "",
+    "url": "https://arxiv.org/pdf/2612.02735v1",
+    "sha256": "95ad45340bfb5759947e45dbdb268214867fb6fbb3f387b1d512c0a03476271c",
+    "pages": 22,
+    "locator": "Theorems 1–2",
+    "markers": [
+      [
+        4,
+        "Global convergence of AA(1)"
+      ],
+      [
+        4,
+        "Divergence of AA(m)"
+      ]
+    ],
+    "comparison": "The authors give a sufficient Lipschitz range for depth one and construct divergent deeper iterations even on smooth contractions with unique least-squares solutions. The thresholds do not apply directly to filtered IQN-ILS."
+  },
+  {
+    "id": "2401.16870v2",
+    "topic": "Relaxation, acceleration and stored secants",
+    "authors": [
+      "Cortild, Daniel",
+      "Peypouquet, Juan"
+    ],
+    "title": "Krasnoselskii-Mann Iterations: Inertia, Perturbations and Approximation",
+    "date": "2024",
+    "publication": "10.1007/s10957-024-02600-5",
+    "url": "https://arxiv.org/pdf/2401.16870v2",
+    "sha256": "f48ec9232fa87960188fb9a4cd40635259258dbcd1ac322119c8390f0ef3a660",
+    "pages": 19,
+    "locator": "Theorem 2.1",
+    "markers": [
+      [
+        3,
+        "Theorem 2.1"
+      ]
+    ],
+    "comparison": "The perturbed inertial iteration assumes a common fixed point and summability conditions. A persistent reaction offset generally moves the fixed point."
+  },
+  {
+    "id": "2102.03981v1",
+    "topic": "Relaxation, acceleration and stored secants",
+    "authors": [
+      "Kohlenbach, Ulrich",
+      "Pinto, Pedro"
+    ],
+    "title": "Quantitative translations for viscosity approximation methods in hyperbolic spaces",
+    "date": "2021",
+    "publication": "10.1016/j.jmaa.2021.125823",
+    "url": "https://arxiv.org/pdf/2102.03981v1",
+    "sha256": "0f7976762b52613108ac07fe8a91d67bf08c2939310291f4acda8a8bc097d9f1",
+    "pages": 37,
+    "locator": "Eq. (5)",
+    "markers": [
+      [
+        3,
+        "(5)"
+      ]
+    ],
+    "comparison": "The viscosity–Browder construction follows implicit fixed points of convex combinations. We ask how the distance to the physical endpoint varies along a force mixture."
+  },
+  {
+    "id": "DLR",
+    "topic": "Location, error direction and robustness",
+    "authors": [
+      "Dontchev, A. L.",
+      "Lewis, A. S.",
+      "Rockafellar, R. T."
+    ],
+    "title": "The Radius of Metric Regularity",
+    "date": "2003",
+    "publication": "10.1090/S0002-9947-02-03088-X",
+    "url": "https://people.orie.cornell.edu/aslewis/publications/03-radius.pdf",
+    "sha256": "70f5caa0ce3779f559a7922ce03af781bf302a942a0cd1123302cb41ba9c6305",
+    "pages": 25,
+    "locator": "Theorem 1.5, Eq. (1.13)",
+    "markers": [
+      [
+        5,
+        "Theorem 1.5"
+      ],
+      [
+        5,
+        "(1.13)"
+      ]
+    ],
+    "comparison": "In finite dimensions the radius for loss of metric regularity equals the reciprocal regularity modulus. Moving a regular root outside a prescribed accuracy ball is a different event."
+  },
+  {
+    "id": "1807.02198v2",
+    "topic": "Location, error direction and robustness",
+    "authors": [
+      "Dontchev, Asen L.",
+      "Gfrerer, Helmut",
+      "Kruger, Alexander Y.",
+      "Outrata, Jiří V."
+    ],
+    "title": "The Radius of Metric Subregularity",
+    "date": "2018",
+    "publication": "10.1007/s11228-019-00523-2",
+    "url": "https://arxiv.org/pdf/1807.02198v2",
+    "sha256": "23786ee14d734a371a4ad7c8cb1bd73f7c3673acad8b63142ed93f3389906045",
+    "pages": 22,
+    "locator": "Definitions of subregularity and strong subregularity",
+    "markers": [
+      [
+        3,
+        "strongly metrically subregular"
+      ]
+    ],
+    "comparison": "An estimate for distance to a solution set does not generally select a particular solution. Our local displacement test fixes the physical zero."
+  },
+  {
+    "id": "2210.13790v2",
+    "topic": "Location, error direction and robustness",
+    "authors": [
+      "Gfrerer, Helmut",
+      "Kruger, Alexander Y."
+    ],
+    "title": "The Radius of Metric Regularity Revisited",
+    "date": "2022",
+    "publication": "10.1007/s11228-023-00681-4",
+    "url": "https://arxiv.org/pdf/2210.13790v2",
+    "sha256": "ccba007cae6155bc21ad41ae363b4a5330da9f823b9a8dc65c60e940e3aeae74",
+    "pages": 14,
+    "locator": "Theorem 1.1",
+    "markers": [
+      [
+        2,
+        "Theorem 1.1"
+      ],
+      [
+        2,
+        "(1.2)"
+      ]
+    ],
+    "comparison": "The perturbation class enters the regularity radius. A force direction scaled by one amplitude and a Lipschitz perturbation of the entire map impose different restrictions."
+  },
+  {
+    "id": "1804.07699v2",
+    "topic": "Location, error direction and robustness",
+    "authors": [
+      "Kuwaranancharoen, Kananart",
+      "Sundaram, Shreyas"
+    ],
+    "title": "On the Location of the Minimizer of the Sum of Two Strongly Convex Functions",
+    "date": "2018",
+    "publication": "10.1109/cdc.2018.8619735",
+    "url": "https://arxiv.org/pdf/1804.07699v2",
+    "sha256": "c849e4ac1b0b2b9849973815d1201da0634ad1c9edbed00242a11c2306dd3f52",
+    "pages": 8,
+    "locator": "Lemma 1",
+    "markers": [
+      [
+        2,
+        "Lemma 1:"
+      ]
+    ],
+    "comparison": "A bound on each gradient gives necessary distance and angle constraints for the minimizer of a sum. We compare two points on a path with both endpoint maps held fixed."
+  },
+  {
+    "id": "2403.05467v1",
+    "topic": "Location, error direction and robustness",
+    "authors": [
+      "Zamani, Moslem",
+      "Glineur, François",
+      "Hendrickx, Julien M."
+    ],
+    "title": "On the Set of Possible Minimizers of a Sum of Convex Functions",
+    "date": "2024",
+    "publication": "10.1109/LCSYS.2024.3414378",
+    "url": "https://arxiv.org/pdf/2403.05467v1",
+    "sha256": "408f1cb48b5c12e38eba158f93d5fa39f15be407dfaeb069d8c14bf3c1076030",
+    "pages": 6,
+    "locator": "Theorem 3.4",
+    "markers": [
+      [
+        4,
+        "Theorem 3.4"
+      ]
+    ],
+    "comparison": "The location bound exploits strong convexity and joint restrictions on the gradients. A general reaction law need not be a gradient."
+  },
+  {
+    "id": "2001.07999v2",
+    "topic": "Location, error direction and robustness",
+    "authors": [
+      "Bolte, Jerome",
+      "Pauwels, Edouard"
+    ],
+    "title": "Curiosities and counterexamples in smooth convex optimization",
+    "date": "2020",
+    "publication": "10.1007/s10107-021-01707-1",
+    "url": "https://arxiv.org/pdf/2001.07999v2",
+    "sha256": "0da3a2c54181163ba2093faefed40ed38594ad0a5526bb83e0dec8ab75042840",
+    "pages": 50,
+    "locator": "Section 5.4, Eq. (31)",
+    "markers": [
+      [
+        36,
+        "Tikhonov regularization path"
+      ],
+      [
+        36,
+        "(31)"
+      ]
+    ],
+    "comparison": "Even a smooth convex regularization path can have infinite length. Monotonicity of the distance from one endpoint would not by itself give a bound on path length."
+  },
+  {
+    "id": "1502.05666v6",
+    "topic": "Location, error direction and robustness",
+    "authors": [
+      "Taylor, Adrien B.",
+      "Hendrickx, Julien M.",
+      "Glineur, François"
+    ],
+    "title": "Smooth Strongly Convex Interpolation and Exact Worst-case Performance of First-order Methods",
+    "date": "2015",
+    "publication": "10.1007/s10107-016-1009-3",
+    "url": "https://arxiv.org/pdf/1502.05666v6",
+    "sha256": "9615396082ad2a104a9b5167b3dcd7e251a0f3a0fbb1fc8f991bf64af469ac7a",
+    "pages": 29,
+    "locator": "Theorem 4",
+    "markers": [
+      [
+        10,
+        "Theorem 4"
+      ]
+    ],
+    "comparison": "Finite smooth strongly convex interpolation requires pairwise constraints on values and gradients. To claim a sharp counterexample within this class one must also realize the data by a potential."
+  },
+  {
+    "id": "1902.09788v4",
+    "topic": "Location, error direction and robustness",
+    "authors": [
+      "Ryu, Ernest K.",
+      "Hannah, Robert",
+      "Yin, Wotao"
+    ],
+    "title": "Scaled Relative Graph: Nonexpansive operators via 2D Euclidean Geometry",
+    "date": "2019",
+    "publication": "10.1007/s10107-021-01639-w",
+    "url": "https://arxiv.org/pdf/1902.09788v4",
+    "sha256": "aeba9fef964e08b4e667098203024fe98dc13706ad5ac7d839c95fa28ce4d627",
+    "pages": 49,
+    "locator": "Theorem 7",
+    "markers": [
+      [
+        26,
+        "Theorem 7"
+      ]
+    ],
+    "comparison": "The scaled relative graph for a composition admits a product rule under geometric assumptions on the operator classes. We instead derive a two-increment inner-product inequality directly."
+  },
+  {
+    "id": "2604.02407v2",
+    "topic": "Location, error direction and robustness",
+    "authors": [
+      "Padoan, Alberto"
+    ],
+    "title": "Scaled Relative Graphs in Normed Spaces",
+    "date": "2026",
+    "publication": "",
+    "url": "https://arxiv.org/pdf/2604.02407v2",
+    "sha256": "fc9e4c4421bbe34e66590ba91b80dc1b8145e068bfe96b4997cba6d2c9d7e77d",
+    "pages": 8,
+    "locator": "Proposition 1",
+    "markers": [
+      [
+        4,
+        "Gain–phase decomposition"
+      ]
+    ],
+    "comparison": "The logarithmic norm couples gain and a directional cosine in a normed space. Our sharp path example uses real Hilbert geometry."
+  },
+  {
+    "id": "Waldron98",
+    "topic": "Location, error direction and robustness",
+    "authors": [
+      "Waldron, Shayne"
+    ],
+    "title": "The error in linear interpolation at the vertices of a simplex",
+    "date": "1996",
+    "publication": "10.1137/S0036142996313154",
+    "url": "https://www.math.auckland.ac.nz/~waldron/Preprints/Triangle/triangle.pdf",
+    "sha256": "1e4c948b76eaabad2e09b78e9f69216b8695a3c542ca01b22ad10aafc87f2703",
+    "pages": 23,
+    "locator": "Theorem 4.1, Eq. (4.2) in the technical report",
+    "markers": [
+      [
+        11,
+        "there is the sharp"
+      ]
+    ],
+    "comparison": "For linear interpolation in a simplex the curvature bound contains the squared circumradius less squared distance to its center. The location of a saved force sample therefore matters."
+  },
+  {
+    "id": "2307.00358v3",
+    "topic": "Location, error direction and robustness",
+    "authors": [
+      "Cao, Liyuan",
+      "Wen, Zaiwen",
+      "Yuan, Ya-xiang"
+    ],
+    "title": "The Error in Multivariate Linear Extrapolation with Applications to Derivative-Free Optimization",
+    "date": "2023",
+    "publication": "10.1080/10556788.2026.2678174",
+    "url": "https://arxiv.org/pdf/2307.00358v3",
+    "sha256": "397fd34e56e3e6e60fd03858d44f5b388115cc493198943907c712af475db81c",
+    "pages": 37,
+    "locator": "Theorems 4.1 and 4.4",
+    "markers": [
+      [
+        8,
+        "Theorem 4.1"
+      ],
+      [
+        11,
+        "Theorem 4.4"
+      ]
+    ],
+    "comparison": "Affine extrapolation may require signed coefficients. Sharpness in selected cones is a warning against carrying an interpolation constant to arbitrary extrapolation."
+  },
+  {
+    "id": "Lim20",
+    "topic": "Location, error direction and robustness",
+    "authors": [
+      "Lim, Tongseok",
+      "McCann, Robert J."
+    ],
+    "title": "Geometrical bounds for the variance and recentered moments",
+    "date": "manuscript",
+    "publication": "10.1287/moor.2021.1125",
+    "url": "https://www.math.utoronto.ca/mccann/papers/LimMcCann20.pdf",
+    "sha256": "82b71684ef4468f662f9a15bb459762ef89003e308e1fc616afd4e4f00a3f163",
+    "pages": 13,
+    "locator": "Theorem 1",
+    "markers": [
+      [
+        2,
+        "Enclosing spheres support variance maximizers"
+      ]
+    ],
+    "comparison": "The support geometry limits the variance of a convex combination. This helps interpret a weighted second moment in a history-dependent error budget."
+  },
+  {
+    "id": "2603.12376v1",
+    "topic": "Location, error direction and robustness",
+    "authors": [
+      "Vasin, Artem",
+      "Gasnikov, Alexander"
+    ],
+    "title": "Lower and upper bounds of the convergence rate of gradient methods with composite noise in gradient",
+    "date": "2026",
+    "publication": "",
+    "url": "https://arxiv.org/pdf/2603.12376v1",
+    "sha256": "1d8ef8adfad213abe943d664f9e2fd45d8729cb42c2e94c3c244d30deef78c35",
+    "pages": 59,
+    "locator": "Eq. (8) and Theorem 5.2",
+    "markers": [
+      [
+        2,
+        "(8)"
+      ],
+      [
+        11,
+        "Theorem 5.2"
+      ]
+    ],
+    "comparison": "Composite gradient error has a relative part and an additive part. The cited rate uses a smoothness and Polyak–Łojasiewicz assumption. Our contraction estimate is in a trace norm."
+  },
+  {
+    "id": "2610.24863v1",
+    "topic": "Location, error direction and robustness",
+    "authors": [
+      "Vasin, Artem",
+      "Tyurin, Alexander",
+      "Gasnikov, Alexander"
+    ],
+    "title": "Adaptive First-Order Methods with Composite Gradient Error",
+    "date": "2026",
+    "publication": "",
+    "url": "https://arxiv.org/pdf/2610.24863v1",
+    "sha256": "671dd49f65ddc243b208fc1b822c6eae880d96a3f09df10cd5304de04209b5b6",
+    "pages": 28,
+    "locator": "Theorems 2.2–2.3",
+    "markers": [
+      [
+        5,
+        "Theorem 2.2"
+      ],
+      [
+        5,
+        "Theorem 2.3"
+      ]
+    ],
+    "comparison": "The adaptive and known-parameter cases have different information about the error. We identify the constants that must be supplied before a residual check is a certificate."
+  },
+  {
+    "id": "2506.17145v2",
+    "topic": "Location, error direction and robustness",
+    "authors": [
+      "Vernimmen, Pierre",
+      "Glineur, François"
+    ],
+    "title": "Worst-case convergence analysis of relatively inexact gradient descent on smooth convex functions",
+    "date": "2025",
+    "publication": "10.1016/j.neucom.2025.131883",
+    "url": "https://arxiv.org/pdf/2506.17145v2",
+    "sha256": "2dfbe8e82e48d92902318c971454f56186881f083bee70a28c8cc76fe1559fad",
+    "pages": 41,
+    "locator": "Theorems 2.3 and 2.4",
+    "markers": [
+      [
+        13,
+        "Theorem 2.3"
+      ],
+      [
+        25,
+        "Theorem 2.4"
+      ]
+    ],
+    "comparison": "One-step worst-case rates vary across step-size regimes for relatively inexact gradients. A minimax step for a family of measured force corrections solves a different problem."
+  },
+  {
+    "id": "2310.18265v1",
+    "topic": "Location, error direction and robustness",
+    "authors": [
+      "Jambulapati, Arun",
+      "Li, Jerry",
+      "Musco, Christopher",
+      "Shiragur, Kirankumar",
+      "Sidford, Aaron",
+      "Tian, Kevin"
+    ],
+    "title": "Structured Semidefinite Programming for Recovering Structured Preconditioners",
+    "date": "2023",
+    "publication": "10.52202/075280-0743",
+    "url": "https://arxiv.org/pdf/2310.18265v1",
+    "sha256": "bbcc537d476aef2ea045ecf3b832aa59e28cb07c44d05ac3a7af98f44f556b4c",
+    "pages": 65,
+    "locator": "Outer scaling problem and informal Theorem 1",
+    "markers": [
+      [
+        3,
+        "condition number"
+      ],
+      [
+        5,
+        "Outer scaling, informal"
+      ]
+    ],
+    "comparison": "This scaling minimizes a condition number after diagonal rescaling. The diagnostic weights here change the set of admissible errors while leaving the iteration formula fixed."
+  },
+  {
+    "id": "2312.15594v2",
+    "topic": "Location, error direction and robustness",
+    "authors": [
+      "Gao, Wenzhi",
+      "Qu, Zhaonan",
+      "Udell, Madeleine",
+      "Ye, Yinyu"
+    ],
+    "title": "Scalable Approximate Optimal Diagonal Preconditioning",
+    "date": "2023",
+    "publication": "10.1007/s10589-026-00770-8",
+    "url": "https://arxiv.org/pdf/2312.15594v2",
+    "sha256": "032180507ea8ea0a94e84053b916fe7beb2603e4be7ef5b2f308106d2c78618b",
+    "pages": 29,
+    "locator": "Theorems 2.1 and 3.1",
+    "markers": [
+      [
+        3,
+        "Theorem 2.1"
+      ],
+      [
+        4,
+        "Theorem 3.1"
+      ]
+    ],
+    "comparison": "The semidefinite formulation allows diagonal preconditioners in a subspace. Our critical weight addresses stability for every permitted switching sequence."
+  },
+  {
+    "id": "WirthGSR",
+    "topic": "Switching, transients and critical weights",
+    "authors": [
+      "Wirth, Fabian"
+    ],
+    "title": "The generalized spectral radius and extremal norms",
+    "date": "2002",
+    "publication": "10.1016/S0024-3795(01)00446-3",
+    "url": "https://www.fim.uni-passau.de/fileadmin/dokumente/fakultaeten/fim/lehrstuhl/wirth/Publikationen/gsr.pdf",
+    "sha256": "61ca2e3cbee46a624b892be0713f51ac9a2bb99c4fbcf0ab9d17207cf3b4d62b",
+    "pages": 28,
+    "locator": "Theorem 1.1",
+    "markers": [
+      [
+        4,
+        "Theorem 1.1"
+      ]
+    ],
+    "comparison": "A compact irreducible family admits a norm attaining its joint spectral radius as an induced bound. Our weight argument uses an explicit cost restriction and scalar observations of products."
+  },
+  {
+    "id": "WirthDual",
+    "topic": "Switching, transients and critical weights",
+    "authors": [
+      "Plischke, Elmar",
+      "Wirth, Fabian"
+    ],
+    "title": "Duality results for the joint spectral radius and transient behavior",
+    "date": "2008",
+    "publication": "10.1016/j.laa.2007.12.009",
+    "url": "https://www.fim.uni-passau.de/fileadmin/dokumente/fakultaeten/fim/lehrstuhl/wirth/Publikationen/jsr_dual.pdf",
+    "sha256": "83a7094f7d426a4c055eca474a30e7642d809338b71b8a3034a36c144d0144d8",
+    "pages": 16,
+    "locator": "Definitions 4.1 and 4.4",
+    "markers": [
+      [
+        7,
+        "Definition 4.1"
+      ],
+      [
+        8,
+        "Definition 4.4"
+      ]
+    ],
+    "comparison": "An extremal norm for asymptotic growth and a norm encoding a finite transient bound answer different questions. The stability factor here is allowed to depend on the chosen budget."
+  },
+  {
+    "id": "0810.2157v3",
+    "topic": "Switching, transients and critical weights",
+    "authors": [
+      "Kozyakin, Victor"
+    ],
+    "title": "On explicit a priori estimates of the joint spectral radius by the generalized Gelfand formula",
+    "date": "2008",
+    "publication": "10.1007/s12591-010-0010-1",
+    "url": "https://arxiv.org/pdf/0810.2157v3",
+    "sha256": "7218f27bb2726a00e9eccb1ebc2e886a1c382f2073452b3177c0a47a6494b94a",
+    "pages": 14,
+    "locator": "Lemma 2, Eq. (20)",
+    "markers": [
+      [
+        8,
+        "Lemma 2"
+      ],
+      [
+        8,
+        "(20)"
+      ]
+    ],
+    "comparison": "Irreducibility allows growth in one direction to be transported to other directions by bounded-length products. The axial test in this repository exploits the specific matrices available under its budget."
+  },
+  {
+    "id": "0909.3170v7",
+    "topic": "Switching, transients and critical weights",
+    "authors": [
+      "Kozyakin, Victor"
+    ],
+    "title": "An explicit Lipschitz constant for the joint spectral radius",
+    "date": "2009",
+    "publication": "10.1016/j.laa.2010.01.028",
+    "url": "https://arxiv.org/pdf/0909.3170v7",
+    "sha256": "827b2867dc84a2ca8dac01341132864779eab40638ddafdeac29cdfe748f78e2",
+    "pages": 8,
+    "locator": "Theorem 1",
+    "markers": [
+      [
+        3,
+        "Theorem 1"
+      ]
+    ],
+    "comparison": "The perturbation estimate compares joint radii through a Hausdorff distance and an irreducibility measure. Our threshold changes the admissible cost of each factor."
+  },
+  {
+    "id": "0909.4374v1",
+    "topic": "Switching, transients and critical weights",
+    "authors": [
+      "Kozyakin, V.",
+      "Kuznetsov, N.",
+      "Pokrovskii, A."
+    ],
+    "title": "Quasi-Controllability and Estimates of Amplitudes of Transient Regimes in Discrete Systems",
+    "date": "2009",
+    "publication": "",
+    "url": "https://arxiv.org/pdf/0909.4374v1",
+    "sha256": "7d51f491f2289a856c8236dafef9130fef38f3b83c10d8b44bfb898d2e9e1389",
+    "pages": 7,
+    "locator": "Theorem 4",
+    "markers": [
+      [
+        3,
+        "Theorem 4"
+      ]
+    ],
+    "comparison": "The transient bound uses quasi-controllability and absolute stability. A finite amplification along one individual trajectory would not alone contradict exponential decay."
+  },
+  {
+    "id": "1109.4648v1",
+    "topic": "Switching, transients and critical weights",
+    "authors": [
+      "Morris, Ian D."
+    ],
+    "title": "Rank one matrices do not contribute to the failure of the finiteness property",
+    "date": "2011",
+    "publication": "",
+    "url": "https://arxiv.org/pdf/1109.4648v1",
+    "sha256": "9d1148a1985f7f6181274ba34f6c822fd1e5a5b5bcf5ab45e3995a1e5ed10213",
+    "pages": 6,
+    "locator": "Eq. (1.1) and Theorem 1.1",
+    "markers": [
+      [
+        2,
+        "(1.1)"
+      ],
+      [
+        2,
+        "Theorem 1.1"
+      ]
+    ],
+    "comparison": "A rank condition and a strict gap for a finite family can ensure realization by a finite product. We take a supremum over arbitrarily long lists without presuming a maximizing list."
+  },
+  {
+    "id": "AHrank",
+    "topic": "Switching, transients and critical weights",
+    "authors": [
+      "Ahmadi, Amir Ali",
+      "Parrilo, Pablo A."
+    ],
+    "title": "Joint Spectral Radius of Rank One Matrices and the Maximum Cycle Mean Problem",
+    "date": "2012",
+    "publication": "10.1109/CDC.2012.6425992",
+    "url": "https://web.mit.edu/~parrilo/www/pubs/files/AhmadiParrilo-Joint%20spectral%20radius%20of%20rank%20one%20matrices%20and%20the%20maximum%20cycle%20mean%20problem.pdf",
+    "sha256": "4eca2d5730a8f99ff301844f13966d13d825f3cc35e8f492529f025686eda5c5",
+    "pages": 3,
+    "locator": "Theorem 2.2",
+    "markers": [
+      [
+        1,
+        "Theorem 2.2"
+      ]
+    ],
+    "comparison": "Finite families of rank-one matrices lead to a maximum cycle mean. The shifted interface updates can have higher rank even when their discrepancies have rank one."
+  },
+  {
+    "id": "2103.09089v2",
+    "topic": "Switching, transients and critical weights",
+    "authors": [
+      "Breuillard, Emmanuel"
+    ],
+    "title": "On the joint spectral radius",
+    "date": "2021",
+    "publication": "10.1007/978-3-031-05331-3_1",
+    "url": "https://arxiv.org/pdf/2103.09089v2",
+    "sha256": "33bde31d865015d606cda9326d9ca53d0c6b2e10a13e3951948e991e7b9d2d74",
+    "pages": 15,
+    "locator": "Theorems 1–2",
+    "markers": [
+      [
+        2,
+        "Theorem 1"
+      ],
+      [
+        2,
+        "Theorem 2"
+      ]
+    ],
+    "comparison": "For a bounded family with positive joint spectral radius the normalized spectral radii of products have unit limit superior. The axial witness in our criterion uses a particular matrix entry."
+  },
+  {
+    "id": "1111.3427v2",
+    "topic": "Switching, transients and critical weights",
+    "authors": [
+      "Ahmadi, Amir Ali",
+      "Jungers, Raphaël",
+      "Parrilo, Pablo A.",
+      "Roozbehani, Mardavij"
+    ],
+    "title": "Joint Spectral Radius and Path-Complete Graph Lyapunov Functions",
+    "date": "2011",
+    "publication": "10.1137/110855272",
+    "url": "https://arxiv.org/pdf/1111.3427v2",
+    "sha256": "be926b9e1274b126bf547eb6374c3cf7d68ca28ad0d40f6ba00dc129a7376425",
+    "pages": 30,
+    "locator": "Theorem 2.4",
+    "markers": [
+      [
+        7,
+        "Theorem 2.4"
+      ]
+    ],
+    "comparison": "A path-complete graph of Lyapunov inequalities gives an upper bound for arbitrary switching. Our explicit quadratic certificate is one possible sufficient test."
+  },
+  {
+    "id": "1503.06984v3",
+    "topic": "Switching, transients and critical weights",
+    "authors": [
+      "Philippe, Matthew",
+      "Essick, Ray",
+      "Dullerud, Geir",
+      "Jungers, Raphaël M."
+    ],
+    "title": "Stability of discrete-time switching systems with constrained switching sequences",
+    "date": "2015",
+    "publication": "10.1016/j.automatica.2016.05.015",
+    "url": "https://arxiv.org/pdf/1503.06984v3",
+    "sha256": "55d7fdd5aef2ce176c2b7621466a0a6a1f4639b4445a795b4e94831cc40a9d47",
+    "pages": 10,
+    "locator": "Theorem 2.3",
+    "markers": [
+      [
+        4,
+        "Theorem 2.3"
+      ]
+    ],
+    "comparison": "When switching obeys a graph, a compatible family of norms characterizes stability. We allow the load-independent cost constraint at each factor without a transition graph."
+  },
+  {
+    "id": "1306.3814v1",
+    "topic": "Switching, transients and critical weights",
+    "authors": [
+      "Mason, Oliver",
+      "Wirth, Fabian"
+    ],
+    "title": "Extremal norms for positive linear inclusions",
+    "date": "2013",
+    "publication": "10.1016/j.laa.2013.11.020",
+    "url": "https://arxiv.org/pdf/1306.3814v1",
+    "sha256": "6ff629b7597efb0d4e9e0bb83f711c92ef72a92f42de7b29bdcc5b152bc5cbca",
+    "pages": 15,
+    "locator": "Theorem 3.2",
+    "markers": [
+      [
+        8,
+        "Theorem 3.2"
+      ]
+    ],
+    "comparison": "Boundedness at unit joint spectral radius follows here under cone invariance and irreducibility. A restriction on the work of a linear discrepancy alone does not impose entrywise positivity."
+  },
+  {
+    "id": "2311.18633v2",
+    "topic": "Switching, transients and critical weights",
+    "authors": [
+      "Epperlein, Jeremias",
+      "Wirth, Fabian"
+    ],
+    "title": "The joint spectral radius is pointwise Hölder continuous",
+    "date": "2023",
+    "publication": "10.1016/j.laa.2024.09.016",
+    "url": "https://arxiv.org/pdf/2311.18633v2",
+    "sha256": "884e7b025000bf1e0c3dbf724d485ad9a0a9c7fb5197ebe0846eeda61e545af7",
+    "pages": 37,
+    "locator": "Theorem 16",
+    "markers": [
+      [
+        17,
+        "Theorem 16"
+      ],
+      [
+        17,
+        "(25)"
+      ]
+    ],
+    "comparison": "The modulus for an increasing family of matrix sets depends on the reducibility index. We prove the critical weight by comparing finite products directly."
+  },
+  {
+    "id": "2308.05244v2",
+    "topic": "Switching, transients and critical weights",
+    "authors": [
+      "Mejstrik, Thomas",
+      "Reif, Ulrich"
+    ],
+    "title": "Hybrid approach to the joint spectral radius computation",
+    "date": "2023",
+    "publication": "10.1016/j.laa.2025.06.024",
+    "url": "https://arxiv.org/pdf/2308.05244v2",
+    "sha256": "28f70b4e8bd467a543d5b5e9070dbfee00e7817634b641504f8b92fee037f372",
+    "pages": 16,
+    "locator": "Theorem 2.3",
+    "markers": [
+      [
+        5,
+        "Theorem 2.3"
+      ]
+    ],
+    "comparison": "A bounded product tree certifies an upper bound under a covering hypothesis. Sampling products up to a fixed depth alone cannot certify the all-depth threshold."
+  },
+  {
+    "id": "HKP",
+    "topic": "Field accuracy, arithmetic and work",
+    "authors": [
+      "Huynh, D. B. P.",
+      "Knezevic, D. J.",
+      "Patera, A. T."
+    ],
+    "title": "A Static Condensation Reduced Basis Element Method: Approximation and a Posteriori Error Estimation",
+    "date": "2011 manuscript",
+    "publication": "10.1051/m2an/2012022",
+    "url": "https://www.dam.brown.edu/AFOSR_MURI_pub/HKP_RBcomponents_M2AN_Patera_Static.pdf",
+    "sha256": "211c423a9904d6c207146f28d2e9cb85794e15e8c256077967605d9a1c1ddd61",
+    "pages": 34,
+    "locator": "Proposition 3.1, Eq. (51)",
+    "markers": [
+      [
+        11,
+        "Proposition 3.1"
+      ],
+      [
+        11,
+        "(51)"
+      ]
+    ],
+    "comparison": "A perturbation smaller than the least eigenvalue preserves definiteness of the reduced system. Our nonlinear reaction test evaluates growth on a specified neighborhood."
+  },
+  {
+    "id": "1902.08300v2",
+    "topic": "Field accuracy, arithmetic and work",
+    "authors": [
+      "Buhr, Andreas",
+      "Iapichino, Laura",
+      "Ohlberger, Mario",
+      "Rave, Stephan",
+      "Schindler, Felix",
+      "Smetana, Kathrin"
+    ],
+    "title": "Localized model reduction for parameterized problems",
+    "date": "2019",
+    "publication": "",
+    "url": "https://arxiv.org/pdf/1902.08300v2",
+    "sha256": "0657b383b9cb5bcf1904bb95c38fc70c3b63747fbd2a513876b4ca28a50625c7",
+    "pages": 53,
+    "locator": "Theorem 4.1, Eq. (34)",
+    "markers": [
+      [
+        17,
+        "Theorem 4.1"
+      ],
+      [
+        17,
+        "(34)"
+      ]
+    ],
+    "comparison": "The transfer modes yield optimal local spaces for a specified approximation problem. The choice of trace norm also affects how our field errors are observed."
+  },
+  {
+    "id": "1907.00440v1",
+    "topic": "Field accuracy, arithmetic and work",
+    "authors": [
+      "Bertrand, Fleurianne",
+      "Boffi, Daniele"
+    ],
+    "title": "The Prager-Synge theorem in reconstruction based a posteriori error estimation",
+    "date": "2019",
+    "publication": "",
+    "url": "https://arxiv.org/pdf/1907.00440v1",
+    "sha256": "38da98ded6a9f6a60ced3fd4d637ce2499abf110b210377e22705db4a6cf4eea",
+    "pages": 23,
+    "locator": "Theorem 2.2, Eq. (2.6)",
+    "markers": [
+      [
+        5,
+        "Theorem 2.2"
+      ],
+      [
+        5,
+        "(2.6)"
+      ]
+    ],
+    "comparison": "The Prager–Synge identity pairs a conforming displacement with an equilibrated flux. Our field lift controls a discrete displacement without assuming an equilibrated learned stress."
+  },
+  {
+    "id": "2504.00510v2",
+    "topic": "Field accuracy, arithmetic and work",
+    "authors": [
+      "Huang, Jianing",
+      "Zhang, Kaixuan",
+      "Wu, Youjia",
+      "Cheng, Ze"
+    ],
+    "title": "Operator Learning with Domain Decomposition for Geometry Generalization in PDE Solving",
+    "date": "2025",
+    "publication": "",
+    "url": "https://arxiv.org/pdf/2504.00510v2",
+    "sha256": "74d85d494ce4254222d0fbac65fd10aa0bef75ed32ec4eb6d0a1aff724d60f6d",
+    "pages": 28,
+    "locator": "Algorithm 1 and Theorem 1",
+    "markers": [
+      [
+        5,
+        "Algorithm 1"
+      ],
+      [
+        6,
+        "Theorem 1"
+      ]
+    ],
+    "comparison": "The additive Schwarz comparison includes preprocessing and postprocessing in the definition of the learned solve. For our nonoverlapping problem the corresponding output is an assembled interface force."
+  },
+  {
+    "id": "1706.04859v3",
+    "topic": "Field accuracy, arithmetic and work",
+    "authors": [
+      "Czarnecki, Wojciech Marian",
+      "Osindero, Simon",
+      "Jaderberg, Max",
+      "Świrszcz, Grzegorz",
+      "Pascanu, Razvan"
+    ],
+    "title": "Sobolev Training for Neural Networks",
+    "date": "2017",
+    "publication": "",
+    "url": "https://arxiv.org/pdf/1706.04859v3",
+    "sha256": "02fcb348b03b52c17e0b1c2846bf3bf62e28d491dc62776471189f7d5412fceb",
+    "pages": 19,
+    "locator": "Theorems 1 and 2",
+    "markers": [
+      [
+        4,
+        "Theorem 1"
+      ],
+      [
+        4,
+        "Theorem 2"
+      ]
+    ],
+    "comparison": "Value and derivative approximation can be imposed together, with a compatibility restriction on the targets. Our bar study perturbs the derivative at fixed force value."
+  },
+  {
+    "id": "2606.31921v2",
+    "topic": "Field accuracy, arithmetic and work",
+    "authors": [
+      "Liang, Zhangyong",
+      "Gao, Huanhuan"
+    ],
+    "title": "Interface-Aware Neural Newton Preconditioning for Robust Cohesive Zone Model Simulations",
+    "date": "2026",
+    "publication": "",
+    "url": "https://arxiv.org/pdf/2606.31921v2",
+    "sha256": "5adc04586268e43a299013f6e4d6f8d6dc3bdef7a0f0e8ea250a437bb8c9deb9",
+    "pages": 18,
+    "locator": "Algorithm 1",
+    "markers": [
+      [
+        6,
+        "Algorithm 1"
+      ]
+    ],
+    "comparison": "Here a neural model intervenes after a failed Newton step and predicts a modified start. This role keeps the physical residual in the solve and differs from replacing the subdomain reaction."
+  },
+  {
+    "id": "2003.10785v1",
+    "topic": "Field accuracy, arithmetic and work",
+    "authors": [
+      "Gantner, Gregor",
+      "Haberl, Alexander",
+      "Praetorius, Dirk",
+      "Schimanko, Stefan"
+    ],
+    "title": "Rate optimality of adaptive finite element methods with respect to the overall computational costs",
+    "date": "2020",
+    "publication": "10.1090/mcom/3654",
+    "url": "https://arxiv.org/pdf/2003.10785v1",
+    "sha256": "b829ea03785005d62f6afbd3d2f2c4d0c8edb0406d92efab7a79103b9dbf91f2",
+    "pages": 30,
+    "locator": "Theorem 4, Eq. (24)",
+    "markers": [
+      [
+        8,
+        "Theorem 4"
+      ],
+      [
+        8,
+        "(24)"
+      ]
+    ],
+    "comparison": "Full linear convergence of a quasi-error counts solver iterations as well as mesh changes under estimator and stopping assumptions."
+  },
+  {
+    "id": "2004.13137v1",
+    "topic": "Field accuracy, arithmetic and work",
+    "authors": [
+      "Haberl, Alexander",
+      "Praetorius, Dirk",
+      "Schimanko, Stefan",
+      "Vohralik, Martin"
+    ],
+    "title": "Convergence and quasi-optimal cost of adaptive algorithms for nonlinear operators including iterative linearization and algebraic solver",
+    "date": "2020",
+    "publication": "10.1007/s00211-021-01176-w",
+    "url": "https://arxiv.org/pdf/2004.13137v1",
+    "sha256": "6b34ab56b8595b8c4e92e711567fb34523faf9820cc74d1ce0674b09a1ae3ab6",
+    "pages": 40,
+    "locator": "Theorem 4, Eq. (29)",
+    "markers": [
+      [
+        11,
+        "Theorem 4"
+      ],
+      [
+        11,
+        "(29)"
+      ]
+    ],
+    "comparison": "The multi-index estimate incorporates linearization, algebraic error and estimation. Our work count fixes the mesh and prices different kinds of force evaluation."
+  },
+  {
+    "id": "2212.00353v6",
+    "topic": "Field accuracy, arithmetic and work",
+    "authors": [
+      "Brunner, Maximilian",
+      "Heid, Pascal",
+      "Innerberger, Michael",
+      "Miraçi, Ani",
+      "Praetorius, Dirk",
+      "Streitberger, Julian"
+    ],
+    "title": "Adaptive FEM with quasi-optimal overall cost for nonsymmetric linear elliptic PDEs",
+    "date": "2022",
+    "publication": "10.1093/imanum/drad039",
+    "url": "https://arxiv.org/pdf/2212.00353v6",
+    "sha256": "45e68ac646ea73fbb27aa61d0ca696cca449480b8406d2a145caf2ac81cbf634",
+    "pages": 33,
+    "locator": "Theorem 4.1",
+    "markers": [
+      [
+        9,
+        "Theorem 4.1"
+      ]
+    ],
+    "comparison": "Full convergence of an adaptive inexact method for nonsymmetric elliptic systems uses separate parameters for the nested iterations. Our restart analysis also keeps separate error budgets."
+  },
+  {
+    "id": "2311.15738v5",
+    "topic": "Field accuracy, arithmetic and work",
+    "authors": [
+      "Bringmann, Philipp",
+      "Feischl, Michael",
+      "Miraci, Ani",
+      "Praetorius, Dirk",
+      "Streitberger, Julian"
+    ],
+    "title": "On full linear convergence and optimal complexity of adaptive FEM with inexact solver",
+    "date": "2023",
+    "publication": "10.1016/j.camwa.2024.12.013",
+    "url": "https://arxiv.org/pdf/2311.15738v5",
+    "sha256": "e729aa68e0a043703b92010314cb596faf181c479af81a13209f7a594d430f37",
+    "pages": 36,
+    "locator": "Theorem 16 and Proposition 20",
+    "markers": [
+      [
+        15,
+        "Theorem 16"
+      ],
+      [
+        20,
+        "Proposition 20"
+      ]
+    ],
+    "comparison": "The rate for Algorithm C counts inner iterations. The nonlinear application uses uniform slope bounds. For the cubic shear law we bound the slope on a verified strain range."
+  },
+  {
+    "id": "1112.5052v1",
+    "topic": "Field accuracy, arithmetic and work",
+    "authors": [
+      "Castelli, Roberto",
+      "Lessard, Jean-Philippe"
+    ],
+    "title": "A method to rigorously enclose eigendecompositions of interval matrices",
+    "date": "2011",
+    "publication": "",
+    "url": "https://arxiv.org/pdf/1112.5052v1",
+    "sha256": "cc18ad0aca12323c7f970742be7cb9cf925baacebd97abb9c013690064df9388",
+    "pages": 12,
+    "locator": "Theorem 2.1 and Lemma 2.3",
+    "markers": [
+      [
+        4,
+        "Theorem 2.1"
+      ],
+      [
+        5,
+        "Lemma 2.3"
+      ]
+    ],
+    "comparison": "The radius inequalities certify a local fixed point and its uniqueness for an eigenpair calculation. We use the same type of invariance and derivative tests on a different finite system."
+  },
+  {
+    "id": "1611.02831v1",
+    "topic": "Field accuracy, arithmetic and work",
+    "authors": [
+      "Johansson, Fredrik"
+    ],
+    "title": "Arb: Efficient Arbitrary-Precision Midpoint-Radius Interval Arithmetic",
+    "date": "2016",
+    "publication": "10.1109/TC.2017.2690633",
+    "url": "https://arxiv.org/pdf/1611.02831v1",
+    "sha256": "44802d5cce02bf91a3d155870b8f315f2955866e283bfb48f6776a07f35f6ebf",
+    "pages": 12,
+    "locator": "Midpoint-radius types and precision control",
+    "markers": [
+      [
+        2,
+        "midpoint"
+      ],
+      [
+        3,
+        "precision goal"
+      ]
+    ],
+    "comparison": "Ball arithmetic encloses roundoff through a center and a radius. The numerical replay must still justify that its inputs represent the intended coefficients and that the region covers every state used."
+  }
+]

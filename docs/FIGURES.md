@@ -1,6 +1,6 @@
 # Lean-DDM figures
 
-[Download all 115 plates (PDF)](FigureBook.pdf?raw=1) · [View on GitHub](FigureBook.pdf) · [Rebuild the figure book](#rebuild-the-figure-book)
+[Download all 141 plates (PDF)](FigureBook.pdf?raw=1) · [View on GitHub](FigureBook.pdf) · [Rebuild the figure book](#rebuild-the-figure-book)
 
 The PDF contents and bookmarks link to individual plates. Each plate cites the figure file and study notes at the revision used to assemble the book. Some browser previews require a local copy for internal navigation.
 
@@ -39,6 +39,10 @@ The PDF contents and bookmarks link to individual plates. Each plate cites the f
 | 113 | [Weighted measurements under switching](../References/Interfaces/Switching.md) |
 | 114 | [Relaxation with varying budgets](../References/Interfaces/Vary.md) |
 | 115 | [Partial loss in a redundant tight frame](../References/Interfaces/Frame.md) |
+| 116–122 | [Learned reactions in nonlinear shear](../References/Interfaces/Coupling/README.md) |
+| 123–129 | [Physical reactions and correction](../References/Interfaces/Coupling/Correction.md) |
+| 130–135 | [A fitted nonlinear bar](../References/Interfaces/Coupling/Bar.md) |
+| 136–141 | [Accuracy limits for inexact solves](../References/Interfaces/Coupling/Bounds.md) |
 
 [72. Contrast](../References/Interfaces/envelope.svg) · [73. Inclusions](../References/Interfaces/patches.svg) · [74. Stationary jump](../References/Interfaces/saddle.svg) · [75. Hidden conductance](../References/Interfaces/conductance.svg) · [76. Diagonal blocks](../References/Interfaces/blocks.svg) · [77. Relative cost](../References/Interfaces/price.svg) · [78. Matrix correction](../References/Interfaces/deluxe.svg) · [79. Independent links](../References/Interfaces/links.svg) · [80. Two diagonal weights](../References/Interfaces/gap.svg) · [Vector plates](../References/Interfaces/scaling.pdf?raw=1)
 
@@ -97,6 +101,70 @@ The count covers distinct static plates. Each pair of PNG and SVG editions count
 The [nonmatching reaction test](figures/reaction-bounds.svg) asks whether one exact reaction can rule out a learned trace and certify a correction. In panel (c) compare both ends of each interval and the triangular upper bound with the vertical tolerance line. Panel (d) studies a separate sequence of weighted centers. [Numerical protocol](../Experiments/ReactionBounds/README.md) · [Lean proof](../Supplements/Probes/README.md)
 
 Choose a figure to open it at full resolution. The last column links to the model, proof or computation that gives the figure its meaning. All numerical comparisons depend on the stated mesh, load and stopping criterion.
+
+## Coupled nonlinear problems
+
+[Vector plates 116–141](../References/Interfaces/Coupling/figures/coupling.pdf) · [Data and generation](../References/Interfaces/Coupling/Data.md) · [Validation](../References/Interfaces/Coupling/audit_figures.py)
+
+### Learned reactions in nonlinear shear
+
+[116. Antiplane shear on two meshes](../References/Interfaces/Coupling/figures/fields.svg) · [Mobile](../References/Interfaces/Coupling/figures/fields-mobile.svg) · [Analysis](../References/Interfaces/Coupling/README.md)
+
+[117. Stopping on the learned residual](../References/Interfaces/Coupling/figures/history.svg) · [Mobile](../References/Interfaces/Coupling/figures/history-mobile.svg) · [Analysis](../References/Interfaces/Coupling/README.md)
+
+[118. Field and interface errors](../References/Interfaces/Coupling/figures/prediction.svg) · [Mobile](../References/Interfaces/Coupling/figures/prediction-mobile.svg) · [Analysis](../References/Interfaces/Coupling/README.md)
+
+[119. Six crossings of a displacement target](../References/Interfaces/Coupling/figures/path.svg) · [Mobile](../References/Interfaces/Coupling/figures/path-mobile.svg) · [Analysis](../References/Interfaces/Coupling/Path.md)
+
+[120. Cost of reaching a proxy root](../References/Interfaces/Coupling/figures/rates.svg) · [Mobile](../References/Interfaces/Coupling/figures/rates-mobile.svg) · [Analysis](../References/Interfaces/Coupling/Shear.md)
+
+[121. Effect of the relaxation factor](../References/Interfaces/Coupling/figures/relaxation.svg) · [Mobile](../References/Interfaces/Coupling/figures/relaxation-mobile.svg) · [Analysis](../References/Interfaces/Coupling/Shear.md)
+
+[122. Local stability and entry from zero](../References/Interfaces/Coupling/figures/basin.svg) · [Mobile](../References/Interfaces/Coupling/figures/basin-mobile.svg) · [Analysis](../References/Interfaces/Coupling/Shear.md)
+
+### Physical reactions and correction
+
+[123. Harmonic tests and field accuracy](../References/Interfaces/Coupling/figures/transfer.svg) · [Mobile](../References/Interfaces/Coupling/figures/transfer-mobile.svg) · [Analysis](../References/Interfaces/Coupling/Correction.md)
+
+[124. Eliminating the interior residual](../References/Interfaces/Coupling/figures/tangent.svg) · [Mobile](../References/Interfaces/Coupling/figures/tangent-mobile.svg) · [Analysis](../References/Interfaces/Coupling/Correction.md)
+
+[125. A common correction for sixty cases](../References/Interfaces/Coupling/figures/common.svg) · [Mobile](../References/Interfaces/Coupling/figures/common-mobile.svg) · [Analysis](../References/Interfaces/Coupling/Correction.md)
+
+[126. Accuracy after one physical update](../References/Interfaces/Coupling/figures/correction.svg) · [Mobile](../References/Interfaces/Coupling/figures/correction-mobile.svg) · [Analysis](../References/Interfaces/Coupling/Correction.md)
+
+[127. Restarts from measured reactions](../References/Interfaces/Coupling/figures/refresh.svg) · [Mobile](../References/Interfaces/Coupling/figures/refresh-mobile.svg) · [Analysis](../References/Interfaces/Coupling/Restart.md)
+
+[128. Assembly counts for sixty cases](../References/Interfaces/Coupling/figures/work.svg) · [Mobile](../References/Interfaces/Coupling/figures/work-mobile.svg) · [Analysis](../References/Interfaces/Coupling/Restart.md)
+
+[129. Batch times for corrected solvers](../References/Interfaces/Coupling/figures/timing.svg) · [Mobile](../References/Interfaces/Coupling/figures/timing-mobile.svg) · [Analysis](../References/Interfaces/Coupling/Restart.md)
+
+### A fitted nonlinear bar
+
+[130. Bias in a fitted interior displacement](../References/Interfaces/Coupling/figures/calibration.svg) · [Mobile](../References/Interfaces/Coupling/figures/calibration-mobile.svg) · [Analysis](../References/Interfaces/Coupling/Bar.md)
+
+[131. Iterations and reaction evaluations](../References/Interfaces/Coupling/figures/barcost.svg) · [Mobile](../References/Interfaces/Coupling/figures/barcost-mobile.svg) · [Analysis](../References/Interfaces/Coupling/Bar.md)
+
+[132. A two-cycle and its onset](../References/Interfaces/Coupling/figures/cycle.svg) · [Mobile](../References/Interfaces/Coupling/figures/cycle-mobile.svg) · [Analysis](../References/Interfaces/Coupling/Bar.md)
+
+[133. Sensitivity to a fitted coefficient](../References/Interfaces/Coupling/figures/sensitivity.svg) · [Mobile](../References/Interfaces/Coupling/figures/sensitivity-mobile.svg) · [Analysis](../References/Interfaces/Coupling/Bar.md)
+
+[134. Effect of the secant history](../References/Interfaces/Coupling/figures/memory.svg) · [Mobile](../References/Interfaces/Coupling/figures/memory-mobile.svg) · [Analysis](../References/Interfaces/Coupling/Bar.md)
+
+[135. Value error and derivative error](../References/Interfaces/Coupling/figures/training.svg) · [Mobile](../References/Interfaces/Coupling/figures/training-mobile.svg) · [Analysis](../References/Interfaces/Coupling/Bar.md)
+
+### Accuracy limits for inexact solves
+
+[136. Choosing the second reaction to measure](../References/Interfaces/Coupling/figures/observations.svg) · [Mobile](../References/Interfaces/Coupling/figures/observations-mobile.svg) · [Analysis](../References/Interfaces/Coupling/Bounds.md)
+
+[137. Order of roots under a force perturbation](../References/Interfaces/Coupling/figures/ordering.svg) · [Mobile](../References/Interfaces/Coupling/figures/ordering-mobile.svg) · [Analysis](../References/Interfaces/Coupling/Path.md)
+
+[138. Directional and uniform force limits](../References/Interfaces/Coupling/figures/limits.svg) · [Mobile](../References/Interfaces/Coupling/figures/limits-mobile.svg) · [Analysis](../References/Interfaces/Coupling/Bounds.md)
+
+[139. Refresh length and the error budget](../References/Interfaces/Coupling/figures/policy.svg) · [Mobile](../References/Interfaces/Coupling/figures/policy-mobile.svg) · [Analysis](../References/Interfaces/Coupling/Restart.md)
+
+[140. Optimal scalar test locations](../References/Interfaces/Coupling/figures/grid.svg) · [Mobile](../References/Interfaces/Coupling/figures/grid-mobile.svg) · [Analysis](../References/Interfaces/Coupling/Bounds.md)
+
+[141. Stability and a common quadratic bound](../References/Interfaces/Coupling/figures/weights.svg) · [Mobile](../References/Interfaces/Coupling/figures/weights-mobile.svg) · [Analysis](../References/Interfaces/Coupling/Weights.md)
 
 ## Grounding and interface spectra
 
@@ -242,27 +310,27 @@ For Acceleration, Defects, Equilibration, Inexact and Interfaces, substitute the
   <a href="figures/proof-graph.pdf" title="Open the vector PDF">
     <picture>
       <source media="(max-width: 680px)" srcset="../docs/figures/proof-graph-mobile.png">
-      <img src="figures/proof-graph.png" width="900" alt="A single Lean dependency graph with 30 labels. The Poisson equation and Schur complement appear at the base, Schwarz methods in the middle and hybrid solvers at the top.">
+      <img src="figures/proof-graph.png" width="900" alt="A single Lean dependency graph with 31 labels. The Poisson equation and Schur complement appear at the base, Schwarz methods in the middle and hybrid solvers at the top.">
     </picture>
   </a>
 </p>
 
-**Read from bottom to top.** The still, rotating SVGs, PDF, two HTML viewers and single-graph film include all 218 modules. The 752 inter-module links aggregate a subset of the 37,998 direct references. The graph has 4,032 theorem tips with source locations. The highlighted chain crosses 18 modules. Each connection groups references between two modules. The short branches ending in dots attach individual theorem records to the module that contains them. To inspect an actual sequence of proof steps, follow a [path through proof terms](../Supplements/Atlas/Paths.md).
+**Read from bottom to top.** The still, rotating SVGs, PDF, two HTML viewers and single-graph film include all 219 modules. The 752 inter-module links aggregate a subset of the 55,462 direct references. The graph has 6,125 theorem tips with source locations. The highlighted chain crosses 18 modules. Each connection groups references between two modules. The short branches ending in dots attach individual theorem records to the module that contains them. To inspect an actual sequence of proof steps, follow a [path through proof terms](../Supplements/Atlas/Paths.md).
 
 | View | Open | What it shows |
 |---|---|---|
-| Static proof graph | [**Vector PDF**](figures/proof-graph.pdf?raw=1) · [Desktop](figures/proof-graph.png) · [Phone](figures/proof-graph-mobile.png) | [30 theory labels and their Lean sources](../Visualization/README.md#theory-labels) |
-| Animated vector graph | [Desktop](figures/proof-graph.svg) · [Phone](figures/proof-graph-mobile.svg) | The graph turns once every 16 seconds. Its 30 labels follow the highlighted modules. |
+| Static proof graph | [**Vector PDF**](figures/proof-graph.pdf?raw=1) · [Desktop](figures/proof-graph.png) · [Phone](figures/proof-graph-mobile.png) | [31 theory labels and their Lean sources](../Visualization/README.md#theory-labels) |
+| Animated vector graph | [Desktop](figures/proof-graph.svg) · [Phone](figures/proof-graph-mobile.svg) | The graph turns once every 16 seconds. Its 31 labels follow the highlighted modules. |
 | WebP previews | [Desktop](../Visualization/media/proof-graph.webp) · [Phone](../Visualization/media/proof-graph-mobile.webp) | One 10-second turn at 20 fps. The graph above shows the front view. |
-| Single rotating graph | [60 fps film](../Visualization/media/proof-graph.mp4?raw=1) · [Interactive HTML](../Visualization/proof-graph.html?raw=1) | All 30 labels follow their modules vertically as the graph turns. Open the downloaded HTML file and select a label or a point to read the Lean excerpt. |
-| Two layouts | [Desktop](../Visualization/media/orbit.webp) · [Phone](../Visualization/media/orbit-mobile.webp) · [GIF](../Visualization/media/orbit.gif) · [60 fps film](../Visualization/media/orbit.mp4) | 218 modules in both layouts |
+| Single rotating graph | [60 fps film](../Visualization/media/proof-graph.mp4?raw=1) · [Interactive HTML](../Visualization/proof-graph.html?raw=1) | All 31 labels follow their modules vertically as the graph turns. Open the downloaded HTML file and select a label or a point to read the Lean excerpt. |
+| Two layouts | [Desktop](../Visualization/media/orbit.webp) · [Phone](../Visualization/media/orbit-mobile.webp) · [GIF](../Visualization/media/orbit.gif) · [60 fps film](../Visualization/media/orbit.mp4) | 219 modules in both layouts |
 | Other 3D views | [Tree](../Visualization/media/dendrite-3d.mp4) · [Fibers](../Visualization/media/fibers-3d.mp4) | [Growth in dependency order](../Visualization/README.md#the-same-proofs-in-three-dimensions) |
 | Paper figure | [SVG](../Visualization/schwarz.svg) · [Film](../Visualization/media/dendrite.mp4) | [Module dependencies and theorem tips](../Visualization/README.md#reading-the-graph) |
 | Guided tour | [Overview](../Visualization/media/detail.mp4) · [Close-ups](../Visualization/media/travel.mp4) · [Formulas](../Visualization/media/cinema.mp4) | [Eight Lean declarations](../Visualization/README.md#eight-results-in-the-close-ups) |
 | Interactive 3D | [Save the explorer](../Visualization/explorer.html?raw=1) | [Search by name, then follow definitions and proofs](../Supplements/Atlas/README.md#how-to-audit-a-claim) |
 | Original core | [Module tree](../Visualization/Website/atlas.svg) · [Core explorer](../Visualization/Website/index.html?raw=1) | [Imports in the original 51 modules](GRAPH_SPEC.md) |
 
-The [vector PDF](figures/proof-graph.pdf) preserves the curves and embeds all 30 labels as searchable text. To reproduce the figure, follow the [setup instructions](../Visualization/README.md#reproduce-the-animations) in `Visualization`. Run `node poster.cjs` for the PNGs or `python poster_pdf.py` for the PDF. Both use the same [graph and layout checks](../Visualization/poster.cjs).
+The [vector PDF](figures/proof-graph.pdf) preserves the curves and embeds all 31 labels as searchable text. To reproduce the figure, follow the [setup instructions](../Visualization/README.md#reproduce-the-animations) in `Visualization`. Run `node poster.cjs` for the PNGs or `python poster_pdf.py` for the PDF. Both use the same [graph and layout checks](../Visualization/poster.cjs).
 
 ## The first exchange
 

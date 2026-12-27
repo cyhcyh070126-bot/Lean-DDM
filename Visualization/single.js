@@ -45,7 +45,7 @@ const single=(()=>{
   }
   function paintScene(c,small,turn,draw=true){
     turn%=1;
-    const w=1080,h=small?1240:864;
+    const w=1080,h=small?1340:864;
     const sx=small ? .797 : .948,sy=small?1.185:.828;
     const front=([x,y])=>[w/2+(x-492)*sx,h/2+(y-503)*sy];
     const theta=turn*TAU,ca=cos(theta),sa=sin(theta),tilt=.16*sin(theta*2)+.055*(1-ca);
@@ -69,6 +69,7 @@ const single=(()=>{
       ['GameEnergy','Energy recovery','adaptive_energy'],
       ['MomentumPlan','Heavy ball','implements'],
       ['Ref.OptimalCut','Optimal cut','optimal'],
+      ['Ref.ForceLoop','Error threshold','ForcePath.ordered_iff'],
       ['Ref.DualPrimal','BDDC weights','spectral_obstruction'],
       ['Ref.ColumnCut','Nonlinear cuts','grounded_cut'],
       ['Ref.RestrictedNewton','Newton step','newton_steps'],
@@ -83,7 +84,7 @@ const single=(()=>{
       return {module,text,i,theorem:names[0][0]}
     });
     const index=[...pairView.entries.flat(),...additional];
-    const left=new Set(['Ref.DualPrimal','Ref.OptimalCut','Ref.HSchwarz','Ref.ProbeCaps','GameOptimal','ReactionData','HybridSolve','DDM.Stopping','DDM.Robin','VariableSweep','NonlinearLift',
+    const left=new Set(['Ref.ForceLoop','Ref.OptimalCut','Ref.HSchwarz','Ref.ProbeCaps','GameOptimal','ReactionData','HybridSolve','DDM.Stopping','DDM.Robin','VariableSweep','NonlinearLift',
       'DDM.Maximum','DDM.Stable','DDM.Projection','DDM.Poisson']);
     const fs=small?32:18.4,pad=small?21:23,elbow=small?280:211;
     const lines=text=>!small?[text]:text==='Dirichlet–Neumann'?['Dirichlet–','Neumann']:text.split(' ');
@@ -92,7 +93,7 @@ const single=(()=>{
       const side=index.filter(e=>left.has(e.module)===isLeft).map(e=>{
         const y=front(M[e.i].p)[1];return {...e,y}
       }).sort((a,b)=>a.y-b.y);
-      const shift=small?64:41,gap=small?78:54;
+      const shift=small?64:41,gap=small?78:(isLeft?54:51);
       const yy=side.map((n,j)=>Math.max(shift,Math.min(h-shift,
         .44*n.y+.56*(shift+j*(h-2*shift)/(side.length-1)))));
       for(let j=1;j<yy.length;j++)yy[j]=Math.max(yy[j],yy[j-1]+gap);
@@ -132,7 +133,7 @@ const single=(()=>{
   function frame(cv,turn,small=false,draw=true){
     const c=cv.getContext('2d'),s=cv.width/1080;
     c.save();c.scale(s,s);
-    if(draw)bg(c,1080,small?1240:864);
+    if(draw)bg(c,1080,small?1340:864);
     const data=paintScene(c,small,turn,draw);
     c.restore();
     return data

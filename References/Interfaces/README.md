@@ -18,6 +18,8 @@
 
 The two preconditioned operators act on different spaces. For complementary projections, every real root other than one has the same algebraic multiplicity in both characteristic polynomials. At one the difference of the algebraic multiplicities is exactly the difference of the dimensions. This last equality determines which space can have the larger unit eigenspace.
 
+For a nonlinear response, start with the [learned-reaction study](Coupling/README.md). It follows an interior displacement prediction through the weak form, force transfer, interface iteration and physical correction. For changing linear responses the [critical multiplier](Coupling/Weights.md) quantifies the effect of a transverse measurement on arbitrary products. [Direct nonlinear proof references](ForceProofs.md) · [Reproduction](Coupling/Data.md)
+
 ## Setting
 
 Let $V$ be a finite-dimensional real inner product space with the energy product. Let $U$ and $W$ denote the assembled and multiplier spaces, respectively. All adjoints below use the indicated inner products. Introduce the maps

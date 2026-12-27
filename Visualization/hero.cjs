@@ -15,10 +15,10 @@ async function phone(){
     for(const f of ['pair.js','single.js'])await page.addScriptTag({path:path.resolve(f)});
     await page.evaluate(()=>{
       window.preview=document.createElement('canvas');
-      preview.width=1296;preview.height=1488;
+      preview.width=1296;preview.height=1608;
     });
     const worker=spawn(ff,[...base,'-f','image2pipe','-framerate','20','-vcodec','mjpeg','-i','-',
-      '-vf','scale=540:620:flags=lanczos',...webp(49),'media/proof-graph-mobile.webp'],
+      '-vf','scale=540:670:flags=lanczos',...webp(49),'media/proof-graph-mobile.webp'],
       {windowsHide:true,stdio:['pipe','ignore','inherit']});
     const closed=once(worker,'close');
     try{

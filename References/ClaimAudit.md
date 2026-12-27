@@ -6,11 +6,13 @@ Convergence for each initial vector, a contraction factor uniform in the mesh an
 
 The [averaging and probe comparison](Interfaces/ScalingSources.md) has its own register of 203 page locations in 137 PDFs. Its rows compare the mathematics of that study with the literature. They do not enlarge the earlier classification sample.
 
+The [nonlinear reaction comparison](Interfaces/Coupling/Reading.md) identifies 192 page locations in 100 PDF editions. The [study](Interfaces/Coupling/README.md) separates displacement increments, proxy residuals and physical accuracy. Each edition has a digest and a [passage check](Interfaces/Coupling/sources.py). These are edition counts. The earlier registers below retain their original scope.
+
 ## What we counted
 
 <!-- checked-counts 2349 457 1647 46 45 1556 34 33 93 245 11 2335 513 167 152 -->
 
-The audit joins the [earlier register](../Verification/Proofs.csv) to the later [reaction measurements](../Supplements/Probes/claims.csv). Every one of the **2,349 source locations in those two exports** has an entry. The [classification](../Visualization/README.md#counting-the-theorem-points) gives **2,335 explicit theorems**, 13 projections of proof fields and one instance. The 167 [companion theorems](ProofIndex.md) have their own audit. The [current graphic](../Visualization/README.md#reading-the-graph) includes both sets and [71 patch and cut theorems](Columns/Proofs.md) and [1,445 results on projections, mesh refinement and interface weights, probe design and linear iteration](Interfaces/Proofs.md), for 4,032 source points.
+The audit joins the [earlier register](../Verification/Proofs.csv) to the later [reaction measurements](../Supplements/Probes/claims.csv). Every one of the **2,349 source locations in those two exports** has an entry. The [classification](../Visualization/README.md#counting-the-theorem-points) gives **2,335 explicit theorems**, 13 projections of proof fields and one instance. The 167 [companion theorems](ProofIndex.md) have their own audit. The [current graphic](../Visualization/README.md#reading-the-graph) includes both sets and [71 patch and cut theorems](Columns/Proofs.md), [1,735 results on projections, mesh refinement and interface weights, probe design and linear iteration](Interfaces/Proofs.md) and [1,803 results on force errors and nonlinear solvers](Interfaces/ForceProofs.md), for 6,125 source points.
 
 | Population | Evidence attached to individual source locations | Remaining limit |
 |---|---|---|

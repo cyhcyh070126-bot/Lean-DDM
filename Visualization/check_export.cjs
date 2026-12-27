@@ -19,13 +19,13 @@ const {pathToFileURL} = require('node:url');
         const doc = new DOMParser().parseFromString(svg,'image/svg+xml');
         must(!doc.querySelector('parsererror,script,image,foreignObject'),'SVG format');
         const target = document.createElement('canvas');
-        target.width=1080; target.height=small?1240:864;
+        target.width=1080; target.height=small?1340:864;
         const labels = [...doc.querySelectorAll('text')];
         const paths = [...doc.querySelectorAll('path')];
         const entries = [...paths,...labels].map(node => {
           const field = node.localName==='text' ? 'y':'d';
           const frames = node.querySelector('animate').getAttribute('values').split(';');
-          must(frames.length===41 && frames[0]===frames[40] && frames[0]===node.getAttribute(field),'loop closure');
+          must(frames.length===29 && frames[0]===frames[28] && frames[0]===node.getAttribute(field),'loop closure');
           return frames;
         });
         const ctx=target.getContext('2d');
@@ -36,8 +36,8 @@ const {pathToFileURL} = require('node:url');
         const tipsById=new Set(tips.map(t=>t.i));
         must(tipsById.size===tips.length && tips.every(t=>D.decl[t.i][1]===t.m && D.decl[t.i][3]==='theorem' && D.decl[t.i][2]>0),'wrong module for theorem');
         const byKind = paths.map(x=>x.getAttribute('data-kind'));
-        for(let j=0;j<40;j++) {
-          const {project,labels:notes}=single.frame(target,j/40,small,false);
+        for(let j=0;j<28;j++) {
+          const {project,labels:notes}=single.frame(target,j/28,small,false);
           const bag=new Map();
           const xy=(x,y)=>Math.round(10*x)+' '+Math.round(10*y);
           const pt=a=>xy(...project(a));
@@ -95,7 +95,7 @@ const {pathToFileURL} = require('node:url');
           }
           must(bag.size===0,'missing curves');
         }
-        return {poses:40, modules:M.length, theoremTips:tips.length, moduleEdges:arcs.length, textLines:labels.length};
+        return {poses:28, modules:M.length, theoremTips:tips.length, moduleEdges:arcs.length, textLines:labels.length};
       }, {small,svg});
       console.log(name,summary);
     }

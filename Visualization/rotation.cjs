@@ -12,7 +12,7 @@ const {chromium}=require('playwright-core');
     for (const mobile of [false,true]){
       const result=await page.evaluate(small=>{
         const cv=document.createElement('canvas');
-        const w=1080,h=small?1240:864,N=40,k=10;
+        const w=1080,h=small?1340:864,N=28,k=10;
         cv.width=w;cv.height=h;
         const scene=Array.from({length:N},(_,i)=>single.frame(cv,i/N,small,false));
         const steps=scene.map(({project})=>point=>{
@@ -61,7 +61,10 @@ const {chromium}=require('playwright-core');
         }
         curves(spine,'#542062',5.9,.38,'spine-halo');
         curves(spine,'#37113f',3.55,.96,'spine');
-        for(const group of groups(tips,e=>tone(e.ink)))curves(group,group[0].ink,small ? .89 : .72,.65,'theorem');
+        for(const group of groups(tips,e=>tone(e.ink)+'_'+e.dense)){
+          const t=group[0];
+          curves(group,t.ink,t.dense?(small?.55:.48):(small?.89:.72),t.dense?.235:.56,'theorem')
+        }
         for(const group of groups(tips,e=>tone(e.ink)+Math.round(e.r*2))){
           dots(group.map(e=>e.point),group[0].ink,Math.round(group[0].r*2)*(small?1.22:1),'tip')
         }

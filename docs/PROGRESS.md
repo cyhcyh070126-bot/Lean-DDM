@@ -1,5 +1,15 @@
 # Lean-DDM research log
 
+## 2026-12-27 · Equilibrium error, correction and measurement weights
+
+The [Lean sources](https://github.com/cyhcyh070126-bot/Lean-DDM/commit/7fe94e995aced78ab7184e3744ffc35f4767b633) extend the weighted-product analysis and the nonlinear reaction estimates. The two declaration exports contain 3,616 declarations in [DualPrimal](../References/Interfaces/spectral_graph.csv) and 3,894 in [ForceLoop](../References/Interfaces/force_graph.csv). The named theorem counts are 1,735 and 1,803. Replay checked 3,301 and 2,918 direct theorem references respectively. The axiom checks use only propositional extensionality, classical choice and quotient soundness. [Proof paths](Foundations.md) connect the results to their hypotheses.
+
+The [switching threshold](../References/Interfaces/Coupling/Weights.md) separates the critical weight from a common quadratic bound. The [force path](../References/Interfaces/Coupling/Path.md) gives a sharp test for a monotone displacement error over a class of contractions. A [restart](../References/Interfaces/Coupling/Restart.md) can use a measured physical reaction without requiring an exact learned solve.
+
+The [shear tests](../References/Interfaces/Coupling/Data.md) compare 12 fitted maps at five loads each. Six problems exclude simultaneous acceptance at the prescribed tolerances. One physical correction meets the trace and field targets in all 180 returns tested. The [bar](../References/Interfaces/Coupling/Bar.md) isolates errors in force and tangent. [Plates 116–141](FIGURES.md) and [source comparisons](../References/Interfaces/Coupling/Reading.md) document the experiments and their relation to earlier work.
+
+The numerical bounds concern specified meshes, fixed loads and stored maps. Extending the results to changing constitutive histories requires a bound on state transfer between load steps.
+
 ## 2026-12-26 · Weighted products and partial loss
 
 The [source revision](https://github.com/cyhcyh070126-bot/Lean-DDM/commit/8223e68c0c8be84f0073d0a8a062d49500f7610a) adds 62 theorems. The interface replay checked 3,001 declarations, including 1,445 named theorems, and found 2,725 direct theorem references. The theorem audit used only propositional extensionality, classical choice and quotient soundness. [Paths 89–99](Foundations.md) follow the proof terms.

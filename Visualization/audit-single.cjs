@@ -12,7 +12,7 @@ const path=require('node:path');
       const check=(ok,msg)=>{if(!ok)throw Error(msg)};
       const cv=document.createElement('canvas'),frames=1200,stats=[];
       for(const small of [false,true]){
-        cv.width=1080;cv.height=small?1240:864;
+        cv.width=1080;cv.height=small?1340:864;
         const ref=single.frame(cv,0,small);
         const front=cv.toDataURL();
         let nearest=Infinity,gap=Infinity,spacing=Infinity,maxStep=0;
@@ -21,7 +21,7 @@ const path=require('node:path');
         const step=small?75:49;
         for(let i=0;i<=frames;i++){
           const {labels,nodes,elbow,project}=single.frame(cv,i/frames,small,i===frames);
-          check(new Set(labels.map(n=>n.i)).size===30,'missing label');
+          check(new Set(labels.map(n=>n.i)).size===31,'missing label');
           for(const [k,n] of labels.entries()){
             const r=ref.labels[k];
             check(n.theorem===r.theorem&&n.x0===r.x0&&n.isLeft===r.isLeft,'changed side or identity');

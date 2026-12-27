@@ -22,6 +22,12 @@ def read(path):
     return path.read_text(encoding="utf8")
 
 
+@lru_cache(None)
+def lines_of(path):
+    """Split large Lean sources once per run, even for a long theorem index."""
+    return read(path).splitlines()
+
+
 def prose(path):
     # The proof companion contains entire Lean and Python modules in fences.
     return re.sub(r"^(```|~~~)[^\n]*\n.*?^\1[ \t]*$", "", read(path), flags=re.M | re.S)
@@ -53,7 +59,8 @@ def markdown_files():
 
 
 def links(page):
-    for match in re.finditer(LINK_PATTERN, prose(page)):
+    source = prose(page)
+    for match in re.finditer(LINK_PATTERN, source):
         ref = match[1] or match[2]
         url = urlsplit(ref.strip("<>"))
         if url.scheme or url.netloc:
@@ -62,7 +69,7 @@ def links(page):
         assert target.is_relative_to(ROOT) and target.exists(), (page, ref)
         tag = unquote(url.fragment)
         if re.fullmatch(r"L\d+", tag):
-            lines = read(target).splitlines()
+            lines = lines_of(target)
             number = int(tag[1:])
             assert 0 < number <= len(lines), (page, ref)
             if page == ROOT / "README.md" and target.suffix == ".lean":
@@ -73,7 +80,17 @@ def links(page):
                                 line), ("Expected a Lean declaration", ref, line)
         elif re.fullmatch(r"L\d+-L\d+", tag):
             lo, hi = map(int, tag[1:].split("-L"))
-            assert 1 <= lo <= hi <= len(read(target).splitlines()), (page, ref)
+            assert 1 <= lo <= hi <= len(lines_of(target)), (page, ref)
+        elif target.suffix == ".pdf" and tag.startswith("page="):
+            # Only link indexed pages. The figure audit checks each page against its SVG.
+            key = target.relative_to(ROOT).as_posix() + "@" + tag[5:]
+            plate = [r.partition("|")[0] for r in read(MOTION / "plates.txt").splitlines()
+                     if r.endswith("|" + key)]
+            assert len(plate) == 1, (page, ref)
+            if match[2]:
+                image = re.match(r'[^>]*>\s*<picture>.*?<img src="([^"]+)"',
+                                 source[match.end():], flags=re.S)
+                assert image and (page.parent / image[1]).resolve() == ROOT / plate[0], (page, ref)
         elif tag:
             assert tag in anchors(target), (page, ref)
         yield target
@@ -93,16 +110,16 @@ def check_rotation(path, counts, mobile):
     assert kinds["edge"] + kinds["spine"] == counts["links"]
     assert kinds["theorem"] == kinds["tip"] == counts["leaves"]
     assert kinds["module"] == counts["nodes"]
-    assert kinds["leader"] == kinds["focus"] == 30
+    assert kinds["leader"] == kinds["focus"] == 31
     labels = list(svg.iter(ns + "text"))
-    assert len(labels) == (60 if mobile else 30)
+    assert len(labels) == (62 if mobile else 31)
     for node in list(svg.iter(ns + "path")) + labels:
         anim = node.find(ns + "animate")
         assert anim is not None and anim.attrib["repeatCount"] == "indefinite"
         key = "y" if node.tag == ns + "text" else "d"
         assert anim.attrib["attributeName"] == key and anim.attrib["dur"] == "16s"
         values = anim.attrib["values"].split(";")
-        assert len(values) == 41 and values[0] == values[-1] == node.attrib[key]
+        assert len(values) == 29 and values[0] == values[-1] == node.attrib[key]
         assert len(set(values)) > 1
         if key == "d":
             assert len({v.count("M") for v in values}) == 1
@@ -180,7 +197,7 @@ def check():
         check_collapsed_math(page.relative_to(ROOT), read(page))
     targets = [ref for page in files for ref in links(page)]
     gallery = set(links(ROOT / "docs/FIGURES.md"))
-    for folder in ["References/Figures", "References/Columns", "docs/figures", "Experiments", "Supplements", "Visualization/Website"]:
+    for folder in ["References/Interfaces/Coupling/figures", "References/Figures", "References/Columns", "docs/figures", "Experiments", "Supplements", "Visualization/Website"]:
         for path in (ROOT / folder).rglob("*"):
             if path.suffix in {".svg", ".png"}:
                 assert path in gallery, path
@@ -216,11 +233,12 @@ def check():
     ext = {r["id"] for r in ref}
     added = dict(nodes=len({r["module"] for r in ref}), decl=len(ext),
                  deps=sum(v in ext for u,v in edges), leaves=sum(bool(r["module_line"]) for r in ref))
-    assert added == dict(nodes=25, decl=3586, deps=15821, leaves=1683)
+    assert added == dict(nodes=26, decl=8095, deps=33285, leaves=3776)
     assert f"{added['leaves']:,} entries" in main
     assert f"{counts['routes']} step-by-step proofs" in main
     assert len({r['id'] for r in ref if r['module_line'] and r['module'] == 'Ref.ColumnCut'}) == 71
-    assert len({r['id'] for r in ref if r['module_line'] and r['module'] == 'Ref.DualPrimal'}) == 1445
+    assert len({r['id'] for r in ref if r['module_line'] and r['module'] == 'Ref.DualPrimal'}) == 1735
+    assert len({r['id'] for r in ref if r['module_line'] and r['module'] == 'Ref.ForceLoop'}) == 1803
     assert {graph["decl"][i][0] for i in graph["snippets"]} & ext == {
         r["id"] for r in ref if r["module_line"]}
     assert sum(a.startswith("Ref.") for a,b in module_edges) == 24
@@ -264,7 +282,7 @@ def check():
     assert 'Visualization/media/orbit.mp4' in read(ROOT / 'docs/FIGURES.md')
     paths = sum(s.startswith("- ") for s in read(ATLAS / "Paths.md").splitlines())
     assert f"{paths} proof paths" in main
-    assert "30&nbsp;theory&nbsp;labels" in main
+    assert "31&nbsp;theory&nbsp;labels" in main
     for name, digest in json.loads(read(MOTION / "manifest.json"))["inputs"].items():
         assert sha256((ATLAS / name).read_bytes()).hexdigest() == digest, name
     # Check the generated reading index against its source before verifying the figures.

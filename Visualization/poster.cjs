@@ -16,7 +16,7 @@ async function render(){
       const result=await page.evaluate(({small,vector})=>{
         const check=(value,name)=>{if(!value)throw Error(name)};
         const view=document.createElement('canvas');
-        const w=1080,h=small?1240:864,density=small?1:2;
+        const w=1080,h=small?1340:864,density=small?1:2;
         view.width=w*density;view.height=h*density;
         const c=view.getContext('2d');
         c.scale(density,density);bg(c,w,h);
@@ -57,7 +57,7 @@ async function render(){
           .filter(([a,b])=>a!==b).map(([a,b])=>a+'>'+b));
         check(arcs.length===links.size&&arcs.every(e=>links.delete(e.a+'>'+e.b)),'module edges');
         check(nodes.length===M.length&&new Set(M.map(n=>n.m)).size===nodes.length,'unique modules');
-        check(labels.length===30&&new Set(labels.map(n=>n.i)).size===30,'labels');
+        check(labels.length===31&&new Set(labels.map(n=>n.i)).size===31,'labels');
         const roots=[...M.keys()].filter(i=>!arcs.some(e=>e.b===i));
         const spine=arcs.filter(e=>e.spine).sort((u,v)=>M[u.a].d-M[v.a].d);
         check(spine.length===17 && spine.every((e,j)=>!j || spine[j-1].b===e.a),'broken module path');

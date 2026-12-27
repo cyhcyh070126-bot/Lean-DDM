@@ -14,7 +14,7 @@ import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "Verification/Scripts"))
-from check_readme import LINK_PATTERN, anchors, markdown_files, prose, read
+from check_readme import LINK_PATTERN, anchors, lines_of, markdown_files, prose, read
 from bibliography import publication_fields
 
 
@@ -89,7 +89,7 @@ def links():
                 counts["line anchors"] += 1
                 if path.suffix == ".md":
                     assert "plain=1" in url.query.split("&"), (rel, value, "open the source view")
-                lines = read(path).splitlines()
+                lines = lines_of(path)
                 lo, *hi = [int(n) for n in re.findall(r"\d+", tag)]
                 assert 1 <= lo <= (hi or [lo])[0] <= len(lines), (rel, value)
                 named = re.search(r"\[`([\w.]+)`\]\($", source[max(0, match.start()-160):match.start()+2])

@@ -63,7 +63,7 @@ def render(scene):
     pages = PdfReader(io.BytesIO(data)).pages
     if len(pages) != 1 or pages[0].images:
         raise ValueError("Expected one page of vector graphics")
-    if len(set(labels)) != 30 or pages[0].extract_text().splitlines() != labels:
+    if len(set(labels)) != 31 or pages[0].extract_text().splitlines() != labels:
         raise ValueError("Label extraction failed")
     fonts = pages[0]["/Resources"]["/Font"].get_object()
     if not all("/FontFile2" in f.get_object()["/FontDescriptor"] for f in fonts.values()):

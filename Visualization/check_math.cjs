@@ -63,7 +63,7 @@ function check(file, source) {
     tex.reset();
     try {
       const svg = adaptor.outerHTML(doc.convert(value, {display: mode==="display"}));
-      if (narrow.has(file) && mode === "display") {
+      if ((narrow.has(file) || file.startsWith("References/Interfaces/Coupling/")) && mode === "display") {
         const width = svg.match(/<svg\b[^>]*\bwidth="([\d.]+)ex"/);
         if (!width || Number(width[1]) > 37) {
           fail(line, "display exceeds the 37 ex reading column, split it at a mathematical relation");

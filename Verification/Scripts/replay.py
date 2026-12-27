@@ -10,3 +10,14 @@ for module in sorted(Path("DDM").glob("*.lean")):
     result = subprocess.run(args, check=False)
     print("exit", result.returncode, flush=True)
     result.check_returncode()
+
+# The CLI treats DDM as a namespace prefix. Calling it again on DDM queues
+# every component a second time. Invoke the same checker on the import file.
+print("Replaying the import module DDM", flush=True)
+subprocess.run(["lake", "env", "lean", "--stdin"], check=True, text=True, input="""
+import LeanChecker
+
+#eval unsafe do
+  replayFromImports `DDM
+  IO.println "Replayed DDM"
+""")

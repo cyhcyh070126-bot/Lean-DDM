@@ -43,7 +43,32 @@ if(paper){
     l[4]*=.75;l[5]*=.76;l[6]*=.74
   })
 }
+// Reserve space for the two long chapters. Their stems still start at the
+// declaring module. Consecutive statements in source order share a bow.
+const chapters={
+  'Ref.ForceLoop':{x:351,y:238,w:143,h:190,s:-1,ink:'#795096'},
+  'Ref.DualPrimal':{x:638,y:773,w:142,h:188,s:1,ink:'#ab355e'}
+};
+const uses=new Uint16Array(D.decl.length);
+for(const [src,,mode] of D.deps)if(mode&2)uses[src]++;
+const cursor=new Uint32Array(M.length);
+for(const n of M){
+  const a=chapters[n.m];
+  if(a&&paper){n.p[0]=a.x;n.p[1]=a.y}
+}
+function bundle(l) {
+  const m=l[0],n=M[m],b=chapters[n.m],j=cursor[m]++;
+  const rows=22,k=Math.floor(j/rows),p=j%rows;
+  const u=Math.sqrt((k+.25)/Math.ceil(n.n/rows)),v=k*2.399963+b.s*1.2;
+  const a=Math.sqrt((p+.5)/rows),c=(p*2.399963+.9*k);
+  const dx=(.816*u*cos(v)+.166*a*cos(c))*(1-.14*u*sin(v));
+  const dy=.828*u*sin(v)+.142*a*sin(c);
+  const x=b.w*(dx+.129*sin(3.9*dy)*b.s),y=b.h*dy;
+  const z=108*sin(k*1.672)+22*cos(1.19*j);
+  return [m,l[1],x,y,z,.3*x+.205*y*b.s,.37*y-.22*x*b.s,l[7]];
+}
 function printInk(m,i){
+  if(chapters[m.m])return chapters[m.m].ink;
   const [x,y]=m.p, t=m.d/D.h, side=x-bow(t), noise=Math.sin(121*i)*.5+.5;
   const axis=Math.abs(side)<4;
   if(axis)return blend('#321440','#69307a',.21+.33*noise);
@@ -54,12 +79,15 @@ function printInk(m,i){
 }
 const nodeColor=paper?M.map(printInk):M.map(({p:[x,y,z],d,s})=>hue(.02+(1-y/990)*.89+(x-500)*.00046+z*.00021));
 const stopColors=S.map(s=>nodeColor[s.mod]);
-const tips=L.map(([m,i,dx,dy,dz,cx,cy,start],j)=>{
+const tips=L.map((row,j)=>{
+  const thick=chapters[M[row[0]].m];
+  const [m,i,dx,dy,dz,cx,cy,start]=paper&&thick?bundle(row):row;
   const [x,y,z]=M[m].p;
   const point=[x+dx,y+dy,z+dz], c1=[x+cx,y+cy,z+dz*.1];
   const c2=[x+dx*.59+cx*.92,y+dy*.3+cy*.98,z+dz*.58];
   const ink=paper?blend(nodeColor[m],'#170d26',.04):blend(nodeColor[m],hue((1-y/1000)*.92+(x-500)*.00095+.085*sin(7*j)),.48);
-  return {m,i,point,c1,c2,start,ink,tip:paper?ink:blend(ink,'#ffffff',.33),r:paper?.89+1.44*(.5+.5*sin(j*734.71)):1.08+.94*(.5+.5*sin(j*734.71))}
+  const dense=!!thick;
+  return {m,i,point,c1,c2,start,ink,dense,tip:paper?ink:blend(ink,'#ffffff',.33),r:dense?.65+Math.min(1.45,.34*Math.sqrt(uses[i])):paper?.89+1.44*(.5+.5*sin(j*734.71)):1.08+.94*(.5+.5*sin(j*734.71))}
 });
 const route=new Set(A.filter(t=>t[3]).flatMap(t=>t.slice(0,2)));
 const arcs=A.map(([a,b,w,spine],j)=>{
@@ -124,7 +152,7 @@ function paint(c,project,phase,focus=-1,member=-1,ghost=.052,dim=0,loc=null,lum=
         stroke(c,'#37113f',3.8,.92*alpha);
       }else{
         const k=Math.log2(a.w+1);
-        stroke(c,on?'#40134b':a.color,on?1.38:.52+.155*k,(on?.87:.22+.068*k)*alpha)
+        stroke(c,on?'#40134b':a.color,on?1.38:.52+.155*k,(on?.87:.155+.054*k)*alpha)
       }
       if(f>0&&f<1)dot(c,end,1.58,a.color,alpha);
       continue
@@ -149,8 +177,8 @@ function paint(c,project,phase,focus=-1,member=-1,ghost=.052,dim=0,loc=null,lum=
     let alpha=(u?lum:ghost)*(near.has(l.m)?1:1-dim);
     let p=cubic(c,a,project(l.c1),project(l.c2),project(l.point),u||1);
     if(paper){
-      stroke(c,hi?'#25112e':l.ink,hi?2.05:on?1.08:.72,(hi?1:on?.95:.64)*alpha);
-      dot(c,p,hi?3.2:on?l.r*1.12:l.r,hi?'#300739':l.tip,alpha*.95);
+      stroke(c,hi?'#25112e':l.ink,hi?2.05:on?1.08:l.dense?.48:.72,(hi?1:on?.95:l.dense?.18:.50)*alpha);
+      dot(c,p,hi?3.2:on?l.r*1.12:l.r,hi?'#300739':l.tip,alpha*(l.dense?.82:.95));
       if(hi&&u===1){
         c.beginPath();c.arc(...p,5.6,0,TAU);stroke(c,'#571c6d',.86,1)
       }

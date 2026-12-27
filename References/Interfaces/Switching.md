@@ -2,6 +2,8 @@
 
 [Equal weights](Exchange.md) · [Fixed matrices](Spectral.md) · [Figure](weighted-switch.svg) · [Data](weighted-switch.csv) · [Source comparisons](ScalingSources.md#common-quadratic-bounds-for-weighted-switching)
 
+The [finite-product formula](Coupling/Weights.md) sharpens the two bounds below. It gives the least transverse weight for arbitrary switching and distinguishes it from the least weight for a common axial quadratic energy.
+
 ## Exact stability threshold in finite dimensions
 
 Let $E$ be a real inner product space of finite dimension at least two. Fix an orthonormal basis $(e_i)$, a distinguished axis $z=e_j$, a shift $t\ge0$ and a squared measurement budget $B\ge0$. Set

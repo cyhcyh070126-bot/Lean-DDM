@@ -2,7 +2,7 @@
 
 [The model](../README.md#the-model) · [3D explorer](../Visualization/explorer.html?raw=1) · [Historical sources](../References/Classical.md) · [More proof paths](../Supplements/Atlas/Paths.md)
 
-## 99 routes through the proofs
+## 129 routes through the proofs
 
 In the downloaded explorer, choose **Follow a proof** and use the numbered steps. Each step after the first uses the preceding declaration in its Lean body. Other hypotheses and dependencies still enter at every step. The links below open the actual source lines.
 
@@ -945,9 +945,267 @@ In the downloaded explorer, choose **Follow a proof** and use the numbered steps
 | 3 | [`DualPrimal.schedule_support`](../References/Interfaces/DualPrimal.lean#L22492) | **Transfer to the current input.** z = Tᵥ(A)u<br>Rotate and scale the maximizing step. The supporting inequality remains valid for the new input. |
 | 4 | [`DualPrimal.schedule_penalty`](../References/Interfaces/DualPrimal.lean#L23203) | **Take the limit at zero.** c = (1−G²)/v²<br>One discrepancy attains this coefficient. As the response tends to zero the update approaches the identity, ruling out every larger coefficient. |
 
+### 100. Switching · The critical weight
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.axis_excursion_prices`](../References/Interfaces/DualPrimal.lean#L23879) | **Test an expanding return.** g < (M² − ‖Aeⱼ‖²)/T(A)<br>Here M = 2t + 2. A word that amplifies the return to the observed axis is affordable below the cap precisely when every positive tail cost T(A) passes this test. |
+| 2 | [`DualPrimal.axis_price_minimum`](../References/Interfaces/DualPrimal.lean#L23884) | **Locate the limiting step.** T(A) > 0<br>The word has at least one positive tail. A finite list therefore has a least price. |
+| 3 | [`DualPrimal.axis_test_iff_weight`](../References/Interfaces/DualPrimal.lean#L23916) | **Take the supremum.** g ≥ g∗<br>Take the supremum of these minima together with the unit floor. At equality the strict budget removes every expanding return. |
+| 4 | [`DualPrimal.critical_weight_iff`](../References/Interfaces/DualPrimal.lean#L23940) | **Recover the decay test.** B < (2t + 2)²<br>For g at or above the threshold, the scalar cap characterizes decay under arbitrary switching. Below it some smaller budget already fails. |
+
+### 101. Switching · Two equal low weights
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.critical_weight_compare`](../References/Interfaces/DualPrimal.lean#L26935) | **Compare two frames.** g∗ ≤ max(1, b g′∗ / a)<br>Bound each source tail weight from below by a. Two transverse directions in the comparison frame have weights at most b. |
+| 2 | [`DualPrimal.critical_weight_lower_three`](../References/Interfaces/DualPrimal.lean#L26964) | **Retain two directions.** g∗ ≥ max(1, G₃(t) / b)<br>Restrict the competitor to the observed direction and two transverse directions with weights at most b. |
+| 3 | [`DualPrimal.critical_weight_three`](../References/Interfaces/DualPrimal.lean#L26980) | **Match the bounds.** g∗ = max(1, G₃(t) / a)<br>If two transverse weights attain the minimum a, the three-dimensional rule is exact in every larger dimension. |
+
+### 102. Switching · Large shifts
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.critical_weight_cubic_lower`](../References/Interfaces/DualPrimal.lean#L24728) | **Construct a shear.** 16g∗ > (M² − 1)(t − 1)<br>Use a transverse direction of weight one. This obstruction applies for t at least five. |
+| 2 | [`DualPrimal.critical_weight_asymptotic`](../References/Interfaces/DualPrimal.lean#L24764) | **Match the leading coefficient.** g∗ / t³ → 1/4<br>An energy estimate supplies the upper bound (t + 10)³ / 4 for t at least eighteen. |
+| 3 | [`DualPrimal.critical_weight_profile`](../References/Interfaces/DualPrimal.lean#L24815) | **Rescale the cheapest direction.** g∗ / t³ → 1/(4m)<br>The smallest transverse weight m rescales the leading term even when the other weights differ. |
+| 4 | [`DualPrimal.metric_weight_ratio`](../References/Interfaces/DualPrimal.lean#L28603) | **Compare with a quadratic test.** gQ / g∗ → 1<br>A common quadratic estimate has the same leading cost. This comparison concerns the large-shift limit. |
+
+### 103. Switching · Finite product tests
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`DualPrimal.budget_endpoint_bound`](../References/Interfaces/DualPrimal.lean#L29120) | **Bound products at the endpoint.** K = (2t + 2)√Q<br>If all weights lie between one and Q, K bounds every product at the critical budget. |
+| 2 | [`DualPrimal.budget_limit_rate`](../References/Interfaces/DualPrimal.lean#L29140) | **Move inside the bound.** ‖Pₙ‖ ≤ Kρⁿ<br>A strict budget margin gives a rate below one while retaining the same transient factor K. |
+| 3 | [`DualPrimal.budget_window_upper`](../References/Interfaces/DualPrimal.lean#L29332) | **Invert the product estimate.** B∗ ≤ Bₙ + C log(K)/n<br>Here Bₙ is the lesser of the cap and the infimum of budgets allowing a nondecreasing norm after n steps. |
+| 4 | [`DualPrimal.budget_window_enclosure`](../References/Interfaces/DualPrimal.lean#L29367) | **Bracket the transition.** Bₙ ≤ B∗ ≤ min(M², Bₙ + C log(K)/n)<br>Use a block decomposition for the lower bound. The upper error decays as the reciprocal of the window length. |
+
+### 104. Scalar tests · Placement on a band
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ForceLoop.ScalarTest.band_gap`](../References/Interfaces/ForceLoop.lean#L9735) | **Find a phase gap.** n + 1 edges, n samples<br>One edge of the angular partition stays at least θ from every sample phase. |
+| 2 | [`ForceLoop.ScalarTest.band_adversary`](../References/Interfaces/ForceLoop.lean#L9756) | **Construct the limiting response.** gain = 1 / cos θ<br>Choose a weight in the band that realizes the uncovered phase. |
+| 3 | [`ForceLoop.ScalarTest.spectral_grid`](../References/Interfaces/ForceLoop.lean#L9768) | **Place samples halfway.** quality = cos θ<br>Phase midpoints attain the best uniform guarantee among grids of n scalar observations. |
+| 4 | [`ForceLoop.ScalarTest.unique_angle`](../References/Interfaces/ForceLoop.lean#L9783) | **Identify the spacing.** φ(U) − φ(L) = 2nθ<br>The optimal value fixes a unique angle in the open first quadrant. The two phase endpoints depend on θ. |
+
+### 105. Residuals · Three accuracy requirements
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ForceLoop.accuracy_iff`](../References/Interfaces/ForceLoop.lean#L3235) | **Test every return.** ⟨v,b⟩ + (τ + εγ)‖v‖ ≤ ε‖J∗v‖<br>The nonlinear term vanishes at the reference state and has Lipschitz bound γ. Every point with residual at most τ must lie within ε of that state. |
+| 2 | [`ForceLoop.budgets`](../References/Interfaces/ForceLoop.lean#L3368) | **Separate the quantifiers.** −τ − εγ, τ − εγ, τ + εγ<br>The sign of the tolerance changes when one acceptable point suffices. The sign of the feedback cost changes if one can choose a favorable perturbation. |
+| 3 | [`ForceLoop.three_force_limits`](../References/Interfaces/ForceLoop.lean#L3506) | **Test a ball of biases.** α ≤ (m − γ)ε − τ<br>This is the threshold for accuracy of every return. The two existence tests have limits (m − γ)ε + τ and (m + γ)ε + τ. The least adjoint gain is m. |
+
+### 106. Residuals · Field errors and assembly
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ForceLoop.field_robust_iff`](../References/Interfaces/ForceLoop.lean#L3054) | **Transport a field perturbation.** α‖P∗v‖ ≤ spare(v)<br>P assembles a field discrepancy into a force. Test each direction against the margin left after the prescribed bias and feedback. |
+| 2 | [`ForceLoop.critical_field`](../References/Interfaces/ForceLoop.lean#L3098) | **Eliminate direction scaling.** α ≤ inf spare(v)/‖P∗v‖<br>Only nonzero adjoint responses enter the quotient. Directions in the adjoint kernel must pass the unperturbed test. |
+| 3 | [`ForceLoop.three_field_limits`](../References/Interfaces/ForceLoop.lean#L3421) | **Read the three field budgets.** −τ, τ, τ with reversed feedback<br>Compare all acceptable returns, existence for every feedback law and existence for some law. Field magnitudes enter through P. |
+
+### 107. Local accuracy · Measured inverse response
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ForceLoop.ProbePoint.signed_direction`](../References/Interfaces/ForceLoop.lean#L25996) | **Use a signed tolerance.** ⟨v,d⟩ = 1<br>A directional normalization turns the amplitude test into inequalities indexed by one hyperplane. |
+| 2 | [`ForceLoop.ProbePoint.upper_amplitude`](../References/Interfaces/ForceLoop.lean#L26022) | **Allow all stopping points.** α ≤ H(−τ,(1 − q)ε)<br>Controlling the entire set of accepted states also requires the residual tolerance alone to fit inside the target radius. |
+| 3 | [`ForceLoop.ProbePoint.three_amplitudes`](../References/Interfaces/ForceLoop.lean#L26072) | **Compare return sets.** H(τ,(1 ± q)ε)<br>The smaller coefficient gives existence for each admissible model. The larger allows the choice of a favorable model. |
+
+### 108. Acceleration · An exact solve of a biased equation
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ForceLoop.scalar_iqn_cancel`](../References/Interfaces/ForceLoop.lean#L1121) | **Fit the secant row.** V c = −r<br>A nonzero scalar residual row allows a zero least-squares error. |
+| 2 | [`ForceLoop.scalar_iqn_collinear`](../References/Interfaces/ForceLoop.lean#L1129) | **Cancel the damping term.** Δx ∝ Δr<br>Collinearity makes the result independent of the relaxation weight in this unfiltered row formula. |
+| 3 | [`ForceLoop.biased_iqn`](../References/Interfaces/ForceLoop.lean#L1165) | **Compute the limit in one update.** x = b / (1 − q)<br>The affine proxy has this root whenever q differs from one. A nonzero bias moves it away from the physical root at zero. |
+
+### 109. Acceleration · Vanishing residual on an escaping path
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ForceLoop.drift_full_rank`](../References/Interfaces/ForceLoop.lean#L1260) | **Keep a nonzero row.** r(x) = −1/x for x ≥ 1<br>On this branch a distinct past value gives positive row mass. |
+| 2 | [`ForceLoop.drift_iqn_jump`](../References/Interfaces/ForceLoop.lean#L1278) | **Bound the next step.** x⁺ ≥ x + 1<br>Every retained state is at least one. The scalar least-squares update moves to the right. |
+| 3 | [`ForceLoop.drift_iqn_run`](../References/Interfaces/ForceLoop.lean#L1331) | **Iterate the inequality.** xₙ → ∞, r(xₙ) → 0<br>This continuous residual also has a zero at the origin. A small residual on the escaping branch gives no distance estimate. |
+
+### 110. Acceleration · The role of old secants
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ForceLoop.CurrentRow.iqn_drop`](../References/Interfaces/ForceLoop.lean#L20127) | **Control a weighted secant.** m ≤ ΔR / Δx ≤ M<br>Compare the scalar least-squares update with the individual chord steps in a gauge adapted to the two sides of the root. |
+| 2 | [`ForceLoop.CurrentRow.stale_rate`](../References/Interfaces/ForceLoop.lean#L20184) | **Accumulate the decrease.** n Eₙ₊ᵦ ≤ 9(h − l)/2<br>For M ≤ 2m the residual history may include the earliest anchors. The length h − l bounds the range of iterates. |
+| 3 | [`ForceLoop.CurrentRow.stale`](../References/Interfaces/ForceLoop.lean#L20219) | **Pass to the limit.** κ ≤ 2<br>Assume the root-based slopes on the positive side are nondecreasing. The history stays in the stated interval and has positive secant mass unless the root is returned. |
+| 4 | [`ForceLoop.CurrentRow.memory_threshold`](../References/Interfaces/ForceLoop.lean#L20457) | **Test necessity.** κ ≤ 2  ⇔  every admitted history converges<br>Above the threshold an anchored cycle defeats the uniform guarantee. Shorter memory can change the outcome. |
+
+### 111. Coupling · Implicit interior equilibrium
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ForceLoop.TraceBall.implicit_lift`](../References/Interfaces/ForceLoop.lean#L7765) | **Control the interior response.** trace ↦ interior solve<br>Estimate differences of the exact interior solutions by the free contraction and the trace sensitivity. |
+| 2 | [`ForceLoop.TraceBall.full_exchange`](../References/Interfaces/ForceLoop.lean#L8072) | **Close the interface map.** defect + rate × radius ≤ radius<br>An invariant ball and a strict secant bound give a fixed point and convergence of the exchange from every start in the ball. |
+| 3 | [`ForceLoop.Plane.learned_coupling`](../References/Interfaces/ForceLoop.lean#L9406) | **Apply the local estimates.** errorₙ ≤ qⁿ p(x − z) / s<br>For the planar model, the prescribed reaction, recovery and metric inequalities imply convergence to the learned fixed point and a separate bound on its offset. |
+
+### 112. Proxy checks · From computed centers to true error
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ForceLoop.Proxy.Check.localize`](../References/Interfaces/ForceLoop.lean#L24486) | **Bound the distance to the center.** (defect + step) / (1 − q)<br>Use a local contraction bound on a ball containing the candidate. |
+| 2 | [`ForceLoop.Proxy.Check.distance`](../References/Interfaces/ForceLoop.lean#L24559) | **Enclose the relative error.** ‖x‖ − a ≤ ‖z‖ ≤ ‖x‖ + a<br>A reference computation within a of the physical solution z controls both numerator and denominator. The lower denominator must be positive. |
+| 3 | [`ForceLoop.Proxy.local_acceptance`](../References/Interfaces/ForceLoop.lean#L24613) | **Use a force tolerance.** step ≤ ‖A‖ τ<br>Apply the preconditioner bound before converting the stopping tolerance to an upper bound for the relative displacement error. |
+
+### 113. Reaction paths · Monotone displacement error
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ForceLoop.ForcePath.angle`](../References/Interfaces/ForceLoop.lean#L28135) | **Compare consecutive directions.** ‖u − v‖ ≤ k‖u‖ + g‖v‖<br>If k² + g² ≤ 1 the two directions have nonnegative inner product. |
+| 2 | [`ForceLoop.ForcePath.displacement`](../References/Interfaces/ForceLoop.lean#L28162) | **Apply the secant identity.** ⟨xₐ − z, xᵦ − xₐ⟩ ≥ 0<br>Compare the physical map with the map mixed at b. Their Lipschitz bounds control the normalized secants. |
+| 3 | [`ForceLoop.ForcePath.directed`](../References/Interfaces/ForceLoop.lean#L28184) | **Order the squared distances.** Eₐ² + ‖xᵦ − xₐ‖² ≤ Eᵦ²<br>This inequality compares two roots on the mixing path. E is displacement error relative to the physical root. |
+| 4 | [`ForceLoop.ForcePath.ordered_iff`](../References/Interfaces/ForceLoop.lean#L28571) | **Find the uniform boundary.** k² + max(k,g)² ≤ 1<br>With two orthogonal unit directions available, the condition is necessary and sufficient for the whole class of contractive maps. |
+
+### 114. Reaction paths · The affine physical map
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ForceLoop.ForcePath.slopes_obtuse`](../References/Interfaces/ForceLoop.lean#L28296) | **Reverse the direction.** k² + g² > 1<br>Outside the disk the two extreme slopes have product greater than one. |
+| 2 | [`ForceLoop.ForcePath.affine_failure`](../References/Interfaces/ForceLoop.lean#L28403) | **Realize the secants in a plane.** Eᵦ < Eₐ for some a < b<br>Two affine contractions suffice to reverse the error ordering while both mixed equations have unique roots. |
+| 3 | [`ForceLoop.ForcePath.affine_ordered_iff`](../References/Interfaces/ForceLoop.lean#L28590) | **Remove the nonlinear penalty.** k² + g² ≤ 1<br>Only the physical map needs to be affine for this sharp uniform test. The learned map may be nonlinear. |
+
+### 115. Reaction paths · A unique tolerance crossing
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ForceLoop.ForcePath.directed`](../References/Interfaces/ForceLoop.lean#L28184) | **Order the nonlinear branch.** 0 ≤ a < b ≤ 1<br>The squared distance to the physical root increases by at least the squared distance between the two roots. |
+| 2 | [`ForceLoop.ForcePath.error_strict`](../References/Interfaces/ForceLoop.lean#L28775) | **Exclude a common root.** G(z) ≠ z<br>A nonzero bias at the physical root gives strict growth under the order criterion. |
+| 3 | [`ForceLoop.ForcePath.exact_cut`](../References/Interfaces/ForceLoop.lean#L28790) | **Locate the endpoint.** E(a) ≤ ε  ⇔  a ≤ a∗<br>Continuity gives a unique threshold for every target between zero and the final error. Both endpoints are included. |
+| 4 | [`ForceLoop.Condensed.Patch.Lift.family`](../References/Interfaces/ForceLoop.lean#L29070) | **Apply the result to a finite element patch.** 0 ≤ ε ≤ ‖x₁ − z‖<br>Local bounds for the implicit interior and the learned step keep the whole family in the prescribed ball. |
+
+### 116. Interior recovery · Minimax force
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ForceLoop.Condensed.reaction`](../References/Interfaces/ForceLoop.lean#L21348) | **Describe the uncertainty set.** θ = (M − m)/(2√(mM))<br>The possible condensed reactions at a fixed trace form a ball about the harmonic test force g of radius θ‖r‖. Here r is the free residual. |
+| 2 | [`ForceLoop.Condensed.estimator_cost`](../References/Interfaces/ForceLoop.lean#L29264) | **Maximize over this ball.** ‖p − g‖ + θ‖r‖<br>For each proposed force p a point on the far side of the ball realizes this exact loss. |
+| 3 | [`ForceLoop.Condensed.unique_output`](../References/Interfaces/ForceLoop.lean#L29275) | **Minimize the worst loss.** p = g<br>In this sector model only the center has worst error at most the radius. |
+
+### 117. Interior recovery · Tangent elimination
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ForceLoop.Condensed.Patch.force_multiplier`](../References/Interfaces/ForceLoop.lean#L26785) | **Lift the residual estimate.** C = √(1 + θ²)<br>Bound the effect of a free residual on a trace force using the sector estimate. |
+| 2 | [`ForceLoop.Condensed.Patch.tangent_estimate`](../References/Interfaces/ForceLoop.lean#L29456) | **Eliminate the first variation.** p = g − Tr<br>The linearized transfer T cancels the term of first order. Bound the remaining reaction error by the full Taylor remainder. |
+| 3 | [`ForceLoop.Condensed.Patch.tangent_quadratic`](../References/Interfaces/ForceLoop.lean#L29539) | **Estimate the cell remainders.** ‖p − R‖ ≤ Ct‖r‖²<br>The bound t uses the local strains, the cubic coefficients and upper bounds for the element maps. |
+
+### 118. Residual correction · One measured force
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ForceLoop.Refresh.pass`](../References/Interfaces/ForceLoop.lean#L10691) | **Test the corrected candidate.** δ + τ + γr + Kr²/2 ≤ ρU<br>Subtract the observation allowance δ from the initial measured norm to obtain U. A local error budget converts an accepted corrected residual into a physical reduction. |
+| 2 | [`ForceLoop.Refresh.sufficient`](../References/Interfaces/ForceLoop.lean#L10746) | **Prove attainability.** r = (1 + ρ)U/m<br>Strong monotonicity and the variation bound give both existence for perturbed right-hand sides and the reduction for all accepted states in the ball. |
+| 3 | [`ForceLoop.Refresh.exact_reduction`](../References/Interfaces/ForceLoop.lean#L10884) | **Test necessity.** ρ < 1<br>An adverse scalar law shows that the budget is sharp over the stated calibration class. |
+
+### 119. Residual correction · Two readings
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ForceLoop.Secant.local_reduction`](../References/Interfaces/ForceLoop.lean#L13039) | **Use the older residual.** τ + a(V + qU) ≤ qU<br>The multiplier a contains the curvature bound and the search radius. V and U are the old and current physical residual magnitudes. |
+| 2 | [`ForceLoop.Secant.guarantee`](../References/Interfaces/ForceLoop.lean#L13101) | **Apply the scalar bound.** radius = (1 + q)U / m<br>A secant interpolant controls the discrepancy across that radius. |
+| 3 | [`ForceLoop.Secant.exact_budget`](../References/Interfaces/ForceLoop.lean#L13206) | **Check the converse.** uniform reduction ⇔ budget passes<br>A bent defect saturates the error estimate at the edge of the interval. |
+| 4 | [`ForceLoop.Secant.sharp_curvature`](../References/Interfaces/ForceLoop.lean#L13231) | **Solve for curvature.** K ≤ 2m²(qU − τ) / [(1 + q)U(V + qU)]<br>This is a uniform scalar criterion for two readings under the stated assumptions on V and U. |
+
+### 120. Repeated corrections · Arbitrary inner lengths
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ForceLoop.Restart.factor_formula`](../References/Interfaces/ForceLoop.lean#L26152) | **Sum the inner recurrence.** t₀ = h, tⱼ₊₁ = h + g(1 + tⱼ)<br>The first update subtracts a measured reaction. Each later step changes the learned map relative to the same center. |
+| 2 | [`ForceLoop.Restart.factor_limit`](../References/Interfaces/ForceLoop.lean#L26165) | **Take the long run limit.** t∞ = (h + g) / (1 − g)<br>The learned contraction g is below one. The first-step bound h retains the observation error. |
+| 3 | [`ForceLoop.Restart.all_lengths`](../References/Interfaces/ForceLoop.lean#L26172) | **Bound every length.** h + g(1 + Q) ≤ Q<br>The limiting inequality controls every finite number of inner steps. |
+| 4 | [`ForceLoop.Restart.rate_exists`](../References/Interfaces/ForceLoop.lean#L26308) | **Ask for strict contraction.** h + 2g < 1<br>A common rate below one exists precisely on the open side of this line. |
+| 5 | [`ForceLoop.Restart.schedule_iff`](../References/Interfaces/ForceLoop.lean#L26459) | **Allow variable lengths.** h = (k + δ) / (1 − δ)<br>Every admitted schedule converges under this condition. At equality a sequence of increasing lengths can keep the error away from zero. |
+
+### 121. Repeated corrections · Application to a learned patch
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ForceLoop.Restart.force_budget`](../References/Interfaces/ForceLoop.lean#L26189) | **Account for observation error.** k + δ ≤ (1 − δ)((1 − g)Q − g)<br>The measured correction differs from the physical correction by at most δ times the norm of the measurement. |
+| 2 | [`ForceLoop.Restart.true_limit`](../References/Interfaces/ForceLoop.lean#L26298) | **Preserve the physical root.** Q < 1<br>Every permitted restart contracts the distance to the reference state and keeps the next center in the ball. |
+| 3 | [`ForceLoop.Condensed.Patch.Test.restarts`](../References/Interfaces/ForceLoop.lean#L26979) | **Test the computed centers.** ‖uₙ − z‖ ≤ Qⁿr<br>The checks use the reference residual at a computed field, its distance to the proxy center and the allowed spread of initial traces. |
+| 4 | [`ForceLoop.Condensed.Patch.Test.physical_limit`](../References/Interfaces/ForceLoop.lean#L27004) | **Specialize the constants.** Q = 3/7, δ = 1/80<br>With the stated radius and contraction margins the first refresh achieves a relative trace bound of 33/3500. |
+| 5 | [`ForceLoop.Condensed.Patch.fitted_restart`](../References/Interfaces/ForceLoop.lean#L27280) | **Include the learned predictor.** k = 15/64, g = 1/8<br>The hypotheses on the fitted map and patch supply the local constants. The restarted traces converge to the unique physical solution. |
+
+### 122. One step · A polynomial acceptance test
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ForceLoop.LineStep.expansion`](../References/Interfaces/ForceLoop.lean#L27500) | **Expand the trial residual.** H(t) = h₀ + t h₁ + t²h₂ + t³h₃<br>The square of a cubic residual along a search direction has degree at most six. |
+| 2 | [`ForceLoop.Condensed.Patch.line_identity`](../References/Interfaces/ForceLoop.lean#L27540) | **Include the moving denominator.** P(t) = ‖H(t)‖² − σ²‖x + tu‖²<br>The trace part of the trial changes with the step. The polynomial includes that change. |
+| 3 | [`ForceLoop.Condensed.Patch.line_valid`](../References/Interfaces/ForceLoop.lean#L27833) | **Recover the norm test.** P(t) ≤ 0<br>For nonnegative σ the signed polynomial test is equivalent to the unsquared norm inequality. |
+| 4 | [`ForceLoop.Condensed.Patch.line_errors`](../References/Interfaces/ForceLoop.lean#L27855) | **Control the full error.** σ = ε/(1 + ε)<br>Coercivity and a triangle inequality bound the trace and full errors relative to the physical solution. |
+
+### 123. One step · Active cases
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ForceLoop.LineStep.support`](../References/Interfaces/ForceLoop.lean#L27580) | **Bound the curvature.** P(y) ≥ P(x) + P′(x)(y − x) + c(y − x)²<br>Bound the high-order coefficients on the entire step interval. |
+| 2 | [`ForceLoop.LineStep.Sweep.half_line`](../References/Interfaces/ForceLoop.lean#L27944) | **Exclude one side.** x < t < y<br>If a sublevel case has lower loss at x than at t, a supporting inequality forces a higher loss at y. The reverse order is also allowed. |
+| 3 | [`ForceLoop.LineStep.Sweep.crossing`](../References/Interfaces/ForceLoop.lean#L27981) | **Match the two active cases.** Lᵢ(t∗) = Lⱼ(t∗)<br>A bracket with opposite directions and strict slack in the other cases identifies the unique minimizer of the largest loss. |
+
+### 124. Nonlinear bar · A trained response
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ForceLoop.CurrentRow.powers`](../References/Interfaces/ForceLoop.lean#L20609) | **Control the projective coordinate.** error ≤ ρⁿ<br>For a quadratic residual with the stated sign constraints, secant mixing propagates a power bound in transformed coordinates. |
+| 2 | [`ForceLoop.CurrentRow.projective_limit`](../References/Interfaces/ForceLoop.lean#L20637) | **Return to displacement.** ρ < 1<br>The transformed coordinate tends to zero from every admitted pair of nonnegative starts. |
+| 3 | [`ForceLoop.CurrentRow.Iteration.converge`](../References/Interfaces/ForceLoop.lean#L20786) | **Include initialization.** xₙ → p<br>The scalar history rule must supply legal columns up to termination. |
+| 4 | [`ForceLoop.CurrentRow.IQN_and_FE`](../References/Interfaces/ForceLoop.lean#L20857) | **Compare the two roots.** R̂(p) = 0<br>A fitted quadratic gives the physical displacement only at specific values of the load parameter. |
+| 5 | [`ForceLoop.CurrentRow.trained_limit`](../References/Interfaces/ForceLoop.lean#L20984) | **Test the training sites.** x = a or x = b or extra(a,b,x) = 0<br>For positive x the theorem classifies agreement for the fitted response under its window assumptions. |
+
+### 125. Stored interior data · The optimal uniform rate
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ForceLoop.Carry.two_checks`](../References/Interfaces/ForceLoop.lean#L23183) | **Test neighboring block lengths.** k + 2 and k + 3<br>Under the split condition these two lengths control the repeated blocks. |
+| 2 | [`ForceLoop.Carry.formula`](../References/Interfaces/ForceLoop.lean#L23217) | **Take the larger root.** max(q^(1/(k+2)), (BCρ^(k+1))^(1/(k+3)))<br>A bound on the two blocks is equivalent to covering the entire family. |
+| 3 | [`ForceLoop.Carry.optimal`](../References/Interfaces/ForceLoop.lean#L23461) | **Certify sharpness.** rate ≤ r < 1<br>Propagation gives a sufficient rate. Repeating an adverse block prevents any smaller uniform rate. |
+
+### 126. Admissible perturbations · The last amplitude
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ForceLoop.quadratic_iff`](../References/Interfaces/ForceLoop.lean#L2202) | **Complete the square.** Aα² + 2Bα + C ≤ 0<br>At a fixed state the force tolerance gives a scalar quadratic. Its leading coefficient is the squared norm of the disturbance. |
+| 2 | [`ForceLoop.window_iff`](../References/Interfaces/ForceLoop.lean#L2216) | **Restrict to nonnegative amplitudes.** ‖v + αu‖ ≤ τ<br>A zero direction contributes either the whole ray or the empty set. For a nonzero direction use the two roots when the discriminant is nonnegative. |
+| 3 | [`ForceLoop.endpoint_dominates`](../References/Interfaces/ForceLoop.lean#L2262) | **Take the right endpoint.** α ≤ b<br>When a zero disturbance never passes at its own state, every feasible amplitude lies below a feasible upper endpoint. |
+| 4 | [`ForceLoop.last_amplitude`](../References/Interfaces/ForceLoop.lean#L2287) | **Compute the supremum.** sup S = sup endpoints<br>Assume the feasible set is nonempty and bounded above. Gaps below the supremum can remain. |
+
+### 127. Local acceleration · A filtered least-squares step
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ForceLoop.iqn_identity`](../References/Interfaces/ForceLoop.lean#L804) | **Separate the history correction.** Δx = Xc − ω(r + Vc)<br>Here X contains differences of the trace, V differences of residuals and c the fitted coefficients. |
+| 2 | [`ForceLoop.iqn_step_length`](../References/Interfaces/ForceLoop.lean#L831) | **Control travel.** ‖Δx‖ ≤ (ω + K)‖r‖<br>The projected residual is no larger than the original. The history length bound controls the other term. |
+| 3 | [`ForceLoop.iqn_local`](../References/Interfaces/ForceLoop.lean#L893) | **Estimate the nonlinear remainder.** ρ = q + abδ(ω + 2K)<br>The rate combines the linearized residual estimate with the cost of tangent variation. Both norm comparisons enter the estimate. |
+| 4 | [`ForceLoop.iqn_solve`](../References/Interfaces/ForceLoop.lean#L1950) | **Keep iterates in the ball.** N(rₙ) ≤ ρⁿ N(r₀)<br>The initial residual and the total allowed travel must fit inside the radius. Under these conditions and ρ below one the iterates converge. |
+| 5 | [`ForceLoop.iqn_solve_cutoff`](../References/Interfaces/ForceLoop.lean#L1983) | **Apply the fit bound.** K = √s / (τμ)<br>This result requires the stated coefficient and secant bounds for s columns. It does not cover an arbitrary QR implementation. |
+
+### 128. Physical residual · A fallback step
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ForceLoop.strong_step`](../References/Interfaces/ForceLoop.lean#L4084) | **Estimate a physical update.** q² ≥ 1 − 2mω + L²ω²<br>Use strong monotonicity and Lipschitz continuity on the region of interest. |
+| 2 | [`ForceLoop.fallback_decrease`](../References/Interfaces/ForceLoop.lean#L4145) | **Allow reaction error.** ρ ≥ q + (1 + q)η<br>An error of at most η times the physical residual increases the worst contraction factor by at most (1 + q)η. |
+| 3 | [`ForceLoop.guarded_convergence`](../References/Interfaces/ForceLoop.lean#L4178) | **Mix accepted and fallback steps.** ‖Rₙ‖ ≤ ρⁿ‖R₀‖<br>Require sufficient decrease and a length bound on each accepted proposal. The radius condition also covers the travel of fallback steps. |
+
+### 129. Joint observations · Adaptive force measurements
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`ForceLoop.Joint.middle_first`](../References/Interfaces/ForceLoop.lean#L18409) | **Read the common component first.** t ≥ adaptiveLevel(h)<br>After observing the shared value, choose one of the two remaining observations. |
+| 2 | [`ForceLoop.Joint.sequential_pair`](../References/Interfaces/ForceLoop.lean#L18424) | **Allow either order.** min(endLevel, adaptiveLevel)<br>Compare with the strategy that measures both end components. Adaptivity has value only when the shared-first bound wins. |
+| 3 | [`ForceLoop.Joint.cost_curve`](../References/Interfaces/ForceLoop.lean#L19042) | **Account for the full budget.** zero to three readings<br>The separate sharp tests compare observation budgets at fixed tolerance. Three readings determine both outputs. |
+
 ## Root modules
 
-The combined export has 24 modules with no incoming reference from a different project module. Both declaration types and proof bodies count. Imports alone do not create an edge. For example, `DDM.Maximum` imports `DDM.Poisson`, but its exported declarations do not refer to any declaration in that module.
+The combined export has 25 modules with no incoming reference from a different project module. Both declaration types and proof bodies count. Imports alone do not create an edge. For example, `DDM.Maximum` imports `DDM.Poisson`, but its exported declarations do not refer to any declaration in that module.
 
 A root may use Mathlib, Lean primitives and earlier results within the same file. An independent modern example can therefore be a root. The count in the last column is the number of distinct other modules that refer directly to this module.
 
@@ -969,7 +1227,8 @@ A root may use Mathlib, Lean primitives and earlier results within the same file
 | `ReactionForms` | Positive forms for reaction measurements | [`DDM.Probes.Pos.cauchy`](../Supplements/Probes/ReactionForms.lean#L56) | 15 | 37 |
 | `HybridNewton` | Local nonlinear corrections | [`DDM.HybridNewton.correction`](../Supplements/SolverBridge/HybridNewton.lean#L29) | 8 | 0 |
 | `Ref.WeightedRows` | Positive comparison weights | [`WeightedRows.scaling`](../References/WeightedRows.lean#L38) | 4 | 5 |
-| `Ref.DualPrimal` | BDDC weights and primal coupling | [`DualPrimal.spectral_obstruction`](../References/Interfaces/DualPrimal.lean#L2934) | 1445 | 0 |
+| `Ref.ForceLoop` | Nonlinear interface forces | [`ForceLoop.ForcePath.ordered_iff`](../References/Interfaces/ForceLoop.lean#L28571) | 1803 | 0 |
+| `Ref.DualPrimal` | BDDC weights and primal coupling | [`DualPrimal.spectral_obstruction`](../References/Interfaces/DualPrimal.lean#L2934) | 1735 | 0 |
 | `Ref.ColumnCut` | Optimal cuts on nonlinear grids | [`ColumnCut.grounded_cut`](../References/Columns/ColumnCut.lean#L443) | 71 | 0 |
 | `Ref.OptimalCut` | Optimal cut for a pair of parallel updates | [`OptimalCut.optimal`](../References/OptimalCut.lean#L212) | 23 | 0 |
 | `Ref.TwoPass` | Parallel interface products | [`TwoPass.radius`](../References/TwoPass.lean#L56) | 8 | 1 |
@@ -980,4 +1239,4 @@ A root may use Mathlib, Lean primitives and earlier results within the same file
 
 ## Reproduction
 
-Run `python Verification/Scripts/foundations.py` from the root. The command checks every route against the [atlas references](../Supplements/Atlas/dependencies.csv), [reaction references](../Supplements/Probes/edges.csv), [companion references](../References/companion_edges.csv), [column-cut references](../References/Columns/column_graph.csv) and [interface references](../References/Interfaces/spectral_graph.csv), recomputes the root set and verifies this index against [the guide](../Visualization/foundations.py). To regenerate it after an intentional change, add `--write`. Run `python Supplements/Atlas/paths.py` to check source hashes and positions.
+Run `python Verification/Scripts/foundations.py` from the root. The command checks every route against the [atlas references](../Supplements/Atlas/dependencies.csv), [reaction references](../Supplements/Probes/edges.csv), [companion references](../References/companion_edges.csv), [column-cut references](../References/Columns/column_graph.csv), [spectral references](../References/Interfaces/spectral_graph.csv) and [coupled solver references](../References/Interfaces/force_graph.csv), recomputes the root set and verifies this index against [the guide](../Visualization/foundations.py). To regenerate it after an intentional change, add `--write`. Run `python Supplements/Atlas/paths.py` to check source hashes and positions.

@@ -55,7 +55,7 @@ a{color:#006584}
 @media(max-width:690px){
  h1{font-size:18px}h1 span{display:none}header{height:58px}
  #stage{width:100%;margin:12px auto 18px}
- canvas{aspect-ratio:1080/1240}
+ canvas{aspect-ratio:1080/1340}
  nav{gap:10px}#reset{padding-left:10px}#reset svg{display:none}
  footer{display:block;text-align:center;line-height:1.7}
  dialog{padding:16px}pre{font-size:13px}
@@ -123,7 +123,7 @@ function play(on){
   if(on)frameId=requestAnimationFrame(update)
 }
 function layout(){
-  const h=mobile.matches?1240:864;
+  const h=mobile.matches?1340:864;
   canvas.width=Math.min(2160,Math.max(1080,Math.round(canvas.clientWidth*devicePixelRatio)));
   canvas.height=Math.ceil(canvas.width*h/1080);
   for(const b of targets.values())b.remove();
@@ -208,7 +208,7 @@ canvas.onpointerup=e=>{
   if(!start||!e.isPrimary)return;
   const moved=Math.hypot(e.clientX-start.x,e.clientY-start.y);start=null;
   if(moved>4)return;
-  const rect=canvas.getBoundingClientRect(),x=(e.clientX-rect.left)*1080/rect.width,y=(e.clientY-rect.top)*(mobile.matches?1240:864)/rect.height;
+  const rect=canvas.getBoundingClientRect(),x=(e.clientX-rect.left)*1080/rect.width,y=(e.clientY-rect.top)*(mobile.matches?1340:864)/rect.height;
   let best=mobile.matches?20:11,found;
   function hit([a,b],j,m){
     const d=Math.hypot(a-x,b-y);

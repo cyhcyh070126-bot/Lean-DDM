@@ -2,6 +2,19 @@
 
 [Verification scripts](Scripts/) · [Theorem statements](Proofs.csv) · [Proof paths](ProofPaths.md) · [Repository guide](../docs/README.md)
 
+## Reproduce the interface accuracy tests
+
+From the root of a checkout with the pinned Lean toolchain and Mathlib, run
+
+```sh
+lake env python References/Interfaces/replay.py
+lake env python References/Interfaces/check_force.py
+python -m pip install -r References/Interfaces/Coupling/requirements.txt
+python References/Interfaces/Coupling/reproduce.py
+```
+
+The Lean checks compare the [weighted-product](../References/Interfaces/Proofs.md) and [nonlinear solver](../References/Interfaces/ForceProofs.md) exports with the declarations, axiom sets and direct dependencies. The numerical check requires Python 3.12 or 3.13. It reassembles the small test problems, compares the stored histories and uses ball arithmetic on the frozen maps. See [Computations and evidence](../References/Interfaces/Coupling/Data.md) for the division between real-number implications in Lean, numerical enclosures and timing measurements.
+
 ## Check the transmission and sampling arguments
 
 The [companion register](../References/Companions.md) explains the direct references, including generated names. Run `python References/check_review.py` to check all 23 source files against the seven exports. Run `lake env python References/check_models.py` after the pinned cache and build to compile and replay the nine transmission and sampling modules. Run `lake env python References/check_newton.py` for the three nonlinear modules and `lake env python References/check_parallel.py` for the RAS analysis, including the [integer cut theorem](../References/OptimalCut.lean#L212). Run `lake env python References/check_weighted.py` to replay the [weighted Schwarz proof](../References/WeightedSchwarz.md). Use `python References/Archive/check.py` to compare both versions of the historical bibliography. Run `python References/check_paths.py` for the [proof index](../References/ProofIndex.md). The [edition table](../References/editions.csv) is checked independently of the Lean graph. For the [eighteen analytical panels](../References/Figures/README.md) use `python References/Figures/check.py` with pdfplumber 0.11.9.
@@ -14,7 +27,7 @@ The [source audit](../References/ClaimAudit.md) matches both exports to their ac
 
 ## Rebuild the 193 Atlas and reaction modules
 
-These two layers account for 193 of the 218 modules in the graph. The other 25 come from 23 companion files and the chapters on [column cuts](../References/Columns/Proofs.md) and [interface spectra](../References/Interfaces/Proofs.md). Run the [complete sequence](../README.md#lean-and-the-proof-graph) to cover all five groups. In a full Git checkout, `python Visualization/source_revision.py` checks the two offline viewers against the actual files at the linked commit.
+These two layers account for 193 of the 219 modules in the graph. The other 26 come from 23 companion files and the chapters on [column cuts](../References/Columns/Proofs.md), [interface spectra](../References/Interfaces/Proofs.md) and [nonlinear force corrections](../References/Interfaces/ForceProofs.md). Run the [complete sequence](../README.md#lean-and-the-proof-graph) to cover all six groups. In a full Git checkout, `python Visualization/source_revision.py` checks the two offline viewers against the actual files at the linked commit.
 
 [Scientific review](../docs/ScientificReview.md) · [Statement register](Proofs.csv) · [Check the 76 derivation records](../docs/Blueprint/Origins.md#check-the-tables) · [Direct dependencies](../Supplements/Atlas/dependencies.csv)
 

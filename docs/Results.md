@@ -1,5 +1,20 @@
 # Mathematical results and numerical protocols
 
+## Physical error after a learned solve
+
+The [nonlinear shear study](../References/Interfaces/Coupling/Shear.md) fixes the mesh pair and load for each comparison. A supervised fit predicts interior displacements. Weak assembly gives the traction transmitted to the second subdomain. Let $z$ be the physical trace. We test the learned balance against $10^{-8}$ times the load norm and the trace error against $0.01$ times the norm of $z$. The force norm is dual to the trace norm.
+
+| Test | Result |
+|---|---|
+| Quarter step from zero | Enclosures establish entry and convergence to the learned root on 60 problems. |
+| Simultaneous acceptance | On six problems the learned balance exceeds its tolerance everywhere in the target ball. On 54 every accepted return in the verified neighborhood meets the trace target. |
+| Interpolation between physical and learned reactions | For each of the six incompatible problems a unique [crossing](../References/Interfaces/Coupling/Path.md) separates exact roots inside and outside the trace target. |
+| One physical correction | In the 180 returns from fixed relaxation, Aitken and IQN-ILS the [step interval](../References/Interfaces/Coupling/Correction.md) from 0.66 to 1.06 ensures the 1% trace and full-field targets. |
+
+These counts describe a fixed test set. They estimate no failure probability for another load distribution. The [bar experiment](../References/Interfaces/Coupling/Bar.md) separates persistent force bias, a two-cycle and the sensitivity of a secant history. The [data guide](../References/Interfaces/Coupling/Data.md) distinguishes the numerical enclosures from the [formal statements](THEOREMS.md#accuracy-of-a-learned-subdomain-solve).
+
+The [measurement study](../References/Interfaces/Coupling/Weights.md) fixes a different problem. At shift two with minimum baseline price one, the critical switching weight lies between 12.570137 and 12.570138. The least weight for a common axial quadratic energy lies between 12.980696 and 12.980697. The gap measures the cost of imposing this energy requirement.
+
 ## Changes in the reaction and its measurement
 
 [Plates 113–115](FIGURES.md) compare three linear problems with a common equilibrium. Each sampled value illustrates a formula whose parameters are quantified in the [theorem register](THEOREMS.md#changes-of-operator-metric-and-information).
@@ -450,7 +465,7 @@ Across [16 material patterns and seven starts](ReactionReuse.md#finite-catalogue
 
 The Lean kernel checks the formal statements and proofs. Mesh assembly, model fitting, numerical trajectories and plots use separate computational checks. The [mathematical guide](../Supplements/Atlas/README.md) connects classical results with [field recovery](../Supplements/Atlas/Reconstruction.md), [reuse of stored reactions](../Supplements/Atlas/HistoryGuard.md) and [nonlinear field predictions](../Supplements/Atlas/NonlinearLift.md). The projection and interface estimates require the stated coercivity, stability or residual assumptions. The discretization and training experiments test particular meshes and loads.
 
-The combined graph contains 218 modules, 8,850 declarations, [4,032 source locations](../Visualization/README.md#counting-the-theorem-points) and 37,998 direct dependencies excluding self-references. The [reaction supplement](../Supplements/Probes/README.md) adds 236 explicit theorems and nine source-located projections of proof fields. Its [statements](../Supplements/Probes/claims.csv) and [direct references](../Supplements/Probes/edges.csv) extend the archived graph. The [companion index](../References/ProofIndex.md) adds 167 explicit theorems in 23 files. The [column-cut export](../References/Columns/Proofs.md) contributes 71 more. The [interface export](../References/Interfaces/Proofs.md) contributes 1,445. The [verification guide](../Verification/README.md) gives the commands for the exports, which now appear together in the animations and both HTML viewers.
+The combined graph contains 219 modules, 13,359 declarations, [6,125 source locations](../Visualization/README.md#counting-the-theorem-points) and 55,462 direct dependencies excluding self-references. The [reaction supplement](../Supplements/Probes/README.md) adds 236 explicit theorems and nine source-located projections of proof fields. Its [statements](../Supplements/Probes/claims.csv) and [direct references](../Supplements/Probes/edges.csv) extend the archived graph. The [companion index](../References/ProofIndex.md) adds 167 explicit theorems in 23 files. The [column-cut export](../References/Columns/Proofs.md) contributes 71 more. The [interface export](../References/Interfaces/Proofs.md) contributes 1,735 and the [nonlinear coupling export](../References/Interfaces/ForceProofs.md) contributes 1,803. The [verification guide](../Verification/README.md) gives the commands for the exports, which now appear together in the animations and both HTML viewers.
 
 The [earlier 154-module export](../Supplements/Atlas/README.md#how-to-audit-a-claim) contains **4,606 declarations** and **18,654 distinct direct dependencies** between different declarations. The [edge table](../Supplements/Atlas/dependencies.csv) distinguishes references in types from references in bodies. The [statement register](../Verification/Proofs.csv) lists its 2,104 source-located theorems. Each of the 457 core theorems has [a formula, hypotheses and proof notes](../Verification/TheoremInventory.json). The register gives specific source relationships for 381. A [companion for the remaining 76](Blueprint/Origins.md) distinguishes seven comparisons with published formulas, 56 local derivations and 13 statements about examples. The 1,647 supplementary theorems are indexed by chapter. [Source guide and limits](ScientificReview.md) · [Historical citations](../References/Classical.md)
 
@@ -478,7 +493,7 @@ The [Poisson reconstruction](Proofs.md#three-reconstructions-against-one-global-
 
 ### Lean and the proof graph
 
-The [single graph](../Visualization/proof-graph.html?raw=1) lets you search the theorems and read their statements offline. The [full explorer](../Visualization/explorer.html?raw=1) also shows which declarations each proof uses. A separate <a href="../Visualization/media/orbit.mp4">comparison film</a> shows two layouts of the same 218 modules.
+The [single graph](../Visualization/proof-graph.html?raw=1) lets you search the theorems and read their statements offline. The [full explorer](../Visualization/explorer.html?raw=1) also shows which declarations each proof uses. A separate <a href="../Visualization/media/orbit.mp4">comparison film</a> shows two layouts of the same 219 modules.
 
 From the repository root, use Python 3.13 to verify the module hashes, source positions and selected paths. The first two commands check the reading paths and source positions. The third prints a chain of proof dependencies.
 

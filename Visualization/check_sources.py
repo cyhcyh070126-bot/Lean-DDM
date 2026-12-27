@@ -73,7 +73,8 @@ def classify():
         path, n, name = ROOT / r["source"], int(r["line"]), r["theorem"]
         assert name not in names and (path, n) not in points
         assert path.stem == name.split(".")[0]
-        assert lines(path)[n-1].split()[:2] == ["theorem", name.split(".")[-1]]
+        tokens = lines(path)[n-1].split()
+        assert tokens[0] == "theorem" and name.endswith("." + tokens[1]), name
         names.add(name)
         points[path,n] = name
         count["theorem"] += 1
@@ -112,9 +113,9 @@ def check_labels(points):
     table = (HERE / "README.md").read_text(encoding="utf8").split(
         "## Theory labels", 1)[1].split("## Follow a proof", 1)[0]
     entries = re.findall(r"\| \[([^]]+)\]\(([^?#]+)(?:\?plain=1)?#L(\d+)\)", table)
-    assert len({label for label, _, _ in entries}) == len(entries) == 30
+    assert len({label for label, _, _ in entries}) == len(entries) == 31
     ids = [points[(HERE/path).resolve(), int(number)] for _, path, number in entries]
-    assert len(set(ids)) == 30
+    assert len(set(ids)) == 31
 
 
 if __name__ == "__main__":
@@ -123,4 +124,4 @@ if __name__ == "__main__":
     points, counts = classify()
     check_labels(points)
     print('Checked all excerpts against source files pinned at', check_excerpts(points))
-    print(len(points), "source positions and 30 label targets checked", counts)
+    print(len(points), "source positions and 31 label targets checked", counts)

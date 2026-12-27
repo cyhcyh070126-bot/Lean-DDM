@@ -11,11 +11,11 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       else await p.waitForFunction(()=>turn>.003);
       await p.locator('#reset').click();ok.equal(await p.evaluate(()=>turn),0);
       const labels=await p.locator('.target').all();
-      ok.equal(labels.length,30);
+      ok.equal(labels.length,31);
       // Exercise live screen coordinates, including positions that leave
       // the original caption's clickable area during the turn.
       const inspect=async()=>p.evaluate(()=>{
-        const out=[],box=canvas.getBoundingClientRect(),h=mobile.matches?1240:864;
+        const out=[],box=canvas.getBoundingClientRect(),h=mobile.matches?1340:864;
         for(const n of scene.labels){
           const b=targets.get(n.i),rect=b.getBoundingClientRect();
           const y=box.top+box.height*n.y0/h,x=rect.left+rect.width/2;
@@ -41,10 +41,24 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       }
       ok.equal(moved.size,labels.length);
       await p.locator('#companions').click();
-      ok.equal(await p.locator('#results button').count(),1683);
+      ok.equal(await p.locator('#results button').count(),3776);
+      await p.locator('#query').fill('ForceLoop.');
+      ok.equal(await p.locator('#results button').count(),1803);
       await p.locator('#query').fill('DualPrimal.');
-      ok.equal(await p.locator('#results button').count(),1445);
+      ok.equal(await p.locator('#results button').count(),1735);
       for (const [term,source,body] of [
+        ['ForceLoop.ForcePath.ordered_iff', 'Interfaces/ForceLoop.lean#L28571', 'k^2+(max k g)^2'],
+        ['ForceLoop.ForcePath.exact_cut', 'Interfaces/ForceLoop.lean#L28790', '∃! c'],
+        ['ForceLoop.Condensed.Patch.Lift.family', 'Interfaces/ForceLoop.lean#L29070', '‖x t-z‖ ≤ ε'],
+        ['ForceLoop.Restart.schedule_iff', 'Interfaces/ForceLoop.lean#L26459', 'AllRuns k g δ'],
+        ['ForceLoop.Condensed.Patch.tangent_quadratic', 'Interfaces/ForceLoop.lean#L29539', 'multiplier M*t'],
+        ['ForceLoop.ProbePoint.three_amplitudes', 'Interfaces/ForceLoop.lean#L26072', 'directionLimit A (-τ)'],
+        ['ForceLoop.Proxy.local_acceptance', 'Interfaces/ForceLoop.lean#L24613', '‖y-z‖ ≤ ε'],
+        ['ForceLoop.Condensed.Patch.fitted_restart', 'Interfaces/ForceLoop.lean#L27280', '33/3500'],
+        ['DualPrimal.critical_weight_iff', 'Interfaces/DualPrimal.lean#L23940', 'axisRates j w g'],
+        ['DualPrimal.critical_weight_profile', 'Interfaces/DualPrimal.lean#L24815', '1/(4*w k)'],
+        ['DualPrimal.critical_weight_three', 'Interfaces/DualPrimal.lean#L26980', 'threeWeight t/a'],
+        ['DualPrimal.budget_window_enclosure', 'Interfaces/DualPrimal.lean#L29367', 'budgetWindow e q t n'],
         ['DualPrimal.passive_rate_minimax', 'Interfaces/DualPrimal.lean#L18417', '(1-2*ω) ω 1 (c/Real.sqrt 165) g'],
         ['DualPrimal.passive_trace_discontinuous', 'Interfaces/DualPrimal.lean#L18292', '¬ ContinuousAt f 1'],
         ['DualPrimal.passive_five_corners', 'Interfaces/DualPrimal.lean#L18391', 'z = 165*(28/4621)'],
@@ -139,7 +153,7 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       await p.locator('#close').click();
       await p.locator('#reset').click();
       ok.deepEqual(await inspect(),front);
-      await p.locator('#find').click();ok.equal(await p.locator('#results button').count(),4032);
+      await p.locator('#find').click();ok.equal(await p.locator('#results button').count(),6125);
       await p.locator('#query').fill('DDM.Schur.condensation');
       await p.getByText('DDM.Schur.condensation',{exact:true}).first().click();
       await p.locator('#more').click();ok((await p.locator('#results button').count())>1);
@@ -153,13 +167,13 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       const info=await p.evaluate(()=>{
         const n=tips.find(t=>t.i===ids.get('DDM.Schur.condensation'));
         const r=canvas.getBoundingClientRect(),[x,y]=scene.project(n.point);
-        return [r.left+x*r.width/1080,r.top+y*r.height/(mobile.matches?1240:864)]
+        return [r.left+x*r.width/1080,r.top+y*r.height/(mobile.matches?1340:864)]
       });
       await p.mouse.click(...info);
       ok(await p.locator('dialog').isVisible());ok.equal(errors.length,0);
       const tested=await p.evaluate(()=>records.every(j=>D.snippets[j]&&D.decl[j][2]>0));
       ok(tested);
-      console.log(width,'passed rotation, 30 moving captions and their hit areas, search, filter, drag, tip and all 4032 excerpts.');
+      console.log(width,'passed rotation, 31 moving captions and their hit areas, search, filter, drag, tip and all 6125 excerpts.');
       await p.close();
     }
   }finally{await b.close()}

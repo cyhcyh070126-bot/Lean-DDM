@@ -29,6 +29,12 @@ Plates 14–19 in the BDDC volume correspond to plates 85–90 in the [figure bo
 
 The 2,263 rows include endpoint limits in the direction and slope tables. The number of table rows differs from the number of coordinates read from the plots. The vector checks count paths and markers, including points delimiting the filled regions.
 
+## Nonlinear force exchange and measurement weights
+
+[Plates 116–141](FIGURES.md) cover the displacement fields, the paths to equilibrium, the response of the accelerators, reaction estimates and the weight thresholds. The [data guide](../References/Interfaces/Coupling/Data.md) specifies how to regenerate the illustrations. Run `python References/Interfaces/Coupling/audit_figures.py --pdf` to check the 83 file digests, match the titles and letters of the 55 panels across two layouts and inspect the 26 vector pages and their embedded fonts.
+
+The [interpolation study](../References/Interfaces/Coupling/Path.md) holds the network fixed while varying the fraction of the force discrepancy. The [iteration study](../References/Interfaces/Coupling/Shear.md) uses the full learned force. The [weight bounds](../References/Interfaces/Coupling/Weights.md) concern a family of linear exchanges. The horizontal coordinates of these studies therefore have different meanings.
+
 ## Interface and iteration examples
 
 The [nine paired plates](../References/Figures/README.md) use fourteen CSV tables. The [checker](../References/Figures/check.py) compares the mathematical values, axes, highlighted points, font families and coordinates in the SVGs and the PDF. The [proof diagram checker](../References/Figures/branch.py) verifies 21 direct references in the weighted Schwarz diagram and another 21 in the [optimal cut diagram](../References/Figures/cut_proof.svg). The numerical checker also verifies the real crossing in both panels against the exported SVG and PDF coordinates. It excludes inferred and transitive links unless a proof uses the input directly.
@@ -81,7 +87,7 @@ node check_export.cjs
 node audit-single.cjs
 ```
 
-The first test compares both exported animations with the 3D projection at 40 keyframes each. Each cubic stores integer offsets from its start. The checker reconstructs all three absolute points before comparing them with the projected controls and endpoint. The second samples the camera path. These tests cover geometry in the reference browser. Player settings, reduced motion and display scaling can change the presentation.
+The first test compares both exported animations with the 3D projection at 28 keyframes each. Each cubic stores integer offsets from its start. The checker reconstructs all three absolute points before comparing them with the projected controls and endpoint. The second samples the camera path. These tests cover geometry in the reference browser. Player settings, reduced motion and display scaling can change the presentation.
 
 ## Numerical figure typography
 
@@ -116,7 +122,7 @@ The first set of numerical plots covered 15 files in [Experiments/Figures](../Ex
 
 The [common-mesh comparisons](FIGURES.md#common-mesh-comparisons) have a dedicated generator. The current eight PNGs replaced earlier renders. All eight matched a second export pixel for pixel in the review environment. The counts refer to individual files, including multiple formats of the same plot.
 
-The [films and loops](FIGURES.md#proof-graphs), the stills and both HTML viewers use 218 modules. The finite element sweep animation shows solution fields on the original grid. The original [core atlas](../Visualization/Website/index.html) has a separate scope.
+The [films and loops](FIGURES.md#proof-graphs), the stills and both HTML viewers use 219 modules. The finite element sweep animation shows solution fields on the original grid. The original [core atlas](../Visualization/Website/index.html) has a separate scope.
 
 Lean checks formal statements under their hypotheses. Plot reproduction, formula rendering and agreement with recorded runs are separate checks. None of these checks establishes research priority.
 

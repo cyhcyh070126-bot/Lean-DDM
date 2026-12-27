@@ -1,5 +1,21 @@
 # Theorem register
 
+## Accuracy of a learned subdomain solve
+
+The physical balance $R$ vanishes at the reference trace $z$. The learned balance $M$ includes the same applied load, normal convention and force transfer. All comparisons below fix the load and any internal state.
+
+| Quantity | Hypotheses and conclusion | Proof and example |
+|---|---|---|
+| Simultaneous acceptance | An upper growth bound for $M$ at $z$ gives an exclusion test. A positive lower growth bound gives an accuracy guarantee for all returns in the tested region. Both estimates admit affine equality cases. | [Residual and trace bounds](../References/Interfaces/Coupling/Bounds.md) |
+| Order along a force path | For two contractions of bounds $k,g$ in a real Hilbert space of dimension at least two, uniform order over the class holds exactly if $k^2+\max(k,g)^2\le1$. If the physical map is affine the test becomes $k^2+g^2\le1$. | [Order of the force path](../References/Interfaces/Coupling/Path.md) |
+| Reaction estimate | Given one residual in reference energy coordinates and a two-point sector bound, the harmonic test uniquely minimizes the largest compatible error on a nonzero trace space. | [Condensation and correction](../References/Interfaces/Coupling/Correction.md) |
+| Refresh interval | With physical radial factor $k$, learned Lipschitz bound $g$ and measurement error at most $\delta$ times the observed norm, the uniform condition for every restart schedule is $(k+\delta)/(1-\delta)+2g<1$. | [Sharp restart estimates](../References/Interfaces/Coupling/Restart.md) |
+| Stability of accelerated steps | Examples distinguish a wrong equilibrium from loss of stability. The secant results specify the retained differences and the rules for a degenerate denominator. | [Accelerated iterations](../References/Interfaces/Coupling/Bar.md) and [diagnostics](../References/Interfaces/Coupling/Diagnostics.md) |
+
+For a *changing linear discrepancy* the [finite-product formula](../References/Interfaces/Coupling/Weights.md) gives the least transverse measurement weight for exponential decay at every fixed subcritical budget. A separate minimization concerns a common quadratic form. Both thresholds are asymptotic to $t^3/(4m)$ as the shift $t$ tends to infinity with minimum baseline price $m$ fixed.
+
+[Nonlinear proofs](../References/Interfaces/ForceProofs.md) · [Weighted products](../References/Interfaces/Proofs.md) · [Proof routes](Foundations.md)
+
 ## Weighted measurements and changing interface reactions
 
 The [exchange model](../References/Interfaces/Exchange.md) uses the step $(tI+A)/(t+2)$ with $t\ge0$, nonnegative work of $I-A$ and a common fixed point. The measurement basis is orthonormal in a real finite-dimensional space of dimension at least two. The first two rows use the two least positive column weights $a\le b$ in a basis with all weights positive. The product rows use unit weights and squared budget $B\ge0$ at every step.
