@@ -16,7 +16,7 @@ import pymupdf as pdf
 ROOT = Path(__file__).resolve().parents[1]
 LIST = ROOT / "Visualization/plates.txt"
 TARGET = ROOT / "docs/FigureBook.pdf"
-REV = "df364760df87e0e338e5bb7ce7a7d6da142e690e"
+REV = "1b3d700b2157c009c1482acc8c368df0b02e023b"
 HOME = "https://github.com/cyhcyh070126-bot/Lean-DDM"
 W, M = 960, 45
 BLACK, TEAL, INK = (0, 0, 0), (0, .34, .39), (.16, .24, .29)
