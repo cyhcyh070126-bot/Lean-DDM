@@ -95,6 +95,6 @@ The [two-square proof](../References/Interfaces/Mesh.md) uses a common unscaled 
 
 Run `python Verification/Scripts/check_scope.py` to compare the index against the joint graph, source locations and exported axiom lists. Each row assigns direct references to the module containing the user of the prerequisite. Internal references stay within that module. Incoming references come from other modules. The sum counts distinct ordered declaration pairs, excluding self references.
 
-The graph contains 13,359 declarations and 55,462 direct references. Of 6,125 records with proof locations, 6,111 are explicit theorems, 13 are projections and one is an instance. The graph includes definitions and generated declarations. Counts refer to the source inventory.
+The graph contains 13,384 declarations and 55,522 direct references. Of 6,143 records with proof locations, 6,129 are explicit theorems, 13 are projections and one is an instance. The graph includes definitions and generated declarations. Counts refer to the source inventory.
 
 The scope check reads the stored exports. For independent checking use the [replay instructions](../README.md#reproduce-the-results) and the [column proofs](../References/Columns/Proofs.md). A successful replay checks the statements with their hypotheses. The two tables explain where an application still has to supply those hypotheses.

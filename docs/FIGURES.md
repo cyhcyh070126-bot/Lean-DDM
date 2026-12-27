@@ -1,6 +1,6 @@
 # Lean-DDM figures
 
-[Download all 141 plates (PDF)](FigureBook.pdf?raw=1) · [View on GitHub](FigureBook.pdf) · [Rebuild the figure book](#rebuild-the-figure-book)
+[Download all 142 plates (PDF)](FigureBook.pdf?raw=1) · [View on GitHub](FigureBook.pdf) · [Rebuild the figure book](#rebuild-the-figure-book)
 
 The PDF contents and bookmarks link to individual plates. Each plate cites the figure file and study notes at the revision used to assemble the book. Some browser previews require a local copy for internal navigation.
 
@@ -43,6 +43,7 @@ The PDF contents and bookmarks link to individual plates. Each plate cites the f
 | 123–129 | [Physical reactions and correction](../References/Interfaces/Coupling/Correction.md) |
 | 130–135 | [A fitted nonlinear bar](../References/Interfaces/Coupling/Bar.md) |
 | 136–141 | [Accuracy limits for inexact solves](../References/Interfaces/Coupling/Bounds.md) |
+| 142 | [Offsets and equilibrium errors](../References/Interfaces/Coupling/Comparison.md) |
 
 [72. Contrast](../References/Interfaces/envelope.svg) · [73. Inclusions](../References/Interfaces/patches.svg) · [74. Stationary jump](../References/Interfaces/saddle.svg) · [75. Hidden conductance](../References/Interfaces/conductance.svg) · [76. Diagonal blocks](../References/Interfaces/blocks.svg) · [77. Relative cost](../References/Interfaces/price.svg) · [78. Matrix correction](../References/Interfaces/deluxe.svg) · [79. Independent links](../References/Interfaces/links.svg) · [80. Two diagonal weights](../References/Interfaces/gap.svg) · [Vector plates](../References/Interfaces/scaling.pdf?raw=1)
 
@@ -104,7 +105,7 @@ Choose a figure to open it at full resolution. The last column links to the mode
 
 ## Coupled nonlinear problems
 
-[Vector plates 116–141](../References/Interfaces/Coupling/figures/coupling.pdf) · [Data and generation](../References/Interfaces/Coupling/Data.md) · [Validation](../References/Interfaces/Coupling/audit_figures.py)
+[Vector plates 116–142](../References/Interfaces/Coupling/figures/coupling.pdf) · [Data and generation](../References/Interfaces/Coupling/Data.md) · [Validation](../References/Interfaces/Coupling/audit_figures.py)
 
 ### Learned reactions in nonlinear shear
 
@@ -165,6 +166,8 @@ Choose a figure to open it at full resolution. The last column links to the mode
 [140. Optimal scalar test locations](../References/Interfaces/Coupling/figures/grid.svg) · [Mobile](../References/Interfaces/Coupling/figures/grid-mobile.svg) · [Analysis](../References/Interfaces/Coupling/Bounds.md)
 
 [141. Stability and a common quadratic bound](../References/Interfaces/Coupling/figures/weights.svg) · [Mobile](../References/Interfaces/Coupling/figures/weights-mobile.svg) · [Analysis](../References/Interfaces/Coupling/Weights.md)
+
+[142. Offsets and equilibrium errors](../References/Interfaces/Coupling/figures/comparison.svg) · [Mobile](../References/Interfaces/Coupling/figures/comparison-mobile.svg) · [Analysis](../References/Interfaces/Coupling/Comparison.md)
 
 ## Grounding and interface spectra
 
@@ -315,7 +318,7 @@ For Acceleration, Defects, Equilibration, Inexact and Interfaces, substitute the
   </a>
 </p>
 
-**Read from bottom to top.** The still, rotating SVGs, PDF, two HTML viewers and single-graph film include all 219 modules. The 752 inter-module links aggregate a subset of the 55,462 direct references. The graph has 6,125 theorem tips with source locations. The highlighted chain crosses 18 modules. Each connection groups references between two modules. The short branches ending in dots attach individual theorem records to the module that contains them. To inspect an actual sequence of proof steps, follow a [path through proof terms](../Supplements/Atlas/Paths.md).
+**Read from bottom to top.** The still, rotating SVGs, PDF, two HTML viewers and single-graph film include all 219 modules. The 752 inter-module links aggregate a subset of the 55,522 direct references. The graph has 6,143 theorem tips with source locations. The highlighted chain crosses 18 modules. Each connection groups references between two modules. The short branches ending in dots attach individual theorem records to the module that contains them. To inspect an actual sequence of proof steps, follow a [path through proof terms](../Supplements/Atlas/Paths.md).
 
 | View | Open | What it shows |
 |---|---|---|

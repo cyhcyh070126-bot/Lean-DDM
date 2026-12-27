@@ -1,5 +1,15 @@
 # Theorem register
 
+## Comparing two learned displacement maps
+
+For independent maps with offsets of lengths $A,B$, contraction bounds $p,q$ and displacement residual tolerances $u,v$, model B has strictly smaller error for every admitted pair exactly when
+
+```math
+(1+p)(B+v)<(1-q)(A-u).
+```
+
+Both maps are centered at a common FE solution and satisfy the [ball and offset hypotheses](../References/Interfaces/Coupling/Comparison.md#sharp-bounds-at-a-finite-stop). The [finite comparison](../References/Interfaces/ForceLoop.lean#L29709) uses opposite radial slopes to attain both extrema. The [accuracy budget](../References/Interfaces/ForceLoop.lean#L29762) includes a target covering the entire ball.
+
 ## Accuracy of a learned subdomain solve
 
 The physical balance $R$ vanishes at the reference trace $z$. The learned balance $M$ includes the same applied load, normal convention and force transfer. All comparisons below fix the load and any internal state.

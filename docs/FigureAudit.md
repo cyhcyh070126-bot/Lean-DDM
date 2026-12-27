@@ -31,7 +31,7 @@ The 2,263 rows include endpoint limits in the direction and slope tables. The nu
 
 ## Nonlinear force exchange and measurement weights
 
-[Plates 116–141](FIGURES.md) cover the displacement fields, the paths to equilibrium, the response of the accelerators, reaction estimates and the weight thresholds. The [data guide](../References/Interfaces/Coupling/Data.md) specifies how to regenerate the illustrations. Run `python References/Interfaces/Coupling/audit_figures.py --pdf` to check the 83 file digests, match the titles and letters of the 55 panels across two layouts and inspect the 26 vector pages and their embedded fonts.
+[Plates 116–142](FIGURES.md) cover the displacement fields, the paths to equilibrium, the response of the accelerators, reaction estimates, weight thresholds and the effect of signed feedback. The [data guide](../References/Interfaces/Coupling/Data.md) specifies how to regenerate the illustrations. Run `python References/Interfaces/Coupling/audit_figures.py --pdf` to check the 86 file digests, match the titles and letters of the 57 panels across two layouts and inspect the 27 vector pages and their embedded fonts.
 
 The [interpolation study](../References/Interfaces/Coupling/Path.md) holds the network fixed while varying the fraction of the force discrepancy. The [iteration study](../References/Interfaces/Coupling/Shear.md) uses the full learned force. The [weight bounds](../References/Interfaces/Coupling/Weights.md) concern a family of linear exchanges. The horizontal coordinates of these studies therefore have different meanings.
 

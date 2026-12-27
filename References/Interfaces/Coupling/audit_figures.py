@@ -91,7 +91,7 @@ def audit(pdf=False):
         data,n=series(master)
         assert (data,n)==series(master.with_name(master.stem+'-mobile.svg'))
         count+=len(data)//2
-    assert len(paths)==26 and count==55
+    assert len(paths)==27 and count==57
     with (HERE/'data/timing.csv').open(encoding='ascii') as f:
         rows=list(DictReader(f))
         assert len({q['method'] for q in rows})==25

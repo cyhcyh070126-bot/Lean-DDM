@@ -115,3 +115,7 @@ A preview can be restricted with `--select fields history path`. Without `--prev
 The checks in `reproduce.py` leave the stored coefficients unchanged. Regenerating with `freeze.py --write` may select slightly different dyadic values on another LAPACK installation. Such a run defines a different experiment. Regenerate the downstream histories, continuation witnesses, enclosures, timings and plots together before drawing conclusions for a new fit. In particular, matching the training error is insufficient to reuse the existing root certificates.
 
 [Study overview](README.md) · [Sources](Reading.md) · [Lean proof index](../ForceProofs.md) · [All plates](figures/coupling.pdf)
+
+## Displacement map comparison
+
+[Plate 27](figures/comparison.svg) uses [eleven rows of rational data](data/comparison.csv). Each row contains a trial coordinate for the two response curves and the two iterates after the indicated number of updates. These are independent axes. Run `python References/Interfaces/Coupling/comparison.py` to verify the decimal round trip, fixed points, closed-form iterates and boundary values in the [comparison](Comparison.md). Add `--write` to regenerate the CSV.

@@ -48,6 +48,7 @@ Twelve fitted maps and five loads per map give 60 deterministic cases. For each 
 
 | Result | Evidence |
 |---|---|
+| Halving a displacement offset can increase the equilibrium error. | [Sharp comparison of two contractive maps](Comparison.md) and [exact iterates](data/comparison.csv) |
 | In six cases **no trace** meets both tests. | The target ball lies in a region where the learned residual forces a larger displacement error. See [`Proxy.force_limit`](../ForceLoop.lean#L24604). |
 | In 54 cases every proxy-accurate return **in the checked neighborhood** meets the trace target. | [`Proxy.local_acceptance`](../ForceLoop.lean#L24613) and the [individual enclosures](data/confirmed.csv). |
 | The quarter step converges to a learned root from zero in all 60 cases. | Finite entry, invariance and contraction under [`Proxy.frozen_run`](../ForceLoop.lean#L24621). The accelerated paths are checked up to their stopping events. |

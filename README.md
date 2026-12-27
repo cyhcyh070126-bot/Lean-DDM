@@ -2,11 +2,11 @@
 
 <p align="center"><strong>Domain decomposition in Lean 4</strong><br>Schwarz iteration, interface preconditioning and learned subdomain solvers</p>
 
-Lean-DDM formalizes convergence and error estimates for domain decomposition in Lean 4 and Mathlib. The [proofs](docs/Proofs.md) connect interface data to errors in the reconstructed field. The [experiments](#numerical-experiments) compare subdomain solves with a global finite element (FE) solution.
+Subdomain solvers exchange displacements and forces across an interface. A learned solver can satisfy its own balance equation while the finite element (FE) model still carries an unbalanced force. Lean-DDM proves error bounds in Lean 4 and Mathlib and tests them against full FE solutions.
 
-In [60 nonlinear shear problems](#nonlinear-interface-equilibrium), fixed relaxation converges to a learned equilibrium in every case. In six cases **no trace can meet both the learned residual tolerance and the prescribed displacement accuracy**. [One physical correction](#a-physical-correction) brings all 180 tested returns within 1% in both trace and field.
+In [60 nonlinear shear cases](#nonlinear-interface-equilibrium), the relaxed iteration converges in every case. In six, **no displacement satisfies both the learned force tolerance and the 1% FE trace target**. [One physical correction](#a-physical-correction) brings all 180 tested returns within 1% in both trace and field. The [proofs](docs/Proofs.md) specify the assumptions on the discrete operators. The numerical checks apply to the stated meshes, fits and loads.
 
-[Schwarz](#schwarz-iteration-and-interface-error-estimates) · [BDDC](#vertex-bddc-under-mesh-refinement) · [Probe design](#displacement-tests-under-partial-loss) · [Changing reactions](#stability-under-weighted-measurements) · [Reconstruction](#optimal-reconstruction-after-two-parallel-updates) · [Nonlinear coupling](#nonlinear-interface-equilibrium) · [Diagnostics](References/Interfaces/Coupling/Diagnostics.md) · [Reproduce the results](#reproduce-the-results)
+[Interface equilibrium](#nonlinear-interface-equilibrium) · [Model comparison](#comparing-two-interface-models) · [Schwarz](#schwarz-iteration-and-interface-error-estimates) · [BDDC](#vertex-bddc-under-mesh-refinement) · [Reconstruction](#optimal-reconstruction-after-two-parallel-updates) · [Experiments](#numerical-experiments) · [Reproduction](#reproduce-the-results)
 
 <p align="center">
   <a href="docs/figures/proof-graph.svg?raw=1" title="Open the rotating graph">
@@ -18,7 +18,7 @@ In [60 nonlinear shear problems](#nonlinear-interface-equilibrium), fixed relaxa
     </picture>
   </a>
 </p>
-<p align="center"><em>Proof dependencies across 219 Lean modules and 6,125 source locations. The dark path runs from Schur elimination to acceleration using past interface updates.</em></p>
+<p align="center"><em>Proof dependencies across 219 Lean modules and 6,143 source locations. The dark path runs from Schur elimination to acceleration using past interface updates.</em></p>
 
 <p align="center">
   <a href="Visualization/proof-graph.html?raw=1"><strong>Interactive graph</strong></a> &nbsp;·&nbsp;
@@ -28,7 +28,434 @@ In [60 nonlinear shear problems](#nonlinear-interface-equilibrium), fixed relaxa
   <a href="docs/FIGURES.md">All figures</a>
 </p>
 
-The [figure book](docs/FigureBook.pdf?raw=1) contains 141 plates linked to their calculations.
+The [figure book](docs/FigureBook.pdf?raw=1) contains 142 plates linked to their calculations.
+
+## Nonlinear interface equilibrium
+
+Two unit squares carry a line load on their common edge. A fitted map predicts the displacement field in the nonlinear left patch. Its nodal reaction drives the linear FE solve on the right. The [antiplane shear experiment](References/Interfaces/Coupling/Shear.md) uses 12 fits at five loads each. The meshes differ across the interface in 40 of the 60 cases.
+
+<p align="center">
+  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=1" title="Open vector plate 1">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/fields-mobile.svg">
+      <img src="References/Interfaces/Coupling/figures/fields.svg" width="1080" alt="Antiplane shear on two meshes. Displacement and absolute nodal error on the two FE meshes. Only the first two panels share a scale.">
+    </picture>
+  </a>
+</p>
+
+**A coupled field.** Model 9, load 4. The left material has a cubic stress contribution. The first two panels have a common displacement scale. Panel (c) shows interpolated absolute nodal error relative to the FE solution. [Data and fit](References/Interfaces/Coupling/Shear.md#fit-and-loads)
+
+Let $P$ interpolate the right trace $v$ onto the left mesh. Virtual work transfers nodal forces by $P^\top$. With outward reactions $t_L,t_R$ and nodal load $b$, the two balances in nodal coordinates are
+
+```math
+\begin{aligned}
+R_h(v)&=P^\top t_L(Pv)+t_R(v)-b,\\[6pt]
+M_h(v)&=P^\top \widehat t_L(Pv)+t_R(v)-b .
+\end{aligned}
+```
+
+Only the reaction from the predicted field carries a hat. In [reference energy coordinates](References/Interfaces/Coupling/Shear.md#traces-work-and-norms), write $x$ for the trace, $R,M$ for the two residuals and $C$ for the exterior compliance. The full Dirichlet–Neumann update is $x-CM(x)$. Reducing the step length can hide a force imbalance, so the stopping test uses the learned force residual directly.
+
+### Convergence and physical error
+
+With a quarter step from zero all 60 learned iterations enter a verified neighborhood and converge to a root of the learned equation. The residual tolerance is $10^{-8}$ times the load norm. Aitken and IQN-ILS reach this tolerance in fewer steps. All three methods miss the 1% trace target in the **same six cases**.
+
+<p align="center">
+  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=2" title="Open vector plate 2">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/history-mobile.svg">
+      <img src="References/Interfaces/Coupling/figures/history.svg" width="1080" alt="Stopping on the learned residual. Increments, residuals and trace errors in one run. Meeting the proxy tolerance leaves a physical defect.">
+    </picture>
+  </a>
+</p>
+
+**Model 1, load 3.** The increment and displacement error are relative to the FE trace norm. Both force residuals are relative to the applied load. The physical residual remains near 1.946% and the trace error near 1.855%. [Iteration histories](References/Interfaces/Coupling/Shear.md#iteration-and-stopping)
+
+Let $R(z)=0$ be the FE balance, $M$ the learned balance and $\eta=\lVert M(z)\rVert$. If the following growth bounds hold on the region of interest,
+
+```math
+\begin{aligned}
+m\lVert x-z\rVert
+&\le \lVert M(x)-M(z)\rVert\\[4pt]
+&\le L\lVert x-z\rVert,
+\end{aligned}
+```
+
+then every return there with $\lVert M(x)\rVert\le\tau$ satisfies, for $0<m\le L$,
+
+```math
+\frac{\max(\eta-\tau,0)}{L}
+\le\lVert x-z\rVert\le\frac{\eta+\tau}{m}.
+```
+
+If $\eta>L\varepsilon+\tau$ and the target ball of radius $\varepsilon$ is covered, **no trace meets both tolerances**. Further acceleration of the same equation cannot change this conclusion. If $\eta+\tau\le m\varepsilon$, every qualifying return in the region meets the trace tolerance. The [interval checks](References/Interfaces/Coupling/data/confirmed.csv) give six exclusions and 54 local guarantees.
+
+[Proofs and sharp examples](References/Interfaces/Coupling/Bounds.md) · [Failure modes and safeguards](References/Interfaces/Coupling/Diagnostics.md) · [Comparison with earlier estimates](References/Interfaces/Coupling/Reading.md)
+
+<details>
+<summary>Prediction error, relaxation and entry into the local convergence region</summary>
+
+<p align="center">
+  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=3" title="Open vector plate 3">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/prediction-mobile.svg">
+      <img src="References/Interfaces/Coupling/figures/prediction.svg" width="1080" alt="Field and interface errors. The force error at the FE solution and the shift of the learned trace have different denominators.">
+    </picture>
+  </a>
+</p>
+
+**[Field and interface errors](References/Interfaces/Coupling/README.md).** The force error at the FE solution and the shift of the learned trace have different denominators.
+
+<p align="center">
+  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=5" title="Open vector plate 5">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/rates-mobile.svg">
+      <img src="References/Interfaces/Coupling/figures/rates.svg" width="1080" alt="Cost of reaching a proxy root. Iterations to the learned tolerance and the spectral radius of the undamped map at its root.">
+    </picture>
+  </a>
+</p>
+
+**[Cost of reaching a proxy root](References/Interfaces/Coupling/Shear.md).** Iterations to the learned tolerance and the spectral radius of the undamped map at its root.
+
+<p align="center">
+  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=6" title="Open vector plate 6">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/relaxation-mobile.svg">
+      <img src="References/Interfaces/Coupling/figures/relaxation.svg" width="1080" alt="Effect of the relaxation factor. Local stability ends where a multiplier reaches the unit circle. Load cases are ordered as in the study.">
+    </picture>
+  </a>
+</p>
+
+**[Effect of the relaxation factor](References/Interfaces/Coupling/Shear.md).** Local stability ends where a multiplier reaches the unit circle. Load cases are ordered as in the study.
+
+<p align="center">
+  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=7" title="Open vector plate 7">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/basin-mobile.svg">
+      <img src="References/Interfaces/Coupling/figures/basin.svg" width="1080" alt="Local stability and entry from zero. Only the first trajectory enters the certified ball. The second hits the guard after 51 updates.">
+    </picture>
+  </a>
+</p>
+
+**[Local stability and entry from zero](References/Interfaces/Coupling/Shear.md).** Only the first trajectory enters the certified ball. The second hits the guard after 51 updates.
+
+The raw iteration reaches the guard in 53 cases and the 120-step limit in seven. Increasing the budget to 2,500 for those seven yields six stops and one further guard event. Two trajectories reach the guard despite local attraction of the learned root. [Enclosed events](References/Interfaces/Coupling/Shear.md#local-stability-and-entry)
+
+</details>
+
+### Comparing two interface models
+
+Measure displacement from the common FE solution. The two maps below predict one complete exchange. Both have slope magnitude 0.5.
+
+```math
+\begin{aligned}
+T_A(x)&=0.030-0.5x,\\[5pt]
+T_B(x)&=0.015+0.5x .
+\end{aligned}
+```
+
+<p align="center">
+  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=27" title="Open vector plate 27">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/comparison-mobile.svg">
+      <img src="References/Interfaces/Coupling/figures/comparison.svg" width="1080" alt="Model B halves the intercept but moves the intersection with the identity from 0.02 to 0.03. Iterates from zero converge to these two distinct fixed points.">
+    </picture>
+  </a>
+</p>
+
+**A smaller offset can give a larger equilibrium error.** In this [scalar example](References/Interfaces/ForceLoop.lean#L29789), B halves the response at zero. Its positive feedback increases the final error from 0.020 to 0.030. The intersections in (a) are the limits in (b). [Exact iterates](References/Interfaces/Coupling/data/comparison.csv) · [Calculation](References/Interfaces/Coupling/comparison.py)
+
+For two independent displacement maps let $A,B$ be their offset norms and $p,q<1$ their Lipschitz bounds on a common ball of radius $r$. Assume $A\le(1-p)r$ and $B\le(1-q)r$. Let $u,v\ge0$ bound the unrelaxed displacement residuals. In a nontrivial real Hilbert space, **every** accepted B return has smaller error than **every** accepted A return across the admissible maps in the ball exactly when
+
+```math
+(1+p)(B+v)<(1-q)(A-u).
+```
+
+Equality permits a tie. Setting $u=v=0$ compares exact equilibria. For a displacement target $\varepsilon<r$, model B can spend at most $(1-q)\varepsilon-B$ on its stopping residual for a uniform guarantee. A negative budget rules out that guarantee. [Sharp bounds and assumptions](References/Interfaces/Coupling/Comparison.md) · [Lean comparison](References/Interfaces/ForceLoop.lean#L29709) · [Lean budget](References/Interfaces/ForceLoop.lean#L29762)
+
+### Critical fraction of a learned reaction
+
+Scale the discrepancy between the two reactions while fixing both laws. For $0\le a\le1$, solve
+
+```math
+(1-a)R(x_a)+aM(x_a)=0.
+```
+
+For a fixed injective linear response $B$, suppose the endpoint iterations $I-BR$ and $I-BM$ have Lipschitz bounds $k,g<1$. In a real Hilbert space of dimension at least two the distance from $x_0$ is nondecreasing for **every** such pair of global contractions exactly when
+
+```math
+k^2+\max(k,g)^2\le1.
+```
+
+For an affine first map the exact criterion becomes $k^2+g^2\le1$. The sufficient estimates also hold on invariant closed convex regions. The [proof](References/Interfaces/Coupling/Path.md) uses two increments of the equilibrium path. Outside these uniform conditions individual paths may still be ordered.
+
+<p align="center">
+  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=4" title="Open vector plate 4">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/path-mobile.svg">
+      <img src="References/Interfaces/Coupling/figures/path.svg" width="1080" alt="Six crossings of a displacement target. The target is 1%. Force errors at the reference trace and displacement errors are in percent.">
+    </picture>
+  </a>
+</p>
+
+**Crossings of the 1% target.** Each curve follows one fixed reaction discrepancy. In model 1, load 3 the critical fraction lies between 0.5417390381 and 0.5417390384. The corresponding assembled force error at the physical trace is about 1.04223% of the load. The fitted map stays fixed as its reaction replaces the FE reaction. [All six intervals and the effect of finite tolerance](References/Interfaces/Coupling/Path.md#continuous-paths-for-the-fitted-shear-models)
+
+<details>
+<summary>Direction, nonmonotone paths and optimal tests from limited information</summary>
+
+<p align="center">
+  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=23" title="Open vector plate 23">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/limits-mobile.svg">
+      <img src="References/Interfaces/Coupling/figures/limits.svg" width="1080" alt="Directional and uniform force limits. A soft mode and a stiff mode set distinct exact thresholds. Feedback separates three uniform tolerances.">
+    </picture>
+  </a>
+</p>
+
+**[Directional and uniform force limits](References/Interfaces/Coupling/Bounds.md).** A soft mode and a stiff mode set distinct exact thresholds. Feedback separates three uniform tolerances.
+
+<p align="center">
+  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=22" title="Open vector plate 22">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/ordering-mobile.svg">
+      <img src="References/Interfaces/Coupling/figures/ordering.svg" width="1080" alt="Order of roots under a force perturbation. For a piecewise affine contraction the trace can meet the target again after a first crossing.">
+    </picture>
+  </a>
+</p>
+
+**[Order of roots under a force perturbation](References/Interfaces/Coupling/Path.md).** For a piecewise affine contraction the trace can meet the target again after a first crossing.
+
+<p align="center">
+  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=21" title="Open vector plate 21">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/observations-mobile.svg">
+      <img src="References/Interfaces/Coupling/figures/observations.svg" width="1080" alt="Choosing the second reaction to measure. The first reading can change which reaction to request next. The relative reduction is in percent.">
+    </picture>
+  </a>
+</p>
+
+**[Choosing the second reaction to measure](References/Interfaces/Coupling/Bounds.md).** The first reading can change which reaction to request next. The relative reduction is in percent.
+
+<p align="center">
+  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=25" title="Open vector plate 25">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/grid-mobile.svg">
+      <img src="References/Interfaces/Coupling/figures/grid.svg" width="1080" alt="Optimal scalar test locations. Four tests on each interval and the largest excess allowance for up to 32 tests. Both ordinates are in percent.">
+    </picture>
+  </a>
+</p>
+
+**[Optimal scalar test locations](References/Interfaces/Coupling/Bounds.md).** Four tests on each interval and the largest excess allowance for up to 32 tests. Both ordinates are in percent.
+
+</details>
+
+### A physical correction
+
+For the shear benchmark, assemble the full FE residual $H$ on the predicted field $u$ in reference energy coordinates. One linear reference solve updates both the trace and the interior. Reassemble the residual on the corrected field to check the result.
+
+```math
+\begin{gathered}
+\text{Predicted field } u\\[3pt]
+\downarrow\ \text{FE residual and reference solve}\\[3pt]
+u(t)=u-tH(u)\\[3pt]
+\downarrow\ \text{Residual check at trace }x(t)\\[3pt]
+\lVert H(u(t))\rVert\le\frac{e}{1+e}\lVert x(t)\rVert
+\end{gathered}
+```
+
+For a nonzero reference trace the [last inequality](References/Interfaces/Coupling/Correction.md#a-single-full-field-correction) bounds the relative errors of both trace and field by $e$. A common step gives a 1% bound for all 180 checked returns. The optimum for the **common bound at the stored root estimates** lies between 0.828518075 and 0.828518076.
+
+<p align="center">
+  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=11" title="Open vector plate 11">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/correction-mobile.svg">
+      <img src="References/Interfaces/Coupling/figures/correction.svg" width="1080" alt="Accuracy after one physical update. Both steps pass the 1% test. A smaller worst bound need not minimize the measured trace error.">
+    </picture>
+  </a>
+</p>
+
+**One update from the IQN-ILS returns.** At step 0.8285 the largest observed field error is 0.37689%, compared with 0.56456% at step 1. The unit step gives the smaller maximum trace error. [Bound, optimizer and measured errors](References/Interfaces/Coupling/Correction.md)
+
+<details>
+<summary>Reactions from predicted fields and the two loads that fix the common step</summary>
+
+<p align="center">
+  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=8" title="Open vector plate 8">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/transfer-mobile.svg">
+      <img src="References/Interfaces/Coupling/figures/transfer.svg" width="1080" alt="Harmonic tests and field accuracy. Changing the test space brings 60 traces within 1%. Only 51 reconstructed fields meet the same target.">
+    </picture>
+  </a>
+</p>
+
+**[Harmonic tests and field accuracy](References/Interfaces/Coupling/Correction.md).** Changing the test space brings 60 traces within 1%. Only 51 reconstructed fields meet the same target.
+
+<p align="center">
+  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=9" title="Open vector plate 9">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/tangent-mobile.svg">
+      <img src="References/Interfaces/Coupling/figures/tangent.svg" width="1080" alt="Eliminating the interior residual. Tangent elimination and reassembly are compared at fixed trace, load, material and network weights.">
+    </picture>
+  </a>
+</p>
+
+**[Eliminating the interior residual](References/Interfaces/Coupling/Correction.md).** Tangent elimination and reassembly are compared at fixed trace, load, material and network weights.
+
+<p align="center">
+  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=10" title="Open vector plate 10">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/common-mobile.svg">
+      <img src="References/Interfaces/Coupling/figures/common.svg" width="1080" alt="A common correction for sixty cases. Two loads determine the minimum of the largest residual bound. Vertical scales are in percent.">
+    </picture>
+  </a>
+</p>
+
+**[A common correction for sixty cases](References/Interfaces/Coupling/Correction.md).** Two loads determine the minimum of the largest residual bound. Vertical scales are in percent.
+
+</details>
+
+For repeated updates, measure $v$ at a fresh trace $y$ with $\lVert v-BR(y)\rVert\le\delta\lVert v\rVert$. Set $G=I-BM$ and use
+
+```math
+\begin{aligned}
+x_1&=y-v,\\[5pt]
+x_{j+1}&=x_1+G(x_j)-G(y).
+\end{aligned}
+```
+
+Let $k$ bound the radial contraction of the physical update about its root and $g$ the Lipschitz constant of $G$. With $0\le k,g,\delta<1$, convergence for **every restart schedule**, uniformly over the [stated class](References/Interfaces/Coupling/Restart.md), holds exactly when
+
+```math
+\frac{k+\delta}{1-\delta}+2g<1.
+```
+
+The criterion concerns variable numbers of learned updates between measurements. A fixed restart length has its own sharp bound.
+
+<details>
+<summary>Accuracy budgets, FE evaluations and elapsed time</summary>
+
+<p align="center">
+  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=24" title="Open vector plate 24">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/policy-mobile.svg">
+      <img src="References/Interfaces/Coupling/figures/policy.svg" width="1080" alt="Refresh length and the error budget. The two growth bounds leave an undecided interval. The safe and exclusion tests use different constants.">
+    </picture>
+  </a>
+</p>
+
+**[Refresh length and the error budget](References/Interfaces/Coupling/Restart.md).** The two growth bounds leave an undecided interval. The safe and exclusion tests use different constants.
+
+<p align="center">
+  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=12" title="Open vector plate 12">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/refresh-mobile.svg">
+      <img src="References/Interfaces/Coupling/figures/refresh.svg" width="1080" alt="Restarts from measured reactions. The residual includes all free coordinates. One and four steps use the same relative reaction test.">
+    </picture>
+  </a>
+</p>
+
+**[Restarts from measured reactions](References/Interfaces/Coupling/Restart.md).** The residual includes all free coordinates. One and four steps use the same relative reaction test.
+
+<p align="center">
+  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=13" title="Open vector plate 13">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/work-mobile.svg">
+      <img src="References/Interfaces/Coupling/figures/work.svg" width="1080" alt="Assembly counts for sixty cases. Each integer counts all residual assemblies. Hatching identifies updates of the interior field.">
+    </picture>
+  </a>
+</p>
+
+**[Assembly counts for sixty cases](References/Interfaces/Coupling/Restart.md).** Each integer counts all residual assemblies. Hatching identifies updates of the interior field.
+
+<p align="center">
+  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=14" title="Open vector plate 14">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/timing-mobile.svg">
+      <img src="References/Interfaces/Coupling/figures/timing.svg" width="1080" alt="Batch times for corrected solvers. Seconds per batch of 60 cases. The markers give medians and the bars the range of eleven runs.">
+    </picture>
+  </a>
+</p>
+
+**[Batch times for corrected solvers](References/Interfaces/Coupling/Restart.md).** Seconds per batch of 60 cases. The markers give medians and the bars the range of eleven runs.
+
+</details>
+
+<details>
+<summary>A fitted nonlinear bar, stability of the learned root and secant histories</summary>
+
+For three elements in series the [bar model](References/Interfaces/Coupling/Bar.md) admits exact formulas for the fitted root, derivative and limiting states. In 17 of 40 tests the half step, Aitken and IQN-ILS meet the learned stopping tolerance and miss the physical target. A separate construction fits every training sample while allowing a prescribed error in a force obtained by differentiating through the learned extension.
+
+<p align="center">
+  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=15" title="Open vector plate 15">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/calibration-mobile.svg">
+      <img src="References/Interfaces/Coupling/figures/calibration.svg" width="1080" alt="Bias in a fitted interior displacement. The two fits interpolate different training pairs. Force and displacement errors are in percent.">
+    </picture>
+  </a>
+</p>
+
+**[Bias in a fitted interior displacement](References/Interfaces/Coupling/Bar.md).** The two fits interpolate different training pairs. Force and displacement errors are in percent.
+
+<p align="center">
+  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=16" title="Open vector plate 16">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/barcost-mobile.svg">
+      <img src="References/Interfaces/Coupling/figures/barcost.svg" width="1080" alt="Iterations and reaction evaluations. Crosses indicate the 80-step limit. Physical reaction counts exclude evaluations of the fitted map.">
+    </picture>
+  </a>
+</p>
+
+**[Iterations and reaction evaluations](References/Interfaces/Coupling/Bar.md).** Crosses indicate the 80-step limit. Physical reaction counts exclude evaluations of the fitted map.
+
+<p align="center">
+  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=17" title="Open vector plate 17">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/cycle-mobile.svg">
+      <img src="References/Interfaces/Coupling/figures/cycle.svg" width="1080" alt="A two-cycle and its onset. The two branches separate when the scaled tangent passes two. At equality the decay is algebraic.">
+    </picture>
+  </a>
+</p>
+
+**[A two-cycle and its onset](References/Interfaces/Coupling/Bar.md).** The two branches separate when the scaled tangent passes two. At equality the decay is algebraic.
+
+<p align="center">
+  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=18" title="Open vector plate 18">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/sensitivity-mobile.svg">
+      <img src="References/Interfaces/Coupling/figures/sensitivity.svg" width="1080" alt="Sensitivity to a fitted coefficient. The two input coefficients differ by three binary64 spacings. The separation refers to exact real iteration.">
+    </picture>
+  </a>
+</p>
+
+**[Sensitivity to a fitted coefficient](References/Interfaces/Coupling/Bar.md).** The two input coefficients differ by three binary64 spacings. The separation refers to exact real iteration.
+
+<p align="center">
+  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=19" title="Open vector plate 19">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/memory-mobile.svg">
+      <img src="References/Interfaces/Coupling/figures/memory.svg" width="1080" alt="Effect of the secant history. A retained anchor can produce a two-cycle. The right panel varies the law with the iteration budget.">
+    </picture>
+  </a>
+</p>
+
+**[Effect of the secant history](References/Interfaces/Coupling/Bar.md).** A retained anchor can produce a two-cycle. The right panel varies the law with the iteration budget.
+
+<p align="center">
+  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=20" title="Open vector plate 20">
+    <picture>
+      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/training-mobile.svg">
+      <img src="References/Interfaces/Coupling/figures/training.svg" width="1080" alt="Value error and derivative error. The two force evaluations use the same interpolant with a localized perturbation between training points.">
+    </picture>
+  </a>
+</p>
+
+**[Value error and derivative error](References/Interfaces/Coupling/Bar.md).** The two force evaluations use the same interpolant with a localized perturbation between training points.
+
+</details>
+
+[Study and proof guide](References/Interfaces/Coupling/README.md) · [Source passages](References/Interfaces/Coupling/Sources.md) · [Vector plates](References/Interfaces/Coupling/figures/coupling.pdf) · [Reproduction and checks](References/Interfaces/Coupling/Data.md)
+
+## Classical methods and interface estimates
 
 | Problem | Result |
 |---|---|
@@ -1659,378 +2086,6 @@ The squared energy error of a reconstruction $y$ is $(y-A^{-1}f)^\top A(y-A^{-1}
 
 [Derivation and example](Supplements/Probes/Adaptive.md) · [Source comparisons](Supplements/Probes/Sources.md) · [Limits on priority claims](Supplements/Probes/Sources.md#source-status-and-priority)
 
-## Nonlinear interface equilibrium
-
-In the [antiplane shear experiment](References/Interfaces/Coupling/Shear.md), one finite element subdomain is replaced by a fitted displacement map. Its field determines the nodal reaction. The neighboring FE subdomain supplies the displacement response. The meshes share a trace through interpolation and transfer force by the transpose. We test 12 fits at five loads each, including 40 cases with nonmatching meshes.
-
-<p align="center">
-  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=1" title="Open vector plate 1">
-    <picture>
-      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/fields-mobile.svg">
-      <img src="References/Interfaces/Coupling/figures/fields.svg" width="1080" alt="Antiplane shear on two meshes. Displacement and absolute nodal error on the two FE meshes. Only the first two panels share a scale.">
-    </picture>
-  </a>
-</p>
-
-**A coupled field.** Model 9, load 4. The left material has a cubic stress contribution. The first two panels have a common displacement scale. Panel (c) shows interpolated absolute nodal error relative to the FE solution. [Data and fit](References/Interfaces/Coupling/Shear.md#fit-and-loads)
-
-### Convergence and physical error
-
-With a quarter step from zero all 60 learned iterations enter a verified neighborhood and converge to a root of the learned equation. The residual tolerance is $10^{-8}$ times the load norm. Aitken and IQN-ILS reach this tolerance in fewer steps. All three methods miss the 1% trace target in the **same six cases**.
-
-<p align="center">
-  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=2" title="Open vector plate 2">
-    <picture>
-      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/history-mobile.svg">
-      <img src="References/Interfaces/Coupling/figures/history.svg" width="1080" alt="Stopping on the learned residual. Increments, residuals and trace errors in one run. Meeting the proxy tolerance leaves a physical defect.">
-    </picture>
-  </a>
-</p>
-
-**Model 1, load 3.** The increment and displacement error are relative to the FE trace norm. Both force residuals are relative to the applied load. The physical residual remains near 1.946% and the trace error near 1.855%. [Iteration histories](References/Interfaces/Coupling/Shear.md#iteration-and-stopping)
-
-Let $R(z)=0$ be the FE balance, $M$ the learned balance and $\eta=\lVert M(z)\rVert$. If the following growth bounds hold on the region of interest,
-
-```math
-\begin{aligned}
-m\lVert x-z\rVert
-&\le \lVert M(x)-M(z)\rVert\\[4pt]
-&\le L\lVert x-z\rVert,
-\end{aligned}
-```
-
-then every return there with $\lVert M(x)\rVert\le\tau$ satisfies, for $0<m\le L$,
-
-```math
-\frac{\max(\eta-\tau,0)}{L}
-\le\lVert x-z\rVert\le\frac{\eta+\tau}{m}.
-```
-
-If $\eta>L\varepsilon+\tau$ and the target ball of radius $\varepsilon$ is covered, **no trace meets both tolerances**. Further acceleration of the same equation cannot change this conclusion. If $\eta+\tau\le m\varepsilon$, every qualifying return in the region meets the trace tolerance. The [interval checks](References/Interfaces/Coupling/data/confirmed.csv) give six exclusions and 54 local guarantees.
-
-[Proofs and sharp examples](References/Interfaces/Coupling/Bounds.md) · [Failure modes and safeguards](References/Interfaces/Coupling/Diagnostics.md) · [Comparison with earlier estimates](References/Interfaces/Coupling/Reading.md)
-
-<details>
-<summary>Prediction error, relaxation and entry into the local convergence region</summary>
-
-<p align="center">
-  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=3" title="Open vector plate 3">
-    <picture>
-      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/prediction-mobile.svg">
-      <img src="References/Interfaces/Coupling/figures/prediction.svg" width="1080" alt="Field and interface errors. The force error at the FE solution and the shift of the learned trace have different denominators.">
-    </picture>
-  </a>
-</p>
-
-**[Field and interface errors](References/Interfaces/Coupling/README.md).** The force error at the FE solution and the shift of the learned trace have different denominators.
-
-<p align="center">
-  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=5" title="Open vector plate 5">
-    <picture>
-      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/rates-mobile.svg">
-      <img src="References/Interfaces/Coupling/figures/rates.svg" width="1080" alt="Cost of reaching a proxy root. Iterations to the learned tolerance and the spectral radius of the undamped map at its root.">
-    </picture>
-  </a>
-</p>
-
-**[Cost of reaching a proxy root](References/Interfaces/Coupling/Shear.md).** Iterations to the learned tolerance and the spectral radius of the undamped map at its root.
-
-<p align="center">
-  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=6" title="Open vector plate 6">
-    <picture>
-      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/relaxation-mobile.svg">
-      <img src="References/Interfaces/Coupling/figures/relaxation.svg" width="1080" alt="Effect of the relaxation factor. Local stability ends where a multiplier reaches the unit circle. Load cases are ordered as in the study.">
-    </picture>
-  </a>
-</p>
-
-**[Effect of the relaxation factor](References/Interfaces/Coupling/Shear.md).** Local stability ends where a multiplier reaches the unit circle. Load cases are ordered as in the study.
-
-<p align="center">
-  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=7" title="Open vector plate 7">
-    <picture>
-      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/basin-mobile.svg">
-      <img src="References/Interfaces/Coupling/figures/basin.svg" width="1080" alt="Local stability and entry from zero. Only the first trajectory enters the certified ball. The second hits the guard after 51 updates.">
-    </picture>
-  </a>
-</p>
-
-**[Local stability and entry from zero](References/Interfaces/Coupling/Shear.md).** Only the first trajectory enters the certified ball. The second hits the guard after 51 updates.
-
-The raw iteration reaches the guard in 53 cases and the 120-step limit in seven. Increasing the budget to 2,500 for those seven yields six stops and one further guard event. Two trajectories reach the guard despite local attraction of the learned root. [Enclosed events](References/Interfaces/Coupling/Shear.md#local-stability-and-entry)
-
-</details>
-
-### Critical fraction of a learned reaction
-
-Scale the discrepancy between the two reactions while fixing both laws. For $0\le a\le1$, solve
-
-```math
-(1-a)R(x_a)+aM(x_a)=0.
-```
-
-For a fixed injective linear response $B$, suppose the endpoint iterations $I-BR$ and $I-BM$ have Lipschitz bounds $k,g<1$. In a real Hilbert space of dimension at least two the distance from $x_0$ is nondecreasing for **every** such pair of global contractions exactly when
-
-```math
-k^2+\max(k,g)^2\le1.
-```
-
-For an affine first map the exact criterion becomes $k^2+g^2\le1$. The sufficient estimates also hold on invariant closed convex regions. The [proof](References/Interfaces/Coupling/Path.md) uses two increments of the equilibrium path. Outside these uniform conditions individual paths may still be ordered.
-
-<p align="center">
-  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=4" title="Open vector plate 4">
-    <picture>
-      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/path-mobile.svg">
-      <img src="References/Interfaces/Coupling/figures/path.svg" width="1080" alt="Six crossings of a displacement target. The target is 1%. Force errors at the reference trace and displacement errors are in percent.">
-    </picture>
-  </a>
-</p>
-
-**Crossings of the 1% target.** Each curve follows one fixed reaction discrepancy. In model 1, load 3 the critical fraction lies between 0.5417390381 and 0.5417390384. The corresponding assembled force error at the physical trace is about 1.04223% of the load. The fitted map stays fixed as its reaction replaces the FE reaction. [All six intervals and the effect of finite tolerance](References/Interfaces/Coupling/Path.md#continuous-paths-for-the-fitted-shear-models)
-
-<details>
-<summary>Direction, nonmonotone paths and optimal tests from limited information</summary>
-
-<p align="center">
-  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=23" title="Open vector plate 23">
-    <picture>
-      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/limits-mobile.svg">
-      <img src="References/Interfaces/Coupling/figures/limits.svg" width="1080" alt="Directional and uniform force limits. A soft mode and a stiff mode set distinct exact thresholds. Feedback separates three uniform tolerances.">
-    </picture>
-  </a>
-</p>
-
-**[Directional and uniform force limits](References/Interfaces/Coupling/Bounds.md).** A soft mode and a stiff mode set distinct exact thresholds. Feedback separates three uniform tolerances.
-
-<p align="center">
-  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=22" title="Open vector plate 22">
-    <picture>
-      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/ordering-mobile.svg">
-      <img src="References/Interfaces/Coupling/figures/ordering.svg" width="1080" alt="Order of roots under a force perturbation. For a piecewise affine contraction the trace can meet the target again after a first crossing.">
-    </picture>
-  </a>
-</p>
-
-**[Order of roots under a force perturbation](References/Interfaces/Coupling/Path.md).** For a piecewise affine contraction the trace can meet the target again after a first crossing.
-
-<p align="center">
-  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=21" title="Open vector plate 21">
-    <picture>
-      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/observations-mobile.svg">
-      <img src="References/Interfaces/Coupling/figures/observations.svg" width="1080" alt="Choosing the second reaction to measure. The first reading can change which reaction to request next. The relative reduction is in percent.">
-    </picture>
-  </a>
-</p>
-
-**[Choosing the second reaction to measure](References/Interfaces/Coupling/Bounds.md).** The first reading can change which reaction to request next. The relative reduction is in percent.
-
-<p align="center">
-  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=25" title="Open vector plate 25">
-    <picture>
-      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/grid-mobile.svg">
-      <img src="References/Interfaces/Coupling/figures/grid.svg" width="1080" alt="Optimal scalar test locations. Four tests on each interval and the largest excess allowance for up to 32 tests. Both ordinates are in percent.">
-    </picture>
-  </a>
-</p>
-
-**[Optimal scalar test locations](References/Interfaces/Coupling/Bounds.md).** Four tests on each interval and the largest excess allowance for up to 32 tests. Both ordinates are in percent.
-
-</details>
-
-### A physical correction
-
-One evaluation of the physical residual on the predicted field and one linear reference solve suffice for a 1% bound on both trace and field in all 180 checked returns. The same step works for all 60 cases. The optimum for the **common bound at the stored root estimates** lies between 0.828518075 and 0.828518076.
-
-<p align="center">
-  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=11" title="Open vector plate 11">
-    <picture>
-      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/correction-mobile.svg">
-      <img src="References/Interfaces/Coupling/figures/correction.svg" width="1080" alt="Accuracy after one physical update. Both steps pass the 1% test. A smaller worst bound need not minimize the measured trace error.">
-    </picture>
-  </a>
-</p>
-
-**One update from the IQN-ILS returns.** At step 0.8285 the largest observed field error is 0.37689%, compared with 0.56456% at step 1. The unit step gives the smaller maximum trace error. [Bound, optimizer and measured errors](References/Interfaces/Coupling/Correction.md)
-
-<details>
-<summary>Reactions from predicted fields and the two loads that fix the common step</summary>
-
-<p align="center">
-  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=8" title="Open vector plate 8">
-    <picture>
-      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/transfer-mobile.svg">
-      <img src="References/Interfaces/Coupling/figures/transfer.svg" width="1080" alt="Harmonic tests and field accuracy. Changing the test space brings 60 traces within 1%. Only 51 reconstructed fields meet the same target.">
-    </picture>
-  </a>
-</p>
-
-**[Harmonic tests and field accuracy](References/Interfaces/Coupling/Correction.md).** Changing the test space brings 60 traces within 1%. Only 51 reconstructed fields meet the same target.
-
-<p align="center">
-  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=9" title="Open vector plate 9">
-    <picture>
-      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/tangent-mobile.svg">
-      <img src="References/Interfaces/Coupling/figures/tangent.svg" width="1080" alt="Eliminating the interior residual. Tangent elimination and reassembly are compared at fixed trace, load, material and network weights.">
-    </picture>
-  </a>
-</p>
-
-**[Eliminating the interior residual](References/Interfaces/Coupling/Correction.md).** Tangent elimination and reassembly are compared at fixed trace, load, material and network weights.
-
-<p align="center">
-  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=10" title="Open vector plate 10">
-    <picture>
-      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/common-mobile.svg">
-      <img src="References/Interfaces/Coupling/figures/common.svg" width="1080" alt="A common correction for sixty cases. Two loads determine the minimum of the largest residual bound. Vertical scales are in percent.">
-    </picture>
-  </a>
-</p>
-
-**[A common correction for sixty cases](References/Interfaces/Coupling/Correction.md).** Two loads determine the minimum of the largest residual bound. Vertical scales are in percent.
-
-</details>
-
-For repeated updates, measure $v$ at a fresh trace $y$ with $\lVert v-BR(y)\rVert\le\delta\lVert v\rVert$. Set $G=I-BM$ and use
-
-```math
-\begin{aligned}
-x_1&=y-v,\\[5pt]
-x_{j+1}&=x_1+G(x_j)-G(y).
-\end{aligned}
-```
-
-Let $k$ bound the radial contraction of the physical update about its root and $g$ the Lipschitz constant of $G$. With $0\le k,g,\delta<1$, convergence for **every restart schedule**, uniformly over the [stated class](References/Interfaces/Coupling/Restart.md), holds exactly when
-
-```math
-\frac{k+\delta}{1-\delta}+2g<1.
-```
-
-The criterion concerns variable numbers of learned updates between measurements. A fixed restart length has its own sharp bound.
-
-<details>
-<summary>Accuracy budgets, FE evaluations and elapsed time</summary>
-
-<p align="center">
-  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=24" title="Open vector plate 24">
-    <picture>
-      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/policy-mobile.svg">
-      <img src="References/Interfaces/Coupling/figures/policy.svg" width="1080" alt="Refresh length and the error budget. The two growth bounds leave an undecided interval. The safe and exclusion tests use different constants.">
-    </picture>
-  </a>
-</p>
-
-**[Refresh length and the error budget](References/Interfaces/Coupling/Restart.md).** The two growth bounds leave an undecided interval. The safe and exclusion tests use different constants.
-
-<p align="center">
-  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=12" title="Open vector plate 12">
-    <picture>
-      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/refresh-mobile.svg">
-      <img src="References/Interfaces/Coupling/figures/refresh.svg" width="1080" alt="Restarts from measured reactions. The residual includes all free coordinates. One and four steps use the same relative reaction test.">
-    </picture>
-  </a>
-</p>
-
-**[Restarts from measured reactions](References/Interfaces/Coupling/Restart.md).** The residual includes all free coordinates. One and four steps use the same relative reaction test.
-
-<p align="center">
-  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=13" title="Open vector plate 13">
-    <picture>
-      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/work-mobile.svg">
-      <img src="References/Interfaces/Coupling/figures/work.svg" width="1080" alt="Assembly counts for sixty cases. Each integer counts all residual assemblies. Hatching identifies updates of the interior field.">
-    </picture>
-  </a>
-</p>
-
-**[Assembly counts for sixty cases](References/Interfaces/Coupling/Restart.md).** Each integer counts all residual assemblies. Hatching identifies updates of the interior field.
-
-<p align="center">
-  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=14" title="Open vector plate 14">
-    <picture>
-      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/timing-mobile.svg">
-      <img src="References/Interfaces/Coupling/figures/timing.svg" width="1080" alt="Batch times for corrected solvers. Seconds per batch of 60 cases. The markers give medians and the bars the range of eleven runs.">
-    </picture>
-  </a>
-</p>
-
-**[Batch times for corrected solvers](References/Interfaces/Coupling/Restart.md).** Seconds per batch of 60 cases. The markers give medians and the bars the range of eleven runs.
-
-</details>
-
-<details>
-<summary>A fitted nonlinear bar, stability of the learned root and secant histories</summary>
-
-For three elements in series the [bar model](References/Interfaces/Coupling/Bar.md) admits exact formulas for the fitted root, derivative and limiting states. In 17 of 40 tests the half step, Aitken and IQN-ILS meet the learned stopping tolerance and miss the physical target. A separate construction fits every training sample while allowing a prescribed error in a force obtained by differentiating through the learned extension.
-
-<p align="center">
-  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=15" title="Open vector plate 15">
-    <picture>
-      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/calibration-mobile.svg">
-      <img src="References/Interfaces/Coupling/figures/calibration.svg" width="1080" alt="Bias in a fitted interior displacement. The two fits interpolate different training pairs. Force and displacement errors are in percent.">
-    </picture>
-  </a>
-</p>
-
-**[Bias in a fitted interior displacement](References/Interfaces/Coupling/Bar.md).** The two fits interpolate different training pairs. Force and displacement errors are in percent.
-
-<p align="center">
-  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=16" title="Open vector plate 16">
-    <picture>
-      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/barcost-mobile.svg">
-      <img src="References/Interfaces/Coupling/figures/barcost.svg" width="1080" alt="Iterations and reaction evaluations. Crosses indicate the 80-step limit. Physical reaction counts exclude evaluations of the fitted map.">
-    </picture>
-  </a>
-</p>
-
-**[Iterations and reaction evaluations](References/Interfaces/Coupling/Bar.md).** Crosses indicate the 80-step limit. Physical reaction counts exclude evaluations of the fitted map.
-
-<p align="center">
-  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=17" title="Open vector plate 17">
-    <picture>
-      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/cycle-mobile.svg">
-      <img src="References/Interfaces/Coupling/figures/cycle.svg" width="1080" alt="A two-cycle and its onset. The two branches separate when the scaled tangent passes two. At equality the decay is algebraic.">
-    </picture>
-  </a>
-</p>
-
-**[A two-cycle and its onset](References/Interfaces/Coupling/Bar.md).** The two branches separate when the scaled tangent passes two. At equality the decay is algebraic.
-
-<p align="center">
-  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=18" title="Open vector plate 18">
-    <picture>
-      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/sensitivity-mobile.svg">
-      <img src="References/Interfaces/Coupling/figures/sensitivity.svg" width="1080" alt="Sensitivity to a fitted coefficient. The two input coefficients differ by three binary64 spacings. The separation refers to exact real iteration.">
-    </picture>
-  </a>
-</p>
-
-**[Sensitivity to a fitted coefficient](References/Interfaces/Coupling/Bar.md).** The two input coefficients differ by three binary64 spacings. The separation refers to exact real iteration.
-
-<p align="center">
-  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=19" title="Open vector plate 19">
-    <picture>
-      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/memory-mobile.svg">
-      <img src="References/Interfaces/Coupling/figures/memory.svg" width="1080" alt="Effect of the secant history. A retained anchor can produce a two-cycle. The right panel varies the law with the iteration budget.">
-    </picture>
-  </a>
-</p>
-
-**[Effect of the secant history](References/Interfaces/Coupling/Bar.md).** A retained anchor can produce a two-cycle. The right panel varies the law with the iteration budget.
-
-<p align="center">
-  <a href="References/Interfaces/Coupling/figures/coupling.pdf#page=20" title="Open vector plate 20">
-    <picture>
-      <source media="(max-width: 620px)" type="image/svg+xml" srcset="References/Interfaces/Coupling/figures/training-mobile.svg">
-      <img src="References/Interfaces/Coupling/figures/training.svg" width="1080" alt="Value error and derivative error. The two force evaluations use the same interpolant with a localized perturbation between training points.">
-    </picture>
-  </a>
-</p>
-
-**[Value error and derivative error](References/Interfaces/Coupling/Bar.md).** The two force evaluations use the same interpolant with a localized perturbation between training points.
-
-</details>
-
-[Study and proof guide](References/Interfaces/Coupling/README.md) · [Source passages](References/Interfaces/Coupling/Sources.md) · [Vector plates](References/Interfaces/Coupling/figures/coupling.pdf) · [Reproduction and checks](References/Interfaces/Coupling/Data.md)
-
 ## Numerical experiments
 
 On the [Poisson mesh](docs/Proofs.md#one-poisson-problem-on-a-common-mesh) of 4,096 linear triangles, each method starts from zero interface data. The stopping tolerance is $10^{-8}$ for the maximum absolute nodal difference from the global FE solution.
@@ -2211,11 +2266,11 @@ The [nonlinear coupling study](References/Interfaces/Coupling/Reading.md) compar
 <details>
 <summary>Proof counts and dependencies</summary>
 
-The [joint graph](Visualization/README.md#reading-the-graph) contains 13,359 declarations in 219 modules, including [25 root modules](docs/Foundations.md#root-modules). Its 55,462 direct references connect 752 ordered module pairs. Of the [6,125 source locations](Visualization/README.md#counting-the-theorem-points), 6,111 are explicit theorem declarations, 13 are proof-field projections and one is an instance.
+The [joint graph](Visualization/README.md#reading-the-graph) contains 13,384 declarations in 219 modules, including [25 root modules](docs/Foundations.md#root-modules). Its 55,522 direct references connect 752 ordered module pairs. Of the [6,143 source locations](Visualization/README.md#counting-the-theorem-points), 6,129 are explicit theorem declarations, 13 are proof-field projections and one is an instance.
 
 [Explore type and proof references](Visualization/explorer.html?raw=1) · [129 step-by-step proofs](docs/Foundations.md) · [90 proof paths](Supplements/Atlas/Paths.md)
 
-The [companion index](References/ProofIndex.md#how-to-read-the-evidence) links 167 theorems to their sources. The search covers 3,776 entries, including [71 results on grounded patches and cuts](References/Columns/Proofs.md), [1,735 on spectra, probes and interface iterations](References/Interfaces/Proofs.md) and [1,803 on nonlinear coupling and force errors](References/Interfaces/ForceProofs.md).
+The [companion index](References/ProofIndex.md#how-to-read-the-evidence) links 167 theorems to their sources. The search covers 3,794 entries, including [71 results on grounded patches and cuts](References/Columns/Proofs.md), [1,735 on spectra, probes and interface iterations](References/Interfaces/Proofs.md) and [1,821 on nonlinear coupling and force errors](References/Interfaces/ForceProofs.md).
 
 </details>
 
@@ -2223,13 +2278,14 @@ The [companion index](References/ProofIndex.md#how-to-read-the-evidence) links 1
 
 <a id="lean-and-the-proof-graph"></a>
 
-The project uses [Lean 4.36.0](lean-toolchain), [Mathlib fc4f59e](lake-manifest.json), [elan](https://github.com/leanprover/elan) and Python 3.13. From the repository root, replay the interface proofs, check the 44 scaling figures and reproduce the nonlinear experiments with 26 further plates.
+The project uses [Lean 4.36.0](lean-toolchain), [Mathlib fc4f59e](lake-manifest.json), [elan](https://github.com/leanprover/elan) and Python 3.13. From the repository root, replay the interface proofs, check the 44 scaling figures and reproduce the nonlinear experiments with 27 further plates.
 
 ```sh
 lake env python References/Interfaces/replay.py
 lake env python References/Interfaces/check_force.py
 python References/Interfaces/check_scaling.py --plates
 python -m pip install -r References/Interfaces/Coupling/requirements.txt
+python References/Interfaces/Coupling/comparison.py
 python References/Interfaces/Coupling/reproduce.py
 ```
 

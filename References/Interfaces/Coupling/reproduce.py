@@ -14,7 +14,7 @@ def run():
                OPENBLAS_NUM_THREADS='1', MKL_NUM_THREADS='1', NUMEXPR_NUM_THREADS='1')
     if not __debug__:
         raise RuntimeError("Use a Python interpreter with assertions enabled")
-    for script in ("sources", "check_cost", "check_bar", "examples", "profiles", "sensitivity", "freeze", "check_shear", "enclose", "verify_path",
+    for script in ("sources", "comparison", "check_cost", "check_bar", "examples", "profiles", "sensitivity", "freeze", "check_shear", "enclose", "verify_path",
                    "harmonic", "tangent", "line", "stability", "audit_figures"):
         start = time.monotonic()
         print("Checking", script, flush=True)

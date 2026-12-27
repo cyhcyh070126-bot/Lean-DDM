@@ -213,7 +213,7 @@ Thus the proposed ordering needs $d\le p$ in this abstraction. The [three-coordi
 
 ## Bibliographic records
 
-The historical citation graph has 513 normalized records after the [five documented identifier reconciliations](../References/Identifiers.md). Its 644 distinct citation pairs come from 40 seeds. The [395 reference fields without DOI links](../References/Unlinked.md) remain visible. The [DOI register](../References/doi_registry.csv) combines these 513 normalized records with 290 distinct DOI resolver links outside Markdown code fences, giving 614 identifiers after deduplication. The register includes generated reading lists. Its size measures metadata coverage.
+The historical citation graph has 513 normalized records after the [five documented identifier reconciliations](../References/Identifiers.md). Its 644 distinct citation pairs come from 40 seeds. The [395 reference fields without DOI links](../References/Unlinked.md) remain visible. The [DOI register](../References/doi_registry.csv) combines these 513 normalized records with 291 distinct DOI resolver links outside Markdown code fences, giving 615 identifiers after deduplication. The register includes generated reading lists. Its size measures metadata coverage.
 
 The check recorded the resolver identifier, returned DOI, title, issue year when present, retrieval date, page paths and publisher update relationships. Crossref supplied the journal metadata. DataCite supplied the [Schwarz facsimile record](https://doi.org/10.3931/e-rara-119443). Normalized titles match the historical records. A title match cannot establish that the cited result supports a mathematical step.
 

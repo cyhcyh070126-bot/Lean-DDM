@@ -15,7 +15,7 @@
     "companion_theorems.csv": "b59ebee8465c7812981cf1a3ab0fc8c204689344f1a142eb71659164c2be6b23",
     "companion_edges.csv": "232a4aea1b3cd7c87ebbaafa06caee802b1d6f0277ec61d9a1027759e662a649",
     "Columns/column_graph.csv": "8369cd32845989192eaa03c93ce3baef8d786c039205150b7cc8be9a230c0984",
-    "Interfaces/force_graph.csv": "0774893f9bc3c28e16ebfbc6f7a1d446b5363e82d27f4bf834f71b37902578ff",
+    "Interfaces/force_graph.csv": "bba5c5dff08e77183afeb23509f900f6bab75db5d5b3fa0a574884ab197414ad",
     "Interfaces/spectral_graph.csv": "4f9530d1a809789e66955eb64a41d95181f25d929ca3cf2a7d9e90e019e5ad26"
   },
   "source_inputs": {
@@ -76,7 +76,7 @@
     "References/FieldStop.lean": "b1e076118711c7bd7e7c9192f7825e998369dc881c52be54f3a0c47929bc097f",
     "References/HSchwarz.lean": "9a2afd4156ee86f102ffaad757360b57cd5844a2ce3fb3f33f9fb9a5665af2aa",
     "References/Interfaces/DualPrimal.lean": "6f2212e33168fb241e0ccaf4e968405519e2fbb7a84c2c365445dce771052f8e",
-    "References/Interfaces/ForceLoop.lean": "bdf2f6adb7925ea237512405f7e352c7797d676afb78dd119d3259dd0ef6ec17",
+    "References/Interfaces/ForceLoop.lean": "660e8589deb52dca0eb6699fd70aea1eee139c0583d358215b8fa68da1cf20d4",
     "References/ModeBudget.lean": "5722127538153b3e3d9754c65d410f6c2680a810e7eef0c527f559c53c0c1300",
     "References/NewtonBudget.lean": "fdb817b2f810fa8629596938fd13779ef2c87453e487ad88736218c6b246c466",
     "References/NewtonDefect.lean": "86a0b81295c87492fd2e6d1ac49c933f1fe6d54d80488a1fbdca6deeade1d89d",
@@ -185,13 +185,13 @@
   },
   "counts": {
     "routes": 129,
-    "snippets": 6125,
+    "snippets": 6143,
     "nodes": 219,
-    "leaves": 6125,
+    "leaves": 6143,
     "links": 752,
     "stops": 8,
-    "decl": 13359,
-    "deps": 55462
+    "decl": 13384,
+    "deps": 55522
   },
   "spine": [
     "DDM.Schur",
@@ -271,5 +271,5 @@
       "level": 17
     }
   ],
-  "source_revision": "7fe94e995aced78ab7184e3744ffc35f4767b633"
+  "source_revision": "174902934d35b303ff1e39ecc2d7b4d58d508ca7"
 }

@@ -233,12 +233,12 @@ def check():
     ext = {r["id"] for r in ref}
     added = dict(nodes=len({r["module"] for r in ref}), decl=len(ext),
                  deps=sum(v in ext for u,v in edges), leaves=sum(bool(r["module_line"]) for r in ref))
-    assert added == dict(nodes=26, decl=8095, deps=33285, leaves=3776)
+    assert added == dict(nodes=26, decl=8120, deps=33345, leaves=3794)
     assert f"{added['leaves']:,} entries" in main
     assert f"{counts['routes']} step-by-step proofs" in main
     assert len({r['id'] for r in ref if r['module_line'] and r['module'] == 'Ref.ColumnCut'}) == 71
     assert len({r['id'] for r in ref if r['module_line'] and r['module'] == 'Ref.DualPrimal'}) == 1735
-    assert len({r['id'] for r in ref if r['module_line'] and r['module'] == 'Ref.ForceLoop'}) == 1803
+    assert len({r['id'] for r in ref if r['module_line'] and r['module'] == 'Ref.ForceLoop'}) == 1821
     assert {graph["decl"][i][0] for i in graph["snippets"]} & ext == {
         r["id"] for r in ref if r["module_line"]}
     assert sum(a.startswith("Ref.") for a,b in module_edges) == 24

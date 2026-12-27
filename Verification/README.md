@@ -2,6 +2,8 @@
 
 [Verification scripts](Scripts/) · [Theorem statements](Proofs.csv) · [Proof paths](ProofPaths.md) · [Repository guide](../docs/README.md)
 
+The [comparison checks](../References/Interfaces/check_force.py) require direct proof references from the finite-stop theorem to both extremizers. Run `python References/Interfaces/Coupling/comparison.py` to check the example independently.
+
 ## Reproduce the interface accuracy tests
 
 From the root of a checkout with the pinned Lean toolchain and Mathlib, run

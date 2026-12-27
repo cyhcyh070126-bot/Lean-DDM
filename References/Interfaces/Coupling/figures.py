@@ -832,6 +832,28 @@ def amplification():
     return fig
 
 
+def comparison():
+    data = matrix('comparison')
+    fig, (a, b) = panels(['Interface responses', 'Iteration from equilibrium'])
+    for ax in (a, b):
+        ax.set_ylim(-.002, .043)
+        ax.set_yticks([0, .01, .02, .03, .04], ['0', '0.01', '0.02', '0.03', '0.04'])
+    a.set_xlim(-.002, .042)
+    a.set_xticks([0, .01, .02, .03, .04], ['0', '0.01', '0.02', '0.03', '0.04'])
+    a.set(xlabel='Input displacement', ylabel='Returned displacement')
+    b.set(xlim=(-.46, 10.45), xlabel='Interface update', ylabel='Displacement error')
+    b.set_xticks(range(0, 11, 2))
+    a.plot(data.trial, data.trial, '--', color=INK, lw=1.6)
+    for tag, color, marker, style, root in [('a', BLUE, 'o', '-', .02),
+                                            ('b', RED, 's', '-.', .03)]:
+        line(a, data.trial, data['response_'+tag], color, '', style)
+        mark(a, root, root, color, marker, size=76)
+        line(b, data['update'], data['iterate_'+tag], color, marker, style)
+    legend(fig, [swatch('Model A', BLUE, 'o'), swatch('Model B', RED, 's', '-.'),
+                 swatch('Identity', INK, '', '--')])
+    return fig
+
+
 def mobile(fig, name):
     """Retain the point sizes of the original axes and reorder in reading order."""
     old_w, old_h = fig.get_size_inches()
@@ -976,6 +998,7 @@ PLATES = {
     'policy': restart_bounds,
     'grid': optimal_grid,
     'weights': weights,
+    'comparison': comparison,
 }
 
 

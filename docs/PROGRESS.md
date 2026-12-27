@@ -1,5 +1,11 @@
 # Lean-DDM research log
 
+## 2026-12-27 · Ranking two subdomain responses
+
+[Source revision](https://github.com/cyhcyh070126-bot/Lean-DDM/commit/174902934d35b303ff1e39ecc2d7b4d58d508ca7) adds 18 [theorems](../References/Interfaces/ForceProofs.md#comparing-independently-fitted-interface-maps). The proof compares the smallest admissible error for one map with the largest for the other. The two endpoints are attained, including at zero offset and when the ball truncates the upper bound. [Plate 142](../References/Interfaces/Coupling/Comparison.md) illustrates a reversal of the ranking by offset alone.
+
+The chapter compiled with warnings as errors and passed independent replay. Its 3,919 declarations include 1,821 named theorems with 2,940 direct references between them. The comparison assumes uniform response bounds on a common ball. The scalar calibration uses rational arithmetic and requires no learned weights.
+
 ## 2026-12-27 · Equilibrium error, correction and measurement weights
 
 The [Lean sources](https://github.com/cyhcyh070126-bot/Lean-DDM/commit/7fe94e995aced78ab7184e3744ffc35f4767b633) extend the weighted-product analysis and the nonlinear reaction estimates. The two declaration exports contain 3,616 declarations in [DualPrimal](../References/Interfaces/spectral_graph.csv) and 3,894 in [ForceLoop](../References/Interfaces/force_graph.csv). The named theorem counts are 1,735 and 1,803. Replay checked 3,301 and 2,918 direct theorem references respectively. The axiom checks use only propositional extensionality, classical choice and quotient soundness. [Proof paths](Foundations.md) connect the results to their hypotheses.
