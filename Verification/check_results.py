@@ -96,6 +96,11 @@ def numerical():
     assert max(float(x["true_residual"]) for x in seven if x["method"] in ("guarded","cached")) < 2e-7
     tube = rows("docs/figures/tube_p2.csv")
     assert len(tube) == 144
+    table = main.replace("**", "").splitlines()
+    tube_header = "| Solver | Steps <br> Residual | Trace <br> Force |"
+    assert table.count(tube_header) == 1
+    tube_start = table.index(tube_header)
+    assert table[tube_start + 1] == "|---|---:|---:|"
     for (method,), series in group(tube, "method").items():
         last = {"IQN-ILS":24, "relaxation":118}[method]
         assert [int(x["update"]) for x in series] == list(range(last+1))
@@ -105,6 +110,12 @@ def numerical():
         assert float(x["relative_fixed_point_residual"]) < 1e-7
         assert f"{float(x['relative_trace_error']):.3%}" == "2.094%"
         assert f"{float(x['exit_FE_imbalance']):.2%}" == "23.16%" and "23.16%" in main
+        row, label = {"relaxation": (2, "Fixed"), "IQN-ILS": (3, "IQN-ILS")}[method]
+        residual = float(x["relative_fixed_point_residual"])
+        assert table[tube_start + row] == (
+            rf"| {label} | {last} <br> ${residual * 1e8:.2f}\times10^{{-8}}$ "
+            f"| {float(x['relative_trace_error']):.3%} <br> {float(x['exit_FE_imbalance']):.2%} |"
+        )
 
     # Preserve the pairing. The four fits in C share eight directions and three thresholds.
     all_runs = rows("Supplements/Atlas/nonlinear.csv")
@@ -133,18 +144,21 @@ def numerical():
     assert systems == {"picard2":1816, "hybrid":947, "cubic_hybrid":945}
     assert set(counts) == {"0.03", "0.65", "3.5"}
     totals = Counter()
-    table = main.replace("**", "").splitlines()
-    assert "| Load | Picard | With term | Without term |" in table
+    header = "| Load | Picard | +L | −L |"
+    assert table.count(header) == 1
+    start = table.index(header)
+    assert table[start + 1] == "|---|---:|---:|---:|"
     assert "The baseline takes two Picard steps." in main
-    assert "The two readouts differ in whether they include a linear term." in main
+    assert "The hybrid readouts include (+L) or omit (−L) a linear term." in main
     assert f"Each total covers {len(pairs)} runs." in main
-    for amp, a, h, b in [("0.03",28,96,88), ("0.65",484,234,236), ("3.5",440,237,238)]:
+    expected_rows = [("0.03",28,96,88), ("0.65",484,234,236), ("3.5",440,237,238)]
+    for i, (amp, a, h, b) in enumerate(expected_rows, start=2):
         assert sum(key[3] == amp for key in pairs) == 96
         assert counts[amp] == dict(zip(policies, (a,h,b)))
-        assert f"| {amp} | {a} | {h} | {b} |" in table
+        assert table[start + i] == f"| {amp} | {a} | {h} | {b} |"
         totals.update(counts[amp])
     assert [totals[p] for p in policies] == [952, 567, 562]
-    assert "| Total | 952 | 567 | 562 |" in table
+    assert table[start + 2 + len(expected_rows)] == "| Total | 952 | 567 | 562 |"
     assert sum(seed_savings.values()) == 390
     print("Additional Newton calls avoided by fit", sorted(seed_savings.items()))
     print("Checked 714 Poisson sweeps, 504 reaction records, 40 stopping cases, 144 tube rows,")
