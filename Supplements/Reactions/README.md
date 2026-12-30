@@ -6,9 +6,9 @@ Discrete virtual work gives the signed reaction. We use a bound on the reconstru
 
 [Transfer obstruction](#a-trace-mode-that-edge-averaging-misses) · [Energy identity](#a-certificate-for-the-reconstructed-field) · [Guarded iteration](#acceptance-test-for-a-predicted-reaction) · [IQN-ILS](#testing-an-accelerated-trace) · [Experiment](#an-elasticity-experiment-with-two-independent-assemblies) · [Proof graph](#proof-dependencies) · [Replay](#reproduce-the-results) · [Main study](../../README.md)
 
-![One common mesh and scale for global FE, face transfer, a learned response and a guarded accelerated solution](fields.svg)
+<p align="center"><a href="fields.svg"><picture><source media="(max-width: 680px)" srcset="fields-mobile.svg"><img src="fields.svg" width="1080" alt="One common mesh and scale for global FE, face transfer, a learned response and a guarded accelerated solution"></picture></a></p>
 
-**Figure 1.** The dashed rectangle is the original domain. Orange marks the interface in the decomposed solves. The displayed coordinates are $X+0.65u_h$. Colors interpolate the nodal displacement magnitudes $\lvert u_h\rvert$ on the deformed triangles. The numbers beneath the panels measure the energy norm of the displacement error using the global stiffness $A$. Panels (b) and (c) isolate two different failure mechanisms. All learned panels use seed 17.
+**Fig. 1.** The dashed rectangle is the original domain. Orange marks the interface in the decomposed solves. The displayed coordinates are $X+0.65u_h$. Colors interpolate the nodal displacement magnitudes $\lvert u_h\rvert$ on the deformed triangles. The numbers beneath the panels measure the energy norm of the displacement error using the global stiffness $A$. Panels (b) and (c) isolate two different failure mechanisms. All learned panels use seed 17. Colors show the magnitude of the nodal displacement. The deformation is drawn at 65% of its computed value. [Figure scripts](../../docs/FIGURES.md#supplementary-plots)
 
 ## Mechanical model and sign convention
 
@@ -166,9 +166,9 @@ The initial reference is the zero state. With a moving reference, each exact fal
 
 ## Errors at the first stopping step
 
-![Step indicator, displacement error and certificate against iteration number on a shared vertical scale](stopping.svg)
+<p align="center"><a href="stopping.svg"><picture><source media="(max-width: 680px)" srcset="stopping-mobile.svg"><img src="stopping.svg" width="1080" alt="Step indicator, displacement error and certificate against iteration number on a shared vertical scale"></picture></a></p>
 
-**Figure 2.** The left panel stops on $\sqrt V$, the norm of the unrelaxed correction, and records the unused bound for comparison. The right panel accepts only screened trials, then stops on $\sqrt U$. Triangles along the top mark the indices of exact left responses. The green region starts at the same absolute tolerance in both panels. Horizontal ranges differ. Seed 17.
+**Fig. 2.** The left panel stops on $\sqrt V$, the norm of the unrelaxed correction, and records the unused bound for comparison. The right panel accepts only screened trials, then stops on $\sqrt U$. Triangles along the top mark the indices of exact left responses. The green region starts at the same absolute tolerance in both panels. Horizontal ranges differ. Seed 17. $k$ counts completed updates.
 
 | Method, seed 17 | Updates | Exact left responses | Accepted trials | Full error $\sqrt W$ | Bound $\sqrt U$ |
 |---|---:|---:|---:|---:|---:|
@@ -223,7 +223,7 @@ Each arrow points from a theorem to a declaration used in its proof body. These 
 
 ### WeakReaction graph
 
-```mermaid
+<p id="chapter-route-37" align="center"><a href="../../Visualization/routes/chapter-route-37.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-37-mobile.svg"><img src="../../Visualization/routes/chapter-route-37.svg" width="1080" alt="Reaction errors and virtual work"></picture></a></p><p><strong>Fig. A1.</strong> Reaction errors and virtual work.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart TD
     field_identity --> work_error --> weak_work --> interior_work
     work_error --> static_sub --> lift_static
@@ -232,45 +232,45 @@ flowchart TD
     positive --> gram
     extension_harmonic --> extension
     schur_eq --> condensed
-```
+```</pre></details>
 
 ### ReactionGuard graph
 
-```mermaid
+<p id="chapter-route-38" align="center"><a href="../../Visualization/routes/chapter-route-38.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-38-mobile.svg"><img src="../../Visualization/routes/chapter-route-38.svg" width="1080" alt="Testing a reaction correction"></picture></a></p><p><strong>Fig. A2.</strong> Testing a reaction correction.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart TD
     guarded_step --> work_lower --> compare_energy
     guarded_step --> update_eq
     reliable --> update_eq
     selected --> exact_good
     selected --> equilibrate
-```
+```</pre></details>
 
 ### FieldStop graph
 
-```mermaid
+<p id="chapter-route-39" align="center"><a href="../../Visualization/routes/chapter-route-39.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-39-mobile.svg"><img src="../../Visualization/routes/chapter-route-39.svg" width="1080" alt="Stopping with a reconstructed field"></picture></a></p><p><strong>Fig. A3.</strong> Stopping with a reconstructed field.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart TD
     closed_loop --> geometric_stop
     closed_loop --> iterate
-```
+```</pre></details>
 
 ### TrialGuard graph
 
-```mermaid
+<p id="chapter-route-40" align="center"><a href="../../Visualization/routes/chapter-route-40.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-40-mobile.svg"><img src="../../Visualization/routes/chapter-route-40.svg" width="1080" alt="An accelerated trial and its fallback"></picture></a></p><p><strong>Fig. A4.</strong> An accelerated trial and its fallback.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart TD
     arbitrary_history --> accelerated_step --> trial_bound
     accelerated_step --> factor_pos
     accelerated_step --> advance
-```
+```</pre></details>
 
 ### FaceObstruction graph
 
-```mermaid
+<p id="chapter-route-41" align="center"><a href="../../Visualization/routes/chapter-route-41.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-41-mobile.svg"><img src="../../Visualization/routes/chapter-route-41.svg" width="1080" alt="A missing face contribution"></picture></a></p><p><strong>Fig. A5.</strong> A missing face contribution.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart TD
     cannot_converge --> inherited --> one_step --> missing_work --> invisible
     manufactured --> invisible
     equilibrium_floor --> energy_lower
     equilibrium_floor --> missing_work
-```
+```</pre></details>
 
 The replay checks additional links across modules. For example, `closed_loop` invokes `guarded_step`, which calls both `defect_bound` and the classical `MatrixEnergy.matched_step`. The independent reliability argument uses `field_identity` and `split_error`.
 

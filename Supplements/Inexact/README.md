@@ -192,7 +192,7 @@ Here $\mathrm{diag}(M)$ retains only the diagonal. Flipping the second block's s
 
 Run the forward and matching adjoint projected conjugate direction solves to step four. Freeze their feasible fields. Start the two 12-coordinate patch solves for each load from zero. Compare Jacobi-preconditioned CG run independently on the blocks with the simultaneous update $\alpha=1/1024$. The candidate is $\ell^Tw$. Both local methods use the same corrected interval. For an exactly solved patch the correction vanishes.
 
-![Local PCG and common damping against the tolerance for both outputs](stopping.svg)
+<p align="center"><a href="stopping.svg"><picture><source media="(max-width: 680px)" srcset="stopping-mobile.svg"><img src="stopping.svg" width="1080" alt="Local PCG and common damping against the tolerance for both outputs"></picture></a></p><p><strong>Fig. 1.</strong> Track each output against its tolerance as the number of local iterations and the common damping change. <a href="../../docs/FIGURES.md#supplementary-plots">Figure scripts</a></p>
 
 | Quantity at outer step 4 | Vertical displacement | Element stress |
 |---|---:|---:|
@@ -215,9 +215,9 @@ To avoid rounding in these checks, write $d_F=(F-F')^2$ and $z=AH-A'H'-d_F$. Inc
 
 ### Deliberately poor outer updates
 
-![Two-dimensional CG ratios and relative squared energy errors for two guarded histories](comparison.svg)
+<p align="center"><a href="comparison.svg"><picture><source media="(max-width: 680px)" srcset="comparison-mobile.svg"><img src="comparison.svg" width="1080" alt="Two-dimensional CG ratios and relative squared energy errors for two guarded histories"></picture></a></p>
 
-The left panel varies $m$ in the analytic family. The right panel starts at zero on the mesh, with $L=2048$, $\beta=1/L$ and $\theta=1/(32L)$. The threshold rule uses two local PCG steps to estimate $A$. The comparison rule uses the exact line minimizer. For the adverse proposals we reverse the line step, supply zero or triple the line step. The other proposals target feasible fields from projected interface steps 2, 3 and 5 via $S(R^TR)^{-1}R^T$. The loads and line steps are recomputed for each history.
+**Fig. 2.** The left panel varies $m$ in the analytic family. The right panel starts at zero on the mesh, with $L=2048$, $\beta=1/L$ and $\theta=1/(32L)$. The threshold rule uses two local PCG steps to estimate $A$. The comparison rule uses the exact line minimizer. For the adverse proposals we reverse the line step, supply zero or triple the line step. The other proposals target feasible fields from projected interface steps 2, 3 and 5 via $S(R^TR)^{-1}R^T$. The loads and line steps are recomputed for each history. The energy error in (b) is squared and relative to the initial squared error.
 
 | Update | Proposed move | Threshold choice | Relative energy | Line comparison choice | Relative energy |
 |---:|---|---|---:|---|---:|
@@ -236,7 +236,7 @@ These are excerpts. Each arrow runs from a result to a declaration used directly
 
 ### Inexact graph
 
-```mermaid
+<p id="chapter-route-10" align="center"><a href="../../Visualization/routes/chapter-route-10.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-10-mobile.svg"><img src="../../Visualization/routes/chapter-route-10.svg" width="1080" alt="Error estimates for inexact output solves"></picture></a></p><p><strong>Fig. A1.</strong> Error estimates for inexact output solves. In the narrow layout, identical labels across panels refer to the same node.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart TD
     output_decision --> output_bound --> majorant_goal --> majorize --> surplus
     majorant_goal --> polarization
@@ -245,22 +245,22 @@ flowchart TD
     nested_interval --> nested_pair --> nested_scalar --> scalar_bound
     nested_pair --> monotone_cost --> cost_decline --> remainder_bound
     excess_limit --> excess_contract --> cost_decline
-```
+```</pre></details>
 
 ### Guarded graph
 
-```mermaid
+<p id="chapter-route-11" align="center"><a href="../../Visualization/routes/chapter-route-11.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-11-mobile.svg"><img src="../../Visualization/routes/chapter-route-11.svg" width="1080" alt="Acceptance and fallback corrections"></picture></a></p><p><strong>Fig. A2.</strong> Acceptance and fallback corrections.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart TD
     guarded_limit --> guarded_step --> safe_trial --> certified_step
     guarded_step --> safe_backup --> certified_step --> measured_drop --> work
     comparison_limit --> safe_backup --> backup_progress
     comparison_limit --> preferred
     comparison_limit --> best_line --> drop_minorant --> measured_drop
-```
+```</pre></details>
 
 ### Krylov graph
 
-```mermaid
+<p id="chapter-route-12" align="center"><a href="../../Visualization/routes/chapter-route-12.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-12-mobile.svg"><img src="../../Visualization/routes/chapter-route-12.svg" width="1080" alt="Krylov improvement and its cost"></picture></a></p><p><strong>Fig. A3.</strong> Krylov improvement and its cost. In the narrow layout, identical labels across panels refer to the same node.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart TD
     separation --> unbounded --> growth --> price_formula
     unbounded --> first_cg
@@ -268,7 +268,7 @@ flowchart TD
     price_ratio --> price_formula
     signed_endpoints --> model
     running_decision --> running_iff
-```
+```</pre></details>
 
 ## Sources and scope
 

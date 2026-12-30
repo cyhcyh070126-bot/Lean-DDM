@@ -14,9 +14,9 @@ A second issue is how to stop an iteration that uses a learned field. We give an
 
 ## Opposite diagonals on matching nodes
 
-![Opposite quadratic traces with the same nodes and the projected response to a vanishing-end wave under refinement](crossed.svg)
+<p align="center"><a href="crossed.svg"><picture><source media="(max-width: 680px)" srcset="crossed-mobile.svg"><img src="crossed.svg" width="1080" alt="Opposite quadratic traces with the same nodes and the projected response to a vanishing-end wave under refinement"></picture></a></p>
 
-**Figure 1.** Panels (a) and (b) interpolate the same nine scalar values. Orange and teal denote opposite signs. Each diagonal joins two vertices through the centre. The traces differ between nodes. For $N$ axial cells, the ratios in (c) and (d) use the original norm as the denominator. Panel (c) shows one specific polynomially modulated wave and its proved upper bound. Panel (d) tests the same wave with both ends fixed. The lower bound applies to every admissible trial, while the curves sample one trial per grid.
+**Fig. 1.** Panels (a) and (b) interpolate the same nine scalar values. Orange and teal denote opposite signs. Each diagonal joins two vertices through the centre. The traces differ between nodes. For $N$ axial cells, the ratios in (c) and (d) use the original norm as the denominator. Panel (c) shows one specific polynomially modulated wave and its proved upper bound. Panel (d) tests the same wave with both ends fixed. The lower bound applies to every admissible trial, while the curves sample one trial per grid. The ordinates compare the projected and transferred norms with the input norm. [Figure scripts](../../docs/FIGURES.md#supplementary-plots)
 
 ### A precise counterexample
 
@@ -180,9 +180,9 @@ The `waves.py` sweep uses $N=2,4,8,12,16,24,32,48,64,79$ and $L=\max(1,\mathrm{r
 
 ### Nodal weight and the pairing constant
 
-![Mass-normalized singular values for four blends and the same curves after division by their two-scale estimate](rates.svg)
+<p align="center"><a href="rates.svg"><picture><source media="(max-width: 680px)" srcset="rates-mobile.svg"><img src="rates.svg" width="1080" alt="Mass-normalized singular values for four blends and the same curves after division by their two-scale estimate"></picture></a></p>
 
-**Figure 2.** Both trial and test traces have zero horizontal ends. In (a) only a fixed positive nodal share stays separated from zero. In (b) division by $t+(1-t)/N^2$ keeps all four curves on the same scale. Each point comes from an assembled matrix, independently of the estimates.
+**Fig. 2.** Both trial and test traces have zero horizontal ends. In (a) only a fixed positive nodal share stays separated from zero. In (b) division by $t+(1-t)/N^2$ keeps all four curves on the same scale. Each point comes from an assembled matrix, independently of the estimates. The abscissa $N$ counts cells in each direction.
 
 Let $\beta_t$ be the pairing constant for the blended form $(1-t)C+tA$ on a square. [BlendRate](#blendrate-graph) gives the following bounds for all $0\le t\le1$ and $N\ge3$.
 
@@ -200,9 +200,9 @@ For `spectrum.py` let $F_t=(1-t)C+tA$. Solve the symmetric generalized eigenprob
 
 ### Dependence on the pattern of flipped cells
 
-![Four layouts on identical quadratic nodes and the corresponding smallest singular values as the square grid is refined](patterns.svg)
+<p align="center"><a href="patterns.svg"><picture><source media="(max-width: 680px)" srcset="patterns-mobile.svg"><img src="patterns.svg" width="1080" alt="Four layouts on identical quadratic nodes and the corresponding smallest singular values as the square grid is refined"></picture></a></p>
 
-**Figure 3.** The target uses the rising diagonal throughout. Colored cells reverse that diagonal on the source mesh. Panels (b), (c) and (d) reverse exactly half the cells. Panel (e) shows dense singular values of the mass-normalized cross-matrix. All calculations here use pure projection without nodal mixing.
+**Fig. 3.** The target uses the rising diagonal throughout. Colored cells reverse that diagonal on the source mesh. Panels (b), (c) and (d) reverse exactly half the cells. Panel (e) shows dense singular values of the mass-normalized cross-matrix. All calculations here use pure projection without nodal mixing. $N$ is the number of cells in each direction.
 
 Keep the target triangulation fixed. In each cell the source can either match the target or reverse its diagonal. Suppose that **no two vertically consecutive cells in any column both reverse the diagonal**. Columns can start with either choice, and there is no constraint between columns. Under the same horizontal end conditions as above, [Alternating.uniform](#alternating-graph) gives the mesh-independent bound
 
@@ -367,9 +367,9 @@ In normalized coordinates an accelerator proposes $s$ and the next point is $y'=
 
 ## A trained interior solver
 
-![The global P1 solution and two hybrid reconstructions, with force residuals and strain errors for the same trial](strips.svg)
+<p align="center"><a href="strips.svg"><picture><source media="(max-width: 680px)" srcset="strips-mobile.svg"><img src="strips.svg" width="1080" alt="The global P1 solution and two hybrid reconstructions, with force residuals and strain errors for the same trial"></picture></a></p>
 
-**Figure 4.** Three antiplane strips, $n=32$, first load, seed 617. The fields use one color scale for the displacement $u$. The ordinates in (d) and (e) are $\lVert v\rVert$ and $\lVert d\rVert$, each divided by $\lVert R^\mathsf{T} f\rVert$. Almost identical displacement plots conceal different errors. At exit the residual-only run has normalized residual $7.20\times10^{-7}$ and strain error 0.0395. The guarded run has strain error $7.33\times10^{-7}$.
+**Fig. 4.** Three antiplane strips, $n=32$, first load, seed 617. The fields use one color scale for the displacement $u$. The ordinates in (d) and (e) are $\lVert v\rVert$ and $\lVert d\rVert$, each divided by $\lVert R^\mathsf{T} f\rVert$. Almost identical displacement plots conceal different errors. At exit the residual-only run has normalized residual $7.20\times10^{-7}$ and strain error 0.0395. The guarded run has strain error $7.33\times10^{-7}$. $k$ counts interface updates. Both histories report relative errors or residuals.
 
 ### From a boundary trace to an assembled force
 
@@ -398,9 +398,9 @@ A separate diagnostic uses opposite unresolved traces at $n=32$. Their 30 sensor
 
 ### Local repair and IQN-ILS
 
-![Held-out field accuracy by spectrum and mesh, and cumulative outer updates and local checks under five policies](effort.svg)
+<p align="center"><a href="effort.svg"><picture><source media="(max-width: 680px)" srcset="effort-mobile.svg"><img src="effort.svg" width="1080" alt="Held-out field accuracy by spectrum and mesh, and cumulative outer updates and local checks under five policies"></picture></a></p>
 
-**Figure 5.** Panel (a) uses the first lift and 128 held-out traces per grid and spectrum. The horizontal coordinate counts the $n$ intervals in the middle strip. The bands span three seed medians. Panel (b) counts work in the original 96 learned runs with local repair. Each check includes one reference backsolve. A rejected trial is charged. These counts omit model evaluation, setup, linear algebra outside the checks and wall-clock costs.
+**Fig. 5.** Panel (a) uses the first lift and 128 held-out traces per grid and spectrum. The horizontal coordinate counts the $n$ intervals in the middle strip. The bands span three seed medians. Panel (b) counts work in the original 96 learned runs with local repair. Each check includes one reference backsolve. A rejected trial is charged. These counts omit model evaluation, setup, linear algebra outside the checks and wall-clock costs. The ordinate in (a) gives the median relative strain error.
 
 Use the preceding repaired field plus either the difference of two predictions or the harmonic lift of the trace increment. Starting from this guess, `repair.py` iterates the local correction to the absolute or relative threshold. It never needs a new nonlinear factorization. In `robust.py` we vary $`\eta=\|g\|_{\mathrm{allowed}}/\|v\|`$ across $1/32,1/16,1/8,3/16,15/64$, using the equivalent product inequality even at zero. There are 96 new load cases, three predictors and five thresholds. All 1,440 runs meet the target, with maximum error $9.68\times10^{-7}$ rounded upward.
 
@@ -452,9 +452,9 @@ The results separate the effect of the accelerator from that of the initializer.
 
 ## A three-dimensional checkpoint test
 
-![Quarter-tube cross sections from the full quadratic solve and the learned coupling with their difference, the coupling residual and interface error](tube.svg)
+<p align="center"><a href="tube.svg"><picture><source media="(max-width: 680px)" srcset="tube-mobile.svg"><img src="tube.svg" width="1080" alt="Quarter-tube cross sections from the full quadratic solve and the learned coupling with their difference, the coupling residual and interface error"></picture></a></p>
 
-**Figure 6.** The section at $z=2$ samples 15,385 points in each subdomain, slightly inside the faceted walls. The first two panels show $10^3\lVert u\rVert_2$ on a common scale. The third shows $10^3\lVert u-u_{\mathrm{FE}}\rVert_2$. The hybrid reconstruction combines the learned inner nodal field with an outer Dirichlet FE solve at the final iterate. No averaging across the seam is used. The residual and trace error are normalized by the Euclidean norm of the reference trace.
+**Fig. 6.** The section at $z=2$ samples 15,385 points in each subdomain, slightly inside the faceted walls. The first two panels show $10^3\lVert u\rVert_2$ on a common scale. The third shows $10^3\lVert u-u_{\mathrm{FE}}\rVert_2$. The hybrid reconstruction combines the learned inner nodal field with an outer Dirichlet FE solve at the final iterate. No averaging across the seam is used. The residual and trace error are normalized by the Euclidean norm of the reference trace. $k$ counts interface updates. Both color scales are in units of $10^{-3}$.
 
 ### Network and finite element models for the tube
 
@@ -676,7 +676,7 @@ Each arrow in the small diagrams runs from a result to a declaration used in its
 
 Centered increments yield strong monotonicity and a sector inequality. A Euclidean norm is derived from the squared dot product used by the earlier supplements.
 
-```mermaid
+<p id="chapter-route-43" align="center"><a href="../../Visualization/routes/chapter-route-43.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-43-mobile.svg"><img src="../../Visualization/routes/chapter-route-43.svg" width="1080" alt="Stress increments and secants"></picture></a></p><p><strong>Fig. A1.</strong> Stress increments and secants.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     triangle --> euclidean
     dilation --> euclidean
@@ -687,7 +687,7 @@ flowchart LR
     law_of_centered --> secant_iff
     law_of_centered --> slope
     independent --> scalar_centered
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · StressBall</summary>
@@ -806,7 +806,7 @@ end DDM.StressBall
 
 Linear contractions, vector projections and a one-sided directional law supply concrete centered materials.
 
-```mermaid
+<p id="chapter-route-44" align="center"><a href="../../Visualization/routes/chapter-route-44.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-44-mobile.svg"><img src="../../Visualization/routes/chapter-route-44.svg" width="1080" alt="Direction-dependent corrections"></picture></a></p><p><strong>Fig. A2.</strong> Direction-dependent corrections. In the narrow layout, identical labels across panels refer to the same node.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     firm_pullback --> adjoint
     centered_map --> firm_pullback
@@ -815,7 +815,7 @@ flowchart LR
     unilateral --> component_firm
     unilateral --> positive_part
     tilted --> adjoint
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · Directional</summary>
@@ -928,7 +928,7 @@ end DDM.Directional
 
 A harmonic frame preserves trace energy. Virtual work links the normalized force to the assembled stress.
 
-```mermaid
+<p id="chapter-route-45" align="center"><a href="../../Visualization/routes/chapter-route-45.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-45-mobile.svg"><img src="../../Visualization/routes/chapter-route-45.svg" width="1080" alt="Trace energy and virtual work"></picture></a></p><p><strong>Fig. A3.</strong> Trace energy and virtual work.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     squared --> inner_pack
     shifted --> squared
@@ -939,7 +939,7 @@ flowchart LR
     work --> inner_pack
     assemble --> squared
     assemble --> shifted
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · EnergyTrace</summary>
@@ -1053,7 +1053,7 @@ end DDM.EnergyTrace
 
 The constitutive defect can be absorbed into a larger incremental ball. Absolute error control holds before testing the relative defect.
 
-```mermaid
+<p id="chapter-route-46" align="center"><a href="../../Visualization/routes/chapter-route-46.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-46-mobile.svg"><img src="../../Visualization/routes/chapter-route-46.svg" width="1080" alt="An interface bound for the constitutive defect"></picture></a></p><p><strong>Fig. A4.</strong> An interface bound for the constitutive defect.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     control --> dot_size
     shifted_error --> size_mul
@@ -1065,7 +1065,7 @@ flowchart LR
     bounds --> upper_size
     bounds --> size_mul
     bounds --> control
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · GapCone</summary>
@@ -1199,7 +1199,7 @@ end DDM.GapCone
 
 The exact response has a unique solution. Equilibrated surrogate states give a full-field certificate and a guarded step.
 
-```mermaid
+<p id="chapter-route-47" align="center"><a href="../../Visualization/routes/chapter-route-47.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-47-mobile.svg"><img src="../../Visualization/routes/chapter-route-47.svg" width="1080" alt="Equilibrium with a learned trace"></picture></a></p><p><strong>Fig. A5.</strong> Equilibrium with a learned trace.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     unique --> exact_ball
     certificate --> gap_identity
@@ -1208,7 +1208,7 @@ flowchart LR
     guarded --> transfer
     exact_step --> always_pass
     exact_step --> guarded
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · NeuralTrace</summary>
@@ -1319,13 +1319,13 @@ end DDM.NeuralTrace
 
 The kernel-free trace admits an invertible normalized basis and a harmonic lift. Transformations of physical fields and balanced reaction loads are explicit.
 
-```mermaid
+<p id="chapter-route-48" align="center"><a href="../../Visualization/routes/chapter-route-48.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-48-mobile.svg"><img src="../../Visualization/routes/chapter-route-48.svg" width="1080" alt="A normalized harmonic basis"></picture></a></p><p><strong>Fig. A6.</strong> A normalized harmonic basis.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     make_basis --> faithful
     make_basis --> metric
     from_lifts --> make_basis
     reference_exists --> from_lifts
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · HarmonicBasis</summary>
@@ -1467,12 +1467,12 @@ end DDM.HarmonicBasis
 
 The tolerance index precedes the choice of grid and space dimensions in the quantifiers.
 
-```mermaid
+<p id="chapter-route-49" align="center"><a href="../../Visualization/routes/chapter-route-49.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-49-mobile.svg"><img src="../../Visualization/routes/chapter-route-49.svg" width="1080" alt="Error control across meshes"></picture></a></p><p><strong>Fig. A7.</strong> Error control across meshes.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     estimates --> decay
     simultaneous --> common_index
     simultaneous --> estimates
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · UniformGrid</summary>
@@ -1578,12 +1578,12 @@ end DDM.UniformGrid
 
 A local stress projection is solvable and repeated corrections shrink its defect by at most the material ratio.
 
-```mermaid
+<p id="chapter-route-50" align="center"><a href="../../Visualization/routes/chapter-route-50.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-50-mobile.svg"><img src="../../Visualization/routes/chapter-route-50.svg" width="1080" alt="Repeated local repair"></picture></a></p><p><strong>Fig. A8.</strong> Repeated local repair.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     contraction --> change_field
     contraction --> centered_step
     trajectory --> exists_project
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · LocalRepair</summary>
@@ -1666,14 +1666,14 @@ end DDM.LocalRepair
 
 Local exit includes the zero residual case. The outer loop stops by a geometric index for any trajectory following the decision rule.
 
-```mermaid
+<p id="chapter-route-51" align="center"><a href="../../Visualization/routes/chapter-route-51.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-51-mobile.svg"><img src="../../Visualization/routes/chapter-route-51.svg" width="1080" alt="Termination of the local and outer solves"></picture></a></p><p><strong>Fig. A9.</strong> Termination of the local and outer solves.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     finite_local --> small_power
     finite_local --> decision
     finite_local --> local_rate
     finite_outer --> cheap_exit
     limit_index --> small_power
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · FiniteExit</summary>
@@ -1818,11 +1818,11 @@ end DDM.FiniteExit
 
 An arbitrary stateful initializer can generate a trajectory with finite local work at each step and a certified finite exit.
 
-```mermaid
+<p id="chapter-route-52" align="center"><a href="../../Visualization/routes/chapter-route-52.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-52-mobile.svg"><img src="../../Visualization/routes/chapter-route-52.svg" width="1080" alt="Solvability from an arbitrary initializer"></picture></a></p><p><strong>Fig. A10.</strong> Solvability from an arbitrary initializer.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     exists_execution --> local_output
     certified --> exists_execution
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · HybridSolve</summary>
@@ -1910,13 +1910,13 @@ end DDM.HybridSolve
 
 No extra frame estimate is required for a full-rank interior gradient. Build the abstract model from physical blocks.
 
-```mermaid
+<p id="chapter-route-53" align="center"><a href="../../Visualization/routes/chapter-route-53.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-53-mobile.svg"><img src="../../Visualization/routes/chapter-route-53.svg" width="1080" alt="From a mesh to trace coordinates"></picture></a></p><p><strong>Fig. A11.</strong> From a mesh to trace coordinates.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     left_frame --> rows_nn
     left_frame --> estimate
     gram_frame --> left_frame
     assemble_model --> gram_frame
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · RawMesh</summary>
@@ -2009,14 +2009,14 @@ end DDM.RawMesh
 
 A Euclidean inversion identity yields a scaled Ptolemy inequality, including zero vectors.
 
-```mermaid
+<p id="chapter-route-54" align="center"><a href="../../Visualization/routes/chapter-route-54.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-54-mobile.svg"><img src="../../Visualization/routes/chapter-route-54.svg" width="1080" alt="Euclidean inversion and the distance estimate"></picture></a></p><p><strong>Fig. A12.</strong> Euclidean inversion and the distance estimate.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     ptolemy --> vanishes
     ptolemy --> distance
     ptolemy --> scaled
     ptolemy --> combine
     ptolemy --> subtraction
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · Inversion</summary>
@@ -2104,13 +2104,13 @@ end DDM.Inversion
 
 A single residual plus a proposed correction suffices to test a worst-case contraction. The base step remains admissible.
 
-```mermaid
+<p id="chapter-route-55" align="center"><a href="../../Visualization/routes/chapter-route-55.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-55-mobile.svg"><img src="../../Visualization/routes/chapter-route-55.svg" width="1080" alt="A residual test for a proposed correction"></picture></a></p><p><strong>Fig. A13.</strong> A residual test for a proposed correction.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     approved --> backup
     guarded_proposal --> approved
     guarded_proposal --> certified_step
     history --> guarded_proposal
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · SafeStep</summary>
@@ -2217,13 +2217,13 @@ end DDM.SafeStep
 
 Indistinguishable observations imply a minimax lower bound. Two disjoint valid pools ignore the incomplete suffix.
 
-```mermaid
+<p id="chapter-route-56" align="center"><a href="../../Visualization/routes/chapter-route-56.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-56-mobile.svg"><img src="../../Visualization/routes/chapter-route-56.svg" width="1080" alt="Indistinguishable observations"></picture></a></p><p><strong>Fig. A14.</strong> Indistinguishable observations.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     alias_bound --> reversed
     tube --> same_prefix
     invisible_pair --> alias_bound
     invisible_pair --> same_prefix
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · Sampling</summary>
@@ -2309,11 +2309,11 @@ end DDM.Sampling
 
 Integrate quadratic nodal traces with exact element mass forms. A special mode reduces the mixed pairing to a boundary term and one linear functional.
 
-```mermaid
+<p id="chapter-route-57" align="center"><a href="../../Visualization/routes/chapter-route-57.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-57-mobile.svg"><img src="../../Visualization/routes/chapter-route-57.svg" width="1080" alt="Quadratic traces on intersecting meshes"></picture></a></p><p><strong>Fig. A15.</strong> Quadratic traces on intersecting meshes.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     mass_nonneg --> positive
     corner_rule --> split
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · CrossedCell</summary>
@@ -2425,12 +2425,12 @@ end DDM.CrossedCell
 
 A polynomial envelope enforces both axial endpoints. Finite sums give its exact squared mass and increment budget.
 
-```mermaid
+<p id="chapter-route-58" align="center"><a href="../../Visualization/routes/chapter-route-58.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-58-mobile.svg"><img src="../../Visualization/routes/chapter-route-58.svg" width="1080" alt="An axial mode with fixed ends"></picture></a></p><p><strong>Fig. A16.</strong> An axial mode with fixed ends.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     trial_mass --> sum_amp
     trial_mass --> sum_delta
     budget_eq --> sum_delta
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · AxialWave</summary>
@@ -2524,7 +2524,7 @@ end DDM.AxialWave
 
 Telescoping and completion of a square give an upper bound on the inf-sup constant that tends to zero even with unrestricted tests.
 
-```mermaid
+<p id="chapter-route-59" align="center"><a href="../../Visualization/routes/chapter-route-59.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-59-mobile.svg"><img src="../../Visualization/routes/chapter-route-59.svg" width="1080" alt="The upper bound for crossed traces"></picture></a></p><p><strong>Fig. A17.</strong> The upper bound for crossed traces.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     column --> square
     column --> cancel
@@ -2537,7 +2537,7 @@ flowchart LR
     small_pairing --> inf_sup_upper
     fails --> small_pairing
     no_uniform --> fails
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · CrossedTrace</summary>
@@ -2688,7 +2688,7 @@ end DDM.CrossedTrace
 
 Two rational sums of squares imply a uniform lower bound for a fixed positive share of nodal transfer.
 
-```mermaid
+<p id="chapter-route-60" align="center"><a href="../../Visualization/routes/chapter-route-60.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-60-mobile.svg"><img src="../../Visualization/routes/chapter-route-60.svg" width="1080" alt="A lower bound for blended transfer"></picture></a></p><p><strong>Fig. A18.</strong> A lower bound for blended transfer.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     compatible --> cross_identity
     direct --> mass_identity
@@ -2699,7 +2699,7 @@ flowchart LR
     lower_bound --> diagonal
     uniform --> comparison
     uniform --> lower_bound
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · TraceBlend</summary>
@@ -2789,12 +2789,12 @@ end DDM.TraceBlend
 
 Certify an evaluated history proposal by its full defect estimate. Finite termination allows either check and immediate exit on a certified candidate.
 
-```mermaid
+<p id="chapter-route-61" align="center"><a href="../../Visualization/routes/chapter-route-61.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-61-mobile.svg"><img src="../../Visualization/routes/chapter-route-61.svg" width="1080" alt="Checking a proposal from iteration history"></picture></a></p><p><strong>Fig. A19.</strong> Checking a proposal from iteration history.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     accepted --> reverse_bound
     terminates --> accepted
     terminates --> prior
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · TrialAudit</summary>
@@ -2900,13 +2900,13 @@ end DDM.TrialAudit
 
 Euclidean clipping is firmly nonexpansive. Stack balls with distinct radii before applying a contractive pullback.
 
-```mermaid
+<p id="chapter-route-62" align="center"><a href="../../Visualization/routes/chapter-route-62.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-62-mobile.svg"><img src="../../Visualization/routes/chapter-route-62.svg" width="1080" alt="Radial clipping of stress blocks"></picture></a></p><p><strong>Fig. A20.</strong> Radial clipping of stress blocks.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     firm_clip --> inside
     firm_clip --> normal
     firm_each --> firm_clip
     centered_blocks --> firm_each
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · RadialLaw</summary>
@@ -2993,7 +2993,7 @@ end DDM.RadialLaw
 
 Summation by parts isolates two boundary sums. A vertical-midpoint test on one side has exactly computable mass and pairing.
 
-```mermaid
+<p id="chapter-route-63" align="center"><a href="../../Visualization/routes/chapter-route-63.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-63-mobile.svg"><img src="../../Visualization/routes/chapter-route-63.svg" width="1080" alt="Cancellation by summation by parts"></picture></a></p><p><strong>Fig. A21.</strong> Cancellation by summation by parts.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     by_parts --> increment_step
     one_column --> cell_value
@@ -3008,7 +3008,7 @@ flowchart LR
     realized --> probe_ends
     realized --> pairing
     realized --> probe_mass
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · Cancellation</summary>
@@ -3135,7 +3135,7 @@ end DDM.Cancellation
 
 A dual upper estimate and the boundary probe give matching powers for the axial witness on clamped squares.
 
-```mermaid
+<p id="chapter-route-64" align="center"><a href="../../Visualization/routes/chapter-route-64.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-64-mobile.svg"><img src="../../Visualization/routes/chapter-route-64.svg" width="1080" alt="A boundary probe and its dual estimate"></picture></a></p><p><strong>Fig. A22.</strong> A boundary probe and its dual estimate.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     local_bounds --> triangle_bound
     core --> local_bounds
@@ -3146,7 +3146,7 @@ flowchart LR
     sandwich --> surface
     sandwich --> size_wave
     sandwich --> powers
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · SideEstimate</summary>
@@ -3288,7 +3288,7 @@ end DDM.SideEstimate
 
 A quartic sequence and its two discrete differences obey mesh-independent weighted energy inequalities.
 
-```mermaid
+<p id="chapter-route-65" align="center"><a href="../../Visualization/routes/chapter-route-65.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-65-mobile.svg"><img src="../../Visualization/routes/chapter-route-65.svg" width="1080" alt="Bounds for the quartic envelope"></picture></a></p><p><strong>Fig. A23.</strong> Bounds for the quartic envelope.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     sum_energy --> zeroEnds
     sum_energy --> advance
@@ -3296,7 +3296,7 @@ flowchart LR
     estimates --> curvature
     estimates --> sum_energy
     estimates --> growth
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · Envelope</summary>
@@ -3404,12 +3404,12 @@ end DDM.Envelope
 
 Two explicit flux differences telescope. The remaining pairing depends on second differences and products of first differences.
 
-```mermaid
+<p id="chapter-route-66" align="center"><a href="../../Visualization/routes/chapter-route-66.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-66-mobile.svg"><img src="../../Visualization/routes/chapter-route-66.svg" width="1080" alt="Telescoping fluxes"></picture></a></p><p><strong>Fig. A24.</strong> Telescoping fluxes.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     difference --> local_data
     difference --> expansion
     telescoping --> difference
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · Taper</summary>
@@ -3511,7 +3511,7 @@ end DDM.Taper
 
 A doubly tapered wave yields an inverse-square upper bound for the inf-sup constant, even with unrestricted tests.
 
-```mermaid
+<p id="chapter-route-67" align="center"><a href="../../Visualization/routes/chapter-route-67.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-67-mobile.svg"><img src="../../Visualization/routes/chapter-route-67.svg" width="1080" alt="An upper bound from a tapered wave"></picture></a></p><p><strong>Fig. A25.</strong> An upper bound from a tapered wave. In the narrow layout, identical labels across panels refer to the same node.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     residual_bound --> control
     weighted --> product
@@ -3523,7 +3523,7 @@ flowchart LR
     global_bound --> combine
     quadratic_decay --> test_size
     quadratic_decay --> global_bound
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · MixedBound</summary>
@@ -3668,7 +3668,7 @@ end DDM.MixedBound
 
 An exact local sum of squares and a discrete Poincaré bound give the matching lower order for every trial with zero ends.
 
-```mermaid
+<p id="chapter-route-68" align="center"><a href="../../Visualization/routes/chapter-route-68.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-68-mobile.svg"><img src="../../Visualization/routes/chapter-route-68.svg" width="1080" alt="The contribution of an anchored column"></picture></a></p><p><strong>Fig. A26.</strong> The contribution of an anchored column.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     local_bound --> local_identity
     column_bound --> local_bound
@@ -3678,7 +3678,7 @@ flowchart LR
     same_test --> assembled
     lower --> same_test
     optimal_order --> lower
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · Anchored</summary>
@@ -3808,13 +3808,13 @@ end DDM.Anchored
 
 A mesh-dependent blend retains the sum of the two scales up to constants. Uniform stability forces a positive nodal share on sufficiently fine squares.
 
-```mermaid
+<p id="chapter-route-69" align="center"><a href="../../Visualization/routes/chapter-route-69.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-69-mobile.svg"><img src="../../Visualization/routes/chapter-route-69.svg" width="1080" alt="The two terms in the transfer rate"></picture></a></p><p><strong>Fig. A27.</strong> The two terms in the transfer rate.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     global_quadratic --> local_quadratic
     transfer_upper --> global_quadratic
     upper_rate --> transfer_upper
     necessary_share --> upper_rate
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · BlendRate</summary>
@@ -3923,7 +3923,7 @@ end DDM.BlendRate
 
 A uniform inf-sup bound holds when no two consecutive cells along a column both reverse the diagonal.
 
-```mermaid
+<p id="chapter-route-70" align="center"><a href="../../Visualization/routes/chapter-route-70.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-70-mobile.svg"><img src="../../Visualization/routes/chapter-route-70.svg" width="1080" alt="A mesh with alternating cells"></picture></a></p><p><strong>Fig. A28.</strong> A mesh with alternating cells.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     cell_step --> credit_nn
     cell_step --> corner
@@ -3931,7 +3931,7 @@ flowchart LR
     column --> cell_step
     uniform --> column
     uniform --> comparison
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · Alternating</summary>

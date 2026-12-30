@@ -6,9 +6,9 @@ We extend [the linear assembly theorem](../../DDM/Assembly.lean) and the [two-bo
 
 [Transfer](#work-and-force-transfer) · [Local equilibrium](#a-nonlinear-subdomain-with-a-unique-interior-state) · [Assembly](#contraction-of-the-assembled-iteration) · [Stopping rule](#residual-tests-for-an-inexact-field) · [Example](#three-subdomains-with-two-shared-interfaces) · [Without an anchor](#load-support-by-the-subdomains) · [Sources](#theory-and-sources) · [Proof paths](#proof-dependencies) · [Replay](#reproduce-the-results) · [Main study](../../README.md)
 
-![Three discrete spring networks with different edge nodes and the nodal errors on both interfaces for two load directions](grid.svg)
+<p align="center"><a href="grid.svg"><picture><source media="(max-width: 680px)" srcset="grid-mobile.svg"><img src="grid.svg" width="1080" alt="Three discrete spring networks with different edge nodes and the nodal errors on both interfaces for two load directions"></picture></a></p>
 
-**Figure 1.** Orange diamonds mark the shared trace variables, blue circles the local boundary samples, green circles the internal variables and black squares the fixed ends. The horizontal gaps separate trace representations. Vertical lines on the boundaries show the grids. Only horizontal links and the central vertical links within each strip are springs. Panels (b) and (c) use the same logarithmic scale. Each group of three values is indexed by the interface coordinate. The reference is the unreduced nonlinear system.
+**Fig. 1.** Orange diamonds mark the shared trace variables, blue circles the local boundary samples, green circles the internal variables and black squares the fixed ends. The horizontal gaps separate trace representations. Vertical lines on the boundaries show the grids. Only horizontal links and the central vertical links within each strip are springs. Panels (b) and (c) use the same logarithmic scale. Each group of three values is indexed by the interface coordinate. The reference is the unreduced nonlinear system. The lower panels compare the nodal errors under the two opposite loads on the same networks. [Figure scripts](../../docs/FIGURES.md#supplementary-plots)
 
 ## Work and force transfer
 
@@ -193,9 +193,9 @@ The script integrates products of P1 shape functions on every interval of the un
 
 The inexpensive predictor reuses the last exact state of each strip and applies the unit-slope linearized displacement map to the trace increment. It evaluates the nonlinear stress and projects to static equilibrium. This is a deterministic approximation with no network training. The guarded methods refresh exact states either together or one at a time in order of decreasing local gap. Each repair recomputes the residual. The unchecked method stops on $V$ alone. The remaining methods stop on $U$.
 
-![Residual, full error and certified bound on a common scale, with exact local solve indices](traces.svg)
+<p align="center"><a href="traces.svg"><picture><source media="(max-width: 680px)" srcset="traces-mobile.svg"><img src="traces.svg" width="1080" alt="Residual, full error and certified bound on a common scale, with exact local solve indices"></picture></a></p>
 
-**Figure 2.** Positive load. The left panel records the unused bound and field error after each unchecked approximation. The right panel checks the selected pair. Each square in panel (c) is one exact local response, including any needed at the final check. The vertical axes in (a) and (b) are logarithmic.
+**Fig. 2.** Positive load. The left panel records the unused bound and field error after each unchecked approximation. The right panel checks the selected pair. Each square in panel (c) is one exact local response, including any needed at the final check. The vertical axes in (a) and (b) are logarithmic. $k$ counts completed updates.
 
 | Load | Method | Updates | Exact local evaluations | Full error $\sqrt W$ | Bound $\sqrt U$ |
 |---|---|---:|---:|---:|---:|
@@ -280,9 +280,9 @@ P_3=\frac{1}{18}\begin{bmatrix}
 
 `network.py` integrates the P1 basis functions with rational arithmetic. Starting from the resulting mass and cross-mass matrices, `PatchLoss` proves uniqueness of the two matrix solutions, reproduction of every affine function and loss of the indicated mode. `failure` then rules out a unique unanchored solution when every $B_i$ factors as $T_iP_2+U_iP_3$. The entries of the integration matrices are explicit data for Lean. This example explains why conservation of work alone cannot establish uniqueness.
 
-![A reproduced ramp, a nonzero shared displacement that both grids project to zero, and error histories on the separate three-strip problem without the identity anchor](visibility.svg)
+<p align="center"><a href="visibility.svg"><picture><source media="(max-width: 680px)" srcset="visibility-mobile.svg"><img src="visibility.svg" width="1080" alt="A reproduced ramp, a nonzero shared displacement that both grids project to zero, and error histories on the separate three-strip problem without the identity anchor"></picture></a></p>
 
-**Figure 3.** Panels (a) and (b) use the small four-node counterexample. The projected curves coincide in both panels. Panels (c) and (d) return to the three strips of Figure 1 and remove the linear identity anchor while keeping the fixed outer ends. The numbers label the first certified update counts.
+**Fig. 3.** Panels (a) and (b) use the small four-node counterexample. The projected curves coincide in both panels. Panels (c) and (d) return to the three strips of Figure 1 and remove the linear identity anchor while keeping the fixed outer ends. The numbers label the first certified update counts. $u$ is displacement on the shared trace and $k$ counts completed updates.
 
 For those three strips $\alpha_i=1$. Stack the $B_i$ vertically into $B$ and use the block diagonal $G$ of all $G_i$. Write $Q=I-G(G^TG)^{-1}G^T$. With $K=B^TQB$, set
 
@@ -332,38 +332,38 @@ The arrows in these diagrams lead from a result to a declaration in its Lean pro
 
 ### MortarWork graph
 
-```mermaid
+<p id="chapter-route-13" align="center"><a href="../../Visualization/routes/chapter-route-13.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-13-mobile.svg"><img src="../../Visualization/routes/chapter-route-13.svg" width="1080" alt="Virtual work on a mortar interface"></picture></a></p><p><strong>Fig. A1.</strong> Virtual work on a mortar interface.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart TD
     unique_minimum --> excess --> mass_equation
     patch_moment --> patch_iff --> mass_equation
     patch_moment --> retained_moment
     density_iff --> work_iff_adjoint
     incompatible --> work_iff_adjoint
-```
+```</pre></details>
 
 ### SecantLaw graph
 
-```mermaid
+<p id="chapter-route-14" align="center"><a href="../../Visualization/routes/chapter-route-14.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-14-mobile.svg"><img src="../../Visualization/routes/chapter-route-14.svg" width="1080" alt="Secant bounds for interface laws"></picture></a></p><p><strong>Fig. A2.</strong> Secant bounds for interface laws.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart TD
     diagonal --> scalar_bounds
     saturation_sector --> saturate
     spring_sector --> spring
     law_solve --> fixed_of_squared --> metric_square
     law_solve --> step_square --> expand
-```
+```</pre></details>
 
 ### NonlinearPorts graph
 
-```mermaid
+<p id="chapter-route-15" align="center"><a href="../../Visualization/routes/chapter-route-15.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-15-mobile.svg"><img src="../../Visualization/routes/chapter-route-15.svg" width="1080" alt="Elimination at nonlinear interfaces"></picture></a></p><p><strong>Fig. A3.</strong> Elimination at nonlinear interfaces.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart TD
     solve_interior --> core_law --> adjoint_bound
     gap_bounds --> twice_sum
     gap_bounds --> young
-```
+```</pre></details>
 
 ### TraceAssembly graph
 
-```mermaid
+<p id="chapter-route-16" align="center"><a href="../../Visualization/routes/chapter-route-16.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-16-mobile.svg"><img src="../../Visualization/routes/chapter-route-16.svg" width="1080" alt="Trace assembly and contraction"></picture></a></p><p><strong>Fig. A4.</strong> Trace assembly and contraction. In the narrow layout, identical labels across panels refer to the same node.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart TD
     full_solve --> coupled --> contraction --> sector
     exact_convergence --> contraction
@@ -372,11 +372,11 @@ flowchart TD
     sector --> assemble_work
     sector --> balanced --> local_exists
     layered_work --> sum_work
-```
+```</pre></details>
 
 ### CoupledGuard graph
 
-```mermaid
+<p id="chapter-route-17" align="center"><a href="../../Visualization/routes/chapter-route-17.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-17-mobile.svg"><img src="../../Visualization/routes/chapter-route-17.svg" width="1080" alt="Stopping after a certified update"></picture></a></p><p><strong>Fig. A5.</strong> Stopping after a certified update. In the narrow layout, identical labels across panels refer to the same node.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart TD
     first_stop --> certified_history --> update_bounds
     first_stop --> selected --> cleaned_static
@@ -384,11 +384,11 @@ flowchart TD
     update_bounds --> sector_defect --> gap_estimates
     update_bounds --> algebra_step
     certified_history --> reliable --> gap_estimates
-```
+```</pre></details>
 
 ### MortarBounds graph
 
-```mermaid
+<p id="chapter-route-18" align="center"><a href="../../Visualization/routes/chapter-route-18.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-18-mobile.svg"><img src="../../Visualization/routes/chapter-route-18.svg" width="1080" alt="Bounds from mortar measurements"></picture></a></p><p><strong>Fig. A6.</strong> Bounds from mortar measurements.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart TD
     mortar_cover --> stable --> mass_split --> residual_cost
     lossless --> mass_split
@@ -396,11 +396,11 @@ flowchart TD
     smallest --> pass_full
     pass_iff --> remaining
     pass_iff --> splice_static
-```
+```</pre></details>
 
 ### FreeTrace graph
 
-```mermaid
+<p id="chapter-route-19" align="center"><a href="../../Visualization/routes/chapter-route-19.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-19-mobile.svg"><img src="../../Visualization/routes/chapter-route-19.svg" width="1080" alt="Observable modes of a free trace"></picture></a></p><p><strong>Fig. A7.</strong> Observable modes of a free trace.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart TD
     solve_all --> solve --> free_law --> strong
     exact_step --> strong
@@ -408,15 +408,15 @@ flowchart TD
     lost_mode --> nonunique --> hidden
     stopping --> inexact_step
     stopping --> reliable_free
-```
+```</pre></details>
 
 ### PatchLoss graph
 
-```mermaid
+<p id="chapter-route-20" align="center"><a href="../../Visualization/routes/chapter-route-20.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-20-mobile.svg"><img src="../../Visualization/routes/chapter-route-20.svg" width="1080" alt="A lost patch mode"></picture></a></p><p><strong>Fig. A8.</strong> A lost patch mode.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart TD
     failure --> patch_failure --> affine
     patch_failure --> invisible --> a
-```
+```</pre></details>
 
 ### Paths through earlier proofs
 

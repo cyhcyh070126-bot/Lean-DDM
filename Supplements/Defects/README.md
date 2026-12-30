@@ -181,9 +181,9 @@ The [layered plane strain mesh](../Inexact/README.md#results-on-the-elasticity-m
 
 ### Three choices of directions
 
-![Bounds for the same two outputs under independent PCG, shared line minimization and conjugate directions](directions.svg)
+<p align="center"><a href="directions.svg"><picture><source media="(max-width: 680px)" srcset="directions-mobile.svg"><img src="directions.svg" width="1080" alt="Bounds for the same two outputs under independent PCG, shared line minimization and conjugate directions"></picture></a></p><p><strong>Fig. 1.</strong> Independent patch solves, a shared line search and conjugate directions give different bounds for the same two outputs.</p>
 
-Let $N=\mathrm{diag}(M)/256$, where the diagonal operation retains only diagonal entries. The script checks $0\prec N\prec M$ and uses $W=N$ for this comparison. Each PCG round takes one independent Jacobi-preconditioned CG step for each patch and each load. The two shared methods process **two** proposed directions per round, the current primal and adjoint PCG increments stacked across the two patches. Each nonzero direction is rescaled to maximum absolute entry $2^{16}$ and rounded to integers by $\lfloor x+1/2\rfloor$. This rounding changes the proposals only. All reactions, line coefficients and decisions use exact rationals.
+Let $N=\mathrm{diag}(M)/256$, where the diagonal operation retains only diagonal entries. The script checks $0\prec N\prec M$ and uses $W=N$ for this comparison. Each PCG round takes one independent Jacobi-preconditioned CG step for each patch and each load. The two shared methods process **two** proposed directions per round, the current primal and adjoint PCG increments stacked across the two patches. Each nonzero direction is rescaled to maximum absolute entry $2^{16}$ and rounded to integers by $\lfloor x+1/2\rfloor$. This rounding changes the proposals only. All reactions, line coefficients and decisions use exact rationals. [Figure scripts](../../docs/FIGURES.md#supplementary-plots)
 
 The first shared variant takes the proposals directly. The second orthogonalizes them against the full history in $T=MN^{-1}M-M$ before performing the same two line minimizations. For both outputs the script checks a positive definite $T$ and 24 nonzero, mutually conjugate directions, which guarantee spanning in 24 dimensions. It also checks every matrix decrement, interval inclusion, and exact equality of the final matrix to the reference.
 
@@ -200,9 +200,9 @@ PCG loses inclusion at rounds 7 and 10 for displacement and 7, 8 and 10 for stre
 
 ### Two different sources of uncertainty
 
-![Effects of inner correction iterations and five prescribed force perturbations on the bounds](budgets.svg)
+<p align="center"><a href="budgets.svg"><picture><source media="(max-width: 680px)" srcset="budgets-mobile.svg"><img src="budgets.svg" width="1080" alt="Effects of inner correction iterations and five prescribed force perturbations on the bounds"></picture></a></p>
 
-**Panel (a).** Stop the initial $M$ solves after two PCG steps. Pass their remaining loads to $W=(M+N)/2$. Take zero to twelve PCG steps on $W$ and close the remaining defect with the diagonal $N$. The script verifies both matrix comparisons. Each resulting interval contains the interval with an exact $W$ solve, which contains the one from exact $M$ solves. Here the finite chain is tested independently at each inner count. No monotonicity across these PCG counts is assumed.
+**Fig. 2. Panel (a).** Stop the initial $M$ solves after two PCG steps. Pass their remaining loads to $W=(M+N)/2$. Take zero to twelve PCG steps on $W$ and close the remaining defect with the diagonal $N$. The script verifies both matrix comparisons. Each resulting interval contains the interval with an exact $W$ solve, which contains the one from exact $M$ solves. Here the finite chain is tested independently at each inner count. No monotonicity across these PCG counts is assumed. Panel (a) counts inner correction iterations. The abscissa in (b) is the magnitude of the omitted tip force.
 
 | Correction work | Tip bound | Stress bound |
 |---|---:|---:|
@@ -236,7 +236,7 @@ These excerpts show direct references from a result to a declaration used in its
 
 ### DefectChain graph
 
-```mermaid
+<p id="chapter-route-05" align="center"><a href="../../Visualization/routes/chapter-route-05.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-05-mobile.svg"><img src="../../Visualization/routes/chapter-route-05.svg" width="1080" alt="A chain of local error bounds"></picture></a></p><p><strong>Fig. A1.</strong> A chain of local error bounds.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart TD
     chain_decision --> sound --> lift --> split
     chain_decision --> bounds --> signed --> nonneg_pair
@@ -244,11 +244,11 @@ flowchart TD
     sound --> exact_valid --> attained
     encloses_exact --> nesting
     encloses_exact --> least --> pair_value
-```
+```</pre></details>
 
 ### SharedLine graph
 
-```mermaid
+<p id="chapter-route-06" align="center"><a href="../../Visualization/routes/chapter-route-06.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-06-mobile.svg"><img src="../../Visualization/routes/chapter-route-06.svg" width="1080" alt="One correction along a common line"></picture></a></p><p><strong>Fig. A2.</strong> One correction along a common line.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart TD
     line_interval --> decrease --> rank_one --> gain --> optimal
     optimal --> expansion
@@ -256,21 +256,21 @@ flowchart TD
     interval_limit --> sweep_limit --> cross_excess
     sweep_limit --> sweep_contract --> self_contract --> minimal --> optimal
     sweep_contract --> no_increase --> minimal
-```
+```</pre></details>
 
 ### ConjugateCertificate graph
 
-```mermaid
+<p id="chapter-route-07" align="center"><a href="../../Visualization/routes/chapter-route-07.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-07-mobile.svg"><img src="../../Visualization/routes/chapter-route-07.svg" width="1080" alt="Conjugate directions and error certificates"></picture></a></p><p><strong>Fig. A3.</strong> Conjugate directions and error certificates.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart TD
     exact_pair --> exact_diagonal --> vanish --> all_zero --> keep --> preserve
     exact_diagonal --> ran
     path_interval --> path_decrease --> solve_reply
     symmetric --> formula --> solve_reply
-```
+```</pre></details>
 
 ### LoadBudget graph
 
-```mermaid
+<p id="chapter-route-08" align="center"><a href="../../Visualization/routes/chapter-route-08.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-08-mobile.svg"><img src="../../Visualization/routes/chapter-route-08.svg" width="1080" alt="Corrections with an uncertain load"></picture></a></p><p><strong>Fig. A4.</strong> Corrections with an uncertain load.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart TD
     robust_output --> signed_budget --> pay --> dual_bound
     pay --> root_bound
@@ -278,7 +278,7 @@ flowchart TD
     robust_step --> true_drop
     unit_data --> from_lower_metric
     sharp --> padding
-```
+```</pre></details>
 
 ## Sources and scope
 

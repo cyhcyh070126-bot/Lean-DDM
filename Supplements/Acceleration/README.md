@@ -4,9 +4,9 @@
 
 A solver can certify one requested output before it has recovered the entire discrete solution. On the layered plane strain mesh below, three tests first certify the same two outputs at steps **3, 4 and 6**. They require different auxiliary solves. The step counts alone do not measure cost.
 
-![Absolute error and three upper bounds at the first six iterates for vertical tip displacement and one element stress](checks.svg)
+<p align="center"><a href="checks.svg"><picture><source media="(max-width: 680px)" srcset="checks-mobile.svg"><img src="checks.svg" width="1080" alt="Absolute error and three upper bounds at the first six iterates for vertical tip displacement and one element stress"></picture></a></p>
 
-At each conjugate direction step $k$, each solid, dashed or dash-dotted curve is an upper bound on the absolute error of the same candidate in that panel. The dotted curve uses the independently assembled reference. The shaded region is the absolute tolerance $0.01$. At step 6 all plotted quantities vanish exactly and cannot appear on the logarithmic axis. A point above the shaded region on an upper-bound curve is inconclusive by itself.
+**Fig. 1.** At each conjugate direction step $k$, each solid, dashed or dash-dotted curve is an upper bound on the absolute error of the same candidate in that panel. The dotted curve uses the independently assembled reference. The shaded region is the absolute tolerance $0.01$. At step 6 all plotted quantities vanish exactly and cannot appear on the logarithmic axis. A point above the shaded region on an upper-bound curve is inconclusive by itself. The outputs are the vertical displacement at the tip and a stress in a single element. [Figure scripts](../../docs/FIGURES.md#supplementary-plots)
 
 ## Finite termination of the projected iteration
 
@@ -355,7 +355,7 @@ Arrows point from declarations to their direct proof dependencies. The replay ch
 
 ### Directions graph
 
-```mermaid
+<p id="chapter-route-01" align="center"><a href="../../Visualization/routes/chapter-route-01.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-01-mobile.svg"><img src="../../Visualization/routes/chapter-route-01.svg" width="1080" alt="Finite termination along conjugate directions"></picture></a></p><p><strong>Fig. A1.</strong> Finite termination along conjugate directions. In the narrow layout, identical labels across panels refer to the same node.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart TD
     solve_from_guess --> terminal_field --> finite_stop --> at_capacity
     terminal_field --> recover_at_stop
@@ -365,11 +365,11 @@ flowchart TD
     at_capacity --> active_or_stop --> new_direction --> orth_conjugate
     new_direction --> orth_work
     no_worse --> advantage --> split_response
-```
+```</pre></details>
 
 ### Outputs graph
 
-```mermaid
+<p id="chapter-route-02" align="center"><a href="../../Visualization/routes/chapter-route-02.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-02-mobile.svg"><img src="../../Visualization/routes/chapter-route-02.svg" width="1080" alt="Error in one output functional"></picture></a></p><p><strong>Fig. A2.</strong> Error in one output functional.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart TD
     goal_circle --> signed_remainder --> correction_identity
     certified_output --> accept --> bracket
@@ -379,11 +379,11 @@ flowchart TD
     projected_primal --> projection_work
     arbitrary_forces --> best_residual
     arbitrary_forces --> goal_residual
-```
+```</pre></details>
 
 ### Patches graph
 
-```mermaid
+<p id="chapter-route-03" align="center"><a href="../../Visualization/routes/chapter-route-03.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-03-mobile.svg"><img src="../../Visualization/routes/chapter-route-03.svg" width="1080" alt="Additive updates on local patches"></picture></a></p><p><strong>Fig. A3.</strong> Additive updates on local patches. In the narrow layout, identical labels across panels refer to the same node.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart TD
     additive_limit --> additive_step --> patch_lower --> local_energy
     additive_step --> correction_work --> local_pair
@@ -392,7 +392,7 @@ flowchart TD
     patch_goal --> local_goal
     patch_goal --> weighted_test --> local_ball
     patch_nested --> shift_cost
-```
+```</pre></details>
 
 ## Replay from the Markdown
 
@@ -415,7 +415,7 @@ The script creates a new temporary directory, extracts the exact sources and che
 
 Each module compiles with `-DautoImplicit=false -DwarningAsError=true`, passes `leanchecker` and the adapted [project audit](../../Verification/Scripts/Audit.lean), and prints axiom dependencies for every named declaration. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. Source and direct-edge SHA-256 checksums are embedded in the replay. Its `dependency_graph.json` contains **458 declarations and 2,198 direct project edges** from these five modules, with 14 targets outside the five. The edges come from declaration types and proof bodies. The replay checks the diagrams against proof bodies and checks representative cross-module edges.
 
-In the printed artifacts directory run `python directions.py` and `python charts.py`. The second command runs `goals.py` and writes the SVG and a 600 dpi PNG using Matplotlib 3.10.6, NumPy and regular 9 pt serif panel titles. The tests use SymPy 1.14.0. `goals.py` prints four decision codes for the original candidate followed by four for the biased one. Within each group the tests are balanced, Euclidean, unshifted patches and shifted patches. `A` means accepted, `R` means rejected and `?` means undecided. The numerical programs check representative inputs and remain separate from the Lean proofs.
+In the printed artifacts directory run `python directions.py` and `python charts.py`. The second command runs `goals.py` and writes the SVG and a 600 dpi PNG using Matplotlib 3.10.6, NumPy and the original plotting defaults. The tests use SymPy 1.14.0. `goals.py` prints four decision codes for the original candidate followed by four for the biased one. Within each group the tests are balanced, Euclidean, unshifted patches and shifted patches. `A` means accepted, `R` means rejected and `?` means undecided. The numerical programs check representative inputs and remain separate from the Lean proofs.
 
 <details>
 <summary>Replay and extract the five proof graphs</summary>

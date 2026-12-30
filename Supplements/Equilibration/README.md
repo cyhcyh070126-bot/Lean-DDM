@@ -4,9 +4,9 @@
 
 Given a continuous displacement $w$ and a locally equilibrated field $z$, their squared energy distance bounds both errors without a monolithic solve. A floating subdomain can still undergo a large rigid displacement at small energy cost.
 
-![Horizontal displacements in monolithic and repaired layered plane strain, their signed difference and three convergence histories with energy brackets](elasticity.svg)
+<p align="center"><a href="elasticity.svg"><picture><source media="(max-width: 680px)" srcset="elasticity-mobile.svg"><img src="elasticity.svg" width="1080" alt="Horizontal displacements in monolithic and repaired layered plane strain, their signed difference and three convergence histories with energy brackets"></picture></a></p>
 
-The two displacement panels share one scale. Dark dashed lines locate the interfaces. Panel (c) subtracts (a) from (b) on the original mesh. At dual step $k$, the bottom panels bound the energy error of the *equilibrated* field, before the nearest-point repair used in (b). Shading marks the interval between the two computable bounds at the sampled steps. The layered 2D example has a visibly wider upper bound. All six panels use exact nodal calculations rounded only when plotting. See [the experiment](#three-vector-elasticity-tests).
+**Fig. 1.** The two displacement panels share one scale. Dark dashed lines locate the interfaces. Panel (c) subtracts (a) from (b) on the original mesh. At dual step $k$, the bottom panels bound the energy error of the *equilibrated* field, before the nearest-point repair used in (b). Shading marks the interval between the two computable bounds at the sampled steps. The layered 2D example has a visibly wider upper bound. All six panels use exact nodal calculations rounded only when plotting. See [the experiment](#three-vector-elasticity-tests). The coordinates $x$ and $y$ refer to the undeformed mesh. [Figure scripts](../../docs/FIGURES.md#supplementary-plots)
 
 ## Error bounds for the two fields
 
@@ -160,7 +160,7 @@ The named declarations give discrete output bounds under local equilibrium and t
 
 Here an arrow points **from a theorem to a declaration its proof invokes directly**. The diagram shows a selection. The replay below checks every arrow against Lean's proof bodies and writes all local and project references to a separate file.
 
-```mermaid
+<p id="chapter-route-09" align="center"><a href="../../Visualization/routes/chapter-route-09.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-09-mobile.svg"><img src="../../Visualization/routes/chapter-route-09.svg" width="1080" alt="Equilibration and the hypercircle estimate"></picture></a></p><p><strong>Fig. A1.</strong> Equilibration and the hypercircle estimate.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart TD
     frame_convergence --> frame_bound --> q_cauchy
     frame_convergence --> pair_convergence --> pair_contracts --> greedy_bound
@@ -176,7 +176,7 @@ flowchart TD
     rigid_witness --> repair_exact
     rebalance --> balance_iff --> span_work
     rebalance --> repair_exists --> repair_solve
-```
+```</pre></details>
 
 ## Reproduce the checks
 

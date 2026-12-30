@@ -125,9 +125,9 @@ The two proofs use different representations. The run estimate uses indexed rect
 
 ## Numerical checks
 
-![A central four by four patch and two full versus reduced minimum-gain plots](locality.svg)
+<p align="center"><a href="locality.svg"><picture><source media="(max-width: 680px)" srcset="locality-mobile.svg"><img src="locality.svg" width="1080" alt="A central four by four patch and two full versus reduced minimum-gain plots"></picture></a></p>
 
-**Figure 1.** (a) The tinted cells reverse the source diagonal. Dots mark all 81 retained nodes, including those on the patch boundary. Dark horizontal edges are clamped. (b,c) A centered square and a centered vertical strip of width $k$ share the same target. Lines join dense reference values. Hollow symbols show the Schur calculation. The diamond marks the common fully reversed endpoint. The abscissa gives the width $k$ in cells and the ordinate gives the minimum gain $\beta$. The vertical count of consecutive changes is $K$.
+**Fig. 1.** (a) The tinted cells reverse the source diagonal. Dots mark all 81 retained nodes, including those on the patch boundary. Dark horizontal edges are clamped. (b,c) A centered square and a centered vertical strip of width $k$ share the same target. Lines join dense reference values. Hollow symbols show the Schur calculation. The diamond marks the common fully reversed endpoint. The abscissa gives the width $k$ in cells and the ordinate gives the minimum gain $\beta$. The vertical count of consecutive changes is $K$. $k$ is the patch width in cells. [Figure scripts](../../docs/FIGURES.md#supplementary-plots)
 
 | Test | Comparisons | Largest absolute discrepancy |
 | --- | ---: | ---: |
@@ -244,7 +244,7 @@ Each arrow in the small diagrams runs from a result to a declaration used in its
 
 The mass projection is the extremizing test. Duality converts the quantified inequality into a matrix bound and identifies its sharp threshold.
 
-```mermaid
+<p id="chapter-route-21" align="center"><a href="../../Visualization/routes/chapter-route-21.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-21-mobile.svg"><img src="../../Visualization/routes/chapter-route-21.svg" width="1080" alt="Testing the trace ratio"></picture></a></p><p><strong>Fig. A1.</strong> Testing the trace ratio.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     bottom_iff --> pos
     bottom_iff --> has_input
@@ -254,7 +254,7 @@ flowchart LR
     exact_threshold --> bottom_iff
     exact_threshold --> gram_nn
     exact_threshold --> pairing_iff
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · TraceRatio</summary>
@@ -367,7 +367,7 @@ end DDM.TraceRatio
 
 Invertible changes on either side preserve the bound. This step permits the same elimination on both spaces and different normalizations afterward.
 
-```mermaid
+<p id="chapter-route-22" align="center"><a href="../../Visualization/routes/chapter-route-22.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-22-mobile.svg"><img src="../../Visualization/routes/chapter-route-22.svg" width="1080" alt="Changes of interface coordinates"></picture></a></p><p><strong>Fig. A2.</strong> Changes of interface coordinates. In the narrow layout, identical labels across panels refer to the same node.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     bound_iff --> pull_value
     bound_iff --> onto
@@ -379,7 +379,7 @@ flowchart LR
     bottom_change --> bound_iff
     bottom_change --> gram_change
     gain_change --> bottom_change
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · TraceChange</summary>
@@ -467,7 +467,7 @@ end DDM.TraceChange
 
 One shear removes the common off-diagonal blocks from all three matrices. It also splits the projected quadratic form.
 
-```mermaid
+<p id="chapter-route-23" align="center"><a href="../../Visualization/routes/chapter-route-23.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-23-mobile.svg"><img src="../../Visualization/routes/chapter-route-23.svg" width="1080" alt="Eliminating a common block"></picture></a></p><p><strong>Fig. A3.</strong> Eliminating a common block. In the narrow layout, identical labels across panels refer to the same node.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     shear_unit --> shear_det
     simultaneous --> right_eliminate
@@ -481,7 +481,7 @@ flowchart LR
     split_gram --> simultaneous
     split_gram --> diagonal_pos
     split_gram --> diagonal_gram
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · CommonBlock</summary>
@@ -578,7 +578,7 @@ end DDM.CommonBlock
 
 Split the bound, handle a missing block and compute the sharp lower gain.
 
-```mermaid
+<p id="chapter-route-24" align="center"><a href="../../Visualization/routes/chapter-route-24.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-24-mobile.svg"><img src="../../Visualization/routes/chapter-route-24.svg" width="1080" alt="The local inf–sup constant"></picture></a></p><p><strong>Fig. A4.</strong> The local inf–sup constant.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     threshold --> diagonal_bound
     inf_sup --> threshold
@@ -589,7 +589,7 @@ flowchart LR
     empty_exterior --> same_square
     empty_patch --> inf_sup
     empty_patch --> same_square
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · PatchMinimum</summary>
@@ -715,7 +715,7 @@ end DDM.PatchMinimum
 
 Mass factors turn the variational problem into an ordinary one. The normalized determinant separates the exterior factor for every real parameter.
 
-```mermaid
+<p id="chapter-route-25" align="center"><a href="../../Visualization/routes/chapter-route-25.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-25-mobile.svg"><img src="../../Visualization/routes/chapter-route-25.svg" width="1080" alt="Generalized eigenvalues on a patch"></picture></a></p><p><strong>Fig. A5.</strong> Generalized eigenvalues on a patch. In the narrow layout, identical labels across panels refer to the same node.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     pencil_gram --> pencil_change
     normal_unit --> factor_unit
@@ -730,7 +730,7 @@ flowchart LR
     spectrum_split --> apart_pencil
     all_modes --> spectrum_formula
     all_modes --> spectrum_split
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · PatchSpectrum</summary>
@@ -854,14 +854,14 @@ end DDM.PatchSpectrum
 
 Construct a real square factor by induction for each positive definite matrix, including dimension zero. This does not prescribe a numerical factorization.
 
-```mermaid
+<p id="chapter-route-26" align="center"><a href="../../Visualization/routes/chapter-route-26.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-26-mobile.svg"><img src="../../Visualization/routes/chapter-route-26.svg" width="1080" alt="A square factor of the mass matrix"></picture></a></p><p><strong>Fig. A6.</strong> A square factor of the mass matrix.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     combine --> block_form
     combine --> undo
     exists_factor --> relabel
     exists_factor --> unit_case
     exists_factor --> combine
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · MassFactor</summary>
@@ -961,7 +961,7 @@ end DDM.MassFactor
 
 Turn the row and column support condition into simultaneous block structure. Only one exterior correction is needed.
 
-```mermaid
+<p id="chapter-route-27" align="center"><a href="../../Visualization/routes/chapter-route-27.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-27-mobile.svg"><img src="../../Visualization/routes/chapter-route-27.svg" width="1080" alt="Restriction to a common patch"></picture></a></p><p><strong>Fig. A7.</strong> Restriction to a common patch.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     assembled --> additive
     reduced_definite --> shared
@@ -972,7 +972,7 @@ flowchart LR
     complete_spectrum --> reduced_definite
     reduction_exists --> reduced_definite
     reduction_exists --> localized
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · PatchSupport</summary>
@@ -1094,7 +1094,7 @@ end DDM.PatchSupport
 
 Reuse the extremal mode theorem for a shifted Gram matrix. The least squared gain is attained and equals the smallest real root, even for a singular mixed matrix.
 
-```mermaid
+<p id="chapter-route-28" align="center"><a href="../../Visualization/routes/chapter-route-28.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-28-mobile.svg"><img src="../../Visualization/routes/chapter-route-28.svg" width="1080" alt="The least trace mode"></picture></a></p><p><strong>Fig. A8.</strong> The least trace mode.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     mode_iff --> kernel_iff
     optimal_mode --> attained
@@ -1102,7 +1102,7 @@ flowchart LR
     smallest_root --> mode_iff
     smallest_root --> optimal_mode
     localized_root --> smallest_root
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · LeastMode</summary>
@@ -1218,13 +1218,13 @@ end DDM.LeastMode
 
 Read free nodes and impose zero on fixed nodes. Coverage makes the combined restriction injective. Positive local masses give a positive definite assembly. Changed cells preserve every exterior row and column.
 
-```mermaid
+<p id="chapter-route-29" align="center"><a href="../../Visualization/routes/chapter-route-29.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-29-mobile.svg"><img src="../../Visualization/routes/chapter-route-29.svg" width="1080" alt="Transfer of cell values"></picture></a></p><p><strong>Fig. A9.</strong> Transfer of cell values.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     detected --> read_node
     definite --> detected
     definite --> energy
     support --> on_cell
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · CellTransfer</summary>
@@ -1320,7 +1320,7 @@ end DDM.CellTransfer
 
 Check all three nine-node matrices against the two triangle orientations and the mixed subdivision form for arbitrary coefficients.
 
-```mermaid
+<p id="chapter-route-30" align="center"><a href="../../Visualization/routes/chapter-route-30.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-30-mobile.svg"><img src="../../Visualization/routes/chapter-route-30.svg" width="1080" alt="Element matrices on a nine-node patch"></picture></a></p><p><strong>Fig. A10.</strong> Element matrices on a nine-node patch.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     left_form --> patch
     left_form --> leftTable
@@ -1328,7 +1328,7 @@ flowchart LR
     right_form --> rightTable
     cross_form --> patch
     cross_form --> crossTable
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · TraceTables</summary>
@@ -1408,7 +1408,7 @@ end DDM.TraceTables
 
 The sum of squares on each triangle separates all six coefficients. Two triangles determine all nine patch values. Both assembled cell masses are positive definite.
 
-```mermaid
+<p id="chapter-route-31" align="center"><a href="../../Visualization/routes/chapter-route-31.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-31-mobile.svg"><img src="../../Visualization/routes/chapter-route-31.svg" width="1080" alt="Separation by cell energies"></picture></a></p><p><strong>Fig. A11.</strong> Separation by cell energies.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     mass_zero --> separates
     realized --> exchange
@@ -1416,7 +1416,7 @@ flowchart LR
     left_pos --> realized
     right_pos --> mass_zero
     right_pos --> realized
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · TracePositive</summary>
@@ -1496,7 +1496,7 @@ end DDM.TracePositive
 
 The final threshold uses only cell energies and mixed tests on the full side. The input is a covered node map with every changed free node retained. The spectrum statement allows an empty block.
 
-```mermaid
+<p id="chapter-route-32" align="center"><a href="../../Visualization/routes/chapter-route-32.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-32-mobile.svg"><img src="../../Visualization/routes/chapter-route-32.svg" width="1080" alt="The threshold on a diagonal patch"></picture></a></p><p><strong>Fig. A12.</strong> The threshold on a diagonal patch.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     spectrum --> support_pair
     spectrum --> masses
@@ -1505,7 +1505,7 @@ flowchart LR
     sharp --> work
     sharp --> target_energy
     sharp --> source_energy
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · DiagonalPatch</summary>
@@ -1619,12 +1619,12 @@ end DDM.DiagonalPatch
 
 Control the change in a weighted vertex square across one reversed cell. A matching cell can pay for the start of a run of any allowed length.
 
-```mermaid
+<p id="chapter-route-33" align="center"><a href="../../Visualization/routes/chapter-route-33.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-33-mobile.svg"><img src="../../Visualization/routes/chapter-route-33.svg" width="1080" alt="A weighted estimate per vertex"></picture></a></p><p><strong>Fig. A13.</strong> A weighted estimate per vertex.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     transition --> young
     reversed --> transition
     matching --> limits
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · RunWeight</summary>
@@ -1698,13 +1698,13 @@ end DDM.RunWeight
 
 Compute the shortest distance to a matching cell or the top boundary and prove its exact recurrence. A strip of height K or an isolated pattern gives a concrete bound.
 
-```mermaid
+<p id="chapter-route-34" align="center"><a href="../../Visualization/routes/chapter-route-34.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-34-mobile.svg"><img src="../../Visualization/routes/chapter-route-34.svg" width="1080" alt="Distance to a matching cell"></picture></a></p><p><strong>Fig. A14.</strong> Distance to a matching cell.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     shortest --> bound
     matched --> shortest
     step --> stop
     step --> shortest
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · RunLength</summary>
@@ -1782,12 +1782,12 @@ end DDM.RunLength
 
 Sum the weighted local estimate along each column. The resulting lower bound is independent of the overall grid dimensions for bounded vertical runs.
 
-```mermaid
+<p id="chapter-route-35" align="center"><a href="../../Visualization/routes/chapter-route-35.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-35-mobile.svg"><img src="../../Visualization/routes/chapter-route-35.svg" width="1080" alt="Stability on a run of cells"></picture></a></p><p><strong>Fig. A15.</strong> Stability on a run of cells.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     telescope --> local_step
     uniform --> telescope
     localized --> uniform
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · RunStability</summary>
@@ -1875,11 +1875,11 @@ end DDM.RunStability
 
 Quantify over every rectangular layout with the same run cap. The fully reversed square belongs to the family, so the existing upper obstruction matches the lower bound in its power of K.
 
-```mermaid
+<p id="chapter-route-36" align="center"><a href="../../Visualization/routes/chapter-route-36.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-36-mobile.svg"><img src="../../Visualization/routes/chapter-route-36.svg" width="1080" alt="Comparison across rectangular layouts"></picture></a></p><p><strong>Fig. A16.</strong> Comparison across rectangular layouts.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
     optimal_order --> lower
     optimal_order --> inclusion
-```
+```</pre></details>
 
 <details>
 <summary>Lean 4 · RunOrder</summary>

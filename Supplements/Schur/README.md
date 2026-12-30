@@ -176,7 +176,7 @@ The first module is the unchanged source for the [assembled Schur proofs](../../
 
 Each arrow follows a reference in the source theorem's proof term. The replay checks every displayed arrow against Lean. It also exports the complete type and body references.
 
-```mermaid
+<p id="chapter-route-71" align="center"><a href="../../Visualization/routes/chapter-route-71.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-71-mobile.svg"><img src="../../Visualization/routes/chapter-route-71.svg" width="1080" alt="Row constraints and the Schur estimate"></picture></a></p><p><strong>Fig. A1.</strong> Row constraints and the Schur estimate.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart LR
   sharp_rows --> feasible --> build_scale --> from_solve --> abs_solves
   synchronize --> common_rows --> gather_inner
@@ -187,7 +187,7 @@ flowchart LR
   automatic_bound --> family_test --> family_lower --> restored_square
   family_test --> witness_energy --> strip_family
   family_lower --> family_rows
-```
+```</pre></details>
 
 ## Reproduce the results
 
