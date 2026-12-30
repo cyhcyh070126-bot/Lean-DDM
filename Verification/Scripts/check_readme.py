@@ -233,7 +233,7 @@ def check():
     ext = {r["id"] for r in ref}
     added = dict(nodes=len({r["module"] for r in ref}), decl=len(ext),
                  deps=sum(v in ext for u,v in edges), leaves=sum(bool(r["module_line"]) for r in ref))
-    assert added == dict(nodes=26, decl=8120, deps=33345, leaves=3794)
+    assert added == dict(nodes=42, decl=8412, deps=34509, leaves=3914)
     assert f"{added['leaves']:,} entries" in main
     assert f"{counts['routes']} step-by-step proofs" in main
     assert len({r['id'] for r in ref if r['module_line'] and r['module'] == 'Ref.ColumnCut'}) == 71
@@ -241,8 +241,8 @@ def check():
     assert len({r['id'] for r in ref if r['module_line'] and r['module'] == 'Ref.ForceLoop'}) == 1821
     assert {graph["decl"][i][0] for i in graph["snippets"]} & ext == {
         r["id"] for r in ref if r["module_line"]}
-    assert sum(a.startswith("Ref.") for a,b in module_edges) == 24
-    assert sum(b.startswith("Ref.") for a,b in module_edges) == 30
+    assert sum(a.startswith("Ref.") for a,b in module_edges) == 55
+    assert sum(b.startswith("Ref.") for a,b in module_edges) == 81
     for name, digest in manifest["companion_inputs"].items():
         assert sha256((ROOT / "References" / name).read_bytes()).hexdigest() == digest, name
     for key, group in [("nodes", "modules"), ("decl", "declarations"),

@@ -15,6 +15,9 @@ on:
       - 'Visualization/source_revision.py'
       - 'References/check_weighted.py'
       - 'References/weighted_graph.csv'
+      - 'References/check_elasticity.py'
+      - 'References/elasticity_graph.csv'
+      - 'References/strip_test.py'
       - 'References/check_models.py'
       - 'References/model_graph.csv'
       - 'References/schur_graph.csv'
@@ -116,6 +119,10 @@ jobs:
           lean --version
           python3 Verification/Scripts/cache.py
           lake build
+      - name: Replay shear equilibrium, assembly, trace modes and the two-strip calculation
+        run: |
+          lake env python3 References/check_elasticity.py
+          python3 References/strip_test.py
       - name: Check the volume stopping example and its proof references
         run: lake env python3 References/check_field.py
       - name: Replay the Schur supplement and its strict ceiling result

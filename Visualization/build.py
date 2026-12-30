@@ -39,7 +39,7 @@ EXTRA = {'locations.csv':'sources.csv', 'declarations.csv':'claims.csv', 'depend
 
 
 REF = HERE.parent / 'References'
-REGISTERS = [n + '_graph.csv' for n in ('field', 'schur', 'model', 'newton', 'parallel', 'weighted', 'cut')]
+REGISTERS = [n + '_graph.csv' for n in ('field', 'schur', 'model', 'newton', 'parallel', 'weighted', 'cut', 'elasticity')]
 FILES = REGISTERS + ['companion_theorems.csv', 'companion_edges.csv']
 
 
@@ -52,16 +52,16 @@ def legacy(name):
     # Keep the Lean names intact. Prefix only the module key to disambiguate FieldStop.
     rows = read(REF / 'companion_theorems.csv')
     ts = {r['theorem']: r for r in rows}
-    assert len(ts) == len(rows) == 167
+    assert len(ts) == len(rows) == 287
     modules = {r['theorem'].split('.')[0]: r['source'] for r in rows}
-    assert len(modules) == 23
+    assert len(modules) == 39
     if name == 'locations.csv':
         return [dict(module='Ref.' + key, source=src, offset='0',
                      source_sha256=sha(HERE.parent / src)) for key, src in sorted(modules.items())]
     if name == 'declarations.csv':
         records = [row for f in REGISTERS for row in read(REF / f)]
         indexed = {r['declaration']: r for r in records}
-        assert len(indexed) == len(records) == 337
+        assert len(indexed) == len(records) == 629
         assert all(all(indexed[k][field] == r[field] for field in ('axioms', 'type_inputs', 'body_inputs'))
                    for k, r in ts.items())
         return [dict(id=k, module='Ref.' + k.split('.')[0],
@@ -69,9 +69,10 @@ def legacy(name):
                      axioms=r['axioms']) for k, r in sorted(indexed.items())]
     assert name == 'dependencies.csv'
     entries = read(REF / 'companion_edges.csv')
-    # The equation has no declaration row in the atlas. Never redirect to the parent.
+    # These generated equations have no atlas row. Never redirect them to a parent.
     missing = [e for e in entries if e['origin'] == 'generated equation']
-    assert len(missing) == 4 and all(e['prerequisite'] == 'DDM.Modes.reflect.eq_1' for e in missing)
+    assert Counter(e['prerequisite'] for e in missing) == {
+        'DDM.Modes.reflect.eq_1': 4, 'DDM.SharpDN.update.eq_1': 1}
     return [dict(prerequisite=e['prerequisite'], user=e['dependent'],
                  in_type=e['type'], in_body=e['body']) for e in entries if e not in missing]
 

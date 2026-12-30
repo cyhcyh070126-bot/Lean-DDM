@@ -2,7 +2,7 @@
 
 [Results](Companions.md) · [Full list of direct project references](companion_edges.csv) · [Export with Mathlib inputs](companion_theorems.csv)
 
-Follow **195 direct proof references** among **167 explicit theorems** in 23 companion files. Each name opens the declaration in Lean. A dash means no direct neighbor in this selection. A theorem may still use definitions, generated equations, Mathlib or the main atlas. Depth counts the longest chain of selected references ending at the theorem, starting at zero.
+Follow **353 direct proof references** among **287 explicit theorems** in 39 companion files. Each name opens the declaration in Lean. A dash means no direct neighbor in this selection. A theorem may still use definitions, generated equations, Mathlib or the main atlas. Depth counts the longest chain of selected references ending at the theorem, starting at zero.
 
 ![Selected direct dependencies for the two weighted Schwarz limits and the endpoint example.](Figures/weighted_proof.svg)
 
@@ -14,12 +14,12 @@ The **Role** column points to a note above each table. Codes restart in each mod
 
 | Role | Theorems | Interpretation |
 |---|---:|---|
-| Source | 7 | a specific conclusion or step in a source, with the stated restrictions |
-| Extension | 59 | a deduction here with a changed question, hypothesis or conclusion |
-| Auxiliary | 78 | a step supporting the derivation, such as a norm estimate or construction |
-| Test | 23 | a witness, obstruction or sharpness check, sometimes for our own bound |
+| Source | 12 | a specific conclusion or step in a source, with the stated restrictions |
+| Extension | 108 | a deduction here with a changed question, hypothesis or conclusion |
+| Auxiliary | 132 | a step supporting the derivation, such as a norm estimate or construction |
+| Test | 35 | a witness, obstruction or sharpness check, sometimes for our own bound |
 
-No category implies an originality claim or a check of an entire paper. Page numbers count from the first PDF page. The Schur calculation refers to a local model. For the exact files see the [algorithm and theory passages](passages.csv), [design and sampling texts](editions.csv) and [archive readings](Archive/reading.csv).
+The [mechanics passages](mechanics_sources.csv) give the editions used for the shear problem. The linked transpose rule is identified by equation number in Gatzhammer’s dissertation. No category implies an originality claim or a check of an entire paper. Page numbers count from the first PDF page. The Schur calculation refers to a local model. For the exact files see the [algorithm and theory passages](passages.csv), [design and sampling texts](editions.csv) and [archive readings](Archive/reading.csv).
 
 ## Modules
 
@@ -34,6 +34,10 @@ No category implies an originality claim or a check of an entire paper. Page num
 **Transmission**  [RobinBand](#robinband) · [ModeBudget](#modebudget) · [UnpairedRobin](#unpairedrobin)
 
 **Sampling**  [PowerMean](#powermean) · [DenseDraws](#densedraws) · [PowerProbe](#powerprobe) · [PowerTest](#powertest) · [ProbeCaps](#probecaps) · [ProbeSets](#probesets)
+
+**Mechanics and assembly**  [Elasticity](#elasticity) · [Antiplane](#antiplane) · [AxialShear](#axialshear) · [ReducedWork](#reducedwork) · [ConsistentLoad](#consistentload) · [Triangle](#triangle) · [LegMesh](#legmesh) · [RigidPatch](#rigidpatch)
+
+**Layered strips**  [Triangulation](#triangulation) · [Strip](#strip) · [StripModes](#stripmodes) · [ModeRange](#moderange) · [StripTest](#striptest) · [Receiver](#receiver) · [LayerOrder](#layerorder) · [GlobalStrip](#globalstrip)
 
 ## WeightedRows
 
@@ -436,3 +440,289 @@ No category implies an originality claim or a check of an entire paper. Page num
 | E1 | 0 | [`missed`](ProbeSets.lean#L20) | — | [`all_hit`](ProbeSets.lean#L35) |
 | E1 | 1 | [`all_hit`](ProbeSets.lean#L35) | [`missed`](ProbeSets.lean#L20) | [`simultaneous`](ProbeSets.lean#L80) |
 | E1 | 3 | [`simultaneous`](ProbeSets.lean#L80) | [`ProbeCaps.exact_iff`](ProbeCaps.lean#L84) · [`all_hit`](ProbeSets.lean#L35) | — |
+
+## Elasticity
+
+[Mathematical statement and assumptions](Elasticity.md) · [Source](Elasticity.lean)
+
+- **S1 · Source.** Split the stiffness and load into interior and interface blocks. Assemble the two equations with a prescribed interface force. [Bastian, PDF p. 132](https://conan.iwr.uni-heidelberg.de/data/scripts/num3.pdf#page=132)
+- **A2 · Auxiliary.** Derive internal work and test every free variation. The stiffness hypothesis reduces to injectivity of the sampled strain map. [Bastian, PDF p. 132](https://conan.iwr.uni-heidelberg.de/data/scripts/num3.pdf#page=132) · [Klawonn, Rheinbach and Widlund, PDF p. 2](https://cs.nyu.edu/media/publications/TR2007-889.pdf#page=2)
+- **E3 · Extension.** Keep a nonzero load in the fixed-trace minimum. Perturb the trace at fixed interior displacement. The linear term gives the reaction at the equilibrated interior state. [Bastian, PDF p. 139](https://conan.iwr.uni-heidelberg.de/data/scripts/num3.pdf#page=139) · [Bastian, PDF p. 140](https://conan.iwr.uni-heidelberg.de/data/scripts/num3.pdf#page=140) · [Gander and Santugini, PDF p. 6](https://arxiv.org/pdf/1404.4698v1#page=6)
+- **E4 · Extension.** Uniqueness of the transpose rule uses all algebraic variations. Both residuals have the internal-minus-external sign. [Gatzhammer, (2.211)–(2.217)](https://www5.in.tum.de/pub/Gatzhammer2014_preCICE.pdf#page=81) · [Gander and Santugini, PDF p. 6](https://arxiv.org/pdf/1404.4698v1#page=6)
+- **E5 · Extension.** Pass from the condensed pair with a linear trace transfer and prescribed interface load to the two-sided spectral criterion. [Bastian, PDF p. 38](https://conan.iwr.uni-heidelberg.de/data/scripts/num3.pdf#page=38) · [Bastian, PDF p. 132](https://conan.iwr.uni-heidelberg.de/data/scripts/num3.pdf#page=132) · [Kim, PDF p. 316](https://skim.math.msstate.edu/LectureNotes/NumerPDEs_Lecture.pdf#page=316)
+
+| Role | Depth | Theorem | Directly uses | Used directly by |
+|---|---:|---|---|---|
+| S1 | 0 | [`block_stiffness`](Elasticity.lean#L70) | — | [`discrete_condensation`](Elasticity.lean#L78) |
+| A2 | 0 | [`galerkin_iff`](Elasticity.lean#L43) | — | [`discrete_condensation`](Elasticity.lean#L78) · [`LegMesh.lifting`](LegMesh.lean#L90) |
+| E4 | 0 | [`residual_form`](Elasticity.lean#L170) | — | [`balance_system`](Elasticity.lean#L177) · [`sweep_formula`](Elasticity.lean#L188) |
+| A2 | 0 | [`stiffness_pos_iff`](Elasticity.lean#L54) | — | [`discrete_condensation`](Elasticity.lean#L78) · [`LegMesh.positive_iff`](LegMesh.lean#L83) · [`RigidPatch.constrained`](RigidPatch.lean#L99) · [`Triangulation.grounded`](Triangulation.lean#L41) |
+| E4 | 0 | [`transpose_work`](Elasticity.lean#L24) | — | [`internal_work`](Elasticity.lean#L39) · [`potential_blocks`](Elasticity.lean#L104) · [`residual_work`](Elasticity.lean#L164) · [`trace_variation`](Elasticity.lean#L137) · [`transfer_iff`](Elasticity.lean#L28) · [`LegMesh.lifting`](LegMesh.lean#L90) · [`ReducedWork.loss`](ReducedWork.lean#L26) · [`Strip.bilinear`](Strip.lean#L67) |
+| E5 | 1 | [`balance_system`](Elasticity.lean#L177) | [`residual_form`](Elasticity.lean#L170) | [`nonmatching_dn`](Elasticity.lean#L196) |
+| S1 | 1 | [`discrete_condensation`](Elasticity.lean#L78) | [`block_stiffness`](Elasticity.lean#L70) · [`galerkin_iff`](Elasticity.lean#L43) · [`stiffness_pos_iff`](Elasticity.lean#L54) | — |
+| A2 | 1 | [`internal_work`](Elasticity.lean#L39) | [`transpose_work`](Elasticity.lean#L24) | [`Triangle.element_work`](Triangle.lean#L38) · [`Triangulation.assembly`](Triangulation.lean#L25) |
+| E3 | 1 | [`potential_blocks`](Elasticity.lean#L104) | [`transpose_work`](Elasticity.lean#L24) | [`loaded_gap`](Elasticity.lean#L114) · [`trace_variation`](Elasticity.lean#L137) |
+| E4 | 1 | [`residual_work`](Elasticity.lean#L164) | [`transpose_work`](Elasticity.lean#L24) | — |
+| E5 | 1 | [`sweep_formula`](Elasticity.lean#L188) | [`residual_form`](Elasticity.lean#L170) | [`nonmatching_dn`](Elasticity.lean#L196) |
+| E4 | 1 | [`transfer_iff`](Elasticity.lean#L28) | [`transpose_work`](Elasticity.lean#L24) | [`ConsistentLoad.density_iff`](ConsistentLoad.lean#L68) |
+| E3 | 2 | [`loaded_gap`](Elasticity.lean#L114) | [`potential_blocks`](Elasticity.lean#L104) | [`loaded_minimum`](Elasticity.lean#L124) · [`ReducedWork.increment`](ReducedWork.lean#L51) |
+| E5 | 2 | [`nonmatching_dn`](Elasticity.lean#L196) | [`balance_system`](Elasticity.lean#L177) · [`sweep_formula`](Elasticity.lean#L188) | — |
+| E3 | 2 | [`trace_variation`](Elasticity.lean#L137) | [`potential_blocks`](Elasticity.lean#L104) · [`transpose_work`](Elasticity.lean#L24) | [`ReducedWork.increment`](ReducedWork.lean#L51) |
+| E3 | 3 | [`loaded_minimum`](Elasticity.lean#L124) | [`loaded_gap`](Elasticity.lean#L114) | — |
+
+## Antiplane
+
+[Mathematical statement and assumptions](Elasticity.md) · [Source](Antiplane.lean)
+
+- **A1 · Auxiliary.** Apply the product rule to the virtual displacement times each component of the shear field on a closed rectangle. [Dal Corso, Shahzad and Bigoni, PDF p. 2](https://arxiv.org/pdf/1604.06275v1#page=2)
+- **E2 · Extension.** Keep a body force and signed boundary terms. Use pointwise equilibrium and a common trace on the interface. [Dal Corso, Shahzad and Bigoni, PDF p. 2](https://arxiv.org/pdf/1604.06275v1#page=2) · [Gander and Santugini, PDF p. 6](https://arxiv.org/pdf/1404.4698v1#page=6)
+
+| Role | Depth | Theorem | Directly uses | Used directly by |
+|---|---:|---|---|---|
+| E2 | 0 | [`cancel_face`](Antiplane.lean#L115) | — | — |
+| E2 | 0 | [`mixed_boundary`](Antiplane.lean#L78) | — | — |
+| A1 | 0 | [`smooth`](Antiplane.lean#L28) | — | [`stress_work`](Antiplane.lean#L32) |
+| A1 | 1 | [`stress_work`](Antiplane.lean#L32) | [`smooth`](Antiplane.lean#L28) | [`weak_form`](Antiplane.lean#L61) |
+| E2 | 2 | [`weak_form`](Antiplane.lean#L61) | [`stress_work`](Antiplane.lean#L32) | [`AxialShear.equilibrium`](AxialShear.lean#L63) |
+
+## AxialShear
+
+[Mathematical statement and assumptions](Elasticity.md) · [Source](AxialShear.lean)
+
+- **S1 · Source.** Reduce the infinitesimal isotropic stress tensor to two shear stresses. Both symmetric copies enter the work. [Dal Corso, Shahzad and Bigoni, PDF p. 2](https://arxiv.org/pdf/1604.06275v1#page=2)
+- **A2 · Auxiliary.** Compute the shear modulus, the traction on a lateral face and the work contraction. [Dal Corso, Shahzad and Bigoni, PDF p. 2](https://arxiv.org/pdf/1604.06275v1#page=2) · [Gander and Santugini, PDF p. 6](https://arxiv.org/pdf/1404.4698v1#page=6)
+- **E3 · Extension.** Combine the tensor contraction with the signed rectangle formula under regularity of both shear components. [Dal Corso, Shahzad and Bigoni, PDF p. 2](https://arxiv.org/pdf/1604.06275v1#page=2) · [Gander and Santugini, PDF p. 6](https://arxiv.org/pdf/1404.4698v1#page=6)
+
+| Role | Depth | Theorem | Directly uses | Used directly by |
+|---|---:|---|---|---|
+| A2 | 0 | [`modulus`](AxialShear.lean#L23) | — | — |
+| S1 | 0 | [`strain`](AxialShear.lean#L31) | — | [`contraction`](AxialShear.lean#L52) · [`isochoric`](AxialShear.lean#L36) · [`stress`](AxialShear.lean#L40) |
+| S1 | 1 | [`isochoric`](AxialShear.lean#L36) | [`strain`](AxialShear.lean#L31) | [`stress`](AxialShear.lean#L40) |
+| S1 | 2 | [`stress`](AxialShear.lean#L40) | [`isochoric`](AxialShear.lean#L36) · [`strain`](AxialShear.lean#L31) | [`contraction`](AxialShear.lean#L52) · [`equilibrium`](AxialShear.lean#L63) · [`traction`](AxialShear.lean#L46) |
+| A2 | 3 | [`contraction`](AxialShear.lean#L52) | [`strain`](AxialShear.lean#L31) · [`stress`](AxialShear.lean#L40) | [`equilibrium`](AxialShear.lean#L63) |
+| A2 | 3 | [`traction`](AxialShear.lean#L46) | [`stress`](AxialShear.lean#L40) | — |
+| E3 | 4 | [`equilibrium`](AxialShear.lean#L63) | [`Antiplane.weak_form`](Antiplane.lean#L61) · [`contraction`](AxialShear.lean#L52) · [`stress`](AxialShear.lean#L40) | — |
+
+## ReducedWork
+
+[Mathematical statement and assumptions](Elasticity.md) · [Source](ReducedWork.lean)
+
+- **A1 · Auxiliary.** Compute the interior response to a trace perturbation and the stiffness lost by allowing this response. [Bastian, PDF p. 140](https://conan.iwr.uni-heidelberg.de/data/scripts/num3.pdf#page=140)
+- **E2 · Extension.** At each perturbation re-equilibrate the interior. Differentiate the reduced potential along the trace line with the given load. [Bastian, PDF p. 140](https://conan.iwr.uni-heidelberg.de/data/scripts/num3.pdf#page=140) · [Gander and Santugini, PDF p. 6](https://arxiv.org/pdf/1404.4698v1#page=6)
+
+| Role | Depth | Theorem | Directly uses | Used directly by |
+|---|---:|---|---|---|
+| A1 | 0 | [`shift`](ReducedWork.lean#L20) | — | [`increment`](ReducedWork.lean#L51) |
+| A1 | 1 | [`loss`](ReducedWork.lean#L26) | [`Elasticity.transpose_work`](Elasticity.lean#L24) | [`increment`](ReducedWork.lean#L51) · [`relaxes`](ReducedWork.lean#L33) |
+| A1 | 2 | [`relaxes`](ReducedWork.lean#L33) | [`loss`](ReducedWork.lean#L26) | — |
+| E2 | 3 | [`increment`](ReducedWork.lean#L51) | [`Elasticity.loaded_gap`](Elasticity.lean#L114) · [`Elasticity.trace_variation`](Elasticity.lean#L137) · [`loss`](ReducedWork.lean#L26) · [`shift`](ReducedWork.lean#L20) | [`derivative`](ReducedWork.lean#L61) |
+| E2 | 4 | [`derivative`](ReducedWork.lean#L61) | [`increment`](ReducedWork.lean#L51) | — |
+
+## ConsistentLoad
+
+[Mathematical statement and assumptions](Elasticity.md) · [Source](ConsistentLoad.lean)
+
+- **A1 · Auxiliary.** Integrate affine virtual displacements against linear traction or homogeneous body loading in reference coordinates. [Gander and Santugini, PDF p. 6](https://arxiv.org/pdf/1404.4698v1#page=6)
+- **E2 · Extension.** Put the two discrete pairings on the correct sides of the transpose when storing densities. [Gatzhammer, (2.211)–(2.217)](https://www5.in.tum.de/pub/Gatzhammer2014_preCICE.pdf#page=81)
+
+| Role | Depth | Theorem | Directly uses | Used directly by |
+|---|---:|---|---|---|
+| A1 | 0 | [`quadratic`](ConsistentLoad.lean#L14) | — | [`body`](ConsistentLoad.lean#L51) · [`edge`](ConsistentLoad.lean#L31) |
+| A1 | 1 | [`body`](ConsistentLoad.lean#L51) | [`quadratic`](ConsistentLoad.lean#L14) | — |
+| A1 | 1 | [`edge`](ConsistentLoad.lean#L31) | [`quadratic`](ConsistentLoad.lean#L14) | [`constant_edge`](ConsistentLoad.lean#L41) · [`StripTest.right_hand_side`](StripTest.lean#L33) |
+| A1 | 2 | [`constant_edge`](ConsistentLoad.lean#L41) | [`edge`](ConsistentLoad.lean#L31) | — |
+| E2 | 2 | [`density_iff`](ConsistentLoad.lean#L68) | [`Elasticity.transfer_iff`](Elasticity.lean#L28) | — |
+
+## Triangle
+
+[Mathematical statement and assumptions](Elasticity.md) · [Source](Triangle.lean)
+
+- **A1 · Auxiliary.** Recover a scalar affine field and its two derivatives on an axis-aligned triangle with signed nonzero legs. [Liu, PDF p. 94](https://www3.eng.cam.ac.uk/~hemh1/theses/papers/FEM_Lecture_Notes_Liu_UC.pdf#page=94)
+- **E2 · Extension.** Take scalar antiplane work. The explicit three-force formula and the constant null mode refer to one unrestrained cell. [Liu, PDF p. 94](https://www3.eng.cam.ac.uk/~hemh1/theses/papers/FEM_Lecture_Notes_Liu_UC.pdf#page=94) · [Bastian, PDF p. 132](https://conan.iwr.uni-heidelberg.de/data/scripts/num3.pdf#page=132)
+
+| Role | Depth | Theorem | Directly uses | Used directly by |
+|---|---:|---|---|---|
+| A1 | 0 | [`components`](Triangle.lean#L33) | — | [`element_work`](Triangle.lean#L38) |
+| A1 | 0 | [`interpolate`](Triangle.lean#L25) | — | — |
+| A1 | 0 | [`reproduce`](Triangle.lean#L29) | — | — |
+| E2 | 2 | [`element_work`](Triangle.lean#L38) | [`Elasticity.internal_work`](Elasticity.lean#L39) · [`components`](Triangle.lean#L33) | [`Strip.bilinear`](Strip.lean#L67) · [`internal_force`](Triangle.lean#L45) · [`Triangulation.assembly`](Triangulation.lean#L25) |
+| E2 | 3 | [`internal_force`](Triangle.lean#L45) | [`element_work`](Triangle.lean#L38) | [`floating`](Triangle.lean#L73) · [`rigid`](Triangle.lean#L56) |
+| E2 | 4 | [`floating`](Triangle.lean#L73) | [`internal_force`](Triangle.lean#L45) | — |
+| E2 | 4 | [`rigid`](Triangle.lean#L56) | [`internal_force`](Triangle.lean#L45) | — |
+
+## LegMesh
+
+[Mathematical statement and assumptions](Elasticity.md) · [Source](LegMesh.lean)
+
+- **A1 · Auxiliary.** Use paths in an undirected graph of sampled differences. Essential variations take value zero at the common ground node. [Bastian, PDF p. 132](https://conan.iwr.uni-heidelberg.de/data/scripts/num3.pdf#page=132)
+- **E2 · Extension.** Characterize strict positivity on the free nodes of this weighted graph. Inhomogeneous essential data contribute to the load. [Bastian, PDF p. 132](https://conan.iwr.uni-heidelberg.de/data/scripts/num3.pdf#page=132)
+
+| Role | Depth | Theorem | Directly uses | Used directly by |
+|---|---:|---|---|---|
+| A1 | 0 | [`follow`](LegMesh.lean#L29) | — | [`kernel_iff`](LegMesh.lean#L38) |
+| A1 | 0 | [`restricted`](LegMesh.lean#L62) | — | [`difference`](LegMesh.lean#L67) |
+| A1 | 1 | [`difference`](LegMesh.lean#L67) | [`restricted`](LegMesh.lean#L62) | [`free_iff`](LegMesh.lean#L72) · [`Triangulation.assembly`](Triangulation.lean#L25) |
+| A1 | 1 | [`kernel_iff`](LegMesh.lean#L38) | [`follow`](LegMesh.lean#L29) | [`positive_iff`](LegMesh.lean#L83) · [`Triangulation.grounded`](Triangulation.lean#L41) |
+| E2 | 1 | [`lifting`](LegMesh.lean#L90) | [`Elasticity.galerkin_iff`](Elasticity.lean#L43) · [`Elasticity.transpose_work`](Elasticity.lean#L24) | — |
+| A1 | 2 | [`free_iff`](LegMesh.lean#L72) | [`difference`](LegMesh.lean#L67) | [`positive_iff`](LegMesh.lean#L83) · [`Triangulation.grounded`](Triangulation.lean#L41) |
+| E2 | 3 | [`positive_iff`](LegMesh.lean#L83) | [`Elasticity.stiffness_pos_iff`](Elasticity.lean#L54) · [`free_iff`](LegMesh.lean#L72) · [`kernel_iff`](LegMesh.lean#L38) | — |
+
+## RigidPatch
+
+[Mathematical statement and assumptions](Elasticity.md) · [Source](RigidPatch.lean)
+
+- **A1 · Auxiliary.** On an affine vector field the shear term uses both cross derivatives. A rigid motion is determined by its values at two distinct points. [Liu, PDF p. 94](https://www3.eng.cam.ac.uk/~hemh1/theses/papers/FEM_Lecture_Notes_Liu_UC.pdf#page=94) · [Hong, Lee and Xu, PDF p. 3](https://arxiv.org/pdf/2207.02060#page=3)
+- **E2 · Extension.** Propagate one rigid motion across a patch of affine elements. Eliminate it by fixing two distinct points. The conclusion is qualitative. [Klawonn, Rheinbach and Widlund, PDF p. 2](https://cs.nyu.edu/media/publications/TR2007-889.pdf#page=2) · [Hong, Lee and Xu, PDF p. 3](https://arxiv.org/pdf/2207.02060#page=3)
+
+| Role | Depth | Theorem | Directly uses | Used directly by |
+|---|---:|---|---|---|
+| A1 | 0 | [`rotation`](RigidPatch.lean#L32) | — | — |
+| A1 | 0 | [`shear_kernel`](RigidPatch.lean#L23) | — | [`rigid`](RigidPatch.lean#L75) |
+| A1 | 0 | [`unisolvent`](RigidPatch.lean#L40) | — | [`joint`](RigidPatch.lean#L66) · [`supported`](RigidPatch.lean#L86) |
+| A1 | 1 | [`joint`](RigidPatch.lean#L66) | [`unisolvent`](RigidPatch.lean#L40) | [`rigid`](RigidPatch.lean#L75) |
+| E2 | 2 | [`rigid`](RigidPatch.lean#L75) | [`joint`](RigidPatch.lean#L66) · [`shear_kernel`](RigidPatch.lean#L23) | [`supported`](RigidPatch.lean#L86) |
+| E2 | 3 | [`supported`](RigidPatch.lean#L86) | [`rigid`](RigidPatch.lean#L75) · [`unisolvent`](RigidPatch.lean#L40) | [`constrained`](RigidPatch.lean#L99) |
+| E2 | 4 | [`constrained`](RigidPatch.lean#L99) | [`Elasticity.stiffness_pos_iff`](Elasticity.lean#L54) · [`supported`](RigidPatch.lean#L86) | — |
+
+## Triangulation
+
+[Mathematical statement and assumptions](Elasticity.md) · [Source](Triangulation.lean)
+
+- **A1 · Auxiliary.** Assemble two scalar rows per right triangle. Use the area and a positive shear modulus as weights. [Liu, PDF p. 94](https://www3.eng.cam.ac.uk/~hemh1/theses/papers/FEM_Lecture_Notes_Liu_UC.pdf#page=94) · [Bastian, PDF p. 132](https://conan.iwr.uni-heidelberg.de/data/scripts/num3.pdf#page=132)
+- **E2 · Extension.** The SPD criterion here is equivalent to a grounding condition on the graph of legs. [Bastian, PDF p. 132](https://conan.iwr.uni-heidelberg.de/data/scripts/num3.pdf#page=132)
+
+| Role | Depth | Theorem | Directly uses | Used directly by |
+|---|---:|---|---|---|
+| A1 | 0 | [`area_pos`](Triangulation.lean#L53) | — | — |
+| A1 | 0 | [`metric_pos`](Triangulation.lean#L38) | — | [`grounded`](Triangulation.lean#L41) |
+| A1 | 3 | [`assembly`](Triangulation.lean#L25) | [`Elasticity.internal_work`](Elasticity.lean#L39) · [`LegMesh.difference`](LegMesh.lean#L67) · [`Triangle.element_work`](Triangle.lean#L38) | [`GlobalStrip.interior_work`](GlobalStrip.lean#L28) · [`Strip.bilinear`](Strip.lean#L67) · [`Strip.equilibrium`](Strip.lean#L98) |
+| E2 | 3 | [`grounded`](Triangulation.lean#L41) | [`Elasticity.stiffness_pos_iff`](Elasticity.lean#L54) · [`LegMesh.free_iff`](LegMesh.lean#L72) · [`LegMesh.kernel_iff`](LegMesh.lean#L38) · [`metric_pos`](Triangulation.lean#L38) | [`Strip.positive`](Strip.lean#L51) |
+
+## Strip
+
+[Mathematical statement and assumptions](Elasticity.md) · [Source](Strip.lean)
+
+- **A1 · Auxiliary.** Fix one end of an explicit two-layer grid. Exhibit the paths to the clamped nodes and check nonzero lengths and positive weights. [Bastian, PDF p. 132](https://conan.iwr.uni-heidelberg.de/data/scripts/num3.pdf#page=132)
+- **E2 · Extension.** Compute all four bilinear contributions on the strip and identify the condensed equation used by the trace iteration. [Bastian, PDF p. 132](https://conan.iwr.uni-heidelberg.de/data/scripts/num3.pdf#page=132) · [Bastian, PDF p. 140](https://conan.iwr.uni-heidelberg.de/data/scripts/num3.pdf#page=140)
+
+| Role | Depth | Theorem | Directly uses | Used directly by |
+|---|---:|---|---|---|
+| A1 | 0 | [`nonzero`](Strip.lean#L41) | — | [`positive`](Strip.lean#L51) |
+| A1 | 0 | [`support`](Strip.lean#L26) | — | [`positive`](Strip.lean#L51) |
+| E2 | 0 | [`work`](Strip.lean#L61) | — | [`bilinear`](Strip.lean#L67) |
+| A1 | 0 | [`wt_pos`](Strip.lean#L45) | — | [`positive`](Strip.lean#L51) |
+| E2 | 4 | [`bilinear`](Strip.lean#L67) | [`Elasticity.transpose_work`](Elasticity.lean#L24) · [`work`](Strip.lean#L61) · [`Triangle.element_work`](Triangle.lean#L38) · [`Triangulation.assembly`](Triangulation.lean#L25) | [`GlobalStrip.interior_work`](GlobalStrip.lean#L28) · [`blocks`](Strip.lean#L76) |
+| A1 | 4 | [`positive`](Strip.lean#L51) | [`nonzero`](Strip.lean#L41) · [`support`](Strip.lean#L26) · [`wt_pos`](Strip.lean#L45) · [`Triangulation.grounded`](Triangulation.lean#L41) | [`GlobalStrip.exact_field`](GlobalStrip.lean#L75) · [`GlobalStrip.recover_iff`](GlobalStrip.lean#L34) · [`equilibrium`](Strip.lean#L98) · [`interface_pos`](Strip.lean#L92) · [`StripModes.pair`](StripModes.lean#L48) |
+| E2 | 5 | [`blocks`](Strip.lean#L76) | [`bilinear`](Strip.lean#L67) | [`GlobalStrip.exact_field`](GlobalStrip.lean#L75) · [`GlobalStrip.recover_iff`](GlobalStrip.lean#L34) · [`equilibrium`](Strip.lean#L98) · [`interface_pos`](Strip.lean#L92) · [`StripModes.pair`](StripModes.lean#L48) |
+| E2 | 6 | [`equilibrium`](Strip.lean#L98) | [`blocks`](Strip.lean#L76) · [`positive`](Strip.lean#L51) · [`Triangulation.assembly`](Triangulation.lean#L25) | [`GlobalStrip.fixed_work`](GlobalStrip.lean#L19) |
+| E2 | 6 | [`interface_pos`](Strip.lean#L92) | [`blocks`](Strip.lean#L76) · [`positive`](Strip.lean#L51) | [`StripModes.physical`](StripModes.lean#L68) |
+
+## StripModes
+
+[Mathematical statement and assumptions](Elasticity.md) · [Source](StripModes.lean)
+
+- **A1 · Auxiliary.** The mean and alternating vectors are common eigenvectors of the three blocks. Eliminate the interior amplitude on each. [Bastian, PDF p. 132](https://conan.iwr.uni-heidelberg.de/data/scripts/num3.pdf#page=132)
+- **E2 · Extension.** Derive both trace stiffnesses from the mesh dimensions and the two shear moduli, then resolve the energy by mode. [Bastian, PDF p. 132](https://conan.iwr.uni-heidelberg.de/data/scripts/num3.pdf#page=132) · [Bastian, PDF p. 140](https://conan.iwr.uni-heidelberg.de/data/scripts/num3.pdf#page=140)
+
+| Role | Depth | Theorem | Directly uses | Used directly by |
+|---|---:|---|---|---|
+| A1 | 0 | [`block_even`](StripModes.lean#L15) | — | [`pair`](StripModes.lean#L48) |
+| A1 | 0 | [`block_odd`](StripModes.lean#L19) | — | [`pair`](StripModes.lean#L48) |
+| A1 | 0 | [`block_self`](StripModes.lean#L23) | — | [`pair`](StripModes.lean#L48) |
+| A1 | 0 | [`eigen_response`](StripModes.lean#L27) | — | [`pair`](StripModes.lean#L48) |
+| E2 | 0 | [`ends`](StripModes.lean#L97) | — | [`ModeRange.eigenvalues`](ModeRange.lean#L20) · [`ModeRange.sharp`](ModeRange.lean#L37) |
+| E2 | 0 | [`expand`](StripModes.lean#L83) | — | [`spectrum`](StripModes.lean#L88) |
+| E2 | 1 | [`spectrum`](StripModes.lean#L88) | [`expand`](StripModes.lean#L83) | [`ModeRange.modal_work`](ModeRange.lean#L27) · [`ModeRange.sharp`](ModeRange.lean#L37) |
+| E2 | 6 | [`pair`](StripModes.lean#L48) | [`Strip.blocks`](Strip.lean#L76) · [`Strip.positive`](Strip.lean#L51) · [`block_even`](StripModes.lean#L15) · [`block_odd`](StripModes.lean#L19) · [`block_self`](StripModes.lean#L23) · [`eigen_response`](StripModes.lean#L27) | [`physical`](StripModes.lean#L68) |
+| E2 | 7 | [`physical`](StripModes.lean#L68) | [`Strip.interface_pos`](Strip.lean#L92) · [`pair`](StripModes.lean#L48) | [`LayerOrder.layer_pair`](LayerOrder.lean#L52) · [`ModeRange.two_strips`](ModeRange.lean#L90) · [`StripTest.receiver_modes`](StripTest.lean#L37) · [`StripTest.sender_modes`](StripTest.lean#L43) |
+
+## ModeRange
+
+[Mathematical statement and assumptions](Elasticity.md) · [Source](ModeRange.lean)
+
+- **A1 · Auxiliary.** The two trial traces witness both ends of the generalized Rayleigh interval regardless of their ordering. [Bastian, PDF p. 140](https://conan.iwr.uni-heidelberg.de/data/scripts/num3.pdf#page=140)
+- **E2 · Extension.** Determine the full interval for convergence from every initial trace and the best uniform factor for the two matching strips. [Kim, PDF p. 316](https://skim.math.msstate.edu/LectureNotes/NumerPDEs_Lecture.pdf#page=316) · [Bastian, PDF p. 38](https://conan.iwr.uni-heidelberg.de/data/scripts/num3.pdf#page=38)
+
+| Role | Depth | Theorem | Directly uses | Used directly by |
+|---|---:|---|---|---|
+| A1 | 0 | [`even_ne`](ModeRange.lean#L12) | — | [`eigenvalues`](ModeRange.lean#L20) · [`sharp`](ModeRange.lean#L37) |
+| A1 | 0 | [`odd_ne`](ModeRange.lean#L16) | — | [`eigenvalues`](ModeRange.lean#L20) · [`sharp`](ModeRange.lean#L37) |
+| A1 | 1 | [`eigenvalues`](ModeRange.lean#L20) | [`even_ne`](ModeRange.lean#L12) · [`odd_ne`](ModeRange.lean#L16) · [`StripModes.ends`](StripModes.lean#L97) | [`LayerOrder.layer_pair`](LayerOrder.lean#L52) · [`modal_work`](ModeRange.lean#L27) · [`sharp`](ModeRange.lean#L37) |
+| A1 | 2 | [`modal_work`](ModeRange.lean#L27) | [`eigenvalues`](ModeRange.lean#L20) · [`StripModes.spectrum`](StripModes.lean#L88) | [`sharp`](ModeRange.lean#L37) |
+| A1 | 3 | [`sharp`](ModeRange.lean#L37) | [`eigenvalues`](ModeRange.lean#L20) · [`even_ne`](ModeRange.lean#L12) · [`modal_work`](ModeRange.lean#L27) · [`odd_ne`](ModeRange.lean#L16) · [`StripModes.ends`](StripModes.lean#L97) · [`StripModes.spectrum`](StripModes.lean#L88) | [`LayerOrder.layer_pair`](LayerOrder.lean#L52) · [`exact`](ModeRange.lean#L76) |
+| E2 | 4 | [`exact`](ModeRange.lean#L76) | [`sharp`](ModeRange.lean#L37) | [`two_strips`](ModeRange.lean#L90) |
+| E2 | 8 | [`two_strips`](ModeRange.lean#L90) | [`exact`](ModeRange.lean#L76) · [`StripModes.physical`](StripModes.lean#L68) | [`StripTest.interval`](StripTest.lean#L57) |
+
+## StripTest
+
+[Mathematical statement and assumptions](Elasticity.md) · [Source](StripTest.lean)
+
+- **A1 · Auxiliary.** Iterate exactly on a combination of two generalized eigenvectors of the interface problem. [Bastian, PDF p. 38](https://conan.iwr.uni-heidelberg.de/data/scripts/num3.pdf#page=38)
+- **T2 · Test.** Reverse the layer order and apply a line force. Check the trace, sharp step, endpoint cycle and the unstable alternating mode at half relaxation. [Gander and Santugini, PDF p. 6](https://arxiv.org/pdf/1404.4698v1#page=6) · [Bastian, PDF p. 132](https://conan.iwr.uni-heidelberg.de/data/scripts/num3.pdf#page=132) · [Kim, PDF p. 316](https://skim.math.msstate.edu/LectureNotes/NumerPDEs_Lecture.pdf#page=316)
+
+| Role | Depth | Theorem | Directly uses | Used directly by |
+|---|---:|---|---|---|
+| A1 | 0 | [`two_modes`](StripTest.lean#L13) | — | [`errors`](StripTest.lean#L76) |
+| T2 | 2 | [`right_hand_side`](StripTest.lean#L33) | [`ConsistentLoad.edge`](ConsistentLoad.lean#L31) | — |
+| T2 | 8 | [`receiver_modes`](StripTest.lean#L37) | [`StripModes.physical`](StripModes.lean#L68) | [`GlobalStrip.exact_field`](GlobalStrip.lean#L75) · [`balance`](StripTest.lean#L49) · [`errors`](StripTest.lean#L76) |
+| T2 | 8 | [`sender_modes`](StripTest.lean#L43) | [`StripModes.physical`](StripModes.lean#L68) | [`GlobalStrip.exact_field`](GlobalStrip.lean#L75) · [`balance`](StripTest.lean#L49) · [`errors`](StripTest.lean#L76) |
+| T2 | 9 | [`balance`](StripTest.lean#L49) | [`receiver_modes`](StripTest.lean#L37) · [`sender_modes`](StripTest.lean#L43) | [`GlobalStrip.exact_field`](GlobalStrip.lean#L75) · [`LayerOrder.switch_test`](LayerOrder.lean#L102) · [`best_step`](StripTest.lean#L64) · [`errors`](StripTest.lean#L76) |
+| T2 | 9 | [`interval`](StripTest.lean#L57) | [`ModeRange.two_strips`](ModeRange.lean#L90) | [`best_step`](StripTest.lean#L64) |
+| T2 | 10 | [`best_step`](StripTest.lean#L64) | [`balance`](StripTest.lean#L49) · [`interval`](StripTest.lean#L57) | — |
+| T2 | 10 | [`errors`](StripTest.lean#L76) | [`balance`](StripTest.lean#L49) · [`receiver_modes`](StripTest.lean#L37) · [`sender_modes`](StripTest.lean#L43) · [`two_modes`](StripTest.lean#L13) | [`edge_cycle`](StripTest.lean#L85) · [`half_step`](StripTest.lean#L92) |
+| T2 | 11 | [`edge_cycle`](StripTest.lean#L85) | [`errors`](StripTest.lean#L76) | — |
+| T2 | 11 | [`half_step`](StripTest.lean#L92) | [`errors`](StripTest.lean#L76) | — |
+
+## Receiver
+
+[Mathematical statement and assumptions](Elasticity.md) · [Source](Receiver.lean)
+
+- **A1 · Auxiliary.** Relate the energy quotients and establish the signs for two positive definite sides. [Na and Xu, PDF p. 10](https://arxiv.org/pdf/2212.12216#page=10)
+- **E2 · Extension.** Reverse the two subdomains. Compare both optimal factors and characterize half relaxation in the corresponding energy metrics. [Na and Xu, PDF p. 10](https://arxiv.org/pdf/2212.12216#page=10) · [Kim, PDF p. 316](https://skim.math.msstate.edu/LectureNotes/NumerPDEs_Lecture.pdf#page=316)
+
+| Role | Depth | Theorem | Directly uses | Used directly by |
+|---|---:|---|---|---|
+| E2 | 0 | [`half_iff`](Receiver.lean#L96) | — | [`LayerOrder.role_effect`](LayerOrder.lean#L73) · [`reverse_half`](Receiver.lean#L108) |
+| E2 | 0 | [`improvement`](Receiver.lean#L83) | — | — |
+| A1 | 0 | [`work_sum`](Receiver.lean#L13) | — | [`positive_ratio`](Receiver.lean#L18) · [`switch`](Receiver.lean#L26) |
+| A1 | 1 | [`positive_ratio`](Receiver.lean#L18) | [`work_sum`](Receiver.lean#L13) | [`both`](Receiver.lean#L49) · [`choices`](Receiver.lean#L62) · [`reverse_half`](Receiver.lean#L108) · [`switch`](Receiver.lean#L26) |
+| E2 | 2 | [`switch`](Receiver.lean#L26) | [`positive_ratio`](Receiver.lean#L18) · [`work_sum`](Receiver.lean#L13) | [`LayerOrder.role_effect`](LayerOrder.lean#L73) · [`both`](Receiver.lean#L49) · [`choices`](Receiver.lean#L62) · [`reverse_half`](Receiver.lean#L108) |
+| E2 | 3 | [`both`](Receiver.lean#L49) | [`positive_ratio`](Receiver.lean#L18) · [`switch`](Receiver.lean#L26) | — |
+| E2 | 3 | [`choices`](Receiver.lean#L62) | [`positive_ratio`](Receiver.lean#L18) · [`switch`](Receiver.lean#L26) | — |
+| E2 | 3 | [`reverse_half`](Receiver.lean#L108) | [`half_iff`](Receiver.lean#L96) · [`positive_ratio`](Receiver.lean#L18) · [`switch`](Receiver.lean#L26) | [`LayerOrder.role_effect`](LayerOrder.lean#L73) |
+
+## LayerOrder
+
+[Mathematical statement and assumptions](Elasticity.md) · [Source](LayerOrder.lean)
+
+- **A1 · Auxiliary.** Evaluate the two modal energies for a strip and for the same strip with reversed layers. [Bastian, PDF p. 132](https://conan.iwr.uni-heidelberg.de/data/scripts/num3.pdf#page=132) · [Na and Xu, PDF p. 10](https://arxiv.org/pdf/2212.12216#page=10)
+- **E2 · Extension.** Compute the generalized endpoints for every positive aspect ratio and contrast at least one. Give the two half-step criteria. [Na and Xu, PDF p. 10](https://arxiv.org/pdf/2212.12216#page=10)
+- **T3 · Test.** Use square cells with contrast five. Exchanging Neumann and Dirichlet data changes convergence at the same step. [Na and Xu, PDF p. 10](https://arxiv.org/pdf/2212.12216#page=10)
+
+| Role | Depth | Theorem | Directly uses | Used directly by |
+|---|---:|---|---|---|
+| A1 | 0 | [`even_stiffness`](LayerOrder.lean#L30) | — | [`layer_pair`](LayerOrder.lean#L52) |
+| A1 | 0 | [`excess_nonneg`](LayerOrder.lean#L24) | — | [`layer_pair`](LayerOrder.lean#L52) · [`role_effect`](LayerOrder.lean#L73) |
+| A1 | 0 | [`ratio`](LayerOrder.lean#L43) | — | [`layer_pair`](LayerOrder.lean#L52) |
+| A1 | 0 | [`shape_pos`](LayerOrder.lean#L20) | — | [`layer_pair`](LayerOrder.lean#L52) · [`odd_stiffness`](LayerOrder.lean#L34) · [`role_effect`](LayerOrder.lean#L73) |
+| T3 | 0 | [`square`](LayerOrder.lean#L98) | — | [`switch_test`](LayerOrder.lean#L102) |
+| A1 | 1 | [`odd_stiffness`](LayerOrder.lean#L34) | [`shape_pos`](LayerOrder.lean#L20) | [`layer_pair`](LayerOrder.lean#L52) |
+| E2 | 8 | [`layer_pair`](LayerOrder.lean#L52) | [`even_stiffness`](LayerOrder.lean#L30) · [`excess_nonneg`](LayerOrder.lean#L24) · [`odd_stiffness`](LayerOrder.lean#L34) · [`ratio`](LayerOrder.lean#L43) · [`shape_pos`](LayerOrder.lean#L20) · [`ModeRange.eigenvalues`](ModeRange.lean#L20) · [`ModeRange.sharp`](ModeRange.lean#L37) · [`StripModes.physical`](StripModes.lean#L68) | [`role_effect`](LayerOrder.lean#L73) |
+| E2 | 9 | [`role_effect`](LayerOrder.lean#L73) | [`excess_nonneg`](LayerOrder.lean#L24) · [`layer_pair`](LayerOrder.lean#L52) · [`shape_pos`](LayerOrder.lean#L20) · [`Receiver.half_iff`](Receiver.lean#L96) · [`Receiver.reverse_half`](Receiver.lean#L108) · [`Receiver.switch`](Receiver.lean#L26) | [`switch_test`](LayerOrder.lean#L102) |
+| T3 | 10 | [`switch_test`](LayerOrder.lean#L102) | [`role_effect`](LayerOrder.lean#L73) · [`square`](LayerOrder.lean#L98) · [`StripTest.balance`](StripTest.lean#L49) | — |
+
+## GlobalStrip
+
+[Mathematical statement and assumptions](Elasticity.md) · [Source](GlobalStrip.lean)
+
+- **A1 · Auxiliary.** Separate interior tests from trace tests in the four-element weak form. [Gander and Santugini, PDF p. 6](https://arxiv.org/pdf/1404.4698v1#page=6) · [Bastian, PDF p. 132](https://conan.iwr.uni-heidelberg.de/data/scripts/num3.pdf#page=132)
+- **E2 · Extension.** Combine the two sets of four element contributions under one trace load and recover both interiors. [Gander and Santugini, PDF p. 6](https://arxiv.org/pdf/1404.4698v1#page=6) · [Bastian, PDF p. 132](https://conan.iwr.uni-heidelberg.de/data/scripts/num3.pdf#page=132)
+- **T3 · Test.** Determine all six unconstrained nodal displacements from the eight element contributions. [Gander and Santugini, PDF p. 6](https://arxiv.org/pdf/1404.4698v1#page=6) · [Bastian, PDF p. 132](https://conan.iwr.uni-heidelberg.de/data/scripts/num3.pdf#page=132)
+
+| Role | Depth | Theorem | Directly uses | Used directly by |
+|---|---:|---|---|---|
+| A1 | 5 | [`interior_work`](GlobalStrip.lean#L28) | [`Strip.bilinear`](Strip.lean#L67) · [`Triangulation.assembly`](Triangulation.lean#L25) | [`assembled`](GlobalStrip.lean#L49) · [`recover_iff`](GlobalStrip.lean#L34) |
+| A1 | 6 | [`recover_iff`](GlobalStrip.lean#L34) | [`interior_work`](GlobalStrip.lean#L28) · [`Strip.blocks`](Strip.lean#L76) · [`Strip.positive`](Strip.lean#L51) | [`assembled`](GlobalStrip.lean#L49) |
+| A1 | 7 | [`fixed_work`](GlobalStrip.lean#L19) | [`Strip.equilibrium`](Strip.lean#L98) | [`assembled`](GlobalStrip.lean#L49) |
+| E2 | 8 | [`assembled`](GlobalStrip.lean#L49) | [`fixed_work`](GlobalStrip.lean#L19) · [`interior_work`](GlobalStrip.lean#L28) · [`recover_iff`](GlobalStrip.lean#L34) | [`exact_field`](GlobalStrip.lean#L75) |
+| T3 | 10 | [`exact_field`](GlobalStrip.lean#L75) | [`assembled`](GlobalStrip.lean#L49) · [`Strip.blocks`](Strip.lean#L76) · [`Strip.positive`](Strip.lean#L51) · [`StripTest.balance`](StripTest.lean#L49) · [`StripTest.receiver_modes`](StripTest.lean#L37) · [`StripTest.sender_modes`](StripTest.lean#L43) | — |

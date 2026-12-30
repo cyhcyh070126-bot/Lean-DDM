@@ -9,6 +9,23 @@ import re
 from check_passages import root, rows, emit
 
 CHAPTERS = {
+    "Receiver": "Elasticity",
+    "LayerOrder": "Elasticity",
+    "GlobalStrip": "Elasticity",
+    "AxialShear": "Elasticity",
+    "ReducedWork": "Elasticity",
+    "Elasticity": "Elasticity",
+    "Antiplane": "Elasticity",
+    "ConsistentLoad": "Elasticity",
+    "Triangle": "Elasticity",
+    "LegMesh": "Elasticity",
+    "RigidPatch": "Elasticity",
+    "Triangulation": "Elasticity",
+    "Strip": "Elasticity",
+    "StripModes": "Elasticity",
+    "ModeRange": "Elasticity",
+    "StripTest": "Elasticity",
+
     "UnpairedRobin": "UnpairedRobin",
     "WeightedRows": "WeightedSchwarz",
     "SchwarzPatch": "WeightedSchwarz",
@@ -57,7 +74,7 @@ def editions(pdf_map):
 
 
 def register(write):
-    records = [r for src in ("field", "schur", "model", "newton", "parallel", "weighted", "cut")
+    records = [r for src in ("field", "schur", "model", "newton", "parallel", "weighted", "cut", "elasticity")
                for r in rows(f"References/{src}_graph.csv")]
     graph = {r["declaration"]: r for r in records}
     assert len(records) == len(graph)
@@ -76,7 +93,7 @@ def register(write):
                 if dep in formal:
                     origin = "atlas"
                 else:
-                    assert dep == "DDM.Modes.reflect.eq_1", dep
+                    assert dep in {"DDM.Modes.reflect.eq_1", "DDM.SharpDN.update.eq_1"}, dep
                     origin = "generated equation"
             else:
                 continue
@@ -96,7 +113,7 @@ def register(write):
                 record = graph[name]
                 terms.append((name, path, i, "References/" + chapter + ".md",
                               *(record[k] for k in ("axioms", "type_inputs", "body_inputs"))))
-    assert len(terms) - 1 == len({t[0] for t in terms[1:]}) == 167
+    assert len(terms) - 1 == len({t[0] for t in terms[1:]}) == 287
     emit("companion_theorems.csv", terms, write)
     print(len(terms)-1, "explicit theorems,", len(graph), "exported names,", dict(direct))
 

@@ -23,7 +23,7 @@ def lines(file):
 
 def companion_records():
     records = list(rows(ROOT / "References/companion_theorems.csv"))
-    assert len(records) == 167
+    assert len(records) == 287
     chapters = nested()
     files = {r["module"]: r["source"] for r in chapters["locations.csv"]}
     records.extend(dict(source=files[r["module"]], line=r["module_line"], theorem=r["id"])

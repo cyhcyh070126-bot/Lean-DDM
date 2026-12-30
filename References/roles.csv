@@ -50,3 +50,41 @@ OptimalCut,Auxiliary,nszyld:6 gander06:5,Compute the two rows after a pair of si
 OptimalCut,Extension,nszyld:9,Compute the sharp induced maximum norm on arbitrary initial fields for the first two updates. The cited comparison addresses spectral radii.,gain_upper gain_lower exact_gain
 OptimalCut,Auxiliary,nszyld:6,Locate the crossing of the two extreme rows and prove strict monotonicity on each side.,admissible neighbors right_dominates left_dominates before after
 OptimalCut,Extension,nszyld:6 nszyld:9,Optimize the first two updates over all legal choices of retained rows. The general cut formula and the ties are separate deductions here.,strict_outside optimal minimizers
+Elasticity,Source,solid-dualblocks:132,Split the stiffness and load into interior and interface blocks. Assemble the two equations with a prescribed interface force.,block_stiffness discrete_condensation
+Elasticity,Auxiliary,solid-dualblocks:132 solid-coarse:2,Derive internal work and test every free variation. The stiffness hypothesis reduces to injectivity of the sampled strain map.,internal_work galerkin_iff stiffness_pos_iff
+Elasticity,Extension,solid-dualblocks:139 solid-dualblocks:140 solid-cross:6,Keep a nonzero load in the fixed-trace minimum. Perturb the trace at fixed interior displacement. The linear term gives the reaction at the equilibrated interior state.,potential_blocks loaded_gap loaded_minimum trace_variation
+Elasticity,Extension,solid-workpair:81 solid-cross:6,Uniqueness of the transpose rule uses all algebraic variations. Both residuals have the internal-minus-external sign.,transpose_work transfer_iff residual_work residual_form
+Elasticity,Extension,solid-dualblocks:38 solid-dualblocks:132 solid-numpde:316,Pass from the condensed pair with a linear trace transfer and prescribed interface load to the two-sided spectral criterion.,balance_system sweep_formula nonmatching_dn
+Antiplane,Auxiliary,solid-antiplane:2,Apply the product rule to the virtual displacement times each component of the shear field on a closed rectangle.,smooth stress_work
+Antiplane,Extension,solid-antiplane:2 solid-cross:6,Keep a body force and signed boundary terms. Use pointwise equilibrium and a common trace on the interface.,weak_form mixed_boundary cancel_face
+ConsistentLoad,Auxiliary,solid-cross:6,Integrate affine virtual displacements against linear traction or homogeneous body loading in reference coordinates.,quadratic edge constant_edge body
+ConsistentLoad,Extension,solid-workpair:81,Put the two discrete pairings on the correct sides of the transpose when storing densities.,density_iff
+Triangle,Auxiliary,solid-triangle:94,Recover a scalar affine field and its two derivatives on an axis-aligned triangle with signed nonzero legs.,interpolate reproduce components
+Triangle,Extension,solid-triangle:94 solid-dualblocks:132,Take scalar antiplane work. The explicit three-force formula and the constant null mode refer to one unrestrained cell.,element_work internal_force rigid floating
+LegMesh,Auxiliary,solid-dualblocks:132,Use paths in an undirected graph of sampled differences. Essential variations take value zero at the common ground node.,follow kernel_iff restricted difference free_iff
+LegMesh,Extension,solid-dualblocks:132,Characterize strict positivity on the free nodes of this weighted graph. Inhomogeneous essential data contribute to the load.,positive_iff lifting
+RigidPatch,Auxiliary,solid-triangle:94 solid-korn:3,On an affine vector field the shear term uses both cross derivatives. A rigid motion is determined by its values at two distinct points.,shear_kernel rotation unisolvent joint
+RigidPatch,Extension,solid-coarse:2 solid-korn:3,Propagate one rigid motion across a patch of affine elements. Eliminate it by fixing two distinct points. The conclusion is qualitative.,rigid supported constrained
+Triangulation,Auxiliary,solid-triangle:94 solid-dualblocks:132,Assemble two scalar rows per right triangle. Use the area and a positive shear modulus as weights.,assembly metric_pos area_pos
+Triangulation,Extension,solid-dualblocks:132,The SPD criterion here is equivalent to a grounding condition on the graph of legs.,grounded
+Strip,Auxiliary,solid-dualblocks:132,Fix one end of an explicit two-layer grid. Exhibit the paths to the clamped nodes and check nonzero lengths and positive weights.,support nonzero wt_pos positive
+Strip,Extension,solid-dualblocks:132 solid-dualblocks:140,Compute all four bilinear contributions on the strip and identify the condensed equation used by the trace iteration.,work bilinear blocks interface_pos equilibrium
+StripModes,Auxiliary,solid-dualblocks:132,The mean and alternating vectors are common eigenvectors of the three blocks. Eliminate the interior amplitude on each.,block_even block_odd block_self eigen_response
+StripModes,Extension,solid-dualblocks:132 solid-dualblocks:140,"Derive both trace stiffnesses from the mesh dimensions and the two shear moduli, then resolve the energy by mode.",pair physical expand spectrum ends
+ModeRange,Auxiliary,solid-dualblocks:140,The two trial traces witness both ends of the generalized Rayleigh interval regardless of their ordering.,even_ne odd_ne eigenvalues modal_work sharp
+ModeRange,Extension,solid-numpde:316 solid-dualblocks:38,Determine the full interval for convergence from every initial trace and the best uniform factor for the two matching strips.,exact two_strips
+StripTest,Auxiliary,solid-dualblocks:38,Iterate exactly on a combination of two generalized eigenvectors of the interface problem.,two_modes
+StripTest,Test,solid-cross:6 solid-dualblocks:132 solid-numpde:316,"Reverse the layer order and apply a line force. Check the trace, sharp step, endpoint cycle and the unstable alternating mode at half relaxation.",right_hand_side receiver_modes sender_modes balance interval best_step errors edge_cycle half_step
+AxialShear,Source,solid-antiplane:2,Reduce the infinitesimal isotropic stress tensor to two shear stresses. Both symmetric copies enter the work.,strain isochoric stress
+AxialShear,Auxiliary,solid-antiplane:2 solid-cross:6,"Compute the shear modulus, the traction on a lateral face and the work contraction.",modulus traction contraction
+AxialShear,Extension,solid-antiplane:2 solid-cross:6,Combine the tensor contraction with the signed rectangle formula under regularity of both shear components.,equilibrium
+ReducedWork,Auxiliary,solid-dualblocks:140,Compute the interior response to a trace perturbation and the stiffness lost by allowing this response.,shift loss relaxes
+ReducedWork,Extension,solid-dualblocks:140 solid-cross:6,At each perturbation re-equilibrate the interior. Differentiate the reduced potential along the trace line with the given load.,increment derivative
+Receiver,Auxiliary,solid-member:10,Relate the energy quotients and establish the signs for two positive definite sides.,work_sum positive_ratio
+Receiver,Extension,solid-member:10 solid-numpde:316,Reverse the two subdomains. Compare both optimal factors and characterize half relaxation in the corresponding energy metrics.,switch both choices improvement half_iff reverse_half
+LayerOrder,Auxiliary,solid-dualblocks:132 solid-member:10,Evaluate the two modal energies for a strip and for the same strip with reversed layers.,shape_pos excess_nonneg even_stiffness odd_stiffness ratio
+LayerOrder,Extension,solid-member:10,Compute the generalized endpoints for every positive aspect ratio and contrast at least one. Give the two half-step criteria.,layer_pair role_effect
+LayerOrder,Test,solid-member:10,Use square cells with contrast five. Exchanging Neumann and Dirichlet data changes convergence at the same step.,square switch_test
+GlobalStrip,Auxiliary,solid-cross:6 solid-dualblocks:132,Separate interior tests from trace tests in the four-element weak form.,fixed_work interior_work recover_iff
+GlobalStrip,Extension,solid-cross:6 solid-dualblocks:132,Combine the two sets of four element contributions under one trace load and recover both interiors.,assembled
+GlobalStrip,Test,solid-cross:6 solid-dualblocks:132,Determine all six unconstrained nodal displacements from the eight element contributions.,exact_field

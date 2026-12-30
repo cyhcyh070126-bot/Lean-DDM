@@ -2,7 +2,7 @@
 
 [The model](../README.md#the-model) · [3D explorer](../Visualization/explorer.html?raw=1) · [Historical sources](../References/Classical.md) · [More proof paths](../Supplements/Atlas/Paths.md)
 
-## 129 routes through the proofs
+## 135 routes through the proofs
 
 In the downloaded explorer, choose **Follow a proof** and use the numbered steps. Each step after the first uses the preceding declaration in its Lean body. Other hypotheses and dependencies still enter at every step. The links below open the actual source lines.
 
@@ -1203,18 +1203,72 @@ In the downloaded explorer, choose **Follow a proof** and use the numbered steps
 | 2 | [`ForceLoop.Joint.sequential_pair`](../References/Interfaces/ForceLoop.lean#L18424) | **Allow either order.** min(endLevel, adaptiveLevel)<br>Compare with the strategy that measures both end components. Adaptivity has value only when the shared-first bound wins. |
 | 3 | [`ForceLoop.Joint.cost_curve`](../References/Interfaces/ForceLoop.lean#L19042) | **Account for the full budget.** zero to three readings<br>The separate sharp tests compare observation budgets at fixed tolerance. Three readings determine both outputs. |
 
+### 130. Antiplane shear · From stress to virtual work
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`Antiplane.stress_work`](../References/Antiplane.lean#L32) | **Test the stress field.** div(vτ) = ∇v · τ + v div τ<br>Integrate the product rule with the outward signs on all four faces. |
+| 2 | [`Antiplane.weak_form`](../References/Antiplane.lean#L61) | **Apply equilibrium.** −div τ = b<br>The body force is per unit volume. Move its work to the load side. |
+| 3 | [`AxialShear.equilibrium`](../References/AxialShear.lean#L63) | **Use symmetric strain.** σ : ε(v) = G ∇w · ∇v<br>The two shear pairs contribute equally in the three-dimensional contraction. |
+
+### 131. Condensation · Work of the interface force
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`Elasticity.potential_blocks`](../References/Elasticity.lean#L104) | **Partition the potential.** K = [A B; Bᵀ D]<br>Separate the interior load from the interface load. |
+| 2 | [`Elasticity.loaded_gap`](../References/Elasticity.lean#L114) | **Recover the interior.** u = A⁻¹(f − Bz)<br>At fixed trace, the energy gap is half the interior error squared in the A norm. |
+| 3 | [`ReducedWork.increment`](../References/ReducedWork.lean#L51) | **Vary the trace.** S = D − Bᵀ A⁻¹ B<br>The quadratic term uses the condensed stiffness because the interior also moves. |
+| 4 | [`ReducedWork.derivative`](../References/ReducedWork.lean#L61) | **Measure the reaction.** dΠ = vᵀ(Sz − d)<br>The directional derivative is the work of the residual force in a virtual trace displacement. |
+
+### 132. Trace transfer · Displacement and force
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`Elasticity.residual_form`](../References/Elasticity.lean#L170) | **Pull back the reaction.** S = N + Pᵀ D P<br>Force transfer is the transpose of displacement interpolation in nodal work coordinates. |
+| 2 | [`Elasticity.sweep_formula`](../References/Elasticity.lean#L188) | **Apply the Neumann solve.** z′ = z − ω N⁻¹r<br>The receiver acts on the assembled residual with the specified interface load. |
+| 3 | [`Elasticity.nonmatching_dn`](../References/Elasticity.lean#L196) | **Bound the step.** 0 < ω < 2/b<br>Here b is the largest quotient of the assembled stiffness relative to the receiving stiffness. |
+
+### 133. Layered strips · Six free displacements
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`GlobalStrip.interior_work`](../References/GlobalStrip.lean#L28) | **Fix the trace variation.** δz = 0<br>Only the interior rows contribute on this subspace. |
+| 2 | [`GlobalStrip.recover_iff`](../References/GlobalStrip.lean#L34) | **Test every free interior row.** Au + Bz = 0<br>The loads in this test act only on the common edge. |
+| 3 | [`GlobalStrip.assembled`](../References/GlobalStrip.lean#L49) | **Share the two trace tests.** (Sₗ + Sᵣ)z = p<br>The two outward reactions add. The applied line force enters once. |
+| 4 | [`GlobalStrip.exact_field`](../References/GlobalStrip.lean#L75) | **Recover the nodal field.** z = (462, 432) / 745<br>The two recovered interiors and this trace solve the complete eight-cell weak problem. |
+
+### 134. Dirichlet–Neumann · Reversing the receiver
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`Receiver.positive_ratio`](../References/Receiver.lean#L18) | **Check the lower endpoint.** 0 < ℓ ≤ u<br>Both Schur forms are positive on every nonzero trace. |
+| 2 | [`Receiver.switch`](../References/Receiver.lean#L26) | **Invert the energy ratios.** [ℓ,u] → [1/u,1/ℓ]<br>The two original extremizers also attain the reversed endpoints in the opposite order. |
+| 3 | [`Receiver.reverse_half`](../References/Receiver.lean#L108) | **Use half relaxation.** ℓ > 1/3<br>This strict condition characterizes convergence from every start after reversal. |
+
+### 135. Material layers · A geometric test
+
+| Step | Declaration | Reading |
+|---|---|---|
+| 1 | [`Strip.positive`](../References/Strip.lean#L51) | **Ground the strip.** K > 0<br>Every free node in the two-layer mesh can reach a clamp along the element legs. |
+| 2 | [`Strip.interface_pos`](../References/Strip.lean#L92) | **Eliminate the first pair.** S > 0<br>The two trace degrees of freedom inherit positive definiteness. |
+| 3 | [`StripModes.physical`](../References/StripModes.lean#L68) | **Resolve the two modes.** (1,1), (1,−1)<br>The two vertical nodes can move in phase or in opposite directions. |
+| 4 | [`LayerOrder.layer_pair`](../References/LayerOrder.lean#L52) | **Reverse the layers.** ℓ = 1, u = 1 + δ<br>The uniform mode has the same stiffness on the two strips. Contrast and geometry affect the other mode. |
+| 5 | [`LayerOrder.role_effect`](../References/LayerOrder.lean#L73) | **Compare the half steps.** δ/2 and δ/(2 + 2δ)<br>The receiver with the stiffer interface layer always has a factor below one half. |
+| 6 | [`LayerOrder.switch_test`](../References/LayerOrder.lean#L102) | **Use unit cells.** δ = 192/53<br>At contrast five only the right receiver converges from every starting trace at half relaxation. |
+
 ## Root modules
 
-The combined export has 25 modules with no incoming reference from a different project module. Both declaration types and proof bodies count. Imports alone do not create an edge. For example, `DDM.Maximum` imports `DDM.Poisson`, but its exported declarations do not refer to any declaration in that module.
+The combined export has 26 modules with no incoming reference from a different project module. Both declaration types and proof bodies count. Imports alone do not create an edge. For example, `DDM.Maximum` imports `DDM.Poisson`, but its exported declarations do not refer to any declaration in that module.
 
 A root may use Mathlib, Lean primitives and earlier results within the same file. An independent modern example can therefore be a root. The count in the last column is the number of distinct other modules that refer directly to this module.
 
 | Module | Subject | Example | Located theorems | Direct users |
 |---|---|---|---:|---:|
+| `Ref.Antiplane` | Equilibrium in antiplane shear | [`Antiplane.weak_form`](../References/Antiplane.lean#L61) | 5 | 1 |
 | `DDM.Poisson` | Classical interval solutions | [`DDM.Poisson.primitive`](../DDM/Poisson.lean#L30) | 15 | 8 |
 | `DDM.Maximum` | Harmonic comparison on a rectangle | [`DDM.Maximum.compare_abs`](../DDM/Maximum.lean#L120) | 6 | 11 |
 | `DDM.Projection` | Weak equations and energy projections | [`DDM.Projection.weak_solution`](../DDM/Projection.lean#L20) | 9 | 11 |
-| `DDM.Schur` | Static condensation | [`DDM.Schur.interior_pos`](../DDM/Schur.lean#L31) | 10 | 13 |
+| `DDM.Schur` | Static condensation | [`DDM.Schur.interior_pos`](../DDM/Schur.lean#L31) | 10 | 18 |
 | `DDM.Bar` | Scalar stiffness and reaction error | [`FEMNO.bar_gate`](../DDM/Bar.lean#L173) | 20 | 12 |
 | `DDM.Error` | Contraction with a changing error | [`DDM.Error.exact_limit`](../DDM/Error.lean#L30) | 4 | 16 |
 | `DDM.Guard` | Acceptance and reference steps | [`FEMNO.Interface.guarded_error`](../DDM/Guard.lean#L94) | 7 | 1 |

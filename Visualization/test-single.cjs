@@ -42,12 +42,17 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       }
       ok.equal(moved.size,labels.length);
       await p.locator('#companions').click();
-      ok.equal(await p.locator('#results button').count(),3794);
+      ok.equal(await p.locator('#results button').count(),3914);
       await p.locator('#query').fill('ForceLoop.');
       ok.equal(await p.locator('#results button').count(),1821);
       await p.locator('#query').fill('DualPrimal.');
       ok.equal(await p.locator('#results button').count(),1735);
       for (const [term,source,body] of [
+        ['GlobalStrip.exact_field', 'GlobalStrip.lean#L75', 'u = leftPair ∧ v = rightPair ∧ z = solution'],
+        ['LayerOrder.role_effect', 'LayerOrder.lean#L73', 'd/(2+2*d) < 1/2'],
+        ['Receiver.switch', 'Receiver.lean#L26', 'Ends D (D+N)'],
+        ['AxialShear.equilibrium', 'AxialShear.lean#L63', 'work (field G l w p)'],
+        ['Elasticity.nonmatching_dn', 'Elasticity.lean#L196', 'imbalance P N D f g p z = 0'],
         ['ForceLoop.CompareModels.finite_iff', 'Interfaces/ForceLoop.lean#L29709', 'BetterAtStop a b r p q u v'],
         ['ForceLoop.ForcePath.ordered_iff', 'Interfaces/ForceLoop.lean#L28571', 'k^2+(max k g)^2'],
         ['ForceLoop.ForcePath.exact_cut', 'Interfaces/ForceLoop.lean#L28790', '∃! c'],

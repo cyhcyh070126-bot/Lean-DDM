@@ -35,7 +35,7 @@ CATEGORIES = {
 def evidence(by_name):
     """Editorial comparisons are independent of the Lean dependency graph."""
     sources = {}
-    for file in ("passages.csv", "editions.csv", "Archive/reading.csv"):
+    for file in ("passages.csv", "editions.csv", "Archive/reading.csv", "mechanics_sources.csv"):
         for item in read(file):
             key = item["edition"]
             if key in sources:
@@ -45,6 +45,10 @@ def evidence(by_name):
     def cite(ref):
         key, raw_page = ref.rsplit(":", 1)
         page = int(raw_page)
+        if key == "solid-workpair":
+            # A linked passage. No file digest is claimed for this online reading.
+            assert page == 81
+            return "[Gatzhammer, (2.211)–(2.217)](https://www5.in.tum.de/pub/Gatzhammer2014_preCICE.pdf#page=81)"
         if key == "chain-local":
             path = "Supplements/Schur/README.md"
             lines = (ROOT.parent / path).read_text(encoding="utf-8").splitlines()
@@ -108,7 +112,9 @@ def index(by_name, edges):
         "WeightedRows", "SchwarzPatch", "WeightedSweep", "SchwarzRate", "HSchwarz",
         "SchwarzEndpoint", "TwoPass", "PoissonFour", "OptimalCut", "RestrictedNewton", "NewtonDefect",
         "NewtonBudget", "FieldStop", "SchurCeiling", "RobinBand", "ModeBudget",
-        "UnpairedRobin", "PowerMean", "DenseDraws", "PowerProbe", "PowerTest", "ProbeCaps", "ProbeSets"
+        "UnpairedRobin", "PowerMean", "DenseDraws", "PowerProbe", "PowerTest", "ProbeCaps", "ProbeSets",
+        "Elasticity", "Antiplane", "AxialShear", "ReducedWork", "ConsistentLoad", "Triangle", "LegMesh", "RigidPatch",
+        "Triangulation", "Strip", "StripModes", "ModeRange", "StripTest", "Receiver", "LayerOrder", "GlobalStrip"
     ]
     assert set(titles)==set(modules)
     out = [
@@ -131,6 +137,8 @@ def index(by_name, edges):
         "uses in Lean proofs.", "",
         "| Role | Theorems | Interpretation |", "|---|---:|---|",
         *(f"| {kind} | {totals[kind]} | {meaning} |" for kind, meaning in CATEGORIES.items()), "",
+        "The [mechanics passages](mechanics_sources.csv) give the editions used for the shear problem. "
+        "The linked transpose rule is identified by equation number in Gatzhammer’s dissertation. "
         "No category implies an originality claim or a check of an entire paper. Page numbers count "
         "from the first PDF page. The Schur calculation refers to a local model. "
         "For the exact files see the [algorithm and theory passages](passages.csv), "
@@ -139,7 +147,8 @@ def index(by_name, edges):
     ])
     for label,group in [("Overlapping Schwarz",titles[:6]), ("Parallel rates",titles[6:9]),
                         ("Newton methods",titles[9:12]), ("Stopping and stiffness",titles[12:14]),
-                        ("Transmission",titles[14:17]), ("Sampling",titles[17:])]:
+                        ("Transmission",titles[14:17]), ("Sampling",titles[17:23]),
+                        ("Mechanics and assembly",titles[23:31]), ("Layered strips",titles[31:])]:
         out.extend(["**"+label+"**  "+ " · ".join(f"[{t}](#{t.lower()})" for t in group),""])
     for mod in titles:
         names = modules[mod]

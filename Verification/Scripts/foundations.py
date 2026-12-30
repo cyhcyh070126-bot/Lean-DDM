@@ -11,6 +11,7 @@ from build import table
 
 # Reader annotations. The set of roots and the links below are computed.
 TOPICS = {
+    "Ref.Antiplane": ("Equilibrium in antiplane shear", "Antiplane.weak_form"),
     "DDM.Poisson": ("Classical interval solutions", "DDM.Poisson.primitive"),
     "DDM.Maximum": ("Harmonic comparison on a rectangle", "DDM.Maximum.compare_abs"),
     "DDM.Projection": ("Weak equations and energy projections", "DDM.Projection.weak_solution"),
