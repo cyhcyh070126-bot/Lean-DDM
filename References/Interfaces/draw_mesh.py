@@ -79,7 +79,7 @@ def functions():
         ax.plot([0,0],[0,1],color="black",lw=.9,ls="--")
         ax.plot([0],[j],marker="s",color=RED,ms=8,mec="white",clip_on=False,zorder=4)
     bar=fig.colorbar(ScalarMappable(norm=scale,cmap=cm),cax=fig.add_axes([.244,.163,.55,.033]),
-                     orientation="horizontal",ticks=np.linspace(0,1,6))
+                     orientation="horizontal",ticks=np.linspace(0,1,5))
     bar.set_label("Coarse basis value")
     bar.solids.set_rasterized(False)
     bar.solids.set_edgecolor("face")

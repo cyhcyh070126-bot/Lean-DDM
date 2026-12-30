@@ -126,8 +126,10 @@ def maps(studies, nonlinear=False):
         val=max(max(x) for x in profiles_by_cut(mid(L),mid(R),ks))/t
         ax.text(.5,1.04,f"Peak gain  {float(val):.5f}",ha="center",va="bottom",
                 transform=ax.transAxes,fontsize=13.2)
+    ticks = np.linspace(0, cmax, 5)
     bar=fig.colorbar(im,cax=fig.add_axes([.254,.141,.49,.029]),orientation="horizontal",
-                     ticks=np.linspace(0,cmax,4))
+                     ticks=ticks)
+    bar.set_ticks(ticks, labels=[f"{value:.6g}" for value in ticks])
     bar.solids.set_rasterized(False)
     bar.solids.set_edgecolor('face')
     bar.solids.set_linewidth(.35)

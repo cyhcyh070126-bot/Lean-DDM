@@ -7,7 +7,7 @@ The SVG carries the rectangles needed to reproduce the single-column layout.
 from __future__ import annotations
 
 import json
-from math import ceil
+from math import ceil, isclose
 
 import matplotlib as mpl
 from matplotlib.ticker import FixedLocator
@@ -289,7 +289,17 @@ def arrange(fig, number, *, narrow=False):
     for j, rect in enumerate(anchor):
         box(fig.axes[j], *rect)
     for j, rect in bars.items():
-        box(fig.axes[j], *rect)
+        scale = fig.axes[j]
+        box(scale, *rect)
+        # The continuous linear scales on these plates share a midpoint
+        # convention, even when the left and right fields have different units.
+        lo, hi = scale.get_xlim()
+        ticks = scale.get_xticks()
+        if len(ticks) != 5 or any(
+            not isclose(value, lo + (hi - lo)*i/4, abs_tol=1e-13, rel_tol=1e-12)
+            for i, value in enumerate(ticks)
+        ):
+            raise ValueError(f"Plate {number}, scale {j} has inconsistent tick positions")
     if number in (83, 101):
         k = int(number==101)
         x, down, u, v = anchor[k]
